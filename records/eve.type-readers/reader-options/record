@@ -2,7 +2,7 @@ vs-record 1
 name eve.type-readers/reader-options
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:ee17b66cde1523d2f9ad2b3901ed5ddea4e092084ab3013a89d3c262acfd170e 836
-module meta meta.wasm sha256:cb41c53464265d8a801046e061c75209975b7a2cc6f880efeccd9e664f94823b 873 kind=0
+module meta meta.wasm sha256:8d9b27da07653330cf7f0dcea23e4e606f9668b568e51f5e0afc2439fd20af1c 857 kind=0
 module fn fn.wasm sha256:5f0697b893c86d1504140dc1c2d572bfc79d7490f0328839b7e4b80a6658cb94 682 kind=1 arity=65
 leaf meta 0 "eve.type-readers/reader-options"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.type-readers/reader-options" ["opts"] [1 :let "readers" [2 :any "no-axiom merge"] [3 :let "opts'1" [4 :any "no-axiom assoc"] [5 :var "opts'1"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

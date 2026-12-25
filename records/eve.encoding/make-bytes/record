@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/make-bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:62eb38a7a1c0aeb6c7c3222df81b480ac09fa9ccbbf3899a31339ec82c1164b6 36
-module meta meta.wasm sha256:c13cf48d71da8279fb6128e47c0a6aefaa23d87666f4b51f086a9f1d5d6478ab 738 kind=0
+module meta meta.wasm sha256:48b93e97a1d005ee6171b8ee1e21278ebe1f2e700a4139c629278a1aa9e84832 722 kind=0
 module fn fn.wasm sha256:21488c275945ebfdb5d3920d3adc83d4fe8bcca3b98d95f11f69712a172d526b 439 kind=1 arity=65
 leaf meta 0 "eve.encoding/make-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/make-bytes" ["n"] [1 :any "no-axiom clojure.core/byte-array"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

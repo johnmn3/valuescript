@@ -2,7 +2,7 @@ vs-record 1
 name eve.digest/cache-block
 source vendor/eve/src/eve/digest.cljc
 span sha256:7f4d17636cb0b9b40e55290ade62c976686bd4f79823cb542f07029ab2deb649 214
-module meta meta.wasm sha256:96656982e2c789b9087ea17e03cb748f1c78ff19f70c6d42f67f5df9d14aea5a 869 kind=0
+module meta meta.wasm sha256:a4ada82b3b98151ad6ddda44284ce59ffa44479daac6af9b0037501d0ed05e3f 853 kind=0
 module fn fn.wasm sha256:c9c20010213f5b888312f824f1112d8c1a8b2c92b329daf9d9e8873a4bc8e7a6 16735 kind=1 arity=66
 leaf meta 0 "eve.digest/cache-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -93,4 +93,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.digest/cache-block" ["sio" "hdr"] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/desc-of" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :var "when_let__0"] [7 :let "row" [8 :var "when_let__0"] [9 :let "p" [10 :call "eve.digest/ptr-word" [11 :var "row"]] [12 :if [13 :call "eve.digest/valid-block?" [14 :var "sio"] [15 :var "hdr"] [16 :var "p"]] [17 :var "p"] [18 :const nil]]]] [19 :const nil]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

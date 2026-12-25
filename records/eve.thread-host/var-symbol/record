@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread-host/var-symbol
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:877f15c0f6587955094623aa6fbd9e8fb125421deaaf686e5433115e0fdf898f 95
-module meta meta.wasm sha256:c1c4f27edca677842e28c0756fb488066d571f9c4b0397dac89db0c2999bafdf 744 kind=0
+module meta meta.wasm sha256:4a16be55dc015be4bde3083cd2782805b9ac025134cfa6fbb33fa3ce5109f665 728 kind=0
 module fn fn.wasm sha256:cf7c22d4b253ad5bd5ce370bd370df461ee20c315c092a7b0314397d9ddedbaa 641 kind=1 arity=65
 leaf meta 0 "eve.thread-host/var-symbol"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread-host/var-symbol" ["v"] [1 :let "m" [2 :any "no-axiom meta"] [3 :any "no-axiom symbol"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

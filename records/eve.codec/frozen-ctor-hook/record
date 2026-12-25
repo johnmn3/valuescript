@@ -3,7 +3,7 @@ name eve.codec/frozen-ctor-hook
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:eb5cd9c18e5ab006fed2a35f3338ad5ad3b24d07d09604b916744d6e7bd848b3 47
 module value value.wasm sha256:461fb48d4709d8982db0467e1d325ea40626cb1bfa0277f42e560d17812273bc 624 kind=2
-module meta meta.wasm sha256:6c5d4acc5bc8f036b4a073d549e3043642d743d92efb1558912af5fb4bcfae7b 700 kind=0
+module meta meta.wasm sha256:924292d47f55a0ccda9510d526ebf63c772f8472db0f467f940a06d84f12f315 690 kind=0
 leaf value 0 "eve.codec/frozen-ctor-hook"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "clo-413984bb1c0f2815"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/frozen-ctor-hook" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

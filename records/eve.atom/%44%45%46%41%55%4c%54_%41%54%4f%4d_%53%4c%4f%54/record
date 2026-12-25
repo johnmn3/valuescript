@@ -3,7 +3,7 @@ name eve.atom/DEFAULT_ATOM_SLOT
 source vendor/eve/src/eve/atom.cljc
 span sha256:c751ee7eaa2ccd1caac6deac246cc09fab193a9f763ad2b61fd47b06222c0f27 33
 module value value.wasm sha256:46eeae75a95387a411e71e6bc713e7636c8c92d68f31e50d59b9ba2c5ce2c067 464 kind=2
-module meta meta.wasm sha256:a5f10afc63caa8390ed5b4610ae5368d8897a271408b0ad0ef19c8b98067b1fe 698 kind=0
+module meta meta.wasm sha256:83a599b6559e2fe4b83948c3cc28815ec996b47151a876fc01babd9f21a0d02a 688 kind=0
 leaf value 0 "eve.atom/DEFAULT_ATOM_SLOT"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.atom/DEFAULT_ATOM_SLOT"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/DEFAULT_ATOM_SLOT" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

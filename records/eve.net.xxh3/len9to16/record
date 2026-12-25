@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/len9to16
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:bd78f2ab7de73edc39cdd255eb9d0c148e240de12ced606d95f1bc93f09afbc1 544
-module meta meta.wasm sha256:113863af37a2c9e599739faef95243f03f365346a81be508111af1585e72180f 807 kind=0
-module fn fn.wasm sha256:2b0c1b31a8eac5145cb41a713eb240b5cac17dc02f11c3ccfc356e279acdc23e 29237 kind=1 arity=66
+module meta meta.wasm sha256:17da334434cc28420d4fa6887ddb717750a9dc4514c27c23ebe6876d9a2cf576 791 kind=0
+module fn fn.wasm sha256:d6f6f253421acab4a9f47ea786978eb22048b997dc2400ca04fac0dfeb47bf45 29213 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/len9to16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/len9to16" ["bs" "n"] [1 :let "in-lo" [2 :call "eve.net.xxh3/r64" [3 :var "bs"] [4 :const 0]] [5 :let "in-hi" [6 :call "eve.net.xxh3/r64" [7 :var "bs"] [8 :op "-" ["box" "box"] [9 :var "n"] [10 :const 8]]] [11 :let "bfl" [12 :call "eve.net.u64/xor" [13 :call "eve.net.xxh3/s64" [14 :const 32]] [15 :call "eve.net.xxh3/s64" [16 :const 40]]] [17 :let "bfh" [18 :call "eve.net.u64/xor" [19 :call "eve.net.xxh3/s64" [20 :const 48]] [21 :call "eve.net.xxh3/s64" [22 :const 56]]] [23 :let "vec__0" [24 :call "eve.net.u64/mul128" [25 :call "eve.net.u64/xor" [26 :call "eve.net.u64/xor" [27 :var "in-lo"] [28 :var "in-hi"]] [29 :var "bfl"]] [30 :any "op var"]] [31 :let "mh" [32 :any "no-axiom clojure.core/nth"] [33 :let "ml" [34 :any "no-axiom clojure.core/nth"] [35 :let "ml'1" [36 :call "eve.net.u64/add" [37 :var "ml"] [38 :call "eve.net.u64/shl" [39 :call "eve.net.u64/from-int" [40 :op "dec" ["box"] [41 :var "n"]]] [42 :const 54]]] [43 :let "in-hi'1" [44 :call "eve.net.u64/xor" [45 :var "in-hi"] [46 :var "bfh"]] [47 :let "mh'1" [48 :call "eve.net.u64/add" [49 :var "mh"] [50 :call "eve.net.u64/add" [51 :var "in-hi'1"] [52 :call "eve.net.u64/mul" [53 :any "vector-items"] [54 :any "vector-items"]]]] [55 :let "ml'2" [56 :call "eve.net.u64/xor" [57 :var "ml'1"] [58 :call "eve.net.u64/bswap64" [59 :var "mh'1"]]] [60 :let "vec__0'1" [61 :call "eve.net.u64/mul128" [62 :var "ml'2"] [63 :any "op var"]] [64 :let "hh" [65 :any "no-axiom clojure.core/nth"] [66 :let "hl" [67 :any "no-axiom clojure.core/nth"] [68 :let "hh'1" [69 :call "eve.net.u64/add" [70 :var "hh"] [71 :call "eve.net.u64/mul" [72 :var "mh'1"] [73 :any "op var"]]] [74 :any "vector-items"]]]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

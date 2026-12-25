@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-cs-force
 source src/vs/analyzer.vs
 span sha256:b3b4a720a92786d76b2aa0140db8391639e439ad2bb090ab1544bf3f991e0721 509
-module fn fn.wasm sha256:8c01c5264b727230cf7661b736368e7ba328e2aa796370ea1a4c890df14c0e3b 1586 kind=1
+module fn fn.wasm sha256:076a93e405a7bf51539e90c36cbdcd79177680a67662679ae2d54abcad96ad86 1600 kind=1
 leaf fn 0 "\x02:lz"
 leaf fn 1 "get"
 leaf fn 2 "nth"
@@ -14,10 +14,11 @@ leaf fn 7 "\x02:ty"
 leaf fn 8 "\x02:preds"
 leaf fn 9 "\x02:slots"
 leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "vs.core/rt-vec-lit"
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33] [[:Conj t1 t2 t3] [:Conj t10 t11 t12] [:Conj t13 [:or :nil t14] t15] [:Conj t16 [:or :nil t14] t17] [:Conj t18 [:or :nil t14] t19] [:Conj t20 [:or :nil t14] t21] [:Conj t22 [:or :nil t14] t23] [:Conj t24 [:or :nil t14] t25] [:Conj t26 [:or :nil t14] t27] [:Conj t28 [:or :nil t14] t29] [:Conj t4 t5 t6] [:Conj t7 t8 t9] [:Counted [:or :nil t14]] [:Counted t18] [:Counted t26] [:Counted t2] [:Counted t5] [:Get [:or :nil t14] [:or :nil t14] [:or :nil t14]] [:Get t0 [:key :lz] [:or :nil t31]] [:Get t14 :long t30] [:Join [:tuple :string] t3 t1] [:Join [:tuple :string] t6 t4] [:Join [:tuple] t12 t10] [:Join [:tuple] t15 t13] [:Join [:tuple] t17 t16] [:Join [:tuple] t19 t18] [:Join [:tuple] t21 t20] [:Join [:tuple] t23 t22] [:Join [:tuple] t25 t24] [:Join [:tuple] t27 t26] [:Join [:tuple] t29 t28] [:Join [:tuple] t9 t7] [:Join [:vec t32] [:vec t2] [:tuple]] [:Join [:vec t33] [:vec t5] [:tuple]] [:Seqable [:or :nil t14] [:or :nil t14]] [:Seqable t10 t33] [:Seqable t18 t2] [:Seqable t2 t8] [:Seqable t26 t5] [:Seqable t31 [:or :nil t14]] [:Seqable t5 t11] [:Seqable t7 t32]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-cs-force" ["cs"] [1 :let "lz" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :var "cs"] [6 :let "sub" [7 :any "no-axiom nth"] [8 :let "ps" [9 :any "no-axiom nth"] [10 :let "dead" [11 :any "no-axiom nth"] [12 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/shape-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2502a35850953fbd2d625c0131d8004689e5e05dd76ae0722fbe06dfbf9b372c 685
-module meta meta.wasm sha256:b6cdd6d0960d568a7afc677a00241395b393a1cccc3643058191d4332e8406c4 1018 kind=0
+module meta meta.wasm sha256:cb64c95cf58007f4652d7c26808e5748c4900a9002e52af1d65daeead6d5e8c1 1018 kind=0
 module fn fn.wasm sha256:26a56bcbefbd6da280cc4ace5a2f6e2a592ef332a178558f512cafea25339b92 6264 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/shape-index"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -22,11 +22,12 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01sh"
 leaf meta 17 "\x01k"
-leaf meta 18 "\x01long"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x01long"
+leaf meta 20 "\x02:private"
+leaf meta 21 "list"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:ks"
 leaf fn 2 "vs.core/rt-get-door"
@@ -60,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/shape-index" ["ctx" "sh" "k"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

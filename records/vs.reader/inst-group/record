@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/inst-group
 source src/vs/reader.vs
 span sha256:812785a8ab17117729d9b7e86641174e7dfa2184c63e6bd50e5f070f274402e6 547
-module fn fn.wasm sha256:53dbee97af718fb0aae8cf9f7639e8804feca2d7a6d83b1763ede5a8bdd459a7 2960 kind=1
+module fn fn.wasm sha256:25838b616cc52a23ad56ae6c2e1f27f82ca0a0c9e2956ce9fdcf8739bde9faad 2980 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "subs"
@@ -11,15 +11,16 @@ leaf fn 4 "vs.reader/instant-digits?"
 leaf fn 5 "00"
 leaf fn 6 "str"
 leaf fn 7 "vs.reader/vs-parse-radix"
-leaf fn 8 "less-or-equal"
-leaf fn 9 "-"
-leaf fn 10 "T"
-leaf fn 11 ":"
-leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "less-or-equal"
+leaf fn 10 "-"
+leaf fn 11 "T"
+leaf fn 12 ":"
+leaf fn 13 "vs.core/rt-lng-bits"
 type 1 [:all [t0 t1] [] [:fn [[:string t0 :long t1] [:or :nil [:tuple :long [:any [:interop "charCodeAt"]]]]]]]
 typed 0 any,any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.reader/inst-group" ["s" "n" "p" "k"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :let "and__0" [5 :any "no-axiom <"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :any "no-axiom ="] [10 :if [11 :var "and__1"] [12 :call "vs.reader/instant-digits?" [13 :var "s"] [14 :any "no-axiom +"] [15 :any "no-axiom +"]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "e" [19 :loop [["j" [20 :any "no-axiom +"]]] [21 :if [22 :let "and__0'1" [23 :any "no-axiom <"] [24 :if [25 :var "and__0'1"] [26 :call "vs.reader/instant-digits?" [27 :var "s"] [28 :var "j"] [29 :any "no-axiom +"]] [30 :var "and__0'1"]]] [31 :recur [32 :any "no-axiom +"]] [33 :var "j"]]] [34 :any "vector-items"]] [35 :const nil]] [36 :if [37 :let "and__0'2" [38 :any "no-axiom <="] [39 :if [40 :var "and__0'2"] [41 :let "and__1'1" [42 :any "no-axiom ="] [43 :if [44 :var "and__1'1"] [45 :call "vs.reader/instant-digits?" [46 :var "s"] [47 :any "no-axiom +"] [48 :any "no-axiom +"]] [49 :var "and__1'1"]]] [50 :var "and__0'2"]]] [51 :any "vector-items"] [52 :const nil]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

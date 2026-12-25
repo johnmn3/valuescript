@@ -2,7 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-utf8-decode-part
 source src/java/nio/charset/Charset.vs
 span sha256:7f41accbe2f083d5b66283e1dc89a24cf2b79f4ae83cf637aa1c4b1801e5ba5b 783
-module fn fn.wasm sha256:edb6ec460d08576c7158e9c8513a812c2351e9d0fda2a4c667fe74363982e950 1468 kind=1 arity=67
+module fn fn.wasm sha256:6b664d36f892dcab32b452da1b74a8ac94a98ddf52876909488b1987c38a6ec0 1488 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "transient"
 leaf fn 2 "persistent!"
@@ -11,13 +11,14 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "subs"
 leaf fn 6 "conj"
 leaf fn 7 "apply"
-leaf fn 8 "java.nio.charset.Charset/utf8-unit"
-leaf fn 9 "values-equal"
-leaf fn 10 "conj!"
-leaf fn 11 "\xef\xbf\xbd"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "java.nio.charset.Charset/utf8-unit"
+leaf fn 10 "values-equal"
+leaf fn 11 "conj!"
+leaf fn 12 "\xef\xbf\xbd"
 type 1 [:all [t0 t1 t2] [[:Join t0 :long t2]] [:fn [[:string t0 [:or :nil t1]] [:tuple [:any :apply-unknown] :long]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.nio.charset.Charset/-utf8-decode-part" ["bs" "k" "eof?"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["j" [4 :var "k"]] ["run" [5 :var "k"]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom >="] [9 :any "vector-items"] [10 :let "u" [11 :call "java.nio.charset.Charset/utf8-unit" [12 :var "bs"] [13 :var "j"] [14 :var "n"] [15 :var "eof?"]] [16 :if [17 :any "no-axiom >"] [18 :recur [19 :any "no-axiom +"] [20 :var "run"] [21 :var "out"]] [22 :if [23 :any "no-axiom ="] [24 :any "vector-items"] [25 :recur [26 :any "no-axiom -"] [27 :any "no-axiom -"] [28 :any "no-axiom clojure.core/conj!"]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

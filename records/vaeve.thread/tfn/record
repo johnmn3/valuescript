@@ -3,7 +3,7 @@ name vaeve.thread/tfn
 source vendor/eve/src/eve/thread.cljc
 span sha256:5f7807408b9ef410e43ee120ccd9c17bce03ab4b1930515a541dfc19c64816d8 371
 module meta meta.wasm sha256:cd971eeaa4e680e7b7b0c43eda829b44513778815915760488f84044dc3339fa 538 kind=0
-module meta.1 meta.1.wasm sha256:76eb5c476783be5d286a4d3fc0e143e24bf8b56c485056bcbe34ac46aa78c03b 965 kind=0
+module meta.1 meta.1.wasm sha256:5cefb42dcc0e3a427ed6fb3c8bce19f9e8358577759d00419a9bd08c5a0a22da 949 kind=0
 module meta.2 meta.2.wasm sha256:cd971eeaa4e680e7b7b0c43eda829b44513778815915760488f84044dc3339fa 538 kind=0
 module meta.3 meta.3.wasm sha256:70aff5095c3fde28bea52d97573ce592a1678a3c8ea9a2f2973902f019dd33a8 449 kind=0
 leaf meta 0 "\x01vaeve.thread/tfn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/tfn" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/write-kv!
 source vendor/eve/src/eve/map.cljc
 span sha256:699a5d52c6b10f9dfef6a3143c48bac46a930e32568f5c92cdfed7f08b6992d5 495
-module meta meta.wasm sha256:514e54ceadeb7682dbff8e507875e8db2265c1f4a306e55458f726f58c0894cc 955 kind=0
+module meta meta.wasm sha256:435413bdb5aa5ec9a5af8d0b5036f2c416aa0a0cf1a655da3ae843c76ae8da67 939 kind=0
 module fn fn.wasm sha256:5b51b97acb9b7e14a4cefd88e4067387c5153039b7f2692d9387bd9993154cae 14780 kind=1 arity=69
 leaf meta 0 "eve.map/write-kv!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/write-kv!" ["sio" "node-off" "pos" "kb" "vb"] [1 :let "klen" [2 :call "eve.map/bytes-length" [3 :var "kb"]] [4 :let "vlen" [5 :call "eve.map/bytes-length" [6 :var "vb"]] [7 :any "op do"]]]]
 cost none :callee 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

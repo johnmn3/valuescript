@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--read+string--2
 source src/vs/core.vs
 span sha256:ab4e14b483451b1cff5818c72b84667ee826ffae7a08d1d05e1b4fa62392cff7 140
-module fn fn.wasm sha256:bfa2aaa5cbf5d9f644986b0dff2ff53a239a89ce2c70484ce202aca6ffdf9326 760 kind=1
+module fn fn.wasm sha256:e9ef3504843da11866ef86cb2e6be1e6eff022c31da1a15f49a9cd78f2da0ee0 782 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:eof"
 leaf fn 2 "vs.core/prog--contains?--2"
@@ -11,6 +11,7 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.core/prog-h-read2"
 leaf fn 6 "vs.core/rt-seqat"
 leaf fn 7 "vs.core/prog-h-trim-ws"
+leaf fn 8 "vs.core/rt-vec-lit"
 inline vs.core/prog-h-read+string
 inline vs.core/prog-h-read-opts-eof
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:tuple [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-ssub"]]]]]]
@@ -18,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--read+string--2" ["opts" "s"] [1 :any "no-axiom vs.core/prog-h-read+string"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

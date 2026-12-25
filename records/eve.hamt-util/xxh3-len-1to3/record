@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-len-1to3
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:a6cbd8daefef825acfcc92a2b7bea2f790637c148bd374a23d37e58e27b9dda2 451
-module meta meta.wasm sha256:b66fcfacb3156e25cbb65f433bb750ead79bdc68aa108431b83d764e94719542 822 kind=0
-module fn fn.wasm sha256:ef6b6520c671e055e3c4f01b7ce44dc647b57ee38c08e61e06eed2b21c995ad2 29769 kind=1 arity=66
+module meta meta.wasm sha256:bb59a63872fa15437a6854e00381df29a6a3d8a9d0f0a998824c7c2013151b4c 806 kind=0
+module fn fn.wasm sha256:b70e85923ab035a14078f8f6b6903879ef34b53597a0618f4bc966f07218abf5 29765 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-1to3"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xxh3-len-1to3" ["buf" "len"] [1 :let "c1" [2 :call "eve.hamt-util/ubyte" [3 :var "buf"] [4 :const 0]] [5 :let "c2" [6 :call "eve.hamt-util/ubyte" [7 :var "buf"] [8 :op "quot" ["box" "box"] [9 :var "len"] [10 :const 2]]] [11 :let "c3" [12 :call "eve.hamt-util/ubyte" [13 :var "buf"] [14 :op "dec" ["box"] [15 :var "len"]]] [16 :let "combinedl" [17 :any "no-axiom vs.core/num-mod"] [18 :let "combinedh" [19 :call "eve.hamt-util/rotl32" [20 :call "eve.hamt-util/bswap32" [21 :var "combinedl"]] [22 :const 13]] [23 :let "bitflipl" [24 :call "eve.hamt-util/xor32" [25 :call "eve.hamt-util/s32" [26 :const 0]] [27 :call "eve.hamt-util/s32" [28 :const 4]]] [29 :let "bitfliph" [30 :call "eve.hamt-util/xor32" [31 :call "eve.hamt-util/s32" [32 :const 8]] [33 :call "eve.hamt-util/s32" [34 :const 12]]] [35 :any "vector-items"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

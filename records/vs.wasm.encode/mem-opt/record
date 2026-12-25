@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/mem-opt
 source src/vs/wasm/encode.vs
 span sha256:87d09ce7c98d846fba933153212ebf6abc6a9511289fb7f48b00ff372759b4c0 936
-module fn fn.wasm sha256:f64856e17626c0fc34ee2135d9c56774b4b3aed246355643d852b8818663f86f 1973 kind=1
+module fn fn.wasm sha256:2b76c5e19c15f8cc96096c4582728f3a2ccf22a479b53da33fd672a953c11e77 1967 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "values-equal"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/mem-opt" ["form" "n" "k"] [1 :let "c" [2 :call "vs.compiler-utils/form-count" [3 :var "form"]] [4 :loop [["i" [5 :any "no-axiom +"]]] [6 :if [7 :any "no-axiom >="] [8 :const nil] [9 :let "x" [10 :call "vs.compiler-utils/form-nth" [11 :var "form"] [12 :var "i"]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.compiler-utils/form-nth" [16 :var "form"] [17 :any "no-axiom inc"]] [18 :if [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :recur [26 :any "no-axiom +"]] [27 :if [28 :let "and__0" [29 :any "no-axiom ="] [30 :if [31 :var "and__0"] [32 :any "no-axiom symbol?"] [33 :var "and__0"]]] [34 :recur [35 :any "no-axiom +"]] [36 :call "vs.wasm.encode/refuse!" [37 :any "str of other than a text and a raw number"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

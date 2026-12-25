@@ -2,7 +2,7 @@ vs-record 1
 name clo-b1bca201d7db6b81
 source vendor/eve/src/eve/retire.cljc
 span sha256:9f3d297b47f74851f5bd0f5ec42c367e561015a1fc6ff6d51653c9fa14f95f54 453
-module clo-b1bca201d7db6b81 clo-b1bca201d7db6b81.wasm sha256:8bfa8b523d38c3cf720f21d2196684dcb8bad52677b8b928ac020d02f73c0363 3716 kind=1 cid=clo-b1bca201d7db6b81 capc=2 argc=2 arity=68
+module clo-b1bca201d7db6b81 clo-b1bca201d7db6b81.wasm sha256:0c40a7300008ff438ab1ea356497083d0d0eb5b437b4885f89683617d21799d4 3732 kind=1 cid=clo-b1bca201d7db6b81 capc=2 argc=2 arity=68
 leaf clo-b1bca201d7db6b81 0 "nth"
 leaf clo-b1bca201d7db6b81 1 "number?"
 leaf clo-b1bca201d7db6b81 2 "vs.core/rt-lng-bits"
@@ -18,7 +18,8 @@ leaf clo-b1bca201d7db6b81 11 "\x02:ref"
 leaf clo-b1bca201d7db6b81 12 "identical?"
 leaf clo-b1bca201d7db6b81 13 "\x02:val"
 leaf clo-b1bca201d7db6b81 14 "\x02:vblock"
-leaf clo-b1bca201d7db6b81 15 "vs.core/rt-conj-door"
-leaf clo-b1bca201d7db6b81 16 "vs.core/prog--conj!--2"
+leaf clo-b1bca201d7db6b81 15 "vs.core/rt-vec-lit"
+leaf clo-b1bca201d7db6b81 16 "vs.core/rt-conj-door"
+leaf clo-b1bca201d7db6b81 17 "vs.core/prog--conj!--2"
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/stop-logging!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:5e0dd3527a918fea59d1c6e91ca8e56126c4b5234b4d69dcaaaf4f6e3b0cfdf5 271
-module meta meta.wasm sha256:0f672fa24a5aa62b9d4d7c6fcace27b9b42ff5d5984ea561121dc23e8b61a2e8 964 kind=0
+module meta meta.wasm sha256:356a636f086eac259af37fb79f3815b77a1dbe6758dc31d644ff8514b0e323bc 948 kind=0
 module fn fn.wasm sha256:2f34f86c5807023abd45e7f85d71f3fb1971d18d0175205fb2e580288ab372b7 1011 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/stop-logging!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/stop-logging!" ["sio"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

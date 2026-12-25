@@ -3,14 +3,14 @@ name eve.thread.pool/Pool--vs-shape
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:4ad6b2c611cb25e399a41a96ed3618c436ef99ee86afb6b8f242a5cbd4778771 54
 order 1
-module value value.wasm sha256:30443c4a578492fc2c5770a255c8b9bb14f017b76387dc73e83e05cff95b5ed5 732 kind=2
+module value value.wasm sha256:62b26ff297ce553b074139ba4573d0de0696068aacd066b25fb67b81b5c5612d 846 kind=2
 module meta meta.wasm sha256:24a498d9c1707207bf8a2d5516cf8d6ef0502e5ecd842e56d30904be32b94776 495 kind=0
-module meta.1 meta.1.wasm sha256:e50d282ed1d1342c8014a99f4423fcfddee30fb3e73ede585d159b990a51ef1e 868 kind=0
-module meta.2 meta.2.wasm sha256:4a952ed054505ca74a8e3248b564a570e960b9fc6f2c6215a964331e8f1fb63a 856 kind=0
-module meta.3 meta.3.wasm sha256:e73bf1cd2198782fdea620bf0bce6ac44e2aaaef04a6337dfc507ef8fb7a251a 922 kind=0
-module meta.4 meta.4.wasm sha256:a2b42515c8cf24a44b1a54e6653c84d54fc8dc5516c387047c7aa6c442791442 668 kind=0
+module meta.1 meta.1.wasm sha256:c4bf5b05623d8e692615b118c9e4431146a4f1b1c0f4e49b859483833dac0417 965 kind=0
+module meta.2 meta.2.wasm sha256:f99bdcf5ddfb92780537e915e40ae4e4f02dbd3a7ff8ef2a22b53a284ff83d37 953 kind=0
+module meta.3 meta.3.wasm sha256:9c5cefcdafd186120661fe32a27771fe7e40f65da2663f7d0916a1e2f1dab061 1027 kind=0
+module meta.4 meta.4.wasm sha256:47bf7a09ec33d4235b5b0330ef38496b9ced202233567d5541377700026fdad3 759 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:00c262e7db31bf2bdc1781907ab42039f5c44af3d870d2f433c9dfa70cfd090c 745 kind=0
+module meta.6 meta.6.wasm sha256:66702f62721b84b59d8f3a527337d2bf039ab3136f2135781321fd117600a6b1 729 kind=0
 leaf value 0 "eve.thread.pool/Pool--vs-shape"
 leaf value 1 "eve.thread.pool/Pool"
 leaf value 2 "name"
@@ -20,10 +20,13 @@ leaf value 5 "size"
 leaf value 6 "cell"
 leaf value 7 "state"
 leaf value 8 "opts"
-leaf value 9 "eve.thread.pool/Pool--vs-mat"
-leaf value 10 "make-fn-value"
-leaf value 11 "vs.core/prog-h-rec-shape!"
-leaf value 12 "vs.core/rt-def-set!"
+leaf value 9 "vs.core/rt-ds-lit"
+leaf value 10 "vs.core/rt-ds-put"
+leaf value 11 "vs.core/rt-vec-ds"
+leaf value 12 "eve.thread.pool/Pool--vs-mat"
+leaf value 13 "make-fn-value"
+leaf value 14 "vs.core/prog-h-rec-shape!"
+leaf value 15 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.pool/Pool--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -43,10 +46,13 @@ leaf meta.1 12 "\x01size"
 leaf meta.1 13 "\x01cell"
 leaf meta.1 14 "\x01state"
 leaf meta.1 15 "\x01opts"
-leaf meta.1 16 "vs.core/rt-vec-lit"
-leaf meta.1 17 "list"
-leaf meta.1 18 "merge"
-leaf meta.1 19 "vs.core/prog-h-def-meta!"
+leaf meta.1 16 "vs.core/rt-ds-lit"
+leaf meta.1 17 "vs.core/rt-ds-put"
+leaf meta.1 18 "vs.core/rt-vec-ds"
+leaf meta.1 19 "vs.core/rt-vec-lit"
+leaf meta.1 20 "list"
+leaf meta.1 21 "merge"
+leaf meta.1 22 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.thread.pool/->Pool"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -63,10 +69,13 @@ leaf meta.2 12 "\x01size"
 leaf meta.2 13 "\x01cell"
 leaf meta.2 14 "\x01state"
 leaf meta.2 15 "\x01opts"
-leaf meta.2 16 "vs.core/rt-vec-lit"
-leaf meta.2 17 "list"
-leaf meta.2 18 "merge"
-leaf meta.2 19 "vs.core/prog-h-def-meta!"
+leaf meta.2 16 "vs.core/rt-ds-lit"
+leaf meta.2 17 "vs.core/rt-ds-put"
+leaf meta.2 18 "vs.core/rt-vec-ds"
+leaf meta.2 19 "vs.core/rt-vec-lit"
+leaf meta.2 20 "list"
+leaf meta.2 21 "merge"
+leaf meta.2 22 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.thread.pool/Pool--vs-new-ext"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf meta.3 2 "\x02:ns"
@@ -85,10 +94,13 @@ leaf meta.3 14 "\x01state"
 leaf meta.3 15 "\x01opts"
 leaf meta.3 16 "\x01m__vsrec"
 leaf meta.3 17 "\x01e__vsrec"
-leaf meta.3 18 "vs.core/rt-vec-lit"
-leaf meta.3 19 "list"
-leaf meta.3 20 "merge"
-leaf meta.3 21 "vs.core/prog-h-def-meta!"
+leaf meta.3 18 "vs.core/rt-ds-lit"
+leaf meta.3 19 "vs.core/rt-ds-put"
+leaf meta.3 20 "vs.core/rt-vec-ds"
+leaf meta.3 21 "vs.core/rt-vec-lit"
+leaf meta.3 22 "list"
+leaf meta.3 23 "merge"
+leaf meta.3 24 "vs.core/prog-h-def-meta!"
 leaf meta.4 0 " vs-record "
 leaf meta.4 1 "eve.thread.pool/Pool"
 leaf meta.4 2 "lookup-value"
@@ -101,7 +113,10 @@ leaf meta.4 8 "\x02:size"
 leaf meta.4 9 "\x02:cell"
 leaf meta.4 10 "\x02:state"
 leaf meta.4 11 "\x02:opts"
-leaf meta.4 12 "vs.core/rt-var-set!"
+leaf meta.4 12 "vs.core/rt-ds-lit"
+leaf meta.4 13 "vs.core/rt-ds-put"
+leaf meta.4 14 "vs.core/rt-vec-ds"
+leaf meta.4 15 "vs.core/rt-var-set!"
 leaf meta.5 0 "vs.core/prog-h-pr-install!"
 leaf meta.6 0 "eve.thread.pool/map->Pool"
 leaf meta.6 1 "vs.core/rt-var-of-fn"
@@ -122,4 +137,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/Pool--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

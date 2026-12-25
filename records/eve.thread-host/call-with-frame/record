@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread-host/call-with-frame
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:eaef92f3ab5bc04588893e080441d696fd2a9ff7f7a4927d154d0d0eed901211 57
-module meta meta.wasm sha256:fc6f5c4c197836e90309d57fd0a63faf705efa949f6eb77ee33c523259f95438 771 kind=0
+module meta meta.wasm sha256:ffbc2471a52df74854e1b5fa2bc4c309cb53a4dc16c410731e5d8abdede90fe7 754 kind=0
 module fn fn.wasm sha256:df51e7f9a8767ad8d127f348c9e615095540dd275d6e7002bbd70068cb5ae1cb 472 kind=1 arity=66
 leaf meta 0 "eve.thread-host/call-with-frame"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread-host/call-with-frame" ["frame" "f"] [1 :any "no-axiom with-bindings*"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

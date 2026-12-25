@@ -3,7 +3,7 @@ name eve.net.edwards/E-SQRT-BE
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:bcbf158050f63f0b205468dbb9b614e6e1515a242e51aaa126f95d9c9c9c5119 159
 module value value.wasm sha256:2dd3e3bb56a25372fde7a0bde693654bc9af69260d9c35bbe0f31ce5ae4f853a 549 kind=2
-module meta meta.wasm sha256:1410a5ffb32496bf6627647f4aec1475556b4d831e7558843cafd003b735496d 814 kind=0
+module meta meta.wasm sha256:9b97bf25782643cbd8d665ca73f425878c6ec720c2adbb07759be15f70a926cb 804 kind=0
 leaf value 0 "eve.net.edwards/E-SQRT-BE"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "repeat"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.edwards/E-SQRT-BE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

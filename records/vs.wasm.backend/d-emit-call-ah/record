@@ -2,49 +2,38 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-ah
 source src/vs/wasm/backend.vs
 span sha256:888f338663e31f9ec08d5feca7272bc32393cf0128614cabca60b8021ea4704f 831
-module fn fn.wasm sha256:0f0fe29c94b2776d2a9996f0b1405911299044c6d0a33ce4a65f504ee9d5c898 2173 kind=1
-module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:fec9d6ea81cb3c5bb71b57d103ec7f06e990060e4206fbbe89c99db34a2d23d0 1462 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
+module fn fn.wasm sha256:6e82ef4832b4438cc8574061f1203f2662f5db5224226f1d5ac43fd0d9217e7d 1232 kind=1
+module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:a30f172360f8e711d856a970a2ac72d01915653dc7c7ef0038a24c40a25de02e 483 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-ah-locals"
 leaf fn 2 "identity"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit-wasm/-ACCB-TK"
-leaf fn 5 "lookup-value"
-leaf fn 6 "count"
-leaf fn 7 "fn"
-leaf fn 8 "vs.jit-wasm/ir-get"
-leaf fn 9 "slot"
-leaf fn 10 "vs.wasm.backend/d-emit-self-call"
-leaf fn 11 "vs.wasm.backend/d-emit-call"
-leaf fn 12 "vs.jit-wasm/w5-ah-mark-env"
-leaf fn 13 "clo-b609b10e5d9bc972"
-leaf fn 14 "vs.compiler-utils/form-range"
-leaf fn 15 "vs.compiler-utils/pair-form"
-leaf fn 16 "vs.compiler-utils/pair-mt"
-leaf fn 17 "vs.wasm.backend/d-rel-all"
-leaf fn 18 "\x01wasm\x00do"
-leaf fn 19 "vs.compiler-utils/form-conj"
-leaf fn 20 "vs.compiler-utils/dsl-list*"
-leaf fn 21 "vs.compiler-utils/pair"
+leaf fn 3 "vs.jit-wasm/-vcount"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/call-self-slot"
+leaf fn 6 "vs.wasm.backend/d-emit-self-call"
+leaf fn 7 "vs.wasm.backend/d-emit-call"
+leaf fn 8 "vs.jit-wasm/w5-ah-mark-env"
+leaf fn 9 "clo-b609b10e5d9bc972"
+leaf fn 10 "vs.compiler-utils/form-range"
+leaf fn 11 "vs.compiler-utils/pair-form"
+leaf fn 12 "vs.compiler-utils/pair-mt"
+leaf fn 13 "vs.wasm.backend/d-rel-all"
+leaf fn 14 "\x01wasm\x00do"
+leaf fn 15 "vs.compiler-utils/form-conj"
+leaf fn 16 "vs.compiler-utils/dsl-list*"
+leaf fn 17 "vs.compiler-utils/pair"
 leaf clo-b609b10e5d9bc972 0 "\x01wasm\x00set!"
-leaf clo-b609b10e5d9bc972 1 "values-equal"
-leaf clo-b609b10e5d9bc972 2 "vs.jit-wasm/-ACCB-TK"
-leaf clo-b609b10e5d9bc972 3 "lookup-value"
-leaf clo-b609b10e5d9bc972 4 "greater-or-equal"
-leaf clo-b609b10e5d9bc972 5 "vs.jit-wasm/emit-gap"
-leaf clo-b609b10e5d9bc972 6 "nth"
-leaf clo-b609b10e5d9bc972 7 "l"
-leaf clo-b609b10e5d9bc972 8 "str"
-leaf clo-b609b10e5d9bc972 9 "vs.reader-host/sym"
-leaf clo-b609b10e5d9bc972 10 "vs.compiler-utils/dsl-list3"
-inline vs.jit-wasm/-vcount
-inline vs.jit-wasm/-vnth
+leaf clo-b609b10e5d9bc972 1 "vs.jit-wasm/-vnth"
+leaf clo-b609b10e5d9bc972 2 "l"
+leaf clo-b609b10e5d9bc972 3 "str"
+leaf clo-b609b10e5d9bc972 4 "vs.reader-host/sym"
+leaf clo-b609b10e5d9bc972 5 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-call-plain
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-call-ah" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "idxs" [5 :call "vs.jit-wasm/w5-ah-locals" [6 :var "mb"] [7 :var "node"] [8 :var "env"]] [9 :let "n" [10 :call "vs.jit-wasm/-vcount" [11 :var "idxs"]] [12 :if [13 :any "no-axiom ="] [14 :call "vs.wasm.backend/d-emit-call-plain" [15 :var "cx"] [16 :var "node"] [17 :var "env"]] [18 :let "r" [19 :call "vs.wasm.backend/d-emit-call-plain" [20 :var "cx"] [21 :var "node"] [22 :call "vs.jit-wasm/w5-ah-mark-env" [23 :var "mb"] [24 :var "node"] [25 :var "env"] [26 :var "idxs"]]] [27 :let "zeros" [28 :call "vs.compiler-utils/form-range" [29 :var "n"] [30 :fn []]] [31 :let "f" [32 :call "vs.wasm.backend/d-rel-all" [33 :var "cx"] [34 :var "env"] [35 :var "idxs"] [36 :call "vs.compiler-utils/pair-form" [37 :var "r"]] [38 :call "vs.compiler-utils/pair-mt" [39 :var "r"]]] [40 :call "vs.compiler-utils/pair" [41 :call "vs.compiler-utils/dsl-list*" [42 :any "op quote"] [43 :call "vs.compiler-utils/form-conj" [44 :var "zeros"] [45 :var "f"]]] [46 :call "vs.compiler-utils/pair-mt" [47 :var "r"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

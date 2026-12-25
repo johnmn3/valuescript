@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-ops
 source src/vs/analyzer.vs
 span sha256:69385c3cf2b1878cffc000d2f3d0cc33d425f3b9110bcf87d67a22566111efbf 99
-module value value.wasm sha256:c0cefadc4d9fd054e739d6010e96390777a8a5a800d66ffceb2c5fd3307c2554 490 kind=2
+module value value.wasm sha256:3da3e46a3ade69b99cf4ebbc2afad0d8c3e15b7dea57821a688febd41a44b43c 591 kind=2
 leaf value 0 ":add"
 leaf value 1 ":sub"
 leaf value 2 ":mul"
@@ -15,9 +15,12 @@ leaf value 8 ":min"
 leaf value 9 ":inc"
 leaf value 10 ":dec"
 leaf value 11 ":neg"
+leaf value 12 "vs.core/rt-ds-lit"
+leaf value 13 "vs.core/rt-ds-put"
+leaf value 14 "vs.core/rt-vec-ds"
 type 1 [:tuple :string :string :string :string :string :string :string :string :string :string :string :string]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-ops" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

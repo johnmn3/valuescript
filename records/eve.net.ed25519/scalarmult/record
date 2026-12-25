@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/scalarmult
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:936036f4142be9517f14430cf8874512e3b4a03cd6ac4fd4bfa49d06cb8351b9 465
-module meta meta.wasm sha256:116df142a25b071babf511729c667e5f1d215e309f9af23fc0c488a060c7b2fe 866 kind=0
-module fn fn.wasm sha256:8ce8578e459d22999ab0bdb91cd419a3806bcad0ddef3f0c0aa4bd8fc7da6f2a 2218 kind=1 arity=66
+module meta meta.wasm sha256:f12a9feed6cd9c54607ffd08e83b45f1dd1cbeae0b4893a62c561671ad66193b 850 kind=0
+module fn fn.wasm sha256:b9e926c90fe91c1556283160106b062568abd14d9ce33913fa5e2f959adc9cd1 2224 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,24 +26,25 @@ leaf fn 0 "eve.net.ed25519/down"
 leaf fn 1 "eve.net.ed25519/gf0"
 leaf fn 2 "lookup-value"
 leaf fn 3 "eve.net.ed25519/gf1"
-leaf fn 4 "first"
-leaf fn 5 "vs.core/num-quot"
-leaf fn 6 "vs.core/rt-nth-door"
-leaf fn 7 "vs.core/prog--nth--2"
-leaf fn 8 "eve.net.u64/POW2"
-leaf fn 9 "vs.core/num-mod"
-leaf fn 10 "identity"
-leaf fn 11 "clo-a3ca0dd325544173"
-leaf fn 12 "mapv"
-leaf fn 13 "clo-cdb90948b5f7f07b"
-leaf fn 14 "nth"
-leaf fn 15 "vs.core/num-sub"
-leaf fn 16 "eve.net.ed25519/fmul"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "eve.net.ed25519/D2"
-leaf fn 19 "rest"
-leaf fn 20 "clo-baea02fc4934edf3"
-leaf fn 21 "clo-5aaa1c1a2e5fe677"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "first"
+leaf fn 6 "vs.core/num-quot"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "eve.net.u64/POW2"
+leaf fn 10 "vs.core/num-mod"
+leaf fn 11 "identity"
+leaf fn 12 "clo-a3ca0dd325544173"
+leaf fn 13 "mapv"
+leaf fn 14 "clo-cdb90948b5f7f07b"
+leaf fn 15 "nth"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "eve.net.ed25519/fmul"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "eve.net.ed25519/D2"
+leaf fn 20 "rest"
+leaf fn 21 "clo-baea02fc4934edf3"
+leaf fn 22 "clo-5aaa1c1a2e5fe677"
 inline eve.net.ed25519/bit
 inline eve.net.ed25519/padd
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:arity "mapv" 3]]]]]
@@ -51,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/scalarmult" ["q" "s"] [1 :loop [["is" [2 :call "eve.net.ed25519/down" [3 :const 256]]] ["p" [4 :any "vector-items"]] ["q'1" [5 :var "q"]]] [6 :let "if_let__0" [7 :any "no-axiom first"] [8 :if [9 :var "if_let__0"] [10 :let "i" [11 :var "if_let__0"] [12 :let "b" [13 :call "eve.net.ed25519/bit" [14 :var "s"] [15 :var "i"]] [16 :let "p1" [17 :any "no-axiom mapv"] [18 :let "q1" [19 :any "no-axiom mapv"] [20 :let "q2" [21 :call "eve.net.ed25519/padd" [22 :var "q1"] [23 :var "p1"]] [24 :let "p2" [25 :call "eve.net.ed25519/padd" [26 :var "p1"] [27 :var "p1"]] [28 :recur [29 :any "no-axiom rest"] [30 :any "no-axiom mapv"] [31 :any "no-axiom mapv"]]]]]]]] [32 :var "p"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

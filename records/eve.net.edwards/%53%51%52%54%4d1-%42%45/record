@@ -3,7 +3,7 @@ name eve.net.edwards/SQRTM1-BE
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:72ce13912290a0c8773fb4107c010ffda2498893deacb674501e944c5ea75be2 63
 module value value.wasm sha256:654cddc17948b76ecfc4df13b86ee4836f705d9e31dd8e8211d01d2341991011 573 kind=2
-module meta meta.wasm sha256:713704b438adc674d180ad32f295ab320f4c615fe9f0bbcb2c37c35fb4221fd0 698 kind=0
+module meta meta.wasm sha256:14804166180ab1a10e118327d276ad8b47aad11addafa0f1b761d728960e3808 688 kind=0
 leaf value 0 "eve.net.edwards/SQRTM1-BE"
 leaf value 1 "eve.net.ed25519/SQRTM1"
 leaf value 2 "lookup-value"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.edwards/SQRTM1-BE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

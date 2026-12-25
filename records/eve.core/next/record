@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/next
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:aa5dcafae06e1ad4f7fca7a3ad3043edcdce5b0e1550901b8777c55b520d3c6e 49
-module meta meta.wasm sha256:347a0a9c3f707b972646c9750213e545804f245d3a73311494caa8e755880b50 718 kind=0
+module meta meta.wasm sha256:1c214beefb11ca53c0e3e7d6c82f8e7d797528090999d1809e29467455e5964d 702 kind=0
 module value value.wasm sha256:49911161e0fc5f51dcd365ccc95418b0390ee55986ffc41fa95296174e5fe5c2 505 kind=2
-module meta.1 meta.1.wasm sha256:25b32bc81a3ab4e0ab54aac30b6a54b05aeafe43af540c783f24decc4ba13bff 675 kind=0
+module meta.1 meta.1.wasm sha256:933b76fa299415ba4baca240bb5dc7ccb02c547625822444d3ef658e993b8257 665 kind=0
 module fn fn.wasm sha256:62af376fed1e40cd67cf212098a446e52d1e170215b4862833408f31f8e99f53 797 kind=1 arity=65
 leaf meta 0 "eve.core/next"
 leaf meta 1 "vs.core/rt-var-of"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/next" ["coll"] [1 :any "no-axiom clojure.core/next"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

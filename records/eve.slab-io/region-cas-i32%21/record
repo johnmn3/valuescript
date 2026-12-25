@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/region-cas-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:11d2e6bb3428c3e4e22758df12759e08947af59c64a4dbb7f48b6e6926a17dcb 192
-module meta meta.wasm sha256:361c90c5e773c5273356d49c734e9abf01eed50af626fbe62819e718acde6434 798 kind=0
+module meta meta.wasm sha256:18d83cc2da35a60020076c57fa03f8356bca82ac0d4c3088edbaad07e5f4c87a 781 kind=0
 module fn fn.wasm sha256:d7600d4f7a9d13e9f3affa97647ea77cd32b10ab6fed9de367eeef510f9d97fd 1374 kind=1 arity=68
 leaf meta 0 "eve.slab-io/region-cas-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/region-cas-i32!" ["r" "off" "expected" "desired"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/cas-i32!" [4 :op "+" ["box" "box"] [5 :var "r"] [6 :var "off"]] [7 :any "no-axiom vs.core/num-uint"] [8 :any "no-axiom vs.core/num-uint"]] [9 :call "eve.mem/-cas-i32!" [10 :var "r"] [11 :var "off"] [12 :var "expected"] [13 :var "desired"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

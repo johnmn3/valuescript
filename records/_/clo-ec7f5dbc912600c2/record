@@ -1,0 +1,12 @@
+vs-record 1
+name clo-ec7f5dbc912600c2
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+module clo-ec7f5dbc912600c2 clo-ec7f5dbc912600c2.wasm sha256:74e6d7faaeef8fdbc748c22a8581314b0476f0492c3d5e81e25f1f0451cce1cf 567 kind=1 cid=clo-ec7f5dbc912600c2 capc=0 argc=1 arity=65
+leaf clo-ec7f5dbc912600c2 0 "\x02:state"
+leaf clo-ec7f5dbc912600c2 1 "get"
+leaf clo-ec7f5dbc912600c2 2 "java.util.AbstractMap/-clear"
+leaf clo-ec7f5dbc912600c2 3 "make-fn-value"
+leaf clo-ec7f5dbc912600c2 4 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

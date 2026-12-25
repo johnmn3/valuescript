@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/check-symbol-len!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:3994448332ea1959463e26f1f17ac892bf22cecd7182f6c2cd6b9be855912dd5 396
-module meta meta.wasm sha256:b070e33319186ace6633f25a747c80e36df53645cb62b87d233504ee976bffac 1054 kind=0
+module meta meta.wasm sha256:9f6e924ff9d39b87f63331e301aef63c15de2beed8c4a1e9e76d7f24d9149f10 1037 kind=0
 module fn fn.wasm sha256:31da9662e30aedfb9d614a4b2361c300165bdd460c87c22637ec24893ca258c1 1038 kind=1 arity=66
 leaf meta 0 "eve.codec/check-symbol-len!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/check-symbol-len!" ["v" "n"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

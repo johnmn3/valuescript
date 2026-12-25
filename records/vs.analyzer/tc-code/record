@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/tc-code
 source src/vs/analyzer.vs
 span sha256:8ef686c71876e165907667264aedc6e6b6d38e5121942cbcf7e1fb4405edf2b1 212
-module fn fn.wasm sha256:f57bc9ae7dc71f80171b3bb3ee02ebf8a422c655a7a849b79ac06f4f10e0067c 2728 kind=1
+module fn fn.wasm sha256:ae110be75d7b710f788bfc010ef1e27343531be9ce2629fff825cafa27cef7b8 2752 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "int"
@@ -10,6 +10,7 @@ leaf fn 3 "vs.analyzer/f1-core-head?"
 leaf fn 4 "long"
 leaf fn 5 "values-equal"
 leaf fn 6 ".charAt"
+leaf fn 7 "vs.core/rt-vec-lit"
 inline vs.analyzer/tc-chat?
 inline vs.analyzer/zh-core?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :nil [:tuple [:any [:no-summary "form-nth"]]]]]]]
@@ -17,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/tc-code" ["x" "s" "locals" "ns"] [1 :if [2 :if [3 :let "or__0" [4 :call "vs.analyzer/zh-core?" [5 :var "x"] [6 :const :other] [7 :var "locals"] [8 :var "ns"]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "vs.analyzer/zh-core?" [13 :var "x"] [14 :const :other] [15 :var "locals"] [16 :var "ns"]]]] [17 :any "no-axiom ="] [18 :const :other]] [19 :if [20 :call "vs.analyzer/tc-chat?" [21 :any "no-axiom form-nth"] [22 :var "s"]] [23 :any "vector-items"] [24 :const nil]] [25 :const nil]]]
 cost none :callee 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

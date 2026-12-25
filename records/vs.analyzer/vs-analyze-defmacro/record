@@ -30,9 +30,9 @@ leaf fn 23 "vs.analyzer/accumulator-4"
 leaf fn 24 "vs.analyzer/vs-analyze"
 inline vs.analyzer/kw-map-form
 inline vs.analyzer/user-def-meta?
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:or :nil :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-analyze-defmacro" ["form" "scope" "ns" "opts"] [1 :let "_m" [2 :any "no-axiom reset!"] [3 :let "pk" [4 :any "no-axiom deref"] [5 :let "pf" [6 :any "no-axiom deref"] [7 :let "k" [8 :if [9 :call "vs.analyzer/user-def-meta?" [10 :var "ns"]] [11 :const :other] [12 :const nil]] [13 :let "_" [14 :any "no-axiom reset!"] [15 :let "_'1" [16 :any "no-axiom reset!"] [17 :let "r" [18 :call "vs.analyzer/vs-analyze" [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-4" [21 :call "vs.analyzer/reader-symbol" [22 :const :other]] [23 :call "vs.analyzer/mx-defmacro!" [24 :var "form"] [25 :var "ns"]] [26 :any "no-axiom form-nth"] [27 :call "vs.analyzer/make-list" [28 :call "vs.analyzer/accumulator-2" [29 :call "vs.analyzer/reader-symbol" [30 :const :other]] [31 :any "no-axiom form-nth"]]]]] [32 :var "scope"] [33 :var "ns"] [34 :var "opts"]] [35 :any "op do"]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

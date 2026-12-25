@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/mul128
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:b51a7da3429b58469a4177fd04674c6e45a2429081e5411efcbb0dd08c08f61c 870
-module meta meta.wasm sha256:80af4c23f832c282c41b980860385ed6884c5e397c89f735e9c53fe5bb74bd03 955 kind=0
-module fn fn.wasm sha256:127c590c7b706f5e37055adb078618b74da908bf25280c318317866e59800bf0 1865 kind=1 arity=66
+module meta meta.wasm sha256:a4f22ce210a6e6016cb7ff9a1662483f524899e23ee9d8b879017b6d67d0b614 939 kind=0
+module fn fn.wasm sha256:1b76127788dc71f5b186bd7abcce035684dad55407b4532480996aba70774c7b 1940 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/mul128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,24 +28,27 @@ leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-mod"
 leaf fn 2 "vs.core/num-quot"
-leaf fn 3 "identity"
-leaf fn 4 "clo-67abf29851170c4a"
-leaf fn 5 "range"
-leaf fn 6 "reduce"
-leaf fn 7 "transient"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/rt-nth-door"
-leaf fn 10 "vs.core/prog--nth--2"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/rt-conj-door"
-leaf fn 13 "vs.core/prog--conj!--2"
-leaf fn 14 "persistent!"
-leaf fn 15 "conj"
-leaf fn 16 "vs.core/num-mul"
-leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "identity"
+leaf fn 5 "clo-67abf29851170c4a"
+leaf fn 6 "vs.core/rt-ds-lit"
+leaf fn 7 "vs.core/rt-ds-put"
+leaf fn 8 "vs.core/rt-vec-ds"
+leaf fn 9 "range"
+leaf fn 10 "reduce"
+leaf fn 11 "transient"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/prog--nth--2"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.core/rt-conj-door"
+leaf fn 17 "vs.core/prog--conj!--2"
+leaf fn 18 "persistent!"
+leaf fn 19 "conj"
+leaf fn 20 "vs.core/num-mul"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple [:tuple [:any :ambiguous] [:any :ambiguous]] [:tuple [:any :ambiguous] [:any :ambiguous]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/mul128" ["sbvp__f1325364900_0_0" "sbvp__f1325364900_0_1"] [1 :let "vec__0" [2 :var "sbvp__f1325364900_0_0"] [3 :let "sbvp__f1325364900_0_0_0" [4 :any "no-axiom clojure.core/nth"] [5 :let "sbvp__f1325364900_0_0_1" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "sbvp__f1325364900_0_1"] [9 :let "sbvp__f1325364900_0_1_0" [10 :any "no-axiom clojure.core/nth"] [11 :let "sbvp__f1325364900_0_1_1" [12 :any "no-axiom clojure.core/nth"] [13 :let "sbv__f1325364900_1_0_0" [14 :var "sbvp__f1325364900_0_0_0"] [15 :let "sbv__f1325364900_1_0_1" [16 :var "sbvp__f1325364900_0_0_1"] [17 :let "ah" [18 :var "sbv__f1325364900_1_0_0"] [19 :let "al" [20 :var "sbv__f1325364900_1_0_1"] [21 :let "sbv__f1325364900_1_2_0" [22 :var "sbvp__f1325364900_0_1_0"] [23 :let "sbv__f1325364900_1_2_1" [24 :var "sbvp__f1325364900_0_1_1"] [25 :let "bh" [26 :var "sbv__f1325364900_1_2_0"] [27 :let "bl" [28 :var "sbv__f1325364900_1_2_1"] [29 :loop [["sbv__f1325364900_1_0_0'1" [30 :var "sbv__f1325364900_1_0_0"]] ["sbv__f1325364900_1_0_1'1" [31 :var "sbv__f1325364900_1_0_1"]] ["sbv__f1325364900_1_2_0'1" [32 :var "sbv__f1325364900_1_2_0"]] ["sbv__f1325364900_1_2_1'1" [33 :var "sbv__f1325364900_1_2_1"]]] [34 :let "ah'1" [35 :var "sbv__f1325364900_1_0_0'1"] [36 :let "al'1" [37 :var "sbv__f1325364900_1_0_1'1"] [38 :let "bh'1" [39 :var "sbv__f1325364900_1_2_0'1"] [40 :let "bl'1" [41 :var "sbv__f1325364900_1_2_1'1"] [42 :let "av" [43 :any "vector-items"] [44 :let "bv" [45 :any "vector-items"] [46 :let "cols" [47 :any "no-axiom reduce"] [48 :let "limbs" [49 :loop [["i" [50 :const 0]] ["carry" [51 :const 0]] ["out" [52 :op "vector" []]]] [53 :if [54 :any "op < on a non-number"] [55 :let "v" [56 :op "+" ["raw" "raw"] [57 :let "r__gdf1325364900_3" [58 :any "no-axiom vs.core/rt-nth-door"] [59 :if [60 :any "no-axiom vs.core/rt-same?"] [61 :any "no-axiom vs.core/prog--nth--2"] [62 :var "r__gdf1325364900_3"]]] [63 :var "carry"]] [64 :recur [65 :any "op inc on a non-number"] [66 :op "quot" ["raw" "raw"] [67 :var "v"] [68 :const 65536]] [69 :let "t__tdf1325364900_4" [70 :var "out"] [71 :let "x__tdf1325364900_4" [72 :any "no-axiom vs.core/num-mod"] [73 :op "conj" ["any" "any"] [74 :var "t__tdf1325364900_4"] [75 :var "x__tdf1325364900_4"]]]]]] [76 :op "conj" ["any" "raw"] [77 :var "out"] [78 :var "carry"]]]] [79 :any "vector-items"]]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

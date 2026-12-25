@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/stop-requested?
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:0495b7432934849506da8ab0e01f6c16858f77bb0892fcffbc2871c226febdfd 39
-module meta meta.wasm sha256:10e64a5d176e7e18acc1c156ab40e2b26b82e94a905ac2919ecc711e0e918abe 738 kind=0
+module meta meta.wasm sha256:d932976d7e238a1f277094d12e730d972365a61f5acac4c7a81ed2d0788bdac3 722 kind=0
 module fn fn.wasm sha256:a148228775728c4dcb58955aa3923e8350f618b24591e8f199df8c81d0b1858f 734 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/stop-requested?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/stop-requested?" [] [1 :let "c__gdf1989896309_0" [2 :any "no-axiom deref"] [3 :let "r__gdf1989896309_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1989896309_0"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

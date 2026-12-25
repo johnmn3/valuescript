@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh64-avalanche
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:07cfee1e5304fec910b569473d42f9ff614e35fbc57cfa0fcd675394681132a3 194
-module meta meta.wasm sha256:40fbaf282b76427bbbb05fbaa433d89ee4cf94975744d89f49f0df143756fad3 810 kind=0
-module fn fn.wasm sha256:900a92c3ee85b486ea38e53de86a039cda65e09be61e0dc9d076587f3263f5de 5570 kind=1 arity=65
+module meta meta.wasm sha256:8fb1f07bfb5c088d11c10fc53521b78b7a908094e1f942653f64571059e8d49c 793 kind=0
+module fn fn.wasm sha256:fd1b3a7a30343be99ee1dc640029cb8c59bbcf806d02d6842fd1ed39ec9dbef0 5558 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh64-avalanche"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,9 +31,9 @@ leaf fn 7 "vs.core/num-quot"
 leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "vs.core/num-mul"
 leaf fn 10 "vs.core/num-add"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "identity"
-leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "identity"
 leaf fn 14 "eve.hamt-util/prime64-2"
 leaf fn 15 "eve.hamt-util/mul128"
 leaf fn 16 "second"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xxh64-avalanche" ["h"] [1 :let "h'1" [2 :call "eve.hamt-util/xor64" [3 :var "h"] [4 :call "eve.hamt-util/shr64" [5 :var "h"] [6 :const 33]]] [7 :let "h'2" [8 :call "eve.hamt-util/mul64" [9 :var "h'1"] [10 :any "op var"]] [11 :let "h'3" [12 :call "eve.hamt-util/xor64" [13 :var "h'2"] [14 :call "eve.hamt-util/shr64" [15 :var "h'2"] [16 :const 29]]] [17 :let "h'4" [18 :call "eve.hamt-util/mul64" [19 :var "h'3"] [20 :any "op var"]] [21 :let "h'5" [22 :call "eve.hamt-util/xor64" [23 :var "h'4"] [24 :call "eve.hamt-util/shr64" [25 :var "h'4"] [26 :const 32]]] [27 :var "h'5"]]]]]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

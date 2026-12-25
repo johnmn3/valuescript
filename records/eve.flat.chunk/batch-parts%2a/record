@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/batch-parts*
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d83f7cca2a90804cdd66dbc87d10662bd702170a4f40df93ffbc507d01b30857 404
-module meta meta.wasm sha256:52dad3af048d7b869ac7bbbd5b717172ad67d244aa497a2f588c721c9b3817fc 954 kind=0
+module meta meta.wasm sha256:1086027816b9dd75f341acba2a08aa09e9576d7bffb73978d83d313e6c575156 934 kind=0
 module value value.wasm sha256:ce99f5af5bd063681d85b752c6361e2311ed24f424e33e093205b4f60847ecd6 522 kind=2
-module meta.1 meta.1.wasm sha256:4d1c23e1943edd6ea0773fb60bc1ced288b480cec6f925f3eae9e94e1f4d58c1 706 kind=0
-module fn fn.wasm sha256:0260e85118ee6fa4db517cfe2888cc478eb172e6d51667c255a5755118cec4b2 4503 kind=1 arity=66
+module meta.1 meta.1.wasm sha256:790195a7e2fa80703ea71979c1cc7a5ec20752a92d66b13dfa36707a6b142fd1 696 kind=0
+module fn fn.wasm sha256:ad9044317c72d174f68598aaf89c8745d338c3b29dc953c3d386ebb9401f7623 4604 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-parts*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,22 +51,25 @@ leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "binary-ubyte"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "nth"
-leaf fn 9 "vs.core/num-inc"
-leaf fn 10 "\x02:shape"
-leaf fn 11 "\x02:n"
-leaf fn 12 "\x02:cols-pos"
-leaf fn 13 "\x02:cols"
-leaf fn 14 "vector"
-leaf fn 15 "identity"
-leaf fn 16 "clo-b497b13cf6ede66c"
-leaf fn 17 "delay*"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "vs.core/num-long"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "nth"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "\x02:shape"
+leaf fn 12 "\x02:n"
+leaf fn 13 "\x02:cols-pos"
+leaf fn 14 "\x02:cols"
+leaf fn 15 "vector"
+leaf fn 16 "identity"
+leaf fn 17 "clo-b497b13cf6ede66c"
+leaf fn 18 "delay*"
+leaf fn 19 "vs.core/rt-ds-lit"
+leaf fn 20 "vs.core/rt-ds-put"
+leaf fn 21 "vs.core/rt-kvmap-ds"
+leaf fn 22 "vs.core/num-long"
 inline eve.flat-io/varint
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/batch-parts*" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "b" [5 :any "no-axiom vs.core/rt-field"] [6 :let "vec__0" [7 :call "eve.flat-io/varint" [8 :var "b"] [9 :op "inc" ["box"] [10 :var "off'1"]]] [11 :let "s" [12 :any "no-axiom clojure.core/nth"] [13 :let "p" [14 :any "no-axiom clojure.core/nth"] [15 :let "vec__0'1" [16 :call "eve.flat-io/varint" [17 :var "b"] [18 :var "p"]] [19 :let "n" [20 :any "no-axiom clojure.core/nth"] [21 :let "p'1" [22 :any "no-axiom clojure.core/nth"] [23 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

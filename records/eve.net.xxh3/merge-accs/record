@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.xxh3/merge-accs
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:601fc6a644d34b46c19a4256dcf1e00419a9e2ad9a92d1e8c7ea0e1c2e74c892 275
-module meta meta.wasm sha256:e2a0ebd2902f0a65ceea0668aa721dd6080c202bf5b3b61ba127fd98d51e35e0 829 kind=0
+module meta meta.wasm sha256:6963fb839a7426f7213d019600bd1f34c6a90f09df4a080661e4f713fe301424 813 kind=0
 module fn fn.wasm sha256:93a2a2d815cd5a4fa6b322184270aba755d0e1c56e020788004ff72ca5d50251 641 kind=1 arity=67
 leaf meta 0 "eve.net.xxh3/merge-accs"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/merge-accs" ["acc" "so" "start"] [1 :call "eve.net.xxh3/avalanche" [2 :any "no-axiom reduce"]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

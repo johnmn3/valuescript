@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/f64s->bytes-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:af3308cd18e245e5cf458fd128b67fbc621c3548e756158f416172025db80563 153
-module meta meta.wasm sha256:2a23b8ba2ee41379e388f669234718d25526ab62984c388bd7d9c7e4380f8a29 747 kind=0
+module meta meta.wasm sha256:f9b4242fdd6d7a86874226cffe35c0dff9713fee1a04940029bbe3f97f9fb8d5 731 kind=0
 module fn fn.wasm sha256:90a8c6ae30d4e86296d4ad1bcffee905a7e615dfad689b86bf99e401aa5b87f5 4159 kind=1 arity=65
 leaf meta 0 "eve.encoding/f64s->bytes-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/f64s->bytes-le" ["da"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "b" [4 :any "no-axiom clojure.core/byte-array"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

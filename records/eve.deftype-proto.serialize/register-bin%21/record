@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.serialize/register-bin!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:6d60c2110c3a58829cc3fe4242027ca59f9d0369109ce6cd449f48eb8d31c350 44
-module meta meta.wasm sha256:cb20f40921cb0db62bd5ece7dda981cf158bc26094453d2247706ec1547cb76c 774 kind=0
+module meta meta.wasm sha256:33d29448da96bd7efdba5a24149b33af6724ee355211a6174313b6cb57d1a044 758 kind=0
 module fn fn.wasm sha256:aecf6e2d47e45f44fbfb640c346d0d2d5aacc48eff6be667fa57560c3ecb876c 683 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/register-bin!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.serialize/register-bin!" ["m"] [1 :let "r__rdf318556713_0" [2 :any "no-axiom vs.core/rt-reset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--reset!--2"] [6 :var "r__rdf318556713_0"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

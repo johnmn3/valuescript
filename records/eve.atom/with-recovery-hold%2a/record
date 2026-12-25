@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/with-recovery-hold*
 source vendor/eve/src/eve/atom.cljc
 span sha256:0c2fc12da320e24b4715f73277d82284fe205065fdc245fa771ecc772df8f8b4 1402
-module meta meta.wasm sha256:e70b8bc527e6ffaaaeb6b38a6fd3f646b3026d589987080b9c3e6a2360ebf81e 1323 kind=0
+module meta meta.wasm sha256:d10a5c4f476d493e4e94a8beb84449ad316b5b244430700e2fa62dafb90414f1 1306 kind=0
 module fn fn.wasm sha256:aceb8eb6875eae6d1a54725f7864adf84ae6de04beb824a425c673e4359a6450 2860 kind=1 arity=66
 leaf meta 0 "eve.atom/with-recovery-hold*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -66,4 +66,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/with-recovery-hold*" ["root-r" "f"] [1 :if [2 :any "no-axiom not"] [3 :call "eve.mem/-with-file-lock" [4 :var "root-r"] [5 :any "op var"] [6 :fn []]] [7 :loop [] [8 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

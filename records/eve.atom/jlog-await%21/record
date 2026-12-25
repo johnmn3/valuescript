@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/jlog-await!
 source vendor/eve/src/eve/atom.cljc
 span sha256:001d7fe4a116d4d5fc4f113cb16576fcca39ee60a501799d1226c96d1abfff48 359
-module meta meta.wasm sha256:ddddd7c6e4f9f7decf2bf48a67d31fbf7e09228e6deb2b538b857caccd34b545 1023 kind=0
+module meta meta.wasm sha256:b13914528de1fa5f6e42959f2d8ae53768ec9ee9367ff19157c941a6a1f17fd0 1006 kind=0
 module fn fn.wasm sha256:c71f88e5b2406aa26cc6859d2a3b83088a0d46268c7dee874feed2383b9411c9 5576 kind=1 arity=66
 leaf meta 0 "eve.atom/jlog-await!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-await!" ["ds" "seq"] [1 :call "eve.jlog/await-durable!" [2 :let "c__gdf1492067811_0" [3 :let "r__gdf1492067811_1" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1492067811_1"]]] [9 :let "r__gdf1492067811_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1492067811_0"]]]] [15 :var "seq"] [16 :call "eve.atom/jlog-stale?" [17 :let "r__gdf1492067811_2" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf1492067811_2"]]]] [23 :any "op var"] [24 :fn []]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

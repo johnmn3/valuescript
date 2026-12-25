@@ -3,7 +3,7 @@ name eve.types/self-call->eve-core
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:d39fa7e532648bdfcd49b479735834e7d35a598e3daed59c8151b3edf53e7f9d 686
 module value value.wasm sha256:6a2626162c3731df0f62c1e1bd0e17a0093dd015255a7aa09d3fcd8470efdd7a 1350 kind=2
-module meta meta.wasm sha256:80fc61ae8eb8123ab41761ca6ec9109e2148a0f33b5347a806eba33af2db31b1 892 kind=0
+module meta meta.wasm sha256:3f1665ac0bb73d6917ce5d5d91366ef2bbe513f472e1fa26561e33d2c72091ac 882 kind=0
 leaf value 0 "eve.types/self-call->eve-core"
 leaf value 1 "\x01seq"
 leaf value 2 "\x01count"
@@ -66,4 +66,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.types/self-call->eve-core" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

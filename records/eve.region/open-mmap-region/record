@@ -2,7 +2,7 @@ vs-record 1
 name eve.region/open-mmap-region
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:3c42d09bd522bb969cb56b7e098a1b11f68838758ca0fe116bc7011c53a08d60 609
-module meta meta.wasm sha256:5c0c494407a0601d311b23985d2158032895173f43b629757f1a31fa0851b8ae 1172 kind=0
+module meta meta.wasm sha256:c9814a352a27a4b75a1c539f33639ba10c29ddddb29d3de06efa21ae159d336d 1155 kind=0
 module fn fn.wasm sha256:4fd9d2f2d128ea883f5d8c1da098d6066d583353a43a574f634523f33495e9d5 503 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:2b3e1a1f176c2843e3058fb7dab35aaec6d90b49bd439edf32a7d0bdf5c3372d 1039 kind=1 arity=67
 leaf meta 0 "eve.region/open-mmap-region"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.region/open-mmap-region" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -3,7 +3,7 @@ name eve.deftype-proto.data/SLAB_HDR_BLOCK_SIZE
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:8187e1886aed6e1f5e89f3494ec41e57652d807329bdd4b0c9038f9fc6b57641 35
 module value value.wasm sha256:d75fda31c296d744f74f696ce8adbb7ea505970f4d39b0e4af4f4239c9b56590 480 kind=2
-module meta meta.wasm sha256:8ba21b0fd03b675b62ad288510cea9e8b7b19066fd4ff3a906588402a0b7cc14 730 kind=0
+module meta meta.wasm sha256:3b2ad12e0a72867ee3444ff0fad32001d8a06f1d611603fd878b7d1710248567 720 kind=0
 leaf value 0 "eve.deftype-proto.data/SLAB_HDR_BLOCK_SIZE"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/SLAB_HDR_BLOCK_SIZE"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/SLAB_HDR_BLOCK_SIZE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

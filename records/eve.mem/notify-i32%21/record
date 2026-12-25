@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/notify-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:85d9467f10aa0a87001d1ac2c94cf12ba21b438e21d58e3b1df524a47d90eeb8 75
-module meta meta.wasm sha256:c7c9f22dd5943bdd36f5fef593aa0cd5a54cd92522fb0b33fdabdb8ec3c9147f 762 kind=0
+module meta meta.wasm sha256:e9e8aa281621d59ac53f4b1f49b2350680e76f5ca0ac21c50ac9f71624e9bc69 745 kind=0
 module fn fn.wasm sha256:7420762cf8df567962cb1b2c08baf8ae16ec1053b569d8e003224d665d074d8a 560 kind=1 arity=67
 leaf meta 0 "eve.mem/notify-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/notify-i32!" ["r" "byte-off" "n"] [1 :call "eve.mem/-notify-i32!" [2 :var "r"] [3 :var "byte-off"] [4 :var "n"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

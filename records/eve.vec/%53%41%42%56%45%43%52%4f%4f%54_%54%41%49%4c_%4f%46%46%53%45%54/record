@@ -3,7 +3,7 @@ name eve.vec/SABVECROOT_TAIL_OFFSET
 source vendor/eve/src/eve/vec.cljc
 span sha256:1bfaf7c11329ca1a83432cd9a49b9dcc97c8599713be9f8bb6bd3fceb2468b1e 39
 module value value.wasm sha256:f28ca72a83b4e8c0583abed8d671342d7fb7ecf2eefa4ff726db3c75eafa96b5 468 kind=2
-module meta meta.wasm sha256:8998afcafad9a1689782800c50f50262b4b6d59357410faadc622b0560910dbb 706 kind=0
+module meta meta.wasm sha256:642ea7bca889ea81a70f386da28ff15ef9eeadabdcd723c05bef0ab79eda89b4 696 kind=0
 leaf value 0 "eve.vec/SABVECROOT_TAIL_OFFSET"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.vec/SABVECROOT_TAIL_OFFSET"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/SABVECROOT_TAIL_OFFSET" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

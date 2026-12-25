@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-rand-next" [] [1 :let "s0" [2 :any "no-axiom vs.core/rt-var-find"] [3 :let "s" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "no-axiom vs.core/prog-h-rand-seed"] [7 :var "s0"]] [8 :let "x" [9 :any "no-axiom vs.core/rt-seqat"] [10 :let "t" [11 :any "no-axiom vs.core/prog--bit-xor--2"] [12 :let "w" [13 :any "no-axiom vs.core/rt-seqat"] [14 :let "w2" [15 :any "no-axiom vs.core/prog--bit-xor--2"] [16 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

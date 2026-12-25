@@ -11,9 +11,9 @@ leaf fn 4 "js-obj"
 leaf fn 5 "*command-line-args*"
 leaf fn 6 "vs.analyzer-scope/nsc-import-get"
 leaf fn 7 "vs.jit-wasm/w5-intrinsic-callee?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/w5-intrinsic-callee?"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/unresolved-served?" ["ns" "nm" "head?"] [1 :let "or__0" [2 :any "no-axiom string-starts-with?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom ="] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom not"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "and__0" [32 :var "head?"] [33 :if [34 :var "and__0"] [35 :call "vs.jit-wasm/w5-intrinsic-callee?" [36 :var "nm"]] [37 :var "and__0"]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,18 +2,19 @@ vs-record 1
 name vs.core/prog--promise--0
 source src/vs/core.vs
 span sha256:50e8ec2070804b42936c52b3d7d8488176ef746fce944aa3964d44431bb26fab 746
-module fn fn.wasm sha256:0cf5118e0374c2f5073ec883a565ae581a7ae7635a6458d08ca87fbe6415bacb 624 kind=1
+module fn fn.wasm sha256:ae9e6332efdc625497a74066b12fd48725b7d02099483db776cd789d120dd02c 646 kind=1
 module clo-1adb2f2dd53a0562 clo-1adb2f2dd53a0562.wasm sha256:e1d7f8a40428471d8ab4b3695faa6f26a8c35491704a9463062f7433109bf791 425 kind=1 cid=clo-1adb2f2dd53a0562 capc=1 argc=2
 leaf fn 0 "vs.core/rt-nil"
-leaf fn 1 "vs.core/rt-atom-new"
-leaf fn 2 "vs.core/rt-map0"
-leaf fn 3 "kind"
-leaf fn 4 "promise"
-leaf fn 5 "vs.core/rt-passoc"
-leaf fn 6 "vs.core/rt-atom-meta-set!"
-leaf fn 7 "identity"
-leaf fn 8 "clo-1adb2f2dd53a0562"
-leaf fn 9 "vs.core/rt-vfn"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.core/rt-atom-new"
+leaf fn 3 "vs.core/rt-map0"
+leaf fn 4 "kind"
+leaf fn 5 "promise"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "vs.core/rt-atom-meta-set!"
+leaf fn 8 "identity"
+leaf fn 9 "clo-1adb2f2dd53a0562"
+leaf fn 10 "vs.core/rt-vfn"
 leaf clo-1adb2f2dd53a0562 0 "vs.core/rt-seqkind"
 leaf clo-1adb2f2dd53a0562 1 "vs.core/rt-seqat"
 leaf clo-1adb2f2dd53a0562 2 "vs.core/prog-h-promise-deliver"
@@ -23,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--promise--0" [] [1 :let "c" [2 :any "no-axiom vs.core/prog-h-promise-atom"] [3 :any "no-axiom vs.core/rt-vfn"]]]
 cost none :any 2
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

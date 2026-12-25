@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/cljs-translate-protocol
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:7aa0630a95fd136c462b46f029e4ba4d8cbbc417b4f89450bfa0c4235153568f 1831
 order 1
-module fn fn.wasm sha256:171eb36a5204741d7ea38bc1e5751c4073f76662a5659f007bad3798b57ab455 3118 kind=1 arity=65
+module fn fn.wasm sha256:8dc1a0c404097acc73c39d6beb93a10b31d219c3781cf3affa70cbcb14a3953c 3112 kind=1 arity=65
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:protocol"
@@ -15,10 +15,10 @@ leaf fn 7 "eve.deftype-proto.proto-map/jvm->cljs"
 leaf fn 8 "lookup-value"
 leaf fn 9 "vs.core/rt-same?"
 leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "\x02:clj-only?"
-leaf fn 12 "\x02:marker?"
-leaf fn 13 "\x02:cljs-proto"
-leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "\x02:clj-only?"
+leaf fn 13 "\x02:marker?"
+leaf fn 14 "\x02:cljs-proto"
 leaf fn 15 "clo-029dbe052aeb9205"
 leaf fn 16 "keep"
 leaf fn 17 "\x02:split?"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.vocab/cljs-translate-protocol" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "protocol" [9 :let "r__gdf1282473627_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1282473627_0"]]] [15 :let "methods" [16 :let "r__gdf1282473627_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1282473627_1"]]] [22 :let "mapping" [23 :call "eve.deftype-proto.proto-map/lookup" [24 :var "protocol"]] [25 :if [26 :any "no-axiom not"] [27 :any "vector-items"] [28 :if [29 :let "r__gdf1282473627_2" [30 :any "no-axiom vs.core/rt-get-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--get--2"] [34 :var "r__gdf1282473627_2"]]] [35 :op "vector" []] [36 :if [37 :let "r__gdf1282473627_3" [38 :any "no-axiom vs.core/rt-get-door"] [39 :if [40 :any "no-axiom vs.core/rt-same?"] [41 :any "no-axiom vs.core/prog--get--2"] [42 :var "r__gdf1282473627_3"]]] [43 :any "vector-items"] [44 :let "translated" [45 :any "no-axiom keep"] [46 :if [47 :let "r__gdf1282473627_5" [48 :any "no-axiom vs.core/rt-get-door"] [49 :if [50 :any "no-axiom vs.core/rt-same?"] [51 :any "no-axiom vs.core/prog--get--2"] [52 :var "r__gdf1282473627_5"]]] [53 :let "by-proto" [54 :if [55 :op "identical?" ["any" "any"] [56 :any "no-axiom clojure.core/deref"] [57 :any "op var"]] [58 :let "b--vs-c9" [59 :var "translated"] [60 :any "no-axiom vs.core/prog-h-c9-site"]] [61 :any "op call"]] [62 :any "no-axiom mapv"]] [63 :let "map__0'2" [64 :if [65 :op "identical?" ["any" "any"] [66 :any "no-axiom clojure.core/deref"] [67 :any "op var"]] [68 :let "b--vs-c9'1" [69 :var "translated"] [70 :any "no-axiom vs.core/prog-h-c9-site"]] [71 :any "op call"]] [72 :let "map__0'3" [73 :if [74 :any "no-axiom clojure.core/seq?"] [75 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [76 :var "map__0'2"]] [77 :let "overridden" [78 :let "c__gdf1282473627_20" [79 :var "map__0'3"] [80 :let "k__gdf1282473627_20" [81 :const :other] [82 :let "r__gdf1282473627_20" [83 :any "no-axiom vs.core/rt-get-door"] [84 :if [85 :any "no-axiom vs.core/rt-same?"] [86 :any "no-axiom vs.core/prog--get--2"] [87 :var "r__gdf1282473627_20"]]]]] [88 :let "normal" [89 :let "c__gdf1282473627_21" [90 :var "map__0'3"] [91 :let "k__gdf1282473627_21" [92 :const :other] [93 :let "r__gdf1282473627_21" [94 :any "no-axiom vs.core/rt-get-door"] [95 :if [96 :any "no-axiom vs.core/rt-same?"] [97 :any "no-axiom vs.core/prog--get--2"] [98 :var "r__gdf1282473627_21"]]]]] [99 :let "result" [100 :if [101 :any "no-axiom seq"] [102 :any "vector-items"] [103 :op "vector" []]] [104 :any "no-axiom into"]]]]]]]]]]]]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

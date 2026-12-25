@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/cas!
 source vendor/eve/src/eve/array.cljc
 span sha256:58b16e32b28a1a47c1883e7b869bc8015e6d311b2d91bf55d2c6f48e5ee6f0ba 272
-module meta meta.wasm sha256:1045937606209b86e0284b9ca9c096b09f6e3f9b7246936b311246bc8e608345 901 kind=0
+module meta meta.wasm sha256:e83f0843f05eed6ef086eb4a195e3375e9f5666ad05dd6091090a774e728f31a 884 kind=0
 module fn fn.wasm sha256:5ff40b241e738dda1c4d346a4515e804d7e7dfd1f1dd5698e3bfeb01abc7c0a7 2323 kind=1 arity=68
 leaf meta 0 "eve.array/cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/cas!" ["arr" "idx" "expected" "new-val"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

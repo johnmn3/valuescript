@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bytes/unhex
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:ffb0250574c833c2d8cad7298ff6e14f0bfc9f387ba042234f260f18189680b5 189
-module meta meta.wasm sha256:43591f40a835493606b7fe8964fedde2031cae6b63b10ddd45d92d1713f94a9b 884 kind=0
+module meta meta.wasm sha256:a4fd25d886872517038c3ef9150d92a5d83e499c44e38f5329126395278ea38d 868 kind=0
 module fn fn.wasm sha256:d8d02536047afa2ff999ce6371c4e5744865e28e5572529a6652c305252d435b 1179 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/unhex"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/unhex" ["s"] [1 :if [2 :any "op var"] [3 :call "eve.net.bytes/of-host" [4 :call "eve.encoding/hex->bytes" [5 :var "s"]]] [6 :call "eve.net.bytes/unhex-portable" [7 :var "s"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

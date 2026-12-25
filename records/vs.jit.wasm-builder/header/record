@@ -2,11 +2,14 @@ vs-record 1
 name vs.jit.wasm-builder/header
 source src/vs/jit/wasm_builder.vs
 span sha256:e0f1697a0b9725093689074928a119dd349d2c39be1593a75ab1e8e18804af7d 85
-module fn fn.wasm sha256:f34aa65444f2a8a00d0fafd0e8df256ed3a7ae78acd90ba504ebfbef057371aa 421 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-bytes"
+module fn fn.wasm sha256:7424287c7d78346b928c05c62d6f080c0c6f4045ac6b27ac5a19be4a687258fb 514 kind=1
+leaf fn 0 "vs.core/rt-ds-lit"
+leaf fn 1 "vs.core/rt-ds-put"
+leaf fn 2 "vs.core/rt-vec-ds"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-bytes"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.wasm-builder/header" ["mb"] [1 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [2 :var "mb"] [3 :any "vector-items"]]]
 cost none :any 3
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

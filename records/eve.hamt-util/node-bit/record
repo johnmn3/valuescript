@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/node-bit
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:d2d9ac24a71df5a35b4234565f741acf12f25d7337b4a941930eadd7d3d750e6 824
-module meta meta.wasm sha256:8a9ca0b99f7db3cff6f541925262bf735c50eb6137e9692f348762df235ecc21 1561 kind=0
+module meta meta.wasm sha256:fad6cbfa52dc488388ac05b7344347902917d15942589fc950adf08cbe391f7d 1557 kind=0
 module fn fn.wasm sha256:eb86e5513b7d9e76c19bb99371a1d803b2a5f8ff267c8e49289c2613d48dbdcb 2626 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/node-bit"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -23,9 +23,10 @@ leaf meta 15 "with-meta"
 leaf meta 16 "\x01nbm"
 leaf meta 17 "\x01kh"
 leaf meta 18 "\x01shift"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-vec-lit"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-long"
 inline eve.hamt-util/bitpos
@@ -35,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/node-bit" ["dbm" "nbm" "kh" "shift"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

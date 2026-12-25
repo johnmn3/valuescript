@@ -7,7 +7,7 @@ module value value.wasm sha256:f5e6d5eac14d8b1d873aa7dad8a4fa4d5bb6535000a8a8dc5
 module meta meta.wasm sha256:c4d83bd54dc422fb4c926bbb61a300783cef4c2b312fd434534837122c24c488 519 kind=0
 module meta.1 meta.1.wasm sha256:81225d4e7050f14a99a1cb2ad21bef7c0e40db7609842b20fa0dd346707a095e 616 kind=0
 module meta.2 meta.2.wasm sha256:3096ee3ebdba85355dbd96127d4a5a9ee6f5f2b9873e1f112b73dd8945a65591 582 kind=0
-module meta.3 meta.3.wasm sha256:181b881efc67cf3dab3080be6cbc59e2ddfa5dc208a6aedea7abb0f6c021cfd2 767 kind=0
+module meta.3 meta.3.wasm sha256:c2d916990e8e99b3c4ebe2afd0058091978c832612dc98f9a1393a83688f6288 751 kind=0
 leaf value 0 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -3,7 +3,7 @@ name eve.codec/KW_CACHE_MAX
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:bdfaa54a89a98b4aac4cda3c1bd610348b1067e8d4a319dfc795b63f0682ffd0 41
 module value value.wasm sha256:3aa199ac79ec0bf395a83f273da147d45fbdd6a4b810626158442188fff43b15 461 kind=2
-module meta meta.wasm sha256:68e4209feacf857842da357ba9ac2cb3a1f9dacb5406356c75fa7d7a36cc8cf2 715 kind=0
+module meta meta.wasm sha256:7ef089258427d27db3e7fd76816f5a36daadddcf5e3e712d2b947441456b1106 705 kind=0
 leaf value 0 "eve.codec/KW_CACHE_MAX"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.codec/KW_CACHE_MAX"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/KW_CACHE_MAX" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/control
 source src/vs/meter/schedule.vs
 span sha256:91a441e3b97a5506daada4509f995a0f0db370c03e5c60c1c0fa2478718d991e 430
-module value value.wasm sha256:5cb66ed32c672e6075d9f4cc165a7c047be0977475163a145c67f55198c91b49 916 kind=2
+module value value.wasm sha256:eb3a88693df4c512ede2063c563a9bf3d6f2f256f5c8d34736dc8c5e3b8ef08b 1037 kind=2
 leaf value 0 "unreachable"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "nop"
@@ -26,9 +26,12 @@ leaf value 19 "return_call_ref"
 leaf value 20 "try_table"
 leaf value 21 "br_on_null"
 leaf value 22 "br_on_non_null"
+leaf value 23 "vs.core/rt-ds-lit"
+leaf value 24 "vs.core/rt-ds-put"
+leaf value 25 "vs.core/rt-vec-ds"
 type 1 [:tuple [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/control" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

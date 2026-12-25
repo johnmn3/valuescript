@@ -2,7 +2,7 @@ vs-record 1
 name eve.guard/materialize
 source vendor/eve/src/eve/guard.clj
 span sha256:840bba8864e53248a0518a5ee1e84d083b38a7e9a4346c08755c5b19423c0b0a 124
-module meta meta.wasm sha256:8634aca3b6a38e7502d9e3ac0ef5ccf319b8f90d04bbeae8a81c3770ae0ec860 862 kind=0
+module meta meta.wasm sha256:9e96c4060b8dedc079a4b2ff1807980dbbf761a4209ed51cc9177c6fcb0389c4 846 kind=0
 module fn fn.wasm sha256:361279ae8a51b0441aab6c929bf87b894c5c99393a34a5049a24fda0df9a15cd 460 kind=1 arity=65
 leaf meta 0 "eve.guard/materialize"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.guard/materialize" ["x"] [1 :call "eve.deftype-proto.data/eve->clj" [2 :var "x"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

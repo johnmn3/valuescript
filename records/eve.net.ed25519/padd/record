@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/padd
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:50a332fc3b9696236b03b530c07bef2c5cf7277fdee0e92b3000905f853e5b71 399
-module meta meta.wasm sha256:b777906cc84b536c27031a68327f4cbc5ca2f9d72c52f07fd0780d9f18cbf8f5 967 kind=0
-module fn fn.wasm sha256:cc74d4835e7b786ae571508bee767864d4b94d9a90624e4dbd80e7b6d693dfda 947 kind=1 arity=66
+module meta meta.wasm sha256:f113b013130a7a644a4cb16e97a9b7c07f0e9d7db2dd779b840f02f8b912cf23 951 kind=0
+module fn fn.wasm sha256:1c1b2fcea91424366bdcfcae828c0fa4c1cca1ee037441f270d4a7ba84724119 965 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/padd"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,6 +35,7 @@ leaf fn 3 "mapv"
 leaf fn 4 "eve.net.ed25519/fmul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.net.ed25519/D2"
+leaf fn 7 "vs.core/rt-vec-lit"
 inline eve.net.ed25519/fadd
 inline eve.net.ed25519/fsub
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:any :ambiguous] [:any :ambiguous]]]]]
@@ -42,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/padd" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "p0" [4 :any "no-axiom clojure.core/nth"] [5 :let "p1" [6 :any "no-axiom clojure.core/nth"] [7 :let "p2" [8 :any "no-axiom clojure.core/nth"] [9 :let "p3" [10 :any "no-axiom clojure.core/nth"] [11 :let "vec__0'1" [12 :var "p__1"] [13 :let "q0" [14 :any "no-axiom clojure.core/nth"] [15 :let "q1" [16 :any "no-axiom clojure.core/nth"] [17 :let "q2" [18 :any "no-axiom clojure.core/nth"] [19 :let "q3" [20 :any "no-axiom clojure.core/nth"] [21 :let "a" [22 :call "eve.net.ed25519/fmul" [23 :call "eve.net.ed25519/fsub" [24 :var "p1"] [25 :var "p0"]] [26 :call "eve.net.ed25519/fsub" [27 :var "q1"] [28 :var "q0"]]] [29 :let "b" [30 :call "eve.net.ed25519/fmul" [31 :call "eve.net.ed25519/fadd" [32 :var "p0"] [33 :var "p1"]] [34 :call "eve.net.ed25519/fadd" [35 :var "q0"] [36 :var "q1"]]] [37 :let "c" [38 :call "eve.net.ed25519/fmul" [39 :call "eve.net.ed25519/fmul" [40 :var "p3"] [41 :var "q3"]] [42 :any "op var"]] [43 :let "d" [44 :let "d'1" [45 :call "eve.net.ed25519/fmul" [46 :var "p2"] [47 :var "q2"]] [48 :call "eve.net.ed25519/fadd" [49 :var "d'1"] [50 :var "d'1"]]] [51 :let "e" [52 :call "eve.net.ed25519/fsub" [53 :var "b"] [54 :var "a"]] [55 :let "f" [56 :call "eve.net.ed25519/fsub" [57 :var "d"] [58 :var "c"]] [59 :let "g" [60 :call "eve.net.ed25519/fadd" [61 :var "d"] [62 :var "c"]] [63 :let "h" [64 :call "eve.net.ed25519/fadd" [65 :var "b"] [66 :var "a"]] [67 :any "vector-items"]]]]]]]]]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

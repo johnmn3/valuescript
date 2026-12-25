@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/affine->point
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:32f982a16175c49bfc3d1f037f8f8d8f3670f8b8372b8f061973e3132eb7bee7 179
-module meta meta.wasm sha256:784f77a381996b010dec7989a40d6098227c2d05da6ec22339a8eb5fad34c9cc 934 kind=0
-module fn fn.wasm sha256:7fdb3559da1c286fc85e07af33cb096579e6d74fa0bd8044b6b006a4ce27107e 919 kind=1 arity=66
+module meta meta.wasm sha256:a98254b99823e817470a95a638b90baff2df414164a16ca93b923bb53655a92d 918 kind=0
+module fn fn.wasm sha256:ea9f54eb3cc90db647ce1bb91e76c2e161881c94ebb3b18422cd120657bb947f 937 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/affine->point"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,10 +36,11 @@ leaf fn 6 "eve.net.ell2/P-BE"
 leaf fn 7 "eve.net.ed25519/unpack25519"
 leaf fn 8 "eve.net.ed25519/fmul"
 leaf fn 9 "eve.net.ed25519/gf1"
+leaf fn 10 "vs.core/rt-vec-lit"
 inline eve.net.ell2/finv
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long] [:any :ambiguous]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.ell2/affine->point" ["modpow" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "xn" [4 :any "no-axiom clojure.core/nth"] [5 :let "xd" [6 :any "no-axiom clojure.core/nth"] [7 :let "yn" [8 :any "no-axiom clojure.core/nth"] [9 :let "yd" [10 :any "no-axiom clojure.core/nth"] [11 :let "x" [12 :call "eve.net.ed25519/fmul" [13 :var "xn"] [14 :call "eve.net.ell2/finv" [15 :var "modpow"] [16 :var "xd"]]] [17 :let "y" [18 :call "eve.net.ed25519/fmul" [19 :var "yn"] [20 :call "eve.net.ell2/finv" [21 :var "modpow"] [22 :var "yd"]]] [23 :any "vector-items"]]]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

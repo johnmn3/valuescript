@@ -2,18 +2,19 @@ vs-record 1
 name vs.wasm.encode/vec-bytes
 source src/vs/wasm/encode.vs
 span sha256:756150705ad999d7760eb161c45679b5e60401eaac35c7f5fb26127a6914553b 139
-module fn fn.wasm sha256:cd75594a5e09ecbdacec584f89c89fef4dc17d593ea296f3cc5c36fe3a7eafea 1175 kind=1
+module fn fn.wasm sha256:84527f9ad9f226ca8be263bef5c60f06ab92a42ee66142fc7b769563024c802a 1199 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.wasm.encode/od-uleb"
-leaf fn 2 "nth"
-leaf fn 3 "conj"
-leaf fn 4 "vs.core/rt-supersede"
-leaf fn 5 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 6 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "nth"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+leaf fn 6 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 7 "vs.wasm.encode/__vs-rt-strput"
 inline vs.wasm.encode/bcat
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj t1 t2 t3] [:Counted t0] [:Counted t1] [:Counted t4] [:Join [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]] t3 t1] [:Seqable t0 t2] [:Seqable t1 t4]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/vec-bytes" ["items"] [1 :call "vs.wasm.encode/bcat" [2 :loop [["i" [3 :const 0]] ["v" [4 :any "vector-items"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom inc"] [9 :any "conj-receiver"]] [10 :var "v"]]]]]
 cost none :any 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

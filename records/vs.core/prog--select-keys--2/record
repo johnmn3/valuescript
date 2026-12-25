@@ -7,9 +7,9 @@ leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/flat-promote"
 leaf fn 2 "vs.core/prog-h-coll-select-keys"
 leaf fn 3 "vs.core/rt-meta-carry"
-type 1 [:fn [[[:any :recursive-type] [:any :call-any]] [:any [:no-summary "vs.core/rt-meta-carry"]]]]
+type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-meta-carry"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--select-keys--2" ["m0" "ks0"] [1 :let "m" [2 :if [3 :any "no-axiom vs.core/rt-map?"] [4 :var "m0"] [5 :any "no-axiom vs.core/flat-promote"]] [6 :any "no-axiom vs.core/rt-meta-carry"]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -3,7 +3,7 @@ name eve.net.edwards/P-BE
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:2a28a6364a0609f9b07f87993172ff633da68b2935cb826d24baefa800c8f9a9 132
 module value value.wasm sha256:9115a1422e6773b78fdb501babda8126ba5798b7f76fd1fc5cd7a2a74036b163 545 kind=2
-module meta meta.wasm sha256:a568d4b9c8c05c829d080535b9135569efaca0ff15222ebbf64d36dc86482632 782 kind=0
+module meta meta.wasm sha256:fb50cbe8d675fbd6a5c7b67874bf1f185bea1238bd8e0f526d6df3d8e38719cc 772 kind=0
 leaf value 0 "eve.net.edwards/P-BE"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "repeat"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.edwards/P-BE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

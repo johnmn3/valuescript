@@ -3,7 +3,7 @@ name eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:4e8780a8fe21e1d7f421974da2fb8e558b21432d548984f6c7062d984ce70002 37
 module value value.wasm sha256:bdd804d09f3d168b50699d43a9f416c2d4532fb3efcb9a90e1aa52f0eef566c7 482 kind=2
-module meta meta.wasm sha256:72485226c18d874bdd1be4504b74ad0ec2153c8dff87b1ecc29bbe2322ea5ec7 734 kind=0
+module meta meta.wasm sha256:741ef46f1b5f48fa0655156ffc23e8b73cddea859cc7914496c4c112e95209eb 724 kind=0
 leaf value 0 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

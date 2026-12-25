@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Double/shortest-digits
 source src/java/lang/Double.vs
 span sha256:9320d8425a4ab703b3ca6aff60c90e2f097995b382a191bab924d98601ffa3d6 1100
-module fn fn.wasm sha256:3a9756e1c12d8edce8163be2124e7fa97fdf03c3d9508ecd0ed9703a66034130 2755 kind=1 arity=65
+module fn fn.wasm sha256:b325b8e137df01cfe5337f23551b8c861fa205f99dbd05dd3a39ac641f624f67 2777 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "e"
 leaf fn 2 "clojure.string/index-of"
@@ -18,9 +18,10 @@ leaf fn 11 "0"
 leaf fn 12 "values-equal"
 leaf fn 13 "greater-than"
 leaf fn 14 "clojure.string/ends-with?"
+leaf fn 15 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t1] [:Join t1 t0 t2]] [:fn [[t0] [:tuple :string [:any [:arity "-" 3]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Double/shortest-digits" ["d"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "epos" [4 :let "or__0" [5 :call "clojure.string/index-of" [6 :var "s"] [7 :const :other]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :call "clojure.string/index-of" [12 :var "s"] [13 :const :other]]]] [14 :let "mant" [15 :if [16 :any "no-axiom nil?"] [17 :var "s"] [18 :any "no-axiom subs"]] [19 :let "ex" [20 :if [21 :any "no-axiom nil?"] [22 :const 0] [23 :let "t" [24 :any "no-axiom subs"] [25 :any "no-axiom parse-long"]]] [26 :let "dot" [27 :call "clojure.string/index-of" [28 :var "mant"] [29 :const :other]] [30 :let "ip" [31 :if [32 :any "no-axiom nil?"] [33 :var "mant"] [34 :any "no-axiom subs"]] [35 :let "all" [36 :if [37 :any "no-axiom nil?"] [38 :var "mant"] [39 :any "str of other than a text and a raw number"]] [40 :let "z" [41 :loop [["k" [42 :const 0]]] [43 :if [44 :let "and__0" [45 :any "no-axiom <"] [46 :if [47 :var "and__0"] [48 :any "no-axiom ="] [49 :var "and__0"]]] [50 :recur [51 :any "no-axiom +"]] [52 :var "k"]]] [53 :let "digs" [54 :loop [["t'1" [55 :any "no-axiom subs"]]] [56 :if [57 :let "and__0'1" [58 :any "no-axiom >"] [59 :if [60 :var "and__0'1"] [61 :call "clojure.string/ends-with?" [62 :var "t'1"] [63 :const :other]] [64 :var "and__0'1"]]] [65 :recur [66 :any "no-axiom subs"]] [67 :var "t'1"]]] [68 :any "vector-items"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

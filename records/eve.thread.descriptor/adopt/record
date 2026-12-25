@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.descriptor/adopt
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:8813d26e8095f9288a8dd8c40afe4a60e0e64237dbdf71a99314a31526163203 772
-module meta meta.wasm sha256:4a1520afea8f862c0593e76ea2280ed435ece7a9bbe14011c65850b767c5e98d 1109 kind=0
-module fn fn.wasm sha256:a66101c66f75b71575dfc6480dbf660fc585b506a58df31c090b31908cf4e074 2368 kind=1 arity=67
+module meta meta.wasm sha256:38cfb9b1ccb316dc7af2c6f3c1efcfe38c5cd6c2fc969e11ff4e3331cdb9a57f 1093 kind=0
+module fn fn.wasm sha256:29cc425c9908aec29b77452a44227d9ef72d3256f9db5a2c2fc249f558f506db 2340 kind=1 arity=67
 leaf meta 0 "eve.thread.descriptor/adopt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.descriptor/adopt" ["d" "dead-owner" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom contains?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-equals"] [7 :var "and__0"]]] [8 :if [9 :op "identical?" ["any" "any"] [10 :const :other] [11 :let "r__gdf154262443_2" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--2"] [16 :var "r__gdf154262443_2"]]]] [17 :call "eve.thread.descriptor/step" [18 :var "d"] [19 :const :other] [20 :any "op map"]] [21 :call "eve.thread.descriptor/step" [22 :var "d"] [23 :const :other] [24 :any "no-axiom vs.core/rt-kvmap-own"]]] [25 :var "d"]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

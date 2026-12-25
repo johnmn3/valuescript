@@ -2,14 +2,14 @@ vs-record 1
 name vs.cost.infer/scope-terms
 source src/vs/cost/infer.vs
 span sha256:58ad35b8e53f2831cee2be5b9f0963e71dd19bd973c83b258021fd66f3ad752b 2553
-module fn fn.wasm sha256:74e4327b9fb638530e00078d43a16d97db480f78b76e63b5d8c142bc7e9781e2 3788 kind=1
-module clo-a9e6718f4d5ae4db clo-a9e6718f4d5ae4db.wasm sha256:bf5b73c663af5808618e1fde6172ce73ff8b8b4600b6aec7e20f57ac49f2d519 376 kind=1 cid=clo-a9e6718f4d5ae4db capc=2 argc=3
-module clo-f6edd9fa4cc9fe5c clo-f6edd9fa4cc9fe5c.wasm sha256:acdd51272dfd02f2f27e74b3a773e345857153dfab0765b13614205628f222e0 545 kind=1 cid=clo-f6edd9fa4cc9fe5c capc=1 argc=1
+module fn fn.wasm sha256:7a68ba2fa9f2610baf1ed49699fc5647c196bfe051ac50d9dc73f64c25fb0f5b 3768 kind=1
+module clo-a9e6718f4d5ae4db clo-a9e6718f4d5ae4db.wasm sha256:ac38421ddcde97fcd925676093d8ad2a3b3c65817236c480ed9378610e456bb7 398 kind=1 cid=clo-a9e6718f4d5ae4db capc=2 argc=3
+module clo-f6edd9fa4cc9fe5c clo-f6edd9fa4cc9fe5c.wasm sha256:c4daa28495aceda852b295345115c3c5db3ac5a0bbd58fb524d0075e93e01a4e 567 kind=1 cid=clo-f6edd9fa4cc9fe5c capc=1 argc=1
 module clo-e3ec610eee321005 clo-e3ec610eee321005.wasm sha256:e412b955825800faca90f7dc734c953f397b424383ce79c66490b341c5d31af0 472 kind=1 cid=clo-e3ec610eee321005 capc=1 argc=1
 module clo-0e77ec125f279030 clo-0e77ec125f279030.wasm sha256:94fa69f3810b76c50068706283daca16f916d42ff118315bd1cdd1deb12f6b07 931 kind=1 cid=clo-0e77ec125f279030 capc=2 argc=1
 module clo-1ef72b594401bc9f clo-1ef72b594401bc9f.wasm sha256:cc04ffd6d0741a3a9d1423a229679912011648f05828ce65e2b37623e688442a 514 kind=1 cid=clo-1ef72b594401bc9f capc=2 argc=1
 module clo-fec5b80471c01f55 clo-fec5b80471c01f55.wasm sha256:d7ad011f32a35f55e5c83c5f393389bb78ff0550807c2ddb8a98abb4240780b6 398 kind=1 cid=clo-fec5b80471c01f55 capc=1 argc=1
-module clo-0a2dbd316913615b clo-0a2dbd316913615b.wasm sha256:362d522ac7e41da3d4c96ff0894859bcc3c9c72f6cbbb5ebd6c2fd367caa09bf 1524 kind=1 cid=clo-0a2dbd316913615b capc=4 argc=1
+module clo-0a2dbd316913615b clo-0a2dbd316913615b.wasm sha256:f4c167083fe29ca30b473d39e5da518c6330c472ba9a418894d3737bddd77218 1524 kind=1 cid=clo-0a2dbd316913615b capc=4 argc=1
 module clo-64eac7244644bb8e clo-64eac7244644bb8e.wasm sha256:712cdfd18b049d42d6be050a34b682159b6fa97b14bf5292459b718fa88ee0f1 358 kind=1 cid=clo-64eac7244644bb8e capc=1 argc=1
 leaf fn 0 "nth"
 leaf fn 1 "identity"
@@ -20,8 +20,8 @@ leaf fn 5 "values-equal"
 leaf fn 6 "\x02:lf"
 leaf fn 7 "sigma/node"
 leaf fn 8 "vs.cost.infer/axiom"
-leaf fn 9 "sigma/entry"
-leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "sigma/entry"
 leaf fn 11 "\x02:boxed"
 leaf fn 12 "get"
 leaf fn 13 "vs.cost.infer/in?"
@@ -55,12 +55,14 @@ leaf fn 40 "clo-64eac7244644bb8e"
 leaf fn 41 "vs.cost.infer/results"
 leaf clo-a9e6718f4d5ae4db 0 "\x02:lf"
 leaf clo-a9e6718f4d5ae4db 1 "vs.cost.infer/axiom"
+leaf clo-a9e6718f4d5ae4db 2 "vs.core/rt-vec-lit"
 leaf clo-f6edd9fa4cc9fe5c 0 "\x02:op"
 leaf clo-f6edd9fa4cc9fe5c 1 "second"
 leaf clo-f6edd9fa4cc9fe5c 2 "values-equal"
 leaf clo-f6edd9fa4cc9fe5c 3 "\x02:axioms"
 leaf clo-f6edd9fa4cc9fe5c 4 "get"
 leaf clo-f6edd9fa4cc9fe5c 5 "nth"
+leaf clo-f6edd9fa4cc9fe5c 6 "vs.core/rt-vec-lit"
 leaf clo-e3ec610eee321005 0 "\x02:raws"
 leaf clo-e3ec610eee321005 1 "get"
 leaf clo-e3ec610eee321005 2 "vs.cost.infer/in?"
@@ -99,4 +101,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/scope-terms" ["ctx" "sh" "p__2"] [1 :let "vec__0" [2 :var "p__2"] [3 :let "i" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "n" [12 :var "vec__0"] [13 :let "ax" [14 :fn []] [15 :let "op-row" [16 :fn []] [17 :let "held?" [18 :fn []] [19 :let "out" [20 :call "vs.cost.infer/v-cat" [21 :if [22 :any "no-axiom ="] [23 :any "vector-items"] [24 :any "vector-items"]] [25 :if [26 :call "vs.cost.infer/in?" [27 :any "no-axiom get"] [28 :var "i"]] [29 :any "vector-items"] [30 :op "vector" []]]] [31 :call "vs.cost.infer/v-cat" [32 :var "out"] [33 :if [34 :any "no-axiom ="] [35 :if [36 :any "no-axiom get"] [37 :any "vector-items"] [38 :op "vector" []]] [39 :if [40 :any "no-axiom ="] [41 :call "vs.cost.infer/v-cat" [42 :if [43 :let "or__0" [44 :any "no-axiom not="] [45 :if [46 :var "or__0"] [47 :var "or__0"] [48 :any "no-axiom get"]]] [49 :any "vector-items"] [50 :op "vector" []]] [51 :call "vs.cost.infer/v-keep" [52 :fn []] [53 :call "vs.cost.infer/v-from" [54 :var "n"] [55 :const 3]]]] [56 :if [57 :any "no-axiom ="] [58 :if [59 :let "or__0'1" [60 :any "no-axiom ="] [61 :if [62 :var "or__0'1"] [63 :var "or__0'1"] [64 :any "no-axiom get"]]] [65 :any "vector-items"] [66 :op "vector" []]] [67 :if [68 :any "no-axiom ="] [69 :call "vs.cost.infer/v-keep" [70 :fn []] [71 :call "vs.cost.infer/v-from" [72 :var "n"] [73 :const 2]]] [74 :if [75 :any "no-axiom ="] [76 :call "vs.cost.infer/v-cat" [77 :call "vs.cost.infer/v-cat" [78 :if [79 :call "vs.cost.infer/v-some" [80 :fn []] [81 :var "a"]] [82 :any "vector-items"] [83 :op "vector" []]] [84 :call "vs.cost.infer/v-keep" [85 :fn []] [86 :var "a"]]] [87 :if [88 :call "vs.cost.infer/v-some" [89 :fn []] [90 :call "vs.cost.infer/results" [91 :var "b"]]] [92 :any "vector-items"] [93 :op "vector" []]]] [94 :op "vector" []]]]]]]]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

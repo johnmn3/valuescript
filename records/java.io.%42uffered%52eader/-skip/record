@@ -2,7 +2,7 @@ vs-record 1
 name java.io.BufferedReader/-skip
 source src/java/io/BufferedReader.vs
 span sha256:d6d10d72f079a14b2ddf040a69c6f799aa57521cf2857c0fa86a80b9dfdee6a9 798
-module fn fn.wasm sha256:a20e14d0dd8b6f7d8ab0f62069f3ecc452c884e9349de10493d6291c94e38019 3992 kind=1 arity=66
+module fn fn.wasm sha256:7cabc4750587c53b93f1fab270019af062b3fe0df96910757f7a3657467afa36 3984 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.BufferedReader/-skip" ["this" "n"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

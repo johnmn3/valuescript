@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/scalar-len
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2b95cd0c0c023b7399ba2fa24c9df9cfe81a69ede1082d8106d6b596b9490dfc 878
-module meta meta.wasm sha256:a63b545039b959f4d18f35e2e18fac3b2d52997669a11385f3b4bd4649ba65fe 1016 kind=0
-module fn fn.wasm sha256:9a453ed6b3527523b6f845c11f703888ef288eb5ba782fc4412f0b79aa4333f3 39101 kind=1 arity=66
+module meta meta.wasm sha256:dd8cdf3c2689c93216aabf32188d4371ae64971043a25b1d7f12f391df288f6c 1020 kind=0
+module fn fn.wasm sha256:befd54d9ce27af076b0d683bdfd96f073e177e51ddc51b41b3fedd2aaef1e01a 39121 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,11 @@ leaf meta 13 "\x02:tag"
 leaf meta 14 "\x01long"
 leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-int"
@@ -32,18 +33,19 @@ leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/num-sub"
-leaf fn 9 "flat chunk: a scalar tag this reader does not size"
-leaf fn 10 "\x02:type"
-leaf fn 11 "\x02:eve.flat.chunk/bad-tag"
-leaf fn 12 "\x02:tag"
-leaf fn 13 "\x02:offset"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "ex-info"
-leaf fn 16 "throw-error"
-leaf fn 17 "vs.core/num-ulong"
-leaf fn 18 "vs.core/num-long"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "flat chunk: a scalar tag this reader does not size"
+leaf fn 11 "\x02:type"
+leaf fn 12 "\x02:eve.flat.chunk/bad-tag"
+leaf fn 13 "\x02:tag"
+leaf fn 14 "\x02:offset"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/num-ulong"
+leaf fn 19 "vs.core/num-long"
 inline eve.flat-io/u32
 inline eve.flat-io/u8
 inline eve.flat-io/varint
@@ -52,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/scalar-len" ["b" "i"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/enter-inflight!
 source vendor/eve/src/eve/atom.cljc
 span sha256:d83b99fc14752a211a0a0df5acfdb1214e1e763bbfd8502268c45d93fadf122a 515
-module meta meta.wasm sha256:e9abc4caa4edb407b7e986c11e96fc3b45647816b04916632cbf038a677957a7 1017 kind=0
+module meta meta.wasm sha256:b46338223f6e6c32171b63766cb06d413ec83551c39ebfd9acf1d9a661283d3e 1000 kind=0
 module fn fn.wasm sha256:45d786393188ca68947335ddc460f3c1c15d208b9587ea81ea87156fe0e09cbd 2842 kind=1 arity=65
 leaf meta 0 "eve.atom/enter-inflight!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/enter-inflight!" ["root-r"] [1 :loop [] [2 :any "op do"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

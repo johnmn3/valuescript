@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/cache-put!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:b1f690be9a60bda38c148fba5c33010ec27e5d7ba57263b3a8f8762504c56da3 94
-module meta meta.wasm sha256:673ce80729000ef598d404b4d81f0f1df4254f5fac65f103042507eb49085af1 777 kind=0
-module fn fn.wasm sha256:6e1eced1e06be585debb569f35fc33305a45cf44345541385655e8ac463f549b 791 kind=1 arity=68
+module meta meta.wasm sha256:0dfdc6fab8b55551c274f47cb7e8530013513b34b489cceebf81300b4367a74d 760 kind=0
+module fn fn.wasm sha256:afb78e9aaa3b9ef2287ef7003b6c340028c6a749a0b4e57a9c02bca74121f9fd 709 kind=1 arity=68
 leaf meta 0 "eve.encoding/cache-put!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,14 +21,11 @@ leaf meta 13 "vs.core/rt-vec-lit"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-win-open"
-leaf fn 1 "vs.core/rt-win-q1"
-leaf fn 2 "vs.core/rt-win-q2"
-leaf fn 3 "clo-522e71791b39834a"
-leaf fn 4 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 0 "clo-522e71791b39834a"
+leaf fn 1 "vs.core/prog-h-state-swap-plain2"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/cache-put!" ["c" "k" "v" "max"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

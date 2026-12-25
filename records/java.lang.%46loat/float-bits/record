@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Float/float-bits
 source src/java/lang/Float.vs
 span sha256:b4b72bb3e9a2f827d99ba5fb5b4523f5bea6f6376f471edd24c089bd54a49896 648
-module fn fn.wasm sha256:6a2b9ecea686626db53f958853607f14e28ae1c3a67b2d256de4f3188d6458a7 2949 kind=1 arity=65
+module fn fn.wasm sha256:70b1e7ab87a321d7c723b7e9e89cb82e7e248ccbe8bbfd7fed9d913e5d80340e 2947 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.Float/float-bits" ["f"] [1 :if [2 :any "no-axiom NaN?"] [3 :const 2143289344] [4 :let "neg" [5 :let "or__0" [6 :any "no-axiom <"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :call "java.lang.Double/neg-zero?" [11 :var "f"]]]] [12 :let "a" [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :var "f"]] [17 :let "vec__0" [18 :if [19 :any "no-axiom ="] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :any "vector-items"] [24 :let "e" [25 :call "java.lang.Double/binary-exponent" [26 :var "a"]] [27 :if [28 :any "no-axiom >="] [29 :any "vector-items"] [30 :any "vector-items"]]]]] [31 :let "be" [32 :any "no-axiom clojure.core/nth"] [33 :let "mant" [34 :any "no-axiom clojure.core/nth"] [35 :let "v" [36 :any "no-axiom +"] [37 :if [38 :var "neg"] [39 :any "no-axiom -"] [40 :var "v"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

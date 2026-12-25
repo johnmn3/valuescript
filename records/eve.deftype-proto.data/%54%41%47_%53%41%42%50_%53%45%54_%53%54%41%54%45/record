@@ -3,7 +3,7 @@ name eve.deftype-proto.data/TAG_SABP_SET_STATE
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:6c5bbd85b97475b02536bb30ea5862d0e290f316ba1ff822b1ba802af64f5723 53
 module value value.wasm sha256:36866db76e1a7dbccc7acc1136596a619bf00e65b377385422082d1f28b591e2 501 kind=2
-module meta meta.wasm sha256:5209ba2efb133596142178889bf49f7e00a57313f0525a3984969dfd443f4d29 728 kind=0
+module meta meta.wasm sha256:b0620e1f9cf82027f96810eceb91a356cb0ea1f166174fcc5468c57a828023ba 718 kind=0
 leaf value 0 "eve.deftype-proto.data/TAG_SABP_SET_STATE"
 leaf value 1 "eve/SabpSetStateV1"
 leaf value 2 "vs.core/rt-def-set!"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/TAG_SABP_SET_STATE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/register-xxh3-128-impl!
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:387b95afeecdd9a4496f3fb9f3c9f0ce5acf3957375480073a7e9d31742f9bea 361
-module meta meta.wasm sha256:83d7e3e8d1373c6242ba9f01a60cfa3279467724fef854c35d195ccf7cb3872e 1103 kind=0
+module meta meta.wasm sha256:89827e9fc147de51d9c9e05d2a635043c004545795d7c2cd149f76e6594ac0af 1087 kind=0
 module fn fn.wasm sha256:f1ca549249972b57e1a6b67c48ecc2f8c0c1433297b1dd2f124af36746e06ace 499 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/register-xxh3-128-impl!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/register-xxh3-128-impl!" ["f"] [1 :any "no-axiom clojure.core/reset!"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

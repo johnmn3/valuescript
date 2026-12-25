@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/key-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b1cce125e1b6a10a01f27ddff0d06b21d2d2cda5035042d3bb42fadb920ae211 156
-module meta meta.wasm sha256:565cdd85ea2cc3500d0927e22d47494609d6aa74f62f73621f9bcc374a22595d 1014 kind=0
+module meta meta.wasm sha256:6828592880904adf92f21e37821ac0d17f9819c8c40e04fb84e1264759483949 998 kind=0
 module fn fn.wasm sha256:04f7de6547e886fca9dd7624f071d47c88b6b96a2112a6fc45de14aabfed250f 455 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/key-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/key-bytes" ["k"] [1 :call "eve.codec/encode-key" [2 :var "k"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

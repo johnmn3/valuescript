@@ -43,9 +43,9 @@ inline vs.analyzer/cost-note-cert!
 inline vs.analyzer/cost-record-wanted?
 inline vs.analyzer/ty-on?
 inline vs.analyzer/user-def-meta?
-type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 t1 [:or :nil t2] [:or :nil :string]] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :loop-widen]] :nil t5] [:Join t5 :nil t6]] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cost-record-note!" ["qualified" "dnode" "init" "ns" "cert"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

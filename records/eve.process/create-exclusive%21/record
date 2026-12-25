@@ -2,7 +2,7 @@ vs-record 1
 name eve.process/create-exclusive!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:83c8beeadf405f124fd4a214799749baba44b70875151fc4d9143598113557bf 542
-module meta meta.wasm sha256:3b1d8ff794d36c0c90c0baa9902fea53c737b87501ff4cca7739cdaacf56551f 1021 kind=0
+module meta meta.wasm sha256:7f9feae7999753ee2424dd67d1c67bde4695e02a18a8dbf75eb9f62bdc782f53 1005 kind=0
 module fn fn.wasm sha256:1e410efdecaa9628a6f50f4001d275cf09d88f5be8e39020a9b76e5b7b1b570f 1199 kind=1 arity=65
 leaf meta 0 "eve.process/create-exclusive!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.process/create-exclusive!" ["path"] [1 :let "r" [2 :call "wasi/path-write" [3 :var "path"] [4 :const :other] [5 :const 2]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :const :other] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :const :other] [12 :any "op throw"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

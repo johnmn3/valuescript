@@ -3,7 +3,7 @@ name eve.net.bignum/BASE
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:22d6ed7ea985343db582ad08fcb2712e5675adf1d9df1fd5a03d85debae8bcd6 26
 module value value.wasm sha256:f8fea2662cafe702cfc400a3e735e16c4d737ca6e81e4cf867d0ab6642eb9d66 462 kind=2
-module meta meta.wasm sha256:417bdf7a37501fe97c570c16bf3fb81e8aa58500cb00eb37b41da0d75704944c 686 kind=0
+module meta meta.wasm sha256:a470807a64f6389f4354f9e33393ed22a276f0d2e7b7b0a0db47a09deffcb8c9 676 kind=0
 leaf value 0 "eve.net.bignum/BASE"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.bignum/BASE"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/BASE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

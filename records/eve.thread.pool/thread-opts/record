@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/thread-opts
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:5493333591567d83a7974ad6300771f5ebd78236efd6e4119a8a730a9f91c79d 195
-module meta meta.wasm sha256:7f46b6351dac7a65e5013b832c09336c8dd42a8088df2ddf340bbd950e478f51 806 kind=0
-module fn fn.wasm sha256:5d225b56164d82d278bd215d93d219f012f1e8f976044ee1921129f8f46b7c6f 1019 kind=1 arity=65
+module meta meta.wasm sha256:0ec26be5500a16c7cce08df66696d0e7c16baa3c623d9c0ebad92da2c301cd38 789 kind=0
+module fn fn.wasm sha256:3323ba18da38ab7033a3af71c8fccb9d59db1db13cfcff6b84295fdef4b7cc44 1009 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/thread-opts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/thread-opts" ["p"] [1 :let "o" [2 :let "r__gdf1188463258_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1188463258_0"]]] [8 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

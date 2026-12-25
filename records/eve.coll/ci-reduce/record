@@ -2,7 +2,7 @@ vs-record 1
 name eve.coll/ci-reduce
 source vendor/eve/src/eve/coll.cljc
 span sha256:821a165df97e205ae0e4ff190e35acce1b6386c660f6252ac44e68a174a7c23c 612
-module meta meta.wasm sha256:1cc9665e1b37c3ededa7c15681776bbb3b55bbe73de9db5737ad29a67de90371 881 kind=0
+module meta meta.wasm sha256:b81c2d1818e17043165f4a4719a09e4fd81ae09149d0a2dc38be6572e7e7e215 864 kind=0
 module fn fn.wasm sha256:3470b519b0e27b83c516f941b30fc32b300f5d76920c2f768a34299ba02a8c40 1745 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:d6f928410f5c6c4a4553bf41d75898b4254132528d86addb8de3317d351fcc99 2624 kind=1 arity=67
 leaf meta 0 "eve.coll/ci-reduce"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.coll/ci-reduce" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

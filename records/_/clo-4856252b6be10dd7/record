@@ -2,7 +2,7 @@ vs-record 1
 name clo-4856252b6be10dd7
 source vendor/eve/src/eve/bin.cljc
 span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
-module clo-4856252b6be10dd7 clo-4856252b6be10dd7.wasm sha256:4afe3271fc3c03da581c14d343d99e360a4d23ba478b5373be6cfe15a8b160de 2122 kind=1 cid=clo-4856252b6be10dd7 capc=0 argc=1 arity=65
+module clo-4856252b6be10dd7 clo-4856252b6be10dd7.wasm sha256:f95a2b9cbd158dce43759a39296efb658ecdf3fdcc35c54a6cbf9d2a3c1bf547 2142 kind=1 cid=clo-4856252b6be10dd7 capc=0 argc=1 arity=65
 leaf clo-4856252b6be10dd7 0 "\x02:b"
 leaf clo-4856252b6be10dd7 1 "vs.core/prog-h-raw-get"
 leaf clo-4856252b6be10dd7 2 "\x02:vs-lay-1414753326"
@@ -15,16 +15,17 @@ leaf clo-4856252b6be10dd7 8 "lookup-value"
 leaf clo-4856252b6be10dd7 9 "vs.interop/type-of"
 leaf clo-4856252b6be10dd7 10 "identical?"
 leaf clo-4856252b6be10dd7 11 "\x02:off"
-leaf clo-4856252b6be10dd7 12 "eve.bin/->bytes"
-leaf clo-4856252b6be10dd7 13 "eve.core/IIndexed--vs-t--nth"
-leaf clo-4856252b6be10dd7 14 "vs.core/rt-ptc-fn"
-leaf clo-4856252b6be10dd7 15 "vs.core/num-sub"
-leaf clo-4856252b6be10dd7 16 "\x02:n"
-leaf clo-4856252b6be10dd7 17 "vs.core/num-add"
-leaf clo-4856252b6be10dd7 18 "eve.bin/lines-seq"
-leaf clo-4856252b6be10dd7 19 "eve.core/ISeqable--vs-t--seq"
-leaf clo-4856252b6be10dd7 20 "vs.core/rt-ptc-call1"
-leaf clo-4856252b6be10dd7 21 "seq?"
-leaf clo-4856252b6be10dd7 22 "eve.core/host-seq"
+leaf clo-4856252b6be10dd7 12 "vs.core/rt-vec-lit"
+leaf clo-4856252b6be10dd7 13 "eve.bin/->bytes"
+leaf clo-4856252b6be10dd7 14 "eve.core/IIndexed--vs-t--nth"
+leaf clo-4856252b6be10dd7 15 "vs.core/rt-ptc-fn"
+leaf clo-4856252b6be10dd7 16 "vs.core/num-sub"
+leaf clo-4856252b6be10dd7 17 "\x02:n"
+leaf clo-4856252b6be10dd7 18 "vs.core/num-add"
+leaf clo-4856252b6be10dd7 19 "eve.bin/lines-seq"
+leaf clo-4856252b6be10dd7 20 "eve.core/ISeqable--vs-t--seq"
+leaf clo-4856252b6be10dd7 21 "vs.core/rt-ptc-call1"
+leaf clo-4856252b6be10dd7 22 "seq?"
+leaf clo-4856252b6be10dd7 23 "eve.core/host-seq"
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

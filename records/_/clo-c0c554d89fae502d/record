@@ -2,7 +2,7 @@ vs-record 1
 name clo-c0c554d89fae502d
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
-module clo-c0c554d89fae502d clo-c0c554d89fae502d.wasm sha256:7872dbacf3f4048d6d7cadb0dc9266e50fba637eb847d4c525237a42f2cb44bf 4590 kind=1 cid=clo-c0c554d89fae502d capc=0 argc=4 arity=68
+module clo-c0c554d89fae502d clo-c0c554d89fae502d.wasm sha256:8f281d9582027f07425764aa6c168dd6193399d570949eb3e3b83fd2671be23d 4610 kind=1 cid=clo-c0c554d89fae502d capc=0 argc=4 arity=68
 leaf clo-c0c554d89fae502d 0 "\x02:vs-lay--1267614709"
 leaf clo-c0c554d89fae502d 1 "vs.core/rt-slot-ref"
 leaf clo-c0c554d89fae502d 2 "\x02:regions"
@@ -17,9 +17,10 @@ leaf clo-c0c554d89fae502d 10 "vs.core/rt-lng-bits"
 leaf clo-c0c554d89fae502d 11 "aget"
 leaf clo-c0c554d89fae502d 12 "vs.core/num-mul"
 leaf clo-c0c554d89fae502d 13 "vs.core/num-add"
-leaf clo-c0c554d89fae502d 14 "eve.encoding/bytes-of"
-leaf clo-c0c554d89fae502d 15 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf clo-c0c554d89fae502d 16 "vs.core/rt-ptc-call3"
-leaf clo-c0c554d89fae502d 17 "vs.core/num-long"
+leaf clo-c0c554d89fae502d 14 "vs.core/rt-vec-lit"
+leaf clo-c0c554d89fae502d 15 "eve.encoding/bytes-of"
+leaf clo-c0c554d89fae502d 16 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf clo-c0c554d89fae502d 17 "vs.core/rt-ptc-call3"
+leaf clo-c0c554d89fae502d 18 "vs.core/num-long"
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

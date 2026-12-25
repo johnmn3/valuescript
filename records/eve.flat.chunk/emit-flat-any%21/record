@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/emit-flat-any!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a71720b994a9243c2a0c09eab3930e762ad2eac86134eba4ae68f160df4630cf 1640
-module meta meta.wasm sha256:8f7e5451c7312d7531f9a82bd23f5b5d2a9fe02c9cd503634f485e6acf345c97 881 kind=0
+module meta meta.wasm sha256:bf992d897bb7cd4e17ac537a1d920c545969c96281d815a08a5860164364752a 865 kind=0
 module value value.wasm sha256:aa78189e2fc7da22818891db3d017d008409df2e014972077d41a35d295fd103 524 kind=2
-module meta.1 meta.1.wasm sha256:622c62d2fe2d46687a21c850c33733987baa7c29bf015b8fdbbd360d49062aab 710 kind=0
+module meta.1 meta.1.wasm sha256:ff22a3a253c87b9e3ab2ba68de253691eb3ff8b3ea9e35aee624624efc0c7475 700 kind=0
 module fn fn.wasm sha256:b533716dffa582111f190048d875476b9bd7954eb4ec8301b85c1c7c81aad347 12043 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-flat-any!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -104,4 +104,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/emit-flat-any!" ["out" "x"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "eve.flat.chunk/map-source?" [6 :var "x"]] [7 :let "es" [8 :call "eve.flat.chunk/-entries" [9 :var "x"]] [10 :any "op do"]] [11 :if [12 :call "eve.flat.chunk/flat-handle?" [13 :var "x"]] [14 :call "eve.flat.chunk/flat-emit!" [15 :call "eve.flat.chunk/handle-ctx" [16 :var "x"]] [17 :call "eve.flat.chunk/handle-off" [18 :var "x"]] [19 :var "out"]] [20 :let "bs" [21 :call "eve.flat.chunk/flat-bytes-of-plain" [22 :var "x"]] [23 :call "eve.flat-io/buf-bytes" [24 :var "out"] [25 :var "bs"] [26 :const 0] [27 :call "eve.flat.chunk/byte-len" [28 :var "bs"]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/user-def-meta?" ["ns"] [1 :let "nm" [2 :if [3 :var "ns"] [4 :call "vs.analyzer-scope/nsc-name" [5 :var "ns"]] [6 :const nil]] [7 :if [8 :var "nm"] [9 :any "no-axiom not"] [10 :const :other]]]]
 cost none :callee 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

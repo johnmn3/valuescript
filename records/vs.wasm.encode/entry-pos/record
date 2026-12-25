@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/entry-pos
 source src/vs/wasm/encode.vs
 span sha256:9fb13179c33afd27b609abb50cccb4f0a16e58c69bc1ed559775ab2c613adc16 289
-module fn fn.wasm sha256:f06866338eda8f07adda99b34ab2673ffeb1e6eac411f2491697b66d01042f8b 1523 kind=1
+module fn fn.wasm sha256:76ffbe0a2e2cc1d1caf4dfb3c1da64a39050e4863b68091a52f603d23c29071e 1517 kind=1
 leaf fn 0 "vs.wasm.backend/gap-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/entry-pos" ["form" "nf"] [1 :loop [["i" [2 :const 2]]] [3 :if [4 :any "no-axiom >="] [5 :call "vs.wasm.encode/refuse!" [6 :const :other]] [7 :if [8 :call "vs.wasm.encode/head?" [9 :call "vs.compiler-utils/form-nth" [10 :var "form"] [11 :var "i"]] [12 :any "op quote"]] [13 :var "i"] [14 :recur [15 :any "no-axiom inc"]]]]]]
 cost none :any 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

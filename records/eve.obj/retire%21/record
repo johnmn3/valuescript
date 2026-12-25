@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/retire!
 source vendor/eve/src/eve/obj.cljc
 span sha256:4ec67745df20a22567b6c658893175229275c4527fb3e3232785fab8399fd1d7 163
-module meta meta.wasm sha256:6def25014c88750a86204e2b728047461234586842cb17d08aa1a6d0150e2a60 833 kind=0
+module meta meta.wasm sha256:a4b199fa083cbd57847a1f7f825899fe497c95aab0fd0044a45ad33afb1ebcf8 817 kind=0
 module fn fn.wasm sha256:d669bb35b36970fcf98cb875ed7e4bd0e915dd68e65e67b9b831a66a09f4fbf2 1338 kind=1 arity=65
 leaf meta 0 "eve.obj/retire!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/retire!" ["o"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "_" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :call "eve.slab-io/free!" [11 :var "sio"] [12 :var "slab-off"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

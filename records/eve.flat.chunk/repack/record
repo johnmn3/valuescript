@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/repack
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b7cc266e898365be9bb38c848dda10ff370d75014ca07a241ce7370ce8d2813a 162
-module meta meta.wasm sha256:35e56abd394dc17c06378ce36559c35264b123c574a10684da2659a0dfcb28da 946 kind=0
+module meta meta.wasm sha256:992e2203b3a35f851cae37239cab6384306a730aa17a77cee8008a8e4a55eb84 929 kind=0
 module fn fn.wasm sha256:1db79d54cced77eb82449c09e4b1dbf1ea552401aca498d557d898b25c339d00 696 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/repack"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/repack" ["h" "f"] [1 :call "eve.flat.chunk/open" [2 :call "eve.flat.chunk/pack-rep" [3 :any "op call"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

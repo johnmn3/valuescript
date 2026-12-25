@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/call!
 source src/vs/wasm/encode.vs
 span sha256:d7d1575d9abc62274a8d30b03e62fe6026f7a6e5c8fa613d99e547211c1e1e50 491
-module fn fn.wasm sha256:806b7b7cea69b13e16197743740d4eda321412a017efef4ea207783905d122a3 2140 kind=1
+module fn fn.wasm sha256:0a4068ce69013ae4a1febbdd9d0539f96d09866ef4fd99d8276658158dfdba4f 2128 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
 leaf fn 2 "head "
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/call!" ["st" "form" "labels"] [1 :let "r" [2 :call "vs.wasm.encode/fn-row" [3 :var "st"] [4 :call "vs.compiler-utils/form-nth" [5 :var "form"] [6 :const 0]]] [7 :any "op do"]]]
 cost none :callee 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

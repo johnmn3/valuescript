@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/sync-region!
 source vendor/eve/src/eve/mem.cljc
 span sha256:e8280373191b314f59fba0742e4b648044ea7e5ee8ccc457ec8f8209baeae97d 394
-module meta meta.wasm sha256:f741b70f3deb19469248f0b299f4edb8b1b1baa48a8b88c9245b202868b30497 1021 kind=0
+module meta meta.wasm sha256:216f12297962421a70db0f4bbb6c94a34e2991e19793d32f57f28e4184672f1f 1004 kind=0
 module fn fn.wasm sha256:f92a2396590cbe6a863656d451fa634740da9689021e269a21a0b353fa8b4d71 3132 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:db6f018a23f277dd9b5cfbbfbfac9c908cf7d0f38af80a5dba49d93770a6e344 3203 kind=1 arity=67
 leaf meta 0 "eve.mem/sync-region!"
@@ -110,4 +110,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/sync-region!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

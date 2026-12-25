@@ -7,7 +7,7 @@ module value value.wasm sha256:02b0cdcaad50b8e8916b82c0baac38d982c0726e627ad738c
 module meta meta.wasm sha256:32238695b9cf9cb9bc4f027713b62226d0067067d9eb5d758643d51afaeeebdf 505 kind=0
 module meta.1 meta.1.wasm sha256:709cebaed1e9248df69e2f5beb9fd68b1f1ffdd8f03218931b6fd29c96469a3f 602 kind=0
 module meta.2 meta.2.wasm sha256:0d5a2f378b17953e6ee9e7dd82e7d9759d5bb34caeb9d8300eb688ce6f31cef0 554 kind=0
-module meta.3 meta.3.wasm sha256:6319199ba42db891c7733b08f83c1f34482cec5e0e48de1af61baef8ace59cee 739 kind=0
+module meta.3 meta.3.wasm sha256:aba5c892fad4d4301f4b93c87282a3ca6b1e9c4be49da0860ad87144388e66ab 723 kind=0
 leaf value 0 "eve.flat.chunk/IFlatDigest--vs-t--digest"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/IFlatDigest--vs-t--digest" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

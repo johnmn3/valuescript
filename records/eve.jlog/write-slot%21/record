@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/write-slot!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9dac012133f6f92f14b0d50fd393b4b26633b33776e1dab8a2b4d467ceae5622 177
-module meta meta.wasm sha256:bde59a7a9de500da5cee3325b40c8e10fae69f27d0b9857321d92475a596af75 866 kind=0
+module meta meta.wasm sha256:9a8ca236648c850f368e1833a1afa5e7a87271564ee50015bbb930daab31bb3f 850 kind=0
 module fn fn.wasm sha256:cb3caf920a41d0f982a79f7de7603055d68490c0b4d01c21d7ed6b6f2024fee1 2134 kind=1 arity=67
 leaf meta 0 "eve.jlog/write-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/write-slot!" ["log" "seq" "rec"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

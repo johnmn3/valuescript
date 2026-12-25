@@ -1,7 +1,8 @@
-assoc
 clojure.core/merge
 eve.deftype.registry/register-type!
 list
+vs.core/prog-h-ac-last
+vs.core/prog-h-ac-open
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

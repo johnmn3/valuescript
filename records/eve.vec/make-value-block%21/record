@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/make-value-block!
 source vendor/eve/src/eve/vec.cljc
 span sha256:23a925c309e84784c9f496120ffd12e3fc179270d2e7bfdb9a3fbd99096ddd28 298
-module meta meta.wasm sha256:95a8707c1e0f844dee5e53d1f02624705254dccee17db1d20bac9b02223583a9 824 kind=0
+module meta meta.wasm sha256:fff855c3bf3a62cd314972731066b8dc2b55ba650e9fe1cf48751098717d8d6d 808 kind=0
 module fn fn.wasm sha256:9eb9bf6fd91f7b60d957212032cfb7181f3ffb569d9059bb3a15d069c2071f78 9032 kind=1 arity=66
 leaf meta 0 "eve.vec/make-value-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/make-value-block!" ["sio" "val-bytes"] [1 :let "val-len" [2 :call "eve.vec/bytes-length" [3 :var "val-bytes"]] [4 :let "total-size" [5 :op "+" ["raw" "raw"] [6 :const 4] [7 :var "val-len"]] [8 :let "slab-off" [9 :call "eve.slab-io/alloc!" [10 :var "sio"] [11 :var "total-size"]] [12 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

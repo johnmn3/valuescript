@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/length
 source vendor/eve/src/eve/bin.cljc
 span sha256:e9990f6633f3fac2b153346b413ed4c00e647dc8b65cf54a7748b193bce98837 321
-module meta meta.wasm sha256:b619463b6649f7d8f6b7754f2196e80d76ceaad7c6829162b7562dd7a407ac62 1124 kind=0
+module meta meta.wasm sha256:ef7231aec10b79f9b02db898be50f15c3b795807f6f668e6c7e2dd92499af319 1108 kind=0
 module fn fn.wasm sha256:3be962eb19b38d72f4bb33f424d99074454e2f957c7906568171365c7808ae3a 631 kind=1 arity=65
 leaf meta 0 "eve.bin/length"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/length" ["b"] [1 :any "no-axiom vs.core/rt-field"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

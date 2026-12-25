@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/claim-and-run!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:828482349af4032129be0ffa2ca88f061d222cb80e16e93d097128d412f5e1f9 261
-module meta meta.wasm sha256:c099cce640c8ef3957a145739a7665dfaf9c72587e2b2cf48926dd89b810076e 904 kind=0
+module meta meta.wasm sha256:5d25cacf01caea549d698e91ec238bfb97a4ceef35b477235450dc315fcf13ae 887 kind=0
 module fn fn.wasm sha256:aef174abd4757aa4d296f8542fcb1fc143719f27d6b4b73be46105ead13bd449 1350 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/claim-and-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,9 +41,9 @@ leaf fn 15 "nth"
 leaf fn 16 "eve.thread.cell/running-pop!"
 leaf fn 17 "throw-error"
 inline eve.thread.cell/running-push!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get t0 [:key :attempts] t7] [:Get t0 [:key :claim] t8] [:Get t0 [:key :pool] t9] [:Get t0 [:key :state] t10] [:Get t0 [:key :work] t1] [:Get t1 [:key :args] t2] [:Get t1 [:key :conveyed] t3] [:Get t1 [:key :fargs] t4] [:Get t1 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t1 [:key :form] [:or :nil t5]] [:Get t1 [:key :frame] t6] [:Get t1 [:key :hash] :string] [:Get t1 [:key :task] :string] [:Join :nil [:tuple t0 t0] [:or :nil t11]] [:Join :nil [:tuple t0 t0] [:or :nil t12]] [:Num t7] [:Seqable t11 t13] [:Seqable t12 t14] [:Seqable t15 t16] [:Seqable t3 t15]] [:fn [[[:atom t0]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Assoc t0 [:key :state] :keyword t12] [:Assoc t1 [:key :attempts] t2 t3] [:Assoc t10 [:key :done] [:any [:no-summary "System/currentTimeMillis"]] t4] [:Assoc t11 [:key :done] [:any [:no-summary "System/currentTimeMillis"]] t6] [:Assoc t12 [:key :error] [:any [:no-summary "vs.core/rt-kvmap-own"]] t11] [:Assoc t12 [:key :owner] [:any [:no-summary "mmap/add-i32!"]] t8] [:Assoc t12 [:key :value] [:any [:no-summary "vs.core/rt-kvmap-own"]] t10] [:Assoc t14 [:key :waiters] [:any [:no-summary "vs.core/rt-setof-own"]] t15] [:Assoc t3 [:key :claimed] [:any [:no-summary "System/currentTimeMillis"]] t9] [:Assoc t4 [:key :blocked-on] :nil t5] [:Assoc t6 [:key :blocked-on] :nil t7] [:Assoc t8 [:key :claim] t2 t1] [:Assoc t9 [:key :ran-on] [:any [:no-summary "mmap/add-i32!"]] t13] [:Get t0 [:key :attempts] t2] [:Get t0 [:key :claim] t22] [:Get t0 [:key :pool] t23] [:Get t0 [:key :state] t24] [:Get t0 [:key :work] t16] [:Get t16 [:key :args] t17] [:Get t16 [:key :conveyed] t18] [:Get t16 [:key :fargs] t19] [:Get t16 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t16 [:key :form] [:or :nil t20]] [:Get t16 [:key :frame] t21] [:Get t16 [:key :hash] :string] [:Get t16 [:key :task] :string] [:Join :nil [:tuple t0 t0] [:or :nil t25]] [:Join :nil [:tuple t0 t0] [:or :nil t26]] [:Join t13 :nil [:or :nil t0]] [:Join t15 :nil [:or :nil t0]] [:Join t27 t0 t14] [:Join t5 t7 t27] [:Num t2] [:Seqable t18 t30] [:Seqable t25 t28] [:Seqable t26 t29] [:Seqable t30 t31]] [:fn [[[:atom t0]] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/claim-and-run!" ["e"] [1 :let "when_let__0" [2 :call "eve.thread.cell/claim!" [3 :var "e"]] [4 :if [5 :var "when_let__0"] [6 :let "token" [7 :var "when_let__0"] [8 :any "op do"]] [9 :const nil]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

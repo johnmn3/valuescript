@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/atom-name
 source vendor/eve/src/eve/atom.cljc
 span sha256:7def299143050a4caff7a3dcbf8a1c3fcf612394526d3150288f370ed222f4dd 118
-module meta meta.wasm sha256:5a04e853df5b837eb6368a445241a4cdf16f33f33540810f0764e862d097b605 789 kind=0
+module meta meta.wasm sha256:dd2dc1f7bdfae6080f1be350d4b841e347b457fc777428eae5498c7eba54b8da 772 kind=0
 module fn fn.wasm sha256:3151e31f31d78607eaeff0332f44cf21ac96a1b07c53cad0c82e4eac78b75a1d 768 kind=1 arity=65
 leaf meta 0 "eve.atom/atom-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/atom-name" ["id"] [1 :if [2 :var "id"] [3 :call "vs.interop/java-str" [4 :any "no-axiom namespace"] [5 :const :other] [6 :any "no-axiom name"]] [7 :call "vs.interop/java-str" [8 :const :other] [9 :any "no-axiom swap!"]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

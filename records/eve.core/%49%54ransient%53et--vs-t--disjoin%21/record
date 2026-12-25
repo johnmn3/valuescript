@@ -7,7 +7,7 @@ module value value.wasm sha256:44829d43606a2de97e81d3c5cbe80dd296bff4c4377cea8f3
 module meta meta.wasm sha256:cd98e6fd18dffc1aba6dad9fa2a35610287c620563b5561c005f36f9a55e1f67 503 kind=0
 module meta.1 meta.1.wasm sha256:14538c970dd1c369386bd914b8ebd38463684a6a83bffd774a3ad9fcd1881991 600 kind=0
 module meta.2 meta.2.wasm sha256:bddc7aeba22a7787d34e609a27cb7d27a5860ea91bc60d43ab94c9b8ff15526a 550 kind=0
-module meta.3 meta.3.wasm sha256:336b59f7fa1a143d2117e54479d5c43f1e7d7c7f9993b0ed532e2cc29aa18c07 747 kind=0
+module meta.3 meta.3.wasm sha256:8327516b7b1cabc9e310695e704d0217fd1192c0822f5d775cdf3837116ca936 730 kind=0
 leaf value 0 "eve.core/ITransientSet--vs-t--disjoin!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/ITransientSet--vs-t--disjoin!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

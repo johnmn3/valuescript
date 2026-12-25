@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/regions-changed!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:b6e2fa30223b40e95d414c6d83d2bfab95481ece8145a9602583ada77daba994 180
-module meta meta.wasm sha256:00c9ea89b52a43087c5291a9bf0bfc86bbdd09c8795040f8725b4a304c98a417 864 kind=0
+module meta meta.wasm sha256:5e444367f99002c7d3b8913bfc389e8726d6dc1784e2b4fcc6babf9786e62071 848 kind=0
 module fn fn.wasm sha256:089909374ab08dd802e1ad139fee421ca9ff5537bc793ca9d8e9a39359203afa 5179 kind=1 arity=65
 leaf meta 0 "eve.slab-io/regions-changed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -58,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/regions-changed!" ["ctx"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/thread-main
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
-module meta meta.wasm sha256:de2edeb0b428e5f4db325763a30ac23bad69d55e88c6dbe6724c8c50aa1edf6a 875 kind=0
-module fn fn.wasm sha256:4702aeecee1547f58ac71bd6f1614055e35698a0393ecbed89183f4049e52c6d 743 kind=1 arity=69
+module meta meta.wasm sha256:31ab0c545a81e7abf43011896737406c9d8f4ae7bd0ed560a1d0be0afac861fa 858 kind=0
+module fn fn.wasm sha256:0fb01b426aea9cb041b8a85a224af795995454013784760303e86c0fe2ef3735 743 kind=1 arity=69
 leaf meta 0 "eve.thread-host/thread-main"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,11 +24,11 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-c8c3279e5d8b1233"
+leaf fn 0 "clo-c1f717da3ef1797b"
 leaf fn 1 "with-bindings*"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :mul :long t2 t6] [:Assoc t1 [:key :self] [:or t3 t4] t7]] [:fn [[t0 t1 [:or :nil t2] [:or t3 t4] t5] [:any [:no-summary "with-bindings*"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread-host/thread-main" ["entry" "boot" "starter" "addr" "frame"] [1 :any "no-axiom with-bindings*"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

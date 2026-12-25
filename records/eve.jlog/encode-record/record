@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/encode-record
 source vendor/eve/src/eve/jlog.cljc
 span sha256:a9be2ec1f6f3c2765c51b48e7b7a7eb1351d9aca69f539055cf5737837174928 882
-module meta meta.wasm sha256:39794482e015851e2a7f6b511e751fd4199c067b38a22b144f5dd02d72bf4589 1165 kind=0
+module meta meta.wasm sha256:1ac3fa283f686a49238a21a4b93402c492a7d03a7dee1bfd43c014a0e549c9bc 1262 kind=0
 module fn fn.wasm sha256:9cc6a7faf05546745ed6285d1426863a7fdab707aaaca90d9e6479e94fefadea 690 kind=1 arity=70
 module fn.1 fn.1.wasm sha256:8e4bd62c64e190c3901e70bc397baf571361bf8f498c5d2893c28e72dadf12c0 13663 kind=1 arity=71
 leaf meta 0 "eve.jlog/encode-record"
@@ -28,9 +28,12 @@ leaf meta 19 "\x01bytes"
 leaf meta 20 "zipmap"
 leaf meta 21 "with-meta"
 leaf meta 22 "\x01part"
-leaf meta 23 "list"
-leaf meta 24 "merge"
-leaf meta 25 "vs.core/prog-h-def-meta!"
+leaf meta 23 "vs.core/rt-ds-lit"
+leaf meta 24 "vs.core/rt-ds-put"
+leaf meta 25 "vs.core/rt-vec-ds"
+leaf meta 26 "list"
+leaf meta 27 "merge"
+leaf meta 28 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/encode-record"
 leaf fn.1 0 "alength"
 leaf fn.1 1 "eve.jlog/REC_MAX_BODY"
@@ -73,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/encode-record" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

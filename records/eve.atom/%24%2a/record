@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/$*
 source vendor/eve/src/eve/atom.cljc
 span sha256:6b2fe7a42a7036d607b59b006078cf6b6d9588a17a90278dc2cfe58810ff244e 374
-module meta meta.wasm sha256:9f2089d5cccab66b425eb96166a772db00cd3073f7c1aa23a3769738ca2a3905 1051 kind=0
+module meta meta.wasm sha256:d61de51848c49bad9d51f97c04fbebec20f9e16385d2a56c2725dbcc8991be4d 1035 kind=0
 module fn fn.wasm sha256:cb6459caa2ce8fd7855fba6037406e3c7c18bf6f712c7e36f3851582bb23e23a 696 kind=1 arity=65
 leaf meta 0 "eve.atom/$*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/$*" ["f"] [1 :if [2 :call "eve.atom/region-off?"] [3 :call "eve.deftype-proto.data/eve->clj" [4 :any "op call"]] [5 :call "eve.read-region/run" [6 :var "f"] [7 :any "op var"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

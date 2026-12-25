@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/pop-q!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:64b6c29e1d906e75249e7342120f16b2910654cae3907262efcbeca0abbdf72a 275
-module meta meta.wasm sha256:9d33e33e34aced269658e7d107482623ef83f398650f7ac6793c7e82dedc6fdd 895 kind=0
-module fn fn.wasm sha256:03505cc4a63469ecd949364ec36479b74e27abccf905871d93d74e23a3716b84 1160 kind=1 arity=65
+module meta meta.wasm sha256:ac3d391c54fc8d34e8f0258fb0263a7c22af9e9f45cecd87e10fe027571d264c 878 kind=0
+module fn fn.wasm sha256:0e05589bd714a2eaf135a905fd4b060ea504df4c426181f3ba10bd8e6c269390 1221 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/pop-q!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,11 +33,12 @@ leaf fn 7 "\x02:q"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "dissoc"
-leaf fn 11 "assoc"
-leaf fn 12 "compare-and-set!"
-type 1 [:fn [[[:atom [:any [:arity "assoc" 5]]]] [:any [:arity "assoc" 5]]]]
+leaf fn 11 "vs.core/prog-h-ac-open"
+leaf fn 12 "vs.core/prog-h-ac-last"
+leaf fn 13 "compare-and-set!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Assoc t0 [:key :h] t4 t2] [:Assoc t2 [:key :q] t3 t0] [:Dissoc t5 t4 t3] [:Get t0 [:key :h] t4] [:Get t0 [:key :q] t5] [:Get t0 [:key :t] t7] [:Get t5 t4 t6] [:Join [:map :keyword t8] t0 t0] [:Join t6 :nil t1] [:Num t4] [:Seqable t0 [:tuple :keyword t8]]] [:fn [[[:atom t0]] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.cell/pop-q!" ["qa"] [1 :loop [] [2 :let "map__0" [3 :any "no-axiom deref"] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "h" [10 :let "r__gdf255402752_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf255402752_0"]]] [16 :let "t" [17 :let "r__gdf255402752_1" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf255402752_1"]]] [23 :let "q" [24 :let "r__gdf255402752_2" [25 :any "no-axiom vs.core/rt-get-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :any "no-axiom vs.core/prog--get--2"] [29 :var "r__gdf255402752_2"]]] [30 :let "old" [31 :var "map__0'1"] [32 :if [33 :op "<" ["raw" "raw"] [34 :var "h"] [35 :var "t"]] [36 :if [37 :any "no-axiom compare-and-set!"] [38 :let "r__gdf255402752_3" [39 :any "no-axiom vs.core/rt-get-door"] [40 :if [41 :any "no-axiom vs.core/rt-same?"] [42 :any "no-axiom vs.core/prog--get--2"] [43 :var "r__gdf255402752_3"]]] [44 :recur]] [45 :const nil]]]]]]]]]]
+cost cir [0 :defn "eve.thread.cell/pop-q!" ["qa"] [1 :loop [] [2 :let "map__0" [3 :any "no-axiom deref"] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "h" [10 :let "r__gdf255402752_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf255402752_0"]]] [16 :let "t" [17 :let "r__gdf255402752_1" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf255402752_1"]]] [23 :let "q" [24 :let "r__gdf255402752_2" [25 :any "no-axiom vs.core/rt-get-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :any "no-axiom vs.core/prog--get--2"] [29 :var "r__gdf255402752_2"]]] [30 :let "old" [31 :var "map__0'1"] [32 :if [33 :op "<" ["raw" "raw"] [34 :var "h"] [35 :var "t"]] [36 :if [37 :any "no-axiom compare-and-set!"] [38 :let "r__gdf255402752_4" [39 :any "no-axiom vs.core/rt-get-door"] [40 :if [41 :any "no-axiom vs.core/rt-same?"] [42 :any "no-axiom vs.core/prog--get--2"] [43 :var "r__gdf255402752_4"]]] [44 :recur]] [45 :const nil]]]]]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

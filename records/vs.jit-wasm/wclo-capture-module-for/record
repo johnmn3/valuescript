@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wclo-capture-module-for
 source src/vs/jit_wasm.vs
 span sha256:b8aeb367571090472131d9af069673e0a4987548101a6bb96e0daa0205b42e17 2372
-module fn fn.wasm sha256:77ff1183e2482a271cd82e3b186e8e4ae6601a86e55b1a0e5f5c7690e80f06ac 4993 kind=1
+module fn fn.wasm sha256:e1bd1d3f79f9d2b41748520422726dab95d9212d3d507b62fd24bb0eca0180d4 4991 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "body"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/wclo-capture-module-for" ["mb" "node"] [1 :let "inner-call" [2 :call "vs.jit-wasm/ir-call-fn" [3 :var "node"]] [4 :let "adder" [5 :call "vs.jit-wasm/ir-call-fn" [6 :var "inner-call"]] [7 :let "innerfn" [8 :call "vs.jit-wasm/ir-body" [9 :var "adder"]] [10 :let "capc" [11 :call "vs.jit-wasm/param-count" [12 :var "adder"]] [13 :let "appc" [14 :call "vs.jit-wasm/ir-call-argc" [15 :var "node"]] [16 :let "capargc" [17 :call "vs.jit-wasm/ir-call-argc" [18 :var "inner-call"]] [19 :if [20 :let "or__0" [21 :any "no-axiom not"] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :let "or__1" [26 :any "no-axiom not"] [27 :if [28 :var "or__1"] [29 :var "or__1"] [30 :let "or__2" [31 :call "vs.jit-wasm/ir-params-nil?" [32 :var "innerfn"]] [33 :if [34 :var "or__2"] [35 :var "or__2"] [36 :let "or__3" [37 :call "vs.jit-wasm/ir-variadic?" [38 :var "innerfn"]] [39 :if [40 :var "or__3"] [41 :var "or__3"] [42 :any "no-axiom not"]]]]]]]]] [43 :call "vs.jit-wasm/emit-gap"] [44 :let "pcount" [45 :call "vs.jit-wasm/param-count" [46 :var "innerfn"]] [47 :let "total" [48 :any "no-axiom +"] [49 :if [50 :let "or__0'1" [51 :any "no-axiom not"] [52 :if [53 :var "or__0'1"] [54 :var "or__0'1"] [55 :any "no-axiom not"]]] [56 :call "vs.jit-wasm/emit-gap"] [57 :any "op do"]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

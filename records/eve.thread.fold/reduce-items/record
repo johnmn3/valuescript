@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/reduce-items
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:c8068410eccc8135ffc5ec3d225a17bc67ff2e7ae1a1af33f90b1813e8e58603 259
-module meta meta.wasm sha256:c432068416c4d71f4dd1043f701958b3a2996709c312ba1990fdfe5ba6815d14 1000 kind=0
+module meta meta.wasm sha256:02d8ba32fa8574c151913db9ed921727fee998601f598355cde6508e0c1b6ae9 984 kind=0
 module fn fn.wasm sha256:58b6f846985a4b2bb3e4e4d48baf93bea86a59c4fe75d259128ec6d210c7258a 789 kind=1 arity=68
 leaf meta 0 "eve.thread.fold/reduce-items"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/reduce-items" ["kv?" "rf" "init" "items"] [1 :if [2 :var "kv?"] [3 :any "no-axiom reduce"] [4 :any "no-axiom reduce"]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

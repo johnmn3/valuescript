@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.task/run-work
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:e07106e52ca6c77802a75a465ec4be39e925a6da4869dce6455f22703d0cc788 490
-module meta meta.wasm sha256:41d4616d64fe12e9bd4b1f93b31a0ab562b49988819feb85d73cc1855f42d91d 907 kind=0
+module meta meta.wasm sha256:25943b9a5e4e4acde009a5b405a57474904eb1c95a863b589cea720ca4cdcd21 891 kind=0
 module fn fn.wasm sha256:89b854c1fd9ebd31231ed2e8c815a8ba15a22021dfd207f3bba8b7c9aa30bb0b 1010 kind=1 arity=66
 leaf meta 0 "eve.thread.task/run-work"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.task/run-work" ["work" "inside"] [1 :let "if_let__0" [2 :let "r__gdf1301117908_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1301117908_0"]]] [8 :if [9 :var "if_let__0"] [10 :let "f" [11 :var "if_let__0"] [12 :call "eve.thread-host/call-with-frame" [13 :let "r__gdf1301117908_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf1301117908_1"]]] [19 :fn []]]] [20 :call "eve.thread.task/call-with-conveyed" [21 :let "r__gdf1301117908_2" [22 :any "no-axiom vs.core/rt-get-door"] [23 :if [24 :any "no-axiom vs.core/rt-same?"] [25 :any "no-axiom vs.core/prog--get--2"] [26 :var "r__gdf1301117908_2"]]] [27 :fn []]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

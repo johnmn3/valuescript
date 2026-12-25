@@ -2,7 +2,7 @@ vs-record 1
 name java.util.UUID/fromString
 source src/java/util/UUID.vs
 span sha256:28f671768fd560cd719a70568f76ef48fa00852fb96f787be325e6f5fe31fbf6 644
-module fn fn.wasm sha256:44d55d5bfc3b94cc2a6c5f3cbafd36862d3576567bf78b4027904936c013e19d 1450 kind=1 arity=65
+module fn fn.wasm sha256:5ae7368f14749d06cd2a03a3a77a8a1507cef60e5e7cecc7fae11e914ca347a6 1466 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -20,13 +20,14 @@ leaf fn 13 "Invalid UUID string: "
 leaf fn 14 "str"
 leaf fn 15 "nth"
 leaf fn 16 "java.util.UUID/-parse-field"
-leaf fn 17 "clojure.string/join"
-leaf fn 18 "\x02:uuid"
-leaf fn 19 "java.util.UUID"
-leaf fn 20 "assoc"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "clojure.string/join"
+leaf fn 19 "\x02:uuid"
+leaf fn 20 "java.util.UUID"
+leaf fn 21 "assoc"
 type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.UUID/fromString" ["name"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

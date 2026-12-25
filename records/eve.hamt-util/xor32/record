@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/xor32
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:fa7981adc62709312d95f7c6a14c15f8c59ed2b63ef418b4f2edfb89ca66df09 48
-module meta meta.wasm sha256:cc1bf1f32bde187206d80be9eed598b0004f805e9fb0b3ac69c31a5a13385865 802 kind=0
+module meta meta.wasm sha256:eed1f565ee33bf395185549c8984a8a93a7e312715ed6fb47142889a66d00a09 786 kind=0
 module fn fn.wasm sha256:3cbeb9ad7cb2097c85892f8e692afca9ed41e44ae8ccdca6c96f021b5db8276a 1140 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xor32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xor32" ["a" "b"] [1 :call "eve.int32/ushr" [2 :op "bit-xor" ["box" "box"] [3 :var "a"] [4 :var "b"]] [5 :const 0]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

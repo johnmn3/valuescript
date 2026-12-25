@@ -3,7 +3,7 @@ name vs.cost.infer/lf*
 source src/vs/cost/infer.vs
 span sha256:b799c5dbd0fc5d43c6feef418f6ce8e2ff809b682703fa4187292976c5377116 91
 module fn fn.wasm sha256:1fffa379d912a37d4b90ac7a305204917e5b01308df2da7ba48da60722dd3ba4 561 kind=1
-module clo-815f39bd6fa94d68 clo-815f39bd6fa94d68.wasm sha256:6ad32cb4a759f11d0e25c28c742e94dcf7c72c1af0d0604c4377c40b596dedb2 418 kind=1 cid=clo-815f39bd6fa94d68 capc=1 argc=1
+module clo-815f39bd6fa94d68 clo-815f39bd6fa94d68.wasm sha256:41ab54f6bec45430622a24417844e5f423d52ed0dd714a40614c6bc6db691665 440 kind=1 cid=clo-815f39bd6fa94d68 capc=1 argc=1
 leaf fn 0 "\x02:const"
 leaf fn 1 "get"
 leaf fn 2 "vs.cost.infer/r*"
@@ -14,9 +14,10 @@ leaf fn 6 "vs.cost.infer/m-of"
 leaf fn 7 "vs.cost.infer/lf"
 leaf clo-815f39bd6fa94d68 0 "nth"
 leaf clo-815f39bd6fa94d68 1 "vs.cost.infer/r*"
+leaf clo-815f39bd6fa94d68 2 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t1 [:key :coef] t2] [:Get t1 [:key :const] t3] [:Seqable t0 t7] [:Seqable t2 t5] [:Seqable t3 t4] [:Seqable t5 t6]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.cost.infer/lf*" ["r" "x"] [1 :call "vs.cost.infer/lf" [2 :call "vs.cost.infer/r*" [3 :var "r"] [4 :any "no-axiom get"]] [5 :call "vs.cost.infer/m-of" [6 :call "vs.cost.infer/v-map" [7 :fn []] [8 :any "no-axiom get"]]]]]
 cost none :any 4
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

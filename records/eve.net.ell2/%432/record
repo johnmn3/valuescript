@@ -2,10 +2,13 @@ vs-record 1
 name eve.net.ell2/C2
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:d1bc0c47efa6f0e5ab4bb9bc7e8fdd0395fe5aedc4d9354946f9397282d8df86 101
-module value value.wasm sha256:2007f412196e3ae571d1f835431a111e4d9d2caf7b34d4e37780b3d6af121a42 578 kind=2
+module value value.wasm sha256:a5369291eead6dfa2697119e69e3f28282bd33725020137e8cf7a5a08e065c5e 687 kind=2
 module meta meta.wasm sha256:17b9c83ca6d290a258d81b02bdfe1671cf4f4acb2792ed12861df50cee5af8f3 480 kind=0
 leaf value 0 "eve.net.ell2/C2"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-ds-lit"
+leaf value 2 "vs.core/rt-ds-put"
+leaf value 3 "vs.core/rt-vec-ds"
+leaf value 4 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.ell2/C2"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -14,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ell2/C2" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

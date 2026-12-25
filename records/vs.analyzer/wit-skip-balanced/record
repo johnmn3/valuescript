@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/wit-skip-balanced" ["toks" "pos"] [1 :loop [["pos'1" [2 :var "pos"]] ["depth" [3 :const 1]]] [4 :if [5 :let "or__0" [6 :call "vs.analyzer/wit-at?" [7 :var "toks"] [8 :var "pos'1"] [9 :const :other] [10 :const nil]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom <="]]] [15 :var "pos'1"] [16 :let "t" [17 :call "vs.analyzer/wit-token" [18 :var "toks"] [19 :var "pos'1"]] [20 :let "k" [21 :call "vs.analyzer/wit-token-kind" [22 :var "t"]] [23 :let "x" [24 :call "vs.analyzer/wit-token-text" [25 :var "t"]] [26 :recur [27 :any "no-axiom +"] [28 :if [29 :let "and__0" [30 :any "no-axiom ="] [31 :if [32 :var "and__0"] [33 :any "no-axiom ="] [34 :var "and__0"]]] [35 :any "no-axiom +"] [36 :if [37 :let "and__0'1" [38 :any "no-axiom ="] [39 :if [40 :var "and__0'1"] [41 :any "no-axiom ="] [42 :var "and__0'1"]]] [43 :any "no-axiom -"] [44 :var "depth"]]]]]]]]]]
 cost none :callee 6
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

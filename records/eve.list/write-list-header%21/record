@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/write-list-header!
 source vendor/eve/src/eve/list.cljc
 span sha256:578f80ce388382ecf90dd697a8ef1b6c877a458bfc7529ccea4df9582c5fcbba 316
-module meta meta.wasm sha256:223ea05558d81c78c7f2f05de8ba98977a950747fd3124a9fddfc0dd96b4279c 885 kind=0
+module meta meta.wasm sha256:e7db58a3bdd37d3c0e21b3ef8a40af1cc9de546f23be2d2bb47b6914a2db838d 869 kind=0
 module fn fn.wasm sha256:6e3a9e1b266674e2e9c7f6e72b0baf5bfd2d11d91a7cd255d62430be36b93cbe 8707 kind=1 arity=67
 leaf meta 0 "eve.list/write-list-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/write-list-header!" ["sio" "cnt" "head-off"] [1 :let "hdr" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :any "op var"]] [5 :any "op do"]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

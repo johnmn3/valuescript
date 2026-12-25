@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-sym
 source src/vs/core.vs
 span sha256:99b24b2b49de0a574ebead71d66e66edce6b5ae603374c640f136625b18a849b 118
-module fn fn.wasm sha256:7166d3fbb48875d535c196ae64d35642f4904c8df5c0f64370ebe87cd73d221f 1184 kind=1
+module fn fn.wasm sha256:0016c43f7c538142084ee283b65c3c94e1a9cab53c51bccf8395d551343d7441 1182 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "values-equal"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-var-sym" ["v"] [1 :if [2 :any "no-axiom vs.core/prog-h-var-local?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :any "no-axiom vs.core/rt-mksym2"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

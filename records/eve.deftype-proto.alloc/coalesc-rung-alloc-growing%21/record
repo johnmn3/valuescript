@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/coalesc-rung-alloc-growing!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:17914ce52e8f4045c7e2ede6c1c0f63b023bb2edba3723d175b1abcbff2a20fb 1651
-module meta meta.wasm sha256:e4e653f889df482daa2e31462cd99103713fdd687df0b11ec82a9129b660dc39 1188 kind=0
+module meta meta.wasm sha256:e02031453f64be2d07fbbeed33e7892af7a88179018da49c17c89b1f681f656f 1168 kind=0
 module fn fn.wasm sha256:6dbce1e980359480b91f2375308a57a04e7b14c046047438944ce9dee13f09e4 29654 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -80,4 +80,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!" ["ctx" "rung-idx"] [1 :let "regions" [2 :any "no-axiom vs.core/rt-field"] [3 :let "size-bytes" [4 :call "eve.deftype-proto.coalesc/rung-size" [5 :var "rung-idx"]] [6 :if [7 :any "no-axiom clojure.core/aget"] [8 :let "or__0" [9 :let "when_let__0" [10 :call "eve.deftype-proto.coalesc/try-coalesc-alloc-rung!" [11 :any "no-axiom clojure.core/aget"] [12 :var "rung-idx"]] [13 :if [14 :var "when_let__0"] [15 :let "byte-off" [16 :var "when_let__0"] [17 :call "eve.deftype-proto.alloc/encode-slab-offset" [18 :any "op var"] [19 :var "byte-off"]]] [20 :const nil]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :loop [["attempts" [25 :const 0]]] [26 :if [27 :call "eve.deftype-proto.coalesc/descriptors-exhausted?" [28 :any "no-axiom clojure.core/aget"]] [29 :call "eve.deftype-proto.alloc/encode-slab-offset" [30 :any "op var"] [31 :call "eve.deftype-proto.coalesc/coalesc-alloc-rung!" [32 :any "no-axiom clojure.core/aget"] [33 :var "rung-idx"]]] [34 :let "grew?" [35 :call "eve.deftype-proto.alloc/grow-coalesc-once!" [36 :var "ctx"]] [37 :let "if_let__0" [38 :call "eve.deftype-proto.coalesc/try-coalesc-alloc-rung!" [39 :any "no-axiom clojure.core/aget"] [40 :var "rung-idx"]] [41 :if [42 :var "if_let__0"] [43 :let "byte-off'1" [44 :var "if_let__0"] [45 :call "eve.deftype-proto.alloc/encode-slab-offset" [46 :any "op var"] [47 :var "byte-off'1"]]] [48 :if [49 :let "and__0" [50 :var "grew?"] [51 :if [52 :var "and__0"] [53 :op "<" ["raw" "raw"] [54 :var "attempts"] [55 :const 20]] [56 :var "and__0"]]] [57 :recur [58 :op "inc" ["raw"] [59 :var "attempts"]]] [60 :any "op throw"]]]]]]]]] [61 :any "op throw"]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

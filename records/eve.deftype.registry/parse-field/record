@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/parse-field
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:cf80d1a125560b76a0fe364e5fad5bdcfd3c3a1ddaeef8b08277307648539670 2515
-module meta meta.wasm sha256:72b75bd9be8aacab3e44e8422c24ccc5239cd119e313621f5a2c901a16eec570 1347 kind=0
-module fn fn.wasm sha256:c6f1138fa2f805a529b44778e913812e40bdaf7899ba4612c90f9c359a9dc82b 2234 kind=1 arity=65
+module meta meta.wasm sha256:58454f7877c90ac0c68620eff3765c0c828cb524ce1d8d797fbbda3c7addf1c4 1331 kind=0
+module fn fn.wasm sha256:86b0bc56e6a703a05b216bf0fb4e947f153204905017cdcfb977e290aeb25ca8 2311 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/parse-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,11 +62,13 @@ leaf fn 37 "\x02:type-class"
 leaf fn 38 "\x02:pointer?"
 leaf fn 39 "boolean"
 leaf fn 40 "\x02:ref?"
-leaf fn 41 "vs.core/rt-kvmap-own"
+leaf fn 41 "vs.core/rt-ds-lit"
+leaf fn 42 "vs.core/rt-ds-put"
+leaf fn 43 "vs.core/rt-kvmap-ds"
 inline eve.deftype.registry/primitive-type?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype.registry/parse-field" ["field-sym"] [1 :let "m" [2 :any "no-axiom meta"] [3 :let "mutability" [4 :if [5 :let "r__gdf435977140_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf435977140_0"]]] [11 :const :other] [12 :if [13 :let "r__gdf435977140_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf435977140_1"]]] [19 :const :other] [20 :const :other]]] [21 :let "hint-keys" [22 :any "no-axiom remove"] [23 :let "type-hint" [24 :any "no-axiom first"] [25 :let "type-class" [26 :if [27 :let "or__0" [28 :let "r__gdf435977140_2" [29 :any "no-axiom vs.core/rt-get-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--get--2"] [33 :var "r__gdf435977140_2"]]] [34 :if [35 :var "or__0"] [36 :var "or__0"] [37 :let "and__0" [38 :any "no-axiom nil?"] [39 :if [40 :var "and__0"] [41 :let "r__gdf435977140_3" [42 :any "no-axiom vs.core/rt-get-door"] [43 :if [44 :any "no-axiom vs.core/rt-same?"] [45 :any "no-axiom vs.core/prog--get--2"] [46 :var "r__gdf435977140_3"]]] [47 :var "and__0"]]]]] [48 :const :other] [49 :if [50 :any "no-axiom nil?"] [51 :const :other] [52 :if [53 :call "eve.deftype.registry/primitive-type?" [54 :var "type-hint"]] [55 :const :other] [56 :const :other]]]] [57 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

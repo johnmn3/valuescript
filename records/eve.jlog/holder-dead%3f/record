@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/holder-dead?
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9fcab8f9c667f7d8c70458c6c1b3e2dfb1557db4a945944a866cb8e22a443328 648
-module meta meta.wasm sha256:be99de77284adeab8d4a49735de637712149b18de355c0986e34cab018bd480e 1258 kind=0
+module meta meta.wasm sha256:a1248f46e73fa440bc3141ff125312e372ea54945c9d07111da4d92c506af8c1 1355 kind=0
 module fn fn.wasm sha256:40d6713b97250a7bbd10eab38e254a1369c0926007cc606dd7789e3f7386efe9 3063 kind=1 arity=71
 leaf meta 0 "eve.jlog/holder-dead?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -22,12 +22,15 @@ leaf meta 14 "\x01st"
 leaf meta 15 "\x01stale?"
 leaf meta 16 "\x01stale-ms"
 leaf meta 17 "\x01first-seen"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "zipmap"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-vec-ds"
+leaf meta 21 "vs.core/rt-vec-lit"
+leaf meta 22 "\x02:private"
+leaf meta 23 "zipmap"
+leaf meta 24 "list"
+leaf meta 25 "merge"
+leaf meta 26 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -54,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/holder-dead?" ["log" "k" "i" "st" "stale?" "stale-ms" "first-seen"] [1 :let "w" [2 :call "eve.mem/-load-i32" [3 :let "r__gdf1916238368_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1916238368_0"]]] [9 :call "eve.jlog/sowner-off" [10 :var "log"] [11 :var "k"] [12 :var "i"]]] [13 :if [14 :any "no-axiom =="] [15 :let "owner" [16 :op "dec" ["raw"] [17 :op "bit-and" ["raw" "raw"] [18 :var "w"] [19 :const 16383]]] [20 :let "and__0" [21 :any "no-axiom vs.core/num-ge"] [22 :if [23 :var "and__0"] [24 :any "op call"] [25 :var "and__0"]]]] [26 :op ">" ["raw" "raw"] [27 :op "-" ["raw" "raw"] [28 :call "eve.process/now-ms"] [29 :var "first-seen"]] [30 :var "stale-ms"]]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

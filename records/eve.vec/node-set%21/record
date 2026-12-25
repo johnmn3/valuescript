@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/node-set!
 source vendor/eve/src/eve/vec.cljc
 span sha256:3db24d2037a9a7d9ef71f5582aeda5e5e73efbf735a13123f874c39fb0e25248 94
-module meta meta.wasm sha256:24f98fdd60751ece4581a86454fac0f3f9758a102b215b16156b0c26cb708da1 833 kind=0
+module meta meta.wasm sha256:6a746c99f2670e7e650051a4b028d03bdc295a6a6ca75113cab54cc2a765bd11 817 kind=0
 module fn fn.wasm sha256:d436f2c94946163495b09a5490c0fba63c1c846bca6e30bce7f31873fa60b3f0 2460 kind=1 arity=68
 leaf meta 0 "eve.vec/node-set!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/node-set!" ["sio" "node-off" "i" "val"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,11 +2,11 @@ vs-record 1
 name eve.flat.chunk/open
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7bf0842aa8a601225de769d52261d15d1ce5efa0910972d6ff283d9162670ea2 231
-module meta meta.wasm sha256:2c768371bf45b6753a6e2d26251d6a9b783fbe41e81e0226a1510c34ca9377e7 986 kind=0
+module meta meta.wasm sha256:8b8a20b2b1773d8ff9442a485a8e954398a7dbe5f162bfcd46c23ad3521af243 970 kind=0
 module value value.wasm sha256:df8a372e4c492e5a2bb8603a510cddb92bb88ca150998761be714aded7e69d62 514 kind=2
-module meta.1 meta.1.wasm sha256:48fa1e02b6f9668bee4b18a8eb08b3df8b11b97a8b9c2ba4d309f9e2405de765 690 kind=0
+module meta.1 meta.1.wasm sha256:2979891635afea6a5a606abfd513bcc1a34bc6c1ab6e03b34fa9709cc91b2f93 680 kind=0
 module value.1 value.1.wasm sha256:df8a372e4c492e5a2bb8603a510cddb92bb88ca150998761be714aded7e69d62 514 kind=2
-module meta.2 meta.2.wasm sha256:48fa1e02b6f9668bee4b18a8eb08b3df8b11b97a8b9c2ba4d309f9e2405de765 690 kind=0
+module meta.2 meta.2.wasm sha256:2979891635afea6a5a606abfd513bcc1a34bc6c1ab6e03b34fa9709cc91b2f93 680 kind=0
 module fn fn.wasm sha256:d995e9f65b5cace4892992d9ea965dcc3397264d94705ba981f37ad92eadbc93 588 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/open"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/open" ["bs"] [1 :let "ctx" [2 :call "eve.flat.chunk/header-ctx" [3 :var "bs"] [4 :const :other]] [5 :call "eve.flat.chunk/read-value" [6 :var "ctx"] [7 :any "no-axiom vs.core/rt-field"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

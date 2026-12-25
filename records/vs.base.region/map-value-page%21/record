@@ -2,7 +2,7 @@ vs-record 1
 name vs.base.region/map-value-page!
 source src/vs/base/region.vs
 span sha256:9272a2df003d65daab1c9cc7422c0c3e47b0548fe663e7919ca405e8ac8bcaa5 512
-module fn fn.wasm sha256:951fd79c1c9f28766e430fe7ca79284b55566dc25015ac2037add64c865dc8fc 1145 kind=1 arity=66
+module fn fn.wasm sha256:e2f38ae12ec2082701d83769430e362d3414e4171ba077d5cdca8eb66a5aec9a 1135 kind=1 arity=66
 leaf fn 0 "vs.base.region/OP_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.base.region/request!"
@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.base.region/map-value-page!" ["addr" "k"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :var "k"] [4 :call "vs.base.region/request!" [5 :any "op var"] [6 :var "addr"] [7 :const 2] [8 :var "k"] [9 :const 0] [10 :const nil]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

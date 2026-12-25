@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/cmp
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:0a6167e6ac511f1688f884ef220742997d61c647d023c820fdc22bda5079cf8d 301
-module meta meta.wasm sha256:3e8011082015b710da6e963c8ad078276eda727abbc3af4a93dbad5b18888275 802 kind=0
+module meta meta.wasm sha256:2bc576df49f3c6e658b5b9cc827a2e4da74a040b52c6be4e825442d3e056752d 786 kind=0
 module fn fn.wasm sha256:b943fb370d475b19f07aac6dcd46844c91808850b34ae019c5f5fb818ad2b7d2 1342 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/cmp" ["a" "b"] [1 :let "la" [2 :any "count-receiver"] [3 :let "lb" [4 :any "count-receiver"] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "la"] [8 :var "lb"]] [9 :const -1] [10 :if [11 :op ">" ["raw" "raw"] [12 :var "la"] [13 :var "lb"]] [14 :const 1] [15 :loop [["i" [16 :op "dec" ["raw"] [17 :var "la"]]]] [18 :if [19 :any "no-axiom vs.core/num-neg?"] [20 :const 0] [21 :let "x" [22 :let "r__gdf702600393_0" [23 :any "no-axiom vs.core/rt-nth-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--nth--2"] [27 :var "r__gdf702600393_0"]]] [28 :let "y" [29 :let "r__gdf702600393_1" [30 :any "no-axiom vs.core/rt-nth-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--nth--2"] [34 :var "r__gdf702600393_1"]]] [35 :if [36 :op "<" ["raw" "raw"] [37 :var "x"] [38 :var "y"]] [39 :const -1] [40 :if [41 :op ">" ["raw" "raw"] [42 :var "x"] [43 :var "y"]] [44 :const 1] [45 :recur [46 :op "dec" ["raw"] [47 :var "i"]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/functype
 source src/vs/wasm/encode.vs
 span sha256:2c69039525bc095df82044d683de3e25c85abe35f1dab1c6b67d0595946b000a 225
-module fn fn.wasm sha256:e29c79b2efbdf7c16caafeee83bb929495d813cde9aa4b3bbd57d74145263e23 2091 kind=1
+module fn fn.wasm sha256:3f36737ab1dbf9029068b2fbd4f2fa0f422d638ebd453d9fcef27f68d0f37461 2087 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
 leaf fn 2 "lookup-value"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/functype" ["sig"] [1 :let "r" [2 :any "no-axiom nth"] [3 :call "vs.wasm.encode/bcat" [4 :any "vector-items"]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

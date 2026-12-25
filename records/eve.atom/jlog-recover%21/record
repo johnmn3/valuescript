@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-recover!
 source vendor/eve/src/eve/atom.cljc
 span sha256:86eda67395db71017b2840a9335174bb0dcaaed7ca02f3a30acacebe7bbebf47 806
-module meta meta.wasm sha256:762696804e1a3ded6a7fa661920e508d4c9e7017dd0b5ebed8b1b10197976a9c 1214 kind=0
-module fn fn.wasm sha256:3eaae27bfc892851d58962bddd136bd386a8340ea7ab5e8ca7d9169b976e988b 2765 kind=1 arity=68
+module meta meta.wasm sha256:c7a2f4a128af14cc7d061f83145796421c59853667dd8ccaf1f3fb5d2c1a60cb 1198 kind=0
+module fn fn.wasm sha256:1cca87dc28342df06d8256322c253d65285961b1fa4540d3b8a72bb32a2499cf 2749 kind=1 arity=68
 leaf meta 0 "eve.atom/jlog-recover!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-recover!" ["root-r" "sio" "base-path" "opts"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

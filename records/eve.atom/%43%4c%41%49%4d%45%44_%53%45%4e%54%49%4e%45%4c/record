@@ -3,7 +3,7 @@ name eve.atom/CLAIMED_SENTINEL
 source vendor/eve/src/eve/atom.cljc
 span sha256:b139821401b115dd2e9e21ad02910c4a51e6795c511ab5ab2cf548b24651ce0f 33
 module value value.wasm sha256:3f73890ebf95d4e18168a3323f44000ae184b78b083c655e45c24e535f22a4ea 463 kind=2
-module meta meta.wasm sha256:4ce0fcdae07087faa5a49ff3e01db9830fee0e3403452c8e3d6884e548753c85 696 kind=0
+module meta meta.wasm sha256:354ff5a84615baaeae04d7d0589c0ab40e81e2ce9a67bf1e7bfbe0729009ae56 686 kind=0
 leaf value 0 "eve.atom/CLAIMED_SENTINEL"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.atom/CLAIMED_SENTINEL"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/CLAIMED_SENTINEL" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

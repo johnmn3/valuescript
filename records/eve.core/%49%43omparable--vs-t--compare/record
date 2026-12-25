@@ -7,7 +7,7 @@ module value value.wasm sha256:c153b7f28a418089091830f1ff21338ca52f9bb6ad3fa63ad
 module meta meta.wasm sha256:fe3f4d6b1c6861da120d940b402cfc0f12a1e597c1be637d184ead75accd268d 500 kind=0
 module meta.1 meta.1.wasm sha256:ecff21a15ac1fb98884f4642cafc8dcdbcf410f328531ba1918b8125bb0ab9a4 597 kind=0
 module meta.2 meta.2.wasm sha256:ea692c4158c74a870227540edc790cf2d1358f52e40d0882a4beef345a3fb9f4 544 kind=0
-module meta.3 meta.3.wasm sha256:de06c4a25622147829031b80afcf34b4ff64d13032c6c45b97076bdcbf01a6d8 745 kind=0
+module meta.3 meta.3.wasm sha256:ddb977461ba0d4a1a1de1e7beaeb8537d308c0f0d7e9f046b5ca66b29613ed55 728 kind=0
 leaf value 0 "eve.core/IComparable--vs-t--compare"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/IComparable--vs-t--compare" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

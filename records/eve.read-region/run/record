@@ -2,8 +2,8 @@ vs-record 1
 name eve.read-region/run
 source vendor/eve/src/eve/read_region.cljc
 span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
-module meta meta.wasm sha256:d7883ca40254363bdd817de0f42558773752c59a8f6ea70f1adb3ed5cefb4a78 1031 kind=0
-module fn fn.wasm sha256:ce18ca4331a9f87f6d9cb44658933cab77a3596334e9d5b8d2df3d65c367296d 888 kind=1 arity=66
+module meta meta.wasm sha256:3a7fc352c1145e02e119b37ecbdd65428ace507c10d7b3335a20f537bd315b85 1015 kind=0
+module fn fn.wasm sha256:f7fc78c8ff9817c16babf433536cae9f3bed2d673d0e932f83d26ac8bdcbcf41 882 kind=1 arity=66
 leaf meta 0 "eve.read-region/run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.read-region/run" ["f" "materialize"] [1 :if [2 :any "op var"] [3 :any "op call"] [4 :let "region" [5 :any "no-axiom vs.core/rt-kvmap-own"] [6 :any "op try"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

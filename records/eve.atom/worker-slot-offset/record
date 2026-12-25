@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/worker-slot-offset
 source vendor/eve/src/eve/atom.cljc
 span sha256:e8ea797f310c24e1f50e1bc60a33da9d88af5a97927f054bd126afe3b7e103af 130
-module meta meta.wasm sha256:3422c4a6c7b7611dcf1f611ee45f49717ec5adfcffa0316ec6bf3f5d3e5c3a11 836 kind=0
+module meta meta.wasm sha256:605b2cb616da1cf77bee130e1229ad1ed5994944a0752b5df12bac2e23bae2a6 820 kind=0
 module fn fn.wasm sha256:83bb96334d854712ad84d88bf1dc3f96b1f685a1c28df7dab2581f8adbdffae6 645 kind=1 arity=66
 leaf meta 0 "eve.atom/worker-slot-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/worker-slot-offset" ["slot-idx" "field-offset"] [1 :op "+" ["raw" "raw" "raw"] [2 :any "op var"] [3 :op "*" ["raw" "raw"] [4 :var "slot-idx"] [5 :any "op var"]] [6 :var "field-offset"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

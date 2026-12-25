@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-oc-parts
 source src/vs/analyzer.vs
 span sha256:71f3d761ae3041f4bdc970ae2b98b3d15666b3f53d0a38087bd651febc530dd4 801
-module fn fn.wasm sha256:97d257e74f57770425de637817a29be196f0eeec68b15875206d1ae490919384 4044 kind=1
+module fn fn.wasm sha256:9f2a25c43837beb20b7c16c0c69031412705e8bd8306a7a7bc855873de573488 4064 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "/"
 leaf fn 2 "str"
@@ -21,7 +21,8 @@ leaf fn 14 "\x02:macro"
 leaf fn 15 "\x02:twice-defined"
 leaf fn 16 "vs.analyzer/eo-defn-parts"
 leaf fn 17 "vs.analyzer/zh-param-at"
-leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 19 "vs.core/rt-lng-bits"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/f6-direct-def-ent
 inline vs.analyzer/f6-direct-flag?
@@ -31,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-oc-parts" ["h" "i" "argc" "ns"] [1 :let "nm" [2 :call "vs.analyzer/eo-bare-sym-name" [3 :var "h"]] [4 :let "q" [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :any "no-axiom str"]] [9 :let "d" [10 :any "no-axiom deref"] [11 :let "e" [12 :if [13 :if [14 :any "no-axiom nil?"] [15 :const :other] [16 :let "or__0" [17 :any "no-axiom nil?"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :call "vs.analyzer-scope/nsc-defs-has?" [22 :var "ns"] [23 :any "str of other than a text and a raw number"]]]]] [24 :const nil] [25 :if [26 :call "vs.analyzer/eo-borrowed-at?" [27 :var "q"] [28 :var "argc"] [29 :var "i"]] [30 :call "vs.analyzer/f6-direct-def-ent" [31 :var "d"] [32 :var "q"]] [33 :const nil]]] [34 :let "parts" [35 :if [36 :any "no-axiom nil?"] [37 :const nil] [38 :if [39 :let "or__0'1" [40 :call "vs.analyzer/f6-direct-flag?" [41 :any "no-axiom form-nth"] [42 :const :other]] [43 :if [44 :var "or__0'1"] [45 :var "or__0'1"] [46 :let "or__1" [47 :call "vs.analyzer/f6-direct-flag?" [48 :any "no-axiom form-nth"] [49 :const :other]] [50 :if [51 :var "or__1"] [52 :var "or__1"] [53 :call "vs.analyzer/f6-direct-flag?" [54 :any "no-axiom form-nth"] [55 :const :other]]]]]] [56 :const nil] [57 :call "vs.analyzer/eo-defn-parts" [58 :any "no-axiom form-nth"]]]] [59 :let "pa" [60 :if [61 :any "no-axiom nil?"] [62 :const nil] [63 :call "vs.analyzer/zh-param-at" [64 :any "no-axiom form-nth"] [65 :var "argc"] [66 :var "i"]]] [67 :if [68 :any "no-axiom nil?"] [69 :const nil] [70 :any "vector-items"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

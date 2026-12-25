@@ -7,22 +7,22 @@ module value value.wasm sha256:7b33df0c64b265fb74815a6437645e2e03490e06af4215eba
 module meta meta.wasm sha256:092e76a8e3e4728edeb1ff15e9005a63a01d5b3d9e44102e229a70d6b28c020b 503 kind=0
 module meta.1 meta.1.wasm sha256:ebc24b4370be1522b9f15bbb22916b1bb32cf9964250894d8ff2eb5935e921b5 600 kind=0
 module meta.2 meta.2.wasm sha256:29050783d6c731ccfbce649f998ac068facd7b00d7de077f4834e230da45780d 550 kind=0
-module meta.3 meta.3.wasm sha256:d45075ee4750d33004f262927eb69556f9a1730215fd4eca9a9a3cb19e71ae0a 743 kind=0
+module meta.3 meta.3.wasm sha256:5cb5e90acb2b71667adee7f20d42e59b8be6114dbafd0723fca88bea5a5b52b4 727 kind=0
 module value.1 value.1.wasm sha256:0937db675edcda9da766705b43b41c65e9e0bdd42cf13420ceb38fe7e643ab42 506 kind=2 fname=eve.thread.future%2f%49%46uture--vs-t--deref-within
 module meta.4 meta.4.wasm sha256:ec438eaa81e05921148e2449c5dc1705a8f6f0a6b33c03ff292cf56c1911be5f 510 kind=0
 module meta.5 meta.5.wasm sha256:f2cf938f86bab247b4c673bbacf1f80f0777fbf94fa6ec5e18d6226d28add102 607 kind=0
 module meta.6 meta.6.wasm sha256:13c2e14f7c4b9c9d6b2503ca735919b30ca11a86c0ca539a4d101e3c8d30c635 564 kind=0
-module meta.7 meta.7.wasm sha256:d0513136d9ea48e73b0e0113adef74cd70e0e7c81b0fb3c05b1b50ec2e0c6b30 788 kind=0
+module meta.7 meta.7.wasm sha256:a953f00b278f9c7d40016cef1faa4d28b8f8c4715d715b21e90409e554bc2726 771 kind=0
 module value.2 value.2.wasm sha256:a648bed9690c581ab3db8f96d95541a47f4bec0031369756bc64c873ae107acc 501 kind=2 fname=eve.thread.future%2f%49%46uture--vs-t--cancel%21
 module meta.8 meta.8.wasm sha256:1b77e78b64e11ba6a39f87402c3122b727a13ffd1b0edc46b260503a009c2a7e 505 kind=0
 module meta.9 meta.9.wasm sha256:98e333fd62c0d505bf0fd122f4c10ae654f3b4b2088cf902d34259ed353f9f27 602 kind=0
 module meta.10 meta.10.wasm sha256:165ee5a4c7cfe980668f60363d9558361a90697235db5c5a32e7e88b984678fe 554 kind=0
-module meta.11 meta.11.wasm sha256:70e08d42d468fa003044ad7c2869aecc8dab3f9b0700f89c595f7ff6a9a68429 747 kind=0
+module meta.11 meta.11.wasm sha256:8bc9051d3c0984e51b85d3d54f5996be030b7c2ed0eb5fbc6825d79e80f0f152 731 kind=0
 module value.3 value.3.wasm sha256:fbc4dac14e35ffe3417235b0a53641dbebe3455563d42949d5e466e4afd88421 502 kind=2 fname=eve.thread.future%2f%49%46uture--vs-t--deliver%21
 module meta.12 meta.12.wasm sha256:6208ff932bc7408632a631f04886e32b1719e95d60fdd567e0c35fd739219806 506 kind=0
 module meta.13 meta.13.wasm sha256:41e4483657e999052c039ca641acc781c77cdc23fd5845c7b1368bf5ec6db327 603 kind=0
 module meta.14 meta.14.wasm sha256:a90cc28d85d787db0d3b0c6ad66a072957b0ca6f18d3198edd8865603cd43d1d 556 kind=0
-module meta.15 meta.15.wasm sha256:fed5b733d942ff56923613ecb15ab736b17e94ac268cfd9fb17e613b317909c9 765 kind=0
+module meta.15 meta.15.wasm sha256:d6f3db9d57de19e8a1ebaf6a38c279b8d205f2a91bf1ab516bc67d663928da7f 748 kind=0
 leaf value 0 "eve.thread.future/IFuture--vs-t--entry"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -147,4 +147,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.future/IFuture--vs-t--entry" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

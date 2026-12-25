@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/load-i32
 source vendor/eve/src/eve/mem.cljc
 span sha256:ee5e46e6d864fb399cd30d79919bafc6be7c4b26f86e4b680e3f470604a4566c 73
-module meta meta.wasm sha256:4d21ad98a6c015b77fcfe0e2ed331e00e3fd6fc501da8d34f4a820b3b59b0424 744 kind=0
+module meta meta.wasm sha256:808d3bc756b16706207ad9231247806cb46b07a1df888dacfb5859d7ba9e3e7a 727 kind=0
 module fn fn.wasm sha256:0c321fceab7bac27bf91fa5faef3c8b27950642cd0e591127a4bae5898fafce3 520 kind=1 arity=66
 leaf meta 0 "eve.mem/load-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/load-i32" ["r" "byte-off"] [1 :call "eve.mem/-load-i32" [2 :var "r"] [3 :var "byte-off"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

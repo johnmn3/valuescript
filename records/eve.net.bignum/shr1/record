@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/shr1
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:615653fa3155477d4e54d1fee436ee1e2a4a7a9b43381a9655d7804c97de260c 149
-module meta meta.wasm sha256:a6c60173ba58a1511c4f2d455339ca510fb8b17eee4a82cbc4f7cf718dba5d3e 791 kind=0
+module meta meta.wasm sha256:ef0356fec28c0812aeb8bc6db7a1f88da69d500c3db9ab7bd99df28c5589f6d3 775 kind=0
 module fn fn.wasm sha256:98499dcb6a386cf3804b1c5ef6d18e249da3664207257c309400c3798b333ecf 1030 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/shr1"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/shr1" ["a"] [1 :call "eve.net.bignum/norm" [2 :any "no-axiom vec"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

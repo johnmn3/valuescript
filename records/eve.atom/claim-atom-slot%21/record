@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/claim-atom-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:1b5e13480d29ee2c9e0cdb980986111ca122793d3465fd77108bfb53ec8d57dd 1757
-module meta meta.wasm sha256:7dbbe0b62dfdf3b9fc62fda756f2ef1a0896b53d49ed637c7fcce266f7ce3381 997 kind=0
-module fn fn.wasm sha256:0495e1a9f20f8c865e92cc9c884a9b30d31e9adb1de4bb9e9d498d021e3fedae 2476 kind=1 arity=66
+module meta meta.wasm sha256:7640a4e1dda75e2df1d240c6a697e3354d497c12e4c51f1ff6b897918ab4f04f 980 kind=0
+module fn fn.wasm sha256:cac47b71593a17e774bbe127405108d29f42de20d480cad8e38afcdcf2f5f4a9 2466 kind=1 arity=66
 leaf meta 0 "eve.atom/claim-atom-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/claim-atom-slot!" ["root-r" "name-hash"] [1 :let "cap" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :any "op var"]] [5 :let "cap'1" [6 :if [7 :any "no-axiom vs.core/num-pos?"] [8 :var "cap"] [9 :any "op var"]] [10 :let "reach" [11 :any "no-axiom vs.core/num-min"] [12 :let "hint" [13 :call "eve.mem/-load-i32" [14 :var "root-r"] [15 :any "op var"]] [16 :loop [["i" [17 :any "no-axiom vs.core/num-max"]]] [18 :any "op do"]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.sha512/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:62b3f323caf6c6f3789714ecee95932e766bbaeaeb1a27cd0a8abc5b3d586bf4 36
-module meta meta.wasm sha256:30eafb4cd45c718dc67923f63d5666cbf5fa629cbc5cfefc4c35ebe3d57e21dd 801 kind=0
+module meta meta.wasm sha256:5b0843ffe0bf4acfc6644818270028e8690211c39399a124d12be3cc8d2d8b98 785 kind=0
 module fn fn.wasm sha256:06f977ec77326a2efdd1aea10b86fe256b842e1cedcb74f40152133453f62daf 481 kind=1 arity=65 rest=1
 leaf meta 0 "eve.net.sha512/add"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.sha512/add" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

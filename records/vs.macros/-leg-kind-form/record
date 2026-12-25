@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-leg-kind-form
 source src/vs/macros.vs
 span sha256:db319e8d6243c7c1312af45b204c62b610e7e25f49f39747c36ba99c43e11747 1446
-module fn fn.wasm sha256:5a8745194ab2b9fcdc8860ae5671da741d4db3758ecd87a290c911057eb21ae9 4100 kind=1
+module fn fn.wasm sha256:9d92d6d35d40c635f2a84328bb604ef734ffeb993bc1a64420e8d73b5bc715a7 4199 kind=1
 leaf fn 0 "string?"
 leaf fn 1 "string"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -26,27 +26,30 @@ leaf fn 19 "list?"
 leaf fn 20 "list"
 leaf fn 21 "seq?"
 leaf fn 22 "seq"
-leaf fn 23 "cond"
-leaf fn 24 "vs.reader-host/sym"
-leaf fn 25 "vs.kernel-collections/reader_accum_new"
-leaf fn 26 "vs.kernel-collections/reader_accum_push"
-leaf fn 27 "prog-h-vs-type"
-leaf fn 28 "vs.core"
-leaf fn 29 "vs.form-runtime/isVector"
-leaf fn 30 "vs.form-runtime/isList"
-leaf fn 31 "vs.form-runtime/formCount"
-leaf fn 32 "vs.macros/-fnth"
-leaf fn 33 "vs.form-runtime/makeList"
-leaf fn 34 "map?"
-leaf fn 35 "clojure.core"
-leaf fn 36 "map"
-leaf fn 37 "count"
-leaf fn 38 "nth"
-leaf fn 39 "rt-regex?"
-leaf fn 40 "regexp"
-leaf fn 41 "else"
-leaf fn 42 "vs.reader-host/keyword"
-leaf fn 43 "object"
+leaf fn 23 "vs.core/rt-ds-lit"
+leaf fn 24 "vs.core/rt-ds-put"
+leaf fn 25 "vs.core/rt-vec-ds"
+leaf fn 26 "cond"
+leaf fn 27 "vs.reader-host/sym"
+leaf fn 28 "vs.kernel-collections/reader_accum_new"
+leaf fn 29 "vs.kernel-collections/reader_accum_push"
+leaf fn 30 "prog-h-vs-type"
+leaf fn 31 "vs.core"
+leaf fn 32 "vs.form-runtime/isVector"
+leaf fn 33 "vs.form-runtime/isList"
+leaf fn 34 "vs.form-runtime/formCount"
+leaf fn 35 "vs.macros/-fnth"
+leaf fn 36 "vs.form-runtime/makeList"
+leaf fn 37 "map?"
+leaf fn 38 "clojure.core"
+leaf fn 39 "map"
+leaf fn 40 "count"
+leaf fn 41 "nth"
+leaf fn 42 "rt-regex?"
+leaf fn 43 "regexp"
+leaf fn 44 "else"
+leaf fn 45 "vs.reader-host/keyword"
+leaf fn 46 "object"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
@@ -59,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-leg-kind-form" ["this"] [1 :let "kinds" [2 :any "vector-items"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.macros/-acc-push" [6 :call "vs.macros/-acc-push" [7 :call "vs.macros/-acc-push" [8 :call "vs.macros/-acc-push" [9 :call "vs.macros/-acc1" [10 :call "vs.macros/-sym" [11 :const :other]]] [12 :call "vs.macros/-list2" [13 :call "vs.reader-host/sym" [14 :const :other] [15 :const :other]] [16 :var "this"]]] [17 :call "vs.macros/-list2" [18 :call "vs.reader-host/sym" [19 :const :other] [20 :const :other]] [21 :var "this"]]] [22 :call "vs.macros/-list2" [23 :call "vs.macros/-core-sym" [24 :const :other]] [25 :var "this"]]] [26 :const :other]]]] [27 :if [28 :any "no-axiom <"] [29 :recur [30 :any "no-axiom +"] [31 :call "vs.macros/-acc-push" [32 :call "vs.macros/-acc-push" [33 :var "acc"] [34 :call "vs.macros/-list2" [35 :call "vs.macros/-core-sym" [36 :any "no-axiom nth"]] [37 :var "this"]]] [38 :any "no-axiom nth"]]] [39 :call "vs.macros/-make-list" [40 :call "vs.macros/-acc-push" [41 :call "vs.macros/-acc-push" [42 :call "vs.macros/-acc-push" [43 :call "vs.macros/-acc-push" [44 :var "acc"] [45 :call "vs.macros/-list2" [46 :call "vs.reader-host/sym" [47 :const :other] [48 :const :other]] [49 :var "this"]]] [50 :const :other]] [51 :call "vs.macros/-kw" [52 :const :other]]] [53 :const :other]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

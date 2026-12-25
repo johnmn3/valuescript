@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/flat-eve-array
 source vendor/eve/src/eve/array.cljc
 span sha256:6b704f77740e99bda277a62dd4ce2408f4a04e650d58ac0847c35da7695a4440 1452
-module meta meta.wasm sha256:e0fc1293f98e1baf09e7647491e01ebccd0e1be6ad857318fa23a0fb6134dcfe 1254 kind=0
+module meta meta.wasm sha256:2577d13c64876a22997c4bba5ec7e00d4ff7183522e8a8b0354b2a58af3ae0b9 1237 kind=0
 module fn fn.wasm sha256:d6a775e5fbb89e92d3effd26cb545e23883b2610f6197a8e4bdb33ab531655a1 4217 kind=1 arity=67
 leaf meta 0 "eve.array/flat-eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -75,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/flat-eve-array" ["type-kw" "size-or-coll" "init-val"] [1 :let "elems" [2 :any "no-axiom with-meta"] [3 :let "pack" [4 :any "op try"] [5 :any "op do"]]]]
 cost none :any 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

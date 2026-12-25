@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/await-durable!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c0cb9c28fdbabf21c1aa2ffdb2c4e621d22f9df7e00914d892c1456b43073770 675
-module meta meta.wasm sha256:9d79eb4e442b3cca546e19b9dc69ab4e03df2cb07431e5eb0785f0f637131e46 1073 kind=0
+module meta meta.wasm sha256:c2d53c195efbef9647acd26eae39d6c745797e50babbdd2831ba9cd6cacddfd9 1056 kind=0
 module fn fn.wasm sha256:74bcf28fe1dfd36d8d04816f2e3a3d22dd203b7a602e3c1dddf19f8b8d05d281 5241 kind=1 arity=69
 leaf meta 0 "eve.jlog/await-durable!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -63,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/await-durable!" ["log" "seq" "stale?" "stale-ms" "force!"] [1 :loop [["waited-since" [2 :const nil]] ["spins" [3 :const 0]]] [4 :let "d" [5 :call "eve.jlog/force-through!" [6 :var "log"]] [7 :if [8 :any "no-axiom not"] [9 :let "ws" [10 :let "or__0" [11 :var "waited-since"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :call "eve.process/now-ms"]]] [16 :if [17 :call "eve.jlog/hole-dead?" [18 :var "log"] [19 :var "d"] [20 :var "stale?"] [21 :var "stale-ms"] [22 :var "ws"]] [23 :any "op do"] [24 :any "op do"]]] [25 :const nil]]]]]
 cost none :callee 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

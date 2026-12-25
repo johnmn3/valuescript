@@ -3,7 +3,7 @@ name eve.thread.fold/carry-probe
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:6ef840a6707741a13e36d940a64568e6ab0816633e5e3f12ba204d7884909acb 76
 module value value.wasm sha256:13e56734602ed0d203f9ad84349142698e037324bbefcd9e45c06a4ccbcdb26c 466 kind=2
-module meta meta.wasm sha256:8c2f97848ae7eeca9bee7ae44caffc7e4348685e64630d8e264ded8ab14b0b6d 736 kind=0
+module meta meta.wasm sha256:828745fd0674df3c704e6b30f5c83647df06f4e9f685560ec45b19021273d2ac 726 kind=0
 leaf value 0 "eve.thread.fold/carry-probe"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.fold/carry-probe"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/carry-probe" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

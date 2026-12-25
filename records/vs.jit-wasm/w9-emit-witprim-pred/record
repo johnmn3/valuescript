@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-emit-witprim-pred
 source src/vs/jit_wasm.vs
 span sha256:341acfc66fbe509077a3af3580180e992fa2c532a767e31a68cc412c0b9b7507 1843
-module fn fn.wasm sha256:6b71368179e0c8538806b482f04dd3381f1b26ba60c47871336527e678b0b408 4949 kind=1
+module fn fn.wasm sha256:ac260de5258a21ef6f9288ecbc149930e8a67f99e144faf6a43b16d085d4a0ed 5067 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"
 leaf fn 2 "vs.jit.wasm-builder/i32-const-int"
@@ -11,28 +11,30 @@ leaf fn 4 "vs.jit.wasm-builder/i32-ge-u"
 leaf fn 5 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 6 "vs.jit.wasm-builder/i32-const"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/-ACCB-TK"
-leaf fn 10 "lookup-value"
-leaf fn 11 "count"
-leaf fn 12 "greater-or-equal"
-leaf fn 13 "vs.jit-wasm/emit-gap"
-leaf fn 14 "nth"
-leaf fn 15 "vs.jit.wasm-builder/i32-load"
-leaf fn 16 "vs.jit.wasm-builder/i32-eq"
-leaf fn 17 "vs.jit.wasm-builder/i32-and"
-leaf fn 18 "vs.jit.wasm-builder/i32-or"
-leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 20 "vs.jit-wasm/boxbool-fi"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 22 "vs.jit-wasm/w6-mt-host"
+leaf fn 8 "vs.core/rt-ds-lit"
+leaf fn 9 "vs.core/rt-ds-put"
+leaf fn 10 "vs.core/rt-vec-ds"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.jit-wasm/-ACCB-TK"
+leaf fn 13 "lookup-value"
+leaf fn 14 "count"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "nth"
+leaf fn 18 "vs.jit.wasm-builder/i32-load"
+leaf fn 19 "vs.jit.wasm-builder/i32-eq"
+leaf fn 20 "vs.jit.wasm-builder/i32-and"
+leaf fn 21 "vs.jit.wasm-builder/i32-or"
+leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 23 "vs.jit-wasm/boxbool-fi"
+leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 25 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w9-wit-consts
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] :long]]]
-typed 0 any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w9-emit-witprim-pred" ["mb" "operand" "env"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

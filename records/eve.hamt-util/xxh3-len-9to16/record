@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-len-9to16
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:4da23b0563e28fa854794a8166b42f98fb793dae704aaf3a820cd8586005499f 624
-module meta meta.wasm sha256:df0720fd5a92dd96a6762a3e49681bd26d2a7823255ff3f8bc367b44a6872d73 824 kind=0
-module fn fn.wasm sha256:21a84e630ef02832fbc7f10384b1c9c06074f0e195296eb9f1c14b3c88e1bb16 68000 kind=1 arity=66
+module meta meta.wasm sha256:8a65d41ff2778a858f71d4f9538bc5138625a455c17ae2b8ed47fd9da4794c54 808 kind=0
+module fn fn.wasm sha256:14af3890363c166c4e5a3c1b8c56bd364266cc0fed179d2bf4b4d26a122e4d2a 67988 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-9to16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xxh3-len-9to16" ["buf" "len"] [1 :let "in-lo" [2 :call "eve.hamt-util/read-u64le" [3 :var "buf"] [4 :const 0]] [5 :let "in-hi" [6 :call "eve.hamt-util/read-u64le" [7 :var "buf"] [8 :op "-" ["box" "box"] [9 :var "len"] [10 :const 8]]] [11 :let "bitflipl" [12 :call "eve.hamt-util/xor64" [13 :call "eve.hamt-util/s64" [14 :const 32]] [15 :call "eve.hamt-util/s64" [16 :const 40]]] [17 :let "bitfliph" [18 :call "eve.hamt-util/xor64" [19 :call "eve.hamt-util/s64" [20 :const 48]] [21 :call "eve.hamt-util/s64" [22 :const 56]]] [23 :let "vec__0" [24 :call "eve.hamt-util/mul128" [25 :call "eve.hamt-util/xor64" [26 :call "eve.hamt-util/xor64" [27 :var "in-lo"] [28 :var "in-hi"]] [29 :var "bitflipl"]] [30 :any "op var"]] [31 :let "m-hi" [32 :any "no-axiom clojure.core/nth"] [33 :let "m-lo" [34 :any "no-axiom clojure.core/nth"] [35 :let "m-lo'1" [36 :call "eve.hamt-util/add64" [37 :var "m-lo"] [38 :any "vector-items"]] [39 :let "in-hi'1" [40 :call "eve.hamt-util/xor64" [41 :var "in-hi"] [42 :var "bitfliph"]] [43 :let "m-hi'1" [44 :call "eve.hamt-util/add64" [45 :var "m-hi"] [46 :call "eve.hamt-util/add64" [47 :var "in-hi'1"] [48 :call "eve.hamt-util/m32to64" [49 :any "no-axiom second"] [50 :op "dec" ["box"] [51 :any "op var"]]]]] [52 :let "m-lo'2" [53 :call "eve.hamt-util/xor64" [54 :var "m-lo'1"] [55 :call "eve.hamt-util/bswap64" [56 :var "m-hi'1"]]] [57 :let "vec__0'1" [58 :call "eve.hamt-util/mul128" [59 :var "m-lo'2"] [60 :any "op var"]] [61 :let "h-hi" [62 :any "no-axiom clojure.core/nth"] [63 :let "h-lo" [64 :any "no-axiom clojure.core/nth"] [65 :let "h-hi'1" [66 :call "eve.hamt-util/add64" [67 :var "h-hi"] [68 :call "eve.hamt-util/mul64" [69 :var "m-hi'1"] [70 :any "op var"]]] [71 :any "vector-items"]]]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

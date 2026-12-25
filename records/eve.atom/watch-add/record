@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/watch-add
 source vendor/eve/src/eve/atom.cljc
 span sha256:da7c875c9150b7a34cd92508f52ba15c8617db5aaa9eb55a5dbd98c3613a7571 118
-module meta meta.wasm sha256:17046016e0beaac4c00b8064d441a977e317fdb63423d5a153de3eedecf6dc5a 867 kind=0
+module meta meta.wasm sha256:b67d72f3336ade7a8846a6e39014a1be8ec795c5d220b0c4a8527c8508fa0f9d 851 kind=0
 module fn fn.wasm sha256:3ada9e70341a4a11f613503e61f3efdcc2ffe286a749fe300be6088c6b3e973c 500 kind=1 arity=67
 leaf meta 0 "eve.atom/watch-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/watch-add" ["watches" "k" "f"] [1 :any "no-axiom assoc"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

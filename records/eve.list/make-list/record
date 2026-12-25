@@ -4,7 +4,7 @@ source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
 order 1000000
 module value value.wasm sha256:550685a9851c5d89bc3ebd448958d8be996bd40ad1b00547a32664d476a18d51 513 kind=2
-module meta meta.wasm sha256:bb1039868447adfc49f30c5083b6b71d4f010337c4ceeaf230a47b80b2c02ceb 688 kind=0
+module meta meta.wasm sha256:b9b0448bd9e4ec0cc5b96fd2bde757393030f7983a3c2fd3c85528256f4eac80 678 kind=0
 module fn fn.wasm sha256:462dd2282a8a40b0d82eeab171ecbb225474e9a2e7e9811d2c5a7ed8df52ce68 715 kind=1 arity=67
 leaf value 0 "eve.list/make-list"
 leaf value 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/make-list" ["sio" "cnt" "head-off"] [1 :let "hdr" [2 :call "eve.list/write-list-header!" [3 :var "sio"] [4 :var "cnt"] [5 :var "head-off"]] [6 :call "eve.list/EveList--vs-new" [7 :var "sio"] [8 :var "hdr"]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

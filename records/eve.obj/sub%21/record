@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/sub!
 source vendor/eve/src/eve/obj.cljc
 span sha256:fa68f740c6019089f859543c9421b34d471ad54e8c7b44e72857c7233a9c9658 170
-module meta meta.wasm sha256:c9b8fd0180290b5bf341682932573fbe56ce9e43b5588e418d4ef8c0c9d85ade 858 kind=0
+module meta meta.wasm sha256:85c0f5ec73b7c2c3cbd8defd57d7fbdd2c21b7989c67c2f269324139784fb5f1 842 kind=0
 module fn fn.wasm sha256:709b6dfae938742fe042cdd89da1ebf1eb4f45a8380607ca8034457efe0b3908 671 kind=1 arity=67
 leaf meta 0 "eve.obj/sub!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/sub!" ["o" "k" "delta"] [1 :call "eve.obj/update-i32-field!" [2 :var "o"] [3 :var "k"] [4 :any "op set"] [5 :const :other] [6 :fn []]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/column-plan
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d2dd9c31e8acbcfe243ba626d3aa5c6e88f876fd7687e73a04a60a55538b5299 2155
-module meta meta.wasm sha256:5333f59de770f4324c9065090c9155e00b8d700689e7c2596ef4183ab2106b27 1221 kind=0
-module fn fn.wasm sha256:9f0f03a0e0e211a6662dbacca5f60ec97a41dd4daf8f46c27e34eceb35dbf39e 3758 kind=1 arity=66
+module meta meta.wasm sha256:e92126bc66cd01cf1dc27783f7d69c0cb9548602ee8336041bb8f37bc7ac0aa6 1204 kind=0
+module fn fn.wasm sha256:0273395923244565c6793225d148b1e77acd52322b76fef2b5f3bff2cb2a374b 3738 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/column-plan"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/column-plan" ["cx" "vals"] [1 :let "present" [2 :any "no-axiom filterv"] [3 :let "n" [4 :any "count-receiver"] [5 :if [6 :any "no-axiom seq"] [7 :let "base" [8 :if [9 :any "no-axiom every?"] [10 :any "op map"] [11 :if [12 :any "no-axiom every?"] [13 :let "mn" [14 :call "eve.flat.chunk/col-min" [15 :var "present"]] [16 :let "mx" [17 :call "eve.flat.chunk/col-max" [18 :var "present"]] [19 :let "range" [20 :call "eve.flat.chunk/col-range" [21 :var "mn"] [22 :var "mx"]] [23 :if [24 :let "and__0" [25 :any "no-axiom vs.core/num-ge"] [26 :if [27 :var "and__0"] [28 :call "eve.flat.chunk/ile" [29 :var "range"] [30 :const 255]] [31 :var "and__0"]]] [32 :any "no-axiom vs.core/rt-kvmap-own"] [33 :if [34 :let "and__0'1" [35 :any "no-axiom vs.core/num-ge"] [36 :if [37 :var "and__0'1"] [38 :call "eve.flat.chunk/ile" [39 :var "range"] [40 :const 65535]] [41 :var "and__0'1"]]] [42 :any "no-axiom vs.core/rt-kvmap-own"] [43 :if [44 :call "eve.flat.chunk/ile" [45 :any "op var"] [46 :var "mn"]] [47 :if [48 :call "eve.flat.chunk/ile" [49 :var "mx"] [50 :any "op var"]] [51 :any "op map"] [52 :if [53 :let "and__0'2" [54 :any "no-axiom vs.core/num-ge"] [55 :if [56 :var "and__0'2"] [57 :call "eve.flat.chunk/ile" [58 :var "range"] [59 :const 4294967295]] [60 :var "and__0'2"]]] [61 :any "no-axiom vs.core/rt-kvmap-own"] [62 :any "op map"]]] [63 :any "op map"]]]]]]] [64 :if [65 :any "no-axiom every?"] [66 :any "op map"] [67 :if [68 :any "no-axiom every?"] [69 :any "op map"] [70 :if [71 :any "no-axiom every?"] [72 :any "no-axiom vs.core/rt-kvmap-own"] [73 :if [74 :any "no-axiom every?"] [75 :any "op map"] [76 :const nil]]]]]]] [77 :if [78 :var "base"] [79 :if [80 :let "and__0'3" [81 :any "no-axiom contains?"] [82 :if [83 :var "and__0'3"] [84 :let "and__1" [85 :any "no-axiom vs.core/num-ge"] [86 :if [87 :var "and__1"] [88 :any "no-axiom vs.core/num-le"] [89 :var "and__1"]]] [90 :var "and__0'3"]]] [91 :any "no-axiom vs.core/rt-kvmap-own"] [92 :var "base"]] [93 :const nil]]] [94 :const nil]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

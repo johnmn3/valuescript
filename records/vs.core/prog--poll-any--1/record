@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--poll-any--1
 source src/vs/core.vs
 span sha256:bab94190c2560d6b92f401b5698277ed624b4464402386ed8af3eaa15feb3419 404
-module fn fn.wasm sha256:8128c5a74103a92d097b8433cc802f4d6ddba1083cff7c6f4244e874a8f076e2 1313 kind=1
+module fn fn.wasm sha256:6a95002c7e98cf4c5587ec1c39490d67229365e102ead4544894e1e4ff82575d 1335 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -22,10 +22,11 @@ leaf fn 15 "vs.core/rt-vcount"
 leaf fn 16 "vs.core/rt-seqat"
 leaf fn 17 "vs.core/prog-h-ws-settled?"
 leaf fn 18 "vs.core/prog-h-future-deref"
+leaf fn 19 "vs.core/rt-vec-lit"
 inline vs.core/prog-h-ws-members
 type 1 [:fn [[[:any :call-any]] [:or :nil [:tuple [:any [:no-summary "vs.core/rt-seqat"]] [:any :call-any]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--poll-any--1" ["ws"] [1 :let "ms" [2 :any "no-axiom vs.core/prog-h-ws-members"] [3 :loop [["i" [4 :const 0]] ["n" [5 :any "no-axiom vs.core/rt-vcount"]]] [6 :if [7 :any "no-axiom <"] [8 :let "vf" [9 :any "no-axiom vs.core/rt-seqat"] [10 :if [11 :any "no-axiom vs.core/prog-h-ws-settled?"] [12 :any "vector-items"] [13 :recur [14 :any "no-axiom +"] [15 :var "n"]]]] [16 :const nil]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

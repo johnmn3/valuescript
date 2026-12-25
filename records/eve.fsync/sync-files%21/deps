@@ -39,7 +39,7 @@ vs.core/prog--conj!--2
 vs.core/prog--get--2
 vs.core/prog--nth--2
 vs.core/prog-h-def-meta!
-vs.core/prog-h-state-swap-stmt3
+vs.core/prog-h-state-swap-plain3
 vs.core/prog-h-state-swap-stmt4
 vs.core/rt-conj-door
 vs.core/rt-get-door

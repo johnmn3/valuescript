@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/-write-map-coll!
 source vendor/eve/src/eve/map.cljc
 span sha256:0c784fe69af5e52c19f23c61d61b641958a61f186a085a293450ad1598f0431d 1270
-module meta meta.wasm sha256:4dda3377b454c030dea270fed5f5e0c39527ee443d0915140a3f85d59dab9ca5 990 kind=0
+module meta meta.wasm sha256:19f65c696a96ba73c06ed7973b356eaba9baa094027755dc7819e9c28df68e50 973 kind=0
 module fn fn.wasm sha256:c8267fbca66beeec1905ec26b52f3582de4f2d74974422b402ffe9499db64f93 909 kind=1 arity=67
 leaf meta 0 "eve.map/-write-map-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/-write-map-coll!" ["sio" "_serialize-elem" "m"] [1 :let "entries" [2 :any "no-axiom map"] [3 :if [4 :any "no-axiom empty?"] [5 :call "eve.map/write-map-header!" [6 :var "sio"] [7 :const 0] [8 :any "op var"]] [9 :let "root-off" [10 :any "no-axiom reduce"] [11 :call "eve.map/write-map-header!" [12 :var "sio"] [13 :any "count-receiver"] [14 :var "root-off"]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

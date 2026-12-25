@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/st
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:8f8f9689d16498ba2d2485a797ca8c810bdae3711f99cfca2df902747feda562 26
-module meta meta.wasm sha256:ad46ec3723871a8768c38b40d20aad97cb71b96030f5a0b59c72f8e196b8f7f3 772 kind=0
+module meta meta.wasm sha256:73bc0a7500f413c84f31da9c8ccf887bb6fc7c4551b364d39ba7a3491156e322 755 kind=0
 module fn fn.wasm sha256:53ba8c65917651a5bf8b72d183626befdd77acffb826515825c7395131821c42 672 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/st"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/st" [] [1 :let "r__gdf1073166287_0" [2 :any "no-axiom vs.core/rt-get-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--get--2"] [6 :var "r__gdf1073166287_0"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

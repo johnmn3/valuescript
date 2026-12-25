@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cost-core-of
 source src/vs/analyzer.vs
 span sha256:7c86e58f44f7db0effb0c5c061d29b9b0a3e2cdbccccfb9c5f00036da1322345 472
-module fn fn.wasm sha256:bb7b31007bb94d459ef99ca98c32b08a12f7b4985c282862edee903e9b06919f 2552 kind=1
+module fn fn.wasm sha256:ebc0a69e4926141ef672f00a8036bd1e0ca7f8bf332d28e90b8d4592a7aaaea8 2570 kind=1
 module clo-b0d925d18cf94b61 clo-b0d925d18cf94b61.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-b0d925d18cf94b61 capc=0 argc=1
 module clo-9e6d9b787f8d5eba clo-9e6d9b787f8d5eba.wasm sha256:2c627f09331ef3fc6fcd8869e4c4b3c29c9ad311efe9bf34d7ee76d366fcbc97 733 kind=1 cid=clo-9e6d9b787f8d5eba capc=1 argc=1
 leaf fn 0 "vs.analyzer/js-number?"
@@ -28,7 +28,8 @@ leaf fn 19 "clo-9e6d9b787f8d5eba"
 leaf fn 20 "\x02:defn"
 leaf fn 21 "body"
 leaf fn 22 "vs.analyzer/cost-core"
-leaf fn 23 "vs.core/rt-drop-own"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "vs.core/rt-drop-own"
 leaf clo-9e6d9b787f8d5eba 0 "slot"
 leaf clo-9e6d9b787f8d5eba 1 "identity"
 leaf clo-9e6d9b787f8d5eba 2 "name"
@@ -46,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/cost-core-of" ["qn" "fnnode"] [1 :let "n" [2 :call "vs.analyzer/cost-anode" [3 :var "fnnode"]] [4 :if [5 :if [6 :any "no-axiom ="] [7 :if [8 :any "op interop-prop"] [9 :const :other] [10 :any "no-axiom not"]] [11 :const :other]] [12 :let "ps0" [13 :call "vs.analyzer/cost-list" [14 :any "op interop-prop"] [15 :fn []]] [16 :let "ts" [17 :call "vs.analyzer/ty-slot-types" [18 :var "qn"] [19 :any "no-axiom count"]] [20 :let "lu__retf458971593_0" [21 :any "vector-items"] [22 :any "op do"]]]] [23 :const nil]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

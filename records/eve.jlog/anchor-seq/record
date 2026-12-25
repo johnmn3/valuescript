@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/anchor-seq
 source vendor/eve/src/eve/jlog.cljc
 span sha256:5eed23b8fc376427b925272315e3672d2d65e38c24276f9b20d75be983a63523 118
-module meta meta.wasm sha256:c42995a65d4a72ed33603f5efc62cc4ea274f7bdfa708d5e3a15d0c70cb6af96 834 kind=0
+module meta meta.wasm sha256:dbaef997e725f60534b63b47482052142bf03146c8b7141e93aa22d9ce967442 818 kind=0
 module fn fn.wasm sha256:fcb0cf2c505c10142c37d037dc311aa252440eb9cd2a9b805059d6666fa9548c 653 kind=1 arity=65
 leaf meta 0 "eve.jlog/anchor-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/anchor-seq" ["log"] [1 :call "eve.mem/-load-i32" [2 :let "r__gdf695688306_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf695688306_0"]]] [8 :any "op var"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

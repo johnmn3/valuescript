@@ -3,7 +3,7 @@ name vaeve.deftype/eve-extend-type
 source vendor/eve/src/eve/deftype.cljc
 span sha256:196cec200f1e75750c413795d020f4c13102c2d5f94078e5ad1b05201918361b 180
 module meta meta.wasm sha256:e00920b0c93704ba04f666d24c1af6536c372225bd870fc9dada3a616f177d33 551 kind=0
-module meta.1 meta.1.wasm sha256:a8c3108dfbd86a0485400383dc1294ab2adea1b7343f41b217bbaa596375c72e 941 kind=0
+module meta.1 meta.1.wasm sha256:4827341153ac96cf76bc5e359e53a90e74370c3ff32ac02a5adcaa1a0ece8c6c 925 kind=0
 module meta.2 meta.2.wasm sha256:e00920b0c93704ba04f666d24c1af6536c372225bd870fc9dada3a616f177d33 551 kind=0
 module meta.3 meta.3.wasm sha256:cc1ee21bacb225e39fbd03994ac1c7394f730ae41d0d97fb775aa5ff0303ea67 462 kind=0
 leaf meta 0 "\x01vaeve.deftype/eve-extend-type"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype/eve-extend-type" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

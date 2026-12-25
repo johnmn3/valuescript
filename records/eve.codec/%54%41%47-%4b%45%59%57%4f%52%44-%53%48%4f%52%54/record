@@ -3,7 +3,7 @@ name eve.codec/TAG-KEYWORD-SHORT
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:60b0ab881e44e3beffa082217ab98254028964f92dde6f5ba969818e9e1c84bf 64
 module value value.wasm sha256:c17f364bbd9c03ea351374779eb70b91e85c5431e1983fbe44767bb5ae6d68ed 492 kind=2
-module meta meta.wasm sha256:0a1ffd830897d9c2eb65d6f6b260bd5a2d998852c5b294c9045ca8ae7a1485d0 725 kind=0
+module meta meta.wasm sha256:94eb05f98d6efadc0dabd2f207a06162f95501a4723d0e6368373710300585d9 715 kind=0
 leaf value 0 "eve.codec/TAG-KEYWORD-SHORT"
 leaf value 1 "vs.core/num-ubyte"
 leaf value 2 "vs.core/rt-def-set!"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/TAG-KEYWORD-SHORT" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

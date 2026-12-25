@@ -2,12 +2,15 @@ vs-record 1
 name java.nio.charset.Charset/-cp1252-hi
 source src/java/nio/charset/Charset.vs
 span sha256:68064aae3d66df89bd960aed1bbf0a2e4e8ccbcba9a680d5776c38ecbe0183d9 158
-module value value.wasm sha256:5f7d9f80380015cdd834ea3978a0a418475618b87de8f40c1ed3fc2206914d4d 709 kind=2
+module value value.wasm sha256:0775052e3bbd26deb28f3cebaaae9da5a83558a434270fea29b19fcfe2f822a8 850 kind=2
 leaf value 0 "java.nio.charset.Charset/-cp1252-hi"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-ds-lit"
+leaf value 2 "vs.core/rt-ds-put"
+leaf value 3 "vs.core/rt-vec-ds"
+leaf value 4 "vs.core/rt-def-set!"
 type 1 [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.nio.charset.Charset/-cp1252-hi" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

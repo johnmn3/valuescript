@@ -3,7 +3,7 @@ name eve.vec/SABVECROOT_SHIFT_OFFSET
 source vendor/eve/src/eve/vec.cljc
 span sha256:ccb0217c9457d1c9d744c44ccf30e9ee330b8013923d619f81e4b7da5eea1fd4 39
 module value value.wasm sha256:aec9b08a2fdedce7d30f1d55745b6f4882060a1632771b262674c8d532a19e14 469 kind=2
-module meta meta.wasm sha256:fefab902f16479fbfed54037260d7ee51a115eff56b7e5cfffa4f22370e556e9 708 kind=0
+module meta meta.wasm sha256:94eb3fdd7cb752e9ba33332ad83aa7a59ec3f0d6961bac4bc3169f7bf3fbf9c6 698 kind=0
 leaf value 0 "eve.vec/SABVECROOT_SHIFT_OFFSET"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.vec/SABVECROOT_SHIFT_OFFSET"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/SABVECROOT_SHIFT_OFFSET" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -1,0 +1,33 @@
+vs-record 1
+name clo-f24ce3c8805a3db8
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-f24ce3c8805a3db8 clo-f24ce3c8805a3db8.wasm sha256:f4bd0bd06b16b42f004c68694dffbcb5e4e22c6971ff83014d4319427e4bd901 2316 kind=1 cid=clo-f24ce3c8805a3db8 capc=0 argc=1 arity=65
+leaf clo-f24ce3c8805a3db8 0 "seq?"
+leaf clo-f24ce3c8805a3db8 1 "seq-to-map-for-destructuring"
+leaf clo-f24ce3c8805a3db8 2 "\x02:protocol"
+leaf clo-f24ce3c8805a3db8 3 "vs.core/rt-get-door"
+leaf clo-f24ce3c8805a3db8 4 "vs.core/prog--get--2"
+leaf clo-f24ce3c8805a3db8 5 "\x02:methods"
+leaf clo-f24ce3c8805a3db8 6 "symbol?"
+leaf clo-f24ce3c8805a3db8 7 "cljs.core"
+leaf clo-f24ce3c8805a3db8 8 "namespace"
+leaf clo-f24ce3c8805a3db8 9 "vs.core/num-equals"
+leaf clo-f24ce3c8805a3db8 10 "name"
+leaf clo-f24ce3c8805a3db8 11 "symbol"
+leaf clo-f24ce3c8805a3db8 12 "identity"
+leaf clo-f24ce3c8805a3db8 13 "eve.deftype-proto.proto-map/cljs->jvm"
+leaf clo-f24ce3c8805a3db8 14 "lookup-value"
+leaf clo-f24ce3c8805a3db8 15 "vs.core/rt-same?"
+leaf clo-f24ce3c8805a3db8 16 "\x02:iface"
+leaf clo-f24ce3c8805a3db8 17 "vs.core/rt-kvmap-own"
+leaf clo-f24ce3c8805a3db8 18 "vs.core/rt-vec-lit"
+leaf clo-f24ce3c8805a3db8 19 "\x02:marker"
+leaf clo-f24ce3c8805a3db8 20 "identical?"
+leaf clo-f24ce3c8805a3db8 21 "eve.deftype-proto.proto-map/cljs-marker->jvm"
+leaf clo-f24ce3c8805a3db8 22 "\x02:print"
+leaf clo-f24ce3c8805a3db8 23 "\x02:drop"
+leaf clo-f24ce3c8805a3db8 24 "set"
+leaf clo-f24ce3c8805a3db8 25 "clo-4201797d87f2024c"
+layout value
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

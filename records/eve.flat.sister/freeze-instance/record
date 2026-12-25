@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.sister/freeze-instance
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:44d0919ca9122493b3546365fb8e757dfd9332eb51e80d00def98b06c42da7a2 266
-module meta meta.wasm sha256:8a8f97177bf4293e3852bbfa759a40a006603bee781f618779a61d267889a236 932 kind=0
+module meta meta.wasm sha256:9f151fbfd63d353f60533752d6dea0cac09f9aba0c07dcab0e68bddfc1579948 916 kind=0
 module fn fn.wasm sha256:ee8774fd32dc9f05fe1e4c20baab1ca5f46a4118a928c661c7c849b24e1aea47 778 kind=1 arity=66
 leaf meta 0 "eve.flat.sister/freeze-instance"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/freeze-instance" ["sio" "x"] [1 :let "if_let__0" [2 :any "no-axiom deref"] [3 :if [4 :var "if_let__0"] [5 :let "f" [6 :var "if_let__0"] [7 :any "op call"]] [8 :any "op throw"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

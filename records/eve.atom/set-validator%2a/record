@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/set-validator*
 source vendor/eve/src/eve/atom.cljc
 span sha256:bbc1bc477bdcb428ae437480e785932af1dc564d04e759eeee5d2a71cb79f793 740
-module meta meta.wasm sha256:49abc3bc23228bf3961b7ebbf2c7b4fb4ef1be09fa81bce0b85713dbf44a31a7 1365 kind=0
+module meta meta.wasm sha256:30351d80465a1d28f298d95a6a13ea2d7f09854e7411ab360f3006f9a0fa2a67 1349 kind=0
 module fn fn.wasm sha256:fb6afd4696ce1c75adce1f8f5e4b618833e9b684abf0f0302a3547dc42b3ec55 1132 kind=1 arity=66
 leaf meta 0 "eve.atom/set-validator*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/set-validator*" ["a" "f"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -3,7 +3,7 @@ name eve.map/NODE_TYPE_BITMAP
 source vendor/eve/src/eve/map.cljc
 span sha256:418c1e8e5e6a61c8ae78e579a5cdd2eea42fece6dec99c9947a6777798e2f659 32
 module value value.wasm sha256:f12719e4ae999cf30327d43b9c80658a14f3dcae69e8acc30456997c54da13b3 462 kind=2
-module meta meta.wasm sha256:b5fea96a75a8ad46872f3de622cac909cc94fa7d0c20b304b61e81a5b09fb7fd 694 kind=0
+module meta meta.wasm sha256:3384489de2ae123f7672bd36807b4bb9b139a90b67c7a28b605ab9ae7d0c5002 684 kind=0
 leaf value 0 "eve.map/NODE_TYPE_BITMAP"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/NODE_TYPE_BITMAP"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/NODE_TYPE_BITMAP" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

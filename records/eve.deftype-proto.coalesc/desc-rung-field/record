@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/desc-rung-field
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:0bac0adf2c47557e9dedb1b476cd6f63f4040aa269f7a71174217e630f787922 474
-module meta meta.wasm sha256:4a3afd22370b1651d1a4d244e84a2b7e7066fb4f4d29b627f569fd55ca0fb208 1264 kind=0
+module meta meta.wasm sha256:8edd7533c5f7901f161706fd4a348773de876577c0ded447ea5251f05c73b7e6 1248 kind=0
 module fn fn.wasm sha256:0e890b52ebc8b689289a9f6f83c60554bc0bc2f1232e821566f1e6e23c7d52b4 5453 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/desc-rung-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.coalesc/desc-rung-field" ["region" "dt-off" "max-desc" "idx"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha512/rotr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:b9ab4492aa84fcd43b71ab10562d68c2e84182c1840cf6b9c2e9e5f70dc56f18 57
-module meta meta.wasm sha256:279dfb6b07a50114322759ce14711e36efc1cd1ecbf024f1537a49487c68667b 802 kind=0
-module fn fn.wasm sha256:513af8675a4947bf3f502807db476391592fffe3b7009d2238cafe0b3e2c86e1 6420 kind=1 arity=66
+module meta meta.wasm sha256:e80f2ade2ee6d84b8672b54ed4b8f29bc2d3f72c5b530a8b6ccedcff64a645ff 786 kind=0
+module fn fn.wasm sha256:0c4f4bdf2070debc39a112b6c08cca7d01fbb7a5001c93063519ee8bb5e53a36 6412 kind=1 arity=66
 leaf meta 0 "eve.net.sha512/rotr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.sha512/rotr" ["x" "n"] [1 :call "eve.net.u64/or*" [2 :call "eve.net.u64/shr" [3 :var "x"] [4 :var "n"]] [5 :call "eve.net.u64/shl" [6 :var "x"] [7 :op "-" ["box" "box"] [8 :const 64] [9 :var "n"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

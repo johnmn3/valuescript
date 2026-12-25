@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/mix-collection-hash*
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ceddd17c91729863c98eafc55e37b59796bf9a475c9c5fa6affc030f203299b6 1008
-module meta meta.wasm sha256:c525841042c8067086b26ccefd143ace925881f271c8ec233973b4a455dc1e8d 946 kind=0
+module meta meta.wasm sha256:89ef9e44f5a827b3a67466f38df8445310ed1ae60249bef3820f7f88f837df52 929 kind=0
 module fn fn.wasm sha256:4de4f818908cd3b15ba627e367a189c9bed5b1509184000a7d0d91cb13f4260b 2702 kind=1 arity=66
 leaf meta 0 "eve.core/mix-collection-hash*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/mix-collection-hash*" ["hash-basis" "n"] [1 :let "rotl" [2 :fn []] [3 :let "fold" [4 :fn []] [5 :let "k1" [6 :any "no-axiom vs.core/num-umul-int"] [7 :let "h1" [8 :any "no-axiom vs.core/num-uadd-int"] [9 :let "h1'1" [10 :any "no-axiom vs.core/num-uint"] [11 :any "op call"]]]]]]]
 cost none :any 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

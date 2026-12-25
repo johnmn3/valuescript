@@ -3,7 +3,7 @@ name vs.base.region/map-file!
 source src/vs/base/region.vs
 span sha256:3b09fba5b906cddc1453c42ae695a080059b5ebba370c655cbdd4077224f7c28 324
 module fn fn.wasm sha256:9da1f19cf502ac56cc7524d72607f1f86bfb013f81d838fd6425e011399b9ec9 530 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:2db0a26d397cf3455810b5950f048a2c6003c0f169b762ee9b2b252439c89a6a 2324 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:0d30619fd401c46444aaa64bc1af357628413948c72671121c7ce310def63deb 2407 kind=1 arity=67
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "vs.base.region/map-file!"
 leaf fn.1 0 "vs.base.region/WASM_PAGE"
@@ -32,9 +32,12 @@ leaf fn.1 22 "identity"
 leaf fn.1 23 "\x02:addr"
 leaf fn.1 24 "\x02:len"
 leaf fn.1 25 "\x02:size"
+leaf fn.1 26 "vs.core/rt-ds-lit"
+leaf fn.1 27 "vs.core/rt-ds-put"
+leaf fn.1 28 "vs.core/rt-vec-ds"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add t0 :long t7] [:Arith :add t1 :long t8] [:Arith :add t3 :long t4] [:Arith :add t5 :long t6] [:Arith :mul :long t10 t5] [:Arith :mul :long t11 t12] [:Arith :mul :long t13 t14] [:Arith :mul :long t9 t3] [:Arith :quot t4 :long t11] [:Arith :quot t6 :long t13] [:Arith :quot t7 :long t9] [:Arith :quot t8 :long t10] [:Get t2 [:key :create?] t15] [:Get t2 [:key :min] [:or :nil t16]] [:Join t16 :long t17]] [:fn [[[:or :nil :string] t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil :string] t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.region/map-file!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-resolve-calls-live!
 source src/vs/analyzer.vs
 span sha256:dee1f707dafe1c2757d8332b0cdf7b74c53715ebac5d92bc11b7cc745e9d35db 520
-module fn fn.wasm sha256:2e3b8b39dd39bec3a587867b19820617fb608a8f14a8249b2cd41a3e978f13f6 1265 kind=1
+module fn fn.wasm sha256:152c72009274304a76c0eb41cecdd2cd890d66733b99062f37e76ecf88c07402 1279 kind=1
 leaf fn 0 "vs.analyzer/ty-solve-plain!"
 leaf fn 1 "vs.analyzer/ty-preds"
 leaf fn 2 "lookup-value"
@@ -14,11 +14,12 @@ leaf fn 7 "values-equal"
 leaf fn 8 "vs.analyzer/ty-ss"
 leaf fn 9 "get"
 leaf fn 10 "assoc"
-leaf fn 11 "reset!"
-leaf fn 12 "vs.analyzer/ty-resolve-call!"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/ty-resolve-call!"
 type 1 [:all [t0] [[:Get t0 :nil :nil]] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-resolve-calls-live!" ["mono"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

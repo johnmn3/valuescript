@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.sio/jvm-emit-field-read
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:17c5a9c0180877bb31198b2767d906ce9f12b6ea4a4315ed52bfee0f4b7c4f1c 863
-module meta meta.wasm sha256:77a38d0976ee2576460e66708577101f9c487233b69f0fb1f0c548ef72c0e5ec 938 kind=0
-module fn fn.wasm sha256:bc84030f21f6a50a0b05408131a313ba2379c6d2c6d55d5a45be264ce654b234 1918 kind=1 arity=66
+module meta meta.wasm sha256:fe23066b5d19ed19328ea537282253e550ffb13aee36b1529a6ef2ff490be60b 921 kind=0
+module fn fn.wasm sha256:4f4f4ac93eb359ab892dfe2fd86a72024d2a5b181136f18a1ae5772db5c9e5d6 1940 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.sio/jvm-emit-field-read"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,25 +33,26 @@ leaf fn 6 "eve.deftype-proto/jvm-read-fn-for-type"
 leaf fn 7 "\x02:eve-type"
 leaf fn 8 "\x01let"
 leaf fn 9 "\x01off__eve"
-leaf fn 10 "\x01when"
-leaf fn 11 "\x01not="
-leaf fn 12 "list"
-leaf fn 13 "\x02:type-hint"
-leaf fn 14 "name"
-leaf fn 15 "__from-slab"
-leaf fn 16 "vs.core/rt-str2-door"
-leaf fn 17 "vs.core/prog--str--2"
-leaf fn 18 "symbol"
-leaf fn 19 "\x01sio__"
-leaf fn 20 "\x02:serialized"
-leaf fn 21 "\x01eve.deftype.slab-runtime\x00slab-read-serialized"
-leaf fn 22 "java.lang.IllegalArgumentException"
-leaf fn 23 "No matching clause: "
-leaf fn 24 "vs.core/prog-h-throwable"
-leaf fn 25 "throw-error"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "\x01when"
+leaf fn 12 "\x01not="
+leaf fn 13 "list"
+leaf fn 14 "\x02:type-hint"
+leaf fn 15 "name"
+leaf fn 16 "__from-slab"
+leaf fn 17 "vs.core/rt-str2-door"
+leaf fn 18 "vs.core/prog--str--2"
+leaf fn 19 "symbol"
+leaf fn 20 "\x01sio__"
+leaf fn 21 "\x02:serialized"
+leaf fn 22 "\x01eve.deftype.slab-runtime\x00slab-read-serialized"
+leaf fn 23 "java.lang.IllegalArgumentException"
+leaf fn 24 "No matching clause: "
+leaf fn 25 "vs.core/prog-h-throwable"
+leaf fn 26 "throw-error"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get t0 [:key :offset] :string] [:Get t0 [:key :type-class] t7] [:Get t0 [:key :type-hint] t8] [:Get t1 [:key :type-class] t2] [:Get t1 [:key :type-hint] t5] [:Get t3 [:key :type-class] t4] [:Get t3 [:key :type-hint] t6] [:Join [:map :keyword t10] t0 t3] [:Join [:map :keyword t9] t0 t1] [:Seqable t0 [:tuple :keyword t10]] [:Seqable t0 [:tuple :keyword t9]]] [:fn [[t0 :string] [:list :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.sio/jvm-emit-field-read" ["field-spec" "slab-off-expr"] [1 :let "case__0" [2 :let "r__gdf643970586_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf643970586_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :call "eve.deftype-proto/jvm-read-fn-for-type" [11 :var "field-spec"] [12 :var "slab-off-expr"] [13 :let "r__gdf643970586_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf643970586_1"]]]] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :any "no-axiom list"] [22 :if [23 :any "no-axiom vs.core/num-equals"] [24 :any "no-axiom list"] [25 :any "op throw"]]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

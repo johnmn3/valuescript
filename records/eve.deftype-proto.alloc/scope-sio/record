@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/scope-sio
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:69f327dbcd1789f1f4e179c983f06bc2108706aa65b6dc2ebe9db5d8f4b6436b 311
-module meta meta.wasm sha256:f52ac3ed281dbc04a5ff88a0f72337cbe68a33b9e1b7cf748449a2cda76e6c13 1020 kind=0
+module meta meta.wasm sha256:2cb38bc0351b3a03768d89dbbb0f624b287c0c1e5b22d31c1ed057f2feaac4c4 1004 kind=0
 module fn fn.wasm sha256:0a88c52b3073fdb16ce9d005e70b0767f11e60a6b076c450deac37a82af446d7 720 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/scope-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/scope-sio" ["sio"] [1 :call "eve.deftype-proto.alloc/LoggingSlabIO--vs-new" [2 :var "sio"] [3 :any "no-axiom clojure.core/atom"] [4 :any "no-axiom clojure.core/atom"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

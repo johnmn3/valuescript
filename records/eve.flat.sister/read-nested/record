@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/read-nested
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:7d391d767e6c4a2bb0a2e2c245f232ee8810e53058f3d21e723814306244d16e 931
-module meta meta.wasm sha256:17daa044f5fc7b34a99ec02b6338637e2f0e75ec15daef61f5ef7a81156a243b 1080 kind=0
-module fn fn.wasm sha256:2752adda30b8cac424917bc30aa1e9c70457641cf6185a1561e9588bdee88e95 12237 kind=1 arity=67
+module meta meta.wasm sha256:6578f169d6a77cb45d434763b10ed60e4656755895383a43ccb2ee8727a94b9b 1063 kind=0
+module fn fn.wasm sha256:cfe61857303e107079f6cc91dbc5c06add087192ab50ffd9d0de9aba2c1c72e9 12257 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-nested"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,13 +41,14 @@ leaf fn 13 "eve.deftype-proto.serialize/deftype-constructors"
 leaf fn 14 "lookup-value"
 leaf fn 15 "deref"
 leaf fn 16 "vs.core/num-int"
-leaf fn 17 "get-in"
-leaf fn 18 "eve.flat.sister: no constructor registered for a referenced type"
-leaf fn 19 "\x02:type-id"
-leaf fn 20 "\x02:name-hash"
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "ex-info"
-leaf fn 23 "throw-error"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "get-in"
+leaf fn 19 "eve.flat.sister: no constructor registered for a referenced type"
+leaf fn 20 "\x02:type-id"
+leaf fn 21 "\x02:name-hash"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "ex-info"
+leaf fn 24 "throw-error"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Get t1 [:key :offset] t4]] [:fn [[t0 :long t1] [:any :call-any]]]]
@@ -55,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/read-nested" ["sio" "off" "f"] [1 :let "target" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :let "r__gdf1766022326_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1766022326_0"]]]] [11 :if [12 :any "no-axiom vs.core/num-not-equals"] [13 :let "type-id" [14 :call "eve.slab-io/read-u8" [15 :var "sio"] [16 :var "target"] [17 :const 0]] [18 :let "name-hash" [19 :op "bit-or" ["raw" "raw" "raw"] [20 :call "eve.slab-io/read-u8" [21 :var "sio"] [22 :var "target"] [23 :const 1]] [24 :any "no-axiom vs.core/num-shl"] [25 :any "no-axiom vs.core/num-shl"]] [26 :let "ctor" [27 :any "no-axiom get-in"] [28 :any "op do"]]]] [29 :const nil]]]]
 cost none :any 6
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

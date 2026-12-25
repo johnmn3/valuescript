@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-gz-dedupe
 source src/vs/analyzer.vs
 span sha256:72e12347b42eaef0ded37197239bb18e66530cec2eea77c81fb65cb781419143 715
-module fn fn.wasm sha256:11a86aeee693c83453f41d8829ef96fe6f426b9ecc1920012438e48c69cc0e71 1982 kind=1
+module fn fn.wasm sha256:9bb9cb24053f0ac1754a8d10f6d5633837168c32f4837af52fef397a06316380 1982 kind=1
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "count"
 leaf fn 2 "nth"
@@ -11,14 +11,14 @@ leaf fn 4 "vs.analyzer/ty-vars-walk"
 leaf fn 5 "values-equal"
 leaf fn 6 "get"
 leaf fn 7 "identity"
-leaf fn 8 "conj"
-leaf fn 9 "assoc"
-leaf fn 10 "vs.core/rt-supersede"
-leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "conj"
+leaf fn 10 "assoc"
+leaf fn 11 "vs.core/rt-supersede"
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t11 t12 t13] [:Conj t14 t15 t16] [:Conj t2 t3 t4] [:Conj t5 t3 t6] [:Conj t7 t3 t8] [:Conj t9 t3 t10] [:Counted t12] [:Counted t1] [:Counted t3] [:Counted t7] [:Get t0 t3 [:or :nil t3]] [:Join [:tuple :string] t13 t11] [:Join [:tuple] t10 t9] [:Join [:tuple] t16 t14] [:Join [:tuple] t4 t2] [:Join [:tuple] t6 t5] [:Join [:tuple] t8 t7] [:Join [:vec t17] [:vec t12] [:tuple]] [:Seqable t1 t3] [:Seqable t12 t15] [:Seqable t14 t17] [:Seqable t3 t3] [:Seqable t7 t12]] [:fn [[t0 t1] [:tuple [:vec [:any :ambiguous]] [:vec [:tuple]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-gz-dedupe" ["sub" "pend"] [1 :loop [["i" [2 :const 0]] ["bk" [3 :op "map" []]] ["ps" [4 :op "vector" []]] ["vss" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :let "z" [9 :call "vs.analyzer/ty-zonk-in" [10 :var "sub"] [11 :any "no-axiom nth"]] [12 :let "vs" [13 :call "vs.analyzer/ty-vars-walk" [14 :var "z"] [15 :op "vector" []]] [16 :if [17 :any "no-axiom ="] [18 :recur [19 :any "no-axiom +"] [20 :var "bk"] [21 :var "ps"] [22 :var "vss"]] [23 :let "k" [24 :any "no-axiom nth"] [25 :let "cur" [26 :any "no-axiom get"] [27 :let "dup" [28 :if [29 :any "no-axiom nil?"] [30 :const :other] [31 :loop [["j" [32 :const 0]]] [33 :if [34 :any "no-axiom <"] [35 :if [36 :any "no-axiom ="] [37 :const :other] [38 :recur [39 :any "no-axiom +"]]] [40 :const :other]]]] [41 :if [42 :var "dup"] [43 :recur [44 :any "no-axiom +"] [45 :var "bk"] [46 :var "ps"] [47 :var "vss"]] [48 :recur [49 :any "no-axiom +"] [50 :any "no-axiom assoc"] [51 :op "conj" ["any" "any"] [52 :var "ps"] [53 :var "z"]] [54 :op "conj" ["any" "any"] [55 :var "vss"] [56 :var "vs"]]]]]]]]]] [57 :any "vector-items"]]]]
 cost none :any 7
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

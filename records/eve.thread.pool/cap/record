@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/cap
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:6a29a5412b7e11aa879f858c14e6a9e47ae15172d5771178c3e4e83e4b6338fe 65
-module meta meta.wasm sha256:7fabd0fbd2407fd8f909c53720668d41d423dc8d95d97ed9f4795e3deee322a3 790 kind=0
-module fn fn.wasm sha256:1dfeaf34e8da5a2e810778b53effdaa2a7f34f2b6e4a478d08fd4959860ca7d6 1347 kind=1 arity=65
+module meta meta.wasm sha256:b0feae332afb10f907b815374c90c2008329f604fc9fbcc6658d37e243a6c9ae 773 kind=0
+module fn fn.wasm sha256:5e972ced473a34e444e8a1509ca624dc46e8366bfd21df5da7b30b8a76adb250 1428 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/cap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,17 +33,19 @@ leaf fn 9 "\x02:max-threads"
 leaf fn 10 "vs.base.thread/mesh-pool-size*"
 leaf fn 11 "\x02:runtime"
 leaf fn 12 "\x02:vs"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "\x02:poll"
-leaf fn 15 "zipmap"
-leaf fn 16 "identity"
-leaf fn 17 "vs.core/rt-get-door"
-leaf fn 18 "vs.core/prog--get--2"
-leaf fn 19 "vs.core/num-min"
+leaf fn 13 "vs.core/rt-ds-lit"
+leaf fn 14 "vs.core/rt-ds-put"
+leaf fn 15 "vs.core/rt-kvmap-ds"
+leaf fn 16 "\x02:poll"
+leaf fn 17 "zipmap"
+leaf fn 18 "identity"
+leaf fn 19 "vs.core/rt-get-door"
+leaf fn 20 "vs.core/prog--get--2"
+leaf fn 21 "vs.core/num-min"
 inline eve.thread.pool/max-threads
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/cap" ["n"] [1 :let "m" [2 :call "eve.thread.pool/max-threads"] [3 :if [4 :any "no-axiom nil?"] [5 :var "n"] [6 :any "no-axiom vs.core/num-min"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

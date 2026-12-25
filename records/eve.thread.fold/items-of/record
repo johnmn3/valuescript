@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/items-of
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:8775b42231fb956041dbfe083ac62407e2c6a6d94264ef3d5af1fe5d50bdce45 273
-module meta meta.wasm sha256:45262268966aea8532c284d21bfb69cacff2650bf2a64574ac27078947c7c1dd 949 kind=0
-module fn fn.wasm sha256:9383599a05950886b4f385e9709535d299961ec807bce6444164a29a7efb4c36 809 kind=1 arity=65
+module meta meta.wasm sha256:4933f33a9f168ab0dad0c98068bc47c09bdbfa75728a5160092497c99f0024a3 932 kind=0
+module fn fn.wasm sha256:dcfe038240742529ac4c3da7fdaedc6d2678d8e7372d7be4ba52bf931134a902 805 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/items-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,12 +25,12 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "map?"
 leaf fn 1 "clo-89ed6235c6506ec8"
 leaf fn 2 "map"
-leaf fn 3 "vector?"
-leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vector?"
 leaf fn 5 "seq"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:tuple :boolean [:seq [:tuple t2 t3]]] t4 t1] [:Join [:tuple :boolean t0] [:tuple :boolean [:or :nil [:seq [:tuple t2 t3]]]] t4] [:Seqable t0 [:tuple t2 t3]]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/items-of" ["coll"] [1 :if [2 :any "no-axiom map?"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vector?"] [6 :any "vector-items"] [7 :any "vector-items"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/collect-key-path-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:b0079f4f4d7a7b9c569cc95a81c17e86f8e2520170b69995bd94de1a66473f9a 1480
-module meta meta.wasm sha256:78fc94352681195b002bf30416498338225f3001150955105bb3c4217197d796 1324 kind=0
-module fn fn.wasm sha256:857fea5875d9b9375296bfea78855cda8377ef8ece389dad5ba7fca7396c18e9 2565 kind=1 arity=67
+module meta meta.wasm sha256:e2cd19b3ebed58e6c42684fd863b6787c62849dc1cd8de49c324926105580020 1308 kind=0
+module fn fn.wasm sha256:665ad141bbba67a4b56a8150194d3dfb43fff9de39ac6808f45a5c284a03a954 2589 kind=1 arity=67
 leaf meta 0 "eve.map/collect-key-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,20 +34,21 @@ leaf fn 7 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
 leaf fn 8 "lookup-value"
 leaf fn 9 "eve.slab-io/read-i32"
 leaf fn 10 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 11 "eve.map/NIL_OFFSET"
-leaf fn 12 "=="
-leaf fn 13 "vs.core/num-not-equals"
-leaf fn 14 "eve.map/NODE_TYPE_BITMAP"
-leaf fn 15 "eve.slab-io/read-u8"
-leaf fn 16 "eve.hamt-util/node-bit"
-leaf fn 17 "eve.hamt-util/has-bit?"
-leaf fn 18 "eve.map/NODE_HEADER_SIZE"
-leaf fn 19 "eve.hamt-util/get-index"
-leaf fn 20 "vs.core/num-mul"
-leaf fn 21 "vs.core/num-add"
-leaf fn 22 "eve.map/SHIFT_STEP"
-leaf fn 23 "conj"
-leaf fn 24 "vs.core/rt-supersede"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "eve.map/NIL_OFFSET"
+leaf fn 13 "=="
+leaf fn 14 "vs.core/num-not-equals"
+leaf fn 15 "eve.map/NODE_TYPE_BITMAP"
+leaf fn 16 "eve.slab-io/read-u8"
+leaf fn 17 "eve.hamt-util/node-bit"
+leaf fn 18 "eve.hamt-util/has-bit?"
+leaf fn 19 "eve.map/NODE_HEADER_SIZE"
+leaf fn 20 "eve.hamt-util/get-index"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "eve.map/SHIFT_STEP"
+leaf fn 24 "conj"
+leaf fn 25 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 type 1 [:all [t0 t1] [] [:fn [[t0 t0 t1] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]
@@ -55,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/collect-key-path-diff-offsets" ["old-map" "new-map" "kb"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "kh" [5 :call "eve.hamt-util/portable-hash-bytes" [6 :var "kb"]] [7 :let "root-of" [8 :fn []] [9 :let "down" [10 :fn []] [11 :loop [["o" [12 :any "op call"]] ["n" [13 :any "op call"]] ["shift" [14 :const 0]] ["out" [15 :any "vector-items"]]] [16 :if [17 :let "or__0" [18 :any "no-axiom =="] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom =="]]] [23 :var "out"] [24 :recur [25 :any "op call"] [26 :any "op call"] [27 :op "+" ["raw" "raw"] [28 :var "shift"] [29 :any "op var"]] [30 :op "conj" ["any" "box"] [31 :var "out"] [32 :var "o"]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

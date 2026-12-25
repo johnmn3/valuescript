@@ -3,7 +3,7 @@ name eve.thread.pool/Pool--vs-mat
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:4ad6b2c611cb25e399a41a96ed3618c436ef99ee86afb6b8f242a5cbd4778771 54
 order 1000000
-module fn fn.wasm sha256:3aaf645b06c863ce5f6823888c663669604b0dfa2cf9a66dad98a74627fd8df3 764 kind=1 arity=65
+module fn fn.wasm sha256:5084dd6b2e224745b7f678320f0c5a5d451c1a623e15a67fd7d6176575ccce75 845 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.thread.pool/Pool"
 leaf fn 2 "\x02:name"
@@ -14,11 +14,13 @@ leaf fn 6 "\x02:size"
 leaf fn 7 "\x02:cell"
 leaf fn 8 "\x02:state"
 leaf fn 9 "\x02:opts"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "vs.core/rt-typed-t"
+leaf fn 10 "vs.core/rt-ds-lit"
+leaf fn 11 "vs.core/rt-ds-put"
+leaf fn 12 "vs.core/rt-kvmap-ds"
+leaf fn 13 "vs.core/rt-typed-t"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/Pool--vs-mat" ["s__vsrec"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

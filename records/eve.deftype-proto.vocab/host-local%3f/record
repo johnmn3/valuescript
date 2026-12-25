@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/host-local?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:96e1c639821e8bbdce03460da94b81c1647e16685669c5e28c906f2b2849b222 48
-module meta meta.wasm sha256:0291facc63942aad54e0e7cdc77e0c13d24aea26033dfc2d4d02d9c04419ba69 762 kind=0
+module meta meta.wasm sha256:8ea52fc98490248c20a56228b560e64e0a80a32cbf09587dddb925b742a013dc 746 kind=0
 module fn fn.wasm sha256:6c988f72e271fc2ad1c47cc6df78165ed37c57330c4505d3c7661a423d9dffa8 569 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/host-local?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.vocab/host-local?" ["f"] [1 :op "identical?" ["any" "any"] [2 :const :other] [3 :let "r__gdf2143553943_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf2143553943_0"]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

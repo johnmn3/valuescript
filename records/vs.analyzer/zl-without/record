@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zl-without" ["L" "nm"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :call "vs.analyzer/make-vector" [4 :loop [["i" [5 :const 0]] ["acc" [6 :call "vs.analyzer/reader-accum-new"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :if [12 :any "no-axiom ="] [13 :var "acc"] [14 :call "vs.analyzer/reader-accum-push" [15 :var "acc"] [16 :any "no-axiom form-nth"]]]] [17 :var "acc"]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

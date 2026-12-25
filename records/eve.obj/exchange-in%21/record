@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/exchange-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:1d37fd67507b0b46caa5ed084535a65140e3d4b49825817fe44967dd8a80896d 87
-module meta meta.wasm sha256:af2bbef8c00e9f9a976ed0ab17b5a3541d4b2c60229b5ef4d2fdc89ad22a9231 787 kind=0
+module meta meta.wasm sha256:4e6af582bfe1c1dd5bd8982ab591f4038b8cf1834ea810f6ffab3fa23956a279 771 kind=0
 module fn fn.wasm sha256:578f80ea727fcc14a556d53312943da1b4e4a08388c5ee5507a00fb5cf6b7856 1142 kind=1 arity=67
 leaf meta 0 "eve.obj/exchange-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/exchange-in!" ["arr" "p__1" "new-val"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "idx" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :call "eve.array/exchange!" [8 :call "eve.obj/column!" [9 :var "arr"] [10 :var "k"]] [11 :var "idx"] [12 :var "new-val"]]]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

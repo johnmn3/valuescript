@@ -2,16 +2,17 @@ vs-record 1
 name vs.wasm.encode/type-list
 source src/vs/wasm/encode.vs
 span sha256:9f15b5dfd9726b61cab5602d9a86ec28fc7d6603aa731b54ce4d9f3586ec8433 371
-module fn fn.wasm sha256:2657efe536bce42011efb395d7a4c68ce861333619ad22d17a15b64c8413858a 1233 kind=1
+module fn fn.wasm sha256:7aa46483eb84bc8664ff169305cfdd9ad0c2abb9559a5e08a0b25105bf1e9792 1255 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
-leaf fn 2 "conj"
-leaf fn 3 "vs.core/rt-supersede"
-leaf fn 4 "values-equal"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "conj"
+leaf fn 4 "vs.core/rt-supersede"
+leaf fn 5 "values-equal"
 inline vs.wasm.encode/has?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t2 t6 t7] [:Conj t3 [:tuple t4 t4] t5] [:Counted t0] [:Counted t1] [:Counted t2] [:Join [:tuple] t5 t3] [:Join t2 t7 t8] [:Join t3 t8 t2] [:Seqable t0 t9] [:Seqable t1 t6] [:Seqable t2 t10] [:Seqable t9 t4]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/type-list" ["decl" "sigs"] [1 :let "v" [2 :loop [["i" [3 :const 0]] ["v'1" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom inc"] [9 :any "conj-receiver"]] [10 :var "v'1"]]] [11 :loop [["i'1" [12 :const 0]] ["v'2" [13 :var "v"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom inc"] [18 :let "s" [19 :any "no-axiom nth"] [20 :if [21 :call "vs.wasm.encode/has?" [22 :var "v'2"] [23 :var "s"]] [24 :var "v'2"] [25 :any "conj-receiver"]]]] [26 :var "v'2"]]]]]
 cost none :any 6
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

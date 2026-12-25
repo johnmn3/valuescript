@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.sio/plain-renames
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:cb0ab82f3da10299f28fa6d2ede6d2b75c4c0d3e7eb726dad376c903bd64a296 1044
-module meta meta.wasm sha256:db0c45795dd0eafd1f1dce21e462efa3ea18a4765213ac1e0e859eb8a3c3e0e4 1105 kind=0
+module meta meta.wasm sha256:283980fef08d8dc2dc655e7e3f173683eeddc0d2432620427a0c80a4d4d5d373 1089 kind=0
 module fn fn.wasm sha256:d8bb3f3846630caf991a5217b59bba4a20c606b6d4a7271fad90ac7539fa94d3 972 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.sio/plain-renames"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.sio/plain-renames" ["fields" "parsed" "extra"] [1 :let "renames" [2 :any "no-axiom select-keys"] [3 :let "extra'1" [4 :any "no-axiom select-keys"] [5 :let "fields'1" [6 :any "no-axiom mapv"] [7 :let "parsed'1" [8 :call "eve.deftype-proto.vocab/rename-syms" [9 :var "parsed"] [10 :var "renames"]] [11 :let "parsed'2" [12 :if [13 :any "no-axiom seq"] [14 :any "no-axiom map"] [15 :var "parsed'1"]] [16 :any "vector-items"]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

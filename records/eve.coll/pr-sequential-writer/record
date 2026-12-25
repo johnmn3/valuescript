@@ -2,7 +2,7 @@ vs-record 1
 name eve.coll/pr-sequential-writer
 source vendor/eve/src/eve/coll.cljc
 span sha256:f5c2275e5968e242d1d8bb929235350b66b9440ea5117900e4da9133e772db2b 577
-module meta meta.wasm sha256:21784fa585e5016f433e7acb2b5bdb94d0905ad3aab73cb0f8159828bc90ec22 1058 kind=0
+module meta meta.wasm sha256:14b09b5029efa5f72d78761de4da1332c7581fe661808848ffd9f0afa68884de 1155 kind=0
 module fn fn.wasm sha256:50bc9d764085902baa8bb811d6ba8e3e555a04f909c96ac982e28be47eca41f1 2667 kind=1 arity=71
 leaf meta 0 "eve.coll/pr-sequential-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -22,11 +22,14 @@ leaf meta 14 "\x01sep"
 leaf meta 15 "\x01end"
 leaf meta 16 "\x01opts"
 leaf meta 17 "\x01coll"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "list"
-leaf meta 20 "zipmap"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-vec-ds"
+leaf meta 21 "vs.core/rt-vec-lit"
+leaf meta 22 "list"
+leaf meta 23 "zipmap"
+leaf meta 24 "merge"
+leaf meta 25 "vs.core/prog-h-def-meta!"
 leaf fn 0 "write"
 leaf fn 1 "str"
 leaf fn 2 "vs.interop/invoke"
@@ -50,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.coll/pr-sequential-writer" ["writer" "print-one" "begin" "sep" "end" "opts" "coll"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

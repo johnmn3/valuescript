@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/elem-block-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
-module meta meta.wasm sha256:8ae449535bd1038bcf76ef2aafe649f624453a0a6974f3b4df646b1deb132dc8 905 kind=0
+module meta meta.wasm sha256:8fd01245ca811d78290d05fcc2c08e9528cd633c216948630db5e9dd99ae2bdf 889 kind=0
 module fn fn.wasm sha256:441a2c87210356ac8c9ca41ac18eeeb9ba5dfa031bdd7228568e1bcd21de9f2f 1936 kind=1 arity=65
 leaf meta 0 "eve.vec/elem-block-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/elem-block-offsets" ["v"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "v"]] [4 :let "vec__0" [5 :call "eve.vec/read-vec-header" [6 :var "sio"] [7 :call "eve.deftype-proto.data/-root-header-off" [8 :var "v"]]] [9 :let "cnt" [10 :any "no-axiom clojure.core/nth"] [11 :let "shift" [12 :any "no-axiom clojure.core/nth"] [13 :let "root" [14 :any "no-axiom clojure.core/nth"] [15 :let "tail" [16 :any "no-axiom clojure.core/nth"] [17 :let "_tail-len" [18 :any "no-axiom clojure.core/nth"] [19 :let "toff" [20 :call "eve.vec/tail-offset-calc" [21 :var "cnt"]] [22 :let "words" [23 :fn []] [24 :let "trie" [25 :any "no-axiom reduce"] [26 :any "op call"]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

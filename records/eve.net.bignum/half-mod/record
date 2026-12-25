@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/half-mod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:179fda2f028ab099d50ebfdb7f5ca796759cd1352611b1cfb309d89d056771be 87
-module meta meta.wasm sha256:a531c3aa94541685290eda84807449963ce5d900ab6ef12aa2e6a7782eeee2e0 867 kind=0
+module meta meta.wasm sha256:e8954015c3d0cfdc53ecf8dd437fc9ca1c61cd4190c12a92c23da817039d28cd 850 kind=0
 module fn fn.wasm sha256:8fed5b6b7c5e551385233b633d790e649b2fddde51cfffdc4e7e5dd6f0be6367 2528 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/half-mod"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/half-mod" ["x" "p"] [1 :if [2 :call "eve.net.bignum/odd?*" [3 :var "x"]] [4 :call "eve.net.bignum/shr1" [5 :call "eve.net.bignum/add" [6 :var "x"] [7 :var "p"]]] [8 :call "eve.net.bignum/shr1" [9 :var "x"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

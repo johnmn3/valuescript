@@ -3,7 +3,7 @@ name eve.slab-io/book
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:dfce6508272eaceabd9e0b67ef94af363ea92d84cf570267799aed25bb11c9c3 41
 module value value.wasm sha256:2a4a6a8501609c35ac723e5fe704b56c67cf31b4f216ace5300418356992bdb2 519 kind=2
-module meta meta.wasm sha256:ab528371f138e5e7b91ee9f3c01e0f6b085ae666804ec7385ee0611289c75e41 680 kind=0
+module meta meta.wasm sha256:15a44d92eeb3af2be05095b5e2c0c4ff5399618a296c52777c04ca1c23a46380 670 kind=0
 leaf value 0 "eve.slab-io/book"
 leaf value 1 "eve.slab-io/BOOK"
 leaf value 2 "lookup-value"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/book" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

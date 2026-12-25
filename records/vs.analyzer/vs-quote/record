@@ -12,9 +12,9 @@ leaf fn 5 "vs.analyzer/vs-analyze-literal"
 leaf fn 6 "vs.analyzer/form-set?"
 leaf fn 7 "vs.analyzer/quote-built-num?"
 leaf fn 8 "vs.analyzer/quote-built"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:or :nil :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "make-quote-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-quote-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-quote" ["form" "scope" "ns" "opts"] [1 :let "raw" [2 :any "no-axiom form-nth"] [3 :let "qm" [4 :call "vs.analyzer/quote-meta-wrap" [5 :var "raw"] [6 :var "ns"]] [7 :if [8 :var "qm"] [9 :call "vs.analyzer/vs-analyze" [10 :var "qm"] [11 :var "scope"] [12 :var "ns"] [13 :var "opts"]] [14 :let "datum" [15 :call "vs.analyzer/auto-kw-normalize" [16 :call "vs.analyzer/sq-normalize" [17 :var "raw"] [18 :var "ns"]] [19 :var "ns"]] [20 :let "lit" [21 :call "vs.analyzer/vs-analyze-literal" [22 :var "datum"] [23 :var "scope"] [24 :var "ns"] [25 :var "opts"]] [26 :if [27 :any "no-axiom not"] [28 :var "lit"] [29 :if [30 :if [31 :let "or__0" [32 :any "no-axiom form-list?"] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :let "or__1" [37 :any "no-axiom form-vector?"] [38 :if [39 :var "or__1"] [40 :var "or__1"] [41 :let "or__2" [42 :any "no-axiom form-map?"] [43 :if [44 :var "or__2"] [45 :var "or__2"] [46 :call "vs.analyzer/form-set?" [47 :var "datum"]]]]]]]] [48 :call "vs.analyzer/quote-built-num?" [49 :var "datum"] [50 :var "ns"]] [51 :const :other]] [52 :call "vs.analyzer/vs-analyze" [53 :call "vs.analyzer/quote-built" [54 :var "datum"]] [55 :var "scope"] [56 :var "ns"] [57 :var "opts"]] [58 :any "no-axiom make-quote-node"]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

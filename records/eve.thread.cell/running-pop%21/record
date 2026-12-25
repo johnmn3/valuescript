@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/running-pop!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:742d061fbd640a52a848d2be7cd0c385959d5f5c5845af5f129e5b1011aaa58f 98
-module meta meta.wasm sha256:3b585be056debe5b66b10d207828c94918eead6eb51b82c0daef6d7f140e91f8 792 kind=0
+module meta meta.wasm sha256:afa6d15899cabba0cabc0a6f822d9250d8e2f342c4d32f5d874377bea66ebc84 775 kind=0
 module fn fn.wasm sha256:e958a67bc7086a7375c67bb75d2ff709e7135f25cbb48530720a0108163f799e 905 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/running-pop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/running-pop!" [] [1 :if [2 :any "op var"] [3 :any "no-axiom swap!"] [4 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

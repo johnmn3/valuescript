@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/node-hasheq
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ce9cff00ffba0f82d6cedef59c157e490d914d9c24c204da9bba5bfacbe328ee 668
-module meta meta.wasm sha256:03311bda20b933148f21e1204f205632a95f910e8fd65eb9655c9f9719ea5a43 1454 kind=0
+module meta meta.wasm sha256:9cae59e316dd26699b6ee121758ddaf53c94bb7e32109bc6655e59c28a862dc9 1458 kind=0
 module fn fn.wasm sha256:3620e1f90994cbc0328b1fb55a7f96514f2f803eb98ac69e7e1545c7322812c6 2492 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/node-hasheq"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -22,10 +22,11 @@ leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01off"
 leaf meta 17 "\x01long"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "\x02:root"
@@ -43,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/node-hasheq" ["ctx" "off"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/check-reserved-name" ["nsCtx" "nm"] [1 :let "m" [2 :call "vs.analyzer/reserved-name-message" [3 :call "vs.analyzer-scope/nsc-name" [4 :var "nsCtx"]] [5 :var "nm"]] [6 :if [7 :let "or__0" [8 :any "no-axiom nil?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "and__0" [13 :call "vs.analyzer/special-name-excluded?" [14 :var "nsCtx"] [15 :var "nm"]] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :any "no-axiom nil?"] [20 :if [21 :var "and__1"] [22 :any "no-axiom not"] [23 :var "and__1"]]] [24 :var "and__0"]]]]] [25 :const nil] [26 :call "vs.analyzer/host-throw-error" [27 :var "m"]]]]]
 cost none :callee 3
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

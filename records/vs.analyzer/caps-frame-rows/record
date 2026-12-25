@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/caps-frame-rows
 source src/vs/analyzer.vs
 span sha256:241983390b8ce49ff4dd26bb64345383b20356f8a0bec3443c8574883d21a002 709
-module value value.wasm sha256:ac99cadff1d735efbcbe66ab28e9313a87e293ce5bb24f9d70c5debf6934edf8 1120 kind=2
+module value value.wasm sha256:970e17a5494b3dfdb6eda8489abde90749e6457d57e995e9f42398027daffa6c 1225 kind=2
 leaf value 0 "\x0aeval"
 leaf value 1 "vsx:eval"
 leaf value 2 "vs.core/rt-vec-lit"
@@ -29,9 +29,12 @@ leaf value 22 "vsx:threads"
 leaf value 23 "\x0atimer"
 leaf value 24 "wasi:clocks/monotonic-clock,wasi:clocks/wall-clock"
 leaf value 25 "\x0aworker"
+leaf value 26 "vs.core/rt-ds-lit"
+leaf value 27 "vs.core/rt-ds-put"
+leaf value 28 "vs.core/rt-vec-ds"
 type 1 [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/caps-frame-rows" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

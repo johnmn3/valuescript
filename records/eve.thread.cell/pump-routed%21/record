@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/pump-routed!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:53307b4620fff15d9bfd19c1516444f644f6a0ce7411f634a0bec7545f683124 615
-module meta meta.wasm sha256:43e1de041290cd32aeb40f5f42e671c22fa699e3864ad306ce37f19e58dc60a7 957 kind=0
-module fn fn.wasm sha256:d082859bf6f2372d9394f5387dbda2e6142c0875b737331b74fe8d7602649551 601 kind=1 arity=65
+module meta meta.wasm sha256:091a2eecfd13ffe6f8021149a73c7201d40e21c7b76662dcdd990361bee916eb 941 kind=0
+module fn fn.wasm sha256:7162d6e9064bbdfe867d9a8106886b6e68d182d263ded94658a273ce557733b9 562 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/pump-routed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +21,11 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-37f6741e282a416c"
+leaf fn 0 "clo-5fcd3a0056169fb6"
 leaf fn 1 "eve.thread.cell/call-in-loop"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/pump-routed!" ["pool"] [1 :call "eve.thread.cell/call-in-loop" [2 :var "pool"] [3 :fn []]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

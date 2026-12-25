@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/shaped-keys
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93c13f690976e49bb26ede642f4689c26e8f2ad0b7de756efde958201a39c8e3 253
-module meta meta.wasm sha256:491ddde2138ffc081fc5c2d134c98bdafee0cc955e8b1b87b55711fbeddbb982 954 kind=0
+module meta meta.wasm sha256:b11eb04f5358ef71ae48e60cac1cc3386e5d5e594974a53422464f567742331c 937 kind=0
 module fn fn.wasm sha256:392212ff1cbdc1e818424a6ebd75e7a3a14f0973f1b1f3de7643308666f43048 690 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/shaped-keys"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/shaped-keys" ["m"] [1 :if [2 :any "no-axiom every?"] [3 :call "eve.flat.chunk/sort-by-key-bytes" [4 :any "no-axiom keys"]] [5 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

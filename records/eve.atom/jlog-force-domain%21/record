@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/jlog-force-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c63a94f4091a0126d31276e8646b304ffa734d87604a809dff902d9fa552a71c 199
-module meta meta.wasm sha256:80b8399036cdecb7649af7f63039ad73a8daaf57b93d56edd86fce956b5d7e5c 954 kind=0
+module meta meta.wasm sha256:51dc4466413b91cf64c878a66d148290d89f9ce974cc4f8ab2c0beae25b14c8b 937 kind=0
 module fn fn.wasm sha256:4e5ac5f8f87eee9f10f71b71bdec84b1a533893e45dc277ff67ee5d49cd254ee 1377 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-force-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-force-domain!" ["ds"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

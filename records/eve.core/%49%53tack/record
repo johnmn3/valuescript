@@ -4,8 +4,8 @@ source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
 module value value.wasm sha256:67f80f17e7a0b1282522727df707c5ce9734189404f33f662de868ba213f1450 481 kind=2
 module meta meta.wasm sha256:ee616577c1c9e1f88887b91fad1483d87cebcaf64a4615fbb956832aef34f562 480 kind=0
-module meta.1 meta.1.wasm sha256:611dd6452f7d7076e68d8791a5e508cfffecf9c2ddfd2803edd876d1905264cf 754 kind=0
-module meta.2 meta.2.wasm sha256:caa956e9c71b31a55a77871c4f7d1f28f2934983f52bbc867a20eb61dba7716a 743 kind=0
+module meta.1 meta.1.wasm sha256:dc585d205aebd0fb2aa97894b9665a4a63d5c4a23f0cc9dd48ce84762e7c5cdf 737 kind=0
+module meta.2 meta.2.wasm sha256:06e6c61612199c0812f535d12b556d0c2cc4e25a9097b16b8360d47f20e91f9f 727 kind=0
 leaf value 0 "eve.core/IStack"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/IStack" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

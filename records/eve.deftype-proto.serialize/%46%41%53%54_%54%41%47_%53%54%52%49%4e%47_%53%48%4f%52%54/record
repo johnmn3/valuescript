@@ -3,7 +3,7 @@ name eve.deftype-proto.serialize/FAST_TAG_STRING_SHORT
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:daf99898e63f499cd9846fcafd1b64747bb70fc5298e036da7c0319a6df42988 40
 module value value.wasm sha256:0b5dcf1f09950b5a7720c5d75c65cd7db2e487039621649d5a51ed1c5245229f 487 kind=2
-module meta meta.wasm sha256:287fe796b124febd9e9944a90c708f24bf4ec4129201b0bc8edfa4c1d3f34f6f 744 kind=0
+module meta meta.wasm sha256:856649713188e42a41ed291ec9962ab613c40b9d24c0343f8d79f582f6a38e5d 734 kind=0
 leaf value 0 "eve.deftype-proto.serialize/FAST_TAG_STRING_SHORT"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.serialize/FAST_TAG_STRING_SHORT"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.serialize/FAST_TAG_STRING_SHORT" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

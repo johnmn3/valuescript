@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/pop!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:499c370ab810adbf9f1a679b6008f9ed9e62cca4aa2540cb57d5d2814cc75f19 33
-module meta meta.wasm sha256:daa6576e32d42d25a9640691f3fc539b7925d44863f2608e788d0f3eb8699598 719 kind=0
+module meta meta.wasm sha256:fee27295b84f4be59f04b880ea9cf55487b053e55fc8b2e688e7e9af5d608522 703 kind=0
 module value value.wasm sha256:fa1d947087e6f8c9d3aa4ebdc6f3a461e3ff8c4d682eacacb2d9c4085654f0bc 505 kind=2
-module meta.1 meta.1.wasm sha256:2e2fb5dc31dc5d6b99a7bd532bd7d13f2aa1b9f826406b0987936f2f604dd3f5 675 kind=0
+module meta.1 meta.1.wasm sha256:935f5db3d641bc14fdca694e287ad5e27ab63490d1d877bb4254ca60a45def7c 665 kind=0
 module fn fn.wasm sha256:a49a3756d891035aa954458e65b8cb9816607b4c15bb4702a96057cd7360c1d6 494 kind=1 arity=65
 leaf meta 0 "eve.core/pop!"
 leaf meta 1 "vs.core/rt-var-of"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/pop!" ["tcoll"] [1 :call "eve.core/-pop!" [2 :var "tcoll"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

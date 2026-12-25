@@ -2,7 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/-encode
 source src/java/nio/charset/Charset.vs
 span sha256:a3ad2dd21e6b5aa244ea8326570fcdf2706d881a5bf121ec8a6eeb39b123a202 908
-module fn fn.wasm sha256:3a885b1e5801744f56e059bbdbbf41f560efd3320dce1cb5feaf0ee61d0f8635 4671 kind=1 arity=66
+module fn fn.wasm sha256:0b00311b0aba06ff214d7ef9546b98e06a9fd793b6debeb171b861265ff0cff2 4667 kind=1 arity=66
 leaf fn 0 "UTF-8"
 leaf fn 1 "values-equal"
 leaf fn 2 "US-ASCII"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.nio.charset.Charset/-encode" ["cs" "text"] [1 :if [2 :any "no-axiom ="] [3 :var "text"] [4 :if [5 :any "no-axiom ="] [6 :call "java.nio.charset.Charset/byte-encode" [7 :var "text"] [8 :fn []]] [9 :if [10 :any "no-axiom ="] [11 :call "java.nio.charset.Charset/byte-encode" [12 :var "text"] [13 :fn []]] [14 :if [15 :any "no-axiom ="] [16 :call "java.nio.charset.Charset/byte-encode" [17 :var "text"] [18 :fn []]] [19 :if [20 :any "no-axiom ="] [21 :call "java.nio.charset.Charset/utf16-encode" [22 :var "text"] [23 :const :other] [24 :const :other]] [25 :if [26 :any "no-axiom ="] [27 :call "java.nio.charset.Charset/utf16-encode" [28 :var "text"] [29 :const :other] [30 :const :other]] [31 :if [32 :any "no-axiom ="] [33 :call "java.nio.charset.Charset/utf16-encode" [34 :var "text"] [35 :const :other] [36 :const :other]] [37 :if [38 :let "or__0" [39 :any "no-axiom ="] [40 :if [41 :var "or__0"] [42 :var "or__0"] [43 :any "no-axiom ="]]] [44 :call "java.nio.charset.Charset/utf32-encode" [45 :var "text"] [46 :const :other]] [47 :if [48 :any "no-axiom ="] [49 :call "java.nio.charset.Charset/utf32-encode" [50 :var "text"] [51 :const :other]] [52 :if [53 :any "no-axiom ="] [54 :call "java.nio.charset.cjk/sjis-encode" [55 :var "text"]] [56 :if [57 :any "no-axiom ="] [58 :call "java.nio.charset.cjk/eucjp-encode" [59 :var "text"]] [60 :if [61 :any "no-axiom ="] [62 :call "java.nio.charset.cjk/iso2022jp-encode" [63 :var "text"]] [64 :call "vs.interop/throw!" [65 :const :other] [66 :any "no-axiom str"]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

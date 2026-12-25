@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/new-bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f6976e58b0938b0b4d445758fab1d6f260c55b8902f2aab553370b26b2bbf6a8 42
-module meta meta.wasm sha256:d610d8ea6a782b76c07152a98728290e09f7f98a60e375e516224c46e3f80dc9 798 kind=0
+module meta meta.wasm sha256:11f6ee6d76d615eb0027988e60e48c758b9431007dc2959cdc7042f994e059bb 781 kind=0
 module fn fn.wasm sha256:21488c275945ebfdb5d3920d3adc83d4fe8bcca3b98d95f11f69712a172d526b 439 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/new-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/new-bytes" ["n"] [1 :call "eve.encoding/make-bytes" [2 :var "n"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

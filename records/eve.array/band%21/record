@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/band!
 source vendor/eve/src/eve/array.cljc
 span sha256:2439cd6ca3efed4c860b0857548ac8c6887a24c65a39868fc39671dfceb46b97 241
-module meta meta.wasm sha256:58f43e1c0d7ec21f89ba211e9db35e185c36bfc444d5e4d8b2869d7cb8f842eb 889 kind=0
+module meta meta.wasm sha256:5fa35dd275601719eba3e70d35547746b6cbccdfbf3ad3f59b835df20d691c0e 873 kind=0
 module fn fn.wasm sha256:d2e6fb098e078447386f28e2b31f0d20c81713f31c81528933c61fdf4bc37c8e 1670 kind=1 arity=67
 leaf meta 0 "eve.array/band!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/band!" ["arr" "idx" "mask"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

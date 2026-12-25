@@ -3,7 +3,7 @@ name vs.cost.infer/parse-cert
 source src/vs/cost/infer.vs
 span sha256:f4e7b46fa54083a9df92e049efe21356e42d9b5de15fc46e050f7f3959b98965 1465
 module fn fn.wasm sha256:a17a9cc348fb989324cb614b2400f5ce276893bc10e7648734f9ebfffbe71ea2 601 kind=1
-module clo-7bdd7f87716a12e0 clo-7bdd7f87716a12e0.wasm sha256:6169cae1876dc9900d1333dc6510953e135aa0a2bfda96d80023331de153ad29 4591 kind=1 cid=clo-7bdd7f87716a12e0 capc=1 argc=2
+module clo-7bdd7f87716a12e0 clo-7bdd7f87716a12e0.wasm sha256:b1926ed7fb1c2f2e879a06d5f3837fb1e451be175b88ca23905c5c29e09988ce 4613 kind=1 cid=clo-7bdd7f87716a12e0 capc=1 argc=2
 module clo-b8f205c07025649d clo-b8f205c07025649d.wasm sha256:fa36255b2236cd747aa3d14a2c96887f2e6471e31b29e8814985ffafb733b9cd 439 kind=1 cid=clo-b8f205c07025649d capc=2 argc=0
 leaf fn 0 "clo-7bdd7f87716a12e0"
 leaf fn 1 "\x02:lp"
@@ -55,6 +55,7 @@ leaf clo-7bdd7f87716a12e0 38 "conj"
 leaf clo-7bdd7f87716a12e0 39 "none"
 leaf clo-7bdd7f87716a12e0 40 "\x02:none"
 leaf clo-7bdd7f87716a12e0 41 "vs.cost.infer/s-long"
+leaf clo-7bdd7f87716a12e0 42 "vs.core/rt-vec-lit"
 leaf clo-b8f205c07025649d 0 "count"
 leaf clo-b8f205c07025649d 1 "subs"
 inline vs.cost.infer/conj-at
@@ -66,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/parse-cert" ["text" "cir"] [1 :any "no-axiom reduce"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

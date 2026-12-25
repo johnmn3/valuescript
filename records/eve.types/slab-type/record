@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/slab-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:cc268bde6a59eb184da628ee1785a911ca0f384aad953575adfb7a91d0b56aa8 104
-module meta meta.wasm sha256:4acffde695c5d9acec81bea60c1edf25d4841c10f1dafb74d170d639ea0f741e 835 kind=0
+module meta meta.wasm sha256:c1c3cb18142866a57e21dbe7264d14aa498d7f80ad10243342bbe98fa6adef35 819 kind=0
 module fn fn.wasm sha256:4bb5a4d4cc04e403eb1c902d53b6499e333efef946985036541626bc2c906b38 485 kind=1 arity=65
 leaf meta 0 "eve.types/slab-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.types/slab-type" ["m"] [1 :call "eve.deftype-proto.sio/slab-type" [2 :var "m"] [3 :call "eve.types/hooks"]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

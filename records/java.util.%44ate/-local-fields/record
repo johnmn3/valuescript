@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Date/-local-fields
 source src/java/util/Date.vs
 span sha256:3e79ef58503c9c24107145af6fe6bfafd30a8af348af4b93697c8e0efabe52a3 171
-module fn fn.wasm sha256:984e27156c0353a317eec136fc6151f90805c20621718a903b2aa6bdeef962de 2224 kind=1 arity=65
+module fn fn.wasm sha256:4fa058c55ff5f53772546577e2b9c49cda5693892211ecf84f7000c3361876bf 2315 kind=1 arity=65
 leaf fn 0 "\x02:millis"
 leaf fn 1 "get"
 leaf fn 2 "java.util.TimeZone/-default"
@@ -29,11 +29,14 @@ leaf fn 22 "\x02:dst"
 leaf fn 23 "\x02:rule"
 leaf fn 24 "\x02:names"
 leaf fn 25 "vs.core/rt-vec-lit"
-leaf fn 26 "java.util.TimeZone/-in-dst?"
-leaf fn 27 "java.util.TimeZone/-fields"
+leaf fn 26 "vs.core/rt-ds-lit"
+leaf fn 27 "vs.core/rt-ds-put"
+leaf fn 28 "vs.core/rt-kvmap-ds"
+leaf fn 29 "java.util.TimeZone/-in-dst?"
+leaf fn 30 "java.util.TimeZone/-fields"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48] [[:Arith :add [:any [:arity "+" 3]] t25 t7] [:Arith :add t1 :long t2] [:Arith :add t11 :long t12] [:Arith :add t13 :long t14] [:Arith :add t15 :long t16] [:Arith :add t17 :long t18] [:Arith :add t19 :long t20] [:Arith :add t21 :long t22] [:Arith :add t23 [:any :union-width] t24] [:Arith :add t3 :long t4] [:Arith :add t5 :long t6] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mod t2 :long t5] [:Arith :mod t26 :long t27] [:Arith :mul :long t19 t15] [:Arith :mul :long t21 t17] [:Arith :mul :long t28 t11] [:Arith :mul t1 :long t31] [:Arith :mul t29 :long t30] [:Arith :mul t32 :long t25] [:Arith :mul t33 :long t34] [:Arith :quot t12 :long t19] [:Arith :quot t12 :long t21] [:Arith :quot t16 :long t39] [:Arith :quot t18 :long t40] [:Arith :quot t2 :long t33] [:Arith :quot t24 :long t29] [:Arith :quot t26 :long t35] [:Arith :quot t27 :long t36] [:Arith :quot t37 :long t38] [:Arith :sub t1 [:any [:arity "+" 3]] t3] [:Arith :sub t19 :long t43] [:Arith :sub t2 t25 t37] [:Arith :sub t21 :long t44] [:Arith :sub t24 t31 t26] [:Arith :sub t28 t39 t9] [:Arith :sub t28 t40 t13] [:Arith :sub t29 :long t41] [:Arith :sub t33 :long t42] [:Arith :sub t37 [:any [:arity "+" 3]] t28] [:Arith :sub t37 t38 t45] [:Get t0 [:key :millis] t23] [:Join t20 t43 t47] [:Join t22 t44 t48] [:Join t41 t29 t1] [:Join t42 t33 t32] [:Join t8 t7 t46]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Date/-local-fields" ["d"] [1 :let "t" [2 :any "no-axiom get"] [3 :call "java.util.TimeZone/-fields" [4 :var "t"] [5 :call "java.util.TimeZone/-offset-at" [6 :call "java.util.TimeZone/getDefault"] [7 :var "t"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.u64/hex32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:ebf5342f6010f7b47567af5aa7119cd6450289d9e794a4a85dd1cf47305199dd 158
-module meta meta.wasm sha256:107fa380db3688a0f680051c48fd43141207bcd8106b6167cd21b374d5b2e82a 808 kind=0
+module meta meta.wasm sha256:a53ab2119fa103d703d2925f9df4f9285f6a200dff793f1398e9af83d4556aee 792 kind=0
 module fn fn.wasm sha256:747aa145a688672cc432447c048384bd013cc13b8827878cc6c099f9d3d49707 596 kind=1 arity=65
 leaf meta 0 "eve.net.u64/hex32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.u64/hex32" ["x"] [1 :any "no-axiom apply"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

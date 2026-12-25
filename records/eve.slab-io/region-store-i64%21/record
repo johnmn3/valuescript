@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/region-store-i64!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:f873099f59a0fd0dcda6f6f840f852ae0a16b0781e40b8df9c133a69c4459291 180
-module meta meta.wasm sha256:5a602c5587ca98d5b682798cea2cec3373800b599e5e35f6415647739d88c02e 777 kind=0
+module meta meta.wasm sha256:94668453785d38a3e604eb31b34a5df6a83460b91afcef21085cb9ddeb5ad3e7 760 kind=0
 module fn fn.wasm sha256:f7f136246908ff8c9acd4a5321f38e6a093bfb50aa8def987b53d178704ac1cb 1344 kind=1 arity=67
 leaf meta 0 "eve.slab-io/region-store-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/region-store-i64!" ["r" "off" "v"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw"] [5 :var "r"] [6 :var "off"]] [7 :any "op do"]] [8 :call "eve.mem/-store-i64!" [9 :var "r"] [10 :var "off"] [11 :var "v"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

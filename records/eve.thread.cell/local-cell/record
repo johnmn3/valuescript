@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/local-cell
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:0223a33108fe6d6613806efb71de1f93ad12401852ed7293e8716d071ba2f300 69
-module meta meta.wasm sha256:e6f5749429f181c65f4404741fa4f3a1f13197749347a6fd1334c959f46bef77 728 kind=0
+module meta meta.wasm sha256:551fd1bda553f3cccfc9512cfa051ba442422f7f8f7b590dcc61b209b4b41482 712 kind=0
 module fn fn.wasm sha256:9e9f87afbf8d58b014debbbe09c5cf46b742c7eab55fa5afda63f266cf2df53c 744 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/local-cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/local-cell" [] [1 :call "eve.thread.cell/->LocalCell" [2 :any "no-axiom atom"] [3 :any "no-axiom atom"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

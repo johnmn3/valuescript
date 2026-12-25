@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/in-place-key?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5fe08496385e191ad34edbe69ca3e7603624bd65ccfa10b58c98baa4f250c855 473
-module meta meta.wasm sha256:88ecefc973b9f59c88bf4a9bb4bda87209890385009b452a6cc946c5e3add9b7 1208 kind=0
+module meta meta.wasm sha256:47a4f87bca2f6515d0738681055e4faaf166da977b835a45babe4a5fab375584 1191 kind=0
 module fn fn.wasm sha256:0c8b0a8744c082ee81989b51dd3ef435d18a1ae8e9d2fc03ed1d34860f17710b 998 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/in-place-key?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/in-place-key?" ["k"] [1 :let "or__0" [2 :any "no-axiom string?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom keyword?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom symbol?"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom vs.core/num-integer?"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom boolean?"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :any "no-axiom char?"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

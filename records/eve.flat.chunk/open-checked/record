@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/open-checked
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5fbd68859fa5d0eccae0912638cb6ed283c0fa1ea833360e2456564ddb29e05f 252
-module meta meta.wasm sha256:ace59517b3ad8303ee16c8a97d79c9440b22dbc3489ed0b779a432124e609608 1017 kind=0
+module meta meta.wasm sha256:74105c9c492169e1194c2fcc721a95ec4d7ea3bd72aa51db302dfa78222fc5ac 1001 kind=0
 module fn fn.wasm sha256:25844b25f3e8b606ab4c8cd5de01e3359b8573da22a03f7c01040260cf0e1106 588 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/open-checked"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/open-checked" ["bs"] [1 :let "ctx" [2 :call "eve.flat.chunk/header-ctx" [3 :var "bs"] [4 :const :other]] [5 :call "eve.flat.chunk/read-value" [6 :var "ctx"] [7 :any "no-axiom vs.core/rt-field"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

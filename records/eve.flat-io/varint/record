@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/varint
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:be95150966ba2a7179db03a33d828737850577df36e11e47af0d5d2837deaab3 271
-module meta meta.wasm sha256:6f100eacc2142b340ef9f605e0a422efa7f37c4af2b1792eb74451842c5043a4 836 kind=0
-module fn fn.wasm sha256:4bfe3a7ee40f95c1451fdcdaf6486cb7f3e536e773259857e571780712ca0287 1945 kind=1 arity=66
+module meta meta.wasm sha256:93675d24ef9667950a1e42ffdc939e644d873181846b70d68e084735d6e8de13 820 kind=0
+module fn fn.wasm sha256:d1ed6863023a4df75ff8370f3a2a7522d777cd0895b1f3a09d649a863ce19092 1965 kind=1 arity=66
 leaf meta 0 "eve.flat-io/varint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,11 +26,12 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/num-inc"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.core/num-inc"
 inline eve.flat-io/u8
 type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] [:tuple :long :long]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat-io/varint" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]] ["sh" [3 :const 0]] ["v" [4 :const 0]]] [5 :let "x" [6 :call "eve.flat-io/u8" [7 :var "c"] [8 :var "i'1"]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "x"] [12 :const 128]] [13 :any "vector-items"] [14 :recur [15 :op "inc" ["raw"] [16 :var "i'1"]] [17 :op "+" ["raw" "raw"] [18 :var "sh"] [19 :const 7]] [20 :op "bit-or" ["raw" "raw"] [21 :var "v"] [22 :any "no-axiom vs.core/num-shl"]]]]]]]
 cost none :callee 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

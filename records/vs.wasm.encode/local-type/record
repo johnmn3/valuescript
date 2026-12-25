@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/local-type
 source src/vs/wasm/encode.vs
 span sha256:281f243aa78e8a4cc43e25c26ac7b43fe7e10df8aa0df4668266c9cde0df7cb5 206
-module fn fn.wasm sha256:4bdf3f5887c2f5e72f588ff3f91395800ec403a4a62a249c6c66b27bfd220dca 1394 kind=1
+module fn fn.wasm sha256:6521df04a4e7a4860d2565f3b4156e3683645a2455dfa87b6750e95fb3e36e68 1382 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
 leaf fn 2 "local "
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/local-type" ["st" "sym"] [1 :let "i" [2 :call "vs.wasm.encode/local-index" [3 :var "st"] [4 :var "sym"]] [5 :let "lt" [6 :call "vs.wasm.encode/st-lt" [7 :var "st"]] [8 :if [9 :any "no-axiom <"] [10 :call "vs.compiler-utils/form-nth" [11 :var "lt"] [12 :var "i"]] [13 :call "vs.wasm.encode/refuse!" [14 :any "no-axiom str"]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

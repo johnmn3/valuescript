@@ -7,12 +7,12 @@ module value value.wasm sha256:81e4fe55440477ccee8ae32996dcf2702a4feccb0c4090196
 module meta meta.wasm sha256:b2613d3c6a8d08a2d893aea8320d97cf814c131c43ef2809ec236ecd5aeed3d1 501 kind=0
 module meta.1 meta.1.wasm sha256:d9f3823ec79e16aa73c3ea5dcb18afe94262959a34094ed46123cd3ec3616091 598 kind=0
 module meta.2 meta.2.wasm sha256:3c208e23ebb46339580cca31db98a463c35a69cce605f77cc24d23bf4aab18b3 546 kind=0
-module meta.3 meta.3.wasm sha256:aa3dca8128af8064c09268a5d3e6e31e5d7ce717b3eef90976e011b6e784e13c 723 kind=0
+module meta.3 meta.3.wasm sha256:243f68c289a6d3b3961e8267221520be1f6eb15ce2e87047dab0dc83c2a6b402 707 kind=0
 module value.1 value.1.wasm sha256:384e947fd2454e3137e553bfc798ca5fc07b0960446b47e7103ec3bd9e9ad0ae 503 kind=2 fname=eve.mem%2f%49%53yncable%52egion--vs-t--sync-range%21
 module meta.4 meta.4.wasm sha256:4199fcdce79719c70f051a16cf6ca29a5b8318652ea10d83993183189d84737b 507 kind=0
 module meta.5 meta.5.wasm sha256:b4435f2a07d71d706f4edc805f56275462131cec2f76a072e87f3b622ad0a6bd 604 kind=0
 module meta.6 meta.6.wasm sha256:347938ec5afe61744620b65734fef1d614e91aabfe905524b8ee30c773e449f8 558 kind=0
-module meta.7 meta.7.wasm sha256:a4b890d3d220f8708837896864da4d625516e90b46479794e285466be6f2470e 766 kind=0
+module meta.7 meta.7.wasm sha256:a2cfab9c876906dc46049c6f2a7439a3da0f33783fd101a2d00742093d7a59fa 749 kind=0
 leaf value 0 "eve.mem/ISyncableRegion--vs-t--sync!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -78,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/ISyncableRegion--vs-t--sync!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

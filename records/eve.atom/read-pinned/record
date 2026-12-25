@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/read-pinned
 source vendor/eve/src/eve/atom.cljc
 span sha256:1e30ec87dc133f3f49392f7204178d7e1b715442ce54cd901a659ea11889186c 1015
-module meta meta.wasm sha256:30f2dd515261553f1c51b8db5f538563e2b0334d4312ea2352ea18ed67f52b78 1115 kind=0
+module meta meta.wasm sha256:01ec8bb024150a2f36976e01c1b022786229d1a8bf07a6fbe8ce5b687d4fd170 1098 kind=0
 module fn fn.wasm sha256:16ffd5c6762b337eedabf31621481929b8e6c12871abdbc1fe1473b548085918 4697 kind=1 arity=67 rest=1
 leaf meta 0 "eve.atom/read-pinned"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -95,4 +95,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/read-pinned" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

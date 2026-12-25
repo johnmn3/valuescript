@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/route!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:dc8d2014a5a3d2b751bb51f211db355ceb6d18e57ec5a7d05fe59aad5a114839 779
-module meta meta.wasm sha256:ceae78743a734084a488b86993d7da9d8ecc0573330c3d56c56920a9e2782157 1278 kind=0
-module fn fn.wasm sha256:2d0693bff551ec3245f5fa50eab1fae4b6c2d75ca3110b4afa19e7fb03ffdfc3 4405 kind=1 arity=67
+module meta meta.wasm sha256:ba3bbd2a698d742e9f9d3628ce80cfddf4a8382622754cf58ed0c1ec43dc777c 1262 kind=0
+module fn fn.wasm sha256:91311267d3f33bd1fafe146b3fb756d52ab5ccb00cf1fa5811cf632d56f0fc46 4510 kind=1 arity=67
 leaf meta 0 "eve.thread.cell/route!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,22 +55,25 @@ leaf fn 28 "\x02:eve.thread/op"
 leaf fn 29 "\x02:task"
 leaf fn 30 "\x02:token"
 leaf fn 31 "\x02:home"
-leaf fn 32 "\x02:members"
-leaf fn 33 "contains?"
-leaf fn 34 "\x02:pool"
-leaf fn 35 "conj"
-leaf fn 36 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 37 "vs.core/num-add"
-leaf fn 38 "mmap/notify!"
-leaf fn 39 "eve.thread.cell/routed"
-leaf fn 40 "swap!"
-leaf fn 41 "vs.core/num-mul"
+leaf fn 32 "vs.core/rt-ds-lit"
+leaf fn 33 "vs.core/rt-ds-put"
+leaf fn 34 "vs.core/rt-vec-ds"
+leaf fn 35 "\x02:members"
+leaf fn 36 "contains?"
+leaf fn 37 "\x02:pool"
+leaf fn 38 "conj"
+leaf fn 39 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 40 "vs.core/num-add"
+leaf fn 41 "mmap/notify!"
+leaf fn 42 "eve.thread.cell/routed"
+leaf fn 43 "swap!"
+leaf fn 44 "vs.core/num-mul"
 inline eve.thread-host/self
 inline eve.thread-host/send!
 inline eve.thread.cell/now
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :mul :long t1 t3] [:Get t0 [:key :attempts] t4] [:Get t0 [:key :state] t5] [:Num t4]] [:fn [[[:atom t0] t1 t2] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :mul :long t1 t3] [:Assoc t0 [:key :state] :keyword t9] [:Assoc t4 [:key :attempts] t5 t6] [:Assoc t6 [:key :claimed] [:any [:no-summary "System/currentTimeMillis"]] t8] [:Assoc t7 [:key :claim] t5 t4] [:Assoc t8 [:key :ran-on] t1 t10] [:Assoc t9 [:key :owner] t1 t7] [:Get t0 [:key :attempts] t5] [:Get t0 [:key :state] t14] [:Get t11 [:key :claim] t12] [:Get t11 [:key :id] [:atom t0]] [:Get t11 [:key :work] t13] [:Join t10 :nil [:or :nil t11]] [:Num t5]] [:fn [[[:atom t0] t1 t2] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/route!" ["e" "to" "pool-desc"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

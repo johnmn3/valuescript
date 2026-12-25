@@ -2,7 +2,7 @@ vs-record 1
 name eve.digest/latch-digest-words!
 source vendor/eve/src/eve/digest.cljc
 span sha256:0681cd1fa3cfb24d4a0fcc92d41e1a5675a48fa90cae7bf15ff5b1e45cee2b84 855
-module meta meta.wasm sha256:d38b9a4fbf02fe6b1b611d143ba134aa942b25b736c2e1159825d09cfb3dd28d 1290 kind=0
+module meta meta.wasm sha256:b46801321a9fe27bc6f611ddc51d3f6527f92c581aea53d65328542134508c68 1274 kind=0
 module fn fn.wasm sha256:fca2729480bd2b782a3ce43b9eb8b3c9697b02f8eefb5c8d50f77242eefd4193 10167 kind=1 arity=67
 leaf meta 0 "eve.digest/latch-digest-words!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.digest/latch-digest-words!" ["sio" "hdr" "words"] [1 :let "when_let__0" [2 :call "eve.digest/ensure-block!" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :var "when_let__0"] [7 :let "b" [8 :var "when_let__0"] [9 :if [10 :call "eve.digest/latched?" [11 :var "sio"] [12 :var "b"] [13 :any "op var"]] [14 :any "no-axiom vs.core/num-equals"] [15 :any "op do"]]] [16 :const nil]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

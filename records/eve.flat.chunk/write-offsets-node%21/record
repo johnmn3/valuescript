@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/write-offsets-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:84ee5e60adbc3e0e5ec5843ece30c47bc3f3b6c560094a2f0512c0f612fa36af 324
-module meta meta.wasm sha256:1d8130b282945ceece5733ec767e799eb3c284e201c0109fd35930c208adbf37 1122 kind=0
+module meta meta.wasm sha256:88610d501310094c662d734c400a18b2ccfc0e7d6a1b204babaaccf55b48b5cc 1106 kind=0
 module fn fn.wasm sha256:418fa299965b9778329405f34507bda24173f600d59c0a675f3106f8e17218db 8986 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-offsets-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/write-offsets-node!" ["w" "tag" "head!" "child-offsets"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/-tanh
 source src/java/lang/StrictMath.vs
 span sha256:0dc8f2c91bf65782d52d5f3d76f21949f9e701267b39a53d17c9d8788ae498a7 557
-module fn fn.wasm sha256:41b9bf25211833d25ca1eeac6088ba7478592ea24afad16c4f8fd42b6e3f97a6 4282 kind=1 arity=65
+module fn fn.wasm sha256:41dbf2c935c45d053255f4cd98215edf0c4cdd85456cd6cbfd975472fa8ae05a 4276 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "values-equal"
@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.StrictMath/-tanh" ["x"] [1 :let "jx" [2 :call "java.lang.StrictMath/-hi" [3 :var "x"]] [4 :let "ix" [5 :any "no-axiom bit-and"] [6 :if [7 :any "no-axiom >="] [8 :if [9 :any "no-axiom NaN?"] [10 :var "x"] [11 :if [12 :any "no-axiom >="] [13 :const :other] [14 :const :other]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :any "no-axiom ="] [19 :var "x"] [20 :any "no-axiom *"]] [21 :let "z" [22 :if [23 :any "no-axiom >="] [24 :const :other] [25 :if [26 :any "no-axiom >="] [27 :let "t" [28 :call "java.lang.StrictMath/-expm1" [29 :any "no-axiom *"]] [30 :any "no-axiom -"]] [31 :let "t'1" [32 :call "java.lang.StrictMath/-expm1" [33 :any "no-axiom *"]] [34 :call "/" [35 :any "no-axiom -"] [36 :any "no-axiom +"]]]]] [37 :if [38 :any "no-axiom >="] [39 :var "z"] [40 :call "java.lang.StrictMath/-neg" [41 :var "z"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

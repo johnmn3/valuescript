@@ -3,20 +3,21 @@ name eve.flat.sister/layout-fingerprint
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:8d88bc6233a8c864fc008a49a13344f51579d52625da62a67b7ab3127bf39b88 4316
 order 1
-module fn fn.wasm sha256:9d1a345d69620d4b3df4ac07041b7fd259e2db951980c6987bf619f2602443ca 2207 kind=1 arity=66
+module fn fn.wasm sha256:7a674b2f69c2277de7b6d9a6f0966c1ec4cf0e0a36d281cbbfde8d7c765b2c87 2227 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "clo-a4a698ef60b26530"
 leaf fn 2 "mapv"
-leaf fn 3 "pr-str"
-leaf fn 4 "vs.core/rt-count-raw"
-leaf fn 5 "vs.core/char-count"
-leaf fn 6 "vs.core/rt-nth-door"
-leaf fn 7 "vs.core/prog--nth--2"
-leaf fn 8 "vs.core/num-int"
-leaf fn 9 "vs.core/num-long"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "pr-str"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.core/num-int"
+leaf fn 10 "vs.core/num-long"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t2 [:key :name] t3] [:Get t2 [:key :type-class] t4] [:Get t2 [:key :type-hint] t5] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.sister/layout-fingerprint" ["type-key" "fields"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

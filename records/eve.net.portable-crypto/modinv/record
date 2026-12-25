@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.portable-crypto/modinv
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:5c040662abb657a3493bdde48a0e728b2f62be86e747c1bd61cfd25f69955b45 111
-module meta meta.wasm sha256:4b81316c0f604e20c5158e30d44eee2f4f0057f57df93b13ef8d2a5ce4a6667e 875 kind=0
+module meta meta.wasm sha256:659e64bbea161de184c5baf74391371f8c768de966056c15782b07beffd71970 859 kind=0
 module fn fn.wasm sha256:0195e856cb772ffc73fe8d2c36921cf4e07a7e427e899c43dd6847047d5f7350 1712 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/modinv"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.portable-crypto/modinv" ["a" "n"] [1 :call "eve.net.bignum/modinv" [2 :any "no-axiom vec"] [3 :any "no-axiom vec"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

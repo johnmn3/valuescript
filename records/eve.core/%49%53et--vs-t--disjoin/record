@@ -7,7 +7,7 @@ module value value.wasm sha256:e665972378e40a33f3f90d951e4c80393524a9cf974dc9233
 module meta meta.wasm sha256:be4a5e7804dd16490bbcf75ff328b0df7db94648ec680c5cbbd06153c74ffd7b 493 kind=0
 module meta.1 meta.1.wasm sha256:aee49018bbbe5a566fcee865ceb90cc8284e16f3fb8d56316ba8f85a54e26fe4 590 kind=0
 module meta.2 meta.2.wasm sha256:a6c556bc885cc5c17e8ea35790c68c39782f2c5390bb5fa8b5e95af7cccd0bb9 530 kind=0
-module meta.3 meta.3.wasm sha256:a2de03d7cac195b16fc0ece2d31b624213082a1d6346bcd97a37aadaa49923be 745 kind=0
+module meta.3 meta.3.wasm sha256:7cdbbec8bd9951e097ddfb6c70f007ffbc0b934fda07c330c65d08597f5a044f 728 kind=0
 leaf value 0 "eve.core/ISet--vs-t--disjoin"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/ISet--vs-t--disjoin" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

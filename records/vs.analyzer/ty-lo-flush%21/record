@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-lo-flush!
 source src/vs/analyzer.vs
 span sha256:c0094e5d3f2244ee3d2b292b2dde1a9891c7a56a4620fff8e25d58a00275e614 291
-module fn fn.wasm sha256:fc3a1fc9c8dd133af9686762a6c6084e2e468a9161d931ebe45da446e6f5b55c 877 kind=1
+module fn fn.wasm sha256:e5e2638e206e33788e0dd4572320fcee7f09dbea824dae7ceb687ec629d56df7 891 kind=1
 leaf fn 0 "vs.analyzer/ty-lo2"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -14,9 +14,10 @@ leaf fn 7 "vs.analyzer/ty-int-lt"
 leaf fn 8 "make-fn-value"
 leaf fn 9 "vs.analyzer/ty-msort"
 leaf fn 10 "vs.analyzer/ty-lo-merge"
+leaf fn 11 "vs.core/rt-vec-lit"
 type 1 [:fn [[] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-lo-flush!" [] [1 :let "bag" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom some?"] [5 :any "op do"] [6 :const nil]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

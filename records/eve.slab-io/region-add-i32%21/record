@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/region-add-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:ab81f58574fcaf85305015bbf1693ca6623b03e0c443874096fc59b894ae4f74 119
-module meta meta.wasm sha256:b49d1478393a535fccc5ab7b4191cfe4a1f5190a26b91108c1ce33e9c46824f8 777 kind=0
+module meta meta.wasm sha256:7f02fdb41c9cd9ce3a63a3e46ef7e4a5c43a4b121d38dd95e937cd2f6dae487e 760 kind=0
 module fn fn.wasm sha256:3be68b6e114642df1131654fe0e01dd1b61390765fe39f668f7346a5e732ee5b 1106 kind=1 arity=67
 leaf meta 0 "eve.slab-io/region-add-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/region-add-i32!" ["r" "off" "delta"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/add-i32!" [4 :op "+" ["box" "box"] [5 :var "r"] [6 :var "off"]] [7 :var "delta"]] [8 :call "eve.mem/-add-i32!" [9 :var "r"] [10 :var "off"] [11 :var "delta"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/copy-block!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:1ddc1284d05e53b7570db6a7606fcc8dd903c721d1ec7182d045709eb431c5cb 188
-module meta meta.wasm sha256:831965d5db34efd9fe8d32c1a1ffb3bc52d02e20a25eaa977b1d8fb0f30c022c 807 kind=0
+module meta meta.wasm sha256:8b0230191877bdfe4c11c17d452120f6eceff9c6a2bd1ec2c79841c73f524f18 791 kind=0
 module fn fn.wasm sha256:2a845eb705d3cac280ede4d18482eeaff35d3b0eb49c4ef8d9f674fa335277e2 3176 kind=1 arity=70
 leaf meta 0 "eve.slab-io/copy-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/copy-block!" ["s" "dst" "df" "src" "sf" "len"] [1 :if [2 :any "no-axiom number?"] [3 :any "op do"] [4 :call "eve.deftype-proto.alloc/-sio-copy-block!" [5 :var "s"] [6 :var "dst"] [7 :var "df"] [8 :var "src"] [9 :var "sf"] [10 :var "len"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

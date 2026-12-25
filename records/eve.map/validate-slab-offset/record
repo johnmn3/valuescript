@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/validate-slab-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:83b0c7b1fa3315e7c82712ee2c69a14ed633d8d03f4a97fdfbd4ba65de0a41eb 555
-module meta meta.wasm sha256:abbb99b86884a17899619ad190b90b2bf2edc911e291ce7b947ab15c1894b5bb 920 kind=0
+module meta meta.wasm sha256:2ab05b8a286b90ba292bfe013dded9e6c8de5e5d6c87b25b5834f5824440d47b 903 kind=0
 module fn fn.wasm sha256:7944b6f4681049442708d8ad56ea9d35adfdba4f5658de386733aa5811f9ded6 3155 kind=1 arity=65
 leaf meta 0 "eve.map/validate-slab-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/validate-slab-offset" ["slab-off"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :let "class-idx" [4 :call "eve.deftype-proto.alloc/decode-class-idx" [5 :var "slab-off"]] [6 :let "block-idx" [7 :call "eve.deftype-proto.alloc/decode-block-idx" [8 :var "slab-off"]] [9 :if [10 :let "or__0" [11 :op "<" ["raw" "raw"] [12 :var "class-idx"] [13 :const 0]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :op ">" ["raw" "raw"] [18 :var "class-idx"] [19 :const 5]]]] [20 :call "vs.interop/java-str" [21 :const :other] [22 :var "class-idx"] [23 :const :other]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "block-idx"] [27 :const 0]] [28 :call "vs.interop/java-str" [29 :const :other] [30 :var "block-idx"]] [31 :if [32 :op ">" ["raw" "raw"] [33 :var "block-idx"] [34 :const 10000000]] [35 :call "vs.interop/java-str" [36 :const :other] [37 :var "block-idx"]] [38 :const nil]]]]]] [39 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

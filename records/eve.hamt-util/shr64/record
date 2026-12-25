@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/shr64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:13c13d56500a492555bfb6fab138f4a419f00a3e7e2dacb69ce322dd0bd2a227 233
-module meta meta.wasm sha256:055d0b08e70202ce07eb34fe05fc25013c1436586ff6b97de8c990377b1e51f1 909 kind=0
-module fn fn.wasm sha256:3bf7a07eb91c3e224e1903901798befd3d3a4beb4203d03b5360a0aca25c13ba 2056 kind=1 arity=66
+module meta meta.wasm sha256:b8c9b3d8b6a7f25fdb12ae9d6d07418b7d579700de313de6cc9260ce07dd638e 893 kind=0
+module fn fn.wasm sha256:5b1902f35c8cf084e6dc395ef63da0c83568d142c3ef5138d7ae60fdfd560f8f 2072 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/shr64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,12 +35,13 @@ leaf fn 7 "vs.core/num-quot"
 leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "vs.core/num-mul"
 leaf fn 10 "vs.core/num-add"
-leaf fn 11 "vs.core/num-lt"
-leaf fn 12 "vs.core/num-sub"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-sub"
 inline eve.hamt-util/pow2
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub :long t1 t2] [:Arith :sub t1 :long t3] [:Seqable t0 t4]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/shr64" ["p__0" "n"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "n"] [10 :const 32]] [11 :let "p" [12 :call "eve.hamt-util/pow2" [13 :var "n"]] [14 :let "q" [15 :call "eve.hamt-util/pow2" [16 :op "-" ["box" "box"] [17 :const 32] [18 :var "n"]]] [19 :any "vector-items"]]] [20 :any "vector-items"]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/transient
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:21d6ee6edc76f671e3ee4fb3cb2d11ffd9ee05f137313a127c3ddecd8b458b52 44
-module meta meta.wasm sha256:2aef507e20948aff1bdff9cb2c579fda3d65e1a0d798f3afecbc7aff87637009 728 kind=0
+module meta meta.wasm sha256:127691e53836958a64d975ade3f4236af9148a2b76773b79834b9f67d812a98c 712 kind=0
 module value value.wasm sha256:23880699dbd34b795cb7b6f900c83be4f1b877c872941f28da7bea6d582abca6 510 kind=2
-module meta.1 meta.1.wasm sha256:5bcd5249cc44693c1f25b56912ded8766cc4b8725cf7c8a0f3fe125a26f99759 685 kind=0
+module meta.1 meta.1.wasm sha256:b099f97e8f311c0e1db4f840f1c9e4fce158618aa09abf32c8e7fbcb5a485c5e 675 kind=0
 module fn fn.wasm sha256:2fee8ab775a74d03b1893c7fefe1df8704e75e2f440f744e4f279ab40ef52ba5 505 kind=1 arity=65
 leaf meta 0 "eve.core/transient"
 leaf meta 1 "vs.core/rt-var-of"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/transient" ["coll"] [1 :call "eve.core/-as-transient" [2 :var "coll"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

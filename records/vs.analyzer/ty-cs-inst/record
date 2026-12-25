@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-cs-inst
 source src/vs/analyzer.vs
 span sha256:6f91e4c21378623ef47453bcb916794be6280edd4b7b73ec11c4c841e44ec8fb 756
-module fn fn.wasm sha256:95407e82797559caa747a6b9ca9aa0da8fe9d575166ed716464167624246c106 2397 kind=1
+module fn fn.wasm sha256:ac59d8126195e677df4e797cf92d9db8646e9736f3ddaab4146db1a1e551caab 2417 kind=1
 module clo-dcb53c531d39c976 clo-dcb53c531d39c976.wasm sha256:7ca9cda9a4ea002cb72c2172571e39b4e40a54988a7094ed0530ec4ae966318e 421 kind=1 cid=clo-dcb53c531d39c976 capc=0 argc=2
 module clo-bbd9ebb15e7a522a clo-bbd9ebb15e7a522a.wasm sha256:676bea25bd0c86b840db1678d78ecab088077f544a2d9dc34737f650e800d11a 1068 kind=1 cid=clo-bbd9ebb15e7a522a capc=0 argc=2
 module clo-b6fbb96b84fc7ad7 clo-b6fbb96b84fc7ad7.wasm sha256:4c3241ca11408f6773ba36a2995e2f9b3ef0e72d84acbae5808f3b4cca08c08d 496 kind=1 cid=clo-b6fbb96b84fc7ad7 capc=1 argc=2
@@ -29,6 +29,7 @@ leaf fn 18 "vs.analyzer/ty-subst"
 leaf fn 19 "conj"
 leaf fn 20 "vs.core/rt-supersede"
 leaf fn 21 "clo-b6fbb96b84fc7ad7"
+leaf fn 22 "vs.core/rt-vec-lit"
 leaf clo-dcb53c531d39c976 0 "clo-bbd9ebb15e7a522a"
 leaf clo-dcb53c531d39c976 1 "nth"
 leaf clo-dcb53c531d39c976 2 "reduce"
@@ -57,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-cs-inst" ["cs"] [1 :let "ps" [2 :any "no-axiom get"] [3 :let "m0" [4 :call "vs.analyzer/ty-cs-ren" [5 :op "map" []] [6 :call "vs.analyzer/ty-vars-walk" [7 :any "no-axiom get"] [8 :op "vector" []]]] [9 :let "m1" [10 :loop [["i" [11 :const 0]] ["m" [12 :var "m0"]]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :call "vs.analyzer/ty-cs-ren" [18 :var "m"] [19 :call "vs.analyzer/ty-vars-walk" [20 :any "no-axiom nth"] [21 :op "vector" []]]]] [22 :var "m"]]] [23 :let "m'1" [24 :any "no-axiom reduce"] [25 :any "vector-items"]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

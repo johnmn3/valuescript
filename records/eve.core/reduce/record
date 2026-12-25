@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/reduce
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:6e62d20f0af14489947ff29552edfc1438df2d4def10082d2cdc315f7d2235de 79
-module meta meta.wasm sha256:c86bc5991f584c70c9ff87afc239fb11a610e6400199d7fb05a77c5477228efa 766 kind=0
+module meta meta.wasm sha256:58d454845c150d525ad6500f84392b41c6bcb2499bb5f4ec98babd84c4d86039 750 kind=0
 module value value.wasm sha256:b60c7b34469e3c141af1352f179f35d1bc5db226c0a9ae8e23f2563d205d8f97 507 kind=2
-module meta.1 meta.1.wasm sha256:74546a9cd81e2405b0033f51274f5c14ad42aade2bd502654106e476975ee970 679 kind=0
+module meta.1 meta.1.wasm sha256:327c5aff469fe684ab0ebc416514ba5a193d7a3bc96c3bc7a37d881c97a73e19 669 kind=0
 module fn fn.wasm sha256:cbb3e233c4f9cfb59be8514204622654f2b26c395abdcd0c9b55b8f1f2599a67 545 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:b464b43ff8ca5c51de7623bf56c708844d4dca7c68356317d9c206ef2a17dcb4 511 kind=1 arity=67
 leaf meta 0 "eve.core/reduce"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/reduce" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

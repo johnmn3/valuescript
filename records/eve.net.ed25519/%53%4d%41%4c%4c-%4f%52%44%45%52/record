@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/SMALL-ORDER
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:f2a519501dd34fae064b1bb709252dfc4e33923963377220fec67bb594941c5f 1399
-module value value.wasm sha256:88bb1f81e2c8097a82d35df4ddb82cd5174bfbd6d95755d5094038d901b3b3eb 1134 kind=2
-module meta meta.wasm sha256:b5648c3dd12c36a36eb623de6d1580ca9857fa59dc9ce4c260653c77d091ef73 702 kind=0
+module value value.wasm sha256:61cc69a6fb63bcce80343b21e3ad43895f28e63b096abd9b926944d44e192ce6 1227 kind=2
+module meta meta.wasm sha256:9dbd674d000e90374b915bdbc061edfd8a1b36f46ee2a6b1ec06c97aea3f2d9a 692 kind=0
 leaf value 0 "eve.net.ed25519/SMALL-ORDER"
 leaf value 1 "eve.net.ed25519/unhex"
 leaf value 2 "make-fn-value"
@@ -15,9 +15,12 @@ leaf value 7 "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f"
 leaf value 8 "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac03fa"
 leaf value 9 "0000000000000000000000000000000000000000000000000000000000000080"
 leaf value 10 "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc85"
-leaf value 11 "mapv"
-leaf value 12 "set"
-leaf value 13 "vs.core/rt-def-set!"
+leaf value 11 "vs.core/rt-ds-lit"
+leaf value 12 "vs.core/rt-ds-put"
+leaf value 13 "vs.core/rt-vec-ds"
+leaf value 14 "mapv"
+leaf value 15 "set"
+leaf value 16 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.ed25519/SMALL-ORDER"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -35,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/SMALL-ORDER" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

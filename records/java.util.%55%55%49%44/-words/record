@@ -2,7 +2,7 @@ vs-record 1
 name java.util.UUID/-words
 source src/java/util/UUID.vs
 span sha256:2b6934b24dcb06d7659ac59a1c1cdde8d24fd7da9268b1422b2739c3cf0b72ab 282
-module fn fn.wasm sha256:1faff36b18a5b1124bf44cd5cf317aa83d87291e1ef64fcd7806c5b5e7df147e 681 kind=1 arity=65
+module fn fn.wasm sha256:e7902604ecbd9c38de50b9c780742fe589d228cd44507351086c55c896dc9413 699 kind=1 arity=65
 leaf fn 0 "\x02:uuid"
 leaf fn 1 "get"
 leaf fn 2 "-"
@@ -10,9 +10,10 @@ leaf fn 3 ""
 leaf fn 4 "clojure.string/replace"
 leaf fn 5 "identity"
 leaf fn 6 "clo-7b072b20192f6776"
+leaf fn 7 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1] [[:Get t0 [:key :uuid] t1]] [:fn [[t0] [:tuple :long :long :long :long]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.UUID/-words" ["u"] [1 :let "h" [2 :call "clojure.string/replace" [3 :any "no-axiom get"] [4 :const :other] [5 :const :other]] [6 :let "w" [7 :fn []] [8 :any "vector-items"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

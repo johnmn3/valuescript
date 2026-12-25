@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/make-domain-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:b67463a5d4a66f544ea28f4fd4cb93bf0de78fc70bf8be542a8a8d3b6fb9637c 1685
-module meta meta.wasm sha256:f3553e46b961b806a27ad426e944237fc3a11ff73fbc0552230e2c6b3e72e68c 900 kind=0
-module fn fn.wasm sha256:5dacaa962995c4d984f04791e6d2ba5eef5c24536ac090bb04dd23aaab9e8e10 1502 kind=1 arity=70
+module meta meta.wasm sha256:7d36f2f6cae535fa18a896172c878ca4ed6876b3cabcb9d9853b4cd165a82eb4 883 kind=0
+module fn fn.wasm sha256:bdecfd455600425e0af7a6a035b52b072ebf555a34d60445fc34557317feca00 1649 kind=1 arity=70
 leaf meta 0 "eve.atom/make-domain-state"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,14 +49,17 @@ leaf fn 20 "\x02:watches"
 leaf fn 21 "\x02:validators"
 leaf fn 22 "\x02:foreign-policy"
 leaf fn 23 "\x02:throw"
-leaf fn 24 "eve.atom/park-fn"
-leaf fn 25 "lookup-value"
-leaf fn 26 "eve.tally/register-parker!"
-leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 24 "vs.core/rt-ds-lit"
+leaf fn 25 "vs.core/rt-ds-put"
+leaf fn 26 "vs.core/rt-kvmap-ds"
+leaf fn 27 "eve.atom/park-fn"
+leaf fn 28 "lookup-value"
+leaf fn 29 "eve.tally/register-parker!"
+leaf fn 30 "vs.core/rt-drop-own"
 inline eve.mem/-atomic-rmw?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/make-domain-state" ["root-r" "rmap-r" "sio" "base-path" "slot-idx" "heartbeat"] [1 :let "ds" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

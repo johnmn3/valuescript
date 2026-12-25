@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-infer-def!
 source src/vs/analyzer.vs
 span sha256:2c0064bf5eb0b269a4bcbca4e606518c7a9fd5833069473801e9fa9d828b19ab 3862
-module fn fn.wasm sha256:92da5bfe907d79d3d2a2d834c2979b5a32a34ba9cbe0b40a168ed764573d4d7d 8457 kind=1
+module fn fn.wasm sha256:c70cf083e6bc20625c5179c7da27c8f46e089ddc1a44cd6fc356d6f0abc408c1 8641 kind=1
 module clo-676eee4a0f294bd2 clo-676eee4a0f294bd2.wasm sha256:2608d1be2cf39817fe0292e2c39365662b5cc148ce5e5dc91bf471784f88eb70 400 kind=1 cid=clo-676eee4a0f294bd2 capc=0 argc=2
 leaf fn 0 "name"
 leaf fn 1 "/"
@@ -72,23 +72,27 @@ leaf fn 64 "vs.analyzer/ty-live"
 leaf fn 65 "vs.analyzer/ty-stat"
 leaf fn 66 "vs.analyzer/ty-stat-mode"
 leaf fn 67 "VS_TYPES_STAT"
-leaf fn 68 "vs.analyzer/ty-fn-arities"
-leaf fn 69 "vs.analyzer/ty-exact-mode"
-leaf fn 70 "VS_TYPES_EXACT"
-leaf fn 71 "vs.analyzer/ty-fn-cs-one"
-leaf fn 72 "vs.analyzer/ty-fn-cs-all"
-leaf fn 73 "vs.analyzer/ty-expr-cs"
-leaf fn 74 "vs.analyzer/ty-solve-entry"
-leaf fn 75 "vs.analyzer/ty-solve-live"
-leaf fn 76 "\x02:term"
-leaf fn 77 "\x02:deps"
-leaf fn 78 "clo-676eee4a0f294bd2"
-leaf fn 79 "reduce"
-leaf fn 80 "VS_TYPES_TRACE "
-leaf fn 81 " "
-leaf fn 82 " 0"
-leaf fn 83 "vs.analyzer/ty-stat-line!"
-leaf fn 84 "vs.analyzer/ty-memo-on"
+leaf fn 68 "vs.core/rt-ds-lit"
+leaf fn 69 "vs.core/rt-ds-put"
+leaf fn 70 "vs.core/rt-vec-ds"
+leaf fn 71 "vs.analyzer/ty-fn-arities"
+leaf fn 72 "vs.analyzer/ty-exact-mode"
+leaf fn 73 "VS_TYPES_EXACT"
+leaf fn 74 "vs.analyzer/ty-fn-cs-one"
+leaf fn 75 "vs.analyzer/ty-fn-cs-all"
+leaf fn 76 "vs.analyzer/ty-expr-cs"
+leaf fn 77 "vs.analyzer/ty-solve-entry"
+leaf fn 78 "vs.analyzer/ty-solve-live"
+leaf fn 79 "\x02:term"
+leaf fn 80 "\x02:deps"
+leaf fn 81 "vs.core/rt-kvmap-ds"
+leaf fn 82 "clo-676eee4a0f294bd2"
+leaf fn 83 "reduce"
+leaf fn 84 "VS_TYPES_TRACE "
+leaf fn 85 " "
+leaf fn 86 " 0"
+leaf fn 87 "vs.analyzer/ty-stat-line!"
+leaf fn 88 "vs.analyzer/ty-memo-on"
 leaf clo-676eee4a0f294bd2 0 "nth"
 leaf clo-676eee4a0f294bd2 1 "vs.analyzer/ty-slot-texts"
 leaf clo-676eee4a0f294bd2 2 "assoc"
@@ -109,4 +113,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-infer-def!" ["d" "nsc" "flags" "proto"] [1 :let "name" [2 :call "vs.analyzer/ty-qualify" [3 :any "op interop-prop"] [4 :var "nsc"]] [5 :let "init" [6 :call "vs.analyzer/ty-node" [7 :any "op interop-prop"]] [8 :let "fl" [9 :let "f" [10 :any "no-axiom get"] [11 :if [12 :any "no-axiom nil?"] [13 :let "f2" [14 :any "no-axiom get"] [15 :if [16 :any "no-axiom nil?"] [17 :op "vector" []] [18 :var "f2"]]] [19 :var "f"]]] [20 :let "hn" [21 :if [22 :if [23 :any "no-axiom some?"] [24 :any "no-axiom ="] [25 :const :other]] [26 :call "vs.analyzer/ty-var-name" [27 :call "vs.analyzer/ty-node" [28 :any "op interop-prop"]]] [29 :const nil]] [30 :if [31 :any "no-axiom ="] [32 :const 0] [33 :if [34 :call "vs.analyzer/ty-in?" [35 :var "fl"] [36 :const :other]] [37 :any "op do"] [38 :if [39 :if [40 :any "no-axiom some?"] [41 :call "vs.analyzer/ty-starts?" [42 :var "hn"] [43 :const :other]] [44 :const :other]] [45 :any "op do"] [46 :let "m" [47 :any "no-axiom deref"] [48 :let "hit" [49 :if [50 :any "no-axiom nil?"] [51 :const :other] [52 :if [53 :any "no-axiom deref"] [54 :if [55 :any "no-axiom ="] [56 :if [57 :any "no-axiom ="] [58 :any "no-axiom ="] [59 :const :other]] [60 :const :other]] [61 :const :other]]] [62 :if [63 :var "hit"] [64 :any "op do"] [65 :let "c0" [66 :any "no-axiom deref"] [67 :let "v0" [68 :any "no-axiom deref"] [69 :let "cs" [70 :any "op do"] [71 :let "live" [72 :any "no-axiom deref"] [73 :let "res" [74 :if [75 :any "no-axiom nil?"] [76 :call "vs.analyzer/ty-solve-entry" [77 :var "cs"]] [78 :any "op do"]] [79 :let "dyn" [80 :call "vs.analyzer/ty-in?" [81 :var "fl"] [82 :const :other]] [83 :let "entry" [84 :any "no-axiom vs.core/rt-kvmap-own"] [85 :let "frames" [86 :any "no-axiom reduce"] [87 :let "line" [88 :if [89 :call "vs.analyzer/ty-trace?"] [90 :any "no-axiom str"] [91 :const nil]] [92 :any "op do"]]]]]]]]]]]]]]]]]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

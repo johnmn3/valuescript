@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/results
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
-module meta meta.wasm sha256:cac465619e04d3e15af49f8b2074ba9f7a3c6c7825dc2590f27c5d2abc6fb5eb 1163 kind=0
-module fn fn.wasm sha256:14a49cdea79acac9ec5e7cd628f1c8e2db4b76a2a8ec3e0660e1f62af7b3c29b 1416 kind=1 arity=67
+module meta meta.wasm sha256:e1c914c30d4e8a432207ba04eb43cafe7f64a931b961eb9b791567552c9d841d 1146 kind=0
+module fn fn.wasm sha256:9178016b7668f1633d9f1221a5fb103384cbb001f04ef68b7cac7a34d52d9834 1416 kind=1 arity=67
 leaf meta 0 "eve.thread.fold/results"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,11 +42,11 @@ leaf fn 14 "\x02:more"
 leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "atom"
 leaf fn 17 "clo-bc148e538512465e"
-leaf fn 18 "clo-54242db6c326bcca"
+leaf fn 18 "clo-8b1ad3b17ab43368"
 inline eve.thread.pool/lookahead
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add :long t3 t4] [:Arith :add :long t4 t5] [:Get t0 [:key :kind] t9] [:Get t0 [:key :size] t10] [:Get t6 [:key :conveyed] t7] [:Get t6 [:key :frame] t8] [:Join :long t10 t3] [:Join [:map :keyword t11] t1 t6] [:Seqable t1 [:tuple :keyword t11]] [:Seqable t12 t13] [:Seqable t7 t12]] [:fn [[t0 t1 t2] [:any [:no-summary "lazy-seq*"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/results" ["p" "b" "calls"] [1 :let "n" [2 :call "eve.thread.pool/lookahead" [3 :var "p"]] [4 :let "st" [5 :any "no-axiom atom"] [6 :let "submit-through!" [7 :fn []] [8 :let "step" [9 :fn []] [10 :any "op call"]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-settle!
 source src/vs/analyzer.vs
 span sha256:1f5002a1fe83d11e60e8e2eef06f13127acca7b13960ec66fcda0794f2e2f57b 269
-module fn fn.wasm sha256:8ad285ad739202c5b2720046c48904342acbdbea6af99836a29b9d2a9636d4bf 2395 kind=1
+module fn fn.wasm sha256:d01c9ef34a1da40b2ceec1f33feeb35435a631ab81dfa4587e75efe4bab65364 2407 kind=1
 leaf fn 0 "vs.analyzer/ty-settled"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -11,15 +11,16 @@ leaf fn 4 "vs.analyzer/ty-sub"
 leaf fn 5 "count"
 leaf fn 6 "vs.analyzer/ty-preds"
 leaf fn 7 "nth"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.analyzer/ty-solve!"
-leaf fn 10 "vs.analyzer/ty-exact-mode"
-leaf fn 11 "VS_TYPES_EXACT"
-leaf fn 12 "System/getenv"
-leaf fn 13 "1"
-leaf fn 14 "reset!"
-leaf fn 15 "vs.analyzer/ty-improve-once!"
-leaf fn 16 "vs.analyzer/ty-quiet"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer/ty-solve!"
+leaf fn 11 "vs.analyzer/ty-exact-mode"
+leaf fn 12 "VS_TYPES_EXACT"
+leaf fn 13 "System/getenv"
+leaf fn 14 "1"
+leaf fn 15 "reset!"
+leaf fn 16 "vs.analyzer/ty-improve-once!"
+leaf fn 17 "vs.analyzer/ty-quiet"
 inline vs.analyzer/ty-exact?
 inline vs.analyzer/ty-improve!
 inline vs.analyzer/ty-quiet?
@@ -30,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-settle!" [] [1 :if [2 :any "no-axiom not"] [3 :any "op do"] [4 :const nil]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

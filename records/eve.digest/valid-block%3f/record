@@ -2,7 +2,7 @@ vs-record 1
 name eve.digest/valid-block?
 source vendor/eve/src/eve/digest.cljc
 span sha256:0bfb80ba58aa82285af174767afddd6ed2661d7c91a3f84a1a73fac4f209e1ab 394
-module meta meta.wasm sha256:12392ccdffa34454dabed2558f391d3ce132335928b4b4d651a29d284de87521 1014 kind=0
+module meta meta.wasm sha256:e7cde6662f8615739150d1ed6d027fec6f8d61040f34ae2abea03e7c002074e2 997 kind=0
 module fn fn.wasm sha256:c50ea8764927631a62ee04d6125d3c661778a5317265185a56b7b7cf41581b66 6019 kind=1 arity=67
 leaf meta 0 "eve.digest/valid-block?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.digest/valid-block?" ["sio" "hdr" "p"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom not"] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :call "eve.deftype-proto.alloc/allocated?" [15 :var "sio"] [16 :var "p"]] [17 :if [18 :var "and__3"] [19 :let "and__4" [20 :any "no-axiom =="] [21 :if [22 :var "and__4"] [23 :any "no-axiom =="] [24 :var "and__4"]]] [25 :var "and__3"]]] [26 :var "and__2"]]] [27 :var "and__1"]]] [28 :var "and__0"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

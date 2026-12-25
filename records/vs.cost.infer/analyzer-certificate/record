@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/analyzer-certificate
 source src/vs/cost/infer.vs
 span sha256:58e07e2ad757c34c404c94232048de4742d955fc5600b067c9676b2498314c0d 987
-module fn fn.wasm sha256:2287095f4ad158fa0ad5c93eceae9e07dc2e6353763286151938da602e51576c 2340 kind=1
+module fn fn.wasm sha256:1a7a08c572ba88d4cf943e675f92531d6340c53773e639964adc3b080c67f911 2258 kind=1
 module clo-2320fd16a4b988c0 clo-2320fd16a4b988c0.wasm sha256:3ed051e6a11f039be0b73140a670635e150e9e5bc145eb8ae22a2a00f3a3bd05 446 kind=1 cid=clo-2320fd16a4b988c0 capc=0 argc=1
 module clo-f5dbbe4068d82a3c clo-f5dbbe4068d82a3c.wasm sha256:11a04e1dbbcda25831a75dbdf8b01aecb511c61e5675707d059ee21e9db2e5ad 367 kind=1 cid=clo-f5dbbe4068d82a3c capc=0 argc=1
 module clo-d3d9d2997496cec9 clo-d3d9d2997496cec9.wasm sha256:a8440549c9886259cb3f39cfe5dab081ec1ae08004bb8884cf8f58b255db93c1 339 kind=1 cid=clo-d3d9d2997496cec9 capc=0 argc=1
@@ -39,12 +39,9 @@ leaf fn 28 "vs.cost.infer/def-cert"
 leaf fn 29 "nth"
 leaf fn 30 "vs.cost.infer/sig-of-cert"
 leaf fn 31 "identity"
-leaf fn 32 "vs.core/rt-win-open"
-leaf fn 33 "vs.core/rt-win-q1"
-leaf fn 34 "vs.core/rt-win-q2"
-leaf fn 35 "clo-5cfb9ce15b259213"
-leaf fn 36 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 37 "vs.core/rt-drop-own"
+leaf fn 32 "clo-5cfb9ce15b259213"
+leaf fn 33 "vs.core/prog-h-state-swap-plain2"
+leaf fn 34 "vs.core/rt-drop-own"
 leaf clo-2320fd16a4b988c0 0 "read-string"
 leaf clo-f5dbbe4068d82a3c 0 "vs.core/rt-vec-lit"
 leaf clo-d3d9d2997496cec9 0 "keyword?"
@@ -55,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/analyzer-certificate" ["qualified" "core" "name-meta-text" "defn-meta-text" "ns-meta-text"] [1 :let "rd" [2 :fn []] [3 :let "nm" [4 :call "vs.cost.infer/meta-map" [5 :any "op call"]] [6 :let "ns-claims" [7 :call "vs.cost.infer/m-of" [8 :call "vs.cost.infer/v-map" [9 :fn []] [10 :call "vs.cost.infer/v-filter" [11 :fn []] [12 :any "no-axiom get"]]]] [13 :let "m" [14 :call "vs.cost.infer/m-merge" [15 :call "vs.cost.infer/m-merge" [16 :var "ns-claims"] [17 :call "vs.cost.infer/meta-map" [18 :any "op call"]]] [19 :call "vs.cost.infer/meta-map" [20 :any "op call"]]] [21 :let "cls" [22 :call "vs.cost.infer/claims" [23 :const nil] [24 :var "m"]] [25 :if [26 :let "or__0" [27 :any "no-axiom <"] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :any "no-axiom true?"]]] [32 :let "cir" [33 :if [34 :var "core"] [35 :call "vs.cost.infer/cir-of" [36 :var "core"]] [37 :any "vector-items"]] [38 :let "tc" [39 :call "vs.cost.infer/def-cert" [40 :var "qualified"] [41 :var "cir"] [42 :var "cls"] [43 :any "no-axiom deref"]] [44 :let "sg" [45 :call "vs.cost.infer/sig-of-cert" [46 :any "no-axiom nth"]] [47 :let "lu__retf632961003_1" [48 :any "op do"] [49 :any "op do"]]]]] [50 :const nil]]]]]]]]
 cost none :any 5
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

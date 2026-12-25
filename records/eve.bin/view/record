@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/view
 source vendor/eve/src/eve/bin.cljc
 span sha256:74d919faed8ce448325b0618f8dabe0e306484c3472eadc32bd9ab1b49b13790 171
-module meta meta.wasm sha256:e3a0b7fa7d09e8becc3daff57939351ceff03f3cfb024967c45d1646aefd6f49 908 kind=0
+module meta meta.wasm sha256:a7258c8a190198f3755aae67f486be3dfde735fed7d36b086ec84b5b1ec3bf53 892 kind=0
 module fn fn.wasm sha256:2f88e6001cc943f978820c49cb9caf613877a9bbe98926ac6a97049b99919710 740 kind=1 arity=67
 leaf meta 0 "eve.bin/view"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/view" ["c" "off" "n"] [1 :call "eve.bin/Bin--vs-new" [2 :var "c"] [3 :const nil] [4 :const 0] [5 :var "off"] [6 :var "n"] [7 :const nil]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

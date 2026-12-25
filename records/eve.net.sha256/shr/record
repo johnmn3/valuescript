@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.sha256/shr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:6024019e61f8ac2445925f90086da3b191cae7cc055a730ef85a43397d8f5bf0 41
-module meta meta.wasm sha256:65b5029543a27ea7cb99ab89db851009729e48bf408b9c53a5319a7a2da15e92 800 kind=0
+module meta meta.wasm sha256:518f12d5b82adca1723ab6abccdc8d3f1af618092aede86a6d229b54f606aaa7 784 kind=0
 module fn fn.wasm sha256:cafc2153a68d41ba14401554165b5ec86302fdba8ac213b021a4294495754f63 713 kind=1 arity=66
 leaf meta 0 "eve.net.sha256/shr"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.sha256/shr" ["x" "n"] [1 :op "quot" ["raw" "raw"] [2 :var "x"] [3 :let "r__gdf1996310720_0" [4 :any "no-axiom vs.core/rt-nth-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--nth--2"] [8 :var "r__gdf1996310720_0"]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

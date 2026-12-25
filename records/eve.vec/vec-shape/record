@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/vec-shape
 source vendor/eve/src/eve/vec.cljc
 span sha256:6db8d24425e420d9eb89aed6201ec431d6ee82a8fcade1c57f99930dc10384aa 495
-module meta meta.wasm sha256:ed62f3b6c67bb07c19736125526cbda0623870c95b51e3682d9ac0f63919d051 955 kind=0
-module fn fn.wasm sha256:126e7484ce082c995f316f60b2154021f8d5944c77c17b319626b6f5c4aa19c0 12107 kind=1 arity=66
+module meta meta.wasm sha256:3ba398aa2c1d1d55881597fbfe8f792944e53ddee84f0c2ab6bc063fbacd58d8 938 kind=0
+module fn fn.wasm sha256:28bc4ff963fca8c69322488d1fa46f146e8ab001fb4932cc067c4c87fb77a79c 12111 kind=1 arity=66
 leaf meta 0 "eve.vec/vec-shape"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,6 +41,7 @@ leaf fn 14 "eve.vec/NODE_SIZE"
 leaf fn 15 "vs.core/num-lt"
 leaf fn 16 "vs.core/num-dec"
 leaf fn 17 "eve.vec/SHIFT_STEP"
+leaf fn 18 "vs.core/rt-vec-lit"
 inline eve.slab-io/read-i32
 inline eve.vec/tail-offset-calc
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:tuple [:any [:no-summary "mmap/load-i32"]] [:any [:no-summary "mmap/load-i32"]] [:any [:no-summary "mmap/load-i32"]] [:any [:no-summary "mmap/load-i32"]] [:any [:no-summary "mmap/load-i32"]] :long]]]]
@@ -48,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/vec-shape" ["sio" "header-off"] [1 :let "cnt" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "header-off"] [5 :any "op var"]] [6 :any "vector-items"]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

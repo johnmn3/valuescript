@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/key-cmp
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:a2863e8bdbe3d501f1ee65f4f4f36771928dd5dd1bb711710633d7c4fdcd075a 524
-module meta meta.wasm sha256:fe6418195813c3122a55aecb9ebd5f4db9ce5dc9dd0c5f0b6aa732de74be0a43 1041 kind=0
+module meta meta.wasm sha256:2fee3416d4320e44e3e7003ef40de9fe24be37ac43f4d52c88dc0640d64049a6 1024 kind=0
 module fn fn.wasm sha256:9cd3be7ea7754243ea83b65ff250f8ac69ed06d15d96ef52b304b3c4697e4c14 11187 kind=1 arity=68
 leaf meta 0 "eve.flat-io/key-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/key-cmp" ["c" "off" "n" "k"] [1 :let "kb" [2 :call "eve.encoding/utf8-bytes" [3 :var "k"]] [4 :let "kn" [5 :any "no-axiom alength"] [6 :let "sc" [7 :if [8 :op "<" ["raw" "raw"] [9 :var "n"] [10 :const 256]] [11 :const 5] [12 :const 6]] [13 :let "kc" [14 :if [15 :op "<" ["raw" "raw"] [16 :var "kn"] [17 :const 256]] [18 :const 5] [19 :const 6]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "sc"] [23 :var "kc"]] [24 :const -1] [25 :if [26 :op ">" ["raw" "raw"] [27 :var "sc"] [28 :var "kc"]] [29 :const 1] [30 :let "lc" [31 :call "eve.flat-io/len-cmp" [32 :var "n"] [33 :var "kn"]] [34 :if [35 :any "no-axiom vs.core/num-zero?"] [36 :call "eve.flat-io/bytes-cmp" [37 :var "c"] [38 :var "off"] [39 :var "n"] [40 :var "kb"] [41 :const 0] [42 :var "kn"]] [43 :var "lc"]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/check-syncable!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c1318b51fc5a1a68854105eb614cc82fef3a8ae968aa4d9675e91631d4a354e4 307
-module meta meta.wasm sha256:8fa9524d646aec40a29f3788cb97758cda7cffd4d1db6d31fece0a6afa7f6a6c 815 kind=0
+module meta meta.wasm sha256:dfc953247ac1cb7439ddf293dbf8f8808c453d9a46a30352936e101b96baa461 799 kind=0
 module fn fn.wasm sha256:38799c6287059095ad747e0d99696947c0d4f6dfa30b8f23df644d72b3f03675 1026 kind=1 arity=66
 leaf meta 0 "eve.jlog/check-syncable!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/check-syncable!" ["r" "path"] [1 :if [2 :any "no-axiom not"] [3 :any "op throw"] [4 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

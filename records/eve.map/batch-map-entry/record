@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/batch-map-entry
 source vendor/eve/src/eve/map.cljc
 span sha256:1fea4ce2fc3f67ffd707b1ff5976dcbcf5fd8bf52e47e59fab553b790c5e0381 110
-module meta meta.wasm sha256:e1f9675097e1b1bbb618ce6dd2a03e579b7f90a16bda2ea5f47bf123964a6b0e 824 kind=0
+module meta meta.wasm sha256:ea6e971b56db38e80e18616fb644e23f1d650192d8d5907c556c2951a1a002e8 808 kind=0
 module value value.wasm sha256:72e79a3cecaed37f4190e6807760d157d1d74990b0db301163d2715059fcd60e 518 kind=2
-module meta.1 meta.1.wasm sha256:e0a13cd69ac41f95da1678a90b38a79348c6908daf977a37722d9e300b59b931 698 kind=0
-module fn fn.wasm sha256:c0280dcffdf953828a9e17bb3ed024c112d08a006b94b739f94a2fd4552beefb 2045 kind=1 arity=67
+module meta.1 meta.1.wasm sha256:7fe11f45c96cde5f8747da4b0eb00349cd204cb5c23e066282bea309cc137cce 688 kind=0
+module fn fn.wasm sha256:c203d5dea625f11a85b15a659176a512e9093c33eecad8283556f0aab01ffa87 2059 kind=1 arity=67
 leaf meta 0 "eve.map/batch-map-entry"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,19 +48,20 @@ leaf fn 4 "vs.core/rt-get-door"
 leaf fn 5 "vs.core/prog--get--2"
 leaf fn 6 "eve.codec/value->eve-bytes"
 leaf fn 7 "eve.hamt-util/portable-hash-bytes"
-leaf fn 8 "eve.map/KEY-MEMO-MAX"
-leaf fn 9 "eve.encoding/cache-put!"
-leaf fn 10 "vs.core/num-integer?"
-leaf fn 11 "number?"
-leaf fn 12 "vs.core/num-neg?"
-leaf fn 13 "eve.map/INT-KEY-MEMO-N"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "eve.map/int-key-memo"
-leaf fn 16 "vs.core/num-int"
-leaf fn 17 "aget"
-leaf fn 18 "aset"
-leaf fn 19 "nth"
-leaf fn 20 "eve.codec/value+sio->eve-bytes"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "eve.map/KEY-MEMO-MAX"
+leaf fn 10 "eve.encoding/cache-put!"
+leaf fn 11 "vs.core/num-integer?"
+leaf fn 12 "number?"
+leaf fn 13 "vs.core/num-neg?"
+leaf fn 14 "eve.map/INT-KEY-MEMO-N"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "eve.map/int-key-memo"
+leaf fn 17 "vs.core/num-int"
+leaf fn 18 "aget"
+leaf fn 19 "aset"
+leaf fn 20 "nth"
+leaf fn 21 "eve.codec/value+sio->eve-bytes"
 inline eve.map/key-bytes+hash
 inline eve.map/serialize-val-bytes
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :nil :ratio] [:or :nil :ratio]] [:tuple :nil :nil [:any :ambiguous]]]]]
@@ -68,4 +69,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/batch-map-entry" ["sio" "k" "v"] [1 :let "vec__0" [2 :call "eve.map/key-bytes+hash" [3 :var "k"]] [4 :let "kb" [5 :any "no-axiom clojure.core/nth"] [6 :let "kh" [7 :any "no-axiom clojure.core/nth"] [8 :any "vector-items"]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

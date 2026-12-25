@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.gcm/ghash
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:55bfdb0a2098c6e2572bd91df0177b71a3571f902d9ee4e0348dffc1e51fc221 156
-module meta meta.wasm sha256:838af890a8ee2cd932c2523689b9201a5b88c41c9db6b59468084ec13e8ccb61 801 kind=0
-module fn fn.wasm sha256:54a8973d11323094c14a652510fbabf34c4adcc3da773ae9269f429dda0db5e0 4036 kind=1 arity=66
+module meta meta.wasm sha256:3331fa5efc7595c23afefb6261f60026d9cb34b09b78eb94235f4167985b7efd 785 kind=0
+module fn fn.wasm sha256:87244a4439b87c2597ecf214079dbdbb96f6f67d08b58b2b3f222e2614df0738 4153 kind=1 arity=66
 leaf meta 0 "eve.net.gcm/ghash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,11 +32,14 @@ leaf fn 7 "mapv"
 leaf fn 8 "vs.core/num-quot"
 leaf fn 9 "vs.core/rt-nth-door"
 leaf fn 10 "vs.core/prog--nth--2"
-leaf fn 11 "vs.core/num-mod"
-leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "vs.core/num-odd?"
-leaf fn 14 "eve.net.gcm/shift-right-1"
-leaf fn 15 "eve.net.gcm/R-BLOCK"
+leaf fn 11 "vs.core/rt-ds-lit"
+leaf fn 12 "vs.core/rt-ds-put"
+leaf fn 13 "vs.core/rt-vec-ds"
+leaf fn 14 "vs.core/num-mod"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.core/num-odd?"
+leaf fn 17 "eve.net.gcm/shift-right-1"
+leaf fn 18 "eve.net.gcm/R-BLOCK"
 inline eve.net.gcm/gf-mul
 inline eve.net.gcm/xor-bytes
 type 1 [:all [t0 t1] [] [:fn [[t0 [:vec t1]] [:any [:arity "mapv" 3]]]]]
@@ -44,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.gcm/ghash" ["h" "data"] [1 :loop [["i" [2 :const 0]] ["y" [3 :any "op var"]]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :var "y"] [7 :recur [8 :op "+" ["raw" "raw"] [9 :var "i"] [10 :const 16]] [11 :call "eve.net.gcm/gf-mul" [12 :call "eve.net.gcm/xor-bytes" [13 :var "y"] [14 :any "no-axiom subvec"]] [15 :var "h"]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

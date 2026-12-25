@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-create-opts
 source vendor/eve/src/eve/atom.cljc
 span sha256:3800bf1a84c141b41948a4241845c5ac8d4bc2c3a24cb58939c6762641009ac6 209
-module meta meta.wasm sha256:0b606ddc6411fb300f5f55bc2054f206a98f89f43dcbf2eb5bd97921a1201a4e 925 kind=0
-module fn fn.wasm sha256:93f320d02499c1b6d9b5c564faa8baa06fa9fdda39bc4122c19be7c294528a02 862 kind=1 arity=65
+module meta meta.wasm sha256:d820e5f4d4ea6bfd190c7e2f8bac5c03cd932022258e8b255f8fdf0b654639eb 908 kind=0
+module fn fn.wasm sha256:9cca7b672894206b220fcebbb533a53afbcbaf6baf3b98f770846d7b8617283c 856 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-create-opts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-create-opts" ["opts"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

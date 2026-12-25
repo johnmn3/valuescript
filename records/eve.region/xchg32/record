@@ -2,7 +2,7 @@ vs-record 1
 name eve.region/xchg32
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:6a79ab035126e9350d86674a0f91aa9d5a35d0af1f9c02bf7d952580d82d634f 103
-module meta meta.wasm sha256:ba2778194b4dd1c18daad0ca1eecc45c2308f862b468daf4c50b9cb13760e321 798 kind=0
+module meta meta.wasm sha256:caf5c615f345a8cf6368cfec4380ef1128026244b4cdbfa158e8753cc6611232 782 kind=0
 module fn fn.wasm sha256:eb5683a73abcd5d03b1afc165cdca137822157c10c969c83e3912cc42c9adaad 1432 kind=1 arity=66
 leaf meta 0 "eve.region/xchg32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.region/xchg32" ["a" "v"] [1 :loop [] [2 :let "o" [3 :call "mmap/load-i32" [4 :var "a"]] [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :var "o"] [8 :recur]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

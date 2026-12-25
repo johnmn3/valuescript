@@ -2,12 +2,13 @@ vs-record 1
 name java.util.Map$Entry/copyOf
 source src/java/util/Map$Entry.vs
 span sha256:88496e6328310f52d3c8fd6d64b3e6903c47d9cd5d9adeab893bc5810c044627 100
-module fn fn.wasm sha256:1fb25dde0726d75633cd63f73eca8ca0cf7ce47b3cecffb9469d69ba48082f53 458 kind=1 arity=65
+module fn fn.wasm sha256:70d8301e01124e4f3c1b82aa2d37cf6e724222fd9b419cb5dc7f1d282fae807a 480 kind=1 arity=65
 leaf fn 0 "first"
 leaf fn 1 "second"
+leaf fn 2 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:or :nil t1] [:any [:no-summary "second"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Map$Entry/copyOf" ["e"] [1 :any "vector-items"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

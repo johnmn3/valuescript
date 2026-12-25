@@ -1,0 +1,12 @@
+vs-record 1
+name clo-49823e56e49ec62b
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-49823e56e49ec62b clo-49823e56e49ec62b.wasm sha256:586ef628824f77af5854b6a4f15ec33fe55d12018f85fca4ae778b753e3e0803 695 kind=1 cid=clo-49823e56e49ec62b capc=0 argc=2 arity=66
+leaf clo-49823e56e49ec62b 0 "\x02:idle"
+leaf clo-49823e56e49ec62b 1 "vs.core/rt-get-door"
+leaf clo-49823e56e49ec62b 2 "vs.core/prog--get--2"
+leaf clo-49823e56e49ec62b 3 "clo-e433ff1feff5140c"
+leaf clo-49823e56e49ec62b 4 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

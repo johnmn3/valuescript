@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/map-equiv-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6b4595c7368f070d9fd42f2b0a6de69c0f94b706fdb09a3ae783b78e708bea49 67
-module meta meta.wasm sha256:0171004cb94e077edf3f578d7fff91fe72a4084dfd60e40f5f1aed19c770a83e 822 kind=0
+module meta meta.wasm sha256:6da13b90425c3f72d518f0fedfac7857306c6db61c6a3a044d30682112729d24 806 kind=0
 module fn fn.wasm sha256:ec094f87f77ccd6988db2a67342753451d65f994b8b46509945d4ec0c498e700 519 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/map-equiv-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/map-equiv-of" ["h" "other"] [1 :call "eve.flat.chunk/entries-equiv" [2 :call "eve.flat.chunk/-entries" [3 :var "h"]] [4 :var "other"]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

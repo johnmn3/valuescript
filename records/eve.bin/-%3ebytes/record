@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/->bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:5b5a339008bb2b07ad16d565fcbbf98f7cf4ac0e7347a14c1bc4d7cacaa93625 630
-module meta meta.wasm sha256:e50a6fc522d1d0198c97ab7cb85273bf019e1cfad7fe0b98d180791262b2818b 1048 kind=0
+module meta meta.wasm sha256:d61c27fb14b5c6c5e0324e0ff0c224e6d50bb4c5a6ba2cb02ef4a853dd3039c6 1032 kind=0
 module fn fn.wasm sha256:5b8796ded37be050c27c9fd78c6807ac115a7b9e52ac3a44c3baae88b84d4512 8038 kind=1 arity=65
 leaf meta 0 "eve.bin/->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -85,4 +85,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/->bytes" ["b"] [1 :let "n" [2 :any "no-axiom vs.core/rt-field"] [3 :let "off" [4 :any "no-axiom vs.core/rt-field"] [5 :let "c" [6 :any "no-axiom vs.core/rt-field"] [7 :if [8 :any "no-axiom some?"] [9 :let "hb" [10 :call "eve.flat-io/chunk-bytes" [11 :var "c"]] [12 :if [13 :call "eve.bin/host-bytes?" [14 :var "hb"]] [15 :call "eve.bin/copy-run" [16 :var "hb"] [17 :var "off"] [18 :var "n"]] [19 :let "out" [20 :call "eve.encoding/make-bytes" [21 :var "n"]] [22 :any "op do"]]]] [23 :call "eve.deftype-proto.alloc/node-bytes" [24 :any "no-axiom vs.core/rt-field"] [25 :any "no-axiom vs.core/rt-field"] [26 :var "off"] [27 :var "n"]]]]]]]
 cost none :any 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -4,8 +4,8 @@ source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
 order 1000000
 module value value.wasm sha256:7cd469ad852175889013ba7b36513c1b721405f555cc9962ba237f8a85bd8bf6 518 kind=2
-module meta meta.wasm sha256:a6b1e363e5747e6788da08c9fe71916314fd33b125d5cca76c59b2921ff65c3a 698 kind=0
-module fn fn.wasm sha256:9ee1a4c1010a1674bce5ab6b1337ceed4e158897e885272c9cb1e5895efab3bf 2293 kind=1 arity=65
+module meta meta.wasm sha256:4d6ccd609f1fc91ac0611b0bb16b0353dc176c24fe845285469b73a43b85990d 688 kind=0
+module fn fn.wasm sha256:82d193daf62874dd4f8cad412bc9cb54afe9a56e05bee7c739e543fc7e5a0dea 2358 kind=1 arity=65
 leaf value 0 "eve.map/->transient-map"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -53,11 +53,13 @@ leaf fn 27 "\x02:m"
 leaf fn 28 "vs.core/prog-h-field-cell"
 leaf fn 29 "\x02:sio"
 leaf fn 30 "\x02:pending"
-leaf fn 31 "vs.core/rt-kvmap-own"
-leaf fn 32 "vs.core/rt-typed-t"
+leaf fn 31 "vs.core/rt-ds-lit"
+leaf fn 32 "vs.core/rt-ds-put"
+leaf fn 33 "vs.core/rt-kvmap-ds"
+leaf fn 34 "vs.core/rt-typed-t"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/->transient-map" ["m"] [1 :let "sio" [2 :call "eve.deftype-proto.alloc/transient-scope" [3 :call "eve.deftype-proto.data/-eve-sio" [4 :var "m"]]] [5 :call "eve.map/->TransientEveHashMap" [6 :call "eve.map/hash-map-from-header" [7 :var "sio"] [8 :call "eve.deftype-proto.data/-root-header-off" [9 :var "m"]]] [10 :var "sio"] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :any "no-axiom clojure.core/transient"] [14 :const nil]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

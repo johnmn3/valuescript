@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-ground-call!" ["inst"] [1 :let "sub" [2 :any "no-axiom deref"] [3 :let "ps" [4 :any "no-axiom nth"] [5 :let "vs" [6 :any "no-axiom nth"] [7 :let "outs" [8 :loop [["i" [9 :const 0]] ["m" [10 :op "map" []]]] [11 :if [12 :any "no-axiom <"] [13 :let "p" [14 :any "no-axiom nth"] [15 :let "ix" [16 :call "vs.analyzer/ty-out-ix" [17 :any "no-axiom nth"]] [18 :recur [19 :any "no-axiom +"] [20 :if [21 :any "no-axiom nil?"] [22 :var "m"] [23 :call "vs.analyzer/ty-vset-into" [24 :call "vs.analyzer/ty-zonk-in" [25 :var "sub"] [26 :any "no-axiom nth"]] [27 :var "m"]]]]]] [28 :var "m"]]] [29 :loop [["i'1" [30 :const 0]]] [31 :if [32 :any "no-axiom <"] [33 :any "op do"] [34 :const nil]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/MAGIC
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ea69c42d6a9ef76e5a7932b71680ae99f60154dc5db11e59a310a368bc0431f4 449
-module value value.wasm sha256:cbd4b49d0be854d936712cede4dc4193f065fc35ab9ed20ca93dab762ed06c4e 4647 kind=2
-module meta meta.wasm sha256:e46bac07eaf0413c88aec242b204d5b1ecd9de0ee32515e9a55855b95fb031da 979 kind=0
+module value value.wasm sha256:5ba0aafac649c566a2fedbad03b9bbb463558f92b7c58a14756898520c12209e 4633 kind=2
+module meta meta.wasm sha256:519367a83dc2e3208f7bf863d15dcee578c7049362f80c193586cc912f8656ed 969 kind=0
 leaf value 0 "eve.flat.chunk/MAGIC"
 leaf value 1 "\x02:b"
 leaf value 2 "byte-array"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/MAGIC" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

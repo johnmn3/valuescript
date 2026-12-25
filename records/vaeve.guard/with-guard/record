@@ -3,7 +3,7 @@ name vaeve.guard/with-guard
 source vendor/eve/src/eve/guard.clj
 span sha256:1b4f9e18d5cd047ad15744e3d3b72c9cad6635da13f92d23de2534e97fb96eae 100
 module meta meta.wasm sha256:84d612905383c5c185f5653c7065024363500a2aac03f4e2bc67419a32be3c66 544 kind=0
-module meta.1 meta.1.wasm sha256:92bad533711c22c6dd1dba65d9ad8992b9fa1dbe7c53af7874ae2df730350e99 860 kind=0
+module meta.1 meta.1.wasm sha256:8b34d923a0aa1b3d8642de2175b8787cc87925b2cde19fee73c0938dea1b9056 844 kind=0
 module meta.2 meta.2.wasm sha256:84d612905383c5c185f5653c7065024363500a2aac03f4e2bc67419a32be3c66 544 kind=0
 module meta.3 meta.3.wasm sha256:bd09a499a18af11e134739df38b059f29465e17dc19995d7d0e68bdaa11bde5d 455 kind=0
 leaf meta 0 "\x01vaeve.guard/with-guard"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.guard/with-guard" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

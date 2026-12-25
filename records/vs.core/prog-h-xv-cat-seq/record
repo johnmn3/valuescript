@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-cat-seq
 source src/vs/core.vs
 span sha256:d09d113229ac6ccda11fd046d6ce66df4ae0014d8a83a95f1ce73cc6e14232e7 333
-module fn fn.wasm sha256:c05ddf2a999db0200ffcc339a0f6d1d76fccf3014e977af54fd914e3aaa9e4ff 5038 kind=1
+module fn fn.wasm sha256:92d637861921fed50f4298a160c92a0759444243f0edb37ecdb5fef23dd242d3 4864 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--first"
 leaf fn 2 "vs.core/prog-h-hof-xfstep"
@@ -14,14 +14,12 @@ leaf fn 7 "vs.core/rt-hof-at"
 leaf fn 8 "greater-or-equal"
 leaf fn 9 "vs.core/prog--next"
 leaf fn 10 "vs.core/rt-acc-set"
-leaf fn 11 "vs.core/rt-lng-bits"
 inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-full?
 inline vs.core/prog-h-xv-park
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-typed 0 any,long,any,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-xv-cat-seq" ["r" "i" "acc" "s0" "pc"] [1 :loop [["s" [2 :var "s0"]] ["a" [3 :var "acc"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "a"] [7 :let "a2" [8 :any "no-axiom vs.core/prog-h-hof-xfstep"] [9 :if [10 :any "no-axiom vs.core/prog-h-reduced?"] [11 :var "a2"] [12 :if [13 :any "no-axiom vs.core/prog-h-xv-full?"] [14 :any "op do"] [15 :recur [16 :any "no-axiom vs.core/prog--next"] [17 :var "a2"]]]]]]]]
 cost none :any 5
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

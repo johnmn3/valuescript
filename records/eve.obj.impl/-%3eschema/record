@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/->schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:45f18abd0997caad906887bab524133b46250f990286063ed3b8bf770552a3c8 177
-module meta meta.wasm sha256:573e17418cfcd22dc779959410968306a3029daaf130476e3d2e0bd2c59c980f 752 kind=0
-module fn fn.wasm sha256:6fdfd40f7bb77e232d6186213158701eea9b16333a644c8f28e0022173ac6e99 1134 kind=1 arity=65
+module meta meta.wasm sha256:e16cbe6ca2da87c3c74e024dad668f10298a8054753c64ae3a8752b3c38fe9ad 736 kind=0
+module fn fn.wasm sha256:5b24e32315a6be29d9f47b1a0d55b50be56fefe256a4af6239eb7c93ee2168e4 1227 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/->schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,11 +30,14 @@ leaf fn 8 "\x02:order"
 leaf fn 9 "\x02:field-map"
 leaf fn 10 "\x02:size"
 leaf fn 11 "\x02:field-keys"
-leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 12 "vs.core/rt-ds-lit"
+leaf fn 13 "vs.core/rt-ds-put"
+leaf fn 14 "vs.core/rt-vec-ds"
+leaf fn 15 "vs.core/rt-kvmap-own"
 inline eve.obj.impl/create-schema
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :layout] t1] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] t4] [:Seqable t0 t2] [:Seqable t2 t5] [:Seqable t3 t6] [:Seqable t4 t3]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj.impl/->schema" ["schema-or-field-map"] [1 :if [2 :let "and__0" [3 :any "no-axiom map?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :call "eve.obj.impl/create-schema" [9 :var "schema-or-field-map"]] [10 :var "schema-or-field-map"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -7,7 +7,7 @@ module value value.wasm sha256:6228f1fb63de3353b3f212f491da224f7a32ff14605562e91
 module meta meta.wasm sha256:087eca75188a805951dc510ccca3029cb658ea64e896c476e3eca104e0b84d2c 497 kind=0
 module meta.1 meta.1.wasm sha256:96396d7dc867ec815dbfa52667bb6a8ae1e0624821e8f7acd5ff7154416bec4b 594 kind=0
 module meta.2 meta.2.wasm sha256:0cdc645f5fa89fbeab3571c3b9ff8e50e1da9333c37ba48829de7a7130b8bf98 538 kind=0
-module meta.3 meta.3.wasm sha256:474d6b9bd89a5e29e5f843b9f96a36d9992da7b47ed290271617504b7923cfef 729 kind=0
+module meta.3 meta.3.wasm sha256:fe82d68d366c71d2d12eee2c957b6d5f328a923f6cd5476b3363883eb78af111 713 kind=0
 leaf value 0 "eve.guard/IGuarded--vs-t--unwrap"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.guard/IGuarded--vs-t--unwrap" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

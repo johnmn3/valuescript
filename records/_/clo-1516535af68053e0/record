@@ -2,7 +2,7 @@ vs-record 1
 name clo-1516535af68053e0
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:daeb82f57bd8c0622f82652875d8e1c63b9fecd1cf38ab9ea3ae4b604f2c1255 213
-module clo-1516535af68053e0 clo-1516535af68053e0.wasm sha256:915a24fd4ef94b1e43549ca7d4421378be679635eb3363000f0a9529c70f9dc0 16943 kind=1 cid=clo-1516535af68053e0 capc=1 argc=1 arity=66
+module clo-1516535af68053e0 clo-1516535af68053e0.wasm sha256:34971806509bbf228f9664d48313ade7f70707b062dbde7e8c454790aaf9d7a8 16931 kind=1 cid=clo-1516535af68053e0 capc=1 argc=1 arity=66
 leaf clo-1516535af68053e0 0 "vs.core/rt-nth-door"
 leaf clo-1516535af68053e0 1 "vs.core/prog--nth--2"
 leaf clo-1516535af68053e0 2 "nth"
@@ -14,16 +14,16 @@ leaf clo-1516535af68053e0 7 "vs.core/num-quot"
 leaf clo-1516535af68053e0 8 "vs.core/num-mod"
 leaf clo-1516535af68053e0 9 "vs.core/num-mul"
 leaf clo-1516535af68053e0 10 "vs.core/num-add"
-leaf clo-1516535af68053e0 11 "vs.core/num-bnot"
-leaf clo-1516535af68053e0 12 "eve.hamt-util/xxh3-secret"
-leaf clo-1516535af68053e0 13 "vs.core/rt-scope-open-mark"
-leaf clo-1516535af68053e0 14 "vs.core/num-double"
-leaf clo-1516535af68053e0 15 "aget"
-leaf clo-1516535af68053e0 16 "identity"
-leaf clo-1516535af68053e0 17 "vs.core/rt-vec-lit"
+leaf clo-1516535af68053e0 11 "vs.core/rt-vec-lit"
+leaf clo-1516535af68053e0 12 "vs.core/num-bnot"
+leaf clo-1516535af68053e0 13 "eve.hamt-util/xxh3-secret"
+leaf clo-1516535af68053e0 14 "vs.core/rt-scope-open-mark"
+leaf clo-1516535af68053e0 15 "vs.core/num-double"
+leaf clo-1516535af68053e0 16 "aget"
+leaf clo-1516535af68053e0 17 "identity"
 leaf clo-1516535af68053e0 18 "eve.hamt-util/prime32-1"
 leaf clo-1516535af68053e0 19 "eve.hamt-util/mul128"
 leaf clo-1516535af68053e0 20 "second"
 leaf clo-1516535af68053e0 21 "vs.core/num-long"
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

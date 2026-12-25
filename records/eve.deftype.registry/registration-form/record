@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype.registry/registration-form
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:8147f8befb387a66a12b1f5738851ad7ec02b9fe986aad505f7d3612593acdc0 319
-module meta meta.wasm sha256:f0ddcd945536366407324611e46a44db2f6b62f7a49585feb247cd45ff0768c3 1000 kind=0
+module meta meta.wasm sha256:20c5337bdbaaf9f896d73d7a4a87bbac803cf4bf693a1e142cdbee09bd88798f 984 kind=0
 module fn fn.wasm sha256:4b3a9fecf730a16d597e0545ee69e45887a64776df9e96306e55e0c5c4ffd571 843 kind=1 arity=67
 leaf meta 0 "eve.deftype.registry/registration-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype.registry/registration-form" ["env" "type-name" "spec"] [1 :any "no-axiom list"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

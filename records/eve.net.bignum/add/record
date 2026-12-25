@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:1a5b7331ce8c69fdefc21de8d0750f574c49cf9b0c9d5d56a7e13d6ef57d8a4f 345
-module meta meta.wasm sha256:c9fd278cfc6a754093c01851adf3f05ead43136e49bc46eea951436efa1c3b6c 741 kind=0
+module meta meta.wasm sha256:61f1470b02301e6e4f5899a59c02bab1ce06eac423ddc31e51304837fd90498c 724 kind=0
 module fn fn.wasm sha256:a3ff9b4653656382a9513eff2ad6c8a6cff96e64f7b8558d7122e4488d6dde5e 2181 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/add"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/add" ["a" "b"] [1 :let "n" [2 :any "no-axiom vs.core/num-max"] [3 :loop [["i" [4 :const 0]] ["carry" [5 :const 0]] ["acc" [6 :op "vector" []]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "t" [12 :op "+" ["raw" "raw" "raw"] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :any "count-receiver"]] [17 :let "r__gdf1590571101_0" [18 :any "no-axiom vs.core/rt-nth-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--nth--2"] [22 :var "r__gdf1590571101_0"]]] [23 :const 0]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "i"] [27 :any "count-receiver"]] [28 :let "r__gdf1590571101_1" [29 :any "no-axiom vs.core/rt-nth-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--nth--2"] [33 :var "r__gdf1590571101_1"]]] [34 :const 0]] [35 :var "carry"]] [36 :recur [37 :op "inc" ["raw"] [38 :var "i"]] [39 :op "quot" ["raw" "raw"] [40 :var "t"] [41 :any "op var"]] [42 :op "conj" ["any" "any"] [43 :var "acc"] [44 :any "no-axiom vs.core/num-mod"]]]] [45 :call "eve.net.bignum/norm" [46 :any "no-axiom clojure.core/persistent!"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

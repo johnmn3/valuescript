@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/slice-seq
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:571c732c5b736caa538debf68a1a6722b543d2d8f2d3217f2af0be7359b4bd7d 236
-module meta meta.wasm sha256:a34f73ca2f1170ac6ca67d83f6154d80fce0d1413c3dce0e4182c1c7b492687b 969 kind=0
+module meta meta.wasm sha256:54f1c0c10a1de8854a4448d7b4fa10f628217d48c0346e254ea4fe6523d6093c 952 kind=0
 module fn fn.wasm sha256:67b45ceba299e508bedf1a8f32ee14172838ada3631e80fac2f87cc8cf734832 598 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/slice-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/slice-seq" ["next-slice!" "n"] [1 :any "no-axiom lazy-seq*"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

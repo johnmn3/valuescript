@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/write-placed-counts!
 source vendor/eve/src/eve/tally.cljc
 span sha256:0e7572d147fec9512ed7d7b79bffe44b0c60bbc384402633e420e96d986cf7cc 1373
-module meta meta.wasm sha256:73921f95d46b0dd6b5bdfb58aad02754d75a44204c07db22594a7c6e7e02e982 1604 kind=0
-module fn fn.wasm sha256:1ece15900ad64d7b02a0d5fe2f0e7338a8730775adcb19e53bf8e88fe9358a10 6140 kind=1 arity=67
+module meta meta.wasm sha256:2fb0ffba9c288803f332b620914c5175e92a108a473d3aa349717ef0d5c981c8 1588 kind=0
+module fn fn.wasm sha256:898b76770e36c6e2e275a4704c941408a64b04199329caf1a766f3e5c5de2fe1 6129 kind=1 arity=67
 leaf meta 0 "eve.tally/write-placed-counts!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,7 +75,7 @@ leaf fn 45 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 46 "next"
 leaf fn 47 "eve.tally/placed-write-counter"
 leaf fn 48 "vs.core/num-inc"
-leaf fn 49 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 49 "vs.core/prog-h-state-swap-plain2"
 inline eve.slab-io/region-store-i32!
 inline eve.tally/note-touch!
 inline eve.tally/set-flag!
@@ -84,4 +84,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/write-placed-counts!" ["sio" "root-off" "p__2"] [1 :let "map__0" [2 :var "p__2"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "blocks" [9 :let "r__gdf242627548_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf242627548_0"]]] [15 :let "edges" [16 :let "r__gdf242627548_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf242627548_1"]]] [22 :let "and__0" [23 :any "no-axiom contains?"] [24 :if [25 :var "and__0"] [26 :let "and__1" [27 :any "no-axiom every?"] [28 :if [29 :var "and__1"] [30 :let "and__2" [31 :any "no-axiom every?"] [32 :if [33 :var "and__2"] [34 :let "counts" [35 :call "eve.tally/placed-counts" [36 :var "sio"] [37 :var "root-off"] [38 :var "blocks"] [39 :var "edges"]] [40 :any "op do"]] [41 :var "and__2"]]] [42 :var "and__1"]]] [43 :var "and__0"]]]]]]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

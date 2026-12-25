@@ -3,7 +3,7 @@ name eve.region/sizes
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:7c9222ecda00eb879ab50cae73a87e02fb099adaa4ecd145309b056f7a98e02a 31
 module value value.wasm sha256:03e9bcf9fe761cfce3ed87d20f28e54e817a988635b918bc4ee74471dce4c01b 512 kind=2
-module meta meta.wasm sha256:fdf26539541e43020f7b9a4128641a0a740b58f181fdaf1a809159f06649d4ef 680 kind=0
+module meta meta.wasm sha256:4b4e17828ab0741901030e1efa862cf9469e5c765889eed200061d387676d136 670 kind=0
 leaf value 0 "eve.region/sizes"
 leaf value 1 "vs.core/rt-kvmap-own"
 leaf value 2 "atom"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.region/sizes" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,8 +2,8 @@ vs-record 1
 name eve.bin/reduce-lines
 source vendor/eve/src/eve/bin.cljc
 span sha256:dacf319327b45227372d3facb10da89ca49bc765f52ba70aed1566e08bf8701f 563
-module meta meta.wasm sha256:cea7d306688a82b92a110c769e33532ec98f3d8e228f92f3f697dad345c49851 1015 kind=0
-module fn fn.wasm sha256:e0b3a330b291e4bb0c3e86231f3d3d2740f2275dbeb10de05c33107766906d6b 11275 kind=1 arity=67
+module meta meta.wasm sha256:09bf8f90a04a9452bbe94716ebfd1552f978ad5f6f87ad7a3188a01eb507bed2 991 kind=0
+module fn fn.wasm sha256:0d9accf9dafd562892f6cc5d8f817de978ab64014fee8917dc1b49c9c49a6a05 11291 kind=1 arity=67
 leaf meta 0 "eve.bin/reduce-lines"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,24 +37,25 @@ leaf fn 6 "lookup-value"
 leaf fn 7 "vs.interop/type-of"
 leaf fn 8 "identical?"
 leaf fn 9 "\x02:off"
-leaf fn 10 "eve.bin/->bytes"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/rt-nth-door"
-leaf fn 13 "vs.core/prog--nth--2"
-leaf fn 14 "vs.core/num-long"
-leaf fn 15 "\x02:n"
-leaf fn 16 "vs.core/rt-scope-open-mark"
-leaf fn 17 "vs.core/num-double"
-leaf fn 18 "aget"
-leaf fn 19 "vs.core/num-bnot"
-leaf fn 20 "\x02:sio"
-leaf fn 21 "\x02:blk"
-leaf fn 22 "\x02:pin"
-leaf fn 23 "eve.bin/Bin--vs-shape"
-leaf fn 24 "vs.core/rt-struct-alloc-t"
-leaf fn 25 "vs.core/rt-struct-set-mut"
-leaf fn 26 "reduced?"
-leaf fn 27 "deref"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "eve.bin/->bytes"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/prog--nth--2"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "\x02:n"
+leaf fn 17 "vs.core/rt-scope-open-mark"
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "aget"
+leaf fn 20 "vs.core/num-bnot"
+leaf fn 21 "\x02:sio"
+leaf fn 22 "\x02:blk"
+leaf fn 23 "\x02:pin"
+leaf fn 24 "eve.bin/Bin--vs-shape"
+leaf fn 25 "vs.core/rt-struct-alloc-t"
+leaf fn 26 "vs.core/rt-struct-set-mut"
+leaf fn 27 "reduced?"
+leaf fn 28 "deref"
 inline eve.bin/line-at
 inline eve.bin/line-end
 inline eve.bin/line-next
@@ -64,4 +65,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/reduce-lines" ["b" "f" "init"] [1 :let "r" [2 :call "eve.bin/run" [3 :var "b"]] [4 :let "hb" [5 :let "v__gdf1206424850_1" [6 :var "r"] [7 :let "i__gdf1206424850_1" [8 :const 0] [9 :let "r__gdf1206424850_1" [10 :any "no-axiom vs.core/rt-nth-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--nth--2"] [14 :var "r__gdf1206424850_1"]]]]] [15 :let "base" [16 :any "no-axiom vs.core/num-long"] [17 :let "lim" [18 :op "+" ["raw" "raw"] [19 :var "base"] [20 :any "no-axiom vs.core/num-long"]] [21 :let "d" [22 :op "-" ["raw" "raw"] [23 :any "no-axiom vs.core/num-long"] [24 :var "base"]] [25 :loop [["s" [26 :var "base"]] ["acc" [27 :var "init"]]] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "s"] [31 :var "lim"]] [32 :let "t" [33 :call "eve.bin/line-end" [34 :var "hb"] [35 :var "s"] [36 :var "lim"]] [37 :let "x" [38 :any "op call"] [39 :if [40 :any "no-axiom reduced?"] [41 :any "no-axiom deref"] [42 :if [43 :op "<" ["raw" "raw"] [44 :var "t"] [45 :var "lim"]] [46 :recur [47 :call "eve.bin/line-next" [48 :var "hb"] [49 :var "t"] [50 :var "lim"]] [51 :var "x"]] [52 :var "x"]]]]] [53 :var "acc"]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/__form5
 source src/java/util/Collections.vs
 span sha256:98f66942c07fcc593092862f2a1b778c55bdbe49b782f330f41e7924717821df 627
-module meta meta.wasm sha256:63a03e44225326267bd5f2cdfac00a31e32ba70c0695c6f1bc5686d33f01fb2e 1401 kind=0
+module meta meta.wasm sha256:8f1479b317bf68defc92cb807123b983611e7cc7aa02bf2c3c8e98c99ce4b6d5 1512 kind=0
 leaf meta 0 "java.util.Collections$UnmodifiableSet"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -27,24 +27,27 @@ leaf meta 20 "headSet"
 leaf meta 21 "tailSet"
 leaf meta 22 "subSet"
 leaf meta 23 "descendingSet"
-leaf meta 24 "concat"
-leaf meta 25 "java.util.Collections/-through"
-leaf meta 26 "add"
-leaf meta 27 "addAll"
-leaf meta 28 "remove"
-leaf meta 29 "removeAll"
-leaf meta 30 "retainAll"
-leaf meta 31 "removeIf"
-leaf meta 32 "clear"
-leaf meta 33 "pollFirst"
-leaf meta 34 "pollLast"
-leaf meta 35 "java.util.Collections/-refuse"
-leaf meta 36 "iterator"
-leaf meta 37 "clo-2513f37b569771ce"
-leaf meta 38 "vs.core/rt-kvmap-own"
-leaf meta 39 "merge"
-leaf meta 40 "vs.interop/register-class!"
+leaf meta 24 "vs.core/rt-ds-lit"
+leaf meta 25 "vs.core/rt-ds-put"
+leaf meta 26 "vs.core/rt-vec-ds"
+leaf meta 27 "concat"
+leaf meta 28 "java.util.Collections/-through"
+leaf meta 29 "add"
+leaf meta 30 "addAll"
+leaf meta 31 "remove"
+leaf meta 32 "removeAll"
+leaf meta 33 "retainAll"
+leaf meta 34 "removeIf"
+leaf meta 35 "clear"
+leaf meta 36 "pollFirst"
+leaf meta 37 "pollLast"
+leaf meta 38 "java.util.Collections/-refuse"
+leaf meta 39 "iterator"
+leaf meta 40 "clo-2513f37b569771ce"
+leaf meta 41 "vs.core/rt-kvmap-own"
+leaf meta 42 "merge"
+leaf meta 43 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

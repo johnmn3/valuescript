@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj.impl/compute-layout
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:0970be047a7e3bb5b939ef437b88ff6ad275ff212c428e359cededde164e62dc 1176
-module meta meta.wasm sha256:8d055de2ac9bc9192dfcc375af544603800a15c3eb3f0394f1f07ec9a91dba0e 964 kind=0
+module meta meta.wasm sha256:120ce1791080627ec0cb9e3cdf158442500ff8af8cabc3cd29de38667edeebef 947 kind=0
 module fn fn.wasm sha256:0ab2b6d5e74f7321e467706df321bad3984eb8bfe2cec1f1d981d8461ff801ad 1983 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -58,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj.impl/compute-layout" ["schema"] [1 :let "sorted-fields" [2 :any "no-axiom sort-by"] [3 :loop [["fields" [4 :any "no-axiom seq"]] ["offset" [5 :const 0]] ["layout" [6 :op "map" []]]] [7 :let "if_let__0" [8 :any "no-axiom first"] [9 :if [10 :var "if_let__0"] [11 :let "vec__0" [12 :var "if_let__0"] [13 :let "field-key" [14 :any "no-axiom clojure.core/nth"] [15 :let "field-type" [16 :any "no-axiom clojure.core/nth"] [17 :let "size" [18 :let "c__gdf841913387_1" [19 :any "op var"] [20 :let "k__gdf841913387_1" [21 :var "field-type"] [22 :let "d__gdf841913387_1" [23 :const 4] [24 :let "r__gdf841913387_1" [25 :any "no-axiom vs.core/rt-get-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :any "no-axiom vs.core/prog--get--3"] [29 :var "r__gdf841913387_1"]]]]]] [30 :let "alignment" [31 :let "c__gdf841913387_2" [32 :any "op var"] [33 :let "k__gdf841913387_2" [34 :var "field-type"] [35 :let "d__gdf841913387_2" [36 :const 4] [37 :let "r__gdf841913387_2" [38 :any "no-axiom vs.core/rt-get-door"] [39 :if [40 :any "no-axiom vs.core/rt-same?"] [41 :any "no-axiom vs.core/prog--get--3"] [42 :var "r__gdf841913387_2"]]]]]] [43 :let "aligned-offset" [44 :call "eve.obj.impl/align-offset" [45 :var "offset"] [46 :var "alignment"]] [47 :recur [48 :any "no-axiom next"] [49 :any "op + on a non-number"] [50 :let "t__tdf841913387_3" [51 :var "layout"] [52 :let "k__tdf841913387_3" [53 :var "field-key"] [54 :let "x__tdf841913387_3" [55 :any "no-axiom vs.core/rt-kvmap-own"] [56 :op "assoc!" ["any" "any" "any"] [57 :var "t__tdf841913387_3"] [58 :var "k__tdf841913387_3"] [59 :var "x__tdf841913387_3"]]]]]]]]]]]] [60 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

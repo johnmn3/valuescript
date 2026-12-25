@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/reader-of
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:afab0e8c318570871d2e4d819122a655449ac942fbe704750b5282b6e5609185 294
-module meta meta.wasm sha256:62400796d83a14e93cbfcf6d2223df26b81e1996cdb1ae583b0320e46a8262ca 1028 kind=0
+module meta meta.wasm sha256:28b8f27cba16aefe07f7a0b0cd26d7c6e37f319017d20f628d4cbddca786210e 1012 kind=0
 module fn fn.wasm sha256:f8ff8e5c85f1943fac0e1045ca1fa949db466a70400f3d227646da1e10c71d0c 533 kind=1 arity=66
 leaf meta 0 "eve.types/reader-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost bound c15 0
 cost bound sigma 168
 cost kept blocks 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

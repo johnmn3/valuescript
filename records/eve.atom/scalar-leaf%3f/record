@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/scalar-leaf?
 source vendor/eve/src/eve/atom.cljc
 span sha256:a2089838c43c6a645a8630796cdacfde935fb4fafbb803149981acdfcb3d9f76 1777
-module meta meta.wasm sha256:d04a01cc756d63684fc3216d9e4a6315b51f24a27ce8a4e07b854718144761d3 2140 kind=0
+module meta meta.wasm sha256:d65df885ea07ba450bcc6484153621fd0add04e8ed5d628ff46f162c057e6f13 2123 kind=0
 module fn fn.wasm sha256:38c908ea1f696f135d4082e63e3dca1f71752c7bab428c3ebd8dfa3eab1d339a 7521 kind=1 arity=65
 leaf meta 0 "eve.atom/scalar-leaf?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/scalar-leaf?" ["v"] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

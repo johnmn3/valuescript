@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/get-in
 source vendor/eve/src/eve/obj.cljc
 span sha256:5222974ed9c0b0fa0eeadf7dd0d1e3e8919a07e26e0f0dee270ca1ea0b4693a7 176
-module meta meta.wasm sha256:0289d9a4dadee42561933ae0a865093f86fb67e05927be80b76339206a604b38 904 kind=0
+module meta meta.wasm sha256:7cf28466fb6e161e84eaba33b646fcbe685a8a4700f2b19283c6fdf382748637 888 kind=0
 module fn fn.wasm sha256:c41ad7a60c6d35476fe3c14a365fce9b16a615dd2e4cf6ecf30b42a4044dd27b 490 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:6d0543d355bac66cf4e5bb75d91b1830dfe33ad91b70461c9b394810fc36fc6a 1864 kind=1 arity=67
 leaf meta 0 "eve.obj/get-in"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/get-in" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

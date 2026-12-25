@@ -1,0 +1,9 @@
+vs-record 1
+name clo-16f9ec45456a3673
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:034066d41cd87618212e92ab8b3272e56e0ce9c7fd98a680e4bae79544e2fd4b 267
+module clo-16f9ec45456a3673 clo-16f9ec45456a3673.wasm sha256:619a2b885dc77d60b433052646ca9007eb20d758f69555a4c06ae621fab919ab 607 kind=1 cid=clo-16f9ec45456a3673 capc=2 argc=1 arity=67
+leaf clo-16f9ec45456a3673 0 "clo-6036085cfd7f99d5"
+leaf clo-16f9ec45456a3673 1 "lazy-seq*"
+layout value collection
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

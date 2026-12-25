@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/bitmap-alloc-cas!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:020c1770bbdc6817bcc6f99418e21efec3410533863eb7adb94b29f2063d6804 501
-module meta meta.wasm sha256:517a9e66c005082924e5e8f6e1dae3e320f9abb96e553e215f0541508fae67ae 886 kind=0
+module meta meta.wasm sha256:2d8a99c58f0ec44fe25d115e8ce670540982932c41088041ebd08e84ea3b2c45 870 kind=0
 module fn fn.wasm sha256:75c409195425a70e17d4bb71729285dd12da2f75481f1258be86cc13f3e9a207 2127 kind=1 arity=67
 leaf meta 0 "eve.slab-io/bitmap-alloc-cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/bitmap-alloc-cas!" ["r" "bm-off" "bit"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw" "raw"] [5 :var "r"] [6 :var "bm-off"] [7 :op "*" ["raw" "raw"] [8 :const 4] [9 :any "no-axiom vs.core/num-ushr"]]] [10 :let "mask" [11 :any "no-axiom vs.core/num-shl"] [12 :loop [] [13 :let "old" [14 :call "mmap/load-i32" [15 :var "a"]] [16 :if [17 :any "no-axiom not"] [18 :const :other] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :const :other] [22 :recur]]]]]]] [23 :call "eve.mem/imr-bitmap-alloc-cas!" [24 :var "r"] [25 :var "bm-off"] [26 :var "bit"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

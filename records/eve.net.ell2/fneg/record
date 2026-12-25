@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/fneg
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:0dce04109d5b882e3eefa7e36b642c36150723f2de8dacd94373fd11448e9809 34
-module meta meta.wasm sha256:530707b7fb2329a07b8bec63647f979e6bcfc78d959765a6a42852efc9feea01 726 kind=0
+module meta meta.wasm sha256:4eb8dadf84a7f459088d73415b188be7be8997d0bbb4d18531ef92fe529e54cd 710 kind=0
 module fn fn.wasm sha256:2a03f01c8de7ee16ce09e467e7f6dcf1faf0e6526a4a81d3b57385222f8368ec 515 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/fneg"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ell2/fneg" ["a"] [1 :call "eve.net.ed25519/fsub" [2 :any "op var"] [3 :var "a"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

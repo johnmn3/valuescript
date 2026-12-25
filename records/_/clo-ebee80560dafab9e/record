@@ -2,7 +2,7 @@ vs-record 1
 name clo-ebee80560dafab9e
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:53db15fc2faa6656e40ffbd28c96fd0c88f6371a79055e752a25e2dbc0ab9292 381
-module clo-ebee80560dafab9e clo-ebee80560dafab9e.wasm sha256:d60077e298a64ca9a67e9f57cf73789e77d8f61fd8dd7d3603ac310cfc4b7269 825 kind=1 cid=clo-ebee80560dafab9e capc=0 argc=1 arity=65
+module clo-ebee80560dafab9e clo-ebee80560dafab9e.wasm sha256:5178c13773515869128ffe11e72944bd6d67203249beae43fef12d14e582c583 847 kind=1 cid=clo-ebee80560dafab9e capc=0 argc=1 arity=65
 leaf clo-ebee80560dafab9e 0 "nth"
 leaf clo-ebee80560dafab9e 1 "\x01&"
 leaf clo-ebee80560dafab9e 2 "vs.core/num-equals"
@@ -10,5 +10,6 @@ leaf clo-ebee80560dafab9e 3 "%"
 leaf clo-ebee80560dafab9e 4 "vs.core/rt-str2-door"
 leaf clo-ebee80560dafab9e 5 "vs.core/prog--str--2"
 leaf clo-ebee80560dafab9e 6 "symbol"
+leaf clo-ebee80560dafab9e 7 "vs.core/rt-vec-lit"
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

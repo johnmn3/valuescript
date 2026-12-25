@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/integer->twos
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:420181ae105387179bcfb9c06e580fb441c4cbcd4765a9dce1ec435d8813d480 330
-module meta meta.wasm sha256:ee0490d0d886fa98201e99c246646544774aab0d91d9a6e6a276b8a5907d7741 872 kind=0
+module meta meta.wasm sha256:ab1931aef35362a580983b4462f78d9815f65b0d3e6807742133d26e2631060e 856 kind=0
 module fn fn.wasm sha256:e66cbc9a7af16933b1b60c9b07cc697f3f5b578d40f196aac248700dd88b95e6 1750 kind=1 arity=65
 leaf meta 0 "eve.encoding/integer->twos"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/integer->twos" ["n"] [1 :loop [["x" [2 :any "no-axiom vs.core/num-bigint"]] ["acc" [3 :const :other]]] [4 :let "b" [5 :any "no-axiom vs.core/num-long"] [6 :let "r" [7 :op "quot" ["raw" "raw"] [8 :any "op - on a non-number"] [9 :const 256]] [10 :if [11 :let "or__0" [12 :let "and__0" [13 :any "no-axiom vs.core/num-zero?"] [14 :if [15 :var "and__0"] [16 :op "<" ["raw" "raw"] [17 :var "b"] [18 :const 128]] [19 :var "and__0"]]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :let "and__0'1" [24 :any "no-axiom vs.core/num-equals"] [25 :if [26 :var "and__0'1"] [27 :any "no-axiom vs.core/num-ge"] [28 :var "and__0'1"]]]]] [29 :any "no-axiom vec"] [30 :recur [31 :var "r"] [32 :any "no-axiom cons"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

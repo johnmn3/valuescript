@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/sub-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:3825d4a51b6edc8dac15cabac1eab16ce636b4c1fa511f33105f21d4e44622c4 79
-module meta meta.wasm sha256:fe3d9371c8f29f57454944b57a666aa3af4789b364b971cf7f65d2b46418932e 760 kind=0
+module meta meta.wasm sha256:abbb2f31d5a4a08931a3518ce64aa241a2fb65828c78a1acb01260fcf16b79a6 743 kind=0
 module fn fn.wasm sha256:444ad09ae7787d5c1c1958e8f77d6402d42899c130268f83ce2f6d475398daf1 557 kind=1 arity=67
 leaf meta 0 "eve.mem/sub-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/sub-i32!" ["r" "byte-off" "delta"] [1 :call "eve.mem/-sub-i32!" [2 :var "r"] [3 :var "byte-off"] [4 :var "delta"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

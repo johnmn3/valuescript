@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/well-formed?
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3d8e97dfd554b0f67a767672accad056a0313748d55af4c53e6c37d8aa1051cd 770
-module meta meta.wasm sha256:2ca866390a588a76e5812773869fdf1c888a62093ecdf07d4fbf2cbc46bbf87b 1174 kind=0
+module meta meta.wasm sha256:9b224ba22e7f8901da2e467b10d041db1efe2cf23800e0a7ffd5ded8bf1ad193 1158 kind=0
 module fn fn.wasm sha256:b673a830599663820d99e35ee6bbd14c9657cc2ff292b094b6394fe5b9cfe438 2599 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/well-formed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/well-formed?" ["pub" "sig"] [1 :let "pub'1" [2 :any "no-axiom vec"] [3 :let "sig'1" [4 :any "no-axiom vec"] [5 :let "and__0" [6 :any "no-axiom vs.core/num-equals"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom vs.core/num-equals"] [11 :if [12 :var "and__1"] [13 :let "and__2" [14 :any "no-axiom vs.core/num-equals"] [15 :if [16 :var "and__2"] [17 :let "and__3" [18 :call "eve.net.ed25519/below-l?" [19 :any "no-axiom subvec"]] [20 :if [21 :var "and__3"] [22 :let "and__4" [23 :any "no-axiom not"] [24 :if [25 :var "and__4"] [26 :any "no-axiom not"] [27 :var "and__4"]]] [28 :var "and__3"]]] [29 :var "and__2"]]] [30 :var "and__1"]]] [31 :var "and__0"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

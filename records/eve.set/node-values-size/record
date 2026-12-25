@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/node-values-size
 source vendor/eve/src/eve/set.cljc
 span sha256:e54736af44f0f567a27e8302171df28e2dd9154592e1d6d6894316841d9ecb77 257
-module meta meta.wasm sha256:ab822070f471d98f3b10375055612501d8d4f9f7148211c20aed3a9c4139e97a 857 kind=0
+module meta meta.wasm sha256:ff668d365879ca368bf0ccc8e7959518851bedc78cd046bad9322dc4ddd9353f 841 kind=0
 module fn fn.wasm sha256:16df8b4ff2ab4d2b5907c09ebb775430be2c52af2dd67ceeba86bbace90397a4 4238 kind=1 arity=68
 leaf meta 0 "eve.set/node-values-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/node-values-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :let "dc" [2 :call "eve.hamt-util/popcount32" [3 :var "data-bm"]] [4 :let "v-off" [5 :call "eve.set/values-start-off" [6 :var "node-bm"]] [7 :loop [["i" [8 :const 0]] ["pos" [9 :var "v-off"]]] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :op "-" ["raw" "raw"] [13 :var "pos"] [14 :var "v-off"]] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :call "eve.set/skip-value-at" [19 :var "sio"] [20 :var "node-off"] [21 :var "pos"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

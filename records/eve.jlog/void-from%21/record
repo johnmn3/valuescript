@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/void-from!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:afbb9a6853f20d25ee7f0008f9b702b3bc8941223f8c743fe774bc21feab8541 560
-module meta meta.wasm sha256:b9d9135ac37ed1b955e4c504f546653965c36f4ba33131c4f76cc9cf7fa46177 1055 kind=0
+module meta meta.wasm sha256:29ec4fff2601aaee57514e2b8af1819620b1538f9009a4e90d29c077916ee563 1039 kind=0
 module fn fn.wasm sha256:91f680f1030308495276893e48b24c7424cc9d3203d83fa2184fbc8e94f06f9c 4872 kind=1 arity=66
 leaf meta 0 "eve.jlog/void-from!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/void-from!" ["log" "next"] [1 :let "n__0" [2 :let "r__gdf2137078205_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf2137078205_0"]]] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "n__0"]] [14 :any "op do"] [15 :const nil]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

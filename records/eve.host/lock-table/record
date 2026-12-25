@@ -3,7 +3,7 @@ name eve.host/lock-table
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:716a2d8c7cec292e164baa1ed0cf2d946366768c70c663f5cda7709a8ce901c8 55
 module value value.wasm sha256:29f90a9c320917f5642bbb9381685b7ef0181ea01af1c888d75ccbbff26218e6 565 kind=2
-module meta meta.wasm sha256:7fc48f9e182d735696a115d944ca3c76435be33be5fea9a9dc792cd506cd2901 686 kind=0
+module meta meta.wasm sha256:ec167a7f8df304e4337ec0965ceae9a472cfd4503d1dcb38b2cb326088846819 676 kind=0
 leaf value 0 "eve.host/lock-table"
 leaf value 1 "eve.host/LOCKS"
 leaf value 2 "lookup-value"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/lock-table" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

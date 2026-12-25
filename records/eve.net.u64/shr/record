@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/shr
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:87f6f745aaf028ac7a89b43af24a0883620b4ee1d3107c2b5024a913a04bc96c 239
-module meta meta.wasm sha256:56a7a6f8a9eb17a44e1882b3f1022fa710c088dfbd15180e95fe1e3f5a6eb03b 835 kind=0
-module fn fn.wasm sha256:cd4aec99eaaae9e410f6fa51259668d8a80a8143330de6e400089ec7a6676dc5 2511 kind=1 arity=66
+module meta meta.wasm sha256:176cb67bd86cf61f34d12cff064a01ea75e13b732e0ca6ca3e16945068ca29cf 818 kind=0
+module fn fn.wasm sha256:ebadd6843386d92b050e004755853f16581a29e32baf75f5a17a4c71cca82d89 2507 kind=1 arity=66
 leaf meta 0 "eve.net.u64/shr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.u64/shr" ["p__0" "n"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "h" [4 :any "no-axiom clojure.core/nth"] [5 :let "l" [6 :any "no-axiom clojure.core/nth"] [7 :if [8 :any "no-axiom vs.core/num-zero?"] [9 :any "vector-items"] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "n"] [13 :const 32]] [14 :any "vector-items"] [15 :any "vector-items"]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

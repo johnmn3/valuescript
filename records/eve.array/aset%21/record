@@ -2,9 +2,9 @@ vs-record 1
 name eve.array/aset!
 source vendor/eve/src/eve/array.cljc
 span sha256:d3af51ebfbdd9beb47c029e3aabe91c5b65ac40b193032b9531cc1dd0c895329 271
-module meta meta.wasm sha256:e878aa3cdf3e7ef3473febe41face3a2f3070c76a1b4dc720907c4878b6d50df 852 kind=0
+module meta meta.wasm sha256:c54d5805c0c32ec0e4c7bead9b1ecb28f49bf1a1259c60fa14927acb396ecc83 836 kind=0
 module value value.wasm sha256:2ba65805a13687c4963f9fa78855e0968c4d1fe1469bc3dcab0f5f8c58560b23 510 kind=2
-module meta.1 meta.1.wasm sha256:0e8510074dc2b18af19b41acacea3fdc845eaa49bc19d614a84e85b8cd2a8a9e 682 kind=0
+module meta.1 meta.1.wasm sha256:56e7071abcb8a7cd1bc46b5f305fca7b76ba2c867cea8aeda2953bfba718110a 672 kind=0
 module fn fn.wasm sha256:55e7d31c35c00daba91fe6e5bfefe8ed97283033970898ece74497116041e41a 1099 kind=1 arity=67
 leaf meta 0 "eve.array/aset!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -63,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/aset!" ["arr" "idx" "val"] [1 :let "cnt" [2 :call "eve.core/count" [3 :var "arr"]] [4 :any "op do"]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

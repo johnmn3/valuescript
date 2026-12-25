@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/set->host-value
 source vendor/eve/src/eve/set.cljc
 span sha256:498976f1a13f9164a5486ea501653dcc397a2952f9f09b8842cdfe625b50e95c 301
-module meta meta.wasm sha256:9883d4f0aad0fa20dd9b2078e60c1e68b6cab3b52f096acd78e9acb55f1f007b 994 kind=0
+module meta meta.wasm sha256:d86253f85bbdf1850e725d35ec511c1cef588d465eda5d1e5796fbe284088c36 977 kind=0
 module fn fn.wasm sha256:ff4627f54070290d746592545107f76bf05799edd1a6495b8756205c4719bc26 4931 kind=1 arity=66
 leaf meta 0 "eve.set/set->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/set->host-value" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.set/read-set-header" [3 :var "sio"] [4 :var "header-off"]] [5 :let "_cnt" [6 :any "no-axiom clojure.core/nth"] [7 :let "root-off" [8 :any "no-axiom clojure.core/nth"] [9 :call "eve.set/hamt-val-reduce" [10 :var "sio"] [11 :var "root-off"] [12 :fn []] [13 :any "no-axiom vs.core/rt-setof-own"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

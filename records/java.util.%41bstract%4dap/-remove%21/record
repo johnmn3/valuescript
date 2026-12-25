@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-remove!
 source src/java/util/AbstractMap.vs
 span sha256:06e89210ba112a1be6c0d85a88f9e886e6eaf330338341cf26801b2886a6cf01 118
-module fn fn.wasm sha256:10dda20324f6e0144124ba4aab3d24fffe7d6aee6ef52bfb9e43631c0d4d173d 2745 kind=1 arity=66
+module fn fn.wasm sha256:ef26a3db7b297c6f16a0dc98203fa5ae67cc6e29dd797345f4e2c805eb720c6d 2661 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -29,14 +29,11 @@ leaf fn 22 "second"
 leaf fn 23 "\x02:m"
 leaf fn 24 "contains?"
 leaf fn 25 "clo-f590da07b1352e9f"
-leaf fn 26 "vs.core/rt-win-open"
-leaf fn 27 "vs.core/rt-win-q1"
-leaf fn 28 "vs.core/rt-win-q2"
-leaf fn 29 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 30 "vs.core/rt-drop-own"
+leaf fn 26 "vs.core/prog-h-state-swap-plain2"
+leaf fn 27 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted t1] [:Get t0 [:key :state] [:atom t4]] [:Get t2 [:any :ambiguous] t3] [:Get t4 [:key :cmp] [:or :nil [:fn [[[:any :ambiguous] [:any :ambiguous]] t5]]]] [:Get t4 [:key :es] t1] [:Get t4 [:key :m] t2] [:Get t4 [:key :sorted] t6] [:Join :long t5 t7] [:Join :long t7 t8] [:Join [:tuple [:any :ambiguous] t3] :nil t11] [:Join t10 t11 t12] [:Join t9 :nil t10] [:Seqable t1 t9] [:Seqable t9 [:any :ambiguous]]] [:fn [[t0 [:any :ambiguous]] [:any [:no-summary "second"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractMap/-remove!" ["this" "k"] [1 :let "old" [2 :call "java.util.AbstractMap/-find" [3 :call "java.util.AbstractMap/-st" [4 :var "this"]] [5 :var "k"]] [6 :any "op do"]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

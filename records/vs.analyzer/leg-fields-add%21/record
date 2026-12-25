@@ -15,9 +15,9 @@ leaf fn 8 "vs.analyzer/accumulator-4"
 leaf fn 9 "vs.analyzer/make-list"
 leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "reset!"
-type 1 [:all [t0 t1 t2 t3] [[:Join t1 :string :string]] [:fn [[t0 t1 t2 t3] :nil]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/leg-fields-add!" ["nsn" "qname" "names" "hints"] [1 :let "lay" [2 :call "vs.macros/-leg-layout" [3 :var "qname"] [4 :var "names"] [5 :var "hints"]] [6 :let "lid" [7 :any "no-axiom form-nth"] [8 :let "aks" [9 :any "no-axiom form-nth"] [10 :let "n" [11 :any "no-axiom form-count"] [12 :let "cur" [13 :any "no-axiom deref"] [14 :let "a0" [15 :if [16 :any "no-axiom nil?"] [17 :call "vs.analyzer/reader-accum-new"] [18 :call "vs.analyzer/mx-acc-from" [19 :var "cur"] [20 :const 0] [21 :any "no-axiom form-count"]]] [22 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

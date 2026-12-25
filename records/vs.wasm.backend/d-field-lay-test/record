@@ -12,9 +12,9 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
 leaf fn 7 "vs.compiler-utils/pair-form"
 leaf fn 8 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/call-arg"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-field-lay-test" ["cx" "env" "t" "lay"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list4" [4 :any "op quote"] [5 :var "t"] [6 :const :other] [7 :const 8]] [8 :call "vs.compiler-utils/pair-form" [9 :call "vs.wasm.backend/d-emit-as-boxed" [10 :var "cx"] [11 :var "lay"] [12 :var "env"] [13 :any "op var"]]]]]
 cost none :any 2
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

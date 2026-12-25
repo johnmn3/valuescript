@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/mul128-fold64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:82b9769055016866ba3915064fa6ddf79d73ab93c89ba67a5b2e7e3933e2edfe 152
-module meta meta.wasm sha256:bd7675da7adf57de7a43519b433f5466c778f8d6c3c1301c546bf84ea3b39d5a 925 kind=0
+module meta meta.wasm sha256:0ae161d7c15ead6362ac7341f14f28753ada5c6bbf88e3955efc5336e940d9d4 908 kind=0
 module fn fn.wasm sha256:5910b6c4e70ea7eb4ae5cf69e0c5dbaecf48fd9983df0e7e10321929acc18568 1562 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/mul128-fold64"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/mul128-fold64" ["a" "b"] [1 :let "vec__0" [2 :call "eve.hamt-util/mul128" [3 :var "a"] [4 :var "b"]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :call "eve.hamt-util/xor64" [10 :var "lo"] [11 :var "hi"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

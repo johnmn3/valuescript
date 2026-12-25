@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/import-row
 source src/vs/wasm/encode.vs
 span sha256:9d83e54c85de67d0bcdc427bc54326ca442fb4df5019034336497ef014ec4be9 278
-module fn fn.wasm sha256:5e7eefc0e89d5560eaec0221c1383ace10f77979e7c0ca42f54729942dd96b5c 1301 kind=1
+module fn fn.wasm sha256:3bd9a5493b341bf454ec94c1f6a7f0841f20174a94715ef7936a3762406312d6 1295 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/vec-form?"
 leaf fn 2 "\x02:-"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/import-row" ["f"] [1 :let "s" [2 :call "vs.compiler-utils/form-nth" [3 :var "f"] [4 :const 1]] [5 :let "ps" [6 :call "vs.compiler-utils/form-nth" [7 :var "f"] [8 :const 2]] [9 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

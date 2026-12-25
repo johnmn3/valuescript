@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/new-path
 source vendor/eve/src/eve/vec.cljc
 span sha256:c7e66d643a80cf277ff2e985ffcc7eba4462b73d233917ab3b00c99e59a6a777 212
-module meta meta.wasm sha256:4f1962ef020629131244310cf720cba913cd2d242224cd76d3d504917c9bac36 824 kind=0
+module meta meta.wasm sha256:b20eb1a6e82dd4ef5be67ef0677355e665f22725d5927c4c1548ef4e91f23165 808 kind=0
 module fn fn.wasm sha256:6ac73025eddae64e92e1a91cda6546a1e614a041ae76aadcf92586d1e5aea0ae 8779 kind=1 arity=67
 leaf meta 0 "eve.vec/new-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/new-path" ["sio" "shift" "leaf-offset"] [1 :if [2 :any "no-axiom vs.core/num-zero?"] [3 :var "leaf-offset"] [4 :let "node-off" [5 :call "eve.vec/alloc-node!" [6 :var "sio"]] [7 :any "op do"]]]]
 cost none :any 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

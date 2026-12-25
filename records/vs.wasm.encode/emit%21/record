@@ -2,18 +2,19 @@ vs-record 1
 name vs.wasm.encode/emit!
 source src/vs/wasm/encode.vs
 span sha256:160423f6f9c7b1b2a58551a215c1c1485b463f4e3a48eab21d167474f0908059 1179
-module fn fn.wasm sha256:ffde7150279caad8b7f80dfdd39103b3f080af3b9e880e8ff5dc4b412a218b07 959 kind=1
+module fn fn.wasm sha256:83ba7973d947e1471387f27533ec317eb6b042f525fd411ea2d73746a6814ed2 977 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.reader/read-string"
 leaf fn 2 "slurp"
-leaf fn 3 "vs.wasm.encode/onedefn"
-leaf fn 4 "spit"
-leaf fn 5 "vs.form-runtime/formNth"
-leaf fn 6 "/"
-leaf fn 7 "name"
-leaf fn 8 "str"
-leaf fn 9 "vs.wasm.encode/__vs-kernel-rowname"
-leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.wasm.encode/onedefn"
+leaf fn 5 "spit"
+leaf fn 6 "vs.form-runtime/formNth"
+leaf fn 7 "/"
+leaf fn 8 "name"
+leaf fn 9 "str"
+leaf fn 10 "vs.wasm.encode/__vs-kernel-rowname"
+leaf fn 11 "vs.core/rt-drop-own"
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/qual
 type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple [:any [:no-summary \"vs.wasm.encode/__vs-rt-strleaf\"]] [:vec [:any [:no-instance :Seqable \"[:tuple [:any [:no-summary \\\"vs.wasm.encode/__vs-rt-strleaf\\\"]] :string]\"]]]]"]]]]]
@@ -21,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/emit!" ["spec"] [1 :let "d" [2 :call "vs.reader/read-string" [3 :any "no-axiom nth"] [4 :const nil]] [5 :let "r" [6 :call "vs.wasm.encode/onedefn" [7 :any "vector-items"]] [8 :let "k" [9 :any "no-axiom nth"] [10 :let "lu__retf1632268890_0" [11 :any "op do"] [12 :any "op do"]]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

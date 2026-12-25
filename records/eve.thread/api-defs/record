@@ -3,10 +3,10 @@ name eve.thread/api-defs
 source vendor/eve/src/eve/thread.cljc
 span sha256:43c101e44132e0b46d664a57808c750e4d674ac7fa093d353e004f28a87b01c5 711
 module meta meta.wasm sha256:1cc8ef92c9b897c01bf22899a738aa85c4db58b0b5300c2d97b07f48020bddb4 447 kind=0
-module meta.1 meta.1.wasm sha256:6415ab4f2cd12fe3765d28e9549a87607e0ffc4a8b72cbad3f80400f77c87e8e 918 kind=0
+module meta.1 meta.1.wasm sha256:a965354d3c1d8077291a6cc79b14941ee2a51644ad1bc96c436ba911f9d504e7 901 kind=0
 module meta.2 meta.2.wasm sha256:1cc8ef92c9b897c01bf22899a738aa85c4db58b0b5300c2d97b07f48020bddb4 447 kind=0
 module meta.3 meta.3.wasm sha256:f4d9555fd8ad212079a91a09675b92c86631b3b8702d7f34f2174157f2a175ed 454 kind=0
-module fn fn.wasm sha256:e55e29c06ce1d56c73bb7e5f9a8e7c3f60fe3d780c71aade4df7ba17175a70a6 1281 kind=1 arity=66
+module fn fn.wasm sha256:d0f6601e9b7de34accfe5c23ef2c031cbcd586e42d048e1c1960660ec725b49b 1273 kind=1 arity=66
 leaf meta 0 "eve.thread/api-defs"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.thread/api-defs"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/api-defs" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -4,7 +4,7 @@ source src/vs/meter/schedule.vs
 span sha256:6b66c244b78529567921fb951b8d809c0338ee9032c47a2a71c1da129c8bf530 1364
 module fn fn.wasm sha256:d7d32658676aac1a51b73eee28374b0180d1df86f4d324a6523d7f09345ca837 3434 kind=1
 module clo-201454234f107fab clo-201454234f107fab.wasm sha256:30c0b00e3ddbd94a85c077e3952c7b9c83b8fa6235c46e0448bce73471aadc19 386 kind=1 cid=clo-201454234f107fab capc=0 argc=2
-module clo-7dc04e9b84573a64 clo-7dc04e9b84573a64.wasm sha256:0114c0b1938dcca6ebfa8aedda5f59d4a3f197c23aad5f20a2852f308cf7ac52 535 kind=1 cid=clo-7dc04e9b84573a64 capc=0 argc=2
+module clo-7dc04e9b84573a64 clo-7dc04e9b84573a64.wasm sha256:e7ac860e69dd7032e70d718bcbeb81cafe0f7c6089fcdac5e2d3a1096936e92b 557 kind=1 cid=clo-7dc04e9b84573a64 capc=0 argc=2
 module clo-6321c3ffdf16de9e clo-6321c3ffdf16de9e.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-6321c3ffdf16de9e capc=0 argc=1
 module clo-f94b347c36e3111e clo-f94b347c36e3111e.wasm sha256:c6ba82f80facb8a56f0d1e9ad07d35dd73d99252ff362e58212ae7bb8ec0b513 462 kind=1 cid=clo-f94b347c36e3111e capc=0 argc=2
 module clo-df1ad76f8e2e9441 clo-df1ad76f8e2e9441.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-df1ad76f8e2e9441 capc=0 argc=1
@@ -57,7 +57,8 @@ leaf clo-201454234f107fab 3 "conj"
 leaf clo-7dc04e9b84573a64 0 "nth"
 leaf clo-7dc04e9b84573a64 1 "clo-6321c3ffdf16de9e"
 leaf clo-7dc04e9b84573a64 2 "vs.meter.schedule/canonical"
-leaf clo-7dc04e9b84573a64 3 "vs.meter.schedule/insert-by"
+leaf clo-7dc04e9b84573a64 3 "vs.core/rt-vec-lit"
+leaf clo-7dc04e9b84573a64 4 "vs.meter.schedule/insert-by"
 leaf clo-6321c3ffdf16de9e 0 "nth"
 leaf clo-f94b347c36e3111e 0 "clo-df1ad76f8e2e9441"
 leaf clo-f94b347c36e3111e 1 "vs.meter.schedule/canonical"
@@ -70,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.meter.schedule/canonical" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom true?"] [6 :const :other] [7 :if [8 :any "no-axiom false?"] [9 :const :other] [10 :if [11 :any "no-axiom keyword?"] [12 :call "vs.meter.schedule/canon-word" [13 :any "no-axiom str"]] [14 :if [15 :any "no-axiom string?"] [16 :any "no-axiom str"] [17 :if [18 :any "no-axiom vs.core/num-integer?"] [19 :any "no-axiom str"] [20 :if [21 :any "no-axiom number?"] [22 :any "op throw"] [23 :if [24 :any "no-axiom map?"] [25 :any "no-axiom str"] [26 :if [27 :any "no-axiom set?"] [28 :any "no-axiom str"] [29 :if [30 :any "no-axiom vector?"] [31 :any "no-axiom str"] [32 :any "op throw"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

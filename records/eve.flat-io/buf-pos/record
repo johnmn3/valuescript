@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/buf-pos
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:da10980096c34207f9dd330ce994df62e6b58742cbca2238437709a811e1801e 48
-module meta meta.wasm sha256:db368d7c99158e44a49b8b746d59941b1e0fa90b5971fd2b0731b2483c4dac2c 799 kind=0
+module meta meta.wasm sha256:fc8635860b50af676befefb12dacf9de02248e415e411fc441133ee03fbb7aca 783 kind=0
 module fn fn.wasm sha256:b46309169680a9f03afab5e70441ffed69b9aad5467afa62574905eaeab969b4 541 kind=1 arity=65
 leaf meta 0 "eve.flat-io/buf-pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-pos" ["w"] [1 :any "no-axiom deref"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

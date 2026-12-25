@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/utf16-units
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:a06952a7693af3fe4ea763002a7ba56b5f4e79ff987984ac64e01dfda002f934 438
-module meta meta.wasm sha256:784d11a7ef795875344bd77c437e9ee71b6da1d53d5726280f0d0c78cc026a8c 885 kind=0
+module meta meta.wasm sha256:77ddaf6859964956fef452dadde857a25760b98d688f3f9ce125a77009cdba3e 869 kind=0
 module fn fn.wasm sha256:a9fb7fb89caab7afa983b5c17da1fcbe31c7dc080d19ce83988e5ad0d34cada4 1176 kind=1 arity=65
 leaf meta 0 "eve.encoding/utf16-units"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/utf16-units" ["s"] [1 :loop [["cs" [2 :any "no-axiom seq"]] ["out" [3 :any "no-axiom transient"]]] [4 :if [5 :var "cs"] [6 :let "cp" [7 :any "no-axiom vs.core/num-int"] [8 :recur [9 :any "no-axiom next"] [10 :if [11 :op ">" ["raw" "raw"] [12 :var "cp"] [13 :const 65535]] [14 :let "v" [15 :op "-" ["raw" "raw"] [16 :var "cp"] [17 :const 65536]] [18 :let "t__tdf988566665_0" [19 :let "t__tdf988566665_1" [20 :var "out"] [21 :let "x__tdf988566665_1" [22 :op "+" ["raw" "raw"] [23 :const 55296] [24 :op "quot" ["raw" "raw"] [25 :var "v"] [26 :const 1024]]] [27 :let "r__tdf988566665_1" [28 :any "no-axiom vs.core/rt-conj-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :var "r__tdf988566665_1"] [32 :any "no-axiom vs.core/prog--conj!--2"]]]]] [33 :let "x__tdf988566665_0" [34 :op "+" ["raw" "raw"] [35 :const 56320] [36 :any "no-axiom vs.core/num-mod"]] [37 :let "r__tdf988566665_0" [38 :any "no-axiom vs.core/rt-conj-door"] [39 :if [40 :any "no-axiom vs.core/rt-same?"] [41 :var "r__tdf988566665_0"] [42 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [43 :let "r__tdf988566665_2" [44 :any "no-axiom vs.core/rt-conj-door"] [45 :if [46 :any "no-axiom vs.core/rt-same?"] [47 :var "r__tdf988566665_2"] [48 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [49 :any "no-axiom persistent!"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

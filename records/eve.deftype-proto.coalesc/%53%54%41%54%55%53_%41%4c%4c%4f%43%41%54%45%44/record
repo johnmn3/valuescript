@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/STATUS_ALLOCATED
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:60abae423091ba19af59b62bd0ded3e68bb300840ee19138c9ea061d8ed8a7d1 32
 module value value.wasm sha256:dbe314cecf21756d7bd35f52286513cd8aef738b48506de039b764f7f3bd0fcc 480 kind=2
-module meta meta.wasm sha256:1e43f248fc730b91a5b01d63735a30fc99ff6941d3500d03954fa0e9f59da777 730 kind=0
+module meta meta.wasm sha256:83dad9137f51d6ab0f3843da0918c0da3b710d82f481153757cf2ec39713a979 720 kind=0
 leaf value 0 "eve.deftype-proto.coalesc/STATUS_ALLOCATED"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.coalesc/STATUS_ALLOCATED"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.coalesc/STATUS_ALLOCATED" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

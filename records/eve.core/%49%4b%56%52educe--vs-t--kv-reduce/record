@@ -7,7 +7,7 @@ module value value.wasm sha256:b4c077bc2f021b68e44e97b2e7c838ac75b8daad228ac4f07
 module meta meta.wasm sha256:d6739bafd4a2dbaefbcf831c8fea117ba875b4940c5cf3af3b906903cb1b54d7 500 kind=0
 module meta.1 meta.1.wasm sha256:a86199708154c3770453ec0b7f3c11dd532df917b6a5cf1f847ca9939760b6c1 597 kind=0
 module meta.2 meta.2.wasm sha256:19b32c43818edc3edf789c5a1d5749eab23b23890a6a0db4e4b29aea5129cb73 544 kind=0
-module meta.3 meta.3.wasm sha256:89faeb826b1dd1a3d38e77a47056db9d01e06f011f83ca02f193fe5e5748be87 764 kind=0
+module meta.3 meta.3.wasm sha256:a9813801abd09a30e83f085a242d51e6047f8ce2674d07c09fe8553eca4049c1 747 kind=0
 leaf value 0 "eve.core/IKVReduce--vs-t--kv-reduce"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/IKVReduce--vs-t--kv-reduce" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

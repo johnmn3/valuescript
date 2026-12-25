@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/store!
 source vendor/eve/src/eve/tally.cljc
 span sha256:2c95bb1c9e9df713734691bb373f6e12f39ba3b17b62a34b063f8a7343f59bc2 638
-module meta meta.wasm sha256:dd200561546b8f387d1af34011f61fb157aa4dc3ae5e2b44d03bc5ff69ddd822 1157 kind=0
+module meta meta.wasm sha256:6f4e1d36dadcfb334139cabfc1b31c576c7eabbb757ea41b7d806624ea7e7dd2 1140 kind=0
 module fn fn.wasm sha256:603a28694d689754620fe17d756c2d80dcb9037335920652fd1c20a92c09091a 8452 kind=1 arity=69
 leaf meta 0 "eve.tally/store!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -73,4 +73,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/store!" ["sio" "c" "old" "new" "kind"] [1 :if [2 :any "no-axiom not"] [3 :any "op do"] [4 :const nil]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

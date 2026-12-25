@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/jlog-path
 source vendor/eve/src/eve/atom.cljc
 span sha256:0cea58a462b410bca523514abb593bd0c55395e53a79b5dc3f99e24077777451 53
-module meta meta.wasm sha256:bccb0a82524a4a858a1af3a94911d9eedf210ccf6d040306a53a4f9847760d82 796 kind=0
+module meta meta.wasm sha256:5af4f2b5b123cb3112b83bce3094ec498c12eed6fb90de1a29875e89f702b61a 779 kind=0
 module fn fn.wasm sha256:c992795063b4bd17a18cb0c4681f04249a916360a4492c509be86b109425347a 519 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-path" ["base-path"] [1 :let "a__sdf823542712_0" [2 :var "base-path"] [3 :let "b__sdf823542712_0" [4 :const :other] [5 :any "str of other than a text and a raw number"]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

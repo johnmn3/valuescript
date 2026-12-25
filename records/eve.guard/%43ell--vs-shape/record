@@ -5,8 +5,8 @@ span sha256:4ae96bcca8bc869c31ec4cd9153814428ba977de76a2ff605bd44b09b11a2f50 29
 order 1
 module value value.wasm sha256:6aa5c1a47cc0f15230838810b8704e9f5978a616c090af5a78cefe7461a7684a 583 kind=2
 module meta meta.wasm sha256:81edf606da27984f3fe459f3a4aab815f795b05a538b48f0d9f9e1f497d7e7ae 489 kind=0
-module meta.1 meta.1.wasm sha256:3725529b7000da80d443865c6c65293b6ab8fda7624e124644b4a8cfdfe0817a 758 kind=0
-module meta.2 meta.2.wasm sha256:fcb6793309895582edbe884ef7bc9fa649f9ce8f3a8778e51cda97ed2f16edcd 746 kind=0
+module meta.1 meta.1.wasm sha256:e2c17c076c97e3ec2d9cc93cc45e48c6ea635441cfdf82c5f378a5f8d4f98b45 741 kind=0
+module meta.2 meta.2.wasm sha256:fb4aae4108581d992895617007b86713e21ed351a6bb3253372ff3e1a4b96c2b 729 kind=0
 leaf value 0 "eve.guard/Cell--vs-shape"
 leaf value 1 "eve.guard/Cell"
 leaf value 2 "open?"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.guard/Cell--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

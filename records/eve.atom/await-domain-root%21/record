@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/await-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5b125cc23b8ca03e210d6113a5cc2f1dcb655f67cba95a1c1e4c361f763795bc 874
-module meta meta.wasm sha256:8d42a6e0e6790de9c4b2a5568e64c287ff6cd6e0282e1c4cf426fb72f14bafac 1076 kind=0
-module fn fn.wasm sha256:bc6e3a1e0a1b6993376f736992b7ff868e13d212be6658f24fd319cf147a9c53 1566 kind=1 arity=66
+module meta meta.wasm sha256:536c7f143fec2c6faefb9391bf12f72757d8d73d9c918682710c1b3c193510fb 1059 kind=0
+module fn fn.wasm sha256:155ddd458f1aa8e60bfd4f55a90c2c8ee13ea4ab6872d0e168e7579637bf87a2 1556 kind=1 arity=66
 leaf meta 0 "eve.atom/await-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/await-domain-root!" ["root-r" "base-path"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "magic" [6 :call "eve.mem/-load-i32" [7 :var "root-r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom =="] [11 :const nil] [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :if [16 :op ">" ["raw" "raw"] [17 :op "-" ["raw" "raw"] [18 :call "eve.process/now-ms"] [19 :var "t0"]] [20 :any "op var"]] [21 :any "op throw"] [22 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

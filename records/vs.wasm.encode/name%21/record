@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/name!
 source src/vs/wasm/encode.vs
 span sha256:afe0f1160fe63a885c587a39bcece50bc127be49ceab5801496c99ba27765f2e 1188
-module fn fn.wasm sha256:6fc03cc4f6751451ca6bdcf7f1a12f87a5bda0733ca7dcabf818354164e4dd4d 2010 kind=1
+module fn fn.wasm sha256:4dab6311da116c665f39916002d467733a29db0f5ae6165265d0136961859806 2004 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-uleb"
 leaf fn 2 "vs.core/rt-str-byte-at"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/name!" ["mb" "s"] [1 :let "n" [2 :any "no-axiom count"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

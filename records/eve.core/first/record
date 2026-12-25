@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/first
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c5b75b86d89babdf75c7a13c5f992a3fb2b6864101bb925703db5533f7764727 51
-module meta meta.wasm sha256:15979b688df9ebe8b0178aa7319a081d6e846870d3ca0cd3b8cba97c76420f62 720 kind=0
+module meta meta.wasm sha256:3ea4dd595defacb3979e43f60b805e9559108950e3828e312ac3e54840ad94cb 704 kind=0
 module value value.wasm sha256:d692fa61aa89341865057a129c823511d1ddbfba5a8799d662e2d26882ae06be 506 kind=2
-module meta.1 meta.1.wasm sha256:5d0026980cfcdc39f5b88d62eec2869ddc235a38f55e41567e545e514df0ed6b 677 kind=0
+module meta.1 meta.1.wasm sha256:f9ad89b9b0f5b2ea8b96b492086ed76311d01efb40449d86299557830e57b875 667 kind=0
 module fn fn.wasm sha256:98748e26e8b0a4efda5c60cabcc6bdb9858b03c3fac3baca373ceea8105be072 798 kind=1 arity=65
 leaf meta 0 "eve.core/first"
 leaf meta 1 "vs.core/rt-var-of"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/first" ["coll"] [1 :any "no-axiom clojure.core/first"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

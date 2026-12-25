@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wclo-uniform-functypes
 source src/vs/jit_wasm.vs
 span sha256:5e5e56404774a0c61710fb087b6657966b414fd7b11c19dc4a00046c5546f3ec 144
-module fn fn.wasm sha256:e517f5dd1978bb783a220c2e2c2148a8fbdf07893db9d9e56fbe17c011c6f571 629 kind=1
+module fn fn.wasm sha256:2bbb9cfc2a35d44a5ed9089607c8d80dba8907fdda75197ac8aff1b7a207adef 627 kind=1
 leaf fn 0 "vs.jit-wasm/w5-vec-fill"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "vs.jit-wasm/-vconj"
@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/wclo-uniform-functypes" ["maxar"] [1 :loop [["k" [2 :const 0]] ["out" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <="] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/-vconj" [9 :var "out"] [10 :any "vector-items"]]] [11 :var "out"]]]]
 cost none :any 5
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

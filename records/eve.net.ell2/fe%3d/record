@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/fe=
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:e7c9b24a3e372df5d7cbcd247e0071397e63474b23d382aff50ca4d9d3539287 54
-module meta meta.wasm sha256:64230daa2be328b20d4c109f4287fbd77a0564af4df050192b80f02790285b82 737 kind=0
+module meta meta.wasm sha256:573a5bd41b6e23ae19f4d6502ab7fc133afdb8e76c65f117d8557254a31f9d60 720 kind=0
 module fn fn.wasm sha256:01f0ea343d99fa3fc8f4d46d6152b2f7abbae057fffe8b999669d67b6167831c 545 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/fe="
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ell2/fe=" ["a" "b"] [1 :any "no-axiom vs.core/num-equals"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

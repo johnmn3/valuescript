@@ -2,22 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-ident-opd
 source src/vs/wasm/backend.vs
 span sha256:7e2521d1d37a0555aa88b051e39f87e6c53745ea38ea4f300de06ed91c7c1bf5 191
-module fn fn.wasm sha256:91cdb6c4373980310cd8e9c83e2bedde995edcf6a7a91a28b3f8b4e21c57ecf7 797 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 3 "vs.wasm.backend/d-ah-hook"
-leaf fn 4 "vs.compiler-utils/pair-form"
-leaf fn 5 "vs.wasm.backend/rt-pos-link"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-double"
-inline vs.jit-wasm/call-arg
+module fn fn.wasm sha256:63c4ebf3ed57319eca9ba06c367d81857a67d96e90222caa1a334f563987f5e4 602 kind=1
+leaf fn 0 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 1 "vs.wasm.backend/d-ah-hook"
+leaf fn 2 "vs.compiler-utils/pair-form"
+leaf fn 3 "vs.wasm.backend/rt-pos-link"
 inline vs.wasm.backend/d-emit-typed
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] :long [:or :nil t2]] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
-typed 0 any,any,long,any>any fn$t0
-typed 1 any,any,double,any>any fn$t1
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] :long [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair-form"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-ident-opd" ["cx" "test" "i" "env"] [1 :call "vs.compiler-utils/pair-form" [2 :call "vs.wasm.backend/d-emit-typed" [3 :var "cx"] [4 :call "vs.jit-wasm/call-arg" [5 :var "test"] [6 :var "i"]] [7 :var "env"]]]]
 cost none :callee 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

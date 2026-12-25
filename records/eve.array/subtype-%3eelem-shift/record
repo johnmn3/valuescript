@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/subtype->elem-shift
 source vendor/eve/src/eve/array.cljc
 span sha256:3a38731221d6dd72a1875c694beca6f2f916b2f2444cc1f1a29b7ac41b719749 240
-module meta meta.wasm sha256:11635d7f3ac9d9165033c5d8c9719aacaee7280c500eee4c807863e8abfc300a 844 kind=0
+module meta meta.wasm sha256:61000aa7cf0f862e10bfcde6d7462858ac5a684632473f8343a64a14c07c25a8 828 kind=0
 module fn fn.wasm sha256:081322692a2e31b50b2c764562a5946f03fa045fced513701a54002d3c4b1e19 4296 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->elem-shift"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/subtype->elem-shift" ["code"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :let "or__0" [5 :any "no-axiom vs.core/num-equals"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :any "no-axiom vs.core/num-equals"] [11 :if [12 :var "or__1"] [13 :var "or__1"] [14 :any "no-axiom vs.core/num-equals"]]]]] [15 :const 0] [16 :if [17 :let "or__0'1" [18 :any "no-axiom vs.core/num-equals"] [19 :if [20 :var "or__0'1"] [21 :var "or__0'1"] [22 :any "no-axiom vs.core/num-equals"]]] [23 :const 1] [24 :if [25 :let "or__0'2" [26 :any "no-axiom vs.core/num-equals"] [27 :if [28 :var "or__0'2"] [29 :var "or__0'2"] [30 :let "or__1'1" [31 :any "no-axiom vs.core/num-equals"] [32 :if [33 :var "or__1'1"] [34 :var "or__1'1"] [35 :any "no-axiom vs.core/num-equals"]]]]] [36 :const 2] [37 :if [38 :any "no-axiom vs.core/num-equals"] [39 :const 3] [40 :any "op throw"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -6,7 +6,7 @@ module value value.wasm sha256:4b753177449d28967d984500e08c4ca9987f064c82a8916d8
 module meta meta.wasm sha256:bbed0c254c288a73a3bd0c3955e4e5ceb811c8e2779523647d7c63e8eb614cc7 487 kind=0
 module value.1 value.1.wasm sha256:c21f892bdc1a4881a1b1fe03322bcbaac5b72a5c5c0290e1b7d0c346a8bfaa5d 532 kind=2 fname=eve.jlog%2fsstate-off__zhcap
 module meta.1 meta.1.wasm sha256:92dbfde419525cc86f265b5195b2122a38a435ec3dbe62582b9a9a10d652e859 491 kind=0
-module meta.2 meta.2.wasm sha256:cc936a41dbeb2a997d25697c5cfca5314ae52a7362a097f56f9200a531811c6c 1590 kind=0
+module meta.2 meta.2.wasm sha256:985c3637b3f7d8d49434b350a16e838f22035f46764ecb1bbee7041788695dfc 1574 kind=0
 leaf value 0 "eve.jlog/handle__zhcap"
 leaf value 1 "eve.jlog/handle"
 leaf value 2 "vs.core/rt-var-of-fn"
@@ -62,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/handle__zhcap" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

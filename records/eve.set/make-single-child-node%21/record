@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/make-single-child-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:9c42547264e7209f39b0d7d7be0e3dad2c661a0f75cbc65081ef01a976fa1bc5 406
-module meta meta.wasm sha256:5a4f58f0be94424ceda8ebd2a95cd142a5f70d006ca7af33eb6f6e5a7ddcf4d7 854 kind=0
+module meta meta.wasm sha256:9fff0989af0796cc6771de6d289b818402823ea85436aee49aa0bfd23b2a3bf7 838 kind=0
 module fn fn.wasm sha256:d8993bf58af6adb9a431706344a97c81744559f867252ca975feec3e1b83ea07 13411 kind=1 arity=67
 leaf meta 0 "eve.set/make-single-child-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/make-single-child-node!" ["sio" "node-bm" "child-off"] [1 :let "node-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :op "+" ["box" "box"] [5 :any "op var"] [6 :const 4]]] [7 :any "op do"]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

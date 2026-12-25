@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/array-subtype+bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:ee79ae12117a3ccef0e50bf8f438629223823dcc53b50983c9d2fd0a24ef11dc 34
-module meta meta.wasm sha256:6db1c1ba2cb4b4a40c26577c267ecb85c0fa77018ac899dbc47f0f9b5d9f60fc 756 kind=0
+module meta meta.wasm sha256:37492b6bf583310fba6078904a8e525af8bf6299aae60f4ecf2bd38fff1a94f5 740 kind=0
 module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 arity=65
 leaf meta 0 "eve.encoding/array-subtype+bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

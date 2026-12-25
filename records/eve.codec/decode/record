@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/decode
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:a527e3c56d46d18ea4871a69748c15b8f6320b029fc8cd9adaf40963e4b1039f 127
-module meta meta.wasm sha256:ff069a89c3f9c952e3b592da142386909d40cba299640f1358e8def8cdc27a2a 855 kind=0
+module meta meta.wasm sha256:de5a32ff82b483cf3f044a3fdf762352141946513fc468cd4089c2b686f94443 839 kind=0
 module fn fn.wasm sha256:99c73da21eee198d4534e331667d3a7863399f37bc788c6c88232af9b3187090 502 kind=1 arity=66
 leaf meta 0 "eve.codec/decode"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/decode" ["sio" "bs"] [1 :call "eve.codec/eve-bytes->value" [2 :var "bs"] [3 :var "sio"] [4 :const nil]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

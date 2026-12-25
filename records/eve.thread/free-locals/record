@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread/free-locals
 source vendor/eve/src/eve/thread.cljc
 span sha256:96698275b51175273cd364025247289a79ca1355e69a5ba0f97648f519fd08e7 712
-module meta meta.wasm sha256:d6a2c6de563433eae3abd65cdd36daab7e3515c620ff226e1b3823ac3375c1ce 1381 kind=0
+module meta meta.wasm sha256:2a59252bd4e99feca6e1d686cc09f46440ea1acc7f25083f945264c2cd8e84c4 1364 kind=0
 module fn fn.wasm sha256:1cf46819d6eb8fd29218a6417da262cb3a4a5012b690b116adca01a01987b754 836 kind=1 arity=66
 leaf meta 0 "eve.thread/free-locals"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/free-locals" ["env" "body"] [1 :let "syms" [2 :call "eve.thread/body-symbols" [3 :var "body"]] [4 :any "no-axiom vec"]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

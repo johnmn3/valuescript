@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/slice
 source vendor/eve/src/eve/bin.cljc
 span sha256:5a4f26fd3fe225fbb6cdf053cf88d66742342125780a1163838407e4ceb6cff8 449
-module meta meta.wasm sha256:36bbb4325903574341c43413225e37582b863959f3c93c33f54bdfee4df3e11c 1021 kind=0
+module meta meta.wasm sha256:3b94f9fa435f8fe042c6beb0279e39ce75bdc727e566f6743ef34eaad4b23b9f 993 kind=0
 module fn fn.wasm sha256:c8ea75c87a93efc49c84acc95eb58573960243cde22b7bb19fe06708f444a411 685 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:0584c510f129e2774f3e000659ba7493231a956626367dcfe928cefb03370d39 4071 kind=1 arity=67
 leaf meta 0 "eve.bin/slice"
@@ -22,8 +22,8 @@ leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01from"
-leaf meta 17 "\x01to"
-leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x01to"
 leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/slice" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

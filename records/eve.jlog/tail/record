@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/tail
 source vendor/eve/src/eve/jlog.cljc
 span sha256:ab6d678b7da5be1a23097609cab1332fa71ab07352675257d0d7d34f0c78966c 126
-module meta meta.wasm sha256:537c80bf5faa32158c2598018b058a48367ef949626f12e238dfeaa3abb40a56 842 kind=0
+module meta meta.wasm sha256:b333e471010ab65f52bae77ffeb50fce963833647925147f87e5b1d8c3fd8974 826 kind=0
 module fn fn.wasm sha256:b4345c5e245dd58ac84239a6c19dfd97c2441ccc665b1be5de6d22728564bd20 941 kind=1 arity=66
 leaf meta 0 "eve.jlog/tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/tail" ["log" "k"] [1 :call "eve.mem/-load-i32" [2 :let "r__gdf698593001_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf698593001_0"]]] [8 :call "eve.jlog/tail-off" [9 :var "k"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

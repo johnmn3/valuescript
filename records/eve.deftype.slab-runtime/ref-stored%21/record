@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype.slab-runtime/ref-stored!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:88b77f3137a5c030bcc60a92401faaa13c81c21fc1f585a982643c6dfc1d7420 293
-module meta meta.wasm sha256:dab447801e0aeed8e41cf531b0f4133d90a76c06b3706fd5cb667e44c85779fa 1081 kind=0
+module meta meta.wasm sha256:ec801cb70e31e815deeb619de7043c6c2b72694968503eff6219546446ac2326 1064 kind=0
 module fn fn.wasm sha256:592c0c259a24be56bc840dbbb2013198ceee05c29242830cdd9f26fec381c7db 614 kind=1 arity=69
 leaf meta 0 "eve.deftype.slab-runtime/ref-stored!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype.slab-runtime/ref-stored!" ["sio" "inst" "old" "new" "kind"] [1 :call "eve.tally/store!" [2 :var "sio"] [3 :var "inst"] [4 :var "old"] [5 :var "new"] [6 :var "kind"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

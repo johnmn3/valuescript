@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-scan
 source src/vs/core.vs
 span sha256:9c0774c82906905e6b90a9ff55d9a061f7e13411532d171b68e95cf5ed22a203 864
-module fn fn.wasm sha256:7cc5337661f56effdbda6357d134f633029ce73c31043a29a96bff41d17aa2bc 2467 kind=1
+module fn fn.wasm sha256:16dc29ee6b4f45678031526a073eaa448b05655e4c71b7828fc57a377f83eaff 2481 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "~"
@@ -26,12 +26,13 @@ leaf fn 19 "]"
 leaf fn 20 "}"
 leaf fn 21 ")"
 leaf fn 22 ">"
-leaf fn 23 ";"
-leaf fn 24 "vs.core/rt-vconj"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 ";"
+leaf fn 25 "vs.core/rt-vconj"
 inline vs.core/prog-h-throwable
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/rt-str-find"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vec0"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-clf-scan" ["f" "i"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :loop [["i'1" [4 :var "i"]] ["depth" [5 :const 0]] ["seps" [6 :any "no-axiom vs.core/rt-vec0"]]] [7 :let "t" [8 :any "no-axiom vs.core/rt-str-find"] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :any "op throw"] [12 :let "d" [13 :any "no-axiom vs.core/prog-h-clf-dir"] [14 :let "ch" [15 :any "no-axiom vs.core/rt-seqat"] [16 :let "nx" [17 :any "no-axiom vs.core/rt-seqat"] [18 :if [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :if [26 :any "no-axiom ="] [27 :const :other] [28 :any "no-axiom ="]]]] [29 :recur [30 :var "nx"] [31 :any "no-axiom +"] [32 :var "seps"]] [33 :if [34 :if [35 :any "no-axiom ="] [36 :const :other] [37 :if [38 :any "no-axiom ="] [39 :const :other] [40 :if [41 :any "no-axiom ="] [42 :const :other] [43 :any "no-axiom ="]]]] [44 :if [45 :any "no-axiom ="] [46 :any "vector-items"] [47 :recur [48 :var "nx"] [49 :any "no-axiom -"] [50 :var "seps"]]] [51 :if [52 :if [53 :any "no-axiom ="] [54 :any "no-axiom ="] [55 :const :other]] [56 :recur [57 :var "nx"] [58 :var "depth"] [59 :any "no-axiom vs.core/rt-vconj"]] [60 :recur [61 :var "nx"] [62 :var "depth"] [63 :var "seps"]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

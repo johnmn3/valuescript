@@ -3,7 +3,7 @@ name eve.codec/TAG-SYMBOL-SHORT
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:6b8d55ac37f6269c8865e029199584f7fa2cb2e0f17ab84f270d5da6e0b7e48d 64
 module value value.wasm sha256:ab626e4b64d23b93f2c026a1d9986dec2578f5a91f12857b7d5272c6a0db22aa 491 kind=2
-module meta meta.wasm sha256:50d1ad6f192d64432f66dd59ab766e30ef5c1e2a9683ab15fe6ebdcd9a24b108 723 kind=0
+module meta meta.wasm sha256:014163cc0adc1d66ff4ae30203701f9ce351e1df6c81a4490f1bcec4030c0ecc 713 kind=0
 leaf value 0 "eve.codec/TAG-SYMBOL-SHORT"
 leaf value 1 "vs.core/num-ubyte"
 leaf value 2 "vs.core/rt-def-set!"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/TAG-SYMBOL-SHORT" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

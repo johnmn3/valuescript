@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/invoke*
 source src/vs/interop.vs
 span sha256:01a3bf5c14841f25f32acae7e20f0c5ad0f7a14f8221d2f55ad9d39a85ff11c5 1675
-module fn fn.wasm sha256:d2ff6509361f41abf43ed20f5f723d5f7da2fac71210b83522d8df5bc9ad7f28 3300 kind=1 arity=67
+module fn fn.wasm sha256:2db97c7a8e1aaab27b8c0539d0f0c25727ec40cd3b8b037bc53de4a136038b8f 3320 kind=1 arity=67
 leaf fn 0 "Cannot invoke \""
 leaf fn 1 "()\" because the receiver is null"
 leaf fn 2 "str"
@@ -47,9 +47,10 @@ leaf fn 40 " args for class "
 leaf fn 41 "vs.interop/-call-method"
 leaf fn 42 "vs.interop/-calls"
 leaf fn 43 "assoc-in"
+leaf fn 44 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2]] [:fn [[[:or :nil t0] :string t1] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/invoke*" ["obj" "mname" "args"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :let "cn" [7 :call "vs.interop/class-name-of" [8 :var "obj"]] [9 :let "k" [10 :any "no-axiom str"] [11 :let "f0" [12 :call "vs.interop/-find-method-k" [13 :var "k"] [14 :var "cn"] [15 :var "mname"]] [16 :let "f" [17 :let "or__0" [18 :var "f0"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "vs.interop/object-method" [23 :var "obj"] [24 :var "mname"] [25 :var "args"]]]] [26 :if [27 :any "no-axiom nil?"] [28 :let "h" [29 :any "no-axiom vs.core/rt-var-find"] [30 :let "pf" [31 :if [32 :any "no-axiom nil?"] [33 :const nil] [34 :any "op call"]] [35 :if [36 :any "no-axiom nil?"] [37 :let "fv" [38 :if [39 :any "no-axiom ="] [40 :call "vs.interop/-instance-field" [41 :var "obj"] [42 :var "mname"]] [43 :const :other]] [44 :if [45 :any "no-axiom ="] [46 :call "vs.interop/-no-method!" [47 :var "mname"] [48 :var "cn"] [49 :var "args"]] [50 :var "fv"]]] [51 :call "vs.interop/-call-method" [52 :var "pf"] [53 :var "obj"] [54 :var "mname"] [55 :var "cn"] [56 :var "args"] [57 :var "k"]]]]] [58 :let "r" [59 :call "vs.interop/-call-method" [60 :var "f"] [61 :var "obj"] [62 :var "mname"] [63 :var "cn"] [64 :var "args"] [65 :var "k"]] [66 :any "op do"]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

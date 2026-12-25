@@ -3,7 +3,7 @@ name vaeve.deftype-proto.macros/host-deftype
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:2274459287e68d5d6204d50073110af5542bc20d25f98bebe41aa006156854fb 1485
 module meta meta.wasm sha256:8886f86d2dcd1754a4515d758e1ca509f85d3c05aa13323048ab9a0fb156cf3b 561 kind=0
-module meta.1 meta.1.wasm sha256:ba511b82a9a673bfbbe0cce76aa78ce702f02203a5eb9ab5b9d5e1694953ed14 2036 kind=0
+module meta.1 meta.1.wasm sha256:7a441fb68d9c2706377bfea8c7dc4827063d5d2caa8aa8bb445d2338ad9061c9 2020 kind=0
 module meta.2 meta.2.wasm sha256:8886f86d2dcd1754a4515d758e1ca509f85d3c05aa13323048ab9a0fb156cf3b 561 kind=0
 module meta.3 meta.3.wasm sha256:37b5af611568b42b3547d4df40830f34bccd92b623c423cb73af1791bc855d19 472 kind=0
 leaf meta 0 "\x01vaeve.deftype-proto.macros/host-deftype"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.macros/host-deftype" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

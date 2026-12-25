@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/finish-loop!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:93f5d76782578d6a69c104d4293a870a65b0cae40e136e8b49b7766e48046740 712
-module meta meta.wasm sha256:a2a3e4091a6228ecf836812d06b1e7683d493534b096a27b868d4b63a0af08d1 1259 kind=0
-module fn fn.wasm sha256:bca9d3b0a90d9b6cea95b483d0494a1ec6b343f7e1d778ccc72020c8fd261ca7 3944 kind=1 arity=64
+module meta meta.wasm sha256:3e773e95076b2dd817128a5bb800910b7a21a2ec4b9d0d44a12a7c68e4d611a6 1243 kind=0
+module fn fn.wasm sha256:56da5aaf69b028a5948030f146165d926924114153f38269b06492633c2a4fa3 3934 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/finish-loop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/finish-loop!" [] [1 :if [2 :any "no-axiom seq"] [3 :any "op do"] [4 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -3,7 +3,7 @@ name eve.digest/CACHE_SIZE
 source vendor/eve/src/eve/digest.cljc
 span sha256:f0684b1d0a0ce5ef57b98465810e40ab5df46a434f6ec2b199164ed3c7d73ab8 27
 module value value.wasm sha256:6afca7ff02d4ca78cf33fc006216682cd4f298bb3f1d19d4dab059d07c6b9a7e 459 kind=2
-module meta meta.wasm sha256:4f898f48e8f6b7bda78f383537f3e497f3b3b9b8bf4b7a075b4f2b4ff232053c 688 kind=0
+module meta meta.wasm sha256:5b5e13c48bbc03baf748acef9025a53942338549bc420ac81a3d7c69d98ad6fc 678 kind=0
 leaf value 0 "eve.digest/CACHE_SIZE"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.digest/CACHE_SIZE"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.digest/CACHE_SIZE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

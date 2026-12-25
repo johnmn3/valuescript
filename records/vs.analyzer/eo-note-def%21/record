@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-note-def!
 source src/vs/analyzer.vs
 span sha256:95ea9ed177555e3bab3357cc0f56e4131277be1be56c3ae2ab75f983704cbbc1 356
-module fn fn.wasm sha256:448ce90f23483700f1d445fce74705e42356e4f3525c9d940ae9852ebc613bc6 3390 kind=1
+module fn fn.wasm sha256:360e74d8c4d969d74f5e95139a5fce7a359029db34b8a56bb320df6be98158dc 3386 kind=1
 leaf fn 0 "vs.analyzer/eo-ns"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-note-def!" ["qualified" "name-sym" "dmeta" "init" "ns"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

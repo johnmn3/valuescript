@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-generalize-at
 source src/vs/analyzer.vs
 span sha256:4e2cd3c6d6749650fd17e908a3ccde661b41d8930f9553549da0a9799bb501ee 3136
-module fn fn.wasm sha256:1c3bdb5fb292d52d47a3b2bafed101a247c2c9db350978e8dff78f8fa021a154 8140 kind=1
+module fn fn.wasm sha256:c0fa427b020a18178343f71be70528db42714e9aa66270714d83f752d391fd51 8285 kind=1
 leaf fn 0 "vs.analyzer/ty-gz-trie"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,29 +24,32 @@ leaf fn 17 "vs.core/rt-supersede"
 leaf fn 18 "vs.analyzer/ty-gz-scheme"
 leaf fn 19 "vs.analyzer/ty-gz-dedupe"
 leaf fn 20 "vs.analyzer/ty-gz-occ"
-leaf fn 21 "vs.analyzer/ty-live-mode"
-leaf fn 22 "vs.analyzer/ty-exact-mode"
-leaf fn 23 "VS_TYPES_EXACT"
-leaf fn 24 "System/getenv"
-leaf fn 25 "1"
-leaf fn 26 "VS_TYPES_LIVE"
-leaf fn 27 "vs.analyzer/ty-gz-live-ix"
-leaf fn 28 "conj"
-leaf fn 29 "identity"
-leaf fn 30 "vs.analyzer/ty-gz-levels"
-leaf fn 31 "vs.analyzer/ty-gz-kept"
-leaf fn 32 "vs.analyzer/ty-gz-amb"
-leaf fn 33 "get"
-leaf fn 34 "vs.analyzer/ty-gz-asc-of"
-leaf fn 35 "vs.analyzer/ty-settle!"
-leaf fn 36 "vs.analyzer/ty-settled"
-leaf fn 37 "vs.analyzer/ty-ss"
-leaf fn 38 "vs.analyzer/ty-sub"
-leaf fn 39 "vs.analyzer/ty-preds"
-leaf fn 40 "vs.analyzer/ty-pend"
-leaf fn 41 "vs.core/rt-vec-lit"
-leaf fn 42 "vs.core/rt-drop-own"
-leaf fn 43 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 22 "vs.analyzer/ty-live-mode"
+leaf fn 23 "vs.analyzer/ty-exact-mode"
+leaf fn 24 "VS_TYPES_EXACT"
+leaf fn 25 "System/getenv"
+leaf fn 26 "1"
+leaf fn 27 "VS_TYPES_LIVE"
+leaf fn 28 "vs.analyzer/ty-gz-live-ix"
+leaf fn 29 "conj"
+leaf fn 30 "identity"
+leaf fn 31 "vs.analyzer/ty-gz-levels"
+leaf fn 32 "vs.analyzer/ty-gz-kept"
+leaf fn 33 "vs.analyzer/ty-gz-amb"
+leaf fn 34 "get"
+leaf fn 35 "vs.analyzer/ty-gz-asc-of"
+leaf fn 36 "vs.core/rt-ds-lit"
+leaf fn 37 "vs.core/rt-ds-put"
+leaf fn 38 "vs.core/rt-vec-ds"
+leaf fn 39 "vs.analyzer/ty-settle!"
+leaf fn 40 "vs.analyzer/ty-settled"
+leaf fn 41 "vs.analyzer/ty-ss"
+leaf fn 42 "vs.analyzer/ty-sub"
+leaf fn 43 "vs.analyzer/ty-preds"
+leaf fn 44 "vs.analyzer/ty-pend"
+leaf fn 45 "vs.core/rt-drop-own"
+leaf fn 46 "vs.core/rt-lng-bits"
 inline vs.analyzer/ty-gz-asc
 inline vs.analyzer/ty-gz-body-levels
 inline vs.analyzer/ty-gz-kid-bv
@@ -62,4 +65,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-generalize-at" ["at" "body" "final"] [1 :let "nd" [2 :any "no-axiom nth"] [3 :let "bvars" [4 :call "vs.analyzer/ty-vars-walk" [5 :var "body"] [6 :op "vector" []]] [7 :let "hit" [8 :call "vs.analyzer/ty-gz-kid-bv" [9 :any "no-axiom nth"] [10 :var "bvars"]] [11 :if [12 :any "no-axiom some?"] [13 :let "dd" [14 :any "no-axiom nth"] [15 :let "kept" [16 :any "no-axiom nth"] [17 :let "amb" [18 :any "no-axiom nth"] [19 :let "child" [20 :any "no-axiom nth"] [21 :if [22 :any "no-axiom <"] [23 :let "c" [24 :any "no-axiom nth"] [25 :any "op do"]] [26 :if [27 :any "no-axiom <"] [28 :any "op do"] [29 :call "vs.analyzer/ty-gz-scheme" [30 :any "no-axiom nth"] [31 :any "no-axiom nth"] [32 :var "kept"] [33 :call "vs.analyzer/ty-gz-body-levels" [34 :var "bvars"]] [35 :var "bvars"] [36 :var "body"]]]]]]]] [37 :let "dd'1" [38 :if [39 :any "no-axiom nil?"] [40 :call "vs.analyzer/ty-gz-dedupe" [41 :any "no-axiom nth"] [42 :any "no-axiom nth"]] [43 :any "no-axiom nth"]] [44 :let "ps0" [45 :any "no-axiom nth"] [46 :let "vss" [47 :any "no-axiom nth"] [48 :let "occ" [49 :if [50 :any "no-axiom nil?"] [51 :call "vs.analyzer/ty-gz-occ" [52 :var "vss"]] [53 :any "no-axiom nth"]] [54 :let "_" [55 :if [56 :any "no-axiom nil?"] [57 :any "no-axiom reset!"] [58 :const nil]] [59 :let "lx0" [60 :if [61 :call "vs.analyzer/ty-live?"] [62 :call "vs.analyzer/ty-gz-live-ix" [63 :var "dd'1"] [64 :var "bvars"]] [65 :const nil]] [66 :let "lx" [67 :if [68 :any "no-axiom nil?"] [69 :const nil] [70 :if [71 :any "no-axiom ="] [72 :const nil] [73 :var "lx0"]]] [74 :let "vss1" [75 :if [76 :any "no-axiom nil?"] [77 :var "vss"] [78 :call "vs.analyzer/ty-gz-pick" [79 :var "vss"] [80 :var "lx"]]] [81 :let "lv" [82 :call "vs.analyzer/ty-gz-levels" [83 :var "bvars"] [84 :var "vss1"] [85 :if [86 :any "no-axiom nil?"] [87 :var "occ"] [88 :call "vs.analyzer/ty-gz-occ" [89 :var "vss1"]]]] [90 :let "vl" [91 :any "no-axiom nth"] [92 :let "kept1" [93 :call "vs.analyzer/ty-gz-kept" [94 :any "no-axiom count"] [95 :any "no-axiom nth"]] [96 :let "kept'1" [97 :if [98 :any "no-axiom nil?"] [99 :var "kept1"] [100 :call "vs.analyzer/ty-gz-pick" [101 :var "lx"] [102 :var "kept1"]]] [103 :let "amb'1" [104 :if [105 :var "final"] [106 :call "vs.analyzer/ty-gz-amb" [107 :var "ps0"] [108 :var "kept'1"] [109 :var "vl"] [110 :var "occ"]] [111 :op "vector" []]] [112 :let "lu__retf559596109_0" [113 :if [114 :any "no-axiom <"] [115 :let "ks1" [116 :call "vs.analyzer/ty-gz-asc" [117 :any "no-axiom count"] [118 :any "no-axiom nth"]] [119 :let "ks" [120 :if [121 :any "no-axiom nil?"] [122 :var "ks1"] [123 :call "vs.analyzer/ty-gz-pick" [124 :var "lx"] [125 :var "ks1"]]] [126 :let "as" [127 :call "vs.analyzer/ty-gz-asc-of" [128 :var "ks"] [129 :var "amb'1"]] [130 :let "e" [131 :call "vs.analyzer/ty-gz-kid-ka" [132 :any "no-axiom nth"] [133 :var "ks"] [134 :var "as"]] [135 :if [136 :any "no-axiom some?"] [137 :let "child'1" [138 :any "no-axiom nth"] [139 :let "c'1" [140 :any "no-axiom nth"] [141 :any "op do"]]] [142 :let "c0" [143 :any "no-axiom deref"] [144 :any "op do"]]]]]]] [145 :any "op do"]] [146 :any "op do"]]]]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/other-count
 source vendor/eve/src/eve/vec.cljc
 span sha256:8ea712774bdd5f6c4ddb32bda6f32c89ab41951ef68692dd196d13fb9065f3ab 66
-module meta meta.wasm sha256:a56b88a427fa5acd9c185785fc3d655474efa060f83b28aea385c89c0bf98157 790 kind=0
+module meta meta.wasm sha256:38c43c08a0e69154de151194d63fde78c7ca21d5c04eb43f23f15404935c838a 773 kind=0
 module fn fn.wasm sha256:62e6113fc69b703c03ee71ba1993265c68aff33084c60871104cc7289c6f3432 447 kind=1 arity=65
 leaf meta 0 "eve.vec/other-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/other-count" ["x"] [1 :any "count-receiver"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/array-chunk
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:a8d51e2d058d425fae3368d6c476b7a2fb95679e0ab400caab6d55a1a6849226 114
-module meta meta.wasm sha256:a31bad11ff6a690abffd0e8804cf796cb960d1a28b42060af86cf37e4b633eec 865 kind=0
+module meta meta.wasm sha256:d84eac8965f0fe6accdf26dce0335a8bf7ada25b4187de592b834a46954e92ef 849 kind=0
 module fn fn.wasm sha256:c7b5e966273c1703f1e92a7e17bc587d46f83ff1efeb5d71b5261f446c02f89a 459 kind=1 arity=66
 leaf meta 0 "eve.core/array-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/array-chunk" ["arr" "n"] [1 :any "no-axiom vec"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

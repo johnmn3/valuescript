@@ -1,0 +1,14 @@
+vs-record 1
+name clo-48a6fe1140829640
+source vendor/eve/src/eve/fsync.cljc
+span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
+module clo-48a6fe1140829640 clo-48a6fe1140829640.wasm sha256:99b5d041faed580eca689d66a6a9df93269e63a332a39669221a551c6f03fcaa 870 kind=1 cid=clo-48a6fe1140829640 capc=1 argc=0 arity=65
+leaf clo-48a6fe1140829640 0 "clo-d6637f146e23070e"
+leaf clo-48a6fe1140829640 1 "vs.core/rt-vec-lit"
+leaf clo-48a6fe1140829640 2 "nth"
+leaf clo-48a6fe1140829640 3 "reduce"
+leaf clo-48a6fe1140829640 4 "seq"
+leaf clo-48a6fe1140829640 5 "first"
+leaf clo-48a6fe1140829640 6 "vs.core/num-inc"
+layout value
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

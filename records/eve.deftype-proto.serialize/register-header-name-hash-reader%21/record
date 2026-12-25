@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.serialize/register-header-name-hash-reader!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:036166edc7dd5556778a710879ca9381d85db8d9951ecc58028d266029e69602 148
-module meta meta.wasm sha256:e80d93ab8d6e436355939e41c42bf6db198898f6a219737fc284bb210ffe8923 924 kind=0
+module meta meta.wasm sha256:8594e904fae15d94c8efc2a23f112d6b2e9a52f8c2189325795cd4949b30f80e 908 kind=0
 module fn fn.wasm sha256:0f638d124e08f70403dd98915cb21522162611ddfa1410e76bb66e46dbf1f34d 698 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/register-header-name-hash-reader!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.serialize/register-header-name-hash-reader!" ["f"] [1 :let "r__rdf1490085719_0" [2 :any "no-axiom vs.core/rt-reset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--reset!--2"] [6 :var "r__rdf1490085719_0"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

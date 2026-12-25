@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/a-fn
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:1b0d9b7142a205b2609e24902a2a1aba06e24a2154a09c86024a14a9fa7c2294 52
-module meta meta.wasm sha256:d91d8189a9a94c3bf92ce9a3a4532f266df8479699e7bfd602371324bd9a0c12 792 kind=0
+module meta meta.wasm sha256:79b74717f0128dbb11d9a2c7450e578edc53d9a97c15ed42003a4fe32a5d338f 775 kind=0
 module fn fn.wasm sha256:4f43fa427acad63cf7bfd4e1fd1ca7591e939ab6da060fa2501201906ea43d9c 558 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/a-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/a-fn" ["f"] [1 :if [2 :any "no-axiom symbol?"] [3 :call "eve.thread.task/task-fn" [4 :var "f"]] [5 :var "f"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

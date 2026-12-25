@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Double/toString
 source src/java/lang/Double.vs
 span sha256:70951a795efffdc814c21b47fbd46e599290f955323883ef4394e48f557f77fa 510
-module fn fn.wasm sha256:55bec1f47e787f530bc3972be886eba8ad5d8ec0e49d201b459aba240164441f 6618 kind=1 arity=65
+module fn fn.wasm sha256:0bd214f3852873b34a1325a4fda0930cbda72da9ffdf737e1cc548ece78e08cd 6616 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.Double/toString" ["d"] [1 :let "d'1" [2 :call "java.lang.Number/number-arg!" [3 :var "d"]] [4 :if [5 :any "no-axiom NaN?"] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :if [16 :call "java.lang.Double/neg-zero?" [17 :var "d'1"]] [18 :const :other] [19 :const :other]] [20 :let "neg" [21 :any "no-axiom <"] [22 :let "a" [23 :if [24 :var "neg"] [25 :any "no-axiom -"] [26 :var "d'1"]] [27 :let "vec__0" [28 :call "java.lang.Double/shortest-digits" [29 :var "a"]] [30 :let "digs" [31 :any "no-axiom clojure.core/nth"] [32 :let "e" [33 :any "no-axiom clojure.core/nth"] [34 :let "vec__0'1" [35 :if [36 :let "and__0" [37 :any "no-axiom ="] [38 :if [39 :var "and__0"] [40 :any "no-axiom <"] [41 :var "and__0"]]] [42 :call "java.lang.Double/two-digit-subnormal" [43 :var "a"]] [44 :any "vector-items"]] [45 :let "digs'1" [46 :any "no-axiom clojure.core/nth"] [47 :let "e'1" [48 :any "no-axiom clojure.core/nth"] [49 :call "java.lang.Double/layout" [50 :var "neg"] [51 :var "digs'1"] [52 :var "e'1"]]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

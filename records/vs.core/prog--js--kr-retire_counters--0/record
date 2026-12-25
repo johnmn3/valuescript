@@ -2,13 +2,16 @@ vs-record 1
 name vs.core/prog--js--kr-retire_counters--0
 source src/vs/core.vs
 span sha256:df7066909eb9462a7095497c11e4c04f9d9763ac63d4a1104a9a13e494d64bce 312
-module fn fn.wasm sha256:a771c83e2337ab9b148a3c252c069dbd351b8931e2627b27ddeb0e3dff7312c1 542 kind=1
+module fn fn.wasm sha256:7553456a26caab9630f91a8106a7b9eb972611710f8bde3e7c2f068215b901ac 639 kind=1
 leaf fn 0 "vs.core/rt-kstat-epoch"
 leaf fn 1 "vs.core/rt-kstat-at"
-leaf fn 2 "vs.core/rt-kstat-free"
+leaf fn 2 "vs.core/rt-ds-lit"
+leaf fn 3 "vs.core/rt-ds-put"
+leaf fn 4 "vs.core/rt-vec-ds"
+leaf fn 5 "vs.core/rt-kstat-free"
 type 1 [:fn [[] [:tuple [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--js--kr-retire_counters--0" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-epoch"] [3 :let "v" [4 :any "vector-items"] [5 :any "op do"]]]]
 cost none :any 2
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

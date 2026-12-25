@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/s64
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:a40806369ad2d05906a7779d399832eb8b4503f9f3c51b5d1271f879b73dd2e7 34
-module meta meta.wasm sha256:6c07ee29277b976a0131a92c2ae199a6caa99b8e56205bf217013edea0e1cac0 784 kind=0
-module fn fn.wasm sha256:80515c5455edae20049db19de2b559935777172d39f29538a60531d428ab2cca 2026 kind=1 arity=65
+module meta meta.wasm sha256:b93815f2a8937804012109f2af95c046e71e61fd3522c8adb240f401aff7b1ef 767 kind=0
+module fn fn.wasm sha256:46f61200779e0c3f2e858c31816e857ed5739a3545b4da4b2e5fef679b04719a 2046 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/s64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,11 +28,12 @@ leaf fn 4 "vs.core/prog--nth--2"
 leaf fn 5 "vs.core/num-mul"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "identity"
-leaf fn 8 "vs.core/num-inc"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/num-inc"
 inline eve.net.xxh3/from-le
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2] [:Num t0] [:Num t1]] [:fn [[t0] [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.xxh3/s64" ["o"] [1 :call "eve.net.xxh3/from-le" [2 :any "op var"] [3 :var "o"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zl-conj-head" ["x" "kind" "a" "locals" "ns"] [1 :if [2 :let "or__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom form-vector?"]]] [8 :if [9 :call "vs.analyzer/zl-step?" [10 :var "x"] [11 :var "kind"] [12 :var "a"] [13 :var "locals"] [14 :var "ns"]] [15 :any "no-axiom form-nth"] [16 :let "n" [17 :any "no-axiom form-count"] [18 :loop [["i" [19 :const 0]]] [20 :if [21 :any "no-axiom <"] [22 :let "h" [23 :call "vs.analyzer/zl-conj-head" [24 :any "no-axiom form-nth"] [25 :var "kind"] [26 :var "a"] [27 :var "locals"] [28 :var "ns"]] [29 :if [30 :any "no-axiom nil?"] [31 :recur [32 :any "no-axiom +"]] [33 :var "h"]]] [34 :const nil]]]]] [35 :const nil]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

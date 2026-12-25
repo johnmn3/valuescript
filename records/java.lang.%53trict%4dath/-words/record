@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/-words
 source src/java/lang/StrictMath.vs
 span sha256:5f8c1e846c693b7752d9e0c065b83649d81cb3a0ac66196d89fe4e6301f406ed 1040
-module fn fn.wasm sha256:95501e09cd462625f98196e9498d469c607e6c24fdd623039cbafb8dff7249d9 2383 kind=1 arity=65
+module fn fn.wasm sha256:344bc5f7026c082bb3d77941d2e4252a400a10d490aee13d2c12fa8d69ab5b0d 2377 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "values-equal"
@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.StrictMath/-words" ["x"] [1 :if [2 :any "no-axiom NaN?"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom ="] [6 :if [7 :call "java.lang.StrictMath/-negz?" [8 :var "x"]] [9 :any "vector-items"] [10 :any "vector-items"]] [11 :let "neg" [12 :any "no-axiom <"] [13 :let "a" [14 :if [15 :var "neg"] [16 :any "no-axiom -"] [17 :var "x"]] [18 :let "hl" [19 :if [20 :any "no-axiom ="] [21 :any "vector-items"] [22 :if [23 :any "no-axiom <"] [24 :let "f" [25 :any "no-axiom *"] [26 :let "h" [27 :any "no-axiom quot"] [28 :any "vector-items"]]] [29 :let "em" [30 :call "java.lang.StrictMath/-bexp" [31 :var "a"]] [32 :let "f'1" [33 :any "no-axiom *"] [34 :let "h'1" [35 :any "no-axiom quot"] [36 :any "vector-items"]]]]]] [37 :if [38 :var "neg"] [39 :any "vector-items"] [40 :var "hl"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name vs.base.region/try-map-file!
 source src/vs/base/region.vs
 span sha256:4762cbd591a8efdd6182cc3b243450a6ffd8106cd80448594861ef1911546203 421
-module fn fn.wasm sha256:8743e298c4ac17287bbd3edc34656a6a2138db818c93a1a6e58c206eaa78c1b7 2803 kind=1 arity=67
+module fn fn.wasm sha256:a29fc625ca2379af8a25a0d9b4435148713a014e27ad2143e19346cba547cf71 2884 kind=1 arity=67
 leaf fn 0 "vs.base.region/WASM_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "quot"
@@ -23,16 +23,19 @@ leaf fn 16 "\x02:addr"
 leaf fn 17 "\x02:len"
 leaf fn 18 "\x02:path"
 leaf fn 19 "\x02:size"
-leaf fn 20 "vs.base.region/ENOENT"
-leaf fn 21 "values-equal"
-leaf fn 22 "vs.mmap: "
-leaf fn 23 "cannot map "
-leaf fn 24 ": errno "
-leaf fn 25 "str"
-leaf fn 26 "\x02:errno"
+leaf fn 20 "vs.core/rt-ds-lit"
+leaf fn 21 "vs.core/rt-ds-put"
+leaf fn 22 "vs.core/rt-kvmap-ds"
+leaf fn 23 "vs.base.region/ENOENT"
+leaf fn 24 "values-equal"
+leaf fn 25 "vs.mmap: "
+leaf fn 26 "cannot map "
+leaf fn 27 ": errno "
+leaf fn 28 "str"
+leaf fn 29 "\x02:errno"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t0 :long t4] [:Arith :add t2 :long t3] [:Arith :mul :long t5 t2] [:Arith :mul :long t6 t7] [:Arith :quot t3 :long t6] [:Arith :quot t4 :long t5] [:Get t1 [:key :create?] t8] [:Get t1 [:key :min] [:or :nil t9]] [:Join t9 :long t10]] [:fn [[[:or :nil :string] t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.region/try-map-file!" ["path" "window-bytes" "opts"] [1 :let "len" [2 :call "vs.base.region/round-up" [3 :var "window-bytes"]] [4 :let "a" [5 :call "vs.base.region/reserve!" [6 :var "len"]] [7 :let "s" [8 :call "vs.base.region/request!" [9 :any "op var"] [10 :var "a"] [11 :if [12 :any "no-axiom get"] [13 :const 1] [14 :const 0]] [15 :var "len"] [16 :let "or__0" [17 :any "no-axiom get"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :const 0]]] [22 :var "path"]] [23 :if [24 :any "no-axiom not"] [25 :any "no-axiom vs.core/rt-kvmap-own"] [26 :if [27 :any "no-axiom ="] [28 :const nil] [29 :call "vs.base.region/check!" [30 :const :other] [31 :var "path"] [32 :var "s"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/value?
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:9616a4c24a8baf9d3feac587a234de8e86ae2bee6dff7f0b36d3671215b4fdfa 221
-module meta meta.wasm sha256:e345cc390ddc38ad3e8d9c4594c46cf3276ee875f5de7b882bb5f727b981b2bf 883 kind=0
+module meta meta.wasm sha256:647065ffcd25b641882168311cc8b18deee521af390b45a9ee675d917e9e3fda 866 kind=0
 module fn fn.wasm sha256:ab88b1f14e0a4bd4311139dfcc0569cee7cd0e28500ce66b05c8cee17e7df141 907 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/value?" ["x"] [1 :if [2 :any "no-axiom fn?"] [3 :const :other] [4 :if [5 :any "no-axiom map?"] [6 :any "no-axiom every?"] [7 :if [8 :any "no-axiom coll?"] [9 :any "no-axiom every?"] [10 :const :other]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

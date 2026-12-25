@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/-write-vec-coll!
 source vendor/eve/src/eve/vec.cljc
 span sha256:48f92387f85aca2b74da58b7ad4e583d72faf9d4151949f1b4f148353de27848 317
-module meta meta.wasm sha256:3f3853d6546000bf15effd43b73755fb332ba44f8e2b4a19547b88f02293a338 978 kind=0
+module meta meta.wasm sha256:8a030683fe8d00417aeda5ba98e4c06834e58920866c616237650ef8e674297c 961 kind=0
 module fn fn.wasm sha256:1ba46854fc57387b9665ca67f1496f27451d904f725133310c3686fca06c5a93 632 kind=1 arity=67
 leaf meta 0 "eve.vec/-write-vec-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/-write-vec-coll!" ["sio" "_serialize-val" "coll"] [1 :call "eve.vec/assemble-vec!" [2 :var "sio"] [3 :any "no-axiom mapv"]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

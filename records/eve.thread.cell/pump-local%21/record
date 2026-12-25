@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/pump-local!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:e348a26ec91b7205e80695ae0eff56e74aa4a69dfbc798ff4af90246394ae72a 1260
-module meta meta.wasm sha256:c7b2f509d28d83e68776b3a8e5d46c888edca6f6a592cfe291775045e5efac2a 1374 kind=0
+module meta meta.wasm sha256:3a2db762627871c2a7b6a64f574969361413e6fa5147df772210e27042ab6183 1358 kind=0
 module fn fn.wasm sha256:cc3bec2242d2031f5ed0c14fab9106d1253629ae4bfe9238e866fd3b7a352c16 1109 kind=1 arity=67
 leaf meta 0 "eve.thread.cell/pump-local!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/pump-local!" ["pool" "me" "p__2"] [1 :let "map__0" [2 :var "p__2"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "live?" [9 :let "r__gdf662375294_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf662375294_0"]]] [15 :let "keep-alive-ms" [16 :let "r__gdf662375294_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf662375294_1"]]] [22 :let "retire?" [23 :let "r__gdf662375294_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf662375294_2"]]] [29 :let "on-running" [30 :let "r__gdf662375294_3" [31 :any "no-axiom vs.core/rt-get-door"] [32 :if [33 :any "no-axiom vs.core/rt-same?"] [34 :any "no-axiom vs.core/prog--get--2"] [35 :var "r__gdf662375294_3"]]] [36 :call "eve.thread.cell/call-in-loop" [37 :var "pool"] [38 :fn []]]]]]]]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

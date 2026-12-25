@@ -3,7 +3,7 @@ name vaeve.host/const-objects
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
 module meta meta.wasm sha256:906d3923005ad85823f53d36f472d5b6116b642dd77ebc06000bb5aacf9bc4ac 546 kind=0
-module meta.1 meta.1.wasm sha256:5088e5d2d0dbc10db9b551c7c4599e36ddc13fc063d5cfdb274deb96aaa36526 795 kind=0
+module meta.1 meta.1.wasm sha256:8cad58ace2b57a7017225cdfd334a309e94741034b2fd466224cba42f6b10024 778 kind=0
 module meta.2 meta.2.wasm sha256:906d3923005ad85823f53d36f472d5b6116b642dd77ebc06000bb5aacf9bc4ac 546 kind=0
 module meta.3 meta.3.wasm sha256:9f1355bda955036a67154b3a2d97cb37cf5f8777061502984091d46e2cae7e96 457 kind=0
 module fn fn.wasm sha256:6211b589d184c1161caf82c7cf121cc93985aad41962ac631aba5e5419c8bdb2 529 kind=1 arity=67
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/const-objects" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

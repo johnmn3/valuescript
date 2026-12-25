@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/tuple
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:a61ba00303faed6c93d9a823c193d6f7103dfa99a6d199d3fccd1e51b9c2f9c4 300
-module meta meta.wasm sha256:630fc710ee66dea0d468a4e72e4d567ffc56b83c1378da3de1531823c45533bc 1029 kind=0
+module meta meta.wasm sha256:f5b99b9a00e338585dbe226d3511ca1cf6e86bf370cc07425b242b7a80108bcd 1012 kind=0
 module fn fn.wasm sha256:5290ab8a6647b5a07cdcbbf215aa3d87459c0db7e93431df7942284fd472478c 679 kind=1 arity=68
 leaf meta 0 "eve.flat-io/tuple"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/tuple" ["c" "data-off" "n" "kind"] [1 :any "no-axiom mapv"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/ed25519-map-to-point
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:7832946718b3697a8b9a6f669249f0b33a361d9d39bb8440bacedbc04cc32e06 426
-module meta meta.wasm sha256:c01623c6366a47104a05f530bff48ce584992231a52db080cc201705b43711fd 1011 kind=0
-module fn fn.wasm sha256:5d3a4e2c8ca6b68afee2bf909583a12162184da95f2b1c972c604a8205a7489a 1935 kind=1 arity=66
+module meta meta.wasm sha256:eac65c73e93846794cfdadc3fe97518a4719aa03e9ed6837dc603415329442c1 995 kind=0
+module fn fn.wasm sha256:21a7839e4e49d9d6b0bc2ddec2620c85122f85404ae0e9d9f9777737f8da2bd3 1915 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-map-to-point"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto/ed25519-map-to-point" ["u0" "u1"] [1 :call "eve.crypto/out" [2 :any "no-axiom vs.core/rt-crypto-ed25519-map-to-point"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

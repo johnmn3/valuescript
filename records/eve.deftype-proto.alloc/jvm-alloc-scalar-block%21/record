@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/jvm-alloc-scalar-block!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:e7eda31427f81eae13af7092b13cc9a9e7581e308afd104391dfb1b98c9dddca 473
-module meta meta.wasm sha256:bbca603330da5eb9ed4214161c711479f512c218e6ffb59ab24c9b9e5402e704 980 kind=0
+module meta meta.wasm sha256:b56442876a7b49890284b299856015d53694f7d7704a8f73e48c5515dc8d71b3 964 kind=0
 module fn fn.wasm sha256:6e6891233c56cbbdd8ad984c0e8083436fee6dcd8a9c92f21fe7f68686b009de 9794 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/jvm-alloc-scalar-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/jvm-alloc-scalar-block!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

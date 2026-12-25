@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.task/fn-literal
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:53db15fc2faa6656e40ffbd28c96fd0c88f6371a79055e752a25e2dbc0ab9292 381
-module meta meta.wasm sha256:2dde1ad7454bbecd518a9790c7f1c85c992177fa58a51363a3d260b203f1b993 1048 kind=0
+module meta meta.wasm sha256:1a6421222a97b7d55f0eaa6d41a32be6f03514b60f4c1793ed8e41ee0fec5008 1031 kind=0
 module fn fn.wasm sha256:eb03dede6513514ad20c2f48747f729b10a8ee6b83ad92abd2815153f66a2e76 691 kind=1 arity=65
 leaf meta 0 "eve.thread.task/fn-literal"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.task/fn-literal" ["x"] [1 :call "eve.thread.task/rename" [2 :var "x"] [3 :any "no-axiom into"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Integer/toUnsignedString
 source src/java/lang/Integer.vs
 span sha256:bb169fbd2a1ad295533a8d2b4c5be1ddbeabe9b057ed77e87fdf92d356a0f317 176
-module fn fn.wasm sha256:728961d727ef1f99681f98ef77be6195fbafacc39ae7df3f7f99f8caa4e76b5b 3777 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:a3980957cabae7899fdb0d4a22acfe86b39cd9c4076954662cf607460c30fda9 4124 kind=1 arity=66
+module fn fn.wasm sha256:2309a421158c14cbfe431b3b010e78cc37cb67117b5ee246ce9289246d2e848c 3797 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:a0d8882b7f5c75832367b18c49413fedd8a4596f22d0f7a0948e8439645b4ed2 4144 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -22,15 +22,16 @@ leaf fn 14 "vs.core/rt-litbits-lo"
 leaf fn 15 "vs.core/rt-litbits-hi"
 leaf fn 16 "java.lang.Number/two32"
 leaf fn 17 "lookup-value"
-leaf fn 18 "quot"
-leaf fn 19 "less-than"
-leaf fn 20 "values-not-equal"
-leaf fn 21 "nth"
-leaf fn 22 "list"
-leaf fn 23 "java.lang.Number/digit-chars"
-leaf fn 24 "subs"
-leaf fn 25 "cons"
-leaf fn 26 "apply"
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 19 "quot"
+leaf fn 20 "less-than"
+leaf fn 21 "values-not-equal"
+leaf fn 22 "nth"
+leaf fn 23 "list"
+leaf fn 24 "java.lang.Number/digit-chars"
+leaf fn 25 "subs"
+leaf fn 26 "cons"
+leaf fn 27 "apply"
 leaf fn.1 0 "number?"
 leaf fn.1 1 "class "
 leaf fn.1 2 "vs.interop/class-name-of"
@@ -51,17 +52,18 @@ leaf fn.1 16 "vs.core/rt-litbits-lo"
 leaf fn.1 17 "vs.core/rt-litbits-hi"
 leaf fn.1 18 "java.lang.Number/two32"
 leaf fn.1 19 "lookup-value"
-leaf fn.1 20 "quot"
-leaf fn.1 21 "values-not-equal"
-leaf fn.1 22 "nth"
-leaf fn.1 23 "list"
-leaf fn.1 24 "java.lang.Number/digit-chars"
-leaf fn.1 25 "subs"
-leaf fn.1 26 "cons"
-leaf fn.1 27 "apply"
+leaf fn.1 20 "vs.core/rt-vec-lit"
+leaf fn.1 21 "quot"
+leaf fn.1 22 "values-not-equal"
+leaf fn.1 23 "nth"
+leaf fn.1 24 "list"
+leaf fn.1 25 "java.lang.Number/digit-chars"
+leaf fn.1 26 "subs"
+leaf fn.1 27 "cons"
+leaf fn.1 28 "apply"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36] [[:Arith :add t3 t4 t5] [:Arith :add t6 t7 t8] [:Arith :div [:or :nil t0] :long t9] [:Arith :div [:or :nil t1] :long t10] [:Arith :mul t11 :long t12] [:Arith :mul t13 :long t14] [:Arith :mul t15 :long t3] [:Arith :mul t16 :long t6] [:Arith :mul t17 t18 t19] [:Arith :mul t20 t18 t21] [:Arith :mul t22 t18 t23] [:Arith :mul t24 t18 t25] [:Arith :quot [:any [:no-instance :Num ":nil"]] t18 t22] [:Arith :quot t10 :long t27] [:Arith :quot t28 t18 t17] [:Arith :quot t5 t18 t20] [:Arith :quot t8 t18 t24] [:Arith :quot t9 :long t26] [:Arith :sub [:any [:no-instance :Num ":nil"]] t23 t16] [:Arith :sub [:or :nil t0] t12 t31] [:Arith :sub [:or :nil t1] t14 t32] [:Arith :sub t26 :long t29] [:Arith :sub t27 :long t30] [:Arith :sub t28 t19 t15] [:Arith :sub t5 t21 :long] [:Arith :sub t8 t25 :long] [:Join :long t17 t28] [:Join :long t2 t18] [:Join :nil t20 t4] [:Join :nil t24 t7] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t11 t31] t33] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t13 t32] t34] [:Join t29 t26 t11] [:Join t30 t27 t13] [:Seqable t33 t35] [:Seqable t34 t36]] [:fn [[[:or :nil t0]] [:any :apply-unknown]] [[[:or :nil t1] t2] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Integer/toUnsignedString" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

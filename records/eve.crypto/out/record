@@ -2,7 +2,7 @@ vs-record 1
 name eve.crypto/out
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:9b08b7bd4d0a9c59f119279c1a8ca8e1fe54d5a96cdf57a0a66ec89fec0c361e 130
-module meta meta.wasm sha256:43886c7ef28576925f18d78708391f229d87c00eacae7e78f143f7071d6f322b 882 kind=0
+module meta meta.wasm sha256:045bc8f3aecfbb3ffbb6b5528fb1a1d87b4c6415f5fa592dccd7e834f13935b9 865 kind=0
 module fn fn.wasm sha256:e03d05920596354392dc76abc230b3380df4de8de3cb0d62018fe8e7ac230730 1109 kind=1 arity=65
 leaf meta 0 "eve.crypto/out"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto/out" ["b"] [1 :if [2 :any "no-axiom some?"] [3 :call "eve.deftype-proto.serialize/bin-view" [4 :var "b"] [5 :const 0] [6 :any "count-receiver"]] [7 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

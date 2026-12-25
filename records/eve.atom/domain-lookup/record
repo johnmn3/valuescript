@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/domain-lookup
 source vendor/eve/src/eve/atom.cljc
 span sha256:e695f15a71cf26452d31a139a237d05e40aaeccc3a1403b2bbeeb3177f031547 336
-module meta meta.wasm sha256:c5b7c51344accd2a12a71cfd20a77dfde3e17877686c24395f1ab6c2ded6b1a8 879 kind=0
+module meta meta.wasm sha256:ba35fb9ffe3b267f21bbb2d5b04f09d3025586894c9a2d95c30afeb3ed6be509 862 kind=0
 module fn fn.wasm sha256:dc7a3cc74556b4a9b972548d3055be9fda2774520fb09da8f22b27ced7b13963 498 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:bd072c31b69d68b4b3c7ec3f80b96a023e2491f05375b2bc02eeca0fcd43435d 1147 kind=1 arity=67
 leaf meta 0 "eve.atom/domain-lookup"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/domain-lookup" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

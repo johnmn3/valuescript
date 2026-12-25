@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/bytes->uuid
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:ae92b3fa2237c38c17a835ceae6c8a5496fcc6a08f6f45e522475c8610c05aaa 367
-module meta meta.wasm sha256:558a06482a014688f596544dbf34189b7101826cf82fdd1ae450bb481fd42fec 755 kind=0
+module meta meta.wasm sha256:9012b635f0a9306acbf89e1ef9e8ad4cc82bf267794fa7e6ae64ed00a73a1d20 738 kind=0
 module fn fn.wasm sha256:2348f23c8d72556879f1c549439e3038679e386700b6d98d6cc528ab67a7add8 836 kind=1 arity=66
 leaf meta 0 "eve.encoding/bytes->uuid"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/bytes->uuid" ["b" "off"] [1 :let "hex" [2 :const :other] [3 :let "h" [4 :any "no-axiom apply"] [5 :any "no-axiom uuid"]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

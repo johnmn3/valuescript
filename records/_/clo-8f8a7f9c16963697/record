@@ -1,0 +1,12 @@
+vs-record 1
+name clo-8f8a7f9c16963697
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-8f8a7f9c16963697 clo-8f8a7f9c16963697.wasm sha256:258c03131a4adaaf726cab4932bac6460146aee3268b9755b8ba4578440df1e9 1111 kind=1 cid=clo-8f8a7f9c16963697 capc=4 argc=1 arity=69
+leaf clo-8f8a7f9c16963697 0 "vector"
+leaf clo-8f8a7f9c16963697 1 "identity"
+leaf clo-8f8a7f9c16963697 2 "clo-7d01254b6521a76c"
+leaf clo-8f8a7f9c16963697 3 "lazy-seq*"
+leaf clo-8f8a7f9c16963697 4 "vs.core/num-lt"
+layout value collection
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

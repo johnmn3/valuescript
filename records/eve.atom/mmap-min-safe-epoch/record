@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/mmap-min-safe-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:837a49ebd535f4b6943fb54ae15a08dcac19b65c2dc4c69518a11c2d22f93f5e 1059
-module meta meta.wasm sha256:cbaa36fd4a8cbc69ed36fec580c03466fda9284578428ec14afb676ae920d430 967 kind=0
+module meta meta.wasm sha256:ffc3db66d998967d0998c9f6c3f41d156ab9e33c0c7332ed698708be5af6aa05 950 kind=0
 module fn fn.wasm sha256:31a2b34a2e33d9fd241022bcc818b64a1f922e0abcf0bfdfc9c56123b11cf1c2 2517 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-min-safe-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/mmap-min-safe-epoch" ["root-r"] [1 :call "eve.atom/mmap-min-safe-epoch-loop" [2 :var "root-r"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

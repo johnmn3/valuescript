@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-pred-key
 source src/vs/analyzer.vs
 span sha256:a69a285d0ef52b47599bb1043c18dd6bb16656554b21a0c841e298a58249185b 580
-module fn fn.wasm sha256:c7cc599765ed9455736215471fd574d3c043581dba3a5a35fa2311c94adbe323 1367 kind=1
+module fn fn.wasm sha256:3c690fb57e70f9bb4d400a4fed482f2a6a641a5b3a559ee8d276461523a11386 1365 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/ty-pred-head?"
 leaf fn 2 ":Arith"
@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-pred-key" ["p" "ren" "qmark"] [1 :let "h" [2 :any "no-axiom nth"] [3 :if [4 :call "vs.analyzer/ty-pred-head?" [5 :var "h"]] [6 :let "arith" [7 :any "no-axiom ="] [8 :let "pieces" [9 :loop [["i" [10 :const 1]] ["acc" [11 :any "vector-items"]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :any "conj-receiver"]] [17 :var "acc"]]] [18 :any "vector-items"]]] [19 :any "vector-items"]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/bswap64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:b24f79971c22ea1c88b80b5c4ef9790a85b7556f4cce71a511c458225559ca48 55
-module meta meta.wasm sha256:0aa519115d22f174091a0af77a581f5e3fb1912904ad8e5713d8fa465787d2ae 816 kind=0
-module fn fn.wasm sha256:81f85b46a923c556a8b01ce70eb9c9e9da5dd4c8d2c92eb77a3fc25d9ae591af 809 kind=1 arity=65
+module meta meta.wasm sha256:1f5cfdf94b7079481992c475fd3d5c91610de34e54e47606267bbe0dcd31c087 800 kind=0
+module fn fn.wasm sha256:8442428657a6e778c08ae39ac86640d181a3e949b51e8c7a1c0843b8329bf452 831 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/bswap64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,11 @@ leaf fn 1 "vs.core/num-mod"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-quot"
 leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/rt-vec-lit"
 inline eve.hamt-util/bswap32
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/bswap64" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :any "vector-items"]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

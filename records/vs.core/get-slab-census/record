@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/get-slab-census
 source src/vs/core.vs
 span sha256:730c9ce72a7cd172fcd928a139c686e8368fcf08f1d3c2bbab14ba9acc37331c 1313
-module fn fn.wasm sha256:3e3d26c0559f8c758018efc3bb820ff3d89a2752b62188bd30ba17dafb2a2a80 1719 kind=1
+module fn fn.wasm sha256:156f7d0d5c4f8872fb85bed0cdd9d92f90d77416561136167bae1906c2ce511c 1792 kind=1
 leaf fn 0 "vs.core/rt-kstat-classes"
 leaf fn 1 "vs.core/rt-kstat-c15"
 leaf fn 2 "vs.core/rt-accnew"
@@ -15,13 +15,15 @@ leaf fn 8 "\x02:totalBlocks"
 leaf fn 9 "\x02:freeBlocks"
 leaf fn 10 "\x02:usedBlocks"
 leaf fn 11 "\x02:pages"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "vs.core/rt-accpush"
-leaf fn 14 "vs.core/rt-accvec"
-leaf fn 15 "vs.core/rt-kstat-free"
+leaf fn 12 "vs.core/rt-ds-lit"
+leaf fn 13 "vs.core/rt-ds-put"
+leaf fn 14 "vs.core/rt-kvmap-ds"
+leaf fn 15 "vs.core/rt-accpush"
+leaf fn 16 "vs.core/rt-accvec"
+leaf fn 17 "vs.core/rt-kstat-free"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-accvec"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/get-slab-census" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-classes"] [3 :let "a15" [4 :any "no-axiom vs.core/rt-kstat-c15"] [5 :let "b" [6 :any "no-axiom vs.core/rt-accnew"] [7 :let "rows" [8 :loop [["c" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :let "used" [13 :any "no-axiom vs.core/rt-kstat-at"] [14 :let "pages" [15 :any "no-axiom vs.core/rt-kstat-at"] [16 :let "total" [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom +"] [20 :any "no-axiom vs.core/rt-kstat-at"]] [21 :let "used*" [22 :if [23 :any "no-axiom ="] [24 :var "total"] [25 :var "used"]] [26 :any "op do"]]]]] [27 :any "no-axiom vs.core/rt-accvec"]]] [28 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

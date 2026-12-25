@@ -2,11 +2,12 @@ vs-record 1
 name eve.hamt-util/prime64-1
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:e3105ff978b4277ef2cb2c23c54f9933291f53ba8a61aa0fcff89db7b69d6250 49
-module value value.wasm sha256:4e5d168926fceccfcd22906751be6a4886df06a46cabe412fcadfd61452feb7a 520 kind=2
-module meta meta.wasm sha256:16f89693e7a1a4d957a80069a607c8e93fda0c1252ed244e144d840355753fa5 694 kind=0
+module value value.wasm sha256:90ec106b395a4ebbc581af62d0e072433aee2abbb2387093c67ebff7ed133be8 542 kind=2
+module meta meta.wasm sha256:47bd2eadfedc719ef0aef8d5aebf9a51a2f8763c40066327e2e83b9c2c79eff1 684 kind=0
 leaf value 0 "eve.hamt-util/prime64-1"
 leaf value 1 "vs.core/rt-lng-bits"
-leaf value 2 "vs.core/rt-def-set!"
+leaf value 2 "vs.core/rt-vec-lit"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.hamt-util/prime64-1"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/prime64-1" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

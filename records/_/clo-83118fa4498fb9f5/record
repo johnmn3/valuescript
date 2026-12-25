@@ -2,7 +2,7 @@ vs-record 1
 name clo-83118fa4498fb9f5
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eefdfa2d66031b863d6beb0954c2b381134eb95d8f3ad4e896a71e0d2cb2b8ea 2897
-module clo-83118fa4498fb9f5 clo-83118fa4498fb9f5.wasm sha256:0827a8080c2b37bf056a8d22cec11d199fbe369559f513cc085cf6844d9e87ab 13644 kind=1 cid=clo-83118fa4498fb9f5 capc=4 argc=0 arity=68
+module clo-83118fa4498fb9f5 clo-83118fa4498fb9f5.wasm sha256:b81d24b4e97c663932ad8f5fb810a5ade429efe336bbd18eed1052ee64c70a1d 13640 kind=1 cid=clo-83118fa4498fb9f5 capc=4 argc=0 arity=68
 leaf clo-83118fa4498fb9f5 0 "eve.flat.chunk/grown-buf"
 leaf clo-83118fa4498fb9f5 1 "eve.flat.chunk/writer-cx-of"
 leaf clo-83118fa4498fb9f5 2 "vs.core/rt-lng-bits"
@@ -13,11 +13,11 @@ leaf clo-83118fa4498fb9f5 6 "vs.core/rt-field"
 leaf clo-83118fa4498fb9f5 7 "binary-ubyte"
 leaf clo-83118fa4498fb9f5 8 "vs.core/num-lt"
 leaf clo-83118fa4498fb9f5 9 "vs.core/num-bnot"
-leaf clo-83118fa4498fb9f5 10 "nth"
-leaf clo-83118fa4498fb9f5 11 "\x02:wide?"
-leaf clo-83118fa4498fb9f5 12 "vs.core/num-long"
-leaf clo-83118fa4498fb9f5 13 "identity"
-leaf clo-83118fa4498fb9f5 14 "vs.core/rt-vec-lit"
+leaf clo-83118fa4498fb9f5 10 "vs.core/rt-vec-lit"
+leaf clo-83118fa4498fb9f5 11 "nth"
+leaf clo-83118fa4498fb9f5 12 "\x02:wide?"
+leaf clo-83118fa4498fb9f5 13 "vs.core/num-long"
+leaf clo-83118fa4498fb9f5 14 "identity"
 leaf clo-83118fa4498fb9f5 15 "clo-6e06efdb2786d8eb"
 leaf clo-83118fa4498fb9f5 16 "range"
 leaf clo-83118fa4498fb9f5 17 "mapv"
@@ -58,4 +58,4 @@ leaf clo-83118fa4498fb9f5 51 "=="
 leaf clo-83118fa4498fb9f5 52 "eve.flat-io/buf-u16"
 leaf clo-83118fa4498fb9f5 53 "eve.flat.chunk/finish-append"
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

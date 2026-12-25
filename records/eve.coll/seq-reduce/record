@@ -2,7 +2,7 @@ vs-record 1
 name eve.coll/seq-reduce
 source vendor/eve/src/eve/coll.cljc
 span sha256:211e0da1c52f6e94a34e45efc4eaca32a78bdd2851b692e689cca0d4e8ed10e8 408
-module meta meta.wasm sha256:9e22a3757a0c997092d5529e9d627ac8f8d48822e99396b8fe28b238f89d7e5d 920 kind=0
+module meta meta.wasm sha256:7ba08cd3693aa825dab55a63637c7b26714a7cd8625927c09f0f6f2c58eb626d 903 kind=0
 module fn fn.wasm sha256:8dcf2494f35e21a905c3930b440583400535deecc66dd20fc225aeb0ea0881a1 1504 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:f5af52ea84645741a5b72c7975af87cbd7588f3ba773a132265c5cccd93c7dec 1749 kind=1 arity=67
 leaf meta 0 "eve.coll/seq-reduce"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.coll/seq-reduce" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

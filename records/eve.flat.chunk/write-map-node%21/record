@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/write-map-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:094e708e9fdd5fa1a404751582a6594b99ef11d35f380c8a627206a7b868e105 241
-module meta meta.wasm sha256:e9fdac6b0b9d1eaf49248a300a1e8a6aeabf546ce239bb0358839fbc5ff7ca87 940 kind=0
+module meta meta.wasm sha256:2be544800fdb99289e250d4fcc9d9a6d2bd32741237e20e27a6a045abd78e80c 924 kind=0
 module fn fn.wasm sha256:3c666923d21dd95b7d3d239015fe416e72200f42f5e4af39bed9237c2aac54be 1257 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-map-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/write-map-node!" ["w" "cx" "shape-idx" "fields"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

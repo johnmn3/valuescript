@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/desc-store!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:50d087dd00a50cbf3cb88cbde64c36f0631d7d9541e5dce96ce283e454f93c82 182
-module meta meta.wasm sha256:7b1f378c3337c11f654970440adeeb93f0a7e38b01363d5ed98e61157f2d9477 986 kind=0
+module meta meta.wasm sha256:51bc15313d07192841024012951796adf2fa29a3c59df92810636f0bf5825dbe 970 kind=0
 module fn fn.wasm sha256:6ccf78aed24084bb794582e6c56d91580bf0e41e6f0d14234a209dcc62150daf 3740 kind=1 arity=70
 leaf meta 0 "eve.deftype-proto.coalesc/desc-store!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.coalesc/desc-store!" ["region" "dt-off" "max-desc" "idx" "field" "val"] [1 :call "eve.slab-io/region-store-i32!" [2 :var "region"] [3 :call "eve.deftype-proto.coalesc/desc-byte-off" [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "idx"] [7 :var "field"]] [8 :var "val"]]]
 cost none :callee 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

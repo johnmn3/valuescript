@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Object/__form5
 source src/java/lang/Object.vs
 span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
-module meta meta.wasm sha256:72950fb2abbbbf7738d351bf1fb7aed69395cf858d04ccdc37d31ecf0f8ad872 842 kind=0
+module meta meta.wasm sha256:f583d208db463879f7920c66db674516e45029f0f58bc6e75969bdb283a2f2f9 933 kind=0
 leaf meta 0 "java.lang.Object"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -14,9 +14,12 @@ leaf meta 7 "clo-99ccdf4f5f251c91"
 leaf meta 8 "toString"
 leaf meta 9 "clo-5b4c7d04d0c169d7"
 leaf meta 10 "vs.core/rt-kvmap-own"
-leaf meta 11 "vs.interop/register-class!"
+leaf meta 11 "vs.core/rt-ds-lit"
+leaf meta 12 "vs.core/rt-ds-put"
+leaf meta 13 "vs.core/rt-kvmap-ds"
+leaf meta 14 "vs.interop/register-class!"
 inline java.lang.Object/hex
 inline java.lang.Object/object?*
 inline vs.interop/new-object
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.u64/bswap32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:ad3a2b6c3a718972407f8a97f71a435be73167ac199a8fa70c50dedafa292fb4 158
-module meta meta.wasm sha256:b57f92cf9db32536f0b26e1cb121f8e230d4471fa6fd51f9e7dbf62c031fc5c8 802 kind=0
+module meta meta.wasm sha256:d895fa58722431b9a2ac8a277944970ecdc323198a0dd5ec94c4485b3dd72cae 786 kind=0
 module fn fn.wasm sha256:2a80951c9878f2fb76bbc4e1668588a6e205c8ddde39c57a56a7fb662b657ace 631 kind=1 arity=65
 leaf meta 0 "eve.net.u64/bswap32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.u64/bswap32" ["x"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :op "*" ["raw" "raw"] [3 :any "no-axiom vs.core/num-mod"] [4 :const 16777216]] [5 :op "*" ["raw" "raw"] [6 :any "no-axiom vs.core/num-mod"] [7 :const 65536]] [8 :op "*" ["raw" "raw"] [9 :any "no-axiom vs.core/num-mod"] [10 :const 256]] [11 :op "quot" ["raw" "raw"] [12 :var "x"] [13 :const 16777216]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

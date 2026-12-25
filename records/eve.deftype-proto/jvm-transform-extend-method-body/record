@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto/jvm-transform-extend-method-body
 source vendor/eve/src/eve/deftype_proto.cljc
 span sha256:2207538a563bfd0129d97e9bb33f4c012b5d43cfc7569a1926407ebec58f53d9 967
-module meta meta.wasm sha256:af092604959ff0cefb600e8cacaf909910582c28f417cab218b8540d87c7b48e 1070 kind=0
-module fn fn.wasm sha256:8471cb4b289fef208890d4b81ea7bf571a0800e713e77defeb3971fb7e220600 1035 kind=1 arity=69
+module meta meta.wasm sha256:7b59ed07eae84ce7d967036f9b03ade005386c9f378768ecc0696d700691374b 1053 kind=0
+module fn fn.wasm sha256:f745ab3bbac99ab87f28879405f6c68943c70c3caaabf110215801819c693ca2 1053 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto/jvm-transform-extend-method-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,14 +36,15 @@ leaf fn 7 "vs.core/rt-kvmap-own"
 leaf fn 8 "with-meta"
 leaf fn 9 "list"
 leaf fn 10 "\x01sio__"
-leaf fn 11 "concat"
-leaf fn 12 "vec"
-leaf fn 13 "lookup-value"
-leaf fn 14 "\x01let"
-leaf fn 15 "apply"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "concat"
+leaf fn 13 "vec"
+leaf fn 14 "lookup-value"
+leaf fn 15 "\x01let"
+leaf fn 16 "apply"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get t11 [:key :type-class] t12] [:Get t11 [:key :type-hint] t14] [:Get t2 :string t4] [:Get t4 [:key :mutability] t5] [:Get t4 [:key :name] t7] [:Get t4 [:key :offset] :string] [:Get t4 [:key :type-class] t8] [:Get t6 [:key :name] :string] [:Get t6 [:key :offset] :string] [:Get t9 [:key :type-class] t10] [:Get t9 [:key :type-hint] t13] [:Join [:map :keyword t15] t6 t9] [:Join [:map :keyword t16] t4 t11] [:Seqable t0 :nil] [:Seqable t1 t6] [:Seqable t4 [:tuple :keyword t16]] [:Seqable t6 [:tuple :keyword t15]]] [:fn [[t0 t1 t2 :string t3] [:list [:any :apply-unknown]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto/jvm-transform-extend-method-body" ["body" "fields" "field-map" "this-sym" "type-name"] [1 :let "slab-off-sym" [2 :any "op quote"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto/jvm-field-bindings" [5 :var "fields"] [6 :var "slab-off-sym"]] [7 :let "rewritten" [8 :any "no-axiom map"] [9 :let "resolve-bindings" [10 :any "vector-items"] [11 :let "all-bindings" [12 :any "no-axiom vec"] [13 :any "no-axiom list"]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha512/be-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:117344393b719bc04edb68f4e5698b3393d9d537f12f2db9565be680a66a8942 148
-module meta meta.wasm sha256:7cbf7857eabbdd477df7b79f972e0bafd770a15dd878ac0c481468e72d4f7b68 818 kind=0
-module fn fn.wasm sha256:333204498c94a270afaa090c39755aa5a3aa11b866b56b46d5dd8ed0fa25cfac 790 kind=1 arity=65
+module meta meta.wasm sha256:d49da82838efd2c568b3ee23a311f5c253bcfc0122f480bcdba3fe2d19cf6ce4 802 kind=0
+module fn fn.wasm sha256:f160db19bc26efa3e076a1480b64d2fbf239457a3bd765f024f93567f3fa04c0 802 kind=1 arity=65
 leaf meta 0 "eve.net.sha512/be-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,10 +25,11 @@ leaf fn 0 "nth"
 leaf fn 1 "clo-f449eb1797833c11"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-mod"
-leaf fn 4 "into"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "into"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:vec [:any [:no-instance :Num ":nil"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.sha512/be-bytes" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "h" [4 :any "no-axiom clojure.core/nth"] [5 :let "l" [6 :any "no-axiom clojure.core/nth"] [7 :let "w" [8 :fn []] [9 :any "no-axiom into"]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

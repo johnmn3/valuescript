@@ -3,10 +3,10 @@ name vaeve.flat.chunk/defmaphandle
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module meta meta.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0
-module meta.1 meta.1.wasm sha256:b426030a60838731d4832daa302631e4300b1d175d50710779a108298b6f9b55 2502 kind=0
+module meta.1 meta.1.wasm sha256:c017a9d071ae5be0ad9bb4e2ca16688eb666451b78ba87d1fd56ff1b90c5fe85 2585 kind=0
 module meta.2 meta.2.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0
 module meta.3 meta.3.wasm sha256:8668e6cbfc918915fc3720047846a712e5f0550f92eaafe86fe19de1e78bcc73 462 kind=0
-module fn fn.wasm sha256:7dbac1e39400986845c52ad389b16f9c575675675e8c8eb7581603846c1a8b8f 15232 kind=1 arity=71
+module fn fn.wasm sha256:38c95b847ef058130f526b23a46fd4648297fe9d120777e2c26638001761986d 15226 kind=1 arity=71
 leaf meta 0 "\x01vaeve.flat.chunk/defmaphandle"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"
@@ -37,12 +37,15 @@ leaf meta.1 21 "\x01row?"
 leaf meta.1 22 "\x01generic?"
 leaf meta.1 23 "vs.core/rt-vec-lit"
 leaf meta.1 24 "zipmap"
-leaf meta.1 25 "list"
-leaf meta.1 26 "\x02:doc"
-leaf meta.1 27 "A map handle as a deftype over the node \xe2\x80\x94 one construction for\x0a   every host of this family, replacing the proxy over\x0a   APersistentMap. The proxy's generated subclass is a real\x0a   APersistentMap on the JVM, but on jolt proxy materializes as a\x0a   reify that extends nothing, and jolt's native collection\x0a   dispatch has no arm for the reify class (measured 2026-11-16,\x0a   w1b probes: (count proxy) throws \"count not supported on this\x0a   type\", (map? proxy) is false, (instance? Counted proxy) true\x0a   yet uncountable). A deftype is a real class on both hosts, and\x0a   the handle implements the full map surface \xe2\x80\x94 IPersistentMap\x0a   plus java.util.Map, the interfaces APersistentMap itself\x0a   carries \xe2\x80\x94 so host dispatch reaches it by the same interfaces\x0a   it reaches a plain map with (on the JVM, APersistentMap.equals\x0a   accepts any java.util.Map; a minimal deftype IPersistentMap\x0a   without java.util.Map fails (.equiv plain flat), measured).\x0a   The macro defines the deftype; its positional constructor is\x0a   the ->Flat* factory. _h/_d are the hash/digest caches,\x0a   unsynchronized-mutable fields seeded from the factory's args.\x0a   entries/lookup/count are forms over the field names (lookup's\x0a   form may use k and nf); repf/digestf are fns of the handle,\x0a   assocf/dissocf fns of (handle k v)/(handle k). toString is\x0a   hand-rolled from the entries, as the proxy's was: hosts that\x0a   print a handle through its toString must terminate."
-leaf meta.1 28 "merge"
-leaf meta.1 29 "\x02:macro"
-leaf meta.1 30 "vs.core/prog-h-def-meta!"
+leaf meta.1 25 "vs.core/rt-ds-lit"
+leaf meta.1 26 "vs.core/rt-ds-put"
+leaf meta.1 27 "vs.core/rt-vec-ds"
+leaf meta.1 28 "list"
+leaf meta.1 29 "\x02:doc"
+leaf meta.1 30 "A map handle as a deftype over the node \xe2\x80\x94 one construction for\x0a   every host of this family, replacing the proxy over\x0a   APersistentMap. The proxy's generated subclass is a real\x0a   APersistentMap on the JVM, but on jolt proxy materializes as a\x0a   reify that extends nothing, and jolt's native collection\x0a   dispatch has no arm for the reify class (measured 2026-11-16,\x0a   w1b probes: (count proxy) throws \"count not supported on this\x0a   type\", (map? proxy) is false, (instance? Counted proxy) true\x0a   yet uncountable). A deftype is a real class on both hosts, and\x0a   the handle implements the full map surface \xe2\x80\x94 IPersistentMap\x0a   plus java.util.Map, the interfaces APersistentMap itself\x0a   carries \xe2\x80\x94 so host dispatch reaches it by the same interfaces\x0a   it reaches a plain map with (on the JVM, APersistentMap.equals\x0a   accepts any java.util.Map; a minimal deftype IPersistentMap\x0a   without java.util.Map fails (.equiv plain flat), measured).\x0a   The macro defines the deftype; its positional constructor is\x0a   the ->Flat* factory. _h/_d are the hash/digest caches,\x0a   unsynchronized-mutable fields seeded from the factory's args.\x0a   entries/lookup/count are forms over the field names (lookup's\x0a   form may use k and nf); repf/digestf are fns of the handle,\x0a   assocf/dissocf fns of (handle k v)/(handle k). toString is\x0a   hand-rolled from the entries, as the proxy's was: hosts that\x0a   print a handle through its toString must terminate."
+leaf meta.1 31 "merge"
+leaf meta.1 32 "\x02:macro"
+leaf meta.1 33 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "\x01vaeve.flat.chunk/defmaphandle"
 leaf meta.2 1 "make-fn-value"
 leaf meta.2 2 "make-variadic-fn"
@@ -238,4 +241,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/defmaphandle" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

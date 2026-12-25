@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/call-imps
 source src/vs/wasm/encode.vs
 span sha256:86762d9d3832165b1166c259287f2780f28c7d478aee7d9b432a0824a171336b 563
-module fn fn.wasm sha256:d01d246ce3db1916f5d64a5ff6ce89194131bedfddb991d02b8c0bf37c1254f6 1931 kind=1
+module fn fn.wasm sha256:3d4e806de8feb354bd61d2910e4fe3a2b80de4ecdedee91b6fb6be421fd84675 1929 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "count"
 leaf fn 2 "values-equal"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/call-imps" ["P"] [1 :let "pns" [2 :any "no-axiom nth"] [3 :let "ci" [4 :any "no-axiom nth"] [5 :let "calls" [6 :any "no-axiom nth"] [7 :let "types" [8 :any "no-axiom nth"] [9 :loop [["i" [10 :const 0]] ["v" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom inc"] [16 :let "s" [17 :any "no-axiom nth"] [18 :let "j" [19 :call "vs.wasm.encode/vidx" [20 :any "no-axiom nth"] [21 :var "s"]] [22 :let "ti" [23 :call "vs.wasm.encode/vidx" [24 :var "types"] [25 :call "vs.wasm.encode/csig" [26 :var "ci"] [27 :var "s"]]] [28 :if [29 :any "no-axiom >="] [30 :let "q" [31 :call "vs.wasm.encode/fnth" [32 :any "no-axiom nth"] [33 :const 1]] [34 :let "m" [35 :any "no-axiom reader-symbol-ns"] [36 :let "f" [37 :any "no-axiom reader-symbol-name"] [38 :op "conj" ["any" "any"] [39 :var "v"] [40 :any "vector-items"]]]]] [41 :op "conj" ["any" "any"] [42 :var "v"] [43 :any "vector-items"]]]]]]] [44 :var "v"]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

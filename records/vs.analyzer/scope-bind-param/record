@@ -5,9 +5,9 @@ span sha256:ef11887a753ef4e9c0a51eaf40e15ef822b472d8f4c0f64eceeda29175417ae6 92
 module fn fn.wasm sha256:bee46febb114d1b3bf0c13ae8399cb9feca673c3201b29c63d923567e37e30bf 390 kind=1
 leaf fn 0 "param"
 leaf fn 1 "vs.analyzer-scope/sc-bind!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/sc-bind!"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/scope-bind-param" ["scope" "name"] [1 :call "vs.analyzer-scope/sc-bind!" [2 :var "scope"] [3 :var "name"] [4 :const :other] [5 :const :other]]]
 cost none :callee 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

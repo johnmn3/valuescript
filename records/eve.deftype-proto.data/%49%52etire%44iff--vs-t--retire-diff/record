@@ -7,7 +7,7 @@ module value value.wasm sha256:eb9010e9834086e82f84f6d62a9fd4eda4904f7aeca31b364
 module meta meta.wasm sha256:9e6c49e7191d49e8bb1f052a60dbbd37bcfa531d4685aea2a365d88d46d2cef3 518 kind=0
 module meta.1 meta.1.wasm sha256:cc91fd424a5ce0f8104d137d81819784b3a8d9176fe7c4e172774c0aa1ea11a2 615 kind=0
 module meta.2 meta.2.wasm sha256:db03b311470ce46d7fb61f1028bb1ebab6c3c623f574dd72df4c7de706554aee 580 kind=0
-module meta.3 meta.3.wasm sha256:5acd0bd160b955ee9186adf903b6868b1613f9a46f85ef3c229b8ae1a452b149 781 kind=0
+module meta.3 meta.3.wasm sha256:1af5caacad80cf0aa27252c0e8eaa0d0449e4a3b2c45308e6b3d4970c0156442 764 kind=0
 leaf value 0 "eve.deftype-proto.data/IRetireDiff--vs-t--retire-diff"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/IRetireDiff--vs-t--retire-diff" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/alloc-run!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:97d6276e7decb7882d8c7da0b3155821225bc899c55a868b5ba956e00e86430a 932
-module meta meta.wasm sha256:f20cdc87eac0be968c970108be5e5861392b33802e0a4c1035872b24ba5243d7 1241 kind=0
+module meta meta.wasm sha256:344b0f0f955a9dfe787278cc83c134ccb7d55f540c19dc91cb71cb9960399c13 1225 kind=0
 module fn fn.wasm sha256:9ce9dce22347e5355a9c05336a50a28b02e761e9dab4cc55b44bd9f2892c7647 7721 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/alloc-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -88,4 +88,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/alloc-run!" ["sio" "class-idx" "n"] [1 :if [2 :any "no-axiom vs.core/num-zero?"] [3 :op "vector" []] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :any "op throw"] [7 :if [8 :call "eve.deftype-proto.alloc/ISlabRunAlloc--vs-sat?" [9 :var "sio"]] [10 :let "when_let__0" [11 :call "eve.deftype-proto.alloc/-sio-alloc-run!" [12 :var "sio"] [13 :var "class-idx"] [14 :var "n"]] [15 :if [16 :var "when_let__0"] [17 :let "first" [18 :var "when_let__0"] [19 :let "base" [20 :call "eve.deftype-proto.alloc/decode-block-idx" [21 :var "first"]] [22 :any "no-axiom mapv"]]] [23 :const nil]]] [24 :any "no-axiom mapv"]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

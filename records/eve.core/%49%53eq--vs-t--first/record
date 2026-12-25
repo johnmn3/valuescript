@@ -7,12 +7,12 @@ module value value.wasm sha256:5bbb13fd40d7be3509af655188c1adf3ef438efb013e782ca
 module meta meta.wasm sha256:7d430d7454f92c38a339cdb6e3d7b262740c64ccbe55ca5aceeb93f9b9c57656 491 kind=0
 module meta.1 meta.1.wasm sha256:f092ed13b4e14e5f9d8c6ebc039ac8c1498e29dd97c9ddda4ac4b3894c2c9ccc 588 kind=0
 module meta.2 meta.2.wasm sha256:af7c0bb9f077f4e7803269355bb952c4a923ade23241f1756f083c598b57d8b7 526 kind=0
-module meta.3 meta.3.wasm sha256:82172cdc6936d84c0bf329ff13045da0b68a33e4fd48272a67e433764b0d9c09 725 kind=0
+module meta.3 meta.3.wasm sha256:b8472b1ffaab400008872b79f5eea990cbffc6e702e21c9db07dea3feafae595 709 kind=0
 module value.1 value.1.wasm sha256:0ecc649135292f26c1929b6dbeaece50f013f2a8fd38e3209115c04dac04a03a 486 kind=2 fname=eve.core%2f%49%53eq--vs-t--rest
 module meta.4 meta.4.wasm sha256:e6c772c9b755f7b775c8b0a17604f256cb72df35135ebb3b4465f28d19f7a376 490 kind=0
 module meta.5 meta.5.wasm sha256:74550ec4395da999fb2a8dabc74a76e326b3f7bd327343ed78165ec9d4b49fc7 587 kind=0
 module meta.6 meta.6.wasm sha256:f5086919256d44d8943257e76f61d06ad01410f3d7bf1b9d290c5d8c97435e43 524 kind=0
-module meta.7 meta.7.wasm sha256:7b7cd229b865c506ec2205b56eb300871660e84f444c11ff1ff783003b07a43b 723 kind=0
+module meta.7 meta.7.wasm sha256:df45b218b803c0e8c207702e40b33aca45bc6d9164384c4169427ca69ceb97df 707 kind=0
 leaf value 0 "eve.core/ISeq--vs-t--first"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -76,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/ISeq--vs-t--first" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

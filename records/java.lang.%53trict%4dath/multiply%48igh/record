@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/multiplyHigh
 source src/java/lang/StrictMath.vs
 span sha256:edf80ac839b1ff5b3a21b37c89bc24b19ea9d8274febabb0d01d8654dc15cee1 841
-module fn fn.wasm sha256:fc2d154a6703baaa6f8c1f95a9c3c55f32f64b414fbb1aed67efdcac75f77290 3773 kind=1 arity=66
+module fn fn.wasm sha256:75c330f08da30506fbd7e66988018f836e35db46309653b51fde5907260e7f52 3795 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -21,15 +21,16 @@ leaf fn 14 "str"
 leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
 leaf fn 16 "java.lang.ClassCastException"
 leaf fn 17 "quot"
-leaf fn 18 "nth"
-leaf fn 19 "NaN?"
-leaf fn 20 "values-equal"
-leaf fn 21 "greater-or-equal"
-leaf fn 22 "less-or-equal"
-leaf fn 23 "vs.core/rt-drop-own"
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 19 "nth"
+leaf fn 20 "NaN?"
+leaf fn 21 "values-equal"
+leaf fn 22 "greater-or-equal"
+leaf fn 23 "less-or-equal"
+leaf fn 24 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t2 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t3] [:Arith :add t3 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t4] [:Arith :add t4 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t5] [:Arith :mul :double t6 t7] [:Arith :mul :double t8 t9] [:Arith :mul t6 t8 t10] [:Arith :quot [:or :nil t0] :long t6] [:Arith :quot [:or :nil t1] :long t8] [:Arith :sub [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t10 t2] [:Arith :sub t6 t11 t12] [:Arith :sub t7 t15 t11] [:Arith :sub t7 t6 t15] [:Arith :sub t8 t13 t14] [:Arith :sub t9 t16 t13] [:Arith :sub t9 t8 t16]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/multiplyHigh" ["a" "b"] [1 :let "pe" [2 :call "java.lang.StrictMath/-two-product" [3 :any "no-axiom quot"] [4 :any "no-axiom quot"]] [5 :let "p" [6 :any "no-axiom nth"] [7 :let "e" [8 :any "no-axiom nth"] [9 :let "lu__retf1205561062_0" [10 :let "hp" [11 :any "no-axiom *"] [12 :let "q" [13 :call "java.lang.StrictMath/-floor" [14 :var "hp"]] [15 :let "r" [16 :any "no-axiom *"] [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom -"] [20 :var "q"]]]]] [21 :any "op do"]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

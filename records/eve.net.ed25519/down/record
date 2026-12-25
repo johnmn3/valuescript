@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/down
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:5cbd8e8b76583af73cc1f5455f260d1d05ea73d298a39f6d2b521519c86ed8d1 127
-module meta meta.wasm sha256:6ccf00dd765bfe89a7b83c8fc1678672637b4a93bb75cd9a4d89ba3c72b26b38 903 kind=0
+module meta meta.wasm sha256:3d1fdf49e202247c5c8625570b6ae5e026f337a3c71d0bb958465fb03b2c2841 886 kind=0
 module fn fn.wasm sha256:952fa323f950b8c6e7492cc4cf64dfe6481edb419afafbea0ad7d89f89ffaf18 546 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/down"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/down" ["n"] [1 :any "no-axiom map"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

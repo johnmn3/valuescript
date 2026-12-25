@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/user-provides-object?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:9a0043289a2be34bdb3203e0fbd97bc4290e84f30221904f304727007c0b7831 123
-module meta meta.wasm sha256:a462db17eaa041c8751e9463eb586bf6cfcfe4dfc19a90a6462c56f7209f49ec 794 kind=0
+module meta meta.wasm sha256:4dd396bef08717760d4234bb86d4d33abf48e1d05590f57bac5ba7adc373634b 778 kind=0
 module fn fn.wasm sha256:fcf41e7db83820cebe118ffeaca5eca34ea914125bc2d22d31b7879c585bc2c7 536 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/user-provides-object?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.vocab/user-provides-object?" ["parsed-protos"] [1 :any "no-axiom some"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

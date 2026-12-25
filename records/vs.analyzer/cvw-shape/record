@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cvw-shape
 source src/vs/analyzer.vs
 span sha256:ee6ede372209f44a2b2d5ecfea0cca6a4b75da8537613126ecd963036b87d39d 708
-module fn fn.wasm sha256:65153a6f077de314f7de6b6bf0439bed217618ad6324b10896e42d34a1f88e1f 3852 kind=1
+module fn fn.wasm sha256:d895c47c661cea8aa18f789b43f50cc9b3b049f4a4da0d89c36d3bcb456e3cf4 3844 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "form-count"
 leaf fn 2 "_meta"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/cvw-shape" ["f" "ns"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "w" [4 :any "no-axiom form-count"] [5 :if [6 :if [7 :any "no-axiom >"] [8 :if [9 :any "no-axiom <"] [10 :any "no-axiom nil?"] [11 :const :other]] [12 :const :other]] [13 :any "vector-items"] [14 :const nil]]] [15 :if [16 :any "no-axiom form-map?"] [17 :let "n" [18 :any "no-axiom form-count"] [19 :if [20 :if [21 :any "no-axiom >"] [22 :if [23 :any "no-axiom <"] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom nil?"] [27 :const :other]] [28 :const :other]] [29 :const :other]] [30 :let "names" [31 :call "vs.analyzer/cvw-map-names" [32 :var "f"]] [33 :if [34 :any "no-axiom nil?"] [35 :const nil] [36 :if [37 :call "vs.analyzer/cvw-distinct?" [38 :var "names"]] [39 :any "vector-items"] [40 :const nil]]]] [41 :const nil]]] [42 :if [43 :any "no-axiom form-list?"] [44 :let "c" [45 :call "vs.analyzer/rv-ctor" [46 :var "f"] [47 :var "ns"]] [48 :if [49 :any "no-axiom nil?"] [50 :const nil] [51 :let "w'1" [52 :any "no-axiom form-count"] [53 :if [54 :any "no-axiom <"] [55 :any "vector-items"] [56 :const nil]]]]] [57 :const nil]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

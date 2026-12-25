@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-put!
 source src/vs/analyzer.vs
 span sha256:a32956027d5e0b9e01817ebc4246cb7957b5bd8849152fe87e5f5c2b93503cea 353
-module fn fn.wasm sha256:28e5426ff3538c9801fbb4d471536de9ba781ce2063999a6c88f79e3d3b1776a 981 kind=1
+module fn fn.wasm sha256:1ec1c25255302be204e37bbb4fbe18dfd08786a6393bf0343defea2ac62b8ab2 1001 kind=1
 leaf fn 0 "vs.analyzer/ty-ver"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,9 +16,10 @@ leaf fn 9 "vs.analyzer/ty-order"
 leaf fn 10 "conj"
 leaf fn 11 "vs.analyzer/ty-order-in"
 leaf fn 12 "count"
+leaf fn 13 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1] [[:Assoc t0 [:key :v] :long t1]] [:fn [[:nil t0] [:or :nil [:tuple :long :nil [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-put!" ["name" "e"] [1 :let "v" [2 :any "no-axiom +"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -3,7 +3,7 @@ name vaeve.host/extend-default
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:01328e57bd3c197fec2910f71844ff7da42d0591f633f1961dd90bc0c9ef8899 272
 module meta meta.wasm sha256:1a7a01ddb66181565f10ee363e572d4d1f01fd42eee630c3c3a902b28d2ae297 547 kind=0
-module meta.1 meta.1.wasm sha256:d19d088be4845726aa73b6a463bdc4d517f7a77f16485593351522dc4cfe0de9 997 kind=0
+module meta.1 meta.1.wasm sha256:36b15d1121db86095bce7d1c54038ec77fe270bebea4885901ac8ad15f6f7aef 981 kind=0
 module meta.2 meta.2.wasm sha256:1a7a01ddb66181565f10ee363e572d4d1f01fd42eee630c3c3a902b28d2ae297 547 kind=0
 module meta.3 meta.3.wasm sha256:77ed4ade7aded485e7f5dc65a8d90cf627dca0532d1f1d71c792b0f4771e6926 458 kind=0
 leaf meta 0 "\x01vaeve.host/extend-default"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/extend-default" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

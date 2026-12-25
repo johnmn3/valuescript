@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/read-node-value
 source vendor/eve/src/eve/list.cljc
 span sha256:fbec399789b606ff196c1d6c9e5dfc83ca183babac877ec2089fdf7e7a68f658 260
-module meta meta.wasm sha256:d3286a95b2ec365add1d8341757cf68cf4058c8794ccb88035e5c8cdb6d0a4a9 859 kind=0
+module meta meta.wasm sha256:52ade9d42815858626184d8218d5cdb9424575ccdd215de1c9d31c52c79987c7 843 kind=0
 module fn fn.wasm sha256:91947318b17f6f3285efe5bc22298ce446fb13d0dd30e4e7473061fea85736ae 6325 kind=1 arity=66
 leaf meta 0 "eve.list/read-node-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/read-node-value" ["sio" "node-off"] [1 :let "vlen" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "node-off"] [5 :any "op var"]] [6 :let "vbs" [7 :call "eve.slab-io/read-bytes" [8 :var "sio"] [9 :var "node-off"] [10 :any "op var"] [11 :var "vlen"]] [12 :call "eve.list/deserialize-element-bytes" [13 :var "vbs"] [14 :var "sio"]]]]]
 cost none :any 5
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

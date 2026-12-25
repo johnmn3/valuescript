@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/future-call*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:eab893620a05159fba47765fb5cb9f0fd75da8f44ff4e5661c506841b2634a7a 135
-module meta meta.wasm sha256:c9132ce8da759c14c7e756355cc468ba05fb839177c733dcfae1bacad2811417 868 kind=0
+module meta meta.wasm sha256:ae9846b8dd245c9b7b64a3f7160c84fac79805aab6e2fadde795e89424057cac 852 kind=0
 module fn fn.wasm sha256:5f042a5e9273b71f82a8da92f454c939a22f5ae21bb580567f323377faa9f74f 910 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/future-call*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/future-call*" ["f"] [1 :call "eve.thread.pool/submit" [2 :call "eve.thread.pool/pool-for" [3 :const :other]] [4 :var "f"] [5 :op "vector" []] [6 :const nil]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

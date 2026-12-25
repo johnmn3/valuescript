@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.aes/expand-key
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:7c89ccf8057fc372505d296c310e089b791fa8c880621ed38513951be1eec1e3 819
-module meta meta.wasm sha256:c95f71b07a4b2151a740a313d8dc486f49c7c485d110e95dacdbcae302b14270 886 kind=0
+module meta meta.wasm sha256:0b5f774448cbd03ccf0e892b7851e7245a3cb508c4e7a2c71e5e2d806d4e9bce 869 kind=0
 module fn fn.wasm sha256:abd9fbf700caacf00f76d5890610e9d712464d0e6b2f0263a6138e9ae7928925 2775 kind=1 arity=65
 leaf meta 0 "eve.net.aes/expand-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.aes/expand-key" ["key"] [1 :let "key'1" [2 :any "no-axiom vec"] [3 :let "ws" [4 :let "bit-xor__h8" [5 :any "op var"] [6 :loop [["i" [7 :const 8]] ["w" [8 :any "no-axiom mapv"]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :const 60]] [13 :let "prev" [14 :let "v__gdf571393985_0" [15 :var "w"] [16 :let "i__gdf571393985_0" [17 :op "dec" ["raw"] [18 :var "i"]] [19 :let "r__gdf571393985_0" [20 :any "no-axiom vs.core/rt-nth-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :any "no-axiom vs.core/prog--nth--2"] [24 :var "r__gdf571393985_0"]]]]] [25 :let "t" [26 :if [27 :any "no-axiom vs.core/num-zero?"] [28 :let "sub" [29 :any "no-axiom mapv"] [30 :any "no-axiom assoc"]] [31 :if [32 :any "no-axiom vs.core/num-equals"] [33 :any "no-axiom mapv"] [34 :var "prev"]]] [35 :recur [36 :op "inc" ["raw"] [37 :var "i"]] [38 :op "conj" ["any" "any"] [39 :var "w"] [40 :any "no-axiom mapv"]]]]] [41 :var "w"]]]] [42 :any "no-axiom mapv"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -1,5 +1,4 @@
 ==
-assoc
 clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
@@ -24,6 +23,8 @@ vs.core/num-zero?
 vs.core/prog--conj!--2
 vs.core/prog--get--2
 vs.core/prog--nth--2
+vs.core/prog-h-ac-last
+vs.core/prog-h-ac-open
 vs.core/prog-h-def-meta!
 vs.core/rt-conj-door
 vs.core/rt-get-door

@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-cyc-inside?" ["iv" "in-grp" "prod"] [1 :loop [["j" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "mk" [6 :any "no-axiom get"] [7 :if [8 :any "no-axiom nil?"] [9 :const :other] [10 :if [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :if [16 :any "no-axiom nil?"] [17 :const :other] [18 :recur [19 :any "no-axiom +"]]] [20 :const :other]]] [21 :recur [22 :any "no-axiom +"]] [23 :const :other]]]] [24 :const :other]]]]
 cost none :any 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

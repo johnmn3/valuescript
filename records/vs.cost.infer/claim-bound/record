@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/claim-bound
 source src/vs/cost/infer.vs
 span sha256:9551b1f92b548471e9189ced7725ccf6a1f5a830dd6cc6b3e338fbf25918961f 209
-module fn fn.wasm sha256:670427923bbce53d8e6ce612118825a88866f2fb9a7d8d51b75e457e8ece9e6d 1538 kind=1
+module fn fn.wasm sha256:1a996d56ae02ffb22d9a8716e9f1b9d6f85dadfea47f565c334d52e70cb721d4 1536 kind=1
 leaf fn 0 "\x02:vs.cost.infer/absent"
 leaf fn 1 "get"
 leaf fn 2 "values-not-equal"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/claim-bound" ["m" "k"] [1 :if [2 :call "vs.cost.infer/m-has?" [3 :var "m"] [4 :var "k"]] [5 :let "f" [6 :call "vs.cost.infer/claim-unq" [7 :any "no-axiom get"]] [8 :if [9 :let "and__0" [10 :any "no-axiom seq?"] [11 :if [12 :var "and__0"] [13 :let "and__1" [14 :any "no-axiom ="] [15 :if [16 :var "and__1"] [17 :any "no-axiom ="] [18 :var "and__1"]]] [19 :var "and__0"]]] [20 :any "vector-items"] [21 :call "vs.cost.infer/bad-claim" [22 :any "no-axiom vs.core/rt-kvmap-own"]]]] [23 :const nil]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

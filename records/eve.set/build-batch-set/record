@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/build-batch-set
 source vendor/eve/src/eve/set.cljc
 span sha256:269389eebcd28651ee59eb2190ca6e064c346d4451db684ba7cc87d38d31b885 1297
-module meta meta.wasm sha256:546ae9d7c6f229687e90c323d602b9dde736852127f09149646c2397e019e23e 818 kind=0
+module meta meta.wasm sha256:9fd56029e06ae07ad757e9c1bfe92ad8f47290e9ed950aa8dbcab46920609aa5 802 kind=0
 module fn fn.wasm sha256:e7f5766c883f4a918518b4c70beb162019df96ad34c61b4439d12387eb35e523 959 kind=1 arity=66
 leaf meta 0 "eve.set/build-batch-set"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/build-batch-set" ["sio" "entries"] [1 :let "entries'1" [2 :call "eve.hamt-batch/unique-entries" [3 :var "entries"]] [4 :let "root" [5 :if [6 :any "no-axiom empty?"] [7 :any "op var"] [8 :call "eve.hamt-batch/build" [9 :var "entries'1"] [10 :const 0] [11 :fn []] [12 :fn []]]] [13 :call "eve.set/hash-set-from-header" [14 :var "sio"] [15 :call "eve.set/write-set-header!" [16 :var "sio"] [17 :any "count-receiver"] [18 :var "root"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

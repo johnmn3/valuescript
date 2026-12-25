@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/mod-l
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
-module meta meta.wasm sha256:517a7b8c8518abe0d7f12b3427cb90b5cf664698494fe09b1b1e193993fb45fa 877 kind=0
-module fn fn.wasm sha256:cc959888f0027322b68e067fb0a1ca3abce3d74a16ba5fce11c979e8a72867a5 5884 kind=1 arity=65
+module meta meta.wasm sha256:1bdb301e78c6b542ad7a200aebd04de9ad5910e5211b1bf8d653b626d5b10645 861 kind=0
+module fn fn.wasm sha256:387862ef198be84898b0bd1ca824a324276c3134f8751928d1caa7dd66250af9 5884 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/mod-l"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +21,11 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-1f3eb9bb45f51153"
+leaf fn 0 "clo-7aaca6f813838ddb"
 leaf fn 1 "identity"
 leaf fn 2 "vec"
 leaf fn 3 "range"
-leaf fn 4 "clo-4927ef70f1034c9a"
+leaf fn 4 "clo-33fd7793cd22b2de"
 leaf fn 5 "vs.core/prog-h-worker?"
 leaf fn 6 "vs.core/prog--available-processors--0"
 leaf fn 7 "vs.core/num-lt"
@@ -68,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/mod-l" ["x"] [1 :let "x'1" [2 :let "par__f1" [3 :fn []] [4 :let "par__i1" [5 :any "no-axiom vec"] [6 :let "par__s1" [7 :any "no-axiom range"] [8 :let "par__q1" [9 :fn []] [10 :if [11 :if [12 :any "no-axiom vs.core/prog-h-worker?"] [13 :const nil] [14 :if [15 :op "<" ["raw" "raw"] [16 :any "no-axiom vs.core/prog--available-processors--0"] [17 :const 2]] [18 :const nil] [19 :if [20 :any "no-axiom vs.core/prog-h-fold-counted?"] [21 :op "<" ["raw" "raw"] [22 :const 4095] [23 :any "count-receiver"]] [24 :const nil]]]] [25 :any "no-axiom vs.core/prog-h-fold-site"] [26 :any "op call"]]]]]] [27 :let "vec__0" [28 :if [29 :if [30 :any "no-axiom clojure.core/vector?"] [31 :const :other] [32 :if [33 :any "no-axiom clojure.core/map?"] [34 :if [35 :any "no-axiom clojure.core/record?"] [36 :const :other] [37 :any "no-axiom clojure.core/nil?"]] [38 :const :other]]] [39 :loop [["j" [40 :const 0]] ["carry" [41 :const 0]] ["x'2" [42 :var "x'1"]]] [43 :if [44 :op "<" ["raw" "raw"] [45 :var "j"] [46 :const 32]] [47 :let "v" [48 :any "op + on a non-number"] [49 :recur [50 :op "inc" ["raw"] [51 :var "j"]] [52 :call "eve.net.ed25519/fdiv" [53 :var "v"] [54 :const 256]] [55 :let "t__tdf740822501_46" [56 :var "x'2"] [57 :let "k__tdf740822501_46" [58 :var "j"] [59 :let "x__tdf740822501_46" [60 :any "no-axiom vs.core/num-mod"] [61 :any "assoc!-receiver"]]]]]] [62 :any "vector-items"]]] [63 :loop [["j'1" [64 :const 0]] ["carry'1" [65 :const 0]] ["x'3" [66 :var "x'1"]]] [67 :if [68 :op "<" ["raw" "raw"] [69 :var "j'1"] [70 :const 32]] [71 :let "v'1" [72 :any "op + on a non-number"] [73 :recur [74 :op "inc" ["raw"] [75 :var "j'1"]] [76 :call "eve.net.ed25519/fdiv" [77 :var "v'1"] [78 :const 256]] [79 :any "no-axiom assoc"]]] [80 :any "vector-items"]]]] [81 :let "x'4" [82 :any "no-axiom clojure.core/nth"] [83 :let "carry'2" [84 :any "no-axiom clojure.core/nth"] [85 :let "x'5" [86 :any "no-axiom reduce"] [87 :if [88 :if [89 :any "no-axiom clojure.core/vector?"] [90 :const :other] [91 :if [92 :any "no-axiom clojure.core/map?"] [93 :if [94 :any "no-axiom clojure.core/record?"] [95 :const :other] [96 :any "no-axiom clojure.core/nil?"]] [97 :const :other]]] [98 :loop [["i" [99 :const 0]] ["x'6" [100 :var "x'5"]] ["out" [101 :op "vector" []]]] [102 :if [103 :op "<" ["raw" "raw"] [104 :var "i"] [105 :const 32]] [106 :let "xi" [107 :let "r__gdf740822501_52" [108 :any "no-axiom vs.core/rt-nth-door"] [109 :if [110 :any "no-axiom vs.core/rt-same?"] [111 :any "no-axiom vs.core/prog--nth--2"] [112 :var "r__gdf740822501_52"]]] [113 :recur [114 :op "inc" ["raw"] [115 :var "i"]] [116 :let "t__tdf740822501_53" [117 :var "x'6"] [118 :let "k__tdf740822501_53" [119 :op "inc" ["raw"] [120 :var "i"]] [121 :let "x__tdf740822501_53" [122 :op "+" ["raw" "raw"] [123 :let "v__gdf740822501_54" [124 :var "x'6"] [125 :let "i__gdf740822501_54" [126 :op "inc" ["raw"] [127 :var "i"]] [128 :let "r__gdf740822501_54" [129 :any "no-axiom vs.core/rt-nth-door"] [130 :if [131 :any "no-axiom vs.core/rt-same?"] [132 :any "no-axiom vs.core/prog--nth--2"] [133 :var "r__gdf740822501_54"]]]]] [134 :call "eve.net.ed25519/fdiv" [135 :var "xi"] [136 :const 256]]] [137 :any "assoc!-receiver"]]]] [138 :op "conj" ["any" "any"] [139 :var "out"] [140 :any "no-axiom vs.core/num-mod"]]]] [141 :var "out"]]] [142 :loop [["i'1" [143 :const 0]] ["x'7" [144 :var "x'5"]] ["out'1" [145 :op "vector" []]]] [146 :if [147 :op "<" ["raw" "raw"] [148 :var "i'1"] [149 :const 32]] [150 :let "xi'1" [151 :let "r__gdf740822501_55" [152 :any "no-axiom vs.core/rt-nth-door"] [153 :if [154 :any "no-axiom vs.core/rt-same?"] [155 :any "no-axiom vs.core/prog--nth--2"] [156 :var "r__gdf740822501_55"]]] [157 :recur [158 :op "inc" ["raw"] [159 :var "i'1"]] [160 :any "no-axiom assoc"] [161 :op "conj" ["any" "any"] [162 :var "out'1"] [163 :any "no-axiom vs.core/num-mod"]]]] [164 :var "out'1"]]]]]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

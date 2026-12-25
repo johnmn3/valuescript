@@ -3,7 +3,7 @@ name eve.flat.chunk/FlatVec--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 order 1000000
-module fn fn.wasm sha256:9af548b5d71294edddbea30f9b6fea0c48adbd2ea3a2a40b6e952643a77cb8e9 832 kind=1 arity=69
+module fn fn.wasm sha256:5e1558b7fcf9cda2ca46856a5513952881151a3ea4d06c9f1b6d2c530befacca 905 kind=1 arity=69
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.flat.chunk/FlatVec"
 leaf fn 2 "\x02:ctx"
@@ -12,11 +12,13 @@ leaf fn 4 "\x02:mm"
 leaf fn 5 "\x02:_h"
 leaf fn 6 "vs.core/prog-h-field-cell"
 leaf fn 7 "\x02:_d"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "vs.core/rt-typed-t"
+leaf fn 8 "vs.core/rt-ds-lit"
+leaf fn 9 "vs.core/rt-ds-put"
+leaf fn 10 "vs.core/rt-kvmap-ds"
+leaf fn 11 "vs.core/rt-typed-t"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/FlatVec--vs-new" ["ctx" "off" "mm" "_h" "_d"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

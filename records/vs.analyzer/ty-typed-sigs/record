@@ -2,8 +2,8 @@ vs-record 1
 name vs.analyzer/ty-typed-sigs
 source src/vs/analyzer.vs
 span sha256:c1c956c0640c053feb742ce5e3c1784503b6cc12b238eb9c0dceb58ba6af7cde 1546
-module fn fn.wasm sha256:0de6995cbb75b82127389f976c36872a2c44990d708780eac284311d62a5e213 3388 kind=1
-module clo-975e9d879e94b05b clo-975e9d879e94b05b.wasm sha256:bfe9c5bc53c1e5cbe05427a66d5c0561ac00397f1205a8475ea4507e8223ee69 741 kind=1 cid=clo-975e9d879e94b05b capc=3 argc=1
+module fn fn.wasm sha256:16f51d7a369d3ad2da8d8acf999b189a35c64c75948c334e937ad85e0ee8ae8f 3410 kind=1
+module clo-975e9d879e94b05b clo-975e9d879e94b05b.wasm sha256:4220f876ff98a6f557169c04c4f4f6df2bb182e609f913dc772012b042042d64 763 kind=1 cid=clo-975e9d879e94b05b capc=3 argc=1
 module clo-4f716f9430745ca8 clo-4f716f9430745ca8.wasm sha256:d78783582b0a79af01aad4cead372a9b7675f7bd198d5ade81b62fd252252d85 858 kind=1 cid=clo-4f716f9430745ca8 capc=2 argc=1
 module clo-b74b8c169e30da87 clo-b74b8c169e30da87.wasm sha256:65a7456fc9284625f55e58f5e060f2ef48145bcdf7809dac0453d2a7fcd4c912 845 kind=1 cid=clo-b74b8c169e30da87 capc=0 argc=2
 leaf fn 0 "vs.analyzer/ty-env"
@@ -32,13 +32,15 @@ leaf fn 22 "clo-975e9d879e94b05b"
 leaf fn 23 "contains?"
 leaf fn 24 "long"
 leaf fn 25 "double"
-leaf fn 26 "clo-b74b8c169e30da87"
-leaf fn 27 "reduce"
+leaf fn 26 "vs.core/rt-vec-lit"
+leaf fn 27 "clo-b74b8c169e30da87"
+leaf fn 28 "reduce"
 leaf clo-975e9d879e94b05b 0 "clo-4f716f9430745ca8"
 leaf clo-975e9d879e94b05b 1 "mapv"
 leaf clo-975e9d879e94b05b 2 "contains?"
 leaf clo-975e9d879e94b05b 3 "vs.analyzer/ty-typed-scalar-name"
 leaf clo-975e9d879e94b05b 4 "any"
+leaf clo-975e9d879e94b05b 5 "vs.core/rt-vec-lit"
 leaf clo-4f716f9430745ca8 0 "contains?"
 leaf clo-4f716f9430745ca8 1 ":long"
 leaf clo-4f716f9430745ca8 2 "values-equal"
@@ -59,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-typed-sigs" ["qn"] [1 :let "t" [2 :let "e" [3 :any "no-axiom get"] [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :if [8 :any "no-axiom nil?"] [9 :const nil] [10 :call "vs.analyzer/ty-entry-term" [11 :var "e"]]]]] [12 :let "sch" [13 :if [14 :any "no-axiom vector?"] [15 :any "no-axiom ="] [16 :const :other]] [17 :let "body" [18 :if [19 :var "sch"] [20 :any "no-axiom nth"] [21 :var "t"]] [22 :let "nv" [23 :if [24 :var "sch"] [25 :call "vs.analyzer/ty-typed-num-vars" [26 :any "no-axiom nth"]] [27 :any "no-axiom vs.core/rt-setof-own"]] [28 :let "out-of-session" [29 :any "no-axiom not"] [30 :if [31 :let "or__0" [32 :any "no-axiom not"] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :let "or__1" [37 :any "no-axiom not"] [38 :if [39 :var "or__1"] [40 :var "or__1"] [41 :let "or__2" [42 :any "no-axiom not"] [43 :if [44 :var "or__2"] [45 :var "or__2"] [46 :let "or__3" [47 :any "no-axiom not="] [48 :if [49 :var "or__3"] [50 :var "or__3"] [51 :let "or__4" [52 :any "no-axiom not="] [53 :if [54 :var "or__4"] [55 :var "or__4"] [56 :let "or__5" [57 :call "vs.analyzer/ty-name-in?" [58 :any "no-axiom deref"] [59 :var "qn"]] [60 :if [61 :var "or__5"] [62 :var "or__5"] [63 :call "vs.analyzer/ty-name-in?" [64 :any "no-axiom deref"] [65 :var "qn"]]]]]]]]]]]]]] [66 :op "vector" []] [67 :let "arm" [68 :any "no-axiom nth"] [69 :let "ps" [70 :any "no-axiom nth"] [71 :let "rst" [72 :any "no-axiom nth"] [73 :let "r" [74 :any "no-axiom nth"] [75 :if [76 :let "or__0'1" [77 :any "no-axiom some?"] [78 :if [79 :var "or__0'1"] [80 :var "or__0'1"] [81 :any "no-axiom >"]]] [82 :op "vector" []] [83 :let "inst" [84 :fn []] [85 :let "uses" [86 :let "or__0'2" [87 :any "no-axiom contains?"] [88 :if [89 :var "or__0'2"] [90 :var "or__0'2"] [91 :loop [["i" [92 :const 0]]] [93 :if [94 :any "no-axiom <"] [95 :if [96 :any "no-axiom contains?"] [97 :const :other] [98 :recur [99 :any "no-axiom +"]]] [100 :const :other]]]]] [101 :let "sigs" [102 :if [103 :var "uses"] [104 :any "vector-items"] [105 :any "vector-items"]] [106 :any "no-axiom reduce"]]]]]]]]]]]]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

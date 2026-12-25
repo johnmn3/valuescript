@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/flat-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d5b4f159f0dd242dc97dc7e0dec18500070c0ef51303bb4f2222a4687082c75 529
-module meta meta.wasm sha256:f1b113eb453984f85bb40a19191f8f0830449abec248fab862731c91c6228ca8 1003 kind=0
+module meta meta.wasm sha256:6a604d58657fb4c91ff73cae497aba9f868778a7b9d9f55010758b87f3065642 987 kind=0
 module fn fn.wasm sha256:a90af42945136d1a7940e143d41cb710c449681100b718f8796bf1542dd3a46e 5592 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/flat-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -80,4 +80,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/flat-handle?" ["x"] [1 :let "or__0" [2 :call "vs.interop/instance-of?" [3 :any "no-axiom vs.core/prog-h-type-object"] [4 :var "x"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "and__0" [9 :any "no-axiom not"] [10 :if [11 :var "and__0"] [12 :call "eve.flat.chunk/class-satisfies?" [13 :const :other] [14 :any "op var"] [15 :var "x"]] [16 :var "and__0"]]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

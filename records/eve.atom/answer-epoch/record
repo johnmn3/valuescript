@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/answer-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:7214712b749a35aa6b96c671a8d1b4693b5ec673bc4b97dec686f16f2b24a863 822
-module meta meta.wasm sha256:6016b5ce260177b0ab4b27552e5de8b002150830dc75f276ea2881ed012cc7ce 1540 kind=0
+module meta meta.wasm sha256:ae39e06fd8c38e0ab94824789b957a1ecffd0b018042edad11867be2f7a9d176 1524 kind=0
 module fn fn.wasm sha256:d98eaa8aa9bf150fad02f1b371de23d69bec9adecfefeb1b61f80dba46f51bdb 832 kind=1 arity=68
 leaf meta 0 "eve.atom/answer-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/answer-epoch" ["root-r" "pin-e" "ptr-off" "ptr"] [1 :let "e" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :any "op var"]] [5 :if [6 :any "no-axiom =="] [7 :var "e"] [8 :var "pin-e"]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

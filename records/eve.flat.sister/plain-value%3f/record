@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:214d10a293f5c18986917f0f9532b66faccf5ac5d13c015ccd2b803058bc2201 370
-module meta meta.wasm sha256:276fcfc2466c86a49269502d73e12cb05ae0820aaaed6ae4a29dd8724e80e8f9 808 kind=0
+module meta meta.wasm sha256:2d06f93f14bc6d422f0eb586e97efaa33cff100ab2005f063126dacb13568cee 791 kind=0
 module fn fn.wasm sha256:48e4d8fcd15d43fd5b58378cd96ea11b1d3ccaed90e47b58c62e03749ef0403c 3449 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/plain-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -62,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/plain-value?" ["x"] [1 :let "or__0" [2 :any "no-axiom nil?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom string?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom number?"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom keyword?"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom symbol?"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom boolean?"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "or__6" [32 :any "no-axiom char?"] [33 :if [34 :var "or__6"] [35 :var "or__6"] [36 :let "and__0" [37 :call "vs.interop/instance-of?" [38 :any "no-axiom vs.core/prog-h-type-object"] [39 :var "x"]] [40 :if [41 :var "and__0"] [42 :let "java-o__" [43 :call "vs.interop/invoke" [44 :call "vs.interop/class-of" [45 :var "x"]] [46 :const :other]] [47 :if [48 :if [49 :any "no-axiom vs.core/rt-map?"] [50 :let "r__gdf1339856549_0" [51 :any "no-axiom vs.core/rt-get-door"] [52 :if [53 :any "no-axiom vs.core/rt-same?"] [54 :any "no-axiom vs.core/prog--get--2"] [55 :var "r__gdf1339856549_0"]]] [56 :const :other]] [57 :call "vs.interop/invoke" [58 :var "java-o__"] [59 :const :other] [60 :const :other]] [61 :any "op interop"]]] [62 :var "and__0"]]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

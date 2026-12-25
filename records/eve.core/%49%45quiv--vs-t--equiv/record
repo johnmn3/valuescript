@@ -7,7 +7,7 @@ module value value.wasm sha256:39ff09d9f4503aefd26061811b8b7e882a686ee2c782cc95c
 module meta meta.wasm sha256:9abe52fd37e6c5b8726b4b667c368ddf8103178a7b8c81581b341d6972db6d06 493 kind=0
 module meta.1 meta.1.wasm sha256:6ac93f900055f39d9cbb67a9b0d69f82fff8b3084a627ec73b1911f89118cab3 590 kind=0
 module meta.2 meta.2.wasm sha256:d0769891919d521f4ce93129733ae9869400191dff1ff70952c01b50362aac68 530 kind=0
-module meta.3 meta.3.wasm sha256:f29a7b3e85e9b1283d6fa9e82ca51d6d1d364c11d4b8951fdb755ab4ab717cde 741 kind=0
+module meta.3 meta.3.wasm sha256:08af3bb583d4a75f2a97a678c5d899831eec18a84dfb3475f29a1f4968b6c5ef 724 kind=0
 leaf value 0 "eve.core/IEquiv--vs-t--equiv"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/IEquiv--vs-t--equiv" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/mont-mul
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:90537b09d64f7a346451c572a6620ba8bef40754e73cbbb6dd917eabfe7b59c3 78
-module meta meta.wasm sha256:baa8721a16aac66be1ae076d5fb2b5cbad6792805a68f5b488b385a882f44287 843 kind=0
+module meta meta.wasm sha256:3a4e0e0b0ebdc6308d543d8e3b2e70642589a1733c79a2d466114ed8d1c9dc32 827 kind=0
 module fn fn.wasm sha256:f51f6ac2c5835416459faa6d8f6e7d8354f163369b5327d8db2a4032ad9c52f2 2579 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/mont-mul"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/mont-mul" ["ctx" "a" "b"] [1 :call "eve.net.bignum/redc" [2 :var "ctx"] [3 :call "eve.net.bignum/mul" [4 :var "a"] [5 :var "b"]]]]
 cost none :callee 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

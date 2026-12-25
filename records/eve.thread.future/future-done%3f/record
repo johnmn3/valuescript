@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.future/future-done?
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:c5c8dd06ba5637df983743813c9ea55256689f1aeb05de6aaffa99dd02f93270 51
-module meta meta.wasm sha256:7a3d33fd3fd8200683492232a48e71b1271e148a78ed5d5719bfc4266ff05ceb 749 kind=0
+module meta meta.wasm sha256:051c6a9ef6020ca61d9722fd18603ef36b03819e4b10aaa322ac9444d2858901 733 kind=0
 module fn fn.wasm sha256:34fecb6b49af9191e7c80d482f5e1fb9ed4eb57f66b9c4da246504af577c814a 874 kind=1 arity=65
 leaf meta 0 "eve.thread.future/future-done?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.future/future-done?" ["f"] [1 :call "eve.thread.descriptor/done?" [2 :call "eve.thread.future/descriptor-of" [3 :var "f"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

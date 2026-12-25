@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/assoc-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:45bd0cd31228389b0689aa64a4eb14364f963c95902bf8816b1d4c4ae98ca05e 1441
-module meta meta.wasm sha256:8392ee9002b2c9fb536fb18588466f640bd61e24d068472ca2e353108e8ddff7 767 kind=0
+module meta meta.wasm sha256:31bfc7317b47b8559f16f04caec84c3cd09fcf3e8618958245faa94f170cb3f9 750 kind=0
 module value value.wasm sha256:2c8ca6e7015aba59b35d7ead341125644d9c3ce5b270e49fe259faca932e4b19 520 kind=2
-module meta.1 meta.1.wasm sha256:7e2a9c82415360706242e7622354a931084de66aa97fd91b1c5a407a0a42fc9a 702 kind=0
-module fn fn.wasm sha256:f123d6da92a4d9e12106647f36ef8b083427e7bc89aa04a8d38c58ff2535e364 21501 kind=1 arity=67
+module meta.1 meta.1.wasm sha256:14dbdaf4209e92f7013a50c013e89b2d15d30817c480ffb4cef8aa57cb19e222 692 kind=0
+module fn fn.wasm sha256:1b318ed39d0b00b0816bfa34cbc5ce8fa62724bd5a86ceb8aabbe564a6431478 21497 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/assoc-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -96,8 +96,8 @@ leaf fn 54 "eve.flat.chunk/scan"
 leaf fn 55 "eve.flat.chunk/build-chunk"
 leaf fn 56 "vs.core/num-lt"
 leaf fn 57 "vs.core/num-bnot"
-leaf fn 58 "nth"
-leaf fn 59 "vs.core/rt-vec-lit"
+leaf fn 58 "vs.core/rt-vec-lit"
+leaf fn 59 "nth"
 leaf fn 60 "\x02:shapes"
 leaf fn 61 "vs.core/rt-nth-door"
 leaf fn 62 "vs.core/prog--nth--2"
@@ -134,4 +134,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/assoc-flat" ["h" "k" "v"] [1 :let "ctx" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :let "off" [5 :call "eve.flat.chunk/handle-off" [6 :var "h"]] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "off"]] [11 :let "vr" [12 :call "eve.flat.chunk/to-rep" [13 :var "v"]] [14 :if [15 :let "or__0" [16 :call "eve.flat.chunk/IRowHandle--vs-sat?" [17 :var "h"]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :call "eve.flat.chunk/IRecordInfo--vs-sat?" [22 :var "h"]]]] [23 :call "eve.flat.chunk/repack" [24 :var "h"] [25 :fn []]] [26 :if [27 :any "no-axiom =="] [28 :let "vec__0" [29 :call "eve.flat.chunk/map-parts" [30 :var "ctx"] [31 :var "off"]] [32 :let "s" [33 :any "no-axiom clojure.core/nth"] [34 :let "p" [35 :any "no-axiom clojure.core/nth"] [36 :let "sh" [37 :let "v__gdf329142719_1" [38 :any "no-axiom vs.core/rt-field"] [39 :let "i__gdf329142719_1" [40 :var "s"] [41 :let "r__gdf329142719_1" [42 :any "no-axiom vs.core/rt-nth-door"] [43 :if [44 :any "no-axiom vs.core/rt-same?"] [45 :any "no-axiom vs.core/prog--nth--2"] [46 :var "r__gdf329142719_1"]]]]] [47 :let "ks" [48 :let "r__gdf329142719_2" [49 :any "no-axiom vs.core/rt-get-door"] [50 :if [51 :any "no-axiom vs.core/rt-same?"] [52 :any "no-axiom vs.core/prog--get--2"] [53 :var "r__gdf329142719_2"]]] [54 :let "i" [55 :call "eve.flat.chunk/shape-index" [56 :var "ctx"] [57 :var "sh"] [58 :var "k"]] [59 :let "or__0'1" [60 :if [61 :let "and__0" [62 :any "no-axiom not"] [63 :if [64 :var "and__0"] [65 :call "eve.flat.chunk/appendable?" [66 :var "ctx"] [67 :var "vr"]] [68 :var "and__0"]]] [69 :call "eve.flat.chunk/append-attempt" [70 :fn []]] [71 :const nil]] [72 :if [73 :var "or__0'1"] [74 :var "or__0'1"] [75 :call "eve.flat.chunk/repack" [76 :var "h"] [77 :fn []]]]]]]]]]] [78 :call "eve.flat.chunk/repack" [79 :var "h"] [80 :fn []]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

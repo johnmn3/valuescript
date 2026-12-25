@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/ks-shims
 source src/vs/wasm/encode.vs
 span sha256:801ace14e636b53b15382033135bad366cc9851a826a3d5dcfe91b59717341e8 432
-module fn fn.wasm sha256:d2df2f900ac877ac33de12da6f57f1aa49478bde4b60284619468da5a18d8eb0 897 kind=1
+module fn fn.wasm sha256:9636d900a9fa792fe06c4bdcf4056358f4189485f1177ee743d833da2e36024d 1002 kind=1
 leaf fn 0 "\x01ks_load8"
 leaf fn 1 "\x02:i32"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -22,9 +22,12 @@ leaf fn 15 "\x01ks_store_f64"
 leaf fn 16 "\x01ks_store_f32"
 leaf fn 17 "\x01ks_copy"
 leaf fn 18 "\x01ks_fill"
+leaf fn 19 "vs.core/rt-ds-lit"
+leaf fn 20 "vs.core/rt-ds-put"
+leaf fn 21 "vs.core/rt-vec-ds"
 type 1 [:fn [[] [:tuple [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword :keyword] :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/ks-shims" [] [1 :any "vector-items"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -17,7 +17,6 @@ vs.compiler-utils/form-conj
 vs.compiler-utils/form-range
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
-vs.core/rt-drop-own
 vs.jit-wasm/-wcnm
 vs.jit-wasm/-wcoff
 vs.jit-wasm/anode-ctor-fi

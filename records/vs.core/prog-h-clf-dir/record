@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-dir
 source src/vs/core.vs
 span sha256:a8047fd8333a7fec52379a7302cb11bb4aa8fd63521e5bc999dcc65bad8b76a3 1388
-module fn fn.wasm sha256:b633f3ed1b07ffb0ccb99dd948e3c4b6353b673bcf145008cc215499609e8a4f 5271 kind=1
+module fn fn.wasm sha256:e1194b6c5f45c90f086266d5f780e8121d8a176da453d578e3935453e2f47972 5255 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-strlen-gt?"
 leaf fn 2 "vs.core/rt-ssub"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-clf-dir" ["f" "i"] [1 :loop [["i'1" [2 :var "i"]] ["ps" [3 :any "no-axiom vs.core/rt-vec0"]]] [4 :let "c" [5 :if [6 :any "no-axiom vs.core/rt-strlen-gt?"] [7 :any "no-axiom vs.core/rt-ssub"] [8 :const :other]] [9 :let "tok" [10 :if [11 :if [12 :any "no-axiom ="] [13 :const :other] [14 :if [15 :any "no-axiom ="] [16 :const :other] [17 :any "no-axiom vs.core/prog-h-clf-digit?"]]] [18 :loop [["j" [19 :any "no-axiom +"]]] [20 :if [21 :any "no-axiom vs.core/prog-h-clf-digit?"] [22 :recur [23 :any "no-axiom +"]] [24 :any "vector-items"]]] [25 :if [26 :any "no-axiom ="] [27 :any "vector-items"] [28 :if [29 :if [30 :any "no-axiom ="] [31 :const :other] [32 :any "no-axiom ="]] [33 :any "vector-items"] [34 :if [35 :any "no-axiom ="] [36 :any "vector-items"] [37 :any "vector-items"]]]]] [38 :let "j'1" [39 :any "no-axiom vs.core/rt-seqat"] [40 :let "ps2" [41 :any "no-axiom vs.core/rt-vconj"] [42 :if [43 :if [44 :any "no-axiom vs.core/rt-strlen-gt?"] [45 :any "no-axiom ="] [46 :const :other]] [47 :recur [48 :any "no-axiom +"] [49 :var "ps2"]] [50 :let "ps3" [51 :if [52 :if [53 :any "no-axiom ="] [54 :any "no-axiom vs.core/rt-nil?"] [55 :const :other]] [56 :any "no-axiom vs.core/rt-vec0"] [57 :var "ps2"]] [58 :loop [["k" [59 :var "j'1"]] ["colon" [60 :const :other]] ["at" [61 :const :other]]] [62 :let "m" [63 :if [64 :any "no-axiom vs.core/rt-strlen-gt?"] [65 :any "no-axiom vs.core/rt-ssub"] [66 :const :other]] [67 :if [68 :any "no-axiom ="] [69 :recur [70 :any "no-axiom +"] [71 :const :other] [72 :var "at"]] [73 :if [74 :any "no-axiom ="] [75 :recur [76 :any "no-axiom +"] [77 :var "colon"] [78 :const :other]] [79 :if [80 :any "no-axiom ="] [81 :any "op throw"] [82 :any "vector-items"]]]]]]]]]]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

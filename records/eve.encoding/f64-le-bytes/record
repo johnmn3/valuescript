@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/f64-le-bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:9482550384ca9623027da24eb6fab0e1e81a448415722b0730a092455b4e99aa 60
-module meta meta.wasm sha256:1b63824e8a58b4396990cee045c94a48a0538348d63ad4d34726f8f940dba3f3 742 kind=0
+module meta meta.wasm sha256:dec8031c6a8ba9990bf082e32b6a23d902cdcf081a6399f4becd3704810b63f3 726 kind=0
 module fn fn.wasm sha256:cca1b9e9cf6aca43a5ca8a411ad263d7e7e783dea0a97d8cd2652207a9d5154e 1439 kind=1 arity=65
 leaf meta 0 "eve.encoding/f64-le-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/f64-le-bytes" ["v"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

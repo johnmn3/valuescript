@@ -3,7 +3,7 @@ name eve.fsync/EXT4_SUPER_MAGIC
 source vendor/eve/src/eve/fsync.cljc
 span sha256:4f9b8b8da0d330220b3c34f735a1aa2d9834aedbfdde2a23a188054ce4be5396 37
 module value value.wasm sha256:e12343ae15ec6e2d947cc0a610b2ecba1c49362b7431bc509f23c6631b0c9252 466 kind=2
-module meta meta.wasm sha256:9b7d11e79ba8e6e37902d6e036db998b7ae18f060f61cb463623a76b172dc1c3 698 kind=0
+module meta meta.wasm sha256:0e25833ccf0e43730b089f152e220e9cb24de5c41889b4daa13f632ae4989c2f 688 kind=0
 leaf value 0 "eve.fsync/EXT4_SUPER_MAGIC"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.fsync/EXT4_SUPER_MAGIC"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.fsync/EXT4_SUPER_MAGIC" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

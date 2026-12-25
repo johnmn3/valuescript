@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/elem-count
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1d60f08caa5b0bb85e558688e1e0fbe28ed2e652e7549b0bdc46d1647dd8ff44 344
-module meta meta.wasm sha256:566439e00e4d6c03218dab09f0f4827c1742e0b78e46e38acf115bf6440ed631 966 kind=0
-module fn fn.wasm sha256:508115937b064dc0dc1354a4e5ed21b498720ef240e458875e067c521e3dcc7c 9415 kind=1 arity=66
+module meta meta.wasm sha256:a178f0a052846fad7d1da9269c4729bdfd7a6bb93ce52650fbd3a6912e1b6429 970 kind=0
+module fn fn.wasm sha256:f7bcf271a29643dc6d2fae540d16f898cca881d71e57b072b19dd24c5e254a2e 9407 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/elem-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,10 +20,11 @@ leaf meta 12 "zipmap"
 leaf meta 13 "with-meta"
 leaf meta 14 "\x01off"
 leaf meta 15 "\x01long"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -33,14 +34,14 @@ leaf fn 5 "binary-ubyte"
 leaf fn 6 "vs.core/num-ulong"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "nth"
-leaf fn 10 "\x02:wide?"
-leaf fn 11 "eve.flat.chunk/parse-column"
-leaf fn 12 "\x02:n"
-leaf fn 13 "vs.core/rt-get-door"
-leaf fn 14 "vs.core/prog--get--2"
-leaf fn 15 "vs.core/num-long"
-leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "nth"
+leaf fn 11 "\x02:wide?"
+leaf fn 12 "eve.flat.chunk/parse-column"
+leaf fn 13 "\x02:n"
+leaf fn 14 "vs.core/rt-get-door"
+leaf fn 15 "vs.core/prog--get--2"
+leaf fn 16 "vs.core/num-long"
 leaf fn 17 "first"
 leaf fn 18 "\x02:plans"
 leaf fn 19 "deref"
@@ -66,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/elem-count" ["ctx" "off"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

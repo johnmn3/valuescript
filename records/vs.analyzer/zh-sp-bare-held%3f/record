@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zh-sp-bare-held?" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :let "hn" [8 :if [9 :any "no-axiom reader-symbol?"] [10 :any "no-axiom reader-symbol-name"] [11 :const nil]] [12 :if [13 :let "or__0" [14 :any "no-axiom ="] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "or__1" [19 :any "no-axiom ="] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :let "or__2" [24 :any "no-axiom ="] [25 :if [26 :var "or__2"] [27 :var "or__2"] [28 :any "no-axiom ="]]]]]]] [29 :call "vs.analyzer/f1-core-head?" [30 :var "h"] [31 :var "hn"] [32 :var "locals"] [33 :var "ns"]] [34 :const :other]]]] [35 :const :other]] [36 :any "no-axiom not"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

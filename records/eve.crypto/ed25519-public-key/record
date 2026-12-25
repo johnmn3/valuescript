@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/ed25519-public-key
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:7a0a2f891d88c2e121a3aa92cdb06b3522db10eb6d9e7724663b1951c880f521 227
-module meta meta.wasm sha256:a1d2baeeb1cca4ec689fa94ef0fc2f826a5362bc58b65efcf82857d680482b79 887 kind=0
-module fn fn.wasm sha256:366c5735193c0f6efb9739344f714036d07e459389dd6de864d4c5cafe461ca1 1721 kind=1 arity=65
+module meta meta.wasm sha256:6b428148a217261aae0600f9897d79f53fe308db3ccc958354ada3f17fceaafd 871 kind=0
+module fn fn.wasm sha256:4b9c2536474334fe3744030006681f9b60363e5a9bcc56c9c3e0cc6c2e88b621 1711 kind=1 arity=65
 leaf meta 0 "eve.crypto/ed25519-public-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto/ed25519-public-key" ["seed"] [1 :call "eve.crypto/out" [2 :any "no-axiom vs.core/rt-crypto-ed25519-public-key"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

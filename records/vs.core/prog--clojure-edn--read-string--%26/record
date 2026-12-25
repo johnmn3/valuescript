@@ -37,9 +37,9 @@ leaf fn 30 "vs.core/prog-h-edn-read"
 inline vs.core/prog--get--3
 inline vs.core/prog-h-cset-count
 inline vs.core/prog-h-edn-cps
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
+type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--clojure-edn--read-string--&" ["a"] [1 :let "n" [2 :any "no-axiom vs.core/prog-h-cset-count"] [3 :let "opts" [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom vs.core/prog--assoc--3"] [7 :any "no-axiom vs.core/prog--nth--3"]] [8 :let "s" [9 :any "no-axiom vs.core/prog--nth--3"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-nil"] [13 :let "r" [14 :any "no-axiom vs.core/prog-h-edn-read"] [15 :any "no-axiom vs.core/prog--nth--3"]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

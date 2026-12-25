@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/live?
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:c75d7ef188c0efd16d993db1ba6638863367d03efc787fc13bceb132e54ac960 189
-module meta meta.wasm sha256:2f0275f92bf707ae6febb32d51a76d6fa909962e943aa761f01c12b492367b82 794 kind=0
+module meta meta.wasm sha256:83956c82730edb41b71a25919c0b8731dcd5e4ff44e3cbc25f982a74e6ab2d54 777 kind=0
 module fn fn.wasm sha256:39e8942a546aa61d46d7d740e74b6829515df12f2b729c7cfeece5a68316f132 1544 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/live?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/live?" ["p"] [1 :let "s" [2 :any "no-axiom deref"] [3 :let "case__0" [4 :let "r__gdf2021762422_1" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf2021762422_1"]]] [10 :if [11 :any "no-axiom vs.core/num-equals"] [12 :const :other] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :let "or__0" [16 :call "eve.thread.cell/-claimable?" [17 :let "r__gdf2021762422_2" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf2021762422_2"]]]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :let "and__0" [27 :any "no-axiom some?"] [28 :if [29 :var "and__0"] [30 :any "no-axiom not"] [31 :var "and__0"]]]]] [32 :const :other]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/stop-alloc-tracking
 source src/vs/core.vs
 span sha256:6d155b20cd2f6403e6258ccece6391eec2a775cee8b08e6c3e7354fbb67d6faf 662
-module fn fn.wasm sha256:37f909bd1a68271c9c0b41ac52a7c0a5f97533bf767848ef82255c79f60e2ef9 1071 kind=1
+module fn fn.wasm sha256:999b9e44d7b10a53267ff277a2686fd3787e901877c5c22cad99367b1ccc58e2 1140 kind=1
 leaf fn 0 "vs.core/rt-alloc-track-stop"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/rt-kstat-at"
@@ -12,13 +12,15 @@ leaf fn 5 "vs.core/rt-class-block-size"
 leaf fn 6 "\x02:allocs"
 leaf fn 7 "\x02:frees"
 leaf fn 8 "\x02:leaked"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "vs.core/rt-accpush"
-leaf fn 11 "vs.core/rt-accvec"
-leaf fn 12 "vs.core/rt-kstat-free"
+leaf fn 9 "vs.core/rt-ds-lit"
+leaf fn 10 "vs.core/rt-ds-put"
+leaf fn 11 "vs.core/rt-kvmap-ds"
+leaf fn 12 "vs.core/rt-accpush"
+leaf fn 13 "vs.core/rt-accvec"
+leaf fn 14 "vs.core/rt-kstat-free"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-accvec"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/stop-alloc-tracking" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-alloc-track-stop"] [3 :let "b" [4 :any "no-axiom vs.core/rt-accnew"] [5 :let "rows" [6 :loop [["c" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "a" [11 :any "no-axiom vs.core/rt-kstat-at"] [12 :let "f" [13 :any "no-axiom vs.core/rt-kstat-at"] [14 :any "op do"]]] [15 :any "no-axiom vs.core/rt-accvec"]]] [16 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

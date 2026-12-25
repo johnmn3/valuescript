@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/make-eve-array-instance
 source vendor/eve/src/eve/array.cljc
 span sha256:77d7dddfa09183c2ab34675d3ae4a4ecd6ec51a5af6495298278a4b7c3f34928 390
-module meta meta.wasm sha256:b1ea686ee887b230e5511ef63834e090345ca4e2d15aede34130fed077413aa3 1014 kind=0
-module fn fn.wasm sha256:fcfaa5f6e208966a35149251943e3181038d8de8236a57f22269937dad63076b 10186 kind=1 arity=66
+module meta meta.wasm sha256:55e6665e747ddd54f0ab4b30b095e20a87a1d138e6303d176653d87bce5f3e97 997 kind=0
+module fn fn.wasm sha256:2a31e00038a91d94e885b9b38f5f616397519334f02db768b3f750b505900c28 10295 kind=1 arity=66
 leaf meta 0 "eve.array/make-eve-array-instance"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,11 +46,13 @@ leaf fn 19 "\x02:elem-shift__"
 leaf fn 20 "\x02:atomic?__"
 leaf fn 21 "\x02:hash-cache__"
 leaf fn 22 "vs.core/prog-h-field-cell"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "vs.core/rt-typed-t"
-leaf fn 25 "vs.core/num-bnot"
-leaf fn 26 "vs.core/num-add"
-leaf fn 27 "mmap/i32"
+leaf fn 23 "vs.core/rt-ds-lit"
+leaf fn 24 "vs.core/rt-ds-put"
+leaf fn 25 "vs.core/rt-kvmap-ds"
+leaf fn 26 "vs.core/rt-typed-t"
+leaf fn 27 "vs.core/num-bnot"
+leaf fn 28 "vs.core/num-add"
+leaf fn 29 "mmap/i32"
 inline eve.array/->EveArray
 inline eve.array/subtype->atomic?
 inline eve.array/subtype->elem-shift
@@ -60,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/make-eve-array-instance" ["sio" "slab-off"] [1 :let "subtype" [2 :call "eve.slab-io/read-u8" [3 :var "sio"] [4 :var "slab-off"] [5 :const 1]] [6 :let "elem-shift" [7 :call "eve.array/subtype->elem-shift" [8 :var "subtype"]] [9 :let "atomic?" [10 :call "eve.array/subtype->atomic?" [11 :var "subtype"]] [12 :call "eve.array/->EveArray" [13 :var "sio"] [14 :var "slab-off"] [15 :var "subtype"] [16 :var "elem-shift"] [17 :var "atomic?"] [18 :const nil]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

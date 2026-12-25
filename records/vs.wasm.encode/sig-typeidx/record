@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/sig-typeidx
 source src/vs/wasm/encode.vs
 span sha256:fb8d8fd52dd87d5406fcd4824eadb0db589b8982d1da0f24e35ba1cf3e9ea56e 627
-module fn fn.wasm sha256:f1cffe67c00c7b5151cc4270d973af31bb36b8a4fe12b6d7326568df5e230e47 2441 kind=1
+module fn fn.wasm sha256:283c6e80b1245718b60edf7b277f041c9a0bef65139de295f3cec412a23cf92c 2423 kind=1
 module clo-7ec81934e8a114fd clo-7ec81934e8a114fd.wasm sha256:243c23d5ad2261029c1eb09222616fb52017fe10bb3fcf8985489a43f54c3bbd 356 kind=1 cid=clo-7ec81934e8a114fd capc=0 argc=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "values-equal"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/sig-typeidx" ["params" "ret"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

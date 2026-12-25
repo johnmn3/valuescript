@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.Symbol/create
 source src/clojure/lang/Symbol.vs
 span sha256:8b2bc293263ff0a3d9561dddf7d85e59549a6a3c47c35a238a9623a4db354e59 143
-module fn fn.wasm sha256:744a6ee088c788a058ce549e90b61de42aa57d42fe782a14935a5bc5ed025aca 1050 kind=1 arity=65
+module fn fn.wasm sha256:fde8153f8ecf7f5e1efddd5bb7181f7bbc8ad86bf211cacfc945da1f816957a2 1048 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:e661ebd0988f132f397a9f3a91d6c62e85fb53692732bde0421f257c58dcc9f6 464 kind=1 arity=66
 leaf fn 0 "/"
 leaf fn 1 "clojure.string/index-of"
@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.lang.Symbol/create" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

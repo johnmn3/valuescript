@@ -3,7 +3,7 @@ name eve.tally/F_PUB
 source vendor/eve/src/eve/tally.cljc
 span sha256:797465f988760ee72856ffe5372a1ab23392d23c76b99a482e1edc5e44843dc6 21
 module value value.wasm sha256:6f5aee79c9bb2e868880804b3e77291e38b3b0c6ec8b8c46504f889f7917bb14 453 kind=2
-module meta meta.wasm sha256:a6de48888597f1d2f56d6e66dfd29f25284c788842e18fe13d1b0b434fb500d1 676 kind=0
+module meta meta.wasm sha256:2b3031b6f2f7395dd28d3b669bc21707d75e83294342ad81add20fabb700c10c 666 kind=0
 leaf value 0 "eve.tally/F_PUB"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.tally/F_PUB"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/F_PUB" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

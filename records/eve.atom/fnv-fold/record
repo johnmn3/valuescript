@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/fnv-fold
 source vendor/eve/src/eve/atom.cljc
 span sha256:77f8697998451561d02ef76007eea86dbb806bd014b78028719d43dc1078931d 68
-module meta meta.wasm sha256:05cab9931c974fc11d0aa6b8c9da9eb4ca0a2d443734d368e57fef3a6ecc3cd6 798 kind=0
+module meta meta.wasm sha256:ee3b81384aded13423d80589d6820fe5317823d4808388dfb94bb35921e363be 782 kind=0
 module fn fn.wasm sha256:cc34619890136378b7d1a53857dbf67d2e77d817df96b05f037cf7b5b711cee9 1199 kind=1 arity=66
 leaf meta 0 "eve.atom/fnv-fold"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/fnv-fold" ["h" "x"] [1 :call "eve.int32/imul" [2 :op "bit-xor" ["box" "box"] [3 :var "h"] [4 :call "eve.int32/i32" [5 :var "x"]]] [6 :const 16777619]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

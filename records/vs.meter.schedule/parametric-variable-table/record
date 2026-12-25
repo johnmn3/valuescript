@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/parametric-variable-table
 source src/vs/meter/schedule.vs
 span sha256:e7e4484a15de70a635a32d17b462fbc79133a14bb601b707672ba1d7cd2d5f9e 234
-module value value.wasm sha256:ccfc95e26e9c5a254aebd2c11e43a0f29778a3a908293e5382f73816bc2f0398 610 kind=2
+module value value.wasm sha256:748fb7fb0733076b8f0565ba7ca4bcee33df01e48f8eae2712db96d44667872f 707 kind=2
 leaf value 0 "drop"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "select"
@@ -14,9 +14,12 @@ leaf value 7 "global.get"
 leaf value 8 "global.set"
 leaf value 9 "table.get"
 leaf value 10 "table.set"
+leaf value 11 "vs.core/rt-ds-lit"
+leaf value 12 "vs.core/rt-ds-put"
+leaf value 13 "vs.core/rt-vec-ds"
 type 1 [:tuple [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/parametric-variable-table" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

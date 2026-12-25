@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/read-u8
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:eab789e02ad6b6280f61a0f5fd1ed4033c87fb2a437307495985759241234c33 115
-module meta meta.wasm sha256:6c4394dca1589524502d352956ee34fbcd880cf0a21a9225e3345289bf988d3c 757 kind=0
+module meta meta.wasm sha256:7ba16c8e5eacdbf9b6581e44e79bb4a2943afe6cc903568ded6572fb100ffae0 740 kind=0
 module fn fn.wasm sha256:c619339882a797b5dc87d9fe05be41fd98a20dbafeab666926d4f52c2ea036ef 2106 kind=1 arity=67
 leaf meta 0 "eve.slab-io/read-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/read-u8" ["s" "off" "f"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/u8" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]]] [8 :call "eve.deftype-proto.alloc/-sio-read-u8" [9 :var "s"] [10 :var "off"] [11 :var "f"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

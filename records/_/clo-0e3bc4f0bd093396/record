@@ -2,7 +2,7 @@ vs-record 1
 name clo-0e3bc4f0bd093396
 source vendor/eve/src/eve/atom.cljc
 span sha256:f79b165505f6ecc71b24b83044356264d0eab9ad05fe7d996150c8e4645e1cb4 12739
-module clo-0e3bc4f0bd093396 clo-0e3bc4f0bd093396.wasm sha256:2ec3cd992b22cf6b2b8ac463b4d41971c9e576e444a2896dd2a2709d99c08392 32913 kind=1 cid=clo-0e3bc4f0bd093396 capc=1 argc=0 arity=65
+module clo-0e3bc4f0bd093396 clo-0e3bc4f0bd093396.wasm sha256:7d61dca585d1e39cf264ac5faa0f8d9296b0ccf8d88cc2a5e23377b26f214d77 32905 kind=1 cid=clo-0e3bc4f0bd093396 capc=1 argc=0 arity=65
 leaf clo-0e3bc4f0bd093396 0 "nth"
 leaf clo-0e3bc4f0bd093396 1 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf clo-0e3bc4f0bd093396 2 "vs.core/rt-ptc-call2"
@@ -85,17 +85,17 @@ leaf clo-0e3bc4f0bd093396 78 "eve.atom/deref-deliver"
 leaf clo-0e3bc4f0bd093396 79 "eve.deftype-proto.data/eve->clj"
 leaf clo-0e3bc4f0bd093396 80 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf clo-0e3bc4f0bd093396 81 "eve.atom/read-answer"
-leaf clo-0e3bc4f0bd093396 82 "\x02:eve.atom/none"
-leaf clo-0e3bc4f0bd093396 83 "eve.deftype-proto.alloc/LoggingSlabIO"
-leaf clo-0e3bc4f0bd093396 84 "vs.core/rt-slot-ref"
-leaf clo-0e3bc4f0bd093396 85 "\x02:log"
-leaf clo-0e3bc4f0bd093396 86 "vs.core/rt-field"
-leaf clo-0e3bc4f0bd093396 87 "eve.tally/free-unreached!"
-leaf clo-0e3bc4f0bd093396 88 "vs.core/rt-reset-door"
-leaf clo-0e3bc4f0bd093396 89 "vs.core/prog--reset!--2"
-leaf clo-0e3bc4f0bd093396 90 "vs.core/rt-drop-own"
-leaf clo-0e3bc4f0bd093396 91 "\x02:ok"
-leaf clo-0e3bc4f0bd093396 92 "vs.core/rt-vec-lit"
+leaf clo-0e3bc4f0bd093396 82 "vs.core/rt-vec-lit"
+leaf clo-0e3bc4f0bd093396 83 "\x02:eve.atom/none"
+leaf clo-0e3bc4f0bd093396 84 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf clo-0e3bc4f0bd093396 85 "vs.core/rt-slot-ref"
+leaf clo-0e3bc4f0bd093396 86 "\x02:log"
+leaf clo-0e3bc4f0bd093396 87 "vs.core/rt-field"
+leaf clo-0e3bc4f0bd093396 88 "eve.tally/free-unreached!"
+leaf clo-0e3bc4f0bd093396 89 "vs.core/rt-reset-door"
+leaf clo-0e3bc4f0bd093396 90 "vs.core/prog--reset!--2"
+leaf clo-0e3bc4f0bd093396 91 "vs.core/rt-drop-own"
+leaf clo-0e3bc4f0bd093396 92 "\x02:ok"
 leaf clo-0e3bc4f0bd093396 93 "eve.tally/hold-root!"
 leaf clo-0e3bc4f0bd093396 94 "\x02:journal"
 leaf clo-0e3bc4f0bd093396 95 "vs.core/rt-same?"
@@ -157,4 +157,4 @@ leaf clo-0e3bc4f0bd093396 150 "eve.atom/jlog-write!"
 leaf clo-0e3bc4f0bd093396 151 "eve.tally/free-unheld!"
 leaf clo-0e3bc4f0bd093396 152 "\x02:retry"
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

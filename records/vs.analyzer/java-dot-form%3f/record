@@ -12,9 +12,9 @@ leaf fn 5 "form-count"
 leaf fn 6 "greater-than"
 leaf fn 7 "js-nth"
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any [:no-summary "reader-symbol?"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "reader-symbol?"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/java-dot-form?" ["head" "form" "scope"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom ="] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom nil?"] [15 :if [16 :var "and__3"] [17 :let "and__4" [18 :any "no-axiom >"] [19 :if [20 :var "and__4"] [21 :let "m" [22 :any "no-axiom form-nth"] [23 :let "or__0" [24 :any "no-axiom reader-symbol?"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :let "and__0'1" [29 :any "no-axiom form-list?"] [30 :if [31 :var "and__0'1"] [32 :let "and__1'1" [33 :any "no-axiom >"] [34 :if [35 :var "and__1'1"] [36 :any "no-axiom reader-symbol?"] [37 :var "and__1'1"]]] [38 :var "and__0'1"]]]]]] [39 :var "and__4"]]] [40 :var "and__3"]]] [41 :var "and__2"]]] [42 :var "and__1"]]] [43 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

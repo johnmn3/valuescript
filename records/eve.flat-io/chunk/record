@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/chunk
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:a018adae741859cb38c79721214160448531fbcde771e262bead9379f618b949 159
-module meta meta.wasm sha256:64ec1e59ca0387c2d7cf1949a7bd7739faf4dc3901be568a00c2005aeb2814de 874 kind=0
+module meta meta.wasm sha256:542c214ce28f688ee4bcb43ccae2be75a1ea84920f0389eb4625862ca340bc9d 858 kind=0
 module fn fn.wasm sha256:6dc77ab4d300df70b913007cf0d0935ead19f29de20b69d64d12acec62b12705 541 kind=1 arity=65
 leaf meta 0 "eve.flat-io/chunk"
 leaf meta 1 "vs.core/rt-var-of"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/chunk" ["bs"] [1 :if [2 :any "no-axiom binary?"] [3 :var "bs"] [4 :any "no-axiom binary"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/shamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:727222f655bb9a49f56fb48f86a100b9797384b5251b63d53fe5fac3f1043f93 221
-module meta meta.wasm sha256:928d0518033848e2ba2df016795eaea13644527715fcad4ec7de31ff2a38eb8d 914 kind=0
+module meta meta.wasm sha256:8665daec9a9d87c0576b0627634a8160a4c60d2223e4957bc6ca36964da9944c 897 kind=0
 module fn fn.wasm sha256:1617a69c20547bdc3e5938269adfe381e00c3599152215e7812e6ecc3a455e28 4805 kind=1 arity=66
 leaf meta 0 "eve.tally/shamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/shamt-refs" ["sio" "off"] [1 :if [2 :any "no-axiom =="] [3 :call "eve.tally/children" [4 :var "sio"] [5 :var "off"] [6 :call "eve.hamt-util/popcount32" [7 :call "eve.slab-io/read-i32" [8 :var "sio"] [9 :var "off"] [10 :const 8]]] [11 :const :other] [12 :op "vector" []]] [13 :op "vector" []]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

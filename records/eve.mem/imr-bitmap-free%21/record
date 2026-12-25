@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/imr-bitmap-free!
 source vendor/eve/src/eve/mem.cljc
 span sha256:a9012617b7c423148b06bcc51a0ecd5e97d1bdceca9e1c0846f16bd9432fd7ea 799
-module meta meta.wasm sha256:9080fd6bb22b8c6491a0a0ce0e140aa3f42b1718694d02cb7e1df4f83f3e1569 990 kind=0
+module meta meta.wasm sha256:8f4f34abc6858f657f6e9dab8c2f8f192f8a54912f64c68272a2e0387eeba19c 974 kind=0
 module fn fn.wasm sha256:fe21dec9d0cff222fab0b39d36b2229a8e5bb5e9671a347d26009aa203883655 2563 kind=1 arity=67
 leaf meta 0 "eve.mem/imr-bitmap-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/imr-bitmap-free!" ["region" "bm-byte-offset" "bit-idx"] [1 :let "word-byte-off" [2 :op "+" ["raw" "raw"] [3 :var "bm-byte-offset"] [4 :op "*" ["raw" "raw"] [5 :any "no-axiom vs.core/num-ushr"] [6 :const 4]]] [7 :let "bit-pos" [8 :op "bit-and" ["raw" "raw"] [9 :var "bit-idx"] [10 :const 31]] [11 :let "clear-mask" [12 :op "bit-xor" ["raw" "raw"] [13 :any "no-axiom vs.core/num-shl"] [14 :const -1]] [15 :let "old-word" [16 :loop [] [17 :let "cur" [18 :call "eve.mem/-load-i32" [19 :var "region"] [20 :var "word-byte-off"]] [21 :let "new-val" [22 :op "bit-and" ["raw" "raw"] [23 :var "cur"] [24 :var "clear-mask"]] [25 :if [26 :any "no-axiom =="] [27 :var "cur"] [28 :recur]]]]] [29 :any "no-axiom not"]]]]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

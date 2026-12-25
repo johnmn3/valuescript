@@ -2,10 +2,10 @@ vs-record 1
 name eve.deftype-proto.data/eve->clj
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:bb99eaf292c76866891a7ddc2dbfc4133fa190677f57eedd3657851db8ff273c 2742
-module meta meta.wasm sha256:520dfdee00ad2d6cb2b52aa692708972f17c51b17a27ac2b05e6144408d09bc8 1650 kind=0
+module meta meta.wasm sha256:6a6145424a6f8b0ae80d182a8ef959ff52460202ef66fa66cd1b36084b5ca6f6 1634 kind=0
 module value value.wasm sha256:bd84ee1a7ec552c8320a3f0dd75493a55e7486ef9f1ea3bbfe91c2d024d4bdfc 526 kind=2
-module meta.1 meta.1.wasm sha256:c6e45409d01e7ab5013d0a27cda4e9d80764f42a5889844b5d0a463e2df786b9 714 kind=0
-module fn fn.wasm sha256:75bebf49ba30db119084bed88d1208254411a7dbb106c407b338118e62824a65 4128 kind=1 arity=65
+module meta.1 meta.1.wasm sha256:65de3f780ea15593fb41b6fb5271344641e3c0c6cdb014616c3bf30b570e4c03 704 kind=0
+module fn fn.wasm sha256:993e1abcc24344c5adcc9039d9423b5aa01a29cba9efe7eb538181a7526f6680 4118 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/eve->clj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -94,4 +94,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/eve->clj" ["v"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :let "or__0" [6 :any "no-axiom string?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom number?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :any "no-axiom boolean?"] [17 :if [18 :var "or__2"] [19 :var "or__2"] [20 :let "or__3" [21 :any "no-axiom keyword?"] [22 :if [23 :var "or__3"] [24 :var "or__3"] [25 :let "or__4" [26 :any "no-axiom symbol?"] [27 :if [28 :var "or__4"] [29 :var "or__4"] [30 :any "no-axiom char?"]]]]]]]]]]] [31 :var "v"] [32 :if [33 :call "eve.deftype-proto.data/atom-ref?" [34 :var "v"]] [35 :var "v"] [36 :let "u" [37 :any "no-axiom reduce"] [38 :if [39 :any "no-axiom not"] [40 :call "eve.deftype-proto.data/eve->clj" [41 :var "u"]] [42 :let "preds" [43 :any "no-axiom deref"] [44 :let "vp" [45 :let "r__gdf629306679_0" [46 :any "no-axiom vs.core/rt-get-door"] [47 :if [48 :any "no-axiom vs.core/rt-same?"] [49 :any "no-axiom vs.core/prog--get--2"] [50 :var "r__gdf629306679_0"]]] [51 :let "sp" [52 :let "r__gdf629306679_1" [53 :any "no-axiom vs.core/rt-get-door"] [54 :if [55 :any "no-axiom vs.core/rt-same?"] [56 :any "no-axiom vs.core/prog--get--2"] [57 :var "r__gdf629306679_1"]]] [58 :let "so" [59 :any "no-axiom deref"] [60 :let "sv" [61 :if [62 :any "no-axiom fn?"] [63 :any "op call"] [64 :const nil]] [65 :if [66 :any "no-axiom some?"] [67 :var "sv"] [68 :if [69 :let "and__0" [70 :var "vp"] [71 :if [72 :var "and__0"] [73 :any "op call"] [74 :var "and__0"]]] [75 :any "no-axiom mapv"] [76 :if [77 :let "and__0'1" [78 :var "sp"] [79 :if [80 :var "and__0'1"] [81 :any "op call"] [82 :var "and__0'1"]]] [83 :any "no-axiom into"] [84 :let "h" [85 :call "eve.deftype-proto.data/flat-of-fn"] [86 :let "f" [87 :if [88 :var "h"] [89 :any "op call"] [90 :const nil]] [91 :if [92 :any "no-axiom some?"] [93 :var "f"] [94 :if [95 :any "no-axiom map?"] [96 :any "no-axiom into"] [97 :if [98 :any "no-axiom set?"] [99 :any "no-axiom into"] [100 :if [101 :any "no-axiom vector?"] [102 :any "no-axiom mapv"] [103 :if [104 :any "no-axiom list?"] [105 :any "no-axiom apply"] [106 :if [107 :any "no-axiom sequential?"] [108 :call "eve.deftype-proto.data/seq->host" [109 :var "v"]] [110 :if [111 :call "eve.deftype-proto.data/eve-slab-value?" [112 :var "v"]] [113 :any "op throw"] [114 :var "v"]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

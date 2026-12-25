@@ -5,12 +5,12 @@ span sha256:746bd9df3dda9639cfd5a3251d0bdb52a6c483e3ec3868c79a5b625a62176713 34
 order 1
 module value value.wasm sha256:4ab343a853f09c4263299c958a1c8f4dd81ad13e4a2220ea5a39f1b5f00b3e88 666 kind=2
 module meta meta.wasm sha256:f1989b9542d5e76feab3aec911db2cee5861bfc3208d28b9561fe922bd6740ac 500 kind=0
-module meta.1 meta.1.wasm sha256:adc43bf94d3412a435e8bed9557167e35caa5baa5e2753f95e8fb4f29ecab95a 778 kind=0
-module meta.2 meta.2.wasm sha256:44cf9eb0695b254fa39a4ad44e46164d3076cb23df16eca6153bfed0ba33041a 766 kind=0
-module meta.3 meta.3.wasm sha256:791e3863508e3173f3c23e9edf3759795b35219249214848161bc2994d4b2c74 824 kind=0
+module meta.1 meta.1.wasm sha256:0e4932af40773abc4b14c1140a623b85ab58b607abf12366332ebb448352b3db 761 kind=0
+module meta.2 meta.2.wasm sha256:b0366b8bf72feb7f1290bd095e2dfb81fb9b86691983c0ff11b5113e9a2c6073 749 kind=0
+module meta.3 meta.3.wasm sha256:48175c093016c9d8adaeff668c7fc4ae360929248c869a82bf12e6db639fb4f6 807 kind=0
 module meta.4 meta.4.wasm sha256:4b1331d347fb7da5d3eef8e34b2da4c8c925b949ed5e6a158589cf6094c7b470 615 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:a329050ef67808fecfbedcbbbe504b0d341fdc8eaac68a7b277fe315dbf0bf86 755 kind=0
+module meta.6 meta.6.wasm sha256:572640458792c529de85b2d71d0af1cb7c3302da0053659e62ae4798933c0760 739 kind=0
 leaf value 0 "eve.thread.cell/LocalCell--vs-shape"
 leaf value 1 "eve.thread.cell/LocalCell"
 leaf value 2 "queue"
@@ -99,4 +99,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/LocalCell--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

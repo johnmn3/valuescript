@@ -7,7 +7,7 @@ module value value.wasm sha256:31a8dfbc123a328d2275fbd6d778669870c9a22dc51fad534
 module meta meta.wasm sha256:798f939084bd6e2aa85766858d207bada50d8f6135f65324bbe1de8939270b44 528 kind=0
 module meta.1 meta.1.wasm sha256:3a8bd0b64f2d22b540b6c78641eac667bebf62425d53286583c1a159461c2b2f 625 kind=0
 module meta.2 meta.2.wasm sha256:786bffde71e8a679ff470f4e5195bb4ae8095c7ca376f4c700cb0b730707f683 600 kind=0
-module meta.3 meta.3.wasm sha256:b617adb05bfcb2cdcbeabfcaeeff6003be06164c97ddbe3d2375f2759c286463 775 kind=0
+module meta.3 meta.3.wasm sha256:2dcef1acd3ad83c305f10dc8aa687fa2f00bc7d1c52ce52d1b842b2742f246fa 759 kind=0
 leaf value 0 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

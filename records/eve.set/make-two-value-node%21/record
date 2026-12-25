@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/make-two-value-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:b5be76141ab41d3c7d503e5227cf5121b075e19835bc1551e20ac069bb91a387 564
-module meta meta.wasm sha256:0964e5f0a5413b5a92899e65bf580d105c699f660c2f2459e937680044b04635 856 kind=0
+module meta meta.wasm sha256:617f013e989ec8d22cec679acdc1ab0dce73e3d98bad6dd14d1b67b00a6c3d52 840 kind=0
 module fn fn.wasm sha256:8a64967aa56a8e9ca07bc8ff509b0bfb4454b486028650f8dd4f148f133eac9c 29727 kind=1 arity=68
 leaf meta 0 "eve.set/make-two-value-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/make-two-value-node!" ["sio" "data-bm" "vb1" "vb2"] [1 :let "vlen1" [2 :call "eve.set/bytes-length" [3 :var "vb1"]] [4 :let "vlen2" [5 :call "eve.set/bytes-length" [6 :var "vb2"]] [7 :let "nsize" [8 :op "+" ["raw" "raw" "raw"] [9 :any "op var"] [10 :op "+" ["raw" "raw"] [11 :const 4] [12 :var "vlen1"]] [13 :op "+" ["raw" "raw"] [14 :const 4] [15 :var "vlen2"]]] [16 :let "node-off" [17 :call "eve.slab-io/alloc!" [18 :var "sio"] [19 :var "nsize"]] [20 :any "op do"]]]]]]
 cost none :callee 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

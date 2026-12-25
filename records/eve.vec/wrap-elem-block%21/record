@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/wrap-elem-block!
 source vendor/eve/src/eve/vec.cljc
 span sha256:9754f83104ea92517f1a363b525c5ffe67eaaeab624c947759711cb9c354b9f7 222
-module meta meta.wasm sha256:34df9e0962c34013f2c21fc608896316d62e228fbfd3a474c7519e6cddf4c516 936 kind=0
+module meta meta.wasm sha256:556762680517166d1137d474cf9f87ef2e3a1692482639dc53aa0ccf92524bd3 920 kind=0
 module fn fn.wasm sha256:5c60797ea8b1f18ce1b2783c245071b3aaf953e7e0e232f1d6e7a0f5836eb841 9617 kind=1 arity=66
 leaf meta 0 "eve.vec/wrap-elem-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/wrap-elem-block!" ["sio" "x"] [1 :call "eve.vec/make-value-block!" [2 :var "sio"] [3 :call "eve.codec/encode-value" [4 :var "sio"] [5 :var "x"]]]]
 cost none :callee 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

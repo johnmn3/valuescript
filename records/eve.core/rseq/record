@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/rseq
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:58c2083857e8d167f4eda0f01edeaca46ef9be45c7ec800b93620b8f56ad82d5 37
-module meta meta.wasm sha256:822e8de62a090c268dbd9ed630af7580b4abcdd7caae3b05eb5d6d0c6ccad955 718 kind=0
+module meta meta.wasm sha256:dc8e73322db801a727ee471e036093dec3fbed084345f8dc98ef1f79ee7f74ca 702 kind=0
 module value value.wasm sha256:5bc73f93e61fb6fdf03c850801f150e16bf7fb4ab051255695cb8e4245cd73eb 505 kind=2
-module meta.1 meta.1.wasm sha256:91d59d05828a06280f6c242ae56d704fd4dea9936aa55ed8bffabfbb3e6f4df5 675 kind=0
+module meta.1 meta.1.wasm sha256:462869a87fdafbd34aa10823ef57add3d7635c2e74d91fa57b1af1f3bafc59e2 665 kind=0
 module fn fn.wasm sha256:72134de34e8bb51086b45490b01af95ee058fb01abd8cd5547e3f69551336df1 831 kind=1 arity=65
 leaf meta 0 "eve.core/rseq"
 leaf meta 1 "vs.core/rt-var-of"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/rseq" ["coll"] [1 :call "eve.core/seq" [2 :call "eve.core/-rseq" [3 :var "coll"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

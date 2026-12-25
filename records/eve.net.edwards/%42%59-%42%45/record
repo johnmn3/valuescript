@@ -3,7 +3,7 @@ name eve.net.edwards/BY-BE
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:685952ebf9d1872f981a0f91f6ec453605d479cb017fd1e382fc187222cc4320 55
 module value value.wasm sha256:3aadf4a034ad4f50ae08394bd7310446af72fe2b3482e8372b7896091ee15a61 565 kind=2
-module meta meta.wasm sha256:a7f8be13ecf3c7cf804907e5a61f61bbae410cbcdd1dfdbc001fb467dd1dce3f 690 kind=0
+module meta meta.wasm sha256:84416a083c93bc8fa23acce470384183806505566fe0099662c4ae7a1d382e75 680 kind=0
 leaf value 0 "eve.net.edwards/BY-BE"
 leaf value 1 "eve.net.ed25519/BY"
 leaf value 2 "lookup-value"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.edwards/BY-BE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

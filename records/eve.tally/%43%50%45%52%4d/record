@@ -3,7 +3,7 @@ name eve.tally/CPERM
 source vendor/eve/src/eve/tally.cljc
 span sha256:efd9604dda7b3078502511cc10ebae6f1dd30e2e1a239bd259efca7f84a124ec 22
 module value value.wasm sha256:73fd4437083568a3a77a079a8090dccce6fcc825d5302cfe1e7badc0b1c46e55 453 kind=2
-module meta meta.wasm sha256:f64ee71f49470c79603f229b615cc4ceaf079b824237bb4ae3f7d2fbc5599c65 676 kind=0
+module meta meta.wasm sha256:a9716b4804bb608d8dff9ea3e1e042a49379b50acf72856ca5e72c73fd88732e 666 kind=0
 leaf value 0 "eve.tally/CPERM"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.tally/CPERM"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/CPERM" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

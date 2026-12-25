@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Random/__form32
 source src/java/util/Random.vs
 span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
-module meta meta.wasm sha256:4a1650bb303b74686119f1f02b41846a222d171140c020437bffe2f4f0bcd547 1815 kind=0
+module meta meta.wasm sha256:8a3de1c2c1095d8e865f0ca6612518f533e234b2ba1c47a7a51d01d3072b71b7 1912 kind=0
 leaf meta 0 "java.util.Random"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -36,8 +36,10 @@ leaf meta 29 "nextBoolean"
 leaf meta 30 "clo-adab33691aed55f9"
 leaf meta 31 "nextGaussian"
 leaf meta 32 "clo-dbeb64842c97ba70"
-leaf meta 33 "vs.core/rt-kvmap-own"
-leaf meta 34 "vs.interop/register-class!"
+leaf meta 33 "vs.core/rt-ds-lit"
+leaf meta 34 "vs.core/rt-ds-put"
+leaf meta 35 "vs.core/rt-kvmap-ds"
+leaf meta 36 "vs.interop/register-class!"
 inline java.util.Random/-new
 inline java.util.Random/-next-double!
 inline java.util.Random/-next-int-bounded!
@@ -45,4 +47,4 @@ inline java.util.Random/-next-long!
 inline java.util.Random/-scramble
 inline vs.interop/throw!
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

@@ -2,9 +2,9 @@ vs-record 1
 name eve.atom/deliver-value
 source vendor/eve/src/eve/atom.cljc
 span sha256:03906eb25ea85968f8d5b72534212cb2573412b21389a0f68c644e5c193433c7 457
-module meta meta.wasm sha256:793300e67e2d750c5b36da2a5f317c9a83fbda279e1c5c028fbb548252c78391 1204 kind=0
+module meta meta.wasm sha256:335c7bf068290e0c9d286f0aef794203433e4fc68c7f841980108367fe122952 1187 kind=0
 module value value.wasm sha256:eca2769572497ffc5d4b6b782dcde9afeaed9f09d2a11b5ac1c56664b4873bdf 517 kind=2
-module meta.1 meta.1.wasm sha256:769092f5467f0ec4bd7035314552b7cd050b0809927b08bd87149251c84d47fe 696 kind=0
+module meta.1 meta.1.wasm sha256:71e03c4f670262cb2533421cb103af0f47a2f8d2d18edd49e43e077105d7780f 686 kind=0
 module fn fn.wasm sha256:1cfb8104e4039d79e02653fa6dcc108ea63944f62d7336b5358434a9ee0ed202 682 kind=1 arity=67
 leaf meta 0 "eve.atom/deliver-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/deliver-value" ["ds" "atom-slot-idx" "raw"] [1 :let "if_let__0" [2 :call "eve.atom/deref-deliver"] [3 :if [4 :var "if_let__0"] [5 :let "deliver" [6 :var "if_let__0"] [7 :any "op call"]] [8 :call "eve.deftype-proto.data/eve->clj" [9 :var "raw"]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

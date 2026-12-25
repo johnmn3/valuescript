@@ -9,9 +9,9 @@ leaf fn 2 "vs.analyzer/cljs-lowering?"
 leaf fn 3 "vs.analyzer-scope/nsc-resolve"
 leaf fn 4 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/class-name-for"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/java-block-class" ["s" "ns"] [1 :if [2 :let "and__0" [3 :call "vs.analyzer/java-lowering?" [4 :var "ns"]] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "no-axiom reader-symbol?"] [9 :if [10 :var "and__1"] [11 :let "and__2" [12 :any "no-axiom nil?"] [13 :if [14 :var "and__2"] [15 :any "no-axiom nil?"] [16 :var "and__2"]]] [17 :var "and__1"]]] [18 :var "and__0"]]] [19 :call "vs.analyzer-scope/class-name-for" [20 :var "ns"] [21 :any "no-axiom reader-symbol-name"]] [22 :const nil]]]
 cost none :callee 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

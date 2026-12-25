@@ -4,8 +4,8 @@ source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
 order 1000000
 module value value.wasm sha256:5d8058a2fb087a6ea79b66126cedfa728c60a2773ac799f9f0abfb0d7fc27052 518 kind=2
-module meta meta.wasm sha256:50c6e6421f56f2416d58736acbae95eb6713c80a43c72d0cbca18db9b877178e 698 kind=0
-module fn fn.wasm sha256:a0dda55793efec28eaea2162d083bf93fb96e8012e071e2c0d1984f1431deed7 1711 kind=1 arity=65
+module meta meta.wasm sha256:0412ef92210f1163e5daae850500379081ab1518918ab939151361ef2da7bbeb 688 kind=0
+module fn fn.wasm sha256:98515c8104e34a8ec3e3189edee03565c0e001138b4860e67158162e71f9c6f4 1697 kind=1 arity=65
 leaf value 0 "eve.vec/->transient-vec"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/->transient-vec" ["v"] [1 :let "sio" [2 :call "eve.deftype-proto.alloc/transient-scope" [3 :call "eve.deftype-proto.data/-eve-sio" [4 :var "v"]]] [5 :call "eve.vec/->TransientEveVector" [6 :call "eve.vec/vec-from-header" [7 :var "sio"] [8 :call "eve.deftype-proto.data/-root-header-off" [9 :var "v"]]] [10 :var "sio"]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

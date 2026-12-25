@@ -7,12 +7,12 @@ module value value.wasm sha256:35da007d2d271a213b5a48b1a4a9910ac765196c5023a06af
 module meta meta.wasm sha256:759e1d11670998f5d1fe03fc6d5932952a287117204bf209258d919b61e5f643 522 kind=0
 module meta.1 meta.1.wasm sha256:7289620007e2e6a199934ebb8e3b0c9f267ad44e079d1ee4191e8e42885b0961 619 kind=0
 module meta.2 meta.2.wasm sha256:dd4e1117d2a9382df0502d7888f1e9b2c1ea6def92543bef5bf467410dbbcf24 588 kind=0
-module meta.3 meta.3.wasm sha256:14ba388174ca8833b13e1cc4e8094c0a71b65a6092ba7f0b1a6667bb4439e21e 769 kind=0
+module meta.3 meta.3.wasm sha256:eeded334855231681c8e9d97dab0eb9e2a951f7fdc6a70505d1afc9c9c903685 753 kind=0
 module value.1 value.1.wasm sha256:bcca248bdaf7a5cf11a98b9cea9dfdceb4dbf934731808f7de31807aeaf01953 520 kind=2 fname=eve.deftype-proto.data%2f%49%42acking%41rray--vs-t--backing-subtype
 module meta.4 meta.4.wasm sha256:4c629f0987b377488e6d3101f54ab919dbaf8e1fff790cffd8b0fb9592b29935 524 kind=0
 module meta.5 meta.5.wasm sha256:92dc51562282d88d0f574c05f7d1c28034affb65713e5b6a9dee55e2267fbce1 621 kind=0
 module meta.6 meta.6.wasm sha256:7b52ec31cee06d146ab1c2f0ae2f76c492d909d656d5a32de11f336128364955 592 kind=0
-module meta.7 meta.7.wasm sha256:b3aa68e35197ee3582700360b25058c43a2beb4083ebba722e830652f1fc2a46 773 kind=0
+module meta.7 meta.7.wasm sha256:68a41ea650decd1645fdfe47784cba4671436d247361a2f62b5d29df2c6c5f4f 757 kind=0
 leaf value 0 "eve.deftype-proto.data/IBackingArray--vs-t--backing-array"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -76,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/IBackingArray--vs-t--backing-array" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

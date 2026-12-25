@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/locals-end
 source src/vs/toolchain/meter.vs
 span sha256:822fe7d8b447ec124e8de4ccdf337ae60dc08959a9341a167c4189f9d32d1c7a 295
-module fn fn.wasm sha256:fe32b3dab734fcdbc59245ace5506a4a90dc5d8fb2ec079284c35a9544799607 1421 kind=1
+module fn fn.wasm sha256:b8c04b44f97baa975627b938c372d632f98d353b18471cd25e2db56ee7799fd6 1415 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.toolchain.meter/leb-end"
 leaf fn 2 "values-equal"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.toolchain.meter/locals-end" ["bs" "p"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "p"]] [5 :loop [["i" [6 :const 0]] ["q" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "p"]]]] [10 :if [11 :any "no-axiom <"] [12 :let "t" [13 :call "vs.toolchain.meter/leb-end" [14 :var "bs"] [15 :var "q"]] [16 :any "op do"]] [17 :var "q"]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

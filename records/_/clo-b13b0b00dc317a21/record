@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b13b0b00dc317a21
+source src/java/util/zip/CRC32.vs
+span sha256:34992463ee7a2f5988b81ecada03a8b1a95306ec78e713c3b6fa7dcfb55fd9a8 259
+module clo-b13b0b00dc317a21 clo-b13b0b00dc317a21.wasm sha256:71467f8c1e4c5301ad5fa387609fdf181c7a8d42561c403716500bc7ff8f4151 541 kind=1 cid=clo-b13b0b00dc317a21 capc=0 argc=1 arity=65
+leaf clo-b13b0b00dc317a21 0 "clo-ef51fdfe9d47ee61"
+leaf clo-b13b0b00dc317a21 1 "lazy-seq*"
+layout value
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

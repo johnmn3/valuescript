@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha512/pad
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:a9eaacca02c48854b5fde8848bb7dfddd6f7b6ed9b80d6974358425a8735c550 324
-module meta meta.wasm sha256:6901e697d1d0b7de5da7d90ec5fcbc1c001235bc4da5928a91f49231c4eb547b 789 kind=0
-module fn fn.wasm sha256:d6554c64f05339d20dd7d6e5cfa49cd8a7a8d0394d9816442fafd5193394a563 1091 kind=1 arity=65
+module meta meta.wasm sha256:26e748b9b05a56ea04982ebd7e257b6930df681b8e30dcdbe6d839fe71503e2d 772 kind=0
+module fn fn.wasm sha256:1b32825c845a60cb752e819ee77e803ec39726c87bed8630265d32f85e8d308e 1113 kind=1 arity=65
 leaf meta 0 "eve.net.sha512/pad"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,11 +31,12 @@ leaf fn 7 "into"
 leaf fn 8 "eve.net.u64/TWO32"
 leaf fn 9 "lookup-value"
 leaf fn 10 "vs.core/num-quot"
-leaf fn 11 "eve.net.sha512/be-bytes"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "eve.net.sha512/be-bytes"
 inline eve.net.u64/from-int
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:vec [:any [:no-instance :Num ":nil"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.sha512/pad" ["bs"] [1 :let "n" [2 :any "count-receiver"] [3 :let "z" [4 :any "no-axiom vs.core/num-mod"] [5 :any "no-axiom into"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

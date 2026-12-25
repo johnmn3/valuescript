@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/len0
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:c1bc8ca1461ec6566c74353c8a6fb246ee762e5f1a5c4222ea1e99caa4c4a302 97
-module meta meta.wasm sha256:c8c4b521c291078eaef69305f26ace5be4b2eb48d164a7d5e0fbc35a2b63d04b 770 kind=0
-module fn fn.wasm sha256:3d010442bd0302e7cb96fac21e07a9849552213ff54551f14ae44eb908a991c4 6161 kind=1 arity=64
+module meta meta.wasm sha256:b33d138870f156df151609b5734f8f632cb5f6f8553fcd54f59085d5606f4d1e 753 kind=0
+module fn fn.wasm sha256:0c99e8f245856c5216c1f9879ba7559fb5b48c3bfceebc831606bbd0d552116d 6159 kind=1 arity=64
 leaf meta 0 "eve.net.xxh3/len0"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/len0" [] [1 :any "vector-items"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/f1-top-name" ["form"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom reader-symbol?"] [7 :const :other]] [8 :const :other]] [9 :let "h" [10 :any "no-axiom form-nth"] [11 :let "hn" [12 :if [13 :any "no-axiom reader-symbol?"] [14 :if [15 :any "no-axiom nil?"] [16 :any "no-axiom reader-symbol-name"] [17 :const :other]] [18 :const :other]] [19 :if [20 :let "or__0" [21 :any "no-axiom ="] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :let "or__1" [26 :any "no-axiom ="] [27 :if [28 :var "or__1"] [29 :var "or__1"] [30 :any "no-axiom ="]]]]] [31 :any "no-axiom reader-symbol-name"] [32 :const nil]]]] [33 :const nil]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

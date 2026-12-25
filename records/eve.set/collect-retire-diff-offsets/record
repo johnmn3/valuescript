@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/collect-retire-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:89dcd93bbae9b7ee6cdb1a0df309ab6602618c3c21f794982a210ab75cf3a5c9 834
-module meta meta.wasm sha256:fe882afb390391eec8920cf8ca12cb1cd2865abb50dd1160f64bdc5b21947ab6 968 kind=0
+module meta meta.wasm sha256:93ac4f43ba839a350d73cf2340d98331011b098532392b366b26a8de9397e4ab 952 kind=0
 module fn fn.wasm sha256:ade6ee01773031de8362386b29880c6a6cf6a1ac80abbb8433ba714b2cffdb1b 3831 kind=1 arity=66
 leaf meta 0 "eve.set/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/collect-retire-diff-offsets" ["old-set" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-set"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-set"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :let "result" [13 :any "no-axiom clojure.core/volatile!"] [14 :any "op do"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/limbs16
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:f5472f1200ad183d847491892a3e5dbe111bd128d374ed0d9d53451d12eb7e37 93
-module meta meta.wasm sha256:0d7d6b2fa6d3a7fd0c72cbc8c55ee4bffc6e49d218033aab9be42e39a0725248 858 kind=0
+module meta meta.wasm sha256:fce1898a66252b14e647c4b173ed915229f16e55169622280e48f582098a8979 841 kind=0
 module fn fn.wasm sha256:e37a6230f62e310d4cdeb79ad2405785947b06f70b7f559142f91a92a6c1b46b 708 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/limbs16"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ell2/limbs16" ["v"] [1 :any "no-axiom into"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

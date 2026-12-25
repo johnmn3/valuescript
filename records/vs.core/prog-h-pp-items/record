@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-items
 source src/vs/core.vs
 span sha256:865b7baf7610f03e1ad5caa5e95b958b902faa4d33ed169835d52ca5b48a9f48 665
-module fn fn.wasm sha256:405825c5f41ccacde7963feea8d56ae6495f995b25b62346920acd7ac1273c9a 2064 kind=1
+module fn fn.wasm sha256:e88a476109ea011f21253dd135e3d0aa0153d9704af0cf5d8205fd049b0bc660 2125 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/rt-nil?"
@@ -16,19 +16,21 @@ leaf fn 9 "vs.core/prog-h-pp-deep?"
 leaf fn 10 "#"
 leaf fn 11 "vs.core/-c2-nth2"
 leaf fn 12 "vs.core/prog-h-pp-doc"
-leaf fn 13 "vs.core/rt-vcount"
-leaf fn 14 ""
-leaf fn 15 "vs.core/rt-str?"
-leaf fn 16 " "
-leaf fn 17 "vs.core/rt-scat"
-leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.core/rt-vcount"
+leaf fn 15 ""
+leaf fn 16 "vs.core/rt-str?"
+leaf fn 17 " "
+leaf fn 18 "vs.core/rt-scat"
 leaf fn 19 "vs.core/prog--next"
 leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-double"
 inline vs.core/prog-h-pp-block
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean] :long [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-accvec"]]]]
 typed 0 any,any,long,any>any fn$t0
+typed 1 any,any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-pp-items" ["s0" "st" "d" "entries?"] [1 :let "pl" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :loop [["s" [6 :var "s0"]] ["i" [7 :const 0]]] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :any "no-axiom vs.core/rt-accvec"] [11 :if [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :const :other] [15 :any "no-axiom >="]] [16 :any "no-axiom vs.core/rt-accvec"] [17 :let "e" [18 :any "no-axiom vs.core/prog--first"] [19 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

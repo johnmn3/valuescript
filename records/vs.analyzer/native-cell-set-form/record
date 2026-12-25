@@ -15,9 +15,9 @@ leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-3
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/native-cell-set-form" ["form" "scope" "ns"] [1 :let "t" [2 :any "no-axiom form-nth"] [3 :let "v" [4 :any "no-axiom form-nth"] [5 :if [6 :let "and__0" [7 :any "no-axiom reader-symbol?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom nil?"] [12 :if [13 :var "and__1"] [14 :call "vs.analyzer/native-cell-local" [15 :var "ns"] [16 :var "scope"] [17 :any "no-axiom reader-symbol-name"]] [18 :var "and__1"]]] [19 :var "and__0"]]] [20 :call "vs.analyzer/make-list" [21 :call "vs.analyzer/accumulator-3" [22 :call "vs.reader-host/sym" [23 :const :other] [24 :const :other]] [25 :call "vs.analyzer/reader-symbol" [26 :any "str of other than a text and a raw number"]] [27 :var "v"]]] [28 :const nil]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

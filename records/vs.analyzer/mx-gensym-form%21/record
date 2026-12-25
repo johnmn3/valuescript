@@ -14,9 +14,9 @@ leaf fn 7 "reset!"
 leaf fn 8 "vs.analyzer/mx-gensym-tag"
 leaf fn 9 "r"
 leaf fn 10 "vs.core/prog-h-gensym-form!"
-type 1 [:fn [[[:or :nil :string]] :string]]
+type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/prog-h-gensym-form!"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/mx-gensym-form!" ["form"] [1 :let "t" [2 :any "no-axiom str"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

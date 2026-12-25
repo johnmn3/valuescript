@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/running-top
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:e7eaeacb84f5bb1dbbdc52a99732c3111cb97f7f824b53b2b4e5a9bdf37c3847 60
-module meta meta.wasm sha256:91edfb1780086f3241fccf86426db474e56cd27df43e5c38d7f6e0f60bd2371e 790 kind=0
+module meta meta.wasm sha256:ab0808e2b72d8d9b51dd9c3b47bf949f8d01ee20f58a79d801e3f6ccca953fd1 773 kind=0
 module fn fn.wasm sha256:b254ed349e4f6e984c70e8fc747a35a8efb84ed8865398713ecffe29193bf647 845 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/running-top"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/running-top" [] [1 :if [2 :any "op var"] [3 :any "no-axiom peek"] [4 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

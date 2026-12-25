@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vfuture--0
 source src/vs/core.vs
 span sha256:5ba39e24c5fc5166a3c9f03f711baabc2cb7dfb0b0a591dd382b0c8ca89ceac5 416
-module fn fn.wasm sha256:6b2d4f43e5db04f1a3895a5dc5eb24bca7d5c72f34083fe020b462a0c08d2ea3 881 kind=1
+module fn fn.wasm sha256:084197757de01479b218d69d09d96866b56dc206e67c74c965a82eff95042ab6 899 kind=1
 leaf fn 0 "vs.core/prog-h-mesh-active?"
 leaf fn 1 "vs.core/prog-h-signal-new"
 leaf fn 2 "vs.core/rt-map0"
@@ -11,13 +11,14 @@ leaf fn 4 "java.util.concurrent.FutureTask"
 leaf fn 5 "vs.core/rt-passoc"
 leaf fn 6 "\x02:cell"
 leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "vs.core/rt-volatile-new"
-leaf fn 9 "\x02:thunk"
-leaf fn 10 "\x02:slot"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/rt-volatile-new"
+leaf fn 10 "\x02:thunk"
+leaf fn 11 "\x02:slot"
 inline vs.core/prog-h-vfuture-new
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-passoc"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--vfuture--0" [] [1 :if [2 :any "no-axiom vs.core/prog-h-mesh-active?"] [3 :let "g" [4 :any "no-axiom vs.core/prog-h-signal-new"] [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom vs.core/prog-h-vfuture-new"] [8 :any "no-axiom vs.core/prog-h-vfuture-new"]]] [9 :any "no-axiom vs.core/prog-h-vfuture-new"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

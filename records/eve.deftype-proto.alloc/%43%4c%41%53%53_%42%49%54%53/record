@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/CLASS_BITS
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:bec07af71494687f9c7556cf49e1e9f1d79beea536a00d8e3514a9292b35d4b1 26
 module value value.wasm sha256:c4a58e3bb801be29e9797192df8c5e221fcf27b8b9ad84c81d378e330d209026 472 kind=2
-module meta meta.wasm sha256:061a1a50841eb39b3390ba1cd02cfeb672455af1d06c20df679f0d3a8753dbfe 714 kind=0
+module meta meta.wasm sha256:4c73e2dcf026daf79308e4a600ee7a2a625dbc14d0692b3c71005956e3aebe25 704 kind=0
 leaf value 0 "eve.deftype-proto.alloc/CLASS_BITS"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.alloc/CLASS_BITS"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/CLASS_BITS" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-wide-method-call
 source src/vs/wasm/backend.vs
 span sha256:51f8bbb8ad92c27b2dd55cd1abf9a46575ce78bb5a4f3f03ee8b6e2d137d1589 1537
-module fn fn.wasm sha256:6532dd4eef6596943e9a86db7b0533da031af10f5a569a665e9f6516db64c768 3200 kind=1
-module clo-8db74c0e04ff004c clo-8db74c0e04ff004c.wasm sha256:83307d90b428cf1153d03fb909f8af8c5ea8fd742a3f45d24e4c70ac20f82fbd 761 kind=1 cid=clo-8db74c0e04ff004c capc=3 argc=1
+module fn fn.wasm sha256:f540e904cbb7e724bc049f806d80cafc6f72ea34d12054edb75c0fa74a7993a8 3197 kind=1
+module clo-8db74c0e04ff004c clo-8db74c0e04ff004c.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-8db74c0e04ff004c capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "values-equal"
@@ -25,40 +25,35 @@ leaf fn 17 "vs.jit-wasm/emit-gap"
 leaf fn 18 "\x02:dsl-gap"
 leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "throw-error"
-leaf fn 21 "target"
-leaf fn 22 "vs.jit-wasm/ir-get"
-leaf fn 23 "vs.wasm.backend/d-host-operand-c"
-leaf fn 24 "vs.compiler-utils/dsl-list2"
-leaf fn 25 "clo-8db74c0e04ff004c"
-leaf fn 26 "vs.compiler-utils/form-range"
-leaf fn 27 "vs.compiler-utils/form-concat"
-leaf fn 28 "vs.core/-host-method-call-3"
-leaf fn 29 "vs.core/-host-method-call-4"
-leaf fn 30 "vs.core/-host-method-call-5"
-leaf fn 31 "vs.core/-host-method-call-6"
-leaf fn 32 "vs.jit-wasm/wasm-intern-str"
-leaf fn 33 "vs.compiler-utils/form-conj"
-leaf fn 34 "vs.wasm.backend/callee"
-leaf fn 35 "vs.compiler-utils/dsl-list*"
-leaf fn 36 "vs.wasm.backend/host-type"
-leaf fn 37 "vs.compiler-utils/pair"
-leaf fn 38 "vs.core/rt-lng-bits"
-leaf fn 39 "vs.core/num-double"
-leaf clo-8db74c0e04ff004c 0 "vs.jit-wasm/-ir-node-block?"
-leaf clo-8db74c0e04ff004c 1 "args"
-leaf clo-8db74c0e04ff004c 2 "vs.jit-wasm/-ir-slab-get"
-leaf clo-8db74c0e04ff004c 3 "vs.wasm.backend/d-host-operand-c"
-inline vs.jit-wasm/interop-arg
-inline vs.jit-wasm/ir-interop-target
+leaf fn 21 "vs.jit-wasm/ir-interop-target"
+leaf fn 22 "vs.wasm.backend/d-host-operand-c"
+leaf fn 23 "vs.compiler-utils/dsl-list2"
+leaf fn 24 "clo-8db74c0e04ff004c"
+leaf fn 25 "vs.compiler-utils/form-range"
+leaf fn 26 "vs.compiler-utils/form-concat"
+leaf fn 27 "vs.core/-host-method-call-3"
+leaf fn 28 "vs.core/-host-method-call-4"
+leaf fn 29 "vs.core/-host-method-call-5"
+leaf fn 30 "vs.core/-host-method-call-6"
+leaf fn 31 "vs.jit-wasm/wasm-intern-str"
+leaf fn 32 "vs.compiler-utils/form-conj"
+leaf fn 33 "vs.wasm.backend/callee"
+leaf fn 34 "vs.compiler-utils/dsl-list*"
+leaf fn 35 "vs.wasm.backend/host-type"
+leaf fn 36 "vs.compiler-utils/pair"
+leaf fn 37 "vs.core/rt-lng-bits"
+leaf fn 38 "vs.core/num-double"
+leaf clo-8db74c0e04ff004c 0 "vs.jit-wasm/interop-arg"
+leaf clo-8db74c0e04ff004c 1 "vs.wasm.backend/d-host-operand-c"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:any [:no-summary "vs.jit-wasm/frame-count"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/-w6noff"]] [:any [:no-summary "vs.jit-wasm/interop-argc"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-w6-emit-wide-method-call" ["cx" "node" "env" "noff" "argc"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "n" [5 :any "no-axiom +"] [6 :let "fi" [7 :if [8 :call "vs.jit-wasm/uni-flag" [9 :var "mb"]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/wu-fi-d5"] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit-wasm/wu-fi-d6"] [16 :if [17 :let "and__0" [18 :any "no-axiom <="] [19 :if [20 :var "and__0"] [21 :any "no-axiom >="] [22 :var "and__0"]]] [23 :any "no-axiom +"] [24 :const -1]]]] [25 :if [26 :call "vs.jit-wasm/host-call-abi" [27 :var "mb"]] [28 :call "vs.jit-wasm/wext-d-funcidx" [29 :var "n"]] [30 :const -1]]] [31 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

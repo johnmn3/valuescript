@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/writer-cx-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b1bc184e8287e8dd605587cf9b2b91770d3c4507c9617ebacc25fb843b9e05e2 454
-module meta meta.wasm sha256:434213354cd3c7324875ea316d685def0a793e7399effdaf13a0b5ef5050de0a 1073 kind=0
-module fn fn.wasm sha256:ed6d74f6388dba911f976f6b1ed3dcdb6c3af3b9a8315345e9be722aa6f57822 1662 kind=1 arity=65
+module meta meta.wasm sha256:3eea8fb93ce507398577a41a68b8c9347497ac160c701fa8b4aa2a6a0af26ef2 1057 kind=0
+module fn fn.wasm sha256:c6114104b2a127533cc50a849b56f9ecc818dee7f3859ac1aebcc08b1d15d68d 1735 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/writer-cx-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,10 +39,12 @@ leaf fn 10 "\x02:shape-list"
 leaf fn 11 "\x02:types"
 leaf fn 12 "clo-edc0906a8568aa5e"
 leaf fn 13 "\x02:type-list"
-leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 14 "vs.core/rt-ds-lit"
+leaf fn 15 "vs.core/rt-ds-put"
+leaf fn 16 "vs.core/rt-kvmap-ds"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/writer-cx-of" ["ctx"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

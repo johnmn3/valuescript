@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/clear-cofactor
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:9e2c20ba8bfd57a3b40c9328c643334d41aa8653b444039ccc54e0293fd8da9e 109
-module meta meta.wasm sha256:0fba922f4690a1ae4f475c0987d83e23b66d0266d58d36a90ca5ed4b270e264d 817 kind=0
-module fn fn.wasm sha256:8ab5e3a9d6bc386eb5138af0a941ad933694da7a45dc30316c1d1aa5b0ee2e92 1444 kind=1 arity=65
+module meta meta.wasm sha256:f63f7aa53e25cb768b364158c98b288ff152127e1890ed85d8f6578ca6d0cccf 801 kind=0
+module fn fn.wasm sha256:019156f8da5174bfcdf5e558438f551f07767f6d6a36649e28c1d3cda8f4e61c 1462 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/clear-cofactor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,10 +28,11 @@ leaf fn 3 "mapv"
 leaf fn 4 "eve.net.ed25519/fmul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.net.ed25519/D2"
+leaf fn 7 "vs.core/rt-vec-lit"
 inline eve.net.ed25519/padd
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any :ambiguous] [:any :ambiguous] [:any :ambiguous] [:any :ambiguous]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.ell2/clear-cofactor" ["p"] [1 :let "p2" [2 :call "eve.net.ed25519/padd" [3 :var "p"] [4 :var "p"]] [5 :let "p4" [6 :call "eve.net.ed25519/padd" [7 :var "p2"] [8 :var "p2"]] [9 :call "eve.net.ed25519/padd" [10 :var "p4"] [11 :var "p4"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

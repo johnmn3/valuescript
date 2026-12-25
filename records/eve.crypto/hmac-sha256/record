@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/hmac-sha256
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:7b661aa9e33aac397ea788bae5bb0a186de71b9319f6688638b9dbaefcadbd5c 640
-module meta meta.wasm sha256:1f687f607d89b5f855424825c15a16d6ff0225b312104f3e1350d6122057013f 998 kind=0
-module fn fn.wasm sha256:687652a54247493c6fa2b827602642db4065ec6dc29456eaa59ae8ffadd94245 2019 kind=1 arity=66
+module meta meta.wasm sha256:4b8350140ecb26c43828b5fe54fb59bf6f3ddc8f73c080fe0ffd0ee46d36d623 982 kind=0
+module fn fn.wasm sha256:75887e00a5b1a4f0f42f66226c4c8fb70f9231346e775372ee927e024557df66 2017 kind=1 arity=66
 leaf meta 0 "eve.crypto/hmac-sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto/hmac-sha256" ["key" "msg"] [1 :let "k" [2 :call "eve.crypto/b1" [3 :var "key"] [4 :const :other]] [5 :let "m" [6 :call "eve.crypto/b1" [7 :var "msg"] [8 :const :other]] [9 :let "k'1" [10 :call "vs.base.bin/ints" [11 :if [12 :op ">" ["raw" "raw"] [13 :any "count-receiver"] [14 :const 64]] [15 :any "no-axiom vs.core/rt-crypto-sha256"] [16 :var "k"]]] [17 :let "k'2" [18 :any "no-axiom into"] [19 :let "ipad" [20 :call "vs.base.bin/of-ints" [21 :any "no-axiom mapv"]] [22 :let "opad" [23 :call "vs.base.bin/of-ints" [24 :any "no-axiom mapv"]] [25 :call "eve.crypto/out" [26 :any "no-axiom vs.core/rt-crypto-sha256"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

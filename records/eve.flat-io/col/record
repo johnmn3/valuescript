@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/col
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:208f63f391b9a3bbee18fdd50949ffbeaf0798f74ecf7878c769ff39963b3402 124
-module meta meta.wasm sha256:92d40fac4fa733fe1fc4218c9a64189b2003bdb7a7ddfa26e3337eeb2201d250 884 kind=0
+module meta meta.wasm sha256:b084fb5f5e4ec7424682c735be149f0659c3ef289ef2c3edfa535a34c51c9872 867 kind=0
 module fn fn.wasm sha256:04ec9ce5e19c61c6113c9e2d04b5b9662f2fb2b514d24aa6f637e9a77b729c5f 588 kind=1 arity=68
 leaf meta 0 "eve.flat-io/col"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/col" ["c" "data-off" "n" "kind"] [1 :call "eve.flat-io/tuple" [2 :var "c"] [3 :var "data-off"] [4 :var "n"] [5 :var "kind"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

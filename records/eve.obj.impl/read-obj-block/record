@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/read-obj-block
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:949b04b022c7d760b2814ab267c0b8c6630ab6b122a848c3d0a769a7163a3053 315
-module meta meta.wasm sha256:be2579659e5039760580c89a102f1e39ccdcffed94303a61836dd580a4e606ff 889 kind=0
-module fn fn.wasm sha256:c9a7999047350953d117cbc8e951fcc5cb0b6ca7f50a5ab853e4c82b56def1ab 6950 kind=1 arity=66
+module meta meta.wasm sha256:ffbf97acecbc6d57c38f1969a84f7828866a9c279f957db2b60b797e3f448262 873 kind=0
+module fn fn.wasm sha256:fc1bde05c4d84ec62cea2c44a0fbe43dd04dbc872c56c3c8b8725723026bb198 7079 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/read-obj-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,23 +46,27 @@ leaf fn 20 "\x02:field-map"
 leaf fn 21 "\x02:layout"
 leaf fn 22 "\x02:size"
 leaf fn 23 "\x02:field-keys"
-leaf fn 24 "vs.core/rt-kvmap-own"
-leaf fn 25 "vs.core/num-add"
-leaf fn 26 "eve.obj.impl/Obj--vs-shape"
-leaf fn 27 "lookup-value"
-leaf fn 28 "\x02:vs-lay--96311099"
-leaf fn 29 "vs.core/rt-struct-alloc-t"
-leaf fn 30 "vs.core/rt-struct-set-mut"
-leaf fn 31 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf fn 32 "vs.core/rt-ptc-call1"
-leaf fn 33 "first"
-leaf fn 34 "\x02:schema"
-leaf fn 35 "\x02:values"
-leaf fn 36 "clo-497a49a30404c726"
-leaf fn 37 "map"
-leaf fn 38 "into"
-leaf fn 39 "vs.core/num-bnot"
-leaf fn 40 "mmap/i32"
+leaf fn 24 "vs.core/rt-ds-lit"
+leaf fn 25 "vs.core/rt-ds-put"
+leaf fn 26 "vs.core/rt-vec-ds"
+leaf fn 27 "vs.core/rt-kvmap-own"
+leaf fn 28 "vs.core/num-add"
+leaf fn 29 "eve.obj.impl/Obj--vs-shape"
+leaf fn 30 "lookup-value"
+leaf fn 31 "\x02:vs-lay--96311099"
+leaf fn 32 "vs.core/rt-struct-alloc-t"
+leaf fn 33 "vs.core/rt-struct-set-mut"
+leaf fn 34 "eve.obj.impl/IEveObj--vs-t--obj-parts"
+leaf fn 35 "vs.core/rt-ptc-call1"
+leaf fn 36 "first"
+leaf fn 37 "\x02:schema"
+leaf fn 38 "\x02:values"
+leaf fn 39 "clo-497a49a30404c726"
+leaf fn 40 "map"
+leaf fn 41 "into"
+leaf fn 42 "vs.core/rt-vec-lit"
+leaf fn 43 "vs.core/num-bnot"
+leaf fn 44 "mmap/i32"
 inline eve.obj.impl/-obj-parts
 inline eve.obj.impl/obj-from-offset
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
@@ -70,4 +74,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj.impl/read-obj-block" ["sio" "slab-off"] [1 :let "o" [2 :call "eve.obj.impl/obj-from-offset" [3 :var "sio"] [4 :var "slab-off"]] [5 :let "schema" [6 :any "no-axiom first"] [7 :any "no-axiom vs.core/rt-kvmap-own"]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

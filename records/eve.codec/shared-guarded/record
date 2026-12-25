@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/shared-guarded
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:c66d09a3d87a533300c1af5f116e54f0b8c921564da100f403f81607a3b8c977 305
-module meta meta.wasm sha256:9128238d9923990f7cdad73d6f3b32e664307e4a1ba873381ad71756a8aedde3 1006 kind=0
+module meta meta.wasm sha256:95d16e67170c3b2f6ffb1d8a05704a2013fe82a114bb13568fa79f60acbb7943 989 kind=0
 module fn fn.wasm sha256:22d5aa64c5329e602bb0d4f817e4920b802abb2792497c28c91a048355620792 1266 kind=1 arity=66
 leaf meta 0 "eve.codec/shared-guarded"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/shared-guarded" ["sio" "f"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :call "eve.deftype-proto.serialize/shared-domain?" [7 :var "sio"]] [8 :var "and__0"]]] [9 :any "op do"] [10 :any "op call"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

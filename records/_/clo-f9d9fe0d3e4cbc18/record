@@ -1,0 +1,29 @@
+vs-record 1
+name clo-f9d9fe0d3e4cbc18
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:1ba9a880e9685efcce5a2b2aec547a311f6d4b4bfdc72c5ca294839d6d28525f 127
+module clo-f9d9fe0d3e4cbc18 clo-f9d9fe0d3e4cbc18.wasm sha256:0eb7900362ed7ed36ef7e8c5c0fec62f9eb5ea16b6d3fdc2685042e52e5a1c0d 2875 kind=1 cid=clo-f9d9fe0d3e4cbc18 capc=1 argc=0 arity=65
+leaf clo-f9d9fe0d3e4cbc18 0 "vs.core/rt-lng-bits"
+leaf clo-f9d9fe0d3e4cbc18 1 "seq"
+leaf clo-f9d9fe0d3e4cbc18 2 "chunked-seq?"
+leaf clo-f9d9fe0d3e4cbc18 3 "chunk-first"
+leaf clo-f9d9fe0d3e4cbc18 4 "vs.core/rt-count-raw"
+leaf clo-f9d9fe0d3e4cbc18 5 "vs.core/char-count"
+leaf clo-f9d9fe0d3e4cbc18 6 "chunk-buffer"
+leaf clo-f9d9fe0d3e4cbc18 7 "vs.core/rt-nth-door"
+leaf clo-f9d9fe0d3e4cbc18 8 "vs.core/prog--nth--2"
+leaf clo-f9d9fe0d3e4cbc18 9 "0123456789abcdef"
+leaf clo-f9d9fe0d3e4cbc18 10 "vs.core/num-quot"
+leaf clo-f9d9fe0d3e4cbc18 11 "vs.core/num-mod"
+leaf clo-f9d9fe0d3e4cbc18 12 "vs.core/rt-str2-door"
+leaf clo-f9d9fe0d3e4cbc18 13 "vs.core/prog--str--2"
+leaf clo-f9d9fe0d3e4cbc18 14 "chunk-append"
+leaf clo-f9d9fe0d3e4cbc18 15 "chunk"
+leaf clo-f9d9fe0d3e4cbc18 16 "chunk-rest"
+leaf clo-f9d9fe0d3e4cbc18 17 "clo-5a323dca31888c50"
+leaf clo-f9d9fe0d3e4cbc18 18 "chunk-cons"
+leaf clo-f9d9fe0d3e4cbc18 19 "first"
+leaf clo-f9d9fe0d3e4cbc18 20 "rest"
+leaf clo-f9d9fe0d3e4cbc18 21 "cons"
+layout value
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

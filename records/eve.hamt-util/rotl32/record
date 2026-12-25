@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/rotl32
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:bcde839dac367e8f6c919982be76fa099d587819b743694caf37691c1fc6d352 82
-module meta meta.wasm sha256:af7c3d822781eaee4da66f5ba099d9842cf8bde22d5c3a7d173f714885003a6a 804 kind=0
+module meta meta.wasm sha256:ffe807b17944294e326eceab0d9978907728d20faabe0c9370240f9afa6545a1 788 kind=0
 module fn fn.wasm sha256:e51177a9e81bd9bd7c7c27183bd456a4ce7ef35bd6c6a50801a9a63e109c1452 1464 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/rotl32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/rotl32" ["x" "r"] [1 :op "+" ["raw" "raw"] [2 :any "no-axiom vs.core/num-mod"] [3 :op "quot" ["raw" "raw"] [4 :var "x"] [5 :call "eve.hamt-util/pow2" [6 :op "-" ["box" "box"] [7 :const 32] [8 :var "r"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

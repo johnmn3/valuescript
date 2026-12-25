@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ksr-head-names
 source src/vs/analyzer.vs
 span sha256:8927b8ace297927bf9d17ae7cf38edd1d05486d63d5af382a794ca279ceb3823 482
-module value value.wasm sha256:d8d014514422ecd891fb359975c1b3850d0f67d3213adfdac06a4741f55ad882 1151 kind=2
+module value value.wasm sha256:4870d3544b0366e09928c79a98a4b86ca3bfc22ed91f44ec518540b9c38e6f5f 1286 kind=2
 leaf value 0 "vs.analyzer/reader-accum-new"
 leaf value 1 "let"
 leaf value 2 "loop"
@@ -33,14 +33,17 @@ leaf value 26 "defn-"
 leaf value 27 "ns"
 leaf value 28 "declare"
 leaf value 29 "letfn"
-leaf value 30 "count"
-leaf value 31 "nth"
-leaf value 32 "vs.analyzer/reader-symbol"
-leaf value 33 "vs.analyzer/reader-accum-push"
-leaf value 34 "vs.analyzer/make-vector"
+leaf value 30 "vs.core/rt-ds-lit"
+leaf value 31 "vs.core/rt-ds-put"
+leaf value 32 "vs.core/rt-vec-ds"
+leaf value 33 "count"
+leaf value 34 "nth"
+leaf value 35 "vs.analyzer/reader-symbol"
+leaf value 36 "vs.analyzer/reader-accum-push"
+leaf value 37 "vs.analyzer/make-vector"
 type 1 [:any [:no-summary "vs.analyzer/make-vector"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ksr-head-names" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

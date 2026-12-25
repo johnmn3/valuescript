@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/logging-sio?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:9928f69657fac0eb0c132c6bbcaa375b08716060d5d9bfc338071788a0a5337f 102
-module meta meta.wasm sha256:8161b25f4067fd2d8f46ea86116c1bd6416099f5c11e5527c0a8d2a974056947 766 kind=0
+module meta meta.wasm sha256:e34fa8b7d483e8f7bfe38484ea6cb68213f8a65cb9c498c65a237d088bbfcfd0 750 kind=0
 module fn fn.wasm sha256:7db1b44956a37f8f0c1d9dcfc3248be0f134f824c6f053e3d572d955dc0d1d2e 609 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/logging-sio?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/logging-sio?" ["sio"] [1 :any "no-axiom vs.core/num-equals"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

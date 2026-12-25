@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/f64
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:bb559fedb5854ef2cd1b9054e57e2607a132bfd055659acf25f6ca62905c85d7 50
-module meta meta.wasm sha256:b8d5a1070fed7ae760e680d79260f202d706371d90ca46064ba9912b379351bd 735 kind=0
+module meta meta.wasm sha256:2f37e28476d2e574478bc527d8710a4a185e5700a7cca7812e95d0372293818b 718 kind=0
 module fn fn.wasm sha256:b2be9ea89645c58c5ec2f8f7dbf6d1d48f604e00f456da7605743fb93ad347d7 5430 kind=1 arity=66
 leaf meta 0 "eve.flat-io/f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/f64" ["c" "i"] [1 :call "eve.encoding/long-bits->double" [2 :call "eve.flat-io/i64" [3 :var "c"] [4 :var "i"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-read2
 source src/vs/core.vs
 span sha256:873ff60908e517f910be6488daf4853217271e8d106a7a728f539388b541d798 929
-module fn fn.wasm sha256:d8f98beea975f34b2a5010ad5f52fbe7fcf6ce2f29742d0ef35c0626762f8ae1 2288 kind=1
-module clo-6077b3cbd8fa0788 clo-6077b3cbd8fa0788.wasm sha256:29d7c5f9bbce62707ad7c3b9a07b96cec067f465a26420b3fe9fda957c071bec 1022 kind=1 cid=clo-6077b3cbd8fa0788 capc=1 argc=0
+module fn fn.wasm sha256:60efb2433169538a0c09e5c339cd2ef7d72c7f985b011403b80692c5071d8a5f 2308 kind=1
+module clo-6077b3cbd8fa0788 clo-6077b3cbd8fa0788.wasm sha256:ee01f7ff84d4c41696177088ff9622fa361a6bcde28160b26230aac0da46260f 1018 kind=1 cid=clo-6077b3cbd8fa0788 capc=1 argc=0
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/rt-stream-kind"
 leaf fn 2 "values-equal"
@@ -19,11 +19,12 @@ leaf fn 11 "vs.core/rt-stream-ref"
 leaf fn 12 "vs.core/rt-nil?"
 leaf fn 13 "vs.core/rt-strlen"
 leaf fn 14 "vs.core/rt-stream-set!"
-leaf fn 15 "vs.core/rt-truthy?"
-leaf fn 16 "java.lang.RuntimeException"
-leaf fn 17 "EOF while reading"
-leaf fn 18 "vs.core/prog-h-throwable"
-leaf fn 19 "throw-error"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.core/rt-truthy?"
+leaf fn 17 "java.lang.RuntimeException"
+leaf fn 18 "EOF while reading"
+leaf fn 19 "vs.core/prog-h-throwable"
+leaf fn 20 "throw-error"
 leaf clo-6077b3cbd8fa0788 0 "vs.core/rt-stream-ref"
 leaf clo-6077b3cbd8fa0788 1 "vs.core/rt-nil?"
 leaf clo-6077b3cbd8fa0788 2 ""
@@ -46,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-read2" ["r0" "eof-error?" "eof-value"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-reader"] [3 :let "stdin?" [4 :any "no-axiom ="] [5 :let "x" [6 :loop [["g" [7 :const 0]]] [8 :let "x'1" [9 :any "no-axiom vs.core/rt-try0"] [10 :if [11 :if [12 :var "stdin?"] [13 :if [14 :any "no-axiom vs.core/rt-thrown?"] [15 :const :other] [16 :any "no-axiom not"]] [17 :const :other]] [18 :if [19 :any "no-axiom vs.core/prog-h-stdin-more"] [20 :recur [21 :const 0]] [22 :var "x'1"]] [23 :var "x'1"]]]] [24 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

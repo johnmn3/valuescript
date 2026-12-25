@@ -2,18 +2,19 @@ vs-record 1
 name vs.meter.schedule/prefix-fe-rmw
 source src/vs/meter/schedule.vs
 span sha256:c9cccab3481cb3ff4918e7f3c497c3c4de3f3b3b9a883a917ec0710c8d732661 313
-module value value.wasm sha256:38a068b6a00a035bf5188323d3f98e47c3b584e50178556ef3ee4ac39dd1d67e 938 kind=2
+module value value.wasm sha256:ce3a15d8e0e81f2d12717c3bb4b6ade1b1967577d9714beb5d0e58d12f194bd0 960 kind=2
 leaf value 0 "vs.meter.schedule/rmw-ops"
 leaf value 1 "lookup-value"
 leaf value 2 "count"
 leaf value 3 "vs.meter.schedule/rmw-shapes"
 leaf value 4 "nth"
 leaf value 5 "str"
-leaf value 6 "conj"
-leaf value 7 "vs.core/rt-supersede"
+leaf value 6 "vs.core/rt-vec-lit"
+leaf value 7 "conj"
+leaf value 8 "vs.core/rt-supersede"
 type 1 [:vec [:tuple :long :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/prefix-fe-rmw" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

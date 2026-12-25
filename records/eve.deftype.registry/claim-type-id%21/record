@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/claim-type-id!
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:3fa83ec6db47a308312ac861c90d49c3b34eb2bce4f56921bdbf6d9360cc1c41 539
-module meta meta.wasm sha256:fbaef9774c3f2096e4bac12de33988234502ad71cb7799f235a9a9bfed060c75 938 kind=0
-module fn fn.wasm sha256:393bcd19f532ccb83a02ac68907ad0b666bac5df106d040d8432204a03641e02 2980 kind=1 arity=65
+module meta meta.wasm sha256:c423bbb97831f1b451219aa12aa3904e513651d2e16774be266ec3e8df5cefba 922 kind=0
+module fn fn.wasm sha256:7afcf98474e52a7399df7a049695198894cac65da182b6b3b4ee02fdd941be45 3000 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/claim-type-id!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,23 +33,24 @@ leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "eve.deftype.registry/claimed"
-leaf fn 13 "update"
-leaf fn 14 "clo-44a2b789e4e02359"
-leaf fn 15 "swap!"
-leaf fn 16 "vs.core/rt-get-door"
-leaf fn 17 "vs.core/prog--get--2"
-leaf fn 18 "vs.core/num-not-equals"
-leaf fn 19 "eve-deftype "
-leaf fn 20 " and "
-leaf fn 21 " have the same type-id and name hash; rename one"
-leaf fn 22 "str"
-leaf fn 23 "\x02:type-key"
-leaf fn 24 "\x02:holder"
-leaf fn 25 "\x02:id"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "ex-info"
-leaf fn 28 "throw-error"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "eve.deftype.registry/claimed"
+leaf fn 14 "update"
+leaf fn 15 "clo-44a2b789e4e02359"
+leaf fn 16 "swap!"
+leaf fn 17 "vs.core/rt-get-door"
+leaf fn 18 "vs.core/prog--get--2"
+leaf fn 19 "vs.core/num-not-equals"
+leaf fn 20 "eve-deftype "
+leaf fn 21 " and "
+leaf fn 22 " have the same type-id and name hash; rename one"
+leaf fn 23 "str"
+leaf fn 24 "\x02:type-key"
+leaf fn 25 "\x02:holder"
+leaf fn 26 "\x02:id"
+leaf fn 27 "vs.core/rt-kvmap-own"
+leaf fn 28 "ex-info"
+leaf fn 29 "throw-error"
 inline eve.deftype.registry/name-hash-of
 inline eve.deftype.registry/type-id-of
 type 1 [:fn [[:string] [:tuple :long :long]]]
@@ -57,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype.registry/claim-type-id!" ["type-key"] [1 :let "id" [2 :any "vector-items"] [3 :let "holder" [4 :let "c__gdf1814779648_1" [5 :any "no-axiom swap!"] [6 :let "k__gdf1814779648_1" [7 :var "id"] [8 :let "r__gdf1814779648_1" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf1814779648_1"]]]]] [14 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

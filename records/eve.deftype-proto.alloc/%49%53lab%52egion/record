@@ -4,8 +4,8 @@ source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:3d7e0aa4cdde70ff8960f87a0e499b677977f671631abb6bec5e6f2c53c4d35b 313
 module value value.wasm sha256:f025b936423e8ca74843c91e735512c707b3e9458ae944a08ac4665ea067f12d 501 kind=2
 module meta meta.wasm sha256:8a158925693f2c40a9ebfcab671cdc6336f01803c4aba42d15e063c649b2ee17 500 kind=0
-module meta.1 meta.1.wasm sha256:d8a8f5b13ffc18999183b0c488f457a9716feaa1886e5b97eea8977a2826f785 794 kind=0
-module meta.2 meta.2.wasm sha256:bc9813c53e187b0d06a29c973725ad419c2b765be8d7090ec1fc2ab622011289 783 kind=0
+module meta.1 meta.1.wasm sha256:3aa3077a537379a32ba47667bf57d8c8b97d0ec9e7dffa2a663800f04d05c668 777 kind=0
+module meta.2 meta.2.wasm sha256:e4bab09f1ff96c26fc043fcd19db611538d27a9c3797ba35d436d82f374b9061 767 kind=0
 leaf value 0 "eve.deftype-proto.alloc/ISlabRegion"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/ISlabRegion" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

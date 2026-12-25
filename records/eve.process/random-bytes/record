@@ -2,7 +2,7 @@ vs-record 1
 name eve.process/random-bytes
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:e56afe71f21f4a7505b1396e2fdce168a632d8b50e51b29f36da555443ff54b6 159
-module meta meta.wasm sha256:64259c7db9d8530025cedfc90deb983d5890470fd4b8b3b0da4ae6ab6277f2b8 873 kind=0
+module meta meta.wasm sha256:efe22044fe8b460b09e1894e553313648b4c27e497c9849df43a3cde39c43c2c 857 kind=0
 module fn fn.wasm sha256:0e9769ca1f54d9a20eb5f805c31a02c9f607fd637e32e4ba4195e4f2daac3970 541 kind=1 arity=65
 leaf meta 0 "eve.process/random-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.process/random-bytes" ["n"] [1 :any "no-axiom vec"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

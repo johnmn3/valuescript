@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/cell->bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:a59cdd1ca1c1618675703b09517ec425add9da16297e8dea8d2235c2f3bac80c 165
-module meta meta.wasm sha256:fea41866def9e8eecf6899544b7cd0c0c9b1e880b3ff54e82ef1f072ed135217 800 kind=0
+module meta meta.wasm sha256:4d49ebd7d21e798b7c0f51f4ccc813a0fd937fd4916904d208de5b4ff1407285 783 kind=0
 module fn fn.wasm sha256:7e4c7cb1a06d9d6a5d9160bfe77d8e755c111a2616145eb3d95b621f133e87af 2583 kind=1 arity=65
 leaf meta 0 "eve.encoding/cell->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/cell->bytes" ["n"] [1 :let "c" [2 :call "eve.encoding/cell"] [3 :let "out" [4 :any "no-axiom clojure.core/byte-array"] [5 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zl-sub" ["x" "a" "ln" "locals" "ns"] [1 :if [2 :any "no-axiom not"] [3 :var "x"] [4 :if [5 :any "no-axiom form-vector?"] [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/zl-sub-onto" [8 :call "vs.analyzer/reader-accum-new"] [9 :var "x"] [10 :const 0] [11 :var "a"] [12 :var "ln"] [13 :var "locals"] [14 :var "ns"]]] [15 :if [16 :call "vs.analyzer/zl-count?" [17 :var "x"] [18 :var "a"] [19 :var "locals"] [20 :var "ns"]] [21 :var "ln"] [22 :call "vs.analyzer/zh-l" [23 :call "vs.analyzer/zl-sub-onto" [24 :call "vs.analyzer/reader-accum-new"] [25 :var "x"] [26 :const 0] [27 :var "a"] [28 :var "ln"] [29 :var "locals"] [30 :var "ns"]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

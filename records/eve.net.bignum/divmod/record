@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/divmod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:47a3f4f7d567d4c82b9d08feeb0d6c7f8ee85d8f6b9a0ce7e124ded924969dc1 777
-module meta meta.wasm sha256:fc162e925300fdda797e5aef798228a7a052ca19b8993dc8b0f4464230dfb9c4 827 kind=0
-module fn fn.wasm sha256:5da0fde631dc0c48f2829e920009efca4a21974a83e0a5170dab2695506328b3 8622 kind=1 arity=66
+module meta meta.wasm sha256:d2a7e011d41fe3116b9e6569edd0e13def06bf3e40d4d82418e5e187fcc2a920 811 kind=0
+module fn fn.wasm sha256:e7f663bd2a206f6fff3c1f298d9476c682cfedf0eb11fbe9f64dc618fab8f496 8771 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/divmod"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,12 +54,15 @@ leaf fn 28 "vs.core/num-mod"
 leaf fn 29 "conj!"
 leaf fn 30 "vs.core/num-pos?"
 leaf fn 31 "persistent!"
-leaf fn 32 "vs.core/num-equals"
-leaf fn 33 "vs.core/num-sub"
-leaf fn 34 "bignum/sub: a < b"
-leaf fn 35 "vs.core/num-inc"
-leaf fn 36 "repeat"
-leaf fn 37 "update"
+leaf fn 32 "vs.core/rt-ds-lit"
+leaf fn 33 "vs.core/rt-ds-put"
+leaf fn 34 "vs.core/rt-vec-ds"
+leaf fn 35 "vs.core/num-equals"
+leaf fn 36 "vs.core/num-sub"
+leaf fn 37 "bignum/sub: a < b"
+leaf fn 38 "vs.core/num-inc"
+leaf fn 39 "repeat"
+leaf fn 40 "update"
 inline eve.net.bignum/add
 inline eve.net.bignum/bit-at
 inline eve.net.bignum/bit-length
@@ -72,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/divmod" ["a" "b"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

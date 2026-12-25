@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/copy-region!
 source vendor/eve/src/eve/mem.cljc
 span sha256:967a955adeb7d2727963f21c35b39d41502c8820af9e97d507dfd215e0e2ba51 332
-module meta meta.wasm sha256:dcf9a2d100a6c3ac762af1299a713e4dc70bac4a293312aba432a99f9fd93817 1003 kind=0
+module meta meta.wasm sha256:5a339155da35f1bd3234545a87c76e28c35460dac4e224b691119a829558fde5 986 kind=0
 module fn fn.wasm sha256:b7e9d6f7915b44cb3eed7b8e19ff959bb43d6783a8f316221f42b021e8327b51 1800 kind=1 arity=69
 leaf meta 0 "eve.mem/copy-region!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/copy-region!" ["src-region" "src-byte-off" "dst-region" "dst-byte-off" "len"] [1 :let "bs" [2 :call "eve.mem/-read-bytes" [3 :var "src-region"] [4 :any "no-axiom vs.core/num-long"] [5 :any "no-axiom vs.core/num-long"]] [6 :call "eve.mem/-write-bytes!" [7 :var "dst-region"] [8 :any "no-axiom vs.core/num-long"] [9 :var "bs"]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

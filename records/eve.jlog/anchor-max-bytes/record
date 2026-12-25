@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/anchor-max-bytes
 source vendor/eve/src/eve/jlog.cljc
 span sha256:5657b659f89334e6979b8d098d89afc9798c2c3eb20c4e2778f5b4e9d104af34 211
-module meta meta.wasm sha256:f1c9107c8034036787fe5635ca84a80c93ee76b16ee6ddf31056bd96033aed58 909 kind=0
+module meta meta.wasm sha256:3522c0366e7c5c8f6f999278862753ca4a1167c283b83c89fd2d31c334ca00f5 893 kind=0
 module fn fn.wasm sha256:7b5475ab63b332f6e09bd30284f315de10bdcef32d95d171fefcd502a7e98071 591 kind=1 arity=65
 leaf meta 0 "eve.jlog/anchor-max-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/anchor-max-bytes" ["n-blocks"] [1 :op "+" ["raw" "raw" "raw" "raw" "raw"] [2 :any "op var"] [3 :const 8] [4 :op "*" ["raw" "raw"] [5 :const 8] [6 :any "op var"]] [7 :const 8] [8 :op "*" ["raw" "raw"] [9 :const 12] [10 :var "n-blocks"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-split
 source src/vs/core.vs
 span sha256:082359a2c73b79c2b731d8e742c042942e095128bb1d3beaed8cc4985aea329f 230
-module fn fn.wasm sha256:7134b6f6cc4ce10e2c55387e11c1a9505eefdd91ed5acc01d848e6d735bef7ac 838 kind=1
+module fn fn.wasm sha256:986b826cc177ecf56b9de4bd73336f963facde74bffcb56b92db1aeb0af5f7e3 836 kind=1
 leaf fn 0 "vs.core/rt-var-name"
 leaf fn 1 "/"
 leaf fn 2 "vs.core/rt-str-find"
@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-var-split" ["v"] [1 :let "nm" [2 :any "no-axiom vs.core/rt-var-name"] [3 :let "k" [4 :any "no-axiom vs.core/rt-str-find"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :any "vector-items"] [8 :if [9 :any "no-axiom ="] [10 :any "vector-items"] [11 :any "vector-items"]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

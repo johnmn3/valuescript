@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/watch-remove
 source vendor/eve/src/eve/atom.cljc
 span sha256:69ee61f5ecea5f59f06fe5731cd2d98ff262ac50cb1c01b243714d468e701bae 107
-module meta meta.wasm sha256:59f9f50910e42d0bc0a683c41ec4af51f93c7d8ecaffcc2b1303927a5eeebb09 850 kind=0
+module meta meta.wasm sha256:6c99382fd3948b2e38735ee3e573afee9565fa76bcdce0fe1fa4f4b20abd565a 834 kind=0
 module fn fn.wasm sha256:8660a7de3b9c987b873b3ced665011385a6de614312755b0c60f18e5678831b7 464 kind=1 arity=66
 leaf meta 0 "eve.atom/watch-remove"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/watch-remove" ["watches" "k"] [1 :any "no-axiom dissoc"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

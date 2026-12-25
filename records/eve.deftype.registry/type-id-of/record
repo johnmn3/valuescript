@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype.registry/type-id-of
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:1bcd388bd60d3929ea878b907f9c37483e9943548b718a836537fd199c9146cc 167
-module meta meta.wasm sha256:ab35a35b954011325f18026666bf10db4d61fe45495f89d1935394db03f90559 879 kind=0
+module meta meta.wasm sha256:2330413e8d38142dc0d02284e5541df3f47152859454fbbe5d9aa9a2da3c11b0 863 kind=0
 module fn fn.wasm sha256:cbd14c962cc455d416bf96866f9283dc27ecafffbec1067e44667d4b2479408f 903 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/type-id-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype.registry/type-id-of" ["type-key"] [1 :op "+" ["raw" "raw"] [2 :any "op var"] [3 :any "no-axiom vs.core/num-mod"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

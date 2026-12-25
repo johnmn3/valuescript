@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/bitmap-bits-in-region
 source vendor/eve/src/eve/mem.cljc
 span sha256:a15794f0760482175690fcf70b8c72c04e624b7aea37fcd306dd3a503cf44f14 504
-module meta meta.wasm sha256:d49eecde99d1946a2d7039a90898d447f1f715091f23a6e89087498fbc5c094a 1220 kind=0
+module meta meta.wasm sha256:cf1072f8b3e21868520a718d70c17cd2f8f13766bc1e35dc4d3695d8e25d7a25 1203 kind=0
 module fn fn.wasm sha256:18023b1150171848c94e33e7fd303c71c0e3c8e6f8eb16263027f23232e5c736 974 kind=1 arity=66
 leaf meta 0 "eve.mem/bitmap-bits-in-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/bitmap-bits-in-region" ["region" "bm-byte-offset"] [1 :let "avail" [2 :op "-" ["raw" "raw"] [3 :call "eve.mem/-byte-length" [4 :var "region"]] [5 :var "bm-byte-offset"]] [6 :if [7 :any "no-axiom vs.core/num-pos?"] [8 :op "*" ["raw" "raw"] [9 :const 32] [10 :op "quot" ["raw" "raw"] [11 :var "avail"] [12 :const 4]]] [13 :const 0]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

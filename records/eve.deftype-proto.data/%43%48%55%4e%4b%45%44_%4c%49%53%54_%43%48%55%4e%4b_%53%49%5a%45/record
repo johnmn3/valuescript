@@ -3,7 +3,7 @@ name eve.deftype-proto.data/CHUNKED_LIST_CHUNK_SIZE
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:741c5943cab652f82ffe01a1cd561423c9c4cc16337fd2c51fef02465cb8c481 40
 module value value.wasm sha256:78e77e04226004dede2f59e7dfb84032896d0b0437a7847f5c7a9a927e2151e0 484 kind=2
-module meta meta.wasm sha256:6f192fc3239b307b580f58ee839a82abf22435add10541abe51c8038e93c9a6e 738 kind=0
+module meta meta.wasm sha256:6935b59ab4d1db6ce6a7ad3ac1d027d31749e57cc3d7d20c3865d5ba8a3a7843 728 kind=0
 leaf value 0 "eve.deftype-proto.data/CHUNKED_LIST_CHUNK_SIZE"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/CHUNKED_LIST_CHUNK_SIZE"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/CHUNKED_LIST_CHUNK_SIZE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/subvec-sharing
 source vendor/eve/src/eve/vec.cljc
 span sha256:8aca6513a691e96b968ccbcd72632ca5c1fcc123169f6d189acc48c5b72967a7 212
-module meta meta.wasm sha256:50cf04454eb1423fa26bb0c5f6bb10c20e584ce6f27774d1a497a257c3219512 917 kind=0
+module meta meta.wasm sha256:fada02a9792e02283b5b457d53dc2e8966e32f61e7cdbafb9ba352dd8b3f1a57 901 kind=0
 module fn fn.wasm sha256:f038078e5b043d5df711295692ba93f0314e226b9db729552fbdc1644e79c9bf 711 kind=1 arity=67
 leaf meta 0 "eve.vec/subvec-sharing"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/subvec-sharing" ["v" "from" "to"] [1 :call "eve.vec/build-vec" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "v"]] [4 :any "no-axiom subvec"]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

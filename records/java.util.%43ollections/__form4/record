@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/__form4
 source src/java/util/Collections.vs
 span sha256:85985b87731100cc9e2b009f508516e5591304a241bd278db15b27c8718c86dd 737
-module meta meta.wasm sha256:4f87aed5ca07ea59a1629c7f44049b6a0f725eb778885f931816b3cadaca0439 1449 kind=0
+module meta meta.wasm sha256:136d1f79212999ad9a4976ab6dde3d2b9d66b44771eb88225f6a7294531aaf2f 1540 kind=0
 leaf meta 0 "java.util.Collections$UnmodifiableList"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -38,14 +38,17 @@ leaf meta 31 "addFirst"
 leaf meta 32 "addLast"
 leaf meta 33 "removeFirst"
 leaf meta 34 "removeLast"
-leaf meta 35 "java.util.Collections/-refuse"
-leaf meta 36 "iterator"
-leaf meta 37 "clo-2513f37b569771ce"
-leaf meta 38 "listIterator"
-leaf meta 39 "vs.core/rt-kvmap-own"
-leaf meta 40 "merge"
-leaf meta 41 "vs.interop/register-class!"
+leaf meta 35 "vs.core/rt-ds-lit"
+leaf meta 36 "vs.core/rt-ds-put"
+leaf meta 37 "vs.core/rt-vec-ds"
+leaf meta 38 "java.util.Collections/-refuse"
+leaf meta 39 "iterator"
+leaf meta 40 "clo-2513f37b569771ce"
+leaf meta 41 "listIterator"
+leaf meta 42 "vs.core/rt-kvmap-own"
+leaf meta 43 "merge"
+leaf meta 44 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

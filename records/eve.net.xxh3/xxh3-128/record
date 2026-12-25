@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.xxh3/xxh3-128
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:88feecc9a1b098329bbd0bb492a8cf55cdb0306aa6a7b327979664fcabb7984e 196
-module meta meta.wasm sha256:c612239f2ed64fcdc7cf591fb757503b90dca36ae9872845154ba0f368d43f5e 875 kind=0
+module meta meta.wasm sha256:151bd1a9e35b234276bee2de088e63bb2d13166518d7c23e91571132e2aa4a3e 859 kind=0
 module fn fn.wasm sha256:49e6ed54f0129829930da2d429f0d15e169a0072a55d37f63f2da02bd7b2047d 1239 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/xxh3-128"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/xxh3-128" ["bs"] [1 :let "vec__0" [2 :call "eve.net.xxh3/xxh3-128-words" [3 :any "no-axiom vec"]] [4 :let "hi" [5 :any "no-axiom clojure.core/nth"] [6 :let "lo" [7 :any "no-axiom clojure.core/nth"] [8 :any "no-axiom into"]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

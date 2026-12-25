@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/local-pool-descriptor
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:08eb3d7783698d622b98c07bbbc440b49527c9b6284da74a0695a81eef357030 388
-module meta meta.wasm sha256:68bcae1f0ed5fbfd381902dd4d8d714cf70a70e3f8d219680e2baec584c0606c 826 kind=0
-module fn fn.wasm sha256:58432fdd4b751a9f0869e63c265c9387cdbd06054691b221f3a10b8bfbff4d7b 1667 kind=1 arity=65
+module meta meta.wasm sha256:73dc83779bdb8c16795d7657e87315ecdbcafe40b86c20df697496a9a2653f78 809 kind=0
+module fn fn.wasm sha256:22ca2f0ecf879b4aa3072780dbb0d3a406fd4d752e73f4d647d05a0cc50eb19d 1796 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/local-pool-descriptor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,10 +42,13 @@ leaf fn 18 "\x02:max"
 leaf fn 19 "\x02:keep-alive-ms"
 leaf fn 20 "\x02:rung"
 leaf fn 21 "\x02:form"
-leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 22 "vs.core/rt-ds-lit"
+leaf fn 23 "vs.core/rt-ds-put"
+leaf fn 24 "vs.core/rt-vec-ds"
+leaf fn 25 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t0 [:key :kind] t11] [:Get t0 [:key :mode] t12] [:Get t0 [:key :name] t13] [:Get t0 [:key :opts] t1] [:Get t0 [:key :size] t14] [:Get t0 [:key :state] [:atom t6]] [:Get t1 [:key :core] t2] [:Get t1 [:key :forms] t3] [:Get t1 [:key :keep-alive-ms] t4] [:Get t1 [:key :max] t5] [:Get t1 [:key :retry] [:or :nil t8]] [:Get t6 [:key :members] t7] [:Get t6 [:key :state] t9] [:Get t6 [:key :threads] t10] [:Join t8 :keyword t15] [:Seqable t10 t16] [:Seqable t7 t17]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/local-pool-descriptor" ["p"] [1 :let "s" [2 :any "no-axiom deref"] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

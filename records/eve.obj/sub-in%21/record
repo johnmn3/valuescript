@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/sub-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:ebb2ca55d28dacb13a3556299a8b904f3bd1ac1088fd59dc3d406a80df513fd8 73
-module meta meta.wasm sha256:857c3deec57a8cd7f41430e8a29af904f7253db4f16a6db4b1b3767e726b5f6b 775 kind=0
+module meta meta.wasm sha256:465828fef3bae1d6aa9187ca4d2cfe2a6b381c2413c76b0d6c3000e81c437dd8 759 kind=0
 module fn fn.wasm sha256:632aa73d3b80fd33f4a9eee518140f0439090d3762d3f48e73e17fb5d0944206 1137 kind=1 arity=67
 leaf meta 0 "eve.obj/sub-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/sub-in!" ["arr" "p__1" "delta"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "idx" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :call "eve.array/sub!" [8 :call "eve.obj/column!" [9 :var "arr"] [10 :var "k"]] [11 :var "idx"] [12 :var "delta"]]]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

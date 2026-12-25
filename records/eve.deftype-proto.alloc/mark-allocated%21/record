@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/mark-allocated!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:b3ce744302749b9c8dbbaefd67ce4d1ff81ab20b54e4e04fb1ad67d98fd1a99a 498
-module meta meta.wasm sha256:d16f14342e85f541b51a4537699ab4deb1b37b34f65bc0edef7901be082d81f5 1094 kind=0
+module meta meta.wasm sha256:195814868f09d2020bf5d9033ad8234e1fab47d97dbd51ad0b8b514257b37f31 1078 kind=0
 module fn fn.wasm sha256:dd978cbe8f52c4361a45df74490ec9f9255bc0d23f07a4c04c62611815012ba8 13454 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/mark-allocated!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -107,4 +107,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/mark-allocated!" ["sio" "slab-offset"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :call "eve.deftype-proto.alloc/domain-root" [4 :var "sio"]]] [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :call "eve.deftype-proto.alloc/ctx-mark-allocated!" [8 :var "ctx"] [9 :var "slab-offset"]] [10 :let "if_let__0" [11 :call "eve.deftype-proto.alloc/host-op" [12 :const :other]] [13 :if [14 :var "if_let__0"] [15 :let "f" [16 :var "if_let__0"] [17 :any "op call"]] [18 :const :other]]]]]]
 cost none :callee 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

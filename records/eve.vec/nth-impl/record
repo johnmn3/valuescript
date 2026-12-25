@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/nth-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:7bd816d6b318e9663c9c0a28b1a4f15c77eb9f2d9d134b9fd031af67a5120fc4 510
-module meta meta.wasm sha256:00380f94d1c71ab0cfaf03b72a0032215e797dc9517779bb95fc1de1fcca8e63 799 kind=0
+module meta meta.wasm sha256:9bcc89158ea46995fdb54b366619f4f0ac2bf93213de0ee032b57aebc4947a53 783 kind=0
 module fn fn.wasm sha256:258fe6d00727686bcc6df273fda513210e36d54558d83614f699dedb021ee617 12440 kind=1 arity=70
 leaf meta 0 "eve.vec/nth-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/nth-impl" ["sio" "cnt" "shift" "root" "tail" "n"] [1 :let "toff" [2 :call "eve.vec/tail-offset-calc" [3 :var "cnt"]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :call "eve.vec/read-value-block" [7 :var "sio"] [8 :call "eve.vec/node-get" [9 :var "sio"] [10 :var "tail"] [11 :op "-" ["box" "box"] [12 :var "n"] [13 :var "toff"]]]] [14 :let "val-off" [15 :loop [["node-off" [16 :var "root"]] ["sh" [17 :var "shift"]]] [18 :let "idx" [19 :op "bit-and" ["raw" "raw"] [20 :any "no-axiom vs.core/num-ushr"] [21 :any "op var"]] [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :call "eve.vec/node-get" [25 :var "sio"] [26 :var "node-off"] [27 :var "idx"]] [28 :recur [29 :call "eve.vec/node-get" [30 :var "sio"] [31 :var "node-off"] [32 :var "idx"]] [33 :op "-" ["raw" "raw"] [34 :var "sh"] [35 :any "op var"]]]]]] [36 :call "eve.vec/read-value-block" [37 :var "sio"] [38 :var "val-off"]]]]]]
 cost none :callee 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

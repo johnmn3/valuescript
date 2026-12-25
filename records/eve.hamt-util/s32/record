@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/s32
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:6ab86099fb7ef370d80d63e19c1de40c0c4b46572dbe44aed2606f6e962a0256 48
-module meta meta.wasm sha256:d759abc7830bd8c657b13bdafc995e710d3cc6a381a9832c111230ae85d6747d 788 kind=0
+module meta meta.wasm sha256:8f0c486d278246af5a20fbcec87855095d6b5a854b8d756db7efaf956231462b 771 kind=0
 module fn fn.wasm sha256:0cfc66bd6fdcfc9c5e0eb2bba0d5ed69a361ba0308c6441afd5cc19209549ce1 6152 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/s32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/s32" ["off"] [1 :call "eve.hamt-util/read-u32le" [2 :any "op var"] [3 :var "off"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

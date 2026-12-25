@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/buf-chunk
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:5f4c07608d16d5a96360dfd6655323952c73a75dd20864c247e27a9e5652d701 192
-module meta meta.wasm sha256:cf8f475c4b9083ebd95c6674921c1a95444abf97cbdb94af5f47c33a3eba32a2 871 kind=0
+module meta meta.wasm sha256:e0ce1848c13ec501d42ee07fc2a2e2babf8e5b0f6b09fee6ba021fe6d0c803b9 855 kind=0
 module fn fn.wasm sha256:b6eaf566b3dfc952d1903a77811910719fa26bb7936be46edba36f0a367d4ebf 2486 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-chunk" ["w" "n"] [1 :let "b" [2 :any "no-axiom deref"] [3 :let "out" [4 :any "no-axiom byte-array"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -4,22 +4,22 @@ source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f1d730bb6cd9ca1f30e6d4b3f4b1b7dc30e6abf6709261e93201fb82f8165984 236
 order 1
 module value value.wasm sha256:a5ec646f826c55bc91ae1ee0e316952e116ffb5c37f4fb4eef57c815c530dc54 522 kind=2
-module meta meta.wasm sha256:d3d4105e18b13c8a43fb5041696bccded2bb7b3e5f8dc0f6a7aa706f086f6f9c 706 kind=0
+module meta meta.wasm sha256:925b1d9ec7c2c4a31ffd5b9e6e3c325b66c977f25ba6cab2b1b981a9931210f1 696 kind=0
 module value.1 value.1.wasm sha256:933eac1e0c575819d9229f3b8ed9b200ca6978e644346f137db8c0558723a07a 520 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%4cist
-module meta.1 meta.1.wasm sha256:0af32cb9902322ef17afdebffc773c0336754a02f127f128a6f70638540f5595 702 kind=0
+module meta.1 meta.1.wasm sha256:897d272d2380dea769691ef09f458b880f8cf45cb3855d2e1b5ba1930f6fd690 692 kind=0
 module value.2 value.2.wasm sha256:619fbdd440d96656e80371d48b995847dcd75e8e53f3adcc596cb0164a3b2562 519 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%53et
-module meta.2 meta.2.wasm sha256:dcee78cbb743e24dda7f0fb61b49d43411dee990bf034892f24af28d1de0d409 700 kind=0
+module meta.2 meta.2.wasm sha256:4560f0819495b847845238d68437256d4420176dc1c00148736e78085df12d8c 690 kind=0
 module value.3 value.3.wasm sha256:956f4da2b18d15eb9b20c7e702d168e719a28dd7eaa804f8de21ce525adecf5d 519 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%4dap
-module meta.3 meta.3.wasm sha256:dc394ec0f8151d0525d1cfc61169600c0816d68b55ab18de236d50fdbff57abf 700 kind=0
+module meta.3 meta.3.wasm sha256:840500207f5857b6f65c3514e1f9c3590b3d2e046de3fc9e5ab00fa2db5bfe78 690 kind=0
 module value.4 value.4.wasm sha256:b091d88fad7be4c073adf987cc970f1f268af1f5ac02e2a9e4e2de93748ce344 521 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%42atch
-module meta.4 meta.4.wasm sha256:2738a3b7eb683105cd839867c98d3a9d3af17f606e5f305586ceaffaae3b4925 704 kind=0
+module meta.4 meta.4.wasm sha256:9b7ccd2d9828f3aea85af4fa471299c98f97dfbdb10c404878c96abf357e12c8 694 kind=0
 module value.5 value.5.wasm sha256:7d714af102c31778a9d328e7fd71c5d9478a7d76ec60676ced164abe66830b2a 519 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%52ow
-module meta.5 meta.5.wasm sha256:551a441d61e3412ebc5e7c5feae8bd7d84e2007d3d7505e821ee4e7a8699365e 700 kind=0
+module meta.5 meta.5.wasm sha256:29c64b762c0978cf2de1f46dfde927d4605651a76879e1cc91eea5323047d1fb 690 kind=0
 module value.6 value.6.wasm sha256:2ef9ebb725a93dc7f27f3f9b2159b5d6b9eb1ab17761e7212eeb3f9cc7614bca 522 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%52ecord
-module meta.6 meta.6.wasm sha256:794c31dca0777d1274766a1d63f20a95b69e4c040a3ecc116455463a8908a3fc 706 kind=0
+module meta.6 meta.6.wasm sha256:3bcc132eb6fdc02a9a848bae87d2a620d55be6b3cf7b513c7ba00d872a2770d3 696 kind=0
 module value.7 value.7.wasm sha256:9e92874cce7ae9a6cb7b9e2e2c989e1b6d5c2d0c42fe44072c671cd9b34d6532 522 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%54agged
-module meta.7 meta.7.wasm sha256:e379490aeaa57a1f680fe6bce7d7ebce2b0c952e7e77d160f18b2094329cb120 706 kind=0
-module fn fn.wasm sha256:6b0f5adc4ef46831fe0d4ced359df7e1d7debc1f2288032d1d9efc3643a6f9f4 835 kind=1 arity=69
+module meta.7 meta.7.wasm sha256:d2ab9b10b41704465d3feaa7838f2ac790e207d24a4570b5718ec6badc277442 696 kind=0
+module fn fn.wasm sha256:377cca5c27754969858c2e3c0561a986b14a243d31212016b470121695ec4a42 908 kind=1 arity=69
 leaf value 0 "eve.flat.chunk/->FlatColVec"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -156,11 +156,13 @@ leaf fn 4 "\x02:mm"
 leaf fn 5 "\x02:_h"
 leaf fn 6 "vs.core/prog-h-field-cell"
 leaf fn 7 "\x02:_d"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "vs.core/rt-typed-t"
+leaf fn 8 "vs.core/rt-ds-lit"
+leaf fn 9 "vs.core/rt-ds-put"
+leaf fn 10 "vs.core/rt-kvmap-ds"
+leaf fn 11 "vs.core/rt-typed-t"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/->FlatColVec" ["ctx" "off" "mm" "_h" "_d"] [1 :call "eve.flat.chunk/FlatColVec--vs-new" [2 :var "ctx"] [3 :var "off"] [4 :var "mm"] [5 :var "_h"] [6 :var "_d"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

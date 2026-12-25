@@ -2,28 +2,29 @@ vs-record 1
 name java.nio.charset.cjk/sjis-decode
 source src/java/nio/charset/cjk.vs
 span sha256:c3899fc7d5365e67a7bc61a69abaa6ac05ef2d3dde74afa220cb8d6aa8ba0956 1061
-module fn fn.wasm sha256:8d2fe46e89750ba11ff56d1ecabce26f0f511f40cdf5f6df199b0c781113dca4 4803 kind=1 arity=66
+module fn fn.wasm sha256:87a4210305a6260801c578d337a6e8bdb0fee9e382279290c826abe683409d5f 4823 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "transient"
 leaf fn 3 "persistent!"
 leaf fn 4 "java.nio.charset.cjk/from-code-points"
-leaf fn 5 "vs.core/rt-map?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "get"
-leaf fn 8 "charCodeAt"
-leaf fn 9 "vs.interop/invoke"
-leaf fn 10 "conj!"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "less-or-equal"
-leaf fn 13 "less-than"
-leaf fn 14 "values-equal"
-leaf fn 15 "greater-than"
-leaf fn 16 "zipmap"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "charCodeAt"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "conj!"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "less-or-equal"
+leaf fn 14 "less-than"
+leaf fn 15 "values-equal"
+leaf fn 16 "greater-than"
+leaf fn 17 "zipmap"
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join t2 :boolean t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:tuple [:any :apply-unknown] :long]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.nio.charset.cjk/sjis-decode" ["bs" "eof?"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["k" [4 :const 0]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom >="] [8 :any "vector-items"] [9 :let "b" [10 :if [11 :if [12 :any "no-axiom vs.core/rt-map?"] [13 :any "no-axiom clojure.core/get"] [14 :const :other]] [15 :call "vs.interop/invoke" [16 :var "bs"] [17 :const :other] [18 :var "k"]] [19 :any "op interop"]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom inc"] [24 :op "conj" ["any" "any"] [25 :var "out"] [26 :var "b"]]] [27 :if [28 :let "and__0" [29 :any "no-axiom >="] [30 :if [31 :var "and__0"] [32 :any "no-axiom <="] [33 :var "and__0"]]] [34 :recur [35 :any "no-axiom inc"] [36 :op "conj" ["any" "any"] [37 :var "out"] [38 :any "no-axiom +"]]] [39 :if [40 :let "or__0" [41 :let "and__0'1" [42 :any "no-axiom >="] [43 :if [44 :var "and__0'1"] [45 :any "no-axiom <="] [46 :var "and__0'1"]]] [47 :if [48 :var "or__0"] [49 :var "or__0"] [50 :let "and__0'2" [51 :any "no-axiom >="] [52 :if [53 :var "and__0'2"] [54 :any "no-axiom <="] [55 :var "and__0'2"]]]]] [56 :if [57 :any "no-axiom >="] [58 :if [59 :var "eof?"] [60 :recur [61 :var "n"] [62 :op "conj" ["any" "box"] [63 :var "out"] [64 :const 65533]]] [65 :any "vector-items"]] [66 :let "t" [67 :if [68 :if [69 :any "no-axiom vs.core/rt-map?"] [70 :any "no-axiom clojure.core/get"] [71 :const :other]] [72 :call "vs.interop/invoke" [73 :var "bs"] [74 :const :other] [75 :any "no-axiom inc"]] [76 :any "op interop"]] [77 :if [78 :let "or__0'1" [79 :any "no-axiom <"] [80 :if [81 :var "or__0'1"] [82 :var "or__0'1"] [83 :let "or__1" [84 :any "no-axiom ="] [85 :if [86 :var "or__1"] [87 :var "or__1"] [88 :any "no-axiom >"]]]]] [89 :recur [90 :any "no-axiom inc"] [91 :op "conj" ["any" "box"] [92 :var "out"] [93 :const 65533]]] [94 :let "base" [95 :if [96 :any "no-axiom <="] [97 :const 112] [98 :const 176]] [99 :let "j1" [100 :if [101 :any "no-axiom >="] [102 :any "no-axiom *"] [103 :any "no-axiom dec"]] [104 :let "j2" [105 :if [106 :any "no-axiom >="] [107 :any "no-axiom -"] [108 :any "no-axiom -"]] [109 :let "c" [110 :call "java.nio.charset.cjk/jis->cp" [111 :var "j1"] [112 :var "j2"]] [113 :recur [114 :any "no-axiom +"] [115 :op "conj" ["any" "any"] [116 :var "out"] [117 :if [118 :any "no-axiom nil?"] [119 :const 65533] [120 :var "c"]]]]]]]]]]] [121 :recur [122 :any "no-axiom inc"] [123 :op "conj" ["any" "box"] [124 :var "out"] [125 :const 65533]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

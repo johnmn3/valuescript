@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/read-node-next
 source vendor/eve/src/eve/list.cljc
 span sha256:bf0cddf0cd11bd46d2aa4ddc6ab40197f89f082744b77e44539f776da90bdb5c 130
-module meta meta.wasm sha256:9c9680b7a79ce91bacf002a93e73d132e88d37573f996f2ede3afb2fcc8abbe2 848 kind=0
+module meta meta.wasm sha256:ba1259c896bdc5b6e3f647ee1ac50d1de2595f21a913f682c7327e9bf791deae 832 kind=0
 module fn fn.wasm sha256:3be8eb625b2d4a57b5aa30aa31e1cb848b53e89dbba28736a4bb59409fdab00c 2756 kind=1 arity=66
 leaf meta 0 "eve.list/read-node-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/read-node-next" ["sio" "node-off"] [1 :call "eve.slab-io/read-i32" [2 :var "sio"] [3 :var "node-off"] [4 :any "op var"]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

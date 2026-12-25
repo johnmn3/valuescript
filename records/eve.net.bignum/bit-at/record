@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/bit-at
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a56e637e09c4d7542799832b6049251db2e080a3de0fe4da05d91852db34d7e3 198
-module meta meta.wasm sha256:f93436f8b68ada93137d02395a9da3961dd4bcfb6c427a24db72977f22cbf0f5 854 kind=0
-module fn fn.wasm sha256:470474dd3e7f90a110abce51a243fb28a6dcccbce693ab0bdede56368d150bd8 923 kind=1 arity=66
+module meta meta.wasm sha256:78352b61456a4ba49eef93d4c8b9da7b3ae77f2232bcb138378c7518719caf7c 837 kind=0
+module fn fn.wasm sha256:a9e8d8a2f1a702939a7d1f0e102f791effb5b62f421b7bfe2ae28195113a6197 1032 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/bit-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,10 +28,13 @@ leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/rt-nth-door"
 leaf fn 4 "vs.core/prog--nth--2"
-leaf fn 5 "vs.core/num-mod"
+leaf fn 5 "vs.core/rt-ds-lit"
+leaf fn 6 "vs.core/rt-ds-put"
+leaf fn 7 "vs.core/rt-vec-ds"
+leaf fn 8 "vs.core/num-mod"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :mod t1 :long t2] [:Arith :quot t1 :long t3] [:Counted t0]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bignum/bit-at" ["a" "i"] [1 :let "limb" [2 :op "quot" ["raw" "raw"] [3 :var "i"] [4 :const 16]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "limb"] [8 :any "count-receiver"]] [9 :any "no-axiom vs.core/num-mod"] [10 :const 0]]]]
 cost none :any 8
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

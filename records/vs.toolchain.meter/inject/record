@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/inject
 source src/vs/toolchain/meter.vs
 span sha256:6b2b2ae796239eca2e64f0f6395ea85ae85b5ad660228f677825262fe04e74f5 1417
-module fn fn.wasm sha256:07e6adc4b2536be1f232c002f9b0e3515d5ce70dad9861804728bb9846699926 4518 kind=1
+module fn fn.wasm sha256:8754798bd2df8016d6af1cb6d537f4b9e597393cfbf19a03572f820fde7441ff 4506 kind=1
 leaf fn 0 "vs.toolchain.meter/header?"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "vs.toolchain.meter: "
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.toolchain.meter/inject" ["bs"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/collect-retire-diff-offsets
 source vendor/eve/src/eve/list.cljc
 span sha256:4074968de5410fa11bc52a53bfc05f2cef67a3d4010957471ed6b19115ff9c2b 1696
-module meta meta.wasm sha256:6509ca5dc9b9306a4675f6ca5bcc7362ccdd6f79c6109285d60401a6cfce57c4 1459 kind=0
-module fn fn.wasm sha256:fc072895b1a844eb64b304f2cf8b00f737adc26f3baf6ed3c2d4855b8ae74cc8 10810 kind=1 arity=66
+module meta meta.wasm sha256:eaf7d63cf6de8989e9da779009fcc9656dd857486fc7de20b3e8028bf5e033ff 1443 kind=0
+module fn fn.wasm sha256:6ab1e319b63f7f4052b09e3607f39cd19c6a79145da0215f3371de39b091e451 10808 kind=1 arity=66
 leaf meta 0 "eve.list/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/collect-retire-diff-offsets" ["old-list" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-list"]] [4 :let "hdr" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-list"]] [7 :let "vec__0" [8 :call "eve.list/read-list-header" [9 :var "sio"] [10 :var "hdr"]] [11 :let "old-cnt" [12 :any "no-axiom clojure.core/nth"] [13 :let "old-head" [14 :any "no-axiom clojure.core/nth"] [15 :let "vec__0'1" [16 :if [17 :call "eve.list/eve-list?" [18 :var "new-value"]] [19 :call "eve.list/read-list-header" [20 :var "sio"] [21 :call "eve.deftype-proto.data/-root-header-off" [22 :var "new-value"]]] [23 :any "vector-items"]] [24 :let "new-cnt" [25 :any "no-axiom clojure.core/nth"] [26 :let "new-head" [27 :any "no-axiom clojure.core/nth"] [28 :let "skip" [29 :fn []] [30 :let "result" [31 :loop [["o" [32 :var "old-head"]] ["n" [33 :any "op - on a non-number"]] ["out" [34 :op "vector" []]]] [35 :if [36 :any "no-axiom vs.core/num-pos?"] [37 :recur [38 :call "eve.list/read-node-next" [39 :var "sio"] [40 :var "o"]] [41 :any "op dec on a non-number"] [42 :op "conj" ["any" "any"] [43 :var "out"] [44 :var "o"]]] [45 :loop [["o'1" [46 :var "o"]] ["m" [47 :any "op call"]] ["out'1" [48 :var "out"]]] [49 :if [50 :let "or__0" [51 :any "no-axiom =="] [52 :if [53 :var "or__0"] [54 :var "or__0"] [55 :any "no-axiom =="]]] [56 :var "out'1"] [57 :recur [58 :call "eve.list/read-node-next" [59 :var "sio"] [60 :var "o'1"]] [61 :call "eve.list/read-node-next" [62 :var "sio"] [63 :var "m"]] [64 :any "no-axiom clojure.core/conj!"]]]]]] [65 :any "no-axiom clojure.core/persistent!"]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

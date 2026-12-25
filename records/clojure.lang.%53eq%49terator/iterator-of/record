@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.SeqIterator/iterator-of
 source src/clojure/lang/SeqIterator.vs
 span sha256:0a33d1d16f4880c367cb4276e77b5ad95a401a35c80de4dfda985ac37aa7a3f7 93
-module fn fn.wasm sha256:3c95872af75886a516e1e2eadb3a40247789ca98a7f7f1f621b387883fe60620 566 kind=1 arity=65
+module fn fn.wasm sha256:46e17a669f411caa059acc17e925d1f061f69be8e86994e45a721a7b70bb9c7f 560 kind=1 arity=65
 leaf fn 0 "\x02:rest"
 leaf fn 1 "seq"
 leaf fn 2 "atom"
@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.lang.SeqIterator/iterator-of" ["coll"] [1 :call "vs.interop/new-object" [2 :const :other] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -3,7 +3,7 @@ name eve.bin/host-bytes-type
 source vendor/eve/src/eve/bin.cljc
 span sha256:37a30e53fe888f59572570ee0236c04d3824a51dd09c14a8fed58637a99981af 163
 module value value.wasm sha256:b921c2282261de905cacbe7295d64693a9a56e9490fc9cbbe89f0f471efb8618 509 kind=2
-module meta meta.wasm sha256:62bf6cdfb790d53a36123f5249cf5df5f7b1ac4a8565a83bd83a1032c57174e9 694 kind=0
+module meta meta.wasm sha256:7a59126d5f25340deaa32189d98e6c3f0c6d60bc0a8ff854d295bbfaffeb880a 684 kind=0
 leaf value 0 "eve.bin/host-bytes-type"
 leaf value 1 "byte-array"
 leaf value 2 "vs.interop/type-of"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/host-bytes-type" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

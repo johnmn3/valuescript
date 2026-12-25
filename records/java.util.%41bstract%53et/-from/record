@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractSet/-from
 source src/java/util/AbstractSet.vs
 span sha256:40bbbf4ca6612bcca02be35dd246e6dfe48a80252e65928088cd49ebf8a40559 281
-module fn fn.wasm sha256:a89dd44a67d74a67944adf06b1e08624e68d94bc1a87031230ada357222393a3 3738 kind=1 arity=68
+module fn fn.wasm sha256:c83250a27e00d07530683929330e27fe9b78855e03d24d009cb9a6333c17fe08 3732 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.AbstractSet/-from" ["fqcn" "sorted?" "cmp" "c"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

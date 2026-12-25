@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/serialize-element-bytes
 source vendor/eve/src/eve/vec.cljc
 span sha256:856d3f42529a9bfe68de2e6e945b044a5c6961f49e1e4553f75ad3c0dbe29ccd 68
-module meta meta.wasm sha256:bfa136f4d4dff03e820fdc3dc6e56a1cdad8d0e12c4ece94f32af9ea8f0096df 828 kind=0
+module meta meta.wasm sha256:f9bbc23df5705033856334325c8d4996452212adfab552e2f4416f8f4303ee31 812 kind=0
 module fn fn.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 arity=66
 leaf meta 0 "eve.vec/serialize-element-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/serialize-element-bytes" ["sio" "v"] [1 :call "eve.codec/encode-value" [2 :var "sio"] [3 :var "v"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

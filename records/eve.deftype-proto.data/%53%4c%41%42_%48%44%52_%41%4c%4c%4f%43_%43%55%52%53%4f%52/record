@@ -3,7 +3,7 @@ name eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:332311a4582467bae4c10578fce0be8f6e71bbd779f2358f94688e54b386e58a 38
 module value value.wasm sha256:bf23ba871d8683227518a13ac47cecbe5cc21db1b13ba3c47242c1f7abbee347 482 kind=2
-module meta meta.wasm sha256:23008e54cdf67a1ffda7ba80126fd321a72ba6a329f51e7ccf2aba8c4146a556 734 kind=0
+module meta meta.wasm sha256:5ca97e3f431cdfaf79849846e0dffbb71a0c94c08021fdf998d8db825a7f9a04 724 kind=0
 leaf value 0 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

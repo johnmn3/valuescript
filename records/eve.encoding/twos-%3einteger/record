@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/twos->integer
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:d145b4a56823a80c338212cb2c8df105bf8095eda43a3caaf8f57eacf58f53dd 330
-module meta meta.wasm sha256:4c7be9336fca242ffdf324da41df1d14f51d92b2616090589db4b38d461f9c6c 886 kind=0
+module meta meta.wasm sha256:53ecb1733fafd03e4c1869d0c64900473733e5924841525b2d1e99d9e55e9a6e 870 kind=0
 module fn fn.wasm sha256:0770aa8c4046795ccf4933bb4512c0ea5c7aa0e20a677ab7b8b3449cdf559e0b 923 kind=1 arity=65
 leaf meta 0 "eve.encoding/twos->integer"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/twos->integer" ["bs"] [1 :let "u" [2 :any "no-axiom reduce"] [3 :any "no-axiom vs.core/num-bigint"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

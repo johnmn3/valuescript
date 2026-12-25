@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/children
 source vendor/eve/src/eve/tally.cljc
 span sha256:8ab99c821c8f6e83876e2eee9aaadcf507f8c16687f62b3cb1c94600ce77bfeb 525
-module meta meta.wasm sha256:c61200bfc269aff38595ed79900fa927c79894e48fdffadd151cc64f72612f70 1199 kind=0
+module meta meta.wasm sha256:92f8ef1b3144b8016388fbb0476fbe222a7a5e86db2ae975e3fcbe23adcb21b0 1183 kind=0
 module fn fn.wasm sha256:e6899be6d808b673a082823edcd2b7f0ae7a26410c5437c2c694f12c053fb07f 13508 kind=1 arity=69
 leaf meta 0 "eve.tally/children"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/children" ["sio" "off" "n" "k" "acc"] [1 :if [2 :if [3 :any "no-axiom clojure.core/vector?"] [4 :const :other] [5 :if [6 :any "no-axiom clojure.core/map?"] [7 :if [8 :any "no-axiom clojure.core/record?"] [9 :const :other] [10 :any "no-axiom clojure.core/nil?"]] [11 :const :other]]] [12 :loop [["i" [13 :const 0]] ["acc'1" [14 :var "acc"]]] [15 :if [16 :any "no-axiom vs.core/num-ge"] [17 :var "acc'1"] [18 :let "c" [19 :call "eve.slab-io/read-i32" [20 :var "sio"] [21 :var "off"] [22 :op "+" ["box" "box"] [23 :const 12] [24 :op "*" ["box" "box"] [25 :const 4] [26 :var "i"]]]] [27 :recur [28 :op "inc" ["raw"] [29 :var "i"]] [30 :if [31 :call "eve.tally/live?" [32 :var "c"]] [33 :let "t__tdf690768246_0" [34 :var "acc'1"] [35 :let "x__tdf690768246_0" [36 :any "vector-items"] [37 :any "conj-receiver"]]] [38 :var "acc'1"]]]]]] [39 :loop [["i'1" [40 :const 0]] ["acc'2" [41 :var "acc"]]] [42 :if [43 :any "no-axiom vs.core/num-ge"] [44 :var "acc'2"] [45 :let "c'1" [46 :call "eve.slab-io/read-i32" [47 :var "sio"] [48 :var "off"] [49 :op "+" ["box" "box"] [50 :const 12] [51 :op "*" ["box" "box"] [52 :const 4] [53 :var "i'1"]]]] [54 :recur [55 :op "inc" ["raw"] [56 :var "i'1"]] [57 :if [58 :call "eve.tally/live?" [59 :var "c'1"]] [60 :any "conj-receiver"] [61 :var "acc'2"]]]]]]]]
 cost none :any 3
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

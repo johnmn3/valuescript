@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.u64/shl32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:0b78139ee587f22bbeb7d2ae92c5da62756a6f7615ac9bda8bb7c28d16fff647 111
-module meta meta.wasm sha256:ebba90429f6eacda69c6d627860586f8a872875f6c2192e8c837d51739e68912 880 kind=0
+module meta meta.wasm sha256:b94892a6605cb47e7dbfd1bc1459d15d9264ed56e4a3cd3d84a3edfdc2d5fae3 863 kind=0
 module fn fn.wasm sha256:a4ec6b6f75a126f3e13a2af27a2a595bd357f13f6191cb1b1047206e04f22fe7 1178 kind=1 arity=66
 leaf meta 0 "eve.net.u64/shl32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.u64/shl32" ["x" "n"] [1 :op "*" ["raw" "raw"] [2 :any "no-axiom vs.core/num-mod"] [3 :let "r__gdf1724998842_1" [4 :any "no-axiom vs.core/rt-nth-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--nth--2"] [8 :var "r__gdf1724998842_1"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

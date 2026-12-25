@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/register-parker!
 source vendor/eve/src/eve/tally.cljc
 span sha256:fded9e8b7fcd12cd326bd8c58ded49aff91174a52f93831cf903e8db037a330c 324
-module meta meta.wasm sha256:74379fbe3ea5780d5ece46406a124835505f302661e1bd2e30844bfd05105fa7 948 kind=0
-module fn fn.wasm sha256:c29b936ed2bbb21d8bad688266597c4fe695f5e1733a01b9daf2e2bfe6036151 3711 kind=1 arity=66
+module meta meta.wasm sha256:59132f3225cb45a5adc5e3c3a29ba40fa4a2d479c92e30837dbbcefa289e10d3 932 kind=0
+module fn fn.wasm sha256:eef4bbd117d292c021280c19a131af98d498d40b573fd4c914cee7093576c84a 3629 kind=1 arity=66
 leaf meta 0 "eve.tally/register-parker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,16 +66,13 @@ leaf fn 40 "rest"
 leaf fn 41 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
 leaf fn 42 "vs.core/rt-ptc-call1"
 leaf fn 43 "identity"
-leaf fn 44 "vs.core/rt-win-open"
-leaf fn 45 "vs.core/rt-win-q1"
-leaf fn 46 "vs.core/rt-win-q2"
-leaf fn 47 "eve.tally/parkers"
-leaf fn 48 "clo-093fe35bf623563c"
-leaf fn 49 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 44 "eve.tally/parkers"
+leaf fn 45 "clo-093fe35bf623563c"
+leaf fn 46 "vs.core/prog-h-state-swap-plain2"
 inline eve.deftype-proto.alloc/domain-root
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.tally/register-parker!" ["sio" "park!"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.sister/read-f64
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:d438379a3ec7a8d16c50c76eb330297624e3b2ac05f12a7a371ae27527861d38 87
-module meta meta.wasm sha256:583eceaf6a893890ccd7aa6254bdb53e0c0bef95b2b0e4a4b07cf0f4a728406e 828 kind=0
+module meta meta.wasm sha256:d789a8e0bfeb9e2c5ea36110740ad34ceb4d4bc877eeb36b76fc8c98dcbc66fd 812 kind=0
 module fn fn.wasm sha256:7e0a3d2cc22763803d649740fed0daeda1995a836f1032510cab14ebbb15e7d5 7358 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/read-f64" ["sio" "off" "o"] [1 :call "eve.flat-io/f64" [2 :call "eve.flat-io/chunk" [3 :call "eve.slab-io/read-bytes" [4 :var "sio"] [5 :var "off"] [6 :var "o"] [7 :const 8]]] [8 :const 0]]]
 cost none :callee 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

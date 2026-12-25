@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/seq-hash-ordered
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:5e52f91a5fb7c9fa1b1f51b5372d6a5a04f919cd3635daa55ecf03d20c4b9557 505
-module meta meta.wasm sha256:dce1372700e3afa83a5e435198822398fb14be8e29e7105afd9aff88df81734b 1003 kind=0
+module meta meta.wasm sha256:72784a296191f845989ab21b7d42485c04cf5afa086f91a2a61b605dab86bb14 987 kind=0
 module value value.wasm sha256:81062385e5b9b5968621dddd19894e908f435c34b80f18e542366ba325b6bede 520 kind=2
-module meta.1 meta.1.wasm sha256:a51db94efed4cce32b97900e8afb36baff401322a7785f31e0cafaeb03166344 702 kind=0
+module meta.1 meta.1.wasm sha256:c0568a2ab44375ddca5ec5f49d21c108e353d2c1f45a9191eecc1e6023b714fd 692 kind=0
 module fn fn.wasm sha256:94e567677d0709163d6778a0a1f0025ebb78db298fe30ea9e731acd84b556ef0 1856 kind=1 arity=65
 leaf meta 0 "eve.core/seq-hash-ordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/seq-hash-ordered" ["coll"] [1 :loop [["n" [2 :const 0]] ["h" [3 :any "no-axiom vs.core/num-int"]] ["s" [4 :call "eve.core/seq" [5 :var "coll"]]]] [6 :if [7 :var "s"] [8 :recur [9 :op "inc" ["raw"] [10 :var "n"]] [11 :any "no-axiom vs.core/num-uadd-int"] [12 :call "eve.core/next" [13 :var "s"]]] [14 :call "eve.core/mix-collection-hash*" [15 :var "h"] [16 :var "n"]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

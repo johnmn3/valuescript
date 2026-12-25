@@ -3,7 +3,7 @@ name eve.deftype-proto.data/ROOT_HOLD_OFFSET
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:f6713ad214759bb7574af6e46193cf7f090077cc78cc90aa21afac27afa0f86d 33
 module value value.wasm sha256:65a3f31cbeb975038fbe9c0f341029f2931c1f50d9b36f5ebc42d9834b5cdee1 477 kind=2
-module meta meta.wasm sha256:8f70b7b9bdfc3df2cddf3795bf142df3137e2dd4ecc3e408236c1135bfdf023d 724 kind=0
+module meta meta.wasm sha256:af465cd4e4306fd89bf93ee7cd2ddc88b7f7d03913dc991c417fada41789ca34 714 kind=0
 leaf value 0 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/ROOT_HOLD_OFFSET" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name clo-d547c9cf5b8d1321
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:4ba0790341046921d3d7023386b553a23d7a8f8dad9089fa8343ec51fafbc692 500
-module clo-d547c9cf5b8d1321 clo-d547c9cf5b8d1321.wasm sha256:11815088999b0d05fc88159778184ab8f244a6616215e7212831bba849148089 1611 kind=1 cid=clo-d547c9cf5b8d1321 capc=3 argc=1 arity=68
+module clo-d547c9cf5b8d1321 clo-d547c9cf5b8d1321.wasm sha256:dbb412fa26a9fcc63f27351be08fdbec2dcbf58150638d343de4c83e6a68b758 1711 kind=1 cid=clo-d547c9cf5b8d1321 capc=3 argc=1 arity=68
 leaf clo-d547c9cf5b8d1321 0 "System/currentTimeMillis"
 leaf clo-d547c9cf5b8d1321 1 "\x02:claim"
 leaf clo-d547c9cf5b8d1321 2 "vs.core/rt-get-door"
@@ -13,12 +13,15 @@ leaf clo-d547c9cf5b8d1321 6 "\x02:state"
 leaf clo-d547c9cf5b8d1321 7 "identical?"
 leaf clo-d547c9cf5b8d1321 8 "\x02:blocked"
 leaf clo-d547c9cf5b8d1321 9 "\x02:done"
-leaf clo-d547c9cf5b8d1321 10 "\x02:value"
-leaf clo-d547c9cf5b8d1321 11 "assoc"
-leaf clo-d547c9cf5b8d1321 12 "\x02:blocked-on"
-leaf clo-d547c9cf5b8d1321 13 "\x02:failed"
-leaf clo-d547c9cf5b8d1321 14 "\x02:error"
-leaf clo-d547c9cf5b8d1321 15 "\x02:waiters"
-leaf clo-d547c9cf5b8d1321 16 "vs.core/rt-setof-own"
+leaf clo-d547c9cf5b8d1321 10 "vs.core/prog-h-ac-open"
+leaf clo-d547c9cf5b8d1321 11 "\x02:value"
+leaf clo-d547c9cf5b8d1321 12 "vs.core/prog-h-ac-step"
+leaf clo-d547c9cf5b8d1321 13 "\x02:blocked-on"
+leaf clo-d547c9cf5b8d1321 14 "vs.core/prog-h-ac-last"
+leaf clo-d547c9cf5b8d1321 15 "\x02:failed"
+leaf clo-d547c9cf5b8d1321 16 "\x02:error"
+leaf clo-d547c9cf5b8d1321 17 "\x02:waiters"
+leaf clo-d547c9cf5b8d1321 18 "vs.core/rt-setof-own"
+leaf clo-d547c9cf5b8d1321 19 "assoc"
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

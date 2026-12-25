@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/lf
 source src/vs/cost/infer.vs
 span sha256:3d7e7c50578b412dc870442d71b16e6602e60663097d6da0cb0235eec5153c18 82
-module fn fn.wasm sha256:e02c34b766deaabc1b26ecc0119011442e00f65f082ccb35ad9922165413564c 531 kind=1
+module fn fn.wasm sha256:a3e09cabdce6066848c7dbe409577d0415c13a232949cb797a1a6eebbd339c21 521 kind=1
 module clo-093b5e9dd8936e53 clo-093b5e9dd8936e53.wasm sha256:0b336686c277207a0e99db8ec7e850cb9ae63d1e06c1051801225cc8791cdae5 423 kind=1 cid=clo-093b5e9dd8936e53 capc=0 argc=1
 leaf fn 0 "\x02:const"
 leaf fn 1 "\x02:coef"
@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/lf" ["c" "m"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

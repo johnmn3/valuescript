@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/neg64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:ff96c5a4115a8ffd68c38827a38657e44727f32226c2753ee61a0317a15a651a 179
-module meta meta.wasm sha256:361ecb1876cc6047c9f023bc21b725fd6cdaaf4c9ebf4d9161774e321c9b458c 898 kind=0
-module fn fn.wasm sha256:de3c25634b70bc09330bb3ce3c2239d969f2921b01de2ec1f51dc70b0e00d897 764 kind=1 arity=65
+module meta meta.wasm sha256:6d43563ef748819c0c4f3da4f7bca82f585288d30c2344beb1e00366d198a3b9 882 kind=0
+module fn fn.wasm sha256:58e3afcd59af15407866427cf95fd92166f4c7f8113ceef192cb8be3d845a4e0 784 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/neg64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,9 +29,10 @@ leaf fn 2 "eve.hamt-util/u32-range"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any [:no-instance :Num ":nil"]] [:any [:no-instance :Num ":nil"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/neg64" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :if [8 :any "no-axiom vs.core/num-zero?"] [9 :any "vector-items"] [10 :any "vector-items"]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

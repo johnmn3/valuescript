@@ -3,7 +3,7 @@ name eve.thread.cell/*loop*
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:cf2944be0794764c7adc6fa8d372285417614990658465b75536deae114cf29c 26
 module value value.wasm sha256:a22bbf4c51a6e745e06e3863a7c8593584bdad911af3138bab25e18baec4d0aa 474 kind=2
-module meta meta.wasm sha256:69860fff2e0928d504e93af47f4b0406db378d9b079934a3a939e573bda3f1f6 692 kind=0
+module meta meta.wasm sha256:ac66b18ee4e70471caa2f97d3de7da2aadbd7b3fbf44b2ff8c7572b5288248de 682 kind=0
 leaf value 0 "eve.thread.cell/*loop*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.cell/*loop*"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/*loop*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

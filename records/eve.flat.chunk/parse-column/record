@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/parse-column
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:cf2c6cd528d5c16bf6322b48e4af1bcf71e536109ee44c54a14a1d2533b27d20 1914
-module meta meta.wasm sha256:0cc637a83fe04051c9f8a81fe802d55d28ea11911fbd8785dce0926e1a954a36 1179 kind=0
-module fn fn.wasm sha256:2172588d8e3d6a8fa2039445a8b012ed6779075d866f4048ed753b8a82ba6b81 21474 kind=1 arity=68
+module meta meta.wasm sha256:8126ce4bd0d879cc03eeae96d29e82bc95bbba28139fef9a1853d23eff00c333 1151 kind=0
+module fn fn.wasm sha256:e997aa372bb2c941fe4dc76dd239dad349a4ae926d26e1bb641245cb4e87646d 22173 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/parse-column"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,27 +38,31 @@ leaf fn 6 "\x02:n"
 leaf fn 7 "\x02:valid"
 leaf fn 8 "\x02:data"
 leaf fn 9 "\x02:end"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "\x02:batch-off"
-leaf fn 12 "vs.core/num-dec"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "\x02:base"
-leaf fn 15 "\x02:width"
-leaf fn 16 "vs.core/num-mul"
-leaf fn 17 "vs.core/num-lt"
-leaf fn 18 "nth"
-leaf fn 19 "eve.flat.chunk/parse-column"
-leaf fn 20 "vs.core/rt-get-door"
-leaf fn 21 "vs.core/prog--get--2"
-leaf fn 22 "\x02:runs"
-leaf fn 23 "\x02:values-col"
-leaf fn 24 "\x02:ends"
-leaf fn 25 "flat chunk: unknown column kind"
-leaf fn 26 "\x02:type"
-leaf fn 27 "\x02:eve.flat.chunk/bad-column"
-leaf fn 28 "ex-info"
-leaf fn 29 "throw-error"
-leaf fn 30 "vs.core/num-long"
+leaf fn 10 "vs.core/rt-ds-lit"
+leaf fn 11 "vs.core/rt-ds-put"
+leaf fn 12 "vs.core/rt-kvmap-ds"
+leaf fn 13 "\x02:batch-off"
+leaf fn 14 "vs.core/num-dec"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "\x02:base"
+leaf fn 17 "\x02:width"
+leaf fn 18 "vs.core/num-mul"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "nth"
+leaf fn 22 "eve.flat.chunk/parse-column"
+leaf fn 23 "vs.core/rt-get-door"
+leaf fn 24 "vs.core/prog--get--2"
+leaf fn 25 "\x02:runs"
+leaf fn 26 "\x02:values-col"
+leaf fn 27 "\x02:ends"
+leaf fn 28 "flat chunk: unknown column kind"
+leaf fn 29 "\x02:type"
+leaf fn 30 "\x02:eve.flat.chunk/bad-column"
+leaf fn 31 "vs.core/rt-kvmap-own"
+leaf fn 32 "ex-info"
+leaf fn 33 "throw-error"
+leaf fn 34 "vs.core/num-long"
 inline eve.flat-io/i64
 inline eve.flat-io/u32
 inline eve.flat-io/u8
@@ -69,4 +73,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/parse-column" ["b" "p" "n" "wide?"] [1 :loop [["b'1" [2 :var "b"]] ["p'1" [3 :any "no-axiom vs.core/num-long"]] ["n'1" [4 :any "no-axiom vs.core/num-long"]] ["wide?'1" [5 :var "wide?"]]] [6 :let "raw" [7 :call "eve.flat-io/u8" [8 :var "b'1"] [9 :var "p'1"]] [10 :let "nils?" [11 :any "no-axiom vs.core/num-ge"] [12 :let "kind" [13 :op "bit-and" ["raw" "raw"] [14 :var "raw"] [15 :const 127]] [16 :let "q" [17 :op "inc" ["raw"] [18 :var "p'1"]] [19 :let "valid" [20 :if [21 :var "nils?"] [22 :var "q"] [23 :const nil]] [24 :let "q'1" [25 :if [26 :var "nils?"] [27 :op "+" ["raw" "raw"] [28 :var "q"] [29 :op "quot" ["raw" "raw"] [30 :op "+" ["raw" "raw"] [31 :var "n'1"] [32 :const 7]] [33 :const 8]]] [34 :var "q"]] [35 :let "case__0" [36 :any "no-axiom vs.core/num-int"] [37 :if [38 :any "no-axiom vs.core/num-equals"] [39 :any "no-axiom vs.core/rt-kvmap-own"] [40 :if [41 :any "no-axiom vs.core/num-equals"] [42 :let "d" [43 :op "bit-and" ["raw" "raw"] [44 :op "+" ["raw" "raw"] [45 :var "q'1"] [46 :const 3]] [47 :any "no-axiom vs.core/num-bnot"]] [48 :any "no-axiom vs.core/rt-kvmap-own"]] [49 :if [50 :any "no-axiom vs.core/num-equals"] [51 :let "d'1" [52 :op "bit-and" ["raw" "raw"] [53 :op "+" ["raw" "raw"] [54 :var "q'1"] [55 :const 7]] [56 :any "no-axiom vs.core/num-bnot"]] [57 :any "no-axiom vs.core/rt-kvmap-own"]] [58 :if [59 :any "no-axiom vs.core/num-equals"] [60 :let "d'2" [61 :op "bit-and" ["raw" "raw"] [62 :op "+" ["raw" "raw"] [63 :var "q'1"] [64 :const 3]] [65 :any "no-axiom vs.core/num-bnot"]] [66 :any "no-axiom vs.core/rt-kvmap-own"]] [67 :if [68 :any "no-axiom vs.core/num-equals"] [69 :let "d'3" [70 :op "bit-and" ["raw" "raw"] [71 :op "+" ["raw" "raw"] [72 :var "q'1"] [73 :const 7]] [74 :any "no-axiom vs.core/num-bnot"]] [75 :any "no-axiom vs.core/rt-kvmap-own"]] [76 :if [77 :any "no-axiom vs.core/num-equals"] [78 :any "no-axiom vs.core/rt-kvmap-own"] [79 :if [80 :any "no-axiom vs.core/num-equals"] [81 :any "no-axiom vs.core/rt-kvmap-own"] [82 :if [83 :any "no-axiom vs.core/num-equals"] [84 :let "d'4" [85 :op "bit-and" ["raw" "raw"] [86 :op "+" ["raw" "raw"] [87 :var "q'1"] [88 :const 3]] [89 :any "no-axiom vs.core/num-bnot"]] [90 :let "total" [91 :call "eve.flat-io/u32" [92 :var "b'1"] [93 :any "op + on a non-number"]] [94 :any "no-axiom vs.core/rt-kvmap-own"]]] [95 :if [96 :any "no-axiom vs.core/num-equals"] [97 :any "no-axiom vs.core/rt-kvmap-own"] [98 :if [99 :any "no-axiom vs.core/num-equals"] [100 :any "no-axiom vs.core/rt-kvmap-own"] [101 :if [102 :any "no-axiom vs.core/num-equals"] [103 :let "base" [104 :call "eve.flat-io/i64" [105 :var "b'1"] [106 :var "q'1"]] [107 :let "width" [108 :call "eve.flat-io/u8" [109 :var "b'1"] [110 :op "+" ["box" "box"] [111 :var "q'1"] [112 :const 8]]] [113 :let "d'5" [114 :op "bit-and" ["raw" "raw"] [115 :op "+" ["raw" "raw" "raw"] [116 :var "q'1"] [117 :const 9] [118 :any "op dec on a non-number"]] [119 :any "no-axiom vs.core/num-bnot"]] [120 :any "no-axiom vs.core/rt-kvmap-own"]]]] [121 :if [122 :any "no-axiom vs.core/num-equals"] [123 :let "vec__0" [124 :call "eve.flat-io/varint" [125 :var "b'1"] [126 :var "q'1"]] [127 :let "runs" [128 :any "no-axiom clojure.core/nth"] [129 :let "q2" [130 :any "no-axiom clojure.core/nth"] [131 :let "vc" [132 :call "eve.flat.chunk/parse-column" [133 :var "b'1"] [134 :var "q2"] [135 :var "runs"] [136 :var "wide?'1"]] [137 :let "ends" [138 :let "r__gdf466233784_0" [139 :any "no-axiom vs.core/rt-get-door"] [140 :if [141 :any "no-axiom vs.core/rt-same?"] [142 :any "no-axiom vs.core/prog--get--2"] [143 :var "r__gdf466233784_0"]]] [144 :any "no-axiom vs.core/rt-kvmap-own"]]]]]] [145 :any "op throw"]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

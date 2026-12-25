@@ -3,7 +3,7 @@ name eve.codec/TAG-FLAT-VEC
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:f0bd96fa5ecedf41ae2de76c604b611ef4c24ed4adddb61a22d2a507902a6c67 64
 module value value.wasm sha256:100bd5ace4df1279d63fff73ac1dca1e8be9c6a9e7f920623bbc1d57bfa5d1e5 488 kind=2
-module meta meta.wasm sha256:269348cd3312d61b4e3ca222f3380863be39795a15b3c9741fdd926bbd90a864 715 kind=0
+module meta meta.wasm sha256:023e7f841ab6582fa21d353df161a823879d5a0d7744d4b061aea21eb4e92984 705 kind=0
 leaf value 0 "eve.codec/TAG-FLAT-VEC"
 leaf value 1 "vs.core/num-ubyte"
 leaf value 2 "vs.core/rt-def-set!"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/TAG-FLAT-VEC" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

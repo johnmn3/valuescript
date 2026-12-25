@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/registered-name
 source vendor/eve/src/eve/atom.cljc
 span sha256:219ff805a445bb640c0104702e2092a61173ed2dc4c88e263c9bc9d3bb1052f9 294
-module meta meta.wasm sha256:6e143b02c4fb590f4ca662e2f30116e5aac361320d0e42d12613f3a5c2ce0b7d 904 kind=0
+module meta meta.wasm sha256:1e96a882200d58e2a3cc19f1d3fa3f5394c7b0affe0a1f8d99d4c85ce3e10d8f 888 kind=0
 module fn fn.wasm sha256:8de9b83d4ae2505498f1736795eb77d3cc57a2bfbd9ae83bc9685598aa044991 941 kind=1 arity=65
 leaf meta 0 "eve.atom/registered-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/registered-name" ["a"] [1 :let "slot" [2 :call "eve.atom/-atom-slot-idx" [3 :var "a"]] [4 :if [5 :any "no-axiom not"] [6 :any "no-axiom some"] [7 :const nil]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

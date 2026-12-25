@@ -2,7 +2,7 @@ vs-record 1
 name clo-3e50573ea014754d
 source vendor/eve/src/eve/vec.cljc
 span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
-module clo-3e50573ea014754d clo-3e50573ea014754d.wasm sha256:3d77abfe729aa94146a5c14fe7f69105b3d26f21bf3f792850f5733af32e5e49 4884 kind=1 cid=clo-3e50573ea014754d capc=0 argc=1 arity=65
+module clo-3e50573ea014754d clo-3e50573ea014754d.wasm sha256:9400ae44ed6b43c9dffd5669d745362a97aaceef488e570dbf943f3eb7a416d2 4898 kind=1 cid=clo-3e50573ea014754d capc=0 argc=1 arity=65
 leaf clo-3e50573ea014754d 0 "\x02:vs-lay--163166450"
 leaf clo-3e50573ea014754d 1 "vs.core/rt-slot-ref"
 leaf clo-3e50573ea014754d 2 "\x02:sio__"
@@ -31,6 +31,7 @@ leaf clo-3e50573ea014754d 24 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf clo-3e50573ea014754d 25 "vs.core/num-lt"
 leaf clo-3e50573ea014754d 26 "eve.vec/make-vec-impl"
 leaf clo-3e50573ea014754d 27 "eve.vec/SHIFT_STEP"
-leaf clo-3e50573ea014754d 28 "apply"
+leaf clo-3e50573ea014754d 28 "vs.core/rt-vec-lit"
+leaf clo-3e50573ea014754d 29 "apply"
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

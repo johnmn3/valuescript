@@ -2,7 +2,7 @@ vs-record 1
 name eve.crypto/modpow
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:dad22c9f7b5cc825cee238f1dda905a0fe14c3d5443a3608faec888291c1bf27 198
-module meta meta.wasm sha256:61ee9fec16177c649928e95fa6c94282ab515f49e1b040cc565a9e2408483d33 869 kind=0
+module meta meta.wasm sha256:3b94caec46a41f3e28805a5383465b74bd9f90559f43699483a9410aff4495c6 853 kind=0
 module fn fn.wasm sha256:d309bd7d899c0670aea90b624ae4d1ac21c603a4baa35e021e0dcc0b41540939 2389 kind=1 arity=67
 leaf meta 0 "eve.crypto/modpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto/modpow" ["base" "exp" "n"] [1 :call "eve.crypto/out" [2 :call "vs.base.bin/of-ints" [3 :call "eve.net.bigops/modpow-bytes" [4 :any "op var"] [5 :call "eve.crypto/vints" [6 :var "base"] [7 :const :other]] [8 :call "eve.crypto/vints" [9 :var "exp"] [10 :const :other]] [11 :call "eve.crypto/vints" [12 :var "n"] [13 :const :other]]]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

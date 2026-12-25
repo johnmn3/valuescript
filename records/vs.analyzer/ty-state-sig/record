@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-state-sig
 source src/vs/analyzer.vs
 span sha256:39d1dec4a1f275cb6701cfc5667bed32049e24a77c5e4e5fc9f5a887269ab923 125
-module fn fn.wasm sha256:e922c7d5ce163ec178a7d088e78bcd6cfdcbdaeedac9e70162473e3b80e7802a 662 kind=1
+module fn fn.wasm sha256:93d49c36f9cf66ca38fb432906d407cd1b68cdf7f0013b1108025711abdd95ab 682 kind=1
 leaf fn 0 "vs.analyzer/ty-ss"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,9 +10,10 @@ leaf fn 3 "vs.analyzer/ty-sub"
 leaf fn 4 "count"
 leaf fn 5 "vs.analyzer/ty-preds"
 leaf fn 6 "nth"
+leaf fn 7 "vs.core/rt-vec-lit"
 type 1 [:fn [[] [:tuple :long :long [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-state-sig" [] [1 :let "st" [2 :any "no-axiom deref"] [3 :any "vector-items"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/watched?
 source vendor/eve/src/eve/atom.cljc
 span sha256:0c3f0cfe248129072aac935e7a17abe0a350f489a95b549088a86a5e6e6901f5 282
-module meta meta.wasm sha256:4f87b6dd782e53ccf50cf0ff97e2b717f1a98136bdfdc66813bc212d2b8348f9 990 kind=0
+module meta meta.wasm sha256:ad5b130160953024a5a5e0a10ed522146c19860c2ac216eb1f7de81cb1f38e9c 973 kind=0
 module fn fn.wasm sha256:5284375a2ad86ffcc019cade06d3bccc9f00f25cd406701290fc5a5ade096c32 906 kind=1 arity=66
 leaf meta 0 "eve.atom/watched?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/watched?" ["ds" "atom-slot-idx"] [1 :let "or__0" [2 :any "no-axiom boolean"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom boolean"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

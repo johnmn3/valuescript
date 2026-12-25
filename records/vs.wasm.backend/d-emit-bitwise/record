@@ -17,9 +17,9 @@ leaf fn 10 "\x01wasm\x00shr"
 leaf fn 11 "shift-left-i32"
 leaf fn 12 "\x01wasm\x00shr-u"
 leaf fn 13 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-bitwise" ["name" "a" "b"] [1 :call "vs.compiler-utils/dsl-list3" [2 :if [3 :any "no-axiom ="] [4 :any "op quote"] [5 :if [6 :any "no-axiom ="] [7 :any "op quote"] [8 :if [9 :any "no-axiom ="] [10 :any "op quote"] [11 :if [12 :any "no-axiom ="] [13 :any "op quote"] [14 :if [15 :any "no-axiom ="] [16 :any "op quote"] [17 :if [18 :any "no-axiom ="] [19 :any "op quote"] [20 :any "op quote"]]]]]]] [21 :var "a"] [22 :var "b"]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

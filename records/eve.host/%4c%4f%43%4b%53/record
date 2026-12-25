@@ -3,7 +3,7 @@ name eve.host/LOCKS
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:4c0e43a7a397fa2d48a46e4dc7600f15980c650e0909d2644c39256697f423b6 27
 module value value.wasm sha256:612dccfb34be5fb33cdd61482bdcd61272d0b597b2471af0e3dd99ae7006a233 457 kind=2
-module meta meta.wasm sha256:45c337e1d6cc3bbe3299b05ee18a7985dcfecd9bec76b990229d2b8208a90f01 676 kind=0
+module meta meta.wasm sha256:1f6ec5552a634afcaa08f094c9dd24bdd898a31badbf44866dc1e2b4a04bc046 666 kind=0
 leaf value 0 "eve.host/LOCKS"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.host/LOCKS"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/LOCKS" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

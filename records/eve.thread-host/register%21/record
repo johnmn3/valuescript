@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/register!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:8f822613a8526f8ecbec083527c03346ff3b15c66918a620bc6a37153da8a3a1 105
-module meta meta.wasm sha256:4f6bb10a1d52a48dab198dbfd98887629990a52bd9a5aa93df28d25dca8e45c1 823 kind=0
-module fn fn.wasm sha256:7d97cdd2c112c7d617cb454a8b74f99fc27a5d6073384ce0e2b3c7443a6a0a11 774 kind=1 arity=66
+module meta meta.wasm sha256:588dde2b265e2104a0550c829e06bddf953bbb664e557904b8dd5dbf27652b46 807 kind=0
+module fn fn.wasm sha256:0afd3d580deed045111cbdaa53d2d77922f2aa63e46b715e346ceb6aa22f210c 764 kind=1 arity=66
 leaf meta 0 "eve.thread-host/register!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread-host/register!" ["addr" "starter"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name clo-c68b488fc59f956b
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
-module clo-c68b488fc59f956b clo-c68b488fc59f956b.wasm sha256:bf518165db1e8d02a3eba16c4d5f1965a0735d68ba4ccaada4acee48b4ef6fe2 1458 kind=1 cid=clo-c68b488fc59f956b capc=0 argc=1 arity=65
+module clo-c68b488fc59f956b clo-c68b488fc59f956b.wasm sha256:c11e6ff48de8ff2479d34933de005c76f83c38944d09962d1da9c72b1326b4b9 1519 kind=1 cid=clo-c68b488fc59f956b capc=0 argc=1 arity=65
 leaf clo-c68b488fc59f956b 0 "\x02:queue"
 leaf clo-c68b488fc59f956b 1 "vs.core/rt-get-door"
 leaf clo-c68b488fc59f956b 2 "vs.core/prog--get--2"
@@ -15,8 +15,9 @@ leaf clo-c68b488fc59f956b 8 "\x02:q"
 leaf clo-c68b488fc59f956b 9 "vs.core/num-lt"
 leaf clo-c68b488fc59f956b 10 "vs.core/num-inc"
 leaf clo-c68b488fc59f956b 11 "dissoc"
-leaf clo-c68b488fc59f956b 12 "assoc"
-leaf clo-c68b488fc59f956b 13 "compare-and-set!"
-leaf clo-c68b488fc59f956b 14 "eve.thread.cell/claim-and-run!"
+leaf clo-c68b488fc59f956b 12 "vs.core/prog-h-ac-open"
+leaf clo-c68b488fc59f956b 13 "vs.core/prog-h-ac-last"
+leaf clo-c68b488fc59f956b 14 "compare-and-set!"
+leaf clo-c68b488fc59f956b 15 "eve.thread.cell/claim-and-run!"
 layout value
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4

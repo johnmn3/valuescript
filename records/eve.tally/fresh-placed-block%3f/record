@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/fresh-placed-block?
 source vendor/eve/src/eve/tally.cljc
 span sha256:12af7e93752c82b71680102cc767fcf2c80660ce35cf8e1f4f3582eb9927f923 548
-module meta meta.wasm sha256:693e1b343a2d529b5fab8b6ab3ab6d742b199efb3adef32da97c3bfb4495db50 1163 kind=0
+module meta meta.wasm sha256:266e1c7780976973e78904ac8904d2fceb2505c92deff04a94c1ca89ca98f72a 1146 kind=0
 module fn fn.wasm sha256:6b06d2686157ba8d8c10de61dfd2e7c7fd37b24b7d84b6b0ca7e8a16c15bcb45 5881 kind=1 arity=66
 leaf meta 0 "eve.tally/fresh-placed-block?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/fresh-placed-block?" ["sio" "off"] [1 :let "and__0" [2 :call "eve.tally/live?" [3 :var "off"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :call "eve.deftype-proto.alloc/allocated?" [8 :var "sio"] [9 :var "off"]] [10 :if [11 :var "and__1"] [12 :any "no-axiom boolean"] [13 :var "and__1"]]] [14 :var "and__0"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name clo-598b60fc4bdd8629
 source vendor/eve/src/eve/deftype_proto/emission.cljc
 span sha256:3b927039adfecaae8abcff7c7c860c9e5295826e953f43ad619f453e1b91d6c1 806
-module clo-598b60fc4bdd8629 clo-598b60fc4bdd8629.wasm sha256:43634efe62cfbd8235780556db2bee1a70e95f2684f1e2593b5f7dc404325d1f 1088 kind=1 cid=clo-598b60fc4bdd8629 capc=0 argc=1 arity=65
+module clo-598b60fc4bdd8629 clo-598b60fc4bdd8629.wasm sha256:69e9d9991b53da9a2f6023c2a8b28b1f8037cabfb4b2ed4c6eda581bd3eb3ed4 1189 kind=1 cid=clo-598b60fc4bdd8629 capc=0 argc=1 arity=65
 leaf clo-598b60fc4bdd8629 0 "\x02:name"
 leaf clo-598b60fc4bdd8629 1 "vs.core/rt-get-door"
 leaf clo-598b60fc4bdd8629 2 "vs.core/prog--get--2"
@@ -14,6 +14,9 @@ leaf clo-598b60fc4bdd8629 7 "name"
 leaf clo-598b60fc4bdd8629 8 "\x02:mutability"
 leaf clo-598b60fc4bdd8629 9 "\x02:offset"
 leaf clo-598b60fc4bdd8629 10 "\x02:keyword"
-leaf clo-598b60fc4bdd8629 11 "vs.core/rt-kvmap-own"
+leaf clo-598b60fc4bdd8629 11 "vs.core/rt-ds-lit"
+leaf clo-598b60fc4bdd8629 12 "vs.core/rt-ds-put"
+leaf clo-598b60fc4bdd8629 13 "vs.core/rt-vec-ds"
+leaf clo-598b60fc4bdd8629 14 "vs.core/rt-kvmap-own"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2

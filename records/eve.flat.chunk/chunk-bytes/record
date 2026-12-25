@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/chunk-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b6dbb3daf99c22151d3e0e7d1dab56331c91c5389eb6b176ac81a3ac34cdbf3e 240
-module meta meta.wasm sha256:9115530741bae2a9bd5ca82676e3af325092e02243812f2493928b1fa7684865 916 kind=0
+module meta meta.wasm sha256:3c5dda02d1c382ac347b62a104e9f390dc69bcf50674156b72ff973d25038ca7 900 kind=0
 module fn fn.wasm sha256:fa5383ba3758f1f22f740e1aa742123db7500ff8b202a53b839beeef92aa859d 1860 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/chunk-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/chunk-bytes" ["h"] [1 :if [2 :call "eve.flat.chunk/flat-handle?" [3 :var "h"]] [4 :call "eve.flat.chunk/-chunk-bytes" [5 :var "h"]] [6 :if [7 :call "eve.flat.chunk/host-bytes?" [8 :var "h"]] [9 :var "h"] [10 :any "op throw"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

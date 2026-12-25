@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bytes/from-b64-portable
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:a8e764380f7178cafb423e98e6ac873f11ae737aad686d9c8537ad18e03ed1d3 1579
-module meta meta.wasm sha256:70c3b5bf7c64fb4adb5c7dec071a43670e90f380c28d809899d2435fd923c9b6 977 kind=0
+module meta meta.wasm sha256:d8a0d849852bb8ba1755bc2a05124ac446880f1bb694f106ff93fecf1ff62f39 961 kind=0
 module fn fn.wasm sha256:5a7a54b9dd49ae1330d99dfa3e395074691cd421a3ba5653a8aee3c6d80cc6cc 5240 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/from-b64-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -72,4 +72,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/from-b64-portable" ["s"] [1 :let "us" [2 :call "eve.encoding/utf16-units" [3 :var "s"]] [4 :let "m" [5 :any "count-receiver"] [6 :let "out" [7 :call "eve.encoding/make-bytes" [8 :op "*" ["box" "box"] [9 :const 3] [10 :op "quot" ["box" "box"] [11 :op "+" ["box" "box"] [12 :var "m"] [13 :const 3]] [14 :const 4]]]] [15 :let "put" [16 :fn []] [17 :loop [["j" [18 :const 0]] ["x" [19 :const 0]] ["k" [20 :const 0]] ["p" [21 :const 0]]] [22 :if [23 :any "no-axiom vs.core/num-ge"] [24 :call "eve.net.bytes/fresh" [25 :var "out"] [26 :let "case__0" [27 :var "k"] [28 :if [29 :any "no-axiom vs.core/num-equals"] [30 :any "op call"] [31 :if [32 :any "no-axiom vs.core/num-equals"] [33 :any "op call"] [34 :if [35 :any "no-axiom vs.core/num-equals"] [36 :any "op call"] [37 :var "p"]]]]]] [38 :let "u" [39 :let "r__gdf911118036_0" [40 :any "no-axiom vs.core/rt-nth-door"] [41 :if [42 :any "no-axiom vs.core/rt-same?"] [43 :any "no-axiom vs.core/prog--nth--2"] [44 :var "r__gdf911118036_0"]]] [45 :let "d" [46 :if [47 :op "<" ["raw" "raw"] [48 :var "u"] [49 :const 128]] [50 :let "r__gdf911118036_1" [51 :any "no-axiom vs.core/rt-nth-door"] [52 :if [53 :any "no-axiom vs.core/rt-same?"] [54 :any "no-axiom vs.core/prog--nth--2"] [55 :var "r__gdf911118036_1"]]] [56 :const -1]] [57 :if [58 :any "no-axiom vs.core/num-neg?"] [59 :recur [60 :op "inc" ["raw"] [61 :var "j"]] [62 :var "x"] [63 :var "k"] [64 :var "p"]] [65 :if [66 :any "no-axiom vs.core/num-equals"] [67 :let "x'1" [68 :op "bit-or" ["raw" "raw"] [69 :any "no-axiom vs.core/num-shl"] [70 :var "d"]] [71 :recur [72 :op "inc" ["raw"] [73 :var "j"]] [74 :const 0] [75 :const 0] [76 :any "op call"]]] [77 :recur [78 :op "inc" ["raw"] [79 :var "j"]] [80 :op "bit-or" ["raw" "raw"] [81 :any "no-axiom vs.core/num-shl"] [82 :var "d"]] [83 :op "inc" ["raw"] [84 :var "k"]] [85 :var "p"]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

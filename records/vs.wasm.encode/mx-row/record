@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/mx-row
 source src/vs/wasm/encode.vs
 span sha256:ab030b19a50da66da67333fe741917dbe784655392c96fe707e869bf4a6a0ee9 377
-module fn fn.wasm sha256:bc2a8cf22953c6a099ef90b9b3dc565786057d2316dd194be551086f4ab0d197 1469 kind=1
+module fn fn.wasm sha256:8cf3f123ab3a1d44de8e47e5e082cc08ce4379fe38bd7d404a9a8bf416af2af2 1463 kind=1
 leaf fn 0 "vs.compiler-utils/dsl-list0"
 leaf fn 1 "vs.compiler-utils/dsl-list3"
 leaf fn 2 "vs.compiler-utils/form-nth-or"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/mx-row" ["st" "k" "sym" "what"] [1 :let "rs" [2 :call "vs.compiler-utils/form-nth" [3 :call "vs.wasm.encode/st-mx" [4 :var "st"]] [5 :var "k"]] [6 :let "i" [7 :loop [["i'1" [8 :const 0]]] [9 :if [10 :any "no-axiom >="] [11 :const -1] [12 :if [13 :any "no-axiom ="] [14 :var "i'1"] [15 :recur [16 :any "no-axiom inc"]]]]] [17 :if [18 :any "no-axiom <"] [19 :call "vs.wasm.encode/refuse!" [20 :any "no-axiom str"]] [21 :call "vs.compiler-utils/dsl-list2" [22 :var "i"] [23 :call "vs.compiler-utils/form-nth" [24 :var "rs"] [25 :var "i"]]]]]]]
 cost none :callee 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

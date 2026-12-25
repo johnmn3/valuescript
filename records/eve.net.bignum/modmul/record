@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/modmul
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:d712eaf02020a76a1276fb84991b133a6f1e43483b6fdbc8d0950499ae96803d 257
-module meta meta.wasm sha256:6a85c48f34ef485cd3ce06d1d8e6215ccf6ec79adf54bab76d7b2809d89e0227 868 kind=0
+module meta meta.wasm sha256:ff82fed70a5f5edd4a62d96a40988442201a2798691692ee5d117a883cb708c3 852 kind=0
 module fn fn.wasm sha256:f2101119f3cb3a8bc273596f140d0a477892541e3bb1bb1526e3b7c1951ce097 2463 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/modmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/modmul" ["a" "b" "n"] [1 :let "ctx" [2 :call "eve.net.bignum/mont-ctx" [3 :var "n"]] [4 :call "eve.net.bignum/to-bytes-be" [5 :call "eve.net.bignum/modmul-limbs" [6 :var "ctx"] [7 :call "eve.net.bignum/mod-limbs" [8 :call "eve.net.bignum/from-bytes-be" [9 :var "a"]] [10 :let "r__gdf1006555869_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf1006555869_0"]]]] [16 :call "eve.net.bignum/mod-limbs" [17 :call "eve.net.bignum/from-bytes-be" [18 :var "b"]] [19 :let "r__gdf1006555869_1" [20 :any "no-axiom vs.core/rt-get-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :any "no-axiom vs.core/prog--get--2"] [24 :var "r__gdf1006555869_1"]]]]] [25 :call "eve.net.bignum/bytes-len" [26 :var "n"]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/node-byte-size
 source vendor/eve/src/eve/set.cljc
 span sha256:ba743f25e656c3fc0ffc9d5a7f13d1829e9c2c486c9f74804cace9749e5611fd 161
-module meta meta.wasm sha256:88fdb4476c1bdc32baf966011eb58092decb0f2d7b49ad193dfdfb64b800b038 853 kind=0
+module meta meta.wasm sha256:eb802a08a474359ca56af83b60edbcf802df6ace88e5d4e04315618cd1266fd2 837 kind=0
 module fn fn.wasm sha256:aec1fc4a3089702afc42ba7305c009540601c04558037045c31e2004b597ce68 4751 kind=1 arity=68
 leaf meta 0 "eve.set/node-byte-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/node-byte-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :op "+" ["raw" "raw" "raw"] [2 :any "op var"] [3 :op "*" ["raw" "raw"] [4 :const 4] [5 :call "eve.hamt-util/popcount32" [6 :var "node-bm"]]] [7 :call "eve.set/node-values-size" [8 :var "sio"] [9 :var "node-off"] [10 :var "data-bm"] [11 :var "node-bm"]]]]
 cost none :any 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

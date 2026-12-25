@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.u64/and*
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:c159e136879e8cf0c40809d8acb662af0f3d67b5ca98d34a8a20baaebb2135cc 75
-module meta meta.wasm sha256:fa526cbeeb9b4fdf86664fafa8adec583cee007102b25265ef511406925cff9e 781 kind=0
+module meta meta.wasm sha256:b36b2b862e2940688fc546649b68b70822677fa08a7638a887901aa328029ebc 765 kind=0
 module fn fn.wasm sha256:72807790057000f281005cc8b50485be7a40e9843d25a55a5b990c72e307d8b4 1534 kind=1 arity=66
 leaf meta 0 "eve.net.u64/and*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.u64/and*" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "ah" [4 :any "no-axiom clojure.core/nth"] [5 :let "al" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "bh" [10 :any "no-axiom clojure.core/nth"] [11 :let "bl" [12 :any "no-axiom clojure.core/nth"] [13 :any "vector-items"]]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

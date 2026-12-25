@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/from-int-array
 source vendor/eve/src/eve/array.cljc
 span sha256:d0777c9a970351dd2458e754ee75331c2c8e99c589174339408772ccf51a12ae 304
-module meta meta.wasm sha256:5c765ac976822a0c7bf37f56ee3e43fa748d296fee85661895157b21edf01819 946 kind=0
+module meta meta.wasm sha256:e90ba6e6542dbc64dc5f463c33487a9c505ba6aa6d1c349f3ab521e9d3ff25a3 930 kind=0
 module fn fn.wasm sha256:3b2cde94933a74bf7242f1a6c088b3bf3b1bbac5f35963a003256c5ae861d2b0 6778 kind=1 arity=65
 leaf meta 0 "eve.array/from-int-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/from-int-array" ["arr"] [1 :if [2 :any "op var"] [3 :call "eve.array/from-element-bytes" [4 :const :other] [5 :any "no-axiom clojure.core/alength"] [6 :call "eve.encoding/i32s->bytes-le" [7 :var "arr"]]] [8 :call "eve.array/flat-eve-array" [9 :const :other] [10 :any "no-axiom mapv"] [11 :const nil]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

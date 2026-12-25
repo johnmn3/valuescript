@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/hb
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:64efeeb30ecfba22e36083afb2fe170048ebb88bf235e70257bcde3850a35d93 180
-module meta meta.wasm sha256:d30531ecd59b508644c712686508f4111d82d73f8369b750c0c517bf45bffc25 921 kind=0
+module meta meta.wasm sha256:9873bfd1aa5899af80fb83fb6dae782263b40d7f6c5c640125e141392892c47c 904 kind=0
 module fn fn.wasm sha256:b76a5a293ba72081b521cf9deefba8982f76532622f269d8f27458b003eb23e5 2255 kind=1 arity=66
 leaf meta 0 "eve.flat-io/hb"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/hb" ["bs" "i"] [1 :if [2 :any "no-axiom binary?"] [3 :any "no-axiom binary-ubyte"] [4 :op "bit-and" ["raw" "raw"] [5 :any "no-axiom aget"] [6 :const 255]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

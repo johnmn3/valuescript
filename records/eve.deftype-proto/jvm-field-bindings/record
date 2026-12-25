@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto/jvm-field-bindings
 source vendor/eve/src/eve/deftype_proto.cljc
 span sha256:57a66a1cb29a37e09761c947b6c527209304cfa426d72503bf81e1c4d16340c4 262
-module meta meta.wasm sha256:3a17f1c8dd94e69dcccd8d16d0885a879bff35794c936974ad1410380437decc 895 kind=0
+module meta meta.wasm sha256:826288ad20da8806c4ba8728b0cfbbd93fb2962dc31691cfd0a4176a346d6224 879 kind=0
 module fn fn.wasm sha256:b0755a82bd23dade746ce88190a2cb14ec6fd96cad7571c68d15f381f82be41f 580 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto/jvm-field-bindings"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto/jvm-field-bindings" ["fields" "slab-off-expr"] [1 :any "no-axiom vec"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

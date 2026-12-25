@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.sister/register-descriptor!
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:b361b274b02574ba7ee3fa5dd6066e4143878c5d9ee18cb6bcab1881c0364fac 939
-module meta meta.wasm sha256:422dc8da2de0b95b3de6698b795bfc9de21e82414e93f84e692f1a56a27fa6f3 1071 kind=0
+module meta meta.wasm sha256:5f5afe1c92f20b52b842330f2921c1a25dfc1335015a9b40c2a80669d6dd3c1f 1055 kind=0
 module fn fn.wasm sha256:f3dca720374ac8d779f2e6bf09ca5c066390bf5aeb247c69e410b1112c3884ff 1568 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/register-descriptor!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/register-descriptor!" ["desc"] [1 :let "ks" [2 :any "no-axiom into"] [3 :let "desc'1" [4 :any "no-axiom assoc"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

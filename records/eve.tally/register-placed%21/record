@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/register-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
-module meta meta.wasm sha256:23d2324304ecc691fa4dcfe67a9eb897bc3f6a9998116312070c4d28a50a53e7 1666 kind=0
-module fn fn.wasm sha256:b132fe9a5621192972c71789344773323e11647fe246451a1c07894261516b5b 3962 kind=1 arity=68
+module meta meta.wasm sha256:aba7cd4e63fcbb72fb101c52f1e9bcaee2db2a0c67951ba93645b695e06f5deb 1649 kind=0
+module fn fn.wasm sha256:27d8d56dcf2e1195761465b16c44db70509815efb26408a24fe15cb664f67e17 3880 kind=1 arity=68
 leaf meta 0 "eve.tally/register-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,16 +69,13 @@ leaf fn 41 "rest"
 leaf fn 42 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
 leaf fn 43 "vs.core/rt-ptc-call1"
 leaf fn 44 "identity"
-leaf fn 45 "vs.core/rt-win-open"
-leaf fn 46 "vs.core/rt-win-q1"
-leaf fn 47 "vs.core/rt-win-q2"
-leaf fn 48 "eve.tally/placed-registrations"
-leaf fn 49 "clo-f71affa6c6a6e7c2"
-leaf fn 50 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 45 "eve.tally/placed-registrations"
+leaf fn 46 "clo-f71affa6c6a6e7c2"
+leaf fn 47 "vs.core/prog-h-state-swap-plain2"
 inline eve.deftype-proto.alloc/domain-root
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.tally/register-placed!" ["sio" "root-off" "blocks" "edges"] [1 :if [2 :any "op var"] [3 :let "root" [4 :call "eve.deftype-proto.alloc/domain-root" [5 :var "sio"]] [6 :any "op do"]] [7 :const :other]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

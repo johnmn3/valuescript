@@ -3,7 +3,7 @@ name eve.flat.sister/descriptors
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:79cb05721ce0aec776e09203fbdeddd3fc0ca39045f05681ffbf5e070d1e8b00 41
 module value value.wasm sha256:5b1fd9001c23c36031df874396988b9ad921bb82a0874349629d56f34181ecb3 625 kind=2
-module meta meta.wasm sha256:afb1e720377a8dc63de8a3bdf50af1638fbe78fb10e9e352ff907c68dadde21a 702 kind=0
+module meta meta.wasm sha256:023094696c5c1e9c55575c359f2b48c0663f4cb41945c2b60922cc77a9ccf4f7 692 kind=0
 leaf value 0 "eve.flat.sister/descriptors"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "clo-a06c1fcad04d8cd3"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/descriptors" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

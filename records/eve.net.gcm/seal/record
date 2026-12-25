@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.gcm/seal
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:a6380f1e18b57018ac318987a06d397c38b0292b47c508f6634a2510024290be 249
-module meta meta.wasm sha256:57ce5e4269efbd4f89e28ac60d9adab5bfc92ff28e2471bbf2b983fb9a36ca23 870 kind=0
-module fn fn.wasm sha256:15812934d76faedf33948fbef472427838f72dc3b9318e63db1aec76547deb37 4603 kind=1 arity=69
+module meta meta.wasm sha256:c50652bd3c0671d6fef3945098fc58637097b37bbbc808c83f7bbb945312b0c3 853 kind=0
+module fn fn.wasm sha256:3da5fc4b56799e85690e8ceee03217a58248c0994fbdc6a3b7a830fb9fae2052 4670 kind=1 arity=69
 leaf meta 0 "eve.net.gcm/seal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,10 +56,13 @@ leaf fn 27 "mapv"
 leaf fn 28 "vs.core/num-quot"
 leaf fn 29 "vs.core/rt-nth-door"
 leaf fn 30 "vs.core/prog--nth--2"
-leaf fn 31 "vs.core/num-equals"
-leaf fn 32 "vs.core/num-odd?"
-leaf fn 33 "eve.net.gcm/shift-right-1"
-leaf fn 34 "eve.net.gcm/R-BLOCK"
+leaf fn 31 "vs.core/rt-ds-lit"
+leaf fn 32 "vs.core/rt-ds-put"
+leaf fn 33 "vs.core/rt-vec-ds"
+leaf fn 34 "vs.core/num-equals"
+leaf fn 35 "vs.core/num-odd?"
+leaf fn 36 "eve.net.gcm/shift-right-1"
+leaf fn 37 "eve.net.gcm/R-BLOCK"
 inline eve.net.gcm/setup
 inline eve.net.gcm/tag
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t10 t11 t6] [:Conj t12 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] [:vec t13]] [:Conj t7 t8 t9] [:Conj t9 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] t12] [:Counted t10] [:Join [:tuple] [:vec t11] t10] [:Join [:vec t14] [:vec [:or :long t14]] t7] [:Join [:vec t15] [:vec [:or :long t15]] t16] [:Seqable t1 t11] [:Seqable t10 t15] [:Seqable t16 t8] [:Seqable t2 t0] [:Seqable t3 t17] [:Seqable t4 t14] [:Seqable t5 :long]] [:fn [[[:fn [[[:vec t0] [:vec :long] [:vec :long]] t1]] t2 t3 t4 t5] t6]]]
@@ -67,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.gcm/seal" ["ctr" "key" "iv" "aad" "pt"] [1 :let "key'1" [2 :any "no-axiom vec"] [3 :let "map__0" [4 :call "eve.net.gcm/setup" [5 :var "ctr"] [6 :var "key'1"] [7 :any "no-axiom vec"]] [8 :let "map__0'1" [9 :if [10 :any "no-axiom clojure.core/seq?"] [11 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [12 :var "map__0"]] [13 :let "h" [14 :let "r__gdf840911994_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf840911994_1"]]] [20 :let "j0" [21 :let "r__gdf840911994_2" [22 :any "no-axiom vs.core/rt-get-door"] [23 :if [24 :any "no-axiom vs.core/rt-same?"] [25 :any "no-axiom vs.core/prog--get--2"] [26 :var "r__gdf840911994_2"]]] [27 :let "ctr1" [28 :let "r__gdf840911994_3" [29 :any "no-axiom vs.core/rt-get-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--get--2"] [33 :var "r__gdf840911994_3"]]] [34 :let "ct" [35 :if [36 :any "no-axiom empty?"] [37 :op "vector" []] [38 :any "no-axiom vec"]] [39 :any "no-axiom into"]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

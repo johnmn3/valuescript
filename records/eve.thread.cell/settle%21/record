@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/settle!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:4ba0790341046921d3d7023386b553a23d7a8f8dad9089fa8343ec51fafbc692 500
-module meta meta.wasm sha256:de0a4d2cf4ac60ba6f5352a8c38f32f4261179791cdd0d4538c26355d1476c9b 1047 kind=0
+module meta meta.wasm sha256:c1e598eb5604f04f23aea5fdba5843ee2c458913f3f33af7b19e227943df6c87 1030 kind=0
 module fn fn.wasm sha256:72c2a782d961194a063b44740373fa64767244269101bbee8c0567412660aa3a 1354 kind=1 arity=68
 leaf meta 0 "eve.thread.cell/settle!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,9 +35,9 @@ leaf fn 7 "vs.core/prog--get--2"
 leaf fn 8 "\x02:waiters"
 leaf fn 9 "eve.thread.cell/wake!"
 inline eve.thread.cell/cas!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :claim] t4] [:Get t0 [:key :state] t5] [:Join :nil [:tuple t0 t0] [:or :nil t6]] [:Seqable t6 t7]] [:fn [[[:atom t0] t1 [:or :nil t2] t3] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Assoc t0 [:key :state] :keyword t10] [:Assoc t10 [:key :error] t3 t9] [:Assoc t10 [:key :value] t3 t8] [:Assoc t11 [:key :waiters] [:any [:no-summary "vs.core/rt-setof-own"]] t12] [:Assoc t4 [:key :blocked-on] :nil t5] [:Assoc t6 [:key :blocked-on] :nil t7] [:Assoc t8 [:key :done] [:any [:no-summary "System/currentTimeMillis"]] t4] [:Assoc t9 [:key :done] [:any [:no-summary "System/currentTimeMillis"]] t6] [:Get t0 [:key :claim] t13] [:Get t0 [:key :state] t14] [:Join :nil [:tuple t0 t0] [:or :nil t15]] [:Join t12 :nil [:or :nil t0]] [:Join t16 t0 t11] [:Join t5 t7 t16] [:Seqable t15 t17]] [:fn [[[:atom t0] t1 [:or :nil t2] t3] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/settle!" ["e" "token" "ok?" "v"] [1 :let "when_let__0" [2 :call "eve.thread.cell/cas!" [3 :var "e"] [4 :fn []]] [5 :if [6 :var "when_let__0"] [7 :let "vec__0" [8 :var "when_let__0"] [9 :let "old" [10 :any "no-axiom clojure.core/nth"] [11 :let "_" [12 :any "no-axiom clojure.core/nth"] [13 :any "op do"]]]] [14 :const nil]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

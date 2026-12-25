@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/-write
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:436a8b8a029581517962b12de8c6993d57b842b413df824d511719bcc397d5be 36
-module meta meta.wasm sha256:1ac0b01cdd658e62eebe99a162c16b76d4a2888f4fc6715ec85b1e83f7f89694 735 kind=0
+module meta meta.wasm sha256:36d87e41d0a5b034942f6a5069d95d86ae6a7ca6a10b8c8df35fbd919a81293c 718 kind=0
 module fn fn.wasm sha256:a00fd6604b9a6cc63af446bcf72ccb8ed61fb11fe441b8418466128697b37a32 501 kind=1 arity=66
 leaf meta 0 "eve.core/-write"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/-write" ["w" "s"] [1 :call "eve.encoding/write!" [2 :var "w"] [3 :var "s"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

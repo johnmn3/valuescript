@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/sync!
 source vendor/eve/src/eve/atom.cljc
 span sha256:05e3295107d3e5f4b913877e0aa9addea554ab8b81356bfc05bc6d92586ffd38 533
-module meta meta.wasm sha256:068821876b4e3f4084f62db78e1508281dd82b997e9cda33fbb86c302b35394a 1231 kind=0
+module meta meta.wasm sha256:4f9e1260a4e5525e53559b0bbd077e553b93bf15bc4d876e8e58dfae05f013b0 1215 kind=0
 module fn fn.wasm sha256:3faa4ebe7b14e333ad5e1fe52eab775c35d55432d258e59a34df8678de5b75b9 535 kind=1 arity=65
 leaf meta 0 "eve.atom/sync!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/sync!" ["x"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

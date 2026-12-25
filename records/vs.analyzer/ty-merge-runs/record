@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-merge-runs" ["a" "b" "lt"] [1 :let "na" [2 :any "no-axiom count"] [3 :let "nb" [4 :any "no-axiom count"] [5 :loop [["i" [6 :const 0]] ["j" [7 :const 0]] ["out" [8 :op "vector" []]]] [9 :if [10 :any "no-axiom ="] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :var "i"] [15 :any "no-axiom +"] [16 :any "conj-receiver"]] [17 :var "out"]] [18 :if [19 :any "no-axiom ="] [20 :recur [21 :any "no-axiom +"] [22 :var "j"] [23 :any "conj-receiver"]] [24 :if [25 :any "op call"] [26 :recur [27 :var "i"] [28 :any "no-axiom +"] [29 :any "conj-receiver"]] [30 :recur [31 :any "no-axiom +"] [32 :var "j"] [33 :any "conj-receiver"]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

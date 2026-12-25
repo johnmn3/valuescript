@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-force
 source src/vs/core.vs
 span sha256:074d3d3459abad99fea7259299215447a8e434ea797cafe0a893348837f30873 2094
-module fn fn.wasm sha256:e26ae5273b4eec3255787a5314332b4a6d818ac544d3af2549bba89807c4cbec 2624 kind=1
+module fn fn.wasm sha256:5c018e8c486c549387c3d0c2bda3e04717f8e3056e3be903a75cb6d1d4420465 2622 kind=1
 module clo-7c5710287a92f896 clo-7c5710287a92f896.wasm sha256:3d1c6ea301f89e0ac6e410709b65b901fa84d77d34f71a81bb2848c4922814e3 390 kind=1 cid=clo-7c5710287a92f896 capc=1 argc=0
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
@@ -19,27 +19,27 @@ leaf fn 11 "java.lang.IllegalStateException"
 leaf fn 12 "deref: the future is pending and no thread on this leg can resolve it"
 leaf fn 13 "vs.core/prog-h-throwable"
 leaf fn 14 "throw-error"
-leaf fn 15 "vs.core/rt-atom-write!"
-leaf fn 16 "vs.core/rt-txn"
-leaf fn 17 "vs.core/rt-thread-base"
-leaf fn 18 " vs-yield-scope"
-leaf fn 19 "vs.core/rt-var-find"
-leaf fn 20 " vs-task-seq"
-leaf fn 21 "vs.core/rt-atom-new"
-leaf fn 22 "vs.core/rt-var-put-absent!"
-leaf fn 23 "vs.core/deref"
-leaf fn 24 "vs.core/rt-txn!"
-leaf fn 25 "vs.core/prog-h-bind-depth"
-leaf fn 26 "vs.core/rt-thread-base!"
-leaf fn 27 "vs.core/rt-var-set!"
-leaf fn 28 "vs.core/rt-try0"
-leaf fn 29 "vs.core/rt-thrown?"
-leaf fn 30 "vs.core/prog-h-vfuture-status"
-leaf fn 31 "values-not-equal"
-leaf fn 32 "clo-7c5710287a92f896"
-leaf fn 33 "vs.core/task-loop!"
-leaf fn 34 "vs.core/rt-thrown-value"
-leaf fn 35 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.core/rt-atom-write!"
+leaf fn 17 "vs.core/rt-txn"
+leaf fn 18 "vs.core/rt-thread-base"
+leaf fn 19 " vs-yield-scope"
+leaf fn 20 "vs.core/rt-var-find"
+leaf fn 21 " vs-task-seq"
+leaf fn 22 "vs.core/rt-atom-new"
+leaf fn 23 "vs.core/rt-var-put-absent!"
+leaf fn 24 "vs.core/deref"
+leaf fn 25 "vs.core/rt-txn!"
+leaf fn 26 "vs.core/prog-h-bind-depth"
+leaf fn 27 "vs.core/rt-thread-base!"
+leaf fn 28 "vs.core/rt-var-set!"
+leaf fn 29 "vs.core/rt-try0"
+leaf fn 30 "vs.core/rt-thrown?"
+leaf fn 31 "vs.core/prog-h-vfuture-status"
+leaf fn 32 "values-not-equal"
+leaf fn 33 "clo-7c5710287a92f896"
+leaf fn 34 "vs.core/task-loop!"
+leaf fn 35 "vs.core/rt-thrown-value"
 leaf clo-7c5710287a92f896 0 "vs.core/prog-h-vfuture-status"
 leaf clo-7c5710287a92f896 1 "values-not-equal"
 inline vs.core/-atom-or-volatile?
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-vfuture-force" ["vf"] [1 :let "c" [2 :any "no-axiom vs.core/prog-h-vfuture-cell"] [3 :if [4 :any "no-axiom ="] [5 :let "thunk" [6 :any "no-axiom vs.core/prog-h-vfuture-thunk"] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :any "op throw"] [10 :any "op do"]]] [11 :any "no-axiom vs.core/prog-h-vfuture-status"]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

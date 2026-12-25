@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/pow2523
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:ae6d84d17a4a96114097c9b592e29e09021ff0059d3deda27de636d0e167d76d 113
-module meta meta.wasm sha256:7270fc1c6eed0b67d160753c9bbdf07e1dc2b7150272f6a0b2cee62df5c7633e 801 kind=0
+module meta meta.wasm sha256:e5e91fab5d5671f06b5f03f200493c960d843bfa24beb99e967779c821bc5477 785 kind=0
 module fn fn.wasm sha256:220820d1727dce88fcf3bb09c4fb1c66822b2b81747d0cfc5fed200ff40a6554 575 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/pow2523"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/pow2523" ["a"] [1 :any "no-axiom reduce"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

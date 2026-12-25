@@ -3,7 +3,7 @@ name eve.thread.cell/LocalCell--vs-mat
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:746bd9df3dda9639cfd5a3251d0bdb52a6c483e3ec3868c79a5b625a62176713 34
 order 1000000
-module fn fn.wasm sha256:6fb49e368b6b7018ba08127cab29a4e738b2b58313017d871ed4696b69d90afa 627 kind=1 arity=65
+module fn fn.wasm sha256:402a42dfa10b2253c6402938f237202f9c24d399053af62e194578f38d76227f 613 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.thread.cell/LocalCell"
 leaf fn 2 "\x02:queue"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/LocalCell--vs-mat" ["s__vsrec"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -7,7 +7,7 @@ module value value.wasm sha256:19203fbdcbb17a4578c13ee15e49c402620eb2e5c66ce0e4a
 module meta meta.wasm sha256:5769118be4ec6eebd26a89748361a624c370c1087c9edb558041c0378b62060d 506 kind=0
 module meta.1 meta.1.wasm sha256:7dbd30a0fa8af24099e8e5468d0e145ab0a95dce8c02f4b6f78261a14fb13aa0 603 kind=0
 module meta.2 meta.2.wasm sha256:b99fde05f71692e4ae8bf4ef53a0420745fb22989c1d92b5744dd426ce0191b6 556 kind=0
-module meta.3 meta.3.wasm sha256:1615b6eeaaccab9e88b0718cf1b8884c207c1bf1588f28bc7b949fd9a9808fff 739 kind=0
+module meta.3 meta.3.wasm sha256:5db6c78f4ca7a762c196bcf766126fdf502370827376d8b3dacf70ad94af7b8f 723 kind=0
 leaf value 0 "eve.core/IChunkedNext--vs-t--chunked-next"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/IChunkedNext--vs-t--chunked-next" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

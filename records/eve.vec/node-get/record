@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/node-get
 source vendor/eve/src/eve/vec.cljc
 span sha256:53291bb973e34bd799ea50470de35775bad50b14cb71d061497aaebecbf7f7fc 88
-module meta meta.wasm sha256:86b2a007231fa683306080c8aa2285dd9fe20769c2b1d876db70bc92097d0f86 758 kind=0
+module meta meta.wasm sha256:8d7ab355e96c7b83996ec47f0fd90a121bea9d1917d6de21e20e2a7cd9594be4 741 kind=0
 module fn fn.wasm sha256:d9d158f7c88a32d46d1ca22f701be90b268270574b5dd2b2145abac3879de88d 803 kind=1 arity=67
 leaf meta 0 "eve.vec/node-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/node-get" ["sio" "node-off" "i"] [1 :call "eve.deftype-proto.alloc/node-i32" [2 :var "sio"] [3 :var "node-off"] [4 :op "*" ["box" "box"] [5 :any "no-axiom vs.core/num-long"] [6 :const 4]]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

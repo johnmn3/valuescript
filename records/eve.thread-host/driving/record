@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/driving
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:de950f2c29b0c48f3cfaaa7f55d5de78de0459b817c72eb3f0a6db209d96c88e 292
-module meta meta.wasm sha256:18c9e94e2d0e951a8b6d276d69bfe3ab429dd81f162f4d96cde412fa7eaab6a8 722 kind=0
-module fn fn.wasm sha256:dbb45d39100d4e534dccb5651d82703e3984496e1b7ed3eae782b790e1242e9d 1049 kind=1 arity=64
+module meta meta.wasm sha256:955c7a276f1e94412a1dd9da667e76e5c69c5994a156bcaaa96f3be61c6f8088 706 kind=0
+module fn fn.wasm sha256:ce14247227034a507cc8cc17b2ba2e897a55771a33943864342b363dfeb9733c 1130 kind=1 arity=64
 leaf meta 0 "eve.thread-host/driving"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,10 +30,12 @@ leaf fn 9 "\x02:max-threads"
 leaf fn 10 "vs.base.thread/mesh-pool-size*"
 leaf fn 11 "\x02:runtime"
 leaf fn 12 "\x02:vs"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "\x02:poll"
-leaf fn 15 "zipmap"
-leaf fn 16 "identity"
+leaf fn 13 "vs.core/rt-ds-lit"
+leaf fn 14 "vs.core/rt-ds-put"
+leaf fn 15 "vs.core/rt-kvmap-ds"
+leaf fn 16 "\x02:poll"
+leaf fn 17 "zipmap"
+leaf fn 18 "identity"
 inline eve.thread-host/mesh?
 inline vs.base.thread/mesh-pool-size
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
@@ -41,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread-host/driving" [] [1 :if [2 :call "eve.thread-host/mesh?"] [3 :any "no-axiom vs.core/rt-kvmap-own"] [4 :any "op map"]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

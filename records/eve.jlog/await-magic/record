@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/await-magic
 source vendor/eve/src/eve/jlog.cljc
 span sha256:af183fb094bb478f6adf91d91f53a29b42f1b2545b0ad40992ce2e05dd1147d5 673
-module meta meta.wasm sha256:7fa6d5e768a4c61f4efabbf7e29cd3e7420509d512a15033e7d14055d2148574 1020 kind=0
+module meta meta.wasm sha256:cc3d28d585ade4b3eb8ea2d23a840717db4c40f488bc9bd466366836d2504323 1003 kind=0
 module fn fn.wasm sha256:35c32601cad7c1d7ef3310db6a328edc1fcd6779cf45b94b7c925f5e9da0ad75 2098 kind=1 arity=67
 leaf meta 0 "eve.jlog/await-magic"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/await-magic" ["r" "path" "timeout-ms"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "m" [6 :call "eve.mem/-load-i32" [7 :var "r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom =="] [11 :var "m"] [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :if [16 :op ">" ["raw" "raw"] [17 :op "-" ["raw" "raw"] [18 :call "eve.process/now-ms"] [19 :var "t0"]] [20 :var "timeout-ms"]] [21 :any "op throw"] [22 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

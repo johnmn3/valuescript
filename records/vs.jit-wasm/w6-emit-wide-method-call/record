@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w6-emit-wide-method-call" ["mb" "node" "env" "noff" "argc"] [1 :let "n" [2 :any "no-axiom +"] [3 :let "fi" [4 :if [5 :call "vs.jit-wasm/uni-flag" [6 :var "mb"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit-wasm/wu-fi-d5"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/wu-fi-d6"] [13 :if [14 :let "and__0" [15 :any "no-axiom <="] [16 :if [17 :var "and__0"] [18 :any "no-axiom >="] [19 :var "and__0"]]] [20 :any "no-axiom +"] [21 :const -1]]]] [22 :if [23 :call "vs.jit-wasm/host-call-abi" [24 :var "mb"]] [25 :call "vs.jit-wasm/wext-d-funcidx" [26 :var "n"]] [27 :const -1]]] [28 :if [29 :any "no-axiom <"] [30 :call "vs.jit-wasm/emit-gap"] [31 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

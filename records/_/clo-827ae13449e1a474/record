@@ -2,7 +2,7 @@ vs-record 1
 name clo-827ae13449e1a474
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:cfd3d38adf2f8a6515ec3f101502018b70f6ae9eedebc7ee383fc4c23519a246 1802
-module clo-827ae13449e1a474 clo-827ae13449e1a474.wasm sha256:d685c80478c25089bb2fc91a092be09c5f82788439e2253aef0138f493f7111f 18475 kind=1 cid=clo-827ae13449e1a474 capc=2 argc=0 arity=66
+module clo-827ae13449e1a474 clo-827ae13449e1a474.wasm sha256:dd18f8ba8daa5d58d60f7e9a81405cf4296f45da78fd5c4751cad761c5682894 18455 kind=1 cid=clo-827ae13449e1a474 capc=2 argc=0 arity=66
 leaf clo-827ae13449e1a474 0 "System/currentTimeMillis"
 leaf clo-827ae13449e1a474 1 "vs.core/num-add"
 leaf clo-827ae13449e1a474 2 "eve.thread-host/*self*"
@@ -68,4 +68,4 @@ leaf clo-827ae13449e1a474 61 "eve.thread.cell/unblock-running!"
 leaf clo-827ae13449e1a474 62 "eve.thread.cell/deregister-waiter!"
 leaf clo-827ae13449e1a474 63 "vs.core/num-neg?"
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

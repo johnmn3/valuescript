@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/emit-flat-value!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:bd301996d731d1e49caa0c9fe4ad200a5b2c6f544108e9e9f68a6cba2fe58524 59
-module meta meta.wasm sha256:adc8fa4c9116668bd9fac9437667f335a024a5a7d287e223a763609f067dcf5e 828 kind=0
+module meta meta.wasm sha256:41e389cbe1acd471802b753ade71473190d4332b3c1edb8dcc6c6968da111f1b 812 kind=0
 module value value.wasm sha256:d564eed71756fe7ddc4150f249d7d7a2525ce11af8e2c281943bd9b4a367d7eb 526 kind=2
-module meta.1 meta.1.wasm sha256:6be99661a78551441a9b4bb0e778aa965e8b3232211c79df600cc1a89ab3dc97 714 kind=0
+module meta.1 meta.1.wasm sha256:b3e143ed68d77725c90a3fc32c2c6c357b47f2e31583b12ea541133b4ede71a0 704 kind=0
 module fn fn.wasm sha256:d309db08041a12a222248e32d76d566385f5fb1e5c530e7b9c65b60f2636631f 537 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-flat-value!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/emit-flat-value!" ["out" "x"] [1 :call "eve.flat.chunk/emit-flat-any!" [2 :var "out"] [3 :var "x"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

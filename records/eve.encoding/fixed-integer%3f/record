@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/fixed-integer?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:df5c01ff2fd2d541eb554cfd8ca9a8d98dbd7e09bc6f09c8ac20b47f80034f2b 34
-module meta meta.wasm sha256:b3f6baddaba24a72b3e4cf2190f51af91aa126cb71baeb467b9c674b1066ef85 746 kind=0
+module meta meta.wasm sha256:93b7b387dcbc7b213ce26b2255a9b357b32662fb869d943a4f31b840c62dd052 730 kind=0
 module fn fn.wasm sha256:659913b3a146ad716f0aa2d54663008178bfd67e69421a755fda35275422b68f 445 kind=1 arity=65
 leaf meta 0 "eve.encoding/fixed-integer?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/fixed-integer?" ["v"] [1 :any "no-axiom vs.core/num-int?"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

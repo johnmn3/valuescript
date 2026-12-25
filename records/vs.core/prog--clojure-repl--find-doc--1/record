@@ -3,7 +3,7 @@ name vs.core/prog--clojure-repl--find-doc--1
 source src/vs/core.vs
 span sha256:16d4d8c9d2efa560c25a076a46a7604d30bc5ce60d61dbdcee9176a2cfb884c3 569
 module fn fn.wasm sha256:b1867644cbacfdcc2b2db9e66bc27272fb0db3d27e958cae97a8f97310955226 699 kind=1
-module clo-583f2710517cd006 clo-583f2710517cd006.wasm sha256:07ebdde20acf02d5751a05aa91d250292472490654e92caf0b39ffff4ca76a44 973 kind=1 cid=clo-583f2710517cd006 capc=1 argc=1
+module clo-583f2710517cd006 clo-583f2710517cd006.wasm sha256:cefe0bac13fa7c11e36853059339c25dcc95b3d135b83079898961f774e931cc 963 kind=1 cid=clo-583f2710517cd006 capc=1 argc=1
 leaf fn 0 "vs.core/rt-regex?"
 leaf fn 1 "vs.core/prog-h-str1"
 leaf fn 2 "vs.core/rt-re-pattern"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--clojure-repl--find-doc--1" ["p"] [1 :let "re" [2 :if [3 :any "no-axiom vs.core/rt-regex?"] [4 :var "p"] [5 :any "no-axiom vs.core/rt-re-pattern"]] [6 :any "op do"]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

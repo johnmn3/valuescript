@@ -2,9 +2,9 @@ vs-record 1
 name eve.codec/eve-bytes->value
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:c648ba7ec4f2599e21ef3a3486a334c467c2c2d570a2617a70a9786796467897 8079
-module meta meta.wasm sha256:712c7984d8002eeea7d60ac202c6f101a621e272d4d21447c005d35c19d166ae 1622 kind=0
+module meta meta.wasm sha256:8ac02ac2be053863b460b37abe444b1bd64ef37cbda54fdbeddc45ecbf9cdde8 1598 kind=0
 module fn fn.wasm sha256:651ca8d6652036526a1855c5c0c4ba221e29c12bc3da86e4f5957796f61d03eb 477 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:63a38bea50b66e8914e661db0c8f478de8868f85ace52a4b89824827175f4ff9 147417 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:dc3cfb9b9fd1a2cf40480d44c66a43005568f8c0ab04a9e9294de49989f1eadd 147393 kind=1 arity=67
 leaf meta 0 "eve.codec/eve-bytes->value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,9 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "\x01sio"
-leaf meta 17 "\x01coll-factory"
-leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x01sio"
+leaf meta 18 "\x01coll-factory"
 leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
@@ -67,22 +67,22 @@ leaf fn.1 35 "vs.core/num-bigint"
 leaf fn.1 36 "vs.core/num-div"
 leaf fn.1 37 "vs.core/num-bigdec"
 leaf fn.1 38 "vs.core/num-mulp"
-leaf fn.1 39 "eve.deftype-proto.serialize/bin-impl"
-leaf fn.1 40 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn.1 41 "\x02:type"
-leaf fn.1 42 "\x02:eve/no-bin"
-leaf fn.1 43 "zipmap"
-leaf fn.1 44 "\x02:view-bytes"
-leaf fn.1 45 "vs.core/rt-get-door"
-leaf fn.1 46 "vs.core/prog--get--2"
-leaf fn.1 47 "eve.deftype-proto.serialize/ref-table"
-leaf fn.1 48 "\x02:realm"
-leaf fn.1 49 "vs.core/num-not-equals"
-leaf fn.1 50 "eve: a reference written by another process names nothing in this one"
-leaf fn.1 51 "identity"
-leaf fn.1 52 "\x02:this-realm"
-leaf fn.1 53 "\x02:handle"
-leaf fn.1 54 "vs.core/rt-vec-lit"
+leaf fn.1 39 "vs.core/rt-vec-lit"
+leaf fn.1 40 "eve.deftype-proto.serialize/bin-impl"
+leaf fn.1 41 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn.1 42 "\x02:type"
+leaf fn.1 43 "\x02:eve/no-bin"
+leaf fn.1 44 "zipmap"
+leaf fn.1 45 "\x02:view-bytes"
+leaf fn.1 46 "vs.core/rt-get-door"
+leaf fn.1 47 "vs.core/prog--get--2"
+leaf fn.1 48 "eve.deftype-proto.serialize/ref-table"
+leaf fn.1 49 "\x02:realm"
+leaf fn.1 50 "vs.core/num-not-equals"
+leaf fn.1 51 "eve: a reference written by another process names nothing in this one"
+leaf fn.1 52 "identity"
+leaf fn.1 53 "\x02:this-realm"
+leaf fn.1 54 "\x02:handle"
 leaf fn.1 55 "\x02:by-handle"
 leaf fn.1 56 "contains?"
 leaf fn.1 57 "eve: a reference handle this process never issued"
@@ -139,4 +139,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/eve-bytes->value" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

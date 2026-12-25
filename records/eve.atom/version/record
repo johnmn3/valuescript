@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/version
 source vendor/eve/src/eve/atom.cljc
 span sha256:86bfe0bbce1d2784030fa8692ca78791c04f39711d68f781368f938b08ddce85 623
-module meta meta.wasm sha256:d40aa9eddfa5315ba05db164b3c6d24c4029670c6c9004fcf12ca59d7a3142b1 1177 kind=0
+module meta meta.wasm sha256:b14180fd2d2d44eb39444fe18f5f25326b5d6a144472fcf0f0a7b97c29d726b2 1161 kind=0
 module fn fn.wasm sha256:0d9a21ccb24bb6da8fc0e564db153f14c614f49c8801dd977439ef9cff2945d0 1253 kind=1 arity=65
 leaf meta 0 "eve.atom/version"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/version" ["a"] [1 :let "map__0" [2 :call "eve.atom/atom-domain-state" [3 :var "a"]] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "root-r" [10 :let "r__gdf471466219_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf471466219_0"]]] [16 :let "e" [17 :call "eve.mem/-load-i32" [18 :var "root-r"] [19 :any "op var"]] [20 :any "vector-items"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.task/bind-one
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:2ae6bfc563d0b1f793aa92aba2d1754b0affbdd6e2ad5f458b0f072b4c7f6ce0 54
-module meta meta.wasm sha256:a911cbaaf76637fc5f06c20e12ccf936dcf539f00fca9d9151a841b9bff02249 831 kind=0
+module meta meta.wasm sha256:cb1fbd43f8b77a73b798f8cae28daa9e097f2b50b2fe65796021cb14800014fc 815 kind=0
 module fn fn.wasm sha256:2d5fcbd42a42fb42d765754bc97ef3eede4830684687dd478fd5759e77cee3b2 602 kind=1 arity=67
 leaf meta 0 "eve.thread.task/bind-one"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

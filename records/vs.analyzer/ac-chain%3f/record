@@ -6,9 +6,9 @@ module fn fn.wasm sha256:118da8518bb86c7ccb449911ffaf4384ca7a9f2392bee70c712d7b5
 leaf fn 0 "vs.analyzer/ac-call?"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ac-chain?" ["head" "form" "scope" "ns"] [1 :if [2 :call "vs.analyzer/ac-call?" [3 :var "form"] [4 :var "scope"] [5 :var "ns"]] [6 :if [7 :any "no-axiom >"] [8 :const :other] [9 :call "vs.analyzer/ac-call?" [10 :any "no-axiom form-nth"] [11 :var "scope"] [12 :var "ns"]]] [13 :const :other]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

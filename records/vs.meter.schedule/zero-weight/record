@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/zero-weight
 source src/vs/meter/schedule.vs
 span sha256:00b41ca27a21848ae0c3b960e109c0d7ce62a391b0bff1c1cb1b50b606f0f0e6 93
-module value value.wasm sha256:3cd6c546c5fe8aa121c9f029ade202ab855c00d40b2b62f062633eb81ea298d7 441 kind=2
+module value value.wasm sha256:b863de793252b5db12ddb286a4cff3142a452c0cf6d456caeb9ef1ccc544e586 534 kind=2
 leaf value 0 "nop"
 leaf value 1 "drop"
 leaf value 2 "block"
@@ -11,9 +11,12 @@ leaf value 4 "unreachable"
 leaf value 5 "return"
 leaf value 6 "else"
 leaf value 7 "end"
+leaf value 8 "vs.core/rt-ds-lit"
+leaf value 9 "vs.core/rt-ds-put"
+leaf value 10 "vs.core/rt-vec-ds"
 type 1 [:tuple :string :string :string :string :string :string :string :string]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/zero-weight" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

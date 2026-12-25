@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/read-twos
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:5bdf79bce21484f89d4f6139807e0e5d8b6543a3f0be2b32f36936eebe3530ea 249
-module meta meta.wasm sha256:aae3fad69592b98d867ca5b36808aeb13d6ccf46f84938e530a044f67966f219 1022 kind=0
-module fn fn.wasm sha256:30627a05be13111b53d61dd0fa146945152ad061b5ae689811184a7e42c5ba3b 4359 kind=1 arity=66
+module meta meta.wasm sha256:ebf78d41106243d717d43728b5e32803b49861218112101e64259fa643a715fe 1002 kind=0
+module fn fn.wasm sha256:05ac88f9e3939e583e9c27a5a250f1a7be0aec90ba8448ea14a02715ae4d17c4 4379 kind=1 arity=66
 leaf meta 0 "eve.codec/read-twos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,12 +34,13 @@ leaf fn 4 "clo-9437760ca6c9b0ea"
 leaf fn 5 "range"
 leaf fn 6 "mapv"
 leaf fn 7 "eve.encoding/twos->integer"
-leaf fn 8 "vs.core/num-double"
-leaf fn 9 "vs.core/num-add"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "vs.core/num-add"
 inline eve.codec/read-u32-le
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple :bigint [:any [:arity "vs.core/num-add" 3]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.codec/read-twos" ["b" "off"] [1 :let "n" [2 :call "eve.codec/read-u32-le" [3 :var "b"] [4 :var "off"]] [5 :any "vector-items"]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

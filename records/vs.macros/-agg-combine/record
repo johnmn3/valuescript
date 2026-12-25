@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-agg-combine" ["spec" "old" "tv"] [1 :let "byte" [2 :call "vs.macros/-fnth" [3 :var "spec"] [4 :const 0]] [5 :let "operand" [6 :call "vs.macros/-fnth" [7 :var "spec"] [8 :const 1]] [9 :let "op" [10 :if [11 :any "no-axiom reader-keyword?"] [12 :var "tv"] [13 :var "operand"]] [14 :let "hn" [15 :if [16 :call "vs.macros/-val-eq" [17 :var "byte"] [18 :const 0]] [19 :const :other] [20 :if [21 :call "vs.macros/-val-eq" [22 :var "byte"] [23 :const 1]] [24 :const :other] [25 :if [26 :call "vs.macros/-val-eq" [27 :var "byte"] [28 :const 2]] [29 :const :other] [30 :if [31 :call "vs.macros/-val-eq" [32 :var "byte"] [33 :const 3]] [34 :const :other] [35 :if [36 :call "vs.macros/-val-eq" [37 :var "byte"] [38 :const 4]] [39 :const :other] [40 :const :other]]]]]] [41 :call "vs.macros/-list3" [42 :call "vs.macros/-core-sym" [43 :var "hn"]] [44 :var "old"] [45 :var "op"]]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

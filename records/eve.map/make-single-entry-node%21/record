@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/make-single-entry-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:d076b882d6076c26cd59db583a7aa13c47a645ccb725d83b5c83334bd7f902b5 589
-module meta meta.wasm sha256:7d19b41f983a90510df226d1133019f8c653a6294e2cc2ceb978374e7dd57707 971 kind=0
+module meta meta.wasm sha256:b5ace818cd06c95f57ed75bf39fcc5ff9aa40cb416c02edbf634130eebc96be6 955 kind=0
 module fn fn.wasm sha256:cbf5779cb4ad8fc0cbc791bf0f9e28c7861c9f156a9a0f402279664c5f0dc324 15565 kind=1 arity=69
 leaf meta 0 "eve.map/make-single-entry-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -62,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/make-single-entry-node!" ["sio" "data-bm" "kh" "kb" "vb"] [1 :let "kv-size" [2 :call "eve.map/calc-kv-size" [3 :var "kb"] [4 :var "vb"]] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box" "box"] [9 :any "op var"] [10 :const 4] [11 :var "kv-size"]]] [12 :any "op do"]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

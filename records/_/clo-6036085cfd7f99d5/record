@@ -1,0 +1,28 @@
+vs-record 1
+name clo-6036085cfd7f99d5
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:034066d41cd87618212e92ab8b3272e56e0ce9c7fd98a680e4bae79544e2fd4b 267
+module clo-6036085cfd7f99d5 clo-6036085cfd7f99d5.wasm sha256:d556d0f37a82ba22e85bfe7b34ca40261a4fee4282e56433918b7bbfed3a6f36 3282 kind=1 cid=clo-6036085cfd7f99d5 capc=3 argc=0 arity=67
+leaf clo-6036085cfd7f99d5 0 "vs.core/rt-lng-bits"
+leaf clo-6036085cfd7f99d5 1 "seq"
+leaf clo-6036085cfd7f99d5 2 "chunked-seq?"
+leaf clo-6036085cfd7f99d5 3 "chunk-first"
+leaf clo-6036085cfd7f99d5 4 "vs.core/rt-count-raw"
+leaf clo-6036085cfd7f99d5 5 "vs.core/char-count"
+leaf clo-6036085cfd7f99d5 6 "chunk-buffer"
+leaf clo-6036085cfd7f99d5 7 "vs.core/rt-nth-door"
+leaf clo-6036085cfd7f99d5 8 "vs.core/prog--nth--2"
+leaf clo-6036085cfd7f99d5 9 "vs.core/num-sub"
+leaf clo-6036085cfd7f99d5 10 "vs.core/num-neg?"
+leaf clo-6036085cfd7f99d5 11 "vs.core/num-mul"
+leaf clo-6036085cfd7f99d5 12 "vs.core/num-add"
+leaf clo-6036085cfd7f99d5 13 "chunk-append"
+leaf clo-6036085cfd7f99d5 14 "chunk"
+leaf clo-6036085cfd7f99d5 15 "chunk-rest"
+leaf clo-6036085cfd7f99d5 16 "clo-16f9ec45456a3673"
+leaf clo-6036085cfd7f99d5 17 "chunk-cons"
+leaf clo-6036085cfd7f99d5 18 "first"
+leaf clo-6036085cfd7f99d5 19 "rest"
+leaf clo-6036085cfd7f99d5 20 "cons"
+layout value collection
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

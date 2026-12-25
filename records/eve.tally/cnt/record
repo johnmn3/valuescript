@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/cnt
 source vendor/eve/src/eve/tally.cljc
 span sha256:17042d207561f2bb072c46b23132d5981036f3384f5fe28388fb71eebfac4767 64
-module meta meta.wasm sha256:716f32289c22685b52e1f20cbae7a37c85e6c953932d69beee23fc49734fe1ff 780 kind=0
+module meta meta.wasm sha256:185fcc0f14590ae1b50090ada96eb16c485f176b714575a61a50b063b68d79c8 763 kind=0
 module fn fn.wasm sha256:a336709736d2fc193e94f3b9b4ceab7a853952c647d3974a22eebe27746faf2c 1327 kind=1 arity=65
 leaf meta 0 "eve.tally/cnt"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/cnt" ["row"] [1 :call "eve.slab-io/region-load-i32" [2 :let "v__gdf1908559158_0" [3 :var "row"] [4 :let "i__gdf1908559158_0" [5 :const 0] [6 :let "r__gdf1908559158_0" [7 :any "no-axiom vs.core/rt-nth-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--nth--2"] [11 :var "r__gdf1908559158_0"]]]]] [12 :let "v__gdf1908559158_1" [13 :var "row"] [14 :let "i__gdf1908559158_1" [15 :const 1] [16 :let "r__gdf1908559158_1" [17 :any "no-axiom vs.core/rt-nth-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--nth--2"] [21 :var "r__gdf1908559158_1"]]]]]]]
 cost none :any 7
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

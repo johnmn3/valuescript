@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/SENTINEL_CLASS_IDX
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:06103b23826531769c10bea5fe7997c27f64deba5d983c2aeabe64c8cf547edf 34
 module value value.wasm sha256:85ef6fadaa71f84a8747c702c2898cfc6f3dcc14d37bdc510d0c49041e65502e 480 kind=2
-module meta meta.wasm sha256:5939ece20304c2ec81374fe6360a6369df92070c867f5c38b42f727a13136546 730 kind=0
+module meta meta.wasm sha256:06e006b49321649292aee2bb111e94617a403f19b92df2f4466552897525dd2f 720 kind=0
 leaf value 0 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

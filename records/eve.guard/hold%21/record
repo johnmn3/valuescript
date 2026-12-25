@@ -2,7 +2,7 @@ vs-record 1
 name eve.guard/hold!
 source vendor/eve/src/eve/guard.clj
 span sha256:e837b9c62f48b175b374a640e6b098f0c7bb8d67356144a9dfe760b1efcc7779 352
-module meta meta.wasm sha256:f81f7d2627d5f396a7e12d20f992e8f880c1cbcf014b998b42c91ab808d5affb 988 kind=0
+module meta meta.wasm sha256:147b871c34bab29b3f0085a71c264bd1890123cffbdb5d1c95d2dfbe87cb0518 972 kind=0
 module fn fn.wasm sha256:aed293a0d883a77df7e28ba230b097a25cf101744ef1c93abbb4862d19f7afcd 1149 kind=1 arity=67
 leaf meta 0 "eve.guard/hold!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.guard/hold!" ["k" "acquire" "release"] [1 :let "when_let__0" [2 :any "op var"] [3 :if [4 :var "when_let__0"] [5 :let "ext" [6 :var "when_let__0"] [7 :any "op do"]] [8 :const nil]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,10 +2,13 @@ vs-record 1
 name eve.net.ed25519/A24
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:cdbf4b5c16b806f9027bdffafd43abcebb595b591e4abf9bc9854e63406c24bc 98
-module value value.wasm sha256:0658c35536dbc9996d4b4fc8422db69109b01bc0ce859a224c2973d0d811ba04 554 kind=2
-module meta meta.wasm sha256:3b6ad41d8a60f6688678fda20d54ae2598766e97b7ef955b50255b2bf3705232 756 kind=0
+module value value.wasm sha256:1a06e472d3a2cadc55eeaeebdafa0536c8170646f5208cf203d8e6ca5f009e8d 664 kind=2
+module meta meta.wasm sha256:9710e4a422b69e28e5c22935659402ba743652bf235e4cf59c15596db729fced 746 kind=0
 leaf value 0 "eve.net.ed25519/A24"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-ds-lit"
+leaf value 2 "vs.core/rt-ds-put"
+leaf value 3 "vs.core/rt-vec-ds"
+leaf value 4 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.ed25519/A24"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/A24" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

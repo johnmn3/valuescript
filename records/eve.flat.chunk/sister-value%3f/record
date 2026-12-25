@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/sister-value?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5543f6d8efb3df2c3bad12bee815b21d86f2f4c3c5d3a79f3b7ffb7c339a5a4f 228
-module meta meta.wasm sha256:61db41251717cf21e0e1da3b328a2d6785aed17f833dbe50e4d25dc06026cb63 808 kind=0
+module meta meta.wasm sha256:346c9bdacb4633b09a4bf10998af74e3f36d6f6bf5737baf134b59658aa4c3a8 791 kind=0
 module fn fn.wasm sha256:45428ab31b079d5fc82c0fc6b76e784d4b1997ab282ce3362c309a62ffd5abc7 1421 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sister-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/sister-value?" ["x"] [1 :call "vs.interop/instance-of?" [2 :any "no-axiom vs.core/prog-h-type-object"] [3 :var "x"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-summary-entry
 source src/vs/analyzer.vs
 span sha256:bb228b070a766cdd8eee83af36124dfd13c328d5ec19382851f0b492c499ea0d 975
-module fn fn.wasm sha256:cdfdd0da90c4ac1e30a72282d079392235dac22be4bb08939e2783037c800ca6 4120 kind=1
+module fn fn.wasm sha256:eb4b521567765840b744ea14a0d0e82f1738620819f268362b1d38c96366ad92 4213 kind=1
 leaf fn 0 "\x02:effect"
 leaf fn 1 "get"
 leaf fn 2 "\x02:own"
@@ -40,6 +40,9 @@ leaf fn 33 "borrowed"
 leaf fn 34 "consumed"
 leaf fn 35 "\x02:result"
 leaf fn 36 "vs.analyzer/eo-result-text-of"
+leaf fn 37 "vs.core/rt-ds-lit"
+leaf fn 38 "vs.core/rt-ds-put"
+leaf fn 39 "vs.core/rt-vec-ds"
 inline vs.analyzer/eo-label-bit
 inline vs.analyzer/eo-label-name
 inline vs.analyzer/eo-set-items
@@ -48,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-summary-entry" ["s"] [1 :let "eff" [2 :any "no-axiom get"] [3 :let "own" [4 :any "no-axiom get"] [5 :let "ls" [6 :any "no-axiom get"] [7 :let "cv" [8 :call "vs.analyzer/eo-set-items" [9 :any "no-axiom get"]] [10 :let "lv" [11 :any "no-axiom get"] [12 :let "ps" [13 :any "no-axiom get"] [14 :any "vector-items"]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

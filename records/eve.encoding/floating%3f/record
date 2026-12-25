@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/floating?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:aaf9db74c8221ee215f412aaeb2408aedfef649735f14d4caaf305a8b14b57cd 32
-module meta meta.wasm sha256:7040db9e34e9b88516068f89943a8d1d172d120148dbc7eb20f5c25b742bb2e1 736 kind=0
+module meta meta.wasm sha256:6a060a373250c9f3ef7641af126f54e55e677310944e1d1a9794f949f59968dc 720 kind=0
 module fn fn.wasm sha256:96e11f1d5e42d56363710475c59e9268c27d90e2c04a5160b3b0e88871d15030 447 kind=1 arity=65
 leaf meta 0 "eve.encoding/floating?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/floating?" ["v"] [1 :any "no-axiom vs.core/num-float?"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

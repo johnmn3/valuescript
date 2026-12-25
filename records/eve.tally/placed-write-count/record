@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/placed-write-count
 source vendor/eve/src/eve/tally.cljc
 span sha256:a0c77eee06963ee3d2605b2667a3500fac3d8542056911985379a995a9ee8ee7 250
-module meta meta.wasm sha256:726b50ac4f8df95c71764622cfd5d373b13e3d959e9d6ce3dd63d5d8a4137104 974 kind=0
+module meta meta.wasm sha256:d6b159a7ff677793a3bd14109e060f245e5de1a594ab9246ac83488c64bf6e86 957 kind=0
 module fn fn.wasm sha256:58941a736c63c1da8c4aa6cb72052346a7549fe57bd0946d42f082dbd7e98c08 472 kind=1 arity=64
 leaf meta 0 "eve.tally/placed-write-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/placed-write-count" [] [1 :any "no-axiom deref"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -3,7 +3,7 @@ name eve.deftype-proto.data/STATUS_RETIRED
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:cf6b093907059a187616cc31862646c1ada564200fb47ae91ad67ec9de3cbc39 30
 module value value.wasm sha256:879938fc08e056d9a7790d8308bd71c72e6b444a8c8b03e599a8cbe4e12865e1 475 kind=2
-module meta meta.wasm sha256:75cfd24fd5de5cda08933d92f845fc4cc8ba90989be6617c53ced7b962d65287 720 kind=0
+module meta meta.wasm sha256:cc5fd0c5b1c7d9c0e702beaef963a912fc9f3cc09f299b1e0189c7ed39ff6467 710 kind=0
 leaf value 0 "eve.deftype-proto.data/STATUS_RETIRED"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/STATUS_RETIRED"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/STATUS_RETIRED" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

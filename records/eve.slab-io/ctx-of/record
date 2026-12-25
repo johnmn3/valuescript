@@ -2,7 +2,7 @@ vs-record 1
 name eve.slab-io/ctx-of
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:2c16e2f083140daed5cb21fc27033743d533b2f52d58f012b1a342dd51a2a369 61
-module meta meta.wasm sha256:d58e88d1746028fb2b1b07401e3a42ef8e2f8681be6d325062bec37d237ffddd 788 kind=0
+module meta meta.wasm sha256:bb0711c314baca3e13356732f5445f7460a6ec7ddaa6c54b1d6ecbf7e71e8081 771 kind=0
 module fn fn.wasm sha256:adf2d168bd587dfcfa7a6598a5d78a67ba97ad0b417be4dbec284414f0afce4d 1299 kind=1 arity=65
 leaf meta 0 "eve.slab-io/ctx-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/ctx-of" ["h"] [1 :let "v__gdf949484956_0" [2 :let "v__gdf949484956_1" [3 :any "no-axiom deref"] [4 :let "i__gdf949484956_1" [5 :call "mmap/i32" [6 :op "+" ["box" "box"] [7 :var "h"] [8 :const 56]]] [9 :let "r__gdf949484956_1" [10 :any "no-axiom vs.core/rt-nth-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--nth--2"] [14 :var "r__gdf949484956_1"]]]]] [15 :let "i__gdf949484956_0" [16 :const 0] [17 :let "r__gdf949484956_0" [18 :any "no-axiom vs.core/rt-nth-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--nth--2"] [22 :var "r__gdf949484956_0"]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj.impl/row-value
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:387d00b08a890a9bc9588df66444bd6b39aad55195a95b043e416fb3bb753a1d 240
-module meta meta.wasm sha256:7b44788dbd41f992abe21517f53fbda27ac5ae9591c796f9a433b1e4e4ebe52d 887 kind=0
+module meta meta.wasm sha256:2583f4dbfd650b962447249d175b58462a2d41ee59443b6ffcdeb3c223467ee5 870 kind=0
 module fn fn.wasm sha256:8c1f06fef8aa43f4351a70c6fe637900e96fdeaf3ea3d46ff861e0f409353192 1893 kind=1 arity=68
 leaf meta 0 "eve.obj.impl/row-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj.impl/row-value" ["arr" "idx" "k" "not-found"] [1 :let "if_let__0" [2 :call "eve.obj.impl/column-of" [3 :var "arr"] [4 :var "k"]] [5 :if [6 :var "if_let__0"] [7 :let "col" [8 :var "if_let__0"] [9 :if [10 :let "and__0" [11 :any "no-axiom vs.core/num-ge"] [12 :if [13 :var "and__0"] [14 :any "op < on a non-number"] [15 :var "and__0"]]] [16 :call "eve.array/aget" [17 :var "col"] [18 :var "idx"]] [19 :var "not-found"]]] [20 :var "not-found"]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

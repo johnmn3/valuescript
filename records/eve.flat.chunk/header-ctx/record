@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/header-ctx
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:08e9e40c5e6ccb36626e859c1d9757440a51b8869948a56eb23bcf7c45d60bd0 3262
-module meta meta.wasm sha256:c694696acb57407163ca4f22c204f8ee9639721cc336d92d6f8d6a3fd37b30b5 997 kind=0
+module meta meta.wasm sha256:a9ddde240dd5f93ecb14ad2984ff838dd7ae16dabb9b552af55c1aaf7abf147d 980 kind=0
 module value value.wasm sha256:aa193cbde7eaf2d876c7e366bbd58547c80f13d3d6734f3640e0fc2c82cbf634 520 kind=2
-module meta.1 meta.1.wasm sha256:54f68a6b9e5617cb32b46a9f58d8a1993ee80a7687327b656fe9abbd58ebc878 702 kind=0
+module meta.1 meta.1.wasm sha256:54e6236d4d5d0294b3cf7047850534d69bbde68dc1ee34dbab1ff52729803704 692 kind=0
 module fn fn.wasm sha256:1d647ce5bafbba5c5d3a731fbbeabb46ce3dbe8ad2cade402ac279ed81a2c939 12660 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/header-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -114,4 +114,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/header-ctx" ["bs" "checked?"] [1 :let "b" [2 :if [3 :any "no-axiom some?"] [4 :call "eve.flat-io/chunk" [5 :var "bs"]] [6 :const nil]] [7 :let "n" [8 :if [9 :any "no-axiom some?"] [10 :call "eve.flat-io/chunk-len" [11 :var "b"]] [12 :const 0]] [13 :any "op do"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

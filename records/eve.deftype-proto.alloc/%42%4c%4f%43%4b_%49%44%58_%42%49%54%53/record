@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/BLOCK_IDX_BITS
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:aa8e6b9e8e5a9dc6c6b0067722fcc7eb7ad2fb0e298b9af21ffce56468bc60e0 31
 module value value.wasm sha256:f4d12d36b53bc6493bb70582f7e4632efa7d1fe3290b00c6a50a4598771de986 476 kind=2
-module meta meta.wasm sha256:4b906e634f56dc69515f4d7504a0025bccc95046f24c75e0606ddbebb92e7cdd 722 kind=0
+module meta meta.wasm sha256:f64c35fd5ff00f8d2fb7779b7313f91298acb14bb820f85a020327d5f0d8eab5 712 kind=0
 leaf value 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/BLOCK_IDX_BITS" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/agg-join-defs" ["a" "b"] [1 :let "na" [2 :any "no-axiom form-count"] [3 :let "nb" [4 :any "no-axiom form-count"] [5 :let "acc" [6 :call "vs.analyzer/f1-acc-from" [7 :var "a"] [8 :const 0] [9 :var "na"]] [10 :call "vs.analyzer/make-vector" [11 :loop [["i" [12 :const 0]] ["ac" [13 :var "acc"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.analyzer/reader-accum-push" [19 :var "ac"] [20 :any "no-axiom form-nth"]]] [21 :var "ac"]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

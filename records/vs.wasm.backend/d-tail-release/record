@@ -14,9 +14,9 @@ leaf fn 7 "vs.jit-wasm/w5-sc-depth"
 leaf fn 8 "vs.jit-wasm/w5-sc-loop-base"
 leaf fn 9 "vs.wasm.backend/d-sc-close-all"
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:or :nil t1] t2 t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-tail-release" ["cx" "env" "v" "rmt"] [1 :let "v'1" [2 :if [3 :any "no-axiom >="] [4 :call "vs.wasm.backend/d-rel-all" [5 :var "cx"] [6 :var "env"] [7 :call "vs.jit-wasm/w5-hold-marks" [8 :var "env"] [9 :call "vs.jit-wasm/w5-hold-loop-id" [10 :var "env"]] [11 :call "vs.jit-wasm/-vempty"]] [12 :var "v"] [13 :var "rmt"]] [14 :var "v"]] [15 :if [16 :call "vs.jit-wasm/w5-sc-on?" [17 :call "vs.wasm.backend/cx-mb" [18 :var "cx"]] [19 :var "env"]] [20 :call "vs.wasm.backend/d-sc-close-all" [21 :var "cx"] [22 :var "env"] [23 :call "vs.jit-wasm/w5-sc-depth" [24 :var "env"]] [25 :call "vs.jit-wasm/w5-sc-loop-base" [26 :var "env"]] [27 :var "v'1"] [28 :var "rmt"]] [29 :var "v'1"]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/hlen
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:f116290f060f553eef086315ab373427fc422a036b322b2be9f01136b5da0603 59
-module meta meta.wasm sha256:3958d58f9d96b291a833d4f91b3cc5d02523f362dc98941b626c40a7eaf388bc 785 kind=0
+module meta meta.wasm sha256:a1cd884e72d248b5fec3ca4a5c9f62fdca7602f8ee0488f528f18c576e27c518 768 kind=0
 module fn fn.wasm sha256:3cac00704799ebd5967a2a2641a4d475a5fd64da0be8b470d70be210aab26824 570 kind=1 arity=65
 leaf meta 0 "eve.flat-io/hlen"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/hlen" ["bs"] [1 :if [2 :any "no-axiom binary?"] [3 :any "count-receiver"] [4 :any "no-axiom alength"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -3,7 +3,7 @@ name eve.codec/TAG-BIGDEC
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:e6ba651b2b05efe357f262ee1cd5d22e1d1c8e097e2e2d14efe6162d0641c611 64
 module value value.wasm sha256:d6f90d04ded6e33b4586ab4d27022d8f276db660afba7c338dbef20aeac65274 485 kind=2
-module meta meta.wasm sha256:f385635105dff9995c0c04cef1b90458b18cb5c043c76cd0180b84a888d91dd2 711 kind=0
+module meta meta.wasm sha256:3af8e5091bc5d9dcb2e60311b32c19e74b31412f8a74d682c61865ba4094b056 701 kind=0
 leaf value 0 "eve.codec/TAG-BIGDEC"
 leaf value 1 "vs.core/num-ubyte"
 leaf value 2 "vs.core/rt-def-set!"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/TAG-BIGDEC" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/buf-bytes-out
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2dc64af84c2e881440a20402bf85029691c48173783ab3f3faf698039e6c46ae 151
-module meta meta.wasm sha256:e3e2050f261c036b113915867f0296446d4e9c7a0f5a0dac2653b42634685a81 911 kind=0
+module meta meta.wasm sha256:5f4d3f0b7876df19d914a6cd0ed12a3d7e3e21acb55af2a31582ae2fd63383db 894 kind=0
 module fn fn.wasm sha256:50e968df9c5afd01a48f0f7f39479c51353b23add086f0baa4f3d49591a0187a 1971 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/buf-bytes-out"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/buf-bytes-out" ["w"] [1 :call "eve.flat-io/chunk-bytes" [2 :call "eve.flat-io/buf-chunk" [3 :var "w"] [4 :call "eve.flat-io/buf-pos" [5 :var "w"]]]]]
 cost none :callee 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

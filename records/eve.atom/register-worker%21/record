@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/register-worker!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2fcd27a847db553682045d4858ff99df26f5a52074d55a9bb19ebcb4b37d9dd9 156
-module meta meta.wasm sha256:9969598ace86906026199726bf2d81f2e2591b680bd00424a72b61fb1b812f26 766 kind=0
+module meta meta.wasm sha256:b79c2c8ec0acb9cabc176a0519b28bd7d704989d84182638e2cc5e462b0f543e 749 kind=0
 module fn fn.wasm sha256:d0052450e3e3ff634fe8f95b747f219bcb4cd71d2d3315c2b053d854aaff0caa 4016 kind=1 arity=66
 leaf meta 0 "eve.atom/register-worker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/register-worker!" ["env" "_worker-id"] [1 :let "root-r" [2 :let "r__gdf1697093249_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1697093249_0"]]] [8 :let "slot" [9 :call "eve.atom/mmap-claim-slot!" [10 :var "root-r"]] [11 :any "op do"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

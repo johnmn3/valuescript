@@ -2,8 +2,8 @@ vs-record 1
 name eve.types/bind-names
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:ae1938b5a2d74ea01036f34a557a944c1941f98fab01a0627b4723b090ff7736 477
-module meta meta.wasm sha256:d4f2d92011ca3fa4faa63bb6290668372fea5da6feaf67849a91e091ff3929a1 902 kind=0
-module fn fn.wasm sha256:b81358129e2514ce0e89ecc535728159859b0e13dd37e7121e880061a5cd0cf6 933 kind=1 arity=65
+module meta meta.wasm sha256:20086bc84523700921d965f7d37340708e369636e1dbcc8c51972c1d79032347 885 kind=0
+module fn fn.wasm sha256:132e6ebcf89b328fa9c4e0a405e2d0d19e87f2f046eb67b3fdf25e4487770697 957 kind=1 arity=65
 leaf meta 0 "eve.types/bind-names"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,15 +24,16 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "symbol?"
 leaf fn 1 "name"
-leaf fn 2 "vector?"
-leaf fn 3 "eve.types/bind-names"
-leaf fn 4 "make-fn-value"
-leaf fn 5 "mapcat"
-leaf fn 6 "map?"
-leaf fn 7 "clo-230078207e709044"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "vector?"
+leaf fn 4 "eve.types/bind-names"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "mapcat"
+leaf fn 7 "map?"
+leaf fn 8 "clo-230078207e709044"
 type 1 [:fn [[:nil] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.types/bind-names" ["b"] [1 :if [2 :any "no-axiom symbol?"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vector?"] [6 :any "no-axiom mapcat"] [7 :if [8 :any "no-axiom map?"] [9 :any "no-axiom mapcat"] [10 :op "vector" []]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

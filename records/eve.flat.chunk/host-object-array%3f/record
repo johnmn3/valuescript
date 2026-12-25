@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/host-object-array?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eb3fec679f041955e8083ac8406e424e8459b35c9ba501f844fb36fe07324e0e 631
-module meta meta.wasm sha256:efcd83d5f17a716ded4178d3cbf2fe91d5accec478ff152ebcee3d61d06da364 1056 kind=0
+module meta meta.wasm sha256:9622e62e079778fee5b45593fb3819577d1462d9aa733fd299248b626f295ecc 1039 kind=0
 module fn fn.wasm sha256:e8bcdfd1c206ce35f74a49d0be011cc81fecc1dfc590fa4e7173b70dd008f54d 1417 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/host-object-array?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/host-object-array?" ["x"] [1 :call "vs.interop/instance-of?" [2 :any "op var"] [3 :var "x"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

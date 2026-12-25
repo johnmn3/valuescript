@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.sister/thaw
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3bfb46ab97bd31dbda27b4b7ae5f590c48fa1fd6e6fe831dca3e4ccfea93110e 242
-module meta meta.wasm sha256:c15a71b19f8da3a3d4d90357f58f6eb2d2a37dab4153496aa898352ad04ede67 933 kind=0
+module meta meta.wasm sha256:250e5d1290485736affa9a41db4a4b7cda35cde59dd5305721ccdd845f03deef 917 kind=0
 module fn fn.wasm sha256:893fa112edc7b3e4d20cc549daeeadafa36b540791dc5bf35825352a999f6499 3338 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/thaw"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -74,4 +74,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/thaw" ["x"] [1 :if [2 :call "eve.flat.sister/IFreezeThaw--vs-sat?" [3 :var "x"]] [4 :call "eve.flat.sister/-thaw" [5 :var "x"]] [6 :call "eve.flat.sister/thaw-instance" [7 :var "x"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

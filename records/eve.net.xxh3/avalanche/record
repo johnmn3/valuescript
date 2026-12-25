@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/avalanche
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:fd4133528ff00fce606fc18a562901cff4cc74c78dac470732f2a7121f424fa9 117
-module meta meta.wasm sha256:a8e1056585d94cbd328474b48166f1a1026d2c6eacb49ac6255f119a77533c8d 840 kind=0
-module fn fn.wasm sha256:2bc7c0c4fb5932f8c4b07e1e401602ba5f4d2ddefa9f5a72f700e8433a4fc9aa 4264 kind=1 arity=65
+module meta meta.wasm sha256:5df7ea9db770529ad0e31c351e72f057f622bacaca28925c9421416e7a5cf108 823 kind=0
+module fn fn.wasm sha256:1e108e546f56f12b77907397ddd395d87ebb4f16c69782655ab94331dc4ab7c6 4260 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/avalanche"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/avalanche" ["h"] [1 :let "h'1" [2 :call "eve.net.u64/xor" [3 :var "h"] [4 :call "eve.net.u64/shr" [5 :var "h"] [6 :const 37]]] [7 :let "h'2" [8 :call "eve.net.u64/mul" [9 :var "h'1"] [10 :any "op var"]] [11 :call "eve.net.u64/xor" [12 :var "h'2"] [13 :call "eve.net.u64/shr" [14 :var "h'2"] [15 :const 32]]]]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

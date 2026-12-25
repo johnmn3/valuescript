@@ -3,7 +3,7 @@ name eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:a3447165b0ca81cb7e022506afcf61df818481cbf38f2820219d7a667aeb4633 37
 module value value.wasm sha256:727d3be884312debde905ef714e547dfa7fc0f7a8111c9a02b6efb9633c7df05 484 kind=2
-module meta meta.wasm sha256:6fa961dd9341bc7d4be2ded7c6ff7427d8864c82b773b8de7bf2faa18a5b9185 738 kind=0
+module meta meta.wasm sha256:1ab2dd1d1984139bea767bc6c99bffa886126990614af5cbb19fc688c30ce391 728 kind=0
 leaf value 0 "eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

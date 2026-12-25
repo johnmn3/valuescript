@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/list-seq
 source vendor/eve/src/eve/list.cljc
 span sha256:61799815771d1b6e1816f2efd739d4cb043d80a7e55fff7aad8159d81ecb82fb 704
-module meta meta.wasm sha256:ba140da6267992b1fe57b2a8dd8e26f14d210fa525fd45de03a356656cd6549d 1348 kind=0
+module meta meta.wasm sha256:e98fde482461d86cecc0e810e61e2cf1eaecd79dff8064d3b69d821bd8fe049b 1331 kind=0
 module fn fn.wasm sha256:78bdd1c3003e8999c866563b16ec750c8e7d63700c156ba7b91ab30e42ff8153 930 kind=1 arity=67
 leaf meta 0 "eve.list/list-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/list-seq" ["sio" "off" "remaining"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-pos?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :any "no-axiom lazy-seq*"] [9 :const nil]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

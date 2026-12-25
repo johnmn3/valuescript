@@ -3,7 +3,7 @@ name vs.core/prog-h-take-async-wasm
 source src/vs/core.vs
 span sha256:ce3b4e7c18e66ca079235d5d0176e13190437c44c1458ef05b3161c92a279b65 322
 module fn fn.wasm sha256:b0c057811677069c0e17b93f87b8c5a2e507560b1a0cda787e2ca248a934ab7c 526 kind=1
-module clo-2b6d4f732f6e9c28 clo-2b6d4f732f6e9c28.wasm sha256:b6c11418d2953252ca052f79ed942d5197c8f69f687d46bd08dc12c23d8130fa 942 kind=1 cid=clo-2b6d4f732f6e9c28 capc=2 argc=0
+module clo-2b6d4f732f6e9c28 clo-2b6d4f732f6e9c28.wasm sha256:ea60e4add8ab7f01d2e29c91356f54dbbbfb241f778f0f40c6b22071ce31e955 964 kind=1 cid=clo-2b6d4f732f6e9c28 capc=2 argc=0
 leaf fn 0 "clo-2b6d4f732f6e9c28"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "\x02:vs-type"
@@ -20,6 +20,7 @@ leaf clo-2b6d4f732f6e9c28 6 "vs.core/prog-h-future-deref"
 leaf clo-2b6d4f732f6e9c28 7 "vs.core/rt-nil?"
 leaf clo-2b6d4f732f6e9c28 8 "vs.core/rt-seqat"
 leaf clo-2b6d4f732f6e9c28 9 "vs.core/prog-h-take-async-wasm"
+leaf clo-2b6d4f732f6e9c28 10 "vs.core/rt-vec-lit"
 inline vs.core/prog-h-aiter
 inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-async-step
@@ -29,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-take-async-wasm" ["n" "coll"] [1 :any "no-axiom vs.core/prog-h-aiter"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

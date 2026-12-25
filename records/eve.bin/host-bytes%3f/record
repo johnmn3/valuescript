@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/host-bytes?
 source vendor/eve/src/eve/bin.cljc
 span sha256:37c3a316a1a284e5accf94655890d5195800f1b4a1c62f4dbb3326715449cead 77
-module meta meta.wasm sha256:50ef837d46d2d7c36b604254a0bbd4f49d48849e3d2418fe269318464d0da242 790 kind=0
+module meta meta.wasm sha256:011e0bb8e9d0bafcaaf3f65384be212bc5f609a50eb667c15e9341c4768c66fe 773 kind=0
 module fn fn.wasm sha256:e57a97b6397f0f54ab11bb76cecb06726b5a37fde6eb2753e2b801068dcb1b2c 631 kind=1 arity=65
 leaf meta 0 "eve.bin/host-bytes?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/host-bytes?" ["x"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom identical?"] [6 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

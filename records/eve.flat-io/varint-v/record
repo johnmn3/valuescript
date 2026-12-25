@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/varint-v
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:03f91efff596492eaf2c7dbc925959c8117afa3008f5b57a66dd5950317f5021 284
-module meta meta.wasm sha256:09a42683c367b70459ae3f49c8bd1d31270b091a27a418e51ec685c1b4d80e31 861 kind=0
+module meta meta.wasm sha256:27179927313681f0299e369c393930203340f6e8e15fef957f7c84f6b69d0120 845 kind=0
 module fn fn.wasm sha256:17940e62a130cfc28412a71a8494dd6486d6e491497bd4fc1309e628a4ea9de5 1887 kind=1 arity=66
 leaf meta 0 "eve.flat-io/varint-v"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/varint-v" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]] ["sh" [3 :const 0]] ["v" [4 :const 0]]] [5 :let "x" [6 :call "eve.flat-io/u8" [7 :var "c"] [8 :var "i'1"]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "x"] [12 :const 128]] [13 :op "bit-or" ["raw" "raw"] [14 :var "v"] [15 :any "no-axiom vs.core/num-shl"]] [16 :recur [17 :op "inc" ["raw"] [18 :var "i'1"]] [19 :op "+" ["raw" "raw"] [20 :var "sh"] [21 :const 7]] [22 :op "bit-or" ["raw" "raw"] [23 :var "v"] [24 :any "no-axiom vs.core/num-shl"]]]]]]]
 cost none :callee 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

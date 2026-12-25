@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zl-shadowed?" ["f"] [1 :let "names" [2 :call "vs.analyzer/make-vector" [3 :loop [["i" [4 :const 2]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/h8-vec-names" [11 :any "no-axiom form-nth"] [12 :var "acc"]]] [13 :var "acc"]]]] [14 :let "or__0" [15 :call "vs.analyzer/h8-has?" [16 :var "names"] [17 :const :other]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :call "vs.analyzer/h8-has?" [23 :var "names"] [24 :const :other]] [25 :if [26 :var "or__1"] [27 :var "or__1"] [28 :call "vs.analyzer/h8-has?" [29 :var "names"] [30 :const :other]]]]]]]]
 cost none :callee 5
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

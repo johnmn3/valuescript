@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-arities-at
 source src/vs/analyzer.vs
 span sha256:6640cd32d849696c3cc71c3c5d01bfd6d62db5c030a40415698c4a5eabe8c042 494
-module fn fn.wasm sha256:55bce917468c3a782fe7d36f40a3f9b655b2560592bb76a53382d96dd596edd8 1994 kind=1
+module fn fn.wasm sha256:624117f34bc0ab02c5f3a8a14b293851b262747e4e8db7af082cad509b6ab1b2 1986 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "less-than"
 leaf fn 2 "js-nth"
@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-arities-at" ["x" "i"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom not"] [5 :op "vector" []] [6 :if [7 :any "no-axiom form-vector?"] [8 :any "vector-items"] [9 :loop [["k" [10 :var "i"]] ["out" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :let "a" [15 :any "no-axiom form-nth"] [16 :recur [17 :any "no-axiom +"] [18 :if [19 :if [20 :any "no-axiom form-list?"] [21 :if [22 :any "no-axiom >"] [23 :any "no-axiom form-vector?"] [24 :const :other]] [25 :const :other]] [26 :op "conj" ["any" "any"] [27 :var "out"] [28 :any "vector-items"]] [29 :var "out"]]]] [30 :var "out"]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/sio-read-expr
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:b7e435f6f6076665e63b1dd1cf8fa0343c36245b26b9c7801a8155988d2f0474 2683
-module meta meta.wasm sha256:72b1757893459310b0427fcafbb4086f86a6b6201b05718800235face0332ea9 1487 kind=0
-module fn fn.wasm sha256:7dfafd5d0a1f4598a985eacfd76970d025f2f2cf82844fb1b46b4626457f3b54 3699 kind=1 arity=67
+module meta meta.wasm sha256:4725f75cda1eb3bed711c050ed1e27663108ef76d353c38f54009d95d48315be 1471 kind=0
+module fn fn.wasm sha256:57778a20292a2211e086ceba2c247f8261b7e0d127ffedf373c235f71cee0b4e 3713 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.vocab/sio-read-expr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,37 +41,38 @@ leaf fn 11 "\x01b__jvm"
 leaf fn 12 "\x01eve.slab-io\x00read-u8"
 leaf fn 13 "\x01sio__"
 leaf fn 14 "list"
-leaf fn 15 "\x01if"
-leaf fn 16 "\x01>"
-leaf fn 17 "\x01-"
-leaf fn 18 "\x02:uint8"
-leaf fn 19 "\x02:int16"
-leaf fn 20 "\x01v__jvm"
-leaf fn 21 "\x01eve.slab-io\x00read-u16"
-leaf fn 22 "\x02:uint16"
-leaf fn 23 "\x02:int32"
-leaf fn 24 "\x02:mutable"
-leaf fn 25 "\x02:volatile-mutable"
-leaf fn 26 "set"
-leaf fn 27 "\x01eve.slab-io\x00read-i32"
-leaf fn 28 "\x01eve.deftype-proto.alloc\x00node-i32"
-leaf fn 29 "\x02:uint32"
-leaf fn 30 "\x01bit-and"
-leaf fn 31 "\x01long"
-leaf fn 32 "vs.core/rt-lng-bits"
-leaf fn 33 "\x02:float32"
-leaf fn 34 "\x01Float\x00intBitsToFloat"
-leaf fn 35 "\x01int"
-leaf fn 36 "\x02:float64"
-leaf fn 37 "\x01lo__jvm"
-leaf fn 38 "\x01hi__jvm"
-leaf fn 39 "vs.core/num-add"
-leaf fn 40 "\x01Double\x00longBitsToDouble"
-leaf fn 41 "\x01bit-or"
-leaf fn 42 "\x01bit-shift-left"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "\x01if"
+leaf fn 17 "\x01>"
+leaf fn 18 "\x01-"
+leaf fn 19 "\x02:uint8"
+leaf fn 20 "\x02:int16"
+leaf fn 21 "\x01v__jvm"
+leaf fn 22 "\x01eve.slab-io\x00read-u16"
+leaf fn 23 "\x02:uint16"
+leaf fn 24 "\x02:int32"
+leaf fn 25 "\x02:mutable"
+leaf fn 26 "\x02:volatile-mutable"
+leaf fn 27 "set"
+leaf fn 28 "\x01eve.slab-io\x00read-i32"
+leaf fn 29 "\x01eve.deftype-proto.alloc\x00node-i32"
+leaf fn 30 "\x02:uint32"
+leaf fn 31 "\x01bit-and"
+leaf fn 32 "\x01long"
+leaf fn 33 "vs.core/rt-lng-bits"
+leaf fn 34 "\x02:float32"
+leaf fn 35 "\x01Float\x00intBitsToFloat"
+leaf fn 36 "\x01int"
+leaf fn 37 "\x02:float64"
+leaf fn 38 "\x01lo__jvm"
+leaf fn 39 "\x01hi__jvm"
+leaf fn 40 "vs.core/num-add"
+leaf fn 41 "\x01Double\x00longBitsToDouble"
+leaf fn 42 "\x01bit-or"
+leaf fn 43 "\x01bit-shift-left"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t1 [:key :mutability] t2] [:Get t1 [:key :type-class] t3] [:Get t1 [:key :type-hint] t4] [:Join [:map :keyword t5] t0 t1] [:Seqable t0 [:tuple :keyword t5]]] [:fn [[t0 :string :string] [:list :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.vocab/sio-read-expr" ["p__0" "offset-sym" "field-offset"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "type-hint" [9 :let "r__gdf1232872229_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1232872229_0"]]] [15 :let "type-class" [16 :let "r__gdf1232872229_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1232872229_1"]]] [22 :let "mutability" [23 :let "r__gdf1232872229_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf1232872229_2"]]] [29 :let "case__0" [30 :var "type-class"] [31 :if [32 :any "no-axiom vs.core/num-equals"] [33 :let "case__0'1" [34 :var "type-hint"] [35 :if [36 :any "no-axiom vs.core/num-equals"] [37 :any "no-axiom list"] [38 :if [39 :any "no-axiom vs.core/num-equals"] [40 :any "no-axiom list"] [41 :if [42 :any "no-axiom vs.core/num-equals"] [43 :any "no-axiom list"] [44 :if [45 :any "no-axiom vs.core/num-equals"] [46 :any "no-axiom list"] [47 :if [48 :any "no-axiom vs.core/num-equals"] [49 :any "no-axiom list"] [50 :if [51 :any "no-axiom vs.core/num-equals"] [52 :any "no-axiom list"] [53 :if [54 :any "no-axiom vs.core/num-equals"] [55 :any "no-axiom list"] [56 :if [57 :any "no-axiom vs.core/num-equals"] [58 :any "no-axiom list"] [59 :any "no-axiom list"]]]]]]]]]] [60 :any "no-axiom list"]]]]]]]]]
 cost none :any 5
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -7,7 +7,7 @@ module value value.wasm sha256:47a255708108f66840cf0fca08775afccd48d2f7e1cc58ac4
 module meta meta.wasm sha256:f11f79fac0d7142a7a905b3e1b912566373fcc16e96701f363693c80aa48f6ff 505 kind=0
 module meta.1 meta.1.wasm sha256:e660fa8b5759ca66d3d952f782f8e89e8f4cd4979629ef7eb5de0a9d4c62bebd 602 kind=0
 module meta.2 meta.2.wasm sha256:e1083ed9c805e40e64a0916faef65c29b1c270d1194e9c362d802d9bc5178a5e 554 kind=0
-module meta.3 meta.3.wasm sha256:081e69b244098123845bd4fe85d8f24a7ba6d5a634f7064ec29452a457cc5f70 751 kind=0
+module meta.3 meta.3.wasm sha256:0ea522b12fd5c8835d3cde2c85128d04fcd2d5db3dbee905339a3a1ffa816bb5 735 kind=0
 leaf value 0 "eve.deftype-proto.data/IsEve--vs-t--eve?"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/IsEve--vs-t--eve?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

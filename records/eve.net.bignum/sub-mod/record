@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/sub-mod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:2db5fd3af52915fac3f2ae853c29547698a9ed8df3f71370b7a35bc90e6fd9af 93
-module meta meta.wasm sha256:10672420e87e529ff3e41c99991ee86f803600c736e1bcd1037643fdedca2374 873 kind=0
+module meta meta.wasm sha256:82af9bb1d24ff801782f03b8d2cff643c0a48f372a9fc03bce29dc08c6b32d4a 856 kind=0
 module fn fn.wasm sha256:aef28c7913bb809cca3ab8f4ca976d6a6e3817c40193d94310029bbba8ba114f 5341 kind=1 arity=67
 leaf meta 0 "eve.net.bignum/sub-mod"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -61,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/sub-mod" ["x" "y" "p"] [1 :if [2 :any "no-axiom vs.core/num-neg?"] [3 :call "eve.net.bignum/sub" [4 :call "eve.net.bignum/add" [5 :var "x"] [6 :var "p"]] [7 :var "y"]] [8 :call "eve.net.bignum/sub" [9 :var "x"] [10 :var "y"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

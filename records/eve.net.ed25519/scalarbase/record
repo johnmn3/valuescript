@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/scalarbase
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:7c32254662e9dd65715141e76f480736f62f2f423870d9545f26b3b374247158 68
-module meta meta.wasm sha256:a4ea546c3d1c22d53d389010e75e5ad86478b3f6b97007f721654a41976a66da 798 kind=0
-module fn fn.wasm sha256:114b1afb9135ea4fde192ddd1a120348c0802fca88fb611e032e388bf43950d0 616 kind=1 arity=65
+module meta meta.wasm sha256:16a4ecb27790954ae74248569cd8e4aa212c5bd141a7a3f36deda67d539f90be 782 kind=0
+module fn fn.wasm sha256:f765801f21c247564f1ab63bc9005029e68f4c33fb89ebd2eaa3af80de9c39dd 634 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/scalarbase"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,11 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "eve.net.ed25519/BY"
 leaf fn 3 "eve.net.ed25519/gf1"
 leaf fn 4 "eve.net.ed25519/fmul"
-leaf fn 5 "eve.net.ed25519/scalarmult"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "eve.net.ed25519/scalarmult"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "mapv" 3]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.ed25519/scalarbase" ["s"] [1 :call "eve.net.ed25519/scalarmult" [2 :any "vector-items"] [3 :var "s"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

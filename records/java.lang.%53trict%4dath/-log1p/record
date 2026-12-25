@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/-log1p
 source src/java/lang/StrictMath.vs
 span sha256:101d1b5b189484cb2245a49404c8179b240a61c7c437a0311a08128313f81ede 2209
-module fn fn.wasm sha256:143f1f53cfd7bdc58b94685da0529dd9677ef127a691db405940cd4e658866bd 6256 kind=1 arity=65
+module fn fn.wasm sha256:3bf405cd6eb03d308810f4f5533cf055e2cc4d51c6019fa76136e71566e8bb20 6238 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "values-equal"
@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.StrictMath/-log1p" ["x"] [1 :let "hx" [2 :call "java.lang.StrictMath/-hi" [3 :var "x"]] [4 :let "ax" [5 :any "no-axiom bit-and"] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :any "no-axiom >="] [12 :var "and__0"]]] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :const :other]] [17 :if [18 :let "and__0'1" [19 :any "no-axiom <"] [20 :if [21 :var "and__0'1"] [22 :any "no-axiom <"] [23 :var "and__0'1"]]] [24 :if [25 :any "no-axiom <"] [26 :var "x"] [27 :any "no-axiom -"]] [28 :if [29 :any "no-axiom >="] [30 :var "x"] [31 :let "small" [32 :let "and__0'2" [33 :any "no-axiom <"] [34 :if [35 :var "and__0'2"] [36 :let "or__0" [37 :any "no-axiom >"] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :any "no-axiom <="]]] [42 :var "and__0'2"]]] [43 :let "st" [44 :if [45 :var "small"] [46 :any "vector-items"] [47 :let "bigx" [48 :any "no-axiom >="] [49 :let "u" [50 :if [51 :var "bigx"] [52 :var "x"] [53 :any "no-axiom +"]] [54 :let "em" [55 :call "java.lang.StrictMath/-bexp" [56 :var "u"]] [57 :let "k" [58 :any "no-axiom nth"] [59 :let "c" [60 :if [61 :var "bigx"] [62 :const :other] [63 :call "/" [64 :if [65 :any "no-axiom >"] [66 :any "no-axiom -"] [67 :any "no-axiom -"]] [68 :var "u"]]] [69 :let "hu" [70 :any "no-axiom quot"] [71 :if [72 :any "no-axiom <"] [73 :any "vector-items"] [74 :any "vector-items"]]]]]]]]] [75 :let "k'1" [76 :any "no-axiom nth"] [77 :let "c'1" [78 :any "no-axiom nth"] [79 :let "f" [80 :any "no-axiom nth"] [81 :let "hu'1" [82 :any "no-axiom nth"] [83 :let "hfsq" [84 :any "no-axiom *"] [85 :if [86 :any "no-axiom ="] [87 :if [88 :any "no-axiom ="] [89 :if [90 :any "no-axiom ="] [91 :const :other] [92 :let "c'2" [93 :any "no-axiom +"] [94 :any "no-axiom +"]]] [95 :let "r" [96 :any "no-axiom *"] [97 :if [98 :any "no-axiom ="] [99 :any "no-axiom -"] [100 :any "no-axiom -"]]]] [101 :let "s" [102 :call "/" [103 :var "f"] [104 :any "no-axiom +"]] [105 :let "z" [106 :any "no-axiom *"] [107 :let "r'1" [108 :any "no-axiom *"] [109 :if [110 :any "no-axiom ="] [111 :any "no-axiom -"] [112 :any "no-axiom -"]]]]]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

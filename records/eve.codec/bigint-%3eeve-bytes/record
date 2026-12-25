@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/bigint->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:488d1bfe5eaaceed0db500f656649da2870f4a7d7841a013dd202ab26507d4c0 224
-module meta meta.wasm sha256:3ed9daef8500a778b5cb8d83ffbd27c4c7cfabf7111f047d95d1365f6b2d94a2 920 kind=0
+module meta meta.wasm sha256:d905cf80b82d23ef723626b87672d4000ff27d55ba8e2c6fc3b3b92abc2405c8 903 kind=0
 module fn fn.wasm sha256:21db946420eb111154ec68cf623424333228c31eedf1904e07d9b73661bd823d 2627 kind=1 arity=65
 leaf meta 0 "eve.codec/bigint->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/bigint->eve-bytes" ["n"] [1 :let "bs" [2 :call "eve.encoding/integer->twos" [3 :var "n"]] [4 :let "b" [5 :call "eve.codec/tagged" [6 :any "op var"] [7 :op "+" ["box" "box"] [8 :const 7] [9 :op "count" ["any"] [10 :var "bs"]]]] [11 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

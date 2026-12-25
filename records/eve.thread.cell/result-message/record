@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/result-message
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:fed16a2a0ad95d0e959bb360185f226ade23c2c677a89e5f99bd7e4d06730c77 170
-module meta meta.wasm sha256:048f000f93f01b2c3be9b36b1e32bf3b5aa4d9568ee3d5f3c9371ce180d1179a 855 kind=0
-module fn fn.wasm sha256:37c10627fbf4239a4187ef39a4d35485dea957a37d96111054cdf4a9acb25d3f 979 kind=1 arity=68
+module meta meta.wasm sha256:de4a26a336c529893e3265a80e04a4364d0f5e53c9e7fa7941a2d1ff71fd6a87 839 kind=0
+module fn fn.wasm sha256:810e0f9848a0344acefa1d23d5807c989bebdcbfc33782c86394fc39fe39daf3 1056 kind=1 arity=68
 leaf meta 0 "eve.thread.cell/result-message"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,21 +28,24 @@ leaf fn 1 "\x02:result"
 leaf fn 2 "\x02:id"
 leaf fn 3 "\x02:token"
 leaf fn 4 "\x02:ok"
-leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "\x02:value"
-leaf fn 7 "assoc"
-leaf fn 8 "\x02:error"
-leaf fn 9 "\x02:class"
-leaf fn 10 "vs.interop/type-of"
-leaf fn 11 "str"
-leaf fn 12 "\x02:message"
-leaf fn 13 "ex-message"
-leaf fn 14 "\x02:data"
-leaf fn 15 "ex-data"
+leaf fn 5 "vs.core/rt-ds-lit"
+leaf fn 6 "vs.core/rt-ds-put"
+leaf fn 7 "vs.core/rt-kvmap-ds"
+leaf fn 8 "\x02:value"
+leaf fn 9 "assoc"
+leaf fn 10 "\x02:error"
+leaf fn 11 "\x02:class"
+leaf fn 12 "vs.interop/type-of"
+leaf fn 13 "str"
+leaf fn 14 "\x02:message"
+leaf fn 15 "ex-message"
+leaf fn 16 "\x02:data"
+leaf fn 17 "ex-data"
+leaf fn 18 "vs.core/rt-kvmap-own"
 inline eve.thread-host/error-data
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/result-message" ["id" "token" "ok?" "v"] [1 :let "m" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :if [4 :var "ok?"] [5 :any "no-axiom assoc"] [6 :any "no-axiom assoc"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

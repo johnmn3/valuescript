@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/count
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:79882fcf1e52f5c26eeaba499482c05e102c668cfe3fee3327910993732599e6 33
-module meta meta.wasm sha256:de4bfdda96403eb75e3f33ad2b5afc4610d3c078cb186cc69628f424dc092f6e 720 kind=0
+module meta meta.wasm sha256:737d3e16956ca2df6a1cd30a49db95e43141e936237a327ff357f304292aa7e5 704 kind=0
 module value value.wasm sha256:a4ab1e4158ee8a009c5a02f4ab2ba7241f24bf1d72e7cd75792f0bf4c0d91a14 506 kind=2
-module meta.1 meta.1.wasm sha256:ac1188d77a55c82fef5c77ff5a0b2e0cb0ad1afa3b4284ec58b05a152451b1c1 677 kind=0
+module meta.1 meta.1.wasm sha256:a267604f15f96c114d7211803eb88ce28ccc5e5d0185ff870082a0e63836d74a 667 kind=0
 module fn fn.wasm sha256:f49bd6643a11f652185e1420dc1b12523d5633e18b9086fb3ecaee28cca67466 487 kind=1 arity=65
 leaf meta 0 "eve.core/count"
 leaf meta 1 "vs.core/rt-var-of"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/count" ["coll"] [1 :call "eve.core/-count" [2 :var "coll"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

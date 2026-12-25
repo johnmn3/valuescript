@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/write!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c6f523b5021bc00220366051a3d2b9bb1e53c76027f9bfa430387970c18dd7e5 93
-module meta meta.wasm sha256:dcffc67685f0dcf09f4d116a88d636e4b6f24ab8e7cb69b667e377839dbd8395 838 kind=0
+module meta meta.wasm sha256:a9fb8d9395e6f5a51065b7eb9ab6d9c1cf964100583b5bb294fcc187565cf19a 822 kind=0
 module fn fn.wasm sha256:a00fd6604b9a6cc63af446bcf72ccb8ed61fb11fe441b8418466128697b37a32 501 kind=1 arity=66
 leaf meta 0 "eve.encoding/write!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/write!" ["w" "s"] [1 :call "vs.interop/invoke" [2 :var "w"] [3 :const :other] [4 :any "no-axiom str"]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

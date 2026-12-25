@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/refuse
 source src/vs/toolchain/meter.vs
 span sha256:84f136b87fc56f5c9d3bb982a5e5e38b4b02ceeffa01ca56c56442a844a8abe8 120
-module fn fn.wasm sha256:f1bd81f80fc32cc53d9131524c6959dcdf32c9b9a3a50cef342f198d0fed632a 494 kind=1
+module fn fn.wasm sha256:e30719912250de0ba5745eca0c2902dfc8671e85fc994f972ba291524bbde628 488 kind=1
 leaf fn 0 "vs.toolchain.meter: "
 leaf fn 1 "str"
 leaf fn 2 "\x02:vs.meter/refused"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.toolchain.meter/refuse" ["why" "data"] [1 :any "op throw"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

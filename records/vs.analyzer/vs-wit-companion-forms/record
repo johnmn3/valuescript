@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-wit-companion-forms" ["iface"] [1 :let "mk-list" [2 :fn []] [3 :let "mk-vec" [4 :fn []] [5 :let "sym-fn" [6 :fn []] [7 :let "out" [8 :call "vs.analyzer/reader-accum-new"] [9 :let "types" [10 :call "vs.analyzer/wit-types" [11 :var "iface"]] [12 :let "ntypes" [13 :if [14 :any "no-axiom nil?"] [15 :const 0] [16 :any "no-axiom form-count"]] [17 :let "fns" [18 :call "vs.analyzer/wit-functions" [19 :var "iface"]] [20 :any "op do"]]]]]]]]]
 cost none :callee 8
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

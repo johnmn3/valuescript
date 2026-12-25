@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-auto-walk-range" ["form" "k" "n" "parallel?"] [1 :call "vs.macros/-make-vector" [2 :loop [["j" [3 :var "k"]] ["acc" [4 :call "vs.macros/-acc0"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.macros/-acc-push" [10 :var "acc"] [11 :call "vs.macros/auto-walk-form" [12 :call "vs.macros/-fnth" [13 :var "form"] [14 :var "j"]] [15 :var "parallel?"]]]] [16 :var "acc"]]]]]
 cost none :callee 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,11 +2,14 @@ vs-record 1
 name eve.net.sha256/H0
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:f3b6d014126473ebfe59c0dd0e9b9248d70a7ae283763f2d28156610f4204573 110
-module value value.wasm sha256:f334689817d2908979725e596b2d76cb51c8d12e65391f23c958df2cc73b9c0a 583 kind=2
-module meta meta.wasm sha256:66301f54be881ec1a1f2eaa47a40a9a5bc8113227e6aa56aa58d6acf3852c34e 682 kind=0
+module value value.wasm sha256:bac8cb066198835bff0be12bd4f99194a75818a75b724fc40e497a639e611784 677 kind=2
+module meta meta.wasm sha256:2aaec81fcad7854be1341c68217c1baec81c37d507d93a6d5ec515319f169879 672 kind=0
 leaf value 0 "eve.net.sha256/H0"
 leaf value 1 "vs.core/rt-lng-bits"
-leaf value 2 "vs.core/rt-def-set!"
+leaf value 2 "vs.core/rt-ds-lit"
+leaf value 3 "vs.core/rt-ds-put"
+leaf value 4 "vs.core/rt-vec-ds"
+leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.sha256/H0"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.sha256/H0" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -4,7 +4,7 @@ source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
 module value value.wasm sha256:865b658ee89dfc8e85cc046d7c3f516abd67fc42af1cec15494143572cb2023f 517 kind=2
 module meta meta.wasm sha256:d666f1c5447eea00f125c4ee128a94a7f808f22a53840db29a93ade3b8d5abb8 490 kind=0
-module meta.1 meta.1.wasm sha256:319d2532e4ce2888b1576f45e9408b2bb8550061e32dcf4eaa5050cfa2b82fcc 1287 kind=0
+module meta.1 meta.1.wasm sha256:c7b211dbf52c67ec1f86d1021e39b1f85a8e381eed126d70725605f8a48bc465 1271 kind=0
 leaf value 0 "eve.types/group-by__zhcap"
 leaf value 1 "group-by"
 leaf value 2 "vs.core/rt-var-of"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.types/group-by__zhcap" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/replace-range-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:826f62bdb3b14a5851dd9409ca75c634ea7d40b31c03b05de44586a86d1d3d79 496
-module meta meta.wasm sha256:7cc2717c92ba34ecd5a1991eb8ab4c89d7ad14a4e360ef85dd8e50b437e9afc2 1038 kind=0
+module meta meta.wasm sha256:088f81ab69565ee760b14fe0a7b64cf22cad100828f68fdd14c6e2694b657fb4 1021 kind=0
 module fn fn.wasm sha256:3ab5d65a530d7634abc9c8162a926046475d40cb4d97ca133b2b5cad4dddb864 931 kind=1 arity=69
 leaf meta 0 "eve.vec/replace-range-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/replace-range-vec" ["to" "to-start" "from" "from-start" "from-end"] [1 :let "offs" [2 :call "eve.vec/elem-block-offsets" [3 :var "to"]] [4 :let "seg" [5 :any "no-axiom subvec"] [6 :call "eve.vec/build-vec" [7 :call "eve.deftype-proto.data/-eve-sio" [8 :var "to"]] [9 :any "no-axiom into"]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

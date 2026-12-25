@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/label-depth
 source src/vs/wasm/encode.vs
 span sha256:6060649af2e34bf0d6f759f7df78b361af16ee1365776a2a8a4e7fd8d5035b26 342
-module fn fn.wasm sha256:39ee2efb9cea7b35869ce49df96fea019323f89ef71baa4efcb2dd159c4bc2d9 1288 kind=1
+module fn fn.wasm sha256:4d879929129edcddc38bf9ffcb3356344784a5477626ac60d6da2546b843fddc 1282 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "label "
 leaf fn 2 " is not in scope"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/label-depth" ["labels" "lbl"] [1 :let "top" [2 :any "no-axiom -"] [3 :loop [["i" [4 :var "top"]]] [5 :if [6 :any "no-axiom <"] [7 :call "vs.wasm.encode/refuse!" [8 :any "no-axiom str"]] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom -"] [12 :recur [13 :any "no-axiom dec"]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,11 +2,12 @@ vs-record 1
 name eve.net.xxh3/P64-2
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:499448f55282897fc29ed46e3f33c2f24055fce695ccf4c61c0c924a646b7f73 34
-module value value.wasm sha256:12a17d48948c451cd137683fbcac0b73da9c60cc4c745d10ec5e836fdc9cae61 507 kind=2
+module value value.wasm sha256:d9950f7d468177b44e7c391e1203d5958d75a0d2497e364e3fb96e0867d34e17 529 kind=2
 module meta meta.wasm sha256:f26370aba96e48de2edeb4a7f9ed03e295edb0e69821a76900f895373d3f87d2 483 kind=0
 leaf value 0 "eve.net.xxh3/P64-2"
 leaf value 1 "vs.core/rt-lng-bits"
-leaf value 2 "vs.core/rt-def-set!"
+leaf value 2 "vs.core/rt-vec-lit"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.xxh3/P64-2"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -15,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/P64-2" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

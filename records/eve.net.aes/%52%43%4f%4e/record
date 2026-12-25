@@ -2,10 +2,13 @@ vs-record 1
 name eve.net.aes/RCON
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:c2fafd1e5d1cc4a8ba66d86d3481ed9ac1ebb4847610d1983b634001b75bcc30 39
-module value value.wasm sha256:28aab1b0cfd202041c0257c04746ae52ca5b7098bafb3daceb1e3c1d1a9500b7 495 kind=2
-module meta meta.wasm sha256:2d639a281566c84230135cd033e6c5af8c0e2fb738a7dcb3fa61d1534afc011c 680 kind=0
+module value value.wasm sha256:47547012e4be1e4a72c50d7be99274824e202463ff492d9b2090b199af0e6916 586 kind=2
+module meta meta.wasm sha256:08d922548805762e07dd5a6ef2fa7f5fb6847434cc6bb6370bc2a6b499eea3cf 670 kind=0
 leaf value 0 "eve.net.aes/RCON"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-ds-lit"
+leaf value 2 "vs.core/rt-ds-put"
+leaf value 3 "vs.core/rt-vec-ds"
+leaf value 4 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.aes/RCON"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.aes/RCON" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

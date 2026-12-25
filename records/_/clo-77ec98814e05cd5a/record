@@ -1,0 +1,11 @@
+vs-record 1
+name clo-77ec98814e05cd5a
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:d49070ebda1c286a2b3551e581e728559fe521051d317c729aa58209cb5e91c9 2642
+module clo-77ec98814e05cd5a clo-77ec98814e05cd5a.wasm sha256:77af458db6d78ad092f0b6a532f35c76d9da382de8e008827572b4362f31e837 984 kind=1 cid=clo-77ec98814e05cd5a capc=2 argc=2 arity=68
+leaf clo-77ec98814e05cd5a 0 "nth"
+leaf clo-77ec98814e05cd5a 1 "vs.core/num-zero?"
+leaf clo-77ec98814e05cd5a 2 "vs.core/num-inc"
+leaf clo-77ec98814e05cd5a 3 "vs.core/rt-vec-lit"
+layout value collection
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

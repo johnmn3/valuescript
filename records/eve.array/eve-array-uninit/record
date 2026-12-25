@@ -2,9 +2,9 @@ vs-record 1
 name eve.array/eve-array-uninit
 source vendor/eve/src/eve/array.cljc
 span sha256:0c999535aa95cc60ca50cc65ab75973a14273987309e47cb1fb37810b80d6d72 526
-module meta meta.wasm sha256:dc14f18ba33d085b44950dddedc8638333867fec948a02a4abbad31dc269e055 1119 kind=0
+module meta meta.wasm sha256:edf98b7ad29857119cc7ba537da922b50eac3fd778735ff580569b524b07674b 1102 kind=0
 module fn fn.wasm sha256:707de915c978dd344637d5553216ac3290b6e67e47b4afee82c9f8233b294909 844 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:31efec59e1d6a7c85f913eeea91afb05859a1fa6b37adad0786ac3fb187caef7 14990 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:8bfb0dccc56c9abac59b22016d1913497be3888c6f52a63e651cd8588a164052 15099 kind=1 arity=67
 leaf meta 0 "eve.array/eve-array-uninit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,10 +83,12 @@ leaf fn.1 46 "\x02:elem-shift__"
 leaf fn.1 47 "\x02:atomic?__"
 leaf fn.1 48 "\x02:hash-cache__"
 leaf fn.1 49 "vs.core/prog-h-field-cell"
-leaf fn.1 50 "vs.core/rt-kvmap-own"
-leaf fn.1 51 "vs.core/rt-typed-t"
-leaf fn.1 52 "vs.core/num-add"
-leaf fn.1 53 "mmap/i32"
+leaf fn.1 50 "vs.core/rt-ds-lit"
+leaf fn.1 51 "vs.core/rt-ds-put"
+leaf fn.1 52 "vs.core/rt-kvmap-ds"
+leaf fn.1 53 "vs.core/rt-typed-t"
+leaf fn.1 54 "vs.core/num-add"
+leaf fn.1 55 "mmap/i32"
 inline eve.array/default-sio
 inline eve.array/make-eve-array-instance
 inline eve.array/type-kw->subtype
@@ -95,4 +97,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/eve-array-uninit" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

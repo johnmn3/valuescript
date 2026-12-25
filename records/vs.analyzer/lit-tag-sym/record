@@ -7,9 +7,9 @@ leaf fn 0 "tag"
 leaf fn 1 "vs.analyzer-scope/meta-get"
 leaf fn 2 "form-count"
 leaf fn 3 "values-equal"
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/meta-get"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lit-tag-sym" ["m"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :var "m"] [4 :if [5 :any "no-axiom form-map?"] [6 :let "t" [7 :call "vs.analyzer-scope/meta-get" [8 :var "m"] [9 :const :other]] [10 :if [11 :let "and__0" [12 :any "no-axiom ="] [13 :if [14 :var "and__0"] [15 :any "no-axiom reader-symbol?"] [16 :var "and__0"]]] [17 :var "t"] [18 :const nil]]] [19 :const nil]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

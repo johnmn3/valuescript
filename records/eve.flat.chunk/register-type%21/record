@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/register-type!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:47bbc72e1f5e292d1d88dbbdf8da37c7ab47a0ac93473d723495697eda861427 466
-module meta meta.wasm sha256:2072b9bad7a48fdc7bc36fda67148fb65bf4870114ebd4f18d9d639acfe85ddf 1154 kind=0
+module meta meta.wasm sha256:69c1f993c6bf6655e551de2a12cbc14bb5c1638048270c832bfd3d7cc0c5f07b 1137 kind=0
 module fn fn.wasm sha256:19fa1c1b076960e12f135ec97b794f5fd1302b959db966fa236aeebf3bd29fe9 505 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:a93dbb54c4bd347b6e9d6c63859aba6836b906366c9e714d3c88a3f7fc4b6802 760 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/register-type!"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/register-type!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

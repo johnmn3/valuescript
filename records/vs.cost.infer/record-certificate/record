@@ -2,31 +2,28 @@ vs-record 1
 name vs.cost.infer/record-certificate
 source src/vs/cost/infer.vs
 span sha256:675f3714a0722544d8daab48a80611bfcc6072a5a15eeb7f56b2d0cfdc6ede2e 721
-module fn fn.wasm sha256:6b0595d29da23e4ab98ee8b0fbdba0bb79095a7518849a79979aa1dd4991de89 457 kind=1
-module clo-e28dcb59232ba126 clo-e28dcb59232ba126.wasm sha256:fe0c681aa08f050cf84d3214596d8bfc763c7014f6968a0d6f6f1909d3466139 1070 kind=1 cid=clo-e28dcb59232ba126 capc=2 argc=0
+module fn fn.wasm sha256:5d4791c14844618980b59a75953d377c9eea323ae35e10f20dbdbd182f481d14 457 kind=1
+module clo-f43aadf4033cefdc clo-f43aadf4033cefdc.wasm sha256:78f8c84a8ab3608411b724d674d3ea07c941f441f3b5ec018e7a60b923a143c4 988 kind=1 cid=clo-f43aadf4033cefdc capc=2 argc=0
 module clo-8fd0da4fee359008 clo-8fd0da4fee359008.wasm sha256:a5c75969e2d80e7192fa5630e1fb4cac0d38c885bbb184c762c480c19588e857 340 kind=1 cid=clo-8fd0da4fee359008 capc=2 argc=1
 module clo-1b84f2f2e5b9a992 clo-1b84f2f2e5b9a992.wasm sha256:0b425a37548925b0f912723a6d6fbe39c34567a8a1b02e7b328993f398311593 510 kind=1 cid=clo-1b84f2f2e5b9a992 capc=0 argc=1
-leaf fn 0 "clo-e28dcb59232ba126"
+leaf fn 0 "clo-f43aadf4033cefdc"
 leaf fn 1 "clo-1b84f2f2e5b9a992"
 leaf fn 2 "try-runtime"
-leaf clo-e28dcb59232ba126 0 "vs.cost.infer/cir-of"
-leaf clo-e28dcb59232ba126 1 "\x02:defn"
-leaf clo-e28dcb59232ba126 2 "\x02:any"
-leaf clo-e28dcb59232ba126 3 "no typed core"
-leaf clo-e28dcb59232ba126 4 "vs.core/rt-vec-lit"
-leaf clo-e28dcb59232ba126 5 "vs.cost.infer/session-sigs"
-leaf clo-e28dcb59232ba126 6 "lookup-value"
-leaf clo-e28dcb59232ba126 7 "deref"
-leaf clo-e28dcb59232ba126 8 "vs.cost.infer/def-cert"
-leaf clo-e28dcb59232ba126 9 "nth"
-leaf clo-e28dcb59232ba126 10 "vs.cost.infer/sig-of-cert"
-leaf clo-e28dcb59232ba126 11 "identity"
-leaf clo-e28dcb59232ba126 12 "vs.core/rt-win-open"
-leaf clo-e28dcb59232ba126 13 "vs.core/rt-win-q1"
-leaf clo-e28dcb59232ba126 14 "vs.core/rt-win-q2"
-leaf clo-e28dcb59232ba126 15 "clo-8fd0da4fee359008"
-leaf clo-e28dcb59232ba126 16 "vs.core/prog-h-state-swap-stmt2"
-leaf clo-e28dcb59232ba126 17 "vs.core/rt-drop-own"
+leaf clo-f43aadf4033cefdc 0 "vs.cost.infer/cir-of"
+leaf clo-f43aadf4033cefdc 1 "\x02:defn"
+leaf clo-f43aadf4033cefdc 2 "\x02:any"
+leaf clo-f43aadf4033cefdc 3 "no typed core"
+leaf clo-f43aadf4033cefdc 4 "vs.core/rt-vec-lit"
+leaf clo-f43aadf4033cefdc 5 "vs.cost.infer/session-sigs"
+leaf clo-f43aadf4033cefdc 6 "lookup-value"
+leaf clo-f43aadf4033cefdc 7 "deref"
+leaf clo-f43aadf4033cefdc 8 "vs.cost.infer/def-cert"
+leaf clo-f43aadf4033cefdc 9 "nth"
+leaf clo-f43aadf4033cefdc 10 "vs.cost.infer/sig-of-cert"
+leaf clo-f43aadf4033cefdc 11 "identity"
+leaf clo-f43aadf4033cefdc 12 "clo-8fd0da4fee359008"
+leaf clo-f43aadf4033cefdc 13 "vs.core/prog-h-state-swap-plain2"
+leaf clo-f43aadf4033cefdc 14 "vs.core/rt-drop-own"
 leaf clo-8fd0da4fee359008 0 "assoc"
 leaf clo-1b84f2f2e5b9a992 0 "java.lang.Throwable"
 leaf clo-1b84f2f2e5b9a992 1 "vs.core/prog-h-catch?"
@@ -36,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/record-certificate" ["qualified" "core"] [1 :any "op try"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

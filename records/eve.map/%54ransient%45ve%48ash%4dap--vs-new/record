@@ -3,18 +3,20 @@ name eve.map/TransientEveHashMap--vs-new
 source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
 order 1000000
-module fn fn.wasm sha256:e4a43588812d3fef963edd01a5ac2e538e714c6b58610be5e86f6c64e14a761f 705 kind=1 arity=67
+module fn fn.wasm sha256:31c8252ba1f7ddd62d420aa59a2e1929b69417f602af8537b82e78a62efdefba 770 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.map/TransientEveHashMap"
 leaf fn 2 "\x02:m"
 leaf fn 3 "vs.core/prog-h-field-cell"
 leaf fn 4 "\x02:sio"
 leaf fn 5 "\x02:pending"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "vs.core/rt-typed-t"
+leaf fn 6 "vs.core/rt-ds-lit"
+leaf fn 7 "vs.core/rt-ds-put"
+leaf fn 8 "vs.core/rt-kvmap-ds"
+leaf fn 9 "vs.core/rt-typed-t"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/TransientEveHashMap--vs-new" ["m" "sio" "pending"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

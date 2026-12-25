@@ -3,7 +3,7 @@ name eve.deftype-proto.data/TAG_BIGUINT64_ARRAY
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:7cf1388f0e105f6827b1fafc997d5f1ef5fda0ed0244dfaf1e2a915f2dfcda36 53
 module value value.wasm sha256:41687baee101875dcc1208f5325a212c8cfd80ce6924d6e4e5d0978e7fe44656 501 kind=2
-module meta meta.wasm sha256:8a50781be258f963d0bd8e7b0014a3b127f8a112fcc07e982f418c58ba120582 730 kind=0
+module meta meta.wasm sha256:9aab6f485d031a1cbe4cb96701047e86b14bfff1a456d92b691a6d3372826730 720 kind=0
 leaf value 0 "eve.deftype-proto.data/TAG_BIGUINT64_ARRAY"
 leaf value 1 "js/BigUint64Array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/TAG_BIGUINT64_ARRAY" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

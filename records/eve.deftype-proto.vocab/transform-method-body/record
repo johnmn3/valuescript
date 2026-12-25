@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/transform-method-body
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:386dccb008f67c1b0d5fa6cd7f6aa346780041eed291b36b209b755696c02be4 824
-module meta meta.wasm sha256:d8e8cf09b4ac2ede933473686ebf4f599c3d753525466b3f2f35822156ce0f89 1203 kind=0
+module meta meta.wasm sha256:87f84eb92389d76854750f0b1146a6d4f4786f23b097dad0f4490902f59f8438 1187 kind=0
 module fn fn.wasm sha256:f9641ced7873c6674aa0cc289107398b18277d7f557f2193b77ea98c709584af 828 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.vocab/transform-method-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.vocab/transform-method-body" ["body" "fields" "field-map"] [1 :let "rewritten" [2 :any "no-axiom map"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto.vocab/field-bindings" [5 :var "fields"]] [6 :if [7 :any "no-axiom empty?"] [8 :var "rewritten"] [9 :any "no-axiom list"]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

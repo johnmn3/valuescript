@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.task/register-conveyed!
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:43b0275ae315b42e91c3187c57938ff218350a13e77126ec7dc6fcc444f9b453 322
-module meta meta.wasm sha256:11a72019aabb9899b208aa0558893c69aa9d9de1f08f369c98d1c0573a3387ff 1040 kind=0
-module fn fn.wasm sha256:6f12813288b96902b916042371925cd880584f26adef6bdf0f41d2a4397179ad 855 kind=1 arity=67
+module meta meta.wasm sha256:2ed260761fc78833f657672d329b153b4c7fa12b73c34faa558de0d754770ee6 1024 kind=0
+module fn fn.wasm sha256:3aa3c7b62cb7dff374fb41b5831da7dd36b182176e9cd7538f68547c9f30dd0b 841 kind=1 arity=67
 leaf meta 0 "eve.thread.task/register-conveyed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.task/register-conveyed!" ["sym" "getter" "binder"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

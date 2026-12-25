@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/validator-check!
 source vendor/eve/src/eve/atom.cljc
 span sha256:3916763b070b2c9568731c6a9bbe9f124cbe9541f7f55187fdfac1700ccae56d 414
-module meta meta.wasm sha256:a09c855071859a73cda38cad45e352087c1c42c29766977bb5d0c0bcd408a384 1081 kind=0
+module meta meta.wasm sha256:84d46d5d46e980569678548fe2c1df615d044b6428941bb515b42ca031cf3a04 1065 kind=0
 module fn fn.wasm sha256:93e9b15fb29310137b4300ef804554f4fad29d698d61d9264ad002f9a726b575 894 kind=1 arity=66
 leaf meta 0 "eve.atom/validator-check!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/validator-check!" ["vf" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.xxh3/scramble
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:ec3094a6d2de919c0dc54bcea42d3e1fe6b793975b2f2cfec467cf53a69d367c 191
-module meta meta.wasm sha256:4e39fb5a1cfe7a58ea62595058decac3746657d36449192d0ef194790c6ac4be 796 kind=0
+module meta meta.wasm sha256:d883403a7f10ee8fc9c6073706087fae222ae4274ecd55ab4bddec6f3539f559 779 kind=0
 module fn fn.wasm sha256:14cf997247f33b90758b491ebf9fdba7b5e7d348c728bc54f6f40f3291ecfd62 541 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/scramble"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/scramble" ["acc"] [1 :any "no-axiom mapv"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

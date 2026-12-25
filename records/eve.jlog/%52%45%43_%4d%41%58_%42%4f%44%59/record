@@ -3,7 +3,7 @@ name eve.jlog/REC_MAX_BODY
 source vendor/eve/src/eve/jlog.cljc
 span sha256:af2aa2772a7a7c14846bae62676356c22c1306de14914e4959ce8a7fbe9121f1 54
 module value value.wasm sha256:b23bde4cc911f8834d1106cae56c7f2b7890c42cea7837fa06d7c197a8526f39 580 kind=2
-module meta meta.wasm sha256:961ceabc4e70b913bd17d145220d91d4271043f6bb30b4f4b6da81d8ad88fbb4 688 kind=0
+module meta meta.wasm sha256:ccae9665e2119e7bfa078c220498fb7c091c95bb08784fe9db370686ba78607e 678 kind=0
 leaf value 0 "eve.jlog/REC_MAX_BODY"
 leaf value 1 "eve.jlog/SLOT_BYTES"
 leaf value 2 "lookup-value"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/REC_MAX_BODY" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

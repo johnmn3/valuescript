@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-door-guard
 source src/vs/wasm/backend.vs
 span sha256:ab7cbfb74015b1a07f9e1e1eb66a71df3ad45ede296fad33c787992fb812fd25 538
-module fn fn.wasm sha256:2016f6c4de46ea725fb5d259351a70c0553d1c70f5ca31d917182be6587545d9 1458 kind=1
+module fn fn.wasm sha256:ffb141e501fa9217fb288ab5b993993863242f46c00aab8325d5f9f8712c7260 1228 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
 leaf fn 2 "values-equal"
@@ -16,17 +16,12 @@ leaf fn 9 "vs.reader-host/sym"
 leaf fn 10 "vs.wasm.backend/d-door-dbl?"
 leaf fn 11 "vs.compiler-utils/dsl-list6"
 leaf fn 12 "vs.wasm.backend/d-door-arr?"
-leaf fn 13 "args"
-leaf fn 14 "vs.jit-wasm/ir-get"
-leaf fn 15 "vs.jit-wasm/ir-count"
-leaf fn 16 "vs.wasm.backend/d-door-guard"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+leaf fn 13 "vs.wasm.backend/d-door-guard"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/rt-flist6"]]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-door-guard" ["cx" "node" "env" "g"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "k" [5 :call "vs.jit-wasm/w5-door-leaf" [6 :var "mb"] [7 :var "node"] [8 :var "env"]] [9 :if [10 :any "no-axiom ="] [11 :var "g"] [12 :if [13 :any "no-axiom ="] [14 :call "vs.compiler-utils/dsl-list6" [15 :any "op quote"] [16 :const :other] [17 :const :other] [18 :var "g"] [19 :call "vs.wasm.backend/d-door-dbl?" [20 :call "vs.wasm.backend/lsym" [21 :call "vs.jit-wasm/local-windex" [22 :var "mb"] [23 :var "node"]]]] [24 :const 0]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.compiler-utils/dsl-list6" [28 :any "op quote"] [29 :const :other] [30 :const :other] [31 :var "g"] [32 :call "vs.wasm.backend/d-door-arr?" [33 :var "cx"] [34 :var "node"] [35 :var "env"]] [36 :const 0]] [37 :let "n" [38 :call "vs.jit-wasm/ir-call-argc" [39 :var "node"]] [40 :loop [["i" [41 :const 0]] ["g'1" [42 :var "g"]]] [43 :if [44 :any "no-axiom <"] [45 :recur [46 :any "no-axiom inc"] [47 :call "vs.wasm.backend/d-door-guard" [48 :var "cx"] [49 :call "vs.jit-wasm/call-arg" [50 :var "node"] [51 :var "i"]] [52 :var "env"] [53 :var "g'1"]]] [54 :var "g'1"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

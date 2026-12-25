@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Class/__form11
 source src/java/lang/Class.vs
 span sha256:bd48bf1dcf604a4c039f57ee1033157124f4f96760e18b98ba8c2b867d2a30ab 583
-module meta meta.wasm sha256:386ca6c50660dd4cb8fb68030625e03f4ed4f5b5f3cf169a48ff3b887190f87e 1063 kind=0
+module meta meta.wasm sha256:24b11e6a6dbdea7649d9caa6ed8a7711dc5669fa7009d92efea575dbf6f181e5 1136 kind=0
 leaf meta 0 "java.lang.reflect.Field"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -20,9 +20,11 @@ leaf meta 13 "getModifiers"
 leaf meta 14 "clo-090d2b7fc937983e"
 leaf meta 15 "toString"
 leaf meta 16 "clo-0526bfb9ababe201"
-leaf meta 17 "vs.core/rt-kvmap-own"
-leaf meta 18 "zipmap"
-leaf meta 19 "vs.interop/register-class!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "zipmap"
+leaf meta 21 "vs.interop/register-class!"
 inline vs.interop/class-for
 layout value
-minter 8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c

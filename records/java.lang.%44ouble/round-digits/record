@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Double/round-digits
 source src/java/lang/Double.vs
 span sha256:21a5827ccaf280ae8f893df33e8847afd593643de3dffafd6bfe60134ff77d6f 622
-module fn fn.wasm sha256:cf49f2ea1956ce17fd2471e6fee8cbe46b769f5892822e0bb6ce9285f41635b8 2681 kind=1 arity=66
+module fn fn.wasm sha256:b302f58cbdfa54711691148ad83e4abdc706a5ee613a77a20497b7169176746c 2693 kind=1 arity=66
 leaf fn 0 "clo-bec2c73010215b89"
 leaf fn 1 "int"
 leaf fn 2 "lookup-value"
@@ -22,13 +22,14 @@ leaf fn 15 "meta"
 leaf fn 16 "transient"
 leaf fn 17 "persistent!"
 leaf fn 18 "cons"
-leaf fn 19 "assoc"
-leaf fn 20 "assoc!"
-leaf fn 21 "identity"
-leaf fn 22 "java.lang.Double/digits-str"
+leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 20 "assoc"
+leaf fn 21 "assoc!"
+leaf fn 22 "identity"
+leaf fn 23 "java.lang.Double/digits-str"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0 :long] [:tuple [:any :apply-unknown] [:or :boolean :nil]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Double/round-digits" ["digs" "keep"] [1 :let "dv" [2 :any "no-axiom mapv"] [3 :let "l" [4 :any "no-axiom count"] [5 :let "kept" [6 :any "no-axiom vec"] [7 :if [8 :let "and__0" [9 :any "no-axiom <"] [10 :if [11 :var "and__0"] [12 :any "no-axiom >="] [13 :var "and__0"]]] [14 :let "vec__0" [15 :call "java.lang.Double/digit-inc" [16 :var "kept"]] [17 :let "ds" [18 :any "no-axiom clojure.core/nth"] [19 :let "grew" [20 :any "no-axiom clojure.core/nth"] [21 :any "vector-items"]]]] [22 :any "vector-items"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

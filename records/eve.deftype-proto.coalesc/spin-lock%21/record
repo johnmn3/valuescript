@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/spin-lock!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:15c24b88247ab7d67613c0660758c0dea31ec63a7b0d55966fc6b2d4fd451f4a 270
-module meta meta.wasm sha256:af1f949e15e1081dd4f32cfa6c7c487584216d41f9b9c2908793b5f91d259c8b 1008 kind=0
+module meta meta.wasm sha256:4eaf441f13a396433656289600f3e812ebb31d915f54e1279018dc608012a1ba 992 kind=0
 module fn fn.wasm sha256:9107e471c97b908912027ef88542dc4de678e07583495e9b262e0b565a611d31 11643 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto.coalesc/spin-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.coalesc/spin-lock!" ["region" "dt-off" "max-desc" "idx" "max-retries"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :call "eve.deftype-proto.coalesc/try-lock!" [5 :var "region"] [6 :var "dt-off"] [7 :var "max-desc"] [8 :var "idx"]] [9 :const :other] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :const :other] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]]]]]]]
 cost none :callee 4
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-ent-summary
 source src/vs/analyzer.vs
 span sha256:208d1735142a7999449a34248ada9abff3a9645b2aef81a38ef80b7767b40487 584
-module fn fn.wasm sha256:cebe8f98ec90b838e5a18fbd8653af91564d664cff0fb1e24a119ba9baf4b96d 2216 kind=1
+module fn fn.wasm sha256:94fc012a240a5f5c4995599f48dc78a0470f9297cb1fc948a9a18f5ce59dc202 2301 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:arity"
 leaf fn 2 "\x02:rest"
@@ -32,6 +32,9 @@ leaf fn 25 "vs.core/rt-supersede"
 leaf fn 26 "\x02:params"
 leaf fn 27 "\x02:result"
 leaf fn 28 "vs.analyzer/eo-result-data"
+leaf fn 29 "vs.core/rt-ds-lit"
+leaf fn 30 "vs.core/rt-ds-put"
+leaf fn 31 "vs.core/rt-kvmap-ds"
 inline vs.analyzer/eo-cells-set
 inline vs.analyzer/eo-latent-set
 type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
@@ -39,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-ent-summary" ["e"] [1 :let "ms" [2 :any "no-axiom nth"] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

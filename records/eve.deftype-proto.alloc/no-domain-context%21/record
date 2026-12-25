@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/no-domain-context!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:741ac6fffc498910ecdc3eed9ea143db79b809301f2bb2897261e20644692cab 775
-module meta meta.wasm sha256:fbedb434b852627ca17ac969874beb9fba0a0e29c0c3551b727d9aa4690b66f0 1393 kind=0
+module meta meta.wasm sha256:129980cae7271d91af717ec94c9f7948503a27686246f086a2f15f0873686564 1376 kind=0
 module fn fn.wasm sha256:e558431bebf81f7eb9aa1938e89755b014cfd02ea8ca7c2d8f7a4a4a0e86cbad 598 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.alloc/no-domain-context!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/no-domain-context!" [] [1 :any "op throw"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

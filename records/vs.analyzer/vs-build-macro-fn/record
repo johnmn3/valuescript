@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-build-macro-fn" ["form"] [1 :let "n" [2 :any "no-axiom js-length"] [3 :let "i1" [4 :if [5 :any "no-axiom js-string?"] [6 :const 3] [7 :const 2]] [8 :let "idx" [9 :if [10 :any "no-axiom form-map?"] [11 :any "no-axiom +"] [12 :var "i1"]] [13 :let "first-f" [14 :any "no-axiom js-nth"] [15 :if [16 :let "and__0" [17 :any "no-axiom form-list?"] [18 :if [19 :var "and__0"] [20 :let "and__1" [21 :any "no-axiom >"] [22 :if [23 :var "and__1"] [24 :any "no-axiom form-vector?"] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :let "arities" [28 :call "vs.analyzer/reader-accum-new"] [29 :any "op do"]] [30 :if [31 :any "no-axiom not"] [32 :const nil] [33 :let "built" [34 :call "vs.analyzer/vs-build-single-arity" [35 :var "first-f"] [36 :call "vs.analyzer/form-slice" [37 :var "form"] [38 :any "no-axiom +"]]] [39 :if [40 :any "no-axiom nil?"] [41 :const nil] [42 :any "no-axiom get"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

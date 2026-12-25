@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/joined!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:bc9d4ca4beea4e6e19e1c1f7ce35b72a8f0a05a8bdfe903ca1c87d5d7f150c90 231
-module meta meta.wasm sha256:51667cad36b3010c6442ad95912bc3d281c5b351397636775251ba1fac06d2f0 919 kind=0
-module fn fn.wasm sha256:d04cb5636237b686addb4c8fea9bf78be5d28a8b184b5870438a015c847119d0 814 kind=1 arity=67
+module meta meta.wasm sha256:2ddad68a08da4b9dae9e8ba994b89bc80998a73d91bb3734aae66a975595812b 903 kind=0
+module fn fn.wasm sha256:6bd4316c690b84af45895ff725560afc72b6615231d318f80d2f0b0c6f6e0a62 732 kind=1 arity=67
 leaf meta 0 "eve.thread.pool/joined!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,17 +23,14 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-win-open"
-leaf fn 1 "vs.core/rt-win-q1"
-leaf fn 2 "vs.core/rt-win-q2"
-leaf fn 3 "\x02:state"
-leaf fn 4 "vs.core/rt-get-door"
-leaf fn 5 "vs.core/prog--get--2"
-leaf fn 6 "clo-2855b0ad578ac5f3"
-leaf fn 7 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "clo-2855b0ad578ac5f3"
+leaf fn 4 "vs.core/prog-h-state-swap-plain2"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] t2]] [:fn [[t0 [:any :ambiguous] t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/joined!" ["p" "me" "ls"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

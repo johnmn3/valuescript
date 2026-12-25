@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.future/promise
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:7e184f8dd2da10605a3379b1725f97323555f7294f9f42e7e991137c4a22aa5e 323
-module meta meta.wasm sha256:f08469b11e3a7b8900969a5e8b3e73b334cc24e7cfd2c6c2aa5b66a778b56b35 874 kind=0
-module fn fn.wasm sha256:95b254fa3dd2b6ef319729f3d4accc7b079a4770f2c32207b68b6c5576c363af 3191 kind=1 arity=64
+module meta meta.wasm sha256:5c91569868250db966c48e8a85fceaa2908277d10972ed3feb26a7484e91c4cd 857 kind=0
+module fn fn.wasm sha256:0eaf06a35d7f4ff6d37c73ca2cd25811da2bbd5da19e2daf7ad6d40d1473d8be 3285 kind=1 arity=64
 leaf meta 0 "eve.thread.future/promise"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -53,19 +53,22 @@ leaf fn 29 "eve.thread.descriptor/descriptor"
 leaf fn 30 "\x02:queued"
 leaf fn 31 "\x02:state"
 leaf fn 32 "identical?"
-leaf fn 33 "\x02:running"
-leaf fn 34 "\x02:owner"
-leaf fn 35 "\x02:eve.thread/promise"
-leaf fn 36 "\x02:claim"
-leaf fn 37 "\x02:attempts"
-leaf fn 38 "\x02:claimed"
-leaf fn 39 "\x02:ran-on"
-leaf fn 40 "vs.core/rt-reset-door"
-leaf fn 41 "vs.core/prog--reset!--2"
-leaf fn 42 "eve.thread.future/Promise--vs-shape"
-leaf fn 43 "\x02:vs-lay-1179550184"
-leaf fn 44 "vs.core/rt-struct-alloc-t"
-leaf fn 45 "vs.core/rt-struct-set-mut"
+leaf fn 33 "\x02:eve.thread/promise"
+leaf fn 34 "\x02:attempts"
+leaf fn 35 "\x02:running"
+leaf fn 36 "vs.core/prog-h-ac-open"
+leaf fn 37 "\x02:owner"
+leaf fn 38 "vs.core/prog-h-ac-step"
+leaf fn 39 "\x02:claim"
+leaf fn 40 "\x02:claimed"
+leaf fn 41 "\x02:ran-on"
+leaf fn 42 "vs.core/prog-h-ac-last"
+leaf fn 43 "vs.core/rt-reset-door"
+leaf fn 44 "vs.core/prog--reset!--2"
+leaf fn 45 "eve.thread.future/Promise--vs-shape"
+leaf fn 46 "\x02:vs-lay-1179550184"
+leaf fn 47 "vs.core/rt-struct-alloc-t"
+leaf fn 48 "vs.core/rt-struct-set-mut"
 inline eve.thread.cell/entry
 inline eve.thread.cell/next-id
 inline eve.thread.cell/now
@@ -76,4 +79,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.future/promise" [] [1 :let "token" [2 :call "eve.thread.cell/next-id" [3 :const :other]] [4 :let "dd" [5 :call "eve.thread.descriptor/claim" [6 :call "eve.thread.descriptor/descriptor" [7 :call "eve.thread.cell/next-id" [8 :const :other]] [9 :const nil] [10 :any "no-axiom vs.core/rt-kvmap-own"]] [11 :const :other] [12 :var "token"] [13 :call "eve.thread.cell/now"]] [14 :call "eve.thread.future/->Promise" [15 :call "eve.thread.cell/entry" [16 :var "dd"]] [17 :var "token"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

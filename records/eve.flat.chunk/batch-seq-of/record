@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/batch-seq-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:471fbc31afb72b73bc1212607adf8e8f24209a88ff6abf7bc7d4a9c06d256b44 99
-module meta meta.wasm sha256:8e271559e2ae474d989074e08cf79b06db788ba4bc74c2d2ca8ef95fdb748746 822 kind=0
+module meta meta.wasm sha256:1bf38b5f20c1d7202b36fa990b5c5b806441a667748f23616932c72782afc286 806 kind=0
 module fn fn.wasm sha256:31d9a7f32928c3007e8a02761d5225f83e22cb1d86b68efc16009fa2c0e3ba4e 613 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-seq-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/batch-seq-of" ["ctx" "off"] [1 :any "no-axiom map"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

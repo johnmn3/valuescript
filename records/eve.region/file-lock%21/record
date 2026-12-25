@@ -2,7 +2,7 @@ vs-record 1
 name eve.region/file-lock!
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:5474e7d347bb0038d02fde52e1a9ab2226c7cdf3ef76e26c8a5c903c5a98ded4 435
-module meta meta.wasm sha256:ddb04ae848db0aaf4eb42d1fc9021cfc17ada46d4c8aee810e05843d2af57485 1002 kind=0
+module meta meta.wasm sha256:09b0736e96d6be81d1cbc556bb6b9c1b2e44ff69b02dfd6f333745dc08492224 985 kind=0
 module fn fn.wasm sha256:dd28e970880a8bcaad69ed0454b8a9b87f151db5617f9592864007703692a1c3 923 kind=1 arity=66
 leaf meta 0 "eve.region/file-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.region/file-lock!" ["r" "byte-off"] [1 :loop [["tries" [2 :const 0]]] [3 :if [4 :call "vs.base.region/flock!" [5 :var "r"] [6 :var "byte-off"] [7 :const 4]] [8 :const :other] [9 :if [10 :op ">" ["raw" "raw"] [11 :var "tries"] [12 :const 6000]] [13 :any "op throw"] [14 :any "op do"]]]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

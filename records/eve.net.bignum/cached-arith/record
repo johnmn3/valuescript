@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/cached-arith
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a691f5cab511af977e7afee811a3023b19d186ae21444bda770f85d962bb95b6 705
-module meta meta.wasm sha256:caa99e160d025751e0781800df6a11cb03eef5a140ed901cb31f32ed6d31fcd6 934 kind=0
-module fn fn.wasm sha256:a1d51e8b6b6eddca1b681811be622ddd9870d3c8d779990f4a8d1d949b474446 943 kind=1 arity=65
+module meta meta.wasm sha256:7056e0f4a1743d2a41c2833cf20d14d9a027cf535221e4037d9bab821f64a3a8 918 kind=0
+module fn fn.wasm sha256:dbeacdcf89903d5e104321f8b5d9b434a969005e6b7fad86cca43739c2a2e546 929 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/cached-arith"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/cached-arith" ["n"] [1 :let "n'1" [2 :any "no-axiom vec"] [3 :let "ctx" [4 :call "eve.net.bignum/mont-ctx" [5 :var "n'1"]] [6 :let "nl" [7 :let "r__gdf1381506408_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf1381506408_0"]]] [13 :let "len" [14 :op "count" ["any"] [15 :var "n'1"]] [16 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

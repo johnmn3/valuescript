@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/cas!
 source vendor/eve/src/eve/obj.cljc
 span sha256:d2ec0583f12b679c17571be6f3cc1da21f58155808ad44e3ddc22bc3002188b5 278
-module meta meta.wasm sha256:085469241f24f9da8d2c4e4a7993e51cae0b9c1b2029daf79dac1394cba25cad 896 kind=0
+module meta meta.wasm sha256:4f25e4c19a42cc15d314512f36692146e23bd82fbeda2f33115ac9232cc11156 879 kind=0
 module fn fn.wasm sha256:e20b76e3469c9f2a69a19c09139da1cea1cf735dbd76c1d5b13d7837db3daddd 807 kind=1 arity=68
 leaf meta 0 "eve.obj/cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/cas!" ["o" "k" "expected" "new-val"] [1 :any "no-axiom =="]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

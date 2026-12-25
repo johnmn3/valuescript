@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/parts-for
 source vendor/eve/src/eve/jlog.cljc
 span sha256:439152723fb03e276f2f36517da017efc85a2e485e383b41b18eb48a62e5bd34 122
-module meta meta.wasm sha256:7a068ef6b3b7b929e83f7adafd5a5b0778cbeddde8e5bc3edb728a4c6e674044 816 kind=0
+module meta meta.wasm sha256:5e8aa6b58a9b607391636d7ad055518184b3160e0cadad952b107fd059ed2b8a 800 kind=0
 module fn fn.wasm sha256:d5764b56a37952922f4a4ec8b5c4629a797f3844422c16f72501c1f09fa6da21 597 kind=1 arity=65
 leaf meta 0 "eve.jlog/parts-for"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/parts-for" ["len"] [1 :any "no-axiom vs.core/num-max"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

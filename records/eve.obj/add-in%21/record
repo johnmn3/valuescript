@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/add-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:ab777f45ccc3deed731cbc5ffbf52638f2add2d2ec1ec5a7858999f70da7971f 73
-module meta meta.wasm sha256:079aa9d9cd42e25e538e4422993830b6e1d752b76ff2f24a8e4788a3b4f61b32 775 kind=0
+module meta meta.wasm sha256:22418cebcd57b440fc9107646a7bc524d423c5871ab9134d66507f9c83ef7d7f 759 kind=0
 module fn fn.wasm sha256:cce41729c82f245d6e8e8f195c044631bf18ee91b486ce9e9d237f28528dfdce 1137 kind=1 arity=67
 leaf meta 0 "eve.obj/add-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/add-in!" ["arr" "p__1" "delta"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "idx" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :call "eve.array/add!" [8 :call "eve.obj/column!" [9 :var "arr"] [10 :var "k"]] [11 :var "idx"] [12 :var "delta"]]]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

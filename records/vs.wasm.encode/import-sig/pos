@@ -12,10 +12,10 @@ b0+462 2 3 14 3 24 vs.wasm.encode/fnth
 b0+472 2 3 6 3 25 vs.wasm.encode/vec-of
 b0+683 2 2 3 3 62
 b0+689 2 3 5 3 61
-b0+695 2 3 33 3 40 vs.wasm.encode/kwv
-b0+793 2 3 30 3 47
-b0+879 2 3 26 3 60
-b0+886 2 3 52 3 59 vs.wasm.encode/kwv
-b0+984 2 3 26 3 60
-b0+985 2 3 5 3 61
-b0+987 0 0 0 0 0
+b0+691 2 3 33 3 40 vs.wasm.encode/kwv
+b0+789 2 3 30 3 47
+b0+875 2 3 26 3 60
+b0+882 2 3 52 3 59 vs.wasm.encode/kwv
+b0+980 2 3 26 3 60
+b0+981 2 3 5 3 61
+b0+985 0 0 0 0 0

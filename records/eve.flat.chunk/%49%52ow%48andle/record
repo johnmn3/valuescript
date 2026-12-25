@@ -4,8 +4,8 @@ source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:bd8dd38783b2850612b7b6df93a45c50dadb53e4b60ffa08a8757c5b8876f679 41
 module value value.wasm sha256:7fe288ef84a37dba7713c5bd8a004ef8eee541df00b364b46fdc027979006e37 491 kind=2
 module meta meta.wasm sha256:ced5f71d1f1e9cb9c7d3472ec3780b639463bc1080bf0346fcc04ea8af7287b4 490 kind=0
-module meta.1 meta.1.wasm sha256:062c446090114aa8029ba800146aba8d19e28acdb2e150d41865f73ebbbfe8c2 774 kind=0
-module meta.2 meta.2.wasm sha256:889ff9b658fceee66d2d1cbe7a9b72525581e029b62b71eb77e9cd3754fdd200 763 kind=0
+module meta.1 meta.1.wasm sha256:1632276f408f4f14bdc9c4e337c563e50cdb470053b3fa103e9a958b4615fe2e 757 kind=0
+module meta.2 meta.2.wasm sha256:0695dbf1220ed1c0c37b5657c0b34fbcb364406b3186f77d5602e54c524e902d 747 kind=0
 leaf value 0 "eve.flat.chunk/IRowHandle"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/IRowHandle" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,25 +2,22 @@ vs-record 1
 name vs.interop/register-class!
 source src/vs/interop.vs
 span sha256:ebe790efa37f85d342f2096fa3d699cdcdfa646c1221f08dbc2172b9b31d4cc1 879
-module fn fn.wasm sha256:654304dd4730b189ffeb978e814f9277847432497ad92f3426dd04c68d1cb3c7 954 kind=1 arity=66
-leaf fn 0 "vs.core/rt-win-open"
-leaf fn 1 "vs.core/rt-win-q1"
-leaf fn 2 "vs.core/rt-win-q2"
-leaf fn 3 "vs.interop/registry"
-leaf fn 4 "lookup-value"
-leaf fn 5 "clo-e5ce8de6f62b11f5"
-leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 7 "vs.interop/-chains"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "reset!"
-leaf fn 10 "vs.interop/-methods"
-leaf fn 11 "vs.interop/-calls"
-leaf fn 12 "\x02:vs-type"
-leaf fn 13 "java.lang.Class"
-leaf fn 14 "\x02:name"
+module fn fn.wasm sha256:9df3744097c7663f947badfe2cb9f11347c9e25098e51f09b7b004459fb237b1 871 kind=1 arity=66
+leaf fn 0 "vs.interop/registry"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-e5ce8de6f62b11f5"
+leaf fn 3 "vs.core/prog-h-state-swap-plain2"
+leaf fn 4 "vs.interop/-chains"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.interop/-methods"
+leaf fn 8 "vs.interop/-calls"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "java.lang.Class"
+leaf fn 11 "\x02:name"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:map t1 [:map t2 t3]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/register-class!" ["fqcn" "info"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

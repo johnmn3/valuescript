@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-avalanche
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f4c54bb544a26b8c0404c1db17badeebbb56071d4fa0e555ef06732edf895619 130
-module meta meta.wasm sha256:62f9ce803f53008e988421269e292163f574e034e70ec5a9de9482c8c3710d47 808 kind=0
-module fn fn.wasm sha256:279336f63511f297b458b4fb397b888655e915d6b62d3d1fa506147dabc596f0 3960 kind=1 arity=65
+module meta meta.wasm sha256:a677083547b49f085197f8a8a473794a38a05457b0840a841f46067007d6743f 791 kind=0
+module fn fn.wasm sha256:dbbcd06b4a1ef223c50e5ad7320a86bb97a54e7ef9b10281174391b754992dfe 3952 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-avalanche"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,9 +31,9 @@ leaf fn 7 "vs.core/num-quot"
 leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "vs.core/num-mul"
 leaf fn 10 "vs.core/num-add"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "identity"
-leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "identity"
 leaf fn 14 "eve.hamt-util/prime-mx1"
 leaf fn 15 "eve.hamt-util/mul128"
 leaf fn 16 "second"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xxh3-avalanche" ["h"] [1 :let "h'1" [2 :call "eve.hamt-util/xor64" [3 :var "h"] [4 :call "eve.hamt-util/shr64" [5 :var "h"] [6 :const 37]]] [7 :let "h'2" [8 :call "eve.hamt-util/mul64" [9 :var "h'1"] [10 :any "op var"]] [11 :let "h'3" [12 :call "eve.hamt-util/xor64" [13 :var "h'2"] [14 :call "eve.hamt-util/shr64" [15 :var "h'2"] [16 :const 32]]] [17 :var "h'3"]]]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

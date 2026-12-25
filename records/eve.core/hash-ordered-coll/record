@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/hash-ordered-coll
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:365afeb8a60bb03732103aecfe7a969a6c542c5761ed9ec2756bcc590cde9224 55
-module meta meta.wasm sha256:c399bd939119129e967275ef357ed2d39fd3f394c47a7e1fb1ca17912ca5f85b 744 kind=0
+module meta meta.wasm sha256:a87ffe68d38836fc60cd4bbb66826e83b5c47f1ff3f7f8e8660881ea7af8fa57 728 kind=0
 module value value.wasm sha256:ac00844781b3d273ac7282bf988a7f38da3c7fc3e742514d7f26cccab9626fb2 518 kind=2
-module meta.1 meta.1.wasm sha256:5f97b4cf2dcc40e952035006c7778a2606115e6669976cfec88aa43b3158a3e6 701 kind=0
+module meta.1 meta.1.wasm sha256:cc2be85710014784d325da2f3411e27032acb838d8c499792276fa090ccc088f 691 kind=0
 module fn fn.wasm sha256:0716f3446ff37d01b95a1047b3daf2ce7fd2c6f0d3a634c68afbfddd2081ef39 504 kind=1 arity=65
 leaf meta 0 "eve.core/hash-ordered-coll"
 leaf meta 1 "vs.core/rt-var-of"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/hash-ordered-coll" ["coll"] [1 :call "eve.core/seq-hash-ordered" [2 :var "coll"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
