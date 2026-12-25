@@ -67,6 +67,8 @@
 #                          landing that carries a release-tool edit compiles the tool, runs `release-pin.vs pin` and
 #                          `bin/vs release push`. A commit never compiles the tool: the source is ahead of its pinned
 #                          build until the landing, as an edited corpus form reads STALE until its pair
+#  24 release check --caps  the record proof over all of records/, whatever was proven before: tier 1's row of the same name
+#                          does not read again what this box has read green, a landing does
 #
 # The freshness line (check-artifact-freshness) is printed, not gated: it is the provenance of the committed
 # artifact, and a STALE reading is a landing to make, not a broken tree. Run it with --require-fresh to gate on it.
@@ -109,6 +111,7 @@ run_gate "20 check-header-map --strict" bash scripts/check-header-map --strict
 run_gate "21 release-pin check --strict" bin/vs run toolchain/release-pin.vs check --strict
 run_gate "22 check-cost-certs"       bin/vs run toolchain/check-cost-certs.vs
 run_gate "23 cost pins"              bin/vs test test/vs/u7_scoreboard_claims_test.vs test/vs/u7_axiom_pins_test.vs
+run_gate "24 release check --caps"    bin/vs release check --caps
 
 printf "\n=== gate battery ===\n"
 printf '%s\n' "${RESULTS[@]}"

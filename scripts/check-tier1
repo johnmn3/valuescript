@@ -33,7 +33,10 @@
 #   check-block-reads        no block-level fetch, page read, prefetch or snapshot decode outside the atom library; kept
 #                            callers are lines of .block-read-callers with their reasons
 #   release-check-caps       bin/vs release check --caps: RELEASE.edn and the caps bundle agree, and every record's reach
-#                            is within its library's caps (docs/release-model-PLAN.md section 11.2 G1; the pinned release tool)
+#                            is within its library's caps (docs/release-model-PLAN.md section 11.2 G1; the pinned release tool).
+#                            It reads all of records/ to say so. A tree whose records/, release/ and toolchain/release.pin
+#                            are, by git's own ids, what it was green over on this box is not read again (release_caps below);
+#                            `check-tier1 --whole` reads it whatever was proven, and so does the landing's battery (tier 2)
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$VS" || exit 2
@@ -41,11 +44,35 @@ CHECKS=(check-refs check-tree-hygiene check-pins check-prices check-imports chec
         check-compiler-lints check-extcid-consts check-keep-list check-dsl-one-definition check-symbol-fence
         check-js-roster check-header-map check-lowering-surface check-mesh-hooks check-packed-literals
         check-dsl-backend-reuse check-host-unserved check-block-reads release-check-caps)
+whole=0; case "${1:-}" in "") ;; --whole) whole=1 ;; *) echo "usage: check-tier1 [--whole]" >&2; exit 2 ;; esac
 out="$(mktemp -d "${TMPDIR:-/tmp}/vs-tier1.XXXXXX")" || exit 2
 trap 'rm -rf "$out"' EXIT
 
+# caps_id: one git id over everything the record proof reads, the tool included (release.pin names it by its sha256).
+# rc 1 where the working tree is not exactly the index there: a file changed, missing, untracked, ignored or hidden from
+# git's status (skip-worktree, assume-unchanged), no records, or a git that does not answer. Then the proof runs.
+caps_id() {
+  local in=(records release toolchain/release.pin)
+  [ -z "$(GIT_OPTIONAL_LOCKS=0 git status --porcelain --ignored --untracked-files=all -- "${in[@]}" 2>&1 | grep -v '^[MTADRC]  ')" ] || return 1
+  [ -n "$(git ls-files -- records | head -n 1)" ] && [ "$(git ls-files -v -- "${in[@]}" | grep -cv '^H ')" = 0 ] || return 1
+  git ls-files -s -- "${in[@]}" | git hash-object --stdin
+}
+# release_caps: the proof, or the verdict kept for this content. An empty file named by the id is written after a green
+# proof only, and only when the id is the same after it; a red proof is kept by nothing. Shared by a box's checkouts.
+release_caps() {
+  local id kept rc
+  id="$(caps_id)" || id=""
+  kept="${XDG_CACHE_HOME:-$HOME/.cache}/vs/release-caps-proven/$id"
+  if [ "$whole" = 0 ] && [ -n "$id" ] && [ -f "$kept" ]; then
+    echo "RELEASE-CHECK-CAPS: records/, release/ and the pinned tool are as they were proven on this box ($id)"; return 0
+  fi
+  "$VS/bin/vs" release check --caps; rc=$?
+  if [ "$rc" = 0 ] && [ -n "$id" ] && [ "$(caps_id)" = "$id" ]; then mkdir -p "${kept%/*}" && : > "$kept"; fi
+  return "$rc"
+}
+
 for c in "${CHECKS[@]}"; do
-  [ "$c" = release-check-caps ] && { ( "$VS/bin/vs" release check --caps > "$out/$c.log" 2>&1; echo $? > "$out/$c.rc" ) & continue; }
+  [ "$c" = release-check-caps ] && { ( release_caps > "$out/$c.log" 2>&1; echo $? > "$out/$c.rc" ) & continue; }
   case "$(head -1 "scripts/$c")" in
     *python3*) run=(python3 -I "scripts/$c") ;;
     *)         run=(bash "scripts/$c") ;;
