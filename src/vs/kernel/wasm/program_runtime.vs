@@ -95749,7 +95749,26 @@
          c))
      ;; (vs.core/rt-same? a b): the same word. rt-ident? is no test of that: it answers by VALUE in the scalar domain
      ;; (NaN is never itself, a word past the slab traps by name in $eq_raw), and "no door" must read for every c
-     (wasm/defn pm_same {:export "prog:vs.core/rt-same?"} [a b] (box_bool (wasm/= a b)))
+     ;; A NUMBER HAS NO WORD OF ITS OWN: a number a site holds unboxed (a double, an integer the emitter keeps in a local, a
+     ;; literal) is boxed anew for each call it goes to, so the door's answer and the receiver are two boxes of one number,
+     ;; and by the words alone "no door" read as an answer. MEASURED before (2026-12-25, pair 7e9b17a4afec7c58, compiled):
+     ;; (get 1.5 0 :nf) answered 1.5, Clojure :nf (get_door_test.vs, a-number-has-nothing-to-look-up). No door answers a
+     ;; number for a number but the receiver itself, so two boxes of one representation and one payload are the same here:
+     ;; an INT32's word at +16, a FLOAT64's bits at +16 (NaN included; a LONG box's exact digits past them say nothing more).
+     ;; The emitter compares two boxed locals inline (jit_wasm.vs w5-same-test?), whose words are their own
+     (wasm/defn pm_same {:export "prog:vs.core/rt-same?"} [a b]
+       (wasm/let [m 0 top 0]
+         (wasm/when (wasm/= a b) (wasm/return (box_bool 1)))
+         (wasm/when (wasm/bit-or (wasm/<u a 65536) (wasm/<u b 65536)) (wasm/return (box_bool 0)))
+         (wasm/set! top (wasm/- (wasm/shl (wasm/memory-size) 16) 32))
+         (wasm/when (wasm/bit-or (wasm/>=u a top) (wasm/>=u b top)) (wasm/return (box_bool 0)))
+         (wasm/set! m (wasm/i32-load a))
+         (wasm/when (wasm/not= m (wasm/i32-load b)) (wasm/return (box_bool 0)))
+         (wasm/when (wasm/= m -791621423)   ;; INT32
+           (wasm/return (box_bool (wasm/= (wasm/i32-load a :offset 16) (wasm/i32-load b :offset 16)))))
+         (wasm/when (wasm/= m -151587082)   ;; FLOAT64
+           (wasm/return (box_bool (wasm/= (wasm/i64-load a :offset 16) (wasm/i64-load b :offset 16)))))
+         (box_bool 0)))
      ;; ── THE GET DOOR, ONE CROSSING ── end
      ;; ── THE READER KEYWORD (P, 2026-12-08) ── appended, so no function index moves.
      ;; A multimethod's dispatch is nearly always ONE keyword read off its one argument: `(defmulti area :shape)` or
