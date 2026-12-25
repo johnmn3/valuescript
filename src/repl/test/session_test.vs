@@ -381,3 +381,38 @@
     (run1 "(declare d1c)")
     (run1 "(defonce d1c 7)")
     (is (= "7" (run1 "d1c")) "nor does a declare (Clojure's declare leaves the var unbound)")))
+
+;; ── what a library's own source uses (2026-12-25) ────────────────────────────────────────────────────
+;; each answered `Unable to resolve symbol …`, `Could not locate …` or a reader refusal before, at fdeb927f7de, and an
+;; unseen `vs -e` with one took the compiled route, 80 s
+
+(deftest rows-the-analyzer-emits
+  (is (= "{:a 1, :b 2}" (run1 "(assoc {} :a 1 :b 2)")))
+  (is (= ":circle" (run1 "(defmulti area :k) (defmethod area :c [_] :circle) (area {:k :c})")))
+  (is (= "[:s \"x\"]" (run1 "(defprotocol PShow (pshow [x])) (extend-protocol PShow String (pshow [s] [:s s])) (pshow \"x\")"))))
+
+(deftest arrays-in-a-session
+  (is (= "[3 7]" (run1 "(let [a (into-array [1 7 2])] (aset a 0 3) [(aget a 0) (aget a 1)])")))
+  (is (= "3" (run1 "(alength (to-array [1 2 3]))"))))
+
+(deftest output-a-form-collects
+  (is (= "\"x1\"" (run1 "(with-out-str (print \"x\") (print 1))")))
+  (is (= "" (out)))
+  (is (= "nil" (run1 "(printf \"%d-%s\" 5 \"a\")")))
+  (is (= "5-a" (out)))
+  (is (= "3" (run1 "(time (+ 1 2))")))
+  (is (str/includes? (out) "Elapsed time: ")))
+
+(deftest tagged-literals-and-namespaced-maps
+  (is (= "#inst \"2020-01-02T00:00:00.000-00:00\"" (run1 "#inst \"2020-01-02\"")))
+  (is (= "1" (run1 "(:q/a #:q{:a 1})"))))
+
+(deftest java-classes-by-static-member-and-constructor
+  (is (= "true" (run1 "(pos? (System/nanoTime))")))
+  (is (= "2" (run1 "(clojure.lang.RT/count [1 2])")))
+  (is (= "1" (run1 "(.get (java.util.concurrent.atomic.AtomicLong. 1))"))))
+
+(deftest a-file-stops-at-its-first-error
+  (spit "/tmp/vs-session-test-stop.vs" "(def before-err 1)\n(nope-err)\n(def after-err 2)")
+  (is (str/includes? (run1 "(load-file \"/tmp/vs-session-test-stop.vs\")") "Unable to resolve symbol: nope-err"))
+  (is (= "[1 true]" (run1 "[before-err (nil? (resolve 'after-err))]"))))

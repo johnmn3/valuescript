@@ -116,9 +116,14 @@
                        (if (and (< k n) (= 40 (b-at s k)))
                          [(scan-coll s (inc k) 41 false) true]
                          (fail "reader conditional body must be a list")))
-            (and (<= (+ i 5) n) (= "uuid" (subs s (inc i) (+ i 5)))) [(scan-next s (+ i 5)) true]
-            :else (fail (str "Unsupported reader macro #" (char c) " (tagged literals other than #uuid, #= and #: "
-                             "maps are not read by this REPL)")))))
+            ;; a tagged literal: its tag, then its form
+            (letter? c) [(scan-next s (scan-token s (inc i))) true]
+            ;; a namespaced map: `#:ns{…}`, `#::{…}`, `#::alias{…}`
+            (= c 58) (let [k (loop [j (+ i 2)] (if (and (< j n) (not (delim? (b-at s j)))) (recur (inc j)) j))]
+                       (if (and (< k n) (= 123 (b-at s k)))
+                         [(scan-coll s (inc k) 125 true) true]
+                         (fail "Namespaced map must specify a map")))
+            :else (fail (str "Unsupported reader macro #" (char c) " (#= is not read by this REPL)")))))
       :else [(scan-token s i) true])))
 
 (defn check

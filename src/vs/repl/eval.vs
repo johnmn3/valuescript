@@ -321,8 +321,23 @@
               (= :p (nth r 0)) [true (program-value (nth r 1))]
               :else [true (nth r 1)]))))
 
+(def class-loader (atom nil))   ;; vs.repl.session load-class-file!: (f "clojure.lang.RT") -> did it load the class's file
+
+(defn- class-name?
+  "does nsp's last segment start with a capital, as a Java class's does"
+  [nsp]
+  (let [i (str/last-index-of nsp ".") b (.charCodeAt nsp (if (nil? i) 0 (inc i)))]
+    (and (>= b 65) (<= b 90))))
+
+(defn- resolve-loading
+  "resolve-name; a name of a class whose file is not loaded yet is looked up once more after the session loads it"
+  [nm]
+  (or (resolve-name nm)
+      (let [nsp (nth (split-name nm) 0) f @class-loader]
+        (if (and nsp f (class-name? nsp) (f nsp)) (or (resolve-name nm) (resolve-name (str "java.lang." nm))) nil))))
+
 (defn resolve-var [nm]
-  (let [r (resolve-name nm)]
+  (let [r (resolve-loading nm)]
     (if r
       (nth r 1)
       (throw (ex-info (str "Unable to resolve symbol: " nm " in this context") {:vs.repl/unresolved nm})))))

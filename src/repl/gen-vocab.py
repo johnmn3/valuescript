@@ -68,7 +68,12 @@ VS_ARGLISTS = {"bytes": [["&", "parts"]], "find-keyword": [["name"], ["ns", "nam
                "delay*": [["thunk"]],
                # L15 C24: the core's task loop (core.vs THE TASK LOOP), VS's own names
                "set-timer!": [["f", "ms", "repeat?"]], "clear-timer!": [["id"]], "queue-microtask!": [["f"]],
-               "run-loop!": [[]]}
+               "run-loop!": [[]],
+               # the functions `future`, `pmap` and `defmethod` expand to: core.vs's rows, spelled without an arity
+               # suffix or on names Clojure has none of. MEASURED without them (2026-12-25, fdeb927f7de, `vs -e`):
+               # `@(future 5)`, `(pmap inc [1 2])` and `(defmethod print-method …)` answered `Unable to resolve symbol:
+               # thread-future` (thread-pmap, defmethod-add), so each unseen one went to the 80 s compiled route
+               "thread-future": [["f"]], "thread-pmap": [["f", "coll"]], "defmethod-add": [["mf", "v", "f"]]}
 # The core rows the analyzer's own rewrites call — not in the roster, so neither the roster nor the symbol table's
 # override names bring them, yet the evaluator runs the IR the analyzer leaves: a statement `swap!` of 2–4 operands is
 # `(vs.core/prog-h-state-swap-stmt<N> (vs.core/rt-win-open) (vs.core/rt-win-q1) (vs.core/rt-win-q2) a f …)`
@@ -100,6 +105,10 @@ ANALYZER_EMITTED = {
     # i) (conj acc i)) acc))` in the REPL answered `Unable to resolve symbol: vs.core/rt-supersede in this context`.
     "rt-supersede": [["old", "new"]],
     "prog-h-throwable":[["cls", "msg"]], "prog-h-defonce": [["v", "f"]], "prog-h-defmulti": [["v", "nm", "d", "dflt", "h"]],
+    # a keyword-dispatched defmulti's row, and the var `print-method` / `print-dup` name (analyzer.vs core-var name).
+    # MEASURED without them (2026-12-25, fdeb927f7de, `vs -e`): `(defmulti ar :k)` answered `Unable to resolve symbol:
+    # vs.core/prog-h-defmulti-kwr`, `(print-method 1 *out*)` `… vs.core/print-method-mfn`
+    "prog-h-defmulti-kwr": [["v", "nm", "d", "dflt", "h", "kr"]], "print-method-mfn": [[]], "print-dup-mfn": [[]],
     "prog-h-def-meta!": [["v", "m"]], "prog-h-def-var!": [["v"]], "prog-h-def-unbound": [["v"]],
     "prog-h-type-object": [["qname"]], "prog-h-vs-type": [["x"]], "prog-h-jindex-of": [["s", "x", "from"]],
     "prog-h-jlast-index-of": [["s", "x", "from"]], "prog-h-var-field-miss!": [["v", "mname"]],
@@ -232,13 +241,13 @@ BB_ARGLISTS = r"""
 
 EXCLUDED = {
     # special forms and macros the analyzer owns, and names that are not functions
-    "def", "declare", "delay", "lazy-seq", "lazy-seq*", "with-out-str*", "clojure.lang.BigInt",
+    "def", "declare", "delay", "lazy-seq", "lazy-seq*", "clojure.lang.BigInt",
     "drop the name and the analyzer will reject it", "resolvable not in CORE_IMPLS", "truth_",
     # host interop with no meaning in a wasm guest, and the test runner's internals
-    "js->clj", "clj->js", "into-array", "to-array", "make-array", "aclone", "aget", "aset", "alength",
+    "js->clj", "clj->js",
     "available-processors", "*test-results*", "report-pass!", "report-fail!", "use-fixtures",
-    "thread-dispatch", "thread-future", "thread-pmap", "thread-spawn", "thread-pmap-sync", "thread-warm-pool!",
-    "push-thread-bindings", "pop-thread-bindings", "defmethod-add", "defmulti-create",
+    "thread-dispatch", "thread-spawn", "thread-pmap-sync", "thread-warm-pool!",
+    "push-thread-bindings", "pop-thread-bindings", "defmulti-create",
     # the REPL provides its own (output capture, namespaces, require — vs.repl.session)
     "println", "print", "prn", "pr", "printf", "newline", "resolve", "find-ns", "all-ns", "ns-publics", "intern",
     "read-string",
@@ -333,6 +342,42 @@ def symtab_rows():
     return [line.split("\t") for line in r.stdout.splitlines() if line]
 
 
+MACROS = os.path.join(VS, "src/vs/macros.vs")
+KERNEL = os.path.join(VS, "src/vs/kernel/wasm/program_runtime.vs")
+# the namespace rows the session's own ns form, in-ns and require answer, and the evaluator's own (vs.repl.eval)
+SESSION_ROWS = {"prog-h-in-ns", "prog-h-ns-load!", "prog-h-ns-load-libs!", "prog-h-load-ns", "prog-h-use!", "rt-ns-cur",
+                "rt-drop-own", "rt-var-of-fn", "prog--string?--1", "prog--slurp--1", "prog--available-processors--0"}
+
+
+def emitted_rows():
+    """every row of vs.core analyzer.vs and macros.vs name — `"vs.core/<row>"`, `(… "<row>" "vs.core")`, `"prog-h-…"` —
+    that core.vs defines or the kernel exports, with its parameters: ANALYZER_EMITTED's set difference, taken at every
+    run instead of by hand. MEASURED before (2026-12-25, fdeb927f7de, `vs -e`): `(assoc m k v k2 v2)` lowers to
+    vs.core/prog-h-ac-open / -step / -last, rows added after the hand-written table: `Unable to resolve symbol:
+    vs.core/prog-h-ac-last`, so every unseen form with one took the 80 s compiled route"""
+    text = "\n".join(re.sub(r"(^|\s);.*$", "", l) for f in (ANALYZER, MACROS) for l in open(f).read().split("\n"))
+    names = set(re.findall(r'"vs\.core/([^"\s]+)"', text)) | set(re.findall(r'"([^"\s]+)" "vs\.core"\)', text)) | set(
+        re.findall(r'"(prog-h-[^"\s]+)"', text))
+    defs = {m.group(1): m.group(2).split() for m in re.finditer(r"^\(defn (\S+) \[([^\]]*)\]", open(CORE).read(), re.M)}
+    rows = {m.group(1): m.group(2).split() for m in
+            re.finditer(r'\{:export "prog:vs\.core/([^"]+)"[^}]*\}\s*\[([^\]]*)\]', open(KERNEL).read())}
+    out = {}
+    for n in names - SESSION_ROWS:
+        ps = defs.get(n, rows.get(n))
+        if ps is not None and "&" not in ps and len(ps) <= VS_MAX_FIXED + 1:
+            out[n] = [ps]
+    return out
+
+
+def core_arities():
+    """the arities core.vs defines each `prog--<name>--<n>` / `prog--<name>--&` row with, as arglists: {name: [[p …] …]}"""
+    out = {}
+    for m in re.finditer(r"^\(defn prog--(\S+?)--(\d+|&) \[([^\]]*)\]", open(CORE).read(), re.M):
+        ps = m.group(3).split()
+        out.setdefault(m.group(1), []).append(["&"] + ps if m.group(2) == "&" else ps)
+    return {n: sorted(als, key=lambda a: ("&" in a, len(a))) for n, als in out.items()}
+
+
 def edn_vectors(s):
     """a nested vector of strings in EDN ([["x" "y"] []]) -> Python lists"""
     stack, cur = [], None
@@ -403,6 +448,8 @@ def wrapper(name, arglists):
 
 def main():
     arities = {}
+    for n, al in emitted_rows().items():
+        ANALYZER_EMITTED.setdefault(n, al)
     override_names = set()
     for row in symtab_rows():
         kind, key = row[0], row[1]
@@ -437,6 +484,11 @@ def main():
     carried = sorted(n for n in carried_members() if n not in names and n not in EXCLUDED)
     als = read_arglists(sorted(set(names) | set(served) | set(carried)), "--arglists" in sys.argv)
     als.update({n: al for n, al in VS_ARGLISTS.items() if n in als})
+    # a roster function Clojure (babashka) names no arglists for is called at the arities core.vs defines it with; it was
+    # left out of the vocabulary, silently. MEASURED before (2026-12-25, fdeb927f7de, `vs -e`): `(time 1)`,
+    # `(with-out-str …)` and `(struct …)` answered `Unable to resolve symbol: time*` (with-out-str*, struct)
+    core_als = core_arities()
+    als.update({n: core_als[n] for n in names if als.get(n) is None and n in core_als and n not in KEPT_VALUES})
     missing = [n for n in names + served if n not in als]
     if missing:
         sys.exit("gen-vocab: no arglists row for %s (re-run with --arglists)" % ", ".join(missing))

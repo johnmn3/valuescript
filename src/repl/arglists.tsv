@@ -16,14 +16,18 @@
 >=	[["x"] ["x" "y"] ["x" "y" "&" "more"]]
 NaN?	[["num"]]
 System/currentTimeMillis	-
+ThreadUnsafeLoadScratch	-
 Throwable->map	[["o"]]
 abs	[["a"]]
 accessor	-
+aclone	[["array"]]
 add-tap	[["f"]]
 add-watch	[["reference" "key" "fn"]]
 agent	[["state" "&" "options"]]
 agent-error	[["a"]]
 agent-errors	-
+aget	[["array" "idx"] ["array" "idx" "&" "idxs"]]
+alength	[["array"]]
 alias	[["alias" "namespace-sym"]]
 alloc_release_thread_pages	-
 alloc_set_current_thread_id	-
@@ -35,6 +39,7 @@ any?	[["x"]]
 apply	[["f" "args"] ["f" "x" "args"] ["f" "x" "y" "args"] ["f" "x" "y" "z" "args"] ["f" "a" "b" "c" "d" "&" "args"]]
 array	-
 array-map	[[] ["&" "keyvals"]]
+aset	[["array" "idx" "val"] ["array" "idx" "idx2" "&" "idxv"]]
 aset-boolean	[["array" "idx" "val"] ["array" "idx" "idx2" "&" "idxv"]]
 aset-byte	[["array" "idx" "val"] ["array" "idx" "idx2" "&" "idxv"]]
 aset-char	[["array" "idx" "val"] ["array" "idx" "idx2" "&" "idxv"]]
@@ -55,6 +60,9 @@ await	[["&" "agents"]]
 await-for	[["timeout-ms" "&" "agents"]]
 bigdec	[["x"]]
 bigint	[["x"]]
+binary	-
+binary-ubyte	-
+binary?	-
 bit-and	[["x" "y"] ["x" "y" "&" "more"]]
 bit-and-not	[["x" "y"] ["x" "y" "&" "more"]]
 bit-clear	[["x" "n"]]
@@ -166,6 +174,8 @@ dec	[["x"]]
 dec'	[["x"]]
 decimal?	[["n"]]
 dedupe	[[] ["coll"]]
+defmethod-add	-
+delay*	-
 delay?	[["x"]]
 deliver	[["promise" "val"]]
 denominator	[["r"]]
@@ -265,6 +275,7 @@ integer?	[["n"]]
 interleave	[[] ["c1"] ["c1" "c2"] ["c1" "c2" "&" "colls"]]
 interpose	[["sep"] ["sep" "coll"]]
 into	[[] ["to"] ["to" "from"] ["to" "xform" "from"]]
+into-array	[["aseq"] ["type" "aseq"]]
 ints	[["xs"]]
 isa?	[["child" "parent"] ["h" "child" "parent"]]
 iterate	[["f" "x"]]
@@ -288,6 +299,7 @@ long-array	[["size-or-seq"] ["size" "init-val-or-seq"]]
 longs	[["xs"]]
 macroexpand	[["form"]]
 macroexpand-1	[["form"]]
+make-array	[["type" "len"] ["type" "dim" "&" "more-dims"]]
 make-hierarchy	[[]]
 map	[["f"] ["f" "coll"] ["f" "c1" "c2"] ["f" "c1" "c2" "c3"] ["f" "c1" "c2" "c3" "&" "colls"]]
 map-entry?	[["x"]]
@@ -300,6 +312,16 @@ max-key	[["k" "x"] ["k" "x" "y"] ["k" "x" "y" "&" "more"]]
 memoize	[["f"]]
 merge	[[] ["x"] ["x" "y"] ["x" "y" "&" "maps"]]
 merge-with	[["f" "&" "maps"]]
+mesh-global:vs_image_n	-
+mesh-global:vs_tcb_base	-
+mesh-global:vs_tcb_bump	-
+mesh-link:image-adopt	-
+mesh-link:image-publish	-
+mesh:ks_lowered	-
+mesh:vs_mesh_set_worker_id	-
+mesh:vs_mesh_shutdown	-
+mesh:vs_thread_init	-
+mesh:vs_worker_loop	-
 meta	[["obj"]]
 methods	[["multifn"]]
 min	[["x"] ["x" "y"] ["x" "y" "&" "more"]]
@@ -465,6 +487,7 @@ simple-keyword?	[["x"]]
 simple-symbol?	[["x"]]
 sleep	-
 slurp	[["f" "&" "opts"]]
+slurp-bytes	-
 some	[["pred" "coll"]]
 some-fn	[["p"] ["p1" "p2"] ["p1" "p2" "p3"] ["p1" "p2" "p3" "&" "ps"]]
 some?	[["x"]]
@@ -506,10 +529,13 @@ tap>	[["x"]]
 test	[["v"]]
 the-ns	[["x"]]
 thread-bound?	[["&" "vars"]]
+thread-future	-
 thread-pcalls	-
+thread-pmap	-
 thread-pmap-chunks	-
 thread-provider	-
 time*	-
+to-array	[["coll"]]
 trampoline	[["f"] ["f" "&" "args"]]
 transduce	[["xform" "f" "coll"] ["xform" "f" "init" "coll"]]
 transient	[["coll"]]

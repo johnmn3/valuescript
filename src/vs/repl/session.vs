@@ -17,6 +17,7 @@
             [vs.repl.eval :as ev]
             [vs.repl.print :as pr]
             [vs.repl.read :as rd]
+            [vs.interop]
             [vs.repl.vocab :as vocab])
   (:refer-clojure :exclude [bytes]))
 
@@ -85,6 +86,10 @@
   [lim]
   (str "… [output truncated at " lim " bytes]"))
 
+;; text written while *out* is bound to a writer of the program's (with-out-str, binding) is that writer's: the runtime's
+;; own print, which writes to *out*. MEASURED before (2026-12-25, fdeb927f7de, `vs -e`): `(with-out-str (print "x"))`
+;; went to the compiled route, 80 s
+(defn- out-bound? [] (let [w *out*] (not (and (vs.core/rt-stream? w) (= 1 (vs.core/rt-stream-kind w))))))
 (defn- out-raw! [s] (let [f (:out @ev/ctx)] (if f (f s) (print s))))
 
 (defn- ends-nl? [s] (and (> (.-length s) 0) (= 10 (.charCodeAt s (dec (.-length s))))))
@@ -137,6 +142,7 @@
     (let [room (out-room) n (.-length s)]
       (cond
         (= n 0) nil
+        (out-bound?) (print s)   ;; a string the program collects is no output: outside the budget
         (or (nil? room) (<= n room)) (do (reset! out-used (+ @out-used n)) (reset! out-bol? (ends-nl? s)) (out-raw! s))
         :else (out-cut! (.slice s 0 (pr/utf8-floor s room))))))
   nil)
@@ -185,6 +191,13 @@
 (defn- r-prn [& xs] (out-values! xs true "\n"))
 (defn- r-pr [& xs] (out-values! xs true ""))
 (defn- r-newline [] (out! "\n"))
+(defn- r-printf [& xs] (out! (apply format xs)))
+;; `(time e)`'s expansion, core.vs prog--time*--1, its line through the session's output
+(defn- r-time* [f]
+  (let [t0 (System/nanoTime)
+        r (f)]
+    (r-prn (str "Elapsed time: " (/ (- (System/nanoTime) t0) 1000000.0) " msecs"))
+    r))
 
 ;; the string-answering printers honor *print-length* / *print-level*, as Clojure's do, and — a VS extension: Clojure's
 ;; have no byte cap — answer at most *output-limit* bytes, then the marker (OUTPUT-CONTROL.md §2), so `(pr-str (range))`
@@ -204,6 +217,11 @@
 
 (defn- builtin-ns? [nm]
   (or (= nm "clojure.core") (= nm "vs.core") (= nm "user")
+      ;; the namespaces core.vs serves (vs.analyzer-scope carried-publics), and clojure.test, whose macros are the
+      ;; analyzer's (clj-test-head?): none is read from Clojure's own source, as the compiled route reads none. MEASURED
+      ;; before (2026-12-25, fdeb927f7de, `vs -e`): `(require '[clojure.pprint :as pp])` answered "Could not locate
+      ;; clojure/pprint.vs on the classpath"
+      (= nm "clojure.test") (some? (vs.analyzer-scope/carried-publics nm))
       (some (fn [k] (str/starts-with? k (str nm "/"))) (keys @ev/vocab))))
 
 (defn- ns->path [nm] (str/replace (str/replace nm "." "/") "-" "_"))
@@ -224,6 +242,14 @@
           @classpath)))
 
 (declare eval-text)
+
+;; THE LANGUAGE'S OWN ROOTS, last on every session's classpath as the compiled route has them (vs.main.compose lib-roots):
+;; <vsroot>/src (clojure.java.io, the Java classes' files) and Clojure's distribution (clojure.core.protocols,
+;; clojure.data, clojure.zip …). MEASURED before (2026-12-25, fdeb927f7de, `vs -e`): `(require 'clojure.java.io)`
+;; answered "Could not locate clojure/java/io.vs on the classpath"
+(defn- language-roots []
+  (let [r (or (System/getenv "VSROOT") "")]
+    (if (= r "") [] [(str r "/src") (str r "/vendor/cohost/resources/cohost/clojure-1.12.0")])))
 
 (defn load-ns!
   "loads namespace nm from source into this instance (once); its errors are raised"
@@ -430,6 +456,24 @@
 
 (declare install-deltas!)
 
+;; a Java class the program carries no file of, named by a static member (`clojure.lang.RT/count`): its shim is a source
+;; file of the language's tree, <vsroot>/src/clojure/lang/RT.vs, which registers the class as it loads. true when it was
+;; loaded. MEASURED before (2026-12-25, fdeb927f7de, `vs -e`): `(clojure.lang.RT/count [1 2])` answered "Unable to
+;; resolve symbol: clojure.lang.RT/count"
+;; A class compiled into the program is never loaded over: its file's defs are the program's own.
+(def ^:private class-tried (atom #{}))
+(defn- load-class-file! [nm]
+  (let [nm (if (str/includes? nm ".") nm (str "java.lang." nm)) p (str nm "/")]
+    (if (or (contains? @class-tried nm) (contains? @loaded nm) (some (fn [k] (str/starts-with? k p)) (keys @ev/program-vars)))
+      false
+      (do (swap! class-tried conj nm)
+          (if (or (builtin-ns? nm) (nil? (find-source nm))) false (do (load-ns! nm) true))))))
+
+;; `(C. arg…)`: the class's file is loaded first when no class of that name has a constructor yet
+(defn- r-construct [c & args]
+  (when (and (string? c) (nil? (get (vs.interop/class-info c) :ctor))) (load-class-file! c))
+  (vs.interop/construct* c args))
+
 (defn install!
   "the vocabulary the evaluator calls through: the runtime's functions, then the REPL's own over them; and the runtime
    compiler vs.core's eval family calls (UP1 C2, below); then the records release's deltas (install-deltas!)"
@@ -439,6 +483,7 @@
   ;; a call site compiles to a single-arity wrapper only for names the REPL does not override
   (reset! ev/vocab-arity (reduce (fn [m k] (dissoc m k)) vocab/by-arity (keys (-overrides))))
   (vs.core/rt-var-set! " vs-repl" runtime-compiler)
+  (reset! ev/class-loader load-class-file!)
   (install-deltas!)
   nil)
 
@@ -455,7 +500,7 @@
    divergences above"
   []
   {"/" r-div "quot" r-quot "rem" r-rem "mod" r-mod "max" r-max "min" r-min "assoc" r-assoc
-   "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline
+   "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline "printf" r-printf "time*" r-time*
    "pr-str" r-pr-str "prn-str" r-prn-str "print-str" r-print-str "println-str" r-println-str
    "read-string" r-read-string "require" r-require "in-ns" r-in-ns "load-file" r-load-file
    "resolve" (fn ([s] (r-resolve nil s)) ([env s] (r-resolve env s)))
@@ -521,7 +566,11 @@
    "get-thread-bindings" (fn [] (ev/var-mark-bindings))
    "with-bindings*" (fn [m f & args] (ev/push-bindings! m) (try (ev/invoke f (vec args)) (finally (ev/pop-bindings!))))
    "System/getProperty" (fn ([k] (launch-property k nil)) ([k d] (launch-property k d)))
-   "System/getenv" (fn ([] {}) ([k] (System/getenv k)))})
+   "System/getenv" (fn ([] {}) ([k] (System/getenv k)))
+   ;; the kernel's System / Thread rows (program_runtime.vs prog:System/…). MEASURED before (2026-12-25, fdeb927f7de,
+   ;; `vs -e`): `(System/nanoTime)` answered "Unable to resolve symbol: System/nanoTime"
+   "System/nanoTime" (fn [] (System/nanoTime)) "System/exit" (fn [c] (System/exit c)) "Thread/sleep" (fn [ms] (Thread/sleep ms))
+   "vs.interop/construct" r-construct})
 
 ;; ── doc metadata: captured from the defining form ───────────────────────────────────────────────────────────
 
@@ -793,7 +842,11 @@
              (when file? (predeclare! forms))
              (loop [i 0 out []]
                (if (< i (count forms))
-                 (recur (inc i) (conj out (emit (eval-form (nth forms i)))))
+                 (let [r (emit (eval-form (nth forms i)))
+                       out (conj out r)]
+                   ;; a file stops at its first error, as Clojure's load does. MEASURED before (2026-12-25): the forms
+                   ;; after it ran, each failing on what the first had not defined
+                   (if (and file? (:error r)) out (recur (inc i) out)))
                  out)))))))))
 
 (defn eval-input
@@ -1260,7 +1313,8 @@
     ;; the program's own source directory leads (VSv1 basePaths ['.'], L11 C14 on the REPL leg), when the launcher named it
     (vec (distinct (concat (if (source-dir) [(source-dir)] [])
                            (split-colon (System/getenv "VS_REPL_PATH"))
-                           (if (= "" root) [] (deps-paths root)))))))
+                           (if (= "" root) [] (deps-paths root))
+                           (language-roots))))))
 
 ;; ── the journal: a rebuild replays it (ruling 2) ────────────────────────────────────────────────────────────
 
