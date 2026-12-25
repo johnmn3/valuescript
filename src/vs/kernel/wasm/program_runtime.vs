@@ -10146,7 +10146,7 @@
              (wasm/return (pg_tkr x)))
            (wasm/return (str_key (wasm/i32-wrap-i64 (wasm/shr-u span 32)) (wasm/i32-wrap-i64 span))))
          (wasm/when (k7_collrootp x)
-           (wasm/return (pg_tkr (kcanon x 1))))   ;; content-addressed (F13, $kcanon)
+           (wasm/return (pg_tkr (kcanon_key x))))   ;; content-addressed (F13, $kcanon)
          ;; a fixed-layout instance (a kernel struct block) keys by CONTENT too, as `=` reads it ($sst_eq): the kernel's
          ;; `tkr` leaf [4][sha32] over its digest — its type's identity and its fields (eve.vs THE STRUCT SEAL, made
          ;; here on demand) — canonical first ($sst_canon: a reference field's value keyed as $kcanon_elt keys an
@@ -10357,7 +10357,7 @@
          (wasm/when (wasm/zero? (k7_kncrootp root)) (wasm/unreachable))
          (wasm/when (wasm/not= (k7_tag root) 237) (wasm/unreachable))
          (wasm/set! key (scanon root key))   ;; a sorted root by `compare` (UP1 A2 slice 6)
-         (wasm/set! koff (dskey key))
+         (wasm/set! koff (dskey_probe key))
          (wasm/when (wasm/< koff 0) (oom_map))   ;; alloc sentinel
          (wasm/set! r (pg_kp root koff))
          (dskey_free koff)
@@ -10503,7 +10503,7 @@
          (wasm/when (wasm/zero? (k7_kncrootp root)) (wasm/unreachable))
          (wasm/when (wasm/not= (k7_tag root) 237) (wasm/unreachable))
          (wasm/set! key (scanon root key))   ;; a sorted root by `compare` (UP1 A2 slice 6)
-         (wasm/set! koff (dskey key))
+         (wasm/set! koff (dskey_probe key))
          (wasm/when (wasm/< koff 0) (oom_map))   ;; alloc sentinel
          (wasm/when (wasm/zero? (pg_kp root koff))
            (dskey_free koff)
@@ -22341,7 +22341,7 @@
        (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a (wasm/shl (wasm/memory-size) 16)))
          (wasm/when (wasm/= (wasm/i32-load a) -151587082) (wasm/return (num_key a))))   ;; a FLOAT64 ($num_key, UP1 A2 slice 4)
        (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (ident_key a)))   ;; by its identity, as $k7tokey (UP1 finish 9)
-       (pg_tkr (kcanon a 1)))
+       (pg_tkr (kcanon_key a)))
      ;; ── three core names the program legs call by name and the pair has no body for
      ;; (MEASURED: of core_vars.vs's 380 names, 291 resolve to no GROUND row and no member at link time;
      ;; these three are the ones linked programs reached first). Armed in the bake's u.fN tables.
@@ -23503,7 +23503,7 @@
        (wasm/let [koff 0 n 0]
          (wasm/when (wasm/zero? (sortedp root)) (wasm/return key))
          ;; the key present under its own hash: no lookup. One mint, one free.
-         (wasm/set! koff (dskey key))
+         (wasm/set! koff (dskey_probe key))
          (wasm/when (wasm/< koff 0) (oom_map))
          (wasm/set! n (pg_kp root koff))
          (dskey_free koff)
@@ -23767,7 +23767,7 @@
      ;; ($k7hmget would run $scanon first — a second mint and probe a key the hash already holds does not need)
      (wasm/defn- sx_val [root key]
        (wasm/let [x 0 r 0]
-         (wasm/set! x (dskey key))
+         (wasm/set! x (dskey_probe key))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_rt_get root x))
          (dskey_free x)
@@ -30829,7 +30829,7 @@
      (wasm/defn f1149 {:export "prog:vs.core/rt-coll-map-dissoc"} [c k]
        (wasm/let [x 0 r 0]
          (wasm/set! k (scanon c k))   ;; a sorted root by `compare` (UP1 A2 slice 6)
-         (wasm/set! x (dskey k))
+         (wasm/set! x (dskey_probe k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hm_dissoc_off c x))
          (wasm/when (wasm/< r 0) (oom_map))
@@ -30842,7 +30842,7 @@
      (wasm/defn f1151 {:export "prog:vs.core/rt-coll-map-has?"} [m k]
        (wasm/let [x 0 r 0]
          (wasm/set! k (scanon m k))   ;; a sorted root by its comparator (UP1 A2 slice 6, L08)
-         (wasm/set! x (dskey k))
+         (wasm/set! x (dskey_probe k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hmck m x))
          (dskey_free x)   ;; L08 C7: the mint is dead after the probe
@@ -30900,7 +30900,7 @@
            (wasm/set! d (wasm/f64-convert-i32-u k))
            (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
            (wasm/return (pg_hm_get_num m d nf)))
-         (wasm/set! x (dskey k))
+         (wasm/set! x (dskey_probe k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hm_get_or m x nf))
          (dskey_free x)
@@ -31052,7 +31052,7 @@
      (wasm/defn tr_dissoc {:export "prog:vs.core/rt-transient-dissoc"} [t k]
        (wasm/let [x 0 r 0 c 0 srt 0 idx 0 b 0]
          (wasm/set! k (scanon t k))   ;; a sorted map drops the key that compares 0 (GAP-COLL-1)
-         (wasm/set! x (dskey k))
+         (wasm/set! x (dskey_probe k))
          (wasm/when (wasm/< x 0) (wasm/unreachable))
          (wasm/set! c (kernel/cnt t))
          (wasm/set! srt (sortedp t))
@@ -31922,7 +31922,7 @@
      (wasm/defn f1179 {:export "prog:vs.core/rt-map-dissoc"} [m k]
        (wasm/let [r 0 x 0]
          (wasm/set! k (scanon m k))   ;; a sorted root by `compare` (UP1 A2 slice 6)
-         (wasm/set! x (dskey k))
+         (wasm/set! x (dskey_probe k))
          (wasm/set! r (pg_hm_dissoc_off m x))
          (wasm/when (wasm/< r 0) (oom_map))
          (wasm/set! r (aord_w m x (meta_carry m r) 0))
@@ -92287,7 +92287,7 @@
      (wasm/defn f1301u {:export "prog:vs.core/rt-map-find"} [m k]
        (wasm/let [sk 0 x 0 present 0 v 0]
          (wasm/set! sk (scanon m k))
-         (wasm/set! x (dskey sk))
+         (wasm/set! x (dskey_probe sk))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! present (pg_kp m x))
          (wasm/when present
@@ -97676,6 +97676,61 @@
      (wasm/defn ds_hits_row {:export "prog:vs.core/rt-ds-hits"} [] (cbox_i32 (kernel/tally_ds_hits)))
      (wasm/defn ds_misses_row {:export "prog:vs.core/rt-ds-misses"} [] (cbox_i32 (kernel/tally_ds_misses)))
      ;; ── THE LITERAL ON THE DATA STACK ── end
+     ;; ── A COLLECTION KEY'S PROBE ── appended, so no function index moves.
+     ;; dskey_probe(k) → the leaf dskey answers, byte for byte, for a row that only looks a key up or removes it: a
+     ;; collection's (a tuple's and a record's, as the vector and the map $k7tokey keys them by) is [4][sha32], the image
+     ;; the kernel computes of it (eve_child_image, the image tkr keys by) written on this thread's data stack. kmap.vs tkr
+     ;; also registers the block under that digest and makes it permanent, so that `keys` can answer it: what a key being
+     ;; stored needs, and a key that is only asked for never does. MEASURED before (2026-12-24, pair 7f39dc69ba6be0c3,
+     ;; clout's grammar through instaparse, 376 samples of its parse at 2 ms): 25 % under -c2-get3, each get keyed by a
+     ;; fresh [index parser]; $pg_tkr 19 % and $kcc_fill's holds most of the rest, and every such key kept for the run.
+     (wasm/defn- dskey_probe [k]
+       (wasm/let [x k b 0]
+         (wasm/when (wasm/bit-or (wasm/<=u k 65535) (k7_handlep k)) (wasm/return (dskey k)))
+         (wasm/if (tupp x)
+           (wasm/set! x (tup_items x))
+           (wasm/when (recp x) (wasm/set! x (rec_mat x))))
+         (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return (dskey k)))
+         (wasm/set! x (kcanon_key x))   ;; it may run a program's code (a record's map) or take runs of its own: before this one's
+         (wasm/set! b (kernel/tally_ds_run 128))   ;; the leaf @0..56; @64 the slot its image is written in
+         (wasm/when (wasm/zero? b) (wasm/return (dskey k)))
+         (wasm/drop (pg_child_image (wasm/+ b 64) x))
+         (wasm/i64-store b (wasm/i64-const "-7523094288207667918"))              ;; STRING_LEAF_CID_LO
+         (wasm/i64-store b (wasm/i64-const "-6148914691236517206") :offset 8)    ;; STRING_LEAF_CID_HI
+         (wasm/i32-store b 33 :offset 16)
+         (wasm/i32-store b 0 :offset 20)
+         (wasm/i32-store8 b 4 :offset 24)
+         (wasm/memory-copy (wasm/+ b 25) (wasm/+ b 96) 32)   ;; the slot's EXTCID_SHA_OFF (32)
+         b))
+     ;; kcanon_key(x) → $kcanon of the collection x keyed by its own content. A vector or list of at most eight elements the
+     ;; cache does not hold is walked and not remembered: the walk costs those eight reads (a nested collection is
+     ;; $kcanon's, which remembers it), and an entry's holds, its later drops and what it keeps alive cost more, for a key
+     ;; most often made for one lookup. A map is always $kcanon's: its walk lists its values first
+     (wasm/defn- kcanon_key [x]
+       (wasm/let [e 0]
+         (wasm/when (wasm/bit-and (kcc_ok x) (wasm/bit-or (wasm/= (wasm/i32-load x) 1431655765) (wasm/= (wasm/i32-load x) 286331153)))   ;; VEC, LIST
+           (wasm/when (wasm/<=u (kernel/cnt x) 8)
+             (wasm/set! e (kcc_entry x 1))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) x) (wasm/= (wasm/i32-load e :offset 4) 1))
+               (wasm/return (wasm/i32-load e :offset 8)))
+             (wasm/return (kcanon_raw x 1))))
+         (kcanon x 1)))
+     ;; kernel/eve_child_image under THE MEMORY MANAGER's guard, as $pg_tkr: x's image at s + 32
+     (wasm/defn- pg_child_image [s x]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/try-table [[:catch f1gap caught]] (kernel/eve_child_image s x))
+                            (wasm/return (pm_leave g 0))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     ;; ── A COLLECTION KEY'S PROBE ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
