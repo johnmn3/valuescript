@@ -1,8 +1,8 @@
-# The slow benchmark rows: where the time goes, and the first two fixes
+# The slow benchmark rows: where the time goes, and three fixes
 
 2026-12-24, ET. Tree `359634db56`, pair `779e4339841e6054`, native mesh engine, a 4-core Linux box. JVM: OpenJDK 21.0.13.1,
-Clojure 1.12.3. The baseline and the attribution come first, then the two fixes, both in the emitter; §The two fixes together
-holds the numbers from the engine's own compiler, which is what a user runs.
+Clojure 1.12.3. The baseline and the attribution come first, then two fixes in the emitter (§The two fixes together
+holds the numbers from the engine's own compiler, which is what a user runs), then one in the kernel (2026-12-25).
 
 ## The board
 
@@ -178,21 +178,56 @@ original emitter (one of each), so it is older than both fixes. The CLI itself d
 engine after 154 and 236 s, the new one after 47 and 63. Its cause was not looked for, and it is not fixed. Switching
 encryption on inside a running program, which the four `ks_*` tests above do, works.
 
-## Measured, not built: one read instead of twenty helpers
+## The third fix: one read instead of twenty helpers (`program_runtime.vs`, commit 9c4d0516b0)
 
-What is left in a read is the kernel's own work repeated: each helper checks again that the value is a block, that it is in
-memory, what kind it is. A hand-written C prototype on top of the first fix made each check once:
+What was left in a read was the kernel's own work repeated: each helper checked again that the value is a block, that it is
+in memory, what kind it is. A map, vector, record or multimethod read now makes each check once, and hands anything that is
+not the plain case to the old code, which is unchanged. A record is tested for first. A C prototype without that order had
+made record-field 10 % slower.
 
-| row | first fix | prototype | |
-| --- | --- | --- | --- |
-| kw-lookup | 833 | 481 | -42 % |
-| map-get-int | 1,262 | 929 | -26 % |
-| vec-nth | 470 | 346 | -26 % |
-| multimethod-call | | | -10 % |
-| record-field | | | +10 % (it would need its own check first) |
+The old kernel against the new one, both on the emitter with the first two fixes. Instructions: callgrind, exact. Time: two
+separate runs of six rounds at n = 100,000, the two boards taking turns at going first, medians, ns an operation. Every
+answer agrees. Full tables: `raw/kernel-read-*.txt`.
 
-Answers agreed. This one belongs in the kernel's `.vs`, so it needs a new compiler pair and the records re-stamped, eve's
-included. That is John's decision.
+| row | instructions before | after | | time before | after | |
+| --- | --- | --- | --- | --- | --- | --- |
+| record-field | 460 | 414 | -10 % | 24.4, 24.3 | 21.1, 21.0 | -14 %, -14 % |
+| kw-lookup | 791 | 557 | -30 % | 40.6, 40.7 | 33.0, 28.6 | -19 %, -30 % |
+| map-get-int | 1,142 | 903 | -21 % | 110.8, 109.3 | 91.4, 92.3 | -18 %, -16 % |
+| vec-nth | 467 | 385 | -18 % | 26.5, 25.7 | 19.5, 19.2 | -26 %, -25 % |
+| multimethod-call | 1,416 | 1,193 | -16 % | 118.0, 99.5 | 80.7, 76.8 | -32 %, -23 % |
+
+The record-field regression is gone. Four timing runs were made and the table holds the last two, chosen for their length, not
+their result. The first two, at n = 50,000, are noisier. In the first the old board always went first: record-field read 10 %
+slower, and rows running the very same instructions read up to 34 % slower (long-add 25 %). In the second, with the order
+alternated, record-field read 15 % faster, vec-nth only 3 % faster, and vec-conj 37 % slower on an unchanged instruction count,
+which neither longer run repeats. The instruction counts are the firm figure; read a time under 10 % as noise.
+
+Not claimed: the stored rows run at most 1 % fewer instructions, and their times moved -7 to -18 % in one run and +7 to
++22 % in the other. map-assoc is 13 to 14 % quicker in both runs on the same instruction count, cause not found. str-concat
+is 3 to 6 % slower in both on the same instruction count, cause not found. The other rows are unchanged.
+
+### Its checks
+
+Pair `1419dcc7c9b5e783`, linked from the records; builder of record `779e4339841e6054`. Records: 23,813
+definitions, 0 stale, 0 doubled. The kernel file's functions match between the two encoders, 3,295 of 3,295. No eve record
+and no compiler-library record went stale; the only eve records re-stamped were the 53 of `src/vs/base/bin.vs` that came
+with the merge of main.
+
+Thirteen test files were chosen around the reads and run on this pair. `test/vs/one_read_test.vs` (new, 366 checks) and ten
+others pass. The rest:
+
+| file | new pair | old pair |
+| --- | --- | --- |
+| `get_door` | 92 pass, 1 fails: `(= :nf ##NaN)` | the same check fails |
+| `fin_u5_records` | traps, call stack exhausted | the same trap |
+
+`net_record_adopt` gave no verdict beside other files and passes alone. The whole suite was not run on this pair.
+`(get x :k)` on a `deftype` answers the field where Clojure answers nil; the old pair does the same, and `one_read_test`
+leaves it out.
+
+`scripts/gate-battery` on this pair: 18 gates pass, 2 fail, so it reads RED. Gate 10: hello-world is over its size bound of
+797,000 B, 2,212,043 B compiled here and 2,210,446 B on the old pair. Gate 17 did not run: babashka is not on this box.
 
 ## Tried and dropped
 
