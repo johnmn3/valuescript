@@ -59,3 +59,79 @@ Run lines:
     BENCH: freq n 20000 values [1000 1000 1000] agree ms native 857.7309307 repl-vs 1031.5077263333333 stock 22982.99740533333 ratio-stock 26.79511322574872
     BENCH: loop n 100000 values [4999950000 4999950000 4999950000] agree ms native 0.0653024 repl-vs 1724.1169836666666 stock 9905.019033 ratio-stock 151679.24966004313
     BENCH: geomean stock/native 403.8282629973644 repl-vs/native 77.72711838532337 over 7 workloads
+
+# usermanager-example: launch to the first page, JVM against VS
+
+Measured 2026-12-25 (morning, ET) at 76bfdf3980b on one 4-core Linux x86-64 box, one side at a time. Same sources, same
+libraries. JVM: `java -cp … clojure.main -m usermanager.main <port>`. VS: `vs run um_run.vs`, the program and its
+libraries on cohost.core (the default core), `VS_TYPES=0`. A launch is timed from the process start to the first answered
+`GET /`, polled every 20 ms.
+
+| launch | JVM ms | VS ms |
+|---|---|---|
+| program never compiled on this machine | not measured from cold | 962711 |
+| compiled, no boot snapshot yet | – | 11643 |
+| compiled and snapshotted, one environment variable changed | – | 10678 to 31113 |
+| compiled and snapshotted, nothing changed (alternating with the JVM) | 7394, 5432, 5221, 5696, 5426 | 938, 910, 951, 924 |
+
+What the numbers say:
+
+- **The VS launch that beats the JVM restores a snapshot of memory taken after the libraries loaded.** It does not load
+  them. The JVM launches load the libraries from source every time. This row is launch time, not load time.
+- **Loading the libraries is slower on VS than on the JVM.** The launch with no snapshot, which runs every top-level form
+  of already compiled code, takes 11.6 s against the JVM's 5.2 to 7.4 s.
+- **The first launch of a program is far slower**: 963 s, about 12 minutes of it the single-threaded compile and the rest
+  the native build. The JVM has no such step.
+- A changed environment variable discards the snapshot. 6ca2360c219 fixes that for a program that reads no variable
+  while it loads (41 to 43 ms with one changed); usermanager's load reads one, so its row stands.
+
+Goal 2 (`docs/cohost-in-vs/PLAN.md`) is therefore NOT met: the same-path load is about twice the JVM's, and a first launch
+is over a hundred times it.
+
+17 requests (lists, forms, saves, deletes, an unknown page, an asset) answered the same on both sides, but for two
+differences: VS writes `Content-Type: text/html; charset=utf-8` where Jetty writes no space, and data saved on VS is lost
+at a restart (its database is in memory).
+
+# Common operations: the default core against the VS core and the JVM
+
+Measured 2026-12-25 at 6ca2360c219 on the same box: ns a call, one warmed run of each row (3 warm-up passes, then one timed),
+the same source on all three (`vs run`, `VS_CORE=vs vs run`, `java clojure.main`), the program's native build already made.
+
+| call | JVM | VS core | default core | default / JVM |
+|---|---|---|---|---|
+| `first` | 122 | 173 | 347 | 2.8 |
+| `rest` | 1010 | 8612 | 9622 | 9.5 |
+| `next` | 51 | 735 | 983 | 19.3 |
+| `seq` | 66 | 8947 | 8979 | 136 |
+| `conj` | 107 | 2462 | 2130 | 19.9 |
+| `assoc` | 135 | 1992 | 4202 | 31.1 |
+| `get` | 38 | 96 | 130 | 3.4 |
+| `kw` | 57 | 93 | 120 | 2.1 |
+| `nth` | 81 | 50 | 64 | 0.8 |
+| `deref` | 56 | 128 | 859 | 15.3 |
+| `swap` | 107 | 1052 | 2212 | 20.7 |
+| `str2` | 749 | 385 | 398 | 0.5 |
+| `count` | 52 | 172 | 202 | 3.9 |
+| `+` | 116 | 141 | 361 | 3.1 |
+| `=` | 172 | 3379 | 3414 | 19.8 |
+| `vector?` | 67 | 311 | 502 | 7.5 |
+| `instance?` | 34 | 5777 | 7191 | 212 |
+| `protocol` | 58 | 96 | 134 | 2.3 |
+| `record` | 51 | 77 | 106 | 2.1 |
+| `apply` | 415 | 4119 | 67552 | 163 |
+| `destr` | 118 | 387 | 1122 | 9.5 |
+| `let-fn` | 49 | 2 | 3 | 0.1 |
+| `str/split` | 797 | 11513 | 10042 | 12.6 |
+| `re-find` | 246 | 10048 | 340154 | 1383 |
+| `mapv1000` | 76699 | 294233 | 2136925 | 27.9 |
+| `map1000` | 89378 | 2114166 | 3479241 | 38.9 |
+| `filter1000` | 68573 | 1445807 | 2241431 | 32.7 |
+| `reduce1000` | 45289 | 8332 | 17340 | 0.4 |
+| `into1000` | 334284 | 11815179 | 12672775 | 37.9 |
+| `for1000` | 63804 | 3864986 | 5250675 | 82.3 |
+| `lazy1000` | 129764 | 15592111 | 16161697 | 125 |
+| `sort1000` | 93030 | 2364 | 13106951 | 141 |
+| `group1000` | 163906 | 12084188 | 11253061 | 68.7 |
+
+`seq` of a four-item vector costs 9 µs on both cores, and what walks a sequence (`map`, `for`, `iterate`, `into`,
+`group-by`) follows it. `apply`, `re-find` and `sort` are slow on the default core alone.
