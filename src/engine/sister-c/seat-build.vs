@@ -5,7 +5,7 @@
    in the vs process.\" It replaces the bash seat.sh and the build.sh it called (deleted 2026-12-19; the pipeline runs
    no bash).
 
-     vs-aot --host --inherit-env --dir /::/ seat-build.wasm <repo-root> <classes.txt> <out.wasm> [<jar> …]
+     vs-aot --host --inherit-env --dir /::/ seat-build.wasm <repo-root> <classes.txt> <out.wasm> [--members=<file>] [--at=<path>] [<jar or folder> …]
 
    prints `SEAT <out.wasm>` and `SEAT-SRC <out>.vs-src` (the VS namespace of each served class, GenSeat's: a source
    root a program requires them from), then `SEAT ok`; exit 0, or 1 with a `SEAT FAIL <why>` line.
@@ -20,7 +20,11 @@
      3  GenSeat over the list on this JVM, by reflection over the jars: SeatDispatch.java and <out>.vs-src
      4  javac SisterSeat + SeatDispatch; TeaVM's C target (sister.Build) to all.c; wasi-sdk clang to <out.wasm>,
         exporting vs_seat_alloc, vs_seat_answer and vs_seat_out (c/vsbridge.h)
-   A JDK class is served by TeaVM's classlib: list it as any class (GenSeat reads its members from this JVM).
+   A JDK class is served by TeaVM's classlib: list it as any class (GenSeat reads its members from this JVM). A line
+   `? <class>` is served when it can be, and said when not (GenSeat's `SEAT-WITHOUT` lines). --members names a file of the
+   member names the program spells, which bounds what else is served (GenSeat); --at the path the seat will stand at, which
+   its namespaces open it by (without it VS_SISTER names it). `vs run` calls this for a program's own classes
+   (src/vs/main/seat.vs).
 
      EJT_FIXTURE_CACHE   the cache (shared with fixtures.vs)   default $HOME/.cache/ejt-track-b
      EJT_M2              a Maven repository                    default $HOME/.m2/repository (read only)
@@ -139,14 +143,17 @@
                   "-Wl,--stack-first" "-Wl,-z,stack-size=8388608" "-Wl,--max-memory=1073741824"
                   "-Wl,--export=vs_seat_alloc" "-Wl,--export=vs_seat_answer" "-Wl,--export=vs_seat_out"])
 
-(defn- seat! [cls tcp sdk list out jars]
+(defn- seat! [cls tcp sdk list out jars members at]
   (let [w (s/join cache (str "tmp-seat-" (now-ms)))
         vsd (str (subs out 0 (- (count out) 5)) ".vs-src")
         cp (fn [& xs] (str/join ":" (flatten xs)))]
     (s/mkdirs! (s/join w "src"))
     (when (s/exists? vsd) (s/rm-tree! vsd))
     (s/mkdirs! vsd)
-    (run! "GenSeat" [java "-cp" (cp [(s/join cls "driver")] tcp jars) "sister.GenSeat" list (s/join w "src/SeatDispatch.java") vsd])
+    (doseq [l (filter (fn [l] (s/starts? l "SEAT-WITHOUT")) (s/text-lines (:out
+     (run! "GenSeat" [java "-cp" (cp [(s/join cls "driver")] tcp jars) "sister.GenSeat" list (s/join w "src/SeatDispatch.java") vsd
+                          (or members (s/join w "members.none")) (or at "")]))))]
+      (println l))
     (spit (s/join w "src/SisterSeat.java") (slurp (s/join here "seat/SisterSeat.java")))
     (run! "javac the seat" [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join w "app") "-cp" (cp [(s/join cls "spatch")] tcp jars)
                             (s/join w "src/SisterSeat.java") (s/join w "src/SeatDispatch.java")])
@@ -163,10 +170,12 @@
   (when (< (count args) 3)
     (fail "usage: seat-build.wasm <repo-root> <classes.txt> <out.wasm> [<jar> …]"))
   (s/mkdirs! cache)
-  (let [list (nth args 1) out (nth args 2) jars (vec (drop 3 args))
+  (let [list (nth args 1) out (nth args 2)
+        opt (fn [k] (some (fn [a] (when (s/starts? a k) (subs a (count k)))) (drop 3 args)))
+        jars (vec (remove (fn [a] (s/starts? a "--")) (drop 3 args)))
         tcp (mapv jar (pins-of "jar" "tcp"))
         cls (classes tcp)
-        vsd (seat! cls tcp (wasi-sdk) list out jars)]
+        vsd (seat! cls tcp (wasi-sdk) list out jars (opt "--members=") (opt "--at="))]
     (println (str "SEAT " out))
     (println (str "SEAT-SRC " vsd))
     (println "SEAT ok")

@@ -38,6 +38,7 @@
   "The `vs` command in ValueScript: the verb table and argv through vs.cli (BUILD-CUTOVER §5a group 1)."
   (:require [clojure.string :as str]
             [vs.cli :as cli]
+            [vs.main.clj :as clj]
             [vs.main.compose :as compose]
             [vs.main.fs :as fs]
             [vs.main.help :as help]
@@ -55,7 +56,7 @@
 
 (def env-names
   "The environment variables the front and its composition read."
-  ["HOME" "PATH" "XDG_CONFIG_HOME" "XDG_CACHE_HOME" "WASMTIME_BIN" "VALUESCRIPT_PATH" "VALUESCRIPT_CORE_PATH"
+  ["HOME" "PATH" "CLJ_CONFIG" "CLJ_CACHE" "GITLIBS" "XDG_CONFIG_HOME" "XDG_CACHE_HOME" "WASMTIME_BIN" "VALUESCRIPT_PATH" "VALUESCRIPT_CORE_PATH"
    "VS_TEST_DIR" "VS_TEST_JOBS" "VS_TEST_LEGS" "VS_TEST_RECEIPT" "VS_SRC_EVAL_ON_SAVE"
    "VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_GIT_ROOTS" "VS_HOST_ROOTS" "VS_EVE_ROOT"
    "VS_PROGRAM_COPY" "VS_PROGRAM_SOURCE" "VS_RUN_COPY" "VS_EVE_STREAM_USE" "LIB_CHAIN_SKIP"
@@ -63,6 +64,8 @@
    ;; (the pack's harvest of a run's threads module: the linux pack of 8ace7a8b292 carried 0 objects and a fresh
    ;; install's `vs <file>` compiled the whole system), VS_RUN_SESSION, VS_RELEASE_DELTAS, VS_TEST_COMPILE_TIMEOUT
    "VS_RUN_KEEP" "VS_RUN_SESSION" "VS_RELEASE_DELTAS" "VS_TEST_COMPILE_TIMEOUT"
+   ;; THE RUN'S LAUNCH: the record the launcher looked for (aot/vs.c run_fast), where vs.main.run launch-file writes it
+   "VS_RUN_LAUNCH_AT"
    ;; groups 3 and 4: the compile and the run
    "TMPDIR" "VS_AOT" "VS_HOME" "VS_COMPILE_CACHE" "VS_COMPILE_VALIDATE" "VS_COMPILE_WINDOW_BYTES"
    "VS_COMPILE_WINDOW_SLICE" "VS_COMPILE_JOBS" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_SOURCEMAP_FILE" "VS_SOURCEMAP_SOURCE"
@@ -512,34 +515,14 @@
 
 ;; ── the clj grammar (cli_clj, clj_main) ──────────────────────────────────────────────────────────────────────────────
 
-(defn- clj-refuse [spelling row why]
-  (die (str "'" spelling "' is not answered by the vs shell — parity row " row ": " why)))
-
-(def ^:private resolver "which the vs shell does not perform — the resolver family owns it")
-
-(def ^:private clj-opt-refusals
-  "cli_clj's -S options and their parity rows."
-  {"-Sdeps-file" ["P18" "not a stock clj option (a deps.clj extra); stock's route is -Sdeps with the file's contents"]
-   "-Shelp" ["P19" "not a stock clj option (a deps.clj extra)"]
-   "-Spom" ["P15" "removed from stock clj; its successor is -X:deps mvn-pom"]
-   "-Spath" ["P12" (str "the classpath print needs dependency resolution, " resolver)]
-   "-Stree" ["P10" (str "the dependency tree needs dependency resolution, " resolver)]
-   "-Sforce" ["P14" (str "forces dependency resolution, " resolver)]
-   "-Srepro" ["P16" "a resolution setting (the user-level deps.edn is skipped), meaningless where the shell performs no resolution"]
-   "-Strace" ["P17" (str "traces dependency resolution, " resolver)]
-   "-Scp" ["P11" "by design: vs computes no classpath in the clj sense — composition is namespace-driven"]})
-
 (declare clj-script)
 
 (defn- clj-init-files
-  "clj_main's staging of the -i inits, in order: a .clj / .cljc init is the sister's (P27); a file is read where it
-   is, else under the library roots (never eve's sources); else it is no such resource. nil when every one is found."
+  "clj_main's staging of the -i inits, in order: a file is read where it is, else under the library roots (never eve's sources); else it is no such resource. nil when every one is found."
   [ctx inits]
   (some (fn [[k v]]
           (when (= k :file)
             (cond
-              (or (str/ends-with? v ".clj") (str/ends-with? v ".cljc"))
-              (die (str "-i " v ": a .clj init file is the sister's code (parity row P27) — refused rather than misread as vs source"))
               (fs/file? (path ctx v)) nil
               (str/starts-with? v "eve/") (die (str "-i: no such file or resource: " v))
               (some (fn [r] (fs/file? (path ctx (str r "/" v))))
@@ -548,17 +531,31 @@
         inits))
 
 (defn- clj-no-main
-  "clj_main with no main-opt: stock runs the inits, then a REPL. With no init, the REPL; with -e inits only, those
-   forms as one program; an -i init is refused (a REPL cannot inherit init state)."
+  "clj_main with no main-opt: with no init, the REPL; with inits, clojure.main's null-opt runs them and ends (no REPL).
+   MEASURED before (2026-12-24): `-M -i f.clj` was refused, under the claim that stock goes on to a REPL"
   [ctx inits]
   (cond
     (empty? inits) (repl ctx)
-    (some (fn [[k _]] (= k :file)) inits)
-    (let [f (some (fn [[k v]] (when (= k :file) v)) inits)]
-      (die (str "-i " f " with no main-opt would continue into a REPL in stock clj; a vs REPL session cannot inherit init state in this build — refused rather than silently dropped (give the inits a script to run with)")))
+    (some (fn [[k _]] (= k :file)) inits) (or (clj-init-files ctx inits) {:do :clj :verb "-M -i" :inits inits :args []})
     :else {:do :clj :verb "-M -e" :inits inits}))
 
+(defn- report-flag
+  "the target of the last --report among clojure.main's init opts, or nil"
+  [args]
+  (loop [[a v & more] args t nil]
+    (cond (= a "--report") (recur more v)
+          (contains? #{"-e" "--eval" "-i" "--init"} a) (recur more t)
+          :else t)))
+
+(declare clj-main-plan)
+
 (defn- clj-main
+  "clojure.main's arguments as a plan (clj-main-plan), with where its error report goes (--report) when they say"
+  [ctx args]
+  (let [q (clj-main-plan ctx args) t (report-flag args)]
+    (cond-> q (and t (:do q)) (assoc :report t))))
+
+(defn- clj-main-plan
   "clj_main: clojure.main's opts — init opts (-e, -i) in order, then ONE main opt (a script, `-` for stdin, -r, -m),
    then the program's arguments verbatim."
   [ctx args]
@@ -570,10 +567,11 @@
         (contains? #{"-i" "--init"} a) (if (empty? more) (die "-i needs a file") (recur (rest more) (conj inits [:file (first more)])))
         (= a "--report") (if (empty? more)
                            (die "--report needs a target (a file path, stderr or none)")
-                           (clj-refuse "--report" "P24" "the report mechanism is cohost's main/exec surface, not the vs shell's; the option is refused, never swallowed"))
+                           (recur (rest more) inits))
         (contains? #{"-m" "--main"} a) (if (empty? more)
                                          (die "-m needs a namespace name")
-                                         (clj-refuse (str "-m " (first more)) "P22" "a main namespace is clj code and runs through the sister — the execution family owns it (Phase 3)"))
+                                         (or (clj-init-files ctx inits)
+                                             {:do :clj :verb "-m" :main-ns (first more) :args (vec (rest more)) :inits inits}))
         (contains? #{"-r" "--repl"} a)
         (cond
           (seq more) (die "program arguments after -r cannot be bound: a REPL session's *command-line-args* has no channel from the shell (the engine's argv is fixed by vs/repl/engine.py) — refused rather than dropped")
@@ -586,43 +584,31 @@
         :else (clj-script ctx a (vec more) inits)))))
 
 (defn- clj-script
-  "clj_main's script main-opt: a .vs file that exists, run with its arguments after the inits; a .clj / .cljc script
-   is the sister's (P27)."
+  "clj_main's script main-opt: a file that exists (.clj, .cljc, .vs, or any name, as clojure.main loads it), run with
+   its arguments after the inits."
   [ctx main pargs inits]
-  (cond
-    (or (str/ends-with? main ".clj") (str/ends-with? main ".cljc"))
-    (clj-refuse main "P27" "a .clj script is the sister's code — .clj execution from vs is the execution family's row (Phase 3); a .vs script runs today")
-    (not (str/ends-with? main ".vs")) (die (str "no such program file: " main " — a clj-shaped invocation takes a .vs file"))
-    (not (fs/file? (path ctx main))) (die (str "no such program file: " main))
-    :else (or (clj-init-files ctx inits) {:do :clj :verb "-M" :file main :args pargs :inits inits})))
+  (if (fs/file? (path ctx main))
+    (or (clj-init-files ctx inits) {:do :clj :verb "-M" :file main :args pargs :inits inits})
+    (die (str "no such program file: " main))))
 
-(defn- clj
-  "cli_clj: clj-opts (-S*, -P, -A, -J), then one exec-opt (-M / -X / -T / absent), then clj_main."
+(defn- clj-verb
+  "the Clojure CLI's command line (vs.main.clj/parse, the script's own option loop): an answer; clojure.main's arguments
+   with no class path asked for, planned here; else a run over the class path (vs.main.run/clojure-run). Of the
+   `-J` options, a -Dname=value is the run's Java property (vs.main.clj/java-props); any other sets a JVM, and nothing here."
   [ctx args]
-  (loop [args args verbose false]
-    (let [[a & more] args]
-      (cond
-        (= a "-Sdescribe") {:exit 0 :out (describe-edn ctx)}
-        (= a "-Sverbose") (recur more true)
-        (= a "-Sdeps") (if (empty? more)
-                         (die "-Sdeps needs an EDN string")
-                         (clj-refuse "-Sdeps" "P8" (str "deps data feeds dependency resolution, " resolver)))
-        (= a "-Sthreads") (if (empty? more)
-                            (die "-Sthreads needs a count")
-                            (clj-refuse "-Sthreads" "P13" (str "a download setting for dependency resolution, " resolver)))
-        (contains? clj-opt-refusals a) (let [[row why] (get clj-opt-refusals a)] (clj-refuse a row why))
-        (and a (str/starts-with? a "-S")) (unknown-option a)
-        (and a (str/starts-with? a "-J")) (clj-refuse a "P25" "a JVM option: no JVM stands in vs's path, and vs refuses it by name rather than swallowing it silently")
-        (= a "-P") (clj-refuse "-P" "P26" (str "prepare is dependency resolution, " resolver))
-        (and a (str/starts-with? a "-A")) (clj-refuse a "P34" (str "aliases are inputs to the deps basis; the vs shell performs no resolution — the resolver family owns it"))
-        :else
-        (let [r (cond
-                  (and a (str/starts-with? a "-X")) (clj-refuse a "P31" "an exec function from a clj lib runs through the sister — the execution family owns it (Phase 3)")
-                  (and a (str/starts-with? a "-T")) (clj-refuse a "P33" "tool mode is a delegation to an external clojure in stock's world; inside the vs embedding there is no external -T")
-                  (and a (str/starts-with? a "-M") (not= a "-M")) (clj-refuse a "P34" "aliases on -M are inputs to the deps basis; the vs shell performs no resolution — the resolver family owns it")
-                  (= a "-M") (clj-main ctx (vec more))
-                  :else (clj-main ctx (vec args)))]
-          (if verbose (assoc r :verbose (describe-edn ctx)) r))))))
+  (let [o (clj/parse args)
+        plain? (and (not-any? o [:sdeps :scp :path :tree :trace :prep :pom :aliases :tool-name])
+                    (contains? #{:main :repl} (:mode o)) (= "" (:repl-aliases o))
+                    (not (fs/file? (path ctx "deps.edn"))))]
+    (cond
+      (:exit o) o
+      (:help o) {:exit 0 :out usage-text}
+      (:describe o) {:exit 0 :out (describe-edn ctx)}
+      :else (cond-> (if (and plain? (not-any? (fn [a] (or (= a "-m") (= a "--main"))) (:args o)))
+                      (let [q (clj-main ctx (:args o)) ps (clj/java-props o nil)]
+                        (cond-> q (and (:do q) (not= ps "")) (assoc :java-props ps)))
+                      {:do :clojure :verb "clojure" :o o :plan clj-main})
+              (:verbose o) (assoc :verbose (describe-edn ctx))))))
 
 ;; ── the verb table (cli_entry) ───────────────────────────────────────────────────────────────────────────────────────
 
@@ -689,7 +675,12 @@
       ;; `vs upgrade` is the launcher's (vs.c upgrade): it replaces the engine this front runs on
       (= verb "upgrade") (die "`vs upgrade` runs through bin/vs (the launcher replaces the engine; this front cannot)")
       (contains? #{"src" "src!"} verb) (src-verb ctx verb args)
-      (clj-word? verb) (clj ctx argv)
+      (clj-word? verb) (clj-verb ctx argv)
+      ;; cohost's command line, `cohost :<target> <clojure arguments>`: this program is the target :vs; another target's
+      ;; is the program that runs it, `clojure` for :clj and :jvm, `cohost` for the rest
+      (= verb ":vs") (plan ctx args)
+      (str/starts-with? verb ":") {:do :target :verb verb :prog (if (contains? #{":clj" ":jvm"} verb) "clojure" "cohost")
+                                   :args (if (contains? #{":clj" ":jvm"} verb) args (vec argv))}
       ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's
       ;; `vs-wasm-leg --compile-windowed` and its test_one subshell
       ;; a sixth word of --test-one and a second of the compile children is the overflow mode of the parent's run
@@ -700,6 +691,8 @@
         (= "throw" (second args)) (assoc :long-overflow "throw"))
       (str/starts-with? verb "-") (unknown-option verb)
       (str/ends-with? verb ".vs") (file-verb ctx "run" argv)
+      ;; `clojure script.clj args…`: clojure.main's script path
+      (or (str/ends-with? verb ".clj") (str/ends-with? verb ".cljc")) (clj-verb ctx argv)
       :else (die (str "unknown verb '" verb "' (see `vs --help`)")))))
 
 (defn main

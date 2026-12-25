@@ -217,7 +217,13 @@
         rel (if (fs/under? f dir) (subs f (inc (count dir))) f)
         line (fn [verdict summary] (str (pad7 verdict) " " rel (if (and summary (not= summary "")) (str "  (" summary ")") "")))]
     (try
-      (fs/copy-file f src)
+      ;; THE DEFAULT CORE: the copy is the text the compose reads, as `vs compile`'s is (build.vs), so the test's own code
+      ;; is on the core its libraries are on. MEASURED before (2026-12-25, pair e355e094286b03a7): the copy was the file's
+      ;; bytes, so a test called VS's own fns — k6_lookingat_string_test.vs 16 passed, 15 failed, its (re-matcher …) VS's,
+      ;; which has no .lookingAt; `(resolve 're-matcher)` there answered #'clojure.core/re-matcher
+      (let [t (fs/read-text f)
+            s (when t (c/read-source ctx f))]
+        (if (and s (not= s t)) (fs/write-file src s) (fs/copy-file f src)))
       (let [ctx (-> ctx
                     (assoc-in [:env "VS_PROGRAM_COPY"] src)
                     (assoc-in [:env "VS_PROGRAM_SOURCE"] (str (fs/dirname f) "/" base))

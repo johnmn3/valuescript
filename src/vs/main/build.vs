@@ -952,6 +952,8 @@
             (do (fs/unlink sm)
                 (errln! ctx (str "vs: the mesh link's source map was not attached: " (cut160 (tail-line (str (:out r) (:err r)))))))))))))
 
+(declare read-trim)
+
 (defn mesh-link!
   "mesh_link: under VS_LINK_MESH=1 the stream <lk>/<stem>.rec linked again as the worker mesh's module over the builder
    (`pairlink <builder> program mesh`), the plain module and its names kept aside and put back; the link's `MESH` lines
@@ -969,7 +971,11 @@
         (let [art (artifact ctx)
               fdirs (mapcat (fn [[hd g]] ["--dir" (str hd "::" g)]) (c/foreign-dir-pairs ctx))
               r (run-module ctx (concat ["--dir" (str lk "::/") "--dir" (str (fs/cd-pwd (:pwd ctx) (fs/dirname art)) "::/vs1")] fdirs)
-                            art ["pairlink" (fs/basename art) "program" "mesh" (str stem ".rec")]
+                            art (vec (concat ["pairlink" (fs/basename art) "program" "mesh"]
+                                             ;; the served stream's forms run into THE BOOT SNAPSHOT (boot.vs `boot <n>`)
+                                             (when-let [n (when-let [d (env ctx "VS_EVE_STREAM_USE")] (read-trim (str d "/forms")))]
+                                               (when (re-matches #"[0-9]+" n) ["boot" n]))
+                                             [(str stem ".rec")]))
                             {:out :file :out-file (str lk "/link-mesh.out") :err :file :err-file (str lk "/link-mesh.err") :in :null})
               e (or (fs/read-text (str lk "/link-mesh.err")) "")
               rc (:exit r)]

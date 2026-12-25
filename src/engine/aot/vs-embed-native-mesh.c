@@ -544,6 +544,44 @@ static int msnap_map_packed(const char *path) {
   return 1;
 }
 #endif
+#ifndef _WIN32
+/* THE SNAPSHOT'S TAIL: the image is whole pages; after it each dep (vs-load.c hdep: its nine numbers, the path's length, the
+ * path), then the image's length, the deps' count and a mark. One file, so an image is never read with another's deps */
+enum { MSNAP_MARK = 0x33534e41 };
+static int mfull(int fd, const void *b, size_t n, off_t at) { return pwrite(fd, b, n, at) == (ssize_t) n; }
+static int msnap_tail_write(int fd, size_t img) {
+  off_t at = (off_t) img;
+  for (int k = 0; k < HDEPS; k++) {
+    const hdep *d = &HDEP[k];
+    uint64_t v[10] = {(uint64_t) d->follow, (uint64_t) d->err, d->dev, d->ino, d->mode, d->nlink, d->size, d->mt, d->ct, strlen(d->path) + 1};
+    if (!mfull(fd, v, sizeof v, at) || !mfull(fd, d->path, (size_t) v[9], at + (off_t) sizeof v)) return 0;
+    at += (off_t) (sizeof v + v[9]);
+  }
+  uint64_t f[3] = {img, (uint64_t) HDEPS, MSNAP_MARK};
+  return mfull(fd, f, sizeof f, at);
+}
+/* the image's length with its deps in HDEP; 0: no snapshot of this form */
+static size_t msnap_tail_read(int fd, size_t size) {
+  uint64_t f[3];
+  if (size < sizeof f || pread(fd, f, sizeof f, (off_t) (size - sizeof f)) != (ssize_t) sizeof f) return 0;
+  if (f[2] != MSNAP_MARK || !f[0] || (f[0] & 4095) || f[0] > size - sizeof f || f[1] > HDEP_MAX) return 0;
+  off_t at = (off_t) f[0], end = (off_t) (size - sizeof f);
+  hdeps_drop();
+  for (uint64_t k = 0; k < f[1]; k++) {
+    uint64_t v[10];
+    if (at + (off_t) sizeof v > end || pread(fd, v, sizeof v, at) != (ssize_t) sizeof v) return 0;
+    at += (off_t) sizeof v;
+    if (!v[9] || v[9] > 4096 || at + (off_t) v[9] > end) return 0;
+    hdep d = {(int32_t) v[0], (int32_t) v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], malloc((size_t) v[9])};
+    if (!d.path) return 0;
+    if (pread(fd, d.path, (size_t) v[9], at) != (ssize_t) v[9] || d.path[v[9] - 1]) { free(d.path); return 0; }
+    HDEP[HDEPS++] = d;
+    at += (off_t) v[9];
+  }
+  return (size_t) f[0];
+}
+#endif
+static char m_changed[4096];   /* the dep that kept a snapshot from being used this launch */
 static int msnap_map(const char *path) {
 #ifdef _WIN32
   if (!msnap_view_on()) return msnap_map_packed(path);
@@ -551,7 +589,7 @@ static int msnap_map(const char *path) {
   int fd = open(path, O_RDONLY);
   if (fd < 0) return 0;
   struct stat st;
-  if (fstat(fd, &st) || st.st_size <= 0 || (size_t) st.st_size > msize()) { close(fd); return 0; }
+  if (fstat(fd, &st) || st.st_size <= 0 || (size_t) st.st_size > msize() + (size_t) HDEP_MAX * 4400) { close(fd); return 0; }
 #ifdef _WIN32
   if (m_split == 1 && msnap_view_on()) {
     int v = vs_map_snapshot(mbase(), fd, (size_t) st.st_size, msize());
@@ -564,7 +602,17 @@ static int msnap_map(const char *path) {
     }
   }
 #endif
-  void *r = mmap(mbase(), (size_t) st.st_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, 0);
+  size_t img = (size_t) st.st_size;
+#ifndef _WIN32
+  const char *ch = NULL;
+  if (!(img = msnap_tail_read(fd, img)) || (ch = hdeps_hold(FD[3].host))) {
+    if (ch) snprintf(m_changed, sizeof m_changed, "%s", ch);
+    hdeps_drop();
+    close(fd);
+    return 0;
+  }
+#endif
+  void *r = mmap(mbase(), img, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, 0);
 #ifdef _WIN32
   if (r != MAP_FAILED && getenv("VS_MESH_SNAP_SELFTEST") && !strcmp(getenv("VS_MESH_SNAP_SELFTEST"), "1")) msnap_selftest(fd, (size_t) st.st_size);
 #endif
@@ -597,6 +645,9 @@ static void msnap_write(const char *path) {
     last = off + 4096;
   }
   if (ftruncate(fd, (off_t) last)) {}
+#ifndef _WIN32
+  if (!msnap_tail_write(fd, last)) { fprintf(stderr, "vs-embed mesh: snapshot write failed: errno %d\n", errno); close(fd); unlink(tmp); return; }
+#endif
   close(fd);
   rename(tmp, path);
 #ifdef _WIN32
@@ -736,6 +787,25 @@ static vs_inst *minst_new(thr_t *th, const char *who) {
     mdie(th->host.trapped ? 134 : 1, who, why);
   return I;
 }
+/* the arguments and the whole environment this process gives the guest, in order: the key of a boot that read them */
+static void mgiven_key(char out[17]) {
+  sha256_t s;
+  char hex[65];
+  sha_init(&s);
+  for (int i = 0; i < H.argc; i++) sha_add(&s, (const uint8_t *) H.argv[i], strlen(H.argv[i]) + 1);
+  sha_add(&s, (const uint8_t *) "", 1);
+  for (int i = 0; i < GENVC; i++) sha_add(&s, (const uint8_t *) GENV[i], strlen(GENV[i]) + 1);
+  sha_hex(&s, hex);
+  memcpy(out, hex, 16);
+  out[16] = 0;
+}
+/* a worker was given a task (mesh.vs vs_worker_loop: its control block's words, 16 bytes a worker from the TCB + 64, are 0
+ * until one is posted): its stack and its place in the ring are its thread's, which no snapshot of the memory holds */
+static int mtasks_posted(void) {
+  const uint32_t *c = (const uint32_t *) (mbase() + m_tcb_base + 64);
+  for (int i = 0; i < 4 * m_nworkers; i++) if (__atomic_load_n(&c[i], __ATOMIC_ACQUIRE)) return 1;
+  return 0;
+}
 static thr_t *m_thr[MESH_MAXW + 1];
 #ifdef _WIN32
 static int m_obj_memo;   /* the object's path from the memo (1) or from vs-aot --build (0): the stats line's "memo" */
@@ -796,6 +866,63 @@ static void *mworker(void *arg) {
   pthread_mutex_unlock(&m_done_mu);
   return NULL;
 }
+/* THE CUT: how many of the forms before the program's own a snapshot may hold, kept beside it: the number, then the dep whose
+ * change last kept a snapshot from being used. No file: all of them (-1) */
+static int32_t mcut_read(const char *snap, char *dep, size_t cap) {
+  char p[4500], b[4200];
+  int32_t n = -1;
+  dep[0] = 0;
+  snprintf(p, sizeof p, "%s.cut", snap);
+  FILE *f = fopen(p, "rb");
+  if (!f) return -1;
+  size_t k = fread(b, 1, sizeof b - 1, f);
+  fclose(f);
+  b[k] = 0;
+  char *nl = strchr(b, '\n');
+  if (!nl || sscanf(b, "%d", &n) != 1) return -1;
+  nl[1 + strcspn(nl + 1, "\n")] = 0;
+  snprintf(dep, cap, "%s", nl + 1);
+  return n;
+}
+static void mcut_write(const char *snap, int32_t n, const char *dep) {
+  char p[4500], tmp[4600];
+  snprintf(p, sizeof p, "%s.cut", snap);
+  snprintf(tmp, sizeof tmp, "%s.%d.tmp", p, (int) getpid());
+  FILE *f = fopen(tmp, "wb");
+  if (!f) return;
+  fprintf(f, "%d\n%s\n", n, strchr(dep, '\n') ? "" : dep);
+  if (fclose(f) || rename(tmp, p)) unlink(tmp);
+}
+/* THE PRIMER: a boot that touched the host in form n leaves no snapshot of itself, so this same launch is started once more
+ * in the background, silent: it boots to form n, keeps the snapshot and ends before any later form. All it does is what the
+ * forms before n do, which is to compute and read files (VS_MESH_PRIME=0: no primer, the next launch keeps the snapshot) */
+static char **m_argv;
+static int m_prime;
+static void mprime(void) {
+#ifndef _WIN32
+  char self[4300], *e = getenv("VS_MESH_PRIME");
+  if (m_prime || (e && !strcmp(e, "0"))) return;
+  ssize_t k = vs_self_exe(self, sizeof self - 1);
+  if (k <= 0) return;
+  self[k] = 0;
+  size_t n = 0;
+  while (environ[n]) n++;
+  char **ev = malloc((n + 2) * sizeof *ev);
+  if (!ev) return;
+  memcpy(ev, environ, n * sizeof *ev);
+  ev[n] = (char *) "VS_MESH_PRIME=1";
+  ev[n + 1] = NULL;
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
+  posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
+  posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
+  pid_t pid;
+  posix_spawn(&pid, self, &fa, NULL, m_argv, ev);
+  posix_spawn_file_actions_destroy(&fa);
+  free(ev);
+#endif
+}
 static void *mrun_main(void *arg) {
   (void) arg;
   thr_t *th = m_thr[0];
@@ -807,7 +934,7 @@ static void *mrun_main(void *arg) {
   int32_t n = m_nworkers;
   m_t_inst = now_ns();
   const char *snap = getenv("VS_MESH_SNAP");
-  char snapp[4400];
+  char snapp[4400], snapg[4400] = "";   /* snapg: the snapshot of a boot that read what it was given (HOST_GIVEN) */
   if ((snap && !strcmp(snap, "0")) || mboot_encrypts()) snap = NULL;
   else if (!(snap && *snap)) {
     snap = NULL;
@@ -817,22 +944,48 @@ static void *mrun_main(void *arg) {
 #ifdef _WIN32   /* THE PACKED SNAPSHOT (snap3p, msnap_write_packed); the mapped view's own (snap2s, sparse) when it is on */
       snprintf(snapp, sizeof snapp, "%s/%s-%s-%s.snap", m_dir, m_sha, msnap_view_on() ? "snap2s" : "snap3p", ek);
 #else
-      snprintf(snapp, sizeof snapp, "%s/%s-snap2-%s.snap", m_dir, m_sha, ek);
+      snprintf(snapp, sizeof snapp, "%s/%s-snap3-%s.snap", m_dir, m_sha, ek);
+      {
+        char gk[17];
+        mgiven_key(gk);
+        snprintf(snapg, sizeof snapg, "%s/%s-snap3-%s-%s.snap", m_dir, m_sha, ek, gk);
+      }
 #endif
       snap = snapp;
     }
   }
   int split = snap && mexported("vs_boot") && mexported("vs_run") && mexported("vs_restore");
   int restored = 0;
-  if (split) { long long a = now_ns(); restored = msnap_map(snap); if (restored) m_t_snap_ms = (now_ns() - a) / 1e6; }
+  if (split) { long long a = now_ns(); restored = (snapg[0] && msnap_map(snapg)) || msnap_map(snap); if (restored) m_t_snap_ms = (now_ns() - a) / 1e6; }
   if (mcall(th, I, "vs_thread_init", &n, 1, NULL, &why, &code)) mdie(1, "main: vs_thread_init", why);
   m_t_init = now_ns();
   pthread_barrier_wait(&m_go);
   int k;
+  volatile int32_t *stop = (volatile int32_t *) (mbase() + m_tcb_base + m_tcb_size - 16);   /* STOP, CUR, START (boot.vs $lk_mesh_forms) */
+  if (split && !restored) {
+    char dep[4096];
+    int32_t cut = mcut_read(snap, dep, sizeof dep);
+    if (m_changed[0]) {
+      if (!strcmp(dep, m_changed)) snprintf(HDEP_OFF, sizeof HDEP_OFF, "%s", dep);
+      else mcut_write(snap, cut, m_changed);
+    }
+    stop[0] = cut;
+    HOST_CUR_AT = (uint32_t) (m_tcb_base + m_tcb_size - 12);
+    HOST_BOOT = 1;
+  }
   if (!split) k = mcall(th, I, "_start", NULL, 0, NULL, &why, &code);
   else {
     k = mcall(th, I, restored ? "vs_restore" : "vs_boot", NULL, 0, NULL, &why, &code);
-    if (k == 0 && !restored) msnap_write(snap);
+    if (k == 0 && !restored) {
+      const char *no = HOST_TOUCHED ? HOST_TOUCHED : mtasks_posted() ? "a task given to a worker" : hfds_open() ? "a file left open" : NULL;
+      HOST_BOOT = 0;
+      if (!no) msnap_write(HOST_GIVEN && snapg[0] ? snapg : snap);
+      else if (getenv("VS_MESH_STATS")) fprintf(stderr, "vs-embed-native mesh: no snapshot kept: %s, form %d\n", no, HOST_CUT);
+      if (HOST_TOUCHED && HOST_CUT >= 0) { mcut_write(snap, HOST_CUT, HDEP_OFF[0] ? HDEP_OFF : m_changed); mprime(); }
+      if (m_prime) _exit(0);
+    }
+    HOST_BOOT = 0;
+    if (m_prime) _exit(0);
     if (k == 0) { free(why); k = mcall(th, I, "vs_run", NULL, 0, NULL, &why, &code); }
   }
   fflush(stdout);
@@ -902,6 +1055,9 @@ static void musage(void) {
 /* argv[0] is "mesh" */
 static int mesh_main(int argc, char **argv) {
   m_t_start = now_ns();
+  m_argv = argv - (strcmp(argv[0], "mesh") == 0);
+  m_prime = getenv("VS_MESH_PRIME") && !strcmp(getenv("VS_MESH_PRIME"), "1");
+  if (m_prime) { unsetenv("VS_MESH_PRIME"); if (nice(10) == -1) {} }   /* unset: the guest's environment is the launch's own */
   QUIET_TRAPS = 1;
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) musage();
   const char *path = argv[1];

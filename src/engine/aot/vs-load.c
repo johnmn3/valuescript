@@ -36,6 +36,9 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/mman.h>
+#ifdef __linux__
+#include <sys/vfs.h>
+#endif
 #if defined(__linux__) || defined(__APPLE__)
 #include <sys/random.h>
 #if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
@@ -246,7 +249,24 @@ static int32_t w_args_sizes_get(vs_inst *I, int32_t argc_p, int32_t size_p) {
   return E_SUCCESS;
 }
 
+/* THE BOOT SNAPSHOT's marks (vs-embed-native-mesh.c mrun_main), kept while HOST_BOOT: while the forms before the program's
+ * own run. HOST_TOUCHED: the first call whose answer another launch may not have (the clock, random bytes, stdin, a listing
+ * of a folder) or whose effect it must have again (a write): a snapshot past it would keep the first launch's answer or lose
+ * the effect, so the next one stops before the form that made it, HOST_CUT (the module's CUR word at HOST_CUR_AT, boot.vs
+ * $lk_mesh_forms; -1: before any form). A file only read is no such call: each path asked and what the file system said of
+ * it is a dep, kept in the snapshot and asked again before it is used (hdeps_hold). HOST_GIVEN: the arguments or the
+ * environment were read: the snapshot serves only a launch given the same */
+static const char *volatile HOST_TOUCHED;
+static volatile int HOST_GIVEN, HOST_BOOT;
+static uint32_t HOST_CUR_AT;
+static int32_t HOST_CUT = -1;
+static void host_touched(vs_inst *I, const char *who) {
+  if (!HOST_BOOT || HOST_TOUCHED) return;
+  HOST_CUT = HOST_CUR_AT ? (int32_t) get32(I, HOST_CUR_AT) - 1 : -1;
+  HOST_TOUCHED = who;
+}
 static int32_t w_args_get(vs_inst *I, int32_t argv_p, int32_t buf_p) {
+  HOST_GIVEN = 1;
   uint32_t p = (uint32_t) argv_p, b = (uint32_t) buf_p;
   for (int i = 0; i < H.argc; i++) {
     uint32_t n = (uint32_t) strlen(H.argv[i]) + 1;
@@ -272,6 +292,7 @@ static int32_t w_environ_sizes_get(vs_inst *I, int32_t count_p, int32_t size_p) 
 }
 
 static int32_t w_environ_get(vs_inst *I, int32_t env_p, int32_t buf_p) {
+  HOST_GIVEN = 1;
   uint32_t p = (uint32_t) env_p, b = (uint32_t) buf_p;
   for (int i = 0; i < GENVC; i++) {
     uint32_t n = (uint32_t) strlen(GENV[i]) + 1;
@@ -287,6 +308,7 @@ static int32_t w_environ_get(vs_inst *I, int32_t env_p, int32_t buf_p) {
 static void w_proc_exit(vs_inst *I, int32_t code) { thread_exit(I, code); }
 
 static int32_t w_random_get(vs_inst *I, int32_t buf, int32_t len) {
+  host_touched(I, "random_get");
   if (!span(I, (uint32_t) buf, (uint32_t) len)) return E_INVAL;
   uint8_t *p = I->mem + (uint32_t) buf;
   for (uint32_t got = 0; got < (uint32_t) len;) {
@@ -297,7 +319,7 @@ static int32_t w_random_get(vs_inst *I, int32_t buf, int32_t len) {
   return E_SUCCESS;
 }
 
-static int32_t w_clock_time_get(vs_inst *I, int32_t id, int64_t precision, int32_t out) {
+static int32_t w_clock_time_get(vs_inst *I, int32_t id, int64_t precision, int32_t out) { host_touched(I, "clock_time_get");
   (void) precision;
   struct timespec ts;
   clockid_t c = id == 0 ? CLOCK_REALTIME : id == 1 ? CLOCK_MONOTONIC : (clockid_t) -1;
@@ -331,6 +353,79 @@ static int32_t fdnew(int host, int is_dir) {
     if (!FD[k].used) { FD[k] = (wfd) {1, host, is_dir, 0}; return k; }
   return -1;
 }
+
+/* THE DEPS: what the boot asked the file system without changing it, by path under the guest's "/". HDEP_OFF: a path the
+ * snapshot's last two checks found changed (a log, a database) is no dep, so the boot stops before the form that reads it */
+typedef struct { int32_t follow, err; uint64_t dev, ino, mode, nlink, size, mt, ct; char *path; } hdep;
+enum { HDEP_MAX = 1024 };
+static hdep HDEP[HDEP_MAX];
+static int HDEPS;
+static char HDEP_OFF[4096];
+static pthread_mutex_t HDEP_MU = PTHREAD_MUTEX_INITIALIZER;
+#ifdef __APPLE__
+#define ST_NS(st, x) ((uint64_t) (st)->st_##x##timespec.tv_sec * 1000000000u + (uint64_t) (st)->st_##x##timespec.tv_nsec)
+#else
+#define ST_NS(st, x) ((uint64_t) (st)->st_##x##tim.tv_sec * 1000000000u + (uint64_t) (st)->st_##x##tim.tv_nsec)
+#endif
+static hdep hdep_of(int follow, int err, const struct stat *st) {
+  hdep d = {follow, err, 0, 0, 0, 0, 0, 0, 0, NULL};
+  if (!err) {
+    d.dev = (uint64_t) st->st_dev; d.ino = (uint64_t) st->st_ino; d.mode = (uint64_t) st->st_mode;
+    d.nlink = (uint64_t) st->st_nlink; d.size = (uint64_t) st->st_size;
+#ifndef _WIN32
+    d.mt = ST_NS(st, m); d.ct = ST_NS(st, c);
+#endif
+  }
+  return d;
+}
+static int hdep_eq(const hdep *a, const hdep *b) {
+  return a->err == b->err && a->dev == b->dev && a->ino == b->ino && a->mode == b->mode && a->nlink == b->nlink
+      && a->size == b->size && a->mt == b->mt && a->ct == b->ct;
+}
+/* 1: kept (or no boot runs), 0: not a dep a later launch can ask again */
+static int hdep_note(const wfd *dir, const char *path, int follow, int err, const struct stat *st) {
+  if (!HOST_BOOT || HOST_TOUCHED) return 1;
+#ifdef _WIN32
+  (void) dir; (void) path; (void) follow; (void) err; (void) st;
+  return 0;   /* its packed snapshot keeps no deps */
+#else
+  if (!dir->pre || (HDEP_OFF[0] && !strcmp(HDEP_OFF, path))) return 0;
+  if (err && err != ENOENT && err != ENOTDIR && err != ENAMETOOLONG && err != ELOOP) return 0;
+  hdep d = hdep_of(follow, err, st);
+  int ok = 0, k = 0;
+  pthread_mutex_lock(&HDEP_MU);
+  while (k < HDEPS && (HDEP[k].follow != follow || strcmp(HDEP[k].path, path))) k++;
+  if (k < HDEPS) ok = hdep_eq(&HDEP[k], &d);   /* asked before: a file that changed meanwhile is no dep */
+  else if (HDEPS < HDEP_MAX && (d.path = strdup(path))) { HDEP[HDEPS++] = d; ok = 1; }
+  pthread_mutex_unlock(&HDEP_MU);
+  return ok;
+#endif
+}
+/* an opened file whose bytes its stat answers for: a regular file with some, not one the kernel makes as it is read */
+static int hdep_plain(int h, const struct stat *st) {
+  if (!HOST_BOOT || S_ISDIR(st->st_mode)) return 1;
+  if (!S_ISREG(st->st_mode) || st->st_size == 0) return 0;
+#ifdef __linux__
+  struct statfs fs;
+  if (fstatfs(h, &fs) || fs.f_type == 0x9fa0 || fs.f_type == 0x62656572 || fs.f_type == 0x27e0eb || fs.f_type == 0x63677270) return 0;
+#else
+  (void) h;
+#endif
+  return 1;
+}
+static int hdep_fd(int32_t fd) { const wfd *f = fdget(fd); return !HOST_BOOT || !f || (fd > 2 && !f->pre); }
+/* the first dep that does not hold now under the directory `root`, else NULL */
+static const char *hdeps_hold(int root) {
+  for (int k = 0; k < HDEPS; k++) {
+    struct stat st;
+    int e = fstatat(root, HDEP[k].path, &st, HDEP[k].follow ? 0 : AT_SYMLINK_NOFOLLOW) ? errno : 0;
+    hdep d = hdep_of(HDEP[k].follow, e, &st);
+    if (!hdep_eq(&HDEP[k], &d)) return HDEP[k].path;
+  }
+  return NULL;
+}
+static void hdeps_drop(void) { while (HDEPS) free(HDEP[--HDEPS].path); }
+static int hfds_open(void) { for (int k = 3; k < NFD; k++) if (FD[k].used && !FD[k].pre) return 1; return 0; }
 
 /* A guest path, relative to a directory fd: copied out of guest memory and resolved lexically — "." and empty
  * components dropped, ".." taking back the component before it — and refused when it would leave the sandbox
@@ -444,7 +539,7 @@ static int32_t bridge_iovs(vs_inst *I, int32_t iov0, int32_t n, int32_t done_p, 
   put32(I, (uint32_t) done_p, total);
   return E_SUCCESS;
 }
-static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
+static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) { host_touched(I, "fd_write");
   if (BRIDGE && !BRIDGE_MUTE && fd == 1) return bridge_iovs(I, iov, n, p, 0);
   if (NAMES && fd == 2)   /* the report's "last lines on stderr" (vs-term.h) */
     for (int32_t k = 0; k < n; k++) {
@@ -454,18 +549,18 @@ static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_
     }
   return iovs(I, fd, iov, n, p, io_wr, 1, 0);
 }
-static int32_t w_fd_read(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
+static int32_t w_fd_read(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) { if (!hdep_fd(fd)) host_touched(I, "fd_read");
   if (BRIDGE && !BRIDGE_MUTE && fd == 0 && ANS.n == ANS_AT && bridge_busy()) bridge_pump(-1);   /* an op outstanding: its answer */
   if (BRIDGE && !BRIDGE_MUTE && fd == 0 && ANS.n > ANS_AT) return bridge_iovs(I, iov, n, p, 1);
   return iovs(I, fd, iov, n, p, io_rd, 0, 0);
 }
-static int32_t w_fd_pread(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) {
+static int32_t w_fd_pread(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) { if (!hdep_fd(fd)) host_touched(I, "fd_pread");
   return iovs(I, fd, iov, n, p, io_prd, 1, off);
 }
 /* fd_pwrite: the mesh link (boot.vs lk_mesh_patch) rewrites a 5-byte LEB in bytes it has already written. Without it the
  * call met the iiili:i ENOSYS stub and the link died 74: MEASURED (2026-11-27, pair e901396bcb's own and two probe pairs)
  * every native-front compile under VS_LINK_MESH=1 wrote no threads module, so `vs run --workers N` ran on one thread */
-static int32_t w_fd_pwrite(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) {
+static int32_t w_fd_pwrite(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) { host_touched(I, "fd_pwrite");
   return iovs(I, fd, iov, n, p, io_pwr, 1, off);
 }
 
@@ -522,7 +617,7 @@ static int32_t w_fd_prestat_dir_name(vs_inst *I, int32_t fd, int32_t p, int32_t 
   return E_SUCCESS;
 }
 
-static int32_t w_fd_filestat_get(vs_inst *I, int32_t fd, int32_t out) {
+static int32_t w_fd_filestat_get(vs_inst *I, int32_t fd, int32_t out) { if (!hdep_fd(fd)) host_touched(I, "fd_filestat_get");
   wfd *f = fdget(fd);
   if (!f) return E_BADF;
   struct stat st;
@@ -539,7 +634,9 @@ static int32_t w_path_filestat_get(vs_inst *I, int32_t fd, int32_t flags, int32_
   DIRFD(fd);
   GPATH(path, p, n);
   struct stat st;
-  if (fstatat(d_->host, path, &st, (flags & 1) ? 0 : AT_SYMLINK_NOFOLLOW) != 0) return werr(errno);
+  int e = fstatat(d_->host, path, &st, (flags & 1) ? 0 : AT_SYMLINK_NOFOLLOW) ? errno : 0;
+  if (!hdep_note(d_, path, flags & 1, e, &st)) host_touched(I, "path_filestat_get");
+  if (e) return werr(e);
   if (!span(I, (uint32_t) out, 64)) return E_INVAL;
   put_filestat(I, (uint32_t) out, &st);
   return E_SUCCESS;
@@ -559,15 +656,20 @@ static int32_t w_path_open(vs_inst *I, int32_t fd, int32_t dirflags, int32_t p, 
   if (oflags & 4) fl |= O_EXCL;
   if (oflags & 8) fl |= O_TRUNC;
   if (fdflags & 1) fl |= O_APPEND;
+  if ((oflags & (1 | 8)) || wr) host_touched(I, "path_open");
   int h;
   if (oflags & 2) h = openat(d_->host, path, fl | O_DIRECTORY | O_RDONLY);
   else {
     h = openat(d_->host, path, fl | (wr ? (rd ? O_RDWR : O_WRONLY) : O_RDONLY), 0666);
     if (h < 0 && errno == EISDIR) h = openat(d_->host, path, (fl & ~(O_CREAT | O_EXCL | O_TRUNC)) | O_RDONLY | O_DIRECTORY);
   }
-  if (h < 0) return werr(errno);
   struct stat st;
-  fstat(h, &st);
+  int e = h < 0 ? errno : 0;
+  int se = e;   /* a refusal a stat does not give (a link not followed, no permission) is no dep */
+  if (!e) fstat(h, &st);
+  else if (HOST_BOOT) se = fstatat(d_->host, path, &st, (dirflags & 1) ? 0 : AT_SYMLINK_NOFOLLOW) ? errno : 0;
+  if (se != e || !hdep_note(d_, path, dirflags & 1, e, &st) || (!e && !hdep_plain(h, &st))) host_touched(I, "path_open");
+  if (e) return werr(e);
   int32_t g = fdnew(h, S_ISDIR(st.st_mode));
   if (g < 0) { close(h); return E_NOSPC; }
   if (!span(I, (uint32_t) out, 4)) return E_INVAL;
@@ -575,22 +677,22 @@ static int32_t w_path_open(vs_inst *I, int32_t fd, int32_t dirflags, int32_t p, 
   return E_SUCCESS;
 }
 
-static int32_t w_path_create_directory(vs_inst *I, int32_t fd, int32_t p, int32_t n) {
+static int32_t w_path_create_directory(vs_inst *I, int32_t fd, int32_t p, int32_t n) { host_touched(I, "path_create_directory");
   DIRFD(fd);
   GPATH(path, p, n);
   return mkdirat(d_->host, path, 0777) ? werr(errno) : E_SUCCESS;
 }
-static int32_t w_path_unlink_file(vs_inst *I, int32_t fd, int32_t p, int32_t n) {
+static int32_t w_path_unlink_file(vs_inst *I, int32_t fd, int32_t p, int32_t n) { host_touched(I, "path_unlink_file");
   DIRFD(fd);
   GPATH(path, p, n);
   return unlinkat(d_->host, path, 0) ? werr(errno) : E_SUCCESS;
 }
-static int32_t w_path_remove_directory(vs_inst *I, int32_t fd, int32_t p, int32_t n) {
+static int32_t w_path_remove_directory(vs_inst *I, int32_t fd, int32_t p, int32_t n) { host_touched(I, "path_remove_directory");
   DIRFD(fd);
   GPATH(path, p, n);
   return unlinkat(d_->host, path, AT_REMOVEDIR) ? werr(errno) : E_SUCCESS;
 }
-static int32_t w_path_rename(vs_inst *I, int32_t fd, int32_t p, int32_t n, int32_t fd2, int32_t p2, int32_t n2) {
+static int32_t w_path_rename(vs_inst *I, int32_t fd, int32_t p, int32_t n, int32_t fd2, int32_t p2, int32_t n2) { host_touched(I, "path_rename");
   DIRFD(fd);
   GPATH(from, p, n);
   wfd *t = fdget(fd2);
@@ -603,7 +705,7 @@ static int32_t w_path_rename(vs_inst *I, int32_t fd, int32_t p, int32_t n, int32
 /* fd_readdir: the cookie is the index of the next entry; each call re-reads the directory from its start (a fresh
  * handle on the same directory), writes whole 24-byte dirents and names until the buffer is full (the last one cut
  * short, as WASI allows: bufused == buf_len says there is more). */
-static int32_t w_fd_readdir(vs_inst *I, int32_t fd, int32_t buf, int32_t len, int64_t cookie, int32_t used_p) {
+static int32_t w_fd_readdir(vs_inst *I, int32_t fd, int32_t buf, int32_t len, int64_t cookie, int32_t used_p) { host_touched(I, "fd_readdir");
   DIRFD(fd);
   if (!span(I, (uint32_t) buf, (uint32_t) len) || !span(I, (uint32_t) used_p, 4)) return E_INVAL;
   int h = openat(d_->host, ".", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
@@ -650,7 +752,7 @@ static int32_t w_fd_readdir(vs_inst *I, int32_t fd, int32_t buf, int32_t len, in
  * a real wait: poll(2) on the fds' host descriptors until one is ready (each reported, with HANGUP at end of input) or
  * the earliest clock passes (that clock reported). Under --host, fd 0's read is the bridge's: ready at once while an
  * answer is queued; while an op is outstanding the wait runs the bridge's loop (vs-bridge-net.h) until one is. */
-static int32_t w_poll_oneoff(vs_inst *I, int32_t in, int32_t out, int32_t nsubs, int32_t nev_p) {
+static int32_t w_poll_oneoff(vs_inst *I, int32_t in, int32_t out, int32_t nsubs, int32_t nev_p) { host_touched(I, "poll_oneoff");
   if (nsubs <= 0) return E_INVAL;
   if (!span(I, (uint32_t) in, 48u * (uint32_t) nsubs) || !span(I, (uint32_t) out, 32u * (uint32_t) nsubs)
       || !span(I, (uint32_t) nev_p, 4)) return E_INVAL;

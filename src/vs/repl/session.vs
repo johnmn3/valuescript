@@ -442,6 +442,14 @@
   (install-deltas!)
   nil)
 
+(defn- launch-property
+  "a Java property the command line gave this REPL (`vs -J-Dk=v`: VS_JAVA_PROPS, one `k=v` a line, a later one winning,
+   as java.lang.System reads it in a run), else `d`"
+  [k d]
+  (reduce (fn [r l] (let [i (str/index-of l "=")]
+                      (cond (nil? i) (if (= l k) "" r) (= k (subs l 0 i)) (subs l (inc i)) :else r)))
+          d (str/split-lines (or (System/getenv "VS_JAVA_PROPS") ""))))
+
 (defn- -overrides
   "the REPL's own functions over the runtime's: output capture, namespaces, require, the measured value-dispatch
    divergences above"
@@ -512,7 +520,7 @@
                           (with-redefs-fn vm (fn [] (ev/with-redefs-var-marks mm f))))))
    "get-thread-bindings" (fn [] (ev/var-mark-bindings))
    "with-bindings*" (fn [m f & args] (ev/push-bindings! m) (try (ev/invoke f (vec args)) (finally (ev/pop-bindings!))))
-   "System/getProperty" (fn ([k] nil) ([k d] d))
+   "System/getProperty" (fn ([k] (launch-property k nil)) ([k d] (launch-property k d)))
    "System/getenv" (fn ([] {}) ([k] (System/getenv k)))})
 
 ;; ── doc metadata: captured from the defining form ───────────────────────────────────────────────────────────

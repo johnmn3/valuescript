@@ -1,0 +1,1 @@
+{:paths ["src"] :deps {x/c {:local/root "../lib-c"}}}

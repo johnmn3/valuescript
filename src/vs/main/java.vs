@@ -455,7 +455,7 @@
 
 ;; ── java_roots ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
-(defn- jsrc [ctx] (or (c/env ctx "VS_JAVA_SRC") (str (:vsroot ctx) "/src")))
+(defn jsrc [ctx] (or (c/env ctx "VS_JAVA_SRC") (str (:vsroot ctx) "/src")))
 
 ;; THE SCAN CACHE: java-scan's findings of a file kept on disk, keyed by its path and stat signature (fs/stat-sig: device,
 ;; inode, size, mtime) and this scanner's version — a file a compile scans is scanned again only when it changed. Bump
@@ -464,7 +464,13 @@
 ;; started): vs.main.java/java-scan in 21 of 60 samples, every Java class file scanned again on every compile
 (def ^:private scan-version "java-scan-v1")
 
-(defn- scan-lines
+(defn- jfile
+  "the file `rel` under the Java root, else under a VS_JAVA_ROOTS folder, or nil"
+  [ctx rel]
+  (some (fn [r] (let [p (str r "/" rel)] (when (c/file? ctx p) p)))
+        (cons (jsrc ctx) (remove (fn [d] (= d "")) (fs/colon-fields (or (c/env ctx "VS_JAVA_ROOTS") ""))))))
+
+(defn scan-lines
   "java-scan's findings of `file`, from THE SCAN CACHE when the file is unchanged."
   [ctx file]
   (let [p (fs/absolute (:pwd ctx) file)
@@ -541,9 +547,7 @@
                           ;; the class's file under the Java root, else under a VS_JAVA_ROOTS directory (colon-separated:
                           ;; a TeaVM sister seat's generated namespaces, GenSeat's <seat>.vs-src), so
                           ;; a library that only imports a class the seat serves loads it as it loads a java.* class
-                          (let [rel (str "/" (str/replace x "." "/") ".vs")
-                                p (some (fn [r] (let [p (str r rel)] (when (c/file? ctx p) p)))
-                                        (cons root (fs/colon-fields (or (c/env ctx "VS_JAVA_ROOTS") ""))))]
+                          (let [p (jfile ctx (str (str/replace x "." "/") ".vs"))]
                             (if p [["L" x] ["F" p]] [["L" x]]))
                           (let [p (str root "/" (c/ns-rel x) ".vs")]
                             (when (c/file? ctx p) [["F" p]]))))
@@ -783,8 +787,8 @@
         add-out (fn [p] (vswap! state (fn [s] (-> s (update :seen conj p) (update :out conj p)))))
         req (fn req [f]
               (doseq [r (c/requires-of ctx f)]
-                (let [p (str root "/" (c/ns-rel r) ".vs")]
-                  (when (and (c/file? ctx p) (not (seen? p)) (not (carried? r)))
+                (let [p (jfile ctx (str (c/ns-rel r) ".vs"))]   ;; a seat's namespaces require vs.seat.classes, beside them
+                  (when (and p (not (seen? p)) (not (carried? r)))
                     (vswap! state update :seen conj p)
                     (req p)
                     (vswap! state update :out conj p)))))

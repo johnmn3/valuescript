@@ -18,9 +18,12 @@
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.main.build :as b]
+            [vs.main.clj :as clj]
             [vs.main.compose :as c]
+            [vs.main.deps :as deps]
             [vs.main.fs :as fs]
             [vs.main.read :as rd]
+            [vs.main.seat :as seat]
             [vs.main.test :as t]
             [vs.toolchain.records :as records]
             [vs.toolchain.session :as ses]))
@@ -44,7 +47,7 @@
 (defn- run-cache-on? [ctx]
   (and (not= "0" (env ctx "VS_RUN_CACHE")) (not= "0" (env ctx "VS_COMPILE_CACHE"))))
 
-(declare mesh-run mesh-exec run-workers with-scratch)
+(declare mesh-run mesh-exec run-workers with-scratch repl-run)
 
 ;; ── THE INCREMENTAL RUN (2026-12-08) ─────────────────────────────────────────────────────────────────────────────────
 ;; `vs run <file.vs>` through THE SESSION, per definition: the program's records live in its own records tree
@@ -145,25 +148,46 @@
 ;; second launch answered on 8080 after 44 s, of it ~22 s the front deciding again (two composes 6.4 s, the stream
 ;; choice ~4 s, the link's key over every form ~7 s) before the kept threads module ran.
 (defn- launch-file
-  "THE LAUNCH's record for `abs`: <cache>/vs/run-launch/<sha16 of the file, the workers, the tree and the environment
-   the run reads (every VS_* / XDG_* variable, HOME, TMPDIR)>"
+  "THE LAUNCH's record for `abs`: <cache>/vs/run-launch/<key>, the key the launcher looked for and handed over
+   (VS_RUN_LAUNCH_AT: `<key> <workers> <file>`, aot/vs.c run_fast) when it is this file's at these workers; else (no
+   launcher in front, or a host whose launcher keeps none) a sha16 of the file, the workers, the tree and the variables
+   this front reads"
   [ctx abs workers]
-  (let [e (sort (keep (fn [[k v]]
+  (let [[at w f] (when-let [a (env ctx "VS_RUN_LAUNCH_AT")] (str/split a #" " 3))
+        e (sort (keep (fn [[k v]]
                         (when (and v (not= v "")
+                                   (not= k "VS_RUN_LAUNCH_AT")
                                    (or (str/starts-with? k "VS_") (str/starts-with? k "XDG_") (= k "HOME") (= k "TMPDIR")))
                           (str k "=" v)))
                       (:env ctx)))]
     (str (b/cache-home ctx) "/vs/run-launch/"
-         (.slice (ses/sha (str "vs-run-launch 1\n" abs "\n" workers "\n" (:vsroot ctx) "\n" (str/join "\n" e))) 0 16))))
+         (if (and at (= w (str workers)) (= f abs))
+           at
+           (.slice (ses/sha (str "vs-run-launch 2\n" abs "\n" workers "\n" (:vsroot ctx) "\n" (str/join "\n" e))) 0 16)))))
+
+(defn- dir-sig
+  "a source folder's signature: the names a require can find in it, its folders' and its source files' (aot/vs.c
+   run_dir_sig, the same names), or \"-\" when it cannot be listed"
+  [p]
+  (if-let [ns (fs/list-names p)]
+    (.slice (ses/sha (str/join (map (fn [n] (str n "\n"))
+                                    (sort (filter (fn [n] (and (not (str/starts-with? n "."))
+                                                               (or (some (fn [x] (and (> (.-length n) (.-length x)) (str/ends-with? n x)))
+                                                                         [".vs" ".clj" ".cljc" ".cljs" ".edn" ".java" ".class" ".jar"])
+                                                                   (fs/directory? (str p "/" n)))))
+                                                  ns)))))
+            0 16)
+    "-"))
 
 (defn- launch-put!
   "THE LAUNCH's record written: the kept link `ldir` (its `stem`, the records `rec` and sources `lay` its trap map
-   reads) and the stat signature of every input, each input's directory and the threads module"
+   reads), the stat signature of every input and of the threads module (`f`), and each input's folder's (`d`, dir-sig)"
   [lf ldir stem rec lay inputs]
   (let [tw (str ldir "/" stem ".threads.wasm")
-        files (distinct (concat inputs (map fs/dirname inputs) [tw]))
-        t (str "vs-run-launch 1\ndir " ldir "\nstem " stem "\nrec " rec "\nlay " lay "\n"
-               (str/join "\n" (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) files)) "\n")]
+        files (distinct (concat inputs [tw]))
+        t (str "vs-run-launch 2\ndir " ldir "\nstem " stem "\nrec " rec "\nlay " lay "\n"
+               (str/join "\n" (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) files)) "\n"
+               (str/join "\n" (map (fn [p] (str "d " (dir-sig p) " " p)) (distinct (map fs/dirname inputs)))) "\n")]
     (fs/mkdirs (fs/dirname lf))
     (when (fs/write-file (str lf ".tmp") t) (fs/rename (str lf ".tmp") lf))))
 
@@ -173,10 +197,11 @@
   (when-let [t (fs/read-text lf)]
     (let [ls (str/split-lines t)
           kv (fn [k] (some (fn [l] (when (str/starts-with? l (str k " ")) (subs l (inc (count k))))) ls))
-          fl (filter (fn [l] (str/starts-with? l "f ")) ls)]
-      (when (and (= (first ls) "vs-run-launch 1") (seq fl) (kv "dir") (kv "stem")
+          fl (filter (fn [l] (or (str/starts-with? l "f ") (str/starts-with? l "d "))) ls)]
+      (when (and (= (first ls) "vs-run-launch 2") (seq fl) (kv "dir") (kv "stem")
                  (every? (fn [l] (let [r (subs l 2) i (.indexOf r " ")]
-                                   (and (pos? i) (= (subs r 0 i) (or (fs/stat-sig (subs r (inc i))) "-")))))
+                                   (and (pos? i) (= (subs r 0 i) (let [p (subs r (inc i))]
+                                                             (if (str/starts-with? l "d ") (dir-sig p) (or (fs/stat-sig p) "-")))))))
                          fl))
         {:dir (kv "dir") :stem (kv "stem") :rec (kv "rec") :lay (kv "lay")}))))
 
@@ -206,6 +231,15 @@
                    workers args capture
                    (fn [] (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h)))))))))
 
+(defn program-text
+  "the program `abs` as THE INCREMENTAL RUN harvests and compiles it: as the compose reads it, on THE DEFAULT CORE with
+   cohost.core's publics referred into its namespace (vs.main.compose core-surface-text); off the surface, the file's own
+   text. MEASURED before (2026-12-24, pair 7f39dc69ba6be0c3): the harvest read the file's bytes, so the program's
+   definitions called VS's own fns — its record of (def vfirst first) names the leaf `first` — while its libraries and
+   every whole compile were on cohost's: (mod k 1200) 100 ns under `vs run`, 4,872 under VS_RUN_SESSION=0"
+  [ctx abs]
+  (c/core-surface-text ctx abs (or (fs/read-text abs) "")))
+
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
    file that is not .vs, a program whose prelude is more than its libraries, VS_RUN_SESSION=0): the caller runs it
@@ -219,7 +253,7 @@
    while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
    2 passed."
   [ctx file workers args capture]
-  (let [ctx0 ctx   ;; the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
+  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
         img (b/session-image ctx)
         abs (fs/abs-file (:pwd ctx) file)
         ;; the compile's own decision (build.vs served-ctx, as compile-here makes it): the libraries the served stream
@@ -241,7 +275,7 @@
                                          {:logical (str "lib" (str/replace l "/" "%")) :text text
                                           :nsf (ses/ns-form fs0) :forms fs0}))
                        (:lib-pieces cm))
-            raw (or (fs/read-text abs) "")
+            raw (program-text ctx abs)
             forms (ses/split-forms raw)
             nsf0 (ses/ns-form forms)
             nsn (or (inc-ns-name nsf0) "user")
@@ -395,6 +429,9 @@
   [ctx file mode args capture]
   (let [ctx (b/table-ctx ctx)
         _ (b/check-env* ctx)
+        ;; `reported`: this program is the one whose uncaught error is written down (compose.vs core-surface-text)
+        report-of (fn [ctx p] (cond-> ctx (:report ctx) (assoc :report-of (b/path ctx p))))
+        ctx (report-of ctx file)
         sdir (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file)))
         cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)
         workers (run-workers ctx)
@@ -408,7 +445,7 @@
                 src (str t "/" (if (or (str/ends-with? bn ".vs") (str/ends-with? bn ".cljs")) bn (str bn ".vs")))]
             (when-not (fs/write-file src (eval-text ctx (or (fs/read-text (b/path ctx file)) "")))
               (die (str "eval: cannot write the program into " t) 1))
-            (mesh-run cctx src workers args capture))))
+            (mesh-run (report-of cctx src) src workers args capture))))
       :else (mesh-run cctx file workers args capture))))
 
 (defn- eval-bb-out!
@@ -454,8 +491,6 @@
           (if (= k :eval)
             (eval-source (str v "\n") rend)
             (cond
-              (or (str/ends-with? v ".clj") (str/ends-with? v ".cljc"))
-              (die (str "-i " v ": a .clj init file is the sister's code (parity row P27) — refused rather than misread as vs source") 2)
               (fs/file? (b/path ctx v)) (fs/read-text (b/path ctx v))
               (str/starts-with? v "eve/") (die (str "-i: no such file or resource: " v) 2)
               :else (if-let [r (some (fn [r] (when (fs/file? (b/path ctx (str r "/" v))) (str r "/" v))) (c/lib-roots ctx))]
@@ -480,14 +515,153 @@
          (fn [t]
            (let [stdin? (= (:verb p) "-M -")
                  main (if stdin? (str t "/stdin.vs") (:file p))
-                 ctx (if stdin? (assoc-in ctx [:env "VS_SOURCE_DIR"] (:pwd ctx)) ctx)]
+                 ctx (if (or stdin? (nil? main)) (assoc-in ctx [:env "VS_SOURCE_DIR"] (:pwd ctx)) ctx)]
              (when stdin? (fs/write-file main (read-stdin)))
-             (if (empty? inits)
+             (if (and main (empty? inits))
                (:exit (run-program ctx main :run (:args p) false))
                (let [prog (str t "/prog.vs")
-                     ctx (if stdin? ctx (assoc-in ctx [:env "VS_SOURCE_DIR"] (fs/cd-pwd (:pwd ctx) (fs/dirname main))))]
-                 (fs/write-file prog (str (stage-inits ctx inits rend) (fs/read-text (b/path ctx main))))
+                     ctx (if (or stdin? (nil? main)) ctx (assoc-in ctx [:env "VS_SOURCE_DIR"] (fs/cd-pwd (:pwd ctx) (fs/dirname main))))]
+                 (fs/write-file prog (str (stage-inits ctx inits rend) (when main (fs/read-text (b/path ctx main)))))
                  (:exit (run-program ctx prog :run (:args p) false)))))))))))
+
+;; ── the Clojure CLI's runs (vs.main.clj) ────────────────────────────────────
+
+(defn- jar-root
+  "the folder a jar of the class path is read from: extracted once per jar (its path, size and time) under
+   <cache>/vs/deps; the name's `.done` marks a whole one"
+  [ctx jar]
+  (let [name (let [b (fs/basename jar)] (if (str/ends-with? b ".jar") (.slice b 0 (- (.-length b) 4)) b))
+        dir (str (b/cache-home ctx) "/vs/deps/" name "-" (.slice (ses/sha (str jar "\n" (fs/stat-sig jar))) 0 8))]
+    (when-not (fs/file? (str dir "/.done"))
+      (let [t (str dir "." (fs/unique))]
+        (fs/mkdirs t)
+        (let [r (h/proc-run ["unzip" "-q" "-o" jar "-d" t] {:in :null :out :capture :err :capture})]
+          ;; 1: unzip's warnings (a jar whose names differ by case alone, a stripped header), every file written
+          (when-not (contains? #{0 1} (:exit r))
+            (fs/rm-rf t)
+            (die (str "cannot read " jar ": " (str/trim (or (:err r) ""))) 1)))
+        (fs/write-file (str t "/.done") "")
+        (when-not (fs/rename t dir) (fs/rm-rf t))))
+    dir))
+
+(defn- clojure-roots
+  "the class path `cp` as this front's library roots: a folder as it is, a jar extracted, an entry that is not there
+   dropped (the JVM's rule)"
+  [ctx cp]
+  (vec (keep (fn [e]
+               (let [p (if (str/starts-with? e "/") e (str (:pwd ctx) "/" e))]
+                 (cond (str/ends-with? p ".jar") (when (fs/file? p) (jar-root ctx p))
+                       (fs/directory? p) p)))
+             cp)))
+
+(defn- with-class-path [ctx cp]
+  (let [rs (clojure-roots ctx cp)
+        add (fn [ctx k] (assoc-in ctx [:env k] (str/join ":" (concat rs (remove (fn [x] (= x "")) (fs/colon-fields (or (env ctx k) "")))))))]
+    (if (seq rs) (-> ctx (add "VS_CLJ_ROOTS") (add "VS_JAVA_ROOTS")) ctx)))
+
+(defn- kept-program
+  "the generated program `text`, kept beside the class path under its text's name, so a repeat is the same file"
+  [ctx r text]
+  (let [d (if (:file r) (fs/dirname (:file r)) (str (b/cache-home ctx) "/vs/clj"))
+        p (str d "/vs-" (.slice (ses/sha text) 0 16) ".vs")]
+    (fs/mkdirs d)
+    (when-not (= text (fs/read-text p)) (fs/write-file p text))
+    p))
+
+(defn- generated
+  "a run of the generated program `text` (kept-program) with `args`; clj_map_rc's exit code"
+  [ctx r text args]
+  (clj-map-rc (:exit (run-program ctx (kept-program ctx r text) :run args false))))
+
+(defn- pprint-run
+  "`v` printed by clojure.pprint, by a program of its own: on stdout, or to `opts`'s :file"
+  [ctx v opts]
+  (let [rc (generated (dissoc ctx :report :report-of) nil clj/pprint-program [(binding [*print-namespace-maps* false] (pr-str v)) (pr-str (or opts {}))])]
+    (when-not (= 0 rc) (die "cannot print the result (clojure.pprint)" rc))))
+
+(defn- reported
+  "(run ctx) — a generated program's — with clojure.main's report of the error that ended it: on stderr the message, and
+   where the whole report was written (`target` \"file\"), or the report itself (\"stderr\"); nothing for \"none\""
+  [ctx target run]
+  (let [slots (map (fn [k] (str (b/tmpdir ctx) "/vs-clj-report." k)) (concat (range 8) [(fs/unique)]))
+        ;; its folder is one of a few names, taken while the run lasts: the property is in the run's environment, which THE BOOT
+        ;; SNAPSHOT is kept by, so a new name a run would keep a snapshot a run
+        dir (or (some (fn [d] (when (fs/mkdir d) d)) slots) (die "no scratch directory" 1))
+        at (str dir "/report")]
+    (try
+      (let [rc (run (assoc ctx :report true :java-props (str (or (:java-props ctx) "") "\nvs.clj.report=" at)))
+            text (when-not (= target "none") (fs/read-text at))]
+        (when text
+          (let [[message report] (clj/error-report text)
+                file (str (b/tmpdir ctx) "/clojure-" (fs/unique) ".edn")]
+            (pprint-run ctx report {:file file})
+            (if (= target "file")
+              (b/errln! ctx (str message "\nFull report at:\n" file))
+              (do (b/errln! ctx (str (fs/read-text file) "\n" message)) (fs/unlink file)))))
+        rc)
+      (finally (fs/rm-rf dir)))))
+
+(defn- clj-reported
+  "clj-run's script, stdin, -i files or -e forms, with clojure.main's report of the error that ended it"
+  [ctx q]
+  (let [ctx (cond-> ctx (:java-props q) (assoc :java-props (:java-props q)))]
+    (reported ctx (clj/report-target (:report q) (:java-props ctx) (:env ctx)) (fn [ctx] (clj-run ctx q)))))
+
+(defn- class-path-run
+  "a run over its class path: what the options print of it, a function (-X, -T), a program (-M), or the REPL"
+  [ctx p {:keys [stdin roots-ctx pprint]}]
+  (let [o (:o p)
+        r (if (:scp o) {:roots (str/split (:scp o) #":")} (clj/resolve! ctx o))
+        ctx (let [ps (if (:error r) "" (clj/java-props o r))] (cond-> ctx (not= ps "") (assoc :java-props ps)))]
+    (doseq [l (:err r)] (b/errln! ctx l))
+    (cond
+      (:error r) (do (b/errln! ctx (str "Error building classpath. " (:error r))) 1)
+      (:tree o) (do (b/out! ctx (str/join (map (fn [l] (str l "\n")) (deps/tree-lines (:trace r))))) 0)
+      (:prep o) 0
+      (:path o) (do (b/out! ctx (str (str/join ":" (:roots r)) "\n")) 0)
+      (:trace o) (do (pprint (:trace r) {:file "trace.edn"}) (b/errln! ctx "Wrote trace.edn") 0)
+      (contains? #{:exec :tool} (:mode o))
+      (let [c (clj/exec-call o r stdin)]
+        (if (:error c)
+          (do (b/errln! ctx (:error c)) 1)
+          (reported (roots-ctx ctx (:roots r)) (clj/report-target nil (:java-props ctx) (:env ctx))
+                    (fn [ctx] (generated ctx r (clj/exec-program (:fn c)) [(pr-str (:args c)) (pr-str (:nss c))])))))
+      :else
+      (let [args (clj/main-args o r)
+            ctx (roots-ctx ctx (:roots r))]
+        (when (and (= :repl (:mode o)) (seq (:args o)))
+          (b/errln! ctx (str "WARNING: Implicit use of clojure.main with options is deprecated, use -M " (str/join " " (:args o)))))
+        (let [q ((:plan p) ctx args)]
+          (cond (:exit q) (do (when (:out q) (b/out! ctx (:out q))) (when (:err q) (b/err! ctx (:err q))) (:exit q))
+                (= :repl (:do q)) (repl-run ctx)
+                (:main-ns q) (reported ctx (clj/report-target (:report q) (:java-props ctx) (:env ctx))
+                                       (fn [ctx] (generated ctx r (str (stage-inits ctx (:inits q) (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) ""))
+                                                                       (clj/main-program (:main-ns q))) (:args q))))
+                :else (clj-reported ctx q)))))))
+
+(defn clojure-run
+  "`clojure`'s runs: the class path (kept, or resolved), then what the options ask of it; `plan` parses
+   clojure.main's arguments (vs.main/clj-main)"
+  [ctx p]
+  (let [o (:o p)
+        stdin (let [t (atom nil)] (fn [] (or @t (reset! t (read-stdin)))))
+        roots-ctx (fn [ctx roots] (assoc-in (with-class-path ctx roots) [:env "VS_SOURCE_DIR"] (:pwd ctx)))
+        pprint (fn [v opts] (pprint-run ctx v opts))
+        own (clj/own-run ctx o
+              {:out (fn [s] (b/out! ctx s)) :err (fn [l] (b/errln! ctx l)) :stdin stdin
+               :pprint pprint
+               :exec (fn [dir alias f args]
+                       (let [ctx (assoc ctx :pwd dir :err (fn [l] (b/errln! ctx l))) c (clj/prep-call ctx alias f)]
+                         (generated (roots-ctx ctx (:roots c)) nil (clj/exec-program (:fn c)) [(pr-str args) "{}"])))})]
+    (if (some? own) own (class-path-run ctx p {:stdin stdin :roots-ctx roots-ctx :pprint pprint}))))
+
+(defn- target-run
+  "`vs :<target> …` of a target this program is not: the program that runs it, with this run's streams"
+  [ctx {:keys [verb prog args]}]
+  (let [r (try (h/proc-run (into [prog] args) {:cwd (:pwd ctx)}) (catch :default _ nil))]
+    (if r
+      (:exit r)
+      (do (b/errln! ctx (str "vs: " verb " runs on `" prog "`, which is not on PATH (this program is the target :vs)")) 1))))
 
 ;; ── count, detranspile, dwarf ────────────────────────────────────────────────────────────────────────────────────────
 
@@ -740,7 +914,7 @@
          (doseq [p [tw (str tw ".tcb.json") tn pw]]
            (when (and p (fs/file? p)) (fs/copy-file p (str d "/" (fs/basename p))))))))
    (let [argv (mesh-host-argv ctx "embed" tw workers args)
-         envo {"VS_MESH_PREOPEN" (:pwd ctx)}]
+         envo (cond-> {"VS_MESH_PREOPEN" (:pwd ctx)} (:java-props ctx) (assoc "VS_JAVA_PROPS" (:java-props ctx)))]
      (if capture
        (let [r (h/proc-run argv {:in :inherit :out :capture :err :inherit :env envo})]
          {:exit (:exit r) :out (or (:out r) "")})
@@ -789,6 +963,7 @@
     (when-not (fs/file? (native-embedder ctx))
       (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): src/engine/aot/out/build")))
     (let [base (fs/basename file)
+          ctx (seat/with-seat ctx file)
           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
       (with-scratch ctx "vs-run"
         (fn [t]
@@ -1092,11 +1267,14 @@
                                      (str "repl: the engine did not compile (" esrc ")"))))
           host (edit-compile ctx hsrc "repl-host" "vs: compiling the REPL's host"
                              (str "repl: the host did not compile (" hsrc ")"))
-          argv (repl-host-argv ctx host engine)]
-      (repl-entry-put! ctx argv
+          ;; the command line's Java properties (`vs -J-Dk=v`) are this session's alone: given to the engine, never kept
+          argv (cond-> (repl-host-argv ctx host engine)
+                 (:java-props ctx) (into ["--env" (str "VS_JAVA_PROPS=" (:java-props ctx))]))]
+      (when-not (:java-props ctx)
+       (repl-entry-put! ctx argv
                        (concat [engine host (b/aot ctx) (str (fs/dirname (b/aot ctx)) "/vs-load") (b/core-modules-file ctx)]
                                (edit-files ctx hsrc)
-                               (when-not wasm? (edit-files ctx esrc))))
+                               (when-not wasm? (edit-files ctx esrc)))))
       (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
 
 (defn build-run
@@ -1483,9 +1661,9 @@
   (try
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
-      :compile (:exit (b/compile-file (with-overflow ctx (:long-overflow (:options p))) (:file p) (assoc (:options p) :out (:out (:options p)))))
+      :compile (:exit (b/compile-file (seat/with-seat (with-overflow ctx (:long-overflow (:options p))) (:file p)) (:file p) (assoc (:options p) :out (:out (:options p)))))
       :run (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :run (:args p) false))
-      :repl (repl-run ctx)
+      :repl (repl-run (cond-> ctx (:java-props p) (assoc :java-props (:java-props p))))
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :build (build-run ctx (:args p))
@@ -1498,7 +1676,9 @@
       :eval (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :eval (:args p) false))
       :eval-form (eval-form-run (with-overflow ctx (:long-overflow p)) p)
       :count (count-forms ctx (:file p))
-      :clj (clj-run ctx p)
+      :clj (clj-reported ctx p)
+      :clojure (clojure-run ctx p)
+      :target (target-run ctx p)
       :detranspile (detranspile ctx p)
       :dwarf (dwarf ctx p)
       :src (src ctx p)

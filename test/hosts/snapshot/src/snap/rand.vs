@@ -1,0 +1,6 @@
+(ns snap.rand)
+(def table (reduce (fn [m i] (assoc m i (* i i))) {} (range 2000)))
+(def seen (atom 0))
+(swap! seen inc)
+(def drawn (str (random-uuid)))
+(swap! seen + (count table))

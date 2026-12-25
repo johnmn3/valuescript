@@ -116,7 +116,7 @@
   ;; the served stream's `namespaces` 2,407 times in the 51 s the front took before the program ran
   (let [f (path ctx p)
         rd (fn [] (when-let [t (fs/read-text f)] (core-surface-text ctx p t)))]
-    (if-let [sig (fs/stat-sig f)] (memo ctx [:read-source f sig (core-surface? ctx p)] rd) (rd))))
+    (if-let [sig (fs/stat-sig f)] (memo ctx [:read-source f sig (core-surface? ctx p) (= f (:report-of ctx))] rd) (rd))))
 
 (defn libs-dir
   "LIBS_DIR: the libs/ beside the vs tree (\"${VSROOT%/*}/libs\")."
@@ -486,11 +486,13 @@
              (fn [] (fs/file? (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs"))))))
 
 (defn core-surface-key
-  "The surface's part of a cache key: \"\" off, else the emitted core's size and time (its publics are its function)."
+  "The surface's part of a cache key: \"\" off, else the emitted core's size and time (its publics are its function), and
+   whether the program carries what writes its uncaught error down (core-surface-text's :report-of)."
   [ctx]
   (if (core-surface-on? ctx)
-    (memo ctx [:core-surface-key (:vsroot ctx)]
-          (fn [] (str " core=" (or (fs/stat-sig (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")) "-"))))
+    (str (memo ctx [:core-surface-key (:vsroot ctx)]
+               (fn [] (str " core=" (or (fs/stat-sig (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")) "-"))))
+         (when (:report-of ctx) " report"))
     ""))
 
 (defn core-surface-names
@@ -556,7 +558,8 @@
           keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))
           names (filter keep? (core-surface-names ctx))
           lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] (str " [" ns " :refer [" n "]]"))
-          refer (str "[cohost.core :refer [" (str/join " " names) "]]" (str/join "" lang))]
+          ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
+          refer (str "[cohost.core :refer [" (str/join " " names) "]]" (str/join "" lang) (when (= (path ctx p) (:report-of ctx)) " [vs.cohost.report]"))]
       (if-let [[_ end] span]
         (str (.slice t 0 (dec end)) " " core-surface-marker " (:require " refer ")" (.slice t (dec end) (.-length t)))
         (let [i (if (str/starts-with? t "#!") (let [k (.indexOf t "\n")] (if (neg? k) (.-length t) (inc k))) 0)]

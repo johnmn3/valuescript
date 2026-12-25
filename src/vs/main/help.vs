@@ -83,14 +83,21 @@
   vs                                    start the REPL (the engine under vs/repl/); so do `vs -M -r` and `vs --repl`
   vs -Sdescribe                         print the shell's describe EDN — versions, config files, cache dirs,
                                         the artifact, the sister's load state — without booting anything
-  vs -M [-e '<form>' | -i <file.vs>]… [<file.vs> | -] [args…]
-                                        the clj grammar over the same machinery: the init forms and files
-                                        run in order (an -e form's last value prints, as `vs -e` prints),
-                                        then the script — or a script read from stdin for `-` — with its
-                                        args bound to *command-line-args*. With no script, -e forms run
-                                        and the shell exits; with neither, the REPL starts. Spellings the
-                                        deps resolver or the TeaVM sister own (-Sdeps, -Spath, -X, -T, -m,
-                                        --report, -J…) are refused by name, never silently swallowed
+  vs [clj-opt…] [-M | -X | -T | -A | -P …]   the Clojure CLI's calls, over the deps.edn of the working directory:
+                                        `vs` answers what `clojure` and `cohost` answer, argument for argument
+      vs -M[:aliases] [-i <file> | -e '<form>']… [-m <ns> | -r | <file> | -] [args…]
+                                        clojure.main: the init files and forms in order, then the namespace's
+                                        -main, the REPL, the script, or a script read from stdin
+      vs -X[:aliases] [a/fn] [k v]… [map]   a function called with a map of its arguments
+      vs -T[name | :aliases] a/fn [k v]…  a tool, installed by `vs -Ttools install-latest :lib <lib> :as <name>`;
+                                        `vs -Tnew create :template cohost/app :name acme/myapp` makes a project
+      vs -X:deps list | tree | aliases | find-versions | prep | mvn-pom | mvn-install | git-resolve-tags | help/doc
+      vs -A:aliases                     the REPL with the aliases' libraries
+      vs -P …                           resolves and fetches the libraries, runs nothing
+      -Sdeps EDN|file  -Spath  -Stree  -Scp CP  -Srepro  -Sforce  -Sverbose  -Sthreads N  -Strace  -Spom  -Jopt
+                                        as `clojure --help` says them; of -J, a -Dname=value is the program's property
+      vs :<target> …                    the call as cohost makes it on another host (:jvm, :cljs, :jolt, :lpy …):
+                                        given to the `clojure` or `cohost` on PATH; `:vs` is this one
   vs -h | --help | -?                   this text
   vs -V | --version                     the version
 Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb or option exits 2; every exit

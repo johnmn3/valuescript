@@ -33,7 +33,9 @@ public final class Build {
         tool.setOptimizationLevel(opt == 1 ? TeaVMOptimizationLevel.SIMPLE
                 : opt == 3 ? TeaVMOptimizationLevel.FULL : TeaVMOptimizationLevel.ADVANCED);
         tool.setObfuscated(false);
-        tool.setStrict(true);
+        // a method or class a library names and TeaVM's class library lacks throws where it is called, as a class the JVM
+        // cannot find does, instead of failing the seat; the problems are listed below
+        tool.setStrict(Boolean.getBoolean("sister.strict"));
         tool.setFastDependencyAnalysis(false);
         tool.setLog(new ConsoleTeaVMToolLog(false));
         tool.setMinHeapSize(Integer.getInteger("sister.minHeapMiB", 4) * 1024 * 1024);
@@ -58,6 +60,6 @@ public final class Build {
         int severe = tool.getProblemProvider().getSevereProblems().size();
         System.out.println("sister.Build: " + main + " ms=" + ms + " classes=" + tool.getClasses().size()
                 + " reachable-jdk=" + reach.size() + " severe=" + severe);
-        System.exit(severe == 0 ? 0 : 1);
+        System.exit(severe == 0 || !Boolean.getBoolean("sister.strict") && new File(out, "all.c").exists() ? 0 : 1);
     }
 }

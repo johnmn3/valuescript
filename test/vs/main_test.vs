@@ -15,6 +15,7 @@
             [vs.main.fs :as fs]
             [vs.main.java :as j]
             [vs.main.read :as rd]
+            [vs.main.run :as run]
             [vs.main.seslink :as seslink]
             [vs.main.test :as t]
             [vs.toolchain.serving :as serving]))
@@ -35,6 +36,22 @@
     (str (subs src (+ i (count start)) j) "\n")))
 
 (defn- err [m] (select-keys m [:exit :err]))
+
+;; ── vs run ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(deftest a-run-puts-the-program-itself-on-the-default-core
+  ;; MEASURED before (2026-12-24): the run's harvest read the file's own bytes, so the program's definitions called VS's
+  ;; own fns while its libraries called cohost's
+  (is (str/includes? (run/program-text ctx fx) "#_:vs/default-core (:require [cohost.core :refer ["))
+  (is (= (fs/read-text fx) (run/program-text (main/context "" "/" {"VS_CORE" "vs"}) fx))))
+
+(deftest a-reported-program-carries-what-writes-its-error
+  ;; the program a clojure.main run runs, and no other source of that run
+  (let [c2 (assoc ctx :report-of fx)]
+    (is (str/includes? (run/program-text c2 fx) "[vs.cohost.report]"))
+    (is (not (str/includes? (run/program-text ctx fx) "vs.cohost.report")))
+    (is (not (str/includes? (run/program-text (assoc ctx :report-of "/other.vs") fx) "vs.cohost.report")))
+    (is (not= (c/core-surface-key ctx) (c/core-surface-key c2)))))
 
 ;; ── the front ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -58,20 +75,22 @@
   ;;   vs compile — --aot and --print-sources named (R1 G20: both parsed, neither in the help)
   ;;   vs -V — the last block carries the help's closing lines, which name the exit codes' page (R1 G15)
   ;;   vs build, vs inspect — the front's only (G20: `vs build` is the front's verb; inspect was answered, unlisted)
+  ;;   vs [clj-opt…] — the Clojure CLI's calls answered (K6 goal 3, 2026-12-24), in place of the leg's `vs -M`, which refused
+  ;;     -Sdeps, -Spath, -X, -T and -m by name
   ;;   vs prove, vs recheck — the front's only (type-system unit 6: VsM's theorems and their Lean re-check)
   ;; and no mesh verb in either (operator 2026-11-27, 2026-11-30 "fix it"). Every other block is byte for byte the leg's.
   (let [usage main/usage-text
         leg (help-blocks (heredoc "usage"))
         front (help-blocks usage)
         changed #{"vs eval" "vs -e" "vs compile" "vs -V"}
-        front-only #{"vs build" "vs inspect" "vs prove" "vs recheck"}]
+        front-only #{"vs build" "vs inspect" "vs prove" "vs recheck" "vs [clj-opt…]"}]
     (is (str/starts-with? usage "usage:\n"))
     (is (not (contains? leg "vs mesh")))
     (is (not (contains? front "vs mesh")))
-    (is (= changed (set (filter (fn [k] (not= (get leg k) (get front k))) (keys leg)))))
+    (is (= changed (set (filter (fn [k] (not= (get leg k) (get front k))) (remove #{"vs -M"} (keys leg))))))
     (is (= front-only (set (remove (set (keys leg)) (keys front)))))
-    (is (= #{} (set (remove (set (keys front)) (keys leg)))))
-    (doseq [k (remove changed (keys leg))] (is (= [k (get leg k)] [k (get front k)])))
+    (is (= #{"vs -M"} (set (remove (set (keys front)) (keys leg)))))
+    (doseq [k (remove (conj changed "vs -M") (keys leg))] (is (= [k (get leg k)] [k (get front k)])))
     (is (str/includes? (str/join "\n" (get front "vs compile")) "[--aot]"))
     (is (str/includes? (str/join "\n" (get front "vs compile")) "[--print-sources]"))
     (is (str/includes? (str/join "\n" (get front "vs run")) "--max-threads N"))
@@ -309,22 +328,31 @@
     (is (not (b/lib-stream-ready? "/test/vs/main/fixtures")))))
 
 (deftest the-clj-grammar
-  (is (= {:exit 2 :err "vs: '-Spath' is not answered by the vs shell — parity row P12: the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it"}
-         (main/plan ctx ["-Spath"])))
-  (is (= {:exit 2 :err "vs: -Sdeps needs an EDN string"} (main/plan ctx ["-Sdeps"])))
-  (is (= {:exit 2 :err "vs: unknown option '-Sbogus' (see `vs --help`)"} (main/plan ctx ["-Sbogus"])))
-  (is (= {:exit 2 :err "vs: '-J-Xmx1g' is not answered by the vs shell — parity row P25: a JVM option: no JVM stands in vs's path, and vs refuses it by name rather than swallowing it silently"}
-         (main/plan ctx ["-J-Xmx1g"])))
-  (is (= "vs: '-X:deps' is not answered by the vs shell — parity row P31: an exec function from a clj lib runs through the sister — the execution family owns it (Phase 3)"
-         (:err (main/plan ctx ["-X:deps"]))))
-  (is (str/includes? (:err (main/plan ctx ["-M:dev"])) "parity row P34: aliases on -M"))
-  (is (str/includes? (:err (main/plan ctx ["-A:dev"])) "parity row P34: aliases are inputs"))
-  (is (= "vs: '-m foo.core' is not answered by the vs shell — parity row P22: a main namespace is clj code and runs through the sister — the execution family owns it (Phase 3)"
-         (:err (main/plan ctx ["-M" "-m" "foo.core"]))))
-  (is (str/includes? (:err (main/plan ctx ["-M" "x.clj"])) "parity row P27"))
-  (is (= {:exit 2 :err "vs: no such program file: x.txt — a clj-shaped invocation takes a .vs file"} (main/plan ctx ["-M" "x.txt"])))
-  (is (= {:exit 2 :err "vs: -i x.vs with no main-opt would continue into a REPL in stock clj; a vs REPL session cannot inherit init state in this build — refused rather than silently dropped (give the inits a script to run with)"}
-         (main/plan ctx ["-M" "-i" "x.vs"])))
+  ;; the Clojure CLI's calls (John, 2026-12-24: "vs must answer the same calls clojure and cohost answer"): the script's
+  ;; own option loop (vs.main.clj), its class path (vs.main.deps), its -M / -X / -T / -m / scripts. MEASURED before: each
+  ;; of these was refused by name (parity rows P8–P34)
+  (testing "a call over a class path is a run: the options are the script's"
+    (let [o (fn [& argv] (let [p (main/plan ctx (vec argv))] (when (= :clojure (:do p)) (:o p))))]
+      (is (:path (o "-Spath")))
+      (is (= ["{}" true] ((juxt :sdeps :tree) (o "-Sdeps" "{}" "-Stree"))))
+      (is (= [:exec ":run" ["a/b" ":k" "1"]] ((juxt :mode :aliases :args) (o "-X:run" "a/b" ":k" "1"))))
+      (is (= [:tool "new" ["app"]] ((juxt :mode :tool-name :args) (o "-Tnew" "app"))))
+      (is (= [:main ":dev" ["-r"]] ((juxt :mode :aliases :args) (o "-M:dev" "-r"))))
+      (is (= [:repl ":dev:x"] ((juxt :mode :repl-aliases) (o "-A:dev" "-A:x"))))
+      (is (= [:main ["-m" "foo.core" "1"]] ((juxt :mode :args) (o "-M" "-m" "foo.core" "1"))))
+      (is (:prep (o "-P" "-M:dev")))))
+  (testing "the script's own refusals"
+    (is (= {:exit 1 :err "Invalid option: -Sbogus\n"} (main/plan ctx ["-Sbogus"])))
+    (is (= {:exit 1 :err "-A requires an alias\n"} (main/plan ctx ["-A"]))))
+  (testing "a JVM option is read, and nothing off a JVM" (is (= :repl (:do (main/plan ctx ["-J-Xmx1g"])))))
+  (is (= {:exit 2 :err "vs: no such program file: x.clj"} (main/plan ctx ["-M" "x.clj"])))
+  (testing "-i with no main-opt runs the file and ends, as clojure.main does"
+    (is (= [:clj "-M -i" [[:file fx]]] ((juxt :do :verb :inits) (main/plan ctx ["-M" "-i" fx])))))
+  (testing "a script by name; cohost's target in front; another target's program"
+    (is (= [:clj "-M"] ((juxt :do :verb) (main/plan ctx ["-M" fx]))))
+    (is (= (main/plan ctx ["-M" fx "a"]) (main/plan ctx [":vs" "-M" fx "a"])))
+    (is (= {:do :target :verb ":jvm" :prog "clojure" :args ["-Spath"]} (main/plan ctx [":jvm" "-Spath"])))
+    (is (= {:do :target :verb ":jolt" :prog "cohost" :args [":jolt" "-e" "1"]} (main/plan ctx [":jolt" "-e" "1"]))))
   (is (= {:exit 2 :err "vs: -i: no such file or resource: nope.vs"} (main/plan ctx ["-M" "-i" "nope.vs" fx])))
   (is (= 2 (:exit (main/plan ctx ["-M" "-r" "a"]))))
   (let [d (:out (main/plan ctx ["-Sdescribe"]))]

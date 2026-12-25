@@ -130,6 +130,7 @@ static void mkdirs(const char *path) {
  * its --compile-core — and walled, rc 2). VSROOT, PWD and VS_FRONT are also set in this process's own environment,
  * not only given to the loader: the front's children (proc-run, --inherit-env) inherit the process environment, and
  * a child front with no VSROOT built /src/vs/kernel/wasm/valuescript.wasm (exit 66; the test walled, rc 1). */
+static char ENVRUN[PATH_MAX * 2 + 96];   /* THE RUN'S LAUNCH: the record the front is to write (run_fast), or empty */
 static int front_argv(char **av, const char *front) {
   int n = 0;
   snprintf(ENVFRONT, sizeof ENVFRONT, "VS_FRONT=%s", front);
@@ -145,6 +146,7 @@ static int front_argv(char **av, const char *front) {
   av[n++] = ENVPWD;
   av[n++] = "--env";
   av[n++] = ENVFRONT;
+  if (*ENVRUN) { av[n++] = "--env"; av[n++] = ENVRUN; }
   av[n++] = "--dir";
   av[n++] = "/::/";
   av[n++] = (char *) front;
@@ -2553,6 +2555,10 @@ static char LAUNCHER[PATH_MAX];
  * -e ENTRY does its form's. The record is the front's (vs.main.run launch-put!: <cache home>/vs/run-launch/<key>, the
  * stat signature of every input the link was decided from), its key the front's own (launch-file: the file, the thread
  * count, the tree and the environment a run reads); any other line, and any record that does not hold, is the front's.
+ * The key is this program's alone: on a miss the front is handed it (VS_RUN_LAUNCH_AT, in the front's own environment and
+ * no child's) and writes its record there. MEASURED before (2026-12-24, linux): the front made the key again out of the
+ * variables it reads (vs.main/env-names), this program out of every VS_* and XDG_* set, so with XDG_DATA_DIRS or VS_HOST_CC
+ * in the environment the two never met and every launch loaded the front, 1.6 s of 3.1 s.
  * MEASURED before (2026-12-23, hello, its link kept): the front loading itself was 1.1 s of a 1.9 s launch, to read this
  * one record. */
 static pid_t run_child;
@@ -2582,20 +2588,63 @@ static int run_key_env(const char *front, const char *abs, char **out) {   /* th
   *out = t;
   return 1;
 }
-/* the record's text when it holds: its first line, then `dir`, `stem`, `rec`, `lay`, then `f <signature> <path>` lines */
+static int name_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
+/* a source folder's signature: what a require can find in it — its folders' names and its source files' (vs.main.run
+ * dir-sig, the same names) — or "-". Not its mtime: a database, a log or an editor's swap file written beside the program
+ * sent the next launch to the front (MEASURED 2026-12-24: 8.8 s after a file was written there, 3.6 s the launch after) */
+static void run_dir_sig(const char *path, char *sig, size_t n) {
+  static const char *const ext[] = {".vs", ".clj", ".cljc", ".cljs", ".edn", ".java", ".class", ".jar"};
+  DIR *d = opendir(path);
+  struct dirent *e;
+  char **v = 0, hex[65];
+  size_t k = 0, cap = 0;
+  sha256 s;
+  snprintf(sig, n, "-");
+  if (!d) return;
+  while ((e = readdir(d))) {
+    size_t l = strlen(e->d_name);
+    int src = 0;
+    if (*e->d_name == '.') continue;
+    for (size_t i = 0; i < sizeof ext / sizeof *ext; i++) {
+      size_t x = strlen(ext[i]);
+      if (l > x && !strcmp(e->d_name + l - x, ext[i])) src = 1;
+    }
+    if (!src) {
+      char p[PATH_MAX * 2];
+      struct stat st;
+      snprintf(p, sizeof p, "%s/%s", path, e->d_name);
+      if (stat(p, &st) != 0 || !S_ISDIR(st.st_mode)) continue;
+    }
+    if (k == cap && !(v = realloc(v, (cap = cap ? cap * 2 : 64) * sizeof *v))) die(71, "dir-sig", strerror(errno));
+    v[k++] = strdup(e->d_name);
+  }
+  closedir(d);
+  qsort(v, k, sizeof *v, name_cmp);
+  sha_init(&s);
+  for (size_t i = 0; i < k; i++) {
+    sha_update(&s, v[i], strlen(v[i]));
+    sha_update(&s, "\n", 1);
+    free(v[i]);
+  }
+  free(v);
+  sha_hex(&s, hex);
+  snprintf(sig, n, "%.16s", hex);
+}
+/* the record's text when it holds: its first line, then `dir`, `stem`, `rec`, `lay`, then `f <signature> <path>` (a file)
+ * and `d <signature> <path>` (a folder) lines */
 static int run_record(const char *path, char *tw, size_t n) {
   char *t = slurp(path, 0), dir[PATH_MAX] = "", stem[512] = "";
-  int files = 0, ok = t && !strncmp(t, "vs-run-launch 1\n", 16);
+  int files = 0, ok = t && !strncmp(t, "vs-run-launch 2\n", 16);
   for (char *l = t, *e; ok && *l; l = e + 1) {
     if (!(e = strchr(l, '\n'))) { ok = 0; break; }
     *e = 0;
     if (!strncmp(l, "dir ", 4)) snprintf(dir, sizeof dir, "%s", l + 4);
     else if (!strncmp(l, "stem ", 5)) snprintf(stem, sizeof stem, "%s", l + 5);
-    else if (!strncmp(l, "f ", 2)) {
+    else if (!strncmp(l, "f ", 2) || !strncmp(l, "d ", 2)) {
       char *p = strchr(l + 2, ' '), sig[128];
       if (!p) { ok = 0; break; }
       *p++ = 0;
-      run_stat_sig(p, sig, sizeof sig);
+      if (*l == 'd') run_dir_sig(p, sig, sizeof sig); else run_stat_sig(p, sig, sizeof sig);
       ok = !strcmp(sig, l + 2);
       files++;
     }
@@ -2618,7 +2667,7 @@ static int run_fast(const char *front, int argc, char **argv) {   /* the run's e
   long cpus = sysconf(_SC_NPROCESSORS_ONLN);
   snprintf(wn, sizeof wn, "%ld", cpus > 0 ? cpus : 1);
   if (!run_key_env(front, abs, &env)) return -1;
-  const char *part[] = {"vs-run-launch 1\n", abs, "\n", wn, "\n", ROOT, "\n", env};
+  const char *part[] = {"vs-run-launch 2\n", abs, "\n", wn, "\n", ROOT, "\n", env};
   sha256 s;
   sha_init(&s);
   for (size_t k = 0; k < sizeof part / sizeof *part; k++) sha_update(&s, part[k], strlen(part[k]));
@@ -2627,7 +2676,10 @@ static int run_fast(const char *front, int argc, char **argv) {   /* the run's e
   if ((x = getenv("XDG_CACHE_HOME")) && *x) snprintf(home, sizeof home, "%s", x);
   else snprintf(home, sizeof home, "%s/.cache", (x = getenv("HOME")) ? x : "");
   snprintf(rec, sizeof rec, "%s/vs/run-launch/%.16s", home, hex);
-  if (!run_record(rec, tw, sizeof tw)) return -1;
+  if (!run_record(rec, tw, sizeof tw)) {
+    snprintf(ENVRUN, sizeof ENVRUN, "VS_RUN_LAUNCH_AT=%.16s %s %s", hex, wn, abs);
+    return -1;
+  }
   snprintf(emb, sizeof emb, "%.*svs-embed-native", (int) (strlen(AOT) - 6), AOT);
   if (!exists(emb)) return -1;
   char **av = calloc((size_t) argc + 8, sizeof *av);
@@ -3205,7 +3257,7 @@ int main(int argc, char **argv) {
 #ifndef _WIN32
   { int rc = run_fast(front, argc, argv); if (rc >= 0) return rc; }   /* THE RUN'S LAUNCH: a kept link runs here */
 #endif
-  char **av = calloc((size_t) argc + 14, sizeof *av);
+  char **av = calloc((size_t) argc + 16, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);
 #ifdef _WIN32
