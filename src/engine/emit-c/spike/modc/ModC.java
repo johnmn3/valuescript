@@ -306,7 +306,8 @@ public final class ModC {
         Path dir = outC.toAbsolutePath().getParent();
         int nfi = fimports.size();
         String head = "/* emitted by emit-c (spike.modc.ModC --names) — docs/chicory-selfhost/MODULES-SCOPE.md */\n"
-                + "#include \"vsmod.h\"\n#include <math.h>\n#define VS_HIDDEN __attribute__((visibility(\"hidden\")))\n\n"
+                + "#include \"vsmod.h\"\n#include <math.h>\n#define VS_HIDDEN __attribute__((visibility(\"hidden\")))\n"
+                + "#define VS_COPY extern inline __attribute__((gnu_inline, visibility(\"hidden\")))\n\n"
                 + PRELUDE + resultStructs() + "\n";
         files = 0;
         StringBuilder main = new StringBuilder(head).append('\n');
@@ -344,6 +345,48 @@ public final class ModC {
         return total;
     }
 
+    // THE SMALL HELPERS, COPIED (2026-12-24): every definition is in a file of its own bucket, so the C compiler could
+    // never inline one file's helper into another's caller — and the kernel's rows are built from helpers of a few
+    // instructions. A kernel file (copiesInto) now also carries the bodies of the small functions its own call, as GNU
+    // inline definitions (VS_COPY: extern inline + gnu_inline): the compiler may inline one, and where it does not the
+    // call goes to the one definition in its own file, so no function exists twice. Never copied: a function with a
+    // try_table (its setjmp cannot be inlined) and one over COPY_LINES lines of C.
+    // ONLY THE KERNEL'S FILES: they are compiled into the pack. A program's own definitions are compiled on its user's
+    // machine, and copies there took one such file from 1.9 s to 4.9 s; without them it is 1.9 s still, and the rows
+    // keep nearly all of the gain. MEASURED (docs/receipts/2026-12-24-perf-rows, callgrind of the scoreboard's 19 rows
+    // of 20 instructions and more, with the base M below): 14.0 % fewer instructions, and the module's build 1.2 x the time
+    static final int COPY_LINES = 150, COPY_DEPTH = 3;
+    final Map<Integer, Body> byIdx = new java.util.HashMap<>();
+
+    static int lines(String t) {
+        int n = 0;
+        for (int i = 0; i < t.length(); i++) if (t.charAt(i) == '\n') n++;
+        return n;
+    }
+
+    // the kernel's files: the unnamed functions (the linked kernel modules) and the program's exported kernel rows
+    static boolean copiesInto(String ns) { return ns.equals("(unnamed)") || ns.equals("program"); }
+
+    // the small functions the file's bodies call and other files define, COPY_DEPTH calls deep, in symbol order
+    List<Body> copies(List<Body> bs) {
+        TreeSet<Integer> own = new TreeSet<>();
+        for (Body b : bs) own.add(b.idx);
+        TreeMap<String, Body> got = new TreeMap<>();
+        List<Body> at = bs;
+        for (int d = 0; d < COPY_DEPTH && !at.isEmpty(); d++) {
+            List<Body> next = new ArrayList<>();
+            for (Body b : at) {
+                for (int f : b.calls) {
+                    Body c = byIdx.get(f);
+                    if (c == null || c.tries || own.contains(f) || lines(c.text) > COPY_LINES) continue;
+                    if (got.put(fsym[f - fimports.size()], c) == null) next.add(c);
+                }
+            }
+            at = next;
+        }
+        return new ArrayList<>(got.values());
+    }
+
     long writeBundle(Path file, String head, List<Body> bs, boolean giant) throws IOException {
         int nfi = fimports.size();
         List<Body> sorted = new ArrayList<>(bs);
@@ -351,7 +394,10 @@ public final class ModC {
         TreeSet<Integer> imps = new TreeSet<>();
         TreeSet<String> consts = new TreeSet<>(), datas = new TreeSet<>();
         TreeMap<String, Integer> protos = new TreeMap<>();
-        for (Body b : sorted) {
+        List<Body> copies = giant || !copiesInto(nsOf(sorted.get(0))) ? List.of() : copies(sorted);
+        List<Body> all = new ArrayList<>(copies);
+        all.addAll(sorted);
+        for (Body b : all) {
             imps.addAll(b.imps);
             consts.addAll(b.consts);
             for (int d : b.datas) datas.add(dsym[d]);
@@ -364,6 +410,10 @@ public final class ModC {
         for (String d : datas) c.append("extern VS_HIDDEN const uint8_t ").append(d).append("[];\n");
         for (int f : protos.values()) c.append("VS_HIDDEN ").append(decl(f)).append(";\n");
         c.append('\n');
+        for (Body b : copies) {
+            if (!b.text.startsWith("VS_HIDDEN ")) throw new IllegalStateException("a body that does not open with its linkage: " + fsym[b.idx - nfi]);
+            c.append("VS_COPY ").append(b.text, "VS_HIDDEN ".length(), b.text.length());
+        }
         for (Body b : sorted) c.append(giant ? wrapBig(b.text) : b.text);
         Files.write(file, c.toString().getBytes(StandardCharsets.UTF_8));
         files++;
@@ -455,6 +505,7 @@ public final class ModC {
     static final class Body {
         final int idx;
         String text;
+        boolean tries; // a try_table: a setjmp, never copied into another file
         final TreeSet<Integer> calls = new TreeSet<>(), imps = new TreeSet<>(), datas = new TreeSet<>();
         final TreeSet<String> consts = new TreeSet<>();
         Body(int idx) { this.idx = idx; }
@@ -608,6 +659,7 @@ public final class ModC {
             new Fn(idx, ftype(idx), m.codeSection().getFunctionBody(i)).emit();
             if (named) {
                 cur.text = bodies.get(bodies.size() - 1);
+                byIdx.put(idx, cur);
                 nbodies.add(cur);
                 cur = null;
             }
@@ -831,7 +883,10 @@ public final class ModC {
             for (ValType p : type.params()) locals.add(letter(p));
             for (ValType l : body.localTypes()) locals.add(letter(l));
             for (AnnotatedInstruction in : body.instructions()) {
-                if (in.opcode() == OpCode.TRY_TABLE) hasTry = true;
+                if (in.opcode() == OpCode.TRY_TABLE) {
+                    hasTry = true;
+                    if (cur != null) cur.tries = true;
+                }
             }
         }
 
@@ -1022,6 +1077,7 @@ public final class ModC {
             }
             StringBuilder fo = new StringBuilder();
             fo.append(fq()).append(head).append(" {\n");
+            fo.append("  uint8_t *const M = I->mem;\n"); // ld_* and st_* take it (PRELUDE)
             if (hasTry) {
                 fo.append("  vs_handler *const hsave = I->thr->handlers;\n");
                 for (int p = 0; p < type.params().size(); p++) {
@@ -1762,8 +1818,12 @@ public final class ModC {
             "#endif",
             // the bytes are read as an unsigned integer of the access width (U), forced into a register, then
             // reinterpreted as T: "r", not "g", which GCC may satisfy with the guest location itself and read nothing
-            "#define LDF(name, T, U, W, CAST) static inline CAST name(vs_inst *I, uint32_t a, uint32_t off) { "
-                    + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); U u; memcpy(&u, I->mem + e, W); VS_FORCE_READ(u); "
+            // memory 0's base is the function's local M (Fn.emit), not a load of I->mem at each access: the base never
+            // moves (vsmod.h), but VS_FORCE_READ's asm, for all the C compiler knows, writes memory, so after every load
+            // it read I->mem again. With M the scoreboard's rows run about 6 % fewer instructions (the same receipt). The
+            // loads themselves stay as they were, each made once and in order: the seqlock reads rely on that order
+            "#define LDF(name, T, U, W, CAST) static inline CAST name##_(vs_inst *I, uint8_t *M, uint32_t a, uint32_t off) { "
+                    + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); U u; memcpy(&u, M + e, W); VS_FORCE_READ(u); "
                     + "T v; memcpy(&v, &u, W); return (CAST) v; }",
             "LDF(ld_i32, int32_t, uint32_t, 4, int32_t) LDF(ld_i64, int64_t, uint64_t, 8, int64_t)",
             "LDF(ld_f32, float, uint32_t, 4, float) LDF(ld_f64, double, uint64_t, 8, double)",
@@ -1782,11 +1842,34 @@ public final class ModC {
             "LDMF(ldm_i64_8s, int8_t, uint8_t, 1, int64_t) LDMF(ldm_i64_8u, uint8_t, uint8_t, 1, int64_t)",
             "LDMF(ldm_i64_16s, int16_t, uint16_t, 2, int64_t) LDMF(ldm_i64_16u, uint16_t, uint16_t, 2, int64_t)",
             "LDMF(ldm_i64_32s, int32_t, uint32_t, 4, int64_t) LDMF(ldm_i64_32u, uint32_t, uint32_t, 4, int64_t)",
-            "#define STF(name, T, W, ARG) static inline void name(vs_inst *I, uint32_t a, uint32_t off, ARG x) { "
-                    + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); T v = (T) x; memcpy(I->mem + e, &v, W); }",
+            "#define STF(name, T, W, ARG) static inline void name##_(vs_inst *I, uint8_t *M, uint32_t a, uint32_t off, ARG x) { "
+                    + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); T v = (T) x; memcpy(M + e, &v, W); }",
             "STF(st_i32, int32_t, 4, int32_t) STF(st_i64, int64_t, 8, int64_t) STF(st_f32, float, 4, float)",
             "STF(st_f64, double, 8, double) STF(st_i32_8, uint8_t, 1, int32_t) STF(st_i32_16, uint16_t, 2, int32_t)",
             "STF(st_i64_8, uint8_t, 1, int64_t) STF(st_i64_16, uint16_t, 2, int64_t) STF(st_i64_32, uint32_t, 4, int64_t)",
+            "#define ld_i32(I, a, off) ld_i32_(I, M, a, off)",
+            "#define ld_i64(I, a, off) ld_i64_(I, M, a, off)",
+            "#define ld_f32(I, a, off) ld_f32_(I, M, a, off)",
+            "#define ld_f64(I, a, off) ld_f64_(I, M, a, off)",
+            "#define ld_i32_8s(I, a, off) ld_i32_8s_(I, M, a, off)",
+            "#define ld_i32_8u(I, a, off) ld_i32_8u_(I, M, a, off)",
+            "#define ld_i32_16s(I, a, off) ld_i32_16s_(I, M, a, off)",
+            "#define ld_i32_16u(I, a, off) ld_i32_16u_(I, M, a, off)",
+            "#define ld_i64_8s(I, a, off) ld_i64_8s_(I, M, a, off)",
+            "#define ld_i64_8u(I, a, off) ld_i64_8u_(I, M, a, off)",
+            "#define ld_i64_16s(I, a, off) ld_i64_16s_(I, M, a, off)",
+            "#define ld_i64_16u(I, a, off) ld_i64_16u_(I, M, a, off)",
+            "#define ld_i64_32s(I, a, off) ld_i64_32s_(I, M, a, off)",
+            "#define ld_i64_32u(I, a, off) ld_i64_32u_(I, M, a, off)",
+            "#define st_i32(I, a, off, x) st_i32_(I, M, a, off, x)",
+            "#define st_i64(I, a, off, x) st_i64_(I, M, a, off, x)",
+            "#define st_f32(I, a, off, x) st_f32_(I, M, a, off, x)",
+            "#define st_f64(I, a, off, x) st_f64_(I, M, a, off, x)",
+            "#define st_i32_8(I, a, off, x) st_i32_8_(I, M, a, off, x)",
+            "#define st_i32_16(I, a, off, x) st_i32_16_(I, M, a, off, x)",
+            "#define st_i64_8(I, a, off, x) st_i64_8_(I, M, a, off, x)",
+            "#define st_i64_16(I, a, off, x) st_i64_16_(I, M, a, off, x)",
+            "#define st_i64_32(I, a, off, x) st_i64_32_(I, M, a, off, x)",
             "#define STMF(name, T, W, ARG) static inline void name(vs_inst *I, vs_memory *m, uint32_t a, uint32_t off, ARG x) { "
                     + "uint64_t e = (uint64_t) a + off; VS_CHECK_M(I, m, e, W); T v = (T) x; memcpy(m->base + e, &v, W); }",
             "STMF(stm_i32, int32_t, 4, int32_t) STMF(stm_i64, int64_t, 8, int64_t) STMF(stm_f32, float, 4, float)",

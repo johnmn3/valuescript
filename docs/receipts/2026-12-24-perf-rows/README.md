@@ -1,7 +1,7 @@
-# The slow benchmark rows: where the time goes, before any fix
+# The slow benchmark rows: where the time goes, and the first fix
 
 2026-12-24, ET. Tree `359634db56`, pair `779e4339841e6054`, native mesh engine, a 4-core Linux box. JVM: OpenJDK 21.0.13.1,
-Clojure 1.12.3. Nothing is fixed here; this is the baseline and the attribution.
+Clojure 1.12.3. The baseline and the attribution come first, then the first fix.
 
 ## The board
 
@@ -83,3 +83,50 @@ was not recovered.
 
 Function names for the kernel come from matching bodies against `kernel.wasm`; a neighbour can be misnamed, so read a single small
 entry with care. The phase totals rest on exported names.
+
+## Instructions, not time
+
+This box's clock moves a row by up to 40 % between two copies of one binary, so the causes below are counted, not timed: callgrind
+runs the board at two sizes and the difference is a row's exact instructions an operation. A keyword lookup is 918 of them,
+an integer map get 1,499, a vector `nth` 523, a multimethod call 1,776. No one function holds them: they are some twenty
+small helpers (is this a keyword, is it a map root, how big is memory) called again and again across files.
+
+## The first fix: the emitter (`src/engine/emit-c/spike/modc/ModC.java`)
+
+The native build compiles each module as about 1,240 C files, so the C compiler could not inline a helper from another
+file. Two changes, neither touching the compiler pair or the records:
+
+1. A kernel file carries copies of the small functions it calls, as inline definitions (`VS_COPY`).
+2. The memory's base address, which never moves, is a local of each function instead of a load at every access.
+
+| row | instructions before | after | | time |
+| --- | --- | --- | --- | --- |
+| multimethod-call | 1,776 | 1,467 | -17 % | too noisy to say |
+| kw-lookup | 918 | 833 | -9 % | -28 % |
+| map-get-int | 1,499 | 1,262 | -16 % | -18 % |
+| vec-nth | 523 | 470 | -10 % | -20 % |
+| vec-assoc | 1,800 | 1,621 | -10 % | -25 % |
+| record-field | 483 | 429 | -11 % | -9 % |
+| str-concat | 3,677 | 3,226 | -12 % | -17 % |
+| map-assoc | 250 | 179 | -28 % | -58 % |
+| vec-conj | 136 | 95 | -30 % | -51 % |
+| stored-record | 15,686 | 13,816 | -12 % | -14 % |
+| stored-map2 | 24,125 | 20,761 | -14 % | -18 % |
+| stored-vec2 | 19,775 | 17,667 | -11 % | -12 % |
+
+Instructions: 14.0 % fewer over the 19 rows of 20 or more. Time: five interleaved boards at n = 50,000, medians, with a second
+copy of the old binary as the control; the control moved multimethod-call by 28 % and kw-lookup by 9 %, every other row above
+1 ns by 6 % or less. Every answer agrees. The object was built from the emitted C by the box's clang 18, not by the pack's compiler,
+so the pack's own numbers are still to be taken.
+
+Checks: `aot/test/run` 168 passed, 0 failed, with names files (`VS_TEST_NAMED=1`); an earlier version, which
+copied into every file, passed the same 168 with names files and without. The module's full build takes 89 s against 72 s
+(four cores, clang 18). A program's own file compiles in the time it did (1.9 s with `cc-wasm-boot`); copies in it
+too made that 4.9 s, so they are left out.
+
+## Tried and dropped
+
+- Assuming equal-sized entries in the map node's walk: about 5 % of map-get-int.
+- Hardware `popcnt`: under 1 % of the instructions once the copies are in, and it would need a newer CPU floor.
+- Dropping the forced read after each load: it also keeps the loads in order, which the lock-free reads depend on.
+- A whole-module link-time optimization: 12.4 % fewer instructions, less than the copies give, and a slower link.
