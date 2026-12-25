@@ -1,4 +1,4 @@
-engine-prebuilt gate  pass=30 fail=2 skip=1
+engine-prebuilt gate  pass=31 fail=1 skip=1
   PASS  version  exit 0
   PASS  help  exit 0
   PASS  help-h  exit 0
@@ -19,12 +19,12 @@ engine-prebuilt gate  pass=30 fail=2 skip=1
   PASS  src  exit 0
   FAIL  detranspile  exit 69 (expected 0)
   PASS  dwarf  exit 0
-  FAIL  dist-tool  timed out after 60s
+  PASS  dist-tool  exit 2
   PASS  test-help  exit 0
   PASS  test-list  exit 0
   PASS  build-help  exit 0
   PASS  build-usage  exit 2
-  PASS  edit  started (killed after 20s); no compile
+  PASS  edit  exit 0
   SKIP  inspect  atom.broker not checked out (dependency)
   PASS  nrepl-help  exit 0
   PASS  vs-repl-help  exit 0
@@ -32,8 +32,8 @@ engine-prebuilt gate  pass=30 fail=2 skip=1
   PASS  vs-aot-toolchain-id  exit 0
   PASS  vs-aot-build-eval-any  exit 0
   PASS  vs-load-help  usage printed
-PASS  define-e: 1. a clean tree: (gate-fib-a 27) in 207 ms (at most 1500), its compile's run 316.3 s
-PASS  define-e: 2. docs/build.md edited and staged: (gate-fib-b 27) in 317 ms (at most 1500), its compile's run 113.5 s
-PASS  define-e: 3. docs/build.md edited and staged, no Java on PATH: (gate-fib-c 27) in 213 ms (at most 1500), its compile's run 156.8 s
+PASS  define-e: 1. a clean tree: (gate-fib-a 27) in 197 ms (at most 1500), its compile's run 202.7 s
+PASS  define-e: 2. docs/build.md edited and staged: (gate-fib-b 27) in 144 ms (at most 1500), its compile's run 75.1 s
+PASS  define-e: 3. docs/build.md edited and staged, no Java on PATH: (gate-fib-c 27) in 154 ms (at most 1500), its compile's run 113.6 s
 PASS  define-e: 5a. src/vs/repl/vocab.vs edited: right answer, interpreted, and the file named; it said: run interpreted, which is slow: src/vs/repl/vocab.vs is edited, and compiled code is built from it. Commit the edit or undo it, and they are compiled at the next run.
-PASS  define-e: 5b. the edit undone: the same function: (gate-fib-d 27) in 227 ms (at most 1500), its compile's run 127.3 s
+PASS  define-e: 5b. the edit undone: the same function: (gate-fib-d 27) in 205 ms (at most 1500), its compile's run 73.8 s
