@@ -30129,6 +30129,16 @@
          (wasm/when (exitm_p name)
            (wasi_snapshot_preview1/proc_exit (wasm/i32-load name :offset 24))
            (wasm/unreachable))
+         ;; a program's own report of an uncaught throw: the fn it set under the var-table key " vs-uncaught" (a key, as
+         ;; " vs-at-exit" is) is called with the thrown value, and the run ends 1. None set, or a trip that is no program
+         ;; throw: the RUN-TRIP line below, as before
+         (wasm/when (vsx_p name)
+           (wasm/set! f (vars/vr-find-root (mklit 7017574093926135328 1952999285 12)))
+           (wasm/when (wasm/>u f 65535)
+             (wasm/when (closures/clo-is f)
+               (wasm/drop (closures/clo-invoke1 f (wasm/i32-load name :offset 24)))
+               (wasi_snapshot_preview1/proc_exit 1)
+               (wasm/unreachable))))
          (wasm/set! name (tripstr name))
          (wasm/when (wasm/bit-and (wasm/>u name 65535)
                       (wasm/<u (wasm/+ name 24) (wasm/shl (wasm/memory-size) 16)))

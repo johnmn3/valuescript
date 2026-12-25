@@ -14379,7 +14379,7 @@
        (wasm/let [il 0 L 0 snap 0 tdir 0 tname 0 fd 0 tlen 0 pages 0 got 0 nr 0 r 0 i 0 mb 0 len 0 m 0 tbl 0
                   ci 0 n 0 d 0 drv 0 t 0 sz 0 x 0 out 0 pl 0 dot 0 a 0 bi 0 ds 0 e 0 img 0
                   sa 0 ss 0 st 0 sal 0 srel 0 p 0 shits 0 mid 0 ax 0 fe -1 ksy 0 rb -1
-                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbn 0 sbp 0 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0]
+                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbn 0 sbp 0 sbl -1 sbx 0 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0]
          ;; L24: `S 0 <the thread's open scope> 0 0` — nonzero: a scope a caught throw left open (a frame attempt's gap)
          (print_x4 stg 83 0 (kernel/tally_scope_current) 0 0)
          ;; the image
@@ -14731,24 +14731,35 @@
              (wasm/i32-store8 d 26)
              (wasm/set! d (wasm/+ d 1))
              (wasm/set! sbrb d)))   ;; THE BOOT SNAPSHOT's cut: past run-begin's call · drop
-         ;; … and past the served stream's forms, when the launcher names their count (`boot <n>`, stg+4176 >> 1): the first
-         ;; entries, up to a form numbered n or more (a joined stream numbers the program's forms after its own) or below
-         ;; its predecessor (a session's dump numbers each unit from 0). They define the core's vars and read nothing of the
-         ;; run. MEASURED before (2026-12-24, (println (first [7 8])) on the default core, its snapshot kept): 1.3 s of each
-         ;; launch was these 9,512 forms run again; of the host's 22 calls the whole launch made one, the program's own write
+         ;; … and past the served stream's forms and the libraries', when the launcher names the stream's count (`boot <n>`,
+         ;; stg+4176 >> 1). A session's dump numbers each unit from 0 and the program's own file is its last: the cut is where
+         ;; the numbers last go down. A joined stream numbers the program's forms after its own: the cut is its first form
+         ;; numbered n or more. A unit of one form may leave no fall, and the cut is then earlier. A form that asked the host
+         ;; for anything is the embedder's to see: it keeps no snapshot of such a boot (vs-embed-native-mesh.c mrun_main).
+         ;; MEASURED before (2026-12-24, (println (first [7 8])) on the default core, its snapshot kept): 1.3 s of each
+         ;; launch was these 9,512 forms run again; of the host's 22 calls the whole launch made one, the program's own write.
+         ;; usermanager-example (2026-12-24): 82% of a launch with nothing to compile was a library's form, clout.core's grammar
          (wasm/set! sbn (wasm/shr-u (wasm/i32-load stg :offset 4176) 1))
          (wasm/when (wasm/< sbrb 0) (wasm/set! sbn 0))
-         (wasm/set! sbp 0)
+         (wasm/set! i 0)
+         (wasm/when sbn
+           (wasm/block sd
+             (wasm/loop sl
+               (wasm/br-if sd (wasm/>=u i (wasm/i32-load L :offset 72)))
+               (wasm/set! sbx (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl i 4)) :offset 4))
+               (wasm/when (wasm/<u sbx sbp) (wasm/set! sbl i))
+               (wasm/set! sbp sbx)
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br sl))))
          (wasm/set! i 0)
          (wasm/block ed
            (wasm/loop el
              (wasm/br-if ed (wasm/>=u i (wasm/i32-load L :offset 72)))
              (wasm/set! e (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl i 4)))
              (wasm/when sbn
-               (wasm/when (wasm/bit-or (wasm/>=u (wasm/i32-load e :offset 4) sbn) (wasm/<u (wasm/i32-load e :offset 4) sbp))
+               (wasm/when (wasm/if :- :i32 (wasm/< sbl 0) (wasm/>=u (wasm/i32-load e :offset 4) sbn) (wasm/= i sbl))
                  (wasm/set! sbrb d)
-                 (wasm/set! sbn 0))
-               (wasm/set! sbp (wasm/i32-load e :offset 4)))
+                 (wasm/set! sbn 0)))
              (wasm/i32-store8 d 65)   ;; i32.const <form> · local.set 1
              (wasm/set! d (put_s (wasm/+ d 1) (wasm/i32-load e :offset 4)))
              (wasm/i32-store16 d 289)
@@ -18714,8 +18725,8 @@
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1752393069)
                           (wasm/zero? (wasm/i32-load8-u a1 :offset 4)))
                (wasm/i32-store stg (wasm/bit-or (wasm/i32-load stg :offset 4176) 1) :offset 4176))
-             ;; `boot <n>` ("boot\0", then a decimal), after `mesh`: the first <n> forms are the served stream's, run once into THE
-             ;; BOOT SNAPSHOT. Kept above `mesh`'s bit, as `mesh` alone reads the word
+             ;; `boot <n>` ("boot\0", then a decimal), after `mesh`: the first <n> forms are the served stream's: they and the
+             ;; libraries' forms are run once, into THE BOOT SNAPSHOT (the cut, above). Kept above `mesh`'s bit, as `mesh` alone reads the word
              (wasm/when (wasm/bit-and
                           (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953460066)
                             (wasm/zero? (wasm/i32-load8-u a1 :offset 4)))
