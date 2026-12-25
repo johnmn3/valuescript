@@ -361,6 +361,9 @@ def emitted_rows():
     defs = {m.group(1): m.group(2).split() for m in re.finditer(r"^\(defn (\S+) \[([^\]]*)\]", open(CORE).read(), re.M)}
     rows = {m.group(1): m.group(2).split() for m in
             re.finditer(r'\{:export "prog:vs\.core/([^"]+)"[^}]*\}\s*\[([^\]]*)\]', open(KERNEL).read())}
+    # a row named with its arity, `(… (str "rt-ptc-call" ar) "vs.core")`: every row of that stem
+    for stem in re.findall(r'\(str "([^"]+)" [a-z]+\) "vs\.core"\)', text):
+        names |= {n for n in [*defs, *rows] if re.fullmatch(re.escape(stem) + r"\d+", n)}
     out = {}
     for n in names - SESSION_ROWS:
         ps = defs.get(n, rows.get(n))

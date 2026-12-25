@@ -460,14 +460,34 @@
 ;; file of the language's tree, <vsroot>/src/clojure/lang/RT.vs, which registers the class as it loads. true when it was
 ;; loaded. MEASURED before (2026-12-25, fdeb927f7de, `vs -e`): `(clojure.lang.RT/count [1 2])` answered "Unable to
 ;; resolve symbol: clojure.lang.RT/count"
-;; A class compiled into the program is never loaded over: its file's defs are the program's own.
+;; Asked once a class, and only for a name nothing else answers: the program may carry part of a class (its link keeps the
+;; members its own code calls), and the file's defs then answer for all of it in this session.
 (def ^:private class-tried (atom #{}))
 (defn- load-class-file! [nm]
-  (let [nm (if (str/includes? nm ".") nm (str "java.lang." nm)) p (str nm "/")]
-    (if (or (contains? @class-tried nm) (contains? @loaded nm) (some (fn [k] (str/starts-with? k p)) (keys @ev/program-vars)))
+  (let [nm (if (str/includes? nm ".") nm (str "java.lang." nm))]
+    (if (or (contains? @class-tried nm) (contains? @loaded nm))
       false
       (do (swap! class-tried conj nm)
-          (if (or (builtin-ns? nm) (nil? (find-source nm))) false (do (load-ns! nm) true))))))
+          (if (nil? (find-source nm)) false (do (load-ns! nm) true))))))
+
+;; a protocol method's call (macros.vs defprotocol: `(vs.core/rt-ptc-call1 "<ns>/<P>--vs-t-<m>" this)`) names its table by
+;; the table's var, which the runtime's row reads from the program's registry; a protocol defined here has its table in the
+;; session's. MEASURED before (2026-12-25, 17fd16e38b2, session_test): `(defprotocol P (m [x])) (extend-protocol P String
+;; (m [s] s)) (m "x")` threw NullPointerException; at fdeb927f7de the row was unresolved
+(defn- ptab-fn [nm x]
+  (let [t (get @ev/globals nm)]
+    (if (nil? t) (vs.core/rt-ptc-fn nm x) (vs.core/rt-ptab-fn t x))))
+
+;; defmulti's row (macros.vs -defmulti-def): the var it is handed is the session's mark, a symbol, which the runtime's row
+;; reads as a Var. A var already holding a multimethod keeps it, as defonce does; else a new one, made over a Var of the
+;; runtime's with no root. MEASURED before (2026-12-25, 17fd16e38b2, session_test): `(defmulti area :k)` trapped in
+;; prog-h-defmulti-kwr's rt-var-flags, which ends the instance; at fdeb927f7de the row was unresolved
+(defn- r-defmulti [v nm d dflt h & kr]
+  (let [cur (if (ev/var-mark? v) (get @ev/globals (ev/var-mark-name v)) nil)
+        fresh (vs.core/rt-var-of " vs-repl-defmulti")]
+    (cond (vs.core/rt-mfn? cur) cur
+          (nil? kr) (vs.core/prog-h-defmulti fresh nm d dflt h)
+          :else (vs.core/prog-h-defmulti-kwr fresh nm d dflt h (first kr)))))
 
 ;; `(C. arg…)`: the class's file is loaded first when no class of that name has a constructor yet
 (defn- r-construct [c & args]
@@ -570,7 +590,10 @@
    ;; the kernel's System / Thread rows (program_runtime.vs prog:System/…). MEASURED before (2026-12-25, fdeb927f7de,
    ;; `vs -e`): `(System/nanoTime)` answered "Unable to resolve symbol: System/nanoTime"
    "System/nanoTime" (fn [] (System/nanoTime)) "System/exit" (fn [c] (System/exit c)) "Thread/sleep" (fn [ms] (Thread/sleep ms))
-   "vs.interop/construct" r-construct})
+   "vs.interop/construct" r-construct
+   "prog-h-defmulti" r-defmulti "prog-h-defmulti-kwr" r-defmulti
+   "rt-ptc-fn" ptab-fn "rt-ptc-call1" (fn [nm x] ((ptab-fn nm x) x)) "rt-ptc-call2" (fn [nm x a] ((ptab-fn nm x) x a))
+   "rt-ptc-call3" (fn [nm x a b] ((ptab-fn nm x) x a b))})
 
 ;; ── doc metadata: captured from the defining form ───────────────────────────────────────────────────────────
 

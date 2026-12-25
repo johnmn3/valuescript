@@ -603,6 +603,7 @@ waitable-set?	-
 with-bindings*	[["binding-map" "f" "&" "args"]]
 with-in-str*	-
 with-meta	[["obj" "m"]]
+with-out-str*	-
 with-precision*	-
 with-redefs-fn	[["binding-map" "func"]]
 worker-handle?	-

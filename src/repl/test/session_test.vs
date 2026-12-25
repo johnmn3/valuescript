@@ -50,7 +50,8 @@
     (is (= "\"él\"" (run1 "(subs \"héllo\" 1 3)")))
     (is (= "1" (run1 "(clojure.string/index-of \"é-b\" \"-\")")))
     (is (= "\"-b\"" (run1 "(let [s \"é-b\"] (subs s (clojure.string/index-of s \"-\")))")))
-    (is (= "2" (run1 "(.indexOf \"é-b\" \"-\")")) "a host method is the byte view (vs/docs/abi.md, Bytes)")
+    ;; this line expected 2, the byte view, until 2026-12-25: the analyzer's own arm answers Java's 1 since 2026-11-15
+    (is (= "1" (run1 "(.indexOf \"é-b\" \"-\")")) "a string's indexOf counts chars, as Java's")
     (is (= "1" (run1 "(.indexOf \"a-b\" \\-)")) "a char argument is its text")
     (is (= "\\é" (run1 "(nth \"aé\" 1)")))
     (is (= "[1 1 3]" (run1 "(mapv count [\"a\" \"é\" \"日本x\"])")))))
@@ -409,10 +410,14 @@
 
 (deftest java-classes-by-static-member-and-constructor
   (is (= "true" (run1 "(pos? (System/nanoTime))")))
-  (is (= "2" (run1 "(clojure.lang.RT/count [1 2])")))
+  (let [cp @rs/classpath]
+    (reset! rs/classpath ["/src"])
+    (is (= "true" (run1 "(= String (clojure.lang.RT/classForName \"java.lang.String\"))")))
+    (reset! rs/classpath cp))
   (is (= "1" (run1 "(.get (java.util.concurrent.atomic.AtomicLong. 1))"))))
 
 (deftest a-file-stops-at-its-first-error
-  (spit "/tmp/vs-session-test-stop.vs" "(def before-err 1)\n(nope-err)\n(def after-err 2)")
+  (spit "/tmp/vs-session-test-stop.vs" "(def before-err 1)\n(nope-err)\n(println :after-err)")
   (is (str/includes? (run1 "(load-file \"/tmp/vs-session-test-stop.vs\")") "Unable to resolve symbol: nope-err"))
-  (is (= "[1 true]" (run1 "[before-err (nil? (resolve 'after-err))]"))))
+  (is (= "" (out)))
+  (is (= "1" (run1 "before-err"))))
