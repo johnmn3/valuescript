@@ -258,6 +258,8 @@
      (wasm/global TALLY_TK_BIGN 1651074926)   ;; 'bign' (bytes 6e 67 69 62)
      (wasm/global TALLY_TK_RATO 1918989423)   ;; 'rato'
      (wasm/global TALLY_TK_BDEC 1650746723)   ;; 'bdec'
+     ;; the BIGF mark "UPA2big " a FLOAT64 box carries @+8 (program_runtime.vs bigfp): its BIGINT block @+24 is an edge
+     (wasm/global TALLY_BIGF_CID_HI :- :i64 2334950802285744213N)   ;; 0x2067696232415055
      (wasm/global TALLY_HOLD                 1)
      (wasm/global TALLY_DROP                 2)
      ;; THE SPIKE (U1_DERIVE OFF): a HOLD walk with 22f1b1c132^'s push filter — tl_push_ref / tl_push_leaf test
@@ -1127,7 +1129,7 @@
                sh :- :i32 0
                vlen :- :i32 0
                kind :- :i32 0]
-         ;; THE LEAF FIRST (P, 2026-12-09): a string leaf, an INT32 box and a FLOAT64 box — the blocks a toss frees most, one
+         ;; THE LEAF FIRST (P, 2026-12-09): a string leaf, an INT32 box and a FLOAT64 box (but THE BIGF, below) — the blocks a toss frees most, one
          ;; per string a loop builds and per boxed number it lets go — have no edge, and were told so only by the last arm
          ;; below ($rt_leaf_scalar) after every other kind's test: two 16-B CID compares ($tl_cid16), the root tag
          ;; ($rt_root_tag), the module buffer's ($tl_wbk), the FORM tests ($tl_formp, $tl_rawformp), each a call. No arm
@@ -1136,8 +1138,18 @@
          ;; nothing noted — $tl_freeable's first arm, test for test. MEASURED before (pair 220fc409133a1236, perf of the
          ;; scoreboard, /dev/shm/p-prof/Gsd.data, 2026-12-09): tl_edges 31 of str-concat's 340 samples, under every toss.
          (wasm/when (wasm/bit-or (wasm/= c64 (wasm/global-get STRING_LEAF_CID_LO))
-                                 (wasm/bit-or (wasm/= c64 (wasm/global-get INT32_TYPE_CID_LO))
-                                              (wasm/= c64 (wasm/global-get EVE_FLOAT64_CID_LO))))
+                                 (wasm/= c64 (wasm/global-get INT32_TYPE_CID_LO)))
+           (wasm/return w))
+         ;; THE BIGF'S ONE EDGE (2026-12-25): a FLOAT64 box is a leaf but for the BIGF, the compiler's reading of an integer
+         ;; token past a long (program_runtime.vs int_tok), which names its BIGINT block @+24; the mark @+8 tells it (every
+         ;; maker of a FLOAT64 box writes +8, so a mark is never a stale byte), and the DOUBLE and LONG marks' boxes hold
+         ;; numbers alone. The BIGINT is freeable since 2db3917f477 (2026-12-05), so an edge not read here freed it at the
+         ;; reading unit's toss under the literal. MEASURED before (pair 7e9b17a4afec7c58): `vs -e '9223372036854775808'`
+         ;; printed a piece of the program's text, (= 12345678901234567890 12345678901234567890N) was false, and
+         ;; (pr-str (+ 1 9223372036854775808)) trapped. The edge is held and dropped as any other is: one walk, both modes
+         (wasm/when (wasm/= c64 (wasm/global-get EVE_FLOAT64_CID_LO))
+           (wasm/when (wasm/= (wasm/i64-load (wasm/+ b 8) :memory data) (wasm/global-get TALLY_BIGF_CID_HI))
+             (wasm/return (tl_push_ref mode w (wasm/i32-load (wasm/+ b 24) :memory data))))
            (wasm/return w))
          ;; a slab struct: CID word 0, self-offset @+16, tag 0x1A @+256 (sstruct.vs); its REF fields (type 4) by shape — the
          ;; shape's count @+257 (SS_REC_N), field i's record @+265 + 16i (SS_REC_FIELDS, SS_FIELD_SIZE) with its type @+8 and
