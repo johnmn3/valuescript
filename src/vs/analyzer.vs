@@ -24770,6 +24770,13 @@
     (= nm "array-push") "(.push a x)"
     (= nm "frame-create") "the slab frame constructor"
     (= nm "object-assign") "js-obj"
+    ;; the image loader's rows (program_runtime.vs, "THE NAMING at load" and vr_row_record; fddf32f183c, 2026-12-07): bare
+    ;; `prog:` exports, so rows of this table by its rule; in two parts for the reason above
+    (= nm (str "vr-row-" "record")) "the image loader's row of a loaded def"
+    (= nm (str "ThreadUnsafeLoad" "Scratch")) "the image loader's scratch text"
+    (= nm (str "vs.load." "intern")) "the image loader's text intern"
+    (= nm (str "vs.load." "rowname")) "the image loader's naming of a record"
+    (= nm (str "vs.load." "rowarity")) "the image loader's arity of a record"
     ;; intern.vs's runtime leaves (ids 0x1F-0x3F, 0x65-0x7F): core names the emitter lowers in place
     (= nm "polymorphic-count") "a runtime leaf of the intern table"
     (= nm "scope-form-count") "a runtime leaf of the intern table"

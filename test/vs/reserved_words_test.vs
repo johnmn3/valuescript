@@ -60,19 +60,30 @@
   (is (= (internal "parse-number" "a wide number literal") (an/reserved-name-message "user" "parse-number")))
   (is (= (internal "frame-create" "the slab frame constructor") (an/reserved-name-message "my.app" "frame-create"))))
 
+;; Clojure's true special forms are no Vars, so a namespace may define their names — (defmacro if …), (def do 1) — and the
+;; special form still wins at a call (88698bd4ea3, the macro lane's U5; the note in vs.analyzer/reserved-name-message). A
+;; macro-like head stays refused unless the namespace excludes it, as Clojure refuses (def let 1).
 (deftest a-special-form-is-refused
-  (doseq [nm ["def" "if" "do" "let" "fn" "loop" "recur" "quote" "throw" "try" "catch" "finally" "new" "set!" "var"
-              "ns" "letfn" "deftype" "defprotocol" "js*"]]
-    (is (= (special nm) (msg nm)))))
+  (testing "a macro-like special form"
+    (doseq [nm ["let" "fn" "loop" "ns" "letfn" "deftype" "defprotocol"]]
+      (is (= (special nm) (msg nm)))))
+  (testing "a true special form's name is free"
+    (doseq [nm ["def" "if" "do" "let*" "fn*" "loop*" "recur" "quote" "throw" "try" "catch" "finally" "new" "set!" "var"
+                "js*"]]
+      (is (nil? (msg nm))))))
 
 (deftest a-jdk-static-may-carry-a-special-forms-name
   (testing "a JDK class's namespace defines a static under the JDK's own name, reached qualified only"
     (is (nil? (an/reserved-name-message "java.util.regex.Pattern" "quote"))))
-  (testing "outside a java. namespace the special form's name stays refused"
-    (is (= (special "quote") (an/reserved-name-message "my.app" "quote"))))
-  (testing "an internal or an intrinsic stays refused there: the link and the emitter read those names by tail"
+  (testing "a macro-like one is free there too, and refused outside a java. namespace"
+    (is (nil? (an/reserved-name-message "java.util.regex.Pattern" "let")))
+    (is (= (special "let") (an/reserved-name-message "my.app" "let"))))
+  (testing "an intrinsic or a word the link reads by its tail stays refused there; a word the pre-pass writes bare is free
+            in any explicit namespace (4d11bbc8a1b)"
     (is (= (internal "to-string" "an emitter intrinsic") (an/reserved-name-message "java.lang.Throwable" "to-string")))
-    (is (= (internal "less-than" "<") (an/reserved-name-message "java.lang.Math" "less-than")))))
+    (is (= (internal "frame-create" "the slab frame constructor")
+           (an/reserved-name-message "java.lang.Math" "frame-create")))
+    (is (nil? (an/reserved-name-message "java.lang.Math" "less-than")))))
 
 (deftest a-name-that-resembles-one-is-free
   (testing "near misses, public core names, macros, js-obj (whose program def the link lets win)"
@@ -272,4 +283,5 @@
       (is (= 23 (count dispatch)))
       (is (not (some #{"syntax-quote"} dispatch)))
       (is (= ["catch" "finally"] (vec clauses))))
-    (is (= [] (vec (remove (fn [nm] (= (special nm) (msg nm))) (concat dispatch clauses)))))))
+    (is (= [] (vec (remove (fn [nm] (if (an/head-never-shadowed? nm) (nil? (msg nm)) (= (special nm) (msg nm))))
+                           (concat dispatch clauses)))))))
