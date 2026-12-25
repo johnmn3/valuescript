@@ -4,7 +4,7 @@ source src/vs/jit/runtime_abi.vs
 span sha256:e1dd771f25ff963bef5c91d261017595667103386a26afa70527410e35315fbc 73
 module fn fn.wasm sha256:6500d8d5504481fd19c2bd7bb7cc6f9c5c75b7bf80cca965d31f568c4fb6db53 365 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-u8"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-u8"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-create"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wasm-buffer-u8" ["mb"] [1 :call "vs.jit.wasm-builder/wasm-buffer-u8" [2 :var "mb"]]]
 cost none :callee 1

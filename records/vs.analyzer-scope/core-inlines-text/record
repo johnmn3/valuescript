@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer-scope/core-inlines-text
+source src/vs/analyzer_scope.vs
+span sha256:141a185e36241fb8f6ed09fb5f74693237bf99625c0d6235a6b8b1ade180c975 914
+module value value.wasm sha256:a5e2723696bebb6653a59560575999f4bc97191c69e0478ba121202948f8e2cb 1233 kind=2
+leaf value 0 "nil? identical? = compare int < inc' inc +' + *' * / -' - <= > >= == max min abs dec' dec zero? count "
+leaf value 1 "nth pos? neg? unchecked-inc-int unchecked-inc unchecked-dec-int unchecked-dec unchecked-negate-int "
+leaf value 2 "unchecked-negate unchecked-add-int unchecked-add unchecked-subtract-int unchecked-subtract "
+leaf value 3 "unchecked-multiply-int unchecked-multiply unchecked-divide-int unchecked-remainder-int quot rem bit-not "
+leaf value 4 "bit-and bit-or bit-xor bit-and-not bit-shift-left bit-shift-right unsigned-bit-shift-right get boolean "
+leaf value 5 "reduced? num long float double short byte char unchecked-byte unchecked-short unchecked-char "
+leaf value 6 "str"
+leaf value 7 "unchecked-int unchecked-long unchecked-float unchecked-double alength aclone aget aset float-array "
+leaf value 8 "boolean-array byte-array char-array short-array double-array object-array int-array long-array NaN? "
+leaf value 9 "infinite?"
+leaf value 10 "vs.core/rt-scat"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer-scope/core-inlines-text" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

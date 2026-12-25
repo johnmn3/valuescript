@@ -1,17 +1,19 @@
 vs-record 1
 name cohost.core/is$clojure_lang_IPersistentSet
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:3382c91147387f35228646d6333c7efa3166793fe288c87f9a1d606c021b49c2 110
-module meta meta.wasm sha256:addecb7921a9358ac1d8a4615abbe5eeb83baa3794f2d2488a02a433cf8d03e1 510 kind=0
-module fn fn.wasm sha256:2162f702f606bbd7228a16559ce616c3219cb04b8991d7e69e4c424fce842b0a 489 kind=1 arity=65
+span sha256:250e770d8ad8cf55b1aa7eb8627fa0812a4ab9657e0624aa842b35086740e6e3 98
+module value value.wasm sha256:2ced2fabc02646f71a6f8ded4a0790f68929ca62baf2e0620e820e6ad5f08fbf 545 kind=2
+module meta meta.wasm sha256:4937da3a5156d7d002d32b3e1f0dc8760778b5eab5400b687c821bb444a602a6 507 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_IPersistentSet"
+leaf value 1 "\x01clojure.lang.IPersistentSet"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/is$clojure_lang_IPersistentSet"
-leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "\x01clojure.lang.IPersistentSet"
-leaf fn 1 "cohost.shim/instance-of?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "cohost.core/is$clojure_lang_IPersistentSet" ["x"] [1 :call "cohost.shim/instance-of?" [2 :any "op quote"] [3 :var "x"]]]
-cost none :any 2
+cost cir [0 :defn "cohost.core/is$clojure_lang_IPersistentSet" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

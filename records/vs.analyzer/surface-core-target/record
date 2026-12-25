@@ -1,17 +1,18 @@
 vs-record 1
 name vs.analyzer/surface-core-target
 source src/vs/analyzer.vs
-span sha256:156c35b8062bbd13b7e294f2fcf4893f6c0e5ccf276f07ce3c7bdafb052212b3 302
-module fn fn.wasm sha256:4817b8fbe3c378733f861b64fcceeae9f8f3d8b6693f87cff3b603eb393d808f 1474 kind=1
+span sha256:98cca691e31889a7477b15a3a32730ac09d16af8fd6d2554eaecd9b83c4fa9ad 438
+module fn fn.wasm sha256:9078d14d1cb76a2c50e8339e294c7e0b7a005cf0d3f8ab39d0dcd43503164993 1613 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "clojure.core"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 4 "cohost.core/"
-leaf fn 5 "str"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.analyzer-scope/nsc-resolve-refer"]]]]]
+leaf fn 4 "vs.analyzer-scope/nsc-resolve-refer-var"
+leaf fn 5 "cohost.core/"
+leaf fn 6 "str"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 :string [:or :nil t2]] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/surface-core-target" ["ns" "sNs" "nm"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom not"] [8 :if [9 :var "and__1"] [10 :any "no-axiom ="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :let "r" [14 :call "vs.analyzer-scope/nsc-resolve-refer" [15 :var "ns"] [16 :var "nm"]] [17 :if [18 :let "and__0'1" [19 :any "no-axiom not"] [20 :if [21 :var "and__0'1"] [22 :any "no-axiom ="] [23 :var "and__0'1"]]] [24 :var "r"] [25 :const nil]]] [26 :const nil]]]
+cost cir [0 :defn "vs.analyzer/surface-core-target" ["ns" "sNs" "nm" "head?"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom not"] [8 :if [9 :var "and__1"] [10 :any "no-axiom ="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :let "r" [14 :if [15 :var "head?"] [16 :call "vs.analyzer-scope/nsc-resolve-refer" [17 :var "ns"] [18 :var "nm"]] [19 :call "vs.analyzer-scope/nsc-resolve-refer-var" [20 :var "ns"] [21 :var "nm"]]] [22 :if [23 :let "and__0'1" [24 :any "no-axiom not"] [25 :if [26 :var "and__0'1"] [27 :any "no-axiom ="] [28 :var "and__0'1"]]] [29 :var "r"] [30 :const nil]]] [31 :const nil]]]
 cost none :any 3
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

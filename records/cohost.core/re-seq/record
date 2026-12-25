@@ -3,7 +3,7 @@ name cohost.core/re-seq
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
 module meta meta.wasm sha256:ec779a9917372bf9c09e18bab2d036d15f6a2f0acd52852dd1d232e71ebf5256 1043 kind=0
-module fn fn.wasm sha256:1c41b9e3c29ef9bfe274d239921d17a840b8b128adadf28bb78cbfe6a49bb020 3086 kind=1 arity=66
+module fn fn.wasm sha256:62bb552e7048b48ef2d2145f72a0a95c7c716a862d04f84132aa6a8408314e2b 723 kind=1 arity=66
 leaf meta 0 "cohost.core/re-seq"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,48 +29,11 @@ leaf meta 21 "merge"
 leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$matcher"
 leaf fn 1 "lookup-value"
-leaf fn 2 "\x01java.util.regex.Pattern"
-leaf fn 3 "cohost.shim/instance-of?"
-leaf fn 4 "\x01java.lang.ClassCastException"
-leaf fn 5 "class "
-leaf fn 6 "cohost.shim/class-of"
-leaf fn 7 " cannot be cast to class "
-leaf fn 8 "symbol?"
-leaf fn 9 "cohost.shim/canon-cache"
-leaf fn 10 "deref"
-leaf fn 11 "cohost.shim/absent"
-leaf fn 12 "vs.core/rt-get-door"
-leaf fn 13 "vs.core/prog--get--3"
-leaf fn 14 "identical?"
-leaf fn 15 "cohost.shim/short-name"
-leaf fn 16 "contains?"
-leaf fn 17 "vs.core/rt-same?"
-leaf fn 18 "vs.core/prog--get--2"
-leaf fn 19 "cohost.shim/short-name-extra"
-leaf fn 20 "name"
-leaf fn 21 "vs.core/rt-count-raw"
-leaf fn 22 "vs.core/char-count"
-leaf fn 23 "."
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/rt-nth-door"
-leaf fn 26 "vs.core/prog--nth--2"
-leaf fn 27 "str"
-leaf fn 28 "vs.core/num-equals"
-leaf fn 29 "java.lang."
-leaf fn 30 "vs.core/rt-str2-door"
-leaf fn 31 "vs.core/prog--str--2"
-leaf fn 32 "symbol"
-leaf fn 33 "vs.core/rt-win-open"
-leaf fn 34 "vs.core/rt-win-q1"
-leaf fn 35 "vs.core/rt-win-q2"
-leaf fn 36 "assoc"
-leaf fn 37 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 38 "cohost.adapter/ex*"
-leaf fn 39 "throw-error"
-leaf fn 40 "identity"
-leaf fn 41 "clo-f7604c4930e29bfb"
+leaf fn 2 "cohost.core/cast$java_util_regex_Pattern"
+leaf fn 3 "identity"
+leaf fn 4 "clo-873063b551fb8587"
 inline cohost.core/re-matcher
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Counted t0] [:Counted t2] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :cohost/kind] [:or :nil t4]] [:Get t0 [:key :kind] t5] [:Get t0 [:key :supers] t2] [:Join :keyword t6 t7] [:Join :keyword t8 t9] [:Join [:or :nil [:seq t20]] [:or :nil [:seq t13]] t12] [:Join [:or :nil [:seq t20]] [:or :nil [:seq t16]] t15] [:Join [:or :nil t3] :nil t18] [:Join [:or :nil t4] :nil t19] [:Join t10 :nil t8] [:Join t11 :nil t6] [:Join t12 [:or :nil [:seq t13]] [:or :nil t14]] [:Join t15 [:or :nil [:seq t16]] [:or :nil t17]] [:Join t3 t5 t11] [:Join t4 t5 t10] [:Seqable t14 t13] [:Seqable t17 t16] [:Seqable t2 t20]] [:fn [[[:or :nil t0] t1] [:or :nil [:seq [:any :ambiguous]]]]]]
+type 1 [:all [t0] [] [:fn [[:nil t0] [:or :nil [:seq [:any :ambiguous]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/re-seq" [] [1 :any "no typed core"]]
 cost none :any 1

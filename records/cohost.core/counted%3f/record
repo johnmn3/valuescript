@@ -3,7 +3,7 @@ name cohost.core/counted?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:da1d57d1ca2e88b663cdc5bd9ac983c444190b69c72ca2428f0ff66e6b3f44c1 190
 module meta meta.wasm sha256:e0972a4a0f0185f1e22a873643d442462b780773629d5a8a9a4026f1869b83a9 941 kind=0
-module fn fn.wasm sha256:cd96adda68352da8b93c337ae43bcba0f1c6529ee15650891f569676f0850fc2 482 kind=1 arity=65
+module fn fn.wasm sha256:2cb75caaf12c3d9c367d541e64446e0a5ffdc53fd5b937650a4546466244e643 520 kind=1 arity=65
 leaf meta 0 "cohost.core/counted?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,9 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Counted"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_Counted
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_Counted"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/counted?" [] [1 :any "no typed core"]]
 cost none :any 1

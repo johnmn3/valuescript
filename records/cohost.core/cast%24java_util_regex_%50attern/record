@@ -1,55 +1,19 @@
 vs-record 1
 name cohost.core/cast$java_util_regex_Pattern
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:3c776260bdfeacf59b863d7524083106cb07b49c49cb38c237412b06f4612375 102
-module meta meta.wasm sha256:99ae06863fe87a1693cb1597f9c97eb0cca2307ff9f853b0cee64f3d3444d694 508 kind=0
-module fn fn.wasm sha256:11e7779525481d374db825fa70ec208667806261d8823ff136a9371973351e43 2875 kind=1 arity=65
+span sha256:6833c18d9772475c731268f098cc45dc2197f5df0ed74c4891432956e4232361 88
+module value value.wasm sha256:63bd86d156bfb9670632c545b0876824bd9b1489014b090f57d90e7277f17203 535 kind=2
+module meta meta.wasm sha256:1f01306cd2e561618bbdfc6246ac10687371b31dfa354f3c0bbf0e8ff6eb89a4 505 kind=0
+leaf value 0 "cohost.core/cast$java_util_regex_Pattern"
+leaf value 1 "\x01java.util.regex.Pattern"
+leaf value 2 "cohost.shim/cast-fn"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/cast$java_util_regex_Pattern"
-leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "\x01java.util.regex.Pattern"
-leaf fn 1 "cohost.shim/instance-of?"
-leaf fn 2 "\x01java.lang.ClassCastException"
-leaf fn 3 "class "
-leaf fn 4 "cohost.shim/class-of"
-leaf fn 5 " cannot be cast to class "
-leaf fn 6 "symbol?"
-leaf fn 7 "cohost.shim/canon-cache"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "cohost.shim/absent"
-leaf fn 11 "vs.core/rt-get-door"
-leaf fn 12 "vs.core/prog--get--3"
-leaf fn 13 "identical?"
-leaf fn 14 "cohost.shim/short-name"
-leaf fn 15 "contains?"
-leaf fn 16 "vs.core/rt-same?"
-leaf fn 17 "vs.core/prog--get--2"
-leaf fn 18 "cohost.shim/short-name-extra"
-leaf fn 19 "name"
-leaf fn 20 "vs.core/rt-count-raw"
-leaf fn 21 "vs.core/char-count"
-leaf fn 22 "."
-leaf fn 23 "vs.core/rt-lng-bits"
-leaf fn 24 "vs.core/rt-nth-door"
-leaf fn 25 "vs.core/prog--nth--2"
-leaf fn 26 "str"
-leaf fn 27 "vs.core/num-equals"
-leaf fn 28 "java.lang."
-leaf fn 29 "vs.core/rt-str2-door"
-leaf fn 30 "vs.core/prog--str--2"
-leaf fn 31 "symbol"
-leaf fn 32 "vs.core/rt-win-open"
-leaf fn 33 "vs.core/rt-win-q1"
-leaf fn 34 "vs.core/rt-win-q2"
-leaf fn 35 "assoc"
-leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 37 "cohost.adapter/ex*"
-leaf fn 38 "throw-error"
-inline cohost.shim/check-cast
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :kind] t4] [:Get t0 [:key :supers] t1] [:Join :keyword t5 t6] [:Join :keyword t7 t8] [:Join [:or :nil [:seq t19]] [:or :nil [:seq t12]] t11] [:Join [:or :nil [:seq t19]] [:or :nil [:seq t15]] t14] [:Join [:or :nil t2] :nil t17] [:Join [:or :nil t3] :nil t18] [:Join t10 :nil t7] [:Join t11 [:or :nil [:seq t12]] [:or :nil t13]] [:Join t14 [:or :nil [:seq t15]] [:or :nil t16]] [:Join t2 t4 t9] [:Join t3 t4 t10] [:Join t9 :nil t5] [:Seqable t1 t19] [:Seqable t13 t12] [:Seqable t16 t15]] [:fn [[[:or :nil t0]] [:or :nil t0]]]]
+type 1 [:fn [[:nil] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "cohost.core/cast$java_util_regex_Pattern" ["x"] [1 :call "cohost.shim/check-cast" [2 :any "op quote"] [3 :var "x"]]]
-cost none :any 2
+cost cir [0 :defn "cohost.core/cast$java_util_regex_Pattern" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

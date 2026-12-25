@@ -3,7 +3,7 @@ name cohost.core/sequence
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:36f6e933ceefdc649aba1ab090ca39937a27e55dfad6e238bf47d53cb45a30eb 1193
 module meta meta.wasm sha256:5a64339f309c036032acb9c259055b25ac2b90be2dea748c19d395cfde24d6eb 1430 kind=0
-module fn fn.wasm sha256:5225f912c3dac27ba4a490efcbd60d2e64b23e0cbdea23f1b6b708b891d9921f 754 kind=1 arity=65
+module fn fn.wasm sha256:0b2a2b1c948f46d6c3908e23d5cda207cf5a50756c6f3814ed0ed093dfa1882b 744 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:7a94aade44d0aac939723af7eb9c36fe03b37b24da30273fbd20955455f4d11b 3587 kind=1 arity=66
 leaf meta 0 "cohost.core/sequence"
 leaf meta 1 "vs.core/rt-var-of"
@@ -30,11 +30,10 @@ leaf meta 21 "vs.core/rt-ds-put"
 leaf meta 22 "vs.core/rt-kvmap-ds"
 leaf meta 23 "merge"
 leaf meta 24 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.ISeq"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$clojure_lang_ISeq"
+leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/seq"
-leaf fn 3 "lookup-value"
-leaf fn 4 "list"
+leaf fn 3 "list"
 leaf fn.1 0 "vs.core/prog-h-vs-type"
 leaf fn.1 1 "cohost.adapter/Iter"
 leaf fn.1 2 "lookup-value"
@@ -72,7 +71,7 @@ inline cohost.core/seq?
 inline cohost.shim/RT-iter
 inline cohost.shim/TransformerIterator-create
 inline cohost.shim/TransformerIterator-createMulti
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Counted t0] [:Counted t12] [:Get t0 [:key :cohost/kind] [:or :nil t13]] [:Get t0 [:key :kind] t14] [:Get t0 [:key :supers] t12] [:Join :keyword t15 t16] [:Join [:or :nil [:seq t26]] [:or :nil [:seq t23]] t22] [:Join [:or :nil t13] :nil t25] [:Join t13 t14 t21] [:Join t17 :nil t18] [:Join t19 :nil t20] [:Join t21 :nil t15] [:Join t22 [:or :nil [:seq t23]] [:or :nil t24]] [:Join t4 :nil t17] [:Join t9 :nil t19] [:Seqable [:or :nil t0] t27] [:Seqable [:or t10 t11] t28] [:Seqable t12 t26] [:Seqable t24 t23] [:Seqable t5 t29]] [:fn [[[:or :nil t0]] [:any [:refused "literal"]]] [[[:fn [[[:fn [[] :nil] [[t1] t1] [[t2 t3] t2]]] [:fn [[:nil] t4]]]] t5] [:any [:refused "literal"]]] [[[:fn [[[:fn [[] :nil] [[t6] t6] [[t7 t8] t7]]] [:fn [[:nil] t9]]]] t10 & t11] [:any [:refused "literal"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Join t11 :nil t12] [:Join t13 :nil t14] [:Join t3 :nil t11] [:Join t8 :nil t13] [:Seqable [:or t10 t9] t15] [:Seqable t4 t16]] [:fn [[:nil] [:any [:refused "literal"]]] [[[:fn [[[:fn [[] :nil] [[t0] t0] [[t1 t2] t1]]] [:fn [[:nil] t3]]]] t4] [:any [:refused "literal"]]] [[[:fn [[[:fn [[] :nil] [[t5] t5] [[t6 t7] t6]]] [:fn [[:nil] t8]]]] t9 & t10] [:any [:refused "literal"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/sequence" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -1,8 +1,8 @@
 vs-record 1
 name cohost.shim/cast-fn
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:70dffa9245b30958d9430edfe2484983dc9b2ce6de4db9d8ee31a3125e1d91c3 470
-module meta meta.wasm sha256:aa39e22f4a18fcba03d0a98e5871aa9c758f1d1d06c2c005a467843427502ff2 878 kind=0
+span sha256:1a430e0fbe21ffbd9352aae691a8580432504d95523fb9703fdc0761b9ff4f7c 537
+module meta meta.wasm sha256:6ae0e6e323ea4ac85dd55906dbe2f286f5a3c570c92ab20842bcfefbf2fa67cb 900 kind=0
 module fn fn.wasm sha256:8c80f4e257b82cd9d6ab56c7b27ad66c77f87739c178422a82f529ca550080dc 3025 kind=1 arity=65
 leaf meta 0 "cohost.shim/cast-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -13,15 +13,14 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01cast-fn"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "check-cast for the one class token c, its predicate looked up once."
+leaf meta 9 "check-cast for the one class token c, its predicate looked up once (the\x0a   emitted core's cast$<class> dispatchers: emitter-tail.repl)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01c"
 leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
+leaf meta 13 "list"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/interface-preds"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-get-door"
@@ -59,7 +58,7 @@ leaf fn 33 "clo-616b9fd7d9ba9c19"
 inline cohost.shim/canon
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Counted t1] [:Counted t2] [:Get t1 [:key :cohost/kind] [:or :nil t3]] [:Get t1 [:key :cohost/kind] [:or :nil t4]] [:Get t1 [:key :kind] t5] [:Get t1 [:key :supers] t2] [:Join :keyword t6 t7] [:Join :keyword t8 t9] [:Join [:or :nil [:seq t20]] [:or :nil [:seq t13]] t12] [:Join [:or :nil [:seq t20]] [:or :nil [:seq t16]] t15] [:Join [:or :nil t3] :nil t18] [:Join [:or :nil t4] :nil t19] [:Join t0 :symbol t21] [:Join t10 :nil t6] [:Join t11 :nil t8] [:Join t12 [:or :nil [:seq t13]] [:or :nil t14]] [:Join t15 [:or :nil [:seq t16]] [:or :nil t17]] [:Join t3 t5 t10] [:Join t4 t5 t11] [:Seqable t14 t13] [:Seqable t17 t16] [:Seqable t2 t20]] [:fn [[t0] [:fn [[[:or :nil t1]] [:or :nil t1]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "cohost.shim/cast-fn" ["c"] [1 :let "p" [2 :let "r__gdf336922540_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf336922540_0"]]] [8 :let "c'" [9 :if [10 :var "p"] [11 :var "c"] [12 :call "cohost.shim/canon" [13 :var "c"]]] [14 :let "p'1" [15 :let "or__0" [16 :var "p"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :let "r__gdf336922540_1" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf336922540_1"]]]]] [26 :fn []]]]]]
+cost cir [0 :defn "cohost.shim/cast-fn" ["c"] [1 :let "p" [2 :let "r__gdf1533177882_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1533177882_0"]]] [8 :let "c'" [9 :if [10 :var "p"] [11 :var "c"] [12 :call "cohost.shim/canon" [13 :var "c"]]] [14 :let "p'1" [15 :let "or__0" [16 :var "p"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :let "r__gdf1533177882_1" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf1533177882_1"]]]]] [26 :fn []]]]]]
 cost none :any 3
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

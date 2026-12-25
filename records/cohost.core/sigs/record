@@ -3,7 +3,7 @@ name cohost.core/sigs
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f91fcbfc810138fa49fd77ec22ac1f43720d6da433d3910eb0e3a45dd48adce1 1047
 module meta meta.wasm sha256:4908b64cbf9c1369255f27f0ec76573a67370ddde6b6ba163339e45f1794940b 673 kind=0
-module fn fn.wasm sha256:df3c3bc30d23d17fd2b1bf79f613289134a806201fee470c9c98e1384cbd978a 1222 kind=1 arity=65
+module fn fn.wasm sha256:67536804078c2c3ea7d3f88b67f4b9a7a523318e11dc250dc16415881bc2db35 1212 kind=1 arity=65
 leaf meta 0 "cohost.core/sigs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,16 +17,15 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/assert-valid-fdecl"
-leaf fn 1 "clo-bc51111742bf495c"
-leaf fn 2 "clo-625951032b2b4396"
+leaf fn 1 "clo-a58bafb464afb2bf"
+leaf fn 2 "clo-ef9cd5028dc814c2"
 leaf fn 3 "cohost.core/first"
 leaf fn 4 "lookup-value"
-leaf fn 5 "\x01clojure.lang.ISeq"
-leaf fn 6 "cohost.shim/instance-of?"
-leaf fn 7 "cohost.core/conj"
-leaf fn 8 "cohost.core/next"
-leaf fn 9 "cohost.core/seq"
-leaf fn 10 "cohost.core/list"
+leaf fn 5 "cohost.core/is$clojure_lang_ISeq"
+leaf fn 6 "cohost.core/conj"
+leaf fn 7 "cohost.core/next"
+leaf fn 8 "cohost.core/seq"
+leaf fn 9 "cohost.core/list"
 inline cohost.core/seq?
 type 1 [:fn [[:nil] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103

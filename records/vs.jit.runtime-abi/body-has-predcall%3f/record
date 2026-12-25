@@ -4,7 +4,7 @@ source src/vs/jit/runtime_abi.vs
 span sha256:7910637dbf82e2ea459344f8734a85f5394826f0c6792b0696d68035a3b431a1 69
 module fn fn.wasm sha256:5265b90ba94c0872746f87ff05ad21a9d96b756c127a5bbf1d46b87c944abaaf 366 kind=1
 leaf fn 0 "vs.jit-wasm/-body-has-predcall-slab"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/-body-has-predcall-slab"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/body-has-predcall?" ["f"] [1 :call "vs.jit-wasm/-body-has-predcall-slab" [2 :var "f"]]]
 cost none :callee 1

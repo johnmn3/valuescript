@@ -3,7 +3,7 @@ name cohost.core/qualified-ident?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c25d35253c1f5cd7e7fd3d78fe58db5e4f065614bb7f1677bdb892fbc6a9f0be 338
 module meta meta.wasm sha256:60f73d5d4268dfa1c3a14cdf65f0fcde597ef42a96888d3309a44f65e4d3ee28 812 kind=0
-module fn fn.wasm sha256:e2ac8f370c5c684296abd8e6f1ff9af337f636b34674d807d3b39ca3ced2367c 946 kind=1 arity=65
+module fn fn.wasm sha256:adf51d1e890544aad3982c1eca3dcad026edcffeb436bc103d833263abfa3036 956 kind=1 arity=65
 leaf meta 0 "cohost.core/qualified-ident?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,16 +22,15 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.9"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Keyword"
-leaf fn 1 "cohost.shim/instance-of?"
-leaf fn 2 "\x01clojure.lang.Symbol"
+leaf fn 0 "cohost.core/is$clojure_lang_Keyword"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/is$clojure_lang_Symbol"
 leaf fn 3 "cohost.core/dot$getNamespace"
-leaf fn 4 "lookup-value"
-leaf fn 5 "cohost.shim/RT-booleanCast"
+leaf fn 4 "cohost.shim/RT-booleanCast"
 inline cohost.core/boolean
 inline cohost.core/ident?
 inline cohost.core/namespace
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :kind] t4] [:Get t0 [:key :supers] t1] [:Join :keyword t5 t6] [:Join :keyword t7 t8] [:Join [:or :nil [:seq t19]] [:or :nil [:seq t12]] t11] [:Join [:or :nil [:seq t19]] [:or :nil [:seq t15]] t14] [:Join [:or :nil t2] :nil t17] [:Join [:or :nil t3] :nil t18] [:Join t10 :nil t5] [:Join t11 [:or :nil [:seq t12]] [:or :nil t13]] [:Join t14 [:or :nil [:seq t15]] [:or :nil t16]] [:Join t2 t4 t10] [:Join t3 t4 t9] [:Join t9 :nil t7] [:Seqable t1 t19] [:Seqable t13 t12] [:Seqable t16 t15]] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+type 1 [:fn [[:nil] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/qualified-ident?" [] [1 :any "no typed core"]]
 cost none :any 1

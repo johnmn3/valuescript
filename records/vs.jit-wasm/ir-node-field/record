@@ -1,45 +1,46 @@
 vs-record 1
 name vs.jit-wasm/ir-node-field
 source src/vs/jit_wasm.vs
-span sha256:05b1ec5d38e82e3340d70fa7f11d3736af4d5033fa9611ab5dc7d7b02257b090 2350
-module fn fn.wasm sha256:1f44e9acc886af68b5fbc273ed18630741d849dfea008efc5296481bb2bf9659 8153 kind=1
+span sha256:3f48aa2c96605b5d22a1acaf0f44a48e1da119c8193d602332381ee61554fc56 2401
+module fn fn.wasm sha256:0d3301c40aedbe2a140920cab664759f04b7972237febe0a6f809e951259d5ff 8481 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "value"
-leaf fn 2 "kind"
-leaf fn 3 "valueHi"
-leaf fn 4 "slot"
-leaf fn 5 "internId"
-leaf fn 6 "nameId"
-leaf fn 7 "fn"
-leaf fn 8 "args"
-leaf fn 9 "test"
-leaf fn 10 "then"
-leaf fn 11 "else"
-leaf fn 12 "forms"
-leaf fn 13 "keys"
-leaf fn 14 "vals"
-leaf fn 15 "items"
-leaf fn 16 "form"
-leaf fn 17 "target"
-leaf fn 18 "val"
-leaf fn 19 "bindSlot"
-leaf fn 20 "body"
-leaf fn 21 "template"
-leaf fn 22 "init"
-leaf fn 23 "meta"
-leaf fn 24 "params"
-leaf fn 25 "selfSlot"
-leaf fn 26 "variadic"
-leaf fn 27 "bindings"
+leaf fn 1 "fn"
+leaf fn 2 "args"
+leaf fn 3 "internId"
+leaf fn 4 "value"
+leaf fn 5 "kind"
+leaf fn 6 "valueHi"
+leaf fn 7 "slot"
+leaf fn 8 "bindings"
+leaf fn 9 "body"
+leaf fn 10 "test"
+leaf fn 11 "then"
+leaf fn 12 "else"
+leaf fn 13 "forms"
+leaf fn 14 "nameId"
+leaf fn 15 "keys"
+leaf fn 16 "vals"
+leaf fn 17 "items"
+leaf fn 18 "form"
+leaf fn 19 "target"
+leaf fn 20 "val"
+leaf fn 21 "bindSlot"
+leaf fn 22 "template"
+leaf fn 23 "init"
+leaf fn 24 "meta"
+leaf fn 25 "params"
+leaf fn 26 "selfSlot"
+leaf fn 27 "variadic"
 leaf fn 28 "budget"
 leaf fn 29 "expr"
 leaf fn 30 "catches"
 leaf fn 31 "finally"
 leaf fn 32 "classId"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
-typed 0 any,any>long fn$t0
+leaf fn 33 "vs.core/rt-lng-bits"
+type 1 [:all [t0] [] [:fn [[:long t0] :long]]]
+typed 0 long,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/ir-node-field" ["tk" "name"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :const 0] [6 :if [7 :any "no-axiom ="] [8 :const 4] [9 :if [10 :any "no-axiom ="] [11 :const 8] [12 :const -1]]]] [13 :if [14 :any "no-axiom ="] [15 :if [16 :any "no-axiom ="] [17 :const 0] [18 :const -1]] [19 :if [20 :any "no-axiom ="] [21 :if [22 :any "no-axiom ="] [23 :const 0] [24 :const -1]] [25 :if [26 :any "no-axiom ="] [27 :if [28 :any "no-axiom ="] [29 :const 0] [30 :const -1]] [31 :if [32 :any "no-axiom ="] [33 :if [34 :any "no-axiom ="] [35 :const 0] [36 :const -1]] [37 :if [38 :any "no-axiom ="] [39 :if [40 :any "no-axiom ="] [41 :const 1] [42 :if [43 :any "no-axiom ="] [44 :const 5] [45 :const -1]]] [46 :if [47 :any "no-axiom ="] [48 :if [49 :any "no-axiom ="] [50 :const 1] [51 :if [52 :any "no-axiom ="] [53 :const 5] [54 :if [55 :any "no-axiom ="] [56 :const 9] [57 :const -1]]]] [58 :if [59 :any "no-axiom ="] [60 :if [61 :any "no-axiom ="] [62 :const 1] [63 :const -1]] [64 :if [65 :any "no-axiom ="] [66 :if [67 :any "no-axiom ="] [68 :const 1] [69 :if [70 :any "no-axiom ="] [71 :const 5] [72 :const -1]]] [73 :if [74 :any "no-axiom ="] [75 :if [76 :any "no-axiom ="] [77 :const 1] [78 :const -1]] [79 :if [80 :any "no-axiom ="] [81 :if [82 :any "no-axiom ="] [83 :const 1] [84 :const -1]] [85 :if [86 :any "no-axiom ="] [87 :if [88 :any "no-axiom ="] [89 :const 1] [90 :const -1]] [91 :if [92 :any "no-axiom ="] [93 :if [94 :any "no-axiom ="] [95 :const 1] [96 :if [97 :any "no-axiom ="] [98 :const 5] [99 :const -1]]] [100 :if [101 :any "no-axiom ="] [102 :if [103 :any "no-axiom ="] [104 :const 0] [105 :if [106 :any "no-axiom ="] [107 :const 5] [108 :const -1]]] [109 :if [110 :any "no-axiom ="] [111 :if [112 :any "no-axiom ="] [113 :const 1] [114 :if [115 :any "no-axiom ="] [116 :const 5] [117 :const -1]]] [118 :if [119 :any "no-axiom ="] [120 :if [121 :any "no-axiom ="] [122 :const 0] [123 :if [124 :any "no-axiom ="] [125 :const 5] [126 :if [127 :any "no-axiom ="] [128 :const 9] [129 :const -1]]]] [130 :if [131 :any "no-axiom ="] [132 :if [133 :any "no-axiom ="] [134 :const 1] [135 :if [136 :any "no-axiom ="] [137 :const 5] [138 :if [139 :any "no-axiom ="] [140 :const 10] [141 :if [142 :any "no-axiom ="] [143 :const 12] [144 :if [145 :any "no-axiom ="] [146 :const 16] [147 :const -1]]]]]] [148 :if [149 :any "no-axiom ="] [150 :if [151 :any "no-axiom ="] [152 :const 1] [153 :if [154 :any "no-axiom ="] [155 :const 5] [156 :const -1]]] [157 :if [158 :any "no-axiom ="] [159 :if [160 :any "no-axiom ="] [161 :const 1] [162 :if [163 :any "no-axiom ="] [164 :const 5] [165 :if [166 :any "no-axiom ="] [167 :const 11] [168 :const -1]]]] [169 :if [170 :any "no-axiom ="] [171 :if [172 :any "no-axiom ="] [173 :const 1] [174 :if [175 :any "no-axiom ="] [176 :const 5] [177 :const -1]]] [178 :if [179 :any "no-axiom ="] [180 :if [181 :any "no-axiom ="] [182 :const 1] [183 :const -1]] [184 :if [185 :any "no-axiom ="] [186 :if [187 :any "no-axiom ="] [188 :const 1] [189 :const -1]] [190 :if [191 :any "no-axiom ="] [192 :if [193 :any "no-axiom ="] [194 :const 1] [195 :const -1]] [196 :if [197 :any "no-axiom ="] [198 :if [199 :any "no-axiom ="] [200 :const 1] [201 :if [202 :any "no-axiom ="] [203 :const 5] [204 :if [205 :any "no-axiom ="] [206 :const 9] [207 :const -1]]]] [208 :if [209 :any "no-axiom ="] [210 :if [211 :any "no-axiom ="] [212 :const 0] [213 :if [214 :any "no-axiom ="] [215 :const 5] [216 :if [217 :any "no-axiom ="] [218 :const 8] [219 :if [220 :any "no-axiom ="] [221 :const 13] [222 :const -1]]]]] [223 :if [224 :any "no-axiom ="] [225 :if [226 :any "no-axiom ="] [227 :const 0] [228 :if [229 :any "no-axiom ="] [230 :const 5] [231 :const -1]]] [232 :const -1]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost cir [0 :defn "vs.jit-wasm/ir-node-field" ["tk" "name"] [1 :if [2 :any "no-axiom not"] [3 :const -1] [4 :if [5 :any "no-axiom ="] [6 :if [7 :any "no-axiom ="] [8 :const 1] [9 :if [10 :any "no-axiom ="] [11 :const 5] [12 :const -1]]] [13 :if [14 :any "no-axiom ="] [15 :if [16 :any "no-axiom ="] [17 :const 0] [18 :const -1]] [19 :if [20 :any "no-axiom ="] [21 :if [22 :any "no-axiom ="] [23 :const 0] [24 :if [25 :any "no-axiom ="] [26 :const 4] [27 :if [28 :any "no-axiom ="] [29 :const 8] [30 :const -1]]]] [31 :if [32 :any "no-axiom ="] [33 :if [34 :any "no-axiom ="] [35 :const 0] [36 :const -1]] [37 :if [38 :any "no-axiom ="] [39 :if [40 :any "no-axiom ="] [41 :const 1] [42 :if [43 :any "no-axiom ="] [44 :const 5] [45 :const -1]]] [46 :if [47 :any "no-axiom ="] [48 :if [49 :any "no-axiom ="] [50 :const 1] [51 :if [52 :any "no-axiom ="] [53 :const 5] [54 :if [55 :any "no-axiom ="] [56 :const 9] [57 :const -1]]]] [58 :if [59 :any "no-axiom ="] [60 :if [61 :any "no-axiom ="] [62 :const 1] [63 :const -1]] [64 :if [65 :any "no-axiom ="] [66 :if [67 :any "no-axiom ="] [68 :const 0] [69 :const -1]] [70 :if [71 :any "no-axiom ="] [72 :if [73 :any "no-axiom ="] [74 :const 0] [75 :const -1]] [76 :if [77 :any "no-axiom ="] [78 :if [79 :any "no-axiom ="] [80 :const 1] [81 :if [82 :any "no-axiom ="] [83 :const 5] [84 :const -1]]] [85 :if [86 :any "no-axiom ="] [87 :if [88 :any "no-axiom ="] [89 :const 1] [90 :const -1]] [91 :if [92 :any "no-axiom ="] [93 :if [94 :any "no-axiom ="] [95 :const 1] [96 :const -1]] [97 :if [98 :any "no-axiom ="] [99 :if [100 :any "no-axiom ="] [101 :const 1] [102 :const -1]] [103 :if [104 :any "no-axiom ="] [105 :if [106 :any "no-axiom ="] [107 :const 1] [108 :if [109 :any "no-axiom ="] [110 :const 5] [111 :const -1]]] [112 :if [113 :any "no-axiom ="] [114 :if [115 :any "no-axiom ="] [116 :const 0] [117 :if [118 :any "no-axiom ="] [119 :const 5] [120 :const -1]]] [121 :if [122 :any "no-axiom ="] [123 :if [124 :any "no-axiom ="] [125 :const 1] [126 :if [127 :any "no-axiom ="] [128 :const 5] [129 :const -1]]] [130 :if [131 :any "no-axiom ="] [132 :if [133 :any "no-axiom ="] [134 :const 0] [135 :if [136 :any "no-axiom ="] [137 :const 5] [138 :if [139 :any "no-axiom ="] [140 :const 9] [141 :const -1]]]] [142 :if [143 :any "no-axiom ="] [144 :if [145 :any "no-axiom ="] [146 :const 1] [147 :if [148 :any "no-axiom ="] [149 :const 5] [150 :if [151 :any "no-axiom ="] [152 :const 10] [153 :if [154 :any "no-axiom ="] [155 :const 12] [156 :if [157 :any "no-axiom ="] [158 :const 16] [159 :const -1]]]]]] [160 :if [161 :any "no-axiom ="] [162 :if [163 :any "no-axiom ="] [164 :const 1] [165 :if [166 :any "no-axiom ="] [167 :const 5] [168 :if [169 :any "no-axiom ="] [170 :const 11] [171 :const -1]]]] [172 :if [173 :any "no-axiom ="] [174 :if [175 :any "no-axiom ="] [176 :const 1] [177 :if [178 :any "no-axiom ="] [179 :const 5] [180 :const -1]]] [181 :if [182 :any "no-axiom ="] [183 :if [184 :any "no-axiom ="] [185 :const 1] [186 :const -1]] [187 :if [188 :any "no-axiom ="] [189 :if [190 :any "no-axiom ="] [191 :const 1] [192 :const -1]] [193 :if [194 :any "no-axiom ="] [195 :if [196 :any "no-axiom ="] [197 :const 1] [198 :const -1]] [199 :if [200 :any "no-axiom ="] [201 :if [202 :any "no-axiom ="] [203 :const 1] [204 :if [205 :any "no-axiom ="] [206 :const 5] [207 :if [208 :any "no-axiom ="] [209 :const 9] [210 :const -1]]]] [211 :if [212 :any "no-axiom ="] [213 :if [214 :any "no-axiom ="] [215 :const 0] [216 :if [217 :any "no-axiom ="] [218 :const 5] [219 :if [220 :any "no-axiom ="] [221 :const 8] [222 :if [223 :any "no-axiom ="] [224 :const 13] [225 :const -1]]]]] [226 :if [227 :any "no-axiom ="] [228 :if [229 :any "no-axiom ="] [230 :const 0] [231 :if [232 :any "no-axiom ="] [233 :const 5] [234 :const -1]]] [235 :const -1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

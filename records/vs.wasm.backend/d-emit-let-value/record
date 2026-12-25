@@ -4,7 +4,7 @@ source src/vs/wasm/backend.vs
 span sha256:de960dfb15d0b79d10c7c0e027f45de7e1dfe848086b9986aff354f054cc933b 91
 module fn fn.wasm sha256:d0ee6fdd9486acc06935f959f73f7ddeebb0176f87a4558784ccff028cba3f3f 382 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-let-at"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-let-value" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-emit-let-at" [2 :var "cx"] [3 :var "node"] [4 :var "env"] [5 :const :other]]]
 cost none :callee 1

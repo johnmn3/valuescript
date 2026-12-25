@@ -31,6 +31,7 @@ vs.analyzer-scope/nsc-private?
 vs.analyzer-scope/nsc-registered
 vs.analyzer-scope/nsc-resolve
 vs.analyzer-scope/nsc-resolve-alias
+vs.analyzer-scope/nsc-resolve-var
 vs.analyzer/__vs-internId
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
@@ -56,6 +57,7 @@ vs.analyzer/cljs-sym
 vs.analyzer/core-dyn-applies?
 vs.analyzer/core-dyn-kind
 vs.analyzer/core-dyn-read-form
+vs.analyzer/core-inline-head?
 vs.analyzer/core-value-fn
 vs.analyzer/core-var?
 vs.analyzer/dots-only?

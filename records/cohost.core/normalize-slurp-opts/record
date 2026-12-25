@@ -3,7 +3,7 @@ name cohost.core/normalize-slurp-opts
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:fde21836a0eedc547f533145c85abd4d9f427eb70a50cac4bc49f0fd7b0c803e 239
 module meta meta.wasm sha256:4d020a79e88834a14ba4d6a98e2e6115d5679430e2ecb0b760e70b246728b597 758 kind=0
-module fn fn.wasm sha256:06957fe7448a3652736e24734e5047c617b2ab5431b3ab177354780d8f7cb7d0 827 kind=1 arity=65
+module fn fn.wasm sha256:1178dcb76a51158c0f02381dae95eba73645630ab9002531e7b1fe0f85477134 817 kind=1 arity=65
 leaf meta 0 "cohost.core/normalize-slurp-opts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,15 +21,14 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/first"
 leaf fn 1 "lookup-value"
-leaf fn 2 "\x01java.lang.String"
-leaf fn 3 "cohost.shim/instance-of?"
-leaf fn 4 "WARNING: (slurp f enc) is deprecated, use (slurp f :encoding enc)."
-leaf fn 5 "println"
-leaf fn 6 "identity"
-leaf fn 7 "\x02:encoding"
-leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 2 "cohost.core/is$java_lang_String"
+leaf fn 3 "WARNING: (slurp f enc) is deprecated, use (slurp f :encoding enc)."
+leaf fn 4 "println"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:encoding"
+leaf fn 7 "vs.core/rt-vec-lit"
 inline cohost.core/string?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t2] [:Counted t3] [:Get t2 [:key :cohost/kind] [:or :nil t4]] [:Get t2 [:key :kind] t5] [:Get t2 [:key :supers] t3] [:Join :keyword t6 t7] [:Join [:or :nil [:seq t13]] [:or :nil [:seq t10]] t9] [:Join [:or :nil t4] :nil t12] [:Join [:tuple :keyword [:or :nil t2]] t0 t1] [:Join t4 t5 t8] [:Join t8 :nil t6] [:Join t9 [:or :nil [:seq t10]] [:or :nil t11]] [:Seqable t0 t2] [:Seqable t11 t10] [:Seqable t3 t13]] [:fn [[t0] t1]]]
+type 1 [:all [t0 t1 t2] [[:Join [:tuple :keyword [:or :nil t2]] t0 t1] [:Seqable t0 t2]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/normalize-slurp-opts" [] [1 :any "no typed core"]]
 cost none :any 1

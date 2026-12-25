@@ -4,6 +4,7 @@ cohost.shim/Numbers-addP
 cohost.shim/Numbers-minusP
 cohost.shim/Numbers-multiplyP
 cohost.shim/digit-of
+cohost.shim/h-parse-long
 cohost.shim/nfe
 contains?
 list
@@ -14,6 +15,7 @@ vs.core/char-count
 vs.core/num-equals
 vs.core/num-gt
 vs.core/num-inc
+vs.core/num-le
 vs.core/num-lt
 vs.core/num-pos?
 vs.core/prog--nth--2
@@ -23,6 +25,7 @@ vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
 vs.core/rt-var-of-fn
+vs.macros/and-core
 vs.macros/defn-core
 vs.macros/expand-by-name
 vs.macros/or-core

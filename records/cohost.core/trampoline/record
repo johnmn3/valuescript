@@ -3,7 +3,7 @@ name cohost.core/trampoline
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c054a393b419e2c7aaf2c9c294f698c6d3a2c4c9b172bff3e552c0fb46fd5bfb 640
 module meta meta.wasm sha256:a0516573ca22eddf5d9c1fcc367a0f0c921bcb1a4adfc1a0edbffc2c7b9b47bb 1344 kind=0
-module fn fn.wasm sha256:3cf7d2084312675f7d037d2b64a243ad0631cc1588a68c2bd56014893a88b470 643 kind=1 arity=65
+module fn fn.wasm sha256:03f9dac55aa6600fbaee2776e4c56d01cde2c77e03a81fc784823ed299f842fb 651 kind=1 arity=65
 leaf meta 0 "cohost.core/trampoline"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,10 +28,10 @@ leaf meta 20 "vs.core/rt-ds-put"
 leaf meta 21 "vs.core/rt-kvmap-ds"
 leaf meta 22 "merge"
 leaf meta 23 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Fn"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$clojure_lang_Fn"
+leaf fn 1 "lookup-value"
 inline cohost.core/fn?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Counted t0] [:Counted t3] [:Counted t4] [:Counted t5] [:Get t0 [:key :cohost/kind] [:or :nil t6]] [:Get t0 [:key :kind] t7] [:Get t0 [:key :supers] t4] [:Get t3 [:key :cohost/kind] [:or :nil t8]] [:Get t3 [:key :kind] t9] [:Get t3 [:key :supers] t5] [:Join :keyword t10 t11] [:Join :keyword t12 t13] [:Join [:or :nil [:seq t24]] [:or :nil [:seq t17]] t16] [:Join [:or :nil [:seq t25]] [:or :nil [:seq t20]] t19] [:Join [:or :nil t6] :nil t22] [:Join [:or :nil t8] :nil t23] [:Join t14 :nil t10] [:Join t15 :nil t12] [:Join t16 [:or :nil [:seq t17]] [:or :nil t18]] [:Join t19 [:or :nil [:seq t20]] [:or :nil t21]] [:Join t6 t7 t14] [:Join t8 t9 t15] [:Seqable t18 t17] [:Seqable t21 t20] [:Seqable t4 t24] [:Seqable t5 t25]] [:fn [[[:fn [[] [:or :nil t0]]]] [:or :nil t0]] [[t1 & t2] [:or :nil t3]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:fn [[] :nil]]] :nil] [[t0 & t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/trampoline" [] [1 :any "no typed core"]]
 cost none :any 1

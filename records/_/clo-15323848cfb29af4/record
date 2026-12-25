@@ -1,7 +1,7 @@
 vs-record 1
 name clo-15323848cfb29af4
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:bb05afb5146082363bda5ae18cf2bdde55b349e3fc0ea9409dbf5b3fa7b10a9b 10158
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
 module clo-15323848cfb29af4 clo-15323848cfb29af4.wasm sha256:cecdfb835c5e337aab1408bf2a95c014f822622c09b449b277ec824094eef659 3045 kind=1 cid=clo-15323848cfb29af4 capc=0 argc=3 arity=67
 leaf clo-15323848cfb29af4 0 "\x02:add"
 leaf clo-15323848cfb29af4 1 "vs.core/num-equals"

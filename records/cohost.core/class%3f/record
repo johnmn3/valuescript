@@ -3,7 +3,7 @@ name cohost.core/class?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ebe04dae01b7d6d846884460310dafa970d0908346bff10295b6dee7f6a25964 161
 module meta meta.wasm sha256:b79393e962562d4898086119b300fa82e745f2b49a1f87f318863e94107697d1 924 kind=0
-module fn fn.wasm sha256:512b9dd0b00555206f6d88e49db85b5d2308a4bfc9f35c640fcb6f617904ff7a 477 kind=1 arity=65
+module fn fn.wasm sha256:c49269756ff745e0cb608c61651fb062ead9ae64145863ec18362c87c7dd7d31 515 kind=1 arity=65
 leaf meta 0 "cohost.core/class?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,9 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01java.lang.Class"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$java_lang_Class
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$java_lang_Class"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/class?" [] [1 :any "no typed core"]]
 cost none :any 1

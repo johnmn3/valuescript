@@ -2,23 +2,23 @@ vs-record 1
 name vs.analyzer/ty-parse
 source src/vs/analyzer.vs
 span sha256:8940480365fd8d71e14b49388d37cf864b45087e52c1fdda341aafcfc5fc67f0 1306
-module fn fn.wasm sha256:1f2eaf8f363f13b696bf5b63e63be52f79f70e7397a39b210167dffa1717ae3c 769 kind=1
-module clo-c291f6fafd27db35 clo-c291f6fafd27db35.wasm sha256:6abd49b554a4eca6487c324484c02483be72ddff98e2c77666392de9bb7e1ac7 2401 kind=1 cid=clo-c291f6fafd27db35 capc=2 argc=1
+module fn fn.wasm sha256:c658c42eee09becdd207ebfa93692fe660feb0bfbfa7eb42826051bfd9c37fec 769 kind=1
+module clo-d26bbb9c8ff6e017 clo-d26bbb9c8ff6e017.wasm sha256:109fa867fed9bd1277cfe6feb9b08f42be72b9358a37474b3fc24ced6e5fab1c 2401 kind=1 cid=clo-d26bbb9c8ff6e017 capc=2 argc=1
 leaf fn 0 "count"
 leaf fn 1 "identity"
-leaf fn 2 "clo-c291f6fafd27db35"
+leaf fn 2 "clo-d26bbb9c8ff6e017"
 leaf fn 3 "nth"
 leaf fn 4 "values-equal"
-leaf clo-c291f6fafd27db35 0 "nth"
-leaf clo-c291f6fafd27db35 1 "["
-leaf clo-c291f6fafd27db35 2 "values-equal"
-leaf clo-c291f6fafd27db35 3 "]"
-leaf clo-c291f6fafd27db35 4 "vs.core/rt-vec-lit"
-leaf clo-c291f6fafd27db35 5 "clo-c291f6fafd27db35"
-leaf clo-c291f6fafd27db35 6 "conj"
-leaf clo-c291f6fafd27db35 7 "{"
-leaf clo-c291f6fafd27db35 8 "}"
-leaf clo-c291f6fafd27db35 9 "$map"
+leaf clo-d26bbb9c8ff6e017 0 "nth"
+leaf clo-d26bbb9c8ff6e017 1 "["
+leaf clo-d26bbb9c8ff6e017 2 "values-equal"
+leaf clo-d26bbb9c8ff6e017 3 "]"
+leaf clo-d26bbb9c8ff6e017 4 "vs.core/rt-vec-lit"
+leaf clo-d26bbb9c8ff6e017 5 "clo-d26bbb9c8ff6e017"
+leaf clo-d26bbb9c8ff6e017 6 "conj"
+leaf clo-d26bbb9c8ff6e017 7 "{"
+leaf clo-d26bbb9c8ff6e017 8 "}"
+leaf clo-d26bbb9c8ff6e017 9 "$map"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Join :nil [:tuple t2 :long] t3] [:Join [:or :nil [:tuple [:tuple :string [:vec [:tuple :long :long]]] :long]] t3 t7] [:Join [:or :nil [:tuple [:vec :long] :long]] t7 t4] [:Join t4 :nil [:or :nil t5]] [:Join t6 :nil t1] [:Seqable [:or :nil t5] t6] [:Seqable t0 t2] [:Seqable t5 :long]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-parse" ["toks"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "p" [4 :fn []] [5 :let "r" [6 :any "op call"] [7 :if [8 :if [9 :any "no-axiom nil?"] [10 :const :other] [11 :any "no-axiom ="]] [12 :any "no-axiom nth"] [13 :const nil]]]]]]

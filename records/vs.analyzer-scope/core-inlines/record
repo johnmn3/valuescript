@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/core-inlines
+source src/vs/analyzer_scope.vs
+span sha256:4b2d39b85f66fbe623b8c4233a5c2ce15514d6cd8fca8187902e40bb37a6e8fb 27
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+type 1 [:atom :long]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer-scope/core-inlines" [] [1 :any "no typed core"]]
+cost none :any 1
+layout none
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

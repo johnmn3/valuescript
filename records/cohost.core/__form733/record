@@ -23,5 +23,6 @@ leaf meta 16 "\x02:added"
 leaf meta 17 "1.3"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+inline cohost.core/zipmap
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

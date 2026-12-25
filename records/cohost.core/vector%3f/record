@@ -3,7 +3,7 @@ name cohost.core/vector?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:425255f614cb15f35c64076d3ccb4ee9bf0e72bbc8ed98cd3fc9344580f2508e 190
 module meta meta.wasm sha256:f38db1b0886cae807aff3dcf857fd90c25d773469514d71477a166dd60f49a4d 927 kind=0
-module fn fn.wasm sha256:51b512746a00742e961923cc5412c69b73f9d1636272f26b03bb6f7949f6861b 492 kind=1 arity=65
+module fn fn.wasm sha256:f8c1324a9183999fda3e1cf6d11bb588cb140d4b74053add0eb89890bc4567dc 530 kind=1 arity=65
 leaf meta 0 "cohost.core/vector?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,12 +26,11 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.IPersistentVector"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_IPersistentVector
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_IPersistentVector"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "cohost.core/vector?" ["x"] [1 :call "cohost.core/is$clojure_lang_IPersistentVector" [2 :var "x"]]]
-cost none :callee 1
+cost cir [0 :defn "cohost.core/vector?" ["x"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
+cost none :any 2
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

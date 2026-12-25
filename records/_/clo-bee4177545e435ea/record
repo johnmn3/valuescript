@@ -1,0 +1,7 @@
+vs-record 1
+name clo-bee4177545e435ea
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c193973e2d1124dbb9cc853c4e90e5a2cd1207b1c00a0a51d6461952469f3bb0 1459
+module clo-bee4177545e435ea clo-bee4177545e435ea.wasm sha256:f81e51528c62791cc574ec3e38955512cf9a9e788526ba0a963c2d9009b906ea 478 kind=1 cid=clo-bee4177545e435ea capc=2 argc=0 arity=66
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

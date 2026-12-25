@@ -2,9 +2,13 @@ vs-record 1
 name vs.jit.runtime-abi/wasm-buffer-put-f64
 source src/vs/jit/runtime_abi.vs
 span sha256:52719b33ca831e9aca81b7bcb6c3ab3302eb60599b678711018d4e8c95a41982 84
-module fn fn.wasm sha256:c5c40b015bc74af143925f7bb839540a996b7fe4dd8c3087d5b3c689a123358f 372 kind=1
+module fn fn.wasm sha256:0522e12419ec7c2263ccfff943049348626ac934ad7a839106ad91f6462cd14d 512 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-f64"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-put-f64"]]]]]
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :div :double t1 t2] [:Arith :mul t3 :double :long] [:Arith :mul t4 :double t5] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Arith :sub :long t1 t11] [:Arith :sub t12 :double t13] [:Arith :sub t3 :double t12] [:Arith :sub t5 :double t9] [:Join t10 t6 t3] [:Join t11 t1 t4] [:Join t13 t12 :long] [:Join t14 t8 t7] [:Join t5 t8 t14]] [:fn [[t0 t1] :nil]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wasm-buffer-put-f64" ["mb" "x"] [1 :call "vs.jit.wasm-builder/wasm-buffer-put-f64" [2 :var "mb"] [3 :var "x"]]]
 cost none :callee 1

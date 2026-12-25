@@ -3,7 +3,7 @@ name cohost.core/boolean?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:31a89777ee689b7ce2bb7224919a595a8b2055d938b55ef6afa131d112cb4994 140
 module meta meta.wasm sha256:32c1cd88626ce84ea2bbbed7d3360ded60962c92f58ece112a58a3bd6412e054 769 kind=0
-module fn fn.wasm sha256:f16383f37541292e5105d2a28a75c60c436978dc335c6a9fda368af9bd4b3714 479 kind=1 arity=65
+module fn fn.wasm sha256:e1d1f94fd4a793662843fdb54d20729d02ec110960a9921ca725cbf0f32c2409 517 kind=1 arity=65
 leaf meta 0 "cohost.core/boolean?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,9 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.9"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01java.lang.Boolean"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$java_lang_Boolean
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$java_lang_Boolean"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/boolean?" [] [1 :any "no typed core"]]
 cost none :any 1

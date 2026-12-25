@@ -1,17 +1,19 @@
 vs-record 1
 name cohost.core/is$java_lang_Long
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:652b5866a435e878972b1fd59d9f5d9d794cc6a9282086b38d0dc933d445ebf7 84
-module meta meta.wasm sha256:9d149a465fc4783e9605c48ab6bb9fe75e8661e3b6112949299fcbda6a4a159f 497 kind=0
-module fn fn.wasm sha256:20deca65d15900e5a083d0bf52e3b9402cc8032eb9713e3b80f34b866c92130f 476 kind=1 arity=65
+span sha256:95ef9e8fd6356f7fd806c8fdd982cba1233180bd0051cdcb3275ce8e8330e4dc 72
+module value value.wasm sha256:7649f3b0b75d2c8e25e87aff16c2c4d88d56acba37127fa94ccf158e73a2dc0b 519 kind=2
+module meta meta.wasm sha256:a897b802469eaf1b0689ab41f8abd59722dc01a2f38946278b9932b1a7e1ca64 494 kind=0
+leaf value 0 "cohost.core/is$java_lang_Long"
+leaf value 1 "\x01java.lang.Long"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/is$java_lang_Long"
-leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "\x01java.lang.Long"
-leaf fn 1 "cohost.shim/instance-of?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "cohost.core/is$java_lang_Long" ["x"] [1 :call "cohost.shim/instance-of?" [2 :any "op quote"] [3 :var "x"]]]
-cost none :any 2
+cost cir [0 :defn "cohost.core/is$java_lang_Long" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

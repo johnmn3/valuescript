@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.shim/__form908
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9fd581473cc0f7d92f7865083235b3c70cd3ddffe5f899b85eba0d5346f20e2b 140
+order 1
+module meta meta.wasm sha256:0df8f65d4759f6af39099c89b1cc1ed6e8509c0b8725e84a2e2142373e327ddf 479 kind=0
+leaf meta 0 "cohost.shim/gregcal?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

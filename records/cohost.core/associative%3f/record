@@ -3,7 +3,7 @@ name cohost.core/associative?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4975d95ef8e76900efb0452c3e44d028e24d70e9112c28747e45d2c2315f0d0a 187
 module meta meta.wasm sha256:03ba60b5f8c956d982b51768328d7a5c9e22ae4e01986fd1ddc066485614cb71 938 kind=0
-module fn fn.wasm sha256:66ffff296510e220fd085e2e568a9a9ee9f2fcd4920c048db4dd7009d85c315e 486 kind=1 arity=65
+module fn fn.wasm sha256:f389419b3b25605fe9028e5febb0ce728e355d84a1318b24434e2864fc27ef35 524 kind=1 arity=65
 leaf meta 0 "cohost.core/associative?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,9 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Associative"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_Associative
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_Associative"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/associative?" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -2,26 +2,33 @@ vs-record 1
 name vs.wasm.backend/d-w6z-emit-frame-slot-addr
 source src/vs/wasm/backend.vs
 span sha256:15a39acf5f89ef919fa77e465c8067ada3f3ad97e7dff2dd59f4cf7451548665 760
-module fn fn.wasm sha256:043fedbc0109af3c4a44e66aa50de910dd513dd227ea1d07e9d0b9328abd0789 1621 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.wasm.backend/unbox-int-form"
-leaf fn 4 "\x01wasm\x00if"
-leaf fn 5 "\x02:-"
-leaf fn 6 "\x02:i32"
-leaf fn 7 "\x01wasm\x00="
-leaf fn 8 "\x01wasm\x00i32-load"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "\x02:offset"
-leaf fn 12 "vs.compiler-utils/dsl-list4"
-leaf fn 13 "vs.compiler-utils/dsl-list6"
-leaf fn 14 "values-equal"
-leaf fn 15 "\x01wasm\x00+"
-leaf fn 16 "\x01wasm\x00shl"
+module fn fn.wasm sha256:4a78919363547f1bf841d5c8ed43460b50bca01abe39d40fc276549b96acf836 1689 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.compiler-utils/form-nth"
+leaf fn 3 "vs.jit-wasm/numbox-scratch"
+leaf fn 4 "vs.wasm.backend/d-host-operand-c"
+leaf fn 5 "vs.wasm.backend/unbox-int-form"
+leaf fn 6 "\x01wasm\x00if"
+leaf fn 7 "\x02:-"
+leaf fn 8 "\x02:i32"
+leaf fn 9 "\x01wasm\x00="
+leaf fn 10 "\x01wasm\x00i32-load"
+leaf fn 11 "vs.compiler-utils/dsl-list2"
+leaf fn 12 "vs.compiler-utils/dsl-list3"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "vs.compiler-utils/dsl-list4"
+leaf fn 15 "vs.compiler-utils/dsl-list6"
+leaf fn 16 "values-equal"
+leaf fn 17 "kind"
+leaf fn 18 "\x01wasm\x00+"
+leaf fn 19 "value"
+leaf fn 20 "\x01wasm\x00shl"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/ir-lit-kind
 inline vs.wasm.backend/d-w6-emit-host-operand-unboxed
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:or :nil t1]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-w6z-emit-frame-slot-addr" ["cx" "node" "env" "held"] [1 :let "a1" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 1]] [5 :let "abs" [6 :if [7 :var "held"] [8 :var "held"] [9 :call "vs.wasm.backend/d-w6-emit-host-operand-unboxed" [10 :var "cx"] [11 :call "vs.jit-wasm/call-arg" [12 :var "node"] [13 :const 0]] [14 :var "env"]]] [15 :if [16 :let "and__0" [17 :any "no-axiom ="] [18 :if [19 :var "and__0"] [20 :any "no-axiom ="] [21 :var "and__0"]]] [22 :call "vs.compiler-utils/dsl-list3" [23 :any "op quote"] [24 :var "abs"] [25 :any "no-axiom +"]] [26 :call "vs.compiler-utils/dsl-list3" [27 :any "op quote"] [28 :call "vs.compiler-utils/dsl-list3" [29 :any "op quote"] [30 :var "abs"] [31 :call "vs.compiler-utils/dsl-list3" [32 :any "op quote"] [33 :call "vs.wasm.backend/d-w6-emit-host-operand-unboxed" [34 :var "cx"] [35 :var "a1"] [36 :var "env"]] [37 :const 2]]] [38 :const 24]]]]]]
 cost none :callee 2

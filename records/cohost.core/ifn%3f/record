@@ -3,7 +3,7 @@ name cohost.core/ifn?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9a3c32077ea6bce62476a9b051716947d79005aa339d7542d752e5435e63c7b1 221
 module meta meta.wasm sha256:7f45a79bd8373494c6e999122c712d68dc9843125d1160faff77a8bf33d4332a 977 kind=0
-module fn fn.wasm sha256:65eaf202584f027bfab25628763e274945b46f44937d9413d3cdd0aecdd06ab9 478 kind=1 arity=65
+module fn fn.wasm sha256:02cd0cf1e380a04d8a7b06f9acbd274498903fc35732698ac52b6be3303a358c 516 kind=1 arity=65
 leaf meta 0 "cohost.core/ifn?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,9 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.IFn"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_IFn
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_IFn"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/ifn?" [] [1 :any "no typed core"]]
 cost none :any 1

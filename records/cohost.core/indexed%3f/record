@@ -3,7 +3,7 @@ name cohost.core/indexed?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7bc45447449aec84f92efd4df706493e0fd8abb19f5e20435a856b6a4c0d91ba 199
 module meta meta.wasm sha256:1a6516ecb55e04444ba06802deec92b818f35a72e4b5b9cbfb61d4ba91e9916d 819 kind=0
-module fn fn.wasm sha256:3cf2d7c3b0bb1155085091a5f193952e68764aabc199937227deb7a96d506132 482 kind=1 arity=65
+module fn fn.wasm sha256:4ec6908518c3ddcbccff7f56523ea77a23ab8ac27a7f834cb26906bc3b5028b9 520 kind=1 arity=65
 leaf meta 0 "cohost.core/indexed?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,9 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.9"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Indexed"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_Indexed
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_Indexed"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/indexed?" [] [1 :any "no typed core"]]
 cost none :any 1

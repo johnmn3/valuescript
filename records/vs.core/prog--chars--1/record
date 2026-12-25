@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--chars--1
 source src/vs/core.vs
 span sha256:44d855eff764c8aa27c02b8aa2df33cb0d932e09b25b5fa35a44b8bc1d3edcdd 234
-module fn fn.wasm sha256:9912459584565cb3ea0937c1c84c5e80aace660313586ceab1ed64dbc4c81ada 952 kind=1
+module fn fn.wasm sha256:d665b8f57579912d5cb3b7d904a09465c725dadf87e7767183d63a4452f1de49 1492 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-accnew"
@@ -10,9 +10,19 @@ leaf fn 3 "vs.core/prog--seq"
 leaf fn 4 "vs.core/rt-accvec"
 leaf fn 5 "vs.core/prog--first"
 leaf fn 6 "vs.core/rt-char?"
-leaf fn 7 "vs.core/rt-char-of-code"
-leaf fn 8 "vs.core/rt-accpush"
-leaf fn 9 "vs.core/prog--next"
+leaf fn 7 "vs.core/prog-h-cast-num"
+leaf fn 8 "vs.core/rt-nan?"
+leaf fn 9 "less-than"
+leaf fn 10 "java.lang.IllegalArgumentException"
+leaf fn 11 "Value out of range for char: "
+leaf fn 12 "vs.core/prog-h-jnum-str"
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/rt-trunc"
+leaf fn 17 "vs.core/rt-char-of-code"
+leaf fn 18 "vs.core/rt-accpush"
+leaf fn 19 "vs.core/prog--next"
 inline vs.core/prog--char--1
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103

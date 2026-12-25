@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
 module meta meta.wasm sha256:2924e096aaee950411a3c71e93a6807c6279f8a1ab18ce25a5e0b210d510b1b7 1036 kind=0
 module fn fn.wasm sha256:b05d08c5d1f62ce498a239014e10afa0909615dfe2102b813f8011ee62f763ba 550 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:5beab0bd6eab61dbd11f7032486c4152d1060eac5fa23fc495ce7fb10b002b97 1653 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9e3d99effc7f1a8206c31663de8f6f8606c8903c7c0214c0eafee1e3e55843f2 1723 kind=1 arity=66
 leaf meta 0 "cohost.core/drop"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,25 +29,23 @@ leaf meta 20 "vs.core/rt-kvmap-ds"
 leaf meta 21 "merge"
 leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-c1daf3671a48b12d"
-leaf fn.1 0 "\x01clojure.lang.IDrop"
-leaf fn.1 1 "cohost.shim/instance-of?"
+leaf fn.1 0 "cohost.core/is$clojure_lang_IDrop"
+leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "cohost.core/pos?"
-leaf fn.1 3 "lookup-value"
-leaf fn.1 4 "cohost.core/dot$drop"
-leaf fn.1 5 "\x01java.lang.Long"
-leaf fn.1 6 "\x01java.lang.Integer"
-leaf fn.1 7 "\x01java.lang.Short"
-leaf fn.1 8 "\x01java.lang.Byte"
-leaf fn.1 9 "cohost.shim/Math-ceil"
-leaf fn.1 10 "cohost.core/seq"
-leaf fn.1 11 "list"
-leaf fn.1 12 "clo-d39f1189cd5ecdb2"
-leaf fn.1 13 "identity"
-leaf fn.1 14 "cohost.shim/new-LazySeq"
-leaf fn.1 15 "clo-f28194b144a4479a"
+leaf fn.1 3 "cohost.core/dot$drop"
+leaf fn.1 4 "cohost.core/is$java_lang_Long"
+leaf fn.1 5 "cohost.core/is$java_lang_Integer"
+leaf fn.1 6 "cohost.core/is$java_lang_Short"
+leaf fn.1 7 "cohost.core/is$java_lang_Byte"
+leaf fn.1 8 "cohost.shim/Math-ceil"
+leaf fn.1 9 "cohost.core/seq"
+leaf fn.1 10 "list"
+leaf fn.1 11 "clo-42bea53f87ebd596"
+leaf fn.1 12 "identity"
+leaf fn.1 13 "cohost.shim/new-LazySeq"
+leaf fn.1 14 "clo-140acd6527f152fe"
 inline cohost.core/int?
-inline cohost.core/is$clojure_lang_IDrop
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54] [[:Counted t5] [:Counted t6] [:Counted t7] [:Counted t8] [:Get t5 [:key :cohost/kind] [:or :nil t10]] [:Get t5 [:key :cohost/kind] [:or :nil t11]] [:Get t5 [:key :cohost/kind] [:or :nil t12]] [:Get t5 [:key :cohost/kind] [:or :nil t9]] [:Get t5 [:key :kind] t13] [:Get t5 [:key :supers] t8] [:Get t6 [:key :cohost/kind] [:or :nil t14]] [:Get t6 [:key :kind] t15] [:Get t6 [:key :supers] t7] [:Join :keyword t16 t17] [:Join :keyword t18 t19] [:Join :keyword t20 t21] [:Join :keyword t22 t23] [:Join :keyword t24 t25] [:Join [:or :nil [:seq t51]] :nil t52] [:Join [:or :nil [:seq t53]] [:or :nil [:seq t32]] t31] [:Join [:or :nil [:seq t54]] [:or :nil [:seq t35]] t34] [:Join [:or :nil [:seq t54]] [:or :nil [:seq t38]] t37] [:Join [:or :nil [:seq t54]] [:or :nil [:seq t41]] t40] [:Join [:or :nil [:seq t54]] [:or :nil [:seq t44]] t43] [:Join [:or :nil t10] :nil t48] [:Join [:or :nil t11] :nil t49] [:Join [:or :nil t12] :nil t50] [:Join [:or :nil t14] :nil t46] [:Join [:or :nil t9] :nil t47] [:Join t10 t13 t28] [:Join t11 t13 t29] [:Join t12 t13 t30] [:Join t14 t15 t26] [:Join t26 :nil t16] [:Join t27 :nil t22] [:Join t28 :nil t24] [:Join t29 :nil t18] [:Join t30 :nil t20] [:Join t31 [:or :nil [:seq t32]] [:or :nil t33]] [:Join t34 [:or :nil [:seq t35]] [:or :nil t36]] [:Join t37 [:or :nil [:seq t38]] [:or :nil t39]] [:Join t40 [:or :nil [:seq t41]] [:or :nil t42]] [:Join t43 [:or :nil [:seq t44]] [:or :nil t45]] [:Join t9 t13 t27] [:Num [:or :nil t5]] [:Seqable [:or :nil t6] t51] [:Seqable t33 t32] [:Seqable t36 t35] [:Seqable t39 t38] [:Seqable t42 t41] [:Seqable t45 t44] [:Seqable t7 t53] [:Seqable t8 t54]] [:fn [[t0] [:fn [[[:fn [[] t1]]] [:fn [[] t1] [[t2] [:any [:arity "local" 1]]] [[t3 t4] [:any [:arity "local" 2]]]]]]] [[[:or :nil t5] [:or :nil t6]] [:any [:refused "literal"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0] [:fn [[[:fn [[] t1]]] [:fn [[] t1] [[t2] [:any [:arity "local" 1]]] [[t3 t4] [:any [:arity "local" 2]]]]]]] [[:nil :nil] [:any [:refused "literal"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/drop" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -20,7 +20,7 @@ leaf fn 13 "vs.jit-wasm/wu-fi-d2"
 leaf fn 14 "vs.jit-wasm/w5-emit-dcall"
 inline vs.jit-wasm/w5-emit-aidx
 inline vs.jit-wasm/w5-emit-aidx-ok
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 t3] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Join t2 :long :long] [:Join t3 :long :long]] [:fn [[t0 [:or :nil t1] t2 t3] :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-aget-tail" ["mb" "node" "lw" "t"] [1 :any "op do"]]
 cost none :any 1

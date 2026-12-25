@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer-scope/-refix-probe
+source src/vs/analyzer_scope.vs
+span sha256:678198e5ae8a385f70f4ef167e21a188b89f49837373ae27a7e346f12228859b 372
+module fn fn.wasm sha256:4275a82293c584aa50fb713dfa925f87afd4940bf12999fa03539dbffcc96cba 1250 kind=1
+leaf fn 0 "vs.analyzer-scope/-name-hash"
+leaf fn 1 "values-equal"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer-scope/-refix-probe" ["x" "k"] [1 :let "m" [2 :any "no-axiom -"] [3 :loop [["j" [4 :any "no-axiom bit-and"]]] [5 :let "i" [6 :any "no-axiom +"] [7 :if [8 :any "no-axiom ="] [9 :var "i"] [10 :if [11 :any "no-axiom ="] [12 :var "i"] [13 :recur [14 :any "no-axiom bit-and"]]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

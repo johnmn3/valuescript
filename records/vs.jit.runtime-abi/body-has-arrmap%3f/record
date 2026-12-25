@@ -4,7 +4,7 @@ source src/vs/jit/runtime_abi.vs
 span sha256:f6c7d6115a0873577f831c948adf232054cc71eb125573e8fd061cd4e0f5b99b 65
 module fn fn.wasm sha256:655f1afe625c186f01a3ad8c283767fba489e7e82b09625f80cce1da27fd6478 364 kind=1
 leaf fn 0 "vs.jit-wasm/-body-has-arrmap-slab"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/-body-has-arrmap-slab"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/body-has-arrmap?" ["f"] [1 :call "vs.jit-wasm/-body-has-arrmap-slab" [2 :var "f"]]]
 cost none :callee 1

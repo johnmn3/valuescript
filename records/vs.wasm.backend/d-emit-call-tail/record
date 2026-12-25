@@ -2,30 +2,34 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-tail
 source src/vs/wasm/backend.vs
 span sha256:380b9439cc5adcd51b17937b48817aed0f51946c093dcae947808878a49a8618 1134
-module fn fn.wasm sha256:5f650ac2cf79785acb9f9138ce5acad3d5aa1a33d29ee7aa58620354185487e9 2103 kind=1
+module fn fn.wasm sha256:99472f10e67a5d84f3e1cdc42c22ac9761fd3fa9d00e221bbf077415c940e22f 2295 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/call-indirect-idx"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit-wasm/arity-typeidx"
-leaf fn 5 "vs.wasm.backend/gap-mode"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 9 "UNI-GAP"
-leaf fn 10 "w5-emit-call-tail#0: no functype framed for this arity (the current frame gaps)"
-leaf fn 11 "println"
-leaf fn 12 "vs.jit-wasm/emit-gap"
-leaf fn 13 "\x02:dsl-gap"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "throw-error"
-leaf fn 16 "w5-emit-call-tail#0: call_indirect through a framed functype (a closure frame, never the UNI frame)"
-leaf fn 17 "vs.jit-wasm/uni-flag"
-leaf fn 18 "vs.wasm.backend/d-emit-uni-call"
-leaf fn 19 "w5-emit-call-tail#1: a host-call frame (never the UNI frame, which always sets uni-flag)"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/call-indirect-idx"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.jit-wasm/arity-typeidx"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 12 "UNI-GAP"
+leaf fn 13 "w5-emit-call-tail#0: no functype framed for this arity (the current frame gaps)"
+leaf fn 14 "println"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "\x02:dsl-gap"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+leaf fn 19 "w5-emit-call-tail#0: call_indirect through a framed functype (a closure frame, never the UNI frame)"
+leaf fn 20 "vs.jit-wasm/uni-flag"
+leaf fn 21 "vs.wasm.backend/d-emit-uni-call"
+leaf fn 22 "w5-emit-call-tail#1: a host-call frame (never the UNI frame, which always sets uni-flag)"
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/call-core-name"]] [:any [:no-summary "vs.jit-wasm/-wcnm"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any :ambiguous] :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-call-tail" ["cx" "node" "env" "name" "cn"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "argc" [5 :call "vs.jit-wasm/ir-call-argc" [6 :var "node"]] [7 :let "iidx" [8 :call "vs.jit-wasm/call-indirect-idx" [9 :var "mb"] [10 :var "node"]] [11 :if [12 :let "or__0" [13 :any "no-axiom >="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom ="]]] [18 :if [19 :any "no-axiom <"] [20 :call "vs.wasm.backend/gap!" [21 :const :other]] [22 :call "vs.wasm.backend/gap!" [23 :const :other]]] [24 :if [25 :call "vs.jit-wasm/uni-flag" [26 :var "mb"]] [27 :call "vs.wasm.backend/d-emit-uni-call" [28 :var "cx"] [29 :var "node"] [30 :var "env"]] [31 :call "vs.wasm.backend/gap!" [32 :const :other]]]]]]]]
 cost none :callee 2

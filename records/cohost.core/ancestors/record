@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:3bcac816c18b6f0c3d1c6661fe637947316712ca864500676c3ed4a3446547d4 605
 module meta meta.wasm sha256:9902bd95f95a13d1c9e10c383dc356ece0f7d74e69f7087d03434cda96e781cd 1008 kind=0
 module fn fn.wasm sha256:fa6958410d59a0a637585c36d5abbaf45e0db775de2f7ea2fe2b30a1aace9d7f 508 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:a40d40462d22d9685d21af04bc545134e15a3aaa7fd6ad1b5c5606ad261d9b16 5256 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:658654e80f700d5cff23fdb631e5b97a11547e72cf1c91f4859c04c2c0ef2078 3738 kind=1 arity=66
 leaf meta 0 "cohost.core/ancestors"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -53,49 +53,29 @@ leaf fn.1 22 "throw-error"
 leaf fn.1 23 "vs.core/num-integer?"
 leaf fn.1 24 "\x02:ops"
 leaf fn.1 25 "\x02:get"
-leaf fn.1 26 "\x01java.lang.Class"
-leaf fn.1 27 "cohost.shim/instance-of?"
-leaf fn.1 28 "cohost.shim/token-ancestors"
-leaf fn.1 29 "symbol?"
-leaf fn.1 30 "cohost.shim/canon-cache"
-leaf fn.1 31 "cohost.shim/absent"
-leaf fn.1 32 "vs.core/prog--get--3"
-leaf fn.1 33 "cohost.shim/short-name"
-leaf fn.1 34 "contains?"
-leaf fn.1 35 "vs.core/rt-same?"
-leaf fn.1 36 "cohost.shim/short-name-extra"
-leaf fn.1 37 "name"
-leaf fn.1 38 "vs.core/rt-count-raw"
-leaf fn.1 39 "vs.core/char-count"
-leaf fn.1 40 "."
-leaf fn.1 41 "vs.core/rt-lng-bits"
-leaf fn.1 42 "vs.core/rt-nth-door"
-leaf fn.1 43 "vs.core/prog--nth--2"
-leaf fn.1 44 "str"
-leaf fn.1 45 "vs.core/num-equals"
-leaf fn.1 46 "java.lang."
-leaf fn.1 47 "vs.core/rt-str2-door"
-leaf fn.1 48 "vs.core/prog--str--2"
-leaf fn.1 49 "symbol"
-leaf fn.1 50 "vs.core/rt-win-open"
-leaf fn.1 51 "vs.core/rt-win-q1"
-leaf fn.1 52 "vs.core/rt-win-q2"
-leaf fn.1 53 "assoc"
-leaf fn.1 54 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 55 "vs.core/rt-setof-own"
-leaf fn.1 56 "cohost.core/set"
-leaf fn.1 57 "cohost.core/seq"
-leaf fn.1 58 "cohost.core/into1"
-leaf fn.1 59 "make-fn-value"
-leaf fn.1 60 "cohost.core/cons"
-leaf fn.1 61 "cohost.core/map"
-leaf fn.1 62 "clo-510ff4d53ff4dae3"
-leaf fn.1 63 "cohost.core/reduce1"
+leaf fn.1 26 "cohost.core/is$java_lang_Class"
+leaf fn.1 27 "cohost.core/supers"
+leaf fn.1 28 "cohost.core/is$clojure_lang_IPersistentSet"
+leaf fn.1 29 "cohost.core/dot$withMeta"
+leaf fn.1 30 "cohost.core/is$clojure_lang_IReduceInit"
+leaf fn.1 31 "cohost.core/dot$reduce"
+leaf fn.1 32 "cohost.core/conj!"
+leaf fn.1 33 "make-fn-value"
+leaf fn.1 34 "vs.core/rt-setof-own"
+leaf fn.1 35 "cohost.core/dot$asTransient"
+leaf fn.1 36 "cohost.core/dot$persistent"
+leaf fn.1 37 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn.1 38 "cohost.core/reduce1"
+leaf fn.1 39 "cohost.core/into1"
+leaf fn.1 40 "cohost.core/cons"
+leaf fn.1 41 "cohost.core/map"
+leaf fn.1 42 "clo-510ff4d53ff4dae3"
+leaf fn.1 43 "cohost.core/seq"
 inline cohost.core/class?
 inline cohost.core/get
 inline cohost.core/not-empty
-inline cohost.core/supers
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42] [[:Counted t0] [:Counted t2] [:Counted t3] [:Counted t4] [:Get t0 [:key :cohost/kind] [:or :nil t21]] [:Get t0 [:key :kind] t22] [:Get t0 [:key :supers] t3] [:Get t1 [:key :ancestors] t5] [:Get t12 [:key :sealed] t18] [:Get t13 [:key :root] t16] [:Get t14 [:key :sealed] t19] [:Get t15 [:key :root] t17] [:Get t2 [:key :cohost/kind] [:or :nil t23]] [:Get t2 [:key :kind] t24] [:Get t2 [:key :supers] t4] [:Get t5 [:any :ambiguous] t6] [:Get t5 [:key :cohost/kind] t11] [:Get t5 [:key :memory/scope] [:atom t7]] [:Get t5 [:key :memory/scope] [:atom t9]] [:Get t5 [:key :memory/state] [:atom t12]] [:Get t5 [:key :memory/state] [:atom t13]] [:Get t5 [:key :memory/state] [:atom t14]] [:Get t5 [:key :memory/state] [:atom t15]] [:Get t5 [:or :nil t2] t20] [:Get t7 [:key :closed] t8] [:Get t9 [:key :closed] t10] [:Join :keyword t25 t26] [:Join :keyword t27 t28] [:Join [:or :nil [:seq t39]] [:or :nil [:seq t32]] t31] [:Join [:or :nil [:seq t40]] [:or :nil [:seq t35]] t34] [:Join [:or :nil t21] :nil t37] [:Join [:or :nil t23] :nil t38] [:Join t0 :symbol t41] [:Join t2 :symbol t42] [:Join t21 t22 t29] [:Join t23 t24 t30] [:Join t29 :nil t25] [:Join t30 :nil t27] [:Join t31 [:or :nil [:seq t32]] [:or :nil t33]] [:Join t34 [:or :nil [:seq t35]] [:or :nil t36]] [:Seqable t3 t39] [:Seqable t33 t32] [:Seqable t36 t35] [:Seqable t4 t40]] [:fn [[[:or :nil t0]] [:any :ambiguous]] [[t1 [:or :nil t2]] [:any :ambiguous]]]]
+inline cohost.core/set
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get t0 [:key :ancestors] t1] [:Get t1 :nil t2] [:Get t1 :none t3] [:Get t1 [:key :cohost/kind] t8] [:Get t1 [:key :memory/scope] [:atom t4]] [:Get t1 [:key :memory/scope] [:atom t6]] [:Get t1 [:key :memory/state] [:atom t10]] [:Get t1 [:key :memory/state] [:atom t11]] [:Get t1 [:key :memory/state] [:atom t12]] [:Get t1 [:key :memory/state] [:atom t9]] [:Get t10 [:key :root] t13] [:Get t11 [:key :sealed] t16] [:Get t12 [:key :root] t14] [:Get t4 [:key :closed] t5] [:Get t6 [:key :closed] t7] [:Get t9 [:key :sealed] t15]] [:fn [[:nil] [:any :call-any]] [[t0 :nil] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/ancestors" [] [1 :any "no typed core"]]
 cost none :any 1

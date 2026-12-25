@@ -3,7 +3,7 @@ name cohost.core/reader-conditional?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0dadc41411ba61bb90bae0bbb673118ea039d92bae8119f27db981527a9fdcd7 222
 module meta meta.wasm sha256:b49fa8cf77ca8a4a6b248bd8aa8415c5e13a889813a64f145170df406edcaab6 841 kind=0
-module fn fn.wasm sha256:55fd6a4eaf4cc4961d463aac0a041548e36848d07ab96fa1483528128dc115a5 492 kind=1 arity=65
+module fn fn.wasm sha256:3a1fcf532e4444d31499e8832ccc22155357416a6c70a45297d6e42e155d0062 530 kind=1 arity=65
 leaf meta 0 "cohost.core/reader-conditional?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,9 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.7"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.ReaderConditional"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_ReaderConditional
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_ReaderConditional"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/reader-conditional?" [] [1 :any "no typed core"]]
 cost none :any 1

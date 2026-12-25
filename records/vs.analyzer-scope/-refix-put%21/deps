@@ -1,0 +1,8 @@
++
+=
+vs.analyzer-scope/-refix-probe
+vs.analyzer-scope/frame-set-slot-int
+vs.analyzer-scope/frame-set-slot-string
+vs.analyzer-scope/frame-slot-int
+vs.macros/defn-core
+vs.macros/when-core

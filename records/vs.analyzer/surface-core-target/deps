@@ -4,6 +4,7 @@ not
 str
 vs.analyzer-scope/nsc-resolve-alias
 vs.analyzer-scope/nsc-resolve-refer
+vs.analyzer-scope/nsc-resolve-refer-var
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

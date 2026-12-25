@@ -16,7 +16,7 @@ leaf fn 9 "bit-shift-right"
 leaf fn 10 "vs.jit.wasm-builder/i32-shr-s"
 leaf fn 11 "shift-left-i32"
 leaf fn 12 "vs.jit.wasm-builder/i32-shr-u"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/i32-and"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-bitwise" ["mb" "name"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit.wasm-builder/i32-and" [4 :var "mb"]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit.wasm-builder/i32-or" [8 :var "mb"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.jit.wasm-builder/i32-xor" [12 :var "mb"]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit.wasm-builder/i32-shl" [16 :var "mb"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit.wasm-builder/i32-shr-s" [20 :var "mb"]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.jit.wasm-builder/i32-shl" [24 :var "mb"]] [25 :call "vs.jit.wasm-builder/i32-shr-u" [26 :var "mb"]]]]]]]]]
 cost none :any 2

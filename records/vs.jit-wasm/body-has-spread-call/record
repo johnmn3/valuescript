@@ -1,15 +1,17 @@
 vs-record 1
 name vs.jit-wasm/body-has-spread-call
 source src/vs/jit_wasm.vs
-span sha256:8e39f5e3d9acbb8777aa014ed2c4752d7b3e121a698ac9b9313ea85eed12ee56 53
-module fn fn.wasm sha256:835a4e622943a4c3a4a43004a60db8dd4f8e364f9951b9505c6d0a1c7b988b29 398 kind=1
+span sha256:128b2867a60bc46bf9c9bcbd9e34505c78d623317a1775ec83dd9d78e3e919cd 69
+module fn fn.wasm sha256:70d8240d56fd2de3ac5e2fec55191af0edce80182e1d9a89d30bf2ae88c42c3b 598 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w8-walk"
-inline vs.jit-wasm/w8-body
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+leaf fn 2 "vs.jit-wasm/w8-flags"
+leaf fn 3 "values-equal"
+inline vs.jit-wasm/w8-body-flags
+inline vs.jit-wasm/w8-flag?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/body-has-spread-call" ["node"] [1 :call "vs.jit-wasm/w8-body" [2 :var "node"] [3 :const 4] [4 :const 0]]]
-cost none :callee 1
-layout none
+cost cir [0 :defn "vs.jit-wasm/body-has-spread-call" ["node"] [1 :call "vs.jit-wasm/w8-flag?" [2 :call "vs.jit-wasm/w8-body-flags" [3 :var "node"]] [4 :const 12]]]
+cost none :callee 2
+layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

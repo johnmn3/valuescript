@@ -32,7 +32,7 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "identity"
 leaf fn 3 "cohost.core/drop"
 leaf fn 4 "vs.core/rt-vec-lit"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t0] [:Counted t2] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :kind] t4] [:Get t0 [:key :supers] t2] [:Join :keyword t5 t6] [:Join [:or :nil [:seq t12]] [:or :nil [:seq t9]] t8] [:Join [:or :nil [:seq t1]] :nil t13] [:Join [:or :nil t3] :nil t11] [:Join t3 t4 t7] [:Join t7 :nil t5] [:Join t8 [:or :nil [:seq t9]] [:or :nil t10]] [:Seqable [:or :nil t0] t1] [:Seqable t10 t9] [:Seqable t2 t12]] [:fn [[:long [:or :nil t0]] [:tuple [:seq t1] [:any [:refused "literal"]]]]]]
+type 1 [:fn [[:long :nil] [:tuple [:seq :none] [:any [:refused "literal"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/split-at" [] [1 :any "no typed core"]]
 cost none :any 1

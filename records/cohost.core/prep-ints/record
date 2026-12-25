@@ -3,7 +3,7 @@ name cohost.core/prep-ints
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:70caf0e9b70007247191f53b6c27141a04d6fcd1ce76c186a273a068b002b2d8 746
 module meta meta.wasm sha256:c3790bc62be6801d59815ed2fc059f12689b8c49d20ee18b31eb0cb738029356 1039 kind=0
-module fn fn.wasm sha256:1c00897bfbe7c6d8f7680f05f9393244909e4c66c02fea4cd60102b7ef70e156 1713 kind=1 arity=66
+module fn fn.wasm sha256:7712b4f1388883cc87ccddbcc654464f7bb73a7ebd5d6675c268c703b160bfe2 4717 kind=1 arity=66
 leaf meta 0 "cohost.core/prep-ints"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,19 +36,34 @@ leaf fn 10 "\x01vacohost.core/min"
 leaf fn 11 "cohost.core/-"
 leaf fn 12 "cohost.core/max-switch-table-size"
 leaf fn 13 "cohost.core/<"
-leaf fn 14 "cohost.core/int"
-leaf fn 15 "cohost.core/case-map"
-leaf fn 16 "\x02:compact"
-leaf fn 17 "vs.core/rt-vec-lit"
-leaf fn 18 "cohost.core/map"
-leaf fn 19 "cohost.core/maybe-min-hash"
-leaf fn 20 "nth"
-leaf fn 21 "identity"
-leaf fn 22 "cohost.core/zero?"
-leaf fn 23 "\x02:sparse"
-leaf fn 24 "clo-58e69ba51c75d119"
+leaf fn 14 "seq-rest"
+leaf fn 15 "\x01vacohost.core/sorted-map"
+leaf fn 16 "cohost.core/map"
+leaf fn 17 "cohost.core/int"
+leaf fn 18 "cohost.core/vector"
+leaf fn 19 "\x01vacohost.core/vector"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "cohost.core/dot$asTransient"
+leaf fn 22 "cohost.core/first"
+leaf fn 23 "cohost.core/assoc!"
+leaf fn 24 "cohost.core/next"
+leaf fn 25 "cohost.core/dot$persistent"
+leaf fn 26 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 27 "cohost.core/is$clojure_lang_IEditableCollection"
+leaf fn 28 "cohost.core/conj!"
+leaf fn 29 "cohost.core/reduce1"
+leaf fn 30 "cohost.core/conj"
+leaf fn 31 "identity"
+leaf fn 32 "\x02:compact"
+leaf fn 33 "vs.core/rt-vec-lit"
+leaf fn 34 "cohost.core/maybe-min-hash"
+leaf fn 35 "nth"
+leaf fn 36 "cohost.core/zero?"
+leaf fn 37 "\x02:sparse"
+leaf fn 38 "clo-58e69ba51c75d119"
+inline cohost.core/case-map
 inline cohost.core/fits-table?
-type 1 [:all [t0 t1] [[:Seqable t0 :none]] [:fn [[t0 t1] [:tuple [:or :long :nil] [:or :long :nil] [:any :ambiguous] :keyword]]]]
+type 1 [:all [t0 t1] [[:Seqable t0 :none]] [:fn [[t0 t1] [:tuple [:or :long :nil] [:or :long :nil] :nil :keyword]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/prep-ints" [] [1 :any "no typed core"]]
 cost none :any 1

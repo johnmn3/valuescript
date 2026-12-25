@@ -1,18 +1,15 @@
 vs-record 1
 name vs.jit-wasm/ir-get
 source src/vs/jit_wasm.vs
-span sha256:bf29ad73f3692957b9d564a0517c37e198d3fbcbf6a5fa5c5ff73fd3f58b8c90 123
-module fn fn.wasm sha256:186179839c3b553636fd569a2ea61a320d48a7945df4a3ccfe368bce8a68e6aa 2050 kind=1
+span sha256:2279b94728ec41b6e818a58d8da4a2126e639d1f9b4068363afd57d2ecfdd3b2 111
+module fn fn.wasm sha256:1775dddfa8638ddb37d55c2ec3594da5fe4435c568b4847675e28fcf28309883 1672 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "vs.jit-wasm/ir-node-field"
-leaf fn 4 "vs.jit-wasm/-ir-slab-unbox-node"
-inline vs.jit-wasm/-ir-node-block?
+leaf fn 1 "vs.jit-wasm/ir-node-field"
+leaf fn 2 "vs.jit-wasm/-ir-slab-unbox-node"
 inline vs.jit-wasm/-ir-slab-get
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/ir-get" ["node" "fieldName"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "vs.jit-wasm/-ir-node-block?" [6 :var "node"]] [7 :call "vs.jit-wasm/-ir-slab-get" [8 :var "node"] [9 :var "fieldName"]] [10 :const nil]]]]
+cost cir [0 :defn "vs.jit-wasm/ir-get" ["node" "fieldName"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "no-axiom ="] [6 :const nil] [7 :call "vs.jit-wasm/-ir-slab-get" [8 :var "node"] [9 :var "fieldName"]]]]]
 cost none :any 2
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-b9afd8e2f70954a7
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d972caec7c5c58960046df615fbae1e1840b35b39276da122186518a80290c4a 773
+module clo-b9afd8e2f70954a7 clo-b9afd8e2f70954a7.wasm sha256:42c9ecc1ca2f08563188d5416905847bb767cf515b57572e1c7069c3f9428d2f 1021 kind=1 cid=clo-b9afd8e2f70954a7 capc=1 argc=1 arity=66
+leaf clo-b9afd8e2f70954a7 0 "cohost.core/is$clojure_lang_ISeq"
+leaf clo-b9afd8e2f70954a7 1 "lookup-value"
+leaf clo-b9afd8e2f70954a7 2 "cohost.core/first"
+leaf clo-b9afd8e2f70954a7 3 "cohost.shim/new-IllegalArgumentException"
+leaf clo-b9afd8e2f70954a7 4 "cohost.core/str"
+leaf clo-b9afd8e2f70954a7 5 "Invalid signature \""
+leaf clo-b9afd8e2f70954a7 6 "\" should be a list"
+leaf clo-b9afd8e2f70954a7 7 "Parameter declaration \""
+leaf clo-b9afd8e2f70954a7 8 "\" should be a vector"
+leaf clo-b9afd8e2f70954a7 9 "throw-error"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

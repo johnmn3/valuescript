@@ -1,17 +1,33 @@
 vs-record 1
 name vs.analyzer-scope/nsc-add-refers!
 source src/vs/analyzer_scope.vs
-span sha256:a05af026040f0df63c203bc75ca60935e877d308ce0536c12c044babd6a6651a 166
-module fn fn.wasm sha256:e89a35b120bdc72db8c1273187625ae5aa54761188eba67f0fb6d4b0c640c439 733 kind=1
+span sha256:2928733d40226d72176eaa43346317f8fb00efbe989e6b6a38e5adfeb2a33e2c 1108
+module fn fn.wasm sha256:de12662a4cb0b29fd71bbde727bdf39b0d82485795fdcc728c33e7717f58b731 3659 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
 leaf fn 2 "ex-info"
 leaf fn 3 "throw-error"
-leaf fn 4 "vs.analyzer-scope/-map-put-refers"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer-scope/-refix-room"
+leaf fn 6 "vs.analyzer-scope/-refix-get"
+leaf fn 7 "cohost.core"
+leaf fn 8 "vs.analyzer-scope/core-inline?"
+leaf fn 9 "vs.analyzer-scope/-refix-put!"
+leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 11 "vs.analyzer-scope/-FORM-MAP-TK"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.analyzer-scope/frame-create"
+leaf fn 14 "/"
+leaf fn 15 "str"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-double"
 inline vs.analyzer-scope/-nx
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] :nil]]]
+inline vs.analyzer-scope/core-inlined?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]] t2 t3] [:Arith :mul :long t3 t4]] [:fn [[t0 :string t1 t2] :nil]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer-scope/nsc-add-refers!" ["ns" "nsname" "names" "upto"] [1 :let "x" [2 :call "vs.analyzer-scope/-nx" [3 :var "ns"]] [4 :any "op do"]]]
+cost cir [0 :defn "vs.analyzer-scope/nsc-add-refers!" ["ns" "nsname" "names" "upto"] [1 :let "x" [2 :call "vs.analyzer-scope/-nx" [3 :var "ns"]] [4 :let "m" [5 :call "vs.analyzer-scope/frame-slot-offset" [6 :var "x"] [7 :const 3]] [8 :let "n" [9 :if [10 :any "no-axiom ="] [11 :const 0] [12 :call "vs.analyzer-scope/frame-count" [13 :var "m"]]] [14 :let "ix" [15 :call "vs.analyzer-scope/-refix-room" [16 :call "vs.analyzer-scope/frame-slot-offset" [17 :var "x"] [18 :const 10]] [19 :var "upto"]] [20 :let "end" [21 :loop [["k" [22 :const 0]] ["at" [23 :var "n"]]] [24 :if [25 :any "no-axiom <"] [26 :let "r" [27 :call "vs.analyzer-scope/frame-slot-string" [28 :var "names"] [29 :var "k"]] [30 :let "e" [31 :call "vs.analyzer-scope/-refix-get" [32 :var "ix"] [33 :var "r"]] [34 :let "p" [35 :if [36 :any "no-axiom ="] [37 :var "at"] [38 :any "no-axiom -"]] [39 :any "op do"]]]] [40 :var "at"]]] [41 :let "nm" [42 :call "vs.analyzer-scope/frame-create" [43 :any "op var"] [44 :var "end"]] [45 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

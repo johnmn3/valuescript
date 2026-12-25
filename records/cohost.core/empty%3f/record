@@ -3,7 +3,7 @@ name cohost.core/empty?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:98a4b8e04892f6fd2b135558495734145bc09688060d9368c0842ba43afd845b 290
 module meta meta.wasm sha256:f7baec203452a183d4e7ba1385ec9a285543f13878da4af7bc38ba9d6a9b893f 1010 kind=0
-module fn fn.wasm sha256:5ee8d47e105dfff77a9539089ccf48303aef9c8868905f8b534bcb920efa76a1 833 kind=1 arity=65
+module fn fn.wasm sha256:f6cc9a6a3f04418b1739a57da8818f75574fd560c99347c300fb790067c7b7c2 823 kind=1 arity=65
 leaf meta 0 "cohost.core/empty?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,15 +26,14 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Counted"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$clojure_lang_Counted"
+leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/zero?"
-leaf fn 3 "lookup-value"
-leaf fn 4 "cohost.core/count"
-leaf fn 5 "cohost.core/seq"
+leaf fn 3 "cohost.core/count"
+leaf fn 4 "cohost.core/seq"
 inline cohost.core/counted?
 inline cohost.core/not
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted [:or :nil t0]] [:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable [:or :nil t0] t12] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] :boolean]]]
+type 1 [:fn [[:nil] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/empty?" [] [1 :any "no typed core"]]
 cost none :any 1

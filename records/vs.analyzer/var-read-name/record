@@ -1,25 +1,23 @@
 vs-record 1
 name vs.analyzer/var-read-name
 source src/vs/analyzer.vs
-span sha256:1b598b26ee34d9ca6be93144aa5e8cd9c209533ec14cc3b469b3d5c0c3621bdb 901
-module fn fn.wasm sha256:d537238537395b6969c1792f6085aa4a53aa311647978322cf7efb6a35ff675b 4284 kind=1
-leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 1 "clojure.core"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 4 "cohost.core/"
-leaf fn 5 "str"
-leaf fn 6 "cljs.core"
-leaf fn 7 "vs.analyzer/core-var?"
-leaf fn 8 "vs.analyzer/core-macro-var-name?"
-leaf fn 9 "/"
-leaf fn 10 "vs.analyzer-scope/nsc-resolve"
-leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 12 "vs.analyzer-scope/nsc-name"
-inline vs.analyzer/surface-core-target
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer-scope/nsc-resolve-refer"]]]]]
+span sha256:3d32f2975b58c6fb029931db871bdb3569992631f1a3ec98b19ecaa74be981da 917
+module fn fn.wasm sha256:a10f01ed147517de102aab86fda0c00941b1c499c305a1fd6c4706144d7c544a 2310 kind=1
+leaf fn 0 "vs.analyzer/surface-core-target"
+leaf fn 1 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 2 "clojure.core"
+leaf fn 3 "values-equal"
+leaf fn 4 "cljs.core"
+leaf fn 5 "vs.analyzer/core-var?"
+leaf fn 6 "vs.analyzer/core-macro-var-name?"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve-var"
+leaf fn 10 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 11 "vs.analyzer-scope/nsc-name"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/var-read-name" ["var-sym" "ns"] [1 :let "v-ns" [2 :any "no-axiom reader-symbol-ns"] [3 :let "v-name" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "and__0" [7 :var "v-ns"] [8 :if [9 :var "and__0"] [10 :any "no-axiom not"] [11 :var "and__0"]]] [12 :call "vs.analyzer/surface-core-target" [13 :var "ns"] [14 :var "v-ns"] [15 :var "v-name"]] [16 :if [17 :var "v-ns"] [18 :let "resolved" [19 :let "or__0" [20 :call "vs.analyzer-scope/nsc-resolve-alias" [21 :var "ns"] [22 :var "v-ns"]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :var "v-ns"]]] [27 :if [28 :let "and__0'1" [29 :let "or__0'1" [30 :any "no-axiom ="] [31 :if [32 :var "or__0'1"] [33 :var "or__0'1"] [34 :any "no-axiom ="]]] [35 :if [36 :var "and__0'1"] [37 :let "or__0'2" [38 :call "vs.analyzer/core-var?" [39 :var "v-name"]] [40 :if [41 :var "or__0'2"] [42 :var "or__0'2"] [43 :call "vs.analyzer/core-macro-var-name?" [44 :var "v-name"]]]] [45 :var "and__0'1"]]] [46 :var "v-name"] [47 :any "no-axiom str"]]] [48 :if [49 :var "ns"] [50 :let "referred" [51 :call "vs.analyzer-scope/nsc-resolve" [52 :var "ns"] [53 :var "v-name"]] [54 :if [55 :var "referred"] [56 :var "referred"] [57 :if [58 :call "vs.analyzer/core-var?" [59 :var "v-name"]] [60 :var "v-name"] [61 :if [62 :let "and__0'2" [63 :call "vs.analyzer/core-macro-var-name?" [64 :var "v-name"]] [65 :if [66 :var "and__0'2"] [67 :any "no-axiom not"] [68 :var "and__0'2"]]] [69 :var "v-name"] [70 :let "nm" [71 :call "vs.analyzer-scope/nsc-name" [72 :var "ns"]] [73 :if [74 :var "nm"] [75 :any "no-axiom str"] [76 :var "v-name"]]]]]]] [77 :var "v-name"]]]]]]]
+cost cir [0 :defn "vs.analyzer/var-read-name" ["var-sym" "ns"] [1 :let "v-ns" [2 :any "no-axiom reader-symbol-ns"] [3 :let "v-name" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "and__0" [7 :var "v-ns"] [8 :if [9 :var "and__0"] [10 :any "no-axiom not"] [11 :var "and__0"]]] [12 :call "vs.analyzer/surface-core-target" [13 :var "ns"] [14 :var "v-ns"] [15 :var "v-name"] [16 :const :other]] [17 :if [18 :var "v-ns"] [19 :let "resolved" [20 :let "or__0" [21 :call "vs.analyzer-scope/nsc-resolve-alias" [22 :var "ns"] [23 :var "v-ns"]] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :var "v-ns"]]] [28 :if [29 :let "and__0'1" [30 :let "or__0'1" [31 :any "no-axiom ="] [32 :if [33 :var "or__0'1"] [34 :var "or__0'1"] [35 :any "no-axiom ="]]] [36 :if [37 :var "and__0'1"] [38 :let "or__0'2" [39 :call "vs.analyzer/core-var?" [40 :var "v-name"]] [41 :if [42 :var "or__0'2"] [43 :var "or__0'2"] [44 :call "vs.analyzer/core-macro-var-name?" [45 :var "v-name"]]]] [46 :var "and__0'1"]]] [47 :var "v-name"] [48 :any "no-axiom str"]]] [49 :if [50 :var "ns"] [51 :let "referred" [52 :call "vs.analyzer-scope/nsc-resolve-var" [53 :var "ns"] [54 :var "v-name"]] [55 :if [56 :var "referred"] [57 :var "referred"] [58 :if [59 :call "vs.analyzer/core-var?" [60 :var "v-name"]] [61 :var "v-name"] [62 :if [63 :let "and__0'2" [64 :call "vs.analyzer/core-macro-var-name?" [65 :var "v-name"]] [66 :if [67 :var "and__0'2"] [68 :any "no-axiom not"] [69 :var "and__0'2"]]] [70 :var "v-name"] [71 :let "nm" [72 :call "vs.analyzer-scope/nsc-name" [73 :var "ns"]] [74 :if [75 :var "nm"] [76 :any "no-axiom str"] [77 :var "v-name"]]]]]]] [78 :var "v-name"]]]]]]]
 cost none :any 2
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

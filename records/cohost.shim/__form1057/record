@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.shim/__form1057
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e11e3f0788ca9fcf1b355a15aa65bf8708125c458118ba71dfe87db8752982a2 454
+order 1
+module meta meta.wasm sha256:c4092f3d3caa51f8c7bef951dad1b060cd984e59ee515524b02fbd11ebf8786c 483 kind=0
+leaf meta 0 "cohost.shim/chunk-reduce"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

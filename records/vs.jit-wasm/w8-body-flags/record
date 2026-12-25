@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w8-body-flags
+source src/vs/jit_wasm.vs
+span sha256:594e9172dc0da6dcc3924a132bdde008976c8ebc3d04e1f123a6fcf20d22e061 61
+module fn fn.wasm sha256:8b5224b3e50742d1fae6645346efa99984418f4dc7a358fd3d7fb592286bb6de 439 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w8-flags"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w8-body-flags" ["node"] [1 :call "vs.jit-wasm/w8-flags" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :const 0]]]
+cost none :callee 2
+layout none
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

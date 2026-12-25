@@ -3,7 +3,7 @@ name cohost.core/pop!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:47e4cf87d007b419ba1d5d91bc149a9d2a85a8ee83f83996c264df14bd513ec9 264
 module meta meta.wasm sha256:b153fb048cdf06f2fd8f26b1c879a01f1fca2dc22097cd354a6c1ce0bc93f6b4 989 kind=0
-module fn fn.wasm sha256:2e1da42c30c0fd0db8c5928baddaecfdc497beb9fd3bfb3ae65d795ae9c837a7 2946 kind=1 arity=65
+module fn fn.wasm sha256:8b95df2a178e479e4b2a71d3064f7996d7094bafe164591612dfee3920790496 568 kind=1 arity=65
 leaf meta 0 "cohost.core/pop!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,46 +28,8 @@ leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$pop"
 leaf fn 1 "lookup-value"
-leaf fn 2 "\x01clojure.lang.ITransientVector"
-leaf fn 3 "cohost.shim/instance-of?"
-leaf fn 4 "\x01java.lang.ClassCastException"
-leaf fn 5 "class "
-leaf fn 6 "cohost.shim/class-of"
-leaf fn 7 " cannot be cast to class "
-leaf fn 8 "symbol?"
-leaf fn 9 "cohost.shim/canon-cache"
-leaf fn 10 "deref"
-leaf fn 11 "cohost.shim/absent"
-leaf fn 12 "vs.core/rt-get-door"
-leaf fn 13 "vs.core/prog--get--3"
-leaf fn 14 "identical?"
-leaf fn 15 "cohost.shim/short-name"
-leaf fn 16 "contains?"
-leaf fn 17 "vs.core/rt-same?"
-leaf fn 18 "vs.core/prog--get--2"
-leaf fn 19 "cohost.shim/short-name-extra"
-leaf fn 20 "name"
-leaf fn 21 "vs.core/rt-count-raw"
-leaf fn 22 "vs.core/char-count"
-leaf fn 23 "."
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/rt-nth-door"
-leaf fn 26 "vs.core/prog--nth--2"
-leaf fn 27 "str"
-leaf fn 28 "vs.core/num-equals"
-leaf fn 29 "java.lang."
-leaf fn 30 "vs.core/rt-str2-door"
-leaf fn 31 "vs.core/prog--str--2"
-leaf fn 32 "symbol"
-leaf fn 33 "vs.core/rt-win-open"
-leaf fn 34 "vs.core/rt-win-q1"
-leaf fn 35 "vs.core/rt-win-q2"
-leaf fn 36 "assoc"
-leaf fn 37 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 38 "cohost.adapter/ex*"
-leaf fn 39 "throw-error"
-inline cohost.core/cast$clojure_lang_ITransientVector
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Counted t0] [:Counted t2] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :cohost/kind] [:or :nil t4]] [:Get t0 [:key :kind] t5] [:Get t0 [:key :supers] t2] [:Join :keyword t6 t7] [:Join :keyword t8 t9] [:Join [:or :nil [:seq t20]] [:or :nil [:seq t13]] t12] [:Join [:or :nil [:seq t20]] [:or :nil [:seq t16]] t15] [:Join [:or :nil t3] :nil t18] [:Join [:or :nil t4] :nil t19] [:Join t10 :nil t8] [:Join t11 :nil t6] [:Join t12 [:or :nil [:seq t13]] [:or :nil t14]] [:Join t15 [:or :nil [:seq t16]] [:or :nil t17]] [:Join t3 t5 t11] [:Join t4 t5 t10] [:Seqable t14 t13] [:Seqable t17 t16] [:Seqable t2 t20]] [:fn [[[:or :nil t0]] t1]]]
+leaf fn 2 "cohost.core/cast$clojure_lang_ITransientVector"
+type 1 [:all [t0] [] [:fn [[:nil] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/pop!" [] [1 :any "no typed core"]]
 cost none :any 1

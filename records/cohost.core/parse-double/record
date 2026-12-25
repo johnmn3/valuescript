@@ -3,7 +3,7 @@ name cohost.core/parse-double
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8dda8b1582b81ef238d1d558d2a4d97e9599595fe830687103b77814330037c4 551
 module meta meta.wasm sha256:619fd4f06b53d16b421f30e9b7f9fde10b7886cf45c8bd04b8b49392565c48ca 947 kind=0
-module fn fn.wasm sha256:1ef6154447015bd0a788550116b3217e13ef3b4785107e69731a3b635f1a0540 1253 kind=1 arity=65
+module fn fn.wasm sha256:b387c24cd901b114327cb44c084e1422d922da6e865616f59472f5c3112afd17 1243 kind=1 arity=65
 leaf meta 0 "cohost.core/parse-double"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,23 +22,22 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.11"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01java.lang.String"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$java_lang_String"
+leaf fn 1 "lookup-value"
 leaf fn 2 "clo-43d88c7f4e5a79f9"
 leaf fn 3 "clo-6dbf92ad91686437"
 leaf fn 4 "try-runtime"
 leaf fn 5 "cohost.shim/new-IllegalArgumentException"
-leaf fn 6 "lookup-value"
-leaf fn 7 "cohost.core/str"
-leaf fn 8 "Expected string, got "
-leaf fn 9 "cohost.shim/Util-identical"
-leaf fn 10 "nil"
-leaf fn 11 "cohost.core/dot$getName"
-leaf fn 12 "cohost.core/dot$getClass"
-leaf fn 13 "throw-error"
+leaf fn 6 "cohost.core/str"
+leaf fn 7 "Expected string, got "
+leaf fn 8 "cohost.shim/Util-identical"
+leaf fn 9 "nil"
+leaf fn 10 "cohost.core/dot$getName"
+leaf fn 11 "cohost.core/dot$getClass"
+leaf fn 12 "throw-error"
 inline cohost.core/parsing-err
 inline cohost.core/string?
-type 1 [:fn [[[:or :nil :string]] [:any :call-any]]]
+type 1 [:fn [[:nil] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/parse-double" [] [1 :any "no typed core"]]
 cost none :any 1

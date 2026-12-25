@@ -1,0 +1,17 @@
+vs-record 1
+name clo-dd060fd735b3d86b
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c29d711701a13e7986b00db77b933dc347ce127f8f360257c0467c55694e4edf 1573
+module clo-dd060fd735b3d86b clo-dd060fd735b3d86b.wasm sha256:39c597e4f106bca282b229376b7ed99977abed4c36a4ba0439c10efbc61c7cf2 1027 kind=1 cid=clo-dd060fd735b3d86b capc=2 argc=3 arity=69
+leaf clo-dd060fd735b3d86b 0 "clo-1776fc791826f555"
+leaf clo-dd060fd735b3d86b 1 "cons"
+leaf clo-dd060fd735b3d86b 2 "seq-rest"
+leaf clo-dd060fd735b3d86b 3 "\x01vacohost.core/mapcat"
+leaf clo-dd060fd735b3d86b 4 "\x01cohost.core\x00condp"
+leaf clo-dd060fd735b3d86b 5 "list"
+leaf clo-dd060fd735b3d86b 6 "\x01cohost.core\x00="
+leaf clo-dd060fd735b3d86b 7 "concat"
+leaf clo-dd060fd735b3d86b 8 "seq"
+leaf clo-dd060fd735b3d86b 9 "cohost.core/assoc"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

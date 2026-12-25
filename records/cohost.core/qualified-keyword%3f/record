@@ -3,7 +3,7 @@ name cohost.core/qualified-keyword?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9587f5db85b098c3c6fe578530791da770d641fdda3d340e85b4c221269f92e1 332
 module meta meta.wasm sha256:ce7b562dde01b95dfc95539fd72b5ef349bb643fc98931f521835362e1f0b51d 806 kind=0
-module fn fn.wasm sha256:1e0be01bbac0b286c0867ffbfd9acddf4c95b35dbaa6a7783fc569ba297f32cb 822 kind=1 arity=65
+module fn fn.wasm sha256:f6bfd4c7513a860a901d9b334a0a565d3e650897b59d5d20535b5447cf5e92e1 812 kind=1 arity=65
 leaf meta 0 "cohost.core/qualified-keyword?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,15 +22,14 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.9"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Keyword"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$clojure_lang_Keyword"
+leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/dot$getNamespace"
-leaf fn 3 "lookup-value"
-leaf fn 4 "cohost.shim/RT-booleanCast"
+leaf fn 3 "cohost.shim/RT-booleanCast"
 inline cohost.core/boolean
 inline cohost.core/keyword?
 inline cohost.core/namespace
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+type 1 [:fn [[:nil] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/qualified-keyword?" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-a0613f16f8cb9dc5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-a0613f16f8cb9dc5 clo-a0613f16f8cb9dc5.wasm sha256:5170add33c0b0c13e0e89bce780888885168a69c34515015d48c581089c35a83 640 kind=1 cid=clo-a0613f16f8cb9dc5 capc=1 argc=1 arity=66
+leaf clo-a0613f16f8cb9dc5 0 "nth"
+leaf clo-a0613f16f8cb9dc5 1 "\x01if"
+leaf clo-a0613f16f8cb9dc5 2 "list"
+leaf clo-a0613f16f8cb9dc5 3 "\x01cohost.core\x00->>"
+leaf clo-a0613f16f8cb9dc5 4 "concat"
+leaf clo-a0613f16f8cb9dc5 5 "seq"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.core/sorted?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9717e73845223331bd661dc8ccbbb70d328ad5a1593b37c1702a1683935b6aa6 172
 module meta meta.wasm sha256:f315063f201609e902fa8c8556718c0718103451041ffd8c48e76d372613ee22 923 kind=0
-module fn fn.wasm sha256:ba17def5518d798ebbd968a824fa4e82fe1e0856c3ce50c5a665de1735a4a098 481 kind=1 arity=65
+module fn fn.wasm sha256:929d8f6926e587e2803ff58885b2dd1077d6beac6237feeb8f3c9c18e50c1057 519 kind=1 arity=65
 leaf meta 0 "cohost.core/sorted?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,9 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Sorted"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_Sorted
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_Sorted"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/sorted?" [] [1 :any "no typed core"]]
 cost none :any 1

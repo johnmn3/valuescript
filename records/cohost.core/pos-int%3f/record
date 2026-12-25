@@ -3,7 +3,7 @@ name cohost.core/pos-int?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:58ed8c1368ec3c56019178e812bded1114a4392ca58b8356835baf001ba108ab 232
 module meta meta.wasm sha256:e8557fe159f1c32de13dc7853aabcc71d52c093884725bfac43c7627cef7b89e 794 kind=0
-module fn fn.wasm sha256:2987081756c75754c73d5868097f03a8a34abb2720bbe18edefbff51d6a8ffca 1013 kind=1 arity=65
+module fn fn.wasm sha256:a17166397391e0a5a728e69635d48b5e4e632d13b5daf92288966e898e7c3b1a 1063 kind=1 arity=65
 leaf meta 0 "cohost.core/pos-int?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,15 +22,14 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.9"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01java.lang.Long"
-leaf fn 1 "cohost.shim/instance-of?"
-leaf fn 2 "\x01java.lang.Integer"
-leaf fn 3 "\x01java.lang.Short"
-leaf fn 4 "\x01java.lang.Byte"
+leaf fn 0 "cohost.core/is$java_lang_Long"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/is$java_lang_Integer"
+leaf fn 3 "cohost.core/is$java_lang_Short"
+leaf fn 4 "cohost.core/is$java_lang_Byte"
 leaf fn 5 "cohost.core/pos?"
-leaf fn 6 "lookup-value"
 inline cohost.core/int?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :cohost/kind] [:or :nil t4]] [:Get t0 [:key :cohost/kind] [:or :nil t5]] [:Get t0 [:key :kind] t6] [:Get t0 [:key :supers] t1] [:Join :keyword t11 t12] [:Join :keyword t13 t14] [:Join :keyword t7 t8] [:Join :keyword t9 t10] [:Join [:or :nil [:seq t35]] [:or :nil [:seq t20]] t19] [:Join [:or :nil [:seq t35]] [:or :nil [:seq t23]] t22] [:Join [:or :nil [:seq t35]] [:or :nil [:seq t26]] t25] [:Join [:or :nil [:seq t35]] [:or :nil [:seq t29]] t28] [:Join [:or :nil t2] :nil t31] [:Join [:or :nil t3] :nil t32] [:Join [:or :nil t4] :nil t33] [:Join [:or :nil t5] :nil t34] [:Join t15 :nil t11] [:Join t16 :nil t13] [:Join t17 :nil t7] [:Join t18 :nil t9] [:Join t19 [:or :nil [:seq t20]] [:or :nil t21]] [:Join t2 t6 t15] [:Join t22 [:or :nil [:seq t23]] [:or :nil t24]] [:Join t25 [:or :nil [:seq t26]] [:or :nil t27]] [:Join t28 [:or :nil [:seq t29]] [:or :nil t30]] [:Join t3 t6 t16] [:Join t4 t6 t17] [:Join t5 t6 t18] [:Seqable t1 t35] [:Seqable t21 t20] [:Seqable t24 t23] [:Seqable t27 t26] [:Seqable t30 t29]] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+type 1 [:fn [[:nil] [:or :boolean :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/pos-int?" [] [1 :any "no typed core"]]
 cost none :any 1

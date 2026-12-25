@@ -1,12 +1,13 @@
 vs-record 1
 name vs.analyzer-scope/-name-hash
 source src/vs/analyzer_scope.vs
-span sha256:6775e843fe86fb68bdf6f681c4b5612e21aec965710ec2e21c64eb8bb12a83b2 989
-module fn fn.wasm sha256:396678daf9fab33885e652a4ae0d8dbd959eee4fc728f9a891f4caddae8e30d2 1168 kind=1
+span sha256:a8eca81b7711588bd1515efa3b31cf48518c1cd2646000b1c13f687d76d02c43 1611
+module fn fn.wasm sha256:7eb80e316f03f79f7f0b6607de27c672bf9e40936001702b6d616e2359848187 1234 kind=1
 leaf fn 0 "values-equal"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-count"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer-scope/-name-hash" ["k"] [1 :let "n" [2 :call "vs.analyzer-scope/frame-count" [3 :var "k"]] [4 :loop [["i" [5 :const 0]] ["h" [6 :var "n"]]] [7 :if [8 :any "no-axiom <"] [9 :let "m" [10 :any "no-axiom -"] [11 :let "w" [12 :call "vs.analyzer-scope/frame-slot-int" [13 :var "k"] [14 :var "i"]] [15 :let "w'1" [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom bit-and"] [19 :if [20 :any "no-axiom ="] [21 :any "no-axiom bit-and"] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom bit-and"] [25 :var "w"]]]] [26 :recur [27 :any "no-axiom +"] [28 :any "no-axiom bit-and"]]]]] [29 :var "h"]]]]]
+cost cir [0 :defn "vs.analyzer-scope/-name-hash" ["k"] [1 :let "n" [2 :call "vs.analyzer-scope/frame-count" [3 :var "k"]] [4 :loop [["i" [5 :const 0]] ["h" [6 :var "n"]]] [7 :if [8 :any "no-axiom <"] [9 :let "m" [10 :any "no-axiom -"] [11 :let "w" [12 :call "vs.analyzer-scope/frame-slot-int" [13 :var "k"] [14 :var "i"]] [15 :let "w'1" [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom bit-and"] [19 :if [20 :any "no-axiom ="] [21 :any "no-axiom bit-and"] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom bit-and"] [25 :var "w"]]]] [26 :recur [27 :any "no-axiom +"] [28 :any "no-axiom bit-and"]]]]] [29 :let "a" [30 :any "no-axiom bit-xor"] [31 :any "no-axiom bit-xor"]]]]]]
 cost none :callee 2
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

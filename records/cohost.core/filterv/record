@@ -3,7 +3,7 @@ name cohost.core/filterv
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8a7392f4e5b15f385048dcdbe280740837ac4a8202d7817f16e164b77a8db9b1 315
 module meta meta.wasm sha256:8575babd5a434438811ee70a726e0a921b71a10a037458612d685d1a351ca1f5 1016 kind=0
-module fn fn.wasm sha256:033f5ff6ab5bc64c749fad69f1ba2928b5d48e7d540cddc4f5627b3907b35baf 3166 kind=1 arity=66
+module fn fn.wasm sha256:4bf9f0a524b1e52d31c9063e957046ba187c7cd0b648c433fd23afc99b669510 789 kind=1 arity=66
 leaf meta 0 "cohost.core/filterv"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -32,47 +32,10 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "clo-b0ba4951ae1dfe43"
 leaf fn 3 "cohost.core/dot$asTransient"
 leaf fn 4 "cohost.core/dot$persistent"
-leaf fn 5 "\x01clojure.lang.ITransientCollection"
-leaf fn 6 "cohost.shim/instance-of?"
-leaf fn 7 "\x01java.lang.ClassCastException"
-leaf fn 8 "class "
-leaf fn 9 "cohost.shim/class-of"
-leaf fn 10 " cannot be cast to class "
-leaf fn 11 "symbol?"
-leaf fn 12 "cohost.shim/canon-cache"
-leaf fn 13 "deref"
-leaf fn 14 "cohost.shim/absent"
-leaf fn 15 "vs.core/rt-get-door"
-leaf fn 16 "vs.core/prog--get--3"
-leaf fn 17 "identical?"
-leaf fn 18 "cohost.shim/short-name"
-leaf fn 19 "contains?"
-leaf fn 20 "vs.core/rt-same?"
-leaf fn 21 "vs.core/prog--get--2"
-leaf fn 22 "cohost.shim/short-name-extra"
-leaf fn 23 "name"
-leaf fn 24 "vs.core/rt-count-raw"
-leaf fn 25 "vs.core/char-count"
-leaf fn 26 "."
-leaf fn 27 "vs.core/rt-lng-bits"
-leaf fn 28 "vs.core/rt-nth-door"
-leaf fn 29 "vs.core/prog--nth--2"
-leaf fn 30 "str"
-leaf fn 31 "vs.core/num-equals"
-leaf fn 32 "java.lang."
-leaf fn 33 "vs.core/rt-str2-door"
-leaf fn 34 "vs.core/prog--str--2"
-leaf fn 35 "symbol"
-leaf fn 36 "vs.core/rt-win-open"
-leaf fn 37 "vs.core/rt-win-q1"
-leaf fn 38 "vs.core/rt-win-q2"
-leaf fn 39 "assoc"
-leaf fn 40 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 41 "cohost.adapter/ex*"
-leaf fn 42 "throw-error"
+leaf fn 5 "cohost.core/cast$clojure_lang_ITransientCollection"
 inline cohost.core/persistent!
 inline cohost.core/transient
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:fn [[t0] t1]] t2] t3]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[t0] t1]] t2] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/filterv" [] [1 :any "no typed core"]]
 cost none :any 1

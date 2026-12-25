@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer-scope/nsc-resolve-var
+source src/vs/analyzer_scope.vs
+span sha256:6e906ddb0c936ab4b1c73229fd546d497c8c85af78be5492e25461d61a311240 204
+module fn fn.wasm sha256:908a33b20e5155a765a8f29d8a4ba74c661757ed13d5b8d67eb27f644eb5f83f 1306 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 1 "vs.analyzer-scope/ns-context-abs"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/-refix-get"
+leaf fn 8 "values-equal"
+inline vs.analyzer-scope/nsc-name
+inline vs.analyzer-scope/nsc-resolve-refer-var
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer-scope/nsc-resolve-var" ["ns" "sym"] [1 :if [2 :call "vs.analyzer-scope/nsc-defs-has?" [3 :var "ns"] [4 :var "sym"]] [5 :any "no-axiom str"] [6 :call "vs.analyzer-scope/nsc-resolve-refer-var" [7 :var "ns"] [8 :var "sym"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

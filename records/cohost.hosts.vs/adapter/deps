@@ -38,7 +38,6 @@ intern
 java.lang.Double/isInfinite
 java.lang.Double/isNaN
 java.lang.Double/parseDouble
-java.lang.Long/parseLong
 java.lang.Math/ceil
 java.lang.Math/floor
 java.lang.Math/sqrt
@@ -54,6 +53,7 @@ ns-interns
 ns-publics
 ns-resolve
 number?
+parse-long
 prefer-method
 prefers
 re-matches

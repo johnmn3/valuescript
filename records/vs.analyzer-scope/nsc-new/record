@@ -1,15 +1,15 @@
 vs-record 1
 name vs.analyzer-scope/nsc-new
 source src/vs/analyzer_scope.vs
-span sha256:3927b0d292ad23559175494c0030a567bd61dbd568cd031e64ffd78c096870a0 229
-module fn fn.wasm sha256:b88acf40866779e58fd5b59e13e20bab65b7ead967bfbbd548dc23f3e87dad2a 968 kind=1
+span sha256:0dab3771fa3e0f934c78be2a255a0e973b2a4edaa3eadef9396a0f504ac0a9f6 229
+module fn fn.wasm sha256:2757f357a033d46f83248eec8f7eaa476c933515426ff278b409a955ec09b585 968 kind=1
 leaf fn 0 "vs.analyzer-scope/-NSCTX-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.analyzer-scope/frame-create"
 leaf fn 3 "user"
 type 1 [:all [t0 t1] [[:Join :string t0 t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer-scope/nsc-new" ["name"] [1 :let "x" [2 :call "vs.analyzer-scope/frame-create" [3 :any "op var"] [4 :const 10]] [5 :any "op do"]]]
+cost cir [0 :defn "vs.analyzer-scope/nsc-new" ["name"] [1 :let "x" [2 :call "vs.analyzer-scope/frame-create" [3 :any "op var"] [4 :const 11]] [5 :any "op do"]]]
 cost none :any 3
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

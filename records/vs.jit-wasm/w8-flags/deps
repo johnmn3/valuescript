@@ -1,0 +1,10 @@
+=
+bit-or
+vs.jit-wasm/-ir-args
+vs.jit-wasm/ir-get
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w6-fn-call-method?
+vs.jit-wasm/w8-call-flags
+vs.jit-wasm/w8-seq
+vs.macros/cond-core
+vs.macros/defn-core

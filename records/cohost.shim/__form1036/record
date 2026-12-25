@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.shim/__form1036
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2f8d6f49538ff6476219fa1d6f47b8be7b6480503f583c057758347b83e879c4 323
+order 1
+module meta meta.wasm sha256:9a1472eade2c62a66c09511bde38034ce4343ed54c6f34ef530f57247d001a9c 484 kind=0
+leaf meta 0 "cohost.shim/lock-release!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

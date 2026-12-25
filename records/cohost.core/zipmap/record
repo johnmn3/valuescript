@@ -3,7 +3,7 @@ name cohost.core/zipmap
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:455da4a1262935a61e947c1ac49a20e44f7685df3860dc02bb284d1085e86af5 396
 module meta meta.wasm sha256:4883678e17d6a7e5a1e09b4ac18c6034bb92a0acae220a76692dc06b8e5bd9b9 957 kind=0
-module fn fn.wasm sha256:731a56964d3d6b6ee67db158413d0019da72efd67f07c9095411f2fc25aac8fb 3569 kind=1 arity=66
+module fn fn.wasm sha256:5bf92cd76470461ad1af81ba479bc23c1e5901df7715c46aa33579bccca33100 1207 kind=1 arity=66
 leaf meta 0 "cohost.core/zipmap"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -35,47 +35,10 @@ leaf fn 4 "cohost.core/first"
 leaf fn 5 "cohost.core/assoc!"
 leaf fn 6 "cohost.core/next"
 leaf fn 7 "cohost.core/dot$persistent"
-leaf fn 8 "\x01clojure.lang.ITransientCollection"
-leaf fn 9 "cohost.shim/instance-of?"
-leaf fn 10 "\x01java.lang.ClassCastException"
-leaf fn 11 "class "
-leaf fn 12 "cohost.shim/class-of"
-leaf fn 13 " cannot be cast to class "
-leaf fn 14 "symbol?"
-leaf fn 15 "cohost.shim/canon-cache"
-leaf fn 16 "deref"
-leaf fn 17 "cohost.shim/absent"
-leaf fn 18 "vs.core/rt-get-door"
-leaf fn 19 "vs.core/prog--get--3"
-leaf fn 20 "identical?"
-leaf fn 21 "cohost.shim/short-name"
-leaf fn 22 "contains?"
-leaf fn 23 "vs.core/rt-same?"
-leaf fn 24 "vs.core/prog--get--2"
-leaf fn 25 "cohost.shim/short-name-extra"
-leaf fn 26 "name"
-leaf fn 27 "vs.core/rt-count-raw"
-leaf fn 28 "vs.core/char-count"
-leaf fn 29 "."
-leaf fn 30 "vs.core/rt-lng-bits"
-leaf fn 31 "vs.core/rt-nth-door"
-leaf fn 32 "vs.core/prog--nth--2"
-leaf fn 33 "str"
-leaf fn 34 "vs.core/num-equals"
-leaf fn 35 "java.lang."
-leaf fn 36 "vs.core/rt-str2-door"
-leaf fn 37 "vs.core/prog--str--2"
-leaf fn 38 "symbol"
-leaf fn 39 "vs.core/rt-win-open"
-leaf fn 40 "vs.core/rt-win-q1"
-leaf fn 41 "vs.core/rt-win-q2"
-leaf fn 42 "assoc"
-leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 44 "cohost.adapter/ex*"
-leaf fn 45 "throw-error"
+leaf fn 8 "cohost.core/cast$clojure_lang_ITransientCollection"
 inline cohost.core/persistent!
 inline cohost.core/transient
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] t3] [:Join [:or :nil [:seq t7]] [:or :nil [:seq t8]] [:or :nil t9]] [:Join t3 :nil t4] [:Seqable [:or :nil t9] t8] [:Seqable t0 t7] [:Seqable t1 t5] [:Seqable t3 t6]] [:fn [[t0 t1] t2]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join [:or :nil [:seq t4]] [:or :nil [:seq t5]] t2] [:Join [:or :nil [:seq t6]] [:or :nil [:seq t7]] [:or :nil t8]] [:Join t2 :nil t3] [:Seqable [:or :nil t8] t7] [:Seqable t0 t6] [:Seqable t1 t4] [:Seqable t2 t5]] [:fn [[t0 t1] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/zipmap" [] [1 :any "no typed core"]]
 cost none :any 1

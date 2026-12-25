@@ -3,7 +3,7 @@ name cohost.core/sequential?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:03da5919da0544d5b635896d469f78b549725b23265e41489b0001e12740cff1 184
 module meta meta.wasm sha256:0054b2f47a38f8ce9f4bd11d4d3404c40105cabf3475babde3a33e3b201c21a2 935 kind=0
-module fn fn.wasm sha256:5443eff03f2d9f9751fbf37d547983d5cc0abc39f35d9683b2fc80327a713e8d 485 kind=1 arity=65
+module fn fn.wasm sha256:76e075b5b53a1a028564c2100e968b12d6a290f4822f7bc87e68348abe8f4329 523 kind=1 arity=65
 leaf meta 0 "cohost.core/sequential?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,9 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Sequential"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_Sequential
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_Sequential"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/sequential?" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -3,7 +3,7 @@ name cohost.core/ex-message
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:429880a0c1d377c033adf894e103fb608d5a53e6285dd36b9692a72866748cd5 231
 module meta meta.wasm sha256:50a8f208c1f026d06ad3736bb0a7ba22bff231e6ce2afe5c3372178156424946 827 kind=0
-module fn fn.wasm sha256:b4527b153c3644b09f576335be009b7e4acb5d0f43ba421738912b6b4f57f1b8 678 kind=1 arity=65
+module fn fn.wasm sha256:b8b291eb27da65e449c05f6ab53a22f0f2d104be770d099d4789e899e7e05465 669 kind=1 arity=65
 leaf meta 0 "cohost.core/ex-message"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,12 +22,10 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.10"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01java.lang.Throwable"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$java_lang_Throwable"
+leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/dot$getMessage"
-leaf fn 3 "lookup-value"
-inline cohost.core/is$java_lang_Throwable
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+type 1 [:fn [[:nil] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/ex-message" [] [1 :any "no typed core"]]
 cost none :any 1

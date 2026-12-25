@@ -3,7 +3,7 @@ name cohost.core/unreduced
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a3c824f9318366b2bcaa8d218ea7289387e10d0268217cffe27904404a5ffe76 168
 module meta meta.wasm sha256:3a97eb7e6591812f048b6bf1acc1b36870aca2681ca25363c066c0e95735d114 793 kind=0
-module fn fn.wasm sha256:b40d792bb27e19cd5cad0bd5c1e5681e27c2d0136b05d86f6beca2473ef234a1 801 kind=1 arity=65
+module fn fn.wasm sha256:bf46a0236c7fa7772e71db7df966e510bff0e8376e893e34453c355da70ae164 791 kind=1 arity=65
 leaf meta 0 "cohost.core/unreduced"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,14 +23,13 @@ leaf meta 15 "1.7"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "reduced?"
-leaf fn 1 "\x01clojure.lang.IDeref"
-leaf fn 2 "cohost.shim/instance-of?"
+leaf fn 1 "cohost.core/is$clojure_lang_IDeref"
+leaf fn 2 "lookup-value"
 leaf fn 3 "cohost.core/dot$deref"
-leaf fn 4 "lookup-value"
-leaf fn 5 "cohost.core/dot$get"
+leaf fn 4 "cohost.core/dot$get"
 inline cohost.core/deref
 inline cohost.core/reduced?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+type 1 [:fn [[:nil] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/unreduced" [] [1 :any "no typed core"]]
 cost none :any 1

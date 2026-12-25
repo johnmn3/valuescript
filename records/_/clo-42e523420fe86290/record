@@ -1,0 +1,8 @@
+vs-record 1
+name clo-42e523420fe86290
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
+module clo-42e523420fe86290 clo-42e523420fe86290.wasm sha256:5d2185564be4dae01f365a3479fc7df9023066ace4442a1d9f4cd059b147d7fb 449 kind=1 cid=clo-42e523420fe86290 capc=1 argc=0 arity=65
+leaf clo-42e523420fe86290 0 "clo-873063b551fb8587"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

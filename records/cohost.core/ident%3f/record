@@ -3,7 +3,7 @@ name cohost.core/ident?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5caa7ae2962a42481cf53b33c7170d4e0b8da733962bf3212e77e7beb69e1171 219
 module meta meta.wasm sha256:1a5131c92a06d403f04c25029b6145045101765769401f7af068d3b7fe215d8d 775 kind=0
-module fn fn.wasm sha256:2b6d1b9946f9c3bb2314ef0915e90844882ed6f10db37b9ac99e483e7fff0d16 609 kind=1 arity=65
+module fn fn.wasm sha256:9bd4ef4d607ce1bbbc547293b9caed6cabbb82266936ec2f179404bf9c6de1a4 666 kind=1 arity=65
 leaf meta 0 "cohost.core/ident?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,12 +22,12 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.9"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Keyword"
-leaf fn 1 "cohost.shim/instance-of?"
-leaf fn 2 "\x01clojure.lang.Symbol"
+leaf fn 0 "cohost.core/is$clojure_lang_Keyword"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/is$clojure_lang_Symbol"
 inline cohost.core/keyword?
 inline cohost.core/symbol?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :kind] t4] [:Get t0 [:key :supers] t1] [:Join :keyword t5 t6] [:Join :keyword t7 t8] [:Join [:or :nil [:seq t19]] [:or :nil [:seq t12]] t11] [:Join [:or :nil [:seq t19]] [:or :nil [:seq t15]] t14] [:Join [:or :nil t2] :nil t17] [:Join [:or :nil t3] :nil t18] [:Join t10 :nil t7] [:Join t11 [:or :nil [:seq t12]] [:or :nil t13]] [:Join t14 [:or :nil [:seq t15]] [:or :nil t16]] [:Join t2 t4 t9] [:Join t3 t4 t10] [:Join t9 :nil t5] [:Seqable t1 t19] [:Seqable t13 t12] [:Seqable t16 t15]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/ident?" [] [1 :any "no typed core"]]
 cost none :any 1

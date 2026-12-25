@@ -2,32 +2,34 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-operand
 source src/vs/wasm/backend.vs
 span sha256:7477802f63a0f7a3500738302f18242067fc5be9657d508f633cc1ce6f11f625 225
-module fn fn.wasm sha256:d2f7f0e6b38ecece9c6fd9969f968a00a12cb4533b9a08bb857ddc613e18291d 1502 kind=1
-leaf fn 0 "vs.jit-wasm/w2-str-lit?"
-leaf fn 1 "vs.jit-wasm/-w1istr"
-leaf fn 2 "vs.wasm.backend/gap-mode"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 7 "UNI-GAP"
-leaf fn 8 "w1-emit-interned: no slab leaf"
-leaf fn 9 "println"
-leaf fn 10 "vs.jit-wasm/emit-gap"
-leaf fn 11 "\x02:dsl-gap"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 15 "true?"
-leaf fn 16 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 17 "vs.jit-wasm/w5-rung-type?"
-leaf fn 18 "vs.wasm.backend/d-emit-rung"
-leaf fn 19 "vs.compiler-utils/pair"
-leaf fn 20 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 21 "vs.compiler-utils/pair-form"
+module fn fn.wasm sha256:4dd9fe1a06865c8b03664722fa14282fd89fd437c63a653fbbb93a0ca192bacf 1873 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/-w1istr"
+leaf fn 4 "vs.wasm.backend/gap-mode"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 8 "UNI-GAP"
+leaf fn 9 "w1-emit-interned: no slab leaf"
+leaf fn 10 "println"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "\x02:dsl-gap"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 16 "true?"
+leaf fn 17 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 18 "vs.jit-wasm/w5-rung-type?"
+leaf fn 19 "vs.wasm.backend/d-emit-rung"
+leaf fn 20 "vs.compiler-utils/pair"
+leaf fn 21 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 22 "vs.compiler-utils/pair-form"
+inline vs.jit-wasm/w2-str-lit?
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-interned
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-str-operand" ["cx" "item" "env"] [1 :if [2 :call "vs.jit-wasm/w2-str-lit?" [3 :var "item"]] [4 :call "vs.wasm.backend/d-interned" [5 :var "item"]] [6 :call "vs.compiler-utils/pair-form" [7 :call "vs.wasm.backend/d-emit-as" [8 :var "cx"] [9 :var "item"] [10 :var "env"] [11 :const 127]]]]]
 cost none :callee 2

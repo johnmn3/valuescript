@@ -1,0 +1,12 @@
+vs-record 1
+name clo-42bea53f87ebd596
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
+module clo-42bea53f87ebd596 clo-42bea53f87ebd596.wasm sha256:6041f56198aa1149f922420744076f0b1c4e9e072dee156abccc6548e34a95dc 880 kind=1 cid=clo-42bea53f87ebd596 capc=0 argc=2 arity=66
+leaf clo-42bea53f87ebd596 0 "cohost.core/seq"
+leaf clo-42bea53f87ebd596 1 "lookup-value"
+leaf clo-42bea53f87ebd596 2 "cohost.core/pos?"
+leaf clo-42bea53f87ebd596 3 "cohost.shim/Numbers-dec"
+leaf clo-42bea53f87ebd596 4 "cohost.core/rest"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

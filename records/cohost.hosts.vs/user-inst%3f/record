@@ -1,9 +1,9 @@
 vs-record 1
 name cohost.hosts.vs/user-inst?
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:10aa6e1c9f9a3cf7afabdf0416fc407c90f1489e4ac86abe9a16522efc90975c 293
+span sha256:dd1b62823eb29b0de6c4fbaabc7a70690bf23b4d9cdc572d06529717cec816e5 644
 module meta meta.wasm sha256:90e44067d3b132a2c5ab87756fcf228983c710ff10b6eba890cc0310e3e2f3b5 787 kind=0
-module fn fn.wasm sha256:096bb3edd42235dd68c2dbb9465b1afc4b4f947d7e3b94dfc8dfee81373d5aa1 1227 kind=1 arity=65
+module fn fn.wasm sha256:5d99aff8cbcb31063dc83ea62def6be7994daa8989d5e759425e97778063cb06 1466 kind=1 arity=65
 leaf meta 0 "cohost.hosts.vs/user-inst?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,18 +20,20 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x02:vs-type"
-leaf fn 1 "vs.core/rt-get-door"
-leaf fn 2 "vs.core/prog--get--2"
-leaf fn 3 "string?"
-leaf fn 4 "/"
-leaf fn 5 "vs.core/char-includes?"
-leaf fn 6 "vs.core/rt-typed-kind"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-not-equals"
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/prog-h-struct?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "string?"
+leaf fn 6 "/"
+leaf fn 7 "vs.core/char-includes?"
+leaf fn 8 "vs.core/rt-typed-kind"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-not-equals"
 type 1 [:all [t0 t1] [[:Get t0 [:key :vs-type] t1]] [:fn [[t0] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "cohost.hosts.vs/user-inst?" ["x"] [1 :let "and__0" [2 :let "t" [3 :let "r__gdf1455370702_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1455370702_0"]]] [9 :let "and__0'1" [10 :any "no-axiom string?"] [11 :if [12 :var "and__0'1"] [13 :any "no-axiom vs.core/char-includes?"] [14 :var "and__0'1"]]]] [15 :if [16 :var "and__0"] [17 :any "no-axiom vs.core/num-not-equals"] [18 :var "and__0"]]]]
-cost none :any 4
+cost cir [0 :defn "cohost.hosts.vs/user-inst?" ["x"] [1 :let "and__0" [2 :if [3 :any "no-axiom vs.core/rt-map?"] [4 :const :other] [5 :any "no-axiom vs.core/prog-h-struct?"]] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :let "t" [10 :let "r__gdf828750371_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf828750371_0"]]] [16 :let "and__0'1" [17 :any "no-axiom string?"] [18 :if [19 :var "and__0'1"] [20 :any "no-axiom vs.core/char-includes?"] [21 :var "and__0'1"]]]] [22 :if [23 :var "and__1"] [24 :any "no-axiom vs.core/num-not-equals"] [25 :var "and__1"]]] [26 :var "and__0"]]]]
+cost none :any 3
 layout value
 minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.core/find-keyword
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:08a107bf67b0dc3ac2a28e5a5e463abb59441524299b0fce3a1b629e39b783a3 565
 module meta meta.wasm sha256:a538d1a01440a69ef0955af047ee631040d8f3ccf433448f847e92523ab2e198 1175 kind=0
-module fn fn.wasm sha256:a57d1f1c715bb94dde646c090ac94c18b1ac53395fa3ce946304e0114a4ea3b9 917 kind=1 arity=65
+module fn fn.wasm sha256:9e5780973617d918d14001f4359545ede7311240d23de979a0850002c181ffe2 949 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:8004fc7ff0ca12175a147f24dd5a81386b18cb458e305a12fb8d7b00b1c1fb41 532 kind=1 arity=66
 leaf meta 0 "cohost.core/find-keyword"
 leaf meta 1 "vs.core/rt-var-of"
@@ -28,18 +28,17 @@ leaf meta 19 "vs.core/rt-ds-put"
 leaf meta 20 "vs.core/rt-kvmap-ds"
 leaf meta 21 "merge"
 leaf meta 22 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Keyword"
-leaf fn 1 "cohost.shim/instance-of?"
-leaf fn 2 "\x01clojure.lang.Symbol"
+leaf fn 0 "cohost.core/is$clojure_lang_Keyword"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/is$clojure_lang_Symbol"
 leaf fn 3 "cohost.shim/Keyword-find"
-leaf fn 4 "lookup-value"
-leaf fn 5 "\x01java.lang.String"
+leaf fn 4 "cohost.core/is$java_lang_String"
 leaf fn.1 0 "cohost.shim/Keyword-find"
 leaf fn.1 1 "lookup-value"
 inline cohost.core/keyword?
 inline cohost.core/string?
 inline cohost.core/symbol?
-type 1 [:fn [[[:or :nil :string]] [:any [:arity "local" 1]]] [[[:or :nil :string] :string] [:any :ambiguous]]]
+type 1 [:fn [[:nil] [:any [:arity "local" 1]]] [[[:or :nil :string] :string] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/find-keyword" [] [1 :any "no typed core"]]
 cost none :any 1

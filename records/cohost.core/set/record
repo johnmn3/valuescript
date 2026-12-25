@@ -3,7 +3,7 @@ name cohost.core/set
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0a19de99663b4f7583f4cfdc549ae60b5ce127d4afe89680534279d8e6b30cdc 330
 module meta meta.wasm sha256:b7d3b649ea39aed00bda5bf52214b8b558b4866afd244564b22fd7cb2a872a66 924 kind=0
-module fn fn.wasm sha256:9fe8d9ce12f36086806accd61505a3a8a44edbfbbc265db69f6067f2b3325008 5022 kind=1 arity=65
+module fn fn.wasm sha256:ff50e27a09d8aa9ed7da153b7bc7fa63c1f2fb5f9e33b834bb467d0f49f2b346 1196 kind=1 arity=65
 leaf meta 0 "cohost.core/set"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,61 +26,23 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.IPersistentSet"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$clojure_lang_IPersistentSet"
+leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/dot$withMeta"
-leaf fn 3 "lookup-value"
-leaf fn 4 "\x01clojure.lang.IReduceInit"
-leaf fn 5 "cohost.core/dot$reduce"
-leaf fn 6 "cohost.core/conj!"
-leaf fn 7 "make-fn-value"
-leaf fn 8 "vs.core/rt-setof-own"
-leaf fn 9 "cohost.core/dot$asTransient"
-leaf fn 10 "cohost.core/dot$persistent"
-leaf fn 11 "\x01clojure.lang.ITransientCollection"
-leaf fn 12 "\x01java.lang.ClassCastException"
-leaf fn 13 "class "
-leaf fn 14 "cohost.shim/class-of"
-leaf fn 15 " cannot be cast to class "
-leaf fn 16 "symbol?"
-leaf fn 17 "cohost.shim/canon-cache"
-leaf fn 18 "deref"
-leaf fn 19 "cohost.shim/absent"
-leaf fn 20 "vs.core/rt-get-door"
-leaf fn 21 "vs.core/prog--get--3"
-leaf fn 22 "identical?"
-leaf fn 23 "cohost.shim/short-name"
-leaf fn 24 "contains?"
-leaf fn 25 "vs.core/rt-same?"
-leaf fn 26 "vs.core/prog--get--2"
-leaf fn 27 "cohost.shim/short-name-extra"
-leaf fn 28 "name"
-leaf fn 29 "vs.core/rt-count-raw"
-leaf fn 30 "vs.core/char-count"
-leaf fn 31 "."
-leaf fn 32 "vs.core/rt-lng-bits"
-leaf fn 33 "vs.core/rt-nth-door"
-leaf fn 34 "vs.core/prog--nth--2"
-leaf fn 35 "str"
-leaf fn 36 "vs.core/num-equals"
-leaf fn 37 "java.lang."
-leaf fn 38 "vs.core/rt-str2-door"
-leaf fn 39 "vs.core/prog--str--2"
-leaf fn 40 "symbol"
-leaf fn 41 "vs.core/rt-win-open"
-leaf fn 42 "vs.core/rt-win-q1"
-leaf fn 43 "vs.core/rt-win-q2"
-leaf fn 44 "assoc"
-leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 46 "cohost.adapter/ex*"
-leaf fn 47 "throw-error"
-leaf fn 48 "cohost.core/reduce1"
-inline cohost.core/is$clojure_lang_IReduceInit
+leaf fn 3 "cohost.core/is$clojure_lang_IReduceInit"
+leaf fn 4 "cohost.core/dot$reduce"
+leaf fn 5 "cohost.core/conj!"
+leaf fn 6 "make-fn-value"
+leaf fn 7 "vs.core/rt-setof-own"
+leaf fn 8 "cohost.core/dot$asTransient"
+leaf fn 9 "cohost.core/dot$persistent"
+leaf fn 10 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 11 "cohost.core/reduce1"
 inline cohost.core/persistent!
 inline cohost.core/set?
 inline cohost.core/transient
 inline cohost.core/with-meta
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :kind] t4] [:Get t0 [:key :supers] t1] [:Join :keyword t5 t6] [:Join :keyword t7 t8] [:Join [:or :nil [:seq t19]] [:or :nil [:seq t12]] t11] [:Join [:or :nil [:seq t19]] [:or :nil [:seq t15]] t14] [:Join [:or :nil t2] :nil t17] [:Join [:or :nil t3] :nil t18] [:Join t10 :nil t7] [:Join t11 [:or :nil [:seq t12]] [:or :nil t13]] [:Join t14 [:or :nil [:seq t15]] [:or :nil t16]] [:Join t2 t4 t9] [:Join t3 t4 t10] [:Join t9 :nil t5] [:Seqable [:or :nil t0] t20] [:Seqable t1 t19] [:Seqable t13 t12] [:Seqable t16 t15]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+type 1 [:fn [[:nil] :none]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/set" [] [1 :any "no typed core"]]
 cost none :any 1

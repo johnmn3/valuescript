@@ -3,7 +3,7 @@ name cohost.core/maybe-destructured
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3966f54e7925cd99ad59e23fb617b6217bd7aea5ef5e81c1521aedaf61d7eb3b 583
 module meta meta.wasm sha256:4196f2d59483b0de33a9ad7e3a28249defceddf625816cb6189bff7d02df38a3 769 kind=0
-module fn fn.wasm sha256:c3b7d549e65fc5ba36c0b4dd900846bc61599efe11ac8d94555907712613d36f 1810 kind=1 arity=66
+module fn fn.wasm sha256:fc275af9c6e23bef616e4dcdc218bf63e09884cfc68e05c80031eb1a35eced6d 1820 kind=1 arity=66
 leaf meta 0 "cohost.core/maybe-destructured"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,29 +25,28 @@ leaf fn 1 "make-fn-value"
 leaf fn 2 "cohost.core/every?"
 leaf fn 3 "cohost.core/cons"
 leaf fn 4 "lookup-value"
-leaf fn 5 "\x01clojure.lang.IMeta"
-leaf fn 6 "cohost.shim/instance-of?"
-leaf fn 7 "cohost.core/dot$meta"
-leaf fn 8 "cohost.core/dot$withMeta"
-leaf fn 9 "cohost.core/first"
-leaf fn 10 "\x01clojure.lang.Symbol"
-leaf fn 11 "cohost.core/next"
-leaf fn 12 "cohost.core/conj"
-leaf fn 13 "cohost.core/str"
-leaf fn 14 "p__"
-leaf fn 15 "cohost.shim/id-counter"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "swap!"
-leaf fn 18 "symbol"
-leaf fn 19 "list"
-leaf fn 20 "\x01clojure.core\x00let"
-leaf fn 21 "concat"
-leaf fn 22 "seq"
+leaf fn 5 "cohost.core/is$clojure_lang_IMeta"
+leaf fn 6 "cohost.core/dot$meta"
+leaf fn 7 "cohost.core/dot$withMeta"
+leaf fn 8 "cohost.core/first"
+leaf fn 9 "cohost.core/is$clojure_lang_Symbol"
+leaf fn 10 "cohost.core/next"
+leaf fn 11 "cohost.core/conj"
+leaf fn 12 "cohost.core/str"
+leaf fn 13 "p__"
+leaf fn 14 "cohost.shim/id-counter"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "swap!"
+leaf fn 17 "symbol"
+leaf fn 18 "list"
+leaf fn 19 "\x01clojure.core\x00let"
+leaf fn 20 "concat"
+leaf fn 21 "seq"
 inline cohost.core/gensym
 inline cohost.core/meta
 inline cohost.core/symbol?
 inline cohost.core/with-meta
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Get t2 [:key :cohost/kind] [:or :nil t6]] [:Get t2 [:key :kind] t8] [:Get t2 [:key :supers] t4] [:Get t3 [:key :cohost/kind] [:or :nil t7]] [:Get t3 [:key :kind] t9] [:Get t3 [:key :supers] t5] [:Join :keyword t10 t11] [:Join :keyword t12 t13] [:Join [:or :nil [:seq t26]] [:or :nil [:seq t19]] t18] [:Join [:or :nil [:seq t27]] [:or :nil [:seq t22]] t21] [:Join [:or :nil t6] :nil t24] [:Join [:or :nil t7] :nil t25] [:Join [:or [:list [:or :nil :string t3]] [:list [:or :nil t3]]] [:list [:or :string :symbol]] [:or :nil [:seq :string]]] [:Join [:seq [:or :string t0]] [:or :nil [:seq [:or :nil [:seq :string]]]] t1] [:Join t0 [:or :nil [:seq t3]] t16] [:Join t14 :nil t10] [:Join t15 :nil t12] [:Join t16 [:or :nil [:seq t3]] [:or :nil t17]] [:Join t18 [:or :nil [:seq t19]] [:or :nil t20]] [:Join t21 [:or :nil [:seq t22]] [:or :nil t23]] [:Join t6 t8 t14] [:Join t7 t9 t15] [:Seqable t0 t2] [:Seqable t17 t3] [:Seqable t20 t19] [:Seqable t23 t22] [:Seqable t4 t26] [:Seqable t5 t27]] [:fn [[t0 [:list :string]] t1]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or [:list [:or :nil :string t3]] [:list [:or :nil t3]]] [:list [:or :string :symbol]] [:or :nil [:seq :string]]] [:Join [:seq [:or :string t0]] [:or :nil [:seq [:or :nil [:seq :string]]]] t1] [:Join t0 [:or :nil [:seq t3]] t2] [:Join t2 [:or :nil [:seq t3]] [:or :nil t4]] [:Seqable t0 t5] [:Seqable t4 t3]] [:fn [[t0 [:list :string]] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/maybe-destructured" [] [1 :any "no typed core"]]
 cost none :any 1

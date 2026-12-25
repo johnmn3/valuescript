@@ -1,0 +1,13 @@
++
+=
+>
+deref
+reset!
+string-length
+subs
+vs.analyzer-scope/-nameset-add
+vs.analyzer-scope/-nameset-has?
+vs.analyzer-scope/-nameset-new
+vs.analyzer-scope/core-inlines
+vs.analyzer-scope/core-inlines-text
+vs.macros/defn-core

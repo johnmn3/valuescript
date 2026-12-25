@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/scanread-scratch-count
 source src/vs/jit_wasm.vs
 span sha256:976431fc7d98fe447a052c89da9397d1d2ddb1886f9ef84e95ee3ad2691fd99a 70
-module fn fn.wasm sha256:13def098c58a7b5fb73f59279fbb167b480d1279539e3c7d47bbd518b24ac510 514 kind=1
+module fn fn.wasm sha256:5788c8fde8d08e77a6a90034c4cf85a521699f5146df5321e4e191eade339c48 713 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w8-walk"
+leaf fn 2 "vs.jit-wasm/w8-flags"
+leaf fn 3 "values-equal"
 inline vs.jit-wasm/body-has-scanread
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0

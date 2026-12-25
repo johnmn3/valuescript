@@ -3,7 +3,7 @@ name cohost.core/prependss
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:16627c9cd17046cd4230adef9eb461102945bad39a0ab0d9f9d389bcb3360583 179
 module meta meta.wasm sha256:7c726ef224ee1eed232d01cfbff078393ea18e5900cd569b6b0ed34b76dc3500 801 kind=0
-module fn fn.wasm sha256:3939b4d7e77c819a90fe6cfd7a64662b43d7863e779d0e1e9293c4602efd35b8 712 kind=1 arity=66
+module fn fn.wasm sha256:1744bff7be0f841c57f122745e360a6bf48c97b9d678e814d123c07d48a246b1 702 kind=1 arity=66
 leaf meta 0 "cohost.core/prependss"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,13 +22,12 @@ leaf meta 14 "\x02:doc"
 leaf meta 15 "Prepends a symbol or a seq to coll"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Symbol"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$clojure_lang_Symbol"
+leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/cons"
-leaf fn 3 "lookup-value"
-leaf fn 4 "cohost.core/concat"
+leaf fn 3 "cohost.core/concat"
 inline cohost.core/symbol?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t0] [:Counted t2] [:Get t0 [:key :cohost/kind] [:or :nil t3]] [:Get t0 [:key :kind] t4] [:Get t0 [:key :supers] t2] [:Join :keyword t5 t6] [:Join [:or :nil [:seq t12]] [:or :nil [:seq t9]] t8] [:Join [:or :nil t3] :nil t11] [:Join t3 t4 t7] [:Join t7 :nil t5] [:Join t8 [:or :nil [:seq t9]] [:or :nil t10]] [:Seqable t1 t13] [:Seqable t10 t9] [:Seqable t2 t12]] [:fn [[[:or :nil t0] t1] [:any :call-any]]]]
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:nil t0] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/prependss" [] [1 :any "no typed core"]]
 cost none :any 1

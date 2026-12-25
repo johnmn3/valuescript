@@ -1,0 +1,14 @@
+*
++
+<=
+=
+>=
+bit-shift-right
+not
+vs.analyzer-scope/-refix-new
+vs.analyzer-scope/-refix-put!
+vs.analyzer-scope/frame-count
+vs.analyzer-scope/frame-slot-int
+vs.analyzer-scope/frame-slot-string
+vs.macros/defn-core
+vs.macros/when-core

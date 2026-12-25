@@ -3,7 +3,7 @@ name cohost.core/update-vals
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:27c4700c90679ad52bf6eecf78fb18611dbbf208466c14b275ecd3fdd6aafc6f 434
 module meta meta.wasm sha256:76cd8020ae78db08182a25bb98c133434e31af9140bf84ddd508e8a7918b353e 936 kind=0
-module fn fn.wasm sha256:3a1d0a581a27533ccb3a1c9ffb7d6a166bd489a0198a7893496860595e8692bb 3561 kind=1 arity=66
+module fn fn.wasm sha256:6a7cab7e0d258861d2d0ad178925147014f7384424477cc1b551750ffbeea356 1239 kind=1 arity=66
 leaf meta 0 "cohost.core/update-vals"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,60 +24,22 @@ leaf meta 16 "1.11"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-56dae8ac67219a37"
-leaf fn 1 "\x01clojure.lang.IEditableCollection"
-leaf fn 2 "cohost.shim/instance-of?"
+leaf fn 1 "cohost.core/is$clojure_lang_IEditableCollection"
+leaf fn 2 "lookup-value"
 leaf fn 3 "cohost.core/dot$asTransient"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "cohost.shim/-kvreduce"
-leaf fn 7 "cohost.core/dot$persistent"
-leaf fn 8 "\x01clojure.lang.ITransientCollection"
-leaf fn 9 "\x01java.lang.ClassCastException"
-leaf fn 10 "class "
-leaf fn 11 "cohost.shim/class-of"
-leaf fn 12 " cannot be cast to class "
-leaf fn 13 "symbol?"
-leaf fn 14 "cohost.shim/canon-cache"
-leaf fn 15 "deref"
-leaf fn 16 "cohost.shim/absent"
-leaf fn 17 "vs.core/rt-get-door"
-leaf fn 18 "vs.core/prog--get--3"
-leaf fn 19 "identical?"
-leaf fn 20 "cohost.shim/short-name"
-leaf fn 21 "contains?"
-leaf fn 22 "vs.core/rt-same?"
-leaf fn 23 "vs.core/prog--get--2"
-leaf fn 24 "cohost.shim/short-name-extra"
-leaf fn 25 "name"
-leaf fn 26 "vs.core/rt-count-raw"
-leaf fn 27 "vs.core/char-count"
-leaf fn 28 "."
-leaf fn 29 "vs.core/rt-lng-bits"
-leaf fn 30 "vs.core/rt-nth-door"
-leaf fn 31 "vs.core/prog--nth--2"
-leaf fn 32 "str"
-leaf fn 33 "vs.core/num-equals"
-leaf fn 34 "java.lang."
-leaf fn 35 "vs.core/rt-str2-door"
-leaf fn 36 "vs.core/prog--str--2"
-leaf fn 37 "symbol"
-leaf fn 38 "vs.core/rt-win-open"
-leaf fn 39 "vs.core/rt-win-q1"
-leaf fn 40 "vs.core/rt-win-q2"
-leaf fn 41 "assoc"
-leaf fn 42 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 43 "cohost.adapter/ex*"
-leaf fn 44 "throw-error"
-leaf fn 45 "\x01clojure.lang.IMeta"
-leaf fn 46 "cohost.core/dot$meta"
-leaf fn 47 "cohost.core/dot$withMeta"
-inline cohost.core/is$clojure_lang_IEditableCollection
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "cohost.shim/-kvreduce"
+leaf fn 6 "cohost.core/dot$persistent"
+leaf fn 7 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 8 "cohost.core/is$clojure_lang_IMeta"
+leaf fn 9 "cohost.core/dot$meta"
+leaf fn 10 "cohost.core/dot$withMeta"
 inline cohost.core/meta
 inline cohost.core/persistent!
 inline cohost.core/reduce-kv
 inline cohost.core/transient
 inline cohost.core/with-meta
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Counted t0] [:Counted t3] [:Get t0 [:key :cohost/kind] [:or :nil t4]] [:Get t0 [:key :cohost/kind] [:or :nil t5]] [:Get t0 [:key :kind] t6] [:Get t0 [:key :supers] t3] [:Join :keyword t7 t8] [:Join :keyword t9 t10] [:Join [:or :nil [:seq t21]] [:or :nil [:seq t14]] t13] [:Join [:or :nil [:seq t21]] [:or :nil [:seq t17]] t16] [:Join [:or :nil t4] :nil t19] [:Join [:or :nil t5] :nil t20] [:Join t11 :nil t7] [:Join t12 :nil t9] [:Join t13 [:or :nil [:seq t14]] [:or :nil t15]] [:Join t16 [:or :nil [:seq t17]] [:or :nil t18]] [:Join t4 t6 t11] [:Join t5 t6 t12] [:Seqable t15 t14] [:Seqable t18 t17] [:Seqable t3 t21]] [:fn [[[:or :nil t0] [:fn [[t1] t2]]] :none]]]
+type 1 [:all [t0 t1] [] [:fn [[:nil [:fn [[t0] t1]]] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/update-vals" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -3,7 +3,7 @@ name cohost.core/volatile?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0d6e5b286e4722de0bce4da47d13eef71dfed6dd6ae9d46e6e63fb7f5d34c3dc 148
 module meta meta.wasm sha256:550418d9a7c19cc48d09e71de35b932f673233fc6bd776928af629d7f05ce5b6 774 kind=0
-module fn fn.wasm sha256:a07669fbb1705af4d5c365ff13f528fd6fb16938468b6d5f15e700edd863842d 483 kind=1 arity=65
+module fn fn.wasm sha256:f1cb68d74370df96e98cbc9eab0f5ba523003c137ecc6bcabcb4b24d8bda821f 521 kind=1 arity=65
 leaf meta 0 "cohost.core/volatile?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,9 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.7"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Volatile"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_Volatile
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_Volatile"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/volatile?" [] [1 :any "no typed core"]]
 cost none :any 1

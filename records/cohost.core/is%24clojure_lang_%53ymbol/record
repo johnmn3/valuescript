@@ -1,17 +1,19 @@
 vs-record 1
 name cohost.core/is$clojure_lang_Symbol
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:712066cd498754c406526c77a725e7e439bbebf857eea6c53c30f15a6b4f4284 94
-module meta meta.wasm sha256:3feccbd16bb455d1c398b4149e451ea5ca6d8299b2649dc97b11cf7ffe5d2a74 502 kind=0
-module fn fn.wasm sha256:61c1537196d635b8f91b15b9fcf2593269a1b9e8fc081d9f76f9a31f62d14dad 481 kind=1 arity=65
+span sha256:b70606452d98d7b50bf6281a6860eade592f00c3d261538842555a8886f05f59 82
+module value value.wasm sha256:41f0d8bb81e007bf38c6eb9b65918fdf93ddde1659d2cbe0fd02ca33d75f188e 529 kind=2
+module meta meta.wasm sha256:1d9d854bb8452aef6ba63a7c6b53b0671c2ce5f53625c93e2efd3a3a50ba708c 499 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_Symbol"
+leaf value 1 "\x01clojure.lang.Symbol"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/is$clojure_lang_Symbol"
-leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "\x01clojure.lang.Symbol"
-leaf fn 1 "cohost.shim/instance-of?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "cohost.core/is$clojure_lang_Symbol" ["x"] [1 :call "cohost.shim/instance-of?" [2 :any "op quote"] [3 :var "x"]]]
-cost none :any 2
+cost cir [0 :defn "cohost.core/is$clojure_lang_Symbol" [] [1 :any "no typed core"]]
+cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

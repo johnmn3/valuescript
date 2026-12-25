@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:d972caec7c5c58960046df615fbae1e1840b35b39276da122186518a80290c4a 773
 module meta meta.wasm sha256:c84a2088266d83e8067b2cd902fdd52b9b45b8417d92222a17a77aa365ee639d 976 kind=0
 module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=3 arity=65
-module fn.1 fn.1.wasm sha256:ee84a4cdaeb1631d504e5c0a622c8a123e565e0806c3eaaa65ca14fb28675950 1489 kind=3 arity=65
+module fn.1 fn.1.wasm sha256:1e35e6ff06153ee98dfc35bdc5d19b2563c36aae40aafb1b49b4bffdf5655e7b 1479 kind=3 arity=65
 module meta.1 meta.1.wasm sha256:eb899f5e693b12f99122b6de8d5550c56c2ffc4767357f48c94ebb9904b74620 726 kind=0
 leaf meta 0 "cohost.core/assert-valid-fdecl"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,23 +27,22 @@ leaf meta 17 "vs.core/rt-ds-put"
 leaf meta 18 "vs.core/rt-kvmap-ds"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn.1 0 "\x01clojure.lang.Counted"
-leaf fn.1 1 "cohost.shim/instance-of?"
+leaf fn.1 0 "cohost.core/is$clojure_lang_Counted"
+leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "cohost.core/zero?"
-leaf fn.1 3 "lookup-value"
-leaf fn.1 4 "cohost.core/count"
-leaf fn.1 5 "cohost.core/seq"
-leaf fn.1 6 "cohost.shim/new-IllegalArgumentException"
-leaf fn.1 7 "Parameter declaration missing"
-leaf fn.1 8 "throw-error"
-leaf fn.1 9 "cohost.core/map"
-leaf fn.1 10 "clo-1fa97c466fd3f861"
-leaf fn.1 11 "cohost.core/remove"
-leaf fn.1 12 "clo-b539164c3a7f7d98"
-leaf fn.1 13 "cohost.core/str"
-leaf fn.1 14 "Parameter declaration \""
-leaf fn.1 15 "cohost.core/first"
-leaf fn.1 16 "\" should be a vector"
+leaf fn.1 3 "cohost.core/count"
+leaf fn.1 4 "cohost.core/seq"
+leaf fn.1 5 "cohost.shim/new-IllegalArgumentException"
+leaf fn.1 6 "Parameter declaration missing"
+leaf fn.1 7 "throw-error"
+leaf fn.1 8 "cohost.core/map"
+leaf fn.1 9 "clo-b9afd8e2f70954a7"
+leaf fn.1 10 "cohost.core/remove"
+leaf fn.1 11 "clo-b539164c3a7f7d98"
+leaf fn.1 12 "cohost.core/str"
+leaf fn.1 13 "Parameter declaration \""
+leaf fn.1 14 "cohost.core/first"
+leaf fn.1 15 "\" should be a vector"
 leaf meta.1 0 "cohost.core/assert-valid-fdecl"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -58,7 +57,7 @@ leaf meta.1 10 "zipmap"
 leaf meta.1 11 "merge"
 leaf meta.1 12 "vs.core/prog-h-def-meta!"
 inline cohost.core/empty?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46] [[:Counted [:or :nil t0]] [:Counted [:or :nil t2]] [:Counted t0] [:Counted t1] [:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Counted t6] [:Get [:or :nil t2] [:key :cohost/kind] [:or :nil t11]] [:Get [:or :nil t2] [:key :kind] t12] [:Get [:or :nil t2] [:key :supers] t4] [:Get t0 [:key :cohost/kind] [:or :nil t13]] [:Get t0 [:key :kind] t14] [:Get t0 [:key :supers] t1] [:Get t2 [:key :cohost/kind] [:or :nil t7]] [:Get t2 [:key :kind] t9] [:Get t2 [:key :supers] t3] [:Get t5 [:key :cohost/kind] [:or :nil t8]] [:Get t5 [:key :kind] t10] [:Get t5 [:key :supers] t6] [:Join :keyword t15 t16] [:Join :keyword t17 t18] [:Join :keyword t19 t20] [:Join :keyword t21 t22] [:Join [:or :nil [:seq t43]] [:or :nil [:seq t28]] t27] [:Join [:or :nil [:seq t44]] [:or :nil [:seq t31]] t30] [:Join [:or :nil [:seq t45]] [:or :nil [:seq t34]] t33] [:Join [:or :nil [:seq t46]] [:or :nil [:seq t37]] t36] [:Join [:or :nil t11] :nil t41] [:Join [:or :nil t13] :nil t39] [:Join [:or :nil t7] :nil t40] [:Join [:or :nil t8] :nil t42] [:Join t11 t12 t25] [:Join t13 t14 t23] [:Join t23 :nil t15] [:Join t24 :nil t17] [:Join t25 :nil t19] [:Join t26 :nil t21] [:Join t27 [:or :nil [:seq t28]] [:or :nil t29]] [:Join t30 [:or :nil [:seq t31]] [:or :nil t32]] [:Join t33 [:or :nil [:seq t34]] [:or :nil t35]] [:Join t36 [:or :nil [:seq t37]] [:or :nil t38]] [:Join t7 t9 t24] [:Join t8 t10 t26] [:Seqable [:or :nil t0] [:or :nil t2]] [:Seqable [:or :nil t2] t5] [:Seqable t1 t43] [:Seqable t29 t28] [:Seqable t3 t44] [:Seqable t32 t31] [:Seqable t35 t34] [:Seqable t38 t37] [:Seqable t4 t45] [:Seqable t6 t46]] [:fn [[[:or :nil t0]] :nil]]]
+type 1 [:fn [[:nil] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/assert-valid-fdecl" [] [1 :any "no typed core"]]
 cost none :any 1

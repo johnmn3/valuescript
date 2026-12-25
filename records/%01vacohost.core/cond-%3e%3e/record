@@ -3,7 +3,7 @@ name vacohost.core/cond->>
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:4d4d651480ff3e3a38262d68759dea63593bbea455b996bc96e12299192ecae6 2259 kind=1 arity=68
+module fn fn.wasm sha256:7d1715c85abb0a8a5b82bcab3333c030157c08ebab9fd570301378d65612e116 2249 kind=1 arity=68
 leaf fn 0 "cohost.core/even?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/count"
@@ -19,7 +19,7 @@ leaf fn 11 "throw-error"
 leaf fn 12 "cohost.core/gensym"
 leaf fn 13 "identity"
 leaf fn 14 "cohost.core/map"
-leaf fn 15 "clo-ad3de687a4872c15"
+leaf fn 15 "clo-a0613f16f8cb9dc5"
 leaf fn 16 "cohost.core/partition"
 leaf fn 17 "\x01clojure.core\x00let"
 leaf fn 18 "vector"
@@ -32,12 +32,11 @@ leaf fn 24 "cohost.core/interleave"
 leaf fn 25 "concat"
 leaf fn 26 "seq"
 leaf fn 27 "apply"
-leaf fn 28 "\x01clojure.lang.Counted"
-leaf fn 29 "cohost.shim/instance-of?"
-leaf fn 30 "cohost.core/zero?"
-leaf fn 31 "cohost.core/last"
+leaf fn 28 "cohost.core/is$clojure_lang_Counted"
+leaf fn 29 "cohost.core/zero?"
+leaf fn 30 "cohost.core/last"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/cond->>" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b cutoff=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257,8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

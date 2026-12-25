@@ -3,7 +3,7 @@ name cohost.core/simple-keyword?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:14b2775470358a6579aaa23bcfb28d217f46d5739e64bb352370da27739e434c 250
 module meta meta.wasm sha256:7511e080960504aeaa3ee33df670f02ef4d978433c9e9ce0ae8903796016b618 803 kind=0
-module fn fn.wasm sha256:3efa46923af5dd0d299f72c5fb12aaa65c45452a766d193af01c1044f29a622a 732 kind=1 arity=65
+module fn fn.wasm sha256:74d599cd0a0b5c679882ea4db0f30d06ef1cd29aded58cc97725d39d249a19e9 722 kind=1 arity=65
 leaf meta 0 "cohost.core/simple-keyword?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,15 +22,14 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.9"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Keyword"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$clojure_lang_Keyword"
+leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/dot$getNamespace"
-leaf fn 3 "lookup-value"
-leaf fn 4 "cohost.shim/Util-identical"
+leaf fn 3 "cohost.shim/Util-identical"
 inline cohost.core/keyword?
 inline cohost.core/namespace
 inline cohost.core/nil?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+type 1 [:fn [[:nil] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/simple-keyword?" [] [1 :any "no typed core"]]
 cost none :any 1

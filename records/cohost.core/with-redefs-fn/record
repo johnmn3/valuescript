@@ -3,7 +3,7 @@ name cohost.core/with-redefs-fn
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c193973e2d1124dbb9cc853c4e90e5a2cd1207b1c00a0a51d6461952469f3bb0 1459
 module meta meta.wasm sha256:1b79756e8c83bbdcd9947815df18fcd97a861130824dc82fcfbbab96be3416d2 1133 kind=0
-module fn fn.wasm sha256:d34fab257d7e4687ec68cbbb72bc76c44e47523c66626e7b99df98747eb14f91 908 kind=1 arity=66
+module fn fn.wasm sha256:31e1be3d7f8a8704a486c4ad4619554e6a1864ae719247f388a9e0bc99136131 1583 kind=1 arity=66
 leaf meta 0 "cohost.core/with-redefs-fn"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,18 +23,26 @@ leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-25b809bc55120ab6"
+leaf fn 0 "clo-749a98a2f253366e"
 leaf fn 1 "identity"
 leaf fn 2 "cohost.shim/RT-keys"
 leaf fn 3 "lookup-value"
 leaf fn 4 "cohost.core/map"
 leaf fn 5 "clo-384c8cc37126152f"
-leaf fn 6 "cohost.core/zipmap"
-leaf fn 7 "clo-b27c882bbf23da81"
-leaf fn 8 "clo-08b7e749b012f765"
-leaf fn 9 "try-runtime"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "cohost.core/dot$asTransient"
+leaf fn 8 "cohost.core/seq"
+leaf fn 9 "cohost.core/first"
+leaf fn 10 "cohost.core/assoc!"
+leaf fn 11 "cohost.core/next"
+leaf fn 12 "cohost.core/dot$persistent"
+leaf fn 13 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 14 "clo-b27c882bbf23da81"
+leaf fn 15 "clo-bee4177545e435ea"
+leaf fn 16 "try-runtime"
 inline cohost.core/keys
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Seqable [:or :nil t4] t3] [:Seqable t0 [:tuple t2 t5]] [:Seqable t0 [:tuple t6 t7]]] [:fn [[t0 [:fn [[] t1]]] t1]]]
+inline cohost.core/zipmap
+type 1 [:all [t0] [] [:fn [[:none [:fn [[] t0]]] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/with-redefs-fn" [] [1 :any "no typed core"]]
 cost none :any 1

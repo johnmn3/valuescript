@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.shim/__form1233
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8a721cbc64fff54f75f4f0f3fe1c2dcac2884b0692e35ea47af4a7d846885839 28
+module meta meta.wasm sha256:3c124909785929a85f98761b1e118af116b5f6684000d23c2649fa9a3b1d2e67 484 kind=0
+leaf meta 0 "cohost.shim/members"
+leaf meta 1 "lookup-value"
+leaf meta 2 "cohost.adapter/shim-members!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.core/destructure
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
 module meta meta.wasm sha256:af6273020f7e6f8abb447512e811ab19c58d468347d188c0ee4947b2a7d9bfcd 706 kind=0
-module fn fn.wasm sha256:e82ca748035b620fd63433da7984d874ce0812b2891fa54a65ce6ef648d1f4d7 944 kind=1 arity=65
+module fn fn.wasm sha256:78e7b73ecd30fd6eb857cb7b8c33b1cf1c0e99a367349a50cbc87cabb04a0a40 944 kind=1 arity=65
 leaf meta 0 "cohost.core/destructure"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/partition"
-leaf fn 1 "clo-7fd2128504a74694"
+leaf fn 1 "clo-f8f008c523a3a022"
 leaf fn 2 "identity"
 leaf fn 3 "clo-9fee1efd40673c18"
 leaf fn 4 "cohost.core/symbol?"

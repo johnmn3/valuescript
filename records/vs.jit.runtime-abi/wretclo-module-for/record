@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wretclo-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:202ef5b1e37b85d30be9de326f2d7f9934afe6f0c80f9a53c23d162545a97162 2151
-module fn fn.wasm sha256:0119c62df0f7734da2662c0a01b6b952369896111581b83772a0167c415a152f 2388 kind=1
+module fn fn.wasm sha256:fd36040aa27e8f02e8b98b2b826156ac2502656e28a20ac84dc5c1f328605a80 3070 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -13,7 +13,7 @@ leaf fn 6 "vs.jit-wasm/ir-count"
 leaf fn 7 "greater-than"
 leaf fn 8 "vs.jit-wasm/closed-at"
 leaf fn 9 "greater-or-equal"
-leaf fn 10 "vs.jit-wasm/w4-params-dense?"
+leaf fn 10 "slot"
 leaf fn 11 "vs.jit.wasm-builder/header"
 leaf fn 12 "vs.core/rt-vec-lit"
 leaf fn 13 "vs.jit-wasm/w5-vec-fill"
@@ -22,16 +22,21 @@ leaf fn 15 "vs.jit.wasm-builder/func-section-many"
 leaf fn 16 "vs.jit.wasm-builder/export-clo-entry"
 leaf fn 17 "vs.jit.wasm-builder/code-section-begin"
 leaf fn 18 "vs.jit.wasm-builder/func-body-begin"
-leaf fn 19 "vs.jit-wasm/wretclo-cap-env"
-leaf fn 20 "vs.jit-wasm/w6-mt-host"
-leaf fn 21 "vs.jit-wasm/w5-emit-as"
-leaf fn 22 "vs.jit.wasm-builder/func-body-end"
-leaf fn 23 "vs.jit.wasm-builder/local-get"
-leaf fn 24 "vs.jit.wasm-builder/code-section-end"
-leaf fn 25 "\x02:emitted"
+leaf fn 19 "vs.jit-wasm/mb-fn-begin"
+leaf fn 20 "vs.jit-wasm/w5-env-empty"
+leaf fn 21 "vs.jit-wasm/w5-uni-sentinel"
+leaf fn 22 "vs.jit-wasm/w6-mt-host"
+leaf fn 23 "vs.jit-wasm/w5-env-put"
+leaf fn 24 "vs.jit-wasm/w5-emit-as"
+leaf fn 25 "vs.jit.wasm-builder/func-body-end"
+leaf fn 26 "vs.jit.wasm-builder/local-get"
+leaf fn 27 "vs.jit.wasm-builder/code-section-end"
+leaf fn 28 "\x02:emitted"
+inline vs.jit-wasm/w4-params-dense?
+inline vs.jit-wasm/wretclo-cap-env
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wretclo-module-for" ["mb" "fn"] [1 :let "inner" [2 :call "vs.jit.runtime-abi/ir-body" [3 :var "fn"]] [4 :if [5 :any "no-axiom not"] [6 :call "vs.jit-wasm/emit-gap"] [7 :let "capc" [8 :call "vs.jit-wasm/closed-count" [9 :var "inner"]] [10 :let "oarity" [11 :call "vs.jit.runtime-abi/param-count" [12 :var "fn"]] [13 :if [14 :let "or__0" [15 :any "no-axiom not"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "or__1" [20 :any "no-axiom ="] [21 :if [22 :var "or__1"] [23 :var "or__1"] [24 :let "or__2" [25 :any "no-axiom >"] [26 :if [27 :var "or__2"] [28 :var "or__2"] [29 :let "or__3" [30 :any "no-axiom >="] [31 :if [32 :var "or__3"] [33 :var "or__3"] [34 :any "no-axiom not"]]]]]]]]] [35 :call "vs.jit-wasm/emit-gap"] [36 :any "op do"]]]]]]]
 cost none :callee 2

@@ -3,7 +3,7 @@ name cohost.core/supers
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:053d9c78d5e7c01c543206b34a3515a025986be4989d1015666560f2dec3db39 234
 module meta meta.wasm sha256:02a45e214a86f26928f8b16defcfc4fa173d3862ba28430f3e058b0b29ae7c63 818 kind=0
-module fn fn.wasm sha256:3388de0f3ce2749620a2037c761421efcb8dc4ef11a509ea8c57a798b470791b 2787 kind=1 arity=65
+module fn fn.wasm sha256:7987f95e7bd434ed68abc2393434e617f146e543cabbde4b8518b3c2148dc4b7 3453 kind=1 arity=65
 leaf meta 0 "cohost.core/supers"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,11 +55,21 @@ leaf fn 29 "vs.core/rt-win-q2"
 leaf fn 30 "assoc"
 leaf fn 31 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 32 "vs.core/rt-setof-own"
-leaf fn 33 "cohost.core/set"
-leaf fn 34 "cohost.core/seq"
+leaf fn 33 "cohost.core/is$clojure_lang_IPersistentSet"
+leaf fn 34 "cohost.core/dot$withMeta"
+leaf fn 35 "cohost.core/is$clojure_lang_IReduceInit"
+leaf fn 36 "cohost.core/dot$reduce"
+leaf fn 37 "cohost.core/conj!"
+leaf fn 38 "make-fn-value"
+leaf fn 39 "cohost.core/dot$asTransient"
+leaf fn 40 "cohost.core/dot$persistent"
+leaf fn 41 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 42 "cohost.core/reduce1"
+leaf fn 43 "cohost.core/seq"
 inline cohost.core/not-empty
+inline cohost.core/set
 inline cohost.shim/class-supers
-type 1 [:all [t0 t1] [[:Join t0 :symbol t1]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [[:Join t0 :symbol t1]] [:fn [[[:or :nil t0]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/supers" [] [1 :any "no typed core"]]
 cost none :any 1

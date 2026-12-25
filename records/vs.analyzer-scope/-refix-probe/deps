@@ -1,0 +1,11 @@
+*
++
+-
+=
+bit-and
+bit-shift-right
+vs.analyzer-scope/-name-hash
+vs.analyzer-scope/frame-count
+vs.analyzer-scope/frame-slot-int
+vs.analyzer-scope/frame-slot-string
+vs.macros/defn-core

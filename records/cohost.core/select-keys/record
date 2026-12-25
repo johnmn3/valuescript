@@ -3,7 +3,7 @@ name cohost.core/select-keys
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c82ce0e85b3bdb0795a6503c53c8a1beb2eceb94876c0f7d22fbcf325afd5d16 367
 module meta meta.wasm sha256:e7d1a5e628cf887ae4e09ba9e113080e6e7d43af758df781e25363606a57784c 978 kind=0
-module fn fn.wasm sha256:7a77c5edccfd199ae7e3c12ce8eb9f2f6e4560bc6091673eaf780ddca0def6d3 1243 kind=1 arity=66
+module fn fn.wasm sha256:c977bd8e7dac33c6165e1e2673f1ee67a69767e1777f5e517c5903af0025477b 1233 kind=1 arity=66
 leaf meta 0 "cohost.core/select-keys"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -34,13 +34,12 @@ leaf fn 3 "cohost.core/first"
 leaf fn 4 "cohost.shim/RT-find"
 leaf fn 5 "cohost.core/conj"
 leaf fn 6 "cohost.core/next"
-leaf fn 7 "\x01clojure.lang.IMeta"
-leaf fn 8 "cohost.shim/instance-of?"
-leaf fn 9 "cohost.core/dot$meta"
-leaf fn 10 "cohost.core/dot$withMeta"
+leaf fn 7 "cohost.core/is$clojure_lang_IMeta"
+leaf fn 8 "cohost.core/dot$meta"
+leaf fn 9 "cohost.core/dot$withMeta"
 inline cohost.core/meta
 inline cohost.core/with-meta
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Counted t0] [:Counted t3] [:Get [:or :nil t0] [:key :cohost/kind] t10] [:Get [:or :nil t0] [:key :memory/scope] [:atom t4]] [:Get [:or :nil t0] [:key :memory/state] [:atom t6]] [:Get [:or :nil t0] [:key :memory/state] [:atom t8]] [:Get [:or :nil t0] [:or :nil t11] t12] [:Get t0 [:key :cohost/kind] [:or :nil t13]] [:Get t0 [:key :kind] t14] [:Get t0 [:key :supers] t3] [:Get t4 [:key :closed] t5] [:Get t6 [:key :root] t7] [:Get t8 [:key :sealed] t9] [:Join :keyword t15 t16] [:Join [:or :nil [:seq t22]] [:or :nil [:seq t19]] t18] [:Join [:or :nil [:seq t23]] [:or :nil [:seq t11]] [:or :nil t24]] [:Join [:or :nil t13] :nil t21] [:Join t13 t14 t17] [:Join t17 :nil t15] [:Join t18 [:or :nil [:seq t19]] [:or :nil t20]] [:Seqable t1 t23] [:Seqable t20 t19] [:Seqable t24 t11] [:Seqable t3 t22]] [:fn [[[:or :nil t0] t1] t2]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Seqable t0 t2] [:Seqable t4 t3]] [:fn [[:nil t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/select-keys" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -3,8 +3,8 @@ name cohost.core/deref
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5932994c8816b12c52c2c7f4831c39d467e7c4ab4b2ac17f145064459ce8e4e1 1031
 module meta meta.wasm sha256:73c40ae0b9d5e90f439cb45336477e67d760bb522ab5d8c04deec1dd1af85042 1596 kind=0
-module fn fn.wasm sha256:11241322f59e8b167d6532726964b9b3bb30a48ebcb52f948daddb41fa659408 695 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:b8883c91c7829b82b29e8cff56226b5530667b9bd305f629a3771e22e20e508c 769 kind=1 arity=67
+module fn fn.wasm sha256:783245ff4c09c008873885d0c30a9feb0fc4e0aa6daab2675b1beef1ce900119 685 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:090256c9e72315dac38717e5cf2d7054f2c813cef5f330b6db67a8bd0eed9b6b 759 kind=1 arity=67
 leaf meta 0 "cohost.core/deref"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,20 +29,16 @@ leaf meta 20 "vs.core/rt-ds-put"
 leaf meta 21 "vs.core/rt-kvmap-ds"
 leaf meta 22 "merge"
 leaf meta 23 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.IDeref"
-leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 0 "cohost.core/is$clojure_lang_IDeref"
+leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/dot$deref"
-leaf fn 3 "lookup-value"
-leaf fn 4 "cohost.core/dot$get"
-leaf fn.1 0 "\x01clojure.lang.IBlockingDeref"
-leaf fn.1 1 "cohost.shim/instance-of?"
+leaf fn 3 "cohost.core/dot$get"
+leaf fn.1 0 "cohost.core/is$clojure_lang_IBlockingDeref"
+leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "cohost.core/dot$deref"
-leaf fn.1 3 "lookup-value"
-leaf fn.1 4 "cohost.core/deref-future"
+leaf fn.1 3 "cohost.core/deref-future"
 inline cohost.core/deref-future
-inline cohost.core/is$clojure_lang_IBlockingDeref
-inline cohost.core/is$clojure_lang_IDeref
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Counted t0] [:Counted t1] [:Counted t4] [:Counted t5] [:Get t0 [:key :cohost/kind] [:or :nil t6]] [:Get t0 [:key :kind] t7] [:Get t0 [:key :supers] t4] [:Get t1 [:key :cohost/kind] [:or :nil t8]] [:Get t1 [:key :kind] t9] [:Get t1 [:key :supers] t5] [:Join :keyword t10 t11] [:Join :keyword t12 t13] [:Join [:or :nil [:seq t24]] [:or :nil [:seq t17]] t16] [:Join [:or :nil [:seq t25]] [:or :nil [:seq t20]] t19] [:Join [:or :nil t6] :nil t22] [:Join [:or :nil t8] :nil t23] [:Join t14 :nil t10] [:Join t15 :nil t12] [:Join t16 [:or :nil [:seq t17]] [:or :nil t18]] [:Join t19 [:or :nil [:seq t20]] [:or :nil t21]] [:Join t6 t7 t14] [:Join t8 t9 t15] [:Seqable t18 t17] [:Seqable t21 t20] [:Seqable t4 t24] [:Seqable t5 t25]] [:fn [[[:or :nil t0]] [:any :ambiguous]] [[[:or :nil t1] t2 t3] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[:nil] t0] [[:nil t1 t2] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/deref" [] [1 :any "no typed core"]]
 cost none :any 1

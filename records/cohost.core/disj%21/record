@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:2ccffc9ab790070890f696f310cb94e568fe65a2645dee688ef37eff2253a3b1 428
 module meta meta.wasm sha256:0a447a254dd07bea189fddfc178002ab7cd4c3a1e6c10bc7bc7f7f013056f74e 1028 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:0d4ffdf44ad187805a9d5550d3e3043b50ba2803dadcd073c709deaf5e081b94 2976 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:50cf3a2d8017c67c2f23ce27fa916d670843f0219a03c091366119ebcf6627d1 598 kind=1 arity=66
 leaf meta 0 "cohost.core/disj!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -32,46 +32,8 @@ leaf meta 23 "merge"
 leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cohost.core/dot$disjoin"
 leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "\x01clojure.lang.ITransientSet"
-leaf fn.1 3 "cohost.shim/instance-of?"
-leaf fn.1 4 "\x01java.lang.ClassCastException"
-leaf fn.1 5 "class "
-leaf fn.1 6 "cohost.shim/class-of"
-leaf fn.1 7 " cannot be cast to class "
-leaf fn.1 8 "symbol?"
-leaf fn.1 9 "cohost.shim/canon-cache"
-leaf fn.1 10 "deref"
-leaf fn.1 11 "cohost.shim/absent"
-leaf fn.1 12 "vs.core/rt-get-door"
-leaf fn.1 13 "vs.core/prog--get--3"
-leaf fn.1 14 "identical?"
-leaf fn.1 15 "cohost.shim/short-name"
-leaf fn.1 16 "contains?"
-leaf fn.1 17 "vs.core/rt-same?"
-leaf fn.1 18 "vs.core/prog--get--2"
-leaf fn.1 19 "cohost.shim/short-name-extra"
-leaf fn.1 20 "name"
-leaf fn.1 21 "vs.core/rt-count-raw"
-leaf fn.1 22 "vs.core/char-count"
-leaf fn.1 23 "."
-leaf fn.1 24 "vs.core/rt-lng-bits"
-leaf fn.1 25 "vs.core/rt-nth-door"
-leaf fn.1 26 "vs.core/prog--nth--2"
-leaf fn.1 27 "str"
-leaf fn.1 28 "vs.core/num-equals"
-leaf fn.1 29 "java.lang."
-leaf fn.1 30 "vs.core/rt-str2-door"
-leaf fn.1 31 "vs.core/prog--str--2"
-leaf fn.1 32 "symbol"
-leaf fn.1 33 "vs.core/rt-win-open"
-leaf fn.1 34 "vs.core/rt-win-q1"
-leaf fn.1 35 "vs.core/rt-win-q2"
-leaf fn.1 36 "assoc"
-leaf fn.1 37 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 38 "cohost.adapter/ex*"
-leaf fn.1 39 "throw-error"
-inline cohost.core/cast$clojure_lang_ITransientSet
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45] [[:Counted t1] [:Counted t4] [:Counted t8] [:Counted t9] [:Get t1 [:key :cohost/kind] [:or :nil t10]] [:Get t1 [:key :cohost/kind] [:or :nil t11]] [:Get t1 [:key :kind] t12] [:Get t1 [:key :supers] t8] [:Get t4 [:key :cohost/kind] [:or :nil t13]] [:Get t4 [:key :cohost/kind] [:or :nil t14]] [:Get t4 [:key :kind] t15] [:Get t4 [:key :supers] t9] [:Join :keyword t16 t17] [:Join :keyword t18 t19] [:Join :keyword t20 t21] [:Join :keyword t22 t23] [:Join [:or :nil [:seq t44]] [:or :nil [:seq t29]] t28] [:Join [:or :nil [:seq t44]] [:or :nil [:seq t32]] t31] [:Join [:or :nil [:seq t45]] [:or :nil [:seq t35]] t34] [:Join [:or :nil [:seq t45]] [:or :nil [:seq t38]] t37] [:Join [:or :nil t10] :nil t40] [:Join [:or :nil t11] :nil t41] [:Join [:or :nil t13] :nil t42] [:Join [:or :nil t14] :nil t43] [:Join t10 t12 t25] [:Join t11 t12 t24] [:Join t13 t15 t27] [:Join t14 t15 t26] [:Join t24 :nil t18] [:Join t25 :nil t16] [:Join t26 :nil t22] [:Join t27 :nil t20] [:Join t28 [:or :nil [:seq t29]] [:or :nil t30]] [:Join t31 [:or :nil [:seq t32]] [:or :nil t33]] [:Join t34 [:or :nil [:seq t35]] [:or :nil t36]] [:Join t37 [:or :nil [:seq t38]] [:or :nil t39]] [:Seqable t30 t29] [:Seqable t33 t32] [:Seqable t36 t35] [:Seqable t39 t38] [:Seqable t8 t44] [:Seqable t9 t45]] [:fn [[t0] t0] [[[:or :nil t1] t2] t3] [[[:or :nil t4] t5 & t6] t7]]]
+leaf fn.1 2 "cohost.core/cast$clojure_lang_ITransientSet"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0] t0] [[:nil t1] t2] [[:nil t3 & t4] t5]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/disj!" [] [1 :any "no typed core"]]
 cost none :any 1

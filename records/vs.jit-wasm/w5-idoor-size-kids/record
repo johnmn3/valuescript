@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-idoor-size-kids
 source src/vs/jit_wasm.vs
 span sha256:339cebdf8d4a370d6e807126f26ff01a2197ce10e0c03131dff84f3593a5dd0d 780
-module fn fn.wasm sha256:517712d5166fbe95e82616dc604bfa389a8ca2c63117fbf448b6a83500cabf78 2357 kind=1
+module fn fn.wasm sha256:5c3c4da9e5091ab21ac00e55fb3534a8ba6169da5b0c13f7a5f25b9e4f1cdbbe 2385 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "less-than"
 leaf fn 2 "greater-or-equal"
@@ -13,6 +13,7 @@ leaf fn 6 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 7 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 8 "vs.jit-wasm/ir-count"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] :long]]]
+typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-idoor-size-kids" ["node" "tk"] [1 :let "nn" [2 :call "vs.jit-wasm/w7i-node-ref-count" [3 :var "tk"]] [4 :let "s0" [5 :loop [["i" [6 :const 0]] ["s" [7 :const 0]]] [8 :if [9 :let "or__0" [10 :any "no-axiom <"] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom >="]]] [15 :var "s"] [16 :let "c" [17 :call "vs.jit-wasm/ir-get" [18 :var "node"] [19 :call "vs.jit-wasm/w7i-node-ref" [20 :var "tk"] [21 :var "i"]]] [22 :if [23 :any "no-axiom nil?"] [24 :recur [25 :any "no-axiom inc"] [26 :var "s"]] [27 :let "q" [28 :call "vs.jit-wasm/w5-idoor-size" [29 :var "c"]] [30 :recur [31 :any "no-axiom inc"] [32 :if [33 :any "no-axiom <"] [34 :const -1] [35 :any "no-axiom +"]]]]]]]] [36 :let "sn" [37 :call "vs.jit-wasm/w7i-seq-ref-count" [38 :var "tk"]] [39 :loop [["i'1" [40 :const 0]] ["s'1" [41 :var "s0"]]] [42 :if [43 :let "or__0'1" [44 :any "no-axiom <"] [45 :if [46 :var "or__0'1"] [47 :var "or__0'1"] [48 :any "no-axiom >="]]] [49 :var "s'1"] [50 :let "c'1" [51 :call "vs.jit-wasm/ir-get" [52 :var "node"] [53 :call "vs.jit-wasm/w7i-seq-ref" [54 :var "tk"] [55 :var "i'1"]]] [56 :if [57 :any "no-axiom nil?"] [58 :recur [59 :any "no-axiom inc"] [60 :var "s'1"]] [61 :let "k" [62 :call "vs.jit-wasm/ir-count" [63 :var "c'1"]] [64 :let "s2" [65 :loop [["j" [66 :const 0]] ["ss" [67 :var "s'1"]]] [68 :if [69 :let "or__0'2" [70 :any "no-axiom <"] [71 :if [72 :var "or__0'2"] [73 :var "or__0'2"] [74 :any "no-axiom >="]]] [75 :var "ss"] [76 :let "q'1" [77 :call "vs.jit-wasm/w5-idoor-size" [78 :call "vs.jit-wasm/ir-nth" [79 :var "c'1"] [80 :var "j"]]] [81 :recur [82 :any "no-axiom inc"] [83 :if [84 :any "no-axiom <"] [85 :const -1] [86 :any "no-axiom +"]]]]]] [87 :recur [88 :any "no-axiom inc"] [89 :var "s2"]]]]]]]]]]]]
 cost none :callee 2

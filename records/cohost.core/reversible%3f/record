@@ -3,7 +3,7 @@ name cohost.core/reversible?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:486312621bb06cca57bd8a63cb05c1b6cbb2c89ac483b0234249081de86d0262 184
 module meta meta.wasm sha256:d7e4cdc2872c2c6fd58ac9b73f579cdf42dc8af41c9c33bd8597427a7c22708d 935 kind=0
-module fn fn.wasm sha256:3f4423c134aa05831e41840228ffb1acb2f7fc1b4de64233cd17a84d8e7836bf 485 kind=1 arity=65
+module fn fn.wasm sha256:7f290bcc80a2b225fe0730eea86d79e819daa3c6bd6567d0475398aa6669314f 523 kind=1 arity=65
 leaf meta 0 "cohost.core/reversible?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,9 @@ leaf meta 18 "vs.core/rt-ds-put"
 leaf meta 19 "vs.core/rt-kvmap-ds"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x01clojure.lang.Reversible"
-leaf fn 1 "cohost.shim/instance-of?"
-inline cohost.core/is$clojure_lang_Reversible
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+leaf fn 0 "cohost.core/is$clojure_lang_Reversible"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/reversible?" [] [1 :any "no typed core"]]
 cost none :any 1

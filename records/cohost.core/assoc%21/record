@@ -3,7 +3,7 @@ name cohost.core/assoc!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5b574ec05d5d8b7541d5d9d6d6ba1187640d1708f0f6fdd041b926b9e71b2511 556
 module meta meta.wasm sha256:165f39f396f0f5b69a6689e4e4c9131a005bafe86331faeff964ff558ca36540 1124 kind=0
-module fn fn.wasm sha256:9b0de043fe0e0de58bddcadfa043be084a86bb75dfa7fc56b341ed3184a902b9 3018 kind=1 arity=67
+module fn fn.wasm sha256:169e867555b9a94daf5b6b9f1cbac8f140ce7cfada6bc32521fd4623d2e8e716 641 kind=1 arity=67
 leaf meta 0 "cohost.core/assoc!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -32,48 +32,10 @@ leaf meta 24 "merge"
 leaf meta 25 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$assoc"
 leaf fn 1 "lookup-value"
-leaf fn 2 "\x01clojure.lang.ITransientAssociative"
-leaf fn 3 "cohost.shim/instance-of?"
-leaf fn 4 "\x01java.lang.ClassCastException"
-leaf fn 5 "class "
-leaf fn 6 "cohost.shim/class-of"
-leaf fn 7 " cannot be cast to class "
-leaf fn 8 "symbol?"
-leaf fn 9 "cohost.shim/canon-cache"
-leaf fn 10 "deref"
-leaf fn 11 "cohost.shim/absent"
-leaf fn 12 "vs.core/rt-get-door"
-leaf fn 13 "vs.core/prog--get--3"
-leaf fn 14 "identical?"
-leaf fn 15 "cohost.shim/short-name"
-leaf fn 16 "contains?"
-leaf fn 17 "vs.core/rt-same?"
-leaf fn 18 "vs.core/prog--get--2"
-leaf fn 19 "cohost.shim/short-name-extra"
-leaf fn 20 "name"
-leaf fn 21 "vs.core/rt-count-raw"
-leaf fn 22 "vs.core/char-count"
-leaf fn 23 "."
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/rt-nth-door"
-leaf fn 26 "vs.core/prog--nth--2"
-leaf fn 27 "str"
-leaf fn 28 "vs.core/num-equals"
-leaf fn 29 "java.lang."
-leaf fn 30 "vs.core/rt-str2-door"
-leaf fn 31 "vs.core/prog--str--2"
-leaf fn 32 "symbol"
-leaf fn 33 "vs.core/rt-win-open"
-leaf fn 34 "vs.core/rt-win-q1"
-leaf fn 35 "vs.core/rt-win-q2"
-leaf fn 36 "assoc"
-leaf fn 37 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 38 "cohost.adapter/ex*"
-leaf fn 39 "throw-error"
-inline cohost.core/cast$clojure_lang_ITransientAssociative
+leaf fn 2 "cohost.core/cast$clojure_lang_ITransientAssociative"
 inline cohost.core/nnext
 inline cohost.core/second
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46] [[:Counted t0] [:Counted t10] [:Counted t4] [:Counted t9] [:Get t0 [:key :cohost/kind] [:or :nil t11]] [:Get t0 [:key :cohost/kind] [:or :nil t12]] [:Get t0 [:key :kind] t13] [:Get t0 [:key :supers] t9] [:Get t4 [:key :cohost/kind] [:or :nil t14]] [:Get t4 [:key :cohost/kind] [:or :nil t15]] [:Get t4 [:key :kind] t16] [:Get t4 [:key :supers] t10] [:Join :keyword t17 t18] [:Join :keyword t19 t20] [:Join :keyword t21 t22] [:Join :keyword t23 t24] [:Join [:or :nil [:seq t45]] [:or :nil [:seq t30]] t29] [:Join [:or :nil [:seq t45]] [:or :nil [:seq t33]] t32] [:Join [:or :nil [:seq t46]] [:or :nil [:seq t36]] t35] [:Join [:or :nil [:seq t46]] [:or :nil [:seq t39]] t38] [:Join [:or :nil t11] :nil t41] [:Join [:or :nil t12] :nil t42] [:Join [:or :nil t14] :nil t43] [:Join [:or :nil t15] :nil t44] [:Join t11 t13 t26] [:Join t12 t13 t25] [:Join t14 t16 t28] [:Join t15 t16 t27] [:Join t25 :nil t19] [:Join t26 :nil t17] [:Join t27 :nil t23] [:Join t28 :nil t21] [:Join t29 [:or :nil [:seq t30]] [:or :nil t31]] [:Join t32 [:or :nil [:seq t33]] [:or :nil t34]] [:Join t35 [:or :nil [:seq t36]] [:or :nil t37]] [:Join t38 [:or :nil [:seq t39]] [:or :nil t40]] [:Seqable t10 t46] [:Seqable t31 t30] [:Seqable t34 t33] [:Seqable t37 t36] [:Seqable t40 t39] [:Seqable t9 t45]] [:fn [[[:or :nil t0] t1 t2] t3] [[[:or :nil t4] t5 t6 & t7] t8]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [] [:fn [[:nil t0 t1] t2] [[:nil t3 t4 & t5] t6]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/assoc!" [] [1 :any "no typed core"]]
 cost none :any 1
