@@ -30133,7 +30133,7 @@
          ;; " vs-at-exit" is) is called with the thrown value, and the run ends 1. None set, or a trip that is no program
          ;; throw: the RUN-TRIP line below, as before
          (wasm/when (vsx_p name)
-           (wasm/set! f (vars/vr-find-root (mklit 7017574093926135328 1952999285 12)))
+           (wasm/set! f (vars/vr-find-root (mklit (wasm/i64-const "7017574093926135328") 1952999285 12)))
            (wasm/when (wasm/>u f 65535)
              (wasm/when (closures/clo-is f)
                (wasm/drop (closures/clo-invoke1 f (wasm/i32-load name :offset 24)))
