@@ -956,7 +956,9 @@ static void *mrun_main(void *arg) {
   }
   int split = snap && mexported("vs_boot") && mexported("vs_run") && mexported("vs_restore");
   int restored = 0;
-  if (split) { long long a = now_ns(); restored = (snapg[0] && msnap_map(snapg)) || msnap_map(snap); if (restored) m_t_snap_ms = (now_ns() - a) / 1e6; }
+  if (split) { long long a = now_ns(); restored = (snapg[0] && msnap_map(snapg)) || msnap_map(snap); 
+    if (restored && salt_fresh(mbase())) mdie(71, "snapshot: no entropy for this launch's salt", strerror(errno));
+    if (restored) m_t_snap_ms = (now_ns() - a) / 1e6; }
   if (mcall(th, I, "vs_thread_init", &n, 1, NULL, &why, &code)) mdie(1, "main: vs_thread_init", why);
   m_t_init = now_ns();
   pthread_barrier_wait(&m_go);

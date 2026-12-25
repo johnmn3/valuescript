@@ -7,8 +7,8 @@
 
      vs compile boot_snapshot.vs -o t.wasm && vs-aot --host --inherit-env --dir /::/ t.wasm <vs> <this folder> <an empty folder>
 
-   The programs run from a copy in the empty folder: a program under `vs run` reaches its own folder, as `/`, and the test
-   writes the file one of them reads.
+   The programs run from a copy in the empty folder, and in it: a program under `vs run` reaches the folder it was started in,
+   as `/`, and the test writes the file one of them reads.
 
    Prints `HOST-TEST: boot-snapshot checks=N pass=P fail=F`; exit 0 only at F = 0 and N > 0.
    MEASURED before (pair 7f39dc69ba6be0c3): the snapshot was cut before the first form, so usermanager-example's every launch
@@ -23,7 +23,7 @@
           (spit to (slurp (str dir "/src/" f))))
       run (fn [n env]
             (let [r (host/proc-run [vs "run" (str tmp "/src/use_" n ".vs")]
-                                   {:in :null :out :capture :err :capture :env (merge {"VS_MESH_STATS" "1"} env)})]
+                                   {:cwd (str tmp "/src") :in :null :out :capture :err :capture :env (merge {"VS_MESH_STATS" "1"} env)})]
               {:out (str/trim (or (:out r) "")) :err (or (:err r) "")
                :mapped (boolean (re-find #"snap-map [0-9]+\.[0-9]+ ms" (or (:err r) "")))}))
       thrice (fn [n] (vec (repeatedly 3 (fn [] (run n {})))))

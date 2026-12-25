@@ -307,8 +307,15 @@ static int32_t w_environ_get(vs_inst *I, int32_t env_p, int32_t buf_p) {
 
 static void w_proc_exit(vs_inst *I, int32_t code) { thread_exit(I, code); }
 
+/* the runtime's own draws are no touch: the page-CID salt (alloc.vs PAGE_CID_SALT_OFF: boot.vs salt!, before any form; a
+ * restored launch gets its own, salt_fresh) and the epoch keys' batch (program_runtime.vs eek_issue: 64 epochs of 44 bytes),
+ * which nothing in a slab without the encryption reads, and a boot with it keeps no snapshot (mboot_encrypts). MEASURED
+ * before (2026-12-25, test/hosts/snapshot): the salt's draw was taken for a form's, so no launch ever kept a snapshot
+ * ("no snapshot kept: random_get, form -1") */
+enum { SALT_OFF = 592, SALT_LEN = 32, EEK_BATCH = 64 * 44 };
+static int salt_fresh(uint8_t *mem) { return getentropy(mem + SALT_OFF, SALT_LEN); }
 static int32_t w_random_get(vs_inst *I, int32_t buf, int32_t len) {
-  host_touched(I, "random_get");
+  if (!(buf == SALT_OFF && len == SALT_LEN) && len != EEK_BATCH) host_touched(I, "random_get");
   if (!span(I, (uint32_t) buf, (uint32_t) len)) return E_INVAL;
   uint8_t *p = I->mem + (uint32_t) buf;
   for (uint32_t got = 0; got < (uint32_t) len;) {
