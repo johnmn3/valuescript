@@ -24862,7 +24862,10 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          1))
-     ;; an environment variable's value as a string, nil when unset (WASI environ_get: "K=V\0" strings)
+     ;; an environment variable's value as a string, nil when unset (WASI environ_get: "K=V\0" strings); for key 0, which
+     ;; no name is, all of them: those strings one after another, as the host gave them (java.lang.System/getenv []).
+     ;; The buffer is handed over holding "\1getenv=" and the name, which the answer overwrites: the native host keys a
+     ;; kept boot by the variables it read and has no other way to know which (vs-load.c host_given_env)
      (wasm/defn- getenv [key]
        (wasm/let [b0 0 cnt 0 sz 0 ptrs 0 buf 0 i 0 e 0 n 0 j 0 ok 0 m 0 rc 0]
          (wasm/set! b0 (alloc_sized 32))
@@ -24874,11 +24877,26 @@
          (wasm/when (wasm/zero? cnt) (wasm/return 0))
          (wasm/set! ptrs (alloc_sized (wasm/+ (wasm/shl cnt 2) 8)))
          (wasm/set! buf (alloc_sized (wasm/+ sz 8)))
+         (wasm/when key (wasm/set! n (kernel/string_length key)))
+         (wasm/i64-store buf 0)   ;; no name: what a reused block held is never taken for one
+         (wasm/when (wasm/bit-and (wasm/not= key 0) (wasm/<u n sz))
+           (wasm/i64-store buf (wasm/i64-const "0x3d766e6574656701"))   ;; "\1getenv="
+           (wasm/block nd
+             (wasm/loop nl
+               (wasm/br-if nd (wasm/>= j n))
+               (wasm/i32-store8 (wasm/+ buf (wasm/+ j 8)) (pg_string_byte_at key j))
+               (wasm/set! j (wasm/+ j 1))
+               (wasm/br nl)))
+           (wasm/i32-store8 (wasm/+ buf (wasm/+ n 8)) 0))
          (wasm/when (wasi_snapshot_preview1/environ_get ptrs buf)
            (free_sized ptrs (wasm/+ (wasm/shl cnt 2) 8))
            (free_sized buf (wasm/+ sz 8))
            (wasm/return 0))
-         (wasm/set! n (kernel/string_length key))
+         (wasm/when (wasm/zero? key)   ;; every variable
+           (wasm/set! e (leaf_of_buf buf sz))
+           (free_sized ptrs (wasm/+ (wasm/shl cnt 2) 8))
+           (free_sized buf (wasm/+ sz 8))
+           (wasm/return e))
          (wasm/block done
            (wasm/loop l
              (wasm/br-if done (wasm/>=u i cnt))
@@ -25118,9 +25136,14 @@
      ;; ── TERMINAL ARMS: the host calls of the terminal layer's guest side (vs/term/ARCHITECTURE.md) — three thin
      ;; WASI calls over imports this module already carries (no new import); every decision (line splitting, key
      ;; decoding, isatty) is `.vs` in vs.term.io / vs.term.lineedit.
-     ;; `(System/getenv name)`: the variable's value as a string, nil when unset or when `name` is not a string ($getenv)
+     ;; `(System/getenv name)`: the variable's value as a string, nil when unset or when `name` is not a string ($getenv).
+     ;; java.lang.System/getenv [] asks with `true` for all of them: no string asks it, so every name a program can pass
+     ;; reads as the JVM reads it, "=" too
      (wasm/defn f906 {:export "prog:System/getenv/1"} [k]
-       (wasm/when (wasm/zero? (kernel/string_is_string k)) (wasm/return 0))
+       (wasm/when (wasm/zero? (kernel/string_is_string k))
+         (wasm/when (wasm/<u k 65536) (wasm/return 0))
+         (wasm/when (wasm/= (wasm/i32-load k) -1414812757) (wasm/return (getenv 0)))   ;; BOOL_TRUE
+         (wasm/return 0))
        (getenv k))
      ;; `(wasi/fd-read fd max)`: ONE WASI fd_read of at most `max` bytes (clamped to 1..65536) from `fd`, as a string of
      ;; one character per byte — what the descriptor has ready, at least one byte (fd_read blocks until then); nil at
