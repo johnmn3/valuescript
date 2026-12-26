@@ -389,8 +389,6 @@ drop	lib	15272	vs.core/prog--==--1
 drop	lib	15273	vs.core/prog--==--2
 drop	lib	15274	vs.core/prog--==--&
 drop	lib	15275	vs.core/prog--==--&
-drop	lib	15280	vs.core/prog--some-fn--&
-drop	lib	15282	vs.core/prog--every-pred--&
 drop	lib	15295	vs.core/prog--dedupe--1
 drop	lib	15296	vs.core/prog--doall--1
 drop	lib	15297	vs.core/prog--doall--1
@@ -2085,7 +2083,6 @@ leaf	lib	clojure.core/ensure
 leaf	lib	clojure.core/error-handler
 leaf	lib	clojure.core/error-mode
 leaf	lib	clojure.core/eval
-leaf	lib	clojure.core/every-pred
 leaf	lib	clojure.core/ex-cause
 leaf	lib	clojure.core/ex-info
 leaf	lib	clojure.core/extend
@@ -2249,7 +2246,6 @@ leaf	lib	clojure.core/simple-ident?
 leaf	lib	clojure.core/simple-keyword?
 leaf	lib	clojure.core/simple-symbol?
 leaf	lib	clojure.core/slurp-bytes
-leaf	lib	clojure.core/some-fn
 leaf	lib	clojure.core/sort
 leaf	lib	clojure.core/sort-by
 leaf	lib	clojure.core/sorted-map-by
@@ -2380,7 +2376,6 @@ leaf	lib	equal-sets
 leaf	lib	error-handler
 leaf	lib	error-mode
 leaf	lib	eval
-leaf	lib	every-pred
 leaf	lib	ex-cause
 leaf	lib	ex-info
 leaf	lib	extend
@@ -2775,7 +2770,6 @@ leaf	lib	prog--ensure--1
 leaf	lib	prog--error-handler--1
 leaf	lib	prog--error-mode--1
 leaf	lib	prog--eval--1
-leaf	lib	prog--every-pred--&
 leaf	lib	prog--ex-cause--1
 leaf	lib	prog--ex-info--3
 leaf	lib	prog--extend--&
@@ -3113,7 +3107,6 @@ leaf	lib	prog--simple-ident?--1
 leaf	lib	prog--simple-keyword?--1
 leaf	lib	prog--simple-symbol?--1
 leaf	lib	prog--slurp-bytes--1
-leaf	lib	prog--some-fn--&
 leaf	lib	prog--sort--1
 leaf	lib	prog--sort--2
 leaf	lib	prog--sort-by--2
@@ -3678,7 +3671,6 @@ leaf	lib	simple-ident?
 leaf	lib	simple-keyword?
 leaf	lib	simple-symbol?
 leaf	lib	slurp-bytes
-leaf	lib	some-fn
 leaf	lib	sort
 leaf	lib	sort-by
 leaf	lib	sorted-map-by
@@ -4085,7 +4077,6 @@ leaf	lib	vs.core/prog--ensure--1
 leaf	lib	vs.core/prog--error-handler--1
 leaf	lib	vs.core/prog--error-mode--1
 leaf	lib	vs.core/prog--eval--1
-leaf	lib	vs.core/prog--every-pred--&
 leaf	lib	vs.core/prog--ex-cause--1
 leaf	lib	vs.core/prog--ex-info--3
 leaf	lib	vs.core/prog--extend--&
@@ -4423,7 +4414,6 @@ leaf	lib	vs.core/prog--simple-ident?--1
 leaf	lib	vs.core/prog--simple-keyword?--1
 leaf	lib	vs.core/prog--simple-symbol?--1
 leaf	lib	vs.core/prog--slurp-bytes--1
-leaf	lib	vs.core/prog--some-fn--&
 leaf	lib	vs.core/prog--sort--1
 leaf	lib	vs.core/prog--sort--2
 leaf	lib	vs.core/prog--sort-by--2
