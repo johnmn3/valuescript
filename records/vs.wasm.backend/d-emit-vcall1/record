@@ -1,7 +1,7 @@
 vs-record 1
 name vs.wasm.backend/d-emit-vcall1
 source src/vs/wasm/backend.vs
-span sha256:09febfbeadd1bd073ffeff098ec58c4e4286856e04cd024767efd0ba311c7994 574
+span sha256:dfc581a41ee26e1f3945672987e7007e4ffd8a9e82b0f570ba15163cdaca4afb 567
 module fn fn.wasm sha256:354acfd5844bee4c29666de7938e1e0d06fbef81600e7d121032b5c21eb31f08 1371 kind=1
 leaf fn 0 "vs.jit-wasm/w5-vcall1-off"
 leaf fn 1 "vs.wasm.backend/gap-mode"

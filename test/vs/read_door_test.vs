@@ -154,3 +154,17 @@
     (is (= [:root 1] (call-d 1))))
   (is (= [:g 1] (with-redefs [rd-f (fn [x] [:g x])] (call-f 1))))
   (is (threw? (fn [] (with-redefs [rd-f 7] (call-f 1))))))
+
+;; ── the call's argument: an expression that calls nothing goes with the name, any other keeps its order ──
+(defn- pick-m [n a b] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (rd-m (if (even? i) a b)))) acc)))
+(defn- arith-f [n] (loop [i 0 r []] (if (< i n) (recur (inc i) (conj r (rd-f (+ i 1)))) r)))
+(def rd-order (fn [x] [:old x]))
+(defn- redefines [] (alter-var-root #'rd-order (fn [_] (fn [x] [:new x]))) 7)
+(defn- call-order [] (rd-order (redefines)))
+
+(deftest the-argument-of-a-call-by-name
+  (is (= 3000 (pick-m 2000 {:kind :a} {:kind :b})))
+  (is (= 2000 (pick-m 2000 {:kind :a} (->K1 :a))))
+  (is (= [[:f 1] [:f 2] [:f 3]] (arith-f 3)))
+  (is (= [:old 7] (call-order)) "the function is read before its argument runs")
+  (is (= [:new 7] (call-order))))

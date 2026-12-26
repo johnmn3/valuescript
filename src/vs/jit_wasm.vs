@@ -16575,20 +16575,21 @@
         (w5-op mb 0x1b)                                                            ;; select
         (w5-emit-dcall mb noff (wu-fi-d2))
         (w6-mt-host)))))
-;; THE CALL OF A DEF'D VALUE: (f x), f a name read as a value (`(lookup-value "<name>")`, w5-var-read-node?) and x a local
-;; or a literal — so nothing runs between the read and the call that could redefine f — is one row, vs.core/rt-vcall1 name x
+;; THE CALL OF A DEF'D VALUE: (f x), f a name read as a value (`(lookup-value "<name>")`, w5-var-read-node?) and x an
+;; expression that calls nothing (w5-sc-pure?: a local, a literal, an `if` or raw arithmetic over them) — so nothing runs
+;; between the read and the call that could redefine f — is one row, vs.core/rt-vcall1 name x
 ;; (u.d2): the value read now and applied, a multimethod's cached method found by the name. The row's name is spelled in two
 ;; pieces: a leaf of its text would be a by-name reference in this compiler's own image, and THE LINK's core walk would
 ;; follow it through lookup-value into the closure mints (w5-lookup-value-name?'s note)
-(defn w5-vcall1? [mb node]
+(defn w5-vcall1? [mb node env]
   (and (= (ir-call-argc node) 1)
        (>= (wcall-fi mb) 0)
        (uni-flag mb)
-       (let [f (call-fn-node node) xk (ir-type-key (call-arg node 0))]
+       (let [f (call-fn-node node)]
          (and (= (ir-type-key f) 0x4e43414c)
               (w5-var-read-node? f)
               (w6-string-literal? (call-arg f 0))
-              (or (= xk 0x4e4c4f43) (= xk 0x4e4c4954))))))
+              (w5-sc-pure? (call-arg node 0) env)))))
 (defn w5-vcall1-off [] (wasm-intern-str (str "vs.core/rt-v" "call1")))
 (defn w5-emit-vcall1 [mb node env]
   (let [noff (w5-vcall1-off)]
@@ -16610,7 +16611,7 @@
         cname (-wcnm node)]
     (cond
       ;; THE CALL OF A DEF'D VALUE (above)
-      (and (< noff 0) (w5-vcall1? mb node))
+      (and (< noff 0) (w5-vcall1? mb node env))
       (w5-emit-vcall1 mb node env)
       (< noff 0)
       ;; no static callee name → a PARAM/LOCAL fn-value call (f acc x). When the frame

@@ -1026,6 +1026,8 @@ public final class ModC {
         final List<Character> stack = new ArrayList<>();
         final List<Ctrl> ctrls = new ArrayList<>();
         final StringBuilder code = new StringBuilder();
+        static final int PART_CHARS = 16000, PART_MIN = 8; // a part: about 400 lines; whole under eight of them
+        final List<Integer> cuts = new ArrayList<>(); // code's length where a part may end
         final int[][] maxSlot = new int[1][5];
         int labels;
         AnnotatedInstruction prev; // the instruction before the one being emitted
@@ -1226,6 +1228,8 @@ public final class ModC {
             for (AnnotatedInstruction in : body.instructions()) {
                 step(in);
                 prev = in;
+                if (code.length() - (cuts.isEmpty() ? 0 : cuts.get(cuts.size() - 1)) > PART_CHARS && ctrls.size() == 1
+                        && stack.isEmpty() && !cur().unreachable) cuts.add(code.length());
             }
             String vol = hasTry ? "volatile " : ""; // C: locals live across setjmp must be volatile
             String head = cur != null && cur.isOpen ? declAs(idx, "_o") : decl(idx);
@@ -1255,8 +1259,43 @@ public final class ModC {
                     fo.append("  ").append(ctype(k)).append(" s").append(k).append(d).append(";\n");
                 }
             }
-            fo.append(code).append("}\n\n");
-            bodies.add(fo.toString());
+            String parts = parts(head);
+            fo.append(parts.isEmpty() ? code : code.substring(cuts.get(cuts.size() - 1))).append("}\n\n");
+            bodies.add(parts + fo);
+        }
+
+        // THE LONG STRAIGHT BODY, IN PARTS (2026-12-26). A program's image is adopted, published and restored by three
+        // functions that copy every global, one after another: about 39,000 lines of C each with no branch, and clang -O2
+        // is worse than linear in a function's length. MEASURED, one such pair of functions, clang 18: 28.6 s whole, 4.1 s
+        // in functions of 400 lines, the same object size; every new program's first run waited on them. A body of at
+        // least PART_MIN pieces, cut only where no value is on the stack and no block is open, becomes that many static
+        // functions called in turn; the locals go through by address. A shorter body, or one that returns or tries inside
+        // a piece, is written whole, its text unchanged.
+        String parts(String head) {
+            if (hasTry || cuts.size() < PART_MIN || code.substring(0, cuts.get(cuts.size() - 1)).contains("return")) return "";
+            String name = head.substring(head.lastIndexOf(' ', head.indexOf('(')) + 1, head.indexOf('('));
+            StringBuilder in = new StringBuilder(), out = new StringBuilder(), par = new StringBuilder(), arg = new StringBuilder();
+            for (int l = 0; l < locals.size(); l++) {
+                par.append(", ").append(ctype(locals.get(l))).append(" *q").append(l);
+                arg.append(", &l").append(l);
+                in.append("  ").append(ctype(locals.get(l))).append(" l").append(l).append(" = *q").append(l).append(";\n");
+                out.append("  *q").append(l).append(" = l").append(l).append(";\n");
+            }
+            for (int ki = 0; ki < 5; ki++) {
+                for (int d = 0; d < maxSlot[0][ki]; d++) {
+                    in.append("  ").append(ctype("ilfdr".charAt(ki))).append(" s").append("ilfdr".charAt(ki)).append(d).append(";\n");
+                }
+            }
+            StringBuilder ps = new StringBuilder(), calls = new StringBuilder();
+            for (int c = 0; c < cuts.size(); c++) {
+                String pn = "part" + c + "_" + name;
+                ps.append("static __attribute__((noinline)) void ").append(pn).append("(vs_inst *I").append(par)
+                        .append(") {\n  uint8_t *const M = I->mem;\n").append(in)
+                        .append(code, c == 0 ? 0 : cuts.get(c - 1), cuts.get(c)).append(out).append("}\n\n");
+                calls.append("  ").append(pn).append("(I").append(arg).append(");\n");
+            }
+            code.insert(cuts.get(cuts.size() - 1), calls);
+            return ps.toString();
         }
 
         void step(AnnotatedInstruction in) {

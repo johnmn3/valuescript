@@ -4757,7 +4757,7 @@
                  host-type)))))
 
 (defn d-emit-vcall1
-  "jw/w5-emit-vcall1 (THE CALL OF A DEF'D VALUE): (f x), f a name read as a value, x a local or a literal — the name's leaf, x,
+  "jw/w5-emit-vcall1 (THE CALL OF A DEF'D VALUE): (f x), f a name read as a value, x calls nothing — the name's leaf, x,
    the call vs.core/rt-vcall1 (u.d2)"
   [cx node env]
   (let [noff (jw/w5-vcall1-off)]
@@ -4820,7 +4820,7 @@
     (let [noff (jw/-wcoff node) argc (jw/ir-call-argc node) name (jw/uni-callee-name node) cname (jw/-wcnm node)]
       (cond
         ;; THE CALL OF A DEF'D VALUE (jw/w5-vcall1?): the value read and applied by one row
-        (and (< noff 0) (jw/w5-vcall1? mb node))
+        (and (< noff 0) (jw/w5-vcall1? mb node env))
           (d-emit-vcall1 cx node env)
         (< noff 0)
           (if (and (<= argc 3) (>= (jw/wcall-fi mb) 0))

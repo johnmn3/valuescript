@@ -127,7 +127,7 @@ static char *tool(const char *name) {
  * emitter refuses it), <m>.vsi (ModI, the interpreter's IR) */
 static void prep(const char *m) {
   char wat[PATH_MAX + 32], wasm[PATH_MAX], so[PATH_MAX], vsi[PATH_MAX], cp[2 * PATH_MAX + 8];
-  snprintf(wat, sizeof wat, "%s/%s.wat", CASES, m);
+  snprintf(wat, sizeof wat, "%s/%s.wat", strcmp(m, "straight") ? CASES : WORK, m);   /* straight: written by straight_wat */
   snprintf(wasm, sizeof wasm, "%s.wasm", m);
   snprintf(so, sizeof so, "%s.so", m);
   snprintf(vsi, sizeof vsi, "%s.vsi", m);
@@ -259,6 +259,31 @@ static int entry_ending(const char *dir, const char *suffix) { /* does dir hold 
   return hit;
 }
 
+/* straight: one function of 6,000 statements and no branch, which ModC writes in parts (ModC.java parts): an i32 and an
+ * i64 local carried through all of them, a store and a load of what an earlier part stored in each, and halfway a store at
+ * the parameter's address — past memory when the program is given an argument, so the trap comes out of a middle part. It
+ * prints the two locals and the last word, raw */
+static void straight_wat(void) {
+  FILE *f = fopen("straight.wat", "w");
+  if (!f) die("cannot write ", "straight.wat");
+  fputs("(module\n (import \"wasi_snapshot_preview1\" \"fd_write\" (func $w (param i32 i32 i32 i32) (result i32)))\n"
+        " (import \"wasi_snapshot_preview1\" \"args_sizes_get\" (func $a (param i32 i32) (result i32)))\n"
+        " (memory (export \"memory\") 1)\n (func $long (param $p i32) (result i32) (local $x i32) (local $y i64)\n", f);
+  for (int i = 0; i < 6000; i++) {
+    fprintf(f, "  (local.set $x (i32.add (i32.mul (local.get $x) (i32.const 31)) (i32.const %d)))\n", i);
+    fprintf(f, "  (local.set $y (i64.xor (i64.rotl (local.get $y) (i64.const 7)) (i64.extend_i32_u (local.get $x))))\n");
+    fprintf(f, "  (i32.store (i32.const %d) (i32.add (local.get $x) (i32.load (i32.const %d))))\n", 1024 + 4 * i, 1024 + 4 * (i > 900 ? i - 900 : i));
+    if (i == 3000) fputs("  (i32.store (local.get $p) (local.get $x))\n", f);
+  }
+  fprintf(f, "  (i32.store (i32.const 100) (local.get $x)) (i64.store (i32.const 104) (local.get $y))\n"
+             "  (i32.store (i32.const 112) (i32.load (i32.const %d))) (i32.load (local.get $p)))\n", 1024 + 4 * 5999);
+  fputs(" (func (export \"_start\") (drop (call $a (i32.const 0) (i32.const 4)))\n"
+        "  (i32.store (i32.const 116) (call $long (select (i32.const -64) (i32.const 60000) (i32.gt_u (i32.load (i32.const 0)) (i32.const 1)))))\n"
+        "  (i32.store (i32.const 8) (i32.const 100)) (i32.store (i32.const 12) (i32.const 20))\n"
+        "  (drop (call $w (i32.const 1) (i32.const 8) (i32.const 1) (i32.const 16)))))\n", f);
+  fclose(f);
+}
+
 /* killed: vs-aot's emit step ended by a signal (JAVA is this executable under the name fake-java-killed, which
  * SIGKILLs itself, as the kernel's OOM killer does to a JVM on a memory-starved machine) names the signal, keeps its
  * log at <key>.killed, NOT at <key>.failed, so the next launch (the real java) builds the module without VS_AOT_RETRY */
@@ -334,7 +359,7 @@ int main(int argc, char **argv) {
   }
   mkdir(WORK, 0755);
   if (chdir(WORK) != 0) die("cannot enter ", WORK);
-  const char *all[] = {"ops", "ctl", "exn", "atomics", "flag", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite", "killed"};
+  const char *all[] = {"ops", "ctl", "exn", "atomics", "flag", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite", "straight", "killed"};
   int nc = argc > 1 ? argc - 1 : (int) (sizeof all / sizeof *all);
   for (int c = 0; c < nc; c++) {
     const char *cs = argc > 1 ? argv[c + 1] : all[c];
@@ -365,6 +390,12 @@ int main(int argc, char **argv) {
       { char *a[] = {tool("vs-interp"), "--dir", "pw-interp::/", "pwrite.vsi", "pwrite.wasm", 0}; check("pwrite interp", "pwrite", a); }
       if (REFUSED[0]) printf("  skip  %-28s no compiled tier: %s\n", "pwrite native", REFUSED);
       else { char *a[] = {tool("vs-load"), "--dir", "pw-native::/", "./pwrite.so", "pwrite.wasm", 0}; check("pwrite native", "pwrite", a); }
+    } else if (!strcmp(cs, "straight")) {
+      straight_wat();
+      prep("straight");
+      tiers("straight", "straight", 0, 0);
+      char *x[] = {"t"};
+      tiers("straight", "straight-trap", x, 1);
     } else if (!strcmp(cs, "killed")) {
       killed_case();
     } else if (!strcmp(cs, "args-exit")) {

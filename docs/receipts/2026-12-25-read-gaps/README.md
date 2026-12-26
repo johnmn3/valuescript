@@ -88,3 +88,14 @@ failed, about 25,000 rounds of calls while the method was redefined 400 times.
 `vs--restore` of 39,400: over 90 s for the first file with the bundled compiler on this box. main's emitter writes the same file for the same
 program (2,778,502 B against 2,780,191 B), so it is not this lane's. By hand, with native clang: 28.6 s as emitted, 9.6 s without
 optimization, 4.1 s cut into functions of 400 lines, the same object size.
+
+## The second build: the change list, frozen before it
+
+| where | change |
+| --- | --- |
+| `jit_wasm.vs`, `wasm/backend.vs` | `w5-vcall1?` takes any argument that calls nothing (`w5-sc-pure?`), so `(mm (if (even? i) a b))` is served |
+| `ModC.java` | a straight body of 128,000 characters of C or more is written as static functions of about 400 lines, cut where the stack is empty |
+| `aot/test/run.c` | the case `straight`: 6,000 statements in one function, and a trap out of a middle part. 188 passed, 0 failed, both ways |
+
+The kernel does not change. The second build exists because the first site rule was too narrow: it was foreseeable from the row's own
+source.
