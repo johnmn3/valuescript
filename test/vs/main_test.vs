@@ -420,12 +420,9 @@
   (is (= ["(ns a.b " "  \"doc;\\\"\" (:require [c]))"] (rd/ns-form-src t2)))
   (is (= ["(ns a)"] (rd/ns-form-src t3)))
   (is (= [false true false] (mapv rd/first-form-is-ns? [t1 t2 t3])))
-  (is (= ["c"] (rd/requires t2 "clj")))
-  ;; THE DEFAULT CORE (PLAN.md K6): the emitter's `$` helpers are not core.clj's
-  (is (= ["map" "x"] (rd/core-publics "(def map (fn [f] f)) (def is$clojure_lang_ISeq (fn [x] x)) (def x 1)")))
-  ;; a name's last def or defonce decides: core.clj's *loaded-libs* is declared public, then defonce'd private
-  (is (= ["x"] (rd/core-publics (str "(def ^{:dynamic true} *loaded-libs* nil) (def x 1)"
-                                     " (clojure.core/defonce ^{:private true :dynamic true} *loaded-libs* (ref nil))")))))
+  (is (= ["c"] (rd/requires t2 "clj"))))
+;; (rd/core-publics, THE DEFAULT CORE's reader, had two checks here. 83a067328da, 2026-12-11, took it out of the front with
+;; the rest of K6 and left them behind, so this file stopped at them: `vs.main.read/core-publics`. They come back with K6.)
 
 (deftest the-compile-cache-keeps-receipts
   (testing "R1 G17: a compile cache entry keeps the compile's receipts (stdout, stderr), which a hit prints

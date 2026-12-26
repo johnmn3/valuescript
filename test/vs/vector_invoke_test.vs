@@ -3,9 +3,14 @@
 
    Contract (Clojure): ([10 20 30] 1) is 20; an out-of-range index
    throws IndexOutOfBoundsException — a vector's one-argument invoke
-   has NO not-found default. The two-argument invoke is the lookup:
-   ([10 20 30] 9 :nf) is :nf. Maps and sets invoked on a key are
-   lookups too: a miss answers nil (one-arg) or the not-found (two-arg).
+   has NO not-found default. Maps invoked on a key are lookups: a miss
+   answers nil (one-arg) or the not-found (two-arg); a set takes one.
+
+   The two-argument invoke of a vector, ([10 20 30] 9 :nf) is :nf, is
+   NOT Clojure's, which throws ArityException (run on 1.12.0). It is
+   the form ClojureScript's vectors had up to 1.10.879 and dropped by
+   1.11.4 (its Subvec and MapEntry keep it); ValueScript keeps it
+   (docs/semantics.md, Calling a vector).
 
    The defect: the runtime's apply-value-1 leg routed every collection
    callee through the get-with-not-found path (not-found = nil), so an
@@ -27,7 +32,7 @@
     (is (= "nth: index out of bounds: -1"
            (try ([10 20 30] -1)
                 (catch Exception e (ex-message e))))))
-  (testing "the two-argument invoke is the not-found lookup"
+  (testing "the two-argument invoke is the not-found lookup (ValueScript's, not Clojure's)"
     (is (= :nf ([10 20 30] 9 :nf)))
     (is (= 20 ([10 20 30] 1 :nf)))))
 
