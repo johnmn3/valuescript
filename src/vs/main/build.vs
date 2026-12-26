@@ -36,7 +36,8 @@
             [vs.main.java :as j]
             [vs.main.read :as rd]
             [vs.main.seslink :as seslink]
-            [vs.toolchain.served :as served]))
+            [vs.toolchain.served :as served]
+            [vs.toolchain.session :as session]))
 
 ;; ── the context and the answers ──────────────────────────────────────────────────────────────────────────────────────
 
@@ -1825,6 +1826,35 @@
     (if (= "1" (env ctx "VS_SESSION_KEEP")) (errln! ctx (str "vs: run: session: kept " lk)) (fs/rm-rf lk))
     rc))
 
+(defn read-rest
+  "where the reader stopped, of a read error's `row` (its text ends \"(line L, col C)\", counted over `texts`, the prelude
+   and then the program): \"<n> <the rest of that line, as EDN>\", n the characters of the program from there on. What the
+   compile puts into a program stands before what it leaves as it was, so the program's own source has the same n. nil
+   when the row says no place, or one that is not in the program"
+  [row texts]
+  (when-let [[_ line col] (re-find #" \(line ([0-9]+), col ([0-9]+)\)$" row)]
+    (let [ls (fn [t] (str/split t #"\n" -1))
+          own (ls (last texts))
+          ;; counted by lines: the prelude's text is not in the count, and a place is never one text's index in another
+          k (- (parse-long line) (reduce + 0 (map (fn [t] (count (ls t))) (remove nil? (butlast texts)))) 1)]
+      (when (and (>= k 0) (< k (count own)))
+        (let [l (nth own k)
+              ;; the reader's column is in bytes, as .slice and .-length are; n is in characters, as count and subs are
+              at (.slice l (min (.-length l) (dec (parse-long col))) (.-length l))]
+          (str (count (str/join "\n" (cons at (drop (inc k) own)))) " " (pr-str at)))))))
+
+(defn root-form
+  "the text of `text`'s top-level form that THE SESSION's root `k` (from 0) is of. The session counts roots, the forms it
+   makes of the program's: a bare defn is two (its definition and its Var's store: analyzer.vs ses-defn-store), a `do` or
+   a macro's call any number. nil when a form before it could be either, or when no form starts at `k`.
+   Taken for the k-th form, a root after a defn names a later form than the one that failed"
+  [text k]
+  (loop [fs (seq (session/split-forms text)) at 0]
+    (cond (or (nil? fs) (> at k)) nil
+          (= at k) (first fs)
+          :else (when-let [[_ h] (re-find #"^\((ns|def|declare|let|println|print|prn|require|defn-?)[ \n\t\r]" (first fs))]
+                  (recur (next fs) (+ at (if (str/starts-with? h "defn") 2 1)))))))
+
 (defn compile-session
   "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
    composed prelude (compose's pre.vs, staged WHOLE as vs-session-pre.vs: EVE-IN-LANDING-PLAN D13), the session run as
@@ -1890,6 +1920,15 @@
             (errln! ctx (str "vs: session compile of " src " produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)")))
           (err! ctx (render-lines (map (fn [l] (str "vs: compile: session: E row fails the compile: " l))
                                        (filter (fn [l] (str/starts-with? l "E ")) (concat rows erows)))))
+          ;; a reported run's (vs.main.run/reported): the failed form's own text, which says where the error is
+          ;; (vs.main.clj/compile-error)
+          (when (:report ctx)
+            (when-let [[row load root stage] (some (fn [l] (re-find #"^E ([15]) ([0-9]+) ([0-9]+) .*$" l)) (concat rows erows))]
+              ;; the prelude's (load 5) is none of the program's forms: "" says so
+              (let [t (or (fs/read-text (str ses "/" stem ".vs")) "")
+                    f (cond (= load "5") "" (= stage "1") nil :else (root-form t (parse-long root)))]
+                (when f (err! ctx (str "vs: compile: session: form " (pr-str f) "\n")))
+                (when-let [r (when (= load "1") (read-rest row [t]))] (err! ctx (str "vs: compile: session: rest " r "\n"))))))
           (err! ctx (render-lines (filter (fn [l] (re-find #"^(V|E|X|D) " l)) rows)))
           (err! ctx (render-lines (remove (fn [l] (str/starts-with? l "W ")) erows)))
           (done)
@@ -1957,6 +1996,13 @@
           (recur todo (dissoc running (:id r))))
         :else nil))))
 
+(defn row-form
+  "the text of the form an X row of stage 2 or 3 names: its second field, the form's number from 1 over the forms of
+   `texts` (the prelude, then the program: the order the compile reads them in); nil when it is 0, which names none"
+  [row texts]
+  (when-let [[_ k] (re-find #"^X [23] ([1-9][0-9]*) " row)]
+    (nth (vec (mapcat (fn [t] (session/split-forms (or t ""))) texts)) (dec (parse-long k)) nil)))
+
 (defn- compile-windowed*
   "compile_windowed's windows: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over
    the whole file, linked over the core (THE MINIMAL CORE) — writing <stem>.wasm and <stem>.names beside it; the
@@ -2001,6 +2047,12 @@
               (if-let [[s] (some (fn [w] (when (some (fn [l] (str/starts-with? l "X ")) (lines-of (rd! (first w) "err.txt"))) w)) wins)]
                 (do (out! ctx (rd! s "out.txt"))
                     (err! ctx (render-lines (filter (fn [l] (re-find #"^(V|X) " l)) (lines-of (rd! s "err.txt")))))
+                    ;; a reported run's: the failed form's own text, as a session's E row has it (compile-here)
+                    (when (:report ctx)
+                      (when-let [f (some (fn [l] (row-form l [pre-text src])) (lines-of (rd! s "err.txt")))]
+                        (err! ctx (str "vs: compile: session: form " (pr-str f) "\n")))
+                      (when-let [r (some (fn [l] (when (str/starts-with? l "X 1 ") (read-rest l [pre-text src]))) (lines-of (rd! s "err.txt")))]
+                        (err! ctx (str "vs: compile: session: rest " r "\n"))))
                     {:rc (or (parse-long (str/trim (rd! s "rc.txt"))) 1)})
                 (let [step (reduce
                             (fn [{:keys [rep todo] :as acc} [s e l :as w]]

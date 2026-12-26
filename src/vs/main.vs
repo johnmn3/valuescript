@@ -58,7 +58,7 @@
   "The environment variables the front and its composition read."
   ["HOME" "PATH" "CLJ_CONFIG" "CLJ_CACHE" "GITLIBS" "XDG_CONFIG_HOME" "XDG_CACHE_HOME" "WASMTIME_BIN" "VALUESCRIPT_PATH" "VALUESCRIPT_CORE_PATH"
    "VS_TEST_DIR" "VS_TEST_JOBS" "VS_TEST_LEGS" "VS_TEST_RECEIPT" "VS_SRC_EVAL_ON_SAVE"
-   "VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_GIT_ROOTS" "VS_HOST_ROOTS" "VS_EVE_ROOT"
+   "VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_GIT_ROOTS" "VS_HOST_ROOTS" "VS_EVE_ROOT" "VS_REPL_PATH"
    "VS_PROGRAM_COPY" "VS_PROGRAM_SOURCE" "VS_RUN_COPY" "VS_EVE_STREAM_USE" "LIB_CHAIN_SKIP"
    ;; read by run.vs, build.vs and test.vs and missing here until 2026-12-09, so the front never saw them: VS_RUN_KEEP
    ;; (the pack's harvest of a run's threads module: the linux pack of 8ace7a8b292 carried 0 objects and a fresh
@@ -156,22 +156,13 @@
           (str/split (or (env ctx "PATH") "") #":"))))
 
 (defn describe-edn
-  "`vs -Sdescribe`: the shell's describe EDN — stock clj's key shape first, then the vs runtime's facts (bash
-   describe_edn); printed without booting anything."
-  [ctx]
-  (let [home (or (env ctx "HOME") "")
-        cfg-user (str (or (env ctx "XDG_CONFIG_HOME") (str home "/.config")) "/clojure/deps.edn")
-        cache (str (or (env ctx "XDG_CACHE_HOME") (str home "/.cache")) "/vs/compile")
-        art (artifact ctx)
-        wm (or (command-v ctx (or (env ctx "WASMTIME_BIN") "wasmtime")) "absent")
-        pwd (:pwd ctx)
-        v (:vsroot ctx)]
-    (str "{:version " (edn-str (version ctx)) "\n"
-         " :config-files [" (str/join " " (map edn-str (distinct [(str v "/deps.edn") cfg-user (str pwd "/deps.edn")]))) "]\n"
-         " :config-user " (edn-str cfg-user) "\n :config-project " (edn-str (str pwd "/deps.edn")) "\n"
-         " :install-dir " (edn-str v) "\n :cache-dir " (edn-str cache) "\n"
+  "`vs -Sdescribe`: the script's own keys for the options `o` (vs.main.clj/describe-text), then the vs runtime's facts;
+   printed without booting anything."
+  [ctx o]
+  (let [art (artifact ctx) v (:vsroot ctx)]
+    (str (clj/describe-text ctx o) "\n"
          " :artifact " (edn-str art) "\n :artifact-present " (if (fs/file? (path ctx art)) "true" "false") "\n"
-         " :core " (edn-str (core-path ctx)) "\n :wasmtime " (edn-str wm) "\n"
+         " :core " (edn-str (core-path ctx)) "\n :wasmtime " (edn-str (or (command-v ctx (or (env ctx "WASMTIME_BIN") "wasmtime")) "absent")) "\n"
          " :sister :unloaded\n :repl " (edn-str (str v "/src/repl/vs-repl")) "}\n")))
 
 ;; ── answers ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -306,7 +297,7 @@
 
 (defn- eval-form
   "cli_eval_form: `vs -e '<form>' [-q] [-- args…]` — the form, then -q, then `--` and the program's arguments."
-  [args]
+  [ctx args]
   (if (empty? args)
     (die "-e needs a form (`vs -e '(+ 1 2)'`)")
     (let [[form & more] args
@@ -316,6 +307,9 @@
           [a r] (parse (vec opts) [quiet-spec overflow-spec] {:long-overflow "-e: --long-overflow needs a mode (wrap or throw)"})
           ov (:long-overflow (:options r))]
       (cond
+        ;; clojure.main's own line: more init opts, a main opt or a script after the form
+        (and (seq opts) (or (contains? #{"-e" "--eval" "-i" "--init" "-m" "--main" "-r" "--repl" "--report" "-"} (first opts))
+                            (fs/file? (path ctx (first opts))))) nil
         a a
         (seq (:arguments r)) (die "-e takes one form and no program arguments (program arguments follow `--`)")
         (overflow-refusal "-e" ov) (overflow-refusal "-e" ov)
@@ -520,18 +514,30 @@
 
 (declare clj-script)
 
+(defn- clj-thrown
+  "clojure.main's answer to arguments it throws on before a program runs: the error's class and message, reported as a
+   run's own error is (vs.main.run)"
+  [class message]
+  {:do :thrown :verb "-M" :class class :message message})
+
+(defn- no-such-file [f] (clj-thrown 'java.io.FileNotFoundException (str f " (No such file or directory)")))
+
+(defn- clj-file
+  "the file clojure.main reads for the script or -i argument `v`: `@/x` and `@x` name a class path resource, any other a
+   path, here also a resource under the library roots (never eve's sources); nil when there is none"
+  [ctx v]
+  (let [at? (str/starts-with? v "@")
+        v (if at? (subs v (if (str/starts-with? v "@/") 2 1)) v)]
+    (if (and (not at?) (fs/file? (path ctx v)))
+      v
+      (when-not (str/starts-with? v "eve/")
+        (some (fn [r] (let [p (str r "/" v)] (when (fs/file? (path ctx p)) p)))
+              (compose/lib-roots (compose/context (:vsroot ctx) (:pwd ctx) (:env ctx))))))))
+
 (defn- clj-init-files
-  "clj_main's staging of the -i inits, in order: a file is read where it is, else under the library roots (never eve's sources); else it is no such resource. nil when every one is found."
+  "the error of the first -i file that is not there, or nil when every one is found"
   [ctx inits]
-  (some (fn [[k v]]
-          (when (= k :file)
-            (cond
-              (fs/file? (path ctx v)) nil
-              (str/starts-with? v "eve/") (die (str "-i: no such file or resource: " v))
-              (some (fn [r] (fs/file? (path ctx (str r "/" v))))
-                    (compose/lib-roots (compose/context (:vsroot ctx) (:pwd ctx) (:env ctx)))) nil
-              :else (die (str "-i: no such file or resource: " v)))))
-        inits))
+  (some (fn [[k v]] (when (and (= k :file) (nil? (clj-file ctx v))) (no-such-file v))) inits))
 
 (defn- clj-no-main
   "clj_main with no main-opt: with no init, the REPL; with inits, clojure.main's null-opt runs them and ends (no REPL).
@@ -566,33 +572,29 @@
     (let [[a & more] args]
       (cond
         (nil? a) (clj-no-main ctx inits)
-        (contains? #{"-e" "--eval"} a) (if (empty? more) (die "-e needs a form") (recur (rest more) (conj inits [:eval (first more)])))
-        (contains? #{"-i" "--init"} a) (if (empty? more) (die "-i needs a file") (recur (rest more) (conj inits [:file (first more)])))
+        (contains? #{"-e" "--eval"} a) (if (empty? more) (clj-thrown 'java.lang.NullPointerException "Cannot invoke \"String.length()\" because \"s\" is null") (recur (rest more) (conj inits [:eval (first more)])))
+        (contains? #{"-i" "--init"} a) (if (empty? more) (clj-thrown 'java.lang.NullPointerException nil) (recur (rest more) (conj inits [:file (first more)])))
         (= a "--report") (if (empty? more)
                            (die "--report needs a target (a file path, stderr or none)")
                            (recur (rest more) inits))
         (contains? #{"-m" "--main"} a) (if (empty? more)
-                                         (die "-m needs a namespace name")
+                                         (clj-thrown 'java.lang.IllegalArgumentException "no conversion to symbol")
                                          (or (clj-init-files ctx inits)
                                              {:do :clj :verb "-m" :main-ns (first more) :args (vec (rest more)) :inits inits}))
         (contains? #{"-r" "--repl"} a)
-        (cond
-          (seq more) (die "program arguments after -r cannot be bound: a REPL session's *command-line-args* has no channel from the shell (the engine's argv is fixed by vs/repl/engine.py) — refused rather than dropped")
-          (seq inits) (die "-e/-i inits before -r cannot be honored: a REPL session cannot inherit one-shot init state in this build — refused rather than silently dropped (run them as a script, or load them at the prompt)")
-          :else (repl ctx))
-        (contains? #{"-h" "--help" "-?"} a) {:exit 0 :out usage-text}
+        (or (clj-init-files ctx inits) (cond-> (repl ctx) (seq inits) (assoc :inits inits) (seq more) (assoc :args (vec more))))
+        (contains? #{"-h" "--help" "-?"} a) {:exit 0 :out (str (str/join "\n" help/clojure-main-lines) "\n")}
         (= a "--") (if (seq more) (clj-script ctx (first more) (vec (rest more)) inits) (clj-no-main ctx inits))
         (= a "-") (or (clj-init-files ctx inits) {:do :clj :verb "-M -" :inits inits :args (vec more)})
-        (str/starts-with? a "-") (unknown-option a)
         :else (clj-script ctx a (vec more) inits)))))
 
 (defn- clj-script
   "clj_main's script main-opt: a file that exists (.clj, .cljc, .vs, or any name, as clojure.main loads it), run with
    its arguments after the inits."
   [ctx main pargs inits]
-  (if (fs/file? (path ctx main))
-    (or (clj-init-files ctx inits) {:do :clj :verb "-M" :file main :args pargs :inits inits})
-    (die (str "no such program file: " main))))
+  (if-let [f (clj-file ctx main)]
+    (or (clj-init-files ctx inits) {:do :clj :verb "-M" :file f :args pargs :inits inits})
+    (no-such-file main)))
 
 (defn- clj-verb
   "the Clojure CLI's command line (vs.main.clj/parse, the script's own option loop): an answer; clojure.main's arguments
@@ -606,23 +608,25 @@
     (cond
       (:exit o) o
       (:help o) {:exit 0 :out usage-text}
-      (:describe o) {:exit 0 :out (describe-edn ctx)}
+      (:describe o) {:exit 0 :out (str (when (:verbose o) (clj/verbose-text ctx o)) (describe-edn ctx o))}
       :else (cond-> (if (and plain? (not-any? (fn [a] (or (= a "-m") (= a "--main"))) (:args o)))
                       (let [q (clj-main ctx (:args o)) ps (clj/java-props o nil)]
-                        (cond-> q (and (:do q) (not= ps "")) (assoc :java-props ps)))
+                        (cond-> q
+                          (and (:do q) (not= ps "")) (assoc :java-props ps)
+                          (and (= :repl (:mode o)) (seq (:args o))) (assoc :warn (clj/implicit-main-warning o))))
                       {:do :clojure :verb "clojure" :o o :plan clj-main})
-              (:verbose o) (assoc :verbose (describe-edn ctx))))))
+              (:verbose o) (assoc :verbose (clj/verbose-text ctx o))))))
 
 ;; ── the verb table (cli_entry) ───────────────────────────────────────────────────────────────────────────────────────
 
 (def clj-spellings
-  "The words that route to the clj grammar (cli_entry): a clj-opt or exec-opt spelling, a main-opt spelling, `--`
+  "The whole words that route to the clj grammar (cli_entry), beside its prefixes (clj-word?): a main-opt spelling, `--`
    and a bare `-`."
-  #{"-M" "-X" "-T" "-A" "-P" "-m" "--main" "-i" "--init" "-r" "--repl" "--report" "-" "--"})
+  #{"-version" "-P" "-m" "--main" "-i" "--init" "-r" "--repl" "--report" "-" "--"})
 
 (defn- clj-word? [w]
   (or (contains? clj-spellings w)
-      (some (fn [p] (str/starts-with? w p)) ["-S" "-M:" "-X:" "-T:" "-A:" "-J"])))
+      (some (fn [p] (str/starts-with? w p)) ["-S" "-M" "-X" "-T" "-A" "-J" "-R" "-C" "-O"])))
 
 (defn plan
   "What `vs <argv…>` does, as data (cli_entry): {:exit n} with :out or :err for an answer the front gives itself, or
@@ -635,7 +639,7 @@
       (contains? #{"-h" "--help" "-?"} verb) {:exit 0 :out usage-text}
       (contains? #{"-V" "--version"} verb) {:exit 0 :out (str "vs " (version ctx) "\n")}
       (contains? #{"-q" "--quiet"} verb) (plan ctx args)
-      (contains? #{"-e" "--eval"} verb) (eval-form args)
+      (contains? #{"-e" "--eval"} verb) (or (eval-form ctx args) (clj-verb ctx argv))
       (contains? #{"run" "eval" "count"} verb) (file-verb ctx verb args)
       (= verb "compile") (compile-verb ctx args)
       (= verb "detranspile") ((module-verb ctx "detranspile" detranspile-specs {:out "detranspile: -o needs a path"}
@@ -699,11 +703,12 @@
       :else (die (str "unknown verb '" verb "' (see `vs --help`)")))))
 
 (defn main
-  "Prints the plan of `vs <argv…>` — its :out on stdout, -Sverbose's describe and its :err line on stderr — and
+  "Prints the plan of `vs <argv…>` — -Sverbose's lines and its :out on stdout, its :warn and :err lines on stderr — and
    answers its exit code."
   [ctx argv]
   (let [p (plan ctx (vec argv))]
-    (when-let [v (:verbose p)] (binding [*out* *err*] (print v) (flush)))
+    (when-let [v (:verbose p)] (print v) (flush))
+    (when-let [w (:warn p)] (binding [*out* *err*] (println w) (flush)))
     (if (:do p)
       ;; :env-names — the variables this front reads — for what a run keeps for the launcher (vs.main.run's THE REPL
       ;; ENTRY names each one's value, an unset one empty)

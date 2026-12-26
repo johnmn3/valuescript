@@ -73,19 +73,29 @@
         hit))
     (f)))
 
+(declare read-key)
+
+(defn scan-home
+  "The folder THE SCAN CACHE is under, or nil without a home for caches in the environment (then nothing is kept).
+   scan-v2: <cache>/vs/java-scan, the folder before 2026-12-26, was keyed without read-key and is not read."
+  [ctx]
+  (let [h (env ctx "HOME") x (env ctx "XDG_CACHE_HOME")]
+    (cond x (str x "/vs/scan-v2") (and h (not= h "")) (str h "/.cache/vs/scan-v2"))))
+
 (defn disk-lines
   "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
-   and version: bump it with any change to the scan) keyed by the file's path and stat signature — THE SCAN CACHE
+   and version: bump it with any change to the scan) keyed by the file's path, stat signature and read-key — THE SCAN CACHE
    (vs.main.java's scans, alias-libs, default-libs, java-tables) for every scan of one file's text: a file is scanned again only when it changed. VS_JAVA_SCAN_CACHE=0
    turns it off. MEASURED before (2026-12-19, gdb samples of the front, THE INCREMENTAL RUN's second launch of a
    two-line program): ~40 s a launch before its session in these scans of the Java prelude's shims — the served
    stream's decision composes the program with the stream off, so every shim file was scanned again on every launch"
   [ctx kind file f]
   (let [p (fs/absolute (:pwd ctx) file)
-        sig (when-not (= "0" (env ctx "VS_JAVA_SCAN_CACHE")) (fs/stat-sig p))
-        d (str (or (env ctx "XDG_CACHE_HOME") (str (or (env ctx "HOME") "") "/.cache")) "/vs/java-scan/" kind)
+        home (scan-home ctx)
+        sig (when (and home (not= "0" (env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
+        d (str home "/" kind)
         cf (str d "/" (str/replace p "/" "%"))
-        head (str kind " " sig)
+        head (str kind " " sig (read-key ctx file))
         t (when sig (fs/read-text cf))
         i (if t (.indexOf t "\n") -1)]
     (if (and (pos? i) (= (.slice t 0 i) head))
@@ -317,17 +327,21 @@
    (vs.main.read/top-level-requires), then vs.wasm.cabi when its code holds a :require-wit clause. [] for a file that
    cannot be read. (The bash prints an empty first line when the ns form names nothing; `ns-requires-lines` keeps it.)"
   [ctx file]
-  (memo ctx [:ns-requires file]
+  (memo ctx [:ns-requires file (= (path ctx file) (:report-of ctx))]
         (fn []
           (let [dl (read-dialect ctx file)
                 a (path ctx file)
                 kf (requires-kept-file ctx a)
                 sig (when kf (fs/stat-sig a))
-                head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl (core-surface-key ctx)))
+                head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl (read-key ctx file)))
                 kept (when head (requires-kept (fs/read-text kf) head))]
             (or kept
                 (let [src (or (read-source ctx file) "")
                       py (rd/requires src dl)
+                      ;; the reporter first (core-surface-text requires it last, after the names): an error in a library's
+                      ;; own top-level form is reported too. MEASURED before (2026-12-26, `vs -M y.clj`, y requiring an x
+                      ;; whose last form divides by zero): "RUN-TRIP form 9583 throw #error {…}"
+                      py (if (= a (:report-of ctx)) (vec (sort-by (fn [n] (if (= n "vs.cohost.report") 0 1)) py)) py)
                       ans [py
                            (rd/distinct-strings
                             (concat py
@@ -520,14 +534,13 @@
                           (str/split (str (or (fs/read-text (str (:vsroot ctx) "/toolchain/eve-closure.txt")) "") "\n"
                                           (or (fs/read-text (str (:vsroot ctx) "/toolchain/cohost-closure.txt")) "")) #"\n"))))))
 
-(defn core-surface?
-  "Is the file `p` on THE DEFAULT CORE's surface (see above)."
+(defn- surface-file?
+  "Is the file `p` one THE DEFAULT CORE's surface takes, whichever core this run is on."
   [ctx p]
   (let [f (program-source ctx (fs/abs-file (:pwd ctx) p))
         v (:vsroot ctx)
         under (fn [d] (str/starts-with? f (str v "/" d)))]
-    (and (core-surface-on? ctx)
-         (or (str/ends-with? f ".vs") (str/ends-with? f ".clj") (str/ends-with? f ".cljc"))
+    (and (or (str/ends-with? f ".vs") (str/ends-with? f ".clj") (str/ends-with? f ".cljc"))
          (not (under "vendor/eve/"))
          (or (not (under "vendor/cohost/")) (under "vendor/cohost/resources/")) (not (under "vendor/cohost-core/"))
          ;; the language's own tree (<vsroot>/src: THE JAVA PRELUDE's files, vs.main.java/java-libs, and the compiler's)
@@ -537,6 +550,24 @@
          ;; (E 5 2234). The front (src/vs/main, src/vs/toolchain: K6 Stage 2) keeps its reading.
          (or (not (under "src/")) (under "src/vs/main/") (under "src/vs/toolchain/"))
          (not (contains? (served-closure ctx) f)))))
+
+(defn core-surface?
+  "Is the file `p` on THE DEFAULT CORE's surface (see above)."
+  [ctx p]
+  (and (core-surface-on? ctx) (surface-file? ctx p)))
+
+(defn read-key
+  "What the text read-source answers for `p` depends on beside the file itself, for a scan of that text kept on disk: on
+   the surface, the front (it writes the clause), the emitted core (its publics are the clause) and, for the one file
+   :report-of names, that it carries what writes its error down; \" own\" for a file that is off it because this run is on
+   VS's own core; \"\" for a file never on it. MEASURED before (2026-12-26): kept
+   by the file alone, the scan of a program read on the default core was taken for its text on VS's own, and vs.interop
+   (59 KB) was compiled in front of a program that names no Java"
+  [ctx p]
+  (cond (not (surface-file? ctx p)) ""
+        (core-surface-on? ctx) (str " " (if (env ctx "VS_FRONT") (front-sig ctx) "-")
+                                    (core-surface-key (if (= (path ctx p) (:report-of ctx)) ctx (dissoc ctx :report-of))))
+        :else " own"))
 
 (defn core-surface-text
   "The text `t` of the file `p` as THE DEFAULT CORE reads it: on the surface, `t` with cohost.core's publics referred
@@ -851,12 +882,24 @@
         (str (if (seq named) (str "(declare " (str/join " " named) ")\n") "")
              (str/join multi))))))
 
-(defn lang-ns-src?
-  "Does the `(ns …)` form of `src` carry `{:vs/lang true}` outside its strings — a LANGUAGE namespace (analyzer_scope.vs
-   nsc-lang?), whose declares register names for analysis only (analyzer.vs vs-declare-lang)."
+(defn- ns-form-code
+  "the `(ns …)` form of `src` without its strings (ns-form-src drops its comments), or nil"
   [src]
-  (let [nsf (rd/ns-form-src src)]
-    (boolean (and (seq nsf) (str/includes? (str/replace (str/join "\n" nsf) #"\"([^\"\\]|\\.)*\"" "") "{:vs/lang true}")))))
+  (let [nsf (rd/ns-form-src src)] (when (seq nsf) (str/replace (str/join "\n" nsf) #"\"([^\"\\]|\\.)*\"" ""))))
+
+(defn lang-ns-src?
+  "Does the `(ns …)` form of `src` carry `:vs/lang true`, alone in its map or among other keys — a LANGUAGE namespace
+   (analyzer_scope.vs nsc-lang?), whose declares register names for analysis only (analyzer.vs vs-declare-lang)."
+  [src]
+  (boolean (when-let [c (ns-form-code src)] (re-find #"[ \t\r\n,{]:vs/lang[ \t\r\n,]+true[ \t\r\n,}]" c))))
+
+(defn lang-attr
+  "the attribute map a LANGUAGE namespace's carried `(ns …)` line takes from `src`: the marker, and the number mode's
+   switch when the source has it — its value defs and multi-arity copies are compiled under that line, in the program"
+  [src]
+  (if (re-find #"[ \t\r\n,{]:vs/user-values[ \t\r\n,]+true[ \t\r\n,}]" (or (ns-form-code src) ""))
+    "{:vs/lang true :vs/user-values true}"
+    "{:vs/lang true}"))
 
 (defn- carried-step
   "carried_chain's walk of the source `f` over [seen out]: each namespace it requires that the artifact carries and
@@ -898,7 +941,7 @@
                 p (nth e 1)
                 src (or (read-source ctx p) "")
                 lang? (memo ctx [:lang-ns p] (fn [] (lang-ns-src? src)))]
-            (str "(ns " ns (if lang? " {:vs/lang true}" "") ")\n"
+            (str "(ns " ns (if lang? (str " " (lang-attr src)) "") ")\n"
                  (memo ctx [:top-level-defs p] (fn [] (top-level-defs src lang?)))
                  (if lang? (memo ctx [:multi-arity p] (fn [] (multi-arity-carry src))) ""))))
         (carried-chain ctx file))))

@@ -147,7 +147,7 @@
 ;; launch decides as before. MEASURED before (2026-12-20 7:57 AM ET, usermanager at a0ba3842b82, its link kept): the
 ;; second launch answered on 8080 after 44 s, of it ~22 s the front deciding again (two composes 6.4 s, the stream
 ;; choice ~4 s, the link's key over every form ~7 s) before the kept threads module ran.
-(defn- launch-file
+(defn launch-file
   "THE LAUNCH's record for `abs`: <cache>/vs/run-launch/<key>, the key the launcher looked for and handed over
    (VS_RUN_LAUNCH_AT: `<key> <workers> <file>`, aot/vs.c run_fast) when it is this file's at these workers; else (no
    launcher in front, or a host whose launcher keeps none) a sha16 of the file, the workers, the tree and the variables
@@ -159,9 +159,15 @@
                                    (not= k "VS_RUN_LAUNCH_AT")
                                    (or (str/starts-with? k "VS_") (str/starts-with? k "XDG_") (= k "HOME") (= k "TMPDIR")))
                           (str k "=" v)))
-                      (:env ctx)))]
+                      (:env ctx)))
+        ;; a reported run's module carries vs.cohost.report, whose frame only a reported run takes out: `vs run x.vs` and
+        ;; `vs -M x.vs` never serve each other's
+        e (if (:report ctx) (conj (vec e) "reported") e)
+        ;; `--long-overflow throw` is another program of the same file (its launch is never the launcher's: aot/vs.c
+        ;; run_fast takes a file alone)
+        e (if (= "throw" (:long-overflow ctx)) (conj (vec e) "long-overflow throw") e)]
     (str (b/cache-home ctx) "/vs/run-launch/"
-         (if (and at (= w (str workers)) (= f abs))
+         (if (and at (not (:report ctx)) (= w (str workers)) (= f abs))
            at
            (.slice (ses/sha (str "vs-run-launch 2\n" abs "\n" workers "\n" (:vsroot ctx) "\n" (str/join "\n" e))) 0 16)))))
 
@@ -240,6 +246,72 @@
   [ctx abs]
   (c/core-surface-text ctx abs (or (fs/read-text abs) "")))
 
+(defn- shown-path
+  "the file `f` as clojure.main names a source: under a library root its path there, else under the working directory"
+  [ctx f]
+  (let [f (b/path ctx f)
+        under (fn [r] (let [r (str (b/path ctx r) "/")] (when (str/starts-with? f r) (subs f (count r)))))]
+    (or (some under (c/lib-roots ctx)) (under (:pwd ctx)) f)))
+
+(defn- not-compiled
+  "a run of `file` whose compile `c` ({:exit :log}) failed. A reported run's error is the compile's, as clojure.main
+   reports it (clj/compile-error), and what the compile's session wrote goes to <cache>/vs/compile-error.log; any other
+   run prints the log. MEASURED before (2026-12-25): `vs -M -e '(+ 1 undefined-sym)'` printed the session's rows, about
+   12,000 lines"
+  [ctx cctx file c]
+  (if-not (:report ctx)
+    (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
+    (let [log (or (:log c) "") f (str (b/cache-home ctx) "/vs/compile-error.log")
+          sources (concat (:sources ctx)
+                          (map (fn [p] {:name (shown-path cctx p) :text (fs/read-text (b/path cctx p))}) (c/lib-chain cctx (b/path cctx file))))]
+      (fs/mkdirs (fs/dirname f))
+      (fs/write-file f log)
+      (if-let [t (clj/compile-error log sources)]
+        (reset! (:report ctx) t)
+        (b/err! ctx (str (str/join (map (fn [l] (str l "\n")) (filter (fn [l] (str/starts-with? l "vs: ")) (str/split-lines log))))
+                         "vs: the compile's log is " f "\n")))
+      {:exit 1 :out ""})))
+
+(def ^:private names-forms
+  "the top-level forms that say what a name means, beside the definitions"
+  ["(ns" "(require" "(use" "(refer" "(refer-clojure" "(alias" "(import" "(in-ns"])
+
+(defn meanings
+  "what the names in each unit's definitions mean, as far as the unit's own text and the core say it: {logical mark}. A
+   unit is {:logical :ns :forms}, its text as the compose reads it. A mark is of the core, of the unit's ns form with
+   the requires this front wrote into it, of its other top-level require, use, refer, alias and import forms, and, when
+   one of them takes every name of a namespace (:refer :all, use), of all the names the units define. The reporter's
+   require (vs.cohost.report, compose.vs) names nothing and is left out: `vs run x.vs` and `vs -M x.vs` share records"
+  [ctx units]
+  (let [core (c/core-surface-key (dissoc ctx :report-of))
+        head? (fn [f h] (and (str/starts-with? f h) (> (.-length f) (.-length h)) (contains? #{32 9 10 12 13 41} (.charCodeAt f (.-length h)))))
+        every (delay (str/join "\n" (sort (keep (fn [[n f]] (when-let [d (ses/def-head f)] (str n "/" d)))
+                                                (mapcat (fn [u] (map (fn [f] [(:ns u) f]) (:forms u))) units)))))]
+    (into {} (map (fn [u]
+                    (let [t (str/join "\n" (filter (fn [f] (some (fn [h] (head? f h)) names-forms)) (map str/triml (:forms u))))
+                          t (str/replace t " [vs.cohost.report]" "")]
+                      [(:logical u) (ses/sha (str core "\n" t (when (some (fn [x] (str/includes? t x)) [":all" "(:use" "(use"]) (str "\n" @every))))]))
+                  units))))
+
+(defn meaning-check!
+  "The records of every unit whose mark (meanings) is not the one they were compiled under are removed, and the marks
+   kept beside them (<rd>/meanings, `<mark> <logical>` lines). A record is reused by its form's text and by the records it
+   was built against (ses/partition-set); neither says that a name in it now means something else. Removed first, the
+   marks written after, so a launch stopped between leaves records of the marks that stand. A whole file's definitions
+   are compiled again, and those built against them. MEASURED before (2026-12-26): a program run on the default core, then
+   unchanged on VS's own, was refused with the first run's records in it (`E 7 230 … cohost.core/merge`)"
+  [ctx rd rec units]
+  (let [f (str rd "/meanings")
+        old (into {} (keep (fn [l] (let [i (.indexOf l " ")] (when (pos? i) [(subs l (inc i)) (subs l 0 i)])))
+                           (str/split-lines (or (fs/read-text f) ""))))
+        now (meanings ctx units)
+        moved (filterv (fn [u] (not= (get old (:logical u)) (get now (:logical u)))) units)]
+    (when (seq moved)
+      (doseq [u moved] (fs/rm-rf (str rec "/" (ses/esc (:ns u)))))
+      (when (fs/write-file (str f ".tmp") (str/join (map (fn [[l m]] (str m " " l "\n")) (sort-by first (merge old now)))))
+        (fs/rename (str f ".tmp") f)))
+    (mapv :logical moved)))
+
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
    file that is not .vs, a program whose prelude is more than its libraries, VS_RUN_SESSION=0): the caller runs it
@@ -299,6 +371,9 @@
             ;; A PROGRAM NO SESSION HOLDS (below): its records are not read — the whole compile links it from source
             unfit (str rd "/session.unfit")
             unfit? (fs/file? unfit)
+            _ (when-not unfit?
+                (meaning-check! ctx rd rec (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
+                                                 {:logical logical :ns nsn :forms forms})))
             p0 (when-not unfit? (part))
             spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
                              (:fresh p0)))
@@ -408,7 +483,7 @@
                 (and (not= 0 (:exit c)) (slab? (:log c)))
                 (do (fs/write-file unfit "the compile's session ran out of the slab\n")
                     (whole!))
-                (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
+                (not= 0 (:exit c)) (not-compiled ctx cctx file c)
                 (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
                 (do (b/err! ctx (:log c))
                     (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
@@ -473,56 +548,62 @@
     (try (f t) (finally (fs/rm-rf t)))))
 
 (defn clj-map-rc
-  "clj_map_rc: a vs-table exit code to cohost's table for a clj-shaped run — 3 4 65 66 75 77 134 fold to 1."
-  [rc]
-  (if (contains? #{3 4 65 66 75 77 134} rc) 1 rc))
+  "a clj-shaped run's exit code, of run-program's {:exit :ran}: the program's own (:ran, mesh-exec's), as it is; what `vs`
+   itself ended the run with (its own table: no compiler, a refused compile, a crashed runtime), folded to 1.
+   MEASURED before (2026-12-25): told apart by the number alone, `(System/exit 3)` in a `vs -M` run exited 1"
+  [{:keys [exit ran]}]
+  (if (and (not ran) (contains? #{3 4 65 66 71 75 77 134} exit)) 1 exit))
 
 (defn- read-stdin
   "The front's stdin, whole (wasi/fd-read until its end)."
   []
   (loop [acc []] (if-let [b (wasi/fd-read 0 65536)] (recur (conj acc b)) (str/join acc))))
 
+(defn- init-file
+  "the file -i `v` names: where it is, else under the library roots (an @ or @/ before it names a class path's file)"
+  [ctx v]
+  (let [v (if (str/starts-with? v "@") (subs v (if (str/starts-with? v "@/") 2 1)) v)]
+    (some (fn [f] (when (fs/file? (b/path ctx f)) f)) (cons v (map (fn [r] (str r "/" v)) (c/lib-roots ctx))))))
+
+(defn- own-sources
+  "the texts a clj-shaped run's program is made of, in their order ({:name :text :own true}, not-compiled's :sources), read
+   when they are asked for: its -e texts (:eval) and stdin, which have no name, its -i files and its script"
+  [ctx inits main stdin?]
+  (let [here (fn [f] (let [d (str (:pwd ctx) "/") p (b/path ctx f)] (if (str/starts-with? p d) (subs p (count d)) p)))
+        source (fn [f name] {:name name :text (fs/read-text (b/path ctx f)) :own true})]
+    (concat (map (fn [[k v]] (if (= k :eval) {:text v :own true :eval true} (let [f (init-file ctx v)] (source f (here f))))) inits)
+            (map (fn [f] (source f (when-not stdin? (here f)))) (when main [main])))))
+
 (defn- stage-inits
-  "clj_main's staging of the init opts in front of the main: each -e form through eval_source, each -i file's text
-   (found where it is, else under the library roots); the text."
-  [ctx inits rend]
+  "clj_main's staging of the init opts in front of the main: each -e's forms, printed as clojure.main prints them
+   (vs.main.read/printed-forms), each -i file's text (found where it is, else under the library roots); the text."
+  [ctx inits]
   (str/join
    (map (fn [[k v]]
           (if (= k :eval)
-            (eval-source (str v "\n") rend)
-            (cond
-              (fs/file? (b/path ctx v)) (fs/read-text (b/path ctx v))
-              (str/starts-with? v "eve/") (die (str "-i: no such file or resource: " v) 2)
-              :else (if-let [r (some (fn [r] (when (fs/file? (b/path ctx (str r "/" v))) (str r "/" v))) (c/lib-roots ctx))]
-                      (fs/read-text (b/path ctx r))
-                      (die (str "-i: no such file or resource: " v) 2)))))
+            (rd/printed-forms v)
+            (str (fs/read-text (b/path ctx (init-file ctx v))) "\n")))
         inits)))
 
 (defn clj-run
-  "clj_main's runs: -e inits alone (one program through the eval path, -e's printing), or a script / stdin main-opt
-   with its inits staged in front of it (run_program, the program's arguments bound); clj_map_rc's exit code."
+  "clj_main's runs: a script / stdin main-opt, or none, with its inits staged in front of it (run_program, the program's
+   arguments bound); clj_map_rc's exit code."
   [ctx p]
-  (let [rend (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")
-        inits (:inits p)]
+  (let [inits (:inits p)]
     (clj-map-rc
-     (cond
-       (= (:verb p) "-M -e")
-       (with-scratch ctx "vs-clj-e"
-         (fn [t] (fs/write-file (str t "/e.vs") (str/join (map (fn [[_ v]] (str v "\n")) inits)))
-           (run-eval-file-bb ctx (str t "/e.vs") [])))
-       :else
-       (with-scratch ctx "vs-clj"
-         (fn [t]
-           (let [stdin? (= (:verb p) "-M -")
-                 main (if stdin? (str t "/stdin.vs") (:file p))
-                 ctx (if (or stdin? (nil? main)) (assoc-in ctx [:env "VS_SOURCE_DIR"] (:pwd ctx)) ctx)]
-             (when stdin? (fs/write-file main (read-stdin)))
-             (if (and main (empty? inits))
-               (:exit (run-program ctx main :run (:args p) false))
-               (let [prog (str t "/prog.vs")
-                     ctx (if (or stdin? (nil? main)) ctx (assoc-in ctx [:env "VS_SOURCE_DIR"] (fs/cd-pwd (:pwd ctx) (fs/dirname main))))]
-                 (fs/write-file prog (str (stage-inits ctx inits rend) (when main (fs/read-text (b/path ctx main)))))
-                 (:exit (run-program ctx prog :run (:args p) false)))))))))))
+     (with-scratch ctx "vs-clj"
+       (fn [t]
+         (let [stdin? (= (:verb p) "-M -")
+               main (if stdin? (str t "/stdin.vs") (:file p))
+               ctx (assoc ctx :sources (own-sources ctx inits main stdin?))
+               ctx (if (or stdin? (nil? main)) (assoc-in ctx [:env "VS_SOURCE_DIR"] (:pwd ctx)) ctx)]
+           (when stdin? (fs/write-file main (read-stdin)))
+           (if (and main (empty? inits))
+             (run-program ctx main :run (:args p) false)
+             (let [prog (str t "/prog.vs")
+                   ctx (if (or stdin? (nil? main)) ctx (assoc-in ctx [:env "VS_SOURCE_DIR"] (fs/cd-pwd (:pwd ctx) (fs/dirname main))))]
+               (fs/write-file prog (str (stage-inits ctx inits) (when main (fs/read-text (b/path ctx main)))))
+               (run-program ctx prog :run (:args p) false)))))))))
 
 ;; ── the Clojure CLI's runs (vs.main.clj) ────────────────────────────────────
 
@@ -571,41 +652,80 @@
 (defn- generated
   "a run of the generated program `text` (kept-program) with `args`; clj_map_rc's exit code"
   [ctx r text args]
-  (clj-map-rc (:exit (run-program ctx (kept-program ctx r text) :run args false))))
+  (clj-map-rc (run-program ctx (kept-program ctx r text) :run args false)))
 
 (defn- pprint-run
-  "`v` printed by clojure.pprint, by a program of its own: on stdout, or to `opts`'s :file"
+  "`v` as clojure.pprint prints it (vs.main.clj/pretty): on stdout, or to `opts`'s :file"
   [ctx v opts]
-  (let [rc (generated (dissoc ctx :report :report-of) nil clj/pprint-program [(binding [*print-namespace-maps* false] (pr-str v)) (pr-str (or opts {}))])]
-    (when-not (= 0 rc) (die "cannot print the result (clojure.pprint)" rc))))
+  (let [s (clj/pretty v opts)]
+    (if-let [f (:file opts)]
+      (when-not (fs/write-file (b/path ctx f) s) (die (str "cannot write " f) 1))
+      (b/out! ctx s))))
+
+(defn- report!
+  "clojure.main's report of an error (clj/error-report's [message report]): on stderr the message, and where the whole
+   report was written (`target` \"file\"), or the report itself (any other word, as clojure.main has it)"
+  [ctx target [message report]]
+  (if (= target "file")
+    (let [file (str (b/tmpdir ctx) "/clojure-" (fs/unique) ".edn")]
+      (pprint-run ctx report {:file file})
+      (b/errln! ctx (str message "\nFull report at:\n" file)))
+    (b/errln! ctx (str (clj/pretty report nil) "\n" message))))
+
+(defn- thrown
+  "a run clojure.main ends before a program does (its plan's :class and :message), reported to `target`: exit 1"
+  [ctx target {:keys [class message]}]
+  (when-not (= target "none") (report! ctx target (clj/error-report (clj/thrown-text class message))))
+  1)
 
 (defn- reported
-  "(run ctx) — a generated program's — with clojure.main's report of the error that ended it: on stderr the message, and
-   where the whole report was written (`target` \"file\"), or the report itself (\"stderr\"); nothing for \"none\""
+  "(run ctx) — a generated program's — with clojure.main's report of the error that ended it (report!); nothing for
+   \"none\""
   [ctx target run]
-  (let [slots (map (fn [k] (str (b/tmpdir ctx) "/vs-clj-report." k)) (concat (range 8) [(fs/unique)]))
-        ;; its folder is one of a few names, taken while the run lasts: the property is in the run's environment, which THE BOOT
-        ;; SNAPSHOT is kept by, so a new name a run would keep a snapshot a run
-        dir (or (some (fn [d] (when (fs/mkdir d) d)) slots) (die "no scratch directory" 1))
-        at (str dir "/report")]
-    (try
-      (let [rc (run (assoc ctx :report true :java-props (str (or (:java-props ctx) "") "\nvs.clj.report=" at)))
-            text (when-not (= target "none") (fs/read-text at))]
-        (when text
-          (let [[message report] (clj/error-report text)
-                file (str (b/tmpdir ctx) "/clojure-" (fs/unique) ".edn")]
-            (pprint-run ctx report {:file file})
-            (if (= target "file")
-              (b/errln! ctx (str message "\nFull report at:\n" file))
-              (do (b/errln! ctx (str (fs/read-text file) "\n" message)) (fs/unlink file)))))
-        rc)
-      (finally (fs/rm-rf dir)))))
+  (let [said (atom nil)   ; run-teeing's: the frame vs.cohost.report left on the program's stderr
+        rc (try (run (assoc ctx :report said))
+                (catch :default e
+                  (if-let [x (:vs.main/exit (ex-data e))]
+                    (do (b/errln! ctx (ex-message e)) (clj-map-rc {:exit x}))
+                    (throw e))))]
+    ;; a run that ends 1 with no frame said why itself (vs.cohost.report own-words), or called exit. A frame that is no
+    ;; report, or whose run did not end as an uncaught error does, is the program's own text: printed as it is
+    (when-let [text @said]
+      (if-let [r (when (= rc 1) (try (clj/error-report text) (catch :default _ nil)))]
+        (when-not (= target "none") (report! ctx target r))
+        (b/err! ctx (str clj/report-opens text clj/report-closes))))
+    rc))
+
+(defn- target-of [ctx q] (clj/report-target (:report q) (:java-props ctx) (:env ctx)))
 
 (defn- clj-reported
   "clj-run's script, stdin, -i files or -e forms, with clojure.main's report of the error that ended it"
   [ctx q]
   (let [ctx (cond-> ctx (:java-props q) (assoc :java-props (:java-props q)))]
-    (reported ctx (clj/report-target (:report q) (:java-props ctx) (:env ctx)) (fn [ctx] (clj-run ctx q)))))
+    (if (= :thrown (:do q))
+      (thrown ctx (target-of ctx q) q)
+      (reported ctx (target-of ctx q) (fn [ctx] (clj-run ctx q))))))
+
+(defn- on-path?
+  "is the namespace `n` one a program of this run can require: a source on its class path or the library roots, or one
+   the core carries. The working folder's own deps.edn is not asked: its :paths are on the class path already, unless a
+   tool run took them off (MEASURED before, 2026-12-25: `-T:tl go` compiled the project's demo.main; `clojure` answers
+   \"Namespace could not be found on classpath: demo.main\")"
+  [ctx n]
+  (or (= n "clojure.core")
+      (some? (c/lib-path (update (assoc ctx :pwd (:vsroot ctx)) :env dissoc "VS_SOURCE_DIR") n))
+      (let [ctx (b/table-ctx ctx)] (or (c/art-has-ns? ctx n) (c/core-serves-ns? ctx n)))))
+
+(defn- main-ns-run
+  "`-m n`: its -i and -e first, then n's -main"
+  [ctx r q]
+  (let [n (:main-ns q) f (str/replace (str/replace n "-" "_") "." "/")]
+    (if (on-path? ctx n)
+      (reported ctx (target-of ctx q) (fn [ctx] (generated ctx r (str (stage-inits ctx (:inits q)) (clj/main-program n)) (:args q))))
+      (thrown ctx (target-of ctx q)
+              {:class 'java.io.FileNotFoundException
+               :message (str "Could not locate " f "__init.class, " f ".clj or " f ".cljc on classpath."
+                             (when (str/includes? n "-") " Please check that namespaces with dashes use underscores in the Clojure file name."))}))))
 
 (defn- class-path-run
   "a run over its class path: what the options print of it, a function (-X, -T), a program (-M), or the REPL"
@@ -624,19 +744,20 @@
       (let [c (clj/exec-call o r stdin)]
         (if (:error c)
           (do (b/errln! ctx (:error c)) 1)
-          (reported (roots-ctx ctx (:roots r)) (clj/report-target nil (:java-props ctx) (:env ctx))
-                    (fn [ctx] (generated ctx r (clj/exec-program (:fn c)) [(pr-str (:args c)) (pr-str (:nss c))])))))
+          (let [ctx (roots-ctx ctx (:roots r)) n (namespace (:fn c))]
+            (if (on-path? ctx n)
+              (reported ctx (target-of ctx nil)
+                        (fn [ctx] (generated ctx r (clj/exec-program (:fn c)) [(pr-str (:args c)) (pr-str (:nss c))])))
+              (do (b/errln! ctx (str "Namespace could not be found on classpath: " n)) 1)))))
       :else
       (let [args (clj/main-args o r)
             ctx (roots-ctx ctx (:roots r))]
         (when (and (= :repl (:mode o)) (seq (:args o)))
-          (b/errln! ctx (str "WARNING: Implicit use of clojure.main with options is deprecated, use -M " (str/join " " (:args o)))))
+          (b/errln! ctx (clj/implicit-main-warning o)))
         (let [q ((:plan p) ctx args)]
-          (cond (:exit q) (do (when (:out q) (b/out! ctx (:out q))) (when (:err q) (b/err! ctx (:err q))) (:exit q))
-                (= :repl (:do q)) (repl-run ctx)
-                (:main-ns q) (reported ctx (clj/report-target (:report q) (:java-props ctx) (:env ctx))
-                                       (fn [ctx] (generated ctx r (str (stage-inits ctx (:inits q) (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) ""))
-                                                                       (clj/main-program (:main-ns q))) (:args q))))
+          (cond (:exit q) (do (when (:out q) (b/out! ctx (:out q))) (when (:err q) (b/errln! ctx (:err q))) (:exit q))
+                (= :repl (:do q)) (repl-run ctx (assoc q :roots true))
+                (:main-ns q) (main-ns-run ctx r q)
                 :else (clj-reported ctx q)))))))
 
 (defn clojure-run
@@ -882,13 +1003,19 @@
 
 (defn- run-teeing
   "Runs `argv` with stdin and stdout the front's and its stderr streamed to the front's stderr as it comes and kept in
-   `err-file` (the bash's `2> >(tee <file> >&2)`); its exit code."
+   `err-file` (the bash's `2> >(tee <file> >&2)`); its exit code. A reported run's frame is not streamed: it goes to the
+   atom ctx's :report is (clj/report-split)."
   [ctx argv env-over err-file]
   (let [ph (h/proc-open argv {:in :inherit :out :inherit :err :pipe :env env-over})]
     (fs/write-file err-file "")
-    (loop []
-      (when-let [chunk (h/net-read (:err ph) 65536 :text)]
-        (b/err! ctx chunk) (fs/append-file err-file chunk) (recur)))
+    (loop [held ""]
+      (if-let [chunk (h/net-read (:err ph) 65536 :text)]
+        (let [[now held] (if (:report ctx) (clj/report-split (str held chunk)) [chunk ""])]
+          (b/err! ctx now) (fs/append-file err-file chunk) (recur held))
+        (when (:report ctx)
+          (let [[text more] (clj/report-take held)]
+            (when text (reset! (:report ctx) text))
+            (b/err! ctx more)))))
     (h/net-close (:err ph))
     (:exit (h/proc-wait (:id ph)))))
 
@@ -924,7 +1051,9 @@
              (when (not= rc 0)
                (when (and map! (str/includes? (or (fs/read-text ef) "") "wasm backtrace")) (map!))
                (trap-frames ctx tw ef tn))
-             {:exit rc :out ""})
+             ;; :ran: the exit code is the program's own. The embedder's are 71 and 134 with its crash line on stderr
+             {:exit rc :out ""
+              :ran (not (and (contains? #{71 134} rc) (str/includes? (or (fs/read-text ef) "") "vs-mesh: crash: ")))})
            (finally (fs/unlink ef))))))))
 
 (defn run-workers
@@ -977,7 +1106,7 @@
                 tw (str t "/" stem ".threads.wasm")
                 tn (str t "/" stem ".threads.names")]
             (cond
-              (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
+              (not= 0 (:exit c)) (not-compiled ctx cctx file c)
               (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
               (do (b/err! ctx (:log c))
                   (no-mt "the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode"))
@@ -1246,12 +1375,22 @@
                 (when-not (fs/rename tmp dst) (fs/rm-rf tmp)))
             (fs/rm-rf tmp)))))))
 
+(defn- repl-init-text
+  "the user.clj of a REPL given -i, -e or arguments (`clojure -M -i f.clj -r a b`): the class path's own, which it stands
+   in front of, then the arguments bound, then the inits"
+  [ctx {:keys [inits args]}]
+  (str (some (fn [r] (fs/read-text (b/path ctx (str r "/user.clj")))) (c/lib-roots ctx)) "\n(in-ns 'user)\n"
+       (when (seq args) (str "(alter-var-root #'*command-line-args* (constantly '" (pr-str (seq args)) "))\n"))
+       (stage-inits ctx inits)))
+
 (defn repl-run
   "launch_repl: compile src/repl/host.vs and src/repl/repl.vs (or VS_REPL_ENGINE) into <cache>/vs-edit and exec the REPL host
    (repl-host-argv) on vs-aot --host --term; its exit code. What it decided is kept (THE REPL ENTRY) for the next
-   start."
-  [ctx]
-  (let [root (:vsroot ctx)
+   start. `q` is the plan: its :inits and :args run first (repl-init-text); with :roots the session's class path is the
+   run's (VS_CLJ_ROOTS). Neither is kept."
+  [ctx q]
+  (let [own? (or (:roots q) (seq (:inits q)) (seq (:args q)))
+        root (:vsroot ctx)
         hsrc (str root "/src/repl/host.vs")
         eng-env (env ctx "VS_REPL_ENGINE")
         esrc (or eng-env (str root "/src/repl/repl.vs"))]
@@ -1270,12 +1409,18 @@
           ;; the command line's Java properties (`vs -J-Dk=v`) are this session's alone: given to the engine, never kept
           argv (cond-> (repl-host-argv ctx host engine)
                  (:java-props ctx) (into ["--env" (str "VS_JAVA_PROPS=" (:java-props ctx))]))]
-      (when-not (:java-props ctx)
+      (when-not (or own? (:java-props ctx))
        (repl-entry-put! ctx argv
                        (concat [engine host (b/aot ctx) (str (fs/dirname (b/aot ctx)) "/vs-load") (b/core-modules-file ctx)]
                                (edit-files ctx hsrc)
                                (when-not wasm? (edit-files ctx esrc)))))
-      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
+      (let [run (fn [dir]
+                  (let [roots (remove (fn [x] (or (nil? x) (= x ""))) [dir (when (:roots q) (env ctx "VS_CLJ_ROOTS")) (env ctx "VS_REPL_PATH")])]
+                    (:exit (h/proc-run argv (cond-> {:in :inherit :out :inherit :err :inherit}
+                                              own? (assoc :env {"VS_REPL_PATH" (str/join ":" roots)}))))))]
+        (if (or (seq (:inits q)) (seq (:args q)))
+          (with-scratch ctx "vs-repl" (fn [t] (fs/write-file (str t "/user.clj") (repl-init-text ctx q)) (run t)))
+          (run nil))))))
 
 (defn build-run
   "`vs build` — THE BUILD in the language (BUILD-CUTOVER §5c; the landing lane's cutover, 2026-11-27): toolchain/vs-build.vs
@@ -1663,7 +1808,7 @@
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
       :compile (:exit (b/compile-file (seat/with-seat (with-overflow ctx (:long-overflow (:options p))) (:file p)) (:file p) (assoc (:options p) :out (:out (:options p)))))
       :run (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :run (:args p) false))
-      :repl (repl-run (cond-> ctx (:java-props p) (assoc :java-props (:java-props p))))
+      :repl (repl-run (cond-> ctx (:java-props p) (assoc :java-props (:java-props p))) p)
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :build (build-run ctx (:args p))
@@ -1676,7 +1821,7 @@
       :eval (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :eval (:args p) false))
       :eval-form (eval-form-run (with-overflow ctx (:long-overflow p)) p)
       :count (count-forms ctx (:file p))
-      :clj (clj-reported ctx p)
+      (:clj :thrown) (clj-reported ctx p)
       :clojure (clojure-run ctx p)
       :target (target-run ctx p)
       :detranspile (detranspile ctx p)

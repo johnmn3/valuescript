@@ -653,14 +653,17 @@ EOF
 # value def's init may call a name it only declares (analyzer.vs ksr-head-names: make-vector), and a language
 # namespace's declare names it for analysis and makes no var (compose.vs carried-data, the same rule).
 carried_data() {
-  local ns p lang attr
+  local ns p lang attr nsf
   for ns in $(ns_requires "$1"); do
     p="$VSROOT/src/$(printf '%s' "$ns" | tr . / | tr - _).vs"
     [ -f "$p" ] || continue
     art_has_ns "$ns" || continue
     lang=""; attr=""
-    if ns_form_src "$p" | awk '{ s = s $0 "\n" } END { gsub(/"([^"\\]|\\.)*"/, "", s); exit !index(s, "{:vs/lang true}") }'; then
+    # the ns form without its strings: the marker, alone or among other keys, and the number mode's switch beside it
+    nsf="$(ns_form_src "$p" | awk '{ s = s $0 " " } END { gsub(/"([^"\\]|\\.)*"/, "", s); print s }')"
+    if [[ "$nsf" =~ [[:space:],{]:vs/lang[[:space:],]+true[[:space:],}] ]]; then
       lang=1; attr=' {:vs/lang true}'
+      if [[ "$nsf" =~ [[:space:],{]:vs/user-values[[:space:],]+true[[:space:],}] ]]; then attr=' {:vs/lang true :vs/user-values true}'; fi
     fi
     printf '(ns %s%s)\n' "$ns" "$attr"
     awk -v lang="$lang" 'BEGIN{d=0; ins=0; buf=""}

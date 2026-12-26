@@ -190,6 +190,11 @@
               (when-let [m (re-find #"vs-test-engine: +(native|interp)" l)] (second m))))
         (take 20 (lines text))))
 
+(defn marker-core
+  "`vs` when the file's `;; vs-test-core: vs` is in its first 20 lines, or nil: the test is about VS's own core."
+  [text]
+  (some (fn [l] (second (re-find #"^;; vs-test-core: +(vs)\s*$" l))) (take 20 (lines text))))
+
 (defn- bounded
   "`timeout <s> argv…`: its exit code, stdout and stderr captured; {:exit :out :err}."
   [ctx s argv opts]
@@ -202,6 +207,7 @@
    {:kind PASS|FAIL|WALLED :nrow <unresolved callee rows> :line <the verdict line>}."
   [ctx f dir tmo core]
   (let [text (or (fs/read-text f) "")
+        ctx (if-let [core (marker-core text)] (assoc-in ctx [:env "VS_CORE"] core) ctx)
         ftmo (let [m (marker-timeout text)] (if (and m (> m tmo)) m tmo))
         ;; THE COMPILE'S BOUND, apart from the run's: VS_TEST_COMPILE_TIMEOUT (default 600 s), raised by the file's marker
         ;; as the run's is. A compile's time follows the source it composes, not the test: MEASURED (2026-12-04, alone on

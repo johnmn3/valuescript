@@ -458,8 +458,8 @@
 (defn jsrc [ctx] (or (c/env ctx "VS_JAVA_SRC") (str (:vsroot ctx) "/src")))
 
 ;; THE SCAN CACHE: java-scan's findings of a file kept on disk, keyed by its path and stat signature (fs/stat-sig: device,
-;; inode, size, mtime) and this scanner's version — a file a compile scans is scanned again only when it changed. Bump
-;; scan-version with any change to java-scan. VS_JAVA_SCAN_CACHE=0 turns it off.
+;; inode, size, mtime), what else its text depends on (c/read-key) and this scanner's version — a file a compile scans is
+;; scanned again only when it changed. Bump scan-version with any change to java-scan. VS_JAVA_SCAN_CACHE=0 turns it off.
 ;; MEASURED before (2026-12-19, gdb samples of the front composing usermanager, 284 s before the compile's session
 ;; started): vs.main.java/java-scan in 21 of 60 samples, every Java class file scanned again on every compile
 (def ^:private scan-version "java-scan-v1")
@@ -474,10 +474,10 @@
   "java-scan's findings of `file`, from THE SCAN CACHE when the file is unchanged."
   [ctx file]
   (let [p (fs/absolute (:pwd ctx) file)
-        sig (when-not (= "0" (c/env ctx "VS_JAVA_SCAN_CACHE")) (fs/stat-sig p))
-        d (str (or (c/env ctx "XDG_CACHE_HOME") (str (or (c/env ctx "HOME") "") "/.cache")) "/vs/java-scan")
+        d (c/scan-home ctx)
+        sig (when (and d (not= "0" (c/env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
         cf (str d "/" (str/replace p "/" "%"))
-        head (str scan-version " " sig)
+        head (str scan-version " " sig (c/read-key ctx file))
         t (when sig (fs/read-text cf))
         i (if t (.indexOf t "\n") -1)]
     (if (and (pos? i) (= (.slice t 0 i) head))

@@ -37,10 +37,13 @@
   ([argv] (run argv {}))
   ([argv opts] (h/proc-run argv (merge {:out :capture :err :capture :in :null} opts))))
 
-;; the first place in `s` where a character `chars` holds stands, or -1
-(defn- index-from [s x from] (or (str/index-of s x from) -1))
-(defn- index-of-any [s chars]
-  (loop [i 0] (cond (>= i (count s)) -1 (>= (.indexOf chars (.slice s i (inc i))) 0) i :else (recur (inc i)))))
+;; Text here is read by character: count, subs and str/index-of. .slice, .-length and .charCodeAt count bytes, so a place
+;; found by the one and cut by the other is off for each é before it, and a pom with one in a name lost its dependencies.
+(defn- index-from "the place of `x` in `s` from `from` on, or -1" [s x from] (or (str/index-of s x from) -1))
+(defn- last-index "the last place of `x` in `s`, or -1" [s x] (or (str/last-index-of s x) -1))
+(defn- index-of-any "the first place in `s` of one of the strings `xs`, or -1" [s xs]
+  (reduce (fn [m x] (let [i (index-from s x 0)] (if (or (neg? i) (and (>= m 0) (< m i))) m i))) -1 xs))
+(defn- at? "does `x` stand in `s` at `i`" [s i x] (let [e (+ i (count x))] (and (<= e (count s)) (= x (subs s i e)))))
 
 ;; ── versions: maven-resolver's GenericVersion ──────────────────────────────────────
 
@@ -50,7 +53,7 @@
 (defn- digit? [c] (and (>= c 48) (<= c 57)))
 
 (defn- strip-zeros [s]
-  (loop [i 0] (if (and (< i (dec (count s))) (= 48 (.charCodeAt s i))) (recur (inc i)) (.slice s i (count s)))))
+  (loop [i 0] (if (and (< i (dec (count s))) (at? s i "0")) (recur (inc i)) (subs s i))))
 
 (defn- version-item
   "[kind value] of one token — kinds: 8 max, 5 a long number, 4 a number, 3 a word, 2 a qualifier, 0 min"
@@ -80,7 +83,7 @@
         :else (cmp va vb)))
 
 (defn- version-tokens [s]
-  (let [n (count s)]
+  (let [n (.-length s)] ; in bytes all through, as .charCodeAt and .slice are
     (loop [i 0 acc []]
       (if (>= i n)
         acc
@@ -146,17 +149,17 @@
   "a version range (`[1,2)`, `(,1.0],[1.2,)`) as [[low low-inclusive? high high-inclusive?] …]"
   [s]
   (loop [s s acc []]
-    (let [i (index-of-any s "[(")]
+    (let [i (index-of-any s ["[" "("])]
       (if (neg? i)
         acc
-        (let [j (index-of-any s "])")]
+        (let [j (index-of-any s ["]" ")"])]
           (when (neg? j) (fail (str "Invalid version range " s)))
-          (let [body (.slice s (inc i) j)
-                k (.indexOf body ",")
-                lo (str/trim (if (neg? k) body (.slice body 0 k)))
-                hi (str/trim (if (neg? k) body (.slice body (inc k) (count body))))]
-            (recur (.slice s (inc j) (count s))
-                   (conj acc [(when-not (= lo "") lo) (= "[" (.slice s i (inc i))) (when-not (= hi "") hi) (= "]" (.slice s j (inc j)))]))))))))
+          (let [body (subs s (inc i) j)
+                k (index-from body "," 0)
+                lo (str/trim (if (neg? k) body (subs body 0 k)))
+                hi (str/trim (if (neg? k) body (subs body (inc k))))]
+            (recur (subs s (inc j))
+                   (conj acc [(when-not (= lo "") lo) (at? s i "[") (when-not (= hi "") hi) (at? s j "]")]))))))))
 
 (defn- in-range? [v [lo li hi hinc]]
   (and (or (nil? lo) (let [c (compare-versions v lo)] (or (pos? c) (and li (zero? c)))))
@@ -180,26 +183,26 @@
           text (fn [t] (if (= t "") top (assoc top 2 (str (nth top 2) t))))]
       (cond
         (neg? j) (first (nth (first stack) 1))
-        (= "<!--" (.slice s j (+ j 4))) (let [e (index-from s "-->" j)]
-                                          (recur (if (neg? e) (count s) (+ e 3)) (conj (pop stack) (text (xml-text (.slice s i j))))))
-        (= "<![CDATA[" (.slice s j (+ j 9))) (let [e (index-from s "]]>" j) e (if (neg? e) (count s) e)]
-                                              (recur (+ e 3) (conj (pop stack) (text (str (xml-text (.slice s i j)) (.slice s (+ j 9) e))))))
-        (or (= "<?" (.slice s j (+ j 2))) (= "<!" (.slice s j (+ j 2)))) (recur (inc (index-from s ">" j)) stack)
+        (at? s j "<!--") (let [e (index-from s "-->" j)]
+                                          (recur (if (neg? e) (count s) (+ e 3)) (conj (pop stack) (text (xml-text (subs s i j))))))
+        (at? s j "<![CDATA[") (let [e (index-from s "]]>" j) e (if (neg? e) (count s) e)]
+                                              (recur (+ e 3) (conj (pop stack) (text (str (xml-text (subs s i j)) (subs s (+ j 9) e))))))
+        (or (at? s j "<?") (at? s j "<!")) (recur (inc (index-from s ">" j)) stack)
         :else
         (let [e (index-from s ">" j)
               e (if (neg? e) (count s) e)
-              stack (conj (pop stack) (text (xml-text (.slice s i j))))]
-          (if (= "/" (.slice s (inc j) (+ j 2)))
+              stack (conj (pop stack) (text (xml-text (subs s i j))))]
+          (if (at? s (inc j) "/")
             (if (< (count stack) 2)
               (first (nth (first stack) 1))
               (let [el (peek stack) stack (pop stack) p (peek stack)]
                 (recur (inc e) (conj (pop stack) (assoc p 1 (conj (nth p 1) el))))))
-            (let [self? (= "/" (.slice s (dec e) e))
-                  head (.slice s (inc j) (if self? (dec e) e))
-                  k (index-of-any head " \t\r\n")
-                  tag (if (neg? k) head (.slice head 0 k))
-                  c (.indexOf tag ":")
-                  tag (if (neg? c) tag (.slice tag (inc c) (count tag)))
+            (let [self? (at? s (dec e) "/")
+                  head (subs s (inc j) (if self? (dec e) e))
+                  k (index-of-any head [" " "\t" "\r" "\n"])
+                  tag (if (neg? k) head (subs head 0 k))
+                  c (index-from tag ":" 0)
+                  tag (if (neg? c) tag (subs tag (inc c)))
                   el [tag [] ""]]
               (if self?
                 (let [p (peek stack)] (recur (inc e) (conj (pop stack) (assoc p 1 (conj (nth p 1) el)))))
@@ -335,7 +338,7 @@
                                           bn (text-of x "versioning" "snapshot" "buildNumber")]
                                     :when (or m ts)]
                                 [(or (when m (text-of m "updated")) (text-of x "versioning" "lastUpdated") "")
-                                 (or (when m (text-of m "value")) (str (.slice v 0 (- (count v) 8)) ts "-" bn))
+                                 (or (when m (text-of m "value")) (str (subs v 0 (- (count v) 8)) ts "-" bn))
                                  r])))]
       (if best [(nth best 1) (nth best 2)] [v nil]))))
 
@@ -381,25 +384,25 @@
 (defn- jdk-active? [spec]
   (let [v (get (system-props) "java.version")
         neg (str/starts-with? spec "!")
-        spec (if neg (.slice spec 1 (count spec)) spec)
+        spec (if neg (subs spec 1) spec)
         r (if (re-find #"^[\[(]" spec) (boolean (some (fn [r] (in-range? "21" r)) (parse-ranges spec))) (str/starts-with? v spec))]
     (if neg (not r) r)))
 
 (defn- os-active? [el]
   (let [p (system-props) os (str/lower-case (get p "os.name")) mac? (str/starts-with? os "mac")
-        t (fn [spec f] (or (nil? spec) (if (str/starts-with? spec "!") (not (f (.slice spec 1 (count spec)))) (f spec))))]
+        t (fn [spec f] (or (nil? spec) (if (str/starts-with? spec "!") (not (f (subs spec 1))) (f spec))))]
     (and (t (text-of el "family") (fn [f] (let [f (str/lower-case f)] (or (= f "unix") (and mac? (= f "mac"))))))
          (t (text-of el "name") (fn [n] (= (str/lower-case n) os)))
          (t (text-of el "arch") (fn [n] (= (str/lower-case n) (get p "os.arch"))))
          (nil? (text-of el "version")))))
 
 (defn- prop-active? [el]
-  (let [n (or (text-of el "name") "") neg (str/starts-with? n "!") n (if neg (.slice n 1 (count n)) n)
-        v (or (get (system-props) n) (when (str/starts-with? n "env.") (env (.slice n 4 (count n)))))
+  (let [n (or (text-of el "name") "") neg (str/starts-with? n "!") n (if neg (subs n 1) n)
+        v (or (get (system-props) n) (when (str/starts-with? n "env.") (env (subs n 4))))
         want (text-of el "value")]
     (cond neg (nil? v)
           (nil? want) (some? v)
-          (str/starts-with? want "!") (not= v (.slice want 1 (count want)))
+          (str/starts-with? want "!") (not= v (subs want 1))
           :else (= v want))))
 
 (defn- active-profiles [x]
@@ -448,7 +451,7 @@
   (if (or (nil? s) (neg? (.indexOf s "${")))
     s
     (loop [s s n 0]
-      (let [r (str/replace s #"\$\{([^${}]+)\}" (fn [[whole k]] (or (get props k) (when (str/starts-with? k "env.") (env (.slice k 4 (count k)))) whole)))]
+      (let [r (str/replace s #"\$\{([^${}]+)\}" (fn [[whole k]] (or (get props k) (when (str/starts-with? k "env.") (env (subs k 4))) whole)))]
         (if (or (= r s) (> n 20) (neg? (.indexOf r "${"))) r (recur r (inc n)))))))
 
 (declare pom-model)
@@ -606,16 +609,16 @@
 (defn- git [& args]
   (run (into [(or (env "GITLIBS_COMMAND") "git")] args) {:env (if (= "true" (env "GITLIBS_TERMINAL")) {} {"GIT_TERMINAL_PROMPT" "0"})}))
 
-(defn- clean-url [url]
+(defn clean-url "the folder under _repos that tools.gitlibs keeps the repository `url` in" [url]
   (let [rel (fn [p] (if (str/starts-with? p "/") p (str "REL/" p)))
         [scheme host path]
         (cond
-          (str/starts-with? url "file://") ["file" nil (rel (.slice url 7 (count url)))]
-          (str/includes? url "://") (let [i (.indexOf url "://") r (.slice url (+ i 3) (count url)) j (.indexOf r "/")
-                                          auth (.slice r 0 j) at (.lastIndexOf auth "@") auth (.slice auth (inc at) (count auth)) c (.indexOf auth ":")]
-                                      [(.slice url 0 i) (if (neg? c) auth (.slice auth 0 c)) (.slice r j (count r))])
-          (str/includes? url ":") (let [i (.indexOf url ":") h (.slice url 0 i) at (.lastIndexOf h "@")]
-                                    ["ssh" (.slice h (inc at) (count h)) (.slice url (inc i) (count url))])
+          (str/starts-with? url "file://") ["file" nil (rel (subs url 7))]
+          (str/includes? url "://") (let [i (index-from url "://" 0) r (subs url (+ i 3)) j (index-from r "/" 0) j (if (neg? j) (count r) j)
+                                          auth (subs r 0 j) auth (subs auth (inc (last-index auth "@"))) c (index-from auth ":" 0)]
+                                      [(subs url 0 i) (if (neg? c) auth (subs auth 0 c)) (subs r j)])
+          (str/includes? url ":") (let [i (index-from url ":" 0) h (subs url 0 i)]
+                                    ["ssh" (subs h (inc (last-index h "@"))) (subs url (inc i))])
           :else ["file" nil (rel url)])
         path (-> path (str/replace #"\.git/?$" "") (str/replace "~" "_TILDE_"))]
     (str/join "/" (map (fn [p] (get {"." "_DOT_" ".." "_DOTDOT_"} p p))

@@ -17,7 +17,7 @@
 
 (def cli-version "1.12.1.1550")
 
-(defn- err1 [& lines] {:exit 1 :err (str (str/join "\n" lines) "\n")})
+(defn- err1 [& lines] {:exit 1 :err (str/join "\n" lines)})   ; vs.main/main ends the line
 
 (defn- gone [o] (err1 (str o " is no longer supported, use -A with repl, -M for main, -X for exec, -T for tool")))
 
@@ -32,7 +32,8 @@
           done (fn [m] (assoc (merge o m) :args (vec more)))]
       (cond
         (nil? a) (assoc o :args [])
-        (= a "-version") {:exit 0 :err (str "Clojure CLI version " cli-version "\n")}
+        (= a "-version") {:exit 0 :err (str "Clojure CLI version " cli-version)}
+        (= a "--version") {:exit 0 :out (str "Clojure CLI version " cli-version "\n")}
         (has "-J") (recur more (update o :jvm-opts conj (subs a 2)))
         (has "-R") (gone "-R")
         (has "-C") (gone "-C")
@@ -101,6 +102,29 @@
                         (str/join "|" (map (fn [p] (if (fs/file? (abs ctx p)) p "NIL")) (:paths cfg)))))
           0 16))
 
+(defn- kept-name [ctx cfg o] (str (:cache cfg) "/vs-" (cache-key ctx cfg o)))
+
+(defn describe-text
+  "the script's -Sdescribe, key for key, its closing brace left for what vs.main adds; the install folder is this tree's"
+  [ctx o]
+  (let [cfg (config ctx o) q pr-str]
+    (str "{:version " (q cli-version)
+         "\n :config-files [" (str/join " " (map q (filter (fn [p] (fs/file? (abs ctx p))) (:paths cfg)))) "]"
+         "\n :config-user " (q (or (:user cfg) "")) "\n :config-project " (q (:project cfg)) "\n :install-dir " (q (:vsroot ctx))
+         "\n :config-dir " (q (:dir cfg)) "\n :cache-dir " (q (:cache cfg))
+         "\n :force " (boolean (:force o)) "\n :repro " (boolean (:repro o))
+         "\n :main-aliases " (q (if (= :main (:mode o)) (or (:aliases o) "") "")) "\n :repl-aliases " (q (:repl-aliases o)))))
+
+(defn verbose-text
+  "the script's -Sverbose, line for line, over this front's files (cp_file is the kept class path)"
+  [ctx o]
+  (let [cfg (config ctx o)]
+    (str (str/join (map (fn [[k v]] (str k (apply str (repeat (- 12 (count k)) " ")) " = " v "\n"))
+                        [["version" cli-version] ["install_dir" (:vsroot ctx)] ["config_dir" (:dir cfg)] ["config_paths" (str/join " " (:paths cfg))]
+                         ["root_deps" (str (:vsroot ctx) "/src/vs/main/deps.vs")] ["user_deps" (:user cfg)] ["project_deps" (:project cfg)]
+                         ["cache_dir" (:cache cfg)] ["cp_file" (str (kept-name ctx cfg o) ".edn")]]))
+         "\n")))
+
 (defn stale?
   "the script's test of a kept class path: a deps.edn, a tool's own file, an -Sdeps file or a manifest newer than it, a
    manifest gone, or a jar of it gone"
@@ -146,7 +170,7 @@
         kept (when-let [s (and (fs/file? file) (fs/read-text file))] (try (deps/read-edn s) (catch :default _ nil)))]
     (if-not (stale? ctx cfg o file kept)
       (assoc kept :kept true :file file)
-      (let [said (atom [])
+      (let [said (atom (if (:verbose o) ["Refreshing classpath"] []))
             als (aliases o)]
         (try
           (let [r (deps/with-context
@@ -186,6 +210,9 @@
   [o r]
   (str/join "\n" (concat (keep (fn [w] (when (str/starts-with? w "-D") (subs w 2))) (concat (:jvm-opts (:argmap r)) (:jvm-opts o)))
                          (when (:basis r) [(str "clojure.basis=" (:basis r))]))))
+
+(defn implicit-main-warning "the script's line for clojure.main arguments given without -M" [o]
+  (str "WARNING: Implicit use of clojure.main with options is deprecated, use -M " (str/join " " (:args o))))
 
 (defn main-args
   "clojure.main's arguments for a run: the aliases' :main-opts (the last alias's, under -M), then the command line's"
@@ -284,6 +311,142 @@
 
 ;; ── an uncaught error's report: clojure.main's, of what vs.cohost.report wrote ─────────
 
+;; ── a compile's failure, as clojure.lang.Compiler throws it ─────────
+
+(defn- scan
+  "[places open]: for each place the text `t` holds the symbol `s`, in order, where the innermost list around it opens, -1
+   when it stands in no list; and the brackets `t` leaves open, a list's as its index i, another's as -1-i. Strings, comments and characters are crossed; a vector, a map or a set is no list: Clojure's reader
+   marks a line on lists alone"
+  [t s]
+  (let [len (count t)
+        at (fn [i] (when (< i len) (subs t i (inc i))))
+        past (fn [i c] (let [j (str/index-of t c i)] (if j (inc j) len)))
+        ends? (fn [c] (or (nil? c) (contains? #{" " "\n" "\t" "\r" "," "(" ")" "[" "]" "{" "}" "\"" ";" "'" "`" "~" "@" "^" "#"} c)))]
+    (loop [i 0 open [] out []]
+      (let [c (at i)]
+        (cond
+          (nil? c) [out open]
+          (= c ";") (recur (past i "\n") open out)
+          (= c "\"") (recur (loop [j (inc i)] (let [d (at j)] (cond (or (nil? d) (= d "\"")) (inc j) (= d "\\") (recur (+ j 2)) :else (recur (inc j))))) open out)
+          (= c "\\") (recur (loop [j (+ i 2)] (if (ends? (at j)) j (recur (inc j)))) open out)
+          (= c "(") (recur (inc i) (conj open i) out)
+          (contains? #{"[" "{"} c) (recur (inc i) (conj open (- -1 i)) out)
+          (contains? #{")" "]" "}"} c) (recur (inc i) (if (seq open) (pop open) open) out)
+          (ends? c) (recur (inc i) open out)
+          :else (let [j (loop [j (inc i)] (if (and (ends? (at j)) (not (contains? #{"'" "#"} (at j)))) j (recur (inc j))))]
+                  (recur j open (if (= s (subs t i j)) (conj out (or (last (remove neg? open)) -1)) out))))))))
+
+(defn- lists-of [t s] (first (scan t s)))
+
+(defn- line-of [t i] (inc (count (filter (fn [c] (= (str c) "\n")) (subs t 0 i)))))
+
+(defn- read-place
+  "[source line column] of the place `rest` (vs.main.build/read-rest's) in the program's own `sources`, as Clojure's reader
+   counts it: past the character that stopped it, and for the end of the text the line after its last. nil when it is in
+   none: an -e's (its forms are printed anew for the program), or a source that does not read the same there"
+  [rest cause sources]
+  (when-let [[_ n line] (when rest (re-find #"^([0-9]+) (.*)$" rest))]
+    (loop [n (parse-long n) ss (reverse (filter :own sources))]
+      (when-let [{:keys [text eval] :as s} (first ss)]
+        (let [len (count text) i (- len n) line (edn/read-string line)]
+          (cond
+            eval nil
+            (neg? i) (recur (- n len 1) (next ss))   ;; an -i file's text and a line break come before what follows it
+            (or (= n 0) (str/starts-with? cause "EOF while reading"))
+            [s (+ (line-of text len) (if (or (= text "") (str/ends-with? text "\n")) 0 1)) 1]
+            (str/starts-with? (subs text i) line)
+            [s (line-of text i) (+ (- i (inc (or (str/last-index-of (subs text 0 i) "\n") -1))) 1
+                                   (if (str/starts-with? cause "Unmatched delimiter") 1 0))]))))))
+
+(defn- read-error
+  "a compile stopped by the reader, as clojure.main's error text (compile-error): `cause` is what the reader said"
+  [cause rest sources]
+  (let [[{:keys [name text] :as s} line column] (read-place rest cause sources)
+        ;; Clojure names the line of the innermost bracket left open, VS's reader the bracket it wants
+        cause (if (str/starts-with? cause "EOF while reading, expected ")
+                (str "EOF while reading"
+                     (when-let [i (when s (last (second (scan text ""))))] (str ", starting at line " (line-of text (if (neg? i) (- -1 i) i)))))
+                cause)
+        source (or name "NO_SOURCE_PATH")
+        data (if s
+               (array-map :clojure.error/phase :read-source :clojure.error/line line :clojure.error/column column :clojure.error/source source)
+               {:clojure.error/phase :read-source})]
+    (pr-str {:trace {:via [{:type 'clojure.lang.Compiler$CompilerException
+                            :message (str "Syntax error reading source at (" (if s (str source ":" line ":" column) "REPL:1") ").")
+                            :data data}
+                           {:type 'java.lang.RuntimeException :message cause}]
+                     :trace [] :cause cause :phase :read-source}
+             :spec nil})))
+
+(defn compile-error
+  "a failed compile's `log`, as the text of the error clojure.main reports for it (error-report reads it): the message of
+   the session's first E row or the windowed compile's X row (boot.vs: `X <stage> 0 <pages> <message>`, 2 the analysis, 3
+   the IR), in a CompilerException of its place in one of `sources` ({:name :text}, in order). It is
+   found by the failed form's own text (the log's `session: form` line); an X row may name no form, and then the place is
+   the unresolved symbol's when the sources hold it once. When only one source can be the one that failed and the place in
+   it is not known, the place is its 0:0, as Clojure's own is for a form with no line. An error of stage 1 is the
+   reader's (read-error). nil when the log has neither row: the
+   compile did not fail on the program"
+  [log sources]
+  (let [after (fn [p] (some (fn [l] (when (str/starts-with? l p) (subs l (count p)))) (str/split-lines log)))
+        [_ msg] (if-let [r (after "vs: compile: session: E row fails the compile: E ")]
+                  (re-find #"^[0-9]+ [0-9]+ [^ ]+ [^ ]+ [^ ]+ [^ ]+ (.*)$" r)
+                  (when-let [r (or (after "X 1 ") (after "X 2 ") (after "X 3 "))] (re-find #"^[0-9]+ [0-9]+ (.*)$" r)))
+        [_ cause] (when msg (re-find #"^(.*) \(line [0-9]+, col [0-9]+\)$" msg))]
+    (cond
+      (nil? msg) nil
+      cause (read-error cause (after "vs: compile: session: rest ") sources)
+      :else
+      (let [form (when-let [f (after "vs: compile: session: form ")] (edn/read-string f))
+            ;; -e's form, out of what prints its value (vs.main.read/printed-forms)
+            form (if-let [j (when (and form (str/starts-with? form "(let [vs--v ")) (str/index-of form "\n] (when (some? vs--v)"))]
+                   (subs form 12 j) form)
+            sym (second (re-find #"^Unable to resolve symbol: ([^ ]+) in this context$" msg))
+            place-at (fn [{:keys [name text]} i]
+                       (let [before (subs text 0 (max i 0)) nl (str/last-index-of before "\n")]
+                         (into {:clojure.error/source (or name "NO_SOURCE_PATH")}
+                               (if (neg? i)
+                                 {:clojure.error/line 0 :clojure.error/column 0}
+                                 {:clojure.error/line (inc (count (filter (fn [c] (= (str c) "\n")) before)))
+                                  :clojure.error/column (if nl (- (count before) nl) (inc (count before)))}))))
+            place (cond
+                    (and form (not= form ""))
+                    (some (fn [{:keys [text] :as s}]
+                            (when-let [o (when text (str/index-of text form))]
+                              (let [i (if sym (or (first (lists-of form sym)) -1) (if (str/starts-with? form "(") 0 -1))]   ;; a macro's own symbol: -1
+                                (place-at s (if (neg? i) i (+ o i))))))
+                          sources)
+                    (nil? form)
+                    (let [found (if sym
+                                  (mapcat (fn [s] (map (fn [i] [s i]) (when (:text s) (lists-of (:text s) sym)))) sources)
+                                  (map (fn [s] [s -1]) sources))]
+                      (cond (= 1 (count found)) (apply place-at (first found))
+                            (= 1 (count (distinct (map first found)))) (place-at (ffirst found) -1))))
+            {:clojure.error/keys [source line column]} place
+            at (if place (str (when-not (= source "NO_SOURCE_PATH") (str source ":")) line ":" column) "REPL:1")]
+        (pr-str {:trace {:via [{:type 'clojure.lang.Compiler$CompilerException
+                                :message (str "Syntax error compiling at (" at ").")
+                                :data (if place
+                                        (array-map :clojure.error/phase :compile-syntax-check :clojure.error/line line
+                                                   :clojure.error/column column :clojure.error/source source)
+                                        {:clojure.error/phase :compile-syntax-check})}
+                               {:type 'java.lang.RuntimeException :message msg}]
+                         :trace [] :cause msg :phase :compile-syntax-check}
+                 :spec nil})))))
+
+(defn- compile-triage
+  "clojure.main/ex-triage of a compile's error"
+  [{:keys [via]}]
+  (let [{:clojure.error/keys [phase line column source]} (:data (first via))
+        {:keys [type message]} (last via)
+        file? (not (contains? #{nil "NO_SOURCE_FILE" "NO_SOURCE_PATH"} source))
+        type (when-not (= phase :read-source) type)]
+    (into (array-map :clojure.error/phase phase)
+          (concat (when line [[:clojure.error/line line] [:clojure.error/column column]])
+                  (when file? [[:clojure.error/source (last (str/split source #"/"))] [:clojure.error/path source]])
+                  (when type [[:clojure.error/class type]])
+                  [[:clojure.error/cause message]]))))
+
 (defn error-triage
   "clojure.main/ex-triage of an uncaught error's data. This runtime keeps no stack (java.lang.Throwable), so :trace is
    empty and the report names no function and no line, as clojure.main's own does for a throwable without one"
@@ -304,20 +467,58 @@
 
 (defn error-message
   "clojure.main/ex-str of a triage; `spec` is a spec error's explanation, printed by the program"
-  [{:clojure.error/keys [class cause line source symbol]} spec]
-  (let [loc (str (or source "REPL") ":" (or line 1))
+  [{:clojure.error/keys [class cause line column source path symbol phase]} spec]
+  (let [loc (str (or path source "REPL") ":" (or line 1) (when column (str ":" column)))
         n (last (str/split (if class (name class) "") #"\."))
         at (if symbol (str symbol " ") "")]
-    (if spec
+    (cond
+      (= phase :read-source)
+      (str "Syntax error reading source at (" loc ").\n" cause "\n")
+      (= phase :compile-syntax-check)
+      (str "Syntax error" (if (contains? #{"" "Exception" "RuntimeException"} n) "" (str " (" n ")")) " compiling " at "at (" loc ").\n" cause "\n")
+      spec
       (str "Execution error - invalid arguments to " symbol " at (" loc ").\n" spec)
+      :else
       (str "Execution error" (if (contains? #{nil "" "Exception" "RuntimeException"} n) (if (= "" n) " ()" "") (str " (" n ")"))
            " at " at "(" loc ").\n" (if (nil? cause) "null" cause) "\n"))))
+
+(def report-opens "vs.cohost.report's frame of the text it leaves on the program's stderr" "\u001evs-report\u001e")
+(def report-closes "\u001evs-report-end\u001e\n")
+
+(defn- frame-so-far?
+  "is `s` the reporter's frame, or the start of one, with nothing after it: its opening, EDN that names :trace first and
+   holds no U+001E (the reporter escapes it), its closing"
+  [s]
+  (let [head (str report-opens "{:trace ")]
+    (if (< (count s) (count head))
+      (str/starts-with? head s)
+      (and (str/starts-with? s head)
+           (let [j (str/index-of s "\u001e" (count head))]
+             (or (nil? j) (str/starts-with? report-closes (subs s j))))))))
+
+(defn report-split
+  "a reported run's stderr, `t` the text held so far and what came next: [what to print now, what to hold]. Held is only an
+   end of `t` that is a frame or may become one: the reporter's is the last thing its program prints, so a frame with text
+   after it is the program's own and is printed as it is"
+  [t]
+  (loop [i (str/index-of t "\u001e")]
+    (cond (nil? i) [t ""]
+          (frame-so-far? (subs t i)) [(subs t 0 i) (subs t i)]
+          :else (recur (str/index-of t "\u001e" (inc i))))))
+
+(defn report-take
+  "what a run's stderr held at its end: [the frame's text or nil, what is not of it]"
+  [held]
+  (if (and (str/starts-with? held report-opens) (str/ends-with? held report-closes))
+    [(subs held (count report-opens) (- (count held) (count report-closes))) ""]
+    [nil held]))
 
 (defn error-report
   "the text an uncaught error's program left, as clojure.main reports it: [message, the report's map]"
   [text]
   (let [{:keys [trace spec]} (edn/read-string {:default tagged-literal} text)
-        triage (error-triage trace)
+        _ (when-not (seq (:via trace)) (throw (ex-info "it names no error" {})))
+        triage (if (contains? #{:compile-syntax-check :read-source} (:phase trace)) (compile-triage trace) (error-triage trace))
         message (error-message triage spec)]
     [message (array-map :clojure.main/message message :clojure.main/triage triage :clojure.main/trace trace)]))
 
@@ -353,16 +554,56 @@
        "      (do (binding [*out* *err*] (println \"Namespace " (namespace f) " loaded but function not found: " (name f) "\"))\n"
        "          (System/exit 1)))))\n"))
 
-(def pprint-program
-  "prints, or writes to a file, the EDN its first argument spells as clojure.pprint lays it out; the second is
-   {:margin n :miser n :sorted b :ns-maps b :file path}"
-  (str "(ns vs.clj-pprint (:require [clojure.edn :as edn] [clojure.pprint :as pp]))\n"
-       "(let [[v {:keys [margin miser sorted ns-maps file]}] (map (fn [s] (edn/read-string {:default tagged-literal} s)) *command-line-args*)\n"
-       "      s (binding [*print-namespace-maps* (boolean ns-maps) pp/*print-right-margin* (or margin 72) pp/*print-miser-width* (or miser 40)]\n"
-       "          (with-out-str (pp/pprint (if sorted (into (sorted-map) v) v))))]\n"
-       "  (if file (spit file s) (do (print s) (flush))))\n"))
+;; ── clojure.pprint's layout of EDN ───────────────────────────────
+
+(defn- pretty-doc
+  "`v` as what the layout reads: a text, or a block {:open :close :sep :kids}"
+  [v ns-maps]
+  (let [doc (fn [x] (pretty-doc x ns-maps))
+        block (fn [open close xs] {:open open :close close :sep " " :kids (mapv doc xs)})]
+    (cond
+      (map? v) (let [nss (when ns-maps (distinct (map (fn [k] (when (or (keyword? k) (symbol? k)) (namespace k))) (keys v))))
+                     n (when (= 1 (count nss)) (first nss))
+                     bare (fn [k] (cond (nil? n) k (keyword? k) (keyword (name k)) :else (symbol (name k))))]
+                 {:open (if n (str "#:" n "{") "{") :close "}" :sep ", "
+                  :kids (mapv (fn [e] (block "" "" [(bare (key e)) (val e)])) v)})
+      (vector? v) (block "[" "]" v)
+      (set? v) (block "#{" "}" v)
+      (sequential? v) (block "(" ")" v)
+      :else (pr-str v))))
+
+(defn- flat [d]
+  (if (string? d) d (str (:open d) (str/join (:sep d) (map flat (:kids d))) (:close d))))
+
+(defn- laid
+  "`d` from column `col`, with `tail` characters after it before the line can break: on one line when that ends inside
+   `margin`, else a line for each of its elements"
+  [d col tail margin]
+  (let [f (flat d)]
+    (if (or (string? d) (empty? (:kids d)) (<= (+ col (count f) tail) margin))
+      f
+      (let [at (+ col (count (:open d))) line (str (str/trimr (:sep d)) "\n" (apply str (repeat at " "))) n (count (:kids d))]
+        (str (:open d)
+             (str/join line (map-indexed (fn [i k] (laid k at (if (= i (dec n)) (+ tail (count (:close d))) (count (:sep d))) margin))
+                                         (:kids d)))
+             (:close d))))))
+
+(defn pretty
+  "`v` as clojure.pprint lays it out, a line break at its end; `opts` {:margin n :ns-maps b :sorted b}. The front prints
+   with it, so no program is compiled to print a report or a listing"
+  [v {:keys [margin ns-maps sorted]}]
+  (str (laid (pretty-doc (if sorted (into (sorted-map) v) v) ns-maps) 0 0 (or margin 72)) "\n"))
 
 (defn main-program
   "the program of `-m n`: clojure.main's, n required and its -main applied to the run's arguments"
   [n]
-  (str "(ns vs.clj-main (:require [" n "]))\n(apply " n "/-main *command-line-args*)\n"))
+  (str "(ns clojure.main.call (:require [" n "]))\n"
+       "(let [f (resolve '" n "/-main)]\n"
+       "  (when-not f (throw (NullPointerException. " (pr-str "Cannot invoke \"clojure.lang.IFn.applyTo(clojure.lang.ISeq)\" because \"f\" is null") ")))\n"
+       "  (apply f *command-line-args*))\n"))
+
+(defn thrown-text
+  "what vs.cohost.report writes of an uncaught throwable of `class` (a symbol) saying `message`: for the errors clojure.main
+   raises before a program runs"
+  [class message]
+  (pr-str {:trace {:via [{:type class :message message}] :trace [] :cause message} :spec nil}))

@@ -779,6 +779,27 @@
 ;; (vendor/cohost-core) — in place of VS's: compose.vs core-surface-text writes the refer into the ns form. These are
 ;; its readers: cohost.core's publics read from the emitted file, and a source's ns form found by byte offset.
 
+(defn printed-forms
+  "`text` as clojure.main's -e evaluates it: every top-level form where it stands, each one's value printed by prn when it is
+   not nil (a def's is its var); a form that must stay at the top level (ns, require, defmacro …) is left as it is, and
+   so is a text that does not read"
+  ([text] (printed-forms text true))
+  ([text every?]
+   (loop [text (str text "\n") every? every? last? true out ""]
+     (let [r (last-form text)]
+       (if (or (keyword? r) (= 0 (:count r)))
+         (str text out)
+         (let [form (.slice text (:start r) (:end r))
+               shown (fn [v] (str "(let [vs--v " v "\n] (when (some? vs--v) (binding [*print-namespace-maps* true] (prn vs--v))))"))
+               form (if (not (or every? last?))
+                      form
+                      (case (:kind r)
+                        :wrap (shown form)
+                        :value (str form " " (shown (str "#'" (:name r))))
+                        :do (printed-forms (.slice text (:body r) (dec (:end r))) false)
+                        form))]
+           (recur (.slice text 0 (:start r)) every? false (str form (.slice text (:end r) (.-length text)) out))))))))
+
 (defn- spaces [k] (str/join (repeat k " ")))
 
 (defn blank-noise

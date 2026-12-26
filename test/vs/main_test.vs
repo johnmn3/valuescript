@@ -1,4 +1,7 @@
 ;; vs-test-timeout: 600 — measured 2026-11-23: the file composes vs.main.build and vs.main.run now (groups 3-4); its compile walled the 180 s bound at load 13 (9:43 PM EST), and the front, the same libraries, compiled in 133-185 s at load 6-11
+;; the front is compiled on VS's own core, and so is its test (2026-12-25: on the default core this file's compile took THE
+;; SESSION and passed the 600 s bound; on VS's own it is THE WINDOWED COMPILE, as the front's)
+;; vs-test-core: vs
 (ns main-test
   "vs.main (src/vs/main.vs) is the `vs` command's front and vs.main.compose / .read / .fs its program composition,
    ported from scripts/vs-wasm-leg (BUILD-CUTOVER §5a groups 1 and 2). Every expected value here is the bash's own
@@ -11,8 +14,10 @@
             [clojure.string :as str]
             [vs.main :as main]
             [vs.main.build :as b]
+            [vs.main.clj :as clj]
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
+            [vs.main.help :as help]
             [vs.main.java :as j]
             [vs.main.read :as rd]
             [vs.main.run :as run]
@@ -21,6 +26,16 @@
             [vs.toolchain.serving :as serving]))
 
 (def ctx (main/context "" "/" {}))
+
+(def no-deps
+  "A folder without a deps.edn. In a folder with one (the tree's own, at /) a call of the Clojure CLI's is a run over that
+   project's class path, whatever its other words."
+  (main/context "" "/test/vs/main/fixtures" {}))
+
+(def on-vs-core
+  "VS's own core, as scripts/vs-wasm-leg composes: on the default core a program's own file is on it too (2026-12-24), so
+   its chain begins with cohost.core's."
+  (main/context "" "/" {"VS_CORE" "vs"}))
 
 (def fx "/test/vs/main/fixtures/app/core.vs")
 
@@ -53,6 +68,44 @@
     (is (not (str/includes? (run/program-text (assoc ctx :report-of "/other.vs") fx) "vs.cohost.report")))
     (is (not= (c/core-surface-key ctx) (c/core-surface-key c2)))))
 
+;; the compose reads the marker with other keys beside it (the number mode's switch, :vs/user-values): read as an exact
+;; text, a file with a second key was a user namespace and got cohost's core
+(deftest a-language-namespace-is-told-by-its-ns-form
+  (doseq [s ["(ns a.b {:vs/lang true})\n" "(ns a.b \"doc\" {:vs/lang true}\n  (:require [c.d :as d]))\n"
+             "(ns a.b {:vs/lang true :vs/user-values true})\n" "(ns a.b {:vs/user-values true :vs/lang true})\n"
+             "(ns a.b\n  {:vs/user-values true,\n   :vs/lang true})\n"]]
+    (is (true? (c/lang-ns-src? s)) s))
+  (doseq [s ["(ns a.b)\n" "(ns a.b (:require [c.d :as d]))\n(def m {:vs/lang true})\n" ";; {:vs/lang true}\n(ns a.b)\n"
+             "(ns a.b ; {:vs/lang true :vs/user-values true}\n  (:require [c.d :as d]))\n" "(ns a.b \"not {:vs/lang true} here\")\n"
+             "(ns a.b {:vs/lang false})\n" "(ns a.b {:vs/user-values true})\n" "(ns a.b {:my.vs/lang true :vs/lang-x true})\n" "(def x 1)\n"]]
+    (is (false? (c/lang-ns-src? s)) s)))
+
+;; a carried namespace's value defs and multi-arity copies are compiled in the program under the line the compose writes:
+;; without the switch there they kept the old numbers and characters
+(deftest a-carried-namespace-keeps-its-number-mode
+  (let [root (str fixtures "/carry")
+        text (c/carried-data (assoc ctx :vsroot root :carried #{"num.both" "num.plain"} :memo nil) (str root "/use.vs"))
+        body (str "\n(def half-of 2)\n")
+        i (str/index-of text "(ns num.plain")
+        both (subs text 0 i)
+        plain (subs text i)]
+    (is (str/starts-with? both (str "(ns num.both {:vs/lang true :vs/user-values true})" body)))
+    (is (str/starts-with? plain (str "(ns num.plain {:vs/lang true})" body)))
+    (doseq [t [both plain]]
+      (is (str/includes? t "([] (/ 1 half-of))"))
+      (is (str/includes? t "[(/ a b) (count \"héllo\")]")))))
+
+;; the windowed compile's X row counts a failed form from 1 over the prelude's forms, then the program's; 0 names none
+(deftest an-x-row-names-its-form
+  (let [texts ["(ns pre)\n(def a 1) ; (def no 0)\n" "(println 1)\n(println zzz)\n"]
+        row (fn [k] (b/row-form (str "X 2 " k " 945 Unable to resolve symbol: zzz in this context") texts))]
+    (is (= "(println zzz)" (str/trim (row 4))))
+    (is (= "(ns pre)" (str/trim (row 1))))
+    (is (nil? (row 0)))
+    (is (nil? (row 5)))
+    (is (nil? (b/row-form "X 1 4 945 Unmatched delimiter: )" texts)))
+    (is (= "(println 1)" (str/trim (b/row-form "X 3 1 9 no" [nil "(println 1)"]))))))
+
 ;; ── the front ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- help-blocks
@@ -77,13 +130,14 @@
   ;;   vs build, vs inspect — the front's only (G20: `vs build` is the front's verb; inspect was answered, unlisted)
   ;;   vs [clj-opt…] — the Clojure CLI's calls answered (K6 goal 3, 2026-12-24), in place of the leg's `vs -M`, which refused
   ;;     -Sdeps, -Spath, -X, -T and -m by name
+  ;;   vs bench — the front's only (THE PERF TABLE, 2026-12-08)
   ;;   vs prove, vs recheck — the front's only (type-system unit 6: VsM's theorems and their Lean re-check)
   ;; and no mesh verb in either (operator 2026-11-27, 2026-11-30 "fix it"). Every other block is byte for byte the leg's.
   (let [usage main/usage-text
         leg (help-blocks (heredoc "usage"))
         front (help-blocks usage)
         changed #{"vs eval" "vs -e" "vs compile" "vs -V"}
-        front-only #{"vs build" "vs inspect" "vs prove" "vs recheck" "vs [clj-opt…]"}]
+        front-only #{"vs bench" "vs build" "vs inspect" "vs prove" "vs recheck" "vs [clj-opt…]"}]
     (is (str/starts-with? usage "usage:\n"))
     (is (not (contains? leg "vs mesh")))
     (is (not (contains? front "vs mesh")))
@@ -100,7 +154,7 @@
     (is (= {:exit 0 :out usage} (main/plan ctx ["-h"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-?"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-q" "--help"])))
-    (is (= {:exit 0 :out usage} (main/plan ctx ["-M" "--help"]))))
+    (is (= {:exit 0 :out (str (str/join "\n" help/clojure-main-lines) "\n")} (main/plan no-deps ["-M" "--help"]))))
   (is (= {:exit 0 :out (heredoc "test_usage")} (main/plan ctx ["test" "--help"])))
   (is (= {:exit 0 :out "vs 0.0.1\n"} (main/plan ctx ["-V"])))
   (is (= {:exit 0 :out "vs 0.0.1\n"} (main/plan ctx ["--version"]))))
@@ -162,9 +216,9 @@
       (is (= ["(+ 1 2)" ["a" "--" "b"]] [(:form p) (:args p)])))
     (let [p (main/plan ctx ["eval" "--max-threads" "3" fx "a"])]
       (is (= [:eval "3" ["a"]] [(:do p) (:max-threads p) (:args p)])))
-    (let [p (main/plan ctx ["-M" fx "a" "--" "b"])]
+    (let [p (main/plan no-deps ["-M" fx "a" "--" "b"])]
       (is (= [:clj fx ["a" "--" "b"]] [(:do p) (:file p) (:args p)])))
-    (let [p (main/plan ctx ["--" fx "a"])]
+    (let [p (main/plan no-deps ["--" fx "a"])]
       (is (= [fx ["a"]] [(:file p) (:args p)])))))
 
 (deftest the-run-threads
@@ -296,18 +350,18 @@
                       [["test" "-v" "--jobs" "2" "cli_test"] :test]
                       [["--test-one" fx "/tmp/r" "/test" "60" "1"] :test-one]
                       [["--compile-windowed" fx] :compile-windowed] [["--compile-core" fx] :compile-windowed]]]
-      (let [p (main/plan ctx argv)]
+      (let [p (main/plan no-deps argv)]
         (is (= w (:do p)) (pr-str argv))
         (is (nil? (:exit p)) (pr-str argv)))))
   (is (= {:aot true :out "/tmp/o.wasm"} (:options (main/plan ctx ["compile" fx "--aot" "-o" "/tmp/o.wasm"]))))
   (is (= "src-eval" (:program (main/plan ctx ["src!" "f.vs" "x" "--eval"]))))
   (is (= "src" (:program (main/plan ctx ["src!" "f.vs" "x" "--" "--eval"]))))
-  (is (= [[:eval "(+ 1 2)"] [:file fx]] (:inits (main/plan ctx ["-M" "-e" "(+ 1 2)" "-i" fx fx]))))
+  (is (= [[:eval "(+ 1 2)"] [:file fx]] (:inits (main/plan no-deps ["-M" "-e" "(+ 1 2)" "-i" fx fx]))))
   (testing "`vs compile <file> --print-sources`: what the bash's compose_argv composes for the file (2026-11-23, its
             pre.map's pieces, then the file; VS_SOURCE_DIR the file's directory, as compile sets it)"
     (is (= "/src/vs/cljs.vs\n/src/vs/cljs/string.vs\n/src/vs/cljs/seq.vs\n/test/vs/main/fixtures/app/web.cljs\n"
            (b/print-sources ctx "/test/vs/main/fixtures/app/web.cljs")))
-    (is (= (str fx "\n") (b/print-sources ctx fx)))))
+    (is (= (str fx "\n") (b/print-sources on-vs-core fx)))))
 
 (deftest the-library-stream
   (testing "the library part's bytes: the bash's pre.lib for web.cljs (2026-11-24 2:50 AM ET: pre.lib 54846, pre.vs
@@ -315,7 +369,7 @@
     (let [web "/test/vs/main/fixtures/app/web.cljs"
           comp (b/compose (assoc-in ctx [:env "VS_SOURCE_DIR"] "/test/vs/main/fixtures/app") web false)]
       (is (= (- (.-length (:pre-text comp)) (.-length "#vs/dialect \"cljs\"\n")) (:lib-bytes comp)))
-      (is (nil? (:lib-bytes (b/compose ctx fx false))))))
+      (is (nil? (:lib-bytes (b/compose on-vs-core fx false))))))
   (testing "lib_stream_bytes: at most the prelude's size, nil under VS_LIB_STREAM_MIN (default 65536)"
     (let [leg "/scripts/vs-wasm-leg" n (fs/size leg)]
       (is (= 70000 (b/lib-stream-bytes ctx {:pre leg :lib-bytes 70000})))
@@ -342,29 +396,62 @@
       (is (= [:main ["-m" "foo.core" "1"]] ((juxt :mode :args) (o "-M" "-m" "foo.core" "1"))))
       (is (:prep (o "-P" "-M:dev")))))
   (testing "the script's own refusals"
-    (is (= {:exit 1 :err "Invalid option: -Sbogus\n"} (main/plan ctx ["-Sbogus"])))
-    (is (= {:exit 1 :err "-A requires an alias\n"} (main/plan ctx ["-A"]))))
-  (testing "a JVM option is read, and nothing off a JVM" (is (= :repl (:do (main/plan ctx ["-J-Xmx1g"])))))
-  (is (= {:exit 2 :err "vs: no such program file: x.clj"} (main/plan ctx ["-M" "x.clj"])))
+    (is (= {:exit 1 :err "Invalid option: -Sbogus"} (main/plan ctx ["-Sbogus"])))
+    (is (= {:exit 1 :err "-A requires an alias"} (main/plan ctx ["-A"]))))
+  (testing "a JVM option is read, and nothing off a JVM" (is (= :repl (:do (main/plan no-deps ["-J-Xmx1g"])))))
+  ;; clojure 1.12.1.1550 prints the same for each of these with and without a deps.edn (run 2026-12-26, no network)
+  (testing "in a folder with a deps.edn the same words are a run over its class path, planned there as without one
+            (the warning of a bare -e is that run's own: vs.main.run/class-path-run)"
+    (doseq [argv [["-J-Xmx1g"] ["-M" fx "a" "--" "b"] ["--" fx "a"] ["-M" fx] ["-M" "-e" "1"] ["-M" "-"]
+                  ["-M" "-e" "(+ 1 2)" "-i" fx fx] ["-M" "x.clj"] ["-M" "--nope"] ["-M" "-i" "nope.vs" fx]
+                  ["-e" "1" "-e" "2"] ["-M" "-i" fx] ["-M" "-e" "1" "-i" fx "-r" "a"] ["-M" "--help"]]]
+      (let [p (main/plan ctx argv)]
+        (is (= :clojure (:do p)) (pr-str argv))
+        (is (= (dissoc (main/plan no-deps argv) :warn) ((:plan p) ctx (clj/main-args (:o p) nil))) (pr-str argv)))))
+  (testing "every spelling of the script's reaches it (MEASURED before, 2026-12-25: `-Tnew`, `-Ttools`, `-Mfoo`, `-R:a`, `-version`
+            as the first word: \"unknown option\", exit 2)"
+    (is (= ["new" "tools" "foo"] (map (fn [w] (let [o (:o (main/plan ctx [w "x"]))] (or (:tool-name o) (:aliases o)))) ["-Tnew" "-Ttools" "-Mfoo"])))
+    (is (= {:exit 1 :err "-R is no longer supported, use -A with repl, -M for main, -X for exec, -T for tool"} (main/plan ctx ["-R:a"])))
+    (is (= {:exit 0 :err "Clojure CLI version 1.12.1.1550"} (main/plan ctx ["-version"]))))
+  (testing "what clojure.main throws before a program runs is an error it reports, exit 1"
+    (let [thrown (fn [& argv] (select-keys (main/plan no-deps (vec argv)) [:do :class :message]))
+          file (fn [f] {:do :thrown :class 'java.io.FileNotFoundException :message (str f " (No such file or directory)")})]
+      (is (= (file "x.clj") (thrown "-M" "x.clj")))
+      (is (= (file "--nope") (thrown "-M" "--nope")))
+      (is (= (file "nope.vs") (thrown "-M" "-i" "nope.vs" fx)))))
+  (testing "`-e` with more of clojure.main's line after it"
+    (is (= [[:eval "1"] [:eval "2"]] (:inits (main/plan no-deps ["-e" "1" "-e" "2"]))))
+    (is (= :eval-form (:do (main/plan ctx ["-e" "1" "-q"])))))
   (testing "-i with no main-opt runs the file and ends, as clojure.main does"
-    (is (= [:clj "-M -i" [[:file fx]]] ((juxt :do :verb :inits) (main/plan ctx ["-M" "-i" fx])))))
+    (is (= [:clj "-M -i" [[:file fx]]] ((juxt :do :verb :inits) (main/plan no-deps ["-M" "-i" fx])))))
   (testing "a script by name; cohost's target in front; another target's program"
-    (is (= [:clj "-M"] ((juxt :do :verb) (main/plan ctx ["-M" fx]))))
-    (is (= (main/plan ctx ["-M" fx "a"]) (main/plan ctx [":vs" "-M" fx "a"])))
+    (is (= [:clj "-M"] ((juxt :do :verb) (main/plan no-deps ["-M" fx]))))
+    (is (= (main/plan no-deps ["-M" fx "a"]) (main/plan no-deps [":vs" "-M" fx "a"])))
     (is (= {:do :target :verb ":jvm" :prog "clojure" :args ["-Spath"]} (main/plan ctx [":jvm" "-Spath"])))
     (is (= {:do :target :verb ":jolt" :prog "cohost" :args [":jolt" "-e" "1"]} (main/plan ctx [":jolt" "-e" "1"]))))
-  (is (= {:exit 2 :err "vs: -i: no such file or resource: nope.vs"} (main/plan ctx ["-M" "-i" "nope.vs" fx])))
-  (is (= 2 (:exit (main/plan ctx ["-M" "-r" "a"]))))
-  (let [d (:out (main/plan ctx ["-Sdescribe"]))]
-    (is (str/starts-with? d "{:version \"0.0.1\"\n :config-files [\"/deps.edn\" \"/.config/clojure/deps.edn\" \"//deps.edn\"]\n"))
-    (is (str/ends-with? d " :sister :unloaded\n :repl \"/src/repl/vs-repl\"}\n")))
-  ;; R1 G19: run in the tree (the vs dir and the cwd one) the project deps.edn is listed once, not twice
-  (is (str/includes? (:out (main/plan (main/context "/w" "/w" {"HOME" "/h"}) ["-Sdescribe"]))
-                     ":config-files [\"/w/deps.edn\" \"/h/.config/clojure/deps.edn\"]\n")))
+  (testing "-i, -e and arguments with -r go to the session"
+    (is (= [:repl [[:eval "1"] [:file fx]] ["a"]] ((juxt :do :inits :args) (main/plan no-deps ["-M" "-e" "1" "-i" fx "-r" "a"])))))
+  (testing "-Sdescribe: the script's keys in the script's order, then the vs runtime's facts; the config folder is the script's"
+    (let [d (:out (main/plan (main/context "/w" "/w" {"HOME" "/h"}) ["-Srepro" "-A:x" "-Sdescribe"]))]
+      (is (str/starts-with? d (str "{:version \"1.12.1.1550\"\n :config-files []\n :config-user \"\"\n :config-project \"deps.edn\"\n"
+                                   " :install-dir \"/w\"\n :config-dir \"/h/.clojure\"\n :cache-dir \"/h/.clojure/.cpcache\"\n"
+                                   " :force false\n :repro true\n :main-aliases \"\"\n :repl-aliases \":x\"\n :artifact ")))
+      (is (str/ends-with? d " :sister :unloaded\n :repl \"/w/src/repl/vs-repl\"}\n"))))
+  ;; R1 G19, against the script on the same two folders (2026-12-25): its config files are its install folder's root
+  ;; deps.edn, then the user's, then "deps.edn"; vs's root deps are built in (vs.main.deps), so it lists the last two, and
+  ;; run in the vs folder itself the project's once
+  (testing "-Sdescribe over a real project and a real user deps.edn, the vs folder another one and the working one"
+    (let [proj "/test/vs/main/fixtures-deps/app" conf "/test/vs/main/fixtures-deps/lib-b" user (str conf "/deps.edn")]
+      (doseq [vsroot ["/w" proj]]
+        (let [d (:out (main/plan (main/context vsroot proj {"HOME" "/h" "CLJ_CONFIG" conf}) ["-Sdescribe"]))]
+          (is (str/includes? d (str "\n :config-files [\"" user "\" \"deps.edn\"]\n :config-user \"" user "\"\n :config-project \"deps.edn\"\n"
+                                    " :install-dir \"" vsroot "\"\n :config-dir \"" conf "\"\n :cache-dir \".cpcache\"\n"))
+              vsroot))))))
 
 ;; ── composition: the bash's answers on the fixtures ──────────────────────────────────────────────────────────────────
 
-(def cctx (-> (c/context "" "/" {"VS_SOURCE_DIR" fixtures})
+;; on VS's own core, as the bash composes; the default core's chain is a case of its own below
+(def cctx (-> (c/context "" "/" {"VS_SOURCE_DIR" fixtures "VS_CORE" "vs"})
               (c/with-table (fs/read-text "/src/vs/kernel/wasm/valuescript.symtab"))))
 
 (defn- app [& names] (mapv (fn [n] (str fixtures "/app/" n)) names))
@@ -379,6 +466,29 @@
            (c/requires-of cljs fx)))
     (is (= (app "base.vs" "util.clj" "web.cljs" "pre/one.vs" "pre/two.vs" "dual.cljs" "legacy.cljc" "extra.vs")
            (c/lib-chain cljs fx))))
+  ;; the bash's answers on the same files with the default core's clause written into each .vs, .clj and .cljc ns form
+  ;; (the read point's rule, docs/cohost-in-vs/PLAN.md K6; read 2026-12-26)
+  (testing "on the default core: each file on it requires cohost.core at its ns form's end, and the chain begins with cohost.core's"
+    (let [dflt (c/with-env cctx "VS_CORE" "")
+          cljs (c/with-env dflt "VS_CLJS_ROOTS" fixtures)
+          core ["/vendor/cohost/src/cohost/scan.cljc" "/vendor/cohost/src/cohost/adapter.cljc"
+                "/vendor/cohost/src/cohost/hosts/vs_core_fns.vs" "/src/vs/interop.vs"
+                "/vendor/cohost/src/cohost/hosts/vs.vs" "/vendor/cohost/src/cohost/memory.cljc"
+                "/vendor/cohost/src/cohost/thread.cljc" "/vendor/cohost/src/cohost/atom.cljc"
+                "/vendor/cohost/src/cohost/io.cljc" "/vendor/cohost/src/cohost/http.cljc"
+                "/vendor/cohost/src/cohost/sql.cljc" "/vendor/cohost/src/cohost/unicode_ranges.cljc"
+                "/vendor/cohost/src/cohost/hosts/auto.vs" "/vendor/cohost/src/cohost/shim.cljc"
+                "/vendor/cohost-core/src/cohost/core.vs"]]
+      (is (= ["app.util" "clojure.string" "app.jvm" "app.pre.one" "app.pre.two" "app.dual" "app.legacy" "cohost.core"
+              "app.extra"]
+             (c/requires-of dflt fx)))
+      (is (= (into core (app "base.vs" "util.clj" "jvm.cljc" "pre/one.vs" "pre/two.vs" "dual.clj" "legacy.cljc" "extra.vs"))
+             (c/lib-chain dflt fx)))
+      (is (= ["app.util" "clojure.string" "app.web" "app.pre.one" "app.pre.two" "app.dual" "app.legacy" "cohost.core"
+              "app.extra"]
+             (c/requires-of cljs fx)))
+      (is (= (into core (app "base.vs" "util.clj" "web.cljs" "pre/one.vs" "pre/two.vs" "dual.cljs" "legacy.cljc" "extra.vs"))
+             (c/lib-chain cljs fx)))))
   (is (= ["/test/vs/main/fixtures" "/src"] (take 2 (c/lib-roots cctx))))
   (is (= "/test/vs/main/fixtures/app/dual.clj" (c/lib-path cctx "app.dual" "clj" fx)))
   (is (= "/test/vs/main/fixtures/app/dual.cljs" (c/lib-path cctx "app.dual" "cljs" fx)))
@@ -401,14 +511,21 @@
               ["lib.two" "../two" "v1"]
               ["io.github.someone.thing" "https://github.com/someone/thing" ""]]
              (c/git-deps cctx deps)))
-      (is (= ["/src/vs/cljs/json.vs" "/src/vs/host.vs" "/src/vs/fetch.vs"] (c/alias-libs cctx deps)))
-      (is (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"]
+      ;; the bash's alias_libs and default_libs on this fixture, read again 2026-12-25: js/fetch is vs.http's and the
+      ;; default modules are vs.atom and vs.region (f2f8c71fd9d and 14aec19fca7, 2026-11-26; they were vs.fetch, vs.eve-disk
+      ;; and vs.mmap)
+      (is (= ["/src/vs/cljs/json.vs" "/src/vs/cap.vs" "/src/vs/host/err.vs" "/src/vs/host/lower.vs" "/src/vs/host/frame.vs"
+              "/src/vs/host/wasi.vs" "/src/vs/host/roots.vs" "/src/vs/host.vs" "/src/vs/base/http.vs" "/src/vs/base/thread.vs"
+              "/vendor/eve/adapters/core/vs/src/eve/host.vs" "/vendor/eve/src/eve/fast_proto.cljc"
+              "/vendor/eve/src/eve/deftype_proto/data.cljc" "/vendor/eve/adapters/process/vs/src/eve/process.vs"
+              "/vendor/eve/src/eve/deftype_proto/serialize.cljc" "/vendor/eve/adapters/http/vs/src/eve/http.vs" "/src/vs/http.vs"]
+             (c/alias-libs cctx deps)))
+      (is (= ["/src/vs/base/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"
+              "/vendor/eve/adapters/encoding/vs/src/eve/encoding.vs"]
              (take 3 (c/default-libs cctx deps))))
-      (is (= "/src/vs/eve_disk.vs" (last (c/default-libs cctx deps))))
-      ;; 21: the bash's default_libs on this fixture, re-read 2026-11-25 after eve's re-vendor (97093d7f30) put
-      ;; eve/fsync.cljc and eve/fast_proto.cljc on vs.eve-disk's chain (19 before it)
-      (is (= 21 (count (c/default-libs cctx deps))))
-      (is (= ["N" "R vs.eve-disk" "M getName" (str "F java" ".io.File") "S Long parseLong"]
+      (is (= ["/src/vs/base/atom.vs" "/src/vs/atom.vs"] (take-last 2 (c/default-libs cctx deps))))
+      (is (= 108 (count (c/default-libs cctx deps))))
+      (is (= ["N" "R vs.atom" "M getName" (str "F java" ".io.File") "S Long parseLong"]
              (j/java-scan (fs/read-text deps))))
       (is (= ["/src/vs/interop.vs" "/src/java/io/IOException.vs" "/src/java/io/File.vs" "/src/java/lang/Character.vs"
               "/src/java/lang/Number.vs" "/src/java/lang/Double.vs" "/src/java/lang/Long.vs" "/src/clojure/lang/Symbol.vs"
@@ -419,6 +536,92 @@
   (is (= ["/src/vs/cljs.vs" "/src/vs/cljs/string.vs" "/src/vs/cljs/seq.vs"]
          (j/cljs-libs cctx [(str fixtures "/app/web.cljs")])))
   (is (= [] (j/cljs-libs cctx [fx]))))
+
+;; MEASURED before (2026-12-26, the installed front): `vs compile p.vs --print-sources` on the default core, then with
+;; VS_CORE=vs on the unchanged file, composed vs.interop in front of a program of two lines that names no Java
+(deftest a-scan-kept-on-disk-is-of-the-text-it-read
+  (let [root "/.scan-scratch"
+        kept (str root "/vs/scan-v2/%test%vs%main%fixtures%app%core.vs")
+        at (fn [core] (j/scan-lines (main/context "" "/" {"XDG_CACHE_HOME" root "VS_CORE" core}) fx))
+        ;; a scan with no word in it is told from one read off the disk by a line put into the kept file
+        mark (fn [] (fs/write-file kept (str (fs/read-text kept) "\nK marked")))
+        marked? (fn [ls] (= "K marked" (last ls)))
+        clause? (fn [ls] (boolean (some (fn [l] (= l "K class")) ls)))]   ; the default core's clause names `class`
+    (doseq [[a b] [["" "vs"] ["vs" ""]]]
+      (fs/rm-rf root)
+      (let [first-scan (at a)]
+        (is (= (= a "") (clause? first-scan)) (pr-str a))
+        (mark)
+        (is (= (conj first-scan "K marked") (at a)) "the file unchanged: read from the disk, not scanned again")
+        (let [other (at b)]
+          (is (= (= b "") (clause? other)) (pr-str a "then" b))
+          (is (not (marked? other)) "the other core's scan is not taken")
+          (when (= b "vs") (is (= ["N"] other))))))
+    (fs/rm-rf root))
+  (testing "without a home nothing is kept"
+    (let [none (main/context "" "/" {"VS_CORE" "vs"})]
+      (is (nil? (c/scan-home none)))
+      (is (= ["N"] (j/scan-lines none fx)))
+      (is (= ["N"] (c/disk-lines none "t-v1" fx (fn [] ["N"]))))
+      (is (not (fs/directory? "/.cache/vs/scan-v2"))))))
+
+(deftest the-reporter-is-loaded-before-the-programs-libraries
+  ;; what an error in a library's own top-level form is reported by: y requires z, z requires x, and x's last form throws
+  (let [dir "/test/vs/main/fixtures/report/"
+        names (fn [file]
+                (let [c1 (assoc (main/context "" "/" {"VS_SOURCE_DIR" "/test/vs/main/fixtures"}) :report-of (str dir file))]
+                  (filterv #{"report.vs" "x.clj" "z.clj"} (map fs/basename (c/lib-chain c1 (str dir file))))))]
+    (is (= ["report.vs" "x.clj" "z.clj"] (names "y.clj")))
+    (is (= ["report.vs" "x.clj"] (names "z.clj")))))
+
+(deftest a-files-requires-are-kept-for-the-text-it-was-read-as
+  ;; x is a library of the reported program z, then the reported program itself
+  (let [root "/.scan-scratch" dir "/test/vs/main/fixtures/report/"
+        at (fn [program file]
+             (c/requires-of (assoc (main/context "" "/" {"VS_SOURCE_DIR" "/test/vs/main/fixtures" "XDG_CACHE_HOME" root "VS_FRONT" "/src/vs/main/front.wasm"})
+                                   :report-of (str dir program))
+                            (str dir file)))]
+    (fs/rm-rf root)
+    (is (= ["cohost.core"] (at "z.clj" "x.clj")))
+    (is (= ["vs.cohost.report" "cohost.core"] (at "x.clj" "x.clj")))
+    (is (= ["cohost.core"] (at "z.clj" "x.clj")))
+    (fs/rm-rf root)))
+
+(deftest a-record-is-kept-while-its-names-mean-the-same
+  (let [rd "/.scan-scratch" rec (str rd "/records")
+        unit (fn [l n & forms] {:logical l :ns n :forms (vec forms)})
+        g "(defn g [x] (f x))"
+        a (unit "a.vs" "a" "(ns a (:require [liba :refer [f]]))" g)
+        put! (fn [n] (fs/mkdirs (str rec "/" n "/g")) (fs/write-file (str rec "/" n "/g/record") "r"))
+        held? (fn [n] (fs/file? (str rec "/" n "/g/record")))
+        ;; the units compiled again when `from` was kept and `to` is run
+        moved (fn [c1 from c2 to] (fs/rm-rf rd) (fs/mkdirs rd) (run/meaning-check! c1 rd rec from) (run/meaning-check! c2 rd rec to))]
+    (is (= [] (moved ctx [a] ctx [a])))
+    (is (= [] (moved ctx [a] ctx [(update a :forms conj "(defn h [] 1)" "(println (h))")])) "another definition")
+    (is (= [] (moved ctx [a] (assoc ctx :report-of "/a.vs") [(assoc-in a [:forms 0] "(ns a (:require [liba :refer [f]] [vs.cohost.report]))")]))
+        "`vs run` and `vs -M`")
+    (is (= ["a.vs"] (moved ctx [a] ctx [(assoc-in a [:forms 0] "(ns a (:require [libb :refer [f]]))")])) "another :require")
+    (is (= ["a.vs"] (moved ctx [a] on-vs-core [a])) "another core")
+    (is (= ["a.vs"] (moved ctx [(assoc-in a [:forms 0] "(ns a)
+")] ctx [(assoc a :forms ["(ns a)
+" "(require '[libb :refer [f]])" g])])) "a top-level require")
+    (let [all (unit "b.vs" "b" "(ns b (:require [c :refer :all]))" "(defn g [x] (dec x))")
+          c1 (unit "c.vs" "c" "(ns c)" "(defn other [] 1)")]
+      (is (= ["b.vs"] (moved ctx [c1 all] ctx [(update c1 :forms conj "(defn dec [x] x)") all])) "a name more in a namespace taken whole")
+      (is (= [] (moved ctx [c1 all] ctx [(assoc-in c1 [:forms 1] "(defn other [] 2)") all]))))
+    ;; the records of the file that moved are gone, the others stand; a tree with no marks was made by an older front
+    (moved ctx [a] ctx [a]) (put! "a") (put! "b")
+    (run/meaning-check! ctx rd rec [a (unit "b.vs" "b" "(ns b)" g)])
+    (is (= [true false] [(held? "a") (held? "b")]))
+    (put! "b")
+    (is (= [] (run/meaning-check! ctx rd rec [a])) "a file that is not in this launch keeps its mark")
+    (is (= [] (run/meaning-check! ctx rd rec [a (unit "b.vs" "b" "(ns b)" g)])))
+    (is (= [true true] [(held? "a") (held? "b")]))
+    (fs/rm-rf rd)))
+
+(deftest a-kept-launch-is-of-one-overflow-mode
+  (is (not= (run/launch-file ctx fx 4) (run/launch-file (assoc ctx :long-overflow "throw") fx 4)))
+  (is (= (run/launch-file ctx fx 4) (run/launch-file (assoc ctx :long-overflow "wrap") fx 4))))
 
 (deftest dialects
   (is (= ["clj" "cljs" "clj"] (mapv (fn [f] (c/file-dialect cctx f)) (app "core.vs" "web.cljs" "jvm.cljc"))))
@@ -477,3 +680,33 @@
       (is (not (fs/file? (str root "/vs/compile/k2/receipts.out"))))
       (fs/rm-rf root)
       (is (not (fs/directory? root))))))
+
+(deftest a-programs-own-exit-code-is-its-runs
+  ;; MEASURED before (2026-12-25): `(System/exit 3)` in a `vs -M` run exited 1 (clojure: 3)
+  (doseq [n [0 1 2 3 4 65 66 71 75 77 134 143 255]] (is (= n (run/clj-map-rc {:exit n :ran true}))))
+  (doseq [n [3 4 65 66 71 75 77 134]] (is (= 1 (run/clj-map-rc {:exit n})))))
+
+(deftest a-session-root-names-its-form
+  (let [src "(ns a.b)\n(def x 1)\n(defn f [] x)\n(defn- g [] 2)\n(println (f))\n(zzz)\n(when x (yyy))\n(www)\n"]
+    (is (= ["(ns a.b)" "(def x 1)" "(defn f [] x)" nil "(defn- g [] 2)" nil "(println (f))" "(zzz)" nil nil]
+           (map (fn [k] (b/root-form src k)) (range 10))))
+    (is (nil? (b/root-form "" 0)))))
+
+(deftest a-read-errors-place-is-counted-from-the-end
+  (let [at (fn [line col & texts] (b/read-rest (str "X 1 0 785 Unmatched delimiter: ) (line " line ", col " col ")") texts))]
+    (is (= "7 \") x\"" (at 4 4 "(p)\n(q)" "(ns a)\n(f)) x\n(g)")))
+    (is (= "7 \") x\"" (at 2 4 nil "(ns a)\n(f)) x\n(g)")))
+    (is (= "7 \") x\"" (at 4 4 "(p \"—é\")\n(q)" "(ns a)\n(f)) x\n(g)")) "a prelude with characters of several bytes")
+    (is (= "7 \") x\"" (at 4 12 "(p)\n(q)" "(ns é)\n(f \"é—\")) x\n(g)")) "the wrong bracket's column is in bytes: é is two, — three")
+    (is (= "0 \"\"" (at 5 4 "(p)\n(q)" "(ns a)\n(f)) x\n(g)")))
+    (is (nil? (at 2 1 "(p)\n(q)" "(f)")) "in the prelude")
+    (is (nil? (at 9 1 nil "(f)")))
+    (is (nil? (b/read-rest "X 1 0 785 no place" ["(f)"])))))
+
+(deftest a-test-file-names-vs-own-core-by-a-line-of-its-head
+  (let [head (fn [n] (apply str (repeat n ";; a line\n")))]
+    (is (= "vs" (t/marker-core ";; vs-test-core: vs\n(ns a.b)\n")))
+    (is (= "vs" (t/marker-core (str (head 19) ";; vs-test-core: vs\n(ns a.b)\n"))))
+    (doseq [s [(str (head 20) ";; vs-test-core: vs\n") "(ns a.b)\n" ";; vs-test-core: clojure\n" ";; vs-test-core: vsx\n"
+               ";; as with ;; vs-test-core: vs\n" ""]]
+      (is (nil? (t/marker-core s)) s))))
