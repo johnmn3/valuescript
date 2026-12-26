@@ -416,11 +416,14 @@
     (reset! rs/classpath cp))
   (is (= "1" (run1 "(.get (java.util.concurrent.atomic.AtomicLong. 1))"))))
 
-(deftest a-file-stops-at-its-first-error
-  (spit "/tmp/vs-session-test-stop.vs" "(def before-err 1)\n(nope-err)\n(println :after-err)")
-  (is (str/includes? (run1 "(load-file \"/tmp/vs-session-test-stop.vs\")") "Unable to resolve symbol: nope-err"))
+(deftest a-text-stops-at-its-first-error
+  (is (str/includes? (run1 "(load-string \"(def before-err 1) (nope-err) (println :after-err)\")") "Unable to resolve symbol: nope-err"))
   (is (= "" (out)))
   (is (= "1" (run1 "before-err"))))
+
+(deftest a-declare-keeps-the-value
+  (is (= "#'user/dk2" (run1 "(declare dk1 dk2)")))
+  (is (= "7" (run1 "(def dk1 7) (declare dk1) dk1"))))
 
 ;; a fn node keeps the name it was given (program_runtime.vs $afnfin): the name was freed under the node, and a later
 ;; free of the fn that captured it dropped whatever block had taken its place

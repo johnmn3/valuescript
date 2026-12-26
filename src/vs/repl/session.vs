@@ -593,7 +593,11 @@
    "vs.interop/construct" r-construct
    "prog-h-defmulti" r-defmulti "prog-h-defmulti-kwr" r-defmulti
    "rt-ptc-fn" ptab-fn "rt-ptc-call1" (fn [nm x] ((ptab-fn nm x) x)) "rt-ptc-call2" (fn [nm x a] ((ptab-fn nm x) x a))
-   "rt-ptc-call3" (fn [nm x a b] ((ptab-fn nm x) x a b))})
+   "rt-ptc-call3" (fn [nm x a b] ((ptab-fn nm x) x a b))
+   ;; a declare keeps its var's value, nil where there is none; the var is the session's mark, which the runtime's row
+   ;; cannot read. MEASURED before (2026-12-25, 30ac5da92f1): (declare a) "Unable to resolve symbol: vs.core/rt-var-root",
+   ;; the reason 6 of usermanager's 97 namespaces did not load
+   "rt-var-root" (fn [v] (if (ev/var-mark? v) (get @ev/globals (ev/var-mark-name v)) (vs.core/rt-var-root v)))})
 
 ;; ── doc metadata: captured from the defining form ───────────────────────────────────────────────────────────
 
