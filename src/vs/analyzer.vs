@@ -151,6 +151,16 @@
   (if (nil? sNs)
     (and (= (vs.analyzer-scope/nsc-name ns) "cohost.core") (vs.analyzer-scope/core-inline? nm) (nil? (scope-local scope nm)))
     (and (= (or (vs.analyzer-scope/nsc-resolve-alias ns sNs) sNs) "cohost.core") (vs.analyzer-scope/core-inline? nm))))
+;; A CALL INSIDE THE DEFAULT CORE OF ONE OF ITS OWN ALIASES. cohost.core takes ~90 of its fns whole from the host,
+;; (def first clojure.core/first); clojure.core itself is compiled with direct linking, so on the JVM core.clj's own call
+;; of first is the fn, whatever #'first holds later. Such a call, bare or spelled cohost.core/first, is clojure.core/first
+;; (note-value-def! marks the names). A program's call of first still reads the var. MEASURED before (2026-12-25, pair
+;; e355e094286b03a7): (with-redefs [first (fn [_] 5)] (first [1])) answered 5, then threw `nth not supported on this
+;; type: Long`, with-redefs-fn's own restoring loop calling the redefined first.
+(defn core-alias-head? [ns sNs nm scope]
+  (and (= (vs.analyzer-scope/nsc-name ns) "cohost.core")
+       (if (nil? sNs) (nil? (scope-local scope nm)) (= sNs "cohost.core"))
+       (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-core-alias/" nm))))
 (defn vs-analyze-symbol [sym scope ns opts]
   (let [nm  (reader-symbol-name sym)
         sNs (reader-symbol-ns sym)
@@ -163,7 +173,7 @@
         (vs-analyze-symbol (vs.reader-host/sym nm "cohost.core") scope ns opts)
       ;; a call of a name Clojure's compiler inlines (vs.analyzer-scope/core-inline?), spelled cohost.core/<nm> or, inside
       ;; core.clj itself, bare: the operation, clojure.core/<nm> as VS's own core compiles it
-      (and head? (not (nil? ns)) (core-inline-head? ns sNs nm scope))
+      (and head? (not (nil? ns)) (or (core-inline-head? ns sNs nm scope) (core-alias-head? ns sNs nm scope)))
         (vs-analyze-symbol (vs.reader-host/sym nm "clojure.core") scope ns opts)
       ;; a `js/` name: the CLJS lowering's in a ClojureScript namespace (CLJS INTEROP, end of file); in a user namespace
       ;; one the artifact serves (vs.analyzer-scope/js-arm?, the JS-ARMS roster) or refused here, as Clojure refuses a
@@ -2544,11 +2554,20 @@
              (not (purity-fn-form? (form-nth form init-idx)))
              (not (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")))
       (vs.analyzer-scope/nsc-add-def! ns (str "--vs-value/" name))
+      nil)
+    ;; cohost.core's (def first clojure.core/first): core-alias-head?, above vs-analyze-symbol
+    (if (and (> (form-count form) init-idx)
+             (= (vs.analyzer-scope/nsc-name ns) "cohost.core")
+             (reader-symbol? (form-nth form init-idx))
+             (= (reader-symbol-ns (form-nth form init-idx)) "clojure.core")
+             (= (reader-symbol-name (form-nth form init-idx)) name))
+      (vs.analyzer-scope/nsc-add-def! ns (str "--vs-core-alias/" name))
       nil)))
 (defn value-call? [head scope ns]
   (and (nil? (reader-symbol-ns head))
        (nil? (scope-local scope (reader-symbol-name head)))
-       (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-value/" (reader-symbol-name head)))))
+       (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-value/" (reader-symbol-name head)))
+       (not (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-core-alias/" (reader-symbol-name head))))))   ;; core-alias-head?
 (defn value-call-form [head form]
   (make-list (accumulator-3 (reader-symbol "let")
                             (make-vector (accumulator-2 (reader-symbol "callee__v") head))
