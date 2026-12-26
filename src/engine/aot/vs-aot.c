@@ -366,6 +366,15 @@ static void logf_(const char *log, const char *fmt, const char *a, double ms) {
  * whose C is put together a second time in 8 parts: 19.65 MB is, 19.80 MB (the pack's instr.wasm) is not. The size decides, not the
  * largest function: front.wasm cut to 19.4 MB with its 736 KB function kept is translated. */
 #define NATIVE_MB(named) ((named) ? "25 MB" : "19 MB when it has no .names file beside it")
+/* 0: a module as large as one that fitted (nothing of that size goes to a JVM: a failure there is a fault of vs's); 2: as large as one
+ * that did not (a JVM, when there is one, does it at once, without the 80 to 100 s the attempt takes to run out); 1: in between, tried.
+ * `named`: 1 with a .names, 0 without; -1: the interpreter's translator, MEASURED 2026-12-26: 28.8 MB is translated in 49 s, 35 MB is not (77 s) */
+static int size_class(const char *wasm, int named) {
+  struct stat st;
+  double mb = stat(wasm, &st) == 0 ? (double) st.st_size / 1e6 : 0;
+  double fits = named < 0 ? 28.8 : named ? 25.5 : 19.65, not = named < 0 ? 35 : named ? 27.2 : 19.8;
+  return mb <= fits ? 0 : mb >= not ? 2 : 1;
+}
 static int module_refused(const char *log);
 /* run, without the java options, once more when the kernel killed it (the OOM killer's SIGKILL under memory pressure);
  * *killed is set when the last try died by a signal: no fault of the module, so its build is not kept as failed */
@@ -608,8 +617,9 @@ static void c_text_store(const char *cache, const char *cdir) {
  * IT COMES FIRST, a JVM on PATH or not (operator, 2026-12-25: "this is VS. It's not Java"; a JVM is a fallback a person
  * chooses). Until then a machine with Java started one for every module, and only a machine without it used the pack's own.
  * JAVA, JAVA_HOME and PATH have no say in which one runs. A JVM is started, when there is one, only where nothing else can
- * compile the module, and says so (jvm_may, jvm_stands_in): the module is more than the native one holds; the native one does
- * not run here; no store has one of this toolchain id and host — an edited ModC, a host no pack is built for. The C is the
+ * compile the module, and says so (jvm_for_size, jvm_may, jvm_stands_in): the module is more than the native one holds, known by its
+ * size (size_class) or tried; the native one does not start on this machine; no store has one of this toolchain id and host — an
+ * edited ModC, a host no pack is built for. A smaller module the native one fails on starts none (operator, 2026-12-26). The C is the
  * same byte for byte (MEASURED 2026-12-25 over 37 modules of the linux-x86_64 pack, 5 KB to 19.65 MB: every file). */
 static int JVM_FOR_IT;   /* set for the module in hand when the native translator could not do it */
 static int fetch_from_store_rel(const char *rel, const char *dir, const char *dst);
@@ -666,14 +676,21 @@ static const char *native_path(const char *p, char *buf, size_t n) {
 #endif
 }
 static int jvm_reachable(void) { return on_path("JAVA", "java"); }
-/* the native translator failed on this module, and a JVM may do it: it ran out of its heap, it did not start on this machine,
- * or it crashed (its stack is this process's, a JVM's is -Xss64m). One that refused the module is no reason — a JVM refuses it
- * too — nor one the kernel took for memory (SIGKILL): a JVM needs more */
-static int jvm_may(const char *log, int killed) {
-  if (JVM_FOR_IT || killed == SIGKILL || (!log_has(log, NATIVE_OOM) && module_refused(log)) || !jvm_reachable()) return 0;
-  note("vs-aot: using the Java on PATH for this module: %s\n", log_has(log, NATIVE_OOM) ? "it is larger than VS can build without Java"
-                                                                                       : "the engine pack's own module compiler does not run on it on this machine");
-  return JVM_FOR_IT = 1;
+static void jvm_says(const char *why) { note("vs-aot: using the Java on PATH for this module: %s\n", why); JVM_FOR_IT = 1; }
+#define LARGER "it is larger than VS can build without Java"
+/* before an attempt: a module as large as one the native translator could not hold goes to the JVM there is */
+static void jvm_for_size(const char *wasm, int named) {
+  if (!JVM_FOR_IT && size_class(wasm, named) == 2 && jvm_reachable()) jvm_says(LARGER);
+}
+/* the native translator failed on this module, and a JVM may do it: it ran out of its heap on one larger than any it held, or it
+ * did not start on this machine (it ended with a code and no word of its own; macOS's loader aborts and says dyld). One that refused
+ * the module is no reason — a JVM refuses it too — nor one the kernel took for memory (SIGKILL): a JVM needs more */
+static int jvm_may(const char *wasm, int named, const char *log, int killed) {
+  int oom = log_has(log, NATIVE_OOM);
+  if (JVM_FOR_IT || killed == SIGKILL || !jvm_reachable()) return 0;
+  if (oom ? size_class(wasm, named) == 0 : module_refused(log) || (killed && !log_has(log, "dyld"))) return 0;
+  jvm_says(oom ? LARGER : "the engine pack's own module compiler does not run on this machine");
+  return 1;
 }
 /* no store has a translator of this id: `name` says so of the one a JVM is about to stand in for. Never silent: the line goes
  * to stderr and, where stderr is captured, to the terminal (note). One place still loses it: `vs run` and `vs compile` capture
@@ -731,12 +748,18 @@ static int emitter_say(void) {
   return 0;
 }
 
-/* `limit`: the size it can be, where that was measured (the module compiler's), else 0 */
-static void die_too_large(const char *wasm, const char *limit, const char *log) {   /* vs.c tier_done reads these words (TOO_LARGE_SAID) */
+#define WASMTIME_FLAGS "-W threads=y,shared-memory=y,exceptions=y,max-wasm-stack=67108864"   /* what a `vs compile`d module needs */
+/* `named` as size_class has it; the size it can be is said where it was measured, the module compiler's */
+static void die_too_large(const char *wasm, int named, const char *log) {   /* vs.c tier_done reads these words (TOO_LARGE_SAID) */
   struct stat st;
   double mb = stat(wasm, &st) == 0 ? (double) st.st_size / 1e6 : 0;
-  note("vs: this program compiles to %.1f MB; without Java, VS can build %s%s. Install Java (a JDK on PATH) to run it, or make "
-       "the program smaller. Log: %s\n", mb, limit ? "native code up to about " : "less than that", limit ? limit : "", log);
+  if (size_class(wasm, named) == 0)
+    note("vs: this is a fault in vs: its translator ran out of memory on this program, which compiles to %.1f MB, a size it holds. "
+         "Log: %s\n", mb, log);
+  else
+    note("vs: this program compiles to %.1f MB; without Java, VS can build %s%s. To run it as it is: `vs compile <program>.vs -o p.wasm`, "
+         "then `wasmtime run " WASMTIME_FLAGS " --dir .::/ p.wasm` (wasmtime.dev). Or install Java (a JDK on PATH), or make the program "
+         "smaller. Log: %s\n", mb, named < 0 ? "less than that" : "native code up to about ", named < 0 ? "" : NATIVE_MB(named), log);
   exit(72);
 }
 
@@ -763,6 +786,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   snprintf(log, sizeof log, "%s/build.log", cdir);
   int ok = 1;
   char nat[4400];
+  jvm_for_size(wasm, names != 0);
   int native = native_translator(cache, tid, nat, sizeof nat);   /* ModC as a native executable; else in a JVM */
   if (!native) jvm_stands_in("module compiler", tid);
   if (!native && !ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
@@ -824,11 +848,11 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     copy_file(log, failedlog);
     rm_rf(tmp);
     unlock(lock);
-    if (!jvm_may(failedlog, 0)) die_too_large(wasm, NATIVE_MB(names), failedlog);
+    if (!jvm_may(wasm, names != 0, failedlog, 0)) die_too_large(wasm, names != 0, failedlog);
     emit_c(wasm, names, cache, keydir, tid);
     return;
   }
-  if (!ok && native && jvm_may(log, killed)) {
+  if (!ok && native && jvm_may(wasm, names != 0, log, killed)) {
     rm_rf(tmp);
     unlock(lock);
     emit_c(wasm, names, cache, keydir, tid);
@@ -981,6 +1005,7 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   snprintf(log, sizeof log, "%s.log", out);
   remove(log);
   char nat[4400];
+  jvm_for_size(wasm, -1);
   int native = native_modi(cache, tid, nat, sizeof nat);   /* ModI as a native executable; else in a JVM */
   if (!native) jvm_stands_in("interpreter translator", tid);
   if (!native && !ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
@@ -1025,8 +1050,8 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
     if (!run_kill_retry(native ? nargv : argv, log, &killed) || !exists(tmp)) {
       remove(tmp);
       unlock(lock);
-      if (!native || !jvm_may(log, killed)) {
-        if (native && log_has(log, NATIVE_OOM)) die_too_large(wasm, 0, log);
+      if (!native || !jvm_may(wasm, -1, log, killed)) {
+        if (native && log_has(log, NATIVE_OOM)) die_too_large(wasm, -1, log);
         die(72, "translator: ModI (log)", log);
       }
       ir_object(wasm, out, outn);
@@ -1809,7 +1834,7 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
     }
     snprintf(failed, sizeof failed, "%s.toolarge/build.log", keydir);
     if (exists(failed) && !(retry && !strcmp(retry, "1"))) {   /* the native translator is not asked again */
-      if (!jvm_reachable()) die_too_large(wasm, NATIVE_MB(named), failed);
+      if (!jvm_reachable() || size_class(wasm, named) == 0) die_too_large(wasm, named, failed);
       JVM_FOR_IT = 1;
     }
     if (build == 2) note("vs-aot: emitting module %s %.12s (key %.12s) for its plan\n", CUR_MODULE, mhex, key);

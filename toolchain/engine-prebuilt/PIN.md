@@ -117,7 +117,8 @@ Mac's pair is copied into the cross build's `prebuilt` the same way. The ids are
 Endive patch or the jar. Its heap is 2 GB, the most
 TeaVM's collector takes. MEASURED 2026-12-24, linux-x86_64: a `vs -e` program (20.6 MB) and a 25.5 MB module compile; a
 27.2 MB one does not (without a `.names` file beside it the limit is about 19 MB):
-`vs-aot` then says the size, that limit and to install Java, and so does the next launch, at once (`<key>.toolarge`).
+from that size on a Java, where there is one, translates the program, and without one `vs-aot` says the size, that limit and
+what to do, at once (`docs/build.md`).
 
 The pack's engine key (the sha256 of each of the engine's own sources, \`check-pin.sh --engine-key\`) is written beside its
 source key in \`PIN-<host>.txt\` as \`ENGINE_KEY=\`; copy it into the host's \`ENGINE_PREBUILT_ENGINE_KEY\` in \`pin.h\`.

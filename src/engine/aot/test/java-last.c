@@ -8,12 +8,16 @@
  * It plays every tool itself, by the name it is started under: `modc` and `modi`, the pack's native translators, put where the
  * cache keeps them; `java` and `javac`, first on PATH and named by JAVA, JAVAC and JAVA_HOME. Each appends a line to a file when
  * it starts. For ModC (emit_c) and ModI (ir_object) both:
- *   1. a native translator that works: it runs, once, and no Java starts, whatever PATH, JAVA and JAVA_HOME hold;
+ *   1. a native translator that works: it runs, once, and no Java starts, whatever PATH, JAVA and JAVA_HOME hold, for a small
+ *      module and for one as large as it is known to hold;
  *   2. one that refuses the module: Java is not asked, it would refuse it too;
- *   3. one out of its heap, one that crashes and one that cannot be started: Java does the module, and stderr says so and why;
- *   4. the same three and no Java: none is started, the build fails;
+ *   3. a module as large as one it could not hold (operator, 2026-12-26: only those): Java does it at once, and stderr says so and why;
+ *      one between the two sizes: the native one is tried, Java does it when its heap runs out; without Java the native one is tried,
+ *      and when it fails the message names the way without Java first;
+ *   4. one that crashes, or is out of its heap, on a module of a size it holds: Java is not started, the build fails and says so;
+ *      one that cannot be started on this machine: Java does the module, and stderr says so; without Java the build fails;
  *   5. no native translator (an edited one, a host without a pack): Java does the module, and stderr says so and why.
- * Check 5 and the Java half of 3 need the pinned Endive jar's file (VS_AOT_ENDIVE_JAR or the cache's): skipped without it.
+ * Check 5 and what Java does itself need the pinned Endive jar's file (VS_AOT_ENDIVE_JAR or the cache's): skipped without it.
  * It prints PASS, FAIL or SKIP for each check and exits 0 only when none fails.
  */
 #define main vs_aot_main
@@ -79,6 +83,7 @@ static const char *find_jar(void) {
   return 0;
 }
 
+static double SIZE_MB;   /* the next modules' size; 0: a few bytes. The file is a hole: nothing is written */
 static char LOGF[PATH_MAX * 2], ERRF[PATH_MAX * 2], OUTF[PATH_MAX * 3];
 /* one module through ModC (modi 0) or ModI (1), in a cache of its own, in a child; its exit status. how: ok, refuse, heap,
  * crash, unstartable (a native translator this machine does not run) or none (there is none); java: Java is on the machine */
@@ -95,6 +100,7 @@ static int translate(int modi, const char *how, int java, const char *jar) {
   snprintf(bin, sizeof bin, "%s/%s", T, java ? "bin" : "nobin");
   snprintf(text, sizeof text, "module %d\n", nth);
   put(wasm, text, "w");
+  if (SIZE_MB > 0 && truncate(wasm, (off_t) (SIZE_MB * 1e6)) != 0) { perror(wasm); exit(2); }
   put(LOGF, "", "w");
   if (modi) translator_id(id, &srcs, &n); else snprintf(id, sizeof id, "the-test-of-which-translator-runs");
   if (strcmp(how, "none")) {
@@ -178,29 +184,53 @@ int main(int argc, char **argv) {
   snprintf(p, sizeof p, "%s/bin/java", T); if (symlink(SELF, p) != 0) { perror("symlink"); return 2; }
   snprintf(p, sizeof p, "%s/bin/javac", T); if (symlink(SELF, p) != 0) { perror("symlink"); return 2; }
   engine_without_its_pack();
-  const char *jar = find_jar(), *cannot[] = {"heap", "crash", "unstartable", 0};
+  const char *jar = find_jar();
   if (!jar) printf("SKIP what Java itself translates (no pinned Endive jar found: set VS_AOT_ENDIVE_JAR)\n");
   for (int modi = 0; modi < 2; modi++) {
-    const char *who = modi ? "modi" : "modc";
+    const char *who = modi ? "modi" : "modc", *does_not[] = {"crash", "heap", 0};
+    const double fits = modi ? 28.8 : 19.6, between = modi ? 32 : 19.7, not = modi ? 35 : 19.8;
     int rc = translate(modi, "ok", 1, jar);
     check(rc == 0 && lines_of(LOGF, who) == 1, who, "java on PATH, JAVA and JAVA_HOME set", "the native one translates the module");
     check(javas() == 0 && !log_has(ERRF, "Java"), who, "java on PATH, JAVA and JAVA_HOME set", "no Java is started, or named");
+    SIZE_MB = fits;
+    rc = translate(modi, "ok", 1, jar);
+    check(rc == 0 && lines_of(LOGF, who) == 1 && javas() == 0 && !log_has(ERRF, "Java"), who, "the largest it holds, java on PATH",
+          "the native one translates it, no Java is started, or named");
+    SIZE_MB = 0;
     rc = translate(modi, "refuse", 1, jar);
     check(rc == 72 && lines_of(LOGF, who) == 1 && javas() == 0, who, "a module it refuses", "refused after one run, Java not asked");
-    for (int i = 0; cannot[i]; i++) {
-      if (jar) {
-        rc = translate(modi, cannot[i], 1, jar);
-        check(rc == 0 && lines_of(LOGF, "java") == 1, who, cannot[i], "Java translates the module");
-        check(log_has(ERRF, "vs-aot: using the Java on PATH for this module: ") &&
-                  log_has(ERRF, !strcmp(cannot[i], "heap") ? "it is larger than VS can build without Java" : "does not run on it on this machine"),
-              who, cannot[i], "stderr says Java is used, and why");
-      }
-      rc = translate(modi, cannot[i], 0, jar);
-      check(rc == 72 && javas() == 0, who, cannot[i], "without Java the build fails and starts none");
-      if (!strcmp(cannot[i], "heap"))
-        check(log_has(ERRF, "vs: this program compiles to ") && log_has(ERRF, "Install Java (a JDK on PATH) to run it"), who, cannot[i],
-              "and says the size, the limit and what to do");
+    for (int i = 0; does_not[i]; i++) {
+      rc = translate(modi, does_not[i], 1, jar);
+      check(rc == 72 && lines_of(LOGF, who) >= 1 && javas() == 0, who, does_not[i], "a small module, java on PATH: the build fails, no Java is started");
+      if (!strcmp(does_not[i], "heap"))
+        check(log_has(ERRF, "vs: this is a fault in vs: ") && !log_has(ERRF, "Java"), who, does_not[i], "and says the fault is vs's");
     }
+    if (jar) {
+      SIZE_MB = not;
+      rc = translate(modi, "ok", 1, jar);
+      check(rc == 0 && lines_of(LOGF, "java") == 1 && lines_of(LOGF, who) == 0, who, "as large as one it did not hold", "Java translates it, at once");
+      check(log_has(ERRF, "vs-aot: using the Java on PATH for this module: " LARGER), who, "as large as one it did not hold", "stderr says Java is used, and why");
+      SIZE_MB = between;
+      rc = translate(modi, "ok", 1, jar);
+      check(rc == 0 && lines_of(LOGF, who) == 1 && javas() == 0, who, "between the sizes", "the native one translates it, no Java is started");
+      rc = translate(modi, "heap", 1, jar);
+      check(rc == 0 && lines_of(LOGF, who) == 1 && lines_of(LOGF, "java") == 1 && log_has(ERRF, LARGER), who, "between the sizes, out of its heap",
+            "Java translates it, and stderr says why");
+      SIZE_MB = 0;
+      rc = translate(modi, "unstartable", 1, jar);
+      check(rc == 0 && lines_of(LOGF, "java") == 1 && log_has(ERRF, "does not run on this machine"), who, "unstartable", "Java translates the module, and stderr says why");
+    }
+    SIZE_MB = 0;
+    rc = translate(modi, "unstartable", 0, jar);
+    check(rc == 72 && javas() == 0, who, "unstartable", "without Java the build fails and starts none");
+    SIZE_MB = not;
+    rc = translate(modi, "ok", 0, jar);
+    check(rc == 0 && lines_of(LOGF, who) == 1, who, "as large as one it did not hold, no java", "the native one is tried");
+    rc = translate(modi, "heap", 0, jar);
+    check(rc == 72 && javas() == 0, who, "out of its heap, no java", "the build fails and starts none");
+    check(log_has(ERRF, "vs: this program compiles to ") && log_has(ERRF, "then `wasmtime run ") && log_has(ERRF, "Or install Java"), who,
+          "out of its heap, no java", "and says the size and what to do, the way without Java first");
+    SIZE_MB = 0;
     if (jar) {
       rc = translate(modi, "none", 1, jar);
       check(rc == 0 && lines_of(LOGF, "java") == 1, who, "none for this machine", "Java translates the module");

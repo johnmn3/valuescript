@@ -82,6 +82,11 @@ The output is an ordinary WASI module:
 wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ hello.wasm
 ```
 
+`vs run` turns the module into native code first. In this version the translator that does it holds a program of up to about 25 MB (the
+`vs compile`d file with its names; MEASURED 2026-12-24, linux-x86_64: 25.5 MB yes, 27.2 MB no). A larger one is translated by a Java,
+when there is one on PATH, and stderr says so; without Java it ends with the size and this way to run it, the command above. A later
+version is to lift the limit.
+
 A compile prints one receipt per stage on stdout (forms read, analyzed, lowered to IR, bytes emitted) and the link's
 `L <bytes> <functions> <legs> <leaves>` row on stderr. A compile served from the compile cache prints the receipts of the compile that made
 the entry (the native front; the leg prints none on a hit). A form the emitter cannot lower stops the compile at that form
