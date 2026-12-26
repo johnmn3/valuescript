@@ -37,3 +37,20 @@ no object cache is lost. No kernel, record or pair changes.
 
 vec-nth at 162 instructions (8.3 ns) opened the loop turn's memory scope late, by hand. It opens after a call that can allocate, so a
 block of one turn would live until the loop ends. Found by the record-field agent by reading; not run.
+
+## The merged build: the change list, frozen before the build
+
+John, 2026-12-25, on the three things a thread remembers between reads: "Yes, approved on all 3". Not in this build, and not
+approved: the late scope above, and dropping nth's page-magic test.
+
+| where | change |
+| --- | --- |
+| `program_runtime.vs` | `rt-get-door` answers a record's field by (type, keyword), a plain map's keyword by its remembered hash and its integer without a key block; not-found 0 is nil, its block made on a miss alone. New rows `rt-get-long` (key as two raw words), `rt-nth-ix` (index as one raw word), `rt-vcall1` (a def'd value read and applied, a multimethod found by name). `rt-nth-door`, `vnth_fast`, `apply-value-1`, `box-i32`: each question once. `rt-read-tracking!` empties the thread's keyword table |
+| `vars.vs` | `vr-cached` in one pass |
+| `thread_word.vs`, `kernel.vs` | the keyword table's per-thread word (`thw_memo` 9) |
+| `tally.vs` | `tally_scope_close`: its plainest case alone, the rest in `tally_scope_close_body` |
+| `jit_wasm.vs`, `wasm/backend.vs` | the four call sites: a rung long as key, as index, the literal nil not-found, a def'd value called on one argument |
+| `ModC.java`, `vsmod.h` | a program's own file copies kernel rows of at most 32 lines in line; `popcnt` where the CPU has it |
+
+Left out on purpose: `clo-invoke1` in one pass (THE LINK trusts a closure's id only as `clo-cid`'s result, `closures.vs`), and testing
+an INT32 box first when a number is unboxed (about four instructions, and it moves two compiler twins).

@@ -1,0 +1,32 @@
+== fn
+vs-pos 1 relative
+b0+15 2 5 14 5 56
+b0+21 2 5 3 17 31
+b0+23 2 6 9 6 19
+b0+57 2 6 5 17 30
+b0+59 2 7 7 7 54 vs.wasm.backend/gap!
+b0+282 2 6 5 17 30
+b0+283 2 8 16 8 29 vs.wasm.backend/rung-s
+b0+400 2 8 7 17 29
+b0+402 2 9 66 9 86 vs.jit-wasm/call-arg
+b0+447 2 9 47 9 91 vs.wasm.backend/d-host-operand
+b0+463 2 10 47 13 98
+b0+465 2 11 61 12 110
+b0+469 2 12 63 12 109
+b0+471 2 12 79 12 99 vs.jit-wasm/call-arg
+b0+516 2 12 63 12 109
+b0+527 2 11 61 12 110
+b0+531 2 13 61 13 97
+b0+539 2 10 47 13 98
+b0+543 2 14 47 14 113
+b0+545 2 14 80 14 112
+b0+557 2 14 47 14 113
+b0+561 2 15 61 15 81 vs.jit-wasm/call-arg
+b0+606 2 15 47 15 86 vs.wasm.backend/d-door-nf
+b0+716 2 9 33 15 87
+b0+720 2 9 18 16 49 vs.wasm.backend/dcall-form
+b0+722 2 16 35 16 48
+b0+726 2 9 18 16 49 vs.wasm.backend/dcall-form
+b0+752 2 9 9 17 28
+b0+762 2 6 5 17 30
+b0+763 0 0 0 0 0

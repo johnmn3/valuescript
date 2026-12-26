@@ -4,10 +4,10 @@
                   {:export "vr-row-alloc"}
                   [base] (wasm/nop)) (wasm/defn vr-put-absent [name val] (wasm/nop)) (wasm/defn- vr_commit_root [a prev val] (wasm/nop)) (wasm/defn- vr_store [name val overwrite] (wasm/nop)) (wasm/defn- vr_aval [a] (wasm/nop)) (wasm/defn- vr_root [x] (wasm/nop)) (wasm/defn vr-cas [name exp new] (wasm/nop)) (wasm/defn- vr_var_val [x] (wasm/nop)) (wasm/defn- vr_cache_handle [a] (wasm/nop)) (wasm/defn- vr_cache_atom [] (wasm/nop)) (wasm/defn- vr_cache_blk [] (wasm/nop)) (wasm/defn- vr_cached [s] (wasm/nop)) (wasm/defn- vr_cache_fill
                   {:return :none}
-                  [s x] (wasm/nop)) (wasm/defn vr-cached [s] (wasm/nop)) (wasm/defn vr-gen [] (wasm/nop)) (wasm/defn vr-var-leaf [s] (wasm/nop)) (wasm/defn vr-var-word [x] (wasm/nop)) (wasm/defn- vr_root_read [s] (wasm/nop)) (wasm/defn vr-get [name] (wasm/nop)) (wasm/defn- str_has_p [nm nl off w n] (wasm/nop)) (wasm/defn- lang_str_p [nm nl] (wasm/nop)) (wasm/defn- lang_key_p [kp kl] (wasm/nop)) (wasm/defn vr-get-tail [bare] (wasm/nop)) (wasm/defn vr-find-str [s] (wasm/nop)) (wasm/defn vr-find-root [s] (wasm/nop)) (wasm/defn vr_var_of
+                  [s x] (wasm/nop)) (wasm/defn vr-cached {:raw-memory true} [s] (wasm/nop)) (wasm/defn vr-gen [] (wasm/nop)) (wasm/defn vr-var-leaf [s] (wasm/nop)) (wasm/defn vr-var-word [x] (wasm/nop)) (wasm/defn- vr_root_read [s] (wasm/nop)) (wasm/defn vr-get [name] (wasm/nop)) (wasm/defn- str_has_p [nm nl off w n] (wasm/nop)) (wasm/defn- lang_str_p [nm nl] (wasm/nop)) (wasm/defn- lang_key_p [kp kl] (wasm/nop)) (wasm/defn vr-get-tail [bare] (wasm/nop)) (wasm/defn vr-find-str [s] (wasm/nop)) (wasm/defn vr-find-root [s] (wasm/nop)) (wasm/defn vr_var_of
                   {:export "vr-var-of"}
                   [s] (wasm/nop)) (wasm/defn vr_var_root
                   {:export "vr-var-root"}
                   [x] (wasm/nop)) (wasm/defn- vt_root [] (wasm/nop)) (wasm/defn- vt_cmp [a al b bl] (wasm/nop)) (wasm/defn- vt_find [kp kl] (wasm/nop)) (wasm/defn- vt_hit [s] (wasm/nop)) (wasm/defn- vt_tail [bp bl] (wasm/nop)) (wasm/defn vt_val
                   {:export "var-value"}
-                  [r] (wasm/nop)))
+                  [r] (wasm/nop)) (wasm/defn- vr_cached_g [s] (wasm/nop)))

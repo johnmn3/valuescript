@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/pm_nth_ix
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:7313d5b748717d7f9dc687e6f3b01832d85c9c425191fc3ca948110dfbbd36a1 2526
+module kbody k1.body sha256:fab2d6fb29ede77fc4b580b618d7b0677c874229e8845a6f7a4559830255e4f5 328 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-nth-ix"
+layout kernel
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

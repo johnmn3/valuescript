@@ -6,9 +6,9 @@ module fn fn.wasm sha256:4247ea86f6420777b9ed0f460e047b169e4f5b52adc644de5ce322f
 leaf fn 0 "vs.jit.wasm-builder/i32-const"
 leaf fn 1 "vs.jit.wasm-builder/i32-add"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-unbox-f64-inline" ["mb"] [1 :any "op do"]]
 cost none :any 1
 layout none
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

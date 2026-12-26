@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-vcall1
+source src/vs/jit_wasm.vs
+span sha256:0a08405682f61f62588cfc1da360551e8e025ea6c38f02f32ea7b4097c24499c 305
+module fn fn.wasm sha256:16e5d8e5c712fa72cf305fe2b0e00959399742d830b5e352be43247aa15c61bf 808 kind=1
+leaf fn 0 "vs.core/rt-v"
+leaf fn 1 "call1"
+leaf fn 2 "str"
+leaf fn 3 "vs.jit-wasm/wasm-intern-str"
+leaf fn 4 "vs.jit-wasm/emit-gap"
+leaf fn 5 "fn"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 9 "vs.jit.wasm-builder/i32-const"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-call"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-fn-node
+inline vs.jit-wasm/w5-emit-dcall
+inline vs.jit-wasm/w5-vcall1-off
+inline vs.jit-wasm/w6-emit-host-operand
+inline vs.jit-wasm/w6-mt-host
+inline vs.jit-wasm/wu-fi-d2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w5-emit-vcall1" ["mb" "node" "env"] [1 :let "noff" [2 :call "vs.jit-wasm/w5-vcall1-off"] [3 :if [4 :any "no-axiom <"] [5 :call "vs.jit-wasm/emit-gap"] [6 :any "op do"]]]]
+cost none :callee 2
+layout value
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

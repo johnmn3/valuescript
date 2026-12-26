@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/pm_read_tracking
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:c9759aa45f3fafc487819f85694ff48bb8bf77509b4e59bdacbb17ef58ec420c 726
-module kbody k1.body sha256:7dddff7f2983eac7c7a0af6bf41471431dd434bf585b78d49ac1a3c2b0997e9c 108 mode=k1
+span sha256:75baa55d14118f1bef2f015a25468bff5a978543e28430625c9807f3a947c8eb 844
+module kbody k1.body sha256:e7169dc63e4ca6dcf7ca5ffa33e26a3c627631cdfbf25e48550add45859ebbed 111 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-read-tracking!"
 layout kernel
-minter 7e9b17a4afec7c5814637822314648de28702de7a0bbc48ca4212e537305ca8f
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

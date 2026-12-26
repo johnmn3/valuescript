@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-vcall1-off
+source src/vs/jit_wasm.vs
+span sha256:c0bede581237f613e7765c2bb5ca00979bbb8d11764092c124b89b080a4b6f9f 70
+module fn fn.wasm sha256:528a925b9551486b5f1e6aaabf89fcf173d20226c13e1d5acd86762a27773f73 402 kind=1
+leaf fn 0 "vs.core/rt-v"
+leaf fn 1 "call1"
+leaf fn 2 "str"
+leaf fn 3 "vs.jit-wasm/wasm-intern-str"
+type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w5-vcall1-off" [] [1 :call "vs.jit-wasm/wasm-intern-str" [2 :any "str of other than a text and a raw number"]]]
+cost none :any 2
+layout none
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

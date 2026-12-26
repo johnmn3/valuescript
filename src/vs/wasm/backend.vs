@@ -4705,6 +4705,69 @@
                              noff (jw/wu-fi-d3))
                  host-type)))))
 
+(defn d-door-nf "jw/w5-emit-door-nf: a door's not-found, the literal nil the word 0" [cx node env]
+  (if (jw/w5-nil-literal? node) 0 (d-host-operand cx node env)))
+
+(defn d-emit-get-long
+  "jw/w5-emit-get-long (THE GET DOOR'S RAW LONG): (vs.core/rt-get-door c k nf), k a local the rung holds as a long — c, the
+   long's two words raw through the i64 scratch s0, nf, the call vs.core/rt-get-long (u.d4)"
+  [cx node env]
+  (let [noff (jw/wasm-intern-str "vs.core/rt-get-long")]
+    (if (< noff 0)
+      (gap! "w5-emit-get-long: the rt-get-long leaf")
+      (let [s0 (rung-s cx 0)]
+        (cu/pair (dcall-form cx (cu/dsl-list4 (d-host-operand cx (jw/call-arg node 0) env)
+                                              (cu/dsl-list3 'wasm/do
+                                                            (cu/dsl-list3 'wasm/set! s0
+                                                              (d-emit-rung cx (jw/call-arg node 1) env 0xF2))
+                                                            (cu/dsl-list2 'wasm/i32-wrap-i64 s0))
+                                              (cu/dsl-list2 'wasm/i32-wrap-i64 (cu/dsl-list3 'wasm/shr-u s0 32))
+                                              (d-door-nf cx (jw/call-arg node 2) env))
+                             noff (jw/wu-fi-d4))
+                 host-type)))))
+
+(defn d-emit-get-nil
+  "jw/w5-emit-get-nil (THE GET DOOR WITH NO NOT-FOUND): (vs.core/rt-get-door c k nil), the nil passed as the word 0 (u.d3)"
+  [cx node env noff]
+  (cu/pair (dcall-form cx (cu/dsl-list3 (d-host-operand cx (jw/call-arg node 0) env)
+                                        (d-host-operand cx (jw/call-arg node 1) env)
+                                        0)
+                       noff (jw/wu-fi-d3))
+           host-type))
+
+(defn d-emit-nth-ix
+  "jw/w5-emit-nth-ix (THE NTH DOOR'S RAW INDEX): (vs.core/rt-nth-door v i), i a local the rung holds as a long — v, the index
+   as an i32 (-1 when the long does not fit), the call vs.core/rt-nth-ix (u.d2)"
+  [cx node env]
+  (let [noff (jw/wasm-intern-str "vs.core/rt-nth-ix")]
+    (if (< noff 0)
+      (gap! "w5-emit-nth-ix: the rt-nth-ix leaf")
+      (let [s0 (rung-s cx 0)]
+        (cu/pair (dcall-form cx (cu/dsl-list2 (d-host-operand cx (jw/call-arg node 0) env)
+                                              (cu/dsl-list4 'wasm/select
+                                                            (cu/dsl-list3 'wasm/do
+                                                                          (cu/dsl-list3 'wasm/set! s0
+                                                                            (d-emit-rung cx (jw/call-arg node 1) env 0xF2))
+                                                                          (cu/dsl-list2 'wasm/i32-wrap-i64 s0))
+                                                            -1
+                                                            (cu/dsl-list3 'wasm/=
+                                                                          (cu/dsl-list2 'wasm/i64-extend-i32-s (cu/dsl-list2 'wasm/i32-wrap-i64 s0))
+                                                                          s0)))
+                             noff (jw/wu-fi-d2))
+                 host-type)))))
+
+(defn d-emit-vcall1
+  "jw/w5-emit-vcall1 (THE CALL OF A DEF'D VALUE): (f x), f a name read as a value, x a local or a literal — the name's leaf, x,
+   the call vs.core/rt-vcall1 (u.d2)"
+  [cx node env]
+  (let [noff (jw/w5-vcall1-off)]
+    (if (< noff 0)
+      (gap! "w5-emit-vcall1: the row's leaf")
+      (cu/pair (dcall-form cx (cu/dsl-list2 (d-host-operand cx (jw/call-arg (jw/call-fn-node node) 0) env)
+                                            (d-host-operand cx (jw/call-arg node 0) env))
+                           noff (jw/wu-fi-d2))
+               host-type))))
+
 (defn d-emit-typed-call
   "jw/w5-emit-typed-call (THE TYPED CALL, U2 step 5a, §2.2 (d)): u.t:<sig> at import fi over the arguments raw at the
    signature's valtypes (a long / double param's argument d-emit-rung at its class, an any param's a slab offset) and the
@@ -4756,6 +4819,9 @@
   (let [mb (cx-mb cx)]
     (let [noff (jw/-wcoff node) argc (jw/ir-call-argc node) name (jw/uni-callee-name node) cname (jw/-wcnm node)]
       (cond
+        ;; THE CALL OF A DEF'D VALUE (jw/w5-vcall1?): the value read and applied by one row
+        (and (< noff 0) (jw/w5-vcall1? mb node))
+          (d-emit-vcall1 cx node env)
         (< noff 0)
           (if (and (<= argc 3) (>= (jw/wcall-fi mb) 0))
             (cu/pair (call-fi cx (+ (jw/wcall-fi mb) argc)
@@ -4765,6 +4831,13 @@
         ;; THE STR DOOR'S RAW LONG (jw/w5-str2-long?): the door's number a rung long, its words raw to rt-str2-door-l
         (jw/w5-str2-long? node env)
           (d-emit-str2-long cx node env)
+        ;; THE READ DOORS' ARMS (jit_wasm.vs): a raw long key, a raw index, no not-found
+        (jw/w5-get-long? node env)
+          (d-emit-get-long cx node env)
+        (jw/w5-nth-ix? node env)
+          (d-emit-nth-ix cx node env)
+        (jw/w5-get-nil? node)
+          (d-emit-get-nil cx node env noff)
         ;; THE TYPED CALL (jw/w5-typed-site, U2 step 5a): a callee instance the arguments match, its signature imported
         (some? (jw/w5-typed-site mb node env))
           (let [ts (jw/w5-typed-site mb node env)] (d-emit-typed-call cx node env (nth ts 0) (nth ts 1) noff))

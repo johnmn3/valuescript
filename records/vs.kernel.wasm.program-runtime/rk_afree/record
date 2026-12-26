@@ -6,4 +6,4 @@ module kbody k1.body sha256:4a3d0f5648b59f721d1bca1c7e7ceb807a9355f1863dd06681c0
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-free-blocks"
 layout kernel
-minter 7e9b17a4afec7c5814637822314648de28702de7a0bbc48ca4212e537305ca8f
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

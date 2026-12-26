@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-guarded-parts
 source src/vs/wasm/backend.vs
 span sha256:d7e90d9f15ad690cd310a5f6448611b93676731d9cbae8a064b9344e2e696a6e 1262
-module fn fn.wasm sha256:2b86006724d150d61f2a65580652a3111910c7ff06f16d8c4f0a57a79f275426 1953 kind=1
+module fn fn.wasm sha256:abdad6fa109363eb4aed775431a237edbb041e3fbffc7f36015c97eddc00596b 2162 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-guard-mask"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
@@ -11,25 +11,32 @@ leaf fn 4 "vs.jit-wasm/w5-guard-has?"
 leaf fn 5 "vs.jit-wasm/w5-guard-rank"
 leaf fn 6 "vs.wasm.backend/d-guard-unbox-one"
 leaf fn 7 "vs.compiler-utils/acc+"
-leaf fn 8 "vs.jit-wasm/w5-guard-k"
-leaf fn 9 "vs.jit-wasm/w5-guard-remap-on"
-leaf fn 10 "vs.jit-wasm/w5-typed-raw-watch!"
-leaf fn 11 "vs.jit-wasm/w5-guard-on"
-leaf fn 12 "vs.wasm.backend/host-type"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.jit-wasm/w5-rung-type?"
-leaf fn 15 "vs.wasm.backend/d-emit-rung"
-leaf fn 16 "vs.compiler-utils/pair"
-leaf fn 17 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 18 "vs.compiler-utils/pair-form"
-leaf fn 19 "vs.jit-wasm/w5-typed-raw-noted?"
-leaf fn 20 "vs.jit-wasm/w5-guard-remap-off"
-leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 8 "params"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "vs.jit-wasm/ir-count"
+leaf fn 11 "vs.jit-wasm/w5-guard-k"
+leaf fn 12 "vs.jit-wasm/w5-guard-remap-on"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "vs.jit-wasm/w5-typed-raw-watch!"
+leaf fn 15 "body"
+leaf fn 16 "vs.jit-wasm/w5-guard-on"
+leaf fn 17 "vs.wasm.backend/host-type"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.jit-wasm/w5-rung-type?"
+leaf fn 20 "vs.wasm.backend/d-emit-rung"
+leaf fn 21 "vs.compiler-utils/pair"
+leaf fn 22 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 23 "vs.compiler-utils/pair-form"
+leaf fn 24 "vs.jit-wasm/w5-typed-raw-noted?"
+leaf fn 25 "vs.jit-wasm/w5-guard-remap-off"
+leaf fn 26 "vs.core/rt-vec-lit"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/param-count
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t2] [:tuple [:any [:no-summary "vs.compiler-utils/acc"]] [:any [:no-summary "vs.compiler-utils/pair-form"]] [:any [:no-summary "vs.compiler-utils/pair-form"]] [:any [:no-summary "vs.jit-wasm/w5-typed-raw-noted?"]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Join :nil [:tuple t3 :boolean] :nil] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:tuple [:any [:no-summary "vs.kernel-collections/reader_accum_new"]] [:any [:no-summary "vs.form-runtime/formNth"]] [:any [:no-summary "vs.form-runtime/formNth"]] [:any :ambiguous]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-guarded-parts" ["cx" "irfn" "env" "slots"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "mask" [5 :call "vs.jit-wasm/w5-guard-mask" [6 :var "env"]] [7 :let "nb" [8 :call "vs.jit-wasm/numbox-scratch" [9 :var "mb"]] [10 :let "sets" [11 :loop [["p" [12 :const 0]] ["a" [13 :call "vs.compiler-utils/acc"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom inc"] [18 :if [19 :call "vs.jit-wasm/w5-guard-has?" [20 :var "mask"] [21 :var "p"]] [22 :call "vs.compiler-utils/acc+" [23 :var "a"] [24 :call "vs.wasm.backend/d-guard-unbox-one" [25 :var "p"] [26 :any "no-axiom +"]]] [27 :var "a"]]] [28 :var "a"]]] [29 :let "rung" [30 :any "op do"] [31 :let "noted" [32 :call "vs.jit-wasm/w5-typed-raw-noted?"] [33 :let "boxed" [34 :any "op do"] [35 :any "vector-items"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

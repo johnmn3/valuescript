@@ -1,0 +1,4 @@
+vs.jit-wasm/w5-nil-literal?
+vs.jit-wasm/w6-emit-host-operand
+vs.jit.wasm-builder/i32-const
+vs.macros/defn-core

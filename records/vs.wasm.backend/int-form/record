@@ -9,10 +9,10 @@ leaf fn 2 "values-equal"
 leaf fn 3 "\x01wasm\x00bit-xor"
 leaf fn 4 "vs.compiler-utils/dsl-list3"
 leaf fn 5 "vs.core/rt-lng-bits"
-type 1 [:fn [[:long] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]
+type 1 [:fn [[:long] [:any [:no-summary "vs.core/rt-flist3"]]]]
 typed 0 long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/int-form" ["n"] [1 :if [2 :let "and__0" [3 :any "no-axiom >="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom <"] [8 :if [9 :var "and__1"] [10 :any "no-axiom ="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :any "no-axiom bit-or"] [16 :const 1]] [17 :var "n"]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

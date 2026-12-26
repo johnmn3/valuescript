@@ -2,60 +2,71 @@ vs-record 1
 name vs.wasm.backend/d-emit-rung
 source src/vs/wasm/backend.vs
 span sha256:5482f3a1d93c5aa8ba8217762cab96c91dd95ff40471d455de2484a5c688a022 1960
-module fn fn.wasm sha256:b38df92fdbfd9b40e65cd8171e79df78a3f5001e4fff4e96135c0b039dc5db84 4704 kind=1
+module fn fn.wasm sha256:5244da90bdec16763f0f2940866527d9299dbecb71c800dd155194fbba6c9845 4808 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-than"
-leaf fn 5 "\x01wasm\x00bit-xor"
-leaf fn 6 "vs.compiler-utils/dsl-list3"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
-leaf fn 8 "vs.compiler-utils/form-nth"
-leaf fn 9 "vs.jit-wasm/w5-rung-local-index"
-leaf fn 10 "l"
-leaf fn 11 "str"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs.wasm.backend/d-rung-call"
-leaf fn 14 "vs.jit-wasm/w5-charcode-dispatch-str?"
-leaf fn 15 "vs.wasm.backend/d-rung-charcode"
-leaf fn 16 "\x01wasm\x00if"
-leaf fn 17 "\x02:-"
-leaf fn 18 "vs.jit-wasm/w6-valtype"
-leaf fn 19 "\x02:i32"
-leaf fn 20 "\x02:f64"
-leaf fn 21 "\x02:i64"
-leaf fn 22 "\x02:f32"
-leaf fn 23 "valtype "
-leaf fn 24 "vs.wasm.backend/gap-mode"
-leaf fn 25 "lookup-value"
-leaf fn 26 "deref"
-leaf fn 27 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 28 "UNI-GAP"
-leaf fn 29 "println"
-leaf fn 30 "vs.jit-wasm/emit-gap"
-leaf fn 31 "\x02:dsl-gap"
-leaf fn 32 "vs.core/rt-kvmap-own"
-leaf fn 33 "throw-error"
-leaf fn 34 "vs.wasm.backend/d-emit-test"
-leaf fn 35 "vs.jit-wasm/w5-rung-noret?"
-leaf fn 36 "vs.wasm.backend/d-rung-noret"
-leaf fn 37 "vs.wasm.backend/d-emit-rung"
-leaf fn 38 "vs.wasm.backend/d-rung-boxed-long"
-leaf fn 39 "vs.compiler-utils/dsl-list6"
-leaf fn 40 "vs.wasm.backend/d-rung-let"
-leaf fn 41 "vs.wasm.backend/d-emit-loop-at"
-leaf fn 42 "vs.compiler-utils/pair-form"
-leaf fn 43 "w5-emit-rung: a node the rung does not carry"
-leaf fn 44 "w5-emit-rung: the operand's class is not the target's"
+leaf fn 3 "value"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "less-than"
+leaf fn 7 "\x01wasm\x00bit-xor"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.compiler-utils/dsl-list2"
+leaf fn 10 "vs.compiler-utils/form-nth"
+leaf fn 11 "vs.jit-wasm/w5-rung-local-index"
+leaf fn 12 "l"
+leaf fn 13 "str"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "vs.wasm.backend/d-rung-call"
+leaf fn 16 "vs.jit-wasm/w5-charcode-dispatch-str?"
+leaf fn 17 "else"
+leaf fn 18 "vs.wasm.backend/d-rung-charcode"
+leaf fn 19 "\x01wasm\x00if"
+leaf fn 20 "\x02:-"
+leaf fn 21 "vs.jit-wasm/w6-valtype"
+leaf fn 22 "\x02:i32"
+leaf fn 23 "\x02:f64"
+leaf fn 24 "\x02:i64"
+leaf fn 25 "\x02:f32"
+leaf fn 26 "valtype "
+leaf fn 27 "vs.wasm.backend/gap-mode"
+leaf fn 28 "lookup-value"
+leaf fn 29 "deref"
+leaf fn 30 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 31 "UNI-GAP"
+leaf fn 32 "println"
+leaf fn 33 "vs.jit-wasm/emit-gap"
+leaf fn 34 "\x02:dsl-gap"
+leaf fn 35 "vs.core/rt-kvmap-own"
+leaf fn 36 "throw-error"
+leaf fn 37 "test"
+leaf fn 38 "vs.wasm.backend/d-emit-test"
+leaf fn 39 "then"
+leaf fn 40 "vs.jit-wasm/w5-rung-noret?"
+leaf fn 41 "vs.wasm.backend/d-rung-noret"
+leaf fn 42 "vs.wasm.backend/d-emit-rung"
+leaf fn 43 "vs.wasm.backend/d-rung-boxed-long"
+leaf fn 44 "vs.compiler-utils/dsl-list6"
+leaf fn 45 "vs.wasm.backend/d-rung-let"
+leaf fn 46 "vs.wasm.backend/d-emit-loop-at"
+leaf fn 47 "vs.compiler-utils/pair-form"
+leaf fn 48 "w5-emit-rung: a node the rung does not carry"
+leaf fn 49 "w5-emit-rung: the operand's class is not the target's"
+leaf fn 50 "vs.core/rt-lng-bits"
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/vt-kw
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+typed 0 any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-rung" ["cx" "node" "env" "target"] [1 :if [2 :any "no-axiom ="] [3 :let "tn" [4 :call "vs.jit-wasm/ir-type-key" [5 :var "node"]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.compiler-utils/dsl-list2" [9 :any "op quote"] [10 :call "vs.wasm.backend/int-form" [11 :call "vs.jit-wasm/ir-lit-int" [12 :var "node"]]]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.wasm.backend/lsym" [16 :call "vs.jit-wasm/w5-rung-local-index" [17 :call "vs.wasm.backend/cx-mb" [18 :var "cx"]] [19 :var "node"] [20 :var "env"]]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.wasm.backend/d-rung-call" [24 :var "cx"] [25 :var "node"] [26 :var "env"]] [27 :if [28 :let "and__0" [29 :any "no-axiom ="] [30 :if [31 :var "and__0"] [32 :call "vs.jit-wasm/w5-charcode-dispatch-str?" [33 :var "node"] [34 :var "env"]] [35 :var "and__0"]]] [36 :call "vs.wasm.backend/d-rung-charcode" [37 :var "cx"] [38 :call "vs.jit-wasm/ir-if-else" [39 :var "node"]] [40 :var "env"]] [41 :if [42 :any "no-axiom ="] [43 :call "vs.compiler-utils/dsl-list6" [44 :any "op quote"] [45 :const :other] [46 :call "vs.wasm.backend/vt-kw" [47 :call "vs.jit-wasm/w6-valtype" [48 :var "target"]]] [49 :call "vs.wasm.backend/d-emit-test" [50 :var "cx"] [51 :call "vs.jit-wasm/ir-if-test" [52 :var "node"]] [53 :var "env"]] [54 :if [55 :call "vs.jit-wasm/w5-rung-noret?" [56 :call "vs.jit-wasm/ir-if-then" [57 :var "node"]]] [58 :call "vs.wasm.backend/d-rung-noret" [59 :var "cx"] [60 :call "vs.jit-wasm/ir-if-then" [61 :var "node"]] [62 :var "env"]] [63 :if [64 :any "no-axiom ="] [65 :call "vs.wasm.backend/d-emit-rung" [66 :var "cx"] [67 :call "vs.jit-wasm/ir-if-then" [68 :var "node"]] [69 :var "env"] [70 :var "target"]] [71 :call "vs.wasm.backend/d-rung-boxed-long" [72 :var "cx"] [73 :call "vs.jit-wasm/ir-if-then" [74 :var "node"]] [75 :var "env"]]]] [76 :if [77 :call "vs.jit-wasm/w5-rung-noret?" [78 :call "vs.jit-wasm/ir-if-else" [79 :var "node"]]] [80 :call "vs.wasm.backend/d-rung-noret" [81 :var "cx"] [82 :call "vs.jit-wasm/ir-if-else" [83 :var "node"]] [84 :var "env"]] [85 :call "vs.wasm.backend/d-emit-rung" [86 :var "cx"] [87 :call "vs.jit-wasm/ir-if-else" [88 :var "node"]] [89 :var "env"] [90 :var "target"]]]] [91 :if [92 :any "no-axiom ="] [93 :call "vs.wasm.backend/d-rung-let" [94 :var "cx"] [95 :var "node"] [96 :var "env"] [97 :var "target"]] [98 :if [99 :any "no-axiom ="] [100 :call "vs.wasm.backend/d-rung-charcode" [101 :var "cx"] [102 :var "node"] [103 :var "env"]] [104 :if [105 :any "no-axiom ="] [106 :call "vs.compiler-utils/pair-form" [107 :call "vs.wasm.backend/d-emit-loop-at" [108 :var "cx"] [109 :var "node"] [110 :var "env"] [111 :var "target"]]] [112 :call "vs.wasm.backend/gap!" [113 :const :other]]]]]]]]]]] [114 :call "vs.wasm.backend/gap!" [115 :const :other]]]]
 cost none :any 2
-layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+layout value
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

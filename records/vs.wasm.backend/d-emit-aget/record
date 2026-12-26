@@ -2,51 +2,54 @@ vs-record 1
 name vs.wasm.backend/d-emit-aget
 source src/vs/wasm/backend.vs
 span sha256:9ee20681efdb62707a38ab624f92f72217e76678844045d2976d3c332886205d 1797
-module fn fn.wasm sha256:38913ebd5caea1838391ca25fea46d4341071e2769fede37c0a2f21f8af0378a 2675 kind=1
+module fn fn.wasm sha256:ebf81e6ee11c0d880c4fd811f0fcf1bc8532a11c04a1b0ee93c383bd2d79c9ac 2727 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
-leaf fn 2 "l"
-leaf fn 3 "str"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "vs.jit-wasm/numbox-scratch"
-leaf fn 6 "vs.jit-wasm/local-windex"
-leaf fn 7 "vs.jit-wasm/w5-rung-mt"
-leaf fn 8 "values-equal"
-leaf fn 9 "\x01wasm\x00set!"
-leaf fn 10 "vs.wasm.backend/d-emit-rung"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
-leaf fn 12 "vs.wasm.backend/host-type"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 15 "vs.compiler-utils/pair-form"
-leaf fn 16 "\x01wasm\x00<u"
-leaf fn 17 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 18 "\x01wasm\x00i32-load"
-leaf fn 19 "\x02:offset"
-leaf fn 20 "vs.compiler-utils/dsl-list4"
-leaf fn 21 "vs.compiler-utils/dsl-list2"
-leaf fn 22 "vs.wasm.backend/d-aidx-ok"
-leaf fn 23 "\x01wasm\x00i32-wrap-i64"
-leaf fn 24 "\x01wasm\x00if"
-leaf fn 25 "\x02:-"
-leaf fn 26 "\x02:i32"
-leaf fn 27 "greater-or-equal"
-leaf fn 28 "less-than"
-leaf fn 29 "\x01wasm\x00bit-xor"
-leaf fn 30 "vs.compiler-utils/dsl-list6"
-leaf fn 31 "\x01wasm\x00do"
-leaf fn 32 "vs.wasm.backend/d-acc-test"
-leaf fn 33 "\x01wasm\x00+"
-leaf fn 34 "\x01wasm\x00shl"
-leaf fn 35 "vs.wasm.backend/d-emit-raw-boxed-read"
-leaf fn 36 "vs.compiler-utils/pair"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-mmap-scratch"
+leaf fn 4 "l"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.jit-wasm/numbox-scratch"
+leaf fn 8 "vs.jit-wasm/local-windex"
+leaf fn 9 "vs.jit-wasm/w5-rung-mt"
+leaf fn 10 "values-equal"
+leaf fn 11 "\x01wasm\x00set!"
+leaf fn 12 "vs.wasm.backend/d-emit-rung"
+leaf fn 13 "vs.compiler-utils/dsl-list3"
+leaf fn 14 "vs.wasm.backend/host-type"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 17 "vs.compiler-utils/pair-form"
+leaf fn 18 "\x01wasm\x00<u"
+leaf fn 19 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 20 "\x01wasm\x00i32-load"
+leaf fn 21 "\x02:offset"
+leaf fn 22 "vs.compiler-utils/dsl-list4"
+leaf fn 23 "vs.compiler-utils/dsl-list2"
+leaf fn 24 "vs.wasm.backend/d-aidx-ok"
+leaf fn 25 "\x01wasm\x00i32-wrap-i64"
+leaf fn 26 "\x01wasm\x00if"
+leaf fn 27 "\x02:-"
+leaf fn 28 "\x02:i32"
+leaf fn 29 "greater-or-equal"
+leaf fn 30 "less-than"
+leaf fn 31 "\x01wasm\x00bit-xor"
+leaf fn 32 "vs.compiler-utils/dsl-list6"
+leaf fn 33 "\x01wasm\x00do"
+leaf fn 34 "vs.wasm.backend/d-acc-test"
+leaf fn 35 "\x01wasm\x00+"
+leaf fn 36 "\x01wasm\x00shl"
+leaf fn 37 "vs.wasm.backend/d-emit-raw-boxed-read"
+leaf fn 38 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-aidx
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-aget" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "ix" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 1]] [8 :let "ti" [9 :call "vs.jit-wasm/w5-mmap-scratch" [10 :var "mb"]] [11 :let "t" [12 :call "vs.wasm.backend/lsym" [13 :var "ti"]] [14 :let "s0" [15 :call "vs.wasm.backend/rung-s" [16 :var "cx"] [17 :const 0]] [18 :let "lw" [19 :call "vs.wasm.backend/lsym" [20 :call "vs.jit-wasm/local-windex" [21 :var "mb"] [22 :call "vs.jit-wasm/call-arg" [23 :var "node"] [24 :const 0]]]] [25 :let "rung-ix" [26 :any "no-axiom ="] [27 :let "set-ix" [28 :if [29 :var "rung-ix"] [30 :call "vs.compiler-utils/dsl-list3" [31 :any "op quote"] [32 :var "s0"] [33 :call "vs.wasm.backend/d-emit-rung" [34 :var "cx"] [35 :var "ix"] [36 :var "env"] [37 :const 242]]] [38 :call "vs.compiler-utils/dsl-list3" [39 :any "op quote"] [40 :var "t"] [41 :call "vs.compiler-utils/pair-form" [42 :call "vs.wasm.backend/d-emit-as-boxed" [43 :var "cx"] [44 :var "ix"] [45 :var "env"] [46 :any "op var"]]]]] [47 :let "ok" [48 :if [49 :var "rung-ix"] [50 :call "vs.compiler-utils/dsl-list3" [51 :any "op quote"] [52 :var "s0"] [53 :call "vs.compiler-utils/dsl-list2" [54 :any "op quote"] [55 :call "vs.compiler-utils/dsl-list4" [56 :any "op quote"] [57 :var "lw"] [58 :const :other] [59 :const 28]]]] [60 :call "vs.wasm.backend/d-aidx-ok" [61 :var "ti"] [62 :var "lw"]]] [63 :let "j" [64 :if [65 :var "rung-ix"] [66 :call "vs.compiler-utils/dsl-list2" [67 :any "op quote"] [68 :var "s0"]] [69 :call "vs.wasm.backend/d-aidx" [70 :var "t"]]] [71 :call "vs.compiler-utils/pair" [72 :call "vs.compiler-utils/dsl-list3" [73 :any "op quote"] [74 :var "set-ix"] [75 :call "vs.compiler-utils/dsl-list6" [76 :any "op quote"] [77 :const :other] [78 :const :other] [79 :call "vs.compiler-utils/dsl-list6" [80 :any "op quote"] [81 :const :other] [82 :const :other] [83 :call "vs.wasm.backend/d-acc-test" [84 :var "lw"]] [85 :var "ok"] [86 :const 0]] [87 :call "vs.compiler-utils/dsl-list4" [88 :any "op quote"] [89 :call "vs.compiler-utils/dsl-list3" [90 :any "op quote"] [91 :call "vs.compiler-utils/dsl-list4" [92 :any "op quote"] [93 :var "lw"] [94 :const :other] [95 :const 24]] [96 :call "vs.compiler-utils/dsl-list3" [97 :any "op quote"] [98 :var "j"] [99 :const 2]]] [100 :const :other] [101 :const 24]] [102 :call "vs.wasm.backend/d-emit-raw-boxed-read" [103 :var "cx"] [104 :var "node"] [105 :var "env"] [106 :var "lw"] [107 :if [108 :var "rung-ix"] [109 :const 6] [110 :const 4]] [111 :if [112 :var "rung-ix"] [113 :any "no-axiom +"] [114 :var "ti"]]]]] [115 :any "op var"]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

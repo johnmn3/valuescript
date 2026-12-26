@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-door-nf
+source src/vs/jit_wasm.vs
+span sha256:c2b821993db937b94ceebf9155143463cede2ead32e1a6a7d4048a4c17f34033 138
+module fn fn.wasm sha256:5b022a60d402ddedc6c12cca6ab18ef284c027780a73c06c5e597b1fc8961868 740 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit.wasm-builder/i32-const"
+leaf fn 4 "vs.jit-wasm/w6-emit-host-operand-c"
+inline vs.jit-wasm/w5-nil-literal?
+inline vs.jit-wasm/w6-emit-host-operand
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w5-emit-door-nf" ["mb" "node" "env"] [1 :if [2 :call "vs.jit-wasm/w5-nil-literal?" [3 :var "node"]] [4 :call "vs.jit.wasm-builder/i32-const" [5 :var "mb"] [6 :const 0]] [7 :call "vs.jit-wasm/w6-emit-host-operand" [8 :var "mb"] [9 :var "node"] [10 :var "env"]]]]
+cost none :callee 2
+layout value
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

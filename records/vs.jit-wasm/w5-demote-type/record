@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-demote-type" ["env" "slot" "t"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :call "vs.jit-wasm/w5-demote?" [7 :var "env"] [8 :var "slot"]] [9 :var "and__0"]]] [10 :call "vs.jit-wasm/w6-mt-host-f64"] [11 :if [12 :let "and__0'1" [13 :call "vs.jit-wasm/w5-rung-type?" [14 :var "t"]] [15 :if [16 :var "and__0'1"] [17 :let "and__1" [18 :call "vs.jit-wasm/w5-demote?" [19 :var "env"] [20 :var "slot"]] [21 :if [22 :var "and__1"] [23 :any "no-axiom not"] [24 :var "and__1"]]] [25 :var "and__0'1"]]] [26 :call "vs.jit-wasm/w6-mt-host"] [27 :var "t"]]]]
 cost none :any 3
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 cutoff=1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

@@ -9,4 +9,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-rng-pow2" ["k"] [1 :loop [["i" [2 :var "k"]] ["v" [3 :const 1]]] [4 :if [5 :any "no-axiom >"] [6 :recur [7 :any "no-axiom dec"] [8 :any "no-axiom *"]] [9 :var "v"]]]]
 cost none :any 5
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 cutoff=1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

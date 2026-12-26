@@ -16514,6 +16514,92 @@
         (w5-emit-dcall mb noff (wu-fi-d3))
         (w6-mt-host)))))
 
+;; THE READ DOORS' ARMS (P, 2026-12-25; the four below, their DSL twins vs.wasm.backend's d-emit-*). The rows are
+;; program_runtime.vs THE READ, ONE DOOR's; each site asks the row it asked before when its arm does not fit.
+;; MEASURED before: docs/receipts/2026-12-25-read-gaps.
+;; THE GET DOOR'S RAW LONG: (vs.core/rt-get-door c k nf), k a local the rung holds as a long: c, then the long's two words
+;; (THE STR DOOR'S RAW LONG's spelling), then nf, the call vs.core/rt-get-long (u.d4); no box for k. The site's miss arm
+;; boxes k for prog--get as before
+(defn w5-get-long? [node env]
+  (and (= (ir-call-argc node) 3)
+       (= (uni-callee-name node) "vs.core/rt-get-door")
+       (= (ir-type-key (call-arg node 1)) 0x4e4c4f43)
+       (= (w5-rung-mt (call-arg node 1) env) 0xF2)))
+;; a door's not-found: the literal nil as the word 0, which both doors read as nil — its block made on a miss alone
+(defn w5-emit-door-nf [mb node env]
+  (if (w5-nil-literal? node) (vs.jit.wasm-builder/i32-const mb 0) (w6-emit-host-operand mb node env)))
+(defn w5-emit-get-long [mb node env]
+  (let [noff (wasm-intern-str "vs.core/rt-get-long")]
+    (if (< noff 0)
+      (emit-gap)
+      (let [s (w5-rung-s mb 0)]
+        (w6-emit-host-operand mb (call-arg node 0) env)
+        (w5-emit-rung mb (call-arg node 1) env 0xF2)
+        (vs.jit.wasm-builder/local-set mb s)
+        (vs.jit.wasm-builder/local-get mb s) (w5-op mb 0xa7)
+        (vs.jit.wasm-builder/local-get mb s) (w5-i64-const mb 32) (w5-op mb 0x88) (w5-op mb 0xa7)
+        (w5-emit-door-nf mb (call-arg node 2) env)
+        (w5-emit-dcall mb noff (wu-fi-d4))
+        (w6-mt-host)))))
+;; THE GET DOOR WITH NO NOT-FOUND: (vs.core/rt-get-door c k nil), the same row, the nil passed as the word 0
+(defn w5-get-nil? [node]
+  (and (= (ir-call-argc node) 3)
+       (= (uni-callee-name node) "vs.core/rt-get-door")
+       (w5-nil-literal? (call-arg node 2))))
+(defn w5-emit-get-nil [mb node env noff]
+  (w6-emit-host-operand mb (call-arg node 0) env)
+  (w6-emit-host-operand mb (call-arg node 1) env)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (w5-emit-dcall mb noff (wu-fi-d3))
+  (w6-mt-host))
+;; THE NTH DOOR'S RAW INDEX: (vs.core/rt-nth-door v i), i a local the rung holds as a long: v, then the index as one i32,
+;; -1 ("no door": prog--nth--2 answers over the boxed long, as before) when the long does not fit, the call
+;; vs.core/rt-nth-ix (u.d2)
+(defn w5-nth-ix? [node env]
+  (and (= (ir-call-argc node) 2)
+       (= (uni-callee-name node) "vs.core/rt-nth-door")
+       (= (ir-type-key (call-arg node 1)) 0x4e4c4f43)
+       (= (w5-rung-mt (call-arg node 1) env) 0xF2)))
+(defn w5-emit-nth-ix [mb node env]
+  (let [noff (wasm-intern-str "vs.core/rt-nth-ix")]
+    (if (< noff 0)
+      (emit-gap)
+      (let [s (w5-rung-s mb 0)]
+        (w6-emit-host-operand mb (call-arg node 0) env)
+        (w5-emit-rung mb (call-arg node 1) env 0xF2)
+        (vs.jit.wasm-builder/local-set mb s)
+        (vs.jit.wasm-builder/local-get mb s) (w5-op mb 0xa7)
+        (vs.jit.wasm-builder/i32-const mb -1)
+        (vs.jit.wasm-builder/local-get mb s) (w5-op mb 0xa7) (w5-op mb 0xac)       ;; i64.extend_i32_s of its low word
+        (vs.jit.wasm-builder/local-get mb s) (w5-op mb 0x51)                       ;; i64.eq
+        (w5-op mb 0x1b)                                                            ;; select
+        (w5-emit-dcall mb noff (wu-fi-d2))
+        (w6-mt-host)))))
+;; THE CALL OF A DEF'D VALUE: (f x), f a name read as a value (`(lookup-value "<name>")`, w5-var-read-node?) and x a local
+;; or a literal — so nothing runs between the read and the call that could redefine f — is one row, vs.core/rt-vcall1 name x
+;; (u.d2): the value read now and applied, a multimethod's cached method found by the name. The row's name is spelled in two
+;; pieces: a leaf of its text would be a by-name reference in this compiler's own image, and THE LINK's core walk would
+;; follow it through lookup-value into the closure mints (w5-lookup-value-name?'s note)
+(defn w5-vcall1? [mb node]
+  (and (= (ir-call-argc node) 1)
+       (>= (wcall-fi mb) 0)
+       (uni-flag mb)
+       (let [f (call-fn-node node) xk (ir-type-key (call-arg node 0))]
+         (and (= (ir-type-key f) 0x4e43414c)
+              (w5-var-read-node? f)
+              (w6-string-literal? (call-arg f 0))
+              (or (= xk 0x4e4c4f43) (= xk 0x4e4c4954))))))
+(defn w5-vcall1-off [] (wasm-intern-str (str "vs.core/rt-v" "call1")))
+(defn w5-emit-vcall1 [mb node env]
+  (let [noff (w5-vcall1-off)]
+    (if (< noff 0)
+      (emit-gap)
+      (do
+        (w6-emit-host-operand mb (call-arg (call-fn-node node) 0) env)
+        (w6-emit-host-operand mb (call-arg node 0) env)
+        (w5-emit-dcall mb noff (wu-fi-d2))
+        (w6-mt-host)))))
+
 (defn w5-emit-uni-call [mb node env]
   (let [noff (-wcoff node)
         argc (ir-call-argc node)
@@ -16523,6 +16609,9 @@
         ;; ns-qualified (vs.x/make-if-node) so the full `name` would miss; cname matches.
         cname (-wcnm node)]
     (cond
+      ;; THE CALL OF A DEF'D VALUE (above)
+      (and (< noff 0) (w5-vcall1? mb node))
+      (w5-emit-vcall1 mb node env)
       (< noff 0)
       ;; no static callee name → a PARAM/LOCAL fn-value call (f acc x). When the frame
       ;; imported the u.W applyval family (wcall-fi≥0, set by wmulti/wuni when the body
@@ -16546,6 +16635,13 @@
       ;; THE STR DOOR'S RAW LONG: the door's number a rung long, its two words raw to vs.core/rt-str2-door-l (above)
       (w5-str2-long? node env)
       (w5-emit-str2-long mb node env)
+      ;; THE READ DOORS' ARMS (above): a raw long key, a raw index, no not-found
+      (w5-get-long? node env)
+      (w5-emit-get-long mb node env)
+      (w5-nth-ix? node env)
+      (w5-emit-nth-ix mb node env)
+      (w5-get-nil? node)
+      (w5-emit-get-nil mb node env noff)
       ;; THE TYPED CALL (U2 step 5a, §2.2 (d)): a callee instance the arguments match, its signature imported by the def's own
       ;; fn frame (the frame table) — u.t:<sig>, the arguments raw, the answer the handle (w5-emit-typed-call)
       (some? (w5-typed-site mb node env))

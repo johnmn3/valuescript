@@ -87,7 +87,8 @@
                (wasm/if (wasm/= k 5) (wasm/global-get ThreadUnsafe_THW_CAS_SCRATCH)
                  (wasm/if (wasm/= k 6) (wasm/global-get ThreadUnsafe_THW_PIN_TAB)
                    (wasm/if (wasm/= k 7) (wasm/global-get ThreadUnsafe_THW_MEMO_PTC)
-                     (wasm/if (wasm/= k 8) (wasm/global-get ThreadUnsafe_THW_MEMO_KKL) (wasm/global-get ThreadUnsafe_THW_MEMO_FNV))))))))))
+                     (wasm/if (wasm/= k 8) (wasm/global-get ThreadUnsafe_THW_MEMO_KKL)
+                       (wasm/if (wasm/= k 9) (wasm/global-get ThreadUnsafe_THW_MEMO_KWH) (wasm/global-get ThreadUnsafe_THW_MEMO_FNV)))))))))))
      (wasm/defn thw_memo_set {:export true :return :none} [k t]
        (wasm/if (wasm/= k 0) (wasm/global-set ThreadUnsafe_THW_MEMO_BDM t)
          (wasm/if (wasm/= k 1) (wasm/global-set ThreadUnsafe_THW_MEMO_DBL t)
@@ -96,7 +97,8 @@
                (wasm/if (wasm/= k 5) (wasm/global-set ThreadUnsafe_THW_CAS_SCRATCH t)
                  (wasm/if (wasm/= k 6) (wasm/global-set ThreadUnsafe_THW_PIN_TAB t)
                    (wasm/if (wasm/= k 7) (wasm/global-set ThreadUnsafe_THW_MEMO_PTC t)
-                     (wasm/if (wasm/= k 8) (wasm/global-set ThreadUnsafe_THW_MEMO_KKL t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t))))))))))
+                     (wasm/if (wasm/= k 8) (wasm/global-set ThreadUnsafe_THW_MEMO_KKL t)
+                       (wasm/if (wasm/= k 9) (wasm/global-set ThreadUnsafe_THW_MEMO_KWH t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t)))))))))))
 
      ;; THE PERSISTENT SCRATCH'S PER-THREAD STATE (c-speed U2.1 K6e; PLAN.md §2.A "Per-thread state",
      ;; vs/bench/runs-2026-11-05/cspeed/PLAN.md:85-183): the vs.ThreadUnsafePscr rows' words — the head run (its first
@@ -423,3 +425,9 @@
         (wasm/global-set ThreadUnsafe_THW_DS_SP p)))
     (wasm/defn tally_ds_hits {:export true} [] (wasm/global-get ThreadUnsafe_THW_DS_HITS))
     (wasm/defn tally_ds_misses {:export true} [] (wasm/global-get ThreadUnsafe_THW_DS_MISSES))])
+
+;; THE KEYWORD'S HASH's word (P, 2026-12-25; John's approval of the same day): k 9 of thw_memo — program_runtime.vs THE
+;; KEYWORD'S HASH (16 KB), 0 = not made yet. LAST in kernel.vs, so every existing function and global keeps its index; rule
+;; 12's four clauses are held where the table is used.
+(def kwh-body
+  '[(wasm/global ThreadUnsafe_THW_MEMO_KWH {:mut :i32} 0)])

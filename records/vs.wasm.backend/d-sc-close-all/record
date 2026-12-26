@@ -25,11 +25,11 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-sc-close-neutral-all
 inline vs.wasm.backend/d-sc-close-pass
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add [:any [:no-summary "vs.jit-wasm/w5-sc-base"]] t6 :string] [:Arith :add [:any [:no-summary "vs.jit-wasm/w5-sc-base"]] t7 :string] [:Arith :sub t2 :long t10] [:Arith :sub t6 :long t8] [:Arith :sub t7 :long t9] [:Join t10 t8 t6] [:Join t10 t9 t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6 :string] [:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t7 :string] [:Arith :sub t2 :long t10] [:Arith :sub t6 :long t8] [:Arith :sub t7 :long t9] [:Counted [:or :nil t1]] [:Join t10 t8 t6] [:Join t10 t9 t7] [:Seqable [:or :nil t1] t11]] [:fn [[t0 [:or :nil t1] t2 t3 t4 t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,any,long,any,any,any>any fn$t0
 typed 1 any,any,double,any,any,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-sc-close-all" ["cx" "env" "from" "to" "v" "rmt"] [1 :if [2 :any "no-axiom <="] [3 :var "v"] [4 :let "mb" [5 :call "vs.wasm.backend/cx-mb" [6 :var "cx"]] [7 :let "b" [8 :call "vs.jit-wasm/w5-sc-base" [9 :var "mb"] [10 :var "env"]] [11 :if [12 :call "vs.jit-wasm/w5-sc-raw-mt?" [13 :var "rmt"]] [14 :let "sc" [15 :call "vs.jit-wasm/w5-sc-raw-park" [16 :var "mb"] [17 :var "env"] [18 :var "rmt"]] [19 :if [20 :any "no-axiom >="] [21 :call "vs.compiler-utils/form-conj" [22 :call "vs.wasm.backend/d-sc-close-neutral-all" [23 :var "cx"] [24 :var "env"] [25 :var "from"] [26 :var "to"] [27 :call "vs.compiler-utils/dsl-list2" [28 :any "op quote"] [29 :call "vs.compiler-utils/dsl-list3" [30 :any "op quote"] [31 :call "vs.wasm.backend/lsym" [32 :var "sc"]] [33 :var "v"]]]] [34 :call "vs.wasm.backend/lsym" [35 :var "sc"]]] [36 :var "v"]]] [37 :loop [["k" [38 :any "no-axiom -"]] ["acc" [39 :var "v"]]] [40 :if [41 :any "no-axiom >="] [42 :recur [43 :any "no-axiom -"] [44 :call "vs.wasm.backend/d-sc-close-pass" [45 :var "cx"] [46 :var "env"] [47 :var "acc"] [48 :any "no-axiom +"]]] [49 :var "acc"]]]]]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

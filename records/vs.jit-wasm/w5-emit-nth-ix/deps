@@ -1,0 +1,15 @@
+<
+vs.jit-wasm/call-arg
+vs.jit-wasm/emit-gap
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w5-emit-rung
+vs.jit-wasm/w5-op
+vs.jit-wasm/w5-rung-s
+vs.jit-wasm/w6-emit-host-operand
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/wasm-intern-str
+vs.jit-wasm/wu-fi-d2
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/local-set
+vs.macros/defn-core

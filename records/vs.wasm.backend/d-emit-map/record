@@ -2,32 +2,41 @@ vs-record 1
 name vs.wasm.backend/d-emit-map
 source src/vs/wasm/backend.vs
 span sha256:5ad90cbd7c219dd3c2f3fbc13ac64b04b47ef83d4958a9d6c3affba4052f6370 392
-module fn fn.wasm sha256:6ef916d3c278c42219cd1942415df3e3f0f2f53973777b2e5672f8e0884dc99f 1454 kind=1
-module clo-7e834685c97de395 clo-7e834685c97de395.wasm sha256:b137f1a1cbf0b378b235d833ac223248b7e2926368eb3aef67626e9eacdaf1b9 352 kind=1 cid=clo-7e834685c97de395 capc=1 argc=1
-module clo-d95ec7379023bc3b clo-d95ec7379023bc3b.wasm sha256:ab6e93f52622a45cb85ee58688ce478e5b0a232e68c8798ec24e1d57728f495c 352 kind=1 cid=clo-d95ec7379023bc3b capc=1 argc=1
-leaf fn 0 "vs.jit-wasm/map-count"
-leaf fn 1 "clo-7e834685c97de395"
-leaf fn 2 "vs.jit-wasm/wu-fi-vc"
-leaf fn 3 "vs.compiler-utils/dsl-list0"
-leaf fn 4 "vs.wasm.backend/callee"
-leaf fn 5 "vs.compiler-utils/dsl-list*"
-leaf fn 6 "vs.jit-wasm/wu-fi-vj"
-leaf fn 7 "vs.wasm.backend/d-host-operand-c"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
-leaf fn 9 "clo-d95ec7379023bc3b"
-leaf fn 10 "vs.jit-wasm/wu-fi-d2"
-leaf fn 11 "vs.jit-wasm/uni-zipmap-off"
-leaf fn 12 "vs.compiler-utils/dsl-list3"
-leaf fn 13 "vs.wasm.backend/host-type"
-leaf fn 14 "lookup-value"
-leaf fn 15 "vs.compiler-utils/pair"
-leaf clo-7e834685c97de395 0 "vs.jit-wasm/map-key"
-leaf clo-d95ec7379023bc3b 0 "vs.jit-wasm/map-val"
+module fn fn.wasm sha256:eea2b485580eb005ffbfb13978477b912e494920078a696ad2b2d72599527148 1508 kind=1
+module clo-7e834685c97de395 clo-7e834685c97de395.wasm sha256:66c8b3fee6621a1fac9887b84a5e06d35a1048b8432e53b6935737a5935af8ce 500 kind=1 cid=clo-7e834685c97de395 capc=1 argc=1
+module clo-d95ec7379023bc3b clo-d95ec7379023bc3b.wasm sha256:38bd6e4e074db4713a8ac81880d5feed867b40b2f0118aac1c22f9f5c4010a73 500 kind=1 cid=clo-d95ec7379023bc3b capc=1 argc=1
+leaf fn 0 "keys"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "clo-7e834685c97de395"
+leaf fn 4 "vs.jit-wasm/wu-fi-vc"
+leaf fn 5 "vs.compiler-utils/dsl-list0"
+leaf fn 6 "vs.wasm.backend/callee"
+leaf fn 7 "vs.compiler-utils/dsl-list*"
+leaf fn 8 "vs.jit-wasm/wu-fi-vj"
+leaf fn 9 "vs.wasm.backend/d-host-operand-c"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "clo-d95ec7379023bc3b"
+leaf fn 12 "vs.jit-wasm/wu-fi-d2"
+leaf fn 13 "zipmap"
+leaf fn 14 "vs.jit-wasm/wasm-intern-str"
+leaf fn 15 "vs.compiler-utils/dsl-list3"
+leaf fn 16 "vs.wasm.backend/host-type"
+leaf fn 17 "lookup-value"
+leaf fn 18 "vs.compiler-utils/pair"
+leaf clo-7e834685c97de395 0 "keys"
+leaf clo-7e834685c97de395 1 "vs.jit-wasm/ir-get"
+leaf clo-d95ec7379023bc3b 0 "vals"
+leaf clo-d95ec7379023bc3b 1 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/map-count
+inline vs.jit-wasm/map-key
+inline vs.jit-wasm/map-val
+inline vs.jit-wasm/uni-zipmap-off
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-map" ["cx" "node" "env"] [1 :let "n" [2 :call "vs.jit-wasm/map-count" [3 :var "node"]] [4 :let "ks" [5 :call "vs.wasm.backend/conj-all" [6 :var "cx"] [7 :var "env"] [8 :var "n"] [9 :fn []]] [10 :let "vals" [11 :call "vs.wasm.backend/conj-all" [12 :var "cx"] [13 :var "env"] [14 :var "n"] [15 :fn []]] [16 :call "vs.compiler-utils/pair" [17 :call "vs.wasm.backend/call-fi" [18 :var "cx"] [19 :call "vs.jit-wasm/wu-fi-d2"] [20 :call "vs.compiler-utils/dsl-list3" [21 :var "ks"] [22 :var "vals"] [23 :call "vs.jit-wasm/uni-zipmap-off"]]] [24 :any "op var"]]]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

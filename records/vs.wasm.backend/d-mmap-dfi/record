@@ -2,14 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-mmap-dfi
 source src/vs/wasm/backend.vs
 span sha256:7275f455ec5702f0da2773b8004110baa612eae2cb69b272e82981bee008f221 115
-module fn fn.wasm sha256:a825a9101ba1e6ad45edf28aef681aff1fa5e45465300702d96da9234b12a48c 617 kind=1
+module fn fn.wasm sha256:0ca57249e1b7c8e185b2234c225b55d32fbe6da4af50f52bea97d815c12605e4 642 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/wu-fi-d1"
 leaf fn 2 "vs.jit-wasm/wu-fi-d2"
 leaf fn 3 "vs.jit-wasm/wu-fi-d3"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/wu-fi-d1"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-mmap-dfi" ["argc"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit-wasm/wu-fi-d1"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit-wasm/wu-fi-d2"] [7 :call "vs.jit-wasm/wu-fi-d3"]]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

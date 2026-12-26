@@ -371,6 +371,11 @@ public final class ModC {
     // keep nearly all of the gain. MEASURED (docs/receipts/2026-12-24-perf-rows, callgrind of the scoreboard's 19 rows
     // of 20 instructions and more, with the base M below): 14.0 % fewer instructions, and the module's build 1.2 x the time
     static final int COPY_LINES = 150, COPY_DEPTH = 3;
+    // A PROGRAM'S OWN FILE copies the few smallest alone (2026-12-25): a kernel row of at most TINY_LINES lines that the
+    // file calls, and what that row calls of the same size — a scope's open and its empty close, a small integer's box,
+    // nil's block — the calls the compiler puts round every expression. The user's compile time is the bound on this
+    // number: MEASURED, docs/receipts/2026-12-25-read-gaps
+    static final int TINY_LINES = 32, TINY_DEPTH = 2;
     final Map<Integer, Body> byIdx = new java.util.HashMap<>();
 
     static int lines(String t) {
@@ -480,26 +485,28 @@ public final class ModC {
     // the small functions the file's bodies call and other files define, COPY_DEPTH calls deep, in symbol order: for a
     // function with a door, the door and its open version (X_k stays a call)
     List<Body> copies(List<Body> bs) {
+        boolean kernel = copiesInto(nsOf(bs.get(0)));
+        int depth = kernel ? COPY_DEPTH : TINY_DEPTH, most = kernel ? COPY_LINES : TINY_LINES;
         TreeSet<Integer> own = new TreeSet<>();
         for (Body b : bs) own.add(b.idx);
         TreeMap<String, Body> got = new TreeMap<>();
         List<Body> at = new ArrayList<>(bs);
         for (Body b : bs) if (b.open != null) at.add(b.open);
-        for (int d = 0; d < COPY_DEPTH && !at.isEmpty(); d++) {
+        for (int d = 0; d < depth && !at.isEmpty(); d++) {
             List<Body> next = new ArrayList<>();
             for (Body b : at) {
-                if (b.door == null) for (int f : b.calls) copy(byIdx.get(f), own, got, next); // X_k runs with the flag on
-                for (int f : b.opens) copy(byIdx.get(f).open, own, got, next);
+                if (b.door == null) for (int f : b.calls) copy(byIdx.get(f), own, got, next, most); // X_k runs with the flag on
+                for (int f : b.opens) copy(byIdx.get(f).open, own, got, next, most);
             }
             at = next;
         }
         return new ArrayList<>(got.values());
     }
 
-    void copy(Body c, TreeSet<Integer> own, TreeMap<String, Body> got, List<Body> next) {
-        if (c == null || c.tries || own.contains(c.idx) || lines(c.text) > COPY_LINES) return;
+    void copy(Body c, TreeSet<Integer> own, TreeMap<String, Body> got, List<Body> next, int most) {
+        if (c == null || c.tries || own.contains(c.idx) || lines(c.text) > most || !copiesInto(nsOf(c)) && most == TINY_LINES) return;
         if (got.put(sym(c), c) == null) next.add(c);
-        if (c.door != null) copy(c.open, own, got, next);
+        if (c.door != null) copy(c.open, own, got, next, most);
     }
 
     String sym(Body b) { return fsym[b.idx - fimports.size()] + (b.isOpen ? "_o" : ""); }
@@ -516,7 +523,7 @@ public final class ModC {
         TreeSet<Integer> imps = new TreeSet<>();
         TreeSet<String> consts = new TreeSet<>(), datas = new TreeSet<>();
         TreeMap<String, String> protos = new TreeMap<>();
-        List<Body> copies = giant || !copiesInto(nsOf(sorted.get(0))) ? List.of() : copies(sorted);
+        List<Body> copies = giant ? List.of() : copies(sorted);
         List<Body> all = new ArrayList<>(copies);
         for (Body b : sorted) {
             all.add(b);
@@ -954,7 +961,7 @@ public final class ModC {
                 .append("u, ").append(memMax).append("u, ").append(shared).append(", ").append(segs.length)
                 .append(", vsmod_init, ").append(start).append(", ").append(m.elementSection().elementCount())
                 .append("u, ").append(nmi).append("u, ").append(nmem).append("u, MINIT, MMAX, MSHARED};\n");
-        out.append("__attribute__((visibility(\"default\"))) const vsmod_desc *vsmod_describe(void) { return &DESC; }\n");
+        out.append("__attribute__((visibility(\"default\"))) const vsmod_desc *vsmod_describe(void) { vs_hw_init(); return &DESC; }\n");
         return out.toString();
     }
 
@@ -1839,7 +1846,7 @@ public final class ModC {
         num(OpCode.I32_GE_U, "ii", "i", "((uint32_t) $a >= (uint32_t) $b)");
         num(OpCode.I32_CLZ, "i", "i", "i32_clz($a)");
         num(OpCode.I32_CTZ, "i", "i", "i32_ctz($a)");
-        num(OpCode.I32_POPCNT, "i", "i", "__builtin_popcount((uint32_t) $a)");
+        num(OpCode.I32_POPCNT, "i", "i", "(int32_t) vs_popcnt32((uint32_t) $a)");
         num(OpCode.I32_ADD, "ii", "i", "(int32_t) ((uint32_t) $a + (uint32_t) $b)");
         num(OpCode.I32_SUB, "ii", "i", "(int32_t) ((uint32_t) $a - (uint32_t) $b)");
         num(OpCode.I32_MUL, "ii", "i", "(int32_t) ((uint32_t) $a * (uint32_t) $b)");
@@ -1869,7 +1876,7 @@ public final class ModC {
         num(OpCode.I64_GE_U, "ll", "i", "((uint64_t) $a >= (uint64_t) $b)");
         num(OpCode.I64_CLZ, "l", "l", "i64_clz($a)");
         num(OpCode.I64_CTZ, "l", "l", "i64_ctz($a)");
-        num(OpCode.I64_POPCNT, "l", "l", "(int64_t) __builtin_popcountll((uint64_t) $a)");
+        num(OpCode.I64_POPCNT, "l", "l", "(int64_t) vs_popcnt64((uint64_t) $a)");
         num(OpCode.I64_ADD, "ll", "l", "(int64_t) ((uint64_t) $a + (uint64_t) $b)");
         num(OpCode.I64_SUB, "ll", "l", "(int64_t) ((uint64_t) $a - (uint64_t) $b)");
         num(OpCode.I64_MUL, "ll", "l", "(int64_t) ((uint64_t) $a * (uint64_t) $b)");

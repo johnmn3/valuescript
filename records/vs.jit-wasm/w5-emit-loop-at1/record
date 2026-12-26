@@ -2,11 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-emit-loop-at1
 source src/vs/jit_wasm.vs
 span sha256:8f840007ef51f7c0648031f6dd10fc8d763e66ddc9adbb5bbee88f622bb19696 80
-module fn fn.wasm sha256:5b5eebc2ded640d6976a4d634f1c4f04acd1c06468902ea9087d0b5b22d55bbf 373 kind=1
+module fn fn.wasm sha256:bc2b0c9d683a849d8e366be1e4fc0bf5e5211519d6cd7c4a86db009eb05b5349 462 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-loop-at2"
+leaf fn 1 "vs.core/rt-lng-bits"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-create"]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-loop-at1" ["mb" "node" "env" "rt"] [1 :call "vs.jit-wasm/w5-emit-loop-at2" [2 :var "mb"] [3 :var "node"] [4 :var "env"] [5 :var "rt"] [6 :const -1] [7 :const -1]]]
 cost none :callee 1
 layout none
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

@@ -1,0 +1,25 @@
+vs-record 1
+name vs.wasm.backend/d-emit-get-nil
+source src/vs/wasm/backend.vs
+span sha256:375593d0bae07df880162591de3df67cbcbd4533b0b9e75b8193b486d64160b2 444
+module fn fn.wasm sha256:28eba701c1e79b53354060d8994bef4b93ee3d40d521b5e909b3d99d079dfebb 811 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "vs.jit-wasm/wu-fi-d3"
+leaf fn 5 "vs.compiler-utils/form-conj"
+leaf fn 6 "vs.wasm.backend/callee"
+leaf fn 7 "vs.compiler-utils/dsl-list*"
+leaf fn 8 "vs.wasm.backend/host-type"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/dcall-form
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.wasm.backend/d-emit-get-nil" ["cx" "node" "env" "noff"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.wasm.backend/dcall-form" [3 :var "cx"] [4 :call "vs.compiler-utils/dsl-list3" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :const 0]] [10 :var "env"]] [11 :call "vs.wasm.backend/d-host-operand" [12 :var "cx"] [13 :call "vs.jit-wasm/call-arg" [14 :var "node"] [15 :const 1]] [16 :var "env"]] [17 :const 0]] [18 :var "noff"] [19 :call "vs.jit-wasm/wu-fi-d3"]] [20 :any "op var"]]]
+cost none :callee 7
+layout value
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

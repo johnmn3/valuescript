@@ -4157,103 +4157,17 @@
      ;; + tally_scope_toss on every row whose iteration builds nothing — aset-long 74.5 %, aget-long 61, kw-eq 34 (with
      ;; the open). Every other close takes the body below unchanged
      (wasm/defn tally_scope_close {:export true} [d v]
-       (wasm/let [h :- :i32 0
-               vd :- :i32 0
-               vn :- :i32 0
-               s :- :i32 0
-               f :- :i32 0
-               n :- :i32 0
-               m :- :i32 0]
-         ;; THE EMPTY CLOSE UNDER AN OUTER MARK (2026-12-19): the toss of a scope that never materialized is, whatever
-         ;; the outer scopes hold, its read-floor block (the closing depths' mark bits cleared; tl_floor_toss only when
-         ;; the chain's newest block is at depth d or deeper) and its depth write — so that is what this answer does,
-         ;; test for test, and a mark or a floor block of an OUTER depth no longer sends the close to the body below.
-         ;; MEASURED before (pair 9ff48c81b3ae6314, callgrind of the scoreboard's rows, 14 calls x 2,000 iterations):
-         ;; one tl_desc, one tally_scope_toss and this body on every iteration of vec-nth, kw-lookup, record-field and
-         ;; map-get-int — 156 instructions an iteration of their 744, 1,199, 717 and 1,884 — because the program's
-         ;; -main had set a mark at its own depth (tally_floor_mark, 7,088 calls a run) and the test read the whole mask
-         (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE))
-           (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= d 1) (wasm/<= d (wasm/global-get ThreadUnsafe_TALLY_DEPTH)))
-                                    (wasm/< (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d))
-             (wasm/when (wasm/bit-or (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_FLR))
-                                     (wasm/<u (wasm/i32-load (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_FLR) 8) :memory data) d))
-               (wasm/when (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_RMASK) 0)
-                 (wasm/when (wasm/<=u d 31)
-                   (wasm/global-set ThreadUnsafe_TALLY_RMASK
-                     (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/- (wasm/shl 1 d) 1)))))
+       ;; THE EMPTY CLOSE's plainest case alone (P, 2026-12-25), so the emitter can copy it to the call: a value below
+       ;; HEADER_SIZE, a scope that never materialized, no floor chain, no read mark at d or deeper — the close is its depth
+       ;; write. Every other close is tally_scope_close_body (this function before, whole; appended last in kernel.vs)
+       (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE))
+         (wasm/when (wasm/<= d (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
+           (wasm/when (wasm/< (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d)   ;; SDEPTH >= 0, so d >= 1
+             (wasm/when (wasm/zero? (wasm/bit-or (wasm/global-get ThreadUnsafe_TALLY_FLR)
+                                                 (wasm/shr-u (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/bit-and d 31))))
                (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
-               (wasm/return v))))
-         ;; the U1_OFF mask, ONE plain load per close: the handover's test here and U1_DERIVE's two choices below (the
-         ;; hold, tl_hold_d or tl_hold_d_u0; the drop, tl_drop_yd or tl_drop_yd_u0) read this local, not the line again
-         (wasm/set! m (wasm/i32-load (wasm/global-get U1_OFF) :memory data))
-         (wasm/when (wasm/bit-and m (wasm/global-get U1_HANDOVER))
-           ;; OFF: 22f1b1c132^'s tally_scope_close body, as it was
-           (wasm/when (tl_keep_skip v)
-             (wasm/drop (tally_scope_toss d))
-             (wasm/return v))
-           (wasm/set! h (tally_hold v))   ;; 0 when refused (THE REFUSED HOLD): no hold to give back below
-           (wasm/drop (tally_scope_toss d))
-           (wasm/drop (tally_scope_keep v))
-           (wasm/when h (wasm/drop (tally_drop v)))
-           (wasm/return v))
-         (wasm/set! vd (tl_desc v))
-         (wasm/when (wasm/zero? vd)
-           (wasm/drop (tally_scope_toss d))
-           (wasm/return v))
-         (wasm/set! vn (tl_dn vd))
-         (wasm/when (tl_keep_skip_dn vd vn)
-           (wasm/drop (tally_scope_toss d))
-           (wasm/return v))
-         ;; DETACH (T2), before tl_close_to and before the keep block's free (both inside the toss)
-         (wasm/set! s (wasm/global-get ThreadUnsafe_TALLY_SCOPE))
-         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= d 1) (wasm/not= s 0))
-                                  (wasm/bit-and (wasm/= (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d)
-                                                (wasm/= (tl_scope_depth s) d)))
-           (wasm/set! f (wasm/i32-load s :memory data))
-           (wasm/if (wasm/= f (wasm/global-get TALLY_KEEP_INLINE))
-             (wasm/when (wasm/= (wasm/i32-load (wasm/+ s 16) :memory data) v)
-               (wasm/i32-store s 0 :memory data)
-               (wasm/i32-store (wasm/+ s 16) 0 :memory data)
-               (wasm/set! h 1))
-             (wasm/when (wasm/not= f 0)
-               (wasm/set! n (wasm/i32-load (wasm/+ f 16) :memory data))
-               (wasm/when (wasm/>u n 0)
-                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/+ f 24) (wasm/shl (wasm/- n 1) 2)) :memory data) v)
-                   (wasm/when (wasm/bit-or (wasm/>u n 1)
-                                           (wasm/= (wasm/i32-load (wasm/+ f 20) :memory data) (wasm/global-get TALLY_KEEP_FIRST_CAP)))
-                     (wasm/i32-store (wasm/+ f 16) (wasm/- n 1) :memory data)
-                     (wasm/set! h 1)))))))
-         ;; THE SPIKE, U1_DERIVE (m): set -> 22f1b1c132^'s hold body on the close's one descriptor (tl_hold_d_u0: per-field
-         ;; derivation, the free check always, the full push filter, always-counted stats); clear -> Unit 1's tl_hold_d.
-         ;; The shared vd is T1 item 5's, the handover's share, so it stays in both
-         ;; T3 (2026-12-03): the clear arm takes the close's vn too (tl_hold_dn: tl_hold_d's body after its two first steps,
-         ;; vd = 0 — answered above, never here — and n = tl_dn vd, which vn already is): tl_dn 2 -> 1 a close
-         (wasm/when (wasm/zero? h)
-           (wasm/set! h (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
-                          (tl_hold_d_u0 v vd)
-                          (tl_hold_dn v vd vn))))   ;; 0 when refused (THE REFUSED HOLD)
-         (wasm/when (wasm/zero? h)
-           ;; THE REFUSED HOLD: today's path — the toss, the keep's own (refused again) hold attempt, no drop
-           (wasm/drop (tally_scope_toss d))
-           (wasm/drop (tally_scope_keep v))
-           (wasm/return v))
-         (wasm/drop (tally_scope_toss d))
-         (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
-           ;; THE SPIKE, U1_DERIVE (m): set -> tl_drop_yd_u0 (22f1b1c132^'s drop on the close's one descriptor); clear ->
-           ;; Unit 1's tl_drop_yd, unchanged
-           ;; T3: the run's keep on the close's vd (tl_keep_run_d: tl_keep_run's body, its own tl_desc and its hold's not
-           ;; re-derived — tl_desc 2 -> 0 here). v is held by h across the toss (the drop below gives that hold back), the
-           ;; same S1 the drop's vd already relies on
-           (wasm/do (wasm/drop (tl_keep_run_d v vd))
-                    (wasm/drop (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
-                                 (tl_drop_yd_u0 v vd)
-                                 (tl_drop_yd v vd vn))))
-           (wasm/do (tl_scope_mat_cur)
-                    (wasm/when (wasm/zero? (tl_keep_in_owned (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v))
-                      (wasm/drop (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
-                                   (tl_drop_yd_u0 v vd)
-                                   (tl_drop_yd v vd vn))))))
-         v))
+               (wasm/return v)))))
+       (tally_scope_close_body d v))
 
      ;; a deref: pinned only until the value is kept by the open scope (one operation, never the scope's life)
      (wasm/defn tally_deref {:export true} [a]
@@ -4693,3 +4607,106 @@
      (wasm/global ThreadUnsafe_TDM_MG7  {:mut :i64} :- :i64 0)
      (wasm/global ThreadUnsafe_TDM_COL7 {:mut :i32} 0)
    ])
+
+;; tally_scope_close past its plainest case (P, 2026-12-25): its body as it was, THE EMPTY CLOSE UNDER AN OUTER MARK
+;; included. LAST in kernel.vs, so every existing function and global keeps its index.
+(def close-body
+  '[
+     (wasm/defn- tally_scope_close_body [d v]
+       (wasm/let [h :- :i32 0
+               vd :- :i32 0
+               vn :- :i32 0
+               s :- :i32 0
+               f :- :i32 0
+               n :- :i32 0
+               m :- :i32 0]
+         ;; THE EMPTY CLOSE UNDER AN OUTER MARK (2026-12-19): the toss of a scope that never materialized is, whatever
+         ;; the outer scopes hold, its read-floor block (the closing depths' mark bits cleared; tl_floor_toss only when
+         ;; the chain's newest block is at depth d or deeper) and its depth write — so that is what this answer does,
+         ;; test for test, and a mark or a floor block of an OUTER depth no longer sends the close to the body below.
+         ;; MEASURED before (pair 9ff48c81b3ae6314, callgrind of the scoreboard's rows, 14 calls x 2,000 iterations):
+         ;; one tl_desc, one tally_scope_toss and this body on every iteration of vec-nth, kw-lookup, record-field and
+         ;; map-get-int — 156 instructions an iteration of their 744, 1,199, 717 and 1,884 — because the program's
+         ;; -main had set a mark at its own depth (tally_floor_mark, 7,088 calls a run) and the test read the whole mask
+         (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE))
+           (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= d 1) (wasm/<= d (wasm/global-get ThreadUnsafe_TALLY_DEPTH)))
+                                    (wasm/< (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d))
+             (wasm/when (wasm/bit-or (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_FLR))
+                                     (wasm/<u (wasm/i32-load (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_FLR) 8) :memory data) d))
+               (wasm/when (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_RMASK) 0)
+                 (wasm/when (wasm/<=u d 31)
+                   (wasm/global-set ThreadUnsafe_TALLY_RMASK
+                     (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/- (wasm/shl 1 d) 1)))))
+               (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
+               (wasm/return v))))
+         ;; the U1_OFF mask, ONE plain load per close: the handover's test here and U1_DERIVE's two choices below (the
+         ;; hold, tl_hold_d or tl_hold_d_u0; the drop, tl_drop_yd or tl_drop_yd_u0) read this local, not the line again
+         (wasm/set! m (wasm/i32-load (wasm/global-get U1_OFF) :memory data))
+         (wasm/when (wasm/bit-and m (wasm/global-get U1_HANDOVER))
+           ;; OFF: 22f1b1c132^'s tally_scope_close body, as it was
+           (wasm/when (tl_keep_skip v)
+             (wasm/drop (tally_scope_toss d))
+             (wasm/return v))
+           (wasm/set! h (tally_hold v))   ;; 0 when refused (THE REFUSED HOLD): no hold to give back below
+           (wasm/drop (tally_scope_toss d))
+           (wasm/drop (tally_scope_keep v))
+           (wasm/when h (wasm/drop (tally_drop v)))
+           (wasm/return v))
+         (wasm/set! vd (tl_desc v))
+         (wasm/when (wasm/zero? vd)
+           (wasm/drop (tally_scope_toss d))
+           (wasm/return v))
+         (wasm/set! vn (tl_dn vd))
+         (wasm/when (tl_keep_skip_dn vd vn)
+           (wasm/drop (tally_scope_toss d))
+           (wasm/return v))
+         ;; DETACH (T2), before tl_close_to and before the keep block's free (both inside the toss)
+         (wasm/set! s (wasm/global-get ThreadUnsafe_TALLY_SCOPE))
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= d 1) (wasm/not= s 0))
+                                  (wasm/bit-and (wasm/= (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d)
+                                                (wasm/= (tl_scope_depth s) d)))
+           (wasm/set! f (wasm/i32-load s :memory data))
+           (wasm/if (wasm/= f (wasm/global-get TALLY_KEEP_INLINE))
+             (wasm/when (wasm/= (wasm/i32-load (wasm/+ s 16) :memory data) v)
+               (wasm/i32-store s 0 :memory data)
+               (wasm/i32-store (wasm/+ s 16) 0 :memory data)
+               (wasm/set! h 1))
+             (wasm/when (wasm/not= f 0)
+               (wasm/set! n (wasm/i32-load (wasm/+ f 16) :memory data))
+               (wasm/when (wasm/>u n 0)
+                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/+ f 24) (wasm/shl (wasm/- n 1) 2)) :memory data) v)
+                   (wasm/when (wasm/bit-or (wasm/>u n 1)
+                                           (wasm/= (wasm/i32-load (wasm/+ f 20) :memory data) (wasm/global-get TALLY_KEEP_FIRST_CAP)))
+                     (wasm/i32-store (wasm/+ f 16) (wasm/- n 1) :memory data)
+                     (wasm/set! h 1)))))))
+         ;; THE SPIKE, U1_DERIVE (m): set -> 22f1b1c132^'s hold body on the close's one descriptor (tl_hold_d_u0: per-field
+         ;; derivation, the free check always, the full push filter, always-counted stats); clear -> Unit 1's tl_hold_d.
+         ;; The shared vd is T1 item 5's, the handover's share, so it stays in both
+         ;; T3 (2026-12-03): the clear arm takes the close's vn too (tl_hold_dn: tl_hold_d's body after its two first steps,
+         ;; vd = 0 — answered above, never here — and n = tl_dn vd, which vn already is): tl_dn 2 -> 1 a close
+         (wasm/when (wasm/zero? h)
+           (wasm/set! h (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
+                          (tl_hold_d_u0 v vd)
+                          (tl_hold_dn v vd vn))))   ;; 0 when refused (THE REFUSED HOLD)
+         (wasm/when (wasm/zero? h)
+           ;; THE REFUSED HOLD: today's path — the toss, the keep's own (refused again) hold attempt, no drop
+           (wasm/drop (tally_scope_toss d))
+           (wasm/drop (tally_scope_keep v))
+           (wasm/return v))
+         (wasm/drop (tally_scope_toss d))
+         (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
+           ;; THE SPIKE, U1_DERIVE (m): set -> tl_drop_yd_u0 (22f1b1c132^'s drop on the close's one descriptor); clear ->
+           ;; Unit 1's tl_drop_yd, unchanged
+           ;; T3: the run's keep on the close's vd (tl_keep_run_d: tl_keep_run's body, its own tl_desc and its hold's not
+           ;; re-derived — tl_desc 2 -> 0 here). v is held by h across the toss (the drop below gives that hold back), the
+           ;; same S1 the drop's vd already relies on
+           (wasm/do (wasm/drop (tl_keep_run_d v vd))
+                    (wasm/drop (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
+                                 (tl_drop_yd_u0 v vd)
+                                 (tl_drop_yd v vd vn))))
+           (wasm/do (tl_scope_mat_cur)
+                    (wasm/when (wasm/zero? (tl_keep_in_owned (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v))
+                      (wasm/drop (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
+                                   (tl_drop_yd_u0 v vd)
+                                   (tl_drop_yd v vd vn))))))
+         v))])

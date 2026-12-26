@@ -2,11 +2,12 @@ vs-record 1
 name vs.jit-wasm/expr-machine-type
 source src/vs/jit_wasm.vs
 span sha256:3451feb061dad9ebcb14401c7e10f769e2fe2907caa220aa18c58511d2036f45 66
-module fn fn.wasm sha256:3bfb5f4a8b62724921b9dcc4968ad687c18ad122a44936b147ce5c564b0a3d5a 356 kind=1
+module fn fn.wasm sha256:f3af8acde8b05d4d132bbfebb6e9c3c69d1717fa756c40b7f8a3880f96db6f2d 384 kind=1
 leaf fn 0 "vs.jit-wasm/w13-expr-mt"
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] :long]]]
+typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/expr-machine-type" ["node" "env-vec"] [1 :call "vs.jit-wasm/w13-expr-mt" [2 :var "node"] [3 :var "env-vec"]]]
 cost none :callee 1
 layout none
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

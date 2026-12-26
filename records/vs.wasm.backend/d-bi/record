@@ -8,9 +8,9 @@ leaf fn 1 "vs.compiler-utils/dsl-list1"
 leaf fn 2 "vs.wasm.backend/callee"
 leaf fn 3 "vs.compiler-utils/dsl-list*"
 inline vs.wasm.backend/call-fi
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-bi" ["cx" "x"] [1 :call "vs.wasm.backend/call-fi" [2 :var "cx"] [3 :call "vs.jit-wasm/wh-fi-box-i32"] [4 :call "vs.compiler-utils/dsl-list1" [5 :var "x"]]]]
-cost none :callee 3
+cost none :callee 4
 layout none
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

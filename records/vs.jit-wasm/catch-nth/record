@@ -2,12 +2,16 @@ vs-record 1
 name vs.jit-wasm/catch-nth
 source src/vs/jit_wasm.vs
 span sha256:55da0e8b7ba056b67b41b9172a226b5cf274ced895072c9a589e3cb628c84535 60
-module fn fn.wasm sha256:ed86d11a1a28f66e2fab3658e0f30b2d127c7427cbd09b9cb0f30a9c8b80a818 465 kind=1
+module fn fn.wasm sha256:64c8354fea4b8e814190c63c57fb6a325d770cfeda7dcaed0a87a55cbee4b4cd 606 kind=1
 leaf fn 0 "catches"
 leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
 type 1 [:all [t0 t1] [[:Arith :add t1 :double :long]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/catch-nth" ["node" "i"] [1 :call "vs.jit-wasm/ir-nth" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :var "i"]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

@@ -543,12 +543,26 @@
                 ;; prog:lookup-value): 14 % of protocol-mono, 13 % of protocol-bi (the protocol table's var, before P2's call-site
                 ;; cache), 9 % of atom-swap — each read a pin (retire_begin_read / retire_end_read: two atomic RMWs on the
                 ;; thread's epoch word) and a scope keep (a counted hold, and its release at the scope's close)
-                (wasm/defn vr-cached [s]
-                  (wasm/let [x 0]
+                ;; IN ONE PASS (P, 2026-12-25): the cache atom's block, the entry and the root's word read in place — the value under the
+                ;; atom's version word, once; a writer in progress, a miss or a keyed slab asks $vr_cached_g, the read as it was
+                (wasm/defn vr-cached {:raw-memory true} [s]
+                  (wasm/let [a 0 e 0 x 0 w 0 v 0 k :- :i64 0]
                     (wasm/when (kernel/bnd_n) (wasm/return 0))
-                    (wasm/set! x (vr_cached s))
-                    (wasm/when (wasm/zero? x) (wasm/return 0))
-                    (vr_root x)))
+                    (wasm/when (wasm/atomic-load :i32 480) (wasm/return (vr_cached_g s)))
+                    (wasm/set! a (wasm/atomic-load :i32 272))
+                    (wasm/when (wasm/<=u a 65535) (wasm/return (vr_cached_g s)))
+                    (wasm/when (wasm/not= (wasm/i64-load a) (wasm/i64-const "0xD6D6D6D6D6D6D6D6")) (wasm/return (vr_cached_g s)))
+                    (wasm/set! e (wasm/+ (wasm/i32-load a :offset 40) (wasm/shl (wasm/bit-and (wasm/shr-u s 4) 511) 4)))
+                    (wasm/set! k (wasm/atomic-load :i64 e))
+                    (wasm/when (wasm/not= (wasm/i32-wrap-i64 k) s) (wasm/return (vr_cached_g s)))
+                    (wasm/set! x (wasm/atomic-load :i32 (wasm/+ e 8)))
+                    (wasm/when (wasm/not= (wasm/atomic-load :i64 e) k) (wasm/return (vr_cached_g s)))
+                    (wasm/set! a (wasm/atomic-load :i32 (wasm/+ x 16)))
+                    (wasm/set! w (wasm/atomic-load :i32 (wasm/+ a 16)))
+                    (wasm/when (wasm/bit-and w 1) (wasm/return (vr_cached_g s)))
+                    (wasm/set! v (wasm/i32-load a :offset 40))
+                    (wasm/when (wasm/not= (wasm/atomic-load :i32 (wasm/+ a 16)) w) (wasm/return (vr_cached_g s)))
+                    v))
                 ;; vr-gen -> the registry's current VALUE (its map's 2-vector, the atom at cell 264's slot; 0 or 1 before it
                 ;; exists), read as ONE WORD with no pin: it is compared, never dereferenced. Every intern swaps the registry
                 ;; atom to a new value, so an unchanged word says no name was registered since it was read — program_runtime's
@@ -938,4 +952,12 @@
                       (wasm/set! v (program/katom v)))
                     (wasm/set! v (kernel/tally_scope_keep (vr_set k v)))
                     (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
-                    v))))
+                    v))
+                ;; vr-cached past its one pass (P, 2026-12-25): the read as it was, for a keyed slab, a cache not made yet, an
+                ;; entry another name holds and a root being written now
+                (wasm/defn- vr_cached_g [s]
+                  (wasm/let [x 0]
+                    (wasm/when (kernel/bnd_n) (wasm/return 0))
+                    (wasm/set! x (vr_cached s))
+                    (wasm/when (wasm/zero? x) (wasm/return 0))
+                    (vr_root x)))))

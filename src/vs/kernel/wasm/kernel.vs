@@ -228,7 +228,11 @@
       thw/meter-take-body
       ;; thread_word.vs THE DATA STACK'S RUNS (2026-12-22): two ThreadUnsafe_ globals and four functions. LAST, after
       ;; meter-take-body, so every existing function and global keeps its index.
-      thw/ds-run-body ]))
+      thw/ds-run-body
+      ;; thread_word.vs THE KEYWORD'S HASH's word and tally.vs tally_scope_close_body (2026-12-25): one ThreadUnsafe_ global,
+      ;; one function. LAST, after ds-run-body, so every existing function and global keeps its index.
+      thw/kwh-body
+      tl/close-body ]))
 
 (def module-form
   (apply list (cons 'wasm/module module-body)))

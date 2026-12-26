@@ -4,6 +4,7 @@ inc
 vs.compiler-utils/acc
 vs.compiler-utils/acc+
 vs.compiler-utils/pair-form
+vs.core/rt-drop-own
 vs.jit-wasm/ir-body
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/param-count

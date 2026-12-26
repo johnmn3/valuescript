@@ -2,15 +2,19 @@ vs-record 1
 name vs.jit-wasm/w5-ah-cand?
 source src/vs/jit_wasm.vs
 span sha256:2d6a76d5bb2b5b6b2041d5637d13cda98cfce88147a2f7d30a826e2db5e2fd9d 132
-module fn fn.wasm sha256:4d7951dda824a036c3cd5bee9e5429057bff9de4d230d1e98685b066bc46a170 737 kind=1
+module fn fn.wasm sha256:014439db4f9a888d939b7534e697836a309c218a8d696433186abe292075ce1f 883 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 3 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :double :long] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2] :boolean]]]
+typed 0 any,any,long>any fn$t0
+typed 1 any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-ah-cand?" ["node" "env" "i"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :var "i"]] [5 :if [6 :call "vs.jit-wasm/w5-ah-cand-kind?" [7 :var "a"]] [8 :any "no-axiom not"] [9 :const :other]]]]
 cost none :callee 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
