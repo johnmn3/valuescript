@@ -5131,35 +5131,52 @@
 ;; quotes into a resolve links nothing: the core stays minimal. The call itself is kept, its head qualified so it
 ;; reaches this arm once: what it answers is still the run-time resolution (an exclude, a refer, an intern of the name).
 (declare rd-name-ok?)
-(defn rv-core-quoted [x]   ;; the name of a quoted symbol naming a clojure.core var (bare or clojure.core/), else nil
+;; A name of a namespace the core carries (vs.analyzer-scope/carried-publics: 'clojure.string/upper-case, or by its alias
+;; here) is pinned the same way, and so is a call on THE DEFAULT CORE, where `resolve` is a refer of cohost.core's: the pins
+;; were for clojure.core's names and head alone. MEASURED before (2026-12-25, fdeb927f7de, k6_resolve_fn_test):
+;; @(resolve 'clojure.string/upper-case) nil, ((resolve 'clojure.string/upper-case) "ab") threw.
+(defn rv-carried? [full nm]
+  (let [ps (vs.analyzer-scope/carried-publics full)]
+    (if (nil? ps)
+      false
+      (let [n (count ps)]
+        (loop [i 0] (if (< i n) (if (= nm (nth ps i)) true (recur (+ i 1))) false))))))
+(defn rv-core-quoted [x ns]   ;; the qualified symbol of a quoted one naming a var the core holds, else nil
   (if (if (form-list? x) (= (form-count x) 2) false)
     (let [h (form-nth x 0) s (form-nth x 1)]
       (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (if (= (reader-symbol-name h) "quote") (reader-symbol? s) false) false) false)
         (let [q (reader-symbol-ns s) nm (reader-symbol-name s)]
-          (if (if (or (nil? q) (= q "clojure.core")) (core-var? nm) false) nm nil))
+          (if (if (or (nil? q) (= q "clojure.core")) (core-var? nm) false)
+            (vs.reader-host/sym nm "clojure.core")
+            (if (nil? q)
+              nil
+              (let [a (vs.analyzer-scope/nsc-resolve-alias ns q) full (if (nil? a) q a)]
+                (if (rv-carried? full nm) (vs.reader-host/sym nm full) nil)))))
         nil))
     nil))
-(defn rv-pins [form]   ;; the (var clojure.core/<name>) pins of form's quoted core-name operands, nil when none
+(defn rv-pins [form ns]   ;; the (var <ns>/<name>) pins of form's quoted operands, nil when none
   (let [n (form-count form)]
     (loop [i 1 a (reader-accum-new) k 0]
       (if (< i n)
-        (let [nm (rv-core-quoted (form-nth form i))]
-          (if (nil? nm)
+        (let [v (rv-core-quoted (form-nth form i) ns)]
+          (if (nil? v)
             (recur (+ i 1) a k)
-            (recur (+ i 1)
-                   (reader-accum-push a (make-list (accumulator-2 (reader-symbol "var") (vs.reader-host/sym nm "clojure.core"))))
-                   (+ k 1))))
+            (recur (+ i 1) (reader-accum-push a (make-list (accumulator-2 (reader-symbol "var") v))) (+ k 1))))
         (if (= k 0) nil a)))))
-(defn rv-head? [head scope ns]
+(defn rv-home [head scope ns]   ;; the namespace whose resolve / ns-resolve / find-var the head is, else nil
   (if (if (reader-symbol? head) (nil? (reader-symbol-ns head)) false)
     (let [hn (reader-symbol-name head)]
       (if (or (= hn "resolve") (= hn "ns-resolve") (= hn "find-var"))
-        (if (nil? (scope-local scope hn)) (if (nil? ns) false (rd-name-ok? ns hn)) false)
-        false))
-    false))
-(defn rv-pinned-form [head form pins]
+        (if (if (nil? (scope-local scope hn)) (not (nil? ns)) false)
+          (if (rd-name-ok? ns hn)
+            "clojure.core"
+            (if (= (vs.analyzer-scope/nsc-resolve-refer ns hn) (str "cohost.core/" hn)) "cohost.core" nil))
+          nil)
+        nil))
+    nil))
+(defn rv-pinned-form [head form pins home]
   (make-list (reader-accum-push (__vs-jsConcat (accumulator-1 (reader-symbol "do")) pins)
-                                (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name head) "clojure.core"))
+                                (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name head) home))
                                                           (form-slice form 1))))))
 ;; ── THE GET DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────
 ;; A program namespace's (get c k), (get c k d), (:k c), (:k c d) and (nth v i) take their first step at the site. Core's
@@ -5387,8 +5404,8 @@
               body))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
-    (if (rv-head? head scope ns) (not (nil? (rv-pins form))) false)
-      (vs-analyze (rv-pinned-form head form (rv-pins form)) scope ns opts)
+    (if (rv-home head scope ns) (not (nil? (rv-pins form ns))) false)
+      (vs-analyze (rv-pinned-form head form (rv-pins form ns) (rv-home head scope ns)) scope ns opts)
     (and (reader-symbol? head) (nil? (reader-symbol-ns head))
          (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name head)))
          (vs.analyzer-scope/nsc-defs-has? ns (reader-symbol-name head))
