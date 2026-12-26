@@ -54,7 +54,6 @@ vs.jit-wasm/w5-emit-str-runs
 vs.jit-wasm/w5-emit-str2-long
 vs.jit-wasm/w5-emit-typed-call
 vs.jit-wasm/w5-emit-unintern-arm
-vs.jit-wasm/w5-emit-vcall1
 vs.jit-wasm/w5-get-long?
 vs.jit-wasm/w5-get-nil?
 vs.jit-wasm/w5-i32-scratch
@@ -73,7 +72,6 @@ vs.jit-wasm/w5-str2-long?
 vs.jit-wasm/w5-typed-site
 vs.jit-wasm/w5-unintern-callee?
 vs.jit-wasm/w5-value-mt
-vs.jit-wasm/w5-vcall1?
 vs.jit-wasm/w5-wide-fi-d
 vs.jit-wasm/w5-wide-jsobj?
 vs.jit-wasm/w6-emit-host-operand

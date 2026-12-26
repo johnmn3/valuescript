@@ -1,22 +1,27 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-vcall1
 source src/vs/jit_wasm.vs
-span sha256:0a08405682f61f62588cfc1da360551e8e025ea6c38f02f32ea7b4097c24499c 305
-module fn fn.wasm sha256:16e5d8e5c712fa72cf305fe2b0e00959399742d830b5e352be43247aa15c61bf 808 kind=1
+span sha256:6423e54f4e4cde81888fa16cbd4bc1183fcf903e00c411c0a69d0f64660a0b9d 321
+module fn fn.wasm sha256:cde4df8719860a176d1d51c4b80df7d70c2d5fdc836051fad7e07be673ce8053 1392 kind=1
 leaf fn 0 "vs.core/rt-v"
 leaf fn 1 "call1"
 leaf fn 2 "str"
 leaf fn 3 "vs.jit-wasm/wasm-intern-str"
 leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "fn"
+leaf fn 5 "bindings"
 leaf fn 6 "vs.jit-wasm/ir-get"
 leaf fn 7 "args"
 leaf fn 8 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 9 "vs.jit.wasm-builder/i32-const"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 9 "body"
+leaf fn 10 "values-equal"
+leaf fn 11 "forms"
+leaf fn 12 "vs.jit-wasm/ir-count"
+leaf fn 13 "vs.jit.wasm-builder/i32-const"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-call"
+inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/call-fn-node
 inline vs.jit-wasm/w5-emit-dcall
+inline vs.jit-wasm/w5-vcall1-body
 inline vs.jit-wasm/w5-vcall1-off
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host

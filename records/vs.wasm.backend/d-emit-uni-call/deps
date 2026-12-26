@@ -57,7 +57,6 @@ vs.jit-wasm/w5-str2-long?
 vs.jit-wasm/w5-typed-site
 vs.jit-wasm/w5-unintern-callee?
 vs.jit-wasm/w5-value-mt
-vs.jit-wasm/w5-vcall1?
 vs.jit-wasm/w5-wide-fi-d
 vs.jit-wasm/w5-wide-jsobj?
 vs.jit-wasm/wcall-fi
@@ -93,7 +92,6 @@ vs.wasm.backend/d-emit-str-runs
 vs.wasm.backend/d-emit-str2-long
 vs.wasm.backend/d-emit-typed-call
 vs.wasm.backend/d-emit-unintern-arm
-vs.wasm.backend/d-emit-vcall1
 vs.wasm.backend/d-host-operand
 vs.wasm.backend/d-w6-emit-host-operand-unboxed
 vs.wasm.backend/d-w6z-emit-frame-slot-addr

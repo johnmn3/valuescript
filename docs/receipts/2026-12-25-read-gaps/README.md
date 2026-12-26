@@ -97,5 +97,15 @@ optimization, 4.1 s cut into functions of 400 lines, the same object size.
 | `ModC.java` | a straight body of 128,000 characters of C or more is written as static functions of about 400 lines, cut where the stack is empty |
 | `aot/test/run.c` | the case `straight`: 6,000 statements in one function, and a trap out of a middle part. 188 passed, 0 failed, both ways |
 
-The kernel does not change. The second build exists because the first site rule was too narrow: it was foreseeable from the row's own
-source.
+The kernel does not change.
+
+**The second build did not serve the row either, and the reason given above was wrong.** Measured on pair `3d1d899ea4d4ce5f`:
+multimethod-call 34.4 ns, as before. Five call shapes compiled alone show that even `(mm x)`, x a local, never reached the rule.
+`vs.analyzer` `value-call-form` writes a call of a def that holds no `fn` form as `(let [callee__v mm] (callee__v x))`, so no call
+node has the name's read as its callee.
+
+## The third build: the change list, frozen before it
+
+| where | change |
+| --- | --- |
+| `jit_wasm.vs`, `wasm/backend.vs` | `w5-vcall1?` matches that `let` where a let is emitted for its value: one binding, the name's read; the body its call on one argument that calls nothing and does not read the binding. The arm in the call emitters, which never ran, is gone |

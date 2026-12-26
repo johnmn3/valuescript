@@ -13200,7 +13200,9 @@
         (w5-lazy-arg-call? node) (+ 1 (w5-sc-need-kids node tk))   ;; THE LAZY-ARG SCOPE: one level over its arguments
         :else (w5-sc-need-kids node tk)))))
 
-(defn w5-emit-let-value [mb node env] (w5-emit-let-at mb node env false))
+(declare w5-vcall1? w5-emit-vcall1)
+(defn w5-emit-let-value [mb node env]
+  (if (w5-vcall1? mb node env) (w5-emit-vcall1 mb node env) (w5-emit-let-at mb node env false)))   ;; THE CALL OF A DEF'D VALUE
 ;; stmt: the let stands in THE STATEMENT POSITION — its body is a statement, its holds are given back and its scope closed
 ;; with no value passing through (the stack-neutral forms a recur uses)
 (defn w5-emit-let-at [mb node env stmt]
@@ -16575,29 +16577,38 @@
         (w5-op mb 0x1b)                                                            ;; select
         (w5-emit-dcall mb noff (wu-fi-d2))
         (w6-mt-host)))))
-;; THE CALL OF A DEF'D VALUE: (f x), f a name read as a value (`(lookup-value "<name>")`, w5-var-read-node?) and x an
-;; expression that calls nothing (w5-sc-pure?: a local, a literal, an `if` or raw arithmetic over them) — so nothing runs
-;; between the read and the call that could redefine f — is one row, vs.core/rt-vcall1 name x
+;; THE CALL OF A DEF'D VALUE: (f x), f a def that holds no fn form (a multimethod, a memoized fn), which vs.analyzer
+;; value-call-form writes (let [callee__v f] (callee__v x)). The let whose one binding is that read (`(lookup-value "<name>")`,
+;; w5-var-read-node?), whose body calls it on one argument that calls nothing (w5-sc-pure?: a local, a literal, an `if` or raw
+;; arithmetic over them) and does not read the binding: nothing runs between the read and the call that could redefine f, so the
+;; let is one row, vs.core/rt-vcall1 name x
 ;; (u.d2): the value read now and applied, a multimethod's cached method found by the name. The row's name is spelled in two
 ;; pieces: a leaf of its text would be a by-name reference in this compiler's own image, and THE LINK's core walk would
 ;; follow it through lookup-value into the closure mints (w5-lookup-value-name?'s note)
+(defn w5-vcall1-body [node]   ;; the let's body, a do of one form seen through
+  (let [b (ir-body node)] (if (and (= (ir-type-key b) 0x4e444f20) (= (forms-count b) 1)) (forms-nth b 0) b)))
 (defn w5-vcall1? [mb node env]
-  (and (= (ir-call-argc node) 1)
+  (and (= (nbinds node) 1)
        (>= (wcall-fi mb) 0)
        (uni-flag mb)
-       (let [f (call-fn-node node)]
+       (let [f (bind-init node 0) s (ir-bind-slot node 0) b (w5-vcall1-body node)]
          (and (= (ir-type-key f) 0x4e43414c)
               (w5-var-read-node? f)
               (w6-string-literal? (call-arg f 0))
-              (w5-sc-pure? (call-arg node 0) env)))))
+              (= (ir-type-key b) 0x4e43414c)
+              (= (ir-call-argc b) 1)
+              (= (ir-type-key (call-fn-node b)) 0x4e4c4f43)
+              (= (ir-local-slot (call-fn-node b)) s)
+              (w5-sc-pure? (call-arg b 0) env)
+              (not (w7i-refs-slot? (call-arg b 0) s))))))
 (defn w5-vcall1-off [] (wasm-intern-str (str "vs.core/rt-v" "call1")))
 (defn w5-emit-vcall1 [mb node env]
   (let [noff (w5-vcall1-off)]
     (if (< noff 0)
       (emit-gap)
       (do
-        (w6-emit-host-operand mb (call-arg (call-fn-node node) 0) env)
-        (w6-emit-host-operand mb (call-arg node 0) env)
+        (w6-emit-host-operand mb (call-arg (bind-init node 0) 0) env)
+        (w6-emit-host-operand mb (call-arg (w5-vcall1-body node) 0) env)
         (w5-emit-dcall mb noff (wu-fi-d2))
         (w6-mt-host)))))
 
@@ -16610,9 +16621,6 @@
         ;; ns-qualified (vs.x/make-if-node) so the full `name` would miss; cname matches.
         cname (-wcnm node)]
     (cond
-      ;; THE CALL OF A DEF'D VALUE (above)
-      (and (< noff 0) (w5-vcall1? mb node env))
-      (w5-emit-vcall1 mb node env)
       (< noff 0)
       ;; no static callee name → a PARAM/LOCAL fn-value call (f acc x). When the frame
       ;; imported the u.W applyval family (wcall-fi≥0, set by wmulti/wuni when the body

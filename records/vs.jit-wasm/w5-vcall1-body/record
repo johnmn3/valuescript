@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-vcall1-body
+source src/vs/jit_wasm.vs
+span sha256:498cf6a1979548688d3cfc458863a8215eb4cea27e9b423cff17557ccf088dfc 188
+module fn fn.wasm sha256:a4fd0d7d11e37a9d878c8fc3cf6b2690466448fcff126a92f2cab2fc2332b9b8 891 kind=1
+leaf fn 0 "body"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "forms"
+leaf fn 4 "vs.jit-wasm/ir-count"
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w5-vcall1-body" ["node"] [1 :let "b" [2 :call "vs.jit-wasm/ir-body" [3 :var "node"]] [4 :if [5 :let "and__0" [6 :any "no-axiom ="] [7 :if [8 :var "and__0"] [9 :any "no-axiom ="] [10 :var "and__0"]]] [11 :call "vs.jit-wasm/forms-nth" [12 :var "b"] [13 :const 0]] [14 :var "b"]]]]
+cost none :callee 2
+layout value
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

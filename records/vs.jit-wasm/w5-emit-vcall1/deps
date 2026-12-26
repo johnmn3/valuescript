@@ -1,8 +1,9 @@
 <
+vs.jit-wasm/bind-init
 vs.jit-wasm/call-arg
-vs.jit-wasm/call-fn-node
 vs.jit-wasm/emit-gap
 vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w5-vcall1-body
 vs.jit-wasm/w5-vcall1-off
 vs.jit-wasm/w6-emit-host-operand
 vs.jit-wasm/w6-mt-host

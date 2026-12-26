@@ -1,12 +1,16 @@
 vs-record 1
 name vs.wasm.backend/d-emit-let-value
 source src/vs/wasm/backend.vs
-span sha256:de960dfb15d0b79d10c7c0e027f45de7e1dfe848086b9986aff354f054cc933b 91
-module fn fn.wasm sha256:d0ee6fdd9486acc06935f959f73f7ddeebb0176f87a4558784ccff028cba3f3f 382 kind=1
-leaf fn 0 "vs.wasm.backend/d-emit-let-at"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+span sha256:040a43875d0c5352c2dcddb04e6312252140dfccf8e64c9b53856b9eba01097c 162
+module fn fn.wasm sha256:e6a3c70bc8cf4032b02ce41ce6caa35daaaa044a3c44d258d58c316266a6027e 598 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w5-vcall1?"
+leaf fn 2 "vs.wasm.backend/d-emit-vcall1"
+leaf fn 3 "vs.wasm.backend/d-emit-let-at"
+inline vs.wasm.backend/cx-mb
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.backend/d-emit-let-value" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-emit-let-at" [2 :var "cx"] [3 :var "node"] [4 :var "env"] [5 :const :other]]]
-cost none :callee 1
-layout none
+cost cir [0 :defn "vs.wasm.backend/d-emit-let-value" ["cx" "node" "env"] [1 :if [2 :call "vs.jit-wasm/w5-vcall1?" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]] [5 :var "node"] [6 :var "env"]] [7 :call "vs.wasm.backend/d-emit-vcall1" [8 :var "cx"] [9 :var "node"] [10 :var "env"]] [11 :call "vs.wasm.backend/d-emit-let-at" [12 :var "cx"] [13 :var "node"] [14 :var "env"] [15 :const :other]]]]
+cost none :callee 3
+layout value
 minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c

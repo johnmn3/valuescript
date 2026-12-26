@@ -2464,7 +2464,9 @@
                 rf (if sc (d-sc-close-all cx e (+ d0 1) d0 rf (cu/pair-mt r)) rf)]   ;; L24: the let's scope closes, its value kept
             (cu/pair (cu/dsl-list* 'wasm/do (cu/form-conj sets rf)) (cu/pair-mt r))))))))
 
-(defn d-emit-let-value "w5-emit-let-value" [cx node env] (d-emit-let-at cx node env false))
+(declare d-emit-vcall1)
+(defn d-emit-let-value "w5-emit-let-value" [cx node env]
+  (if (jw/w5-vcall1? (cx-mb cx) node env) (d-emit-vcall1 cx node env) (d-emit-let-at cx node env false)))   ;; THE CALL OF A DEF'D VALUE
 
 (defn d-emit-mkclo
   "w5-emit-mkclo: a value-position closure — its cid leaf, its captures, then u.C<capc> (mkclo-fi + capc).
@@ -4757,14 +4759,14 @@
                  host-type)))))
 
 (defn d-emit-vcall1
-  "jw/w5-emit-vcall1 (THE CALL OF A DEF'D VALUE): (f x), f a name read as a value, x calls nothing — the name's leaf, x,
+  "jw/w5-emit-vcall1 (THE CALL OF A DEF'D VALUE): (let [c f] (c x)), f a name read as a value — the name's leaf, x,
    the call vs.core/rt-vcall1 (u.d2)"
   [cx node env]
   (let [noff (jw/w5-vcall1-off)]
     (if (< noff 0)
       (gap! "w5-emit-vcall1: the row's leaf")
-      (cu/pair (dcall-form cx (cu/dsl-list2 (d-host-operand cx (jw/call-arg (jw/call-fn-node node) 0) env)
-                                            (d-host-operand cx (jw/call-arg node 0) env))
+      (cu/pair (dcall-form cx (cu/dsl-list2 (d-host-operand cx (jw/call-arg (jw/bind-init node 0) 0) env)
+                                            (d-host-operand cx (jw/call-arg (jw/w5-vcall1-body node) 0) env))
                            noff (jw/wu-fi-d2))
                host-type))))
 
@@ -4819,9 +4821,6 @@
   (let [mb (cx-mb cx)]
     (let [noff (jw/-wcoff node) argc (jw/ir-call-argc node) name (jw/uni-callee-name node) cname (jw/-wcnm node)]
       (cond
-        ;; THE CALL OF A DEF'D VALUE (jw/w5-vcall1?): the value read and applied by one row
-        (and (< noff 0) (jw/w5-vcall1? mb node env))
-          (d-emit-vcall1 cx node env)
         (< noff 0)
           (if (and (<= argc 3) (>= (jw/wcall-fi mb) 0))
             (cu/pair (call-fi cx (+ (jw/wcall-fi mb) argc)

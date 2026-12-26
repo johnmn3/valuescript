@@ -37,80 +37,80 @@ b0+2201 2 3 11 30 30 cond
 b0+2202 2 12 13 12 30
 b0+2298 2 3 11 30 30 cond
 b0+2300 2 12 31 12 57 vs.jit-wasm/emit-wat-let
-b0+2782 2 3 11 30 30 cond
-b0+2783 2 13 13 13 30
-b0+2882 2 3 11 30 30 cond
-b0+2884 2 13 31 13 58 vs.jit-wasm/emit-wat-loop
-b0+3366 2 3 11 30 30 cond
-b0+3367 2 14 13 14 30
-b0+3463 2 3 11 30 30 cond
-b0+3465 2 14 31 14 59 vs.jit-wasm/emit-wat-recur
-b0+3469 2 3 11 30 30 cond
-b0+3470 2 15 13 15 30
-b0+3566 2 3 11 30 30 cond
-b0+3568 2 15 31 15 60 vs.jit-wasm/emit-wat-vector
-b0+3740 2 3 11 30 30 cond
-b0+3741 2 16 13 16 30
-b0+3840 2 3 11 30 30 cond
-b0+3842 2 16 31 16 57 vs.jit-wasm/emit-wat-map
-b0+4067 2 3 11 30 30 cond
-b0+4068 2 17 13 17 30
-b0+4164 2 3 11 30 30 cond
-b0+4166 2 17 31 17 57 vs.jit-wasm/emit-wat-set
-b0+4360 2 3 11 30 30 cond
-b0+4361 2 18 13 18 30
-b0+4460 2 3 11 30 30 cond
-b0+4462 2 18 31 18 56 vs.jit-wasm/emit-wat-ns
-b0+4475 2 3 11 30 30 cond
-b0+4476 2 19 13 19 30
-b0+4575 2 3 11 30 30 cond
-b0+4577 2 19 31 19 56 vs.jit-wasm/emit-wat-fn
-b0+4581 2 3 11 30 30 cond
-b0+4582 2 20 13 20 30
-b0+4678 2 3 11 30 30 cond
-b0+4680 2 20 31 20 57 vs.jit-wasm/emit-wat-def
-b0+4929 2 3 11 30 30 cond
-b0+4930 2 21 13 21 30
-b0+5026 2 3 11 30 30 cond
-b0+5028 2 21 31 21 62 vs.jit-wasm/emit-wat-set-bang
-b0+5032 2 3 11 30 30 cond
-b0+5033 2 22 13 22 30
-b0+5129 2 3 11 30 30 cond
-b0+5131 2 22 31 22 59 vs.jit-wasm/emit-wat-letfn
-b0+5135 2 3 11 30 30 cond
-b0+5136 2 23 13 23 30
-b0+5232 2 3 11 30 30 cond
-b0+5234 2 23 31 23 59 vs.jit-wasm/emit-wat-throw
-b0+5238 2 3 11 30 30 cond
-b0+5239 2 24 13 24 30
-b0+5335 2 3 11 30 30 cond
-b0+5337 2 24 31 24 57 vs.jit-wasm/emit-wat-try
-b0+5341 2 3 11 30 30 cond
-b0+5342 2 25 13 25 30
-b0+5438 2 3 11 30 30 cond
-b0+5440 2 25 31 25 59 vs.jit-wasm/emit-wat-catch
-b0+5444 2 3 11 30 30 cond
-b0+5445 2 26 13 26 30
-b0+5541 2 3 11 30 30 cond
-b0+5543 2 26 31 26 57 vs.jit-wasm/emit-wat-new
-b0+5547 2 3 11 30 30 cond
-b0+5548 2 27 13 27 30
-b0+5644 2 3 11 30 30 cond
-b0+5646 2 27 31 27 61 vs.jit-wasm/emit-wat-interop
-b0+5650 2 3 11 30 30 cond
-b0+5651 2 28 13 28 30
-b0+5747 2 3 11 30 30 cond
-b0+5749 2 28 31 28 62 vs.jit-wasm/emit-wat-js-await
-b0+5753 2 3 11 30 30 cond
-b0+5754 2 29 13 29 30
-b0+5853 2 3 11 30 30 cond
-b0+5855 2 29 31 29 61 vs.jit-wasm/emit-wat-js-star
-b0+5859 2 3 11 30 30 cond
-b0+5860 2 30 19 30 29
-b0+5864 2 3 11 30 30 cond
-b0+5890 2 2 3 31 34
-b0+5892 2 31 9 31 17
-b0+6029 2 31 5 31 33
-b0+6031 2 31 18 31 28
-b0+6035 2 31 5 31 33
-b0+6041 0 0 0 0 0
+b0+2887 2 3 11 30 30 cond
+b0+2888 2 13 13 13 30
+b0+2987 2 3 11 30 30 cond
+b0+2989 2 13 31 13 58 vs.jit-wasm/emit-wat-loop
+b0+3471 2 3 11 30 30 cond
+b0+3472 2 14 13 14 30
+b0+3568 2 3 11 30 30 cond
+b0+3570 2 14 31 14 59 vs.jit-wasm/emit-wat-recur
+b0+3574 2 3 11 30 30 cond
+b0+3575 2 15 13 15 30
+b0+3671 2 3 11 30 30 cond
+b0+3673 2 15 31 15 60 vs.jit-wasm/emit-wat-vector
+b0+3845 2 3 11 30 30 cond
+b0+3846 2 16 13 16 30
+b0+3945 2 3 11 30 30 cond
+b0+3947 2 16 31 16 57 vs.jit-wasm/emit-wat-map
+b0+4172 2 3 11 30 30 cond
+b0+4173 2 17 13 17 30
+b0+4269 2 3 11 30 30 cond
+b0+4271 2 17 31 17 57 vs.jit-wasm/emit-wat-set
+b0+4465 2 3 11 30 30 cond
+b0+4466 2 18 13 18 30
+b0+4565 2 3 11 30 30 cond
+b0+4567 2 18 31 18 56 vs.jit-wasm/emit-wat-ns
+b0+4580 2 3 11 30 30 cond
+b0+4581 2 19 13 19 30
+b0+4680 2 3 11 30 30 cond
+b0+4682 2 19 31 19 56 vs.jit-wasm/emit-wat-fn
+b0+4686 2 3 11 30 30 cond
+b0+4687 2 20 13 20 30
+b0+4783 2 3 11 30 30 cond
+b0+4785 2 20 31 20 57 vs.jit-wasm/emit-wat-def
+b0+5034 2 3 11 30 30 cond
+b0+5035 2 21 13 21 30
+b0+5131 2 3 11 30 30 cond
+b0+5133 2 21 31 21 62 vs.jit-wasm/emit-wat-set-bang
+b0+5137 2 3 11 30 30 cond
+b0+5138 2 22 13 22 30
+b0+5234 2 3 11 30 30 cond
+b0+5236 2 22 31 22 59 vs.jit-wasm/emit-wat-letfn
+b0+5240 2 3 11 30 30 cond
+b0+5241 2 23 13 23 30
+b0+5337 2 3 11 30 30 cond
+b0+5339 2 23 31 23 59 vs.jit-wasm/emit-wat-throw
+b0+5343 2 3 11 30 30 cond
+b0+5344 2 24 13 24 30
+b0+5440 2 3 11 30 30 cond
+b0+5442 2 24 31 24 57 vs.jit-wasm/emit-wat-try
+b0+5446 2 3 11 30 30 cond
+b0+5447 2 25 13 25 30
+b0+5543 2 3 11 30 30 cond
+b0+5545 2 25 31 25 59 vs.jit-wasm/emit-wat-catch
+b0+5549 2 3 11 30 30 cond
+b0+5550 2 26 13 26 30
+b0+5646 2 3 11 30 30 cond
+b0+5648 2 26 31 26 57 vs.jit-wasm/emit-wat-new
+b0+5652 2 3 11 30 30 cond
+b0+5653 2 27 13 27 30
+b0+5749 2 3 11 30 30 cond
+b0+5751 2 27 31 27 61 vs.jit-wasm/emit-wat-interop
+b0+5755 2 3 11 30 30 cond
+b0+5756 2 28 13 28 30
+b0+5852 2 3 11 30 30 cond
+b0+5854 2 28 31 28 62 vs.jit-wasm/emit-wat-js-await
+b0+5858 2 3 11 30 30 cond
+b0+5859 2 29 13 29 30
+b0+5958 2 3 11 30 30 cond
+b0+5960 2 29 31 29 61 vs.jit-wasm/emit-wat-js-star
+b0+5964 2 3 11 30 30 cond
+b0+5965 2 30 19 30 29
+b0+5969 2 3 11 30 30 cond
+b0+5995 2 2 3 31 34
+b0+5997 2 31 9 31 17
+b0+6134 2 31 5 31 33
+b0+6136 2 31 18 31 28
+b0+6140 2 31 5 31 33
+b0+6146 0 0 0 0 0

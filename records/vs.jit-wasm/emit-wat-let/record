@@ -2,14 +2,16 @@ vs-record 1
 name vs.jit-wasm/emit-wat-let
 source src/vs/jit_wasm.vs
 span sha256:0d2f8e225a04c5c7e05b05f74adf97117972a7ca8cb047a1976aedcf4f88f1a5 87
-module fn fn.wasm sha256:71e015a87fd7e37c8948b02707aa0a154ffc5ba9618cd7733c94d21c224cd8d5 996 kind=1
+module fn fn.wasm sha256:e320cdf0476fec1e2a7a3c6012a0fed1228840ae71dfc508ac9586dd5804e19f 1161 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
-leaf fn 5 "vs.jit-wasm/w5-emit-let-at"
-leaf fn 6 "\x02:emitted"
+leaf fn 5 "vs.jit-wasm/w5-vcall1?"
+leaf fn 6 "vs.jit-wasm/w5-emit-vcall1"
+leaf fn 7 "vs.jit-wasm/w5-emit-let-at"
+leaf fn 8 "\x02:emitted"
 inline vs.jit-wasm/w5-emit-let-value
 inline vs.jit-wasm/w5-env-empty
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] :nil] :keyword]]]
@@ -17,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/emit-wat-let" ["mb" "node" "pos"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 cutoff=1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
