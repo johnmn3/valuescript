@@ -212,7 +212,8 @@ static char tid[80];                      /* the toolchain id */
 static const char *cc_bin;
 static pid_t emitd_pid;
 static FILE *emitd_in, *emitd_out;
-static int rec_tier_interp;   /* defined below; toolchain_init sets it 0 when there is no resident emitter */
+static int rec_tier_interp;   /* defined below; toolchain_init sets it 0 when nothing here gives a record's IR */
+static char native_modi[4400];  /* the pack's ModI as a native executable (vs-aot --modi); "" when the engine has none */
 static pthread_mutex_t emit_mu = PTHREAD_MUTEX_INITIALIZER;
 static long build_seq;
 
@@ -295,18 +296,25 @@ static void toolchain_init(const char *self) {
   if (strlen(tid) != 64) die("vs-aot --law gave no toolchain id");
   /* the resident emitter: this binary again, `--emitd <classpath> <libjvm>`, a JVM hosting ModC through JNI; the
    * module compiler's classes and the pinned jar are aot/build.c's, beside this executable */
-  /* NO RESIDENT EMITTER (an engine pack: toolchain/engine-prebuilt ships this executable without aot/build.c's jar.path
-   * and modc/ classes, and a user's machine may have no JVM): every record is built natively by vs-aot itself,
-   * `vs-aot --build <m.wasm>`, under the same cache law (rb_begin), so a record is built once per its bytes and found by
-   * every later session. MEASURED before (2026-12-08, the linux-x86_64 pack of ac7c97f02af): THE SESSION on the pack's
-   * embedder died at start, `no jar.path beside this executable`, so no `vs run` could take it. */
+  /* NO JVM WHERE THE PACK'S OWN TRANSLATORS ARE (operator, 2026-12-25: "this is VS. It's not Java"): a record's IR is the native
+   * ModI's (ir_emit), and a native build is vs-aot's own, `vs-aot --build <m.wasm>` under the same cache law (rb_begin), so
+   * a record is built once per its bytes and found by every later session. The interpreter tier is on either way: a record
+   * runs from its IR at once and only a hot one is built. MEASURED before (2026-12-25): without a JVM the tier was off, so an
+   * installed engine built every record of a compile natively before its first call, ~0.5 s each — 9,613 of them for one
+   * page, unfinished after 90 minutes. The resident JVM is for an engine with no native ModI alone (a changed ModI.java,
+   * a host without a pack), and it is said. */
+  char *mav[] = {engine_path, "--modi", NULL};
+  if (run_capture(mav, native_modi, sizeof native_modi) == 0 && access(native_modi, X_OK) == 0) return;
+  native_modi[0] = 0;
   char cp[16384], jvm[4096], jarp[4200], jar[4096] = "", modcd[4300];
   snprintf(jarp, sizeof jarp, "%s/jar.path", self_dir);
   snprintf(modcd, sizeof modcd, "%s/modc", self_dir);
   FILE *jf = fopen(jarp, "r");
   int have = jf && fgets(jar, sizeof jar, jf) && access(modcd, R_OK) == 0 && libjvm_path(jvm, sizeof jvm);
   if (jf) fclose(jf);
-  if (!have) { rec_tier_interp = 0; return; }
+  if (!have) { rec_tier_interp = 0; return; }   /* every record is built natively, by whatever vs-aot has */
+  fprintf(stderr, "vs-embed-native: using the Java on PATH for this compile: this engine has no native interpreter translator "
+                  "(its source was edited, or no pack is built for this machine)\n");
   jar[strcspn(jar, "\r\n")] = 0;
   snprintf(cp, sizeof cp, "%s/modc" VS_CP_SEP "%s", self_dir, jar);
   int pin[2], pout[2];
@@ -457,6 +465,30 @@ static char *rec_build(const uint8_t *b, size_t n, char *so, size_t socap, build
     if (!strcmp(prebuilt[i].sha, bt->sha)) { *bt = prebuilt[i].bt; prebuilt[i].sha[0] = 0; break; }
   return w;
 }
+/* The native ModI on one record: `<modi> <in.wasm> <out>`, ~5 ms. Its messages are kept from the session's stderr; a
+ * record it refuses is named by the caller and built natively, as one the resident emitter refuses. */
+static uint8_t *ir_native(const char *in, size_t *n, char **why) {
+  char out[4500];
+  pid_t pid;
+  int st = -1;
+  uint8_t *b = NULL;
+  pthread_mutex_lock(&emit_mu);
+  snprintf(out, sizeof out, "%s/rec.%d.%ld.vsi", cache_dir, (int) getpid(), ++build_seq);
+  pthread_mutex_unlock(&emit_mu);
+  mkdir(cache_dir, 0777);
+  char *av[] = {native_modi, (char *) in, out, NULL};
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
+  posix_spawn_file_actions_adddup2(&fa, 1, 2);
+  int rc = posix_spawn(&pid, native_modi, &fa, NULL, av, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  if (rc == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  if (rc == 0 && WIFEXITED(st) && WEXITSTATUS(st) == 0) b = read_file(out, n);
+  unlink(out);
+  if (!b) *why = strdup(rc ? "ir: the native translator does not start" : "ir: the native translator refused it");
+  return b;
+}
 /* A record's IR (the interpreter tier's, ModI's — exactly vs-aot --ir's translation) from the resident emitter:
  * `ir <in.wasm>` out, `ok <parse us> <translate us> <n>` + n bytes back (`refused <why>` / `failed <why>`). The bytes
  * are the caller's (malloc'd); 0 and the reason in *why when there are none. */
@@ -464,6 +496,11 @@ static uint8_t *ir_emit(const char *in, size_t *n, long long *ns, char **why) {
   char ans[2048];
   uint8_t *b = NULL;
   long long t0 = now_ns();
+  if (native_modi[0]) {
+    b = ir_native(in, n, why);
+    *ns = now_ns() - t0;
+    return b;
+  }
   pthread_mutex_lock(&emit_mu);
   int okw = fprintf(emitd_in, "ir %s\n", in) > 0 && fflush(emitd_in) == 0;
   char *got = okw ? fgets(ans, sizeof ans, emitd_out) : NULL;
@@ -997,8 +1034,8 @@ static int rec_params(const module *m, int kernel, int *np, char **why) {
 
 /* ── the interpreter tier for records (VS_RECORD_TIER=interp, the default; =native compiles every new record at its
  * load, as before). A record whose native object is in the cache loads it (dlopen, microseconds). One that is not —
- * a record THE SESSION just emitted — runs from its IR at once: ModI's translation by the resident emitter (the
- * same JVM as the C emitter's), read by vs-interp.c's reader, instantiated over this embedder's ABI §3 binder. Its
+ * a record THE SESSION just emitted — runs from its IR at once: ModI's translation, by the pack's native ModI (or, for
+ * an engine without one, the resident emitter's JVM), read by vs-interp.c's reader, instantiated over this embedder's ABI §3 binder. Its
  * calls and loop back-edges are counted (vs-interp's promotion, VS_PROMOTE, default 1000 as `vs`'s run engine): a
  * function that crosses the threshold starts the record's native build in the background — this embedder's own build,
  * the resident emitter + cc into vs-aot's cache — and is swapped to native code when the object is loaded, one word per
@@ -1045,7 +1082,7 @@ static imod *rec_imod(int ri, char **why) {
 }
 /* -> the record's slot, -1 refused (why), -2 not interpretable: the caller builds it natively */
 /* THE IR CACHE: a record's IR beside its native object's place, <cache>/<key>/ir (the key is the toolchain's id and
- * the module's sha, rb_key's), so a record is translated by the resident emitter once per box, not once per session.
+ * the module's sha, rb_key's), so a record is translated once per box, not once per session.
  * MEASURED before (CP30/CP31): a session installing eve's stream on this tier loaded 4-5 records a second, each one
  * an `ir` request to the emitter's JVM; the stream's records are the same every compile. Written whole and renamed in. */
 static uint8_t *ir_cache_read(const char *key, size_t *n) {

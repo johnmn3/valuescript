@@ -1,5 +1,5 @@
 /*
- * aot/test/java-last.c: the test of WHICH TRANSLATOR RUNS (vs-aot native_translator, native_modi). John, 2026-12-25: "this is
+ * aot/test/java-last.c: the test of WHICH TRANSLATOR RUNS (vs-aot native_translator, native_modi). operator, 2026-12-25: "this is
  * VS. It's not Java." A JVM is a fallback a person chooses, never part of a normal compile. Until that day the native
  * translators ran only where no Java was found, so a machine with Java started a JVM for every module.
  *

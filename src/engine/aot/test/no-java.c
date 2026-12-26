@@ -1,5 +1,5 @@
 /*
- * aot/test/no-java.c: NO JAVA IN A NORMAL COMPILE. John, 2026-12-25: "this is VS. It's not Java." On a machine with Java
+ * aot/test/no-java.c: NO JAVA IN A NORMAL COMPILE. operator, 2026-12-25: "this is VS. It's not Java." On a machine with Java
  * every module a user compiled started a JVM until that day (vs-aot native_translator had the pack's own translators run only
  * where no Java was found).
  *
@@ -55,6 +55,14 @@ static void put(const char *p, const char *text) {
   FILE *f = fopen(p, "w");
   if (!f || fputs(text, f) < 0 || fclose(f) != 0) { perror(p); exit(2); }
 }
+static volatile pid_t RUNNING;   /* the command in hand, a process group of its own */
+/* stopped before its end: the command goes too, and the work directory (some 500 MB) */
+static void stopped(int sig) {
+  (void) sig;
+  if (RUNNING > 0) kill(-RUNNING, SIGKILL);
+  if (*WORK && !getenv("NO_JAVA_KEEP")) execl("/bin/rm", "rm", "-rf", WORK, (char *) 0);
+  _exit(2);
+}
 /* argv in the tree, its output in OUT and ERR; its exit code, 128 when a signal or LINE_S ended it */
 static int run(char *const argv[]) {
   char of[PATH_MAX + 8], ef[PATH_MAX + 8];
@@ -62,7 +70,7 @@ static int run(char *const argv[]) {
   snprintf(of, sizeof of, "%s/out", WORK);
   snprintf(ef, sizeof ef, "%s/err", WORK);
   fflush(stdout);
-  pid_t p = fork();
+  pid_t p = RUNNING = fork();
   if (p == 0) {
     int o = open(of, O_WRONLY | O_CREAT | O_TRUNC, 0644), e = open(ef, O_WRONLY | O_CREAT | O_TRUNC, 0644), i = open("/dev/null", O_RDONLY);
     dup2(i, 0); dup2(o, 1); dup2(e, 2);
@@ -79,6 +87,7 @@ static int run(char *const argv[]) {
     struct timespec t = {0, 20000000};
     nanosleep(&t, 0);
   }
+  RUNNING = 0;
   slurp(of, OUT, sizeof OUT);
   slurp(ef, ERR, sizeof ERR);
   return WIFEXITED(st) ? WEXITSTATUS(st) : 128;
@@ -119,6 +128,22 @@ static void dir(const char *name) {
   snprintf(p, sizeof p, "%s/%s", WORK, name);
   if (mkdir(p, 0755) != 0) { perror(p); exit(2); }
 }
+/* the C compiler this box has already fetched, as files of the new cache: hard links, or a copy on another disk. A symbolic
+ * link does not do: clang runs under WASI, which follows no absolute link, so it found none of its own headers */
+static void compiler_from(const char *cc) {
+  char to[PATH_MAX * 2];
+  snprintf(to, sizeof to, "%s/cache/vs/cc-wasm", WORK);
+  for (int i = 0; i < 2; i++) {
+    char *a[] = {"cp", i ? "-Rp" : "-Rpl", (char *) cc, to, 0}, *rm[] = {"rm", "-rf", to, 0};
+    int st = -1;
+    pid_t p = fork();
+    if (p == 0) { if (!i) freopen("/dev/null", "w", stderr); execvp(a[0], a); _exit(127); }
+    waitpid(p, &st, 0);
+    if (WIFEXITED(st) && WEXITSTATUS(st) == 0) return;
+    if ((p = fork()) == 0) { execvp(rm[0], rm); _exit(127); }
+    waitpid(p, 0, 0);
+  }
+}
 static void env_in_work(const char *var, const char *name) {
   char p[PATH_MAX * 2];
   snprintf(p, sizeof p, "%s/%s", WORK, name);
@@ -140,10 +165,11 @@ int main(int argc, char **argv) {
              *off[] = {"CC", "VS_HOST_CC", "VS_AOT_NO_COMPILE", "VS_AOT_RETRY", "VS_AOT_MODC", "VS_AOT_MODI", "VS_AOT_CACHE", 0};
   for (int i = 0; off[i]; i++) unsetenv(off[i]);   /* a user's machine sets none of these */
   snprintf(WORK, sizeof WORK, "%s/no-java.XXXXXX", tmp && *tmp ? tmp : "/tmp");
+  signal(SIGTERM, stopped); signal(SIGINT, stopped); signal(SIGHUP, stopped);
   if (!mkdtemp(WORK)) { perror("no-java: the work directory"); return 2; }
   if (x && *x) snprintf(cc, sizeof cc, "%s/vs/cc-wasm", x); else snprintf(cc, sizeof cc, "%s/.cache/vs/cc-wasm", h ? h : "");
   dir("home"); dir("cache"); dir("cache/vs"); dir("bin"); dir("jdk"); dir("jdk/bin");
-  if (access(cc, X_OK) == 0) link_to(cc, "cache/vs/cc-wasm");
+  if (access(cc, X_OK) == 0) compiler_from(cc);
   link_to(self, "bin/java"); link_to(self, "bin/javac"); link_to(self, "jdk/bin/java"); link_to(self, "jdk/bin/javac");
   snprintf(STARTS, sizeof STARTS, "%s/starts", WORK);
   setenv("NO_JAVA_STARTS", STARTS, 1);

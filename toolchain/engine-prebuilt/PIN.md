@@ -116,7 +116,7 @@ for the Mac from the same C; it publishes nothing unless every byte this host's 
 Mac's pair is copied into the cross build's `prebuilt` the same way. The ids are the module compiler's sources', so build it again after a change to ModC, `vsmod.h`, the
 Endive patch or the jar. Its heap is 2 GB, the most
 TeaVM's collector takes. MEASURED 2026-12-24, linux-x86_64: a `vs -e` program (20.6 MB) and a 25.5 MB module compile; a
-32.5 MB one does not (without a `.names` file beside it the limit is about 19 MB):
+27.2 MB one does not (without a `.names` file beside it the limit is about 19 MB):
 `vs-aot` then says the size, that limit and to install Java, and so does the next launch, at once (`<key>.toolarge`).
 
 The pack's engine key (the sha256 of each of the engine's own sources, \`check-pin.sh --engine-key\`) is written beside its
