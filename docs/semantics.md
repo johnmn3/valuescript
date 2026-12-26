@@ -558,6 +558,13 @@ refused, compiled and in `vs -e` alike: `(down [this n] (if (= n 0) :done (recur
 recur, expected: 2 args, got: 1". A `loop` inside the method is the way round it:
 `(down [this n] (loop [n n] (if (= n 0) :done (recur (dec n)))))`.
 
+## A `reify` written by a macro's syntax quote: an open fault
+
+Found 2026-12-25. The syntax quote writes `clojure.core/reify`, which the compiler reads as a call, so the program is refused:
+with ``(defmacro m [x] `(reify P (~'go [this#] [~x 1])))``, `(m :d)` stops with "Unable to resolve symbol: this__f…__0__auto__ in
+this context", the method's own parameter. Write `~'reify` in the macro. A `reify` written directly is not affected. Repaired in
+the next release.
+
 ## eve's atoms: an open fault
 
 Found 2026-12-25. A program that uses eve's own atoms (`vs.atom`) cannot read a map, a vector, a set or a list back from one:
