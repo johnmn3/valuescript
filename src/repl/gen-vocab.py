@@ -200,6 +200,9 @@ ANALYZER_EMITTED = {
     "vs.interop/for-name": [["nm"]], "vs.interop/instance-of?": [["c", "x"]], "vs.interop/class?*": [["x"]],
     "vs.interop/cast": [["c", "x"]], "vs.interop/bases": [["c"]], "vs.interop/supers": [["c"]],
     "vs.interop/line-seq": [["rdr"]], "vs.interop/java-hash": [["x"]], "vs.interop/java-str": [["&", "xs"]],
+    # a deftype or reify with a host interface's methods registers its class (macros.vs expand-deftype / expand-reify). MEASURED
+    # without them (2026-12-25): `(str (reify Object (toString [_] "me")))` went to a compile of the whole program
+    "vs.interop/register-class!": [["fqcn", "info"]], "vs.interop/known-class?": [["fqcn"]],
     "vs.interop/-slurp": [["f"], ["f", "opts"]], "vs.interop/-spit": [["f", "content"], ["f", "content", "opts"]],
 }
 

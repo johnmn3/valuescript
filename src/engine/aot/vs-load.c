@@ -56,8 +56,23 @@ static host H;
 
 /* per guest thread: where a trap or proc_exit unwinds to, and the code it leaves */
 typedef struct { jmp_buf exit_frame; int exit_code; char trap[256]; } thost;
+/* A RUN THAT MAY STILL BE TAKEN BACK. The evaluator behind `vs -e` can find, with the line half run, that it needs what it has
+ * not got (src/vs/repl/line.vs hand-on!); the line may be given to another route only while nothing of it has left the process.
+ * So every host call is of one of two kinds (WASI_FNS): it reads or asks the time and changes nothing, or it says VS_EFFECT()
+ * where it changes something out there or takes the user's input. test/vs/e_line_answers_test.vs names a call that
+ * is of neither. A write to stdout or stderr is the host's to judge: `--line`'s caller has captured both (vs.c line_verdict),
+ * a host that has not defines VS_HELD(…) at a write, 1 when it keeps the bytes itself. VS_FAULT() is at a trap. */
+static volatile int EFFECT;
+#ifndef VS_EFFECT
+  #define VS_EFFECT() ((void) (EFFECT = 1))
+  #define VS_HELD(I, fd, iov, n, p) 0
+  #define VS_FAULT() ((void) 0)
+#endif
 /* a host that reports traps and refusals itself (the native embedder: X and L rows) turns the loader's stderr lines off */
 static int QUIET_TRAPS;
+/* --line: the guest runs a user's `vs -e` line. A name typed without a leading `/` is the working directory's (here_name), and
+ * the exit says on stderr, behind the byte 1, whether the run had an effect */
+static int LINE;
 static int QUIET_REFUSALS;   /* --or-exec: a refusal is handled (another engine runs the call), not an error to print */
 static void thread_exit(vs_inst *I, int code) __attribute__((noreturn));
 static void thread_exit(vs_inst *I, int code) {
@@ -77,6 +92,7 @@ static void t_stderr(const uint8_t *p, size_t n);
 __attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what) {
   thost *t = (thost *) I->thr->host;
   snprintf(t->trap, sizeof t->trap, "%s", what);
+  VS_FAULT();
   if (!QUIET_TRAPS) {
     fflush(stdout);
     if (!(NAMES && term_trap_here(what))) fprintf(stderr, "vs-load: trap: %s\n", what);
@@ -444,7 +460,8 @@ static int32_t bridge_iovs(vs_inst *I, int32_t iov0, int32_t n, int32_t done_p, 
   return E_SUCCESS;
 }
 static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
-  if (BRIDGE && fd == 1) return bridge_iovs(I, iov, n, p, 0);
+  if (BRIDGE && fd == 1) { VS_EFFECT(); return bridge_iovs(I, iov, n, p, 0); }
+  if (VS_HELD(I, fd, iov, n, p)) return E_SUCCESS;
   if (NAMES && fd == 2)   /* the report's "last lines on stderr" (vs-term.h) */
     for (int32_t k = 0; k < n; k++) {
       uint32_t v = (uint32_t) iov + 8u * (uint32_t) k;
@@ -456,6 +473,7 @@ static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_
 static int32_t w_fd_read(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
   if (BRIDGE && fd == 0 && ANS.n == ANS_AT && bridge_busy()) bridge_pump(-1);   /* an op outstanding: its answer */
   if (BRIDGE && fd == 0 && ANS.n > ANS_AT) return bridge_iovs(I, iov, n, p, 1);
+  if (fd == 0) VS_EFFECT();
   return iovs(I, fd, iov, n, p, io_rd, 0, 0);
 }
 static int32_t w_fd_pread(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) {
@@ -465,6 +483,7 @@ static int32_t w_fd_pread(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_
  * call met the iiili:i ENOSYS stub and the link died 74: MEASURED (2026-11-27, pair e901396bcb's own and two probe pairs)
  * every native-front compile under VS_LINK_MESH=1 wrote no threads module, so `vs run --workers N` ran on one thread */
 static int32_t w_fd_pwrite(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) {
+  VS_EFFECT();
   return iovs(I, fd, iov, n, p, io_pwr, 1, off);
 }
 
@@ -531,14 +550,31 @@ static int32_t w_fd_filestat_get(vs_inst *I, int32_t fd, int32_t out) {
   return E_SUCCESS;
 }
 
-#define DIRFD(fd) wfd *d_ = fdget(fd); if (!d_) return E_BADF; if (!d_->is_dir) return E_NOTDIR
-#define GPATH(var, p, n) char var[4096]; { int32_t e_ = gpath(I, p, n, var, sizeof var); if (e_) return e_; }
+#define DIRFD(fd) wfd *d_ = fdget(fd); if (!d_) return E_BADF; if (!d_->is_dir) return E_NOTDIR; int at_ = d_->host
+#define GPATH(var, p, n) char var[4096]; { int32_t e_ = here_name(I, d_, p, n, var, sizeof var, &at_); if (e_) return e_; }
+/* THE WORKING DIRECTORY'S NAMES (2026-12-25). A line's evaluator has the disk as `/`, and the kernel's rows drop a name's
+ * leading slashes before they ask (program_runtime.vs ppath, wopen_in, f900_in: a preview1 path is relative to a preopen), so
+ * `notes.txt` and `/notes.txt` came here as one. MEASURED: `vs -e '(spit "a.txt" "x")'` wrote /a.txt, and `(slurp "a.txt")` in
+ * a project answered "No such file". The rows keep the difference in the pointer: a name typed without a slash is at the start
+ * of the block it was copied to, which is 16-aligned, one typed with k slashes k bytes on. Such a name is the system's to read,
+ * as every program's is: `..`, a symlink, a directory that is gone. The bare `/` cannot be told from `.` (the rows write `.` for
+ * both) and is read as `.`. */
+static int32_t here_name(vs_inst *I, const wfd *d, int32_t p, int32_t n, char *out, size_t cap, int *at) {
+  if (!LINE || !d->pre || strcmp(d->pre, "/") || ((uint32_t) p & 15)) return gpath(I, p, n, out, cap);
+  if (!span(I, (uint32_t) p, (uint32_t) n)) return E_INVAL;
+  if ((size_t) (uint32_t) n + 1 > cap) return E_NAMETOOLONG;
+  memcpy(out, I->mem + (uint32_t) p, (uint32_t) n);
+  out[(uint32_t) n] = 0;
+  if (memchr(out, 0, (uint32_t) n)) return E_INVAL;
+  *at = AT_FDCWD;
+  return E_SUCCESS;
+}
 
 static int32_t w_path_filestat_get(vs_inst *I, int32_t fd, int32_t flags, int32_t p, int32_t n, int32_t out) {
   DIRFD(fd);
   GPATH(path, p, n);
   struct stat st;
-  if (fstatat(d_->host, path, &st, (flags & 1) ? 0 : AT_SYMLINK_NOFOLLOW) != 0) return werr(errno);
+  if (fstatat(at_, path, &st, (flags & 1) ? 0 : AT_SYMLINK_NOFOLLOW) != 0) return werr(errno);
   if (!span(I, (uint32_t) out, 64)) return E_INVAL;
   put_filestat(I, (uint32_t) out, &st);
   return E_SUCCESS;
@@ -558,11 +594,12 @@ static int32_t w_path_open(vs_inst *I, int32_t fd, int32_t dirflags, int32_t p, 
   if (oflags & 4) fl |= O_EXCL;
   if (oflags & 8) fl |= O_TRUNC;
   if (fdflags & 1) fl |= O_APPEND;
+  if (wr || (fl & (O_CREAT | O_TRUNC))) VS_EFFECT();
   int h;
-  if (oflags & 2) h = openat(d_->host, path, fl | O_DIRECTORY | O_RDONLY);
+  if (oflags & 2) h = openat(at_, path, fl | O_DIRECTORY | O_RDONLY);
   else {
-    h = openat(d_->host, path, fl | (wr ? (rd ? O_RDWR : O_WRONLY) : O_RDONLY), 0666);
-    if (h < 0 && errno == EISDIR) h = openat(d_->host, path, (fl & ~(O_CREAT | O_EXCL | O_TRUNC)) | O_RDONLY | O_DIRECTORY);
+    h = openat(at_, path, fl | (wr ? (rd ? O_RDWR : O_WRONLY) : O_RDONLY), 0666);
+    if (h < 0 && errno == EISDIR) h = openat(at_, path, (fl & ~(O_CREAT | O_EXCL | O_TRUNC)) | O_RDONLY | O_DIRECTORY);
   }
   if (h < 0) return werr(errno);
   struct stat st;
@@ -577,26 +614,32 @@ static int32_t w_path_open(vs_inst *I, int32_t fd, int32_t dirflags, int32_t p, 
 static int32_t w_path_create_directory(vs_inst *I, int32_t fd, int32_t p, int32_t n) {
   DIRFD(fd);
   GPATH(path, p, n);
-  return mkdirat(d_->host, path, 0777) ? werr(errno) : E_SUCCESS;
+  VS_EFFECT();
+  return mkdirat(at_, path, 0777) ? werr(errno) : E_SUCCESS;
 }
 static int32_t w_path_unlink_file(vs_inst *I, int32_t fd, int32_t p, int32_t n) {
   DIRFD(fd);
   GPATH(path, p, n);
-  return unlinkat(d_->host, path, 0) ? werr(errno) : E_SUCCESS;
+  VS_EFFECT();
+  return unlinkat(at_, path, 0) ? werr(errno) : E_SUCCESS;
 }
 static int32_t w_path_remove_directory(vs_inst *I, int32_t fd, int32_t p, int32_t n) {
   DIRFD(fd);
   GPATH(path, p, n);
-  return unlinkat(d_->host, path, AT_REMOVEDIR) ? werr(errno) : E_SUCCESS;
+  VS_EFFECT();
+  return unlinkat(at_, path, AT_REMOVEDIR) ? werr(errno) : E_SUCCESS;
 }
 static int32_t w_path_rename(vs_inst *I, int32_t fd, int32_t p, int32_t n, int32_t fd2, int32_t p2, int32_t n2) {
   DIRFD(fd);
   GPATH(from, p, n);
-  wfd *t = fdget(fd2);
-  if (!t) return E_BADF;
-  if (!t->is_dir) return E_NOTDIR;
+  int from_at = at_;
+  d_ = fdget(fd2);
+  if (!d_) return E_BADF;
+  if (!d_->is_dir) return E_NOTDIR;
+  at_ = d_->host;
   GPATH(to, p2, n2);
-  return renameat(d_->host, from, t->host, to) ? werr(errno) : E_SUCCESS;
+  VS_EFFECT();
+  return renameat(from_at, from, at_, to) ? werr(errno) : E_SUCCESS;
 }
 
 /* fd_readdir: the cookie is the index of the next entry; each call re-reads the directory from its start (a fresh
@@ -605,7 +648,7 @@ static int32_t w_path_rename(vs_inst *I, int32_t fd, int32_t p, int32_t n, int32
 static int32_t w_fd_readdir(vs_inst *I, int32_t fd, int32_t buf, int32_t len, int64_t cookie, int32_t used_p) {
   DIRFD(fd);
   if (!span(I, (uint32_t) buf, (uint32_t) len) || !span(I, (uint32_t) used_p, 4)) return E_INVAL;
-  int h = openat(d_->host, ".", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+  int h = openat(at_, ".", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
   if (h < 0) return werr(errno);
   DIR *dir = fdopendir(h);
   if (!dir) { close(h); return werr(errno); }
@@ -758,33 +801,35 @@ static int32_t nosys_iiiiillii(vs_inst *I, int32_t a, int32_t b, int32_t c, int3
   (void) I; (void) a; (void) b; (void) c; (void) d; (void) e; (void) f; (void) g; (void) h; (void) i; return E_NOSYS;
 }
 
-typedef struct { const char *name, *sig; void *fn; } binding;
+/* kind: 'q' QUIET, a call that reads or asks the time and changes nothing out there; 'e' one that can, and its function says
+ * VS_EFFECT() where it does (above). A row without a kind binds in no `--line` run */
+typedef struct { const char *name, *sig; void *fn; char kind; } binding;
 static const binding WASI_FNS[] = {
-  {"args_sizes_get", "ii:i", (void *) w_args_sizes_get},
-  {"args_get", "ii:i", (void *) w_args_get},
-  {"environ_sizes_get", "ii:i", (void *) w_environ_sizes_get},
-  {"environ_get", "ii:i", (void *) w_environ_get},
-  {"fd_write", "iiii:i", (void *) w_fd_write},
-  {"fd_read", "iiii:i", (void *) w_fd_read},
-  {"proc_exit", "i:", (void *) w_proc_exit},
-  {"random_get", "ii:i", (void *) w_random_get},
-  {"clock_time_get", "ili:i", (void *) w_clock_time_get},
-  {"fd_close", "i:i", (void *) w_fd_close},
-  {"fd_fdstat_get", "ii:i", (void *) w_fd_fdstat_get},
-  {"fd_prestat_get", "ii:i", (void *) w_fd_prestat_get},
-  {"fd_prestat_dir_name", "iii:i", (void *) w_fd_prestat_dir_name},
-  {"fd_filestat_get", "ii:i", (void *) w_fd_filestat_get},
-  {"fd_pread", "iiili:i", (void *) w_fd_pread},
-  {"fd_pwrite", "iiili:i", (void *) w_fd_pwrite},
-  {"fd_seek", "ilii:i", (void *) w_fd_seek},
-  {"fd_readdir", "iiili:i", (void *) w_fd_readdir},
-  {"path_open", "iiiiillii:i", (void *) w_path_open},
-  {"path_filestat_get", "iiiii:i", (void *) w_path_filestat_get},
-  {"path_create_directory", "iii:i", (void *) w_path_create_directory},
-  {"path_unlink_file", "iii:i", (void *) w_path_unlink_file},
-  {"path_remove_directory", "iii:i", (void *) w_path_remove_directory},
-  {"path_rename", "iiiiii:i", (void *) w_path_rename},
-  {"poll_oneoff", "iiii:i", (void *) w_poll_oneoff},
+  {"args_sizes_get", "ii:i", (void *) w_args_sizes_get, 'q'},
+  {"args_get", "ii:i", (void *) w_args_get, 'q'},
+  {"environ_sizes_get", "ii:i", (void *) w_environ_sizes_get, 'q'},
+  {"environ_get", "ii:i", (void *) w_environ_get, 'q'},
+  {"fd_write", "iiii:i", (void *) w_fd_write, 'e'},
+  {"fd_read", "iiii:i", (void *) w_fd_read, 'e'},
+  {"proc_exit", "i:", (void *) w_proc_exit, 'q'},
+  {"random_get", "ii:i", (void *) w_random_get, 'q'},
+  {"clock_time_get", "ili:i", (void *) w_clock_time_get, 'q'},
+  {"fd_close", "i:i", (void *) w_fd_close, 'q'},
+  {"fd_fdstat_get", "ii:i", (void *) w_fd_fdstat_get, 'q'},
+  {"fd_prestat_get", "ii:i", (void *) w_fd_prestat_get, 'q'},
+  {"fd_prestat_dir_name", "iii:i", (void *) w_fd_prestat_dir_name, 'q'},
+  {"fd_filestat_get", "ii:i", (void *) w_fd_filestat_get, 'q'},
+  {"fd_pread", "iiili:i", (void *) w_fd_pread, 'q'},
+  {"fd_pwrite", "iiili:i", (void *) w_fd_pwrite, 'e'},
+  {"fd_seek", "ilii:i", (void *) w_fd_seek, 'q'},
+  {"fd_readdir", "iiili:i", (void *) w_fd_readdir, 'q'},
+  {"path_open", "iiiiillii:i", (void *) w_path_open, 'e'},
+  {"path_filestat_get", "iiiii:i", (void *) w_path_filestat_get, 'q'},
+  {"path_create_directory", "iii:i", (void *) w_path_create_directory, 'e'},
+  {"path_unlink_file", "iii:i", (void *) w_path_unlink_file, 'e'},
+  {"path_remove_directory", "iii:i", (void *) w_path_remove_directory, 'e'},
+  {"path_rename", "iiiiii:i", (void *) w_path_rename, 'e'},
+  {"poll_oneoff", "iiii:i", (void *) w_poll_oneoff, 'q'},
 };
 static const binding NOSYS[] = {
   {0, "i:i", (void *) nosys_i}, {0, "ii:i", (void *) nosys_ii}, {0, "iii:i", (void *) nosys_iii},
@@ -878,7 +923,7 @@ static const provider *provider_of(const char *name) {
 static void *wasi_fn(const vsmod_import *im) {
   if (strcmp(im->module, WASI) != 0) return 0;
   for (size_t k = 0; k < sizeof WASI_FNS / sizeof *WASI_FNS; k++)
-    if (!strcmp(WASI_FNS[k].name, im->name)) return strcmp(WASI_FNS[k].sig, im->sig) ? 0 : WASI_FNS[k].fn;
+    if (!strcmp(WASI_FNS[k].name, im->name)) return strcmp(WASI_FNS[k].sig, im->sig) || (LINE && !WASI_FNS[k].kind) ? 0 : WASI_FNS[k].fn;
   for (size_t k = 0; k < sizeof NOSYS / sizeof *NOSYS; k++)
     if (!strcmp(NOSYS[k].sig, im->sig)) return NOSYS[k].fn;
   return 0;
@@ -899,7 +944,7 @@ static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint
         return 1;
       }
       void *fn = wasi_fn(im);
-      if (!fn) fn = vsmodule_fn(im);
+      if (!fn && !LINE) fn = vsmodule_fn(im);   /* a module loaded and run is no call of a kind (WASI_FNS) */
       if (!fn) return 0;
       I->fimp[kidx] = (vs_ref) {code, fn, I};
       return 1;
@@ -1032,6 +1077,7 @@ typedef struct { const module *m; vs_inst *I; } run_args;
 static run_args RUN;
 static vs_thread MAIN_THR;
 static thost MAIN_TH;
+static pthread_t GUEST;   /* the thread the guest runs on */
 
 #include "vs-term.h"
 #include "vs-module.h"
@@ -1047,6 +1093,7 @@ static void *run_guest(void *unused) {
   sigaltstack(&ss, 0);
   const vsmod_desc *d = RUN.m->d;
   vs_inst *I = RUN.I;
+  GUEST = pthread_self();
   if (setjmp(MAIN_TH.exit_frame) == 0) {
     if (d->init) d->init(I);
 #ifndef _WIN32
@@ -1072,6 +1119,12 @@ static void *run_guest(void *unused) {
   return 0;
 }
 
+/* --line's word on the way out: whether the run had an effect outside this process */
+static void line_says(void) {
+  static const char said[] = "\001vs-effect\n";
+  if (LINE && EFFECT && write(2, said, sizeof said - 1) < 0) {}
+}
+
 /* A fault inside a memory's window is a guest access past its committed size: Wasm's out-of-bounds trap. Any other
  * is the guest's stack overflowing onto its guard page (or a native fault): reported as wasmtime names it. */
 static void on_segv(int sig, siginfo_t *si, void *uc) {
@@ -1079,6 +1132,7 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
   (void) uc;
   const uint8_t *a = (const uint8_t *) si->si_addr;
   int oob = 0;
+  VS_FAULT();
   for (int k = 0; k < NWIN; k++) if (a >= WIN[k].lo && a < WIN[k].hi) oob = 1;
   static const char m1[] = "vs-load: trap: out of bounds memory access\n";
   static const char m2[] = "vs-load: trap: call stack exhausted (or a native fault)\n";
@@ -1090,6 +1144,16 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
   }
   term_restore();
   if (oob ? write(2, m1, sizeof m1 - 1) : write(2, m2, sizeof m2 - 1)) {}
+#ifdef VSRT_INPROC
+  /* the launcher runs the line in its own process and still has another route for it (vs.c snap_inproc): the guest's thread
+   * ends here, the launcher does not. MEASURED before (2026-12-25): a line whose recursion never ends exited 134 there with
+   * nothing said, its message in the capture that died with it */
+  if (LINE && pthread_equal(pthread_self(), GUEST)) {
+    MAIN_TH.exit_code = 134;
+    longjmp(MAIN_TH.exit_frame, 1);
+  }
+#endif
+  line_says();
   _exit(134);
 }
 
@@ -1177,6 +1241,7 @@ int main(int argc, char **argv) {
     /* --term (the terminal host), --plain (never raw), --names <file> (THE TRAP REPORT): vs-term.h */
     if (a < argc && !strcmp(argv[a], "--term")) { TERM_ON = 1; a++; continue; }
     if (a < argc && !strcmp(argv[a], "--plain")) { TERM_PLAIN = 1; a++; continue; }
+    if (a < argc && !strcmp(argv[a], "--line")) { LINE = 1; a++; continue; }   /* a user's -e line: LINE */
     if (a + 1 < argc && !strcmp(argv[a], "--names")) { NAMES = argv[a + 1]; a += 2; continue; }
 #ifndef _WIN32
     if (a + 1 < argc && !strcmp(argv[a], "--image")) { IMAGE = argv[a + 1]; a += 2; continue; }
@@ -1195,7 +1260,7 @@ int main(int argc, char **argv) {
   }
   if (argc - a < 2) {
     fprintf(stderr, "usage: vs-load [--or-exec <argv...> --] [--dir <host>[::<guest>] | --env K=V | --inherit-env | --host"
-                    " | --term | --plain | --names <file> | --image <file> | --image-hot <file>]... <module.so> <argv0> [args...]\n");
+                    " | --term | --plain | --line | --names <file> | --image <file> | --image-hot <file>]... <module.so> <argv0> [args...]\n");
     return 64;
   }
   argv += a - 1;
@@ -1253,6 +1318,8 @@ int main(int argc, char **argv) {
   if (BRIDGE) proc_signal_kids(SIGINT, SIGKILL);
   if (!T_END) T_END = now_ms();
   fflush(stdout);
+  fflush(stderr);
+  line_says();
   if (getenv("VS_LOAD_TIMES"))
     fprintf(stderr, "vs-load: dlopen %.1f ms, init %.1f ms, run %.1f ms\n", T_DL - T0, T_INIT ? T_INIT - T_DL : 0,
             T_END - (T_INIT ? T_INIT : T_DL));

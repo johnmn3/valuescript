@@ -1544,12 +1544,31 @@ static int snap_write_image(const char *src, const char *dst) {
   return n >= 0;
 }
 
-/* the snapshot run for this command line, printed as run_eval_file_bb prints (eval_exec's rule); -1 when not taken or
- * when its exit is not 0 (the compiled route's then, nothing of this run shown). POSIX prefers vs-load --image. */
-static int snap_finish_out(int rc, char *out, size_t len, char *err, size_t elen) {
-  unsetenv("VS_E_FORM");
-  if (rc != 0) { free(out); free(err); return -1; }
-  if (elen) fwrite(err, 1, elen, stderr);
+/* THE LINE'S ANSWER, OR ANOTHER ROUTE (2026-12-25). A ready evaluator ran the line, its output captured: 0 or an exit code when
+ * that is the line's answer, printed as run_eval_file_bb prints (eval_exec's rule); -1 when the line is another route's, nothing
+ * of this run shown. It is another route's only when the evaluator says it lacks something the line needs, or fell itself, AND
+ * the run had no effect outside it: with one, a second run would do it twice, so the line ends here with the fault named.
+ * What the evaluator says is a line of stderr behind the byte 1 (src/vs/repl/line.vs mark!, vs-load.c line_says):
+ *   vs-wants <what>   handed on · vs-ended <code>   the line's own end: an uncaught throw, an exit · vs-refused <code>   the
+ *   compiler's refusal, its program never run: nothing printed is shown · vs-effect
+ * MEASURED before: every exit but 0 was "another route's": `vs -e '(/ 1 0)'` compiled for minutes to say so, and
+ * `(do (spit "f" "x" :append true) (throw (ex-info "x" {})))` wrote its line in the evaluator and tried it again after. */
+static char LINE_WHY[320];   /* why the line is not a ready evaluator's: line_says_wait */
+static int line_mark(char *err, size_t *elen, const char *what, char *rest, size_t rn) {
+  char key[32];
+  int n = snprintf(key, sizeof key, "\001vs-%s", what), seen = 0;
+  for (size_t i = 0; i + (size_t) n <= *elen;) {
+    if (memcmp(err + i, key, (size_t) n)) { i++; continue; }
+    char *z = memchr(err + i, '\n', *elen - i);
+    size_t e = z ? (size_t) (z - err) + 1 : *elen;
+    if (rest && !seen) snprintf(rest, rn, "%.*s", (int) (e - i - (size_t) n - (z ? 1 : 0)), err + i + n);
+    memmove(err + i, err + e, *elen - e);
+    *elen -= e - i;
+    seen = 1;
+  }
+  return seen;
+}
+static void line_print(char *out, size_t len, char *err, size_t elen) {
   while (len && out[len - 1] == '\n') len--;
   if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
     if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
@@ -1557,10 +1576,44 @@ static int snap_finish_out(int rc, char *out, size_t len, char *err, size_t elen
     fputc('\n', stdout);
   }
   fflush(stdout);
+  if (elen) fwrite(err, 1, elen, stderr);
   fflush(stderr);
+}
+static int line_verdict(int rc, char *out, size_t len, char *err, size_t elen) {
+  char wants[256] = "";
+  int effect = line_mark(err, &elen, "effect", 0, 0), ended = line_mark(err, &elen, "ended", 0, 0);
+  if (line_mark(err, &elen, "refused", 0, 0)) ended = 1, len = 0;
+  int lacks = line_mark(err, &elen, "wants ", wants, sizeof wants);
+  if (rc != 0 && !ended && !lacks) {
+    /* the evaluator fell, or did not start: the loader's own words, no word of the evaluator's */
+    err = realloc(err, elen + 1);
+    if (!err) die(71, "the run's output", "out of memory");
+    err[elen] = 0;
+    char *t = strstr(err, "vs-load: trap: ");
+    if (t) snprintf(wants, sizeof wants, "a run that does not end in \"%.*s\"", (int) strcspn(t + 15, "\n"), t + 15);
+    else if (strstr(err, "vs-load: ") || strstr(err, "vs-aot: ") || rc == 75) snprintf(wants, sizeof wants, "a usable copy of itself (exit %d)", rc);
+    lacks = wants[0] != 0;
+  }
+  if (lacks && !effect) {
+    snprintf(LINE_WHY, sizeof LINE_WHY, "the ready evaluator has not got %s", wants);
+    rc = -1;
+  } else {
+    line_print(out, len, err, elen);
+    if (lacks) {
+      fprintf(stderr, "vs: this is a fault in vs: its ready evaluator has not got %s, which this line needs, and the line had already "
+                      "changed something outside itself, so it was not run a second time. To run it whole, put it in a file and "
+                      "`vs run` that file.\n", wants);
+      rc = 70;
+    }
+  }
   free(out);
   free(err);
-  return 0;
+  return rc;
+}
+/* the wait, said once, when a line goes to the compiler after all */
+static void line_says_wait(void) {
+  if (LINE_WHY[0]) fprintf(stderr, "vs: compiling this line, which can take minutes: %s.\n", LINE_WHY);
+  LINE_WHY[0] = 0;
 }
 
 static int snap_run(int argc, char **argv, const char *head, const char *self_aot) {
@@ -1592,6 +1645,7 @@ static int snap_run(int argc, char **argv, const char *head, const char *self_ao
     int rc;
     char root_dir[] = "/::/";   /* writable: vsload_main's --dir parse splits it in place, as a child's argv */
     av[n++] = load;
+    av[n++] = "--line";
     av[n++] = "--inherit-env";
     av[n++] = "--dir";
     av[n++] = root_dir;
@@ -1603,7 +1657,7 @@ static int snap_run(int argc, char **argv, const char *head, const char *self_ao
     av[n] = 0;
     rc = snap_inproc(av, &out, &len, &err, &elen);
     if (rc < 0) { unsetenv("VS_E_FORM"); return -1; }
-    return snap_finish_out(rc, out, len, err, elen);
+    return (unsetenv("VS_E_FORM"), line_verdict(rc, out, len, err, elen));
   }
   snprintf(f, sizeof f, "%s/snap.cwasm", dir);
   if (!snap_wasmtime(w, sizeof w) || !exists(f)) { unsetenv("VS_E_FORM"); return -1; }
@@ -1624,7 +1678,7 @@ static int snap_run(int argc, char **argv, const char *head, const char *self_ao
     av[n++] = f;
     av[n] = 0;
     rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
-    return snap_finish_out(rc, out, len, err, elen);
+    return (unsetenv("VS_E_FORM"), line_verdict(rc, out, len, err, elen));
   }
 }
 /* A PREBUILT EVALUATOR for a first -e (John 2026-12-01: first -e in seconds, no clang.wasm).
@@ -1651,6 +1705,7 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   int n = 0;
   av[n++] = aotbin;
   av[n++] = "--host";
+  av[n++] = "--line";
   av[n++] = "--inherit-env";
   av[n++] = "--env";
   av[n++] = ENVROOT;
@@ -1664,19 +1719,8 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   size_t len = 0, elen = 0;
   int rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
   unsetenv("VS_E_FORM");
-  if (rc != 0) { free(out); free(err); return -1; }
-  if (elen) fwrite(err, 1, elen, stderr);
-  while (len && out[len - 1] == '\n') len--;
-  if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
-    if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
-    fwrite(out, 1, len, stdout);
-    fputc('\n', stdout);
-  }
-  fflush(stdout);
-  fflush(stderr);
-  free(out);
-  free(err);
-  return 0;
+  if (rc < 0) return -1;
+  return line_verdict(rc, out, len, err, elen);
 }
 
 /* a step of the build, logged; 1 when it exited 0 */
@@ -2927,6 +2971,7 @@ int main(int argc, char **argv) {
       if (*head) snap_kick(argc, iav, head, self_aot);
       return erc;
     }
+    if (argc >= 3) line_says_wait();
     break;
   }
 #endif

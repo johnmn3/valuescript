@@ -520,6 +520,31 @@ Clojure 1.12.0:
 (`IRecord`, `IPersistentMap`, …) are known to protocol dispatch alone (`core.vs` `prog-h-proto-supers`). `map?` is right for
 every record.
 
+## Objects of host classes: open faults of the collection functions
+
+Measured 2026-12-25 on pair `7e9b17a4afec7c58`, a compiled program and `vs -e` alike, beside Clojure 1.12.0. The runtime holds
+an object of a host class (`java.util.ArrayList`, `HashMap`, `HashSet`, `ArrayDeque`, `LinkedList`, `TreeMap`, `StringBuilder`,
+what `Arrays/asList` answers) as a map with the class's name and its state, and these functions read that map, not the
+collection:
+
+| form | ValueScript | Clojure |
+| --- | --- | --- |
+| `(count s)`, `s` an ArrayList of one or of three elements; the same for the other collection classes | `2` | `1`, `3` |
+| `(count b)`, `b` a StringBuilder of two characters | `3` | `2` |
+| `(get m :a)` · `(:a m)`, `m` a HashMap with `:a` | `nil` | its value |
+| `(contains? m :a)` · `(contains? h 1)`, `h` a HashSet with 1 | `false` | `true` |
+| `(nth s 1)`, `s` an ArrayList | UnsupportedOperationException | the element |
+| `(= s [1 2 3])`, `s` an ArrayList of 1 2 3 | `false` | `true` |
+| `(map? m)`, `m` a HashMap | `true` | `false` |
+
+Right today, and the way round it: the class's own methods (`.size`, `.get`, `.containsKey`, `.contains`, `.length`), and what
+goes through the elements: `seq`, `first`, `keys`, `map`, `reduce`, `sort`, `empty?`, `str` and `into`, so `(count (seq s))` and
+`(into {} m)`. `(count xs)` is right for a Java array, for `List/of` and for a HashMap's `.keySet`.
+
+`*out*` bound to a `java.io.StringWriter` is not written to: `(binding [*out* w] (println "in"))` prints to standard output
+and leaves `w` empty, where Clojure's `w` holds the line. `with-out-str` is right. `(.write *out* "x")` is refused
+("No matching method write"); in Clojure it writes.
+
 ## Strings: three index units
 
 A string is read in three units, and an index pairs with its own unit. Clojure answers one unit for everything; the

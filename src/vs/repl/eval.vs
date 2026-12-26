@@ -293,11 +293,138 @@
               (= :p (nth r 0)) [true (program-value (nth r 1))]
               :else [true (nth r 1)]))))
 
+;; WHAT THIS EVALUATOR HAS NOT GOT IS NO PROGRAM'S TO CATCH (2026-12-25). A runtime name the vocabulary misses; a host class it
+;; does not carry (src/java), with its constructors, statics, methods and threads; a kind of form it does not evaluate: a
+;; compiled program has them, so the lack is this evaluator's and never a condition of the program's. It was thrown as the
+;; program's own exceptions are. MEASURED on the released evaluator: `(try (Integer/parseInt "12") (catch Exception e 0))`
+;; answered 0 and `(try (.trim " a ") (catch Exception e :wrong))` :wrong, exit 0 — wrong answers, silently. Every one of them
+;; now goes through `lack!`, and
+;;   - no catch of the program sees it (c-try), not in a cause chain nor thrown again by a delay that kept it; a finally still
+;;     runs, for what it puts back, and cannot replace it;
+;;   - whatever else swallowed it — an agent, a test runner, compiled code of the runtime's — the form the person typed ends
+;;     with it (vs.repl.session eval-form reads `lacked`);
+;;   - a `vs -e` line's runner (vs.repl.line) sets `lacking`, a fn of a kind and the thing. It is called with a :lack at once,
+;;     where the lack is met, and before the line runs with every :name that has no value yet, every :class and :method the
+;;     line spells, every kind of form not evaluated here (:op): the line can then go to a route that has them.
+;; Where the two cannot be told apart — the evaluator lacks it, the program is wrong — it is a lack.
+(def lacking (atom nil))
+(def ^:private lacked (atom nil))   ;; the first lack met since the outermost form began
+(def ^:private depth (atom 0))      ;; forms being evaluated, one within another (load-string, require)
+
+(defn- meet! [kind what] (when-let [h @lacking] (h kind what)) nil)
+
+(defn lack! [msg data]
+  (meet! :lack (or (:vs.repl/unresolved data) (:vs.repl/ns data) msg))
+  (let [e (ex-info msg (assoc data :vs.repl/lack true))]
+    (when (nil? @lacked) (reset! lacked e))
+    (throw e)))
+
+(defn- lack? [e]
+  (loop [x e i 0]
+    (if (or (nil? x) (> i 9))
+      false
+      (let [d (ex-data x)] (if (and (map? d) (contains? d :vs.repl/lack)) true (recur (ex-cause x) (inc i)))))))
+
+(defn reset-lacked! "a person's evaluation begins" [] (reset! depth 0) (reset! lacked nil) nil)
+(defn enter-form! [] (when (= 0 @depth) (reset! lacked nil)) (swap! depth inc) nil)
+(defn leave-form! "-> the lack the form met, or nil" [] (swap! depth dec) @lacked)
+
+;; A NAME UNDER AN ALIAS NOTHING MADE is the program's mistake, and Clojure's compiler refuses it: no catch of the program sees
+;; it. The analyzer leaves a throw where the form runs (analyzer.vs ns-op-throw), which one could. MEASURED (2026-12-25): `(try (do
+;; (require '[clojure.string :as s]) (s/trim " a ")) (catch Throwable e :threw))` answered :threw. It ends the form as a lack
+;; does, but is nobody else's to answer: the line is not handed on (vs.repl.line threw!)
+(defn refuse! [msg]
+  (let [e (ex-info msg {:vs.repl/lack true :vs.repl/refused true})]
+    (when (nil? @lacked) (reset! lacked e))
+    (throw e)))
+
+(declare literal-text)
+
+(defn- unknown-alias
+  "the message of the throw the analyzer writes for such a name, or nil: (vs.core/prog-h-throwable \"…RuntimeException\" \"No such
+   namespace: s\")"
+  [n]
+  (when (and n (= "call" (.-op n)) (= "var" (.-op (.-fn n))) (= "vs.core/prog-h-throwable" (.-name (.-fn n))))
+    (let [as (kids (.-args n)) m (if (= 2 (count as)) (literal-text (nth as 1)) nil)]
+      (if (and m (str/starts-with? m "No such namespace: ")) m nil))))
+
 (defn resolve-var [nm]
   (let [r (resolve-name nm)]
     (if r
       (nth r 1)
-      (throw (ex-info (str "Unable to resolve symbol: " nm " in this context") {:vs.repl/unresolved nm})))))
+      (lack! (str "Unable to resolve symbol: " nm " in this context") {:vs.repl/unresolved nm}))))
+
+;; ── the host classes (src/java) this evaluator may not carry ────────────────────────────────────────────────
+
+(def read-source (atom nil))             ;; a path's text or nil (vs.repl.session install!)
+(def ^:private class-texts (atom {}))    ;; class -> its source's text in the tree, "" when the tree has none, nil: no tree
+
+(defn- class-text [c]
+  (let [t (get @class-texts c :none)]
+    (if (not= t :none)
+      t
+      (let [root (System/getenv "VSROOT") rd @read-source
+            t (if (or (nil? rd) (nil? root) (= "" root))
+                nil
+                (let [x (rd (str root "/src/" (str/replace c "." "/") ".vs"))] (if (string? x) x "")))]
+        (swap! class-texts assoc c t)
+        t))))
+
+(def ^:private carried (atom #{}))       ;; the host classes this evaluator has (vs.repl.classes)
+
+(defn carry!
+  "once, when the evaluator is made, after its vocabulary: it has these host classes, and their statics by name"
+  [classes statics]
+  (reset! carried classes)
+  (swap! vocab merge statics)
+  nil)
+
+(defn absent-class?
+  "whether a program compiled from this tree would carry host class `c` and this evaluator does not"
+  [c]
+  (and (not (contains? @carried c))
+       (nil? (find-ns (symbol c)))
+       (let [t (class-text c)] (if (nil? t) (str/starts-with? c "java.") (not= t "")))))
+
+(defn- absent-method?
+  "whether a class of x's that this evaluator does not carry has a method m: its source names it, `\"trim\" (fn …`"
+  [x m]
+  (let [q (str "\"" m "\"")]
+    (boolean (some (fn [c] (and (absent-class? c) (let [t (class-text c)] (or (nil? t) (str/includes? t q)))))
+                   (vs.interop/linearize (vs.interop/class-name-of x))))))
+
+(defn invoke-method
+  "`(.m x arg…)` past the served methods: vs.interop's, but a method only an absent class has is a lack, not the
+   IllegalArgumentException of a receiver that has none"
+  [x m args]
+  (try (vs.interop/invoke* x m args)
+       (catch :default e
+         (if (and (some? x) (= "java.lang.IllegalArgumentException" (get e :vs-type))
+                  (str/starts-with? (str (ex-message e)) "No matching ") (absent-method? x m))
+           (lack! (str (ex-message e) ", which this evaluator does not carry") {:vs.repl/unresolved m})
+           (throw e)))))
+
+(defn construct
+  "`(C. arg…)`: a class with no constructor here is a lack (a throwable needs none: vs.interop construct*)"
+  [c args]
+  (if (and (nil? (get (vs.interop/class-info c) :ctor)) (not (vs.interop/subclass? "java.lang.Throwable" c)))
+    (lack! (str "Unable to resolve class: " c " in this context") {:vs.repl/unresolved c})
+    (vs.interop/construct* c args)))
+
+(defn- literal-text [n] (let [v (if (and n (= "literal" (.-op n))) (form-val (.-value n)) nil)] (if (string? v) v nil)))
+
+(defn- meet-call!
+  "the host class or method a call the analyzer wrote names: (vs.interop/construct \"C\" …), (vs.interop/invoke x \"m\" …), a class
+   value (vs.core/prog-h-type-object \"java.util/UUID\"), a catch's (vs.core/prog-h-catch? \"C\" e)"
+  [n]
+  (when (= "var" (.-op (.-fn n)))
+    (let [f (.-name (.-fn n)) as (kids (.-args n)) at (fn [i] (if (< i (count as)) (literal-text (nth as i)) nil))]
+      (cond
+        (= f "vs.interop/invoke") (when-let [m (at 1)] (meet! :method m))
+        (= f "vs.interop/construct") (when-let [c (at 0)] (meet! :class c))
+        (= f "vs.core/prog-h-catch?") (when-let [c (at 0)] (meet! :class c))
+        (= f "vs.core/prog-h-type-object") (when-let [c (at 0)] (meet! :class (str/replace c "/" ".")))
+        :else nil))))
 
 ;; ── invocation ──────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -311,7 +438,10 @@
     (set? f) (get f (nth args 0))
     (var-mark? f) (invoke (resolve-var (var-mark-name f)) args)
     (vector? f) (nth f (nth args 0))
-    :else (throw (ex-info (str (pr-str f) " cannot be called as a function") {:vs.repl/not-fn f}))))
+    ;; Clojure's classes, as the compiled call raises them (MEASURED before, 2026-12-25: `(try (1 2) (catch ClassCastException e …))`
+    ;; was not caught — an ExceptionInfo); a `vs -e` line has the compiled call's words too
+    (nil? f) (vs.interop/throw! "java.lang.NullPointerException" (if @lacking nil "nil cannot be called as a function"))
+    :else (vs.interop/throw! "java.lang.ClassCastException" (if @lacking (str f) (str (pr-str f) " cannot be called as a function")))))
 
 ;; ── compiling: every analyzer node becomes a closure (fn [env] value), once ─────────────────────────────────
 ;; An input is compiled when it is evaluated, then run: names resolve, literals read, children are listed and
@@ -597,7 +727,9 @@
                             (if (fn? fv) (fv x y z) (invoke fv [x y z])))))
       :else (fn [env] (let [fv (f env)] (invoke fv (run-all as env)))))))
 
-(defn- c-call [n] (or (c-var-row n) (c-call-plain n)))
+(defn- c-call [n]
+  (when @lacking (meet-call! n))
+  (or (c-var-row n) (c-call-plain n)))
 
 (defn- c-var [n]
   (let [nm (.-name n)]
@@ -605,7 +737,7 @@
       (fn [_] (nth (session-var nm) 1))
       (let [r (resolve-key nm)]
         (cond
-          (nil? r) (fn [_] (resolve-var nm))                  ;; not defined yet: resolved when it runs
+          (nil? r) (do (meet! :name nm) (fn [_] (resolve-var nm)))   ;; not defined yet: resolved when it runs
           ;; a var: its CURRENT value — the registry row's when the def is mirrored there (an alter-var-root through
           ;; the program's Var lands in the row; the session's own map would read stale), else the session's
           ;; the registry row's VALUE (its var's root), not the var: MEASURED before (build14), a program def whose init
@@ -661,7 +793,8 @@
           e)))))
 
 (defn- arity-error [cl n]
-  (throw (ex-info (str "Wrong number of args (" n ") passed to: " (or (:name cl) "fn")) {:vs.repl/arity n})))
+  (vs.interop/throw! "clojure.lang.ArityException"
+                     (str "Wrong number of args (" n ") passed to" (if @lacking " a fn" (str ": " (or (:name cl) "fn"))))))
 
 (defn- run-body
   "runs an arity's body in env until it answers something other than a recur"
@@ -828,11 +961,17 @@
                        ;; the output limit's abort passes every catch — a program cannot swallow it and loop on
                        ;; silently; its finally blocks still run (below)
                        (catch :default e
-                         (if (output-limit-abort? e)
+                         ;; so does what this evaluator has not got (lack!)
+                         (if (or (output-limit-abort? e) (some? @lacked) (lack? e))
                            (throw e)
                            (do (reset! -frames fr) (cbody (if (slot? cslot) (env+ env cslot e) env))))))
                   (body env))
-                (catch :default e (if fin (fin env) nil) (throw e)))]
+                (catch :default e
+                  (when fin
+                    (if (or (some? @lacked) (lack? e))
+                      (try (fin env) (catch :default _ nil))
+                      (fin env)))
+                  (throw e)))]
         (if fin (fin env) nil)
         r))))
 
@@ -982,6 +1121,8 @@
   (reduce (fn [acc f] (reduce (fn [a o] (assoc a (var-mark (nth o 0)) (get @globals (nth o 0)))) acc (get f :vars)))
           {} @bind-frames))
 
+(def ^:private stream-vars #{"*out*" "*err*" "*in*"})
+
 (defn push-bindings!
   "`push-thread-bindings`: m maps the names `binding` spells (or vars) to values. A print setting binds in the frame;
    a var the session defines is set, its old value and defn cell kept for the pop. Anything else is refused before
@@ -1007,7 +1148,10 @@
                             ;; readers see, popped with the frame. MEASURED before (cohost.shim, 2026-12-04):
                             ;; `(binding [host/*raw-macro-output* true] …)` refused "Unable to resolve var"
                             pv (recur (inc i) kn vs (assoc rt pv v))
-                            :else (throw (ex-info (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm}))))))
+                            ;; clojure.core's streams: the runtime's own vars, so what compiled code prints goes there too, and
+                            ;; vs.repl.session out-raw!. MEASURED before (2026-12-25): `(binding [*out* *err*] …)` was refused
+                            (contains? stream-vars base) (recur (inc i) kn vs (assoc rt (vs.core/rt-var-named base) v))
+                            :else (lack! (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm})))))
                     [kn vs rt]))
         saved (mapv (fn [qv] (let [qn (nth qv 0) old [qn (get @globals qn) (get @fn-cells qn)]]
                                (swap! globals assoc qn (nth qv 1))
@@ -1052,7 +1196,8 @@
       (let [[nsp _] (split-name (.-name t))
             qn (if nsp (.-name t) (str (current-ns) "/" (.-name t)))]
         (fn [env] (let [x (v env)] (swap! fn-cells dissoc qn) (swap! globals assoc qn x) x)))
-      :else (fn [_] (throw (ex-info "set! of a field is not supported in the REPL" {}))))))
+      :else (do (meet! :op "set! of a field")
+                (fn [_] (lack! "set! of a field is not supported in the REPL" {}))))))
 
 ;; THE METHOD CALLS (L15 C4-C7). A compiled program's `(.m x a …)` of a served m is
 ;; `(if <x a shim instance> (vs.interop/invoke x "m" a …) (.m x a …))` (analyzer.vs java-served-node): the analyzer's
@@ -1077,12 +1222,13 @@
         k (count as)
         f (get (get vs.repl.vocab/served-methods m) k)
         cm? (contains? vs.repl.vocab/coll-methods m)]
+    (when (and @lacking (not f)) (meet! :method m))
     (fn [env]
       (let [t (target env)
             args (run-all as env)]
         (cond
           (and f (not (shim-instance? t)) (if cm? (coll? t) true)) (apply f t args)
-          :else (vs.interop/invoke* t m args))))))
+          :else (invoke-method t m args))))))
 
 ;; THE js/ NAMES a program may spell (L15 C1/C2; vs/docs/abi.md §The js/ names): vs.repl.vocab/js-arms, every row the
 ;; artifact serves as a compiled direct call at its arities, so the REPL answers what a compiled program answers; a
@@ -1095,7 +1241,7 @@
       (= nm "undefined") (fn [_] nil)
       (contains? vs.repl.vocab/js-arms nm) (let [v (get vs.repl.vocab/js-arms nm)] (fn [_] v))
       (contains? vs.repl.vocab/js-aliases nm) (let [q (get vs.repl.vocab/js-aliases nm)] (fn [_] (resolve-var q)))
-      :else (fn [_] (throw (ex-info (str "Unable to resolve symbol: js/" nm " in this context") {:vs.repl/unresolved (str "js/" nm)}))))))
+      :else (fn [_] (lack! (str "Unable to resolve symbol: js/" nm " in this context") {:vs.repl/unresolved (str "js/" nm)})))))
 
 (defn- c-interop-prop [n]
   (let [target (cnode (.-target n)) prop (.-prop n)]
@@ -1104,7 +1250,7 @@
         (cond
           (map? t) (get t (keyword prop))
           (and (string? t) (= prop "length")) (.-length t)
-          :else (throw (ex-info (str "property ." prop " is not supported on this value in the REPL") {:prop prop})))))))
+          :else (lack! (str "property ." prop " is not supported on this value in the REPL") {:prop prop}))))))
 
 (defn cnode
   "an analyzed node -> its closure (fn [env] value)"
@@ -1127,7 +1273,8 @@
       (= op "set") (let [xs (cnodes (.-items n))] (fn [env] (set (run-all xs env))))
       (= op "map") (c-map n)
       (= op "quote") (let [v (form-val (.-form n))] (fn [_] v))
-      (= op "throw") (let [x (cnode (.-expr n))] (fn [env] (throw (x env))))
+      (= op "throw") (let [m (unknown-alias (.-expr n))]
+                       (if m (fn [_] (refuse! m)) (let [x (cnode (.-expr n))] (fn [env] (throw (x env))))))
       (= op "try") (c-try n)
       (= op "letfn") (c-letfn n)
       ;; ONE REGISTRY (vs-cohost unit 1): with the session's defs mirrored into the program's table, `(var x)` is the
@@ -1143,8 +1290,8 @@
       (= op "interop-prop") (c-interop-prop n)
       (= op "interop") (c-interop n)
       (= op "js-var") (c-js-var n)
-      :else (fn [_] (throw (ex-info (str "the REPL does not evaluate a(n) " op " form (JavaScript interop)")
-                                    {:vs.repl/op op}))))))
+      :else (do (meet! :op (str "a form of the kind " op))
+                (fn [_] (lack! (str "the REPL does not evaluate a(n) " op " form (JavaScript interop)") {:vs.repl/op op}))))))
 
 (defn ev
   "evaluates one analyzed node (in the empty env, or env): compiles it, then runs it"

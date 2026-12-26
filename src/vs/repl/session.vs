@@ -215,13 +215,13 @@
   (let [why (rd/check s)]
     (if why (throw (ex-info (str "read-string: " why) {:vs.repl/read-error why})) (read-string s))))
 
-(defn- builtin-ns? [nm]
+(defn builtin-ns? [nm]
   (or (= nm "clojure.core") (= nm "vs.core") (= nm "user")
       (some (fn [k] (str/starts-with? k (str nm "/"))) (keys @ev/vocab))))
 
 (defn- ns->path [nm] (str/replace (str/replace nm "." "/") "-" "_"))
 
-(defn- try-slurp [path]
+(defn try-slurp [path]
   (let [r (vs.core/rt-try-any (fn [] (slurp path)))]
     (if (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)) nil r)))
 
@@ -245,7 +245,9 @@
     nil
     (let [src (find-source nm)]
       (if (nil? src)
-        (throw (ex-info (str "Could not locate " (ns->path nm) ".vs on the classpath " (pr-str @classpath)
+        ;; a `vs -e` line's classpath is the project's; the compiled route's front also composes the tree's own libraries
+        ((if @ev/lacking (fn [e] (ev/lack! (ex-message e) (ex-data e))) (fn [e] (throw e)))
+         (ex-info (str "Could not locate " (ns->path nm) ".vs on the classpath " (pr-str @classpath)
                              (if (seq @unfetched)
                                (str "; git deps not fetched (run the Clojure CLI once to fetch them): "
                                     (str/join ", " (map (fn [[l sha]] (str l "@" sha)) @unfetched)))
@@ -449,6 +451,7 @@
   [cp]
   (reset! classpath (vec cp))
   (reset! ev/vocab (merge vocab/fns (-overrides)))
+  (reset! ev/read-source try-slurp)
   ;; a call site compiles to a single-arity wrapper only for names the REPL does not override
   (reset! ev/vocab-arity (reduce (fn [m k] (dissoc m k)) vocab/by-arity (keys (-overrides))))
   (vs.core/rt-var-set! " vs-repl" runtime-compiler)
@@ -487,6 +490,9 @@
    ;; string? ROW, vs.core/prog--string?--1, which src/repl/gen-vocab.py's tables do not list. MEASURED before (CP17,
    ;; hi_repl_methods_test): `(.indexOf "abc" "b")` threw `Unable to resolve symbol: vs.core/prog--string?--1`
    "prog--string?--1" (fn [x] (string? x))
+   ;; the calls the analyzer writes for a method and a constructor: what an absent host class has is a lack (vs.repl.eval)
+   "vs.interop/invoke" (fn [x m & args] (ev/invoke-method x m (vec args)))
+   "vs.interop/construct" (fn [c & args] (ev/construct c (vec args)))
    ;; ONE REGISTRY (vs-cohost unit 1): the program's own namespace reads and interns, now that the session's namespaces
    ;; and defs are in the program's table — names src/repl/gen-vocab.py leaves out as "the REPL provides its own"
    "find-ns" (fn [a] (find-ns a)) "intern" (fn ([a b] (intern a b)) ([a b c] (intern a b c)))
@@ -551,7 +557,7 @@
 
 ;; ── doc metadata: captured from the defining form ───────────────────────────────────────────────────────────
 
-(defn- head-name [v] (if (and (seq? v) (symbol? (first v))) (name (first v)) nil))
+(defn head-name [v] (if (and (seq? v) (symbol? (first v))) (name (first v)) nil))
 
 ;; ── loading a file: its top-level defs exist before its first form runs ─────────────────────────────────────
 ;; VS compiles a file whole, so a form may name a def that comes later in the file (vs/src/vs/term/lineedit.vs calls
@@ -561,7 +567,7 @@
 (def pending-defs (atom {}))   ;; ns name -> names a file being loaded defines
 (def -def-heads #{"def" "defn" "defn-" "defonce" "defmacro" "declare" "defmulti"})
 
-(defn- predeclare!
+(defn predeclare!
   "registers the top-level def names of a file's forms with their namespaces"
   [forms]
   (loop [i 0 nm (ev/current-ns)]
@@ -653,7 +659,7 @@
                   :else nil)]
       (when (and (string? w) (seq w) (not (str/includes? w " "))) w))))
 
-(def ^:private special-heads #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"})
+(def special-heads #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"})
 
 (defn- refusal-text
   "a refusal of the form named `what`: a special form's own head is malformed input; any other head is a symbol the
@@ -667,8 +673,8 @@
   "whether a failure's ex-data is its own, printed with it and kept as a compile failure's cause: not the analyzer's
    compile error (its data {:type :reader-exception}, its message alone) nor the REPL's resolution, arity and output marks"
   [stage data]
-  (and (map? data) (seq data) (not (:vs.repl/unresolved data)) (not (:vs.repl/arity data))
-       (not (:vs.repl/output-limit data)) (not (and (= stage :analyze) (= data {:type :reader-exception})))))
+  (and (map? data) (seq data) (not (:vs.repl/unresolved data))
+       (not (:vs.repl/output-limit data)) (not (:vs.repl/lack data)) (not (and (= stage :analyze) (= data {:type :reader-exception})))))
 
 (defn- err-text
   "the printed form of a caught failure: a trip (a name) or a thrown value"
@@ -696,7 +702,7 @@
                "")
              tr))))))
 
-(defn- caught? [r] (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)))
+(defn caught? [r] (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)))
 
 ;; the analyzer's options: nil — the compile driver's `allowUnresolved` object (boot.wat `$dopts0`) cannot be built
 ;; from a user program (`(.-allowUnresolved (js-obj …))` reads nil, measured), so an unknown symbol is the
@@ -745,9 +751,22 @@
   "the result of a caught failure; :abort when it is the output limit's (nREPL names it vs.repl/OutputLimit)"
   [stage r]
   (let [e (vs.core/rt-thrown-value r)
-        res {:error (err-text stage r) :exception e}]
+        res {:error (err-text stage r) :exception e :stage stage :trip (vs.core/rt-trip? r)}]
     (swap! ev/ctx assoc :*e e)
     (if (and (vs.core/rt-thrown? r) (ev/output-limit-abort? e)) (assoc res :abort true) res)))
+
+(defn analyze
+  "one reader form in the current namespace -> the compiler's analyzer's node"
+  [f]
+  (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts))
+
+(defn fresh-context!
+  "a new session's context for one `vs -e` line (vs.repl.line), its output to out (nil: the program's own)"
+  [out]
+  (reset! ev/ctx (assoc (new-session) :output-limit nil :no-check true :out out))
+  (out-reset!)
+  (ev/unwind-bindings!)
+  (ev/reset-lacked!))
 
 (declare read-forms form-text)
 
@@ -755,6 +774,7 @@
   "one reader form -> a result map"
   [f]
   (ev/reset-frames!)
+  (ev/enter-form!)
   ;; the conversion reads ::alias/k (ev/form-val): an alias the namespace does not have is Clojure's reader error,
   ;; this form's result. MEASURED before (cohost boot module, 2026-12-04): `::s/k` typed at the attached REPL with no s
   ;; alias tripped the whole program, `RUN-TRIP form 2 throw #error {:cause "Invalid token: ::s/k" …}`
@@ -782,8 +802,7 @@
                         (fn [] (out! (or (doc-text (str (second v))) (str "no doc for " (second v) "\n")))))]
                 (if (caught? r) (failed :eval r) {:value nil :printed "nil"}))
               :else
-              (let [node (vs.core/rt-try-any
-                           (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
+              (let [node (vs.core/rt-try-any (fn [] (analyze f)))]
                 (if (caught? node)
                   (failed :analyze node)
                   (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
@@ -797,7 +816,11 @@
                             (if (caught? p) (failed :eval p) {:value r :printed p}))))))))]
     ;; the form is done: its abort, if any, has unwound — a later form that prints is stopped anew
     (reset! out-stop? false)
-    res))
+    ;; what the evaluator lacked is the form's answer, whatever swallowed it on the way (vs.repl.eval lack!)
+    (let [l (ev/leave-form!)]
+      (if (or (nil? l) (and (:error res) (str/includes? (:error res) (ex-message l))))
+        res
+        (failed :eval (vs.core/rt-try-any (fn [] (throw l))))))))
 
 (defn eval-text
   "every form of text, in order, in the current context -> results; `on-result` sees each result as it is made;
@@ -832,6 +855,7 @@
    (reset! ev/ctx (assoc s :out out-fn))
    (out-reset!)
    (ev/unwind-bindings!)
+   (ev/reset-lacked!)
    (let [ns0 (ev/current-ns)
          rs (eval-text text on-result file?)
          ;; a binding the input left open (a hand-written push-thread-bindings) ends with the input
@@ -1031,14 +1055,13 @@
       (let [r (vs.core/rt-try-any (fn [] (eval-ns-form! f v)))]
         (if (caught? r) (raise! :eval r) nil))
       :else
-      (let [node (vs.core/rt-try-any
-                   (fn [] (vs.analyzer/vs-analyze f (vs.analyzer-scope/sc-new) (nsc-for (ev/current-ns)) -analyze-opts)))]
+      (let [node (vs.core/rt-try-any (fn [] (analyze f)))]
         (if (caught? node)
           (raise! :analyze node)
           (let [r (vs.core/rt-try-any (fn [] (ev/ev node)))]
             (if (caught? r) (raise! :eval r) (do (capture-meta! v) r))))))))
 
-(defn- read-forms
+(defn read-forms
   "every form of text, read by the compiler's reader (the REPL's check first: the reader traps on some malformed
    input), a read failure raised as Clojure's reader raises one"
   [text]

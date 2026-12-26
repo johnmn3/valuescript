@@ -2141,7 +2141,7 @@ int main(int argc, char **argv) {
   while (lo < argc) {
     if ((!strcmp(argv[lo], "--dir") || !strcmp(argv[lo], "--env") || !strcmp(argv[lo], "--names")) && lo + 1 < argc) lo += 2;
     else if (!strcmp(argv[lo], "--inherit-env") || !strcmp(argv[lo], "--host") || !strcmp(argv[lo], "--term")
-             || !strcmp(argv[lo], "--plain")) lo++;
+             || !strcmp(argv[lo], "--plain") || !strcmp(argv[lo], "--line")) lo++;
     else break;
   }
   if (lo >= argc) die(64, "usage", "vs-aot [loader opts] <module.wasm> [args...]");

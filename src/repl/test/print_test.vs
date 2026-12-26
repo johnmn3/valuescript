@@ -1,7 +1,7 @@
 (ns print-test
   "vs.repl.print/render — the REPL's bounded printer — standalone: Clojure's *print-length* / *print-level* semantics
    in the walk, the byte budget that stops it, equality with pr-str when unbounded. Run with
-   VS_TEST_DIR=vs/repl/test vs/bin/vs test -v print_test."
+   VS_TEST_DIR=src/repl/test bin/vs test -v print_test."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.repl.print :as p]))
 
@@ -88,3 +88,24 @@
   (is (= "[a b ...]" (r ["a" "b" "c"] {:readably false :length 2})) "bare under the bounds as well")
   (is (= "(0 1 ...)" (p/print-limited (range) {:length 2})))
   (is (= "\"s\"" (p/pr-limited "s" {:length 1}))))
+
+(defrecord Pt [x y])
+
+(deftest a-record-prints-with-its-class
+  ;; pr-str's text for each: a record from its constructor is a fixed-layout struct, one with a further key a map
+  (doseq [v [(->Pt 1 2) (map->Pt {:x 1 :z 2}) (assoc (->Pt 1 2) :z 3) (update (->Pt 1 2) :x inc) [(->Pt 1 [2])] #{(->Pt 1 2)}
+             {:k (->Pt "a" nil)} (map ->Pt [1 2] [3 4])]]
+    (is (= (pr-str v) (r v)) (pr-str v)))
+  (is (= "#print_test.Pt{:x 1, :y 2}" (r (->Pt 1 2))))
+  (is (= "#print_test.Pt{:x 1, :y 2, :z 3}" (r (assoc (->Pt 1 2) :z 3))))
+  (is (= "#print_test.Pt{:x a, :y b}" (r (->Pt "a" "b") {:readably false})) "print's mode: the strings bare")
+  (is (= "#print_test.Pt{:x 1, ...}" (r (->Pt 1 2) {:length 1})))
+  (is (= "[#print_test.Pt#]" (r [(->Pt 1 2)] {:level 1})) "past the level: its name, as Clojure's"))
+
+(defmethod print-method ::mine [o w] (.write w "MY"))
+
+(deftest an-unbounded-render-asks-print-method
+  (let [v (with-meta [1] {:type ::mine})]
+    (is (= "MY" (r v)))
+    (is (= "[MY 2]" (r [v 2])))
+    (is (= (pr-str {:a v}) (r {:a v})))))
