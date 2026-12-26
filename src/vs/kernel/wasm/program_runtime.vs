@@ -2948,7 +2948,7 @@
          (wasm/set! stg (alloc_sized n))
          (wasm/set! w (xnum_kbytes x stg))
          (wasm/set! r (kernel/tks stg w))
-         (wasm/drop (nintern stg w x))   ;; the key's first block, for $xnum_fromkey (UP1 A2 slice 3)
+         (wasm/drop (nintern stg w x 1))   ;; the key's first block, for $xnum_fromkey (UP1 A2 slice 3)
          (free_sized stg n)
          r))
      ;; $xnum_key's [0x05][class][bytes] (n bytes at p) back to a block of that class: the first block the key was made
@@ -2956,11 +2956,11 @@
      (wasm/defn- xnum_fromkey [p n]
        (wasm/let [c 0 blk 0]
          (wasm/set! c (wasm/i32-load8-u p :offset 1))
-         (wasm/when (wasm/= c 68) (wasm/return (nintern p n (mk_dbl (wasm/f64-load p :offset 2)))))   ;; a Double ($num_key)
+         (wasm/when (wasm/= c 68) (wasm/return (nintern p n (mk_dbl (wasm/f64-load p :offset 2)) 1)))   ;; a Double ($num_key)
          (wasm/set! blk (lit_bytes (wasm/select 1651074926 (wasm/select 1918989423 1650746723 (wasm/= c 82)) (wasm/= c 78))
                                    (wasm/- n 2)))
          (wasm/memory-copy (wasm/+ blk 24) (wasm/+ p 2) (wasm/- n 2))
-         (nintern p n blk)))
+         (nintern p n blk 1)))
      ;; $xnum_fromkey without the intern: the block a probe decode owns (fix-wave-d item 4).
      ;; A lookup's decode is compared by value and then dead — interning it ($nintern) keeps
      ;; one block per distinct probed number forever, where the hash path keeps none
@@ -3609,7 +3609,8 @@
          (wasm/set! n (kernel/tally_reg_new))
          (wasm/when (wasm/< n 0) (oom_atom))
          (kernel/tally_reg_settle n (wasm/atomic-rmw-cas :i32 556 0 n))))
-     (wasm/defn- nintern [p n x]
+     ;; ins 0: only the block the table holds for the key, or 0 — nothing is made or kept (nstoredp, below)
+     (wasm/defn- nintern [p n x ins]
        (wasm/let [w 0 k 0 r 0 a 0 root 0 g -1 adj 0]
          (wasm/set! w (alloc_sized 32))
          (kernel/xxh3_128 p n w)
@@ -3621,6 +3622,7 @@
              (wasm/when (pg_hm_get root w p n (wasm/+ w 16))
                (wasm/set! k (wasm/i32-load (wasm/i32-load (wasm/+ w 16))))
                (wasm/br done))
+             (wasm/when (wasm/zero? ins) (wasm/set! x 0) (wasm/br done))
              ;; the FLOAT64 re-register, once, as it stood relative to the old table: it runs only on a miss, and
              ;; only once across a swap's retries (adj guards them)
              (wasm/when (wasm/zero? adj)
@@ -3645,7 +3647,7 @@
          (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
          (free_sized w 32)
          (wasm/if k k x)))
-     (wasm/defn- ncanon [x]
+     (wasm/defn- ncanon [x ins]
        (wasm/let [n 0 stg 0 len 0 r 0 v :- :i64 0 d 0 iv 0]
          ;; the integer category is one (Clojure), so one canonical block per value: a BIGINT whose value
          ;; fits an i64 exactly ($xb_fits/$xb_i64 — the scalar key's own test in $xnum_key), and a Long box
@@ -3666,14 +3668,14 @@
            (wasm/i32-store8 stg 6)
            (wasm/i32-store8 stg 76 :offset 1)
            (wasm/i64-store stg v :offset 2)
-           (wasm/set! r (nintern stg 10 x))
+           (wasm/set! r (nintern stg 10 x ins))
            (free_sized stg 16)
            (wasm/return r))
          (wasm/when (xkind x)
            (wasm/set! n (wasm/+ (wasm/i32-load x :offset 16) 4))
            (wasm/set! stg (alloc_sized n))
            (wasm/set! len (xnum_kbytes x stg))
-           (wasm/set! r (nintern stg len x))
+           (wasm/set! r (nintern stg len x ins))
            (free_sized stg n)
            (wasm/return r))
          ;; a FLOAT64 here is a Double unless it is a LONG (a DOUBLE, or an unmarked one $nkind reads as a Double)
@@ -3685,7 +3687,7 @@
          (wasm/i32-store8 stg 6)
          (wasm/i32-store8 stg (wasm/select 68 76 d) :offset 1)
          (wasm/i64-store stg v :offset 2)
-         (wasm/set! r (nintern stg 10 x))
+         (wasm/set! r (nintern stg 10 x ins))
          (free_sized stg 16)
          r))
      ;; ══ UP1 A2 slice 3 — a program's ARITHMETIC over the numeric tower ══════════════════════════════════════════════
@@ -4685,7 +4687,7 @@
            (wasm/i32-store8 stg 68 :offset 1)
            (wasm/f64-store stg d :offset 2)
            (wasm/set! r (kernel/tks stg 10))
-           (wasm/drop (nintern stg 10 x))
+           (wasm/drop (nintern stg 10 x 1))
            (free_sized stg 16)
            (wasm/return r))
          (wasm/set! v (lng_v x))
@@ -4696,7 +4698,7 @@
          (wasm/set! stg (alloc_sized n))
          (wasm/set! w (xnum_kbytes b stg))
          (wasm/set! r (kernel/tks stg w))
-         (wasm/drop (nintern stg w x))
+         (wasm/drop (nintern stg w x 1))
          (free_sized stg n)
          r))
 
@@ -10212,7 +10214,7 @@
          ;; and an unmarked Long ($nkind 0, no mark — an INT32 box, or the emitter's unmarked FLOAT64 Long):
          ;; unrouted it imaged by where it sits, apart from the equal marked Long / BIGINT element (MD-1 Defect 1)
          (wasm/when (wasm/bit-or (xkind e) (wasm/bit-or (lngmp e) (wasm/bit-or (wasm/= (nkind e) 1) (wasm/= (nkind e) 0))))
-           (wasm/return (ncanon e)))
+           (wasm/return (ncanon e 1)))
          e))
      ;; A root that is not its OWN block — a kernel LIST node's inline copy of it (runtime_nth answers the node's inline
      ;; region, and a map's seq is such a list of its entries) or a block copied out of one ($lix's $lcopy) — carries the
@@ -97700,7 +97702,7 @@
            (wasm/set! x (tup_items x))
            (wasm/when (recp x) (wasm/set! x (rec_mat x))))
          (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return (dskey k)))
-         (wasm/set! x (kcanon_key x))   ;; it may run a program's code (a record's map) or take runs of its own: before this one's
+         (wasm/when (nstoredp x) (wasm/set! x (kcanon_key x)))   ;; it may run a program's code (a record's map) or take runs of its own: before this one's
          (wasm/set! b (kernel/tally_ds_run 128))   ;; the leaf @0..56; @64 the slot its image is written in
          (wasm/when (wasm/zero? b) (wasm/return (dskey k)))
          (wasm/drop (pg_child_image (wasm/+ b 64) x))
@@ -97711,6 +97713,35 @@
          (wasm/i32-store8 b 4 :offset 24)
          (wasm/memory-copy (wasm/+ b 25) (wasm/+ b 96) 32)   ;; the slot's EXTCID_SHA_OFF (32)
          b))
+     ;; nstoredp(x) → 0 when the collection x, a vector or list of at most eight elements, holds a number no key ever stored:
+     ;; a stored key holds each number as its one block of THE NUMBER INTERN TABLE ($ncanon), so x is in no map and no set,
+     ;; and its image as it stands, by where that number sits, finds nothing. Making the key canonical would intern the
+     ;; number, kept for the run. MEASURED before (2026-12-25, pair e355e094286b03a7, composite_key_test's rounds over new
+     ;; numbers): one block kept for each number ever asked for in a key.
+     (wasm/defn- nstoredp [x]
+       (wasm/let [k 0 n 0 i 0 e 0]
+         (wasm/set! k (seqkind x))
+         (wasm/when (wasm/zero? (wasm/bit-or (wasm/= k 1) (wasm/= k 2))) (wasm/return 1))
+         (wasm/set! n (seqn x k))
+         (wasm/when (wasm/>u n 8) (wasm/return 1))
+         (wasm/block done
+           (wasm/loop next
+             (wasm/br-if done (wasm/>= i n))
+             (wasm/set! e (seqat x k i))
+             (wasm/when (nkeyp e)
+               (wasm/when (wasm/zero? (ncanon e 0)) (wasm/return 0)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br next)))
+         1))
+     ;; nkeyp(e) → 1 for an element $kcanon_elt keys as a number: its tests, in its order
+     (wasm/defn- nkeyp [e]
+       (wasm/when (wasm/<= e 65535) (wasm/return 0))
+       (wasm/when (k7_handlep e) (wasm/return 0))
+       (wasm/when (wasm/bit-or (wasm/= (wasm/i64-load e) (wasm/i64-const "-7523094288207667918"))
+                    (wasm/= (wasm/i32-load e) -1111638359))
+         (wasm/return 0))
+       (wasm/when (wasm/bit-or (pkwp e) (wasm/bit-or (pchp e) (wasm/bit-or (k7_collrootp e) (sst_p e)))) (wasm/return 0))
+       (wasm/not= 0 (wasm/bit-or (xkind e) (wasm/bit-or (lngmp e) (wasm/bit-or (wasm/= (nkind e) 1) (wasm/= (nkind e) 0))))))
      ;; kcanon_key(x) → $kcanon of the collection x keyed by its own content. A vector or list of at most eight elements the
      ;; cache does not hold is walked and not remembered: the walk costs those eight reads (a nested collection is
      ;; $kcanon's, which remembers it), and an entry's holds, its later drops and what it keeps alive cost more, for a key
