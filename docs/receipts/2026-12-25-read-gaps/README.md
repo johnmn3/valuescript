@@ -54,3 +54,37 @@ approved: the late scope above, and dropping nth's page-magic test.
 
 Left out on purpose: `clo-invoke1` in one pass (THE LINK trusts a closure's id only as `clo-cid`'s result, `closures.vs`), and testing
 an INT32 box first when a number is unboxed (about four instructions, and it moves two compiler twins).
+
+## The merged build, measured
+
+Pair `3029e8ac49d1755b`, lane commit `7dcdcb2f83`, against pair `1419dcc7c9b5e783` with the engine of `0096ed8af2`. Six rounds,
+order alternating, n = 100,000, the box otherwise idle (`raw/merged-ns.txt`); JVM three runs the same hour, median and range
+(`raw/merged-jvm.txt`); instructions by callgrind (`raw/merged-insns.txt`). Every answer agrees.
+
+| row | instructions | now | ns | now | JVM ns |
+| --- | --- | --- | --- | --- | --- |
+| record-field | 395 | 148 | 17.9 | 8.3 | 9.5 (8.2-9.9) |
+| vec-nth | 367 | 193 | 16.8 | 9.3 | 10.0 (9.5-11.7) |
+| kw-lookup | 540 | 217 | 25.8 | 9.6 | 30.0 (10.9-30.2) |
+| map-get-int | 866 | 386 | 82.3 | 34.7 | 23.3 (23.0-23.7) |
+| multimethod-call | 1,132 | 599 | 58.6 | 33.0 | 16.4 (16.0-19.6) |
+
+Three rows are level with the JVM or past it. map-get-int is 1.5 times it and multimethod-call 2.0 times. A row's time moves by up to
+about 35 % between rounds here, so a difference of 10 % is not a result; the instructions are exact.
+
+**One row got worse: map-assoc, 180 to 201 instructions (+12 %)**, inside its own loop; 11.0 to 14.3 ns, the JVM 103.8. str-concat and
+stored-vec2 read 11 and 12 % slower in time and take 1 and 5 % fewer instructions: noise.
+
+`rt-vcall1` **does not serve the multimethod row**: its site asks for a local or a literal as the argument and the row passes
+`(if (even? i) a b)`. The var is read (79 instructions) and applied as before.
+
+Tests, 61 files on this pair: 54 pass. The other seven (door_tuple, fin_u5_records, get_door, scope_per_form, var_call_arity, view_door,
+with_redefs_caller) give the same counts on the installed pair. On threads (`read_door_contention_test` through `vs run`): 5 passed, 0
+failed, about 25,000 rounds of calls while the method was redefined 400 times.
+
+## Found on the way: a new program's first `vs run` waits on one C file
+
+`vs run` of any new program compiles `link-stub/link-image-publish` and `-adopt`, one function of about 38,700 C lines each, and
+`vs--restore` of 39,400: over 90 s for the first file with the bundled compiler on this box. main's emitter writes the same file for the same
+program (2,778,502 B against 2,780,191 B), so it is not this lane's. By hand, with native clang: 28.6 s as emitted, 9.6 s without
+optimization, 4.1 s cut into functions of 400 lines, the same object size.

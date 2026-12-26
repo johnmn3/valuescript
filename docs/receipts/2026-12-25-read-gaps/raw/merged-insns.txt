@@ -1,0 +1,21 @@
+insns/op               old      new
+multimethod-call      1132      599  -47%
+kw-lookup              540      217  -60%
+map-get-int            866      386  -55%
+map-assoc              180      201  +12%
+vec-nth                367      193  -47%
+vec-conj                82       84   +2%
+vec-assoc             1246     1142   -8%
+record-field           395      148  -63%
+str-concat            2438     2404   -1%
+char-scan               22       23   +4%
+aget-long               26       26   -0%
+aset-long               27       27   +0%
+list-walk               97       99   +3%
+vec-seq-walk            76       74   -4%
+vec-reduce             100       97   -3%
+kw-eq                   20       20   +0%
+stored-record         9328     9554   +2%
+stored-map2          13230    12925   -2%
+stored-vec2          11277    10732   -5%
+geomean of 19 1.000 0.810
