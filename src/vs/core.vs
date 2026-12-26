@@ -8901,14 +8901,22 @@
 ;; the :redef dev image of the tree's records, `vs run`): `(let [f binary] (f 1 2 3 4))`, `(apply binary (range 16))`,
 ;; `(let [f distinct?] (f 1 2 3 4))`, `(apply distinct? [1 2 3 4 5])` threw "Wrong number of args (n) passed to a fn"
 ;; while the direct `(binary 1 2 3 4 5)` answered 5 — rt-calln gates a core fn value out of the packed call
-;; (program_runtime.vs $calln) and nothing named these
-(declare prog--binary--& prog--format--&)
+;; (program_runtime.vs $calln) and nothing named these. `apply`, `every-pred`, `some-fn` and `vary-meta` were not named
+;; either (2026-12-25, main 5febf4addbf): as values past three args, and — THE SESSION writing a call of nine or more args
+;; as `(apply <the name's value> <the args>)` (vs.wasm.backend d-emit-spread) — called by name in any program that defines
+;; or requires a macro, they threw "Wrong number of args (9) passed to a fn". eve's deftype macro ends in a nine-argument
+;; `apply`, so no program loading vs.flat, vs.alpha or vs.dataset compiled (test/vs/session_wide_core_call_test.vs)
+(declare prog--binary--& prog--format--& prog--apply--& prog--every-pred--& prog--some-fn--& prog--vary-meta--&)
 (defn prog-h-hof-applyrest [f nm o]
   (if (= nm "binary")
     (prog--binary--& (rt-accvec o))
     (if (= nm "distinct?")
       (prog--distinct?--& (rt-accvec o))
-      (if (= nm "format") (prog--format--& (rt-accvec o)) (rt-calln f o)))))
+      (if (= nm "format") (prog--format--& (rt-accvec o))
+        (if (= nm "apply") (prog--apply--& (rt-accvec o))
+          (if (= nm "every-pred") (prog--every-pred--& (rt-accvec o))
+            (if (= nm "some-fn") (prog--some-fn--& (rt-accvec o))
+              (if (= nm "vary-meta") (prog--vary-meta--& (rt-accvec o)) (rt-calln f o)))))))))
 ;; f over the four or more args a builder holds: `concat` LAZY (A4: Clojure's apply-concat over them, prog-h-lzapplycat —
 ;; before, every part was copied into one builder at the call), `str` in one pass, `vector` as one, any other fn through
 ;; the runtime's spread (rt-calln: a rest-param or multi-arity fn by its own rule, a closure or program fn of 4-8
