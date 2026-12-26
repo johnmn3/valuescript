@@ -21,9 +21,11 @@
 
 (defn- live [] (reduce + (:live (m/classes))))
 
+;; the flush is batched (docs/maintenance.md, 2026-11-13) and parks what a freed block held for the flush after it, so a
+;; settle is one round a level of the tree let go. MEASURED (2026-12-25, pair 7e9b17a4afec7c58): four epochs and then three
+;; sweeps left 17,389 blocks of the race waiting, 0 of them under VS_TALLY_FLUSH=strict; forty rounds leave 4
 (defn- settle! []
-  (dotimes [_ 4] (vs.core/rt-epoch-inc))
-  (dotimes [_ 3] (vs.core/rt-sweep)))
+  (dotimes [_ 40] (vs.core/rt-epoch-inc) (vs.core/rt-sweep)))
 
 ;; a carrier whose thunk throws on its FIRST run and answers (list i) on every later one; `runs` counts every run
 (defn- throw-once [runs i]
@@ -81,23 +83,30 @@
   (loop [r 0 out []]
     (if (< r k) (recur (inc r) (conj out (force-past-throw (nth seqs r)))) out)))
 
+;; the race in a function of its own: a scope keeps every value handed out in it until it closes (docs/memory-model.md, THE
+;; TALLY), so the carriers are given back when this returns, not inside the form that counts blocks. MEASURED (2026-12-25,
+;; pair 7e9b17a4afec7c58, one thread): with the same let written in the deftest its 3,000 carriers still stood when the
+;; blocks were counted (17,445 more, under VS_TALLY_FLUSH=strict too) and were gone in the next form; called as a function
+;; the same work leaves 4 blocks a call
+(defn- race [w runs]
+  (let [gate (atom 0)
+        seqs (vec (map (fn [i] (throw-once runs (mod i 1000))) (range k)))
+        f0 (thread-future (fn [] (force-all seqs gate w)))
+        f1 (thread-future (fn [] (force-all seqs gate w)))
+        j0 (thread-join f0)
+        j1 (thread-join f1)
+        mine (mapv first seqs)
+        expect (mapv (fn [i] (mod i 1000)) (range k))]
+    [(= expect j0) (= expect j1) (= expect mine) (every? realized? seqs)]))
+
 (deftest b-two-workers-race-the-restore
   (testing "two workers force the same 3,000 throw-once carriers: every carrier realized to its own value, every reader
             agrees, the thunks ran exactly twice each (one throw, one value), and the carriers, states and thunks leave
             fewer than K live blocks once dropped"
     (settle!)
     (let [b (live)
-          w 2
           runs (atom 0)
-          r (let [gate (atom 0)
-                  seqs (vec (map (fn [i] (throw-once runs (mod i 1000))) (range k)))
-                  f0 (thread-future (fn [] (force-all seqs gate w)))
-                  f1 (thread-future (fn [] (force-all seqs gate w)))
-                  j0 (thread-join f0)
-                  j1 (thread-join f1)
-                  mine (mapv first seqs)
-                  expect (mapv (fn [i] (mod i 1000)) (range k))]
-              [(= expect j0) (= expect j1) (= expect mine) (every? realized? seqs)])]
+          r (race 2 runs)]
       (is (= [true true true true] r))
       (is (= (* 2 k) @runs) (str "the thunks ran " @runs " times for " k " carriers"))
       (settle!)
