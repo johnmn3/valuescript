@@ -70,7 +70,7 @@
 #include <sys/wait.h>
 
 #ifndef VSEN_AOT_DIR
-#define VSEN_AOT_DIR ""   /* none compiled in (bazel/rules_vs/engine): this executable's directory's parent (toolchain_init) */
+#define VSEN_AOT_DIR ""   /* none compiled in (bazel/rules_vs/engine): this executable's directory's parent, first in any case (toolchain_init) */
 #endif
 /* the records a session may load: a `vs.thread` program's session over the 146-source eve stream loads 13,221 (MEASURED
  * 2026-11-27, CP31's pair), so 16,384 left a quarter of headroom; the per-thread arrays are calloc'd or static (bss) */
@@ -205,7 +205,7 @@ static void sha_hex(sha256_t *s, char out[65]) {
 /* ── the toolchain: vs-aot's cache law (`vs-aot --law`) and the module compiler, kept resident ─────────────────── */
 static char engine_path[4096];            /* vs-aot (default: beside this executable; aot/build.c makes both) */
 static char self_dir[4096];               /* this executable's directory: vs-aot, modc/, jar.path (aot/build.c) */
-static char aot_dir[4096];                /* the sources: vsmod.h, for cc -I (VSEN_AOT_DIR) */
+static char aot_dir[4096];                /* the sources: vsmod.h, for cc -I (toolchain_init) */
 static char cache_dir[4096];              /* vs-aot's cache */
 static char hostrecipe[160];              /* <host>.<recipe8>: where an object lives under its key */
 static char tid[80];                      /* the toolchain id */
@@ -276,11 +276,19 @@ static void toolchain_init(const char *self) {
     if (sl) *sl = 0;
   }
   if (!engine_path[0]) snprintf(engine_path, sizeof engine_path, "%s/vs-aot", self_dir);
-  if (*VSEN_AOT_DIR) snprintf(aot_dir, sizeof aot_dir, "%s", VSEN_AOT_DIR);
-  else {   /* <aot>/out/vs-embed-native -> <aot>: the outputs carry no checkout path, so they are cached by content */
+  {   /* <aot>/out/vs-embed-native -> <aot> first, as vs-aot's aot_dir(): a packed engine carries its builder's folder, and
+       * that is on no user's machine. MEASURED before (2026-12-26): every hot record's build ended there with "m.c:2:10: fatal
+       * error: vsmod.h: No such file or directory" in the session's err, and the session went on interpreting without a word.
+       * The folder compiled in (aot/build.c) is for an executable that was moved out of its tree. */
+    char h[4200];
     snprintf(aot_dir, sizeof aot_dir, "%s", self_dir);
     char *up = strrchr(aot_dir, '/');
     if (up) *up = 0; else snprintf(aot_dir, sizeof aot_dir, ".");
+    snprintf(h, sizeof h, "%s/vsmod.h", aot_dir);
+    if (access(h, R_OK) != 0 && *VSEN_AOT_DIR) {
+      snprintf(h, sizeof h, "%s/vsmod.h", VSEN_AOT_DIR);
+      if (access(h, R_OK) == 0) snprintf(aot_dir, sizeof aot_dir, "%s", VSEN_AOT_DIR);
+    }
   }
   cc_bin = getenv("CC") && *getenv("CC") ? getenv("CC") : VS_DEFAULT_CC;
   /* the cache law, vs-aot's own: so a record this embedder builds is the object vs-aot would find, and back */

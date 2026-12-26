@@ -1293,8 +1293,10 @@ static void repl_fast(const char *front, int argc, const char *head, const char 
  * dense-image path). Windows, or a kick that only built snap.cwasm, keeps wasmtime. A packed snap.img may bake
  * CI ROOT — snap_dir keys on tree/env (v2: not the working directory), so the kick is local: bin/vs runs it in the
  * foreground when it installs an engine pack (VS_E_SNAP_SYNC), and the pack's snap.wasm and objects make it compile nothing.
- * Not taken: -- args, -q, VS_REPL / :vs/repl, a form naming `exit` (the evaluator's exit would drop the buffered output),
- * the caches turned off (eval_slot), VS_E_SNAP=0, and (if no vs-load --image artifacts) no wasmtime (WASMTIME_BIN or PATH). */
+ * Not taken: -- args, -q, VS_REPL / :vs/repl, the caches turned off (eval_slot), VS_E_SNAP=0, and (if no vs-load --image
+ * artifacts) no wasmtime (WASMTIME_BIN or PATH). A form naming `exit` is taken since 2026-12-26: the evaluator writes out what it
+ * holds before it leaves (src/vs/repl/session.vs leaving, line.vs leave!). MEASURED before: the word anywhere in the line, in a
+ * string too, sent it to the compiled route, minutes for its first run. */
 /* THE LOADER IN THIS PROCESS (John 2026-12-02 1:2x AM ET: sub-1 ms -e and REPL start "using the raw c launcher", and
  * "A drip server that is always running? That's cheating"). The snapshot ran as a second process — posix_spawn of
  * out/vs-load, its output piped back — so every -e paid two process starts and the pipe copy. MEASURED before
@@ -1447,7 +1449,7 @@ static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
    * macos-15 gate, Actions run 46799489589): `vs -e '(+ 1 2)' -q` was refused here for its fourth word and went to
    * the front's per-form compile — exit 66 on a machine with no C compiler. */
   if ((x && !strcmp(x, "0")) || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return 0;
-  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return 0;
+  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl")) return 0;
   char *env = snap_env();
   if (!env) return 0;
   if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
@@ -1693,7 +1695,7 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   const char *x;
   if (!self_aot || !*self_aot || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return -1;
   if ((x = getenv("VS_E_ANY")) && !strcmp(x, "0")) return -1;   /* THE -e TIER-UP's compile (tier_build) */
-  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return -1;
+  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl")) return -1;
   snprintf(wasm, sizeof wasm, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
   if (!exists(wasm)) return -1;
   snprintf(aotbin, sizeof aotbin, "%s/out/vs-aot", self_aot);

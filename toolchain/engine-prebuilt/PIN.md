@@ -128,7 +128,10 @@ Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` 
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
 `-e` forms, and last `src/engine/aot/test/define-e.c` with compiles allowed: a function the machine has never seen runs
 at native speed on a clean tree, with a doc edited, and with no Java on PATH. Until 2026-12-23 no row defined a
-function, so a line that ran interpreted at every run passed the gate).
+function, so a line that ran interpreted at every run passed the gate). `test/no-java.c` then runs what a new user runs with a
+Java on PATH that only records its starts: none; and `test/session-native.c` compiles a program with a macro whose record is
+called often: it becomes machine code, and no "vsmod.h" stands in the session's err (an engine from a pack was built in
+another folder, which an engine built in place never shows).
 
 ## Known gate failures
 
