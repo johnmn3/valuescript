@@ -504,6 +504,53 @@ that becomes `"5000000.0"`) is named in the landing.
   image compiles what follows without the marker; `(ns x)` over a namespace marked earlier in the session stays marked.
   A comparison of the two models gives each its own namespace name.
 
+### 2.6a The switch, and where each of the marker's other meanings goes (2026-12-25)
+
+`{:vs/lang true}` means more than numbers. MEASURED 2026-12-25: dropping it from `jit_wasm.vs`, `wasm/backend.vs` and
+`jit/runtime_abi.vs` gave their 1,982 definitions a metadata module each (kind 0, run at start, 1,401,823 bytes in all)
+and took their cost lines; the records check refused all of them. So a file changes its VALUES first, by a switch beside
+the marker, `(ns x {:vs/lang true :vs/user-values true})` (`user-values-ns?`, analyzer.vs). Both go when unit N ends.
+
+| reader | what it decides | reads | when the marker is deleted |
+| --- | --- | --- | --- |
+| `text-chars-ns?` and all that asks it: `num-ns?`, the literal readers, `subs-call-name`, `text-core-name`, `text-full-name`, `zl-loop-site` | characters, literal classes, `num-*` arithmetic | the switch | always on |
+| `charAt`, `substring`, `indexOf`, `lastIndexOf` of a Java-lowered namespace (four arms) | characters or bytes; they must agree with `subs` and `count` | the switch | always on |
+| `user-def-meta?`, with its other readers (cost certificates, `opt-allow-unresolved-ns?`, nested quote metadata, duplicate literal keys) | a def carries `:ns :name :arglists :doc`; an unresolved name is a compile error or a link-time one | the marker | a property of the IMAGE BUILD, not of the text: the session that mints the image's records says so, the one place that knows it compiles the language itself |
+| `vs-analyze-expansion` (`declare`) | a declare registers a name and makes no var | the marker | the same image-build property; `compose.vs` `lang-ns-src?` and `scripts/vs-wasm-leg` follow it |
+| `fn-arities-error` | a multi-arity fn's duplicate arities are refused | the marker | checked everywhere (the ARITY-SCAN found no such set in the language's sources) |
+| `gd-site?` | `get`, `nth`, `str`, `conj!`, `assoc!` take their first step at the call; no `vs.*` namespace, only the shims | the marker | on everywhere, as a step of its own with the shims' size and speed measured |
+
+Until then two places need an edit, with or before the first file that takes the switch: `compose.vs` `lang-ns-src?`
+(:859) and `scripts/vs-wasm-leg` (:662) look for the exact text `{:vs/lang true}` and must accept a second key in the map;
+and the line each writes for a carried namespace (compose.vs :900, vs-wasm-leg :663), a fixed `(ns x {:vs/lang true})`,
+must carry the switch when the source does: the value defs and the multi-arity copies under it are compiled in the program.
+
+**Bytes and characters in a file that takes the switch.** A slice or a count meant in bytes calls the byte function by
+name (§2.3), also where the text is ASCII: the two `subs` differ past the end. The byte one clamps, `(subs "x" 0 2)` is
+`"x"`; the character one throws, as Clojure's does. Four sites of `jit_wasm.vs` lean on the clamp. `.lastIndexOf` in a
+`vs.*` namespace stays a byte index, so what it cuts is cut in bytes. A record check shows neither: it runs nothing.
+
+**A name led by a control byte is not a text for a character function.** The compiler names what it makes itself by a
+leaf whose first byte is 0x01: the body with the rest list of a split function (0x01 `va` + the name), its wide fixed
+bodies (0x01 `wa` + …), a symbol held as data. The byte functions read such a leaf as the bytes it is. The character
+functions, which a file with the switch calls, read it as the symbol it encodes: `subs` throws on it, and `str` answers
+its text without the 0x01, which is another name. MEASURED 2026-12-26: one `(= (subs name 0 3) "vs.")` in `jit_wasm.vs`
+threw on every rest body, and a program's compile lost 78 of 23,653 modules. Before a file takes the switch, read each
+place in it where a name reaches a text function:
+
+| wrong, when the name may be led by 0x01 | right |
+| --- | --- |
+| `(subs nm a b)`, `(= (subs nm 0 3) "vs.")` | `(vs.core/byte-subs nm a b)`; a prefix by `vs.core/rt-str-byte-at`, past the three bytes of the mark |
+| `(count nm)` | `(vs.core/byte-count nm)` |
+| `(str nm "x")`, a name joined to a text to make a name | `(vs.core/rt-scat nm "x")` (two operands, both strings) |
+| `(.indexOf nm "-")`, `(.lastIndexOf nm "/")`, `(.charCodeAt nm i)`, `starts-with?`, `ends-with?` | `vs.core/byte-index-of`, `byte-last-index-of` (nil, not -1, when there is none), `rt-str-byte-at` |
+
+`(= nm "text")` is right as it stands: no name of a program or the core equals a leaf led by 0x01, in either reading. A
+map keyed by such names is right while the keys are only looked up; a key's `str`, `name` or sort is a text function
+again. A name in the message of an error may lose the mark. A records check shows none of this. What does: the number
+of modules of each form of a program with rest lists against the last good pair's (`test/vs/split_rest_arm_test.vs` is
+the answer's half), and THE THROW (`boot.vs` `e4_thrown`), which makes an exception inside the compiler a compile error.
+
 ### 2.7 The row set (owner: this unit; new `test/perf/scoreboard/num_rows.clj`, `ns perfc.num-rows`)
 
 The same shape as `prim_rows.clj` (`ROW` lines, a `-main` of n), run by

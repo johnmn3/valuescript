@@ -20870,15 +20870,20 @@
         (recur (+ i 1) (+ e 1) (rt-vconj out (rt-ssub c p e))))
       (let [r (rt-str-find c "\u001e" p)]
         (rt-vconj out (rt-ssub c p (if (rt-nil? r) (rt-strlen c) r)))))))
+;; A name that holds neither "clojure." nor "special/" is in no record: nil without a search. MEASURED before, 2026-12-25,
+;; on a full replay of usermanager's compile: 6.3 s of 298, the 195 KB of the table read for each call head that names a
+;; var of a library (prog-h-ns-own, the macro test's lookup)
 (defn prog-h-doc-find [qn]
-  (let [key (rt-scat (rt-scat "\u001e" qn) "\u001f")
-        n (prog-h-doc-chunks)]
-    (loop [i 0]
-      (if (< i n)
-        (let [c (prog-h-doc-chunk i)
-              k (rt-str-find c key 0)]
-          (if (rt-nil? k) (recur (+ i 1)) (prog-h-doc-rec c (+ k (rt-strlen key)))))
-        (rt-nil)))))
+  (if (if (rt-nil? (rt-str-find qn "clojure." 0)) (rt-nil? (rt-str-find qn "special/" 0)) false)
+    (rt-nil)
+    (let [key (rt-scat (rt-scat "\u001e" qn) "\u001f")
+          n (prog-h-doc-chunks)]
+      (loop [i 0]
+        (if (< i n)
+          (let [c (prog-h-doc-chunk i)
+                k (rt-str-find c key 0)]
+            (if (rt-nil? k) (recur (+ i 1)) (prog-h-doc-rec c (+ k (rt-strlen key)))))
+          (rt-nil))))))
 ;; every name of the table whose qualified name starts with prefix p ("clojure.set/", or "" for all but the special
 ;; forms), as [ns name] pairs of strings, in the table's order
 (defn prog-h-doc-names [p]

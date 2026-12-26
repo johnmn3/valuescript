@@ -34,7 +34,7 @@
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used
 ;; before their defs below; the migration census reads zero uncovered forward references.
-(declare in-ns-ctx nsc-set-meta! parse-import parse-refer-clojure parse-require parse-require-wasm
+(declare -refix-get -refix-put! -refix-room in-ns-ctx nsc-set-meta! parse-import parse-refer-clojure parse-require parse-require-wasm
   parse-require-wit parse-use sc-to-str -strlist-append nsc-add-refer! nsc-add-refers! -git-pin -nsmod-mid! -nsmod-new
   git-prefix-ns? nsc-add-alias! nsc-add-js-module! nsc-git-dep-add! nsc-refer-ns! nsc-name -list-append-off
   nsc-add-def! nsc-defs-has? nsc-add-wasm-module! sc-or-null sc-throw! nsc-wit-module-add! import-specs!
@@ -231,20 +231,24 @@
 ;; window rebuilds it. vs.analyzer registers the context of each ns form (vs-ns) and of each top-level require, use,
 ;; refer and alias of a static unit; in-ns-ctx registers the one it mints.
 (def ns-registry (atom 0))
+;; each name's place in ns-registry + 1, its latest registration's, by one probe chain (the refers' index, -refix-probe).
+;; MEASURED before (2026-12-25, a full replay of usermanager's compile): the list was scanned from its end by name for
+;; every top-level form and every qualified name, 1.1 s
+(def ns-registry-ix (atom 0))
 (defn nsc-registered [nm]
-  (let [l @ns-registry
-        n (if (= 0 l) 0 (frame-count l))]
-    (loop [i (- n 1)]
-      (if (< i 0)
-        nil
-        (let [c (frame-slot-offset l i)]
-          (if (= (nsc-name c) nm) c (recur (- i 1))))))))
+  (let [e (-refix-get @ns-registry-ix nm)]
+    (if (= 0 e) nil (frame-slot-offset @ns-registry (- e 1)))))
 (defn nsc-register! [ctx]
   (let [l @ns-registry
         n (if (= 0 l) 0 (frame-count l))]
     (if (if (> n 0) (= (frame-slot-offset l (- n 1)) ctx) false)
       nil
-      (do (reset! ns-registry (-list-append-off l ctx)) nil))))
+      (let [x0 @ns-registry-ix
+            x (-refix-room x0 1)]
+        (-refix-put! x (nsc-name ctx) (+ n 1))
+        (if (= x x0) nil (reset! ns-registry-ix x))
+        (reset! ns-registry (-list-append-off l ctx))
+        nil))))
 
 ;; X of a form (quote X), else nil — the reader reads 'X as (quote X)
 (defn quoted-form [f]

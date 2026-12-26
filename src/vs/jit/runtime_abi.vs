@@ -28,7 +28,7 @@
 ;; imports. Module and field names are short ASCII byte-vectors (ra-*, wh-*, wu-*),
 ;; which keeps the import sections small.
 
-(ns vs.jit.runtime-abi {:vs/lang true})
+(ns vs.jit.runtime-abi {:vs/lang true :vs/user-values true})
 
 ;; ── IR node readers for this namespace's unqualified call sites ──────────────
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
@@ -43,17 +43,17 @@
 ;; landed builder binds the call to a name-throwing stub (TRIP!vs.jit.runtime-abi/mb-set-multi).
 ;; Declaring it states exactly that; the migration census could not see it because it only
 ;; tracked names with a definition later in the file.
-(declare mb-set-multi)
 
-(defn ir-body [node] (vs.jit-wasm/ir-get node "body"))
-(defn param-count [node] (let [p (vs.jit-wasm/ir-get node "params")] (if (nil? p) 0 (vs.jit-wasm/ir-count p))))
+
+(defn ir-body [node] (vs.jit-wasm/irf-body node))
+(defn param-count [node] (let [p (vs.jit-wasm/irf-params node)] (if (nil? p) 0 (vs.jit-wasm/ir-count p))))
 
 ;; A multi-arity IRFn (params == nil) carries its arities vector as its body.
 (defn arity-count [node]
-  (let [b (vs.jit-wasm/ir-get node "body")] (if (nil? b) 0 (vs.jit-wasm/ir-count b))))
-(defn arity-nth [node i] (vs.jit-wasm/ir-nth (vs.jit-wasm/ir-get node "body") i))
+  (let [b (vs.jit-wasm/irf-body node)] (if (nil? b) 0 (vs.jit-wasm/ir-count b))))
+(defn arity-nth [node i] (vs.jit-wasm/ir-nth (vs.jit-wasm/irf-body node) i))
 
-(defn ir-params-nil? [node] (nil? (vs.jit-wasm/ir-get node "params")))
+(defn ir-params-nil? [node] (nil? (vs.jit-wasm/irf-params node)))
 
 ;; mb-set-multi (the multi-arity frame's mark) has no defn here: a call to it
 ;; resolves by name to the runtime's wbsmu (ground.json, program-runtime.wat).
@@ -62,20 +62,20 @@
 ;; record slot, where the emitter's readers in vs.jit-wasm find it, and returns
 ;; nil. The frames' other marks (host-abi, boolbox, boxfi, self-funcidx, …) are
 ;; vs.jit-wasm defns, called qualified.
-(defn mark-r1-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 28 (bit-or idx 0))) nil)   ;; 'WBUF' slot 28 _r1Fi
-(defn mark-mcn-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 21 (bit-or idx 0))) nil)   ;; 'WBUF' slot 21 _mcnFi
-(defn mark-pc-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 27 (bit-or idx 0))) nil)   ;; 'WBUF' slot 27 _pcFi
-(defn mark-mkclo-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 22 (bit-or base 0))) nil)   ;; 'WBUF' slot 22 _mkcloFi
-(defn mark-wcall-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 47 (bit-or base 0))) nil)   ;; 'WBUF' slot 47 _wcallFi
-(defn mark-objmodel-arm-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 26 (bit-or idx 0))) nil)   ;; 'WBUF' slot 26 _objmodelArmFi
-(defn mark-corename-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 11 (bit-or idx 0))) nil)   ;; 'WBUF' slot 11 _coreNameFi
-(defn mark-slabform-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 37 (bit-or idx 0))) nil)   ;; 'WBUF' slot 37 _slabFormFi
-(defn mark-unintern-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 44 (bit-or idx 0))) nil)   ;; 'WBUF' slot 44 _uninternFi
-(defn mark-symslice-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 42 (bit-or idx 0))) nil)   ;; 'WBUF' slot 42 _symsliceFi
-(defn mark-anode-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 2 (bit-or idx 0))) nil)   ;; 'WBUF' slot 2 _anodeCtorFi
-(defn mark-fn-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 14 (bit-or idx 0))) nil)   ;; 'WBUF' slot 14 _fnCtorFi
-(defn mark-reader-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 30 (bit-or idx 0))) nil)   ;; 'WBUF' slot 30 _readerCtorFi
-(defn mark-str-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 40 (bit-or idx 0))) nil)   ;; 'WBUF' slot 40 _strFi
+(defn mark-r1-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 28 idx)) nil)   ;; 'WBUF' slot 28 _r1Fi
+(defn mark-mcn-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 21 idx)) nil)   ;; 'WBUF' slot 21 _mcnFi
+(defn mark-pc-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 27 idx)) nil)   ;; 'WBUF' slot 27 _pcFi
+(defn mark-mkclo-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 22 base)) nil)   ;; 'WBUF' slot 22 _mkcloFi
+(defn mark-wcall-fi [mb base] (when (.-_wbSlab mb) (frame-set-slot-offset mb 47 base)) nil)   ;; 'WBUF' slot 47 _wcallFi
+(defn mark-objmodel-arm-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 26 idx)) nil)   ;; 'WBUF' slot 26 _objmodelArmFi
+(defn mark-corename-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 11 idx)) nil)   ;; 'WBUF' slot 11 _coreNameFi
+(defn mark-slabform-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 37 idx)) nil)   ;; 'WBUF' slot 37 _slabFormFi
+(defn mark-unintern-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 44 idx)) nil)   ;; 'WBUF' slot 44 _uninternFi
+(defn mark-symslice-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 42 idx)) nil)   ;; 'WBUF' slot 42 _symsliceFi
+(defn mark-anode-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 2 idx)) nil)   ;; 'WBUF' slot 2 _anodeCtorFi
+(defn mark-fn-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 14 idx)) nil)   ;; 'WBUF' slot 14 _fnCtorFi
+(defn mark-reader-ctor-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 30 idx)) nil)   ;; 'WBUF' slot 30 _readerCtorFi
+(defn mark-str-fi [mb idx] (when (.-_wbSlab mb) (frame-set-slot-offset mb 40 idx)) nil)   ;; 'WBUF' slot 40 _strFi
 
 ;; ASCII byte-vectors for the import module/field names.
 (defn ra-env []    [0x65 0x6e 0x76])                 ;; "env"
@@ -259,7 +259,7 @@
   (vs.jit.wasm-builder/export-func-at mb 1)              ;; $entry funcidx = 1 (after 1 func import)
   (vs.jit-wasm/set-def-store-funcidx mb 0)
   (let [positions (vs.jit.wasm-builder/code-begin mb 0)
-        n (vs.jit-wasm/forms-count node)]
+        n (long (vs.jit-wasm/forms-count node))]
     (loop [i 0]
       (when (< i n)
         (vs.jit.wasm-builder/i32-const mb (vs.jit-wasm/def-name-id (vs.jit-wasm/forms-nth node i)))   ;; nameId
@@ -386,8 +386,8 @@
 ;; 4-8-param fn, program-runtime $calln's 'pak ' over clo-invoke1, boot.vs $lk_rowfill); the others trap (`unreachable`).
 ;; They follow $entry (funcidx efi+1 … efi+4). Outside the session no module changes. wmulti (an argc-led $entry) and
 ;; wretclo (an import-free closure pair) carry none: named limits
-(declare __vs-session-exec?)
-(defn- invoke-entries? [arity] (and (<= arity 8) (true? (__vs-session-exec?))))
+
+(defn- invoke-entries? [arity] (let [arity (long arity)] (and (<= arity 8) (true? (__vs-session-exec?)))))
 ;; the function section: $entry, then the four entries when inv
 ;; ── THE INSTANCES (type-system U2 step 4 piece 2, docs/type-system/U2-unboxing.md §2.2 (c)) ──────────────────────────
 ;; A def whose summary names typed signatures (vs.jit-wasm/w5-typed-def-sigs: at most two, each of the fn's param count,
@@ -503,8 +503,8 @@
 (defn typed-export-section
   "the export section with the instances: \"$entry\" at efi, \"invoke.d0\" … \"invoke.d3\" at efi+1 … efi+4 when inv,
    then \"fn$t<k>\" at the next — one-byte indices (the frames' $entry sits below 120); content 1 + 9 (+ 48) + 8 a sig"
-  [mb efi inv sigs]
-  (let [n (count sigs) t0 (+ efi (if inv 5 1))]
+  [mb efi inv sigs] (let [efi (long efi)]
+  (let [n (long (count sigs)) t0 (+ efi (if inv 5 1))]
     (when (> (+ t0 n) 127) (vs.jit-wasm/emit-gap))
     (vs.jit.wasm-builder/wasm-buffer-byte mb 0x07)                       ;; section id: export
     (vs.jit.wasm-builder/wasm-buffer-byte mb (+ (+ 10 (if inv 48 0)) (* 8 n)))   ;; content size
@@ -530,7 +530,7 @@
         (vs.jit.wasm-builder/wasm-buffer-byte mb 0)
         (vs.jit.wasm-builder/wasm-buffer-byte mb (+ t0 k))
         (recur (inc k))))
-    :ok))
+    :ok)))
 (declare typed-bodies-close)
 (defn typed-bodies
   "the instances' code entries after the frame's own `nown` (vs.jit-wasm/w5-emit-typed-instance over $entry efi), the code
@@ -548,11 +548,11 @@
 (defn typed-bodies-close
   "the code section after the instances' n entries: its count byte (positions 1) rewritten to nown + n and its 5-byte size
    (positions 0) re-patched — typed-bodies', uni-typed-bodies' and vs.wasm.encode's for THE RAW INSTANCE (U2 step 4)"
-  [mb positions nown n]
+  [mb positions nown n] (let [nown (long nown) n (long n)]
   (vs.jit.wasm-builder/wasm-buffer-patch-byte mb (vs.jit-wasm/-vnth positions 1) (+ nown n))
   (vs.jit.wasm-builder/patch-uleb5 mb (vs.jit-wasm/-vnth positions 0)
     (- (vs.jit.wasm-builder/wasm-buffer-length mb) (vs.jit-wasm/-vnth positions 1)))
-  :ok)
+  :ok))
 (defn uni-typed-bodies
   "typed-bodies for the uni frame's byte route (wuni-module-for-bytes; vs.wasm.encode typed-bodies!'s twin): the instances'
    code entries after $entry (funcidx efi), each through vs.jit-wasm/w5-emit-raw-instance — THE RAW INSTANCE where its sig
@@ -609,7 +609,7 @@
 ;; args and the block's c captures (local 3) fill the arity: param i is capture i while i < c, else pack arg i - c, read
 ;; at +24 + 4i from local 4 = a0 - 4c (THE LINK's closure rows keep the same convention: the pack holds the call's args,
 ;; never the captures); anything else `unreachable`. 66 + 24 x arity bytes (162 … 258: a two-byte size)
-(defn- invoke-packed-body [mb efi arity]
+(defn- invoke-packed-body [mb efi arity] (let [arity (long arity)]
   (let [size (+ 66 (* 24 arity))]
     (vs.jit.wasm-builder/wasm-buffer-byte mb (bit-or (bit-and size 0x7f) 0x80))   ;; body size, two bytes
     (vs.jit.wasm-builder/wasm-buffer-byte mb (unsigned-bit-shift-right size 7))
@@ -649,7 +649,7 @@
     (vs.jit.wasm-builder/wasm-buffer-byte mb 0x10)                                  ;; call $entry
     (vs.jit.wasm-builder/wasm-buffer-byte mb efi)
     (vs.jit.wasm-builder/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b 0x0b])           ;; else · unreachable · end · end (outer if) · end
-    :ok))
+    :ok)))
 ;; the four entries' bodies, after $entry's (code-end-wide has closed it): invoke.d<k>(cid, blk, a0 … ak-1) for k <= arity
 ;; serves a CLO block of c = arity - k captures (THE SESSION'S CLOSURES, Act 3 U2.4 Lane E; vs.wasm.backend/invoke-defns,
 ;; vs.wasm.encode/invoke-bodies! the same bytes) — `local.get 1 · i32.load 16` (its capture count), `i32.const c · i32.ne`
@@ -796,7 +796,7 @@
 
 (defn wext-module-for [mb fn]
   (let [arity (param-count fn)
-        tidx  (wext-arity-typeidx arity)
+        tidx  (long (wext-arity-typeidx arity))
         ;; Does the body have a nil/bool VALUE (a nil/true/false literal or a
         ;; compare/=/pred/not result used as a value)? If so, import the canonical
         ;; nil/bool boxers r.bn/r.bb (funcidx 23/24) → $entry shifts 23→25. A body
@@ -912,7 +912,7 @@
 ;; wext serves every other body.
 (defn wxc-module-for [mb fn]
   (let [arity (param-count fn)
-        tidx  (wext-arity-typeidx arity)
+        tidx  (long (wext-arity-typeidx arity))
         nb    (body-has-nilbool? fn)    ;; a nil/bool value → import r.bn/r.bb (39/40), $entry 41
         ;; L24: the frame opens scopes (the six hold legs at 39 / 41) unless its body has a fn-level recur — this frame
         ;; never wraps one in a loop, and such a body keeps the region-only pair and its layout exactly
@@ -1094,12 +1094,12 @@
 ;; (9 functypes, section size 66) or (wuni-functypes-wide) (11, size 91), without building that table per framed
 ;; module — every vector literal is a kernel persistent vec, and the table is 19 / 23 of them. The table defns
 ;; above document the layout and the wide variant's order.
-(defn -wuni-ft-i32n [mb k]                         ;; (i32^k)→i32: 0x60 · k · k × 0x7f · 1 · 0x7f
+(defn -wuni-ft-i32n [mb k] (let [k (long k)]                         ;; (i32^k)→i32: 0x60 · k · k × 0x7f · 1 · 0x7f
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x60)
   (vs.jit.wasm-builder/wasm-buffer-byte mb k)
   (loop [i 0] (when (< i k) (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f) (recur (inc i))))
   (vs.jit.wasm-builder/wasm-buffer-byte mb 1)
-  (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f))
+  (vs.jit.wasm-builder/wasm-buffer-byte mb 0x7f)))
 ;; wuni-type-section-t: the same, THE INSTANCES' functypes after the table (typed-ft!), then THE TYPED CALLS' (U2 step 5a,
 ;; typed-call-ft!: the signatures the frame imports u.t:<sig> for, uni-typed-calls); ts and cs [] write the table alone
 (defn wuni-type-section-t [mb wide? ts cs]
@@ -1134,19 +1134,19 @@
 ;; copy-node-replace-kv! (eight params), copy-node-add-kv! and copy-node-remove-kv-add-child! (nine) gapped the frame
 ;; (`wuni-module-for: arity past 7`), so the DSL route (vs2wat, KE-2's kernel residents) had no frame for them. The
 ;; multi-arity frame keeps wuni-arity-typeidx (its type section is the fixed one)
-(defn wuni-entry-typeidx [arity]
-  (cond (<= arity 7) (wuni-arity-typeidx arity) (= arity 8) 9 (= arity 9) 10 :else -1))
+(defn wuni-entry-typeidx [arity] (let [arity (long arity)]
+  (cond (<= arity 7) (wuni-arity-typeidx arity) (= arity 8) 9 (= arity 9) 10 :else -1)))
 
 (defn wuni-module-for-bytes [mb fn]
   (let [arity (param-count fn)
         ts    (vs.jit-wasm/w5-typed-def-sigs fn)   ;; THE INSTANCES: the def's signatures, [] for any other fn
-        tidx  (wuni-entry-typeidx arity)
-        mc?   (body-has-mapcap? fn)   ;; body has a CAPTURING .map (kind 3) → import u.mc (CONDITIONAL)
-        r1?   (body-has-reduce? fn)   ;; body has a composed reduce → import u.r1 (CONDITIONAL)
-        mcN?  (or (body-has-mcn? fn) (body-has-arrmap? fn))   ;; interop .map mcN OR a map-array self/cap map → import u.mcN (CONDITIONAL)
-        pc?   (body-has-predcall? fn)    ;; body has a prop-eq predicate call → import u.pc (CONDITIONAL)
-        nb?   (body-has-nilbool? fn)    ;; body has a nil/bool VALUE → import r.bn/r.bb (CONDITIONAL)
+        tidx  (long (wuni-entry-typeidx arity))
         w8f   (vs.jit-wasm/w8-body-flags fn)   ;; the call bits of the body, one walk (jit_wasm.vs w8-flags)
+        mc?   (vs.jit-wasm/w8-flag? w8f 13)   ;; body has a CAPTURING .map (kind 3) → import u.mc (CONDITIONAL)
+        r1?   (vs.jit-wasm/w8-flag? w8f 14)   ;; body has a composed reduce → import u.r1 (CONDITIONAL)
+        mcN?  (or (vs.jit-wasm/w8-flag? w8f 15) (vs.jit-wasm/w8-flag? w8f 17))   ;; interop .map mcN OR a map-array self/cap map → import u.mcN (CONDITIONAL)
+        pc?   (vs.jit-wasm/w8-flag? w8f 16)    ;; body has a prop-eq predicate call → import u.pc (CONDITIONAL)
+        nb?   (body-has-nilbool? fn)    ;; body has a nil/bool VALUE → import r.bn/r.bb (CONDITIONAL)
         wc?   (vs.jit-wasm/w8-flag? w8f 9)   ;; body has a higher-order param-call (f acc x) → import u.W0..u.W3 (CONDITIONAL)
         cl?   (vs.jit-wasm/w5-body-has-valuefn fn)  ;; body has a value-position closure → import u.C0..u.C4 (CONDITIONAL; native walker)
         ncond (+ (if mc? 1 0) (if r1? 1 0) (if mcN? 1 0) (if pc? 1 0))   ;; # conditional u.* imports before r.bn
@@ -1523,27 +1523,27 @@
 
 ;; max param count across the arities (the $entry value-param width).
 (defn wmulti-max-arity [fn]
-  (let [n (arity-count fn)]
+  (let [n (long (arity-count fn))]
     (loop [i 0 m 0]
       (if (< i n)
-        (recur (inc i) (let [pc (param-count (arity-nth fn i))] (if (> pc m) pc m)))
+        (recur (inc i) (let [pc (long (param-count (arity-nth fn i)))] (if (> pc m) pc m)))
         m))))
 
 ;; max analyzer slot used by ANY arity (param slots + body let/loop local slots),
 ;; under the sentinel'd uni env so a let-bound call result types as an offset.
 (defn wmulti-max-slot [fn]
-  (let [n (arity-count fn)]
+  (let [n (long (arity-count fn))]
     (loop [i 0 m -1]
       (if (< i n)
         (let [arity (arity-nth fn i)
-              pc    (param-count arity)
+              pc    (long (param-count arity))
               ;; -vempty / -vcount / -vnth, not [] / count / nth: w5-collect-pairs's let arm hands its accumulator back
               ;; through -vnth, i.e. as an INT32 box around the handle; their frame reads see through the box, core's
               ;; `count` does not.
               pairs (vs.jit-wasm/w5-collect-pairs (ir-body arity) (vs.jit-wasm/-wuni-param-env-compute arity) (vs.jit-wasm/-vempty))
               am    (loop [j 0 mm (- pc 1)]
                       (if (< j (vs.jit-wasm/-vcount pairs))
-                        (recur (inc j) (let [s (vs.jit-wasm/-vnth (vs.jit-wasm/-vnth pairs j) 0)] (if (> s mm) s mm)))
+                        (recur (inc j) (let [s (long (vs.jit-wasm/-vnth (vs.jit-wasm/-vnth pairs j) 0))] (if (> s mm) s mm)))
                         mm))]
           (recur (inc i) (if (> am m) am m)))
         m))))
@@ -1570,9 +1570,9 @@
     (if (< k (count v))
       (recur (inc k) (conj out (if (= k i) x (nth v k))))
       out)))
-(defn wmulti-local-bytes [f max-arity max-slot]
+(defn wmulti-local-bytes [f max-arity max-slot] (let [max-arity (long max-arity) max-slot (long max-slot)]
   (let [cnt (+ (- max-slot max-arity) 1)
-        n   (arity-count f)
+        n   (long (arity-count f))
         ;; index k ↔ analyzer slot (max-arity + k) ↔ wasm local (max-arity + k + 1).
         ;; 0 = unseen (defaults i32 — the w5-pairs-get default, matching w4-body-
         ;; local-bytes' "stray gap in the range gets an unused i32").
@@ -1584,7 +1584,7 @@
               (recur (inc i)
                      (loop [j 0 vv v]
                        (if (< j (vs.jit-wasm/-vcount pairs))
-                         (let [slot (vs.jit-wasm/-vnth (vs.jit-wasm/-vnth pairs j) 0)
+                         (let [slot (long (vs.jit-wasm/-vnth (vs.jit-wasm/-vnth pairs j) 0))
                                vt   (vs.jit-wasm/w6-valtype (vs.jit-wasm/-vnth (vs.jit-wasm/-vnth pairs j) 1))]
                            (if (< slot max-arity)
                              ;; body local reusing a PARAM wasm local (slot+1 ≤ maxArity,
@@ -1606,12 +1606,12 @@
     ;; Same reservation wuni-local-bytes makes; see w5-emit-box-num-runtime.
     ;; Then ONE i32 truthiness scratch (numbox+1 = maxSlot+3), mirroring
     ;; wuni-local-bytes — w5-emit-test's native truthiness decode.
-    (conj (conj v0 0x7c) 0x7f)))
+    (conj (conj v0 0x7c) 0x7f))))
 
 ;; mb._slotRemap: analyzer slot s → wasm idx s+1 (argc at wasm 0), for 0..maxSlot.
-(defn wmulti-set-remap [mb max-slot]
+(defn wmulti-set-remap [mb max-slot] (let [max-slot (long max-slot)]
   (vs.jit-wasm/mb-fn-begin mb)
-  (loop [s 0] (when (<= s max-slot) (vs.jit-wasm/mb-set-remap mb s (+ s 1)) (recur (inc s)))))
+  (loop [s 0] (when (<= s max-slot) (vs.jit-wasm/mb-set-remap mb s (+ s 1)) (recur (inc s))))))
 
 ;; argc dispatch: nested (if (i32.eq argc pc_i) <arity_i body> <else>); a trailing
 ;; unreachable traps an argc matching no arity.
@@ -1625,7 +1625,7 @@
 ;; read by index with `nth`, this file's own idiom (wmulti-vec-set, wmulti-local-bytes;
 ;; compiler-members.md: a vector literal and `nth` are member-safe) — and the self-call
 ;; passes it through. Body otherwise unchanged.
-(defn wmulti-emit-arm [mb fn i n cx]
+(defn wmulti-emit-arm [mb fn i n cx] (let [i (long i) n (long n)]
   (if (< i n)
     (let [arity (arity-nth fn i)
           pc    (param-count arity)
@@ -1652,16 +1652,16 @@
       (wmulti-emit-arm mb fn (inc i) n cx)
       (vs.jit.wasm-builder/wasm-buffer-end mb)
       :ok)
-    (vs.jit.wasm-builder/wasm-buffer-byte mb 0x00)))                 ;; unreachable — argc matched no arity
+    (vs.jit.wasm-builder/wasm-buffer-byte mb 0x00))))                 ;; unreachable — argc matched no arity
 
 ;; OR a conditional-import check across every ARITY BODY. The has-* walkers walk
-;; (ir-get node "body"); for the MULTI node that body is the bare arities VECTOR,
+;; (vs.jit-wasm/irf-body node); for the MULTI node that body is the bare arities VECTOR,
 ;; where the walk stops at once (false for every arity). Each arity, by contrast,
 ;; IS an IRFn whose "body" is a real node, so the per-arity walk sees the nil/bool
 ;; literals + .map/reduce closures. idx: 0=nilbool 1=mapcap 2=reduce 3=mcn
 ;; 4=predcall, else the param-call check.
 (defn wmulti-cond [fn idx]
-  (let [n (arity-count fn)]
+  (let [n (long (arity-count fn))]
     (loop [i 0]
       (if (< i n)
         (let [a   (arity-nth fn i)
@@ -1677,9 +1677,9 @@
 (defn wmulti-module-for [mb fn]
   (if (not (ir-params-nil? fn))
     (vs.jit-wasm/emit-gap)                                ;; fixed-arity → gap (the fixed-arity frames serve it)
-    (let [maxa    (wmulti-max-arity fn)
+    (let [maxa    (long (wmulti-max-arity fn))
           maxslot (wmulti-max-slot fn)
-          tidx    (wuni-arity-typeidx (+ maxa 1))           ;; $entry : (i32^(maxArity+1))→i32 (argc + maxArity)
+          tidx    (long (wuni-arity-typeidx (+ maxa 1)))           ;; $entry : (i32^(maxArity+1))→i32 (argc + maxArity)
           mc?   (wmulti-cond fn 1)
           r1?   (wmulti-cond fn 2)
           mcN?  (wmulti-cond fn 3)
@@ -1691,7 +1691,7 @@
           hfi     (+ 21 ncond (if nb? 2 0) (if wc? 4 0))   ;; r.hs funcidx (after the conditional u.* + r.bn/r.bb + u.W0..3), r.ls .. r.cy = hfi + 1 .. 5
           entryfi (+ hfi (frame-hold-legs true))   ;; $entry funcidx (after those + the six scoped hold legs, L24)
           ;; L24: K = the deepest scope need over the arities + the arity body's scope + the frame-store arm's two
-          sck     (loop [i 0 m 0] (if (< i (arity-count fn)) (recur (inc i) (let [q (vs.jit-wasm/w5-sc-need (ir-body (arity-nth fn i)))] (if (> q m) q m))) (+ m 3)))]
+          sck     (loop [i 0 m 0] (if (< i (arity-count fn)) (recur (inc i) (let [q (long (vs.jit-wasm/w5-sc-need (ir-body (arity-nth fn i))))] (if (> q m) q m))) (+ m 3)))]
       (if (< tidx 0)
         (vs.jit-wasm/emit-gap)                            ;; maxArity+1 > 7 → gap
         (do
@@ -1701,7 +1701,7 @@
                         (vs.jit-wasm/mark-boxfi mb (+ 21 ncond) (+ 22 ncond))))
           ;; multi-arity dispatch state: argc-prepend self-calls + slot→slot+1 remap.
           (wmulti-set-remap mb maxslot)
-          (mb-set-multi mb maxa)
+          (vs.jit.runtime-abi/mb-set-multi mb maxa)
           (vs.jit-wasm/mark-self-funcidx mb entryfi)
           (vs.jit.wasm-builder/header mb)
           (wuni-type-section mb false)

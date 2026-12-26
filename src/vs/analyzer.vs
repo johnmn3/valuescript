@@ -676,18 +676,13 @@
 ;; ── vs-with-loc — location / structPath / defName propagation ────
 ;; Gives the node the form's source-location record (when a loc is given:
 ;; vs.analyzer/rt-loc-link, program-runtime THE SOURCE-LOCATION TABLE —
-;; ir.vs's vs-record-ir-pos hands it on to the node's IR) and sets
-;; node.structPath and node.defName (when opts carry them) via the
-;; set-property primitive, then returns the node. A nil node is returned as nil.
+;; ir.vs's vs-record-ir-pos hands it on to the node's IR), then returns the node. A nil node is returned as nil.
+;; It also set node.structPath and node.defName, which nothing reads. MEASURED 2026-12-25 on a full replay of
+;; usermanager's compile: 9.7 s of 298, one swap of the side table's atom, with the digest of its new root, a property.
 ;;
 (defn vs-with-loc [node loc opts]
   (when (and node loc)
     (rt-loc-link node loc))
-  (when (and node opts)
-    (let [sp (opt-struct-path opts)]
-      (when sp (set-property node "structPath" sp)))
-    (let [dn (opt-def-name opts)]
-      (when dn (set-property node "defName" dn))))
   node)
 
 ;; ══ REGION 2 — control & sequencing ═════════════════════════════
@@ -2392,7 +2387,7 @@
 ;; no ^T vector literal ever took the typed-tuple arm: `(meta ^Stats [1.5 2 3 4])` read {:tag Stats}
 ;; (door_tuple_test, TUP-2)
 (defn lit-typed-fields [qname tns]
-  (let [cur (deref leg-fields)]
+  (let [cur (get (deref leg-fields) tns)]
     (if (nil? cur)
       nil
       (let [n (form-count cur)]
@@ -3535,27 +3530,27 @@
 ;; runtime-object registry (`$.defprotocol` / `$.deftype` /
 ;; `$.extend_type`). A bad-shape form returns nil → the canonical error.
 
-;; THE VIEW'S METHODS, the two registries (the pass is below THE VIEW, IN FLIGHT; view-types' pattern: a list form in an
-;; atom, the newest last): view-protos — (protocol namespace [method names]) for every defprotocol this compile has
+;; THE VIEW'S METHODS, the two registries (the pass is below THE VIEW, IN FLIGHT; view-types' pattern: a map from the name
+;; and namespace to the newest entry): view-protos — (protocol namespace [method names]) for every defprotocol this compile has
 ;; analyzed; view-methods — (type namespace (method entries)) for every deftype / defrecord, and an entry with none for
 ;; a type an extend-type has since named (its inline method may have been replaced).
 (def view-protos (atom nil))
 (def view-methods (atom nil))
-(defn rvm-note! [reg e]
-  (let [cur (deref reg)
-        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
-    (reset! reg (make-list (reader-accum-push a0 e)))
+(def view-proto-names (atom {}))   ;; namespace -> its protocols' names, each once (rvm-proto-count)
+(defn rvm-key [nm nsn] (str nsn "/" nm))
+(defn rvm-note! [reg e]   ;; e: (name ns names…), kept under its name and namespace
+  (let [cur (deref reg)]
+    (reset! reg (assoc (if (nil? cur) {} cur) (rvm-key (form-nth e 0) (form-nth e 1)) e))
     nil))
 ;; the newest entry of reg for (nm, nsn): its third element — else nil
 (defn rvm-find [reg nm nsn]
-  (let [cur (deref reg)]
-    (if (nil? cur)
-      nil
-      (loop [i (- (form-count cur) 1)]
-        (if (< i 0)
-          nil
-          (let [e (form-nth cur i)]
-            (if (if (= (form-nth e 0) nm) (= (form-nth e 1) nsn) false) (form-nth e 2) (recur (- i 1)))))))))
+  (let [cur (deref reg)
+        e (if (nil? cur) nil (get cur (rvm-key nm nsn)))]
+    (if (nil? e) nil (form-nth e 2))))
+(defn rvm-note-proto! [nm nsn methods]
+  (let [ps (deref view-proto-names) own (get ps nsn)]
+    (if (nil? (rvm-find view-protos nm nsn)) (reset! view-proto-names (assoc ps nsn (conj (if (nil? own) [] own) nm))) nil)
+    (rvm-note! view-protos (make-list (accumulator-3 nm nsn methods)))))
 ;; a defprotocol form's method names, in order (a vector form of strings)
 (defn rvm-proto-names [form]
   (let [n (form-count form)]
@@ -3577,7 +3572,7 @@
     (if (not (reader-symbol? name-sym))
       nil
       (let [proto-name (reader-symbol-name name-sym)]
-        (rvm-note! view-protos (make-list (accumulator-3 proto-name (vs.analyzer-scope/nsc-name ns) (rvm-proto-names form))))
+        (rvm-note-proto! proto-name (vs.analyzer-scope/nsc-name ns) (rvm-proto-names form))
         (vs-analyze (vs.macros/expand-defprotocol-leg (str (vs.analyzer-scope/nsc-name ns) "/" proto-name) proto-name form)
                     scope ns opts)))))
 
@@ -3648,10 +3643,11 @@
 ;; ── L20 (HOT-2): THE FIELD TABLE ──
 ;; Every field of every struct deftype this compile has analyzed (macros.vs -leg-slab?: a native deftype with no ^:mutable
 ;; field), as (name lid ak ns) entries — the field's layout id and offset·8+code (macros.vs -leg-layout) — a list form in an
-;; atom, mx-table's pattern, the newest last. `(.-f x)` of a field a struct deftype of this ns holds reads it in place
+;; atom by namespace and by field, the newest last. `(.-f x)` of a field a struct deftype of this ns holds reads it in place
 ;; against the newest two layouts that hold it (prop-get-node; vs.core/rt-field, rt-field2), `get`'s answer otherwise —
 ;; what it compiled to before (MEASURED: 1.8 µs a read, `(get x :f)` through the struct genus's hook).
-(def leg-fields (atom nil))
+(def leg-fields (atom {}))   ;; namespace -> its entries (field lid ak namespace), the newest last
+(def leg-field-ix (atom {}))   ;; "namespace/field" -> the field's entries, the newest last
 (defn leg-field-names [field-vec]
   (let [n (form-count field-vec)]
     (loop [i 0 acc (reader-accum-new)]
@@ -3663,25 +3659,26 @@
   (let [lay (vs.macros/-leg-layout qname names hints)
         lid (form-nth lay 0)
         aks (form-nth lay 1)
-        n (form-count names)
-        cur (deref leg-fields)
-        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
-    (reset! leg-fields
-      (make-list (loop [i 0 a a0]
-                   (if (< i n)
-                     (recur (+ i 1) (reader-accum-push a (make-list (accumulator-4 (form-nth names i) lid (form-nth aks i) nsn))))
-                     a))))
+        n (form-count names)]
+    (loop [i 0 own (get (deref leg-fields) nsn) ix (deref leg-field-ix)]
+      (if (< i n)
+        (let [e (make-list (accumulator-4 (form-nth names i) lid (form-nth aks i) nsn))
+              k (rvm-key (form-nth names i) nsn)
+              ks (get ix k)]
+          (recur (+ i 1) (conj (if (nil? own) [] own) e) (assoc ix k (conj (if (nil? ks) [] ks) e))))
+        (do (if (nil? own) nil (reset! leg-fields (assoc (deref leg-fields) nsn own)))
+            (reset! leg-field-ix ix))))
     nil))
 ;; the layouts of field k among ns nsn's struct types, newest first, at most two distinct: a vector form [lid ak …], nil
 (defn leg-field-cands [k nsn]
-  (let [cur (deref leg-fields)]
+  (let [cur (get (deref leg-field-ix) (rvm-key k nsn))]
     (if (nil? cur)
       nil
       (loop [i (- (form-count cur) 1) acc (reader-accum-new) m 0 l1 nil]
         (if (or (< i 0) (= m 2))
           (if (= m 0) nil (make-vector acc))
           (let [e (form-nth cur i)]
-            (if (and (= (form-nth e 0) k) (= (form-nth e 3) nsn) (not (= (form-nth e 1) l1)))
+            (if (not (= (form-nth e 1) l1))
               (recur (- i 1) (reader-accum-push (reader-accum-push acc (form-nth e 1)) (form-nth e 2)) (+ m 1) (form-nth e 1))
               (recur (- i 1) acc m l1))))))))
 
@@ -3705,7 +3702,7 @@
 ;; the text of an EDN vector of [proto method arity] triples in source order — proto as written ("P" or "ns/P"),
 ;; method the method's name, arity its param vector's count (this included) — "[]" when it has none
 (declare ty-esc)
-(def ty-struct-impls (atom nil))
+(def ty-struct-impls (atom {}))
 (defn ty-impl-triples [form]
   (let [n (form-count form)]
     (loop [i 3 proto nil s ""]
@@ -3722,18 +3719,10 @@
             :else (recur (+ i 1) proto s)))
         (str "[" s "]")))))
 (defn ty-struct-impls-note! [qn form]
-  (let [cur (deref ty-struct-impls)
-        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
-    (reset! ty-struct-impls (make-list (reader-accum-push a0 (make-list (accumulator-2 qn (ty-impl-triples form))))))
-    nil))
+  (reset! ty-struct-impls (assoc (deref ty-struct-impls) qn (ty-impl-triples form)))
+  nil)
 (defn ty-struct-impls-get [qn]                 ;; the newest definition's triples text, or nil when no deftype / defrecord named qn
-  (let [cur (deref ty-struct-impls)]
-    (if (nil? cur)
-      nil
-      (loop [i (- (form-count cur) 1)]
-        (if (< i 0)
-          nil
-          (let [e (form-nth cur i)] (if (= (form-nth e 0) qn) (form-nth e 1) (recur (- i 1)))))))))
+  (get (deref ty-struct-impls) qn))
 ;; THE ^:unboxed CLAIM (type-system U2 step 6, §2.2 (e)): the qualified names whose defn carries :unboxed in its var meta
 ;; (on the name symbol or the defn's attr map), noted by vs-def-core and read by the emitter through its hook (vs.jit-wasm
 ;; w5-unboxed-install!; this namespace requires vs.jit-wasm, so the read is installed, as THE SLOT FACTS' is). A def of the
@@ -3793,22 +3782,15 @@
 (defn ty-unboxed? [qn] (ty-name-in? (deref ty-unboxed-names) qn))
 ;; the emitter's read of this is installed by vs.jit-wasm (w5-unboxed-hook: corpus order runs this file BEFORE vs.jit-wasm's forms, so an install form here reset! an atom not yet defined: RUN-TRIP form 227)
 (declare lu-macro?)
-(def view-types (atom nil))
+(def view-types (atom nil))   ;; name and namespace (rvm-key) -> the field names of its newest definition
 (defn view-type-add! [nsn tname names]
-  (let [cur (deref view-types)
-        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
-    (reset! view-types (make-list (reader-accum-push a0 (make-list (accumulator-3 tname nsn names)))))
+  (let [cur (deref view-types)]
+    (reset! view-types (assoc (if (nil? cur) {} cur) (rvm-key tname nsn) names))
     nil))
 ;; the fields of type tname of namespace nsn, by its newest definition: a vector form of names (none: not served), or nil
 (defn view-type-fields [tname nsn]
   (let [cur (deref view-types)]
-    (if (nil? cur)
-      nil
-      (loop [i (- (form-count cur) 1)]
-        (if (< i 0)
-          nil
-          (let [e (form-nth cur i)]
-            (if (if (= (form-nth e 0) tname) (= (form-nth e 1) nsn) false) (form-nth e 2) (recur (- i 1)))))))))
+    (if (nil? cur) nil (get cur (rvm-key tname nsn)))))
 ;; does the view serve this deftype / defrecord form: every field a plain symbol with no layout hint, none mutable, no
 ;; lookup of its own
 (defn view-type-ok? [form field-vec mut ns]
@@ -4044,20 +4026,12 @@
     (loop [i 0] (if (< i n) (if (= (reader-symbol-name (form-nth params i)) nm) true (recur (+ i 1))) false))))
 ;; is m a method of how many protocols of namespace nsn (each by its newest definition)
 (defn rvm-proto-count [m nsn]
-  (let [cur (deref view-protos)]
-    (if (nil? cur)
-      0
-      (let [n (form-count cur)]
-        (loop [i 0 c 0]
-          (if (< i n)
-            (let [e (form-nth cur i)
-                  newer (loop [q (+ i 1)]
-                          (if (< q n)
-                            (let [x (form-nth cur q)]
-                              (if (if (= (form-nth x 0) (form-nth e 0)) (= (form-nth x 1) (form-nth e 1)) false) true (recur (+ q 1))))
-                            false))]
-              (recur (+ i 1) (if (if (= (form-nth e 1) nsn) (if newer false (>= (rv-index (form-nth e 2) m) 0)) false) (+ c 1) c)))
-            c))))))
+  (let [own (get (deref view-proto-names) nsn)
+        n (if (nil? own) 0 (count own))]
+    (loop [i 0 c 0]
+      (if (< i n)
+        (recur (+ i 1) (if (>= (rv-index (rvm-find view-protos (nth own i) nsn) m) 0) (+ c 1) c))
+        c))))
 ;; one method spec x written under protocol `proto` (a name, or nil): its entry (key params body name) — key
 ;; "#<m>/<arguments>", params the names after `this` (a vector form), body its forms (a list form) — else nil
 (defn rvm-method [x proto nsn]
@@ -5058,23 +5032,20 @@
 (def agg-def-epochs (atom nil))
 (def agg-mark-epochs (atom nil))
 ;; a vector form with x appended (agg-shifts' copy discipline, shared by the barrier's records)
+;; THE NOTE TABLES ARE ASKED BY NAME (2026-12-25). Each table a definition writes is a map from the name to its note, or,
+;; where the notes' order is read, a vector grown by conj with a map from the name to its place. MEASURED before (1,600
+;; defns of one line in one namespace, the session of pair 5be412f381a3f8dc): the tables were lists, scanned from one end
+;; for a name and copied whole for a note, and a form's time grew with the definitions before it, 28 ms to 52 ms; 13.4 of
+;; the 20 ms were the scans and copies, the rest mostly the copies' frees.
+;; x at the end of vector cur (nil: none yet)
 (defn agg-vec-append [cur x]
-  (make-vector (reader-accum-push (loop [i 0
-                                         a (reader-accum-new)]
-                                    (if (< i (if (nil? cur) 0 (form-count cur)))
-                                      (recur (+ i 1) (reader-accum-push a (form-nth cur i)))
-                                      a))
-                                  x)))
+  (if (nil? cur) [x] (if (= 0 (form-count cur)) [x] (conj cur x))))
 (defn agg-shift-note! [ns nm]
-  (let [cur (deref agg-shifts)
-        d (deref agg-defs)
-        n (if (nil? cur) 0 (form-count cur))]
+  (let [d (deref agg-defs)]
     (reset! agg-shifts
-            (make-vector (reader-accum-push (loop [i 0
-                                                   a (reader-accum-new)]
-                                              (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth cur i))) a))
-                                            (make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/" nm)
-                                                                        (if (nil? d) 0 (form-count d)))))))
+            (agg-vec-append (deref agg-shifts)
+                            (make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+                                                        (if (nil? d) 0 (form-count d))))))
     nil))
 ;; a top-level require / use / refer that changed the namespace's refers (before: its nsc-refers-text as the op began)
 ;; notes the namespace's every name
@@ -5088,27 +5059,33 @@
 ;; side table itself (reader-symbol-meta-form / reader-form-meta-form) at every node and renders the meta form
 ;; ahead of the node it rides on. Two read forms hash equal iff they are textually equal INCLUDING metadata,
 ;; so a metadata-only redefinition is a different event (D67-5).
-(defn agg-census-text [x]
+(defn agg-census-push! [o x]
   (cond
     (reader-symbol? x)
       (let [sn (reader-symbol-ns x)
             mf (reader-symbol-meta-form x)]
-        (str (if (nil? mf) "" (str "^" (agg-census-text mf) " "))
-             (if sn (str sn "/" (reader-symbol-name x)) (reader-symbol-name x))))
+        (if (nil? mf) nil (do (vs.core/rt-accpush o "^") (agg-census-push! o mf) (vs.core/rt-accpush o " ")))
+        (if sn (do (vs.core/rt-accpush o sn) (vs.core/rt-accpush o "/")) nil)
+        (vs.core/rt-accpush o (reader-symbol-name x))
+        nil)
     (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
       (let [mf (reader-form-meta-form x)
-            pre (if (nil? mf) "" (str "^" (agg-census-text mf) " "))
-            open (cond (form-list? x) "(" (form-vector? x) "[" (form-map? x) "{" :else "#{")
-            close (cond (form-vector? x) "]" (form-list? x) ")" :else "}")
             n (form-count x)]
-        (str pre open
-             (loop [i 0
-                    s ""]
-               (if (< i n)
-                 (recur (+ i 1) (if (= i 0) (agg-census-text (form-nth x i)) (str s " " (agg-census-text (form-nth x i)))))
-                 s))
-             close))
-    :else (vs-form-to-string x)))
+        (if (nil? mf) nil (do (vs.core/rt-accpush o "^") (agg-census-push! o mf) (vs.core/rt-accpush o " ")))
+        (vs.core/rt-accpush o (cond (form-list? x) "(" (form-vector? x) "[" (form-map? x) "{" :else "#{"))
+        (loop [i 0]
+          (if (< i n)
+            (do (if (= i 0) nil (vs.core/rt-accpush o " "))
+                (agg-census-push! o (form-nth x i))
+                (recur (+ i 1)))
+            nil))
+        (vs.core/rt-accpush o (cond (form-vector? x) "]" (form-list? x) ")" :else "}"))
+        nil)
+    :else (do (vs.core/rt-accpush o (vs-form-to-string x)) nil)))
+(defn agg-census-text [x]
+  (let [o (vs.core/rt-accnew)]
+    (agg-census-push! o x)
+    (let [k (vs.core/rt-seqkind o)] (if (= k 0) "" (vs.core/rt-str-all o k (vs.core/rt-seqn o k))))))
 
 ;; WITH-REDEFS (UP1 finish unit 6): a call of a defn is linked to its fn, so a redef of its var (with-redefs, a
 ;; with-redefs-fn of (var f)) never reached it. A name with-redefs / with-redefs-fn names is marked `--vs-redef/<f>` as
@@ -5534,7 +5511,7 @@
           ;; String's own from-index contract (an index or -1, in chars) is vs.core's prog-h-jindex-of /
           ;; prog-h-jlast-index-of — routed here, ahead of the invoke arm.
           ;; a LANGUAGE namespace ({:vs/lang true}) keeps the host leg's byte indexes (A1's rule, text-full-name)
-          (and (java-lowering? ns) (= (form-count form) 4) (not (vs.analyzer-scope/nsc-lang? ns))
+          (and (java-lowering? ns) (= (form-count form) 4) (text-chars-ns? ns)
                (or (= hn ".indexOf") (= hn ".lastIndexOf")))
             (make-call-node (make-var-node (__vs-internId (if (= hn ".indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
                                            (if (= hn ".indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
@@ -7397,7 +7374,8 @@
         b)
       (= m 2))))
 ;; the verdicts of the unit's defns, newest last: a list form of [qualified-name verdict] vectors (the mx-table idiom)
-(def f1-verdicts (atom nil))
+;; q -> [its first verdict, its newest]: a call reads the newest, agg-note-def! the first (agg-verdict-of)
+(def f1-verdicts (atom {}))
 ;; the generated arm-1 defns of the top-level form being walked, (do h…), nil for none; the sites numbered so far
 (def f1-helpers (atom nil))
 (def f1-sites (atom 0))
@@ -7497,13 +7475,7 @@
   (let [v (vs.macros/purity-sym (vs.reader-host/sym nm nil) nil nil)]
     (if (= v "unknown") (if (f1-core-extra-pure? nm) "pure" "unknown") v)))
 (defn f1-verdict-find [q]   ;; the newest verdict noted for q, nil when none
-  (let [cur (deref f1-verdicts)]
-    (if (nil? cur)
-      nil
-      (loop [i (- (form-count cur) 1)]
-        (if (< i 0)
-          nil
-          (let [e (form-nth cur i)] (if (= (form-nth e 0) q) (form-nth e 1) (recur (- i 1)))))))))
+  (let [e (get (deref f1-verdicts) q)] (if (nil? e) nil (nth e 1))))
 (defn f1-verdict-of [q]   ;; the newest verdict noted for q, "unknown" when none
   (let [v (f1-verdict-find q)] (if (nil? v) "unknown" v)))
 ;; note v for ns/nm. A name noted again with another verdict is a redefinition: it is noted "unknown", and every later
@@ -7515,9 +7487,8 @@
         old (f1-verdict-find q)]
     (if (if (nil? old) false (or (= old v) (= old "unknown")))
       nil
-      (let [cur (deref f1-verdicts)
-            a (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur)))]
-        (reset! f1-verdicts (make-list (reader-accum-push a (make-vector (accumulator-2 q (if (nil? old) v "unknown"))))))
+      (let [cur (deref f1-verdicts)]
+        (reset! f1-verdicts (assoc cur q (if (nil? old) [v v] [(nth (get cur q) 0) "unknown"])))
         nil))))
 ;; the verdict for CALLING the var named q
 ;; RACE-NK FLAT U4b: vs.core/rt-typed-t — a record's or a deftype's map with its type mark, the body of the T--vs-new a
@@ -7836,25 +7807,17 @@
 ;; Noted with the defn's purity verdict (f1-note-def!), in f1-verdicts' idiom: the newest note wins; a name noted again
 ;; with another verdict is a redefinition and is heavy from then on. A self-call reads no note yet, so a recursive fn
 ;; is heavy.
-(def par-lights (atom nil))
+(def par-lights (atom {}))   ;; q -> its newest note
 (defn par-light-find [q]   ;; the newest note for q: "light" | "heavy", nil when none
-  (let [cur (deref par-lights)]
-    (if (nil? cur)
-      nil
-      (loop [i (- (form-count cur) 1)]
-        (if (< i 0)
-          nil
-          (let [e (form-nth cur i)] (if (= (form-nth e 0) q) (form-nth e 1) (recur (- i 1)))))))))
+  (get (deref par-lights) q))
 (defn par-light-q? [q] (= (par-light-find q) "light"))
 (defn par-light! [ns nm v]
   (let [q (str (vs.analyzer-scope/nsc-name ns) "/" nm)
         old (par-light-find q)]
     (if (if (nil? old) false (or (= old v) (= old "heavy")))
       nil
-      (let [cur (deref par-lights)
-            a (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur)))]
-        (reset! par-lights (make-list (reader-accum-push a (make-vector (accumulator-2 q (if (nil? old) v "heavy"))))))
-        nil))))
+      (do (reset! par-lights (assoc (deref par-lights) q (if (nil? old) v "heavy")))
+          nil))))
 (defn par-light-core? [nm]
   (or (= nm "+") (= nm "-") (= nm "*") (= nm "/") (= nm "quot") (= nm "rem") (= nm "mod") (= nm "inc") (= nm "dec")
       (= nm "<") (= nm ">") (= nm "<=") (= nm ">=") (= nm "=") (= nm "==") (= nm "not=") (= nm "zero?") (= nm "pos?")
@@ -8251,25 +8214,25 @@
           b)))))
 
 ;; ── this compile's table ──
-;; 64 buckets by the qualified name's length, each a vector of entries, newest last (f1-verdicts' rule: the newest note
-;; decides). A definition's note is: a boundary [q -1], a mark [q -2 "pure"|"impure"] when it has one, then either a
+;; a map from the qualified name to the entries of its newest definition, newest last (nil: no definition yet).
+;; A definition's note is: a boundary [q -1], a mark [q -2 "pure"|"impure"] when it has one, then either a
 ;; kind [q -2 "dyn"|"cell"|"val"] or one entry an
 ;; arity [q n rest? labels cells latent modes result] — labels the bits, cells the sorted §2.5 strings, latent a bit a
 ;; parameter index, modes a vector of 0 borrowed / 1 consumed / 2 shared, result §2.5's text. A lookup walks back from
-;; the newest and stops at q's boundary, so a redefinition never answers an older definition's arity.
+;; the newest; a boundary starts q's entries anew, so a redefinition never answers an older definition's arity.
 (def eo-table (atom nil))
-(defn eo-bucket [q] (let [n (string-length q)] (if (< n 63) n 63)))
+(defn eo-entries [t q] (let [b (get t q)] (if (nil? b) [] b)))
 (defn eo-table-push! [e]
   (let [t (deref eo-table)
-        t (if (nil? t) (loop [i 0 v []] (if (< i 64) (recur (+ i 1) (conj v [])) v)) t)
-        b (eo-bucket (nth e 0))]
-    (reset! eo-table (eo-vset t b (conj (nth t b) e)))
+        t (if (nil? t) {} t)
+        q (nth e 0)]
+    (reset! eo-table (assoc t q (if (= (nth e 1) -1) [e] (conj (eo-entries t q) e))))
     nil))
 (defn eo-sum-find [q argc]   ;; the entry of q's newest definition serving argc arguments, nil when none
   (let [t (deref eo-table)]
     (if (nil? t)
       nil
-      (let [b (nth t (eo-bucket q))]
+      (let [b (eo-entries t q)]
         (loop [i (- (count b) 1)]
           (if (< i 0)
             nil
@@ -8285,7 +8248,7 @@
   (let [t (deref eo-table)]
     (if (nil? t)
       nil
-      (let [b (nth t (eo-bucket q))]
+      (let [b (eo-entries t q)]
         (loop [i (- (count b) 1)]
           (if (< i 0)
             nil
@@ -8300,7 +8263,7 @@
   (let [t (deref eo-table)]
     (if (nil? t)
       nil
-      (let [b (nth t (eo-bucket q))]
+      (let [b (eo-entries t q)]
         (loop [i (- (count b) 1)]
           (if (< i 0)
             nil
@@ -8314,7 +8277,7 @@
   (let [t (deref eo-table)]
     (if (nil? t)
       []
-      (let [b (nth t (eo-bucket q))
+      (let [b (eo-entries t q)
             from (loop [i (- (count b) 1)]
                    (if (< i 0) 0 (let [e (nth b i)] (if (if (= (nth e 0) q) (= (nth e 1) -1) false) i (recur (- i 1))))))]
         (loop [i from out []]
@@ -11363,12 +11326,7 @@
           (if (nil? cur)
             false
             (let [want (str (if (nil? q) own q) "/" nm)
-                  ent (loop [i 0]
-                        (if (< i (form-count cur))
-                          (if (= (form-nth (form-nth cur i) 0) want)
-                            (form-nth cur i)
-                            (recur (+ i 1)))
-                          nil))]
+                  ent (f6-direct-def-ent cur want)]
               (if (or (nil? ent) (not (or (nil? q) (= q own))))
                 false
                 (let [form (form-nth ent 1)
@@ -11487,13 +11445,7 @@
 (defn f6u-def-ent [qname]
   ;; the agg-defs entry [qname form flags] of a qualified name, or nil
   (let [defs (deref agg-defs)]
-    (if (nil? defs)
-      nil
-      (loop [i 0]
-        (if (< i (form-count defs))
-          (let [e (form-nth defs i)]
-            (if (= (form-nth e 0) qname) e (recur (+ i 1))))
-          nil)))))
+    (if (nil? defs) nil (f6-direct-def-ent defs qname))))
 
 (defn f6u-transient-init? [init locals ns]
   ;; the merge accumulator's written seed: (transient {}) or (transient []) — a fresh
@@ -12145,22 +12097,15 @@
 ;; refuses it); noted again with the same printed form it is kept — the same
 ;; discipline as f1-verdict!, one level up.
 (def agg-defs (atom nil))
+;; q -> its entry's place in agg-defs; an entry never moves (a name noted twice is rewritten where it stands)
+(def agg-def-ix (atom {}))
 
 ;; the generated names (<step>__agg / <step>__aggcap / <merge>__aggmerge)
 ;; already emitted in this process: a unit's later forms must not re-emit one
 (def agg-emitted (atom nil))
 
-(defn agg-verdict-of [q]
-  (let [vs (deref f1-verdicts)]
-    (if (nil? vs)
-      nil
-      (let [n (form-count vs)]
-        (loop [i 0]
-          (if (< i n)
-            (if (= (form-nth (form-nth vs i) 0) q)
-              (form-nth (form-nth vs i) 1)
-              (recur (+ i 1)))
-            nil))))))
+(defn agg-verdict-of [q]   ;; the first verdict noted for q, nil when none
+  (let [e (get (deref f1-verdicts) q)] (if (nil? e) nil (nth e 0))))
 
 ;; THE STAGE'S PRIMITIVE HINTS (O6.2's F5-site case, vanilla speed unit, 2026-11-10): does a call of the fn this def
 ;; makes convert, by the two readers vs-fn-arity applies — a fixed param's own ^long / ^double (num-param-conv:
@@ -12338,29 +12283,16 @@
                            nil)
                     q (str (vs.analyzer-scope/nsc-name ns) "/" nm)
                     cur (deref agg-defs)
-                    old (if (nil? cur)
-                          nil
-                          (loop [i 0]
-                            (if (< i (form-count cur))
-                              (if (= (form-nth (form-nth cur i) 0) q)
-                                (form-nth cur i)
-                                (recur (+ i 1)))
-                              nil)))]
+                    old (if (nil? cur) nil (f6-direct-def-ent cur q))]
                 (cond
                   (nil? old)
-                  (do (reset! agg-defs
-                          (make-vector (reader-accum-push (if (nil? cur)
-                                                            (reader-accum-new)
-                                                            (f1-acc-from cur 0
-                                                                         (form-count cur)))
-                                                          (make-vector (accumulator-5 q form
-                                                                         (agg-flags hn
-                                                                           nmf
-                                                                           attr
-                                                                           form
-                                                                           ns)
-                                                                         (agg-verdict-of q)
-                                                                         (agg-census-text form))))))
+                  (do (reset! agg-def-ix (assoc (deref agg-def-ix) q (if (nil? cur) 0 (form-count cur))))
+                      (reset! agg-defs
+                              (agg-vec-append cur
+                                              (make-vector (accumulator-5 q form
+                                                                          (agg-flags hn nmf attr form ns)
+                                                                          (agg-verdict-of q)
+                                                                          (agg-census-text form)))))
                       (reset! agg-def-epochs
                               (agg-vec-append (deref agg-def-epochs)
                                               (make-vector (accumulator-2 q (deref agg-mark-epoch))))))
@@ -12377,24 +12309,8 @@
                   (agg-defn-expansion? (form-nth old 1) form) nil
                   :else
                   (reset! agg-defs
-                          (make-vector (loop [i 0
-                                              a (reader-accum-new)]
-                                         (if (< i (form-count cur))
-                                           (recur (+ i 1)
-                                                  (reader-accum-push a
-                                                                     (if
-                                                                       (= (form-nth
-                                                                            (form-nth
-                                                                              cur
-                                                                              i)
-                                                                            0) q)
-                                                                       (make-vector
-                                                                         (accumulator-4 q
-                                                                           nil
-                                                                           [:twice-defined]
-                                                                           "unknown"))
-                                                                       (form-nth cur i))))
-                                           a))))))
+                          (assoc cur (get (deref agg-def-ix) q)
+                                 (make-vector (accumulator-4 q nil [:twice-defined] "unknown"))))))
               nil))
           nil))
       nil)
@@ -12770,11 +12686,7 @@
   (let [s0 (deref agg-shifts)
         s (if (nil? s0) (make-vector (reader-accum-new)) s0)]
     (if (if (f1-on?) false (agg-has-redefs? form))
-      (let [n (form-count s)]
-        (make-vector (reader-accum-push (loop [i 0
-                                               a (reader-accum-new)]
-                                          (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth s i))) a))
-                                        (make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/") 2147483647)))))
+      (agg-vec-append s (make-vector (accumulator-2 (str (vs.analyzer-scope/nsc-name ns) "/") 2147483647)))
       s)))
 ;; F6 P-B (W8 §4.2): the first unfused rt-reduce-headed subform of a walked form, offered
 ;; to vs.macros/f6-walk-top; on acceptance it is substituted and f6-s1-top proceeds on the
@@ -12980,12 +12892,11 @@
     (f1-core-head? (form-nth x 0) nm (form-nth cx 0) (form-nth cx 5))
     false))
 
-(defn f6-direct-def-ent [defs qname]
-  (loop [i 0]
-    (if (< i (form-count defs))
-      (let [e (form-nth defs i)]
-        (if (= (form-nth e 0) qname) e (recur (+ i 1))))
-      nil)))
+(defn f6-direct-def-ent [defs qname]   ;; defs: agg-defs as it is, or as it was when a walk began (its places are the same)
+  (let [p (get (deref agg-def-ix) qname)]
+    (if (nil? p)
+      nil
+      (if (< p (form-count defs)) (form-nth defs p) nil))))
 
 (defn f6-direct-flag? [flags kw]
   (loop [i 0]
@@ -15230,33 +15141,27 @@
         v)
       m)))
 (defn f6-fwd-on? [] (> (f6-fwd-read) 1))
-;; the open unit's edge table: a list form of [qualified-name kind count] vectors — kind "def" /
-;; "defn" (definition events), "rebind", "fold", "read" — the mx-table idiom of f1-verdicts
+;; the open unit's edge table: qualified name -> its counts by kind (f6-fwd-kind) — "def" / "defn" (definition
+;; events), "rebind", "fold", "read" — and its plain defs in the order they came (the discharge's)
 (def f6-fwd-unit (atom nil))
 (def f6-fwd-table (atom nil))
-;; the proved names, a list form of qualified names (the F6 door's read)
-(def f6-fwd-verdicts (atom nil))
+(def f6-fwd-order (atom nil))
+;; the proved names -> true (the F6 door's read)
+(def f6-fwd-verdicts (atom {}))
 ;; A1 (W7 §6): the recorded init forms of plain defs, and the proved split-lines/slurp
 ;; chains ([lines-q text-q] pairs) — records only; the door reads verdicts as before.
-(def f6-fwd-forms (atom nil))
+(def f6-fwd-forms (atom nil))      ;; [q init] in the order they came
+(def f6-fwd-form-ix (atom nil))    ;; q -> the init form of its first
 (def f6-fwd-chains (atom nil))
 (defn f6-fwd-forms-put! [q init]
-  (reset! f6-fwd-forms
-          (make-list (reader-accum-push (if (nil? (deref f6-fwd-forms))
-                                          (reader-accum-new)
-                                          (f1-acc-from (deref f6-fwd-forms) 0 (form-count (deref f6-fwd-forms))))
-                                        (make-vector (accumulator-2 q init)))))
-  nil)
+  (let [ix (if (nil? (deref f6-fwd-form-ix)) {} (deref f6-fwd-form-ix))]
+    (reset! f6-fwd-forms (agg-vec-append (deref f6-fwd-forms) (make-vector (accumulator-2 q init))))
+    (if (nil? (get ix q)) (reset! f6-fwd-form-ix (assoc ix q [init])) nil)
+    nil))
 (defn f6-fwd-forms-get [q]
-  (let [cur (deref f6-fwd-forms)]
-    (if (nil? cur)
-      nil
-      (loop [i 0]
-        (if (< i (form-count cur))
-          (if (= (form-nth (form-nth cur i) 0) q)
-            (form-nth (form-nth cur i) 1)
-            (recur (+ i 1)))
-          nil)))))
+  (let [ix (deref f6-fwd-form-ix)
+        e (if (nil? ix) nil (get ix q))]
+    (if (nil? e) nil (nth e 0))))
 (defn f6-fwd-count-sym [form sym]
   ;; occurrences of the bare symbol named sym in form, skipping quote heads (the
   ;; discharge's dedicated scan of one def's init form)
@@ -15291,59 +15196,28 @@
         (= (reader-symbol-name h) nm)
         false))
     false))
+(defn f6-fwd-kind [kind]
+  (cond (= kind "def") 0 (= kind "defn") 1 (= kind "rebind") 2 (= kind "fold") 3 :else 4))
 (defn f6-fwd-count [q kind]
-  (let [cur (deref f6-fwd-table)]
-    (if (nil? cur)
-      0
-      (let [n (form-count cur)]
-        (loop [i 0]
-          (if (< i n)
-            (let [e (form-nth cur i)]
-              (if (and (= (form-nth e 0) q) (= (form-nth e 1) kind)) (form-nth e 2) (recur (+ i 1))))
-            0))))))
-(defn f6-fwd-bump! [q kind]
   (let [cur (deref f6-fwd-table)
-        n (if (nil? cur) 0 (form-count cur))
-        hit (loop [i 0]
-              (if (< i n)
-                (let [e (form-nth cur i)]
-                  (if (and (= (form-nth e 0) q) (= (form-nth e 1) kind)) i (recur (+ i 1))))
-                nil))]
-    (reset! f6-fwd-table
-            (make-list
-              (loop [i 0 a (reader-accum-new)]
-                (if (< i n)
-                  (let [e (form-nth cur i)]
-                    (recur (+ i 1)
-                           (reader-accum-push a (if (= i hit)
-                                                  (make-vector (accumulator-3 (form-nth e 0) (form-nth e 1) (+ (form-nth e 2) 1)))
-                                                  e))))
-                  (if (nil? hit) (reader-accum-push a (make-vector (accumulator-3 q kind 1))) a)))))
+        e (if (nil? cur) nil (get cur q))]
+    (if (nil? e) 0 (nth e (f6-fwd-kind kind)))))
+(defn f6-fwd-bump! [q kind]
+  (let [cur (if (nil? (deref f6-fwd-table)) {} (deref f6-fwd-table))
+        e (get cur q)
+        e (if (nil? e) [0 0 0 0 0] e)
+        k (f6-fwd-kind kind)]
+    (if (if (= k 0) (= (nth e 0) 0) false) (reset! f6-fwd-order (agg-vec-append (deref f6-fwd-order) q)) nil)
+    (reset! f6-fwd-table (assoc cur q (assoc e k (+ (nth e k) 1))))
     nil))
 (defn f6-fwd-def? [q]
   (> (+ (f6-fwd-count q "def") (f6-fwd-count q "defn")) 0))
 (defn f6-fwd-unprove! [q]
-  (let [cur (deref f6-fwd-verdicts)]
-    (if (nil? cur)
-      nil
-      (let [n (form-count cur)]
-        (reset! f6-fwd-verdicts
-                (make-list (loop [i 0 a (reader-accum-new)]
-                             (if (< i n)
-                               (recur (+ i 1) (if (= (form-nth cur i) q) a (reader-accum-push a (form-nth cur i))))
-                               a))))
-        nil)))
+  (if (nil? (get (deref f6-fwd-verdicts) q)) nil (reset! f6-fwd-verdicts (dissoc (deref f6-fwd-verdicts) q)))
   ;; A1: a struck name also drops its recorded init form and any chain pair naming it.
-  (let [forms (deref f6-fwd-forms)]
-    (if (nil? forms)
-      nil
-      (let [n (form-count forms)]
-        (reset! f6-fwd-forms
-                (make-list (loop [i 0 a (reader-accum-new)]
-                             (if (< i n)
-                               (recur (+ i 1) (if (= (form-nth (form-nth forms i) 0) q) a (reader-accum-push a (form-nth forms i))))
-                               a))))
-        nil)))
+  ;; (f6-fwd-forms keeps its entry: the chain step reads the entries of proved names only)
+  (let [ix (deref f6-fwd-form-ix)]
+    (if (if (nil? ix) true (nil? (get ix q))) nil (reset! f6-fwd-form-ix (dissoc ix q))))
   (let [chains (deref f6-fwd-chains)]
     (if (nil? chains)
       nil
@@ -15358,26 +15232,19 @@
   (let [uns (deref f6-fwd-unit)]
     (if (nil? uns)
       nil
-      (let [cur (deref f6-fwd-table)
-            n (if (nil? cur) 0 (form-count cur))]
+      (let [cur (deref f6-fwd-order)
+            n (if (nil? cur) 0 (count cur))]
         (loop [i 0]
           (if (< i n)
-            (let [e (form-nth cur i)
-                  q (form-nth e 0)]
-              (if (= (form-nth e 1) "def")
-                (if (and (= (f6-fwd-count q "def") 1)
-                         (= (f6-fwd-count q "defn") 0)
-                         (= (f6-fwd-count q "rebind") 0)
-                         (> (f6-fwd-count q "fold") 0)
-                         (= (f6-fwd-count q "read") (f6-fwd-count q "fold")))
-                  (do (reset! f6-fwd-verdicts
-                              (make-list (reader-accum-push (if (nil? (deref f6-fwd-verdicts))
-                                                              (reader-accum-new)
-                                                              (f1-acc-from (deref f6-fwd-verdicts) 0 (form-count (deref f6-fwd-verdicts))))
-                                                             q)))
-                      (if (= (f6-fwd-read) 3) (println "F6-FWD" q) nil))
-                  (f6-fwd-unprove! q))
-                nil)
+            (let [q (nth cur i)]
+              (if (and (= (f6-fwd-count q "def") 1)
+                       (= (f6-fwd-count q "defn") 0)
+                       (= (f6-fwd-count q "rebind") 0)
+                       (> (f6-fwd-count q "fold") 0)
+                       (= (f6-fwd-count q "read") (f6-fwd-count q "fold")))
+                (do (reset! f6-fwd-verdicts (assoc (deref f6-fwd-verdicts) q true))
+                    (if (= (f6-fwd-read) 3) (println "F6-FWD" q) nil))
+                (f6-fwd-unprove! q))
               (recur (+ i 1)))
             nil))
         ;; A1 (W7 §6): a proved def whose init is (split-lines t) chains to t when t is a
@@ -15387,13 +15254,7 @@
         (let [forms (deref f6-fwd-forms)
               nf (if (nil? forms) 0 (form-count forms))
               verdicts (deref f6-fwd-verdicts)
-              in-verdicts (fn [q]
-                            (if (nil? verdicts)
-                              false
-                              (loop [vi 0]
-                                (if (< vi (form-count verdicts))
-                                  (if (= (form-nth verdicts vi) q) true (recur (+ vi 1)))
-                                  false))))]
+              in-verdicts (fn [q] (if (nil? (get verdicts q)) false true))]
           (loop [j 0]
             (if (< j nf)
               (let [e (form-nth forms j)
@@ -15416,8 +15277,7 @@
                              (= (f6-fwd-count-sym init (reader-symbol-name t)) 1)
                              (f6-fwd-head-name? tinit "slurp")
                              (if (nil? th) false (if (reader-symbol? th) (or (nil? (reader-symbol-ns th)) (f1-core-ns-name? (reader-symbol-ns th))) false)))
-                      (do (reset! f6-fwd-verdicts
-                                  (make-list (reader-accum-push (f1-acc-from (deref f6-fwd-verdicts) 0 (form-count (deref f6-fwd-verdicts))) tq)))
+                      (do (reset! f6-fwd-verdicts (assoc (deref f6-fwd-verdicts) tq true))
                           (reset! f6-fwd-chains
                                   (make-list (reader-accum-push (if (nil? (deref f6-fwd-chains))
                                                                   (reader-accum-new)
@@ -15430,7 +15290,9 @@
               nil))
           nil)
         (reset! f6-fwd-forms nil)
+        (reset! f6-fwd-form-ix nil)
         (reset! f6-fwd-table nil)
+        (reset! f6-fwd-order nil)
         (reset! f6-fwd-unit nil)
         nil))))
 ;; one traversal of a form: F1 sites are recognised exactly as f1-walk recognises them (same skip
@@ -18311,51 +18173,28 @@
 ;; flags a vector holding :twice-defined when a name is noted again with a different
 ;; form (recognition refuses it); noted again with the same printed form it is kept.
 ;; The same discipline as agg-defs, one registry over.
-(def ksr-defs (atom nil))
+(def ksr-defs (atom {}))   ;; q -> its entry
 
 ;; the registry key for a name in a namespace: the analyzer's one construction
 ;; ((vs.analyzer-scope/nsc-name ns) — the ns argument is the namespace object,
 (defn ksr-qname [ns nm]
   (str (vs.analyzer-scope/nsc-name ns) "/" nm))
 
-(defn ksr-def-entry [q]
-  (let [cur (deref ksr-defs)]
-    (if (nil? cur)
-      nil
-      (loop [i 0]
-        (if (< i (form-count cur))
-          (if (= (form-nth (form-nth cur i) 0) q)
-            (form-nth cur i)
-            (recur (+ i 1)))
-          nil)))))
+(defn ksr-def-entry [q] (get (deref ksr-defs) q))
 
 ;; step (3): the unit's noted defrecords: [qname ctor-qname fields] entries in
 ;; note order — fields a vector of the record's field keywords in defrecord
 ;; order, or nil when the name is re-noted with different fields (recognition
 ;; refuses it). The same discipline as ksr-defs, one registry over.
-(def ksr-recs (atom nil))
+(def ksr-recs (atom {}))   ;; q -> its entry
+(def ksr-ctors (atom {}))   ;; the constructor's qname -> the entry
 
-(defn ksr-rec-entry [q]
-  (let [cur (deref ksr-recs)]
-    (if (nil? cur)
-      nil
-      (loop [i 0]
-        (if (< i (form-count cur))
-          (if (= (form-nth (form-nth cur i) 0) q)
-            (form-nth cur i)
-            (recur (+ i 1)))
-          nil)))))
+(defn ksr-rec-entry [q] (get (deref ksr-recs) q))
 
-(defn ksr-rec-by-ctor [cq]
-  (let [cur (deref ksr-recs)]
-    (if (nil? cur)
-      nil
-      (loop [i 0]
-        (if (< i (form-count cur))
-          (if (= (form-nth (form-nth cur i) 1) cq)
-            (form-nth cur i)
-            (recur (+ i 1)))
-          nil)))))
+(defn ksr-rec-by-ctor [cq] (get (deref ksr-ctors) cq))
+(defn ksr-rec-put! [q cq e]
+  (reset! ksr-recs (assoc (deref ksr-recs) q e))
+  (reset! ksr-ctors (assoc (deref ksr-ctors) cq e)))
 
 (defn ksr-note-record! [form ns nm]
   (let [fv (if (> (form-count form) 2) (form-nth form 2) nil)]
@@ -18373,27 +18212,13 @@
           nil
           (let [q (ksr-qname ns nm)
                 cq (ksr-qname ns (str "->" nm))
-                cur (deref ksr-recs)
                 old (ksr-rec-entry q)]
             (cond
               (nil? old)
-              (reset! ksr-recs
-                      (make-vector (reader-accum-push (if (nil? cur)
-                                                        (reader-accum-new)
-                                                        (f1-acc-from cur 0 (form-count cur)))
-                                                      (make-vector (accumulator-3 q cq fields)))))
+              (ksr-rec-put! q cq (make-vector (accumulator-3 q cq fields)))
               (mx= (form-nth old 2) fields) nil
               :else
-              (reset! ksr-recs
-                      (make-vector (loop [i 0
-                                          a (reader-accum-new)]
-                                     (if (< i (form-count cur))
-                                       (recur (+ i 1)
-                                              (reader-accum-push a
-                                                                 (if (= (form-nth (form-nth cur i) 0) q)
-                                                                   (make-vector (accumulator-3 q cq nil))
-                                                                   (form-nth cur i))))
-                                       a))))))))
+              (ksr-rec-put! q cq (make-vector (accumulator-3 q cq nil)))))))
       nil)))
 
 ;; a loop binding vector holding a literal-map init (a step-(2) candidate)?
@@ -18419,15 +18244,11 @@
               (ksr-note-record! form ns nm)
               (if (or (= hn "defn") (= hn "defn-") (= hn "def"))
               (let [q (ksr-qname ns nm)
-                    cur (deref ksr-defs)
                     old (ksr-def-entry q)]
                 (cond
                   (nil? old)
                   (reset! ksr-defs
-                          (make-vector (reader-accum-push (if (nil? cur)
-                                                            (reader-accum-new)
-                                                            (f1-acc-from cur 0 (form-count cur)))
-                                                          (make-vector (accumulator-3 q form (make-vector (reader-accum-new)))))))
+                          (assoc (deref ksr-defs) q (make-vector (accumulator-3 q form (make-vector (reader-accum-new))))))
                   ;; the walk's own rewrite of this def, re-analyzed while the walk is
                   ;; busy, is not a second definition (agg-note-def!'s rule)
                   (if (deref auto-walk-busy) true false) nil
@@ -18445,15 +18266,8 @@
                       false)) nil
                   :else
                   (reset! ksr-defs
-                          (make-vector (loop [i 0
-                                              a (reader-accum-new)]
-                                         (if (< i (form-count cur))
-                                           (recur (+ i 1)
-                                                  (reader-accum-push a
-                                                                     (if (= (form-nth (form-nth cur i) 0) q)
-                                                                       (make-vector (accumulator-3 q nil (make-vector (accumulator-1 :twice-defined))))
-                                                                       (form-nth cur i))))
-                                           a))))))
+                          (assoc (deref ksr-defs) q
+                                 (make-vector (accumulator-3 q nil (make-vector (accumulator-1 :twice-defined))))))))
               nil)))
           nil))
       nil)
@@ -25080,8 +24894,28 @@
 ;; UP1 C3 adds clojure.string's upper-case lower-case trim blank? starts-with? ends-with? includes? replace: core.vs's
 ;; char rows (family LIBS: Character.toUpperCase / isWhitespace over chars, any object through toString, replace's
 ;; empty match at every char) where the byte rows map ASCII only and refuse a keyword
+;; THE SWITCH {:vs/user-values true} (unit N, temporary: it goes with the marker, UN-one-number-system.md §2.6a): a
+;; namespace marked {:vs/lang true} that also carries it takes a user namespace's VALUES — text by characters, number
+;; literals of their classes, the num-* arithmetic, charAt / substring / indexOf / lastIndexOf: everything that asks
+;; text-chars-ns? — and keeps the marker's other rules (no def metadata, declares that make no var, the arity check,
+;; gd-site?). MEASURED before (2026-12-25): dropping the whole marker from jit_wasm.vs, backend.vs and runtime_abi.vs
+;; gave their 1,982 definitions a metadata module each (1,401,823 bytes in all, run at start) and took their cost lines
+(defn user-values-ns? [ns]
+  (let [m (vs.analyzer-scope/nsc-meta ns)]
+    (if (nil? m)
+      false
+      (if (form-map? m)
+        (loop [i 0]
+          (if (< (+ i 1) (form-count m))
+            (let [k (form-nth m i)]
+              (if (and (reader-keyword? k) (= (.-name k) "user-values") (= (vs.reader/keyword-ns k) "vs")
+                       (= (form-nth m (+ i 1)) true))
+                true
+                (recur (+ i 2))))
+            false))
+        false))))
 (defn text-chars-ns? [ns]
-  (not (vs.analyzer-scope/nsc-lang? ns)))
+  (if (vs.analyzer-scope/nsc-lang? ns) (user-values-ns? ns) true))
 (defn text-full-name [ns full]
   (let [t (cond (= full "clojure.string/index-of") "vs.core/char-index-of"
                 (= full "clojure.string/last-index-of") "vs.core/char-last-index-of"
@@ -25431,14 +25265,14 @@
             (vs-analyze (make-list (accumulator-2 (reader-symbol "coll?") t)) scope ns opts)
             (vs-analyze (make-list (__vs-jsConcat (accumulator-2 (reader-symbol m) t) (form-slice form 2))) scope ns opts)
             (java-invoke-node m form scope ns opts))
-          (and (= m "charAt") (= (form-count form) 3) (not (vs.analyzer-scope/nsc-lang? ns)))
+          (and (= m "charAt") (= (form-count form) 3) (text-chars-ns? ns))
           ;; a String's charAt is a CHAR (UP1 A1 — Clojure's `(.charAt s i)` is a Character): the char at index i as
           ;; core `nth` reads a string (out of range throws, as Java's charAt does); the host leg answers a one-byte
           ;; string, which the language's own `vs.` namespaces keep (no lowering there)
           (make-call-node (make-var-node (__vs-internId "nth") "nth")
                           (form-vec (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                        (vs-analyze-child (form-nth form 2) scope ns opts 2))))
-          (and (= m "substring") (or (= (form-count form) 3) (= (form-count form) 4)) (not (vs.analyzer-scope/nsc-lang? ns)))
+          (and (= m "substring") (or (= (form-count form) 3) (= (form-count form) 4)) (text-chars-ns? ns))
           ;; a String's substring is the JDK's (UP1 host-surface, c6283): char indexes, and a bounds fault throws
           ;; StringIndexOutOfBoundsException — vs.core/char-subs's contract. The host leg's sub1/sub2 clamp (JS
           ;; semantics) and stay for the language's own namespaces, whose code is written against the builder's
@@ -25450,7 +25284,7 @@
                                       (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                                              (vs-analyze-child (form-nth form 2) scope ns opts 2))
                                                          (vs-analyze-child (form-nth form 3) scope ns opts 3)))))
-          (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3) (not (vs.analyzer-scope/nsc-lang? ns)))
+          (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3) (text-chars-ns? ns))
           ;; THESE STRING ARMS (charAt, substring, indexOf / lastIndexOf) ARE A USER NAMESPACE'S (A1's rule, by the marker:
           ;; L10): a language namespace keeps the host leg's bytes, which its subs / count read. MEASURED before
           ;; (2026-12-04, the suite at 35c8fc3e0f6): js.String — {:vs/lang true}, not named vs., so java-lowering? held —
@@ -26865,7 +26699,8 @@
 ;; loads nothing refuses the call, named. THE MACRO EVALUATOR, which interpreted the arities instead, is deleted
 ;; (U2.5, D3-35: G3, one compiler).
 
-(def mx-table (atom nil))      ;; the user macros: a list form of (qname arities) entries, the newest last
+(def mx-table (atom {}))       ;; the user macros: qname -> the arities of its newest defmacro
+(def mx-table-nss (atom {}))   ;; each namespace a macro of the table is in -> true
 (def mx-gensym-n (atom 0))     ;; the counter `gensym` and the auto-gensyms number from
 
 (def mx-gensym-tag (atom ""))  ;; the top-level form's tag, mx-gensym-form!'s
@@ -26947,23 +26782,12 @@
 ;; interns a template def's name as the template is processed, so the var exists — unbound —
 ;; when a macro body's resolve asks after it (c0174). A later real def registers in
 ;; mx-fn-table as always; the scan finds that entry first and this set is never consulted.
-(def mx-interned-names (atom nil))
-(defn mx-interned? [qname]
-  (let [cur (deref mx-interned-names)]
-    (if (nil? cur)
-      false
-      (loop [i 0]
-        (if (< i (form-count cur))
-          (if (= (form-nth cur i) qname) true (recur (+ i 1)))
-          false)))))
+(def mx-interned-names (atom {}))   ;; q -> true
+(defn mx-interned? [qname] (if (nil? (get (deref mx-interned-names) qname)) false true))
 (defn mx-intern! [qname]
   (if (mx-interned? qname)
     nil
-    (do (reset! mx-interned-names
-                (make-list (reader-accum-push (if (nil? (deref mx-interned-names))
-                                                (reader-accum-new)
-                                                (mx-acc-from (deref mx-interned-names) 0 (form-count (deref mx-interned-names))))
-                                              qname)))
+    (do (reset! mx-interned-names (assoc (deref mx-interned-names) qname true))
         nil)))
 
 ;; ── names: a core fn's, by its bare or clojure.core-qualified spelling ──
@@ -26976,19 +26800,12 @@
 ;; own fn, loaded into the running compiler (THE MACRO THROUGH ITS VAR, below); the table names which names are macros,
 ;; and which definition of each the analyzer has seen, so a fn still loaded from an older definition is never called.
 (defn mx-lookup [qname]                           ;; the arities of the defmacro of qname this compile analyzed (the newest), else nil
-  (let [cur (deref mx-table)]
-    (if (nil? cur)
-      nil
-      (loop [i (- (form-count cur) 1)]
-        (if (< i 0) nil (let [e (form-nth cur i)] (if (= (form-nth e 0) qname) (form-nth e 1) (recur (- i 1)))))))))
+  (get (deref mx-table) qname))
 (defn mx-register! [qname arities]
   (if (special-form-name? (substring-from qname (+ (str-last-slash qname) 1))) (reset! mx-special-macro? true) nil)
-  (let [cur (deref mx-table)
-        a (if (nil? cur)
-            (reader-accum-new)
-            (mx-acc-from cur 0 (form-count cur)))]
-    (reset! mx-table (make-list (reader-accum-push a (mx-args2 qname arities))))
-    nil))
+  (reset! mx-table (assoc (deref mx-table) qname arities))
+  (reset! mx-table-nss (assoc (deref mx-table-nss) (subs qname 0 (vs.core/rt-str-find qname "/" 0)) true))
+  nil)
 ;; ── THE MACRO IS THE VAR (Clojure's Compiler.isMacro, 1.12.0 :7427-7442; the macro lane, 2026-11-17) ──
 ;; A call's head is a macro when the Var it resolves to says so: its metadata's :macro (Var.isMacro) — the flag
 ;; `defmacro` gives its var (vs-analyze-defmacro: the def's metadata), any def of the var replaces (a `defn` over a
@@ -27153,13 +26970,7 @@
       (= h "hash-set") (= h "sorted-map") (= h "sorted-set") (= h "vector") (= h "list") (= h "set") (= h "vec")
       (= h "quote")))
 ;; has this compile analyzed a defmacro of namespace nsn (mx-table's qnames)?
-(defn ses-ns-has-macro? [nsn]
-  (let [cur (deref mx-table)
-        pre (str nsn "/")]
-    (if (nil? cur)
-      false
-      (loop [i (- (form-count cur) 1)]
-        (if (< i 0) false (if (string-starts-with? (form-nth (form-nth cur i) 0) pre) true (recur (- i 1))))))))
+(defn ses-ns-has-macro? [nsn] (if (nil? (get (deref mx-table-nss) nsn)) false true))
 ;; THE PROGRAM'S FILE WORK (ses-load-now?'s one opt-out from Clojure's load rule): the names of the value defs left
 ;; unloaded because their init reads a file — the 1BRC shape (def text (slurp f)) · (def lines (split-lines text)) ·
 ;; (def stats (reduce … lines)), whose load ran the whole fold inside the compile (19+ minutes, the cohost program)
@@ -28239,29 +28050,14 @@
 
 (declare lu-use lu-tail-fresh? lu-push lu-has-recur?)
 
-(def lu-fresh (atom nil))
-;; the latest def of q decides: q pushed for a def with the bit, "!q" for a later one without it
-(defn lu-fresh-name? [q]
-  (let [a @lu-fresh]
-    (if (nil? a)
-      false
-      (let [nq (str "!" q)]
-        (loop [i (- (js-length a) 1)]
-          (if (< i 0)
-            false
-            (let [e (js-nth a i)]
-              (cond
-                (= e q) true
-                (= e nq) false
-                :else (recur (- i 1))))))))))
+(def lu-fresh (atom {}))
+;; the latest def of q decides: q -> true for a def with the bit, false for a later one without it
+(defn lu-fresh-name? [q] (= true (get (deref lu-fresh) q)))
 ;; a callee whose call answers a fresh value: L21's own bit (lu-fresh-name?), or unit 3's summary result :fresh (U3
 ;; step 6) — a corpus callee's only (vs.*), as C4 reads: a session redefines user defs and never re-frames an installed
 ;; dependent (U3 §7 Q2). lu-note-def! reads the bit alone
 (defn lu-fresh-callee? [q] (or (lu-fresh-name? q) (if (starts-with q "vs.") (eo-fresh-result? q) false)))
-(defn lu-add-fresh! [s]
-  (if (nil? @lu-fresh) (reset! lu-fresh (reader-accum-new)) nil)
-  (reader-accum-push @lu-fresh s)
-  nil)
+(defn lu-add-fresh! [q bit] (reset! lu-fresh (assoc (deref lu-fresh) q bit)) nil)
 
 (defn lu-max [a b] (if (> a b) a b))
 (defn lu-x? [f x] (and (reader-symbol? f) (nil? (reader-symbol-ns f)) (= (reader-symbol-name f) x)))
@@ -28409,32 +28205,20 @@
 ;;      param in a tail (the callee's value), an argument to any fn without a note, a rebinding, a use inside a fn or a
 ;;      lazy or unknown macro is an escape, as in A1. The summary is of the analyzed source: calls link directly (A3's
 ;;      premise), so the callee a compiled caller reaches is the one summarized.
-(def lu-noret (atom nil))
+(def lu-noret (atom {}))   ;; q -> {"<arity>#<parameter>" true} of its newest definition
 
 (def lu-encl (atom nil))
 
-(defn lu-noret-key [q a i]
-  (str q "#" a "#" i))
+(defn lu-noret-key [a i] (str a "#" i))
 
 (defn lu-noret? [q a i]
-  (let [s @lu-noret]
-    (if (nil? s)
-      false
-      (let [k (lu-noret-key q a i)
-            nq (str "!" q)]
-        (loop [j (- (js-length s) 1)]
-          (if (< j 0)
-            false
-            (let [e (js-nth s j)]
-              (cond
-                (= e k) true
-                (= e nq) false
-                :else (recur (- j 1))))))))))
+  (let [s (get (deref lu-noret) q)]
+    (if (nil? s) false (= true (get s (lu-noret-key a i))))))
 
-(defn lu-noret-push! [e]
-  (if (nil? @lu-noret) (reset! lu-noret (reader-accum-new)) nil)
-  (reader-accum-push @lu-noret e)
-  nil)
+(defn lu-noret-push! [q k]
+  (let [m (deref lu-noret) s (get m q)]
+    (reset! lu-noret (assoc m q (assoc (if (nil? s) {} s) k true)))
+    nil))
 
 ;; the notes of one fixed arity: params vector pv, its body f[from…] (the last form its tail)
 (defn lu-arity-notes! [q pv f from ns scope]
@@ -28465,13 +28249,13 @@
                                          (lu-use (form-nth f j) x ns scope
                                                  (= j (- n 1)) nil)))
                           u))]
-                (if (< u 2) (lu-noret-push! (lu-noret-key q m i)) nil))
+                (if (< u 2) (lu-noret-push! q (lu-noret-key m i)) nil))
               nil)
             (recur (+ i 1)))
           nil)))))
 
 (defn lu-note-noret! [q init ns scope]
-  (if (nil? @lu-noret) nil (lu-noret-push! (str "!" q)))
+  (if (nil? (get (deref lu-noret) q)) nil (reset! lu-noret (assoc (deref lu-noret) q {})))
   (if (and (form-list? init) (fn-form? init))
     (let [n (form-count init)
           i0 (if (and (> n 1) (reader-symbol? (form-nth init 1))) 2 1)]
@@ -28495,8 +28279,8 @@
 
 (defn lu-note-def! [qualified init ns scope]
   (if (and (form-list? init) (fn-form? init) (lu-fn-fresh? init qualified ns scope) (lu-tails-unshadowed? init init))
-    (lu-add-fresh! qualified)
-    (if (lu-fresh-name? qualified) (lu-add-fresh! (str "!" qualified)) nil))
+    (lu-add-fresh! qualified true)
+    (if (lu-fresh-name? qualified) (lu-add-fresh! qualified false) nil))
   (lu-note-noret! qualified init ns scope))
 
 ;; ── the use classifier: 0 no use, 1 reads only, 2 an escape. lp: nil (a let), or a loop position p — a recur's

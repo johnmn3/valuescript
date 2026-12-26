@@ -28262,6 +28262,13 @@
          ;; A non-string on either side, a word past the slab included, still takes the ladder as before.
          (wasm/set! top (wasm/- (wasm/shl (wasm/memory-size) 16) 8))
          (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a top))
+           ;; THE NUMBER FRONT DOOR (2026-12-25): two INT32 boxes are equal as their values are, in both strict modes — the
+           ;; answer $eq_raw and $n_equal give at the ladder's end. MEASURED before, on a full replay of usermanager's
+           ;; compile: 69 s of 298 inside prog:values-equal, which climbed the whole ladder for two boxed typekeys
+           (wasm/when (wasm/= (wasm/i32-load a) -791621423)
+             (wasm/when (wasm/bit-and (wasm/>=u b 65536) (wasm/<u b top))
+               (wasm/when (wasm/= (wasm/i32-load b) -791621423)
+                 (wasm/return (wasm/= (wasm/i32-load a :offset 16) (wasm/i32-load b :offset 16))))))
            (wasm/when (kernel/string_is_string a)
              (wasm/when (wasm/<u b 65536) (wasm/return 0))
              (wasm/when (wasm/<u b top)
@@ -28367,14 +28374,31 @@
      ;; = / not= of a deftype instance on either side: its own IPersistentCollection equiv (else its equals) through
      ;; vs.interop's hook " vs-jequiv" (nil: no such method, the structural equality below) — Util.equiv. MEASURED before
      ;; (2026-11-18, the landed pair 80bd638cb): (= h {:a 1 :b 2}) of a map deftype whose equiv compares its map false
+     ;; THE STRING FRONT DOOR of the two (2026-12-25): two strings are `=` by their text, as $eqv_m's own door answers it, and
+     ;; neither is a deftype instance, so the two jdt_p tests are not asked. Before, each `(= name x)` of a fast-mode
+     ;; namespace paid both ahead of the text compare, which values-equal (the {:vs/lang true} namespaces' `=`) never did.
+     ;; -1: not two strings
+     (wasm/defn- str2_eq [a b]
+       (wasm/let [top 0]
+         (wasm/when (wasm/bit-or (wasm/<u a 65536) (wasm/<u b 65536)) (wasm/return -1))
+         (wasm/set! top (wasm/- (wasm/shl (wasm/memory-size) 16) 8))
+         (wasm/when (wasm/bit-or (wasm/>=u a top) (wasm/>=u b top)) (wasm/return -1))
+         (wasm/when (wasm/zero? (kernel/string_is_string a)) (wasm/return -1))
+         (wasm/when (wasm/zero? (kernel/string_is_string b)) (wasm/return -1))
+         (wasm/when (wasm/= a b) (wasm/return 1))
+         (wasm/bit-and (str_content_eq a b) (wasm/= (txt1p a) (txt1p b)))))
      (wasm/defn fa5eq {:export "prog:vs.core/num-equals/2"} [a b]
        (wasm/let [r 0]
+         (wasm/set! r (str2_eq a b))
+         (wasm/when (wasm/>= r 0) (wasm/return (box_bool r)))
          (wasm/when (wasm/bit-or (jdt_p a) (jdt_p b))
            (wasm/set! r (jhook2 (mklit (wasm/i64-const "0x7571656a2d737620") (wasm/i64-const "0x7669") 10) a b))   ;; " vs-jequiv"
            (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
          (box_bool (eqv_m a b 1))))
      (wasm/defn fa5neq {:export "prog:vs.core/num-not-equals/2"} [a b]
        (wasm/let [r 0]
+         (wasm/set! r (str2_eq a b))
+         (wasm/when (wasm/>= r 0) (wasm/return (box_bool (wasm/zero? r))))
          (wasm/when (wasm/bit-or (jdt_p a) (jdt_p b))
            (wasm/set! r (jhook2 (mklit (wasm/i64-const "0x7571656a2d737620") (wasm/i64-const "0x7669") 10) a b))   ;; " vs-jequiv"
            (wasm/when (wasm/zero? (nilp r)) (wasm/return (box_bool (wasm/zero? (ctruthy r))))))

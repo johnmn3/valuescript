@@ -353,6 +353,27 @@
   (when (.-_wbSlab mb) (-wasm-buffer-slab-byte mb b))
   nil)
 
+;; n bytes (1..4) of v, low byte first, with one store when they lie in one word of a minted chunk; else byte by byte.
+;; An instruction and its immediate are two to four bytes; each byte alone was a property read, a chunk lookup and a word's
+;; read-modify-write.
+(defn wasm-buffer-put-run [mb v n]
+  (let [len (if (= (frame-slot-int mb -6) 0x57425546) (frame-slot-int mb 1) 3)
+        k   (bit-and len 3)
+        j   (bit-shift-right (bit-and len 8191) 2)
+        t   (if (<= (+ k n) 4) (frame-slot-offset mb 0) nil)
+        ci  (bit-shift-right len 13)
+        c   (if (-wasm-buffer-absent? t) nil (if (< ci (frame-count t)) (frame-slot-offset t ci) nil))]
+    (if (if (-wasm-buffer-absent? c) false (< j (frame-count c)))
+      (let [sh  (bit-shift-left k 3)
+            m   (if (= n 4) -1 (bit-xor -1 (bit-shift-left -1 (bit-shift-left n 3))))
+            old (frame-slot-int c j)]
+        (frame-set-slot-int c j (bit-or (bit-and old (bit-xor -1 (bit-shift-left m sh))) (bit-shift-left (bit-and v m) sh)))
+        (frame-set-slot-int mb 1 (+ len n)))
+      (loop [i 0]
+        (when (< i n)
+          (wasm-buffer-put-byte mb (bit-and (bit-shift-right v (bit-shift-left i 3)) 255))
+          (recur (inc i)))))
+    nil))
 (defn wasm-buffer-length [mb] (-wasm-buffer-slab-len mb))
 ;; the bytes from n on dropped (n at most the length): the length (slot 1, program_runtime.vs's `_wbLen` too) set back to n
 ;; and the bytes left as they are — every byte is written before it is read, the copy-out reads to the length, and the chunks
@@ -476,13 +497,33 @@
             (recur more)))))
   :ok)
 
+;; the opcode byte op and the ULEB / SLEB of n after it: one run while the immediate takes two bytes at most
+(defn wasm-buffer-op-uleb [mb op n0]
+  (let [n (bit-or n0 0)]
+    (if (< n 0)
+      (do (wasm-buffer-put-byte mb op) (wasm-buffer-uleb mb n))
+      (if (< n 128)
+        (wasm-buffer-put-run mb (bit-or op (bit-shift-left n 8)) 2)
+        (if (< n 16384)
+          (wasm-buffer-put-run mb (bit-or (bit-or op (bit-shift-left (bit-or (bit-and n 127) 128) 8))
+                                          (bit-shift-left (bit-shift-right n 7) 16)) 3)
+          (do (wasm-buffer-put-byte mb op) (wasm-buffer-uleb mb n)))))
+    :ok))
+(defn wasm-buffer-op-sleb [mb op n0]
+  (let [n (bit-or n0 0)]
+    (if (and (>= n -64) (< n 64))
+      (wasm-buffer-put-run mb (bit-or op (bit-shift-left (bit-and n 127) 8)) 2)
+      (if (and (>= n -8192) (< n 8192))
+        (wasm-buffer-put-run mb (bit-or (bit-or op (bit-shift-left (bit-or (bit-and n 127) 128) 8))
+                                        (bit-shift-left (bit-and (bit-shift-right n 7) 127) 16)) 3)
+        (do (wasm-buffer-put-byte mb op) (wasm-buffer-sleb mb n))))
+    :ok))
+
 ;; ══ scalar constants ═════════════════════════════════════════════════
 
 ;; i32.const N (opcode 0x41 + SLEB payload) — the IRLiteral{INT} encoding.
 (defn i32-const [mb n]
-  (wasm-buffer-put-byte mb 0x41)
-  (wasm-buffer-sleb mb n)
-  :ok)
+  (wasm-buffer-op-sleb mb 0x41 n))
 
 ;; f64.const X (opcode 0x44 + 8 LE bytes). The double→bytes encode is
 ;; wasm-buffer-put-f64's arithmetic IEEE-754 split (no DataView). Used by
@@ -575,9 +616,9 @@
 ;; out-of-slab handle guard. Additive (new fns, no caller-byte change, like i32-eq).
 ;;
 (defn i32-load [mb align offset]
-  (wasm-buffer-put-byte mb 0x28) (wasm-buffer-uleb mb align) (wasm-buffer-uleb mb offset) :ok)
+  (wasm-buffer-op-uleb mb 0x28 align) (wasm-buffer-uleb mb offset) :ok)
 (defn i32-load8-u [mb align offset]
-  (wasm-buffer-put-byte mb 0x2d) (wasm-buffer-uleb mb align) (wasm-buffer-uleb mb offset) :ok)
+  (wasm-buffer-op-uleb mb 0x2d align) (wasm-buffer-uleb mb offset) :ok)
 (defn memory-size [mb]
   (wasm-buffer-put-byte mb 0x3f) (wasm-buffer-put-byte mb 0x00) :ok)
 
@@ -610,20 +651,20 @@
 (defn wasm-buffer-loop  [mb blocktype]  (wasm-buffer-put-byte mb 0x03) (wasm-buffer-put-byte mb blocktype) :ok)
 (defn wasm-buffer-loop-void [mb]        (wasm-buffer-loop mb 0x40))
 (defn wasm-buffer-br    [mb depth]      (wasm-buffer-put-byte mb 0x0c) (wasm-buffer-uleb mb depth) :ok)
-(defn wasm-buffer-br-if [mb depth]      (wasm-buffer-put-byte mb 0x0d) (wasm-buffer-uleb mb depth) :ok)
+(defn wasm-buffer-br-if [mb depth]      (wasm-buffer-op-uleb mb 0x0d depth))
 
 ;; i32.div_u (0x6e) — unsigned division. The align-up arm emits this as a raw
 ;; byte; a named writer for the scan-loop / arithmetic surface.
 (defn i32-div-u [mb] (wasm-buffer-put-byte mb 0x6e) :ok)
 
 ;; ══ locals ═══════════════════════════════════════════════════════════
-(defn local-get [mb slot] (wasm-buffer-put-byte mb 0x20) (wasm-buffer-uleb mb slot) :ok)
-(defn local-set [mb slot] (wasm-buffer-put-byte mb 0x21) (wasm-buffer-uleb mb slot) :ok)
-(defn local-tee [mb slot] (wasm-buffer-put-byte mb 0x22) (wasm-buffer-uleb mb slot) :ok)
+(defn local-get [mb slot] (wasm-buffer-op-uleb mb 0x20 slot))
+(defn local-set [mb slot] (wasm-buffer-op-uleb mb 0x21 slot))
+(defn local-tee [mb slot] (wasm-buffer-op-uleb mb 0x22 slot))
 
 ;; ══ calls ════════════════════════════════════════════════════════════
 ;; call FNIDX (0x10) — direct import/local call.
-(defn wasm-buffer-call [mb fnidx] (wasm-buffer-put-byte mb 0x10) (wasm-buffer-uleb mb fnidx) :ok)
+(defn wasm-buffer-call [mb fnidx] (wasm-buffer-op-uleb mb 0x10 fnidx))
 ;; call_indirect TYPEIDX TABLEIDX (0x11) — IFn / closure dispatch (§4b).
 (defn wasm-buffer-call-indirect [mb typeidx tableidx]
   (wasm-buffer-put-byte mb 0x11)
