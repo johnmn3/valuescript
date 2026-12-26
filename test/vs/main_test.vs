@@ -114,6 +114,11 @@
          (main/plan ctx ["-e" "(+ 1 2)" "x"])))
   (is (= {:exit 2 :err "vs: compile: no program file (`vs compile <file.vs> [-o <out.wasm>]`)"} (main/plan ctx ["compile"])))
   (is (= {:exit 2 :err "vs: compile: -o needs a path"} (main/plan ctx ["compile" fx "-o"])))
+  ;; THE DEFINITIONS ALONE, the launcher's own calls (vs.main.build compile-over, compile-base): in no help
+  (is (= {:exit 2 :err "vs: compile: --over needs -o <dir>"} (main/plan ctx ["compile" fx "--over" "/base"])))
+  (is (= {:exit 2 :err "vs: compile: --over needs the prebuilt program's directory"} (main/plan ctx ["compile" fx "--over"])))
+  (is (= {:exit 2 :err "vs: compile: --base needs a directory"} (main/plan ctx ["compile" "--base"])))
+  (is (= ["/base" nil] ((juxt (comp :base :options) :file) (main/plan ctx ["compile" "--base" "/base"]))))
   (is (= {:exit 2 :err "vs: unknown option '--bogus' (see `vs --help`)"} (main/plan ctx ["compile" "--bogus" fx])))
   (is (= {:exit 2 :err (str "vs: compile: the output " fx " is the source " fx)} (main/plan ctx ["compile" fx "-o" fx])))
   (is (= {:exit 2 :err "vs: test: --jobs takes a positive number, not '0'"} (main/plan ctx ["test" "--jobs" "0"])))

@@ -36,7 +36,10 @@
             [vs.main.java :as j]
             [vs.main.read :as rd]
             [vs.main.seslink :as seslink]
-            [vs.toolchain.served :as served]))
+            [vs.toolchain.over :as over]
+            [vs.toolchain.served :as served]
+            [vs.toolchain.symtab :as symtab]
+            [vs.toolchain.wasm :as wasm]))
 
 ;; ── the context and the answers ──────────────────────────────────────────────────────────────────────────────────────
 
@@ -950,7 +953,7 @@
 
 ;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
 
-(declare compile-file compile-file*)
+(declare compile-file compile-file* compile-whole)
 
 (defn launcher-id
   "This front's identity in a cache key: the SHA-256 of its own sources (src/vs/main.vs and src/vs/main/*.vs) — the
@@ -1832,6 +1835,40 @@
           (recur todo (dissoc running (:id r))))
         :else nil))))
 
+(defn- link-base!
+  "THE DEFINITIONS ALONE's base: the program's stream <lk>/<stem>.rec with the keep run after it (vs.toolchain.over),
+   linked as the mesh's module alone, written to the directory (:defs-base ctx) — prog.threads.wasm, its .tcb.json and
+   names; `rows`, the loader's two rows by index and the function table's size; `dead`, the functions left out; and
+   <the library stream's key>/, the shapes a definitions file compiles against and what follows the libraries in front
+   of it (`tail`). The rc."
+  [ctx lk stem ls tail]
+  (let [out (:defs-base ctx)
+        art (artifact ctx)
+        t (symtab/read-table (symtab/sidecar-path art))
+        row (fn [nm] (loop [r 0] (cond (= r (:nrows t)) (die (str "compile --base: the builder has no row " nm) 65)
+                                       (= nm (symtab/row-key t r)) (symtab/row-fi t r)
+                                       :else (recur (inc r)))))
+        {:keys [modules stream]} (over/keep-run t (wasm/parse (fs/read-text art)))
+        k (loop [i 0] (if (fs/directory? (str lk "/r" i)) (recur (inc i)) i))
+        p (fn [s] (str lk "/" stem s))]
+    (fs/mkdirs (str lk "/r" k))
+    (doseq [j (range (count modules))] (fs/write-file (str lk "/r" k "/m" j ".wasm") (nth modules j)))
+    (fs/append-file (p ".rec") stream)
+    (mesh-link! (assoc ctx :mesh-only true) lk stem)
+    (if-not (fs/file? (p ".threads.wasm"))
+      (do (errln! ctx "vs: compile --base: the link wrote no program") 1)
+      (let [{:keys [module dead table]} (over/finish-base (fs/read-text (p ".threads.wasm")))
+            d (str out "/" (fs/basename (:dir ls)))]
+        (fs/mkdirs d)
+        (fs/write-file (str out "/prog.threads.wasm") module)
+        (fs/copy-file (p ".threads.wasm.tcb.json") (str out "/prog.threads.wasm.tcb.json"))
+        (fs/copy-file (p ".threads.names") (str out "/prog.threads.names"))
+        (fs/write-file (str out "/dead") (render-lines (map str dead)))
+        (fs/copy-file (str (:dir ls) "/shapes.vs") (str d "/shapes.vs"))
+        (fs/write-file (str d "/tail.vs") tail)
+        (fs/write-file (str out "/rows") (str (row "ThreadUnsafeLoadScratch") " " (row "vs.load.intern") " " table "\n"))
+        0))))
+
 (defn- compile-windowed*
   "compile_windowed's windows: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over
    the whole file, linked over the core (THE MINIMAL CORE) — writing <stem>.wasm and <stem>.names beside it; the
@@ -1842,6 +1879,7 @@
         dir (fs/dirname file) base (fs/basename file)
         stem (fs/stem base)
         comp0 (compose ctx file)
+        pre-text0 (when (:defs-base ctx) (or (fs/read-text (:pre comp0)) ""))
         ;; THE LIBRARY STREAM: served — the prelude is the stream's shapes and the program's own tail, the libraries
         ;; link from the stream's runs — or minted by this compile, its windows cut at the libraries' end
         ls (lib-stream ctx comp0 single)
@@ -1930,7 +1968,9 @@
                 (do (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" i)))
                     (fs/write-file (str lk "/" stem ".rec") "")
                     (doseq [i (range (count wins))] (fs/append-file (str lk "/" stem ".rec") (or (fs/read-text (str lk "/r" i "/p.rec")) "")))))
-              (let [;; the source map's walk: a served LIBRARY STREAM's runs are mapped by the compile that minted them; THE
+              (if (:defs-base ctx)
+               (let [rc (link-base! ctx lk stem ls (.slice pre-text0 (:bytes ls) (.-length pre-text0)))] (cleanup) rc)
+               (let [;; the source map's walk: a served LIBRARY STREAM's runs are mapped by the compile that minted them; THE
                     ;; SERVED STREAM's run 0 (records: no position marks) is not walked — the program's runs, numbered after
                     ;; the stream's forms (attach_begin's rule)
                     fb (cond (and use (fs/file? (str lk "/r0/names")) (nonempty? (str lk "/r0/forms"))) {:runs 1 :forms (read-trim (str lk "/r0/forms"))}
@@ -1953,7 +1993,7 @@
                       (when (fs/file? (str lk "/" stem ".names")) (fs/move-file (str lk "/" stem ".names") (str dir "/" stem ".names")))
                       (mesh-move (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
                       (cleanup)
-                      0)))))))))
+                      0))))))))))
 
 (defn compile-windowed
   "compile_windowed: a source THE MACRO ROUTE sends to THE SESSION (session-route?) compiles there (compile-session);
@@ -2210,7 +2250,141 @@
       (assoc r :log (str @k (or (:log r) "")) :receipts @ko))
     (compile-file* ctx file opts)))
 
+;; ── THE DEFINITIONS ALONE (vs compile --over; aot/vs.c tier_over) ───────────────────────────────────────────────────
+;; A line that defines a function was compiled as a whole program: the REPL evaluator's 392 library forms from source,
+;; every one of them and the core linked twice, and 1,502 C files written again to compile 15 — for one user form.
+;; MEASURED 2026-12-26 on a fresh install, linux-x86_64, 4 CPUs: 180.7 s for `(defn up1 …) (up1 27)`, of which the
+;; user's form was 1.9 s. The evaluator is the same program for every line, so it is built once, with the engine's pack
+;; (compile-base, below), and a line compiles its own definitions and nothing else.
+
+(defn compile-base
+  "THE DEFINITIONS ALONE's base written to the directory `out` (link-base!): the program aot/vs.c e_split makes of a
+   line's definitions, with an open of vs.load/definitions where the definitions stand (the runner loads them there,
+   vs-embed-native-mesh.c MDEFS_POINT). Its libraries' stream is minted first when the cache holds none."
+  [ctx out]
+  (let [out (path ctx out)
+        td (or (fs/temp-dir (tmpdir ctx) "vs-base") (die "compile: no scratch directory" 1))
+        src (str td "/base.vs")
+        _ (fs/write-file src (rd/eval-source   ; as `vs -e` composes it: the last value printed (scripts/eval-render.vs)
+                              (str "(ns user (:require [vs.repl.session]))\n(slurp \"/vs.load/definitions\")\n"
+                                   "(vs.repl.session/install! [])\n(load-string (or (System/getenv \"VS_E_REST\") \"nil\"))\n")
+                              (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")))
+        ctx (served-ctx (table-ctx (-> ctx (assoc-in [:env "VS_SOURCE_DIR"] td) (assoc-in [:env "VS_LINK_MESH"] "1"))) src)
+        minted (atom nil)
+        ready (fn [] (let [comp (compose ctx src) b (lib-stream-bytes ctx comp)]
+                       (and b (lib-stream-ready? (lib-stream-dir ctx (fs/read-text (:pre comp)) b)))))
+        rc (if (ready) 0 (compile-windowed* (assoc ctx :lib-minted minted) src false))
+        rc (cond (not= rc 0) rc
+                 (not (ready)) (do (errln! ctx "vs: compile --base: the libraries' stream was not kept") 1)
+                 :else (compile-windowed* (assoc ctx :defs-base out) src false))]
+    (fs/rm-rf td)
+    {:exit rc}))
+
+(defn- published
+  "the definitions' text with each function's own value stored in its Var after it: `(vs.core/rt-def-set! \"<ns>/<f>\"
+   <f>)`. A program's functions are otherwise reached by name through the table its own link wrote, and the base's was
+   written before these existed (MEASURED without it: the evaluator's call of a loaded function was `RUN-TRIP form 410
+   user/up1`). nil when a definition's name cannot be read off its form."
+  [src]
+  (let [n (.-length src)
+        starts (form-starts 0 src)
+        ends (conj (vec (rest starts)) n)
+        nsn (second (re-find #"^\(ns[ \t\n\r,]+([^ \t\n\r,()\[\]{}\"^;]+)" src))]
+    (when (and nsn (= 0 (first starts)))
+      (loop [ss starts es ends out []]
+        (if (empty? ss)
+          (str/join out)
+          (let [f (.slice src (first ss) (first es))]
+            (if (re-find #"^\(defn-?[ \t\n\r,]" f)
+              (when-let [m (re-find #"^\(defn-?[ \t\n\r,]+(\^:?[^ \t\n\r,()\[\]{}\"^;]+[ \t\n\r,]+)*([^ \t\n\r,()\[\]{}\"^;:#@'`~]+)[ \t\n\r,]" f)]
+                (recur (rest ss) (rest es)
+                       (conj out f "\n(vs.core/rt-def-set! \"" nsn "/" (nth m 2) "\" " (nth m 2) ")\n")))
+              (recur (rest ss) (rest es) (conj out f)))))))))
+
+(defn compile-over
+  "`file` — an ns form and definitions — compiled over the prebuilt program in the directory :over, into the directory
+   :out: defs.wasm (THE LINK's delta, its leaves relocated: vs.toolchain.over), its native object defs.so and
+   defs.leaves. Exit 75, with the reason on stderr, when the base cannot serve it: the caller compiles the whole program.
+
+   The base serves a file whose libraries in front are the base's own (<over>/<the library stream's key>/: the same key
+   the windowed compile serves a kept library stream by, so the same builder, switches and library bytes), with nothing
+   more in front (a Java class it spells, a library it requires), no macro of its own (THE SESSION compiles those), and
+   whose link names only functions the base kept (<over>/dead lists those its link left out). The compile is the served
+   windowed compile's one window — the same prelude of shapes, the same words — so its records are the ones the whole
+   program's compile makes; the link is the program link of those records written as a delta."
+  [ctx file opts]
+  (let [no (fn [why] (errln! ctx (str "vs: compile --over: " why)) {:exit 75})
+        base (path ctx (:over opts))
+        out (path ctx (:out opts))
+        rows (some->> (fs/read-text (str base "/rows")) str/trim (re-matches #"([0-9]+) ([0-9]+) ([0-9]+)"))
+        dir (or (fs/cd-pwd (:pwd ctx) (fs/dirname file)) (die (str "no such program file: " file) 2))
+        src (str dir "/" (fs/basename file))
+        ctx (table-ctx (served-ctx (assoc-in ctx [:env "VS_SOURCE_DIR"] dir) src))]
+    (cond
+      (nil? rows) (no (str base " holds no prebuilt program"))
+      (:long-overflow ctx) (no "the base is compiled with wrapping longs")
+      (env ctx "VS_EVE_STREAM_USE") (no "the program links eve or the Java libraries")
+      (session-route? ctx src) (no "the program defines a macro")
+      (missing-ns-row ctx src) (no "a namespace it requires is missing")
+      :else
+      (let [comp (compose ctx src)
+            pre-text (or (when (:pre comp) (fs/read-text (:pre comp))) "")
+            lb (lib-stream-bytes ctx comp)
+            sd (when lb (str base "/" (fs/basename (lib-stream-dir ctx pre-text lb))))
+            shapes (when sd (fs/read-text (str sd "/shapes.vs")))
+            tail (when lb (.slice pre-text lb (.-length pre-text)))
+            text (published (or (fs/read-text src) ""))]
+        (cond
+          (nil? text) (no "a definition's name is not a plain symbol")
+          (nil? shapes) (no "the libraries in front of it are not the base's")
+          (not= tail (fs/read-text (str sd "/tail.vs"))) (no "it needs more in front of it than the base carries")
+          :else
+          (let [lk (or (fs/temp-dir (tmpdir ctx) "vs-over") (die "compile: no scratch directory" 1))
+                end (fn [r] (fs/rm-rf lk) r)
+                served (str shapes tail)
+                own (str lk "/" (fs/basename src))
+                _ (do (fs/mkdirs (str lk "/pre")) (fs/write-file (str lk "/pre/pre.vs") served) (fs/write-file own text))
+                pdir (fs/dirname (:pre comp))
+                comp (assoc comp :pre (str lk "/pre/pre.vs")
+                                 :dirs (mapv (fn [[hd g]] (if (and (= g "/vs1-lib") (= hd pdir)) [(str lk "/pre") g] [hd g])) (:dirs comp)))
+                f0 (count (form-starts 0 served))
+                wd (str lk "/s" f0)
+                _ (run-windows ctx lk own (fs/basename src) comp [[f0 (inc f0) true]] 1)
+                err (or (fs/read-text (str wd "/err.txt")) "")
+                gap (some (fn [l] (and (str/starts-with? l "V ") (= 0 (parse-double* (nth (str/split l #"[ \t]+") 2 nil))))) (lines-of err))]
+            (if (or gap (not= "0" (read-trim (str wd "/rc.txt"))) (not (nonempty? (str wd "/p.rec"))))
+              (end (no "the definitions did not compile"))
+              (let [art (artifact ctx)
+                    r (run-module ctx ["--dir" (str wd "::/") "--dir" (str (fs/cd-pwd (:pwd ctx) (fs/dirname art)) "::/vs1")]
+                                  art ["pairlink" (fs/basename art) "program" "delta" (nth rows 3) "0" "p.rec"]
+                                  {:in :null :out :capture :err :capture})
+                    delta (when (= 0 (:exit r)) (fs/read-text (str wd "/p.wasm")))]
+                (if (or (nil? delta) (= delta ""))
+                  (end (no (str "the definitions did not link (exit " (:exit r) ")")))
+                  (let [m (try (over/relocate delta (over/stream-leaves (fs/read-text (str wd "/p.rec"))))
+                               (catch :default e {:why (ex-message e)}))
+                        dead (set (lines-of (fs/read-text (str base "/dead"))))
+                        left (some (fn [i] (when (contains? dead (str i)) i)) (:funcs m))]
+                    (cond
+                      (:why m) (end (no (:why m)))
+                      left (end (no (str "the base's link left out function " left ", which it calls")))
+                      :else
+                      (do (fs/mkdirs out)
+                          (fs/write-file (str out "/defs.wasm") (:module m))
+                          (fs/write-file (str out "/defs.leaves") (over/leaves-file (nth rows 1) (nth rows 2) (:texts m)))
+                          (let [b (aot-build ctx (str out "/defs.wasm"))
+                                so (last (lines-of (str/trim (or (:out b) ""))))]
+                            (if (and (= 0 (:exit b)) so (fs/copy-file so (str out "/defs.so")))
+                              (end {:exit 0})
+                              (end (no (str "its native build failed: " (last-line (:err b)))))))))))))))))))
+
 (defn- compile-file*
+  [ctx file opts]
+  (cond (:over opts) (compile-over ctx file opts)
+        (:base opts) (compile-base ctx (:base opts))
+        :else (compile-whole ctx file opts)))
+
+(defn- compile-whole
   [ctx file opts]
   (let [dir (or (fs/cd-pwd (:pwd ctx) (fs/dirname file)) (die (str "no such program file: " file) 2))
         base (fs/basename file)

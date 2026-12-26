@@ -417,6 +417,13 @@ snap_objects() {
   rm -f "$d/dump.bin"
 }
 snap_objects
+# THE DEFINITIONS ALONE's base (vs.main.build compile-base; vs.c tier_over): the program every line with a definition
+# runs in, built once here, so a user's first call of a new function compiles that function and nothing else
+echo "build-and-pack: vs compile --base"
+if ! "$tree/bin/vs" compile --base "$aot/prebuilt/defs-base" || ! install_obj "$aot/prebuilt/defs-base/prog.threads.wasm" defs-base; then
+  rm -rf "$aot/prebuilt/defs-base"
+  echo "GAP: defs-base: a new definition compiles the whole program" | tee -a "$dest/GAPS-$host.txt"
+fi
 # seed-friendly copies of the keyed vs-tool outputs (fetch.sh copies these into $XDG_CACHE_HOME/vs-tools)
 if [ -d "$packc/vs-tools" ]; then
   mkdir -p "$aot/prebuilt/tools"

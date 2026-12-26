@@ -18,6 +18,9 @@ Each tarball holds, for one `HOST` (`linux-x86_64`, `linux-aarch64`, `darwin-aar
 - `prebuilt/<key>/<HOST>/module.so` for the front, the kernel (`valuescript.wasm`), `core+lib`, `core+rx`,
   `core+rx+lib`, `eval-any`, `eval-snap` and `attach-sourcemap` (and their `.threads` modules when the compile emits them)
 - `prebuilt/eval-any/eval-any.wasm` (and `.names`, and `eval-snap.wasm` when it compiled)
+- `prebuilt/defs-base/`: the program a line's new definitions run in, linked once (`vs compile --base`), and its object:
+  a line that defines a function compiles that function alone (`vs.c` THE DEFINITIONS ALONE;
+  `docs/receipts/2026-12-26-first-call/`)
 - `prebuilt/tools/attach-sourcemap*.wasm` (and the keyed `vs-tools` copies `fetch.sh` seeds into `$XDG_CACHE_HOME/vs-tools`)
 
 `bin/vs` on a clone with no `out/vs` fetches the host's tarball, checks the compressed digest, decompresses, checks

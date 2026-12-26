@@ -615,9 +615,150 @@ static void msnap_write(const char *path) {
 }
 
 /* ── one OS thread's instance over the shared memory ─────────────────────────────────────────────────────────── */
+/* THE DEFINITIONS MODULE (VS_MESH_DEFS=<dir>: defs.so and defs.leaves; vs.c THE DEFINITIONS ALONE): a program's own definitions, linked by THE
+ * LINK's delta (boot.vs $lk_delta) and loaded beside this module instead of the module being linked and compiled again
+ * with them in it. Every thread instantiates it over its own instance of this module: `c.f<i>` `c.g<i>` `c.t<i>` are
+ * this module's functions, globals and tags BY INDEX (the native object describes every one, so nothing is exported for
+ * it), `c.tbl` this thread's table grown to the rows its element segments fill, `c.memory` the one memory. A leaf
+ * `l.<k>`, the k-th text of defs.leaves (vs.toolchain.over), is one cell for every thread, written by main at THE LOAD
+ * POINT — the program's first open of MDEFS_POINT, the form in front of whatever may call a definition — through the
+ * image's own ThreadUnsafeLoadScratch and vs.load.intern (ABI §3; their indices are the file's first line); then `run`, the definitions' forms in order, once. A throw
+ * out of a form is `run`'s answer with the high bit set, thrown again here: the program ends as it does on its own throw.
+ * No worker calls a definition before main has run the load point: a task is made by main's forms after it. */
+#define MDEFS_POINT "vs.load/definitions"
+#define MDEFS_TBL_MAX 262144u             /* the ABI's growable table (dynamic-link-abi.md §3, c.tbl) */
+static const module *mdefs;
+static int m_defs_scratch = -1, m_defs_intern = -1, m_defs_ran;
+static uint64_t *m_defs_leaf;             /* a cell for each leaf, by its index in defs.leaves */
+static char **m_defs_text;
+static uint32_t *m_defs_len, m_defs_n;
+static vs_inst *m_main_I, *m_defs_main;
+static int mdefs_index(const char *s, uint32_t n, uint32_t *i) {
+  char *e;
+  unsigned long v = strtoul(s, &e, 10);
+  if (!*s || *e || v >= n) return 0;
+  *i = (uint32_t) v;
+  return 1;
+}
+static int mdefs_bind(void *ctx, const module *m, vs_inst *D, const vsmod_import *im, uint32_t kidx, char **why) {
+  vs_inst *I = ctx;
+  const vsmod_desc *d = mmod->d;
+  uint32_t i = 0;
+  (void) m;
+  if (!strcmp(im->module, "l") && im->kind == VSMOD_GLOBAL && mdefs_index(im->name, m_defs_n, &i)) { D->gimp[kidx] = &m_defs_leaf[i]; return 1; }
+  if (!strcmp(im->module, "c")) {
+    if (im->kind == VSMOD_MEMORY) { D->memories[kidx] = mshm; if (kidx == 0) D->memory = mshm; return 1; }
+    if (im->kind == VSMOD_TABLE && !strcmp(im->name, "tbl")) { D->tables[kidx] = I->tables[0]; return 1; }
+    if (im->kind == VSMOD_FUNC && im->name[0] == 'f' && mdefs_index(im->name + 1, d->nfuncs, &i) && d->fsigs[i] == vs_sigcode(im->sig)) {
+      D->fimp[kidx] = *func_ref(mmod, I, i);
+      return 1;
+    }
+    if (im->kind == VSMOD_GLOBAL && im->name[0] == 'g' && mdefs_index(im->name + 1, d->nglobals, &i) && !strcmp(d->gsigs[i], im->sig)) {
+      D->gimp[kidx] = global_slot(mmod, I, i);
+      return 1;
+    }
+    if (im->kind == VSMOD_TAG && im->name[0] == 't' && mdefs_index(im->name + 1, d->ntags, &i)) { D->tags[kidx] = I->tags[i]; return 1; }
+  }
+  if (asprintf(why, "the definitions' import %s.%s (%s) has no binding", im->module, im->name, im->sig) < 0) *why = strdup("unbound import");
+  return 0;
+}
+/* its module opened and its leaves read, once, before any thread is made. defs.leaves: `vs-defs-v1 <scratch> <intern>
+ * <count>` (the image's two loader rows by function index), then `<length>\n<bytes>\n` a leaf (a text may hold a NUL) */
+static void mdefs_open(void) {
+  const char *dir = getenv("VS_MESH_DEFS");
+  if (!dir || !*dir) return;
+  char f[4200];
+  size_t n = 0, o;
+  int at = 0;
+  snprintf(f, sizeof f, "%s/defs.leaves", dir);
+  char *j = (char *) read_file(f, &n);
+  if (!j || !(j = realloc(j, n + 1))) mdie(1, "the definitions have no leaves file", f);
+  j[n] = 0;
+  if (sscanf(j, "vs-defs-v1 %d %d %u%n", &m_defs_scratch, &m_defs_intern, &m_defs_n, &at) != 3 || j[at] != '\n' || m_defs_n > n ||
+      m_defs_scratch < 0 || m_defs_intern < 0 || (uint32_t) m_defs_scratch >= mmod->d->nfuncs || (uint32_t) m_defs_intern >= mmod->d->nfuncs)
+    mdie(1, "not a leaves file of this program", f);
+  m_defs_text = zalloc(m_defs_n + 1, sizeof *m_defs_text);
+  m_defs_len = zalloc(m_defs_n + 1, sizeof *m_defs_len);
+  m_defs_leaf = zalloc(m_defs_n + 1, sizeof *m_defs_leaf);
+  o = (size_t) at + 1;
+  for (uint32_t k = 0; k < m_defs_n; k++) {
+    char *e;
+    unsigned long len = strtoul(j + o, &e, 10);
+    if (e == j + o || *e != '\n' || (size_t) (e + 1 - j) + len >= n) mdie(1, "the definitions' leaves file is cut short", f);
+    m_defs_text[k] = e + 1;
+    m_defs_len[k] = (uint32_t) len;
+    o = (size_t) (e + 1 - j) + len + 1;
+  }
+  snprintf(f, sizeof f, "%s/defs.so", dir);
+  if (!(mdefs = module_open(f))) mdie(1, "cannot load the definitions' native object", f);
+}
+/* this thread's instance of it, over this thread's instance of the module: its table grown, then its element segments */
+static vs_inst *mdefs_inst(thr_t *th, vs_inst *I, const char *who) {
+  char *why = NULL;
+  vs_table *t = I->tables[0];
+  uint32_t need = mdefs->d->ntables_imported ? mdefs->d->table_min[0] : 0;
+  if (need > MDEFS_TBL_MAX) mdie(1, who, "the definitions need more table rows than the table may have");
+  if (t->size < need) {
+    if (t->max < MDEFS_TBL_MAX) t->max = MDEFS_TBL_MAX;
+    if (vs_table_grow(I, t, need - t->size, NULL) < 0) mdie(1, who, "the table does not grow to the definitions' rows");
+  }
+  vs_inst *D = inst_new(mdefs, &th->vt, mdefs_bind, I, &why);
+  if (!D) mdie(1, who, why);
+  int64_t a[16] = {0};
+  if (mdefs->d->init) {
+    vs_ref r = {vs_sigcode(":"), (void *) mdefs->d->init, D};
+    if (!pcall(th, &r, a, NULL, &why)) mdie(th->host.trapped ? 134 : 1, who, why);
+  }
+  return D;
+}
+/* THE LOAD POINT, on main's thread inside its open: every leaf interned by the image, then the definitions' forms */
+static void mdefs_run(vs_inst *I) {
+  const vs_ref *sc = func_ref(mmod, I, (uint32_t) m_defs_scratch), *in = func_ref(mmod, I, (uint32_t) m_defs_intern);
+  m_defs_ran = 1;
+  if (sc->sig != vs_sigcode("i:i") || in->sig != vs_sigcode("ii:i")) vs_trap(I, "the program's loader rows are of another shape");
+  for (uint32_t k = 0; k < m_defs_n; k++) {
+    uint32_t n = m_defs_len[k], at = ((uint32_t (*)(vs_inst *, int32_t)) sc->fn)(sc->inst, (int32_t) n);
+    if (at < 65536 || (uint64_t) at + n > msize()) vs_trap(I, "the definitions' leaf has no scratch block");
+    memcpy(mbase() + at, m_defs_text[k], n);
+    slot_set_i32(&m_defs_leaf[k], ((int32_t (*)(vs_inst *, int32_t, int32_t)) in->fn)(in->inst, (int32_t) at, (int32_t) n));
+  }
+  const vsmod_export *x = export_find(mdefs, "run");
+  if (!x || x->kind != VSMOD_FUNC) vs_trap(I, "the definitions module exports no run");
+  const vs_ref *r = func_ref(mdefs, m_defs_main, x->index);
+  int32_t v = ((int32_t (*)(vs_inst *)) r->fn)(r->inst);
+  if (v < 0) {
+    vs_exn *e = vs_exn_new(I, I->tags[0], 1);
+    e->v[0] = (uint32_t) v & 0x7fffffffu;
+    vs_throw(I, e);
+  }
+}
+/* main's path_open: the load point's name runs the definitions, then opens as an empty file; any other is WASI's */
+typedef int32_t (*mopen_fn)(vs_inst *, int32_t, int32_t, int32_t, int32_t, int32_t, int64_t, int64_t, int32_t, int32_t);
+static mopen_fn m_wasi_open;
+static int32_t mdefs_path_open(vs_inst *I, int32_t fd, int32_t dirflags, int32_t p, int32_t n, int32_t oflags, int64_t rb, int64_t ri,
+                               int32_t fdflags, int32_t out) {
+  if (I == m_main_I && !m_defs_ran && n == (int32_t) sizeof MDEFS_POINT - 1 && (uint64_t) (uint32_t) p + (uint32_t) n <= msize() &&
+      !memcmp(mbase() + (uint32_t) p, MDEFS_POINT, sizeof MDEFS_POINT - 1)) {
+    mdefs_run(I);
+#ifdef _WIN32
+    int h = open("NUL", O_RDONLY);
+#else
+    int h = open("/dev/null", O_RDONLY | O_CLOEXEC);
+#endif
+    int32_t g = h < 0 ? -1 : fdnew(h, 0);
+    if (g < 0) { if (h >= 0) close(h); return E_NOSPC; }
+    put32(I, (uint32_t) out, (uint32_t) g);
+    return E_SUCCESS;
+  }
+  return m_wasi_open(I, fd, dirflags, p, n, oflags, rb, ri, fdflags, out);
+}
 static int mesh_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
   (void) ctx;
   (void) m;
+  if (mdefs && im->kind == VSMOD_FUNC && !strcmp(im->name, "path_open") && (m_wasi_open = (mopen_fn) wasi_fn(im))) {
+    I->fimp[kidx] = (vs_ref) {vs_sigcode(im->sig), (void *) mdefs_path_open, I};
+    return 1;
+  }
   if (im->kind == VSMOD_MEMORY && !strcmp(im->module, "env") && !strcmp(im->name, "memory")) { I->memories[kidx] = mshm; if (kidx == 0) I->memory = mshm; return 1; }
   if (im->kind == VSMOD_FUNC) {
     void *fn = wasi_fn(im);
@@ -769,6 +910,7 @@ static void *mworker(void *arg) {
   int code = 0;
   snprintf(who, sizeof who, "worker %d: cannot start", wid);
   vs_inst *I = minst_new(th, who);
+  if (mdefs) mdefs_inst(th, I, who);
   int32_t a = wid;
   if (mcall(th, I, "vs_mesh_set_worker_id", &a, 1, NULL, &why, &code)) mdie(1, who, why);
   for (int i = 0; i < m_nsetters; i++) {
@@ -800,6 +942,7 @@ static void *mrun_main(void *arg) {
   thr_t *th = m_thr[0];
   thread_enter(th);
   vs_inst *I = minst_new(th, "main: cannot start");
+  if (mdefs) { m_main_I = I; m_defs_main = mdefs_inst(th, I, "main: cannot start"); }
   pthread_barrier_wait(&m_ready);
   char *why = NULL;
   int code = 0;
@@ -952,6 +1095,7 @@ static int mesh_main(int argc, char **argv) {
   if (getenv("VS_MESH_PRECOMPILE_ONLY")) return 0;
   mmod = module_open(so);
   if (!mmod) mdie(1, "cannot load the module's native object", so);
+  mdefs_open();
   long long t_mod = now_ns();
 #ifdef _WIN32
   m_t_mod = t_mod;

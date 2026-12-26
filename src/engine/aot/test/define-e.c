@@ -9,7 +9,9 @@
  * <tree> is a scratch git checkout with the engine installed (gate-fresh-clone.sh's; its files are edited and put back);
  * HOME and XDG_CACHE_HOME are the caller's. Each case defines a function the machine has never seen, runs it once (the
  * compile is that run's), and then calls it with another argument: the answer is right, within NATIVE_MS, and nothing on
- * stderr says it ran interpreted. fib 27 is ~0.1 s native and several seconds interpreted, so the bound is not near
+ * stderr says it ran interpreted. The first call itself is bounded too (FIRST_MS; John 2026-12-26: "The first-call compile
+ * is 175 s vs the JVM's ~5 s. That's not acceptable"): it compiles the line's definitions and not the program they run in.
+ * fib 27 is ~0.1 s native and several seconds interpreted, so the bound is not near
  * either. The cases:
  *   1. a clean tree;
  *   2. docs/build.md edited and staged: an edit the compile does not read changes nothing;
@@ -34,6 +36,7 @@
 
 #define NEED_MB 3072   /* the rows' compiles keep about 1.6 GB and use more while they run (traced 2026-12-24) */
 #define NATIVE_MS 1500.0
+#define FIRST_MS 30000.0   /* the first call, its compile in it: the definitions alone over the pack's program (vs.c tier_over). Measured 2026-12-26, 4 CPUs: 5.8 s; the whole program, 180.7 s */
 
 static char TREE[PATH_MAX], WORK[PATH_MAX], NOJAVA[PATH_MAX + 16];
 static int FAILS, PASSES;
@@ -163,6 +166,9 @@ static void native(const char *what, const char *name, int java) {
   int rc = fib(name, 20, java);
   double first = MS;
   if (rc != 0 || strcmp(OUT, "6765\n")) { row(0, "%s: (%s 20) exit %d, printed %.40s", what, name, rc, OUT); evidence(); return; }
+  int alone = first <= FIRST_MS;
+  row(alone, "%s: the first call of %s, its compile in it, %.1f s (at most %.0f)", what, name, first / 1e3, FIRST_MS / 1e3);
+  if (!alone) evidence();
   fib(name, 27, java);
   int ok = native_now();
   row(ok, "%s: (%s 27) in %.0f ms (at most %.0f), its compile's run %.1f s%s", what, name, MS, NATIVE_MS, first / 1e3, said());

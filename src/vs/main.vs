@@ -317,7 +317,7 @@
 
 (def compile-specs
   "`vs compile <file.vs> [-o | --out <out.wasm>] [--aot] [--sourcemap] [--debug] [--validate] [--repl | --no-repl]
-   [--long-overflow wrap|throw]`"
+   [--long-overflow wrap|throw]`; `--over <dir> -o <dir>`: the definitions alone (vs.main.build compile-over)"
   [["-o" "--out PATH" "the output module (default <stem>.wasm beside the source)"]
    [nil "--aot" "also precompile the module into <out>.cwasm"]
    [nil "--sourcemap" "embed the source's text in the module's source map"]
@@ -325,6 +325,8 @@
    [nil "--validate" "have wasmtime validate the linked module (the default)"]
    [nil "--repl" "carry the REPL (THE REPL MODE)"]
    [nil "--no-repl" "compile the source static"]
+   [nil "--over DIR" "compile the file's definitions alone, over the prebuilt program in DIR, into the directory --out"]
+   [nil "--base DIR" "write the prebuilt program --over compiles over into DIR (the engine's pack step)"]
    [nil "--print-sources" "print every source the compile composes, the file last, and compile nothing"]
    overflow-spec
    quiet-spec])
@@ -333,12 +335,16 @@
   "cli_compile's argv: the options anywhere, then one program file."
   [ctx args]
   (let [[a r] (parse args compile-specs {:out "compile: -o needs a path"
+                                         :base "compile: --base needs a directory"
+                                         :over "compile: --over needs the prebuilt program's directory"
                                          :long-overflow "compile: --long-overflow needs a mode (wrap or throw)"})]
     (cond
       a a
       (overflow-refusal "compile" (:long-overflow (:options r))) (overflow-refusal "compile" (:long-overflow (:options r)))
+      (:base (:options r)) {:do :compile :verb "compile" :file nil :options (:options r)}
       (empty? (:arguments r)) (die "compile: no program file (`vs compile <file.vs> [-o <out.wasm>]`)")
       (next (:arguments r)) (die "compile: one program file (`vs compile <file.vs> [-o <out.wasm>]`)")
+      (and (:over (:options r)) (nil? (:out (:options r)))) (die "compile: --over needs -o <dir>")
       (not (fs/file? (path ctx (first (:arguments r))))) (die (str "no such program file: " (first (:arguments r))))
       :else
       (let [file (first (:arguments r))

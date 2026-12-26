@@ -912,6 +912,7 @@ static int e_head_is(const char *f, size_t len, const char *word) {   /* `(word 
 }
 /* the line's definitions program in *prog and its rest in *rest (the caller frees both): 1 when the text is leading
  * definitions then at least one other form; 0 otherwise (nothing here is keyed by it) */
+static const char E_TAIL[] = "(vs.repl.session/install! [])\n(load-string (or (System/getenv \"VS_E_REST\") \"nil\"))\n";
 static int e_split(const char *text, char **prog, char **rest) {
   enum { MAXF = 256 };
   size_t st[MAXF], en[MAXF], n = strlen(text), base = 0;
@@ -934,8 +935,7 @@ static int e_split(const char *text, char **prog, char **rest) {
         e_head_is(t + st[j], en[j] - st[j], "def") || e_head_is(t + st[j], en[j] - st[j], "ns"))
       return 0;
   static const char head[] = "(ns user (:require [vs.repl.session]))\n";
-  static const char tail[] = "(vs.repl.session/install! [])\n(load-string (or (System/getenv \"VS_E_REST\") \"nil\"))\n";
-  size_t pl = sizeof head + sizeof tail, rl = 1;
+  size_t pl = sizeof head + sizeof E_TAIL, rl = 1;
   for (int j = 0; j < d; j++) pl += en[j] - st[j] + 1;
   for (int j = d; j < k; j++) rl += en[j] - st[j] + 1;
   char *p = malloc(pl), *r = malloc(rl);
@@ -943,7 +943,7 @@ static int e_split(const char *text, char **prog, char **rest) {
   size_t o = 0;
   memcpy(p, head, sizeof head - 1); o = sizeof head - 1;
   for (int j = 0; j < d; j++) { memcpy(p + o, t + st[j], en[j] - st[j]); o += en[j] - st[j]; p[o++] = '\n'; }
-  memcpy(p + o, tail, sizeof tail);
+  memcpy(p + o, E_TAIL, sizeof E_TAIL);
   o = 0;
   for (int j = d; j < k; j++) { memcpy(r + o, t + st[j], en[j] - st[j]); o += en[j] - st[j]; r[o++] = '\n'; }
   r[o] = 0;
@@ -1055,6 +1055,9 @@ static int eval_exec(const char *dir, char *emb, long workers, int dd, int argc,
   if (dd < argc && dd + 1 < argc) { av[n++] = "--"; for (i = dd + 1; i < argc; i++) av[n++] = argv[i]; }
   av[n] = 0;
   setenv("VS_MESH_PREOPEN", CWD, 1);
+  { char df[PATH_MAX + 192];   /* THE DEFINITIONS ALONE (tier_over): the program is the pack's, the definitions the entry's */
+    snprintf(df, sizeof df, "%s/defs.so", dir);
+    if (exists(df)) setenv("VS_MESH_DEFS", dir, 1); else unsetenv("VS_MESH_DEFS"); }
 #ifdef _WIN32
   win_mark(3);
   win_report();
@@ -2079,13 +2082,22 @@ static int tier_lock(const char *path, int wait) {
  * .tcb.json and names, `embedder`, `env` (the compile's switches this process has), `paths` (the builder, the core,
  * the loader, the embedder, the front's eval wrapper and the hydrated release's delta.manifest: what the compile read),
  * then entry_certify writes `sources`, `stats` and `commit`. 1 when the entry stands. */
-static int tier_entry_put(const char *keep, const char *slot, const char *self_aot, const char *head) {
+/* the pack's program in an entry: a link to it (28 MB; Windows makes links only with a privilege, so a copy there) */
+static int base_link(const char *from, const char *to) {
+#ifdef _WIN32
+  return copy_file(from, to);
+#else
+  return symlink(from, to) == 0;
+#endif
+}
+static int tier_entry_put(const char *keep, const char *over, const char *slot, const char *self_aot, const char *head) {
   char k[PATH_MAX + 512], tw[PATH_MAX + 640], tmp[PATH_MAX + 160], f[PATH_MAX + 224];
-  DIR *d = opendir(keep);
-  if (!d) return 0;
+  DIR *d = over ? 0 : opendir(keep);
+  if (!d && !over) return 0;
   struct dirent *e;
   tw[0] = 0;
-  while ((e = readdir(d)) != 0 && !tw[0]) {
+  if (over) snprintf(tw, sizeof tw, "%s/prog.threads.wasm", over);
+  while (d && (e = readdir(d)) != 0 && !tw[0]) {
     if (e->d_name[0] == '.') continue;
     snprintf(k, sizeof k, "%s/%s", keep, e->d_name);
     DIR *s = opendir(k);
@@ -2096,13 +2108,22 @@ static int tier_entry_put(const char *keep, const char *slot, const char *self_a
     }
     if (s) closedir(s);
   }
-  closedir(d);
+  if (d) closedir(d);
   if (!tw[0]) return 0;
   snprintf(tmp, sizeof tmp, "%s.tmp.%ld", slot, (long) getpid());
   mkdirs(tmp);
   int ok = 1;
   snprintf(f, sizeof f, "%s/prog.threads.wasm", tmp);
-  ok = ok && copy_file(tw, f);
+  ok = ok && (over ? base_link(tw, f) : copy_file(tw, f));
+  if (over) {
+    static const char *own[] = {"defs.so", "defs.leaves", "defs.wasm", 0};
+    char a[PATH_MAX + 640];
+    for (int i = 0; own[i] && ok; i++) {
+      snprintf(a, sizeof a, "%s/%s", keep, own[i]);
+      snprintf(f, sizeof f, "%s/%s", tmp, own[i]);
+      ok = copy_file(a, f);
+    }
+  }
   { char a[PATH_MAX + 700]; snprintf(a, sizeof a, "%s.tcb.json", tw);
     snprintf(f, sizeof f, "%s/prog.threads.wasm.tcb.json", tmp); ok = ok && copy_file(a, f);
     snprintf(a, sizeof a, "%.*s.threads.names", (int) (strlen(tw) - 13), tw);
@@ -2135,8 +2156,9 @@ static int tier_entry_put(const char *keep, const char *slot, const char *self_a
   snprintf(cand[4], sizeof cand[4], "%s/scripts/eval-render.vs", ROOT);
   if (home && *home) snprintf(cand[5], sizeof cand[5], "%s/vs/release/delta.manifest", home);
   else snprintf(cand[5], sizeof cand[5], "%s/.cache/vs/release/delta.manifest", h ? h : "");
+  if (over) snprintf(cand[6], sizeof cand[6], "%s", tw);   /* defs.so names the pack's program by index: another base, another entry */
   size_t pl = 0, sl = 0;
-  for (int i = 0; i < 6; i++) {
+  for (int i = 0; i < (over ? 7 : 6); i++) {
     if (!exists(cand[i])) continue;
     pl += (size_t) snprintf(paths + pl, sizeof paths - pl, "%s\n", cand[i]);
     sl += (size_t) snprintf(stats + sl, sizeof stats - sl, "-\n");
@@ -2157,6 +2179,37 @@ static int tier_entry_put(const char *keep, const char *slot, const char *self_a
 static int tier_built(const char *f, const char *head) {
   char c[160];
   return read_line(f, c, sizeof c) && !strncmp(c, head, 40) && !c[40];
+}
+/* THE DEFINITIONS ALONE (John 2026-12-26: "The first-call compile is 175 s vs the JVM's ~5 s. That's not acceptable").
+ * What a line's definitions run in — the evaluator that takes the rest of the line — is one program for every line, so
+ * the pack carries it built (<aot>/prebuilt/defs-base, `vs compile --base`) and the line's compile is its definitions
+ * alone: `vs compile --over` writes them as a small module beside it, and the runner loads both (vs-embed-native-mesh.c
+ * THE DEFINITIONS MODULE). MEASURED before (2026-12-26, fresh install, linux-x86_64, 4 CPUs): 180.7 s to compile
+ * `(defn up1 …)`, 1.9 s of it the function. The compile's own answer decides: exit 0 and the entry is written from the
+ * pack's program and the definitions; anything else (exit 75 with its reason in the log: the base does not serve this
+ * line) and the whole program is compiled as before. 1 when the entry stands. */
+static int tier_over(const char *prog, const char *dir, const char *slot, const char *self_aot, const char *self, const char *head, int log) {
+  const char *x = getenv("VS_E_OVER");
+  size_t pl = strlen(prog), tl = sizeof E_TAIL - 1;
+  char base[PATH_MAX + 64], f[PATH_MAX + 224], src[PATH_MAX + 256], out[PATH_MAX + 224];
+  snprintf(base, sizeof base, "%s/prebuilt/defs-base", self_aot);
+  snprintf(f, sizeof f, "%s/rows", base);
+  if (pl <= tl || strcmp(prog + pl - tl, E_TAIL) || (x && !strcmp(x, "0")) || !exists(f)) return 0;
+  snprintf(out, sizeof out, "%s/defs", dir);
+  { char *rav[] = {"rm", "-rf", out, 0}; pid_t r; int rs;
+    if (posix_spawnp(&r, "rm", 0, 0, rav, environ) == 0) { while (waitpid(r, &rs, 0) < 0 && errno == EINTR) {} } }
+  mkdirs(out);
+  snprintf(src, sizeof src, "%s/defs.vs", out);
+  char *text = strndup(prog, pl - tl);   /* the definitions program without its load of the rest: the base has that */
+  if (!text || !put_file(src, text)) return 0;
+  char *av[] = {(char *) self, "compile", src, "--over", base, "-o", out, 0};
+  pid_t b;
+  int st = -1;
+  double tb = tier_now_ms();
+  if (posix_spawn(&b, self, 0, 0, av, environ) == 0) { while (waitpid(b, &st, 0) < 0 && errno == EINTR) {} }
+  int ok = st >= 0 && WIFEXITED(st) && WEXITSTATUS(st) == 0 && tier_entry_put(out, base, slot, self_aot, head);
+  dprintf(log, "definitions alone: %s in %.0f ms\n", ok ? "kept" : "not kept, so the whole program is compiled", tier_now_ms() - tb);
+  return ok;
 }
 /* THE -e COMPILE BEFORE THE ANSWER (John 2026-12-10, after his M5 ran fib 26 interpreted at 3.2 s while the tier-up
  * compiled it in the background, then 45 ms a run: "I no longer want to see a temporary period where things are
@@ -2256,6 +2309,13 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
           objs);
   unsetenv("VS_E_FORM");
   unsetenv("VS_FRONT");
+  if (tier_over(argv[2], dir, slot, self_aot, self, head, log)) {
+    snprintf(f, sizeof f, "%s/commit", dir);
+    snprintf(c, sizeof c, "%s\n", head);
+    put_file(f, c);
+    close(lk);
+    _exit(0);
+  }
   char keep[PATH_MAX + 224];
   snprintf(keep, sizeof keep, "%s/keep", dir);
   { char *rav[] = {"rm", "-rf", keep, 0}; pid_t r; int rs;
@@ -2275,7 +2335,7 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
       if (strstr(txt, "build exited 143") || strstr(txt, "build exited 137") || strstr(txt, "stopped by signal")) killed = 1;
       free(txt);
     } }
-  if (rc == 0 && !tier_entry_put(keep, slot, self_aot, head)) {
+  if (rc == 0 && !tier_entry_put(keep, 0, slot, self_aot, head)) {
     dprintf(log, "the compiled program was not kept as the -e entry (%s): counted as a failure\n", keep);
     rc = 1;
   }
