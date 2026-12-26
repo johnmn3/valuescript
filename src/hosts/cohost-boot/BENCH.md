@@ -94,7 +94,7 @@ at a restart (its database is in memory).
 
 ### The compile session alone: the shipped builder against the round 1 builder (2026-12-25, evening, ET)
 
-The recorded compile session of usermanager and its libraries (1,402 request lines, 3,691 compiled forms), replayed
+The recorded compile session of usermanager and its libraries (1,402 request lines, 3,689 compiled forms), replayed
 without the front, the link, the native build and the start of the program. Same box, nothing else running (load 0.99
 before the first run), the two builders in turn. The round 1 builder is a scratch pair over e079e6707ad and the
 uncommitted compiler changes; it is NOT landed, and the three marked compiler files are still in the slow number mode.
