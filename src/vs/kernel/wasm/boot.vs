@@ -222,6 +222,7 @@
      (wasm/import program/masplit-all [:i32])   ;; masplit_deep (the deep walk) + lfhoist (a letfn's fns -> hoisted defs; root -> IRDo [defs… root]) + root masplit (a multi-arity fn def root -> IRDo of one def per arity) (L12 C1); the separate program/masplit and program/lfhoist imports were uncalled once e4_emit called this one, and are gone (L12 round 5)
      (wasm/import program/gapname [:i32])   ;; the first def's name under a root, 0 when none (the G row of a gapped form)
      (wasm/import program/ncabs [:i32])   ;; the NsContext block, or -1 (the -nx check)
+     (wasm/import program/thrown [:i32 :i32])   ;; a throw inside a frame -> "<definition>: <what was thrown>" (e4_thrown)
      (wasm/import program/xwhy [:i32])   ;; a stage catch's payload -> the text its X row prints (a program exception: its message)
      ;; THE SOURCE-LOCATION TABLE (program-runtime): the compile verb turns recording on before the read ($srcbegin:
      ;; the source's name, the prelude's, the composed source and the prelude's extent in it), every module a frame
@@ -527,7 +528,7 @@
      ;; silently and wext framed the defn — 165 ns and a box where the arm is 8 ns). Now the compile stops there,
      ;; `X 4 0 <pages> <name>`, exit 75; a chain window dies on it and toolchain/chain names it FATAL. A payload below
      ;; 65536 (a --gap-site-index cut's def index), a program exception's marker and any other non-string block are
-     ;; the frame's gap as before.
+     ;; no named trip: e4_thrown (below) answers them.
      ;; byte $k (< 20) of the GAP class's name, `vs.jit-wasm/emit-gap`
      (wasm/defn- e4_gapbyte [k]
        (wasm/when (wasm/<u k 8)
@@ -557,6 +558,24 @@
        (wasm/when (e4_gapleaf why) (wasm/return))
        (print_vx stg 88 4 0 why)   ;; 'X' 4
        (wasi_snapshot_preview1/proc_exit 75))
+     ;; A DECLINE AND A THROW ARE NOT THE SAME. A frame declines a root by one call, vs.jit-wasm/emit-gap (the GAP class of
+     ;; .unresolved-callees; the backend's gap! and the encoder's refuse! end there too), and the next frame is asked. Anything else that
+     ;; ends a frame — an exception of the compiler's own code — says nothing about the root: no other frame is asked, and the
+     ;; root's answer is the text "<definition>: <message>", a compile error. Before, every payload but a named trip read as a
+     ;; decline: MEASURED 2026-12-26, `subs` threw on a rest arm's private name in all of a definition's frames, and under
+     ;; `session lazy` 75 function bodies of 23,650 were left out of a program's compile with no row at all.
+     ;; -> 0 for a frame that framed (-1) or declined; else the text, held (the frame's scopes are unwound after it)
+     (wasm/defn- e4_thrown [nd why]
+       (wasm/when (wasm/= why -1) (wasm/return 0))
+       (wasm/when (e4_decl why) (wasm/return 0))
+       (wasm/set! why (program/thrown (program/gapname nd) why))
+       (wasm/drop (kernel/tally_hold why))
+       why)
+     ;; is payload $why the decline? (a number is a --gap-site-index cut's, whose own unreachables answer the site: the decline too)
+     (wasm/defn- e4_decl [why]
+       (wasm/when (wasm/<=u why 65535) (wasm/return 1))
+       (wasm/when (wasm/zero? (kernel/string_is_string why)) (wasm/return 0))
+       (e4_gapleaf why))
      (wasm/defn- e4_emit [nd stg]
        (wasm/let [forms 0 n 0 k 0 r 0 tot 0 sn 0]
          ;; under `link`, a multi-arity fn def unrolls into one def per arity (f1 masplit) — the
@@ -665,7 +684,8 @@
      ;; w5-emit-vector: a non-uni env`; with the wrapper held (a same-length scratch patch, f3a4d773d97c6c8a) the def
      ;; framed. Each wrapper is held here for the compile, as the records are (a leak of 68 B per attempt, not a free)
      (wasm/defn- e4_frames [nd stg sn]
-       (wasm/let [tot 0 mb 0 why 0 s0 0 f 0]
+       (wasm/let [tot 0 mb 0 why 0 s0 0 f 0 thr 0]
+         (wasm/i32-store stg 0 :offset 4180)   ;; a throw in a closure of this root (clo_scan, below)
          (wasm/set! s0 (kernel/tally_scope_current))
          (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load nd) 1313097030) sn)
            (wasm/set! mb (program/wbnew)) (wasm/drop (kernel/tally_hold mb))
@@ -684,7 +704,8 @@
                  (wasm/drop
                    (compiler/vs.jit.runtime-abi/wuni-module-for mb f))
                  (wasm/set! tot (program/uzp1 (program/wblen mb))) -1)))
-           (e4_trip stg why) (sc_unwind s0)
+           (e4_trip stg why) (wasm/set! thr (e4_thrown nd why)) (sc_unwind s0)
+           (wasm/when thr (wasm/return (wasm/- -1 thr)))
            (wasm/when (wasm/not= why -1) (wasm/set! sn 0)))
          ;; (1b) a FN def under `link` — the UNI frame over the fn ITSELF (its params its own), the
          ;;      frame whose value emitter mints a closure: the def framers below gap a body that returns or
@@ -705,7 +726,8 @@
                (wasm/try-table :- :i32 [[:catch gap gappedF]]
                  (wasm/drop (compiler/vs.jit.runtime-abi/wuni-module-for mb (wasm/i32-load nd :offset 28)))
                  (wasm/set! tot (program/uzp1 (program/wblen mb))) -1)))
-           (e4_trip stg why) (sc_unwind s0))
+           (e4_trip stg why) (wasm/set! thr (e4_thrown nd why)) (sc_unwind s0)
+           (wasm/when thr (wasm/return (wasm/- -1 thr))))
          ;; (2) wxc over `(fn [] root)`: it gaps at once unless the root BUILDS A COLLECTION (or
          ;;     makes a >8-arg host call) — the roots module-for and wext-root emit INVALID bytes for, the coll
          ;;     ABI called at funcidx the frame never imported (MEASURED: `(let [v [1 2]] v)` → 65 B with no
@@ -718,7 +740,8 @@
                (wasm/try-table :- :i32 [[:catch gap gapped0]]
                  (wasm/drop (compiler/vs.jit.runtime-abi/wxc-module-for mb f))
                  (wasm/set! tot (program/uzp1 (program/wblen mb))) -1)))
-           (e4_trip stg why) (sc_unwind s0))
+           (e4_trip stg why) (wasm/set! thr (e4_thrown nd why)) (sc_unwind s0)
+           (wasm/when thr (wasm/return (wasm/- -1 thr))))
          ;; (3) a def root: the def framer, its only frame; any other root: module-for (the import-free w5
          ;;     frame — it cannot call a var, mint a closure or `new`)
          (wasm/when (wasm/not= why -1)
@@ -730,7 +753,8 @@
                    (wasm/drop (compiler/vs.jit.runtime-abi/def-module-for mb nd))
                    (wasm/drop (compiler/vs.jit-wasm/module-for mb nd)))
                  (wasm/set! tot (program/uzp1 (program/wblen mb))) -1)))
-           (e4_trip stg why) (sc_unwind s0))
+           (e4_trip stg why) (wasm/set! thr (e4_thrown nd why)) (sc_unwind s0)
+           (wasm/when thr (wasm/return (wasm/- -1 thr))))
          ;; (4) wext-root-module-for (runtime_abi.vs), the host-call frame for ANY root (the root
          ;;     as a ()->i32 $entry body) — the last try, so an all-gap verdict names its trip.
          (wasm/when (wasm/bit-and (wasm/not= why -1) (wasm/not= (wasm/i32-load nd) 1313097030))
@@ -740,7 +764,8 @@
                (wasm/try-table :- :i32 [[:catch gap gapped2]]
                  (wasm/drop (compiler/vs.jit.runtime-abi/wext-root-module-for mb nd))
                  (wasm/set! tot (program/uzp1 (program/wblen mb))) -1)))
-           (e4_trip stg why) (sc_unwind s0))
+           (e4_trip stg why) (wasm/set! thr (e4_thrown nd why)) (sc_unwind s0)
+           (wasm/when thr (wasm/return (wasm/- -1 thr))))
          (wasm/when (wasm/not= why -1) (wasm/return (wasm/- -1 why)))
          (wasm/drop (program/srcflush mb))   ;; the module's position marks, its custom section `vs.pos`
          ;; THE METER (type-system unit 7 step 9, vs.jit-wasm/def-meter!): a def whose certificate bounds σ has its module
@@ -764,6 +789,8 @@
                (wasm/drop (program/rowarity (wasm/- (wasm/i32-load (wasm/i32-load stg :offset 4024)) 1) nd))))
            (clo_scan nd stg 1))
          (wasm/when (wasm/i32-load stg :offset 4148) (wasm/drop (kernel/tally_quiet_end)))
+         ;; a closure of this root has no module (clo_scan): its body is missing, so the root is the compile error
+         (wasm/when (wasm/i32-load stg :offset 4180) (wasm/return (wasm/- -1 (wasm/i32-load stg :offset 4180))))
          tot))
      ;; ── the `modules` argv token ──────────────────────────
      ;; `compile modules <file>` WRITES every module stage 4 emits into the preopen as `m<k>.wasm`
@@ -13375,9 +13402,17 @@
                (wasm/when (clo_seen stg cid) (wasm/return))
                (wasm/set! d (program/clolift x cid))
                (wasm/when d
-                 (wasm/return
-                   (wasm/when (wasm/>= (e4_emit d stg) 0)
-                     (clo_add stg cid (program/uzp1 (program/w4cc x)) (program/cloargc x)))))))
+                 ;; the closure's own framing starts from no throw (e4_frames) and leaves the first one met, its own or an
+                 ;; earlier closure's of this root. A closure every frame declines is an error as well: nothing else holds its body
+                 (wasm/set! n (wasm/i32-load stg :offset 4180))
+                 (wasm/set! i (e4_emit d stg))
+                 (wasm/if (wasm/>= i 0)
+                   (clo_add stg cid (program/uzp1 (program/w4cc x)) (program/cloargc x))
+                   (wasm/when (wasm/zero? n)
+                     (wasm/set! n (wasm/- -1 i))
+                     (wasm/when (e4_decl n) (wasm/set! n (program/thrown (program/gapname d) n)) (wasm/drop (kernel/tally_hold n)))))
+                 (wasm/i32-store stg n :offset 4180)
+                 (wasm/return))))
            (wasm/return (clo_scan (wasm/i32-load x :offset 28) stg 0)))
          (wasm/when (wasm/= tk 1313097030)   ;; 'NDEF' [nameId init meta]
            (wasm/return (clo_scan (wasm/i32-load x :offset 28) stg top)))
@@ -15567,7 +15602,7 @@
          ;; ("lazy" at stg+4124): pairlink opened m2038063468.wasm and exited 95 — the core+lib variant 30a0d9b53ad09ab0 of
          ;; builder 89df42fdfa96f875, and the whole-runtime core of pair 5 e77de69812d7b11b; the roster core read zeros by
          ;; layout. The fill to 4168 alone (same-length patch 5157b9f0d78eadb2) opens r0/m0.wasm and links on
-         (wasm/memory-fill (wasm/+ stg 3900) 0 280)   ;; … to 4180: THE LINK's policy word at 4168 (U2.3), the session's `exec` word at 4172 and THE MESH LINK's word at 4176 too
+         (wasm/memory-fill (wasm/+ stg 3900) 0 288)   ;; … to 4188: THE LINK's policy word at 4168 (U2.3), the session's `exec` word at 4172 and THE MESH LINK's word at 4176 too
          (wasm/when (wasi_snapshot_preview1/args_sizes_get stg (wasm/+ stg 4)) (die 71))
          (wasm/set! argc (wasm/i32-load stg))
          (wasm/when (wasm/<u argc 2) (die 64))
@@ -16111,12 +16146,22 @@
      ;; against a 4-group split (docs/build-as-library.md §5). Outside the posture, ses_frame as it was
      (wasm/defn- ses_framex [stg ss e]
        (wasm/let [r 0 old 0]
-         (wasm/when (wasm/zero? (wasm/i32-load ss :offset 1504)) (wasm/return (ses_frame stg e)))
+         (wasm/when (wasm/zero? (wasm/i32-load ss :offset 1504)) (wasm/return (ses_miss stg ss e (ses_frame stg e))))
          (wasm/set! old (ses_exm_get stg ss))
          (ses_exm stg ss 1)
          (wasm/set! r (ses_frame stg e))
          (ses_exm stg ss old)
-         r))
+         (ses_miss stg ss e r)))
+     ;; a PENDING definition with no module is a compile error, as one framed at its form is (ses_unit's stage-4 E row): the
+     ;; row names its form index, and the request that reached it does not run (ses_exec) -> r. Before, r <= 0 was dropped
+     ;; ("the definition stays unlinked") and the definition was missing from the program without a word (e4_thrown's note)
+     (wasm/defn- ses_miss [stg ss e r]
+       (wasm/when (wasm/< r 0)
+         (ses_row ss 69 (wasm/i32-load stg :offset 4184) (wasm/i32-load e :offset 4) 4 (wasm/i32-load stg :offset 4000)
+           (wasm/memory-size) 0
+           (wasm/if (e4_decl (wasm/- -1 r)) (program/thrown (wasm/i32-load e :offset 8) (wasm/- -1 r)) (wasm/- -1 r)))   ;; "<definition>: <why>"
+         (wasm/i32-store ss (wasm/+ (wasm/i32-load ss :offset 1424) 1) :offset 1424))
+       r)
      ;; v (a value word) as Clojure's truth: nil and false are false, every other value true
      (wasm/defn- ses_truthy [v]
        (wasm/when (wasm/zero? v) (wasm/return 0))
@@ -17405,7 +17450,7 @@
          (wasm/i32-store e 0 :offset 12)
          (wasm/i32-store t (wasm/+ (wasm/i32-load t) 1))))
      ;; pending root $e framed now — at its own form index, its closures' rows marked from here ($clo_root) — -> the
-     ;; module bytes (its record the last one), or <= 0 (a gap: the definition stays unlinked)
+     ;; module bytes (its record the last one), or < 0 (no frame took it, or a throw: ses_miss reports it)
      (wasm/defn- ses_frame [stg e]
        (wasm/let [nd 0]
          (tx_own (wasm/i32-load stg :offset 4144))
@@ -17953,6 +17998,7 @@
      (wasm/defn- ses_exec {:return :none} [stg ss id r0]
        (wasm/let [n 0 ln 0 p 0 q 0 f 0 fd 0 v 0 t 0 k 0 r 0 i 0 e 0 incb 0 scn 0 ch 0 ninc 0 nd 0 j 0 a 0 mb 0 x 0 ninst 0 lo 0]
          (wasm/set! n (ses_nrec stg))
+         (wasm/set! x (wasm/i32-load ss :offset 1424))   ;; the roots without a module so far
          (wasm/set! lo (wasm/i32-load ss :offset 1520))   ;; the C-answered definitions' records marked (ses_cexec)
          (wasm/when (wasm/bit-and (wasm/<=u n r0) (wasm/zero? lo)) (wasm/return))
          (ses_flat stg ss (wasm/if lo (wasm/select (wasm/- lo 1) r0 (wasm/<u (wasm/- lo 1) r0)) r0))
@@ -18000,6 +18046,7 @@
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br sl)))
              (wasm/br xl)))
+         (wasm/when (wasm/not= x (wasm/i32-load ss :offset 1424)) (wasm/return))   ;; a definition it reaches has no module: ses_miss's E row
          (wasm/set! n (ses_nrec stg))
          (wasm/set! r (wasm/i32-load stg :offset 4024))
          (wasm/set! i 0)
@@ -18512,6 +18559,7 @@
              (wasm/set! p (dec_end (wasm/+ ss 5)))
              (wasm/set! id (dec_at (wasm/+ ss 5)))
              (wasm/set! len (dec_at (wasm/+ p 1)))
+             (wasm/i32-store stg id :offset 4184)   ;; ses_miss names the request
              ;; "eval": the n bytes are source
              (wasm/when (wasm/= op 1818326629)
                (ses_ckout ss)

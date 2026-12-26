@@ -91509,6 +91509,22 @@
                        (scat (dec_leaf (wasm/i32-load c :offset 16)) (mklit 41 0 1)))))))   ;; ")"
              (wasm/return m)))
          (pstr1 v)))
+     ;; A THROW INSIDE THE COMPILER, for boot.vs e4_thrown: "<definition>: <what was thrown>" — $n its name
+     ;; leaf (0 none), the mark of a split function's private leaf (0x01"va" its rest arm, 0x01"wa" a wide one) left out; $p
+     ;; the caught payload: a program exception's message (xwhy), else the trip's number
+     (wasm/defn thrown [n p]
+       (wasm/let [q 0]
+         (wasm/if (wasm/>u n 65535)
+           (wasm/when (kernel/string_is_string n)
+             (wasm/when (wasm/>u (kernel/string_length n) 3)
+               (wasm/when (wasm/bit-and (wasm/= (pg_string_byte_at n 0) 1) (wasm/= (pg_string_byte_at n 2) 97))
+                 (wasm/set! n (ssub n 3 (kernel/string_length n))))))
+           (wasm/set! n (mklit 1836216166 0 4)))   ;; "form"
+         (wasm/set! q (xwhy p))
+         (wasm/if (wasm/>u q 65535)
+           (wasm/when (wasm/zero? (kernel/string_is_string q)) (wasm/set! q (pstr1 q)))
+           (wasm/set! q (scat (mklit 38622231884404 0 6) (dec_leaf q))))   ;; "trip #"
+         (scat (scat n (mklit 8250 0 2)) q)))   ;; ": "
      ;; an INT32 box? · a non-negative i32 as its decimal text (a cursor's line / column)
      (wasm/defn- int32box_p [x]
        (wasm/when (wasm/<=u x 65535) (wasm/return 0))
