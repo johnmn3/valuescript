@@ -24,7 +24,7 @@ engine-prebuilt gate  pass=31 fail=1 skip=1
   PASS  test-list  exit 0
   PASS  build-help  exit 0
   PASS  build-usage  exit 2
-  PASS  edit  exit 0
+  PASS  edit  started (killed after 20s); no compile
   SKIP  inspect  atom.broker not checked out (dependency)
   PASS  nrepl-help  exit 0
   PASS  vs-repl-help  exit 0
@@ -32,8 +32,8 @@ engine-prebuilt gate  pass=31 fail=1 skip=1
   PASS  vs-aot-toolchain-id  exit 0
   PASS  vs-aot-build-eval-any  exit 0
   PASS  vs-load-help  usage printed
-PASS  define-e: 1. a clean tree: (gate-fib-a 27) in 197 ms (at most 1500), its compile's run 202.7 s
-PASS  define-e: 2. docs/build.md edited and staged: (gate-fib-b 27) in 144 ms (at most 1500), its compile's run 75.1 s
-PASS  define-e: 3. docs/build.md edited and staged, no Java on PATH: (gate-fib-c 27) in 154 ms (at most 1500), its compile's run 113.6 s
+PASS  define-e: 1. a clean tree: (gate-fib-a 27) in 122 ms (at most 1500), its compile's run 199.4 s
+PASS  define-e: 2. docs/build.md edited and staged: (gate-fib-b 27) in 174 ms (at most 1500), its compile's run 78.4 s
+PASS  define-e: 3. docs/build.md edited and staged, no Java on PATH: (gate-fib-c 27) in 123 ms (at most 1500), its compile's run 123.2 s
 PASS  define-e: 5a. src/vs/repl/vocab.vs edited: right answer, interpreted, and the file named; it said: run interpreted, which is slow: src/vs/repl/vocab.vs is edited, and compiled code is built from it. Commit the edit or undo it, and they are compiled at the next run.
-PASS  define-e: 5b. the edit undone: the same function: (gate-fib-d 27) in 205 ms (at most 1500), its compile's run 73.8 s
+PASS  define-e: 5b. the edit undone: the same function: (gate-fib-d 27) in 128 ms (at most 1500), its compile's run 77.4 s
