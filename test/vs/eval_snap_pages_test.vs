@@ -55,6 +55,22 @@
       (let [i-snap (str/index-of a "(eval-any-snap-point)\n") i-cp (str/index-of a "(rs/project-classpath)")]
         (is (and i-snap i-cp (< i-snap i-cp)))))))
 
+;; THE EVALUATOR SERVES EVERY TERMINAL: its key holds the variables its initialisation reads and no other. Until 2026-12-25
+;; it held TMPDIR and every XDG_*, so an editor, cron, or the next login (XDG_SESSION_ID) found no evaluator: its first -e
+;; took 238-340 ms, not 20-30, and built the same 55 MB image again behind the user.
+(deftest the-evaluator-serves-every-terminal
+  (let [c (text "src/engine/aot/vs.c") i (str/index-of c "static char *snap_env(void) {")
+        j (when i (str/index-of c "THE RELEASE'S DELTAS" i)) f (if (and i j) (subs c i j) "")]
+    (is (and i j) "aot/vs.c defines snap_env")
+    (is (str/includes? f "strncmp(s, \"XDG_CACHE_HOME=\", 15)") "the cache home is in the key (session.vs release-dir reads it)")
+    (is (not (str/includes? f "\"XDG_\"")) "no other XDG_* variable is")
+    (is (not (str/includes? f "TMPDIR")) "nor TMPDIR")
+    (is (str/includes? f "!strncmp(s, \"VS_E_REST=\", 10)") "a line's own text, the rest after its definitions, is not in it")
+    (testing "the evaluator's sources read no other XDG_* variable and no TMPDIR"
+      (doseq [p ["toolchain/eval-any.vs" "src/repl/repl.vs" "src/vs/repl/session.vs" "src/vs/repl/eval.vs" "src/vs/main/fs.vs"
+                 "src/vs/main/read.vs"]]
+        (is (= [] (remove #{"XDG_CACHE_HOME"} (map second (re-seq #"getenv \"((?:XDG_|TMPDIR)[A-Z_]*)\"" (text p))))) p)))))
+
 (deftest the-pack-is-never-compiled-around
   (let [c (text "src/engine/aot/vs.c")]
     (is (str/includes? c "const char *sy = getenv(\"VS_E_SNAP_SYNC\");") "snap_kick waits when asked (VS_E_SNAP_SYNC)")

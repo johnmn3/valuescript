@@ -1376,9 +1376,18 @@ static int snap_wasmtime(char *out, size_t n) {
   return 0;
 }
 static int snap_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
-/* what the image's initialisation may read: every VS_* / VALUESCRIPT_* / XDG_* variable, HOME, TMPDIR and
- * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_REPL_SNAP_SYNC,
- * VS_E_SNAP_SYNC, VS_E_TIER) left out: how a build or a run goes, not what the image reads */
+/* what the image's initialisation reads: every VS_* / VALUESCRIPT_* variable (the kernel's switches, the evaluator's
+ * own), LIB_CHAIN_SKIP, and the cache home a hydrated release is under (session.vs release-dir: XDG_CACHE_HOME, else
+ * HOME), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_E_REST, VS_REPL_SNAP_SYNC, VS_E_SNAP_SYNC,
+ * VS_E_TIER) left out: how a build or a run goes, not what the image reads.
+ * NOTHING ELSE OF THE ENVIRONMENT: a variable the initialisation does not read is no reason for another image, and a
+ * run reads its own (System/getenv asks the host at each call, after the restore), so none of it can answer for
+ * another's. VS_E_REST is such a one: a line's own text after its definitions, set by main for the program the line runs
+ * as. It was here until 2026-12-25, so each different line with a definition built and left an image of its own (3 of the
+ * box's 15 images were such lines', 55 MB each). TMPDIR and every XDG_* were here until the same day: a prepared
+ * install's first -e from a shell with another XDG_DATA_DIRS or TMPDIR, or a new login (XDG_SESSION_ID), found no image,
+ * answered in 238-340 ms instead of 20-30, built the same image again behind the user and left 55 MB for each (MEASURED
+ * 2026-12-25, box, load 14). */
 static char *snap_env(void) {
   size_t n = 0, len = 1;
   for (char **e = environ; *e; e++) n++;
@@ -1387,10 +1396,11 @@ static char *snap_env(void) {
   for (char **e = environ; v && *e; e++) {
     const char *s = *e;
     if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10) ||
-        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18) || !strncmp(s, "VS_E_SNAP_SYNC=", 15) || !strncmp(s, "VS_E_TIER=", 10))
+        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18) || !strncmp(s, "VS_E_SNAP_SYNC=", 15) || !strncmp(s, "VS_E_TIER=", 10) ||
+        !strncmp(s, "VS_E_REST=", 10))
       continue;   /* how a build runs, not what it reads */
-    if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) ||
-        !strncmp(s, "TMPDIR=", 7) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
+    if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_CACHE_HOME=", 15) ||
+        !strncmp(s, "HOME=", 5) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
   }
   char *t = v ? malloc(len) : 0;
   if (t) {
