@@ -421,3 +421,13 @@
   (is (str/includes? (run1 "(load-file \"/tmp/vs-session-test-stop.vs\")") "Unable to resolve symbol: nope-err"))
   (is (= "" (out)))
   (is (= "1" (run1 "before-err"))))
+
+;; a fn node keeps the name it was given (program_runtime.vs $afnfin): the name was freed under the node, and a later
+;; free of the fn that captured it dropped whatever block had taken its place
+(deftest a-fn-node-keeps-its-name
+  (is (= "#'user/fnl199" (run1 (apply str "(defmacro fnl [n] (list 'defn n ['a] 1))"
+                                      (map (fn [i] (str "(fnl fnl" i ")")) (range 200))))))
+  (is (= "[1 1]" (run1 "[(fnl0 0) (fnl199 0)]")))
+  (is (= "#'user/fnm19" (run1 (apply str (map (fn [i] (str "(defprotocol FnP" i " (fnm" i " [a b c d]))")) (range 20))))))
+  (is (= "[7 8]" (run1 (str "(extend-type Long FnP0 (fnm0 [a b c d] 7) FnP19 (fnm19 [a b c d] 8)) "
+                            "[(fnm0 1 2 3 4) (fnm19 1 2 3 4)]")))))

@@ -7981,7 +7981,12 @@
        (wasm/let [sym 0 m 0 z 0]
          (wasm/when (wasm/not= (wasm/i32-load arity) 1095126560) (wasm/unreachable))   ;; 'AFN '
          (wasm/when (wasm/< (wasm/i32-load (wasm/+ arity 16)) 10) (wasm/unreachable))
-         (wasm/i32-store (wasm/+ arity 52) nm)   ;; name    (slot 7)
+         ;; name (slot 7) and zone (slot 8, below): THE STORE RULE AT CONSTRUCTION ($acst) — the record is a raw frame made in
+         ;; vs-fn-arity's scope, already counted, so no later walk holds what is written into it here: the store does.
+         ;; MEASURED before: vs-fn-core's scope close freed the name under the record (its count 0); a closure the evaluator
+         ;; captured it in then named a freed block, and that closure's own free dropped the block's next owner — a macro
+         ;; expanding to two (defn n [a] 1) forms: "Cannot destructure: (2)"
+         (acst arity 52 nm)
          ;; slot 6 holds the RAW slot number (0 = none). An anonymous fn's self-slot is nil, which reaches this
          ;; leg as a NIL box — non-zero, and $uzp answers a NIL box as itself — so the `i32.eqz` guard let a slab
          ;; POINTER into the slot: $irfnmeta boxed it, $irfncreate unboxed it into IRFn.selfSlot, and
@@ -8000,7 +8005,7 @@
              (wasm/set! m (symm sym)))
            (wasm/when (wasm/not= m 0)
              (wasm/set! z (mg_lookup_bytes m (lit4 122 111 110 101)))))   ;; "zone"
-         (wasm/i32-store (wasm/+ arity 56) z)   ;; zone (slot 8)
+         (acst arity 56 z)   ;; zone (slot 8)
          arity))
      ;; ── the analyzer's OPTS record · the ANODE aux table · the core-name roster · the
      ;;    structPath vector ──────────────────────────────────────────────────────────
@@ -8312,7 +8317,7 @@
            (wasm/return node))
          ;; an 'AFN ' record + "name": slot 7 (the $afnfin store)
          (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load node) 1095126560) (str_content_eq key (lit_name4)))
-           (wasm/i32-store (wasm/+ node 52) val)
+           (acst node 52 val)
            (wasm/return node))
          ;; the aux keys: loc / structPath / defName -> the in-slab side table at 504
          (wasm/when (wasm/zero?
@@ -16300,7 +16305,8 @@
          (wasm/when (wasm/= (wasm/i32-load x) -791621423)
            (wasm/set! y (wasm/i32-load (wasm/+ x 16)))
            (wasm/when (wasm/bit-or (irnode_p y) (irlist_p y))
-             (wasm/return (cbox_i32 (il_copy y base ps as bnd))))
+             ;; held as every IR block is ($ppheld): the list or node it goes into was held before this store. By reading
+             (wasm/return (ppheld (cbox_i32 (il_copy y base ps as bnd)))))
            (wasm/return x))
          (wasm/when (irlist_p x)
            (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -27047,7 +27053,10 @@
      (wasm/defn- var_fn [v s]
        (wasm/let [f 0]
          (wasm/when (wasm/zero? (kernel/ks_atomic_load32 (wasm/+ v 36)))
-           ;; THE TALLY: the var holds its fn value for its life (the fn-value memo may evict it)
+           ;; THE TALLY: the var holds its fn value for its life (the fn-value memo may evict it), and the name with it: the
+           ;; closure's cid IS the name's block and no edge of the closure ($tl_edges walks its captures), so a name built at
+           ;; run time, for a var an earlier call named, went at its scope's toss under the closure. By reading
+           (wasm/drop (kernel/tally_hold s))
            (wasm/set! f (fnval s))
            (wasm/drop (kernel/tally_hold f))
            (wasm/when (wasm/not= (kernel/ks_atomic_cas32 (wasm/+ v 36) 0 f) 0)
