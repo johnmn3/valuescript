@@ -13,7 +13,7 @@
    Sessions are binding sets over ONE runtime (ruling 6): vars, loaded namespaces and namespace aliases are the
    instance's; *ns*, *1 *2 *3 *e are a session's. `require` loads a namespace from source on the classpath —
    VS_REPL_PATH and the project's deps.edn :paths / :local/root deps — in this instance, mid-session (ruling 7)." {:vs/lang true}
-  (:require [System :as System] [clojure.string :as str]
+  (:require [System :as System] [Thread :as Thread] [clojure.string :as str]
             [vs.repl.eval :as ev]
             [vs.repl.print :as pr]
             [vs.repl.read :as rd]
@@ -85,7 +85,9 @@
   [lim]
   (str "… [output truncated at " lim " bytes]"))
 
-(defn- out-raw! [s] (let [f (:out @ev/ctx)] (if f (f s) (print s))))
+;; the session's writer, unless a stream is bound over the program's own: `(binding [*out* *err*] …)`, with-out-str's
+(defn- out-raw! [s]
+  (let [f (:out @ev/ctx)] (if (and f (identical? *out* (vs.core/rt-stream-std 1))) (f s) (print s))))
 
 (defn- ends-nl? [s] (and (> (.-length s) 0) (= 10 (.charCodeAt s (dec (.-length s))))))
 
@@ -185,6 +187,17 @@
 (defn- r-prn [& xs] (out-values! xs true "\n"))
 (defn- r-pr [& xs] (out-values! xs true ""))
 (defn- r-newline [] (out! "\n"))
+;; MEASURED before (2026-12-25): `(printf "%s\n" "x")` was no name of the evaluator's, and `vs -e` compiled it for minutes
+(defn- r-printf [fmt & xs] (r-print (apply format fmt xs)))
+
+;; what the runtime prints itself goes to its own *out*, past a session whose writer is not that (nREPL's): the time printed
+;; here, and a runtime printer's text caught and printed as the session prints
+(defn- r-time* [f]
+  (let [t0 (System/nanoTime) v (f)]
+    (r-prn (str "Elapsed time: " (/ (- (System/nanoTime) t0) 1000000.0) " msecs"))
+    v))
+(defn- caught-out [f]
+  (fn [& xs] (let [v (atom nil) s (with-out-str (reset! v (apply f xs)))] (out! s) @v)))
 
 ;; the string-answering printers honor *print-length* / *print-level*, as Clojure's do, and — a VS extension: Clojure's
 ;; have no byte cap — answer at most *output-limit* bytes, then the marker (OUTPUT-CONTROL.md §2), so `(pr-str (range))`
@@ -442,13 +455,32 @@
   (install-deltas!)
   nil)
 
+(defn- method-table
+  "the table of a protocol's method (macros.vs expand-defprotocol-leg: `(def P--vs-t-m (object-array 512))`), by the name the
+   method's body gives the kernel. The kernel reads that name in the program's registry, where a definition of the session's is
+   only when defs are mirrored there. MEASURED before (2026-12-25, `vs -e`'s evaluator): every call of a method whose protocol the
+   line itself defines threw java.lang.NullPointerException, `(do (defprotocol Q (q [x])) (extend-type String Q (q [x] 1)) (q \"a\"))`"
+  [nm]
+  (let [t (get @ev/globals nm)] (if (nil? t) (ev/program-value nm) t)))
+
 (defn- -overrides
   "the REPL's own functions over the runtime's: output capture, namespaces, require, the measured value-dispatch
    divergences above"
   []
   {"/" r-div "quot" r-quot "rem" r-rem "mod" r-mod "max" r-max "min" r-min "assoc" r-assoc
-   "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline
+   "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline "printf" r-printf
    "pr-str" r-pr-str "prn-str" r-prn-str "print-str" r-print-str "println-str" r-println-str
+   "time*" r-time* "with-in-str*" (fn [s f] (with-in-str* s f))
+   "clojure.pprint/pprint" (caught-out (fn ([x] (vs.core/prog--clojure-pprint--pprint--1 x))
+                                           ([x w] (vs.core/prog--clojure-pprint--pprint--2 x w))))
+   "clojure.pprint/print-table" (caught-out (fn ([rows] (vs.core/prog--clojure-pprint--print-table--1 rows))
+                                                ([ks rows] (vs.core/prog--clojure-pprint--print-table--2 ks rows))))
+   ;; a protocol method's call by its table's name: the kernel's own rows over the table itself (rt-ptab-fn: the type's
+   ;; implementation, else the miss that says there is none)
+   "rt-ptc-fn" (fn [nm x] (vs.core/rt-ptab-fn (method-table nm) x))
+   "rt-ptc-call1" (fn [nm x] ((vs.core/rt-ptab-fn (method-table nm) x) x))
+   "rt-ptc-call2" (fn [nm x a] ((vs.core/rt-ptab-fn (method-table nm) x) x a))
+   "rt-ptc-call3" (fn [nm x a b] ((vs.core/rt-ptab-fn (method-table nm) x) x a b))
    "read-string" r-read-string "require" r-require "in-ns" r-in-ns "load-file" r-load-file
    "resolve" (fn ([s] (r-resolve nil s)) ([env s] (r-resolve env s)))
    ;; the analyzer's String .indexOf / .lastIndexOf arm (IDXOF, analyzer.vs, 2026-11-15) tests its receiver with the
@@ -513,6 +545,8 @@
    "get-thread-bindings" (fn [] (ev/var-mark-bindings))
    "with-bindings*" (fn [m f & args] (ev/push-bindings! m) (try (ev/invoke f (vec args)) (finally (ev/pop-bindings!))))
    "System/getProperty" (fn ([k] nil) ([k d] d))
+   ;; the runtime's own arms, which the generated vocabulary leaves out (System/exit is the line runner's: vs.repl.line)
+   "System/nanoTime" (fn [] (System/nanoTime)) "Thread/sleep" (fn [ms] (Thread/sleep ms) nil)
    "System/getenv" (fn ([] {}) ([k] (System/getenv k)))})
 
 ;; ── doc metadata: captured from the defining form ───────────────────────────────────────────────────────────

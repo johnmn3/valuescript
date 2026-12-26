@@ -57,7 +57,7 @@ KEPT_VALUES = {"System/currentTimeMillis", "sleep", "uuid", "vswap!", "char-esca
 # strings — vs/docs/abi.md, Bytes); Clojure's is a one-argument cast to byte[]. Names babashka does not carry:
 # find-keyword (clojure.core's, absent from babashka) and keyword-identical? (ClojureScript's) — UP1 A1's keyword fns;
 # with-precision* (VS's own)
-VS_ARGLISTS = {"bytes": [["&", "parts"]], "find-keyword": [["name"], ["ns", "name"]],
+VS_ARGLISTS = {"bytes": [["&", "parts"]], "defmethod-add": [["mf", "v", "f"]], "find-keyword": [["name"], ["ns", "name"]],
                "keyword-identical?": [["x", "y"]],
                # the function `with-precision` expands to (macros.vs with-precision-core): the body as a thunk under
                # a MathContext (UP1 A2; a pass-through before it, left out of the vocabulary then)
@@ -66,6 +66,10 @@ VS_ARGLISTS = {"bytes": [["&", "parts"]], "find-keyword": [["name"], ["ns", "nam
                # MEASURED without it (cohost boot, 2026-12-04, pair e81074905acf6c40): loading cohost.shim stopped with
                # `Unable to resolve symbol: delay* in this context`
                "delay*": [["thunk"]],
+               # with-out-str and time (macros.vs: `(with-out-str* (fn [] …))`, `(time* (fn* [] …))`)
+               "with-out-str*": [["thunk"]], "time*": [["thunk"]],
+               # eve.bin's byte strings (landing #23): core.vs prog--binary--*, --binary?--1, --binary-ubyte--2, --slurp-bytes--1
+               "binary": [[], ["&", "parts"]], "binary?": [["x"]], "binary-ubyte": [["b", "i"]], "slurp-bytes": [["f"]],
                # L15 C24: the core's task loop (core.vs THE TASK LOOP), VS's own names
                "set-timer!": [["f", "ms", "repeat?"]], "clear-timer!": [["id"]], "queue-microtask!": [["f"]],
                "run-loop!": [[]]}
@@ -79,7 +83,10 @@ ANALYZER_EMITTED = {
     "prog-h-state-swap-stmt2": [["q0", "q1", "q2", "a", "f"]],
     "prog-h-state-swap-stmt3": [["q0", "q1", "q2", "a", "f", "x"]],
     "prog-h-state-swap-stmt4": [["q0", "q1", "q2", "a", "f", "x", "y"]],
-    "rt-win-open": [[]], "rt-win-q1": [[]], "rt-win-q2": [[]],
+    "rt-win-open": [[]], "rt-win-close": [[]], "rt-win-q1": [[]], "rt-win-q2": [[]],
+    # a statement swap! whose write needs no window (analyzer.vs stmt-swap-window?; added to vocab.vs by hand in 90e0ceb2307)
+    "prog-h-state-swap-plain2": [["a", "f"]], "prog-h-state-swap-plain3": [["a", "f", "x"]],
+    "prog-h-state-swap-plain4": [["a", "f", "x", "y"]],
     # `(catch <Class> e …)` asks `(vs.core/prog-h-catch? "<fqcn>" e)` whether the clause takes the thrown value (UP1 A3,
     # analyzer.vs catch-test). MEASURED without it: `(try (throw (ex-info "x" {})) (catch Exception e …))` in the REPL
     # stopped with `Unable to resolve symbol: vs.core/prog-h-catch?` (vs/repl/test/session_test.vs).
@@ -99,6 +106,10 @@ ANALYZER_EMITTED = {
     # rk_supersede). MEASURED without it (D72, pairs c0ed2a39 and 756da5f9): `(loop [i 0 acc []] (if (< i 3) (recur (inc
     # i) (conj acc i)) acc))` in the REPL answered `Unable to resolve symbol: vs.core/rt-supersede in this context`.
     "rt-supersede": [["old", "new"]],
+    # a protocol method's one signature of 1-3 params (macros.vs defprotocol): the kernel's call by the method's name.
+    # MEASURED without them (2026-12-25): `(do (defprotocol Q (q [x])) (extend-type String Q (q [x] 1)) (q "a"))` answered
+    # `Unable to resolve symbol: vs.core/rt-ptc-call1 in this context`.
+    "rt-ptc-call1": [["name", "x"]], "rt-ptc-call2": [["name", "x", "a"]], "rt-ptc-call3": [["name", "x", "a", "b"]],
     "prog-h-throwable":[["cls", "msg"]], "prog-h-defonce": [["v", "f"]], "prog-h-defmulti": [["v", "nm", "d", "dflt", "h"]],
     "prog-h-def-meta!": [["v", "m"]], "prog-h-def-var!": [["v"]], "prog-h-def-unbound": [["v"]],
     "prog-h-type-object": [["qname"]], "prog-h-vs-type": [["x"]], "prog-h-jindex-of": [["s", "x", "from"]],
@@ -156,7 +167,29 @@ ANALYZER_EMITTED = {
     "rt-field2": [["x", "l1", "a1", "l2", "a2", "kw"]], "rt-hof-at": [["it", "hi", "lo"]], "rt-indexed?": [["x"]],
     "rt-int32?": [["x"]], "rt-kvec?": [["x"]], "rt-ns-of": [["s"]], "rt-ptc-fn": [["name", "x"]], "rt-range-parts":
     [["c"]], "rt-stream-std": [["k"]], "rt-struct-alloc-t": [["shape", "w", "lay", "flags"]], "rt-window-parts":
-    [["c"]],    # L15 C6/C8/C11/C14 (host interop): the Java model's lowerings (analyzer.vs java-core-name, java-invoke-node,
+    [["c"]],
+    # The doors at the call (analyzer.vs gd-*, sd-*, td-*, rd-*, ac-*, 2026-12-09 … 12-23): a user namespace's `(get c k)`,
+    # `(:k c)`, `(nth v i)`, `(str a b)`, `conj!`, `assoc!`, a chain of `assoc`s and a map destructure ask a kernel row at
+    # the site, tell its "no door" answer by rt-same? and then call core's member. MEASURED without them (2026-12-25, the
+    # packed evaluator of 5febf4addbf): 33 of 69 everyday lines went unanswered, most of them with `Unable to resolve symbol:
+    # vs.core/rt-get-door` (rt-nth-door, rt-str2-door, prog-h-ac-last …) — `vs -e '(get {:a 1} :a)'` on a fresh install then
+    # compiled for minutes. test/vs/hi_repl_vocab_current_test.vs fails when a lowering writes a row this file does not serve.
+    "rt-same?": [["a", "b"]], "rt-get-door": [["c", "k", "nf"]], "rt-nth-door": [["v", "i"]],
+    "rt-str2-door": [["a", "b"]], "rt-conj-door": [["t", "x"]], "rt-assoc-door": [["t", "k", "v"]],
+    "rt-reset-door": [["a", "v"]], "prog--get--2": [["c", "k"]], "prog--get--3": [["c", "k", "nf"]],
+    "prog--nth--2": [["v", "i"]], "prog--str--2": [["a", "b"]], "prog--conj!--2": [["t", "x"]],
+    "prog--assoc!--3": [["t", "k", "v"]], "prog--reset!--2": [["a", "v"]], "prog--string?--1": [["x"]],
+    # `(defmulti area :shape)` (macros.vs -mm-reader-kw), `(declare x) … (def x)`, and clojure.repl's three printers
+    "prog-h-defmulti-kwr": [["v", "nm", "d", "dflt", "h", "kr"]], "rt-var-root": [["v"]],
+    "prog-h-repl-doc": [["sym"]], "prog-h-repl-dir": [["ns"]], "prog-h-repl-source": [["n"]],
+    # clojure.core's values that are rows (analyzer.vs core-value-fn): print-method, print-dup, default-data-readers, Inst; an
+    # extend-type / extend-protocol of Inst (macros.vs expand-extend-type-leg*); a line-seq reduced or doseq'd over (ls-source).
+    # MEASURED without them (2026-12-25): `(defmethod print-method …)`, `(satisfies? Inst (java.util.Date.))` and
+    # `default-data-readers` answered `Unable to resolve symbol: vs.core/print-method-mfn` (inst-protocol …) in this context
+    "print-method-mfn": [[]], "print-dup-mfn": [[]], "default-data-readers-map": [[]], "inst-protocol": [[]],
+    "core-proto-extend!": [["p", "tk", "mname", "f"]], "vs.interop/line-source": [["rdr"]],
+    "prog-h-ac-open": [["m", "k", "v"]], "prog-h-ac-step": [["t", "k", "v"]], "prog-h-ac-last": [["t", "k", "v"]],
+    # L15 C6/C8/C11/C14 (host interop): the Java model's lowerings (analyzer.vs java-core-name, java-invoke-node,
     # java-io-form, the `C.` constructor) call vs.interop by its qualified name; the REPL engine composes vs.interop
     # (vs.repl.embed requires it). MEASURED without them: `(.toUpperCase "abc")`, `(type 1)`, `(class "a")`,
     # `(slurp f :encoding "UTF-8")` in the REPL answered `Unable to resolve symbol: vs.interop/invoke` (type-of,
@@ -232,13 +265,14 @@ BB_ARGLISTS = r"""
 
 EXCLUDED = {
     # special forms and macros the analyzer owns, and names that are not functions
-    "def", "declare", "delay", "lazy-seq", "lazy-seq*", "with-out-str*", "clojure.lang.BigInt",
+    "def", "declare", "delay", "lazy-seq", "lazy-seq*", "clojure.lang.BigInt",
     "drop the name and the analyzer will reject it", "resolvable not in CORE_IMPLS", "truth_",
-    # host interop with no meaning in a wasm guest, and the test runner's internals
-    "js->clj", "clj->js", "into-array", "to-array", "make-array", "aclone", "aget", "aset", "alength",
+    # host interop with no meaning in a wasm guest, and the test runner's internals (Java arrays are core's own since UP1 A2:
+    # left out until 2026-12-25, `(aget (int-array [1 2]) 0)`, areduce and every defprotocol went unanswered here)
+    "js->clj", "clj->js",
     "available-processors", "*test-results*", "report-pass!", "report-fail!", "use-fixtures",
     "thread-dispatch", "thread-future", "thread-pmap", "thread-spawn", "thread-pmap-sync", "thread-warm-pool!",
-    "push-thread-bindings", "pop-thread-bindings", "defmethod-add", "defmulti-create",
+    "push-thread-bindings", "pop-thread-bindings", "defmulti-create",
     # the REPL provides its own (output capture, namespaces, require — vs.repl.session)
     "println", "print", "prn", "pr", "printf", "newline", "resolve", "find-ns", "all-ns", "ns-publics", "intern",
     "read-string",
@@ -468,13 +502,17 @@ def main():
     entries = [(n, wrapper(n, als[n]) if als[n] else n) for n in names]
 
     def single_arities(n):
-        """the single-arity wrappers of n's fixed arities 0..3 (a call site with k arguments compiles to one)"""
+        """the single-arity wrappers of n's fixed arities 0..3, and of every arity of a row the analyzer writes itself
+        (its call sites are hot whatever their count: prog-h-c9-site's six, rt-field2's six, added by hand until
+        2026-12-25); a call site with k arguments compiles to one"""
         al = als[n]
         if not al or n in SPECIAL:
             return []
         fixed = {len(a) for a in al if "&" not in a}
         var = [a.index("&") for a in al if "&" in a]
         ks = sorted(k for k in range(4) if k in fixed or (var and k >= min(var)))
+        if n in ANALYZER_EMITTED:
+            ks = sorted(set(ks) | fixed)
         out = []
         for k in ks:
             ps = " ".join("a%d" % i for i in range(k))

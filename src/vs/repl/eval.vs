@@ -511,7 +511,10 @@
       ;; a def with no init that no declare made has the init `(vs.core/prog-h-def-unbound (var name))` (UP1 D1: a var
       ;; with no root is Clojure's Var$Unbound, one with a root keeps it): the REPL var keeps the value it has, as
       ;; Clojure's def keeps a root — nil for a new one (c-def interns it nil), the REPL's unbound value before D1
-      (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-unbound") a0)
+      ;; — and `(vs.core/rt-var-root (var name))` the one a declare made (analyzer.vs vs-def, A5), which reads the same: what
+      ;; the var holds, else nil. MEASURED before (2026-12-25): `(do (declare zz) (def zz 1) zz)` answered `Unable to resolve
+      ;; symbol: vs.core/rt-var-root`, and the kernel's row handed the REPL's mark read past the memory's end
+      (and (= "var" (.-op f)) (or (= (.-name f) "vs.core/prog-h-def-unbound") (= (.-name f) "vs.core/rt-var-root")) a0)
       (let [c (c-var-row-mark a0)] (fn [env] (get @globals (var-mark-name (c env)))))
       ;; (defonce name expr) is (def name (vs.core/prog-h-defonce (var name) (fn [] expr))) (macros.vs, UP1 D1): expr runs
       ;; only when no def gave the var a root (`rooted`), else the var keeps its value — Clojure's defonce. MEASURED
@@ -521,6 +524,22 @@
       (let [c (c-var-row-mark a0) th (cnode (nth as 1))]
         (fn [env] (let [qn (var-mark-name (c env))]
                     (if (contains? @rooted qn) (get @globals qn) (invoke (th env) [])))))
+      ;; (defmulti name …) is (def name (vs.core/prog-h-defmulti (var name) "name" dispatch default hierarchy)), with a sixth
+      ;; argument when the dispatch form reads one keyword (prog-h-defmulti-kwr: macros.vs -mm-reader-kw). The row asks the
+      ;; runtime's var whether it holds a multimethod already, and keeps that one (Clojure's defmulti is a defonce); the
+      ;; REPL's var is a mark, so its table is asked here and the row is given a var no def has reached. MEASURED before
+      ;; (2026-12-25): `(do (defmulti area :shape) …)` answered `Unable to resolve symbol: vs.core/prog-h-defmulti-kwr`, and
+      ;; the row handed the mark read past the memory's end
+      (and (= "var" (.-op f)) (or (= (.-name f) "vs.core/prog-h-defmulti") (= (.-name f) "vs.core/prog-h-defmulti-kwr")) a0 (> (count as) 4))
+      (let [c (c-var-row-mark a0) cs (cnodes (rest as))]
+        (fn [env]
+          (let [held (get @globals (var-mark-name (c env)))]
+            (if (vs.core/rt-mfn? held)
+              held
+              (let [xs (run-all cs env) v (vs.core/rt-var-of "vs.repl/a-new-multimethod")]
+                (if (> (count xs) 4)
+                  (vs.core/prog-h-defmulti-kwr v (nth xs 0) (nth xs 1) (nth xs 2) (nth xs 3) (nth xs 4))
+                  (vs.core/prog-h-defmulti v (nth xs 0) (nth xs 1) (nth xs 2) (nth xs 3))))))))
       ;; the analyzer's last-use drop (analyzer.vs L21 A1 / C2: `(vs.core/rt-drop-own x)` once a fresh value's reads are
       ;; done) frees what x holds. The evaluator's values are not the compiled code's: a literal node answers the one
       ;; value it captured (the "literal" arm of cnode), so a dropped "fresh" value may be one the session still holds.
@@ -725,17 +744,25 @@
                   :f f})
     cell))
 
-(defn- c-fn-cell
-  "a fn node -> (fn [env] cell)"
+(defn- fn-node-name
+  "the name a fn node carries, or nil. Only a fn of several arities is asked: its name is counted when its node is made. A
+   one-arity fn's is written into the finished node and counted by nobody (program_runtime.vs $afnfin), so it is freed
+   when the step that made it ends, and what is read there later is whatever took its place: a closure that captured it
+   gave back a count it had never taken, and a live block was freed under its owner (MEASURED: `(for [x [1 2] y [3 4]]
+   [x y])` 5 wrong counts, a deftype line \"Cannot destructure: (2 0)\"). Its callers name it: a def its var, a letfn its
+   binding"
   [n]
-  (let [multi (.-multi n)
-        ix (index-arities (if multi (mapv c-arity (kids (.-arities n))) [(c-arity n)]))
-        self (.-selfSlot n)
-        nm (let [x (.-name n)] (if (string? x) x nil))]
+  (if (.-multi n) (let [x (.-name n)] (if (string? x) x nil)) nil))
+
+(defn- c-fn-cell
+  "a fn node and the name its calls are reported by (nil: the def's that is running, else none) -> (fn [env] cell)"
+  [n nm]
+  (let [ix (index-arities (if (.-multi n) (mapv c-arity (kids (.-arities n))) [(c-arity n)]))
+        self (.-selfSlot n)]
     (fn [env] (make-cell ix self nm env))))
 
-(defn- c-fn [n]
-  (let [mk (c-fn-cell n)] (fn [env] (:f @(mk env)))))
+(defn- c-fn [n nm]
+  (let [mk (c-fn-cell n nm)] (fn [env] (:f @(mk env)))))
 
 ;; ── the other ops ───────────────────────────────────────────────────────────────────────────────────────────
 
@@ -758,7 +785,7 @@
 (defn- c-letfn [n]
   (let [bs (kids (.-bindings n))
         slots (mapv (fn [b] (.-slot b)) bs)
-        inits (mapv (fn [b] (cnode (.-init b))) bs)
+        inits (mapv (fn [b] (let [i (.-init b)] (if (= "fn" (.-op i)) (c-fn i (.-name b)) (cnode i)))) bs)
         body (cnode (.-body n))
         k (count bs)]
     (fn [env]
@@ -814,10 +841,11 @@
 
 (defn- unbound-init?
   "i is the init a def with no init has, (vs.core/prog-h-def-unbound (var name)) (analyzer.vs vs-def, UP1 D1): it gives
-   the var no root"
+   the var no root; nor does a declare's, (vs.core/rt-var-root (var name))"
   [i]
   (and i (= "call" (.-op i))
-       (let [f (.-fn i)] (and (= "var" (.-op f)) (= (.-name f) "vs.core/prog-h-def-unbound")))))
+       (let [f (.-fn i)]
+         (and (= "var" (.-op f)) (or (= (.-name f) "vs.core/prog-h-def-unbound") (= (.-name f) "vs.core/rt-var-root"))))))
 
 (defn unroot!
   "the var named qn has no root now (a declare: vs.repl.session unroot-declared!)"
@@ -841,7 +869,7 @@
     ;; recursive fn — compile to the var, not to a lookup by name on every call
     (when-not (contains? @globals qn) (swap! globals assoc qn nil))
     (let [i (.-init n)
-          mk (if (and i (= "fn" (.-op i))) (c-fn-cell i) nil)     ;; a defn: the var's cell is recorded
+          mk (if (and i (= "fn" (.-op i))) (c-fn-cell i (fn-node-name i)) nil)     ;; a defn: the var's cell is recorded
           init (if (and i (nil? mk)) (cnode i) nil)
           roots? (not (unbound-init? i))]                        ;; a def with an init gives the var a root
       (fn [env]
@@ -1093,7 +1121,7 @@
       (= op "let") (let [bs (c-bindings (.-bindings n)) body (cnode (.-body n))] (fn [env] (body (bind-all bs env))))
       (= op "loop") (c-loop n)
       (= op "recur") (c-recur n)
-      (= op "fn") (c-fn n)
+      (= op "fn") (c-fn n (fn-node-name n))
       (= op "def") (c-def n)
       (= op "vector") (let [xs (cnodes (.-items n))] (fn [env] (run-all xs env)))
       (= op "set") (let [xs (cnodes (.-items n))] (fn [env] (set (run-all xs env))))
