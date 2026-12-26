@@ -16966,7 +16966,7 @@
      ;; answer an E row of stage 5. <base> is the table size the host last answered (ss+1452, 0 at first: the builder's).
      ;; A request with no record runs nothing. The decisions are the session's and THE LINK's; the host moves bytes.
      ;; n bytes at p to fd (short writes looped; ss+1280 the iovec)
-     (wasm/defn- ses_w {:return :none} [ss fd p n]
+     (wasm/defn- ses_wd {:return :none} [ss fd p n]
        (wasm/let [w 0]
          (wasm/block d
            (wasm/loop l
@@ -16979,6 +16979,29 @@
              (wasm/set! p (wasm/+ p w))
              (wasm/set! n (wasm/- n w))
              (wasm/br l)))))
+     ;; THE STREAM BUFFER (ss+1528): the record stream is written a name, a length and an address at a time, and each was
+     ;; its own write to the host — MEASURED before (2026-12-25, docs/receipts/2026-12-25-first-launch-profile): 5.0 % of a
+     ;; compile session's samples (f1956). While ses_wrec writes, its bytes gather here and leave 4,088 at a time; it empties the
+     ;; buffer before it returns, so the file is whole when the frame names it
+     (wasm/defn- ses_wf {:return :none} [ss]
+       (wasm/let [b 0]
+         (wasm/set! b (wasm/i32-load ss :offset 1528))
+         (ses_wd ss (wasm/- (wasm/i32-load b) 1) (wasm/+ b 8) (wasm/i32-load b :offset 4))
+         (wasm/i32-store b 0 :offset 4)))
+     (wasm/defn- ses_w {:return :none} [ss fd p n]
+       (wasm/let [b 0 k 0]
+         (wasm/set! b (wasm/i32-load ss :offset 1528))
+         (wasm/when (wasm/not= (wasm/i32-load b) (wasm/+ fd 1))
+           (ses_wd ss fd p n)
+           (wasm/return))
+         (wasm/when (wasm/> (wasm/+ (wasm/i32-load b :offset 4) n) 4088) (ses_wf ss))
+         (wasm/when (wasm/> n 4088)
+           (ses_wd ss fd p n)
+           (wasm/return))
+         (wasm/when (wasm/<= n 0) (wasm/return))
+         (wasm/set! k (wasm/i32-load b :offset 4))
+         (wasm/memory-copy (wasm/+ (wasm/+ b 8) k) p n)
+         (wasm/i32-store b (wasm/+ k n) :offset 4)))
      ;; v as a ULEB to fd (ss+1296 its bytes)
      (wasm/defn- ses_wu {:return :none} [ss fd v]
        (ses_w ss fd (wasm/+ ss 1296) (wasm/- (put_u (wasm/+ ss 1296) v) (wasm/+ ss 1296))))
@@ -17205,7 +17228,7 @@
              (wasm/br dg)))
          1))
      ;; THE DEFERRED EMIT's pending roots (`session lazy`, stg+4140): stg+4144 the table — +0 the count, then
-     ;; [the prepared root · its form index · its name leaf · -] x 16 B from +16, +4 the `exec` flag; a root framed on first
+     ;; [the prepared root · its form index · its name leaf · 1 once ses_redef has asked and the image has no such name] x 16 B from +16, +4 the `exec` flag; a root framed on first
      ;; use has root 0. $e4_emit keeps a prepared FN definition here instead of framing it; under `exec` a pending
      ;; definition of the same name from an earlier form is replaced (a redefinition before first use: the older prep is
      ;; dropped, never framed). A `load` without `exec` keeps both, as the eager session does (the fixed point: MEASURED,
@@ -17391,7 +17414,11 @@
      ;; The same for a name the IMAGE defines (ses_imgp): its callers are the image's own Var-routed sites, which name it
      ;; in no session request, so under `lazy` the first redefinition of an image member stayed pending and the image kept
      ;; calling the old body (MEASURED, U2.2 fast-loop `lazy-image-reach` on the dev image 9b9a2273 and 5a7426b9:
-     ;; `:redefined` wanted, `#'clojure.core/inc` answered)
+     ;; `:redefined` wanted, `#'clojure.core/inc` answered).
+     ;; A NAME THE IMAGE LACKS IS ASKED ONCE: the image's names are its sealed symbol table's and a record or a root keeps
+     ;; its name, so ses_imgp's "no" holds for the session — a bit a record at ss+1532, a pending root's own word +12.
+     ;; MEASURED before (2026-12-25, docs/receipts/2026-12-25-first-launch-profile): every request asked it again of every
+     ;; pending definition, nine arities each, 10.3 % of a compile session's samples (f1976)
      (wasm/defn- ses_redef {:return :none} [stg ss incb]
        (wasm/let [r 0 i 0 q 0 d 0 t 0 e 0 hit 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
@@ -17402,7 +17429,12 @@
              (wasm/when (wasm/bit-and (wasm/>u d 65535)
                           (wasm/bit-and (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1456) i)) (wasm/zero? (lk_bget incb i))))
                (wasm/when (wasm/zero? (ses_sup stg ss i))
-                 (wasm/when (wasm/bit-or (ses_instp stg ss d) (ses_imgp d)) (lk_bset incb i))))
+                 (wasm/if (ses_instp stg ss d)
+                   (lk_bset incb i)
+                   (wasm/when (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1532) i))
+                     (wasm/if (ses_imgp d)
+                       (lk_bset incb i)
+                       (lk_bset (wasm/i32-load ss :offset 1532) i))))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br dl)))
          (wasm/set! t (wasm/i32-load stg :offset 4144))
@@ -17413,7 +17445,13 @@
                (wasm/br-if pd (wasm/>=u i (wasm/i32-load t)))
                (wasm/set! e (wasm/+ t (wasm/+ 16 (wasm/shl i 4))))
                (wasm/when (wasm/i32-load e)
-                 (wasm/when (wasm/bit-or (ses_instp stg ss (wasm/i32-load e :offset 8)) (ses_imgp (wasm/i32-load e :offset 8)))
+                 (wasm/set! hit (ses_instp stg ss (wasm/i32-load e :offset 8)))
+                 (wasm/when (wasm/bit-and (wasm/zero? hit) (wasm/zero? (wasm/i32-load e :offset 12)))
+                   (wasm/set! hit (ses_imgp (wasm/i32-load e :offset 8)))
+                   (wasm/when (wasm/zero? hit)
+                     (tx_own t)
+                     (wasm/i32-store e 1 :offset 12)))
+                 (wasm/when hit
                    (wasm/when (wasm/> (ses_framex stg ss e) 0)
                      (wasm/set! r (wasm/i32-load stg :offset 4024))
                      (ses_flat stg ss (wasm/- (wasm/i32-load r) 1))
@@ -17608,6 +17646,8 @@
      ;; n · (slot · arity)* the installed slots whose name the stream redefines at no arity of theirs (ses_lost); tag 0
      (wasm/defn- ses_wrec {:return :none} [stg ss fd incb]
        (wasm/let [r 0 n 0 i 0 e 0 mb 0 m 0 len 0 name 0 def 0 store 0 cr 0 nc 0 c0 0 k 0 x 0]
+         (wasm/i32-store (wasm/i32-load ss :offset 1528) (wasm/+ fd 1))   ;; THE STREAM BUFFER (ses_w), emptied below
+         (wasm/i32-store (wasm/i32-load ss :offset 1528) 0 :offset 4)
          (wasm/set! r (wasm/i32-load stg :offset 4024))
          (wasm/set! n (wasm/if r (wasm/i32-load r) 0))
          (wasm/set! i 0)
@@ -17735,7 +17775,9 @@
                  (ses_wu ss fd (wasm/shr-u x 24))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ml)))
-         (ses_wu ss fd 0)))
+         (ses_wu ss fd 0)
+         (ses_wf ss)
+         (wasm/i32-store (wasm/i32-load ss :offset 1528) 0)))
      ;; THE CACHE UNDER EXEC: a C-answered definition's records that are no fn definition (its publication: a defn's meta
      ;; record binds its Var) are marked to run with the request (ss+1516, a bit a record; ss+1520 the lowest marked + 1, 0
      ;; none), as they would were it compiled — a fn definition is reached through the leaves, as a compiled one's is.
@@ -18273,6 +18315,10 @@
            (wasm/i32-store ss 0 :offset 1520)
            (wasm/i32-store ss (alloc_or_die 4096) :offset 1524)   ;; THE HELD VALUE DEFS (ses_hold), a bit a record
            (wasm/memory-fill (wasm/i32-load ss :offset 1524) 0 4096)
+           (wasm/i32-store ss (alloc_or_die 4096) :offset 1528)   ;; THE STREAM BUFFER (ses_w): +0 its fd + 1 (0: none), +4 the bytes held, +8 the bytes
+           (wasm/i32-store (wasm/i32-load ss :offset 1528) 0)
+           (wasm/i32-store ss (alloc_or_die 4096) :offset 1532)   ;; NOT THE IMAGE'S (ses_redef): a bit a record whose name ses_imgp has refused
+           (wasm/memory-fill (wasm/i32-load ss :offset 1532) 0 4096)
            ;; … and THE INLINER off (01 "ils", program-runtime $il_root): a later form's call to an earlier defn stays a call,
            ;; through the name's stable slot, so a redefinition reaches it (THE REDEFINITION)
            (wasm/when (wasm/zero? macros)   ;; under `macros` THE INLINER stays on: no redefinition, a compile
