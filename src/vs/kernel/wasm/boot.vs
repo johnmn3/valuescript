@@ -9959,7 +9959,7 @@
          (wasm/memory-fill (wasm/i32-load x :offset 8) 0 8192)
          (wasm/i32-store x (lk_alloc L (wasm/shl n 2)) :offset 28)
          (wasm/memory-fill (wasm/i32-load x :offset 28) 0 (wasm/shl n 2))
-         (wasm/i32-store x (lk_alloc L 4194304) :offset 56)   ;; 262,144 candidates
+         (wasm/i32-store x (lk_alloc L 4194304) :offset 56)   ;; 262,144 candidates ($lk_aicand doubles it)
          (wasm/i32-store x 0 :offset 60)
          (wasm/i32-store x (lk_alloc L 3145728) :offset 40)   ;; 262,144 dead arms
          (wasm/i32-store x 0 :offset 44)
@@ -10051,9 +10051,12 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br kl)))))
      ;; the pre-pass's forward candidates: a site in $f passing $f's unwritten param k to $x's param j (any j) — the mint
-     ;; sources are closed over them ($lk_mintsrc). Past 262,144 the rule is off.
+     ;; sources are closed over them ($lk_mintsrc). The table starts at 262,144 entries and doubles when full. MEASURED
+     ;; before (2026-12-25, a one-line program on the default core): the core and eve's records pass 262,144, the rule went
+     ;; off with no reason in the receipt (`E 232 3372 1 0`), and every closure of the builder, the compiler with them, was
+     ;; linked into every program: 32,039,124 B, 20,707,698 B with the rule on (`E 10431 227858 0 0`)
      (wasm/defn- lk_aicand {:return :none :raw-memory true} [L f x tg vl sp np]
-       (wasm/let [j 0 s 0 k 0 c 0 xb 0]
+       (wasm/let [j 0 s 0 k 0 c 0 xb 0 q 0]
          (wasm/set! xb (wasm/i32-load L :offset 104))
          (wasm/block d
            (wasm/loop lp
@@ -10065,14 +10068,18 @@
                  (wasm/when (wasm/bit-and (wasm/<u k 32)
                               (wasm/zero? (lk_bit (wasm/i32-load L :offset 900) f k)))
                    (wasm/set! c (wasm/i32-load xb :offset 60))
-                   (wasm/if (wasm/>=u c 262144)
-                     (wasm/i32-store xb 1)
-                     (wasm/do
-                       (wasm/i32-store (wasm/+ (wasm/i32-load xb :offset 56) (wasm/shl c 4)) f)
-                       (wasm/i32-store (wasm/+ (wasm/i32-load xb :offset 56) (wasm/shl c 4)) k :offset 4)
-                       (wasm/i32-store (wasm/+ (wasm/i32-load xb :offset 56) (wasm/shl c 4)) x :offset 8)
-                       (wasm/i32-store (wasm/+ (wasm/i32-load xb :offset 56) (wasm/shl c 4)) j :offset 12)
-                       (wasm/i32-store xb (wasm/+ c 1) :offset 60))))))
+                   ;; full (a power of two at or past the first size): twice the entries, the old ones copied
+                   (wasm/when (wasm/bit-and (wasm/>=u c 262144)
+                                (wasm/zero? (wasm/bit-and c (wasm/- c 1))))
+                     (wasm/set! q (lk_alloc L (wasm/shl c 5)))
+                     (wasm/memory-copy q (wasm/i32-load xb :offset 56) (wasm/shl c 4))
+                     (wasm/i32-store xb q :offset 56))
+                   (wasm/set! q (wasm/+ (wasm/i32-load xb :offset 56) (wasm/shl c 4)))
+                   (wasm/i32-store q f)
+                   (wasm/i32-store q k :offset 4)
+                   (wasm/i32-store q x :offset 8)
+                   (wasm/i32-store q j :offset 12)
+                   (wasm/i32-store xb (wasm/+ c 1) :offset 60))))
              (wasm/set! j (wasm/+ j 1))
              (wasm/br lp)))))
      ;; THE MINT SOURCES: clo-new's cid, and every unwritten param that forwards into a mint source, to a fixed point — each
