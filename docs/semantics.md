@@ -545,6 +545,13 @@ goes through the elements: `seq`, `first`, `keys`, `map`, `reduce`, `sort`, `emp
 and leaves `w` empty, where Clojure's `w` holds the line. `with-out-str` is right. `(.write *out* "x")` is refused
 ("No matching method write"); in Clojure it writes.
 
+## eve's atoms: an open fault
+
+Found 2026-12-25. A program that uses eve's own atoms (`vs.atom`) cannot read a map, a vector, a set or a list back from one:
+`deref` throws `mmap-atom: unknown root value type-id`. The records tool kept only the last of the statements that one source
+form makes, so eve's registrations of its readers are missing from the stored records. The repair needs all of eve's records
+made anew and comes with the next release.
+
 ## Strings: three index units
 
 A string is read in three units, and an index pairs with its own unit. Clojure answers one unit for everything; the
