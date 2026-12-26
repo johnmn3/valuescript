@@ -207,3 +207,13 @@
 (deftest a-write-of-the-value-held-answers-the-map
   (let [m {:a 1 :b "x" :c :k}]
     (is (= [true true] [(identical? m (assoc m :a 1)) (identical? m (assoc m :c :k))]))))
+
+;; two writes or more in one call, or threaded: core.vs prog-h-ac-open opens the chain and asks the same question itself
+(deftest a-chain-of-writes-keeps-each-number
+  (is (= "{:a 1.0, :b 2}" (pr-str (assoc {:a 1} :a 1.0 :b 2))))
+  (is (= "{:a 1.0, :b 2.0}" (pr-str (assoc {:a 1 :b 2} :a 1.0 :b 2.0))))
+  (is (= "{:a 1.0, :b 1.0}" (pr-str (-> {:a 1 :b 1} (assoc :b 1.0) (assoc :a 1.0)))))
+  (is (= ["-0.0" "1.50M" "1N"] [(pr-str (:a (assoc {:a 0.0} :a -0.0 :b 1))) (pr-str (:a (assoc {:a 1.5M} :a 1.50M :b 1))) (pr-str (:a (assoc {:a 1} :a 1N :b 1)))]))
+  (is (= {:x 1} (meta (:a (assoc {:a [1]} :a (with-meta [1] {:x 1}) :b 2)))))
+  (let [m {:a 1 :c :k}]
+    (is (identical? m (assoc m :a 1 :c :k)))))

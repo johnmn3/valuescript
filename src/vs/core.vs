@@ -10016,16 +10016,19 @@
 ;; PLAIN map with no metadata takes its transient (prog-h-lin-map?), the rest write that transient in place, and the last
 ;; seals it: one map made where each assoc made its own. m itself is never written. As the written calls answer:
 ;;   - a write of the value the key already holds answers its map (passoc's rule), so a chain that changes nothing
-;;     answers m, the very object;
+;;     answers m, the very object. A number is that value only in its own class: rt-ident? compares numbers by value over
+;;     the classes (and 1.5M with 1.50M). MEASURED before (2026-12-25, pair 7e9b17a4afec7c58): (assoc {:a 1} :a 1.0 :b 2)
+;;     answered {:a 1, :b 2};
 ;;   - every other target — nil, a vector, a record, a sorted or flat map, a map with metadata, a set, a deftype, a
 ;;     transient the program made — goes through prog--assoc--3, which answers or throws as it always has. A nil's or a
 ;;     flat map's first answer is a plain map, and the next write opens it.
 ;; Rule 11: the transient is made, written and sealed on one thread and no other frame can name it.
 (defn prog-h-ac-open [m k v]
   (if (if (prog-h-lin-map? m) (if (rt-kroot? m) (rt-nil? (rt-root-meta m)) false) false)
-    (if (rt-ident? (-c2-get3 m k prog-h-lin-none) v)
-      m
-      (prog-h-assoc! (rt-transient m) k v))
+    (let [o (-c2-get3 m k prog-h-lin-none)]
+      (if (if (rt-ident? o v) (if (rt-num? v) (if (= (rt-nkind o) (rt-nkind v)) (if (= (rt-nkind v) 0) true (rt-same? o v)) false) true) false)
+        m
+        (prog-h-assoc! (rt-transient m) k v)))
     (prog--assoc--3 m k v)))
 (defn prog-h-ac-step [t k v] (if (rt-transient? t) (prog-h-assoc! t k v) (prog-h-ac-open t k v)))
 (defn prog-h-ac-last [t k v]
