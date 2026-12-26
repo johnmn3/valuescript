@@ -37,6 +37,13 @@ AOT objects, and the zero-compile gate fails on any "compiling the …" line.
 POSIX `-e` after the first of a commit uses the native snapshot (`vs-load --image` over a CoW `snap.img`,
 r8-native-snap; this supersedes the wasmtime dense-image path). Windows keeps wasmtime.
 
+THE C COMPILER IS A SECOND FILE an install fetches, once and only when clang changes: `toolchain/cc-wasm/PIN.md`, "The kit"
+(clang precompiled for the host, pinned by digest in `toolchain/cc-wasm/pin.h`). It is published before the packs are built:
+that pin.h is in their source key and compiled into their `out/cc-wasm-boot`. THE PREPARE fetches it (`aot/vs.c`), so a new
+function's first `-e` compiles that function and nothing else. `check-pin.sh` refuses a kit that is not published or was made
+from another clang than the one pinned; `gate-fresh-clone.sh` runs a new function through it (`aot/test/define-e.c`), from
+the published kit, or from `clang-kit-<host>.tar.*` put beside the pack.
+
 A platform is pinned only after `toolchain/engine-prebuilt/gate.sh` passes on that host: every `bin/vs` path
 (REPL, `-e`, file run, compile, eval, count, src, dwarf, detranspile, dist, test, build, edit, inspect,
 `--help` / `--version` / `-Sdescribe`, plus `vs-aot` and `src/repl/vs-nrepl --help`) is run on a fresh cache with

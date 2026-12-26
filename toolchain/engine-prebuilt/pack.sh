@@ -16,7 +16,7 @@ for b in vs vs-aot vs-load vs-term vs.exe vs-aot.exe vs-load.exe vs-term.exe eng
   [ -e "$aot/out/$b" ] && cp -a "$aot/out/$b" "$stage/out/"
 done
 # optional extras if present (rebuild / embed)
-for b in cc-wasm-boot cc-wasm vs-embed-native vs-interp vs-boot \
+for b in cc-wasm-boot cc-wasm vs-embed-native vs-interp vs-boot vs-unit \
          cc-wasm-boot.exe cc-wasm.exe vs-embed-native.exe vs-interp.exe; do
   [ -e "$aot/out/$b" ] && cp -a "$aot/out/$b" "$stage/out/"
 done

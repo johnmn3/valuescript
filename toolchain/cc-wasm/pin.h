@@ -4,7 +4,6 @@
  * launcher was compiled for: X86;WebAssembly (x86_64 hosts) or AArch64;WebAssembly (arm64 hosts). */
 #define CC_WASM_PIN_REPO "johnmn3/valuescript"
 #define CC_WASM_PIN_COMMIT "270cf572da9e20bf8ac7fb6ee84bfdc1ea5556af"
-#define CC_WASM_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/270cf572da9e20bf8ac7fb6ee84bfdc1ea5556af"
 #if defined(__aarch64__) || defined(_M_ARM64)
 #define CC_WASM_PIN_MOD "llvm-aarch64-o2.wasm"
 #define CC_WASM_PIN_ZST "llvm-aarch64-o2.wasm.zst"
@@ -31,3 +30,8 @@
 #define CC_WASM_PIN_RES_SHA256 "f4951350d994a3b49cc250a9a391cb17ae14945d2be5e4aabe89207b7482fc9a"
 #define CC_WASM_PIN_RES_GZ "resource.tar.gz" /* the gzip copies: a host with no zstd (a stock Mac) */
 #define CC_WASM_PIN_RES_GZ_SHA256 "bd4264642c7ed6da60bbfe04614b0717d8d7eeb86e054678e2df6a2f603d9473"
+/* THE KIT (cc-wasm-boot.c): the module above precompiled for the host's baseline CPU, with a wasmtime 45.0.1 that runs it,
+ * clang's headers and the linkers' names, in one archive: what an install fetches so that no machine compiles clang. Made by
+ * kit.vs (PIN.md "The kit"). CC_WASM_KIT_COMMIT "": not published, nothing is fetched (VS_CC_WASM_URL still names a folder
+ * that holds it). A host with no kit has no CC_WASM_KIT and compiles the module itself. */
+#define CC_WASM_KIT_COMMIT ""

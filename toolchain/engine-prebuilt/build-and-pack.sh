@@ -413,6 +413,18 @@ snap_objects() {
   rm -f "$d/dump.bin"
 }
 snap_objects
+# THE EVALUATOR AS UNITS (B-25; src/engine/aot/vs-unit.c): a `vs -e` line's definitions are compiled alone and run beside it,
+# so what a clone compiles for a new function is that function. Two modules over the builder, their objects packed here.
+eval_units() {
+  local d="$packc/eval-unit"
+  rm -rf "$d" "$aot/prebuilt/eval-unit"
+  if "$out/vs-unit" pack "$tree" "$d" && install_obj "$d/evaluator.wasm" eval-unit && install_obj "$d/entry.wasm" eval-unit-entry; then
+    cp -a "$d" "$aot/prebuilt/eval-unit"
+  else
+    echo "GAP: the evaluator's units: a new function's first vs -e compiles a whole program" | tee -a "$dest/GAPS-$host.txt"
+  fi
+}
+eval_units
 # seed-friendly copies of the keyed vs-tool outputs (fetch.sh copies these into $XDG_CACHE_HOME/vs-tools)
 if [ -d "$packc/vs-tools" ]; then
   mkdir -p "$aot/prebuilt/tools"

@@ -153,5 +153,13 @@ while read -r h p; do
   g=$(git show "$rev:$p" 2>/dev/null | if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -d' ' -f1)
   [ "$g" = "$h" ] || { echo "check-pin: the front seed is stale for $rev: $p changed since it was minted (every user would rebuild the front): re-mint it, then build the packs" >&2; bad=1; }
 done <<< "$fs"
+# THE C COMPILER'S KITS (toolchain/cc-wasm/pin.h, PIN.md "The kit"): each is published, and made from a clang module that
+# file pins; a clang moved without its kit would leave every install running the old one.
+ccpin=$(git show "$rev:toolchain/cc-wasm/pin.h" 2>/dev/null || true)
+ccval() { sed -n "s/^#define $1 \"\([^\"]*\)\".*/\1/p" <<< "$ccpin"; }
+for of in $(ccval CC_WASM_KIT_OF); do
+  ccval CC_WASM_PIN_SHA256 | grep -qx "$of" || { echo "check-pin: a C compiler kit is made from another clang module (${of:0:16}) than $rev pins: make it again (toolchain/cc-wasm/kit.vs), publish it, then pin it" >&2; bad=1; }
+  [ -n "$(ccval CC_WASM_KIT_COMMIT)" ] || { echo "check-pin: the C compiler's kits are pinned by digest and not published (CC_WASM_KIT_COMMIT is empty): a new function's first run would compile clang" >&2; bad=1; }
+done
 if [ "$bad" = 0 ]; then echo "check-pin: $n pinned hosts, every pack of $rev's sources ($key) and engine sources ($ekey), front seed current -> OK"; fi
 exit "$bad"

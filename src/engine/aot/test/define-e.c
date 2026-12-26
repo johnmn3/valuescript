@@ -8,10 +8,12 @@
  *
  * <tree> is a scratch git checkout with the engine installed (gate-fresh-clone.sh's; its files are edited and put back);
  * HOME and XDG_CACHE_HOME are the caller's. Each case defines a function the machine has never seen, runs it once (the
- * compile is that run's), and then calls it with another argument: the answer is right, within NATIVE_MS, and nothing on
- * stderr says it ran interpreted. fib 27 is ~0.1 s native and several seconds interpreted, so the bound is not near
- * either. The cases:
- *   1. a clean tree;
+ * compile is that run's, and the answer is back within FIRST_MS: B-25, that run took 74-203 s until 2026-12-25, compiling
+ * the whole program the function was linked into), and then calls it with another argument: the answer is right, within
+ * NATIVE_MS, and nothing on stderr says it ran interpreted. fib 27 is ~0.1 s native and several seconds interpreted, so
+ * the bound is not near either. The cases:
+ *   0. the C compiler made ready, as THE PREPARE of an install does (the gate's rows before this one hide it);
+ *   1. a clean tree; and the two lines, one definition with two endings, left one evaluator image, not one each;
  *   2. docs/build.md edited and staged: an edit the compile does not read changes nothing;
  *   3. the same edit, and no Java on PATH;
  *   4. without Java, where the pack cannot translate: the line says so, and is compiled at the first run with Java back;
@@ -34,6 +36,7 @@
 
 #define NEED_MB 3072   /* the rows' compiles keep about 1.6 GB and use more while they run (traced 2026-12-24) */
 #define NATIVE_MS 1500.0
+#define FIRST_MS 10000.0   /* measured 0.6-1.9 s on 4 cores, idle and loaded (2026-12-25) */
 
 static char TREE[PATH_MAX], WORK[PATH_MAX], NOJAVA[PATH_MAX + 16];
 static int FAILS, PASSES;
@@ -163,10 +166,38 @@ static void native(const char *what, const char *name, int java) {
   int rc = fib(name, 20, java);
   double first = MS;
   if (rc != 0 || strcmp(OUT, "6765\n")) { row(0, "%s: (%s 20) exit %d, printed %.40s", what, name, rc, OUT); evidence(); return; }
+  row(first <= FIRST_MS, "%s: (%s 20), its first run, in %.1f s (at most %.0f)", what, name, first / 1e3, FIRST_MS / 1e3);
+  if (first > FIRST_MS) evidence();
   fib(name, 27, java);
   int ok = native_now();
-  row(ok, "%s: (%s 27) in %.0f ms (at most %.0f), its compile's run %.1f s%s", what, name, MS, NATIVE_MS, first / 1e3, said());
+  row(ok, "%s: (%s 27) in %.0f ms (at most %.0f)%s", what, name, MS, NATIVE_MS, said());
   if (!ok) evidence();
+}
+/* the evaluator images this machine keeps (vs.c snap_dir) */
+static int images(void) {
+  const char *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  char d[PATH_MAX + 64];
+  if (x && *x) snprintf(d, sizeof d, "%s/vs/run-e-snap", x);
+  else snprintf(d, sizeof d, "%s/.cache/vs/run-e-snap", h ? h : "");
+  DIR *dir = opendir(d);
+  int n = 0;
+  for (struct dirent *e; dir && (e = readdir(dir));) n += e->d_name[0] != '.';
+  if (dir) closedir(dir);
+  return n;
+}
+/* the shipped compiler ready before a line needs it (toolchain/cc-wasm/cc-wasm-boot.c --prepare) */
+static void compiler(void) {
+  char boot[PATH_MAX + 64], aot[PATH_MAX + 64];
+  snprintf(boot, sizeof boot, "%s/src/engine/aot/out/cc-wasm-boot", TREE);
+  snprintf(aot, sizeof aot, "%s/src/engine/aot/out/vs-aot", TREE);
+  char *a[] = {boot, "--prepare", 0}, *b[] = {aot, "--cc-ready", 0};
+  char *c[] = {boot, "--version", 0};
+  int rc = run(a, 1, OUT, sizeof OUT, ERR, sizeof ERR, &MS), here = rc == 3;
+  double took = MS;
+  if (here && (rc = run(c, 1, OUT, sizeof OUT, ERR, sizeof ERR, &MS)) == 0) took += MS;   /* no precompiled one for this host */
+  int ready = rc == 0 && run(b, 1, OUT, sizeof OUT, ERR + strlen(ERR), sizeof ERR - strlen(ERR), 0) == 0;
+  row(ready, "0. the C compiler is ready: %s in %.1f s", here ? "compiled here (none precompiled for this host)" : "fetched precompiled", took / 1e3);
+  if (!ready) printf("    %s\n", ERR);
 }
 /* every program on PATH but Java's, as links in one directory */
 static int nojava_path(void) {
@@ -205,7 +236,15 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-  native("1. a clean tree", "gate-fib-a", 1);
+  compiler();
+  fib("gate-fib-a", 20, 1);
+  double first = MS;
+  int one = images();
+  row(!strcmp(OUT, "6765\n") && first <= FIRST_MS, "1a. a clean tree: a function's first run in %.1f s (at most %.0f)", first / 1e3, FIRST_MS / 1e3);
+  fib("gate-fib-a", 27, 1);
+  row(native_now(), "1b. a clean tree: (gate-fib-a 27) in %.0f ms (at most %.0f)%s", MS, NATIVE_MS, said());
+  if (first > FIRST_MS || !native_now()) evidence();
+  row(images() == one, "1c. one definition with two endings: %d evaluator image(s) after the first line, %d after the second", one, images());
 
   int ed = append("docs/build.md", "\nAn edit the compile does not read.\n") && git("add", "--", "docs/build.md");
   if (!ed) row(0, "docs/build.md could not be edited and staged");

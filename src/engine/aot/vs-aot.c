@@ -1099,6 +1099,16 @@ static const char *cc_name(void) {
 #endif
   return VS_DEFAULT_CC;
 }
+/* `vs-aot --cc-ready`: exit 0 when a native build's compiler starts at once — the host's cc, or a clang.wasm that is fetched
+ * and precompiled for this wasmtime (cc-wasm-boot --ready). 1: its first use fetches or compiles clang itself, a minute or
+ * more that no one who waits for an answer should pay (vs-unit.c). Starts neither. */
+static int cc_ready(void) {
+  const char *cc = cc_name();
+  if (cc != CC_WASM_BOOT && cc != CC_WASM_LAUNCHER) return 1;
+  if (!(CC_WASM_BOOT[0] && access(CC_WASM_BOOT, X_OK) == 0)) return 0;
+  char *a[] = {CC_WASM_BOOT, "--ready", 0};
+  return run(a, "/dev/null", 0);
+}
 /* the module C's optimization: VS_AOT_OPT (-O0, -O1, -O2, -Os…), default -O2; in the recipe, so each level keeps its own
  * objects and module.so */
 static const char *aot_opt(void) {
@@ -1911,6 +1921,7 @@ int main(int argc, char **argv) {
     return 0;
   }
   if (!strcmp(argv[1], "--emitter")) return emitter_say();
+  if (!strcmp(argv[1], "--cc-ready")) return cc_ready() ? 0 : 1;
   if (!strcmp(argv[1], "--law")) { /* the cache law, for a host that builds into the same cache (vs-embed-native):
                                      the toolchain id, the cache directory, the host-recipe directory's name */
     char cache[4096], rhex[65];

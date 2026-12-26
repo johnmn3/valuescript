@@ -60,12 +60,11 @@ typedef struct { jmp_buf exit_frame; int exit_code; char trap[256]; } thost;
  * not got (src/vs/repl/line.vs hand-on!); the line may be given to another route only while nothing of it has left the process.
  * So every host call is of one of two kinds (WASI_FNS): it reads or asks the time and changes nothing, or it says VS_EFFECT()
  * where it changes something out there or takes the user's input. test/vs/e_line_answers_test.vs names a call that
- * is of neither. A write to stdout or stderr is the host's to judge: `--line`'s caller has captured both (vs.c line_verdict),
- * a host that has not defines VS_HELD(…) at a write, 1 when it keeps the bytes itself. VS_FAULT() is at a trap. */
+ * is of neither. A write to stdout or stderr is none: the line's caller has captured both (vs.c line_verdict). VS_FAULT() is at
+ * a trap (vs-unit.c). */
 static volatile int EFFECT;
-#ifndef VS_EFFECT
-  #define VS_EFFECT() ((void) (EFFECT = 1))
-  #define VS_HELD(I, fd, iov, n, p) 0
+#define VS_EFFECT() ((void) (EFFECT = 1))
+#ifndef VS_FAULT
   #define VS_FAULT() ((void) 0)
 #endif
 /* a host that reports traps and refusals itself (the native embedder: X and L rows) turns the loader's stderr lines off */
@@ -461,7 +460,6 @@ static int32_t bridge_iovs(vs_inst *I, int32_t iov0, int32_t n, int32_t done_p, 
 }
 static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
   if (BRIDGE && fd == 1) { VS_EFFECT(); return bridge_iovs(I, iov, n, p, 0); }
-  if (VS_HELD(I, fd, iov, n, p)) return E_SUCCESS;
   if (NAMES && fd == 2)   /* the report's "last lines on stderr" (vs-term.h) */
     for (int32_t k = 0; k < n; k++) {
       uint32_t v = (uint32_t) iov + 8u * (uint32_t) k;

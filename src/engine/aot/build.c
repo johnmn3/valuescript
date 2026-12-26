@@ -334,6 +334,9 @@ int main(int argc, char **argv) {
     if (!run(x, log, 0, 1)) fail("Adapters emit", log);
     char *y[] = {"-rdynamic", "-Wno-unused-function", "-Wno-unused-variable"};   /* vs-load.c's runtime, its main unused */
     cc("vs-interp", y, 3);
+#ifndef _WIN32
+    cc("vs-unit", y, 3);   /* `vs -e`'s definitions, each compiled alone on the pack's builder (vs-load.c, no main) */
+#endif
   }
 
   /* the native embedder: JNI headers from the JDK whose javac is on PATH */
