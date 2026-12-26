@@ -9,26 +9,35 @@
    A served class is a VS namespace GenSeat generated beside the module (<seat>.vs-src, GenSeat): it registers the
    class with vs.interop — the constructor and each instance method a call of `construct` / `invoke` here — and
    defines a var a static method (`invoke-static`), so a program's `(C. …)`, `(.m x …)` and `C/m …` reach the seat
-   unchanged once it requires the class's namespace. An object of the seat's is a handle here, {:vs-type <its served
-   class> :vs-sister <id>}. nil, booleans, numbers, chars, strings, keywords, arrays, collections, dates, UUIDs and files
-   cross by value; an array argument the call changed is changed here too. Any other value (a function, a reify, an atom)
-   is held here under a number (held) and Java holds that: a function or an object given where Java takes an interface is
-   called back, the call of the seat it happens in waiting for the answer. A Java exception is thrown here as its class,
-   its superclasses known to catch; what a callback threw comes out as the same object.
+   unchanged once it requires the class's namespace. An object of the seat's is a handle here, {:vs-type <its class>
+   :vs-sister <id>}, a library's own collection, map, entry, number or text too: it has its class's methods, and seq, count
+   and reduce read it as the JVM's do (items). nil, booleans, numbers, chars, strings, keywords, arrays, the JDK's
+   collections, dates, UUIDs, files and classes cross by value; an array argument the call changed is changed here too. Any
+   other value (a function, a reify, an atom) is held here under a number (held) and Java holds that: a function or an
+   object given where Java takes an interface is called back, the call of the seat it happens in waiting for the answer. A
+   Java exception is thrown here as its class, its superclasses known to catch; what a callback threw comes out as the same
+   object.
 
    For cohost's hosted code (a library the shims serve) the namespace also fills the adapter's :native-ctor,
    :native-static and :native-method with the same calls, where the shim's misses reach them.
 
    Labeled distances: one call at a time (the bridge serves the program's main thread); a handle and a held value are kept
    until the program ends (nothing releases them yet); a collection Java answers is a copy, so a change made to it does not
-   reach Java; a VS stream or class object crosses as a held value, which Java cannot use as its own class; a Java thread
-   calls the program back only while a call of the seat is in hand; a served class's own use of the bridge (its sockets) is
-   not served inside the seat (vs-bridge-java.h)."
+   reach Java; a VS stream crosses as a held value, which Java cannot use as its own class; a class given to Java is one the
+   program names or a value's own (GenSeat's classNamed); a JDK class VS has its own of is named sister.<its name>; a Java
+   thread calls the program back only while a call of the seat is in hand; a served class's own use of the bridge (its
+   sockets) is not served inside the seat (vs-bridge-java.h)."
   (:require [System :as System]
             [vs.host :as host]
             [vs.interop :as i]
             [cohost.adapter :as adapter]
             [clojure.string :as str]
+            ;; enc and dec* spell a byte array in base64. MEASURED before (2026-12-25, test/hosts/sister/seat_values.vs): a
+            ;; program that did not name Base64 itself stopped at its first byte array, `RUN-TRIP form 4
+            ;; java.util.Base64/getDecoder`
+            [java.util.Base64]
+            ;; sets the hook a collection of Java's is read through (" vs-jview"), which the seat's objects then join below
+            [java.util.AbstractCollection]
             [java.util.Date]
             [java.util.UUID]
             [java.io.File]))
@@ -99,11 +108,13 @@
         (let [c (i/class-name-of x)]
           (case c
             "java.lang.Long" [(str "l" x)]
+            "java.lang.Class" [(str "C" (escape (:name x)))]
             "java.lang.Double" [(str "d" (cond (= x ##Inf) "Infinity" (= x ##-Inf) "-Infinity" (not= x x) "NaN" :else x))]
             ("clojure.lang.BigInt" "java.math.BigInteger") [(str "n" x)]
             "java.math.BigDecimal" [(str "N" x)]
             "[B" [(str "B" (i/invoke (java.util.Base64/getEncoder) "encodeToString" x))]
             ("[Z" "[C" "[S" "[I" "[J" "[F" "[D") (enc-all (str "a" (subs c 1) (alength x)) (seq x))
+            "clojure.lang.MapEntry" (enc-all "y" x)
             "java.util.Date" [(str "D" (i/invoke x "getTime"))]
             "java.util.UUID" [(str "U" x)]
             "java.io.File" [(str "P" (escape (i/invoke x "getPath")))]
@@ -119,7 +130,20 @@
     (let [i (str/index-of line "\t" from)]
       (if (nil? i) (conj out (subs line from)) (recur (inc i) (conj out (subs line from i)))))))
 
-(declare dec*)
+(declare dec* call! invoke)
+
+(def ^:private of-object
+  (into {} (map (fn [m] [m (fn [this & args] (invoke this m args))])) ["toString" "hashCode" "equals"]))
+
+(defn- learn!
+  "registers `cls`, the class of the seat's object `id` where no namespace of the seat's did (a library's own class the
+   program does not name): a class of the served types the object is an instance of, whose methods it has"
+  [id cls]
+  (let [names (call! ["Q" (str "h" id)] [])
+        iface? (fn [n] (:interface (i/class-info n)))]
+    (i/register-class! cls {:super (or (first (remove iface? names)) "java.lang.Object")
+                            :interfaces (vec (filter iface? names))
+                            :methods of-object})))
 
 (defn- dec-n "`n` values of the fields `f` from `at`: [[value …] at']" [f at n]
   (loop [n n at at out []]
@@ -142,15 +166,20 @@
       "s" [(unescape v) at]
       "c" [(first (unescape v)) at]
       "k" [(keyword (unescape v)) at]
+      "C" [(i/class-for (unescape v)) at]
       "n" [(bigint v) at]
       "N" [(bigdec v) at]
       "B" [(i/invoke (java.util.Base64/getDecoder) "decode" v) at]
       "D" [(i/construct "java.util.Date" (parse-long v)) at]
       "U" [(java.util.UUID/fromString v) at]
       "P" [(i/construct "java.io.File" (unescape v)) at]
-      "h" (let [c (str/index-of v ":")] [{:vs-type (subs v (inc c)) :vs-sister (parse-long (subs v 0 c))} at])
+      "h" (let [c (str/index-of v ":") id (parse-long (subs v 0 c)) cls (subs v (inc c))]
+            ;; a class known by name alone is some served class's ancestor (vs/seat/classes.vs)
+            (when-not (get (:methods (i/class-info cls)) "toString") (learn! id cls))
+            [{:vs-type cls :vs-sister id} at])
       ("f" "o") [(held-value (parse-long v)) at]
       "v" (dec-n f at (parse-long v))
+      "y" (let [[[k x] at] (dec-n f at 2)] [(vs.core/rt-map-entry k x) at])
       "e" (let [[xs at] (dec-n f at (parse-long v))] [(set xs) at])
       "m" (let [[xs at] (dec-n f at (* 2 (parse-long v)))] [(apply hash-map xs) at])
       "a" (let [[xs at] (dec-n f at (parse-long (subs v 1)))] [(array-of (subs v 0 1) xs) at])
@@ -215,6 +244,25 @@
 (defn invoke-static "`(C/m args…)` of a served class" [cls m args] (call! ["S" cls m] args))
 (defn static-field "`C/FIELD` of a served class" [cls f] (call! ["G" cls f] []))
 (defn invoke "`(.m obj args…)` of a seat object" [obj m args] (call! ["M" (str "h" (:vs-sister obj)) m] args))
+
+;; ── an object of the seat's as Clojure's seq reads it ────────────────────────────────
+
+(defn- chunks "the rest of a seat iterator's items, lazily, 32 a call" [it]
+  (lazy-seq
+   (let [xs (call! ["T" (str "h" (:vs-sister it))] [])]
+     (if (= 32 (count xs))
+       (concat xs (chunks it))
+       (do (call! ["R" (str "h" (:vs-sister it))] []) (seq xs))))))
+
+(defn items
+  "a map's entries or a collection's elements, any other Iterable's lazily; an object that is none of them itself"
+  [x]
+  (let [r (call! ["I" (str "h" (:vs-sister x))] [])]
+    (cond (nil? r) x (sister-object? r) (chunks r) :else r)))
+
+(let [was (vs.core/rt-var-find " vs-jview")]
+  (vs.core/rt-var-set! " vs-jview"
+                       (fn [c] (cond (sister-object? c) (items c) (nil? was) c :else (was c)))))
 
 (defn install!
   "fills the adapter's :native-ctor, :native-static and :native-method with the seat's calls where VS_SISTER names a

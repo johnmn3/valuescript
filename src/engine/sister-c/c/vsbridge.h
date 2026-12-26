@@ -68,13 +68,15 @@ static inline void vs_exit(int32_t status) {
  * vs_seat_answer(n) (SisterSeat.seatAnswer, TeaVM's @Export) serves them and answers the answer's byte count,
  * vs_seat_out() where those bytes are. Both buffers are malloc'd here, outside Java's heap: its collector moves
  * objects, so an array's address does not outlive the call that took it. The link exports the three names.
+ * The definitions are weak: the C is compiled as four units, and each that includes this shares one state.
  * seatAnswer's address comes from Java's main (vs_seat_register): TeaVM's C target names no exports. */
-static char *vs_seat_in, *vs_seat_res;
-static int32_t vs_seat_in_cap, vs_seat_res_cap;
-static int32_t (*vs_seat_fn)(int32_t);
+#define VS_SEAT_ONE __attribute__((weak))
+VS_SEAT_ONE char *vs_seat_in = 0, *vs_seat_res = 0;
+VS_SEAT_ONE int32_t vs_seat_in_cap = 0, vs_seat_res_cap = 0;
+VS_SEAT_ONE int32_t (*vs_seat_fn)(int32_t) = 0;
 static inline void vs_seat_register(void *f) { vs_seat_fn = (int32_t (*)(int32_t)) f; }
-int32_t vs_seat_answer(int32_t n) { return vs_seat_fn ? vs_seat_fn(n) : -1; }
-void *vs_seat_alloc(int32_t n) {
+VS_SEAT_ONE int32_t vs_seat_answer(int32_t n) { return vs_seat_fn ? vs_seat_fn(n) : -1; }
+VS_SEAT_ONE void *vs_seat_alloc(int32_t n) {
   if (n < 0) return 0;
   if (n + 1 > vs_seat_in_cap) {
     free(vs_seat_in);
@@ -84,7 +86,7 @@ void *vs_seat_alloc(int32_t n) {
   }
   return vs_seat_in;
 }
-void *vs_seat_out(void) { return vs_seat_res; }
+VS_SEAT_ONE void *vs_seat_out(void) { return vs_seat_res; }
 static inline void vs_seat_req(void *into, int32_t n) { if (n > 0) memcpy(into, vs_seat_in, (size_t) n); }
 static inline void vs_seat_put(void *from, int32_t n) {
   if (n + 1 > vs_seat_res_cap) {

@@ -120,7 +120,8 @@ public abstract class DependencyAnalyzer implements DependencyInfo {
         this.diagnostics = diagnostics;
         this.referenceCache = referenceCache;
         agent = new DependencyAgent(this);
-        this.classSource = new DependencyClassSource(agent, classSource, diagnostics, incrementalCache, platformTags);
+        this.classSource = new DependencyClassSource(agent, classSource, unresolved(diagnostics), incrementalCache,
+                platformTags);
         agentClassSource = this.classSource;
         classHierarchy = new ClassHierarchy(this.classSource);
         this.classLoader = classLoader;
@@ -157,6 +158,29 @@ public abstract class DependencyAnalyzer implements DependencyInfo {
 
     public void setStrict(boolean strict) {
         classSource.strict = strict;
+    }
+
+    // Patched (2026-12-25, src/engine/sister-c): a name the class source cannot resolve (a class, method or field TeaVM's
+    // library lacks) is an error under setStrict(true) and a warning otherwise. ReferenceResolver has by then replaced the
+    // use with a throw of the JVM's own error (NoSuchMethodError, NoSuchFieldError, NoClassDefFoundError), so the program
+    // is whole; the error alone made TeaVM.build stop after this analysis. MEASURED before: a seat of commons-io's IOUtils
+    // and five more classes, 42 such errors ("Method java.io.File.toPath() was not found"), no C written.
+    private Diagnostics unresolved(Diagnostics all) {
+        return new Diagnostics() {
+            @Override
+            public void error(CallLocation location, String error, Object... params) {
+                if (classSource.strict) {
+                    all.error(location, error, params);
+                } else {
+                    all.warning(location, error, params);
+                }
+            }
+
+            @Override
+            public void warning(CallLocation location, String error, Object... params) {
+                all.warning(location, error, params);
+            }
+        };
     }
 
     public void setAsyncSupported(boolean asyncSupported) {

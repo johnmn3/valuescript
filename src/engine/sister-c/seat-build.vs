@@ -16,10 +16,10 @@
      2  the classes, once per source change (a cache entry keyed by every source's sha): endive-jit-teavm's
         teavm-patches (tpatch, GC alone in tpatch-gc), the sister C backend's overlay (sister-patches' CTarget,
         ClassGenerator, StringPoolGenerator, the reflection intrinsics, wasi-port's C), this directory's patches
-        (spatch: the bridge client, sockets, the event queue's turn) and driver (sister.Build, GenSeat, SyncMethods)
+        (spatch: the bridge client, sockets, the event queue's turn, the C's try and frame headers) and driver (sister.Build, GenSeat, SyncMethods)
      3  GenSeat over the list on this JVM, by reflection over the jars: SeatDispatch.java and <out>.vs-src
-     4  javac SisterSeat + SeatDispatch; TeaVM's C target (sister.Build) to all.c; wasi-sdk clang to <out.wasm>,
-        exporting vs_seat_alloc, vs_seat_answer and vs_seat_out (c/vsbridge.h)
+     4  javac SisterSeat + SeatDispatch; TeaVM's C target (sister.Build) to all.c; wasi-sdk clang, four units at once, to
+        <out.wasm>, exporting vs_seat_alloc, vs_seat_answer and vs_seat_out (c/vsbridge.h)
    A JDK class is served by TeaVM's classlib: list it as any class (GenSeat reads its members from this JVM). A line
    `? <class>` is served when it can be, and said when not (GenSeat's `SEAT-WITHOUT` lines). --members names a file of the
    member names the program spells, which bounds what else is served (GenSeat); --at the path the seat will stand at, which
@@ -78,26 +78,38 @@
     final))
 
 (defn- fetched
-  "a file with sha256 `sha`: `local` when it exists with that sha, else <cache>/dl/<sha> fetched from url and checked"
-  [sha url local]
+  "a file with sha256 `sha`: `local` when it exists with that sha, else <cache>/dl/<sha> fetched from the first of `urls`
+   that serves it, and checked: the sha decides what is taken, whoever served it"
+  [sha urls local]
   (if (and local (s/exists? local) (= sha (file-sha local)))
     local
     (let [dst (s/join cache (str "dl/" sha))]
       (when-not (and (s/exists? dst) (= sha (file-sha dst)))
         (s/mkdirs! (s/join cache "dl"))
         (let [part (str dst ".part-" (now-ms))]
-          (run! (str "fetch " url) [curl "-sSLf" "--retry" "3" "-o" part url])
-          (let [got (file-sha part)]
-            (when-not (= got sha) (fail "fetched " url " has sha " got ", the pin is " sha)))
-          (s/rename! part dst)))
+          (loop [us urls why []]
+            (if (empty? us)
+              (fail (str/join "\n" why))
+              (let [url (first us)
+                    ;; a server that says to come back in hours (Maven Central's 429, MEASURED 2026-12-25: retry-after
+                    ;; 20304) is not waited for: the next one is asked
+                    r (run [curl "-sSLf" "--retry" "3" "--retry-max-time" "60" "-o" part url])
+                    got (when (= 0 (:exit r)) (file-sha part))]
+                (cond (= got sha) (s/rename! part dst)
+                      (= 0 (:exit r)) (fail "fetched " url " has sha " got ", the pin is " sha)
+                      :else (recur (rest us) (conj why (str "fetch " url " failed (rc " (:exit r) "): "
+                                                            (str/trim (str (:err r))))))))))))
       dst)))
 
-(defn- jar [p] (fetched (:sha p) (str "https://repo1.maven.org/maven2/" (:ref p)) (s/join m2 (:ref p))))
+;; Google's public mirror of Maven Central, then Maven Central. MEASURED before (2026-12-25 7:15 AM ET): Central refused
+;; this address for hours, and with no second source no seat could be built
+(def maven-roots ["https://maven-central.storage-download.googleapis.com/maven2/" "https://repo1.maven.org/maven2/"])
+(defn- jar [p] (fetched (:sha p) (map (fn [r] (str r (:ref p))) maven-roots) (s/join m2 (:ref p))))
 
 (defn- wasi-sdk []
   (let [p (first (pins-of "tarball" "wasi-sdk"))]
     (str (entry "wasi-sdk" (subs (:sha p) 0 16)
-                (fn [t] (run! "tar" ["tar" "-xzf" (fetched (:sha p) (:ref p) nil) "-C" t])))
+                (fn [t] (run! "tar" ["tar" "-xzf" (fetched (:sha p) [(:ref p)] nil) "-C" t])))
          "/wasi-sdk-27.0-x86_64-linux")))
 
 (defn- java-files [d]
@@ -122,7 +134,7 @@
 
 (defn- classes [tcp]
   (let [srcs (sources)
-        port (c-files (s/join ejt "wasi-port"))
+        port (concat (c-files (s/join ejt "wasi-port")) (c-files (s/join here "patches/core/org/teavm/backend/c")))
         names ["tpatch" "tpatch-gc" "overlay" "spatch" "driver"]
         k (key-of (concat [(version-line [javac "-version"])] (map :sha (pins-of "jar" "tcp"))
                           (map (fn [p] (str (subs p (count repo)) " " (file-sha p)))
@@ -138,33 +150,67 @@
                (doseq [p port] (spit (s/join od (last (str/split p #"/"))) (slurp-bytes p))))))))
 
 (def clang-flags ["--target=wasm32-wasip1" "-O2" "-w" "-iquote" "." "-D_WASI_EMULATED_MMAN" "-D_WASI_EMULATED_SIGNAL"
-                  "-D_WASI_EMULATED_PROCESS_CLOCKS" "-mllvm" "-wasm-enable-sjlj" "-mllvm" "-wasm-use-legacy-eh=false"
-                  "all.c" "-lwasi-emulated-mman" "-lwasi-emulated-signal" "-lwasi-emulated-process-clocks" "-lsetjmp"
-                  "-Wl,--stack-first" "-Wl,-z,stack-size=8388608" "-Wl,--max-memory=1073741824"
-                  "-Wl,--export=vs_seat_alloc" "-Wl,--export=vs_seat_answer" "-Wl,--export=vs_seat_out"])
+                  "-D_WASI_EMULATED_PROCESS_CLOCKS" "-mllvm" "-wasm-enable-sjlj" "-mllvm" "-wasm-use-legacy-eh=false"])
+(def link-flags ["-lwasi-emulated-mman" "-lwasi-emulated-signal" "-lwasi-emulated-process-clocks" "-lsetjmp"
+                 "-Wl,--stack-first" "-Wl,-z,stack-size=8388608" "-Wl,--max-memory=1073741824"
+                 "-Wl,--export=vs_seat_alloc" "-Wl,--export=vs_seat_answer" "-Wl,--export=vs_seat_out"])
 
-(defn- seat! [cls tcp sdk list out jars members at]
-  (let [w (s/join cache (str "tmp-seat-" (now-ms)))
-        vsd (str (subs out 0 (- (count out) 5)) ".vs-src")
+(defn- clang!
+  "TeaVM's C to the module `out`: all.c's own includes dealt over four units compiled at once, then linked. MEASURED
+   2026-12-25 (commons-io's IOUtils, FilenameUtils, IOConsumer and StringBuilderWriter whole, 4 cores): all.c as one unit
+   187 s, the four 45 s"
+  [clang c out]
+  (let [lines (s/text-lines (slurp (s/join c "all.c")))
+        file? (fn [l] (and (s/starts? l "#include \"") (str/ends-with? l ".c\"")))
+        head (remove file? lines)
+        files (vec (filter file? lines))
+        kids (mapv (fn [i]
+                     (spit (s/join c (str "unit" i ".c"))
+                           (str (str/join "\n" (concat head (take-nth 4 (drop i files)))) "\n"))
+                     (host/proc-spawn (concat [clang] clang-flags ["-c" (str "unit" i ".c") "-o" (str "unit" i ".o")])
+                                      {:cwd c :in :null :out :null :err :capture :env jvm-env}))
+                   (range 4))]
+    (doseq [r (mapv host/proc-wait kids)]
+      (when-not (= 0 (:exit r))
+        (let [t (str (:err r))]
+          (fail "clang failed (rc " (:exit r) "): " (subs t 0 (min (count t) 3000))))))
+    (run! "the seat's link" (concat [clang "--target=wasm32-wasip1"] (map (fn [i] (str "unit" i ".o")) (range 4))
+                                    link-flags ["-o" out]) {:cwd c})))
+
+(defn- seat-in! [w cls tcp sdk list out jars members at]
+  (let [vsd (str (subs out 0 (- (count out) 5)) ".vs-src")
         cp (fn [& xs] (str/join ":" (flatten xs)))]
     (s/mkdirs! (s/join w "src"))
     (when (s/exists? vsd) (s/rm-tree! vsd))
     (s/mkdirs! vsd)
     (doseq [l (filter (fn [l] (s/starts? l "SEAT-WITHOUT")) (s/text-lines (:out
-     (run! "GenSeat" [java "-cp" (cp [(s/join cls "driver")] tcp jars) "sister.GenSeat" list (s/join w "src/SeatDispatch.java") vsd
+     (run! "GenSeat" [java "-cp" ;; this directory's class library first: a class only it has (java.util.concurrent.Executors,
+                          ;; java.net.Socket) is TeaVM's too. MEASURED before (2026-12-25): "java.util.concurrent.Executors
+                          ;; is not in TeaVM's class library"
+                          (cp (map #(s/join cls %) ["driver" "spatch" "tpatch"]) tcp jars) "sister.GenSeat" list (s/join w "src/SeatDispatch.java") vsd
                           (or members (s/join w "members.none")) (or at "")]))))]
       (println l))
+    ;; what a library finds by reflection (driver/sister/SeatReflection.java), TeaVM asking its services for it
+    (s/mkdirs! (s/join w "app/META-INF/services"))
+    (spit (s/join w "app/META-INF/services/org.teavm.classlib.ReflectionSupplier") "sister.SeatReflection\n")
     (spit (s/join w "src/SisterSeat.java") (slurp (s/join here "seat/SisterSeat.java")))
     (run! "javac the seat" [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join w "app") "-cp" (cp [(s/join cls "spatch")] tcp jars)
                             (s/join w "src/SisterSeat.java") (s/join w "src/SeatDispatch.java")])
     (run! "TeaVM C generation"
-          [java "-Xmx3g" "-cp" (cp (map #(s/join cls %) ["overlay" "tpatch-gc" "spatch" "tpatch"]) tcp jars
+          ;; -Xss: TeaVM walks a method's blocks by recursion, and SeatDispatch's switch over the served classes nests one a
+          ;; class. MEASURED before (2026-12-25, 554 of the JDK's classes served): StackOverflowError in OptimizingVisitor
+          [java "-Xmx3g" "-Xss512m" (str "-Dsister.listed=" list) "-cp" (cp (map #(s/join cls %) ["overlay" "tpatch-gc" "spatch" "tpatch"]) tcp jars
                                    [(s/join cls "driver") (s/join w "app")])
            "sister.Build" "SisterSeat" (s/join w "c") "2"])
     (spit (s/join w "c/vsbridge.h") (slurp (s/join here "c/vsbridge.h")))
-    (run! "clang" (concat [(s/join sdk "bin/clang")] clang-flags ["-o" out]) {:cwd (s/join w "c")})
-    (s/rm-tree! w)
+    (clang! (s/join sdk "bin/clang") (s/join w "c") out)
     vsd))
+
+(defn- seat! "a seat, built in a work folder of its own, which goes whether the build ends well or not (54 MB for commons-io's)"
+  [& args]
+  (let [w (s/join cache (str "tmp-seat-" (now-ms)))]
+    (try (apply seat-in! w args)
+         (finally (s/rm-tree! w)))))
 
 (defn main []
   (when (< (count args) 3)
@@ -173,7 +219,9 @@
   (let [list (nth args 1) out (nth args 2)
         opt (fn [k] (some (fn [a] (when (s/starts? a k) (subs a (count k)))) (drop 3 args)))
         jars (vec (remove (fn [a] (s/starts? a "--")) (drop 3 args)))
-        tcp (mapv jar (pins-of "jar" "tcp"))
+        ;; jzlib is what TeaVM's java.util.zip is written over: a served class that inflates or deflates needs it. MEASURED
+        ;; before (2026-12-25): "Class com.jcraft.jzlib.Inflater was not found", and no C was written
+        tcp (mapv jar (concat (pins-of "jar" "tcp") (pins-of "jar" "jzlib")))
         cls (classes tcp)
         vsd (seat! cls tcp (wasi-sdk) list out jars (opt "--members=") (opt "--at="))]
     (println (str "SEAT " out))

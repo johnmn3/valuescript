@@ -41,9 +41,9 @@ import org.teavm.runtime.Fiber;
  *   _ T F l<long> d<double> s<string> c<char> n<integer> N<decimal>   (tab, newline, return, backslash escaped)
  *   B<base64>          a byte[]
  *   a<kind><n> …       an array of n values: Z C S I J F D, or L (objects)
- *   v<n> … e<n> … m<n> …   a list, a set, a map (n keys and values)
- *   k<name>            a keyword;  D<ms> a java.util.Date;  U<uuid>;  P<path> a java.io.File
- *   h<id>              an object of the seat's (`h<id>:<class>` in an answer), kept until released: the same object, the
+ *   v<n> … e<n> … m<n> …   a list, a set, a map (n keys and values);  y <key> <value>   a map entry
+ *   k<name>            a keyword;  D<ms> a java.util.Date;  U<uuid>;  P<path> a java.io.File;  C<name> a class
+ *   h<id>              an object of the seat's (`h<id>:<its class>` in an answer), kept until released: the same object, the
  *                      same id
  *   f<id> o<id>        a VS function, any other VS value: the program's own table holds it, Java holds a VsRef
  *
@@ -134,53 +134,13 @@ public final class SisterSeat {
         }
         calls.remove(calls.size() - 1);
         return c.answer != null ? c.answer
-                : "!\tjava.lang.IllegalStateException\t" + escape("seat: the call is parked and nothing queued can resume it")
+                : "!\tjava.lang.IllegalStateException\ts" + escape("seat: the call is parked and nothing queued can resume it")
                         + "\t_\t";
     }
 
     static String answer(String req) {
-        Object[] a = null;
-        Object[] was = null;
         try {
-            List<String> f = split(req);
-            String op = f.get(0);
-            Object r;
-            switch (op) {
-                case "N":
-                    a = args(f, 2);
-                    was = arrays(a);
-                    r = SeatDispatch.construct(f.get(1), a);
-                    break;
-                case "S":
-                    a = args(f, 3);
-                    was = arrays(a);
-                    r = SeatDispatch.invokeStatic(f.get(1), f.get(2), a);
-                    break;
-                case "G":
-                    r = SeatDispatch.getStatic(f.get(1), f.get(2));
-                    break;
-                case "M": {
-                    Object o = handle(f.get(1));
-                    a = args(f, 3);
-                    was = arrays(a);
-                    r = SeatDispatch.invoke(o, f.get(2), a);
-                    break;
-                }
-                case "R": {
-                    Object o = handles.remove(Long.parseLong(f.get(1).substring(1)));
-                    if (o != null) {
-                        ids.remove(o);
-                    }
-                    r = VOID;
-                    break;
-                }
-                default:
-                    throw new IllegalArgumentException("seat: unknown request " + op);
-            }
-            StringBuilder b = new StringBuilder("=\t");
-            encode(r, b);
-            writes(a, was, b);
-            return b.toString();
+            return done(split(req));
         } catch (VsThrown t) {
             return "^\t" + t.id;
         } catch (Throwable t) {
@@ -197,6 +157,151 @@ public final class SisterSeat {
             }
             String m = t.getMessage();
             return "!\t" + t.getClass().getName() + "\t" + (m == null ? "_" : "s" + escape(m)) + "\t" + "h" + idOf(t) + "\t" + s;
+        }
+    }
+
+    // apart from answer's try: TeaVM's C sets a jump buffer again after every call that can park a fiber, 254 of them with
+    // this body inside the try. MEASURED before (2026-12-25): answer was 2.9 MB of a 9.9 MB seat
+    static String done(List<String> f) throws Throwable {
+        Object[] a = null;
+        Object[] was = null;
+        String op = f.get(0);
+        Object r;
+        switch (op) {
+            case "N":
+                a = args(f, 2);
+                was = arrays(a);
+                r = SeatDispatch.construct(f.get(1), a);
+                break;
+            case "S":
+                a = args(f, 3);
+                was = arrays(a);
+                r = SeatDispatch.invokeStatic(f.get(1), f.get(2), a);
+                break;
+            case "G":
+                r = SeatDispatch.getStatic(f.get(1), f.get(2));
+                break;
+            case "M": {
+                Object o = handle(f.get(1));
+                a = args(f, 3);
+                was = arrays(a);
+                r = SeatDispatch.invoke(o, f.get(2), a);
+                break;
+            }
+            case "Q":                                     // the types a handle's class is known by
+                r = new Elements(SeatDispatch.served(handle(f.get(1))));
+                break;
+            case "I":
+                r = items(handle(f.get(1)));
+                break;
+            case "T": {                                   // the next of an iterator's, CHUNK at most
+                Object o = handle(f.get(1));
+                ArrayList<Object> xs = new ArrayList<>();
+                while (xs.size() < CHUNK && ((java.util.Iterator<?>) o).hasNext()) {
+                    xs.add(((java.util.Iterator<?>) o).next());
+                }
+                r = new Elements(xs);
+                break;
+            }
+            case "R": {
+                Object o = handles.remove(Long.parseLong(f.get(1).substring(1)));
+                if (o != null) {
+                    ids.remove(o);
+                }
+                r = VOID;
+                break;
+            }
+            default:
+                throw new IllegalArgumentException("seat: unknown request " + op);
+        }
+        StringBuilder b = new StringBuilder("=\t");
+        encode(r, b);
+        writes(a, was, b);
+        return b.toString();
+    }
+
+    static final int CHUNK = 32;
+
+    /** What Clojure's seq reads of an object: a map's entries, a collection's elements, any other Iterable's iterator (it
+     *  may have no end), or null: it is none. */
+    static Object items(Object o) {
+        if (o instanceof Map) {
+            ArrayList<Object> xs = new ArrayList<>();
+            for (Map.Entry<?, ?> e : ((Map<?, ?>) o).entrySet()) {
+                xs.add(new Entry(e.getKey(), e.getValue()));
+            }
+            return new Elements(xs);
+        }
+        if (o instanceof java.util.Collection) {
+            return new Elements(new ArrayList<Object>((java.util.Collection<?>) o));
+        }
+        return o instanceof Iterable ? new Items(((Iterable<?>) o).iterator()) : null;
+    }
+
+    /** A list of the seat's own answer: a VS vector, though the program serves java.util.ArrayList. */
+    static final class Elements {
+        final ArrayList<Object> xs;
+
+        Elements(ArrayList<Object> xs) {
+            this.xs = xs;
+        }
+    }
+
+    /** A VS map entry in Java, as Clojure's is there: a list of two and a Map.Entry. */
+    static final class Entry extends java.util.AbstractList<Object> implements Map.Entry<Object, Object> {
+        final Object key;
+        final Object value;
+
+        Entry(Object key, Object value) {
+            this.key = key;
+            this.value = value;
+        }
+
+        @Override
+        public Object get(int i) {
+            if (i < 0 || i > 1) {
+                throw new IndexOutOfBoundsException();
+            }
+            return i == 0 ? key : value;
+        }
+
+        @Override
+        public int size() {
+            return 2;
+        }
+
+        @Override
+        public Object getKey() {
+            return key;
+        }
+
+        @Override
+        public Object getValue() {
+            return value;
+        }
+
+        @Override
+        public Object setValue(Object v) {
+            throw new UnsupportedOperationException();
+        }
+    }
+
+    /** An iterator the seat made for `I`: an object of the seat's own, whatever class the library's is. */
+    static final class Items implements java.util.Iterator<Object> {
+        final java.util.Iterator<?> it;
+
+        Items(java.util.Iterator<?> it) {
+            this.it = it;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return it.hasNext();
+        }
+
+        @Override
+        public Object next() {
+            return it.next();
         }
     }
 
@@ -438,6 +543,8 @@ public final class SisterSeat {
                 return java.util.UUID.fromString(v);
             case 'P':
                 return new java.io.File(unescape(v));
+            case 'C':
+                return SeatDispatch.classNamed(unescape(v));
             case 'h':
                 return handle(t);
             case 'f':
@@ -451,6 +558,10 @@ public final class SisterSeat {
                     l.add(decode(in));
                 }
                 return l;
+            }
+            case 'y': {
+                Object key = decode(in);
+                return new Entry(key, decode(in));
             }
             case 'e': {
                 java.util.Set<Object> l = new java.util.LinkedHashSet<>();
@@ -545,6 +656,8 @@ public final class SisterSeat {
             b.append(r.fn ? 'f' : 'o').append(r.id);
         } else if (v instanceof Keyword) {
             b.append('k').append(escape(((Keyword) v).name));
+        } else if (v instanceof Class) {
+            b.append('C').append(escape(((Class<?>) v).getName()));
         } else if (v instanceof java.math.BigInteger) {
             b.append('n').append(v);
         } else if (v instanceof java.math.BigDecimal) {
@@ -559,6 +672,14 @@ public final class SisterSeat {
             b.append('U').append(v);
         } else if (v.getClass() == java.io.File.class) {
             b.append('P').append(escape(((java.io.File) v).getPath()));
+        } else if (v instanceof Entry) {
+            b.append('y');
+            each(b, ((Entry) v).key, ((Entry) v).value);
+        } else if (v instanceof Elements) {
+            b.append('v').append(((Elements) v).xs.size());
+            for (Object x : ((Elements) v).xs) {
+                each(b, x);
+            }
         } else if (SeatDispatch.byValue(v)) {
             if (v instanceof Map) {
                 Map<?, ?> m = (Map<?, ?>) v;
@@ -566,17 +687,17 @@ public final class SisterSeat {
                 for (Map.Entry<?, ?> e : m.entrySet()) {
                     each(b, e.getKey(), e.getValue());
                 }
+            } else if (v instanceof Map.Entry) {
+                b.append('y');
+                each(b, ((Map.Entry<?, ?>) v).getKey(), ((Map.Entry<?, ?>) v).getValue());
             } else {
                 b.append(v instanceof java.util.Set ? 'e' : 'v').append(((java.util.Collection<?>) v).size());
                 for (Object x : (java.util.Collection<?>) v) {
                     each(b, x);
                 }
             }
-        } else if (v instanceof Map.Entry) {
-            b.append("v2");
-            each(b, ((Map.Entry<?, ?>) v).getKey(), ((Map.Entry<?, ?>) v).getValue());
         } else {
-            b.append('h').append(idOf(v)).append(':').append(SeatDispatch.served(v));
+            b.append('h').append(idOf(v)).append(':').append(SeatDispatch.classOf(v));
         }
     }
 

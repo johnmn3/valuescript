@@ -18,7 +18,9 @@ package org.teavm.backend.c.generate;
 import org.teavm.hppc.IntContainer;
 import java.util.List;
 import org.teavm.ast.MethodNode;
+import org.teavm.ast.RecursiveVisitor;
 import org.teavm.ast.RegularMethodNode;
+import org.teavm.ast.TryCatchStatement;
 import org.teavm.ast.VariableNode;
 import org.teavm.backend.c.analyze.VolatileDefinitionFinder;
 import org.teavm.backend.lowlevel.generate.NameProvider;
@@ -53,16 +55,46 @@ public class CodeGenerator {
     }
 
     public void generateMethod(RegularMethodNode methodNode) {
+        int[] tries = tries(methodNode);
+        if (tries[1] > MANY_TRIES) {
+            writer.print("__attribute__((optnone, noinline)) ");
+        }
         generateMethodSignature(writer, names, methodNode.getReference(),
                 methodNode.getModifiers().contains(ElementModifier.STATIC), true);
 
         writer.print(" {").indent().println();
 
+        if (tries[0] > 0) {
+            writer.println("enum { teavm_tries = " + tries[0] + " };");   // the frame's jump buffers (stack.h)
+        }
         localsWriter = writer.fragment();
         CodeGenerationVisitor visitor = generateMethodBody(methodNode);
         generateLocals(methodNode, visitor.getTemporaries(), visitor.getSpilledVariables());
 
         writer.outdent().println("}");
+    }
+
+    // valuescript src/engine/sister-c: a method of more tries than this keeps its values in memory. What clang's setjmp
+    // costs is values x tries x calls (stack.h), and inlining and common subexpressions add values; a method that parks a
+    // fiber has its try once more for every place it can resume at. MEASURED 2026-12-25 (commons-lang3 3.12.0, clang 20):
+    // ToStringStyle's object 1,589,672 bytes in 5.7 s, so 548,349 in 2.7 s; under some eight tries it saved nothing
+    private static final int MANY_TRIES = 8;
+
+    /** How deep the method's tries nest (or more: a try's handlers count as inside it), and how many there are. */
+    private static int[] tries(RegularMethodNode methodNode) {
+        int[] n = new int[2];
+        methodNode.getBody().acceptVisitor(new RecursiveVisitor() {
+            private int depth;
+
+            @Override
+            public void visit(TryCatchStatement statement) {
+                n[0] = Math.max(n[0], ++depth);
+                n[1]++;
+                super.visit(statement);
+                --depth;
+            }
+        });
+        return n;
     }
 
     private CodeGenerationVisitor generateMethodBody(RegularMethodNode methodNode) {

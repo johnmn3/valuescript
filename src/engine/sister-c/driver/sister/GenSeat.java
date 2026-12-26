@@ -79,7 +79,9 @@ public final class GenSeat {
             members = new java.util.HashSet<>(Files.readAllLines(new File(args[3]).toPath(), StandardCharsets.UTF_8));
         }
         seat = args.length > 4 && !args[4].isEmpty() ? args[4] : null;
-        classes.addAll(reached(listed));
+        java.util.LinkedHashSet<Class<?>> from = new java.util.LinkedHashSet<>(listed);
+        from.addAll(FACES);
+        classes.addAll(reached(from));
         // instance dispatch tries a subclass before its superclasses and interfaces
         List<Class<?>> byDepth = new ArrayList<>();
         for (Class<?> k : classes) {
@@ -150,22 +152,50 @@ public final class GenSeat {
         for (int i = 0; i < classes.size(); i++) {
             members(classes.get(i), i);
         }
-        // the class a handle is answered as: the most specific served class the object is an instance of
-        w("    static String served(Object o) {");
+        // the served types an object is an instance of, the most specific first: what the program's side knows its class by
+        w("    static java.util.ArrayList<Object> served(Object o) {");
+        w("        java.util.ArrayList<Object> r = new java.util.ArrayList<>();");
         for (Class<?> k : byDepth) {
-            w("        if (o instanceof " + k.getCanonicalName() + ") return \"" + vsName(k) + "\";");
+            w("        if (o instanceof " + k.getCanonicalName() + ") r.add(\"" + vsName(k) + "\");");
         }
-        w("        return o.getClass().getName();");
+        w("        return r;");
         w("    }");
-        // a JDK collection crosses by value; one of a class the list names is an object as any other
-        w("    static boolean byValue(Object o) {");
-        w("        if (!(o instanceof java.util.Map || o instanceof java.util.List || o instanceof java.util.Set)) return false;");
+        // the class a handle is answered as: the object's own; a JDK class the list does not name under sister.<name>
+        // (vsName: VS has a class of that name)
+        w("    static String classOf(Object o) {");
+        w("        String n = o.getClass().getName();");
         for (Class<?> k : listed) {
-            if (java.util.Collection.class.isAssignableFrom(k) || Map.class.isAssignableFrom(k)) {
+            if (jdk(k)) {
+                w("        if (n.equals(\"" + k.getName() + "\")) return n;");
+            }
+        }
+        w("        return n.startsWith(\"java.\") || n.startsWith(\"javax.\") ? \"sister.\" + n : n;");
+        w("    }");
+        // a class given as an argument (gson's fromJson(s, Person)): one the program names, or a value's own
+        w("    static Class<?> classNamed(String n) {");
+        w("        switch (n) {");
+        java.util.LinkedHashSet<Class<?>> named = new java.util.LinkedHashSet<>(VALUES);
+        named.addAll(listed);
+        for (Class<?> k : named) {
+            w("            case \"" + k.getName() + "\": return " + k.getCanonicalName() + ".class;");
+        }
+        w("        }");
+        w("        throw SisterSeat.notServed(\"class \" + n);");
+        w("    }");
+        // a JDK collection or map entry crosses by value; one of a class the list names, or of a library's own class, is an
+        // object as any other, which a program reads as a collection through the seat's I (SisterSeat). MEASURED before
+        // (2026-12-25): commons-lang3's Pair, a Map.Entry, came out a vector and had no getLeft
+        w("    static boolean byValue(Object o) {");
+        w("        if (!(o instanceof java.util.Map || o instanceof java.util.List || o instanceof java.util.Set"
+                + " || o instanceof java.util.Map.Entry)) return false;");
+        for (Class<?> k : listed) {
+            if (java.util.Collection.class.isAssignableFrom(k) || Map.class.isAssignableFrom(k)
+                    || Map.Entry.class.isAssignableFrom(k)) {
                 w("        if (o instanceof " + k.getCanonicalName() + ") return false;");
             }
         }
-        w("        return true;");
+        w("        String n = o.getClass().getName();");
+        w("        return n.startsWith(\"java.\") || n.startsWith(\"javax.\") || n.startsWith(\"org.teavm.\");");
         w("    }");
         for (int i = 0; i < proxied.size(); i++) {
             proxy(new ArrayList<>(proxied).get(i), i);
@@ -474,6 +504,7 @@ public final class GenSeat {
         w("        public boolean equals(Object x) { return o.equals(x); }");
         w("        public int hashCode() { return o.hashCode(); }");
         w("        public String toString() { return o.toString(); }");
+        absent(p, bound, ms.keySet());
         for (Method m : ms.values()) {
             Class<?>[] ps = parameters(m, bound);
             Class<?> rt = erased(m.getGenericReturnType(), bound);
@@ -510,9 +541,46 @@ public final class GenSeat {
         w("    }");
     }
 
+    // the abstract methods the build JVM's interface has and TeaVM's library does not: javac, which compiles this against the
+    // JVM's, asks for each, and no code TeaVM compiles can call one. MEASURED before (2026-12-25, java.util.concurrent.
+    // Executors and commons-io served): "P27 is not abstract and does not override abstract method register(WatchService,
+    // Kind<?>[],Modifier...) in Path"
+    static void absent(Class<?> p, Map<TypeVariable<?>, Type> bound, java.util.Set<String> has) {
+        java.util.Set<String> done = new java.util.HashSet<>(has);
+        for (Method m : p.getMethods()) {
+            if (!Modifier.isAbstract(m.getModifiers()) || m.isBridge() || ofObject(m) || teavmHas(m)) {
+                continue;
+            }
+            Class<?>[] ps = parameters(m, bound);
+            if (!done.add(m.getName() + java.util.Arrays.toString(ps))) {
+                continue;
+            }
+            StringBuilder pl = new StringBuilder();
+            for (int i = 0; i < ps.length; i++) {
+                pl.append(i > 0 ? ", " : "").append(ps[i].getCanonicalName()).append(" p").append(i);
+            }
+            w("        public " + erased(m.getGenericReturnType(), bound).getCanonicalName() + " " + m.getName() + "(" + pl
+                    + ") { throw new UnsupportedOperationException(\"" + m.getName() + "\"); }");
+        }
+    }
+
     // a class the program did not name is served under a name of its own when VS has a class of that name (the JDK's)
     static String vsName(Class<?> k) {
         return jdk(k) && !listed.contains(k) ? "sister." + k.getName() : k.getName();
+    }
+
+    static void above(Class<?> k, java.util.Set<Class<?>> out) {
+        List<Class<?>> ups = new ArrayList<>(java.util.Arrays.asList(k.getInterfaces()));
+        if (k.getSuperclass() != null) {
+            ups.add(k.getSuperclass());
+        }
+        for (Class<?> c : ups) {
+            above(c, out);
+            out.add(c);
+        }
+        if (jdk(k) && !listed.contains(k)) {
+            out.add(k);          // served as sister.<name>, which names it
+        }
     }
 
     /** vs/seat/classes.vs under `dir`: every served class registered with vs.interop, its instance methods and its
@@ -526,6 +594,26 @@ public final class GenSeat {
         if (seat != null) {
             s.append("\n(sister/seat! \"").append(seat.replace("\\", "\\\\").replace("\"", "\\\"")).append("\")\n");
         }
+        // the classes between a served one and the types it is known by, so instance? and a call find the way up
+        java.util.LinkedHashSet<Class<?>> above = new java.util.LinkedHashSet<>();
+        for (Class<?> k : classes) {
+            above(k, above);
+        }
+        s.append("(doseq [[c up ifs iface] [");
+        for (Class<?> k : above) {
+            if (k == Object.class || classes.contains(k) && vsName(k).equals(k.getName())) {
+                continue;
+            }
+            StringBuilder ifs = new StringBuilder();
+            for (Class<?> c : k.getInterfaces()) {
+                ifs.append(ifs.length() > 0 ? " " : "").append('"').append(c.getName()).append('"');
+            }
+            s.append("\n   [\"").append(k.getName()).append("\" \"")
+                    .append(k.getSuperclass() == null ? "java.lang.Object" : k.getSuperclass().getName())
+                    .append("\" [").append(ifs).append("] ").append(k.isInterface()).append("]");
+        }
+        s.append("]]\n  (when-not (i/class-info c)\n    (i/register-class! c (if iface {:super up :interfaces ifs :interface true} "
+                + "{:super up :interfaces ifs}))))\n");
         for (Class<?> k : classes) {
             String fq = vsName(k);
             boolean ctor = !Modifier.isAbstract(k.getModifiers()) && !k.isInterface() && k.getConstructors().length > 0;
@@ -615,6 +703,17 @@ public final class GenSeat {
         out.append(s).append('\n');
     }
 
+    static final List<Class<?>> VALUES = List.of(boolean.class, byte.class, short.class, char.class, int.class, long.class,
+            float.class, double.class, void.class, Object.class, String.class, CharSequence.class, Boolean.class, Character.class,
+            Number.class, Byte.class, Short.class, Integer.class, Long.class, Float.class, Double.class,
+            java.math.BigInteger.class, java.math.BigDecimal.class, java.util.Date.class, java.util.UUID.class,
+            Iterable.class, java.util.Collection.class, List.class, java.util.Set.class, Map.class);
+
+    // the JDK's types a library's own class is met by when the program names no class of it (List.of's, a Map.Entry's):
+    // served for the methods the program spells
+    static final List<Class<?>> FACES = List.of(Iterable.class, java.util.Collection.class, List.class, java.util.Set.class,
+            Map.class, Map.Entry.class, CharSequence.class, Comparable.class, Number.class);
+
     static final java.util.Set<String> SKIP = java.util.Set.of("getClass", "wait", "notify", "notifyAll");
 
     static Map<String, List<Executable>> byName(Class<?> k, boolean statics) {
@@ -625,7 +724,7 @@ public final class GenSeat {
                     || SKIP.contains(x.getName()) || !callable(x)) {
                 continue;
             }
-            if (statics && x.getDeclaringClass() != k) {
+            if (statics && x.getDeclaringClass() != k || FACES.contains(k) && !listed.contains(k) && (statics || !spelled(x.getName()))) {
                 continue;
             }
             String sig = x.getName() + java.util.Arrays.toString(x.getParameterTypes());
@@ -657,11 +756,15 @@ public final class GenSeat {
             for (int j = 0; j < parts.length; j++) {
                 t.append(j == 0 ? "" : "$").append('T').append(parts[j]);
             }
-            try {
-                return Class.forName(t.toString(), false, GenSeat.class.getClassLoader());
-            } catch (ClassNotFoundException | LinkageError e) {
-                return Void.class;
+            // a nested class is spelled either way (TMap$Entry, TThread$TState)
+            for (String x : List.of(t.toString(), t.toString().replace("$T", "$"))) {
+                try {
+                    return Class.forName(x, false, GenSeat.class.getClassLoader());
+                } catch (ClassNotFoundException | LinkageError e) {
+                    // the next spelling, or none
+                }
             }
+            return Void.class;
         });
     }
 
@@ -775,7 +878,7 @@ public final class GenSeat {
                 if (!acc.equals("true")) {
                     cond.append(" && ").append(acc);
                 }
-                argl.append(i > 0 ? ", " : "").append(convert(ps[i], ai));
+                argl.append(i > 0 ? ", " : "").append(both(x, i, cond)).append(convert(ps[i], ai));
             }
             String inv = call + "(" + argl + ")";
             boolean isVoid = x instanceof Method && ((Method) x).getReturnType() == void.class;
@@ -785,6 +888,25 @@ public final class GenSeat {
                 w("                if (" + cond + ") return SisterSeat.box(" + inv + ");");
             }
         }
+    }
+
+    // a parameter of a type variable with more bounds than one is given as all of them: its erasure, the first, is not enough
+    // for javac. MEASURED before (2026-12-25, guava 32.1.2's ClosingFuture, `<C extends Object & AutoCloseable> C
+    // eventuallyClose(C, Executor)`): "method eventuallyClose in class DeferredCloser cannot be applied to given types"
+    static String both(Executable x, int i, StringBuilder cond) {
+        Type[] g = x.getGenericParameterTypes();
+        if (g.length != x.getParameterCount() || !(g[i] instanceof TypeVariable) || ((TypeVariable<?>) g[i]).getBounds().length < 2) {
+            return "";
+        }
+        StringBuilder all = new StringBuilder();
+        for (Type b : ((TypeVariable<?>) g[i]).getBounds()) {
+            String cn = erased(b, new HashMap<>()).getCanonicalName();
+            all.append(all.length() > 0 ? " & " : "").append(cn);
+            if (!cn.equals("java.lang.Object")) {
+                cond.append(" && (a[").append(i).append("] == null || a[").append(i).append("] instanceof ").append(cn).append(")");
+            }
+        }
+        return "(" + all + ") ";
     }
 
     static int lambdas;
