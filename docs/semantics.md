@@ -472,6 +472,18 @@ ClojureScript answers nil for the message of a thrown value that is not an Error
 unsupported collection type 0x<byte>` — in every call shape, and with a not-found it answers the not-found instead:
 `test/vs/nth_errors_test.vs` holds them; `test/vs/error_representation_test.vs` holds the representation.
 
+An error nobody catches ends the program with `RUN-TRIP form <k> throw …` on stderr and exit code 1. `vs -e` prints it as Clojure
+prints an exception, whatever the line did before: `vs -e '(/ 1 0)'` says `throw #error {  :cause "Divide by zero"  :via
+[{:type java.lang.ArithmeticException …`. A compiled program says so only once it has caught or made an exception; before
+that it prints the map itself, `throw {:vs-type "java.lang.ArithmeticException", :message "Divide by zero", :cause nil}`, as
+`vs -e` did until 2026-12-26.
+
+`eval`, `load-string` and `load-file` in a `vs -e` line are the ready evaluator's: a compiled program has none and throws "eval
+needs the REPL". So a name the evaluator lacks (`pmap`, `future`, a rare host class) is, inside such a text and after it, an
+error of the line's own: `vs -e '(eval (quote (pmap inc [1 2])))'` says "Unable to resolve symbol: thread-pmap in this context" at
+once, exit 1; until 2026-12-26 it was compiled for minutes and then ended in the error above. In the line's own text `pmap` is
+compiled, and answers.
+
 ## Calling a vector: two differences kept
 
 A vector called on one argument is its bounds-checked `nth` (`program_runtime.vs` `leg_W1`), so a key past the end throws
@@ -506,7 +518,7 @@ one walk of the vector (`src/vs/analyzer.vs`, THE FUSED REDUCE-MAP). A list keep
 **Open:** six checks of `fold_fusion_test.vs` ask for Clojure's order and are red. Whether the order or the checks change is
 not decided.
 
-## A record's class: two open faults
+## A record's class: three open faults
 
 Measured 2026-12-25 on pair `7e9b17a4afec7c58`, with `(defrecord R [a b])` in a program that carries `vs.interop`, beside
 Clojure 1.12.0:
@@ -515,10 +527,12 @@ Clojure 1.12.0:
 | --- | --- | --- |
 | `(instance? clojure.lang.IPersistentMap (assoc (->R 1 2) :c 3))` | `false` | `true` |
 | `(ifn? (assoc (->R 1 2) :c 3))` | `true` | `false` |
+| `(extend-protocol P clojure.lang.IRecord (m [_] :irec))`, then `(m (->R 1 2))` | throws "No implementation of method: :m … found for class: …R"; `(satisfies? P (->R 1 2))` is `false` | `:irec`, `true` |
 
-`vs.interop` knows a class's interfaces from its registration, and a record that declares none registers none: its own
-(`IRecord`, `IPersistentMap`, …) are known to protocol dispatch alone (`core.vs` `prog-h-proto-supers`). `map?` is right for
-every record.
+`vs.interop` knows a class's interfaces from its registration, and a record that declares none registers none. Protocol
+dispatch knows a record's own interfaces (`IRecord`, `IPersistentMap`, …; `core.vs` `prog-h-proto-supers`) for a record with a
+key beyond its fields alone, not for one as its constructor made it. Until the next release, extend the protocol to the
+record's own type: `(extend-protocol P R (m [_] :r))` answers. `map?` is right for every record.
 
 ## Objects of host classes: open faults of the collection functions
 
@@ -571,6 +585,63 @@ Found 2026-12-25. A program that uses eve's own atoms (`vs.atom`) cannot read a 
 `deref` throws `mmap-atom: unknown root value type-id`. The records tool kept only the last of the statements that one source
 form makes, so eve's registrations of its readers are missing from the stored records. The repair needs all of eve's records
 made anew and comes with the next release.
+
+## `.replace` of a string: an open fault
+
+Measured 2026-12-25 with `vs -e`, beside Clojure 1.12.0. The host method `.replace` changes the first match only, where Java's
+changes every one: `(.replace "aba" "a" "c")` answers `cba`, Clojure `cbc`; the same with characters, `(.replace "aba" \a \c)`,
+and `(.replace "a.b.c" "." "/")` answers `a/b.c`. `clojure.string/replace` is right, `(clojure.string/replace "aba" "a" "c")`
+answers `cbc`, with a string, a character or a regular expression. Repaired in the next release.
+
+## `print-method` onto `*out*`: an open fault
+
+Measured 2026-12-26. `(print-method 1 *out*)` prints `1` in Clojure 1.12.0. Here it throws, compiled "print-method: the writer is
+no java.io.Writer", in the ready evaluator "No matching method write found taking 1 args for class java.lang.Object": `*out*` is
+no `java.io.Writer`. Onto a `java.io.StringWriter` it writes, `(let [w (java.io.StringWriter.)] (print-method [1 "a"] w) (str w))`
+answers `[1 "a"]`; to print a value, `pr`.
+
+## A reified interface, and three a type may implement: six open faults
+
+Measured 2026-12-26 with `vs -e` and compiled, beside Clojure 1.12.0; both print the same. `T` is `(deftype T [a] …)`.
+
+| Line | Here | Clojure |
+| --- | --- | --- |
+| `((reify clojure.lang.IFn (invoke [_ x] (+ 4 x))) 1)` | `nil` | `5` |
+| `@(reify clojure.lang.IDeref (deref [_] 7))` | throws "deref: not an atom or volatile" | `7` |
+| `(sort (reify java.util.Comparator (compare [_ a b] (- b a))) [1 3 2])` | `(2 3 1)` | `(3 2 1)` |
+| `T` with `Comparable` (`compareTo` over `a`): `(sort [(T. 5) (T. 4)])` | throws "Cannot compare" | the one with 4, then the one with 5 |
+| `T` with `clojure.lang.IReduceInit` (`(reduce [_ f i] (f i a))`): `(reduce + 1 (T. 4))` | throws "Don't know how to create ISeq from: object" | `5` |
+| `T` with `Iterable` (`iterator`): `(seq (T. 4))` | throws "Don't know how to create ISeq from: …T" | `(4)` |
+
+A compiled program has two more. An `IFn` type called with no argument or with three throws a ClassCastException; with one or two
+it answers. A record or type that is no `IFn` answers `nil` when it is called, `((->R 4) :a)`, where Clojure throws
+ClassCastException, unless the program uses a host class. `vs -e` is right in both.
+
+Around them: a `deftype` in place of the `reify` answers for `IFn` and `IDeref`; `sort` takes a function, `(sort (fn [a b] (- b a))
+[1 3 2])`; `(compare (T. 4) (T. 5))` is right, so `(sort compare [(T. 5) (T. 4)])` sorts.
+
+## Names of `clojure.core` in a backquote: an open fault
+
+Measured 2026-12-26, beside Clojure 1.12.0. A backquote does not know every name of `clojure.core`: `numerator`, `denominator`,
+`class`, `unchecked-inc` and the other `unchecked-` functions, `line-seq`, `print-method`, `print-dup` and `default-data-readers`
+are written into the macro's own namespace, `my.app/numerator` where Clojure writes `clojure.core/numerator`. The program compiles
+without a message and stops when it reaches the line, with `RUN-TRIP form 4 my.app/numerator`, which no `try` catches; a
+`(defmethod print-method …)` in a template stops with "defmethod: not a multimethod". Around it: write the bare name with `~'`,
+``(defmacro half [x] `(~'numerator ~x))``. Outside a backquote the names are right. `print-method`, `print-dup` and
+`default-data-readers` are repaired in the next release, the others after it.
+
+## The name of an interface: an open fault
+
+Measured 2026-12-26. `(str java.lang.CharSequence)` is "interface java.lang.CharSequence" in Clojure 1.12.0 and in the ready
+evaluator (`vs -e`); a compiled program says "class java.lang.CharSequence", as `vs -e` did before. `(println
+java.lang.CharSequence)` prints `java.lang.CharSequence` in all three.
+
+## The hash of minus zero: an open fault
+
+Measured 2026-12-25. `(= 0.0 -0.0)` is `true` and `(= (hash 0.0) (hash -0.0))` is `false`, and so for a vector or a map that
+holds one; in Clojure 1.12.0 both are `true`. `hash` is eve's hash of the value's bytes, and the two zeros' bytes differ.
+`get`, `contains?`, sets, `count` and `frequencies` treat the two as one key, with 100 entries and with vectors as keys too.
+**Open:** which of the two changes is not decided (`test/vs/pkt_a2_numbers_test.vs`, one check red).
 
 ## Strings: three index units
 
