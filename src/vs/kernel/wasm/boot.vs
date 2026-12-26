@@ -1261,6 +1261,50 @@
        (wasm/let [r 0]
          (wasm/set! r (st_find L kp kl 1 -1))
          (wasm/if r r (st_find L kp kl 2 -1))))
+     ;; WHAT THE IMAGE HOLDS (2026-12-25): a name's further arities, its rest arm and its value definition. The table has one
+     ;; member row a name, its first def's; `$st_succ` adds a row of kind 9 for each other arity (n: its params) and for each
+     ;; value definition (n 255, no function). MEASURED before (dev image e355e094286b03a7-559c8f5ac0524784, a one-line
+     ;; program linked as a delta over it): 23 cohost.core names unresolved — 19 fns whose member row $st_resolve asked only
+     ;; of a name that begins `vs.`, `subs` at 3 and `interpose` at 2 with no row at all, and map · number? · pr-str · str,
+     ;; `(def str clojure.core/str)`, value definitions the table did not name. A row is asked by its whole key, whatever its
+     ;; namespace; never in a PAIR link (L+676), whose template's members are stubs and whose stream holds every def.
+     ;; $st_held: the image's fn for the name [$sp, $sp+$sl) at a count its member row does not take — the arity $n, else its
+     ;; rest arm 0x01"va"+S at a count it takes ($lk_restdef's shape, kind 3) -> its funcidx, L+372 · L+376 set; or -1
+     (wasm/defn- st_held {:raw-memory true} [L sp sl n]
+       (wasm/let [r 0 p 0]
+         (wasm/when (wasm/i32-load L :offset 676) (wasm/return -1))
+         (wasm/when (wasm/<u n 255)
+           (wasm/set! r (st_find L sp sl 9 n))
+           (wasm/when r
+             (wasm/i32-store L 0 :offset 372)
+             (wasm/i32-store L n :offset 376)
+             (wasm/return (wasm/i32-load r :offset 8))))
+         (wasm/set! r (st_heldrest L sp sl))
+         (wasm/when r
+           (wasm/set! p (wasm/i32-load8-u r :offset 14))
+           (wasm/when (wasm/<= (wasm/- p 1) n)
+             (wasm/i32-store L 3 :offset 372)
+             (wasm/i32-store L p :offset 376)
+             (wasm/return (wasm/i32-load r :offset 8))))
+         -1))
+     ;; the member row of the rest arm 0x01"va"+S of the name S, or 0
+     (wasm/defn- st_heldrest {:raw-memory true} [L sp sl]
+       (wasm/let [a 0]
+         (wasm/when (wasm/>=u sl 1000) (wasm/return 0))
+         (wasm/set! a (lk_alloc L (wasm/+ sl 16)))
+         (wasm/i32-store a 6387201)   ;; 01 "va"
+         (wasm/memory-copy (wasm/+ a 3) sp sl)
+         (st_member L a (wasm/+ sl 3))))
+     ;; does the image define leaf $k as a value (its row of kind 9, n 255)?
+     (wasm/defn- st_heldval {:raw-memory true} [L k]
+       (wasm/when (wasm/i32-load L :offset 676) (wasm/return 0))
+       (wasm/not= (st_find L (wasm/+ k 24) (wasm/i32-load k :offset 16) 9 255) 0))
+     ;; does the image define leaf $k as a fn, at whatever count? (a count it does not take is then Clojure's arity error)
+     (wasm/defn- st_heldfn {:raw-memory true} [L k]
+       (wasm/when (wasm/i32-load L :offset 676) (wasm/return 0))
+       (wasm/when (wasm/zero? (lk_has_slash (wasm/+ k 24) (wasm/i32-load k :offset 16))) (wasm/return 0))
+       (wasm/when (st_member L (wasm/+ k 24) (wasm/i32-load k :offset 16)) (wasm/return 1))
+       (wasm/not= (st_heldrest L (wasm/+ k 24) (wasm/i32-load k :offset 16)) 0))
      ;; the first alias-index entry whose key is not below [$kp, $kp+$kl)
      (wasm/defn- st_alb {:raw-memory true} [L kp kl]
        (wasm/let [lo 0 hi 0 mid 0 a 0]
@@ -1498,12 +1542,15 @@
            (wasm/i32-store L 0 :offset 372)
            (wasm/i32-store L n :offset 376)
            (wasm/return (wasm/i32-load r :offset 8)))
-         ;; (2) the member (or pair-closure) row named S exactly — a `vs.` name; not callable at n: refused, no alias search
-         (wasm/when (wasm/bit-and (wasm/>u sl 3) (wasm/= (wasm/bit-and (wasm/i32-load sp) 16777215) 3044214))   ;; "vs."
+         ;; (2) the member (or pair-closure) row named S exactly, S a qualified name of any namespace, else what the image
+         ;; holds of S at n ($st_held); a member not callable at n: refused, no alias search
+         (wasm/when (lk_has_slash sp sl)
            (wasm/set! r (st_member L sp sl))
            (wasm/when r
-             (wasm/when (st_callable L r n) (wasm/return (wasm/i32-load r :offset 8)))
-             (wasm/return -1)))
+             (wasm/when (st_callable L r n) (wasm/return (wasm/i32-load r :offset 8))))
+           (wasm/set! x (st_held L sp sl n))
+           (wasm/when (wasm/>= x 0) (wasm/return x))
+           (wasm/when r (wasm/return -1)))
          ;; (3) the alias: exactly one row keyed S in the alias index that can take n args (two or more: ambiguous, refused)
          (wasm/set! hit -1)
          (wasm/set! lo (st_alb L sp sl))
@@ -1987,7 +2034,9 @@
          (wasm/set! cr (wasm/i32-load stg :offset 4032))
          (wasm/set! nc (wasm/if cr (wasm/i32-load cr) 0))
          ;; 1. the new rows (32-byte records: key ptr · key len · kind · n · params · sig · fi @12 · ti @16 · flags @20 · extra @24)
-         (wasm/set! recs (lk_alloc L (wasm/+ (wasm/shl (wasm/+ nd (wasm/i32-load L :offset 1040)) 5) 32)))
+         (wasm/set! recs
+           (lk_alloc L
+             (wasm/+ (wasm/shl (wasm/+ (wasm/+ nd (wasm/i32-load L :offset 1040)) (wasm/i32-load L :offset 72)) 5) 32)))
          (wasm/block dd
            (wasm/loop dl
              (wasm/br-if dd (wasm/>=u j nd))
@@ -1997,15 +2046,35 @@
              (wasm/set! m 0)
              (wasm/block sd
                (wasm/loop sl
-                 ;; the first def of its name leaf
-                 (wasm/br-if sd (wasm/bit-or seen (wasm/>=u m j)))
-                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 348) (wasm/* m 12))) a)
-                   (wasm/set! seen 1))
+                 ;; the first def of its name leaf (seen 0) · another arity of it (1) · an arity it has (2)
+                 (wasm/br-if sd (wasm/bit-or (wasm/= seen 2) (wasm/>=u m j)))
+                 (wasm/set! e (wasm/+ (wasm/i32-load L :offset 348) (wasm/* m 12)))
+                 (wasm/when (wasm/= (wasm/i32-load e) a)
+                   (wasm/set! seen
+                     (wasm/select 2 1 (wasm/= (wasm/i32-load e :offset 8) (wasm/i32-load d :offset 8)))))
                  (wasm/set! m (wasm/+ m 1))
                  (wasm/br sl)))
              (wasm/when (wasm/zero? seen)
                (wasm/when (st_member L (wasm/+ a 24) (wasm/i32-load a :offset 16))
-                 (wasm/set! seen 1)))
+                 (wasm/set! seen 2)))
+             ;; WHAT THE IMAGE HOLDS: another arity of a name whose row is its first def's — a row of kind 9, n its params
+             (wasm/when (wasm/= seen 1)
+               (wasm/when (wasm/<u (wasm/i32-load d :offset 8) 255)
+                 (wasm/when (wasm/zero? (st_find L (wasm/+ a 24) (wasm/i32-load a :offset 16) 9 (wasm/i32-load d :offset 8)))
+                   (wasm/set! rp (wasm/+ recs (wasm/shl nr 5)))
+                   (wasm/set! fi (wasm/i32-load d :offset 4))
+                   (wasm/i32-store rp (wasm/+ a 24))
+                   (wasm/i32-store rp (wasm/i32-load a :offset 16) :offset 4)
+                   (wasm/i32-store8 rp 9 :offset 8)
+                   (wasm/i32-store8 rp (wasm/i32-load d :offset 8) :offset 9)
+                   (wasm/i32-store8 rp (wasm/i32-load d :offset 8) :offset 10)
+                   (wasm/i32-store8 rp 0 :offset 11)
+                   (wasm/i32-store rp fi :offset 12)
+                   (wasm/i32-store rp
+                     (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 64) (wasm/* (wasm/- fi nT) 20))) :offset 16)
+                   (wasm/i32-store rp 8 :offset 20)
+                   (wasm/i32-store rp 0 :offset 24)
+                   (wasm/set! nr (wasm/+ nr 1)))))
              (wasm/when (wasm/zero? seen)
                (wasm/set! rp (wasm/+ recs (wasm/shl nr 5)))
                (wasm/set! fi (wasm/i32-load d :offset 4))
@@ -2038,6 +2107,36 @@
                (wasm/set! nr (wasm/+ nr 1)))
              (wasm/set! j (wasm/+ j 1))
              (wasm/br dl)))
+         ;; WHAT THE IMAGE HOLDS: a row of kind 9, n 255, for each value definition of the stream (L+68's stores), once a name
+         (wasm/set! j 0)
+         (wasm/block vd
+           (wasm/loop vl
+             (wasm/br-if vd (wasm/>=u j (wasm/i32-load L :offset 72)))
+             (wasm/set! a (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl j 4)) :offset 8))
+             (wasm/set! seen (wasm/<=u a 65535))
+             (wasm/set! m 0)
+             (wasm/block sd3
+               (wasm/loop sl3
+                 (wasm/br-if sd3 (wasm/bit-or seen (wasm/>=u m j)))
+                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl m 4)) :offset 8) a)
+                   (wasm/set! seen 1))
+                 (wasm/set! m (wasm/+ m 1))
+                 (wasm/br sl3)))
+             (wasm/when (wasm/zero? seen)
+               (wasm/when (wasm/zero? (st_find L (wasm/+ a 24) (wasm/i32-load a :offset 16) 9 255))
+                 (wasm/set! rp (wasm/+ recs (wasm/shl nr 5)))
+                 (wasm/i32-store rp (wasm/+ a 24))
+                 (wasm/i32-store rp (wasm/i32-load a :offset 16) :offset 4)
+                 (wasm/i32-store8 rp 9 :offset 8)
+                 (wasm/i32-store8 rp 255 :offset 9)
+                 (wasm/i32-store16 rp 0 :offset 10)
+                 (wasm/i32-store rp -1 :offset 12)   ;; no function: its Var holds it
+                 (wasm/i32-store rp 0 :offset 16)
+                 (wasm/i32-store rp 8 :offset 20)
+                 (wasm/i32-store rp 0 :offset 24)
+                 (wasm/set! nr (wasm/+ nr 1))))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br vl)))
          ;; THE TYPED MEMBERS' leg rows: `u.t:<sig>` -> u.t<k> ($lk_tmember), what a loaded record's typed-call import binds
          ;; to (the embedders' leg rows: kind 5, the key `<module>.<field>`, the function). Binding 1, a function — the row a
          ;; later link over this image reads is decided by its own name ($lk_prog, bk 4). One for each signature whose member
@@ -2090,8 +2189,10 @@
              (wasm/br-if nd2 (wasm/>=u i nr))
              (wasm/set! rp (wasm/+ recs (wasm/shl i 5)))
              (wasm/set! plen (wasm/+ plen (wasm/i32-load rp :offset 4)))
-             (wasm/when (wasm/bit-and (wasm/>=u (wasm/i32-load rp :offset 4) 3)
-                          (wasm/= (wasm/bit-and (wasm/i32-load (wasm/i32-load rp)) 16777215) 3044214))
+             (wasm/set! k (wasm/i32-load8-u rp :offset 8))   ;; an alias is of kind 1 or 2, as the fill below: never of kind 9
+             (wasm/when (wasm/bit-and (wasm/bit-or (wasm/= k 1) (wasm/= k 2))
+                          (wasm/bit-and (wasm/>=u (wasm/i32-load rp :offset 4) 3)
+                            (wasm/= (wasm/bit-and (wasm/i32-load (wasm/i32-load rp)) 16777215) 3044214)))
                (wasm/set! na (wasm/+ na (st_akeys (wasm/i32-load rp) (wasm/i32-load rp :offset 4) 0 0 0))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br nl2)))
@@ -3757,7 +3858,8 @@
      ;; stream's def of that name in the trampoline's def arms ($lk_pdef_p / $lk_pdef_match, $lk_trampfill (1)), for a
      ;; leaf step (0) would have looked up (qualified, `vs--`, `__vs-`) whose row the template no longer carries.
      ;; A program link also reads a name's SPREAD ROW `prog--<S'>--&` (one param: every argument in one vector) for a
-     ;; count its exact rows miss and its declared arity set holds ($st_pspread, F24 follow-up); a pair link never does.
+     ;; count its exact rows miss and its declared arity set holds ($st_pspread, F24 follow-up); a pair link reads the
+     ;; stream's def of that name ($lk_pdef_rest), past everything else it serves a call by.
      ;; "vs.core/prog--" + S' at $d; answers the end
      (wasm/defn- lk_pmangle {:raw-memory true} [d sp sl]
        (wasm/let [i 0 c 0]
@@ -3779,6 +3881,37 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          d))
+     ;; THE REST BODY IN A PAIR LINK: the funcidx of the stream's def `vs.core/prog--<S'>--&` (one param: every argument in
+     ;; one vector) for leaf $k's name S at a count $n its declared arity set holds, with L+372 = 1 (kind 'r') and L+376 = 1;
+     ;; else -1. Asked only where the site would otherwise throw its own name, so no site another step serves changes.
+     ;; MEASURED before (2026-12-25, the pair 85b710d20e658e1b): vs.wasm.backend/uni-module's `(+ 21 ncond … )` of nine to
+     ;; sixteen operands, compiled with character strings and checked numbers, was sixteen calls of "vs.core/num-add &9" …
+     ;; "&16" with no target beside the def vs.core/prog--vs-core--num-add--&, and every compile stopped at its first form:
+     ;; `X 4 0 9009 vs.core/num-add &9`
+     (wasm/defn- lk_pdef_rest {:raw-memory true} [L k n]
+       (wasm/let [a 0 e 0 i 0 x 0 d 0 sl 0]
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/return -1))
+         (wasm/set! sl (wasm/i32-load k :offset 16))
+         (wasm/when (wasm/bit-or (wasm/zero? sl) (wasm/>=u sl 1000)) (wasm/return -1))
+         (wasm/when (wasm/zero? (st_arity_ok L k n)) (wasm/return -1))
+         (wasm/set! a (lk_alloc L (wasm/+ (wasm/shl sl 1) 32)))
+         (wasm/set! e (lk_pmangle a (wasm/+ k 24) sl))
+         (wasm/i32-store16 e 11565)   ;; "--&"
+         (wasm/i32-store8 e 38 :offset 2)
+         (wasm/set! e (wasm/- (wasm/+ e 3) a))
+         (wasm/block done
+           (wasm/loop l
+             (wasm/br-if done (wasm/>=u i (wasm/i32-load L :offset 352)))
+             (wasm/set! x (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)))
+             (wasm/set! d (wasm/i32-load x))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load x :offset 8) 1) (wasm/= (wasm/i32-load d :offset 16) e))
+               (wasm/when (memeq (wasm/+ d 24) a e)
+                 (wasm/i32-store L 1 :offset 372)
+                 (wasm/i32-store L 1 :offset 376)
+                 (wasm/return (wasm/i32-load x :offset 4))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         -1))
      ;; is the stream def named $d (a name block: length @+16, bytes @+24) a core.vs `prog--` body, in a PAIR link?
      (wasm/defn- lk_pdef_p {:raw-memory true} [L d]
        (wasm/when (wasm/zero? (wasm/i32-load L :offset 676)) (wasm/return 0))
@@ -5495,6 +5628,10 @@
            (wasm/return (lk_dadapt L 3 n e)))
          (wasm/i32-store L 1 :offset 852)
          (wasm/when (wasm/zero? c) (wasm/set! c (lk_canon L k)))
+         ;; a pair link's name whose dispatcher arms it at no count n: its rest body, before the site's name is thrown
+         (wasm/when (wasm/if c (wasm/zero? (st_disp_known L n c)) 1)
+           (wasm/set! e (lk_pdef_rest L k n))
+           (wasm/when (wasm/>= e 0) (wasm/return (lk_dadapt L 3 n e))))
          ;; A VALUE DEF CALLED (EVE-IN-LANDING-PLAN E4): in a PROGRAM link a leaf the program defines as a value def and as
          ;; no fn — a var holding a value, Clojure's `(def slot nil)` then `(if slot (slot x) …)` — is called as Clojure calls
          ;; a var, through what it holds at run time: the Var route's member ($lk_dredef at i < 0: `v = redef-var(name);
@@ -5503,7 +5640,8 @@
          ;; an unresolved callee. MEASURED before (at.vs over eve's records): eve.encoding's codec slots bytes->b64 /
          ;; b64->bytes / bytes->hex / hex->bytes, `(def … nil)` in eve's VS adapter, linked as 8 unresolved callees
          (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 676))
-                      (wasm/bit-and (lk_progdef L k) (wasm/zero? (lk_progfn L k 1))))
+                      (wasm/bit-and (wasm/bit-or (lk_progdef L k) (st_heldval L k))   ;; the program's, or the image's own
+                        (wasm/zero? (lk_progfn L k 1))))
            (lk_dvcache L)
            (wasm/set! e (lk_dredef L -1 n))
            (wasm/when (wasm/>= e 0) (wasm/return e))
@@ -5527,6 +5665,10 @@
                               (wasm/bit-and (wasm/not= (st_find L (wasm/+ k 24) (wasm/i32-load k :offset 16) 8 -1) 0)
                                 (st_arity_ok L k n)))))))
            (wasm/return (lk_dadapt L 4 n -1)))
+         ;; WHAT THE IMAGE HOLDS: a fn of the image called at a count none of its arms takes — the arity error a whole link of
+         ;; its records answers ($lk_progfn, below), never an unresolved callee
+         (wasm/when (wasm/if c (wasm/zero? (st_disp_known L n c)) 1)
+           (wasm/when (st_heldfn L k) (wasm/return (lk_dadapt L 4 n -1))))
          ;; POST-SILENT-LINK: past every arm above the leaf is named by no program def, no override, no ground row, no member,
          ;; no alias, and no arity error answers for it. In a PROGRAM link (L+676 clear) with the dispatcher arming it at no
          ;; arity (a PAIR link — the chain's windows and generations — is untouched: its dispatcher and later windows serve
@@ -7354,7 +7496,9 @@
                  (wasm/when (wasm/zero? (wasm/i32-load L :offset 676))
                    (wasm/set! F (lk_restdef L s N)))
                  (wasm/when (wasm/< F 0)
-                   (wasm/set! F (st_resolve L s N)))))))   ;; (2)
+                   (wasm/set! F (st_resolve L s N)))   ;; (2)
+                 (wasm/when (wasm/< F 0)
+                   (wasm/set! F (lk_pdef_rest L s N)))))))   ;; (2b) a pair link: the name's rest body, which takes the vector itself
          ;; (1c) K6: a VALUE DEF S nothing above serves — `(def str clojure.core/str)`, cohost.core's str on THE DEFAULT CORE,
          ;; a var holding a fn, no arity of its own: called through what it holds, as $lk_dres calls one at eight args or
          ;; fewer (A VALUE DEF CALLED): the Var route below with no shaped call to fall to — a nil Var throws the site's
@@ -7362,7 +7506,7 @@
          ;; (1b) landed, cohost.core/str being no defn the program links but `(def str clojure.core/str)`
          (wasm/when (wasm/bit-and (wasm/< F 0)
                       (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 676))
-                        (wasm/bit-and (lk_progdef L s) (wasm/zero? (lk_progfn L s 1)))))
+                        (wasm/bit-and (wasm/bit-or (lk_progdef L s) (st_heldval L s)) (wasm/zero? (lk_progfn L s 1)))))
            (wasm/set! vd 1))
          ;; D9-16: the Var route (above)
          (wasm/when (wasm/bit-and (wasm/>= di 0) (wasm/zero? (wasm/i32-load L :offset 624)))
@@ -7381,13 +7525,18 @@
              (wasm/when (wasm/>= di 0)
                (wasm/when (lk_defvar L di) (lk_optdirect L s N)))
              (wasm/set! ro 0)))
-         (wasm/set! fth (st_slot L 8))
+         ;; an argument is read back by fnth; a `[& xs]` callee takes the vector and needs none ($lk_spshape)
+         (wasm/set! fth
+           (wasm/if (wasm/bit-and (wasm/>= F 0)
+                      (wasm/bit-and (wasm/= (wasm/i32-load L :offset 372) 1) (wasm/= (wasm/i32-load L :offset 376) 1)))
+             0
+             (st_slot L 8)))
          ;; (3) · (4)
          (wasm/set! fa -1)
          (wasm/when (wasm/< F 0)
            (wasm/when (wasm/bit-or
                         (wasm/bit-and (wasm/zero? (st_disp_known L N s)) (wasm/zero? (st_arity_ok L s N)))
-                        (lk_progfn L s 0))
+                        (wasm/bit-or (lk_progfn L s 0) (st_heldfn L s)))
              (wasm/set! fa (lk_arity_fi L))))
          (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< fa 0) (wasm/bit-or (wasm/< F 0) (wasm/< fth 0)))
                       (wasm/zero? (wasm/bit-and vd ro)))   ;; (1c)'s Var route needs no callee
