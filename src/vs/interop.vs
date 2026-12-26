@@ -290,8 +290,12 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     ;; comparator comparing :vs-type with the keys. MEASURED before (2026-12-03, pair 752a4d890aa451ea):
     ;; (instance? Exception (sorted-map-by > 1 :a)) threw "class clojure.lang.Keyword cannot be cast to class
     ;; java.lang.Number"; Clojure 1.12.0 answers false
+    ;; asked through the raw row, never `sorted?`: that asks a typed map (a record in its map form: one carrying a key
+    ;; beyond its fields) through " vs-implements?", which asks this fn again. MEASURED (2026-12-25, pair
+    ;; 7e9b17a4afec7c58): (class (assoc (->R 1 2) :c 3)) recursed class-name-of -> sorted? -> prog-h-implements? -> the
+    ;; hook -> class-name-of until the stack ran out; fin_u5_records, pkt_d5_printer and the two reitit tests ended in it
     (map? x)
-    (if (sorted? x)
+    (if (vs.core/rt-sorted? x)
       "clojure.lang.PersistentTreeMap"
       (let [t (vs.core/-c2-get3 x :vs-type nil)]
         (cond
@@ -315,7 +319,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/rt-map-entry? x) "clojure.lang.MapEntry"  ; UP1 finish unit 12
     (vector? x) "clojure.lang.PersistentVector"
     (set? x)
-    (if (sorted? x)
+    (if (vs.core/rt-sorted? x)
       "clojure.lang.PersistentTreeSet"
       "clojure.lang.PersistentHashSet")
     (vs.core/rt-cons? x) "clojure.lang.Cons"  ; what cons makes onto a collection (UP1 finish)
@@ -780,7 +784,10 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
 (vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))
 ;; the kernel's map? of a deftype instance (program-runtime mapq): Clojure's (instance? IPersistentMap x)
-(vs.core/rt-var-set! " vs-jmap?" (fn [x] (subclass? "clojure.lang.IPersistentMap" (class-name-of x))))
+;; — a record always is one, whatever its class declares. MEASURED before (2026-12-25, the evaluator, which carries this
+;; namespace): (map? (->P 1 2)) answered false, where a program without it answers true
+(vs.core/rt-var-set! " vs-jmap?" (fn [x] (or (vs.core/rt-rec-struct? x)
+                                             (subclass? "clojure.lang.IPersistentMap" (class-name-of x)))))
 ;; the kernel's item reader of a deftype instance (program-runtime $pitems — sort, sort-by, frequencies, set, apply …):
 ;; its Seqable seq's items as a vector; nil when its class has no seq (the kernel then reads it as before). A type that is
 ;; its own seq ((seq [this] this): an ISeq) is walked by first / next — (vec s) of it would ask the kernel for its items

@@ -490,6 +490,36 @@ for a vector, a subvector and a map entry alike (`vector_invoke_test.vs`). Until
 - **Kept:** the two-argument call, as older ClojureScript had it.
 - `(get v 1.0)` and `(nth v 1.0)` have rules of their own (nil and `2` in Clojure).
 
+## `reduce` over `map` of a vector: the order of the two functions' effects
+
+`(reduce F init (map g v))` written as one form, `v` a vector and `g` not known to be pure, calls `g` and `F` in turn, an
+element at a time. Clojure's `map` reads a vector 32 elements ahead. Measured 2026-12-25, pair `7e9b17a4afec7c58`, with a `g`
+and an `F` that print, `v` = `[1 2 3]` (`fold_fusion_test.vs`, `evaluation-order`):
+
+| | printed |
+| --- | --- |
+| ValueScript | `g 1 F 1 g 2 F 2 g 3 F 3` |
+| Clojure 1.12.0 | `g 1 g 2 g 3 F 1 F 2 F 3` |
+
+The result is the same; only effects show the difference. It has been so since 2026-12-03, for speed: the analyzer turns the form into
+one walk of the vector (`src/vs/analyzer.vs`, THE FUSED REDUCE-MAP). A list keeps Clojure's order, one element at a time.
+**Open:** six checks of `fold_fusion_test.vs` ask for Clojure's order and are red. Whether the order or the checks change is
+not decided.
+
+## A record's class: two open faults
+
+Measured 2026-12-25 on pair `7e9b17a4afec7c58`, with `(defrecord R [a b])` in a program that carries `vs.interop`, beside
+Clojure 1.12.0:
+
+| form | ValueScript | Clojure |
+| --- | --- | --- |
+| `(instance? clojure.lang.IPersistentMap (assoc (->R 1 2) :c 3))` | `false` | `true` |
+| `(ifn? (assoc (->R 1 2) :c 3))` | `true` | `false` |
+
+`vs.interop` knows a class's interfaces from its registration, and a record that declares none registers none: its own
+(`IRecord`, `IPersistentMap`, …) are known to protocol dispatch alone (`core.vs` `prog-h-proto-supers`). `map?` is right for
+every record.
+
 ## Strings: three index units
 
 A string is read in three units, and an index pairs with its own unit. Clojure answers one unit for everything; the
