@@ -207,7 +207,9 @@
 (defn- prog-bodies []                   ;; core.vs: the `prog--<S>` bodies a program link reaches by bare S
   (->> core-lines
        (filter (fn [l] (str/starts-with? l "(defn prog--")))
-       (map (fn [l] (let [t (subs l 12)] (subs t 0 (str/index-of t " ")))))
+       ;; a name ends at a space or at its line's end: `(defn prog--fold--4` has its docstring on the next line, and the
+       ;; nil index stopped the whole file with a NullPointerException, as Clojure's subs does
+       (map (fn [l] (let [t (subs l 12)] (subs t 0 (or (str/index-of t " ") (count t))))))
        (remove (fn [t] (str/includes? t "--")))))
 
 (defn- intern-rows []                   ;; intern.vs: every `["name" 0xNN]` row -> [name id]

@@ -311,7 +311,10 @@ block it logged that no holder took, so every holder that keeps a block past its
   unit's wire encode / decode made was refused and noted unknown: 29,102 blocks and ~2.5 regions a unit kept for the
   run, MEASURED on a 300-entry map's round trip), and the exact numbers (numtower.vs `nt_lit`: BIGINT, RATIO, BIGDEC,
   read by their typekey word alone, `tl_exact_num` — before, a claim gate's signature arithmetic kept ~85,000 blocks a
-  committed write, MEASURED on chat01's recorded Durable Object turns).
+  committed write, MEASURED on chat01's recorded Durable Object turns). One number box has an edge: the BIGF, the
+  compiler's reading of an integer token past a long (program_runtime.vs `int_tok`), names its BIGINT @+24, and the
+  tally reads it by the box's mark (`TALLY_BIGF_CID_HI`, 2026-12-25 — before, the reading unit's toss freed the BIGINT
+  under the literal, and `9223372036854775808` read whatever took the block).
 - **The toss frees only a kind it reads.** It never frees a raw table, an atom, a keyword, a char, a BOOL, a NIL, a var
   or a namespace: those live for the run or are kept. Leak over use-after-free (rule 12).
 - **A raw keeper counts.** An intern or cache that hands a block out again holds it for the run (`tally_permanent`: the

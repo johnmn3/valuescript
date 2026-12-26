@@ -19,14 +19,14 @@
   (is (= '(+ 1 2) (t/apply-template '[x y] '(+ x y) '(1 2)))))
 
 (deftest doc-prints-name-arglists-and-docstring
-  (let [s (with-out-str (src/repl/doc map))]
+  (let [s (with-out-str (repl/doc map))]
     (is (str/includes? s "clojure.core/map"))
     (is (str/includes? s "[f coll]"))
     (is (str/includes? s "lazy sequence")))
-  (is (str/includes? (with-out-str (src/repl/doc when)) "Macro"))
-  (is (str/includes? (with-out-str (src/repl/doc if)) "Special Form"))
+  (is (str/includes? (with-out-str (repl/doc when)) "Macro"))
+  (is (str/includes? (with-out-str (repl/doc if)) "Special Form"))
   (is (= "-------------------------\nclojure.core/when\n([test & body])\nMacro\n  Evaluates test. If logical true, evaluates body in an implicit do.\n"
-         (with-out-str (src/repl/doc when)))))
+         (with-out-str (repl/doc when)))))
 
 (deftest core-vars-carry-their-metadata
   (is (= "([test & body])" (pr-str (:arglists (meta #'when)))))
@@ -35,11 +35,11 @@
   (is (= [true true] (mapv (fn [v] (string? (:doc (meta v)))) [#'clojure.string/join #'clojure.walk/postwalk]))))
 
 (deftest apropos-dir-and-demunge
-  (is (true? (boolean (some #{'clojure.walk/postwalk} (src/repl/apropos "postwalk")))))
-  (is (true? (boolean (some #{'union} (src/repl/dir-fn 'clojure.set)))))
-  (is (= "a-b?" (src/repl/demunge "a_b_QMARK_")))
+  (is (true? (boolean (some #{'clojure.walk/postwalk} (repl/apropos "postwalk")))))
+  (is (true? (boolean (some #{'union} (repl/dir-fn 'clojure.set)))))
+  (is (= "a-b?" (repl/demunge "a_b_QMARK_")))
   (is (= "difference\nindex\nintersection\njoin\nmap-invert\nproject\nrename\nrename-keys\nselect\nsubset?\nsuperset?\nunion\n"
-         (with-out-str (src/repl/dir clojure.set)))))
+         (with-out-str (repl/dir clojure.set)))))
 
 (deftest pprint-honors-the-print-vars
   (is (= "[1 2 3]\n" (with-out-str (pp/pprint [1 2 3]))))
