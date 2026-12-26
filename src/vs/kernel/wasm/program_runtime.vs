@@ -97723,17 +97723,30 @@
      ;; keyword is read by $pm_get_door, the site's own (:k x). The state word is read once: no program code runs between
      ;; the two places $mfn_call reads it on this path. Every refusal starts $fobj_call from its beginning: nothing here
      ;; writes a word a program can see
-     (wasm/defn- mm_call1 [b x]
+     ;; EACH CHECK ONCE (2026-12-26): on a slab in the clear ($mm_call1 and $vcall1 ask KS_ENABLED_OFF once and leave
+     ;; for the old call when it is set) the entry, the atoms and the closure are read raw; before, every one of some
+     ;; fifteen words asked it again. MEASURED: multimethod-call 614 -> 422 instructions
+     ;; $at_now: atom a's current value as kernel/tally_atom_now's one-word seqlocked read, tried once: 0 while a writer
+     ;; holds it or when the version moved, and the caller takes the old call (no state vector or method block is at 0)
+     (wasm/defn- at_now {:raw-memory true} [a]
+       (wasm/let [v 0 x 0]
+         (wasm/set! v (wasm/atomic-load :i32 (wasm/+ a 16)))          ;; ATOM_VERSION_OFF
+         (wasm/when (wasm/bit-and v 1) (wasm/return 0))               ;; ATOM_WIP_BIT
+         (wasm/set! x (wasm/atomic-load :i32 (wasm/+ a 40)))          ;; ATOM_EXTCID_OFF + EXTCID_INNER_OFF
+         (wasm/if (wasm/= (wasm/atomic-load :i32 (wasm/+ a 16)) v) x 0)))
+     (wasm/defn- mm_call1 {:raw-memory true} [b x]
        (wasm/let [k 0 tb 0 e 0 kr 0 aw 0 dv 0 f 0]
          (wasm/block old
+           (wasm/br-if old (wasm/atomic-load :i32 480))                                    ;; KS_ENABLED_OFF
            (wasm/br-if old (wasm/not= (wasm/i32-load b :offset 32) 2))
            (wasm/set! k (wasm/bit-or b 1))
-           (wasm/set! tb (tmemo 7 16384))
+           (wasm/set! tb (kernel/thw_memo 7))
+           (wasm/br-if old (wasm/zero? tb))
            (wasm/set! e (ptc_at tb k 0))
            (wasm/br-if old (wasm/not= (wasm/i64-load e) (wasm/i64-extend-i32-u k)))         ;; [k][0]
            (wasm/set! kr (wasm/i32-load e :offset 24))
            (wasm/br-if old (wasm/zero? kr))
-           (wasm/set! aw (kernel/tally_atom_now (wasm/i32-load b :offset 28)))
+           (wasm/set! aw (at_now (wasm/i32-load b :offset 28)))
            (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 12) aw))
            (wasm/set! f (mm_method tb k kr aw x))
            (wasm/br-if old (wasm/zero? f))
@@ -97741,7 +97754,7 @@
          (fobj_call b 1 x 0 0)))
      ;; the closure this thread's cache holds for multimethod word k in state aw at x's value under the keyword kr, or 0. x
      ;; must be a slab block: the door reads nil, a number or a text as "no door" or not at all, and the old call decides
-     (wasm/defn- mm_method [tb k kr aw x]
+     (wasm/defn- mm_method {:raw-memory true} [tb k kr aw x]
        (wasm/let [dv 0 e 0 f 0]
          (wasm/when (wasm/<=u x 65535) (wasm/return 0))
          (wasm/set! dv (pm_get_door x kr 0))
@@ -97752,7 +97765,8 @@
          (wasm/when (wasm/not= (wasm/i32-load e :offset 4) dv) (wasm/return 0))
          (wasm/when (wasm/not= (wasm/i32-load e :offset 12) aw) (wasm/return 0))
          (wasm/set! f (wasm/i32-load e :offset 20))
-         (wasm/if (closures/clo-is f) f 0)))
+         (wasm/when (wasm/<= f 0) (wasm/return 0))
+         (wasm/if (wasm/= (wasm/i32-load f) 1668050720) f 0)))   ;; closures/clo-is: 'clo '
 
      ;; THE MULTIMETHOD CALLED BY NAME: (vs.core/rt-vcall1 name x) = (apply-value-1 (lookup-value name) x), as rt-ptc-call1 is a
      ;; protocol's; jit_wasm.vs THE CALL OF A DEF'D VALUE emits it. The entry (name, 0) of $tmemo 7 — $ptc_fn never asks with
@@ -97760,16 +97774,17 @@
      ;; keyword][the state's atom]. A hit: no binding in force, the Var's root NOW is b, the state atom's word NOW is the
      ;; state. b and its atom need no hold: b was that Var's root, and a root a Var lets go of is permanent (vars.vs THE
      ;; REPLACED ROOT IS PERMANENT), so neither address is ever another block's. The name leaf is the Var's key, held for the run
-     (wasm/defn vcall1 {:export "prog:vs.core/rt-vcall1"} [name x]
+     (wasm/defn vcall1 {:export "prog:vs.core/rt-vcall1" :raw-memory true} [name x]
        (wasm/let [tb 0 e 0 b 0 aw 0 f 0]
          (wasm/block old
-           (wasm/br-if old (kernel/bnd_n))
-           (wasm/set! tb (tmemo 7 16384))
+           (wasm/br-if old (wasm/bit-or (wasm/atomic-load :i32 480) (kernel/bnd_n)))   ;; KS_ENABLED_OFF
+           (wasm/set! tb (kernel/thw_memo 7))
+           (wasm/br-if old (wasm/zero? tb))
            (wasm/set! e (ptc_at tb name 0))
            (wasm/br-if old (wasm/not= (wasm/i64-load e) (wasm/i64-extend-i32-u name)))
            (wasm/set! b (wasm/i32-load e :offset 20))
-           (wasm/br-if old (wasm/not= (vars/vr-var-word (wasm/i32-load e :offset 8)) b))
-           (wasm/set! aw (kernel/tally_atom_now (wasm/i32-load e :offset 28)))
+           (wasm/br-if old (wasm/not= (at_now (wasm/atomic-load :i32 (wasm/+ (wasm/i32-load e :offset 8) 16))) b))
+           (wasm/set! aw (at_now (wasm/i32-load e :offset 28)))
            (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 12) aw))
            (wasm/set! f (mm_method tb (wasm/bit-or b 1) (wasm/i32-load e :offset 24) aw x))
            (wasm/br-if old (wasm/zero? f))

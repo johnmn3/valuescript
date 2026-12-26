@@ -109,3 +109,15 @@ node has the name's read as its callee.
 | where | change |
 | --- | --- |
 | `jit_wasm.vs`, `wasm/backend.vs` | `w5-vcall1?` matches that `let` where a let is emitted for its value: one binding, the name's read; the body its call on one argument that calls nothing and does not read the binding. The arm in the call emitters, which never ran, is gone |
+
+Measured on pair `79a9817e387f6093`: the rule fires (five call shapes compiled, each calls `rt-vcall1`, none `lookup-value`) and the row
+is no faster: 614 instructions a call against 599. The cached path itself cost 555: each of its reads, some fifteen, asked again whether
+the slab is encrypted.
+
+## The fourth build: the change list, frozen before it
+
+| where | change |
+| --- | --- |
+| `program_runtime.vs` | `vcall1`, `mm_call1` and `mm_method` ask that once and read raw; a set flag takes the old call. `at_now` reads an atom's value under its version word, tried once; an atom a writer holds takes the old call |
+
+Prototyped first on the compiled board, the function's body replaced in its wasm: 614 to 422 instructions, 28.1 to 17.6 and 21.6 ns.
