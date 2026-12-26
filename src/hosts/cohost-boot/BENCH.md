@@ -92,6 +92,21 @@ is over a hundred times it.
 differences: VS writes `Content-Type: text/html; charset=utf-8` where Jetty writes no space, and data saved on VS is lost
 at a restart (its database is in memory).
 
+### The compile session alone: the shipped builder against the round 1 builder (2026-12-25, evening, ET)
+
+The recorded compile session of usermanager and its libraries (1,402 request lines, 3,691 compiled forms), replayed
+without the front, the link, the native build and the start of the program. Same box, nothing else running (load 0.99
+before the first run), the two builders in turn. The round 1 builder is a scratch pair over e079e6707ad and the
+uncommitted compiler changes; it is NOT landed, and the three marked compiler files are still in the slow number mode.
+
+| builder | run 1 | run 2 | run 3 | median | processor s, median |
+|---|---|---|---|---|---|
+| shipped | 349.9 s | 350.3 s | 347.7 s | 349.9 s | 343.5 |
+| round 1 | 297.9 s | 302.2 s | 297.8 s | 297.9 s | 293.6 |
+
+14.9 % less time for the same output: 23,653 modules, none really different. It is one stage of the first launch, not the
+first launch, which has not been measured again and stands at 963 s against the JVM's 7.4 s. Goal 2 is still NOT met.
+
 # Common operations: the default core against the VS core and the JVM
 
 Measured 2026-12-25 at 6ca2360c219 on the same box: ns a call, one warmed run of each row (3 warm-up passes, then one timed),
