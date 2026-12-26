@@ -545,13 +545,18 @@ goes through the elements: `seq`, `first`, `keys`, `map`, `reduce`, `sort`, `emp
 and leaves `w` empty, where Clojure's `w` holds the line. `with-out-str` is right. `(.write *out* "x")` is refused
 ("No matching method write"); in Clojure it writes.
 
-## `recur` to the head of a fn that uses an outer local: an open fault
+## `recur` to the head of a fn or a method: two open faults
 
 Found 2026-12-25. A compiled fn that uses a local of the function around it and calls `recur` to its own head, not to a `loop`,
 puts the new values into the wrong places: it never ends or answers wrong, without a message.
 `(defn c3 [k] (fn [n] (if (= n 0) k (recur (dec n)))))`, then `((c3 7) 3)`, does not end; Clojure answers 7. Write a `loop`
 inside the fn, or call the fn by its name. A line that the ready evaluator of `vs -e` answers is not concerned. Repaired in
 the next release.
+
+A `recur` to the head of a method of `reify`, `deftype` or `defrecord`, written as Clojure writes it, without the object, is
+refused, compiled and in `vs -e` alike: `(down [this n] (if (= n 0) :done (recur (dec n))))` reads "Mismatched argument count to
+recur, expected: 2 args, got: 1". A `loop` inside the method is the way round it:
+`(down [this n] (loop [n n] (if (= n 0) :done (recur (dec n)))))`.
 
 ## eve's atoms: an open fault
 
