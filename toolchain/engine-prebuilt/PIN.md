@@ -135,7 +135,7 @@ A row listed here is red on a pinned pack for the reason given. Any other red ro
 
 | row | packs | why it is not the pack | evidence |
 |---|---|---|---|
-| `detranspile` (exit 69) | linux-x86_64 of `41f42cafa21`, `0a30d4ff7b`, `e8153743cd`, `b3c93f15bb`, `971455795a`, `155f137c31c` | the wasm reading is not ported to the native front, and the verb says so | the gate's log |
+| `detranspile` (exit 69) | linux-x86_64 of `41f42cafa21`, `0a30d4ff7b`, `e8153743cd`, `b3c93f15bb`, `971455795a`, `155f137c31c`, `c216dcb263` | the wasm reading is not ported to the native front, and the verb says so | the gate's log |
 | `dist-tool` (timed out after 45 s) | linux-x86_64 of `e8153743cd` | on an empty cache `vs dist` first runs the benchmark board once, about 45 s of fixed work, so the 45 s limit measured the machine; nothing is compiled. Accepted by John, 2026-12-23. The limit is 60 s since that day | same box, 2026-12-23: `vs dist` alone 44.9 s (new) and 48.6 s (the shipped pack of `0a30d4ff7b`); inside the gate with the limit raised 46.8 s and 45.8 s, both packs then 31 pass, 1 fail, 1 skip. At 45 s: the new pack failed the row 3 runs of 3, the shipped pack passed its 1 run |
 | `dist-tool` (timed out after 60 s) | linux-x86_64 of `b3c93f15bb`, `971455795a` | the same fixed work on a slower machine: main's pack of `e8153743cd` took as long, minutes apart | same box, 2026-12-24, fresh installs, the board run `vs dist` makes: 69 s (new), 71 s and 69 s (the pack of `e8153743cd`); `vs dist` itself 73 s (new) |
 
