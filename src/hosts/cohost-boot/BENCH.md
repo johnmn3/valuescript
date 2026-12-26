@@ -107,6 +107,66 @@ uncommitted compiler changes; it is NOT landed, and the three marked compiler fi
 14.9 % less time for the same output: 23,653 modules, none really different. It is one stage of the first launch, not the
 first launch, which has not been measured again and stands at 963 s against the JVM's 7.4 s. Goal 2 is still NOT met.
 
+### The compile session alone: the round 1 builder against the round 2 builder (2026-12-26, 6:26 to 6:48 AM ET)
+
+The same recorded session, replayed the same way, the two builders in turn. Round 2 takes the three marked compiler files
+off the slow number mode, reads node fields at fixed places and asks the analyzer's tables by name. It is a scratch pair,
+NOT landed. Load before the runs: 0.87, 1.98, 2.08, 2.56, 2.29, 3.71 (what the run before left behind).
+
+| builder | run 1 | run 2 | run 3 | median | processor s, runs 1 to 3 |
+|---|---|---|---|---|---|
+| round 1 (5be412f381a3f8dc) | 302.8 s | 294.0 s | 290.3 s | 294.0 s | 283.5, 282.9, 279.5 |
+| round 2 (32cd4035276eca52) | 141.0 s | 131.7 s | 133.7 s | 133.7 s | 129.2, 125.2, 126.0 |
+
+2.2 times as fast. Both sides write 23,653 modules. 23,604 have the same instructions and differ, if at all, in addresses; 49
+lose the second copy of a parameter's function that takes plain numbers, because nothing in it used the number. Worst cases
+written from that rule, wasm instructions a call, new over old (limit 1.034), sums over three memory layouts: 0.957 to 1.0063,
+highest single layout 1.0068. An earlier program with one layout read 1.0300 for one of them. A `reduce` with the same
+instructions on both sides reads 1.0306 and 0.9937 in the two programs, single layouts up to 1.0373: that much is memory.
+
+Two gaps:
+
+- 87 of the session's forms stop at a macro on both sides, because the replay runs without the macro image. On
+  the round 2 pair's macro image (9:13 AM ET) the whole session compiles and loads: 3,810 forms, 24,056 modules, no error row,
+  those 87 among them. One run, 185.2 s; the old builder's image was not run beside it, so this is no comparison.
+- A program with a `& body` macro or a function with a rest list was not compiled correctly by an earlier round 2 pair:
+  75 function bodies were missing without a message, and its time was withdrawn. The pair above has all of them:
+  usermanager compiled by it answers its four pages with the JVM's bodies, on the same data (below).
+
+This is one stage of a first launch. The whole one, on the same scratch pair (2026-12-26, 9:18 to 9:35 AM ET, alone on the
+box, from the process start; four pages are `/`, `/user/list`, `/user/form`, `/default`):
+
+| launch, in this order | first page | four pages |
+|---|---|---|
+| JVM | 6.4 s | 6.5 s |
+| JVM | 5.8 s | 5.9 s |
+| VS, first launch, the program's caches empty | 1,002.8 s | 1,003.4 s |
+| JVM | 4.8 s | 4.9 s |
+| VS, second launch | 11.4 s | 12.1 s |
+| VS, third launch, from a memory snapshot | 0.8 s | 1.5 s |
+
+Where the 1,003 s went, read off samples 20 s apart: VS's own scans about 4 min 20 s, the compile session about 3 min, the
+link about 2 min, the native build about 7 min, the start 15 s. Only the compile session is what round 2 changed. The number
+does not stand beside the 963 s above: that launch ran on the shipped pair with its ready-made core, this scratch pair has
+none, so the native build covered the whole system (7,037 of 11,067 C files compiled, the rest found built). It was given
+VS's macro image and link tools ready, as a pack would carry them. Goal 2 is still NOT met.
+
+Single functions of the compiler, µs a call, the loop that calls them included: each function's old and new text, both
+compiled by the same scratch builder of round 2 in one program, run alone:
+
+| function | before | after |
+|---|---|---|
+| `wuni-mark-scan-base` | 851 | 137 |
+| `wuni-param-env` | 562 | 86 |
+| `w8-flags` | 114 | 16.5 |
+| `w5-body-has-valuefn` | 78 | 8.4 |
+| `contains-recur` | 63.5 | 4.9 |
+| `w5-collect-pairs` | 70 | 21.5 |
+| a node's references, count | 3.098 | 0.287 |
+| a node's lists, count | 2.545 | 0.285 |
+| a node's first reference | 3.839 | 0.474 |
+| `w5-env-get` | 2.744 | 0.253 |
+
 # Common operations: the default core against the VS core and the JVM
 
 Measured 2026-12-25 at 6ca2360c219 on the same box: ns a call, one warmed run of each row (3 warm-up passes, then one timed),
