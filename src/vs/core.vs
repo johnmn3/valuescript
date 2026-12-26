@@ -6523,7 +6523,10 @@
   (if (>= j n)
     (rt-nil)
     (let [e (if (< (+ j 32) n) (+ j 32) n)
-          t (lazy-seq-named (fn [] (prog-h-lzixc it e n cname)) cname)
+          ;; the last chunk's rest is nil, a cell's own end (its `rest` answers (), as ChunkedSeq's does), not a delayed
+          ;; seq over nothing. MEASURED before (2026-12-25, 6ca2360c219, native): `seq` of a four-item vector 9.4 us, a
+          ;; third of it that carrier — a closure, a state frame, an atom, a second closure and the carrier's own frame
+          t (if (< e n) (lazy-seq-named (fn [] (prog-h-lzixc it e n cname)) cname) (rt-nil))
           ;; the class decided ONCE a chunk, not once an element (wave 8 paths, seq-entry-kind-first (c)): a vector's
           ;; cells compared the two class names as strings 32 times a chunk — MEASURED 4.9 % of vec-seq-walk
           ss (= cname "clojure.lang.StringSeq")]
