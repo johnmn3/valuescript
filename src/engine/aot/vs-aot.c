@@ -538,7 +538,30 @@ static int take_lock(const char *lock, const char *done) {
  * to <cache>/.c-text/<sha256 of its bytes>: a text already stored replaces the file by a link to it (link + rename, so
  * the name never goes missing), a new text is linked into the store. The directory keeps every name and every byte —
  * the compile reads the same files — and its bytes exist once on disk. Best effort: a file whose link fails stays as
- * written. ---- */
+ * written. Once a day the texts no module names any more (one link, the store's own) are taken out: before, a module's
+ * removal left its C here for good (MEASURED 2026-12-25: 8.7 GB of ~/.cache/vs, most of it linked from nothing). A build
+ * that is linking a text just then either has its link already, and keeps the bytes, or misses and keeps its own. ---- */
+static void c_text_sweep(const char *store) {
+#ifdef _WIN32
+  (void) store;   /* its stat counts no links */
+#else
+  char mark[4400], p[4700];
+  struct stat st;
+  snprintf(mark, sizeof mark, "%s/.swept", store);
+  if (stat(mark, &st) == 0 && time(0) - st.st_mtime < 24 * 3600) return;
+  FILE *f = fopen(mark, "w");
+  if (f) fclose(f);
+  DIR *d = opendir(store);
+  struct dirent *e;
+  if (!d) return;
+  while ((e = readdir(d)) != 0) {
+    if (e->d_name[0] == '.') continue;
+    snprintf(p, sizeof p, "%s/%s", store, e->d_name);
+    if (lstat(p, &st) == 0 && S_ISREG(st.st_mode) && st.st_nlink == 1) remove(p);
+  }
+  closedir(d);
+#endif
+}
 static void c_text_store(const char *cache, const char *cdir) {
   char store[4300], p[4600], s[4400], t[4700], hex[65];
   DIR *d = opendir(cdir);
@@ -558,6 +581,7 @@ static void c_text_store(const char *cache, const char *cdir) {
     if (link(s, t) == 0 && rename(t, p) != 0) remove(t);   /* a stored text: this name now names the store's bytes */
   }
   closedir(d);
+  c_text_sweep(store);
 }
 
 /* ---- the module compiler without a JVM (no-java-newprog, docs/bazel-lanes/no-java-newprog/DESIGN.md) ----
