@@ -545,6 +545,14 @@ goes through the elements: `seq`, `first`, `keys`, `map`, `reduce`, `sort`, `emp
 and leaves `w` empty, where Clojure's `w` holds the line. `with-out-str` is right. `(.write *out* "x")` is refused
 ("No matching method write"); in Clojure it writes.
 
+## `recur` to the head of a fn that uses an outer local: an open fault
+
+Found 2026-12-25. A compiled fn that uses a local of the function around it and calls `recur` to its own head, not to a `loop`,
+puts the new values into the wrong places: it never ends or answers wrong, without a message.
+`(defn c3 [k] (fn [n] (if (= n 0) k (recur (dec n)))))`, then `((c3 7) 3)`, does not end; Clojure answers 7. Write a `loop`
+inside the fn, or call the fn by its name. A line that the ready evaluator of `vs -e` answers is not concerned. Repaired in
+the next release.
+
 ## eve's atoms: an open fault
 
 Found 2026-12-25. A program that uses eve's own atoms (`vs.atom`) cannot read a map, a vector, a set or a list back from one:

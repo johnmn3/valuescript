@@ -22,7 +22,7 @@
 (defn- drop-dir! [] (fs/rm-rf @dir))
 
 (defn- answer
-  "`vs -e line` run in directory `cwd` with a cache of this test's own: {:exit :out :err}; :exit :late after `bound` seconds"
+  "`vs -e line` run in directory `cwd` with a cache of this test's own: {:exit :out :raw :err}, :out trimmed; :exit :late after `bound` seconds"
   ([cwd line] (answer cwd line BOUND-S))
   ([cwd line bound]
    (let [top (made "log") out (str top "/out") err (str top "/err")
@@ -34,7 +34,7 @@
          late (= (:id done) clock)]
      (h/proc-kill (if late id clock) 9)
      (h/proc-wait (if late id clock))
-     {:exit (if late :late (:exit done)) :out (str/trim (or (fs/read-text out) "")) :err (or (fs/read-text err) "")})))
+     {:exit (if late :late (:exit done)) :out (str/trim (or (fs/read-text out) "")) :raw (or (fs/read-text out) "") :err (or (fs/read-text err) "")})))
 
 (def raising
   "line -> [exit, what it had printed, how its message starts], the compiled program's own (released build, 2026-12-25; its form
@@ -135,6 +135,9 @@
    "(do (defprotocol Q (q [x])) (defrecord R [a] Q (q [r] (:a r))) (q (->R 7)))" [0 "7"]
    "(do (defprotocol Q (q [x])) (try (q 1) (catch IllegalArgumentException e (ex-message e))))"
    [0 "No implementation of method: :q of protocol: #'user/Q found for class: java.lang.Long"]
+   ;; a recur to the head of a fn that uses an outer local: compiled, it never ends (docs/semantics.md, 2026-12-25)
+   "(defn c3 [k] (fn [n] (if (= n 0) k (recur (dec n))))) (println ((c3 7) 3))" [0 "7"]
+   "(let [k 7 m 2] ((fn [a b] (if (= a 0) [k m b] (recur (dec a) (+ b m)))) 3 0))" [0 "[7 2 6]"]
    "(str (reify Object (toString [_] \"me\")))"                  [0 "me"]
    "(do (deftype T [a] Object (toString [_] (str \"T\" a))) (str (T. 5)))" [0 "T5"]
    "(try (throw (ex-info \"m\" {:a 1})) (catch clojure.lang.ExceptionInfo e (:a (ex-data e))))" [0 "1"]
@@ -154,6 +157,15 @@
             (is (= [code out] [(:exit a) (:out a)]) (pr-str a))
             (is (not (str/includes? (:err a) "compiling this line")) (pr-str a)))))
       (is (str/includes? (:err (answer d "(try (nosuch/f 1) (catch Throwable e :threw))")) "No such namespace: nosuch")))))
+
+;; the launcher's rule on every route (vs.c line_print, the released version's text): an answer that is only nil prints nothing, a
+;; last line that is only nil is left out, and a nil behind text that ended without a newline stays: `anil`
+(deftest a-nil-answer-prints-nothing
+  (when packed?
+    (let [d (made "nil")]
+      (doseq [[line out] {"nil" "" "(when false 1)" "" "(println \"a\")" "a\n" "(do (println \"a\") (println \"b\"))" "a\nb\n"
+                          "(print \"a\")" "anil\n" "(do (println \"a\") (print \"b\"))" "a\nbnil\n" "[nil]" "[nil]\n"}]
+        (is (= out (:raw (answer d line))) line)))))
 
 (deftest a-name-is-the-working-directory-s
   (when packed?
