@@ -42,7 +42,8 @@
     (is (= [5 1] [(max 1 5 3) (min 1 5 3)]))
     (is (= '(1 2) (list 1 2)))
     (is (= [-1 0 1] [(compare 1 2) (compare 2 2) (compare 3 2)]))
-    (is (= 0 (hash nil)))))
+    ;; eve's scheme, not the JVM's 0: Merkle phase 2 (2026-10-25; fin_u15_hash_test.vs, hash_test.vs)
+    (is (= -1100934064 (hash nil)))))
 
 (deftest collections-statics
   (let [l (i/construct "java.util.ArrayList" [3 1 2])]
