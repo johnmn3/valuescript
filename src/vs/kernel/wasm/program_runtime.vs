@@ -25511,7 +25511,7 @@
      ;; does, so `get` / `=` read it back. MEASURED: `(= {:a 1} (assoc {} :a 1))` tripped inside the pair's
      ;; assoc (an unnamed trip). A vector operand walls here (unmeasured in the corpus).
      (wasm/defn- passoc [m k v]
-       (wasm/let [x 0 r 0]
+       (wasm/let [x 0 r 0 w 0]
          (wasm/when (nilp m) (wasm/set! m (khm0)))
          (wasm/when (wasm/bit-and (k7_kncrootp m) (wasm/= (k7_tag m) 18))
            (wasm/return (pvassoc m k v)))
@@ -25522,10 +25522,19 @@
          (wasm/when (wasm/< x 0) (oom_map))
          ;; the key held with a value identical to v: the map itself, as Clojure's assoc answers (UP1 finish; MEASURED
          ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904)
+         ;; A NUMBER IS THE SAME ONLY IN ITS OWN CLASS: $ident_raw compares numbers by value over the classes, so a Double
+         ;; written over the equal Long was taken for the value held and thrown away. MEASURED before (2026-12-25, pair
+         ;; 7e9b17a4afec7c58): (assoc {:a 1} :a 1.0) and (update {:a 1} :a double) answered {:a 1}. Two doubles are one value
+         ;; by their bits (0.0 is not -0.0), two exact numbers only as one block (1.5M is not 1.50M)
          (wasm/when (pg_kp m x)
-           (wasm/when (ident_raw (pg_rt_get m x) v)
-             (dskey_free x)
-             (wasm/return m)))
+           (wasm/set! w (pg_rt_get m x))
+           (wasm/when (ident_raw w v)
+             (wasm/when (wasm/= (nkind w) (nkind v))   ;; -1 both for a value that is no number
+               (wasm/when (wasm/if (wasm/= (nkind v) 1)
+                            (wasm/= (wasm/i64-load w :offset 16) (wasm/i64-load v :offset 16))
+                            (wasm/bit-or (wasm/< (nkind v) 1) (wasm/= w v)))
+                 (dskey_free x)
+                 (wasm/return m)))))
          (wasm/set! r (pg_hm_assoc_off m x v))
          (wasm/when (wasm/< r 0) (oom_map))
          (wasm/set! r (aord_w m x (sorted_write m k r) 8))   ;; COLLSEQ: a sorted map stays sorted; an array map ordered (unit 11)

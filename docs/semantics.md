@@ -245,6 +245,22 @@ until the pair that carries them lands, then `test/vs/`).
 
 A language namespace (marked `{:vs/lang true}`, above) keeps its own number model until the marker is removed.
 
+### Open faults with numbers
+
+Measured 2026-12-25 on pair `7e9b17a4afec7c58`, compiled programs beside Clojure 1.12.0. For the pair after release A's, the
+first row first:
+
+| form | ValueScript | Clojure |
+| --- | --- | --- |
+| `(get 1/2 0 :nf)` · `(:a 1/2 :nf)` · `(:a 1.5M :nf)`, a lookup with a not-found value on a ratio or a decimal | `nil` | `:nf` |
+| `(nth 3000000000 0)`: `nth` of a number past 2^31 | the program stops: a wasm trap, "integer overflow", which no `catch` sees | UnsupportedOperationException, which a `catch` takes |
+| `{1 :a 1.0 :b}`, a literal with a Long and the equal Double as keys | refused: "Duplicate key: 1" | two entries; `(hash-map 1 :a 1.0 :b)` is right in both |
+| `(identical? 1 1.0)` | `true`: numbers are compared by value over the classes, as JavaScript's `===` does | `false` |
+
+The lookup ends in `core.vs` `coll-get-rest`, whose last arm reads the value as a plain object and answers what it read, nil,
+without asking whether the key was there. A long, a double and a BigInt are right (`get_door_test.vs`). `nth` of a number past
+2^31 reaches `coll-node?`, which reads the number as an array (`aget1`, `uzp`).
+
 ## Bit operations
 
 In a user namespace the bit operations are Clojure's (UP1 A2): over 64-bit longs, as the JVM's are, the same in every
