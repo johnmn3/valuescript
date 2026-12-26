@@ -6,7 +6,9 @@
 ;; src/repl/arglists.tsv`.
 (ns ^{:vs/repl true} hi-repl-vocab-current-test
   "L15 C22: roster names, and the everyday lines, resolve in the REPL."
-  (:require [clojure.test :refer [deftest is testing]]))
+  ;; Math: a program with the REPL has the host classes its text names; the evaluator of `vs -e` has all of vs.repl.classes
+  (:require [clojure.test :refer [deftest is testing]]
+            [java.lang.Math]))
 
 (defn- ev [s] (try (eval (read-string s)) (catch :default e [:threw (ex-message e)])))
 

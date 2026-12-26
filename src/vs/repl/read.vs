@@ -15,7 +15,9 @@
 (defn- letter? [b] (or (and (>= b 65) (<= b 90)) (and (>= b 97) (<= b 122))))
 (defn- alnum? [b] (or (letter? b) (and (>= b 48) (<= b 57))))
 
-(defn- fail [msg] (throw (ex-info msg {:vs.repl/read-error true})))
+(defn- fail
+  ([msg] (throw (ex-info msg {:vs.repl/read-error true})))
+  ([msg i] (throw (ex-info msg {:vs.repl/read-error true :vs.repl/at i}))))
 
 (defn- b-at [s i] (.charCodeAt s i))
 
@@ -72,7 +74,7 @@
           (fail (str "EOF while reading, expected " (char closer)))
           (let [b (b-at s i)]
             (cond (= b closer) [(inc i) cnt]
-                  (or (= b 41) (= b 93) (= b 125)) (fail (str "Unmatched delimiter: " (char b)))
+                  (or (= b 41) (= b 93) (= b 125)) (fail (str "Unmatched delimiter: " (char b)) i)
                   :else (let [[j counts?] (scan-form s i)] (recur j (if counts? (inc cnt) cnt))))))))))
 
 (defn- scan-coll [s i closer map?]
@@ -93,7 +95,7 @@
       (= b 40) [(scan-coll s (inc i) 41 false) true]
       (= b 91) [(scan-coll s (inc i) 93 false) true]
       (= b 123) [(scan-coll s (inc i) 125 true) true]
-      (or (= b 41) (= b 93) (= b 125)) (fail (str "Unmatched delimiter: " (char b)))
+      (or (= b 41) (= b 93) (= b 125)) (fail (str "Unmatched delimiter: " (char b)) i)
       (= b 34) [(scan-string s i) true]
       (= b 92) [(scan-char s i) true]
       (or (= b 39) (= b 96) (= b 64)) [(scan-next s (inc i)) true]
@@ -121,12 +123,18 @@
                              "maps are not read by this REPL)")))))
       :else [(scan-token s i) true])))
 
+(defn- walk [s]
+  (let [n (count s)]
+    (loop [i 0]
+      (let [i (skip-ws s i)]
+        (if (>= i n) nil (recur (nth (scan-form s i) 0)))))))
+
 (defn check
   "nil when every form of s can be handed to the reader, else the read error"
   [s]
-  (try
-    (let [n (count s)]
-      (loop [i 0]
-        (let [i (skip-ws s i)]
-          (if (>= i n) nil (recur (nth (scan-form s i) 0))))))
-    (catch Exception e (ex-message e))))
+  (try (walk s) (catch Exception e (ex-message e))))
+
+(defn stray
+  "where in s the first closer stands that closes nothing, nil when s has none before its first other fault"
+  [s]
+  (try (walk s) (catch Exception e (:vs.repl/at (ex-data e)))))

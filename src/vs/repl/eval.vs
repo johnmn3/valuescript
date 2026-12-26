@@ -36,12 +36,19 @@
 
 (def globals (atom {}))            ;; "ns/name" -> value
 (def var-meta (atom {}))           ;; "ns/name" -> {:doc … :arglists …}
+;; what the evaluator's own atoms change by: functions of this namespace, not `assoc` and `dissoc` read as values. Such a read takes the
+;; core var's root, and that is the program's for a while in (with-redefs [assoc (fn [& _] :red)] (def x 2)), which ended in a
+;; ClassCastException of the evaluator's own
+(defn put [m k v] (assoc m k v))
+(defn cut [m k] (dissoc m k))
+
 (def vocab (atom {}))              ;; "name" or "ns/name" -> runtime value (vs.repl.vocab installs it)
 (def vocab-arity (atom {}))        ;; "name" -> {k single-arity fn} for the names vocab still maps to vocab/fns
 (def fn-cells (atom {}))           ;; "ns/name" -> the cell of the interpreted fn a def bound the var to
 ;; "ns/name" of the vars a def gave a root — not a def with no init, not a declare (vs.repl.session unroot-declared!):
 ;; defonce defines only a var with none (UP1 D1, Clojure's defonce)
 (def rooted (atom #{}))
+(def declared (atom #{}))          ;; "ns/name" of the vars a `declare` made
 ;; the interpreted calls in progress, innermost first: a chain of links (fn [] [name parent]). A call pushes its link
 ;; and pops it when it returns; an exception skips the pop, so the chain at the top IS the stack trace. (A `try`
 ;; per call would record frames as they unwind, but a try around real work costs ~40-50 us in this runtime,
@@ -154,7 +161,9 @@
 ;; none of them (a static unit compiles them as forms: analyzer.vs ns-op-form)
 (def -own-fns #{"in-ns" "load-file" "var-get" "refer" "use" "alias"})
 
-(declare session-var-bare)
+(declare session-var-bare lacking)
+(defn- ns-now "*ns*: in a `vs -e` line the namespace itself, as its compiled program answers (`(class *ns*)` said Symbol, 2026-12-26)" []
+  (let [n (symbol (current-ns))] (or (if @lacking (find-ns n)) n)))
 
 (defn- session-var [nm]
   (let [i (loop [j (dec (count nm))] (cond (<= j 0) -1 (= 47 (.charCodeAt nm j)) j :else (recur (dec j))))
@@ -166,7 +175,7 @@
         (= nm "*2") [true (:*2 @ctx)]
         (= nm "*3") [true (:*3 @ctx)]
         (= nm "*e") [true (:*e @ctx)]
-        (= nm "*ns*") [true (symbol (current-ns))]
+        (= nm "*ns*") [true (ns-now)]
         (= nm "*repl*") [true true]
         (= nm "*command-line-args*") [true (:command-line-args @ctx)]
         (contains? knobs nm) [true (knob (get knobs nm))]
@@ -307,13 +316,20 @@
 ;;     where the lack is met, and before the line runs with every :name that has no value yet, every :class and :method the
 ;;     line spells, every kind of form not evaluated here (:op): the line can then go to a route that has them.
 ;; Where the two cannot be told apart — the evaluator lacks it, the program is wrong — it is a lack.
+;; NOT SO ONCE A `vs -e` LINE HAS EVALUATED A TEXT OF ITS OWN (`asked`: eval, load-string, load-file). A compiled program has no
+;; evaluator and throws there, so no other route has the answer: what is missing from then on throws at once, as an exception of
+;; the program's, which its catch may take. MEASURED (2026-12-26): `(try (eval '(fold + [1 2])) (catch Throwable e (ex-message
+;; e)))` was handed on, and compiled it said "eval needs the REPL" after minutes; `(try (eval '(nosuch/f 1)) (catch Throwable e
+;; :threw))` ended in an error, Clojure and the release before said :threw
 (def lacking (atom nil))
+(def asked (atom false))
 (def ^:private lacked (atom nil))   ;; the first lack met since the outermost form began
 (def ^:private depth (atom 0))      ;; forms being evaluated, one within another (load-string, require)
 
-(defn- meet! [kind what] (when-let [h @lacking] (h kind what)) nil)
+(defn- meet! [kind what] (when-not @asked (when-let [h @lacking] (h kind what))) nil)
 
 (defn lack! [msg data]
+  (when @asked (throw (ex-info msg data)))
   (meet! :lack (or (:vs.repl/unresolved data) (:vs.repl/ns data) msg))
   (let [e (ex-info msg (assoc data :vs.repl/lack true))]
     (when (nil? @lacked) (reset! lacked e))
@@ -334,6 +350,7 @@
 ;; (require '[clojure.string :as s]) (s/trim " a ")) (catch Throwable e :threw))` answered :threw. It ends the form as a lack
 ;; does, but is nobody else's to answer: the line is not handed on (vs.repl.line threw!)
 (defn refuse! [msg]
+  (when @asked (throw (vs.core/prog-h-throwable "java.lang.RuntimeException" msg)))
   (let [e (ex-info msg {:vs.repl/lack true :vs.repl/refused true})]
     (when (nil? @lacked) (reset! lacked e))
     (throw e)))
@@ -367,7 +384,7 @@
             t (if (or (nil? rd) (nil? root) (= "" root))
                 nil
                 (let [x (rd (str root "/src/" (str/replace c "." "/") ".vs"))] (if (string? x) x "")))]
-        (swap! class-texts assoc c t)
+        (swap! class-texts put c t)
         t))))
 
 (def ^:private carried (atom #{}))       ;; the host classes this evaluator has (vs.repl.classes)
@@ -413,9 +430,19 @@
 
 (defn- literal-text [n] (let [v (if (and n (= "literal" (.-op n))) (form-val (.-value n)) nil)] (if (string? v) v nil)))
 
+;; HOW MANY ARGUMENTS THESE TAKE HERE. The vocabulary's functions take the rest of their arguments through `apply` of the runtime's
+;; function, and compiled code refuses these of six or seven arguments that way, where it answers the call itself: so a call with more
+;; is the compiler's, before the line starts. MEASURED before (2026-12-26): `(sorted-set-by > 1 2 3 4 5 6)`, `(agent 1 :meta {:a 1}
+;; :validator number? :error-mode :continue)` and `(extend String P m Q n R o)` ended in "Wrong number of args (7) passed to a fn". A
+;; function given on as a value, `(apply sorted-set-by > [1 2 3 4 5 6])`, ends so in a compiled program too, and does here
+(def ^:private takes "test/hosts/native/e_line_answers.vs asks a call of each with one more"
+  {"agent" 6 "aget" 6 "aset" 7 "atom" 6 "await" 5 "await-for" 6 "extend" 6 "make-array" 6 "ref" 6 "send" 6 "send-off" 6 "send-via" 6
+   "sequence" 6 "sorted-map-by" 6 "sorted-set-by" 6})
+
 (defn- meet-call!
   "the host class or method a call the analyzer wrote names: (vs.interop/construct \"C\" …), (vs.interop/invoke x \"m\" …), a class
-   value (vs.core/prog-h-type-object \"java.util/UUID\"), a catch's (vs.core/prog-h-catch? \"C\" e)"
+   value (vs.core/prog-h-type-object \"java.util/UUID\"), a catch's (vs.core/prog-h-catch? \"C\" e); or a call with more arguments
+   than the function takes here"
   [n]
   (when (= "var" (.-op (.-fn n)))
     (let [f (.-name (.-fn n)) as (kids (.-args n)) at (fn [i] (if (< i (count as)) (literal-text (nth as i)) nil))]
@@ -424,24 +451,39 @@
         (= f "vs.interop/construct") (when-let [c (at 0)] (meet! :class c))
         (= f "vs.core/prog-h-catch?") (when-let [c (at 0)] (meet! :class c))
         (= f "vs.core/prog-h-type-object") (when-let [c (at 0)] (meet! :class (str/replace c "/" ".")))
-        :else nil))))
+        :else (let [t (get takes f)]
+                (when (and (some? t) (> (count as) t) (= :v (nth (or (resolve-key f) [nil]) 0)))
+                  (meet! :op (str f " of " (count as) " arguments"))))))))
 
 ;; ── invocation ──────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn- typed? "an instance of a defrecord or a deftype" [f] (or (record? f) (vs.core/prog-h-jdt? f)))
+
 (defn invoke
-  "calls f with args (a vector) the way Clojure would: a fn, a keyword, a map, a set, a vector, a var"
+  "calls f with args (a vector) the way Clojure would: a fn, a keyword, a symbol, a map, a set, a vector, a var, and an instance
+   whose type implements clojure.lang.IFn, by its own `invoke` (any other instance: the ClassCastException). MEASURED before
+   (2026-12-26), where Clojure and the compiled call answer 5, 5 and 1: `(deftype T [a] clojure.lang.IFn (invoke [_ x] (+ a x)))
+   ((T. 4) 1)` was a ClassCastException, the same of a defrecord printed nothing, `('a {'a 1})` was a ClassCastException"
   [f args]
   (cond
     (fn? f) (apply f args)
-    (keyword? f) (if (= 2 (count args)) (get (nth args 0) f (nth args 1)) (get (nth args 0) f))
-    (map? f) (if (= 2 (count args)) (get f (nth args 0) (nth args 1)) (get f (nth args 0)))
-    (set? f) (get f (nth args 0))
     (var-mark? f) (invoke (resolve-var (var-mark-name f)) args)
+    (or (keyword? f) (symbol? f)) (if (= 2 (count args)) (get (nth args 0) f (nth args 1)) (get (nth args 0) f))
+    (vs.core/prog-h-unbound? f) (vs.interop/throw! "java.lang.IllegalStateException" (str "Attempting to call unbound fn: " (:var f)))
+    (and (map? f) (not (typed? f))) (if (= 2 (count args)) (get f (nth args 0) (nth args 1)) (get f (nth args 0)))
+    (set? f) (get f (nth args 0))
     (vector? f) (nth f (nth args 0))
+    (typed? f) (vs.interop/-jinvoke f args)
+    (var? f) (invoke (deref f) args)     ;; a var of the runtime's own: (#'inc 1), ((resolve 'inc) 1)
     ;; Clojure's classes, as the compiled call raises them (MEASURED before, 2026-12-25: `(try (1 2) (catch ClassCastException e …))`
     ;; was not caught — an ExceptionInfo); a `vs -e` line has the compiled call's words too
     (nil? f) (vs.interop/throw! "java.lang.NullPointerException" (if @lacking nil "nil cannot be called as a function"))
-    :else (vs.interop/throw! "java.lang.ClassCastException" (if @lacking (str f) (str (pr-str f) " cannot be called as a function")))))
+    ;; what is known to be no function; anything else may be one this evaluator does not know, and a line with it is handed on
+    ;; (`(#'inc 1)` was, before the arm for a var: a ClassCastException at once, 2 from the compiler). MEASURED 2026-12-26
+    :else (do (when-not (or (string? f) (number? f) (boolean? f) (char? f) (seq? f) (vs.core/rt-regex? f) (vs.core/-atom? f) (volatile? f) (delay? f))
+                (meet! :op (str "a call of class " (vs.interop/class-name-of f))))
+              (vs.interop/throw! "java.lang.ClassCastException"
+                                 (if @lacking (str f) (str (pr-str f) " cannot be called as a function"))))))
 
 ;; ── compiling: every analyzer node becomes a closure (fn [env] value), once ─────────────────────────────────
 ;; An input is compiled when it is evaluated, then run: names resolve, literals read, children are listed and
@@ -566,9 +608,16 @@
   (let [mark (var-row-mark nm)
         mn (var-mark-name mark)
         pv (program-var mn)]
-    (if (some? pv)
-      pv
-      (let [rv (program-row-var row mn)] (if (nil? rv) mark rv)))))
+    ;; a `vs -e` line's settings (*print-length*, *1 …) keep their marks: `(set! *print-length* 2)` is a var-set of the mark
+    (cond (and @lacking (session-var mn)) mark
+          (some? pv) pv
+          :else (let [rv (program-row-var row mn)] (if (nil? rv) mark rv)))))
+
+(defn as-mark
+  "in a `vs -e` line, whose defs are the program's too (`mirror-defs?`): the REPL's mark of a var the line defined, for the verbs that
+   write it, so that its value, its defn cell and the program's Var stay one; anything else as it is"
+  [x]
+  (if (and @lacking (var? x)) (let [qn (subs (str x) 2)] (if (contains? @globals qn) (var-mark qn) x)) x))
 
 ;; the def rows' argument is the def's own var: its MARK, whatever `(var x)` answers compiled code (the rows read the
 ;; session's tables by the mark's name)
@@ -686,10 +735,12 @@
       ;; else to find it by. MEASURED before (2026-10-25, hi_repl_methods_test hi-c6-type-and-class-repl):
       ;; `(instance? String "a")` threw "Unable to resolve symbol: vs.core/prog-h-type-object in this context"
       (= (.-name f) "vs.core/prog-h-type-object") (fn [_] (vs.core/prog-h-type-object nm))
+      ;; the binding in force, else the root. MEASURED before (2026-12-26): the root always, so `(binding [*out* w] *out*)` answered
+      ;; System/out and `(str *out*)` in it "#object[]", where a compiled program answers w and its text
       (= (.-name f) "vs.core/rt-dyn") (if (contains? knobs nm)
                                         (let [k (get knobs nm)] (fn [_] (knob k)))
-                                        (cnode (nth as 1)))
-      (= (.-name f) "vs.core/rt-ns-cur") (fn [_] (symbol (current-ns)))
+                                        (let [root (cnode (nth as 1))] (fn [env] (vs.core/rt-dyn nm (root env)))))
+      (= (.-name f) "vs.core/rt-ns-cur") (fn [_] (ns-now))
       :else nil)))
 
 (defn- c-call-plain [n]
@@ -731,6 +782,16 @@
   (when @lacking (meet-call! n))
   (or (c-var-row n) (c-call-plain n)))
 
+(defn- as-read
+  "x, the root of the declared var named qn, as a name reads it. In a `vs -e` line the root of a name that a `declare` made and no def yet is a
+   function that throws Clojure's error when it is called, by the line or by a function it is given to, as in a compiled program.
+   MEASURED before (2026-12-26): it was the runtime's Unbound value, a map, so `(declare f) (f 1)`, `(map f [1])` and `(apply f [1])`
+   answered nil, (nil) and nil. The name of a `(def x)` stays that map, as a compiled program reads it"
+  [qn x]
+  (if (vs.core/prog-h-unbound? x)
+    (fn [& _] (vs.interop/throw! "java.lang.IllegalStateException" (str "Attempting to call unbound fn: #'" qn)))
+    x))
+
 (defn- c-var [n]
   (let [nm (.-name n)]
     (if (session-var nm)
@@ -747,13 +808,14 @@
           ;; is the atom itself) — a session def's, mirrored there; a compiled program def lives in the program's var
           ;; table instead, read through its Var (program-var). MEASURED before: build14 answered rt-nil for
           ;; cohost.shim/Symbol-intern ("nil cannot be called"), build16 trapped reading rt-var-get of the value 1
-          (= :g (nth r 0)) (let [k (nth r 1)]
-                             (fn [_] (if @mirror-defs?
-                                       (let [v (vs.core/rt-var-find k)]
-                                         (if (vs.core/rt-nil? v)
-                                           (let [pv (program-var k)] (if (nil? pv) (get @globals k) (vs.core/prog-h-var-get-forced pv)))
-                                           v))
-                                       (get @globals k))))
+          (= :g (nth r 0)) (let [k (nth r 1)
+                                 g (fn [_] (if @mirror-defs?
+                                             (let [v (vs.core/rt-var-find k)]
+                                               (if (vs.core/rt-nil? v)
+                                                 (let [pv (program-var k)] (if (nil? pv) (get @globals k) (vs.core/prog-h-var-get-forced pv)))
+                                                 v))
+                                             (get @globals k)))]
+                             (if (and @lacking (contains? @declared k)) (fn [_] (as-read k (g nil))) g))
           (= :p (nth r 0)) (let [k (nth r 1)] (fn [_] (program-value k)))  ;; the program's var: its current value
           :else (let [v (nth r 1)] (fn [_] v)))))))
 
@@ -986,6 +1048,62 @@
        (let [f (.-fn i)]
          (and (= "var" (.-op f)) (or (= (.-name f) "vs.core/prog-h-def-unbound") (= (.-name f) "vs.core/rt-var-root"))))))
 
+;; THE CORE'S OWN VARS IN A LINE (2026-12-26). A name's function is the vocabulary's here, and the runtime's Var of it, which
+;; `resolve`, `find-var`, `ns-resolve` and the namespaces' maps answer, had no root unless compiled code of this evaluator's wrote
+;; that very var. MEASURED before: `((resolve 'map) inc [1])` ended in a NullPointerException and `(map (resolve 'str) [1])` too,
+;; where a compiled program answers (2) and ("1").
+;; THE ROOT IS THE REGISTRY'S ROW OF THE BARE NAME, which every read of the name as a value in this evaluator's own code takes too:
+;; - without it such a read finds the only row that ends in the name, the user's: `(def assoc 1) (def b 2) [assoc b]` and
+;;   `(defn inc [x] :mine) (inc 1)` ended in a ClassCastException of this evaluator's own, 1 and :mine called as functions;
+;; - a variadic function of the vocabulary reads its own name for six arguments and more, `(apply vector (cons …))`. That read must
+;;   not find the function again, or `[1 2 #'inc]` calls itself until the stack ends: from six on its root applies what the name read
+;;   as before there was a root, the runtime's own.
+;; A NUMBER FUNCTION'S ROOT IS THE ONE ITS BARE NAME READS AS: the analyzer turns `+` into vs.core/num-add (num-name), a name of the
+;; vocabulary's too, and only that one knows ratios, big numbers and the 64-bit wrap. MEASURED with the vocabulary's "+" there
+;; (2026-12-26): `(reduce #'+ [1/2 1/3])` answered 6, `(map #'/ [1 2 3] [2 2 2])` (0.5 1 1.5), `(apply (resolve '*) (range 1 10))`
+;; ran out of memory
+(def own-fns "each name whose function in vs.repl.vocab reads the name itself, the number functions and vs.repl.session's own aside
+   (test/vs/repl_lack_test.vs holds the two together)"
+  {"==" == "agent" agent "aget" aget "alter" alter "alter-meta!" alter-meta! "alter-var-root" alter-var-root "array-map" array-map
+   "aset" aset "aset-boolean" aset-boolean "aset-byte" aset-byte "aset-char" aset-char "aset-double" aset-double
+   "aset-float" aset-float "aset-int" aset-int "aset-long" aset-long "aset-short" aset-short "assoc!" assoc! "atom" atom
+   "await" await "await-for" await-for "binary" binary "bound?" bound? "bytes" bytes "commute" commute "comp" comp
+   "concat" concat "conj" conj "disj" disj "disj!" disj! "dissoc" dissoc "dissoc!" dissoc! "distinct?" distinct?
+   "every-pred" every-pred "extend" extend "format" format "hash-map" hash-map "hash-set" hash-set "interleave" interleave
+   "juxt" juxt "list" list "list*" list* "make-array" make-array "map" map "mapcat" mapcat "mapv" mapv "max-key" max-key
+   "merge" merge "merge-with" merge-with "min-key" min-key "partial" partial "ref" ref "restart-agent" restart-agent
+   "send" send "send-off" send-off "send-via" send-via "sequence" sequence "slurp" slurp "some-fn" some-fn "sorted-map" sorted-map "sorted-map-by" sorted-map-by
+   "sorted-set" sorted-set "sorted-set-by" sorted-set-by "spit" spit "str" str "swap!" swap! "swap-vals!" swap-vals!
+   "thread-bound?" thread-bound? "trampoline" trampoline "update" update "update-in" update-in "vary-meta" vary-meta
+   "vector" vector "with-bindings*" with-bindings*})
+
+(defn- root-fn [f own]
+  (fn ([] (f)) ([a] (f a)) ([a b] (f a b)) ([a b c] (f a b c)) ([a b c d] (f a b c d)) ([a b c d e] (f a b c d e))
+      ([a b c d e x & more] (apply own (cons a (cons b (cons c (cons d (cons e (cons x more))))))))))
+
+;; `byte` AND `bytes`: a user's `#'byte` is Clojure's number function, and java.nio.charset.Charset, compiled into this evaluator, makes
+;; its byte strings by `(apply bytes (map byte x))`, both read through these vars. So the root of `bytes` takes numbers too, the low byte
+;; of each. MEASURED without it (2026-12-26): `(String. (.getBytes "abc" "UTF-8") "UTF-8")` ended in a ClassCastException, "97"
+(defn- bytes-root [own] (fn [& parts] (apply own (map (fn [p] (if (number? p) (byte p) p)) parts))))
+
+;; `count` and `subs` read as the analyzer's functions of characters too, and their vars held the runtime's of bytes. MEASURED
+;; (2026-12-26): `(#'subs "hello" 1 9)` answered "ello" and `(map #'count ["é"])` (2), where a compiled program throws and says (1).
+;; Core functions, each by its symbol, with the vocabulary's name for it: `count` here is no host method (`.count`, a name this
+;; file takes from vs.repl.vocab alone: scripts/check-js-roster). Only these two: the others the analyzer reads as functions of its
+;; own keep the runtime's in a compiled program too (test/vs/repl_lack_test.vs, of-bytes)
+(def ^:private text-names '{count "vs.core/char-count" subs "vs.core/char-subs"})
+
+(defn root-core-vars!
+  "once, when the evaluator of `vs -e` is made: gives every runtime Var the vocabulary has a function for, and which has no root of its own, that function"
+  []
+  (doseq [k (keys @vocab)]
+    (let [t (get text-names (symbol k)) n (if (nil? t) (vs.analyzer/num-name k) t) f (get @vocab (if (nil? n) k n))]
+      (when (and (fn? f) (or (vs.core/prog-h-core-name? k) (= 0 (.indexOf k "clojure."))))
+        (let [v (vs.core/rt-var-named k) own (get own-fns k)]
+          (when (or (some? t) (nil? (vs.core/prog-h-var-get-forced v)))
+            (vs.core/rt-var-root! v (cond (= k "bytes") (bytes-root own) (and (nil? n) (some? own)) (root-fn f own) :else f)))))))
+  nil)
+
 (defn unroot!
   "the var named qn has no root now (a declare: vs.repl.session unroot-declared!)"
   [qn]
@@ -1002,24 +1120,49 @@
     (when nsp
       (vs.core/prog-h-var-intern (vs.core/prog-h-ns-create! nsp) (symbol base) true v))))
 
+(defn tell-watches!
+  "a line's var named qn, whose root was old, has the root x (a def, an alter-var-root): calls the watches add-watch gave the
+   program's Var, which the runtime itself calls only when they are a plain compiled fn (rt-clo?), and no fn of a line is one.
+   MEASURED before (2026-12-26), where a compiled program prints `1 2` first: `(def y 1) (add-watch #'y :k (fn [_ _ a b]
+   (println a b))) (alter-var-root #'y inc)` printed 2 alone"
+  [qn old x]
+  (when @lacking
+    (let [pv (program-var qn) m (if (nil? pv) nil (vs.core/prog-h-vw pv))]
+      (when (map? m)
+        (doseq [e (get m "watches")] (when-not (vs.core/rt-clo? (val e)) (invoke (val e) [(key e) pv old x]))))))
+  nil)
+
+(defn check-root!
+  "x as a new root of a line's var qn: refused, before anything of the var is changed, when the validator set-validator! gave it says no"
+  [qn x]
+  (when @lacking (let [pv (program-var qn)] (when (some? pv) (vs.core/prog-h-var-validate pv x))))
+  x)
+
 (defn- c-def [n]
   (let [qn (def-name n)]
     ;; the var exists from here on (Clojure interns at analysis): the init's own references to it — a
     ;; recursive fn — compile to the var, not to a lookup by name on every call
-    (when-not (contains? @globals qn) (swap! globals assoc qn nil))
+    (when-not (contains? @globals qn) (swap! globals put qn nil))
     (let [i (.-init n)
           mk (if (and i (= "fn" (.-op i))) (c-fn-cell i (fn-node-name i)) nil)     ;; a defn: the var's cell is recorded
           init (if (and i (nil? mk)) (cnode i) nil)
           roots? (not (unbound-init? i))]                        ;; a def with an init gives the var a root
+      (when (and (not roots?) (= "vs.core/rt-var-root" (.-name (.-fn i)))) (swap! declared conj qn))
       (fn [env]
-        (swap! ctx assoc :fn-name qn)
-        (let [v (cond mk (let [cell (mk env)] (swap! fn-cells assoc qn cell) (:f @cell))
-                      init (do (swap! fn-cells dissoc qn) (init env))
-                      :else (do (swap! fn-cells dissoc qn) nil))]
-          (swap! ctx dissoc :fn-name)
-          (swap! globals assoc qn v)
+        (swap! ctx put :fn-name qn)
+        (let [old (get @globals qn)
+              v (cond mk (let [cell (mk env)] (swap! fn-cells put qn cell) (:f @cell))
+                      init (do (swap! fn-cells cut qn) (init env))
+                      :else (do (swap! fn-cells cut qn) nil))]
+          (swap! ctx cut :fn-name)
+          (when roots? (check-root! qn v))
+          (swap! globals put qn v)
           (when roots? (swap! rooted conj qn))
-          (when @mirror-defs? (mirror-def! qn v))
+          (when @mirror-defs?
+            (if (or roots? (nil? @lacking))
+              (do (mirror-def! qn v) (tell-watches! qn old v))
+              (let [[nsp base] (split-name qn)]     ;; a declare: the var, with no root of its own yet
+                (vs.core/prog-h-var-intern (vs.core/prog-h-ns-create! nsp) (symbol base) false nil))))
           ;; the def answers its var: the program's own when the table holds it (ONE REGISTRY) — stock defonce reads
           ;; `(.hasRoot (def name))` of it — else the REPL's mark
           (let [pv (program-var qn)] (if (nil? pv) (var-mark qn) pv)))))))
@@ -1042,7 +1185,7 @@
         i (loop [i (dec (count fs))]
             (cond (< i 0) -1 (contains? (get (nth fs i) :knobs) k) i :else (recur (dec i))))]
     (if (< i 0)
-      (swap! ctx assoc k v)
+      (swap! ctx put k v)
       (let [f (nth fs i)] (reset! bind-frames (assoc fs i (assoc f :knobs (assoc (get f :knobs) k v))))))
     v))
 
@@ -1054,7 +1197,7 @@
         b (nth (split-name qn) 1)]
     (if (contains? knobs b)
       (set-knob! b x)
-      (do (swap! fn-cells dissoc qn) (swap! globals assoc qn x) x))))
+      (do (swap! fn-cells cut qn) (swap! globals put qn x) (when (and @lacking @mirror-defs?) (mirror-def! qn x)) x))))
 
 ;; ── a REPL var's metadata, root and bindings (UP1 A5: Vars are runtime values; here a var is its var-mark, its
 ;; value the session's) ────────────────────────────────────────────────────────────────────────────────────────
@@ -1064,17 +1207,33 @@
 ;; `alter-var-root` … unresolved in the REPL, where a compiled program answered them
 (def var-user-meta (atom {}))   ;; "ns/name" -> the map reset-meta! / alter-meta! gave the var
 
+(defn known-meta
+  "m, a var's metadata; for a var of Clojure's own that has neither doc nor arglists here, what the runtime's table of them says,
+   and a line about one that is not in it goes to the compiler. MEASURED before (2026-12-26): `(:doc (meta #'map))` and
+   `(:macro (meta #'when))` printed nothing, exit 0; `(clojure.repl/doc map)`, over the same table, was right"
+  [m]
+  (let [qn (if (and (map? m) (:ns m) (:name m) (not (contains? m :doc)) (not (contains? m :arglists))) (str (:ns m) "/" (:name m)) "")]
+    (if (and (str/starts-with? qn "clojure.") (not (contains? @globals qn)))
+      (let [t (vs.core/prog-h-doc-meta qn m)]
+        (if (or (contains? t :doc) (contains? t :arglists))
+          t
+          (do (meet! :op (str "the documentation of " qn)) m)))
+      m)))
+
 (defn var-mark-meta [v]
   (let [qn (var-mark-name v)]
     (if (contains? @var-user-meta qn)
       (get @var-user-meta qn)
       (let [sp (split-name qn)
             m (get @var-meta qn)
-            base {:ns (the-ns (symbol (or (nth sp 0) (current-ns)))) :name (symbol (nth sp 1))}
+            ;; a name with no namespace that the session did not define is Clojure's own (#'when, #'*out*). MEASURED before
+            ;; (2026-12-26): `(:macro (meta #'when))` was nil and the var's :ns user, where a compiled program says true, clojure.core
+            own (if (and (nil? (nth sp 0)) (nil? m)) (program-var-any (str "clojure.core/" qn)) nil)
+            base (if (nil? own) {:ns (the-ns (symbol (or (nth sp 0) (current-ns)))) :name (symbol (nth sp 1))} (meta own))
             base (if (string? (:doc m)) (assoc base :doc (:doc m)) base)]
-        (if (seq (:arglists m)) (assoc base :arglists (seq (:arglists m))) base)))))
+        (known-meta (if (seq (:arglists m)) (assoc base :arglists (seq (:arglists m))) base))))))
 
-(defn reset-var-mark-meta! [v m] (swap! var-user-meta assoc (var-mark-name v) m) m)
+(defn reset-var-mark-meta! [v m] (swap! var-user-meta put (var-mark-name v) m) m)
 
 (defn- frame-of
   "the index of the oldest binding frame that set the var named qn, or nil"
@@ -1100,9 +1259,9 @@
 (defn set-var-mark-root! [v x]
   (let [qn (var-mark-name v) i (frame-of qn)]
     (if (nil? i)
-      (do (swap! fn-cells dissoc qn) (swap! globals assoc qn x))
+      (do (swap! fn-cells cut qn) (swap! globals put qn x) (when (and @lacking @mirror-defs?) (mirror-def! qn x)))
       (let [f (nth @bind-frames i)]
-        (swap! bind-frames assoc i
+        (swap! bind-frames put i
                (assoc f :vars (mapv (fn [o] (if (= qn (nth o 0)) [qn x nil] o)) (get f :vars))))))
     x))
 
@@ -1154,12 +1313,12 @@
                             :else (lack! (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm})))))
                     [kn vs rt]))
         saved (mapv (fn [qv] (let [qn (nth qv 0) old [qn (get @globals qn) (get @fn-cells qn)]]
-                               (swap! globals assoc qn (nth qv 1))
+                               (swap! globals put qn (nth qv 1))
                                ;; a mirrored def is read from the registry row and the program's Var (c-var), so the
                                ;; binding is set there too, and put back at the pop. MEASURED before (cohost boot module,
                                ;; 2026-12-04): `(def ^:dynamic *z* 0) (binding [*z* 1] *z*)` answered 0
                                (when @mirror-defs? (mirror-def! qn (nth qv 1)))
-                               (swap! fn-cells dissoc qn)
+                               (swap! fn-cells cut qn)
                                old))
                     vs)]
     (when (seq rt) (push-thread-bindings rt))
@@ -1176,9 +1335,9 @@
         (loop [i (dec (count vs))]
           (when (>= i 0)
             (let [o (nth vs i) qn (nth o 0) cell (nth o 2)]
-              (swap! globals assoc qn (nth o 1))
+              (swap! globals put qn (nth o 1))
               (when @mirror-defs? (mirror-def! qn (nth o 1)))
-              (if cell (swap! fn-cells assoc qn cell) (swap! fn-cells dissoc qn))
+              (if cell (swap! fn-cells put qn cell) (swap! fn-cells cut qn))
               (recur (dec i)))))
         (reset! bind-frames (subvec fs 0 (dec n))))))
   nil)
@@ -1195,7 +1354,7 @@
       (= "var" (.-op t))
       (let [[nsp _] (split-name (.-name t))
             qn (if nsp (.-name t) (str (current-ns) "/" (.-name t)))]
-        (fn [env] (let [x (v env)] (swap! fn-cells dissoc qn) (swap! globals assoc qn x) x)))
+        (fn [env] (let [x (v env)] (swap! fn-cells cut qn) (swap! globals put qn x) x)))
       :else (do (meet! :op "set! of a field")
                 (fn [_] (lack! "set! of a field is not supported in the REPL" {}))))))
 

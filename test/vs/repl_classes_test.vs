@@ -9,7 +9,7 @@
 (def text (fs/read-text "src/vs/repl/classes.vs"))
 (defn- part [from to] (let [i (str/index-of text from)] (subs text i (if to (str/index-of text to) (count text)))))
 (def required (set (map second (re-seq #"\[((?:java|clojure)[\w.$]+)\]" (part "(:require" "(def carried")))))
-(def carried (set (map second (re-seq #"\"([^\"]+)\"" (part "(def carried" "(def statics")))))
+(def carried (set (map second (re-seq #"\"((?:java|clojure)[^\"\s]+)\"" (part "(def carried" "(def statics")))))
 (def statics (map rest (re-seq #"\"([^\" ]+/\S+)\" ([^\s})]+)" (part "(def statics" nil))))
 
 (defn- source [c] (fs/read-text (str "src/" (str/replace c "." "/") ".vs")))

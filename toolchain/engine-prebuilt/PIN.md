@@ -132,7 +132,8 @@ at native speed on a clean tree, with a doc edited, and with no Java on PATH. Un
 function, so a line that ran interpreted at every run passed the gate). `test/no-java.c` then runs what a new user runs with a
 Java on PATH that only records its starts: none; and `test/session-native.c` compiles a program with a macro whose record is
 called often: it becomes machine code, and no "vsmod.h" stands in the session's err (an engine from a pack was built in
-another folder, which an engine built in place never shows).
+another folder, which an engine built in place never shows). Last, `test/hosts/native/e_line_answers.vs` asks the installed evaluator
+its table of `vs -e` lines, each with what it prints and its exit code: "<n> passed, 0 failed", or the gate is red.
 
 ## Known gate failures
 

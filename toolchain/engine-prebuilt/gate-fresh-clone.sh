@@ -123,10 +123,19 @@ echo "gate-fresh-clone: session-native (a compile's hot record becomes machine c
 "${CC:-cc}" -Wno-format-truncation -o "$scratch/session-native" "$scratch/src/src/engine/aot/test/session-native.c" \
   && "$scratch/session-native" "$scratch/src" "$GATE_SUMMARY"
 hot_ec=$?
+# and every line of test/hosts/native/e_line_answers.vs on the evaluator just installed, with a cache of its own: what each prints,
+# its exit code, and that none is compiled. The program starts `bin/vs -e`, which `vs test` gives no test (no --host).
+echo "gate-fresh-clone: e-line (what a \`vs -e\` line answers, on the installed evaluator)"
+( cd "$scratch/src" && bin/vs compile test/hosts/native/e_line_answers.vs -o "$scratch/e-line.wasm" \
+  && src/engine/aot/out/vs-aot --host --inherit-env --env PWD="$scratch/src" --dir /::/ "$scratch/e-line.wasm" ) > "$dest/E-LINE-$host.txt" 2>&1
+line_ec=$?
+line_sum="$(grep '^[0-9][0-9]* passed, [0-9][0-9]* failed' "$dest/E-LINE-$host.txt" | tail -1)"
+case "$line_sum" in [1-9]*" passed, 0 failed"*) ;; *) line_ec=1; grep '^FAIL\|TRIP' "$dest/E-LINE-$host.txt" | head -20 >&2 ;; esac
+echo "e-line: ${line_sum:-no end} (rc $line_ec)" | tee -a "$GATE_SUMMARY"
 set -e
 
-if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ] || [ "$nojava_ec" -ne 0 ] || [ "$hot_ec" -ne 0 ]; then
-  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec no-java=$nojava_ec session-native=$hot_ec)" >&2
+if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ] || [ "$nojava_ec" -ne 0 ] || [ "$hot_ec" -ne 0 ] || [ "$line_ec" -ne 0 ]; then
+  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec no-java=$nojava_ec session-native=$hot_ec e-line=$line_ec)" >&2
   exit 1
 fi
 echo "gate-fresh-clone: passed on a fresh $host tree"
