@@ -2023,7 +2023,7 @@ static void tier_sig(const char *self_aot, char *emitter, size_t en, char sig[17
   snprintf(sig, 17, "%.16s", hex);
 }
 /* vs-aot's words when the pack's own module compiler ran out of its heap on the program (vs-aot.c die_too_large) */
-#define TOO_LARGE_SAID "too large for the engine pack's own module compiler"
+#define TOO_LARGE_SAID "without Java, VS can build native code up to about"
 static int tier_too_large(const char *dir) {
   char p[PATH_MAX + 224];
   snprintf(p, sizeof p, "%s/log", dir);
@@ -2051,8 +2051,8 @@ static int tier_done(const char *f, const char *head, const char *sig, const cha
   }
   if (none) tier_why("they need compiling and %s. They are compiled at the first run after that changes", emitter + 5);
   else if (tier_too_large(dir)) {
-    tier_why("the program they make is " TOO_LARGE_SAID " (its heap is 2 GB), and there is no Java on PATH. They are "
-             "compiled at the first run with a JDK on PATH");
+    tier_why("the program they make is larger than VS can build without Java, and there is no Java on PATH. They are "
+             "compiled at the first run with a JDK on PATH; log: %s/log", dir);
     return 1;
   }
   else if (TIER_FREE_MB < TIER_DISK_MB)

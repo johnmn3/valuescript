@@ -259,9 +259,10 @@ static int entry_ending(const char *dir, const char *suffix) { /* does dir hold 
   return hit;
 }
 
-/* killed: vs-aot's emit step ended by a signal (JAVA is this executable under the name fake-java-killed, which
- * SIGKILLs itself, as the kernel's OOM killer does to a JVM on a memory-starved machine) names the signal, keeps its
- * log at <key>.killed, NOT at <key>.failed, so the next launch (the real java) builds the module without VS_AOT_RETRY */
+/* killed: vs-aot's emit step ended by a signal (VS_AOT_MODC, the module compiler, is this executable under the name
+ * fake-modc-killed, which SIGKILLs itself, as the kernel's OOM killer does on a memory-starved machine) names the signal,
+ * keeps its log at <key>.killed, NOT at <key>.failed, so the next launch (the pack's own) builds the module without
+ * VS_AOT_RETRY */
 static void killed_case(void) {
   /* the smallest module the build takes: one memory, an empty _start (written here: no wasm-tools needed) */
   static const unsigned char mod[] = {0, 'a', 's', 'm', 1, 0, 0, 0, 1, 4, 1, 0x60, 0, 0, 3, 2, 1, 0, 5, 3, 1, 0, 1,
@@ -270,7 +271,7 @@ static void killed_case(void) {
   char fake[PATH_MAX + 32], cache[PATH_MAX + 32], self[PATH_MAX + 32];
   { FILE *f = fopen("killed.wasm", "wb"); if (!f || fwrite(mod, 1, sizeof mod, f) != sizeof mod) die("cannot write ", "killed.wasm"); fclose(f); }
   snprintf(self, sizeof self, "%s/test-run", OUT);
-  snprintf(fake, sizeof fake, "%s/fake-java-killed", WORK);
+  snprintf(fake, sizeof fake, "%s/fake-modc-killed", WORK);
   remove(fake);
   if (symlink(self, fake) != 0) die("cannot link ", fake);
   snprintf(cache, sizeof cache, "%s/killed-cache", WORK);
@@ -278,7 +279,7 @@ static void killed_case(void) {
   mkdir(cache, 0755);
   setenv("VS_AOT_CACHE", cache, 1);
   setenv("VS_AOT_ENDIVE_JAR", JAR, 1);
-  setenv("JAVA", fake, 1);
+  setenv("VS_AOT_MODC", fake, 1);
   int rc;
   { char *a[] = {tool("vs-aot"), "--build", "killed.wasm", 0}; rc = run(a, "killed.path", "killed.err", 0); }
   size_t n;
@@ -287,7 +288,7 @@ static void killed_case(void) {
   verdict("killed: names the signal", e && strstr(e, "killed by signal 9"), e ? e : "");
   verdict("killed: kept as .killed, not .failed", !entry_ending(cache, ".failed") && entry_ending(cache, ".killed"), cache);
   free(e);
-  setenv("JAVA", JAVA, 1);
+  unsetenv("VS_AOT_MODC");
   { char *a[] = {tool("vs-aot"), "--build", "killed.wasm", 0}; rc = run(a, "killed.path", "killed.err", 0); }
   e = slurp("killed.err", &n);
   verdict("killed: next launch builds", rc == 0, e ? e : "");
@@ -309,7 +310,7 @@ static void grep_print(const char *path, const char *a, const char *b) { /* the 
 
 int main(int argc, char **argv) {
   char self[PATH_MAX];
-  { const char *b = strrchr(argv[0], '/'); if (!strcmp(b ? b + 1 : argv[0], "fake-java-killed")) raise(SIGKILL); }
+  { const char *b = strrchr(argv[0], '/'); if (!strcmp(b ? b + 1 : argv[0], "fake-modc-killed")) raise(SIGKILL); }
   ssize_t r = readlink("/proc/self/exe", self, sizeof self - 1);
   if (r <= 0) die("cannot find this executable", "");
   self[r] = 0;

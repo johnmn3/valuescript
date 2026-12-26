@@ -43,16 +43,17 @@
  *                                          (default the online CPUs), one link, published by rename; the directory is
  *                                          named by the host and a hash of the recipe, so another cc or recipe is
  *                                          another artifact
- *   3. neither                             emit: Endive's parser + the C emitter (java spike.modc.ModC, the module
- *                                          compiler; its classes compiled once per source into the toolchain dir, the
- *                                          jar fetched once and checked against its pin), into <key>.tmp.<pid>, under
+ *   3. neither                             emit: Endive's parser + the C emitter (spike.modc.ModC, the module compiler, as
+ *                                          the pack's native executable; in a JVM only where that one cannot do it, said:
+ *                                          native_translator — then its classes are compiled once per source into the
+ *                                          toolchain dir, the jar fetched once and checked against its pin), into <key>.tmp.<pid>, under
  *                                          the lock <key>.lock, published by one rename; a failure is kept at
  *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1 when the
  *                                          MODULE was at fault (module_refused: the emitter refused it, or fell over
  *                                          on it); a failure of the tools (no Java, no jar, a full disk, an input
  *                                          deleted under it) is kept at <key>.tools and the next launch builds again.
  *                                          A module too large for the native module compiler's 2 GB heap is kept at
- *                                          <key>.toolarge: said at once until a Java is reachable, then built.
+ *                                          <key>.toolarge: a Java builds it when one is reachable, else it is said at once.
  *                                          VS_AOT_RETRY=1 builds a <key>.failed again — but a
  *                                          step the kernel KILLED is run again once (R4, 677ca941e1 / fdc0270c51); killed
  *                                          twice, the signal is named, its log kept at <key>.killed (not .failed;
@@ -175,8 +176,9 @@ static char *xstrdup(const char *s) {
   if (!d) die(71, "memory", "out of memory");
   return d;
 }
-static void rm_rf(const char *path) { /* the tmp dirs this program made: files and one level of directories */
-  DIR *d = opendir(path);
+static void rm_rf(const char *path) { /* the tmp dirs this program made; a link in one is removed, never what it leads to */
+  struct stat st;
+  DIR *d = lstat(path, &st) == 0 && S_ISDIR(st.st_mode) ? opendir(path) : 0;
   struct dirent *e;
   char p[4600];
   if (!d) { remove(path); return; }
@@ -355,8 +357,16 @@ static void logf_(const char *log, const char *fmt, const char *a, double ms) {
 }
 /* THE NATIVE MODULE COMPILER'S HEAP is 2047 MB, the most TeaVM's collector takes (toolchain/build-modc-native.vs); on a
  * module that needs more it prints this and aborts. MEASURED 2026-12-24: a 34,677,400 B module, after 100 s. The same
- * module fails the same way each time, so it is neither run again nor tried at the next launch without a JVM. */
+ * module fails the same way each time, so it is neither run again nor tried at the next launch: a JVM does it, when there is
+ * one. Any other error it did not catch ends the same way, by abort, with its stack in the log: a module it refuses is
+ * refused the second time too. */
 #define NATIVE_OOM "Application crashed due to lack of free memory"
+/* THE LIMIT that heap makes: the module read and all of its C stand in it at once. MEASURED (2026-12-24 and 25, linux-x86_64):
+ * a module with its .names beside it, as `vs` makes every program: 25.5 MB is translated, 27.2 MB is not; one without,
+ * whose C is put together a second time in 8 parts: 19.65 MB is, 19.80 MB (the pack's instr.wasm) is not. The size decides, not the
+ * largest function: front.wasm cut to 19.4 MB with its 736 KB function kept is translated. */
+#define NATIVE_MB(named) ((named) ? "25 MB" : "19 MB when it has no .names file beside it")
+static int module_refused(const char *log);
 /* run, without the java options, once more when the kernel killed it (the OOM killer's SIGKILL under memory pressure);
  * *killed is set when the last try died by a signal: no fault of the module, so its build is not kept as failed */
 static int log_has(const char *log, const char *pat);
@@ -369,6 +379,9 @@ static int run_kill_retry(char *const argv[], const char *log, int *killed) {
       if (errno != EINTR) return 0;
     if (!WIFSIGNALED(st)) return WIFEXITED(st) && WEXITSTATUS(st) == 0;
     if (log_has(log, NATIVE_OOM)) return 0;
+#ifdef SIGABRT
+    if (WTERMSIG(st) == SIGABRT && module_refused(log)) return 0;
+#endif
     if (t == 1) { *killed = last_signal = WTERMSIG(st); return 0; } /* the signal, for the .killed message (Batch C merge) */
     logf_(log, "vs-aot: %s was killed by a signal; running it again%.0f\n", argv[0], 0);
   }
@@ -588,10 +601,17 @@ static void c_text_store(const char *cache, const char *cdir) {
  * The same ModC, translated ahead of time by TeaVM's C target (Track B's driver ejt.Build + its teavm-patches,
  * spike/no-java-modc/build-modc-native.vs) into one native executable, `modc`, whose module.c is byte-identical to the
  * JVM ModC's. It is keyed by the toolchain id it translates for (ModC.java, vsmod.h, the Endive patch, the jar pin,
- * the split: toolchain_id), so a ModC change is a new key and an old translator is never used for it. Used only when
- * no JVM is reachable (JAVA unset and no `java` on PATH) — with a JVM the emit is unchanged — or when VS_AOT_MODC
- * names one explicitly. Looked up at <cache>/.toolchain/modc-native-<tid16>/HOST/modc, else fetched from the store
- * (VS_AOT_STORE, <aot>/prebuilt) at <store>/modc-native/<tid>/HOST/modc. */
+ * the split: toolchain_id), so a ModC change is a new key and an old translator is never used for it. Looked up at
+ * <cache>/.toolchain/modc-native-<tid16>/HOST/modc, else fetched from the store (VS_AOT_STORE, <aot>/prebuilt) at
+ * <store>/modc-native/<tid>/HOST/modc; VS_AOT_MODC names one explicitly.
+ *
+ * IT COMES FIRST, a JVM on PATH or not (operator, 2026-12-25: "this is VS. It's not Java"; a JVM is a fallback a person
+ * chooses). Until then a machine with Java started one for every module, and only a machine without it used the pack's own.
+ * JAVA, JAVA_HOME and PATH have no say in which one runs. A JVM is started, when there is one, only where nothing else can
+ * compile the module, and says so (jvm_may, jvm_stands_in): the module is more than the native one holds; the native one does
+ * not run here; no store has one of this toolchain id and host — an edited ModC, a host no pack is built for. The C is the
+ * same byte for byte (MEASURED 2026-12-25 over 37 modules of the linux-x86_64 pack, 5 KB to 19.65 MB: every file). */
+static int JVM_FOR_IT;   /* set for the module in hand when the native translator could not do it */
 static int fetch_from_store_rel(const char *rel, const char *dir, const char *dst);
 /* macOS ships /usr/bin/java as a stub launcher whether or not a JDK is installed (it runs the JDK java_home finds, or
  * prints "Unable to locate a Java Runtime" and fails): it counts only when JAVA_HOME is set or
@@ -646,10 +666,27 @@ static const char *native_path(const char *p, char *buf, size_t n) {
 #endif
 }
 static int jvm_reachable(void) { return on_path("JAVA", "java"); }
+/* the native translator failed on this module, and a JVM may do it: it ran out of its heap, it did not start on this machine,
+ * or it crashed (its stack is this process's, a JVM's is -Xss64m). One that refused the module is no reason — a JVM refuses it
+ * too — nor one the kernel took for memory (SIGKILL): a JVM needs more */
+static int jvm_may(const char *log, int killed) {
+  if (JVM_FOR_IT || killed == SIGKILL || (!log_has(log, NATIVE_OOM) && module_refused(log)) || !jvm_reachable()) return 0;
+  note("vs-aot: using the Java on PATH for this module: %s\n", log_has(log, NATIVE_OOM) ? "it is larger than VS can build without Java"
+                                                                                       : "the engine pack's own module compiler does not run on it on this machine");
+  return JVM_FOR_IT = 1;
+}
+/* no store has a translator of this id: `name` says so of the one a JVM is about to stand in for. Never silent: the line goes
+ * to stderr and, where stderr is captured, to the terminal (note). One place still loses it: `vs run` and `vs compile` capture
+ * a build's stderr and print it only when the build fails (src/vs/main/build.vs native-build!), so with no terminal either, as
+ * in CI, nobody reads the line of a build that worked. */
+static void jvm_stands_in(const char *name, const char *id) {
+  if (!JVM_FOR_IT && jvm_reachable())
+    note("vs-aot: using the Java on PATH for this module: this engine has no native %s for " HOST " (%.12s; its source was edited, or no pack is built for this machine)\n", name, id);
+}
 static int native_translator(const char *cache, const char *tid, char *out, size_t n) {
   const char *given = getenv("VS_AOT_MODC");
   if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
-  if (jvm_reachable()) return 0;
+  if (JVM_FOR_IT) return 0;
   char dir[4300], rel[200];
   snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
   snprintf(out, n, "%s/modc" EXE_SUFFIX, dir);
@@ -677,7 +714,7 @@ static int emitter_say(void) {
   char cache[4096], tid[65], nat[4400], modc[4500], enc[4400], cls[4400], cc[4500];
   toolchain_id(tid);
   cache_dir(cache, sizeof cache);
-  if (native_translator(cache, tid, nat, sizeof nat)) { printf("native %s\n", nat); return 0; }
+  if (native_translator(cache, tid, nat, sizeof nat)) { printf("native %s%s\n", nat, jvm_reachable() ? ", and a java" : ""); return 0; }
   if (!jvm_reachable()) {
     printf("none there is no Java on PATH, and this engine pack has no native module compiler for it\n");
     return 1;
@@ -694,9 +731,12 @@ static int emitter_say(void) {
   return 0;
 }
 
-static void die_too_large(const char *log) {   /* vs.c tier_done reads these words (TOO_LARGE_SAID) */
-  fprintf(stderr, "vs-aot: this program is too large for the engine pack's own module compiler (its heap is 2 GB): "
-                  "compiling it needs a JDK on PATH; log %s\n", log);
+/* `limit`: the size it can be, where that was measured (the module compiler's), else 0 */
+static void die_too_large(const char *wasm, const char *limit, const char *log) {   /* vs.c tier_done reads these words (TOO_LARGE_SAID) */
+  struct stat st;
+  double mb = stat(wasm, &st) == 0 ? (double) st.st_size / 1e6 : 0;
+  note("vs: this program compiles to %.1f MB; without Java, VS can build %s%s. Install Java (a JDK on PATH) to run it, or make "
+       "the program smaller. Log: %s\n", mb, limit ? "native code up to about " : "less than that", limit ? limit : "", log);
   exit(72);
 }
 
@@ -723,7 +763,8 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   snprintf(log, sizeof log, "%s/build.log", cdir);
   int ok = 1;
   char nat[4400];
-  int native = native_translator(cache, tid, nat, sizeof nat);   /* no JVM: ModC as a native executable */
+  int native = native_translator(cache, tid, nat, sizeof nat);   /* ModC as a native executable; else in a JVM */
+  if (!native) jvm_stands_in("module compiler", tid);
   if (!native && !ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
@@ -763,7 +804,6 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     char nw[4400], no[4400], nn[4400];
     char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(out, no, sizeof no), "--split", SPLIT,
                      names ? "--names" : 0, (char *) native_path(names, nn, sizeof nn), 0};
-    if (native) fprintf(stderr, "vs-aot: no JVM: emitting with the native module compiler %s\n", nat);
     if (!run_kill_retry(native ? nargv : argv, log, &killed) || !exists(out)) {
       ok = 0;
       if (killed) {
@@ -784,7 +824,15 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     copy_file(log, failedlog);
     rm_rf(tmp);
     unlock(lock);
-    die_too_large(failedlog);
+    if (!jvm_may(failedlog, 0)) die_too_large(wasm, NATIVE_MB(names), failedlog);
+    emit_c(wasm, names, cache, keydir, tid);
+    return;
+  }
+  if (!ok && native && jvm_may(log, killed)) {
+    rm_rf(tmp);
+    unlock(lock);
+    emit_c(wasm, names, cache, keydir, tid);
+    return;
   }
   if (!ok && log_has(log, "OutOfMemoryError")) { /* the emitter's heap, not the module: said, and no .failed */
     char oomlog[4500];
@@ -896,12 +944,12 @@ static void translator_id(char out[65], char ***srcs, int *nsrc) {
   sha_hex(&s, out);
 }
 /* no-java-newprog: ModI translated ahead of time like ModC (native_translator), keyed by the translator id; looked up at
- * <cache>/.toolchain/modi-native-<trid16>/HOST/modi, else fetched from the store at <store>/modi-native/<trid>/HOST/modi;
- * used only when no JVM is reachable, or when VS_AOT_MODI names one. */
+ * <cache>/.toolchain/modi-native-<trid16>/HOST/modi, else fetched from the store at <store>/modi-native/<trid>/HOST/modi,
+ * or named by VS_AOT_MODI. First, like ModC's, and a JVM where ModC's rules give it one. */
 static int native_modi(const char *cache, const char *trid, char *out, size_t n) {
   const char *given = getenv("VS_AOT_MODI");
   if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
-  if (jvm_reachable()) return 0;
+  if (JVM_FOR_IT) return 0;
   char dir[4300], rel[200];
   snprintf(dir, sizeof dir, "%s/.toolchain/modi-native-%.16s/" HOST, cache, trid);
   snprintf(out, n, "%s/modi" EXE_SUFFIX, dir);
@@ -933,7 +981,8 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   snprintf(log, sizeof log, "%s.log", out);
   remove(log);
   char nat[4400];
-  int native = native_modi(cache, tid, nat, sizeof nat);   /* no JVM: ModI as a native executable */
+  int native = native_modi(cache, tid, nat, sizeof nat);   /* ModI as a native executable; else in a JVM */
+  if (!native) jvm_stands_in("interpreter translator", tid);
   if (!native && !ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
   /* every source of the module compiler's directory, with the Endive patch, compiled once per translator id */
   snprintf(cls, sizeof cls, "%s/.toolchain/modi-%.16s", cache, tid);
@@ -972,8 +1021,17 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
                     tmp, 0};
     char nw[4400], nt[4400];
     char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(tmp, nt, sizeof nt), 0};
-    if (native) fprintf(stderr, "vs-aot: no JVM: translating with the native ModI %s\n", nat);
-    if (!run(native ? nargv : argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
+    int killed = 0;
+    if (!run_kill_retry(native ? nargv : argv, log, &killed) || !exists(tmp)) {
+      remove(tmp);
+      unlock(lock);
+      if (!native || !jvm_may(log, killed)) {
+        if (native && log_has(log, NATIVE_OOM)) die_too_large(wasm, 0, log);
+        die(72, "translator: ModI (log)", log);
+      }
+      ir_object(wasm, out, outn);
+      return;
+    }
   }
   if (rename(tmp, out) != 0) { remove(tmp); unlock(lock); die(72, "translator: publish", out); }
   remove(log);
@@ -1742,6 +1800,7 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   if (!exists(built)) {
     char failed[4400];
     const char *retry = getenv("VS_AOT_RETRY");
+    JVM_FOR_IT = 0;
     snprintf(failed, sizeof failed, "%s.failed/build.log", keydir);
     if (exists(failed) && module_refused(failed) && !(retry && !strcmp(retry, "1"))) {
       /* the emitter refused this module with this toolchain: deterministic, so not re-run on every launch */
@@ -1749,9 +1808,9 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
       exit(72);
     }
     snprintf(failed, sizeof failed, "%s.toolarge/build.log", keydir);
-    if (exists(failed) && !(retry && !strcmp(retry, "1"))) {
-      char nat[4400];
-      if (native_translator(cache, tid, nat, sizeof nat)) die_too_large(failed);
+    if (exists(failed) && !(retry && !strcmp(retry, "1"))) {   /* the native translator is not asked again */
+      if (!jvm_reachable()) die_too_large(wasm, NATIVE_MB(named), failed);
+      JVM_FOR_IT = 1;
     }
     if (build == 2) note("vs-aot: emitting module %s %.12s (key %.12s) for its plan\n", CUR_MODULE, mhex, key);
     else note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
@@ -1843,6 +1902,17 @@ int main(int argc, char **argv) {
     mkdirs(cache);
     if (!ensure_jar(cache, jar, sizeof jar, log)) die(72, "jar (log)", log);
     printf("%s\n", jar);
+    return 0;
+  }
+  if (!strcmp(argv[1], "--modi")) { /* the native ModI's path, fetched into the cache when it is not there: vs-embed-native
+                                       translates a session's records with it. Exit 1, saying nothing, when there is none */
+    char cache[4096], trid[65], nat[4400];
+    char **srcs;
+    int n;
+    translator_id(trid, &srcs, &n);
+    cache_dir(cache, sizeof cache);
+    if (!native_modi(cache, trid, nat, sizeof nat)) return 1;
+    printf("%s\n", nat);
     return 0;
   }
   if (!strcmp(argv[1], "--ir")) { /* the interpreter's translation of the module, cached by content: print its path */

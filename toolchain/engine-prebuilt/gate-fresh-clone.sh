@@ -112,10 +112,15 @@ echo "gate-fresh-clone: define-e (a new function at native speed: a doc edited, 
 "${CC:-cc}" -Wno-format-truncation -o "$scratch/define-e" "$scratch/src/src/engine/aot/test/define-e.c" \
   && "$scratch/define-e" "$scratch/src" "$GATE_SUMMARY"
 def_ec=$?
+# and with a Java on PATH that only records its starts (aot/test/no-java.c): none, in a home of its own
+echo "gate-fresh-clone: no-java (what a new user runs starts no Java)"
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/no-java" "$scratch/src/src/engine/aot/test/no-java.c" \
+  && "$scratch/no-java" "$scratch/src" "$GATE_SUMMARY"
+nojava_ec=$?
 set -e
 
-if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ]; then
-  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec)" >&2
+if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ] || [ "$nojava_ec" -ne 0 ]; then
+  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec no-java=$nojava_ec)" >&2
   exit 1
 fi
 echo "gate-fresh-clone: passed on a fresh $host tree"
