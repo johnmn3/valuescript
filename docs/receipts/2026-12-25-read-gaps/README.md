@@ -75,8 +75,8 @@ about 35 % between rounds here, so a difference of 10 % is not a result; the ins
 **One row got worse: map-assoc, 180 to 201 instructions (+12 %)**, inside its own loop; 11.0 to 14.3 ns, the JVM 103.8. str-concat and
 stored-vec2 read 11 and 12 % slower in time and take 1 and 5 % fewer instructions: noise.
 
-`rt-vcall1` **does not serve the multimethod row**: its site asks for a local or a literal as the argument and the row passes
-`(if (even? i) a b)`. The var is read (79 instructions) and applied as before.
+`rt-vcall1` **does not serve the multimethod row** on this pair: the compiler never emits it, for a reason found with the second build
+(below). The var is read (79 instructions) and applied as before.
 
 Tests, 61 files on this pair: 54 pass. The other seven (door_tuple, fin_u5_records, get_door, scope_per_form, var_call_arity, view_door,
 with_redefs_caller) give the same counts on the installed pair. On threads (`read_door_contention_test` through `vs run`): 5 passed, 0
@@ -121,3 +121,33 @@ the slab is encrypted.
 | `program_runtime.vs` | `vcall1`, `mm_call1` and `mm_method` ask that once and read raw; a set flag takes the old call. `at_now` reads an atom's value under its version word, tried once; an atom a writer holds takes the old call |
 
 Prototyped first on the compiled board, the function's body replaced in its wasm: 614 to 422 instructions, 28.1 to 17.6 and 21.6 ns.
+
+Pair `7b174cfe60108016`, lane commit `9cd3700db8`. Records check: 23,852 definitions, stale 0, doubled 0. Three rounds, old pair, new
+pair and JVM alternating, n = 100,000, medians (`raw/fourth-ns.txt`, every row); instructions by callgrind (`raw/fourth-insns.txt`). Every
+answer agrees.
+
+| row | instructions, installed | now | ns, installed | now | JVM ns | now to JVM |
+| --- | --- | --- | --- | --- | --- | --- |
+| vec-nth | 367 | 193 | 18.1 | 9.1 | 12.4 | 0.73 |
+| kw-lookup | 540 | 217 | 27.4 | 10.4 | 10.6 | 0.98 |
+| record-field | 395 | 148 | 19.4 | 9.7 | 9.0 | 1.08 |
+| multimethod-call | 1,132 | 433 | 62.5 | 22.1 | 18.0 | 1.23 |
+| map-get-int | 866 | 386 | 89.8 | 31.7 | 23.5 | 1.35 |
+
+**Two rows are still behind the JVM**: multimethod-call and map-get-int. In map-get-int some 280 of the 386 instructions are the key's
+hash and the tree walk; no change here touches them. map-assoc keeps its 12 % more instructions (12.4 to 13.0 ns; the JVM 136.0).
+
+Tests, the same 61 files: 53 pass; the seven above fail with the same counts; `jit_varcall_test` read `WALLED(compile rc 3)`. That is not
+its code: the file defines a macro, its compile links this builder's macro image when the box has none, and several compiles did so at
+once. This one's link stopped at `FATAL compile …/wat-port.vs`. The same step stopped three links on 2026-12-25, before the multimethod
+change. With the image present the test passes, and 60 of 60 compiles of it, four at a time, succeeded. The race is not fixed here. On
+threads (`read_door_contention_test` through `vs run`): 5 passed, 0 failed.
+
+A new small program's first `vs run`, three programs a pair, alternating, both with this lane's engine: 26.2, 24.2, 24.9 s on the installed
+pair, 24.1, 23.6, 24.3 s on this one; the second run of a program about 3 s. By hand on a quiet box, `module.c` is 14.0 s of it at
+-O2; `module.big0.c` and `module.big1.c` are 5.5 and 7.8 s at -O0, 3.6 and 4.5 s cut in parts. Not changed here.
+
+Installed on the lane 2026-12-26. gate-battery: 18 pass; check-core-minimal (hello 2,201,877 B, bound 797,000 B) and check-crypto-smoke
+(no babashka on this box) fail as on the pair before. No engine pack is built for this pair: the first `vs -e` in this checkout compiled
+the builder and took 310 s, the next two 131 and 124 ms with the evaluator still building behind them. A fresh install's first `vs -e`
+is not measured; it needs the pack.

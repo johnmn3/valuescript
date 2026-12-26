@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 24893686,
-  "sha256": "1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c",
+  "bytes": 24999769,
+  "sha256": "7b174cfe60108016cb3463e811265337bed8aeb858d196488d0e842386f9f12b",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 39095
+    "published": 39307
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "ba21927bded21080800891b9248291c6ee95043e51fac9f7dca92ab8511bfef0",
-    "rows": 12272,
-    "bytes": 640304,
-    "sigSourceDefault": 8377
+    "sha256": "8809366acda02048ad00724addf58e2487bb792b3930e4bb7d6198b0e8eba29d",
+    "rows": 12294,
+    "bytes": 641472,
+    "sigSourceDefault": 8393
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "67944e8703d64a79a1af914b26701c46ec025fde4a5814ae0f9c7b59a876c011"
+    "sha256": "725147bf25ef72fe324ba90cd4f66e22948b896fab1c5a1b647f07067695a31b"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -6100,6 +6100,7 @@
     "vs.jit-wasm/w5-emit-door-dbl?",
     "vs.jit-wasm/w5-emit-door-f64",
     "vs.jit-wasm/w5-emit-door-guard",
+    "vs.jit-wasm/w5-emit-door-nf",
     "vs.jit-wasm/w5-emit-door-x",
     "vs.jit-wasm/w5-emit-door-x-end",
     "vs.jit-wasm/w5-emit-dslit",
@@ -6118,6 +6119,8 @@
     "vs.jit-wasm/w5-emit-field-slow",
     "vs.jit-wasm/w5-emit-fits",
     "vs.jit-wasm/w5-emit-fold-step",
+    "vs.jit-wasm/w5-emit-get-long",
+    "vs.jit-wasm/w5-emit-get-nil",
     "vs.jit-wasm/w5-emit-gitprefix-pred",
     "vs.jit-wasm/w5-emit-guard-test",
     "vs.jit-wasm/w5-emit-guard-test-arr",
@@ -6179,6 +6182,7 @@
     "vs.jit-wasm/w5-emit-nsctx-abs",
     "vs.jit-wasm/w5-emit-nsdefshas-arm",
     "vs.jit-wasm/w5-emit-nsresolve-arm",
+    "vs.jit-wasm/w5-emit-nth-ix",
     "vs.jit-wasm/w5-emit-num-f64",
     "vs.jit-wasm/w5-emit-num-f64-host",
     "vs.jit-wasm/w5-emit-objmodel-arm",
@@ -6285,6 +6289,7 @@
     "vs.jit-wasm/w5-emit-unbox-q",
     "vs.jit-wasm/w5-emit-uni-call",
     "vs.jit-wasm/w5-emit-unintern-arm",
+    "vs.jit-wasm/w5-emit-vcall1",
     "vs.jit-wasm/w5-emit-vector",
     "vs.jit-wasm/w5-emit-vlit",
     "vs.jit-wasm/w5-env-empty",
@@ -6336,6 +6341,8 @@
     "vs.jit-wasm/w5-fr",
     "vs.jit-wasm/w5-fr-at",
     "vs.jit-wasm/w5-frame-def-set!",
+    "vs.jit-wasm/w5-get-long?",
+    "vs.jit-wasm/w5-get-nil?",
     "vs.jit-wasm/w5-getvar-env",
     "vs.jit-wasm/w5-getvar-fi",
     "vs.jit-wasm/w5-getvar-key",
@@ -6472,6 +6479,7 @@
     "vs.jit-wasm/w5-nilbool-kind",
     "vs.jit-wasm/w5-nilbool-node?",
     "vs.jit-wasm/w5-normalize-float-box",
+    "vs.jit-wasm/w5-nth-ix?",
     "vs.jit-wasm/w5-num-call?",
     "vs.jit-wasm/w5-num-consumer?",
     "vs.jit-wasm/w5-num-node?",
@@ -6745,6 +6753,9 @@
     "vs.jit-wasm/w5-valuefn-scan",
     "vs.jit-wasm/w5-var-ix-kind",
     "vs.jit-wasm/w5-var-read-node?",
+    "vs.jit-wasm/w5-vcall1-body",
+    "vs.jit-wasm/w5-vcall1-off",
+    "vs.jit-wasm/w5-vcall1?",
     "vs.jit-wasm/w5-vec-concat",
     "vs.jit-wasm/w5-vec-fill",
     "vs.jit-wasm/w5-vec-join-at",
@@ -8218,6 +8229,7 @@
     "vs.wasm.backend/d-door-dbl?",
     "vs.wasm.backend/d-door-f64",
     "vs.wasm.backend/d-door-guard",
+    "vs.wasm.backend/d-door-nf",
     "vs.wasm.backend/d-door-x",
     "vs.wasm.backend/d-emit-aget",
     "vs.wasm.backend/d-emit-aget-tail",
@@ -8255,6 +8267,8 @@
     "vs.wasm.backend/d-emit-dslit",
     "vs.wasm.backend/d-emit-eq-typekey",
     "vs.wasm.backend/d-emit-field",
+    "vs.wasm.backend/d-emit-get-long",
+    "vs.wasm.backend/d-emit-get-nil",
     "vs.wasm.backend/d-emit-gitprefix-pred",
     "vs.wasm.backend/d-emit-heapclass-pred-x",
     "vs.wasm.backend/d-emit-idoor",
@@ -8283,6 +8297,7 @@
     "vs.wasm.backend/d-emit-nsctx-abs",
     "vs.wasm.backend/d-emit-nsdefshas-arm",
     "vs.wasm.backend/d-emit-nsresolve-arm",
+    "vs.wasm.backend/d-emit-nth-ix",
     "vs.wasm.backend/d-emit-num-f64",
     "vs.wasm.backend/d-emit-num-f64-host",
     "vs.wasm.backend/d-emit-objmodel-arm",
@@ -8319,6 +8334,7 @@
     "vs.wasm.backend/d-emit-typename-eq",
     "vs.wasm.backend/d-emit-uni-call",
     "vs.wasm.backend/d-emit-unintern-arm",
+    "vs.wasm.backend/d-emit-vcall1",
     "vs.wasm.backend/d-emit-vector",
     "vs.wasm.backend/d-eq-emit-bad?",
     "vs.wasm.backend/d-eq-emit-finish",
@@ -8673,7 +8689,7 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "9c4d0516b021bc03d9bddc7c63f624490d2d8ecb",
+    "sourceCommit": "9cd3700db8b5c093929d1171ee6663a7f4727bab",
     "corpus": {
       "vs/src/vs/reader.vs": "89896df212de36920805c8feac095d74c6acbb75fff7ec68b0d53cb9da01210c",
       "vs/src/vs/ir.vs": "be57676da302a0b3479e9a83df0405676a39dafbf3eb7e45ca132f1076d48233",
@@ -8683,10 +8699,10 @@
       "vs/src/vs/core.vs": "dc77192907d551aea2176cf380dcf195747d6926db18480d8f585b13cf61fbe9",
       "vs/src/vs/jit/wasm_numtype.vs": "2ce2e1aef1534a703a669d1a2ac8ab03750199a59160eb69af268b7994230d4e",
       "vs/src/vs/jit/wasm_builder.vs": "6eb7d709dda6748b7d7c02cc2a7284554312a1dd7c7bc64552d065424b2e3e50",
-      "vs/src/vs/jit_wasm.vs": "766c9a358e531c687e76ffd7de50b2466a1e899ecdf1a1d26d86cd912a37bc15",
+      "vs/src/vs/jit_wasm.vs": "1973bb9b04665eee8c67f749ae879a33f3744f3e54859acb3555b683c0bf3a88",
       "vs/src/vs/jit/runtime_abi.vs": "b5c2b31461037384660dc591ecb28982de27d3df9a2e335e567b5d00eefd38d2",
       "vs/src/vs/compiler_utils.vs": "5204b6b763330cfd7fcdabf18651c87cb1cfa03d962e6386dbcdb6d4230363ef",
-      "vs/src/vs/wasm/backend.vs": "c5018ce4b74f6f552ae646b0dc551ed3b54547f4e271cd1b9194b91df5f5bf3b",
+      "vs/src/vs/wasm/backend.vs": "6c61e336361525f20bb3a58754af29674b01d5ac6c8c67192e77389cbdd2831d",
       "vs/src/vs/wasm/encode.vs": "78764c8eaa7531a42a138bd44a2f1da835f905a95048c4510a7106552cac0e94",
       "vs/src/vs/toolchain/sha256.vs": "6ccd2f0b3195de341beca81792b61a8e9963c8757c634421fc0a15d5b09b7f84",
       "vs/src/vs/meter/schedule.vs": "c6f849d751f7fe1ea16452ece1e95201dce29793ec80d774ba74a7b7e2200523",
@@ -8695,13 +8711,13 @@
       "vs/src/vs/toolchain/meter.vs": "66f57605fbd36c3854c5fdc3f86254b53177b2e1f3d27439aac2e632f0ce132a"
     },
     "template": {
-      "sha256": "1740e30522c5f7fb5bffb447b66a8324f53dd144fd3e2beee2253200f2d7fe0d",
-      "bytes": 2070845,
+      "sha256": "007fa7f48368d8725a62b1ed6b7b0af51c4beb57cf1e207b4b36602900b1afc6",
+      "bytes": 2074959,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "7e9b17a4afec7c5814637822314648de28702de7a0bbc48ca4212e537305ca8f"
+      "wasSha256": "1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c"
     },
     "method": "by-form",
-    "records": 9776,
+    "records": 9792,
     "kept": [],
     "orphans": [],
     "dropped": []

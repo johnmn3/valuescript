@@ -1,0 +1,21 @@
+insns/op                  old   second   fourth
+multimethod-call      1132      599      433  -47%  -62%
+kw-lookup              540      217      217  -60%  -60%
+map-get-int            866      386      386  -55%  -55%
+map-assoc              180      201      201  +12%  +12%
+vec-nth                367      193      193  -47%  -47%
+vec-conj                82       84       85   +2%   +2%
+vec-assoc             1246     1142     1134   -8%   -9%
+record-field           395      148      148  -63%  -63%
+str-concat            2438     2404     2426   -1%   -0%
+char-scan               22       23       23   +4%   +5%
+aget-long               26       26       26   -0%   +0%
+aset-long               27       27       27   +0%   +0%
+list-walk               97       99       99   +3%   +3%
+vec-seq-walk            76       74       73   -4%   -4%
+vec-reduce             100       97       97   -3%   -3%
+kw-eq                   20       20       20   +0%   +0%
+stored-record         9328     9554     9508   +2%   +2%
+stored-map2          13230    12925    12781   -2%   -3%
+stored-vec2          11277    10732    10684   -5%   -5%
+geomean of 19 1.000 0.810 0.796
