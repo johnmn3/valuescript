@@ -456,6 +456,24 @@ ClojureScript answers nil for the message of a thrown value that is not an Error
 unsupported collection type 0x<byte>` — in every call shape, and with a not-found it answers the not-found instead:
 `test/vs/nth_errors_test.vs` holds them; `test/vs/error_representation_test.vs` holds the representation.
 
+## Calling a vector: two differences kept
+
+A vector called on one argument is its bounds-checked `nth` (`program_runtime.vs` `leg_W1`), so a key past the end throws
+as Clojure's does, and its key is a whole number: any other key is Clojure's IllegalArgumentException "Key must be integer",
+for a vector, a subvector and a map entry alike (`vector_invoke_test.vs`). Until 2026-12-25 (pair
+`7e9b17a4afec7c58`) `([10 20 30] 1.5)` answered 20.
+
+| call, `v` = `[1 2 3]` | ValueScript | Clojure 1.12.0 | ClojureScript (its source, r1.12.134) |
+| --- | --- | --- | --- |
+| `(v 1.5)` · `(v nil)` · `(v :a)` · `(v 1/2)`, also through `apply`, `mapv`, `comp` | IllegalArgumentException "Key must be integer" | the same | any number is an index; nil and `:a` are Error "Key must be integer" |
+| `(v 1.0)` | `2` | IllegalArgumentException "Key must be integer" | `2`: `1.0` is `1` |
+| `(v 0 1)`, a second argument | `1`: the second argument is the not-found value | ArityException, 2 args | since 1.11.4 a vector takes one argument; up to 1.10.879 the second was the not-found value, and it still is for a subvector and a map entry |
+
+- **Kept:** an integral double as a key. The call is one row of the runtime for both dialects and a key carries no dialect, so
+  the row takes ClojureScript's answer: no element is read that the number does not name.
+- **Kept:** the two-argument call, as older ClojureScript had it.
+- `(get v 1.0)` and `(nth v 1.0)` have rules of their own (nil and `2` in Clojure).
+
 ## Strings: three index units
 
 A string is read in three units, and an index pairs with its own unit. Clojure answers one unit for everything; the

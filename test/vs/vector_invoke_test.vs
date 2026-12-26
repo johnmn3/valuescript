@@ -31,6 +31,31 @@
     (is (= :nf ([10 20 30] 9 :nf)))
     (is (= 20 ([10 20 30] 1 :nf)))))
 
+;; THE KEY IS A WHOLE NUMBER (Clojure's APersistentVector.invoke: Util.isInteger, else IllegalArgumentException "Key must be
+;; integer"; every expected value here is Clojure 1.12.0's but the integral double's). MEASURED before (2026-12-25, pair
+;; 7e9b17a4afec7c58): ([10 20 30] 1.5) answered 20
+(defn refusal [f k] (try (f k) (catch IllegalArgumentException e (ex-message e))))
+
+(deftest the-key-of-a-vector-is-a-whole-number
+  (let [v [10 20 30] sub (subvec [9 10 20 30] 1) e (first {:a 1})]
+    (testing "any other key is refused"
+      (doseq [k [1.5 -0.5 ##NaN ##Inf 1/2 1.5M nil :a "1" [1]]]
+        (is (= "Key must be integer" (refusal v k)))
+        (is (= "Key must be integer" (refusal sub k)))
+        (is (= "Key must be integer" (refusal e k)))))
+    (testing "called by another function"
+      (is (= "Key must be integer" (refusal (fn [k] (apply v [k])) 1.5)))
+      (is (= "Key must be integer" (refusal (fn [k] (mapv v [0 k])) 1.5)))
+      (is (= "Key must be integer" (refusal (comp v identity) :a))))
+    (testing "a BigInt is a whole number"
+      (is (= [20 10 1] [(v 1N) (sub 0N) (e 1N)])))
+    (testing "an integral double reads its element (ClojureScript's answer; Clojure refuses it: docs/semantics.md)"
+      (is (= 20 (v 1.0))))
+    (testing "a whole number past the end stays IndexOutOfBounds"
+      (is (thrown? IndexOutOfBoundsException (v 3N)))
+      (is (thrown? IndexOutOfBoundsException (v 3000000000)))
+      (is (thrown? IndexOutOfBoundsException (e 2))))))
+
 (deftest map-and-set-invoke-stay-lookups
   (is (nil? ({:a 1} :b)))
   (is (= :nf ({:a 1} :b :nf)))

@@ -29043,16 +29043,35 @@
        (wasm/when (leg_collp f) (wasm/return (vs1_get3 f a b)))
        (leg_notfn f))
      (wasm/defn leg_W1 {:export "leg:utility.apply-value-1"} [f a]
-       (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
-       (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
-       ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
-       (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
-       ;; a vector called on one arg is its bounds-checked nth ($k7nthv, `nth`'s own leg), as Clojure's
-       ;; APersistentVector.invoke: an index past the end throws, where leg_W2's lookup answers its not-found. MEASURED
-       ;; before (2026-12-04, the shipped pair ce42d7d8): ([10 20 30] 9), (v 9) and (apply v [9]) answered nil
-       ;; (test/vs/vector_invoke_test.vs)
-       (wasm/when (kvecp f) (wasm/return (k7nthv f a)))
-       (leg_W2 f a 0))
+      (wasm/let [k 0 d :- :f64 0]
+        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f a)))
+        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
+        ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
+        (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
+        ;; a vector called on one arg is its bounds-checked nth ($k7nthv, `nth`'s own leg), as Clojure's
+        ;; APersistentVector.invoke: an index past the end throws, where leg_W2's lookup answers its not-found. MEASURED
+        ;; before (2026-12-04, the shipped pair ce42d7d8): ([10 20 30] 9), (v 9) and (apply v [9]) answered nil
+        ;; (test/vs/vector_invoke_test.vs)
+        ;; THE KEY IS A WHOLE NUMBER, as APersistentVector.invoke asks (Util.isInteger): any other key is Clojure's
+        ;; IllegalArgumentException "Key must be integer". MEASURED before (2026-12-25, pair 7e9b17a4afec7c58): ([10 20 30]
+        ;; 1.5) answered 20; nil, :a and 1/2 threw nth's own refusal; (v 1N) was refused too, where Clojure answers. An
+        ;; integral double still reads its element, as in ClojureScript, whose 1.0 is 1 (Clojure refuses it): the key
+        ;; carries no dialect here (docs/semantics.md, Calling a vector)
+        (wasm/when (kvecp f)
+          (wasm/when (ksw_iv a) (wasm/return (k7nthv f a)))   ;; an int: the call as it was
+          (wasm/set! k (nkind a))
+          (wasm/when (wasm/= k 2)   ;; a BigInt: its long
+            (wasm/when (wasm/zero? (xb_fits a)) (wasm/return (nthv_oob a)))
+            (wasm/set! a (mk_lng (xb_i64 a)))
+            (wasm/set! k 0))
+          (wasm/when (wasm/= k 1)
+            (wasm/set! d (wasm/f64-load a :offset 16))
+            (wasm/when (wasm/bit-and (wasm/= (wasm/f64-trunc d) d) (wasm/< (wasm/f64-abs d) (wasm/f64-const "9223372036854775808")))
+              (wasm/set! k 0)))
+          (wasm/when k   ;; "Key must be integer"
+            (pthrow_cls (cls_iae) (scat (mklit (wasm/i64-const "0x7473756d2079654b") (wasm/i64-const "0x65746e6920656220") 16) (mklit 7497063 0 3))))
+          (wasm/return (k7nthv f a)))
+        (leg_W2 f a 0)))
      (wasm/defn f1032 {:export "leg:utility.apply-value-3"} [f a b c]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke3 f a b c)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 3 a b c)))
