@@ -1,3 +1,4 @@
+=
 vs.core/-c2-get3
 vs.core/prog--assoc--3
 vs.core/prog-h-assoc!
@@ -6,6 +7,9 @@ vs.core/prog-h-lin-none
 vs.core/rt-ident?
 vs.core/rt-kroot?
 vs.core/rt-nil?
+vs.core/rt-nkind
+vs.core/rt-num?
 vs.core/rt-root-meta
+vs.core/rt-same?
 vs.core/rt-transient
 vs.macros/defn-core

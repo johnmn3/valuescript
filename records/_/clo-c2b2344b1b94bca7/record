@@ -1,0 +1,15 @@
+vs-record 1
+name clo-c2b2344b1b94bca7
+source src/vs/interop.vs
+span sha256:5bda2fda627a9e405d339897d1869d841b7424366d899ca53318eebd87d6fb79 179
+module clo-c2b2344b1b94bca7 clo-c2b2344b1b94bca7.wasm sha256:a18d5e1578f991ac1675367dea3fcaeef8442c481a11b382f0c3032960f2d157 1091 kind=1 cid=clo-c2b2344b1b94bca7 capc=0 argc=1 arity=65
+leaf clo-c2b2344b1b94bca7 0 "vs.core/rt-rec-struct?"
+leaf clo-c2b2344b1b94bca7 1 "vs.interop/class-name-of"
+leaf clo-c2b2344b1b94bca7 2 "clojure.lang.IPersistentMap"
+leaf clo-c2b2344b1b94bca7 3 "values-equal"
+leaf clo-c2b2344b1b94bca7 4 "vs.interop/linearize"
+leaf clo-c2b2344b1b94bca7 5 "empty?"
+leaf clo-c2b2344b1b94bca7 6 "first"
+leaf clo-c2b2344b1b94bca7 7 "rest"
+layout value
+minter 7e9b17a4afec7c5814637822314648de28702de7a0bbc48ca4212e537305ca8f
