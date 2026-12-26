@@ -151,3 +151,11 @@ Installed on the lane 2026-12-26. gate-battery: 18 pass; check-core-minimal (hel
 (no babashka on this box) fail as on the pair before. No engine pack is built for this pair: the first `vs -e` in this checkout compiled
 the builder and took 310 s, the next two 131 and 124 ms with the evaluator still building behind them. A fresh install's first `vs -e`
 is not measured; it needs the pack.
+
+## gcc does not finish the emitter's kernel files (2026-12-26)
+
+The Linux pack, built with gcc 13.3 as before, stopped on `front.wasm`: `module.n._28unnamed_29.103.c` and `.104.c` ran past the 900 s stall
+limit. Main's emitter writes the first in a form gcc compiles in 0.27 s. The cause is the copied helpers (`VS_COPY`): 268 in that file, and
+a function of 160 calls (`U_4692_k`) that does not finish with them compiles in 0.33 s without. The whole file: clang 2.2 s; gcc 0.8 s with no
+copies; gcc did not finish in 45 to 50 s with `-fno-thread-jumps`, with `noinline` on the copies, or with the inliner's limits lowered. The
+packs are built with the bundled clang from here on, the compiler every number above was measured with. gcc stays open (docs/maintenance.md).

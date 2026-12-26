@@ -85,6 +85,10 @@ if [ ! -x "$out/vs" ] && [ ! -x "$out/vs.exe" ]; then
   [ -x "$out/vs" ] || [ -x "$out/vs.exe" ] || { echo "engine build failed; see $out/boot.log or cc-*.log" >&2; exit 1; }
 fi
 export VS_HOST_CC="${VS_HOST_CC:-1}"
+# THE MODULES' COMPILER ON LINUX IS THE BUNDLED CLANG (2026-12-26), the one a user's machine compiles with; CC overrides.
+# gcc 13 does not finish the emitter's kernel files that carry copied helpers (ModC.java VS_COPY): front.wasm's
+# module.n._28unnamed_29.103.c ran past the 900 s stall limit; clang takes 2.2 s
+if [ "$host" = linux-x86_64 ] && [ -z "${CC:-}" ] && [ -x "$out/cc-wasm-boot" ]; then export CC="$out/cc-wasm-boot"; echo "build-and-pack: modules through $CC"; fi
 VS_AOT="$out/vs-aot"
 [ -x "$VS_AOT" ] || VS_AOT="$out/vs-aot.exe"
 [ -x "$VS_AOT" ] || { echo "no vs-aot" >&2; exit 1; }
