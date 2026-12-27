@@ -1963,8 +1963,11 @@
    source -> [unit atom …]. insts: the requests, past the first mapped one, that installed records too (`write --inst=`):
    what they brought is no unit of a file, as what the first install brought is none.
    load? (`write --load`): a definition its request framed no K row for (a declare, a def inside a `do`) joins a unit of its
-   name in the same form only: each form of a file has its own records. MEASURED before (2026-12-27, usermanager): `(declare
-   combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none"
+   name in the same form only, a body emitted in a later request too (it carries the number of the form that defined it): each
+   form of a file has its own records. MEASURED before (2026-12-27, usermanager): `(declare
+   combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none; and the
+   28 functions camel-snake-kebab.core's `(defconversion …)`s define were records of the `(declare …)` before them: a
+   defconversion edited, no caller of what it defines was known to be"
   [sdir rows reqsrc every insts load?]
   (let [[recs clos] (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
         rec (fn [i] (nth recs i))
@@ -2060,7 +2063,7 @@
                       dr (if (and (nil? dr) (in-req? rid)) (other-file-definer nssrc firstleaf src-of nm rid) dr)
                       cur (when (and (some? dr) (in-req? dr)) nm)]
                   (when cur
-                    (late-add! dr [cur [i] nil (when (and load? (= dr rid)) (:form r))]) (swap! kcov conj i) (swap! walked conj i) (reset! cur-dr dr) (reset! cur-form (:form r))
+                    (late-add! dr [cur [i] nil (when load? (:form r))]) (swap! kcov conj i) (swap! walked conj i) (reset! cur-dr dr) (reset! cur-form (:form r))
                     (reset! cur-late (and (in-req? rid) (not= dr rid))))
                   (recur (inc i) cur))
                 (and (some? cur) (= (:form r) @cur-form) (follows-late? cur @cur-late r))
@@ -2641,6 +2644,12 @@
               at (form-units spans zrows (mapv (fn [u] (let [m @u z (when (and (nil? (:s m)) (:name m)) (held-in (:r0 m)))]
                                                          [(:r0 m) (:name m) (if z (nth z 2) (:s m)) (if z (nth z 3) (:e m))])) mine))
               many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
+              ;; a late body has no span of its own, and its form all the same: named-twice! asks which of a name's units is the last
+              _ (when used
+                  (doseq [u us]
+                    (let [m @u z (when (and (= (:seq m) 1000000) (:name m) (not (:held m)) (not (clo? (:name m)))) (get by-root (:form (nth recs (:r0 m)))))
+                          j (when z (form-holding spans (nth z 2) (nth z 3)))]
+                      (when j (swap! u assoc :j j :nsn nsn)))))
               lost (atom [])]
           (doseq [u mine]
             (let [m @u v (get at (:r0 m))]
