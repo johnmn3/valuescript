@@ -2630,16 +2630,21 @@ static void run_dir_sig(const char *path, char *sig, size_t n) {
   sha_hex(&s, hex);
   snprintf(sig, n, "%.16s", hex);
 }
-/* the record's text when it holds: its first line, then `dir`, `stem`, `rec`, `lay`, then `f <signature> <path>` (a file)
- * and `d <signature> <path>` (a folder) lines */
-static int run_record(const char *path, char *tw, size_t n) {
-  char *t = slurp(path, 0), dir[PATH_MAX] = "", stem[512] = "";
-  int files = 0, ok = t && !strncmp(t, "vs-run-launch 2\n", 16);
+/* the record's text when it holds: its first line, then how the program starts — `run` (its run list) and `core` (the
+ * ready-made core it is started on: vs.main.run THE RECORDS' RUN), or a kept link's `dir`, `stem`, `rec`, `lay` — then
+ * `f <signature> <path>` (a file) and `d <signature> <path>` (a folder) lines. tw: the module to run; run: its run list,
+ * or empty */
+static int run_record(const char *path, char *tw, char *run, size_t n) {
+  char *t = slurp(path, 0), dir[PATH_MAX] = "", stem[512] = "", core[PATH_MAX] = "";
+  int files = 0, ok = t && !strncmp(t, "vs-run-launch 3\n", 16);
+  *run = 0;
   for (char *l = t, *e; ok && *l; l = e + 1) {
     if (!(e = strchr(l, '\n'))) { ok = 0; break; }
     *e = 0;
     if (!strncmp(l, "dir ", 4)) snprintf(dir, sizeof dir, "%s", l + 4);
     else if (!strncmp(l, "stem ", 5)) snprintf(stem, sizeof stem, "%s", l + 5);
+    else if (!strncmp(l, "core ", 5)) snprintf(core, sizeof core, "%s", l + 5);
+    else if (!strncmp(l, "run ", 4)) ok = (size_t) snprintf(run, n, "%s", l + 4) < n;
     else if (!strncmp(l, "f ", 2) || !strncmp(l, "d ", 2)) {
       char *p = strchr(l + 2, ' '), sig[128];
       if (!p) { ok = 0; break; }
@@ -2650,6 +2655,7 @@ static int run_record(const char *path, char *tw, size_t n) {
     }
   }
   free(t);
+  if (*run) return ok && files && *core && (size_t) snprintf(tw, n, "%s", core) < n;
   return ok && files && *dir && *stem && (size_t) snprintf(tw, n, "%s/%s.threads.wasm", dir, stem) < n;
 }
 static int run_fast(const char *front, int argc, char **argv) {   /* the run's exit code, or -1: the front's line */
@@ -2662,12 +2668,12 @@ static int run_fast(const char *front, int argc, char **argv) {   /* the run's e
   const char *f = argv[i];
   size_t fl = strlen(f);
   if (*f == '-' || fl < 4 || strcmp(f + fl - 3, ".vs") || strstr(f, "//") || strstr(f, "./")) return -1;
-  char abs[PATH_MAX * 2 + 2], home[PATH_MAX], hex[65], rec[PATH_MAX + 128], tw[PATH_MAX + 1024], emb[PATH_MAX + 32], wn[32], *env;
+  char abs[PATH_MAX * 2 + 2], home[PATH_MAX], hex[65], rec[PATH_MAX + 128], tw[PATH_MAX + 1024], list[PATH_MAX + 1024], emb[PATH_MAX + 32], wn[32], *env;
   snprintf(abs, sizeof abs, "%s%s%s", *f == '/' ? "" : CWD, *f == '/' ? "" : "/", f);
   long cpus = sysconf(_SC_NPROCESSORS_ONLN);
   snprintf(wn, sizeof wn, "%ld", cpus > 0 ? cpus : 1);
   if (!run_key_env(front, abs, &env)) return -1;
-  const char *part[] = {"vs-run-launch 2\n", abs, "\n", wn, "\n", ROOT, "\n", env};
+  const char *part[] = {"vs-run-launch 3\n", abs, "\n", wn, "\n", ROOT, "\n", env};
   sha256 s;
   sha_init(&s);
   for (size_t k = 0; k < sizeof part / sizeof *part; k++) sha_update(&s, part[k], strlen(part[k]));
@@ -2676,16 +2682,17 @@ static int run_fast(const char *front, int argc, char **argv) {   /* the run's e
   if ((x = getenv("XDG_CACHE_HOME")) && *x) snprintf(home, sizeof home, "%s", x);
   else snprintf(home, sizeof home, "%s/.cache", (x = getenv("HOME")) ? x : "");
   snprintf(rec, sizeof rec, "%s/vs/run-launch/%.16s", home, hex);
-  if (!run_record(rec, tw, sizeof tw)) {
+  if (!run_record(rec, tw, list, sizeof tw)) {
     snprintf(ENVRUN, sizeof ENVRUN, "VS_RUN_LAUNCH_AT=%.16s %s %s", hex, wn, abs);
     return -1;
   }
   snprintf(emb, sizeof emb, "%.*svs-embed-native", (int) (strlen(AOT) - 6), AOT);
   if (!exists(emb)) return -1;
-  char **av = calloc((size_t) argc + 8, sizeof *av);
+  char **av = calloc((size_t) argc + 10, sizeof *av);
   int n = 0, args = 0, pfd[2];
   if (!av || pipe(pfd)) return -1;
   av[n++] = emb; av[n++] = "mesh"; av[n++] = tw; av[n++] = "--workers"; av[n++] = wn;
+  if (*list) { av[n++] = "--records"; av[n++] = list; }
   for (int a = i + 1; a < argc; a++) {   /* vs.main split-file-args: every token but -q, --quiet and -- is the program's */
     if (!strcmp(argv[a], "-q") || !strcmp(argv[a], "--quiet") || !strcmp(argv[a], "--")) continue;
     if (!args++) av[n++] = "--";

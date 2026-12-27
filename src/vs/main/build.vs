@@ -959,12 +959,16 @@
   "mesh_link: under VS_LINK_MESH=1 the stream <lk>/<stem>.rec linked again as the worker mesh's module over the builder
    (`pairlink <builder> program mesh`), the plain module and its names kept aside and put back; the link's `MESH` lines
    on stderr, then the sidecar (mesh-link-outputs). Under :mesh-only (THE INCREMENTAL RUN, where only the threads module
-   runs) there is no plain module: this is the stream's one link."
+   runs) there is no plain module: this is the stream's one link.
+   Under VS_LINK_CORE=1 (`vs build --run-core`) the module is THE READY-MADE CORE (run-core): `pairlink <builder> mesh
+   host`, the members left to ask for a definition that comes later, and the stream's run list stands beside it as
+   <stem>.threads.run"
   [ctx lk stem]
   (when (= "1" (env ctx "VS_LINK_MESH"))
     (let [p (fn [s] (str lk "/" stem s))
           plain (str lk "/.plain/" stem)
-          only (:mesh-only ctx)]
+          only (:mesh-only ctx)
+          core? (= "1" (env ctx "VS_LINK_CORE"))]
       (doseq [s [".threads.wasm" ".threads.names" ".threads.wasm.tcb.json"]] (fs/unlink (p s)))
       (fs/mkdirs (str lk "/.plain"))
       (when (or only (fs/rename (p ".wasm") (str plain ".wasm")))
@@ -972,9 +976,9 @@
         (let [art (artifact ctx)
               fdirs (mapcat (fn [[hd g]] ["--dir" (str hd "::" g)]) (c/foreign-dir-pairs ctx))
               r (run-module ctx (concat ["--dir" (str lk "::/") "--dir" (str (fs/cd-pwd (:pwd ctx) (fs/dirname art)) "::/vs1")] fdirs)
-                            art (vec (concat ["pairlink" (fs/basename art) "program" "mesh"]
+                            art (vec (concat ["pairlink" (fs/basename art)] (if core? ["mesh" "host"] ["program" "mesh"])
                                              ;; the served stream's forms run into THE BOOT SNAPSHOT (boot.vs `boot <n>`)
-                                             (when-let [n (when-let [d (env ctx "VS_EVE_STREAM_USE")] (read-trim (str d "/forms")))]
+                                             (when-let [n (when-let [d (when-not core? (env ctx "VS_EVE_STREAM_USE"))] (read-trim (str d "/forms")))]
                                                (when (re-matches #"[0-9]+" n) ["boot" n]))
                                              [(str stem ".rec")]))
                             {:out :file :out-file (str lk "/link-mesh.out") :err :file :err-file (str lk "/link-mesh.err") :in :null})
@@ -983,7 +987,8 @@
           (if (and (= rc 0) (fs/size (p ".wasm")) (pos? (fs/size (p ".wasm"))) (some (fn [l] (str/starts-with? l "MESH ")) (lines-of e)))
             (do (fs/rename (p ".wasm") (p ".threads.wasm"))
                 (when (fs/file? (p ".names")) (fs/rename (p ".names") (p ".threads.names")))
-                (when-not only (mesh-link-map ctx lk stem)))   ; :mesh-only: the map waits for a trap (run.vs run-incremental)
+                (when core? (fs/copy-file (str (env ctx "VS_EVE_STREAM_USE") "/run") (p ".threads.run")))
+                (when-not (or only core?) (mesh-link-map ctx lk stem)))   ; :mesh-only: the map waits for a trap (run.vs run-incremental)
             (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
                 (when-not (= rc 0)
                   (errln! ctx (str "vs: the mesh link stopped (rc " rc ": " (cut160 (tail-line e)) "): the thread transform runs instead")))))
@@ -1000,11 +1005,13 @@
   [from to]
   (let [tw (fn [m] (str (.slice m 0 (- (.-length m) 5)) ".threads.wasm"))
         f (tw from) t (tw to)
-        fnm (str (.slice f 0 (- (.-length f) 5)) ".names") tnm (str (.slice t 0 (- (.-length t) 5)) ".names")]
+        beside (fn [m x] (str (.slice m 0 (- (.-length m) 5)) x))
+        fnm (beside f ".names") tnm (beside t ".names")]
     (if (and (fs/file? f) (fs/file? (str f ".tcb.json")))
       (when-not (= f t)
         (when (fs/move-file f t) (fs/move-file (str f ".tcb.json") (str t ".tcb.json")))
-        (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm)))
+        (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm))
+        (when (fs/file? (beside f ".run")) (fs/move-file (beside f ".run") (beside t ".run"))))   ; VS_LINK_CORE=1
       (do (fs/unlink t) (fs/unlink (str t ".tcb.json")) (fs/unlink tnm)))))
 
 ;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
@@ -1638,6 +1645,21 @@
       (landed-image ctx)
       (let [c (session-image-box ctx)]
         (when (and (fs/file? (str c "/byform.wasm")) (fs/file? (str c "/byform.symtab"))) (str c "/byform.wasm")))))
+
+(defn run-core
+  "THE READY-MADE CORE a program is started on from its records (vs.main.run): {:wasm its module, :lines its run list's
+   (vs.toolchain.records run-lines)} — VS_RUN_CORE's module; else the one landed beside the pair,
+   <pair dir>/valuescript-run.wasm (`vs build --run-core`), when its .key names this pair and records tree, as the dev
+   image's does. Its list stands beside it under .run. nil when there is none"
+  [ctx]
+  (let [beside (fn [m x] (path ctx (str (.slice m 0 (- (.-length m) 5)) x)))
+        landed (str (fs/dirname (artifact ctx)) "/valuescript-run.wasm")
+        m (or (env ctx "VS_RUN_CORE")
+              (when (= (str/trim (or (fs/read-text (beside landed ".key")) ""))
+                       (str (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev")))
+                landed))
+        t (when (and m (fs/file? (path ctx m))) (fs/read-text (beside m ".run")))]
+    (when t {:wasm (path ctx m) :lines (vec (remove (fn [l] (= l "")) (lines-of t)))})))
 
 (defn session-image-link!
   "macro_image_link, natively: with no VS_CLI_SESSION_IMAGE and no image landed beside the pair or in this box's cache,

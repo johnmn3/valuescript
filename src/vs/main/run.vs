@@ -54,7 +54,15 @@
 ;; (<cache>/vs/run-records/<image key>/<the file's path>/records, the corpus's layout: vs.toolchain.records), split
 ;; against the source by the records rules (vs.toolchain.session partition-set: a span gone, a stamp older); a changed
 ;; or new definition is compiled by a harvest session (`lazy macros library`, the fresh records installed so only what
-;; changed compiles) and written in. Then the program compiles as THE SESSION compiles it (build.vs compile-session)
+;; changed compiles) and written in.
+;; THE RECORDS' RUN (2026-12-27): where the ready-made core stands (build.vs run-core), the program is then started from
+;; those records as they are: the native engine is handed the run list — every definition of the served stream and of the
+;; program that the core does not hold, in load order (vs.toolchain.records run-list) — builds the objects it lacks
+;; (vs-aot --records) and starts the core with them (vs-embed-native mesh --records). Nothing is linked, and a file that
+;; did not change is no request of the harvest's session: its records are installed in load order, each doing what its
+;; own compile did (bundle :loads). A program whose records are not whole says so and is linked, as below, as is one of
+;; another core, or where no ready-made core stands.
+;; THE LINK: the program compiles as THE SESSION compiles it (build.vs compile-session)
 ;; with its fresh definitions installed first (:inst-bundle) — each answers its C row from the session's cache, only the
 ;; rest compiles — and its dump is linked once, as the mesh's threads module (:mesh-only), and run on a thread a core
 ;; (mesh-exec). No whole-program key: a definition is reused by its own span and dependencies, nothing else.
@@ -79,76 +87,180 @@
   (h/proc-run (vec (concat (b/embedder-argv ctx) ["--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
               {:in :text :in-text stream :out :capture :err :capture}))
 
+(defn- lost-lines
+  "the lines of a records write's report that say a unit has no record: placed at no form, unnamed, refused"
+  [report]
+  (filterv (fn [l] (some (fn [h] (str/starts-with? l h)) ["RECORDS-UNPLACED " "RECORDS-SKIPPED " "RECORDS-REFUSED "])) (str/split-lines report)))
+
+(defn- lines-of-files
+  "the file f's lines but those of the sources in gone (each line `<word> <source>`), then more; written back, or removed
+   when none is left"
+  [f gone more]
+  (when (or (seq gone) (seq more))
+   (let [ls (vec (concat (remove (fn [l] (or (= l "") (contains? gone (subs l (inc (.indexOf l " ")))))) (str/split-lines (or (fs/read-text f) ""))) more))]
+    (if (seq ls)
+      (when (fs/write-file (str f ".tmp") (str (str/join "\n" ls) "\n")) (fs/rename (str f ".tmp") f))
+      (fs/unlink f)))))
+
+(defn- inc-bundle!
+  "the records bundle of names, for the session image img, kept in rd by what it holds (ses/bundle-key) -> its file. loads:
+   whole files' records in their own order, each to do what its compile did (records/bundle :loads); else fn definitions
+   alone, deps first"
+  [rd lay rec img infos names loads]
+  (let [f (str rd "/bundle-" (.slice (ses/bundle-key (if loads "vs-run-loads 1" "vs-run-incremental 1") infos names) 0 16) ".vsrb")]
+    (when-not (fs/file? f)
+      (let [tmp (str f ".tmp-" (fs/unique))]
+        (with-out-str (records/bundle lay rec tmp tmp names
+                                      (cond-> {:templates (ses/builder-templates? img) :keep-drophc true} loads (assoc :keep-order true :loads true))))
+        (fs/rename tmp f)))
+    f))
+
+(defn- type-bundle!
+  "the tree's type table alone as a bundle (records/bundle :types), or nil for an image that reads none"
+  [w lay rec img]
+  (when (ses/builder-types? img)
+    (let [f (str w "/types.vsrb")]
+      (with-out-str (records/bundle lay rec f f [] {:types true :type-limit (ses/type-limit img)}))
+      f)))
+
+(defn- inc-steps
+  "the harvest's steps (ses/run-requests) over files ({:logical :nsf} …, the program last), of which those named in
+   changed are loaded and any other stands as its records: a run of these is one bundle, in load order (names: source ->
+   its records' names, records/program-run); a changed file's fresh fns are installed before it. The files past the last
+   changed one are no part of the harvest"
+  [rd lay rec img p files changed names]
+  (let [fns (group-by (fn [n] (:source (:record (get (:infos p) n)))) (inc-defs p))
+        files (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files)))]
+    (loop [fs files out []]
+      (if (empty? fs)
+        out
+        (let [l (:logical (first fs))]
+          (if (contains? changed l)
+            (recur (rest fs) (cond-> out (seq (get fns l)) (conj [:inst (inc-bundle! rd lay rec img (:infos p) (get fns l) false)])
+                                     true (conj [:file l (:nsf (first fs)) l])))
+            (let [[same more] (split-with (fn [f] (not (contains? changed (:logical f)))) fs)
+                  ns (vec (mapcat (fn [f] (get names (:logical f))) same))]
+              (recur more (if (seq ns) (conj out [:inst (inc-bundle! rd lay rec img (:infos p) ns true)]) out)))))))))
+
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
    its dump the whole program (the caller links it, build.vs session-link!, and removes it), or true when the dump is no
-   program's (an X row of stages 0-3: the run session compiles it); false when the
+   whole program's (a file stood as its records, or an X row of stages 0-3: the run session compiles it); false when the
    harvest session refused a form (the run session then compiles the file whole and reports it), the refusal written
    to <rec>/../harvest.refused (its E rows, unanswered requests, the session's exit and the tail of its stderr, or
-   what threw). `files` [[logical
-   nsf] …] in load order: the program's libraries (THE INCREMENTAL RUN's :lib-pieces) and the program last; each is
-   loaded after its ns form, the earlier ones' fresh definitions installed first, and before them the served stream's
-   bundle `eve` (its eve.vsrb, or nil) as the compile installs it (build.vs compile-session). Under `--long-overflow
-   throw` (the context's :long-overflow) the harvest session is launched in the mode — the word `ovfthrow` among its
-   launch words (build.vs ovf-words) — and each record written says so (`overflow throw`)"
-  [ctx img key lay rec files p eve]
-  (let [w (str (fs/dirname rec) "/work") dumped (str (fs/dirname rec) "/dumped")]
+   what threw). `steps` (inc-steps) are the bundles installed and the files loaded, in load order; before them the served
+   stream's bundle `eve` (its eve.vsrb, or nil) as the compile installs it (build.vs compile-session) and the tree's type
+   table. whole?: every file of the program is loaded. Under `--long-overflow throw` (the context's :long-overflow) the
+   harvest session is launched in the mode — the word `ovfthrow` among its launch words (build.vs ovf-words) — and each
+   record written says so (`overflow throw`).
+   Kept beside the records: <rec>/../empty, the forms that made no code (`<digest> <source>`), and
+   <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
+   program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
+   discarded with the rest of its report, 102 of usermanager's 144 files among them"
+  [ctx img key lay rec steps eve whole?]
+  (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")]
     (fs/rm-rf w)
     (fs/rm-rf dumped)
     (fs/mkdirs w)
     (try
-      (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
-      (doseq [[logical _] files] (fs/copy-file (str lay "/" logical) (str w "/" logical)))
+      (let [used (set (keep (fn [[op f]] (when (= op :inst) (fs/basename f))) steps))]
+        (doseq [o (or (fs/list-names rd) [])] (when (and (str/starts-with? o "bundle-") (not (contains? used o))) (fs/rm-rf (str rd "/" o)))))
+      (doseq [[op f] steps] (when (= op :file) (fs/copy-file (str lay "/" f) (str w "/" f))))
       (let [ovf (b/ovf-words ctx)
-            [stream mapping reqs] (ses/harvest-requests (mapv (fn [[logical nsf]] [logical nsf logical]) files))
-            ;; the served stream's bundle first (id 0), as the compile's session installs it ahead of the program's
-            [stream reqs] (if (and eve (fs/copy-file eve (str w "/eve.vsrb")))
-                            [(str (ses/request "inst" 0 "eve.vsrb") stream) (into [["inst" 0]] reqs)]
-                            [stream reqs])
+            ;; the served stream's bundle first, as the compile's session installs it ahead of the program's
+            pre (concat (when (and eve (fs/copy-file eve (str w "/eve.vsrb"))) [[:inst "eve.vsrb"]])
+                        (when-let [t (type-bundle! w lay rec img)] [[:inst (fs/basename t)]]))
+            steps (vec (concat pre (map (fn [[op f & more :as s]]
+                                          (if (= op :inst) (do (fs/copy-file f (str w "/" (fs/basename f))) [:inst (fs/basename f)]) s))
+                                        steps)))
             ;; `lazy` with an `emit` before the dump, as the compile's session runs (build.vs compile-session) and a
             ;; mint does: without them a library's form compiled against a closure the session had not yet emitted.
             ;; MEASURED (2026-12-19 10:30 AM ET, usermanager's 143 libraries): `macros library` answered E rows
             ;; `E 25 … clo-a92dc7ba3a65ee5f` at javax/crypto/Cipher's load and the harvest was refused; the same
             ;; stream under `lazy macros library` with the emit answered none
-            did (second (last reqs))
-            stream (str (subs stream 0 (- (count stream) (count (ses/request "dump" did ""))))
-                        (ses/request "emit" did "") (ses/request "dump" (inc did) ""))
-            reqs (conj (pop reqs) ["emit" did] ["dump" (inc did)])
+            {:keys [stream mapping reqs insts]} (ses/run-requests steps)
             r (inc-session! ctx img w (into ["lazy" "macros" "library"] ovf) stream)
-            {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
-            rows (if (= ["inst" 0] (first reqs)) (vec (rest rows)) rows)]
+            {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)]
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
-          (do (fs/write-file (str (fs/dirname rec) "/harvest.refused")
+          (do (fs/write-file (str rd "/harvest.refused")
                              (str (if missing (str "unanswered requests: " (pr-str missing) "\n") "")
                                   (str/join "\n" (ses/e-rows (vec (apply concat rows)))) "\n"
                                   "session exit " (:exit r) (if (:signal r) (str " signal " (:signal r)) "") "\n"
                                   (let [e (or (:err r) "")] (subs e (max 0 (- (count e) 4000))))))
               false)
-          (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
-              ;; a unit the writer could place at no form has no record: the records do not hold the whole program, so it is
-              ;; said, and kept beside them for a launch that would load them alone. MEASURED before (2026-12-26): the
-              ;; writer's lines were discarded with the rest of its report, 102 of usermanager's 144 files among them
-              (let [un (filterv (fn [l] (str/starts-with? l "RECORDS-UNPLACED "))
-                                (str/split-lines
-                                 (with-out-str (records/write lay w (str w "/harvest.rows") rec
-                                                              (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
-                                                              nil))))
-                    uf (str (fs/dirname rec) "/harvest.unplaced")]
-                (if (seq un)
-                  (do (fs/write-file uf (str (str/join "\n" un) "\n"))
-                      (b/err! ctx (str (str/join "\n" un) "\n")))
-                  (fs/unlink uf)))
+          (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat rows)) "\n"))
+              (let [report (with-out-str (records/write lay w (str w "/harvest.rows") rec
+                                                        (cond-> (into (conj mapping (str "--minter=" key) "--load") (map (fn [i] (str "--inst=" i)) insts))
+                                                          (seq ovf) (conj "--overflow=throw"))
+                                                        nil))
+                    lost (lost-lines report)
+                    loaded (set (keep (fn [[op f]] (when (= op :file) f)) steps))
+                    none (keep (fn [l] (when (str/starts-with? l "RECORDS-EMPTY ") (subs l 14))) (str/split-lines report))]
+                (lines-of-files (str rd "/empty") loaded none)
+                (if (seq lost)
+                  (do (fs/write-file (str rd "/harvest.unplaced") (str (str/join "\n" lost) "\n"))
+                      (b/err! ctx (str (str/join "\n" lost) "\n")))
+                  (fs/unlink (str rd "/harvest.unplaced"))))
               (with-out-str (records/stamps lay rec))
-              (fs/unlink (str (fs/dirname rec) "/harvest.refused"))
-              (if (and (pos? (or (fs/size (str w "/p.rec")) 0))
+              (fs/unlink (str rd "/harvest.refused"))
+              (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
                        (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
                        (fs/rename w dumped))
                 dumped
                 true))))
       (catch :default e
-        (fs/write-file (str (fs/dirname rec) "/harvest.refused") (str "threw: " (ex-message e) "\n"))
+        (fs/write-file (str rd "/harvest.refused") (str "threw: " (ex-message e) "\n"))
         false)
       (finally (fs/rm-rf w)))))
+
+(def ^:private silent-heads
+  "the heads whose forms make no code whatever the files before them say"
+  #{"ns" "comment" "declare" "require" "use" "refer" "refer-clojure" "alias" "import" "in-ns" "set!" "quote" "var" "fn" "gen-class"})
+
+(defn- silent-by-macro?
+  "may form f, which made no code, make some once a file before it changes: a call of anything but silent-heads, or a
+   reader conditional with a branch this dialect takes"
+  [f]
+  (let [f (str/triml f)]
+    (cond (str/starts-with? f "#?") (or (str/includes? f ":clj ") (str/includes? f ":clj\n") (str/includes? f ":default"))
+          (str/starts-with? f "(") (let [n (.-length f)
+                                         e (loop [i 1] (if (and (< i n) (not (contains? #{32 9 10 13 12 40 41} (.charCodeAt f i)))) (recur (inc i)) i))]
+                                     (not (contains? silent-heads (.slice f 1 e))))
+          :else false)))
+
+(defn- changed-files
+  "the logical names of files ({:logical :forms} …, in load order) a harvest is to load: one with a stale record (of
+   partition p), one with a form its records do not hold (run: records/program-run's), and, past the first of these, one
+   with a form that made no code and may now (empty: the digests of such forms)"
+  [files p run empty]
+  (let [moved (into (set (map (fn [n] (:source (:record (get (:infos p) n)))) (:stale p))) (map first (:missing run)))]
+    (loop [fs files out #{}]
+      (if (empty? fs)
+        out
+        (let [{:keys [logical forms]} (first fs)]
+          (recur (rest fs)
+                 (if (or (contains? moved logical)
+                         (and (seq out) (some (fn [f] (and (silent-by-macro? f) (contains? empty (ses/sha f)))) forms)))
+                   (conj out logical)
+                   out)))))))
+
+(defn- run-list!
+  "the program's run list made ready: its records' lines and the served stream's (parts, records/run-list) less the ready-
+   made core's, the objects it lacks built and no other (vs-aot --records) -> {:run its file, :core the core's module}, or
+   nil when the core holds what the program does not (a program of another core)"
+  [ctx rd core parts]
+  (when-let [text (records/run-list parts (:lines core))]
+    (let [f (str rd "/program.run") tmp (str f "." (fs/unique))]
+      (when-not (fs/write-file (str tmp ".list") text) (die (str "run: cannot write " tmp ".list") 74))
+      (let [r (h/proc-run [(b/aot ctx) "--records" (str tmp ".list") tmp] {:in :null :out :capture :err :capture})]
+        (fs/unlink (str tmp ".list"))
+        (when-not (and (= 0 (:exit r)) (fs/rename tmp f))
+          (fs/unlink tmp)
+          (die (str (:out r) (:err r) "vs: the program's records make no native code (vs-aot --records, exit " (:exit r) ")") (if (= 0 (:exit r)) 74 (:exit r)))))
+      {:run f :core (:wasm core)})))
+
+(defn- run-objects "the native objects a run list names" [f]
+  (keep (fn [l] (when (str/starts-with? l "objects ") (subs l 8))) (str/split-lines (or (fs/read-text f) ""))))
 
 ;; THE LAUNCH: a program whose kept link stands runs it, deciding nothing. Composing the libraries, choosing the stream
 ;; and keying the link over every form are the compile's decisions; a launch whose inputs are the ones the kept link
@@ -179,7 +291,7 @@
     (str (b/cache-home ctx) "/vs/run-launch/"
          (if (and at (not (:report ctx)) (= w (str workers)) (= f abs))
            at
-           (.slice (ses/sha (str "vs-run-launch 2\n" abs "\n" workers "\n" (:vsroot ctx) "\n" (str/join "\n" e))) 0 16)))))
+           (.slice (ses/sha (str "vs-run-launch 3\n" abs "\n" workers "\n" (:vsroot ctx) "\n" (str/join "\n" e))) 0 16)))))
 
 (defn- dir-sig
   "a source folder's signature: the names a require can find in it, its folders' and its source files' (aot/vs.c
@@ -211,43 +323,54 @@
                            rels)))))
 
 (defn- launch-put!
-  "THE LAUNCH's record written: the kept link `ldir` (its `stem`, the records `rec` and sources `lay` its trap map
-   reads), the stat signature of every input and of the threads module (`f`; `-` for one that is not there, so a file
-   that appears is noticed), and that of each folder an input's name was looked up in (`d`, dir-sig: found-dirs)"
-  [lf ldir stem rec lay inputs dirs]
-  (let [tw (str ldir "/" stem ".threads.wasm")
-        files (distinct (concat inputs [tw]))
-        t (str "vs-run-launch 2\ndir " ldir "\nstem " stem "\nrec " rec "\nlay " lay "\n"
+  "THE LAUNCH's record written: how the program starts — from its records (run-list!'s {:run :core}), or the kept link
+   {:dir :stem :rec :lay} (the records and sources its trap map reads) — the stat signature of every input and of what
+   is started: the run list, the core and the objects, or the threads module (`f`; `-` for one that is not there, so a
+   file that appears is noticed), and that of each folder an input's name was looked up in (`d`, dir-sig: found-dirs)"
+  [lf {:keys [run core dir stem rec lay]} inputs dirs]
+  (let [files (distinct (concat inputs (if run (into [run core] (run-objects run)) [(str dir "/" stem ".threads.wasm")])))
+        t (str "vs-run-launch 3\n" (if run (str "run " run "\ncore " core "\n") (str "dir " dir "\nstem " stem "\nrec " rec "\nlay " lay "\n"))
                (str/join "\n" (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) files)) "\n"
                (str/join "\n" (map (fn [p] (str "d " (dir-sig p) " " p)) (distinct (concat (map fs/dirname inputs) dirs)))) "\n")]
     (fs/mkdirs (fs/dirname lf))
     (when (fs/write-file (str lf ".tmp") t) (fs/rename (str lf ".tmp") lf))))
 
 (defn- launch-hit
-  "THE LAUNCH's record at `lf` when every file it names has the stat signature it recorded -> {:dir :stem :rec :lay}"
+  "THE LAUNCH's record at `lf` when every file it names has the stat signature it recorded -> {:run :core}, or
+   {:dir :stem :rec :lay}"
   [lf]
   (when-let [t (fs/read-text lf)]
     (let [ls (str/split-lines t)
           kv (fn [k] (some (fn [l] (when (str/starts-with? l (str k " ")) (subs l (inc (count k))))) ls))
           fl (filter (fn [l] (or (str/starts-with? l "f ") (str/starts-with? l "d "))) ls)]
-      (when (and (= (first ls) "vs-run-launch 2") (seq fl) (kv "dir") (kv "stem")
+      (when (and (= (first ls) "vs-run-launch 3") (seq fl) (or (and (kv "run") (kv "core")) (and (kv "dir") (kv "stem")))
                  (every? (fn [l] (let [r (subs l 2) i (.indexOf r " ")]
                                    (and (pos? i) (= (subs r 0 i) (let [p (subs r (inc i))]
                                                              (if (str/starts-with? l "d ") (dir-sig p) (or (fs/stat-sig p) "-")))))))
                          fl))
-        {:dir (kv "dir") :stem (kv "stem") :rec (kv "rec") :lay (kv "lay")}))))
+        {:run (kv "run") :core (kv "core") :dir (kv "dir") :stem (kv "stem") :rec (kv "rec") :lay (kv "lay")}))))
 
 (declare trap-frames)
 
+(defn- run-exec
+  "the program started as `how` says (launch-put!): the ready-made core with its run list, or its kept link"
+  [ctx {:keys [run core dir stem rec lay]} workers args capture]
+  (if run
+    (mesh-exec (assoc ctx :records run) core nil workers args capture)
+    (mesh-exec ctx (str dir "/" stem ".threads.wasm") (str dir "/" stem ".threads.names") workers args capture
+               (fn [] (b/mesh-link-map (assoc ctx :map-records rec :map-vsroot lay) dir stem)))))
+
 (defn- launch-trapped
   "THE LAUNCH's trap: the kept link `h` ran from the launcher (aot/vs.c run_fast) and left a wasm backtrace. `tr` is its
-   exit code and the file its stderr is kept in: the link's map attached and the frames printed, as mesh-exec does"
+   exit code and the file its stderr is kept in: the link's map attached and the frames printed, as mesh-exec does. A
+   records' run has no map, and its backtrace already names each function"
   [ctx h tr]
   (let [i (.indexOf tr " ")
         ef (subs tr (inc i))
         p (str (:dir h) "/" (:stem h) ".threads")]
-    (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h))
-    (trap-frames ctx (str p ".wasm") ef (str p ".names"))
+    (when-not (:run h)
+      (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h))
+      (trap-frames ctx (str p ".wasm") ef (str p ".names")))
     {:exit (parse-long (subs tr 0 i)) :out ""}))
 
 (defn- launch-run
@@ -259,9 +382,7 @@
       (when-let [h (launch-hit (launch-file ctx abs workers))]
         (if-let [tr (env ctx "VSRUN_TRAPPED")]
           (launch-trapped ctx h tr)
-        (mesh-exec ctx (str (:dir h) "/" (:stem h) ".threads.wasm") (str (:dir h) "/" (:stem h) ".threads.names")
-                   workers args capture
-                   (fn [] (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h)))))))))
+          (run-exec ctx h workers args capture))))))
 
 (defn program-text
   "the program `abs` as THE INCREMENTAL RUN harvests and compiles it: as the compose reads it, on THE DEFAULT CORE with
@@ -384,7 +505,9 @@
             ;; was). A session serves an installed record by its form's span, whatever mode compiled it, so the two
             ;; modes' records must never share a tree; partition-set also reads each record's own `overflow` line
             long-overflow (when (= "throw" (:long-overflow ctx)) "throw")
-            key (.slice (ses/sha (str img "\n" (fs/stat-sig img) (if long-overflow "\nlong-overflow throw" ""))) 0 16)
+            key (.slice (ses/sha (str img "\n" (fs/stat-sig img) (if long-overflow "\nlong-overflow throw" "")
+                                      ;; a record written before it said what its load was is no part of this tree
+                                      "\nrecords 2")) 0 16)
             rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))
             lay (str rd "/src")
             rec (str rd "/records")
@@ -393,18 +516,33 @@
             _ (fs/mkdirs rec)
             _ (when-not (= raw (fs/read-text (str lay "/" logical))) (fs/write-file (str lay "/" logical) raw))
             _ (doseq [l libs] (when-not (= (:text l) (fs/read-text (str lay "/" (:logical l)))) (fs/write-file (str lay "/" (:logical l)) (:text l))))
-            part (fn [] (ses/partition-set rec lay (conj (vec (remove (fn [n] (= n nsn)) lib-ns)) nsn) rd true (or long-overflow "wrap")))
+            ;; every file in load order, the program last
+            units (conj libs {:logical logical :text raw :nsf nsf :forms forms})
+            named (set (map :logical units))
+            ;; the tree as it stands: its records split by the source (a definition of a file this program no longer reads is
+            ;; none of its own), and what they hold of the program
+            part (fn []
+                   (let [p (ses/partition-set rec lay (conj (vec (remove (fn [n] (= n nsn)) lib-ns)) nsn) rd true (or long-overflow "wrap") true)
+                         own? (fn [n] (contains? named (:source (:record (get (:infos p) n)))))]
+                     (assoc p :fresh (filterv own? (:fresh p)) :stale (filterv own? (:stale p)))))
+            none (fn [] (set (keep (fn [l] (let [i (.indexOf l " ")] (when (pos? i) (subs l 0 i)))) (str/split-lines (or (fs/read-text (str rd "/empty")) "")))))
+            held (fn [] (records/program-run rec (mapv (fn [u] [(:logical u) (:text u)]) units) (none)))
+            core (when (every? :nsf libs) (b/run-core ctx))
             ;; A PROGRAM NO SESSION HOLDS (below): its records are not read — the whole compile links it from source
             unfit (str rd "/session.unfit")
             unfit? (fs/file? unfit)
             _ (when-not unfit?
-                (meaning-check! ctx rd rec (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
-                                                 {:logical logical :ns nsn :forms forms})))
+                (lines-of-files (str rd "/empty") (set
+              (meaning-check! ctx rd rec (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
+                                                 {:logical logical :ns nsn :forms forms}))) nil))
             p0 (when-not unfit? (part))
-            spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
-                             (:fresh p0)))
-            need? (or (seq (:stale p0))
-                      (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) (concat (mapcat :forms libs) forms)))
+            h0 (when p0 (held))
+            changed (when p0 (changed-files units p0 h0 (none)))
+            ;; a program its records did not hold after a harvest of these very texts is not harvested for it again
+            texts (delay (ses/sha (str/join "\n" (map (fn [u] (ses/sha (:text u))) units))))
+            partial (str rd "/partial")
+            partial? (and (seq changed) (= (fs/read-text partial) @texts))
+            need? (and (seq changed) (not partial?))
             stem (fs/stem logical)
             ;; THE LINKED PROGRAM, reused: the link is a function of the fresh records it installs (bkey), each definition
             ;; no installed record holds (its own content: a value definition, or one the harvest refused, is compiled by
@@ -439,20 +577,22 @@
             linked (fn [k] (let [d (str rd "/linked-" k) tw (str d "/" stem ".threads.wasm")]
                              (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
             ;; THE LAUNCH's record of a link run or kept (launch-put!): what the next launch checks before deciding
-            launch! (fn [ldir]
+            launch! (fn [how]
                       (let [srcs (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm))]
-                        (launch-put! (launch-file ctx0 abs workers) ldir stem rec lay
+                        (launch-put! (launch-file ctx0 abs workers) how
                                      ;; the working directory's deps.edn names roots (compose.vs project-paths)
                                      (concat [abs img (fs/absolute (:pwd ctx0) "deps.edn")] (when eve [eve])
                                              (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)]) srcs)
                                      (found-dirs (c/lib-roots ctx) srcs))))
-            hit (linked (if unfit? (whole-key) (lkey-of p0)))]
-        (if hit
-          (do (launch! hit)
-          (mesh-exec ctx (str hit "/" stem ".threads.wasm") (str hit "/" stem ".threads.names") workers args capture
-                     (fn [] (b/mesh-link-map (assoc ctx :map-records rec :map-vsroot lay) hit stem))))
-        (let [;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
-            files (when (every? :nsf libs) (conj (mapv (fn [l] [(:logical l) (:nsf l)]) libs) [logical nsf]))
+            link-of (fn [ldir] {:dir ldir :stem stem :rec rec :lay lay})
+            ;; THE RECORDS' RUN of what the tree holds, when it holds the whole program: h is held's
+            stream (when-let [u (env ctx "VS_EVE_STREAM_USE")]
+                     (delay (vec (remove (fn [l] (= l "")) (str/split-lines (or (fs/read-text (str u "/run")) ""))))))
+            start! (fn [h]
+                     (when (and core (empty? (:missing h)) (not (fs/file? (str rd "/harvest.unplaced"))))
+                       (when-let [how (run-list! ctx rd core [[(str (:vsroot ctx) "/records") (when stream @stream)] [rec (:lines h)]])]
+                         (launch! how)
+                         (run-exec ctx how workers args capture))))
             ;; A PROGRAM NO SESSION HOLDS: one whose session ran out of the slab (its harvest, or its compile) is noted in
             ;; session.unfit, and compiled whole (mesh-run, the run THE INCREMENTAL RUN replaces) from then on, its link kept
             ;; as a session's is — so its second launch reuses it. The note lives with the records, under the session
@@ -466,9 +606,6 @@
             slab? (fn [t] (let [t (or t "")]
                             (or (str/includes? t "no memory left in the slab")
                                 (str/includes? t "\nsession exit 120\n") (str/includes? t "\nsession exit 121\n"))))
-            hv (when (and need? files (not unfit?)) (inc-harvest! ctx img key lay rec files p0 eve))
-            _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
-                (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
             keep-link! (fn [ldir]
                          (fn [t stem]
                            (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
@@ -478,47 +615,77 @@
                              (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
                                (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
                              (fs/rename tmp ldir)
-                             (launch! ldir))))
-            whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (str rd "/linked-" (whole-key)))))]
-        (if (fs/file? unfit)
-          (whole!)
-        (let [p (if hv (part) p0)
-            defs (inc-defs p)
-            bkey (bkey-of p)
-            bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
-            dumped (when (string? hv) hv)   ;; the harvest's own dump is this program: no bundle and no second session
-            _ (when (and (seq defs) (not dumped) (not (fs/file? bundle)))
-                (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
-                (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
-                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
-                  (fs/rename tmp bundle)))
-            ldir (str rd "/linked-" (lkey-of p))]
-        (with-scratch ctx "vs-run"
-          (fn [t]
-            (let [src (str t "/" logical)
-                  _ (when-not (fs/write-file src raw) (die (str "run: cannot copy " file " into " t) 1))
-                  cout (atom "") cerr (atom "")
-                  cctx (-> ctx (assoc :inst-bundle (when (seq defs) bundle) :mesh-only true :sink-out cout :sink-err cerr)
-                           (assoc-in [:env "VS_CLI_HOST"] "embed") (assoc-in [:env "VS_CLI_COMPILE"] "session")
-                           (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] abs)
-                           (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] logical))
-                  rc (try (if dumped (b/session-link! cctx dumped src) (b/compile-here cctx src))
-                          (catch :default e
-                            (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))
-                  c {:exit rc :log @cerr}
-                  tw (str t "/" stem ".threads.wasm")]
-              (cond
-                ;; the session ran out of the slab: noted, and this launch compiles the program whole
-                (and (not= 0 (:exit c)) (slab? (:log c)))
-                (do (fs/write-file unfit "the compile's session ran out of the slab\n")
-                    (whole!))
-                (not= 0 (:exit c)) (not-compiled ctx cctx file c)
-                (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
-                (do (b/err! ctx (:log c))
-                    (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
-                :else (do ((keep-link! ldir) t stem)
-                          (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
-                                     (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem))))))))))))))))
+                             (launch! (link-of ldir)))))
+            whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (str rd "/linked-" (whole-key)))))
+            ;; THE LINK of the program over the partition p; dump: the harvest's own dump is this program, so no bundle and no
+            ;; second session
+            link! (fn [p dump]
+              (let [defs (inc-defs p)
+                  bkey (bkey-of p)
+                  bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
+                  _ (when (and (seq defs) (not dump) (not (fs/file? bundle)))
+                      (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
+                      (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
+                        (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
+                        (fs/rename tmp bundle)))
+                  ldir (str rd "/linked-" (lkey-of p))]
+              (with-scratch ctx "vs-run"
+                (fn [t]
+                  (let [src (str t "/" logical)
+                        _ (when-not (fs/write-file src raw) (die (str "run: cannot copy " file " into " t) 1))
+                        cout (atom "") cerr (atom "")
+                        cctx (-> ctx (assoc :inst-bundle (when (seq defs) bundle) :mesh-only true :sink-out cout :sink-err cerr)
+                                 (assoc-in [:env "VS_CLI_HOST"] "embed") (assoc-in [:env "VS_CLI_COMPILE"] "session")
+                                 (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] abs)
+                                 (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] logical))
+                        rc (try (if dump (b/session-link! cctx dump src) (b/compile-here cctx src))
+                                (catch :default e
+                                  (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))
+                        c {:exit rc :log @cerr}
+                        tw (str t "/" stem ".threads.wasm")]
+                    (cond
+                      ;; the session ran out of the slab: noted, and this launch compiles the program whole
+                      (and (not= 0 (:exit c)) (slab? (:log c)))
+                      (do (fs/write-file unfit "the compile's session ran out of the slab\n")
+                          (whole!))
+                      (not= 0 (:exit c)) (not-compiled ctx cctx file c)
+                      (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
+                      (do (b/err! ctx (:log c))
+                          (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
+                      :else (do ((keep-link! ldir) t stem)
+                                (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
+                                           (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem))))))))))
+            hit (when-not (and core (not unfit?) (not partial?)) (linked (if unfit? (whole-key) (lkey-of p0))))]
+        (or
+         (when hit (launch! (link-of hit)) (run-exec ctx (link-of hit) workers args capture))
+         (when (and p0 (empty? changed)) (start! h0))
+         (let [;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
+               files (when (every? :nsf libs) units)
+               ;; without the ready-made core the dump is what is linked, so every file is loaded
+               loaded (if core changed named)
+               hv (when (and need? files (not unfit?))
+                    (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0)) eve (= loaded named)))
+               dump (when (string? hv) hv)
+               _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
+                   (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
+               out? (fs/file? unfit)
+               p (when-not out? (if hv (part) p0))
+               h1 (when (and hv core (not out?)) (held))
+               rest1 (when h1 (changed-files units p h1 (none)))
+               ran (when (and h1 (empty? rest1)) (start! h1))
+               kept (when-not (or out? ran dump) (linked (lkey-of p)))]
+           (when (and core (not out?) (not ran))
+             (when (or h1 (false? hv)) (fs/write-file partial @texts))
+             ;; a refused file is compiled again below, and that compile says what is wrong with it
+             (when-not (false? hv)
+               (b/err! ctx (str "vs: " file " is linked whole: "
+                                (cond (or (seq rest1) partial?) (str "its records do not hold it (" (str/join ", " (take 3 (or (seq rest1) (seq changed)))) ")")
+                                      (fs/file? (str rd "/harvest.unplaced")) (str "a unit of it has no record (" rd "/harvest.unplaced)")
+                                      :else "the ready-made core is not the core it runs on") "\n"))))
+           (cond out? (whole!)
+                 ran (do (fs/unlink partial) (when dump (fs/rm-rf dump)) ran)
+                 kept (do (launch! (link-of kept)) (run-exec ctx (link-of kept) workers args capture))
+                 :else (link! p dump))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"
@@ -980,14 +1147,15 @@
   "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
    `--`. embed (the default) is the native embedder, vs-embed-native mesh (src/engine/aot: vs-embed mesh's
    protocol over the module's native object); wasmtime is the C embedder over wasmtime's C library, src/term/hosts/c/vs-embed
-   mesh (the bash's embed host; the Python host vs-mesh that named it is retired); node is toolchain/wasm-threads/mesh.mjs."
+   mesh (the bash's embed host; the Python host vs-mesh that named it is retired); node is toolchain/wasm-threads/mesh.mjs.
+   The context's :records is a run list the native embedder starts the module with (THE RECORDS' RUN)."
   [ctx host threads workers args]
   (let [tail (if (seq args) (into ["--"] args) [])
         w (str workers)]
     (case host
       "node" (into ["node" (str (:vsroot ctx) "/toolchain/wasm-threads/mesh.mjs") threads "--workers" w] tail)
       "wasmtime" (into [(str (embed-dir ctx) "/vs-embed") "mesh" threads "--workers" w] tail)
-      (into [(native-embedder ctx) "mesh" threads "--workers" w] tail))))
+      (into (into [(native-embedder ctx) "mesh" threads "--workers" w] (when-let [f (:records ctx)] ["--records" f])) tail))))
 
 (defn embed-build!
   "src/term/hosts/c/build --if-stale: true when vs-embed exists and no source beside it (a .c file, `build`) is newer, else
@@ -1060,7 +1228,7 @@
    ;; .tcb.json and .names copied into a fresh <dir>/<n>/ before the run, so the pack can carry its per-file objects
    ;; (vs-aot --pack-objects) — the scratch dir is removed after the run. MEASURED before (C, 2026-12-08 10:29 PM ET):
    ;; a fresh install's `vs run` / `vs <file>` / `vs eval` compiled the whole system (exit 69 under VS_AOT_NO_COMPILE).
-   (when-let [k (env ctx "VS_RUN_KEEP")]
+   (when-let [k (when-not (:records ctx) (env ctx "VS_RUN_KEEP"))]
      (let [d (str k "/" (fs/unique))]
        (fs/mkdirs d)
        ;; and the module the compile validated beside it (<stem>.wasm, build.vs validate-module: its own native build,

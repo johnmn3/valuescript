@@ -217,7 +217,7 @@
 
 (defn rename! "renames file a to b" [a b] (wasi/path-rename a b))
 
-(def provenance ["layout " "load " "minter " "order "])
+(def provenance ["layout " "load " "minter " "of " "order "])
 
 (defn- line-end "the position of the newline ending the line at s, or the text's end" [t s]
   (let [e (find-str t "\n" s)] (if (< e 0) (count t) e)))
@@ -230,7 +230,7 @@
       (if (< i 0) out (recur (inc i) (conj out (inc i)))))))
 
 (defn record-digest
-  "sha256 of a `record` file's bytes with its provenance lines (layout, load, minter, order) left out: the lines between them
+  "sha256 of a `record` file's bytes with its provenance lines (layout, load, minter, of, order) left out: the lines between them
    kept as runs of the text, joined by a newline as bytes.split / join leaves them"
   [raw]
   (let [n (count raw)
@@ -503,13 +503,13 @@
 ;; `overflow throw`: THE OVERFLOW MODE a record was compiled under (type-system unit N; UN-one-number-system.md §2.4a) —
 ;; written only for a `--long-overflow throw` compile (vs.toolchain.records write, --overflow=throw), absent for the
 ;; default. It is a line of the record, not a provenance line, so record-digest and every stamp over it differ by mode.
-(def header-keys {"name" :name "source" :source "span" :span "link" :link "overflow" :overflow})
+(def header-keys {"name" :name "source" :source "span" :span "link" :link "overflow" :overflow "of" :of})
 
 (def header-lines [["name " "\nname " :name] ["source " "\nsource " :source] ["span " "\nspan " :span] ["link " "\nlink " :link]
-                   ["overflow " "\noverflow " :overflow]])
+                   ["overflow " "\noverflow " :overflow] ["of " "\nof " :of]])
 
 (defn read-record-header
-  "{name source span link overflow} of a record's text, from its header lines (the last line of a key wins; a value is
+  "{name source span link overflow of} of a record's text, from its header lines (the last line of a key wins; a value is
    the line's second space-separated field; :overflow nil for a record of the default mode). A record cut only at
    newlines is read at the keys' own lines"
   [raw]
@@ -519,14 +519,14 @@
                 r
                 (let [parts (split-on line 32) kw (get header-keys (first parts))]
                   (if (and (>= (count parts) 2) kw) (assoc r kw (second parts)) r))))
-            {:name nil :source nil :span nil :link nil :overflow nil} (line-breaks raw))
+            {:name nil :source nil :span nil :link nil :overflow nil :of nil} (line-breaks raw))
     (reduce (fn [r [k nk kw]]
               (let [ss (lines-starting raw k nk)]
                 (if (empty? ss)
                   r
                   (let [p (+ (peek ss) (count k)) e (line-end raw p) sp (find-str raw " " p)]
                     (assoc r kw (subs raw p (if (and (>= sp 0) (< sp e)) sp e)))))))
-            {:name nil :source nil :span nil :link nil :overflow nil} header-lines)))
+            {:name nil :source nil :span nil :link nil :overflow nil :of nil} header-lines)))
 
 (defn collect
   "[names-in-order {name {:dir :record :record-sha :stamps :value?}}] for every record under the namespaces (:stamps the
@@ -582,7 +582,8 @@
    mode: THE OVERFLOW MODE the set is read for, \"wrap\" (the default, and the five-argument call's) or \"throw\" — a
    record compiled under the other mode (its `overflow ` line: header-keys) is stale, whatever its span and stamps.
    own?: the tree is a program's own (vs run): a drop-hc record is one of its definitions as any other is, not a member the
-   built-in core serves in its place, so there is no builtin. MEASURED before (2026-12-27): 393 records of the kept
+   built-in core serves in its place, so there is no builtin; and a body with no span of its own (a protocol's method, a
+   lifted closure) stands while the form it came from does (its `of ` line). MEASURED before (2026-12-27): 393 records of the kept
    programs were never fresh, so each launch of those compiled them again"
   ([root vsdir namespaces cache closure?] (partition-set root vsdir namespaces cache closure? "wrap"))
   ([root vsdir namespaces cache closure? mode] (partition-set root vsdir namespaces cache closure? mode false))
@@ -590,6 +591,7 @@
   (let [[order infos] (collect root namespaces)
         builtin? (fn [n] (and (not own?) (= (:link (:record (get infos n))) "drop-hc")))
         checked (remove builtin? order)
+        at-of (fn [r] (or (:span r) (when own? (or (:of r) "sha256:-"))))   ;; the form a record comes from
         builtin (set (filter builtin? order))
         parts (reduce (fn [m n] (reduce (fn [m f] (if (contains? m f) m (assoc m f (stamp-parts f)))) m (:stamps (get infos n))))
                       {} order)
@@ -597,7 +599,7 @@
         memo (atom own)
         cur (reduce (fn [m [dep _]] (if (contains? m dep) m (assoc m dep (stamp-digest root dep memo)))) own (vals parts))
         sources (reduce (fn [m n] (let [r (:record (get infos n))]
-                                    (if (and (:span r) (not (contains? m (:source r))))
+                                    (if (and (at-of r) (not (contains? m (:source r))))
                                       (assoc m (:source r) (source-digests vsdir cache (:source r)))
                                       m)))
                         {} checked)
@@ -607,10 +609,10 @@
                      bad (when (not= (or (:overflow r) "wrap") mode)
                            (str "overflow " (or (:overflow r) "wrap") ": compiled under the other --long-overflow mode"))
                      bad (or bad
-                             (when (:span r)
+                             (when (at-of r)
                                (let [dig (get sources (:source r))]
                                  (cond (nil? dig) "source file gone"
-                                       (not (contains? dig (span-digest (:span r)))) "span not in source (source moved)"))))
+                                       (not (contains? dig (span-digest (at-of r)))) "span not in source (source moved)"))))
                      bad (or bad
                              (some (fn [f]
                                      (let [[dep d12] (get parts f) c (get cur dep)]
@@ -753,6 +755,21 @@
                (conj out (request "eval" rid ns) (request "load" (inc rid) base))
                (conj mapping (str (inc rid) "=" logical ":" base))
                (conj reqs ["eval" rid] ["load" (inc rid)]))))))
+
+(defn run-requests
+  "{:stream :mapping :reqs :insts} of a program's harvest (vs.main.run): steps in load order, [:inst bundle-file] or
+   [:file base ns-form logical], each file an `eval` of its ns form and a `load`; then `emit` and `dump`. :insts the
+   requests that install past the first load (records write's `--inst=`)"
+  [steps]
+  (loop [ss steps rid 1 out [] mapping [] reqs [] insts []]
+    (if (empty? ss)
+      {:stream (b/join-bytes (conj out (request "emit" rid "") (request "dump" (inc rid) ""))) :mapping mapping
+       :reqs (conj reqs ["emit" rid] ["dump" (inc rid)]) :insts insts}
+      (let [[op base ns logical] (first ss)]
+        (if (= op :inst)
+          (recur (rest ss) (inc rid) (conj out (request "inst" rid base)) mapping (conj reqs ["inst" rid]) (if (seq mapping) (conj insts rid) insts))
+          (recur (rest ss) (+ rid 2) (conj out (request "eval" rid ns) (request "load" (inc rid) base))
+                 (conj mapping (str (inc rid) "=" logical ":" base)) (conj reqs ["eval" rid] ["load" (inc rid)]) insts))))))
 
 (defn- ascii-lstrip "bytes.lstrip(): t past its leading ASCII whitespace" [t]
   (let [n (count t)

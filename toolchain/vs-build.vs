@@ -1678,6 +1678,35 @@
                 (do (say "dev image native build in " (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/dev-native.log)") true)
                 (do (say "dev image native build FAILED, exit " rc " (" w "/dev-native.log)") false)))))))
 
+(defn- run-core!
+  "THE READY-MADE CORE beside the installed pair (docs/architecture.md; vs.main.build run-core), what `vs run` starts a
+   program's records on: the default core's own stream — an empty program's — linked by the pair as the mesh's module
+   whose members ask for later definitions (VS_LINK_CORE), shipped as valuescript-run.wasm + .run (its run list) + .key
+   (the dev image's rule: <pair sha16>-<HEAD:records id16>) in k, and built natively into this box's cache, as the dev
+   image is, for no launch to build -> true when shipped. Refused while the records tree has uncommitted changes"
+  [tree w work k]
+  (let [out (fn [a] (trimmed (or (:out (host/proc-run a {:out :capture :err :null})) "")))
+        rid (let [o (out ["git" "-C" tree "rev-parse" "HEAD:records"])] (.slice o 0 (min 16 (.-length o))))
+        key (str (.slice (sha-file (str k "/valuescript.wasm")) 0 16) "-" (if (= rid "") "norev" rid))
+        src (str work "/core.vs") m (str work "/core.wasm") tw (str work "/core.threads.wasm")]
+    (file/write-file src "(ns user)\n")
+    (cond (not= "" (out ["git" "-C" tree "status" "--porcelain" "--" "records"]))
+          (do (say "run core: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --run-core") false)
+          (not (and (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" m] {:cwd tree :env {"VS_LINK_MESH" "1" "VS_LINK_CORE" "1" "VS_COMPILE_CACHE" "0"}}
+                                   (str w "/run-core.log")))
+                    (exists? tw) (exists? (str work "/core.threads.run"))))
+          (do (say "run core link FAILED (" w "/run-core.log)") false)
+          :else
+          (let [to (str k "/valuescript-run")]
+            (doseq [[f t] [[tw (str to ".wasm")] [(str tw ".tcb.json") (str to ".wasm.tcb.json")] [(str work "/core.threads.run") (str to ".run")]]]
+              (file/write-file t (file/read-file f)))
+            (file/write-file (str to ".key") (str key "\n"))
+            (say "run core " (.slice (sha-file (str to ".wasm")) 0 16) " beside the pair, key " key)
+            (let [t0 (System/currentTimeMillis)
+                  rc (run-log! [(str tree "/src/engine/aot/out/vs-aot") "--build" (str to ".wasm")] {:cwd tree} (str w "/run-core-native.log"))]
+              (say "run core native build " (if (= rc 0) "in " "FAILED after ") (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/run-core-native.log)")
+              (= rc 0))))))
+
 (defn- dev-image-child!
   "THE LANDING'S DEV IMAGE, in its own process: `vs build --dev-image <work>` over the committed records (the stream,
    the :redef link, the copies beside the pair and into the cache) -> true on its exit 0. A compiled program frees only
@@ -1689,6 +1718,11 @@
   [tree w link]
   (let [rc (run-log! [(str tree "/bin/vs") "build" "--dev-image" link] {:cwd tree} (str w "/dev-image.log"))]
     (say "dev image (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/dev-image.log")) "")))
+    (= rc 0)))
+
+(defn- run-core-child! "the landing's ready-made core (run-core!), in its own process as the dev image is" [tree w link]
+  (let [rc (run-log! [(str tree "/bin/vs") "build" "--run-core" (str link "/run-core")] {:cwd tree} (str w "/run-core-verb.log"))]
+    (say "run core (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/run-core-verb.log")) "")))
     (= rc 0)))
 
 (defn- land-step!
@@ -1740,6 +1774,7 @@
     ;; THE LANDING'S OWN RECORDS: committed before the dev image, whose key is HEAD:records (land-commit-records!)
     (when (not (land-commit-records! tree w)) (System/exit 1))
     (when (not (dev-image-child! tree w link)) (System/exit 1))
+    (when (not (run-core-child! tree w link)) (System/exit 1))
     ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
     (when (not (restamp! tree w jobs)) (System/exit 1))
     ;; THE DEV IMAGE OF THE RE-STAMPED RECORDS: the re-stamp rewrote the records the first image's key (HEAD:records)
@@ -1749,7 +1784,8 @@
     ;; so the session image was absent and usermanager's first launch linked one (16 min) before its compile
     (when (not= "" (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) "")))
       (when (not (land-commit-records! tree w)) (System/exit 1))
-      (when (not (dev-image-child! tree w link)) (System/exit 1)))
+      (when (not (dev-image-child! tree w link)) (System/exit 1))
+      (when (not (run-core-child! tree w link)) (System/exit 1)))
     (when (nil? tests) (System/exit 0))
     (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
               {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
@@ -1758,22 +1794,28 @@
 
 (defn build
   "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]
-   [--tests <names>] [--dev-image <work>] over the tree. --dev-image alone links only the macro image of the installed
-   pair over the committed records (a landing links it itself, after the install)"
+   [--tests <names>] [--dev-image <work>] [--run-core <work>] over the tree. --dev-image alone links only the macro
+   image of the installed pair over the committed records (a landing links it itself, after the install), and --run-core
+   the ready-made core `vs run` starts records on"
   [tree args]
-  (let [[plan? jobs link land src kernel tests dev]
-        (loop [a args plan? false jobs nil link nil land false src nil kernel false tests nil dev nil]
+  (let [[plan? jobs link land src kernel tests dev core]
+        (loop [a args plan? false jobs nil link nil land false src nil kernel false tests nil dev nil core nil]
           (if (empty? a)
-            [plan? jobs link land src kernel tests dev]
+            [plan? jobs link land src kernel tests dev core]
             (let [x (first a)]
-              (cond (= x "--plan") (recur (rest a) true jobs link land src kernel tests dev)
-                    (= x "--jobs") (recur (drop 2 a) plan? (second a) link land src kernel tests dev)
-                    (= x "--link") (recur (drop 2 a) plan? jobs (second a) land src kernel tests dev)
-                    (= x "--land") (recur (drop 3 a) plan? jobs (second a) true (nth (vec a) 2) kernel tests dev)
-                    (= x "--kernel") (recur (rest a) plan? jobs link land src true tests dev)
-                    (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a) dev)
-                    (= x "--dev-image") (recur (drop 2 a) plan? jobs link land src kernel tests (second a))
+              (cond (= x "--plan") (recur (rest a) true jobs link land src kernel tests dev core)
+                    (= x "--jobs") (recur (drop 2 a) plan? (second a) link land src kernel tests dev core)
+                    (= x "--link") (recur (drop 2 a) plan? jobs (second a) land src kernel tests dev core)
+                    (= x "--land") (recur (drop 3 a) plan? jobs (second a) true (nth (vec a) 2) kernel tests dev core)
+                    (= x "--kernel") (recur (rest a) plan? jobs link land src true tests dev core)
+                    (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a) dev core)
+                    (= x "--dev-image") (recur (drop 2 a) plan? jobs link land src kernel tests (second a) core)
+                    (= x "--run-core") (recur (drop 2 a) plan? jobs link land src kernel tests dev (second a))
                     :else (fail (str "vs-build: unknown argument " x))))))
+        _ (when core
+            (let [w (str tree "/.work/vs-build") d (normpath tree core)]
+              (mkdirs! w) (mkdirs! d)
+              (System/exit (if (run-core! tree w d (str tree "/src/vs/kernel/wasm")) 0 1))))
         _ (when (and dev (nil? link))
             (let [w (str tree "/.work/vs-build") root (str tree "/.work/layout") dl (normpath tree dev)]
               (mkdirs! w) (mkdirs! root) (mkdirs! dl)

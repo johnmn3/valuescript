@@ -195,7 +195,7 @@
 
 ;; ── the record file (records.py read_record, record_digest, parse_minter) ───────────────────────────────────────
 
-(def ^:private provenance ["layout " "load " "minter " "order "])
+(def ^:private provenance ["layout " "load " "minter " "of " "order "])
 
 (defn- provenance-cuts
   "the [start end) ranges record_digest leaves out: each line that starts with a provenance prefix, with the newline
@@ -304,12 +304,13 @@
       (let [s (+ i 8) e (find-bytes raw "\n" s)]
         (subs raw s (if (< e 0) (count raw) e))))))
 
-(defn- record-load
-  "what the session that compiled a record did with its form (its `load ` line, ahead of the modules: record-text): 0
-   nothing, 1 ran it, 2 held its value; nil for a record without the line"
-  [raw]
-  (let [m (find-bytes raw "\nmodule " 0) i (find-bytes raw "\nload " 0)]
-    (when (and (>= i 0) (or (< m 0) (< i m))) (parse-int (subs raw (+ i 6) (line-end raw (+ i 6) (count raw)))))))
+(defn- head-line
+  "the value of a record's head line k, one a tree of vs run alone has (record-text: ahead of the modules), or nil. `load `
+   is what the session that compiled the record did with its form: 0 nothing, 1 ran it, 2 held its value; `of ` the form a
+   body with no span of its own came from, `sha256:<its text's digest>`"
+  [raw k]
+  (let [m (find-bytes raw "\nmodule " 0) i (find-bytes raw (cat* "\n" k) 0)]
+    (when (and (>= i 0) (or (< m 0) (< i m))) (let [a (+ i 1 (count k))] (subs raw a (line-end raw a (count raw)))))))
 
 (defn read-record
   "a record file's text -> {:name :source :span :link :layout :order :mods [{…}] :raw} — line by line by position:
@@ -322,8 +323,9 @@
       (if (>= p n)
         (let [r {:name name :source source :span span :order order :link link :layout layout :mods mods :raw raw :lrange [l0 l1] :lt lt}
               ty (record-type raw (if (< l1 0) 0 l1))
-              ld (record-load raw)
-              r (if (some? ld) (assoc r :load ld) r)]
+              ld (head-line raw "load ") of (head-line raw "of ")
+              r (if (some? ld) (assoc r :load (parse-int ld)) r)
+              r (if (some? of) (assoc r :of of) r)]
           (if (some? ty) (assoc r :type ty) r))
         (let [e (line-end raw p n) c (.charCodeAt raw p)]
           (cond
@@ -345,7 +347,7 @@
             :else (recur (inc e) name source span order link layout mods l0 l1)))))))
 
 (defn- read-head
-  "a record's head lines -> {:name :source :span :order}, read up to its first `module` or `leaf` line (record-text and
+  "a record's head lines -> {:name :source :span :order}, and :of where it has one, read up to its first `module` or `leaf` line (record-text and
    kernel-records write the head first; write's home-of reads every record of the tree for these four)"
   [raw]
   (let [n (count raw)]
@@ -359,6 +361,7 @@
                           (starts? l "source ") (recur (inc e) (assoc h :source (field1 l)))
                           (starts? l "span ") (recur (inc e) (assoc h :span (field1 l)))
                           (starts? l "order ") (recur (inc e) (assoc h :order (parse-int (field1 l))))
+                          (starts? l "of ") (recur (inc e) (assoc h :of (field1 l)))
                           (= l "name") (recur (inc e) (assoc h :name ""))
                           :else (recur (inc e) h)))
                   :else (recur (inc e) h)))))))
@@ -1094,7 +1097,7 @@
    entry per record of the tree with a type line, after the install entries — every record, not only the installed
    ones, so a summary never depends on which records a session installed; type-limit: only texts of at most that many
    bytes (ses/type-limit: a builder whose install cannot hold a longer one); loads: tag 12 after each record that is
-   no fn, what its own compile did with the form (record-load), so the install does the same and runs no other"
+   no fn, what its own compile did with the form (its `load ` line), so the install does the same and runs no other"
   [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types type-limit loads]}]
   (reset! vs-dir vsdir)
   (let [tset (if templates (template-names root) #{})
@@ -1414,60 +1417,6 @@
    reads m--vs-dispatch), so it is published before them"
   [ls]
   (concat (map second (filter first ls)) (map second (remove first ls))))
-
-(defn program-run
-  "the run list of a program's own records: each of files ([[source text] …], in load order) whole, its definitions in
-   its forms' order -> {:lines [line …] :missing [[source form-index] …]}. A form's records are found by its text
-   (their span); one whose text has none, and is not in empty (the digests of forms that make no code), is missing: the
-   records do not hold the program. Forms of one text take their records by the numbers in their statements' names, in
-   order (stmt-named!), the definition that kept its name last (named-twice!)"
-  [root files empty]
-  (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
-                       {} (all-defs root))
-        form-of (fn [r] (let [nm (:name r) i (find-bytes nm "/__form" 0)] (when (>= i 0) (mod (parse-int (subs nm (+ i 7))) 1000000))))]
-    (reduce
-     (fn [out [src text]]
-       (let [rs (get by-src src [])
-             free (filterv (fn [[_ r]] (nil? (:span r))) rs)
-             by-dig (reduce (fn [m [rel r]] (if (:span r) (update m (after-colon (:span r)) (fn [v] (conj (or v []) [rel r]))) m)) {} rs)
-             digs (mapv (fn [[f _]] (sha f)) (form-texts text))
-             times (reduce (fn [m d] (assoc m d (inc (get m d 0)))) {} digs)
-             ;; a text's records, one group an occurrence, or nil when they are not that many
-             groups (into {} (map (fn [[d v]]
-                                    (let [n (get times d 0)
-                                          js (b/sort-ints (vec (set (keep (fn [[_ r]] (form-of r)) v))))
-                                          named (filterv (fn [[_ r]] (nil? (form-of r))) v)
-                                          of (fn [j] (filterv (fn [[_ r]] (= j (form-of r))) v))]
-                                      [d (cond (= n 1) [v]
-                                               (= (count js) n) (let [g (mapv of js)] (conj (pop g) (into (peek g) named)))
-                                               (and (= (inc (count js)) n) (seq named)) (conj (mapv of js) named)
-                                               :else nil)]))
-                                  by-dig))]
-         (loop [i 0 seen {} ls (vec (mapcat (fn [[rel r]] (run-lines rel r)) free)) missing (:missing out)]
-           (if (= i (count digs))
-             {:lines (into (:lines out) (late-first ls)) :missing missing}
-             (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
-               (recur (inc i) (assoc seen d (inc k))
-                      (into ls (mapcat (fn [[rel r]] (run-lines rel r))
-                                       (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
-                      (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
-     {:lines [] :missing []} files)))
-
-(defn run-list
-  "one run list of parts ([[records-root lines] …], in load order) less what the ready-made core holds already (core: its
-   own list's lines, matched by content, one for one): the paths made whole and the statements numbered -> text"
-  [parts core]
-  (let [body (fn [l] (subs l (inc (index-of-byte l 32 0))))
-        have (reduce (fn [m l] (let [b (body l)] (assoc m b (inc (get m b 0))))) {} core)]
-    (loop [ps (mapcat (fn [[root ls]] (map (fn [l] [root l]) ls)) parts) have have form 1 out []]
-      (if (empty? ps)
-        (b/join-bytes (mapcat (fn [l] [l "\n"]) out))
-        (let [[root l] (first ps) b (body l) n (get have b 0)]
-          (if (> n 0)
-            (recur (rest ps) (assoc have b (dec n)) form out)
-            (let [[h k a & more] (fields b) stmt (or (= k "0") (= k "2"))]
-              (recur (rest ps) have (if stmt (inc form) form)
-                     (conj out (cat* root "/" (subs l 0 (index-of-byte l 32 0)) " " h " " k " " (if stmt (str form) a) " " (b/join-bytes (interpose " " more))))))))))))
 
 (defn evestream
   "records.py evestream: eve's vendored records as ONE run, a program link's run 0 (p.rec + m<k>.wasm, names, macros,
@@ -1985,8 +1934,9 @@
 
 (defn- units-of
   "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
-   source -> [unit atom …]"
-  [sdir rows reqsrc every]
+   source -> [unit atom …]. insts: the requests, past the first mapped one, that installed records too (`write --inst=`):
+   what they brought is no unit of a file, as what the first install brought is none"
+  [sdir rows reqsrc every insts]
   (let [[recs clos] (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
         rec (fn [i] (nth recs i))
         named-kind? (fn [r] (contains? #{1 2 3 4} (:kind r)))
@@ -2057,7 +2007,8 @@
         first-mapped (if every 0
                          (or (reduce (fn [m [rid lo hi]] (if (and (in-req? rid) (or (nil? m) (< lo m))) lo m)) nil starts) 0))
         kcov (atom (into (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo))
-                         (range first-mapped)))
+                         (concat (range first-mapped)
+                                 (mapcat (fn [[rid lo hi]] (when (contains? insts rid) (range lo hi))) starts))))
         walked (atom #{}) late (atom {}) orphan (atom []) cur-dr (atom nil) cur-form (atom nil) cur-late (atom false)
         late-add! (fn [dr x] (swap! late (fn [m] (assoc m dr (conj (get m dr []) (atom x))))))]
     ;; the walk: the records no K row covers go by their names
@@ -2345,12 +2296,13 @@
 ;; §2.4a; `write --overflow=throw`). A throw record carries the line `overflow throw` — a line of the record, not a
 ;; provenance line, so its digest differs from the default mode's record of the same source (vs.toolchain.session
 ;; record-digest, partition-set); a default record carries no such line and is byte for byte what it was.
-(defn- record-text [name source span mods drop-hc inline seq tc type overflow load]   ;; tc: [typed-lines cost-lines]
+(defn- record-text [name source span mods drop-hc inline seq tc type overflow load of]   ;; tc: [typed-lines cost-lines]
   (let [[typed cost] tc
         offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (count span)))])
                    (when (and (some? seq) (not= seq 0)) [(cat* "order " (str seq))])
+                   (when (some? of) [(cat* "of sha256:" of)])
                    (when (some? load) [(cat* "load " (str load))])   ;; `write --load` alone (vs run's trees)
                    (map (fn [m] (cat* "module " (:role m) " " (:role m) ".wasm sha256:" (sha (:canon m)) " " (str (count (:canon m))) " kind=" (str (:kind m))
                                       (if (:cid m) (cat* " cid=" (:cid m) " capc=" (str (:capc m)) " argc=" (str (:argc m))) "")
@@ -2472,7 +2424,7 @@
           old (read-bytes rp)
           _ (pm :w-dir)
           rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) [(or (:typed m0) []) (or (:cost m0) [])] (:type m0)
-                          (:overflow ctx) (when (:load ctx) (or (:load m0) 0)))
+                          (:overflow ctx) (when (:load ctx) (or (:load m0) 0)) (:of m0))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))
           _ (pm :w-with-minter)
@@ -2569,6 +2521,12 @@
                       (swap! u assoc :name (cat* (get @(:stmt-ns ctx) src (basename-noext src)) "/__form" (str stmt))))
                     (swap! u assoc :s 0 :e (count rb))))))))))))
 
+(defn- form-holding "the last of spans ([[start end] …]) that starts before e and holds [s e), or nil" [spans s e]
+  (loop [lo 0 hi (count spans)]
+    (if (< lo hi)
+      (let [mid (quot (+ lo hi) 2)] (if (< (first (nth spans mid)) e) (recur (inc mid) hi) (recur lo mid)))
+      (when (and (> lo 0) (<= (first (nth spans (dec lo))) s) (<= e (second (nth spans (dec lo))))) (dec lo)))))
+
 (defn form-units
   "the units one file's load framed, each at its reader form -> {first-record [form seq statement start end]}.
    spans: [[start end] …], the file's top-level forms; zrows: [[first-record records start end] …], the session's Z rows,
@@ -2581,19 +2539,13 @@
    record, and in a file of ten forms `(note :one)`'s record carried the span of the `do` after it, so an edited
    statement would have stood as fresh"
   [spans zrows us]
-  (let [n (count spans)
-        at (fn [s e]   ;; the last form that starts before e holds it
-             (loop [lo 0 hi n]
-               (if (< lo hi)
-                 (let [mid (quot (+ lo hi) 2)] (if (< (first (nth spans mid)) e) (recur (inc mid) hi) (recur lo mid)))
-                 (when (and (> lo 0) (<= (first (nth spans (dec lo))) s) (<= e (second (nth spans (dec lo))))) (dec lo)))))
-        zs (vec zrows)
+  (let [zs (vec zrows)
         los (mapv first zs)
         z-of (fn [r0] (let [k (dec (bisect-right los r0))]
                         (when (>= k 0) (let [z (nth zs k)] (when (< r0 (+ (first z) (second z))) z)))))
         placed (keep (fn [[r0 nm s e]]
                        (let [[s e] (if (some? s) [s e] (let [z (z-of r0)] (if z [(nth z 2) (nth z 3)] [nil nil])))
-                             j (when (some? s) (at s e))]
+                             j (when (some? s) (form-holding spans s e))]
                          (when (some? j) [j r0 nm])))
                      us)
         by-form (reduce (fn [m [j r0 nm]] (assoc m j (conj (get m j []) [r0 nm]))) {} placed)]
@@ -2606,12 +2558,27 @@
                            (assoc out r0 [j k (when un (+ j (* m 1000000))) s e]))))))
             {} (sort-by first (vec by-form)))))
 
-(defn- stmt-named! [src us recs reqbytes zrows every]   ;; every: place the units that name themselves too (named-twice!)
+(defn- req-ranges "each request's records -> {request [first past-last]} (the D rows: units-of's starts)" [rows]
+  (first (reduce (fn [[m prev] [rid hi]] [(assoc m rid [prev hi]) hi]) [{} 0]
+                 (b/sort-by-index (fn [x y] (< (first x) (first y)))
+                                  (vec (keep (fn [f] (when (= (first f) "D") [(to-int (nth f 1)) (to-int (nth f 6))])) rows))))))
+
+(defn- free-name
+  "`<ns>/__form<j + k × 1,000,000>`, k from the number's own on: the first that used (an atom, a set of names) does not hold,
+   which then holds it"
+  [used nsn n]
+  (let [nm (first (remove (fn [x] (contains? @used x)) (map (fn [k] (cat* nsn "/__form" (str (+ n (* k 1000000))))) (range))))]
+    (swap! used conj nm)
+    nm))
+
+(defn- stmt-named! [src us recs reqbytes zrows used]
+  ;; used: the names no unit may take, an atom, in a `--load` write (it places the units that name themselves too, for
+  ;; named-twice!); nil in any other
   (when-not (contains? compiler-corpus src)
     (let [late? (fn [m] (or (= (:seq m) 1000000) (clo? (or (:name m) ""))))
           mine (filterv (fn [u] (let [m @u] (and (not (:held m)) (not (late? m))))) us)
           srcbytes (some (fn [u] (get reqbytes (:req @u))) us)]
-      (when (and (or every (seq (filterv (fn [u] (nil? (:s @u))) mine))) (some? srcbytes))
+      (when (and (or used (seq (filterv (fn [u] (nil? (:s @u))) mine))) (some? srcbytes))
         (let [spans (mapv (fn [[f s]] [s (+ s (count f))]) (form-texts srcbytes))
               nsn (or (ns-of srcbytes) (basename-noext src))
               at (form-units spans zrows (mapv (fn [u] (let [m @u] [(:r0 m) (:name m) (:s m) (:e m)])) mine))
@@ -2625,35 +2592,118 @@
                   (when (> (get many j) 1) (swap! u assoc :seq k))
                   (swap! u assoc :j j :nsn nsn)
                   (when (nil? (:s m)) (swap! u assoc :s s :e e))
-                  (when (nil? (:name m)) (swap! u assoc :name (cat* nsn "/__form" (str stmt))))))))
+                  (when (nil? (:name m)) (swap! u assoc :name (free-name (or used (atom #{})) nsn stmt)))))))
           (when (seq @lost)
             (println (cat* "RECORDS-UNPLACED " (py-text src) ": " (str (count @lost)) " units stand at no form the session named, first "
                            (first @lost) " — the records do not hold the whole file"))))))))
 
 (defn- named-twice!
   "a name the file defines more than once has a record a definition: the last keeps the name, an earlier one is its
-   form's (`<ns>/__form<j>`, the number past the form's own unnamed units), its modules still named by the definition
-   (record-text's fname). `write --load` alone: a tree of vs run holds a whole program. MEASURED before (2026-12-27):
-   the later unit's record overwrote the earlier's, and a program that calls f between two (defn f …) ran the last"
-  [src us]
-  (let [late? (fn [m] (or (= (:seq m) 1000000) (clo? (or (:name m) ""))))
-        mine (b/sort-by-index (fn [x y] (< (:r0 @x) (:r0 @y))) (filterv (fn [u] (let [m @u] (and (:name m) (not (:held m)) (not (late? m))))) us))
-        lasts (reduce (fn [o u] (assoc o (:name @u) (:r0 @u))) {} mine)
-        used (atom (set (map (fn [u] (:name @u)) mine)))]
+   form's (`<ns>/__form<j>`, a number no other record has), its modules still named by the definition (record-text's
+   fname). `write --load` alone: a tree of vs run holds a whole program. MEASURED before (2026-12-27): the later unit's
+   record overwrote the earlier's, and a program that calls f between two (defn f …) ran the last"
+  [us used]
+  (let [mine (b/sort-by-index (fn [x y] (< (:r0 @x) (:r0 @y))) (filterv (fn [u] (some? (:j @u))) us))
+        lasts (reduce (fn [o u] (assoc o (:name @u) (:r0 @u))) {} mine)]
     (doseq [u mine]
       (let [m @u]
-        (when (and (not= (:r0 m) (get lasts (:name m))) (some? (:j m)))
-          (let [nm (first (remove (fn [x] (contains? @used x))
-                                  (map (fn [k] (cat* (:nsn m) "/__form" (str (+ (:j m) (* k 1000000))))) (range))))]
-            (swap! used conj nm)
-            (swap! u assoc :name nm)))))))
+        (when (not= (:r0 m) (get lasts (:name m)))
+          (swap! u assoc :name (free-name used (:nsn m) (:j m))))))))
 
-(defn- loads! "each unit's :load, what the session did with its form: the Z row its first record stands in" [us zrows]
-  (let [los (mapv first zrows)]
+(defn- load-facts!
+  "in a `--load` write, each unit's :load — what the session did with its form, the Z row its first record stands in says —
+   and, of a late body (no span of its own), :of, the digest of the form it came from: its record carries its form's
+   number (recs' :form), as that form's own records do"
+  [us zrows recs spans texts]
+  (let [los (mapv first zrows)
+        by-form (reduce (fn [m z] (assoc m (:form (nth recs (first z))) z)) {} zrows)]
     (doseq [u us]
       (let [m @u k (dec (bisect-right los (:r0 m)))]
-        (when (and (not (:held m)) (>= k 0))
-          (let [z (nth zrows k)] (when (< (:r0 m) (+ (first z) (second z))) (swap! u assoc :load (nth z 4)))))))))
+        (when-not (:held m)
+          (let [z (when (>= k 0) (let [z (nth zrows k)] (when (< (:r0 m) (+ (first z) (second z))) z)))]
+            (if z
+              (swap! u assoc :load (nth z 4))
+              (when (nil? (:s m))
+                (let [z (get by-form (:form (nth recs (first (idxs-of u)))))
+                      j (when z (form-holding spans (nth z 2) (nth z 3)))]
+                  (when (some? j) (swap! u assoc :of (sha (nth texts j)))))))))))))
+
+(defn- kept-records
+  "in a `--load` write, the names of src's records that stand though this write makes none of them: those of a form of the
+   file as it is now (texts) that the session did not compile — it held the form's definition as installed, and answered a
+   C row for that one name. have: every record's name -> [source span order of]. MEASURED before (2026-12-27): the deletion
+   pass took the other units of such a form and its late bodies, a defmulti's dispatch function among them"
+  [src us have spans texts zrows]
+  (let [made (into (set (keep (fn [z] (form-holding spans (nth z 2) (nth z 3))) zrows))
+                   (keep (fn [u] (let [m @u] (when (and (not (:held m)) (some? (:s m))) (form-holding spans (:s m) (:e m))))) us))
+        still (set (keep-indexed (fn [j t] (when-not (contains? made j) (cat* "sha256:" (sha t)))) texts))]
+    (set (keep (fn [[nm [s span _ of]]] (when (and (= s src) (contains? still (or span of "-"))) nm)) have))))
+
+(defn- no-code
+  "in a `--load` write, the digests of src's forms the session framed no record for, and no record of the tree is of: an ns
+   form, a comment, a macro call that expands to nothing. A form that framed one and has none kept is not among them"
+  [src us have spans texts zrows]
+  (let [made (into (set (keep (fn [z] (when (> (second z) 0) (form-holding spans (nth z 2) (nth z 3)))) zrows))
+                   (keep (fn [u] (let [m @u] (when (some? (:s m)) (form-holding spans (:s m) (:e m))))) us))
+        had (set (keep (fn [[_ [s span _ of]]] (when (= s src) (or span of))) have))]
+    (distinct (keep-indexed (fn [j t] (let [d (sha t)] (when-not (or (contains? made j) (contains? had (cat* "sha256:" d))) d))) texts))))
+
+(defn program-run
+  "the run list of a program's own records: each of files ([[source text] …], in load order) whole, its definitions in
+   its forms' order -> {:lines [line …] :names {source [name …]} :missing [[source form-index] …]}, :names in the lines'
+   order. A form's records are found by its text
+   (their span); one whose text has none, and is not in empty (the digests of forms that make no code), is missing: the
+   records do not hold the program. Forms of one text take their records by the numbers in their statements' names, in
+   order (stmt-named!), the definition that kept its name last (named-twice!)"
+  [root files empty]
+  (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
+                       {} (all-defs root))
+        form-of (fn [r] (let [nm (:name r) i (find-bytes nm "/__form" 0)] (when (>= i 0) (mod (parse-int (subs nm (+ i 7))) 1000000))))]
+    (reduce
+     (fn [out [src text]]
+       (let [rs (get by-src src [])
+             by-dig (reduce (fn [m [rel r]] (update m (after-colon (or (:span r) (:of r) "sha256:-")) (fn [v] (conj (or v []) [rel r])))) {} rs)
+             digs (mapv (fn [[f _]] (sha f)) (form-texts text))
+             times (reduce (fn [m d] (assoc m d (inc (get m d 0)))) {} digs)
+             ;; a text's records, one group an occurrence, or nil when they are not that many
+             groups (into {} (map (fn [[d v]]
+                                    (let [n (get times d 0)
+                                          js (b/sort-ints (vec (set (keep (fn [[_ r]] (form-of r)) v))))
+                                          named (filterv (fn [[_ r]] (nil? (form-of r))) v)
+                                          of (fn [j] (filterv (fn [[_ r]] (= j (form-of r))) v))]
+                                      [d (cond (= n 1) [v]
+                                               (= (count js) n) (let [g (mapv of js)] (conj (pop g) (into (peek g) named)))
+                                               (and (= (inc (count js)) n) (seq named)) (conj (mapv of js) named)
+                                               :else nil)]))
+                                  by-dig))]
+         (loop [i 0 seen {} own [] missing (:missing out)]
+           (if (= i (count digs))
+             (let [ls (map (fn [[rel r]] [(:name r) (run-lines rel r)]) own)]
+               {:lines (into (:lines out) (late-first (mapcat second ls)))
+                :names (assoc (:names out) src (vec (late-first (map (fn [[n l]] [(boolean (first (first l))) n]) ls))))
+                :missing missing})
+             (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
+               (recur (inc i) (assoc seen d (inc k))
+                      (into own (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g)))
+                      (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
+     {:lines [] :names {} :missing []} files)))
+
+(defn run-list
+  "one run list of parts ([[records-root lines] …], in load order) less what the ready-made core holds already (core: its
+   own list's lines, matched by content, one for one): the paths made whole and the statements numbered -> text, or nil
+   when the core holds a definition the parts do not (a program of another core)"
+  [parts core]
+  (let [body (fn [l] (subs l (inc (index-of-byte l 32 0))))
+        have (reduce (fn [m l] (let [b (body l)] (assoc m b (inc (get m b 0))))) {} core)]
+    (loop [ps (mapcat (fn [[root ls]] (map (fn [l] [root l]) ls)) parts) have have form 1 out []]
+      (if (empty? ps)
+        (when (every? (fn [[_ n]] (= n 0)) have) (b/join-bytes (mapcat (fn [l] [l "\n"]) out)))
+        (let [[root l] (first ps) b (body l) n (get have b 0)]
+          (if (> n 0)
+            (recur (rest ps) (assoc have b (dec n)) form out)
+            (let [[h k a & more] (fields b) stmt (or (= k "0") (= k "2"))]
+              (recur (rest ps) have (if stmt (inc form) form)
+                     (conj out (cat* root "/" (subs l 0 (index-of-byte l 32 0)) " " h " " k " " (if stmt (str form) a) " " (b/join-bytes (interpose " " more))))))))))))
 
 ;; ── the divergence mark (records.py snapshot / mark_divergence) ─────────────────────────────────────────────────
 
@@ -2746,13 +2796,17 @@
    [--overflow=throw]: the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the
    rest-arm names every session dumped), or nil; the minter otherwise $VS_RECORDS_MINTER. --overflow=throw: the session
    compiled under `--long-overflow throw`, and each record says so (record-text). --load: each record says what the
-   session did with its form (record-load), which a later session installing it does again (bundle :loads)"
+   session did with its form (its `load ` line), which a later session installing it does again (bundle :loads), and a body
+   with no span the form it came from (`of `); and a definition of a form this write holds no compile of stays; a
+   form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. --inst=<request>, one each: a request that
+   installed records after the first mapped one"
   [vsdir sdir out root pairs vanames-file]
   (reset! vs-dir vsdir)
   (reset! plast (System/currentTimeMillis))
   (let [overflow (when (some (fn [p] (= p "--overflow=throw")) pairs) "throw")
         load? (boolean (some (fn [p] (= p "--load")) pairs))
-        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (= p "--load"))) pairs))
+        insts (set (keep (fn [p] (when (starts? p "--inst=") (to-int (subs p 7)))) pairs))
+        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (starts? p "--inst=") (= p "--load"))) pairs))
         [reqsrc only forms minter]
         (reduce (fn [[reqsrc only forms minter] p]
                   (cond (starts? p "--only=@") [reqsrc (set (name-lines (or (read-bytes (subs p 8)) (die 1 (cat* "records: cannot read " (subs p 8)))))) forms minter]
@@ -2770,7 +2824,7 @@
                   (reduce (fn [m [rel _ raw]]
                             (let [r (read-head raw)]
                               (swap! src-of assoc rel (:source r))
-                              (if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r)]) m)))
+                              (if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r) (:of r)]) m)))
                           {} (all-defs root))
                   {})
         _ (trace "write: home-of")
@@ -2779,7 +2833,7 @@
         _ (trace "write: snapshot")
         rows (parse-rows (or (read-bytes out) (die 1 (cat* "records: cannot read " out))))
         _ (trace (str "write: rows " (count rows)))
-        [units recs clos] (units-of sdir rows reqsrc forms)
+        [units recs clos] (units-of sdir rows reqsrc forms insts)
         _ (trace "write: units-of")
         arity (reduce (fn [m f] (if (= (first f) "A") (assoc m (to-int (nth f 2)) (to-int (nth f 3))) m)) {} rows)
         vanames (into (set (filter va? (map :name recs)))
@@ -2828,12 +2882,23 @@
                                (vec (keep (fn [f] (when (= (first f) "Z") [(to-int (nth f 1)) (to-int (nth f 2)) (to-int (nth f 3)) (to-int (nth f 4)) (to-int (nth f 5))])) rows)))
         made (atom {})]   ;; source -> the names this write produced from it
     (trace "write: rehomed")
-    (doseq [src (:k units)]
-      (let [us (om-get units src) produced (atom #{})]
+    (doseq [src (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))]
+      (let [us (or (om-get units src) []) produced (atom #{})]
         (if forms
           (stmt-form-spans! ctx src us recs reqsrc reqbytes)
-          (do (stmt-named! src us recs reqbytes zrows load?)
-              (when load? (named-twice! src us) (loads! us zrows))))
+          (let [t (when load? (get reqbytes (get reqof src)))]
+            (if (nil? t)
+              (stmt-named! src us recs reqbytes zrows nil)
+              (let [fs (form-texts t) spans (mapv (fn [[f p]] [p (+ p (count f))]) fs) texts (mapv first fs)
+                    [lo hi] (get (req-ranges rows) (get reqof src) [0 0])
+                    zs (filterv (fn [z] (and (<= lo (first z)) (< (first z) hi))) zrows)   ;; the file's own
+                    kept (kept-records src us home-of spans texts zs)
+                    used (atom (into kept (keep (fn [u] (:name @u)) us)))]
+                (stmt-named! src us recs reqbytes zs used)
+                (named-twice! us used)
+                (load-facts! us zs recs spans texts)
+                (doseq [d (no-code src us home-of spans texts zs)] (println (cat* "RECORDS-EMPTY " d " " (py-text src))))
+                (swap! produced into kept)))))
         (doseq [u us]
           (let [m @u srcbytes (get reqbytes (:req m))]
             (cond

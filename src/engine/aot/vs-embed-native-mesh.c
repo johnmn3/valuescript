@@ -1181,7 +1181,7 @@ static void mrec_install(thr_t *th, vs_inst *image, const char *who) {
 static int mrec_run(thr_t *th, vs_inst *image, char **why, int *code) {
   int form_end = mrec_image_fn("vs.core/prog--vs--form-end--0"), at_exit = mrec_image_fn("vs.core/prog--vs--at-exit--0");
   int form = 0, summary = -1;
-  for (int i = 0; i < mr_n + 3; i++) {   /* the records; then the test summary, the exit hook, the thread's release */
+  for (int i = 0; i < mr_n + 2; i++) {   /* the records; then the test summary and the exit hook */
     int64_t a[MAXARG] = {0};
     const vs_ref *f = NULL;
     if (i < mr_n) {
@@ -1195,8 +1195,7 @@ static int mrec_run(thr_t *th, vs_inst *image, char **why, int *code) {
       form = r->arity;
       f = func_ref(r->mod, mr_inst[0][i], (uint32_t) r->entry);
     } else if (i == mr_n) f = summary < 0 ? NULL : func_ref(mr[summary].mod, mr_inst[0][summary], (uint32_t) mr[summary].entry);
-    else if (i == mr_n + 1) f = at_exit < 0 ? NULL : func_ref(mmod, image, (uint32_t) at_exit);
-    else if (mexported("vs_end")) f = func_ref(mmod, image, export_find(mmod, "vs_end")->index);
+    else f = at_exit < 0 ? NULL : func_ref(mmod, image, (uint32_t) at_exit);
     if (!f) continue;
     th->host.t.exit_code = 0;
     if (pcall(th, f, a, NULL, why) && (i >= mr_n || form_end < 0 || pcall(th, func_ref(mmod, image, (uint32_t) form_end), a, NULL, why))) continue;
@@ -1229,12 +1228,6 @@ static int mrec_main(thr_t *th, vs_inst *image, char **why, int *code) {
     fprintf(stderr, "vs-embed-native mesh: %d records, %u texts, calls by name: %d the program's, %d VS's own, %d as compiled; known in %.1f ms, installed in %.1f ms\n",
             mr_n, mr_leaves.n, n[MB_ENTRY], n[MB_FUNC], n[MB_OWN], (t1 - t0) / 1e6, (now_ns() - t1) / 1e6);
   }
-#ifdef MREC_DEBUG
-  for (uint32_t i = 0; i < mr_calls.n; i++) fprintf(stderr, "CALL %d %u %s\n", mr_calls.e[i].how, mr_calls.e[i].ix, mr_calls.e[i].key);
-  for (int i = 0; i < 9; i++) { char q[8]; snprintf(q, 8, "u.d%d", i); fprintf(stderr, "FN %s %d\n", q, mrec_image_fn(q)); }
-  fprintf(stderr, "FN fn-fi %d\n", mrec_image_fn("fn-fi"));
-  fprintf(stderr, "ASK merge/2 %d\n", mrec_ask(th, image, "fn-fi", slot_i32(mrec_leaf(th, image, "cohost.core/merge")), 2));
-#endif
   return mrec_run(th, image, why, code);
 }
 static void *mworker(void *arg) {
