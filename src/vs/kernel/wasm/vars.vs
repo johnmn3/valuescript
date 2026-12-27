@@ -143,7 +143,7 @@
                 (wasm/import runtime/runtime_box_i32 [:i32])
                 ;; the runtime's atom: its mint and its commit (program-runtime katom / kcas — the swap every `swap!` takes)
                 (wasm/import program/katom [:i32])
-                (wasm/import program/kcas [:i32 :i32 :i32])
+                (wasm/import program/kcas_id [:i32 :i32 :i32])
                 (wasm/import closures/clo0 [:i32])
                 (wasm/import program/leg!buf [:i32])  ;; $alloc_sized + 8: the identity cache's block
                 ;; THE PER-THREAD BINDING STACK (kernel bnd.vs, L05 C7): a reader answers this thread's newest binding of a name
@@ -252,7 +252,7 @@
                                   ;; behind (K6, 2026-12-20: the session's inst interns ~25k new names; without this flush
                                   ;; every new Var kept its superseded HAMT path — MEASURED 10-12 KB a var, 232 MB for the
                                   ;; entries' 9,740 two-var sets). The gated flush never moves the epoch (the key ring's contract).
-                                  (wasm/set! x (wasm/i32-load (program/kcas a r n) :offset 16))
+                                  (wasm/set! x (wasm/i32-load (program/kcas_id a r n) :offset 16))
                                   (wasm/when x (wasm/drop (kernel/tally_flush_gated)))
                                   (wasm/br-if won x)
                                   ;; lost: the key's hold this Var took is given back (the caller's still: a Var block is a leaf to
@@ -323,7 +323,7 @@
                   (wasm/let [h 0
                              r 0]
                     (wasm/when prev (wasm/set! h (kernel/tally_hold prev)))
-                    (wasm/set! r (wasm/i32-load (program/kcas a prev val) :offset 16))
+                    (wasm/set! r (wasm/i32-load (program/kcas_id a prev val) :offset 16))
                     (wasm/when h
                       (wasm/if r
                         (wasm/drop (kernel/tally_permanent prev))
