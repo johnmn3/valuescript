@@ -55,3 +55,9 @@ Known red: after an edit in `ring/util/response.clj` the page is right but the w
 not edited, with nothing in its place. The write in the last commits refuses that; making the edit work is open.
 `memoize` and any map keyed by a call's rest list answer another argument's value on the committed `vs`; the second patch holds
 the kernel's fix and its test (`seq_key_test.vs`), not run on a rebuilt pair.
+
+## Correction, 2026-12-27, noon ET: every `vs run` time here was taken with type inference off
+
+The launch script of all rounds in this receipt set `VS_TYPES=0`, for the 1,190.5 s as for the later ones. The compiler's default is
+on, so a user's first launch and first edit do more work than these rows show; how much is not measured yet. The rounds compare
+like with like, but none of them is the time a user sees. The next rounds run with the default.

@@ -232,3 +232,6 @@ is RED (no page). Not landed.
 The second version of that front (2026-12-27, morning ET; same box, not a landed pair): the very first launch, with no record of the program
 or its libraries, 512.0 / 525.9 s, JVM 5.8 / 6.2 s. The state above: 56.0 / 54.6 / 54.2 s, no gain. One body edited: 120.1 / 114.0 / 113.3 s.
 Unchanged from the boot snapshot: 1.40 / 1.27 s (the linked `vs run` of today: 0.8 s). Goal 2 is not met.
+
+Correction, 2026-12-27, noon ET: the usermanager rows from stored records (all of 2026-12-26 and 12-27) ran with `VS_TYPES=0`, type
+inference off; the default is on. A user's first launch and first edit take longer than those rows. Not measured yet.
