@@ -3034,6 +3034,8 @@
         acc (atom {:written [] :changed [] :skipped []})
         zrows (b/sort-by-index (fn [x y] (< (first x) (first y)))
                                (vec (keep (fn [f] (when (= (first f) "Z") [(to-int (nth f 1)) (to-int (nth f 2)) (to-int (nth f 3)) (to-int (nth f 4)) (to-int (nth f 5))])) rows)))
+        ;; once for the write (MEASURED before, 2026-12-27: once a source, 15.5 s of the 124 s write of a first launch's 144 files)
+        ranges (req-ranges rows)
         made (atom {})]   ;; source -> the names this write produced from it (--made=<file>: `<source>\t<name>` lines)
     (trace "write: rehomed")
     (doseq [src (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))]
@@ -3044,7 +3046,7 @@
             (if (nil? t)
               (stmt-named! src us recs reqbytes zrows nil)
               (let [fs (form-texts t) spans (mapv (fn [[f p]] [p (+ p (count f))]) fs) texts (mapv first fs)
-                    [lo hi] (get (req-ranges rows) (get reqof src) [0 0])
+                    [lo hi] (get ranges (get reqof src) [0 0])
                     zs (filterv (fn [z] (and (<= lo (first z)) (< (first z) hi))) zrows)   ;; the file's own
                     kept (kept-records src us home-of spans texts zs)
                     used (atom (into kept (keep (fn [u] (:name @u)) us)))]
