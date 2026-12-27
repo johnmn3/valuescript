@@ -1987,16 +1987,55 @@ static void records_build(const char *cache, const char *tid, const char *rhex, 
   rm_rf(tmp);
   robj_batch(dir, id);
 }
+/* THE CORE'S OWN LINES: a definition the ready-made core holds is one of the list's by its content (everything after its
+ * path), one for one. A table of their texts with a count each. */
+typedef struct { char *body; int left, next; } CoreLine;
+static CoreLine *CORE;
+static int NCORE, *COREH;
+#define CORE_BUCKETS 65536
+static unsigned text_hash(const char *s) {
+  unsigned h = 2166136261u;
+  for (; *s; s++) h = (h ^ (unsigned char) *s) * 16777619u;
+  return h & (CORE_BUCKETS - 1);
+}
+static CoreLine *core_line(const char *body) {
+  if (COREH) for (int i = COREH[text_hash(body)]; i; i = CORE[i - 1].next) if (!strcmp(CORE[i - 1].body, body)) return &CORE[i - 1];
+  return 0;
+}
+static void core_read(const char *path) {
+  char *l = 0;
+  size_t cap = 0;
+  FILE *f = fopen(path, "r");
+  if (!f) die(66, "the ready-made core's list", path);
+  if (!COREH && !(COREH = calloc(CORE_BUCKETS, sizeof *COREH))) die(71, "memory", "out of memory");
+  while (getline(&l, &cap, f) > 0) {
+    l[strcspn(l, "\n")] = 0;
+    char *b = strstr(l, ".wasm ");
+    if (!b) { if (*l) die(66, "a line of the ready-made core's list", l); continue; }
+    b += 6;
+    CoreLine *c = core_line(b);
+    if (c) { c->left++; continue; }
+    if (!(NCORE & 1023) && !(CORE = realloc(CORE, sizeof *CORE * (size_t) (NCORE + 1024)))) die(71, "memory", "out of memory");
+    unsigned h = text_hash(b);
+    CORE[NCORE] = (CoreLine) {xstrdup(b), 1, COREH[h]};
+    COREH[h] = ++NCORE;
+  }
+  fclose(f);
+  free(l);
+}
+
 static int records_main(const char *listp, const char *outp) {
   char cache[4096], tid[65], rhex[65], dir[4400], pre[4400], tmpo[4500];
-  char *l = 0, **paths = 0, **rest = 0, **miss = 0, (*sha)[65] = 0, (*msha)[65] = 0;
+  char *l = 0, *root = 0, **paths = 0, **rest = 0, **miss = 0, (*sha)[65] = 0, (*msha)[65] = 0;
   size_t cap = 0;
-  int n = 0, nm = 0, own = -1;
+  int n = 0, nm = 0, own = -1, form = 0;
   FILE *f = fopen(listp, "r");
   if (!f) die(66, "the records' list", listp);
   while (getline(&l, &cap, f) > 0) {
     l[strcspn(l, "\n")] = 0;
     if (!strcmp(l, "program")) { own = n; continue; }
+    if (!strncmp(l, "root ", 5)) { free(root); root = xstrdup(l + 5); continue; }
+    if (!strncmp(l, "core ", 5)) { core_read(l + 5); continue; }
     char *sp = strstr(l, ".wasm ");   /* a path may hold a space: it ends at its .wasm */
     if (sp) sp += 5;
     if (!sp || strlen(sp) < 67 || sp[65] != ' ') { if (*l) die(66, "a line of the records' list", l); continue; }
@@ -2006,15 +2045,26 @@ static int records_main(const char *listp, const char *outp) {
       sha = realloc(sha, sizeof *sha * (size_t) (n + 1024));
       if (!paths || !rest || !sha) die(71, "memory", "out of memory");
     }
+    CoreLine *held = core_line(sp + 1);
+    if (held && held->left > 0) { held->left--; continue; }
     *sp = 0;
-    paths[n] = xstrdup(l);
-    rest[n] = xstrdup(sp + 66);
+    paths[n] = malloc((root ? strlen(root) + 1 : 0) + strlen(l) + 1);
+    if (!paths[n]) die(71, "memory", "out of memory");
+    sprintf(paths[n], "%s%s%s", root ? root : "", root ? "/" : "", l);
+    if (sp[67] == ' ' && (sp[66] == '0' || sp[66] == '2')) {   /* a statement is numbered by its place among those that are left */
+      char *more = strchr(sp + 68, ' ');
+      if (!more) die(66, "a line of the records' list", l);
+      rest[n] = malloc(strlen(more) + 16);
+      if (!rest[n]) die(71, "memory", "out of memory");
+      sprintf(rest[n], "%c %d%s", sp[66], ++form, more);
+    } else rest[n] = xstrdup(sp + 66);
     memcpy(sha[n], sp + 1, 64);
     sha[n][64] = 0;
     n++;
   }
   fclose(f);
   free(l);
+  for (int i = 0; i < NCORE; i++) if (CORE[i].left) { fprintf(stderr, "vs-aot: the ready-made core holds a definition the program does not: %s\n", CORE[i].body); return 68; }
   cache_dir(cache, sizeof cache);
   toolchain_id(tid);
   recipe_hash(rhex);

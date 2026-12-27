@@ -35,22 +35,25 @@
 (defn- ident-byte? [c]
   (or (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122)) (and (>= c 48) (<= c 57)) (= c 95) (= c 36)))
 
+(defn members-in
+  "every name the text t spells after a `.`, a `.-` or a `/`"
+  [t]
+  (let [n (.-length t)]
+    (loop [i 0 out #{}]
+      (if (>= i n)
+        (vec (sort out))
+        (let [ch (.charCodeAt t i)]
+          (if (or (= ch 46) (= ch 47))
+            (let [a (if (and (< (inc i) n) (= 45 (.charCodeAt t (inc i)))) (+ i 2) (inc i))
+                  e (loop [k a] (if (and (< k n) (ident-byte? (.charCodeAt t k))) (recur (inc k)) k))]
+              (recur (max e (inc i)) (if (> e a) (conj out (.slice t a e)) out)))
+            (recur (inc i) out)))))))
+
 (defn- members-of
-  "every name the file spells after a `.`, a `.-` or a `/`: its Java members (`(.m x)`, `(-> x .m)`, `C/m`), and more than
+  "the names file f spells (members-in): its Java members (`(.m x)`, `(-> x .m)`, `C/m`), and more than
    those, which costs a served class or two and misses none. Kept per file (c/disk-lines)."
   [ctx f]
-  (c/disk-lines ctx "seat-members-v1" f
-                (fn []
-                  (let [t (or (c/read-source ctx f) "") n (.-length t)]
-                    (loop [i 0 out #{}]
-                      (if (>= i n)
-                        (vec (sort out))
-                        (let [ch (.charCodeAt t i)]
-                          (if (or (= ch 46) (= ch 47))
-                            (let [a (if (and (< (inc i) n) (= 45 (.charCodeAt t (inc i)))) (+ i 2) (inc i))
-                                  e (loop [k a] (if (and (< k n) (ident-byte? (.charCodeAt t k))) (recur (inc k)) k))]
-                              (recur (max e (inc i)) (if (> e a) (conj out (.slice t a e)) out)))
-                            (recur (inc i) out)))))))))
+  (c/disk-lines ctx "seat-members-v1" f (fn [] (members-in (or (c/read-source ctx f) "")))))
 
 (defn wanted
   "the classes the files `fs` name that no .vs file serves -> {:classes [[class its-file-or-nil] …] :members #{…}}: one
@@ -117,8 +120,8 @@
 
 (defn with-seat
   "`ctx` with the namespaces of the Java classes the program `file` names (this ns's doc) on VS_JAVA_ROOTS: the seat kept
-   for them, or built now, saying so. `ctx` itself when it names none; when the seat cannot be built, `ctx` and a line on
-   stderr naming the classes and why."
+   for them, or built now, saying so. `ctx` itself when it names none; when the seat cannot be built, `ctx` with :seat-failed
+   and a line on stderr naming the classes and why."
   [ctx file]
   (let [cp (roots-of ctx "VS_CLJ_ROOTS")
         files (conj (vec (remove (fn [l] (or (str/starts-with? l (str (:vsroot ctx) "/src/")) (str/starts-with? l (str (:vsroot ctx) "/vendor/"))))
@@ -148,9 +151,9 @@
                                  (or (some (fn [l] (when (str/starts-with? l "SEAT FAIL ") (subs l 10)))
                                            (str/split-lines (or (fs/read-text (str d ".log")) ""))) "their build failed")
                                  "\n(" d ".log: tried again an hour after it, or once that file is removed)"))
-              ctx)
+              (assoc ctx :seat-failed true))
           :else
           (do (b/errln! ctx (str "vs: compiling " (count (:classes w)) " Java classes this program names (once): " names))
               (if-let [why (build! ctx w cp d)]
-                (do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) ctx)
+                (do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) (assoc ctx :seat-failed true))
                 (on))))))))

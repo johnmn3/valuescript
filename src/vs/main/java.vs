@@ -699,6 +699,9 @@
               (recur (inc i) (-> st (update :d dec) (assoc :hd false))))
             :else (let [j (max (inc i) (run-end src i n))] (recur j (update st :tok str (.slice src i j))))))))))
 
+(defn made-classes "the classes a source text makes by a literal (make-re), in its order" [t]
+  (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2))))
+
 (defn java-classes
   "java_classes: the classes whose instances the files can make — every `new-object` / `construct` / `throwable` /
    `throw!` / `:vs-type` \"C\" literal, file by file and line by line; then the class of every `(register-class! \"C\"
@@ -709,7 +712,7 @@
   ;; scanned the Java prelude's sources again, character by character — 30+ min of the front in registered-ctor-classes
   ;; (gdb: compile-cache-key → compose → java-libs → java-classes) before any compile
   (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
-                             (fn [] (c/disk-lines ctx "lits-v1" f (fn [] (vec (for [l (rd/source-lines (text ctx f)) m (re-seq make-re l)] (nth m 2))))))))
+                             (fn [] (c/disk-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
         ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
                               (fn [] (c/disk-lines ctx "ctors-v1" f
                                                  (fn [] (let [s (text ctx f)]

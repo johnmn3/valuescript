@@ -633,7 +633,7 @@
                  (str u "/shapes.vs")))
          nsuser (and (c/file? ctx file) clj? (or (seq libs) (not= data "") shp) (not (rd/first-form-is-ns? (or (c/read-source ctx file) ""))))
          sources (vec (concat (when names-test [ctest]) libs carried [file]))
-         base (tr "sources" {:libs libs :sources sources})]
+         base (tr "sources" {:libs libs :sources sources :dial (boolean dial)})]
      (cond
        (or (seq libs) (not= data "") shp)
        (let [lib0 (concat (when names-test [(or (c/read-source ctx ctest) "")])
@@ -1490,6 +1490,12 @@
               (fs/rm-rf w)
               (java-stream-ready? ctx d)))))))
 
+(defn calls-served-macro?
+  "does the source at f define a macro, or call one the stream directory d serves (eve-stream-decide)"
+  [d f]
+  (or (some? (re-find #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)" (or (fs/read-text f) "")))
+      (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d [[f f]]))) @r))))
+
 (defn eve-stream-decide
   "eve_stream_decide: for a program whose chain composes the vendored eve, {:use <eve's stream directory>} (minted here
    when absent), with :session true when the program or a source left in front of it defines a macro or calls a served
@@ -1647,8 +1653,8 @@
         (when (and (fs/file? (str c "/byform.wasm")) (fs/file? (str c "/byform.symtab"))) (str c "/byform.wasm")))))
 
 (defn run-core
-  "THE READY-MADE CORE a program is started on from its records (vs.main.run): {:wasm its module, :lines its run list's
-   (vs.toolchain.records run-lines)} — VS_RUN_CORE's module; else the one landed beside the pair,
+  "THE READY-MADE CORE a program is started on from its records (vs.main.run): {:wasm its module, :run its run list's
+   file (vs.toolchain.records run-lines)} — VS_RUN_CORE's module; else the one landed beside the pair,
    <pair dir>/valuescript-run.wasm (`vs build --run-core`), when its .key names this pair and records tree, as the dev
    image's does. Its list stands beside it under .run. nil when there is none"
   [ctx]
@@ -1658,8 +1664,8 @@
               (when (= (str/trim (or (fs/read-text (beside landed ".key")) ""))
                        (str (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev")))
                 landed))
-        t (when (and m (fs/file? (path ctx m))) (fs/read-text (beside m ".run")))]
-    (when t {:wasm (path ctx m) :lines (vec (remove (fn [l] (= l "")) (lines-of t)))})))
+        run (when m (beside m ".run"))]
+    (when (and m (fs/file? (path ctx m)) (fs/file? run)) {:wasm (path ctx m) :run run})))
 
 (defn session-image-link!
   "macro_image_link, natively: with no VS_CLI_SESSION_IMAGE and no image landed beside the pair or in this box's cache,

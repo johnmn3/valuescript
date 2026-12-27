@@ -585,14 +585,14 @@
   [have text]
   (let [qual (>= (index-of-byte text 47 1) 0)
         cand (if qual text (cat* "vs.core/" text))]
-    (when (contains? have (def-rel cand)) cand)))
+    (when (have (def-rel cand)) cand)))
 
 (defn- cached [st k key f]
   (let [c (get st k) m @c]
     (if (contains? m key) (get m key) (let [v (f)] (swap! c assoc key v) v))))
 
 (defn- digest-of "a definition's record_digest, by its name (memoized in st)" [st nm]
-  (cached st :rd nm (fn [] (record-digest (get (:raw st) (def-rel nm))))))
+  (cached st :rd nm (fn [] (record-digest ((:raw st) (def-rel nm))))))
 
 (defn- macro-deps
   "the vs.macros definitions a vs.macros definition's `deps` name (resolve-dep), in its lines' order (memoized)"
@@ -612,7 +612,7 @@
     (if (contains? m dep)
       (get m dep)
       (let [have (:have st)
-            v (cond (not (contains? have (def-rel dep))) nil
+            v (cond (not (have (def-rel dep))) nil
                     (not (starts? dep "vs.macros/")) (subs (digest-of st dep) 0 12)
                     :else
                     (let [seen (loop [seen #{dep} todo [dep]]
@@ -874,10 +874,9 @@
 ;; ── stamps: the final pass ──────────────────────────────────────────────────────────────────────────────────────
 
 (defn- stamp-all*
-  "records.py stamp_all over the tree's entries: the built/ stamps of the named definitions"
-  [root entries names]
-  (let [have (set (map first entries))
-        st (new-stamp-state root have (into {} (map (fn [[rel _ raw]] [rel raw]) entries)))
+  "the built/ stamps of the named definitions. have: is there a record at a relative path; raws: its text"
+  [root have raws names]
+  (let [st (new-stamp-state root have raws)
         memo (atom {})]
     (doseq [nm names]
       (let [d (join-path root (def-rel nm)) bd (join-path d "built")
@@ -891,7 +890,7 @@
         (doseq [f hv]
           (when-not (contains? want f)
             (let [dep (unesc (subs f 0 (last-index-of-byte f 64)))]
-              (when-not (and (exists? (join-path d "deps")) (contains? depset dep) (not (contains? have (def-rel dep))))
+              (when-not (and (exists? (join-path d "deps")) (contains? depset dep) (not (have (def-rel dep))))
                 (wasi/path-unlink-file (join-path bd f))))))
         (when (seq want) (mkdirs! bd))
         (doseq [f (sort-strs (vec want))]
@@ -899,12 +898,22 @@
         (when (and (dir? bd) (empty? (list-dir bd))) (wasi/path-remove-directory bd))))
     nil))
 
+(defn- entries-by-rel [entries] (into {} (map (fn [[rel _ raw]] [rel raw]) entries)))
+
+(defn stamp-some
+  "the named definitions' built/ stamps against the tree's current records, as stamp-all, the records read being theirs
+   and those they depend on alone -> nil"
+  [vsdir root names]
+  (reset! vs-dir vsdir)
+  (let [text (memoize (fn [rel] (read-bytes (join-path (join-path root rel) "record"))))]
+    (stamp-all* root (fn [rel] (some? (text rel))) text names)))
+
 (defn stamp-all
   "records.py stamp_all(root, names): the named definitions' built/ stamps against the tree's current records, nothing
    printed -> nil"
   [vsdir root names]
   (reset! vs-dir vsdir)
-  (stamp-all* root (all-defs root) names))
+  (let [m (entries-by-rel (all-defs root))] (stamp-all* root m m names)))
 
 (defn stamps
   "records.py stamps: every definition's built/ stamps against the whole tree's current records — one empty file
@@ -914,7 +923,7 @@
   (reset! vs-dir vsdir)
   (let [entries (all-defs root)
         names (mapv (fn [[_ _ raw]] (:name (read-record raw))) entries)]
-    (stamp-all* root entries names)
+    (let [m (entries-by-rel entries)] (stamp-all* root m m names))
     (let [n (reduce (fn [n [_ d _]] (let [bd (join-path d "built")] (+ n (if (dir? bd) (count (list-dir bd)) 0)))) 0 entries)]
       (println (cat* "RECORDS-STAMPS: " (str n) " stamps over " (str (count names)) " definitions")))
     0))
@@ -1090,6 +1099,60 @@
   [root]
   (into [] (keep (fn [[_ _ raw]] (let [r (read-record raw)] (when (some? (:type r)) [(:name r) (:type r)])))) (all-defs root)))
 
+(defn- install-entries
+  "one definition's part of an install bundle (bundle), its entries numbered form -> {:parts :nrec :nleaf :ent :tpl :lf}, or
+   nil for a drop-hc record that is not kept; tset: the names whose entry is a template (tag 9)"
+  [root tset keep-drophc loads form n]
+  (let [d (join-path root (def-rel n))
+        raw (or (read-bytes (join-path d "record")) (die 1 (cat* "records: no record for " n)))
+        r (read-record raw)]
+    (when-not (and (= (:link r) "drop-hc") (not keep-drophc))
+      (let [mods (mapv (fn [m] (let [lv (leaves-of r (get m "role"))
+                                     [mod sites] (session-form-of d (get m "file") (count lv))]
+                                 [m mod lv sites]))
+                       (remove (fn [m] (declare-store? r m)) (:mods r)))
+            lf (when keep-drophc
+                 (keep (fn [[m mod _ _]] (when (and (contains? #{1 5} (get m "kind")) (not (contains-bytes? mod "invoke.d0")))
+                                           (let [x (mod-name m r)] (if (= x "") (:name r) x)))) mods))
+            parts (reduce (fn [parts [m mod lv sites]]
+                            (let [nm (mod-name m r)]
+                              (into parts
+                                    (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
+                                            (mapcat (fn [leaf ss] (concat [(b/uleb (count leaf)) leaf (b/uleb (count ss))] (map b/uleb ss))) lv sites)
+                                            [(b/uleb (count mod)) mod]
+                                            (if (present m "arity")
+                                              [(b/uleb 10) (b/uleb (+ (get m "arity") (if (present m "rest") 0x10000 0)))]
+                                              [])
+                                            (if (and loads (contains? #{0 2} (get m "kind"))) [(b/uleb 12) (b/uleb (or (:load r) 0))] [])))))
+                          [] mods)
+            parts (reduce (fn [parts [m _ _ _]]
+                            (if (present m "cid")
+                              (let [c (get m "cid")] (into parts [(b/uleb 2) (b/uleb (count c)) c (b/uleb (get m "capc")) (b/uleb (get m "argc"))]))
+                              parts))
+                          parts mods)
+            ;; every record with a span is a cache entry, its deps its `deps` file's lines — none when it has
+            ;; none: a late body (`order 1000000`, no Y rows, so no deps file) is an entry with no dependencies
+            ;; (records.py cmd_bundle: installed with no entry, the session recompiled it in every harvest)
+            dtext (read-bytes (join-path d "deps"))
+            span (when (some? (:span r)) (source-span r))
+            deps (if (some? dtext) (text-lines dtext) [])
+            nm (when (some? span) (entry-name r span))
+            tpl? (and (some? span) (contains? tset (:name r)))]
+        {:parts (if (nil? span)
+                  parts
+                  (into (into parts (concat [(b/uleb 8) (b/uleb (count nm)) nm (b/uleb (count span)) span (b/uleb (count mods)) (b/uleb (count deps))]
+                                            (mapcat (fn [x] [(b/uleb (count x)) x]) deps)))
+                        (if tpl? [(b/uleb 9) (b/uleb (count nm)) nm] [])))
+         :nrec (count mods) :nleaf (reduce + 0 (map (fn [[_ _ lv _]] (count lv)) mods)) :ent (if (nil? span) 0 1) :tpl (if tpl? 1 0) :lf lf}))))
+
+(defn- link-flavored! [lf]
+  (when (seq lf)
+    (die 1 (cat* "RECORDS-BUNDLE: " (str (count lf)) " link-flavored fn modules (first " (first lf) ") — re-mint their sources with "
+                 "toolchain/eve-mint (loader flavor: invoke.d0-d3)"))))
+
+(defn- type-entries [tt]
+  (mapcat (fn [[nm t]] [(b/uleb 11) (b/uleb (count nm)) nm (b/uleb (count t)) t]) tt))
+
 (defn bundle
   "records.py bundle: THE INSTALL's input (boot.vs ses_install, \"VSRB\" 1) for the named definitions, deps first
    (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
@@ -1101,64 +1164,15 @@
   [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types type-limit loads]}]
   (reset! vs-dir vsdir)
   (let [tset (if templates (template-names root) #{})
-        [parts nrec nleaf nent ntpl lf]
-        (reduce
-         (fn [[parts nrec nleaf nent ntpl lf] [form n]]
-           (let [d (join-path root (def-rel n))
-                 raw (or (read-bytes (join-path d "record")) (die 1 (cat* "records: no record for " n)))
-                 r (read-record raw)]
-             (if (and (= (:link r) "drop-hc") (not keep-drophc))
-               [parts nrec nleaf nent ntpl lf]
-               (let [mods (mapv (fn [m] (let [lv (leaves-of r (get m "role"))
-                                              [mod sites] (session-form-of d (get m "file") (count lv))]
-                                          [m mod lv sites]))
-                                (remove (fn [m] (declare-store? r m)) (:mods r)))
-                     lf (if keep-drophc
-                          (into lf (keep (fn [[m mod _ _]] (when (and (contains? #{1 5} (get m "kind")) (not (contains-bytes? mod "invoke.d0")))
-                                                              (let [x (mod-name m r)] (if (= x "") (:name r) x)))) mods))
-                          lf)
-                     parts (reduce (fn [parts [m mod lv sites]]
-                                     (let [nm (mod-name m r)]
-                                       (into parts
-                                             (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
-                                                     (mapcat (fn [leaf ss] (concat [(b/uleb (count leaf)) leaf (b/uleb (count ss))] (map b/uleb ss))) lv sites)
-                                                     [(b/uleb (count mod)) mod]
-                                                     (if (present m "arity")
-                                                       [(b/uleb 10) (b/uleb (+ (get m "arity") (if (present m "rest") 0x10000 0)))]
-                                                       [])
-                                                     (if (and loads (contains? #{0 2} (get m "kind"))) [(b/uleb 12) (b/uleb (or (:load r) 0))] [])))))
-                                   parts mods)
-                     parts (reduce (fn [parts [m _ _ _]]
-                                     (if (present m "cid")
-                                       (let [c (get m "cid")] (into parts [(b/uleb 2) (b/uleb (count c)) c (b/uleb (get m "capc")) (b/uleb (get m "argc"))]))
-                                       parts))
-                                   parts mods)
-                     ;; every record with a span is a cache entry, its deps its `deps` file's lines — none when it has
-                     ;; none: a late body (`order 1000000`, no Y rows, so no deps file) is an entry with no dependencies
-                     ;; (records.py cmd_bundle: installed with no entry, the session recompiled it in every harvest)
-                     dtext (read-bytes (join-path d "deps"))
-                     span (when (some? (:span r)) (source-span r))
-                     [parts nent ntpl]
-                     (if (nil? span)
-                       [parts nent ntpl]
-                       (let [deps (if (some? dtext) (text-lines dtext) []) nm (entry-name r span)
-                             parts (into parts (concat [(b/uleb 8) (b/uleb (count nm)) nm (b/uleb (count span)) span (b/uleb (count mods)) (b/uleb (count deps))]
-                                                       (mapcat (fn [x] [(b/uleb (count x)) x]) deps)))]
-                         (if (contains? tset (:name r))
-                           [(into parts [(b/uleb 9) (b/uleb (count nm)) nm]) (inc nent) (inc ntpl)]
-                           [parts (inc nent) ntpl])))]
-                 [parts (+ nrec (count mods)) (+ nleaf (reduce + (map (fn [[_ _ lv _]] (count lv)) mods))) nent ntpl lf]))))
-         [["VSRB" (b/byte-str 1)] 0 0 0 0 []]
-         (map-indexed vector (if keep-order names (order-defs root names))))]
-    (when (seq lf)
-      (die 1 (cat* "RECORDS-BUNDLE: " (str (count lf)) " link-flavored fn modules (first " (first lf) ") — re-mint their sources with "
-                   "toolchain/eve-mint (loader flavor: invoke.d0-d3)")))
+        es (vec (keep (fn [[form n]] (install-entries root tset keep-drophc loads form n))
+                      (map-indexed vector (if keep-order names (order-defs root names)))))
+        sum (fn [k] (reduce + 0 (map k es)))]
+    (link-flavored! (vec (mapcat :lf es)))
     (let [tt (if types (filterv (fn [[_ t]] (ses/type-fits? t type-limit)) (type-table root)) [])
-          parts (reduce (fn [parts [nm t]] (into parts [(b/uleb 11) (b/uleb (count nm)) nm (b/uleb (count t)) t])) parts tt)
-          out (b/join-bytes (conj parts (b/uleb 0)))]
+          out (b/join-bytes (concat ["VSRB" (b/byte-str 1)] (mapcat :parts es) (type-entries tt) [(b/uleb 0)]))]
       (write-bytes! outp out)
-      (println (cat* "RECORDS-BUNDLE: " outp-label " " (str (count out)) " B · records " (str nrec) " · leaves " (str nleaf)
-                     " · entries " (str nent) (if templates (cat* " · templates " (str ntpl)) "")
+      (println (cat* "RECORDS-BUNDLE: " outp-label " " (str (count out)) " B · records " (str (sum :nrec)) " · leaves " (str (sum :nleaf))
+                     " · entries " (str (sum :ent)) (if templates (cat* " · templates " (str (sum :tpl))) "")
                      (if types (cat* " · types " (str (count tt))) "")))
       0)))
 
@@ -2714,7 +2728,7 @@
 
 (defn with-closures
   "names with the lifted closures their records name put ahead of them, and those these name, but the ones in have (a set).
-   clos: a record's name -> the closures it names that have a record (program-run's :clos). Two files whose functions have
+   clos: a record's name -> the closures it names that have a record (a map, or a function). Two files whose functions have
    one closure have one record of it, which says one file (its name is its content), so what stands without that file
    needs it by name. MEASURED before (2026-12-27, usermanager, 123 such closures): ring.util.response edited, the bundle
    of the files before it held instaparse.auto-flatten-seq and not its closure, whose record says clojure.core.reducers, a
@@ -2723,81 +2737,120 @@
   (loop [work (vec names) have (into have names) extra ()]
     (if (empty? work)
       (into (vec extra) names)
-      (let [cs (vec (distinct (remove have (get clos (peek work)))))]
+      (let [cs (vec (distinct (remove have (clos (peek work)))))]
         (recur (into (pop work) cs) (into have cs) (into extra cs))))))
 
+(defn- own-records
+  "a file's records (rs: [[relpath record] …]) placed at its forms -> {:own [[[relpath record] …] a form] :missing [form-index …]}.
+   A form's records are found by its text (their span); one whose text has none, and is not in empty (the digests of forms
+   that make no code), is missing: the records do not hold the file. Forms of one text take their records by the numbers in
+   their statements' names, in order (stmt-named!), the definition that kept its name last (named-twice!)"
+  [rs text empty]
+  (let [form-of (fn [r] (let [nm (:name r) i (find-bytes nm "/__form" 0)] (when (>= i 0) (mod (parse-int (subs nm (+ i 7))) 1000000))))
+        by-dig (reduce (fn [m [rel r]] (update m (after-colon (or (:span r) (:of r) "sha256:-")) (fn [v] (conj (or v []) [rel r])))) {} rs)
+        digs (mapv (fn [[f _]] (sha f)) (form-texts text))
+        times (reduce (fn [m d] (assoc m d (inc (get m d 0)))) {} digs)
+        ;; a text's records, one group an occurrence, or nil when they are not that many
+        groups (into {} (map (fn [[d v]]
+                               (let [n (get times d 0)
+                                     js (b/sort-ints (vec (set (keep (fn [[_ r]] (form-of r)) v))))
+                                     named (filterv (fn [[_ r]] (nil? (form-of r))) v)
+                                     of (fn [j] (filterv (fn [[_ r]] (= j (form-of r))) v))]
+                                 [d (cond (= n 1) [v]
+                                          (and (= (count js) n) (seq js)) (let [g (mapv of js)] (conj (pop g) (into (peek g) named)))
+                                          (and (= (inc (count js)) n) (seq named)) (conj (mapv of js) named)
+                                          :else nil)]))
+                             by-dig))]
+    (loop [i 0 seen {} own [] missing []]
+      (if (= i (count digs))
+        {:own own :missing missing}
+        (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
+          (recur (inc i) (assoc seen d (inc k))
+                 (conj own (vec (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
+                 (if (or (seq g) (contains? empty d)) missing (conj missing i))))))))
+
+(defn file-unit
+  "what a file of a program is started from: its records rs placed at its forms (own-records) -> {:recs [[relpath record] …]
+   :names [name …] :run <its lines of the run list> :clos [[closure <its lines>] …] :missing [form-index …]}, in load
+   order: its definitions in its forms' order, a form's functions first (fns-first). The lifted closures its records name,
+   and those these name, are apart and in no file's lines (at: a closure's name -> [relpath record], or nil where it has no
+   record): two files whose functions have one closure have one record of it, and it stands once, ahead of the first file
+   that names it (run-order)"
+  [rs text empty at]
+  (let [{:keys [own missing]} (own-records rs text empty)
+        own (mapv (fn [g] (filterv (fn [[_ r]] (not (clo? (:name r)))) g)) own)
+        by-name (into {} (map (fn [[_ r]] [(:name r) r]) (apply concat own)))
+        named (memoize (fn [n] (if-let [r (or (get by-name n) (second (at n)))] (filterv at (leaf-clos r)) [])))
+        lined (mapv (fn [g] (mapv (fn [[rel r]] [[rel r] (run-lines rel r)]) g)) own)
+        recs (vec (mapcat (fn [g] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? g) (remove fn? g))))) lined))
+        names (mapv (fn [[_ r]] (:name r)) recs)
+        all (with-closures names #{} named)
+        text-of (fn [ls] (b/join-bytes (mapcat (fn [l] [(nth l 3) "\n"]) ls)))]
+    {:recs recs :names names :missing missing
+     :run (text-of (mapcat (fn [g] (fns-first (mapcat second g))) lined))
+     :clos (mapv (fn [c] (let [[rel r] (at c)] [c (text-of (run-lines rel r))])) (subvec all 0 (- (count all) (count names))))}))
+
 (defn program-run
-  "the run list of a program's own records: each of files ([[source text] …], in load order) whole, its definitions in
-   its forms' order -> {:lines [line …] :from <the lines before the last file's: the program's own> :names {source [name …]}
-   :clos {name [closure …]} :missing [[source form-index] …]}, :names in the lines' order, :clos the closures with a record
-   that a record names. A closure stands once, ahead of the first file whose records name it (with-closures). A form's records are found by its text
-   (their span); one whose text has none, and is not in empty (the digests of forms that make no code), is missing: the
-   records do not hold the program. Forms of one text take their records by the numbers in their statements' names, in
-   order (stmt-named!), the definition that kept its name last (named-twice!)"
+  "the units (file-unit) of a program's files ([[source text] …], in load order) from the records tree at root
+   -> {:units {source unit} :missing [[source form-index] …]}"
   [root files empty]
   (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
                        {} (all-defs root))
         clo-rec (into {} (for [[_ v] by-src [rel r] v :when (clo? (:name r))] [(:name r) [rel r]]))
-        clos (into {} (for [[_ v] by-src [_ r] v :let [cs (filterv (fn [c] (contains? clo-rec c)) (leaf-clos r))] :when (seq cs)] [(:name r) cs]))
-        form-of (fn [r] (let [nm (:name r) i (find-bytes nm "/__form" 0)] (when (>= i 0) (mod (parse-int (subs nm (+ i 7))) 1000000))))]
-    (reduce
-     (fn [out [src text]]
-       (let [rs (get by-src src [])
-             by-dig (reduce (fn [m [rel r]] (update m (after-colon (or (:span r) (:of r) "sha256:-")) (fn [v] (conj (or v []) [rel r])))) {} rs)
-             digs (mapv (fn [[f _]] (sha f)) (form-texts text))
-             times (reduce (fn [m d] (assoc m d (inc (get m d 0)))) {} digs)
-             ;; a text's records, one group an occurrence, or nil when they are not that many
-             groups (into {} (map (fn [[d v]]
-                                    (let [n (get times d 0)
-                                          js (b/sort-ints (vec (set (keep (fn [[_ r]] (form-of r)) v))))
-                                          named (filterv (fn [[_ r]] (nil? (form-of r))) v)
-                                          of (fn [j] (filterv (fn [[_ r]] (= j (form-of r))) v))]
-                                      [d (cond (= n 1) [v]
-                                               (and (= (count js) n) (seq js)) (let [g (mapv of js)] (conj (pop g) (into (peek g) named)))
-                                               (and (= (inc (count js)) n) (seq named)) (conj (mapv of js) named)
-                                               :else nil)]))
-                                  by-dig))]
-         (loop [i 0 seen {} own [] missing (:missing out)]
-           (if (= i (count digs))
-            (let [have (:have out)
-                  names (vec (mapcat (fn [rs] (map first rs)) own))
-                  all (with-closures names have clos)
-                  ahead (subvec all 0 (- (count all) (count names)))
-                  first? (fn [[n _]] (not (and (clo? n) (contains? have n))))]
-             {:from (count (:lines out))
-              :clos clos
-              :have (into have (filter clo? all))
-              :lines (into (:lines out)
-                           (map (fn [l] (nth l 3)) (concat (mapcat (fn [c] (let [[rel r] (get clo-rec c)] (run-lines rel r))) ahead)
-                                                           (mapcat (fn [rs] (fns-first (mapcat second (filter first? rs)))) own))))
-              :names (assoc (:names out) src (vec (mapcat (fn [rs] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? rs) (remove fn? rs))))) own)))
-              :missing missing})
-             (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
-               (recur (inc i) (assoc seen d (inc k))
-                      (conj own (mapv (fn [[rel r]] [(:name r) (run-lines rel r)])
-                                      (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
-                      (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
-     {:lines [] :from 0 :clos {} :have #{} :names {} :missing []} files)))
+        units (mapv (fn [[src text]] [src (file-unit (get by-src src []) text empty clo-rec)]) files)]
+    {:units (into {} units)
+     :missing (vec (mapcat (fn [[src u]] (map (fn [i] [src i]) (:missing u))) units))}))
 
-(defn run-list
-  "one run list of parts ([[records-root lines] …], in load order) less what the ready-made core holds already (core: its
-   own list's lines, matched by content, one for one): the paths made whole and the statements numbered -> text, or nil
-   when the core holds a definition the parts do not (a program of another core). A part's line `program` stands before
-   the first line of the program's own file and is passed on: a boot snapshot holds nothing from there on"
-  [parts core]
-  (let [body (fn [l] (subs l (inc (index-of-byte l 32 0))))
-        have (reduce (fn [m l] (let [b (body l)] (assoc m b (inc (get m b 0))))) {} core)]
-    (loop [ps (mapcat (fn [[root ls]] (map (fn [l] [root l]) ls)) parts) have have form 1 out []]
-      (if (empty? ps)
-        (when (every? (fn [[_ n]] (= n 0)) have) (b/join-bytes (mapcat (fn [l] [l "\n"]) out)))
-        (let [[root l] (first ps) own? (= l "program") b (if own? l (body l)) n (get have b 0)]
-          (cond
-            own? (recur (rest ps) have form (conj out l))
-            (> n 0) (recur (rest ps) (assoc have b (dec n)) form out)
-            :else
-            (let [[h k a & more] (fields b) stmt (or (= k "0") (= k "2"))]
-              (recur (rest ps) have (if stmt (inc form) form)
-                     (conj out (cat* root "/" (subs l 0 (index-of-byte l 32 0)) " " h " " k " " (if stmt (str form) a) " " (b/join-bytes (interpose " " more))))))))))))
+(defn named-records
+  "the records of the named definitions (those there are) and how a closure's is found, for file-unit -> [[[relpath record] …] at]"
+  [root names]
+  (let [rd (memoize (fn [n] (let [rel (def-rel n) raw (read-bytes (join-path (join-path root rel) "record"))] (when raw [rel (read-record raw)]))))]
+    [(vec (keep rd names)) rd]))
+
+(defn run-order
+  "units ([{:run :clos} …], in load order) as one text of a run list, a closure once, ahead of the first that names it;
+   have: an atom, the set of the closures placed before"
+  [units have]
+  (b/join-bytes (mapcat (fn [u] (concat (keep (fn [[c t]] (when-not (contains? @have c) (swap! have conj c) t)) (:clos u)) [(:run u)])) units)))
+
+(defn unit-deps
+  "what a later launch judges a file's definitions by without reading their records (unit: file-unit's), a line a record:
+   `N <v|f|-> <the digest of its form> <its record's digest, 12> <its entry's name> <name>`, v a value definition, f a
+   function, - a top-level form, the fields parted by tabs; then `D <name>` for each of its `deps` lines and `I <name>` for
+   each definition it inlines. sha-of: a name's record digest, or nil"
+  [root unit sha-of]
+  (b/join-bytes
+   (mapcat (fn [[rel r]]
+             (let [nm (:name r) raw (:raw r) span (when (some? (:span r)) (source-span r))]
+               (concat ["N\t" (cond (contains-bytes? raw " kind=2") "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
+                        "\t" (after-colon (or (:span r) (:of r) "sha256:-")) "\t" (subs (or (sha-of nm) (record-digest raw)) 0 12)
+                        "\t" (if (some? span) (entry-name r span) "-") "\t" nm "\n"]
+                       (mapcat (fn [l] ["D " (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)) "\n"])
+                               (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) [])))
+                       (loop [p (find-bytes raw "\ninline " 0) out []]
+                         (if (< p 0) out (let [e (line-end raw (inc p) (count raw))] (recur (find-bytes raw "\ninline " e) (conj out "I " (subs raw (+ p 8) e) "\n"))))))))
+           (:recs unit))))
+
+(defn unit-types
+  "a file's part of THE TYPE TABLE (type-table) as install entries, its closures' with it; limit: bundle's type-limit"
+  [unit at limit]
+  (b/join-bytes (type-entries (keep (fn [r] (when (and (some? (:type r)) (ses/type-fits? (:type r) limit)) [(:name r) (:type r)]))
+                                    (concat (map second (:recs unit)) (keep (fn [[c _]] (second (at c))) (:clos unit)))))))
+
+(defn unit-body
+  "a file's records as install entries, each to do what its own compile did (bundle :loads) -> {:own <the entries of names>
+   :clos [[closure <its entries>] …]}: a session installs a file that did not change from these, so they are made once"
+  [root names clos]
+  (let [k (count clos)
+        part (fn [form n] (let [e (install-entries root #{} true true form n)] (link-flavored! (:lf e)) (b/join-bytes (:parts e))))]
+    {:clos (vec (map-indexed (fn [i c] [c (part i c)]) clos))
+     :own (b/join-bytes (map-indexed (fn [i n] (part (+ k i) n)) names))}))
+
+(defn install-bundle "install entries (texts) as one bundle's bytes" [entries]
+  (b/join-bytes (concat ["VSRB" (b/byte-str 1)] entries [(b/uleb 0)])))
+
+(defn template-entries "the entries that say of these entry names that each is a template (tag 9)" [names]
+  (b/join-bytes (mapcat (fn [nm] [(b/uleb 9) (b/uleb (count nm)) nm]) names)))
 
 ;; ── the divergence mark (records.py snapshot / mark_divergence) ─────────────────────────────────────────────────
 
@@ -2900,7 +2953,8 @@
   (let [overflow (when (some (fn [p] (= p "--overflow=throw")) pairs) "throw")
         load? (boolean (some (fn [p] (= p "--load")) pairs))
         insts (set (keep (fn [p] (when (starts? p "--inst=") (to-int (subs p 7)))) pairs))
-        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (starts? p "--inst=") (= p "--load"))) pairs))
+        made-file (some (fn [p] (when (starts? p "--made=") (subs p 7))) pairs)
+        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (starts? p "--inst=") (starts? p "--made=") (= p "--load"))) pairs))
         [reqsrc only forms minter]
         (reduce (fn [[reqsrc only forms minter] p]
                   (cond (starts? p "--only=@") [reqsrc (set (name-lines (or (read-bytes (subs p 8)) (die 1 (cat* "records: cannot read " (subs p 8)))))) forms minter]
@@ -2974,7 +3028,7 @@
         acc (atom {:written [] :changed [] :skipped []})
         zrows (b/sort-by-index (fn [x y] (< (first x) (first y)))
                                (vec (keep (fn [f] (when (= (first f) "Z") [(to-int (nth f 1)) (to-int (nth f 2)) (to-int (nth f 3)) (to-int (nth f 4)) (to-int (nth f 5))])) rows)))
-        made (atom {})]   ;; source -> the names this write produced from it
+        made (atom {})]   ;; source -> the names this write produced from it (--made=<file>: `<source>\t<name>` lines)
     (trace "write: rehomed")
     (doseq [src (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))]
       (let [us (or (om-get units src) []) produced (atom #{})]
@@ -3033,6 +3087,7 @@
         (if-let [[src dig] (get stay nm)]
           (write-bytes! (join-path d "record") (said-of (read-bytes (join-path d "record")) src dig))
           (do (rm-tree! d) (println (py-text (cat* "RECORDS-DELETED " nm))))))))
+    (when made-file (write-bytes! made-file (b/join-bytes (for [[src ns] @made n (sort-strs (vec ns)) x [src "\t" n "\n"]] x))))
     (trace "write: units written")
     (pm-report)
     (let [{:keys [written changed skipped]} @acc

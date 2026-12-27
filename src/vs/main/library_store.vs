@@ -93,20 +93,9 @@
                               :else l)) ls)]
     (str/join "\n" ls)))
 
-(def ^:private by-address
-  "the private names a compile makes from a node's address (program_runtime.vs lf_name, hb_lift): byte 1, then `lfn` or `hb`.
-   A record's text spells that byte `\\x01` in a leaf and `%01` in a module line"
-  ["01lfn" "01hb"])
-(defn- of-one-session?
-  "does a record name a function by its address? Another session may give that name to another function, so records that
-   have one stay with the program whose session wrote them"
-  [r]
-  (boolean (some (fn [m] (str/includes? (:raw r) m)) by-address)))
-
 (defn give!
   "the records of units ([{:logical :mark :text :forms}]: library files every form of which rec holds, or empty says makes
-   no code) put into the store -> [logical] of those it did not have. A version that stands is left as it is. A file with a
-   record of-one-session? is not given"
+   no code) put into the store -> [logical] of those it did not have. A version that stands is left as it is"
   [store rec empty units]
   (let [defs (mapv (fn [[rel dir raw]] [rel dir (records/read-record raw)]) (if (seq units) (records/all-defs rec) []))
         by-path (into {} (map (fn [[rel _ r]] [rel r]) defs))
@@ -122,7 +111,7 @@
                   clos (remove (fn [[rel _]] (contains? mine rel)) (closures by-path (map (fn [x] (nth x 2)) own)))
                   base (str store "/" logical "/" (subs mark 0 16))
                   v (str (subs (ses/sha text) 0 16) "-" (subs (ses/sha (str/join "\n" stamps)) 0 16))]
-              (when-not (or (fs/file? (str base "/" v "/meta")) (some of-one-session? (concat (map (fn [x] (nth x 2)) own) (map (fn [[rel _]] (get by-path rel)) clos))))
+              (when-not (fs/file? (str base "/" v "/meta"))
                 (let [tmp (str base "/.tmp-" (fs/unique))
                       digs (distinct (map ses/sha forms))]
                   (fs/mkdirs tmp)
