@@ -886,9 +886,21 @@ static int pcall(thr_t *th, const vs_ref *r, const int64_t *a, uint64_t *out, ch
  * such rows (an image linked before them: the caller goes on as it did without), -1 a call failed (*why). ── */
 /* text interned by the image: ThreadUnsafeLoadScratch(n) -> a block of this thread's, the text written whole, then
  * vs.load.intern(block, n) -> the leaf (the block freed by the image) */
+/* a NUL of a text (a qualified symbol's, before its namespace's length) stands in a module's C as the bytes C0 80, which no UTF-8
+ * text holds: a C string ends at a NUL (ModC.java cstr, ModI.java str). -> the text itself (the caller frees), or NULL: it has none */
+static char *text_plain(const char *text, size_t *len) {
+  if (!memmem(text, *len, "\xc0\x80", 2)) return NULL;
+  char *p = malloc(*len);
+  size_t o = 0;
+  for (size_t i = 0; i < *len; i++) if (i + 1 < *len && !memcmp(text + i, "\xc0\x80", 2)) { p[o++] = 0; i++; } else p[o++] = text[i];
+  *len = o;
+  return p;
+}
 static int load_leaf(thr_t *th, const char *text, size_t len, int32_t *leaf, char **why) {
   const vs_ref *scr = img_func("ThreadUnsafeLoadScratch"), *intern = img_func("vs.load.intern");
   if (!scr || !intern) return 0;
+  char *plain = text_plain(text, &len);
+  if (plain) text = plain;
   int64_t a[MAXARG] = {(int64_t) len};
   uint64_t v = 0;
   if (!pcall(th, scr, a, &v, why)) return -1;
@@ -898,6 +910,7 @@ static int load_leaf(thr_t *th, const char *text, size_t len, int32_t *leaf, cha
     return -1;
   }
   memcpy(img_mem->base + at, text, len);
+  free(plain);
   int64_t b[MAXARG] = {(int64_t) at, (int64_t) len};
   if (!pcall(th, intern, b, &v, why)) return -1;
   *leaf = (int32_t) v;

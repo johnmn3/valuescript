@@ -697,9 +697,42 @@ static void die_too_large(const char *log) {   /* vs.c tier_done reads these wor
 }
 
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
+/* the C emitter made ready: the native module compiler at `nat` (*nativep 1), or a JVM's class path (jar, cls), its classes compiled
+ * once; its result: 1 ready, 0 not (the log says why) */
+static int emitter_ready(const char *cache, const char *tid, const char *log, char *nat, size_t nn, int *nativep, char *jar, size_t jn,
+                         char *cls, size_t cn, int *killed) {
+  char src[4300], modc[4500], clsclass[4500], clstmp[4500];
+  int ok = 1, native = native_translator(cache, tid, nat, nn);   /* no JVM: ModC as a native executable */
+  if (!native && !ensure_jar(cache, jar, jn, log)) ok = 0;
+  /* the emitter's classes, compiled once per source into the toolchain, published by rename */
+  snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
+  snprintf(modc, sizeof modc, "%s/ModC.java", src);
+  char enc[4400];
+  encoding_patch(enc, sizeof enc);
+  if (ok) { /* the classes' directory is named by both sources: the emitter and its Endive patch */
+    emitter_classes(cache, modc, enc, cls, cn);
+    if (!cls[0]) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
+  }
+  if (ok && !native) {
+    snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
+    if (!exists(clsclass)) {
+      const char *javac = getenv("JAVAC");
+      double t = now_ms();
+      snprintf(clstmp, sizeof clstmp, "%s.tmp.%ld", cls, (long) getpid());
+      rm_rf(clstmp);
+      mkdirs(clstmp);
+      char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
+                      "-d", clstmp, modc, enc, 0};
+      if (!run_kill_retry(argv, log, killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
+      else if (!publish_dir(clstmp, cls, clsclass)) { ok = 0; logf_(log, "vs-aot: cannot publish the emitter's classes at %s%.0f\n", cls, 0); }
+      else logf_(log, "vs-aot: the emitter's classes compiled (%s), %.0f ms\n", cls, now_ms() - t);
+    }
+  }
+  *nativep = native;
+  return ok;
+}
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
-  char tc[4200], lib[4300], jar[4400], src[4300], cls[4400], clsclass[4500],
-       clstmp[4500], lock[4300], tmp[4300], cdir[4400], log[4400], modc[4500], hdr[4400], hdrcp[4500], build[4500],
+  char tc[4200], lib[4300], jar[4400], cls[4400], lock[4300], tmp[4300], cdir[4400], log[4400], hdr[4400], hdrcp[4500], build[4500],
        failed[4300], failedlog[4400], wasmhex[65];
   double t0 = now_ms(), t;
   int killed = 0;   /* a step ended by a signal: the failure is not kept as <key>.failed */
@@ -717,34 +750,8 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   rm_rf(tmp);
   mkdirs(cdir);
   snprintf(log, sizeof log, "%s/build.log", cdir);
-  int ok = 1;
   char nat[4400];
-  int native = native_translator(cache, tid, nat, sizeof nat);   /* no JVM: ModC as a native executable */
-  if (!native && !ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
-  /* the emitter's classes, compiled once per source into the toolchain, published by rename */
-  snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
-  snprintf(modc, sizeof modc, "%s/ModC.java", src);
-  char enc[4400];
-  encoding_patch(enc, sizeof enc);
-  if (ok) { /* the classes' directory is named by both sources: the emitter and its Endive patch */
-    emitter_classes(cache, modc, enc, cls, sizeof cls);
-    if (!cls[0]) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
-  }
-  if (ok && !native) {
-    snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
-    if (!exists(clsclass)) {
-      const char *javac = getenv("JAVAC");
-      t = now_ms();
-      snprintf(clstmp, sizeof clstmp, "%s.tmp.%ld", cls, (long) getpid());
-      rm_rf(clstmp);
-      mkdirs(clstmp);
-      char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
-                      "-d", clstmp, modc, enc, 0};
-      if (!run_kill_retry(argv, log, &killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
-      else if (!publish_dir(clstmp, cls, clsclass)) { ok = 0; logf_(log, "vs-aot: cannot publish the emitter's classes at %s%.0f\n", cls, 0); }
-      else logf_(log, "vs-aot: the emitter's classes compiled (%s), %.0f ms\n", cls, now_ms() - t);
-    }
-  }
+  int native = 0, ok = emitter_ready(cache, tid, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
   /* emit */
   if (ok) {
     const char *java = getenv("JAVA");
@@ -1863,6 +1870,183 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   return 1;
 }
 
+/* ---- THE RECORDS' OBJECTS (`--records <list> <run list>`): `vs run` starts a program from its stored records ----
+ * A line of the list is `<a record's module> <the sha256 its record gives it> <what the loader needs of it>`; the run list gets `objects <a shared object>` for each
+ * object that holds one of them, then a line a record, `<the sha256 of its bytes> <what the loader needs>`, in the list's order.
+ *
+ * A record's native code is keyed by its bytes, whatever program names it: the store <cache>/.records/<toolchain, 16>/<HOST>.<recipe8>
+ * holds batches, <id>.so beside <id>.sha, the records in it (vsmod_describe_<sha, 16> each). Only the records no batch holds are
+ * compiled, together, as the next batch; its .sha is written after its .so, by a rename, so a build that is stopped leaves nothing that
+ * is taken for whole. The records of a pack stand in <aot>/prebuilt/records/<HOST>, looked at first. */
+typedef struct { char sha[65]; int so, next; } recobj_t;   /* next: the one before it of its hash, + 1 */
+static recobj_t *ROBJ;
+static int NROBJ, RHASH[1 << 16];
+static char **RSO;
+static int NRSO, *RSO_USED;
+static unsigned rhash(const char *h) {
+  unsigned v = 0;
+  for (int i = 0; i < 4; i++) v = v << 4 | (unsigned) (h[i] <= '9' ? h[i] - '0' : h[i] - 'a' + 10);
+  return v & 0xffff;
+}
+static int robj_find(const char *sha) {
+  for (int i = RHASH[rhash(sha)]; i; i = ROBJ[i - 1].next) if (!memcmp(ROBJ[i - 1].sha, sha, 64)) return ROBJ[i - 1].so;
+  return -1;
+}
+static void robj_add(const char *sha, int so) {
+  if (robj_find(sha) >= 0) return;
+  if (!(NROBJ & 1023) && !(ROBJ = realloc(ROBJ, sizeof *ROBJ * (size_t) (NROBJ + 1024)))) die(71, "memory", "out of memory");
+  recobj_t *o = ROBJ + NROBJ++;
+  memcpy(o->sha, sha, 64);
+  o->sha[64] = 0;
+  o->so = so;
+  o->next = RHASH[rhash(sha)];
+  RHASH[rhash(sha)] = NROBJ;
+}
+static void robj_batch(const char *dir, const char *id) {
+  char p[4700], l[80];
+  snprintf(p, sizeof p, "%s/%s.sha", dir, id);
+  FILE *f = fopen(p, "r");
+  if (!f) return;
+  RSO = realloc(RSO, sizeof *RSO * (size_t) (NRSO + 1));
+  RSO_USED = realloc(RSO_USED, sizeof *RSO_USED * (size_t) (NRSO + 1));
+  snprintf(p, sizeof p, "%s/%s.so", dir, id);
+  RSO[NRSO] = xstrdup(p);
+  RSO_USED[NRSO] = 0;
+  while (fgets(l, sizeof l, f)) if (strlen(l) == 65) { l[64] = 0; robj_add(l, NRSO); }
+  fclose(f);
+  NRSO++;
+}
+static void robj_store(const char *dir) {
+  DIR *d = opendir(dir);
+  struct dirent *e;
+  if (!d) return;
+  while ((e = readdir(d))) {
+    size_t n = strlen(e->d_name);
+    char id[300];
+    if (n < 5 || n > 299 || strcmp(e->d_name + n - 4, ".sha")) continue;
+    snprintf(id, sizeof id, "%.*s", (int) (n - 4), e->d_name);
+    robj_batch(dir, id);
+  }
+  closedir(d);
+}
+/* the records at paths[0..n) compiled as one batch of the store */
+static void records_build(const char *cache, const char *tid, const char *rhex, const char *dir, char **paths, char (*shas)[65], int n) {
+  char id[65], tmp[4600], cdir[4650], log[4700], list[4700], nat[4400], jar[4400], cls[4400], so[4700], p[4800], q[4800], hdr[4400], objcache[4300];
+  int native = 0, killed = 0;
+  sha256 s;
+  sha_init(&s);
+  for (int i = 0; i < n; i++) sha_update(&s, shas[i], 64);
+  sha_hex(&s, id);
+  id[32] = 0;
+  mkdirs(dir);
+  snprintf(tmp, sizeof tmp, "%s/%s.tmp.%ld", dir, id, (long) getpid());
+  snprintf(cdir, sizeof cdir, "%s/c", tmp);
+  mkdirs(cdir);
+  snprintf(log, sizeof log, "%s/build.log", tmp);
+  snprintf(list, sizeof list, "%s/list", tmp);
+  FILE *f = fopen(list, "w");
+  if (!f) die(73, "records: the list", list);
+  for (int i = 0; i < n; i++) {
+    char is[65];
+    if (!sha_file(paths[i], is)) die(66, "a record's module", paths[i]);
+    if (strcmp(is, shas[i])) die(66, "a record's module is not the one its record names", paths[i]);
+    fprintf(f, "%s\n", paths[i]);
+  }
+  if (fclose(f)) die(73, "records: the list", list);
+  double t = now_ms();
+  snprintf(CUR_MODULE, sizeof CUR_MODULE, "%d definitions", n);
+  int ok = emitter_ready(cache, tid, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
+  if (ok) {
+    const char *java = getenv("JAVA");
+    char cp[9000], xmx[32], nl[4800], nc[4800];
+    snprintf(xmx, sizeof xmx, "-Xmx%ldm", emit_heap_mb());
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
+    char *av[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", "--records", list, cdir, 0};
+    char *nv[] = {nat, "--records", (char *) native_path(list, nl, sizeof nl), (char *) native_path(cdir, nc, sizeof nc), 0};
+    ok = run_kill_retry(native ? nv : av, log, &killed);
+  }
+  if (!ok) {
+    fprintf(stderr, "vs-aot: the C of %d definitions could not be made; log %s\n", n, log);
+    exit(72);
+  }
+  snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
+  snprintf(p, sizeof p, "%s/vsmod.h", cdir);
+  if (!copy_file(hdr, p)) die(72, "records: the ABI header", hdr);
+  note("vs-aot: %d definitions as C in %.0f ms\n", n, now_ms() - t);
+  snprintf(so, sizeof so, "%s/%s.so", dir, id);
+  snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+  compile_native(cdir, dir, so, objcache, 0);
+  snprintf(p, sizeof p, "%s/sha", tmp);
+  f = fopen(p, "w");
+  if (!f) die(73, "records: publish", p);
+  for (int i = 0; i < n; i++) fprintf(f, "%s\n", shas[i]);
+  if (fclose(f)) die(73, "records: publish", p);
+  snprintf(q, sizeof q, "%s/%s.sha", dir, id);
+  if (rename(p, q)) die(73, "records: publish", q);
+  rm_rf(tmp);
+  robj_batch(dir, id);
+}
+static int records_main(const char *listp, const char *outp) {
+  char cache[4096], tid[65], rhex[65], dir[4400], pre[4400], tmpo[4500];
+  char *l = 0, **paths = 0, **rest = 0, **miss = 0, (*sha)[65] = 0, (*msha)[65] = 0;
+  size_t cap = 0;
+  int n = 0, nm = 0;
+  FILE *f = fopen(listp, "r");
+  if (!f) die(66, "the records' list", listp);
+  while (getline(&l, &cap, f) > 0) {
+    l[strcspn(l, "\n")] = 0;
+    char *sp = strchr(l, ' ');
+    if (!sp || strlen(sp) < 67 || sp[65] != ' ') { if (*l) die(66, "a line of the records' list", l); continue; }
+    if (!(n & 1023)) {
+      paths = realloc(paths, sizeof *paths * (size_t) (n + 1024));
+      rest = realloc(rest, sizeof *rest * (size_t) (n + 1024));
+      sha = realloc(sha, sizeof *sha * (size_t) (n + 1024));
+      if (!paths || !rest || !sha) die(71, "memory", "out of memory");
+    }
+    *sp = 0;
+    paths[n] = xstrdup(l);
+    rest[n] = xstrdup(sp + 66);
+    memcpy(sha[n], sp + 1, 64);
+    sha[n][64] = 0;
+    n++;
+  }
+  fclose(f);
+  free(l);
+  cache_dir(cache, sizeof cache);
+  toolchain_id(tid);
+  recipe_hash(rhex);
+  snprintf(pre, sizeof pre, "%s/prebuilt/records/" HOST, aot_dir());
+  snprintf(dir, sizeof dir, "%s/.records/%.16s/" HOST ".%.8s", cache, tid, rhex);
+  robj_store(pre);
+  robj_store(dir);
+  miss = malloc(sizeof *miss * (size_t) (n + 1));
+  msha = malloc(sizeof *msha * (size_t) (n + 1));
+  if (!miss || !msha) die(71, "memory", "out of memory");
+  int have = NROBJ;
+  for (int i = 0; i < n; i++)
+    if (robj_find(sha[i]) == -1) { memcpy(msha[nm], sha[i], 65); miss[nm++] = paths[i]; robj_add(sha[i], -2); }   /* asked for once */
+  if (nm) {
+    const char *noc = getenv("VS_AOT_NO_COMPILE");
+    if (noc && noc[0] && strcmp(noc, "0")) { fprintf(stderr, "vs-aot: VS_AOT_NO_COMPILE: %d definitions have no object; refusing to compile\n", nm); return 69; }
+    NROBJ = have;   /* the asked-for marks away again: the batch's own rows answer */
+    memset(RHASH, 0, sizeof RHASH);
+    for (int i = 0; i < have; i++) { unsigned h = rhash(ROBJ[i].sha); ROBJ[i].next = RHASH[h]; RHASH[h] = i + 1; }
+    records_build(cache, tid, rhex, dir, miss, msha, nm);
+  }
+  for (int i = 0; i < n; i++) {
+    int k = robj_find(sha[i]);
+    if (k < 0) die(73, "no object of", paths[i]);
+    RSO_USED[k] = 1;
+  }
+  snprintf(tmpo, sizeof tmpo, "%s.tmp.%ld", outp, (long) getpid());
+  if (!(f = fopen(tmpo, "w"))) die(73, "the run list", tmpo);
+  for (int k = 0; k < NRSO; k++) if (RSO_USED[k]) fprintf(f, "objects %s\n", RSO[k]);
+  for (int i = 0; i < n; i++) fprintf(f, "%s %s\n", sha[i], rest[i]);
+  if (fclose(f) || rename(tmpo, outp)) die(73, "the run list", outp);
+  printf("%d %d\n", n, nm);   /* the definitions of the program, and how many were compiled now */
+  return 0;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
   vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
@@ -1906,7 +2090,7 @@ int main(int argc, char **argv) {
     }
   }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --plan <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --records <list> <run list> | --plan <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
   }
@@ -1947,6 +2131,10 @@ int main(int argc, char **argv) {
     ir_object(argv[2], ir, sizeof ir);
     printf("%s\n", ir);
     return 0;
+  }
+  if (!strcmp(argv[1], "--records")) {
+    if (argc != 4) die(64, "usage", "vs-aot --records <list> <run list>");
+    return records_main(argv[2], argv[3]);
   }
   if (!strcmp(argv[1], "--build")) {
     if (argc != 3) die(64, "usage", "vs-aot --build <module.wasm>");

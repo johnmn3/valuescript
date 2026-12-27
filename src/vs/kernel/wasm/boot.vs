@@ -19913,18 +19913,32 @@
                  (o_u L fi)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br sl)))
-         ;; THE THREADED IMAGE: `vs_main`, the boot main its `_start` does not call
+         ;; THE THREADED IMAGE's own: `vs_main`, the boot main its `_start` does not call; and `vs_trip`, the driver's catch (leg!trip:
+         ;; payload, form), which its name table does not name, for the host that runs a program's stored records over it
          (wasm/when (wasm/i32-load (wasm/i32-load L :offset 1004) :offset 112)
-           (wasm/set! fi (wasm/i32-load L :offset 640))
-           (wasm/when (wasm/= w 0) (wasm/set! t (wasm/+ t (wasm/+ 9 (leb_len fi)))))
-           (wasm/when (wasm/= w 2) (wasm/set! t (wasm/+ t 1)))
-           (wasm/when (wasm/= w 1)
-             (wasm/set! kp (lk_alloc L 16))
-             (wasm/i64-store kp (wasm/i64-const "0x6e69616d5f7376"))   ;; "vs_main"
-             (o_u L 7)
-             (o_bytes L kp 7)
-             (o_byte L 0)
-             (o_u L fi)))
+           (wasm/set! i 0)
+           (wasm/block ed
+             (wasm/loop el
+               (wasm/br-if ed (wasm/>=u i 2))
+               (wasm/set! kl 7)
+               (wasm/set! kp (lk_alloc L 16))
+               (wasm/if (wasm/= i 0)
+                 (wasm/do
+                   (wasm/set! fi (wasm/i32-load L :offset 640))
+                   (wasm/i64-store kp (wasm/i64-const "0x6e69616d5f7376")))   ;; "vs_main"
+                 (wasm/do
+                   (wasm/set! fi (st_slot L 3))
+                   (wasm/i64-store kp (wasm/i64-const "0x706972745f7376"))))   ;; "vs_trip"
+               (wasm/when (wasm/>= fi 0)
+                 (wasm/when (wasm/= w 0) (wasm/set! t (wasm/+ t (wasm/+ (wasm/+ 2 kl) (leb_len fi)))))
+                 (wasm/when (wasm/= w 2) (wasm/set! t (wasm/+ t 1)))
+                 (wasm/when (wasm/= w 1)
+                   (o_u L kl)
+                   (o_bytes L kp kl)
+                   (o_byte L 0)
+                   (o_u L fi)))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br el))))
          t))
      ;; the walk's roots (item 6): every mesh row's function — its primitives and host exports, the link stubs
      (wasm/defn- lk_mesh_roots {:raw-memory true} [L mk n stk sp]

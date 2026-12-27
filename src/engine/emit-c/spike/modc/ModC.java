@@ -19,6 +19,11 @@ package spike.modc;
 // compile stays on the interpreter tier.
 //
 //   ModC <module.wasm> <out.c> [--split K] [--names <file>]
+//   ModC --records <list> <out dir>
+//
+// --records (`vs run` from a program's stored records): the list holds one record module's path a line; the directory gets
+// r<k>.c, GROUP records each, every record's descriptor exported as vsmod_describe_<its module's sha256, the first 16>.
+// Each record is first rewritten so that a call by name is bound once, when the record is loaded (class Records).
 //
 // --names (C2, docs/chicory-selfhost/STATUS.md "C2: the incremental native build"): the link's names file
 // (`<index>\t<label>`, boot.vs §8.5) makes every emitted file's text independent of where a landing put things, so a
@@ -180,6 +185,10 @@ public final class ModC {
     }
 
     public static void main(String[] a) throws IOException {
+        if (a.length == 3 && a[0].equals("--records")) {
+            System.exit(Records.run(Path.of(a[1]), Path.of(a[2])));
+            return;
+        }
         long t0 = System.nanoTime();
         byte[] bytes = Files.readAllBytes(Path.of(a[0]));
         WasmModule module = Parser.parse(bytes);
@@ -243,14 +252,20 @@ public final class ModC {
                 + ")\n#endif\n" + body + "#if defined(__GNUC__) && !defined(__clang__) && defined(__OPTIMIZE__)\n#pragma GCC pop_options\n#endif\n";
     }
 
+    /** an emitted module's C as one text (the single file `write` makes), and its part before anything of the module's own */
+    String text() {
+        StringBuilder all = new StringBuilder();
+        for (String b : bodies) all.append(big(b) ? wrapBig(b) : b);
+        return hdr.toString() + defs + all + out;
+    }
+    String prologue() { return hdr.substring(0, hdr.indexOf(PRELUDE) + PRELUDE.length()); }
+
     // single: <out.c>. split K: <base>.h, <base>.c (definitions + tail), <base>.p<k>.c (bodies, balanced by size)
     // and <base>.big<k>.c (one giant function each)
     long write(Path outC) throws IOException {
         if (named) return writeNamed(outC);
         if (split <= 1) {
-            StringBuilder all = new StringBuilder();
-            for (String b : bodies) all.append(big(b) ? wrapBig(b) : b);
-            String c = hdr.toString() + defs + all + out;
+            String c = text();
             Files.write(outC, c.getBytes(StandardCharsets.UTF_8));
             files = 1;
             return c.length();
@@ -939,7 +954,9 @@ public final class ModC {
         StringBuilder b = new StringBuilder("\"");
         for (byte x : s.getBytes(StandardCharsets.UTF_8)) {
             int c = x & 0xff;
-            if (c == '"' || c == '\\') b.append('\\').append((char) c);
+            if (c == 0) b.append("\\300\\200"); // a NUL (a quoted symbol's text, between its namespace and its name): the bytes C0 80, no UTF-8
+            // text's own; vs-embed-native.c's text_of puts the NUL back
+            else if (c == '"' || c == '\\') b.append('\\').append((char) c);
             else if (c >= 32 && c < 127) b.append((char) c);
             else b.append(String.format("\\%03o", c));
         }
@@ -2129,4 +2146,314 @@ public final class ModC {
             "TSAT(i64_trunc_sat_f64_u, int64_t, uint64_t, double, -1.0, 18446744073709551616.0, 0, UINT64_MAX)",
             "",
             "");
+
+    /** Many records to a file, and THE CALLS BY NAME of each made imports of its own.
+     *
+     * A record calls another definition as `args... (global.get l.NAME) (call u.d<n>)`: the runtime finds NAME at every call.
+     * Here each (n, NAME) a record calls becomes one import, s."<n> NAME" of n arguments, and the record gains one function,
+     * exported as "by <n> NAME", that is the call as it stood. The loader binds the import once, to the function that answers it
+     * (the program's own, else the ready-made part's), or to that export of the same record where the runtime must decide. It
+     * depends on the record alone, so its native code is keyed by the record's content whatever program holds it.
+     *
+     * AN ARITY THE RECORD HAS NOT: where an entry invoke.d<k> is `unreachable` (a trap no `try` catches) THE LINK writes the
+     * arity error in a linked program (boot.vs $lk_rowfill); so does this: vs.core/rt-arity-throw with k, or a pack's count. */
+    static final class Records {
+        static final int GROUP = 64;
+        private static final java.util.regex.Pattern STATIC = java.util.regex.Pattern.compile(
+                "^(?:static|extern)[^\\n=;{]*?\\b([A-Za-z_]\\w*)\\s*(?:\\(|\\[|=)|^#define (\\w+)|\\b([A-Z]+|vsmod_describe)(?:\\[\\] = |\\(void\\))", java.util.regex.Pattern.MULTILINE);
+        private static final java.util.regex.Pattern WORD = java.util.regex.Pattern.compile("\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'|[A-Za-z_]\\w*");
+
+        static int run(Path list, Path dir) throws IOException {
+            List<String> in = Files.readAllLines(list);
+            String common = null;
+            StringBuilder group = new StringBuilder();
+            Set<String> seen = new HashSet<>();
+            int n = 0, files = 0;
+            long sites = 0;
+            for (String path : in) {
+                if (path.isEmpty()) continue;
+                byte[] w = Files.readAllBytes(Path.of(path));
+                String sha = sha(w);
+                if (!seen.add(sha)) continue;   // two definitions of the same bytes are one object
+                String c, pre;
+                try {
+                    byte[] r = bound(w);
+                    if (r != w) sites++;
+                    ModC mc = new ModC(Parser.parse(r));
+                    mc.emit();
+                    c = mc.text();
+                    pre = mc.prologue();
+                } catch (Unsupported e) {
+                    System.err.println("emit-c records: " + path + ": not compiled: " + e.getMessage());
+                    return 3;
+                }
+                if (common == null) common = pre;
+                if (!c.startsWith(common)) throw new IllegalStateException("a record with another prologue: " + path);
+                if (group.length() == 0) group.append(common);
+                group.append(own(c.substring(common.length()), "_" + sha.substring(0, 16)));
+                if (++n % GROUP == 0) { put(dir, files++, group); group.setLength(0); }
+            }
+            if (group.length() > 0) put(dir, files++, group);
+            System.err.println("emit-c records: " + n + " records (" + sites + " bound) in " + files + " files");
+            return 0;
+        }
+
+        private static void put(Path dir, int k, StringBuilder b) throws IOException {
+            Files.write(dir.resolve(String.format("r%03d.c", k)), b.toString().getBytes(StandardCharsets.UTF_8));
+        }
+
+        private static String sha(byte[] b) {
+            try {
+                StringBuilder h = new StringBuilder();
+                for (byte x : java.security.MessageDigest.getInstance("SHA-256").digest(b)) h.append(String.format("%02x", x & 0xff));
+                return h.toString();
+            } catch (java.security.NoSuchAlgorithmException e) {
+                throw new IllegalStateException(e);
+            }
+        }
+
+        /** the names a record's text defines at file scope, each with the record's suffix: 64 records stand in one file */
+        private static String own(String c, String sfx) {
+            Set<String> mine = new HashSet<>();
+            java.util.regex.Matcher d = STATIC.matcher(c);
+            while (d.find()) mine.add(d.group(1) != null ? d.group(1) : d.group(2) != null ? d.group(2) : d.group(3));
+            StringBuilder o = new StringBuilder(c.length() + c.length() / 4);
+            java.util.regex.Matcher w = WORD.matcher(c);
+            int at = 0;
+            while (w.find()) {
+                o.append(c, at, w.end());
+                at = w.end();
+                if (mine.contains(w.group())) o.append(sfx);
+            }
+            return o.append(c, at, c.length()).toString();
+        }
+
+        // ---- the rewrite, over the module's bytes ----
+
+        private static final class In {
+            final byte[] b;
+            int p;
+            In(byte[] b, int p) { this.b = b; this.p = p; }
+            long u() {
+                long v = 0;
+                for (int s = 0;; s += 7) {
+                    int x = b[p++];
+                    v |= (long) (x & 0x7f) << s;
+                    if (x >= 0) return v;
+                }
+            }
+            int i() { return (int) u(); }
+            void name() { int n = i(); p += n; }
+        }
+
+        private static final class Out extends java.io.ByteArrayOutputStream {
+            Out u(long v) {
+                do {
+                    int x = (int) (v & 0x7f);
+                    v >>>= 7;
+                    write(v != 0 ? x | 0x80 : x);
+                } while (v != 0);
+                return this;
+            }
+            Out b(byte[] x) { write(x, 0, x.length); return this; }
+            Out b(byte[] x, int from, int to) { write(x, from, to - from); return this; }
+            Out s(byte[] x) { u(x.length); return b(x); }
+        }
+
+        /** a (n, NAME) this record calls: its leaf's global, its d<n> import */
+        private static final class Site {
+            final int n, leaf, via;
+            final byte[] text;
+            Site(int n, int leaf, int via, byte[] text) { this.n = n; this.leaf = leaf; this.via = via; this.text = text; }
+        }
+
+        /** the count of a call through invoke.d1: a pack's ('pak ' at its first word, its count at +16), else 1 */
+        private static final byte[] PACKED = {0x20, 2, 0x41, (byte) 0x80, (byte) 0x80, 4, 0x49, 0x04, 0x7f, 0x41, 1, 0x05, 0x20, 2, 0x28, 2, 0, 0x41, (byte) 0xf0,
+                (byte) 0xc2, (byte) 0xad, (byte) 0x83, 2, 0x46, 0x04, 0x7f, 0x20, 2, 0x28, 2, 16, 0x05, 0x41, 1, 0x0b, 0x0b};
+
+        static byte[] bound(byte[] w) {
+            WasmModule m = Parser.parse(w);
+            int[] from = new int[13], to = new int[13];
+            for (In in = new In(w, 8); in.p < w.length;) {
+                int id = w[in.p++], n = in.i();
+                if (id < 0 || id > 12) throw new Unsupported("section " + id);
+                if (id != 0) { from[id] = in.p; to[id] = in.p + n; }
+                in.p += n;
+            }
+            if (from[2] == 0 || from[10] == 0) return w;
+            // the imports' own bytes: a leaf's name is any text
+            int nf = 0, ng = 0;
+            Map<Integer, Integer> via = new HashMap<>();
+            Map<Integer, byte[]> leaf = new HashMap<>();
+            In in = new In(w, from[2]);
+            int ni = in.i(), importsAt = in.p;
+            for (int k = 0; k < ni; k++) {
+                Import im = m.importSection().getImport(k);
+                in.name();
+                int l = in.i(), at = in.p;
+                in.p += l;
+                int kind = w[in.p++];
+                switch (kind) {
+                    case 0:
+                        in.u();
+                        if (im.module().equals("u") && l == 2 && w[at] == 'd' && w[at + 1] >= '0' && w[at + 1] <= '9') via.put(nf, w[at + 1] - '0');
+                        nf++;
+                        break;
+                    case 1: in.p++; if ((in.u() & 1) != 0) in.u(); in.u(); break;
+                    case 2: if ((in.u() & 1) != 0) in.u(); in.u(); break;
+                    case 3:
+                        in.p += 2;
+                        if (im.module().equals("l")) leaf.put(ng, java.util.Arrays.copyOfRange(w, at, at + l));
+                        ng++;
+                        break;
+                    default: in.p++; in.u();
+                }
+            }
+            if (from[9] != 0) throw new Unsupported("a record with an element section");
+            Map<String, Integer> index = new HashMap<>();
+            List<Site> all = new ArrayList<>();
+            int n = m.functionSection().functionCount();
+            for (int f = 0; f < n; f++) {
+                List<? extends Instruction> is = m.codeSection().getFunctionBody(f).instructions();
+                for (int k = 0; k + 1 < is.size(); k++) {
+                    Site s = site(is, k, via, leaf);
+                    if (s != null && index.putIfAbsent(s.n + ":" + s.leaf, all.size()) == null) all.add(s);
+                }
+            }
+            Map<Integer, Integer> entry = new HashMap<>();   // a defined function that is invoke.d<k> -> k
+            for (int e = 0; e < m.exportSection().exportCount(); e++) {
+                var x = m.exportSection().getExport(e);
+                if (x.exportType() == ExternalType.FUNCTION && x.name().matches("invoke\\.d[0-3]")) entry.put(x.index() - nf, x.name().charAt(8) - '0');
+            }
+            boolean miss = false;
+            for (int f : entry.keySet())
+                for (Instruction x : m.codeSection().getFunctionBody(f).instructions()) miss |= x.opcode() == OpCode.UNREACHABLE;
+            int K = all.size(), A = K + (miss ? 1 : 0);   // the imports added: the calls by name, then the arity error
+            if (A == 0) return w;
+            Out code = new Out();
+            in = new In(w, from[10]);
+            code.u(in.i() + K);
+            for (int f = 0; f < n; f++) {
+                int size = in.i(), body = in.p, end = body + size;
+                for (int g = in.i(); g > 0; g--) { in.u(); in.p++; }
+                List<? extends Instruction> is = m.codeSection().getFunctionBody(f).instructions();
+                int shift = in.p - is.get(0).address(), done = body;   // an instruction's address, from its section's start
+                Out o = new Out();
+                for (int k = 0; k < is.size(); k++) {
+                    Instruction x = is.get(k);
+                    int at = x.address() + shift;
+                    Site s = k + 1 < is.size() ? site(is, k, via, leaf) : null;
+                    if (s != null) {
+                        o.b(w, done, at);
+                        k++;
+                        at = is.get(k).address() + shift;
+                        if (w[at] != 0x10) throw new IllegalStateException("not a call at " + at);
+                        o.write(0x10);
+                        o.u(nf + index.get(s.n + ":" + s.leaf));
+                    } else if (x.opcode() == OpCode.CALL || x.opcode() == OpCode.REF_FUNC) {
+                        o.b(w, done, at + 1);
+                        if ((w[at] & 0xff) != (x.opcode() == OpCode.CALL ? 0x10 : 0xd2)) throw new IllegalStateException("not a call at " + at);
+                        int c = (int) x.operand(0);
+                        o.u(c < nf ? c : c + A);
+                    } else if (x.opcode() == OpCode.UNREACHABLE && entry.containsKey(f)) {
+                        o.b(w, done, at);
+                        int d = entry.get(f);
+                        if (d == 1) o.b(PACKED); else { o.write(0x41); o.u(d); }
+                        o.write(0x10);
+                        o.u(nf + K);
+                        o.write(0x0f);
+                        done = at + 1;
+                        continue;
+                    } else continue;
+                    In past = new In(w, at + 1);
+                    past.u();
+                    done = past.p;
+                }
+                o.b(w, done, end);
+                code.s(o.toByteArray());
+                in.p = end;
+            }
+            for (Site s : all) {   // the call as it stood
+                Out o = new Out();
+                o.write(0);
+                for (int k = 0; k < s.n; k++) { o.write(0x20); o.u(k); }
+                o.write(0x23);
+                o.u(s.leaf);
+                o.write(0x10);
+                o.u(s.via);
+                o.write(0x0b);
+                code.s(o.toByteArray());
+            }
+            int nt = m.typeSection().typeCount();
+            Map<Integer, Integer> type = new java.util.TreeMap<>();
+            Out types = new Out();
+            for (int k = 0; k < A; k++) {
+                int params = k < K ? all.get(k).n : 1;
+                if (type.containsKey(params)) continue;
+                type.put(params, nt + type.size());
+                types.write(0x60);
+                types.u(params);
+                for (int p = 0; p < params; p++) types.write(0x7f);
+                types.write(1);
+                types.write(0x7f);
+            }
+            Out out = new Out();
+            out.b(w, 0, 8);
+            for (int id = 1; id < 12; id++) {
+                if (id == 10 && from[12] != 0) { out.write(12); out.s(java.util.Arrays.copyOfRange(w, from[12], to[12])); }   // the data count, before the code
+                if (from[id] == 0) continue;
+                Out o = new Out();
+                in = new In(w, from[id]);
+                switch (id) {
+                    case 1: o.u(in.i() + type.size()).b(w, in.p, to[1]).b(types.toByteArray()); break;
+                    case 2:
+                        o.u(ni + A).b(w, importsAt, to[2]);
+                        for (Site s : all) { o.u(1).write('s'); o.s(s.text).write(0); o.u(type.get(s.n)); }
+                        if (miss) { o.u(1).write('c'); o.s("vs.core/rt-arity-throw".getBytes(StandardCharsets.UTF_8)).write(0); o.u(type.get(1)); }
+                        break;
+                    case 3:
+                        o.u(in.i() + K).b(w, in.p, to[3]);
+                        for (Site s : all) o.u(type.get(s.n));
+                        break;
+                    case 7: {
+                        int ne = in.i();
+                        o.u(ne + K);
+                        for (int e = 0; e < ne; e++) {
+                            int at = in.p;
+                            in.name();
+                            int kind = w[in.p++];
+                            o.b(w, at, in.p);
+                            int x = in.i();
+                            o.u(kind == 0 && x >= nf ? x + A : x);
+                        }
+                        for (int k = 0; k < K; k++) {
+                            byte[] t = all.get(k).text;
+                            o.u(3 + t.length).b("by ".getBytes(StandardCharsets.UTF_8)).b(t).write(0);
+                            o.u(nf + A + n + k);
+                        }
+                        break;
+                    }
+                    case 8: { int x = in.i(); o.u(x >= nf ? x + A : x); break; }
+                    case 10: o.b(code.toByteArray()); break;
+                    default: o.b(w, from[id], to[id]);
+                }
+                out.write(id);
+                out.s(o.toByteArray());
+            }
+            return out.toByteArray();
+        }
+
+        private static Site site(List<? extends Instruction> is, int k, Map<Integer, Integer> via, Map<Integer, byte[]> leaf) {
+            Instruction g = is.get(k), c = is.get(k + 1);
+            if (g.opcode() != OpCode.GLOBAL_GET || c.opcode() != OpCode.CALL) return null;
+            byte[] name = leaf.get((int) g.operand(0));
+            Integer n = via.get((int) c.operand(0));
+            if (name == null || n == null) return null;
+            byte[] t = new byte[name.length + 2];
+            t[0] = (byte) ('0' + n);
+            t[1] = ' ';
+            System.arraycopy(name, 0, t, 2, name.length);
+            return new Site(n, (int) g.operand(0), (int) c.operand(0), t);
+        }
+    }
 }
