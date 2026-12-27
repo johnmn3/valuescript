@@ -121,3 +121,15 @@
     (testing "a part of a file names what it says itself, in the namespaces its file's ns form gives it"
       (is (= ["a/plain"] (plan/names-in ix nsf "(defn f [] (plain 1))"))))
     (is (= #{"a/plain" "a/rest-fn"} (set (plan/names-in ix (str nsf "\n(defn f [] (plain 1))")))))))
+
+;; ── what a file is given as text ─────────────────────────────────────────────────────────────────────────
+(deftest whose-answer-its-caller-may-drop
+  (let [tail (deref (var plan/fresh-tail))]
+    (testing "a collection made at the end is the caller's alone, through every form whose last form is its value"
+      (is (true? (tail "(defn f [x] {:a x})")))
+      (is (true? (tail "(defn f [x] (let [y x] (when y [y])))")))
+      (is (true? (tail "(defn f ([] 1) ([x] (if x 1 #{x})))"))))
+    (testing "a call answers what its function does; a name already bound is somebody's"
+      (is (= "g" (tail "(defn f [x] (g x))")))
+      (is (false? (tail "(defn f [x] x)")))
+      (is (false? (tail "(defn f [x] \"a\")"))))))
