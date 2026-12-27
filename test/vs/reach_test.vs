@@ -5,7 +5,8 @@
    it was not told of."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
-            [vs.main.plan :as plan]))
+            [vs.main.plan :as plan]
+            [vs.toolchain.records :as records]))
 
 (defn d
   "a definition's lines in a file's kept part: kind+flags, its name, the entry it stands under, what it was built against, what
@@ -88,3 +89,35 @@
   (is (= #{"a/plain" "a/rest-fn"}
          (set (plan/names-in ix "(ns b (:require [a :as x]))\n(defn f [] (x/plain 1) (x/rest-fn))"))))
   (is (= [] (plan/names-in ix "(ns b)\n(defn f [] (plain 1))"))))
+
+;; ── what a form put in or taken away above a definition turns ─────────────────────────────────────────────────
+(defn of-text "a function's lines, its digest that of the form text" [nm text deps code]
+  (str/replace (d "f" nm deps code) "\tdig\t" (str "\t" (records/sha text) "\t")))
+
+(def f-text "(defn f [] 1)")
+(def h-text "(defn h [] (a/f))")
+(def i-text "(defn i [] (a/f))")
+(def a-was f-text)
+(def b-was (str "(ns b)\n" h-text "\n" i-text))
+(def two-files
+  [["a.clj" (str "\n" (of-text "a/f" f-text [] []))]
+   ["b.clj" (str "\n" (of-text "b/h" h-text ["a/f"] []) (of-text "b/i" i-text ["a/f"] ["a/f"]))]])
+
+(defn turned [edited texts]
+  (plan/turned two-files edited {"a.clj" a-was "b.clj" b-was} (merge {"a.clj" a-was "b.clj" b-was} texts)))
+
+(deftest a-form-put-in-above-turns-its-callers
+  (testing "b/h took a/f in whole (its code does not name it): with a function above a/f its number is past b/h's"
+    (is (= {"b/h" "b.clj"} (turned #{"a.clj"} {"a.clj" (str "(defn z [] 0)\n" f-text)}))))
+  (testing "one below it, or a text left as it is, moves nothing"
+    (is (= {} (turned #{"a.clj"} {"a.clj" (str f-text "\n(defn z [] 0)")})))
+    (is (= {} (turned #{"a.clj"} {})))
+    (is (= {} (turned #{} {}))))
+  (testing "nor one above the callers alone: they stand after a/f as before"
+    (is (= {} (turned #{"b.clj"} {"b.clj" (str "(ns b)\n(defn z [] 0)\n" h-text "\n" i-text)})))))
+
+(deftest an-ns-form-names-namespaces
+  (let [nsf "(ns b (:require [a :refer [plain rest-fn]]))"]
+    (testing "a part of a file names what it says itself, in the namespaces its file's ns form gives it"
+      (is (= ["a/plain"] (plan/names-in ix nsf "(defn f [] (plain 1))"))))
+    (is (= #{"a/plain" "a/rest-fn"} (set (plan/names-in ix (str nsf "\n(defn f [] (plain 1))")))))))
