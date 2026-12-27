@@ -7,7 +7,9 @@
    The program requires a and runs, then b in its place and runs, then both. The two files were compiled by two sessions that
    were alike up to there, so what tells two names of one session apart (where a form's nodes lie) is the same in both.
 
-   MEASURED before (2026-12-27): `both` answered :a1 :a2 :a1 :b2, b's letfn run with a's functions."
+   MEASURED before (2026-12-27): `both` answered :a1 :a2 :a1 :b2, b's letfn run with a's functions.
+   A file compiled again names them as before: the names said where the nodes lay, so a function put in above them made the
+   writer miss the old names (RECORDS-LOST) and refuse the file."
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.main.fs :as fs]))
@@ -31,6 +33,8 @@
 (check! "a" ["a"] ":a1 :a2")
 (check! "b in its place" ["b"] ":b1 :b2")
 (check! "both" ["a" "b"] ":a1 :a2 :b1 :b2")
+(put! "k/a.clj" (str/replace (lib "a") "(defn f " "(defn z [x] (str x 1))\n(defn f "))
+(check! "a function above" ["a" "b"] ":a1 :a2 :b1 :b2")
 (fs/rm-rf dir)
 (println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
 (System/exit (if (= 0 @bad) 0 1))

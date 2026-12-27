@@ -19886,6 +19886,7 @@
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l)))))
          (wasm/drop (vars/vr-set (lx_intern 979658241 0 4) (cbox_i32 (wasm/if h h 1))))
+         (wasm/drop (vars/vr-set (lx_intern 1768320001 0 4) (cbox_i32 0)))
          0))
      (wasm/defn- lf_hex [f]
        (wasm/let [b 0 i 0 nib 0]
@@ -19899,13 +19900,19 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (kernel/string_create b 8)))
-     ;; the private name s with the form's digest, where a session gave one
-     (wasm/defn- lf_ofform [s]
-       (wasm/let [d 0]
+     ;; the private name of kind s for the node at $a (its address's text): where a session gave the form's digest, which of the
+     ;; form's private names it is and that digest. An address there made one text two names, a compile apart, and the writer
+     ;; refused the file for the record that was gone. MEASURED (2026-12-27): camel-snake-kebab's string_separator.clj compiled
+     ;; again: `RECORDS-LOST ... _/ 01 lfn452b8a40`
+     (wasm/defn- lf_ofform [s a]
+       (wasm/let [d 0 n 0]
          (wasm/set! d (form_digest))
-         (intern_leaf (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s))))   ;; "-"
+         (wasm/when (wasm/zero? d) (wasm/return (intern_leaf (scat s a))))
+         (wasm/set! n (uzp1 (vars/vr-find-str (lx_intern 1768320001 0 4))))   ;; 01 "lfi": the names this form has had, from 0
+         (wasm/drop (vars/vr-set (lx_intern 1768320001 0 4) (cbox_i32 (wasm/+ n 1))))
+         (intern_leaf (scat (scat (scat s (dec_leaf n)) (mklit 45 0 1)) (lf_hex d)))))   ;; "-"
      (wasm/defn- lf_name [f]
-       (lf_ofform (scat (mklit 1852206081 0 4) (lf_hex f))))   ;; 01 'l' 'f' 'n'
+       (lf_ofform (mklit 1852206081 0 4) (lf_hex f)))   ;; 01 'l' 'f' 'n'
      ;; re-tag every IRLocal whose slot is bound in $bs (a letfn bindings list [local fn …]) -> IRSymRef $nms[j]
      ;; and an IRFn among them sheds the bindings' slots from its closedOver ($meta_co_drop): their refs are names now, so a
      ;; capture of one would read a local the hoist took out of the frame. MEASURED on main's builder 9e1619396 (EM0): a
@@ -20070,7 +20077,7 @@
          ;; lifted two defs of ONE name and the link's first-wins resolution gave both sites the first body: the else arm that ran
          ;; answered 1 where Clojure answers 2). A compile frees nothing, so a site's address names it for the whole compile,
          ;; and with the form's digest among a program's records ($lf_ofform).
-         (wasm/set! p (lf_ofform (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x))))   ;; 0x01 'h' 'b' little-endian
+         (wasm/set! p (lf_ofform (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x)))   ;; 0x01 'h' 'b' little-endian
          (wasm/set! x2 (ppblk 1313097030 3))
          (wasm/i32-store (wasm/+ x2 24) p)
          (wasm/i32-store (wasm/+ x2 28) init)
