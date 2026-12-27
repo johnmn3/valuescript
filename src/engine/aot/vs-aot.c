@@ -1995,7 +1995,8 @@ static int records_main(const char *listp, const char *outp) {
   if (!f) die(66, "the records' list", listp);
   while (getline(&l, &cap, f) > 0) {
     l[strcspn(l, "\n")] = 0;
-    char *sp = strchr(l, ' ');
+    char *sp = strstr(l, ".wasm ");   /* a path may hold a space: it ends at its .wasm */
+    if (sp) sp += 5;
     if (!sp || strlen(sp) < 67 || sp[65] != ' ') { if (*l) die(66, "a line of the records' list", l); continue; }
     if (!(n & 1023)) {
       paths = realloc(paths, sizeof *paths * (size_t) (n + 1024));

@@ -217,7 +217,7 @@
 
 (defn rename! "renames file a to b" [a b] (wasi/path-rename a b))
 
-(def provenance ["layout " "minter " "order "])
+(def provenance ["layout " "load " "minter " "order "])
 
 (defn- line-end "the position of the newline ending the line at s, or the text's end" [t s]
   (let [e (find-str t "\n" s)] (if (< e 0) (count t) e)))
@@ -230,12 +230,11 @@
       (if (< i 0) out (recur (inc i) (conj out (inc i)))))))
 
 (defn record-digest
-  "sha256 of a `record` file's bytes with its provenance lines (layout, minter, order) left out: the lines between them
+  "sha256 of a `record` file's bytes with its provenance lines (layout, load, minter, order) left out: the lines between them
    kept as runs of the text, joined by a newline as bytes.split / join leaves them"
   [raw]
   (let [n (count raw)
-        starts (vec (sort (into (into (lines-starting raw "layout " "\nlayout ") (lines-starting raw "minter " "\nminter "))
-                                (lines-starting raw "order " "\norder "))))]
+        starts (vec (sort (mapcat (fn [k] (lines-starting raw k (str "\n" k))) provenance)))]
     (if (empty? starts)
       (sha raw)
       (let [runs (loop [ss starts from 0 out []]
@@ -581,12 +580,17 @@
    In passes, each a plain map: the records; every distinct stamp name parsed once; every distinct dependency's stamp
    digest once (the namespaces' own from their record digests, any other by stamp-digest); every source scanned once.
    mode: THE OVERFLOW MODE the set is read for, \"wrap\" (the default, and the five-argument call's) or \"throw\" — a
-   record compiled under the other mode (its `overflow ` line: header-keys) is stale, whatever its span and stamps"
+   record compiled under the other mode (its `overflow ` line: header-keys) is stale, whatever its span and stamps.
+   own?: the tree is a program's own (vs run): a drop-hc record is one of its definitions as any other is, not a member the
+   built-in core serves in its place, so there is no builtin. MEASURED before (2026-12-27): 393 records of the kept
+   programs were never fresh, so each launch of those compiled them again"
   ([root vsdir namespaces cache closure?] (partition-set root vsdir namespaces cache closure? "wrap"))
-  ([root vsdir namespaces cache closure? mode]
+  ([root vsdir namespaces cache closure? mode] (partition-set root vsdir namespaces cache closure? mode false))
+  ([root vsdir namespaces cache closure? mode own?]
   (let [[order infos] (collect root namespaces)
-        checked (remove (fn [n] (= (:link (:record (get infos n))) "drop-hc")) order)
-        builtin (set (filter (fn [n] (= (:link (:record (get infos n))) "drop-hc")) order))
+        builtin? (fn [n] (and (not own?) (= (:link (:record (get infos n))) "drop-hc")))
+        checked (remove builtin? order)
+        builtin (set (filter builtin? order))
         parts (reduce (fn [m n] (reduce (fn [m f] (if (contains? m f) m (assoc m f (stamp-parts f)))) m (:stamps (get infos n))))
                       {} order)
         own (into {} (keep (fn [n] (when-not (starts? n "vs.macros/") [n (subs (:record-sha (get infos n)) 0 12)])) order))
