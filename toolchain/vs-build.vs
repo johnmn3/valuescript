@@ -1697,9 +1697,19 @@
           (mp/mkdir! d)
           (doseq [n own] (copy-tree! (str from "/" n) (str d "/" n)))
           (file/write-file (str d "/key") (str (first keys) "\n"))
-          (delete-tree! cache)
-          (say "run library " (count own) " files, key " (first keys))
-          true))))
+          ;; their native code, where vs-aot --records looks first (vs-aot.c records_main): the batches this launch's run list
+          ;; names, whole, each its .so and then its .sha, by which it is found. A batch lies in <host>.<recipe8>
+          (let [run (or (file/read-file (str (trimmed (:out (host/proc-run ["find" (str cache "/vs/run-records") "-name" "*%run-library.vs"] {:out :capture :err :null}))) "/program.run")) "")
+                sos (mapv (fn [l] (.slice l 8 (.-length l))) (filterv (fn [l] (= "objects " (.slice l 0 8))) (records/text-lines run)))
+                part (fn [p] (let [i (.lastIndexOf p "/")] [(.slice p 0 i) (.slice p (inc i) (.-length p))]))]
+            (doseq [so sos]
+              (let [[at n] (part so) h (second (part at)) to (str tree "/src/engine/aot/prebuilt/records/" (.slice h 0 (.lastIndexOf h ".")))
+                    id (.slice n 0 (- (.-length n) 3))]
+                (mkdirs! to)
+                (doseq [e [".so" ".sha"]] (file/write-file (str to "/" id e) (file/read-file (str at "/" id e))))))
+            (delete-tree! cache)
+            (say "run library " (count own) " files, key " (first keys) ", " (count sos) " batches of native code")
+            (pos? (count sos)))))))
 
 (defn- run-core!
   "THE READY-MADE CORE beside the installed pair (docs/architecture.md; vs.main.build run-core), what `vs run` starts a
