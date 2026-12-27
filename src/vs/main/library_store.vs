@@ -10,7 +10,12 @@
    <store>/<the file, `/` spelled `%`>/<its mark, 16 digits>/<version>/ holds the definitions' directories and `meta`.
    <store> is of the compiler's image (run.vs's records key). A version is named by the file's text and by the stamps that
    name another file's records, so two versions of a library stand side by side; a version is written beside its place and
-   renamed into it, and never changed after."
+   renamed into it, and never changed after.
+
+   THE PACK'S SHELF is such a store of VS's own files, made once at the factory (`vs build --run-core`) and read only:
+   beside the pair as valuescript-run.library, its `key` the compiler's image it is of (run.vs run-tree). For that nothing in
+   a store says where VS is installed: these files are named from its root (logical-name), and the key and the marks are of
+   contents."
   (:require [clojure.string :as str]
             [vs.main.fs :as fs]
             [vs.toolchain.records :as records]
@@ -43,23 +48,32 @@
                 m)))
           {:form #{} :empty [] :stamp #{} :name [] :def []} (lines (fs/read-text f))))
 
+(defn logical-name
+  "the name a library's file has in the records of a program: its path with `/` spelled `%`; one of VS's own (vsroot: where it
+   is installed) from there, the same wherever that is"
+  [vsroot path]
+  (let [own? (some (fn [d] (str/starts-with? path (str vsroot d))) ["/src/" "/vendor/"])]
+    (str (if own? "vs" "lib") (str/replace (if own? (subs path (count vsroot)) path) "/" "%"))))
+
+(defn own? "is it a file of VS's own" [logical] (or (str/starts-with? logical "vs%src%") (str/starts-with? logical "vs%vendor%")))
+
 (defn take!
   "the stored records of units ([{:logical :mark :forms}], in load order: library files this program's tree rec has none
-   of) copied into rec -> {:taken [logical] :empty [\"<digest> <logical>\"]}. Of a file's versions the one that holds most
+   of) copied into rec -> {:taken [logical] :empty [\"<digest> <logical>\"]}. stores: the machine's own, the pack's. Of a file's versions the one that holds most
    of its forms is taken, then the one built against most of what was taken before it; of that, the records of forms the
    file has. A closure's record that stands in rec already stays: its name is its content"
-  [store rec units]
+  [stores rec units]
   (loop [us units have #{} taken [] empties []]
     (if (empty? us)
       {:taken taken :empty empties}
       (let [{:keys [logical mark forms]} (first us)
-            base (str store "/" logical "/" (subs mark 0 16))
+            at (str "/" logical "/" (subs mark 0 16))
             now (set (map ses/sha forms))
             in (fn [xs s] (count (filter (fn [x] (contains? s x)) xs)))
             best (reduce (fn [b v]
-                           (let [m (read-meta (str base "/" v "/meta")) n (in (:form m) now) s (+ (* 1000000 n) (in (:stamp m) have))]
-                             (if (and (pos? n) (or (nil? b) (> s (:score b)))) {:at (str base "/" v) :meta m :score s} b)))
-                         nil (sort (remove (fn [n] (str/starts-with? n ".")) (or (fs/list-names base) []))))]
+                           (let [m (read-meta (str v "/meta")) n (in (:form m) now) s (+ (* 1000000 n) (in (:stamp m) have))]
+                             (if (and (pos? n) (or (nil? b) (> s (:score b)))) {:at v :meta m :score s} b)))
+                         nil (mapcat (fn [s] (map (fn [n] (str s at "/" n)) (sort (remove (fn [n] (str/starts-with? n ".")) (or (fs/list-names (str s at)) []))))) stores))]
         (if (nil? best)
           (recur (rest us) have taken empties)
           (let [m (:meta best)]

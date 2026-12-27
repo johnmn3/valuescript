@@ -1678,13 +1678,37 @@
                 (do (say "dev image native build in " (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/dev-native.log)") true)
                 (do (say "dev image native build FAILED, exit " rc " (" w "/dev-native.log)") false)))))))
 
+(defn- run-library!
+  "THE PACK'S SHELF beside the ready-made core (vs.main.library-store): toolchain/run-library.vs, which loads VS's own files
+   that no served stream carries, launched as any program is, with a records cache of its own; what the launch gives the
+   library store of them is the shelf, <to>.library, its `key` the store's -> true when shipped. A user's first launch takes
+   from it what it would compile"
+  [tree w work to]
+  (let [env (fn [k] (let [v (System/getenv k)] (when (and v (not= v "")) v)))
+        cache (str work "/library-" (System/currentTimeMillis))
+        aot (or (env "VS_AOT_CACHE") (str (or (env "XDG_CACHE_HOME") (str (env "HOME") "/.cache")) "/vs/aot"))
+        rc (run-log! [(str tree "/bin/vs") "run" (str tree "/toolchain/run-library.vs")] {:cwd tree :env {"XDG_CACHE_HOME" cache "VS_AOT_CACHE" aot}}
+                     (str w "/run-library.log"))
+        store (str cache "/vs/library-records") keys (vec (or (mp/list-dir store) [])) from (str store "/" (first keys))
+        own (filterv (fn [n] (= "vs%" (.slice n 0 (min 3 (.-length n))))) (or (mp/list-dir from) [])) d (str to ".library")]
+    (if-not (and (= rc 0) (= 1 (count keys)) (seq own))
+      (do (say "run library FAILED: exit " rc ", " (count keys) " stores, " (count own) " files (" w "/run-library.log)") false)
+      (do (delete-tree! d)
+          (mp/mkdir! d)
+          (doseq [n own] (copy-tree! (str from "/" n) (str d "/" n)))
+          (file/write-file (str d "/key") (str (first keys) "\n"))
+          (delete-tree! cache)
+          (say "run library " (count own) " files, key " (first keys))
+          true))))
+
 (defn- run-core!
   "THE READY-MADE CORE beside the installed pair (docs/architecture.md; vs.main.build run-core), what `vs run` starts a
    program's records on: the default core's own stream — an empty program's — linked by the pair as the mesh's module
    whose members ask for later definitions (VS_LINK_CORE), shipped as valuescript-run.wasm + .run (its run list) + .key
    (the dev image's rule: <pair sha16>-<HEAD:records id16>) in k, and built natively into this box's cache, as the dev
    image is, for no launch to build; and THE WHOLE STREAM its own was selected from (vs.main.build full-stream) as
-   valuescript-run.stream, its `key` the stream's name, with the core's own bundle in it (core.vsrb, core.srcs) -> true when shipped. Refused while the records tree has uncommitted changes"
+   valuescript-run.stream, its `key` the stream's name, with the core's own bundle in it (core.vsrb, core.srcs), and THE PACK'S
+   SHELF (run-library!) -> true when shipped. Refused while the records tree has uncommitted changes"
   [tree w work k]
   (let [out (fn [a] (trimmed (or (:out (host/proc-run a {:out :capture :err :null})) "")))
         rid (let [o (out ["git" "-C" tree "rev-parse" "HEAD:records"])] (.slice o 0 (min 16 (.-length o))))
@@ -1720,7 +1744,7 @@
             (let [t0 (System/currentTimeMillis)
                   rc (run-log! [(str tree "/src/engine/aot/out/vs-aot") "--build" (str to ".wasm")] {:cwd tree} (str w "/run-core-native.log"))]
               (say "run core native build " (if (= rc 0) "in " "FAILED after ") (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/run-core-native.log)")
-              (= rc 0))))))
+              (and (= rc 0) (run-library! tree w work to)))))))
 
 (defn- dev-image-child!
   "THE LANDING'S DEV IMAGE, in its own process: `vs build --dev-image <work>` over the committed records (the stream,

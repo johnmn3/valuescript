@@ -1708,6 +1708,13 @@
         run (when m (beside m ".run"))]
     (when (and m (fs/file? (path ctx m)) (fs/file? run)) {:wasm (path ctx m) :run run})))
 
+(defn run-library
+  "THE PACK'S SHELF (vs.main.library-store): the records of VS's own files a program may load beside the stream, made at the
+   factory; its directory when it is of the records key `key` (vs.main.run run-tree), else nil"
+  [ctx key]
+  (let [d (path ctx (str (fs/dirname (artifact ctx)) "/valuescript-run.library"))]
+    (when (= key (read-trim (str d "/key"))) d)))
+
 (defn session-image-link!
   "macro_image_link, natively: with no VS_CLI_SESSION_IMAGE and no image landed beside the pair or in this box's cache,
    the `:redef` dev image linked from the records tree in-process (vs.main.seslink: byform-link's steps, no bash or

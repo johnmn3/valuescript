@@ -77,6 +77,12 @@ What a later launch asks of a file (`<tree>/units`, `src/vs/main/plan.vs`) is ke
 native objects are begun then, in batches, one build at a time (`src/vs/main/beside.vs`); the launch's own `vs-aot --records`
 makes what is left.
 
+Beside it lies THE PACK'S SHELF (`valuescript-run.library`): the records of VS's own files that a program may load and the
+stream does not carry (`toolchain/run-library.vs`), made by the same `vs build --run-core`. It is a library store
+(`src/vs/main/library_store.vs`) of the factory's: a first launch takes these files' records from it and compiles only the
+rest. To be the same on every machine, a records tree is keyed by the session image's bytes, its marks by the default core's,
+and VS's own files are named in it from VS's root (`vs%src%…`).
+
 A program linked whole remains for `vs compile`, for a program on the builder (`VS_CORE=vs`), and for a program whose records do
 not hold a whole file: that launch says so on stderr.
 

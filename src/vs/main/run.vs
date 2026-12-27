@@ -199,13 +199,14 @@
    stream (eve: its bundle's file, or nil), the session is given what the loaded ones reach (plan/reach), a bundle a file;
    :stream is the stream's (its bytes), nil when all of it is installed. more: names given besides, or :all for everything
    (reach-harvest!); :lacks says of a harvest's records which definitions they name that a compile asks something of and
-   that were not given. classes: the built-in classes' names (java.vs java-builtin). A changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
+   that were not given. whole-stream?: the session has the stream's core already (early-session!), so it is given all of the
+   stream. classes: the built-in classes' names (java.vs java-builtin). A changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
    changed one are no part of the harvest. whole: {logical namespace} of the files that stand whose names a loaded file may
    take whole; :first is what makes them known (names-given). :types is the bundle that comes first: every file's part of the
    type table (a summary never depends on which records a session installed), and which definitions of the files that stand are
    analysed again from their texts (plan/needs), whose sources are loaded once the records are installed, before the loaded file;
    nil where no file stands, whose parts may not be kept (type-bundle! then)"
-  [rd lay rec img files changed fns whole eve classes more]
+  [rd lay rec img files changed fns whole eve classes more whole-stream?]
   (let [part (vec (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files))))
         stand (remove (fn [l] (contains? changed l)) (map :logical part))
         have (atom #{})
@@ -227,6 +228,10 @@
                                                     (plan/names-in ix (:nsf f) t))))
                                         loaded))
                           classes (fn [d] (= 0 (:part d))))))
+        ;; what the session has whole is neither given nor lacking
+        [r stand? stream] (if (and ix whole-stream?)
+                            [(assoc r :clo (set (remove (fn [c] (= 0 (get-in ix [:clo c :part]))) (:clo r)))) (disj stand? 0) nil]
+                            [r stand? stream])
         given (when ix (plan/install-parts rd rec ix r stand? stream))]
     {:stream (when stream (get given 0 (records/install-bundle [])))
      :lacks (when (and ix (not= more :all)) (fn [names] (plan/lacking ix r stand? names)))
@@ -351,7 +356,7 @@
   (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")
         early (when-let [a (:early ctx)] @a)
         ;; what the served stream's bundle holds past the core's, which a session begun early has installed (early-session!)
-        past (when (and early eve (not stream) (empty? known)) (b/rest-bundle (fs/dirname eve) (:core early)))
+        past (when (and early eve (not stream)) (b/rest-bundle (fs/dirname eve) (:core early)))
         early (if past early (early-gone! ctx))]
     (when-not early (fs/rm-rf w))
     (fs/rm-rf dumped)
@@ -364,11 +369,12 @@
         (when (or (= op :body) (= op :load)) (when-not (fs/write-file (str w "/" f) b) (throw (ex-info (str "cannot write " w "/" f) {})))))
       (let [ovf (b/ovf-words ctx)
             ;; the served stream's bundle first, as the compile's session installs it ahead of the program's
-            pre (concat known
+            pre (concat (when early [[:inst "core.vsrb"]])
+                        known
                         (if early
                           (do (when-not (fs/write-file (str w "/rest.vsrb") past) (throw (ex-info (str "cannot write " w "/rest.vsrb") {})))
                               (when (env ctx "VS_COMPOSE_TRACE") (b/err! ctx "SESSION-TRACE went on with rest.vsrb\n"))
-                              [[:inst "core.vsrb"] [:inst "rest.vsrb"]])
+                              [[:inst "rest.vsrb"]])
                           (when (and eve (if stream (fs/write-file (str w "/eve.vsrb") stream) (fs/copy-file eve (str w "/eve.vsrb")))) [[:inst "eve.vsrb"]]))
                         (if types
                           (when (fs/write-file (str w "/types.vsrb") types) [[:inst "types.vsrb"]])
@@ -677,7 +683,7 @@
    digest), and, when one of them takes every name of a namespace (:refer :all, use), of all the names defined by the units
    it may mean (:all, their logical names)"
   [ctx units]
-  (let [core (c/core-surface-key (dissoc ctx :report-of))
+  (let [core (if (c/core-surface-on? ctx) (b/file-sha ctx (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")) "")
         ;; the names of the units a text may name: by the last part of the namespace, so a prefix list names it too; a
         ;; unit with no ns form is a part of another's namespace, and counts for every text
         every (memoize (fn [seen] (str/join "\n" (sort (keep (fn [[n f]] (when-let [d (ses/def-head f)] (str n "/" d)))
@@ -745,7 +751,8 @@
    also reads each record's own `overflow` line"
   [ctx img abs]
   (let [long-overflow (when (= "throw" (:long-overflow ctx)) "throw")
-        key (.slice (ses/sha (str img "\n" (fs/stat-sig img) (if long-overflow "\nlong-overflow throw" "")
+        ;; the image by its bytes, wherever it lies: records made at the factory are the user's (libstore: the pack's shelf)
+        key (.slice (ses/sha (str (b/file-sha ctx img) (if long-overflow "\nlong-overflow throw" "")
                                   ;; THE WRITER'S RULE: raised with every change to what records.vs writes of a record's
                                   ;; dependencies, so no record of an older writer is trusted (2: what its load was;
                                   ;; 3: the copies an unhoisted definition holds)
@@ -914,7 +921,7 @@
                                    (reach-harvest! ctx img key lay rec (fn [more] (inc-steps rd lay rec img files loaded fns
                                                                               (let [taken (taken-whole (into {} (map (fn [u] [(:logical u) (:all u)]) units)) loaded)]
                                                                                 (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))
-                                                                              (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp! nil)))
+                                                                              (stream-bundle ctx) (j/java-builtin ctx) more false)) (stream-bundle ctx) (= (count loaded) (count units)) stamp! nil)))
                         _ (when (string? hv) (fs/rm-rf hv))
                         _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
                         none (none-of rd)
@@ -981,7 +988,7 @@
             ;; source: the prelude's piece for it, under its path with `/` spelled `%` — so a library's definitions are
             ;; records of this run's tree, reused by their spans as the program's own are
             libs (mapv (fn [[l text]] (let [fs0 (ses/split-forms text)]
-                                         {:logical (str "lib" (str/replace l "/" "%")) :path l :text text
+                                         {:logical (libstore/logical-name (:vsroot ctx) l) :path l :text text
                                           :nsf (ses/ns-form fs0) :forms fs0}))
                        (:lib-pieces cm))
             raw (program-text ctx abs)
@@ -1023,12 +1030,12 @@
             ds (mine ctx)
             shared (when marks+
                      (mapv (fn [l] (assoc l :mark (get marks (:logical l))))
-                           (filter (fn [l] (and (str/starts-with? (:path l) "/") (not-any? (fn [d] (fs/under? (:path l) d)) ds))) libs)))
+                           (filter (fn [l] (or (libstore/own? (:logical l)) (and (str/starts-with? (:path l) "/") (not-any? (fn [d] (fs/under? (:path l) d)) ds)))) libs)))
             shelf (str (b/cache-home ctx) "/vs/library-records/" key)
             _ (when (seq shared)
                 (let [f (str rd "/meanings")
                       has (set (map (fn [l] (subs l (inc (.indexOf l " ")))) (str/split-lines (or (fs/read-text f) ""))))
-                      got (libstore/take! shelf rec (remove (fn [l] (contains? has (:logical l))) shared))
+                      got (libstore/take! (cons shelf (when-let [d (b/run-library ctx key)] [d])) rec (remove (fn [l] (contains? has (:logical l))) shared))
                       names (set (:taken got))]
                   (when (seq names)
                     (lines-of-files (str rd "/empty") names (:empty got))
@@ -1197,7 +1204,7 @@
                                     (fn [more] (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
                                                (let [taken (taken-whole (fn [l] (:all (get marks+ l))) loaded)]
                                                  (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits)))
-                                               eve (j/java-builtin ctx) more))
+                                               eve (j/java-builtin ctx) more (some? (when-let [a (:early ctx)] @a))))
                                     eve (= loaded named) nil
                                     ;; the ready-made core starts from the records: files that have none yet are written as they come
                                     (when (and core (> (count loaded) 1)
