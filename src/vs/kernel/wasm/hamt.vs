@@ -647,29 +647,18 @@
        (wasm/let [span     :- :i64 (key_canonical_span key_off)
                key_data :- :i32 (wasm/i32-wrap-i64 (wasm/shr-u span 32))
                key_len  :- :i32 (wasm/i32-wrap-i64 span)
-               buf      :- :i32 (alloc_block 4)   ;; class 4 = 64 B: the 8-B cookie @0, the 16-B key hash @32
-               hash_off :- :i32 0
+               ;; the 8-B cookie @0, the 16-B key hash @32: THIS THREAD's 64-B scratch, as hm_get_or_off below takes it
+               ;; (its note holds rule 12's clauses); before, one block claimed and freed a lookup, and lost when a page
+               ;; fault unwound out of hm_get
+               buf      :- :i32 (thw_hm_scratch)
                found    :- :i32 0
-               val_off  :- :i32 0
-               discard  :- :i32 0]
+               val_off  :- :i32 0]
          ;; Couldn't even stage the read — return NIL.
          (wasm/when (wasm/< buf 0) (wasm/return (hm_get_off_nil)))
-         ;; Stage the 16-B xxh3_128 key hash in its own class-3 block.
-         ;; (A separate alloc rather than reusing buf's tail: hm_get
-         ;; writes the 8-B cookie at buf+0..7 and reads key_data — both
-         ;; must stay live across the call, and a 16-B hash + 8-B cookie
-         ;; would overlap inside one 32-B block at the wrong moment.)
-         ;; perf-1brc 2026-10-25: the hash rides the same call-local block, past the cookie (buf is class 4, 64 B: the
-         ;; 8-B cookie @0, the 16-B hash @32 — they never overlap) — one allocation a lookup, not two
-         (wasm/set! hash_off (wasm/+ buf 32))
-         (xxh3_128 key_data key_len hash_off)
-         (wasm/set! found (hm_get root hash_off key_data key_len buf))
-         ;; Resolve the value-ExtCID offset (map-internal, survives the
-         ;; scratch free) BEFORE freeing buf. val_off is garbage
-         ;; on a miss but unused there.
+         (xxh3_128 key_data key_len (wasm/+ buf 32))
+         (wasm/set! found (hm_get root (wasm/+ buf 32) key_data key_len buf))
+         ;; the value slot's offset (map-internal); garbage on a miss, unused there
          (wasm/set! val_off (wasm/i32-load buf :memory data))
-         ;; Free this call's block (the cookie and the hash are dead now).
-         (wasm/set! discard (free_block_off buf))
          ;; Miss → NIL.
          (wasm/when (wasm/zero? found) (wasm/return (hm_get_off_nil)))
          ;; Hit: val_off points at the stored 64-B value slot; resolve

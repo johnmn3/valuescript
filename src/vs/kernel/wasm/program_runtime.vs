@@ -25702,9 +25702,12 @@
          (wasm/set! x (dskey k))
          (wasm/when (wasm/< x 0) (oom_map))
          ;; the key held with a value identical to v: the map itself, as Clojure's assoc answers (UP1 finish; MEASURED
-         ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904)
-         (wasm/when (pg_kp m x)
-           (wasm/when (ident_raw (pg_rt_get m x) v)
+         ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904). ONE probe:
+         ;; the value, or -1 where the key is not held (no block has that address; a refused scratch answers it too, and
+         ;; the write below then decides). It was two, the key's hash made in each
+         (wasm/set! r (pg_hm_get_or m x -1))
+         (wasm/when (wasm/>= r 0)
+           (wasm/when (ident_raw r v)
              (dskey_free x)
              (wasm/return m)))
          (wasm/set! r (pg_hm_assoc_off m x v))
