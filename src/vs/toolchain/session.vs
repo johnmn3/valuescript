@@ -796,6 +796,30 @@
             (recur (rest ss) (+ rid 2) (conj out (request "eval" rid ns) (request "load" (inc rid) base))
                    (conj mapping (str (inc rid) "=" logical ":" base)) (conj reqs ["eval" rid] ["load" (inc rid)]) insts)))))))
 
+(defn part-requests
+  "a harvest's requests a file at a time (vs.main.run), so that each file's records are written while the session compiles the
+   next: steps as run-requests' -> [{:text the requests :reqs [[op id] …] :part the id of the `part` that ends them :file
+   [request logical base], nil of the first, which only installs :insts [the requests that install in it]} …]. After a file's
+   `load` an `emit` frames what is still pending of it, and `part` hands out what was made since the part before (boot.vs
+   $ses_part). The last has no `part`: it ends the session"
+  [steps]
+  (let [file? (fn [s] (= :file (first s)))
+        close (fn [c rid file] (-> c (update :text conj (request "emit" rid "") (request "part" (inc rid) ""))
+                                   (update :reqs conj ["emit" rid] ["part" (inc rid)]) (assoc :part (inc rid) :file file)))
+        none {:text [] :reqs [] :insts []}
+        add (fn [c op rid base] (-> c (update :text conj (request op rid base)) (update :reqs conj [op rid])))
+        done (fn [out] (mapv (fn [c] (update c :text b/join-bytes)) out))]
+    (loop [ss steps rid 1 c none out []]
+      (cond
+        (empty? ss) (done (conj out (add c "quit" rid "")))
+        ;; what comes before the first file is a part of its own, which no file made
+        (and (empty? out) (file? (first ss))) (recur ss (+ rid 2) none (conj out (close c rid nil)))
+        :else
+        (let [[op base ns logical] (first ss)]
+          (if (= op :file)
+            (recur (rest ss) (+ rid 4) none (conj out (close (-> c (add "eval" rid ns) (add "load" (inc rid) base)) (+ rid 2) [(inc rid) logical base])))
+            (recur (rest ss) (inc rid) (cond-> (add c (name op) rid base) (and (= op :inst) (seq out)) (update :insts conj rid)) out)))))))
+
 (defn- ascii-lstrip "bytes.lstrip(): t past its leading ASCII whitespace" [t]
   (let [n (count t)
         i (loop [i 0] (if (and (< i n) (let [c (vs.core/rt-str-byte-at t i)] (or (= c 32) (<= 9 c 13)))) (recur (inc i)) i))]

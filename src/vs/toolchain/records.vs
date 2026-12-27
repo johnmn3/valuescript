@@ -1999,9 +1999,8 @@
    combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none; and the
    28 functions camel-snake-kebab.core's `(defconversion …)`s define were records of the `(declare …)` before them: a
    defconversion edited, no caller of what it defines was known to be"
-  [sdir rows reqsrc every insts load?]
-  (let [[recs clos] (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
-        rec (fn [i] (nth recs i))
+  [sdir [recs clos] rows reqsrc every insts load?]
+  (let [rec (fn [i] (nth recs i))
         named-kind? (fn [r] (contains? #{1 2 3 4} (:kind r)))
         in-req? (fn [rid] (om-has? reqsrc rid))
         texts (atom {})
@@ -2456,7 +2455,8 @@
         idxs (idxs-of u)
         span (when (and (some? (:s m0)) (some? srcbytes)) (subs srcbytes (:s m0) (:e m0)))
         form-line (when (some? span) (inc (newlines-before ctx (:req m0) srcbytes (:s m0))))
-        raws (mapv (fn [i] (or (read-bytes (cat* sdir "/m" (str i) ".wasm")) (die 1 (cat* "records: cannot read " sdir "/m" (str i) ".wasm")))) idxs)
+        ;; a part's records are numbered from its first one, their modules from the session's (write-part!)
+        raws (mapv (fn [i] (let [f (cat* sdir "/m" (str (+ i (:base ctx))) ".wasm")] (or (read-bytes f) (die 1 (cat* "records: cannot read " f))))) idxs)
         ;; ONE COPY OF A CLOSURE
         ;; each module's canonical form, once (records.py computes a closure's twice: for the dedupe and the record)
         cans (mapv (fn [i raw] (when (> (count raw) 0) (canonical raw (:leaves (nth recs i))))) idxs raws)
@@ -2941,8 +2941,8 @@
 
 (defn names-made
   "the names the code of a session's mapped requests (rids) names: the leaves of the records each brought (f: its p.rec, rows:
-   its rows), a symbol's less its mark"
-  [f rows rids]
+   its rows; base: the session's number of f's first record, a part's), a symbol's less its mark"
+  [f rows rids base]
   (let [[recs _] (parse-prec (or (read-bytes f) (die 1 (cat* "records: cannot read " f))))
         ;; an install has no D row: its I row counts what it brought (units-of)
         [ranges _] (reduce (fn [[m at] l]
@@ -2950,10 +2950,10 @@
                                (cond (= t "I") [m (+ at (to-int (nth w 2)))]
                                      (= t "D") (let [e (to-int (nth w 6))] [(assoc m (to-int (nth w 1)) [at e]) e])
                                      :else [m at])))
-                           [{} 0] (filter (fn [l] (or (starts? l "I ") (starts? l "D "))) rows))]
-    (vec (distinct (mapcat (fn [rid] (let [[a z] (get ranges rid [0 0])]
+                           [{} base] (filter (fn [l] (or (starts? l "I ") (starts? l "D "))) rows))]
+    (vec (distinct (mapcat (fn [rid] (let [[a z] (get ranges rid [base base])]
                                        (mapcat (fn [i] (keep (fn [[_ l]] (let [l (named l) l (if (and (> (count l) 1) (= 1 (.charCodeAt l 0)) (not (va? l))) (subs l 1) l)] (when (code-name? l) l)))
-                                                             (:leaves (nth recs i))))
+                                                             (:leaves (nth recs (- i base)))))
                                                (range a (min z (count recs))))))
                            rids)))))
 
@@ -3174,77 +3174,54 @@
                           (when (and raw (contains-bytes? raw tag)) (:name (read-record raw)))))
                 (or (list-dir nsd) [])))))))
 
-(defn write
-  "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]
-   [--overflow=throw]: the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the
-   rest-arm names every session dumped), or nil; the minter otherwise $VS_RECORDS_MINTER. --overflow=throw: the session
-   compiled under `--long-overflow throw`, and each record says so (record-text). --load: each record says what the
-   session did with its form (its `load ` line), which a later session installing it does again (bundle :loads), and a body
-   with no span the form it came from (`of `); and a definition of a form this write holds no compile of stays; a
-   form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. A write that would lose a record of a form
-   that did not change writes nothing: a line `RECORDS-LOST <source> <name>` each (lost-names), and 3. --inst=<request>, one each: a request that
-   installed records after the first mapped one"
-  [vsdir sdir out root pairs vanames-file]
-  (reset! vs-dir vsdir)
-  (reset! plast (System/currentTimeMillis))
-  (let [overflow (when (some (fn [p] (= p "--overflow=throw")) pairs) "throw")
-        load? (boolean (some (fn [p] (= p "--load")) pairs))
-        insts (set (keep (fn [p] (when (starts? p "--inst=") (to-int (subs p 7)))) pairs))
-        made-file (some (fn [p] (when (starts? p "--made=") (subs p 7))) pairs)
-        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (starts? p "--inst=") (starts? p "--made=") (= p "--load"))) pairs))
-        [reqsrc only forms minter]
-        (reduce (fn [[reqsrc only forms minter] p]
-                  (cond (starts? p "--only=@") [reqsrc (set (name-lines (or (read-bytes (subs p 8)) (die 1 (cat* "records: cannot read " (subs p 8)))))) forms minter]
-                        (= p "--forms") [reqsrc only true minter]
-                        (starts? p "--minter=") [reqsrc only forms (subs p 9)]
-                        :else (let [i (index-of-byte p 61 0) rid (to-int (subs p 0 i)) v (subs p (inc i))
-                                    c (index-of-byte v 58 0)
-                                    [src sf] (if (< c 0) [v ""] [(subs v 0 c) (subs v (inc c))])]
-                                [(om-put reqsrc rid [src (if (= sf "") (basename src) sf)]) only forms minter])))
-                [(om) nil false nil] pairs)
-        minter (if (and (some? minter) (not= minter "")) minter (System/getenv "VS_RECORDS_MINTER"))
-        ;; each definition directory's record source as this write knows it (the deletion pass reads no record twice)
-        src-of (atom {})
-        home-of (if (dir? root)
-                  (reduce (fn [m [rel _ raw]]
-                            (let [r (read-head raw)]
-                              (swap! src-of assoc rel (:source r))
-                              (if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r) (:of r)]) m)))
-                          {} (all-defs root))
-                  {})
-        _ (trace "write: home-of")
-        held (set (keys home-of))
+(defn- homes-of
+  "the records of the tree at root as a write knows them before it writes: [{name [source span order of]} {directory source}]"
+  [root]
+  (if (dir? root)
+    (reduce (fn [[m at] [rel _ raw]]
+              (let [r (read-head raw)]
+                [(if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r) (:of r)]) m) (assoc at rel (:source r))]))
+            [{} {}] (all-defs root))
+    [{} {}]))
+
+(defn- write-rows
+  "what write does with a session's rows (parse-rows) and its record stream (prec: parse-prec), and write-part! with a part's:
+   the units' records into root -> {:rc 0 :made {source #{name}} :vanames :cidinfo}, or {:rc 3}, a record lost. home-of: the
+   tree's records before the write (homes-of), src-of (an atom) the source of each directory; vanames and cidinfo: the
+   rest-arm names and the closures' rows known besides the stream's own; base: the session's number of the stream's first
+   record; by-src: {source [directory]}, where a source's records before this write stand, or nil: every directory is asked"
+  [{:keys [vsdir sdir root reqsrc only forms minter overflow load? insts made-file home-of src-of by-src vanames cidinfo base]} prec rows]
+  (let [held (set (keys home-of))
         snap (atom {}) touched (atom #{})
-        _ (trace "write: snapshot")
-        rows (parse-rows (or (read-bytes out) (die 1 (cat* "records: cannot read " out))))
-        _ (trace (str "write: rows " (count rows)))
-        [units recs clos] (units-of sdir rows reqsrc forms insts load?)
+        [units recs clos] (units-of sdir prec rows reqsrc forms insts load?)
         _ (trace "write: units-of")
         arity (reduce (fn [m f] (if (= (first f) "A") (assoc m (to-int (nth f 2)) (to-int (nth f 3))) m)) {} rows)
-        vanames (into (set (filter va? (map :name recs)))
-                      (when vanames-file
-                        (keep (fn [l] (when (> (count (strip l)) 0) l)) (text-lines (or (read-bytes vanames-file) (die 1 (cat* "records: cannot read " vanames-file)))))))
+        vanames (into (or vanames #{}) (filter va? (map :name recs)))
+        ;; records.py builds the cid table a unit; it is the session's, so once (MEASURED 2026-11-24: 16.9 s of a
+        ;; 1,362-unit write rebuilt a 2,835-entry map per unit)
+        cidinfo (into (or cidinfo {}) (map (fn [[c a x]] [c [a x]]) clos))
         stmt-ns (atom (reduce (fn [m [_ [src _]]]
                                 (if (contains? m src) m
                                     (let [t (read-bytes (join-path vsdir src))] (assoc m src (or (when t (ns-of t)) (basename-noext src))))))
                               {} (om-entries reqsrc)))
         ctx {:arity arity :vanames vanames :minter minter :overflow overflow :load load? :forms forms :stmt-ns stmt-ns :nl (atom {})
              :touch (fn [d] (snapshot-dir! snap touched d))
-             ;; records.py builds the cid table a unit; it is the session's, so once (MEASURED 2026-11-24: 16.9 s of a
-             ;; 1,362-unit write rebuilt a 2,835-entry map per unit)
-             :cidinfo (into {} (map (fn [[c a x]] [c [a x]]) clos))
+             :cidinfo cidinfo :base base
              ;; an `h`.`c0`-`c2` import's name bytes: a module holding none of them calls none
              :hc-pats (mapv (fn [d] (cat* "h" (b/byte-str 2) "c" d)) ["0" "1" "2"])}
         reqbytes (reduce (fn [m [rid [_ sf]]] (let [t (read-bytes (join-path sdir sf))] (if t (assoc m rid t) m))) {} (om-entries reqsrc))
         reqof (reduce (fn [m [rid [src _]]] (assoc m src rid)) {} (b/sort-by-index (fn [x y] (< (first x) (first y))) (vec (om-entries reqsrc))))
-        ;; A RECOMPILED CALLER GOES HOME
+        ;; A RECOMPILED CALLER GOES HOME. A lifted closure has no home: it is named by its content, and its record says the file
+        ;; written last of those that make it. MEASURED before (2026-12-27, usermanager's first launch gone on with from its
+        ;; 67th file): 19 closures of later files whose records said an earlier one were refused, and the program was then
+        ;; linked whole
         units (reduce
                (fn [units src]
                  (let [[units stay]
                        (reduce
                         (fn [[units stay] u]
                           (let [nm (:name @u) h (when nm (get home-of nm))]
-                            (if (or (nil? h) (nil? (first h)) (= (first h) src) (:held @u))
+                            (if (or (nil? h) (nil? (first h)) (= (first h) src) (:held @u) (clo? nm))
                               [units (conj stay u)]
                               (let [[hsrc hspan horder] h
                                     hreq (get reqof hsrc)
@@ -3299,7 +3276,7 @@
         (swap! made assoc src @produced)))
     (let [lost (if load? (lost-names root home-of @made @stand units recs (into {} (map (fn [src] [src (get reqbytes (get reqof src))]) (keys @stand)))) [])]
      (if (seq lost)
-      (do (doseq [[src nm] lost] (println (cat* "RECORDS-LOST " (py-text src) " " (py-text nm)))) 3)
+      (do (doseq [[src nm] lost] (println (cat* "RECORDS-LOST " (py-text src) " " (py-text nm)))) {:rc 3})
       (do
     (doseq [src srcs]
       (let [us (or (om-get units src) [])]
@@ -3333,7 +3310,7 @@
             (let [sl (index-of-byte rel 47 0) ns (unesc (subs rel 0 sl)) n (unesc (subs rel (inc sl)))
                   nm (if (not= ns "_") (cat* ns "/" n) n)]
               (when-not (contains? (get @made rs) nm)
-                [rel d nm]))))) (def-dirs root)))
+                [rel d nm]))))) (if by-src (for [[s _] @made rel (get by-src s)] [rel (join-path root rel)]) (def-dirs root))))
            doomed (set (filter clo? (map (fn [g] (nth g 2)) going)))
            stay (if (and load? (seq doomed)) (still-named root doomed (set (map first going))) {})]
       (doseq [[_ d nm] going]
@@ -3353,7 +3330,121 @@
       (doseq [[src nr kinds] skipped]
         (println (cat* "RECORDS-SKIPPED " (py-text src) ": an unnamed unit of " (str nr) " records, kinds [" (b/join-bytes (interpose ", " (map str kinds)))
                                 "] — no directory (the layout's rule)")))
-      0))))))
+      {:rc 0 :made @made :vanames vanames :cidinfo cidinfo}))))))
+
+(defn write
+  "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]
+   [--overflow=throw]: the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the
+   rest-arm names every session dumped), or nil; the minter otherwise $VS_RECORDS_MINTER. --overflow=throw: the session
+   compiled under `--long-overflow throw`, and each record says so (record-text). --load: each record says what the
+   session did with its form (its `load ` line), which a later session installing it does again (bundle :loads), and a body
+   with no span the form it came from (`of `); and a definition of a form this write holds no compile of stays; a
+   form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. A write that would lose a record of a form
+   that did not change writes nothing: a line `RECORDS-LOST <source> <name>` each (lost-names), and 3. --inst=<request>, one each: a request that
+   installed records after the first mapped one"
+  [vsdir sdir out root pairs vanames-file]
+  (reset! vs-dir vsdir)
+  (reset! plast (System/currentTimeMillis))
+  (let [overflow (when (some (fn [p] (= p "--overflow=throw")) pairs) "throw")
+        load? (boolean (some (fn [p] (= p "--load")) pairs))
+        insts (set (keep (fn [p] (when (starts? p "--inst=") (to-int (subs p 7)))) pairs))
+        made-file (some (fn [p] (when (starts? p "--made=") (subs p 7))) pairs)
+        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (starts? p "--inst=") (starts? p "--made=") (= p "--load"))) pairs))
+        [reqsrc only forms minter]
+        (reduce (fn [[reqsrc only forms minter] p]
+                  (cond (starts? p "--only=@") [reqsrc (set (name-lines (or (read-bytes (subs p 8)) (die 1 (cat* "records: cannot read " (subs p 8)))))) forms minter]
+                        (= p "--forms") [reqsrc only true minter]
+                        (starts? p "--minter=") [reqsrc only forms (subs p 9)]
+                        :else (let [i (index-of-byte p 61 0) rid (to-int (subs p 0 i)) v (subs p (inc i))
+                                    c (index-of-byte v 58 0)
+                                    [src sf] (if (< c 0) [v ""] [(subs v 0 c) (subs v (inc c))])]
+                                [(om-put reqsrc rid [src (if (= sf "") (basename src) sf)]) only forms minter])))
+                [(om) nil false nil] pairs)
+        minter (if (and (some? minter) (not= minter "")) minter (System/getenv "VS_RECORDS_MINTER"))
+        [home-of at] (homes-of root)
+        _ (trace "write: home-of")
+        rows (parse-rows (or (read-bytes out) (die 1 (cat* "records: cannot read " out))))
+        _ (trace (str "write: rows " (count rows)))
+        prec (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
+        vanames (when vanames-file
+                  (set (keep (fn [l] (when (> (count (strip l)) 0) l)) (text-lines (or (read-bytes vanames-file) (die 1 (cat* "records: cannot read " vanames-file)))))))]
+    (:rc (write-rows {:vsdir vsdir :sdir sdir :root root :reqsrc reqsrc :only only :forms forms :minter minter :overflow overflow :load? load?
+                      :insts insts :made-file made-file :home-of home-of :src-of (atom at) :vanames vanames :base 0} prec rows))))
+
+;; ── a write a file at a time ────────────────────────────────────────────────────────────────────────────────────
+;; THE SESSION's `part` (boot.vs $ses_part) hands out what a file made, and the session goes on with the next. So the records
+;; of a first launch's files are written while it compiles, each file's as `write` would write them of the whole session, and
+;; a launch stopped in between leaves the files it finished. A part's rows name records by the session's numbers; here a part
+;; is written as a session of its own, its first record 0.
+
+(def ^:private record-fields
+  "the fields of a row that number a record, or count the records so far, by its tag"
+  {"Y" [1] "J" [1] "X" [1] "K" [1] "Z" [1] "C" [4] "A" [2] "D" [6]})
+
+(defn- from-record
+  "rows with record lo as record 0; a row that names one before it is an error: a part names its own"
+  [rows lo]
+  (if (= lo 0)
+    rows
+    (mapv (fn [f] (reduce (fn [f k]
+                            (let [i (- (to-int (nth f k)) lo)]
+                              (when (< i 0) (die 1 (cat* "records: a part's " (first f) " row names record " (nth f k) ", before its first, " (str lo))))
+                              (assoc f k (str i))))
+                          f (get record-fields (first f) [])))
+          rows)))
+
+(defn part-writer
+  "a write into root by parts: vsdir the sources, sdir the session's directory; the rest as write's --minter= and --overflow="
+  [vsdir sdir root minter overflow]
+  (reset! vs-dir vsdir)
+  (let [[home-of at] (homes-of root)]
+    (atom {:vsdir vsdir :sdir sdir :root root :minter minter :overflow overflow :home-of home-of :src-of (atom at)
+           :by-src (reduce (fn [m [rel s]] (assoc m s (conj (get m s []) rel))) {} at)
+           :vanames #{} :cidinfo {} :texts (atom {}) :users {}})))
+
+(defn- part-from "the session's number of the first record of the part rid, whose rows t end in its D row" [t rid]
+  (let [i (find-bytes (cat* "\n" t) (cat* "\nD " (str rid) " ") 0)]
+    (when (< i 0) (die 1 (cat* "records: no part " (str rid))))
+    (to-int (nth (fields (subs t i (line-end t i (count t)))) 2))))
+
+(defn- part-of "the part request rid handed out, its rows t: [rows prec first-record]" [w rid t]
+  (let [f (join-path (:sdir @w) (cat* "p" (str rid) ".rec")) lo (part-from t rid)]
+    [(from-record (parse-rows t) lo) (parse-prec (or (read-bytes f) (die 1 (cat* "records: no " f)))) lo]))
+
+(defn part-names "the names the code a part's requests reqs made names (names-made)" [w rid t reqs]
+  (names-made (join-path (:sdir @w) (cat* "p" (str rid) ".rec")) (text-lines t) reqs (part-from t rid)))
+
+(defn pass-part!
+  "a part no file made (the installs before the first): its rest-arm names and its closures are known to the parts after it"
+  [w rid t]
+  (let [[_ [recs clos]] (part-of w rid t)]
+    (swap! w assoc :vanames (into (:vanames @w) (filter va? (map :name recs)))
+           :cidinfo (into (:cidinfo @w) (map (fn [[c a x]] [c [a x]]) clos)))
+    nil))
+
+(defn write-part!
+  "the records of the part request rid handed out, of the file its request req loaded ([req source file]), into the tree, and
+   their stamps; insts: the requests that installed records in it -> 0, or 3 (write: a record lost). Its report is write's.
+   The stamps are what `stamps` leaves once every part is written: a record written before a definition it depends on has its
+   own again when that one is"
+  [w rid t [req source file] insts]
+  (let [{:keys [root users texts] :as st} @w
+        [rows prec lo] (part-of w rid t)
+        r (write-rows (assoc st :reqsrc (om-put (om) req [source file]) :only nil :forms false :load? true :insts (set insts) :base lo) prec rows)]
+    (if (not= 0 (:rc r))
+      (:rc r)
+      (let [names (vec (distinct (mapcat second (:made r)))) mine (set names)
+            deps (fn [nm] (map (fn [l] (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))
+                               (text-lines (read-bytes (join-path (join-path root (def-rel nm)) "deps")))))
+            before (into #{} (mapcat (fn [nm] (get users nm))) names)]
+        (swap! texts (fn [m] (reduce (fn [m nm] (dissoc m (def-rel nm))) m names)))
+        (swap! w assoc :vanames (:vanames r) :cidinfo (:cidinfo r)
+               :users (reduce (fn [m nm] (reduce (fn [m d] (assoc m d (conj (get m d []) nm))) m (deps nm))) users names))
+        (let [text (fn [rel] (let [m @texts] (if (contains? m rel) (get m rel)
+                                                 ;; one that is not there may come with a later part
+                                                 (let [x (read-bytes (join-path (join-path root rel) "record"))] (when x (swap! texts assoc rel x)) x))))]
+          (stamp-all* root (fn [rel] (some? (text rel))) text (into names (remove mine before))))
+        0))))
 
 ;; ── verify: a sealed artifact against the root ──────────────────────────────────────────────────────────────────
 

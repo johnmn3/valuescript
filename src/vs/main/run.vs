@@ -90,12 +90,38 @@
   [argv stream]
   (h/proc-run argv {:in :text :in-text stream :out :capture :err :capture}))
 
+(defn- said!
+  "what the session p has written to its stderr taken in, waiting up to ms for something to come -> has it ended? A wait for
+   the child would stop every other op of the bridge (vs-bridge.h serves it with waitpid), a read of its stderr stops none,
+   and that ends when the child does"
+  [p ms]
+  (let [a (:said p)
+        turn (fn [] (let [{:keys [rid]} @a]
+                      (if (nil? rid)
+                        (do (swap! a assoc :rid (h/net-read-request (:err p) 65536 :text)) false)
+                        (when-let [m (h/answer rid)]
+                          (let [v (get m "v")]
+                            (if (or (nil? v) (get v "eof"))
+                              (swap! a assoc :rid nil :over? true)
+                              (swap! a (fn [x] (assoc x :rid nil :text (conj (:text x) (get v "data"))))))
+                            true)))))]
+    (when-not (:over? @a)
+      (turn)
+      (when-not (or (:over? @a) (turn))
+        (h/pump! ms)
+        (turn)))
+    (:over? @a)))
+
 (def ^:private session-io
   "a session's process, for vs.main.open-session"
-  {:open! (fn [argv out err] (h/proc-open argv {:in :pipe :out :file :out-file out :err :file :err-file err}))
-   :write! (fn [p t] (h/net-write (:in p) t :text))
-   :end! (fn [p] (h/net-close (:in p)) (h/proc-wait (:id p)))
+  {:open! (fn [argv out] (assoc (h/proc-open argv {:in :pipe :out :file :out-file out :err :pipe}) :said (atom {:text [] :rid nil :over? false})))
+   :write! (fn [p t] (let [rid (h/request! [:net :write (:in p) t "text"])]
+                       (loop [] (if-let [m (h/answer rid)] (h/value-of m) (do (said! p 1000) (recur))))))
+   :ended? (fn [p ms] (said! p ms))
+   :end! (fn [p] (h/net-close (:in p)) (while (not (said! p 1000))) (h/proc-wait (:id p)))
    :kill! (fn [p] (h/proc-kill (:id p) nil) (h/proc-wait (:id p)))
+   :said (fn [p] (str/join (:text @(:said p))))
+   :there? (fn [f] (pos? (or (fs/size f) 0)))
    :text fs/read-text
    :gone! fs/unlink})
 
@@ -226,6 +252,79 @@
   (reduce (fn [m l] (let [i (.indexOf l "\t")] (if (pos? i) (update m (subs l 0 i) (fn [v] (conj (or v []) (subs l (inc i))))) m)))
           {} (str/split-lines (or (fs/read-text (str rd "/made")) ""))))
 
+(defn- refused!
+  "the harvest's refusal written for the launch to read (inc-harvest!): the request unanswered (missing), the E rows, the
+   session's end r -> false"
+  [rd missing es r]
+  (fs/write-file (str rd "/harvest.refused")
+                 (str (if missing (str "unanswered requests: " (pr-str missing) "\n") "")
+                      (str/join "\n" es) "\n"
+                      "session exit " (:exit r) (if (:signal r) (str " signal " (:signal r)) "") "\n"
+                      (let [e (or (:err r) "")] (subs e (max 0 (- (count e) 4000))))))
+  false)
+
+(defn- not-lost! "a write that would have lost records wrote nothing: which (gone, its lines) said and kept -> false" [ctx rd gone]
+  (fs/write-file (str rd "/harvest.refused") (str (str/join "\n" gone) "\n"))
+  (b/err! ctx (str (str/join "\n" gone) "\n"))
+  false)
+
+(defn- report-lines "the lines of a records write's report that begin with h" [report h]
+  (filterv (fn [l] (str/starts-with? l h)) (str/split-lines report)))
+
+(defn- unplaced! "the writer's lines lost, of the units it kept no record of, said and kept (inc-harvest!)" [ctx rd lost]
+  (if (seq lost)
+    (do (fs/write-file (str rd "/harvest.unplaced") (str (str/join "\n" lost) "\n"))
+        (b/err! ctx (str (str/join "\n" lost) "\n")))
+    (fs/unlink (str rd "/harvest.unplaced"))))
+
+(defn- harvest-by-file!
+  "inc-harvest!'s session and write over steps, a file at a time: the session hands out what a file made and goes on with the
+   next (vs.toolchain.session part-requests), and the file's records and their stamps are written meanwhile (records.vs
+   write-part!). A launch killed on the way leaves the files written before: the next one compiles the others. w: the session's
+   directory; early: is there a session begun with the core (open-session). -> true, false or {:more …} as inc-harvest!, a
+   refused or lost file's records and those of the files after it not written"
+  [ctx img key lay rec w ovf lacks steps early]
+  (let [rd (fs/dirname rec) parts (ses/part-requests steps) lost (atom [])
+        standing? (boolean (seq (fs/list-names rec)))
+        writer (records/part-writer lay w rec key (when (seq ovf) "throw"))
+        file-of (fn [id] (str w "/p" id ".rec"))
+        took (fn [p t]
+               (let [{:keys [rows missing]} (ses/answer-rows t (:reqs p)) es (ses/e-rows (vec (apply concat rows))) [req logical :as file] (:file p)]
+                 (cond
+                   (or missing (seq es)) {:missing missing :rows es}
+                   (nil? file) (records/pass-part! writer (:part p) t)
+                   :else
+                   (let [names (when lacks (seq (lacks (records/part-names writer (:part p) t [req]))))]
+                     (if names
+                       {:more names}
+                       (let [_ (plan/drop! rd)
+                             report (with-out-str (records/write-part! writer (:part p) t file (:insts p)))
+                             gone (report-lines report "RECORDS-LOST ")]
+                         (if (seq gone)
+                           {:gone gone}
+                           (do (lines-of-files (str rd "/empty") #{logical} (map (fn [l] (subs l 14)) (report-lines report "RECORDS-EMPTY ")))
+                               (swap! lost into (lost-lines report))
+                               nil))))))))
+        through (fn [s] (when s (open/through! s parts file-of took)))
+        r (or (when early (through (taken! (:early ctx))))
+              (through (open/open! session-io (inc-session-argv ctx img w) (str rd "/session.out") (:text (first parts)))))
+        stop (or (:stop r)
+                 ;; it ended of itself: what no part took says why
+                 (let [reqs (vec (mapcat :reqs (if r (drop-while (fn [p] (not= (:part p) (:missing r))) parts) parts)))
+                       a (when (or (nil? r) (:missing r)) (ses/answer-rows (or (:rest r) "") reqs))]
+                   (when a {:missing (or (:missing a) (first reqs)) :rows (ses/e-rows (vec (concat (apply concat (:rows a)) (:rest a))))})))]
+    (cond
+      (:more stop) {:more (:more stop)}
+      (:gone stop) (not-lost! ctx rd (:gone stop))
+      ;; a session told only of what is reached is asked again with everything before its refusal is believed
+      (and stop lacks) {:more :all}
+      stop (refused! rd (:missing stop) (:rows stop) (assoc r :exit (or (:exit r) 0)))
+      :else (do (unplaced! ctx rd @lost)
+                ;; a definition of a file that stood may be built against one of these
+                (when standing? (with-out-str (records/stamps lay rec)))
+                (fs/unlink (str rd "/harvest.refused"))
+                true))))
+
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
    its dump the whole program (the caller links it, build.vs session-link!, and removes it), or true when the dump is no
@@ -238,12 +337,13 @@
    harvest session is launched in the mode — the word `ovfthrow` among its launch words (build.vs ovf-words) — and each
    record written says so (`overflow throw`). types: the type table's bundle, when the caller has it (its bytes); stamp!:
    given the names the write left with each source ({source [name …]}), it stamps the records, else every one is.
+   by-file?: written a file at a time (harvest-by-file!), for a launch that starts from the records and needs no dump.
    <rec>/../made says those names, a line each.
    Kept beside the records: <rec>/../empty, the forms that made no code (`<digest> <source>`), and
    <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
    discarded with the rest of its report, 102 of usermanager's 144 files among them"
-  [ctx img key lay rec {:keys [steps types stream lacks] known :first} eve whole? stamp!]
+  [ctx img key lay rec {:keys [steps types stream lacks] known :first} eve whole? stamp! by-file?]
   (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")
         early (when-let [a (:early ctx)] @a)
         ;; what the served stream's bundle holds past the core's, which a session begun early has installed (early-session!)
@@ -274,8 +374,10 @@
                                             :inst (do (fs/copy-file f (str w "/" (fs/basename f))) [:inst (fs/basename f)])
                                             :body [:inst f]
                                             s))
-                                        steps)))
-            {:keys [stream mapping reqs insts]} (ses/run-requests steps)
+                                        steps)))]
+       (if by-file?
+        (harvest-by-file! ctx img key lay rec w ovf lacks steps early)
+        (let [{:keys [stream mapping reqs insts]} (ses/run-requests steps)
             r (or (when early (open/finish! (taken! (:early ctx)) stream)) (inc-session! (inc-session-argv ctx img w) stream))
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
             bad? (or missing (seq (ses/e-rows (vec (apply concat rows)))))
@@ -283,16 +385,11 @@
             again (when lacks
                     (if bad?
                       :all
-                      (seq (lacks (records/names-made (str w "/p.rec") (apply concat rows) (map (fn [m] (parse-long (.slice m 0 (.indexOf m "=")))) mapping))))))]
+                      (seq (lacks (records/names-made (str w "/p.rec") (apply concat rows) (map (fn [m] (parse-long (.slice m 0 (.indexOf m "=")))) mapping) 0)))))]
        (if again
         {:more again}
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
-          (do (fs/write-file (str rd "/harvest.refused")
-                             (str (if missing (str "unanswered requests: " (pr-str missing) "\n") "")
-                                  (str/join "\n" (ses/e-rows (vec (apply concat rows)))) "\n"
-                                  "session exit " (:exit r) (if (:signal r) (str " signal " (:signal r)) "") "\n"
-                                  (let [e (or (:err r) "")] (subs e (max 0 (- (count e) 4000))))))
-              false)
+          (refused! rd missing (ses/e-rows (vec (apply concat rows))) r)
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat rows)) "\n"))
               (plan/aside! rd)
               (let [report (with-out-str (records/write lay w (str w "/harvest.rows") rec
@@ -300,21 +397,15 @@
                                                           (seq ovf) (conj "--overflow=throw"))
                                                         nil))
                     lost (lost-lines report)
-                    gone (filterv (fn [l] (str/starts-with? l "RECORDS-LOST ")) (str/split-lines report))
+                    gone (report-lines report "RECORDS-LOST ")
                     loaded (set (keep (fn [[op f]] (when (= op :file) f)) steps))
-                    none (keep (fn [l] (when (str/starts-with? l "RECORDS-EMPTY ") (subs l 14))) (str/split-lines report))]
+                    none (map (fn [l] (subs l 14)) (report-lines report "RECORDS-EMPTY "))]
                (if (seq gone)
                 ;; the records stand as they were, and the launch says which would have gone
-                (do (plan/back! rd)
-                    (fs/write-file (str rd "/harvest.refused") (str (str/join "\n" gone) "\n"))
-                    (b/err! ctx (str (str/join "\n" gone) "\n"))
-                    false)
+                (do (plan/back! rd) (not-lost! ctx rd gone))
                 (do
                  (lines-of-files (str rd "/empty") loaded none)
-                 (if (seq lost)
-                   (do (fs/write-file (str rd "/harvest.unplaced") (str (str/join "\n" lost) "\n"))
-                       (b/err! ctx (str (str/join "\n" lost) "\n")))
-                   (fs/unlink (str rd "/harvest.unplaced")))
+                 (unplaced! ctx rd lost)
                  (fs/unlink (str rd "/plan.aside"))
                  (if stamp! (stamp! (made-names rd)) (with-out-str (records/stamps lay rec)))
                  (fs/unlink (str rd "/harvest.refused"))
@@ -322,7 +413,7 @@
                           (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
                           (fs/rename w dumped))
                    dumped
-                   true))))))))
+                   true))))))))))
       (catch :default e
         (fs/write-file (str rd "/harvest.refused") (str "threw: " (ex-message e) "\n"))
         false)
@@ -333,9 +424,9 @@
    definition it named and was not told of, and once more with everything when a form was refused: a reach too small costs
    time, never another record. MEASURED before (2026-12-27, usermanager.controllers.user with nothing installed): its
    render-page compiled to other code, a call's rest arguments not packed, and the session said nothing"
-  [ctx img key lay rec steps-of eve whole? stamp!]
+  [ctx img key lay rec steps-of eve whole? stamp! by-file?]
   (loop [more []]
-    (let [r (inc-harvest! ctx img key lay rec (steps-of more) eve whole? stamp!) m (when (map? r) (:more r))]
+    (let [r (inc-harvest! ctx img key lay rec (steps-of more) eve whole? stamp! by-file?) m (when (map? r) (:more r))]
       (if m (recur (if (or (= m :all) (every? (set more) m)) :all (into more m))) r))))
 
 (def ^:private silent-heads
@@ -672,7 +763,7 @@
             (fs/rm-rf w)
             (fs/mkdirs w)
             (when (fs/copy-file (:file core) (str w "/core.vsrb"))
-              (when-let [s (open/open! session-io (inc-session-argv ctx img w) (str rd "/session.out") (str rd "/session.err") (ses/request "inst" 1 "core.vsrb"))]
+              (when-let [s (open/open! session-io (inc-session-argv ctx img w) (str rd "/session.out") (ses/request "inst" 1 "core.vsrb"))]
                 (when (env ctx "VS_COMPOSE_TRACE") (b/err! ctx "SESSION-TRACE begun with core.vsrb\n"))
                 (assoc s :core core)))))))))
 
@@ -805,7 +896,7 @@
                                    (reach-harvest! ctx img key lay rec (fn [more] (inc-steps rd lay rec img files loaded fns
                                                                               (let [taken (taken-whole (into {} (map (fn [u] [(:logical u) (:all u)]) units)) loaded)]
                                                                                 (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))
-                                                                              (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
+                                                                              (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp! false)))
                         _ (when (string? hv) (fs/rm-rf hv))
                         _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
                         none (none-of rd)
@@ -1074,7 +1165,10 @@
                                                (let [taken (taken-whole (fn [l] (:all (get marks+ l))) loaded)]
                                                  (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits)))
                                                eve (j/java-builtin ctx) more))
-                                    eve (= loaded named) nil)))
+                                    eve (= loaded named) nil
+                                    ;; the ready-made core starts from the records: files that have none yet are written as they come
+                                    (and core (> (count loaded) 1)
+                                         (not-any? (fn [n] (contains? loaded (:source (:record (get (:infos p0) n))))) (:fresh p0))))))
                dump (when (string? hv) hv)
                _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
                    (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
