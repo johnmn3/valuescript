@@ -437,6 +437,25 @@
                                     (or (empty? could) (some (fn [[c _]] (contains? (took c) f)) could)))))]
         (into {} (keep (fn [[f c p before?]] (when (if before? (contains? (took c) f) (may? f)) [c p])) turns))))))
 
+(def ^:private tail-heads
+  "the heads whose last form is their value, as the compiler's fresh bit reads them (analyzer.vs lu-tail-fresh?)"
+  #{"defn" "defn-" "do" "let" "let*" "loop" "loop*" "when" "when-not" "when-let" "when-some" "if" "if-not" "if-let" "if-some" "cond" "case"})
+
+(defn- fresh-tail
+  "what the last value of function text t is: true, a collection it makes or none (the compiler may then say the function's
+   answer is its caller's alone, to drop once it is read: analyzer.vs A3 THE FRESH BIT); a name, what that answers; or false"
+  [t]
+  (loop [t (str/trim t)]
+    (cond
+      (or (= t "nil") (re-find #"^(\[|\{|#\{)" t)) true
+      (str/starts-with? t "(")
+      (let [kids (mapv first (records/form-texts (.slice t 1 (dec (.-length t))))) h (first kids)]
+        (cond (nil? h) false
+              (= h "recur") true
+              (or (contains? tail-heads h) (str/starts-with? h "[")) (if (> (count kids) 1) (recur (peek kids)) true)
+              :else h))
+      :else false)))
+
 (defn needs
   "what the files of parts loaded (#{part}) are given of the definitions of the files before the last of them, their sources
    (text-of part): {:names, for reach :marks, those whose texts are analysed :facts {part [the values' source, the functions'],
@@ -478,12 +497,27 @@
                                  (mapcat (fn [x] (mapcat (fn [d] (concat (names-of d) (when-let [f (form d)] (text-names (:part d) (:text f)))))
                                                          (filter stood? (defs-of ix x))))
                                          xs))))
-        ;; a text the session analyses: one taken in whole that some file loaded can take, a value's, and that of a type, which no
-        ;; cache answers. Whatever it names is given too, to any depth: a name it cannot resolve ends its analysis, silently
-        read? (fn [x] (or (and (contains? whole x) (some-def (fn [d] (text? (fn [f] (<= (:root f) end)) d)) x))
+        ;; may a function answer a value that is its caller's alone? The compiler knows it from the text (fresh-tail), and drops
+        ;; such a value after its last read. MEASURED 2026-12-27: vs.http.net/serve, compiled with vs.host/net-listen known from
+        ;; its record alone, kept the map net-listen made for it
+        fresh? (fn fresh? [x depth]
+                 (some-def (fn [d] (text? (fn [f] (when (re-find #"^\(\s*defn-?\s" (:text f))
+                                                    (let [v (fresh-tail (:text f))]
+                                                      (if (string? v)
+                                                        (and (pos? depth) (boolean (some (fn [y] (and (not= y x) (fresh? y (dec depth)))) (text-names (:part d) v))))
+                                                        v))))
+                                          d))
+                           x))
+        fresh (memoize (fn [x] (boolean (fresh? x 4))))
+        ;; of a function of the language's own (vs.*) it knows which arguments are only read, too (C4)
+        told? (fn [x] (or (fresh x) (and (str/starts-with? x "vs.") (some-def (fn [d] (text? (fn [f] (str/starts-with? (:text f) "(defn")) d)) x))))
+        ;; a text the session analyses: one taken in whole that some file loaded can take, one whose answer or whose arguments the
+        ;; compiler may drop, a value's, and that of a type, which no cache answers. Whatever it names is given too, to any depth: a name it cannot resolve ends its analysis, silently
+        read? (fn [x] (or (told? x)
+                          (and (contains? whole x) (some-def (fn [d] (text? (fn [f] (<= (:root f) end)) d)) x))
                           (some-def (fn [d] (text? (fn [f] (not (re-find #"^\(\s*defn-?\s" (:text f)))) d)) x)
                           (some-def (fn [d] (and (stood? d) (macro? d) (= 1 (.charCodeAt (:name d) 0)))) x)))
-        near (loop [near (into whole (naming whole fact?)) work (vec (filter read? near))]
+        near (loop [near (into (into whole (naming whole fact?)) (filter told? (mapcat (fn [x] (stands ix x)) used))) work (vec (filter read? near))]
                (if (empty? work)
                  near
                  (let [more (remove near (distinct (concat (naming work fact?)
