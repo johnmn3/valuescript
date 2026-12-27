@@ -204,7 +204,6 @@
      (wasm/import program/rdroot [:i32])   ;; THE MACROS POSTURE: does a root define a name read through its Var (rd:)?
      (wasm/import program/defindex [:i32 :i32])   ;; (forms ns0) Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
      (wasm/import program/unitnext [])
-     (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
      (wasm/import program/defsetwrap [:i32 :i32])   ;; THE SESSION'S VALUE DEF (D9-58): `(vs.core/rt-def-set! "<name>" init)`
      (wasm/import program/rowarity [:i32 :i32])   ;; THE ARMS (D9-48): a session fn record's arity, from its def node
      (wasm/import program/rowarity_get [:i32])   ;; … read back by `dump` (its A rows), so a record minted from THE SESSION carries it
@@ -17603,18 +17602,16 @@
              (wasm/set! c (six_succ X c))
              (wasm/br dl)))
          hit))
-     ;; a request takes in every pending redefinition of a name the session installed — its installed callers reach it
-     ;; through the slot, never by naming it again — a record (not superseded), or (`lazy`) a pending root framed now.
-     ;; The same for a name the IMAGE defines (ses_imgp): its callers are the image's own Var-routed sites, which name it
-     ;; in no session request, so under `lazy` the first redefinition of an image member stayed pending and the image kept
-     ;; calling the old body (MEASURED, U2.2 fast-loop `lazy-image-reach` on the dev image 9b9a2273 and 5a7426b9:
-     ;; `:redefined` wanted, `#'clojure.core/inc` answered).
-     ;; A NAME THE IMAGE LACKS IS ASKED ONCE: the image's names are its sealed symbol table's and a record or a root keeps
-     ;; its name, so ses_imgp's "no" holds for the session — a bit a record at ss+1532, a pending root's own word +12.
-     ;; MEASURED before (2026-12-25, docs/receipts/2026-12-25-first-launch-profile): every request asked it again of every
-     ;; pending definition, nine arities each, 10.3 % of a compile session's samples (f1976)
+     ;; A FORM IS LOADED BEFORE THE NEXT ONE RUNS (Clojure's rule): a request takes in every definition still pending, a
+     ;; record (not superseded) or (`lazy`) a pending root framed now, whether or not anything it loads names it. A body
+     ;; reaches a function without naming it in a call: through its Var (`#'f`, a protocol's method, a record's
+     ;; constructor), or by looking it up (`resolve`), and no walk over a body's leaves can see the last. The same for a
+     ;; redefinition: its installed callers reach it through the slot and never name it again.
+     ;; MEASURED before (dev image of 39d718bdcf482a71), when only a name the session or the image already defined was
+     ;; taken in: after `(def g (fn [x] (inc x)))` a macro's `(#'g 1)` stopped at g's stub and `((resolve 'v/g) 1)` was a
+     ;; NullPointerException; 487 of usermanager's 10,004 definitions were left so. test/vs/macro_calls_unnamed_def_test.vs
      (wasm/defn- ses_redef {:return :none} [stg ss incb]
-       (wasm/let [r 0 i 0 q 0 d 0 t 0 e 0 hit 0]
+       (wasm/let [r 0 i 0 d 0 t 0 e 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
          (wasm/block dd
            (wasm/loop dl
@@ -17623,12 +17620,7 @@
              (wasm/when (wasm/bit-and (wasm/>u d 65535)
                           (wasm/bit-and (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1456) i)) (wasm/zero? (lk_bget incb i))))
                (wasm/when (wasm/zero? (ses_sup stg ss i))
-                 (wasm/if (ses_instp stg ss d)
-                   (lk_bset incb i)
-                   (wasm/when (wasm/zero? (lk_bget (wasm/i32-load ss :offset 1532) i))
-                     (wasm/if (ses_imgp d)
-                       (lk_bset incb i)
-                       (lk_bset (wasm/i32-load ss :offset 1532) i))))))
+                 (lk_bset incb i)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br dl)))
          (wasm/set! t (wasm/i32-load stg :offset 4144))
@@ -17639,50 +17631,12 @@
                (wasm/br-if pd (wasm/>=u i (wasm/i32-load t)))
                (wasm/set! e (wasm/+ t (wasm/+ 16 (wasm/shl i 4))))
                (wasm/when (wasm/i32-load e)
-                 (wasm/set! hit (ses_instp stg ss (wasm/i32-load e :offset 8)))
-                 (wasm/when (wasm/bit-and (wasm/zero? hit) (wasm/zero? (wasm/i32-load e :offset 12)))
-                   (wasm/set! hit (ses_imgp (wasm/i32-load e :offset 8)))
-                   (wasm/when (wasm/zero? hit)
-                     (tx_own t)
-                     (wasm/i32-store e 1 :offset 12)))
-                 (wasm/when hit
-                   (wasm/when (wasm/> (ses_framex stg ss e) 0)
-                     (wasm/set! r (wasm/i32-load stg :offset 4024))
-                     (ses_flat stg ss (wasm/- (wasm/i32-load r) 1))
-                     (lk_bset incb (wasm/- (wasm/i32-load r) 1)))))
+                 (wasm/when (wasm/> (ses_framex stg ss e) 0)
+                   (wasm/set! r (wasm/i32-load stg :offset 4024))
+                   (ses_flat stg ss (wasm/- (wasm/i32-load r) 1))
+                   (lk_bset incb (wasm/- (wasm/i32-load r) 1))))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br pl))))))
-     ;; does the IMAGE define name $d — a member THE LINK bound, at any arity 0 … 8 (program-runtime fn-fi: the sealed
-     ;; symbol table's rows, the same read a loaded record's call takes)? 0 for no leaf
-     (wasm/defn- ses_imgp [d]
-       (wasm/let [n 0]
-         (wasm/when (wasm/<=u d 65535) (wasm/return 0))
-         (wasm/block nd
-           (wasm/loop nl
-             (wasm/br-if nd (wasm/> n 8))
-             (wasm/when (wasm/>= (program/leg:fn-fi d n) 0) (wasm/return 1))
-             (wasm/set! n (wasm/+ n 1))
-             (wasm/br nl)))
-         0))
-     ;; does an installed record define name $d? (THE NAME INDEX: $d's whole-name candidates)
-     (wasm/defn- ses_instp [stg ss d]
-       (wasm/let [r 0 q 0 X 0 h 0 c 0]
-         (wasm/when (wasm/<=u d 65535) (wasm/return 0))
-         (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/when (wasm/zero? r) (wasm/return 0))
-         (wasm/set! X (six_sync stg ss))
-         (wasm/set! h (six_hash (wasm/+ d 24) (wasm/i32-load d :offset 16)))
-         (wasm/set! c (six_first X h))
-         (wasm/block qd
-           (wasm/loop ql
-             (wasm/set! c (six_seek X c h 0))
-             (wasm/br-if qd (wasm/zero? c))
-             (wasm/set! q (six_rec X c))
-             (wasm/when (lk_bget (wasm/i32-load ss :offset 1456) q)
-               (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl q 4))) :offset 8) d) (wasm/return 1)))
-             (wasm/set! c (six_succ X c))
-             (wasm/br ql)))
-         0))
      ;; leaf $v, met in an included record: every pending fn definition it names joins the request (its include bit) — a
      ;; record, or (`lazy`) a pending root, framed now and its new record included. $exact: a lifted closure's cid names its
      ;; def by the same text only, installed or not (its row belongs to the delta that links the record minting it); a call
@@ -18513,8 +18467,6 @@
            (wasm/memory-fill (wasm/i32-load ss :offset 1524) 0 4096)
            (wasm/i32-store ss (alloc_or_die 4096) :offset 1528)   ;; THE STREAM BUFFER (ses_w): +0 its fd + 1 (0: none), +4 the bytes held, +8 the bytes
            (wasm/i32-store (wasm/i32-load ss :offset 1528) 0)
-           (wasm/i32-store ss (alloc_or_die 4096) :offset 1532)   ;; NOT THE IMAGE'S (ses_redef): a bit a record whose name ses_imgp has refused
-           (wasm/memory-fill (wasm/i32-load ss :offset 1532) 0 4096)
            ;; … and THE INLINER off (01 "ils", program-runtime $il_root): a later form's call to an earlier defn stays a call,
            ;; through the name's stable slot, so a redefinition reaches it (THE REDEFINITION)
            (wasm/when (wasm/zero? macros)   ;; under `macros` THE INLINER stays on: no redefinition, a compile
@@ -19441,7 +19393,7 @@
              (wasm/set! j (wasm/+ j 1))
              (wasm/br l)))))
      ;; ── THE NAME INDEX (EVE-IN-LANDING-PLAN, the eve-macro route, 2026-11-19) ─────────────────────────────────────────
-     ;; THE SESSION's name tests — ses_inc's (a request's leaf against every record), ses_sup's, ses_instp's, ses_qof's and
+     ;; THE SESSION's name tests — ses_inc's (a request's leaf against every record), ses_sup's, ses_qof's and
      ;; ses_lost's — each walked the whole records table (stg+4024) per question, so a request over a session holding eve's
      ;; installed records (11,408) paid the table's length per leaf, and the lazy install asks for every leaf of every record
      ;; it reaches. MEASURED before (atm.vs, at.vs plus one defmacro, on the landed pair's macro image: 2,281 s): `inst`'s
