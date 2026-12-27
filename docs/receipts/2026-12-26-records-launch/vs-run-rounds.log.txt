@@ -16,3 +16,31 @@ C-lib: C-lib: FIRST PAGE 000 after 315254 ms | 0 equal | records written 0 | pro
 0
 JVM C-lib: 200 after 5050 ms, load 1.95 1.75 1.88
 cmp: EOF on /tmp/claude-0/s/034846819771/scratchpad/la/s3/m/log/C-lib.b1 after byte 788, line 30
+
+# 2026-12-27, the second version of the front (front8); process start to first page, each launch alone
+F8-B-1: FIRST PAGE 200 after 55952 ms
+F8-B-2: FIRST PAGE 200 after 54630 ms
+F8-B-3: FIRST PAGE 200 after 54210 ms
+F8-C-1: FIRST PAGE 200 after 120136 ms
+F8-C-2: FIRST PAGE 200 after 113975 ms
+F8-C-3: FIRST PAGE 200 after 113297 ms
+F8-B0-1: FIRST PAGE 200 after 57492 ms
+F8-B0-2: FIRST PAGE 200 after 44263 ms
+F8-B0-3: FIRST PAGE 200 after 43202 ms
+F8-D: FIRST PAGE 200 after 512007 ms
+F8-D-same: FIRST PAGE 200 after 12190 ms
+F8-D2: FIRST PAGE 200 after 525944 ms
+snap1: FIRST PAGE 200 after 10376 ms
+nosnap1: FIRST PAGE 200 after 14398 ms
+write1: FIRST PAGE 200 after 13324 ms
+un1: FIRST PAGE 200 after 15173 ms
+snap2: FIRST PAGE 200 after 14344 ms
+nosnap2: FIRST PAGE 200 after 15637 ms
+write2: FIRST PAGE 200 after 15794 ms
+un2: FIRST PAGE 200 after 1397 ms
+snap3: FIRST PAGE 200 after 14310 ms
+nosnap3: FIRST PAGE 200 after 16125 ms
+write3: FIRST PAGE 200 after 17413 ms
+un3: FIRST PAGE 200 after 1269 ms
+JVM D: 200 after 5824 ms, load 1.79 1.38 1.56
+JVM D2: 200 after 6220 ms, load 1.87 1.85 1.78

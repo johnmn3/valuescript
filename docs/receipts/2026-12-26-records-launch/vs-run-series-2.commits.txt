@@ -1,0 +1,22 @@
+ffe8446 a letfn's and a branch defn's private name carries its form's digest
+dc4ad91 the records' boot snapshot, before the program's own file
+b6e5f26 a shared closure's record stands before the first file that names it
+e0698cb the library store
+8e90889 test: a deftype method's closure, shared by two files
+934a524 the plan: a launch decides again only what an edit touches; the run list composed natively
+ed56bd7 drivers: edit-plan, private-names; the list's comment
+3933f5d formtext answers 0, as every import does
+c5e29a4 a function's rest arm stands with it (a9bf); one kept boot a program
+f125832 a list of any kind keys a map by its content (a9bf)
+0bb0ab3 a list key's check: one compare (a9bf)
+8fb4639 write --load: an install's records end at its own row
+1e13296 the plan reads its files by byte; spans under the tree that is asked about
+daeb97c base: main_test.vs as it is
+92d96d5 names given to a file that takes a namespace whole, macros and rest-only definitions too; a moved mark sets records aside; edit-names driver
+c68d4ce a write finds each request's records once, not once a source
+5d920b1 a function's rest arm stands with the function when the session did not compile it
+1abba71 Reach only: a session is given what the loaded files reach; a write never loses a name; asked again when a name was not given (uncompiled)
+08eb5da Tests for the reach and for asking again
+e2aa57a Driver: a killed launch leaves the records as it found them (not run yet)
+6f6ff62 The served stream's index is written with it
+507aa4d A fact brings the closures its code makes

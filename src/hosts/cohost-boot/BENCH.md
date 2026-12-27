@@ -228,3 +228,7 @@ Goal 2 (as fast as the JVM) is not met. Rows, logs and patches: `docs/receipts/2
 The real `vs run` with that path (2026-12-27, 3:20 AM ET; front, image and core made one by one, not a landed pair), from the
 state of the 1,190.5 s: 46.4 / 45.7 / 45.7 s, JVM 5.0 / 4.9 / 4.8 s, pages equal. One body edited: 154.6 s, JVM 4.5 s. A library edit
 is RED (no page). Not landed.
+
+The second version of that front (2026-12-27, morning ET; same box, not a landed pair): the very first launch, with no record of the program
+or its libraries, 512.0 / 525.9 s, JVM 5.8 / 6.2 s. The state above: 56.0 / 54.6 / 54.2 s, no gain. One body edited: 120.1 / 114.0 / 113.3 s.
+Unchanged from the boot snapshot: 1.40 / 1.27 s (the linked `vs run` of today: 0.8 s). Goal 2 is not met.

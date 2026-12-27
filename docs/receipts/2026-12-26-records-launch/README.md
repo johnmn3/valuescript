@@ -35,3 +35,23 @@ not as one landed pair. Rounds in `vs-run-rounds.log.txt`, each with the JVM in 
 
 Open: the red library edit; the boot snapshot of the libraries (today's linked launch has it and starts unchanged in
 0.8 s); names of private functions made from an address (two sessions can make the same one).
+
+## The second version of the front, 2026-12-27, 5 to 9 AM ET
+
+`vs-run-from-records.series-2.patch` goes on top of the first series (its commits: `vs-run-series-2.commits.txt`). The rounds below ran
+with its state up to front8. The later commits (what an edited file reaches, the write that never loses a name) are source
+that no build has compiled yet. Every launch alone; the pages equal the JVM's, the edited ones but for the edited words.
+
+| start to first page | `vs run`, front8 | JVM |
+| --- | --- | --- |
+| the very first launch, no record of the program or of its libraries | 512.0 / 525.9 s | 5.8 / 6.2 s |
+| every record on disk; launch file, run list, links and snapshots gone | 56.0 / 54.6 / 54.2 s (first version 45.7 s; the box was slower, no gain) | |
+| one body edited in the program's own file | 120.1 / 114.0 / 113.3 s | |
+| the launch after another such edit | 57.5 / 44.3 / 43.2 s | |
+| unchanged, from the boot snapshot | 1.40 / 1.27 s | |
+| unchanged, without the snapshot or before it is taken up | 10.4 to 17.4 s | |
+
+Known red: after an edit in `ring/util/response.clj` the page is right but the write deletes a record of a function that was
+not edited, with nothing in its place. The write in the last commits refuses that; making the edit work is open.
+`memoize` and any map keyed by a call's rest list answer another argument's value on the committed `vs`; the second patch holds
+the kernel's fix and its test (`seq_key_test.vs`), not run on a rebuilt pair.
