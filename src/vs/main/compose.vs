@@ -88,7 +88,7 @@
 ;; parts — the source's bytes and a line an answer, `<kind><tab><line>` (`<kind>` alone for a scan that found nothing). It
 ;; answers while the source holds those very bytes: an edited one is scanned as any file is, and a scan of a new kind is
 ;; not in it. The factory reads none (VS_LINK_CORE=1).
-(defonce ^:private factory-notes (atom {}))
+(def ^:private factory-notes (atom {}))   ;; a def: MEASURED 2026-12-27, a defonce of the front is no atom (`swap: not an atom`)
 (defn- at-factory? [ctx] (= "1" (env ctx "VS_LINK_CORE")))
 (defn- tree-name "the absolute path `p` below the tree, nil outside it" [ctx p]
   (let [v (str (:vsroot ctx) "/")] (when (str/starts-with? p v) (.slice p (.-length v) (.-length p)))))
