@@ -496,6 +496,8 @@
    "println" r-println "print" r-print "prn" r-prn "pr" r-pr "newline" r-newline "printf" r-printf
    "pr-str" r-pr-str "prn-str" r-prn-str "print-str" r-print-str "println-str" r-println-str
    "time*" r-time* "with-in-str*" (fn [s f] (with-in-str* s f))
+   ;; dosync's own (macros.vs). MEASURED before (2026-12-26): a line with a dosync in it was handed to the compiler, for minutes
+   "sync*" (fn [f] (sync* f))
    "clojure.pprint/pprint" (caught-out (fn ([x] (vs.core/prog--clojure-pprint--pprint--1 x))
                                            ([x w] (vs.core/prog--clojure-pprint--pprint--2 x w))))
    "clojure.pprint/print-table" (caught-out (fn ([rows] (vs.core/prog--clojure-pprint--print-table--1 rows))
@@ -563,7 +565,10 @@
                             (ev/set-var-mark-root! v x)
                             (ev/tell-watches! (ev/var-mark-name v) old x)
                             x)
-                          (alter-var-root v (fn [r] (ev/invoke f (vec (cons r args))))))))
+                          ;; the program's own, a definition of the line compiled beside the evaluator: told as the mark's is
+                          (let [old (atom nil) x (alter-var-root v (fn [r] (reset! old r) (ev/invoke f (vec (cons r args)))))]
+                            (when (var? v) (ev/tell-watches! (subs (str v) 2) @old x))
+                            x))))
    ;; a mark's root is the REPL's (with-redefs-var-marks); any other key — the program's own Var, which `(var x)` of a
    ;; def the program holds answers (vs.repl.eval var-row-value) — has its root replaced by the runtime's
    ;; with-redefs-fn. A key is never read as a mark by its printed name: that set globals["ns/x"] and put back nil,

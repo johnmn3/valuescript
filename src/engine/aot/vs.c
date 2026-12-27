@@ -868,6 +868,7 @@ static size_t e_form_end(const char *s, size_t i, size_t n) {   /* one form from
   int depth = 0;
   if (s[i] != '(' && s[i] != '[' && s[i] != '{' && !(s[i] == '#' && i + 1 < n && (s[i + 1] == '(' || s[i + 1] == '{'))) {
     if (s[i] == '"') goto str;
+    if (s[i] == '#' && i + 1 < n && s[i + 1] == '"') { i++; goto str; }   /* a pattern: `#"re"` is one form, not `#` and a string */
     while (i < n && !strchr(" \t\r\n,()[]{}\";", s[i])) { if (s[i] == '\\') i++; i++; }
     return i;
   }

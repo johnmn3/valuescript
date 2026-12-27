@@ -748,12 +748,18 @@ static vs_ref CHAIN[4], SERVED[4];
  * with a definition and `#uuid "…"` ended in "call stack exhausted"). VIA is the name whose Var is being called: met at once,
  * as the very next call of a chain, it is that case, and the builder's function is meant. */
 static __thread int32_t VIA;
+/* THE NAME `byte` READ AS A VALUE IS THE RUNTIME'S BYTE STRING, whatever its Var holds: a line's own `byte` is Clojure's number
+ * function, under a name of its own (analyzer.vs num-arith-name), and only a library of ours says it plain, for the pieces of
+ * `(apply bytes (map byte x))` (java.nio.charset.Charset), whose `bytes` the core's apply joins without asking a Var. MEASURED
+ * before (2026-12-26): the evaluator's Var made them numbers, and `(defn f [] 1) (String. (byte-array [97 98]))` threw */
+static int32_t BYTE, BYTE_NAME;   /* that Var, once there is one, and the name (0 while the evaluator is made) */
 static int32_t call_name(int k, int32_t name, const int32_t *x, int32_t via) {
   int32_t a[5] = {0};
   int n = 0;
   const vs_ref *r = FN(HD.f[F_VAR]);
   int32_t var = name == via ? 0 : ((int32_t (*)(vs_inst *, int32_t)) r->fn)(r->inst, name);
-  if (var) {
+  if (var && !BYTE && BYTE_NAME) BYTE = ((int32_t (*)(vs_inst *, int32_t)) r->fn)(r->inst, BYTE_NAME);
+  if (var && var != BYTE) {
     r = FN(HD.f[F_APPLY0 + k]);
     a[n++] = var;
     for (int i = 0; i < k; i++) a[n++] = x[i];
@@ -1489,6 +1495,7 @@ typedef struct {
   const char *text;
   size_t n;
   char name[256];
+  size_t after;          /* where the text goes on behind the name */
   int fn;                /* a defn or defn-: its fn is stored in its Var after it (line_main) */
   int group;             /* the unit it belongs to: the first definition's place */
 } def;
@@ -1531,6 +1538,7 @@ static int def_name(def *d) {
   if (i == b || i - b >= sizeof d->name || (i < n && !strchr(" \t\r\n,)([\"", s[i]))) return 0;
   memcpy(d->name, s + b, i - b);
   d->name[i - b] = 0;
+  d->after = i;
   return 1;
 }
 /* a host class (src/java, ValueScript sources) a definition names, `a.b.C` or a short `C` (java.lang's): 1 when a program of it
@@ -1606,11 +1614,59 @@ static int refuse(const def *d, const char *how, const char *what, size_t n) {
   snprintf(REFUSED, sizeof REFUSED, "%.80s %s %.*s, which the ready program has not got", d->name, how, (int) (n < 200 ? n : 200), what);
   return 0;
 }
+static def *DS;
+static int NDS;
+/* is the name an argument of the whole definition: `(defn f "doc" {…} [a {:keys [name]}] …)`. Not told: more arities than one, and
+ * an argument list with code in it (a default of :or) */
+static int is_arg(const def *d, const char *name) {
+  const char *p = d->text + d->after, *end = d->text + d->n;
+  size_t l = strlen(name);
+  if (!d->fn) return 0;
+  for (; p < end && *p != '['; p++) {
+    if (*p == '(') return 0;
+    if (*p == '"') for (p++; p < end && *p != '"'; p++) if (*p == '\\') p++;
+    if (*p == '{') { int n = 0; for (; p < end; p++) { if (*p == '"' || *p == '\\' || *p == ';' || *p == '(') return 0; n += (*p == '{') - (*p == '}'); if (!n) break; } }
+    if (*p == ';') while (p < end && *p != '\n') p++;
+  }
+  int found = 0;
+  for (int n = 0; p < end; p++) {
+    if (*p == '(' || *p == '"' || *p == ';' || *p == '\\') return 0;
+    n += (*p == '[') - (*p == ']');
+    if (!n) return found;
+    if (!name_char((unsigned char) *p)) continue;
+    const char *e = p;
+    while (e < end && name_char((unsigned char) *e)) e++;
+    if ((size_t) (e - p) == l && !memcmp(p, name, l) && p[-1] != ':') found = 1;
+    p = e - 1;
+  }
+  return 0;
+}
+/* does the code of the definition use the name: no string, comment, character or keyword, no argument of its own, and no name the
+ * line has defined itself by then. MEASURED before (2026-12-26): a `(defn fold …)` of the line's own, a string "send it", a `:thread`
+ * or an argument named `agent` sent the line to the compile of the whole program, minutes */
+static int uses_it(const def *d, const char *name, int macro) {
+  size_t l = strlen(name);
+  int own = is_arg(d, name);
+  for (int j = 0; j < NDS && &DS[j] <= d; j++) own |= !strcmp(DS[j].name, name);
+  for (size_t i = 0; i < d->n; i++) {
+    char c = d->text[i];
+    if (c == '"') { for (i++; i < d->n && d->text[i] != '"'; i++) if (d->text[i] == '\\') i++; continue; }
+    if (c == ';') { while (i < d->n && d->text[i] != '\n') i++; continue; }
+    if (c == '\\') i++;
+    else if (!name_char((unsigned char) c)) continue;
+    size_t e = i;
+    while (e < d->n && name_char((unsigned char) d->text[e])) e++;
+    if (c != '\\' && e - i == l && !memcmp(d->text + i, name, l) && i && d->text[i - 1] != ':' &&
+        !(own && d->text[i - 1] != '/' && !(macro && d->text[i - 1] == '('))) return 1;   /* the compiler's macro, whoever has the name */
+    if (e > i) i = e - 1;
+  }
+  return 0;
+}
 static int takes(const def *d) {
-  static const char *const par[] = {"future", "future-call", "pmap", "pmap-sync", "thread-pmap", "thread-future", "pcalls", "pvalues", "fold", "agent",
-                                    "send", "send-off", "send-via", "thread", "promise", "deliver", "await", "locking", "spawn", 0};
+  /* an agent's action, a promise and a lock need no second thread: the core runs them where they stand (core.vs) */
+  static const char *const par[] = {"future", "pmap", "pmap-sync", "pvalues", "spawn", "future-call", "thread-pmap", "thread-future", "pcalls", "fold", 0};
   static const char *const own[] = {"clojure.core/", "clojure.string/", "clojure.set/", "clojure.walk/", "clojure.edn/", "vs.core/", 0};
-  for (int k = 0; par[k]; k++) if (names_it(d, par[k])) return refuse(d, "needs threads for", par[k], strlen(par[k]));
+  for (int k = 0; par[k]; k++) if (uses_it(d, par[k], k < 5)) return refuse(d, "needs threads for", par[k], strlen(par[k]));
   int str = 0;
   for (size_t i = 0; i < d->n; i++) {
     char c = d->text[i];
@@ -1655,7 +1711,6 @@ typedef struct {
   pid_t pid[2];
   unit u;
 } part;
-static def *DS;
 static part *PT;
 static int NPT;
 static const char *L_IMG, *L_SO, *L_EVAL, *L_ENTRY;
@@ -1699,6 +1754,7 @@ static void line_guest(void) {
   NEXT = HD.next;
   preopen("/::/");   /* the disk as `/`, and a name without a slash the working directory's (vs-load.c LINE), as the packed evaluator has */
   LINE = 1;
+  BYTE_NAME = intern_hex("62797465");
   tick("the builder, the image");
   STAND[0].path = L_EVAL;
   STAND[1].path = L_ENTRY;
@@ -1736,8 +1792,9 @@ static int line_main(int argc, char **argv) {
     DS[i].n = strlen(argv[5 + i]);
     DS[i].group = i;
     if (!def_name(&DS[i])) not_here("a definition whose name is not plain: %.60s", DS[i].text);
-    if (!takes(&DS[i])) not_here("%s", REFUSED);
   }
+  NDS = nd;
+  for (int i = 0; i < nd; i++) if (!takes(&DS[i])) not_here("%s", REFUSED);
   for (int i = 0; i < nd; i++)
     for (int j = i + 1; j < nd; j++)
       if (!strcmp(DS[i].name, DS[j].name) || names_it(&DS[i], DS[j].name)) for (int x = i; x <= j; x++) if (DS[x].group > DS[i].group) DS[x].group = DS[i].group;

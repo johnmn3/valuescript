@@ -146,6 +146,8 @@
   {"(.toUpperCase \"abc\")"                                       [0 "ABC"]
    "(.length \"abc\")"                                            [0 "3"]
    "(.indexOf \"abcabc\" \"c\")"                                  [0 "2"]
+   ;; a compile of minutes until 2026-12-26: the evaluator had no name for what dosync is made of
+   "(let [r (ref 1)] (dosync (alter r inc) (commute r inc)) @r)"  [0 "3"]
    "(.startsWith \"abc\" \"ab\")"                                 [0 "true"]
    "(.substring \"abcdef\" 2 4)"                                  [0 "cd"]
    "(Math/sqrt 16)"                                               [0 "4.0"]
@@ -451,7 +453,8 @@
    "(ex-info \"m\" {:a 1})" "(try (/ 1 0) (catch Exception e e))" "(throw (ex-info \"m\" {:a 1}))" "(throw (Exception. \"z\"))" "(/ 1 0)" "(nth [1 2] 9)" "(assert (= 1 2))"
    "(map inc [1 2 3])" "(range 200)" "(lazy-seq nil)" "()" "#{1}" "{:a \"b\" :c \\d}" "(first {:a 1})" "(with-meta [1] {:m 1})" "(transient [])" "(sorted-map 3 4 1 2)"
    "(java.util.Date. 0)" "#inst \"2020-01-01\"" "[#inst \"2020-01-01\"]" "#uuid \"00000000-0000-0000-0000-000000000000\"" "[#uuid \"00000000-0000-0000-0000-000000000000\"]"
-   "(byte-array [1 2])" "(int-array 2)" "(object-array 1)" "(char-array \"ab\")" "(re-pattern \"a.b\")" "(StringBuilder. \"x\")" "(java.util.ArrayList. [1 2])" "(java.util.HashMap. {:a 1})"
+   "(byte-array [1 2])" "(int-array 2)" "(object-array 1)" "(char-array \"ab\")" "(re-pattern \"a.b\")" "#\"re\"" "[1] #\"re\"" "#\"a b(c\" 2" "#:a{:b 1}" "(StringBuilder. \"x\")"
+   "(String. (byte-array [97 98]))" "(String. (.getBytes \"hé\" \"UTF-16LE\") \"UTF-16LE\")" "(slurp (.getBytes \"abc\"))" "(java.util.ArrayList. [1 2])" "(java.util.HashMap. {:a 1})"
    "(do (set! *print-length* 2) (range 9))" "(binding [*print-length* 2] (range 9))" "(binding [*print-length* 2] (println (range 9)))" "(do (set! *print-level* 1) [[1 [2]]])"
    "(println \"x\")" "(print \"x\")" "(prn \"x\")" "(println \"\")" "(println \"nil\")" "\"nil\"" "(do (print \"x\") 5)" "(do (println \"x\") \"y\")" "(do (print \"x\\n\\n\") \"y\\n\\n\")" "(with-out-str (println 1))"
    "(binding [*out* *err*] (println \"e\") 3)" "(do (println \"a\") (/ 1 0))" "(System/exit 3)" "(do (println \"a\") (System/exit 0))" "(println 1) (println 2)" "1 2 3"
@@ -466,6 +469,101 @@
           own (fn [r] (mapv (fn [s] (if (string? s) (str/replace s #"0x[0-9a-f]+|@[0-9a-f]{5,}" "#") s)) r))]
       (doseq [line kinds]
         (is (= (own (said line)) (own (said (str "(defn zz [] 1) " line)))) line)))))
+
+;; EVERY KIND OF VALUE GIVEN TO A DEFINITION OF THE LINE AND TAKEN BACK FROM IT. The definition is compiled, the rest is the evaluator's,
+;; and a value one of them made is used by the other. The answers are Clojure 1.12.0's, printed as a line prints. MEASURED before
+;; (2026-12-26): a String made of bytes behind a definition threw a ClassCastException, "97" (vs-unit.c BYTE), and a pattern standing
+;; by itself there was cut in two by the launcher and compiled for minutes (vs.c e_form_end; the rows of `kinds` above)
+(def across "line -> what it prints"
+  {"(defn f [b] (String. b)) (f (byte-array [97 98]))" "ab"
+   "(defn f [s] (.getBytes s \"UTF-8\")) (String. (f \"hé\") \"UTF-8\")" "hé"
+   "(defn f [] (java.io.ByteArrayInputStream. (byte-array [97 98]))) (slurp (f))" "ab"
+   "(defn f [a] (vec a)) [(f (int-array [1 2])) (f (double-array [1.5])) (f (char-array \"ab\")) (f (to-array [1 :a nil])) (f (boolean-array 1)) (f (byte-array [-1]))]" "[[1 2] [1.5] [a b] [1 :a nil] [false] [-1]]"
+   "(defn f [n] (int-array n)) (let [a (f [1 2])] (aset a 0 (int 9)) [(vec a) (reduce + a) (alength a)])" "[[9 2] 11 2]"
+   "(defn f [l m] (.add l 3) [(.size l) (vec l) (.get m :a)]) (f (java.util.ArrayList.) (doto (java.util.HashMap.) (.put :a 1)))" "[1 [3] 1]"
+   "(defn f [] (doto (java.util.ArrayList.) (.add \"p\") (.add nil))) [(.get (f) 0) (.get (f) 1) (.size (f))]" "[p nil 2]"
+   "(defn f [b] (.append b \"y\") b) (str (f (StringBuilder. \"x\")))" "xy"
+   "(defn f [r] (slurp r)) (f (java.io.StringReader. \"ab\"))" "ab"
+   "(defn f [r] (assoc r :b 2)) (defrecord R [a]) (pr-str (f (->R 1)))" "#user.R{:a 1, :b 2}"
+   "(defn f [x y] (= x y)) (defrecord R [a]) [(f (->R 1) (->R 1)) (f (->R 1) {:a 1})]" "[true false]"
+   "(defn f [x] (.-a x)) (deftype T [a]) (f (T. 1))" "1"
+   "(defn f [g] (map g [1 2])) [(f inc) (f (fn [x] (* 3 x))) (f {1 :a}) (f #{2}) (f (partial + 1)) (f (comp str inc))]" "[(2 3) (3 6) (:a nil) (nil 2) (2 3) (2 3)]"
+   "(defn f [n] (fn [& r] (apply + n r))) [((f 1) 2 3) (map (f 1) [1 2]) (apply (f 0) (range 40))]" "[6 (2 3) 780]"
+   "(defn f [x] (mapv str [(* x 2) (class x)])) (map f [1N 1.50M 1/2 2.5 12345678901234567890N])" "([2 class clojure.lang.BigInt] [3.00 class java.math.BigDecimal] [1 class clojure.lang.Ratio] [5.0 class java.lang.Double] [24691357802469135780 class clojure.lang.BigInt])"
+   "(defn f [x] [(str (+' x 1)) (- x)]) (f 9223372036854775807)" "[9223372036854775808 -9223372036854775807]"
+   "(defn f [x] [x (nil? x) (= x \\a) (str x)]) (map f [\\a nil \"a\" \\é])" "([a false true a] [nil true false ] [a false false a] [é false false é])"
+   "(defn f [a b c d] [(swap! a inc) @a @b (vswap! c inc) (dosync (alter d inc))]) (f (atom 1) (delay 5) (volatile! 1) (ref 1))" "[2 2 5 2 2]"
+   "(defn f [g] (try (g) (catch ArithmeticException e (ex-message e)))) (f (fn [] (/ 1 0)))" "Divide by zero"
+   "(defn f [] (throw (ex-info \"m\" {:a 1}))) (try (f) (catch Exception e [(ex-message e) (ex-data e)]))" "[m {:a 1}]"
+   "(defn f [m] [(first m) (meta m) (get m nil)]) (f (with-meta (sorted-map 2 :b 1 :a) {:m 1}))" "[[1 :a] {:m 1} nil]"
+   "(defn f [x] (lazy-seq (cons x (f (inc x))))) (take 3 (f 1))" "(1 2 3)"
+   "(defn f [m s] [(re-find m) (re-find s \"abb\")]) (f (re-matcher #\"b\" \"abb\") #\"b+\")" "[b bb]"
+   "(defn f [d u] [(.getTime d) (str u) (inst? d) (uuid? u)]) (f #inst \"2020-01-01\" #uuid \"00000000-0000-0000-0000-000000000001\")" "[1577836800000 00000000-0000-0000-0000-000000000001 true true]"
+   "(defn f [g] (g)) (let [w (java.io.StringWriter.)] (f (fn [] (.write w \"q\"))) (str w))" "q"
+   "(defn f [q] (.pop q) (.push q 3) q) (vec (f (doto (java.util.ArrayDeque.) (.push 1) (.push 2))))" "[3 1]"
+   "(defn f [t] (conj! t 1)) (persistent! (f (transient [])))" "[1]"
+   "(defn f [p x] (p x)) (defprotocol P (p [x])) (extend-type Long P (p [x] (inc x))) (f p 1)" "2"
+   "(defn f [m x] (m x)) (defmulti m :k) (defmethod m 1 [_] :one) (defmethod m :default [_] :other) [(f m {:k 1}) (f m {:k 2})]" "[:one :other]"
+   "(def ^:dynamic *d* 1) (defn f [] *d*) [(f) (binding [*d* 2] (f))]" "[1 2]"
+   "(defn f [] (read-line)) (with-in-str \"ab\\nc\" [(f) (read-line)])" "[ab c]"
+   ;; words that name what other threads do, as the line's own (vs-unit.c uses_it; every such word: `words` below)
+   "(defn fold [f z xs] (if (empty? xs) z (recur f (f z (first xs)) (rest xs)))) (fold + 0 [1 2 3])" "6"
+   "(defn f [agent m] [(str \"send it to \" agent) (:thread m)]) (f \"bond\" {:thread 1})" "[send it to bond 1]"
+   ;; agents, promises and locks on the one thread a line has: in order, and a promise nobody delivers is waited for as long as was asked
+   "(defn f [a] (send a inc) (send a * 10) (await a) @a) (f (agent 1))" "20"
+   "(defn f [a s] (send a (fn [x] (swap! s conj :in) x)) (await a) (swap! s conj :out) @s) (f (agent 1) (atom []))" "[:in :out]"
+   "(defn f [a b] (send a (fn [x] (send b + x) x)) (await a) (await b) @b) (f (agent 1) (agent 5))" "6"
+   "(def a (agent [])) (defn f [x] (send a conj x)) (f 1) (f 2) (await a) @a" "[1 2]"
+   "(defn f [p x] (deliver p x) (deliver p :late)) (let [p (promise)] (f p 1) @p)" "1"
+   "(def p (promise)) (defn f [x] (deliver p (* 2 x))) (f 21) @p" "42"
+   "(defn f [p] (deref p 20 :none)) (f (promise))" ":none"
+   "(defn f [] (let [p (promise)] [(deref p 1 :none) (realized? p) (deliver p 2) (realized? p) (deref p 1 :none)])) (rest (rest (rest (f))))" "(true 2)"
+   "(defn f [] (let [p (promise)] [(deref p 1 :none) (do (deliver p 2) (deref p 1 :none))])) (f)" "[:none 2]"
+   "(defn f [o] (locking o (locking o 3))) (f :a)" "3"})
+
+(deftest a-value-is-the-same-on-both-sides-of-a-definition
+  (when packed?
+    (let [d (made "across")]
+      (doseq [[line out] across]
+        (testing line
+          (let [a (answer d line)]
+            (is (= [0 out] [(:exit a) (:out a)]) (pr-str a))
+            (is (not (str/includes? (:err a) "compiling this line")) (pr-str a))))))))
+
+;; A DEFINITION THAT STARTS THREADS IS COMPILED WITH THE WHOLE LINE, for minutes: a line has one thread. MEASURED before (2026-12-26):
+;; its text was searched for nineteen words, so a function of the line's own called fold, a string "send it", a `:thread` and an
+;; argument named agent went that way too
+(def words ["future" "future-call" "pmap" "pmap-sync" "thread-pmap" "thread-future" "pcalls" "pvalues" "fold" "agent" "send" "send-off" "send-via"
+            "thread" "promise" "deliver" "await" "locking" "spawn"])
+(def threads "lines whose definition uses the core's own, some beside an argument, a name or a text that says the same word"
+  ["(defn f [xs] (let [g (fn [fold] (fold 1))] [(g inc) (fold + xs)])) (f [1 2 3])"
+   "(defn f ([fold] (fold 1)) ([a xs] (fold a xs))) [(f inc) (f + [1 2])]"
+   "(defn f [xs] (map (fn [future] (inc future)) (pmap inc xs))) (f [1 2])"
+   "(defn f [future] (future 1)) (f inc)"
+   "(defn f [xs] {:pre [(fold + xs)]} 1) (f [1])"
+   "(defn f [{:keys [a] :or {a (fold + [1])}}] a) (f {})"
+   "(defn f \"doc [fold]\" [xs] (fold + xs)) (f [1 2])"
+   "(defn f [fold] (clojure.core/pmap fold [1])) (f inc)"
+   "(def g (partial fold +)) (defn f [x] (g x)) (f [1 2])"
+   "(defn g [xs] (fold + xs)) (defn fold [x] :mine) (g [1 2])"
+   "(defn f [xs] (apply pmap [inc xs])) (f [1 2])"
+   "(defn future [x] [x]) (defn g [] (future 2)) (g)"])
+
+(deftest a-word-for-threads-is-no-thread
+  (when packed?
+    (let [d (made "words")]
+      (doseq [w words
+              [line out] [[(str "(defn f [] \"" w " it\") (f)") (str w " it")]
+                          [(str "(defn f [m] (:" w " m)) (f {:" w " 1})") "1"]
+                          [(str "(defn f [" w "] (str \"x\" " w ")) (f 1)") "x1"]
+                          [(str "(defn " w " [x] [x]) (map " w " [1])") "([1])"]]]
+        (testing line
+          (let [a (answer d line)]
+            (is (= [0 out] [(:exit a) (:out a)]) (pr-str a)))))
+      (doseq [line threads]
+        (testing line
+          (let [a (answer d line 4)]
+            (is (str/includes? (:err a) " needs threads for ") (pr-str a))))))))
 
 ;; the launcher's rule on every route (vs.c line_print, the released version's text): an answer that is only nil prints nothing, a
 ;; last line that is only nil is left out, and a nil behind text that ended without a newline stays: `anil`
