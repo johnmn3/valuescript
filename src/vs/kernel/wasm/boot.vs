@@ -16554,7 +16554,8 @@
            (wasm/return (ses_form src (ses_skip src i n) n)))
          (ses_tok src i n)))
      ;; i at a `#?(` -> 1 when the reader takes a branch of it, else 0 (vs.reader rc-feature?: `:default`, `:vs`, or the file's
-     ;; dialect, the string literal at $dp that `#vs/dialect` named), or -1 for `#?@(`, which reads as any number of forms
+     ;; dialect, the string literal at $dp that `#vs/dialect` named, "clj" with $dp 0), or -1 for `#?@(`, which reads as any
+     ;; number of forms
      (wasm/defn- ses_cond [src i n dp]
        (wasm/let [f 0 e 0 l 0 k 0]
          (wasm/set! i (wasm/+ i 2))
@@ -16574,7 +16575,9 @@
              (wasm/when (wasm/= l 2)   ;; "vs"
                (wasm/when (wasm/bit-and (wasm/= (ses_b src (wasm/+ f 1)) 118) (wasm/= (ses_b src (wasm/+ f 2)) 115))
                  (wasm/return 1)))
-             (wasm/when (wasm/= (ses_b src (wasm/+ dp (wasm/+ l 1))) 34)   ;; the dialect is l bytes
+             (wasm/when (wasm/bit-and (wasm/zero? dp) (wasm/= l 3))   ;; no dialect named: "clj"
+               (wasm/when (wasm/= (wasm/i32-load (wasm/+ src (wasm/+ f 24)) :align 1) 1785488186) (wasm/return 1)))
+             (wasm/when (wasm/if dp (wasm/= (ses_b src (wasm/+ dp (wasm/+ l 1))) 34) 0)   ;; the dialect is l bytes
                (wasm/set! k 0)
                (wasm/block m
                  (wasm/loop ml
@@ -16587,7 +16590,7 @@
              (wasm/br lp)))
          0))
      ;; the top-level form spans of STRING_LEAF src into block b ([start, end) pairs from b+8; b 0 only counts) -> the
-     ;; count, or -1 (a `#_`, a `#?@`, a `#?` in a file that names no dialect, or a span the rules cannot advance over). A
+     ;; count, or -1 (a `#_`, a `#?@`, or a span the rules cannot advance over). A
      ;; `#?(…)` the reader takes a branch of is one form, its span the whole conditional's; one it takes none of is none.
      ;; MEASURED before (2026-12-26): a file with a `#?` at its top level had no span at all — clout.core, com.stuartsierra.
      ;; component and two of camel-snake-kebab's, whose every form was compiled again on every edit
@@ -16606,7 +16609,6 @@
                  (wasm/set! dp (ses_skip src (ses_tok src i n) n))
                  (wasm/when (wasm/bit-or (wasm/>= dp n) (wasm/not= (ses_b src dp) 34)) (wasm/return -1)))
                (wasm/when (wasm/= c 63)
-                 (wasm/when (wasm/zero? dp) (wasm/return -1))
                  (wasm/set! c (ses_cond src i n dp))
                  (wasm/when (wasm/< c 0) (wasm/return -1))
                  (wasm/when (wasm/zero? c)

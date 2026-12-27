@@ -1414,10 +1414,10 @@
 (defn- fns-first
   "a form's lines with its functions' ahead of its statements': a statement may read a function of its own form as a value
    ((defmulti m f) reads m--vs-dispatch, a defrecord's shape its T--vs-mat), and a linked program holds every function
-   before its first statement. A form that defines one name twice keeps its order. MEASURED before (2026-12-27): the
+   before its first statement. A form that defines one name twice (at one arity) keeps its order. MEASURED before (2026-12-27): the
    first read of a record as a map stopped `RUN-TRIP form 30 cmp.lib/Pt--vs-mat`"
   [ls]
-  (let [fs (filterv second ls) ns (filterv (fn [n] (not (starts? n "clo-"))) (map (fn [l] (nth l 2)) fs))]
+  (let [fs (filterv second ls) ns (filterv (fn [n] (not (starts? n "clo-"))) (map (fn [l] (let [ws (str/split (nth l 3) #" ")] (str (nth ws 3) " " (nth l 2)))) fs))]
     (if (= (count ns) (count (set ns))) (into fs (remove second ls)) (vec ls))))
 
 (defn- source-lines
@@ -2531,11 +2531,16 @@
                       (swap! u assoc :name (cat* (get @(:stmt-ns ctx) src (basename-noext src)) "/__form" (str stmt))))
                     (swap! u assoc :s 0 :e (count rb))))))))))))
 
-(defn- form-holding "the last of spans ([[start end] …]) that starts before e and holds [s e), or nil" [spans s e]
+(defn- form-holding
+  "the index of the span ([[start end] …], a file's forms as split-forms cuts them) a unit of [s e) ends in, or nil. The
+   reader's form may be more than one of them: `#vs/dialect \"clj\"` is cut in two, and its unit is the last one's, the
+   others' texts being forms that made no code. MEASURED before (2026-12-27): the unit had to start in the span it ends
+   in, so a file that opens with its dialect had a unit at no form and its program was never started from its records"
+  [spans s e]
   (loop [lo 0 hi (count spans)]
     (if (< lo hi)
       (let [mid (quot (+ lo hi) 2)] (if (< (first (nth spans mid)) e) (recur (inc mid) hi) (recur lo mid)))
-      (when (and (> lo 0) (<= (first (nth spans (dec lo))) s) (<= e (second (nth spans (dec lo))))) (dec lo)))))
+      (when (and (> lo 0) (<= s e) (<= e (second (nth spans (dec lo))))) (dec lo)))))
 
 (defn form-units
   "the units one file's load framed, each at its reader form -> {first-record [form seq statement start end]}.
@@ -2591,7 +2596,13 @@
       (when (and (or used (seq (filterv (fn [u] (nil? (:s @u))) mine))) (some? srcbytes))
         (let [spans (mapv (fn [[f s]] [s (+ s (count f))]) (form-texts srcbytes))
               nsn (or (ns-of srcbytes) (basename-noext src))
-              at (form-units spans zrows (mapv (fn [u] (let [m @u] [(:r0 m) (:name m) (:s m) (:e m)])) mine))
+              ;; a definition emitted after its form's records (a defn inside a `do`: its body is held) stands in no row; its
+              ;; root is its form's own. MEASURED before (2026-12-27): `(do (defn twice …) …)` left twice at no form
+              by-root (reduce (fn [m z] (assoc m (:form (nth recs (first z))) z)) {} zrows)
+              held-in (fn [r0] (when-not (some (fn [z] (and (<= (first z) r0) (< r0 (+ (first z) (second z))))) zrows)
+                                 (get by-root (:form (nth recs r0)))))
+              at (form-units spans zrows (mapv (fn [u] (let [m @u z (when (and (nil? (:s m)) (:name m)) (held-in (:r0 m)))]
+                                                         [(:r0 m) (:name m) (if z (nth z 2) (:s m)) (if z (nth z 3) (:e m))])) mine))
               many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
               lost (atom [])]
           (doseq [u mine]
@@ -2604,8 +2615,8 @@
                   (when (nil? (:s m)) (swap! u assoc :s s :e e))
                   (when (nil? (:name m)) (swap! u assoc :name (free-name (or used (atom #{})) nsn stmt)))))))
           (when (seq @lost)
-            (println (cat* "RECORDS-UNPLACED " (py-text src) ": " (str (count @lost)) " units stand at no form the session named, first "
-                           (first @lost) " — the records do not hold the whole file"))))))))
+            (println (cat* "RECORDS-UNPLACED " (py-text src) ": " (str (count @lost)) " units stand at no form the session named, "
+                           (str/join ", " @lost) " — the records do not hold the whole file"))))))))
 
 (defn- named-twice!
   "a name the file defines more than once has a record a definition: the last keeps the name, an earlier one is its
@@ -2682,7 +2693,7 @@
                                           named (filterv (fn [[_ r]] (nil? (form-of r))) v)
                                           of (fn [j] (filterv (fn [[_ r]] (= j (form-of r))) v))]
                                       [d (cond (= n 1) [v]
-                                               (= (count js) n) (let [g (mapv of js)] (conj (pop g) (into (peek g) named)))
+                                               (and (= (count js) n) (seq js)) (let [g (mapv of js)] (conj (pop g) (into (peek g) named)))
                                                (and (= (inc (count js)) n) (seq named)) (conj (mapv of js) named)
                                                :else nil)]))
                                   by-dig))]
