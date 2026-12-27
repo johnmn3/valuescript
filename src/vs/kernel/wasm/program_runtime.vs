@@ -670,6 +670,7 @@
      (wasm/import kernel/xbytes_eq [:i32 :i32] :as xbytes_eq)
      (wasm/import kernel/xkind [:i32] :as xkind)
      (wasm/import closures/clo-is [:i32])
+     (wasm/import closures/clo-cid [:i32])
      (wasm/import closures/clo-invoke0 [:i32])
      (wasm/import closures/clo-invoke1 [:i32 :i32])
      (wasm/import closures/clo-invoke2 [:i32 :i32 :i32])
@@ -32060,21 +32061,41 @@
      ;; `FATAL the core verb's walk took a coarse fallback: E 1482 32040 33673601 0`. MEASURED before (probe image
      ;; f2a9be0f462b8169, an empty session): `((fn s [x] (if (sequential? x) (mapv s x) x)) '(a (b c)))` at macro time
      ;; threw its own cid text, `clo-3f67f7cce9659706`; eve's sister-eligible? (a named recursive `syms` handed to mapcat)
-     ;; stopped every eve/deftype expansion so. Named limit: a self-reference WITH captures (rt-clo-mk1..4, a fresh block
-     ;; over the row and the captures) still mints over the text in THE SESSION.
+     ;; stopped every eve/deftype expansion so.
+     ;; WITH captures (rt-clo-mk1..4) the block is a fresh one over the ROW, read out of that fn value by clo-cid, and the
+     ;; captures. MEASURED before (dev image of 39d718bdcf482a71), when it was minted over the text: `(let [a 7 w (fn w [n]
+     ;; (if (vector? n) (mapv w n) (+ a n)))] (w [1 2]))` at macro time called a value that is no function, as did
+     ;; cohost.core/tree-seq and flatten. test/vs/macro_runs_self_naming_fn_test.vs
      (wasm/defn f1188 {:export "prog:vs.core/rt-clo-mk0"} [c]
        (wasm/let [v 0]
          (wasm/when (wasm/>=u c 65536)
            (wasm/set! v (var_lookup c))
            (wasm/when (closures/clo-is v) (wasm/return v)))
          (closures/clo0 c)))
-     (wasm/defn f1189 {:export "prog:vs.core/rt-clo-mk1"} [c a] (closures/clo1 c a))
+     (wasm/defn f1189 {:export "prog:vs.core/rt-clo-mk1"} [c a]
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/return (closures/clo1 (closures/clo-cid v) a))))
+         (closures/clo1 c a)))
      (wasm/defn f1190 {:export "prog:vs.core/rt-clo-mk2"} [c a b]
-       (closures/clo2 c a b))
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/return (closures/clo2 (closures/clo-cid v) a b))))
+         (closures/clo2 c a b)))
      (wasm/defn f1191 {:export "prog:vs.core/rt-clo-mk3"} [c a b d]
-       (closures/clo3 c a b d))
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/return (closures/clo3 (closures/clo-cid v) a b d))))
+         (closures/clo3 c a b d)))
      (wasm/defn f1192 {:export "prog:vs.core/rt-clo-mk4"} [c a b d e]
-       (closures/clo4 c a b d e))
+       (wasm/let [v 0]
+         (wasm/when (wasm/>=u c 65536)
+           (wasm/set! v (var_lookup c))
+           (wasm/when (closures/clo-is v) (wasm/return (closures/clo4 (closures/clo-cid v) a b d e))))
+         (closures/clo4 c a b d e)))
      ;; ── L14 C6 / C18: THE PAGE FAULT'S CATCH SITE ─────────────────────────────────────────────────────────────────────
      ;; A kernel reader that meets a child slot whose page is not resident THROWS the page fault (kernel eve.vs
      ;; eve_slot_child: the boot's tag — the bake merges one tag for every module — carrying a 32-B 'vpm ' marker:
