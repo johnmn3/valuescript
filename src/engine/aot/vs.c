@@ -1492,6 +1492,33 @@ static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
   snprintf(dir, dn, "%s/vs/run-e-snap/%s", home, hex);
   return 1;
 }
+/* WHICH EVALUATOR A SNAPSHOT IS OF (2026-12-26). The directory's `commit` says the tree it was built at, and an engine pack is
+ * not the tree: a pull, a `vs -e` on the engine still installed, then `vs upgrade` put a new evaluator beside a snapshot of
+ * the old one, made at that very commit, and the launcher went on answering from the old one until the next commit. So the
+ * directory holds `from`, the packed evaluator it was made of (size and mtime: one stat a launch), and a snapshot of
+ * another one is not run: the evaluator answers itself, one line says so, and nothing is built at a launch; the install's
+ * own step (THE PREPARE) makes it again. "" is a tree with no pack: the evaluator is the commit's own. */
+static void snap_from(const char *self_aot, char *out, size_t n) {
+  char p[PATH_MAX + 220];
+  struct stat st;
+  out[0] = 0;
+  snprintf(p, sizeof p, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
+  if (stat(p, &st) != 0) return;
+#ifdef __APPLE__
+  snprintf(out, n, "%lld %lld.%09ld", (long long) st.st_size, (long long) st.st_mtimespec.tv_sec, (long) st.st_mtimespec.tv_nsec);
+#elif defined(_WIN32)
+  snprintf(out, n, "%lld %lld", (long long) st.st_size, (long long) st.st_mtime);
+#else
+  snprintf(out, n, "%lld %lld.%09ld", (long long) st.st_size, (long long) st.st_mtim.tv_sec, (long) st.st_mtim.tv_nsec);
+#endif
+}
+static int snap_is_of(const char *dir, const char *self_aot) {
+  char f[PATH_MAX + 192], was[96], now[96];
+  snprintf(f, sizeof f, "%s/from", dir);
+  if (!read_line(f, was, sizeof was)) was[0] = 0;   /* none, or an empty one: built before this check, or with no pack */
+  snap_from(self_aot, now, sizeof now);
+  return !strcmp(was, now);
+}
 /* av run: stdin /dev/null when logging (logfd), else ours; stdout captured (out, olen), else to the file `outp`, else
  * to logfd; stderr captured (err, elen), else to logfd. The exit code, or -1 when it could not start */
 static int snap_spawn(char **av, const char *outp, int logfd, char **out, size_t *olen, char **err, size_t *elen) {
@@ -1640,12 +1667,24 @@ static void line_says_wait(void) {
   LINE_WHY[0] = 0;
 }
 
+#define SNAP_PACK_MIXED " failed: the pack's"
 static int snap_run(int argc, char **argv, const char *head, const char *self_aot) {
   char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], w[PATH_MAX + 16], *envt, *mine;
   char img[PATH_MAX + 192], so[PATH_MAX + 192], hot[PATH_MAX + 192], load[PATH_MAX + 32];
   if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return -1;
   snprintf(f, sizeof f, "%s/commit", dir);
-  if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
+  if (!read_line(f, c, sizeof c) || strncmp(c, head, 40)) return -1;
+  if (c[40]) {   /* not built at this commit: said when the pack is why (snap_kick), else it goes on as with none */
+    if (!strcmp(c + 40, SNAP_PACK_MIXED) && snap_is_of(dir, self_aot))
+      fprintf(stderr, "vs: -e: this engine pack's fast start is of another evaluator than the pack's own (a fault of the pack: report "
+                      "it); answering from the evaluator itself. Log: %s/log\n", dir);
+    return -1;
+  }
+  if (!snap_is_of(dir, self_aot)) {
+    fprintf(stderr, "vs: -e: this commit's fast start is of another evaluator than the installed one; answering from the evaluator "
+                    "itself. `vs upgrade` makes the fast start again\n");
+    return -1;
+  }
   snprintf(f, sizeof f, "%s/env", dir);
   envt = slurp(f, 0);
   mine = snap_env();
@@ -1761,7 +1800,14 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], w[PATH_MAX + 16], lock[PATH_MAX + 192], lp[PATH_MAX + 200];
   if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return;
   snprintf(f, sizeof f, "%s/commit", dir);
-  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) return;   /* built, or failed, at this commit */
+  /* VS_E_SNAP_SYNC=1 is the install's own step (THE PREPARE below, when an engine pack is installed: John 2026-12-07, "stop forcing
+   * users to compile what can already be pre-compiled, other than the expression or file itself, before they try on the first
+   * time"): this -e waits for the build, so the install leaves this commit's evaluator ready and the first -e runs it. The build
+   * compiles nothing on an install with the pack's evaluator (VS_AOT_NO_COMPILE below). */
+  const char *sy = getenv("VS_E_SNAP_SYNC");
+  int sync = sy && !strcmp(sy, "1");
+  /* built, or failed, at this commit: done, and a launch builds no other. The install does when it is of another evaluator */
+  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40) && (!sync || snap_is_of(dir, self_aot))) return;
   if (!snap_wasmtime(w, sizeof w)) w[0] = 0;
   {
     char aotbin[PATH_MAX + 16], loadbin[PATH_MAX + 16];
@@ -1778,19 +1824,19 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
     if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
     struct stat lst;
     int gone = holder > 0 ? (kill((pid_t) holder, 0) != 0 && errno == ESRCH) : (stat(lock, &lst) == 0 && time(0) - lst.st_mtime > 30);
+    /* a build begun before this install may be of the evaluator the install replaced: waited for, then judged like any other */
+    for (int k = 0; sync && !gone && k < 1200; k++) {
+      usleep(100000);
+      gone = stat(lock, &lst) != 0 || (holder > 0 && kill((pid_t) holder, 0) != 0 && errno == ESRCH);
+    }
     if (!gone) return;
+    if (sync && read_line(f, c, sizeof c) && !strncmp(c, head, 40) && snap_is_of(dir, self_aot)) return;
     unlink(lp);
     rmdir(lock);
     if (mkdir(lock, 0755) != 0) return;
   }
   fflush(stdout);
   fflush(stderr);
-  /* VS_E_SNAP_SYNC=1 (THE PREPARE below, when an engine pack is installed: John 2026-12-07, "stop forcing users to compile what
-   * can already be pre-compiled, other than the expression or file itself, before they try on the first time"): this
-   * -e waits for the build, so the install leaves this commit's evaluator ready and the first -e runs it. The build
-   * compiles nothing on an install with the pack's evaluator (VS_AOT_NO_COMPILE below). */
-  const char *sy = getenv("VS_E_SNAP_SYNC");
-  int sync = sy && !strcmp(sy, "1");
   pid_t pid = fork();
   if (pid < 0) { rmdir(lock); return; }
   if (pid > 0) {   /* the -e answered; the build goes on detached (John 9:02 AM ET: said once, on stderr), or is waited for */
@@ -1837,6 +1883,8 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   snprintf(aotbin, sizeof aotbin, "%s/out/vs-aot", self_aot);
   snprintf(loadbin, sizeof loadbin, "%s/out/vs-load", self_aot);
   snprintf(ea, sizeof ea, "%s", src);
+  char from[96];   /* read before the evaluator is copied: a pack that lands while this runs makes it another's, and it is not run */
+  snap_from(self_aot, from, sizeof from);
   char *env = snap_env();
   setenv("VSROOT", ROOT, 1);
   setenv("PWD", CWD, 1);
@@ -1877,7 +1925,20 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   /* 2. instrumented at the snap point, run to it (the image's own fd_write dumps memory and globals), then either
    * bake-image + vs-aot --build (POSIX, r8-native-snap: a named build is an object-cache hit against eval-any except
    * _start) or the wasmtime bake + dense-image compile (fallback, Windows, or if the native path failed). */
-  int native_ok = 0, wasmtime_ok = 0, packed_miss = 0;
+  int native_ok = 0, wasmtime_ok = 0, packed_miss = 0, mixed = 0;
+  /* the pack's two made modules are of the pack's evaluator, or they are not used: snap.of is the sha256 of the eval-any.wasm
+   * they were made from (build-and-pack.sh snap_objects). Beside another one they would answer with the old evaluator's words
+   * (MEASURED 2026-12-26, a tree with a new eval-any.wasm beside a snap.wasm of the day before: 35 of 382 lines wrong, silently) */
+  { char pins[PATH_MAX + 220], psnap[PATH_MAX + 220], pof[PATH_MAX + 220], of[80] = "", is[65] = "";
+    snprintf(pins, sizeof pins, "%s/prebuilt/eval-any/instr.wasm", self_aot);
+    snprintf(psnap, sizeof psnap, "%s/prebuilt/eval-any/snap.wasm", self_aot);
+    snprintf(pof, sizeof pof, "%s/prebuilt/eval-any/snap.of", self_aot);
+    if (ok && (exists(pins) || exists(psnap)) && (!read_line(pof, of, sizeof of) || !sha_file(eaw, is) || strcmp(of, is))) {
+      dprintf(log, "the pack's instr.wasm and snap.wasm are of the evaluator %s, the pack's eval-any.wasm is %s: not used\n",
+              of[0] ? of : "(no snap.of)", is);
+      ok = 0;
+      mixed = 1;
+    } }
   if (ok && exists(aotbin) && exists(loadbin)) {
     char sopath[PATH_MAX + 16];
     /* THE SNAPSHOT NEVER COMPILES C. Its modules (eval-any, the instrumented one, the baked one) are functions of
@@ -1951,7 +2012,7 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   }
 #define WRUN(...) {w, "run", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", \
                    "max-wasm-stack=67108864", __VA_ARGS__, 0}
-  if (!native_ok && w[0] && !packed_miss) {
+  if (!native_ok && w[0] && !packed_miss && !mixed) {
     ok = 1;
     { char *av[] = WRUN("--dir", "/::/", ew, "instrument", eaw, ean, ins); ok = ok && snap_step(log, 0, av); }
     { char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", ins); ok = ok && snap_step(log, dump, av); }
@@ -1987,8 +2048,10 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   }
   if (!ok) { unlink(so); unlink(img); }
   unlink(cwt);
+  snprintf(f, sizeof f, "%s/from", dir);
+  if (!put_file(f, from)) ok = 0;
   snprintf(f, sizeof f, "%s/commit", dir);
-  snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : " failed");
+  snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : mixed ? SNAP_PACK_MIXED : " failed");
   put_file(f, fail);
   dprintf(log, "%s\n", ok ? "published" : "FAILED (not retried at this commit)");
   free(env);

@@ -363,8 +363,11 @@ compile_tool "$tree/toolchain/eval-snap.vs" "$aot/prebuilt/eval-any/eval-snap.wa
 # trees, working directories and environments is the same bytes (MEASURED, sha256 83cf438d… twice), so their objects
 # are packed here under their content keys and the clone's snapshot build compiles nothing. The names are the
 # kick's: no .names beside instr.wasm or snap.wasm (the key of an unnamed build is the toolchain and the module).
+# which evaluator the two modules are of, written beside them: the launcher uses them with no other (vs.c snap_kick)
+snap_of() { { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi; } | cut -c1-64 > "$aot/prebuilt/eval-any/snap.of"; }
 snap_objects() {
   local d="$packc/snap-objects" ea="$aot/prebuilt/eval-any/eval-any.wasm" es="$aot/prebuilt/eval-any/eval-snap.wasm"
+  rm -f "$aot/prebuilt/eval-any/"{instr.wasm,snap.wasm,snap.dumplen,snap.of}   # an evaluator of before this pack's
   if [ ! -f "$ea" ] || [ ! -f "${ea%.wasm}.names" ] || [ ! -f "$es" ]; then
     echo "GAP: -e snapshot objects: eval-any or eval-snap was not compiled" | tee -a "$dest/GAPS-$host.txt"; return 0
   fi
@@ -382,6 +385,7 @@ snap_objects() {
       cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
       cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
       cp "$kept.dumplen" "$aot/prebuilt/eval-any/snap.dumplen"
+      snap_of "$ea"
       for x in instr.wasm snap.wasm dumplen; do cp -a "$kept.$x" "$packc/pack-tools/$skey.$x"; done
       echo "build-and-pack: packed instr.wasm, snap.wasm and snap.dumplen ($(cat "$aot/prebuilt/eval-any/snap.dumplen") B)"
       return 0
@@ -406,6 +410,7 @@ snap_objects() {
   cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
   cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
   wc -c < "$d/dump.bin" | tr -d ' ' > "$aot/prebuilt/eval-any/snap.dumplen"
+  snap_of "$ea"
   cp "$d/instr.wasm" "$packc/pack-tools/$skey.instr.wasm"
   cp "$d/snap.wasm" "$packc/pack-tools/$skey.snap.wasm"
   cp "$aot/prebuilt/eval-any/snap.dumplen" "$packc/pack-tools/$skey.dumplen"

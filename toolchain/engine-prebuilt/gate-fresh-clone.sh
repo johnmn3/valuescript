@@ -127,6 +127,25 @@ echo "gate-fresh-clone: session-native (a compile's hot record becomes machine c
 "${CC:-cc}" -Wno-format-truncation -o "$scratch/session-native" "$scratch/src/src/engine/aot/test/session-native.c" \
   && "$scratch/session-native" "$scratch/src" "$GATE_SUMMARY"
 hot_ec=$?
+# and that a start image is only ever used with the evaluator it was made of (aot/test/snap-of.c: this launcher, a pack of words)
+echo "gate-fresh-clone: snap-of (an image of another evaluator is not used)"
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/snap-of" "$scratch/src/src/engine/aot/test/snap-of.c" \
+  && SNAP_TEST_AOT="$scratch/src/src/engine/aot" SNAP_TEST_VS="$scratch/src/src/engine/aot/out/vs" "$scratch/snap-of" > "$scratch/snap-of.txt" 2>&1
+snapof_ec=$?
+cat "$scratch/snap-of.txt"
+echo "snap-of: $(tail -1 "$scratch/snap-of.txt" 2>/dev/null) (rc $snapof_ec)" | tee -a "$GATE_SUMMARY"
+# and that an install which was there before is as fast after `vs upgrade`, on the new evaluator (aot/test/upgrade-e.c; the last
+# release is the commit that last moved the pin, its pack fetched as a user's is)
+old=$(git -C "$tree" log -1 --format=%H -- toolchain/engine-prebuilt/pin.h 2>/dev/null)
+echo "gate-fresh-clone: upgrade-e (the last release ${old:0:11}, a pull, vs upgrade, and the next (+ 1 2 3) within 50 ms)"
+if [ -n "$old" ]; then
+  "${CC:-cc}" -Wno-format-truncation -o "$scratch/upgrade-e" "$scratch/src/src/engine/aot/test/upgrade-e.c" \
+    && UPGRADE_NEW_DIR="$dest" "$scratch/upgrade-e" "$tree" "$old" "$scratch/src" "$GATE_SUMMARY"
+  up_ec=$?
+else
+  echo "FAIL  upgrade-e: $tree has no history to take the last release from" | tee -a "$GATE_SUMMARY"
+  up_ec=1
+fi
 # and every line of test/hosts/native/e_line_answers.vs on the evaluator just installed, with a cache of its own: what each prints,
 # its exit code, and that none is compiled. The program starts `bin/vs -e`, which `vs test` gives no test (no --host).
 echo "gate-fresh-clone: e-line (what a \`vs -e\` line answers, on the installed evaluator)"
@@ -138,8 +157,8 @@ case "$line_sum" in [1-9]*" passed, 0 failed"*) ;; *) line_ec=1; grep '^FAIL\|TR
 echo "e-line: ${line_sum:-no end} (rc $line_ec)" | tee -a "$GATE_SUMMARY"
 set -e
 
-if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ] || [ "$nojava_ec" -ne 0 ] || [ "$hot_ec" -ne 0 ] || [ "$line_ec" -ne 0 ]; then
-  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec no-java=$nojava_ec session-native=$hot_ec e-line=$line_ec)" >&2
+if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ] || [ "$nojava_ec" -ne 0 ] || [ "$hot_ec" -ne 0 ] || [ "$snapof_ec" -ne 0 ] || [ "$up_ec" -ne 0 ] || [ "$line_ec" -ne 0 ]; then
+  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec no-java=$nojava_ec session-native=$hot_ec snap-of=$snapof_ec upgrade-e=$up_ec e-line=$line_ec)" >&2
   exit 1
 fi
 echo "gate-fresh-clone: passed on a fresh $host tree"
