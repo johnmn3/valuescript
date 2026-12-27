@@ -3,8 +3,8 @@
    records.
    Run: bin/vs run test/hosts/shared-closure-records/driver.vs
 
-   A lifted closure's record is named by its content, so ce.one's and ce.late's `(fn [x] (:k x))` are one record, which
-   says one of the files. ce.mac's macro calls ce.one's function while ce.use compiles. ce.use edited: the harvest installs
+   The closure of a deftype's method has a record named by its content, so the `(count [_] cnt)` of ce.one's type and of
+   ce.late's are one record, which says one of the files. ce.mac's macro calls ce.one's function while ce.use compiles. ce.use edited: the harvest installs
    ce.one's records, and the closure must be among them though its record may say ce.late, a later file. ce.late edited so
    that it has no such closure: the record goes with its file and ce.one still names it. MEASURED before (2026-12-27,
    usermanager, ring.util.response edited): `E 24 14 2 … clo-24587ab4ace2f64d`, the harvest refused, the launch over.
@@ -54,24 +54,24 @@
 (defn launch! [what want] (launch-of! "m.vs" [] nil want 0 what))
 
 (put! "deps.edn" "{:paths [\"r\"]}")
-(put! "m.vs" "(ns m (:require [ce.one :as o] [ce.mac] [ce.use :as u] [ce.gr] [ce.late :as l]))\n(println (u/ks) (o/pick [{:k 7}]) (l/late [{:k 9}]) l/kd)\n")
-(put! "r/ce/one.clj" "(ns ce.one)\n(defn pick [xs] (mapv (fn [x] (:k x)) xs))\n")
+(put! "m.vs" "(ns m (:require [ce.one :as o] [ce.mac] [ce.use :as u] [ce.gr] [ce.late :as l]))\n(println (u/ks) (o/pick [1 2 3]) (l/late 9) l/kd)\n")
+(put! "r/ce/one.clj" "(ns ce.one)\n(deftype Box [cnt] clojure.lang.Counted (count [_] cnt))\n(defn pick [xs] [(count (->Box (count xs)))])\n")
 (put! "r/ce/mac.clj" "(ns ce.mac (:require [ce.one :as one]))\n(defmacro keys-of [xs] (one/pick xs))\n")
 (put! "r/ce/gr.clj" (str "(ns ce.gr)\n(defn alt [& ps] (cond (every? #(= % :eps) ps) :eps (= 1 (count ps)) (first ps) :else {:tag :alt :ps ps}))\n"
                          "(defn kind [p] (case (:tag p) :alt :is-alt :str :is-str))\n(defmacro k [] (kind (alt {:tag :str} {:tag :str})))\n"))
-(defn use! [end] (put! "r/ce/use.clj" (str "(ns ce.use (:require [ce.mac :as mac]))\n(defn ks [] (conj (mac/keys-of [{:k 1} {:k 2}]) " end "))\n")))
-(defn late! [body] (put! "r/ce/late.clj" (str "(ns ce.late (:require [ce.gr :as gr]))\n(defn late [xs] (mapv (fn [x] " body ") xs))\n(def kd (gr/k))\n")))
-(use! ":first") (late! "(:k x)")
-(launch! "first run" "[1 2 :first] [7] [9] :is-alt")
+(defn use! [end] (put! "r/ce/use.clj" (str "(ns ce.use (:require [ce.mac :as mac]))\n(defn ks [] (conj (mac/keys-of [1 2]) " end "))\n")))
+(defn late! [body] (put! "r/ce/late.clj" (str "(ns ce.late (:require [ce.gr :as gr]))\n(deftype Crate [cnt] clojure.lang.Counted (count [_] " body "))\n(defn late [n] (count (->Crate n)))\n(def kd (gr/k))\n")))
+(use! ":first") (late! "cnt")
+(launch! "first run" "[2 :first] [3] 9 :is-alt")
 (use! ":edited")
-(launch! "the file whose macro calls the closure's function" "[1 2 :edited] [7] [9] :is-alt")
-(late! "[:late (:k x)]")
-(launch! "the later file, its closure now another" "[1 2 :edited] [7] [[:late 9]] :is-alt")
-(launch! "again" "[1 2 :edited] [7] [[:late 9]] :is-alt")
+(launch! "the file whose macro calls the closure's function" "[2 :edited] [3] 9 :is-alt")
+(late! "(* 2 cnt)")
+(launch! "the later file, its closure now another" "[2 :edited] [3] 18 :is-alt")
+(launch! "again" "[2 :edited] [3] 18 :is-alt")
 (use! ":twice")
-(launch! "the first edit once more, the closure's record the earlier file's" "[1 2 :twice] [7] [[:late 9]] :is-alt")
-(put! "r/ce/one.clj" "(ns ce.one)\n(defn pick [xs] (mapv (fn [x] (inc (:k x))) xs))\n")
-(launch! "the file of the function" "[2 3 :twice] [8] [[:late 9]] :is-alt")
+(launch! "the first edit once more, the closure's record the earlier file's" "[2 :twice] [3] 18 :is-alt")
+(put! "r/ce/one.clj" "(ns ce.one)\n(deftype Box [cnt] clojure.lang.Counted (count [_] (inc cnt)))\n(defn pick [xs] [(count (->Box (count xs)))])\n")
+(launch! "the file of the function" "[3 :twice] [4] 18 :is-alt")
 (fs/rm-rf dir)
 (println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad " launches)"))))
 (System/exit (if (= 0 @bad) 0 1))
