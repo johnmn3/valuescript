@@ -81,7 +81,7 @@
    "VS_MAX_THREADS" "VS_WORKERS" "VS_INLINING" "VS_LINK_MESH" "VS_LIB_STREAM" "VS_LIB_STREAM_MIN"
    ;; THE MACRO ROUTE (compile-session, BUILD-CUTOVER §5 C4): the session's image, its route switches, its embedder, its
    ;; scratch kept or its dump moved
-   "VS_CLI_SESSION_IMAGE" "VS_CLI_COMPILE" "VS_CLI_HOST" "VS_EVE_STREAM_SESSION" "VS_EMBED" "VS_SESSION_KEEP"
+   "VS_CLI_SESSION_IMAGE" "VS_RUN_CORE" "VS_CLI_COMPILE" "VS_CLI_HOST" "VS_EVE_STREAM_SESSION" "VS_EMBED" "VS_SESSION_KEEP"
    "VS_SESSION_DUMP_TO" "VS_SESSION_DUMP_MAP"
    ;; THE PROGRAM'S CLOSURE stream's opt-out (eve-stream-decide), and compose's stage times on stderr
    "VS_EVE_CLOSURE_STREAM" "VS_COMPOSE_TRACE"
