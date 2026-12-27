@@ -953,6 +953,9 @@
 
 (declare read-trim)
 
+(defn- stream-whole "the whole stream that the one in d was selected from (served.vs `mods`), or d itself" [d]
+  (let [w (first (lines-of (fs/read-text (str d "/mods"))))] (if (or (nil? w) (= w ".") (= w "")) d w)))
+
 (defn mesh-link!
   "mesh_link: under VS_LINK_MESH=1 the stream <lk>/<stem>.rec linked again as the worker mesh's module over the builder
    (`pairlink <builder> program mesh`), the plain module and its names kept aside and put back; the link's `MESH` lines
@@ -985,7 +988,10 @@
           (if (and (= rc 0) (fs/size (p ".wasm")) (pos? (fs/size (p ".wasm"))) (some (fn [l] (str/starts-with? l "MESH ")) (lines-of e)))
             (do (fs/rename (p ".wasm") (p ".threads.wasm"))
                 (when (fs/file? (p ".names")) (fs/rename (p ".names") (p ".threads.names")))
-                (when core? (fs/copy-file (str (env ctx "VS_EVE_STREAM_USE") "/run") (p ".threads.run")))
+                ;; and THE WHOLE STREAM its own was selected from, which `vs build --run-core` ships beside it
+                (when core? (let [d (env ctx "VS_EVE_STREAM_USE")]
+                              (fs/copy-file (str d "/run") (p ".threads.run"))
+                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\n"))))
                 (when-not (or only core?) (mesh-link-map ctx lk stem)))   ; :mesh-only: the map waits for a trap (run.vs run-incremental)
             (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
                 (when-not (= rc 0)
@@ -1009,7 +1015,7 @@
       (when-not (= f t)
         (when (fs/move-file f t) (fs/move-file (str f ".tcb.json") (str t ".tcb.json")))
         (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm))
-        (when (fs/file? (beside f ".run")) (fs/move-file (beside f ".run") (beside t ".run"))))   ; VS_LINK_CORE=1
+        (doseq [x [".run" ".stream"]] (when (fs/file? (beside f x)) (fs/move-file (beside f x) (beside t x)))))   ; VS_LINK_CORE=1
       (do (fs/unlink t) (fs/unlink (str t ".tcb.json")) (fs/unlink tnm)))))
 
 ;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
@@ -1324,8 +1330,7 @@
 ;; (vs.interop and the class files: java_libs) compiled in front of it on every compile. Those sources are closure
 ;; sources (toolchain/eve-closure.txt), their records vendored and minted with eve's, so the prelude is served from its
 ;; records as run 0 of the link: a stream of exactly the closure sources it links against (vs.toolchain.served's
-;; java-closure, then its records), kept at <cache>/vs-hosts/eve-stream/jp-<key> — the bash's key and directory, so
-;; either front serves a stream the other minted. Not served when a prelude source is outside the closure, when the
+;; closure, selected from THE WHOLE STREAM: java-stream-select!), kept at <cache>/vs-hosts/eve-stream/jp-<key>. Not served when a prelude source is outside the closure, when the
 ;; program or a library in front of it defines a macro or calls a served one, or with the stream off (VS_EVE_STREAM=0,
 ;; VS_EVE_ROOT). The decision is VS_EVE_STREAM_USE in the context's environment; every later step reads it alone (the
 ;; java prelude's carried test, compose, the windowed compile's run 0, the source map's form base, the cache key).
@@ -1383,40 +1388,35 @@
   [ctx d]
   (and (nonempty? (str d "/p.rec")) (nonempty? (str d "/files.sha256")) (nonempty? (str d "/namespaces"))
        (fs/file? (str d "/macros")) (nonempty? (str d "/forms")) (nonempty? (str d "/run"))
+       (nonempty? (str d "/mods")) (nonempty? (str (stream-whole d) "/places"))
        (every? (fn [l] (let [i (.indexOf l "  ")]
                          (and (pos? i) (= (.slice l 0 i) (file-sha ctx (str (:vsroot ctx) "/" (.slice l (+ i 2) (.-length l))))))))
                (remove (fn [l] (= l "")) (lines-of (fs/read-text (str d "/files.sha256")))))))
 
-(defn java-stream-mint!
-  "java_stream_mint: the stream of the prelude sources `libs` built in a directory beside `d` (vs.toolchain.served's
-   java-closure, then its records, in-process) and moved in whole; true when the stream at `d` then stands. A mint that
-   fails leaves <d>.log and says so on stderr."
+(declare full-stream)
+
+(defn java-stream-select!
+  "the stream of the prelude sources `libs` and all they reach, selected from THE WHOLE STREAM (vs.toolchain.served/select)
+   in a directory beside `d` and moved in whole; true when the stream at `d` then stands. No record is made and nothing
+   compiled: a program's first launch is not where VS's own sources are read. One that fails leaves <d>.log and says so
+   on stderr."
   [ctx d libs]
-  (let [v (:vsroot ctx)]
+  (when-let [full (full-stream ctx)]
     (fs/mkdirs (fs/dirname d))
     (when-let [w (mint-dir d)]
-      (let [sd (str w "/stream")
-            ;; the mint's log as the bash's mint.log reads: the tools' output, then a refusal's message (the stream's
-            ;; records refused — e.g. a link-flavored eve family, `RECORDS-BUNDLE: … re-mint their sources`)
-            srcs (atom nil)
+      (let [sd (str w "/stream") n (inc (.-length (:vsroot ctx)))
             fail (atom nil)
             log (with-out-str
-                  (try (let [o (with-out-str (served/java-closure v (str v "/records") v libs))]
-                         (reset! srcs o)
-                         (fs/mkdirs sd)
-                         (served/records v (str v "/records") sd sd v (vec (remove (fn [l] (= l "")) (lines-of o)))))
-                       (catch :default e (reset! fail e))))
-            ok (nil? @fail)
-            log (if ok log (str log (ex-message @fail) "\n"))
-            srcs @srcs]
-        (if-not ok
-          (do (fs/write-file (str d ".log") log)
-              (errln! ctx (str "vs: the Java prelude's records make no stream (rc 1): " d ".log"))
-              (err! ctx (render-lines (take-last 3 (lines-of log))))
+                  (try (fs/mkdirs sd)
+                       (served/select full sd (mapv (fn [l] (.slice l n (.-length l))) libs))
+                       (catch :default e (reset! fail (ex-message e)))))]
+        (if @fail
+          (do (fs/write-file (str d ".log") (str log @fail "\n"))
+              (errln! ctx (str "vs: no stream of the Java prelude (rc 1): " d ".log"))
+              (err! ctx (render-lines (take-last 3 (lines-of (str log @fail "\n")))))
               (fs/rm-rf w)
               false)
           (do (fs/write-file (str sd "/mint.log") log)
-              (fs/write-file (str sd "/srcs") srcs)
               (when (and (fs/directory? d) (not (java-stream-ready? ctx d))) (fs/rename d (str w "/stale")))
               (fs/rename sd d)
               (fs/rm-rf w)
@@ -1424,7 +1424,7 @@
 
 (defn java-stream-decide
   "java_stream_decide: the stream directory that serves `file`'s Java prelude, or nil — a Clojure-dialect file whose
-   prelude sources all lie in the closure, the stream standing (minted here when absent), and neither the file nor a
+   prelude sources all lie in the closure, the stream standing (selected here when absent), and neither the file nor a
    library left in front of it defining a macro or calling a served one."
   [ctx file]
   (when (and (= "clj" (c/file-dialect ctx file)) (eve-stream-posture? ctx))
@@ -1435,7 +1435,7 @@
       (when (and (seq libs)
                  (every? (fn [l] (and (str/starts-with? l (str v "/")) (contains? closure (.slice l (inc (.-length v)) (.-length l))))) libs))
         (let [d (java-stream-dir ctx libs)]
-          (when (or (java-stream-ready? ctx d) (java-stream-mint! ctx d libs))
+          (when (or (java-stream-ready? ctx d) (java-stream-select! ctx d libs))
             (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
                   defm? (some (fn [f] (rd/defmacro-line? (c/own-text ctx f))) (cons file rest))]
               (when-not (or defm?
@@ -1461,7 +1461,7 @@
 
 (defn eve-stream-mint!
   "eve_stream_mint: eve's stream from the vendored records (vs.toolchain.served's records, in-process: the stream, its
-   files.sha256, namespaces, THE SHAPES and eve.vsrb) built in a directory beside `d` and moved in whole; true when
+   files.sha256, namespaces, THE SHAPES, eve.vsrb and THE INDEX) built in a directory beside `d` and moved in whole; true when
    the stream at `d` then stands. A mint that fails leaves <d>.log and says so on stderr."
   [ctx d]
   (let [v (:vsroot ctx)]
@@ -1487,6 +1487,24 @@
               (fs/rm-rf w)
               (java-stream-ready? ctx d)))))))
 
+(defn full-stream
+  "THE WHOLE STREAM: every served source's records, which a program's own stream is selected from. It is made once, at the
+   factory: `vs build --run-core` makes it (VS_LINK_CORE) and lands it beside the pair as valuescript-run.stream, its `key`
+   naming this tree's records as eve-stream-dir does; the engine pack carries it. Its directory; nil, said on stderr, when a
+   source it was made from has been edited (the program then compiles that prelude from its sources). A launch never makes
+   it: where there is none the pack is incomplete, and the launch says that"
+  [ctx]
+  (let [d (eve-stream-dir ctx)
+        landed (path ctx (str (fs/dirname (artifact ctx)) "/valuescript-run.stream"))
+        there (filterv (fn [x] (nonempty? (str x "/index")))
+                       (concat (when (= (read-trim (str landed "/key")) (fs/basename d)) [landed]) [d]))]
+    (or (first (filter (fn [x] (java-stream-ready? ctx x)) there))
+        (when (and (= "1" (env ctx "VS_LINK_CORE")) (eve-stream-mint! ctx d)) d)
+        (if (seq there)
+          (do (errln! ctx (str "vs: a source of VS's own Java layer was edited: " (first there) " does not serve it")) nil)
+          (die (str "vs: this install lacks VS's own compiled Java layer (" landed ", key " (fs/basename d)
+                    "): a defect of the engine pack. In a source tree `vs build --run-core <dir>` makes it") 1)))))
+
 (defn calls-served-macro?
   "does the source at f define a macro, or call one the stream directory d serves (eve-stream-decide)"
   [d f]
@@ -1494,18 +1512,17 @@
       (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d [[f f]]))) @r))))
 
 (defn eve-stream-decide
-  "eve_stream_decide: for a program whose chain composes the vendored eve, {:use <eve's stream directory>} (minted here
-   when absent), with :session true when the program or a source left in front of it defines a macro or calls a served
+  "eve_stream_decide: for a program whose chain composes the vendored eve, {:use <eve's stream directory>} (selected from
+   THE WHOLE STREAM when absent), with :session true when the program or a source left in front of it defines a macro or calls a served
    one (THE SESSION compiles it with eve's records INSTALLED, eve.vsrb; never eve's sources); nil when eve's records make
    no stream (served-ctx then refuses the compile, naming why: eve is never composed from its sources)."
   [ctx file]
   (when (eve-stream-posture? ctx)
-    (let [full (eve-stream-dir ctx)
-          ;; THE PROGRAM'S CLOSURE: the stream sources the program composes with the stream off (its eve sources, by
-          ;; require), served as a stream of their own — java-stream-mint!'s, keyed by them — not eve's whole stream.
+    (let [;; THE PROGRAM'S CLOSURE: the stream sources the program composes with the stream off (its eve sources, by
+          ;; require), served as a stream of their own — java-stream-select!'s, keyed by them — not eve's whole stream.
           ;; MEASURED (2026-11-27, docs/examples/reagami_counter/core.cljs on CP32's pair, native): it composes 31 sources, 7 of
           ;; them eve's, yet its session installed the whole stream (13,049 records) and its link wrote all of it
-          ;; (31.7 MB, 241 s). A closure mint that fails falls back to the whole stream; VS_EVE_CLOSURE_STREAM=0 opts out.
+          ;; (31.7 MB, 241 s). A selection that fails falls back to the whole stream; VS_EVE_CLOSURE_STREAM=0 opts out.
           v (:vsroot ctx)
           listed (served-listed ctx)
           rel (fn [l] (when (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l))))
@@ -1515,21 +1532,21 @@
           libs (when-not (= "0" (env ctx "VS_EVE_CLOSURE_STREAM"))
                  (vec (filter (fn [l] (contains? listed (rel l)))
                               (:sources (compose (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil) file false)))))
-          ;; every closure is served as its own stream: a closure stream is a mint of its own (MEASURED: 31 sources ~1 min,
-          ;; 63 ~4 min, ~105 past 4 min), once per closure. The rule that served a closure of more than half the list's
+          ;; every closure is served as its own stream, a selection (each was a mint of its own until 2026-12-27: 31 sources
+          ;; ~1 min, 148 of them 3 min 18 s). The rule that served a closure of more than half the list's
           ;; sources by the whole stream counted sources, not records, and the whole stream also carries the cohost
           ;; family, which THE SESSION's dev image links. MEASURED (K6, 2026-12-15, usermanager on the dev image
           ;; 4ba0fd23dbdef3c3): its closure was 153 of 268 sources but 4,468 records against the whole stream's 18,776;
           ;; the whole stream's load claimed 2,009 of the slab's 2,046 regions before the first form, and the compile
           ;; died `out of memory: no memory left in the slab` after 183-431 forms
           cd (when (seq libs) (java-stream-dir ctx libs))
-          d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-mint! ctx cd libs))) cd full)
+          d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-select! ctx cd libs))) cd (full-stream ctx))
           trace (fn [x] (when (env ctx "VS_COMPOSE_TRACE")
                           (errln! ctx (str "STREAM-TRACE libs " (count libs) "/" (count listed) " closure " (when cd (fs/basename cd))
-                                           " use " (fs/basename d) " ready " (java-stream-ready? ctx d) " -> " (pr-str x))))
+                                           " use " (when d (fs/basename d)) " ready " (when d (java-stream-ready? ctx d)) " -> " (pr-str x))))
                   x)]
       (trace
-       (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
+       (when (and d (java-stream-ready? ctx d))
         (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
               macro? (or (some (fn [f] (rd/defmacro-line? (c/own-text ctx f))) (cons file rest))
                          (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))]
@@ -1572,11 +1589,13 @@
         (assoc-in ctx [:env "VS_EVE_STREAM_USE"] (java-stream-decide ctx file)))))))
 
 (defn eve-stream-stage!
-  "THE SERVED STREAM as run 0 of the link: its directory copied to <lk>/r0, the program's windows renamed r1 … and
+  "THE SERVED STREAM as run 0 of the link: its directory copied to <lk>/r0 and its modules written there, the program's windows renamed r1 … and
    joined after it (vs.toolchain.served/join, the shapes' forms dropped from the first program run, the program's forms
    numbered after the stream's) into <lk>/<stem>.rec."
   [lk stem d wins]
-  (when-not (copy-tree d (str lk "/r0")) (die (str "compile: cannot stage the served stream " d) 1))
+  (when-not (and (copy-tree d (str lk "/r0"))
+                 (try (served/stage-modules! (str lk "/r0") (str lk "/r0")) true (catch :default _ false)))
+    (die (str "compile: cannot stage the served stream " d) 1))
   (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" (inc i))))
   (let [n (if (nonempty? (str d "/shapes.forms")) (or (parse-long (read-trim (str d "/shapes.forms"))) 0) 0)]
     (when-not (try (served/join (str lk "/" stem ".rec") d (mapv (fn [i] (str lk "/r" (inc i) "/p.rec")) (range (count wins))) n)

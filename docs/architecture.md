@@ -63,6 +63,9 @@ A launch with nothing changed stats the files the last launch named and goes str
 THE READY-MADE CORE (`src/vs/kernel/wasm/valuescript-run.wasm`, its `.run` list and its `.key`) is the default core linked for
 threads with the policy `host`: its members ask for a definition that comes later. A landing makes it with the dev image
 (`vs build --run-core <work>`); it is valid for one pair and one records tree, which its key names.
+Beside it stands THE WHOLE STREAM (`valuescript-run.stream`), the records of every source VS serves. A launch selects its
+program's part from it (`docs/build.md`, THE SERVED STREAM) and never makes one: where it is missing, the launch names the
+missing folder as a defect of the engine pack and stops.
 
 A program linked whole remains for `vs compile`, for a program on the builder (`VS_CORE=vs`), and for a program whose records do
 not hold a whole file: that launch says so on stderr.

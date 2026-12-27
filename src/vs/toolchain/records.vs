@@ -1161,12 +1161,13 @@
    entry per record of the tree with a type line, after the install entries — every record, not only the installed
    ones, so a summary never depends on which records a session installed; type-limit: only texts of at most that many
    bytes (ses/type-limit: a builder whose install cannot hold a longer one); loads: tag 12 after each record that is
-   no fn, what its own compile did with the form (its `load ` line), so the install does the same and runs no other"
-  [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types type-limit loads]}]
+   no fn, what its own compile did with the form (its `load ` line), so the install does the same and runs no other;
+   base: the first entry's form number (0)"
+  [vsdir root outp outp-label names {:keys [templates keep-order keep-drophc types type-limit loads base]}]
   (reset! vs-dir vsdir)
   (let [tset (if templates (template-names root) #{})
         es (vec (keep (fn [[form n]] (install-entries root tset keep-drophc loads form n))
-                      (map-indexed vector (if keep-order names (order-defs root names)))))
+                      (map-indexed (fn [i n] [(+ (or base 0) i) n]) (if keep-order names (order-defs root names)))))
         sum (fn [k] (reduce + 0 (map k es)))]
     (link-flavored! (vec (mapcat :lf es)))
     (let [tt (if types (filterv (fn [[_ t]] (ses/type-fits? t type-limit)) (type-table root)) [])
@@ -1444,11 +1445,24 @@
         ls (mapcat (fn [part] (fns-first (remove first (mapcat second part)))) (partition-by first runs))]
     (map (fn [l] (nth l 3)) (concat late ls))))
 
+(defn- note-closures!
+  "evestream's mk: module k (m, its leaves lv) of the record r of src is a lifted closure when it has a cid (:have; :clos,
+   n its place among them, when own?: r is the record a selection takes it from)"
+  [mk src r form k m lv n own?]
+  (when-let [cid (present m "cid")]
+    (swap! mk update-in [:have src] (fn [v] (conj (or v []) cid)))
+    (when own?
+      (swap! mk update :clos (fn [v] (conj (or v []) {:cid cid :form form :k k :n n :name (:name r) :want (clo-leaves lv)
+                                                    :run (distinct (keep (fn [[_ _ _ l]] (when (ends? l (cat* " " cid)) l)) (run-lines (def-rel (:name r)) r)))}))))))
+
 (defn evestream
   "records.py evestream: eve's vendored records as ONE run, a program link's run 0 (p.rec + m<k>.wasm, names, macros,
    forms in outd): the closure's sources (toolchain/eve-closure.txt) in closure order, or the subset srcs (a vector,
-   in closure order) with every lifted closure it names and does not carry linked ahead from its carrier -> 0"
-  [vsdir root outd outd-label srcs]
+   in closure order) with every lifted closure it names and does not carry linked ahead from its carrier -> 0.
+   mk: nil, or an atom for THE WHOLE CLOSURE's stream that selections are cut from (served.vs, THE INDEX): its forms are
+   numbered from the count of its lifted closures, so what a selection links ahead has numbers below them; its modules
+   are the bundle's alone (served.vs `mods`); and mk takes :base that number, :srcs a row a source, :clos a row a lifted closure"
+  [vsdir root outd outd-label srcs mk]
   (reset! vs-dir vsdir)
   (let [closure (served-order)
         cset (set closure)
@@ -1469,6 +1483,7 @@
           missing (filterv (fn [x] (not (contains? by-src x))) srcs)
           _ (when (seq missing)
               (die 1 (cat* "evestream: no records for " (str (count missing)) " closure sources (first " (first missing) ") — eve-mint them")))
+          base (if mk (count prov) 0)
           extra (if (not subset?)
                   []
                   (let [have (set (for [src srcs [_ r] (get by-src src) m (:mods r) :when (present m "cid")] (get m "cid")))
@@ -1489,7 +1504,7 @@
           (reduce (fn [[parts k form clos] [m mod lv r]]
                     (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
                     [(conj parts (stream-entry form m r mod lv)) (inc k) (inc form) (conj clos [(get m "cid") (get m "capc") (get m "argc")])])
-                  [[] 0 0 []] extra)
+                  [[] 0 base []] extra)
           run (atom (vec (distinct (mapcat (fn [[m _ _ r]] (let [c (get m "cid")] (keep (fn [[_ _ _ l]] (when (ends? l (cat* " " c)) l)) (run-lines (def-rel (:name r)) r)))) extra))))
           run-src (atom [])
           [parts k form clos unmatched names macros]
@@ -1507,13 +1522,17 @@
                                      :else (< (b/cmp-bytes (:name x) (:name y)) 0))))]
                (swap! run into (source-lines @run-src))
                (reset! run-src [])
+               (when mk (let [[_ k form clos _ _ _] acc] (swap! mk update :srcs (fn [v] (conj (or v []) {:src src :form form :k k :clo (count clos) :run (count @run)}))))
+                          ;; the closures named, in the order `extra` above asks for them
+                          (swap! mk assoc-in [:want src] (vec (for [[_ r] (get by-src src) x (clo-leaves (leaf-values r))] x))))
                (reduce
                 (fn [[parts k form clos unmatched names macros] [d r]]
                   (swap! run-src conj [(get order (dig r)) (run-lines (def-rel (:name r)) r)])
                   (let [unmatched (if (or (contains? order (dig r)) (lifted? r)) unmatched (conj unmatched (:name r)))
                         [parts k clos mac]
                         (reduce (fn [[parts k clos mac] [m mod lv]]
-                                  (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
+                                  (when-not mk (write-bytes! (cat* outd "/m" (str k) ".wasm") mod))
+                                  (when mk (note-closures! mk src r form k m lv (count clos) (= (:name r) (:name (second (get prov (get m "cid")))))))
                                   [(conj parts (stream-entry form m r mod lv)) (inc k)
                                    (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
                                    (or mac (some macro-leaf? lv))])
@@ -1525,6 +1544,7 @@
                         macros (if (and mac (not (contains-bytes? nm "/__form")))
                                  (let [v (if (rest-arm? nm) (subs nm 3) nm)
                                        v (if (and (starts? v "va") (dir? (join-path root (esc (first (split-name (subs v 2))))))) (subs v 2) v)]
+                                   (when mk (swap! mk update-in [:macros src] (fn [o] (conj (or o []) v))))
                                    (if (some (fn [x] (= x v)) macros) macros (conj macros v)))
                                  macros)]
                     [parts k (inc form) clos unmatched (conj names nm) macros]))
@@ -1544,7 +1564,8 @@
       (write-bytes! (cat* outd "/names") (b/join-bytes (mapcat (fn [n] [n "\n"]) names)))
       (write-bytes! (cat* outd "/macros") (b/join-bytes (mapcat (fn [n] [n "\n"]) macros)))
       (write-bytes! (cat* outd "/forms") (cat* (str form) "\n"))
-      (println (cat* "RECORDS-EVESTREAM: " outd-label " · sources " (str (count srcs)) " · " (str form) " definitions · " (str k) " modules · "
+      (when mk (swap! mk assoc :base base :k k :form form :clo (count clos)))
+      (println (cat* "RECORDS-EVESTREAM: " outd-label " · sources " (str (count srcs)) " · " (str (- form base)) " definitions · " (str k) " modules · "
                      "closures " (str (count clos)) " · macros " (str (count macros)) " · p.rec " (str (count rec)) " B"))
       0)))
 

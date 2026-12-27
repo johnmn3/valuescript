@@ -250,9 +250,12 @@ sources, takes the compile it would take without eve, and links the stream as ru
 — the stream is closed under requires, so nothing in it needs a source that stays. A program that defines a macro of
 its own, or calls a served macro, is not served (an expansion needs the macro's fn in the running compiler): it
 composes eve's sources and compiles through THE SESSION as before. `VS_EVE_STREAM=0` is the A/B switch;
-`scripts/vs-wasm-leg --eve-stream [<file>]` prints the stream's state and whether a file's compile is served. The
-stream is this box's, built from the records by the first compile that needs it; it is not one of the nine landed
-files.
+`scripts/vs-wasm-leg --eve-stream [<file>]` prints the stream's state and whether a file's compile is served.
+
+THE WHOLE STREAM, every served source's records, is made once, by the landing (`vs build --run-core <work>`), beside the
+pair as `valuescript-run.stream`. The sources a program reaches are SELECTED from it (`src/vs/toolchain/served.vs`,
+THE INDEX): byte ranges of the whole stream's files, no record read, nothing compiled. The numbers of the forms stay the
+whole stream's. The selection is kept at `<cache>/vs-hosts/eve-stream/jp-<key>`, keyed by the sources asked for.
 
 **Landing a new artifact.** A corpus edit is planned as a landing: the by-form build run once over the merged tree.
 The steps, their prices and the landing's validation — the build's own checks plus the tests the change names, nothing
