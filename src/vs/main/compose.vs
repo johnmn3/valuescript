@@ -73,7 +73,7 @@
         hit))
     (f)))
 
-(declare read-key)
+(declare read-key own-text)
 
 (defn scan-home
   "The folder THE SCAN CACHE is under, or nil without a home for caches in the environment (then nothing is kept).
@@ -81,6 +81,74 @@
   [ctx]
   (let [h (env ctx "HOME") x (env ctx "XDG_CACHE_HOME")]
     (cond x (str x "/vs/scan-v2") (and h (not= h "")) (str h "/.cache/vs/scan-v2"))))
+
+;; THE FACTORY'S SCANS: VS's own sources are the same on every machine, so what the scans answer for them is made once, with
+;; the pair (`vs build --run-core`: vs.main.java/write-factory-scans!), and shipped beside it as valuescript-run.scans: a line
+;; a source, `<path in the tree> <where its part starts> <the source's size> <the answers' size>`, an empty line, then the
+;; parts — the source's bytes and a line an answer, `<kind><tab><line>` (`<kind>` alone for a scan that found nothing). It
+;; answers while the source holds those very bytes: an edited one is scanned as any file is, and a scan of a new kind is
+;; not in it. The factory reads none (VS_LINK_CORE=1).
+(defonce ^:private factory-notes (atom {}))
+(defn- at-factory? [ctx] (= "1" (env ctx "VS_LINK_CORE")))
+(defn- tree-name "the absolute path `p` below the tree, nil outside it" [ctx p]
+  (let [v (str (:vsroot ctx) "/")] (when (str/starts-with? p v) (.slice p (.-length v) (.-length p)))))
+
+(defn- factory-scans "{:text the file, :at {path [start size answers' size]}}, or nil" [ctx]
+  (memo ctx [:factory-scans]
+        (fn []
+          (when-let [t (fs/read-text (or (:scans ctx) (str (:vsroot ctx) "/src/vs/kernel/wasm/valuescript-run.scans")))]
+            (let [e (.indexOf t "
+
+")]
+              (when (pos? e)
+                {:text t
+                 :at (into {} (map (fn [l] (let [[a s n] (take-last 3 (str/split l #" "))]
+                                             [(str/join " " (drop-last 3 (str/split l #" "))) [(+ e 2 (parse-long a)) (parse-long s) (parse-long n)]]))
+                                   (str/split (.slice t 0 e) #"
+")))}))))))
+
+(defn- factory-answers "{kind lines} the factory answered for the text of the file at the absolute path `p`, or nil" [ctx p]
+  (when-let [nm (when-not (at-factory? ctx) (tree-name ctx p))]
+    (memo ctx [:factory-answers p]
+          (fn []
+            (when-let [[a s n] (get (:at (factory-scans ctx)) nm)]
+              (let [t (:text (factory-scans ctx)) e (+ a s)]
+                (when (and (<= (+ e n) (.-length t)) (= (.slice t a e) (own-text ctx p)))
+                  (reduce (fn [m l]
+                            (let [j (.indexOf l "	")]
+                              (cond (= l "") m
+                                    (neg? j) (assoc m l [])
+                                    :else (update m (.slice l 0 j) (fnil conj []) (.slice l (inc j) (.-length l))))))
+                          {} (str/split (.slice t e (+ e n)) #"
+")))))))))
+
+(defn- factory-note! "at the factory `ls`, the answer of the scan `kind` for the file at `p`, is noted; answers `ls`" [ctx kind p ls]
+  (when (and (at-factory? ctx) (tree-name ctx p)) (swap! factory-notes assoc-in [p kind] (vec ls)))
+  ls)
+
+(defn write-factory-notes!
+  "What this process noted of the files `files` (absolute), written as THE FACTORY'S SCANS into the file `to`: how many
+   sources it holds."
+  [ctx files to]
+  (let [parts (keep (fn [p]
+                      (let [t (own-text ctx p) ks (get @factory-notes p)]
+                        (when (and t (seq ks))
+                          [(tree-name ctx p) t
+                           (str/join (mapcat (fn [[k ls]] (if (empty? ls) [(str k "
+")] (map (fn [l] (str k "	" l "
+")) ls))) (sort-by first ks)))])))
+                    files)
+        heads (loop [ps parts at 0 out []]
+                (if (empty? ps)
+                  out
+                  (let [[nm t r] (first ps) a (.-length t) b (.-length r)]
+                    (recur (rest ps) (+ at a b) (conj out (str nm " " at " " a " " b))))))]
+    (when-not (fs/write-file to (str (str/join "
+" heads) "
+
+" (str/join (mapcat rest parts))))
+      (throw (ex-info (str "cannot write " to) {})))
+    (count heads)))
 
 (defn- kept-lines
   "disk-lines' answer under the scan's name `kind`, `key` what the scanned text depends on beside the file."
@@ -95,7 +163,7 @@
         i (if t (.indexOf t "\n") -1)]
     (if (and (pos? i) (= (.slice t 0 i) head))
       (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
-      (let [r (vec (f))]
+      (let [r (or (when (= key "") (get (factory-answers ctx p) kind)) (vec (f)))]
         (when sig
           (fs/mkdirs d)
           (let [tmp (str cf ".tmp")]
@@ -106,7 +174,7 @@
   "disk-lines for a scan `(f)` of the file's OWN text (own-text), which neither the core's surface nor the front has a part
    in: another front or core reads what was kept."
   [ctx kind file f]
-  (kept-lines ctx kind "" file f))
+  (factory-note! ctx kind (fs/absolute (:pwd ctx) file) (kept-lines ctx kind "" file f)))
 
 (defn disk-lines
   "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
@@ -357,7 +425,7 @@
                 kept (when head (requires-kept (fs/read-text kf) head))]
             (or kept
                 (let [src (or (own-text ctx file) "")
-                      py (surface-requires ctx file (fn [] (rd/requires src dl)))
+                      py (surface-requires ctx file (fn [] (own-lines ctx (str "requires-v1-" dl) file (fn [] (rd/requires src dl)))))
                       ;; the reporter first (core-surface-text requires it last, after the names): an error in a library's
                       ;; own top-level form is reported too. MEASURED before (2026-12-26, `vs -M y.clj`, y requiring an x
                       ;; whose last form divides by zero): "RUN-TRIP form 9583 throw #error {…}"
@@ -365,7 +433,7 @@
                       ans [py
                            (rd/distinct-strings
                             (concat py
-                                    (rd/top-level-requires src)
+                                    (own-lines ctx "toprequires-v1" file (fn [] (rd/top-level-requires src)))
                                     (when (and (str/includes? src "(:require-wit")
                                                (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))
                                       ["vs.wasm.cabi"])))]]
@@ -494,7 +562,7 @@
           (fn []
             (let [kf (when sig (surface-kept-file ctx a))
                   head (when kf (str "vs-surf-v1 " (front-sig ctx) " " sig))
-                  ls (when head (surface-kept (fs/read-text kf) head))
+                  ls (or (when head (surface-kept (fs/read-text kf) head)) (get (factory-answers ctx a) "surface-v1"))
                   n (when (>= (count ls) 2) (if (= "-" (nth ls 1)) 0 (parse-long (nth ls 1))))
                   kept (when (and n (<= 0 n) (<= (+ 2 n) (count ls)))
                          (let [sp (nth ls 0)
@@ -503,14 +571,17 @@
                              {:span se
                               :only (when (not= "-" (nth ls 1)) (set (subvec ls 2 (+ 2 n))))
                               :own (set (subvec ls (+ 2 n)))})))]
+              (when kept (factory-note! ctx "surface-v1" a ls))
               (or kept
                   (let [{:keys [own only]} (rd/own-names t)
                         span (rd/ns-form-span t)
-                        ans {:own own :only only :span span}]
+                        ans {:own own :only only :span span}
+                        ls (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
+                                    (if only (str (count only)) "-")]
+                                   (seq only) (seq own))]
+                    (factory-note! ctx "surface-v1" a ls)
                     (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
-                      (surface-keep! kf head (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
-                                                      (if only (str (count only)) "-")]
-                                                     (seq only) (seq own))))
+                      (surface-keep! kf head ls))
                     ans)))))))
 
 (defn core-surface-on?
@@ -539,14 +610,14 @@
                 sig (fs/stat-sig a)
                 kf (when sig (when-let [f (surface-kept-file ctx a)] (str f ".pub")))
                 head (when kf (str "vs-pub-v1 " (front-sig ctx) " " sig))
-                kept (when head (surface-kept (fs/read-text kf) head))]
+                kept (or (when head (surface-kept (fs/read-text kf) head)) (get (factory-answers ctx a) "publics-v1"))]
             (if (seq kept)
-              kept
+              (factory-note! ctx "publics-v1" a kept)
               (let [names (rd/core-publics (or (fs/read-text a) ""))]
                 (when (and head (= sig (fs/stat-sig a))) (surface-keep! kf head names))   ; unchanged while read: keep it
-                names))))))
+                (factory-note! ctx "publics-v1" a names)))))))
 
-(defn- served-closure
+(defn served-closure
   "The served closure list's sources (toolchain/eve-closure.txt, then the cohost family's toolchain/cohost-closure.txt:
    vs.toolchain.records/served-order), absolute, as a set."
   [ctx]
@@ -1035,6 +1106,9 @@
                        (some (fn [l] (re-find re l)) ls)))
                    nms)))))
 
+(defn file-aliases "which of THE JS ALIASES al the code of the file f spells, kept on disk by own-lines (keyed by the alias list)" [ctx al f]
+  (own-lines ctx (str "jsalias-v1-" (hash (str/join " " (map first al)))) f (fn [] (js-names-in (map first al) (or (own-text ctx f) "")))))
+
 (defn alias-libs
   "alias_libs, THE JS ALIASES: for each alias whose `js/<name>` the file or a Clojure-dialect library of its chain
    spells in its code (code_text: not in a comment or a string), the library's chain, then the library."
@@ -1049,11 +1123,7 @@
         ;; INCREMENTAL RUN's second launch of a two-line program): 5 of 14 samples were alias-libs' and default-libs'
         ;; code-lines over every library the chain holds, on every launch
         (let [al (js-aliases ctx)
-              kind (str "jsalias-v1-" (hash (str/join " " (map first al))))
-              hit (set (mapcat (fn [f]
-                                 (own-lines ctx kind f
-                                             (fn [] (js-names-in (map first al) (or (own-text ctx f) "")))))
-                               files))]
+              hit (set (mapcat (fn [f] (file-aliases ctx al f)) files))]
           (vec (mapcat (fn [[nm q]] (when (contains? hit nm) (composes ctx (first (str/split q #"/"))))) al)))))))
 
 (def default-modules
@@ -1070,6 +1140,9 @@
                      (some (fn [l] (re-find re l)) ls)))
                  nms))))
 
+(defn file-modules "the default modules the code of the file f spells, kept on disk by own-lines (keyed by their list)" [ctx f]
+  (own-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f (fn [] (modules-in (or (own-text ctx f) "")))))
+
 (defn default-libs
   "default_libs, THE DEFAULT MODULES: for each default module whose namespace the file or a Clojure-dialect library of
    its chain spells by a qualified name in its code, the module's chain, then the module."
@@ -1080,8 +1153,5 @@
       (if (empty? files)
         []
         ;; each file's answer kept on disk, as alias-libs keeps its own
-        (let [hit (set (mapcat (fn [f]
-                                 (own-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
-                                             (fn [] (modules-in (or (own-text ctx f) "")))))
-                               files))]
+        (let [hit (set (mapcat (fn [f] (file-modules ctx f)) files))]
           (vec (mapcat (fn [ns] (when (contains? hit ns) (composes ctx ns))) default-modules)))))))

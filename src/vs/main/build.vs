@@ -41,7 +41,7 @@
 
 ;; ── the context and the answers ──────────────────────────────────────────────────────────────────────────────────────
 
-(declare program-def-emit link-core-first? link-builder parse-double* git-fetch-root attach-names vs-tool mesh-link!)
+(declare program-def-emit link-core-first? link-builder parse-double* git-fetch-root attach-names vs-tool mesh-link! eve-stream-dir)
 
 (defn env [ctx k] (c/env ctx k))
 
@@ -991,7 +991,8 @@
                 ;; and THE WHOLE STREAM its own was selected from, which `vs build --run-core` ships beside it
                 (when core? (let [d (env ctx "VS_EVE_STREAM_USE")]
                               (fs/copy-file (str d "/run") (p ".threads.run"))
-                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\n"))))
+                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\n"))
+                              (fs/copy-file (str (eve-stream-dir ctx) ".scans") (p ".threads.scans"))))
                 (when-not (or only core?) (mesh-link-map ctx lk stem)))   ; :mesh-only: the map waits for a trap (run.vs run-incremental)
             (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
                 (when-not (= rc 0)
@@ -1015,7 +1016,7 @@
       (when-not (= f t)
         (when (fs/move-file f t) (fs/move-file (str f ".tcb.json") (str t ".tcb.json")))
         (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm))
-        (doseq [x [".run" ".stream"]] (when (fs/file? (beside f x)) (fs/move-file (beside f x) (beside t x)))))   ; VS_LINK_CORE=1
+        (doseq [x [".run" ".stream" ".scans"]] (when (fs/file? (beside f x)) (fs/move-file (beside f x) (beside t x)))))   ; VS_LINK_CORE=1
       (do (fs/unlink t) (fs/unlink (str t ".tcb.json")) (fs/unlink tnm)))))
 
 ;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
@@ -1496,10 +1497,13 @@
   [ctx]
   (let [d (eve-stream-dir ctx)
         landed (path ctx (str (fs/dirname (artifact ctx)) "/valuescript-run.stream"))
+        core? (= "1" (env ctx "VS_LINK_CORE"))
+        ;; and THE FACTORY'S SCANS of the sources it is made from, beside it
+        _ (when core? (c/memo ctx [:scans-made] (fn [] (fs/mkdirs (fs/dirname d)) (j/write-factory-scans! ctx (str d ".scans")))))
         there (filterv (fn [x] (nonempty? (str x "/index")))
                        (concat (when (= (read-trim (str landed "/key")) (fs/basename d)) [landed]) [d]))]
     (or (first (filter (fn [x] (java-stream-ready? ctx x)) there))
-        (when (and (= "1" (env ctx "VS_LINK_CORE")) (eve-stream-mint! ctx d)) d)
+        (when (and core? (eve-stream-mint! ctx d)) d)
         (if (seq there)
           (do (errln! ctx (str "vs: a source of VS's own Java layer was edited: " (first there) " does not serve it")) nil)
           (die (str "vs: this install lacks VS's own compiled Java layer (" landed ", key " (fs/basename d)

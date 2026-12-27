@@ -149,7 +149,9 @@
   "a harvest over files ({:logical :nsf} …, the program last), of which those named in changed are loaded and any other
    stands as its records -> {:steps (ses/run-requests) :types :stream :lacks}. Of the files that stand, and of the served
    stream (eve: its bundle's file, or nil), the session is given what the loaded ones reach (plan/reach), a bundle a file;
-   :stream is the stream's (its bytes), nil when all of it is installed. more: names given besides, or :all for everything
+   :stream is the stream's (its bytes), nil when there is none. MEASURED before (2026-12-27, a pack's install, two lines that
+   print): where no file stood, as in every first launch, all of the stream was installed, 13,078 modules, of which 2,171 had
+   been compiled for the user when the run was ended at 900 s; it reaches none of them. more: names given besides, or :all for everything
    (reach-harvest!); :lacks says of a harvest's records which definitions they name that a compile asks something of and
    that were not given. classes: the built-in classes' names (java.vs java-builtin). A changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
    changed one are no part of the harvest. whole: {logical namespace} of the files that stand whose names a loaded file may
@@ -162,13 +164,13 @@
         stand (remove (fn [l] (contains? changed l)) (map :logical part))
         have (atom #{})
         at (into {} (map-indexed (fn [i f] [(:logical f) (inc i)]) part))
-        stream (when (and eve (seq stand)) (fs/read-text eve))
-        ix (when (seq stand) (plan/index (into [["" (if stream (plan/stream-part eve stream) "\n")]] (map (fn [f] [(:logical f) (plan/deps-part rd (:logical f))]) part))))
+        stream (when eve (fs/read-text eve))
+        ix (when (or stream (seq stand)) (plan/index (into [["" (if stream (plan/stream-part eve stream) "\n")]] (map (fn [f] [(:logical f) (plan/deps-part rd (:logical f))]) part))))
         stand? (into #{} (concat (when stream [0]) (map at stand)))
         text-of (fn [l] (or (fs/read-text (str lay "/" l)) ""))
         loaded (filter (fn [f] (contains? changed (:logical f))) part)
         used (when ix (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
-        need (when ix (plan/needs ix (fn [i] (text-of (:logical (nth part (dec i))))) (set (map (fn [f] (get at (:logical f))) loaded)) used))
+        need (when (seq stand) (plan/needs ix (fn [i] (text-of (:logical (nth part (dec i))))) (set (map (fn [f] (get at (:logical f))) loaded)) used))
         r (when ix
             (if (= more :all)
               (plan/everything ix)
