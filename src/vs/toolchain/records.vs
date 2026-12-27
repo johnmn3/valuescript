@@ -2689,12 +2689,15 @@
   "in a `--load` write, the names of src's records that stand though this write makes none of them: those of a form of the
    file as it is now (texts) that the session did not compile — it held the form's definition as installed, and answered a
    C row for that one name. have: every record's name -> [source span order of]. MEASURED before (2026-12-27): the deletion
-   pass took the other units of such a form and its late bodies, a defmulti's dispatch function among them"
+   pass took the other units of such a form and its late bodies, a defmulti's dispatch function among them. A function's
+   rest arm, whose record names no form, stands with the function. MEASURED before (2026-12-27, a function of two arities,
+   another of its file edited): the arm's record went, and the launch ended in `Wrong number of args (2) passed to a fn`"
   [src us have spans texts zrows]
   (let [made (into (set (keep (fn [z] (form-holding spans (nth z 2) (nth z 3))) zrows))
                    (keep (fn [u] (let [m @u] (when (and (not (:held m)) (some? (:s m))) (form-holding spans (:s m) (:e m))))) us))
-        still (set (keep-indexed (fn [j t] (when-not (contains? made j) (cat* "sha256:" (sha t)))) texts))]
-    (set (keep (fn [[nm [s span _ of]]] (when (and (= s src) (contains? still (or span of "-"))) nm)) have))))
+        still (set (keep-indexed (fn [j t] (when-not (contains? made j) (cat* "sha256:" (sha t)))) texts))
+        kept (set (keep (fn [[nm [s span _ of]]] (when (and (= s src) (contains? still (or span of "-"))) nm)) have))]
+    (into kept (filter (fn [n] (contains? have n)) (map va-name kept)))))
 
 (defn said-of
   "a closure's record text, its file and the form it comes from those given"
