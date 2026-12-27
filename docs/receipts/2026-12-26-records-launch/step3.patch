@@ -1,0 +1,411 @@
+diff -ruN a/src/vs/kernel/wasm/boot.vs b/src/vs/kernel/wasm/boot.vs
+--- a/src/vs/kernel/wasm/boot.vs	2026-12-27 01:32:53.762649357 +0000
++++ b/src/vs/kernel/wasm/boot.vs	2026-12-27 01:33:58.690574231 +0000
+@@ -16481,10 +16481,46 @@
+            (wasm/when (wasm/= c2 35) (wasm/return i))
+            (wasm/return (ses_form src (ses_skip src i n) n)))
+          (ses_tok src i n)))
++     ;; i at a `#?(` -> 1 when the reader takes a branch of it, else 0 (vs.reader rc-feature?: `:default`, `:vs`, or the file's
++     ;; dialect, the string literal at $dp that `#vs/dialect` named), or -1 for `#?@(`, which reads as any number of forms
++     (wasm/defn- ses_cond [src i n dp]
++       (wasm/let [f 0 e 0 l 0 k 0]
++         (wasm/set! i (wasm/+ i 2))
++         (wasm/when (wasm/bit-or (wasm/>= i n) (wasm/not= (ses_b src i) 40)) (wasm/return -1))
++         (wasm/set! i (wasm/+ i 1))
++         (wasm/block d
++           (wasm/loop lp
++             (wasm/set! f (ses_skip src i n))
++             (wasm/br-if d (wasm/bit-or (wasm/>= f n) (wasm/= (ses_b src f) 41)))
++             (wasm/when (wasm/not= (ses_b src f) 58) (wasm/return -1))
++             (wasm/set! e (ses_tok src f n))
++             (wasm/set! l (wasm/- (wasm/- e f) 1))
++             (wasm/when (wasm/= l 7)   ;; "default"
++               (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load (wasm/+ src (wasm/+ f 25)) :align 1) 1634100580)
++                            (wasm/= (wasm/i32-load (wasm/+ src (wasm/+ f 28)) :align 1) 1953264993))
++                 (wasm/return 1)))
++             (wasm/when (wasm/= l 2)   ;; "vs"
++               (wasm/when (wasm/bit-and (wasm/= (ses_b src (wasm/+ f 1)) 118) (wasm/= (ses_b src (wasm/+ f 2)) 115))
++                 (wasm/return 1)))
++             (wasm/when (wasm/= (ses_b src (wasm/+ dp (wasm/+ l 1))) 34)   ;; the dialect is l bytes
++               (wasm/set! k 0)
++               (wasm/block m
++                 (wasm/loop ml
++                   (wasm/when (wasm/>= k l) (wasm/return 1))
++                   (wasm/br-if m (wasm/not= (ses_b src (wasm/+ (wasm/+ f 1) k)) (ses_b src (wasm/+ (wasm/+ dp 1) k))))
++                   (wasm/set! k (wasm/+ k 1))
++                   (wasm/br ml))))
++             (wasm/set! i (ses_form src (ses_skip src e n) n))
++             (wasm/when (wasm/<= i e) (wasm/return -1))
++             (wasm/br lp)))
++         0))
+      ;; the top-level form spans of STRING_LEAF src into block b ([start, end) pairs from b+8; b 0 only counts) -> the
+-     ;; count, or -1 (a `#_` or `#?` at the top level, or a span the rules cannot advance over)
++     ;; count, or -1 (a `#_`, a `#?@`, a `#?` in a file that names no dialect, or a span the rules cannot advance over). A
++     ;; `#?(…)` the reader takes a branch of is one form, its span the whole conditional's; one it takes none of is none.
++     ;; MEASURED before (2026-12-26): a file with a `#?` at its top level had no span at all — clout.core, com.stuartsierra.
++     ;; component and two of camel-snake-kebab's, whose every form was compiled again on every edit
+      (wasm/defn- ses_scan [src b]
+-       (wasm/let [n 0 i 0 s 0 e 0 k 0 c 0]
++       (wasm/let [n 0 i 0 s 0 e 0 k 0 c 0 dp 0]
+          (wasm/set! n (wasm/i32-load src :offset 16))
+          (wasm/block d
+            (wasm/loop l
+@@ -16493,7 +16529,18 @@
+              (wasm/set! s i)
+              (wasm/when (wasm/bit-and (wasm/= (ses_b src i) 35) (wasm/< (wasm/+ i 1) n))
+                (wasm/set! c (ses_b src (wasm/+ i 1)))
+-               (wasm/when (wasm/bit-or (wasm/= c 95) (wasm/= c 63)) (wasm/return -1)))
++               (wasm/when (wasm/= c 95) (wasm/return -1))
++               (wasm/when (wasm/= c 118)   ;; `#vs/dialect "clj"`: where its string stands
++                 (wasm/set! dp (ses_skip src (ses_tok src i n) n))
++                 (wasm/when (wasm/bit-or (wasm/>= dp n) (wasm/not= (ses_b src dp) 34)) (wasm/return -1)))
++               (wasm/when (wasm/= c 63)
++                 (wasm/when (wasm/zero? dp) (wasm/return -1))
++                 (wasm/set! c (ses_cond src i n dp))
++                 (wasm/when (wasm/< c 0) (wasm/return -1))
++                 (wasm/when (wasm/zero? c)
++                   (wasm/set! i (ses_form src i n))
++                   (wasm/when (wasm/<= i s) (wasm/return -1))
++                   (wasm/br l))))
+              (wasm/set! e (ses_form src i n))
+              (wasm/when (wasm/<= e s) (wasm/return -1))
+              (wasm/when b
+@@ -17094,6 +17141,13 @@
+                (ses_put stg ss src (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
+                  (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) ck rec0 (wasm/- (ses_nrec stg) rec0) deps
+                  (program/gapname (program/fnth pir 0))))
++             ;; WHERE A FORM STANDS: `Z <first record> <records> <span start> <span end> 0 0 -` for a form with records. A
++             ;; statement, an expansion's def and the Var store of a defn (its span empty, at its reader form's end) have no K
++             ;; row; by this one the writer keeps each unit under the form it came from (records.vs form-units)
++             (wasm/when (wasm/bit-and (wasm/= nsp pnf) (wasm/>u (ses_nrec stg) rec0))
++               (ses_row ss 90 rec0 (wasm/- (ses_nrec stg) rec0)
++                 (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
++                 (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) 0 0 0))
+              ;; THE MACRO LOAD (U2.5): Clojure loads each top-level form before it compiles the next, so a macro defined in a
+              ;; request expands in the same request's later forms. Under `exec` (ss+1500: exec and not `units`), an `eval`
+              ;; request's defmacro form that compiled whole, with a form after it, is run now — its records and every one
+diff -ruN a/src/vs/main/run.vs b/src/vs/main/run.vs
+--- a/src/vs/main/run.vs	2026-12-27 01:32:53.751868067 +0000
++++ b/src/vs/main/run.vs	2026-12-27 01:35:16.178995856 +0000
+@@ -125,9 +125,19 @@
+                                   (let [e (or (:err r) "")] (subs e (max 0 (- (count e) 4000))))))
+               false)
+           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
+-              (with-out-str (records/write lay w (str w "/harvest.rows") rec
+-                                           (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
+-                                           nil))
++              ;; a unit the writer could place at no form has no record: the records do not hold the whole program, so it is
++              ;; said, and kept beside them for a launch that would load them alone. MEASURED before (2026-12-26): the
++              ;; writer's lines were discarded with the rest of its report, 102 of usermanager's 144 files among them
++              (let [un (filterv (fn [l] (str/starts-with? l "RECORDS-UNPLACED "))
++                                (str/split-lines
++                                 (with-out-str (records/write lay w (str w "/harvest.rows") rec
++                                                              (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
++                                                              nil))))
++                    uf (str (fs/dirname rec) "/harvest.unplaced")]
++                (if (seq un)
++                  (do (fs/write-file uf (str (str/join "\n" un) "\n"))
++                      (b/err! ctx (str (str/join "\n" un) "\n")))
++                  (fs/unlink uf)))
+               (with-out-str (records/stamps lay rec))
+               (fs/unlink (str (fs/dirname rec) "/harvest.refused"))
+               (if (and (pos? (or (fs/size (str w "/p.rec")) 0))
+@@ -185,15 +195,31 @@
+             0 16)
+     "-"))
+ 
++(defn found-dirs
++  "the folders whose listings decide where each of the source files `srcs` was found over `roots` (compose.vs lib-path:
++   the first root that holds the name): a source's own folder, and in every root before its own the folder it would be
++   in, or, where that is absent, the nearest one above it that exists (dir-sig lists a folder's folders too) up to the
++   root itself. MEASURED before (2026-12-26): lx/a.vs written beside the program, whose library lx.a a later root held,
++   and the next launch still ran the later root's"
++  [roots srcs]
++  (let [root-of (fn [p] (some (fn [r] (when (str/starts-with? p (str r "/")) r)) (sort-by (fn [r] (- (count r))) roots)))
++        rels (distinct (map (fn [p] (let [r (root-of p)] [r (if r (fs/dirname (subs p (inc (count r)))) (fs/dirname p))])) srcs))
++        near (fn [r rel] (loop [d (if (= rel ".") r (str r "/" rel))]
++                           (if (or (= d r) (fs/directory? d)) d (recur (fs/dirname d)))))]
++    (vec (distinct (mapcat (fn [[r rel]]
++                             (if r (map (fn [x] (near x rel)) (concat (take-while (fn [x] (not= x r)) roots) [r])) [rel]))
++                           rels)))))
++
+ (defn- launch-put!
+   "THE LAUNCH's record written: the kept link `ldir` (its `stem`, the records `rec` and sources `lay` its trap map
+-   reads), the stat signature of every input and of the threads module (`f`), and each input's folder's (`d`, dir-sig)"
+-  [lf ldir stem rec lay inputs]
++   reads), the stat signature of every input and of the threads module (`f`; `-` for one that is not there, so a file
++   that appears is noticed), and that of each folder an input's name was looked up in (`d`, dir-sig: found-dirs)"
++  [lf ldir stem rec lay inputs dirs]
+   (let [tw (str ldir "/" stem ".threads.wasm")
+         files (distinct (concat inputs [tw]))
+         t (str "vs-run-launch 2\ndir " ldir "\nstem " stem "\nrec " rec "\nlay " lay "\n"
+                (str/join "\n" (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) files)) "\n"
+-               (str/join "\n" (map (fn [p] (str "d " (dir-sig p) " " p)) (distinct (map fs/dirname inputs)))) "\n")]
++               (str/join "\n" (map (fn [p] (str "d " (dir-sig p) " " p)) (distinct (concat (map fs/dirname inputs) dirs)))) "\n")]
+     (fs/mkdirs (fs/dirname lf))
+     (when (fs/write-file (str lf ".tmp") t) (fs/rename (str lf ".tmp") lf))))
+ 
+@@ -414,9 +440,12 @@
+                              (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
+             ;; THE LAUNCH's record of a link run or kept (launch-put!): what the next launch checks before deciding
+             launch! (fn [ldir]
+-                      (launch-put! (launch-file ctx0 abs workers) ldir stem rec lay
+-                                   (concat [abs img] (when eve [eve]) (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)])
+-                                           (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm)))))
++                      (let [srcs (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm))]
++                        (launch-put! (launch-file ctx0 abs workers) ldir stem rec lay
++                                     ;; the working directory's deps.edn names roots (compose.vs project-paths)
++                                     (concat [abs img (fs/absolute (:pwd ctx0) "deps.edn")] (when eve [eve])
++                                             (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)]) srcs)
++                                     (found-dirs (c/lib-roots ctx) srcs))))
+             hit (linked (if unfit? (whole-key) (lkey-of p0)))]
+         (if hit
+           (do (launch! hit)
+diff -ruN a/src/vs/toolchain/records.vs b/src/vs/toolchain/records.vs
+--- a/src/vs/toolchain/records.vs	2026-12-27 01:32:53.743387925 +0000
++++ b/src/vs/toolchain/records.vs	2026-12-27 01:33:58.695596092 +0000
+@@ -1584,7 +1584,7 @@
+               out))
+           [] ls))
+ 
+-(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "X" "F"})
++(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "X" "F" "Z"})
+ 
+ (defn type-row-entry
+   "an F row's line (THE SESSION's `F <id> 0 0 0 0 0 <name> <text>`) -> [name text], or nil for any other line"
+@@ -2470,31 +2470,65 @@
+                       (swap! u assoc :name (cat* (get @(:stmt-ns ctx) src (basename-noext src)) "/__form" (str stmt))))
+                     (swap! u assoc :s 0 :e (count rb))))))))))))
+ 
+-(defn- stmt-named! [src us recs reqbytes]
++(defn form-units
++  "the units one file's load framed, each at its reader form -> {first-record [form seq statement start end]}.
++   spans: [[start end] …], the file's top-level forms; zrows: [[first-record records start end] …], the session's Z rows,
++   where each form it compiled stands (boot.vs ses_unit; an expansion's form stands at its reader form's end); us:
++   [[first-record name start end] …], a K row's unit with its span, any other with nils. A unit no row places is left out.
++   A form has more records than one unit when it is a `do`, a macro call or a defn (its Var's store is a unit of its
++   own): seq is the unit's rank among them, and an unnamed one's number is j, then j + 1,000,000 a unit (request-units).
++   MEASURED before (2026-12-26, dev image 32cd4035276eca52): the form was read off the unit's root number less one
++   offset, though a defn has two roots and a `do` one a form of its own — of usermanager's statements 1,701 had no
++   record, and in a file of ten forms `(note :one)`'s record carried the span of the `do` after it, so an edited
++   statement would have stood as fresh"
++  [spans zrows us]
++  (let [n (count spans)
++        at (fn [s e]   ;; the last form that starts before e holds it
++             (loop [lo 0 hi n]
++               (if (< lo hi)
++                 (let [mid (quot (+ lo hi) 2)] (if (< (first (nth spans mid)) e) (recur (inc mid) hi) (recur lo mid)))
++                 (when (and (> lo 0) (<= (first (nth spans (dec lo))) s) (<= e (second (nth spans (dec lo))))) (dec lo)))))
++        zs (vec zrows)
++        los (mapv first zs)
++        z-of (fn [r0] (let [k (dec (bisect-right los r0))]
++                        (when (>= k 0) (let [z (nth zs k)] (when (< r0 (+ (first z) (second z))) z)))))
++        placed (keep (fn [[r0 nm s e]]
++                       (let [[s e] (if (some? s) [s e] (let [z (z-of r0)] (if z [(nth z 2) (nth z 3)] [nil nil])))
++                             j (when (some? s) (at s e))]
++                         (when (some? j) [j r0 nm])))
++                     us)
++        by-form (reduce (fn [m [j r0 nm]] (assoc m j (conj (get m j []) [r0 nm]))) {} placed)]
++    (reduce (fn [out [j v]]
++              (loop [v (b/sort-by-index (fn [x y] (< (first x) (first y))) v) k 0 m 0 out out]
++                (if (empty? v)
++                  out
++                  (let [[r0 nm] (first v) un (nil? nm) [s e] (nth spans j)]
++                    (recur (rest v) (inc k) (if un (inc m) m)
++                           (assoc out r0 [j k (when un (+ j (* m 1000000))) s e]))))))
++            {} (sort-by first (vec by-form)))))
++
++(defn- stmt-named! [src us recs reqbytes zrows]
+   (when-not (contains? compiler-corpus src)
+-    (let [todo (filterv (fn [u] (and (nil? (:s @u)) (not (:held @u)))) us)
++    (let [late? (fn [m] (or (= (:seq m) 1000000) (clo? (or (:name m) ""))))
++          mine (filterv (fn [u] (let [m @u] (and (not (:held m)) (not (late? m))))) us)
+           srcbytes (some (fn [u] (get reqbytes (:req @u))) us)]
+-      (when (and (seq todo) (some? srcbytes))
+-        (let [fts (form-texts srcbytes)
+-              starts (mapv second fts)
+-              by-start (reduce (fn [m [j s]] (assoc m s j)) {} (map-indexed vector starts))
+-              deltas (set (keep (fn [u] (let [m @u] (when (and (some? (:name m)) (some? (:s m)) (contains? by-start (:s m)))
+-                                                      (- (:form (nth recs (:r0 m))) (get by-start (:s m)))))) us))
+-              deltas (if (empty? deltas) #{(reduce min (map (fn [u] (:form (nth recs (:r0 @u)))) us))} deltas)]
+-          (if (not= (count deltas) 1)
+-            (println (cat* "RECORDS-STATEMENTS " (py-text src) ": the form offset is not one value (["
+-                                    (b/join-bytes (interpose ", " (map str (b/sort-ints (vec deltas))))) "]) — statements left unnamed"))
+-            (let [delta (first deltas)
+-                  nsn (or (ns-of srcbytes) (basename-noext src))]
+-              (doseq [u todo]
+-                (let [m @u j (- (:form (nth recs (:r0 m))) delta)]
+-                  (when (and (<= 0 j) (< j (count fts)))
+-                    (let [[f s] (nth fts j)]
+-                      (if (some? (:name m))
+-                        (if (not (contains-bytes? f (short-name (:name m))))
+-                          (println (cat* "RECORDS-STATEMENTS " (py-text src) ": " (py-text (:name m)) " is not named by form " (str j) " — left without a span"))
+-                          (swap! u assoc :s s :e (+ s (count f))))
+-                        (swap! u assoc :name (cat* nsn "/__form" (str j)) :s s :e (+ s (count f)))))))))))))))
++      (when (and (seq (filterv (fn [u] (nil? (:s @u))) mine)) (some? srcbytes))
++        (let [spans (mapv (fn [[f s]] [s (+ s (count f))]) (form-texts srcbytes))
++              nsn (or (ns-of srcbytes) (basename-noext src))
++              at (form-units spans zrows (mapv (fn [u] (let [m @u] [(:r0 m) (:name m) (:s m) (:e m)])) mine))
++              many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
++              lost (atom [])]
++          (doseq [u mine]
++            (let [m @u v (get at (:r0 m))]
++              (if (nil? v)
++                (when (nil? (:s m)) (swap! lost conj (if (:name m) (py-text (:name m)) (str "record " (:r0 m)))))
++                (let [[j k stmt s e] v]
++                  (when (> (get many j) 1) (swap! u assoc :seq k))
++                  (when (nil? (:s m)) (swap! u assoc :s s :e e))
++                  (when (nil? (:name m)) (swap! u assoc :name (cat* nsn "/__form" (str stmt))))))))
++          (when (seq @lost)
++            (println (cat* "RECORDS-UNPLACED " (py-text src) ": " (str (count @lost)) " units stand at no form the session named, first "
++                           (first @lost) " — the records do not hold the whole file"))))))))
+ 
+ ;; ── the divergence mark (records.py snapshot / mark_divergence) ─────────────────────────────────────────────────
+ 
+@@ -2663,11 +2697,15 @@
+                    (om-put units src stay)))
+                units (:k units))
+         acc (atom {:written [] :changed [] :skipped []})
++        zrows (b/sort-by-index (fn [x y] (< (first x) (first y)))
++                               (vec (keep (fn [f] (when (= (first f) "Z") [(to-int (nth f 1)) (to-int (nth f 2)) (to-int (nth f 3)) (to-int (nth f 4))])) rows)))
+         made (atom {})]   ;; source -> the names this write produced from it
+     (trace "write: rehomed")
+     (doseq [src (:k units)]
+       (let [us (om-get units src) produced (atom #{})]
+-        (if forms (stmt-form-spans! ctx src us recs reqsrc reqbytes) (stmt-named! src us recs reqbytes))
++        (if forms
++          (stmt-form-spans! ctx src us recs reqsrc reqbytes)
++          (stmt-named! src us recs reqbytes zrows))
+         (doseq [u us]
+           (let [m @u srcbytes (get reqbytes (:req m))]
+             (cond
+diff -ruN a/test/hosts/statement-records/driver.vs b/test/hosts/statement-records/driver.vs
+--- a/test/hosts/statement-records/driver.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/test/hosts/statement-records/driver.vs	2026-12-27 01:38:59.255999095 +0000
+@@ -0,0 +1,63 @@
++(ns statement-records.driver
++  "A program launched again from its records answers for the text it has now: its top-level statements, and the places its
++   files are looked for.
++   Run: bin/vs run test/hosts/statement-records/driver.vs
++
++   STATEMENTS: a file whose load is statements (a call, a `do` with a def and calls, `#?` taken and not taken, a macro that
++   makes two calls) is run, then run after one edit at a time; each answer is written here. No launch may report a unit
++   it could not place (RECORDS-UNPLACED): such a unit has no record, and a launch from the records would leave it out.
++   PLACES: the library's file is kept, and another file of its name is written in an earlier root, then deps.edn names
++   another folder. MEASURED before (2026-12-27): both launches answered the old library's text from the kept launch.
++   It is a program and not a deftest because `vs test` runs a test with no host that starts processes."
++  (:require [clojure.string :as str]
++            [vs.host :as h]
++            [vs.main.fs :as fs]))
++
++(def pwd (System/getenv "PWD"))
++;; relative on purpose: `vs run` gives a program the working directory as its root
++(def dir (str "build/statement-records-" (System/currentTimeMillis)))
++(def bad (atom 0))
++
++(defn put! [f text]
++  (let [p (str dir "/" f)]
++    (when-not (and (fs/mkdirs (subs p 0 (str/last-index-of p "/"))) (fs/write-file p text))
++      (throw (ex-info (str "not written: " p) {})))))
++
++(defn launch! [what want]
++  (let [t0 (System/currentTimeMillis)
++        r (h/proc-run [(str pwd "/bin/vs") "run" "m.vs"] {:cwd (str pwd "/" dir) :in :null :out :capture :err :capture})
++        got (str/trim (:out r))
++        lost (filter (fn [l] (str/includes? l "RECORDS-UNPLACED")) (str/split-lines (:err r)))
++        ok (and (= 0 (:exit r)) (= want got) (empty? lost))]
++    (when-not ok (swap! bad inc))
++    (println (str (if ok "ok   " "FAIL ") what " · " (quot (- (System/currentTimeMillis) t0) 1000) " s"
++                  (if ok "" (str " · exit " (:exit r) " · `" got "`, expected `" want "` " (str/join " " lost)
++                                 (if (= 0 (:exit r)) "" (:err r))))))))
++
++(def head "(ns sx.a)\n(def log (atom []))\n(defn note \"adds\" [x] (swap! log conj x))\n")
++(defn lib [one do-form more tail]
++  (str "#vs/dialect \"clj\"\n" head one "\n" do-form "\n#?(:cljs (note :never))\n#?(:clj (note :clj))\n"
++       "(defmacro both [a b] `(do (note ~a) (note ~b)))\n" more "(both 5 6)\n" tail "\n"))
++(def do1 "(do (defn twice [x] (* 2 x)) (note (twice 1)) (note (twice 2)))")
++
++(put! "deps.edn" "{:paths [\"r1\" \"r2\"]}")
++(put! "m.vs" "(ns m (:require [sx.a :as a]))\n(println (pr-str @a/log))\n")
++(put! "r2/sx/a.vs" (lib "(note :one)" do1 "" "(note :last)"))
++(launch! "first run" "[:one 2 4 :clj 5 6 :last]")
++(launch! "again" "[:one 2 4 :clj 5 6 :last]")
++(put! "r2/sx/a.vs" (lib "(note :uno)" do1 "" "(note :last)"))
++(launch! "a statement edited" "[:uno 2 4 :clj 5 6 :last]")
++(put! "r2/sx/a.vs" (lib "(note :uno)" "(do (defn twice [x] (* 3 x)) (note (twice 1)) (note (twice 2)))" "" "(note :last)"))
++(launch! "a do edited" "[:uno 3 6 :clj 5 6 :last]")
++(put! "r2/sx/a.vs" (lib "(note :uno)" do1 "(note :new)\n" "(note :last)"))
++(launch! "a statement put between" "[:uno 2 4 :clj :new 5 6 :last]")
++(put! "r2/sx/a.vs" (lib "(note :uno)" do1 "" "(note :last) (note :end)"))
++(launch! "one taken out, one added at the end" "[:uno 2 4 :clj 5 6 :last :end]")
++(put! "r1/sx/a.vs" "(ns sx.a)\n(def log (atom [:earlier-root]))\n")
++(launch! "a file of the name in an earlier root" "[:earlier-root]")
++(put! "r3/sx/a.vs" "(ns sx.a)\n(def log (atom [:other-paths]))\n")
++(put! "deps.edn" "{:paths [\"r3\"]}")
++(launch! "deps.edn names another folder" "[:other-paths]")
++(fs/rm-rf dir)
++(println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad " launches)"))))
++(System/exit (if (= 0 @bad) 0 1))
+diff -ruN a/test/vs/launch_dirs_test.vs b/test/vs/launch_dirs_test.vs
+--- a/test/vs/launch_dirs_test.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/test/vs/launch_dirs_test.vs	2026-12-27 01:35:16.182253033 +0000
+@@ -0,0 +1,23 @@
++(ns launch-dirs-test
++  "The folders a kept launch checks (vs.main.run found-dirs): a file that would now be found before the one the launch
++   read is in one of them, whether its folder stood before or not."
++  (:require [clojure.test :refer [deftest is]]
++            [vs.main.fs :as fs]
++            [vs.main.run :as run]))
++
++(def dir "build/launch-dirs-test")
++(defn- at [& xs] (apply str dir xs))
++
++(deftest every-earlier-place-is-watched
++  (fs/rm-rf dir)
++  (doseq [d ["/p/lx" "/q/src" "/r/lx/deep" "/z"]] (fs/mkdirs (at d)))
++  (let [roots [(at "/p") (at "/q/src") (at "/gone") (at "/r") (at "/z")]
++        ds (set (run/found-dirs roots [(at "/p/m.vs") (at "/r/lx/a.vs") (at "/r/lx/deep/b.vs") "/else/c.vs"]))]
++    (is (contains? ds (at "/p")) "beside the program")
++    (is (contains? ds (at "/p/lx")) "an earlier root that has the folder")
++    (is (contains? ds (at "/q/src")) "one that has not: the nearest folder above it")
++    (is (contains? ds (at "/gone")) "a root that is not there")
++    (is (contains? ds (at "/r/lx/deep")) "the source's own")
++    (is (not (contains? ds (at "/z"))) "no root after the source's own")
++    (is (contains? ds "/else") "a source under no root"))
++  (fs/rm-rf dir))
+diff -ruN a/test/vs/statement_records_test.vs b/test/vs/statement_records_test.vs
+--- a/test/vs/statement_records_test.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/test/vs/statement_records_test.vs	2026-12-27 01:34:20.538565456 +0000
+@@ -0,0 +1,32 @@
++(ns statement-records-test
++  "Where the units of a file's load stand (vs.toolchain.records form-units): each under the reader form the session's Z
++   row names, and never by its root number. A record under another form's span outlives an edit of its own form and is
++   thrown away by an edit of that one; a unit under no form has no record, and a program loaded from its records then
++   skips a statement. The whole path is test/hosts/statement-records/driver.vs."
++  (:require [clojure.test :refer [deftest is testing]]
++            [vs.toolchain.records :as records]))
++
++;; (ns a) · (defn note …) and its Var's store · (note :one) · (do (defn twice …) (note 1) (note 2)) · #?(:cljs …) ·
++;; #?(:clj (note :clj)) · (both 5 6), a macro of two calls · (note :last)
++(def spans [[0 6] [7 30] [31 42] [43 90] [91 110] [111 130] [131 141] [142 154]])
++(def zrows [[0 1 0 6] [1 2 7 30] [3 1 30 30] [4 1 31 42] [5 2 90 90] [7 1 90 90] [8 1 90 90] [9 1 90 90] [10 1 111 130]
++            [11 1 141 141] [12 1 141 141] [13 1 142 154]])
++(def units [[0 nil nil nil] [1 "a/note" 7 30] [3 nil nil nil] [4 nil nil nil] [5 "a/twice" nil nil] [7 nil nil nil]
++            [8 nil nil nil] [9 nil nil nil] [10 nil nil nil] [11 nil nil nil] [12 nil nil nil] [13 nil nil nil]])
++
++(deftest every-unit-under-its-own-form
++  (let [at (records/form-units spans zrows units)]
++    (is (= (count units) (count at)))
++    (testing "[form, rank in it, the statement's number]"
++      (is (= [[0 0 0] [1 0 nil] [1 1 1] [2 0 2]
++              [3 0 nil] [3 1 3] [3 2 1000003] [3 3 2000003]
++              [5 0 5] [6 0 6] [6 1 1000006] [7 0 7]]
++             (mapv (fn [u] (vec (take 3 (get at (first u))))) units))))
++    (testing "the span is the whole reader form's"
++      (is (= [43 90] (vec (drop 3 (get at 7)))))
++      (is (= [142 154] (vec (drop 3 (get at 13))))))))
++
++(deftest a-unit-no-row-places-is-left-out
++  (is (nil? (get (records/form-units spans (vec (take 3 zrows)) units) 4)))
++  (is (= {} (records/form-units spans [] [[4 nil nil nil]])))
++  (is (= {} (records/form-units [] zrows [[4 nil nil nil]]))))

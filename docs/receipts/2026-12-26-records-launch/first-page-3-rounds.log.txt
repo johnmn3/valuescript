@@ -1,0 +1,70 @@
+2026-12-26 22:23:40 ET box: 4 cores
+JVM: 200 after 6020 ms, load 3.78 3.88 2.84
+list equal form equal save equal list2 equal 
+start t1: load 3.78 3.88 2.84
+FIRST PAGE 200 after 17516 ms
+first page: equal to the JVM's
+codes: equal
+list: equal
+form: equal
+save: equal
+list2: equal
+rc 143
+vs-embed-native: 1 record groups opened in 17817 us
+vs-mesh: calls bound: 783 program, 705 ready-made, 76 by name, 2 of a wrong count
+Starting up on port 8143
+Created database and addressbook table!
+Populated database with initial data!
+cohost.ring: listening on 127.0.0.1:8143
+vs-mesh: main: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: calls bound: 783 program, 705 ready-made, 76 by name, 2 of a wrong count
+vs-mesh: 10978 records installed (10978 from ready objects, 0 built or interpreted) on main 3013.5 ms
+vs-mesh: worker 1: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: worker 2: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: worker 3: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+JVM: 200 after 5393 ms, load 3.30 3.76 2.83
+list equal form equal save equal list2 equal 
+start t2: load 3.30 3.76 2.83
+FIRST PAGE 200 after 15418 ms
+first page: equal to the JVM's
+codes: equal
+list: equal
+form: equal
+save: equal
+list2: equal
+rc 143
+vs-embed-native: 1 record groups opened in 19908 us
+vs-mesh: calls bound: 783 program, 705 ready-made, 76 by name, 2 of a wrong count
+Starting up on port 8143
+Created database and addressbook table!
+Populated database with initial data!
+cohost.ring: listening on 127.0.0.1:8143
+vs-mesh: main: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: calls bound: 783 program, 705 ready-made, 76 by name, 2 of a wrong count
+vs-mesh: 10978 records installed (10978 from ready objects, 0 built or interpreted) on main 2981.3 ms
+vs-mesh: worker 1: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: worker 2: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: worker 3: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+JVM: 200 after 4913 ms, load 3.04 3.66 2.81
+list equal form equal save equal list2 equal 
+start t3: load 3.04 3.66 2.81
+FIRST PAGE 200 after 17710 ms
+first page: equal to the JVM's
+codes: equal
+list: equal
+form: equal
+save: equal
+list2: equal
+rc 143
+vs-embed-native: 1 record groups opened in 16844 us
+vs-mesh: calls bound: 783 program, 705 ready-made, 76 by name, 2 of a wrong count
+Starting up on port 8143
+Created database and addressbook table!
+Populated database with initial data!
+cohost.ring: listening on 127.0.0.1:8143
+vs-mesh: main: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: calls bound: 783 program, 705 ready-made, 76 by name, 2 of a wrong count
+vs-mesh: 10978 records installed (10978 from ready objects, 0 built or interpreted) on main 3107.8 ms
+vs-mesh: worker 1: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: worker 3: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies
+vs-mesh: worker 2: cannot start: record java.security.SecureRandom/-next-int-bounded: 5 imports nothing supplies

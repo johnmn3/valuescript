@@ -210,3 +210,17 @@ the same source on all three (`vs run`, `VS_CORE=vs vs run`, `java clojure.main`
 
 `seq` of a four-item vector costs 9 µs on both cores, and what walks a sequence (`map`, `for`, `iterate`, `into`,
 `group-by`) follows it. `apply`, `re-find` and `sort` are slow on the default core alone.
+
+## usermanager from its stored records (2026-12-26, evening ET)
+
+Same box, same program, every record on disk, process start to first page, pages equal to the JVM's in every run. The
+records figure is a private runner's with every native object built beforehand, not yet a `vs run`; it is the measured
+reason to write that path into `vs run`.
+
+| | first page |
+| --- | --- |
+| `vs run` today (link and boot gone) | 1,190.5 s |
+| from records, private runner, 3 rounds | 17.5 / 15.4 / 17.7 s |
+| JVM, in turn with it | 6.0 / 5.4 / 4.9 s |
+
+Goal 2 (as fast as the JVM) is not met. Rows, logs and patches: `docs/receipts/2026-12-26-records-launch/README.md`.
