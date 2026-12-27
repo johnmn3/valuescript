@@ -425,7 +425,11 @@
      :marks (vec (sort (distinct (mapcat (fn [x] (map :name (filter fact? (defs-of ix x)))) marks))))
      :facts (into {} (keep (fn [[i want]]
                              (let [fs (:forms (forms i)) nsf (first (filter (fn [f] (ns-form? (:text f))) fs))
-                                   given (when nsf (filter (fn [f] (and (contains? want (:dig f)) (> (:root f) (:root nsf)))) fs))]
+                                   after? (fn [f] (> (:root f) (:root nsf)))
+                                   given (when (and nsf (some (fn [f] (and (contains? want (:dig f)) (after? f))) fs))
+                                           ;; with the file's declares: a type's form is no definition the cache answers, it is
+                                           ;; compiled here, and names what the file defines after it
+                                           (filter (fn [f] (and (or (contains? want (:dig f)) (re-find #"^\(\s*declare\s" (:text f))) (after? f))) fs))]
                                (when (seq given)
                                  [i [(source (:text nsf) (map :text (filter (fn [f] (value-form? (:text f))) given)))
                                      (source (:text nsf)
