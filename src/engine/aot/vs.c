@@ -2400,6 +2400,8 @@ static int tier_built(const char *f, const char *head) {
  * the first's lock and then finds its entry — and no edit to a file the compile reads (COMPILE_READS). Where no entry
  * can be built (no objects, such an edit, the cap refused, three failures) the line runs interpreted and TIER_WHY says
  * why. 1 when this commit's entry was built. */
+static int no_compiler(const char *outd);
+#define NO_COMPILER "no wasmtime on this machine's PATH, and the C compiler runs on it. Install wasmtime 45.0.1 (https://wasmtime.dev)"
 static int tier_build(int argc, char **argv, const char *head, const char *self_aot) {
   char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[160], glock[PATH_MAX + 224], self[PATH_MAX + 32],
        objs[PATH_MAX + 64];
@@ -2409,6 +2411,9 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
   int retry = re && !strcmp(re, "1");
   char emitter[1000], sig[17];
   if ((x && !strcmp(x, "0")) || !self_aot || !*self_aot) return 0;   /* the caller's own switch: nothing to say */
+  char outd[PATH_MAX + 8];
+  snprintf(outd, sizeof outd, "%s/out", self_aot);
+  if (no_compiler(outd)) { LINE_WHY[0] = 0; tier_why(NO_COMPILER ", and they are compiled at the next run"); return 0; }
   if (!*head) { tier_why("%s is not a git checkout with a commit, and compiled code is kept by commit", ROOT); return 0; }
   if (!tier_host_dir(self_aot, objs, sizeof objs) && !(x && !strcmp(x, "1"))) {   /* no pack objects: no system compile */
     tier_why("this engine has no pack objects (%s), so compiling them would compile the whole core. `vs upgrade` installs the pack", objs);
@@ -2917,23 +2922,37 @@ static int prepare_step(const char *self, char *const av[], const char *in, cons
  * C, disp-1207/c-first-run) until it moved here with the rest of the launcher's work. */
 #define PREP_E 1      /* the -e evaluator: stamp out/prepared */
 #define PREP_REPL 2   /* the REPL's entry and start image: stamp out/prepared-repl */
+static void step_broken(int sig) { (void) sig; }
+/* no C compiler can run here: none is precompiled for this install, and clang's module needs wasmtime (cc-wasm-boot --ready 4) */
+static int no_compiler(const char *outd) {
+  char aot[PATH_MAX + 32], boot[PATH_MAX + 32];
+  snprintf(aot, sizeof aot, "%s/vs-aot", outd);
+  snprintf(boot, sizeof boot, "%s/cc-wasm-boot", outd);
+  char *av[] = {aot, "--cc-ready", 0}, *bv[] = {boot, "--ready", 0};
+  const char *set[] = {0};
+  return access(boot, X_OK) == 0 && prepare_step(aot, av, 0, set) != 0 && prepare_step(boot, bv, 0, set) == 4;
+}
 static void prepare(const char *outd, int what) {
   char self[PATH_MAX + 16], stamp[PATH_MAX + 32], rstamp[PATH_MAX + 32];
   snprintf(self, sizeof self, "%s/vs", outd);
   snprintf(stamp, sizeof stamp, "%s/prepared", outd);
   snprintf(rstamp, sizeof rstamp, "%s/prepared-repl", outd);
-  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0), k = 0, cc = 1;
+  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0), k = 0, cc = 0;   /* cc: 0 nothing to do, 1 fetched, 3 compiled here */
   char boot[PATH_MAX + 32], aot[PATH_MAX + 32];
   snprintf(boot, sizeof boot, "%s/cc-wasm-boot", outd);
   snprintf(aot, sizeof aot, "%s/vs-aot", outd);
   if ((what & PREP_E) && access(boot, X_OK) == 0) {
     char *av[] = {aot, "--cc-ready", 0}, *bv[] = {boot, "--ready", 0};
     const char *set[] = {0};
-    cc = prepare_step(aot, av, 0, set) == 0 || prepare_step(boot, bv, 0, set) != 1;   /* 3: nothing to fetch for this host */
-    n += !cc;
+    if (prepare_step(aot, av, 0, set) != 0) cc = prepare_step(boot, bv, 0, set);
+    /* 3: there is no precompiled one (pin.h CC_WASM_KIT_COMMIT "none"), so clang is compiled on this machine, about a minute.
+     * `vs upgrade` does it: the one command that is waited for, and whose end leaves every other at full speed. A first
+     * launch does not: its line may define nothing, and a line that does says that it waits (vs-unit.c). */
+    if (cc != 1 && !(cc == 3 && what == (PREP_E | PREP_REPL))) cc = 0;
+    n += cc != 0;
   }
   if (what == PREP_REPL) fprintf(stderr, "vs: preparing the REPL (once per install or upgrade; nothing is compiled)\n");
-  else fprintf(stderr, "vs: preparing this install (once per install or upgrade; nothing is compiled)\n");
+  else fprintf(stderr, "vs: preparing this install (once per install or upgrade%s)\n", cc == 3 ? "" : "; nothing is compiled");
   const char *es = getenv("VS_E_SNAP");
   if ((what & PREP_E) && (!es || strcmp(es, "0") != 0)) {
     time_t t0 = time(0);
@@ -2942,17 +2961,6 @@ static void prepare(const char *outd, int what) {
     const char *set[] = {"VS_E_SNAP_SYNC=1", "VS_E_TIER=0", 0};
     prepare_step(self, av, 0, set);
     fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t0));
-  }
-  if (!cc) {
-    /* THE C COMPILER, precompiled, fetched here (cc-wasm-boot.c THE KIT): left to the first new function, that function
-     * waited for it (MEASURED 2026-12-25: 78 s, clang fetched and compiled twice). A failed fetch is not the install's
-     * failure: the first new function gets it, and says so. */
-    time_t t0 = time(0);
-    fprintf(stderr, "vs:   %d/%d the C compiler a new function is compiled with (one download) ... ", ++k, n);
-    char *av[] = {boot, "--prepare", 0};
-    const char *set[] = {0};
-    int ok = prepare_step(boot, av, 0, set) == 0;
-    fprintf(stderr, "%s (%ld s)\n", ok ? "done" : "NOT done: the first new function waits for it", (long) (time(0) - t0));
   }
   if (what & PREP_E) put_file(stamp, "");
   if (what & PREP_REPL) {
@@ -2964,6 +2972,21 @@ static void prepare(const char *outd, int what) {
     prepare_step(self, av, ":exit\n", set);
     fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t1));
     put_file(rstamp, "");
+  }
+  if (cc) {
+    /* THE C COMPILER (cc-wasm-boot.c THE KIT; without one, clang's module compiled here): left to the first new function, that
+     * function waited for it (MEASURED 2026-12-25: 78 s, clang fetched and compiled twice). It is the last step, with every
+     * stamp written: broken off (^C ends the step, not the upgrade) or failed, the install is whole, and the first new function
+     * does it and says so. */
+    time_t t0 = time(0);
+    fprintf(stderr, "vs:   %d/%d the C compiler a new function is compiled with (%s) ... ", ++k, n,
+            cc == 3 ? "compiled here, once on this machine: a minute or more" : "one download");
+    char *av[] = {boot, cc == 3 ? "--version" : "--prepare", 0};   /* a run of it fetches it and compiles it */
+    const char *set[] = {0};
+    void (*was)(int) = signal(SIGINT, step_broken);   /* a handler, not SIG_IGN: the step's own program starts with the default */
+    int ok = prepare_step(boot, av, 0, set) == 0;
+    signal(SIGINT, was);
+    fprintf(stderr, "%s (%ld s)\n", ok ? "done" : "NOT done: the first new function does it, and waits for it", (long) (time(0) - t0));
   }
 }
 
@@ -3032,7 +3055,8 @@ static char **upgrade(const char *root, const char *outd, int *argc, char **argv
     if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) exit(r != 0 ? 71 : WIFEXITED(st) ? WEXITSTATUS(st) : 1);
   }
   prepare(outd, PREP_E | PREP_REPL);
-  fprintf(stderr, "vs: upgrade complete: every `vs` command is ready\n");
+  if (no_compiler(outd)) fprintf(stderr, "vs: upgrade complete, but a function you define in `vs -e` runs interpreted, which is slow: " NO_COMPILER ", and it is compiled\n");
+  else fprintf(stderr, "vs: upgrade complete: every `vs` command is ready\n");
   if (*argc <= 2) exit(0);
   argv[1] = argv[0];
   *argc -= 1;

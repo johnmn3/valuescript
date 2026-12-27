@@ -15,7 +15,8 @@
  * so it cannot recurse.
  *
  *   cc-wasm-boot --ready           0: a compile starts at once; 1: THE KIT is to be fetched first; 3: clang is to be compiled
- *                                  here first (no kit for this host, or one it refused). Nothing is started
+ *                                  here first (no kit published, none for this host, or one it refused); 4: neither can be
+ *                                  (3, and no wasmtime to compile it with). Nothing is started
  *   cc-wasm-boot --prepare         for an install: THE KIT fetched and tried when --ready says 1, clang never compiled. The
  *                                  same exits, 1 a fetch that failed
  */
@@ -195,11 +196,13 @@ out:
   fetch_unlock(dir);
   return ok;
 }
+/* a kit is published: pin.h's commit is neither "none" nor the empty one no push to main passes with (check-pin.sh) */
+static int kit_published(void) { const char *c = CC_WASM_KIT_COMMIT; return *c && strcmp(c, "none") != 0; }
 /* 1: the kit serves (KIT is its directory). `fetch`: fetched and tried when it is not here */
 static int kit_init(const char *dir, int fetch) {
   const char *nf = getenv("VS_CC_WASM_NO_FETCH"), *url = getenv("VS_CC_WASM_URL");
   char ok[PATH_MAX + 8], no[PATH_MAX + 8], bin[PATH_MAX + 16], mod[PATH_MAX + 16];
-  if (precompiled_off() || (!*CC_WASM_KIT_COMMIT && !(url && *url))) return 0;
+  if (precompiled_off() || (!kit_published() && !(url && *url))) return 0;
   snprintf(KIT, sizeof KIT, "%s/" CC_WASM_KIT "-%.16s", dir, CC_WASM_KIT_ZST_SHA256);
   snprintf(ok, sizeof ok, "%s.ok", KIT);
   snprintf(no, sizeof no, "%s.no", KIT);
@@ -239,6 +242,10 @@ static int module_init(void) {
     char dir[PATH_MAX - 64];
     if (x && *x) snprintf(dir, sizeof dir, "%s/vs/cc-wasm", x);
     else snprintf(dir, sizeof dir, "%s/.cache/vs/cc-wasm", hm && *hm ? hm : "");
+    /* clang sees the disk through WASI, which follows no link to an absolute name: with this directory such a link, it did not
+     * find its own stddef.h (2026-12-26). So it is told the place itself */
+    char at[PATH_MAX];
+    if (realpath(dir, at) && strlen(at) < sizeof dir) memcpy(dir, at, strlen(at) + 1);
     snprintf(MODULE, sizeof MODULE, "%s/" CC_WASM_PIN_MOD, dir);
     if (kit_init(dir, 0) || (!cwasm_init(0) && (!READY_ONLY || KIT_ONLY) && kit_init(dir, 1))) return kit_use();
     if (access(MODULE, F_OK) != 0) {
@@ -475,7 +482,8 @@ int main(int argc, char **argv) {
   if (argc == 2 && (!strcmp(argv[1], "--ready") || !strcmp(argv[1], "--prepare"))) {
     READY_ONLY = 1;
     KIT_ONLY = argv[1][2] == 'p';
-    return module_init() && CWASM[0] ? 0 : KIT_WANTED ? 1 : 3;
+    char w[PATH_MAX];
+    return module_init() && CWASM[0] ? 0 : KIT_WANTED ? 1 : which(wasmtime_bin(), w, sizeof w) ? 3 : 4;
   }
   if (!module_init()) return 69;
   for (int i = 1; i < argc; i++)

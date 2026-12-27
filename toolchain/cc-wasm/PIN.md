@@ -108,20 +108,38 @@ what a machine does with it, and with one it cannot run.
 | `resource/`, `bin/` | clang's headers (resource.tar above); the linkers' names, empty files `clang -###` looks for |
 | `licenses/` | the notices (toolchain/cc-wasm/licenses) |
 
-@@NUMBERS@@
+The two hosts' archives (made 2026-12-26 on a Linux x86_64 machine; the Mac's was not run here). A host with zstd fetches the
+zst, one without the xz (a stock Mac's tar reads it):
+
+| Archive | Bytes | Unpacked | sha256 |
+|---|---|---|---|
+| `clang-kit-linux-x86_64.tar.zst` | 54,984,038 | 246 MB | `f4ede08f5791c8cbe38a941821a415f9e47d555424dd4c50f08e7420dbd0d49a` |
+| `clang-kit-linux-x86_64.tar.xz` | 48,780,040 | 246 MB | `6a7d1283f943f02f4f8129389d1d74638835cc02c090ce37f1423a8f45744753` |
+| `clang-kit-darwin-aarch64.tar.zst` | 51,794,178 | 238 MB | `cd413c705e641d8df6d0ecc711f1c8b82a65be4f65c60d8d8a363530a46bc8ee` |
+| `clang-kit-darwin-aarch64.tar.xz` | 42,601,068 | 238 MB | `c76f8669e781b2ddedcf0d6d0051686eecb2aa0ef80aa756ae3735d9dd55336c` |
 
 Making one (any machine makes both; wasmtime 45.0.1, zstd and xz on PATH), from the repository's root:
 
-    vs run toolchain/cc-wasm/kit.vs linux-x86_64 llvm-x86_64-o2.wasm resource wasmtime-v45.0.1-x86_64-linux/wasmtime-min out
-    vs run toolchain/cc-wasm/kit.vs darwin-aarch64 llvm-aarch64-o2.wasm resource wasmtime-v45.0.1-aarch64-macos/wasmtime-min out
+    bin/vs compile toolchain/cc-wasm/kit.vs -o kit.wasm
+    kit() { src/engine/aot/out/vs-aot --host --inherit-env --dir "$PWD::/" kit.wasm "$@"; }
+    kit linux-x86_64 llvm-x86_64-o2.wasm resource wasmtime-v45.0.1-x86_64-linux/wasmtime-min out
+    kit darwin-aarch64 llvm-aarch64-o2.wasm resource wasmtime-v45.0.1-aarch64-macos/wasmtime-min out
+
+(`vs run` serves a program no processes, and this one starts wasmtime, tar, zstd and xz.)
 
 It prints pin.h's lines. The runners are out of the release's archives, https://github.com/bytecodealliance/wasmtime/releases/tag/v45.0.1:
 `wasmtime-v45.0.1-x86_64-linux.tar.xz` sha256 `98c697660f052bffe5e56a8f60d1bfc6b113e25c47b58722e65dee6987e68f37`, `wasmtime-v45.0.1-aarch64-macos.tar.xz` sha256 `77eca420f70b5de25e8542bddc5b9328fd35f5f0e868939e1543ea1848f28b4a`.
 
 Publishing: the four archives go to the branch `r8-artifacts/llvm-wasm`, beside the modules; that commit's id goes into pin.h
 `CC_WASM_KIT_COMMIT`. This comes before the engine packs are built: pin.h is inside their source key, and cc-wasm-boot in a
-pack is compiled with it. `check-pin.sh` refuses a kit that is not published or is of another module than the one pinned.
+pack is compiled with it. `check-pin.sh` fetches the four files from that commit (once per clone) and refuses a push when
+one is missing or has another digest, or when the kit is of another module than the one pinned.
 The kit is keyed by its own digest and not by the release's: an upgrade with the same clang fetches nothing.
+
+A release without published kits says so: `CC_WASM_KIT_COMMIT "none"`, never an empty field. Then every machine fetches the
+module and compiles it once, with the wasmtime on its PATH: `vs upgrade` does it as a step of its own, and on a fresh clone the
+first new function does, with one line on stderr before it starts (a 20 MB download and 39 s of compiling, on 4 cores with
+nothing else running). A machine with no wasmtime cannot, and its new functions run interpreted; a kit brings its own.
 
 A new clang, or a new wasmtime (toolchain/pins.tsv), is a new kit.
 

@@ -18,6 +18,19 @@
     (is (= 2 (count of)) "linux-x86_64 and darwin-aarch64")
     (is (every? modules of) "a kit is precompiled from a module this file pins")))
 
+;; A release may go out with no kit published, and then says so: "none". Empty is neither, and check-pin.sh refuses it.
+(deftest a-pin-names-a-commit-or-says-none
+  (let [[_ commit] (re-find #"#define CC_WASM_KIT_COMMIT \"([^\"]*)\"" pin)]
+    (is (re-matches #"none|[0-9a-f]{40}" (str commit)))
+    (when (and (= "none" commit) (fs/file? boot))
+      (let [d (str (fs/temp-dir (or (System/getenv "TMPDIR") "/tmp") "vs-cc-none"))
+            env {"XDG_CACHE_HOME" d "VS_CC_WASM_URL" nil}]
+        (is (= [4 ""] (ask (assoc env "WASMTIME_BIN" "/nowhere/wasmtime") "--ready")) "nothing here compiles clang, and nothing is fetched")
+        (is (= [4 ""] (ask (assoc env "WASMTIME_BIN" "/nowhere/wasmtime") "--prepare")))
+        (is (= [3 ""] (ask (assoc env "WASMTIME_BIN" (fs/absolute boot)) "--ready")) "a program to compile it with: here, once")
+        (is (= [] (vec (or (fs/list-names (str d "/vs/cc-wasm")) []))) "asked, not done")
+        (h/proc-run ["rmdir" d] {})))))
+
 (deftest other-bytes-are-refused
   (if-not (fs/file? boot)
     (is true "no engine in this tree: nothing to run")
@@ -27,7 +40,7 @@
           kits (fn [] (vec (filter (fn [n] (str/starts-with? n "clang-kit")) (or (fs/list-names (str cache "/vs/cc-wasm")) []))))]
       (h/proc-run ["mkdir" "-p" url] {})
       (let [[ready] (ask env "--ready")]
-        (if (= 3 ready)
+        (if (#{3 4} ready)
           (is true "no kit for this host: clang is compiled here")
           (do
             (is (= 1 ready) "to be fetched")
@@ -39,4 +52,4 @@
             (is (= [] (kits)) "nothing of it is left")
             (is (= 1 (first (ask env "--ready"))))
             (testing "with fetching forbidden there is nothing to wait for"
-              (is (= 3 (first (ask (assoc env "VS_CC_WASM_NO_FETCH" "1") "--prepare")))))))))))
+              (is (#{3 4} (first (ask (assoc env "VS_CC_WASM_NO_FETCH" "1") "--prepare")))))))))))

@@ -157,9 +157,30 @@ done <<< "$fs"
 # file pins; a clang moved without its kit would leave every install running the old one.
 ccpin=$(git show "$rev:toolchain/cc-wasm/pin.h" 2>/dev/null || true)
 ccval() { sed -n "s/^#define $1 \"\([^\"]*\)\".*/\1/p" <<< "$ccpin"; }
+kit_file() { # <name>: the published file, to stdout
+  curl -fsSL --retry 3 "https://raw.githubusercontent.com/$(ccval CC_WASM_PIN_REPO)/$kit/$1" 2>/dev/null ||
+    gh api -H "Accept: application/vnd.github.raw" "/repos/$(ccval CC_WASM_PIN_REPO)/contents/$1?ref=$kit" 2>/dev/null
+}
+kits_there() { # each host's zst and xz, in its parts, has the digest pinned for it (~200 MB, so once per clone and pin: $seen)
+  local k ext parts sha i got seen
+  seen=$(git rev-parse --path-format=absolute --git-common-dir)/vs-kits-seen
+  while read -r k ext parts sha; do
+    [ -n "$k" ] || continue
+    if grep -qxs "$kit $k $ext $parts $sha" "$seen"; then continue; fi
+    if [ "$parts" = 1 ]; then got=$(kit_file "$k.tar.$ext" | sha256_of)
+    else got=$(for ((i = 1; i <= parts; i++)); do kit_file "$k-p${i}of$parts.tar.$ext"; done | sha256_of); fi
+    if [ "$got" != "$sha" ]; then echo "check-pin: the C compiler's kit $k.tar.$ext is not at commit $kit with the pinned digest (${sha:0:16}, found ${got:0:16}): publish the archives, then pin their commit, or pin \"none\"" >&2; return 1; fi
+    echo "$kit $k $ext $parts $sha" >> "$seen"
+  done <<< "$(awk '$2=="CC_WASM_KIT"{k=$3} $2~/^CC_WASM_KIT_(ZST|XZ)_SHA256$/{s=$3} $2~/^CC_WASM_KIT_(ZST|XZ)_PARTS$/{print k, ($2~/ZST/ ? "zst" : "xz"), $3, s}' <<< "$ccpin" | tr -d '"')"
+}
 for of in $(ccval CC_WASM_KIT_OF); do
   ccval CC_WASM_PIN_SHA256 | grep -qx "$of" || { echo "check-pin: a C compiler kit is made from another clang module (${of:0:16}) than $rev pins: make it again (toolchain/cc-wasm/kit.vs), publish it, then pin it" >&2; bad=1; }
-  [ -n "$(ccval CC_WASM_KIT_COMMIT)" ] || { echo "check-pin: the C compiler's kits are pinned by digest and not published (CC_WASM_KIT_COMMIT is empty): a new function's first run would compile clang" >&2; bad=1; }
 done
+if grep -q '^#define CC_WASM_KIT_COMMIT' <<< "$ccpin"; then
+  kit=$(ccval CC_WASM_KIT_COMMIT)
+  if [ "$kit" = none ]; then echo "check-pin: no C compiler kit is published (CC_WASM_KIT_COMMIT \"none\"): each machine compiles clang once, at its upgrade or its first new function"
+  elif [[ "$kit" =~ ^[0-9a-f]{40}$ ]]; then kits_there || bad=1
+  else echo "check-pin: CC_WASM_KIT_COMMIT is \"$kit\": it is the full commit that holds the C compiler's kits, or the word none, said on purpose" >&2; bad=1; fi
+fi
 if [ "$bad" = 0 ]; then echo "check-pin: $n pinned hosts, every pack of $rev's sources ($key) and engine sources ($ekey), front seed current -> OK"; fi
 exit "$bad"
