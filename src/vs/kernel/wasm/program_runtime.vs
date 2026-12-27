@@ -19816,7 +19816,7 @@
          (wasm/if v (runtime/runtime_unbox_i32 v) 0)))
      ;; $formtext [ns src from to]: the form now compiled is the text src[from, to) read in namespace ns; from = to: a form with
      ;; no text of its own (a macro's, a do's), one more of the last text's
-     (wasm/defn formtext {:return :none} [ns src from to]
+     (wasm/defn formtext [ns src from to]
        (wasm/let [h 0 i 0 n 0]
          (wasm/if (wasm/= from to)
            (wasm/set! h (wasm/* (wasm/bit-xor (form_digest) 1) 16777619))
@@ -19838,7 +19838,8 @@
                  (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ src i) :offset 24)) 16777619))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l)))))
-         (wasm/drop (vars/vr-set (lx_intern 979658241 0 4) (cbox_i32 (wasm/if h h 1))))))
+         (wasm/drop (vars/vr-set (lx_intern 979658241 0 4) (cbox_i32 (wasm/if h h 1))))
+         0))
      (wasm/defn- lf_hex [f]
        (wasm/let [b 0 i 0 nib 0]
          (wasm/set! b (alloc_sized 24))
