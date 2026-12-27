@@ -964,6 +964,22 @@ static uint32_t strhash(const char *s) {
   return h;
 }
 
+/* an object's module from its descriptor (one shared object may hold many: the records' libraries) */
+static module *module_of(const char *path, void *so, const vsmod_desc *d) {
+  if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
+  module *m = calloc(1, sizeof *m);
+  m->path = path;
+  m->so = so;
+  m->d = d;
+  m->hcap = 16;
+  while (m->hcap < 2 * d->nexports + 2) m->hcap <<= 1;
+  m->hx = calloc(m->hcap, sizeof *m->hx);
+  for (uint32_t k = 0; k < d->nexports; k++)
+    for (uint32_t h = strhash(d->exports[k].name) & (m->hcap - 1);; h = (h + 1) & (m->hcap - 1))
+      if (!m->hx[h]) { m->hx[h] = k + 1; break; }
+  return m;
+}
+
 #ifdef VS_LOAD_LINKED
 /* THE LINKED LOADER (docs/release/DISTRIBUTION.md, R4): this file compiled with -DVS_LOAD_LINKED and linked with one
  * module's objects (vs-aot --objects) is that program as one executable — no dlopen, the module's vsmod_describe
@@ -980,19 +996,7 @@ static module *module_open(const char *path) {
   vsmod_describe_fn describe = (vsmod_describe_fn) dlsym(so, "vsmod_describe");
   if (!describe) { refused("%s exports no vsmod_describe", path); return 0; }
 #endif
-  const vsmod_desc *d = describe();
-  if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
-  module *m = calloc(1, sizeof *m);
-  m->path = path;
-  m->so = so;
-  m->d = d;
-  m->hcap = 16;
-  while (m->hcap < 2 * d->nexports + 2) m->hcap <<= 1;
-  m->hx = calloc(m->hcap, sizeof *m->hx);
-  for (uint32_t k = 0; k < d->nexports; k++)
-    for (uint32_t h = strhash(d->exports[k].name) & (m->hcap - 1);; h = (h + 1) & (m->hcap - 1))
-      if (!m->hx[h]) { m->hx[h] = k + 1; break; }
-  return m;
+  return module_of(path, so, describe());
 }
 
 static const vsmod_export *export_find(const module *m, const char *name) {

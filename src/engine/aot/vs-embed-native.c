@@ -115,6 +115,7 @@ __attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what
  * for the first time runs at once from its IR, and its native object is built in the background when it gets hot */
 #define VS_INTERP_LIB
 #include "vs-interp.c"
+#include "vs-lift.h"                      /* a record's module with its leaf addresses open: what its native code is keyed by */
 
 /* ── rows ──────────────────────────────────────────────────────────────────────────────────────────────────── */
 static pthread_mutex_t out_mu = PTHREAD_MUTEX_INITIALIZER;
@@ -266,6 +267,7 @@ static int libjvm_path(char *out, size_t cap) {
   free(rp);
   return access(out, R_OK) == 0;
 }
+static void layer_open(void);
 static void toolchain_init(const char *self) {
   {
     ssize_t k = vs_self_exe(self_dir, sizeof self_dir);
@@ -306,7 +308,7 @@ static void toolchain_init(const char *self) {
   FILE *jf = fopen(jarp, "r");
   int have = jf && fgets(jar, sizeof jar, jf) && access(modcd, R_OK) == 0 && libjvm_path(jvm, sizeof jvm);
   if (jf) fclose(jf);
-  if (!have) { rec_tier_interp = 0; return; }
+  if (!have) { rec_tier_interp = 0; layer_open(); return; }
   jar[strcspn(jar, "\r\n")] = 0;
   snprintf(cp, sizeof cp, "%s/modc" VS_CP_SEP "%s", self_dir, jar);
   int pin[2], pout[2];
@@ -326,6 +328,7 @@ static void toolchain_init(const char *self) {
   close(pout[1]);
   emitd_in = fdopen(pin[1], "w");
   emitd_out = fdopen(pout[0], "r");
+  layer_open();
 }
 
 /* A record's native build, in two halves so a request's records compile side by side: the begin hashes the bytes
@@ -333,7 +336,7 @@ static void toolchain_init(const char *self) {
  * resident emitter and starts cc; the end waits for cc and publishes <cache>/<key>/<host>.<recipe8>/module.so — the
  * object vs-aot would build and find — by one rename. (The C is one file here, split 8 in vs-aot: the object's
  * behaviour is the same; the universal C directory <key>/c is vs-aot's alone.) Times in ns. */
-typedef struct { long long emit_ns, cc_ns; int hit; char sha[65]; } build_t;
+typedef struct { long long emit_ns, cc_ns; int hit; char sha[65]; const vsmod_desc *lib; } build_t;   /* lib: found in the pack's library */
 typedef struct {
   build_t bt;
   char so[4500], tmp[4400], dir[4400], tso[4500];
@@ -341,6 +344,36 @@ typedef struct {
   long long t_cc;
   char *why;
 } bjob_t;
+/* THE PACK'S LIBRARY FOR THIS SESSION: the native code of VS's own layer (valuescript-run.stream), one shared object,
+ * <aot>/prebuilt/session/<HOST>/<the stream's key>.so, a descriptor a module, vsmod_describe_<its sha's first 16> — the module
+ * with its leaf addresses open (vs-lift.h), so any session's copy of it is found. A pack whose stream has no library here is the
+ * pack's defect, and is said so: what it lacks would be compiled at the user's launch. */
+static void *layer_so;
+static char layer_path[8400];
+static void layer_open(void) {
+  char p[4400], key[64] = "", host[160];
+  snprintf(p, sizeof p, "%s/../../vs/kernel/wasm/valuescript-run.stream/key", aot_dir);
+  FILE *f = fopen(p, "r");
+  if (!f) return;
+  if (!fgets(key, sizeof key, f)) key[0] = 0;
+  fclose(f);
+  key[strcspn(key, "\r\n")] = 0;
+  snprintf(host, sizeof host, "%s", hostrecipe);
+  char *dot = strrchr(host, '.');
+  if (dot) *dot = 0;
+  snprintf(layer_path, sizeof layer_path, "%s/prebuilt/session/%s/%s.so", aot_dir, host, key);
+  layer_so = dlopen(layer_path, RTLD_LAZY | RTLD_LOCAL);
+  if (!layer_so && !emitd_in)
+    fprintf(stderr, "vs-embed-native: a defect of this engine pack: it has no native code of VS's own Java layer (%s), which is compiled now\n",
+            layer_path);
+}
+static const vsmod_desc *layer_find(const char *sha) {
+  char sym[48];
+  if (!layer_so) return NULL;
+  snprintf(sym, sizeof sym, "vsmod_describe_%.16s", sha);
+  vsmod_describe_fn f = (vsmod_describe_fn) dlsym(layer_so, sym);
+  return f ? f() : NULL;
+}
 /* the key alone: the bytes' sha, the object's place, whether it is there */
 static void rb_key(const uint8_t *b, size_t n, bjob_t *j, char key[65]) {
   sha256_t s;
@@ -355,7 +388,9 @@ static void rb_key(const uint8_t *b, size_t n, bjob_t *j, char key[65]) {
   sha_hex(&s, key);
   snprintf(j->dir, sizeof j->dir, "%s/%s/%s", cache_dir, key, hostrecipe);
   snprintf(j->so, sizeof j->so, "%s/module.so", j->dir);
-  j->bt.hit = access(j->so, R_OK) == 0;
+  j->bt.lib = layer_find(j->bt.sha);
+  if (j->bt.lib) snprintf(j->so, sizeof j->so, "%s", layer_path);
+  j->bt.hit = j->bt.lib || access(j->so, R_OK) == 0;
 }
 static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   char key[65], in[4500], cfile[4500];
@@ -977,6 +1012,8 @@ typedef struct {
   imod *im0;
   uint8_t *ir, *wasm;
   size_t irn, wasmn;
+  uint64_t *open;              /* the leaf addresses its module had as constants (vs-lift.h), its imports k.<n>; never written again */
+  int nopen;
 } rec_t;
 static rec_t recs[MAXREC];
 static int nrecs;
@@ -1144,19 +1181,30 @@ static int rec_add(int k, const char *path, const uint8_t *b, size_t n, int kern
   char so[4500];
   build_t bt;
   long long t0 = now_ns();
+  int32_t *vals = NULL;
+  int nv = 0;
+  size_t ln = 0;
+  uint8_t *lb = kernel ? NULL : vs_lift(b, n, &ln, &vals, &nv);
+  if (!lb) { nv = 0; ln = n; }
+  const uint8_t *cb = lb ? lb : b;   /* what is built, and looked for */
   if (rec_tier_interp) {
     bjob_t j;
     char key[65];
-    rb_key(b, n, &j, key);
+    rb_key(cb, ln, &j, key);
     if (!j.bt.hit) {
+      if (lb) rb_key(b, n, &j, key);   /* its IR is the file's own: the constants stand in it */
       int i = rec_add_interp(k, path, b, n, kernel, &j.bt, t0, why, key);
-      if (i != -2) return i;
+      if (i != -2) { free(lb); free(vals); return i; }
     }
   }
-  char *w = rec_build(b, n, so, sizeof so, &bt);
+  char *w = rec_build(cb, ln, so, sizeof so, &bt);
+  free(lb);
+  uint64_t *open = nv ? zalloc((size_t) nv, sizeof *open) : NULL;
+  for (int i = 0; i < nv; i++) slot_set_i32(&open[i], vals[i]);
+  free(vals);
   if (w) { *why = w; return -1; }
   long long t1 = now_ns();
-  module *m = module_open(strdup(so));
+  module *m = bt.lib ? module_of(layer_path, layer_so, bt.lib) : module_open(strdup(so));
   long long t2 = now_ns();
   if (!m) { *why = strdup("dlopen"); return -1; }
   int np;
@@ -1165,6 +1213,8 @@ static int rec_add(int k, const char *path, const uint8_t *b, size_t n, int kern
   if (nrecs == MAXREC) { pthread_mutex_unlock(&rec_mu); *why = strdup("too-many-records"); return -1; }
   int i = nrecs++;
   recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1};
+  recs[i].open = open;
+  recs[i].nopen = nv;
   pthread_mutex_unlock(&rec_mu);
   build_note(k, n, &recs[i]);
   return i;
@@ -1202,7 +1252,13 @@ static void prebuild(const int *ks, int cnt) {
     size_t n = 0;
     uint8_t *b = read_file(path, &n);
     if (!b) continue;                          /* the load names it */
-    rb_begin(b, n, &jobs[nj]);
+    int32_t *vals;
+    int nv;
+    size_t ln;
+    uint8_t *lb = vs_lift(b, n, &ln, &vals, &nv);
+    rb_begin(lb ? lb : b, lb ? ln : n, &jobs[nj]);
+    free(lb);
+    free(vals);
     free(b);
     if (!jobs[nj].bt.hit) nj++;
   }
@@ -1277,6 +1333,12 @@ static int rec_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *
   char full[600];
   snprintf(full, sizeof full, "%s.%s", im->module, im->name);
   if (im->kind == VSMOD_MEMORY && !strcmp(full, "env.memory")) { I->memories[kidx] = img_mem; if (kidx == 0) I->memory = img_mem; return 1; }
+  if (im->kind == VSMOD_GLOBAL && c->rc->open && !strcmp(im->module, "k")) {   /* a leaf's address, from the module's own file */
+    int at = atoi(im->name);
+    if (at < 0 || at >= c->rc->nopen) { *why = strdup("a leaf address its module does not hold"); return 0; }
+    I->gimp[kidx] = &c->rc->open[at];
+    return 1;
+  }
   /* THE LOADER RULE (vs-caps.h; release gate G9): a leaf naming a host-bound name binds only under a grant that holds its
    * capabilities — checked before any binding, so no image export of the same name and no worker thread passes it */
   if (!strcmp(im->module, "l") && vs_caps_refuse(im->name, strlen(im->name), why)) return 0;

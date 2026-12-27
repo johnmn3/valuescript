@@ -149,6 +149,7 @@ extern char **environ;
 
 /* ---- sha256 (FIPS 180-4) ---- */
 #include "sha256.h"
+#include "vs-lift.h"
 
 /* ---- small helpers ---- */
 static void die(int code, const char *step, const char *what) {
@@ -2103,6 +2104,65 @@ static int records_main(const char *listp, const char *outp) {
   return 0;
 }
 
+/* ---- THE LAYER'S MODULES (`--lift <stream> <directory>`), for the pack's library of them (vs-embed-native.c THE PACK'S LIBRARY)
+ * Each module of the stream's bundle (its `places`: offset and length) with its leaf addresses open (vs-lift.h), those that are
+ * equal once, as <directory>/<sha256>.wasm, and <directory>/list, a line each as `--records` reads it. Factory work: a launch
+ * never runs it. */
+static int text_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
+static char *read_whole(const char *path, long *n) {
+  FILE *f = fopen(path, "rb");
+  char *b = 0;
+  if (!f) return 0;
+  if (!fseek(f, 0, SEEK_END) && (*n = ftell(f)) >= 0 && !fseek(f, 0, SEEK_SET) && (b = malloc((size_t) *n + 1)) != 0) {
+    if (fread(b, 1, (size_t) *n, f) != (size_t) *n) { free(b); b = 0; } else b[*n] = 0;
+  }
+  fclose(f);
+  return b;
+}
+static int lift_main(const char *stream, const char *out) {
+  char p[4600], *text, *save = 0, **names = 0;
+  long bn, tn;
+  int n = 0, kept = 0;
+  snprintf(p, sizeof p, "%s/eve.vsrb", stream);
+  uint8_t *b = (uint8_t *) read_whole(p, &bn);
+  if (!b) die(66, "the layer's bundle", p);
+  snprintf(p, sizeof p, "%s/places", stream);
+  if (!(text = read_whole(p, &tn))) die(66, "the layer's places", p);
+  mkdirs(out);
+  for (char *l = strtok_r(text, "\n", &save); l; l = strtok_r(0, "\n", &save)) {
+    long at, len;
+    int32_t *vals;
+    int nv;
+    size_t on = 0;
+    char hex[65];
+    sha256 s;
+    if (sscanf(l, "%ld %ld", &at, &len) != 2 || at < 0 || len < 8 || at + len > bn) die(66, "a line of the layer's places", l);
+    uint8_t *o = vs_lift(b + at, (size_t) len, &on, &vals, &nv);
+    if (nv < 0) die(66, "a module of the layer this reader does not know", l);
+    sha_init(&s);
+    sha_update(&s, o ? o : b + at, o ? on : (size_t) len);
+    sha_hex(&s, hex);
+    snprintf(p, sizeof p, "%s/%s.wasm", out, hex);
+    if (!exists(p)) {
+      FILE *f = fopen(p, "wb");
+      if (!f || fwrite(o ? o : b + at, 1, o ? on : (size_t) len, f) != (o ? on : (size_t) len) || fclose(f)) die(73, "a module of the layer", p);
+      if (!(kept & 1023) && !(names = realloc(names, sizeof *names * (size_t) (kept + 1024)))) die(71, "memory", "out of memory");
+      names[kept++] = xstrdup(hex);
+    }
+    free(o);
+    free(vals);
+    n++;
+  }
+  qsort(names, (size_t) kept, sizeof *names, text_cmp);
+  snprintf(p, sizeof p, "%s/list", out);
+  FILE *f = fopen(p, "w");
+  if (!f) die(73, "the list", p);
+  for (int i = 0; i < kept; i++) fprintf(f, "%s/%s.wasm %s 1 0 layer\n", out, names[i], names[i]);
+  if (fclose(f)) die(73, "the list", p);
+  printf("%d %d\n", n, kept);
+  return 0;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
   vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
@@ -2146,7 +2206,7 @@ int main(int argc, char **argv) {
     }
   }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --records <list> <run list> | --plan <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --records <list> <run list> | --lift <stream> <directory> | --plan <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
   }
@@ -2187,6 +2247,10 @@ int main(int argc, char **argv) {
     ir_object(argv[2], ir, sizeof ir);
     printf("%s\n", ir);
     return 0;
+  }
+  if (!strcmp(argv[1], "--lift")) {
+    if (argc != 4) die(64, "usage", "vs-aot --lift <stream> <directory>");
+    return lift_main(argv[2], argv[3]);
   }
   if (!strcmp(argv[1], "--records")) {
     if (argc != 4) die(64, "usage", "vs-aot --records <list> <run list>");
