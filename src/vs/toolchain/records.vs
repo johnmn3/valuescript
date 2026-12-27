@@ -2826,6 +2826,8 @@
                  (conj own (vec (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
                  (if (or (seq g) (contains? empty d)) missing (conj missing i))))))))
 
+(defn- callable? "does a definition with its run lines run nothing when it is loaded: a function" [[_ ls]] (every? second ls))
+
 (defn file-unit
   "what a file of a program is started from: its records rs placed at its forms (own-records) -> {:recs [[relpath record] …]
    :names [name …] :run <its lines of the run list> :clos [[closure <its lines>] …] :missing [form-index …]}, in load
@@ -2839,7 +2841,7 @@
         by-name (into {} (map (fn [[_ r]] [(:name r) r]) (apply concat own)))
         named (memoize (fn [n] (if-let [r (or (get by-name n) (second (at n)))] (filterv at (leaf-clos r)) [])))
         lined (mapv (fn [g] (mapv (fn [[rel r]] [[rel r] (run-lines rel r)]) g)) own)
-        recs (vec (mapcat (fn [g] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? g) (remove fn? g))))) lined))
+        recs (vec (mapcat (fn [g] (map first (concat (filter callable? g) (remove callable? g)))) lined))
         names (mapv (fn [[_ r]] (:name r)) recs)
         all (with-closures names #{} named)
         text-of (fn [ls] (b/join-bytes (mapcat (fn [l] [(nth l 3) "\n"]) ls)))]

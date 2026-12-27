@@ -272,6 +272,9 @@
                                 m (defs-of ix n)))
                       {} (stmts-above registrar))}))
 
+(defn- class-name? "is x, of a closure's names, a class: neither a qualified name nor a closure" [x]
+  (not (or (str/includes? x "/") (str/starts-with? x "clo-"))))
+
 (defn reach
   "of the definitions of ix (index): {:run #{…} :fact #{…} :clo #{…}}. used: the names the loaded files name; deep: those among
    them that are run whatever they are (what the files' own macros and statements name). A macro is run, and what it reaches:
@@ -299,8 +302,8 @@
                     (let [n (peek work) work (pop work)]
                       (cond
                         (or (contains? run n) (contains? clo n)) (recur work run clo classes)
-                        (get-in ix [:clo n]) (let [ns (get-in ix [:clo n :names]) class? (fn [x] (not (or (str/includes? x "/") (str/starts-with? x "clo-"))))]
-                                               (recur (into work (remove class? ns)) run (conj clo n) (into classes (filter class? ns))))
+                        (get-in ix [:clo n]) (let [ns (get-in ix [:clo n :names])]
+                                               (recur (into work (remove class-name? ns)) run (conj clo n) (into classes (filter class-name? ns))))
                         :else (let [ds (defs-of ix n)]
                                 (recur (-> work (into (remove (fn [m] (= m n)) (stands ix n))) (into (mapcat names-of ds)))
                                        (if (seq ds) (conj run n) run) clo (into classes (mapcat :classes ds)))))))))

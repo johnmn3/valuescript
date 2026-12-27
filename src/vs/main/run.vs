@@ -951,6 +951,9 @@
                           (launch-put! (launch-file ctx0 abs workers) how (map second (:files pl)) (map second (:dirs pl)) sig-of dir-of)
                           (run-exec ctx how workers args capture))))))))))))))
 
+(defn- stored-in? "is the record of the definition n (infos: records/named-records') one of the files named (logical names)" [infos named n]
+  (contains? named (:source (:record (get infos n)))))
+
 (defn- run-incremental*
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
    file that is not .vs, a program whose prelude is more than its libraries, VS_RUN_SESSION=0): the caller runs it
@@ -1010,8 +1013,8 @@
             ;; none of its own), and what they hold of the program
             part (fn []
                    (let [p (ses/partition-set rec lay (conj (vec (remove (fn [n] (= n nsn)) lib-ns)) nsn) rd true (or long-overflow "wrap") true)
-                         own? (fn [n] (contains? named (:source (:record (get (:infos p) n)))))]
-                     (assoc p :fresh (filterv own? (:fresh p)) :stale (filterv own? (:stale p)))))
+                         own (fn [ns] (filterv (fn [n] (stored-in? (:infos p) named n)) ns))]
+                     (assoc p :fresh (own (:fresh p)) :stale (own (:stale p)))))
             none (fn [] (none-of rd))
             held (fn [] (records/program-run rec (mapv (fn [u] [(:logical u) (:text u)]) units) (none)))
             srcs (mapv (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm))
