@@ -1,0 +1,18 @@
+B1: B1: FIRST PAGE 200 after 46383 ms | 6 equal | records written 0 | program.run 1 linked 0 | load 1.64 1.81 2.06
+JVM B1: 200 after 4977 ms, load 1.75 1.83 2.07
+B2: B2: FIRST PAGE 200 after 45656 ms | 6 equal | records written 0 | program.run 1 linked 0 | load 1.53 1.76 2.03
+JVM B2: 200 after 4894 ms, load 1.73 1.80 2.04
+B3: B3: FIRST PAGE 200 after 45679 ms | 6 equal | records written 0 | program.run 1 linked 0 | load 1.56 1.75 2.01
+JVM B3: 200 after 4803 ms, load 1.52 1.73 2.01
+Bobj: Bobj: FIRST PAGE 200 after 60638 ms | 6 equal | records written 0 | program.run 1 linked 0 | load 1.91 1.79 2.01
+4
+C-own: C-own: FIRST PAGE 200 after 154594 ms | 5 equal | records written 9 | program.run 1 linked 0 | load 1.60 1.68 1.93
+1
+JVM C-own: 200 after 4524 ms, load 1.71 1.71 1.94
+C-own first page equal to the JVM's
+C-own-again: C-own-again: FIRST PAGE 200 after 11663 ms | 5 equal | records written 0 | program.run 1 linked 0 | load 1.70 1.70 1.93
+/home/user/um-deps/roots/ring-core-1.15.1/ring/util/response.clj /tmp/claude-0/s/034846819771/scratchpad/la/s3/m/response.clj differ: char 1487, line 53
+C-lib: C-lib: FIRST PAGE 000 after 315254 ms | 0 equal | records written 0 | program.run 1 linked 0 | load 1.68 1.69 1.86
+0
+JVM C-lib: 200 after 5050 ms, load 1.95 1.75 1.88
+cmp: EOF on /tmp/claude-0/s/034846819771/scratchpad/la/s3/m/log/C-lib.b1 after byte 788, line 30

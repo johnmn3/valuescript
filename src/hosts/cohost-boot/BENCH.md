@@ -224,3 +224,7 @@ reason to write that path into `vs run`.
 | JVM, in turn with it | 6.0 / 5.4 / 4.9 s |
 
 Goal 2 (as fast as the JVM) is not met. Rows, logs and patches: `docs/receipts/2026-12-26-records-launch/README.md`.
+
+The real `vs run` with that path (2026-12-27, 3:20 AM ET; front, image and core made one by one, not a landed pair), from the
+state of the 1,190.5 s: 46.4 / 45.7 / 45.7 s, JVM 5.0 / 4.9 / 4.8 s, pages equal. One body edited: 154.6 s, JVM 4.5 s. A library edit
+is RED (no page). Not landed.
