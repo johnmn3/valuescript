@@ -5290,10 +5290,9 @@
                    (wasm/br rl)))))
            (wasm/i32-store8 d 16)
            (wasm/return (put_u (wasm/+ d 1) fi)))
-         (wasm/when (wasm/bit-and (wasm/= kind 1) (wasm/= p 1))
-           (wasm/i32-store16 d 544)   ;; local.get 2: the pack IS the rest ($lk_spshape's kind-1 shortcut)
-           (wasm/i32-store8 (wasm/+ d 2) 16)
-           (wasm/return (put_u (wasm/+ d 3) fi)))
+         ;; no shortcut for a `[& xs]` callee (kind 1, one param), as $lk_spshape has for a spread: local 2 is a PACK ('pak ',
+         ;; $calln), no collection — the rest is built of its items below. MEASURED before (2026-12-27, a linked program):
+         ;; `(apply clojure.set/union four-sets)` handed the pack to the spread row, "Don't know how to create ISeq from: object"
          (wasm/when (wasm/= kind 2)
            (wasm/i32-store8 d 65)
            (wasm/set! d (put_s (wasm/+ d 1) n)))
