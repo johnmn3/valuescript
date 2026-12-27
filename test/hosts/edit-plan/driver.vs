@@ -6,8 +6,9 @@
    used in cart. After each step the program's answer, the files its launch compiled (<cache>/vs/run-records/…/harvest.loaded,
    `<forms no record holds> <file>`) and the files it decided again (units/<file>.run is written anew):
    - a first launch compiles all four;
-   - a file touched and not changed: nothing compiled, nothing decided but that file;
-   - one body edited: that file alone, one form of it;
+   - a file touched and not changed: nothing compiled, nothing decided;
+   - one body edited: that file, one form of it, and the file whose function calls it (a caller is compiled against what it
+     calls), no other; the program's own file edited: that file alone;
    - a macro edited: its file and the file that used it, no other;
    - a definition edited to throw at its load: the launch says so; the edit taken back: the right answer, that file alone;
    - a requirement added, and a file that now stands before another in the roots: decided as a first launch is, and right."
@@ -54,9 +55,13 @@
   (check! "first launch" "[tax 880]" a)
   (check! "it compiles every file" #{"price.vs" "tax.vs" "cart.vs" "p.vs"} (set (keys c))))
 (put! "lib/shop/tax.vs" tax)
-(check! "touched, not changed" ["[tax 880]" {} #{"tax.vs"}] (launch!))
+(check! "touched, not changed" ["[tax 880]" {} #{}] (launch!))
 (put! "lib/shop/tax.vs" (str/replace tax "quot x 10" "quot x 5"))
-(check! "one body edited" ["[tax 960]" {"tax.vs" 1} #{"tax.vs"}] (launch!))
+(check! "one body edited" ["[tax 960]" {"tax.vs" 1 "cart.vs" 0} #{"tax.vs" "cart.vs"}] (launch!))
+(put! "p.vs" (str/replace p "(println" "(println :total"))
+(check! "the program's own file edited" [":total [tax 960]" {"p.vs" 1} #{"p.vs"}] (launch!))
+(put! "p.vs" p)
+(check! "and back" "[tax 960]" (first (launch!)))
 (put! "lib/shop/price.vs" (str/replace price "'* 100" "'* 10"))
 (check! "a macro edited" ["[tax 96]" {"price.vs" 1 "cart.vs" 0} #{"price.vs" "cart.vs"}] (launch!))
 (put! "lib/shop/tax.vs" (str/replace tax "(defn label" "(throw (ex-info \"not today\" {}))\n(defn label"))

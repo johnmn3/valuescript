@@ -10168,6 +10168,7 @@
          (wasm/when (sst_p x)
            (wasm/when (wasm/zero? (wasm/bit-or (fmp x) (wasm/bit-or (lrp x) (lvp x))))
              (wasm/return (pg_tkr (sst_canon x)))))
+         (wasm/when (seqkeyp x) (wasm/return (pg_tkr (kcanon_key (seqkey_v x)))))   ;; THE SEQ AS A KEY: by its items
          ;; any other value — a fn (a closure, an fn object), an atom, a Java array … — keys by its IDENTITY ($ident_key),
          ;; as Clojure's Object.hashCode / equals key it (UP1 finish unit 9; a trap before: c0093–c0095 c6157)
          (ident_key x)))
@@ -10187,7 +10188,7 @@
      ;; registers the first block of a SHA, so `keys` answers an equal collection). With the kernel halves landed the
      ;; copy decides the key only for a ROPE (the kernel images a rope by reference) and a LIST (a list node holds its
      ;; element inline, a leaf's 20..23 pad bytes included); elsewhere it is one redundant copy per key operation. A
-     ;; builder or a lazy seq is keyed as it is.
+     ;; seq (a builder's view, a lazy seq, a cons cell) is keyed as the vector of its items ($seqkey_v); a bare builder as it is.
      (wasm/defn- kcanon_elt [e own]
        (wasm/let [r 0]
          (wasm/when (wasm/<= e 65535) (wasm/return e))   ;; nil sentinel, raw scalars
@@ -10216,6 +10217,7 @@
          ;; unrouted it imaged by where it sits, apart from the equal marked Long / BIGINT element (MD-1 Defect 1)
          (wasm/when (wasm/bit-or (xkind e) (wasm/bit-or (lngmp e) (wasm/bit-or (wasm/= (nkind e) 1) (wasm/= (nkind e) 0))))
            (wasm/return (ncanon e 1)))
+         (wasm/when (seqkeyp e) (wasm/return (kcanon (seqkey_v e) 1)))   ;; THE SEQ AS A KEY
          e))
      ;; A root that is not its OWN block — a kernel LIST node's inline copy of it (runtime_nth answers the node's inline
      ;; region, and a map's seq is such a list of its entries) or a block copied out of one ($lix's $lcopy) — carries the
@@ -22391,6 +22393,7 @@
        (wasm/when (binp a) (wasm/return (bin_key a)))   ;; a BINARY, by its bytes, as $k7tokey ($bin_key)
        (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a (wasm/shl (wasm/memory-size) 16)))
          (wasm/when (wasm/= (wasm/i32-load a) -151587082) (wasm/return (num_key a))))   ;; a FLOAT64 ($num_key, UP1 A2 slice 4)
+       (wasm/when (seqkeyp a) (wasm/set! a (seqkey_v a)))   ;; THE SEQ AS A KEY
        (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (ident_key a)))   ;; by its identity, as $k7tokey (UP1 finish 9)
        (pg_tkr (kcanon_key a)))
      ;; ── three core names the program legs call by name and the pair has no body for
@@ -98044,7 +98047,13 @@
          (wasm/if (tupp x)
            (wasm/set! x (tup_items x))
            (wasm/when (recp x) (wasm/set! x (rec_mat x))))
-         (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return (dskey k)))
+         (wasm/when (wasm/zero? (k7_collrootp x))
+           ;; THE SEQ AS A KEY: a builder, a delayed seq or a cell, by the first word (a text pays one load), or no such key
+           (wasm/set! b (wasm/i32-load x))
+           (wasm/when (wasm/zero? (wasm/bit-or (wasm/= b 1111704385) (wasm/bit-or (wasm/= b 1364417100) (wasm/= b 1397641027))))
+             (wasm/return (dskey k)))
+           (wasm/when (wasm/zero? (seqkeyp x)) (wasm/return (dskey k)))
+           (wasm/set! x (seqkey_v x)))
          (wasm/when (nstoredp x) (wasm/set! x (kcanon_key x)))   ;; it may run a program's code (a record's map) or take runs of its own: before this one's
          (wasm/set! b (kernel/tally_ds_run 128))   ;; the leaf @0..56; @64 the slot its image is written in
          (wasm/when (wasm/zero? b) (wasm/return (dskey k)))
@@ -98113,6 +98122,18 @@
              (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
+     ;; ── THE SEQ AS A KEY ── appended, so no function index moves.
+     ;; `=` and `hash` read any seq by its items, so it keys as the vector of them, as a list does ($kcanon_raw): a view of a
+     ;; builder (the rest list of a call, rest, sort, map over a vector) and a delayed seq or a cons cell, realized whole. No
+     ;; kernel root, it keyed by where it sat ($ident_key), and the map that kept those five bytes held nothing there: the
+     ;; seq went with its call, the next call's stood at its address, and asking by that one answered the other's value.
+     ;; MEASURED before (2026-12-27, pair of 3c86b0240fc): `(memoize f)` over seven strings answered another string's value
+     ;; for some; `(get {[1 2] :a} (rest [0 1 2]))` answered nil
+     (wasm/defn- seqkeyp [x]
+       (wasm/bit-or (lzfam_p x) (seqp x)))
+     (wasm/defn- seqkey_v [x]
+       (wasm/when (lzfam_p x) (wasm/set! x (lzall x)))
+       (wasm/if (acc_is x) (accvec x) x))
      ;; ── A COLLECTION KEY'S PROBE ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
