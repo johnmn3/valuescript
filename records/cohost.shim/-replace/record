@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.shim/-replace
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:371f5dc74dd9e244631e894da70bd24df0ad6dd84d0189de695112c5168e8ac5 481
+module meta meta.wasm sha256:0340c9b0631415a11969b5e2ba43b52b8f2195bf65a35f356a45a176e3d6c8f4 488 kind=0
+module fn fn.wasm sha256:71e619f955489b42fd5b93dbc0af535f817576fe9fe7777d37e2575e9dc9f010 1842 kind=1 arity=67
+leaf meta 0 "cohost.shim/-replace"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "str"
+leaf fn 5 "identity"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "lookup-value"
+leaf fn 8 "clo-75c5a3f73ed28798"
+leaf fn 9 "mapcat"
+leaf fn 10 "apply"
+leaf fn 11 "cohost.shim/h-index-of"
+leaf fn 12 "vs.core/num-neg?"
+leaf fn 13 "vs.core/rt-text-subs2"
+leaf fn 14 "conj"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.core/rt-text-subs3"
+inline cohost.shim/nn
+type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-replace" ["s" "target" "repl"] [1 :let "s'1" [2 :any "no-axiom str"] [3 :let "t" [4 :any "no-axiom str"] [5 :let "r" [6 :any "no-axiom str"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :any "no-axiom apply"] [10 :let "str__h8" [11 :any "op var"] [12 :loop [["from" [13 :const 0]] ["out" [14 :op "vector" []]]] [15 :let "i" [16 :let "callee__v" [17 :any "op var"] [18 :any "op call"]] [19 :if [20 :any "no-axiom vs.core/num-neg?"] [21 :any "no-axiom apply"] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "i"] [25 :op "count-text" ["any"] [26 :var "t"]]] [27 :any "no-axiom conj"]]]]]]]]]]]
+cost none :any 2
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -29,15 +29,10 @@
    SIGTERM or SIGHUP end the host from its pump, which kills the engine and restores the terminal but leaves the
    journal's scratch directory."
   (:require [vs.host :as host]
-            [vs.base.bin :as bin]
+            [vs.base.net.bytes :as b]
             [clojure.string :as str]))
 
-;; The engine's streams are text with escape sequences: a frame's bytes arrive as a binary (vs.base.bin/from-b64) and
-;; are read as their one string view (rt-bin-str), the buffers joined as strings (the core's `bytes`, byte for byte).
-(def ESC (byte 27))
-
-(defn- b64-text "the bytes base64 text names, as a string (one string view of the binary)" [t]
-  (vs.core/rt-bin-str (bin/from-b64 t)))
+(def ESC (vs.core/rt-byte 27))
 
 ;; ── the command line ─────────────────────────────────────────────────────────────────────────────────────────
 (defn- die [msg]
@@ -107,7 +102,7 @@
   "buf (bytes held from before) and data -> [buf' parts]: parts [:data bytes] / [:mark text] in stream order; an
    ESC _ that is not ours passes through, a mark split across reads waits"
   [buf data]
-  (loop [s (bytes buf data) out []]
+  (loop [s (b/join [buf data]) out []]
     (let [n (.-length s)]
       (if (= n 0)
         ["" out]
@@ -133,8 +128,8 @@
   "state {:buf :report} and data -> [state' bytes-to-show]"
   [st data]
   (if (some? (:report st))
-    [(update st :report (fn [r] (bytes r data))) ""]
-    (let [s (bytes (:buf st) data)
+    [(update st :report (fn [r] (b/join [r data]))) ""]
+    (let [s (b/join [(:buf st) data])
           i (first (keep (fn [h] (bidx s h)) HEADERS))]
       (if (some? i)
         [(assoc st :buf "" :report (ssub s i (.-length s))) (ssub s 0 i)]
@@ -204,7 +199,7 @@
             v (get m "v")]
         (if (or (contains? m "error") (get v "eof"))
           (reset! -err-rid nil)
-          (let [[st show] (err-feed (deref -err) (b64-text (get v "data")))]
+          (let [[st show] (err-feed (deref -err) (b/from-b64 (get v "data")))]
             (reset! -err st)
             (out! show)
             (reset! -err-rid (read-req (:err (deref -child))))
@@ -231,7 +226,7 @@
 
 (defn- write-engine! [data]
   (when (and (pos? (.-length data)) (deref -child) (deref -stdin-open))
-    (swap! -writes conj (host/request! [:net :write (:in (deref -child)) (bin/to-b64 data) "b64"]))))
+    (swap! -writes conj (host/request! [:net :write (:in (deref -child)) (b/to-b64 data) "b64"]))))
 
 (defn- on-mark! [x]
   (cond
@@ -261,7 +256,7 @@
   (if (get e "eof")
     (do (reset! -stdin-open false)
         (when-let [c (deref -child)] (host/op! [:net :close (:in c)])))
-    (let [data (b64-text (get e "data"))
+    (let [data (b/from-b64 (get e "data"))
           k (last-byte-index data 3)]
       (note-size! data)
       (if (and (deref -busy) (some? k))
@@ -288,7 +283,7 @@
           (and (not (deref -ready)) (>= (swap! -early inc) 2))
           (do (out! (str "\n;; the engine could not start (exit " rc ")\n")) rc)
           :else (do (rebuild! (str "the engine stopped (exit " rc ")")) nil)))
-      (let [[buf parts] (marks-feed (deref -marks) (b64-text (get v "data")))]
+      (let [[buf parts] (marks-feed (deref -marks) (b/from-b64 (get v "data")))]
         (reset! -marks buf)
         (doseq [[k x] parts] (if (= k :data) (out! x) (on-mark! x)))
         (reset! -out-rid (read-req (:out (deref -child))))
@@ -298,7 +293,7 @@
   (let [v (get m "v")]
     (if (or (contains? m "error") (get v "eof"))
       (reset! -err-rid nil)
-      (let [[st show] (err-feed (deref -err) (b64-text (get v "data")))]
+      (let [[st show] (err-feed (deref -err) (b/from-b64 (get v "data")))]
         (reset! -err st)
         (out! show)
         (reset! -err-rid (read-req (:err (deref -child))))))

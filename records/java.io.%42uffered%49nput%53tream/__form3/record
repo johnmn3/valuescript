@@ -1,0 +1,39 @@
+vs-record 1
+name java.io.BufferedInputStream/__form3
+source src/java/io/BufferedInputStream.vs
+span sha256:2e6c39c6d5b916efb8c9a6b3851c61dfd60b7853dac3a71705dab104c7d5e2b4 2723
+module meta meta.wasm sha256:5c9bcc4b1c8cdc01d1ea6985a300e0334c04ee7754d693b71c98f8c7871a50f5 1370 kind=0
+leaf meta 0 "java.io.BufferedInputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.InputStream"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-cdce1c6ae2be31a9"
+leaf meta 6 "clo-d2b7e67bdb61b9e5"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-readBytes"
+leaf meta 11 "clo-ec86dd3eb9edc333"
+leaf meta 12 "-available"
+leaf meta 13 "clo-f7b09a4717cc74fe"
+leaf meta 14 "markSupported"
+leaf meta 15 "clo-66d4407855536914"
+leaf meta 16 "mark"
+leaf meta 17 "clo-8939c78ee7712c23"
+leaf meta 18 "reset"
+leaf meta 19 "clo-eef0fe8bb6f05b46"
+leaf meta 20 "close"
+leaf meta 21 "clo-c82a02873581eca4"
+leaf meta 22 "vs.core/rt-ds-lit"
+leaf meta 23 "vs.core/rt-ds-put"
+leaf meta 24 "vs.core/rt-kvmap-ds"
+leaf meta 25 "vs.interop/register-class!"
+inline java.io.BufferedInputStream/fill
+inline java.io.BufferedInputStream/open-state
+inline java.io.InputStream/-read-bytes
+inline java.io.InputStream/-st
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

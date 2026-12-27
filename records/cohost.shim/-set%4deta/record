@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-setMeta
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:89388acdd870706c1ba7e7dadf51c4cf3abf58e6e994c85cce45c9d056625d70 25
+module value value.wasm sha256:4c5fbcff7e9f7efc200244345f4e27d0ed3ac2bfb7871d8fe5bab9ab7f115eb0 506 kind=2
+module meta meta.wasm sha256:5484d8edc883732f99d264bbbfc1a900665907772151a5f50042e4516e071087 485 kind=0
+leaf value 0 "cohost.shim/-setMeta"
+leaf value 1 "cohost.shim/-resetMeta"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-setMeta"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46] [[:Assoc t2 [:key :gate] :keyword t2] [:Counted t1] [:Counted t3] [:Dissoc [:or :nil t1] [:key :inline] t4] [:Dissoc t4 [:key :inline-arities] t5] [:Get t0 [:key :cohost/kind] t30] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t19]] [:Get t0 [:key :state] [:atom t24]] [:Get t0 [:key :state] [:atom t26]] [:Get t0 [:key :state] [:atom t2]] [:Get t1 [:key :cohost/kind] [:or :nil t31]] [:Get t1 [:key :kind] t32] [:Get t1 [:key :supers] t3] [:Get t11 [:key :eve/conveys] t12] [:Get t13 [:key :eve] t14] [:Get t13 [:key :frame] [:or :nil t17]] [:Get t13 [:key :kind] t23] [:Get t15 [:key :eve] [:atom t16]] [:Get t15 [:key :fresh] [:or :nil t18]] [:Get t15 [:key :gate] t22] [:Get t15 [:key :root] t28] [:Get t15 [:key :validator] [:or :nil t29]] [:Get t19 [:key :gate] t20] [:Get t2 [:key :gate] t21] [:Get t2 [:key :readers] t27] [:Get t24 [:key :kind] t25] [:Get t24 [:key :meta] t8] [:Get t26 [:key :meta] t11] [:Get t6 :keyword t7] [:Get t6 [:any [:no-summary "vs.core/prog--nth--2"]] t10] [:Get t8 :keyword t9] [:Join :keyword t33 t34] [:Join [:or :nil [:seq t46]] [:or :nil [:seq t43]] t42] [:Join [:or :nil t31] :nil t45] [:Join t18 :boolean t35] [:Join t19 t41 t15] [:Join t2 :keyword t36] [:Join t23 :keyword t38] [:Join t25 :keyword t37] [:Join t28 t16 :nil] [:Join t31 t32 t40] [:Join t36 t19 t41] [:Join t40 :nil t33] [:Join t42 [:or :nil [:seq t43]] [:or :nil t44]] [:Join t5 [:or :nil t1] t6] [:Join t7 :keyword t39] [:Seqable t3 t46] [:Seqable t44 t43]] [:fn [[t0 [:or :nil t1]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-setMeta" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

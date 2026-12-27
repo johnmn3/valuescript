@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/host-reduce
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:14e43f863bf9f271752830278ba2b674cd0328b56cebabe7a2edd929a44c0b01 325
+module meta meta.wasm sha256:34735d576ef84386ec7514f9c004270bf588386309b3ab9fe1b6fc81b47649f4 828 kind=0
+module fn fn.wasm sha256:a46df4135e1a71ea83e07a90ea8351f86545b9d19b7b6f84e7c46e894cad6703 464 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:f0806a9e1dd402ef921a600ee7eb7891281ed09970bb9f519c8de83d4c83eb61 501 kind=1 arity=67
+leaf meta 0 "cohost.shim/host-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01init"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "reduce"
+leaf fn.1 0 "reduce"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Seqable t2 t1] [:Seqable t5 t4]] [:fn [[[:fn [[t0 t1] t0]] t2] t0] [[[:fn [[t3 t4] t3]] t3 t5] t3]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/host-reduce" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

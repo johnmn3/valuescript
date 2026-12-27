@@ -307,7 +307,15 @@ static int sha_kept(const char *path, char out[65]) {
 /* ---- processes, by argv (no shell) ---- */
 /* spawn argv[0] (found on PATH), its stdout and stderr appended to `log` (0: inherited); without_java_opts drops
  * JAVA_TOOL_OPTIONS and _JAVA_OPTIONS from its environment (the JVM prints them, and they are no input of the C) */
+static pid_t spawn_ex(char *const argv[], const char *log, int without_java_opts, int own_group);
 static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
+  return spawn_ex(argv, log, without_java_opts, 0);
+}
+/* own_group: the child leads a process group of its own, so a signal to -pid reaches everything it started (a C
+ * compile: cc's driver and its cc1/as, or cc-wasm-boot's wasmtime). MEASURED before (K6, 2026-12-15): the stall stop
+ * (VS_AOT_STALL_S) sent SIGTERM to the driver alone, the driver exited and its cc1 ran on as an orphan holding a core
+ * and ~1 GB, alongside the next build. */
+static pid_t spawn_ex(char *const argv[], const char *log, int without_java_opts, int own_group) {
   posix_spawn_file_actions_t fa;
   pid_t pid;
   char **env = environ;
@@ -327,7 +335,19 @@ static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
   }
   fflush(stdout);
   fflush(stderr);
+#ifndef _WIN32
+  posix_spawnattr_t at;
+  posix_spawnattr_init(&at);
+  if (own_group) {
+    posix_spawnattr_setflags(&at, POSIX_SPAWN_SETPGROUP);
+    posix_spawnattr_setpgroup(&at, 0);
+  }
+  rc = posix_spawnp(&pid, argv[0], &fa, &at, argv, env);
+  posix_spawnattr_destroy(&at);
+#else
+  (void) own_group;
   rc = posix_spawnp(&pid, argv[0], &fa, 0, argv, env);
+#endif
   posix_spawn_file_actions_destroy(&fa);
   if (env != environ) free(env);
   return rc == 0 ? pid : -1;
@@ -677,9 +697,42 @@ static void die_too_large(const char *log) {   /* vs.c tier_done reads these wor
 }
 
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
+/* the C emitter made ready: the native module compiler at `nat` (*nativep 1), or a JVM's class path (jar, cls), its classes compiled
+ * once; its result: 1 ready, 0 not (the log says why) */
+static int emitter_ready(const char *cache, const char *tid, const char *log, char *nat, size_t nn, int *nativep, char *jar, size_t jn,
+                         char *cls, size_t cn, int *killed) {
+  char src[4300], modc[4500], clsclass[4500], clstmp[4500];
+  int ok = 1, native = native_translator(cache, tid, nat, nn);   /* no JVM: ModC as a native executable */
+  if (!native && !ensure_jar(cache, jar, jn, log)) ok = 0;
+  /* the emitter's classes, compiled once per source into the toolchain, published by rename */
+  snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
+  snprintf(modc, sizeof modc, "%s/ModC.java", src);
+  char enc[4400];
+  encoding_patch(enc, sizeof enc);
+  if (ok) { /* the classes' directory is named by both sources: the emitter and its Endive patch */
+    emitter_classes(cache, modc, enc, cls, cn);
+    if (!cls[0]) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
+  }
+  if (ok && !native) {
+    snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
+    if (!exists(clsclass)) {
+      const char *javac = getenv("JAVAC");
+      double t = now_ms();
+      snprintf(clstmp, sizeof clstmp, "%s.tmp.%ld", cls, (long) getpid());
+      rm_rf(clstmp);
+      mkdirs(clstmp);
+      char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
+                      "-d", clstmp, modc, enc, 0};
+      if (!run_kill_retry(argv, log, killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
+      else if (!publish_dir(clstmp, cls, clsclass)) { ok = 0; logf_(log, "vs-aot: cannot publish the emitter's classes at %s%.0f\n", cls, 0); }
+      else logf_(log, "vs-aot: the emitter's classes compiled (%s), %.0f ms\n", cls, now_ms() - t);
+    }
+  }
+  *nativep = native;
+  return ok;
+}
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
-  char tc[4200], lib[4300], jar[4400], src[4300], cls[4400], clsclass[4500],
-       clstmp[4500], lock[4300], tmp[4300], cdir[4400], log[4400], modc[4500], hdr[4400], hdrcp[4500], build[4500],
+  char tc[4200], lib[4300], jar[4400], cls[4400], lock[4300], tmp[4300], cdir[4400], log[4400], hdr[4400], hdrcp[4500], build[4500],
        failed[4300], failedlog[4400], wasmhex[65];
   double t0 = now_ms(), t;
   int killed = 0;   /* a step ended by a signal: the failure is not kept as <key>.failed */
@@ -697,34 +750,8 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   rm_rf(tmp);
   mkdirs(cdir);
   snprintf(log, sizeof log, "%s/build.log", cdir);
-  int ok = 1;
   char nat[4400];
-  int native = native_translator(cache, tid, nat, sizeof nat);   /* no JVM: ModC as a native executable */
-  if (!native && !ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
-  /* the emitter's classes, compiled once per source into the toolchain, published by rename */
-  snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
-  snprintf(modc, sizeof modc, "%s/ModC.java", src);
-  char enc[4400];
-  encoding_patch(enc, sizeof enc);
-  if (ok) { /* the classes' directory is named by both sources: the emitter and its Endive patch */
-    emitter_classes(cache, modc, enc, cls, sizeof cls);
-    if (!cls[0]) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
-  }
-  if (ok && !native) {
-    snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
-    if (!exists(clsclass)) {
-      const char *javac = getenv("JAVAC");
-      t = now_ms();
-      snprintf(clstmp, sizeof clstmp, "%s.tmp.%ld", cls, (long) getpid());
-      rm_rf(clstmp);
-      mkdirs(clstmp);
-      char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
-                      "-d", clstmp, modc, enc, 0};
-      if (!run_kill_retry(argv, log, &killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
-      else if (!publish_dir(clstmp, cls, clsclass)) { ok = 0; logf_(log, "vs-aot: cannot publish the emitter's classes at %s%.0f\n", cls, 0); }
-      else logf_(log, "vs-aot: the emitter's classes compiled (%s), %.0f ms\n", cls, now_ms() - t);
-    }
-  }
+  int native = 0, ok = emitter_ready(cache, tid, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
   /* emit */
   if (ok) {
     const char *java = getenv("JAVA");
@@ -1012,7 +1039,14 @@ static const char *file_opt(const char *src) {
   const char *b = strrchr(src, '/'), *g;
   size_t n;
   b = b ? b + 1 : src;
-  if (getenv("VS_AOT_OPT") || !(g = strstr(b, ".big")) || !(n = strspn(g + 4, "0123456789")) || strcmp(g + 4 + n, ".c"))
+  if (getenv("VS_AOT_OPT")) return aot_opt();
+  /* K6: the MAIN file, <base>.c (one dot: no .p<k>, .big<k> or .n.<name> part), holds no function the program runs but
+   * vsmod_init — one straight-line function that sets every global, table slot and data segment once, at instantiate —
+   * and the module's tables. MEASURED before (this box, 2026-12-16 ET, the dev image's AOT, VS_HOST_CC): module.c,
+   * 19.8 MB / 408,432 lines, vsmod_init 140,000 of them, was the last compile of every dev-image build at -O2 — 16 min
+   * (03:27-03:43) and 31 min (04:22-04:53), cc1 alone — while the 20 parts were cached. So it is a giant too: -O0 */
+  if (strchr(b, '.') == strrchr(b, '.')) return "-O0";
+  if (!(g = strstr(b, ".big")) || !(n = strspn(g + 4, "0123456789")) || strcmp(g + 4 + n, ".c"))
     return aot_opt();
   return "-O0";
 }
@@ -1091,6 +1125,28 @@ static void stall_arm(void) {
 static int stall_limit_s(void) {
   const char *e = getenv("VS_AOT_STALL_S");
   return e && *e ? atoi(e) : 900;
+}
+/* the compiles running, each its own process group (spawn_ex own_group): a SIGINT, SIGTERM or SIGHUP to vs-aot while
+ * they run is passed to every group before vs-aot ends by it, so Ctrl-C still stops the compiles it started */
+static pid_t *volatile grp_pid;
+static volatile int grp_n;
+static void on_fatal(int sig) {
+  pid_t *g = grp_pid;
+  for (int k = 0; g && k < grp_n; k++)
+    if (g[k] > 0) kill(-g[k], SIGTERM);
+  signal(sig, SIG_DFL);
+  raise(sig);
+}
+static void grp_watch(pid_t *pids, int n) {
+  struct sigaction sa;
+  memset(&sa, 0, sizeof sa);
+  sigemptyset(&sa.sa_mask);
+  grp_n = pids ? n : 0;
+  grp_pid = pids;
+  sa.sa_handler = pids ? on_fatal : SIG_DFL;
+  sigaction(SIGINT, &sa, 0);
+  sigaction(SIGTERM, &sa, 0);
+  sigaction(SIGHUP, &sa, 0);
 }
 #endif
 
@@ -1216,33 +1272,80 @@ static void recipe_hash(char out[65]) {
   );
   sha_str(line, out);
 }
+/* MemAvailable in MB (Linux), half of hw.memsize (macOS), 0 when unknown */
+static long mem_avail_mb(void) {
+  long mb = 0;
+#if defined(__APPLE__)
+  { int64_t m = 0; size_t L = sizeof m; if (sysctlbyname("hw.memsize", &m, &L, 0, 0) == 0) mb = (long) (m >> 21); }
+#elif !defined(_WIN32)
+  FILE *mi = fopen("/proc/meminfo", "r");
+  if (mi) { char l[256]; long kb; while (fgets(l, sizeof l, mi)) if (sscanf(l, "MemAvailable: %ld kB", &kb) == 1) { mb = kb >> 10; break; } fclose(mi); }
+#endif
+  return mb;
+}
+/* one compile's memory, MB: the wasm compiler ~384 (precompiled .cwasm, mapped and shared: 81-170 MB a file, ~0.5 GB
+ * JIT-cached); a host cc1 ~512. MEASURED (2026-12-11 ~2:12-4:28 PM ET, this 8-core 16 GB box): 37 cc1 at once, ~340 MB
+ * each (one build's 8 per vs-aot, times the several vs-aot builds the K6 probe's harvest, kernel leg and their
+ * sessions ran side by side), ~13 GB with vs-load and a harvest's wasmtime: the box stopped answering for 2 h 15 m */
+static long job_mb(void) {
+  const char *c = cc_name(), *b = strrchr(c, '/');
+  b = b ? b + 1 : c;
+  return (!strcmp(b, "cc-wasm") || !strcmp(b, "cc-wasm-boot")) ? 384 : 512;
+}
+static long cores(void) {
+  long n = sysconf(_SC_NPROCESSORS_ONLN);
+  return n < 1 ? 1 : n;
+}
 static int jobs_default(void) {
   const char *v = getenv("VS_AOT_JOBS");
   long n = v && *v ? strtol(v, 0, 10) : 0;
   if (n > 0) return (int) n;
-  n = sysconf(_SC_NPROCESSORS_ONLN);
-  if (n < 1) n = 1;
-  /* the wasm compiler's memory: JIT-cached it took ~0.5 GB a compile (MEASURED 2026-12-01: 8 at once on a busy 16 GB box
-   * drew the OOM killer at 06:11 and 06:14 ET); precompiled (cc-wasm-boot's .cwasm, mapped and shared) 81 MB for a
-   * typical front file, 170 MB for the largest. So: every core, but no more than one per 384 MB available (Linux:
-   * MemAvailable; macOS: half of hw.memsize) — the first run's 1,336-file front took 611 s at a fixed 4 */
+  n = cores();
+  /* every core, but no more than one compile per job_mb() of available memory (the first run's 1,336-file front took
+   * 611 s at a fixed 4); memory unknown: 4 for the wasm compiler, every core for a host cc, as before */
   {
-    const char *c = cc_name(), *b = strrchr(c, '/');
-    b = b ? b + 1 : c;
-    if (!strcmp(b, "cc-wasm") || !strcmp(b, "cc-wasm-boot")) {
-      long mb = 0;
-#if defined(__APPLE__)
-      { int64_t m = 0; size_t L = sizeof m; if (sysctlbyname("hw.memsize", &m, &L, 0, 0) == 0) mb = (long) (m >> 21); }
-#else
-      FILE *mi = fopen("/proc/meminfo", "r");
-      if (mi) { char l[256]; long kb; while (fgets(l, sizeof l, mi)) if (sscanf(l, "MemAvailable: %ld kB", &kb) == 1) { mb = kb >> 10; break; } fclose(mi); }
-#endif
-      if (mb > 0) { long m = mb / 384; if (m < 1) m = 1; if (n > m) n = m; }
-      else if (n > 4) n = 4;
-    }
+    long mb = mem_avail_mb();
+    if (mb > 0) { long m = mb / job_mb(); if (m < 1) m = 1; if (n > m) n = m; }
+    else if (n > 4 && job_mb() == 384) n = 4;
   }
   return (int) n;
 }
+/* THE BOX'S COMPILE SLOTS: jobs_default bounds one build, but a build spawns sessions that run their own builds side by
+ * side, each with its own bound (the 37 cc1 above). A compile holds one of cores() slot files under <cache>/.cc-slots,
+ * flock'd (the lock dies with the process that holds it, so a killed build frees its slots), so every vs-aot on the box
+ * shares cores() compiles at once; a new compile beside running ones also waits for job_mb() of available memory.
+ * VS_AOT_JOBS set: the caller's own count, no slots. */
+#ifndef _WIN32
+#include <sys/file.h>
+static int slot_take(int block) {
+  static char dir[4200];
+  static int ready = -1;
+  if (ready < 0) {
+    const char *v = getenv("VS_AOT_JOBS");
+    char c[4096];
+    if (v && *v) { ready = 0; return -2; }
+    cache_dir(c, sizeof c);
+    snprintf(dir, sizeof dir, "%s/.cc-slots", c);
+    mkdirs(dir);
+    ready = 1;
+  }
+  if (!ready) return -2;
+  long n = cores();
+  for (;;) {
+    for (long i = 0; i < n; i++) {
+      char p[4300];
+      snprintf(p, sizeof p, "%s/slot-%ld", dir, i);
+      int fd = open(p, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
+      if (fd < 0) return -2; /* no slot files: unbounded, as before */
+      if (flock(fd, LOCK_EX | LOCK_NB) == 0) return fd;
+      close(fd);
+    }
+    if (!block) return -1;
+    usleep(200000);
+  }
+}
+static void slot_give(int fd) { if (fd >= 0) close(fd); }
+#endif
 static char **list_c(const char *dir, int *count) {
   char **v = 0;
   int n = 0, cap = 0;
@@ -1309,6 +1412,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   pid_t *pid;
   char *retried; /* 1: killed, to compile again alone; 2: compiled again */
   double *tstart, lastdone;
+  int *slot;
   srcs = list_c(cdir, &n);
   if (n == 0) die(73, "compile: no C files in", cdir);
   mkdirs(hostdir);
@@ -1321,8 +1425,10 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   pid = calloc(n, sizeof *pid);
   retried = calloc(n, 1);
   tstart = calloc(n, sizeof *tstart);
+  slot = malloc(n * sizeof *slot);
+  if (slot) for (int i = 0; i < n; i++) slot[i] = -2;
   lastdone = now_ms();
-  if (!objs || !fin || !pid || !retried || !tstart) die(71, "memory", "out of memory");
+  if (!objs || !fin || !pid || !retried || !tstart || !slot) die(71, "memory", "out of memory");
   if (objcache) {
     char h[4500];
     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
@@ -1391,6 +1497,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   }
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
+#ifndef _WIN32
+  grp_watch(pid, n);
+#endif
   for (;;) {
     if (again > 0 && running == 0 && bad < 0) { /* a compile the kernel killed: alone, once */
       char src[4600], inc[4500];
@@ -1402,7 +1511,10 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       snprintf(inc, sizeof inc, "-I%s", cdir);
       char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[k], 0};
       fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
-      pid[k] = spawn(argv, log, 0);
+#ifndef _WIN32
+      slot[k] = slot_take(1);
+#endif
+      pid[k] = spawn_ex(argv, log, 0, 1);
       tstart[k] = now_ms();
       if (pid[k] < 0) { bad = k; break; }
       running++;
@@ -1412,6 +1524,14 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       size_t len = strlen(srcs[next]) - 2;
       size_t m = (fin[next] ? strlen(fin[next]) : strlen(tmpdir) + len) + 32;
       if (objs[next]) { next++; continue; } /* from the object cache */
+#ifndef _WIN32
+      { /* a box slot, and beside running compiles the memory for one more; none running: wait for a slot */
+        long mb = running > 0 ? mem_avail_mb() : 0;
+        if (running > 0 && mb > 0 && mb < job_mb()) break;
+        slot[next] = slot_take(running == 0);
+        if (slot[next] == -1) break;
+      }
+#endif
       objs[next] = malloc(m);
       if (!objs[next]) die(71, "memory", "out of memory");
       if (fin[next]) snprintf(objs[next], m, "%s.tmp.%ld", fin[next], (long) getpid());
@@ -1419,7 +1539,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
       char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[next], 0};
-      pid[next] = spawn(argv, log, 0);
+      pid[next] = spawn_ex(argv, log, 0, 1);
       tstart[next] = now_ms();
       if (pid[next] < 0) { bad = next; break; }
       next++;
@@ -1443,7 +1563,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
             if (lim > 0 && s >= lim) {
               note("vs-aot: %s: %s has been compiling for %.0f s (limit VS_AOT_STALL_S=%d); stopping it: this module build "
                    "fails, see %s\n", CUR_MODULE, srcs[k], s, lim, log);
-              kill(pid[k], SIGTERM); /* cc-wasm-boot passes it to wasmtime */
+              kill(-pid[k], SIGTERM); /* its whole group: the driver and what it started (cc1, or cc-wasm-boot's wasmtime) */
               if (bad < 0) bad = k;
             } else
               note("vs-aot: %s: still compiling %s (%.0f s; %d/%d done)\n", CUR_MODULE, srcs[k], s, ndone, n - hits);
@@ -1457,6 +1577,10 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (pid[k] == p) {
         pid[k] = 0;
         running--;
+#ifndef _WIN32
+        slot_give(slot[k]);
+        slot[k] = -2;
+#endif
         if (WIFEXITED(st) && WEXITSTATUS(st) == 0) progress(++ndone, n - hits, t0);
         int killed = WIFSIGNALED(st);
         if (!killed && !(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { killed = log_kills(log) > kills; kills += killed; } /* each kill line credits one failure */
@@ -1470,6 +1594,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
         break;
       }
   }
+#ifndef _WIN32
+  grp_watch(0, 0);
+#endif
   t1 = now_ms();
   if (bad < 0) {
     char **argv = calloc((size_t) n + 8, sizeof *argv);
@@ -1743,6 +1870,239 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   return 1;
 }
 
+/* ---- THE RECORDS' OBJECTS (`--records <list> <run list>`): `vs run` starts a program from its stored records ----
+ * A line of the list is `<a record's module> <the sha256 its record gives it> <what the loader needs of it>`; the run list gets `objects <a shared object>` for each
+ * object that holds one of them, then a line a record, `<the sha256 of its bytes> <what the loader needs>`, in the list's order.
+ * The line `program` (the program's own file begins there) keeps its place.
+ *
+ * A record's native code is keyed by its bytes, whatever program names it: the store <cache>/.records/<toolchain, 16>/<HOST>.<recipe8>
+ * holds batches, <id>.so beside <id>.sha, the records in it (vsmod_describe_<sha, 16> each). Only the records no batch holds are
+ * compiled, together, as the next batch; its .sha is written after its .so, by a rename, so a build that is stopped leaves nothing that
+ * is taken for whole. The records of a pack stand in <aot>/prebuilt/records/<HOST>, looked at first. */
+typedef struct { char sha[65]; int so, next; } recobj_t;   /* next: the one before it of its hash, + 1 */
+static recobj_t *ROBJ;
+static int NROBJ, RHASH[1 << 16];
+static char **RSO;
+static int NRSO, *RSO_USED;
+static unsigned rhash(const char *h) {
+  unsigned v = 0;
+  for (int i = 0; i < 4; i++) v = v << 4 | (unsigned) (h[i] <= '9' ? h[i] - '0' : h[i] - 'a' + 10);
+  return v & 0xffff;
+}
+static int robj_find(const char *sha) {
+  for (int i = RHASH[rhash(sha)]; i; i = ROBJ[i - 1].next) if (!memcmp(ROBJ[i - 1].sha, sha, 64)) return ROBJ[i - 1].so;
+  return -1;
+}
+static void robj_add(const char *sha, int so) {
+  if (robj_find(sha) >= 0) return;
+  if (!(NROBJ & 1023) && !(ROBJ = realloc(ROBJ, sizeof *ROBJ * (size_t) (NROBJ + 1024)))) die(71, "memory", "out of memory");
+  recobj_t *o = ROBJ + NROBJ++;
+  memcpy(o->sha, sha, 64);
+  o->sha[64] = 0;
+  o->so = so;
+  o->next = RHASH[rhash(sha)];
+  RHASH[rhash(sha)] = NROBJ;
+}
+static void robj_batch(const char *dir, const char *id) {
+  char p[4700], l[80];
+  snprintf(p, sizeof p, "%s/%s.sha", dir, id);
+  FILE *f = fopen(p, "r");
+  if (!f) return;
+  RSO = realloc(RSO, sizeof *RSO * (size_t) (NRSO + 1));
+  RSO_USED = realloc(RSO_USED, sizeof *RSO_USED * (size_t) (NRSO + 1));
+  snprintf(p, sizeof p, "%s/%s.so", dir, id);
+  RSO[NRSO] = xstrdup(p);
+  RSO_USED[NRSO] = 0;
+  while (fgets(l, sizeof l, f)) if (strlen(l) == 65) { l[64] = 0; robj_add(l, NRSO); }
+  fclose(f);
+  NRSO++;
+}
+static void robj_store(const char *dir) {
+  DIR *d = opendir(dir);
+  struct dirent *e;
+  if (!d) return;
+  while ((e = readdir(d))) {
+    size_t n = strlen(e->d_name);
+    char id[300];
+    if (n < 5 || n > 299 || strcmp(e->d_name + n - 4, ".sha")) continue;
+    snprintf(id, sizeof id, "%.*s", (int) (n - 4), e->d_name);
+    robj_batch(dir, id);
+  }
+  closedir(d);
+}
+/* the records at paths[0..n) compiled as one batch of the store */
+static void records_build(const char *cache, const char *tid, const char *rhex, const char *dir, char **paths, char (*shas)[65], int n) {
+  char id[65], tmp[4600], cdir[4650], log[4700], list[4700], nat[4400], jar[4400], cls[4400], so[4700], p[4800], q[4800], hdr[4400], objcache[4300];
+  int native = 0, killed = 0;
+  sha256 s;
+  sha_init(&s);
+  for (int i = 0; i < n; i++) sha_update(&s, shas[i], 64);
+  sha_hex(&s, id);
+  id[32] = 0;
+  mkdirs(dir);
+  snprintf(tmp, sizeof tmp, "%s/%s.tmp.%ld", dir, id, (long) getpid());
+  snprintf(cdir, sizeof cdir, "%s/c", tmp);
+  mkdirs(cdir);
+  snprintf(log, sizeof log, "%s/build.log", tmp);
+  snprintf(list, sizeof list, "%s/list", tmp);
+  FILE *f = fopen(list, "w");
+  if (!f) die(73, "records: the list", list);
+  for (int i = 0; i < n; i++) {
+    char is[65];
+    if (!sha_file(paths[i], is)) die(66, "a record's module", paths[i]);
+    if (strcmp(is, shas[i])) die(66, "a record's module is not the one its record names", paths[i]);
+    fprintf(f, "%s\n", paths[i]);
+  }
+  if (fclose(f)) die(73, "records: the list", list);
+  double t = now_ms();
+  snprintf(CUR_MODULE, sizeof CUR_MODULE, "%d definitions", n);
+  int ok = emitter_ready(cache, tid, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
+  if (ok) {
+    const char *java = getenv("JAVA");
+    char cp[9000], xmx[32], nl[4800], nc[4800];
+    snprintf(xmx, sizeof xmx, "-Xmx%ldm", emit_heap_mb());
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
+    char *av[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", "--records", list, cdir, 0};
+    char *nv[] = {nat, "--records", (char *) native_path(list, nl, sizeof nl), (char *) native_path(cdir, nc, sizeof nc), 0};
+    ok = run_kill_retry(native ? nv : av, log, &killed);
+  }
+  if (!ok) {
+    fprintf(stderr, "vs-aot: the C of %d definitions could not be made; log %s\n", n, log);
+    exit(72);
+  }
+  snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
+  snprintf(p, sizeof p, "%s/vsmod.h", cdir);
+  if (!copy_file(hdr, p)) die(72, "records: the ABI header", hdr);
+  note("vs-aot: %d definitions as C in %.0f ms\n", n, now_ms() - t);
+  snprintf(so, sizeof so, "%s/%s.so", dir, id);
+  snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+  compile_native(cdir, dir, so, objcache, 0);
+  snprintf(p, sizeof p, "%s/sha", tmp);
+  f = fopen(p, "w");
+  if (!f) die(73, "records: publish", p);
+  for (int i = 0; i < n; i++) fprintf(f, "%s\n", shas[i]);
+  if (fclose(f)) die(73, "records: publish", p);
+  snprintf(q, sizeof q, "%s/%s.sha", dir, id);
+  if (rename(p, q)) die(73, "records: publish", q);
+  rm_rf(tmp);
+  robj_batch(dir, id);
+}
+/* THE CORE'S OWN LINES: a definition the ready-made core holds is one of the list's by its content (everything after its
+ * path), one for one. A table of their texts with a count each. */
+typedef struct { char *body; int left, next; } CoreLine;
+static CoreLine *CORE;
+static int NCORE, *COREH;
+#define CORE_BUCKETS 65536
+static unsigned text_hash(const char *s) {
+  unsigned h = 2166136261u;
+  for (; *s; s++) h = (h ^ (unsigned char) *s) * 16777619u;
+  return h & (CORE_BUCKETS - 1);
+}
+static CoreLine *core_line(const char *body) {
+  if (COREH) for (int i = COREH[text_hash(body)]; i; i = CORE[i - 1].next) if (!strcmp(CORE[i - 1].body, body)) return &CORE[i - 1];
+  return 0;
+}
+static void core_read(const char *path) {
+  char *l = 0;
+  size_t cap = 0;
+  FILE *f = fopen(path, "r");
+  if (!f) die(66, "the ready-made core's list", path);
+  if (!COREH && !(COREH = calloc(CORE_BUCKETS, sizeof *COREH))) die(71, "memory", "out of memory");
+  while (getline(&l, &cap, f) > 0) {
+    l[strcspn(l, "\n")] = 0;
+    char *b = strstr(l, ".wasm ");
+    if (!b) { if (*l) die(66, "a line of the ready-made core's list", l); continue; }
+    b += 6;
+    CoreLine *c = core_line(b);
+    if (c) { c->left++; continue; }
+    if (!(NCORE & 1023) && !(CORE = realloc(CORE, sizeof *CORE * (size_t) (NCORE + 1024)))) die(71, "memory", "out of memory");
+    unsigned h = text_hash(b);
+    CORE[NCORE] = (CoreLine) {xstrdup(b), 1, COREH[h]};
+    COREH[h] = ++NCORE;
+  }
+  fclose(f);
+  free(l);
+}
+
+static int records_main(const char *listp, const char *outp) {
+  char cache[4096], tid[65], rhex[65], dir[4400], pre[4400], tmpo[4500];
+  char *l = 0, *root = 0, **paths = 0, **rest = 0, **miss = 0, (*sha)[65] = 0, (*msha)[65] = 0;
+  size_t cap = 0;
+  int n = 0, nm = 0, own = -1, form = 0;
+  FILE *f = fopen(listp, "r");
+  if (!f) die(66, "the records' list", listp);
+  while (getline(&l, &cap, f) > 0) {
+    l[strcspn(l, "\n")] = 0;
+    if (!strcmp(l, "program")) { own = n; continue; }
+    if (!strncmp(l, "root ", 5)) { free(root); root = xstrdup(l + 5); continue; }
+    if (!strncmp(l, "core ", 5)) { core_read(l + 5); continue; }
+    char *sp = strstr(l, ".wasm ");   /* a path may hold a space: it ends at its .wasm */
+    if (sp) sp += 5;
+    if (!sp || strlen(sp) < 67 || sp[65] != ' ') { if (*l) die(66, "a line of the records' list", l); continue; }
+    if (!(n & 1023)) {
+      paths = realloc(paths, sizeof *paths * (size_t) (n + 1024));
+      rest = realloc(rest, sizeof *rest * (size_t) (n + 1024));
+      sha = realloc(sha, sizeof *sha * (size_t) (n + 1024));
+      if (!paths || !rest || !sha) die(71, "memory", "out of memory");
+    }
+    CoreLine *held = core_line(sp + 1);
+    if (held && held->left > 0) { held->left--; continue; }
+    *sp = 0;
+    paths[n] = malloc((root ? strlen(root) + 1 : 0) + strlen(l) + 1);
+    if (!paths[n]) die(71, "memory", "out of memory");
+    sprintf(paths[n], "%s%s%s", root ? root : "", root ? "/" : "", l);
+    if (sp[67] == ' ' && (sp[66] == '0' || sp[66] == '2')) {   /* a statement is numbered by its place among those that are left */
+      char *more = strchr(sp + 68, ' ');
+      if (!more) die(66, "a line of the records' list", l);
+      rest[n] = malloc(strlen(more) + 16);
+      if (!rest[n]) die(71, "memory", "out of memory");
+      sprintf(rest[n], "%c %d%s", sp[66], ++form, more);
+    } else rest[n] = xstrdup(sp + 66);
+    memcpy(sha[n], sp + 1, 64);
+    sha[n][64] = 0;
+    n++;
+  }
+  fclose(f);
+  free(l);
+  for (int i = 0; i < NCORE; i++) if (CORE[i].left) { fprintf(stderr, "vs-aot: the ready-made core holds a definition the program does not: %s\n", CORE[i].body); return 68; }
+  cache_dir(cache, sizeof cache);
+  toolchain_id(tid);
+  recipe_hash(rhex);
+  snprintf(pre, sizeof pre, "%s/prebuilt/records/" HOST, aot_dir());
+  snprintf(dir, sizeof dir, "%s/.records/%.16s/" HOST ".%.8s", cache, tid, rhex);
+  robj_store(pre);
+  robj_store(dir);
+  miss = malloc(sizeof *miss * (size_t) (n + 1));
+  msha = malloc(sizeof *msha * (size_t) (n + 1));
+  if (!miss || !msha) die(71, "memory", "out of memory");
+  int have = NROBJ;
+  for (int i = 0; i < n; i++)
+    if (robj_find(sha[i]) == -1) { memcpy(msha[nm], sha[i], 65); miss[nm++] = paths[i]; robj_add(sha[i], -2); }   /* asked for once */
+  if (nm) {
+    const char *noc = getenv("VS_AOT_NO_COMPILE");
+    if (noc && noc[0] && strcmp(noc, "0")) { fprintf(stderr, "vs-aot: VS_AOT_NO_COMPILE: %d definitions have no object; refusing to compile\n", nm); return 69; }
+    NROBJ = have;   /* the asked-for marks away again: the batch's own rows answer */
+    memset(RHASH, 0, sizeof RHASH);
+    for (int i = 0; i < have; i++) { unsigned h = rhash(ROBJ[i].sha); ROBJ[i].next = RHASH[h]; RHASH[h] = i + 1; }
+    records_build(cache, tid, rhex, dir, miss, msha, nm);
+  }
+  for (int i = 0; i < n; i++) {
+    int k = robj_find(sha[i]);
+    if (k < 0) die(73, "no object of", paths[i]);
+    RSO_USED[k] = 1;
+  }
+  snprintf(tmpo, sizeof tmpo, "%s.tmp.%ld", outp, (long) getpid());
+  if (!(f = fopen(tmpo, "w"))) die(73, "the run list", tmpo);
+  for (int k = 0; k < NRSO; k++) if (RSO_USED[k]) fprintf(f, "objects %s\n", RSO[k]);
+  for (int i = 0; i <= n; i++) {
+    if (i == own) fputs("program\n", f);
+    if (i < n) fprintf(f, "%s %s\n", sha[i], rest[i]);
+  }
+  if (fclose(f) || rename(tmpo, outp)) die(73, "the run list", outp);
+  printf("%d %d\n", n, nm);   /* the definitions of the program, and how many were compiled now */
+  return 0;
+}
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
   vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
@@ -1786,7 +2146,7 @@ int main(int argc, char **argv) {
     }
   }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --plan <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --records <list> <run list> | --plan <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
   }
@@ -1827,6 +2187,10 @@ int main(int argc, char **argv) {
     ir_object(argv[2], ir, sizeof ir);
     printf("%s\n", ir);
     return 0;
+  }
+  if (!strcmp(argv[1], "--records")) {
+    if (argc != 4) die(64, "usage", "vs-aot --records <list> <run list>");
+    return records_main(argv[2], argv[3]);
   }
   if (!strcmp(argv[1], "--build")) {
     if (argc != 3) die(64, "usage", "vs-aot --build <module.wasm>");

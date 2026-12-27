@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/Numbers-char_array
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:77f3d957b8f7f1c19adf82c6f7041fab9e3a33c3c62b43f3cab0f11b195edf88 83
+module value value.wasm sha256:2fbf31620bcce85e030e86d6e599e7cd096337a92babcbbbefbbf126a7b6eded 620 kind=2
+module meta meta.wasm sha256:ddc56a2ce0d307b4bc21d3c03c2ea6f8b90cd8982c79d16d6ddde667f29f5d38 495 kind=0
+leaf value 0 "cohost.shim/Numbers-char_array"
+leaf value 1 "\x01char-array"
+leaf value 2 "cohost.shim/RT-charCast"
+leaf value 3 "lookup-value"
+leaf value 4 "cohost.shim/host-typed-array"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Numbers-char_array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:any :ambiguous]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Numbers-char_array" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

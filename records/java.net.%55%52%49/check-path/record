@@ -1,0 +1,25 @@
+vs-record 1
+name java.net.URI/check-path
+source src/java/net/URI.vs
+span sha256:89a86e6d868a7623385923a85634424dfb10ee33d49a60a1995cc5edaf60ff56 225
+module fn fn.wasm sha256:da86071145a24d73aff85a4bc0a51fe9424f92bee75bf9f810d71b39b4a0bfe9 1654 kind=1 arity=67
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "count"
+leaf fn 2 "greater-than"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "get"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "values-not-equal"
+leaf fn 9 "java.net.URISyntaxException"
+leaf fn 10 "Relative path in absolute URI"
+leaf fn 11 "vs.interop/construct"
+leaf fn 12 "throw-error"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t2]] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t3] [:Join t3 :boolean t4]] [:fn [[t0 t1 [:or :nil t2]] :nil]]]
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.net.URI/check-path" ["s" "scheme" "path"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom not"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom >"] [12 :if [13 :var "and__2"] [14 :any "no-axiom not="] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :any "op throw"] [19 :const nil]]]
+cost none :any 3
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

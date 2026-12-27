@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.sql/rs-find-column
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:25318c9fdc0b1a3ffb1ad236642f3945d41c0d9a13a91c6fbe235b7ab74b208c 178
+module meta meta.wasm sha256:30797b72e8e2c1f1f25c6935f644f299c9d0bc26f17edd31cb97dcf5d88db85a 743 kind=0
+module fn fn.wasm sha256:efba49680b70c1014c304b6f91c5b56909293bb733789c0c579ade50ed6cf907 1024 kind=1 arity=66
+leaf meta 0 "cohost.sql/rs-find-column"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rs-find-column"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rs"
+leaf meta 10 "\x01label"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-5d4d532ffe37ba10"
+leaf fn 1 "\x02:cols"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "keep-indexed"
+leaf fn 5 "first"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "no such column: "
+leaf fn 8 "vs.core/rt-str2-door"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "\x01java.sql.SQLException"
+leaf fn 11 "str"
+leaf fn 12 "cohost.adapter/ex*"
+leaf fn 13 "throw-error"
+inline cohost.sql/sql-error
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :cols] t2] [:Seqable t2 t3]] [:fn [[t0 t1] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/rs-find-column" ["rs" "label"] [1 :let "i" [2 :any "no-axiom first"] [3 :if [4 :var "i"] [5 :any "op inc on a non-number"] [6 :call "cohost.sql/sql-error" [7 :let "a__sdf1003071830_1" [8 :const :other] [9 :let "b__sdf1003071830_1" [10 :var "label"] [11 :any "str of other than a text and a raw number"]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.core/maybe-min-hash
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:622cabebfeffe07ead26ad133ad21b0c0a4f7673da76a72f289624ff0c80b811 1974
+module meta meta.wasm sha256:a87974fe32a9456096f6cb689727d3a4fb4cc8448d5835865b52ec09889551b4 843 kind=0
+module fn fn.wasm sha256:b206ee97114c83b723ace53fcd374570a2961a9e1b9605c425e9c2274745b67f 895 kind=1 arity=65
+leaf meta 0 "cohost.core/maybe-min-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01maybe-min-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01hashes"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "takes a collection of hashes and returns [shift mask] or nil if none found"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/first"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/filter"
+leaf fn 3 "clo-b470f53cd55c6092"
+leaf fn 4 "clo-83c1823bd89ba852"
+leaf fn 5 "cohost.core/map"
+leaf fn 6 "clo-aaee60cd83764a15"
+leaf fn 7 "cohost.core/range"
+leaf fn 8 "cohost.core/max-mask-bits"
+leaf fn 9 "cohost.shim/Numbers-inc"
+inline cohost.core/inc
+type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/maybe-min-hash" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

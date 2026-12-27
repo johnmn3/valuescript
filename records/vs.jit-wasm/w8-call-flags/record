@@ -1,0 +1,32 @@
+vs-record 1
+name vs.jit-wasm/w8-call-flags
+source src/vs/jit_wasm.vs
+span sha256:8a40164f52faef70ad0dfb1614706ace170c8353b5df2c2fa3a166e197b33b65 1486
+module fn fn.wasm sha256:a75a1fc5487efd8c77cbb4c8a5cec4de7679c972a49726d826bf38cfc37eb3f3 2640 kind=1
+leaf fn 0 "fn"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 8 ""
+leaf fn 9 "vs.jit-wasm/w7i-tail-after-slash"
+leaf fn 10 "vs.jit-wasm/w8-name-flags"
+leaf fn 11 "vs.jit-wasm/-u5-core-name"
+leaf fn 12 "str"
+leaf fn 13 "js-obj"
+leaf fn 14 "vs.jit-wasm/w7i-scalar-op?"
+leaf fn 15 "bit-or"
+leaf fn 16 "slot"
+inline vs.jit-wasm/-wcnm
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-type-key
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:arity "bit-or" 4]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w8-call-flags" ["n"] [1 :let "f" [2 :call "vs.jit-wasm/ir-get" [3 :var "n"] [4 :const :other]] [5 :let "ftk" [6 :call "vs.jit-wasm/ir-type-key" [7 :var "f"]] [8 :let "sym?" [9 :any "no-axiom ="] [10 :let "argc" [11 :if [12 :var "sym?"] [13 :call "vs.jit-wasm/ir-call-argc" [14 :var "n"]] [15 :const 0]] [16 :if [17 :var "sym?"] [18 :any "no-axiom bit-or"] [19 :if [20 :any "no-axiom ="] [21 :const 0] [22 :if [23 :any "no-axiom ="] [24 :if [25 :any "no-axiom >="] [26 :const 512] [27 :const 0]] [28 :const 512]]]]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

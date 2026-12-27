@@ -1,0 +1,42 @@
+vs-record 1
+name clo-581c1f817702a7fa
+source src/java/net/URL.vs
+span sha256:005b744b68bf79382f7a1564cb495523b9da24441ec805812bba72ce72c8da18 2316
+module clo-581c1f817702a7fa clo-581c1f817702a7fa.wasm sha256:fdd7eada3062a1a31f3f43fc7098186564d9fbcf6a235df6691d426194fc828f 3395 kind=1 cid=clo-581c1f817702a7fa capc=0 argc=4 arity=68
+leaf clo-581c1f817702a7fa 0 "clojure.string/lower-case"
+leaf clo-581c1f817702a7fa 1 ":"
+leaf clo-581c1f817702a7fa 2 "clojure.string/index-of"
+leaf clo-581c1f817702a7fa 3 "["
+leaf clo-581c1f817702a7fa 4 "clojure.string/starts-with?"
+leaf clo-581c1f817702a7fa 5 "]"
+leaf clo-581c1f817702a7fa 6 "str"
+leaf clo-581c1f817702a7fa 7 "#"
+leaf clo-581c1f817702a7fa 8 "subs"
+leaf clo-581c1f817702a7fa 9 "?"
+leaf clo-581c1f817702a7fa 10 "clojure.string/last-index-of"
+leaf clo-581c1f817702a7fa 11 "Invalid port number :"
+leaf clo-581c1f817702a7fa 12 "\x02:vs-type"
+leaf clo-581c1f817702a7fa 13 "java.net.MalformedURLException"
+leaf clo-581c1f817702a7fa 14 "\x02:message"
+leaf clo-581c1f817702a7fa 15 "\x02:cause"
+leaf clo-581c1f817702a7fa 16 "vs.core/rt-kvmap-own"
+leaf clo-581c1f817702a7fa 17 "throw-error"
+leaf clo-581c1f817702a7fa 18 "java.net.URL/-handlers"
+leaf clo-581c1f817702a7fa 19 "lookup-value"
+leaf clo-581c1f817702a7fa 20 "contains?"
+leaf clo-581c1f817702a7fa 21 "unknown protocol: "
+leaf clo-581c1f817702a7fa 22 "java.net.URL"
+leaf clo-581c1f817702a7fa 23 "\x02:protocol"
+leaf clo-581c1f817702a7fa 24 "\x02:host"
+leaf clo-581c1f817702a7fa 25 "\x02:port"
+leaf clo-581c1f817702a7fa 26 "\x02:authority"
+leaf clo-581c1f817702a7fa 27 "values-equal"
+leaf clo-581c1f817702a7fa 28 "\x02:user-info"
+leaf clo-581c1f817702a7fa 29 "\x02:upath"
+leaf clo-581c1f817702a7fa 30 "\x02:query"
+leaf clo-581c1f817702a7fa 31 "\x02:ref"
+leaf clo-581c1f817702a7fa 32 "vs.core/rt-ds-lit"
+leaf clo-581c1f817702a7fa 33 "vs.core/rt-ds-put"
+leaf clo-581c1f817702a7fa 34 "vs.core/rt-kvmap-ds"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

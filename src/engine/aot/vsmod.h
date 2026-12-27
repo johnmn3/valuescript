@@ -58,34 +58,6 @@ typedef struct vs_thread {
   void *host;                      /* the loader's */
 } vs_thread;
 
-/* POPCNT: the objects are built for the oldest x86-64, whose popcount is a dozen instructions; every x86-64 made since 2008
- * has the one instruction. The module asks its CPU once, in vsmod_describe (each object is described when it is opened,
- * before any of its code runs), and the count takes the instruction where it is there. Other CPUs: the compiler's own */
-#if defined(__x86_64__)
-__attribute__((weak, visibility("hidden"))) uint8_t vs_hw_popcnt;
-static inline void vs_hw_init(void) {
-  uint32_t a = 1, b, c = 0, d;
-  __asm__("cpuid" : "+a"(a), "=b"(b), "+c"(c), "=d"(d));
-  vs_hw_popcnt = c >> 23 & 1;
-}
-static inline uint32_t vs_popcnt32(uint32_t v) {
-  uint32_t r;
-  if (__builtin_expect(!vs_hw_popcnt, 0)) return (uint32_t) __builtin_popcount(v);
-  __asm__("popcntl %1, %0" : "=r"(r) : "r"(v) : "cc");
-  return r;
-}
-static inline uint64_t vs_popcnt64(uint64_t v) {
-  uint64_t r;
-  if (__builtin_expect(!vs_hw_popcnt, 0)) return (uint64_t) __builtin_popcountll(v);
-  __asm__("popcntq %1, %0" : "=r"(r) : "r"(v) : "cc");
-  return r;
-}
-#else
-static inline void vs_hw_init(void) { }
-static inline uint32_t vs_popcnt32(uint32_t v) { return (uint32_t) __builtin_popcount(v); }
-static inline uint64_t vs_popcnt64(uint64_t v) { return (uint64_t) __builtin_popcountll(v); }
-#endif
-
 struct vs_inst {
   uint8_t *mem;                    /* memory 0's base (== memory->base, cached: it never moves) */
   vs_memory *memory;               /* memory 0 */
@@ -171,9 +143,8 @@ static inline uint64_t vs_sigcode(const char *s) {
 }
 
 /* Bounds. VS_GUARD (64-bit hosts; the loader reserves VSMOD_WINDOW): loads and stores are unchecked, the guard pages
- * trap. Otherwise every access checks addr + width against the memory's committed size. Bulk operations and atomic
- * stores and updates always check explicitly (their trap must come before any byte moves); an atomic load is a load
- * whose alignment is checked (ModC's ael). */
+ * trap. Otherwise every access checks addr + width against the memory's committed size. Bulk operations and atomics
+ * always check explicitly (their trap must come before any byte moves, and atomics also check alignment). */
 #define VS_BCHECK_M(I, m, a, w) do { if ((uint64_t) (a) + (w) > (m)->size) vs_trap((I), "out of bounds memory access"); } while (0)
 #define VS_BCHECK(I, a, w) VS_BCHECK_M((I), (I)->memory, (a), (w))
 #ifdef VS_GUARD

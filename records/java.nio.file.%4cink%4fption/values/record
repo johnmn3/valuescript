@@ -1,0 +1,14 @@
+vs-record 1
+name java.nio.file.LinkOption/values
+source src/java/nio/file/LinkOption.vs
+span sha256:0fc08fd6524a32d4bdec00d99696d12a2ee03f64638f2be62085683057190ac1 33
+module fn fn.wasm sha256:02da6c8111c8eb41ff655b6d21dad7b53926a90e1c588db70a527944f22cf3f2 494 kind=1 arity=64
+leaf fn 0 "java.nio.file.LinkOption/NOFOLLOW_LINKS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-vec-lit"
+type 1 [:fn [[] [:tuple [:named {:name :string :ordinal :long :vs-type :string}]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.nio.file.LinkOption/values" [] [1 :any "vector-items"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

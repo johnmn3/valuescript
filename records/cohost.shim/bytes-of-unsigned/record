@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/bytes-of-unsigned
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:651c57c53b3390f031c8cd00f67baede52f33c7083ddbfa76e523e849b5c8015 99
+module meta meta.wasm sha256:2378cedf27a8e1a63026821c7305004382059cf6fb31f5bb5e4e5c081b4aa658 794 kind=0
+module fn fn.wasm sha256:5f8fa759204326f0d7b53b0370b8beb5ad221f14fa7e89f8b479d10f6d45422b 632 kind=1 arity=65
+leaf meta 0 "cohost.shim/bytes-of-unsigned"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes-of-unsigned"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01us"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-byte_array"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-e3b5b555d01ec2c7"
+leaf fn 3 "mapv"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t1 :long t2] [:Join t2 t1 t3] [:Seqable t0 t1]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/bytes-of-unsigned" ["us"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

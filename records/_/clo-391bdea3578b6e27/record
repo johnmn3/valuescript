@@ -1,0 +1,13 @@
+vs-record 1
+name clo-391bdea3578b6e27
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:68fffc7d0f7f43f52e67f3eaf5bde44b9444b78f8edd6b7e11beb2c74e4d30b2 530
+module clo-391bdea3578b6e27 clo-391bdea3578b6e27.wasm sha256:a3892ddf11c02e7ee2e4051fe65c317b245a2518a9446074856d777aaa5ee776 1214 kind=1 cid=clo-391bdea3578b6e27 capc=3 argc=2 arity=69
+leaf clo-391bdea3578b6e27 0 "cohost.core/is$clojure_lang_IDeref"
+leaf clo-391bdea3578b6e27 1 "lookup-value"
+leaf clo-391bdea3578b6e27 2 "cohost.core/dot$deref"
+leaf clo-391bdea3578b6e27 3 "cohost.core/dot$get"
+leaf clo-391bdea3578b6e27 4 "reduced?"
+leaf clo-391bdea3578b6e27 5 "cohost.core/dot$reset"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

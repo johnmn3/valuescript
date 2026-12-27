@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.atom/fire-watches!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:6a680016a6d3a8d515a2e401f95a64d53aad64bb5ab2e97e49f5d75e7de5b62c 94
+module meta meta.wasm sha256:a779c69c8e61ee8dcaf9051cd59f3beaba81f91dae62682cb1d01dd8fc10748e 826 kind=0
+module fn fn.wasm sha256:630d4189e201932cbe16f5077282f5bacfa96dcf6edd9d8c6ac53051737fc749 1824 kind=1 arity=68
+leaf meta 0 "cohost.atom/fire-watches!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fire-watches!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01s"
+leaf meta 11 "\x01old"
+leaf meta 12 "\x01new"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:watches"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "vs.core/rt-kvec?"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "seq"
+leaf fn 7 "first"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "apply"
+leaf fn 14 "next"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t4] [:Get t1 [:key :watches] t4] [:Join [:or :nil [:seq t11]] t7 t9] [:Join t4 :nil t5] [:Join t5 [:or :nil [:seq t10]] t8] [:Join t6 :nil t7] [:Join t8 t9 [:or :nil t6]] [:Seqable t4 t10] [:Seqable t6 t11]] [:fn [[t0 t1 t2 t3] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/fire-watches!" ["a" "s" "old" "new"] [1 :any "op do"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

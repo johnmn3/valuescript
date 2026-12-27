@@ -1,0 +1,4 @@
+cohost.shim/wrap32
+vs.core/num-quot
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

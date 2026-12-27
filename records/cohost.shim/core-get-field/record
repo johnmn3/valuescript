@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.shim/core-get-field
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:757de208588f6612c63d82bc3c82b585261a2ba0d96c4d209ce787042c540520 225
+module meta meta.wasm sha256:e84ed831aa4efaad94d53a33e4b1f20e6a8dcc1a5769589a6d52747bd24bf5b6 798 kind=0
+module fn fn.wasm sha256:55857ccc67dce78d73d5d059834c413c35de1157fe4ef689f7eaec2d67467bf5 1167 kind=1 arity=66
+leaf meta 0 "cohost.shim/core-get-field"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-get-field"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/get-field of a proxy: the field in the map the\x0a   proxy's deref chain bottoms out in (@@this), as stock's."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.shim/ProxyValue"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:methods"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "\x01deref"
+leaf fn 9 "\x01java.lang.IllegalStateException"
+leaf fn 10 "proxy has no deref method"
+leaf fn 11 "cohost.adapter/ex*"
+leaf fn 12 "throw-error"
+leaf fn 13 "deref"
+inline cohost.shim/proxy-deref
+inline cohost.shim/proxy-value?
+type 1 [:all [t0 t1] [] [:fn [[[:atom t0] t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-get-field" ["p" "f"] [1 :let "c__gdf2078141965_0" [2 :any "no-axiom deref"] [3 :let "k__gdf2078141965_0" [4 :var "f"] [5 :let "r__gdf2078141965_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf2078141965_0"]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

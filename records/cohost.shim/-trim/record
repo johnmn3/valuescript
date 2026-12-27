@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/-trim
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:370d438c55b3d3bb07d4f732c6e5c5594cdd008d8cbf51577963941a7623ad8f 329
+module meta meta.wasm sha256:02461be2d261bd32a86204cb0e1201ed9636ebd59b5e1698a410cd40eb6cc57c 485 kind=0
+module fn fn.wasm sha256:d8805fea52c21d281b756052b0521d91376e1c5e7463f1b4042673fd28e8c198 1765 kind=1 arity=65
+leaf meta 0 "cohost.shim/-trim"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "identity"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "clo-70dd39c8d8adfab0"
+leaf fn 8 "cohost.shim/h-char-code"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "vs.core/num-le"
+leaf fn 14 "vs.core/rt-text-subs3"
+inline cohost.shim/nn
+type 1 [:all [t0] [[:Counted t0]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-trim" ["s"] [1 :let "s'1" [2 :call "cohost.shim/nn" [3 :var "s"]] [4 :let "n" [5 :any "count-receiver"] [6 :let "sp?" [7 :fn []] [8 :let "b" [9 :loop [["i" [10 :const 0]]] [11 :if [12 :let "and__0" [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :if [17 :var "and__0"] [18 :any "op call"] [19 :var "and__0"]]] [20 :recur [21 :op "inc" ["raw"] [22 :var "i"]]] [23 :var "i"]]] [24 :let "e" [25 :loop [["j" [26 :var "n"]]] [27 :if [28 :let "and__0'1" [29 :op ">" ["raw" "raw"] [30 :var "j"] [31 :var "b"]] [32 :if [33 :var "and__0'1"] [34 :any "op call"] [35 :var "and__0'1"]]] [36 :recur [37 :op "dec" ["raw"] [38 :var "j"]]] [39 :var "j"]]] [40 :any "no-axiom vs.core/rt-text-subs3"]]]]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

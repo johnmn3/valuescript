@@ -1,0 +1,24 @@
+vs-record 1
+name java.net.URI/-of-string
+source src/java/net/URI.vs
+span sha256:ca767624acd85c2cc16b7bdf7ba971f808f2108d444e1975c00f6b55d0acf1b7 469
+module fn fn.wasm sha256:690c9f984f6c50d16ddd4c8ceaa49e1985936a4e3091252c2fc3302be8346798 1346 kind=1 arity=65
+leaf fn 0 "\x02:scheme"
+leaf fn 1 "get"
+leaf fn 2 ""
+leaf fn 3 ":"
+leaf fn 4 "str"
+leaf fn 5 "\x02:authority"
+leaf fn 6 "//"
+leaf fn 7 "\x02:upath"
+leaf fn 8 "\x02:query"
+leaf fn 9 "?"
+leaf fn 10 "\x02:fragment"
+leaf fn 11 "#"
+leaf fn 12 "java.net.URI/-parse"
+type 1 [:all [t0 t1] [[:Get t0 [:key :authority] :string] [:Get t0 [:key :fragment] :string] [:Get t0 [:key :query] :string] [:Get t0 [:key :scheme] :string] [:Get t0 [:key :upath] [:or :nil t1]] [:Join t1 :string :string]] [:fn [[t0] [:map :none :none]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.net.URI/-of-string" ["m"] [1 :call "java.net.URI/-parse" [2 :any "no-axiom str"]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

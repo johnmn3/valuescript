@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.core/prefer-method
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7b6ea9ac8054b35e8c38b4419157f4cc8cd09c9fa1a2fb71d3990db4b8af44d7 341
+module meta meta.wasm sha256:65db6eedae96d1ee5e09f606ccd4461f30cbb52cf31f4a9f6cc12349d76f0766 1053 kind=0
+module fn fn.wasm sha256:a768a19a4e8a80f6e06fccf2393d9a34d5ca7aa88908cb5ae7c14ea8f8e5950c 579 kind=1 arity=67
+leaf meta 0 "cohost.core/prefer-method"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prefer-method"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01multifn"
+leaf meta 10 "\x01dispatch-val-x"
+leaf meta 11 "\x01dispatch-val-y"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Causes the multimethod to prefer matches of dispatch-val-x over dispatch-val-y \x0a   when there is a conflict"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$preferMethod"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/prefer-method" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

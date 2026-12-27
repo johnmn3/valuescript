@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.io/text-buf-append
+source vendor/cohost/src/cohost/io.cljc
+span sha256:3a83abe15a147b86df6f4b82a56c23cfd9b55b64fa6515aed0ce8f5df6bfae4c 438
+module meta meta.wasm sha256:3c50bb72ca5eed8779e986705ab9f08bcbd28632e81ea66860560c295a8aaf8a 901 kind=0
+module fn fn.wasm sha256:941709699ac4ffeb9621fa239277b4a3efc9f7b2351a8ee16d47aa1376ab1922 702 kind=1 arity=66
+leaf meta 0 "cohost.io/text-buf-append"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01text-buf-append"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Append t to buf, returning the (possibly same) buffer for swap!."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "\x01t"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.interop/java-str"
+leaf fn 1 "string?"
+leaf fn 2 "conj"
+type 1 [:all [t0 t1 t2 t3] [[:Conj t2 [:any [:no-summary "vs.interop/java-str"]] t3] [:Join t0 [:tuple] t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.interop/java-str"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/text-buf-append" ["buf" "t"] [1 :let "s" [2 :call "vs.interop/java-str" [3 :var "t"]] [4 :if [5 :any "no-axiom string?"] [6 :call "vs.interop/java-str" [7 :var "buf"] [8 :var "s"]] [9 :any "conj-receiver"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.shim/-without
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9fa51fa6d993feaef8dec08083f959d498920005f65e03728f5e45ab80705e78 187
+module meta meta.wasm sha256:7c4ddcb5b89ff2fa575c1f918bd57a9c3aea5351e07fed1635a79dcdf61479fc 488 kind=0
+module fn fn.wasm sha256:03c1abff034804e257acb22ece3a3d7ba955d2a94680d98e1b4cdecd36fb7e27 1845 kind=1 arity=66
+leaf meta 0 "cohost.shim/-without"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost.memory/hosting"
+leaf fn 9 "deref"
+leaf fn 10 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 11 "\x02:type"
+leaf fn 12 "\x02:cohost.memory/no-hosting"
+leaf fn 13 "\x02:op"
+leaf fn 14 "\x02:ops"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "\x02:dissoc"
+leaf fn 19 "cons"
+leaf fn 20 "seq-rest"
+leaf fn 21 "cohost.memory/t-swap-root!"
+leaf fn 22 "cohost.shim/h-transient?"
+leaf fn 23 "cohost.shim/h-dissoc!"
+leaf fn 24 "dissoc"
+inline cohost.memory/t-dissoc
+inline cohost.shim/transient-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Dissoc t0 t1 t2] [:Get t0 [:key :cohost/kind] t7] [:Get t0 [:key :memory/scope] [:atom t3]] [:Get t0 [:key :memory/state] [:atom t5]] [:Get t3 [:key :closed] t4] [:Get t5 [:key :sealed] t6]] [:fn [[t0 t1] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-without" ["x" "k"] [1 :if [2 :call "cohost.shim/transient-value?" [3 :var "x"]] [4 :call "cohost.memory/t-dissoc" [5 :var "x"] [6 :var "k"]] [7 :if [8 :let "callee__v" [9 :any "op var"] [10 :any "op call"]] [11 :let "callee__v'1" [12 :any "op var"] [13 :any "op call"]] [14 :any "no-axiom dissoc"]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

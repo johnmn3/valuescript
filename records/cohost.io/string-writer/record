@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.io/string-writer
+source vendor/cohost/src/cohost/io.cljc
+span sha256:899a366ed524f5e63a238c198ce4838b8b68f11fb3043db607a111cdb04fbbe0 690
+module meta meta.wasm sha256:510c88e377f47ed6984328a432bcb194b172073aa1432aaa500f2940268e7e39 1140 kind=0
+module fn fn.wasm sha256:6aeb2bfe6702d10a1e2de28eb9367f050d3f4dc564519cae3019ab665b075c0f 698 kind=1 arity=64
+leaf meta 0 "cohost.io/string-writer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01string-writer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A fresh StringWriter. On the JVM the StringBuilder lives in the\x0a   record's `under` field so append and toString do not deref a state\x0a   atom. No per-call atom: close/flush of this writer is a no-op (stock\x0a   with-out-str never closes). The 7-arg record ctor carries\x0a   :cohost/kind in the extmap without an assoc copy (F1 ARM1: RT.assoc\x0a   was a measurable leaf under string-writer)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.io/string-writer"
+leaf fn 1 "\x02:text"
+leaf fn 2 "cohost.io/new-text-buf"
+leaf fn 3 "\x02:closed?"
+leaf fn 4 "\x02:file"
+leaf fn 5 "\x02:out"
+leaf fn 6 "vs.core/rt-ds-lit"
+leaf fn 7 "vs.core/rt-ds-put"
+leaf fn 8 "vs.core/rt-kvmap-ds"
+leaf fn 9 "atom"
+leaf fn 10 "cohost.io/value"
+inline cohost.io/writer-over
+type 1 [:fn [[] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/string-writer" [] [1 :call "cohost.io/writer-over" [2 :const :other] [3 :const nil] [4 :const nil]]]
+cost none :callee 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.sql/execute-query!
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:8eb64f49f28c2c86182f59d54e037777bf1eebfe228232a971ec483a8005d9d8 136
+module meta meta.wasm sha256:ebcfba259f2f2cd9167d6f70c914573d0bb7c62dbba8c76c013b91b6e84a033f 763 kind=0
+module fn fn.wasm sha256:44932ff6a512b5da3066b1c3d93477318e6d5131d5c87cfd7219a88fdab32f1d 1457 kind=1 arity=66 rest=1
+leaf meta 0 "cohost.sql/execute-query!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01execute-query!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stmt"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01sql"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "seq-rest"
+leaf fn 2 "\x01vacohost.sql/execute!"
+leaf fn 3 "cohost.sql/execute!"
+leaf fn 4 "\x02:state"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:result"
+leaf fn 9 "seq"
+leaf fn 10 "str"
+leaf fn 11 "lookup-value"
+leaf fn 12 "first"
+leaf fn 13 "keys"
+leaf fn 14 "map"
+leaf fn 15 "vec"
+leaf fn 16 "\x02:cohost/kind"
+leaf fn 17 "\x02:cohost.sql/result-set"
+leaf fn 18 "\x02:rows"
+leaf fn 19 "\x02:cols"
+leaf fn 20 "\x02:statement"
+leaf fn 21 "\x02:i"
+leaf fn 22 "\x02:closed?"
+leaf fn 23 "\x02:was-null?"
+leaf fn 24 "zipmap"
+leaf fn 25 "atom"
+leaf fn 26 "vs.core/rt-ds-lit"
+leaf fn 27 "vs.core/rt-ds-put"
+leaf fn 28 "vs.core/rt-kvmap-ds"
+inline cohost.sql/result-set
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Get [:or :nil t3] [:any [:no-summary "vs.core/prog--nth--2"]] t6] [:Get t0 [:key :keys?] t7] [:Get t0 [:key :sql] t8] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :state] [:atom t2]] [:Get t0 [:key :state] [:atom t4]] [:Get t0 [:key :state] [:atom t9]] [:Get t2 [:key :params] [:or :nil t3]] [:Get t4 [:key :result] [:or :nil t5]] [:Seqable [:or :nil t3] t13] [:Seqable t3 [:tuple t11 t12]]] [:fn [[t0 & t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/execute-query!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

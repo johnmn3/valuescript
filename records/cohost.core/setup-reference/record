@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.core/setup-reference
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:caeeea162501b226818caa4995bf34af193b20981954cadb5684498817b96cc5 263
+module meta meta.wasm sha256:e947863bcd63782ad9eee03457cfd3a8acec43ab6e05a07dca1607da50a38258 761 kind=0
+module fn fn.wasm sha256:292e1d65cfc697b22dd7b11b5c199fb2fb81b6129e31ac48319e256a8daf8c36 1193 kind=1 arity=66
+leaf meta 0 "cohost.core/setup-reference"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01setup-reference"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01r"
+leaf meta 11 "\x01options"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/hash-map"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x01vacohost.core/hash-map"
+leaf fn 3 "make-variadic-fn"
+leaf fn 4 "cons"
+leaf fn 5 "make-arity-fn"
+leaf fn 6 "cohost.core/apply"
+leaf fn 7 "\x02:meta"
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "cohost.core/dot$resetMeta"
+leaf fn 11 "lookup-value"
+leaf fn 12 "\x02:validator"
+leaf fn 13 "cohost.core/dot$setValidator"
+type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/setup-reference" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

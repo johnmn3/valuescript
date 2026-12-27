@@ -1,0 +1,17 @@
+clojure.core/merge
+cohost.io/read-char!
+cohost.shim/code-peek
+cohost.shim/code-skip!
+cohost.shim/edn-scan!
+cohost.shim/h-sb-append!
+contains?
+list
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/when-core

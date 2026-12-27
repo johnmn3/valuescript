@@ -1,0 +1,5 @@
+apply
+cohost.shim/thread-layer
+cohost.thread/new-thread
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-379b1bfabf1f902a
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cf90e278da724bec614ff78d1b81c80d4e82ce5911670a60bc9adc1842dbeaac 22071
+module clo-379b1bfabf1f902a clo-379b1bfabf1f902a.wasm sha256:591692ff78387f8875466e0a8eee3c0ae22f67c0126a480b64146d05f5cee6cb 523 kind=1 cid=clo-379b1bfabf1f902a capc=0 argc=1 arity=65
+leaf clo-379b1bfabf1f902a 0 "nth"
+leaf clo-379b1bfabf1f902a 1 "set"
+leaf clo-379b1bfabf1f902a 2 "vs.core/rt-vec-lit"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

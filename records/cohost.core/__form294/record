@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.core/__form294
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e9c1273353e53949fb3eb3a265f67ae095ca36dfc7342f76664651e97f9dbcd6 245
+module meta meta.wasm sha256:6a813768f0a8359e3d49c3b79d475b3fb746b369044ae5051132b9de8f2f4712 827 kind=0
+leaf meta 0 "cohost.core/when"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01when"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01test"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01body"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Evaluates test. If logical true, evaluates body in an implicit do."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

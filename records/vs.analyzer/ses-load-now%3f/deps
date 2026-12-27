@@ -11,6 +11,8 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+vs.analyzer-scope/nsc-registered
+vs.analyzer/cljs-let-defs?
 vs.analyzer/ses-class-decl?
 vs.analyzer/ses-def-cell-head?
 vs.analyzer/ses-file-work?

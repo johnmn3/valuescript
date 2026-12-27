@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/cal-fdiv
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:55581c35e4e4aee99b77f13b9e0c117785335dcf53cf0a4749d4f409504cc6c1 84
+module meta meta.wasm sha256:a38a46dd19f3885740871ee776032574b402960f796fdb96275a1713d10ff848 788 kind=0
+module fn fn.wasm sha256:bf4d8d88c64c747f4804604c532c4d367d4bb6db41092b5fbe0b4fbb72f393a2 684 kind=1 arity=66
+leaf meta 0 "cohost.shim/cal-fdiv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cal-fdiv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-rem"
+leaf fn 1 "vs.core/num-neg?"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-dec"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :quot t0 t1 t2] [:Arith :rem t0 t1 t3] [:Num t2]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/cal-fdiv" ["a" "b"] [1 :let "r" [2 :op "rem" ["raw" "raw"] [3 :var "a"] [4 :var "b"]] [5 :if [6 :any "no-axiom vs.core/num-neg?"] [7 :op "dec" ["raw"] [8 :op "quot" ["raw" "raw"] [9 :var "a"] [10 :var "b"]]] [11 :op "quot" ["raw" "raw"] [12 :var "a"] [13 :var "b"]]]]]
+cost none :any 6
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

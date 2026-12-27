@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.thread/action-failed!
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b4b783dc8a67a1e0428afd9300544b075cc2cd5454f14bcbb5c122edf547fdfe 429
+module meta meta.wasm sha256:c498d3b5f56d598b479b6815195b0ba4c0424acb38ccbe96ba2af517f09576ea 990 kind=0
+module fn fn.wasm sha256:234ff6ade364804cfbadd737c9bed212b3389a663c2632d9083d071cb41b9e77 1371 kind=1 arity=66
+leaf meta 0 "cohost.thread/action-failed!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01action-failed!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Record an action's error; call the handler; in :fail mode stop the\x0a   agent (its queued actions wait for restart-agent). True to keep draining."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ag"
+leaf meta 12 "\x01error"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "\x02:errors"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "conj"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 9 "\x02:ctl"
+leaf fn 10 "deref"
+leaf fn 11 "\x02:handler"
+leaf fn 12 "identity"
+leaf fn 13 "clo-83d5cb80c5215db7"
+leaf fn 14 "cohost.adapter/try-all"
+leaf fn 15 "\x02:fail"
+leaf fn 16 "\x02:mode"
+leaf fn 17 "identical?"
+leaf fn 18 "assoc"
+leaf fn 19 "\x02:failed"
+leaf fn 20 "\x02:queued"
+leaf fn 21 "swap!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :ctl] [:atom t1]] [:Get t0 [:key :ctl] [:atom t4]] [:Get t0 [:key :errors] t5] [:Get t1 [:key :handler] [:or :nil [:fn [[t0 :keyword] t2]]]] [:Get t1 [:key :mode] t3] [:Join t2 :nil t6] [:Join t6 :nil t7]] [:fn [[t0 :keyword] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/action-failed!" ["ag" "error"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

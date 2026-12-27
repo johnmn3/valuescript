@@ -1,0 +1,50 @@
+vs-record 1
+name cohost.hosts.vs/re-walk
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:78e71cdcc2f2a894057c80130910c2a6d527f12a52b4acabef6e143e0b63be9c 850
+module meta meta.wasm sha256:7a519e5e2e097974c6bceb43580e1904aac5fda326ff604956096a2290d28825 939 kind=0
+module fn fn.wasm sha256:11b8beeee726ff54acbc75fad5c843b0c01b27008408d50f0b561146bf562429 3540 kind=1 arity=67
+leaf meta 0 "cohost.hosts.vs/re-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01re-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "every match of re in s from index base on, left to right, as [start end [group0 group1 ...]]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01re"
+leaf meta 12 "\x01s"
+leaf meta 13 "\x01base"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-text-subs2"
+leaf fn 1 "re-seq"
+leaf fn 2 "vec"
+leaf fn 3 "clojure.string/split"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "transient"
+leaf fn 7 "persistent!"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "string?"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "first"
+leaf fn 14 "vs.core/rt-conj-door"
+leaf fn 15 "vs.core/prog--conj!--2"
+leaf fn 16 "vs.core/num-zero?"
+leaf fn 17 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/re-walk" ["re" "s" "base"] [1 :let "sub" [2 :if [3 :any "no-axiom vs.core/num-zero?"] [4 :var "s"] [5 :any "no-axiom vs.core/rt-text-subs2"]] [6 :let "ms" [7 :any "no-axiom re-seq"] [8 :if [9 :any "no-axiom nil?"] [10 :op "vector" []] [11 :let "ms'1" [12 :any "no-axiom vec"] [13 :let "parts" [14 :call "clojure.string/split" [15 :var "sub"] [16 :var "re"] [17 :const -1]] [18 :let "n" [19 :op "count" ["any"] [20 :var "ms'1"]] [21 :let "skip0" [22 :op "<" ["raw" "raw"] [23 :any "count-receiver"] [24 :op "inc" ["raw"] [25 :var "n"]]] [26 :loop [["k" [27 :const 0]] ["pos" [28 :const 0]] ["pi" [29 :const 0]] ["out" [30 :op "vector" []]]] [31 :if [32 :any "no-axiom vs.core/num-ge"] [33 :var "out"] [34 :let "m" [35 :let "r__gdf101322610_0" [36 :any "no-axiom vs.core/rt-nth-door"] [37 :if [38 :any "no-axiom vs.core/rt-same?"] [39 :any "no-axiom vs.core/prog--nth--2"] [40 :var "r__gdf101322610_0"]]] [41 :let "g" [42 :if [43 :any "no-axiom string?"] [44 :any "vector-items"] [45 :any "no-axiom vec"]] [46 :let "z" [47 :let "and__0" [48 :var "skip0"] [49 :if [50 :var "and__0"] [51 :any "no-axiom vs.core/num-zero?"] [52 :var "and__0"]]] [53 :let "start" [54 :if [55 :var "z"] [56 :const 0] [57 :op "+" ["raw" "raw"] [58 :var "pos"] [59 :any "count-receiver"]]] [60 :let "end" [61 :op "+" ["raw" "raw"] [62 :var "start"] [63 :any "count-receiver"]] [64 :recur [65 :op "inc" ["raw"] [66 :var "k"]] [67 :var "end"] [68 :if [69 :var "z"] [70 :var "pi"] [71 :op "inc" ["raw"] [72 :var "pi"]]] [73 :let "t__tdf101322610_2" [74 :var "out"] [75 :let "x__tdf101322610_2" [76 :any "vector-items"] [77 :op "conj" ["any" "any"] [78 :var "t__tdf101322610_2"] [79 :var "x__tdf101322610_2"]]]]]]]]]]]]]]]]]]]]
+cost none :any 3
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

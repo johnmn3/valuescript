@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.shim/write-dot
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:66286164c987279e57e8f9374b497a55d6d7fa83e6a57bce599afe865bf1d76a 807
+module meta meta.wasm sha256:909ebe7ecbd02d6dff74aee0dbd034b2fcc1b97a6684572360107c4e40d3c89b 963 kind=0
+module fn fn.wasm sha256:d2720ce3b8f94d454b112f8cc9fe604a5cacb6ca43c103df0316d32e086c6a98 879 kind=1 arity=65
+leaf meta 0 "cohost.shim/write-dot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-dot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "dot$write: .write on an io-layer writer appends directly. Other targets\x0a   use the generic host-object? / invoke-member / -write dispatcher."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01fallback"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-3b6b361ef1cb85f2"
+leaf fn 1 "clo-3d44175cf5525115"
+leaf fn 2 "clo-a2891c8c649fc662"
+leaf fn 3 "clo-d488c97f4b62c6b8"
+leaf fn 4 "clo-9b094edd80fbe788"
+leaf fn 5 "make-variadic-fn"
+leaf fn 6 "cons"
+leaf fn 7 "make-arity-fn"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Get [:or :nil t2] [:key :cohost/kind] [:or :nil t28]] [:Get [:or :nil t2] [:key :kind] t29] [:Get [:or :nil t2] [:key :state] [:atom t14]] [:Get [:or :nil t6] [:key :cohost/kind] [:or :nil t30]] [:Get [:or :nil t6] [:key :kind] t31] [:Get [:or :nil t6] [:key :state] [:atom t16]] [:Get t14 [:key :closed?] t15] [:Get t14 [:key :handle] [:fn [[] t22]]] [:Get t14 [:key :out] t24] [:Get t16 [:key :closed?] t17] [:Get t16 [:key :handle] [:fn [[] t23]]] [:Get t16 [:key :out] t25] [:Get t18 [:key :closed?] t19] [:Get t20 [:key :closed?] t21] [:Get t24 [:key :state] [:atom t18]] [:Get t24 [:key :state] [:atom t26]] [:Get t25 [:key :state] [:atom t20]] [:Get t25 [:key :state] [:atom t27]] [:Join :keyword t32 t33] [:Join :keyword t34 t35] [:Join :nil t14 t36] [:Join :nil t16 t37] [:Join t28 t29 t38] [:Join t30 t31 t39] [:Join t38 :nil t32] [:Join t39 :nil t34]] [:fn [[[:fn [[[:or :nil t0]] t1]]] [:fn [[[:or :nil t0]] t1] [[[:or :nil t2] :long] [:any [:arity "local" 2]]] [[[:or :nil t3] t4 t5] [:any [:arity "local" 3]]] [[[:or :nil t6] :long t7 t8] [:any [:arity "local" 4]]] [[[:or :nil t9] t10 t11 t12 & t13] [:any :apply-unknown]]]]]]
+cost v1 resources=blocks,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/write-dot" ["fallback"] [1 :fn []]]
+cost lp c.1 1
+cost lp s.1 136
+cost bound blocks 1
+cost bound sigma 136
+cost kept blocks 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

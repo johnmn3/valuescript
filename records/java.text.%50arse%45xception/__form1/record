@@ -1,0 +1,22 @@
+vs-record 1
+name java.text.ParseException/__form1
+source src/java/text/ParseException.vs
+span sha256:6a6ff01ff9be708e484293e348ecf1a3ba26075a2af6d1980885221900112a60 264
+module meta meta.wasm sha256:46b6dfb3988770d8e51ee2af4472164a31673b0a819cc0f2e04571fc76b52a90 877 kind=0
+leaf meta 0 "java.text.ParseException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Exception"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-9a5ea0264b8dca02"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getErrorOffset"
+leaf meta 8 "clo-25ac3081c64708ea"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.core/rt-ds-lit"
+leaf meta 11 "vs.core/rt-ds-put"
+leaf meta 12 "vs.core/rt-kvmap-ds"
+leaf meta 13 "vs.interop/register-class!"
+inline vs.interop/throwable
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -1,0 +1,6 @@
+deref
+get
+java.util.regex.Matcher/-flagged
+java.util.regex.Matcher/-source
+nil?
+vs.macros/defn-core

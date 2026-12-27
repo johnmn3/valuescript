@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_ISeq
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:915d94399e3d20924a9e36600b12102a343a22bf2668943a2bd7abc2087be569 78
+module value value.wasm sha256:ddc445fdd1a925089102a67126a1dcabb8fc9ed513fc7a00484830d34d25d2d1 525 kind=2
+module meta meta.wasm sha256:c71a9f2b62d86b799f2499d98e2f36c3a7d4679ad9fe629d4a8c8e4d3b4bee39 497 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_ISeq"
+leaf value 1 "\x01clojure.lang.ISeq"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_ISeq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_ISeq" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

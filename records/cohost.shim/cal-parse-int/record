@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/cal-parse-int
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:72fccc007d14bc0b2d8874e9d6959d896cc8c9e5a5f458e9a947cab0cfb8473c 156
+module meta meta.wasm sha256:bb1f3e372de17aca31d1d7275e212c3ad7ed63052bb23117928c2b85bdc084cc 887 kind=0
+module fn fn.wasm sha256:b8e0beedb9982573d2d8c53b2aeb36697b53d043ef5b284d2046909f6a01a999 528 kind=1 arity=65
+leaf meta 0 "cohost.shim/cal-parse-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cal-parse-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Digits of s as a long (s is digits only, checked by the caller)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-600f517e05050ffa"
+leaf fn 1 "reduce"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/cal-parse-int" ["s"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

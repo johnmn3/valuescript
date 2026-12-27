@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.core/compare-and-set!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0fb96028c003b40ec04a8b8d3aba0de9afe6ed7571239e688ffd285a83ef5184 339
+module meta meta.wasm sha256:54d81b1e708c84981f8bc16726e12406c24a35c856f2b55d925c3fb2c2008efa 1091 kind=0
+module fn fn.wasm sha256:93f9e4e666ece961fe272470d881504a3cec24180585476ddd913e0064ddbd5d 580 kind=1 arity=67
+leaf meta 0 "cohost.core/compare-and-set!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare-and-set!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01atom"
+leaf meta 10 "\x01oldval"
+leaf meta 11 "\x01newval"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Atomically sets the value of atom to newval if and only if the\x0a  current value of the atom is identical to oldval. Returns true if\x0a  set happened, else false"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$compareAndSet"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/compare-and-set!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

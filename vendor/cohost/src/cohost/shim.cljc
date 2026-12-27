@@ -84,11 +84,15 @@
 (def ^:private h-sb-str (host/capability :sb-string))
 (def ^:private h-string-builder (host/capability :string-builder))
 (def ^:private h-char-code (host/capability :char-code))
+;; only a host whose parser refuses what Long.parseLong refuses (js/parseInt
+;; reads "12x" as 12); the others' digits are read by parse-radix itself
+(def ^:private h-parse-long #?(:vs (host/capability :parse-long) :default (fn [_] nil)))
 (def ^:private h-index-of (host/capability :index-of))
 (def ^:private h-upper-case (host/capability :upper-case))
 (def ^:private h-lower-case (host/capability :lower-case))
 (def ^:private h-re-find-at (host/capability :re-find-at))
 (def ^:private h-re-match-full (host/capability :re-match-full))
+(def ^:private h-re-looking-at (host/capability :re-looking-at))
 
 ;; the layer's transient check, sorted-guarded: a guarded transient is a
 ;; plain tagged map (memory/as-transient), never a sorted collection --
@@ -557,12 +561,15 @@
     ;; a layer atom (unit 5) IS a clojure.lang.Atom through the
     ;; facade; before the map branch, which would name it a map
     (atom-layer/atom-value? x) 'clojure.lang.Atom
-    (map? x) (cond ;; an Eve-backed map is a hash map at the seam
+    ;; a map the host tags with a class of its own (adapter :tagged-class): VS's unbound root is
+    ;; {:vs-type "clojure.lang.Var$Unbound" :var v}, its class Var$Unbound, not a map's
+    (map? x) (or (host/tagged-class x)
+               (cond ;; an Eve-backed map is a hash map at the seam
                    ;; (unit 4): Eve has the one map type
                    (memory/eve-backed? x) 'clojure.lang.PersistentHashMap
                    (h-sorted? x) 'clojure.lang.PersistentTreeMap
                    (hash-map-kind? x) 'clojure.lang.PersistentHashMap
-                   :else 'clojure.lang.PersistentArrayMap)
+                   :else 'clojure.lang.PersistentArrayMap))
     (host-queue? x) 'clojure.lang.PersistentQueue
     (set? x) (if (h-sorted? x) 'clojure.lang.PersistentTreeSet 'clojure.lang.PersistentHashSet)
     (host-seq-token x) (host-seq-token x)
@@ -600,6 +607,7 @@
 
 (declare class-token?)
 (declare chunked-cons?)
+(declare cs-object?)
 
 ;; the bare C++ tag test for a cohost type instance, its capability fn
 ;; read once at load (as h-host-data? reads its capability below): the
@@ -712,7 +720,7 @@
    ;; one-character strings, "a" is both a String and a Character
    'java.lang.String string?
    'java.lang.Character h-char?
-   'java.lang.CharSequence #(or (string? %) (h-sb? %))
+   'java.lang.CharSequence #(or (string? %) (h-sb? %) (cs-object? %))
    'java.lang.Number number?
    'java.lang.Integer integer?
    'java.lang.Short integer?
@@ -782,8 +790,9 @@
   [c x]
   (if (or (nil? x) (instance-of? c x)) x (throw (host/ex* 'java.lang.ClassCastException (cast-message c x)))))
 
-(defn- cast-fn
-  "check-cast for the one class token c, its predicate looked up once."
+(defn cast-fn
+  "check-cast for the one class token c, its predicate looked up once (the
+   emitted core's cast$<class> dispatchers: emitter-tail.repl)."
   [c]
   (let [p (get interface-preds c)
         c' (if p c (canon c))
@@ -805,8 +814,9 @@
 (defn- token-name [prefix c]
   (str prefix (apply str (map (fn [ch] (let [ch (str ch)] (if (= "." ch) "_" ch))) (str c)))))
 
-(defn- instance-fn
-  "instance-of? for the one class token c, its predicate looked up once."
+(defn instance-fn
+  "instance-of? for the one class token c, its predicate looked up once (the
+   emitted core's is$<class> dispatchers: emitter-tail.repl)."
   [c]
   (let [p (get interface-preds c)
         c' (if p c (canon c))
@@ -919,7 +929,9 @@
                                  ;; count; stock counts characters (jank's seq
                                  ;; walks them), so a string counts by its seq
                                  (if (string? x) (count (seq x)) (count x))))
-                 :default (fn [x] (if (transient-value? x) (memory/t-count x) (count x)))))
+                 :default (fn [x] (cond (transient-value? x) (memory/t-count x)
+                                        (cs-object? x) (host/invoke-member x "length" [] 0)
+                                        :else (count x)))))
 (def RT-nth #?(:jank (fn ([x i] (if-let [d (and (h-cohost-inst? x) (h-instance-desc x))]
                                   (if-let [f (:nth d)] (f x i)
                                     (throw (host/ex* 'java.lang.UnsupportedOperationException (str "nth not supported on this type: " (:name d)))))
@@ -1304,6 +1316,12 @@
 ;; symbol (host/plain-symbol). let-go compares and hashes an instance of a type
 ;; user code defined by identity: its own equals and hashCode answer here.
 (declare host-object?)
+;; K6: a CharSequence a program defines (a deftype over it, instaparse.gll's Segment): the shim reads it by its own
+;; toString and length, as the JVM's CharSequence consumers read it by its methods
+(defn- cs-object? [x]
+  (and (host-object? x) (boolean (host/host-instance? 'java.lang.CharSequence x))))
+(defn- cs-object-str [x]
+  (let [r (host/invoke-member x "toString" [] absent)] (if (identical? r absent) (str x) r)))
 #?(:lg (defn- lg-own [x m args]
          (if (and (some? x) (not (coll? x)) (not (number? x)) (not (string? x)) (not (keyword? x))
                   (not (host-record? x)) (host-object? x))
@@ -1312,12 +1330,21 @@
 ;; seam identity (unit 3): when either side is an Eve-backed stand-in,
 ;; equiv is the value layer's contract (canonical forms equal); every
 ;; other value keeps the host's own answer
+;; K6: two sides each nil, a number, a string or a keyword are neither an Eve stand-in (eve-value?: a map, which may
+;; wrap a scalar root) nor an Eve collection (eve-backed?), so the answer is (= a b), taken before eve-value? and
+;; eve-backed? (two map reads and the hosting atom's lookup each). MEASURED before (2026-12-19, gdb samples of the
+;; front composing usermanager, 284 s before its compile session started): cohost.core/= in 19 of 60 samples; its
+;; record (records/%01vacohost.core/%3d) inlines this :default arm — map?, :cohost/kind, cohost.memory/hosting by
+;; lookup-value, deref — for every comparison
 (def Util-equiv #?(:lg (fn [a b] (let [a (host/plain-symbol a) b (host/plain-symbol b) r (lg-own a "equals" [b])]
                                    (if (identical? r absent) (= a b) (boolean r))))
-                   :default (fn [a b] (if (or (memory/eve-value? a) (memory/eve-value? b)
-                                              (memory/eve-backed? a) (memory/eve-backed? b))
-                                         (memory/equiv a b)
-                                         (= a b)))))
+                   :default (fn [a b] (if (and (or (nil? a) (number? a) (string? a) (keyword? a))
+                                               (or (nil? b) (number? b) (string? b) (keyword? b)))
+                                        (= a b)
+                                        (if (or (memory/eve-value? a) (memory/eve-value? b)
+                                                (memory/eve-backed? a) (memory/eve-backed? b))
+                                          (memory/equiv a b)
+                                          (= a b))))))
 (def Util-equals Util-equiv)
 ;; seam compare (unit 4): an Eve-backed side compares by the
 ;; layer's canonical forms; Eve's types implement no Comparable
@@ -2717,7 +2744,6 @@
 (def -getScheme (http-member "getScheme" {:cohost.http/uri (fn [u] (:scheme u))}))
 (def -getProtocol (http-member "getProtocol" {:cohost.http/url (fn [u] (:scheme u))}))
 (def -getHost (http-member "getHost" (http-locator (fn [u] (if (= :cohost.http/url (:cohost/kind u)) (or (:host u) "") (:host u))))))
-(def -getPort (http-member "getPort" (http-locator (fn [u] (:port u)))))
 ;; a lookup, not a case: jank 0.1 cannot compile a case on string constants
 ;; with a default whose branches are integer literals -- each branch assigns a
 ;; C++ int to the case's oref result ("no viable overloaded '='",
@@ -2815,48 +2841,6 @@
           (string? x) (host/try-all (fn [] (http/new-url x))
                                     (fn [_] (http/new-url (file-url-string x))))
           :else (miss! [:static 'clojure.lang.RT 'toUrl]))))
-
-(defn- url-encode
-  "URLEncoder.encode(s, \"UTF-8\"): the JVM's form encoding."
-  [s]
-  (let [sb (h-string-builder)]
-    (doseq [c (str s)]
-      (let [code (code-of c)]
-        (cond (or (<= 48 code 57) (<= 65 code 90) (<= 97 code 122)
-                  (contains? #{\. \- \* \_} c))
-              (h-sb-append! sb c)
-              (= c \space) (h-sb-append! sb \+)
-              :else (doseq [b (io/utf8-encode (str c))]
-                      (h-sb-append! sb \%)
-                      (h-sb-append! sb (nth "0123456789ABCDEF" (bit-shift-right b 4)))
-                      (h-sb-append! sb (nth "0123456789ABCDEF" (bit-and b 15)))))))
-    (h-sb-str sb)))
-
-(defn- hex-val [c]
-  (let [code (code-of c)]
-    (cond (<= 48 code 57) (- code 48)
-          (<= 65 code 70) (+ 10 (- code 65))
-          (<= 97 code 102) (+ 10 (- code 97))
-          :else -1)))
-
-(defn- url-decode
-  "URLDecoder.decode(s, \"UTF-8\")."
-  [s]
-  (let [s (str s) n (count s)]
-    (loop [i 0 bytes []]
-      (if (>= i n)
-        (io/utf8-decode bytes)
-        (let [c (nth s i)]
-          (cond (= c \+) (recur (inc i) (conj bytes 32))
-                (and (= c \%) (< (+ i 2) n)
-                     (not (neg? (hex-val (nth s (inc i)))))
-                     (not (neg? (hex-val (nth s (+ i 2))))))
-                (recur (+ i 3) (conj bytes (+ (* 16 (hex-val (nth s (inc i))))
-                                              (hex-val (nth s (+ i 2))))))
-                :else (recur (inc i) (into bytes (io/utf8-encode (str c))))))))))
-
-(def URLEncoder-encode (fn [s _cs] (url-encode s)))
-(def URLDecoder-decode (fn [s _cs] (url-decode s)))
 
 (defn- as-file-value
   "A File value from a File value, a path string, or a host's own file
@@ -3042,7 +3026,6 @@
 
 ;; the boot's class loader (io/resource): the standin answers every
 ;; lookup with nil -- not found, as stock answers an absent name.
-(def -getContextClassLoader (fn [_] io/class-loader))
 (def -getResource (http-member "getResource" {:cohost.io/class-loader (fn [_ _] nil)}))
 (def -getResourceAsStream (http-member "getResourceAsStream" {:cohost.io/class-loader (fn [_ _] nil)}))
 (def -toByteArray
@@ -3094,16 +3077,17 @@
 (def -setUseCaches (http-member "setUseCaches" {:cohost.http/connection (fn [c v] (http/conn-set! c :use-caches (boolean v)))}))
 (def -connect (http-member "connect" {:cohost.http/connection (fn [c] (http/conn-response c) nil)}))
 (def -disconnect (http-member "disconnect" {:cohost.http/connection (fn [_c] nil)}))
-(def -getOutputStream (http-member "getOutputStream" {:cohost.http/connection http/conn-output-stream}))
 (def -getResponseCode (http-member "getResponseCode" {:cohost.http/connection (fn [c] (:status (http/conn-response c)))}))
 (def -getResponseMessage (http-member "getResponseMessage" {:cohost.http/connection (fn [c] (get http/reason-phrases (:status (http/conn-response c))))}))
 (def -getInputStream (http-member "getInputStream" {:cohost.http/connection http/conn-input-stream
                                                      :cohost.io/socket (fn [s] (io/socket-input s))}))
-(def -getOutputStream (http-member "getOutputStream" {:cohost.io/socket (fn [s] (io/socket-output s))}))
+(def -getOutputStream (http-member "getOutputStream" {:cohost.http/connection http/conn-output-stream
+                                                       :cohost.io/socket (fn [s] (io/socket-output s))}))
 (def -accept (http-member "accept" {:cohost.io/server-socket (fn [s] (io/accept! s))}))
 (def -getLocalPort (http-member "getLocalPort" {:cohost.io/server-socket (fn [s] (io/server-port s))
                                                 :cohost.io/socket (fn [s] (io/socket-local-port s))}))
-(def -getPort (http-member "getPort" {:cohost.io/socket (fn [s] (io/socket-port s))}))
+(def -getPort (http-member "getPort" (assoc (http-locator (fn [u] (:port u)))
+                                            :cohost.io/socket (fn [s] (io/socket-port s)))))
 (def -isClosed (http-member "isClosed" {:cohost.io/server-socket (fn [s] (io/server-closed? s))
                                         :cohost.io/socket (fn [s] (io/socket-closed? s))
                                         :cohost.sql/connection sql/connection-closed?
@@ -3293,10 +3277,14 @@
     (when (< d radix) d)))
 (defn- parse-radix
   "Long.parseLong / Integer.parseInt: an optional sign and the radix's digits,
-   in [lo, hi], else NumberFormatException."
+   in [lo, hi], else NumberFormatException. Decimal asks the host's own
+   parser first (h-parse-long); the text it refuses is read here, for the
+   message."
   [s radix lo hi]
   (when-not (string? s) (throw (nfe nil)))
-  (let [n (count s)
+  (if-let [v (when (= radix 10) (h-parse-long s))]
+   (if (and (<= lo v) (<= v hi)) v (throw (nfe s radix)))
+   (let [n (count s)
         c0 (when (pos? n) (str (nth s 0)))
         start (if (contains? #{"-" "+"} c0) 1 0)]
     (when (< radix 2) (throw (host/ex* 'java.lang.NumberFormatException (str "radix " radix " less than Character.MIN_RADIX"))))
@@ -3308,7 +3296,7 @@
           (recur (inc i) (Numbers-addP (Numbers-multiplyP acc radix) d))
           (throw (nfe s radix)))
         (let [v (if (= "-" c0) (Numbers-minusP acc) acc)]
-          (if (or (< v lo) (> v hi)) (throw (nfe s radix)) v))))))
+          (if (or (< v lo) (> v hi)) (throw (nfe s radix)) v)))))))
 (def ^:private lmin long-min-value)
 (def ^:private lmax 9223372036854775807)
 (defn- parse-long-strict [s] (parse-radix s 10 lmin lmax))
@@ -3691,9 +3679,9 @@
    zero-width match at 0; limit 0 drops trailing empty strings."
   [re s limit]
   (when (nil? s) (throw (host/ex* 'java.lang.NullPointerException "")))
-  (when-not (or (string? s) (h-sb? s))
+  (when-not (or (string? s) (h-sb? s) (cs-object? s))
     (throw (host/ex* 'java.lang.ClassCastException (cast-message 'java.lang.CharSequence s))))
-  (let [s (str s) limited? (pos? limit) mt (new-matcher re s)]
+  (let [s (if (cs-object? s) (cs-object-str s) (str s)) limited? (pos? limit) mt (new-matcher re s)]
     (loop [index 0 out []]
       (if (m-find mt)
         (let [[b e] (m-match mt)]
@@ -4013,6 +4001,7 @@
 (def -matcher (fn [re s] (cond (nil? s) (nn s)
                                (h-sb? s) (new-matcher re (h-sb-str s))
                                (string? s) (new-matcher re s)
+                               (cs-object? s) (new-matcher re (cs-object-str s))
                                :else (throw (host/ex* 'java.lang.ClassCastException (cast-message 'java.lang.CharSequence s))))))
 (def -pattern (fn [x] (if (matcher? x) (:re x) (host/re-source x))))
 (def -find (fn ([mt] (m-find mt)) ([mt from] (m-find mt from))))
@@ -4034,8 +4023,14 @@
 (def -start (fn ([x] (if (thread/thread-value? x) (thread/start-thread! x) (nth (m-match x) 0)))
                 ([x i] (m-span x i 1))))
 (def -end (fn ([mt] (nth (m-match mt) 1)) ([mt i] (m-span mt i 2))))
-(def -lookingAt (fn [mt] (let [{:keys [s]} @(:state mt) r (h-re-find-at (:re mt) s 0)
-                               r (when (and r (zero? (first r))) r)]
+;; Matcher.lookingAt: the host's anchored match where it has one (:re-looking-at). MEASURED before (K6, 2026-12-17,
+;; scratchpad rec44): the first match at or after 0 walked every match of the whole subject on the VS host, and
+;; instaparse's GLL parser asks lookingAt at each position of a fresh subsequence: 500 asks over 1,380 characters 5.8 s,
+;; instaparse.abnf's parser built at load +6,272 pages and 254 s
+(def -lookingAt (fn [mt] (let [{:keys [s]} @(:state mt)
+                               r (if h-re-looking-at
+                                   (h-re-looking-at (:re mt) s)
+                                   (let [r (h-re-find-at (:re mt) s 0)] (when (and r (zero? (first r))) r)))]
                            (swap! (:state mt) assoc :m r) (boolean r))))
 (def -matches (fn ([mt] (let [r (h-re-match-full (:re mt) (:s @(:state mt)))]
                           (swap! (:state mt) assoc :m r) (boolean r)))
@@ -4204,7 +4199,13 @@
                                 (rm x m))))))
 (def -setMeta -resetMeta)
 ;; ClojureScript has no blocking deref: the timed form reads the value now
-(def -deref (fn ([x] (cond (proxy-value? x) (proxy-deref x)
+;; a host atom first: it is none of the layer's values below (each a map or a
+;; record, never the host's atom), and @a on one is the common deref. MEASURED
+;; before (2026-12-20, usermanager's launch, gdb samples of instaparse.abnf's
+;; load): each deref of a plain atom asked the four record predicates below,
+;; each a type-key computed from the type's name, before reaching (deref x)
+(def -deref (fn ([x] (cond (host-atom? x) (deref x)
+                           (proxy-value? x) (proxy-deref x)
                            (or (thread/future-value? x) (thread/promise-value? x))
                            (thread/deref-blocking x)
                            (thread/agent-value? x) (thread/agent-state x)
@@ -4290,8 +4291,13 @@
   (fn ([] {:cohost/kind :cohost.shim/classloader :parent nil})
       ([parent] {:cohost/kind :cohost.shim/classloader :parent parent})))
 (def ^:private context-classloaders (atom {}))
+;; a thread's context class loader: the one set on it, else the boot's
+;; standin (io/class-loader), as stock answers the app loader by default;
+;; any other target answers the standin too
 (def -getContextClassLoader
-  (http-member "getContextClassLoader" {:cohost.thread/thread (fn [x] (get @context-classloaders x))}))
+  (fn [x] (if (= :cohost.thread/thread (:cohost/kind x))
+            (get @context-classloaders x io/class-loader)
+            io/class-loader)))
 (def -setContextClassLoader
   (http-member "setContextClassLoader" {:cohost.thread/thread (fn [x ccl] (swap! context-classloaders assoc x ccl) nil)}))
 (def -atLineStart (http-member "atLineStart" {:cohost.io/pushback-reader (fn [_] true)}))
@@ -4534,7 +4540,9 @@
              ([a f x y] (if (atom-layer/atom-value? a) (atom-layer/swap-atom! a f x y) (swap! a f x y)))
              ([a f x y args] (if (atom-layer/atom-value? a) (apply atom-layer/swap-atom! a f x y args) (apply swap! a f x y args)))))
 (def ^:private h-vreset! (host-fn 'vreset! nil))
-(def -reset (fn ([mf] (if (matcher? mf) (m-reset mf) (do (swap! (mf-state mf) assoc :methods {} :prefers {}) mf)))
+;; host-mf? (below, with the MultiFn members): a host's own multimethod is reset by the host
+(declare host-mf?)
+(def -reset (fn ([mf] (cond (matcher? mf) (m-reset mf) (host-mf? mf) (host/multifn-op mf :reset []) :else (do (swap! (mf-state mf) assoc :methods {} :prefers {}) mf)))
               ([a x] (cond (atom-layer/atom-value? a) (atom-layer/reset-atom! a x)
                            (matcher? a) (m-reset a x)
                            (h-volatile? a) (h-vreset! a x)
@@ -5172,3 +5180,100 @@
   "The unqualified names of every public var in this namespace."
   #?(:cljs (cohost.shim-names/public-names)
      :default (set (keys (ns-publics 'cohost.shim)))))
+
+;; every instance method -m above, by its symbol (a key that names no Var reach, as a string "resolve" read to
+;; release-check-caps), handed to the host (host/shim-members!): a host whose loader links a
+;; namespace's definitions by what names them (ValueScript's session) has linked only the methods some linked code
+;; names, so a method a program reaches by its name at run time -- (.m x) through the host's reflector, on an object the
+;; shim made -- is reached here, where this table names every one. MEASURED before (K6, scratchpad rec29):
+;; (.lookingAt (re-matcher #"ab" seg)) in a program that does not require cohost.shim threw the name
+;; cohost.shim/-lookingAt, whose Var was found by name but whose definition no linked code named
+(def members
+  {'-getScheme -getScheme '-getProtocol -getProtocol '-getHost -getHost '-getDefaultPort -getDefaultPort
+   '-getPath -getPath '-getRawPath -getRawPath '-getQuery -getQuery '-getRawQuery -getRawQuery
+   '-getFragment -getFragment '-getRef -getRef '-getFile -getFile '-getAuthority -getAuthority
+   '-getUserInfo -getUserInfo '-isAbsolute -isAbsolute '-toURL -toURL '-toURI -toURI '-toExternalForm -toExternalForm
+   '-resolve -resolve '-openConnection -openConnection '-openStream -openStream '-send -send '-sendAsync -sendAsync
+   '-thenApply -thenApply '-thenAccept -thenAccept '-build -build '-followRedirects -followRedirects
+   '-connectTimeout -connectTimeout '-uri -uri '-GET -GET '-DELETE -DELETE '-POST -POST '-PUT -PUT '-method -method
+   '-header -header '-setHeader -setHeader '-timeout -timeout '-statusCode -statusCode '-body -body '-request -request
+   '-headers -headers '-firstValue -firstValue '-allValues -allValues '-map -map '-isPresent -isPresent
+   '-orElse -orElse '-exists -exists '-isFile -isFile '-isDirectory -isDirectory '-getParent -getParent
+   '-getParentFile -getParentFile '-getAbsolutePath -getAbsolutePath '-getCanonicalPath -getCanonicalPath
+   '-delete -delete '-mkdirs -mkdirs '-mkdir -mkdir '-createNewFile -createNewFile '-renameTo -renameTo
+   '-lastModified -lastModified '-list -list '-listFiles -listFiles '-unread -unread '-available -available
+   '-getResource -getResource '-getResourceAsStream -getResourceAsStream '-toByteArray -toByteArray '-skip -skip
+   '-readLine -readLine '-read -read '-write -write '-setRequestMethod -setRequestMethod
+   '-getRequestMethod -getRequestMethod '-setRequestProperty -setRequestProperty
+   '-addRequestProperty -addRequestProperty '-getRequestProperty -getRequestProperty '-setDoOutput -setDoOutput
+   '-setConnectTimeout -setConnectTimeout '-setReadTimeout -setReadTimeout
+   '-setInstanceFollowRedirects -setInstanceFollowRedirects '-setUseCaches -setUseCaches '-connect -connect
+   '-disconnect -disconnect '-getResponseCode -getResponseCode '-getResponseMessage -getResponseMessage
+   '-getInputStream -getInputStream '-getOutputStream -getOutputStream '-accept -accept '-getLocalPort -getLocalPort
+   '-getPort -getPort '-isClosed -isClosed '-getErrorStream -getErrorStream '-getHeaderField -getHeaderField
+   '-getHeaderFields -getHeaderFields '-getContentType -getContentType '-getContentLength -getContentLength
+   '-getURL -getURL '-prepareStatement -prepareStatement '-createStatement -createStatement
+   '-setAutoCommit -setAutoCommit '-getAutoCommit -getAutoCommit '-commit -commit '-rollback -rollback
+   '-setReadOnly -setReadOnly '-isReadOnly -isReadOnly '-getMetaData -getMetaData
+   '-getDatabaseProductName -getDatabaseProductName '-getConnection -getConnection '-setObject -setObject
+   '-setString -setString '-setLong -setLong '-setInt -setInt '-setShort -setShort '-setDouble -setDouble
+   '-setFloat -setFloat '-setBoolean -setBoolean '-setBigDecimal -setBigDecimal '-setBytes -setBytes
+   '-setNull -setNull '-clearParameters -clearParameters '-executeQuery -executeQuery '-executeUpdate -executeUpdate
+   '-executeLargeUpdate -executeLargeUpdate '-getResultSet -getResultSet '-getUpdateCount -getUpdateCount
+   '-getLargeUpdateCount -getLargeUpdateCount '-getMoreResults -getMoreResults '-getGeneratedKeys -getGeneratedKeys
+   '-addBatch -addBatch '-executeBatch -executeBatch '-executeLargeBatch -executeLargeBatch '-getObject -getObject
+   '-getLong -getLong '-getInt -getInt '-getDouble -getDouble '-getBoolean -getBoolean '-wasNull -wasNull
+   '-findColumn -findColumn '-getRow -getRow '-getStatement -getStatement '-getColumnCount -getColumnCount
+   '-getColumnLabel -getColumnLabel '-getColumnName -getColumnName '-getTableName -getTableName
+   '-getColumnType -getColumnType '-getColumnTypeName -getColumnTypeName '-isNaN -isNaN '-getTime -getTime
+   '-getTimeInMillis -getTimeInMillis '-setTimeZone -setTimeZone '-setNanos -setNanos '-getNanos -getNanos
+   '-format -format '-first -first '-next -next '-hasNext -hasNext '-more -more '-seq -seq '-cons -cons '-count -count
+   '-length -length '-getBytes -getBytes '-reverse -reverse '-toUpperCase -toUpperCase '-toLowerCase -toLowerCase
+   '-charValue -charValue '-matcher -matcher '-pattern -pattern '-find -find '-group -group '-groupCount -groupCount
+   '-start -start '-end -end '-lookingAt -lookingAt '-matches -matches '-appendReplacement -appendReplacement
+   '-appendTail -appendTail '-replaceAll -replaceAll '-replaceFirst -replaceFirst '-split -split '-replace -replace
+   '-size -size '-clear -clear '-toArray -toArray '-compare -compare '-comparator -comparator '-entryKey -entryKey
+   '-seqFrom -seqFrom '-concat -concat '-nth -nth '-get -get '-set -set '-alter -alter '-commute -commute
+   '-touch -touch '-setMaxHistory -setMaxHistory '-setMinHistory -setMinHistory '-getHistoryCount -getHistoryCount
+   '-getMinHistory -getMinHistory '-getMaxHistory -getMaxHistory '-assoc -assoc '-assocN -assocN '-without -without
+   '-disjoin -disjoin '-valAt -valAt '-entryAt -entryAt '-containsKey -containsKey '-peek -peek '-pop -pop
+   '-meta -meta '-withMeta -withMeta '-alterMeta -alterMeta '-resetMeta -resetMeta '-setMeta -setMeta '-deref -deref
+   '-join -join '-isAlive -isAlive '-interrupt -interrupt '-setDaemon -setDaemon
+   '-getContextClassLoader -getContextClassLoader '-setContextClassLoader -setContextClassLoader
+   '-atLineStart -atLineStart '-lock -lock '-unlock -unlock '-tryLock -tryLock '-isLocked -isLocked
+   '-isHeldByCurrentThread -isHeldByCurrentThread '-cancel -cancel '-countDown -countDown '-await -await
+   '-getCount -getCount '-submit -submit '-execute -execute '-shutdown -shutdown '-invoke -invoke '-applyTo -applyTo
+   '-reduce -reduce '-kvreduce -kvreduce '-equiv -equiv '-equals -equals '-hashCode -hashCode '-hasheq -hasheq
+   '-toString -toString '-compareTo -compareTo '-isEmpty -isEmpty '-empty -empty '-rseq -rseq '-iterator -iterator
+   '-drop -drop '-persistent -persistent '-asTransient -asTransient '-conj -conj '-add -add '-chunk -chunk
+   '-chunkedFirst -chunkedFirst '-chunkedMore -chunkedMore '-chunkedNext -chunkedNext '-getName -getName
+   '-getNamespace -getNamespace '-getSimpleName -getSimpleName '-sym -sym '-ns -ns '-name -name
+   '-getMappings -getMappings '-getAliases -getAliases '-addAlias -addAlias '-removeAlias -removeAlias
+   '-intern -intern '-unmap -unmap '-refer -refer '-importClass -importClass '-findInternedVar -findInternedVar
+   '-getMapping -getMapping '-isMacro -isMacro '-isPublic -isPublic '-getTag -getTag '-fn -fn '-setMacro -setMacro
+   '-isDynamic -isDynamic '-setDynamic -setDynamic '-isBound -isBound '-hasRoot -hasRoot '-getRawRoot -getRawRoot
+   '-getThreadBinding -getThreadBinding '-bindRoot -bindRoot '-alterRoot -alterRoot '-toSymbol -toSymbol '-swap -swap
+   '-reset -reset '-swapVals -swapVals '-resetVals -resetVals '-compareAndSet -compareAndSet '-addWatch -addWatch
+   '-removeWatch -removeWatch '-getWatches -getWatches '-setValidator -setValidator '-getValidator -getValidator
+   '-isRealized -isRealized '-getMessage -getMessage '-getCause -getCause '-getData -getData
+   '-getStackTrace -getStackTrace '-setStackTrace -setStackTrace '-getClassName -getClassName
+   '-getMethodName -getMethodName '-getFileName -getFileName '-getLineNumber -getLineNumber
+   '-setLineNumber -setLineNumber '-captureString -captureString '-getString -getString
+   '-fillInStackTrace -fillInStackTrace '-printStackTrace -printStackTrace '-getClass -getClass
+   '-isInstance -isInstance '-cast -cast '-isAssignableFrom -isAssignableFrom '-isArray -isArray
+   '-isInterface -isInterface '-getComponentType -getComponentType '-getSuperclass -getSuperclass
+   '-getInterfaces -getInterfaces '-getKey -getKey '-getValue -getValue '-substring -substring
+   '-subSequence -subSequence '-charAt -charAt '-indexOf -indexOf '-lastIndexOf -lastIndexOf '-startsWith -startsWith
+   '-endsWith -endsWith '-contains -contains '-trim -trim '-strip -strip '-stripLeading -stripLeading
+   '-stripTrailing -stripTrailing '-isBlank -isBlank '-equalsIgnoreCase -equalsIgnoreCase
+   '-compareToIgnoreCase -compareToIgnoreCase '-repeat -repeat '-codePointAt -codePointAt '-toCharArray -toCharArray
+   '-append -append '-close -close '-flush -flush '-numerator -numerator '-denominator -denominator
+   '-bigIntegerValue -bigIntegerValue '-toBigInteger -toBigInteger '-doubleValue -doubleValue '-longValue -longValue
+   '-intValue -intValue '-floatValue -floatValue '-getMethodTable -getMethodTable '-getPreferTable -getPreferTable
+   '-addMethod -addMethod '-removeMethod -removeMethod '-preferMethod -preferMethod '-getMethod -getMethod
+   '-isDone -isDone '-isCancelled -isCancelled
+   ;; not a JVM member: the host's reflector asks it whether a fn is a stock multimethod (its state is in the
+   ;; metadata, or in mf-states where a host's fns take none), so (.addMethod ^clojure.lang.MultiFn mf dv f) from
+   ;; code outside cohost.core reaches the members above (cohost/hosts/vs.vs shim-member)
+   '-vs-multifn? multifn?*})
+(host/shim-members! members)

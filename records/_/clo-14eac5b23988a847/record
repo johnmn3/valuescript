@@ -1,0 +1,27 @@
+vs-record 1
+name clo-14eac5b23988a847
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9703185917a8cdcb13cac87abc6571fd3ca7973abb2b1f164663b52f2ee28038 1113
+module clo-14eac5b23988a847 clo-14eac5b23988a847.wasm sha256:0609d17ea0d443827b11e06f6d7bab93d8b771a426d55b0a642a387e8a07b9c4 2394 kind=1 cid=clo-14eac5b23988a847 capc=3 argc=0 arity=67
+leaf clo-14eac5b23988a847 0 "cohost.core/seq"
+leaf clo-14eac5b23988a847 1 "lookup-value"
+leaf clo-14eac5b23988a847 2 "cohost.core/take"
+leaf clo-14eac5b23988a847 3 "cohost.core/dorun"
+leaf clo-14eac5b23988a847 4 "cohost.core/count"
+leaf clo-14eac5b23988a847 5 "cohost.core/="
+leaf clo-14eac5b23988a847 6 "cohost.core/cons"
+leaf clo-14eac5b23988a847 7 "cohost.core/pos?"
+leaf clo-14eac5b23988a847 8 "cohost.core/is$clojure_lang_IDrop"
+leaf clo-14eac5b23988a847 9 "cohost.core/dot$drop"
+leaf clo-14eac5b23988a847 10 "cohost.core/is$java_lang_Long"
+leaf clo-14eac5b23988a847 11 "cohost.core/is$java_lang_Integer"
+leaf clo-14eac5b23988a847 12 "cohost.core/is$java_lang_Short"
+leaf clo-14eac5b23988a847 13 "cohost.core/is$java_lang_Byte"
+leaf clo-14eac5b23988a847 14 "cohost.shim/Math-ceil"
+leaf clo-14eac5b23988a847 15 "cohost.shim/Numbers-dec"
+leaf clo-14eac5b23988a847 16 "cohost.core/rest"
+leaf clo-14eac5b23988a847 17 "identity"
+leaf clo-14eac5b23988a847 18 "list"
+leaf clo-14eac5b23988a847 19 "cohost.core/partition"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

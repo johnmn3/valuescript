@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/core-struct-map
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:93be1112a08b4ee58107db31c9f8a9ae04ef539125ca944175996a89e1bafd9d 194
+module meta meta.wasm sha256:a53a1388b8c6713e22503fd7e02c4ed3a92630a515c92e3fa8a53b40ab8ea946 495 kind=0
+module fn fn.wasm sha256:2e3e3a8b27f629f99026b0c44fc97c2607b0837bd2fde5fef07e6dc8348ed639 757 kind=1 arity=66 rest=1
+leaf meta 0 "cohost.shim/core-struct-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:cohost/struct-keys"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "repeat"
+leaf fn 4 "zipmap"
+leaf fn 5 "hash-map"
+leaf fn 6 "lookup-value"
+leaf fn 7 "apply"
+leaf fn 8 "merge"
+leaf fn 9 "\x02:cohost/struct-basis"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "with-meta"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :cohost/struct-keys] t3] [:Seqable t3 t2]] [:fn [[t0 & t1] [:map t2 :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-struct-map" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

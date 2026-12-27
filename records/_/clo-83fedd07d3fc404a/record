@@ -1,0 +1,12 @@
+vs-record 1
+name clo-83fedd07d3fc404a
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-83fedd07d3fc404a clo-83fedd07d3fc404a.wasm sha256:0138be7fe4705678bc9fff2ebea4892656970548c251c83db05965251134223c 1120 kind=1 cid=clo-83fedd07d3fc404a capc=0 argc=1 arity=65
+leaf clo-83fedd07d3fc404a 0 "\x01java.lang.Class"
+leaf clo-83fedd07d3fc404a 1 "vs.core/rt-lng-bits"
+leaf clo-83fedd07d3fc404a 2 "vs.core/num-equals"
+leaf clo-83fedd07d3fc404a 3 "java.lang/Class"
+leaf clo-83fedd07d3fc404a 4 "vs.core/prog-h-type-object"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.core/dot$getClass
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:300e9264872e6cd2a427ed8b1926b0042669b793306252edc4335c54777b8a06 69
+module value value.wasm sha256:8d3d76fa9ff7ee485d3ed8d8c1d787d87d569ceaa316e7e43181569e8e23a65e 550 kind=2
+module meta meta.wasm sha256:578f47a03ceae1943d1b810b0a4bc8a704d72def2d676a37211b708911079b8a 489 kind=0
+leaf value 0 "cohost.core/dot$getClass"
+leaf value 1 "getClass"
+leaf value 2 "cohost.shim/-getClass"
+leaf value 3 "lookup-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$getClass"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Counted t0] [:Counted t11] [:Get t0 [:key :cohost/kind] [:or :nil t12]] [:Get t0 [:key :kind] t13] [:Get t0 [:key :supers] t11] [:Join :keyword t14 t15] [:Join [:or :nil [:seq t21]] [:or :nil [:seq t18]] t17] [:Join [:or :nil t12] :nil t20] [:Join t12 t13 t16] [:Join t16 :nil t14] [:Join t17 [:or :nil [:seq t18]] [:or :nil t19]] [:Seqable t11 t21] [:Seqable t19 t18]] [:fn [[[:or :nil t0]] [:any :call-any]] [[[:or :nil t0] t1] [:any [:arity "local" 2]]] [[[:or :nil t0] t2 t3] [:any [:arity "local" 3]]] [[[:or :nil t0] t4 t5 t6] [:any [:arity "local" 4]]] [[[:or :nil t0] t7 t8 t9 & t10] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/dot$getClass" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

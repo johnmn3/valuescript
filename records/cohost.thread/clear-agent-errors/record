@@ -1,0 +1,57 @@
+vs-record 1
+name cohost.thread/clear-agent-errors
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:33c322a941d41c5af31a3d05a75814f38fb935cdc6535f0dca0b284ec219f1d1 210
+module meta meta.wasm sha256:c8267d52b945687ebc751c8d845800a1632c81f93e02d4eb6694345e8863e164 738 kind=0
+module fn fn.wasm sha256:ac37d822b26596049d34d79f03b05eac6adfe41e66a24854b421fa8a6d5c3100 2225 kind=1 arity=65
+leaf meta 0 "cohost.thread/clear-agent-errors"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01clear-agent-errors"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ag"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:ctl"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:failed"
+leaf fn 5 "\x01java.lang.IllegalStateException"
+leaf fn 6 "cohost.adapter/full-class"
+leaf fn 7 "agent is failed; use restart-agent"
+leaf fn 8 "some?"
+leaf fn 9 "str"
+leaf fn 10 "cohost.adapter/installed"
+leaf fn 11 "lookup-value"
+leaf fn 12 "\x02:new-exception"
+leaf fn 13 "\x02:cohost.adapter/absent"
+leaf fn 14 "vs.core/prog--get--3"
+leaf fn 15 "identical?"
+leaf fn 16 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "ex-info"
+leaf fn 19 "throw-error"
+leaf fn 20 "contains?"
+leaf fn 21 "cohost: adapter provides no "
+leaf fn 22 "vs.core/rt-str2-door"
+leaf fn 23 "vs.core/prog--str--2"
+leaf fn 24 "\x02:capability"
+leaf fn 25 "\x02:cohost/class"
+leaf fn 26 "cohost.adapter/ex-info*"
+leaf fn 27 "\x02:errors"
+leaf fn 28 "vs.core/rt-reset-door"
+leaf fn 29 "vs.core/prog--reset!--2"
+inline cohost.adapter/ex*
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :ctl] [:atom t1]] [:Get t0 [:key :errors] t3] [:Get t1 [:key :failed] t2]] [:fn [[t0] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/clear-agent-errors" ["ag"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

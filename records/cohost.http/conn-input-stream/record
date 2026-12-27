@@ -1,0 +1,66 @@
+vs-record 1
+name cohost.http/conn-input-stream
+source vendor/cohost/src/cohost/http.cljc
+span sha256:134c9858f72c6bd9b522837ab94e114f4bccf476a40ae49bfe6d933453375ff9 421
+module meta meta.wasm sha256:63202ec0f65ab63f0d616f90260f51d1427d14ffc5f58a05ee934137e933a5dc 734 kind=0
+module fn fn.wasm sha256:0544091d83e0096664a81f8aa091cb0d752187c2773353d8f67352fabd8f3829 3302 kind=1 arity=65
+leaf meta 0 "cohost.http/conn-input-stream"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conn-input-stream"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.http/conn-response"
+leaf fn 1 "\x02:status"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x01java.io.FileNotFoundException"
+leaf fn 8 "\x01java.io.IOException"
+leaf fn 9 "\x02:url"
+leaf fn 10 "\x02:raw"
+leaf fn 11 "Server returned HTTP response code: "
+leaf fn 12 " for URL: "
+leaf fn 13 "str"
+leaf fn 14 "cohost.adapter/ex*"
+leaf fn 15 "throw-error"
+leaf fn 16 "\x02:body"
+leaf fn 17 "cohost.adapter/installed"
+leaf fn 18 "lookup-value"
+leaf fn 19 "deref"
+leaf fn 20 "\x02:byte-streams"
+leaf fn 21 "\x02:cohost.adapter/absent"
+leaf fn 22 "vs.core/prog--get--3"
+leaf fn 23 "identical?"
+leaf fn 24 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "ex-info"
+leaf fn 27 "contains?"
+leaf fn 28 "cohost: adapter provides no "
+leaf fn 29 "vs.core/rt-str2-door"
+leaf fn 30 "vs.core/prog--str--2"
+leaf fn 31 "\x02:capability"
+leaf fn 32 "\x02:input"
+leaf fn 33 "\x02:cohost/kind"
+leaf fn 34 "\x02:cohost.http/input-stream"
+leaf fn 35 "\x02:state"
+leaf fn 36 "\x02:text"
+leaf fn 37 "\x02:pos"
+leaf fn 38 "atom"
+inline cohost.http/input-stream
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get t0 [:key :state] [:atom t1]] [:Get t0 [:key :state] [:atom t6]] [:Get t0 [:key :url] t5] [:Get t1 [:key :method] t2] [:Get t1 [:key :out] [:or :nil t3]] [:Get t1 [:key :props] t4] [:Get t3 [:key :state] [:atom t8]] [:Get t5 [:key :raw] :string] [:Get t6 [:key :response] [:or :nil t7]] [:Get t8 [:key :text] t9] [:Seqable t10 t11] [:Seqable t4 t10]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/conn-input-stream" ["c"] [1 :let "r" [2 :call "cohost.http/conn-response" [3 :var "c"]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :any "op throw"] [7 :call "cohost.http/input-stream" [8 :let "r__gdf2079622730_8" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf2079622730_8"]]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

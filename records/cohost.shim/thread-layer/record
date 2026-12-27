@@ -1,0 +1,54 @@
+vs-record 1
+name cohost.shim/thread-layer
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:56b75774d487c1155df22af24743c6c01aa1fe88ac75ab79ef293370384ab201 404
+module meta meta.wasm sha256:9b0afbd2b3214af48649146375eff2c7757e8aba99d471c1e13d590faffd3c63 1041 kind=0
+module fn fn.wasm sha256:e88de00ac0b423b1c1ff73f2db2b64cfa90ee7b702c1cf8a2bb790ae77650330 1712 kind=1 arity=66
+leaf meta 0 "cohost.shim/thread-layer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thread-layer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Run (f) when Eve's thread layer (cohost.thread) is available on this\x0a   host; the unsupported error the stubs around here throw otherwise.\x0a   The check is at call time: which adapter is installed decides."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01what"
+leaf meta 12 "\x01f"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:thread-spawn"
+leaf fn 4 "\x02:cohost.adapter/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "contains?"
+leaf fn 13 "cohost: adapter provides no "
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "\x02:capability"
+leaf fn 17 "boolean"
+leaf fn 18 "cohost.shim: "
+leaf fn 19 " is not available on this host"
+leaf fn 20 "str"
+leaf fn 21 "\x02:cohost/unsupported"
+inline cohost.thread/available?
+type 1 [:all [t0] [] [:fn [[:string [:fn [[] t0]]] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/thread-layer" ["what" "f"] [1 :if [2 :call "cohost.thread/available?"] [3 :any "op call"] [4 :any "op throw"]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

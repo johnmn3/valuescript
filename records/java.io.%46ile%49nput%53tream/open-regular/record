@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.FileInputStream/open-regular
+source src/java/io/FileInputStream.vs
+span sha256:6342962d6c2b54794f3afaf60de83d29e8a72d74f75fd8ecf4211a40ee976e69 297
+module fn fn.wasm sha256:c4b8309966f2054886a2275e721c6c9058b9d0dc9b0c12ae9d7616bd21ead90b 887 kind=1 arity=65
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/open"
+leaf fn 2 "wasi/fd-filetype"
+leaf fn 3 "values-equal"
+leaf fn 4 "wasi/close"
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.FileInputStream/open-regular" ["p"] [1 :if [2 :call "java.io.File/-arms?"] [3 :let "fd" [4 :call "wasi/open" [5 :var "p"]] [6 :if [7 :any "no-axiom nil?"] [8 :const nil] [9 :if [10 :any "no-axiom ="] [11 :var "fd"] [12 :any "op do"]]]] [13 :const nil]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

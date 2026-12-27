@@ -1,0 +1,55 @@
+vs-record 1
+name cohost.http/uri-resolve
+source vendor/cohost/src/cohost/http.cljc
+span sha256:8ff7104927ab96eb3aecd2b3e45d8eba68b1d659a5066c3e70b144d9c9612df7 568
+module meta meta.wasm sha256:ec8e81262ec57b1d3dd2dcf660d90244e3ef9903d787b2b64e4e7e97c2c51769 918 kind=0
+module fn fn.wasm sha256:af9d0fb2c18c0315764535e63a0f8351f94c7163da04506aa10027e610f3df67 3866 kind=1 arity=66
+leaf meta 0 "cohost.http/uri-resolve"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uri-resolve"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "URI.resolve(String): a reference against this base (the common cases:\x0a   absolute, absolute-path, and relative-path references)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01base"
+leaf meta 12 "\x01ref"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.http/new-uri"
+leaf fn 1 "\x02:scheme"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "str"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "//"
+leaf fn 8 "vs.core/rt-text-subs3"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 ":"
+leaf fn 11 "/"
+leaf fn 12 "://"
+leaf fn 13 "\x02:host"
+leaf fn 14 "\x02:user-info"
+leaf fn 15 "@"
+leaf fn 16 "vs.core/rt-str2-door"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "\x02:port"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-not-equals"
+leaf fn 21 "\x02:path"
+inline cohost.http/authority
+inline cohost.http/last-slash
+inline cohost.http/starts-with?
+type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Get t0 [:key :host] [:any [:no-summary "vs.core/prog--str--2"]]] [:Get t0 [:key :path] t1] [:Get t0 [:key :port] t2] [:Get t0 [:key :scheme] :string] [:Get t0 [:key :user-info] t3]] [:fn [[t0 :string] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/uri-resolve" ["base" "ref"] [1 :let "r" [2 :call "cohost.http/new-uri" [3 :var "ref"]] [4 :if [5 :let "r__gdf247027177_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf247027177_0"]]] [11 :var "r"] [12 :if [13 :call "cohost.http/starts-with?" [14 :any "no-axiom str"] [15 :const :other]] [16 :call "cohost.http/new-uri" [17 :any "no-axiom str"]] [18 :if [19 :call "cohost.http/starts-with?" [20 :any "no-axiom str"] [21 :const :other]] [22 :call "cohost.http/new-uri" [23 :any "no-axiom str"]] [24 :let "p" [25 :let "r__gdf247027177_3" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf247027177_3"]]] [31 :let "dir" [32 :any "no-axiom vs.core/rt-text-subs3"] [33 :call "cohost.http/new-uri" [34 :any "no-axiom str"]]]]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

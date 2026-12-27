@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.atom/root-representable?
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:75185891f7319bd28fcc7ca05f137816d9e22a99865642d13ff1e39ab68666c0 281
+module meta meta.wasm sha256:d736b8cf8561a25a672ba72027107e251d26f7e938829153d9429d00f57397ed 986 kind=0
+module fn fn.wasm sha256:613e6ba668e29983f7c57e16896892de4addc8914397c897ec408543f9244f7b 972 kind=1 arity=65
+leaf meta 0 "cohost.atom/root-representable?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-representable?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Representability for a whole root: additionally, a bare Eve\x0a   value as the root itself -- Eve's swap path stores it by\x0a   pointer and refuses a foreign domain loudly (below), so\x0a   trying is safe."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/representable?"
+leaf fn 1 "cohost.atom/factory"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:eve-value?"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "boolean"
+inline cohost.atom/eve-typed?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :cohost/kind] t1] [:Seqable t0 [:tuple t2 t3]] [:Seqable t0 [:tuple t4 t5]]] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/root-representable?" ["v"] [1 :let "or__0" [2 :call "cohost.atom/representable?" [3 :var "v"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "cohost.atom/eve-typed?" [8 :var "v"]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

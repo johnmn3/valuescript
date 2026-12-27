@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-uni-call
 source src/vs/jit_wasm.vs
-span sha256:f36723695ee02d173fad97112e4bd0c23be4d11d9eb71c577614b884d16e2b1e 21247
-module fn fn.wasm sha256:9d477c36f794dce6487a85823bd0e631b6bbe64cadc3c7abd6233e2f08450e09 20337 kind=1
+span sha256:2afd777f66f4eb107a7c6b8b23f86b517a7d11bc2aeb4882de1dc1d8033072f1 20970
+module fn fn.wasm sha256:0be113492b444f6957aabbec1b0126ab29b947a6283e187445869c2faac5f5ca 17643 kind=1
 leaf fn 0 "vs.jit-wasm/-wcoff"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -22,101 +22,96 @@ leaf fn 15 "vs.jit-wasm/emit-gap"
 leaf fn 16 "vs.core/rt-str2-door"
 leaf fn 17 "vs.jit-wasm/w5-rung-mt"
 leaf fn 18 "vs.jit-wasm/w5-emit-str2-long"
-leaf fn 19 "vs.core/rt-get-door"
-leaf fn 20 "vs.jit-wasm/w5-emit-get-long"
-leaf fn 21 "vs.core/rt-nth-door"
-leaf fn 22 "vs.jit-wasm/w5-emit-nth-ix"
-leaf fn 23 "kind"
-leaf fn 24 "vs.jit.wasm-builder/i32-const"
-leaf fn 25 "vs.jit-wasm/w5-typed-site"
-leaf fn 26 "some?"
-leaf fn 27 "nth"
-leaf fn 28 "vs.jit-wasm/w5-emit-typed-call"
-leaf fn 29 "vs.core/rt-drop-own"
-leaf fn 30 "vs.jit-wasm/w5-kvlit-k"
-leaf fn 31 "items"
-leaf fn 32 "vs.jit-wasm/w5-dslit-name"
-leaf fn 33 ""
-leaf fn 34 "vs.jit-wasm/wasm-intern-str"
-leaf fn 35 "vs.core/rt-ds-lit"
-leaf fn 36 "vs.core/rt-ds-put"
-leaf fn 37 "vs.jit-wasm/w5-emit-dslit"
-leaf fn 38 "str"
-leaf fn 39 "greater-than"
-leaf fn 40 "vs.jit-wasm/w5-env-get"
-leaf fn 41 "less-than"
-leaf fn 42 "vs.jit-wasm/w5-emit-str-runs"
-leaf fn 43 "js-obj"
-leaf fn 44 "vs.jit-wasm/w5-emit-jsobj-fold"
-leaf fn 45 "vs.jit-wasm/w5-emit-spread"
-leaf fn 46 "vs.jit-wasm/uni-predcall-kind"
-leaf fn 47 "vs.jit-wasm/uni-predcall-field-off"
-leaf fn 48 "vs.jit-wasm/uni-predcall-cap"
-leaf fn 49 "vs.jit-wasm/uni-predcall-fi"
-leaf fn 50 "vs.jit-wasm/uni-arrmap-kind"
-leaf fn 51 "vs.jit-wasm/w5-emit-arrmap"
-leaf fn 52 "vs.jit-wasm/anode-ctor-fi"
-leaf fn 53 "vs.jit-wasm/w5-anode-ctor-callee?"
-leaf fn 54 "vs.jit-wasm/w5-emit-anode-ctor"
-leaf fn 55 "vs.jit-wasm/w5-ir-ctor-callee?"
-leaf fn 56 "vs.jit-wasm/w5-emit-ir-ctor"
-leaf fn 57 "vs.jit-wasm/reader-ctor-fi"
-leaf fn 58 "reader-keyword"
-leaf fn 59 "reader-wrap-symbol"
-leaf fn 60 "reader-wrap-deref-await"
-leaf fn 61 "vs.jit-wasm/w5-emit-reader-ctor"
-leaf fn 62 "set-init"
-leaf fn 63 "vs.jit-wasm/numbox-scratch"
-leaf fn 64 "vs.jit-wasm/w6-emit-host-operand-unboxed"
-leaf fn 65 "vs.jit.wasm-builder/local-tee"
-leaf fn 66 "vs.jit.wasm-builder/local-get"
-leaf fn 67 "vs.jit.wasm-builder/i32-add"
-leaf fn 68 "vs.jit-wasm/w5-sc-on?"
-leaf fn 69 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 70 "vs.jit.wasm-builder/wasm-buffer-uleb"
-leaf fn 71 "frame-slot-int"
-leaf fn 72 "frame-slot-offset"
-leaf fn 73 "frame-slot-string"
-leaf fn 74 "vs.jit-wasm/w6z-emit-frame-slot-addr"
-leaf fn 75 "vs.jit.wasm-builder/i32-load"
-leaf fn 76 "frame-set-slot-int"
-leaf fn 77 "frame-set-slot-offset"
-leaf fn 78 "frame-set-slot-string"
-leaf fn 79 "vs.jit-wasm/w5-scb"
-leaf fn 80 "vs.jit-wasm/w5-ah-base"
-leaf fn 81 "vs.jit-wasm/w5-ah-k"
-leaf fn 82 "vs.jit-wasm/w5-sc-need"
-leaf fn 83 "value"
-leaf fn 84 "vs.jit.wasm-builder/i32-shl"
-leaf fn 85 "vs.jit-wasm/w5-value-mt"
-leaf fn 86 "vs.jit-wasm/w6z-emit-frame-store-off"
-leaf fn 87 "frame-count"
-leaf fn 88 "vs.jit-wasm/objmodel-arm-fi"
-leaf fn 89 "vs.jit-wasm/objmodel-arm-callee-p"
-leaf fn 90 "hash-map-has-arm"
-leaf fn 91 "hash-map-get-arm"
-leaf fn 92 "vector-get-arm"
-leaf fn 93 "vector-nth-arm"
-leaf fn 94 "conj-slab-arm"
-leaf fn 95 "vs.jit-wasm/w5-emit-objmodel-arm"
-leaf fn 96 "vs.jit-wasm/corename-fi"
-leaf fn 97 "core-name"
-leaf fn 98 "jit-core-name"
-leaf fn 99 "core-id?"
-leaf fn 100 "jit-core-id?"
-leaf fn 101 "vs.jit-wasm/unintern-fi"
-leaf fn 102 "vs.jit-wasm/w5-unintern-callee?"
-leaf fn 103 "vs.jit-wasm/w5-emit-unintern-arm"
-leaf fn 104 "vs.jit-wasm/w6-emit-host-operand"
-leaf fn 105 "vs.jit-wasm/wu-fi-d0"
-leaf fn 106 "vs.jit-wasm/wu-fi-d1"
-leaf fn 107 "vs.jit-wasm/wu-fi-d2"
-leaf fn 108 "vs.jit-wasm/wu-fi-d3"
-leaf fn 109 "vs.jit-wasm/wu-fi-d4"
-leaf fn 110 "vs.jit-wasm/wu-fi-d5"
-leaf fn 111 "vs.jit-wasm/wu-fi-d6"
-leaf fn 112 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 113 "vs.jit-wasm/w6-mt-host"
+leaf fn 19 "vs.jit-wasm/w5-typed-site"
+leaf fn 20 "some?"
+leaf fn 21 "nth"
+leaf fn 22 "vs.jit-wasm/w5-emit-typed-call"
+leaf fn 23 "vs.core/rt-drop-own"
+leaf fn 24 "vs.jit-wasm/w5-kvlit-k"
+leaf fn 25 "items"
+leaf fn 26 "vs.jit.wasm-builder/i32-const"
+leaf fn 27 "vs.jit-wasm/w5-dslit-name"
+leaf fn 28 ""
+leaf fn 29 "vs.jit-wasm/wasm-intern-str"
+leaf fn 30 "vs.core/rt-ds-lit"
+leaf fn 31 "vs.core/rt-ds-put"
+leaf fn 32 "vs.jit-wasm/w5-emit-dslit"
+leaf fn 33 "str"
+leaf fn 34 "greater-than"
+leaf fn 35 "vs.jit-wasm/w5-env-get"
+leaf fn 36 "less-than"
+leaf fn 37 "vs.jit-wasm/w5-emit-str-runs"
+leaf fn 38 "js-obj"
+leaf fn 39 "vs.jit-wasm/w5-emit-jsobj-fold"
+leaf fn 40 "vs.jit-wasm/w5-emit-spread"
+leaf fn 41 "vs.jit-wasm/uni-predcall-kind"
+leaf fn 42 "vs.jit-wasm/uni-predcall-field-off"
+leaf fn 43 "vs.jit-wasm/uni-predcall-cap"
+leaf fn 44 "vs.jit-wasm/uni-predcall-fi"
+leaf fn 45 "vs.jit-wasm/uni-arrmap-kind"
+leaf fn 46 "vs.jit-wasm/w5-emit-arrmap"
+leaf fn 47 "vs.jit-wasm/anode-ctor-fi"
+leaf fn 48 "vs.jit-wasm/w5-anode-ctor-callee?"
+leaf fn 49 "vs.jit-wasm/w5-emit-anode-ctor"
+leaf fn 50 "vs.jit-wasm/w5-ir-ctor-callee?"
+leaf fn 51 "vs.jit-wasm/w5-emit-ir-ctor"
+leaf fn 52 "vs.jit-wasm/reader-ctor-fi"
+leaf fn 53 "reader-keyword"
+leaf fn 54 "reader-wrap-symbol"
+leaf fn 55 "reader-wrap-deref-await"
+leaf fn 56 "vs.jit-wasm/w5-emit-reader-ctor"
+leaf fn 57 "set-init"
+leaf fn 58 "vs.jit-wasm/numbox-scratch"
+leaf fn 59 "vs.jit-wasm/w6-emit-host-operand-unboxed"
+leaf fn 60 "vs.jit.wasm-builder/local-tee"
+leaf fn 61 "vs.jit.wasm-builder/local-get"
+leaf fn 62 "vs.jit.wasm-builder/i32-add"
+leaf fn 63 "vs.jit-wasm/w5-sc-on?"
+leaf fn 64 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 65 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 66 "frame-slot-int"
+leaf fn 67 "frame-slot-offset"
+leaf fn 68 "frame-slot-string"
+leaf fn 69 "vs.jit-wasm/w6z-emit-frame-slot-addr"
+leaf fn 70 "vs.jit.wasm-builder/i32-load"
+leaf fn 71 "frame-set-slot-int"
+leaf fn 72 "frame-set-slot-offset"
+leaf fn 73 "frame-set-slot-string"
+leaf fn 74 "vs.jit-wasm/w5-scb"
+leaf fn 75 "vs.jit-wasm/w5-ah-base"
+leaf fn 76 "vs.jit-wasm/w5-ah-k"
+leaf fn 77 "vs.jit-wasm/w5-sc-need"
+leaf fn 78 "kind"
+leaf fn 79 "value"
+leaf fn 80 "vs.jit.wasm-builder/i32-shl"
+leaf fn 81 "vs.jit-wasm/w5-value-mt"
+leaf fn 82 "vs.jit-wasm/w6z-emit-frame-store-off"
+leaf fn 83 "frame-count"
+leaf fn 84 "vs.jit-wasm/objmodel-arm-fi"
+leaf fn 85 "vs.jit-wasm/objmodel-arm-callee-p"
+leaf fn 86 "hash-map-has-arm"
+leaf fn 87 "hash-map-get-arm"
+leaf fn 88 "vector-get-arm"
+leaf fn 89 "vector-nth-arm"
+leaf fn 90 "conj-slab-arm"
+leaf fn 91 "vs.jit-wasm/w5-emit-objmodel-arm"
+leaf fn 92 "vs.jit-wasm/corename-fi"
+leaf fn 93 "core-name"
+leaf fn 94 "jit-core-name"
+leaf fn 95 "core-id?"
+leaf fn 96 "jit-core-id?"
+leaf fn 97 "vs.jit-wasm/unintern-fi"
+leaf fn 98 "unintern"
+leaf fn 99 "jit-unintern"
+leaf fn 100 "vs.jit-wasm/w5-emit-unintern-arm"
+leaf fn 101 "vs.jit-wasm/wu-fi-d1"
+leaf fn 102 "vs.jit-wasm/wu-fi-d2"
+leaf fn 103 "vs.jit-wasm/wu-fi-d3"
+leaf fn 104 "vs.jit-wasm/wu-fi-d4"
+leaf fn 105 "vs.jit-wasm/wu-fi-d5"
+leaf fn 106 "vs.jit-wasm/wu-fi-d6"
+leaf fn 107 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 108 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-fn-node
 inline vs.jit-wasm/ir-call-argc
@@ -127,24 +122,22 @@ inline vs.jit-wasm/w5-dslit?
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-corename-arm
 inline vs.jit-wasm/w5-emit-dcall
-inline vs.jit-wasm/w5-emit-get-nil
 inline vs.jit-wasm/w5-emit-kvlit
-inline vs.jit-wasm/w5-get-long?
-inline vs.jit-wasm/w5-get-nil?
 inline vs.jit-wasm/w5-i32-scratch
 inline vs.jit-wasm/w5-kvlit-ufi
-inline vs.jit-wasm/w5-nth-ix?
 inline vs.jit-wasm/w5-objmodel-arm-argc-ok?
 inline vs.jit-wasm/w5-reader-ctor-callee?
 inline vs.jit-wasm/w5-sc-base
 inline vs.jit-wasm/w5-sc-depth
 inline vs.jit-wasm/w5-sc-fi-store
 inline vs.jit-wasm/w5-str2-long?
+inline vs.jit-wasm/w5-unintern-callee?
 inline vs.jit-wasm/w5-wide-fi-d
 inline vs.jit-wasm/w5-wide-jsobj?
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wasm-buffer-put-byte
+inline vs.jit-wasm/wu-fi-d0
 inline vs.jit-wasm/wu-fi-d1
 inline vs.jit-wasm/wu-fi-d2
 inline vs.jit-wasm/wu-fi-d3
@@ -152,7 +145,7 @@ inline vs.jit-wasm/wu-fi-vc
 inline vs.jit-wasm/wu-fi-vj
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-uni-call" ["mb" "node" "env"] [1 :let "noff" [2 :call "vs.jit-wasm/-wcoff" [3 :var "node"]] [4 :let "argc" [5 :call "vs.jit-wasm/ir-call-argc" [6 :var "node"]] [7 :let "name" [8 :call "vs.jit-wasm/uni-callee-name" [9 :var "node"]] [10 :let "cname" [11 :call "vs.jit-wasm/-wcnm" [12 :var "node"]] [13 :if [14 :any "no-axiom <"] [15 :if [16 :let "and__0" [17 :any "no-axiom <="] [18 :if [19 :var "and__0"] [20 :any "no-axiom >="] [21 :var "and__0"]]] [22 :any "op do"] [23 :call "vs.jit-wasm/emit-gap"]] [24 :if [25 :call "vs.jit-wasm/w5-str2-long?" [26 :var "node"] [27 :var "env"]] [28 :call "vs.jit-wasm/w5-emit-str2-long" [29 :var "mb"] [30 :var "node"] [31 :var "env"]] [32 :if [33 :call "vs.jit-wasm/w5-get-long?" [34 :var "node"] [35 :var "env"]] [36 :call "vs.jit-wasm/w5-emit-get-long" [37 :var "mb"] [38 :var "node"] [39 :var "env"]] [40 :if [41 :call "vs.jit-wasm/w5-nth-ix?" [42 :var "node"] [43 :var "env"]] [44 :call "vs.jit-wasm/w5-emit-nth-ix" [45 :var "mb"] [46 :var "node"] [47 :var "env"]] [48 :if [49 :call "vs.jit-wasm/w5-get-nil?" [50 :var "node"]] [51 :call "vs.jit-wasm/w5-emit-get-nil" [52 :var "mb"] [53 :var "node"] [54 :var "env"] [55 :var "noff"]] [56 :if [57 :any "no-axiom some?"] [58 :let "ts" [59 :call "vs.jit-wasm/w5-typed-site" [60 :var "mb"] [61 :var "node"] [62 :var "env"]] [63 :let "lu__retf852110303_0" [64 :call "vs.jit-wasm/w5-emit-typed-call" [65 :var "mb"] [66 :var "node"] [67 :var "env"] [68 :any "no-axiom nth"] [69 :any "no-axiom nth"] [70 :var "noff"]] [71 :any "op do"]]] [72 :if [73 :any "no-axiom >"] [74 :call "vs.jit-wasm/w5-emit-kvlit" [75 :var "mb"] [76 :var "node"] [77 :var "env"] [78 :var "noff"] [79 :call "vs.jit-wasm/w5-kvlit-ufi" [80 :call "vs.jit-wasm/w5-kvlit-k" [81 :var "node"] [82 :var "env"]]] [83 :call "vs.jit-wasm/w5-kvlit-k" [84 :var "node"] [85 :var "env"]]] [86 :if [87 :call "vs.jit-wasm/w5-dslit?" [88 :var "node"] [89 :var "env"]] [90 :call "vs.jit-wasm/w5-emit-dslit" [91 :var "mb"] [92 :var "node"] [93 :var "env"]] [94 :if [95 :let "and__0'1" [96 :any "no-axiom ="] [97 :if [98 :var "and__0'1"] [99 :let "and__1" [100 :any "no-axiom >"] [101 :if [102 :var "and__1"] [103 :let "or__0" [104 :any "no-axiom >"] [105 :if [106 :var "or__0"] [107 :var "or__0"] [108 :any "no-axiom <"]]] [109 :var "and__1"]]] [110 :var "and__0'1"]]] [111 :call "vs.jit-wasm/w5-emit-str-runs" [112 :var "mb"] [113 :var "node"] [114 :var "env"] [115 :var "noff"] [116 :var "argc"] [117 :const 6]] [118 :if [119 :call "vs.jit-wasm/w5-wide-jsobj?" [120 :var "node"] [121 :var "argc"]] [122 :call "vs.jit-wasm/w5-emit-jsobj-fold" [123 :var "mb"] [124 :var "node"] [125 :var "env"] [126 :var "noff"] [127 :call "vs.jit-wasm/wu-fi-d1"] [128 :call "vs.jit-wasm/wu-fi-d2"] [129 :call "vs.jit-wasm/wu-fi-d3"]] [130 :if [131 :let "and__0'2" [132 :let "or__0'1" [133 :any "no-axiom ="] [134 :if [135 :var "or__0'1"] [136 :var "or__0'1"] [137 :any "no-axiom ="]]] [138 :if [139 :var "and__0'2"] [140 :any "no-axiom >="] [141 :var "and__0'2"]]] [142 :any "op do"] [143 :if [144 :any "no-axiom >"] [145 :call "vs.jit-wasm/w5-emit-spread" [146 :var "mb"] [147 :var "node"] [148 :var "env"] [149 :call "vs.jit-wasm/wu-fi-vc"] [150 :call "vs.jit-wasm/wu-fi-vj"] [151 :call "vs.jit-wasm/wu-fi-d1"]] [152 :if [153 :any "no-axiom >="] [154 :any "op do"] [155 :if [156 :any "no-axiom >="] [157 :call "vs.jit-wasm/w5-emit-arrmap" [158 :var "mb"] [159 :var "node"] [160 :var "env"]] [161 :if [162 :let "and__0'3" [163 :any "no-axiom >="] [164 :if [165 :var "and__0'3"] [166 :call "vs.jit-wasm/w5-anode-ctor-callee?" [167 :var "cname"]] [168 :var "and__0'3"]]] [169 :call "vs.jit-wasm/w5-emit-anode-ctor" [170 :var "mb"] [171 :var "node"] [172 :var "env"] [173 :var "cname"] [174 :call "vs.jit-wasm/anode-ctor-fi" [175 :var "mb"]]] [176 :if [177 :let "and__0'4" [178 :any "no-axiom >="] [179 :if [180 :var "and__0'4"] [181 :call "vs.jit-wasm/w5-ir-ctor-callee?" [182 :var "cname"]] [183 :var "and__0'4"]]] [184 :call "vs.jit-wasm/w5-emit-ir-ctor" [185 :var "mb"] [186 :var "node"] [187 :var "env"] [188 :var "cname"] [189 :call "vs.jit-wasm/anode-ctor-fi" [190 :var "mb"]]] [191 :if [192 :let "and__0'5" [193 :any "no-axiom >="] [194 :if [195 :var "and__0'5"] [196 :call "vs.jit-wasm/w5-reader-ctor-callee?" [197 :var "cname"]] [198 :var "and__0'5"]]] [199 :call "vs.jit-wasm/w5-emit-reader-ctor" [200 :var "mb"] [201 :var "node"] [202 :var "env"] [203 :var "cname"] [204 :call "vs.jit-wasm/reader-ctor-fi" [205 :var "mb"]]] [206 :if [207 :let "and__0'6" [208 :any "no-axiom ="] [209 :if [210 :var "and__0'6"] [211 :let "and__1'1" [212 :any "no-axiom ="] [213 :if [214 :var "and__1'1"] [215 :any "no-axiom >="] [216 :var "and__1'1"]]] [217 :var "and__0'6"]]] [218 :any "op do"] [219 :if [220 :let "and__0'7" [221 :any "no-axiom ="] [222 :if [223 :var "and__0'7"] [224 :let "or__0'2" [225 :any "no-axiom ="] [226 :if [227 :var "or__0'2"] [228 :var "or__0'2"] [229 :let "or__1" [230 :any "no-axiom ="] [231 :if [232 :var "or__1"] [233 :var "or__1"] [234 :any "no-axiom ="]]]]] [235 :var "and__0'7"]]] [236 :any "op do"] [237 :if [238 :let "and__0'8" [239 :any "no-axiom ="] [240 :if [241 :var "and__0'8"] [242 :let "and__1'2" [243 :let "or__0'3" [244 :any "no-axiom ="] [245 :if [246 :var "or__0'3"] [247 :var "or__0'3"] [248 :let "or__1'1" [249 :any "no-axiom ="] [250 :if [251 :var "or__1'1"] [252 :var "or__1'1"] [253 :any "no-axiom ="]]]]] [254 :if [255 :var "and__1'2"] [256 :any "no-axiom >="] [257 :var "and__1'2"]]] [258 :var "and__0'8"]]] [259 :if [260 :call "vs.jit-wasm/w5-sc-on?" [261 :var "mb"] [262 :var "env"]] [263 :let "th" [264 :any "no-axiom +"] [265 :let "a1" [266 :call "vs.jit-wasm/call-arg" [267 :var "node"] [268 :const 1]] [269 :any "op do"]]] [270 :any "op do"]] [271 :if [272 :let "and__0'9" [273 :any "no-axiom ="] [274 :if [275 :var "and__0'9"] [276 :any "no-axiom ="] [277 :var "and__0'9"]]] [278 :any "op do"] [279 :if [280 :let "and__0'10" [281 :any "no-axiom >="] [282 :if [283 :var "and__0'10"] [284 :let "and__1'3" [285 :any "no-axiom ="] [286 :if [287 :var "and__1'3"] [288 :call "vs.jit-wasm/w5-objmodel-arm-argc-ok?" [289 :var "cname"] [290 :var "argc"]] [291 :var "and__1'3"]]] [292 :var "and__0'10"]]] [293 :call "vs.jit-wasm/w5-emit-objmodel-arm" [294 :var "mb"] [295 :var "node"] [296 :var "env"] [297 :var "cname"] [298 :call "vs.jit-wasm/objmodel-arm-fi" [299 :var "mb"]]] [300 :if [301 :let "and__0'11" [302 :any "no-axiom >="] [303 :if [304 :var "and__0'11"] [305 :call "vs.jit-wasm/w5-corename-callee?" [306 :var "cname"]] [307 :var "and__0'11"]]] [308 :call "vs.jit-wasm/w5-emit-corename-arm" [309 :var "mb"] [310 :var "node"] [311 :var "env"] [312 :var "cname"] [313 :call "vs.jit-wasm/corename-fi" [314 :var "mb"]]] [315 :if [316 :let "and__0'12" [317 :any "no-axiom >="] [318 :if [319 :var "and__0'12"] [320 :call "vs.jit-wasm/w5-unintern-callee?" [321 :var "cname"]] [322 :var "and__0'12"]]] [323 :call "vs.jit-wasm/w5-emit-unintern-arm" [324 :var "mb"] [325 :var "node"] [326 :var "env"] [327 :call "vs.jit-wasm/unintern-fi" [328 :var "mb"]] [329 :var "noff"]] [330 :any "op do"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+cost cir [0 :defn "vs.jit-wasm/w5-emit-uni-call" ["mb" "node" "env"] [1 :let "noff" [2 :call "vs.jit-wasm/-wcoff" [3 :var "node"]] [4 :let "argc" [5 :call "vs.jit-wasm/ir-call-argc" [6 :var "node"]] [7 :let "name" [8 :call "vs.jit-wasm/uni-callee-name" [9 :var "node"]] [10 :let "cname" [11 :call "vs.jit-wasm/-wcnm" [12 :var "node"]] [13 :if [14 :any "no-axiom <"] [15 :if [16 :let "and__0" [17 :any "no-axiom <="] [18 :if [19 :var "and__0"] [20 :any "no-axiom >="] [21 :var "and__0"]]] [22 :any "op do"] [23 :call "vs.jit-wasm/emit-gap"]] [24 :if [25 :call "vs.jit-wasm/w5-str2-long?" [26 :var "node"] [27 :var "env"]] [28 :call "vs.jit-wasm/w5-emit-str2-long" [29 :var "mb"] [30 :var "node"] [31 :var "env"]] [32 :if [33 :any "no-axiom some?"] [34 :let "ts" [35 :call "vs.jit-wasm/w5-typed-site" [36 :var "mb"] [37 :var "node"] [38 :var "env"]] [39 :let "lu__retf789094230_0" [40 :call "vs.jit-wasm/w5-emit-typed-call" [41 :var "mb"] [42 :var "node"] [43 :var "env"] [44 :any "no-axiom nth"] [45 :any "no-axiom nth"] [46 :var "noff"]] [47 :any "op do"]]] [48 :if [49 :any "no-axiom >"] [50 :call "vs.jit-wasm/w5-emit-kvlit" [51 :var "mb"] [52 :var "node"] [53 :var "env"] [54 :var "noff"] [55 :call "vs.jit-wasm/w5-kvlit-ufi" [56 :call "vs.jit-wasm/w5-kvlit-k" [57 :var "node"] [58 :var "env"]]] [59 :call "vs.jit-wasm/w5-kvlit-k" [60 :var "node"] [61 :var "env"]]] [62 :if [63 :call "vs.jit-wasm/w5-dslit?" [64 :var "node"] [65 :var "env"]] [66 :call "vs.jit-wasm/w5-emit-dslit" [67 :var "mb"] [68 :var "node"] [69 :var "env"]] [70 :if [71 :let "and__0'1" [72 :any "no-axiom ="] [73 :if [74 :var "and__0'1"] [75 :let "and__1" [76 :any "no-axiom >"] [77 :if [78 :var "and__1"] [79 :let "or__0" [80 :any "no-axiom >"] [81 :if [82 :var "or__0"] [83 :var "or__0"] [84 :any "no-axiom <"]]] [85 :var "and__1"]]] [86 :var "and__0'1"]]] [87 :call "vs.jit-wasm/w5-emit-str-runs" [88 :var "mb"] [89 :var "node"] [90 :var "env"] [91 :var "noff"] [92 :var "argc"] [93 :const 6]] [94 :if [95 :call "vs.jit-wasm/w5-wide-jsobj?" [96 :var "node"] [97 :var "argc"]] [98 :call "vs.jit-wasm/w5-emit-jsobj-fold" [99 :var "mb"] [100 :var "node"] [101 :var "env"] [102 :var "noff"] [103 :call "vs.jit-wasm/wu-fi-d1"] [104 :call "vs.jit-wasm/wu-fi-d2"] [105 :call "vs.jit-wasm/wu-fi-d3"]] [106 :if [107 :let "and__0'2" [108 :let "or__0'1" [109 :any "no-axiom ="] [110 :if [111 :var "or__0'1"] [112 :var "or__0'1"] [113 :any "no-axiom ="]]] [114 :if [115 :var "and__0'2"] [116 :any "no-axiom >="] [117 :var "and__0'2"]]] [118 :any "op do"] [119 :if [120 :any "no-axiom >"] [121 :call "vs.jit-wasm/w5-emit-spread" [122 :var "mb"] [123 :var "node"] [124 :var "env"] [125 :call "vs.jit-wasm/wu-fi-vc"] [126 :call "vs.jit-wasm/wu-fi-vj"] [127 :call "vs.jit-wasm/wu-fi-d1"]] [128 :if [129 :any "no-axiom >="] [130 :any "op do"] [131 :if [132 :any "no-axiom >="] [133 :call "vs.jit-wasm/w5-emit-arrmap" [134 :var "mb"] [135 :var "node"] [136 :var "env"]] [137 :if [138 :let "and__0'3" [139 :any "no-axiom >="] [140 :if [141 :var "and__0'3"] [142 :call "vs.jit-wasm/w5-anode-ctor-callee?" [143 :var "cname"]] [144 :var "and__0'3"]]] [145 :call "vs.jit-wasm/w5-emit-anode-ctor" [146 :var "mb"] [147 :var "node"] [148 :var "env"] [149 :var "cname"] [150 :call "vs.jit-wasm/anode-ctor-fi" [151 :var "mb"]]] [152 :if [153 :let "and__0'4" [154 :any "no-axiom >="] [155 :if [156 :var "and__0'4"] [157 :call "vs.jit-wasm/w5-ir-ctor-callee?" [158 :var "cname"]] [159 :var "and__0'4"]]] [160 :call "vs.jit-wasm/w5-emit-ir-ctor" [161 :var "mb"] [162 :var "node"] [163 :var "env"] [164 :var "cname"] [165 :call "vs.jit-wasm/anode-ctor-fi" [166 :var "mb"]]] [167 :if [168 :let "and__0'5" [169 :any "no-axiom >="] [170 :if [171 :var "and__0'5"] [172 :call "vs.jit-wasm/w5-reader-ctor-callee?" [173 :var "cname"]] [174 :var "and__0'5"]]] [175 :call "vs.jit-wasm/w5-emit-reader-ctor" [176 :var "mb"] [177 :var "node"] [178 :var "env"] [179 :var "cname"] [180 :call "vs.jit-wasm/reader-ctor-fi" [181 :var "mb"]]] [182 :if [183 :let "and__0'6" [184 :any "no-axiom ="] [185 :if [186 :var "and__0'6"] [187 :let "and__1'1" [188 :any "no-axiom ="] [189 :if [190 :var "and__1'1"] [191 :any "no-axiom >="] [192 :var "and__1'1"]]] [193 :var "and__0'6"]]] [194 :any "op do"] [195 :if [196 :let "and__0'7" [197 :any "no-axiom ="] [198 :if [199 :var "and__0'7"] [200 :let "or__0'2" [201 :any "no-axiom ="] [202 :if [203 :var "or__0'2"] [204 :var "or__0'2"] [205 :let "or__1" [206 :any "no-axiom ="] [207 :if [208 :var "or__1"] [209 :var "or__1"] [210 :any "no-axiom ="]]]]] [211 :var "and__0'7"]]] [212 :any "op do"] [213 :if [214 :let "and__0'8" [215 :any "no-axiom ="] [216 :if [217 :var "and__0'8"] [218 :let "and__1'2" [219 :let "or__0'3" [220 :any "no-axiom ="] [221 :if [222 :var "or__0'3"] [223 :var "or__0'3"] [224 :let "or__1'1" [225 :any "no-axiom ="] [226 :if [227 :var "or__1'1"] [228 :var "or__1'1"] [229 :any "no-axiom ="]]]]] [230 :if [231 :var "and__1'2"] [232 :any "no-axiom >="] [233 :var "and__1'2"]]] [234 :var "and__0'8"]]] [235 :if [236 :call "vs.jit-wasm/w5-sc-on?" [237 :var "mb"] [238 :var "env"]] [239 :let "th" [240 :any "no-axiom +"] [241 :let "a1" [242 :call "vs.jit-wasm/call-arg" [243 :var "node"] [244 :const 1]] [245 :any "op do"]]] [246 :any "op do"]] [247 :if [248 :let "and__0'9" [249 :any "no-axiom ="] [250 :if [251 :var "and__0'9"] [252 :any "no-axiom ="] [253 :var "and__0'9"]]] [254 :any "op do"] [255 :if [256 :let "and__0'10" [257 :any "no-axiom >="] [258 :if [259 :var "and__0'10"] [260 :let "and__1'3" [261 :any "no-axiom ="] [262 :if [263 :var "and__1'3"] [264 :call "vs.jit-wasm/w5-objmodel-arm-argc-ok?" [265 :var "cname"] [266 :var "argc"]] [267 :var "and__1'3"]]] [268 :var "and__0'10"]]] [269 :call "vs.jit-wasm/w5-emit-objmodel-arm" [270 :var "mb"] [271 :var "node"] [272 :var "env"] [273 :var "cname"] [274 :call "vs.jit-wasm/objmodel-arm-fi" [275 :var "mb"]]] [276 :if [277 :let "and__0'11" [278 :any "no-axiom >="] [279 :if [280 :var "and__0'11"] [281 :call "vs.jit-wasm/w5-corename-callee?" [282 :var "cname"]] [283 :var "and__0'11"]]] [284 :call "vs.jit-wasm/w5-emit-corename-arm" [285 :var "mb"] [286 :var "node"] [287 :var "env"] [288 :var "cname"] [289 :call "vs.jit-wasm/corename-fi" [290 :var "mb"]]] [291 :if [292 :let "and__0'12" [293 :any "no-axiom >="] [294 :if [295 :var "and__0'12"] [296 :call "vs.jit-wasm/w5-unintern-callee?" [297 :var "cname"]] [298 :var "and__0'12"]]] [299 :call "vs.jit-wasm/w5-emit-unintern-arm" [300 :var "mb"] [301 :var "node"] [302 :var "env"] [303 :call "vs.jit-wasm/unintern-fi" [304 :var "mb"]] [305 :var "noff"]] [306 :any "op do"]]]]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

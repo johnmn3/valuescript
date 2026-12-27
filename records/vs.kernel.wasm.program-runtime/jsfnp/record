@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/jsfnp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2b2b690730ac12a904087afc0c029f31b07452276ac644e95cddc9c7da1ee3d6 258
-module kbody k1.body sha256:36c92a8db2ba891defbbe783505ee3ca82139f33ac45c0813005b23d86ecd94b 78 mode=k1
+module kbody k1.body sha256:fe7f5c10a6b614169e1583ca309ffadc1fcdc6d71ac1be059520462293ed1f34 78 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

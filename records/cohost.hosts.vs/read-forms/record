@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.hosts.vs/read-forms
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:05288afb4b898dadf0e6d4617709276289fb9e4a8cbdb87d5a317f1284687872 130
+module meta meta.wasm sha256:c22fe45ce0381a7a71305a8f7e47785f5b9ef007d9a69736435f047501c3fce6 803 kind=0
+module fn fn.wasm sha256:61e3be9280b0520ab983ba427d3f60882de2cf43b8308158ada588a8158e0484 1597 kind=1 arity=66
+leaf meta 0 "cohost.hosts.vs/read-forms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-forms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01src"
+leaf meta 10 "\x01cb"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.hosts.vs/strip-discards"
+leaf fn 1 "vs.reader/read-string-all"
+leaf fn 2 "vs.core/rt-kvec?"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "seq"
+leaf fn 6 "first"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/prog-h-misc-form-val"
+leaf fn 11 "next"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0 [:fn [[[:any [:no-summary "vs.core/prog-h-misc-form-val"]]] t1]]] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/read-forms" ["src" "cb"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-7c193c7a13417b36
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:be45b5a4c5e2144480b5af9dbd21a98894ae5597b3ae982b09ebff8836d76d5b 640
+module clo-7c193c7a13417b36 clo-7c193c7a13417b36.wasm sha256:a86e28f07e535ea0cc9e3f923720fb792398a61ec691bf726ce02c713201c59e 657 kind=1 cid=clo-7c193c7a13417b36 capc=1 argc=0 arity=65
+leaf clo-7c193c7a13417b36 0 "\x02:state"
+leaf clo-7c193c7a13417b36 1 "vs.core/rt-get-door"
+leaf clo-7c193c7a13417b36 2 "vs.core/prog--get--2"
+leaf clo-7c193c7a13417b36 3 "update"
+leaf clo-7c193c7a13417b36 4 "lookup-value"
+leaf clo-7c193c7a13417b36 5 "\x02:readers"
+leaf clo-7c193c7a13417b36 6 "vs.core/num-dec"
+leaf clo-7c193c7a13417b36 7 "vs.core/prog-h-state-swap-plain4"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

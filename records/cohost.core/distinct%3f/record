@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.core/distinct?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a50a5a8bb046587ca5730a25b5bffe44ec68dc0cb677d84e9c5e4bbdb1f88625 331
+module meta meta.wasm sha256:92f3b59d3387e6d8d87189dfeb453334f9e0d1c0bc1fe33423ba0a2ecb0c7952 979 kind=0
+module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:29740ac968a839b20d7dff25288ecd793f322a087eb875e0ea76f6c67fb3131b 584 kind=1 arity=66
+leaf meta 0 "cohost.core/distinct?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01distinct?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01y"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01more"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Returns true if no two of the arguments are ="
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.0"
+leaf meta 19 "\x02:static"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf fn.1 0 "cohost.core/="
+inline cohost.core/contains?
+inline cohost.core/not
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Get t1 [:key :cohost/kind] t6] [:Get t1 [:key :memory/form] t7] [:Get t2 [:key :cohost/kind] t8] [:Get t2 [:key :memory/form] t9] [:Get t3 [:key :cohost/kind] t10] [:Get t3 [:key :memory/form] t11] [:Get t4 [:key :cohost/kind] t12] [:Get t4 [:key :memory/form] t13] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t14]] [:or :nil t15]] [:Seqable [:or :nil t15] t14]] [:fn [[t0] :boolean] [[t1 t2] :boolean] [[t3 t4 & t5] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/distinct?" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

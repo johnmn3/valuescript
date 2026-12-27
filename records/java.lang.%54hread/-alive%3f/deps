@@ -1,0 +1,9 @@
+=
+deref
+future-done?
+get
+java.lang.Thread/-run-future
+nil?
+not
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f030bc414a6ff536
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:af592683251972e847314646e047d3832ce782f91fdbfd0ef7a5035d696fbb75 971
+module clo-f030bc414a6ff536 clo-f030bc414a6ff536.wasm sha256:5b58e821ee64ef93a2e2dd86b7bd1e993a48d7de4a78095a39faf3f505bfe86b 896 kind=1 cid=clo-f030bc414a6ff536 capc=1 argc=1 arity=66
+leaf clo-f030bc414a6ff536 0 "cohost.core/is$clojure_lang_IPersistentMap"
+leaf clo-f030bc414a6ff536 1 "lookup-value"
+leaf clo-f030bc414a6ff536 2 "\x02:clojure.core/halt"
+leaf clo-f030bc414a6ff536 3 "cohost.shim/RT-contains"
+leaf clo-f030bc414a6ff536 4 "vs.core/rt-get-door"
+leaf clo-f030bc414a6ff536 5 "vs.core/prog--get--2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

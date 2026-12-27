@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/monitor-enter
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b2a8176863c306ccb8f5c3bddb6acffc3db9c64ecf13c1881a0ee8e5afb2b176 32
+module meta meta.wasm sha256:34cf25ee299ae6573268fabb4c7b1bf0ff118cce9898061cbc0246f1fe009728 493 kind=0
+module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 arity=65
+leaf meta 0 "cohost.shim/monitor-enter"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/monitor-enter" ["_"] [1 :const nil]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,17 @@
++
+-
+<=
+assoc
+count
+deref
+get
+java.io.FileInputStream/open-check
+java.io.InputStream/-st
+max
+min
+nil?
+reset!
+vs.core/rt-kvmap-own
+vs.interop/invoke
+wasi/close
+wasi/fd-read

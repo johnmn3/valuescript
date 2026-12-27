@@ -1,0 +1,13 @@
+clojure.core/merge
+cohost.adapter/error-message
+cohost.adapter/index-of
+list
+not
+string?
+vs.core/num-neg?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core

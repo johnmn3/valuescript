@@ -1,0 +1,33 @@
+vs-record 1
+name vacohost.core/bound?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9dc6d7b1860fdc73b0199b406a2bbbb83540f502c477c26987f85ec2bc5f717e 354
+module meta meta.wasm sha256:9446535d42f74fc92e51c2670bad3b09cdc0a766dcb448cb60355cb0a9e53998 1087 kind=0
+leaf meta 0 "cohost.core/bound?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bound?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01vars"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns true if all of the vars provided as arguments have any bound value, root or thread-local.\x0a   Implies that deref'ing the provided vars will succeed. Returns true if no vars are provided."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.2"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/bound?" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

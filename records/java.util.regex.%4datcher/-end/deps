@@ -1,0 +1,13 @@
++
+=
+count
+get
+java.util.regex.Matcher/-check-group
+java.util.regex.Matcher/-group-start
+java.util.regex.Matcher/-group-text
+java.util.regex.Matcher/-st
+nil?
+second
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/when-core

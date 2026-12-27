@@ -1,0 +1,13 @@
+cohost.adapter/mlist?
+cohost.shim/hc
+conj
+vs.core/prog--get--2
+vs.core/prog-h-def-var!
+vs.core/prog-h-state-swap-stmt3
+vs.core/rt-get-door
+vs.core/rt-same?
+vs.core/rt-var-of
+vs.core/rt-win-open
+vs.core/rt-win-q1
+vs.core/rt-win-q2
+vs.macros/expand-by-name

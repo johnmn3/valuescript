@@ -1,0 +1,24 @@
+vs-record 1
+name java.lang.Byte/toString
+source src/java/lang/Byte.vs
+span sha256:07d24ef054dca1c91c76744ef1970300650b7342a4d4339e64c7c5d6fd912d95 61
+module fn fn.wasm sha256:581ceebb9a89d99fa9bf3e8344f77040c3ff196a63f3392dd6509b1b0772885c 851 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "class "
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 " cannot be cast to class "
+leaf fn 4 "java.lang.Number"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.ClassCastException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "java.lang.Number/integral->string"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div [:or :nil t0] :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub [:or :nil t0] t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.lang.Byte/toString" ["x"] [1 :call "java.lang.Number/integral->string" [2 :call "java.lang.Number/number-arg!" [3 :var "x"]] [4 :const 10]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

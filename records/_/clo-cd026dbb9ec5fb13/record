@@ -1,0 +1,28 @@
+vs-record 1
+name clo-cd026dbb9ec5fb13
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-cd026dbb9ec5fb13 clo-cd026dbb9ec5fb13.wasm sha256:5eff83eb63ff61631b8ffe4e80fb8978a604d49428f830b349c121896f50c5e6 1114 kind=1 cid=clo-cd026dbb9ec5fb13 capc=0 argc=2 arity=66
+leaf clo-cd026dbb9ec5fb13 0 "\x02:state"
+leaf clo-cd026dbb9ec5fb13 1 "get"
+leaf clo-cd026dbb9ec5fb13 2 "deref"
+leaf clo-cd026dbb9ec5fb13 3 "\x02:input"
+leaf clo-cd026dbb9ec5fb13 4 "\x02:pattern"
+leaf clo-cd026dbb9ec5fb13 5 "\x02:from"
+leaf clo-cd026dbb9ec5fb13 6 "\x02:to"
+leaf clo-cd026dbb9ec5fb13 7 "count"
+leaf clo-cd026dbb9ec5fb13 8 "\x02:walk"
+leaf clo-cd026dbb9ec5fb13 9 "\x02:next"
+leaf clo-cd026dbb9ec5fb13 10 "\x02:cur"
+leaf clo-cd026dbb9ec5fb13 11 "\x02:append"
+leaf clo-cd026dbb9ec5fb13 12 "\x02:hit"
+leaf clo-cd026dbb9ec5fb13 13 "\x02:transparent"
+leaf clo-cd026dbb9ec5fb13 14 "\x02:anchoring"
+leaf clo-cd026dbb9ec5fb13 15 "vs.core/rt-ds-lit"
+leaf clo-cd026dbb9ec5fb13 16 "vs.core/rt-ds-put"
+leaf clo-cd026dbb9ec5fb13 17 "vs.core/rt-kvmap-ds"
+leaf clo-cd026dbb9ec5fb13 18 "reset!"
+leaf clo-cd026dbb9ec5fb13 19 "clojure.string/replace-first"
+leaf clo-cd026dbb9ec5fb13 20 "clojure.string/replace"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

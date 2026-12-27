@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.http/conn-set-method!
+source vendor/cohost/src/cohost/http.cljc
+span sha256:498b8e623853a8added460b8b2f9058a46a1b0d75c37ddff15198a91c948dace 378
+module meta meta.wasm sha256:9e28d07b9b2fc6a22c397b01d0735e17d5cc994ad253665c6526a16f8c7b7dae 744 kind=0
+module fn fn.wasm sha256:82a39fc285e4e1d2f10e99919b1f1dae8e91ab7ff3f8fb8af751c7a0232a9707 1540 kind=1 arity=66
+leaf meta 0 "cohost.http/conn-set-method!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conn-set-method!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "GET"
+leaf fn 2 "POST"
+leaf fn 3 "HEAD"
+leaf fn 4 "OPTIONS"
+leaf fn 5 "PUT"
+leaf fn 6 "DELETE"
+leaf fn 7 "TRACE"
+leaf fn 8 "set"
+leaf fn 9 "contains?"
+leaf fn 10 "\x01java.net.ProtocolException"
+leaf fn 11 "Invalid HTTP method: "
+leaf fn 12 "vs.core/rt-str2-door"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "cohost.adapter/ex*"
+leaf fn 15 "throw-error"
+leaf fn 16 "\x02:state"
+leaf fn 17 "vs.core/rt-get-door"
+leaf fn 18 "vs.core/prog--get--2"
+leaf fn 19 "deref"
+leaf fn 20 "\x02:response"
+leaf fn 21 "Can't reset method: already connected"
+leaf fn 22 "vs.core/rt-win-open"
+leaf fn 23 "vs.core/rt-win-q1"
+leaf fn 24 "vs.core/rt-win-q2"
+leaf fn 25 "assoc"
+leaf fn 26 "lookup-value"
+leaf fn 27 "\x02:method"
+leaf fn 28 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.http/conn-set!
+inline cohost.http/conn-state
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :response] t3]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/conn-set-method!" ["c" "m"] [1 :let "m'1" [2 :any "no-axiom str"] [3 :any "op do"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

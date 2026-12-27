@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/-pm-writer
 source src/vs/interop.vs
 span sha256:8121fa962cacfdb2107792ebe67ffb1b2425e69a17e3dccaa25934546561bebd 233
+order 1
 module fn fn.wasm sha256:c29ea50dd6e49abd5e42a827baba116bef3074b04efbcfe1b89b923b4820b7c2 1562 kind=1 arity=64
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
@@ -29,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.interop/-pm-writer" [] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

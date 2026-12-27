@@ -1,0 +1,24 @@
+vs-record 1
+name clo-441dbc415b148a24
+source src/java/util/PriorityQueue.vs
+span sha256:13f15ca69efa01430018873b5b6f092b834da4cded1253d651ffcc9e32410834 1780
+module clo-441dbc415b148a24 clo-441dbc415b148a24.wasm sha256:43fd71b211a5cfe5c46262db24184b8a340d3e5e11d7bebcd722f92085b2773c 852 kind=1 cid=clo-441dbc415b148a24 capc=0 argc=1 arity=65
+leaf clo-441dbc415b148a24 0 "\x02:state"
+leaf clo-441dbc415b148a24 1 "get"
+leaf clo-441dbc415b148a24 2 "deref"
+leaf clo-441dbc415b148a24 3 "\x02:q"
+leaf clo-441dbc415b148a24 4 "clo-e5f6853097771700"
+leaf clo-441dbc415b148a24 5 "\x02:items"
+leaf clo-441dbc415b148a24 6 "vec"
+leaf clo-441dbc415b148a24 7 "\x02:pos"
+leaf clo-441dbc415b148a24 8 "atom"
+leaf clo-441dbc415b148a24 9 "\x02:last"
+leaf clo-441dbc415b148a24 10 "\x02:remove"
+leaf clo-441dbc415b148a24 11 "vs.core/rt-ds-lit"
+leaf clo-441dbc415b148a24 12 "vs.core/rt-ds-put"
+leaf clo-441dbc415b148a24 13 "vs.core/rt-kvmap-ds"
+leaf clo-441dbc415b148a24 14 "\x02:vs-type"
+leaf clo-441dbc415b148a24 15 "java.util.Iterator"
+leaf clo-441dbc415b148a24 16 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

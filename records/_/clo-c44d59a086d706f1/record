@@ -1,0 +1,12 @@
+vs-record 1
+name clo-c44d59a086d706f1
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fe7c09704568d577a0caef9829315a37c156b6dc0b1ea0e2137ac6d0c524a8cc 181
+module clo-c44d59a086d706f1 clo-c44d59a086d706f1.wasm sha256:f4fbf6ba0bba09b0e4f55fac8da392cbfe3ec6e36bdd10f3153f5152ae5cab3b 611 kind=1 cid=clo-c44d59a086d706f1 capc=0 argc=3 arity=67
+leaf clo-c44d59a086d706f1 0 "str"
+leaf clo-c44d59a086d706f1 1 "\x02:method"
+leaf clo-c44d59a086d706f1 2 "vs.core/prog-h-ac-open"
+leaf clo-c44d59a086d706f1 3 "\x02:publisher"
+leaf clo-c44d59a086d706f1 4 "vs.core/prog-h-ac-last"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

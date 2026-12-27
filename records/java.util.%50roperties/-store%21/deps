@@ -1,0 +1,11 @@
+clojure.string/join
+first
+java.util.AbstractMap/-entries
+java.util.AbstractMap/-st
+java.util.Properties/-escape
+mapv
+nil?
+second
+str
+vs.interop/invoke
+vs.macros/defn-core

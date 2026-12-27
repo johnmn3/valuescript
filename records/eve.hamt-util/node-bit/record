@@ -3,7 +3,7 @@ name eve.hamt-util/node-bit
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:d2d9ac24a71df5a35b4234565f741acf12f25d7337b4a941930eadd7d3d750e6 824
 module meta meta.wasm sha256:fad6cbfa52dc488388ac05b7344347902917d15942589fc950adf08cbe391f7d 1557 kind=0
-module fn fn.wasm sha256:eb86e5513b7d9e76c19bb99371a1d803b2a5f8ff267c8e49289c2613d48dbdcb 2626 kind=1 arity=68
+module fn fn.wasm sha256:a7c2cc92ab2875174f301672be60d8c46ab45ce56036902c89ae4c88268c86d1 2705 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/node-bit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/node-bit" ["dbm" "nbm" "kh" "shift"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/time
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:df78d6e4e12fb417358f36942f456bbf1029d0878cbc7bd9d35a4a6ca50d2967 387
+order 1000000
+module fn fn.wasm sha256:9a1d5af7f03b967a025063d61bb68c571b076e4a665c2fb1eeea843887f2ef7d 1192 kind=1 arity=67
+leaf fn 0 "\x01clojure.core\x00let"
+leaf fn 1 "list"
+leaf fn 2 "vector"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x01start__f54898974_0__auto__"
+leaf fn 5 "\x01."
+leaf fn 6 "\x01java.lang.System"
+leaf fn 7 "\x01cohost.core\x00nanoTime"
+leaf fn 8 "concat"
+leaf fn 9 "seq"
+leaf fn 10 "\x01ret__f54898974_1__auto__"
+leaf fn 11 "apply"
+leaf fn 12 "\x01clojure.core\x00prn"
+leaf fn 13 "\x01cohost.core\x00str"
+leaf fn 14 "Elapsed time: "
+leaf fn 15 "\x01cohost.core\x00/"
+leaf fn 16 "\x01cohost.core\x00double"
+leaf fn 17 "\x01cohost.core\x00-"
+leaf fn 18 " msecs"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:or :nil [:seq :string]]] [:or :nil [:seq :string]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/time" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,37 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-get
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:cac0abf558ef71c9b625f277d344d619bc0eba55d8b46cc1a90a8911428cd28f 235
+module fn fn.wasm sha256:1d95fb174485a630bc438f49428c34d5595122aabb2e1bbfad46b7a198a8c107 2250 kind=1 arity=66 rest=1
+leaf fn 0 "nth"
+leaf fn 1 "java.util.concurrent.CompletableFuture/-await!"
+leaf fn 2 "\x02:state"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:error"
+leaf fn 6 "\x02:status"
+leaf fn 7 "\x02:done"
+leaf fn 8 "values-equal"
+leaf fn 9 "\x02:value"
+leaf fn 10 "map?"
+leaf fn 11 "java.util.concurrent.CancellationException"
+leaf fn 12 "vs.interop/instance-of?"
+leaf fn 13 "throw-error"
+leaf fn 14 "java.util.concurrent.CompletionException"
+leaf fn 15 "\x02:cause"
+leaf fn 16 "\x02:message"
+leaf fn 17 "string?"
+leaf fn 18 "vs.interop/class-name-of"
+leaf fn 19 "java.lang.NullPointerException"
+leaf fn 20 ""
+leaf fn 21 ": "
+leaf fn 22 "str"
+leaf fn 23 "\x02:vs-type"
+leaf fn 24 "java.util.concurrent.ExecutionException"
+leaf fn 25 "vs.core/rt-kvmap-own"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get [:or :nil t4] [:key :cause] t8] [:Get [:or :nil t9] [:key :message] t10] [:Get t0 [:key :state] [:atom t3]] [:Get t0 [:key :state] [:atom t6]] [:Get t3 [:key :error] [:or :nil t4]] [:Get t3 [:key :status] t5] [:Get t3 [:key :value] t2] [:Get t6 [:key :status] t7] [:Join [:or :nil t9] :nil t11] [:Join t10 t11 [:or :nil :string]] [:Join t8 [:or :nil t4] [:or :nil t9]]] [:fn [[t0 & t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.CompletableFuture/-get" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

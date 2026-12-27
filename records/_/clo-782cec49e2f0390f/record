@@ -1,0 +1,22 @@
+vs-record 1
+name clo-782cec49e2f0390f
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c6dfc842172c1d8ae1c366a335b90e6bf4a4992b4bacab3bfb71c441a8ac72f8 477
+module clo-782cec49e2f0390f clo-782cec49e2f0390f.wasm sha256:8c7394a0240309f7c39ee64581d22325b016d458d1b2e7fda41519262decf72a 1482 kind=1 cid=clo-782cec49e2f0390f capc=0 argc=1 arity=65
+leaf clo-782cec49e2f0390f 0 "name"
+leaf clo-782cec49e2f0390f 1 "vs.core/rt-count-raw"
+leaf clo-782cec49e2f0390f 2 "vs.core/char-count"
+leaf clo-782cec49e2f0390f 3 "."
+leaf clo-782cec49e2f0390f 4 "vs.core/rt-lng-bits"
+leaf clo-782cec49e2f0390f 5 "vs.core/rt-nth-door"
+leaf clo-782cec49e2f0390f 6 "vs.core/prog--nth--2"
+leaf clo-782cec49e2f0390f 7 "str"
+leaf clo-782cec49e2f0390f 8 "vs.core/num-equals"
+leaf clo-782cec49e2f0390f 9 "java.lang."
+leaf clo-782cec49e2f0390f 10 "vs.core/rt-text-subs3"
+leaf clo-782cec49e2f0390f 11 "java.lang"
+leaf clo-782cec49e2f0390f 12 "vs.core/rt-text-subs2"
+leaf clo-782cec49e2f0390f 13 "symbol"
+leaf clo-782cec49e2f0390f 14 "vs.core/rt-vec-lit"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

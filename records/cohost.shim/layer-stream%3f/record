@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.shim/layer-stream?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:91af735a07390940a4cf375015e378be56c7ea59b95153dbe76e7746eb693374 78
+module meta meta.wasm sha256:517ea3eddaff5f24b5dfbda122d64404e188bf84903a2b452482701eac244a9d 785 kind=0
+module fn fn.wasm sha256:0b7c091a1819182aef6f886c9675ffac77539af41d2894ff66f7ed9eaf8ebd74 4136 kind=1 arity=65
+leaf meta 0 "cohost.shim/layer-stream?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01layer-stream?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/reader-kinds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/prog-h-vs-type"
+leaf fn 3 "cohost.io/FileValue"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "contains?"
+leaf fn 22 "cohost.io/input-stream-kinds"
+inline cohost.io/input-stream-value?
+inline cohost.io/reader-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :cohost/kind] [:or :nil t1]] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Join :keyword t4 t5] [:Join :keyword t6 t7] [:Join t1 t3 t8] [:Join t2 t3 t9] [:Join t8 :nil t4] [:Join t9 :nil t6]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/layer-stream?" ["x"] [1 :let "or__0" [2 :call "cohost.io/reader-value?" [3 :var "x"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "cohost.io/input-stream-value?" [8 :var "x"]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

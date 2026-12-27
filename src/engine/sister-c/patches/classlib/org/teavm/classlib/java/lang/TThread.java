@@ -42,6 +42,7 @@ public class TThread extends TObject implements TRunnable {
     public Object key;
 
     private String name;
+    private int unnamed;
     private boolean alive = true;
     TRunnable target;
 
@@ -58,8 +59,13 @@ public class TThread extends TObject implements TRunnable {
     }
 
     public TThread(TRunnable target, String name) {
-        // valuescript src/engine/sister-c: an unnamed thread is Thread-<n>, as on the JVM (0.14.1 left its name null)
-        this.name = name != null ? name : "Thread-" + unnamedCount++;
+        // valuescript src/engine/sister-c: an unnamed thread is Thread-<n>, as on the JVM (0.14.1 left its name null).
+        // The text is getName's to build, never this constructor's: building it reaches some toString(), and the seat's
+        // VsRef.toString() waits for the program, so this class's initializer counted as one that can suspend and
+        // currentThread() answered null inside a wait (MEASURED 2026-12-25: a callback's answer never resumed the call
+        // it was for). sister.Build refuses a build where currentThread() can suspend
+        this.name = name;
+        unnamed = name != null ? 0 : unnamedCount++;
         this.target = target;
         id = nextId++;
     }
@@ -118,6 +124,9 @@ public class TThread extends TObject implements TRunnable {
     }
 
     public String getName() {
+        if (name == null) {
+            name = "Thread-" + unnamed;
+        }
         return name;
     }
 
@@ -211,6 +220,18 @@ public class TThread extends TObject implements TRunnable {
 
     public static boolean holdsLock(TObject obj) {
         return TObject.holdsLock(obj);
+    }
+
+    public static void sleep(long millis, int nanos) throws TInterruptedException {
+        if (millis < 0 || nanos < 0 || nanos > 999999) {
+            throw new IllegalArgumentException();
+        }
+        sleep(nanos > 0 && millis < Long.MAX_VALUE ? millis + 1 : millis);
+    }
+
+    // a thread here runs until it waits, so a loop waiting for another thread has to let it run
+    public static void onSpinWait() {
+        TThread.yield();
     }
 
     @Async

@@ -1,0 +1,57 @@
+vs-record 1
+name cohost.atom/promote!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:eb146a7d5e9bb59b30cbdc1f1bed1c646289cb01aaf0eaf3fd3dd9a5f2745dca 1122
+module meta meta.wasm sha256:11bef1f62800e0f457832537beac7b07f0d38506402768cb4595dca9e25e46cd 815 kind=0
+module fn fn.wasm sha256:6ba99b4bf72bd063b42205d97cc1e1a86b21c662809da641d7ab965a6d8e3f92 2556 kind=1 arity=68
+leaf meta 0 "cohost.atom/promote!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01promote!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01k0"
+leaf meta 11 "\x01k1"
+leaf meta 12 "\x01m1"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/check-kind-spec!"
+leaf fn 1 "\x02:state"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "\x02:mem"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:open"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:gate"
+leaf fn 9 "\x02:readers"
+leaf fn 10 "vs.core/num-zero?"
+leaf fn 11 "\x02:busy"
+leaf fn 12 "assoc"
+leaf fn 13 "compare-and-set!"
+leaf fn 14 "\x02:host"
+leaf fn 15 "\x02:cohost.atom/host"
+leaf fn 16 "identity"
+leaf fn 17 "\x02:root"
+leaf fn 18 "\x02:eve"
+leaf fn 19 "volatile!"
+leaf fn 20 "vector"
+leaf fn 21 "conj"
+leaf fn 22 "clo-fcb675d3c106b326"
+leaf fn 23 "clo-8382ccbabbe9f497"
+leaf fn 24 "try-runtime"
+inline cohost.atom/claim!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Assoc t4 [:key :gate] :keyword t4] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t18]] [:Get t0 [:key :state] [:atom t4]] [:Get t0 [:key :state] [:atom t7]] [:Get t13 [:key :gate] t14] [:Get t18 [:key :meta] t5] [:Get t3 [:any [:no-summary "vs.core/prog--nth--2"]] t22] [:Get t4 [:key :gate] t15] [:Get t4 [:key :readers] t19] [:Get t5 [:key :eve/conveys] t6] [:Get t7 [:key :eve] t8] [:Get t7 [:key :frame] [:or :nil t11]] [:Get t7 [:key :kind] t17] [:Get t9 [:key :eve] [:atom t10]] [:Get t9 [:key :fresh] [:or :nil t12]] [:Get t9 [:key :gate] t16] [:Get t9 [:key :root] t20] [:Get t9 [:key :validator] [:or :nil t21]] [:Join t12 :boolean t23] [:Join t13 t26 t9] [:Join t17 :keyword t25] [:Join t20 t10 :nil] [:Join t24 t13 t26] [:Join t4 :keyword t24]] [:fn [[t0 t1 t2 t3] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/promote!" ["a" "k0" "k1" "m1"] [1 :any "op do"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

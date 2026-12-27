@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.core/not-every?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:12d1bb575bbd5eb678652e328979bf960aa503f2a9f74ccb652f581fd8605365 166
+module value value.wasm sha256:c1ad466e5cbdd7e292298b98f6255661aa977b98caf19d06981bcdedbac28eaf 614 kind=2
+module meta meta.wasm sha256:cb32ba70f31bd48326cde676e923fe8d286d5466820c45d90e0e1f83982597b6 835 kind=0
+leaf value 0 "cohost.core/not-every?"
+leaf value 1 "cohost.core/comp"
+leaf value 2 "lookup-value"
+leaf value 3 "cohost.core/not"
+leaf value 4 "make-fn-value"
+leaf value 5 "cohost.core/every?"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/not-every?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01not-every?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Returns false if (pred x) is logical true for every x in\x0a  coll, else true."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pred"
+leaf meta 12 "\x01coll"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/not-every?" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

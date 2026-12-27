@@ -1,0 +1,6 @@
+java.nio.file.Files/readString
+java.nio.file.Files/split-lines
+nil?
+remove
+vec
+vs.macros/defn-core

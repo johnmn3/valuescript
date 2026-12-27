@@ -1,5 +1,5 @@
+vs.core/prog-h-state-spread!
 vs.core/prog-h-state-swap-loop!
-vs.core/rt-nil
 vs.core/rt-seqat
 vs.core/rt-vcount
 vs.core/rt-vslice

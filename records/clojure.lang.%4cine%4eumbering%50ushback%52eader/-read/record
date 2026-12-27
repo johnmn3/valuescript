@@ -1,0 +1,39 @@
+vs-record 1
+name clojure.lang.LineNumberingPushbackReader/-read
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:212c78c4bb4748f694c754418b7b5b84d6622f8e8e576234542a2449f154c9f1 362
+module fn fn.wasm sha256:ea12bf27fb4e6f993e861f319d464a6285e0ba149d7cfa4584bd8ba7fba0bcd6 1366 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:70555dd8d8dd486a53ea9b50931e90416bc9c33b0c69a7a319f12679f4b1657f 486 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:e441a2f9a92ddfc1fb13df90ae3bb278bbd2db54a798403e59f16f1c0b8e1b1e 678 kind=1 arity=68
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.io.IOException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Stream closed"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:pb"
+leaf fn 12 "count"
+leaf fn 13 "subvec"
+leaf fn 14 "assoc"
+leaf fn 15 "reset!"
+leaf fn 16 "first"
+leaf fn 17 "\x02:in"
+leaf fn 18 "read"
+leaf fn 19 "vs.interop/invoke"
+leaf fn 20 "values-equal"
+leaf fn 21 "\x02:prev"
+leaf fn 22 "\x02:at-start"
+leaf fn 23 "\x02:col"
+leaf fn.1 0 "java.io.PushbackReader/-read"
+leaf fn.2 0 "java.io.PushbackReader/-read"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Assoc t11 [:key :pb] [:vec t12] t13] [:Assoc t5 [:key :pb] [:vec t6] t7] [:Assoc t8 [:key :pb] [:vec t9] t10] [:Counted t2] [:Counted t4] [:Get [:or :nil t20] :keyword :keyword] [:Get [:or :nil t20] [:key :vs-type] t23] [:Get [:or :nil t21] :keyword :keyword] [:Get [:or :nil t21] [:key :vs-type] t24] [:Get [:or :nil t22] :keyword :keyword] [:Get [:or :nil t22] [:key :vs-type] t25] [:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]] [:Get t0 [:key :st] [:atom t14]] [:Get t0 [:key :st] [:atom t5]] [:Get t0 [:key :st] [:atom t7]] [:Get t1 [:key :st] [:atom t10]] [:Get t1 [:key :st] [:atom t8]] [:Get t11 [:key :closed] t18] [:Get t11 [:key :in] [:or :nil t22]] [:Get t11 [:key :pb] [:vec t12]] [:Get t14 [:key :at-start] t15] [:Get t14 [:key :col] t19] [:Get t3 [:key :st] [:atom t11]] [:Get t3 [:key :st] [:atom t13]] [:Get t5 [:key :closed] t16] [:Get t5 [:key :in] [:or :nil t20]] [:Get t5 [:key :pb] [:vec t6]] [:Get t8 [:key :closed] t17] [:Get t8 [:key :in] [:or :nil t21]] [:Get t8 [:key :pb] [:vec t9]] [:Join :long t19 t26] [:Num t19]] [:fn [[t0] [:any :apply-unknown]] [[t1 t2] [:any :apply-unknown]] [[t3 t4 :string :string] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.lang.LineNumberingPushbackReader/-read" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

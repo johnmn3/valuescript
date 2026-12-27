@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.core/iterator-seq
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0ceccd4182fc54f093d1bca7b5eb9098f9da759f6336c3577725bc04ede94523 413
+module meta meta.wasm sha256:4d2aa3f1aa3483b07189d146d98d07c47e6e35c10ebba4a69a9745375de6d2cc 1158 kind=0
+module fn fn.wasm sha256:5146e9e91a0a4999867770c2cdca2c39d5302dd9e13fcece21b7ae5943ae4e55 460 kind=1 arity=65
+leaf meta 0 "cohost.core/iterator-seq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01iterator-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01iter"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a seq on a java.util.Iterator. Note that most collections\x0a  providing iterators implement Iterable and thus support seq directly.\x0a  Seqs cache values, thus iterator-seq should not be used on any\x0a  iterator that repeatedly returns the same mutable object."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/RT-chunkIteratorSeq"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :state] [:atom [:or :nil t2]]] [:Get t0 [:key :state] [:atom t1]] [:Seqable [:or :nil t2] t3]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/iterator-seq" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/RT-aget
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d4b86575f0639e07e30e7e07182a32538bb2222f8ca9c6f619e353468db69645 23
+module value value.wasm sha256:b64e5a52c0f93193c74d838f2cb21ed9696dc7acf386f97c816508d2ad3ee254 505 kind=2
+module meta meta.wasm sha256:06ba6bd86ebfb332b48631375ff7d47ded5d4c4424cd7a1d032e968eab29aea9 484 kind=0
+leaf value 0 "cohost.shim/RT-aget"
+leaf value 1 "cohost.shim/Array-get"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/RT-aget"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0 :string] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/RT-aget" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

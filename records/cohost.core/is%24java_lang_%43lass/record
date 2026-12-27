@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$java_lang_Class
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ccb9159ec8699ce7fd517af3e6facaceb55aacc3bb361a878a0298fee812fe58 74
+module value value.wasm sha256:baab5c807a9e6f2caf25bab4140fe2de9294fc52b933d52c08728c85a98a8294 521 kind=2
+module meta meta.wasm sha256:f2d3a11ac85e78aea6e0da8f0e23b982c6c1d30c9ac556c13758ce59ec5879bb 495 kind=0
+leaf value 0 "cohost.core/is$java_lang_Class"
+leaf value 1 "\x01java.lang.Class"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$java_lang_Class"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$java_lang_Class" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

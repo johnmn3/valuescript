@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer-scope/-refix-room
+source src/vs/analyzer_scope.vs
+span sha256:db8d6fb0e3460e9dea9ea74fb8416f0614291427ad0c9490c1547d56784cd7a5 600
+module fn fn.wasm sha256:3049aca342c18025e654fbeb29215dab9c236f839a56cfcb45c4dd274de72a87 2546 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer-scope/-REFIX-TK"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.analyzer-scope/frame-create"
+leaf fn 4 "vs.analyzer-scope/-refix-put!"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
+inline vs.analyzer-scope/-refix-new
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]] t1 t2] [:Arith :mul :long t2 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer-scope/-refix-room" ["x" "more"] [1 :let "n" [2 :if [3 :any "no-axiom ="] [4 :const 0] [5 :call "vs.analyzer-scope/frame-slot-int" [6 :var "x"] [7 :const 0]]] [8 :let "cap" [9 :if [10 :any "no-axiom ="] [11 :const 0] [12 :any "no-axiom bit-shift-right"]] [13 :if [14 :any "no-axiom <="] [15 :var "x"] [16 :let "g" [17 :call "vs.analyzer-scope/-refix-new" [18 :loop [["c" [19 :const 16]]] [20 :if [21 :any "no-axiom >="] [22 :var "c"] [23 :recur [24 :any "no-axiom *"]]]]] [25 :any "op do"]]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.io/fallback-print-method
+source vendor/cohost/src/cohost/io.cljc
+span sha256:f7fa61fe59b2e937d8cb8eef70844e5cc5358eafc0e86906dac5ad8a44056b22 112
+module meta meta.wasm sha256:88e45f30514b6cae6d57e7d8abcbb27fdec181000a3ea235c3621a3f73109e94 810 kind=0
+module fn fn.wasm sha256:5b2ddae83a19daf455a7b52e2a4f3c427fe14038b35a14c96c0b6f7f35021a69 678 kind=1 arity=66
+leaf meta 0 "cohost.io/fallback-print-method"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fallback-print-method"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01w"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/print-vs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/print-method-mfn"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/fallback-print-method" ["x" "w"] [1 :let "f" [2 :any "no-axiom aget"] [3 :if [4 :var "f"] [5 :any "op call"] [6 :any "op call"]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,15 @@
++
+char
+count
+java.io.Reader/-check-range
+java.io.Writer/-chars-of
+java.io.Writer/-sub
+java.io.Writer/-write-str
+nil?
+number?
+string?
+subvec
+vec
+vs.interop/throw!
+vs.macros/cond-core
+vs.macros/defn-core

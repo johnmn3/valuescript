@@ -1,0 +1,33 @@
+vs-record 1
+name vacohost.core/sorted-set
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c53306e3164d7d791b108551e551095e416a73cabf1b5089ff315be0525b210e 262
+module meta meta.wasm sha256:ac247c20ab82b6b1aa488afa5e90b68c3eb674872fe9a1b050e9cafc461f6850 1007 kind=0
+leaf meta 0 "cohost.core/sorted-set"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sorted-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01keys"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a new sorted set with supplied keys.  Any equal keys are\x0a  handled as if by repeated uses of conj."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/sorted-set" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

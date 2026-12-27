@@ -1,0 +1,62 @@
+vs-record 1
+name cohost.shim/code-peek
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ae18bc631015fc09ae3580606bef010acf65c54933f23e7d6c0a54cafeecf2d9 103
+module meta meta.wasm sha256:4626b7b925bfb1610e6b57502a1297b55d2cade5db927904f02821de6742241e 779 kind=0
+module fn fn.wasm sha256:e0d5afee6026fe250595c02493343c2b4450dae96be51d53f615844ce48cd985 3177 kind=1 arity=65
+leaf meta 0 "cohost.shim/code-peek"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01code-peek"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rdr"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/read-char!"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:cohost.io/pushback-reader"
+leaf fn 3 "vs.core/prog-h-vs-type"
+leaf fn 4 "cohost.io/FileValue"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/prog-h-type-key"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "\x02:cohost.io/file"
+leaf fn 9 "cohost.io/InputStreamValue"
+leaf fn 10 "cohost.io/BufferedInputStreamValue"
+leaf fn 11 "cohost.io/OutputStreamValue"
+leaf fn 12 "cohost.io/BufferedOutputStreamValue"
+leaf fn 13 "cohost.io/ReaderValue"
+leaf fn 14 "cohost.io/BufferedReaderValue"
+leaf fn 15 "cohost.io/WriterValue"
+leaf fn 16 "cohost.io/BufferedWriterValue"
+leaf fn 17 "cohost.io/ServerSocketValue"
+leaf fn 18 "cohost.io/SocketValue"
+leaf fn 19 "\x02:cohost/kind"
+leaf fn 20 "vs.core/rt-get-door"
+leaf fn 21 "vs.core/prog--get--2"
+leaf fn 22 "\x02:kind"
+leaf fn 23 "\x01java.io.IOException"
+leaf fn 24 "Unread not permitted"
+leaf fn 25 "cohost.adapter/ex*"
+leaf fn 26 "throw-error"
+leaf fn 27 "\x02:state"
+leaf fn 28 "update"
+leaf fn 29 "\x02:buf"
+leaf fn 30 "vs.interop/java-str"
+leaf fn 31 "swap!"
+leaf fn 32 "vs.core/rt-drop-own"
+inline cohost.io/unread!
+type 1 [:fn [[:none] [:any [:no-summary "vs.core/prog--nth--2"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/code-peek" ["rdr"] [1 :let "c" [2 :call "cohost.io/read-char!" [3 :var "rdr"]] [4 :if [5 :any "no-axiom not"] [6 :any "op do"] [7 :const nil]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

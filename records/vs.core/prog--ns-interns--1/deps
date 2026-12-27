@@ -3,9 +3,9 @@
 =
 vs.core/prog--name--1
 vs.core/prog-h-core-map
-vs.core/prog-h-has-root?
 vs.core/prog-h-ns-get
 vs.core/prog-h-ns-of
+vs.core/prog-h-root-stored?
 vs.core/rt-items
 vs.core/rt-map-dissoc
 vs.core/rt-scat

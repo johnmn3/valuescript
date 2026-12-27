@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.core/dot$persistent
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:77eb40812f006598bc652ed8071dff3782a2597b667d6b92c9e6480989b8d4f7 75
+module value value.wasm sha256:fa7ce5ef15f3337f077f79dec9e48eab3fb5b9d62d719aa6bdfebef4c4ad8319 556 kind=2
+module meta meta.wasm sha256:596b191ea9df789b8d0832126ce623b4fbb85ae97b9eb4c7be8d0feaf07e2d2a 491 kind=0
+leaf value 0 "cohost.core/dot$persistent"
+leaf value 1 "persistent"
+leaf value 2 "cohost.shim/-persistent"
+leaf value 3 "lookup-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$persistent"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Get [:or :nil t0] [:key :cohost/kind] t18] [:Get [:or :nil t0] [:key :memory/scope] [:atom t11]] [:Get [:or :nil t0] [:key :memory/state] [:atom t13]] [:Get [:or :nil t0] [:key :memory/state] [:atom t16]] [:Get t11 [:key :closed] t12] [:Get t13 [:key :meta] [:map :keyword t14]] [:Get t13 [:key :root] t15] [:Get t16 [:key :sealed] t17]] [:fn [[[:or :nil t0]] [:any :call-any]] [[[:or :nil t0] t1] [:any [:arity "local" 2]]] [[[:or :nil t0] t2 t3] [:any [:arity "local" 3]]] [[[:or :nil t0] t4 t5 t6] [:any [:arity "local" 4]]] [[[:or :nil t0] t7 t8 t9 & t10] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/dot$persistent" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

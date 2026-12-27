@@ -1,0 +1,20 @@
+vs-record 1
+name clo-50e52a24da6334b6
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ca1d3f19e5c8d63616f63f9c08089e7922fda5e3c5d0b473f874ee4a3025d774 362
+module clo-50e52a24da6334b6 clo-50e52a24da6334b6.wasm sha256:63911c89573692ff56a1cea7267bbf3f21f5f8533a745a9e1d2101c079e4b246 1059 kind=1 cid=clo-50e52a24da6334b6 capc=1 argc=1 arity=66
+leaf clo-50e52a24da6334b6 0 "\x02:millis"
+leaf clo-50e52a24da6334b6 1 "vs.core/rt-get-door"
+leaf clo-50e52a24da6334b6 2 "vs.core/prog--get--2"
+leaf clo-50e52a24da6334b6 3 "vs.core/num-rem"
+leaf clo-50e52a24da6334b6 4 "vs.core/num-neg?"
+leaf clo-50e52a24da6334b6 5 "vs.core/num-quot"
+leaf clo-50e52a24da6334b6 6 "vs.core/num-dec"
+leaf clo-50e52a24da6334b6 7 "vs.core/num-mul"
+leaf clo-50e52a24da6334b6 8 "vs.core/num-sub"
+leaf clo-50e52a24da6334b6 9 "vs.core/num-add"
+leaf clo-50e52a24da6334b6 10 "\x02:nanos"
+leaf clo-50e52a24da6334b6 11 "vs.core/prog-h-ac-open"
+leaf clo-50e52a24da6334b6 12 "vs.core/prog-h-ac-last"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

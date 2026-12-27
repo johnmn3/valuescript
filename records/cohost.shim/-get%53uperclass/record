@@ -1,0 +1,54 @@
+vs-record 1
+name cohost.shim/-getSuperclass
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:83b83387ec44b63a056d3b8e1e87f27016519afcd70c831cedaf8126b23215dd 371
+module meta meta.wasm sha256:64851d7749ae29fa67a1a1dcbd608e2314f20ab9b1a9e711db0a0caea6949220 494 kind=0
+module fn fn.wasm sha256:015083b9f7ca889583aa7d36bd8f7a9f2b687be178aeca900444d4d7fd88c4f3 2782 kind=1 arity=65
+leaf meta 0 "cohost.shim/-getSuperclass"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "symbol?"
+leaf fn 1 "cohost.shim/canon-cache"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "cohost.shim/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost.shim/short-name"
+leaf fn 9 "contains?"
+leaf fn 10 "vs.core/rt-same?"
+leaf fn 11 "vs.core/prog--get--2"
+leaf fn 12 "cohost.shim/short-name-extra"
+leaf fn 13 "name"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "."
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/rt-nth-door"
+leaf fn 19 "vs.core/prog--nth--2"
+leaf fn 20 "str"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "java.lang."
+leaf fn 23 "vs.core/rt-str2-door"
+leaf fn 24 "vs.core/prog--str--2"
+leaf fn 25 "symbol"
+leaf fn 26 "vs.core/rt-win-open"
+leaf fn 27 "vs.core/rt-win-q1"
+leaf fn 28 "vs.core/rt-win-q2"
+leaf fn 29 "assoc"
+leaf fn 30 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 31 "identity"
+leaf fn 32 "clo-3a39c133020ccd76"
+leaf fn 33 "cohost.shim/token-ancestors"
+leaf fn 34 "remove"
+leaf fn 35 "clo-55be3881d6f478d8"
+leaf fn 36 "filter"
+leaf fn 37 "first"
+inline cohost.shim/canon
+type 1 [:all [t0 t1] [[:Join t0 :symbol t1]] [:fn [[t0] [:any [:arity "into" 3]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getSuperclass" ["c"] [1 :let "c'1" [2 :call "cohost.shim/canon" [3 :var "c"]] [4 :let "classes" [5 :any "no-axiom remove"] [6 :any "no-axiom first"]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_Associative
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7ae1ed51ebc3688e3e7e4acfbb46c7326ae7b27168c09f2f29073c5b5398c8be 92
+module value value.wasm sha256:1c2e91109b0ecd2b29b0c9872799a569b22cf05863ef24adcf4e742bc4ea6150 539 kind=2
+module meta meta.wasm sha256:da9eb4c0588f7353de26f96f8ca24df82ea2415fef0d8b3e64c3c3ac5faa8ccf 504 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_Associative"
+leaf value 1 "\x01clojure.lang.Associative"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_Associative"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_Associative" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

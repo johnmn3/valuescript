@@ -1,0 +1,10 @@
+<=
+=
+count
+java.nio.file.Path/-names
+java.nio.file.Path/abs?
+not
+subvec
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

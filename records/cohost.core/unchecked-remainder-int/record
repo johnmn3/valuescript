@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.core/unchecked-remainder-int
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:27fa5e4fced1281554febe87bb7dcd30654cd73aee66db018c01857e2be4c143 449
+module meta meta.wasm sha256:a0279f76e09c833c74fb7061025657a8509e2ac3d94f8465aa030192e33b60e3 1111 kind=0
+module fn fn.wasm sha256:9e7846b53c3be00aeb0acae961eb44aca680ccb09571d771ce2fcbb4399c2a07 1521 kind=1 arity=66
+leaf meta 0 "cohost.core/unchecked-remainder-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unchecked-remainder-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns the remainder of division of x by y, both int.\x0a  Note - uses a primitive operator subject to truncation."
+leaf meta 15 "\x02:inline"
+leaf meta 16 "clo-923e42d5887cb864"
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.0"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-rem"
+leaf fn 2 "vs.core/num-bnot"
+inline cohost.shim/Numbers-unchecked_int_remainder
+type 1 [:fn [[:long :long] :long]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/unchecked-remainder-int" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

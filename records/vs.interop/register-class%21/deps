@@ -10,6 +10,7 @@ vs.core/prog-h-state-swap-plain2
 vs.core/rt-kvmap-own
 vs.interop/-calls
 vs.interop/-chains
+vs.interop/-isa
 vs.interop/-methods
 vs.interop/registry
 vs.macros/defn-core

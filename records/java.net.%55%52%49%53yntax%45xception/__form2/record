@@ -1,0 +1,29 @@
+vs-record 1
+name java.net.URISyntaxException/__form2
+source src/java/net/URISyntaxException.vs
+span sha256:8e8f8156717c9fc6d4ba72460d67c905aa3c871af910a61af3cf51a2239fecd4 442
+module meta meta.wasm sha256:2996c195e00198930ba91d5b3e0740ba46201c3e48cfd368d54c53a736ffaabd 1113 kind=0
+leaf meta 0 "java.net.URISyntaxException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Exception"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-de3e98607b506683"
+leaf meta 6 "clo-431326f6d966c217"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "getInput"
+leaf meta 11 "clo-891e4f0127d3c371"
+leaf meta 12 "getReason"
+leaf meta 13 "clo-ebadfe0813108e10"
+leaf meta 14 "getIndex"
+leaf meta 15 "clo-823a5f8ba746ec01"
+leaf meta 16 "vs.core/rt-kvmap-own"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "vs.interop/register-class!"
+inline java.net.URISyntaxException/-make
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

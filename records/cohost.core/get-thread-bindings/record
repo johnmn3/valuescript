@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.core/get-thread-bindings
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d11bc089d97455397a5a69e862dfca2aab64736c6d35677940794529ca022c39 234
+module meta meta.wasm sha256:87c0ef34e223f7e3d6a1e109a21249d5c3cbc644c30f87bbb1f5c8605105923b 959 kind=0
+module fn fn.wasm sha256:7e94e068b78960303efec74bb3cf9b16589233a6a0726bccd7bee2a513f9bdb9 490 kind=1 arity=64
+leaf meta 0 "cohost.core/get-thread-bindings"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get-thread-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "list"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Get a map with the Var/value pairs which is currently in effect for the\x0a  current thread."
+leaf meta 12 "\x02:added"
+leaf meta 13 "1.1"
+leaf meta 14 "\x02:static"
+leaf meta 15 "vs.core/rt-ds-lit"
+leaf meta 16 "vs.core/rt-ds-put"
+leaf meta 17 "vs.core/rt-kvmap-ds"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Var-getThreadBindings"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/get-thread-bindings" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

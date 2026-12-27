@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.io/stream-bytes
+source vendor/cohost/src/cohost/io.cljc
+span sha256:4bae59e56bc8178006d8862b547bd228e6aa08952bceca593c0b782b9c7b29b5 216
+module meta meta.wasm sha256:2cf2dcbe2368287ee0e829cec656911886b0cfc33975788e9dd17f9669820c8b 897 kind=0
+module fn fn.wasm sha256:07ed904db5a5e9702e30af814317b5cfd2dccb758acf674b7131d8747f832a49 654 kind=1 arity=65
+leaf meta 0 "cohost.io/stream-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stream-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "All of a byte stream's remaining content as a vector of ints\x0a   (ByteArrayOutputStream.toByteArray's source, the reader wrap)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01in"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:bytes"
+leaf fn 5 "\x02:pos"
+leaf fn 6 "subvec"
+inline cohost.io/state-of
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :bytes] [:vec t1]] [:Get t2 [:key :pos] :long]] [:fn [[t0] [:vec t1]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/stream-bytes" ["in"] [1 :let "st" [2 :any "no-axiom deref"] [3 :any "no-axiom subvec"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

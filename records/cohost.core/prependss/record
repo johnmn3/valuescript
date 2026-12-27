@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.core/prependss
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:16627c9cd17046cd4230adef9eb461102945bad39a0ab0d9f9d389bcb3360583 179
+module meta meta.wasm sha256:7c726ef224ee1eed232d01cfbff078393ea18e5900cd569b6b0ed34b76dc3500 801 kind=0
+module fn fn.wasm sha256:1744bff7be0f841c57f122745e360a6bf48c97b9d678e814d123c07d48a246b1 702 kind=1 arity=66
+leaf meta 0 "cohost.core/prependss"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prependss"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01coll"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Prepends a symbol or a seq to coll"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/is$clojure_lang_Symbol"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/cons"
+leaf fn 3 "cohost.core/concat"
+inline cohost.core/symbol?
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:nil t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/prependss" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.String/__form43
 source src/java/lang/String.vs
-span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
-module meta meta.wasm sha256:2e69811905cd59f162b1dc035ceb519c07a6212c460825f6196530dbfaa8f080 4649 kind=0
+span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
+module meta meta.wasm sha256:a0141556cc780c8df916940f8ed162151a65f5270ad110141d7b2e76f05c3366 4649 kind=0
 leaf meta 0 "java.lang.String"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -16,7 +16,7 @@ leaf meta 9 "java.lang.String/new-string"
 leaf meta 10 "make-fn-value"
 leaf meta 11 "\x02:methods"
 leaf meta 12 "length"
-leaf meta 13 "clo-2cbc63c34365b008"
+leaf meta 13 "clo-6a9ba5a7b15c916b"
 leaf meta 14 "isEmpty"
 leaf meta 15 "clo-7993d28e0c196ae0"
 leaf meta 16 "isBlank"
@@ -40,7 +40,7 @@ leaf meta 33 "lastIndexOf"
 leaf meta 34 "clo-ac5e40ae94dd598d"
 leaf meta 35 "clo-0f35968440546aa5"
 leaf meta 36 "contains"
-leaf meta 37 "clo-b7e688ee1be13f05"
+leaf meta 37 "clo-b0eafb0e21d33228"
 leaf meta 38 "startsWith"
 leaf meta 39 "clo-6e92545baddcc864"
 leaf meta 40 "clo-613ae1f187841348"
@@ -123,7 +123,6 @@ inline java.lang.String/cs-arg!
 inline java.lang.String/ends-with?*
 inline java.lang.String/equalsIgnoreCase*
 inline java.lang.String/get-bytes
-inline java.lang.String/index-of-units
 inline java.lang.String/indexOf*
 inline java.lang.String/lastIndexOf*
 inline java.lang.String/npe!
@@ -134,4 +133,4 @@ inline java.lang.String/substring*
 inline java.lang.String/trim-by
 inline vs.interop/throw!
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

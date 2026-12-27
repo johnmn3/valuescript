@@ -1,0 +1,11 @@
+=
+deref
+get
+java.lang.Thread/-run-future
+java.util.concurrent.FutureTask/-wait-until
+nil?
+not
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/when-core
+vs.macros/when-let-core

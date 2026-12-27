@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/bit-set
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9c1731c75b8fb9a73883bdc18b858d5ebc1f8b276cb699228bfc7fb8079a653a 168
+module meta meta.wasm sha256:4e2b193d23bc8da12c56157a68730bd709acfedb408f0529f3c2d92dda9ec1d0 910 kind=0
+module fn fn.wasm sha256:c01d22a4eb8ebe6befd3524da448324e766514ed1fe94ac743c3d6a76f21ff3a 474 kind=1 arity=66
+leaf meta 0 "cohost.core/bit-set"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bit-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Set bit at index n"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bset"
+type 1 [:fn [[:long :long] :long]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/bit-set" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

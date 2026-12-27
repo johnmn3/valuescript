@@ -1,0 +1,32 @@
+vs-record 1
+name clo-37ab7750698184c1
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
+module clo-37ab7750698184c1 clo-37ab7750698184c1.wasm sha256:bd7669cd5ddb68f061338c03d738847a3463ef15372507bdab91e897cb9b488b 1085 kind=1 cid=clo-37ab7750698184c1 capc=0 argc=2 arity=66
+leaf clo-37ab7750698184c1 0 "\x02:st"
+leaf clo-37ab7750698184c1 1 "java.io.LineNumberReader"
+leaf clo-37ab7750698184c1 2 "vs.interop/construct"
+leaf clo-37ab7750698184c1 3 "\x02:vs-type"
+leaf clo-37ab7750698184c1 4 "java.lang.IllegalArgumentException"
+leaf clo-37ab7750698184c1 5 "\x02:message"
+leaf clo-37ab7750698184c1 6 "size <= 0"
+leaf clo-37ab7750698184c1 7 "\x02:cause"
+leaf clo-37ab7750698184c1 8 "vs.core/rt-kvmap-own"
+leaf clo-37ab7750698184c1 9 "throw-error"
+leaf clo-37ab7750698184c1 10 "\x02:in"
+leaf clo-37ab7750698184c1 11 "\x02:pb"
+leaf clo-37ab7750698184c1 12 "\x02:size"
+leaf clo-37ab7750698184c1 13 "\x02:closed"
+leaf clo-37ab7750698184c1 14 "vs.core/rt-ds-lit"
+leaf clo-37ab7750698184c1 15 "vs.core/rt-ds-put"
+leaf clo-37ab7750698184c1 16 "vs.core/rt-kvmap-ds"
+leaf clo-37ab7750698184c1 17 "\x02:at-start"
+leaf clo-37ab7750698184c1 18 "\x02:prev"
+leaf clo-37ab7750698184c1 19 "\x02:col"
+leaf clo-37ab7750698184c1 20 "zipmap"
+leaf clo-37ab7750698184c1 21 "merge"
+leaf clo-37ab7750698184c1 22 "atom"
+leaf clo-37ab7750698184c1 23 "clojure.lang.LineNumberingPushbackReader"
+leaf clo-37ab7750698184c1 24 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

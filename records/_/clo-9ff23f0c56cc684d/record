@@ -2,11 +2,11 @@ vs-record 1
 name clo-9ff23f0c56cc684d
 source vendor/eve/src/eve/tally.cljc
 span sha256:59b1853b9b783a8b295a8ad839d5cbdb6f865fa6b0d225cfe589cf43ed3a34c8 2876
-module clo-9ff23f0c56cc684d clo-9ff23f0c56cc684d.wasm sha256:58ab021d53b471376750d176789d183b49071e4395b82a088c8d1b7ebf6eb939 726 kind=1 cid=clo-9ff23f0c56cc684d capc=4 argc=1 arity=69
+module clo-9ff23f0c56cc684d clo-9ff23f0c56cc684d.wasm sha256:1e0eae474fc123dfa1ed1dbe8011f6bc0a194e1818a267c4819f576d3dcfe9d8 819 kind=1 cid=clo-9ff23f0c56cc684d capc=4 argc=1 arity=69
 leaf clo-9ff23f0c56cc684d 0 "\x02:vnode"
 leaf clo-9ff23f0c56cc684d 1 "vs.core/num-sub"
 leaf clo-9ff23f0c56cc684d 2 "vs.core/num-mul"
 leaf clo-9ff23f0c56cc684d 3 "vs.core/num-add"
 leaf clo-9ff23f0c56cc684d 4 "vs.core/rt-vec-lit"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

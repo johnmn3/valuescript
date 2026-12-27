@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.thread/q-peek
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:405f37d23cbee2450ec72364b8c6aba44877baee5346f3b76ee3a1dafebc6504 87
+module meta meta.wasm sha256:2de20c2ef0fded87b7d3e8ccf3a74247823964cd8da32c107b76452295a11e1d 775 kind=0
+module fn fn.wasm sha256:6b50f1b15338c4d0e650316128371a2cae1bb98a5634605955203d0bab782c6e 1285 kind=1 arity=65
+leaf meta 0 "cohost.thread/q-peek"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01q-peek"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/queue"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:front"
+leaf fn 7 "empty?"
+leaf fn 8 "\x02:back"
+leaf fn 9 "seq"
+leaf fn 10 "reverse"
+leaf fn 11 "list"
+leaf fn 12 "vs.core/prog-h-ac-open"
+leaf fn 13 "vs.core/prog-h-ac-last"
+leaf fn 14 "first"
+leaf fn 15 "peek"
+inline cohost.thread/q-norm
+inline cohost.thread/queue-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Assoc t0 [:key :front] [:seq t4] t2] [:Assoc t2 [:key :back] [:any [:refused "literal"]] t3] [:Get t0 [:key :back] t7] [:Get t0 [:key :cohost/kind] t8] [:Get t0 [:key :front] t9] [:Get t5 [:key :front] t6] [:Join [:or :nil [:seq t4]] :boolean t12] [:Join [:or :nil t10] [:or :nil t11] t1] [:Join t3 t0 t5] [:Seqable t0 t11] [:Seqable t6 t10] [:Seqable t7 t4]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/q-peek" ["q"] [1 :if [2 :call "cohost.thread/queue-value?" [3 :var "q"]] [4 :any "no-axiom first"] [5 :any "no-axiom peek"]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.core/update-keys
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b601fd4f8717f66a61ad0077b8c602c519c10348982b9e8f1ed83101590c5c71 485
+module meta meta.wasm sha256:87c77e169bf040e4f161f6ddd2e0baa2432c6e2a03923f89962a60c438d2739d 1028 kind=0
+module fn fn.wasm sha256:4cc3961b6b7794e3a2f8ea850f3f0f73bc5aa5456f972375a6253a6cd0d23a19 1074 kind=1 arity=66
+leaf meta 0 "cohost.core/update-keys"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01update-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "m f => {(f k) v ...}\x0a\x0a  Given a map m and a function f of 1-argument, returns a new map whose\x0a  keys are the result of applying f to the keys of m, mapped to the\x0a  corresponding values of m.\x0a  f must return a unique key for each key of m, else the behavior is undefined."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.11"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-cef4a7fcff72bcd7"
+leaf fn 1 "vs.core/rt-kvmap-own"
+leaf fn 2 "cohost.core/dot$asTransient"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.shim/-kvreduce"
+leaf fn 5 "cohost.core/dot$persistent"
+leaf fn 6 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 7 "cohost.core/is$clojure_lang_IMeta"
+leaf fn 8 "cohost.core/dot$meta"
+leaf fn 9 "cohost.core/dot$withMeta"
+inline cohost.core/meta
+inline cohost.core/persistent!
+inline cohost.core/reduce-kv
+inline cohost.core/transient
+inline cohost.core/with-meta
+type 1 [:all [t0 t1] [] [:fn [[:nil [:fn [[t0] t1]]] :none]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/update-keys" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,39 @@
+vs-record 1
+name java.util.Properties/-get
+source src/java/util/Properties.vs
+span sha256:e3b46999b3d472bf9a3b2b675e290b019527dd33b7478c49f108ff4632275f1b 180
+module fn fn.wasm sha256:80d5f2bd6d22a80c9c824097b676670bbde781a336d8e167fc68e066145e2500 2784 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:sorted"
+leaf fn 4 "true?"
+leaf fn 5 "\x02:es"
+leaf fn 6 "\x02:cmp"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.NullPointerException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "count"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "quot"
+leaf fn 16 "nth"
+leaf fn 17 "first"
+leaf fn 18 "compare"
+leaf fn 19 "fn?"
+leaf fn 20 "false?"
+leaf fn 21 "vs.interop/invoke"
+leaf fn 22 "second"
+leaf fn 23 "\x02:m"
+leaf fn 24 "contains?"
+leaf fn 25 "string?"
+leaf fn 26 "\x02:defaults"
+leaf fn 27 "getProperty"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted t2] [:Get [:or :nil t8] :keyword :keyword] [:Get [:or :nil t8] [:key :vs-type] t9] [:Get t0 [:key :defaults] [:or :nil t8]] [:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t4]]]] [:Get t3 [:key :es] t2] [:Get t3 [:key :m] t5] [:Get t3 [:key :sorted] t6] [:Get t5 [:or :nil t1] t7] [:Join :long t10 t11] [:Join :long t4 t10] [:Join [:tuple [:or :nil t1] t7] :nil t14] [:Join t12 :nil t13] [:Join t13 t14 t15] [:Seqable t12 t1] [:Seqable t2 t12]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "second"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.Properties/-get" ["this" "k"] [1 :let "v" [2 :call "java.util.AbstractMap/-get" [3 :var "this"] [4 :var "k"]] [5 :if [6 :any "no-axiom string?"] [7 :var "v"] [8 :if [9 :any "no-axiom nil?"] [10 :const nil] [11 :call "vs.interop/invoke" [12 :any "no-axiom get"] [13 :const :other] [14 :var "k"]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

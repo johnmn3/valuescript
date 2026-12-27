@@ -1,0 +1,5 @@
+empty?
+java.lang.Thread/-binding-roots
+pop-thread-bindings
+push-thread-bindings
+vs.macros/defn-core

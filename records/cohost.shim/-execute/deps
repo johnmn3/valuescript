@@ -1,0 +1,12 @@
+apply
+cohost.adapter/ex*
+cohost.shim/class-of
+cohost.sql/execute!
+cohost.sql/statement?
+cohost.thread/executor-value?
+cohost.thread/submit!
+first
+str
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core

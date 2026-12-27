@@ -1,0 +1,59 @@
+vs-record 1
+name java.net.URL/parse-rest
+source src/java/net/URL.vs
+span sha256:d4c4a53599184538c3952d306be0f0420d742ddbe6d472c1f814bb23ec88922b 2320
+module fn fn.wasm sha256:84daa0212cfc3bff63671866ac5ae004f465c4c39166b2c5cb39cc18faa2a6cf 6386 kind=1 arity=67
+leaf fn 0 "subs"
+leaf fn 1 "?"
+leaf fn 2 "clojure.string/index-of"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "nth"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "//"
+leaf fn 9 "values-equal"
+leaf fn 10 "////"
+leaf fn 11 "/"
+leaf fn 12 "greater-than"
+leaf fn 13 "@"
+leaf fn 14 "clojure.string/last-index-of"
+leaf fn 15 "values-not-equal"
+leaf fn 16 ""
+leaf fn 17 "["
+leaf fn 18 "clojure.string/starts-with?"
+leaf fn 19 "]"
+leaf fn 20 "Invalid authority field: "
+leaf fn 21 "str"
+leaf fn 22 "\x02:vs-type"
+leaf fn 23 "java.net.MalformedURLException"
+leaf fn 24 "\x02:message"
+leaf fn 25 "\x02:cause"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "throw-error"
+leaf fn 28 "count"
+leaf fn 29 ":"
+leaf fn 30 "parse-long"
+leaf fn 31 "For input string: \""
+leaf fn 32 "\""
+leaf fn 33 "vs.interop/throwable"
+leaf fn 34 "identity"
+leaf fn 35 "\x02:authority"
+leaf fn 36 "\x02:user-info"
+leaf fn 37 "\x02:host"
+leaf fn 38 "\x02:port"
+leaf fn 39 "\x02:start"
+leaf fn 40 "vs.core/rt-ds-lit"
+leaf fn 41 "vs.core/rt-ds-put"
+leaf fn 42 "vs.core/rt-kvmap-ds"
+leaf fn 43 "get"
+leaf fn 44 "dissoc"
+leaf fn 45 "\x02:upath"
+leaf fn 46 "\x02:query"
+leaf fn 47 "assoc"
+type 1 [:fn [[:string :long :long] [:any [:arity "assoc" 5]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.net.URL/parse-rest" ["spec" "start" "limit"] [1 :let "qs" [2 :call "java.net.URL/index-from" [3 :var "spec"] [4 :const :other] [5 :var "start"]] [6 :let "vec__0" [7 :if [8 :let "and__0" [9 :any "no-axiom >="] [10 :if [11 :var "and__0"] [12 :any "no-axiom <"] [13 :var "and__0"]]] [14 :any "vector-items"] [15 :any "vector-items"]] [16 :let "query" [17 :any "no-axiom clojure.core/nth"] [18 :let "limit'1" [19 :any "no-axiom clojure.core/nth"] [20 :let "auth?" [21 :let "and__0'1" [22 :any "no-axiom <="] [23 :if [24 :var "and__0'1"] [25 :let "and__1" [26 :any "no-axiom ="] [27 :if [28 :var "and__1"] [29 :any "no-axiom not"] [30 :var "and__1"]]] [31 :var "and__0'1"]]] [32 :let "m" [33 :if [34 :var "auth?"] [35 :let "a0" [36 :any "no-axiom +"] [37 :let "i" [38 :let "k" [39 :call "java.net.URL/index-from" [40 :var "spec"] [41 :const :other] [42 :var "a0"]] [43 :if [44 :let "or__0" [45 :any "no-axiom <"] [46 :if [47 :var "or__0"] [48 :var "or__0"] [49 :any "no-axiom >"]]] [50 :var "limit'1"] [51 :var "k"]]] [52 :let "authority" [53 :any "no-axiom subs"] [54 :let "at" [55 :call "clojure.string/index-of" [56 :var "authority"] [57 :const :other]] [58 :let "vec__0'1" [59 :if [60 :any "no-axiom nil?"] [61 :any "vector-items"] [62 :if [63 :any "no-axiom not="] [64 :any "vector-items"] [65 :any "vector-items"]]] [66 :let "ui" [67 :any "no-axiom clojure.core/nth"] [68 :let "host" [69 :any "no-axiom clojure.core/nth"] [70 :let "vec__0'2" [71 :if [72 :any "no-axiom nil?"] [73 :any "vector-items"] [74 :if [75 :call "clojure.string/starts-with?" [76 :var "host"] [77 :const :other]] [78 :let "e" [79 :call "clojure.string/index-of" [80 :var "host"] [81 :const :other]] [82 :if [83 :let "or__0'1" [84 :any "no-axiom nil?"] [85 :if [86 :var "or__0'1"] [87 :var "or__0'1"] [88 :any "no-axiom <="]]] [89 :call "vs.interop/throw!" [90 :const :other] [91 :any "str of other than a text and a raw number"]] [92 :any "vector-items"]]] [93 :let "c" [94 :call "clojure.string/index-of" [95 :var "host"] [96 :const :other]] [97 :if [98 :any "no-axiom nil?"] [99 :any "vector-items"] [100 :any "vector-items"]]]]] [101 :let "host'1" [102 :any "no-axiom clojure.core/nth"] [103 :let "port" [104 :any "no-axiom clojure.core/nth"] [105 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]]] [106 :any "no-axiom vs.core/rt-kvmap-own"]] [107 :let "st" [108 :any "no-axiom get"] [109 :let "path" [110 :if [111 :any "no-axiom <"] [112 :if [113 :any "no-axiom ="] [114 :any "no-axiom subs"] [115 :any "str of other than a text and a raw number"]] [116 :const :other]] [117 :any "no-axiom assoc"]]]]]]]]]]
+cost none :callee 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name eve.thread-host/start-threads!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:6b9291b1f9cedb814b2fbdbcf65728fcdf907be90178c965444b0b94be223d65 754
 module meta meta.wasm sha256:62a9159295da5cde4e5ecd2dba1cebe98e981dc3fe914622613c202611bc8192 782 kind=0
-module fn fn.wasm sha256:d774fd6ff7f1d2c0d237a791a23e77926ece5f08681f1671c141309810bbf3bc 2434 kind=1 arity=68
+module fn fn.wasm sha256:41df4f3ecfcdd7f08aa6e2f47766f9d49c004f65bbf36aea719783a5ee1dab4f 2513 kind=1 arity=68
 leaf meta 0 "eve.thread-host/start-threads!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread-host/start-threads!" ["n" "entry" "boot" "opts"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

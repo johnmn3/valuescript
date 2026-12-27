@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.atom/eve-swap!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:74174def8929c61531b027c09fe5dbd7f69a2771a408e9d397ac05ec78c38eb2 917
+module meta meta.wasm sha256:a7a29b082a87d0b58df6e79dfb0ddd07b3cd06eab967a1baa4bc96b447681c42 1198 kind=0
+module fn fn.wasm sha256:c67130398724f4385befd67d994e6a49fb774f0fddfd37c3b650e79d06906630 1340 kind=1 arity=67
+leaf meta 0 "cohost.atom/eve-swap!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-swap!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The unclaimed Eve path: Eve's own CAS loop, a validator\x0a   riding inside the wrapped f (stock runs its validator per\x0a   attempt, as Eve runs f). Runs under the caller's reader\x0a   claim; returns ::transition when Eve's codec refused the\x0a   result -- the caller transitions only after releasing its\x0a   claim, since the claim path waits for readers to drain."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01args"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "identity"
+leaf fn 5 "\x02:validator"
+leaf fn 6 "\x02:kind"
+leaf fn 7 "\x02:mem"
+leaf fn 8 "vs.core/prog--get--3"
+leaf fn 9 "identical?"
+leaf fn 10 "clo-59a6f60eb13cb7f0"
+leaf fn 11 "clo-dba9aae025663941"
+leaf fn 12 "clo-9f572148ea672eb6"
+leaf fn 13 "clo-7a6aac45281e8d51"
+leaf fn 14 "cohost.adapter/try-all"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :eve] t4] [:Get t3 [:key :kind] t5] [:Get t3 [:key :validator] [:or :nil t6]] [:Join t5 :keyword t8] [:Join t6 :boolean t7]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/eve-swap!" ["a" "f" "args"] [1 :let "s" [2 :any "no-axiom deref"] [3 :let "vf" [4 :let "r__gdf34314806_1" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf34314806_1"]]] [10 :let "k" [11 :let "r__gdf34314806_2" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--3"] [16 :var "r__gdf34314806_2"]]] [17 :let "f'" [18 :if [19 :let "or__0" [20 :var "vf"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom clojure.core/not"]]] [25 :fn []] [26 :fn []]] [27 :call "cohost.adapter/try-all" [28 :fn []] [29 :fn []]]]]]]]
+cost none :any 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

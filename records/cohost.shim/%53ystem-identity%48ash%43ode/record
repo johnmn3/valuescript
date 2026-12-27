@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/System-identityHashCode
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8199b2e368ff25ee4bc3dd09150bb22e99bdc5bd741ed418d36a80c04ff5c99f 34
+module value value.wasm sha256:c10262aa08c1a93072a778385cf6b6d4eb8417a76b50844feaf4cde7d6808857 503 kind=2
+module meta meta.wasm sha256:d31c91b91a3732044551c0aa6048617649ef089d9f8b3691d9f7abb005c77af3 500 kind=0
+leaf value 0 "cohost.shim/System-identityHashCode"
+leaf value 1 "hash"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/System-identityHashCode"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/System-identityHashCode" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

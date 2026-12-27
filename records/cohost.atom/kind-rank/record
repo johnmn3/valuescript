@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.atom/kind-rank
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:869e165f0f75d1487a025030f4dbc626a8f4dc67109c8aee30fb9c67b5a1e9ef 49
+module value value.wasm sha256:96220bf0e41f0f2d5024e181612d9ecfeb3ef4a930394b84943f3f7ff6513994 539 kind=2
+module meta meta.wasm sha256:090d184ddfd45100dd9a6f092a6e66e0162610ea16e92b404b5e1843990fb716 680 kind=0
+leaf value 0 "cohost.atom/kind-rank"
+leaf value 1 "\x02:mem"
+leaf value 2 "\x02:disk"
+leaf value 3 "\x02:net"
+leaf value 4 "zipmap"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.atom/kind-rank"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kind-rank"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:named {:disk :long :mem :long :net :long}]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/kind-rank" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

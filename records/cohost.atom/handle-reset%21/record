@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.atom/handle-reset!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:1e9cd295da19b46f2538c9f1025caf936766f60a0423466887c05a7c4ffab3e2 210
+module meta meta.wasm sha256:6972481d97af1c60804ef3f8edcc724310641c6d082a5cb7cdc2e60500394563 942 kind=0
+module fn fn.wasm sha256:1e0af146735cfe3b8729f084a1dbe158dfb16275cb9fe702d276f7c9b514e3da 843 kind=1 arity=66
+leaf meta 0 "cohost.atom/handle-reset!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01handle-reset!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reset an Eve handle: the factory's :reset-eve! where the seat\x0a   provides one, else the host core's reset!."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "\x01v"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/factory"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:reset-eve!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/rt-reset-door"
+leaf fn 7 "vs.core/prog--reset!--2"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/handle-reset!" ["h" "v"] [1 :let "if_let__0" [2 :let "c__gdf1333800274_0" [3 :any "no-axiom deref"] [4 :let "r__gdf1333800274_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1333800274_0"]]]] [10 :if [11 :var "if_let__0"] [12 :let "rf" [13 :var "if_let__0"] [14 :any "op call"]] [15 :let "r__rdf1333800274_1" [16 :any "no-axiom vs.core/rt-reset-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--reset!--2"] [20 :var "r__rdf1333800274_1"]]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

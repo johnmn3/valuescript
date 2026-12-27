@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_Keyword
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5870389271d3e99716349179b305b5ddddb547b22ee932460186a78889990648 84
+module value value.wasm sha256:abffbd16c0f98b9d89dd4085c37068d3879a9d4757bfc7e784f43e9e32a02cb6 531 kind=2
+module meta meta.wasm sha256:febb878ba32a7d81776a7127cf78c0323669ecaf766b53004b3fe42d865cbeb4 500 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_Keyword"
+leaf value 1 "\x01clojure.lang.Keyword"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_Keyword"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_Keyword" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

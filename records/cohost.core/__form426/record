@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/__form426
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c238b2cb3776de61c6d577528d6de1e1204a4a7a132f6f13689b0fe64309a658 927
+module meta meta.wasm sha256:3e9577bd1031884d754ea6ff065483118b0825d66daae22e105e3d72d689308e 884 kind=0
+leaf meta 0 "cohost.core/when-let"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01when-let"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01body"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "bindings => binding-form test\x0a\x0a  When test is true, evaluates body with binding-form bound to the value of test"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline cohost.core/meta
+inline cohost.core/vector?
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

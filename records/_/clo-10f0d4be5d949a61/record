@@ -1,0 +1,13 @@
+vs-record 1
+name clo-10f0d4be5d949a61
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:21e743c0faa30249b912b5c4acce057dc20dd5a133ae4ba641004aff449a3a5f 706
+module clo-10f0d4be5d949a61 clo-10f0d4be5d949a61.wasm sha256:4ef01d2ca7b3ea7a2d4a2cc30256fd50096bb4538cbb1e76799cd0e59635db47 1143 kind=1 cid=clo-10f0d4be5d949a61 capc=0 argc=1 arity=65
+leaf clo-10f0d4be5d949a61 0 "number?"
+leaf clo-10f0d4be5d949a61 1 "cohost.shim/h-char-code"
+leaf clo-10f0d4be5d949a61 2 "lookup-value"
+leaf clo-10f0d4be5d949a61 3 "vs.core/num-bnot"
+leaf clo-10f0d4be5d949a61 4 "vs.core/rt-lng-bits"
+leaf clo-10f0d4be5d949a61 5 "vs.core/rt-vec-lit"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

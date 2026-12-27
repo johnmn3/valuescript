@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.core/update-vals
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:27c4700c90679ad52bf6eecf78fb18611dbbf208466c14b275ecd3fdd6aafc6f 434
+module meta meta.wasm sha256:76cd8020ae78db08182a25bb98c133434e31af9140bf84ddd508e8a7918b353e 936 kind=0
+module fn fn.wasm sha256:6a7cab7e0d258861d2d0ad178925147014f7384424477cc1b551750ffbeea356 1239 kind=1 arity=66
+leaf meta 0 "cohost.core/update-vals"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01update-vals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "m f => {k (f v) ...}\x0a\x0a  Given a map m and a function f of 1-argument, returns a new map where the keys of m\x0a  are mapped to result of applying f to the corresponding values of m."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.11"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-56dae8ac67219a37"
+leaf fn 1 "cohost.core/is$clojure_lang_IEditableCollection"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.core/dot$asTransient"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "cohost.shim/-kvreduce"
+leaf fn 6 "cohost.core/dot$persistent"
+leaf fn 7 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 8 "cohost.core/is$clojure_lang_IMeta"
+leaf fn 9 "cohost.core/dot$meta"
+leaf fn 10 "cohost.core/dot$withMeta"
+inline cohost.core/meta
+inline cohost.core/persistent!
+inline cohost.core/reduce-kv
+inline cohost.core/transient
+inline cohost.core/with-meta
+type 1 [:all [t0 t1] [] [:fn [[:nil [:fn [[t0] t1]]] :none]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/update-vals" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

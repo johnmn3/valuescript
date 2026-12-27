@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.http/header-map
+source vendor/cohost/src/cohost/http.cljc
+span sha256:bbde90a32c6bfbd0b8f3738c10dc1e132e7b59a80efc24c6a67b606f213425da 254
+module meta meta.wasm sha256:699b2b0e7335bed5fc4a152665f4256e5578277680347717982ba1c6442096ab 946 kind=0
+module fn fn.wasm sha256:d9495f63018d1aa185a44b697914f6993bb9b909c48cf955419ef04a1ec086b3 558 kind=1 arity=65
+leaf meta 0 "cohost.http/header-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01header-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Header names lower-cased -> [values], in a sorted map (the JDK's\x0a   HttpHeaders map is case-insensitive and ordered by name)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pairs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-53c1a7283de02c27"
+leaf fn 1 "sorted-map"
+leaf fn 2 "reduce"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:sorted-map :none :none]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/header-map" ["pairs"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

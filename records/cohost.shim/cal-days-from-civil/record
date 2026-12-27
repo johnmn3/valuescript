@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.shim/cal-days-from-civil
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5e47421635523248f91dd7c95a0aece32f3cb5cdad408048e19829b23f1de72e 372
+module meta meta.wasm sha256:7c1f30482132c161904ed197010825ad39aaf04f160aca9e989cb8ab1d2d4132 917 kind=0
+module fn fn.wasm sha256:f3bfa83180f6a7054b066c37520f743701aef4e99c38b5042a0ca2d29855c49e 2255 kind=1 arity=67
+leaf meta 0 "cohost.shim/cal-days-from-civil"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cal-days-from-civil"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Days since 1970-01-01 of the civil date y-m-d (m 1-based)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01y"
+leaf meta 12 "\x01m"
+leaf meta 13 "\x01d"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-rem"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.core/num-dec"
+leaf fn 6 "vs.core/num-neg?"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/num-add"
+inline cohost.shim/cal-fdiv
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t1 :long t7] [:Arith :add t3 :long t4] [:Arith :add t5 t2 t6] [:Arith :mod t7 :long t8] [:Arith :mul :long t8 t3] [:Arith :mul t11 :long t12] [:Arith :mul t9 :long t10] [:Arith :quot t0 :long t9] [:Arith :quot t11 :long t13] [:Arith :quot t4 :long t5] [:Arith :rem t0 :long t14] [:Arith :sub t0 t10 t11] [:Num t0] [:Num t2] [:Num t9]] [:fn [[t0 t1 t2] [:any [:arity "vs.core/num-add" 3]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/cal-days-from-civil" ["y" "m" "d"] [1 :let "y'1" [2 :if [3 :any "no-axiom vs.core/num-le"] [4 :op "dec" ["raw"] [5 :var "y"]] [6 :var "y"]] [7 :let "era" [8 :call "cohost.shim/cal-fdiv" [9 :var "y'1"] [10 :const 400]] [11 :let "yoe" [12 :op "-" ["raw" "raw"] [13 :var "y'1"] [14 :op "*" ["raw" "raw"] [15 :var "era"] [16 :const 400]]] [17 :let "mp" [18 :any "no-axiom vs.core/num-mod"] [19 :let "doy" [20 :op "+" ["raw" "raw"] [21 :op "quot" ["raw" "raw"] [22 :op "+" ["raw" "raw"] [23 :op "*" ["raw" "raw"] [24 :const 153] [25 :var "mp"]] [26 :const 2]] [27 :const 5]] [28 :op "dec" ["raw"] [29 :var "d"]]] [30 :let "doe" [31 :op "+" ["raw" "raw" "raw" "raw"] [32 :op "*" ["raw" "raw"] [33 :var "yoe"] [34 :const 365]] [35 :op "quot" ["raw" "raw"] [36 :var "yoe"] [37 :const 4]] [38 :op "-" ["raw"] [39 :op "quot" ["raw" "raw"] [40 :var "yoe"] [41 :const 100]]] [42 :var "doy"]] [43 :op "+" ["raw" "raw" "raw"] [44 :op "*" ["raw" "raw"] [45 :var "era"] [46 :const 146097]] [47 :var "doe"] [48 :const -719468]]]]]]]]]
+cost none :any 3
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

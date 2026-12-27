@@ -1,0 +1,5 @@
+clojure.java.io/array?
+clojure.java.io/char-array?
+not
+vs.macros/and-core
+vs.macros/defn-core

@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/remove-all-methods
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5ee1b2c407192acd0d08641a4d8d3efbe9b7761a6abfcb482d1b48b973649ed7 183
+module meta meta.wasm sha256:781d3f118f2ae63b884eac5a8b69343d1888b94b8717cab383c0d161a328235d 952 kind=0
+module fn fn.wasm sha256:24cb6949661537918f6efc83226c7d0105a00fa1796dca76421fcff7c5f358ab 506 kind=1 arity=65
+leaf meta 0 "cohost.core/remove-all-methods"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01remove-all-methods"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01multifn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Removes all of the methods of multimethod."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.2"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$reset"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/remove-all-methods" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

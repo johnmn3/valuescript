@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.thread/pcalls*
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:eeea0dca135f1dd3713b92813e0f70ef470b2619cad3bd474bf99fd6c68e4c36 47
+module meta meta.wasm sha256:74ae7492fe036d55a5312ac8ffc1c666d4b395681f01618fa56872fe73f36970 732 kind=0
+module fn fn.wasm sha256:59836f7f279959e25c89059b35347c644f9150f6b83194d6f690da2bb13df509 615 kind=1 arity=65 rest=1
+leaf meta 0 "cohost.thread/pcalls*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pcalls*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01fns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-1450e14577f06aae"
+leaf fn 1 "cons"
+leaf fn 2 "seq-rest"
+leaf fn 3 "cohost.thread/pmap*"
+type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "lazy-seq*"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/pcalls*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

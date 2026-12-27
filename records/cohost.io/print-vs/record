@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.io/print-vs
+source vendor/cohost/src/cohost/io.cljc
+span sha256:7de52140ed338e5394bb80f2254914d12504fb308639f5d2561984931f2723d1 42
+module value value.wasm sha256:a700efc784407e480e904acfd892e9cb9078bbe9cbfbd75e15ef68cf3ae2daed 478 kind=2
+module meta meta.wasm sha256:8eb3782415e774ad561b68bf0172d181d8f20a1c1a4de2ebb97cb654a0546fdc 674 kind=0
+leaf value 0 "cohost.io/print-vs"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.io/print-vs"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01print-vs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:array [:any [:no-instance :Seqable ":long"]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/print-vs" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

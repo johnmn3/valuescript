@@ -78,6 +78,11 @@ public class TRuntime {
         return instance;
     }
 
+    /** The most the seat's heap may grow to: its module's own bound, seat-build.vs's --max-memory. */
+    public long maxMemory() {
+        return 1073741824;
+    }
+
     /**
      * Returns the total amount of memory in the Java Virtual Machine. The value
      * returned by this method may vary over time, depending on the host

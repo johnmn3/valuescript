@@ -1,0 +1,32 @@
+vs-record 1
+name java.io.StringReader/-methods
+source src/java/io/StringReader.vs
+span sha256:7e324268fb1d208f7f39da31bc8a6a395851adbe212fbec346d23d61addde2e1 1621
+order 1
+module fn fn.wasm sha256:6da8aad15eec9b313e57441c0c1eb30828e7d64347a908e257f2c5c93fe13076 1153 kind=1 arity=65
+leaf fn 0 "-readText"
+leaf fn 1 "java.io.StringReader/-read-text"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "-readChars"
+leaf fn 4 "clo-590e77332a5064f5"
+leaf fn 5 "-ready"
+leaf fn 6 "ready"
+leaf fn 7 "markSupported"
+leaf fn 8 "clo-137c608a9e7f91d9"
+leaf fn 9 "mark"
+leaf fn 10 "clo-4efbae83dcd4cc3b"
+leaf fn 11 "reset"
+leaf fn 12 "clo-ddb2877a934f0d42"
+leaf fn 13 "skip"
+leaf fn 14 "clo-8fb51cad171ca266"
+leaf fn 15 "close"
+leaf fn 16 "clo-c7855302832cb26b"
+leaf fn 17 "vs.core/rt-ds-lit"
+leaf fn 18 "vs.core/rt-ds-put"
+leaf fn 19 "vs.core/rt-kvmap-ds"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.StringReader/-methods" ["ready-fn"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

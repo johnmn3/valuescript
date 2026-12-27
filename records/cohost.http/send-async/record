@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.http/send-async
+source vendor/cohost/src/cohost/http.cljc
+span sha256:ce6146c9f855881d6df6eba7fd2093d81371a21ef8ca20904e4426b7b58dd93d 160
+module meta meta.wasm sha256:d133c6af177d1de2bf6ec5a440460ca92f25f2597afe932440c518265c2c8a00 866 kind=0
+module fn fn.wasm sha256:834d84c55a320f1ffda89457a7cb66cf59ca34b855e14d5464b5f8fbab816510 605 kind=1 arity=67
+leaf meta 0 "cohost.http/send-async"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01send-async"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "HttpClient.sendAsync: send-request on the layer's executor."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01client"
+leaf meta 12 "\x01req"
+leaf meta 13 "\x01handler"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-190200bf3574d667"
+leaf fn 1 "cohost.http/run-async"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Get t1 [:key :headers] t5] [:Get t1 [:key :method] t10] [:Get t1 [:key :publisher] [:or :nil t3]] [:Get t1 [:key :uri] t7] [:Get t2 [:key :as] t11] [:Get t3 [:key :bytes] t4] [:Get t3 [:key :text] t9] [:Get t5 [:key :map] t6] [:Get t7 [:key :raw] t8] [:Join t7 t8 t12]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/send-async" ["client" "req" "handler"] [1 :call "cohost.http/run-async" [2 :fn []]]]
+cost none :callee 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

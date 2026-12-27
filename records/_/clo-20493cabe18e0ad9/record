@@ -1,0 +1,22 @@
+vs-record 1
+name clo-20493cabe18e0ad9
+source src/java/util/Hashtable.vs
+span sha256:bad92518d15a959ed24ec6cecea839c0eb04457dc044b0e411ab3abc25440f9b 785
+module clo-20493cabe18e0ad9 clo-20493cabe18e0ad9.wasm sha256:b1dc4a93b7cde6d4b4a9ffb2b5b4bc0d76b39c3f86ff146d3e6c2cef311873aa 712 kind=1 cid=clo-20493cabe18e0ad9 capc=0 argc=1 arity=65
+leaf clo-20493cabe18e0ad9 0 "second"
+leaf clo-20493cabe18e0ad9 1 "lookup-value"
+leaf clo-20493cabe18e0ad9 2 "\x02:state"
+leaf clo-20493cabe18e0ad9 3 "get"
+leaf clo-20493cabe18e0ad9 4 "deref"
+leaf clo-20493cabe18e0ad9 5 "java.util.AbstractMap/-entries"
+leaf clo-20493cabe18e0ad9 6 "mapv"
+leaf clo-20493cabe18e0ad9 7 "\x02:items"
+leaf clo-20493cabe18e0ad9 8 "vec"
+leaf clo-20493cabe18e0ad9 9 "\x02:pos"
+leaf clo-20493cabe18e0ad9 10 "atom"
+leaf clo-20493cabe18e0ad9 11 "vs.core/rt-kvmap-own"
+leaf clo-20493cabe18e0ad9 12 "\x02:vs-type"
+leaf clo-20493cabe18e0ad9 13 "java.util.Enumeration"
+leaf clo-20493cabe18e0ad9 14 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

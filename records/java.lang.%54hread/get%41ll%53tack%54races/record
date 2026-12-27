@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.Thread/getAllStackTraces
+source src/java/lang/Thread.vs
+span sha256:55c54fbdd7f66a5ad659a7b84832c65ee24840f55bf32633dd378ae6b8d9e29d 44
+module fn fn.wasm sha256:6fbeb9aa04fca8af4a4d6622de04eff0d949a3da4acabb059c27b72c55e2c529 487 kind=1 arity=64
+leaf fn 0 "java.lang.Thread/main-thread"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-kvmap-own"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.lang.Thread/getAllStackTraces" [] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

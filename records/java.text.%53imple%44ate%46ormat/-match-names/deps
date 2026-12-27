@@ -1,0 +1,12 @@
++
+<=
+=
+>
+>=
+clojure.string/lower-case
+count
+nil?
+nth
+subs
+vs.macros/and-core
+vs.macros/defn-core

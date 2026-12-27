@@ -1,0 +1,10 @@
+<=
+atom
+java.io.BufferedWriter/fm-stream
+java.io.File/-fnf
+java.io.File/-hwrite
+not=
+vs.core/rt-kvmap-own
+vs.interop/new-object
+vs.interop/throw!
+vs.macros/defn-core

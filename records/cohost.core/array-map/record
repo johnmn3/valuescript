@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.core/array-map
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:fdbe4b0dd3bf27c85f0f32f22b0753ffa2cec7e206e3679840e79c7d170e6ea5 475
+module meta meta.wasm sha256:a2eb79e3c6cd2dd2a20f4bad0789411b1584edaef37186abc39c1345c1a0f5e8 1003 kind=0
+module fn fn.wasm sha256:f1c86de2b3e69cd4379395c781ab35dd5bd23a8d2ae918965c821a75fbe6a87a 463 kind=1 arity=64
+leaf meta 0 "cohost.core/array-map"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01array-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01keyvals"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Constructs an array-map. If any keys are equal, they are handled as\x0a  if by repeated uses of assoc."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/PersistentArrayMap-EMPTY"
+leaf fn 1 "lookup-value"
+inline cohost.core/alength
+inline cohost.core/to-array
+type 1 [:all [t0 t1] [[:Join [:tuple] [:seq t0] t1]] [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[& t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/array-map" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

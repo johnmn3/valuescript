@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$java_lang_Long
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:95ef9e8fd6356f7fd806c8fdd982cba1233180bd0051cdcb3275ce8e8330e4dc 72
+module value value.wasm sha256:7649f3b0b75d2c8e25e87aff16c2c4d88d56acba37127fa94ccf158e73a2dc0b 519 kind=2
+module meta meta.wasm sha256:a897b802469eaf1b0689ab41f8abd59722dc01a2f38946278b9932b1a7e1ca64 494 kind=0
+leaf value 0 "cohost.core/is$java_lang_Long"
+leaf value 1 "\x01java.lang.Long"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$java_lang_Long"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$java_lang_Long" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

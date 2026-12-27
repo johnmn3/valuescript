@@ -3,7 +3,7 @@ name eve.encoding/arraycopy
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2e758ae0ae4d26b33f48771ea4cfacb155e72e6a6cf0967666b023d8dd76d895 132
 module meta meta.wasm sha256:a59a29b78d68072d8fbf6d18e569ce4a12718e1b0b3ffdee3969cf7c41d89546 780 kind=0
-module fn fn.wasm sha256:b7c6ee4e6afd1528aff535c9607050cfd49e677bcb07515422d511fc86f9462d 3034 kind=1 arity=69
+module fn fn.wasm sha256:4a9f45ae6a5e122e1efe23b04253b5b30c3d7fd5c00d6d80cd9065677692eb4b 3127 kind=1 arity=69
 leaf meta 0 "eve.encoding/arraycopy"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/arraycopy" ["src" "soff" "dst" "doff" "len"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "i"] [6 :var "len"]] [7 :any "op do"] [8 :const nil]]]]
 cost none :any 7
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

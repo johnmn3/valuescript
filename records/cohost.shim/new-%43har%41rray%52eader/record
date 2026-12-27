@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/new-CharArrayReader
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:93d538ee103768167e4353215f7ac550e7a110de384c7a730f651bdb2e83e254 67
+module meta meta.wasm sha256:f0a4749137982c8f31c5aa0b5aeda016f7e9e373f03c8ecf8fdda8dfbcfa6316 499 kind=0
+module fn fn.wasm sha256:9a5dca34abaa4e4afaf819d9a8b16e75a0925731f6381d41ff1fab765d11359c 682 kind=1 arity=65
+leaf meta 0 "cohost.shim/new-CharArrayReader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "seq"
+leaf fn 1 "vs.interop/java-str"
+leaf fn 2 "lookup-value"
+leaf fn 3 "apply"
+leaf fn 4 "\x02:cohost.io/char-array-reader"
+leaf fn 5 "\x02:text"
+leaf fn 6 "\x02:pos"
+leaf fn 7 "\x02:closed?"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "atom"
+leaf fn 10 "cohost.io/value"
+inline cohost.io/char-array-reader
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/new-CharArrayReader" ["cs"] [1 :call "cohost.io/char-array-reader" [2 :any "no-axiom seq"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

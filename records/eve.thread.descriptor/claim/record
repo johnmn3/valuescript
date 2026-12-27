@@ -4,7 +4,7 @@ source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:5a818fff666a207b8719ec5f97e89869d9b6a7eb549c35a7ab3a2e708e4c9587 689
 module meta meta.wasm sha256:3e24a5e6d1526027af2178f2226f0088adad8f19a7d780425883a3719b8f4b79 1179 kind=0
 module fn fn.wasm sha256:d15a6884f226925a6959257e70db9234c5baad084951775c4c56623041adf53d 679 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:cb16a3dd012bf974f013e6d32f18857dda0e22f3a15dfe90078b70ac631c755f 1107 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:897aca1001b56ea7dfd131a77404d409c62898f848e037463590421f61622eea 1186 kind=1 arity=68
 leaf meta 0 "eve.thread.descriptor/claim"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.descriptor/claim" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

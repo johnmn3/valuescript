@@ -1,0 +1,12 @@
+>
+apply
+assoc
+deref
+get
+java.io.BufferedWriter/fm-flush
+java.io.BufferedWriter/fm?
+java.io.Writer/-st
+reset!
+str
+vs.interop/invoke
+vs.macros/defn-core

@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/__form608
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2457cf219a7b4e596c26b6df3ea86cd105d88f6023920cddb38a466c321bb5d6 666
+module meta meta.wasm sha256:46bb3dddfb73d17ba56eb1680af143b5111a790f3bc37ace9f8a9ec8e242fc26 979 kind=0
+leaf meta 0 "cohost.core/areduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01areduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01idx"
+leaf meta 11 "\x01ret"
+leaf meta 12 "\x01init"
+leaf meta 13 "\x01expr"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "\x02:doc"
+leaf meta 17 "Reduces an expression across an array a, using an index named idx,\x0a  and return value named ret, initialized to init, setting ret to the \x0a  evaluation of expr at each step, returning ret."
+leaf meta 18 "\x02:added"
+leaf meta 19 "1.0"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

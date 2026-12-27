@@ -1,0 +1,31 @@
+vs-record 1
+name java.util.TreeMap/-comparator?
+source src/java/util/TreeMap.vs
+span sha256:932a23891d67dad98b7a5061dfc99537a75d7a9a10fe35a78533f911050b6dc4 125
+module fn fn.wasm sha256:8f11f7b0c59b65c39d272a9e8cc4b4e787623bee013b3a2a0237c02858924ec4 1911 kind=1 arity=65
+leaf fn 0 "fn?"
+leaf fn 1 "map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "string?"
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 "#"
+leaf fn 7 "compare"
+leaf fn 8 "str"
+leaf fn 9 "vs.interop/-methods"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "contains?"
+leaf fn 13 "vs.interop/find-method*"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "entrySet"
+type 1 [:all [t0 t1] [[:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.TreeMap/-comparator?" ["x"] [1 :let "or__0" [2 :any "no-axiom fn?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "and__0" [7 :call "java.util.AbstractCollection/-shim?" [8 :var "x"]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :call "java.util.AbstractCollection/-has-method?" [13 :var "x"] [14 :const :other]] [15 :if [16 :var "and__1"] [17 :any "no-axiom not"] [18 :var "and__1"]]] [19 :var "and__0"]]]]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

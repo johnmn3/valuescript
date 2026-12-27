@@ -1,0 +1,18 @@
+vs-record 1
+name clo-e2803c6149423e15
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-e2803c6149423e15 clo-e2803c6149423e15.wasm sha256:e373c76285844a4a5c60c57e9b0fbc1777f1ac622a476f56f6ca20a014566e45 1547 kind=1 cid=clo-e2803c6149423e15 capc=0 argc=1 arity=65
+leaf clo-e2803c6149423e15 0 "vs.core/rt-map?"
+leaf clo-e2803c6149423e15 1 "vs.core/prog-h-struct?"
+leaf clo-e2803c6149423e15 2 "\x02:vs-type"
+leaf clo-e2803c6149423e15 3 "vs.core/rt-get-door"
+leaf clo-e2803c6149423e15 4 "vs.core/prog--get--2"
+leaf clo-e2803c6149423e15 5 "string?"
+leaf clo-e2803c6149423e15 6 "/"
+leaf clo-e2803c6149423e15 7 "vs.core/char-includes?"
+leaf clo-e2803c6149423e15 8 "vs.core/rt-typed-kind"
+leaf clo-e2803c6149423e15 9 "vs.core/rt-lng-bits"
+leaf clo-e2803c6149423e15 10 "vs.core/num-not-equals"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

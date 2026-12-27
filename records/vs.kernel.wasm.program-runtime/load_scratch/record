@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/load_scratch
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e47f19d50acf6134d7d5efa3d549bafa59fcedda267254e2b5fae9adb11e0c37 88
-module kbody k1.body sha256:6846ab0df15165026e34dc0edf09fe6c657dd7a301ebe741e63a0431862f1e64 7 mode=k1
+module kbody k1.body sha256:752e402e097425fcb6c9143731b1f26372b125ae23b8888bcc3a4e0d4cb3939a 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:ThreadUnsafeLoadScratch"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

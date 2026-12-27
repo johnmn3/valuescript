@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.memory/eve-value?
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:eee453485a29ab7e8b5c6d4f3584250dc76ac7de10203a035083b6c324f94677 125
+module meta meta.wasm sha256:7f3f17b18fc9b7301313f8771a7a472f52139d7a4f49edcc4325fdb94ac18544 826 kind=0
+module fn fn.wasm sha256:058765a0bac470aa3310ddd7218e8045c3a9d54169152fc863808557f155259e 692 kind=1 arity=65
+leaf meta 0 "cohost.memory/eve-value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when x is an Eve-backed stand-in of this layer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/root"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+type 1 [:all [t0 t1] [[:Get t0 [:key :cohost/kind] t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.memory/eve-value?" ["x"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :op "identical?" ["any" "any"] [6 :const :other] [7 :let "r__gdf435229782_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf435229782_0"]]]] [13 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

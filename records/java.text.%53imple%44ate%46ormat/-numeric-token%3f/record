@@ -1,0 +1,20 @@
+vs-record 1
+name java.text.SimpleDateFormat/-numeric-token?
+source src/java/text/SimpleDateFormat.vs
+span sha256:6afaffc0424e8057a5b7f7eed45f902ac0ae4f58cdac9a193af3c442de218955 211
+module fn fn.wasm sha256:07ed78b9e7a363a53d5dbc61d223e045da7788308f6359886c20049c96759635 1127 kind=1 arity=65
+leaf fn 0 "first"
+leaf fn 1 "\x02:field"
+leaf fn 2 "values-equal"
+leaf fn 3 "nth"
+leaf fn 4 "yYdDFwWHkKhmsSu"
+leaf fn 5 "clojure.string/index-of"
+leaf fn 6 "M"
+leaf fn 7 "L"
+leaf fn 8 "less-than"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.text.SimpleDateFormat/-numeric-token?" ["tok"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "c" [6 :any "no-axiom nth"] [7 :let "or__0" [8 :any "no-axiom not"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "and__0'1" [13 :let "or__0'1" [14 :any "no-axiom ="] [15 :if [16 :var "or__0'1"] [17 :var "or__0'1"] [18 :any "no-axiom ="]]] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom <"] [22 :var "and__0'1"]]]]]] [23 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

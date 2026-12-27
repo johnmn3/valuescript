@@ -62,14 +62,22 @@ def _build_hash(files):
     and the builder — the one `vs` compiles with: VALUESCRIPT_PATH when set, else the committed valuescript.wasm (the
     round-2 audit's nit: a VALUESCRIPT_PATH compile could be served the committed builder's result). MEASURED before
     (2026-12-05): the hash read src/vs's .vs alone, so an edit of vendor/eve's eve.dom was served the compile cached
-    before it"""
+    before it. The records the compile is served from (records/, every file) and the records writer's sources
+    (src/vs/toolchain) are in it too. MEASURED before (2026-12-21): the walk pruned every directory named toolchain and
+    never read records/, so a re-minted eve.host record (c8a0447a8f8) was served page_tier-c800a70dba735db6.wasm, compiled
+    before it, and fetch_on_miss read 0/6 on wasmtime"""
     import hashlib
     h = hashlib.sha256()
     files = list(files)
+    keep = os.path.join(VSROOT, "src", "vs", "toolchain")
     for top in ("src", "vendor"):
         for root, dirs, fs in os.walk(os.path.join(VSROOT, top)):
-            dirs[:] = sorted(d for d in dirs if d not in ("kernel", "toolchain", "engine", "node_modules"))
+            dirs[:] = sorted(d for d in dirs if d not in ("kernel", "toolchain", "engine", "node_modules")
+                             or os.path.join(root, d) == keep)
             files += [os.path.join(root, f) for f in sorted(fs) if f.endswith((".vs", ".cljc", ".cljs", ".clj"))]
+    for root, dirs, fs in os.walk(os.path.join(VSROOT, "records")):
+        dirs.sort()
+        files += [os.path.join(root, f) for f in sorted(fs)]
     files.append(os.environ.get("VALUESCRIPT_PATH") or os.path.join(VSROOT, "src", "vs", "kernel", "wasm", "valuescript.wasm"))
     for f in files:
         h.update(f.encode() + b"\0" + hashlib.sha256(open(f, "rb").read()).digest())

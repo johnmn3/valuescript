@@ -9,6 +9,8 @@
 # c-speed U2.1 (2026-11-07): 32 vs.core rows off — U2.1's U6 deleted their definitions from core.vs (VSv1's lazy /
 # eager families, concat-async-step, the vs-repeat / vs-repeatedly / vs-range arms; U2.1-CHANGES.md §1c U6): they have no
 # records member, so nothing serves them; preflight-mint found no .vs source naming one (u2/tools/preflight-mint.py).
+# 2026-12-24: 8 vs.jit-wasm/body-has-* rows off — jit_wasm.vs's one walk (w8-body-flags) answers what these 8 walks did and
+# their definitions are deleted (1542b9f376e): no records member, so nothing serves them.
 vs.analyzer-scope/git-prefix-ns?
 vs.analyzer-scope/string-literal?
 vs.analyzer/vs-body
@@ -140,17 +142,9 @@ vs.ir/vs-emit-ir-inner
 vs.ir/vs-emit-single-fn
 vs.ir/vs-encode-quoted-form
 vs.ir/vs-lookup-string
-vs.jit-wasm/body-has-anode-ctor
 vs.jit-wasm/body-has-big-call
 vs.jit-wasm/body-has-coll
-vs.jit-wasm/body-has-corename
-vs.jit-wasm/body-has-formread
-vs.jit-wasm/body-has-objmodel-arm
 vs.jit-wasm/body-has-paramcall
-vs.jit-wasm/body-has-reader-ctor
-vs.jit-wasm/body-has-strop
-vs.jit-wasm/body-has-symslice
-vs.jit-wasm/body-has-unintern
 vs.jit-wasm/call-arg
 vs.jit-wasm/contains-recur
 vs.jit-wasm/emit-ir-node

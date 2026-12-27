@@ -1,0 +1,20 @@
+vs-record 1
+name clo-a58bafb464afb2bf
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f91fcbfc810138fa49fd77ec22ac1f43720d6da433d3910eb0e3a45dd48adce1 1047
+module clo-a58bafb464afb2bf clo-a58bafb464afb2bf.wasm sha256:490c81b9c7373701257d14c8a2da168088289b4b027e4305d743338ba5b4681b 1540 kind=1 cid=clo-a58bafb464afb2bf capc=0 argc=1 arity=65
+leaf clo-a58bafb464afb2bf 0 "cohost.core/first"
+leaf clo-a58bafb464afb2bf 1 "lookup-value"
+leaf clo-a58bafb464afb2bf 2 "cohost.shim/Util-equals"
+leaf clo-a58bafb464afb2bf 3 "\x01&form"
+leaf clo-a58bafb464afb2bf 4 "cohost.shim/RT-count"
+leaf clo-a58bafb464afb2bf 5 "subvec"
+leaf clo-a58bafb464afb2bf 6 "cohost.core/next"
+leaf clo-a58bafb464afb2bf 7 "cohost.core/is$clojure_lang_IPersistentMap"
+leaf clo-a58bafb464afb2bf 8 "cohost.core/conj"
+leaf clo-a58bafb464afb2bf 9 "cohost.core/is$clojure_lang_IMeta"
+leaf clo-a58bafb464afb2bf 10 "cohost.core/dot$meta"
+leaf clo-a58bafb464afb2bf 11 "vs.core/rt-kvmap-own"
+leaf clo-a58bafb464afb2bf 12 "cohost.core/dot$withMeta"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

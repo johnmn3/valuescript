@@ -1,0 +1,51 @@
+vs-record 1
+name cohost.shim/-getInterfaces
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:27c8fa45201f3b6e0680e2d4732bb58b3e9b423c50ce4abcda7b97288293f702 107
+module meta meta.wasm sha256:76837b6bfa333b444a26c84d47e44f8079d8e6adea6da87ffd0987d963bd0581 494 kind=0
+module fn fn.wasm sha256:716f4b32eef0538be38eecc6f7d02375e9ec920813b0b2396f7982c281eb95e7 2599 kind=1 arity=65
+leaf meta 0 "cohost.shim/-getInterfaces"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "clo-5e8eb508877d65ab"
+leaf fn 1 "cohost.shim/token-ancestors"
+leaf fn 2 "lookup-value"
+leaf fn 3 "symbol?"
+leaf fn 4 "cohost.shim/canon-cache"
+leaf fn 5 "deref"
+leaf fn 6 "cohost.shim/absent"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--3"
+leaf fn 9 "identical?"
+leaf fn 10 "cohost.shim/short-name"
+leaf fn 11 "contains?"
+leaf fn 12 "vs.core/rt-same?"
+leaf fn 13 "vs.core/prog--get--2"
+leaf fn 14 "cohost.shim/short-name-extra"
+leaf fn 15 "name"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "."
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/rt-nth-door"
+leaf fn 21 "vs.core/prog--nth--2"
+leaf fn 22 "str"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "java.lang."
+leaf fn 25 "vs.core/rt-str2-door"
+leaf fn 26 "vs.core/prog--str--2"
+leaf fn 27 "symbol"
+leaf fn 28 "vs.core/rt-win-open"
+leaf fn 29 "vs.core/rt-win-q1"
+leaf fn 30 "vs.core/rt-win-q2"
+leaf fn 31 "assoc"
+leaf fn 32 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 33 "filter"
+leaf fn 34 "vec"
+inline cohost.shim/canon
+type 1 [:all [t0 t1] [[:Join t0 :symbol t1]] [:fn [[t0] [:vec [:any [:arity "into" 3]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getInterfaces" ["c"] [1 :any "no-axiom vec"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

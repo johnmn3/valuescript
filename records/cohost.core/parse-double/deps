@@ -1,0 +1,12 @@
+clojure.core/merge
+cohost.core/parsing-err
+cohost.core/string?
+cohost.shim/Double-valueOf
+cohost.shim/catches?
+cohost.shim/new-IllegalArgumentException
+list
+vs.core/prog-h-catch?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

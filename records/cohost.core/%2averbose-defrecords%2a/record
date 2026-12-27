@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/*verbose-defrecords*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:df91dd74c8cfe8fd1999e0595cd67773cfcdc18a6f0a11852b00af9ef0f8b326 49
+module value value.wasm sha256:bbb4bb8671daf2629cde4275118b96110f92ccede00d0b15ee496f80014b6e9d 484 kind=2
+module meta meta.wasm sha256:1d67e58c819fcc4c9d897931482813fa1218fbe371ebec16ed762d12246e9cba 702 kind=0
+leaf value 0 "cohost.core/*verbose-defrecords*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/*verbose-defrecords*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*verbose-defrecords*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :boolean
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/*verbose-defrecords*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

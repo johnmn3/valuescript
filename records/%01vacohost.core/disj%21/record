@@ -1,0 +1,16 @@
+vs-record 1
+name vacohost.core/disj!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:6b543e67070bafd8d718a2adde7911b5c2c95d04ee7a1657d9f92c3a72a1e2c7 879 kind=1 arity=67
+leaf fn 0 "cohost.core/dot$disjoin"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/cast$clojure_lang_ITransientSet"
+leaf fn 3 "cohost.core/first"
+leaf fn 4 "cohost.core/next"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/disj!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

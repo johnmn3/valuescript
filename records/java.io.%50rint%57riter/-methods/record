@@ -1,0 +1,45 @@
+vs-record 1
+name java.io.PrintWriter/-methods
+source src/java/io/PrintWriter.vs
+span sha256:4b2d0d2314b1ac01858af7e133a18c131c68ddb1c608d803b9db65d98c6d90d8 1475
+module value value.wasm sha256:7a88efcfe493745348a1eaac2cd0ea7b313743e7db9356b86ab3c1b79513bace 1720 kind=2
+leaf value 0 "java.io.PrintWriter/-methods"
+leaf value 1 "-writeStr"
+leaf value 2 "clo-65daaf30ee191731"
+leaf value 3 "write"
+leaf value 4 "clo-693488f3e08a4542"
+leaf value 5 "clo-646610c5c3c46283"
+leaf value 6 "cons"
+leaf value 7 "make-arity-fn"
+leaf value 8 "print"
+leaf value 9 "clo-be56e04ac50af303"
+leaf value 10 "println"
+leaf value 11 "clo-644f8ff75c5630a0"
+leaf value 12 "clo-afe10a296d96c3fe"
+leaf value 13 "printf"
+leaf value 14 "clo-a5cc2d56a2efb5fe"
+leaf value 15 "clo-123f21833f527e31"
+leaf value 16 "format"
+leaf value 17 "append"
+leaf value 18 "clo-1bd4038e64b18a53"
+leaf value 19 "clo-64c7ad6b011e8cd9"
+leaf value 20 "flush"
+leaf value 21 "clo-d28b193efd42b168"
+leaf value 22 "close"
+leaf value 23 "clo-675c5d608cd97e49"
+leaf value 24 "checkError"
+leaf value 25 "clo-88cfc0c881edf91d"
+leaf value 26 "vs.core/rt-ds-lit"
+leaf value 27 "vs.core/rt-ds-put"
+leaf value 28 "vs.core/rt-kvmap-ds"
+leaf value 29 "vs.core/rt-def-set!"
+inline java.io.PrintWriter/do-format
+inline java.io.PrintWriter/print-str*
+inline java.io.Writer/-jstr
+inline java.io.Writer/-st
+type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.PrintWriter/-methods" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

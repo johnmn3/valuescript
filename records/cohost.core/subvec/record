@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.core/subvec
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d1d7ce4d1585477a0383118dcd2a92e024d37aac8abb8ec805a022ef3708105f 501
+module meta meta.wasm sha256:b2e75a7db437370456fd3f36921778c094f28cf30856bd64398d6875b2e59bb3 1191 kind=0
+module fn fn.wasm sha256:f6061cea05c7787be1dd285c0bfebc278f9506face3f6ab7f8a8ab32816d47de 561 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:44d13b13f1707e09600490ebfd59271cbc826e6d59fd2f7292ca4b72254d4a66 501 kind=1 arity=67
+leaf meta 0 "cohost.core/subvec"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01subvec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01start"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01end"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Returns a persistent vector of the items in vector from\x0a  start (inclusive) to end (exclusive).  If end is not supplied,\x0a  defaults to (count vector). This operation is O(1) and very fast, as\x0a  the resulting vector shares structure with the original and no\x0a  trimming is done."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/count"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/subvec"
+leaf fn.1 0 "subvec"
+type 1 [:all [t0 t1] [] [:fn [[[:vec t0] :long] [:vec t0]] [[[:vec t1] :long :long] [:vec t1]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/subvec" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

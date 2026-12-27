@@ -1,0 +1,31 @@
+vs-record 1
+name java.util.PriorityQueue/-heapify__zhcap
+source src/java/util/PriorityQueue.vs
+span sha256:ef89af18a7283b3a8f805fd3cb96a41abd1126ebe0ec09dc57047341b442cfeb 223
+module value value.wasm sha256:502bd24c137a8d374c05d59dde863b5ee9e8256cb03afafe0dc9759d8813070d 558 kind=2
+module value.1 value.1.wasm sha256:15cd2a857f0edcafba33b55efbc7b2146719a66a91448f657141fab820b48342 562 kind=2 fname=java.util.%50riority%51ueue%2f-sift-down__zhcap
+module value.2 value.2.wasm sha256:10822481d2037e2b75643d6a32803b259fa23f37a06c42b333c5acf95687cf52 550 kind=2 fname=java.util.%50riority%51ueue%2f-cmp__zhcap
+leaf value 0 "java.util.PriorityQueue/-heapify__zhcap"
+leaf value 1 "java.util.PriorityQueue/-heapify"
+leaf value 2 "vs.core/rt-var-of-fn"
+leaf value 3 "deref"
+leaf value 4 "vs.core/rt-def-set!"
+leaf value.1 0 "java.util.PriorityQueue/-sift-down__zhcap"
+leaf value.1 1 "java.util.PriorityQueue/-sift-down"
+leaf value.1 2 "vs.core/rt-var-of-fn"
+leaf value.1 3 "deref"
+leaf value.1 4 "vs.core/rt-def-set!"
+leaf value.2 0 "java.util.PriorityQueue/-cmp__zhcap"
+leaf value.2 1 "java.util.PriorityQueue/-cmp"
+leaf value.2 2 "vs.core/rt-var-of-fn"
+leaf value.2 3 "deref"
+leaf value.2 4 "vs.core/rt-def-set!"
+inline java.util.PriorityQueue/-heapify
+inline vs.interop/new-object
+inline vs.interop/throw!
+type 1 [:all [t0] [] t0]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.PriorityQueue/-heapify__zhcap" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,7 @@
+get
+map?
+mapv
+nil?
+set
+str
+vs.macros/defn-core

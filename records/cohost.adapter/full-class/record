@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.adapter/full-class
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:1872408e6856cdb943f182516c275ee7b4d2b53a9aa7eaafdf867fe309fbc0b2 188
+module meta meta.wasm sha256:e8140a042f70e54c2a6e5fd2b99f323c6738135589639e5a795eaf0e75cc8000 891 kind=0
+module fn fn.wasm sha256:79e1a53ea75e67743fd338827ae1121739469a1e0028bdf2d03527036ae0c3d4 765 kind=1 arity=65
+leaf meta 0 "cohost.adapter/full-class"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01full-class"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "'IllegalArgumentException -> 'java.lang.IllegalArgumentException"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01klass"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-9dcad948fbb3fb2d"
+leaf fn 1 "name"
+leaf fn 2 "some"
+leaf fn 3 "java.lang."
+leaf fn 4 "vs.core/rt-str2-door"
+leaf fn 5 "vs.core/prog--str--2"
+leaf fn 6 "symbol"
+type 1 [:all [t0 t1] [[:Join t0 :symbol t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/full-class" ["klass"] [1 :if [2 :any "no-axiom some"] [3 :var "klass"] [4 :any "no-axiom symbol"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

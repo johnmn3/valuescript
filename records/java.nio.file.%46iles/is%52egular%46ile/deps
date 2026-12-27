@@ -1,0 +1,6 @@
+=
+get
+java.nio.file.Files/stat
+map?
+vs.macros/and-core
+vs.macros/defn-core

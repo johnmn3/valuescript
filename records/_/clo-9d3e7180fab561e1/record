@@ -1,0 +1,28 @@
+vs-record 1
+name clo-9d3e7180fab561e1
+source src/java/util/TreeSet.vs
+span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
+module clo-9d3e7180fab561e1 clo-9d3e7180fab561e1.wasm sha256:beba21873ca6a12df942c881156a25936730ec346fc06c68ef38cf0dc576e362 919 kind=1 cid=clo-9d3e7180fab561e1 capc=0 argc=1 arity=65
+leaf clo-9d3e7180fab561e1 0 "first"
+leaf clo-9d3e7180fab561e1 1 "lookup-value"
+leaf clo-9d3e7180fab561e1 2 "\x02:state"
+leaf clo-9d3e7180fab561e1 3 "get"
+leaf clo-9d3e7180fab561e1 4 "deref"
+leaf clo-9d3e7180fab561e1 5 "\x02:es"
+leaf clo-9d3e7180fab561e1 6 "mapv"
+leaf clo-9d3e7180fab561e1 7 "reverse"
+leaf clo-9d3e7180fab561e1 8 "clo-202e41b7d7d63c9e"
+leaf clo-9d3e7180fab561e1 9 "\x02:items"
+leaf clo-9d3e7180fab561e1 10 "vec"
+leaf clo-9d3e7180fab561e1 11 "\x02:pos"
+leaf clo-9d3e7180fab561e1 12 "atom"
+leaf clo-9d3e7180fab561e1 13 "\x02:last"
+leaf clo-9d3e7180fab561e1 14 "\x02:remove"
+leaf clo-9d3e7180fab561e1 15 "vs.core/rt-ds-lit"
+leaf clo-9d3e7180fab561e1 16 "vs.core/rt-ds-put"
+leaf clo-9d3e7180fab561e1 17 "vs.core/rt-kvmap-ds"
+leaf clo-9d3e7180fab561e1 18 "\x02:vs-type"
+leaf clo-9d3e7180fab561e1 19 "java.util.Iterator"
+leaf clo-9d3e7180fab561e1 20 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

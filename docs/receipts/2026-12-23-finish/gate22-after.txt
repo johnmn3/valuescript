@@ -1,0 +1,6 @@
+CHECK-COST-CERTS: records 31964 · definitions 17333 · skipped kernel 3953 closure 4936 statement 5742 · certified 17333 · absent 0 · refused 0 · callee 0 · board rows 37/37 in test/xfail/type-system/u7/u7_scoreboard_claims_test.vs · check.vs 400 lines
+RESULT: GREEN
+
+real	4m13.516s
+user	5m36.236s
+sys	0m15.060s

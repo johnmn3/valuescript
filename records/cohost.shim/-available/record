@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/-available
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fe2e32b032fd9f11f3052a8a95fa1ee6d9074ed04ba242ca5aa747f7628ee042 93
+module value value.wasm sha256:981c1b54f85985044508cea2863d6fd3a39e8951c8c8123fe00e9dfdce41b1e4 649 kind=2
+module meta meta.wasm sha256:5f5bfb55df1258accfa176e3a1b9b12a87fca5f98c669930e378fd99371c3edd 487 kind=0
+leaf value 0 "cohost.shim/-available"
+leaf value 1 "available"
+leaf value 2 "cohost.io/input-stream-kinds"
+leaf value 3 "lookup-value"
+leaf value 4 "cohost.io/available"
+leaf value 5 "make-fn-value"
+leaf value 6 "cohost.shim/io-kind-table"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-available"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-available" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

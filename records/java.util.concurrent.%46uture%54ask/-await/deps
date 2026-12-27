@@ -1,0 +1,8 @@
+deref
+future?
+get
+java.util.concurrent.FutureTask/-settled?
+java.util.concurrent.FutureTask/-wait-until
+nil?
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.shim/mf-fast-method
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9ca3e8ff183f2140d8f46a7c666f39a6f88601c61afb806fd281cc2ca1119d8e 1205
+module meta meta.wasm sha256:886d04c46ec1b07f7f8138d8ebef3eeca5d344bf2202020e0b1d9710a2a17396 1282 kind=0
+module fn fn.wasm sha256:9e3dc36f16eb3ae0c2f80d5885b317fb491c4beeeb76d4052580b74aa0486b95 1729 kind=1 arity=67
+leaf meta 0 "cohost.shim/mf-fast-method"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mf-fast-method"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "mf-method behind a one-entry cache (adapter :multimethod-cache?): mc holds\x0a   [state-value hierarchy-ref hierarchy-value {dv method}], good while the\x0a   multimethod's state (methods, prefers, default) and its hierarchy's value\x0a   are the very ones it was filled under; a dv it lacks is found with\x0a   mf-find-method and added. No atom swap on a hit or a miss. (A host's\x0a   h-mm-hit makes the same hit check first, in one call.)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01state"
+leaf meta 12 "\x01mc"
+leaf meta 13 "\x01dv"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "\x02:hierarchy"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "identical?"
+leaf fn 7 "find"
+leaf fn 8 "val"
+leaf fn 9 "cohost.shim/mf-find-method"
+leaf fn 10 "assoc"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/rt-reset-door"
+leaf fn 13 "vs.core/prog--reset!--2"
+leaf fn 14 "vs.core/rt-kvmap-own"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Get t0 [:key :hierarchy] [:atom t26]] [:Get t12 [:any [:arity "into" 3]] t13] [:Get t14 [:any [:arity "into" 3]] t15] [:Get t16 [:any [:arity "into" 3]] t17] [:Get t19 [:any [:arity "into" 3]] t20] [:Get t2 :string t3] [:Get t2 [:any [:arity "into" 3]] t18] [:Get t22 [:key :ancestors] t2] [:Get t22 [:key :parents] t16] [:Get t23 [:key :ancestors] t4] [:Get t23 [:key :parents] t19] [:Get t24 [:key :default] t7] [:Get t24 [:key :hierarchy] [:atom t22]] [:Get t24 [:key :methods] t6] [:Get t24 [:key :name] :string] [:Get t24 [:key :prefers] t12] [:Get t25 [:key :default] t10] [:Get t25 [:key :hierarchy] [:atom t23]] [:Get t25 [:key :methods] t9] [:Get t25 [:key :name] :string] [:Get t25 [:key :prefers] t14] [:Get t4 :string t5] [:Get t4 [:any [:arity "into" 3]] t21] [:Get t6 t7 t8] [:Get t9 t10 t11] [:Join [:map :keyword t37] t0 t24] [:Join [:map :keyword t38] t0 t25] [:Join [:or :nil [:tuple :string t33]] t29 [:or :nil [:tuple :string t33]]] [:Join [:or :nil [:tuple :string t35]] t32 [:or :nil [:tuple :string t35]]] [:Join t27 [:tuple :string t33] t28] [:Join t27 t28 t29] [:Join t30 [:tuple :string t35] t31] [:Join t30 t31 t32] [:Join t33 t8 [:or :nil t34]] [:Join t35 t11 [:or :nil t36]] [:Seqable t0 [:tuple :keyword t37]] [:Seqable t0 [:tuple :keyword t38]] [:Seqable t17 [:any [:arity "into" 3]]] [:Seqable t20 [:any [:arity "into" 3]]] [:Seqable t27 :string] [:Seqable t30 :string] [:Seqable t6 t27] [:Seqable t9 t30]] [:fn [[[:atom t0] [:atom [:or :nil t1]] :string] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/mf-fast-method" ["state" "mc" "dv"] [1 :let "e" [2 :any "no-axiom deref"] [3 :let "st" [4 :any "no-axiom deref"] [5 :let "href" [6 :let "r__gdf1134536190_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1134536190_0"]]] [12 :let "h" [13 :any "no-axiom deref"] [14 :if [15 :let "and__0" [16 :var "e"] [17 :if [18 :var "and__0"] [19 :let "and__1" [20 :any "no-axiom identical?"] [21 :if [22 :var "and__1"] [23 :any "no-axiom identical?"] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :let "if_let__0" [27 :any "no-axiom find"] [28 :if [29 :var "if_let__0"] [30 :let "hit" [31 :var "if_let__0"] [32 :any "no-axiom val"]] [33 :let "m" [34 :call "cohost.shim/mf-find-method" [35 :var "st"] [36 :var "dv"]] [37 :any "op do"]]]] [38 :let "m'1" [39 :call "cohost.shim/mf-find-method" [40 :var "st"] [41 :var "dv"]] [42 :any "op do"]]]]]]]]
+cost none :any 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

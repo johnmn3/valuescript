@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.http/url-protocols
+source vendor/cohost/src/cohost/http.cljc
+span sha256:947575776e1d4d498e5f6dd3d9cdfcad0825d1de3bef5635907403421012a8bc 75
+module value value.wasm sha256:0ada0b2c906f5b005ec5b4d9376af153a744c89cf9f40837a03bb35565cf25dd 559 kind=2
+module meta meta.wasm sha256:1a3bf65e801fbfdf2c427f0adc903037679091069489f5dd9bbe6671bafb7dab 688 kind=0
+leaf value 0 "cohost.http/url-protocols"
+leaf value 1 "http"
+leaf value 2 "https"
+leaf value 3 "file"
+leaf value 4 "jar"
+leaf value 5 "ftp"
+leaf value 6 "mailto"
+leaf value 7 "set"
+leaf value 8 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.http/url-protocols"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01url-protocols"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:set :string]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/url-protocols" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

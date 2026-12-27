@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/with-meta
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:239887e8160ca3b427b99eb1d4ae77a66a85e8e3504d725e4a24572950b2c010 221
+module meta meta.wasm sha256:51a1d6191392606349cc45e97d55afab0744f842b5b7bdc63770c13ab174ca0a 982 kind=0
+module fn fn.wasm sha256:d2615cb410ede2730f6d4b6451688e17b8e538603c68fcb96e2ff61186938b24 538 kind=1 arity=66
+leaf meta 0 "cohost.core/with-meta"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01obj"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns an object of the same type and value as obj, with\x0a    map m as its metadata."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$withMeta"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/with-meta" ["x" "m"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

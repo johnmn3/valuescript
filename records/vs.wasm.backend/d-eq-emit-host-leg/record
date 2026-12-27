@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.backend/d-eq-emit-host-leg" ["cx" "node" "env" "name-off" "raw?"] [1 :let "c" [2 :call "vs.wasm.backend/dcall-form" [3 :var "cx"] [4 :call "vs.compiler-utils/dsl-list2" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :const 0]] [10 :var "env"]] [11 :call "vs.wasm.backend/d-host-operand" [12 :var "cx"] [13 :call "vs.jit-wasm/call-arg" [14 :var "node"] [15 :const 1]] [16 :var "env"]]] [17 :var "name-off"] [18 :call "vs.jit-wasm/wu-fi-d2"]] [19 :if [20 :var "raw?"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :call "vs.compiler-utils/dsl-list2" [24 :any "op quote"] [25 :var "c"]] [26 :const -2004318072]] [27 :var "c"]]]]
 cost none :callee 7
 layout value
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

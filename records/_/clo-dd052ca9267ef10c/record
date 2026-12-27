@@ -1,0 +1,15 @@
+vs-record 1
+name clo-dd052ca9267ef10c
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:1dd2a489b0de4d912b2681aec8fb63bace896e9bd6f14e1766aa168f49e7a699 1841
+module clo-dd052ca9267ef10c clo-dd052ca9267ef10c.wasm sha256:4561e8312defcf9f663db9d850a227437d2e7b1b0115e4eab056a08a925dd431 783 kind=1 cid=clo-dd052ca9267ef10c capc=1 argc=1 arity=66
+leaf clo-dd052ca9267ef10c 0 "nth"
+leaf clo-dd052ca9267ef10c 1 "vs.core/num-inc"
+leaf clo-dd052ca9267ef10c 2 "lookup-value"
+leaf clo-dd052ca9267ef10c 3 "vs.core/prog-h-state-swap-plain2"
+leaf clo-dd052ca9267ef10c 4 "\x02:eval"
+leaf clo-dd052ca9267ef10c 5 "vs.core/rt-reset-door"
+leaf clo-dd052ca9267ef10c 6 "vs.core/prog--reset!--2"
+leaf clo-dd052ca9267ef10c 7 "\x02:read"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

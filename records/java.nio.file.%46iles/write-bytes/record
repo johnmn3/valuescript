@@ -1,0 +1,36 @@
+vs-record 1
+name java.nio.file.Files/write-bytes
+source src/java/nio/file/Files.vs
+span sha256:5540da404952dfe26b0ba22a7572bd146df522aa93a9d40a24f165d7f871056a 136
+module fn fn.wasm sha256:e4f5ec1222f823b26b0270a25782bd31588b4ae6d2ef7723aa1c9108d6f70c63 2802 kind=1 arity=67
+leaf fn 0 "map?"
+leaf fn 1 "sun.nio.fs.UnixPath"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+leaf fn 5 "string?"
+leaf fn 6 "java.nio.file.Path/-normalize"
+leaf fn 7 "\x02:path"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "java.io.File"
+leaf fn 10 "java.lang.NullPointerException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "path is null"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.interop/class-name-of"
+leaf fn 16 " cannot be cast to class java.nio.file.Path"
+leaf fn 17 "str"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "java.nio.file.Files/opt-names"
+leaf fn 20 "APPEND"
+leaf fn 21 "contains?"
+leaf fn 22 "CREATE_NEW"
+leaf fn 23 "java.io.File/-hwrite"
+leaf fn 24 "java.nio.file.Files/fail"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted [:or :nil t0]] [:Counted t3] [:Get [:or :nil t0] [:key :path] t3] [:Get [:or :nil t0] [:key :vs-type] t6] [:Get t4 [:key :name] t5] [:Join [:or :nil t0] :string t9] [:Join [:tuple] t2 t10] [:Join t3 :string t7] [:Join t5 :string t8] [:Seqable t10 t4]] [:fn [[[:or :nil t0] t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.nio.file.Files/write-bytes" ["x" "bs" "opts"] [1 :let "q" [2 :call "java.nio.file.Files/path-str" [3 :var "x"]] [4 :let "r" [5 :call "java.io.File/-hwrite" [6 :var "q"] [7 :var "bs"] [8 :call "java.nio.file.Files/write-mode" [9 :var "opts"]]] [10 :if [11 :any "no-axiom ="] [12 :call "java.nio.file.Path/-as-path" [13 :var "x"]] [14 :call "java.nio.file.Files/fail" [15 :var "q"] [16 :var "r"]]]]]]
+cost none :callee 2
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

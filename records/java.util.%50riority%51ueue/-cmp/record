@@ -1,0 +1,18 @@
+vs-record 1
+name java.util.PriorityQueue/-cmp
+source src/java/util/PriorityQueue.vs
+span sha256:e445be9afbc8dc715674a9242fe81e8ccbf432b09083fa9d2a6cff9cbe7a4ed0 57
+module fn fn.wasm sha256:b9dab3df6fd738333133660b93fafda02a5d32f32c4f46a671a478b0b99e0920 1171 kind=1 arity=67
+leaf fn 0 "\x02:cmp"
+leaf fn 1 "get"
+leaf fn 2 "compare"
+leaf fn 3 "fn?"
+leaf fn 4 "true?"
+leaf fn 5 "false?"
+leaf fn 6 "vs.interop/invoke"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :cmp] [:or :nil [:fn [[t1 t1] t2]]]] [:Join :long t2 t3] [:Join :long t3 t4]] [:fn [[t0 t1 t1] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.PriorityQueue/-cmp" ["st" "a" "b"] [1 :call "java.util.AbstractCollection/-compare-with" [2 :any "no-axiom get"] [3 :var "a"] [4 :var "b"]]]
+cost none :any 2
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

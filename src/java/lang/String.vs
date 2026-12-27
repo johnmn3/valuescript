@@ -108,9 +108,19 @@
             (match-at? hay needle k) k
             :else (recur (- k 1))))))
 
+;; indexOf, startsWith and endsWith read the string itself, as charAt does (below): clojure.string/index-of, subs and
+;; count count UTF-16 units (B1). MEASURED before (K6, 2026-12-17): each built the vector of every unit of the string
 (defn indexOf*
-  ([s x] (index-of-units (units s) (needle-units x "str") 0))
-  ([s x from] (index-of-units (units s) (needle-units x "str") from)))
+  ([s x] (indexOf* s x 0))
+  ([s x from]
+   (let [p (cond (number? x) (str (char x))   ;; the text looked for: a string's, a char's, or an int code point's
+                 (char? x) (str x)
+                 :else (cs-arg! x "str"))
+         n (count s)
+         from (if (< from 0) 0 from)]
+     (if (> from n)
+       (if (= (count p) 0) n -1)
+       (let [k (clojure.string/index-of s p from)] (if (nil? k) -1 k))))))
 
 (defn lastIndexOf*
   ([s x] (let [us (units s)] (last-index-of-units us (needle-units x "str") (count us))))
@@ -119,31 +129,36 @@
 (defn starts-with?*
   ([s prefix] (starts-with?* s prefix 0))
   ([s prefix off]
-   (let [us (units s) ps (units (cs-arg! prefix "prefix"))]
-     (and (>= off 0) (<= (+ off (count ps)) (count us)) (match-at? us ps off)))))
+   (let [p (cs-arg! prefix "prefix") m (count p)]
+     (and (>= off 0) (<= (+ off m) (count s)) (= p (subs s off (+ off m)))))))
 
 (defn ends-with?*
   [s suffix]
-  (let [us (units s) ps (units (cs-arg! suffix "suffix"))]
-    (and (<= (count ps) (count us)) (match-at? us ps (- (count us) (count ps))))))
+  (let [p (cs-arg! suffix "suffix") m (count p) n (count s)]
+    (and (<= m n) (= p (subs s (- n m) n)))))
 
 ;; ── slicing ──────────────────────────────────────────────────────────────────────────────────────────
+;; charAt, substring, subSequence and length read the string itself: ValueScript's count, nth and subs already count
+;; UTF-16 units (program_runtime.vs B1: a 4-byte sequence two units, its surrogates; a lone surrogate held), so the
+;; units vector bought nothing. MEASURED before (K6, 2026-12-17, scratchpad rec45): each call built the vector of every
+;; unit of the string, 28.6 ms a (.subSequence s a b) of a 1,380-character string; instaparse's Segment reads its text
+;; through .subSequence and .charAt at every parse step
 (defn char-at
   "String.charAt: StringIndexOutOfBoundsException \"Index k out of bounds for length n\" (JDK 21)"
   [s k]
-  (let [us (units s) n (count us)]
+  (let [n (count s)]
     (if (or (< k 0) (>= k n))
       (sioobe! (str "Index " k " out of bounds for length " n))
-      (char (nth us k)))))
+      (nth s k))))
 
 (defn substring*
   "String.substring(begin) / (begin, end): StringIndexOutOfBoundsException \"begin b, end e, length n\""
-  ([s b] (substring* s b (count (units s))))
+  ([s b] (substring* s b (count s)))
   ([s b e]
-   (let [us (units s) n (count us)]
-     (cond (or (< b 0) (> b e) (> e n)) (sioobe! (str "begin " b ", end " e ", length " n))
-           (ascii? s us) (subs s b e)
-           :else (from-units (subvec us b e))))))
+   (let [n (count s)]
+     (if (or (< b 0) (> b e) (> e n))
+       (sioobe! (str "begin " b ", end " e ", length " n))
+       (subs s b e)))))
 
 (defn code-point-at
   [s k]
@@ -310,7 +325,7 @@
   {:super "java.lang.Object"
    :interfaces ["java.io.Serializable" "java.lang.Comparable" "java.lang.CharSequence"]
    :ctor new-string
-   :methods {"length"              (fn [this] (count (units this)))
+   :methods {"length"              (fn [this] (count this))
              "isEmpty"             (fn [this] (= this ""))
              "isBlank"             (fn [this] (every? c/whitespace-cp? (code-points (units this))))
              "charAt"              (fn [this k] (char-at this k))
@@ -320,7 +335,7 @@
              "subSequence"         (fn [this b e] (substring* this b e))
              "indexOf"             (fn ([this x] (indexOf* this x)) ([this x from] (indexOf* this x from)))
              "lastIndexOf"         (fn ([this x] (lastIndexOf* this x)) ([this x from] (lastIndexOf* this x from)))
-             "contains"            (fn [this x] (>= (index-of-units (units this) (units (cs-arg! x "s")) 0) 0))
+             "contains"            (fn [this x] (>= (indexOf* this (cs-arg! x "s") 0) 0))
              "startsWith"          (fn ([this p] (starts-with?* this p)) ([this p off] (starts-with?* this p off)))
              "endsWith"            (fn [this x] (ends-with?* this x))
              "equals"              (fn [this o] (and (string? o) (= this o)))

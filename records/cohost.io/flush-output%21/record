@@ -1,0 +1,54 @@
+vs-record 1
+name cohost.io/flush-output!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:90cccfd0eddf2c60630e959d01a6a5a6583fdf504ceb2a842c4afbdc744b4729 312
+module meta meta.wasm sha256:360f4ffb4edaae24cd15d4aba16ec3e3e047a9118e6a626269d4e520534af0b5 936 kind=0
+module fn fn.wasm sha256:fa383be6522cb29a5de4f0937fb23ec3f4753674f6ceffc2d3ab7e0f0b8801cb 1808 kind=1 arity=65
+leaf meta 0 "cohost.io/flush-output!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flush-output!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A file output stream writes its accumulated bytes, decoded as\x0a   UTF-8 text, through :spit. Other streams hold their bytes in\x0a   state; flushing them is a no-op."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01out"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:file"
+leaf fn 5 "\x02:bytes"
+leaf fn 6 "cohost.io/utf8-decode"
+leaf fn 7 "\x02:path"
+leaf fn 8 "cohost.adapter/installed"
+leaf fn 9 "lookup-value"
+leaf fn 10 "\x02:spit"
+leaf fn 11 "\x02:cohost.adapter/absent"
+leaf fn 12 "vs.core/prog--get--3"
+leaf fn 13 "identical?"
+leaf fn 14 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "contains?"
+leaf fn 19 "cohost: adapter provides no "
+leaf fn 20 "vs.core/rt-str2-door"
+leaf fn 21 "vs.core/prog--str--2"
+leaf fn 22 "\x02:capability"
+inline cohost.io/state-of
+inline cohost.io/write-file-text!
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :bytes] t1] [:Get t2 [:key :file] [:or :nil t3]] [:Get t3 [:key :path] t4]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/flush-output!" ["out"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

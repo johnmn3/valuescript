@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.shim/hash-map-kind?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f4a382a799fdd92169f813cc01b0dcb61165f5155588ac0000f41f29366289c2 473
+module meta meta.wasm sha256:55d9693e7625ce03bbfdd10aa0cfe3a6d7da42ee721ca13a8137bd86a2c0bdc6 979 kind=0
+module fn fn.wasm sha256:a539fc9a38ff630c23efe3808a3c2d53d0700e23c2eea5821b6cb5e485da3124 1396 kind=1 arity=65
+leaf meta 0 "cohost.shim/hash-map-kind?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash-map-kind?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "PersistentHashMap or PersistentArrayMap: the host's own type name when it\x0a   says (the JVM, jolt), else the JVM's threshold (an array map holds up to 8)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.interop/type-of"
+leaf fn 1 "str"
+leaf fn 2 "string?"
+leaf fn 3 "cohost.shim/h-index-of"
+leaf fn 4 "lookup-value"
+leaf fn 5 "PersistentHashMap"
+leaf fn 6 "vs.core/num-neg?"
+leaf fn 7 "PersistentArrayMap"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/hash-map-kind?" ["m"] [1 :let "t" [2 :any "no-axiom str"] [3 :if [4 :let "and__0" [5 :any "no-axiom string?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom not"] [9 :var "and__0"]]] [10 :const :other] [11 :if [12 :let "and__0'1" [13 :any "no-axiom string?"] [14 :if [15 :var "and__0'1"] [16 :any "no-axiom not"] [17 :var "and__0'1"]]] [18 :const :other] [19 :op ">" ["raw" "raw"] [20 :any "count-receiver"] [21 :const 8]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

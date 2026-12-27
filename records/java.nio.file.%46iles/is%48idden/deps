@@ -1,0 +1,6 @@
+clojure.string/starts-with?
+empty?
+java.nio.file.Files/path-str
+java.nio.file.Path/-names
+peek
+vs.macros/defn-core

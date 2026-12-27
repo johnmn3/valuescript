@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/transient
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c4477e502b71d1c1f01e09941440231ecfa22de63a8e7857231b8af424815915 676
+module meta meta.wasm sha256:6ac8bc47fa4d44043bfbfc151a683709d5bd548c3e3f359bb80b1bfd245ce90f 1429 kind=0
+module fn fn.wasm sha256:22bfa8e3e891ea1adec279d47f8e66101f6af296cbcb4783ccf1c680f588581e 512 kind=1 arity=65
+leaf meta 0 "cohost.core/transient"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transient"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a new, transient version of the collection, in constant time.\x0a\x0a  Transients support a parallel set of 'changing' operations, with similar names\x0a  followed by ! - assoc!, conj! etc. These do the same things as their persistent\x0a  counterparts except the return values are themselves transient.\x0a\x0a  Note in particular that transients are not designed to be bashed in-place. You\x0a  must capture and use the return value in the next call. In this way, they support\x0a  the same code structure as the functional persistent code they replace."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.1"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$asTransient"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/transient" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

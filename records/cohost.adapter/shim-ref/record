@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.adapter/shim-ref
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:237b67f95808c04190353ad93c63aa8f0185c18999ea8e771c72b37156ea0701 45
+module meta meta.wasm sha256:de061de71860689ac72625df08c4be689fbd68ee1c4049166713d7331c6aa582 706 kind=0
+module fn fn.wasm sha256:ce51f429df6198c25f093d566baaa51fc68f80466541972b472ee0ced2b1eb86 584 kind=1 arity=64
+leaf meta 0 "cohost.adapter/shim-ref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shim-ref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:shim-ref"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+type 1 [:fn [[] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/shim-ref" [] [1 :let "c__gdf594950356_0" [2 :any "no-axiom deref"] [3 :let "r__gdf594950356_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf594950356_0"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

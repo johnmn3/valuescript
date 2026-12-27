@@ -1,0 +1,13 @@
+vs-record 1
+name clo-642dfea9195b1665
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fc539a1807f7ad5d1ac60289d5c19d1c457d42daa5136bafa3229e294981dd7d 99
+module clo-642dfea9195b1665 clo-642dfea9195b1665.wasm sha256:fa8e0207de2731cdca37690d14e490a4380a2d057a65e397477284e8927af3d4 585 kind=1 cid=clo-642dfea9195b1665 capc=0 argc=2 arity=66
+leaf clo-642dfea9195b1665 0 "PUT"
+leaf clo-642dfea9195b1665 1 "str"
+leaf clo-642dfea9195b1665 2 "\x02:method"
+leaf clo-642dfea9195b1665 3 "vs.core/prog-h-ac-open"
+leaf clo-642dfea9195b1665 4 "\x02:publisher"
+leaf clo-642dfea9195b1665 5 "vs.core/prog-h-ac-last"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,62 @@
+vs-record 1
+name cohost.shim/-substring
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9c67417664326c05c42bf79ac3f740ed341bcdef384434e02d02df389f767205 458
+module meta meta.wasm sha256:75847c3b2e8a13a0383a3981a30bcc7d53d3f1f7301c92e1a4669f682b15f72b 490 kind=0
+module fn fn.wasm sha256:1e46fa5000c996454665f52da0f1040f18e0d96ba13156f8461e61682cf3779b 1830 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:5849bc3af39a128bcbe61c45127d3027eb4802977dd9110b046c28d72d97229c 1933 kind=1 arity=67
+leaf meta 0 "cohost.shim/-substring"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "string?"
+leaf fn 5 "cohost.shim/h-sb?"
+leaf fn 6 "lookup-value"
+leaf fn 7 "cohost.shim/h-sb-str"
+leaf fn 8 "\x01java.lang.ClassCastException"
+leaf fn 9 "class "
+leaf fn 10 "cohost.shim/class-of"
+leaf fn 11 " cannot be cast to class java.lang.String"
+leaf fn 12 "str"
+leaf fn 13 "vs.core/rt-count-raw"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/rt-text-subs2"
+leaf fn 18 "begin "
+leaf fn 19 ", end "
+leaf fn 20 ", length "
+leaf fn 21 "\x01java.lang.StringIndexOutOfBoundsException"
+leaf fn.1 0 "\x01java.lang.NullPointerException"
+leaf fn.1 1 ""
+leaf fn.1 2 "cohost.adapter/ex*"
+leaf fn.1 3 "throw-error"
+leaf fn.1 4 "string?"
+leaf fn.1 5 "cohost.shim/h-sb?"
+leaf fn.1 6 "lookup-value"
+leaf fn.1 7 "cohost.shim/h-sb-str"
+leaf fn.1 8 "\x01java.lang.ClassCastException"
+leaf fn.1 9 "class "
+leaf fn.1 10 "cohost.shim/class-of"
+leaf fn.1 11 " cannot be cast to class java.lang.String"
+leaf fn.1 12 "str"
+leaf fn.1 13 "vs.core/rt-count-raw"
+leaf fn.1 14 "vs.core/char-count"
+leaf fn.1 15 "vs.core/num-le"
+leaf fn.1 16 "vs.core/rt-lng-bits"
+leaf fn.1 17 "vs.core/rt-text-subs3"
+leaf fn.1 18 "begin "
+leaf fn.1 19 ", end "
+leaf fn.1 20 ", length "
+leaf fn.1 21 "\x01java.lang.StringIndexOutOfBoundsException"
+inline cohost.shim/as-string
+inline cohost.shim/sioobe
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Counted t0] [:Counted t1] [:Counted t2] [:Counted t3] [:Get t0 [:key :cohost/kind] [:or :nil t4]] [:Get t0 [:key :kind] t5] [:Get t0 [:key :supers] t2] [:Get t1 [:key :cohost/kind] [:or :nil t6]] [:Get t1 [:key :kind] t7] [:Get t1 [:key :supers] t3] [:Join :keyword t10 t11] [:Join :keyword t8 t9] [:Join [:or :nil [:seq t22]] [:or :nil [:seq t15]] t14] [:Join [:or :nil [:seq t23]] [:or :nil [:seq t18]] t17] [:Join [:or :nil t4] :nil t20] [:Join [:or :nil t6] :nil t21] [:Join t12 :nil t8] [:Join t13 :nil t10] [:Join t14 [:or :nil [:seq t15]] [:or :nil t16]] [:Join t17 [:or :nil [:seq t18]] [:or :nil t19]] [:Join t4 t5 t12] [:Join t6 t7 t13] [:Seqable t16 t15] [:Seqable t19 t18] [:Seqable t2 t22] [:Seqable t3 t23]] [:fn [[[:or :nil t0] :string] [:any [:no-summary "vs.core/rt-text-subs2"]]] [[[:or :nil t1] :string :string] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-substring" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

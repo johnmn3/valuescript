@@ -7,15 +7,38 @@
    the closing quote throws \"EOF while reading string\"." {:vs/lang true}
   (:require [vs.interop :as i]))
 
+;; VS's own reading stream (with-in-str's string reader, kind 5; System/in, kind 4): its text and its byte position
+;; (core.vs prog-h-read-line's), the UTF-8 sequence at the position decoded to its code point, the position moved past
+;; it; -1 at the end (System/in reads one more chunk first)
+(defn- stream-read [r0]
+  (let [r (vs.core/prog-h-reader r0)
+        stdin? (= (vs.core/rt-stream-kind r) 4)]
+    (loop [g 0]
+      (let [t (vs.core/prog-h-rd-text r)
+            p (vs.core/prog-h-rd-pos r)
+            n (vs.core/rt-strlen t)]
+        (if (< p n)
+          (let [b (vs.core/rt-str-byte-at t p)
+                k (cond (< b 128) 1 (< b 224) 2 (< b 240) 3 :else 4)
+                k (if (> (+ p k) n) (- n p) k)
+                c (loop [j 1 c (cond (= k 1) b (= k 2) (bit-and b 31) (= k 3) (bit-and b 15) :else (bit-and b 7))]
+                    (if (< j k)
+                      (recur (+ j 1) (+ (* c 64) (bit-and (vs.core/rt-str-byte-at t (+ p j)) 63)))
+                      c))]
+            (vs.core/rt-stream-set! r 2 (+ p k))
+            c)
+          (if (if stdin? (vs.core/prog-h-stdin-more r) false) (recur 0) -1))))))
+
 (defn- rch
   "Reader.read: the next char's code, -1 at the end. On THE DEFAULT CORE *in* under with-in-str is a cohost io reader (a
    map with :cohost/kind), whose Reader.read is cohost.shim/-read — the member a program's own (.read r) is rewritten to;
    this namespace is the language's and is not rewritten, so it asks for that member by name"
   [r]
-  (if (and (map? r) (contains? r :cohost/kind))
-    (let [v (resolve 'cohost.shim/-read)]
-      (if v ((deref v) r) (.read r)))
-    (.read r)))
+  (cond (vs.core/rt-stream? r) (stream-read r)
+        (and (map? r) (contains? r :cohost/kind))
+        (let [v (resolve 'cohost.shim/-read)]
+          (if v ((deref v) r) (.read r)))
+        :else (.read r)))
 
 (defn- eof! [] (throw (ex-info "EOF while reading string" {})))
 

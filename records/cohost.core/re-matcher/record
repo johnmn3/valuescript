@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.core/re-matcher
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:921898bfcf6684ea71fb15ca0daf379a57f491363fa6be90f39a2e7adec9561e 233
+module meta meta.wasm sha256:8a58d459d875e2303a5c63202e5bba59463bb2d48efe3cd14aa5916fb9d17764 974 kind=0
+module fn fn.wasm sha256:0db7d11dd31719b22e5ba9a59816e8d402c5fad0b529afb4221ba55310d49394 595 kind=1 arity=66
+leaf meta 0 "cohost.core/re-matcher"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01re-matcher"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01re"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns an instance of java.util.regex.Matcher, for use, e.g. in\x0a  re-find."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$matcher"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/cast$java_util_regex_Pattern"
+type 1 [:all [t0 t1] [] [:fn [[:nil t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/re-matcher" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

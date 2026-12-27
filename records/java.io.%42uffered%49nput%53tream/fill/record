@@ -1,0 +1,25 @@
+vs-record 1
+name java.io.BufferedInputStream/fill
+source src/java/io/BufferedInputStream.vs
+span sha256:c95bc61f2dd5bba34f6559a136cba47fc0d38b2e8700f24ee0297ca0b43c3c78 515
+module fn fn.wasm sha256:2b44895a3ebc4eca3e6983cb65ee0894049c2b253c624750852b8f81bbe3a17c 1012 kind=1 arity=65
+leaf fn 0 "\x02:in"
+leaf fn 1 "get"
+leaf fn 2 "\x02:size"
+leaf fn 3 "-readBytes"
+leaf fn 4 "vs.interop/invoke"
+leaf fn 5 "\x02:mk"
+leaf fn 6 "\x02:buf"
+leaf fn 7 "\x02:pos"
+leaf fn 8 "assoc"
+leaf fn 9 "subs"
+leaf fn 10 "count"
+leaf fn 11 "\x02:lim"
+leaf fn 12 "max"
+leaf fn 13 "bytes"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :max t1 t2 t3] [:Get [:or :nil t4] :keyword :keyword] [:Get [:or :nil t4] [:key :vs-type] t5] [:Get t0 [:key :buf] :string] [:Get t0 [:key :in] [:or :nil t4]] [:Get t0 [:key :lim] t1] [:Get t0 [:key :mk] :long] [:Get t0 [:key :size] t2]] [:fn [[t0] [:any [:arity "assoc" 5]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.BufferedInputStream/fill" ["s"] [1 :let "bs" [2 :call "java.io.InputStream/-read-bytes" [3 :any "no-axiom get"] [4 :any "no-axiom get"]] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :if [9 :any "no-axiom <"] [10 :any "no-axiom assoc"] [11 :let "kept" [12 :any "no-axiom subs"] [13 :if [14 :any "no-axiom >"] [15 :any "no-axiom assoc"] [16 :any "no-axiom assoc"]]]]]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

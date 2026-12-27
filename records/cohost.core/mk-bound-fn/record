@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/mk-bound-fn
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cb9b707a4e6f1237c179ec86723845d2ab07bddc06c2d2c0a92f96b1434b79c2 178
+module meta meta.wasm sha256:3da07984bc0626ba663c8e4c829478268cd8b5d70b3d92c1e75b7f6a000ca3ca 763 kind=0
+module fn fn.wasm sha256:2bcb76166c49b577a364af87ddc12cae0f212da7780bef6a097218fd56df0a37 602 kind=1 arity=67
+leaf meta 0 "cohost.core/mk-bound-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mk-bound-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sc"
+leaf meta 10 "\x01test"
+leaf meta 11 "\x01key"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:private"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-587294c04bbd86fc"
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 [:fn [[t1 :long] t2]] t3] [:fn [[t4] t2]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/mk-bound-fn" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

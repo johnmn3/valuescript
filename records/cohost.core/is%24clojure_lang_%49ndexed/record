@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_Indexed
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e3af2ab99e3ce72901361626a720ce82112d2ca5c6f93dd14407a6bd31a3a5ae 84
+module value value.wasm sha256:e7cf84c96bf68860bd9a6bd5a1ffb78697b930a74d61999f9195935eece3b8cb 531 kind=2
+module meta meta.wasm sha256:622587dbcd5dc40093efd640aad483a6c8e8e79e09a53d9ebb2d4833f7eb8d7e 500 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_Indexed"
+leaf value 1 "\x01clojure.lang.Indexed"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_Indexed"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_Indexed" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

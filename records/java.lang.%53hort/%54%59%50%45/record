@@ -1,0 +1,19 @@
+vs-record 1
+name java.lang.Short/TYPE
+source src/java/lang/Short.vs
+span sha256:22c679e24b901459b174614a5ff195fb6575111aa64faffc332b8be4e97cf77e 32
+module value value.wasm sha256:fa8275ea1ca48e50d2ba7e4dd019ac5b0b5bb2baee3d5f4ddb5990702c96990c 551 kind=2
+leaf value 0 "java.lang.Short/TYPE"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "java.lang.Class"
+leaf value 3 "\x02:name"
+leaf value 4 "short"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "vs.core/rt-def-set!"
+inline vs.interop/class-for
+type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.lang.Short/TYPE" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

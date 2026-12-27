@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/__form673
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7964a215afed6d73bc25b44434830a8a487856910b9155c6e1aa36bc5ef3fb75 1887
+module meta meta.wasm sha256:8ac7a0177a65bbcecd435f52ee3fb2bc34005e542bffb8523bdaf2096bde2c07 1550 kind=0
+leaf meta 0 "cohost.core/condp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01condp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pred"
+leaf meta 10 "\x01expr"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01clauses"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Takes a binary predicate, an expression, and a set of clauses.\x0a  Each clause can take the form of either:\x0a\x0a  test-expr result-expr\x0a\x0a  test-expr :>> result-fn\x0a\x0a  Note :>> is an ordinary keyword.\x0a\x0a  For each clause, (pred test-expr expr) is evaluated. If it returns\x0a  logical true, the clause is a match. If a binary clause matches, the\x0a  result-expr is returned, if a ternary clause matches, its result-fn,\x0a  which must be a unary function, is called with the result of the\x0a  predicate as its argument, the result of that call being the return\x0a  value of condp. A single default expression can follow the clauses,\x0a  and its value will be returned if no clause matches. If no default\x0a  expression is provided and no clause matches, an\x0a  IllegalArgumentException is thrown."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.0"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline cohost.core/gensym
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

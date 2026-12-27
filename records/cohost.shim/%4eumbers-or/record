@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/Numbers-or
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bcee0bb8300a1ac8f22a88f480c880204199f673cb96bacea2f8c110439db4bc 40
+module meta meta.wasm sha256:d0859a9b5d1b7b17e9aef20dbbdbd95c9711a4848ef4442b4bcc2f840df29208 490 kind=0
+module fn fn.wasm sha256:bda22f5400d2bec9b6bac5f2b2040a4532c4612c1e5584098d63dcb0099418d1 893 kind=1 arity=66
+leaf meta 0 "cohost.shim/Numbers-or"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+type 1 [:fn [[:long :long] :long]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Numbers-or" ["x" "y"] [1 :op "bit-or" ["raw" "raw"] [2 :var "x"] [3 :var "y"]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp s.1 152
+cost lp s.2 8
+cost lp s.3 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 152
+cost kept blocks 0
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,15 @@
+clojure.core/concat
+clojure.core/list
+clojure.core/merge
+clojure.core/seq
+cohost.core/aget
+cohost.core/apply
+cohost.core/class
+cohost.core/dot$getComponentType
+cohost.shim/Array-get
+cohost.shim/Reflector-prepRet
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/ex-message
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:429880a0c1d377c033adf894e103fb608d5a53e6285dd36b9692a72866748cd5 231
+module meta meta.wasm sha256:50a8f208c1f026d06ad3736bb0a7ba22bff231e6ce2afe5c3372178156424946 827 kind=0
+module fn fn.wasm sha256:b8b291eb27da65e449c05f6ab53a22f0f2d104be770d099d4789e899e7e05465 669 kind=1 arity=65
+leaf meta 0 "cohost.core/ex-message"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ex-message"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ex"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the message attached to ex if ex is a Throwable.\x0a  Otherwise returns nil."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.10"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/is$java_lang_Throwable"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/dot$getMessage"
+type 1 [:fn [[:nil] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/ex-message" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

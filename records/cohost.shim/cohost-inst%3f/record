@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.shim/cohost-inst?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b23c56a4122c940d5e954a561324a660c460a0915c26978a8f90fe1a2d5c9b73 275
+module meta meta.wasm sha256:c923325a92e0f54257f89a288f6964b1df7a6bc3e0b4c7466affc9dffd58ad96 1020 kind=0
+module fn fn.wasm sha256:7a210eaa4fd701cf7f0a8c2b7efe6ef4e3ddc4a23047f78082544cab161f2b85 427 kind=1 arity=65
+leaf meta 0 "cohost.shim/cohost-inst?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cohost-inst?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Is x a cohost type instance? On jank several of the host's own\x0a   predicates (coll?, associative?, sequential?, counted?, empty?) abort\x0a   the process on such an object, so the shim asks this first."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/cohost-inst?" ["x"] [1 :const :other]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

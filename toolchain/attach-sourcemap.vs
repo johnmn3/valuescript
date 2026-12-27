@@ -57,7 +57,11 @@
             [vs.toolchain.sourcemap :as sm]
             [vs.toolchain.records :as rec]
             [vs.toolchain.sha256 :as h]
-            [vs.file :as file]))
+            [vs.file :as file])
+  ;; a byte tool: the language's count and subs (byte-exact, constant-time on a string), not the default core's char
+  ;; walks. MEASURED before (K6, 2026-12-09 ~10:20 AM ET): a six-line program's map attach ran 26+ CPU-minutes in
+  ;; `records`, every field read a cohost.core/subs that counts the p.rec text's characters again
+  (:refer-clojure :exclude [count subs]))
 
 (defn- refuse [msg] (println (str "attach-sourcemap: " msg)) (System/exit 1))
 
@@ -69,7 +73,10 @@
   (let [s (try (file/read-file (str d "/p.rec")) (catch Exception e (refuse (str d "/p.rec: " (ex-message e)))))
         at (int-array 1)
         u (fn [] (let [p (aget at 0)] (aset at 0 (wasm/leb-end s p)) (wasm/uleb s p)))
-        bytes (fn [n] (let [p (aget at 0)] (aset at 0 (+ p n)) (subs s p (+ p n))))]
+        ;; a field read never past the text's end: Clojure's subs throws there (StringIndexOutOfBoundsException), and
+        ;; this tool runs on THE DEFAULT CORE. MEASURED before (K6, 2026-12-08 ~10 PM ET): vs-build.vs's map attach
+        ;; tripped "begin 102720, end 102740, length 102723" at p.rec's tail, which VS's own subs had clamped
+        bytes (fn [n] (let [p (aget at 0) e (min (count s) (+ p n))] (aset at 0 (+ p n)) (subs s (min p e) e)))]
     (loop [out []]
       (let [tag (u)]
         (cond

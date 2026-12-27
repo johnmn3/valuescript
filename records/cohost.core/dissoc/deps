@@ -1,0 +1,10 @@
+clojure.core/merge
+cohost.core/dissoc
+cohost.core/first
+cohost.core/next
+cohost.shim/RT-dissoc
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

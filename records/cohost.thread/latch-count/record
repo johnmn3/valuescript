@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.thread/latch-count
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b4b39c4ea7e0f6663202fdadd8f96c1e6cce1bb6befa19b4694fb23d0fa7eebb 34
+module meta meta.wasm sha256:e609812ac037a012ab840c19df91552c45590601ae92d61da5ee1ca60fb77858 726 kind=0
+module fn fn.wasm sha256:9d4d8b2e6f71240c332c71fe43ae16bf0e92dc659e4506ef986642fe00712deb 545 kind=1 arity=65
+leaf meta 0 "cohost.thread/latch-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01latch-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01l"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:count"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+type 1 [:all [t0 t1] [[:Get t0 [:key :count] [:atom t1]]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/latch-count" ["l"] [1 :any "no-axiom deref"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

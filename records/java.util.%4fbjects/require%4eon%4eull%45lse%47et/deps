@@ -1,0 +1,4 @@
+java.util.Objects/-call0
+java.util.Objects/requireNonNull
+nil?
+vs.macros/defn-core

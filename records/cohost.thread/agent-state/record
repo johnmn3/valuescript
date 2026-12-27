@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.thread/agent-state
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:2bde1315df6a39d616fdaa8028701c8ea39a52532237b3a4492e498896541606 101
+module meta meta.wasm sha256:2e66e88770d43feac2d030f16952694848bd11c23b0e7d7120ded237544f3f1c 833 kind=0
+module fn fn.wasm sha256:43ba50a05e00408680ac436d1780aa12f3dc557a1dee815917749d088db06f57 545 kind=1 arity=65
+leaf meta 0 "cohost.thread/agent-state"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agent-state"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An agent's current state: what deref of the agent reads."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ag"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+type 1 [:all [t0 t1] [[:Get t0 [:key :state] [:atom t1]]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/agent-state" ["ag"] [1 :any "no-axiom deref"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,39 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-call-task
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d4b1f9d886cb1ca57867c6aa7f65a014cb2a0f4f70f40c3c4296b8c8ee9a3216 600
+module fn fn.wasm sha256:fbfd1ff626639d282ce5d8549bb9a959cc80f3edf532f24674cb9de27f921a79 2367 kind=1 arity=65
+leaf fn 0 "fn?"
+leaf fn 1 "map?"
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 "#"
+leaf fn 4 "call"
+leaf fn 5 "str"
+leaf fn 6 "vs.interop/-methods"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "contains?"
+leaf fn 10 "get"
+leaf fn 11 "vs.interop/find-method*"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 17 "vs.interop/invoke"
+leaf fn 18 "run"
+leaf fn 19 "\x02:vs-type"
+leaf fn 20 "java.lang.NullPointerException"
+leaf fn 21 "\x02:message"
+leaf fn 22 "\x02:cause"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "throw-error"
+leaf fn 25 "class "
+leaf fn 26 " cannot be cast to class java.util.concurrent.Callable"
+leaf fn 27 "java.lang.ClassCastException"
+type 1 [:all [t0] [] [:fn [[[:fn [[] t0]]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.FutureTask/-call-task" ["task"] [1 :if [2 :any "no-axiom fn?"] [3 :any "op call"] [4 :if [5 :let "and__0" [6 :any "no-axiom map?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom not"] [10 :var "and__0"]]] [11 :call "vs.interop/invoke" [12 :var "task"] [13 :const :other]] [14 :if [15 :let "and__0'1" [16 :any "no-axiom map?"] [17 :if [18 :var "and__0'1"] [19 :any "no-axiom not"] [20 :var "and__0'1"]]] [21 :any "op do"] [22 :if [23 :any "no-axiom nil?"] [24 :call "vs.interop/throw!" [25 :const :other] [26 :const nil]] [27 :call "vs.interop/throw!" [28 :const :other] [29 :any "no-axiom str"]]]]]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

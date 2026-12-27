@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.core/__form323
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:522e7b9f2456a64b164b6103595050560bfbf54c40a14faeed9aa0c0659938a2 545
+module meta meta.wasm sha256:43b9d4e3de595a2a639e978d2f36803312a00dd5eb98dad1f44b3bdab983e933 1012 kind=0
+leaf meta 0 "cohost.core/and"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01and"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01next"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Evaluates exprs one at a time, from left to right. If a form\x0a  returns logical false (nil or false), and returns that value and\x0a  doesn't evaluate any of the other expressions, otherwise it returns\x0a  the value of the last expr. (and) returns true."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

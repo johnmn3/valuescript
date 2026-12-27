@@ -1,0 +1,73 @@
+vs-record 1
+name cohost.shim/-seq
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:320ac8305c8350b89d5d90869935392c61714dc4daab8494d9f940939dce558b 1053
+module meta meta.wasm sha256:acb9080ed08772001f25c31f7f7b9e072b4629cdf2da9b6c3edae401c08ddcd7 484 kind=0
+module fn fn.wasm sha256:853b7d6676ca7e5d80b4ad619c348fdda0eb64ae53d2155a88285f34034fcb7d 2131 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:a84ec559c138b2b5e0ff617a69b08fdf9d7b49a095c0112762c4721b02589f26 2583 kind=1 arity=66
+leaf meta 0 "cohost.shim/-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "\x01java.lang.ClassCastException"
+leaf fn 9 "class "
+leaf fn 10 "\x02:memory/kind"
+leaf fn 11 "\x02:vector"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "\x01clojure.lang.PersistentVector$TransientVector"
+leaf fn 14 "\x02:map"
+leaf fn 15 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
+leaf fn 16 "\x02:set"
+leaf fn 17 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
+leaf fn 18 "\x01clojure.lang.ITransientCollection"
+leaf fn 19 " cannot be cast to class clojure.lang.Seqable"
+leaf fn 20 "str"
+leaf fn 21 "cohost.adapter/ex*"
+leaf fn 22 "throw-error"
+leaf fn 23 "seq"
+leaf fn.1 0 "cohost.shim/h-sorted?"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "map?"
+leaf fn.1 3 "\x02:cohost.memory/transient"
+leaf fn.1 4 "\x02:cohost/kind"
+leaf fn.1 5 "vs.core/rt-get-door"
+leaf fn.1 6 "vs.core/prog--get--2"
+leaf fn.1 7 "identical?"
+leaf fn.1 8 "\x01java.lang.ClassCastException"
+leaf fn.1 9 "class "
+leaf fn.1 10 "\x02:memory/kind"
+leaf fn.1 11 "\x02:vector"
+leaf fn.1 12 "vs.core/num-equals"
+leaf fn.1 13 "\x01clojure.lang.PersistentVector$TransientVector"
+leaf fn.1 14 "\x02:map"
+leaf fn.1 15 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
+leaf fn.1 16 "\x02:set"
+leaf fn.1 17 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
+leaf fn.1 18 "\x01clojure.lang.ITransientCollection"
+leaf fn.1 19 " cannot be cast to class clojure.lang.Seqable"
+leaf fn.1 20 "str"
+leaf fn.1 21 "cohost.adapter/ex*"
+leaf fn.1 22 "throw-error"
+leaf fn.1 23 "seq"
+leaf fn.1 24 "cohost.memory/hosting"
+leaf fn.1 25 "deref"
+leaf fn.1 26 "\x02:value?"
+leaf fn.1 27 "boolean"
+leaf fn.1 28 "reverse"
+leaf fn.1 29 "rseq"
+inline cohost.memory/eve-backed?
+inline cohost.memory/transient-class-token
+inline cohost.shim/transient-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :cohost/kind] t4] [:Get t0 [:key :memory/kind] t5] [:Get t2 [:key :cohost/kind] t6] [:Get t2 [:key :memory/kind] t7] [:Seqable t0 t1] [:Seqable t2 t8]] [:fn [[t0] [:or :nil [:seq t1]]] [[t2 [:or :nil t3]] [:any [:no-summary "rseq"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-seq" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

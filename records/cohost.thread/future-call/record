@@ -1,0 +1,51 @@
+vs-record 1
+name cohost.thread/future-call
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:13435889de2515a6c1e55501606f97e0f872a095d7f3564a3ade204698e883e0 218
+module meta meta.wasm sha256:58c74eccd6f4710302226c613e6d6ec50a3452b45fceee89fa5d23d880be1f66 896 kind=0
+module fn fn.wasm sha256:f53185111c7f4023750cbbbcbf817b6abbdc60c346923cdb092c44e08ca2966a 1721 kind=1 arity=65
+leaf meta 0 "cohost.thread/future-call"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01future-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/future-call over the layer: run f on the send executor\x0a   with the caller's bindings conveyed; a future value."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.thread/send-executor"
+leaf fn 1 "cohost.adapter/installed"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:thread-bindings"
+leaf fn 5 "\x02:cohost.adapter/absent"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--3"
+leaf fn 8 "identical?"
+leaf fn 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "contains?"
+leaf fn 14 "cohost: adapter provides no "
+leaf fn 15 "vs.core/rt-str2-door"
+leaf fn 16 "vs.core/prog--str--2"
+leaf fn 17 "\x02:capability"
+leaf fn 18 "cohost.thread/capture-hook"
+leaf fn 19 "cohost.thread/conveyed"
+leaf fn 20 "cohost.thread/submit-future"
+inline cohost.thread/capture-bindings
+type 1 [:all [t0 t1] [[:Join [:fn [[] [:any :call-any]]] t0 [:fn [[] t1]]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/future-call" ["f"] [1 :call "cohost.thread/submit-future" [2 :call "cohost.thread/send-executor"] [3 :call "cohost.thread/conveyed" [4 :call "cohost.thread/capture-bindings"] [5 :var "f"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

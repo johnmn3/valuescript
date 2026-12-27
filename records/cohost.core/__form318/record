@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.core/__form318
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:08863d2fa746e99a1476a38aaa68aa6e75bf75ac9583584c9c93121f72b87023 514
+module meta meta.wasm sha256:e9a18468b816cb2afd5c6f5d2c253fdc5ca1321a48913fbf944cd1ace9d18e3b 889 kind=0
+leaf meta 0 "cohost.core/if-not"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01if-not"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01test"
+leaf meta 10 "\x01then"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01else"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Evaluates test. If logical false, evaluates and returns then expr, \x0a  otherwise else expr, if supplied, else nil."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

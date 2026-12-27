@@ -217,7 +217,7 @@
 
 (defn rename! "renames file a to b" [a b] (wasi/path-rename a b))
 
-(def provenance ["layout " "minter " "order "])
+(def provenance ["layout " "load " "minter " "of " "order "])
 
 (defn- line-end "the position of the newline ending the line at s, or the text's end" [t s]
   (let [e (find-str t "\n" s)] (if (< e 0) (count t) e)))
@@ -230,12 +230,11 @@
       (if (< i 0) out (recur (inc i) (conj out (inc i)))))))
 
 (defn record-digest
-  "sha256 of a `record` file's bytes with its provenance lines (layout, minter, order) left out: the lines between them
+  "sha256 of a `record` file's bytes with its provenance lines (layout, load, minter, of, order) left out: the lines between them
    kept as runs of the text, joined by a newline as bytes.split / join leaves them"
   [raw]
   (let [n (count raw)
-        starts (vec (sort (into (into (lines-starting raw "layout " "\nlayout ") (lines-starting raw "minter " "\nminter "))
-                                (lines-starting raw "order " "\norder "))))]
+        starts (vec (sort (mapcat (fn [k] (lines-starting raw k (str "\n" k))) provenance)))]
     (if (empty? starts)
       (sha raw)
       (let [runs (loop [ss starts from 0 out []]
@@ -330,6 +329,12 @@
         (if (>= start 0) (conj out (subs t start)) out)
         (let [c (vs.core/rt-str-byte-at t i)]
           (cond
+            ;; a run of letters, digits and `-./` starts a form or goes on in one, and says nothing else: walked by itself,
+            ;; past the tests below and the loop's state. MEASURED 2026-12-27, usermanager's 96 files: 789 -> 348 ms
+            (or (and (>= c 97) (<= c 122)) (and (>= c 45) (<= c 57)))
+            (recur (loop [j (inc i)]
+                     (if (and (< j n) (let [d (vs.core/rt-str-byte-at t j)] (or (and (>= d 97) (<= d 122)) (and (>= d 45) (<= d 57))))) (recur (inc j)) j))
+                   depth (if (< start 0) i start) out)
             (= c 59) (recur (let [j (find-str t "\n" i)] (if (< j 0) n j)) depth start out)
             (= c 34) (let [st (if (< start 0) i start) j (string-end t (inc i) n)]
                        (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
@@ -340,7 +345,7 @@
             (or (= c 41) (= c 93) (= c 125)) (if (and (= depth 1) (>= start 0))
                                                 (recur (inc i) 0 -1 (conj out (subs t start (inc i))))
                                                 (recur (inc i) (dec depth) start out))
-            (or (py-space? c) (= c 44)) (if (and (= depth 0) (>= start 0))
+            (or (= c 32) (= c 10) (= c 44) (py-space? c)) (if (and (= depth 0) (>= start 0))
                                           (recur (inc i) depth -1 (conj out (subs t start i)))
                                           (recur (inc i) depth start out))
             :else (recur (inc i) depth (if (< start 0) i start) out)))))))
@@ -462,8 +467,12 @@
                              [[] {}] (map-indexed vector forms))]
     (vec (keep (fn [nm] (let [ix (get seen nm)] (when (> (count ix) 1) [nm ix]))) order))))
 
-(defn ns-form "the first top-level form that starts `(ns ` after its whitespace (str.lstrip), or nil" [forms]
-  (first (filter (fn [f] (at? f (skip-spaces f 0) "(ns ")) forms)))
+(defn ns-form
+  "the first top-level form that starts `(ns` and whitespace after its whitespace (str.lstrip), or nil. Any whitespace:
+   MEASURED before (2026-12-19, usermanager's THE INCREMENTAL RUN): clojure.java.data and clojure.tools.macro write
+   `(ns` with the name on the next line, read as no ns form, and the whole harvest of the program's libraries was refused"
+  [forms]
+  (first (filter (fn [f] (let [p (skip-spaces f 0)] (and (at? f p "(ns") (> (ws-len f (+ p 3)) 0)))) forms)))
 
 ;; ── the partition ────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -500,13 +509,13 @@
 ;; `overflow throw`: THE OVERFLOW MODE a record was compiled under (type-system unit N; UN-one-number-system.md §2.4a) —
 ;; written only for a `--long-overflow throw` compile (vs.toolchain.records write, --overflow=throw), absent for the
 ;; default. It is a line of the record, not a provenance line, so record-digest and every stamp over it differ by mode.
-(def header-keys {"name" :name "source" :source "span" :span "link" :link "overflow" :overflow})
+(def header-keys {"name" :name "source" :source "span" :span "link" :link "overflow" :overflow "of" :of})
 
 (def header-lines [["name " "\nname " :name] ["source " "\nsource " :source] ["span " "\nspan " :span] ["link " "\nlink " :link]
-                   ["overflow " "\noverflow " :overflow]])
+                   ["overflow " "\noverflow " :overflow] ["of " "\nof " :of]])
 
 (defn read-record-header
-  "{name source span link overflow} of a record's text, from its header lines (the last line of a key wins; a value is
+  "{name source span link overflow of} of a record's text, from its header lines (the last line of a key wins; a value is
    the line's second space-separated field; :overflow nil for a record of the default mode). A record cut only at
    newlines is read at the keys' own lines"
   [raw]
@@ -516,18 +525,18 @@
                 r
                 (let [parts (split-on line 32) kw (get header-keys (first parts))]
                   (if (and (>= (count parts) 2) kw) (assoc r kw (second parts)) r))))
-            {:name nil :source nil :span nil :link nil :overflow nil} (line-breaks raw))
+            {:name nil :source nil :span nil :link nil :overflow nil :of nil} (line-breaks raw))
     (reduce (fn [r [k nk kw]]
               (let [ss (lines-starting raw k nk)]
                 (if (empty? ss)
                   r
                   (let [p (+ (peek ss) (count k)) e (line-end raw p) sp (find-str raw " " p)]
                     (assoc r kw (subs raw p (if (and (>= sp 0) (< sp e)) sp e)))))))
-            {:name nil :source nil :span nil :link nil :overflow nil} header-lines)))
+            {:name nil :source nil :span nil :link nil :overflow nil :of nil} header-lines)))
 
 (defn collect
-  "[names-in-order {name {:dir :record :record-sha :stamps}}] for every record under the namespaces (:stamps the
-   names in its built/ directory, nil when it has none)"
+  "[names-in-order {name {:dir :record :record-sha :stamps :value?}}] for every record under the namespaces (:stamps the
+   names in its built/ directory, nil when it has none; :value? — it has a value module, `kind=2`, code its load runs)"
   [root namespaces]
   (reduce (fn [acc ns]
             (let [nd (join root (esc ns))]
@@ -540,7 +549,8 @@
                               (let [raw (slurp rp) r (read-record-header raw) nm (:name r) bd (join d "built")]
                                 [(if (contains? infos nm) order (conj order nm))
                                  (assoc infos nm {:dir d :record r :record-sha (record-digest raw)
-                                                  :stamps (when (dir? bd) (list-dir bd))})]))))
+                                                  :stamps (when (dir? bd) (list-dir bd))
+                                                  :value? (>= (find-str raw " kind=2" 0) 0)})]))))
                         acc (sort-bytes (list-dir nd))))))
           [[] {}] namespaces))
 
@@ -560,6 +570,21 @@
             (rename! tmp key)
             dig))))))
 
+(defn- with-rest-arms
+  "a program's collected records with the rest arm of each function of several arities. `(defn f ([] …) ([a & r] …))` is two
+   records: f, and its rest arm `\\x01vaf` under a namespace of that spelling, with no stamps of its own; the arm is f's code, so it
+   carries f's. An arm with no f (a macro's: its record is the macro) is none of these. MEASURED before (2026-12-27, clout):
+   instaparse.combinators-source/ord stood fresh without its arm, so an edited launch installed it with the arm unresolved,
+   and clout.core/route-parser, which calls it as it loads, stayed nil: `No matching clause:`"
+  [root namespaces [order infos]]
+  (let [va (str (byte1 1) "va")
+        [names arms] (collect root (map (fn [n] (str va n)) namespaces))]
+    (reduce (fn [[order infos] nm]
+              (if-let [f (get infos (subs nm 3))]
+                [(conj order nm) (assoc infos nm (assoc (get arms nm) :stamps (:stamps f)))]
+                [order infos]))
+            [order infos] names)))
+
 (defn- stamp-parts
   "[dependency digest12] of a `built/` stamp's file name `<esc dep>@<digest12>`"
   [f]
@@ -576,19 +601,27 @@
    In passes, each a plain map: the records; every distinct stamp name parsed once; every distinct dependency's stamp
    digest once (the namespaces' own from their record digests, any other by stamp-digest); every source scanned once.
    mode: THE OVERFLOW MODE the set is read for, \"wrap\" (the default, and the five-argument call's) or \"throw\" — a
-   record compiled under the other mode (its `overflow ` line: header-keys) is stale, whatever its span and stamps"
+   record compiled under the other mode (its `overflow ` line: header-keys) is stale, whatever its span and stamps.
+   own?: the tree is a program's own (vs run): a drop-hc record is one of its definitions as any other is, not a member the
+   built-in core serves in its place, so there is no builtin; and a body with no span of its own (a protocol's method, a
+   lifted closure) stands while the form it came from does (its `of ` line), and a function's rest arm stands or falls with
+   the function (with-rest-arms). MEASURED before (2026-12-27): 393 records of the kept
+   programs were never fresh, so each launch of those compiled them again"
   ([root vsdir namespaces cache closure?] (partition-set root vsdir namespaces cache closure? "wrap"))
-  ([root vsdir namespaces cache closure? mode]
-  (let [[order infos] (collect root namespaces)
-        checked (remove (fn [n] (= (:link (:record (get infos n))) "drop-hc")) order)
-        builtin (set (filter (fn [n] (= (:link (:record (get infos n))) "drop-hc")) order))
+  ([root vsdir namespaces cache closure? mode] (partition-set root vsdir namespaces cache closure? mode false))
+  ([root vsdir namespaces cache closure? mode own?]
+  (let [[order infos] (cond->> (collect root namespaces) own? (with-rest-arms root namespaces))
+        builtin? (fn [n] (and (not own?) (= (:link (:record (get infos n))) "drop-hc")))
+        checked (remove builtin? order)
+        at-of (fn [r] (or (:span r) (when own? (or (:of r) "sha256:-"))))   ;; the form a record comes from
+        builtin (set (filter builtin? order))
         parts (reduce (fn [m n] (reduce (fn [m f] (if (contains? m f) m (assoc m f (stamp-parts f)))) m (:stamps (get infos n))))
                       {} order)
         own (into {} (keep (fn [n] (when-not (starts? n "vs.macros/") [n (subs (:record-sha (get infos n)) 0 12)])) order))
         memo (atom own)
         cur (reduce (fn [m [dep _]] (if (contains? m dep) m (assoc m dep (stamp-digest root dep memo)))) own (vals parts))
         sources (reduce (fn [m n] (let [r (:record (get infos n))]
-                                    (if (and (:span r) (not (contains? m (:source r))))
+                                    (if (and (at-of r) (not (contains? m (:source r))))
                                       (assoc m (:source r) (source-digests vsdir cache (:source r)))
                                       m)))
                         {} checked)
@@ -598,10 +631,10 @@
                      bad (when (not= (or (:overflow r) "wrap") mode)
                            (str "overflow " (or (:overflow r) "wrap") ": compiled under the other --long-overflow mode"))
                      bad (or bad
-                             (when (:span r)
+                             (when (at-of r)
                                (let [dig (get sources (:source r))]
                                  (cond (nil? dig) "source file gone"
-                                       (not (contains? dig (span-digest (:span r)))) "span not in source (source moved)"))))
+                                       (not (contains? dig (span-digest (at-of r)))) "span not in source (source moved)"))))
                      bad (or bad
                              (some (fn [f]
                                      (let [[dep d12] (get parts f) c (get cur dep)]
@@ -632,6 +665,18 @@
                             [] (order-defs root stale))]
     {:infos infos :order order :fresh fresh :stale stale :builtin (sort-bytes (vec builtin))
      :stale-files stale-files :why why})))
+
+(defn run-installs
+  "the names `vs run` may install ahead of a program\x27s source, of a partition p: the fresh fn definitions — not a
+   file\x27s top-level forms (`__form<n>`), and not a value definition (a record with a value module). An installed record
+   runs before the whole source, in the bundle\x27s order (dependencies as recorded, then names), so a value installed
+   there ran before what it needs: a defrecord before the protocol it implements, a `(def x (multi :k))` before the
+   defmethod. Each compiles from its source at its own place instead, as Clojure loads it; a fn definition\x27s load only
+   publishes it, whatever the order. MEASURED before (2026-12-22 ET, pair f5e58ef8e00f64db): usermanager stopped at
+   `RUN-TRIP form 9816 throw … swap: not an atom`, form 9816 clout.core/CompiledRoute, its protocol clout.core/Route
+   installed after it"
+  [p]
+  (vec (remove (fn [n] (or (>= (find-str n "/__form" 0) 0) (:value? (get (:infos p) n)))) (:fresh p))))
 
 ;; ── the caches ───────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -733,6 +778,24 @@
                (conj mapping (str (inc rid) "=" logical ":" base))
                (conj reqs ["eval" rid] ["load" (inc rid)]))))))
 
+(defn run-requests
+  "{:stream :mapping :reqs :insts} of a program's harvest (vs.main.run): steps in load order, [:inst bundle-file],
+   [:eval text], [:load file] (nothing of it is written) or [:file base ns-form logical], each file an `eval` of its ns form and
+   a `load`; then `emit` and `dump`. :insts the
+   requests that install past the first load (records write's `--inst=`)"
+  [steps]
+  (loop [ss steps rid 1 out [] mapping [] reqs [] insts []]
+    (if (empty? ss)
+      {:stream (b/join-bytes (conj out (request "emit" rid "") (request "dump" (inc rid) ""))) :mapping mapping
+       :reqs (conj reqs ["emit" rid] ["dump" (inc rid)]) :insts insts}
+      (let [[op base ns logical] (first ss)]
+        (if (= op :inst)
+          (recur (rest ss) (inc rid) (conj out (request "inst" rid base)) mapping (conj reqs ["inst" rid]) (if (seq mapping) (conj insts rid) insts))
+          (if (or (= op :eval) (= op :load))
+            (recur (rest ss) (inc rid) (conj out (request (name op) rid base)) mapping (conj reqs [(name op) rid]) insts)
+            (recur (rest ss) (+ rid 2) (conj out (request "eval" rid ns) (request "load" (inc rid) base))
+                   (conj mapping (str (inc rid) "=" logical ":" base)) (conj reqs ["eval" rid] ["load" (inc rid)]) insts)))))))
+
 (defn- ascii-lstrip "bytes.lstrip(): t past its leading ASCII whitespace" [t]
   (let [n (count t)
         i (loop [i 0] (if (and (< i n) (let [c (vs.core/rt-str-byte-at t i)] (or (= c 32) (<= 9 c 13)))) (recur (inc i)) i))]
@@ -807,7 +870,10 @@
                     (recur (inc i) acc (- bits 8) (b/put8 out p (bit-and (bit-shift-right acc (- bits 8)) 255)))
                     (recur (inc i) acc bits p)))))))))))
 
-(def ^:private term-tags {"stat" "S" "inst" "IE" "eval" "D" "load" "D" "quit" "D" "dump" "D"})
+;; emit ends on its D row as dump does. MEASURED before (2026-12-19 12:15 PM ET, THE INCREMENTAL RUN's harvest of
+;; usermanager's first 61 libraries): the session answered `D 124 231 …` to `emit 124` and exited 0, and answer-rows read
+;; the emit unanswered (`unanswered requests: ["emit" 124]`), so the harvest was refused and the run compiled whole
+(def ^:private term-tags {"stat" "S" "inst" "IE" "eval" "D" "load" "D" "quit" "D" "dump" "D" "emit" "D" "part" "D"})
 
 (defn- terminal?
   "does row end request [op rid]? (session-start.py Session.request: its first byte one of the op's terminal tags, its

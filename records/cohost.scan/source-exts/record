@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.scan/source-exts
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:a61cd5db2efb4fa60ad4d400bdbe16989e4caf6a67f8a6405026a15bd1fa656e 227
+module meta meta.wasm sha256:9459970a751ae1c507b565e13ae0a38586d8d1fc9092f6c67c427e69083c26c8 913 kind=0
+module fn fn.wasm sha256:07b93ed33378d36c426ada1aeddab16f4d053e11f2857b5647c0a9f3406f1c64 552 kind=1 arity=65
+leaf meta 0 "cohost.scan/source-exts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01source-exts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "ranking -> the extensions the loader boots, best first (a host-native key's\x0a   extension is the host's to load, see host-native-keys)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ranking"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.scan/key-exts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.scan/host-native-keys"
+leaf fn 3 "remove"
+leaf fn 4 "keep"
+leaf fn 5 "vec"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0] [:vec t1]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/source-exts" ["ranking"] [1 :any "no-axiom vec"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

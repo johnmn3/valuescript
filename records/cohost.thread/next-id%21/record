@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.thread/next-id!
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:23e5b3c98b364611c4ce6c75bc3ef1425e1e29f386ad5465b1a87c8a08a4a0f0 69
+module meta meta.wasm sha256:49866c0493c2eef4bc499996f4dfd0235f2200b430f92f459a382b5264d4f4e3 763 kind=0
+module fn fn.wasm sha256:0fc45699e22c99785eb94f8d4b9f6dc135fe81dc59c895e586c4a4d7002702fd 628 kind=1 arity=64
+leaf meta 0 "cohost.thread/next-id!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01next-id!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.thread/registry"
+leaf fn 1 "lookup-value"
+leaf fn 2 "update"
+leaf fn 3 "\x02:next-id"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "swap!"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+type 1 [:fn [[] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/next-id!" [] [1 :let "c__gdf1127380339_0" [2 :any "no-axiom swap!"] [3 :let "r__gdf1127380339_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1127380339_0"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

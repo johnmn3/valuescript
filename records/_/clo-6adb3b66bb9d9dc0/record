@@ -1,0 +1,13 @@
+vs-record 1
+name clo-6adb3b66bb9d9dc0
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-6adb3b66bb9d9dc0 clo-6adb3b66bb9d9dc0.wasm sha256:8b33ef2f9212632f9900474798afb1c6ca3d106763f1a943f4d6551d0e5b1e20 563 kind=1 cid=clo-6adb3b66bb9d9dc0 capc=0 argc=1 arity=65
+leaf clo-6adb3b66bb9d9dc0 0 "java.util.GregorianCalendar/-complete"
+leaf clo-6adb3b66bb9d9dc0 1 "\x02:millis"
+leaf clo-6adb3b66bb9d9dc0 2 "get"
+leaf clo-6adb3b66bb9d9dc0 3 "\x02:zone"
+leaf clo-6adb3b66bb9d9dc0 4 "vs.core/rt-vec-lit"
+leaf clo-6adb3b66bb9d9dc0 5 "hash"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

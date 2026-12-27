@@ -1,0 +1,63 @@
+vs-record 1
+name cohost.hosts.vs/strip-discards
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:2b646ee23a235815180fff1a02cce3d87c3bb7516d06149e6600427ea69ac44f 1045
+module meta meta.wasm sha256:ff4aec74942f1b6ed1109e3ae2d68bedd3cc81f3bd067c5cc2bae8aeb242b165 1190 kind=0
+module fn fn.wasm sha256:7223a32f0212f1dc598c433e1bc39277be3713c60249af872b7fccaaa0e62578 4018 kind=1 arity=65
+leaf meta 0 "cohost.hosts.vs/strip-discards"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01strip-discards"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "src without its #_ discards: ONE pass over the source as a vector of its characters (a vector's nth is O(1); a VS\x0a   string's nth, count and indexOf each walk the string, so a per-character or per-event walk of a 300 KB source over\x0a   the string is O(n^2) \xe2\x80\x94 MEASURED 2026-11-07, a 40 KB slice past 90 s either way), the segments between discards\x0a   cut from the original by index (core.clj holds two)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "transient"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "persistent!"
+leaf fn 7 "str"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/rt-text-subs3"
+leaf fn 10 "conj"
+leaf fn 11 "apply"
+leaf fn 12 "vs.core/rt-nth-door"
+leaf fn 13 "vs.core/prog--nth--2"
+leaf fn 14 "\x04\""
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "\x04\\"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "\x04;"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "\x04\x0a"
+leaf fn 22 "vs.core/num-not-equals"
+leaf fn 23 "\x04#"
+leaf fn 24 "\x04_"
+leaf fn 25 "\x04 "
+leaf fn 26 "\x04\x09"
+leaf fn 27 "\x04\x0d"
+leaf fn 28 "\x04,"
+leaf fn 29 "cohost.hosts.vs/vskip-form"
+leaf fn 30 "vs.core/rt-conj-door"
+leaf fn 31 "vs.core/prog--conj!--2"
+inline cohost.hosts.vs/vskip-string
+inline cohost.hosts.vs/vskip-ws
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/strip-discards" ["s"] [1 :let "cs" [2 :any "no-axiom vec"] [3 :let "n" [4 :op "count" ["any"] [5 :var "cs"]] [6 :loop [["i" [7 :const 0]] ["seg" [8 :const 0]] ["segs" [9 :op "vector" []]]] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :any "no-axiom apply"] [13 :let "c" [14 :let "r__gdf1650813865_0" [15 :any "no-axiom vs.core/rt-nth-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--nth--2"] [19 :var "r__gdf1650813865_0"]]] [20 :if [21 :any "no-axiom vs.core/num-equals"] [22 :recur [23 :call "cohost.hosts.vs/vskip-string" [24 :var "cs"] [25 :var "i"] [26 :var "n"]] [27 :var "seg"] [28 :var "segs"]] [29 :if [30 :any "no-axiom vs.core/num-equals"] [31 :recur [32 :loop [["j" [33 :var "i"]]] [34 :if [35 :let "and__0" [36 :op "<" ["raw" "raw"] [37 :var "j"] [38 :var "n"]] [39 :if [40 :var "and__0"] [41 :any "no-axiom vs.core/num-not-equals"] [42 :var "and__0"]]] [43 :recur [44 :op "inc" ["raw"] [45 :var "j"]]] [46 :var "j"]]] [47 :var "seg"] [48 :var "segs"]] [49 :if [50 :any "no-axiom vs.core/num-equals"] [51 :recur [52 :op "+" ["raw" "raw"] [53 :var "i"] [54 :const 2]] [55 :var "seg"] [56 :var "segs"]] [57 :if [58 :let "and__0'1" [59 :any "no-axiom vs.core/num-equals"] [60 :if [61 :var "and__0'1"] [62 :let "and__1" [63 :op "<" ["raw" "raw"] [64 :op "inc" ["raw"] [65 :var "i"]] [66 :var "n"]] [67 :if [68 :var "and__1"] [69 :any "no-axiom vs.core/num-equals"] [70 :var "and__1"]]] [71 :var "and__0'1"]]] [72 :let "e" [73 :call "cohost.hosts.vs/vskip-form" [74 :var "cs"] [75 :call "cohost.hosts.vs/vskip-ws" [76 :var "cs"] [77 :op "+" ["box" "box"] [78 :var "i"] [79 :const 2]] [80 :var "n"]] [81 :var "n"]] [82 :recur [83 :var "e"] [84 :var "e"] [85 :let "t__tdf1650813865_3" [86 :var "segs"] [87 :let "x__tdf1650813865_3" [88 :any "no-axiom vs.core/rt-text-subs3"] [89 :op "conj" ["any" "any"] [90 :var "t__tdf1650813865_3"] [91 :var "x__tdf1650813865_3"]]]]]] [92 :recur [93 :op "inc" ["raw"] [94 :var "i"]] [95 :var "seg"] [96 :var "segs"]]]]]]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

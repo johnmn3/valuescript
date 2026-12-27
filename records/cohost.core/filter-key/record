@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.core/filter-key
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9624e98ffdd9d0e2136ae5ba225b5244b2dd2d6bbbc2ddf74dd2cf825403885c 281
+module meta meta.wasm sha256:676f06f5cb6165335fa3822a65ec1341abfb1522643977076d2b8659d42c9b0f 785 kind=0
+module fn fn.wasm sha256:7983f72522d104b5bac1b5b79f2d80595183228bbebe87e3d0a0fdc5c5d732d6 1199 kind=1 arity=67
+leaf meta 0 "cohost.core/filter-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01filter-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:static"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01keyfn"
+leaf meta 12 "\x01pred"
+leaf meta 13 "\x01amap"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "cohost.core/seq"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.core/first"
+leaf fn 4 "cohost.core/dot$getKey"
+leaf fn 5 "cohost.core/dot$getValue"
+leaf fn 6 "cohost.core/assoc"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "cohost.core/next"
+inline cohost.core/key
+inline cohost.core/val
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil [:seq t6]] [:or :nil [:seq t0]] t4] [:Join t4 [:or :nil [:seq t0]] [:or :nil t5]] [:Seqable t3 t6] [:Seqable t5 t0]] [:fn [[[:fn [[[:or :nil t0]] t1]] [:fn [[t1] t2]] t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/filter-key" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

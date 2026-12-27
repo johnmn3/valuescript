@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.shim/-getPreferTable
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:af94a443feee88931433adde16fa28e67b570ce4c8493ef733f703477b392b23 109
+module meta meta.wasm sha256:8670507c3c3817070e58bb8d72be584b4a061621b8113e9a0f00e554be8de59c 495 kind=0
+module fn fn.wasm sha256:b8cde01dd3e832e91d13b57256dc0214a41576e22b75373da9c63b52b778e873 2076 kind=1 arity=65
+leaf meta 0 "cohost.shim/-getPreferTable"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-multifn-op"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/h-multifn?"
+leaf fn 3 "cohost.adapter/installed"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:multifn-op"
+leaf fn 6 "\x02:cohost.adapter/absent"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--3"
+leaf fn 9 "identical?"
+leaf fn 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "contains?"
+leaf fn 15 "cohost: adapter provides no "
+leaf fn 16 "vs.core/rt-str2-door"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "\x02:capability"
+leaf fn 19 "\x02:prefers"
+leaf fn 20 "cohost.shim/fn-meta?"
+leaf fn 21 "meta"
+leaf fn 22 "\x02:cohost.shim/multifn"
+leaf fn 23 "vs.core/prog--get--2"
+leaf fn 24 "cohost.shim/mf-states"
+inline cohost.adapter/multifn-op
+inline cohost.shim/host-mf?
+inline cohost.shim/mf-state
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getPreferTable" ["mf"] [1 :if [2 :call "cohost.shim/host-mf?" [3 :var "mf"]] [4 :call "cohost.adapter/multifn-op" [5 :var "mf"] [6 :const :other] [7 :op "vector" []]] [8 :let "c__gdf1839177554_0" [9 :any "no-axiom deref"] [10 :let "r__gdf1839177554_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf1839177554_0"]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

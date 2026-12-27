@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/new-StringBuilder
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cfc3c84e278e1de61893f726b542be4f5cc6c2c3efbf0a08f4e199079c7e97f5 355
+module meta meta.wasm sha256:e11f151dda862b81e75c507a57e756530291439e6d0a433b9dfa63003cde35fc 497 kind=0
+module fn fn.wasm sha256:5233cff3125a302583bc36fa688bc31bbadf3861cef151b9ab07ad0e4e21871d 491 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:6c8cc1a5f9d18dfa3fcffbaeee184a5e6850f13c00ab458655261bacbf091445 976 kind=1 arity=65
+leaf meta 0 "cohost.shim/new-StringBuilder"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-string-builder"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "number?"
+leaf fn.1 1 "cohost.shim/h-string-builder"
+leaf fn.1 2 "lookup-value"
+leaf fn.1 3 "\x01java.lang.NullPointerException"
+leaf fn.1 4 "Cannot invoke \"String.length()\" because \"str\" is null"
+leaf fn.1 5 "cohost.adapter/ex*"
+leaf fn.1 6 "throw-error"
+leaf fn.1 7 "cohost.shim/h-sb-append!"
+type 1 [:all [t0] [] [:fn [[] [:any :call-any]] [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/new-StringBuilder" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

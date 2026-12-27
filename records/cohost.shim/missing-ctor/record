@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/missing-ctor
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ac8588546c6e805f7f73df5a9f8ad5d807cbbaef7ba1587b4449bbddcdc2dfe2 56
+module meta meta.wasm sha256:c7de352b2b582c288651c5a826e94a2f3455ef3ac13c3bc97524919af191796b 724 kind=0
+module fn fn.wasm sha256:ffd64748212126747e53e58d0f08e683a1d42960571e1641b4dbec5a2d340f47 538 kind=1 arity=65
+leaf meta 0 "cohost.shim/missing-ctor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01missing-ctor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-c0cfd08bc27f1c28"
+leaf fn 1 "make-variadic-fn"
+type 1 [:all [t0 t1] [] [:fn [[t0] [:fn [[& t1] :none]]]]]
+cost v1 resources=blocks,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/missing-ctor" ["c"] [1 :fn []]]
+cost lp c.1 1
+cost lp s.1 136
+cost bound blocks 1
+cost bound sigma 136
+cost kept blocks 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

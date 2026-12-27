@@ -1,0 +1,74 @@
+vs-record 1
+name cohost.io/host-read-line!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:43009e20120b6c52f2f3b0769c2798321f47de00a19e6dae47149bb78aa61867 371
+module meta meta.wasm sha256:9979659638a7b268640667348e1e9c1db9cd9cddadde8b9f6dd2f735fb266644 785 kind=0
+module fn fn.wasm sha256:a119532a421f55e7e21fd93c253e787b314d63a9de1898068087a41860b406e2 3446 kind=1 arity=65
+leaf meta 0 "cohost.io/host-read-line!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-read-line!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:closed?"
+leaf fn 5 "\x01java.io.IOException"
+leaf fn 6 "Stream closed"
+leaf fn 7 "cohost.adapter/ex*"
+leaf fn 8 "throw-error"
+leaf fn 9 "assoc"
+leaf fn 10 "lookup-value"
+leaf fn 11 "seq?"
+leaf fn 12 "seq-to-map-for-destructuring"
+leaf fn 13 "\x02:text"
+leaf fn 14 "\x02:pos"
+leaf fn 15 "\x02:eof?"
+leaf fn 16 "\x02:handle"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "cohost.adapter/installed"
+leaf fn 20 "\x02:io-handles"
+leaf fn 21 "\x02:cohost.adapter/absent"
+leaf fn 22 "vs.core/prog--get--3"
+leaf fn 23 "identical?"
+leaf fn 24 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "ex-info"
+leaf fn 27 "contains?"
+leaf fn 28 "cohost: adapter provides no "
+leaf fn 29 "vs.core/rt-str2-door"
+leaf fn 30 "vs.core/prog--str--2"
+leaf fn 31 "\x02:capability"
+leaf fn 32 "\x02:read-line"
+leaf fn 33 ""
+leaf fn 34 "swap!"
+leaf fn 35 "\x0a"
+leaf fn 36 "vs.interop/java-str"
+leaf fn 37 "vs.core/rt-count-raw"
+leaf fn 38 "vs.core/rt-lng-bits"
+leaf fn 39 "vs.core/rt-text-subs3"
+leaf fn 40 "vs.core/rt-win-open"
+leaf fn 41 "vs.core/rt-win-q1"
+leaf fn 42 "vs.core/rt-win-q2"
+leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.io/host-fill!
+inline cohost.io/state-of
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t1] [:Counted t2] [:Get t0 [:key :state] [:atom t11]] [:Get t0 [:key :state] [:atom t12]] [:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :closed?] t4] [:Get t5 [:key :eof?] [:or :nil t6]] [:Get t5 [:key :handle] [:fn [[] t7]]] [:Get t5 [:key :pos] t10] [:Get t5 [:key :text] t2] [:Get t8 [:key :pos] t9] [:Get t8 [:key :text] t1] [:Join [:map :keyword t13] t12 t8] [:Join [:map :keyword t14] t11 t5] [:Seqable t11 [:tuple :keyword t14]] [:Seqable t12 [:tuple :keyword t13]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/host-read-line!" ["r"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

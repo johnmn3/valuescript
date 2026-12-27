@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/__form563
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:09919a0bada607b3ce0841d1e59de760723ee4e168e4dd9d1d476ee4b6d2a51a 1266
+module meta meta.wasm sha256:23205ac6f4fe07049d01a988c53b7a2854705eac13d53ea84b4dd20d0611a8c9 1042 kind=0
+leaf meta 0 "cohost.core/with-local-vars"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-local-vars"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name-vals-vec"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01body"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "varbinding=> symbol init-expr\x0a\x0a  Executes the exprs in a context in which the symbols are bound to\x0a  vars with per-thread bindings to the init-exprs.  The symbols refer\x0a  to the var objects themselves, and must be accessed with var-get and\x0a  var-set"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline cohost.core/meta
+inline cohost.core/repeat
+inline cohost.core/vector?
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

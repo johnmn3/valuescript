@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.core/if-let
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5e7052e19197c4f24d8c7c22455f7d4be8a9e9d1c6c8b3a530e6c6192c0eca31 1362
+order 1000000
+module fn fn.wasm sha256:1a32d24bf78ff461a816675da2bc71dc9f127ba4185609938b5a602b21e9ff33 744 kind=1 arity=68
+leaf fn 0 "\x01cohost.core\x00if-let"
+leaf fn 1 "list"
+leaf fn 2 "concat"
+leaf fn 3 "seq"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 :nil :nil] [:or :nil [:seq :string]]] [[:nil t2 [:fn [[:long] :string]] [:any :apply-unknown] :string & t3] [:or :nil [:seq :string]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/if-let" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,51 @@
+vs-record 1
+name cohost.core/list*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:dd122d1a115a6b6069dddf86af41a795f53755a82aa19cd7b5dc8c19ee7e7ab1 453
+module meta meta.wasm sha256:ec93a57c4477c838ef9528c85e9e4f109c265ae6c0366b61dfd9f161eadf9919 1091 kind=0
+module fn fn.wasm sha256:e37cb7ff05efc884203b8e06694b784d2b31bce790a13e8e207cc6f069dbe9d4 500 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:36b88d475ba275384092cc68f66e5de340a4171bf5759ae22a0d147bdf7148e4 530 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:b8e3adcf2d31f9806123353661677bcbcdb7fd451c65dbd719b262fa35b824b3 579 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:94e26a4fb7361da04907efa1392dec74f39eeab8d44e22142ecf040b9acc3fa4 746 kind=1 arity=68
+leaf meta 0 "cohost.core/list*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01list*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01args"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x01c"
+leaf meta 14 "\x01d"
+leaf meta 15 "\x01&"
+leaf meta 16 "\x01more"
+leaf meta 17 "list"
+leaf meta 18 "\x02:doc"
+leaf meta 19 "Creates a new seq containing the items prepended to the rest, the\x0a  last of which will be treated as a sequence."
+leaf meta 20 "\x02:added"
+leaf meta 21 "1.0"
+leaf meta 22 "\x02:static"
+leaf meta 23 "vs.core/rt-ds-lit"
+leaf meta 24 "vs.core/rt-ds-put"
+leaf meta 25 "vs.core/rt-kvmap-ds"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/seq"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.core/cons"
+leaf fn.1 1 "lookup-value"
+leaf fn.2 0 "cohost.core/cons"
+leaf fn.2 1 "lookup-value"
+leaf fn.3 0 "cohost.core/cons"
+leaf fn.3 1 "lookup-value"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Join :nil t19 t20] [:Join [:or :nil [:seq t21]] t22 t19] [:Join [:seq [:or :nil t18 t23]] :nil t22] [:Seqable [:or :nil t18] t21] [:Seqable t0 t1] [:Seqable t12 t13] [:Seqable t20 t23] [:Seqable t3 t4] [:Seqable t7 t8]] [:fn [[t0] [:or :nil [:seq t1]]] [[t2 t3] [:seq [:or t2 t4]]] [[t5 t6 t7] [:seq [:or t5 t6 t8]]] [[t9 t10 t11 t12] [:seq [:or t10 t11 t13 t9]]] [[t14 t15 t16 t17 & t18] [:seq [:any :union-width]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/list*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

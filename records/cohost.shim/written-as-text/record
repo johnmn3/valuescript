@@ -1,0 +1,82 @@
+vs-record 1
+name cohost.shim/written-as-text
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:09346590f550469e9e2017ce4d341ad5f1fb9b005260105d208d3352fc165088 649
+module meta meta.wasm sha256:a90176d6facfea1a1a02f0b2a81485009f465f1c1d291344daf819aa964eec6f 1011 kind=0
+module value value.wasm sha256:d88d72bac56675e8032774f61bd89b351f51db4a5013dd6824c1a27209c12995 522 kind=2
+module meta.1 meta.1.wasm sha256:0d8e8edee5de0a00d069c52ecbd0f5e99ce2fb0b06912f21b3b7843f0833b3de 696 kind=0
+module fn fn.wasm sha256:f9ee8f7ba7034cbfb0b0f72677b9acc17f18e97c6c20233c5ac75e20f8e433c2 4221 kind=1 arity=66
+leaf meta 0 "cohost.shim/written-as-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01written-as-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "What OutputStream.write / Writer.write appends: a String (or a slice of\x0a   one), a char array's chars, a byte array's bytes decoded as UTF-8, or one\x0a   int as its char."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01args"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf value 0 "cohost.shim/written-as-text"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.shim/written-as-text"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.shim"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01written-as-text"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "string?"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "cohost.shim/arr?"
+leaf fn 5 "lookup-value"
+leaf fn 6 "seq"
+leaf fn 7 "drop"
+leaf fn 8 "take"
+leaf fn 9 "\x02:chars"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/rt-same?"
+leaf fn 15 "vs.core/prog--nth--2"
+leaf fn 16 "cohost.shim/h-char?"
+leaf fn 17 "number?"
+leaf fn 18 "\x02:bytes"
+leaf fn 19 "identical?"
+leaf fn 20 "str"
+leaf fn 21 "cohost.shim/char-str"
+leaf fn 22 "make-fn-value"
+leaf fn 23 "map"
+leaf fn 24 "apply"
+leaf fn 25 "vec"
+leaf fn 26 "cohost.shim/Numbers-byte_array"
+leaf fn 27 "UTF-8"
+leaf fn 28 "cohost.shim/decode-bytes"
+leaf fn 29 "cohost.shim/RT-charCast"
+leaf fn 30 "vs.core/num-bnot"
+inline cohost.shim/array-kind
+inline cohost.shim/char-str
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:long t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/written-as-text" ["x" "args"] [1 :let "vec__0" [2 :var "args"] [3 :let "off" [4 :any "no-axiom clojure.core/nth"] [5 :let "len" [6 :any "no-axiom clojure.core/nth"] [7 :if [8 :any "no-axiom string?"] [9 :if [10 :var "off"] [11 :any "no-axiom vs.core/rt-text-subs3"] [12 :var "x"]] [13 :if [14 :let "callee__v" [15 :any "op var"] [16 :any "op call"]] [17 :let "xs" [18 :if [19 :var "off"] [20 :any "no-axiom take"] [21 :any "no-axiom seq"]] [22 :if [23 :op "identical?" ["any" "any"] [24 :const :other] [25 :call "cohost.shim/array-kind" [26 :var "x"]]] [27 :any "no-axiom apply"] [28 :let "v" [29 :any "no-axiom vec"] [30 :call "cohost.shim/decode-bytes" [31 :let "callee__v'1" [32 :any "op var"] [33 :any "op call"]] [34 :const 0] [35 :op "count" ["any"] [36 :var "v"]] [37 :const :other]]]]] [38 :if [39 :any "no-axiom number?"] [40 :call "cohost.shim/char-str" [41 :op "bit-and" ["box" "box"] [42 :var "x"] [43 :const 65535]]] [44 :any "no-axiom str"]]]]]]]]
+cost none :any 4
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

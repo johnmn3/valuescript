@@ -1,0 +1,14 @@
+vs-record 1
+name java.util.regex.Pattern/-meta
+source src/java/util/regex/Pattern.vs
+span sha256:aa7d4fc21521c5b6237fbe15084e3bcd4200b484f3954e195eb2d0c78ec3656b 29
+module value value.wasm sha256:11d82a1661a25549c668901bedcc183075f8d2e6e0945a14f2ba71d75c7c5cb9 485 kind=2
+leaf value 0 "java.util.regex.Pattern/-meta"
+leaf value 1 "\\.[]{}()*+?^$|"
+leaf value 2 "vs.core/rt-def-set!"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.regex.Pattern/-meta" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

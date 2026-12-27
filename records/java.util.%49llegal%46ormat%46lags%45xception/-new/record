@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.IllegalFormatFlagsException/-new
+source src/java/util/IllegalFormatFlagsException.vs
+span sha256:00dde83006683bec932ecd4eba8458109bcab481fd605ce164b844e6e2fd8a54 196
+module fn fn.wasm sha256:a0f9e8bf109e5bbe848c52602a7b629111033d091f41b22551c59ad0f7f78dd6 642 kind=1 arity=65
+leaf fn 0 "Flags = '"
+leaf fn 1 "'"
+leaf fn 2 "str"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.util.IllegalFormatFlagsException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "\x02:flags"
+leaf fn 9 "merge"
+type 1 [:all [t0 t1] [] [:fn [[:string] [:map t0 t1]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.IllegalFormatFlagsException/-new" ["f"] [1 :any "no-axiom merge"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

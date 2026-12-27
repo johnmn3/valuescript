@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/__form456
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f6a31ebce59ddd9e9ed1fd1dcc4b3ca501203e994a915c87f741bdeaf468cd38 499
+module meta meta.wasm sha256:e91c80710c6d10480bbaf79530bc3ded540021ad104efd4e45709f687f00bcca 907 kind=0
+leaf meta 0 "cohost.core/vswap!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vswap!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01vol"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01args"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Non-atomically swaps the value of the volatile as if:\x0a   (apply f current-value-of-vol args). Returns the value that\x0a   was swapped in."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.7"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline cohost.core/with-meta
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

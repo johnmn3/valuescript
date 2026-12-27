@@ -1,0 +1,8 @@
+get
+java.util.regex.Matcher/-pattern-text
+java.util.regex.Matcher/-st
+java.util.regex.Matcher/-whole
+nil?
+nth
+str
+vs.macros/defn-core

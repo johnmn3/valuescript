@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-getLargeUpdateCount
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f3d1dd9b708dfe9c6cc5bad76149b7ec60c6ab45d92915c1d9b2e323c8d78bef 103
+module value value.wasm sha256:4fc5ec6c0d6528a1cf9ba25932ee8d0fa322b4c9e7824b1c773e2996ef1fc7da 640 kind=2
+module meta meta.wasm sha256:054650bc5b077f9468913e1f1bfc9eac6c150a1ad472af9984b697b8528addc6 497 kind=0
+leaf value 0 "cohost.shim/-getLargeUpdateCount"
+leaf value 1 "getLargeUpdateCount"
+leaf value 2 "\x02:cohost.sql/statement"
+leaf value 3 "cohost.sql/update-count"
+leaf value 4 "make-fn-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getLargeUpdateCount"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getLargeUpdateCount" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

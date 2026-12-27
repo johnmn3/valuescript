@@ -1,0 +1,12 @@
++
+byte
+count
+java.io.OutputStream/-write-bytes
+java.io.Reader/-check-range
+java.nio.charset.Charset/-byte-string
+nil?
+number?
+subs
+vs.interop/throw!
+vs.macros/cond-core
+vs.macros/defn-core

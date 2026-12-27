@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/*print-length*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ec291e7f3c020fa8a128e95ebd9079688a2b27c9e6b3c430f031fbf674218e78 41
+module value value.wasm sha256:8f4328ed4de508b16af72e412d0d579014c6cc9e7f3a286d92653a55ed56ce1f 478 kind=2
+module meta meta.wasm sha256:1b76a9c1612701729992f105ab798316b6e5d92d3223971312fdbd1ca862ecf4 690 kind=0
+leaf value 0 "cohost.core/*print-length*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/*print-length*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*print-length*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :nil
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/*print-length*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/delayedExecutor
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:782385110a8194b9c9a6ba0a8f9635bad1eca4aecea85bc4c74c38973e300611 348
+module fn fn.wasm sha256:53eb54548936b0fc1c2576e5c2bf6153c496c268acbbdcfd7e4a499f69f36759 530 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:d823c692f07598dab502114c1e7e9752fc336c93bfddf7150acf900950259799 846 kind=1 arity=67
+leaf fn 0 "java.util.concurrent.CompletableFuture/delayedExecutor"
+leaf fn.1 0 "\x02:ms"
+leaf fn.1 1 "toMillis"
+leaf fn.1 2 "vs.interop/invoke"
+leaf fn.1 3 "\x02:executor"
+leaf fn.1 4 "vs.core/rt-kvmap-own"
+leaf fn.1 5 "\x02:vs-type"
+leaf fn.1 6 "java.util.concurrent.CompletableFuture$DelayedExecutor"
+leaf fn.1 7 "assoc"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t5] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t6]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[t2 [:or :nil t3] t4] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.CompletableFuture/delayedExecutor" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

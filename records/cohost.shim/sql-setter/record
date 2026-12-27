@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/sql-setter
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:383f0572694f8e82c012692bfd66b37ff9234e078a9a69ace26ac584afa353bc 77
+module meta meta.wasm sha256:d365051673502f463fe387a51781f8883a4dfc3387b7da2aea6e93991d8c88a0 779 kind=0
+module fn fn.wasm sha256:b84fc94b1b6a26e84158093f0c43d4c43d5d60f0e24eba185efb8cac33dd9da2 564 kind=1 arity=65
+leaf meta 0 "cohost.shim/sql-setter"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sql-setter"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.sql/statement"
+leaf fn 1 "cohost.sql/set-param!"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "cohost.shim/http-member"
+type 1 [:fn [[:string] [:fn [[:nil & :none] [:any :apply-unknown]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/sql-setter" ["m"] [1 :call "cohost.shim/http-member" [2 :var "m"] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

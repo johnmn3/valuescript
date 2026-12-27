@@ -83,14 +83,21 @@
   vs                                    start the REPL (the engine under vs/repl/); so do `vs -M -r` and `vs --repl`
   vs -Sdescribe                         print the shell's describe EDN — versions, config files, cache dirs,
                                         the artifact, the sister's load state — without booting anything
-  vs -M [-e '<form>' | -i <file.vs>]… [<file.vs> | -] [args…]
-                                        the clj grammar over the same machinery: the init forms and files
-                                        run in order (an -e form's last value prints, as `vs -e` prints),
-                                        then the script — or a script read from stdin for `-` — with its
-                                        args bound to *command-line-args*. With no script, -e forms run
-                                        and the shell exits; with neither, the REPL starts. Spellings the
-                                        deps resolver or the TeaVM sister own (-Sdeps, -Spath, -X, -T, -m,
-                                        --report, -J…) are refused by name, never silently swallowed
+  vs [clj-opt…] [-M | -X | -T | -A | -P …]   the Clojure CLI's calls, over the deps.edn of the working directory:
+                                        `vs` answers what `clojure` and `cohost` answer, argument for argument
+      vs -M[:aliases] [-i <file> | -e '<form>']… [-m <ns> | -r | <file> | -] [args…]
+                                        clojure.main: the init files and forms in order, then the namespace's
+                                        -main, the REPL, the script, or a script read from stdin
+      vs -X[:aliases] [a/fn] [k v]… [map]   a function called with a map of its arguments
+      vs -T[name | :aliases] a/fn [k v]…  a tool, installed by `vs -Ttools install-latest :lib <lib> :as <name>`;
+                                        `vs -Tnew create :template cohost/app :name acme/myapp` makes a project
+      vs -X:deps list | tree | aliases | find-versions | prep | mvn-pom | mvn-install | git-resolve-tags | help/doc
+      vs -A:aliases                     the REPL with the aliases' libraries
+      vs -P …                           resolves and fetches the libraries, runs nothing
+      -Sdeps EDN|file  -Spath  -Stree  -Scp CP  -Srepro  -Sforce  -Sverbose  -Sthreads N  -Strace  -Spom  -Jopt
+                                        as `clojure --help` says them; of -J, a -Dname=value is the program's property
+      vs :<target> …                    the call as cohost makes it on another host (:jvm, :cljs, :jolt, :lpy …):
+                                        given to the `clojure` or `cohost` on PATH; `:vs` is this one
   vs -h | --help | -?                   this text
   vs -V | --version                     the version
 Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb or option exits 2; every exit
@@ -167,6 +174,41 @@ program compiled and the libraries composed in front of it (docs/semantics.md, N
    "  vs src  app.vs config 2 :host                # :host value in config map"
    "  vs src! app.vs create-user 3 -- '[name contact]'"
    "  vs src! app.vs old-fn --remove"])
+
+(def clojure-main-lines
+  "clojure.main's own --help (1.12.1)."
+  ["Usage: java -cp clojure.jar clojure.main [init-opt*] [main-opt] [arg*]"
+   ""
+   "  With no options or args, runs an interactive Read-Eval-Print Loop"
+   ""
+   "  init options:"
+   "    -i, --init path     Load a file or resource"
+   "    -e, --eval string   Evaluate expressions in string; print non-nil values"
+   "    --report target     Report uncaught exception to \"file\" (default), \"stderr\","
+   "                        or \"none\", overrides System property clojure.main.report"
+   ""
+   "  main options:"
+   "    -m, --main ns-name  Call the -main function from a namespace with args"
+   "    -r, --repl          Run a repl"
+   "    path                Run a script from a file or resource"
+   "    -                   Run a script from standard input"
+   "    -h, -?, --help      Print this help message and exit"
+   ""
+   "  operation:"
+   ""
+   "    - Establishes thread-local bindings for commonly set!-able vars"
+   "    - Enters the user namespace"
+   "    - Binds *command-line-args* to a seq of strings containing command line"
+   "      args that appear after any main option"
+   "    - Runs all init options in order"
+   "    - Calls a -main function or runs a repl or script if requested"
+   ""
+   "  The init options may be repeated and mixed freely, but must appear before"
+   "  any main option. The appearance of any eval option before running a repl"
+   "  suppresses the usual repl greeting message: \"Clojure ~(clojure-version)\"."
+   ""
+   "  Paths may be absolute or relative in the filesystem or relative to"
+   "  classpath. Classpath-relative paths have prefix of @ or @/"])
 
 (def build-usage
   "toolchain/vs-build.vs's usage (its own and `vs build --help`'s, which vs.main answers without compiling the build)."

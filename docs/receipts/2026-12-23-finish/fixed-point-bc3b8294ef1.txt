@@ -1,0 +1,7 @@
+MINT-RECORDS: builder /home/user/fpclean/src/vs/kernel/wasm/valuescript.wasm sha256 149fe813939a… · 18 file(s) · jobs 4 · mode serial
+RECORDS-STAMPS: 75115 stamps over 31964 definitions
+RECORDS-CHECK-KERNEL: 3953 kernel-port records · layout kernel · minter 5cbb6b1ce857d283 40 7c781f158d7e89af 82 cfceda763b7e7369 3809 f04a6068f4169ec9 22
+RECORDS-CHECK: definitions 31964 · stale 0 · doubled 0 · layout value 25800 collection 3135 none 2211 · untagged 0 · unpriced 0 · minter cfceda763b7e7369 28011 · diverged cfceda763b7e7369/d7b48382e02f9223
+MINT-RECORDS-SERIAL: wall 1746.0s · tree at /home/user/fpwork/tree · session wall-sum 1387.3s
+FIXED-POINT-MINT: vs build mint exit 0 (its own check reads the provenance rule: a divergence is red there too)
+FIXED-POINT: defs 31964 · equal 31964 · disagree 0 · only-a 0 · only-b 0 (427bca2a7acd79af,49864fb6c9476cf4,53e611a8919c290b,5cbb6b1ce857d283,62c8c29c46a19627,664a40e8b47abd2a,75f1b14ad69faaa1,7c781f158d7e89af,84d843e7bb4b9a9b,922cda090fbd1fd1,a0388bd686e1352b,cfceda763b7e7369,d3831ba2b7643aee,d7b48382e02f9223,da57e7541ab9dac5,e08b72a305d97469,f04a6068f4169ec9,f5e58ef8e00f64db vs 427bca2a7acd79af,49864fb6c9476cf4,53e611a8919c290b,5cbb6b1ce857d283,62c8c29c46a19627,664a40e8b47abd2a,75f1b14ad69faaa1,7c781f158d7e89af,84d843e7bb4b9a9b,922cda090fbd1fd1,a0388bd686e1352b,cfceda763b7e7369,d3831ba2b7643aee,d7b48382e02f9223,da57e7541ab9dac5,e08b72a305d97469,f04a6068f4169ec9,f5e58ef8e00f64db)

@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.io/file-output-stream
+source vendor/cohost/src/cohost/io.cljc
+span sha256:17ee1a04f47ca27c6417c5516ce26ccd46affee280cee039671972a940ddcdaf 211
+module meta meta.wasm sha256:1019b1dbff8dec2f772ad6cd74d038d9cae36b62eb7bd824fc21af463b290f48 750 kind=0
+module fn fn.wasm sha256:e3021b18f67beff17bf2a562f48e74c72b2a4dab22fb08dfd0bf72cae22de10a 857 kind=1 arity=66
+leaf meta 0 "cohost.io/file-output-stream"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-output-stream"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01append?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.io/file-output-stream"
+leaf fn 1 "\x02:bytes"
+leaf fn 2 "\x02:closed?"
+leaf fn 3 "\x02:file"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "atom"
+leaf fn 6 "cohost.io/value"
+leaf fn 7 "identity"
+leaf fn 8 "clo-69c3128d03965852"
+leaf fn 9 "cohost.adapter/try-all"
+inline cohost.io/output-stream-over
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :path] t2]] [:fn [[t0 [:or :nil t1]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/file-output-stream" ["f" "append?"] [1 :let "v" [2 :call "cohost.io/output-stream-over" [3 :const :other] [4 :var "f"]] [5 :any "op do"]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

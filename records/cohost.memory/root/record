@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.memory/root
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:668b37f855bde5b25a8653aa0f437f062cafb6a057f9e5f0048096b6e284c201 83
+module meta meta.wasm sha256:64ae4ec1ccbeb30fa5ad4378d0ff5bdb6bd21016ae44c54c2c73d921f5395c26 804 kind=0
+module fn fn.wasm sha256:2546e6e9d8ce0b3e79f3f6fee93505bed67297a25cc3bd86e7c15cd79f8ec097 536 kind=1 arity=65
+leaf meta 0 "cohost.memory/root"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The Eve root an Eve-backed stand-in holds."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:memory/root"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+type 1 [:all [t0 t1] [[:Get t0 [:key :memory/root] t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.memory/root" ["x"] [1 :let "r__gdf282430917_0" [2 :any "no-axiom vs.core/rt-get-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--get--2"] [6 :var "r__gdf282430917_0"]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

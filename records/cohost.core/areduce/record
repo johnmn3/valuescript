@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.core/areduce
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2457cf219a7b4e596c26b6df3ea86cd105d88f6023920cddb38a466c321bb5d6 666
+order 1000000
+module fn fn.wasm sha256:e70caef38bd12ddeb7d56573d2d7a914a597fd540c408ae7519c3af83af5463c 1350 kind=1 arity=71
+leaf fn 0 "\x01clojure.core\x00let"
+leaf fn 1 "list"
+leaf fn 2 "vector"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x01a__f824732389_0__auto__"
+leaf fn 5 "\x01l__f824732389_1__auto__"
+leaf fn 6 "\x01cohost.core\x00alength"
+leaf fn 7 "concat"
+leaf fn 8 "seq"
+leaf fn 9 "apply"
+leaf fn 10 "\x01clojure.core\x00loop"
+leaf fn 11 "\x01if"
+leaf fn 12 "\x01cohost.core\x00<"
+leaf fn 13 "\x01recur"
+leaf fn 14 "\x01cohost.core\x00unchecked-inc-int"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string :string :long :long [:or :nil [:seq :string]]] [:or :nil [:seq :string]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/areduce" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

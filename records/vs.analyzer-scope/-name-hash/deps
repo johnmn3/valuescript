@@ -4,6 +4,7 @@
 <
 =
 bit-and
+bit-shift-right
 bit-xor
 vs.analyzer-scope/frame-count
 vs.analyzer-scope/frame-slot-int

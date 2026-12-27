@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.io/append-text!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:9e43870272e3d2dfabf006e5678389e1d294000dccf07c002cd703a6b146185c 630
+module meta meta.wasm sha256:886975a09c9324b94bdbdb6789d2075957f75bd65ada7a6a5f1ca940eed4e72c 1059 kind=0
+module fn fn.wasm sha256:eb8ddcbb3d5919369ee36bfb268026cf344882d934745b7ca519e6c2bf027f95 485 kind=1 arity=66
+leaf meta 0 "cohost.io/append-text!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01append-text!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Append t to writer w. On the JVM a StringWriter appends to the\x0a   StringBuilder in `under` with no helper call and no atom deref.\x0a   The tight .under/.append path is :clj-only: jank's analyzer rejects\x0a   an unconditioned StringBuilder member call at boot (kind WITH mini #58)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01w"
+leaf meta 12 "\x01t"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/append-text-slow!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get t0 [:key :cohost/kind] t9] [:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :closed?] t3] [:Get t2 [:key :handle] [:fn [[] t6]]] [:Get t2 [:key :out] t7] [:Get t4 [:key :closed?] t5] [:Get t7 [:key :state] [:atom t4]] [:Get t7 [:key :state] [:atom t8]] [:Join :nil t2 t10]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/append-text!" ["w" "t"] [1 :call "cohost.io/append-text-slow!" [2 :var "w"] [3 :var "t"]]]
+cost none :callee 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

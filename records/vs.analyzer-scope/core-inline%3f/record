@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer-scope/core-inline?
+source src/vs/analyzer_scope.vs
+span sha256:1afbd04671a4280d586f3b5bd917697ff21754c9c4325323233cd90cdc21e4a5 572
+module fn fn.wasm sha256:5311696a6362114c6f11e4a2624748c300317103bd19b277d8b8fb342a0635ff 2950 kind=1
+leaf fn 0 "vs.analyzer-scope/core-inlines"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer-scope/core-inlines-text"
+leaf fn 5 "vs.analyzer-scope/-FORM-SET-TK"
+leaf fn 6 "vs.analyzer-scope/frame-create"
+leaf fn 7 "subs"
+leaf fn 8 " "
+leaf fn 9 "vs.analyzer-scope/-nameset-add"
+leaf fn 10 "reset!"
+leaf fn 11 "vs.analyzer-scope/-name-hash"
+inline vs.analyzer-scope/-nameset-has?
+inline vs.analyzer-scope/-nameset-new
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer-scope/core-inline?" ["nm"] [1 :let "s" [2 :any "no-axiom deref"] [3 :let "s'1" [4 :if [5 :any "no-axiom ="] [6 :let "t" [7 :any "op var"] [8 :let "n" [9 :any "no-axiom string-length"] [10 :let "g" [11 :loop [["i" [12 :const 0]] ["from" [13 :const 0]] ["g'1" [14 :call "vs.analyzer-scope/-nameset-new" [15 :const 256]]]] [16 :if [17 :any "no-axiom >"] [18 :var "g'1"] [19 :if [20 :if [21 :any "no-axiom ="] [22 :const :other] [23 :any "no-axiom ="]] [24 :recur [25 :any "no-axiom +"] [26 :any "no-axiom +"] [27 :call "vs.analyzer-scope/-nameset-add" [28 :var "g'1"] [29 :any "no-axiom subs"]]] [30 :recur [31 :any "no-axiom +"] [32 :var "from"] [33 :var "g'1"]]]]] [34 :any "op do"]]]] [35 :var "s"]] [36 :call "vs.analyzer-scope/-nameset-has?" [37 :var "s'1"] [38 :var "nm"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

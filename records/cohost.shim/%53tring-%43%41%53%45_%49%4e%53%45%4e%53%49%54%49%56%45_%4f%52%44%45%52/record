@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/String-CASE_INSENSITIVE_ORDER
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7cb0926eb2fe7fb1e08557c5de0fa93969c3b2e43be28622c4b21fa990f57a15 127
+module meta meta.wasm sha256:2d8d85ac882c4a37cc17da9aa0fb094d62ee63235e6568d071850d9b3ca222fd 509 kind=0
+module fn fn.wasm sha256:d3d6356174edffd8236bfe5f6371d6af5534b672fd90e4a29002f95b6f2b9b04 730 kind=1 arity=66
+leaf meta 0 "cohost.shim/String-CASE_INSENSITIVE_ORDER"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "clo-c7817b9967261484"
+leaf fn 1 "cohost.shim/h-lower-case"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.shim/h-upper-case"
+leaf fn 4 "str"
+leaf fn 5 "compare"
+type 1 [:all [t0] [] [:fn [[t0 t0] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/String-CASE_INSENSITIVE_ORDER" ["a" "b"] [1 :let "f" [2 :fn []] [3 :any "no-axiom compare"]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

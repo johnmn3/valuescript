@@ -1,0 +1,19 @@
+vs-record 1
+name java.io.StringWriter/-new
+source src/java/io/StringWriter.vs
+span sha256:e262574e2ece4a90584a2f31408ca9a7038435e0804515da51e895352561b791 77
+module fn fn.wasm sha256:495910eadfeec48d8d0ed20fefdd5b83858b9ab4379c86b6d4fa07e6d193f45b 560 kind=1 arity=64
+leaf fn 0 "\x02:st"
+leaf fn 1 "\x02:parts"
+leaf fn 2 "zipmap"
+leaf fn 3 "atom"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.io.StringWriter"
+leaf fn 7 "assoc"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.StringWriter/-new" [] [1 :call "vs.interop/new-object" [2 :const :other] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

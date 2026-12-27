@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Double-isNaN
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:427664dcc9bcf4cbf2f0202ab9a710feb152f35b0e77a9130f6ae19a7f4083ad 43
+module meta meta.wasm sha256:7e3378da1ae7f4b0b43332c5db72d76001a7af8e0734c78de394d8cc630a32db 492 kind=0
+module fn fn.wasm sha256:3cb63f2ef02cec2e7cd5e3953550373fc7fa54e7342f8d35a3cb26cbeb7738cf 531 kind=1 arity=65
+leaf meta 0 "cohost.shim/Double-isNaN"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-nan?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/nn"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Double-isNaN" ["x"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

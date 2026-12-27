@@ -1,0 +1,32 @@
+vs-record 1
+name clojure.lang.LineNumberingPushbackReader/state
+source src/clojure/lang/LineNumberingPushbackReader.vs
+span sha256:483508a566d508bbd7651bcf428886d7f11b7580d55a7fcbf1c8abf8d0d7805e 132
+module fn fn.wasm sha256:b3df3a78ed58560cb4429b5e8b524317836b2e186bba590a1c7e18d72404a86b 986 kind=1 arity=66
+leaf fn 0 "java.io.LineNumberReader"
+leaf fn 1 "vs.interop/construct"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "size <= 0"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:in"
+leaf fn 10 "\x02:pb"
+leaf fn 11 "\x02:size"
+leaf fn 12 "\x02:closed"
+leaf fn 13 "vs.core/rt-ds-lit"
+leaf fn 14 "vs.core/rt-ds-put"
+leaf fn 15 "vs.core/rt-kvmap-ds"
+leaf fn 16 "\x02:at-start"
+leaf fn 17 "\x02:prev"
+leaf fn 18 "\x02:col"
+leaf fn 19 "zipmap"
+leaf fn 20 "merge"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1] [:map t2 t3]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.lang.LineNumberingPushbackReader/state" ["in" "size"] [1 :any "no-axiom merge"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_IDeref
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:871fe440aad505922420cf2d26e37eaaff4cf08578ea781573ca566fdaa5545f 82
+module value value.wasm sha256:6e75fc3d5f4f96176107276d9f8c0b90868959b22b3203c33b79b2ebe7831c91 529 kind=2
+module meta meta.wasm sha256:c855da171482a80d643f78b0b4b3755c7fc7a329b6119ca603bbc2730b78f460 499 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_IDeref"
+leaf value 1 "\x01clojure.lang.IDeref"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_IDeref"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_IDeref" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

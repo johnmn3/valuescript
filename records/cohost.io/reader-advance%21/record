@@ -1,0 +1,75 @@
+vs-record 1
+name cohost.io/reader-advance!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:72a20b7ad93269283f4ca7df925e906e23623f9c1a8f86981393306f123db75f 408
+module meta meta.wasm sha256:2eadd0d1f764326482a3ef34900b49dfc0ac33cbb1214c76c8747059ac118e6f 896 kind=0
+module fn fn.wasm sha256:5327f545f704a2312bd3702a6a6ff1461fd9dfa6f0e3abbaf0edbdd1393a38bd 5593 kind=1 arity=66
+leaf meta 0 "cohost.io/reader-advance!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reader-advance!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Move a reader n chars forward (pushback buffer drains first)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01n"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.io/pushback-reader"
+leaf fn 1 "vs.core/prog-h-vs-type"
+leaf fn 2 "cohost.io/FileValue"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "\x02:state"
+leaf fn 22 "deref"
+leaf fn 23 "\x02:buf"
+leaf fn 24 "vs.core/rt-count-raw"
+leaf fn 25 "vs.core/char-count"
+leaf fn 26 "vs.core/rt-win-open"
+leaf fn 27 "vs.core/rt-win-q1"
+leaf fn 28 "vs.core/rt-win-q2"
+leaf fn 29 "assoc"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "vs.core/rt-text-subs2"
+leaf fn 32 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 33 "\x02:under"
+leaf fn 34 "update"
+leaf fn 35 "\x02:pos"
+leaf fn 36 "vs.core/num-add"
+leaf fn 37 "swap!"
+leaf fn 38 "vs.core/num-min"
+leaf fn 39 "vs.core/num-gt"
+leaf fn 40 "vs.core/num-sub"
+inline cohost.io/is?
+inline cohost.io/state-of
+inline cohost.io/under-of
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t5]] [:Get t0 [:key :kind] t6] [:Get t0 [:key :state] [:atom t2]] [:Get t0 [:key :state] [:atom t7]] [:Get t0 [:key :under] t3] [:Get t2 [:key :buf] t1] [:Get t3 [:key :state] [:atom t4]] [:Join :keyword t8 t9] [:Join t10 t7 t12] [:Join t11 :nil t8] [:Join t4 :nil t10] [:Join t5 t6 t11]] [:fn [[t0 :keyword] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/reader-advance!" ["r" "n"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

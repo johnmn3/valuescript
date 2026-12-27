@@ -1,0 +1,14 @@
+vs-record 1
+name clo-6e6f3a476a20df4a
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
+module clo-6e6f3a476a20df4a clo-6e6f3a476a20df4a.wasm sha256:b5eccc401664ee6dd6fa8d316e2f56a5edf0fb77a282e0ff425845927b851f0b 1128 kind=1 cid=clo-6e6f3a476a20df4a capc=2 argc=2 arity=68
+leaf clo-6e6f3a476a20df4a 0 "cohost.core/is$clojure_lang_IDeref"
+leaf clo-6e6f3a476a20df4a 1 "lookup-value"
+leaf clo-6e6f3a476a20df4a 2 "cohost.core/dot$deref"
+leaf clo-6e6f3a476a20df4a 3 "cohost.core/dot$get"
+leaf clo-6e6f3a476a20df4a 4 "cohost.core/dot$reset"
+leaf clo-6e6f3a476a20df4a 5 "cohost.shim/Numbers-dec"
+leaf clo-6e6f3a476a20df4a 6 "cohost.core/pos?"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

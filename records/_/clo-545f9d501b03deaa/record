@@ -2,7 +2,7 @@ vs-record 1
 name clo-545f9d501b03deaa
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-module clo-545f9d501b03deaa clo-545f9d501b03deaa.wasm sha256:5310bf42f72fc279a9b1d20160d77454ad11a1fabf29f1e96f0b628a4d7c29f5 3944 kind=1 cid=clo-545f9d501b03deaa capc=0 argc=4 arity=68
+module clo-545f9d501b03deaa clo-545f9d501b03deaa.wasm sha256:7e623727a6214590c536d03564b209450f1b9789f3ddc6e941fec657365cee0f 4023 kind=1 cid=clo-545f9d501b03deaa capc=0 argc=4 arity=68
 leaf clo-545f9d501b03deaa 0 "\x02:state"
 leaf clo-545f9d501b03deaa 1 "get"
 leaf clo-545f9d501b03deaa 2 "deref"
@@ -43,4 +43,4 @@ leaf clo-545f9d501b03deaa 36 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-545f9d501b03deaa 37 "values-equal"
 leaf clo-545f9d501b03deaa 38 "java.util.AbstractMap/-put!"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-join
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:ed38d3649eb7dc25e3f5789d2169fbc48424ee00678716d69b3fe20d18993add 199
+module fn fn.wasm sha256:58d8194baf2567e138f1fd7008d7661affd74c8e8e1e4f460b14e7937631955c 1903 kind=1 arity=65
+leaf fn 0 "java.util.concurrent.CompletableFuture/-await!"
+leaf fn 1 "\x02:state"
+leaf fn 2 "get"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:error"
+leaf fn 5 "\x02:status"
+leaf fn 6 "\x02:done"
+leaf fn 7 "values-equal"
+leaf fn 8 "\x02:value"
+leaf fn 9 "map?"
+leaf fn 10 "java.util.concurrent.CancellationException"
+leaf fn 11 "vs.interop/instance-of?"
+leaf fn 12 "throw-error"
+leaf fn 13 "java.util.concurrent.CompletionException"
+leaf fn 14 "\x02:message"
+leaf fn 15 "string?"
+leaf fn 16 "vs.interop/class-name-of"
+leaf fn 17 "java.lang.NullPointerException"
+leaf fn 18 ""
+leaf fn 19 ": "
+leaf fn 20 "str"
+leaf fn 21 "\x02:vs-type"
+leaf fn 22 "\x02:cause"
+leaf fn 23 "vs.core/rt-kvmap-own"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get [:or :nil t3] [:key :message] t7] [:Get t0 [:key :state] [:atom t2]] [:Get t0 [:key :state] [:atom t5]] [:Get t2 [:key :error] [:or :nil t3]] [:Get t2 [:key :status] t4] [:Get t2 [:key :value] t1] [:Get t5 [:key :status] t6] [:Join [:or :nil t3] :nil t8] [:Join t7 t8 [:or :nil :string]]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.CompletableFuture/-join" ["cf"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

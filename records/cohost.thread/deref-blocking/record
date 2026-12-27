@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.thread/deref-blocking
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:e5514be7050c9683e9c7d435b2f0f254d89f84bb055854c8fad3916152b3c87d 170
+module meta meta.wasm sha256:d0e48a23925d9f54e5765aa537b7472e27c62cca662badfee7feedffb38a2c70 885 kind=0
+module fn fn.wasm sha256:467c053dfb09cc8764e1dc1d8e5e586dd9930a307a69f42734862c6ba519643c 455 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:48ea3a0e37f69a4845812128f86bd1551d18bbd5cfb8bf19ed4de4f0f623df56 521 kind=1 arity=67
+leaf meta 0 "cohost.thread/deref-blocking"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deref-blocking"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The shim's deref for layer futures and promises."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01timeout-ms"
+leaf meta 14 "\x01timeout-val"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.thread/deref-future"
+leaf fn.1 0 "cohost.thread/deref-future"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Get t0 [:key :bell] t14] [:Get t0 [:key :state] [:atom t6]] [:Get t2 [:key :bell] t15] [:Get t2 [:key :state] [:atom t8]] [:Get t6 [:key :error] t7] [:Get t6 [:key :status] t10] [:Get t6 [:key :value] t12] [:Get t8 [:key :error] t9] [:Get t8 [:key :status] t11] [:Get t8 [:key :value] t13] [:Join t12 :nil t1] [:Join t13 t4 t5]] [:fn [[t0] t1] [[t2 t3 t4] t5]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/deref-blocking" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

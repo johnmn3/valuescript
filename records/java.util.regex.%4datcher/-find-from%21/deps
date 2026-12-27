@@ -1,0 +1,15 @@
+<
+>
+assoc
+count
+get
+java.util.regex.Matcher/-find!
+java.util.regex.Matcher/-fresh
+java.util.regex.Matcher/-st
+java.util.regex.Matcher/-walk
+reset!
+subs
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

@@ -1,0 +1,50 @@
+vs-record 1
+name cohost.core/set
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0a19de99663b4f7583f4cfdc549ae60b5ce127d4afe89680534279d8e6b30cdc 330
+module meta meta.wasm sha256:b7d3b649ea39aed00bda5bf52214b8b558b4866afd244564b22fd7cb2a872a66 924 kind=0
+module fn fn.wasm sha256:ff50e27a09d8aa9ed7da153b7bc7fa63c1f2fb5f9e33b834bb467d0f49f2b346 1196 kind=1 arity=65
+leaf meta 0 "cohost.core/set"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a set of the distinct elements of coll."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/is$clojure_lang_IPersistentSet"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/dot$withMeta"
+leaf fn 3 "cohost.core/is$clojure_lang_IReduceInit"
+leaf fn 4 "cohost.core/dot$reduce"
+leaf fn 5 "cohost.core/conj!"
+leaf fn 6 "make-fn-value"
+leaf fn 7 "vs.core/rt-setof-own"
+leaf fn 8 "cohost.core/dot$asTransient"
+leaf fn 9 "cohost.core/dot$persistent"
+leaf fn 10 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 11 "cohost.core/reduce1"
+inline cohost.core/persistent!
+inline cohost.core/set?
+inline cohost.core/transient
+inline cohost.core/with-meta
+type 1 [:fn [[:nil] :none]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/set" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

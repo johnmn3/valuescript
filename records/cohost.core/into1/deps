@@ -1,0 +1,12 @@
+clojure.core/merge
+cohost.core/conj
+cohost.core/conj!
+cohost.core/is$clojure_lang_IEditableCollection
+cohost.core/persistent!
+cohost.core/reduce1
+cohost.core/transient
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.shim/charset-canonical
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:51401386c47eefbfb3b81dcf9ef75b0d9018251aa50aaa682cc0500c5f0d6766 246
+module meta meta.wasm sha256:ba4300068ea7caed4764f74c4edbeec83b98cd49719ffcc92d0ee173bda66dde 891 kind=0
+module fn fn.wasm sha256:f130ab97f71a59bf68e02f0158f537262fd23372d1f94df497e4145c3e79ce42 1085 kind=1 arity=65
+leaf meta 0 "cohost.shim/charset-canonical"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01charset-canonical"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The canonical name for a charset name or a Charset, or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "cohost.shim/charset-aliases"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.shim/h-lower-case"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/prog-h-vs-type"
+leaf fn 7 "cohost.shim/Charset"
+leaf fn 8 "vs.core/prog-h-type-key"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "\x02:name"
+inline cohost.shim/Charset?
+type 1 [:all [t0 t1] [[:Get t0 [:key :name] t1]] [:fn [[t0] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/charset-canonical" ["cs"] [1 :if [2 :any "no-axiom string?"] [3 :let "c__gdf1751096983_0" [4 :any "op var"] [5 :let "k__gdf1751096983_0" [6 :let "callee__v" [7 :any "op var"] [8 :any "op call"]] [9 :let "r__gdf1751096983_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1751096983_0"]]]]] [15 :if [16 :call "cohost.shim/Charset?" [17 :var "cs"]] [18 :let "c__gdf1751096983_1" [19 :any "op var"] [20 :let "k__gdf1751096983_1" [21 :let "callee__v'1" [22 :any "op var"] [23 :any "op call"]] [24 :let "r__gdf1751096983_1" [25 :any "no-axiom vs.core/rt-get-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :any "no-axiom vs.core/prog--get--2"] [29 :var "r__gdf1751096983_1"]]]]] [30 :const nil]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

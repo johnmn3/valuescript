@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.scan/rankings
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:4c5955f3321e332b989d411dbb670f80e0dc38edf20875368e7a9fca0b03072d 698
+module value value.wasm sha256:805b88fd9e985eb361f39524f8a8719027ce0e334c346422b9eded13638001f4 881 kind=2
+module meta meta.wasm sha256:2072360e11d1f2af22d091f5fd33654b7fbd65bce65618275220b12d549783a2 987 kind=0
+leaf value 0 "cohost.scan/rankings"
+leaf value 1 "\x02:clj"
+leaf value 2 "\x02:jolt"
+leaf value 3 "\x02:lpy"
+leaf value 4 "\x02:phel"
+leaf value 5 "\x02:cljs"
+leaf value 6 "\x02:cljw"
+leaf value 7 "\x02:clje"
+leaf value 8 "\x02:cljr"
+leaf value 9 "\x02:cljd"
+leaf value 10 "\x02:teavm"
+leaf value 11 "\x02:lg"
+leaf value 12 "\x02:jank"
+leaf value 13 "\x02:cljrs"
+leaf value 14 "\x02:squint"
+leaf value 15 "\x02:default"
+leaf value 16 "vs.core/rt-vec-lit"
+leaf value 17 "zipmap"
+leaf value 18 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.scan/rankings"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rankings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Every target's ranking of the reader-conditional keys, best first, by the\x0a   adapter's :name. Every target but jank ranks :clj, then :default: the\x0a   branch the JVM's Clojure takes. Jank ranks its own key first, so a\x0a   #?(:jank ...) arm -- the C++ passthrough's home -- is the branch taken\x0a   there, falling back to :clj."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+type 1 [:named {:clj [:tuple :keyword :keyword] :cljd [:tuple :keyword :keyword] :clje [:tuple :keyword :keyword] :cljr [:tuple :keyword :keyword] :cljrs [:tuple :keyword :keyword] :cljs [:tuple :keyword :keyword] :cljw [:tuple :keyword :keyword] :jank [:tuple :keyword :keyword :keyword] :jolt [:tuple :keyword :keyword] :lg [:tuple :keyword :keyword] :lpy [:tuple :keyword :keyword] :phel [:tuple :keyword :keyword] :squint [:tuple :keyword :keyword] :teavm [:tuple :keyword :keyword]}]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/rankings" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

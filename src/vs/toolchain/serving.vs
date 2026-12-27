@@ -179,7 +179,11 @@
   [vs-dir]
   (let [admitted (set (filter (fn [l] (and (> (count l) 0) (not= (c-at l 0) 35)))
                               (map strip (r/text-lines (r/read-bytes (str vs-dir "/toolchain/serving-names.txt"))))))
-        evesrc (set (filter (fn [l] (> (count l) 0)) (map strip (r/text-lines (r/read-bytes (str vs-dir "/toolchain/eve-closure.txt"))))))
+        lines-of (fn [f] (let [b (r/read-bytes (str vs-dir "/toolchain/" f))] (if (nil? b) [] (filter (fn [l] (> (count l) 0)) (map strip (r/text-lines b))))))
+        ;; K6: the cohost family is THE SESSION's — the builder pair links the corpus alone (records.vs linkstream-pair),
+        ;; so on a pair link (BYFORM_LINK_POLICY not redef) its records are no serving row either (serving-table.py, same)
+        evesrc (set (concat (lines-of "eve-closure.txt")
+                            (if (= (System/getenv "BYFORM_LINK_POLICY") "redef") [] (lines-of "cohost-closure.txt"))))
         root (str vs-dir "/records")
         sigs (atom {})
         sigs-of (fn [src]

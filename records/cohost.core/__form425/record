@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/__form425
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5e7052e19197c4f24d8c7c22455f7d4be8a9e9d1c6c8b3a530e6c6192c0eca31 1362
+module meta meta.wasm sha256:4dd760ffe01bc164ba872e93ad785faa1e9316b5c4013d63bba9dd546202d541 940 kind=0
+leaf meta 0 "cohost.core/if-let"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01if-let"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01then"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01else"
+leaf meta 13 "\x01&"
+leaf meta 14 "\x01oldform"
+leaf meta 15 "list"
+leaf meta 16 "\x02:doc"
+leaf meta 17 "bindings => binding-form test\x0a\x0a  If test is true, evaluates then with binding-form bound to the value of \x0a  test, if not, yields else"
+leaf meta 18 "\x02:added"
+leaf meta 19 "1.0"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline cohost.core/meta
+inline cohost.core/nil?
+inline cohost.core/vector?
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

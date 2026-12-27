@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.shim/core-PrintWriter-on
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8276e603ceeb38c708ccd9358a76ef795b3fe309011408da2684ca1f8052bda4 522
+module meta meta.wasm sha256:d8421f85abc427c5ea4270c455981c632b5b48bc2ce74922ae298248f6297655 1011 kind=0
+module fn fn.wasm sha256:38036a068ed941042876de50b9af08af8834faf3afe068c1830b53b14fc9b5ae 482 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:8f212e9e508a8161db2dd7d2393d9a6ebc8d03ccfeede23add337c07c133413f 507 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:6716a8ceea914c4f564f0f75e05f5450752b47e2c4b67aff90aaf153b452619c 768 kind=1 arity=67
+leaf meta 0 "cohost.shim/core-PrintWriter-on"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-PrintWriter-on"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/PrintWriter-on [flush-fn close-fn autoflush?]: flush-fn of\x0a   the text written since the last flush, at each flush; close-fn (when not\x0a   nil) at close. (autoflush? is the PrintWriter's println/printf/format\x0a   autoflush, which Clojure's printing never calls: its prn/println flush\x0a   by *flush-on-newline*.)"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/core-PrintWriter-on"
+leaf fn.1 0 "cohost.shim/core-PrintWriter-on"
+leaf fn.2 0 "\x02:cohost.io/sink"
+leaf fn.2 1 "\x02:sink"
+leaf fn.2 2 "\x02:close"
+leaf fn.2 3 "\x02:buf"
+leaf fn.2 4 "cohost.io/new-text-buf"
+leaf fn.2 5 "\x02:closed?"
+leaf fn.2 6 "vs.core/rt-ds-lit"
+leaf fn.2 7 "vs.core/rt-ds-put"
+leaf fn.2 8 "vs.core/rt-kvmap-ds"
+leaf fn.2 9 "atom"
+leaf fn.2 10 "cohost.io/value"
+inline cohost.io/sink-writer
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0] [:any :call-any]] [[t1 t2] [:any :call-any]] [[t3 t4 t5] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-PrintWriter-on" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

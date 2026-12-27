@@ -1,0 +1,12 @@
+assoc
+deref
+get
+java.io.InputStreamReader/-read-chars
+java.io.InputStreamReader/-read-text
+java.io.InputStreamReader/-ready
+java.io.Reader/-st
+java.nio.charset.Charset/-historical
+reset!
+vs.core/rt-kvmap-own
+vs.interop/invoke
+vs.macros/defn-core

@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/__form465
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3a847e2deb6607cef0ac93238e829ec234f66919f7e1487dc3274a2e49c47906 575
+module meta meta.wasm sha256:bd41453b8e2529c7aa04975e5ee362cbbd5bded2265b4715694acd1d67a50435 897 kind=0
+leaf meta 0 "cohost.core/dotimes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dotimes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01body"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "bindings => name n\x0a\x0a  Repeatedly executes body (presumably for side-effects) with name\x0a  bound to integers from 0 through n-1."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline cohost.core/second
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

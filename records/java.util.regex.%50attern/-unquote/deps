@@ -1,0 +1,15 @@
++
+<
+=
+>=
+clojure.string/index-of
+count
+java.util.regex.Matcher/-index-of
+java.util.regex.Pattern/-escape-text
+min
+nil?
+str
+subs
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

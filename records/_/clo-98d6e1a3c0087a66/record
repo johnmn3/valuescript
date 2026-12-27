@@ -1,0 +1,9 @@
+vs-record 1
+name clo-98d6e1a3c0087a66
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-98d6e1a3c0087a66 clo-98d6e1a3c0087a66.wasm sha256:5206b9f7e46fa0c06b2a1dbb5aee49f40a8d49d0034fa244c9ea4298b4fb4012 482 kind=1 cid=clo-98d6e1a3c0087a66 capc=0 argc=1 arity=65
+leaf clo-98d6e1a3c0087a66 0 "name"
+leaf clo-98d6e1a3c0087a66 1 "vs.core/prog-h-in-ns"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.core/__form434
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3d77b8598557fe14d020deacad026bac2ee757a3967ee0128aac3c52d11a07c2 504
+module meta meta.wasm sha256:6ab56cd34711d18a2b24499cc9b2d5bc377a130094efe8724c3a1ec49b72ddbd 999 kind=0
+leaf meta 0 "cohost.core/with-bindings"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01binding-map"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01body"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Takes a map of Var/value pairs. Installs for the given Vars the associated\x0a  values as thread-local bindings. Then executes body. Pops the installed\x0a  bindings after body was evaluated. Returns the value of body."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.1"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,12 @@
+cohost.shim/RT-charCast
+cohost.shim/jstatic
+cohost.shim/radix-digits
+vs.core/num-le
+vs.core/num-lt
+vs.core/prog--nth--2
+vs.core/prog-h-def-var!
+vs.core/rt-nth-door
+vs.core/rt-same?
+vs.core/rt-var-of
+vs.macros/and-core
+vs.macros/compare-core

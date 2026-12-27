@@ -1,0 +1,73 @@
+vs-record 1
+name cohost.shim/RT-toUrl
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8f5c848a92713a1c7469eeb458ad1faff439892f7722c68a7ecdaff9c4bac12b 313
+module meta meta.wasm sha256:42f4c0f5dbd42964d41fffae68429139c02158e354ceb728baff17837a63bc76 488 kind=0
+module fn fn.wasm sha256:bb45216118bd3aa8f9a5a14df307275f49037c04e22502690b79220b2cd95972 3907 kind=1 arity=65
+leaf meta 0 "cohost.shim/RT-toUrl"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:cohost.io/file"
+leaf fn 1 "vs.core/prog-h-vs-type"
+leaf fn 2 "cohost.io/FileValue"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "cohost.io/InputStreamValue"
+leaf fn 7 "cohost.io/BufferedInputStreamValue"
+leaf fn 8 "cohost.io/OutputStreamValue"
+leaf fn 9 "cohost.io/BufferedOutputStreamValue"
+leaf fn 10 "cohost.io/ReaderValue"
+leaf fn 11 "cohost.io/BufferedReaderValue"
+leaf fn 12 "cohost.io/WriterValue"
+leaf fn 13 "cohost.io/BufferedWriterValue"
+leaf fn 14 "cohost.io/ServerSocketValue"
+leaf fn 15 "cohost.io/SocketValue"
+leaf fn 16 "\x02:cohost/kind"
+leaf fn 17 "vs.core/rt-get-door"
+leaf fn 18 "vs.core/prog--get--2"
+leaf fn 19 "\x02:kind"
+leaf fn 20 "\x02:path"
+leaf fn 21 "file:"
+leaf fn 22 "vs.core/rt-count-raw"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "\x04/"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "vs.core/rt-nth-door"
+leaf fn 27 "vs.core/prog--nth--2"
+leaf fn 28 "vs.core/num-not-equals"
+leaf fn 29 "/"
+leaf fn 30 ""
+leaf fn 31 "str"
+leaf fn 32 "cohost.http/new-url"
+leaf fn 33 "string?"
+leaf fn 34 "clo-ecf72fa71e7c335b"
+leaf fn 35 "clo-5aa7eecbd99b26d7"
+leaf fn 36 "cohost.adapter/try-all"
+leaf fn 37 "\x02:static"
+leaf fn 38 "\x01clojure.lang.RT"
+leaf fn 39 "\x01toUrl"
+leaf fn 40 "vs.core/rt-vec-lit"
+leaf fn 41 "cohost.shim/runtime-misses"
+leaf fn 42 "update"
+leaf fn 43 "vs.core/num-inc"
+leaf fn 44 "fnil"
+leaf fn 45 "vs.core/prog-h-state-swap-plain4"
+leaf fn 46 "cohost.shim: no shim for "
+leaf fn 47 "pr-str"
+leaf fn 48 "vs.core/rt-str2-door"
+leaf fn 49 "vs.core/prog--str--2"
+leaf fn 50 "\x02:cohost/missing"
+leaf fn 51 "vs.core/rt-kvmap-own"
+leaf fn 52 "ex-info"
+leaf fn 53 "throw-error"
+inline cohost.io/file-path
+inline cohost.io/is?
+inline cohost.shim/file-url-string
+inline cohost.shim/miss!
+type 1 [:fn [[[:or :nil :string]] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/RT-toUrl" ["x"] [1 :if [2 :call "cohost.io/is?" [3 :const :other] [4 :var "x"]] [5 :call "cohost.http/new-url" [6 :call "cohost.shim/file-url-string" [7 :call "cohost.io/file-path" [8 :var "x"]]]] [9 :if [10 :any "no-axiom string?"] [11 :call "cohost.adapter/try-all" [12 :fn []] [13 :fn []]] [14 :call "cohost.shim/miss!" [15 :any "vector-items"]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

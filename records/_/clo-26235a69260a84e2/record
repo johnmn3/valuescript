@@ -1,0 +1,21 @@
+vs-record 1
+name clo-26235a69260a84e2
+source src/java/util/TreeMap.vs
+span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
+module clo-26235a69260a84e2 clo-26235a69260a84e2.wasm sha256:fdb576a03699d60113db5ede3be3d213e2b3d9a90cbbd0d61a031ae307abfaf8 737 kind=1 cid=clo-26235a69260a84e2 capc=0 argc=1 arity=65
+leaf clo-26235a69260a84e2 0 "\x02:state"
+leaf clo-26235a69260a84e2 1 "get"
+leaf clo-26235a69260a84e2 2 "deref"
+leaf clo-26235a69260a84e2 3 "\x02:cmp"
+leaf clo-26235a69260a84e2 4 "java.util.TreeMap/-reverse-cmp"
+leaf clo-26235a69260a84e2 5 "\x02:es"
+leaf clo-26235a69260a84e2 6 "reverse"
+leaf clo-26235a69260a84e2 7 "\x02:sorted"
+leaf clo-26235a69260a84e2 8 "vec"
+leaf clo-26235a69260a84e2 9 "vs.core/rt-kvmap-own"
+leaf clo-26235a69260a84e2 10 "atom"
+leaf clo-26235a69260a84e2 11 "\x02:vs-type"
+leaf clo-26235a69260a84e2 12 "java.util.TreeMap"
+leaf clo-26235a69260a84e2 13 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

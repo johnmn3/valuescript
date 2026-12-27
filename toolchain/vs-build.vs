@@ -265,12 +265,23 @@
 
 (defn- sha-file [p] (sha/hex (file/read-file p)))
 
+(def ^:private tool-core
+  "TOOL-CORE: the environment every tool this build compiles runs its compile under (session-start, kernel-encode,
+   wat-port in both legs, kernel-records, the kernel-wasm leg's tools, tool!, speed-probe). A tool is the language's program (src/vs/main/build.vs
+   vs-tool-src): it compiles on VS_CORE=vs whatever core the caller's programs run on. MEASURED before (2026-12-11
+   12:28-12:53 PM ET, this box, the K6 tree with VS_CORE unset): session-start compiled on the default core was a
+   30.2 MB module whose native build exited 73 (gcc's cc1 OOM-killed on the giant invoke/d1), so the build failed at
+   'session-start did not compile'"
+  {"VS_CORE" "vs"})
+
 (defn- tool-key
   "the key a build tool compiled into the work dir stands under: the builder that compiled it, its entry source and
    every .vs source of src/vs/toolchain — the build's own rules (the record writer, the check, the bundle, the session)"
   [tree entry minter]
   (let [td (str tree "/src/vs/toolchain")]
-    (sha/hex (str minter "\n" entry " " (sha-file (str tree "/" entry)) "\n"
+    ;; "core=vs": a build tool compiles on the language's core (TOOL-CORE below), so a tool another core compiled is
+    ;; never kept under its key
+    (sha/hex (str minter "\n" entry " " (sha-file (str tree "/" entry)) "\ncore=vs\n"
                   (apply str (map (fn [f] (str f " " (sha-file (str td "/" f)) "\n"))
                                   (filter (fn [f] (and (> (count f) 3) (= (subs f (- (count f) 3)) ".vs")))
                                           (mp/list-dir td))))))))
@@ -776,8 +787,8 @@
 
       (and (not (> (mp/file-size (at (str d "/wat-port.wasm"))) 0))
            (not= 0 (run-log! [(str tree "/bin/vs") "compile" "src/vs/kernel/wasm/wat-port.vs" "-o" (at (str d "/wat-port.wasm"))]
-                             {:cwd tree :env {"VALUESCRIPT_PATH" (str pair "/valuescript.wasm")
-                                              "VALUESCRIPT_CORE_PATH" (str pair "/valuescript-core.wasm")}}
+                             {:cwd tree :env (merge tool-core {"VALUESCRIPT_PATH" (str pair "/valuescript.wasm")
+                                                              "VALUESCRIPT_CORE_PATH" (str pair "/valuescript-core.wasm")})}
                              (at (str d "/compile-wat-port.log")))))
       [1 (str "kernel-census: wat-port.vs did not compile (" (at (str d "/compile-wat-port.log")) ")")]
 
@@ -929,7 +940,7 @@
   (if (and (> (mp/file-size out) 0) (> (mp/file-size (str out ".key")) 0)
            (= key (try (file/read-file (str out ".key")) (catch Exception _ nil))))
     0
-    (let [rc (run-log! [(str tree "/bin/vs") "compile" entry "-o" out] (if env {:cwd tree :env env} {:cwd tree}) log)]
+    (let [rc (run-log! [(str tree "/bin/vs") "compile" entry "-o" out] {:cwd tree :env (merge tool-core env)} log)]
       (when (= rc 0) (file/write-file (str out ".key") key))
       rc)))
 
@@ -1008,7 +1019,7 @@
                       ;; 2026-12-08, vs.toolchain.records/kernel-records' 8, direct and by apply); the tool compiles whole
                       [rrc rtext] (when (= prc 0)
                                     (let [krw (str w "/kernel-records.wasm")]
-                                      (if (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-records.vs" "-o" krw] {:cwd tree} (str w "/kr.log")))
+                                      (if (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-records.vs" "-o" krw] {:cwd tree :env tool-core} (str w "/kr.log")))
                                         [1 (str "kernel-records.vs did not compile (" w "/kr.log)")]
                                         (let [r (host/proc-run [aot "--host" "--env" (str "PWD=" tree) "--env" (str "VS_DIR=" tree) "--dir" "/::/" krw
                                                                 port ns d (str d "/encode.out") minter "records"]
@@ -1084,7 +1095,7 @@
   (let [d ".work/vs-build-kw" at (fn [p] (str tree "/" p))
         out (mp/buf) say! (fn [s] (mp/buf-add! out (str s "\n")))
         fail (fn [s] (say! s) [1 (mp/buf-str out)])
-        tool (fn [src wasm] (if (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" (at (str d "/" wasm))] {:cwd tree} (at (str d "/compile-" wasm ".log"))))
+        tool (fn [src wasm] (if (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" (at (str d "/" wasm))] {:cwd tree :env tool-core} (at (str d "/compile-" wasm ".log"))))
                               nil
                               (str src " did not compile (" (at (str d "/compile-" wasm ".log")) ")")))
         run (fn [args] (host/proc-run (into [aot "--host" "--dir" (str tree "::/")] args) {:cwd tree :in :null :out :capture :err :capture}))]
@@ -1303,6 +1314,11 @@
               (not= 0 (first r)) [1 (str (text) "FATAL " (second r) "\n")]
               :else [0 (text)])))))))
 
+;; the corpus in link order, as records.vs's corpus-order (the stream): U7 step 5 (54be98846e6) added sha256, meter/schedule,
+;; cost/axioms and cost/infer there and to `corpus`, not here, so the harvest never wrote their records. MEASURED before (K6,
+;; 2026-12-14 11:17 PM ET): `vs build --plan` lists the four files' 123 definitions as unrecorded on every run; the harvest
+;; of main's analyzer text wrote vs.analyzer/cost-def-cert naming vs.cost.infer/analyzer-certificate, which no record
+;; carries, and the land's pairlink trapped, "memory fault at wasm address 0x356a000c in linear memory of size 0x356a0000"
 (def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
                    "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode" "toolchain/sha256" "meter/schedule" "cost/axioms"
                    "cost/infer" "toolchain/meter"])   ;; U7 step 5 (and step 9's toolchain/meter) added the last four to the corpus (the other lists, corpus_lists_agree); this one drives the harvest: without them no record of vs.cost.* was ever minted and the pair held no vs.cost.infer (UNRESOLVED vs.cost.infer/analyzer-certificate)
@@ -1459,8 +1475,8 @@
                            (let [p (str w "/probe-" who ".wasm")]
                              (mp/delete! p)
                              (outside! (fn [] (run-log! [(str tree "/bin/vs") "compile" "toolchain/speed-probe.vs" "-o" p]
-                                                        {:cwd tree :env {"VALUESCRIPT_PATH" (str dir "/valuescript.wasm")
-                                                                         "VALUESCRIPT_CORE_PATH" (str dir "/valuescript-core.wasm")}}
+                                                        {:cwd tree :env (merge tool-core {"VALUESCRIPT_PATH" (str dir "/valuescript.wasm")
+                                                                                         "VALUESCRIPT_CORE_PATH" (str dir "/valuescript-core.wasm")})}
                                                         (str w "/compile-" who ".log"))))
                              (when (not (> (mp/file-size p) 0)) (unmeasured (str "the " who " pair cannot compile the probe (speed/compile-" who ".log)")))
                              (native! p)
@@ -1546,10 +1562,37 @@
     (if (not= rc1 0)
       (do (say "re-stamp FAILED: the universe mint (" w "/restamp-mint.log)") false)
       (let [t1 (System/currentTimeMillis)
-            rc2 (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/eve-closure.txt") recs (str w "/restamp-eve")]
-                          {:cwd tree} (str w "/restamp-eve.log"))
+            ;; eve's closure by parallel sessions (eve-mint-par), its sessions and its write each their own process, on
+            ;; the dev image the landing just linked. MEASURED before (2026-12-19 8:50-9:24 PM ET, the landing of
+            ;; d7b48382e02f9223): the serial eve-mint's one session had answered 2,475 of 5,470 requests in 2,027 s when
+            ;; the harness's 2-hour job limit stopped the landing (rc 137); eve-mint-par's three groups then answered all
+            ;; of them in 5,393 s (sessions) + 738 s (write)
+            ew (str w "/restamp-eve") el (str tree "/toolchain/eve-closure.txt")
+            menv (merge tool-core {"VS_CLI_SESSION_IMAGE" (str tree "/src/vs/kernel/wasm/valuescript-dev.wasm")})
+            _ (delete-tree! ew)
+            rc2a (run-log! [vs "build" "eve-mint-par" tree tree el recs ew "--sessions-only"] {:cwd tree :env menv}
+                           (str w "/restamp-eve.log"))
+            rc2 (if (not= rc2a 0) rc2a
+                    (run-log! [vs "build" "eve-mint-par" tree tree el recs ew "--write-only"] {:cwd tree :env menv}
+                              (str w "/restamp-eve-write.log")))
             _ (say "re-stamp: eve's closure minted by " (.slice pair 0 16) " (rc " rc2 ", "
                    (quot (- (System/currentTimeMillis) t1) 1000) " s)")
+            ;; THE COHOST FAMILY (toolchain/cohost-closure.txt, K6): its records are minted by eve-mint as eve's are, so
+            ;; the installed pair re-mints them too. MEASURED before (2026-12-19 11:24 PM ET, the same landing): the
+            ;; re-stamp minted the universe and eve's closure only, and the check read stale 5,218 — every one a record
+            ;; of the family's 14 sources still minted by 84d843e7bb4b9a9b, unverified against the new builder of record
+            ;; gated on the sessions (rc2a), not the write (rc2): the write's exit is its own records check, which reads
+            ;; the family stale until this mint runs. MEASURED before (2026-12-20 4:35 AM ET, the landing of
+            ;; 8881f3d3ecef8c1a): the write took all 13,643 records and exited 1 on stale 5,218 — every one the family's —
+            ;; so gating on rc2 skipped the one step that clears them; the check below decides
+            t2 (System/currentTimeMillis)
+            rc3 (if (and (= rc2a 0) (seq (cohost-closure tree)))
+                  (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/cohost-closure.txt") recs (str w "/restamp-cohost")]
+                            {:cwd tree :env menv} (str w "/restamp-cohost.log"))
+                  rc2)
+            _ (when (seq (cohost-closure tree))
+                (say "re-stamp: the cohost family minted by " (.slice pair 0 16) " (rc " rc3 ", "
+                     (quot (- (System/currentTimeMillis) t2) 1000) " s)"))
             chk (with-out-str (records/check tree recs nil))
             _ (file/write-file (str w "/restamp-check.log") chk)
             cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")
@@ -1596,7 +1639,7 @@
    valuescript-dev.wasm + .symtab + .key (<pair sha16>-<HEAD:records id16>) in k and into this box's cache dir
    (~/.cache/vs-hosts/dev-image/<key>/byform.*), so neither a later compile nor eve-mint links it again -> true when
    shipped. Refused while the records tree has uncommitted changes: the key names HEAD's records, not the worktree's."
-  [tree root w link k]
+  [tree root w link k stream]
   (let [rid (let [o (or (:out (host/proc-run ["git" "-C" tree "rev-parse" "HEAD:records"] {:out :capture :err :null})) "")]
               (.slice o 0 (min 16 (.-length o))))
         dirty (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) ""))
@@ -1604,8 +1647,11 @@
         d (str link "/dev")]
     (cond (not= dirty "")
           (do (say "dev image: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --dev-image") false)
-          (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") d (str link "/stream")]
-                            {:cwd root :env {"KERNEL_KEYSTREAM" "1" "BYFORM_LINK_POLICY" "redef" "BYFORM_LINK_PURPOSE" "macro-image"}}
+          (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") d stream]
+                            ;; its tools (toolchain/bake-cut's wat-port and the rest, `vs compile`d by the script) are tools:
+                            ;; TOOL-CORE. MEASURED before (s1f, 2026-12-11 8:25 PM ET, the default core): "FATAL the template",
+                            ;; wat-port.wasm's native build exited 73
+                            {:cwd root :env (merge tool-core {"KERNEL_KEYSTREAM" "1" "BYFORM_LINK_POLICY" "redef" "BYFORM_LINK_PURPOSE" "macro-image"})}
                             (str w "/dev-link.log")))
           (do (say "dev image link FAILED (" w "/dev-link.log)") false)
           :else
@@ -1620,7 +1666,46 @@
             (when (exists? (str d "/byform.names")) (file/write-file (str c "/byform.names") (file/read-file (str d "/byform.names"))))
             (file/write-file (str k "/valuescript-dev.key") (str key "\n"))
             (say "dev image " (.slice (sha-file (str k "/valuescript-dev.wasm")) 0 16) " beside the pair, key " key " (cache " c ")")
-            true))))
+            ;; THE DEV IMAGE'S NATIVE BUILD IS THE LANDING'S, NOT THE FIRST LAUNCH'S: every session compile runs on the native
+            ;; build of valuescript-dev.wasm (vs-embed-native: vs-aot --build <image>, cached by the image's bytes), so the
+            ;; landing builds it into this box's cache here. MEASURED before (2026-12-12 12:11-12:47 AM ET, usermanager um1,
+            ;; the first launch after dev image aac458ff): the launch spent 2148 s in vs-aot --build of the dev image (26 C
+            ;; files, 354 MB of C; four cc1 OOM-killed at 12:23 AM ET, then one at a time) before its first form
+            (let [t0 (System/currentTimeMillis)
+                  rc (run-log! [(str tree "/src/engine/aot/out/vs-aot") "--build" (str k "/valuescript-dev.wasm")]
+                               {:cwd root} (str w "/dev-native.log"))]
+              (if (= rc 0)
+                (do (say "dev image native build in " (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/dev-native.log)") true)
+                (do (say "dev image native build FAILED, exit " rc " (" w "/dev-native.log)") false)))))))
+
+(defn- run-core!
+  "THE READY-MADE CORE beside the installed pair (docs/architecture.md; vs.main.build run-core), what `vs run` starts a
+   program's records on: the default core's own stream — an empty program's — linked by the pair as the mesh's module
+   whose members ask for later definitions (VS_LINK_CORE), shipped as valuescript-run.wasm + .run (its run list) + .key
+   (the dev image's rule: <pair sha16>-<HEAD:records id16>) in k, and built natively into this box's cache, as the dev
+   image is, for no launch to build -> true when shipped. Refused while the records tree has uncommitted changes"
+  [tree w work k]
+  (let [out (fn [a] (trimmed (or (:out (host/proc-run a {:out :capture :err :null})) "")))
+        rid (let [o (out ["git" "-C" tree "rev-parse" "HEAD:records"])] (.slice o 0 (min 16 (.-length o))))
+        key (str (.slice (sha-file (str k "/valuescript.wasm")) 0 16) "-" (if (= rid "") "norev" rid))
+        src (str work "/core.vs") m (str work "/core.wasm") tw (str work "/core.threads.wasm")]
+    (file/write-file src "(ns user)\n")
+    (cond (not= "" (out ["git" "-C" tree "status" "--porcelain" "--" "records"]))
+          (do (say "run core: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --run-core") false)
+          (not (and (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" m] {:cwd tree :env {"VS_LINK_MESH" "1" "VS_LINK_CORE" "1" "VS_COMPILE_CACHE" "0"}}
+                                   (str w "/run-core.log")))
+                    (exists? tw) (exists? (str work "/core.threads.run"))))
+          (do (say "run core link FAILED (" w "/run-core.log)") false)
+          :else
+          (let [to (str k "/valuescript-run")]
+            (doseq [[f t] [[tw (str to ".wasm")] [(str tw ".tcb.json") (str to ".wasm.tcb.json")] [(str work "/core.threads.run") (str to ".run")]]]
+              (file/write-file t (file/read-file f)))
+            (file/write-file (str to ".key") (str key "\n"))
+            (say "run core " (.slice (sha-file (str to ".wasm")) 0 16) " beside the pair, key " key)
+            (let [t0 (System/currentTimeMillis)
+                  rc (run-log! [(str tree "/src/engine/aot/out/vs-aot") "--build" (str to ".wasm")] {:cwd tree} (str w "/run-core-native.log"))]
+              (say "run core native build " (if (= rc 0) "in " "FAILED after ") (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/run-core-native.log)")
+              (= rc 0))))))
 
 (defn- dev-image-child!
   "THE LANDING'S DEV IMAGE, in its own process: `vs build --dev-image <work>` over the committed records (the stream,
@@ -1633,6 +1718,11 @@
   [tree w link]
   (let [rc (run-log! [(str tree "/bin/vs") "build" "--dev-image" link] {:cwd tree} (str w "/dev-image.log"))]
     (say "dev image (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/dev-image.log")) "")))
+    (= rc 0)))
+
+(defn- run-core-child! "the landing's ready-made core (run-core!), in its own process as the dev image is" [tree w link]
+  (let [rc (run-log! [(str tree "/bin/vs") "build" "--run-core" (str link "/run-core")] {:cwd tree} (str w "/run-core-verb.log"))]
+    (say "run core (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/run-core-verb.log")) "")))
     (= rc 0)))
 
 (defn- land-step!
@@ -1676,13 +1766,26 @@
       (file/write-file (str k "/" f) (file/read-file (str link "/link/land/" f))))
     (say "INSTALLED builder " (.slice (sha-file (str k "/valuescript.wasm")) 0 16) " core " (.slice (sha-file (str k "/valuescript-core.wasm")) 0 16)
          " kernel " (.slice (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (.slice (sha-file (str k "/runtime.wasm")) 0 16))
-    (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
+    ;; its tool (toolchain/unresolved.vs, compiled by the script's `vs compile`) is a tool: TOOL-CORE (K6). MEASURED before
+    ;; (s1f, 2026-12-11 7:39-8:14 PM ET, the default core): the compile ran 35 minutes and failed, "the native engine's
+    ;; build exited 73"
+    (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree :env tool-core} (str w "/callees.log"))
     (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
     ;; THE LANDING'S OWN RECORDS: committed before the dev image, whose key is HEAD:records (land-commit-records!)
     (when (not (land-commit-records! tree w)) (System/exit 1))
     (when (not (dev-image-child! tree w link)) (System/exit 1))
+    (when (not (run-core-child! tree w link)) (System/exit 1))
     ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
     (when (not (restamp! tree w jobs)) (System/exit 1))
+    ;; THE DEV IMAGE OF THE RE-STAMPED RECORDS: the re-stamp rewrote the records the first image's key (HEAD:records)
+    ;; names, so they are committed and the image linked again over them; the first stays only as the re-stamp's own
+    ;; session image. MEASURED before (2026-12-20 5:45-6:01 AM ET, the landing of 8881f3d3ecef8c1a): the dev image it
+    ;; shipped (key 8881f3d3ecef8c1a-ca515f45c111b9b3) named the records before the re-stamp (1bb4e5bf7bd, 58f5b3c5bed),
+    ;; so the session image was absent and usermanager's first launch linked one (16 min) before its compile
+    (when (not= "" (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) "")))
+      (when (not (land-commit-records! tree w)) (System/exit 1))
+      (when (not (dev-image-child! tree w link)) (System/exit 1))
+      (when (not (run-core-child! tree w link)) (System/exit 1)))
     (when (nil? tests) (System/exit 0))
     (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
               {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
@@ -1691,32 +1794,38 @@
 
 (defn build
   "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]
-   [--tests <names>] [--dev-image <work>] over the tree. --dev-image alone links only the macro image of the installed
-   pair over the committed records (a landing links it itself, after the install)"
+   [--tests <names>] [--dev-image <work>] [--run-core <work>] over the tree. --dev-image alone links only the macro
+   image of the installed pair over the committed records (a landing links it itself, after the install), and --run-core
+   the ready-made core `vs run` starts records on"
   [tree args]
-  (let [[plan? jobs link land src kernel tests dev]
-        (loop [a args plan? false jobs nil link nil land false src nil kernel false tests nil dev nil]
+  (let [[plan? jobs link land src kernel tests dev core]
+        (loop [a args plan? false jobs nil link nil land false src nil kernel false tests nil dev nil core nil]
           (if (empty? a)
-            [plan? jobs link land src kernel tests dev]
+            [plan? jobs link land src kernel tests dev core]
             (let [x (first a)]
-              (cond (= x "--plan") (recur (rest a) true jobs link land src kernel tests dev)
-                    (= x "--jobs") (recur (drop 2 a) plan? (second a) link land src kernel tests dev)
-                    (= x "--link") (recur (drop 2 a) plan? jobs (second a) land src kernel tests dev)
-                    (= x "--land") (recur (drop 3 a) plan? jobs (second a) true (nth (vec a) 2) kernel tests dev)
-                    (= x "--kernel") (recur (rest a) plan? jobs link land src true tests dev)
-                    (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a) dev)
-                    (= x "--dev-image") (recur (drop 2 a) plan? jobs link land src kernel tests (second a))
+              (cond (= x "--plan") (recur (rest a) true jobs link land src kernel tests dev core)
+                    (= x "--jobs") (recur (drop 2 a) plan? (second a) link land src kernel tests dev core)
+                    (= x "--link") (recur (drop 2 a) plan? jobs (second a) land src kernel tests dev core)
+                    (= x "--land") (recur (drop 3 a) plan? jobs (second a) true (nth (vec a) 2) kernel tests dev core)
+                    (= x "--kernel") (recur (rest a) plan? jobs link land src true tests dev core)
+                    (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a) dev core)
+                    (= x "--dev-image") (recur (drop 2 a) plan? jobs link land src kernel tests (second a) core)
+                    (= x "--run-core") (recur (drop 2 a) plan? jobs link land src kernel tests dev (second a))
                     :else (fail (str "vs-build: unknown argument " x))))))
+        _ (when core
+            (let [w (str tree "/.work/vs-build") d (normpath tree core)]
+              (mkdirs! w) (mkdirs! d)
+              (System/exit (if (run-core! tree w d (str tree "/src/vs/kernel/wasm")) 0 1))))
         _ (when (and dev (nil? link))
             (let [w (str tree "/.work/vs-build") root (str tree "/.work/layout") dl (normpath tree dev)]
               (mkdirs! w) (mkdirs! root) (mkdirs! dl)
               (host/proc-run ["ln" "-sfn" "../.." (str root "/vs")])
               (when (not (try (do (file/write-file (str w "/linkstream.log")
-                                                   (with-out-str (records/linkstream tree (str tree "/records") (str dl "/stream") (str dl "/stream"))))
+                                                   (with-out-str (records/linkstream tree (str tree "/records") (str dl "/stream-dev") (str dl "/stream-dev"))))
                                   true)
                               (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
                 (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
-              (System/exit (if (dev-image! tree root w dl (str tree "/src/vs/kernel/wasm")) 0 1))))
+              (System/exit (if (dev-image! tree root w dl (str tree "/src/vs/kernel/wasm") (str dl "/stream-dev")) 0 1))))
         ;; getconf, not nproc: macOS has no nproc, and a missing program is a thrown host error, not an empty :out
         ;; (engine-prebuilt run 46799489589, darwin-aarch64: `vs build --plan` -> "proc: nproc: No such file or directory")
         jobs (or jobs (trimmed (or (try (:out (host/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture})) (catch Exception _ nil)) "4")))
@@ -1749,7 +1858,7 @@
           ss-key (when (and hv own-ss?) (tool-key tree "toolchain/session-start.vs" minter))
           ss-held (when (and ss-key (exists? (str ss ".key"))) (try (file/read-file (str ss ".key")) (catch Exception e nil)))
           _ (when (and hv (or (not (> (mp/file-size ss) 0)) (and own-ss? (not= ss-key ss-held))))
-              (when (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/session-start.vs" "-o" ss] {:cwd tree} (str w "/ss.log")))
+              (when (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/session-start.vs" "-o" ss] {:cwd tree :env tool-core} (str w "/ss.log")))
                 (fail (str "vs-build: session-start did not compile (" w "/ss.log)")))
               (when own-ss? (file/write-file (str ss ".key") ss-key)))
           hid (when hv (host/proc-spawn hv {:cwd root :in :null :out :file :out-file (str w "/harvest.log") :err :file :err-file (str w "/harvest.err")}))
@@ -1823,7 +1932,10 @@
             (file/write-file (str k "/kernel.wasm") (file/read-file (if wabt (str w "/kernel.wasm") kw))))
           (if (and (wat2wasm?) (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
             (do
-              (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} (str w "/runtime-leg.log")))
+              ;; the runtime leg's driver (scripts/kernel-module-build: `vs compile driver.vs`) is a tool, so TOOL-CORE.
+              ;; MEASURED before (s1, 2026-12-11 5:42-5:58 PM ET, the default core): driver.wasm 27.4 MB, its native build
+              ;; held one cc1 at 8.4 GB RSS (box MemAvailable about 600 MB) and the leg failed "FAILED compiling the driver"
+              (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env (merge tool-core {"KERNEL_KEYSTREAM" "1"})} (str w "/runtime-leg.log")))
                 (say "runtime leg FAILED (" w "/runtime-leg.log)") (System/exit 1))
               (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str k "/runtime.wasm")] {:cwd tree :out :capture :err :null})]
                 (file/write-file (str w "/runtime.exports") (or (:out x) ""))
@@ -1835,7 +1947,8 @@
                (subs (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
         (let [link (normpath tree link)]
           (mkdirs! link)
-          (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream") (str link "/stream")))]
+          ;; the pair's stream is the corpus alone; THE SESSION's dev image links the cohost family too (records.vs, K6)
+          (when (not (try (let [t (with-out-str (records/linkstream-pair tree (str tree "/records") (str link "/stream") (str link "/stream")))]
                             (file/write-file (str w "/linkstream.log") t) true)
                           (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
             (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))

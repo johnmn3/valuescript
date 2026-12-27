@@ -1,0 +1,11 @@
+=
+clojure.string/last-index-of
+inc
+java.net.URI/-normalize-path
+nil?
+not
+str
+subs
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

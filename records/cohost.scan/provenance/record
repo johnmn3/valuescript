@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.scan/provenance
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:4bd4ccbe9930f7e4aa777fa5bcfc562dcc4efd287281a0a8517431f4d83a03a8 220
+module meta meta.wasm sha256:3f4434b99d57a674fb670eb2f94ccfdd73ade17111c7b9975cc3978e84ab0a94 923 kind=0
+module fn fn.wasm sha256:56d9f67a8a371c41690b1059e9ddb799112f234f34745ece7bc6c16830b2b311 610 kind=1 arity=65
+leaf meta 0 "cohost.scan/provenance"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01provenance"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The host form's code was written for (:clj -> :java, :cljs -> :js, ...),\x0a   from provenance-key; nil for portable code (:default) and outside a read."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.scan/key-hosts"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.scan/provenance-key"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+type 1 [:all [t0] [] [:fn [[t0] [:or :keyword :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/provenance" ["form"] [1 :let "c__gdf51413404_0" [2 :any "op var"] [3 :let "k__gdf51413404_0" [4 :call "cohost.scan/provenance-key" [5 :var "form"]] [6 :let "r__gdf51413404_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf51413404_0"]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

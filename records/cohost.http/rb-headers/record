@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.http/rb-headers
+source vendor/cohost/src/cohost/http.cljc
+span sha256:48535dfde49a83c773292d8917a6c878bc0cd9c465f588070e59596699b5eab1 87
+module meta meta.wasm sha256:d0aece99f4f34528f69d281c0d2c91fefeccf1a641ed0dda3fe5d13744a5cac0 734 kind=0
+module fn fn.wasm sha256:a8690371ed72cfd9aac77dc63928bb60d48ea24412e14f20b064dc050c8b3a46 590 kind=1 arity=66
+leaf meta 0 "cohost.http/rb-headers"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rb-headers"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01kvs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-7dab4bb666cac4ee"
+leaf fn 1 "partition"
+leaf fn 2 "reduce"
+type 1 [:all [t0 t1] [[:Get t0 :keyword [:tuple :string :nil]]] [:fn [[t0 t1] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/rb-headers" ["b" "kvs"] [1 :any "no-axiom reduce"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

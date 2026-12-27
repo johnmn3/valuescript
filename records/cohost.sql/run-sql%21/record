@@ -1,0 +1,81 @@
+vs-record 1
+name cohost.sql/run-sql!
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:43322e7f3e1fb785c9d7a19f30696b31bff50fde8a71bf70430fa91f43ae536e 527
+module meta meta.wasm sha256:6b891385d1cb05ff00c583f65869abd3581d421ad01a2f28d95051203f43ef02 809 kind=0
+module fn fn.wasm sha256:0fb1dad9f5883dac21e039de6c72e02b5be90b8723f85b8ad278a26099d332a3 2262 kind=1 arity=67
+leaf meta 0 "cohost.sql/run-sql!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01run-sql!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stmt"
+leaf meta 10 "\x01text"
+leaf meta 11 "\x01params"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.sql/exec"
+leaf fn 1 "seq"
+leaf fn 2 "select"
+leaf fn 3 "with"
+leaf fn 4 "pragma"
+leaf fn 5 "values"
+leaf fn 6 "explain"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "cohost.sql/leads-with?"
+leaf fn 9 "\x02:state"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--2"
+leaf fn 12 "assoc"
+leaf fn 13 "lookup-value"
+leaf fn 14 "\x02:result"
+leaf fn 15 "str"
+leaf fn 16 "first"
+leaf fn 17 "keys"
+leaf fn 18 "map"
+leaf fn 19 "vec"
+leaf fn 20 "\x02:cohost/kind"
+leaf fn 21 "\x02:cohost.sql/result-set"
+leaf fn 22 "\x02:rows"
+leaf fn 23 "\x02:cols"
+leaf fn 24 "\x02:statement"
+leaf fn 25 "\x02:i"
+leaf fn 26 "\x02:closed?"
+leaf fn 27 "\x02:was-null?"
+leaf fn 28 "zipmap"
+leaf fn 29 "atom"
+leaf fn 30 "vs.core/rt-ds-lit"
+leaf fn 31 "vs.core/rt-ds-put"
+leaf fn 32 "vs.core/rt-kvmap-ds"
+leaf fn 33 "\x02:update-count"
+leaf fn 34 "\x02:keys"
+leaf fn 35 "swap!"
+leaf fn 36 "insert"
+leaf fn 37 "update"
+leaf fn 38 "delete"
+leaf fn 39 "replace"
+leaf fn 40 "SELECT changes() AS n"
+leaf fn 41 "n"
+leaf fn 42 "vs.core/rt-lng-bits"
+leaf fn 43 "vs.core/prog--get--3"
+leaf fn 44 "\x02:keys?"
+leaf fn 45 "SELECT last_insert_rowid() AS \"last_insert_rowid()\""
+leaf fn 46 "vs.core/num-long"
+leaf fn 47 "boolean"
+inline cohost.sql/dml-text?
+inline cohost.sql/query-text?
+inline cohost.sql/result-set
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :keys?] t3] [:Get t0 [:key :state] [:atom t4]] [:Seqable t2 t5]] [:fn [[t0 t1 t2] [:any [:no-summary "boolean"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/run-sql!" ["stmt" "text" "params"] [1 :let "rows" [2 :call "cohost.sql/exec" [3 :var "text"] [4 :var "params"]] [5 :let "query?" [6 :let "or__0" [7 :any "no-axiom seq"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :call "cohost.sql/query-text?" [12 :var "text"]]]] [13 :let "st" [14 :let "r__gdf1357107440_0" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf1357107440_0"]]] [20 :any "op do"]]]]]
+cost none :callee 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

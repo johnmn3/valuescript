@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.core/mapv
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:de9acec32a02f939a730f83ad5ca6172952c4f2d597f6fbdf8a07da1adb55e86 672
+module meta meta.wasm sha256:ab2616e7bf8b1f26874a30e2146ad26b2f8ba751641b0e720cea55b4c6d8c546 1285 kind=0
+module fn fn.wasm sha256:4098805d560317b2600575faef87ee7af00cc1b881f265f590eb06e28ada828e 789 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:bd0f6c051ab3371495dc9945da521c5218db8eadf4ce342ac71e4ad8876dd8a2 602 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:4b4320a4bddad200ec42d771c8ad06f8fa22791bd7eb3690d3bcbfd7421d3875 798 kind=1 arity=68
+leaf meta 0 "cohost.core/mapv"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mapv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01c1"
+leaf meta 13 "\x01c2"
+leaf meta 14 "\x01c3"
+leaf meta 15 "\x01&"
+leaf meta 16 "\x01colls"
+leaf meta 17 "list"
+leaf meta 18 "\x02:doc"
+leaf meta 19 "Returns a vector consisting of the result of applying f to the\x0a  set of first items of each coll, followed by applying f to the set\x0a  of second items in each coll, until any one of the colls is\x0a  exhausted.  Any remaining items in other colls are ignored. Function\x0a  f should accept number-of-colls arguments."
+leaf meta 20 "\x02:added"
+leaf meta 21 "1.4"
+leaf meta 22 "\x02:static"
+leaf meta 23 "vs.core/rt-ds-lit"
+leaf meta 24 "vs.core/rt-ds-put"
+leaf meta 25 "vs.core/rt-kvmap-ds"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/reduce"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-2907428dbaf50884"
+leaf fn 3 "cohost.core/dot$asTransient"
+leaf fn 4 "cohost.core/dot$persistent"
+leaf fn 5 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn.1 0 "cohost.core/into"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.core/map"
+leaf fn.2 0 "cohost.core/into"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "cohost.core/map"
+leaf fn.2 3 "vs.core/rt-vec-lit"
+leaf fn.2 4 "apply"
+inline cohost.core/persistent!
+inline cohost.core/transient
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Join :nil t15 t16] [:Join [:or :nil [:seq t14]] t17 t15] [:Join [:seq [:or :nil [:seq t14] t18]] :nil t17] [:Seqable t16 t18]] [:fn [[[:fn [[t0] t1]] t2] :none] [[t3 t4 t5] [:vec [:any :ambiguous]]] [[t6 t7 t8 t9] [:vec [:any :ambiguous]]] [[t10 t11 t12 t13 & t14] [:vec [:any :ambiguous]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/mapv" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

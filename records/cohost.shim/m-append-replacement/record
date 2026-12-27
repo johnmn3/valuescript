@@ -1,0 +1,57 @@
+vs-record 1
+name cohost.shim/m-append-replacement
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ecf27e88255350c6de21bb0e6ffe22d75f0927f7953281efcbdc41b7eca74036 296
+module meta meta.wasm sha256:a15f9d586ce48d44afd1bbffc6241bc79da2a4dd191e8b5c61935d2b8d49d7d2 829 kind=0
+module fn fn.wasm sha256:1f7ffb0d552f38321f76734678593e7a88697f040ec4ec8d7b8db4b1bf46df34 1690 kind=1 arity=67
+leaf meta 0 "cohost.shim/m-append-replacement"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-append-replacement"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mt"
+leaf meta 10 "\x01sb"
+leaf meta 11 "\x01repl"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:m"
+leaf fn 5 "\x01java.lang.IllegalStateException"
+leaf fn 6 "No match found"
+leaf fn 7 "cohost.adapter/ex*"
+leaf fn 8 "throw-error"
+leaf fn 9 "nth"
+leaf fn 10 "force"
+leaf fn 11 "seq?"
+leaf fn 12 "seq-to-map-for-destructuring"
+leaf fn 13 "\x02:s"
+leaf fn 14 "\x02:append"
+leaf fn 15 "cohost.shim/h-sb-append!"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/rt-text-subs3"
+leaf fn 18 "\x02:re"
+leaf fn 19 "cohost.shim/group-names"
+leaf fn 20 "cohost.shim/expand-replacement"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.shim/m-match
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get t0 [:key :re] t8] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t9]] [:Get t3 [:key :append] t4] [:Get t3 [:key :s] t7] [:Get t5 [:key :m] [:or :nil t6]] [:Join [:map :keyword t10] t9 t3] [:Seqable t6 t11] [:Seqable t9 [:tuple :keyword t10]]] [:fn [[t0 t1 t2] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/m-append-replacement" ["mt" "sb" "repl"] [1 :let "vec__0" [2 :call "cohost.shim/m-match" [3 :var "mt"]] [4 :let "b" [5 :any "no-axiom clojure.core/nth"] [6 :let "e" [7 :any "no-axiom clojure.core/nth"] [8 :let "gs" [9 :any "no-axiom clojure.core/nth"] [10 :let "gs'1" [11 :any "no-axiom force"] [12 :let "map__0" [13 :any "no-axiom deref"] [14 :let "map__0'1" [15 :if [16 :any "no-axiom clojure.core/seq?"] [17 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [18 :var "map__0"]] [19 :let "s" [20 :let "r__gdf1754159029_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf1754159029_2"]]] [26 :let "append" [27 :let "r__gdf1754159029_3" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf1754159029_3"]]] [33 :any "op do"]]]]]]]]]]]
+cost none :callee 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

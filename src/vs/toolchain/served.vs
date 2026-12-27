@@ -6,7 +6,8 @@
    them over vs.toolchain.records and decides nothing new. Paths are absolute; each verb prints its report to *out* and
    answers its exit code; a refusal throws ex-info {:records/exit 1}." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
-            [vs.toolchain.records :as r]))
+            [vs.toolchain.records :as r]
+            [vs.toolchain.wasm :as wasm]))
 
 (b/init-bytes!)
 
@@ -117,14 +118,30 @@
                    " · records " (str (count recs)) " · forms " (str nforms)))
     0))
 
+(declare write-index! closure-reach)
+
+(defn- shape-text "THE SHAPES' lines: by-ns {:k [namespace …] :m {namespace [[name arity] …]}}" [by-ns]
+  (let [shape-lines (vec (mapcat (fn [ns]
+                                   (cons (cat* "(ns " ns ")")
+                                         (map (fn [[nm c]]
+                                                (cat* "(defn " nm " [" (b/join-bytes (interpose " " (map (fn [i] (cat* "p" (str i))) (range 1 c))))
+                                                      (if (> c 1) " " "") "& r] nil)"))
+                                              (get (:m by-ns) ns))))
+                                 (:k by-ns)))]
+    ;; THE PROGRAM'S NAMESPACE (toolchain/served-stream's shapes writer): the shapes end where a file with no ns form
+    ;; begins, `user` — they go in front of the program's first window
+    (if (seq (:k by-ns)) (conj shape-lines "(ns user)") shape-lines)))
+
 (defn records
   "served-stream records <records root> <stream dir> <tree root> [<srcs>]: the stream from eve's vendored records
-   (records evestream), then files.sha256, namespaces, THE SHAPES and eve.vsrb -> 0"
+   (records evestream), then files.sha256, namespaces, THE SHAPES and eve.vsrb -> 0. With no srcs the whole closure's, and
+   THE INDEX a program's own stream is selected by (select)"
   [vsdir rroot sdir sdir-label root srcs]
   ;; evestream and bundle share each module's session form (records.vs sform-memo): set here, cleared at the end
   (reset! r/sform-memo {})
-  (r/evestream vsdir rroot sdir sdir-label srcs)
-  (let [srcs (if (seq srcs) srcs (r/eve-order))
+  (let [mk (when-not (seq srcs) (atom {}))
+        _ (r/evestream vsdir rroot sdir sdir-label srcs mk)
+        srcs (if (seq srcs) srcs (r/served-order))
         [shas nss] (reduce (fn [[shas nss] src]
                              (let [bs (or (r/read-bytes (r/join-path root src)) (r/die 1 (cat* "served-stream: cannot read " src)))]
                                [(conj shas (cat* (r/sha bs) "  " src))
@@ -148,20 +165,14 @@
                                       (assoc-in o [:m ns] (conj (get (:m o) ns) [nm (- (get m "arity") 64)]))
                                       {:k (conj (:k o) ns) :m (assoc (:m o) ns [[nm (- (get m "arity") 64)]])}))))))))
                       {:k [] :m {}} names)
-        shape-lines (vec (mapcat (fn [ns]
-                                   (cons (cat* "(ns " ns ")")
-                                         (map (fn [[nm c]]
-                                                (cat* "(defn " nm " [" (b/join-bytes (interpose " " (map (fn [i] (cat* "p" (str i))) (range 1 c))))
-                                                      (if (> c 1) " " "") "& r] nil)"))
-                                              (get (:m by-ns) ns))))
-                                 (:k by-ns)))
-        ;; THE PROGRAM'S NAMESPACE (toolchain/served-stream's shapes writer): the shapes end where a file with no ns form
-        ;; begins, `user` — they go in front of the program's first window
-        shape-lines (if (seq (:k by-ns)) (conj shape-lines "(ns user)") shape-lines)]
+        shape-lines (shape-text by-ns)]
     (write-lines! (r/join-path sdir "shapes.vs") shape-lines)
     (r/write-bytes! (r/join-path sdir "shapes.forms") (cat* (str (count shape-lines)) "\n"))
-    (r/bundle vsdir rroot (r/join-path sdir "eve.vsrb") (r/join-path sdir-label "eve.vsrb") names {:keep-order true :keep-drophc true})
+    (r/bundle vsdir rroot (r/join-path sdir "eve.vsrb") (r/join-path sdir-label "eve.vsrb") names {:keep-order true :keep-drophc true :base (when mk (:base @mk))})
+    ;; what each of its definitions names (plan.vs stream-part), so no launch reads it out of the bundle
+    (let [f (r/join-path sdir "eve.vsrb")] (r/write-bytes! (cat* f ".deps") (r/bundle-deps (r/read-bytes f))))
     (reset! r/sform-memo nil)
+    (when mk (write-index! {:vsdir vsdir :rroot rroot :sdir sdir :root root :mk @mk :shas shas :names names :shapes (:m by-ns)}))
     (println (cat* "SERVED-STREAM: " sdir-label " · from records · files " (str (count srcs)) " · namespaces " (str (count nss))))
     0))
 
@@ -198,7 +209,295 @@
     (r/write-bytes! out (b/join-bytes (cons head (map (fn [p] (let [[recs clos] (r/parse-prec (r/read-bytes p))] (prec-entries recs clos base))) precs))))
     0))
 
+;; ── THE INDEX and the selection ────────────────────────────────────────────
+;; A program links the served sources it reaches, not the whole closure's: its stream is a SELECTION of the whole stream's
+;; rows, cut by byte ranges. No record is read, no form compiled, no module written. Every file of a source's part is the
+;; same in the whole stream and in any selection, but for the numbers of its forms and modules and for the lifted closures
+;; a selection links ahead of the rest (evestream). The numbers stay the whole stream's, so a selection's have gaps; what
+;; is linked ahead takes 0, 1, …. MEASURED before (2026-12-27, instaparse: 148 of the 282 sources): each program with a
+;; set of its own made its stream from the records, 3 min 18 s before its first form.
+;; THE INDEX (`index`), words parted by one space:
+;;   vs-stream-index 1 <base>
+;;   s <source> <sha256> <form> <module> <p.rec byte> <closure> <p.rec byte of its row> <eve.vsrb byte> <run byte> <eve.vsrb.deps byte>   where the
+;;     source's part begins; the last s row, of the source -, is where the last ends. After a source's s row:
+;;   n <namespace> · m <macro> · h <namespace> <name> <arity>, a shape · r <source's number>…, what it reaches, itself too ·
+;;   w <cid>…, the lifted closures it names and does not carry · k <cid>…, those it carries that another names
+;;   x <cid> <module> <p.rec byte> <end> <closure row's byte> <end> <eve.vsrb byte> <end> <record> <cid>…   a closure another
+;;     source names, and those it names itself; then its run lines, each `l <line>`
+;; `mods` names a stream's modules, for the link that reads each as a file: <the whole stream>, then `<from> <to>` a line.
+
+(defn- u "a uleb at p -> [value end]" [s p] [(wasm/uleb s p) (wasm/leb-end s p)])
+(defn- skip "past the n ulebs at p" [s p n] (loop [n n p p] (if (= n 0) p (recur (dec n) (wasm/leb-end s p)))))
+(defn- past "past a length at p and its bytes" [s p] (let [[n p] (u s p)] (+ p n)))
+(defn- times "f over the position p, n times" [f p n] (loop [n n p p] (if (= n 0) p (recur (dec n) (f p)))))
+
+(defn- prec-places
+  "a p.rec's rows -> {:recs [[form at end] …], a record's typed row in none; :clos [at …] each closure's row and the last's end}"
+  [s]
+  (loop [p 0 recs [] clos []]
+    (let [[t q] (if (< p (count s)) (u s p) [0 p])]
+      (case t
+        1 (let [[form q] (u s q) q (past s (skip s q 1)) [n q] (u s q) q (skip s (times (fn [q] (past s (skip s q 1))) q n) 1)]
+            (recur q (conj recs [form p q]) clos))
+        12 (let [[n q] (u s (past s q))] (recur (times (fn [q] (past s (past s (skip s q 1)))) q n) recs clos))
+        2 (let [[n q] (u s q)]
+            (recur (count s) recs (loop [n n q q out [q]] (if (= n 0) out (let [q (skip s (past s q) 2)] (recur (dec n) q (conj out q)))))))
+        {:recs recs :clos clos}))))
+
+(defn- bundle-places
+  "a bundle's entries -> {:at {form its first byte} :end the last's end :mods [[at bytes] …], each record's module}"
+  [s]
+  (loop [p 5 at {} mods []]
+    (let [[t q] (u s p)]
+      (case t
+        0 {:at at :end p :mods mods}
+        1 (let [[form q] (u s q) q (past s (skip s q 1)) [n q] (u s q)
+                q (times (fn [q] (let [[k q] (u s (past s q))] (skip s q k))) q n) [n q] (u s q)]
+            (recur (+ q n) (if (contains? at form) at (assoc at form p)) (conj mods [q n])))
+        2 (recur (skip s (past s q) 2) at mods)
+        8 (let [q (past s (past s q)) [nrec q] (u s q) [n q] (u s q)]
+            ;; a definition's place is its first record's: one with none would stand in the part before it
+            (when (= nrec 0) (r/die 1 (cat* "served-stream: eve.vsrb: an entry without a record at " (str p))))
+            (recur (times (fn [q] (past s q)) q n) at mods))
+        9 (recur (past s q) at mods)
+        10 (recur (skip s q 1) at mods)
+        (r/die 1 (cat* "served-stream: eve.vsrb: tag " (str t) " at " (str p)))))))
+
+(defn- line [xs] (b/join-bytes (interpose " " (map (fn [x] (if (number? x) (str x) x)) xs))))
+(defn- words [& xs] (line xs))
+
+(defn- first-from "rows ([form …] by rising form): {form of forms (rising) -> the first row at or after it, or none}" [rows forms none]
+  (loop [fs forms rows rows out {}]
+    (cond (empty? fs) out
+          (and (seq rows) (< (first (first rows)) (first fs))) (recur fs (rest rows) out)
+          :else (recur (rest fs) rows (assoc out (first fs) (if (seq rows) (second (first rows)) none))))))
+
+(defn- last-of-each "xs, of equal ones the last" [xs]
+  (loop [xs (vec xs) seen #{} out ()] (if (empty? xs) out (let [x (peek xs)] (recur (pop xs) (conj seen x) (if (contains? seen x) out (cons x out)))))))
+
+(defn- write-index!
+  "THE INDEX and `mods` of the whole stream in sdir: mk evestream's marks, shas the files.sha256 lines, names the records in
+   form order, shapes {namespace [[name arity] …]}"
+  [{:keys [vsdir rroot sdir root mk shas names shapes]}]
+  (let [{:keys [recs clos]} (prec-places (r/read-bytes (r/join-path sdir "p.rec")))
+        bun (bundle-places (r/read-bytes (r/join-path sdir "eve.vsrb")))
+        base (:base mk)
+        srcs (conj (:srcs mk) {:src "-" :form (:form mk) :k (:k mk) :clo (:clo mk) :run nil})
+        _ (when (or (not= (count recs) (:k mk)) (not= (count (:mods bun)) (:k mk)) (not= (count clos) (inc (:clo mk))))
+            (r/die 1 (cat* "served-stream: the stream's files disagree: " (words (count recs) "records," (count (:mods bun)) "installed modules," (:k mk) "modules,"
+                                                                                  (dec (count clos)) "closures of" (:clo mk)))))
+        prec-end (if (seq clos) (- (first clos) 1 (count (b/uleb (:clo mk)))) 0)
+        prec-at (first-from recs (map :form srcs) prec-end)
+        bun-at (first-from (sort-by first (:at bun)) (map :form srcs) (:end bun))
+        run-ends (loop [ls (r/text-lines (r/read-bytes (r/join-path sdir "run"))) at 0 out [0]]
+                   (if (empty? ls) out (let [at (+ at 1 (count (first ls)))] (recur (rest ls) at (conj out at)))))
+        run-at (fn [n] (if (nil? n) (peek run-ends) (nth run-ends n)))
+        ;; each definition's place in the bundle's deps-part, a definition a form, and the part's end
+        deps (r/read-bytes (r/join-path sdir "eve.vsrb.deps"))
+        dep-at (loop [p 0 out [0]] (let [i (r/find-bytes deps "\nN\t" p)] (if (< i 0) (conj out (count deps)) (recur (inc i) (conj out (inc i))))))
+        _ (when (not= (count dep-at) (inc (count names)))
+            (r/die 1 (cat* "served-stream: eve.vsrb.deps has " (words (dec (count dep-at)) "definitions of" (count names)))))
+        num (zipmap (map :src srcs) (range))
+        reach (closure-reach vsdir rroot root (r/served-order))
+        by-cid (reduce (fn [m c] (update m (:cid c) (fn [v] (conj (or v []) c)))) {} (:clos mk))
+        want (into {} (map (fn [s] (let [have (set (get (:have mk) (:src s)))] [(:src s) (last-of-each (remove have (get (:want mk) (:src s))))])) srcs))
+        named (loop [todo (vec (mapcat val want)) seen #{}]
+                (if (empty? todo) seen
+                    (let [c (peek todo) todo (pop todo)]
+                      (if (contains? seen c) (recur todo seen) (recur (into todo (mapcat :want (get by-cid c))) (conj seen c))))))
+        lines (mapcat
+               (fn [s sha next]
+                 (let [src (:src s)
+                       row (words "s" src (if sha (subs sha 0 64) "-") (:form s) (:k s) (get prec-at (:form s)) (:clo s) (nth clos (:clo s))
+                                  (get bun-at (:form s)) (run-at (:run s)) (nth dep-at (- (:form s) base)))]
+                   (if (nil? next)
+                     [row]
+                     (let [own (subvec names (- (:form s) base) (- (:form next) base))
+                           some-of (fn [k xs] (when (seq xs) [(line (cons k xs))]))]
+                       (concat [row]
+                               (map (fn [n] (words "n" n)) (ns-names (r/read-bytes (r/join-path root src))))
+                               (map (fn [n] (words "m" n)) (distinct (get (:macros mk) src)))
+                               (mapcat (fn [n] (let [i (r/index-of-byte n 47 0) ns (when (> i 0) (subs n 0 i)) nm (when ns (subs n (inc i)))
+                                                     a (when (contains? shapes ns) (some (fn [[x a]] (when (= x nm) a)) (get shapes ns)))]
+                                                 (when a [(words "h" ns nm a)])))
+                                       own)
+                               (some-of "r" (map num (get reach src)))
+                               (some-of "w" (get want src))
+                               (some-of "k" (distinct (filter named (get (:have mk) src)))))))))
+               srcs (concat shas [nil]) (concat (rest srcs) [nil]))
+        xs (mapcat (fn [c] (let [[_ at end] (nth recs (:k c))
+                                 fs (get (:at bun) (:form c))
+                                 fe (or (get (:at bun) (first (filter (fn [f] (contains? (:at bun) f)) (range (inc (:form c)) (:form mk))))) (:end bun))]
+                             (cons (line (into ["x" (:cid c) (:k c) at end (nth clos (:n c)) (nth clos (inc (:n c))) fs fe (:name c)] (distinct (:want c))))
+                                   (map (fn [l] (words "l" l)) (:run c)))))
+                   (filter (fn [c] (contains? named (:cid c))) (:clos mk)))]
+    (write-lines! (r/join-path sdir "index") (concat [(words "vs-stream-index" 1 base)] lines xs))
+    (write-lines! (r/join-path sdir "places") (map (fn [[at n]] (words at n)) (:mods bun)))
+    (write-lines! (r/join-path sdir "mods") ["." (words 0 (:k mk))])))
+
+(defn- read-index
+  "THE INDEX s -> {:srcs [{:src :sha :form :k :rec :clo :clo-at :bun :run :dep :n :m :h :r :w :c} …], the last where they end; :x {cid
+   [{:k :rec :clo :bun :name :want :l} …]}}"
+  [s]
+  (let [[h & ls] (r/text-lines s)
+        num (fn [x] (r/to-int x))]
+    (when-not (and h (r/starts? h "vs-stream-index 1 ")) (r/die 1 "served-stream: no index of this version"))
+    (loop [ls ls srcs [] cur nil x {}]
+      (if (empty? ls)
+        {:srcs srcs :x x}
+        (let [l (first ls) c (c-at l 0) f (if (= c 108) nil (r/fields l)) more (if f (subvec f 1) nil)
+              add (fn [k v] (assoc-in srcs [(dec (count srcs)) k] (into (or (get (peek srcs) k) []) v)))]
+          (case c
+            115 (recur (rest ls) (let [[src sha form k rec clo clo-at bun run dep] more]
+                                   (conj srcs {:src src :sha sha :form (num form) :k (num k) :rec (num rec) :clo (num clo) :clo-at (num clo-at) :bun (num bun) :run (num run) :dep (num dep)}))
+                       cur x)
+            110 (recur (rest ls) (add :n more) cur x)
+            109 (recur (rest ls) (add :m more) cur x)
+            104 (recur (rest ls) (add :h [more]) cur x)
+            114 (recur (rest ls) (add :r (map num more)) cur x)
+            119 (recur (rest ls) (add :w more) cur x)
+            107 (recur (rest ls) (add :c more) cur x)
+            120 (let [[cid k a z ca cz ba bz nm & want] more]
+                  (recur (rest ls) srcs cid (assoc x cid (conj (get x cid []) {:k (num k) :rec [(num a) (num z)] :clo [(num ca) (num cz)] :bun [(num ba) (num bz)] :name nm :want want :l []}))))
+            108 (recur (rest ls) srcs cur (let [v (get x cur) i (dec (count v))] (assoc x cur (assoc v i (update (nth v i) :l conj (subs l 2))))))
+            (r/die 1 (cat* "served-stream: an index row of kind " (subs l 0 1)))))))))
+
+(defn- moved "the definitions [a z) of an install bundle's deps-part d (records bundle-deps), the places of their entries n bytes on"
+  [d a z n]
+  (let [on (fn [i j] (str (+ n (r/to-int (subs d i j)))))]
+    (loop [p a out []]
+      (if (>= p z)
+        out
+        (let [i (+ 3 (r/find-bytes d "\t-\t" p)) j (r/index-of-byte d 45 i) k (r/index-of-byte d 9 j)
+              e (r/find-bytes d "\nN\t" k) e (if (or (< e 0) (>= e z)) z (inc e))]
+          (recur e (conj out (subs d p i) (on i j) "-" (on (inc j) k) (subs d k e))))))))
+
+(defn- renumber "the entries s of one definition (a p.rec's or a bundle's), their form number n: the records' (tag 1) alone hold it"
+  [s n]
+  (loop [p 0 from 0 out []]
+    (if (>= p (count s))
+      (b/join-bytes (conj out (subs s from (count s))))
+      (let [[t q] (u s p)]
+        (case t
+          1 (let [z (skip s q 1) q (past s (skip s z 1)) [k q] (u s q)
+                  q (times (fn [q] (let [[k q] (u s (past s q))] (skip s q k))) q k)]
+              (recur (past s q) z (into out [(subs s from (inc p)) (b/uleb n)])))
+          2 (recur (skip s (past s q) 2) from out)
+          8 (let [[k q] (u s (skip s (past s (past s q)) 1))] (recur (times (fn [q] (past s q)) q k) from out))
+          9 (recur (past s q) from out)
+          10 (recur (skip s q 1) from out)
+          (r/die 1 (cat* "served-stream: tag " (str t) " in a closure's entry")))))))
+
+(defn- spans "[[a z] …] with those that meet made one" [ps]
+  (reduce (fn [out [a z]] (cond (= a z) out (and (seq out) (= (second (peek out)) a)) (conj (pop out) [(first (peek out)) z]) :else (conj out [a z]))) [] ps))
+
+(defn select
+  "the stream of the closure sources wants (paths under the tree) and of all they reach, selected from the whole stream in
+   full into sdir -> its sources, in closure order; ex-info when one is outside the closure. sdir's files are what
+   `records` writes for those sources, with the whole stream's numbers, and `mods` in the modules' place"
+  [full sdir wants]
+  (let [ix (read-index (or (r/read-bytes (r/join-path full "index")) (r/die 1 (cat* "served-stream: no index in " full))))
+        all (:srcs ix) end (peek all)
+        num (zipmap (map :src all) (range))
+        _ (when-let [bad (first (remove num wants))] (r/die 1 (cat* "java-closure: " bad " is outside the closure")))
+        in (into #{} (mapcat (fn [w] (:r (nth all (num w)))) wants))
+        at (filterv in (range (dec (count all))))
+        srcs (mapv (fn [i] (nth all i)) at)
+        ;; the lifted closures named and carried by none of them, linked ahead: evestream's own order
+        ahead (loop [want (into [] (mapcat :w) srcs) have (into #{} (mapcat :c) srcs) out []]
+                (if (empty? want) out
+                    (let [cid (peek want) want (pop want)]
+                      (if (contains? have cid) (recur want have out)
+                          (let [xs (or (get (:x ix) cid) (r/die 1 (cat* "evestream: no closure record carries " cid)))]
+                            (recur (into want (mapcat :want) xs) (conj have cid) (into out xs)))))))
+        ranges (fn [k] (spans (map (fn [i] [(get (nth all i) k) (get (nth all (inc i)) k)]) at)))
+        cut (fn [s ps] (map (fn [[a z]] (subs s a z)) ps))
+        read! (fn [n] (or (r/read-bytes (r/join-path full n)) (r/die 1 (cat* "served-stream: no " full "/" n))))
+        put! (fn [n parts] (r/write-bytes! (r/join-path sdir n) (b/join-bytes parts)))
+        lines! (fn [n ls] (write-lines! (r/join-path sdir n) ls))
+        prec (read! "p.rec") run (read! "run") bun (read! "eve.vsrb") names (r/text-lines (read! "names"))
+        nclo (reduce (fn [n i] (+ n (- (:clo (nth all (inc i))) (:clo (nth all i))))) (count ahead) at)
+        base (:form (first all))
+        head (b/join-bytes (into [(subs bun 0 5)] (map-indexed (fn [i x] (renumber (apply subs bun (:bun x)) i))) ahead))
+        deps (read! "eve.vsrb.deps")
+        shapes (reduce (fn [o [ns nm a]] (if (contains? (:m o) ns) (update-in o [:m ns] conj [nm (r/to-int a)]) {:k (conj (:k o) ns) :m (assoc (:m o) ns [[nm (r/to-int a)]])}))
+                       {:k [] :m {}} (mapcat :h srcs))]
+    (put! "p.rec" (concat (map-indexed (fn [i x] (let [e (apply subs prec (:rec x))] (cat* (b/uleb 1) (b/uleb i) (subs e (skip e 0 2))))) ahead) (cut prec (ranges :rec))
+                          [(b/uleb 2) (b/uleb nclo)] (map (fn [x] (apply subs prec (:clo x))) ahead) (cut prec (ranges :clo-at)) [(b/uleb 0)]))
+    (put! "eve.vsrb" (concat [head] (cut bun (ranges :bun)) [(b/uleb 0)]))
+    (put! "eve.vsrb.deps" (loop [is at o (count head) out [(r/bundle-deps (cat* head (b/uleb 0)))]]
+                            (if (empty? is) out
+                                (let [x (nth all (first is)) y (nth all (inc (first is)))]
+                                  (recur (rest is) (+ o (- (:bun y) (:bun x))) (into out (moved deps (:dep x) (:dep y) (- o (:bun x)))))))))
+    (put! "run" (concat (mapcat (fn [l] [l "\n"]) (distinct (mapcat :l ahead))) (cut run (ranges :run))))
+    (lines! "names" (concat (map :name ahead) (mapcat (fn [[a z]] (subvec names (- a base) (- z base))) (ranges :form))))
+    (lines! "macros" (distinct (mapcat :m srcs)))
+    (lines! "namespaces" (distinct (mapcat :n srcs)))
+    (lines! "files.sha256" (map (fn [s] (cat* (:sha s) "  " (:src s))) srcs))
+    (lines! "srcs" (map :src srcs))
+    (let [ls (shape-text shapes)] (lines! "shapes.vs" ls) (lines! "shapes.forms" [(str (count ls))]))
+    (lines! "forms" [(str (:form end))])
+    (lines! "mods" (cons full (map (fn [[a z]] (words a z)) (concat (map (fn [x] [(:k x) (inc (:k x))]) ahead) (ranges :k)))))
+    (println (cat* "SERVED-STREAM: selected from " full " · files " (str (count srcs)) " · closures ahead " (str (count ahead))))
+    (mapv :src srcs)))
+
+(defn stage-modules!
+  "the modules of the stream in d (`mods`) written into to as the link reads them, m0.wasm … in the stream's order"
+  [d to]
+  (when-let [ms (r/read-bytes (r/join-path d "mods"))]
+    (let [[full & rs] (r/text-lines ms) full (if (= full ".") d full)
+          places (r/text-lines (r/read-bytes (r/join-path full "places"))) bun (r/read-bytes (r/join-path full "eve.vsrb"))]
+      (when (or (nil? bun) (empty? places)) (r/die 1 (cat* "served-stream: no whole stream in " full)))
+      (reduce (fn [n l] (let [[a z] (map r/to-int (r/fields l))]
+                          (doseq [k (range a z)]
+                            (let [[at len] (map r/to-int (r/fields (nth places k)))] (r/write-bytes! (cat* to "/m" (str (+ n (- k a))) ".wasm") (subs bun at (+ at len)))))
+                          (+ n (- z a))))
+              0 rs))))
+
 ;; ── java-closure ────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- closure-refs
+  "what the closure's sources (order) and the lifted closures their records carry reference: {source or cid #{source or cid …}}"
+  [rroot root order]
+  (let [oset (set order)
+        ns-src (reduce (fn [m src] (reduce (fn [m n] (if (contains? m n) m (assoc m n src))) m (ns-names (r/read-bytes (r/join-path root src))))) {} order)
+        recs (vec (keep (fn [[_ _ raw]] (let [x (r/read-record raw)] (when (and (contains? oset (:source x)) (not (contains? r/kernel-links (:link x)))) x)))
+                        (r/all-defs rroot)))
+        va? (fn [nm] (and (>= (count nm) 3) (= (c-at nm 0) 1) (= (subs nm 1 3) "va")))
+        name-src (reduce (fn [m x]
+                           (let [nm (:name x) k (if (va? nm) (subs nm 3) nm)
+                                 m (if (contains? m k) m (assoc m k (:source x)))]
+                             (reduce (fn [m md] (if-let [f (r/present md "fname")] (let [u (r/unesc f)] (if (contains? m u) m (assoc m u (:source x)))) m)) m (:mods x))))
+                         {} recs)
+        edges (fn [out names]
+                (reduce (fn [out nm]
+                          (let [nm (if (va? nm) (subs nm 3) nm)]
+                            (cond (r/starts? nm "clo-") (conj out nm)
+                                  (contains? name-src nm) (conj out (get name-src nm))
+                                  (and (>= (r/index-of-byte nm 47 1) 0) (contains? ns-src (subs nm 0 (r/index-of-byte nm 47 0))))
+                                  (conj out (get ns-src (subs nm 0 (r/index-of-byte nm 47 0))))
+                                  :else out)))
+                        out names))
+        refs (reduce (fn [refs x]
+                       (let [[roles by] (r/leaf-roles+ x)
+                             refs (assoc refs (:source x) (reduce (fn [o role] (edges o (get by role))) (get refs (:source x) #{}) roles))]
+                         (reduce (fn [refs md] (if-let [c (r/present md "cid")]
+                                                 (if (contains? refs c) refs (assoc refs c (edges #{} (get by (get md "role") []))))
+                                                 refs))
+                                 refs (:mods x))))
+                     {} recs)]
+    refs))
+
+(defn- reached "what is reached from the sources want over refs, they among it" [refs want]
+  (loop [todo (vec want) seen #{}]
+    (if (empty? todo) seen
+        (let [x (peek todo) todo (pop todo)]
+          (if (contains? seen x) (recur todo seen) (recur (into todo (get refs x [])) (conj seen x)))))))
+
+(defn- closure-reach "{source [every source it reaches, in closure order]}" [vsdir rroot root order]
+  (reset! r/vs-dir vsdir)
+  (let [refs (closure-refs rroot root order)]
+    (into {} (map (fn [s] [s (filterv (reached refs [s]) order)]) order))))
 
 (defn java-closure
   "served-stream java-closure <records root> <tree root> <src>…: the closure sources a Java prelude links against, in
@@ -206,41 +505,12 @@
    outside the closure (the reason on stderr)"
   [vsdir rroot root files]
   (reset! r/vs-dir vsdir)
-  (let [order (r/eve-order) oset (set order)
+  (let [order (r/served-order) oset (set order)
         want (mapv (fn [f] (if (r/starts? f "/") (relpath f root) f)) files)
         bad (first (remove oset want))]
     (if (some? bad)
       (do (binding [*out* *err*] (print (cat* "java-closure: " bad " is outside the closure\n")) (flush)) 1)
-      (let [ns-src (reduce (fn [m src] (reduce (fn [m n] (if (contains? m n) m (assoc m n src))) m (ns-names (r/read-bytes (r/join-path root src))))) {} order)
-            recs (vec (keep (fn [[_ _ raw]] (let [x (r/read-record raw)] (when (and (contains? oset (:source x)) (not (contains? r/kernel-links (:link x)))) x)))
-                            (r/all-defs rroot)))
-            va? (fn [nm] (and (>= (count nm) 3) (= (c-at nm 0) 1) (= (subs nm 1 3) "va")))
-            name-src (reduce (fn [m x]
-                               (let [nm (:name x) k (if (va? nm) (subs nm 3) nm)
-                                     m (if (contains? m k) m (assoc m k (:source x)))]
-                                 (reduce (fn [m md] (if-let [f (r/present md "fname")] (let [u (r/unesc f)] (if (contains? m u) m (assoc m u (:source x)))) m)) m (:mods x))))
-                             {} recs)
-            edges (fn [out names]
-                    (reduce (fn [out nm]
-                              (let [nm (if (va? nm) (subs nm 3) nm)]
-                                (cond (r/starts? nm "clo-") (conj out nm)
-                                      (contains? name-src nm) (conj out (get name-src nm))
-                                      (and (>= (r/index-of-byte nm 47 1) 0) (contains? ns-src (subs nm 0 (r/index-of-byte nm 47 0))))
-                                      (conj out (get ns-src (subs nm 0 (r/index-of-byte nm 47 0))))
-                                      :else out)))
-                            out names))
-            refs (reduce (fn [refs x]
-                           (let [[roles by] (r/leaf-roles+ x)
-                                 refs (assoc refs (:source x) (reduce (fn [o role] (edges o (get by role))) (get refs (:source x) #{}) roles))]
-                             (reduce (fn [refs md] (if-let [c (r/present md "cid")]
-                                                     (if (contains? refs c) refs (assoc refs c (edges #{} (get by (get md "role") []))))
-                                                     refs))
-                                     refs (:mods x))))
-                         {} recs)
-            seen (loop [todo want seen #{}]
-                   (if (empty? todo) seen
-                       (let [x (peek todo) todo (pop todo)]
-                         (if (contains? seen x) (recur todo seen) (recur (into todo (get refs x [])) (conj seen x))))))]
+      (let [seen (reached (closure-refs rroot root order) want)]
         (doseq [src order] (when (contains? seen src) (println src)))
         0))))
 

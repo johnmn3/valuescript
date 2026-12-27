@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.thread/pmap*
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
+module meta meta.wasm sha256:73be6e494e259c57b83adfe2a1c3a8da9667946d1d6c2522b5ef63a0970a424b 990 kind=0
+module fn fn.wasm sha256:8917d2b848f9328e8f101411934ee1dbf0523296705d5bb54571b23535de59a3 919 kind=1 arity=66 rest=1
+leaf meta 0 "cohost.thread/pmap*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pmap*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/pmap in the layer's shape: futures started over the\x0a   colls, results derefed in order, the future window bounded by the\x0a   pool size + 2 as stock bounds it by the processor count + 2."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01colls"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.thread/send-executor"
+leaf fn 1 "\x02:size"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "map"
+leaf fn 6 "lookup-value"
+leaf fn 7 "clo-a972c3ff2cb66b50"
+leaf fn 8 "make-variadic-fn"
+leaf fn 9 "apply"
+leaf fn 10 "clo-03514102a0963ae2"
+leaf fn 11 "drop"
+type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "lazy-seq*"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/pmap*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

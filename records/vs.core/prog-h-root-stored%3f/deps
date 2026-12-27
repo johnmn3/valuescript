@@ -1,0 +1,12 @@
+=
+not
+vs.core/prog--bit-and--2
+vs.core/prog-h-unbound?
+vs.core/prog-h-var-local?
+vs.core/rt-nil?
+vs.core/rt-str-find
+vs.core/rt-var-flags
+vs.core/rt-var-name
+vs.core/rt-var-root
+vs.core/rt-var-row?
+vs.macros/defn-core

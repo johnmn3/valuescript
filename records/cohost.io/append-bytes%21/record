@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.io/append-bytes!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:deb0cb82902b50fcd5bd1560dc7c702343779f06b5910a084fd86360c3478068 73
+module meta meta.wasm sha256:96f4f11f19c9a19af6fb1f39536f34c944b938b90a9556f094ccbd26798e4e1f 737 kind=0
+module fn fn.wasm sha256:40160c344a27e3bf13a349459f64eaa2bde35e9b1375d65b26a296c7f777e4d0 2146 kind=1 arity=66
+leaf meta 0 "cohost.io/append-bytes!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01append-bytes!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01out"
+leaf meta 10 "\x01bs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "\x02:state"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "deref"
+leaf fn 12 "\x02:closed?"
+leaf fn 13 "\x01java.io.IOException"
+leaf fn 14 "Stream closed"
+leaf fn 15 "cohost.adapter/ex*"
+leaf fn 16 "throw-error"
+leaf fn 17 "update"
+leaf fn 18 "lookup-value"
+leaf fn 19 "\x02:bytes"
+leaf fn 20 "conj"
+leaf fn 21 "vs.core/num-bnot"
+leaf fn 22 "swap!"
+leaf fn 23 "next"
+inline cohost.io/append-byte!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t1] [:Get t0 [:key :state] [:atom t2]] [:Get t0 [:key :state] [:atom t4]] [:Get t2 [:key :closed?] t3] [:Join [:or :nil [:seq t11]] t6 t8] [:Join t1 :nil t9] [:Join t5 :nil t6] [:Join t7 t8 [:or :nil t5]] [:Join t9 [:or :nil [:seq t10]] t7] [:Seqable t1 t10] [:Seqable t5 t11]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/append-bytes!" ["out" "bs"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

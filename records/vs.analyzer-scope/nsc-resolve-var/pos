@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 7 2 29
+b0+99 2 2 3 4 36
+b0+101 2 3 10 3 23 vs.analyzer-scope/nsc-name
+b0+233 2 3 5 3 32
+b0+241 2 2 3 4 36
+b0+242 2 4 5 4 35 vs.analyzer-scope/nsc-resolve-refer-var
+b0+768 2 2 3 4 36
+b0+769 0 0 0 0 0

@@ -1,0 +1,73 @@
+vs-record 1
+name cohost.atom/transition!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:53ebddb99fe9b58124ed52d648f00c28b8a11fba2448a99bb51b0a879802648e 764
+module meta meta.wasm sha256:3853e303ee17093e740890b0a3f51b20f88f5d769789b33f52e2cd194be755cf 1124 kind=0
+module fn fn.wasm sha256:a52af1111dbc159cae44dac54c6cc002da8299f64c8df3b92cde5045ce887e93 3537 kind=1 arity=67
+leaf meta 0 "cohost.atom/transition!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transition!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A swap whose result Eve refused (or a reset to a value Eve\x0a   cannot hold), reached from the unclaimed path: re-run under\x0a   the claim against a fresh root and publish into the host\x0a   seat. f may run twice in this rare case; stock's contract\x0a   already allows f multiple runs."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01args"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:open"
+leaf fn 5 "\x02:gate"
+leaf fn 6 "identical?"
+leaf fn 7 "\x02:readers"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "\x02:busy"
+leaf fn 10 "assoc"
+leaf fn 11 "compare-and-set!"
+leaf fn 12 "\x02:host"
+leaf fn 13 "\x02:cohost.atom/host"
+leaf fn 14 "identity"
+leaf fn 15 "\x02:root"
+leaf fn 16 "apply"
+leaf fn 17 "\x02:validator"
+leaf fn 18 "\x01java.lang.IllegalStateException"
+leaf fn 19 "Invalid reference state"
+leaf fn 20 "cohost.adapter/ex*"
+leaf fn 21 "throw-error"
+leaf fn 22 "\x02:watches"
+leaf fn 23 "vs.core/rt-kvec?"
+leaf fn 24 "vs.core/rt-count-raw"
+leaf fn 25 "vs.core/char-count"
+leaf fn 26 "seq"
+leaf fn 27 "first"
+leaf fn 28 "vs.core/rt-lng-bits"
+leaf fn 29 "vs.core/rt-nth-door"
+leaf fn 30 "vs.core/prog--nth--2"
+leaf fn 31 "nth"
+leaf fn 32 "vs.core/rt-vec-lit"
+leaf fn 33 "next"
+leaf fn 34 "volatile!"
+leaf fn 35 "vector"
+leaf fn 36 "clo-6c943d35821b4237"
+leaf fn 37 "clo-bf0249b4eb0d3283"
+leaf fn 38 "try-runtime"
+inline cohost.atom/claim!
+inline cohost.atom/swap-host!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Assoc t3 [:key :gate] :keyword t3] [:Assoc t4 [:key :root] [:any :apply-unknown] t4] [:Counted t5] [:Get t0 [:key :state] [:atom t3]] [:Get t0 [:key :state] [:atom t4]] [:Get t3 [:key :gate] t8] [:Get t3 [:key :readers] t10] [:Get t4 [:key :root] t11] [:Get t4 [:key :validator] [:or :nil t13]] [:Get t4 [:key :watches] t5] [:Get t6 [:key :eve] [:atom t7]] [:Get t6 [:key :kind] t9] [:Get t6 [:key :root] t12] [:Get t6 [:key :validator] [:or :nil t14]] [:Join [:or :nil [:seq t22]] t18 t20] [:Join t16 [:or :nil [:seq t21]] t19] [:Join t17 :nil t18] [:Join t19 t20 [:or :nil t17]] [:Join t3 :keyword t6] [:Join t5 :nil t16] [:Join t9 :keyword t15] [:Seqable t17 t22] [:Seqable t5 t21]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/transition!" ["a" "f" "args"] [1 :let "s" [2 :call "cohost.atom/claim!" [3 :var "a"]] [4 :if [5 :op "identical?" ["any" "any"] [6 :const :other] [7 :var "s"]] [8 :call "cohost.atom/swap-host!" [9 :var "a"] [10 :var "f"] [11 :var "args"]] [12 :let "released" [13 :any "no-axiom volatile!"] [14 :any "op try"]]]]]
+cost none :callee 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.memory/transient-value?
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:05d3b8b92a86c54881a0d468949d6c7577fb1e820a6b7a24ed12f2ab48c71c4e 125
+module meta meta.wasm sha256:1afcde8be24e19f0325793edd3cda9ce9f3e77ad58c7166bde67e2bb18a543a0 827 kind=0
+module fn fn.wasm sha256:2fba93fc6cf6af0c5a104bbfdc62b1972af827f520b2739de17334e79eb0a5b1 697 kind=1 arity=65
+leaf meta 0 "cohost.memory/transient-value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01transient-value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when x is a layer guarded transient."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/transient"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+type 1 [:all [t0 t1] [[:Get t0 [:key :cohost/kind] t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.memory/transient-value?" ["x"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :op "identical?" ["any" "any"] [6 :const :other] [7 :let "r__gdf1215010432_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf1215010432_0"]]]] [13 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

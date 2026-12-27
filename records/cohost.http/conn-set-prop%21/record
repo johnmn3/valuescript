@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.http/conn-set-prop!
+source vendor/cohost/src/cohost/http.cljc
+span sha256:c99928f1a7edb9f1658f1c7ce83293db0c92be04e3ed7d7ae0bc42a757f5a808 147
+module meta meta.wasm sha256:667534e0802425ed974603e07760127e626dedca5f72f71d9c34ad7396cd9672 752 kind=0
+module fn fn.wasm sha256:323f76cfd93ff9d3d70ab34388e042b46e786c108203f4fa621e12311d4da1d6 783 kind=1 arity=67
+leaf meta 0 "cohost.http/conn-set-prop!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conn-set-prop!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "update"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:props"
+leaf fn 6 "clo-884f79739ad1bd1a"
+leaf fn 7 "vs.core/prog-h-state-swap-plain4"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :state] t3]] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/conn-set-prop!" ["c" "k" "v"] [1 :any "op do"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

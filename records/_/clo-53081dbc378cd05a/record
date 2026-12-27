@@ -2,10 +2,10 @@ vs-record 1
 name clo-53081dbc378cd05a
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:d49070ebda1c286a2b3551e581e728559fe521051d317c729aa58209cb5e91c9 2642
-module clo-53081dbc378cd05a clo-53081dbc378cd05a.wasm sha256:77af458db6d78ad092f0b6a532f35c76d9da382de8e008827572b4362f31e837 984 kind=1 cid=clo-53081dbc378cd05a capc=2 argc=2 arity=68
+module clo-53081dbc378cd05a clo-53081dbc378cd05a.wasm sha256:42ce7d188a4670856a18d933ef51a675f3de333e9684c6247571f6bb9b25d759 1063 kind=1 cid=clo-53081dbc378cd05a capc=2 argc=2 arity=68
 leaf clo-53081dbc378cd05a 0 "nth"
 leaf clo-53081dbc378cd05a 1 "vs.core/num-zero?"
 leaf clo-53081dbc378cd05a 2 "vs.core/num-inc"
 leaf clo-53081dbc378cd05a 3 "vs.core/rt-vec-lit"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

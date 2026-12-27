@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.core/hash
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:dc96ac1f2f898228ec573c90e4e522375b7f1117bc95886cf839907fab98bb24 300
+module meta meta.wasm sha256:f02aeb988f153af32768baf4a066f24687dc4eb669b46e64d03d542e09197148 1052 kind=0
+module fn fn.wasm sha256:829547b1ce45b737970e1a9ddd89430d0a3ff2a0eabf4ab7b359c5e6f7fe926d 1191 kind=1 arity=65
+leaf meta 0 "cohost.core/hash"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the hash code of its argument. Note this is the hash code\x0a  consistent with =, and thus is different than .hashCode for Integer,\x0a  Short, Byte and Clojure collections."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.memory/root"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "cohost.memory/hosting"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:value?"
+leaf fn 10 "boolean"
+leaf fn 11 "cohost.memory/canonical-form-of"
+leaf fn 12 "hash"
+inline cohost.shim/Util-hasheq
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :cohost/kind] t1] [:Get t0 [:key :memory/form] t2]] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/hash" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

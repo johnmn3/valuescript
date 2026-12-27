@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.io/input-stream-over-bytes
+source vendor/cohost/src/cohost/io.cljc
+span sha256:88a22db9f2f8bc402f3364253b5cedcc8730271b3bcbca4ac43a2bbc3261e3c0 104
+module meta meta.wasm sha256:966656be4520b235febef8d5ee2e73f789c558f8d57e792da4eb0d6ac8dbcc4d 758 kind=0
+module fn fn.wasm sha256:c0e3f155570480b655b743d8801033c4fdaff06c9b9957709a900ddbde23e7bd 597 kind=1 arity=66
+leaf meta 0 "cohost.io/input-stream-over-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01input-stream-over-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01kind"
+leaf meta 10 "\x01bs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:bytes"
+leaf fn 1 "vec"
+leaf fn 2 "\x02:pos"
+leaf fn 3 "\x02:closed?"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "atom"
+leaf fn 6 "cohost.io/value"
+type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/input-stream-over-bytes" ["kind" "bs"] [1 :call "cohost.io/value" [2 :var "kind"] [3 :any "no-axiom atom"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

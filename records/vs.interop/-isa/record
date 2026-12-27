@@ -1,0 +1,15 @@
+vs-record 1
+name vs.interop/-isa
+source src/vs/interop.vs
+span sha256:b5fa54884a0b5a758eb985c84686ba9421bcc11e2d2e3d5c74d123f107f5d7b8 20
+module value value.wasm sha256:bb116810247550adb25883d5b6987cdd41a2cab95d86486d9c25482dafb5162c 511 kind=2
+leaf value 0 "vs.interop/-isa"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.interop/-isa" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

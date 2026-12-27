@@ -1,0 +1,20 @@
+vs-record 1
+name java.io.FileReader/__form1
+source src/java/io/FileReader.vs
+span sha256:15239b46e401cffdd94361102d7f621e19577193658ccc532734668cbc698ba9 415
+module meta meta.wasm sha256:1833a8931887ae1ebc18de0bee817db012ef3efaa0ec53fd3a3e3e19056b628b 786 kind=0
+leaf meta 0 "java.io.FileReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.InputStreamReader"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-22a9852af947de88"
+leaf meta 6 "clo-5e14ebff25ba319d"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.interop/register-class!"
+inline java.io.InputStreamReader/-state
+inline vs.interop/new-object
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

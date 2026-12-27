@@ -1,0 +1,17 @@
+vs-record 1
+name clo-65f007437851d0f7
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+module clo-65f007437851d0f7 clo-65f007437851d0f7.wasm sha256:8b2a608060b321c5b1dc9e831969096fb2061c7c15a0a076af89bab47ba14804 1033 kind=1 cid=clo-65f007437851d0f7 capc=1 argc=1 arity=66
+leaf clo-65f007437851d0f7 0 "cohost.core/is$clojure_lang_ISeq"
+leaf clo-65f007437851d0f7 1 "lookup-value"
+leaf clo-65f007437851d0f7 2 "cohost.core/first"
+leaf clo-65f007437851d0f7 3 "list"
+leaf clo-65f007437851d0f7 4 "cohost.core/next"
+leaf clo-65f007437851d0f7 5 "concat"
+leaf clo-65f007437851d0f7 6 "seq"
+leaf clo-65f007437851d0f7 7 "cohost.core/is$clojure_lang_IMeta"
+leaf clo-65f007437851d0f7 8 "cohost.core/dot$meta"
+leaf clo-65f007437851d0f7 9 "cohost.core/dot$withMeta"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

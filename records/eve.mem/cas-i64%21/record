@@ -3,7 +3,7 @@ name eve.mem/cas-i64!
 source vendor/eve/src/eve/mem.cljc
 span sha256:cd85a623c1c4a3165be5fa19bc0cf289619b39f0e91f1495ed076e1426370efa 81
 module meta meta.wasm sha256:0241d4ae1d6255278bd88cda4de21b4e843f248b574097d061311a6213fbd595 755 kind=0
-module fn fn.wasm sha256:bf5c2e90c8ec883ce08eaea79ca220a5aa8a05881f20c854eebe1bf6169c5167 675 kind=1 arity=68
+module fn fn.wasm sha256:f4526fd88b71aff2d4bbefd326bfa0461fcf53d849eab2aae70bfbc342019c84 754 kind=1 arity=68
 leaf meta 0 "eve.mem/cas-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/cas-i64!" ["r" "byte-off" "exp" "des"] [1 :call "eve.mem/-cas-i64!" [2 :var "r"] [3 :var "byte-off"] [4 :var "exp"] [5 :var "des"]]]
 cost none :callee 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

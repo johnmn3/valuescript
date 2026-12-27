@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/strip-ns
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b27900f9c3148b3e7d42be64a5a12da9024e075ac7ee7ffd03b5106a3ee2d4f8 108
+module meta meta.wasm sha256:9f01770dd554c6a886a06d520ac6799ea6dddc240d073c96d67553acab10ea73 779 kind=0
+module fn fn.wasm sha256:fc02066dbf3ea0223941e4733a02d2a436dbc0bcf41f2e4f323605bd89dd222c 599 kind=1 arity=65
+leaf meta 0 "cohost.shim/strip-ns"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01strip-ns"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01named"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "symbol?"
+leaf fn 1 "name"
+leaf fn 2 "symbol"
+leaf fn 3 "keyword"
+type 1 [:all [t0] [] [:fn [[t0] [:or :keyword :symbol]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/strip-ns" ["named"] [1 :if [2 :any "no-axiom symbol?"] [3 :any "no-axiom symbol"] [4 :any "no-axiom keyword"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

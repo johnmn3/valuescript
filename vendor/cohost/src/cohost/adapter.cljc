@@ -125,6 +125,7 @@
    :loop-rebind-shadow? [[] "true when the host's compiler fails on a loop* binding a name an enclosing loop* binds (jank 0.1: C++ codegen, use of undeclared identifier 'sNN'): the codemod binds such a name under a fresh one and rebinds it with let* at the top of the body (recur is positional, so the loop is the same); default false"]
    :empty-queue     [[] "the host's empty persistent queue (clojure.lang.PersistentQueue/EMPTY), or nil"]
    :host-class      [['token] "the host's own class or interface a JVM class token names, or nil: instance? also asks it"]
+   :tagged-class    [['x] "the JVM class token (a symbol) of a map the host tags with a class of its own (VS's {:vs-type \"clojure.lang.Var$Unbound\" :var v}), or nil (the default): class-of asks it before naming a map a map"]
    :host-instance?  [['token 'x] "is x, an object that is not the host's own data, an instance of the JVM class token on this host? (default: instance? of :host-class)"]
    :class-instance? [['c 'x] "(instance? c x) for a class value c that is no JVM class token: a type user code defined, a host class (default: the host's instance?)"]
    :protocol-impl-style [[] ":clj when extend-protocol / extend-type take (m ([x] ...) ([x y] ...)); :per-arity when they take one clause per arity (basilisp)"]
@@ -136,6 +137,7 @@
    :expand-macro    [['var 'form 'locals] "nil (the default), or a fn: the expansion of a call (form) of the cohost macro var holds, as the macro wrote it, with an &env of the locals; form itself when var holds none (let-go, whose compiler hands a macro no &env: the codemod expands it in place)"]
    :expand-spec-heads? [[] "true when a spec head (deftype / defrecord / reify / extend-type / extend-protocol / extend / definterface / defprotocol) that resolves to a cohost macro must go through the codemod's macro-expansion path like a call, because the head is the adapter's own macro rather than the host compiler's (jank, whose deftype is a :cohost-types adapter macro); nil (the default): the spec form passes through to the host compiler as today"]
    :host-type       [['token] "the host type (form) an extend / extend-type / extend-protocol position names for a JVM class token, a vector of them, or nil to keep the class symbol"]
+   :shim-members!   [['m] "takes the shim's instance methods, {method name -> fn of (obj & args)}, for a host whose own reflector answers (.m x) on an object the shim made (optional; default: ignored)"]
    :user-type?      [['x] "is x an instance of a type user code defined -- deftype, defrecord, reify, proxy -- rather than the host's own data? (.m x args) in source then reaches x's own member before the shim's method; default false"]
    :new-instance    [['desc 'fields] "a new instance of the user type desc (a descriptor map) with these field values, on a :cohost-types host; the shim's type dispatch keys off :instance-desc, not this"]
    :instance-desc   [['x] "the descriptor (a map) of the cohost type x is an instance of, on a :cohost-types host, or nil; the descriptor carries the type's own fns for the operations the host's fns cannot do on it (:count :assoc :dissoc :conj :nth :empty :seq :get :deref :compare :reduce)"]
@@ -183,9 +185,9 @@
    :exception-cause [['e] "Throwable.getCause (default: ex-cause)"]
    :ex-trace        [['e] "the exception's stack as data: a vector of [class method file line] frames, class a symbol naming the class as the JVM names it (ns$fn, munged), method a symbol ('invoke for a Clojure fn frame), file a string or nil, line an integer; [] (the default) where the host has no trace"]
    ;; host facts
-   :nano-time       [[] "System/nanoTime: a monotonic clock, in nanoseconds"]
-   :current-time-millis [[] "System/currentTimeMillis"]
-   :exit            [['code] "System/exit: end the process with the exit code, standard output flushed; the default knows every host"]
+   :nano-time       [[] "a monotonic clock, in nanoseconds (the JVM's System/nanoTime)"]
+   :current-time-millis [[] "the wall clock in milliseconds (the JVM's System/currentTimeMillis)"]
+   :exit            [['code] "end the process (the JVM's System/exit) with the exit code, standard output flushed; the default knows every host"]
    :math-ceil       [['x] "Math/ceil of a double"]
    :math-floor      [['x] "Math/floor of a double"]
    :math-sqrt       [['x] "Math/sqrt of a double"]
@@ -206,6 +208,7 @@
    :lower-case      [['s] "String.toLowerCase"]
    :re-find-at      [['re 's 'from] "the first match of re in s at or after index from: [start end [group0 group1 ...]] (nil for an unmatched group), or nil"]
    :re-match-full   [['re 's] "re matching all of s: [0 (count s) groups], or nil"]
+   :re-looking-at   [['re 's] "Matcher.lookingAt(): re matching a prefix of s, [0 end groups], or nil (default nil: the shim asks :re-find-at from 0 and keeps a match at 0)"]
    :re-group-count  [['re] "the number of capturing groups in re"]
    :re-source       [['re] "Pattern.pattern(): re's source string (default: (str re))"]
    :re-pattern      [['s] "Pattern.compile(s): the host's regex of the JVM source string s (default: the host's re-pattern)"]
@@ -475,11 +478,14 @@ namespace cohost_err {
     :java-statics {}
     :host-class (fn [_] nil)
     :host-instance? nil
+    :tagged-class (fn [_] nil)
+    :shim-members! nil
     :math {}
     :upper-case (unsupported :upper-case)
     :lower-case (unsupported :lower-case)
     :re-find-at (unsupported :re-find-at)
     :re-match-full (unsupported :re-match-full)
+    :re-looking-at nil
     :re-group-count (unsupported :re-group-count)
     :string-builder generic-sb
     :sb-append! generic-sb-append!
@@ -688,8 +694,13 @@ namespace cohost_err {
 (defn meta* [x] ((cap :meta) x))
 (defn java-statics [] (get @installed :java-statics {}))
 (defn host-class [token] ((cap :host-class) token))
+(defn tagged-class [x] ((cap :tagged-class) x))
 (def ^:private host-classes (atom {}))
 (defn class-instance? [c x] ((cap :class-instance?) c x))
+(defn shim-members!
+  "Hands the host the shim's instance methods by name (optional :shim-members!)."
+  [m]
+  (when-let [f (get @installed :shim-members!)] (f m)))
 (defn host-instance?
   "The host's own instance? answer for a JVM class token, or nil."
   [token x]

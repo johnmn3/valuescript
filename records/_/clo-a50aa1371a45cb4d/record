@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a50aa1371a45cb4d
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2b58aa278a3446b6156e90716083d759548f319b1a874964ab6d166499615e8a 1235
+module clo-a50aa1371a45cb4d clo-a50aa1371a45cb4d.wasm sha256:65bbb48e831fe925ebeb9c031abdc6355e2960675f7be76c4402c52650cbca1f 704 kind=1 cid=clo-a50aa1371a45cb4d capc=2 argc=2 arity=68
+leaf clo-a50aa1371a45cb4d 0 "vs.core/rt-vec-lit"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

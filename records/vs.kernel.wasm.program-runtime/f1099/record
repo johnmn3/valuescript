@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f1099
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:186f127460db1af3cfe7961be09d55bd4c47f757dfd4c8939ede4575c982aa63 80
-module kbody k1.body sha256:658c762c4d4ae0df7394e1820abb64bbaef9046f74ab32df09690c9501cfede4 10 mode=k1
+module kbody k1.body sha256:7b670ca63817bc510ef09d57c6786d326a6880ad5d4469bc3c1f859a4a0e69a9 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-truthy?"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

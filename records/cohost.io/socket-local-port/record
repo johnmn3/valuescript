@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.io/socket-local-port
+source vendor/cohost/src/cohost/io.cljc
+span sha256:29939642edc8cfe47ab2155b413dcda90d116276a75efede9e734f5878392bae 56
+module meta meta.wasm sha256:295623fe783608f87170e13f9eb3ae066c4af8fb48e39a4067eef5d42b527768 730 kind=0
+module fn fn.wasm sha256:3930c5a6ef9c5171f701f7e33c79f61b227530204b2740f0edab1ce2be7e2d8d 599 kind=1 arity=65
+leaf meta 0 "cohost.io/socket-local-port"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01socket-local-port"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:local-port"
+inline cohost.io/state-of
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :local-port] t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/socket-local-port" ["s"] [1 :let "c__gdf562125040_0" [2 :any "no-axiom deref"] [3 :let "r__gdf562125040_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf562125040_0"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.core/dissoc!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ad1e55a3af0a30c2a8af45b566ca38d3ff2e2c54fb0bae4aa09e05aafa0973b1 377
+module meta meta.wasm sha256:2ae096ded3b01141b16695ee180632c7261633c8639689dd779a64c7f8f6596c 991 kind=0
+module fn fn.wasm sha256:107f3ef7e72974fb6e73c03a031aa47eeaaca01a71574e25525d078ce7eeca7e 598 kind=1 arity=66
+leaf meta 0 "cohost.core/dissoc!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dissoc!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01map"
+leaf meta 10 "\x01key"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01ks"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Returns a transient map that doesn't contain a mapping for key(s)."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.1"
+leaf meta 19 "\x02:static"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$without"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/cast$clojure_lang_ITransientMap"
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[:nil t0] t1] [[:nil t2 & t3] t4]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/dissoc!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

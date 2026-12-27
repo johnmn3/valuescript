@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/cast$clojure_lang_ITransientAssociative
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:30cb705e36345ce9de32546020e15c426c29ac2bc9d8c0d04875483ece493811 110
+module value value.wasm sha256:f9176371fdbf229b51f46e02052e0019e33ec57a00f2fc91a167874e191a932d 557 kind=2
+module meta meta.wasm sha256:4165eeae0c32d54704e7ad3e0f4a5ba52917ce480dfa29c324604688b6becc51 516 kind=0
+leaf value 0 "cohost.core/cast$clojure_lang_ITransientAssociative"
+leaf value 1 "\x01clojure.lang.ITransientAssociative"
+leaf value 2 "cohost.shim/cast-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/cast$clojure_lang_ITransientAssociative"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] :nil]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/cast$clojure_lang_ITransientAssociative" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

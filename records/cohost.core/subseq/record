@@ -1,0 +1,65 @@
+vs-record 1
+name cohost.core/subseq
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3d32968f8c60f27a2501630084676b8b06b3560624152b23b45b1830e227015d 898
+module meta meta.wasm sha256:79b130e556aaae70342a717646f788d3046197b1adab738104aca159fe88c26c 1157 kind=0
+module fn fn.wasm sha256:0ab8125ceb331566ef2478f69163ef9d2153464662eab7ae0c8696143ad0758b 1433 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:0159a32bc9c6a5a72955c721c2d6d8c9f070205eef82d076148464911ecc79ea 1115 kind=1 arity=69
+leaf meta 0 "cohost.core/subseq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01subseq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sc"
+leaf meta 10 "\x01test"
+leaf meta 11 "\x01key"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01start-test"
+leaf meta 14 "\x01start-key"
+leaf meta 15 "\x01end-test"
+leaf meta 16 "\x01end-key"
+leaf meta 17 "list"
+leaf meta 18 "\x02:doc"
+leaf meta 19 "sc must be a sorted collection, test(s) one of <, <=, > or\x0a  >=. Returns a seq of those entries with keys ek for\x0a  which (test (.. sc comparator (compare ek key)) 0) is true"
+leaf meta 20 "\x02:added"
+leaf meta 21 "1.0"
+leaf meta 22 "\x02:static"
+leaf meta 23 "vs.core/rt-ds-lit"
+leaf meta 24 "vs.core/rt-ds-put"
+leaf meta 25 "vs.core/rt-kvmap-ds"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/mk-bound-fn"
+leaf fn 1 "cohost.core/>="
+leaf fn 2 "make-fn-value"
+leaf fn 3 "\x01vacohost.core/>="
+leaf fn 4 "make-variadic-fn"
+leaf fn 5 "cons"
+leaf fn 6 "make-arity-fn"
+leaf fn 7 "cohost.core/>"
+leaf fn 8 "\x01vacohost.core/>"
+leaf fn 9 "vs.core/rt-ds-lit"
+leaf fn 10 "vs.core/rt-ds-put"
+leaf fn 11 "vs.core/rt-setof-ds"
+leaf fn 12 "cohost.core/dot$seqFrom"
+leaf fn 13 "lookup-value"
+leaf fn 14 "nth"
+leaf fn 15 "cohost.core/next"
+leaf fn 16 "cohost.core/dot$seq"
+leaf fn 17 "cohost.core/take-while"
+leaf fn.1 0 "cohost.core/dot$seqFrom"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "nth"
+leaf fn.1 3 "cohost.core/mk-bound-fn"
+leaf fn.1 4 "cohost.core/next"
+leaf fn.1 5 "cohost.core/take-while"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [] [:fn [[t0 [:fn [[t1 :long] t2]] t3] [:any :call-any]] [[t4 [:fn [[t5 :long] t6]] t7 [:fn [[t8 :long] t9]] t10] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/subseq" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

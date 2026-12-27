@@ -1,0 +1,4 @@
+java.net.URI/one-of?
+java.net.URI/unreserved?
+vs.macros/defn-core
+vs.macros/or-core

@@ -4,11 +4,13 @@
 conj
 form-count
 form-nth
+vs.analyzer/mx-name-var
 vs.analyzer/rt-loc-unplace
 vs.core/prog--apply--2
 vs.core/prog-h-cpr
 vs.core/prog-h-misc-form-val
 vs.core/prog-h-pm-user
+vs.core/prog-h-svc-arm!
 vs.core/rt-supersede
 vs.macros/defn-core
 vs.reader/read-string-all

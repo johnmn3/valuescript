@@ -1,0 +1,21 @@
+vs-record 1
+name clo-b9856296863f4c3a
+source src/java/io/PrintWriter.vs
+span sha256:8914d2e376ead22e2f1e0759ba930c00ad1d869e845ad564fe3911b0c42543a0 251
+module clo-b9856296863f4c3a clo-b9856296863f4c3a.wasm sha256:6ecee9bbd449d6e1bce897b9b1a6c58dee34658da8ba07435638ac1b81326863 835 kind=1 cid=clo-b9856296863f4c3a capc=0 argc=3 arity=67
+leaf clo-b9856296863f4c3a 0 "\x02:st"
+leaf clo-b9856296863f4c3a 1 "\x02:out"
+leaf clo-b9856296863f4c3a 2 "java.io.PrintWriter/target"
+leaf clo-b9856296863f4c3a 3 "\x02:auto"
+leaf clo-b9856296863f4c3a 4 "\x02:error"
+leaf clo-b9856296863f4c3a 5 "\x02:closed"
+leaf clo-b9856296863f4c3a 6 "vs.core/rt-ds-lit"
+leaf clo-b9856296863f4c3a 7 "vs.core/rt-ds-put"
+leaf clo-b9856296863f4c3a 8 "vs.core/rt-kvmap-ds"
+leaf clo-b9856296863f4c3a 9 "atom"
+leaf clo-b9856296863f4c3a 10 "vs.core/rt-kvmap-own"
+leaf clo-b9856296863f4c3a 11 "\x02:vs-type"
+leaf clo-b9856296863f4c3a 12 "java.io.PrintWriter"
+leaf clo-b9856296863f4c3a 13 "assoc"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -1,0 +1,25 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-both
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:2957e8f42ac600a13c0db13be75240cb02ba01cb84c5a5ead4d641fb706bcd32 529
+order 1
+module fn fn.wasm sha256:5a181df8c7c70c9f54b38974c11b8a9e9f5e5b1841e39b5730dcf55aaba68685 1524 kind=1 arity=67
+leaf fn 0 "java.util.concurrent.CompletableFuture/-new-cf"
+leaf fn 1 "identity"
+leaf fn 2 "clo-1be254a8cd4b0ecc"
+leaf fn 3 "\x02:state"
+leaf fn 4 "get"
+leaf fn 5 "deref"
+leaf fn 6 "\x02:status"
+leaf fn 7 "\x02:pending"
+leaf fn 8 "values-equal"
+leaf fn 9 "\x02:deps"
+leaf fn 10 "conj"
+leaf fn 11 "assoc"
+leaf fn 12 "compare-and-set!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Assoc t5 [:key :deps] t6 t5] [:Assoc t7 [:key :deps] t8 t7] [:Conj t10 [:fn [[] [:or :boolean :nil]]] t8] [:Conj t9 [:fn [[] [:or :boolean :nil]]] t6] [:Get [:or :nil t12] [:key :message] t23] [:Get [:or :nil t14] [:key :message] t24] [:Get t0 [:key :state] [:atom t11]] [:Get t0 [:key :state] [:atom t17]] [:Get t0 [:key :state] [:atom t5]] [:Get t1 [:key :state] [:atom t13]] [:Get t1 [:key :state] [:atom t19]] [:Get t1 [:key :state] [:atom t7]] [:Get t11 [:key :error] [:or :nil t12]] [:Get t11 [:key :status] t15] [:Get t11 [:key :value] t2] [:Get t13 [:key :error] [:or :nil t14]] [:Get t13 [:key :status] t16] [:Get t13 [:key :value] t3] [:Get t17 [:key :status] t18] [:Get t19 [:key :status] t20] [:Get t5 [:key :deps] t9] [:Get t5 [:key :status] t21] [:Get t7 [:key :deps] t10] [:Get t7 [:key :status] t22] [:Join [:or :nil t12] :nil t25] [:Join [:or :nil t14] :nil t26] [:Join t23 t25 [:or :nil :string]] [:Join t24 t26 [:or :nil :string]]] [:fn [[t0 t1 [:fn [[t2 t3] t4]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.CompletableFuture/-both" ["a" "b" "f"] [1 :let "dst" [2 :call "java.util.concurrent.CompletableFuture/-new-cf"] [3 :let "go" [4 :fn []] [5 :any "op do"]]]]
+cost none :callee 2
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,10 @@
+assoc
+conj
+count
+get
+java.util.PriorityQueue/-sift-up
+nil?
+vs.core/prog-h-state-swap-plain2
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/when-core

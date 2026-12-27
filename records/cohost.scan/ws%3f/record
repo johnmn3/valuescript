@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.scan/ws?
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:968e17ca365014258d0c372fc2655c078c4ba9905fbfbca34269f28838805240 98
+module meta meta.wasm sha256:ff9e974d911678b78181ced73083fabcf84316d11dbbac4b7121bd07c151e4c5 765 kind=0
+module fn fn.wasm sha256:f00f04e2c5bbbd19cde89fd4bc66a4eab11044404f97fc85e2515eef75cd4e6b 1021 kind=1 arity=65
+leaf meta 0 "cohost.scan/ws?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ws?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x04 "
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "\x04,"
+leaf fn 3 "\x04\x0a"
+leaf fn 4 "\x04\x09"
+leaf fn 5 "\x04\x0d"
+leaf fn 6 "\x04\x0c"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/ws?" ["c"] [1 :let "or__0" [2 :any "no-axiom vs.core/num-equals"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom vs.core/num-equals"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom vs.core/num-equals"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom vs.core/num-equals"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom vs.core/num-equals"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :any "no-axiom vs.core/num-equals"]]]]]]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

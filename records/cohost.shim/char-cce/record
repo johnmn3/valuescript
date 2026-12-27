@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/char-cce
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0b4fcad41ab890550e9686efede6566f121d58bc93aac0598bdab25873ed7a9b 129
+module meta meta.wasm sha256:5ca631015a479e7bd9432a8fa635e49ebde48aba87cf39096c87f699b3342058 759 kind=0
+module fn fn.wasm sha256:91c4dd95ac009bf22f8b62bcd052b68bb3b1df5f7e9c800a5396a6a4a031c89d 536 kind=1 arity=64
+leaf meta 0 "cohost.shim/char-cce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char-cce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.ClassCastException"
+leaf fn 1 "class java.lang.Character cannot be cast to class java.lang.Number"
+leaf fn 2 "cohost.adapter/ex*"
+type 1 [:fn [[] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/char-cce" [] [1 :call "cohost.adapter/ex*" [2 :any "op quote"] [3 :const :other]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.core/__form620
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:095f4e9c4eb473f6cf80530656093816de619b60d0b1ef49a076859456331425 327
+module meta meta.wasm sha256:3a87130c37872c9d85b732d46391d946d685d2906316354eb2d9fbfad2f18e74 751 kind=0
+leaf meta 0 "cohost.core/chars"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01chars"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01xs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Casts to chars[]"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.1"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

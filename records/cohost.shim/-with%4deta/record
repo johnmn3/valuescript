@@ -1,0 +1,59 @@
+vs-record 1
+name cohost.shim/-withMeta
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4e73ed00e7928a6f4696a33b87fc35cf25cffad162437e336c74636b6152cf34 1052
+module meta meta.wasm sha256:403adbe294f7e65ea88fc11ef20cb289493c828205146bea8e18c0d2ac18d7fd 489 kind=0
+module fn fn.wasm sha256:973288cea6195ad4fa75fca79eb45aacf47dcf5eb2c2e537a1f3173228c74580 3202 kind=1 arity=66
+leaf meta 0 "cohost.shim/-withMeta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "cohost.atom/apply-meta!"
+leaf fn 7 "with-meta"
+leaf fn 8 "cohost.shim/h-sorted?"
+leaf fn 9 "lookup-value"
+leaf fn 10 "\x02:cohost.memory/transient"
+leaf fn 11 "\x02:memory/state"
+leaf fn 12 "deref"
+leaf fn 13 "\x02:sealed"
+leaf fn 14 "Transient used after persistent! call"
+leaf fn 15 "\x02:type"
+leaf fn 16 "\x02:cohost.memory/transient-sealed"
+leaf fn 17 "zipmap"
+leaf fn 18 "ex-info"
+leaf fn 19 "throw-error"
+leaf fn 20 "\x02:memory/scope"
+leaf fn 21 "\x02:closed"
+leaf fn 22 "Transient used outside its scope"
+leaf fn 23 "\x02:cohost.memory/transient-scope-closed"
+leaf fn 24 "vs.core/rt-win-open"
+leaf fn 25 "vs.core/rt-win-q1"
+leaf fn 26 "vs.core/rt-win-q2"
+leaf fn 27 "assoc"
+leaf fn 28 "\x02:meta"
+leaf fn 29 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 30 "cohost.memory/hosting"
+leaf fn 31 "\x02:value?"
+leaf fn 32 "boolean"
+leaf fn 33 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 34 "\x02:cohost.memory/no-hosting"
+leaf fn 35 "\x02:op"
+leaf fn 36 "\x02:with-meta"
+leaf fn 37 "vs.core/rt-kvmap-own"
+inline cohost.atom/atom-value?
+inline cohost.atom/with-meta-atom
+inline cohost.memory/eve-backed?
+inline cohost.memory/t-with-meta
+inline cohost.memory/with-meta*
+inline cohost.shim/transient-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34] [[:Assoc t2 [:key :gate] :keyword t2] [:Get t0 [:key :cohost/kind] t28] [:Get t0 [:key :memory/scope] [:atom t5]] [:Get t0 [:key :memory/state] [:atom t25]] [:Get t0 [:key :state] [:atom t15]] [:Get t0 [:key :state] [:atom t19]] [:Get t0 [:key :state] [:atom t22]] [:Get t0 [:key :state] [:atom t2]] [:Get t0 [:key :state] [:atom t9]] [:Get t11 [:key :eve] [:atom t12]] [:Get t11 [:key :fresh] [:or :nil t14]] [:Get t11 [:key :gate] t18] [:Get t11 [:key :root] t24] [:Get t11 [:key :validator] [:or :nil t27]] [:Get t15 [:key :gate] t16] [:Get t19 [:key :kind] t20] [:Get t19 [:key :meta] t3] [:Get t2 [:key :gate] t17] [:Get t2 [:key :readers] t23] [:Get t22 [:key :meta] t7] [:Get t25 [:key :sealed] t26] [:Get t3 :keyword t4] [:Get t5 [:key :closed] t6] [:Get t7 [:key :eve/conveys] t8] [:Get t9 [:key :eve] t10] [:Get t9 [:key :frame] [:or :nil t13]] [:Get t9 [:key :kind] t21] [:Join [:or :nil t1] :keyword t34] [:Join t14 :boolean t29] [:Join t15 t33 t11] [:Join t2 :keyword t30] [:Join t20 :keyword t31] [:Join t21 :keyword t32] [:Join t24 t12 :nil] [:Join t30 t15 t33]] [:fn [[t0 [:map :keyword t1]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-withMeta" ["x" "m"] [1 :if [2 :call "cohost.atom/atom-value?" [3 :var "x"]] [4 :call "cohost.atom/with-meta-atom" [5 :var "x"] [6 :var "m"]] [7 :if [8 :call "cohost.shim/transient-value?" [9 :var "x"]] [10 :call "cohost.memory/t-with-meta" [11 :var "x"] [12 :var "m"]] [13 :if [14 :call "cohost.memory/eve-backed?" [15 :var "x"]] [16 :call "cohost.memory/with-meta*" [17 :var "x"] [18 :var "m"]] [19 :any "no-axiom with-meta"]]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,29 @@
+vs-record 1
+name clo-d2b7e67bdb61b9e5
+source src/java/io/BufferedInputStream.vs
+span sha256:2e6c39c6d5b916efb8c9a6b3851c61dfd60b7853dac3a71705dab104c7d5e2b4 2723
+module clo-d2b7e67bdb61b9e5 clo-d2b7e67bdb61b9e5.wasm sha256:0cbd1edd9fa89d0fd077c86a7c1630fed9303a8595c2a29e7d277a7a3681c0bb 1015 kind=1 cid=clo-d2b7e67bdb61b9e5 capc=0 argc=2 arity=66
+leaf clo-d2b7e67bdb61b9e5 0 "\x02:vs-type"
+leaf clo-d2b7e67bdb61b9e5 1 "java.lang.IllegalArgumentException"
+leaf clo-d2b7e67bdb61b9e5 2 "\x02:message"
+leaf clo-d2b7e67bdb61b9e5 3 "Buffer size <= 0"
+leaf clo-d2b7e67bdb61b9e5 4 "\x02:cause"
+leaf clo-d2b7e67bdb61b9e5 5 "vs.core/rt-kvmap-own"
+leaf clo-d2b7e67bdb61b9e5 6 "throw-error"
+leaf clo-d2b7e67bdb61b9e5 7 "\x02:st"
+leaf clo-d2b7e67bdb61b9e5 8 "\x02:in"
+leaf clo-d2b7e67bdb61b9e5 9 "\x02:buf"
+leaf clo-d2b7e67bdb61b9e5 10 ""
+leaf clo-d2b7e67bdb61b9e5 11 "\x02:pos"
+leaf clo-d2b7e67bdb61b9e5 12 "\x02:mk"
+leaf clo-d2b7e67bdb61b9e5 13 "\x02:lim"
+leaf clo-d2b7e67bdb61b9e5 14 "\x02:size"
+leaf clo-d2b7e67bdb61b9e5 15 "\x02:closed"
+leaf clo-d2b7e67bdb61b9e5 16 "vs.core/rt-ds-lit"
+leaf clo-d2b7e67bdb61b9e5 17 "vs.core/rt-ds-put"
+leaf clo-d2b7e67bdb61b9e5 18 "vs.core/rt-kvmap-ds"
+leaf clo-d2b7e67bdb61b9e5 19 "atom"
+leaf clo-d2b7e67bdb61b9e5 20 "java.io.BufferedInputStream"
+leaf clo-d2b7e67bdb61b9e5 21 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

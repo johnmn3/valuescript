@@ -1,0 +1,73 @@
+vs-record 1
+name cohost.shim/m-replace
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8e2e22eaea737d20f790a3be2f37b47d124938f8688b6b0b91bc851bec4832aa 265
+module meta meta.wasm sha256:085274742db97f78f070a120428541e034f3331b7f663d4ff726fc81022582b1 809 kind=0
+module fn fn.wasm sha256:8f0b7a1ac3dce3358910631acbdef95ab1cbd779484768af65da856a5db89b34 4378 kind=1 arity=67
+leaf meta 0 "cohost.shim/m-replace"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-replace"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mt"
+leaf meta 10 "\x01repl"
+leaf meta 11 "\x01all?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "assoc"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:m"
+leaf fn 6 "\x02:from"
+leaf fn 7 "\x02:append"
+leaf fn 8 "swap!"
+leaf fn 9 "deref"
+leaf fn 10 "seq?"
+leaf fn 11 "seq-to-map-for-destructuring"
+leaf fn 12 "\x02:s"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.core/rt-win-open"
+leaf fn 16 "vs.core/rt-win-q1"
+leaf fn 17 "vs.core/rt-win-q2"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 19 "cohost.shim/h-re-find-at"
+leaf fn 20 "\x02:re"
+leaf fn 21 "nth"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "vs.core/rt-count-raw"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "boolean"
+leaf fn 27 "cohost.shim/h-string-builder"
+leaf fn 28 "\x01java.lang.IllegalStateException"
+leaf fn 29 "No match found"
+leaf fn 30 "cohost.adapter/ex*"
+leaf fn 31 "throw-error"
+leaf fn 32 "force"
+leaf fn 33 "cohost.shim/h-sb-append!"
+leaf fn 34 "vs.core/rt-text-subs3"
+leaf fn 35 "cohost.shim/group-names"
+leaf fn 36 "cohost.shim/expand-replacement"
+leaf fn 37 "cohost.shim/h-sb-str"
+leaf fn 38 "vs.core/rt-text-subs2"
+inline cohost.shim/m-append-replacement
+inline cohost.shim/m-append-tail
+inline cohost.shim/m-find
+inline cohost.shim/m-reset
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Counted t3] [:Counted t4] [:Get t0 [:key :re] t19] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t15]] [:Get t0 [:key :state] [:atom t20]] [:Get t0 [:key :state] [:atom t21]] [:Get t0 [:key :state] [:atom t22]] [:Get t0 [:key :state] [:atom t23]] [:Get t0 [:key :state] [:atom t24]] [:Get t11 [:key :from] t12] [:Get t11 [:key :s] t4] [:Get t13 [:key :m] [:or :nil t14]] [:Get t15 [:key :s] t16] [:Get t5 [:key :append] t6] [:Get t5 [:key :s] t17] [:Get t7 [:key :append] t8] [:Get t7 [:key :s] t18] [:Get t9 [:key :from] t10] [:Get t9 [:key :s] t3] [:Join [:map :keyword t25] t21 t9] [:Join [:map :keyword t26] t22 t5] [:Join [:map :keyword t27] t23 t11] [:Join [:map :keyword t28] t24 t7] [:Seqable t14 t29] [:Seqable t21 [:tuple :keyword t25]] [:Seqable t22 [:tuple :keyword t26]] [:Seqable t23 [:tuple :keyword t27]] [:Seqable t24 [:tuple :keyword t28]]] [:fn [[t0 t1 [:or :nil t2]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/m-replace" ["mt" "repl" "all?"] [1 :any "op do"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

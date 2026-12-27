@@ -1,0 +1,12 @@
+vs-record 1
+name clo-67a9595e79c61870
+source vendor/cohost/src/cohost/http.cljc
+span sha256:288526b607bea4a4eada03e48dd26822e8a727632e7c88271fbce6986047bcf7 97
+module clo-67a9595e79c61870 clo-67a9595e79c61870.wasm sha256:bf16dcc2dfc5ad2464bc084772f8123b249fd8ac468404b296c513df0db7deac 577 kind=1 cid=clo-67a9595e79c61870 capc=0 argc=1 arity=65
+leaf clo-67a9595e79c61870 0 "cohost.http/b64-alphabet"
+leaf clo-67a9595e79c61870 1 "lookup-value"
+leaf clo-67a9595e79c61870 2 "vs.core/num-inc"
+leaf clo-67a9595e79c61870 3 "vs.core/rt-text-subs3"
+leaf clo-67a9595e79c61870 4 "vs.core/rt-vec-lit"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

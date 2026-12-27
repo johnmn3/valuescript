@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.sql/query-text?
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:c76c92f6a10382c852308a76b8c7bb80b3490a79074c0376616a8b3fc443647b 85
+module meta meta.wasm sha256:05529638a2189a35448afa4ce5ef55d9a4292068d165716ce4deb840d16cbfe9 779 kind=0
+module fn fn.wasm sha256:b63abe45615f35b7135877f3d4ed352f80cd0f3d0d49733d3f52a4ba006fc612 548 kind=1 arity=65
+leaf meta 0 "cohost.sql/query-text?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01query-text?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "select"
+leaf fn 1 "with"
+leaf fn 2 "pragma"
+leaf fn 3 "values"
+leaf fn 4 "explain"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "cohost.sql/leads-with?"
+type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/query-text?" ["s"] [1 :call "cohost.sql/leads-with?" [2 :var "s"] [3 :any "vector-items"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

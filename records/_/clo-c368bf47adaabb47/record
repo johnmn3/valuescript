@@ -1,0 +1,22 @@
+vs-record 1
+name clo-c368bf47adaabb47
+source src/java/util/concurrent/FutureTask.vs
+span sha256:d079feba30ea862a5f04fdee10852575cd12b3e5f10b477ddb65f6500ac912f3 863
+module clo-c368bf47adaabb47 clo-c368bf47adaabb47.wasm sha256:558c5c3a7e2162dc2e801a6cfcba44338bd3eefbc3672ce0712e0bd476d77633 1012 kind=1 cid=clo-c368bf47adaabb47 capc=1 argc=1 arity=66
+leaf clo-c368bf47adaabb47 0 "\x02:status"
+leaf clo-c368bf47adaabb47 1 "get"
+leaf clo-c368bf47adaabb47 2 "\x02:running"
+leaf clo-c368bf47adaabb47 3 "values-equal"
+leaf clo-c368bf47adaabb47 4 "first"
+leaf clo-c368bf47adaabb47 5 "\x02:ok"
+leaf clo-c368bf47adaabb47 6 "\x02:done"
+leaf clo-c368bf47adaabb47 7 "\x02:value"
+leaf clo-c368bf47adaabb47 8 "second"
+leaf clo-c368bf47adaabb47 9 "\x02:error"
+leaf clo-c368bf47adaabb47 10 "\x02:task"
+leaf clo-c368bf47adaabb47 11 "vs.core/rt-ds-lit"
+leaf clo-c368bf47adaabb47 12 "vs.core/rt-ds-put"
+leaf clo-c368bf47adaabb47 13 "vs.core/rt-kvmap-ds"
+leaf clo-c368bf47adaabb47 14 "\x02:failed"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

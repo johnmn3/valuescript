@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/cast$java_util_regex_Pattern
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6833c18d9772475c731268f098cc45dc2197f5df0ed74c4891432956e4232361 88
+module value value.wasm sha256:63bd86d156bfb9670632c545b0876824bd9b1489014b090f57d90e7277f17203 535 kind=2
+module meta meta.wasm sha256:1f01306cd2e561618bbdfc6246ac10687371b31dfa354f3c0bbf0e8ff6eb89a4 505 kind=0
+leaf value 0 "cohost.core/cast$java_util_regex_Pattern"
+leaf value 1 "\x01java.util.regex.Pattern"
+leaf value 2 "cohost.shim/cast-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/cast$java_util_regex_Pattern"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] :nil]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/cast$java_util_regex_Pattern" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name eve.flat.chunk/host-object-array?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eb3fec679f041955e8083ac8406e424e8459b35c9ba501f844fb36fe07324e0e 631
 module meta meta.wasm sha256:9622e62e079778fee5b45593fb3819577d1462d9aa733fd299248b626f295ecc 1039 kind=0
-module fn fn.wasm sha256:e8bcdfd1c206ce35f74a49d0be011cc81fecc1dfc590fa4e7173b70dd008f54d 1417 kind=1 arity=65
+module fn fn.wasm sha256:7c987e54d11e8954515a95958f3559930aba271d686d06a35a3007adb256310a 515 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/host-object-array?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,21 +24,10 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/object-array-class"
 leaf fn 1 "lookup-value"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "get"
-leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x02:name"
-leaf fn 8 "vs.interop/class-name-of"
-leaf fn 9 "vs.interop/linearize"
-leaf fn 10 "empty?"
-leaf fn 11 "first"
-leaf fn 12 "rest"
-inline vs.interop/instance-of?
+leaf fn 2 "vs.interop/instance-of?"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/host-object-array?" ["x"] [1 :call "vs.interop/instance-of?" [2 :any "op var"] [3 :var "x"]]]
 cost none :any 2
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

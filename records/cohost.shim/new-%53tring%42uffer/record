@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/new-StringBuffer
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:31e5970d0ea630e6d7d503c8ed1a5dcd56bcd5f07946f181872bfd5ecaadfb9c 40
+module value value.wasm sha256:8a551eab49120ee04507e3c62bc32d6c1b4a2c8c355538173b0cbd1fa3ccd741 522 kind=2
+module meta meta.wasm sha256:f744349a42ed959be6c4e76602e48aad67acbbf847567ba192f8759fa9accb08 493 kind=0
+leaf value 0 "cohost.shim/new-StringBuffer"
+leaf value 1 "cohost.shim/new-StringBuilder"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/new-StringBuffer"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0] [] [:fn [[] [:any :call-any]] [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/new-StringBuffer" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

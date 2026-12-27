@@ -1,0 +1,3 @@
+clojure.java.io/make-writer
+clojure.java.io/opts-map
+vs.macros/defn-core

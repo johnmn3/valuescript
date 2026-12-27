@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.scan/ext-key
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:efda85936a0fb72bcd6987c070138c1b193e4df4f7825d3fb97a6272dfea7793 244
+module meta meta.wasm sha256:6c97e805cf5829194017241c9691d8632f0d5d3fa2fd6abbadda483b56e19d02 834 kind=0
+module fn fn.wasm sha256:6eadd89e38aab9694f8e054eaff8829330759195f5fa7c40d6a0d054e803011d 586 kind=1 arity=65
+leaf meta 0 "cohost.scan/ext-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ext-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a path -> the key its extension names (:default for .cljc), or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01path"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-46c999cf18f8d12e"
+leaf fn 1 "cohost.scan/key-exts"
+leaf fn 2 "lookup-value"
+leaf fn 3 "some"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/ext-key" ["path"] [1 :any "no-axiom some"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

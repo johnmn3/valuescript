@@ -1,0 +1,21 @@
+vs-record 1
+name java.nio.file.Paths/get
+source src/java/nio/file/Paths.vs
+span sha256:d5b21c66d5f45a1c0e17648923a2b9ffd91298a6ee2e294f7c93dfd71b041089 62
+module fn fn.wasm sha256:3e2b5bbd6dfc51d9cf9aff60f5bc3cd319e3b8ec0bbd4b60c9ed79a780f86ffd 719 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0fbadfe0e4612ae4b29461d5427c850b37d9c1f803df1d501b7fdaa85ba28efb 479 kind=1 arity=66
+leaf fn 0 "string?"
+leaf fn 1 "java.nio.file.Path/-normalize"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "sun.nio.fs.UnixPath"
+leaf fn 4 "\x02:path"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "getPath"
+leaf fn 7 "vs.interop/invoke"
+leaf fn.1 0 "java.nio.file.Path/of"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join [:or :nil t0] :string t3] [:Join [:tuple t1] [:or :nil [:seq t4]] t5] [:Seqable t1 t4] [:Seqable t5 :string]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[:string t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.nio.file.Paths/get" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

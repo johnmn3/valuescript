@@ -1,0 +1,135 @@
+(ns reach-test
+  "What a session that loads a file is given of the files before it (vs.main.plan reach, lacking): the definitions the file
+   names, said and not run; a macro it names, run with all its code reaches and with the statements that fill what it reads;
+   everything, where a macro looks names up as it runs. And what is asked for again when a compile's code names a definition
+   it was not told of."
+  (:require [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]
+            [vs.main.plan :as plan]
+            [vs.toolchain.records :as records]))
+
+(defn d
+  "a definition's lines in a file's kept part: kind+flags, its name, the entry it stands under, what it was built against, what
+   its code names, the classes it may name"
+  ([flags nm] (d flags nm nm [] [] []))
+  ([flags nm deps code] (d flags nm nm deps code []))
+  ([flags nm entry deps code classes]
+   (str "N\t" flags "\tdig\tsha\t" entry "\t" nm "\n"
+        (str/join (map (fn [x] (str "D " x "\n")) deps))
+        (when (seq code) (str "L " (str/join "\t" code) "\n"))
+        (when (seq classes) (str "C " (str/join "\t" classes) "\n")))))
+
+(def part-a
+  (str "\n"
+       (d "f" "a/plain" [] ["a/helper"])
+       (d "f" "a/helper")
+       (d "fv" "a/rest-fn")
+       (d "vrh" "a/table")
+       (d "f" "a/put!" ["cohost.core/swap!"] ["a/table" "cohost.core/swap!"])
+       (d "-rh" "a/__form5" [] ["a/put!"])
+       (d "-rh" "a/__form6" [] ["a/helper"])
+       (d "f" "a/lookup" [] ["a/table" "clo-1"])
+       (d "fm" "a/mac" ["a/other-mac"] ["a/lookup"])
+       (d "fm" "a/other-mac" [] ["resolve"])
+       (d "fm" "a/asks" [] ["a/asker"])
+       (d "f" "a/asker" [] ["resolve"])
+       (d "-rh" "a/__form9" "a/plain" [] ["a/plain"] [])
+       (d "-rhs" "k.Box/__form0" "k.Box/__form0" [] ["vs.interop/register-class!"] ["k.Box" "k.Lid"])
+       (d "-rhs" "k.Lid/__form0" "k.Lid/__form0" [] ["vs.interop/register-class!"] ["k.Lid"])
+       (d "f" "a/boxes" "a/boxes" [] [] ["k.Box"])
+       (d "fm" "a/box-mac" [] ["a/boxes"])
+       "K clo-1\ta/in-clo\n"
+       (d "f" "a/in-clo")))
+
+(def ix (plan/index [["" (str "\n" (d "f" "vs.interop/register-class!"))] ["a.clj" part-a]]))
+(defn reach [used] (plan/reach ix used [] [] (fn [_] false)))
+
+(deftest a-name-only-named-is-a-fact
+  (let [r (reach ["a/plain" "a/rest-fn"])]
+    (is (= #{} (:run r)))
+    (is (= #{"a/plain" "a/rest-fn"} (:fact r)))
+    (is (= #{} (:clo r))))
+  (testing "with the closures its code makes, and not what those call"
+    (is (= {:run #{} :fact #{"a/lookup"} :clo #{"clo-1"}} (reach ["a/lookup"])))))
+
+(deftest a-macro-is-run-with-what-it-reaches
+  (let [r (reach ["a/mac"])]
+    (is (= #{"clo-1"} (:clo r)))
+    (testing "what its code calls, through a closure too"
+      (is (contains? (:run r) "a/lookup"))
+      (is (contains? (:run r) "a/in-clo")))
+    (testing "the statement that fills the table it reads, and what that calls; no other statement"
+      (is (contains? (:run r) "a/__form5"))
+      (is (contains? (:run r) "a/put!"))
+      (is (not (contains? (:run r) "a/__form6"))))
+    (is (not (contains? (:run r) "a/plain")))))
+
+(deftest a-class-comes-with-what-says-it
+  (testing "a statement that says a class whole is asked for by that class alone"
+    (is (contains? (:run (reach ["a/box-mac"])) "k.Box/__form0")))
+  (is (not (contains? (:run (reach ["a/mac"])) "k.Box/__form0")))
+  (testing "a class values have from the start comes with any macro"
+    (let [run (:run (plan/reach ix ["a/mac"] [] ["k.Lid"] (fn [_] false)))]
+      (is (contains? run "k.Lid/__form0"))
+      (testing "and not one that only names it"
+        (is (not (contains? run "k.Box/__form0")))))))
+
+(deftest a-macro-that-looks-names-up-is-given-everything
+  (is (= (plan/everything ix) (reach ["a/asks"])))
+  (testing "not one whose records were only built against such a macro: its own compile ran that"
+    (is (not (contains? (:run (reach ["a/mac"])) "a/asks")))))
+
+(deftest a-definition-not-told-of-is-asked-for
+  (let [none {:run #{} :fact #{}} st (fn [i] (= i 1))]
+    (is (= ["a/rest-fn"] (plan/lacking ix none st ["a/plain" "a/rest-fn" "b/unknown"])))
+    (is (= ["a/mac"] (plan/lacking ix none st ["a/mac"])))
+    (is (= [] (plan/lacking ix (reach ["a/rest-fn"]) st ["a/plain" "a/rest-fn"])))))
+
+(deftest the-names-a-text-may-mean
+  (is (= #{"a/plain" "a/rest-fn"}
+         (set (plan/names-in ix "(ns b (:require [a :as x]))\n(defn f [] (x/plain 1) (x/rest-fn))"))))
+  (is (= [] (plan/names-in ix "(ns b)\n(defn f [] (plain 1))"))))
+
+;; ── what a form put in or taken away above a definition turns ─────────────────────────────────────────────────
+(defn of-text "a function's lines, its digest that of the form text" [nm text deps code]
+  (str/replace (d "f" nm deps code) "\tdig\t" (str "\t" (records/sha text) "\t")))
+
+(def f-text "(defn f [] 1)")
+(def h-text "(defn h [] (a/f))")
+(def i-text "(defn i [] (a/f))")
+(def a-was f-text)
+(def b-was (str "(ns b)\n" h-text "\n" i-text))
+(def two-files
+  [["a.clj" (str "\n" (of-text "a/f" f-text [] []))]
+   ["b.clj" (str "\n" (of-text "b/h" h-text ["a/f"] []) (of-text "b/i" i-text ["a/f"] ["a/f"]))]])
+
+(defn turned [edited texts]
+  (plan/turned two-files edited {"a.clj" a-was "b.clj" b-was} (merge {"a.clj" a-was "b.clj" b-was} texts)))
+
+(deftest a-form-put-in-above-turns-its-callers
+  (testing "b/h took a/f in whole (its code does not name it): with a function above a/f its number is past b/h's"
+    (is (= {"b/h" "b.clj"} (turned #{"a.clj"} {"a.clj" (str "(defn z [] 0)\n" f-text)}))))
+  (testing "one below it, or a text left as it is, moves nothing"
+    (is (= {} (turned #{"a.clj"} {"a.clj" (str f-text "\n(defn z [] 0)")})))
+    (is (= {} (turned #{"a.clj"} {})))
+    (is (= {} (turned #{} {}))))
+  (testing "nor one above the callers alone: they stand after a/f as before"
+    (is (= {} (turned #{"b.clj"} {"b.clj" (str "(ns b)\n(defn z [] 0)\n" h-text "\n" i-text)})))))
+
+(deftest an-ns-form-names-namespaces
+  (let [nsf "(ns b (:require [a :refer [plain rest-fn]]))"]
+    (testing "a part of a file names what it says itself, in the namespaces its file's ns form gives it"
+      (is (= ["a/plain"] (plan/names-in ix nsf "(defn f [] (plain 1))"))))
+    (is (= #{"a/plain" "a/rest-fn"} (set (plan/names-in ix (str nsf "\n(defn f [] (plain 1))")))))))
+
+;; ── what a file is given as text ─────────────────────────────────────────────────────────────────────────
+(deftest whose-answer-its-caller-may-drop
+  (let [tail (deref (var plan/fresh-tail))]
+    (testing "a collection made at the end is the caller's alone, through every form whose last form is its value"
+      (is (true? (tail "(defn f [x] {:a x})")))
+      (is (true? (tail "(defn f [x] (let [y x] (when y [y])))")))
+      (is (true? (tail "(defn f ([] 1) ([x] (if x 1 #{x})))"))))
+    (testing "a call answers what its function does; a name already bound is somebody's"
+      (is (= "g" (tail "(defn f [x] (g x))")))
+      (is (false? (tail "(defn f [x] x)")))
+      (is (false? (tail "(defn f [x] \"a\")"))))))

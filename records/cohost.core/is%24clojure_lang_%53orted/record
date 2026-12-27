@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_Sorted
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9e30d1c21009ddfba4d199c1d50ddc589006c47e76a2977d886f559735254273 82
+module value value.wasm sha256:f8e4c84e84c0fa3402c31623fce06aae225fa70ac28e040a46a34c3d4920b117 529 kind=2
+module meta meta.wasm sha256:83dcd9f426df53974e22a9811c869afd3b0b09c463e3e6e52f454a5b1729bef4 499 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_Sorted"
+leaf value 1 "\x01clojure.lang.Sorted"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_Sorted"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_Sorted" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

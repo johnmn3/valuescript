@@ -1,0 +1,43 @@
+vs-record 1
+name clo-6a3a3e295fa0caee
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
+module clo-6a3a3e295fa0caee clo-6a3a3e295fa0caee.wasm sha256:541f63c76e5d7df47fdeb75587ab02a089a2a1739c0bdbf76c27d971aaab3622 2737 kind=1 cid=clo-6a3a3e295fa0caee capc=0 argc=3 arity=67
+leaf clo-6a3a3e295fa0caee 0 "cohost.core/str"
+leaf clo-6a3a3e295fa0caee 1 "lookup-value"
+leaf clo-6a3a3e295fa0caee 2 "vec__"
+leaf clo-6a3a3e295fa0caee 3 "cohost.shim/id-counter"
+leaf clo-6a3a3e295fa0caee 4 "vs.core/num-inc"
+leaf clo-6a3a3e295fa0caee 5 "swap!"
+leaf clo-6a3a3e295fa0caee 6 "symbol"
+leaf clo-6a3a3e295fa0caee 7 "seq__"
+leaf clo-6a3a3e295fa0caee 8 "first__"
+leaf clo-6a3a3e295fa0caee 9 "\x01&"
+leaf clo-6a3a3e295fa0caee 10 "vs.core/rt-ds-lit"
+leaf clo-6a3a3e295fa0caee 11 "vs.core/rt-ds-put"
+leaf clo-6a3a3e295fa0caee 12 "vs.core/rt-setof-ds"
+leaf clo-6a3a3e295fa0caee 13 "cohost.core/some"
+leaf clo-6a3a3e295fa0caee 14 "cohost.core/conj"
+leaf clo-6a3a3e295fa0caee 15 "cohost.core/list"
+leaf clo-6a3a3e295fa0caee 16 "\x01cohost.core\x00seq"
+leaf clo-6a3a3e295fa0caee 17 "cohost.core/seq"
+leaf clo-6a3a3e295fa0caee 18 "cohost.core/first"
+leaf clo-6a3a3e295fa0caee 19 "cohost.core/="
+leaf clo-6a3a3e295fa0caee 20 "cohost.core/next"
+leaf clo-6a3a3e295fa0caee 21 "clo-f8f008c523a3a022"
+leaf clo-6a3a3e295fa0caee 22 "\x02:as"
+leaf clo-6a3a3e295fa0caee 23 "\x02:else"
+leaf clo-6a3a3e295fa0caee 24 "cohost.shim/new-Exception"
+leaf clo-6a3a3e295fa0caee 25 "Unsupported binding form, only :as can follow & parameter"
+leaf clo-6a3a3e295fa0caee 26 "throw-error"
+leaf clo-6a3a3e295fa0caee 27 "\x01cohost.core\x00first"
+leaf clo-6a3a3e295fa0caee 28 "list"
+leaf clo-6a3a3e295fa0caee 29 "concat"
+leaf clo-6a3a3e295fa0caee 30 "seq"
+leaf clo-6a3a3e295fa0caee 31 "\x01cohost.core\x00next"
+leaf clo-6a3a3e295fa0caee 32 "vs.core/rt-vec-lit"
+leaf clo-6a3a3e295fa0caee 33 "apply"
+leaf clo-6a3a3e295fa0caee 34 "\x01cohost.core\x00nth"
+leaf clo-6a3a3e295fa0caee 35 "cohost.shim/Numbers-inc"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

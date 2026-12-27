@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Numbers-unchecked_int_multiply
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4a1ad46d26cb05106f4bd67fdd05e1c628ef0fbfb000177bc7d8f523a41b8d78 82
+module meta meta.wasm sha256:e4cedf16c237a2aaa14fe5332ff5ffae1b95c5e45fb1977bbf9e9a97f1b3f3e3 510 kind=0
+module fn fn.wasm sha256:62d17443ab6bc6a1035cb8a90dae8dbb5fe5c34a13215749b1079f47faa79bb9 1494 kind=1 arity=66
+leaf meta 0 "cohost.shim/Numbers-unchecked_int_multiply"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-bnot"
+inline cohost.shim/wrap32
+type 1 [:fn [[:long :long] :long]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Numbers-unchecked_int_multiply" ["x" "y"] [1 :call "cohost.shim/wrap32" [2 :op "*" ["box" "box"] [3 :call "cohost.shim/wrap32" [4 :var "x"]] [5 :call "cohost.shim/wrap32" [6 :var "y"]]]]]
+cost none :callee 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/locals-ns
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4428c60cb97bc5bac3fe6bf55ef76a092f59f1bc02e829bc8ee883e699fb14da 86
+module value value.wasm sha256:1e103dd1b7730ca36f4d5349858c3f894d717a825ec53f2b7828c8546615a70c 560 kind=2
+module meta meta.wasm sha256:d0ef155d9b4362fd65814839804fa07ef11c45382839f09823bccf9f65ee1ab8 680 kind=0
+leaf value 0 "cohost.shim/locals-ns"
+leaf value 1 "clo-8abe138126d7149a"
+leaf value 2 "delay*"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/locals-ns"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01locals-ns"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline cohost.adapter/ensure-bare-ns!
+type 1 [:any [:no-summary "delay*"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/locals-ns" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/__form411
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e7a0fc398a4ac6339ee94c1ba3463fd655ec0b84eea770cb8a7612f0bc219f24 759
+module meta meta.wasm sha256:5b8c268711c09374d71026e3c559c29962165e2e0847964eacc6ebd10e6e151b 1143 kind=0
+leaf meta 0 "cohost.core/.."
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01.."
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01more"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "form => fieldName-symbol or (instanceMethodName-symbol args*)\x0a\x0a  Expands into a member access (.) of the first member on the first\x0a  argument, followed by the next member on the result, etc. For\x0a  instance:\x0a\x0a  (.. System (getProperties) (get \"os.name\"))\x0a\x0a  expands to:\x0a\x0a  (. (. System (getProperties)) (get \"os.name\"))\x0a\x0a  but is easier to write, read, and understand."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.0"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,4 @@
+cohost.thread/future-done?
+cohost.thread/future-value?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

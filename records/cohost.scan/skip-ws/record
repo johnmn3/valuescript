@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.scan/skip-ws
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:68fe6ef9e7729e8803c53b8de359a1b09c394167995ce1c70f276a2663472971 383
+module meta meta.wasm sha256:e2b19e5ed8747f912defbb28cbc9859c3008fb67326173d98c3aaa1f7e6171be 861 kind=0
+module fn fn.wasm sha256:af8d60125ca5895062ba3b68ba6d992439364d5c334c26d9a1bfd672bc6dba5c 3475 kind=1 arity=66
+leaf meta 0 "cohost.scan/skip-ws"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01skip-ws"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The index of the next form at or after i, past whitespace, commas and\x0a   ; comments."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cs"
+leaf meta 12 "\x01i"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "\x04 "
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x04,"
+leaf fn 8 "\x04\x0a"
+leaf fn 9 "\x04\x09"
+leaf fn 10 "\x04\x0d"
+leaf fn 11 "\x04\x0c"
+leaf fn 12 "\x04;"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-inc"
+inline cohost.scan/ws?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Join :long t3 t2] [:Join t1 t3 t5] [:Join t3 t4 t4] [:Join t5 t4 t3] [:Num t3] [:Num t4]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/skip-ws" ["cs" "i"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i'1" [4 :var "i"]]] [5 :if [6 :any "no-axiom vs.core/num-ge"] [7 :var "n"] [8 :let "c" [9 :let "r__gdf833810979_0" [10 :any "no-axiom vs.core/rt-nth-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--nth--2"] [14 :var "r__gdf833810979_0"]]] [15 :if [16 :call "cohost.scan/ws?" [17 :var "c"]] [18 :recur [19 :op "inc" ["raw"] [20 :var "i'1"]]] [21 :if [22 :any "no-axiom vs.core/num-equals"] [23 :recur [24 :loop [["j" [25 :var "i'1"]]] [26 :if [27 :let "or__0" [28 :any "no-axiom vs.core/num-ge"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :any "no-axiom vs.core/num-equals"]]] [33 :var "j"] [34 :recur [35 :op "inc" ["raw"] [36 :var "j"]]]]]] [37 :var "i'1"]]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

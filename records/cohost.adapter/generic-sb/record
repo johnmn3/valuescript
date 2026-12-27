@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.adapter/generic-sb
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:9fba97a00a76f59042255709a7e973687f70df4b72e8d11fe8cf22cce50915e9 101
+module meta meta.wasm sha256:530f6f2b392846d50ee363228633638c6568f38b09d5be9a2c655b7633d27d2b 867 kind=0
+module fn fn.wasm sha256:98a1c77d3302848518b44e3798e64f1b9ca5cb4ed206f119093ba74244e23f57 597 kind=1 arity=64
+leaf meta 0 "cohost.adapter/generic-sb"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01generic-sb"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A StringBuilder stand-in (the host's str does not print it)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "atom"
+leaf fn 1 "cohost.adapter/SB--vs-shape"
+leaf fn 2 "lookup-value"
+leaf fn 3 "\x02:vs-lay--1908327289"
+leaf fn 4 "vs.core/rt-struct-alloc-t"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+inline cohost.adapter/->SB
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/generic-sb" [] [1 :call "cohost.adapter/->SB" [2 :any "no-axiom atom"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

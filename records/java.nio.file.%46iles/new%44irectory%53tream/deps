@@ -1,0 +1,16 @@
+clojure.string/replace
+filter
+fn?
+get
+java.nio.file.Files/children
+java.nio.file.Path/-names
+peek
+re-matches
+re-pattern
+string?
+vec
+vs.core/rt-kvmap-own
+vs.interop/invoke
+vs.interop/new-object
+vs.macros/cond-core
+vs.macros/defn-core

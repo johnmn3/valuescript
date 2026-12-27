@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.http/eve-request
+source vendor/cohost/src/cohost/http.cljc
+span sha256:c7b8218d2bd65d0c4bd178350122ecb79af9424bf064bc5dd734b075d44001c9 284
+module meta meta.wasm sha256:c22dc4f983aef678b09db780a4818622d125e5fe647151fad61578716532e7a1 937 kind=0
+module fn fn.wasm sha256:1a3c0481c65006e4393f7bff8cd1784254256a354708b9f78cab79e6f172b3c3 1698 kind=1 arity=65
+leaf meta 0 "cohost.http/eve-request"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-request"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "One round trip through Eve's leaf; a transport failure is the\x0a   java.io.IOException the JDK's clients throw for it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01req"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:http-request"
+leaf fn 4 "\x02:cohost.adapter/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "contains?"
+leaf fn 13 "cohost: adapter provides no "
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "\x02:capability"
+leaf fn 17 "\x02:error"
+leaf fn 18 "vs.core/prog--get--2"
+leaf fn 19 "\x01java.io.IOException"
+leaf fn 20 "cohost.adapter/ex*"
+inline cohost.adapter/http-request-leaf
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/eve-request" ["req"] [1 :let "resp" [2 :any "op call"] [3 :let "if_let__0" [4 :let "r__gdf940654724_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf940654724_0"]]] [10 :if [11 :var "if_let__0"] [12 :let "e" [13 :var "if_let__0"] [14 :any "op throw"]] [15 :var "resp"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

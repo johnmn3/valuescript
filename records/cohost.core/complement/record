@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.core/complement
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ca03841f42f028e171a80946d4f57edc46ef777829853f1df75a5e5b4c7c2dad 333
+module meta meta.wasm sha256:db0bb090d2eaa78bcc934d5c750f55e32ca536996959dce586738a94b02320a9 1024 kind=0
+module fn fn.wasm sha256:4f2b449034a0a9bb2f9366d2d5503c9243e75fddf9a17cdf7de82613b5d39936 817 kind=1 arity=65
+leaf meta 0 "cohost.core/complement"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01complement"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Takes a fn f and returns a fn that takes the same arguments as f,\x0a  has the same effects, if any, and returns the opposite truth value."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-84261000489baf24"
+leaf fn 1 "clo-7d0b10197762c24e"
+leaf fn 2 "clo-23adffbbff98cbfe"
+leaf fn 3 "clo-71a05cc8a394dfba"
+leaf fn 4 "make-variadic-fn"
+leaf fn 5 "cons"
+leaf fn 6 "make-arity-fn"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [] [:fn [[[:fn [[] [:or :nil t0]]]] [:fn [[] :boolean] [[t1] :boolean] [[t2 t3] :boolean] [[t4 t5 & t6] :boolean]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/complement" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

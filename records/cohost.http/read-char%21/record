@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.http/read-char!
+source vendor/cohost/src/cohost/http.cljc
+span sha256:2e9d63c8011e2137a2636656e79f2bed7b611bef785917d76a3c13d0ff53530a 312
+module meta meta.wasm sha256:024f2f71071a5ad3be4138ff1a05a5084979ed87d84489befd02eceff867816c 897 kind=0
+module fn fn.wasm sha256:0a6ba4415291652e85628c35c074cdfadf37492b5ba5a0deebc72c230f25b34f 1248 kind=1 arity=65
+leaf meta 0 "cohost.http/read-char!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-char!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reader.read: the next char (a UTF-16 unit, as text holds it) or -1 at the\x0a   end; the caller (the shim) turns it into its code."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:text"
+leaf fn 7 "\x02:pos"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 17 "vs.core/rt-text-subs3"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t1] [:Get t0 [:key :state] [:atom t4]] [:Get t2 [:key :pos] t3] [:Get t2 [:key :text] t1] [:Join [:map :keyword t5] t4 t2] [:Num t3] [:Seqable t4 [:tuple :keyword t5]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/read-char!" ["r"] [1 :let "map__0" [2 :any "no-axiom deref"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "text" [9 :let "r__gdf154074114_2" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf154074114_2"]]] [15 :let "pos" [16 :let "r__gdf154074114_3" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf154074114_3"]]] [22 :if [23 :op "<" ["raw" "raw"] [24 :var "pos"] [25 :any "count-receiver"]] [26 :any "op do"] [27 :const -1]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

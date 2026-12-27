@@ -1,0 +1,9 @@
+cohost.adapter/mlist?
+cohost.shim/hc
+deref
+vs.core/prog--get--2
+vs.core/prog-h-def-var!
+vs.core/rt-get-door
+vs.core/rt-same?
+vs.core/rt-var-of
+vs.macros/expand-by-name

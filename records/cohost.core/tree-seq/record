@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/tree-seq
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c0e54de4efe08bd918919ee1173eccb5d6ee6eda2a45ae3d74c251661af87def 663
+module meta meta.wasm sha256:b214df007719feb23d25c32f5753af2eeee5101f9b93eae9121df84c2978e9e1 1282 kind=0
+module fn fn.wasm sha256:86278a4c1a67d86071d19403528fbb90686bc5ba8d86e969333e026619c1830f 624 kind=1 arity=67
+leaf meta 0 "cohost.core/tree-seq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tree-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01branch?"
+leaf meta 10 "\x01children"
+leaf meta 11 "\x01root"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Returns a lazy sequence of the nodes in a tree, via a depth-first walk.\x0a   branch? must be a fn of one arg that returns true if passed a node\x0a   that can have children (but may not).  children must be a fn of one\x0a   arg that returns a sequence of the children. Will only be called on\x0a   nodes for which branch? returns true. Root is the root node of the\x0a  tree."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-a98abf9c1f54adf8"
+type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[t0] t1]] [:fn [[t0] t2]] t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/tree-seq" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

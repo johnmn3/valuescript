@@ -1,0 +1,63 @@
+vs-record 1
+name cohost.io/socket-read-char!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:d616986831d84cf36f7b2191625a18d9a98dc8cac22f47662fb4a6eb4c15b7ac 1687
+module meta meta.wasm sha256:d9b92fb04b65fb5ff93579e2ad5a6476d92aea388755db22634195aaa7f9c6e6 912 kind=0
+module fn fn.wasm sha256:f90fa0f5b6b6b3a2d8cd2817d8d644704665cd2166fb678610db11ba428d1fd7 5349 kind=1 arity=65
+leaf meta 0 "cohost.io/socket-read-char!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01socket-read-char!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reader.read over a socket reader: bytes assembled into UTF-16\x0a   units as they arrive; -1 only when the pipe is closed and drained."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:closed?"
+leaf fn 5 "\x01java.io.IOException"
+leaf fn 6 "Stream closed"
+leaf fn 7 "cohost.adapter/ex*"
+leaf fn 8 "throw-error"
+leaf fn 9 "\x02:pending"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 16 "\x02:under"
+leaf fn 17 "cohost.io/read-byte!"
+leaf fn 18 "vs.core/num-neg?"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "conj"
+leaf fn 22 "vs.core/rt-supersede"
+leaf fn 23 "vs.core/rt-count-raw"
+leaf fn 24 "vs.core/char-count"
+leaf fn 25 "vs.core/num-bnot"
+leaf fn 26 "vs.core/rt-lng-bits"
+leaf fn 27 "vs.core/rt-nth-door"
+leaf fn 28 "vs.core/prog--nth--2"
+leaf fn 29 "vs.core/num-gt"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "char"
+inline cohost.io/state-of
+inline cohost.io/under-of
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34] [[:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :under] t20] [:Get t10 [:key :closed?] t11] [:Get t10 [:key :pending] [:or :nil t24]] [:Get t13 [:key :closed?] t14] [:Get t13 [:key :pipe] [:atom t8]] [:Get t13 [:key :pos] t26] [:Get t16 [:key :closed?] t17] [:Get t16 [:key :pipe] [:atom t9]] [:Get t16 [:key :pos] t28] [:Get t20 [:key :cohost/kind] [:or :nil t21]] [:Get t20 [:key :cohost/kind] [:or :nil t22]] [:Get t20 [:key :kind] t23] [:Get t20 [:key :state] [:atom t13]] [:Get t20 [:key :state] [:atom t16]] [:Get t20 [:key :state] [:atom t6]] [:Get t20 [:key :state] [:atom t7]] [:Get t6 [:key :bytes] t2] [:Get t6 [:key :closed?] t12] [:Get t6 [:key :pos] t25] [:Get t7 [:key :bytes] t3] [:Get t7 [:key :closed?] t15] [:Get t7 [:key :pos] t27] [:Get t8 [:key :bytes] t4] [:Get t8 [:key :closed?] t18] [:Get t9 [:key :bytes] t5] [:Get t9 [:key :closed?] t19] [:Join :keyword t29 t30] [:Join :keyword t31 t32] [:Join t21 t23 t33] [:Join t22 t23 t34] [:Join t24 [:or :char :long] t1] [:Join t33 :nil t29] [:Join t34 :nil t31]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/socket-read-char!" ["r"] [1 :let "st" [2 :call "cohost.io/state-of" [3 :var "r"]] [4 :any "op do"]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

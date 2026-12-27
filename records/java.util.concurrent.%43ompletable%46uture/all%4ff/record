@@ -1,0 +1,42 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/allOf
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:955a760989def07f8ecbf7a5cb3c1eae294af7af5bb34c2bb23ad4856a140434 553
+order 1
+module fn fn.wasm sha256:59f3481b1f2255efd59ebe0303b6661000c0e1c9bee7e44e2f5c9869d3ac285d 3658 kind=1 arity=65 rest=1
+leaf fn 0 "count"
+leaf fn 1 "values-equal"
+leaf fn 2 "first"
+leaf fn 3 "map?"
+leaf fn 4 "vector?"
+leaf fn 5 "seq?"
+leaf fn 6 "vs.core/rt-arr-kind"
+leaf fn 7 "less-than"
+leaf fn 8 "vec"
+leaf fn 9 "identity"
+leaf fn 10 "java.util.concurrent.CompletableFuture/-new-cf"
+leaf fn 11 "clo-89fd1dd589f73ff6"
+leaf fn 12 "empty?"
+leaf fn 13 "\x02:state"
+leaf fn 14 "get"
+leaf fn 15 "deref"
+leaf fn 16 "\x02:status"
+leaf fn 17 "\x02:pending"
+leaf fn 18 "\x02:done"
+leaf fn 19 "\x02:value"
+leaf fn 20 "assoc"
+leaf fn 21 "\x02:error"
+leaf fn 22 "\x02:deps"
+leaf fn 23 "compare-and-set!"
+leaf fn 24 "reverse"
+leaf fn 25 "vs.core/rt-kvec?"
+leaf fn 26 "seq"
+leaf fn 27 "nth"
+leaf fn 28 "next"
+leaf fn 29 "conj"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Assoc t1 [:key :deps] t2 t1] [:Conj t3 [:fn [[] [:or :boolean :nil]]] t2] [:Counted t4] [:Get [:or :nil t6] [:key :message] t14] [:Get t1 [:key :deps] t3] [:Get t1 [:key :status] t13] [:Get t10 [:key :state] [:atom t1]] [:Get t5 [:key :error] [:or :nil t6]] [:Get t7 [:key :state] [:atom t5]] [:Get t7 [:key :state] [:atom t8]] [:Get t7 [:key :state] [:atom t9]] [:Get t8 [:key :status] t11] [:Get t9 [:key :status] t12] [:Join [:or :nil [:seq t21]] t17 t20] [:Join [:or :nil t21] t21 t10] [:Join [:or :nil t6] :nil t18] [:Join [:vec t22] [:vec t0] t4] [:Join t14 t18 [:or :nil :string]] [:Join t15 [:or :nil [:seq t7]] t19] [:Join t16 :nil t17] [:Join t19 t20 [:or :nil t16]] [:Join t4 :nil t15] [:Seqable [:or :nil t0] t22] [:Seqable t16 t21] [:Seqable t4 t7]] [:fn [[& t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.CompletableFuture/allOf" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

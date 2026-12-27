@@ -1,0 +1,4 @@
+java.nio.file.StandardCopyOption/ATOMIC_MOVE
+java.nio.file.StandardCopyOption/COPY_ATTRIBUTES
+java.nio.file.StandardCopyOption/REPLACE_EXISTING
+vs.macros/defn-core

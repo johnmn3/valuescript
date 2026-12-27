@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.io/buffered-writer
+source vendor/cohost/src/cohost/io.cljc
+span sha256:44ee107834fa9a316087aa6b071101f8febc711985ee1b754d8e563ae4ee1794 92
+module meta meta.wasm sha256:4981f0ac83b2cea7d60fdedee4d22e05bfa5b4e4a0ac5ca4f4e565b89d474429 726 kind=0
+module fn fn.wasm sha256:67d765e64502850bd1ffacd52c8ea408c167f192fb41acc8ae4c09e5a2b2d143 2724 kind=1 arity=65
+leaf meta 0 "cohost.io/buffered-writer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01buffered-writer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/writer-kinds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/prog-h-vs-type"
+leaf fn 3 "cohost.io/FileValue"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "contains?"
+leaf fn 22 "\x02:cohost.io/buffered-writer"
+leaf fn 23 "\x02:state"
+leaf fn 24 "cohost.io/value"
+inline cohost.io/state-of
+inline cohost.io/writer-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :cohost/kind] [:or :nil t1]] [:Get t0 [:key :kind] t2] [:Get t0 [:key :state] t3] [:Join :keyword t4 t5] [:Join t1 t2 t6] [:Join t6 :nil t4]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/buffered-writer" ["w"] [1 :if [2 :call "cohost.io/writer-value?" [3 :var "w"]] [4 :call "cohost.io/value" [5 :const :other] [6 :call "cohost.io/state-of" [7 :var "w"]]] [8 :var "w"]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

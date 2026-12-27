@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.shim/-getValue
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6dc56b7105c4163649f13ad156199a55423015cb298eab16240a981e391aaa72 19
+module value value.wasm sha256:60fc5fd364726a06bb23a674d3df7ba156171b2e472cd550c32c1409d7d4de9c 488 kind=2
+module meta meta.wasm sha256:02b56c64be9918298bb5bdbd7d111e2c635a776993294dbdf7e801321bd69b3d 486 kind=0
+leaf value 0 "cohost.shim/-getValue"
+leaf value 1 "val"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getValue"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1] [] [:fn [[[:tuple t0 t1]] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getValue" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

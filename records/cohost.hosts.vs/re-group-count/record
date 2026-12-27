@@ -1,0 +1,50 @@
+vs-record 1
+name cohost.hosts.vs/re-group-count
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:a495139855d1341d22b529a630bb3f601704a1dbf72a34a3aebec100dae1dba8 609
+module meta meta.wasm sha256:3c5091ca8e840bc4ad36a65e2d8337599a78bd2ce81f290cc60c14d7f4eac974 1174 kind=0
+module fn fn.wasm sha256:60630a083090827ff59a700577a7cfa8b49d7cee7642d82db72ec50b12b97571 1352 kind=1 arity=65
+leaf meta 0 "cohost.hosts.vs/re-group-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01re-group-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the capturing groups of re, as the engine counts them: (?:re)| matches \"\" with every group unmatched. A newline\x0a   closes re before the group does: under (?x) a `#` comment runs to the line's end. MEASURED before (K6, scratchpad\x0a   rec34): instaparse.cfg's regexes, each `<re>(?x) #<comment>`, threw \"Unclosed group\" at their first re-find"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01re"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "cohost.hosts.vs/re-groups-of"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "(?:"
+leaf fn 7 "\x0a)|"
+leaf fn 8 "re-pattern"
+leaf fn 9 ""
+leaf fn 10 "re-matches"
+leaf fn 11 "string?"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/re-group-count" ["re"] [1 :let "src" [2 :any "no-axiom str"] [3 :let "or__0" [4 :let "c__gdf515769949_0" [5 :any "no-axiom deref"] [6 :let "k__gdf515769949_0" [7 :var "src"] [8 :let "r__gdf515769949_0" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf515769949_0"]]]]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :let "m" [18 :any "no-axiom re-matches"] [19 :let "k" [20 :if [21 :any "no-axiom string?"] [22 :const 0] [23 :op "dec" ["raw"] [24 :any "count-receiver"]]] [25 :any "op do"]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

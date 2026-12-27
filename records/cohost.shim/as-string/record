@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.shim/as-string
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:15d33ff6a608436b27917e5480cd3f06e9e97eb9393e9f210a16c5f3dc11f4fb 215
+module meta meta.wasm sha256:dd7d390482dc1e469cb9dbe29de2e839b4bb1a6475a00981b7e8a4e058f3ef02 777 kind=0
+module fn fn.wasm sha256:0bdd4f3729667ad0d7a768dfb87abb5cd151b5ebb291cad2dedb54b0205a1f57 1137 kind=1 arity=65
+leaf meta 0 "cohost.shim/as-string"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01as-string"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "string?"
+leaf fn 5 "cohost.shim/h-sb?"
+leaf fn 6 "lookup-value"
+leaf fn 7 "cohost.shim/h-sb-str"
+leaf fn 8 "\x01java.lang.ClassCastException"
+leaf fn 9 "class "
+leaf fn 10 "cohost.shim/class-of"
+leaf fn 11 " cannot be cast to class java.lang.String"
+leaf fn 12 "str"
+inline cohost.shim/nn
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :supers] t1] [:Join :keyword t4 t5] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t8]] t7] [:Join [:or :nil t2] :nil t10] [:Join t2 t3 t6] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t1 t11] [:Seqable t9 t8]] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/as-string" ["s"] [1 :if [2 :any "no-axiom string?"] [3 :var "s"] [4 :if [5 :let "callee__v" [6 :any "op var"] [7 :any "op call"]] [8 :let "callee__v'1" [9 :any "op var"] [10 :any "op call"]] [11 :any "op throw"]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

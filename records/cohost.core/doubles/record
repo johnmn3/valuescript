@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.core/doubles
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e26815b9ddec3f6ef01e745f623c79cce1074a8c1c310269358ef8a3ef7a42c1 340
+order 1000000
+module fn fn.wasm sha256:4eb2cfb29eac417c563a2a2235bba1a8d7f959a9afc65d29202304b6a84069ac 506 kind=1 arity=65
+leaf fn 0 "cohost.shim/Numbers-doubles"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0] [] [:fn [[t0] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/doubles" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.shim/core-load
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4dab86bea35783ae9d7672cbd8219c43ae56c4215006e98543d08bc0663b2845 479
+module meta meta.wasm sha256:6de35d3b60fa239c20db5c8482f4306ce73983c1b74b65f35c7462573745b82e 912 kind=0
+module fn fn.wasm sha256:d0a7ea3b01cdca38d5dbb7b40ed9dd8cd1e3b5dc0379c970e63c75700ac07de9 1835 kind=1 arity=65 rest=1
+leaf meta 0 "cohost.shim/core-load"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-load"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "clojure.core/load over boot's source roots (see load-hook): the\x0a   stock sub-file loads -- pprint's (load \"pprint/utilities\"),\x0a   reflect's (load \"reflect/java\") -- resolve against the loading\x0a   namespace's package, as RT.load resolves them."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "cohost.shim/load-hook"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "str"
+leaf fn 12 "\x01java.io.FileNotFoundException"
+leaf fn 13 "Could not locate "
+leaf fn 14 " on classpath."
+leaf fn 15 "cohost.adapter/ex*"
+leaf fn 16 "throw-error"
+leaf fn 17 "next"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil [:seq t0]] :nil t5] [:Join [:or :nil [:seq t6]] t2 t4] [:Join t1 :nil t2] [:Join t3 t4 [:or :nil t1]] [:Join t5 [:or :nil [:seq t0]] t3] [:Seqable t1 t6]] [:fn [[& t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-load" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

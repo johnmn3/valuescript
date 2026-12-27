@@ -1,0 +1,23 @@
+vs-record 1
+name clo-00defae8e5a51aa1
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-00defae8e5a51aa1 clo-00defae8e5a51aa1.wasm sha256:c706d403305c15480adace5ed8d8655ba45a499d577b661da4fae35bffdc0b52 3112 kind=1 cid=clo-00defae8e5a51aa1 capc=0 argc=2 arity=66
+leaf clo-00defae8e5a51aa1 0 "vs.core/rt-map?"
+leaf clo-00defae8e5a51aa1 1 "vs.core/prog-h-struct?"
+leaf clo-00defae8e5a51aa1 2 "\x02:vs-type"
+leaf clo-00defae8e5a51aa1 3 "vs.core/rt-get-door"
+leaf clo-00defae8e5a51aa1 4 "vs.core/prog--get--2"
+leaf clo-00defae8e5a51aa1 5 "string?"
+leaf clo-00defae8e5a51aa1 6 "/"
+leaf clo-00defae8e5a51aa1 7 "vs.core/char-includes?"
+leaf clo-00defae8e5a51aa1 8 "vs.core/rt-typed-kind"
+leaf clo-00defae8e5a51aa1 9 "vs.core/rt-lng-bits"
+leaf clo-00defae8e5a51aa1 10 "vs.core/num-not-equals"
+leaf clo-00defae8e5a51aa1 11 "str"
+leaf clo-00defae8e5a51aa1 12 "vs.interop/instance-of?"
+leaf clo-00defae8e5a51aa1 13 "\x01java.lang.Class"
+leaf clo-00defae8e5a51aa1 14 "vs.core/num-equals"
+leaf clo-00defae8e5a51aa1 15 "vs.interop/class?*"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

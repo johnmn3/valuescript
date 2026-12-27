@@ -1,0 +1,17 @@
+vs-record 1
+name java.util.TreeSet/-range
+source src/java/util/TreeSet.vs
+span sha256:8a216fa08e865ddd9b04f7899cc68e3df9506539cc92afd5ddcea70b273d0f93 118
+module fn fn.wasm sha256:a1a25c516a4f06d27de478fda93983c13fb8fa1b47c98ce3cb14b0597a94c3e5 817 kind=1 arity=69
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.util.TreeMap"
+leaf fn 2 "\x02:state"
+leaf fn 3 "get"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "java.util.TreeMap/-range"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :state] t3]] [:fn [[t0 [:any :ambiguous] [:or :nil t1] [:any :ambiguous] [:or :nil t2]] [:seq [:any :ambiguous]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.TreeSet/-range" ["this" "from" "fi" "to" "ti"] [1 :call "java.util.TreeMap/-range" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :var "from"] [4 :var "fi"] [5 :var "to"] [6 :var "ti"]]]
+cost none :any 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,57 @@
+vs-record 1
+name cohost.atom/swap-tiered!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:619c2351792085851b52d31ae7004ce53ec98cd0c0ea5aa9f26c9772fb500405 464
+module meta meta.wasm sha256:0502fec7075f6525ba7c82c89fd671407531ff81fa1ebc60c09ca4f1ac7c7fab 811 kind=0
+module fn fn.wasm sha256:d40f841cbd60d76c609cff4263ad6aa63c654c9767dd7285224c31979cf03fb0 2134 kind=1 arity=67
+leaf meta 0 "cohost.atom/swap-tiered!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01swap-tiered!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01args"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:kind"
+leaf fn 5 "\x02:validator"
+leaf fn 6 "volatile!"
+leaf fn 7 "\x02:eve"
+leaf fn 8 "vector"
+leaf fn 9 "identity"
+leaf fn 10 "clo-f7c69442ce2df95e"
+leaf fn 11 "seq-rest"
+leaf fn 12 "cohost.atom/handle-swap!"
+leaf fn 13 "nth"
+leaf fn 14 "\x02:watches"
+leaf fn 15 "vs.core/rt-kvec?"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "seq"
+leaf fn 19 "first"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/rt-nth-door"
+leaf fn 22 "vs.core/prog--nth--2"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "apply"
+leaf fn 25 "next"
+inline cohost.atom/fire-watches!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t3] [:Get t0 [:key :state] [:atom t4]] [:Get t4 [:key :eve] t5] [:Get t4 [:key :kind] t6] [:Get t4 [:key :validator] [:or :nil t7]] [:Get t4 [:key :watches] t3] [:Join [:or :nil [:seq t14]] t10 t12] [:Join t11 t12 [:or :nil t9]] [:Join t3 :nil t8] [:Join t8 [:or :nil [:seq t13]] t11] [:Join t9 :nil t10] [:Seqable t3 t13] [:Seqable t9 t14]] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/swap-tiered!" ["a" "f" "args"] [1 :let "s" [2 :any "no-axiom deref"] [3 :let "k" [4 :let "r__gdf870566924_1" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf870566924_1"]]] [10 :let "vf" [11 :let "r__gdf870566924_2" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--2"] [16 :var "r__gdf870566924_2"]]] [17 :let "pair" [18 :any "no-axiom volatile!"] [19 :any "op do"]]]]]]
+cost none :any 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

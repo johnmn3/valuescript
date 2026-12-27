@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.sql/update-count
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:1d1ff8826531149cb8c811280e37a6c6c3620a9fd1c6b5c9f1fba151c5ce6d4d 57
+module meta meta.wasm sha256:7a7768cb19a210d4105832f8341908a347a83f2998a37d6d715b009994e8fcb5 725 kind=0
+module fn fn.wasm sha256:012a8f2747d5fc0984c9720f6b43235e88afc5ebaa6a2f0094cbe5fc4c85ea89 601 kind=1 arity=65
+leaf meta 0 "cohost.sql/update-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01update-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stmt"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:update-count"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :update-count] t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/update-count" ["stmt"] [1 :let "c__gdf159231785_0" [2 :any "no-axiom deref"] [3 :let "r__gdf159231785_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf159231785_0"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

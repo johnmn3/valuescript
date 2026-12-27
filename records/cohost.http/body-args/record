@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.http/body-args
+source vendor/cohost/src/cohost/http.cljc
+span sha256:6b220d7ec0670e6434025e1d0c5c2259bdbf9f2462ca593bea00bfd6621f7b71 181
+module meta meta.wasm sha256:0ee59619692f0a1acb4a7610909f9527d152136d1a997cf6f77089258de35f0d 779 kind=0
+module fn fn.wasm sha256:0bee503938a988f8d46b3f0d5b50445fe4eb7f73786347f27a3421e8053d0065 1064 kind=1 arity=65
+leaf meta 0 "cohost.http/body-args"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01body-args"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pub"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "\x02:bytes"
+leaf fn 2 "contains?"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:body"
+leaf fn 7 "\x02:body-as"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "\x02:text"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :bytes] t1] [:Get t0 [:key :text] t2]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/body-args" ["pub"] [1 :if [2 :any "no-axiom nil?"] [3 :op "map" []] [4 :if [5 :any "no-axiom contains?"] [6 :any "no-axiom vs.core/rt-kvmap-own"] [7 :if [8 :any "no-axiom contains?"] [9 :any "no-axiom vs.core/rt-kvmap-own"] [10 :op "map" []]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

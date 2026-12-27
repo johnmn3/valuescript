@@ -50,7 +50,8 @@
     (is (= "\"él\"" (run1 "(subs \"héllo\" 1 3)")))
     (is (= "1" (run1 "(clojure.string/index-of \"é-b\" \"-\")")))
     (is (= "\"-b\"" (run1 "(let [s \"é-b\"] (subs s (clojure.string/index-of s \"-\")))")))
-    (is (= "2" (run1 "(.indexOf \"é-b\" \"-\")")) "a host method is the byte view (vs/docs/abi.md, Bytes)")
+    ;; this line expected 2, the byte view, until 2026-12-25: the analyzer's own arm answers Java's 1 since 2026-11-15
+    (is (= "1" (run1 "(.indexOf \"é-b\" \"-\")")) "a string's indexOf counts chars, as Java's")
     (is (= "1" (run1 "(.indexOf \"a-b\" \\-)")) "a char argument is its text")
     (is (= "\\é" (run1 "(nth \"aé\" 1)")))
     (is (= "[1 1 3]" (run1 "(mapv count [\"a\" \"é\" \"日本x\"])")))))
@@ -381,3 +382,55 @@
     (run1 "(declare d1c)")
     (run1 "(defonce d1c 7)")
     (is (= "7" (run1 "d1c")) "nor does a declare (Clojure's declare leaves the var unbound)")))
+
+;; ── what a library's own source uses (2026-12-25) ────────────────────────────────────────────────────
+;; each answered `Unable to resolve symbol …`, `Could not locate …` or a reader refusal before, at fdeb927f7de, and an
+;; unseen `vs -e` with one took the compiled route, 80 s
+
+(deftest rows-the-analyzer-emits
+  (is (= "{:a 1, :b 2}" (run1 "(assoc {} :a 1 :b 2)")))
+  (is (= ":circle" (run1 "(defmulti area :k) (defmethod area :c [_] :circle) (area {:k :c})")))
+  (is (= "[:s \"x\"]" (run1 "(defprotocol PShow (pshow [x])) (extend-protocol PShow String (pshow [s] [:s s])) (pshow \"x\")"))))
+
+(deftest arrays-in-a-session
+  (is (= "[3 7]" (run1 "(let [a (into-array [1 7 2])] (aset a 0 3) [(aget a 0) (aget a 1)])")))
+  (is (= "3" (run1 "(alength (to-array [1 2 3]))"))))
+
+(deftest output-a-form-collects
+  (is (= "\"x1\"" (run1 "(with-out-str (print \"x\") (print 1))")))
+  (is (= "" (out)))
+  (is (= "nil" (run1 "(printf \"%d-%s\" 5 \"a\")")))
+  (is (= "5-a" (out)))
+  (is (= "3" (run1 "(time (+ 1 2))")))
+  (is (str/includes? (out) "Elapsed time: ")))
+
+(deftest tagged-literals-and-namespaced-maps
+  (is (= "#inst \"2020-01-02T00:00:00.000-00:00\"" (run1 "#inst \"2020-01-02\"")))
+  (is (= "1" (run1 "(:q/a #:q{:a 1})"))))
+
+(deftest java-classes-by-static-member-and-constructor
+  (is (= "true" (run1 "(pos? (System/nanoTime))")))
+  (let [cp @rs/classpath]
+    (reset! rs/classpath ["/src"])
+    (is (= "true" (run1 "(= String (clojure.lang.RT/classForName \"java.lang.String\"))")))
+    (reset! rs/classpath cp))
+  (is (= "1" (run1 "(.get (java.util.concurrent.atomic.AtomicLong. 1))"))))
+
+(deftest a-text-stops-at-its-first-error
+  (is (str/includes? (run1 "(load-string \"(def before-err 1) (nope-err) (println :after-err)\")") "Unable to resolve symbol: nope-err"))
+  (is (= "" (out)))
+  (is (= "1" (run1 "before-err"))))
+
+(deftest a-declare-keeps-the-value
+  (is (= "#'user/dk2" (run1 "(declare dk1 dk2)")))
+  (is (= "7" (run1 "(def dk1 7) (declare dk1) dk1"))))
+
+;; a fn node keeps the name it was given (program_runtime.vs $afnfin): the name was freed under the node, and a later
+;; free of the fn that captured it dropped whatever block had taken its place
+(deftest a-fn-node-keeps-its-name
+  (is (= "#'user/fnl199" (run1 (apply str "(defmacro fnl [n] (list 'defn n ['a] 1))"
+                                      (map (fn [i] (str "(fnl fnl" i ")")) (range 200))))))
+  (is (= "[1 1]" (run1 "[(fnl0 0) (fnl199 0)]")))
+  (is (= "#'user/fnm19" (run1 (apply str (map (fn [i] (str "(defprotocol FnP" i " (fnm" i " [a b c d]))")) (range 20))))))
+  (is (= "[7 8]" (run1 (str "(extend-type Long FnP0 (fnm0 [a b c d] 7) FnP19 (fnm19 [a b c d] 8)) "
+                            "[(fnm0 1 2 3 4) (fnm19 1 2 3 4)]")))))

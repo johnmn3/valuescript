@@ -1,0 +1,8 @@
+=
+clojure.core/get
+count
+inc
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/cond-core
+vs.macros/defn-core

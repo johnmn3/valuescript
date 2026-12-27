@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.core/__form671
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:57389ffb09ef3f82f13b0756c879900b885d152143bdf54c3ce5a820120905db 386
+module meta meta.wasm sha256:6ff5234116fe0e622d0760ad4882ff86fc962a76377d509b816747b57f50146c 896 kind=0
+leaf meta 0 "cohost.core/while"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01while"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01test"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01body"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Repeatedly executes body while test expression is true. Presumes\x0a  some side-effect will cause test to become false/nil. Returns nil"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

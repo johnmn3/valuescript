@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/missing-static
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:97f5d5953a976c2ab5fce909c9a154e8e981f28a47392c4de9aeebb97d8108bc 64
+module meta meta.wasm sha256:94649140f93c5b3fab8e35a7cc1eec257ac52c3a1c4871b7e7b9e9af7700cc8c 740 kind=0
+module fn fn.wasm sha256:d95b9e1f1524614f14c2dfbd0e84015ea05a3d242ee576d0d70cba304bf4cc2a 567 kind=1 arity=66
+leaf meta 0 "cohost.shim/missing-static"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01missing-static"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-e0b402a8e0dd41dc"
+leaf fn 1 "make-variadic-fn"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] [:fn [[& t2] :none]]]]]
+cost v1 resources=blocks,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/missing-static" ["c" "m"] [1 :fn []]]
+cost lp c.1 1
+cost lp s.1 136
+cost bound blocks 1
+cost bound sigma 136
+cost kept blocks 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

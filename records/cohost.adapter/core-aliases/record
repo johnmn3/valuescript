@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.adapter/core-aliases
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:58a8ed473ad2e131f13d54edcace36e25d6aaaea04a5e40f8e9730d641e78369 51
+module meta meta.wasm sha256:d2f4f129b6ac5eed17b8a42ca7df8fbc290ee58cb6f629fa5b4513ddd9630e5f 714 kind=0
+module fn fn.wasm sha256:973cc28d70c36a3df466257abb30b2e765d6d680c054b942cd75cb1be5466c94 1540 kind=1 arity=64
+leaf meta 0 "cohost.adapter/core-aliases"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-aliases"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:core-aliases"
+leaf fn 4 "\x02:cohost.adapter/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "contains?"
+leaf fn 13 "cohost: adapter provides no "
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "\x02:capability"
+leaf fn 17 "vs.core/rt-setof-own"
+inline cohost.adapter/cap
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-setof-own"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/core-aliases" [] [1 :let "or__0" [2 :call "cohost.adapter/cap" [3 :const :other]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom vs.core/rt-setof-own"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,7 @@
+clojure.core/hash
+nil?
+str
+vs.interop/class-name-of
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/when-core

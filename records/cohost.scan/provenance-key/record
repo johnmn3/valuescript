@@ -1,0 +1,75 @@
+vs-record 1
+name cohost.scan/provenance-key
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:4707311aec08ee073b996dfef81903facada5aafc7e8ad669a544da65bbfdff6 1406
+module meta meta.wasm sha256:d230f3eba29f3b5a804f86100736477579f49557067831c0f8bb452d319ac96a 1177 kind=0
+module fn fn.wasm sha256:3d278ccfdcf6d16fff16e54b0fa533f9baa9d0881ca12309f7ac3c6c78372619 5710 kind=1 arity=65
+leaf meta 0 "cohost.scan/provenance-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01provenance-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The key whose code form was read from, while it is being read (the\x0a   codemod's question): the innermost branch holding the form's position\x0a   (its :line/:column, when the host's reader gives them), else the branch\x0a   holding the whole top-level form being read, else the file's key (:clj for\x0a   a .clj, :default for a .cljc); nil for text with no file outside any\x0a   branch, and outside a read."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.scan/reading"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "first"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:spans"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "identity"
+leaf fn 10 "\x02:file-key"
+leaf fn 11 "\x02:count"
+leaf fn 12 "\x02:extents"
+leaf fn 13 "\x02:text"
+leaf fn 14 "cohost.scan/top-extents"
+leaf fn 15 "vs.core/rt-win-open"
+leaf fn 16 "vs.core/rt-win-q1"
+leaf fn 17 "vs.core/rt-win-q2"
+leaf fn 18 "assoc"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 20 "vs.core/num-pos?"
+leaf fn 21 "vs.core/num-dec"
+leaf fn 22 "nth"
+leaf fn 23 "meta"
+leaf fn 24 "\x02:line"
+leaf fn 25 "\x02:column"
+leaf fn 26 "\x02:starts"
+leaf fn 27 "vs.core/rt-count-raw"
+leaf fn 28 "vs.core/char-count"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "\x04\x0a"
+leaf fn 31 "vs.core/rt-lng-bits"
+leaf fn 32 "vs.core/rt-nth-door"
+leaf fn 33 "vs.core/prog--nth--2"
+leaf fn 34 "vs.core/num-equals"
+leaf fn 35 "conj"
+leaf fn 36 "number?"
+leaf fn 37 "vs.core/num-le"
+leaf fn 38 "vs.core/num-add"
+leaf fn 39 "vs.core/num-lt"
+leaf fn 40 "vs.core/rt-text-subs3"
+leaf fn 41 "vec"
+leaf fn 42 "clo-1c3311e0c80f9020"
+leaf fn 43 "vs.core/num-inc"
+inline cohost.scan/index-in
+inline cohost.scan/line-starts
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/provenance-key" ["form"] [1 :let "when_let__0" [2 :any "no-axiom first"] [3 :if [4 :var "when_let__0"] [5 :let "info" [6 :var "when_let__0"] [7 :let "map__0" [8 :any "no-axiom deref"] [9 :let "map__0'1" [10 :if [11 :any "no-axiom clojure.core/seq?"] [12 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [13 :var "map__0"]] [14 :let "spans" [15 :let "r__gdf1998450446_0" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf1998450446_0"]]] [21 :let "file-key" [22 :let "r__gdf1998450446_1" [23 :any "no-axiom vs.core/rt-get-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--get--2"] [27 :var "r__gdf1998450446_1"]]] [28 :let "n-read" [29 :let "r__gdf1998450446_2" [30 :any "no-axiom vs.core/rt-get-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--get--2"] [34 :var "r__gdf1998450446_2"]]] [35 :let "ext" [36 :let "or__0" [37 :let "c__gdf1998450446_3" [38 :any "no-axiom deref"] [39 :let "r__gdf1998450446_3" [40 :any "no-axiom vs.core/rt-get-door"] [41 :if [42 :any "no-axiom vs.core/rt-same?"] [43 :any "no-axiom vs.core/prog--get--2"] [44 :var "r__gdf1998450446_3"]]]] [45 :if [46 :var "or__0"] [47 :var "or__0"] [48 :let "e" [49 :call "cohost.scan/top-extents" [50 :let "c__gdf1998450446_4" [51 :any "no-axiom deref"] [52 :let "r__gdf1998450446_4" [53 :any "no-axiom vs.core/rt-get-door"] [54 :if [55 :any "no-axiom vs.core/rt-same?"] [56 :any "no-axiom vs.core/prog--get--2"] [57 :var "r__gdf1998450446_4"]]]]] [58 :any "op do"]]]] [59 :let "vec__0" [60 :if [61 :any "no-axiom vs.core/num-pos?"] [62 :let "c__gdf1998450446_6" [63 :var "ext"] [64 :let "k__gdf1998450446_6" [65 :op "dec" ["raw"] [66 :var "n-read"]] [67 :let "r__gdf1998450446_6" [68 :any "no-axiom vs.core/rt-get-door"] [69 :if [70 :any "no-axiom vs.core/rt-same?"] [71 :any "no-axiom vs.core/prog--get--2"] [72 :var "r__gdf1998450446_6"]]]]] [73 :const nil]] [74 :let "a" [75 :any "no-axiom clojure.core/nth"] [76 :let "z" [77 :any "no-axiom clojure.core/nth"] [78 :let "m" [79 :any "no-axiom meta"] [80 :let "idx" [81 :if [82 :let "and__0" [83 :var "a"] [84 :if [85 :var "and__0"] [86 :var "m"] [87 :var "and__0"]]] [88 :call "cohost.scan/index-in" [89 :var "info"] [90 :let "r__gdf1998450446_7" [91 :any "no-axiom vs.core/rt-get-door"] [92 :if [93 :any "no-axiom vs.core/rt-same?"] [94 :any "no-axiom vs.core/prog--get--2"] [95 :var "r__gdf1998450446_7"]]] [96 :let "r__gdf1998450446_8" [97 :any "no-axiom vs.core/rt-get-door"] [98 :if [99 :any "no-axiom vs.core/rt-same?"] [100 :any "no-axiom vs.core/prog--get--2"] [101 :var "r__gdf1998450446_8"]]]] [102 :const nil]] [103 :let "idx'1" [104 :if [105 :let "and__0'1" [106 :var "idx"] [107 :if [108 :var "and__0'1"] [109 :let "and__1" [110 :any "no-axiom vs.core/num-le"] [111 :if [112 :var "and__1"] [113 :any "op < on a non-number"] [114 :var "and__1"]]] [115 :var "and__0'1"]]] [116 :var "idx"] [117 :if [118 :let "and__0'2" [119 :var "a"] [120 :if [121 :var "and__0'2"] [122 :let "and__1'1" [123 :var "m"] [124 :if [125 :var "and__1'1"] [126 :let "and__2" [127 :let "r__gdf1998450446_9" [128 :any "no-axiom vs.core/rt-get-door"] [129 :if [130 :any "no-axiom vs.core/rt-same?"] [131 :any "no-axiom vs.core/prog--get--2"] [132 :var "r__gdf1998450446_9"]]] [133 :if [134 :var "and__2"] [135 :let "r__gdf1998450446_10" [136 :any "no-axiom vs.core/rt-get-door"] [137 :if [138 :any "no-axiom vs.core/rt-same?"] [139 :any "no-axiom vs.core/prog--get--2"] [140 :var "r__gdf1998450446_10"]]] [141 :var "and__2"]]] [142 :var "and__1'1"]]] [143 :var "and__0'2"]]] [144 :let "rel" [145 :any "no-axiom vec"] [146 :let "l" [147 :let "r__gdf1998450446_12" [148 :any "no-axiom vs.core/rt-get-door"] [149 :if [150 :any "no-axiom vs.core/rt-same?"] [151 :any "no-axiom vs.core/prog--get--2"] [152 :var "r__gdf1998450446_12"]]] [153 :if [154 :let "and__0'3" [155 :any "no-axiom vs.core/num-le"] [156 :if [157 :var "and__0'3"] [158 :let "cmp__0" [159 :any "count-receiver"] [160 :any "no-axiom vs.core/num-le"]] [161 :var "and__0'3"]]] [162 :any "op + on a non-number"] [163 :const nil]]]] [164 :const nil]]] [165 :let "holding" [166 :fn []] [167 :let "or__0'1" [168 :if [169 :var "idx'1"] [170 :any "op call"] [171 :const nil]] [172 :if [173 :var "or__0'1"] [174 :var "or__0'1"] [175 :let "or__1" [176 :if [177 :var "a"] [178 :any "op call"] [179 :const nil]] [180 :if [181 :var "or__1"] [182 :var "or__1"] [183 :var "file-key"]]]]]]]]]]]]]]]]]]] [184 :const nil]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

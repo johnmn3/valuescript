@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_Delay
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d24c00a167c9b76f8a7a190ec0ca1ac4f1be772d55e14ad73da7c7361e62c867 80
+module value value.wasm sha256:f8b877b67cdc2c7ead1f967b31e5c0e6559b23f37d0046210e4472a1c7d19fee 527 kind=2
+module meta meta.wasm sha256:2578c6f96807915467d653b12df496e73cc5591f6a5350d623f1ef139c3279e3 498 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_Delay"
+leaf value 1 "\x01clojure.lang.Delay"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_Delay"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_Delay" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

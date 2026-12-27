@@ -1,4 +1,8 @@
-vs.analyzer-scope/-map-get-str
+=
+bit-and
+bit-shift-right
 vs.analyzer-scope/-nx
+vs.analyzer-scope/-refix-get
 vs.analyzer-scope/frame-slot-offset
+vs.analyzer-scope/frame-slot-string
 vs.macros/defn-core

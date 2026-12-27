@@ -28,6 +28,10 @@
 (defn set-content! [sb v] (reset! (get sb :buf) v) sb)
 (defn sioobe! [msg] (i/throw! "java.lang.StringIndexOutOfBoundsException" msg))
 
+;; A builder reads its text with count, nth and subs, which count UTF-16 units already (program_runtime.vs B1), as
+;; java.lang.String's members do. MEASURED before (K6, 2026-12-17, scratchpad rec45): (.append sb s a b) built the vector
+;; of every unit of s per call, so instaparse's Segment.toString — a builder appending its span of the whole text — cost
+;; 47 ms a call over 1,380 characters
 (defn append!
   ([sb x] (set-content! sb (str (content sb) (if (s/char-array? x) (apply str x) (s/str-of x)))))
   ([sb x start end]
@@ -38,49 +42,48 @@
                    (str "Range [" start ", " start " + " end ") out of bounds for length " n))
          (set-content! sb (str (content sb) (apply str (subvec x start (+ start end)))))))
      (let [t (if (nil? x) "null" (s/cs-arg! x "s"))
-           us (s/units t)
-           n (count us)]
+           n (count t)]
        (if (or (< start 0) (> start end) (> end n))
          (i/throw! "java.lang.IndexOutOfBoundsException" (str "start " start ", end " end ", length " n))
-         (set-content! sb (str (content sb) (s/from-units (subvec us start end)))))))))
+         (set-content! sb (str (content sb) (subs t start end))))))))
 
 (defn insert!
   [sb offset x]
-  (let [us (s/units (content sb)) n (count us)]
+  (let [c (content sb) n (count c)]
     (if (or (< offset 0) (> offset n))
       (sioobe! (str "offset " offset ", length " n))
-      (set-content! sb (str (s/from-units (subvec us 0 offset))
+      (set-content! sb (str (subs c 0 offset)
                             (if (s/char-array? x) (apply str x) (s/str-of x))
-                            (s/from-units (subvec us offset n)))))))
+                            (subs c offset n))))))
 
 (defn check-index!
   [sb k]
-  (let [n (count (s/units (content sb)))]
+  (let [n (count (content sb))]
     (if (or (< k 0) (>= k n)) (sioobe! (str "Index " k " out of bounds for length " n)) k)))
 
 (defn delete!
   [sb start end]
-  (let [us (s/units (content sb))
-        n (count us)
+  (let [c (content sb)
+        n (count c)
         end (if (> end n) n end)]
     (if (or (< start 0) (> start end))
       (sioobe! (str "start " start ", end " end ", length " n))
-      (set-content! sb (s/from-units (vec (concat (subvec us 0 start) (subvec us end n))))))))
+      (set-content! sb (str (subs c 0 start) (subs c end n))))))
 
 (defn replace!
   [sb start end t]
-  (let [us (s/units (content sb))
-        n (count us)
+  (let [c (content sb)
+        n (count c)
         end (if (> end n) n end)]
     (if (or (< start 0) (> start n) (> start end))
       (sioobe! (str "start " start ", end " end ", length " n))
-      (set-content! sb (str (s/from-units (subvec us 0 start)) (s/cs-arg! t "str") (s/from-units (subvec us end n)))))))
+      (set-content! sb (str (subs c 0 start) (s/cs-arg! t "str") (subs c end n))))))
 
 (defn set-length!
   [sb len]
-  (let [us (s/units (content sb)) n (count us)]
+  (let [c (content sb) n (count c)]
     (cond (< len 0) (sioobe! (str "String index out of range: " len))
-          (<= len n) (set-content! sb (s/from-units (subvec us 0 len)))
+          (<= len n) (set-content! sb (subs c 0 len))
           :else (set-content! sb (str (content sb) (apply str (repeat (- len n) (str (char 0)))))))
     nil))
 
@@ -103,12 +106,12 @@
              "replace"         (fn [this a b t] (replace! this a b t))
              "setLength"       (fn [this n] (set-length! this n))
              "setCharAt"       (fn [this k ch] (set-char-at! this k ch))
-             "length"          (fn [this] (count (s/units (content this))))
+             "length"          (fn [this] (count (content this)))
              "isEmpty"         (fn [this] (= (content this) ""))
-             "capacity"        (fn [this] (let [n (count (s/units (content this)))] (if (< n 16) 16 n)))
+             "capacity"        (fn [this] (let [n (count (content this))] (if (< n 16) 16 n)))
              "ensureCapacity"  (fn [this n] nil)
              "trimToSize"      (fn [this] nil)
-             "charAt"          (fn [this k] (check-index! this k) (char (nth (s/units (content this)) k)))
+             "charAt"          (fn [this k] (check-index! this k) (nth (content this) k))
              "codePointAt"     (fn [this k] (s/code-point-at (content this) k))
              "indexOf"         (fn ([this t] (s/indexOf* (content this) (s/cs-arg! t "str")))
                                    ([this t from] (s/indexOf* (content this) (s/cs-arg! t "str") from)))

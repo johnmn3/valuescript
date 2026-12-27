@@ -15,8 +15,6 @@
  */
 package org.teavm.classlib.java.lang;
 
-import java.util.ArrayDeque;
-import java.util.Queue;
 import org.teavm.backend.wasm.runtime.WasmGCSupport;
 import org.teavm.classlib.PlatformDetector;
 import org.teavm.dependency.PluggableDependency;
@@ -44,11 +42,54 @@ import org.teavm.runtime.reflect.ClassInfo;
 public class TObject {
     Monitor monitor;
 
+    /**
+     * Who waits for a monitor, first come first (valuescript src/engine/sister-c). Never a java.util collection: these are
+     * asked while a fiber parks, where a method that can suspend answers nothing, and the seat's VS-backed collections
+     * (SeatProxies) make isEmpty and add of every java.util collection one that can. MEASURED before (2026-12-25, a seat
+     * serving IOUtils whole, 0.14.1's ArrayDeque): "the call is parked and nothing queued can resume it"
+     */
+    static final class Waiters<T> {
+        private Waiting<T> first;
+        private Waiting<T> last;
+
+        boolean none() {
+            return first == null;
+        }
+
+        void join(T who) {
+            Waiting<T> w = new Waiting<>(who);
+            if (last == null) {
+                first = w;
+            } else {
+                last.next = w;
+            }
+            last = w;
+        }
+
+        T leave() {
+            T who = first.who;
+            first = first.next;
+            if (first == null) {
+                last = null;
+            }
+            return who;
+        }
+    }
+
+    static final class Waiting<T> {
+        final T who;
+        Waiting<T> next;
+
+        Waiting(T who) {
+            this.who = who;
+        }
+    }
+
     static class Monitor {
         static final int MASK = 0x80000000;
 
-        Queue<PlatformRunnable> enteringThreads;
-        Queue<NotifyListener> notifyListeners;
+        Waiters<PlatformRunnable> enteringThreads;
+        Waiters<NotifyListener> notifyListeners;
         TThread owner;
         int count;
         int id;
@@ -143,9 +184,9 @@ public class TObject {
 
         Monitor monitor = o.monitor;
         if (monitor.enteringThreads == null) {
-            monitor.enteringThreads = new ArrayDeque<>();
+            monitor.enteringThreads = new Waiters<>();
         }
-        monitor.enteringThreads.add(() -> {
+        monitor.enteringThreads.join(() -> {
             TThread.setCurrentThread(thread);
             o.monitor.owner = thread;
             o.monitor.count += count;
@@ -169,7 +210,7 @@ public class TObject {
         }
 
         monitor.owner = null;
-        if (monitor.enteringThreads != null && !monitor.enteringThreads.isEmpty()) {
+        if (monitor.enteringThreads != null && !monitor.enteringThreads.none()) {
             if (PlatformDetector.isLowLevel() || PlatformDetector.isWebAssemblyGC()) {
                 EventQueue.offer(() -> waitForOtherThreads(o));
             } else {
@@ -185,9 +226,9 @@ public class TObject {
             return;
         }
         Monitor monitor = o.monitor;
-        if (monitor.enteringThreads != null && !monitor.enteringThreads.isEmpty()) {
+        if (monitor.enteringThreads != null && !monitor.enteringThreads.none()) {
             var enteringThreads = monitor.enteringThreads;
-            PlatformRunnable r = enteringThreads.remove();
+            PlatformRunnable r = enteringThreads.leave();
             // valuescript src/engine/sister-c: the rest of the queue stays for the next exit (0.14.1 set it to null
             // here, so a third thread contending for a monitor was dropped and waited forever)
             r.run();
@@ -200,8 +241,8 @@ public class TObject {
             return true;
         }
         if (monitor.owner == null
-                && (monitor.enteringThreads == null || monitor.enteringThreads.isEmpty())
-                && (monitor.notifyListeners == null || monitor.notifyListeners.isEmpty())) {
+                && (monitor.enteringThreads == null || monitor.enteringThreads.none())
+                && (monitor.notifyListeners == null || monitor.notifyListeners.none())) {
             deleteMonitor();
             return true;
         } else {
@@ -407,8 +448,8 @@ public class TObject {
         if (listeners == null) {
             return;
         }
-        while (!listeners.isEmpty()) {
-            NotifyListener listener = listeners.remove();
+        while (!listeners.none()) {
+            NotifyListener listener = listeners.leave();
             if (!listener.expired()) {
                 if (PlatformDetector.isLowLevel() || PlatformDetector.isWebAssemblyGC()) {
                     EventQueue.offer(listener);
@@ -418,7 +459,7 @@ public class TObject {
                 break;
             }
         }
-        if (listeners.isEmpty()) {
+        if (listeners.none()) {
             monitor.notifyListeners = null;
         }
     }
@@ -432,8 +473,8 @@ public class TObject {
         if (listeners == null) {
             return;
         }
-        while (!listeners.isEmpty()) {
-            NotifyListener listener = listeners.remove();
+        while (!listeners.none()) {
+            NotifyListener listener = listeners.leave();
             if (!listener.expired()) {
                 if (PlatformDetector.isLowLevel() || PlatformDetector.isWebAssemblyGC()) {
                     EventQueue.offer(listener);
@@ -469,9 +510,9 @@ public class TObject {
         Monitor monitor = this.monitor;
         var listener = new NotifyListenerImpl(this, callback, monitor.count);
         if (monitor.notifyListeners == null) {
-            monitor.notifyListeners = new ArrayDeque<>();
+            monitor.notifyListeners = new Waiters<>();
         }
-        monitor.notifyListeners.add(listener);
+        monitor.notifyListeners.join(listener);
         TThread.currentThread().interruptHandler = listener;
         if (timeout > 0 || nanos > 0) {
             int timeoutToSchedule = timeout >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) timeout;

@@ -1,0 +1,6 @@
+get
+java.util.concurrent.CompletableFuture/-completion?
+nil?
+not
+vs.macros/and-core
+vs.macros/defn-core

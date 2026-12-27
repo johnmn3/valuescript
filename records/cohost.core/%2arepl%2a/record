@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/*repl*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:bac96f781bb44f9d4b51f5dae8a0e4bc38c501f47243b710d3a2fecb69e13431 87
+module value value.wasm sha256:6da00e40db5abdf8367f2a5717a9484f4fc6b231e152c667031ad6602694e320 470 kind=2
+module meta meta.wasm sha256:29b02930b84d45854ad6dab1da051af67061fb95930de129af133c26387f0d10 760 kind=0
+leaf value 0 "cohost.core/*repl*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/*repl*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*repl*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "\x02:added"
+leaf meta 10 "\x02:dynamic"
+leaf meta 11 "Bound to true in a repl thread"
+leaf meta 12 "1.12"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 :boolean
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/*repl*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

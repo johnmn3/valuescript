@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.hosts.vs/refer-all!
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:fdc05c324bcc24cd18a506ed504fd1315b52a197ba7cf7886885f8366dd98e69 97
+module meta meta.wasm sha256:19f73f3d2f0c81104634c2c686e64f50f2eff3132e97787a0e3e916d282ec2a1 812 kind=0
+module fn fn.wasm sha256:8aaeb811da13fee17fb18ac4e569800f54888ae11e66e72fd0ef74233b0ee36c 570 kind=1 arity=66
+leaf meta 0 "cohost.hosts.vs/refer-all!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01refer-all!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01into-ns"
+leaf meta 10 "\x01from-ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-3b653c096bc0b0b1"
+leaf fn 1 "cohost.hosts.vs/with-ns"
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any :eval]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/refer-all!" ["into-ns" "from-ns"] [1 :call "cohost.hosts.vs/with-ns" [2 :var "into-ns"] [3 :fn []]]]
+cost none :callee 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

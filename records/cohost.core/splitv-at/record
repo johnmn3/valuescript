@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/splitv-at
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:bc914347b60e2690b09210abcdf506947c8dd0c096de7096b3fc49f20158f63e 197
+module meta meta.wasm sha256:1ba8289f33b5de03de16acc38f5eb031d8f4a9e160b8bd88d9307fc647e3100f 815 kind=0
+module fn fn.wasm sha256:3e1e7983c759d660bfa3752d1af2a513962ef8b48a5efa40b33d7df5d7d4090d 647 kind=1 arity=66
+leaf meta 0 "cohost.core/splitv-at"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01splitv-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a vector of [(into [] (take n) coll) (drop n coll)]"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.12"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/into"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/take"
+leaf fn 3 "identity"
+leaf fn 4 "cohost.core/drop"
+leaf fn 5 "vs.core/rt-vec-lit"
+type 1 [:all [t0] [] [:fn [[:nil :nil] [:tuple t0 [:any [:refused "literal"]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/splitv-at" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

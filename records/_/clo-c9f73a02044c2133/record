@@ -1,0 +1,15 @@
+vs-record 1
+name clo-c9f73a02044c2133
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6c4f71479545246f7f9a9263c2c4b79b15abd90344a54607e04aa263a39f581b 861
+module clo-c9f73a02044c2133 clo-c9f73a02044c2133.wasm sha256:a5613bd98acebc3e5ce036f93d0728a91f8bca038c016da76c1e427bd3fe75a1 771 kind=1 cid=clo-c9f73a02044c2133 capc=2 argc=0 arity=66
+leaf clo-c9f73a02044c2133 0 "deref"
+leaf clo-c9f73a02044c2133 1 "seq"
+leaf clo-c9f73a02044c2133 2 "first"
+leaf clo-c9f73a02044c2133 3 "subvec"
+leaf clo-c9f73a02044c2133 4 "lookup-value"
+leaf clo-c9f73a02044c2133 5 "vs.core/prog-h-state-swap-plain3"
+leaf clo-c9f73a02044c2133 6 "clo-8fe706fa0d454e21"
+leaf clo-c9f73a02044c2133 7 "cons"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

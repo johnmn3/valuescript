@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/Array-get
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f8357c382f4236bf174a5b7ac37cc6661ca0d53cd0622ab9400c48f54bee40e2 135
+module meta meta.wasm sha256:771f1e24eb743f8a0a0411261fc4ef025323c750bf8774f7f0d6d3ccefbbfeed 489 kind=0
+module fn fn.wasm sha256:0eba147f55427a65539ccabebf7919be09e7f4e08e4f6bd0de526075d035b945 1204 kind=1 arity=66
+leaf meta 0 "cohost.shim/Array-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "\x01java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 8 "Index "
+leaf fn 9 " out of bounds for length "
+leaf fn 10 "str"
+leaf fn 11 "cohost.adapter/ex*"
+leaf fn 12 "throw-error"
+inline cohost.shim/aioobe
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0 :string] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Array-get" ["a" "i"] [1 :let "n" [2 :any "count-receiver"] [3 :if [4 :let "and__0" [5 :any "no-axiom vs.core/num-le"] [6 :if [7 :var "and__0"] [8 :any "op < on a non-number"] [9 :var "and__0"]]] [10 :let "r__gdf1803361876_0" [11 :any "no-axiom vs.core/rt-nth-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--nth--2"] [15 :var "r__gdf1803361876_0"]]] [16 :any "op throw"]]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

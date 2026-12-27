@@ -1,0 +1,23 @@
+vs-record 1
+name clojure.java.io/char-array?
+source src/clojure/java/io.vs
+span sha256:fe75fdbb735a2966868432b917aab20bedc020389c41445431d5c003e63a2859 74
+module fn fn.wasm sha256:4de495a096849e281223e68a6d584ad0883e066eba30476bd78668fce350a5f1 2341 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "map?"
+leaf fn 2 "coll?"
+leaf fn 3 "number?"
+leaf fn 4 "boolean?"
+leaf fn 5 "keyword?"
+leaf fn 6 "symbol?"
+leaf fn 7 "fn?"
+leaf fn 8 "count"
+leaf fn 9 "greater-than"
+leaf fn 10 "first"
+leaf fn 11 "char?"
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:or :boolean :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.java.io/char-array?" ["x"] [1 :let "and__0" [2 :call "clojure.java.io/array?" [3 :var "x"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom >"] [8 :if [9 :var "and__1"] [10 :any "no-axiom char?"] [11 :var "and__1"]]] [12 :var "and__0"]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

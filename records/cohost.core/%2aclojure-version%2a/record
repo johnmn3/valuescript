@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/*clojure-version*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8dc2e16a2ed785285906eb72798f37a29b95cc9f02c174c4a001df5acdeecd51 91
+module value value.wasm sha256:15eac46cf5442e21ea36a61f5f93717f4c14903fc60c1a632b21f260c4aa7414 599 kind=2
+module meta meta.wasm sha256:adb1f4c1b6019482b968149440486ad23272496efeacb72cd3d2bdf047cf5d42 696 kind=0
+leaf value 0 "cohost.core/*clojure-version*"
+leaf value 1 "\x02:major"
+leaf value 2 "\x02:minor"
+leaf value 3 "\x02:incremental"
+leaf value 4 "\x02:qualifier"
+leaf value 5 "zipmap"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/*clojure-version*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*clojure-version*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:named {:incremental :long :major :long :minor :long :qualifier :nil}]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/*clojure-version*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

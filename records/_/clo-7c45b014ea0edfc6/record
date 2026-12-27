@@ -1,0 +1,21 @@
+vs-record 1
+name clo-7c45b014ea0edfc6
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f0728f84bd7a386072475e381ee03fb878a5f54bdd10b0e4e59b16f308c0a7f3 612
+module clo-7c45b014ea0edfc6 clo-7c45b014ea0edfc6.wasm sha256:634eb66766e337b4593b67e6be681e1e65f223ae081208d359fe7e8c801a6445 1171 kind=1 cid=clo-7c45b014ea0edfc6 capc=2 argc=1 arity=67
+leaf clo-7c45b014ea0edfc6 0 "cohost.core/is$clojure_lang_IDeref"
+leaf clo-7c45b014ea0edfc6 1 "lookup-value"
+leaf clo-7c45b014ea0edfc6 2 "cohost.core/dot$deref"
+leaf clo-7c45b014ea0edfc6 3 "cohost.core/dot$get"
+leaf clo-7c45b014ea0edfc6 4 "cohost.shim/RT-find"
+leaf clo-7c45b014ea0edfc6 5 "cohost.core/dot$getValue"
+leaf clo-7c45b014ea0edfc6 6 "cohost.core/apply"
+leaf clo-7c45b014ea0edfc6 7 "cohost.core/assoc"
+leaf clo-7c45b014ea0edfc6 8 "make-fn-value"
+leaf clo-7c45b014ea0edfc6 9 "\x01vacohost.core/assoc"
+leaf clo-7c45b014ea0edfc6 10 "make-variadic-fn"
+leaf clo-7c45b014ea0edfc6 11 "cons"
+leaf clo-7c45b014ea0edfc6 12 "make-arity-fn"
+leaf clo-7c45b014ea0edfc6 13 "cohost.core/swap!"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

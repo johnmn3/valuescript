@@ -1,0 +1,61 @@
+vs-record 1
+name cohost.shim/as-reader
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e91e27ceeb091b3010ea592fdaba27bd11b353e869340fc5e39604c0901e5deb 253
+module meta meta.wasm sha256:ba2a608795f5930dc379651710230d3a3a15e31def87f1da51f34bec228d6302 777 kind=0
+module fn fn.wasm sha256:33182501796932dc7dbd80e67332bbf3947d4222807501e3d596aca579a6b9a6 4521 kind=1 arity=65
+leaf meta 0 "cohost.shim/as-reader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01as-reader"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/reader-kinds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/prog-h-vs-type"
+leaf fn 3 "cohost.io/FileValue"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "contains?"
+leaf fn 22 "cohost.io/input-stream-kinds"
+leaf fn 23 "cohost.io/input-stream-reader"
+leaf fn 24 "\x01java.lang.IllegalArgumentException"
+leaf fn 25 "clojure.core read: not a reader of this layer: "
+leaf fn 26 "cohost.shim/class-of"
+leaf fn 27 "vs.core/rt-str2-door"
+leaf fn 28 "vs.core/prog--str--2"
+leaf fn 29 "cohost.adapter/ex*"
+leaf fn 30 "throw-error"
+inline cohost.io/input-stream-value?
+inline cohost.io/reader-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Counted t0] [:Counted t1] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t4]] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t5]] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t6]] [:Get [:or :nil t0] [:key :kind] t7] [:Get [:or :nil t0] [:key :state] [:atom t2]] [:Get t0 [:key :cohost/kind] [:or :nil t8]] [:Get t0 [:key :kind] t9] [:Get t0 [:key :supers] t1] [:Get t2 [:key :bytes] [:vec t3]] [:Get t2 [:key :pos] :long] [:Join :keyword t10 t11] [:Join :keyword t12 t13] [:Join :keyword t14 t15] [:Join :keyword t16 t17] [:Join [:or :nil [:seq t26]] [:or :nil [:seq t23]] t22] [:Join [:or :nil t8] :nil t25] [:Join t18 :nil t10] [:Join t19 :nil t12] [:Join t20 :nil t14] [:Join t21 :nil t16] [:Join t22 [:or :nil [:seq t23]] [:or :nil t24]] [:Join t4 t7 t18] [:Join t5 t7 t19] [:Join t6 t7 t20] [:Join t8 t9 t21] [:Seqable t1 t26] [:Seqable t24 t23]] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/as-reader" ["x"] [1 :if [2 :call "cohost.io/reader-value?" [3 :var "x"]] [4 :var "x"] [5 :if [6 :call "cohost.io/input-stream-value?" [7 :var "x"]] [8 :call "cohost.io/input-stream-reader" [9 :var "x"]] [10 :any "op throw"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

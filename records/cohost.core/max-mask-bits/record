@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/max-mask-bits
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:269c6af75c92bd786740ee833b636b8264c55d3f524f948cf26d445b230ce128 39
+module value value.wasm sha256:c54b99dd1c2e02a8d061271bf019bd7ae1f73ef801828d2d8f2c55ae74a4b064 463 kind=2
+module meta meta.wasm sha256:5b30a79fc1ae54c5cd8543a7ecd27370b3836c3dacfe2b9fa80f3ee487343c67 688 kind=0
+leaf value 0 "cohost.core/max-mask-bits"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/max-mask-bits"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01max-mask-bits"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :long
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/max-mask-bits" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

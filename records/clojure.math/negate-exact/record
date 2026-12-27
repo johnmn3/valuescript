@@ -1,0 +1,24 @@
+vs-record 1
+name clojure.math/negate-exact
+source src/clojure/math.vs
+span sha256:5d7940a49d2fa39376f0594a69d3547ac0edcb103ed96a234b2dca78928cc1ba 41
+module fn fn.wasm sha256:468ac9aec7a4805c2a33e212de224f1987dd86232ea3021c133e1d4db22480e1 831 kind=1 arity=65
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "No matching method "
+leaf fn 2 "negateExact"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/num-negx"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-negx"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.math/negate-exact" ["a"] [1 :call "java.lang.Math/negateExact" [2 :var "a"]]]
+cost none :callee 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

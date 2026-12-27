@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.core/bit-xor
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:739fe1a930dd42c0bb3c59dc837a954777449611cbc196546e417bcdcb25e634 238
+module meta meta.wasm sha256:a4e52913ebdac347678f590caa192674400ec5a1aa1aa63d7fdd39fcc209606b 971 kind=0
+module fn fn.wasm sha256:8d28718f4ce359493fffa69ed823348411a0e87ed42902092c7c84f2c1c9cf8b 893 kind=1 arity=66
+leaf meta 0 "cohost.core/bit-xor"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bit-xor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01more"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Bitwise exclusive or"
+leaf meta 17 "\x02:inline"
+leaf meta 18 "\x01xor"
+leaf meta 19 "cohost.core/nary-inline"
+leaf meta 20 "\x02:added"
+leaf meta 21 "1.0"
+leaf meta 22 "vs.core/rt-ds-lit"
+leaf meta 23 "vs.core/rt-ds-put"
+leaf meta 24 "vs.core/rt-kvmap-ds"
+leaf meta 25 "merge"
+leaf meta 26 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+inline cohost.shim/Numbers-xor
+type 1 [:all [t0] [] [:fn [[:long :long] :long] [[:long :long & t0] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/bit-xor" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,62 @@
+vs-record 1
+name cohost.memory/as-transient
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:608c63d8bac6eff118612b250470c289d739515ea322550dabc5e4706c0092c6 344
+module meta meta.wasm sha256:687efd1c0a3cdf225aa68c7b5ed7e31b22bbc40bb965b2e25701465924f6611e 897 kind=0
+module fn fn.wasm sha256:dc24a8d01ff86b9c8342deca9f86fde0b8288705ae8421c0353d8e2cfbded452 1789 kind=1 arity=65
+leaf meta 0 "cohost.memory/as-transient"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01as-transient"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The guarded transient of an Eve-backed value: born in the\x0a   current scope, holding the value's bare root and its meta."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:cohost.memory/no-hosting"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:kind"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "identity"
+leaf fn 14 "\x02:root"
+leaf fn 15 "\x02:root-of"
+leaf fn 16 "\x02:meta"
+leaf fn 17 "meta"
+leaf fn 18 "\x02:sealed"
+leaf fn 19 "atom"
+leaf fn 20 "cohost.memory/*transient-scope*"
+leaf fn 21 "\x02:closed"
+leaf fn 22 "zipmap"
+leaf fn 23 "\x02:cohost/kind"
+leaf fn 24 "\x02:cohost.memory/transient"
+leaf fn 25 "\x02:memory/kind"
+leaf fn 26 "\x02:memory/state"
+leaf fn 27 "\x02:memory/scope"
+leaf fn 28 "vs.core/rt-ds-lit"
+leaf fn 29 "vs.core/rt-ds-put"
+leaf fn 30 "vs.core/rt-vec-ds"
+inline cohost.memory/eve-kind
+inline cohost.memory/eve-root
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.memory/as-transient" ["x"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

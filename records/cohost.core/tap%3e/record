@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/tap>
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c25ea957b555d7cc64cacbde5dfddb77aa4ec4a0946fbc88589b69190ef8312a 28
+module value value.wasm sha256:fdb707f7c01027673edddac3f207250e7eff18552e1f6ca5be643824659544f9 484 kind=2
+module meta meta.wasm sha256:07e068a0caf654bed8c9d5de3b78b9ae213bed0cb99ad827cb17bad88918dbc2 481 kind=0
+leaf value 0 "cohost.core/tap>"
+leaf value 1 "tap>"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/tap>"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:any [:no-summary "clojure.core/tap>"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/tap>" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

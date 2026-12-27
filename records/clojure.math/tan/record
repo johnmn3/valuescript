@@ -1,0 +1,39 @@
+vs-record 1
+name clojure.math/tan
+source src/clojure/math.vs
+span sha256:7fdbea7aa5e6f6096a72b0f6b66afc127fbecfe7905706ddbd6fc86b4a884b0c 33
+module fn fn.wasm sha256:9a7ca27dc04df234a7fc74975830a333b4faee7b4931e6fc3c50029370abfe4b 3867 kind=1 arity=65
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "java.lang.NullPointerException"
+leaf fn 4 "\x02:message"
+leaf fn 5 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
+leaf fn 6 "\x02:cause"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "class "
+leaf fn 11 " cannot be cast to class java.lang.Number ("
+leaf fn 12 "java."
+leaf fn 13 "clojure.string/starts-with?"
+leaf fn 14 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 15 "str"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "NaN?"
+leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 20 "values-equal"
+leaf fn 21 "less-than"
+leaf fn 22 "quot"
+leaf fn 23 "java.lang.StrictMath/-bexp"
+leaf fn 24 "nth"
+leaf fn 25 "java.lang.StrictMath/-ktan"
+leaf fn 26 "java.lang.StrictMath/-rem-pio2"
+leaf fn 27 "vs.core/rt-dbl"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.math/tan" ["a"] [1 :call "java.lang.Math/tan" [2 :any "no-axiom double"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,57 @@
+vs-record 1
+name cohost.shim/Namespace-find
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e269da0b38ecdcc8b06d835bd034e07f4ed8031e3aaffbc98030b29c76463089 63
+module value value.wasm sha256:0fc07d9280644da443b27ebdda6e173c6523c366f8c7cc70b0379429cf7ba621 2236 kind=2
+module meta meta.wasm sha256:c14447ae7a3578ecdc8781aa8eb4271cda27ea0b76f7ca91d53bfbd06bf5f57e 491 kind=0
+module value.1 value.1.wasm sha256:64b6210a150553dd9fc79edc0505a1f4e7ab7447341e6511b49a43584802dd67 521 kind=2
+module meta.1 meta.1.wasm sha256:0e183cd3edef6adeaeb5a216136ff1e32c341dc72d76642b041df659e46293aa 694 kind=0
+leaf value 0 "cohost.shim/Namespace-find"
+leaf value 1 "find-ns"
+leaf value 2 "cohost.shim/unsupported"
+leaf value 3 "cohost.adapter/installed"
+leaf value 4 "lookup-value"
+leaf value 5 "deref"
+leaf value 6 "\x02:resolve-core"
+leaf value 7 "\x02:cohost.adapter/absent"
+leaf value 8 "vs.core/rt-get-door"
+leaf value 9 "vs.core/prog--get--3"
+leaf value 10 "identical?"
+leaf value 11 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 12 "vs.core/rt-kvmap-own"
+leaf value 13 "ex-info"
+leaf value 14 "throw-error"
+leaf value 15 "contains?"
+leaf value 16 "cohost: adapter provides no "
+leaf value 17 "vs.core/rt-str2-door"
+leaf value 18 "vs.core/prog--str--2"
+leaf value 19 "\x02:capability"
+leaf value 20 "\x01find-ns"
+leaf value 21 "\x02:var-get"
+leaf value 22 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Namespace-find"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value.1 0 "cohost.shim/Namespace-find"
+leaf value.1 1 "vs.core/rt-var-of-fn"
+leaf value.1 2 "vs.core/rt-var-root"
+leaf value.1 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "cohost.shim/Namespace-find"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "cohost.shim"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01Namespace-find"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+inline cohost.shim/host-fn
+type 1 [:any :call-any]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Namespace-find" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

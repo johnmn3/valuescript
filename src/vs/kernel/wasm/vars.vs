@@ -107,6 +107,7 @@
                 (wasm/import kernel/tally_scope_keep [:i32])
                 (wasm/import kernel/tally_quiet_begin [])
                 (wasm/import kernel/tally_quiet_end [])
+                (wasm/import kernel/tally_flush_gated [])
                 ;; THE PUBLISH REFUSAL (tally.vs, Act 5 Phase 1): a var's root is a published place — a TRANSIENT value traps
                 (wasm/import kernel/tally_refuse_transient [:i32])
                 ;; THE KEYSTREAM-DOMAIN ATOMICS (ks.vs): a Var's ATOM word and an atom's version word are atomic-accessed
@@ -142,7 +143,7 @@
                 (wasm/import runtime/runtime_box_i32 [:i32])
                 ;; the runtime's atom: its mint and its commit (program-runtime katom / kcas — the swap every `swap!` takes)
                 (wasm/import program/katom [:i32])
-                (wasm/import program/kcas [:i32 :i32 :i32])
+                (wasm/import program/kcas_id [:i32 :i32 :i32])
                 (wasm/import closures/clo0 [:i32])
                 (wasm/import program/leg!buf [:i32])  ;; $alloc_sized + 8: the identity cache's block
                 ;; THE PER-THREAD BINDING STACK (kernel bnd.vs, L05 C7): a reader answers this thread's newest binding of a name
@@ -246,8 +247,14 @@
                                   (wasm/when (wasm/< m 0) (wasm/unreachable))
                                   (wasm/set! n (kernel/vec_conj_off (kernel/vec_conj_off (kernel/vec_create) m) b))
                                   (wasm/when (wasm/< n 0) (wasm/unreachable))
-                                  ;; kcas answers its cached INT32 0 / 1 box (payload @+16)
-                                  (wasm/br-if won (wasm/i32-load (program/kcas a r n) :offset 16))
+                                  ;; kcas answers its cached INT32 0 / 1 box (payload @+16). A won swap dropped the registry's
+                                  ;; superseded root: THE WRITE PATH's gated flush frees what no reader pins and is two epochs
+                                  ;; behind (K6, 2026-12-20: the session's inst interns ~25k new names; without this flush
+                                  ;; every new Var kept its superseded HAMT path — MEASURED 10-12 KB a var, 232 MB for the
+                                  ;; entries' 9,740 two-var sets). The gated flush never moves the epoch (the key ring's contract).
+                                  (wasm/set! x (wasm/i32-load (program/kcas_id a r n) :offset 16))
+                                  (wasm/when x (wasm/drop (kernel/tally_flush_gated)))
+                                  (wasm/br-if won x)
                                   ;; lost: the key's hold this Var took is given back (the caller's still: a Var block is a leaf to
                                   ;; the tally, so nothing else returns it). v is NOT released here: the lost Var's atom is kept
                                   ;; only by the scope katom made it in, and the atom's free releases its slot's hold of v (tally.vs
@@ -316,7 +323,7 @@
                   (wasm/let [h 0
                              r 0]
                     (wasm/when prev (wasm/set! h (kernel/tally_hold prev)))
-                    (wasm/set! r (wasm/i32-load (program/kcas a prev val) :offset 16))
+                    (wasm/set! r (wasm/i32-load (program/kcas_id a prev val) :offset 16))
                     (wasm/when h
                       (wasm/if r
                         (wasm/drop (kernel/tally_permanent prev))
@@ -432,7 +439,7 @@
                 ;; never another name's). A filler claims the entry (key 1, which no name is) by CAS before it writes the Var
                 ;; and publishes the key, so two fillers never interleave; a reader that sees the same key before and after it
                 ;; loads the Var has a Var no filler was writing. The cache names Vars, so it holds no value: the hit reads the
-                ;; Var's ROOT live. A thread with a binding in force never reads it (vr-find-str, vr-cached).
+                ;; Var's ROOT live. A name bound on the reading thread is never read from it (vr-find-str, vr-cached: bnd_slot first).
                 ;; a 272 word is the cache's handle only if it is an atom block: past the header's small words and
                 ;; carrying the ATOM magic ($tbl_atom's check, program_runtime.vs). 0 means no cache yet. ANY other
                 ;; nonzero word — a stale 1 from the claim protocol this cell spoke before V02, or any non-atom
@@ -532,8 +539,8 @@
                       (wasm/return))
                     (kernel/ks_atomic_store32 (wasm/+ e 8) x)
                     (kernel/ks_atomic_store64 e (wasm/i64-extend-i32-u s))))
-                ;; vr-cached (name) -> the root value the cache answers for this name leaf, 0 on a miss or when this thread has a
-                ;; binding in force (its reads take vr-find-str's binding pass): the read program_runtime's lookup-value tries
+                ;; vr-cached (name) -> the root value the cache answers for this name leaf, 0 on a miss or when this thread binds the
+                ;; name (its reads take vr-find-str's binding pass): the read program_runtime's lookup-value tries
                 ;; first. The hit names the Var; its atom's value is read as ONE WORD with NO pin and NO keep (T8's read without a
                 ;; hold, 2026-12-03). THE PROOF: the Var and its atom are permanent (vr_intern), the cache block is permanent
                 ;; (vr_cache_blk), and the value word is a root the Var holds — the slot's hold while it is the root, and once a
@@ -543,26 +550,17 @@
                 ;; prog:lookup-value): 14 % of protocol-mono, 13 % of protocol-bi (the protocol table's var, before P2's call-site
                 ;; cache), 9 % of atom-swap — each read a pin (retire_begin_read / retire_end_read: two atomic RMWs on the
                 ;; thread's epoch word) and a scope keep (a counted hold, and its release at the scope's close)
-                ;; IN ONE PASS (P, 2026-12-25): the cache atom's block, the entry and the root's word read in place — the value under the
-                ;; atom's version word, once; a writer in progress, a miss or a keyed slab asks $vr_cached_g, the read as it was
-                (wasm/defn vr-cached {:raw-memory true} [s]
-                  (wasm/let [a 0 e 0 x 0 w 0 v 0 k :- :i64 0]
-                    (wasm/when (kernel/bnd_n) (wasm/return 0))
-                    (wasm/when (wasm/atomic-load :i32 480) (wasm/return (vr_cached_g s)))
-                    (wasm/set! a (wasm/atomic-load :i32 272))
-                    (wasm/when (wasm/<=u a 65535) (wasm/return (vr_cached_g s)))
-                    (wasm/when (wasm/not= (wasm/i64-load a) (wasm/i64-const "0xD6D6D6D6D6D6D6D6")) (wasm/return (vr_cached_g s)))
-                    (wasm/set! e (wasm/+ (wasm/i32-load a :offset 40) (wasm/shl (wasm/bit-and (wasm/shr-u s 4) 511) 4)))
-                    (wasm/set! k (wasm/atomic-load :i64 e))
-                    (wasm/when (wasm/not= (wasm/i32-wrap-i64 k) s) (wasm/return (vr_cached_g s)))
-                    (wasm/set! x (wasm/atomic-load :i32 (wasm/+ e 8)))
-                    (wasm/when (wasm/not= (wasm/atomic-load :i64 e) k) (wasm/return (vr_cached_g s)))
-                    (wasm/set! a (wasm/atomic-load :i32 (wasm/+ x 16)))
-                    (wasm/set! w (wasm/atomic-load :i32 (wasm/+ a 16)))
-                    (wasm/when (wasm/bit-and w 1) (wasm/return (vr_cached_g s)))
-                    (wasm/set! v (wasm/i32-load a :offset 40))
-                    (wasm/when (wasm/not= (wasm/atomic-load :i32 (wasm/+ a 16)) w) (wasm/return (vr_cached_g s)))
-                    v))
+                ;; A thread with bindings in force misses only for a name one of them binds (bnd_slot, whose names' filter
+                ;; answers an unbound name without a walk): every other name's root is the read's answer, as vr-find-str's.
+                ;; MEASURED before (2026-12-18, K6 front composing usermanager under cohost's clojure.main frame of ten
+                ;; vars, gdb): 39,792 lookup-value calls, 39,791 of them past this cache to var_or_fnval and vr-find-str
+                (wasm/defn vr-cached [s]
+                  (wasm/let [x 0]
+                    (wasm/when (kernel/bnd_n)
+                      (wasm/when (kernel/bnd_slot s) (wasm/return 0)))
+                    (wasm/set! x (vr_cached s))
+                    (wasm/when (wasm/zero? x) (wasm/return 0))
+                    (vr_root x)))
                 ;; vr-gen -> the registry's current VALUE (its map's 2-vector, the atom at cell 264's slot; 0 or 1 before it
                 ;; exists), read as ONE WORD with no pin: it is compared, never dereferenced. Every intern swaps the registry
                 ;; atom to a new value, so an unchanged word says no name was registered since it was read — program_runtime's
@@ -952,12 +950,4 @@
                       (wasm/set! v (program/katom v)))
                     (wasm/set! v (kernel/tally_scope_keep (vr_set k v)))
                     (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
-                    v))
-                ;; vr-cached past its one pass (P, 2026-12-25): the read as it was, for a keyed slab, a cache not made yet, an
-                ;; entry another name holds and a root being written now
-                (wasm/defn- vr_cached_g [s]
-                  (wasm/let [x 0]
-                    (wasm/when (kernel/bnd_n) (wasm/return 0))
-                    (wasm/set! x (vr_cached s))
-                    (wasm/when (wasm/zero? x) (wasm/return 0))
-                    (vr_root x)))))
+                    v))))

@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-toExternalForm
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:030ca1cb56389e697bf74852f0b52e394dd9cb2f3601499423bc4e983225e5cd 87
+module value value.wasm sha256:9c96c0091e8941de192339a5df53f80fa1ece47e9d2d43fcbbcc4cc2372a87d6 624 kind=2
+module meta meta.wasm sha256:a42ad44d2561729e67b84a7139e672d11be27610c1f339765749a729d0ea7ae1 492 kind=0
+leaf value 0 "cohost.shim/-toExternalForm"
+leaf value 1 "toExternalForm"
+leaf value 2 "\x02:cohost.http/url"
+leaf value 3 "cohost.http/url-string"
+leaf value 4 "make-fn-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-toExternalForm"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-toExternalForm" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

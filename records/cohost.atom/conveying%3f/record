@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.atom/conveying?
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:b1041107c990d51adce4fcb7006de263bfe87b9aee987fabbf9653d57a14ae17 57
+module meta meta.wasm sha256:23ba8f816f9b2df761c7ebbcb006937f03cb177a9bb384f9d484435c20320104 779 kind=0
+module fn fn.wasm sha256:38cc54608fa778e30fc185c07c0b66123b4b55c574e7e032c48484ce55d31fbc 662 kind=1 arity=65
+leaf meta 0 "cohost.atom/conveying?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conveying?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:meta"
+leaf fn 5 "\x02:eve/conveys"
+leaf fn 6 "true?"
+inline cohost.atom/meta-of
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :state] [:atom t3]] [:Get t1 [:key :eve/conveys] t2] [:Get t3 [:key :meta] t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/conveying?" ["a"] [1 :any "no-axiom true?"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

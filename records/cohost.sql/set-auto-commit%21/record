@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.sql/set-auto-commit!
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:4d66d8de846084c401d1fbce131aaf2a5de0f3f47087e408ea2101b8935f579e 220
+module meta meta.wasm sha256:db28cf9ed913f0190a98aacb54c25c490b44ad723d24cc60cbae02a84b792156 747 kind=0
+module fn fn.wasm sha256:3022017e58928db28ed37e814eb7a7ac84ca982af5d6c7e772cac13123c74e32 1142 kind=1 arity=66
+leaf meta 0 "cohost.sql/set-auto-commit!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-auto-commit!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01conn"
+leaf meta 10 "\x01on?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:auto-commit?"
+leaf fn 5 "boolean"
+leaf fn 6 "vs.core/num-not-equals"
+leaf fn 7 "COMMIT"
+leaf fn 8 "BEGIN"
+leaf fn 9 "cohost.sql/exec"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :auto-commit?] t3]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/set-auto-commit!" ["conn" "on?"] [1 :let "st" [2 :let "r__gdf1646675721_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1646675721_0"]]] [8 :let "was" [9 :let "c__gdf1646675721_1" [10 :any "no-axiom deref"] [11 :let "r__gdf1646675721_1" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--2"] [16 :var "r__gdf1646675721_1"]]]] [17 :let "on?'1" [18 :any "no-axiom boolean"] [19 :any "op do"]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

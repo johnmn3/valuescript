@@ -1,0 +1,63 @@
+vs-record 1
+name cohost.adapter/read-string*
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:79930651adf787b74493d8abad2f12954c832fd82ec95f7a2271e6d06573a634 87
+module meta meta.wasm sha256:8bc3ee7f5f551bd3728fd7121aa51d3c73c3ca6ed4d9e8ea6dc27059b16c1feb 757 kind=0
+module fn fn.wasm sha256:5696b5a9fd74588c6e43bad133df96aefbf33b93f97a42a8933d15b802810fe9 1467 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:35ee27b3bb7e004ba0f95eded8631f52c036f5713cad21c4a226ae9762b66224 1496 kind=1 arity=66
+leaf meta 0 "cohost.adapter/read-string*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-string*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01opts"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:read-string"
+leaf fn 4 "\x02:cohost.adapter/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "contains?"
+leaf fn 13 "cohost: adapter provides no "
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "\x02:capability"
+leaf fn.1 0 "cohost.adapter/installed"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "deref"
+leaf fn.1 3 "\x02:read-string"
+leaf fn.1 4 "\x02:cohost.adapter/absent"
+leaf fn.1 5 "vs.core/rt-get-door"
+leaf fn.1 6 "vs.core/prog--get--3"
+leaf fn.1 7 "identical?"
+leaf fn.1 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn.1 9 "vs.core/rt-kvmap-own"
+leaf fn.1 10 "ex-info"
+leaf fn.1 11 "throw-error"
+leaf fn.1 12 "contains?"
+leaf fn.1 13 "cohost: adapter provides no "
+leaf fn.1 14 "vs.core/rt-str2-door"
+leaf fn.1 15 "vs.core/prog--str--2"
+leaf fn.1 16 "\x02:capability"
+inline cohost.adapter/cap
+type 1 [:all [t0 t1 t2] [] [:fn [[t0] [:any :call-any]] [[t1 t2] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/read-string*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

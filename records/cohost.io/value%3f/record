@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.io/value?
+source vendor/cohost/src/cohost/io.cljc
+span sha256:ffa0ca7c205335675ad9dfb6a92e92870d0b9dabd050e307d98ba07a6092be03 550
+module meta meta.wasm sha256:8a4aeca1e09d982c75a359385751209dab5ebbd3fc2bc91f7971b6cd31fbc952 795 kind=0
+module fn fn.wasm sha256:f091aaa22998f7b5dfc747d1847adc52e5062d9e32d3b9117b829b77acc7e42d 2025 kind=1 arity=65
+leaf meta 0 "cohost.io/value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when x is a value of this layer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.io/FileValue"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "cohost.io/InputStreamValue"
+leaf fn 6 "cohost.io/BufferedInputStreamValue"
+leaf fn 7 "cohost.io/OutputStreamValue"
+leaf fn 8 "cohost.io/BufferedOutputStreamValue"
+leaf fn 9 "cohost.io/ReaderValue"
+leaf fn 10 "cohost.io/BufferedReaderValue"
+leaf fn 11 "cohost.io/WriterValue"
+leaf fn 12 "cohost.io/BufferedWriterValue"
+leaf fn 13 "cohost.io/ServerSocketValue"
+leaf fn 14 "cohost.io/SocketValue"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/value?" ["x"] [1 :let "or__0" [2 :any "no-axiom vs.core/num-equals"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom vs.core/num-equals"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom vs.core/num-equals"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom vs.core/num-equals"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom vs.core/num-equals"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom vs.core/num-equals"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "or__6" [32 :any "no-axiom vs.core/num-equals"] [33 :if [34 :var "or__6"] [35 :var "or__6"] [36 :let "or__7" [37 :any "no-axiom vs.core/num-equals"] [38 :if [39 :var "or__7"] [40 :var "or__7"] [41 :let "or__8" [42 :any "no-axiom vs.core/num-equals"] [43 :if [44 :var "or__8"] [45 :var "or__8"] [46 :let "or__9" [47 :any "no-axiom vs.core/num-equals"] [48 :if [49 :var "or__9"] [50 :var "or__9"] [51 :any "no-axiom vs.core/num-equals"]]]]]]]]]]]]]]]]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

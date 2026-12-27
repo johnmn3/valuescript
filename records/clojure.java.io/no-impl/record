@@ -1,0 +1,27 @@
+vs-record 1
+name clojure.java.io/no-impl
+source src/clojure/java/io.vs
+span sha256:a14ec710b8939a68bbf6cc3e181a389270fab3606be95aa16c9bad3c9f10b060 320
+module fn fn.wasm sha256:eef13f769e04d3b3c5e0aa19d361c103c110fae9188b3870f590e3930953507e 1035 kind=1 arity=66
+leaf fn 0 "No implementation of method: "
+leaf fn 1 " of protocol: #'clojure.java.io/"
+leaf fn 2 ":as-file"
+leaf fn 3 "values-equal"
+leaf fn 4 ":as-url"
+leaf fn 5 "Coercions"
+leaf fn 6 "IOFactory"
+leaf fn 7 " found for class: "
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] :none]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.java.io/no-impl" ["method" "x"] [1 :call "vs.interop/throw!" [2 :const :other] [3 :any "no-axiom str"]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

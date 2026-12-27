@@ -1,0 +1,33 @@
+vs-record 1
+name java.util.concurrent.CountDownLatch/__form1
+source src/java/util/concurrent/CountDownLatch.vs
+span sha256:7ad08c3462f4904b9df2e32feca6a58750aabdd8ef2d5f8fc5e3c76614cc076c 791
+module meta meta.wasm sha256:b02293b21da26a15a477fd091d0b38060a4eac52ceaceab2c4f7bed01356cb83 1191 kind=0
+leaf meta 0 "java.util.concurrent.CountDownLatch"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-e923306b164e1e3d"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "countDown"
+leaf meta 8 "clo-9906b01702f08f7e"
+leaf meta 9 "getCount"
+leaf meta 10 "clo-a4cc365337481c61"
+leaf meta 11 "await"
+leaf meta 12 "clo-aa38415e3c872919"
+leaf meta 13 "clo-be3c724ad5583892"
+leaf meta 14 "cons"
+leaf meta 15 "make-arity-fn"
+leaf meta 16 "toString"
+leaf meta 17 "clo-ab0e5b05b6fb3892"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "vs.interop/register-class!"
+inline java.util.concurrent.FutureTask/-ms
+inline java.util.concurrent.FutureTask/-wait-until
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

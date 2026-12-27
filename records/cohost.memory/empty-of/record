@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.memory/empty-of
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:d8b3952568a1b041fc5fb64ed12a3fbc3b402e55a12035acf49533ff399a144b 244
+module meta meta.wasm sha256:769de6556e848a1eb3519e96a8b79d245f08b31ab585b4df0c158f54ba23ce85 919 kind=0
+module fn fn.wasm sha256:0a99dc3aa0f41e18b81119682d1966d6a04a73c94dce690c595031df6dcac010 1145 kind=1 arity=65
+leaf meta 0 "cohost.memory/empty-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01empty-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The Eve-backed empty collection of a kind (:vector/:map/:set/\x0a   :list): what (empty an Eve-backed value) and the fill's EMPTY\x0a   statics answer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01kind"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 4 "\x02:type"
+leaf fn 5 "\x02:cohost.memory/no-hosting"
+leaf fn 6 "\x02:op"
+leaf fn 7 "\x02:constructors"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "empty-"
+leaf fn 14 "name"
+leaf fn 15 "vs.core/rt-str2-door"
+leaf fn 16 "vs.core/prog--str--2"
+leaf fn 17 "keyword"
+inline cohost.memory/host-fn*
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.memory/empty-of" ["kind"] [1 :let "c__gdf2039448800_0" [2 :call "cohost.memory/host-fn*" [3 :const :other]] [4 :let "k__gdf2039448800_0" [5 :any "no-axiom keyword"] [6 :let "r__gdf2039448800_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf2039448800_0"]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,40 @@
+vs-record 1
+name clo-ef9cd5028dc814c2
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f91fcbfc810138fa49fd77ec22ac1f43720d6da433d3910eb0e3a45dd48adce1 1047
+module clo-ef9cd5028dc814c2 clo-ef9cd5028dc814c2.wasm sha256:ed54fda54b1e926516b07f70deb5090d7c9f00fbb03a1cdc48de9083bba73c03 4484 kind=1 cid=clo-ef9cd5028dc814c2 capc=0 argc=1 arity=65
+leaf clo-ef9cd5028dc814c2 0 "cohost.core/is$clojure_lang_IMeta"
+leaf clo-ef9cd5028dc814c2 1 "lookup-value"
+leaf clo-ef9cd5028dc814c2 2 "cohost.core/dot$meta"
+leaf clo-ef9cd5028dc814c2 3 "\x02:tag"
+leaf clo-ef9cd5028dc814c2 4 "vs.core/rt-get-door"
+leaf clo-ef9cd5028dc814c2 5 "vs.core/prog--get--2"
+leaf clo-ef9cd5028dc814c2 6 "cohost.core/is$clojure_lang_Symbol"
+leaf clo-ef9cd5028dc814c2 7 "cohost.core/dot$indexOf"
+leaf clo-ef9cd5028dc814c2 8 "cohost.core/dot$getName"
+leaf clo-ef9cd5028dc814c2 9 "."
+leaf clo-ef9cd5028dc814c2 10 "number?"
+leaf clo-ef9cd5028dc814c2 11 "string?"
+leaf clo-ef9cd5028dc814c2 12 "keyword?"
+leaf clo-ef9cd5028dc814c2 13 "vs.core/rt-lng-bits"
+leaf clo-ef9cd5028dc814c2 14 "vs.core/num-equals"
+leaf clo-ef9cd5028dc814c2 15 "map?"
+leaf clo-ef9cd5028dc814c2 16 "\x02:cohost.memory/root"
+leaf clo-ef9cd5028dc814c2 17 "\x02:cohost/kind"
+leaf clo-ef9cd5028dc814c2 18 "identical?"
+leaf clo-ef9cd5028dc814c2 19 "vs.core/rt-same?"
+leaf clo-ef9cd5028dc814c2 20 "cohost.memory/hosting"
+leaf clo-ef9cd5028dc814c2 21 "deref"
+leaf clo-ef9cd5028dc814c2 22 "\x02:value?"
+leaf clo-ef9cd5028dc814c2 23 "boolean"
+leaf clo-ef9cd5028dc814c2 24 "cohost.memory/canonical-form-of"
+leaf clo-ef9cd5028dc814c2 25 "cohost.shim/Util-equals"
+leaf clo-ef9cd5028dc814c2 26 "cons"
+leaf clo-ef9cd5028dc814c2 27 "seq-rest"
+leaf clo-ef9cd5028dc814c2 28 "cohost.shim/Compiler_HostExpr-maybeSpecialTag"
+leaf clo-ef9cd5028dc814c2 29 "cohost.shim/Compiler_HostExpr-maybeClass"
+leaf clo-ef9cd5028dc814c2 30 "symbol"
+leaf clo-ef9cd5028dc814c2 31 "cohost.core/assoc"
+leaf clo-ef9cd5028dc814c2 32 "cohost.core/dot$withMeta"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

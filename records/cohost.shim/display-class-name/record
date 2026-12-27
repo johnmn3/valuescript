@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.shim/display-class-name
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7121bc999eae6579f7847af6a1ebaed7e7b0794a906578086f07174b6001039b 633
+module meta meta.wasm sha256:85a989394a6bca8d6801a611ab733fa5dd69b70f004a1db4a9c790c3b16876ca 1057 kind=0
+module fn fn.wasm sha256:9493e1d73b2e7511449837b0700c31524d624a0ae3536290dbbb16f620e9fba4 1382 kind=1 arity=65
+leaf meta 0 "cohost.shim/display-class-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01display-class-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A class token as reports display it: a booted stock library's class\x0a   shows under its clojure.* name (cohost.core$map -> clojure.core$map,\x0a   cohost.core -> clojure.core); cohost's own namespaces (shim, boot,\x0a   adapter, cli) and all other classes keep their names."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01class"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "cohost.shim/h-index-of"
+leaf fn 2 "lookup-value"
+leaf fn 3 "$"
+leaf fn 4 "vs.core/num-neg?"
+leaf fn 5 "vs.core/rt-text-subs3"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "cohost."
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "cohost.shim/stock-lib-names"
+leaf fn 11 "vs.core/rt-text-subs2"
+leaf fn 12 "contains?"
+leaf fn 13 "clojure."
+leaf fn 14 ""
+leaf fn 15 "symbol"
+type 1 [:all [t0 t1] [[:Join :symbol t0 t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/display-class-name" ["class"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "dollar" [4 :let "callee__v" [5 :any "op var"] [6 :any "op call"]] [7 :let "head" [8 :if [9 :any "no-axiom vs.core/num-neg?"] [10 :var "s"] [11 :any "no-axiom vs.core/rt-text-subs3"]] [12 :if [13 :let "and__0" [14 :op ">" ["raw" "raw"] [15 :any "count-receiver"] [16 :const 7]] [17 :if [18 :var "and__0"] [19 :let "and__1" [20 :any "no-axiom vs.core/num-equals"] [21 :if [22 :var "and__1"] [23 :any "no-axiom contains?"] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :any "no-axiom symbol"] [27 :var "class"]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

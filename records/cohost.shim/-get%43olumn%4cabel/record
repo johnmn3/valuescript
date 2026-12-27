@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-getColumnLabel
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:3f174682d67a5eb58c191b08c062163fc54ec296094ffd3e74172ddf24b5c164 96
+module value value.wasm sha256:984a551d5e2ffdae9c8222826219634761e48df9ecb72c4bed37c161fb18025e 633 kind=2
+module meta meta.wasm sha256:6ab14875aa13dcc909e11555be402212b857ce2ae81ee6236b5f920a4eaa0c81 492 kind=0
+leaf value 0 "cohost.shim/-getColumnLabel"
+leaf value 1 "getColumnLabel"
+leaf value 2 "\x02:cohost.sql/rs-meta"
+leaf value 3 "cohost.sql/meta-column-label"
+leaf value 4 "make-fn-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getColumnLabel"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getColumnLabel" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

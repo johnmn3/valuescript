@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog-h-var-text
+source src/vs/core.vs
+span sha256:975bd84f4e312d8396280e55f35e51366d7212025c8a0e90e54c4bf00b1b0246 196
+module fn fn.wasm sha256:71a5b318482847f2e62629b607cec7ca481359634115066d9ca75e082803055d 668 kind=1
+leaf fn 0 "vs.core/rt-var-text"
+leaf fn 1 "vs.core/rt-strlen"
+leaf fn 2 "vs.core/rt-ssub"
+leaf fn 3 "#'cohost.core/"
+leaf fn 4 "values-equal"
+leaf fn 5 "#'clojure.core/"
+leaf fn 6 "vs.core/rt-scat"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-var-text" ["v"] [1 :let "t" [2 :any "no-axiom vs.core/rt-var-text"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :if [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom ="] [9 :const :other]] [10 :any "no-axiom vs.core/rt-scat"] [11 :var "t"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

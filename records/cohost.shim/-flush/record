@@ -1,0 +1,61 @@
+vs-record 1
+name cohost.shim/-flush
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0b1df4dbf2707fa8121d06a187c2ae8e33bc0ed7ad2f0314366142314ec29666 181
+module meta meta.wasm sha256:00e3836694904aaf508a917f0ea6fe508217e013cf6059a3fa13d16d0143d68f 486 kind=0
+module fn fn.wasm sha256:f124ea368b26d7a1c0472d9d6f500581eb53efa9a8311bbae8018a3d8d1448fa 5543 kind=1 arity=65
+leaf meta 0 "cohost.shim/-flush"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.io/writer-kinds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/prog-h-vs-type"
+leaf fn 3 "cohost.io/FileValue"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "contains?"
+leaf fn 22 "cohost.io/flush-writer!"
+leaf fn 23 "cohost.io/output-stream-kinds"
+leaf fn 24 "\x02:state"
+leaf fn 25 "deref"
+leaf fn 26 "\x02:file"
+leaf fn 27 "\x02:bytes"
+leaf fn 28 "cohost.io/utf8-decode"
+leaf fn 29 "\x02:path"
+leaf fn 30 "cohost.adapter/installed"
+leaf fn 31 "\x02:spit"
+leaf fn 32 "\x02:cohost.adapter/absent"
+leaf fn 33 "vs.core/prog--get--3"
+leaf fn 34 "identical?"
+leaf fn 35 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 36 "vs.core/rt-kvmap-own"
+leaf fn 37 "ex-info"
+leaf fn 38 "throw-error"
+leaf fn 39 "cohost: adapter provides no "
+leaf fn 40 "vs.core/rt-str2-door"
+leaf fn 41 "vs.core/prog--str--2"
+leaf fn 42 "\x02:capability"
+inline cohost.io/flush-output!
+inline cohost.io/output-stream-value?
+inline cohost.io/writer-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Counted t1] [:Counted t2] [:Get t0 [:key :cohost/kind] [:or :nil t17]] [:Get t0 [:key :cohost/kind] [:or :nil t18]] [:Get t0 [:key :kind] t19] [:Get t0 [:key :state] [:atom t3]] [:Get t0 [:key :state] [:atom t5]] [:Get t11 [:key :state] [:atom t6]] [:Get t3 [:key :buf] [:or :nil t4]] [:Get t3 [:key :file] t7] [:Get t3 [:key :handle] [:fn [[] t10]]] [:Get t3 [:key :out] t11] [:Get t3 [:key :sink] [:fn [[[:any :apply-unknown]] t15]]] [:Get t3 [:key :text] [:or :nil t16]] [:Get t5 [:key :bytes] t1] [:Get t5 [:key :file] [:or :nil t8]] [:Get t6 [:key :bytes] t2] [:Get t6 [:key :file] [:or :nil t9]] [:Get t7 [:key :path] t12] [:Get t8 [:key :path] t13] [:Get t9 [:key :path] t14] [:Join :keyword t20 t21] [:Join :keyword t22 t23] [:Join t15 :nil t25] [:Join t17 t19 t24] [:Join t18 t19 t26] [:Join t24 :nil t20] [:Join t26 :nil t22]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-flush" ["x"] [1 :if [2 :call "cohost.io/writer-value?" [3 :var "x"]] [4 :call "cohost.io/flush-writer!" [5 :var "x"]] [6 :if [7 :call "cohost.io/output-stream-value?" [8 :var "x"]] [9 :call "cohost.io/flush-output!" [10 :var "x"]] [11 :const nil]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

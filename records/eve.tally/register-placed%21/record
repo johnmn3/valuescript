@@ -3,7 +3,7 @@ name eve.tally/register-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
 module meta meta.wasm sha256:aba7cd4e63fcbb72fb101c52f1e9bcaee2db2a0c67951ba93645b695e06f5deb 1649 kind=0
-module fn fn.wasm sha256:27d8d56dcf2e1195761465b16c44db70509815efb26408a24fe15cb664f67e17 3880 kind=1 arity=68
+module fn fn.wasm sha256:94a4bdd10534706e154070959d59fe339b0f277b91ea89149c1c751861bc4516 3959 kind=1 arity=68
 leaf meta 0 "eve.tally/register-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/register-placed!" ["sio" "root-off" "blocks" "edges"] [1 :if [2 :any "op var"] [3 :let "root" [4 :call "eve.deftype-proto.alloc/domain-root" [5 :var "sio"]] [6 :any "op do"]] [7 :const :other]]]
 cost none :any 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

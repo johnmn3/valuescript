@@ -1,0 +1,9 @@
+deref
+java.io.File/-arms
+nil?
+not
+reset!
+vs.core/rt-trip?
+vs.core/rt-try-any
+vs.macros/defn-core
+wasi/path-filestat

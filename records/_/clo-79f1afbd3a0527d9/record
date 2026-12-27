@@ -1,0 +1,18 @@
+vs-record 1
+name clo-79f1afbd3a0527d9
+source src/java/lang/StringBuilder.vs
+span sha256:23559157843b8a58b6930e2ba4e0f404c736a54fcabdbc639d2579f8164a382e 582
+module clo-79f1afbd3a0527d9 clo-79f1afbd3a0527d9.wasm sha256:038c87896db687ff6c53da8c063bf1276acd9712a0c066a06f43cc626796fc2a 621 kind=1 cid=clo-79f1afbd3a0527d9 capc=1 argc=0 arity=65
+leaf clo-79f1afbd3a0527d9 0 "\x02:buf"
+leaf clo-79f1afbd3a0527d9 1 ""
+leaf clo-79f1afbd3a0527d9 2 "atom"
+leaf clo-79f1afbd3a0527d9 3 "\x02:id"
+leaf clo-79f1afbd3a0527d9 4 "java.lang.StringBuilder/ids"
+leaf clo-79f1afbd3a0527d9 5 "lookup-value"
+leaf clo-79f1afbd3a0527d9 6 "inc"
+leaf clo-79f1afbd3a0527d9 7 "swap!"
+leaf clo-79f1afbd3a0527d9 8 "vs.core/rt-kvmap-own"
+leaf clo-79f1afbd3a0527d9 9 "\x02:vs-type"
+leaf clo-79f1afbd3a0527d9 10 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

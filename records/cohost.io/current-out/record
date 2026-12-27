@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.io/current-out
+source vendor/cohost/src/cohost/io.cljc
+span sha256:188929feb482c2c9f6a8539398e9f7e0947e5c0ac281048d23338e9130da468d 163
+module meta meta.wasm sha256:f72a17ccf1f2180bb2832585bebe97aafa61fdf8db9e75a7b9c03dd2e029f926 842 kind=0
+module fn fn.wasm sha256:9d7a392dcefbd2061ec455f5ec3b831437781c64bbb495fc65393186d3f9a215 691 kind=1 arity=64
+leaf meta 0 "cohost.io/current-out"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01current-out"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:tag"
+leaf meta 10 "\x01Object"
+leaf meta 11 "zipmap"
+leaf meta 12 "with-meta"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "cohost.io/print-vs"
+leaf fn 2 "lookup-value"
+leaf fn 3 "aget"
+leaf fn 4 "\x01cohost.core"
+leaf fn 5 "\x01*out*"
+leaf fn 6 "ns-resolve"
+leaf fn 7 "aset"
+leaf fn 8 "deref"
+inline cohost.io/out-var
+type 1 [:all [t0] [] [:fn [[] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/current-out" [] [1 :any "no-axiom deref"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

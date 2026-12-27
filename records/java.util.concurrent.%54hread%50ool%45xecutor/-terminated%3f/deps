@@ -1,0 +1,7 @@
+every?
+get
+java.util.concurrent.FutureTask/-settled?
+java.util.concurrent.ThreadPoolExecutor/-st
+true?
+vs.macros/and-core
+vs.macros/defn-core

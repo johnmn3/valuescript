@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.core/dot$set
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b5c0b60c2b022171590ac7927b34bde9aad3fd8b645071c14561d5469f4afe12 54
+module value value.wasm sha256:e903fca144cd947e9c90a5fc3017f2c33e24092c7455f47176f4b55d409c774e 536 kind=2
+module meta meta.wasm sha256:abc9180fd5590d9648a281f23746cf19dab050ac2a24c89e4dbb353f53a11d76 484 kind=0
+leaf value 0 "cohost.core/dot$set"
+leaf value 1 "set"
+leaf value 2 "cohost.shim/-set"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$set"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [] [:fn [[[:or :nil t0]] [:any :call-any]] [[[:or :nil t0] t1] [:any [:arity "local" 2]]] [[[:or :nil t0] t2 t3] [:any [:arity "local" 3]]] [[[:or :nil t0] t4 t5 t6] [:any [:arity "local" 4]]] [[[:or :nil t0] t7 t8 t9 & t10] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/dot$set" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

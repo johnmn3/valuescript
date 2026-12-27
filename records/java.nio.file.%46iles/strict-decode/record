@@ -1,0 +1,32 @@
+vs-record 1
+name java.nio.file.Files/strict-decode
+source src/java/nio/file/Files.vs
+span sha256:e68ec77212c4f0f52b6faf78b7a31c2292918b388d9dd94236f8c3ef3dbecccf 379
+module fn fn.wasm sha256:3ae1d8426ec12fcffe712e0cadd474c27da0b27144b085aaab3ab8c2e0305f1f 1378 kind=1 arity=66
+leaf fn 0 "java.nio.charset.UnsupportedCharsetException"
+leaf fn 1 "java.nio.charset.Charset/-canonical"
+leaf fn 2 "string?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.NullPointerException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "byte array is null"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "bytes"
+leaf fn 11 "lookup-value"
+leaf fn 12 "byte"
+leaf fn 13 "map"
+leaf fn 14 "apply"
+leaf fn 15 "java.nio.charset.Charset/-decode-part"
+leaf fn 16 "first"
+leaf fn 17 "java.nio.charset.Charset/-encode"
+leaf fn 18 "values-equal"
+leaf fn 19 "java.nio.charset.MalformedInputException"
+leaf fn 20 "vs.interop/construct"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :name] t2] [:Get [:or :nil t0] [:key :vs-type] t3] [:Join t3 :boolean t4] [:Seqable t1 t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-instance :Seqable "[:tuple [:any :apply-unknown] :long]"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.nio.file.Files/strict-decode" ["c" "bs"] [1 :let "cname" [2 :call "java.nio.charset.Charset/-canonical" [3 :var "c"] [4 :const :other]] [5 :let "t" [6 :call "java.nio.charset.Charset/-decode" [7 :var "cname"] [8 :var "bs"]] [9 :if [10 :any "no-axiom ="] [11 :var "t"] [12 :any "op throw"]]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

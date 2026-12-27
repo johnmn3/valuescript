@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/normalize-slurp-opts
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:fde21836a0eedc547f533145c85abd4d9f427eb70a50cac4bc49f0fd7b0c803e 239
+module meta meta.wasm sha256:4d020a79e88834a14ba4d6a98e2e6115d5679430e2ecb0b760e70b246728b597 758 kind=0
+module fn fn.wasm sha256:1178dcb76a51158c0f02381dae95eba73645630ab9002531e7b1fe0f85477134 817 kind=1 arity=65
+leaf meta 0 "cohost.core/normalize-slurp-opts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01normalize-slurp-opts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01opts"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/first"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/is$java_lang_String"
+leaf fn 3 "WARNING: (slurp f enc) is deprecated, use (slurp f :encoding enc)."
+leaf fn 4 "println"
+leaf fn 5 "identity"
+leaf fn 6 "\x02:encoding"
+leaf fn 7 "vs.core/rt-vec-lit"
+inline cohost.core/string?
+type 1 [:all [t0 t1 t2] [[:Join [:tuple :keyword [:or :nil t2]] t0 t1] [:Seqable t0 t2]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/normalize-slurp-opts" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

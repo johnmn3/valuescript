@@ -1,0 +1,10 @@
+cohost.shim/as-string
+cohost.shim/sioobe
+str
+vs.core/char-count
+vs.core/num-le
+vs.core/prog-h-def-var!
+vs.core/rt-text-subs2
+vs.core/rt-text-subs3
+vs.core/rt-var-of-fn
+vs.macros/and-core

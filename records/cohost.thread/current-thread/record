@@ -1,0 +1,78 @@
+vs-record 1
+name cohost.thread/current-thread
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:2ccdaf67523e8429243afcf091efd69fbbcd1496502ac691df0b257bfcd6d97e 616
+module meta meta.wasm sha256:11d079bcda93ed5040e2968c4e987e4c3725b4e75e240bd0b269731c41141439 939 kind=0
+module fn fn.wasm sha256:19ad68e6a3ab73153710eb945dd144107c9b9097bc7976c27997575793cb0b21 3214 kind=1 arity=64
+leaf meta 0 "cohost.thread/current-thread"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01current-thread"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The layer Thread value for the running thread. A thread the layer did\x0a   not spawn gets a stable synthetic record, so Thread/currentThread has\x0a   one answer per host thread."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:thread-self"
+leaf fn 4 "\x02:cohost.adapter/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "contains?"
+leaf fn 13 "cohost: adapter provides no "
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "\x02:capability"
+leaf fn 17 "cohost.thread/registry"
+leaf fn 18 "\x02:by-handle"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "update"
+leaf fn 21 "\x02:next-id"
+leaf fn 22 "vs.core/num-inc"
+leaf fn 23 "swap!"
+leaf fn 24 "identity"
+leaf fn 25 "atom"
+leaf fn 26 "\x02:running"
+leaf fn 27 "\x02:doorbell"
+leaf fn 28 "\x02:cohost/kind"
+leaf fn 29 "\x02:cohost.thread/thread"
+leaf fn 30 "\x02:id"
+leaf fn 31 "\x02:name"
+leaf fn 32 "\x02:daemon"
+leaf fn 33 "\x02:state"
+leaf fn 34 "\x02:bell"
+leaf fn 35 "\x02:runnable"
+leaf fn 36 "\x02:handle"
+leaf fn 37 "vs.core/rt-ds-lit"
+leaf fn 38 "vs.core/rt-ds-put"
+leaf fn 39 "vs.core/rt-vec-ds"
+leaf fn 40 "vs.core/rt-win-open"
+leaf fn 41 "vs.core/rt-win-q1"
+leaf fn 42 "vs.core/rt-win-q2"
+leaf fn 43 "assoc-in"
+leaf fn 44 "vs.core/rt-vec-lit"
+leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.adapter/doorbell
+inline cohost.adapter/thread-self
+inline cohost.thread/next-id!
+inline cohost.thread/register-thread!
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/current-thread" [] [1 :let "h" [2 :call "cohost.adapter/thread-self"] [3 :let "or__0" [4 :let "c__gdf1647264053_0" [5 :let "c__gdf1647264053_1" [6 :any "no-axiom deref"] [7 :let "r__gdf1647264053_1" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf1647264053_1"]]]] [13 :let "k__gdf1647264053_0" [14 :var "h"] [15 :let "r__gdf1647264053_0" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf1647264053_0"]]]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "rec" [25 :any "no-axiom vs.core/rt-kvmap-own"] [26 :call "cohost.thread/register-thread!" [27 :var "rec"] [28 :var "h"]]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

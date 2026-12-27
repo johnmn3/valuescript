@@ -1,0 +1,6 @@
+clojure.string/ends-with?
+clojure.string/starts-with?
+not
+str
+vs.macros/and-core
+vs.macros/defn-core

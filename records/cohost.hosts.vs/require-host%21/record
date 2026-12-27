@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.hosts.vs/require-host!
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7626e962fd6ae72db2b77fecb9d2b48c6c2268bccf79cb4f4482d1ae11d51515 58
+module meta meta.wasm sha256:d4e7d7786b6aff85bd4a3b10a43884188b0c4c1b3634b974c5e239b0cbc4bf4b 795 kind=0
+module fn fn.wasm sha256:9a77bc2267ea50dfa9bcafe99e5322f872d9866c9ce8457354b902adf6a06334 481 kind=1 arity=65
+leaf meta 0 "cohost.hosts.vs/require-host!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01require-host!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lib"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01require"
+leaf fn 1 "\x01quote"
+leaf fn 2 "list"
+leaf fn 3 "eval"
+inline cohost.hosts.vs/q
+type 1 [:fn [[:string] [:any :eval]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/require-host!" ["lib"] [1 :any "no-axiom eval"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

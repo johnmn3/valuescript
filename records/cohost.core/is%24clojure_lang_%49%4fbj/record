@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_IObj
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f30a64a3440591eccbb43faa596590dfef5543eeef04846e065d682e0ba69b93 78
+module value value.wasm sha256:8217ea2289e9bced220033b9fd020fc07bca0050b6ea7b0b3b1afaaefe0ac7ea 525 kind=2
+module meta meta.wasm sha256:c5fd213f4c35463c5f1e7d0e79563ad03720fd7b2b7b84837a019ad82e5eb24d 497 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_IObj"
+leaf value 1 "\x01clojure.lang.IObj"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_IObj"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_IObj" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

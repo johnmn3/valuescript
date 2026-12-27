@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0737335dadee3c7d
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
+module clo-0737335dadee3c7d clo-0737335dadee3c7d.wasm sha256:3e26a04c6fa67193cfeb539736e4af03a2d2f2c1169583f4b15d9e8d32e5ff9c 616 kind=1 cid=clo-0737335dadee3c7d capc=0 argc=1 arity=65
+leaf clo-0737335dadee3c7d 0 "clo-24012cd747a8f3c2"
+leaf clo-0737335dadee3c7d 1 "cohost.core/partition"
+leaf clo-0737335dadee3c7d 2 "cohost.core/reduce1"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

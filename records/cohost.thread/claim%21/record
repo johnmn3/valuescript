@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.thread/claim!
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:c43553abebd9e702509757dc76840aa2cfbf2be446fce69361a27bc31c1b4093 537
+module meta meta.wasm sha256:2186af9b0735c9a690e6e99d54088b7d622cd141265a0fafa3df99b174d2c270 875 kind=0
+module fn fn.wasm sha256:2d4f63703a3be9088ab95562950cf1f3680610a945ef2e2150114238ecf6d62b 847 kind=1 arity=65
+leaf meta 0 "cohost.thread/claim!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically take the head item of queue atom q; nil when empty."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01q"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost.thread/none"
+leaf fn 1 "atom"
+leaf fn 2 "identity"
+leaf fn 3 "clo-a70a38f5a3d379de"
+leaf fn 4 "vs.core/prog-h-state-swap-plain2"
+leaf fn 5 "deref"
+leaf fn 6 "identical?"
+type 1 [:all [t0] [] [:fn [[t0] [:or :keyword :nil]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/claim!" ["q"] [1 :let "got" [2 :any "no-axiom atom"] [3 :any "op do"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

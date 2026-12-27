@@ -1,4 +1,2 @@
 vs.jit-wasm/w5-emit-let-at
-vs.jit-wasm/w5-emit-vcall1
-vs.jit-wasm/w5-vcall1?
 vs.macros/defn-core

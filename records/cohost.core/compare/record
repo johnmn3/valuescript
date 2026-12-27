@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/compare
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8c98ce65f27b2f510cf5b1134bf5acfb1f6a33e6e49bc606fb592295adfacd3b 560
+module meta meta.wasm sha256:02785ec1e16aa2ec21a2cf02ce01ad1e9ea60628866b355ff5b0302cfb534f70 1257 kind=0
+module fn fn.wasm sha256:04b920950ce81ebbd8966976467c2ed4bfb9ed4751266bf1ea66283286940e2c 482 kind=1 arity=66
+leaf meta 0 "cohost.core/compare"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Comparator. Returns a negative number, zero, or a positive number\x0a  when x is logically 'less than', 'equal to', or 'greater than'\x0a  y. Same as Java x.compareTo(y) except it also works for nil, and\x0a  compares numbers and collections in a type-independent manner. x\x0a  must implement Comparable"
+leaf meta 15 "\x02:inline"
+leaf meta 16 "clo-a44866ba4de4eb27"
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.0"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Util-compare"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :cohost/kind] t2] [:Get t0 [:key :memory/form] t3] [:Get t1 [:key :cohost/kind] t4] [:Get t1 [:key :memory/form] t5]] [:fn [[t0 t1] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/compare" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

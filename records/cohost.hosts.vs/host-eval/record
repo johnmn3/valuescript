@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.hosts.vs/host-eval
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:787f83479a0cbeb42de9560d791652c1b114f06ccff1247cf1f6417108ad6127 258
+module meta meta.wasm sha256:802657cf5c900d4099b13162189b5b0382882873b32a2168da5026689664944d 938 kind=0
+module fn fn.wasm sha256:0cb82f604a855cf8e76428d6e0b873ec5f05b8b1e6afdaf3611169fdd6e0ad18 721 kind=1 arity=65
+leaf meta 0 "cohost.hosts.vs/host-eval"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-eval"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Clojure's eval: the runtime compiler's when the artifact carries it, else data-eval, else the compiler's refusal"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 " vs-repl"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "clo-404f5c4a66447dad"
+leaf fn 4 "cohost.hosts.vs/data-ev"
+leaf fn 5 "eval"
+inline cohost.hosts.vs/data-eval
+type 1 [:fn [[:nil] [:any :eval]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/host-eval" ["form"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :call "cohost.hosts.vs/data-eval" [4 :var "form"] [5 :fn []]] [6 :any "no-axiom eval"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

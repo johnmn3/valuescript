@@ -1,0 +1,4 @@
+fn?
+identical?
+vs.interop/invoke
+vs.macros/defn-core

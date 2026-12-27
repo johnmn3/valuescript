@@ -1,0 +1,8 @@
+mapv
+re-find
+re-seq
+second
+seq
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

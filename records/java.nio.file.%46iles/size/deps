@@ -1,0 +1,6 @@
+get
+java.nio.file.Files/fail
+java.nio.file.Files/path-str
+java.nio.file.Files/stat
+number?
+vs.macros/defn-core

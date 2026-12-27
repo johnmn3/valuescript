@@ -1,0 +1,13 @@
+=
+assoc
+clojure.core/nth
+deref
+get
+inc
+java.io.BufferedReader/-read-line
+java.io.Reader/-st
+nil?
+not
+reset!
+vs.macros/and-core
+vs.macros/defn-core

@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.adapter/member-call
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:e7d5cfcf8fca39af1c0ae000c57e13097ddbf0147fbc83ab431d065ec0935ff7 250
+module meta meta.wasm sha256:7062d58f033c7369a72d1429b28dc3ac2864000c48639d5c351f1a292b6a760c 801 kind=0
+module fn fn.wasm sha256:99a5e05a695ed61f787d5de9afe592ac827af38f9883186719e7f934db755f11 1075 kind=1 arity=66
+leaf meta 0 "cohost.adapter/member-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01member-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/cap"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:invoke-member"
+leaf fn 3 "\x02:cohost.adapter/absent"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "apply"
+leaf fn 6 "identical?"
+leaf fn 7 "class "
+leaf fn 8 "vs.interop/type-of"
+leaf fn 9 " cannot be cast to class java.util.Iterator"
+leaf fn 10 "str"
+leaf fn 11 "\x02:cohost/class"
+leaf fn 12 "\x01java.lang.ClassCastException"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/member-call" ["x" "nm"] [1 :let "r" [2 :any "op call"] [3 :if [4 :op "identical?" ["any" "any"] [5 :const :other] [6 :var "r"]] [7 :any "op throw"] [8 :var "r"]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

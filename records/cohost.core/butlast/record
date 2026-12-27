@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.core/butlast
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b5ac5f3941ed3a30b9ec7530090052673774002b10e4077e48d28198860bbe51 253
+module meta meta.wasm sha256:60e9b577e08dda91ccd1c7bb6ec48cdc3a81217979f4dc98bc5719a396c74c62 946 kind=0
+module fn fn.wasm sha256:af9d4a8fb97986d8c94dffb505907aafd0e1f8dfaa087d8f948f46202037ffd5 822 kind=1 arity=65
+leaf meta 0 "cohost.core/butlast"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01butlast"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return a seq of all but the last item in coll, in linear time"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/next"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/conj"
+leaf fn 3 "cohost.core/first"
+leaf fn 4 "cohost.core/seq"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj t2 [:or :nil t3] t4] [:Join [:tuple] t4 t2] [:Join t0 [:or :nil [:seq t3]] t5] [:Seqable t2 t1] [:Seqable t5 t3]] [:fn [[t0] [:or :nil [:seq t1]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/butlast" ["s"] [1 :loop [["ret" [2 :op "vector" []]] ["s'1" [3 :var "s"]]] [4 :if [5 :let "callee__v" [6 :any "op var"] [7 :any "op call"]] [8 :recur [9 :let "callee__v'1" [10 :any "op var"] [11 :any "op call"]] [12 :let "callee__v'2" [13 :any "op var"] [14 :any "op call"]]] [15 :let "callee__v'3" [16 :any "op var"] [17 :any "op call"]]]]]
+cost none :any 6
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

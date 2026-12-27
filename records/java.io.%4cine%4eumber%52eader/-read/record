@@ -1,0 +1,52 @@
+vs-record 1
+name java.io.LineNumberReader/-read
+source src/java/io/LineNumberReader.vs
+span sha256:bc3620d3bc9e14eb44c0085af0ddf19b73c5d7af7e9f284da6c5e0c9c97f830a 259
+module fn fn.wasm sha256:2089d9dcbd6db639c8af7f4ec0900737ed479ec1106a5a639480d2aacda20316 1764 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:cd73e69a3502c3dd8e53ffa6bec2cd1ff77f5d9e4350223355801c46ba40559b 509 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:ca38ac5b67d2a85fe15bb76dcaa464d69a408713d5baa288cb7f5b390e0119ee 2171 kind=1 arity=68
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "java.io.BufferedReader/-read1"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:lslf"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-win-open"
+leaf fn 7 "vs.core/rt-win-q1"
+leaf fn 8 "vs.core/rt-win-q2"
+leaf fn 9 "assoc"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 12 "\x02:ln"
+leaf fn 13 "\x02:prev"
+leaf fn 14 "reset!"
+leaf fn.1 0 "count"
+leaf fn.1 1 "java.io.LineNumberReader/-read"
+leaf fn.2 0 "count"
+leaf fn.2 1 "less-than"
+leaf fn.2 2 "greater-than"
+leaf fn.2 3 "Range ["
+leaf fn.2 4 ", "
+leaf fn.2 5 " + "
+leaf fn.2 6 ") out of bounds for length "
+leaf fn.2 7 "str"
+leaf fn.2 8 "\x02:vs-type"
+leaf fn.2 9 "java.lang.IndexOutOfBoundsException"
+leaf fn.2 10 "\x02:message"
+leaf fn.2 11 "\x02:cause"
+leaf fn.2 12 "vs.core/rt-kvmap-own"
+leaf fn.2 13 "throw-error"
+leaf fn.2 14 "values-equal"
+leaf fn.2 15 "java.io.LineNumberReader/-read-chars"
+leaf fn.2 16 "vector?"
+leaf fn.2 17 "java.lang.UnsupportedOperationException"
+leaf fn.2 18 "a vector is not a mutable char array"
+leaf fn.2 19 "nth"
+leaf fn.2 20 "char"
+leaf fn.2 21 "aset"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t2] [:Counted t4] [:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]] [:Get t1 [:key :st] [:atom [:any [:arity "assoc" 5]]]] [:Get t3 [:key :st] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0] [:any [:arity "assoc" 5]]] [[t1 t2] :long] [[t3 t4 :string :string] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.LineNumberReader/-read" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.shim/mf-states
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:baca57af302254193a2523ec9776f4763b9f4defc5dfb3147168ba7f3b8c7626 35
+module value value.wasm sha256:4ad245342e3ad187133a57c73d046e5840e7262c6c60b3b3be814529f0e465d9 517 kind=2
+module meta meta.wasm sha256:fff93e4038dfc2a64451d514ec29f063121cbdad0711b7b9c2cff03bf8870ac5 680 kind=0
+leaf value 0 "cohost.shim/mf-states"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/mf-states"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mf-states"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/mf-states" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

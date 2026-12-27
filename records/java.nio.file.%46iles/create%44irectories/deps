@@ -1,0 +1,15 @@
+=
+clojure.string/last-index-of
+java.io.File/-hmkdir
+java.io.File/-lexical
+java.nio.file.Files/exists
+java.nio.file.Files/fail
+java.nio.file.Files/isDirectory
+java.nio.file.Files/path-str
+java.nio.file.Path/-as-path
+nil?
+not
+subs
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

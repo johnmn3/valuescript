@@ -1,0 +1,8 @@
+get
+nil?
+string?
+vs.interop/construct
+vs.interop/instance-of?
+vs.interop/throw!
+vs.macros/cond-core
+vs.macros/defn-core

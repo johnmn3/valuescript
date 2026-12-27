@@ -1,0 +1,51 @@
+vs-record 1
+name java.net.URI/parse-hierarchical
+source src/java/net/URI.vs
+span sha256:3823441cd682d36fd9374e530f029b9ccebda41245a0b910880f3ade7d4a6896 741
+module fn fn.wasm sha256:f7e0fa153ea21c8997cf9f056e321dac56a51c68c47ad82800b3de961f112dc0 11530 kind=1 arity=67
+leaf fn 0 "less-than"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "vs.interop/invoke"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 ""
+leaf fn 9 "count"
+leaf fn 10 "/?#"
+leaf fn 11 "java.net.URI/parse-authority"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "java.net.URISyntaxException"
+leaf fn 14 "Expected authority"
+leaf fn 15 "vs.interop/construct"
+leaf fn 16 "throw-error"
+leaf fn 17 "nth"
+leaf fn 18 "?#"
+leaf fn 19 "java.net.URI/path?"
+leaf fn 20 "make-fn-value"
+leaf fn 21 "java.net.URI/scan-class"
+leaf fn 22 "Illegal character in "
+leaf fn 23 "path"
+leaf fn 24 "str"
+leaf fn 25 "\x02:authority"
+leaf fn 26 "\x02:user-info"
+leaf fn 27 "\x02:host"
+leaf fn 28 "\x02:port"
+leaf fn 29 "zipmap"
+leaf fn 30 "\x02:upath"
+leaf fn 31 "subs"
+leaf fn 32 "vs.core/rt-kvmap-own"
+leaf fn 33 "merge"
+leaf fn 34 "#"
+leaf fn 35 "java.net.URI/uric?"
+leaf fn 36 "query"
+leaf fn 37 "\x02:query"
+leaf fn 38 "assoc"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long :long] [:Join [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] :long] [:tuple :nil t0] t2] [:Num t0] [:Seqable t2 t3]] [:fn [[:string t0 t1] [:any :ambiguous]]]]
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.net.URI/parse-hierarchical" ["s" "k" "n"] [1 :let "vec__0" [2 :if [3 :let "and__0" [4 :call "java.net.URI/at?" [5 :var "s"] [6 :var "k"] [7 :var "n"] [8 :const 47]] [9 :if [10 :var "and__0"] [11 :call "java.net.URI/at?" [12 :var "s"] [13 :any "no-axiom inc"] [14 :var "n"] [15 :const 47]] [16 :var "and__0"]]] [17 :let "p" [18 :any "no-axiom +"] [19 :let "q" [20 :call "java.net.URI/scan-stop" [21 :var "s"] [22 :var "p"] [23 :var "n"] [24 :const :other] [25 :const :other]] [26 :if [27 :any "no-axiom >"] [28 :any "vector-items"] [29 :if [30 :any "no-axiom <"] [31 :any "vector-items"] [32 :call "java.net.URI/fail" [33 :var "s"] [34 :const :other] [35 :var "p"]]]]]] [36 :any "vector-items"]] [37 :let "auth" [38 :any "no-axiom clojure.core/nth"] [39 :let "p'1" [40 :any "no-axiom clojure.core/nth"] [41 :let "q'1" [42 :call "java.net.URI/scan-stop" [43 :var "s"] [44 :var "p'1"] [45 :var "n"] [46 :const :other] [47 :const :other]] [48 :any "op do"]]]]]]
+cost none :callee 4
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

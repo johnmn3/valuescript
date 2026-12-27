@@ -2,11 +2,12 @@ vs-record 1
 name eve.flat.chunk/FlatRecord
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+order 15
 module value value.wasm sha256:e28ba08936522c7a519cd411255f30c2718df6218f52cdc4a40c1e9ac0543f09 495 kind=2
 module meta meta.wasm sha256:ecdde87dc103748a3b627437c5d76d161e75fad32cc0eef500ef60ac87400aa1 490 kind=0
 module meta.1 meta.1.wasm sha256:fabb1f5c9890aeb0a4f46801751c97a079d9cca39c4126b2ea6767d31b94c342 964 kind=0
 module meta.2 meta.2.wasm sha256:078929a9a41b8c0611401da057f54ee626015902082bc9db5255561ff5c5bbaa 952 kind=0
-module meta.3 meta.3.wasm sha256:6643a6b838063430cb10b83fb18ee621fddd484fc115bc21006a1bde31f2ee76 4487 kind=0
+module meta.3 meta.3.wasm sha256:b3452f2b4a1905031949a980b0439b5316afbf92c6c76f3855e71e06416728bc 4526 kind=0
 leaf value 0 "eve.flat.chunk/FlatRecord"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -96,7 +97,7 @@ leaf meta.3 33 "clo-e083104e1317d733"
 leaf meta.3 34 "meta"
 leaf meta.3 35 "clo-b4942011a7cab3a9"
 leaf meta.3 36 "withMeta"
-leaf meta.3 37 "clo-cbe2e85d085d5933"
+leaf meta.3 37 "clo-5141cc56f919a245"
 leaf meta.3 38 "-attach-meta"
 leaf meta.3 39 "-hmeta"
 leaf meta.3 40 "-rep"
@@ -174,6 +175,7 @@ leaf meta.3 111 "clo-b10ba1ffdfc6d349"
 leaf meta.3 112 "vs.core/rt-kvmap-own"
 leaf meta.3 113 "zipmap"
 leaf meta.3 114 "vs.interop/register-class!"
+inline eve.flat.chunk/->FlatRecord
 inline eve.flat.chunk/-assoc-entry
 inline eve.flat.chunk/-dissoc-entry
 inline eve.flat.chunk/-lookup
@@ -189,4 +191,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/FlatRecord" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

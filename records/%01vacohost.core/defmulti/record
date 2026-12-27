@@ -1,0 +1,58 @@
+vs-record 1
+name vacohost.core/defmulti
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
+order 1000000
+module fn fn.wasm sha256:66447e98dd65c8db2c3eb15313efeb4de8c3a04fa6e9e10a3298bd0410aac3c5 3515 kind=1 arity=68
+leaf fn 0 "cohost.core/first"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/is$java_lang_String"
+leaf fn 3 "cohost.core/next"
+leaf fn 4 "cohost.core/is$clojure_lang_IPersistentMap"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "\x02:doc"
+leaf fn 7 "cohost.core/assoc"
+leaf fn 8 "cohost.core/is$clojure_lang_IMeta"
+leaf fn 9 "cohost.core/dot$meta"
+leaf fn 10 "cohost.core/conj"
+leaf fn 11 "cohost.core/dot$withMeta"
+leaf fn 12 "cohost.core/count"
+leaf fn 13 "cohost.core/="
+leaf fn 14 "cohost.shim/new-Exception"
+leaf fn 15 "The syntax for defmulti has changed. Example: (defmulti name dispatch-fn :default dispatch-value)"
+leaf fn 16 "throw-error"
+leaf fn 17 "cohost.core/hash-map"
+leaf fn 18 "make-fn-value"
+leaf fn 19 "\x01vacohost.core/hash-map"
+leaf fn 20 "make-variadic-fn"
+leaf fn 21 "cons"
+leaf fn 22 "make-arity-fn"
+leaf fn 23 "cohost.core/apply"
+leaf fn 24 "\x02:default"
+leaf fn 25 "cohost.core/get"
+leaf fn 26 "\x02:hierarchy"
+leaf fn 27 "cohost.core/global-hierarchy"
+leaf fn 28 "vs.core/rt-var-of-fn"
+leaf fn 29 "seq-rest"
+leaf fn 30 "\x01vacohost.core/check-valid-options"
+leaf fn 31 "\x01clojure.core\x00let"
+leaf fn 32 "list"
+leaf fn 33 "vector"
+leaf fn 34 "\x01v__f807799915_0__auto__"
+leaf fn 35 "\x01def"
+leaf fn 36 "concat"
+leaf fn 37 "seq"
+leaf fn 38 "apply"
+leaf fn 39 "\x01cohost.core\x00when-not"
+leaf fn 40 "\x01cohost.core\x00and"
+leaf fn 41 "\x01.hasRoot"
+leaf fn 42 "\x01cohost.core\x00instance?"
+leaf fn 43 "\x01clojure.lang.MultiFn"
+leaf fn 44 "\x01cohost.core\x00deref"
+leaf fn 45 "\x01new"
+leaf fn 46 "cohost.core/dot$getName"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/defmulti" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/-repeat
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bc04bc715aa1accb00fed6b9b02e740ca561d672d41fb8d895c5ea3334352ac2 217
+module meta meta.wasm sha256:7e03305cf8495f50290f6b707379d7ad724a3b613e57e153f4b46c463e264b5b 487 kind=0
+module fn fn.wasm sha256:3f45f16ceae25bb506345abf808a1a29f89b82bc333b1bf562cffddf533c2435 1481 kind=1 arity=66
+leaf meta 0 "cohost.shim/-repeat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "\x01java.lang.IllegalArgumentException"
+leaf fn 5 "count is negative: "
+leaf fn 6 "vs.core/rt-str2-door-l"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/prog--str--2"
+leaf fn 9 "str"
+leaf fn 10 "lookup-value"
+leaf fn 11 "repeat"
+leaf fn 12 "apply"
+leaf fn 13 "vs.core/num-neg?"
+leaf fn 14 "vs.core/rt-str2-door"
+inline cohost.shim/nn
+type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-repeat" ["s" "n"] [1 :let "s'1" [2 :call "cohost.shim/nn" [3 :var "s"]] [4 :any "op do"]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

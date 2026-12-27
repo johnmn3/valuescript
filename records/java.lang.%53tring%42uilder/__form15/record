@@ -1,0 +1,19 @@
+vs-record 1
+name java.lang.StringBuilder/__form15
+source src/java/lang/StringBuilder.vs
+span sha256:bf78c489a2e7d8c2c47df4b4977bddf3e42ed7d40242d57fd88270ad485aade7 220
+module meta meta.wasm sha256:0b578bc57fa61e8a022c68551ee17ca5579a72cf357bdd7809853d96ea77e7f6 736 kind=0
+leaf meta 0 "java.lang.StringBuilder"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.AbstractStringBuilder"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "java.lang.CharSequence"
+leaf meta 7 "vs.core/rt-vec-lit"
+leaf meta 8 "\x02:ctor"
+leaf meta 9 "java.lang.StringBuilder/ctor"
+leaf meta 10 "vs.core/rt-kvmap-own"
+leaf meta 11 "vs.interop/register-class!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

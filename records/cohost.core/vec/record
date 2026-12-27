@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.core/vec
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:632ba5a098078247e76b2bd5fb36c91c9227a7104db1ab15cfeb6f598bd8c1d0 384
+module meta meta.wasm sha256:4ead89e24c2970eab3c2591287014df61021c35b689b9175ed8ba32ae89221e4 988 kind=0
+module fn fn.wasm sha256:113eca8b2ca84357474e5cb013c2fde9504f4dc8c54348c42f631976da344e45 1941 kind=1 arity=65
+leaf meta 0 "cohost.core/vec"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Creates a new vector containing the contents of coll. Java arrays\x0a  will be aliased and should not be modified."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/is$clojure_lang_IPersistentVector"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/is$clojure_lang_IObj"
+leaf fn 3 "cohost.core/dot$withMeta"
+leaf fn 4 "\x02:on"
+leaf fn 5 "cohost.memory/fill-state"
+leaf fn 6 "deref"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost.memory/hosting"
+leaf fn 9 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 10 "\x02:type"
+leaf fn 11 "\x02:cohost.memory/no-hosting"
+leaf fn 12 "\x02:op"
+leaf fn 13 "\x02:constructors"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.core/rt-get-door"
+leaf fn 18 "vs.core/prog--get--2"
+leaf fn 19 "\x02:vector"
+leaf fn 20 "vec"
+inline cohost.core/vector?
+inline cohost.core/with-meta
+inline cohost.shim/LazilyPersistentVector-create
+type 1 [:fn [[:nil] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/vec" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

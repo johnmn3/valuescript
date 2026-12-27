@@ -1,0 +1,24 @@
+vs-record 1
+name clo-14e73da3029e1621
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fbbe4a3ded19fa9c27bfd509282d4528bafc1d2cb8e48a9eff8e2c92d1b98abc 483
+module clo-14e73da3029e1621 clo-14e73da3029e1621.wasm sha256:005e984ca7bb10d5b92eaa26ef84a54c039d32fb3ac8081677b0edbd45911060 2697 kind=1 cid=clo-14e73da3029e1621 capc=2 argc=1 arity=67
+leaf clo-14e73da3029e1621 0 "some?"
+leaf clo-14e73da3029e1621 1 "cohost.shim/class-of"
+leaf clo-14e73da3029e1621 2 "cohost.shim/token-isa?"
+leaf clo-14e73da3029e1621 3 "coll?"
+leaf clo-14e73da3029e1621 4 "seq?"
+leaf clo-14e73da3029e1621 5 "string?"
+leaf clo-14e73da3029e1621 6 "number?"
+leaf clo-14e73da3029e1621 7 "keyword?"
+leaf clo-14e73da3029e1621 8 "symbol?"
+leaf clo-14e73da3029e1621 9 "boolean?"
+leaf clo-14e73da3029e1621 10 "fn?"
+leaf clo-14e73da3029e1621 11 "cohost.shim/h-char?"
+leaf clo-14e73da3029e1621 12 "lookup-value"
+leaf clo-14e73da3029e1621 13 "cohost.shim/h-var?"
+leaf clo-14e73da3029e1621 14 "cohost.shim/h-exception?"
+leaf clo-14e73da3029e1621 15 "cohost.adapter/host-instance?"
+leaf clo-14e73da3029e1621 16 "boolean"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

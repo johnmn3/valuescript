@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.adapter/env-locals
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:50d7c9ad3476429591bd98dce24023febbac9797bd41ee5c743f047c9b507927 123
+module meta meta.wasm sha256:d2380f8de54383de9ec93f9b9b71c7ad570fe1ac32a1a33078472fe63efe654a 814 kind=0
+module fn fn.wasm sha256:5b8a45821b31abc3ef9112bda52c26cfbe946eb73b65788592cbeb45f5bf8b63 568 kind=1 arity=65
+leaf meta 0 "cohost.adapter/env-locals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01env-locals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The local symbols of a macro's &env."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-239ce467c13c9be2"
+leaf fn 1 "cohost.adapter/try-all"
+type 1 [:all [t0] [] [:fn [[t0] [:or :nil [:seq [:any :call-any]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/env-locals" ["env"] [1 :call "cohost.adapter/try-all" [2 :fn []]]]
+cost none :callee 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

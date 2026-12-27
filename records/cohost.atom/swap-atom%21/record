@@ -1,0 +1,81 @@
+vs-record 1
+name cohost.atom/swap-atom!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:be45b5a4c5e2144480b5af9dbd21a98894ae5597b3ae982b09ebff8836d76d5b 640
+module meta meta.wasm sha256:6bdf9c681fd0e949c54fd6e44bf9bd88ca1d5473df55965145ec2d8d070d569c 759 kind=0
+module fn fn.wasm sha256:19d8b6613c065b7ed3426e13c8222a22512f82c4178adb6282110d942544e558 4375 kind=1 arity=67 rest=1
+leaf meta 0 "cohost.atom/swap-atom!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01swap-atom!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01args"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:fresh"
+leaf fn 5 "dissoc"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/prog-h-state-swap-plain3"
+leaf fn 8 "\x02:mem"
+leaf fn 9 "\x02:kind"
+leaf fn 10 "vs.core/prog--get--3"
+leaf fn 11 "identical?"
+leaf fn 12 "cohost.atom/swap-tiered!"
+leaf fn 13 "\x02:host"
+leaf fn 14 "\x02:gate"
+leaf fn 15 "\x02:root"
+leaf fn 16 "apply"
+leaf fn 17 "\x02:validator"
+leaf fn 18 "\x01java.lang.IllegalStateException"
+leaf fn 19 "Invalid reference state"
+leaf fn 20 "cohost.adapter/ex*"
+leaf fn 21 "throw-error"
+leaf fn 22 "assoc"
+leaf fn 23 "compare-and-set!"
+leaf fn 24 "\x02:watches"
+leaf fn 25 "vs.core/rt-kvec?"
+leaf fn 26 "vs.core/rt-count-raw"
+leaf fn 27 "vs.core/char-count"
+leaf fn 28 "seq"
+leaf fn 29 "first"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "vs.core/rt-nth-door"
+leaf fn 32 "vs.core/prog--nth--2"
+leaf fn 33 "nth"
+leaf fn 34 "vs.core/rt-vec-lit"
+leaf fn 35 "next"
+leaf fn 36 "cohost.atom/swap-claimed!"
+leaf fn 37 "vs.core/num-inc"
+leaf fn 38 "\x02:open"
+leaf fn 39 "\x02:readers"
+leaf fn 40 "update"
+leaf fn 41 "clo-c05767c5dfc885fe"
+leaf fn 42 "clo-7c193c7a13417b36"
+leaf fn 43 "try-runtime"
+leaf fn 44 "\x02:cohost.atom/transition"
+leaf fn 45 "cohost.atom/transition!"
+leaf fn 46 "cohost.atom/swap-atom!"
+leaf fn 47 "make-fn-value"
+leaf fn 48 "make-variadic-fn"
+inline cohost.atom/claim-reader!
+inline cohost.atom/swap-host!
+inline cohost.atom/tiered?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t82 t83 t84 t85 t86 t87 t88 t89] [[:Assoc t3 [:key :gate] :keyword t3] [:Assoc t4 [:key :gate] :keyword t4] [:Assoc t5 [:key :root] [:any :apply-unknown] t5] [:Assoc t6 [:key :root] [:any :apply-unknown] t6] [:Assoc t7 [:key :root] [:any :apply-unknown] t7] [:Counted t10] [:Counted t11] [:Counted t12] [:Counted t8] [:Counted t9] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t15]] [:Get t0 [:key :state] [:atom t17]] [:Get t0 [:key :state] [:atom t23]] [:Get t0 [:key :state] [:atom t3]] [:Get t0 [:key :state] [:atom t4]] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t6]] [:Get t0 [:key :state] [:atom t7]] [:Get t13 :keyword t14] [:Get t13 [:key :gate] t27] [:Get t15 [:key :eve] t16] [:Get t15 [:key :kind] t30] [:Get t15 [:key :validator] [:or :nil t41]] [:Get t15 [:key :watches] t8] [:Get t17 [:key :eve] t18] [:Get t17 [:key :kind] t31] [:Get t17 [:key :validator] [:or :nil t44]] [:Get t19 [:key :eve] [:atom t20]] [:Get t19 [:key :kind] t32] [:Get t19 [:key :root] t39] [:Get t19 [:key :validator] [:or :nil t46]] [:Get t19 [:key :watches] t12] [:Get t21 [:key :eve] [:atom t22]] [:Get t21 [:key :kind] t33] [:Get t21 [:key :root] t40] [:Get t21 [:key :validator] [:or :nil t47]] [:Get t23 [:key :fresh] t24] [:Get t23 [:key :gate] t25] [:Get t23 [:key :kind] t29] [:Get t23 [:key :watches] t48] [:Get t3 [:key :gate] t26] [:Get t3 [:key :readers] t34] [:Get t4 [:key :gate] t28] [:Get t4 [:key :readers] t35] [:Get t5 [:key :root] t36] [:Get t5 [:key :validator] [:or :nil t42]] [:Get t5 [:key :watches] t9] [:Get t6 [:key :root] t37] [:Get t6 [:key :validator] [:or :nil t43]] [:Get t6 [:key :watches] t10] [:Get t7 [:key :root] t38] [:Get t7 [:key :validator] [:or :nil t45]] [:Get t7 [:key :watches] t11] [:Join [:or :nil [:seq t84]] t60 t70] [:Join [:or :nil [:seq t85]] t62 t72] [:Join [:or :nil [:seq t86]] t64 t74] [:Join [:or :nil [:seq t87]] t66 t76] [:Join [:or :nil [:seq t88]] t68 t78] [:Join t10 :nil t56] [:Join t11 :nil t57] [:Join t12 :nil t58] [:Join t29 :keyword t50] [:Join t3 :keyword t19] [:Join t31 :keyword t51] [:Join t32 :keyword t52] [:Join t33 :keyword t53] [:Join t4 :keyword t21] [:Join t44 :boolean t49] [:Join t54 [:or :nil [:seq t79]] t69] [:Join t55 [:or :nil [:seq t80]] t71] [:Join t56 [:or :nil [:seq t81]] t73] [:Join t57 [:or :nil [:seq t82]] t75] [:Join t58 [:or :nil [:seq t83]] t77] [:Join t59 :nil t60] [:Join t61 :nil t62] [:Join t63 :nil t64] [:Join t65 :nil t66] [:Join t67 :nil t68] [:Join t69 t70 [:or :nil t59]] [:Join t71 t72 [:or :nil t61]] [:Join t73 t74 [:or :nil t63]] [:Join t75 t76 [:or :nil t65]] [:Join t77 t78 [:or :nil t67]] [:Join t8 :nil t54] [:Join t9 :nil t55] [:Num t14] [:Seqable t10 t81] [:Seqable t11 t82] [:Seqable t12 t83] [:Seqable t48 t89] [:Seqable t59 t84] [:Seqable t61 t85] [:Seqable t63 t86] [:Seqable t65 t87] [:Seqable t67 t88] [:Seqable t8 t79] [:Seqable t9 t80]] [:fn [[t0 t1 & t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/swap-atom!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

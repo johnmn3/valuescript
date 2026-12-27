@@ -1,0 +1,14 @@
+-
+<
+=
+>
+inc
+java.net.URI/at?
+java.net.URI/digit?
+java.net.URI/scan-class
+parse-long
+subs
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

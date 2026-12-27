@@ -1,0 +1,5 @@
+java.nio.charset.Charset/-canonical
+java.nio.charset.Charset/-encode
+java.nio.file.Files/write-bytes
+str
+vs.macros/defn-core

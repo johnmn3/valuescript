@@ -1,0 +1,36 @@
+vs-record 1
+name clojure.java.io/as-url
+source src/clojure/java/io.vs
+span sha256:336500f3fc3a3a9a9247e9c75af4dc3d892c6564ed9ce69e69cce1dea8a30c38 314
+module fn fn.wasm sha256:2cf731dacfab7844dafab5724b27bdfdb931869ce41b54c7cd5e21434858f7c3 1718 kind=1 arity=65
+leaf fn 0 "string?"
+leaf fn 1 "java.net.URL"
+leaf fn 2 "vs.interop/construct"
+leaf fn 3 "java.io.File"
+leaf fn 4 "vs.interop/instance-of?"
+leaf fn 5 "toURI"
+leaf fn 6 "vs.interop/invoke"
+leaf fn 7 "toURL"
+leaf fn 8 "java.net.URI"
+leaf fn 9 "No implementation of method: "
+leaf fn 10 ":as-url"
+leaf fn 11 " of protocol: #'clojure.java.io/"
+leaf fn 12 ":as-file"
+leaf fn 13 "values-equal"
+leaf fn 14 "Coercions"
+leaf fn 15 "IOFactory"
+leaf fn 16 " found for class: "
+leaf fn 17 "vs.interop/class-name-of"
+leaf fn 18 "str"
+leaf fn 19 "\x02:vs-type"
+leaf fn 20 "java.lang.IllegalArgumentException"
+leaf fn 21 "\x02:message"
+leaf fn 22 "\x02:cause"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "throw-error"
+type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.java.io/as-url" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "no-axiom string?"] [6 :call "vs.interop/construct" [7 :const :other] [8 :var "x"]] [9 :if [10 :call "clojure.java.io/is?" [11 :const :other] [12 :var "x"]] [13 :call "vs.interop/invoke" [14 :call "vs.interop/invoke" [15 :var "x"] [16 :const :other]] [17 :const :other]] [18 :if [19 :call "clojure.java.io/is?" [20 :const :other] [21 :var "x"]] [22 :var "x"] [23 :if [24 :call "clojure.java.io/is?" [25 :const :other] [26 :var "x"]] [27 :call "vs.interop/invoke" [28 :var "x"] [29 :const :other]] [30 :call "clojure.java.io/no-impl" [31 :const :other] [32 :var "x"]]]]]]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

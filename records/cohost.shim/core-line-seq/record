@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/core-line-seq
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
+module meta meta.wasm sha256:85b4b25bb0614c0554822deb58245f930415ba6256c38ecdfae452984bc81a7b 493 kind=0
+module fn fn.wasm sha256:01e45549fe80f124c31ececc9f541677e9c15b58995e92b9c6f30f143374f9f6 607 kind=1 arity=65
+leaf meta 0 "cohost.shim/core-line-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/as-reader"
+leaf fn 1 "identity"
+leaf fn 2 "clo-ac9ecdd0c638a393"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Counted t0] [:Counted t1] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t4]] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t5]] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t6]] [:Get [:or :nil t0] [:key :kind] t7] [:Get [:or :nil t0] [:key :state] [:atom t2]] [:Get t0 [:key :cohost/kind] [:or :nil t8]] [:Get t0 [:key :kind] t9] [:Get t0 [:key :supers] t1] [:Get t2 [:key :bytes] [:vec t3]] [:Get t2 [:key :pos] :long] [:Join :keyword t10 t11] [:Join :keyword t12 t13] [:Join :keyword t14 t15] [:Join :keyword t16 t17] [:Join [:or :nil [:seq t26]] [:or :nil [:seq t23]] t22] [:Join [:or :nil t8] :nil t25] [:Join t18 :nil t10] [:Join t19 :nil t12] [:Join t20 :nil t14] [:Join t21 :nil t16] [:Join t22 [:or :nil [:seq t23]] [:or :nil t24]] [:Join t4 t7 t18] [:Join t5 t7 t19] [:Join t6 t7 t20] [:Join t8 t9 t21] [:Seqable t1 t26] [:Seqable t24 t23]] [:fn [[[:or :nil t0]] [:any [:no-summary "lazy-seq*"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-line-seq" ["rdr"] [1 :let "r" [2 :call "cohost.shim/as-reader" [3 :var "rdr"]] [4 :any "op call"]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

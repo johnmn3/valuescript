@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.adapter/generic-sb-str
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:19bbd822c7672e53178a90ca471b863b590eb5f5a2123a5a639316d76f69169f 52
+module meta meta.wasm sha256:91ccfaa11b5b364fa79f0df4baf977e8d2dd2bd268918bc6b5d7ff58a19dc0ab 794 kind=0
+module fn fn.wasm sha256:53c3ee07d7d7067df25cc61a93d9bc8ae247f49ee14aca5b3c0397f083d56bc2 593 kind=1 arity=65
+leaf meta 0 "cohost.adapter/generic-sb-str"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01generic-sb-str"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:state"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "deref"
+leaf fn 6 "apply"
+type 1 [:all [t0 t1] [[:Get t0 [:key :state] [:atom t1]]] [:fn [[t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/generic-sb-str" ["sb"] [1 :any "no-axiom apply"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

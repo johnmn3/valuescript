@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.core/quot
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:14fa7f2f74d33d9209cff11b54f9f96311e0d5cae65b9aa6ffad8d53053736eb 341
+module meta meta.wasm sha256:aebfea4ee668fae7092a825a74cd4fd3f20a3610eea0433e726a54c0ab530d41 1052 kind=0
+module fn fn.wasm sha256:ce2230b71b3b6c9d48449fd4c8dd771f72a97023f02c68dd3aca1e935a5f09f1 536 kind=1 arity=66
+leaf meta 0 "cohost.core/quot"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01quot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01num"
+leaf meta 10 "\x01div"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "quot[ient] of dividing numerator by denominator."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "\x02:inline"
+leaf meta 19 "clo-7c28f0c102289573"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-quotient"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1 t2] [[:Arith :quot t0 t1 t2]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/quot" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,23 @@
+vs-record 1
+name clo-5f6c298739bc7b97
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:61b7379d51ee07788951e7090c30b54be062ad7fad20f59f989cabb32e16c1b5 2765
+module clo-5f6c298739bc7b97 clo-5f6c298739bc7b97.wasm sha256:064017422de2cd9f9deb8deebaaefb94040b953e0490525c8a1b09cf8cd10485 2226 kind=1 cid=clo-5f6c298739bc7b97 capc=4 argc=4 arity=72
+leaf clo-5f6c298739bc7b97 0 "apply"
+leaf clo-5f6c298739bc7b97 1 "deref"
+leaf clo-5f6c298739bc7b97 2 "\x02:hierarchy"
+leaf clo-5f6c298739bc7b97 3 "vs.core/rt-get-door"
+leaf clo-5f6c298739bc7b97 4 "vs.core/prog--get--2"
+leaf clo-5f6c298739bc7b97 5 "vs.core/rt-nth-door"
+leaf clo-5f6c298739bc7b97 6 "vs.core/prog--nth--2"
+leaf clo-5f6c298739bc7b97 7 "identical?"
+leaf clo-5f6c298739bc7b97 8 "find"
+leaf clo-5f6c298739bc7b97 9 "val"
+leaf clo-5f6c298739bc7b97 10 "cohost.shim/mf-find-method"
+leaf clo-5f6c298739bc7b97 11 "assoc"
+leaf clo-5f6c298739bc7b97 12 "vs.core/rt-vec-lit"
+leaf clo-5f6c298739bc7b97 13 "vs.core/rt-reset-door"
+leaf clo-5f6c298739bc7b97 14 "vs.core/prog--reset!--2"
+leaf clo-5f6c298739bc7b97 15 "vs.core/rt-kvmap-own"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

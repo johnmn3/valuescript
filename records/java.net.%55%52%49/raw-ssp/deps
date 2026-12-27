@@ -1,0 +1,8 @@
+-
+count
+get
+inc
+nil?
+not
+subs
+vs.macros/defn-core

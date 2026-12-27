@@ -73,6 +73,51 @@
         hit))
     (f)))
 
+(declare read-key)
+
+(defn scan-home
+  "The folder THE SCAN CACHE is under, or nil without a home for caches in the environment (then nothing is kept).
+   scan-v2: <cache>/vs/java-scan, the folder before 2026-12-26, was keyed without read-key and is not read."
+  [ctx]
+  (let [h (env ctx "HOME") x (env ctx "XDG_CACHE_HOME")]
+    (cond x (str x "/vs/scan-v2") (and h (not= h "")) (str h "/.cache/vs/scan-v2"))))
+
+(defn- kept-lines
+  "disk-lines' answer under the scan's name `kind`, `key` what the scanned text depends on beside the file."
+  [ctx kind key file f]
+  (let [p (fs/absolute (:pwd ctx) file)
+        home (scan-home ctx)
+        sig (when (and home (not= "0" (env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
+        d (str home "/" kind)
+        cf (str d "/" (str/replace p "/" "%"))
+        head (str kind " " sig key)
+        t (when sig (fs/read-text cf))
+        i (if t (.indexOf t "\n") -1)]
+    (if (and (pos? i) (= (.slice t 0 i) head))
+      (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
+      (let [r (vec (f))]
+        (when sig
+          (fs/mkdirs d)
+          (let [tmp (str cf ".tmp")]
+            (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
+        r))))
+
+(defn own-lines
+  "disk-lines for a scan `(f)` of the file's OWN text (own-text), which neither the core's surface nor the front has a part
+   in: another front or core reads what was kept."
+  [ctx kind file f]
+  (kept-lines ctx kind "" file f))
+
+(defn disk-lines
+  "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
+   and version: bump it with any change to the scan) keyed by the file's path, stat signature and read-key — THE SCAN CACHE
+   (vs.main.java's scans, alias-libs, default-libs, java-tables) for every scan of one file's text: a file is scanned again only when it changed. VS_JAVA_SCAN_CACHE=0
+   turns it off. MEASURED before (2026-12-19, gdb samples of the front, THE INCREMENTAL RUN's second launch of a
+   two-line program): ~40 s a launch before its session in these scans of the Java prelude's shims — the served
+   stream's decision composes the program with the stream off, so every shim file was scanned again on every launch"
+  [ctx kind file f]
+  (kept-lines ctx kind (read-key ctx file) file f))
+
 (defn- path
   "The path `p` as the WASI arms read it: absolute against the context's working directory."
   [ctx p]
@@ -81,10 +126,27 @@
 (defn file? [ctx p] (fs/file? (path ctx p)))
 (defn directory? [ctx p] (fs/directory? (path ctx p)))
 
-(defn read-source
-  "The bytes of the file at `p`, or nil."
+(declare core-surface-text core-surface-key core-surface? surface-requires lang-ns-src?)
+
+(defn own-text
+  "The bytes of the file at `p` as they lie on disk, or nil: what a scan of a source reads. read-source's text holds the
+   default core's refer clause besides, 518 names in every library's file, of which a scan's answer takes two constants
+   (surface-requires, surface-adds)."
   [ctx p]
-  (fs/read-text (path ctx p)))
+  (let [f (path ctx p)
+        rd (fn [] (fs/read-text f))]
+    (if-let [sig (fs/stat-sig f)] (memo ctx [:own-text f sig] rd) (rd))))
+
+(defn read-source
+  "The bytes of the file at `p`, or nil — a source on THE DEFAULT CORE's surface with cohost.core's functions referred
+   into its namespace (core-surface-text)."
+  [ctx p]
+  ;; kept per file and its stat signature: one compile asks for the same source again and again. MEASURED before
+  ;; (2026-12-19 4:28 PM ET, usermanager's second launch, its link reused): each library file was opened 10 times and
+  ;; the served stream's `namespaces` 2,407 times in the 51 s the front took before the program ran
+  (let [f (path ctx p)
+        rd (fn [] (when-let [t (own-text ctx p)] (core-surface-text ctx p t)))]
+    (if-let [sig (fs/stat-sig f)] (memo ctx [:read-source f sig (core-surface? ctx p) (= f (:report-of ctx))] rd) (rd))))
 
 (defn libs-dir
   "LIBS_DIR: the libs/ beside the vs tree (\"${VSROOT%/*}/libs\")."
@@ -133,16 +195,24 @@
   "Does the artifact's table hold `prog--<ns with . as ->--`: the core's members of a Clojure library (clojure.set's
    vs.core/prog--clojure-set--union …), which link by name for a Clojure-dialect requirer (lib_chain's grep)."
   [ctx ns]
-  (memo ctx [:core-serves ns]
-        (fn [] (let [t (:table ctx)]
-                 (boolean (and t (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))))))
+  ;; kept only when the table is in hand: an answer without it (false) memoized under the run's memo stood for every
+  ;; later, tabled, compose. MEASURED before (K6, 2026-12-08 ~9:20 PM ET): compile-file decided THE SERVED STREAM
+  ;; on an untabled context, `clojure.string` was memoized unserved, resolved to Clojure's distribution under
+  ;; vendor/cohost/, and the front's compile linked eve's whole stream — a 49 MB front whose start tripped form 9137
+  (if-let [t (:table ctx)]
+    (memo ctx [:core-serves ns]
+          (fn [] (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))
+    false))
 
 (defn eve-stream-has-ns?
   "eve_stream_has_ns: is the compile in hand served by THE SERVED STREAM (VS_EVE_STREAM_USE names its directory) and
    does the stream carry `ns` (a line of its `namespaces`)."
   [ctx ns]
   (if-let [d (env ctx "VS_EVE_STREAM_USE")]
-    (boolean (some (fn [l] (= l ns)) (rd/source-lines (or (read-source ctx (str d "/namespaces")) ""))))
+    (let [f (str d "/namespaces")]
+      (contains? (memo ctx [:eve-stream-ns f (fs/stat-sig (path ctx f))]
+                       (fn [] (set (rd/source-lines (or (read-source ctx f) "")))))
+                 ns))
     false))
 
 (defn eve-stream-has-file?
@@ -200,10 +270,15 @@
                                (under-root? ctx f "VS_CLJS_ROOTS") "cljs"
                                :else "clj"))))))
 
-(declare cohost-vs-roots)
+(declare cohost-vs-roots read-dialect*)
 (defn read-dialect
   "read_dialect: THE READ's dialect — \"vs\" for a file under a VS_HOST_ROOTS directory (a portable source written for
    many hosts: its :vs branches and :default), else file_dialect's answer."
+  [ctx file]
+  (memo ctx [:read-dialect file (env ctx "VS_HOST_ROOTS") (env ctx "VS_CLJ_ROOTS") (env ctx "VS_CLJS_ROOTS")]
+        (fn [] (read-dialect* ctx file))))
+
+(defn- read-dialect*
   [ctx file]
   (let [f (fs/abs-file (:pwd ctx) file)]
     (if (or (and (env ctx "VS_HOST_ROOTS")
@@ -224,14 +299,16 @@
 ;; of the 22 sources of src/repl/repl.vs and src/repl/host.vs for edit_compile's two keys — each source read whole and scanned
 ;; three times here (src/vs/repl/vocab.vs, 144,675 B: 459 ms under strace) on every start, nothing compiled.
 ;; Kept as vs.main.build keeps a digest — only for an absolute path and a cache home the environment names
-;; (XDG_CACHE_HOME or HOME) — and only for a source of the vs tree itself, read by a front the launcher named
-;; (VS_FRONT): a scratch copy (`vs -e`'s e.vs, a run's copy under TMPDIR) has a new path every run, and one kept file
-;; a run would only grow the cache. Otherwise the answer is read, as before.
+;; (XDG_CACHE_HOME or HOME), read by a front the launcher named (VS_FRONT) — for a source of the vs tree and for a
+;; library's source anywhere else, but never a scratch copy (`vs -e`'s e.vs, a run's copy under TMPDIR or /tmp): it
+;; has a new path every run, and one kept file a run would only grow the cache. Otherwise the answer is read, as
+;; before. MEASURED before (2026-12-19 4:31 PM ET, usermanager's second launch, its link reused): its libraries' 143
+;; sources lie outside the vs tree, and the front spent its first 13 s re-reading their requires
 (defn- requires-kept-file [ctx a]
   (let [home (or (env ctx "XDG_CACHE_HOME") (when-let [h (env ctx "HOME")] (str h "/.cache")))
-        v (:vsroot ctx)]
+        tmp (let [t (env ctx "TMPDIR")] (if (and t (str/starts-with? t "/")) (str (str/replace t #"/+$" "") "/") "/tmp/"))]
     (when (and home (str/starts-with? home "/") (env ctx "VS_FRONT")
-               (str/starts-with? v "/") (str/starts-with? a (str v "/")))
+               (str/starts-with? a "/") (not (str/starts-with? a tmp)) (not (str/starts-with? a "/tmp/")))
       (str home "/vs/req/" (str/replace a #"/" "%")))))
 
 (defn- front-sig
@@ -270,22 +347,27 @@
    (vs.main.read/top-level-requires), then vs.wasm.cabi when its code holds a :require-wit clause. [] for a file that
    cannot be read. (The bash prints an empty first line when the ns form names nothing; `ns-requires-lines` keeps it.)"
   [ctx file]
-  (memo ctx [:ns-requires file]
+  (memo ctx [:ns-requires file (= (path ctx file) (:report-of ctx))]
         (fn []
           (let [dl (read-dialect ctx file)
                 a (path ctx file)
                 kf (requires-kept-file ctx a)
                 sig (when kf (fs/stat-sig a))
-                head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl))
+                head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl (read-key ctx file)))
                 kept (when head (requires-kept (fs/read-text kf) head))]
             (or kept
-                (let [src (or (read-source ctx file) "")
-                      py (rd/requires src dl)
+                (let [src (or (own-text ctx file) "")
+                      py (surface-requires ctx file (fn [] (rd/requires src dl)))
+                      ;; the reporter first (core-surface-text requires it last, after the names): an error in a library's
+                      ;; own top-level form is reported too. MEASURED before (2026-12-26, `vs -M y.clj`, y requiring an x
+                      ;; whose last form divides by zero): "RUN-TRIP form 9583 throw #error {…}"
+                      py (if (= a (:report-of ctx)) (vec (sort-by (fn [n] (if (= n "vs.cohost.report") 0 1)) py)) py)
                       ans [py
                            (rd/distinct-strings
                             (concat py
                                     (rd/top-level-requires src)
-                                    (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src))
+                                    (when (and (str/includes? src "(:require-wit")
+                                               (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))
                                       ["vs.wasm.cabi"])))]]
                   (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
                     (requires-keep! kf head ans))
@@ -340,7 +422,7 @@
 (defn cohost-vs-roots
   "cohost's roots, absolute, in order: the emitted core's src (<vsroot>/vendor/cohost-core/src: cohost.core as cohost's
    codemod rewrote stock core.clj on VS, cohost-boot's emit) and the vendored cohost's (<vsroot>/vendor/cohost/src, the
-   VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; specs/cohost-in-vs/PLAN.md K2);
+   VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; docs/cohost-in-vs/PLAN.md K2);
    [] without them."
   [ctx]
   ;; kept in the memo: read-dialect asks it of every library a compile reads (the key a vector, lib-roots* below)
@@ -348,6 +430,220 @@
         (fn [] (vec (for [d [(str (:vsroot ctx) "/vendor/cohost-core/src") (str (:vsroot ctx) "/vendor/cohost/src")]
                           :when (directory? ctx d)]
                       (fs/cd-pwd (:pwd ctx) d))))))
+
+
+;; ── THE DEFAULT CORE (docs/cohost-in-vs/PLAN.md K6) ─────────────────────────────────────────────────────────────────
+;; Every program, its libraries and the tools `vs` compiles run on cohost's core.clj: a source on the surface has
+;; cohost.core's public functions referred into its namespace, so a bare `map`, `reduce`, `str` is stock core.clj's
+;; (vendor/cohost-core, compiled from its records: the served stream). VS keeps its macros and special forms (the
+;; compiler's vocabulary; their expansions spell clojure.core/…) and the analyzer reads cohost.core as clojure.core
+;; where it fuses (analyzer.vs f1-core-ns-name?: valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/LOG.md, "clojure.core is cohost.core").
+;; All of vs is on it (operator, 2026-12-05: "All of `vs` will use the core.clj surface"): every program, library and
+;; tool the front composes, the front itself and `vs -e`. Off it: the families and what they are built from (vendor/eve,
+;; vendor/cohost, vendor/cohost-core, the served closure list) — cohost.core cannot refer itself — ClojureScript files,
+;; every LANGUAGE namespace (its ns form carries {:vs/lang true}: the language's own libraries and tools keep the
+;; language's core, main's ruling d2135ad42a3), and every source under VS_CORE=vs (VS's own core, the opt-out).
+
+(def core-surface-marker "#_:vs/default-core")
+
+;; core.clj names cohost's emitted core leaves out (cohost.policy: their bodies are clojure.lang Java) that the language
+;; serves from a shim namespace: referred, beside cohost.core's publics, into a surface source whose text names one and
+;; keeps no own. Only where named, so no other program's chain carries the shim.
+(def core-language-refers [["enumeration-seq" "vs.java-seqs"]])
+
+;; THE SURFACE KEPT: a surface file's own names and ns form span (vs.main.read/own-names, ns-form-span) and cohost.core's
+;; publics (core-publics) outlive the process in <cache>/vs/surf/<the path, escaped>, reused while the file's stat
+;; signature and the front that read it are the same — THE REQUIRES KEPT's rule, for the surface. MEASURED before
+;; (2026-12-05 8:15-8:43 PM ET, linux-x86_64, 4 cores; gdb samples of the compile's one busy thread): usermanager's
+;; compile spent its serial ~28 minutes in core-surface-text → own-names / ns-form-span → strip-noise, read-forms,
+;; blank-noise — every top-level form of every library on the surface (Clojure's core.clj, ring, selmer, instaparse …)
+;; read char by char on every compile, and the 23,000-line emitted core read for its publics once more. Kept for any
+;; absolute source but a scratch copy (VS_PROGRAM_COPY, anything under TMPDIR: a new path every run), with a cache home
+;; the environment names and a front the launcher named (VS_FRONT); otherwise read, as before.
+(defn- surface-kept-file [ctx a]
+  (let [home (or (env ctx "XDG_CACHE_HOME") (when-let [h (env ctx "HOME")] (str h "/.cache")))]
+    (when (and home (str/starts-with? home "/") (env ctx "VS_FRONT") (str/starts-with? a "/")
+               (not (fs/under? a (fs/strip-one-slash (or (env ctx "TMPDIR") "/tmp"))))
+               (not= a (env ctx "VS_PROGRAM_COPY")))
+      (str home "/vs/surf/" (str/replace a #"/" "%")))))
+
+(defn- surface-kept
+  "The kept lines under `head` in `text` (the lines after the head), or nil when `text` is not headed so."
+  [text head]
+  (when text
+    (let [ls (rd/source-lines text)]
+      (when (and (>= (count ls) 1) (= head (nth ls 0))) (vec (rest ls))))))
+
+(defn- surface-keep!
+  "`ls` (strings, none empty, none holding a line break) kept under `head` in the file `kf`, through a rename."
+  [kf head ls]
+  (when (every? (fn [x] (and (string? x) (not= x "") (not (re-find #"[\n\r]" x)))) ls)
+    (let [tmp (str kf "." (fs/unique))]
+      (when (and (fs/mkdirs (.slice kf 0 (.lastIndexOf kf "/")))
+                 (fs/write-file tmp (str head "\n" (str/join (map (fn [x] (str x "\n")) ls)))))
+        (when-not (fs/rename tmp kf) (fs/unlink tmp))))))
+
+(defn- surface-of
+  "{:own :only :span} of the surface file `p` whose text is `t` (rd/own-names, rd/ns-form-span), kept (THE SURFACE
+   KEPT) and once a context. Kept as lines: the span (`s e`, or `-`), the count of :only's names (or `-` for none),
+   :only's names, then the own names."
+  [ctx p t]
+  (let [a (path ctx p)
+        sig (fs/stat-sig a)]
+    (memo ctx [:surface-of a sig]
+          (fn []
+            (let [kf (when sig (surface-kept-file ctx a))
+                  head (when kf (str "vs-surf-v1 " (front-sig ctx) " " sig))
+                  ls (when head (surface-kept (fs/read-text kf) head))
+                  n (when (>= (count ls) 2) (if (= "-" (nth ls 1)) 0 (parse-long (nth ls 1))))
+                  kept (when (and n (<= 0 n) (<= (+ 2 n) (count ls)))
+                         (let [sp (nth ls 0)
+                               se (when (not= "-" sp) (mapv parse-long (str/split sp #" ")))]
+                           (when (or (nil? se) (and (= 2 (count se)) (every? some? se)))
+                             {:span se
+                              :only (when (not= "-" (nth ls 1)) (set (subvec ls 2 (+ 2 n))))
+                              :own (set (subvec ls (+ 2 n)))})))]
+              (or kept
+                  (let [{:keys [own only]} (rd/own-names t)
+                        span (rd/ns-form-span t)
+                        ans {:own own :only only :span span}]
+                    (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                      (surface-keep! kf head (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
+                                                      (if only (str (count only)) "-")]
+                                                     (seq only) (seq own))))
+                    ans)))))))
+
+(defn core-surface-on?
+  "THE DEFAULT CORE is on: VS_CORE is not `vs` and the emitted core is in the tree."
+  [ctx]
+  (and (not= "vs" (env ctx "VS_CORE"))
+       (memo ctx [:cohost-core-file (:vsroot ctx)]
+             (fn [] (fs/file? (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs"))))))
+
+(defn core-surface-key
+  "The surface's part of a cache key: \"\" off, else the emitted core's size and time (its publics are its function), and
+   whether the program carries what writes its uncaught error down (core-surface-text's :report-of)."
+  [ctx]
+  (if (core-surface-on? ctx)
+    (str (memo ctx [:core-surface-key (:vsroot ctx)]
+               (fn [] (str " core=" (or (fs/stat-sig (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")) "-"))))
+         (when (:report-of ctx) " report"))
+    ""))
+
+(defn core-surface-names
+  "cohost.core's public functions and vars (vs.main.read/core-publics of the emitted core), read once per context."
+  [ctx]
+  (memo ctx [:core-surface-names (:vsroot ctx)]
+        (fn []
+          (let [a (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")
+                sig (fs/stat-sig a)
+                kf (when sig (when-let [f (surface-kept-file ctx a)] (str f ".pub")))
+                head (when kf (str "vs-pub-v1 " (front-sig ctx) " " sig))
+                kept (when head (surface-kept (fs/read-text kf) head))]
+            (if (seq kept)
+              kept
+              (let [names (rd/core-publics (or (fs/read-text a) ""))]
+                (when (and head (= sig (fs/stat-sig a))) (surface-keep! kf head names))   ; unchanged while read: keep it
+                names))))))
+
+(defn- served-closure
+  "The served closure list's sources (toolchain/eve-closure.txt, then the cohost family's toolchain/cohost-closure.txt:
+   vs.toolchain.records/served-order), absolute, as a set."
+  [ctx]
+  (memo ctx [:served-closure (:vsroot ctx)]
+        (fn [] (set (keep (fn [l] (let [l (str/trim l)] (when (and (not= l "") (not (str/starts-with? l "#"))) (str (:vsroot ctx) "/" l))))
+                          (str/split (str (or (fs/read-text (str (:vsroot ctx) "/toolchain/eve-closure.txt")) "") "\n"
+                                          (or (fs/read-text (str (:vsroot ctx) "/toolchain/cohost-closure.txt")) "")) #"\n"))))))
+
+(defn- surface-file?
+  "Is the file `p` one THE DEFAULT CORE's surface takes, whichever core this run is on."
+  [ctx p]
+  (let [f (program-source ctx (fs/abs-file (:pwd ctx) p))
+        v (:vsroot ctx)
+        under (fn [d] (str/starts-with? f (str v "/" d)))]
+    (and (or (str/ends-with? f ".vs") (str/ends-with? f ".clj") (str/ends-with? f ".cljc"))
+         (not (under "vendor/eve/"))
+         (or (not (under "vendor/cohost/")) (under "vendor/cohost/resources/")) (not (under "vendor/cohost-core/"))
+         ;; the language's own tree (<vsroot>/src: THE JAVA PRELUDE's files, vs.main.java/java-libs, and the compiler's)
+         ;; is off it: the prelude is composed in front of a program's libraries, cohost's family among them, so a prelude
+         ;; file that referred cohost.core called it before its forms ran. MEASURED before (K6, usermanager's compile on
+         ;; the cohost-in dev image, 2026-12-08): java.io.CharArrayReader's register-class! threw `cohost.core/assoc`
+         ;; (E 5 2234). The front (src/vs/main, src/vs/toolchain: K6 Stage 2) keeps its reading.
+         (or (not (under "src/")) (under "src/vs/main/") (under "src/vs/toolchain/"))
+         (not (contains? (served-closure ctx) f)))))
+
+(defn core-surface?
+  "Is the file `p` on THE DEFAULT CORE's surface (see above)."
+  [ctx p]
+  (and (core-surface-on? ctx) (surface-file? ctx p)))
+
+(defn read-key
+  "What the text read-source answers for `p` depends on beside the file itself, for a scan of that text kept on disk: on
+   the surface, the front (it writes the clause), the emitted core (its publics are the clause) and, for the one file
+   :report-of names, that it carries what writes its error down; \" own\" for a file that is off it because this run is on
+   VS's own core; \"\" for a file never on it. MEASURED before (2026-12-26): kept
+   by the file alone, the scan of a program read on the default core was taken for its text on VS's own, and vs.interop
+   (59 KB) was compiled in front of a program that names no Java"
+  [ctx p]
+  (cond (not (surface-file? ctx p)) ""
+        (core-surface-on? ctx) (str " " (if (env ctx "VS_FRONT") (front-sig ctx) "-")
+                                    (core-surface-key (if (= (path ctx p) (:report-of ctx)) ctx (dissoc ctx :report-of))))
+        :else " own"))
+
+(defn- surface-of-text
+  "What core-surface-text writes into the text `t` of `p` -> {:span :names :lang :report}, or nil when it leaves `t` as it is."
+  [ctx p t]
+  (when-not (or (str/includes? t core-surface-marker) (not (core-surface? ctx p))
+                ;; a LANGUAGE namespace ({:vs/lang true}) keeps the language's core: `make-array`, `aget`, `byte` and the rest are
+                ;; the language's there (main's ruling, d2135ad42a3). MEASURED before (the 12-10 collation, a surface that ignored
+                ;; the marker): vs.toolchain.records' `pct` called cohost.core/make-array with one argument, RUN-TRIP form 6236
+                (lang-ns-src? t))
+    (let [{:keys [own only span]} (surface-of ctx p t)
+          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))]
+      {:span span :keep? keep?
+       :lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] [n ns])
+       ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
+       :report (= (path ctx p) (:report-of ctx))})))
+
+(defn- own-surface "surface-of-text of the file `p` as it lies on disk, once a context" [ctx p]
+  (let [f (path ctx p)]
+    (memo ctx [:own-surface f (fs/stat-sig f) (= f (:report-of ctx))] (fn [] (surface-of-text ctx p (or (own-text ctx p) ""))))))
+
+(defn surface-requires
+  "The requires of the text read-source answers for `p`: `(own)`, those of its own text (vs.main.read/requires), then what
+   the surface's clause requires. A text with no ns form is read as the clause's own (ns user …), nothing before it."
+  [ctx p own]
+  (if-let [s (own-surface ctx p)]
+    (rd/distinct-strings (concat (when (:span s) (own)) ["cohost.core"] (map second (:lang s)) (when (:report s) ["vs.cohost.report"])))
+    (own)))
+
+(defn surface-adds
+  "What the surface's clause adds to the file `p` for a scan of Java spellings -> {:ns? it is an (ns user …) form of its own,
+   :refers? it refers one of `words`}, nil for a file it leaves as it is."
+  [ctx p words]
+  (when-let [s (own-surface ctx p)]
+    (let [words (memo ctx [:surface-words words] (fn [] (filterv (set (core-surface-names ctx)) words)))]
+      {:ns? (nil? (:span s)) :refers? (boolean (some (:keep? s) words))})))
+
+(defn core-surface-text
+  "The text `t` of the file `p` as THE DEFAULT CORE reads it: on the surface, `t` with cohost.core's publics referred
+   — but the names the source keeps for itself (vs.main.read/own-names: its :refer-clojure :exclude, its other refers,
+   its own defs; under :refer-clojure :only, only those) — by one (:require …) clause written before the ns form's
+   closing bracket, or, with no ns form, by an (ns user (:require …)) ahead of the first line's text: the form
+   vs.main.build writes ahead of a no-ns file (nsuser) and, unlike a top-level require, one the analyzer's ns-loaded?
+   gate does not meet (cohost.core is served from its family's records, so a top-level (require 'cohost.core) raised
+   'Could not locate cohost/core__init.class': MEASURED K6, `vs -e`). No newline is added, so every line keeps its
+   number. A text that carries the clause already, or a source off the surface, is `t`."
+  [ctx p t]
+  (if-let [{:keys [span keep? lang report]} (surface-of-text ctx p t)]
+    (let [names (filter keep? (core-surface-names ctx))
+          refer (str "[cohost.core :refer [" (str/join " " names) "]]"
+                     (str/join "" (map (fn [[n ns]] (str " [" ns " :refer [" n "]]")) lang)) (when report " [vs.cohost.report]"))]
+      (if-let [[_ end] span]
+        (str (.slice t 0 (dec end)) " " core-surface-marker " (:require " refer ")" (.slice t (dec end) (.-length t)))
+        (let [i (if (str/starts-with? t "#!") (let [k (.indexOf t "\n")] (if (neg? k) (.-length t) (inc k))) 0)]
+          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))
+    t))
 
 (defn- root-dirs
   "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."
@@ -385,11 +681,21 @@
 
 (declare lib-roots*)
 
+(defn clojure-dist-roots
+  "Clojure's distribution beside core.clj (<vsroot>/vendor/cohost/resources/cohost/clojure-1.12.0, cohost upstream's
+   resources): the root of the namespaces the core does not serve — clojure.core.protocols, clojure.walk, clojure.pprint
+   … — read from Clojure's own sources, last of the roots so a namespace VS or cohost serves is never shadowed, and on
+   THE DEFAULT CORE's surface like any library. [] without it. MEASURED before (2026-12-05 11:44 AM ET): usermanager's
+   load stopped at \"no source for namespace clojure.core.protocols (required by auto_flatten_seq.clj)\", rc 75."
+  [ctx]
+  (let [d (str (:vsroot ctx) "/vendor/cohost/resources/cohost/clojure-1.12.0")]
+    (if (directory? ctx d) [(fs/cd-pwd (:pwd ctx) d)] [])))
+
 (defn lib-roots
   "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
    the project's deps.edn :paths (project-paths), VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
    vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots), then cohost's
-   (cohost-vs-roots)."
+   (cohost-vs-roots), then Clojure's distribution (clojure-dist-roots)."
   [ctx]
   ;; the key's variables are a VECTOR. MEASURED before (2026-12-02 12:20 AM ET, 0e7d1e1c37, linux-x86_64): written
   ;; `(map …)`, a lazy seq, the key was never found again — `(get {[:k "a" (map inc [1 2])] 1} [:k "a" (map inc [1 2])]
@@ -413,7 +719,8 @@
                  (root-dirs ctx "VS_CLJS_ROOTS")
                  (root-dirs ctx "VS_LIB_ROOTS")
                  (eve-vs-roots ctx)
-                 (cohost-vs-roots ctx)))))
+                 (cohost-vs-roots ctx)
+                 (clojure-dist-roots ctx)))))
 
 (defn with-roots
   "The context with lib_roots computed once (lib-path reads it)."
@@ -490,6 +797,17 @@
                     (art-has-ns? ctx ns) acc
                     (eve-stream-has-ns? ctx ns) acc
                     (and (= dl "clj") (core-serves-ns? ctx ns)) acc
+                    ;; a namespace the core serves is never read from Clojure's distribution (clojure-dist-roots, the
+                    ;; roots' last), whatever the requirer's dialect. MEASURED before (K6, the front rebuilt from this
+                    ;; tree, 2026-12-08): src/vs/main's `clojure.string` resolved to the distribution's string.clj, under
+                    ;; vendor/cohost/, so served-stream-reached? served the front's compile from eve's whole stream — a
+                    ;; 49 MB front whose start tripped form 9133 (ArityException)
+                    (and (some (fn [r] (str/starts-with? p (str r "/"))) (clojure-dist-roots ctx)) (core-serves-ns? ctx ns)) acc
+                    ;; nor clojure.test: deftest, is, testing and are are the language's built-in macros (macros.vs M08)
+                    ;; and their runtime the compose's own (vs1_clojure_test.vs). MEASURED before (K6, 2026-12-17): every
+                    ;; test file walled, `E row fails the compile: … clojure.test/assert-expr` — the distribution's
+                    ;; test.clj was composed, and its `is` called the assert-expr multimethod at macro time
+                    (and (= ns "clojure.test") (some (fn [r] (str/starts-with? p (str r "/"))) (clojure-dist-roots ctx))) acc
                     (contains? seen p) acc
                     :else (let [[seen out] (chain-step ctx p [(conj seen p) out])]
                             [seen (conj out p)])))))
@@ -613,12 +931,24 @@
         (str (if (seq named) (str "(declare " (str/join " " named) ")\n") "")
              (str/join multi))))))
 
-(defn lang-ns-src?
-  "Does the `(ns …)` form of `src` carry `{:vs/lang true}` outside its strings — a LANGUAGE namespace (analyzer_scope.vs
-   nsc-lang?), whose declares register names for analysis only (analyzer.vs vs-declare-lang)."
+(defn- ns-form-code
+  "the `(ns …)` form of `src` without its strings (ns-form-src drops its comments), or nil"
   [src]
-  (let [nsf (rd/ns-form-src src)]
-    (boolean (and (seq nsf) (str/includes? (str/replace (str/join "\n" nsf) #"\"([^\"\\]|\\.)*\"" "") "{:vs/lang true}")))))
+  (let [nsf (rd/ns-form-src src)] (when (seq nsf) (str/replace (str/join "\n" nsf) #"\"([^\"\\]|\\.)*\"" ""))))
+
+(defn lang-ns-src?
+  "Does the `(ns …)` form of `src` carry `:vs/lang true`, alone in its map or among other keys — a LANGUAGE namespace
+   (analyzer_scope.vs nsc-lang?), whose declares register names for analysis only (analyzer.vs vs-declare-lang)."
+  [src]
+  (boolean (when-let [c (ns-form-code src)] (re-find #"[ \t\r\n,{]:vs/lang[ \t\r\n,]+true[ \t\r\n,}]" c))))
+
+(defn lang-attr
+  "the attribute map a LANGUAGE namespace's carried `(ns …)` line takes from `src`: the marker, and the number mode's
+   switch when the source has it — its value defs and multi-arity copies are compiled under that line, in the program"
+  [src]
+  (if (re-find #"[ \t\r\n,{]:vs/user-values[ \t\r\n,]+true[ \t\r\n,}]" (or (ns-form-code src) ""))
+    "{:vs/lang true :vs/user-values true}"
+    "{:vs/lang true}"))
 
 (defn- carried-step
   "carried_chain's walk of the source `f` over [seen out]: each namespace it requires that the artifact carries and
@@ -660,7 +990,7 @@
                 p (nth e 1)
                 src (or (read-source ctx p) "")
                 lang? (memo ctx [:lang-ns p] (fn [] (lang-ns-src? src)))]
-            (str "(ns " ns (if lang? " {:vs/lang true}" "") ")\n"
+            (str "(ns " ns (if lang? (str " " (lang-attr src)) "") ")\n"
                  (memo ctx [:top-level-defs p] (fn [] (top-level-defs src lang?)))
                  (if lang? (memo ctx [:multi-arity p] (fn [] (multi-arity-carry src))) ""))))
         (carried-chain ctx file))))
@@ -670,9 +1000,6 @@
   [ctx file]
   (vec (concat (when (= "clj" (file-dialect ctx file)) [file])
                (filter (fn [f] (and (file? ctx f) (= "clj" (file-dialect ctx f)))) (lib-chain ctx file)))))
-
-(defn- code-lines-of [ctx files]
-  (mapcat (fn [f] (rd/code-lines (or (read-source ctx f) ""))) files))
 
 (defn js-aliases
   "THE JS ALIASES the analyzer reads a `js/` name as (analyzer_scope.vs's JS-ALIASES block): [[name \"ns/var\"] …]."
@@ -696,25 +1023,52 @@
   (when-let [p (lib-path ctx ns)]
     (conj (lib-chain ctx p) p)))
 
+(defn js-names-in
+  "Those of the names `nms` whose `js/<name>` the text `t` spells in its code. A text without `js/` spells none, so the word is
+   asked for before the code is read."
+  [nms t]
+  (if-not (str/includes? t "js/")
+    []
+    (let [ls (rd/code-lines t)]
+      (vec (filter (fn [nm]
+                     (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
+                       (some (fn [l] (re-find re l)) ls)))
+                   nms)))))
+
 (defn alias-libs
   "alias_libs, THE JS ALIASES: for each alias whose `js/<name>` the file or a Clojure-dialect library of its chain
    spells in its code (code_text: not in a comment or a string), the library's chain, then the library."
   [ctx file]
   (if-not (file? ctx file)
     []
-    (let [files (clj-files ctx file)
-          lines (code-lines-of ctx files)]
+    (let [files (clj-files ctx file)]
       (if (empty? files)
         []
-        (vec (mapcat (fn [[nm q]]
-                       (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
-                         (when (some (fn [l] (re-find re l)) lines)
-                           (composes ctx (first (str/split q #"/"))))))
-                     (js-aliases ctx)))))))
+        ;; each file's answer — the aliases its code spells — kept on disk by disk-lines (keyed by the alias list), so
+        ;; a launch reads no unchanged library's text. MEASURED before (2026-12-19 3:10 PM ET, gdb samples of THE
+        ;; INCREMENTAL RUN's second launch of a two-line program): 5 of 14 samples were alias-libs' and default-libs'
+        ;; code-lines over every library the chain holds, on every launch
+        (let [al (js-aliases ctx)
+              kind (str "jsalias-v1-" (hash (str/join " " (map first al))))
+              hit (set (mapcat (fn [f]
+                                 (own-lines ctx kind f
+                                             (fn [] (js-names-in (map first al) (or (own-text ctx f) "")))))
+                               files))]
+          (vec (mapcat (fn [[nm q]] (when (contains? hit nm) (composes ctx (first (str/split q #"/"))))) al)))))))
 
 (def default-modules
   "THE DEFAULT MODULES (ruling D1, 2026-10-19): composed when a program spells a name of theirs."
   ["vs.atom" "vs.region"])   ; the public names (John's layering, INSPECT-SIMULATOR-PLAN U1 L2/L3; were vs.eve-disk / vs.mmap)
+
+(defn modules-in
+  "The default modules of which the text `t` spells a qualified name in its code; `<module>/` is asked for first."
+  [t]
+  (let [nms (filter (fn [ns] (str/includes? t (str ns "/"))) default-modules)
+        ls (if (seq nms) (rd/code-lines t) [])]
+    (vec (filter (fn [ns]
+                   (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
+                     (some (fn [l] (re-find re l)) ls)))
+                 nms))))
 
 (defn default-libs
   "default_libs, THE DEFAULT MODULES: for each default module whose namespace the file or a Clojure-dialect library of
@@ -722,12 +1076,12 @@
   [ctx file]
   (if-not (file? ctx file)
     []
-    (let [files (clj-files ctx file)
-          lines (code-lines-of ctx files)]
+    (let [files (clj-files ctx file)]
       (if (empty? files)
         []
-        (vec (mapcat (fn [ns]
-                       (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
-                         (when (some (fn [l] (re-find re l)) lines)
-                           (composes ctx ns))))
-                     default-modules))))))
+        ;; each file's answer kept on disk, as alias-libs keeps its own
+        (let [hit (set (mapcat (fn [f]
+                                 (own-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
+                                             (fn [] (modules-in (or (own-text ctx f) "")))))
+                               files))]
+          (vec (mapcat (fn [ns] (when (contains? hit ns) (composes ctx ns))) default-modules)))))))

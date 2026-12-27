@@ -1,0 +1,57 @@
+vs-record 1
+name cohost.shim/read-dispatch
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:07baee1783fca584d4c5633d4d9085c211f8828ff7e3e9535d4db3c1fffc26b6 351
+module meta meta.wasm sha256:96ce31ce4bfa26ecc781a4688473305ef3ff9bab22c7e63db7f63d4e8dbf8a51 809 kind=0
+module fn fn.wasm sha256:92154bbadc8a60b26b8c8b85a6e891b6534dbe2142c9e4253fc985c13c5bafe0 2624 kind=1 arity=66
+leaf meta 0 "cohost.shim/read-dispatch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-dispatch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01layer"
+leaf meta 10 "\x01host-sym"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:resolve-core"
+leaf fn 4 "\x02:cohost.adapter/absent"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "contains?"
+leaf fn 13 "cohost: adapter provides no "
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "\x02:capability"
+leaf fn 17 "\x02:var-get"
+leaf fn 18 "identity"
+leaf fn 19 "clo-870b867bd7e8de59"
+leaf fn 20 "clo-c063bc0bcbc75f9d"
+leaf fn 21 "clo-aca85c49d8a218b6"
+leaf fn 22 "clo-c16159f3b11cb527"
+leaf fn 23 "clo-faddf06e4db9afca"
+leaf fn 24 "clo-8efa7705dab50aea"
+leaf fn 25 "cons"
+leaf fn 26 "make-arity-fn"
+inline cohost.shim/host-fn
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1] [:fn [[] [:any :call-any]] [[[:any :call-any]] [:any :call-any]] [[t2 [:any :call-any]] [:any [:arity "local" 2]]] [[[:any :call-any] t3 t4] [:any [:arity "local" 3]]] [[[:any :call-any] t5 t6 t7] [:any [:arity "local" 4]]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/read-dispatch" ["layer" "host-sym"] [1 :let "own" [2 :call "cohost.shim/host-fn" [3 :var "host-sym"] [4 :const nil]] [5 :let "pick" [6 :fn []] [7 :fn []]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

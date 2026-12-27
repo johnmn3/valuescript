@@ -1,0 +1,5 @@
+deref
+get
+java.util.concurrent.atomic.AtomicReference/-same?
+reset!
+vs.macros/defn-core

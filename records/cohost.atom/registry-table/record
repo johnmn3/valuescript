@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.atom/registry-table
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c3e5f79bd6ef4ffe992f671dc95ad54b7ca1a1eebf4bbfb708a23a479be95973 122
+module meta meta.wasm sha256:481f42cbe8e7c582e0ed031fa9dce05a5bef6ab9341c689d3d993b1160b0e515 810 kind=0
+module fn fn.wasm sha256:56b314c6dbb975cba456e4727df1d89f41c412a6f9dd72ad7dfe57eb777675d1 812 kind=1 arity=64
+leaf meta 0 "cohost.atom/registry-table"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01registry-table"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The registry table, materialized (probe/support)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/factory"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:registry-atom"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+inline cohost.atom/registry-atom
+type 1 [:fn [[] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/registry-table" [] [1 :let "when_let__0" [2 :call "cohost.atom/registry-atom"] [3 :if [4 :var "when_let__0"] [5 :let "ra" [6 :var "when_let__0"] [7 :any "no-axiom deref"]] [8 :const nil]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

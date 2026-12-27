@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/ex-ctor
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cff27de174edc28baac387eb54161e9399b9a62be39fcea24dcc63720af6a407 179
+module meta meta.wasm sha256:7d15bdd58eae0fc6eb24cf0e470e9c6b109a54b519203b3490ee2098d176b4cf 777 kind=0
+module fn fn.wasm sha256:6ef5b4cbd728517f2c3e5d41fd2565bbe4e2b8dcddfecb85a793e1358570aca8 725 kind=1 arity=65
+leaf meta 0 "cohost.shim/ex-ctor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ex-ctor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01klass"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-0272a84d36eb9789"
+leaf fn 1 "clo-575b1b5dbf535e6e"
+leaf fn 2 "clo-c1b10e08c8ed2cb6"
+leaf fn 3 "cons"
+leaf fn 4 "make-arity-fn"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 :symbol t4]] [:fn [[t0] [:fn [[] [:any :call-any]] [[[:or :nil t1]] [:any :call-any]] [[[:or :nil t2] t3] [:any :call-any]]]]]]
+cost v1 resources=blocks,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/ex-ctor" ["klass"] [1 :fn []]]
+cost lp c.1 1
+cost lp s.1 136
+cost bound blocks 1
+cost bound sigma 136
+cost kept blocks 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

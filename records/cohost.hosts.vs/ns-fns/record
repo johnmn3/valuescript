@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.hosts.vs/ns-fns
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:9b0dcc255447115351dadc59c6149363873b578f718da7f6669871f1f8061484 233
+module value value.wasm sha256:e730a96e0cefbfb42c14a040876ba0f70cd3997f901595d205818e876c484e89 879 kind=2
+module meta meta.wasm sha256:703453c882324f9d12ed39861f4acb770ee091f0f9b7871450201fc8036d3d11 682 kind=0
+leaf value 0 "cohost.hosts.vs/ns-fns"
+leaf value 1 "alias"
+leaf value 2 "lookup-value"
+leaf value 3 "all-ns"
+leaf value 4 "create-ns"
+leaf value 5 "find-ns"
+leaf value 6 "intern"
+leaf value 7 "ns-map"
+leaf value 8 "ns-name"
+leaf value 9 "ns-resolve"
+leaf value 10 "ns-unmap"
+leaf value 11 "remove-ns"
+leaf value 12 "var-set"
+leaf value 13 "vs.core/rt-ds-lit"
+leaf value 14 "vs.core/rt-ds-put"
+leaf value 15 "vs.core/rt-kvmap-ds"
+leaf value 16 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.hosts.vs/ns-fns"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-fns"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/ns-fns" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

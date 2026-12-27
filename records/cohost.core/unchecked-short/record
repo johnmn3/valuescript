@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.core/unchecked-short
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ff265c898c22e69988aadd680efe131c50604c5f358a6bba5d6059fa22e7be89 318
+module meta meta.wasm sha256:b4971ca6f72eb218ef30ae6ffafe0ada9cc6a463e619b0adc908db56774b3d7d 1024 kind=0
+module fn fn.wasm sha256:1da3237990d5ed61e4c915cf62e7ff06e7684bcfaebad8c8a5d446900b634495 2108 kind=1 arity=65
+leaf meta 0 "cohost.core/unchecked-short"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unchecked-short"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Coerce to short. Subject to rounding or truncation."
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-a0cc8beaa5e8ca2b"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.3"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-char?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x01java.lang.ClassCastException"
+leaf fn 3 "class java.lang.Character cannot be cast to class java.lang.Number"
+leaf fn 4 "cohost.adapter/ex*"
+leaf fn 5 "throw-error"
+leaf fn 6 "cohost.shim/h-char-code"
+leaf fn 7 "vs.core/num-integer?"
+leaf fn 8 "cohost.shim/RT-doubleCast"
+leaf fn 9 "cohost.shim/h-nan?"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-le"
+leaf fn 12 "cohost.shim/RT-longCast"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-add"
+inline cohost.shim/RT-uncheckedShortCast
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/unchecked-short" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

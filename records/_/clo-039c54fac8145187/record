@@ -1,0 +1,25 @@
+vs-record 1
+name clo-039c54fac8145187
+source src/java/io/StringReader.vs
+span sha256:b235cfbb41d21a3b24466941af8c5704ed9f05de6fb6e0b765e030de0a087f1e 338
+module clo-039c54fac8145187 clo-039c54fac8145187.wasm sha256:74f34bf2632ad4a726744cf4a1381e7bfc36299010fe3b1cbafd7e384459806a 996 kind=1 cid=clo-039c54fac8145187 capc=0 argc=1 arity=65
+leaf clo-039c54fac8145187 0 "\x02:vs-type"
+leaf clo-039c54fac8145187 1 "java.lang.NullPointerException"
+leaf clo-039c54fac8145187 2 "\x02:message"
+leaf clo-039c54fac8145187 3 "\x02:cause"
+leaf clo-039c54fac8145187 4 "vs.core/rt-kvmap-own"
+leaf clo-039c54fac8145187 5 "throw-error"
+leaf clo-039c54fac8145187 6 "\x02:st"
+leaf clo-039c54fac8145187 7 "\x02:s"
+leaf clo-039c54fac8145187 8 "str"
+leaf clo-039c54fac8145187 9 "\x02:pos"
+leaf clo-039c54fac8145187 10 "\x02:mark"
+leaf clo-039c54fac8145187 11 "\x02:closed"
+leaf clo-039c54fac8145187 12 "vs.core/rt-ds-lit"
+leaf clo-039c54fac8145187 13 "vs.core/rt-ds-put"
+leaf clo-039c54fac8145187 14 "vs.core/rt-kvmap-ds"
+leaf clo-039c54fac8145187 15 "atom"
+leaf clo-039c54fac8145187 16 "java.io.StringReader"
+leaf clo-039c54fac8145187 17 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

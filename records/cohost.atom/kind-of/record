@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.atom/kind-of
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:3af12a9fcad255436e34596549d72ee07f7cd40ce08f0c54b4de247ea110c1ad 98
+module meta meta.wasm sha256:075c1709657ac80d86ac939ef18c9749654688f21eb6dfc6fb04a260a0fae97b 813 kind=0
+module fn fn.wasm sha256:345abad70ed9b4ceb472d04d9df213b948e9a7198c478668645cee240b477294 566 kind=1 arity=65
+leaf meta 0 "cohost.atom/kind-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kind-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The kind an atom meta map names (:mem when none)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/kind-key"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:mem"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--3"
+type 1 [:all [t0 t1 t2] [[:Get t0 :keyword t2] [:Join t2 :keyword t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/kind-of" ["m"] [1 :let "r__gdf243914947_0" [2 :any "no-axiom vs.core/rt-get-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--get--3"] [6 :var "r__gdf243914947_0"]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

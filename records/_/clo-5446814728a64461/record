@@ -1,0 +1,10 @@
+vs-record 1
+name clo-5446814728a64461
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-5446814728a64461 clo-5446814728a64461.wasm sha256:ef10675a02d830545dc4f3614b5ac2174fe1ce3c70cf4bae132488ede3156f7b 499 kind=1 cid=clo-5446814728a64461 capc=0 argc=2 arity=66
+leaf clo-5446814728a64461 0 "format"
+leaf clo-5446814728a64461 1 "lookup-value"
+leaf clo-5446814728a64461 2 "apply"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

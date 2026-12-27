@@ -1,0 +1,6 @@
+deref
+get
+java.io.PrintWriter/guarded
+java.io.Writer/-st
+vs.interop/invoke
+vs.macros/defn-core

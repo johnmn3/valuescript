@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.sql/RETURN_GENERATED_KEYS
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:32074992ba29768d9e4a10c6ffa70c418c9ca6620b28fb6423b0a9327eb66ec9 39
+module value value.wasm sha256:eabb318365f5114c6958cd88b5b5a870232e706ef5923095a1e2061512175d2b 470 kind=2
+module meta meta.wasm sha256:1556784e5286a6122ccfafc5ca1ca53ada24a79463ed243f13e61f8f3db39b69 702 kind=0
+leaf value 0 "cohost.sql/RETURN_GENERATED_KEYS"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.sql/RETURN_GENERATED_KEYS"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01RETURN_GENERATED_KEYS"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :long
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/RETURN_GENERATED_KEYS" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

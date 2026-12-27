@@ -1,0 +1,62 @@
+vs-record 1
+name cohost.adapter/read-error
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:18a089c10cedf7f879310a06c11419e58065dbf93cc46a95ac1852588c60e2e5 776
+module meta meta.wasm sha256:8cd3d20a7baef25ed640fb88aa0366180d02bfad8e1936035181e5146f1d1576 1282 kind=0
+module fn fn.wasm sha256:490c97651aaa3bd4e55d9d01cafa162c94a9b73b332960ec022d903d1b66705f 5186 kind=1 arity=68
+leaf meta 0 "cohost.adapter/read-error"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-error"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The exception a failed read of text's nth form surfaces as: an ex-info\x0a   carrying clojure.main's read-source data (its CompilerException's),\x0a   the reader's own error as the cause. cli's report prints it as\x0a   \"Syntax error reading source at (file:line:col)\"; unwrapped, a\x0a   reader error through the seam reports as a plain execution error and\x0a   its position is lost (the host's reader error names no file here)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01e"
+leaf meta 12 "\x01text"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01path"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "some?"
+leaf fn 1 "cohost.scan/top-extents"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "\x04\x0a"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/num-quot"
+leaf fn 12 "vs.core/num-le"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "nth"
+leaf fn 16 "cohost.adapter/ex-info*"
+leaf fn 17 "lookup-value"
+leaf fn 18 "cohost.adapter/error-message"
+leaf fn 19 "\x02:clojure.error/phase"
+leaf fn 20 "\x02:read-source"
+leaf fn 21 "zipmap"
+leaf fn 22 "identity"
+leaf fn 23 "\x02:clojure.error/source"
+leaf fn 24 "assoc"
+leaf fn 25 "\x02:clojure.error/line"
+leaf fn 26 "\x02:clojure.error/column"
+leaf fn 27 "vs.core/num-lt"
+inline cohost.scan/form-start
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Assoc t4 [:key :clojure.error/column] :none t5] [:Assoc t6 [:key :clojure.error/line] :none t7] [:Counted t1] [:Join [:named {:clojure.error/phase :keyword :clojure.error/source t3}] [:named {:clojure.error/phase :keyword}] t6] [:Join t5 t4 t8] [:Join t7 t6 t4] [:Seqable t1 t9]] [:fn [[t0 t1 t2 [:or :nil t3]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/read-error" ["e" "text" "n" "path"] [1 :let "vec__0" [2 :call "cohost.scan/form-start" [3 :var "text"] [4 :var "n"]] [5 :let "line" [6 :any "no-axiom clojure.core/nth"] [7 :let "col" [8 :any "no-axiom clojure.core/nth"] [9 :call "cohost.adapter/ex-info*" [10 :call "cohost.adapter/error-message" [11 :var "e"]] [12 :let "G__0" [13 :any "op map"] [14 :let "G__0'1" [15 :if [16 :var "path"] [17 :any "no-axiom assoc"] [18 :var "G__0"]] [19 :let "G__0'2" [20 :if [21 :var "line"] [22 :any "no-axiom assoc"] [23 :var "G__0'1"]] [24 :if [25 :var "col"] [26 :any "no-axiom assoc"] [27 :var "G__0'2"]]]]] [28 :var "e"]]]]]]
+cost none :callee 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

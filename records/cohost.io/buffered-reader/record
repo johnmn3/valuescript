@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.io/buffered-reader
+source vendor/cohost/src/cohost/io.cljc
+span sha256:af160241ca3168d7f740dfeb8c16b6f7c188fcefc50b3738a39e52d4e4c032a9 140
+module meta meta.wasm sha256:aba49b2798fb9a7e88d3c8af8fd86a0818f4289adf9bf7a55a6fa8578d2f875d 726 kind=0
+module fn fn.wasm sha256:1c5df01f045bae0196fff847ac641b40bc32ca88f970483d5545a1d018768501 4605 kind=1 arity=65
+leaf meta 0 "cohost.io/buffered-reader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01buffered-reader"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.io/reader-kinds"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/prog-h-vs-type"
+leaf fn 3 "cohost.io/FileValue"
+leaf fn 4 "vs.core/prog-h-type-key"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x02:cohost.io/file"
+leaf fn 7 "cohost.io/InputStreamValue"
+leaf fn 8 "cohost.io/BufferedInputStreamValue"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "cohost.io/BufferedOutputStreamValue"
+leaf fn 11 "cohost.io/ReaderValue"
+leaf fn 12 "cohost.io/BufferedReaderValue"
+leaf fn 13 "cohost.io/WriterValue"
+leaf fn 14 "cohost.io/BufferedWriterValue"
+leaf fn 15 "cohost.io/ServerSocketValue"
+leaf fn 16 "cohost.io/SocketValue"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "vs.core/rt-get-door"
+leaf fn 19 "vs.core/prog--get--2"
+leaf fn 20 "\x02:kind"
+leaf fn 21 "contains?"
+leaf fn 22 "\x02:cohost.io/pushback-reader"
+leaf fn 23 "\x02:state"
+leaf fn 24 "cohost.io/ctors"
+leaf fn 25 "\x02:cohost.io/buffered-reader"
+leaf fn 26 "vs.core/rt-same?"
+leaf fn 27 "assoc"
+inline cohost.io/is?
+inline cohost.io/reader-value?
+inline cohost.io/state-of
+inline cohost.io/value
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get t0 [:key :cohost/kind] [:or :nil t1]] [:Get t0 [:key :cohost/kind] [:or :nil t2]] [:Get t0 [:key :kind] t3] [:Get t0 [:key :state] t4] [:Join :keyword t5 t6] [:Join :keyword t7 t8] [:Join t1 t3 t9] [:Join t10 :nil t7] [:Join t2 t3 t10] [:Join t9 :nil t5]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/buffered-reader" ["r"] [1 :if [2 :let "and__0" [3 :call "cohost.io/reader-value?" [4 :var "r"]] [5 :if [6 :var "and__0"] [7 :any "no-axiom not"] [8 :var "and__0"]]] [9 :call "cohost.io/value" [10 :const :other] [11 :call "cohost.io/state-of" [12 :var "r"]] [13 :var "r"]] [14 :var "r"]]]
+cost none :callee 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

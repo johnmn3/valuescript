@@ -1,0 +1,9 @@
+vs-record 1
+name clo-802816ece131df87
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2b58aa278a3446b6156e90716083d759548f319b1a874964ab6d166499615e8a 1235
+module clo-802816ece131df87 clo-802816ece131df87.wasm sha256:c8a4d7a651b52284c3be9cbf824b24b214c20443dae5086a74ca5cf64e21ccd8 842 kind=1 cid=clo-802816ece131df87 capc=3 argc=4 arity=71
+leaf clo-802816ece131df87 0 "cohost.core/apply"
+leaf clo-802816ece131df87 1 "vs.core/rt-vec-lit"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

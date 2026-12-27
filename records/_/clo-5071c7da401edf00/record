@@ -1,0 +1,41 @@
+vs-record 1
+name clo-5071c7da401edf00
+source src/java/lang/StringBuilder.vs
+span sha256:23559157843b8a58b6930e2ba4e0f404c736a54fcabdbc639d2579f8164a382e 582
+module clo-5071c7da401edf00 clo-5071c7da401edf00.wasm sha256:49e1c337026320ab3013ca5aa7c20c1768d5f7c69ef7daa6af32993aa151f9f2 2185 kind=1 cid=clo-5071c7da401edf00 capc=1 argc=1 arity=66
+leaf clo-5071c7da401edf00 0 "\x02:vs-type"
+leaf clo-5071c7da401edf00 1 "java.lang.NullPointerException"
+leaf clo-5071c7da401edf00 2 "\x02:message"
+leaf clo-5071c7da401edf00 3 "Cannot invoke \"String.length()\" because \"str\" is null"
+leaf clo-5071c7da401edf00 4 "\x02:cause"
+leaf clo-5071c7da401edf00 5 "vs.core/rt-kvmap-own"
+leaf clo-5071c7da401edf00 6 "throw-error"
+leaf clo-5071c7da401edf00 7 "number?"
+leaf clo-5071c7da401edf00 8 "str"
+leaf clo-5071c7da401edf00 9 "java.lang.NegativeArraySizeException"
+leaf clo-5071c7da401edf00 10 "\x02:buf"
+leaf clo-5071c7da401edf00 11 ""
+leaf clo-5071c7da401edf00 12 "atom"
+leaf clo-5071c7da401edf00 13 "\x02:id"
+leaf clo-5071c7da401edf00 14 "java.lang.StringBuilder/ids"
+leaf clo-5071c7da401edf00 15 "lookup-value"
+leaf clo-5071c7da401edf00 16 "inc"
+leaf clo-5071c7da401edf00 17 "swap!"
+leaf clo-5071c7da401edf00 18 "assoc"
+leaf clo-5071c7da401edf00 19 "string?"
+leaf clo-5071c7da401edf00 20 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-5071c7da401edf00 21 "seq"
+leaf clo-5071c7da401edf00 22 "\" is null"
+leaf clo-5071c7da401edf00 23 "map?"
+leaf clo-5071c7da401edf00 24 "get"
+leaf clo-5071c7da401edf00 25 "some?"
+leaf clo-5071c7da401edf00 26 "java.lang.CharSequence"
+leaf clo-5071c7da401edf00 27 "vs.interop/instance-of?"
+leaf clo-5071c7da401edf00 28 "toString"
+leaf clo-5071c7da401edf00 29 "vs.interop/invoke"
+leaf clo-5071c7da401edf00 30 "class "
+leaf clo-5071c7da401edf00 31 "vs.interop/class-name-of"
+leaf clo-5071c7da401edf00 32 " cannot be cast to class java.lang.String"
+leaf clo-5071c7da401edf00 33 "java.lang.ClassCastException"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.io/append-buf-in-place!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:29c3d0a36c636c0cbdfbb9459622e657bfc5158e05b85bc135602dc80aac5245 642
+module meta meta.wasm sha256:02d26c4e657f3ae7868e8a6a0d384ff318631d05af0bd14e0a670a5107cfa8f4 1182 kind=0
+module fn fn.wasm sha256:20fe03eb1d04769bac76ba87e604b9fec275d11e55869fd4246867ba0e793bda 746 kind=1 arity=67
+leaf meta 0 "cohost.io/append-buf-in-place!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01append-buf-in-place!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Grow a buffer. On the JVM a StringBuilder is mutated in place so a\x0a  tight prn loop does not swap! a new state map on every write (the\x0a  remaining F1 print-loop tax after the str-concat fix: ARM6 was ~4x\x0a  native, ~7x when compared to a single native prn). Other hosts still\x0a  swap! a chunk vector and join once at read."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01state"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01t"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.interop/java-str"
+leaf fn 1 "deref"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "update"
+leaf fn 5 "lookup-value"
+leaf fn 6 "cohost.io/text-buf-append"
+leaf fn 7 "make-fn-value"
+leaf fn 8 "swap!"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "vs.interop/java-str"]] t2]] [:fn [[[:atom t0] [:any [:no-summary "vs.interop/java-str"]] t1] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/append-buf-in-place!" ["state" "k" "t"] [1 :let "s" [2 :call "vs.interop/java-str" [3 :var "t"]] [4 :let "st" [5 :any "no-axiom deref"] [6 :let "buf" [7 :let "r__gdf398718138_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf398718138_0"]]] [13 :any "no-axiom swap!"]]]]]
+cost none :callee 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

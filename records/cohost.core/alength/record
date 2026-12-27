@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/alength
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ccf2c459f0ed5c1fba88db92879529634b96a0638a136dc1fb8c26e7da3d4bac 311
+module meta meta.wasm sha256:11ff1b20ef3475ee8835aec8e970e88fbbae91019274f6c17d4f4596f638d1ac 1027 kind=0
+module fn fn.wasm sha256:d5529895b6562fc22a4eaa2011efbd7e5a168bcf9a91936af9659dcbb00006f3 501 kind=1 arity=65
+leaf meta 0 "cohost.core/alength"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01alength"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01array"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the length of the Java array. Works on arrays of all\x0a  types."
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-c7e50176566d2dc0"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/RT-alength"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/alength" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

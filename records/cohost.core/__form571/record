@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/__form571
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:020b95cd3ed56ba90b8cab593912316a4bccc80a51385cef32ee974f5cae3bde 153
+module meta meta.wasm sha256:4dbdb9ddeae2f9f528ef60f0ef52b054afe6c79252566ea24c328a3036145232 778 kind=0
+leaf meta 0 "cohost.core/comment"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01comment"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01body"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Ignores body, yields nil"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

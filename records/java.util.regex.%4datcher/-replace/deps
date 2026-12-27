@@ -1,0 +1,7 @@
+clojure.string/replace
+clojure.string/replace-first
+get
+java.util.regex.Matcher/-fresh
+java.util.regex.Matcher/-st
+reset!
+vs.macros/defn-core

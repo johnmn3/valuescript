@@ -1,0 +1,10 @@
+clojure.java.io/cannot-open
+clojure.java.io/encoding
+clojure.java.io/file-writer
+clojure.java.io/is?
+clojure.java.io/make-output-stream
+nil?
+vs.interop/construct
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

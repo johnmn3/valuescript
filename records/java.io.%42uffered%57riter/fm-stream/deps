@@ -1,0 +1,3 @@
+vs.core/rt-stream-new
+vs.core/rt-stream-set!
+vs.macros/defn-core

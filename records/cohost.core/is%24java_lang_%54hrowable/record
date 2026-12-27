@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$java_lang_Throwable
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0245767fbc27795ee3115b6a971e9fac3bf9edcab7de1b1b2b6a83399de5ebaf 82
+module value value.wasm sha256:8d9a0c37c7c4e09e77abc1c878b08e680d17322fc786e5c08e8e87869ca39383 529 kind=2
+module meta meta.wasm sha256:622538e0620a93cf24989da0ee6291df1996b6e1adb02ef4324bccd7e7e4021c 499 kind=0
+leaf value 0 "cohost.core/is$java_lang_Throwable"
+leaf value 1 "\x01java.lang.Throwable"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$java_lang_Throwable"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$java_lang_Throwable" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

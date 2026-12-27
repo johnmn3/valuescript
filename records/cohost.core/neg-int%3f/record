@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/neg-int?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7a6a32a12f3ed1b24d68a150ef1839fa0ae4bf110bc27ee0f260942b7748da86 232
+module meta meta.wasm sha256:c30d955b635358d1a4fde2c0f7354b832bef5b2957a065f7c2a2d1906c4edad9 794 kind=0
+module fn fn.wasm sha256:7472d31c494665886667406ef4c2f899c2ee53e4d791d4a11fd3226818718052 1063 kind=1 arity=65
+leaf meta 0 "cohost.core/neg-int?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01neg-int?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x is a negative fixed precision integer"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.9"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/is$java_lang_Long"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/is$java_lang_Integer"
+leaf fn 3 "cohost.core/is$java_lang_Short"
+leaf fn 4 "cohost.core/is$java_lang_Byte"
+leaf fn 5 "cohost.core/neg?"
+inline cohost.core/int?
+type 1 [:fn [[:nil] [:or :boolean :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/neg-int?" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

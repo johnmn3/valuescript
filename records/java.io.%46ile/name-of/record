@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.File/name-of
+source src/java/io/File.vs
+span sha256:6ce1c87ca08df5cc85721cacc341b872b0e74764a48663acf6eb57081c8c287b 147
+module fn fn.wasm sha256:999445e4f87f84b39f18de872f0c6726c72e903f555ed59645b1fd5955498bbb 950 kind=1 arity=65
+leaf fn 0 "/"
+leaf fn 1 "clojure.string/last-index-of"
+leaf fn 2 "values-equal"
+leaf fn 3 ""
+leaf fn 4 "subs"
+type 1 [:fn [[:string] :string]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.File/name-of" ["p"] [1 :let "k" [2 :call "clojure.string/last-index-of" [3 :var "p"] [4 :const :other]] [5 :if [6 :any "no-axiom nil?"] [7 :var "p"] [8 :if [9 :let "and__0" [10 :any "no-axiom ="] [11 :if [12 :var "and__0"] [13 :any "no-axiom ="] [14 :var "and__0"]]] [15 :const :other] [16 :any "no-axiom subs"]]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

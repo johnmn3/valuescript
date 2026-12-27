@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.thread/q-conj
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:9886589f06db8469f7081c7f8e65295aabf0af5ab66df10bd342cc646c1dc5d9 116
+module meta meta.wasm sha256:30184ccb00e73ec9e6789906d436f5828200b0511f449d4330fb81961cb8e43e 791 kind=0
+module fn fn.wasm sha256:7bdd2f3b899260033f85451098deb00ef6b1762a829fddb92f9a6f980675e974 1324 kind=1 arity=66
+leaf meta 0 "cohost.thread/q-conj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01q-conj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "\x01item"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/queue"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:back"
+leaf fn 7 "conj"
+leaf fn 8 "assoc"
+leaf fn 9 "\x02:front"
+leaf fn 10 "empty?"
+leaf fn 11 "seq"
+leaf fn 12 "reverse"
+leaf fn 13 "list"
+leaf fn 14 "vs.core/prog-h-ac-open"
+leaf fn 15 "vs.core/prog-h-ac-last"
+inline cohost.thread/q-norm
+inline cohost.thread/queue-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Assoc t0 [:key :back] t7 t5] [:Assoc t3 [:key :back] [:any [:refused "literal"]] t4] [:Assoc t5 [:key :front] [:seq t6] t3] [:Conj t0 t1 t9] [:Conj t8 t1 t7] [:Get t0 [:key :back] t8] [:Get t0 [:key :cohost/kind] t12] [:Get t5 [:key :back] t10] [:Get t5 [:key :front] t11] [:Join [:or :nil [:seq t6]] :boolean t14] [:Join t13 t9 t2] [:Join t4 t5 t13] [:Seqable t10 t6]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/q-conj" ["q" "item"] [1 :if [2 :call "cohost.thread/queue-value?" [3 :var "q"]] [4 :call "cohost.thread/q-norm" [5 :any "no-axiom assoc"]] [6 :any "conj-receiver"]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

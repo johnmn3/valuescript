@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.scan/resolve-conditionals
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:8e656b585f8880cea2e3291a2f818dda787b5bcc9ae1fc5680921b58209e7ad3 169
+module meta meta.wasm sha256:a3f376fb2f9780a3d00e61efe8e01f024a77d3d0ddfa36644378682051c55b32 880 kind=0
+module fn fn.wasm sha256:a2949c508a6a1cd4ff2b8a3341cf8068431bbbb2ced855f28f431d09f8ab5483 540 kind=1 arity=66
+leaf meta 0 "cohost.scan/resolve-conditionals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01resolve-conditionals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "src with each reader conditional replaced by the branch ranking picks."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01src"
+leaf meta 12 "\x01ranking"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "mapv"
+leaf fn 3 "cohost.scan/resolve*"
+leaf fn 4 "first"
+inline cohost.scan/resolve-conditionals+spans
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:any :apply-unknown] t0] [:any [:no-instance :Seqable "[:tuple [:any :apply-unknown] [:vec :none]]"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/resolve-conditionals" ["src" "ranking"] [1 :any "no-axiom first"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

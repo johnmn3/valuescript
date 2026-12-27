@@ -1,0 +1,6 @@
+map?
+nil?
+string?
+vec
+vs.macros/cond-core
+vs.macros/defn-core

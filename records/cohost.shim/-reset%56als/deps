@@ -1,0 +1,6 @@
+cohost.atom/atom-value?
+cohost.atom/reset-vals-atom!
+compare-and-set!
+deref
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

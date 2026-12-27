@@ -1,0 +1,8 @@
+vs-record 1
+name clo-0eb7d2dda780b3d9
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-0eb7d2dda780b3d9 clo-0eb7d2dda780b3d9.wasm sha256:ae326aa592a55fe929aa82b4474dcbaf7236e8180f5354da82e022c9fd1df2fc 431 kind=1 cid=clo-0eb7d2dda780b3d9 capc=0 argc=0 arity=64
+leaf clo-0eb7d2dda780b3d9 0 "System/currentTimeMillis"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-1a0ca10c3c114150
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-1a0ca10c3c114150 clo-1a0ca10c3c114150.wasm sha256:cddd48761c57e6b4d60e6af81f6c0942c12ce84cd45b011e10774fb39648314f 1420 kind=1 cid=clo-1a0ca10c3c114150 capc=0 argc=1 arity=65
+leaf clo-1a0ca10c3c114150 0 "\x02:vs-type"
+leaf clo-1a0ca10c3c114150 1 "vs.core/rt-get-door"
+leaf clo-1a0ca10c3c114150 2 "vs.core/prog--get--2"
+leaf clo-1a0ca10c3c114150 3 "string?"
+leaf clo-1a0ca10c3c114150 4 "clojure.lang."
+leaf clo-1a0ca10c3c114150 5 "vs.core/char-starts-with?"
+leaf clo-1a0ca10c3c114150 6 "Exception"
+leaf clo-1a0ca10c3c114150 7 "vs.core/char-ends-with?"
+leaf clo-1a0ca10c3c114150 8 "ExceptionInfo"
+leaf clo-1a0ca10c3c114150 9 "Error"
+leaf clo-1a0ca10c3c114150 10 "symbol"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

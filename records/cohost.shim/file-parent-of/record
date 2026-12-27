@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/file-parent-of
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c00c2780374a7066ffb97f442b96b4e11fb97bca38162bfc9f2a5bc6f3d1116d 194
+module meta meta.wasm sha256:2944ff1f0bc69a4275fbd50ff32e740017bdbad5396bb298c7ead915882a9cb2 787 kind=0
+module fn fn.wasm sha256:3ee12eb24643e09afaf892f9845b29360167d8932c03a470895f7a61d94e04fe 1069 kind=1 arity=65
+leaf meta 0 "cohost.shim/file-parent-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-parent-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "\x04/"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "/"
+leaf fn 8 "vs.core/rt-text-subs3"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/file-parent-of" ["p"] [1 :let "i" [2 :loop [["i'1" [3 :op "dec" ["raw"] [4 :any "count-receiver"]]]] [5 :if [6 :any "no-axiom vs.core/num-neg?"] [7 :const -1] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :var "i'1"] [11 :recur [12 :op "dec" ["raw"] [13 :var "i'1"]]]]]] [14 :if [15 :any "no-axiom vs.core/num-neg?"] [16 :const nil] [17 :if [18 :any "no-axiom vs.core/num-zero?"] [19 :const :other] [20 :any "no-axiom vs.core/rt-text-subs3"]]]]]
+cost none :any 4
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

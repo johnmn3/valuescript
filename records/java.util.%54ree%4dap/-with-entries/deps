@@ -1,0 +1,5 @@
+atom
+vec
+vs.core/rt-kvmap-own
+vs.interop/new-object
+vs.macros/defn-core

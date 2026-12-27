@@ -1,0 +1,6 @@
+apply
+format
+java.io.PrintWriter/auto-flush
+java.io.PrintWriter/format-args
+java.io.PrintWriter/out-str
+vs.macros/defn-core

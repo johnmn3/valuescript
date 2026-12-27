@@ -1,0 +1,68 @@
+vs-record 1
+name cohost.hosts.vs/root-core-vars!
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7587d9d590928e004e532271a8159436cf5e12f23685b231c3db4e472b4c2d55 679
+module meta meta.wasm sha256:27a4fbab4bc470ca0788a53e116fb63f81ae776398dff2964ab46109104969f5 781 kind=0
+module fn fn.wasm sha256:fea84f4bc7374194b1d0a433b17a5b37090c3bad4d98b80af5db9f64fae6e02d 2788 kind=1 arity=64
+leaf meta 0 "cohost.hosts.vs/root-core-vars!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-core-vars!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.hosts.vs-core-fns/fns"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.hosts.vs/ns-fns"
+leaf fn 3 "cohost.hosts.vs/runtime-roots"
+leaf fn 4 "merge"
+leaf fn 5 "vs.core/rt-kvec?"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "seq"
+leaf fn 9 "first"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "nth"
+leaf fn 14 "\x01clojure.core"
+leaf fn 15 "symbol"
+leaf fn 16 "ns-resolve"
+leaf fn 17 "var-get"
+leaf fn 18 "constantly"
+leaf fn 19 "alter-var-root"
+leaf fn 20 "next"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "\x01*warn-on-reflection*"
+leaf fn 23 "\x01*unchecked-math*"
+leaf fn 24 "\x01*math-context*"
+leaf fn 25 "\x01*print-meta*"
+leaf fn 26 "\x01*print-length*"
+leaf fn 27 "\x01*print-level*"
+leaf fn 28 "\x01*data-readers*"
+leaf fn 29 "\x01*default-data-reader-fn*"
+leaf fn 30 "\x01*command-line-args*"
+leaf fn 31 "\x01*assert*"
+leaf fn 32 "vs.core/rt-ds-lit"
+leaf fn 33 "vs.core/rt-ds-put"
+leaf fn 34 "vs.core/rt-vec-ds"
+leaf fn 35 "vs.core/prog-h-lin-asis?"
+leaf fn 36 "clo-6624b9fcc37f0f54"
+leaf fn 37 "reduce"
+leaf fn 38 "clo-ffff032926ee6f06"
+leaf fn 39 "vs.core/prog-h-lin-seal"
+leaf fn 40 "push-thread-bindings"
+type 1 [:fn [[] [:any [:no-summary "push-thread-bindings"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/root-core-vars!" [] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

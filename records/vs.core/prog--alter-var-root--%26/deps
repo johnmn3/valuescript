@@ -1,6 +1,6 @@
+vs.core/prog-h-state-spread!
 vs.core/prog-h-var-check
 vs.core/prog-h-var-swap!
-vs.core/rt-nil
 vs.core/rt-seqat
 vs.core/rt-vcount
 vs.core/rt-vslice

@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.hosts.vs/shim-member
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:90b9c022177f3f00d25a1f1ae5969443b10d3f5f1976eb2bcf92d1e5875b2a64 1351
+module meta meta.wasm sha256:3156a450b690a5ee53cff9f8c1fd576749c12e6e12d683e12c30ec31ceb7ae8b 820 kind=0
+module fn fn.wasm sha256:5165251158aa73b1d20321af14acc2faaff4afc1fd37bb64b08db04e34f035d7 1595 kind=1 arity=67
+leaf meta 0 "cohost.hosts.vs/shim-member"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shim-member"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01obj"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01args"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "string?"
+leaf fn 4 "cohost."
+leaf fn 5 "vs.core/char-starts-with?"
+leaf fn 6 "fn?"
+leaf fn 7 "cohost.hosts.vs/shim-members"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "\x01-vs-multifn?"
+leaf fn 11 "-"
+leaf fn 12 "vs.core/rt-str2-door"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "symbol"
+leaf fn 15 "apply"
+leaf fn 16 "\x02:vs-no-field"
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :vs-type] t3]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/shim-member" ["obj" "nm" "args"] [1 :let "t" [2 :let "r__gdf137410697_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf137410697_0"]]] [8 :if [9 :let "or__0" [10 :let "and__0" [11 :any "no-axiom string?"] [12 :if [13 :var "and__0"] [14 :any "no-axiom vs.core/char-starts-with?"] [15 :var "and__0"]]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "and__0'1" [20 :any "no-axiom fn?"] [21 :if [22 :var "and__0'1"] [23 :let "p" [24 :let "c__gdf137410697_1" [25 :any "no-axiom deref"] [26 :let "k__gdf137410697_1" [27 :any "op quote"] [28 :let "r__gdf137410697_1" [29 :any "no-axiom vs.core/rt-get-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--get--2"] [33 :var "r__gdf137410697_1"]]]]] [34 :let "and__0'2" [35 :any "no-axiom fn?"] [36 :if [37 :var "and__0'2"] [38 :any "op call"] [39 :var "and__0'2"]]]] [40 :var "and__0'1"]]]]] [41 :let "f" [42 :let "c__gdf137410697_2" [43 :any "no-axiom deref"] [44 :let "k__gdf137410697_2" [45 :any "no-axiom symbol"] [46 :let "r__gdf137410697_2" [47 :any "no-axiom vs.core/rt-get-door"] [48 :if [49 :any "no-axiom vs.core/rt-same?"] [50 :any "no-axiom vs.core/prog--get--2"] [51 :var "r__gdf137410697_2"]]]]] [52 :if [53 :any "no-axiom fn?"] [54 :any "no-axiom apply"] [55 :const :other]]] [56 :const :other]]]]
+cost none :any 3
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

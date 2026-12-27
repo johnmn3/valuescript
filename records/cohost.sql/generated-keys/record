@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.sql/generated-keys
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:98a9841b989ad80dff5855e0007021f4cb9d812cd45fc0bd754250bd1c3f8ce9 77
+module meta meta.wasm sha256:b8b76318fca550cbe3a73e27b737b5a6d0727533fb0e04541eedf82567c1dcbe 729 kind=0
+module fn fn.wasm sha256:90b6d0e4aadbebbf5ce9407209dd5f5c0cda196e68745d50b76ee7832552d50d 1222 kind=1 arity=65
+leaf meta 0 "cohost.sql/generated-keys"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01generated-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stmt"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:keys"
+leaf fn 5 "seq"
+leaf fn 6 "str"
+leaf fn 7 "lookup-value"
+leaf fn 8 "first"
+leaf fn 9 "keys"
+leaf fn 10 "map"
+leaf fn 11 "vec"
+leaf fn 12 "\x02:cohost/kind"
+leaf fn 13 "\x02:cohost.sql/result-set"
+leaf fn 14 "\x02:rows"
+leaf fn 15 "\x02:cols"
+leaf fn 16 "\x02:statement"
+leaf fn 17 "\x02:i"
+leaf fn 18 "\x02:closed?"
+leaf fn 19 "\x02:was-null?"
+leaf fn 20 "zipmap"
+leaf fn 21 "atom"
+leaf fn 22 "vs.core/rt-ds-lit"
+leaf fn 23 "vs.core/rt-ds-put"
+leaf fn 24 "vs.core/rt-kvmap-ds"
+inline cohost.sql/result-set
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :state] [:atom t1]] [:Get t1 [:key :keys] [:or :nil t2]] [:Join t2 [:tuple] [:or :nil t3]] [:Seqable [:or :nil t3] t5] [:Seqable [:or :nil t4] [:tuple t6 t7]] [:Seqable t3 t4]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/generated-keys" ["stmt"] [1 :call "cohost.sql/result-set" [2 :let "or__0" [3 :let "c__gdf2005826718_0" [4 :any "no-axiom deref"] [5 :let "r__gdf2005826718_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf2005826718_0"]]]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :op "vector" []]]] [15 :var "stmt"]]]
+cost none :any 4
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

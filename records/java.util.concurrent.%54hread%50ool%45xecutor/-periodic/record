@@ -1,0 +1,48 @@
+vs-record 1
+name java.util.concurrent.ThreadPoolExecutor/-periodic
+source src/java/util/concurrent/ThreadPoolExecutor.vs
+span sha256:c6cd66bb90b98028bd65f50eaffa3db46f449b1b159543e1c5bf7a7291c2eb86 1027
+order 1
+module fn fn.wasm sha256:cf7f9f263d024de66d9d9b5da2221fcd5a1cf3d2421eb394c988eb2e24fe5ac8 2025 kind=1 arity=69
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+leaf fn 6 "\x02:state"
+leaf fn 7 "get"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:shutdown"
+leaf fn 10 "true?"
+leaf fn 11 "Task "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " rejected from "
+leaf fn 14 "toString"
+leaf fn 15 "vs.interop/invoke"
+leaf fn 16 "str"
+leaf fn 17 "java.util.concurrent.RejectedExecutionException"
+leaf fn 18 "\x02:status"
+leaf fn 19 "\x02:value"
+leaf fn 20 "\x02:error"
+leaf fn 21 "\x02:task"
+leaf fn 22 "\x02:new"
+leaf fn 23 "zipmap"
+leaf fn 24 "java.util.concurrent.FutureTask/-future"
+leaf fn 25 "identity"
+leaf fn 26 "clo-0e49b3bb37bd3941"
+leaf fn 27 "vector"
+leaf fn 28 "clo-355c08c4a9d9c2e5"
+leaf fn 29 "clo-813d10a12bfb1133"
+leaf fn 30 "vs.core/prog-h-state-swap-plain2"
+leaf fn 31 "\x02:worker"
+leaf fn 32 "clo-fcaf4c4ade9a0f50"
+leaf fn 33 "thread-future"
+leaf fn 34 "reset!"
+leaf fn 35 "java.util.concurrent.ThreadPoolExecutor/-track!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :sub t3 [:any [:no-summary "System/nanoTime"]] t5] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :state] [:atom t6]] [:Get [:or :nil t0] [:key :state] [:atom t8]] [:Get [:or :nil t0] [:key :vs-type] t10] [:Get t6 [:key :shutdown] t7] [:Get t8 [:key :shutdown] t9] [:Join t5 t3 t11]] [:fn [[[:or :nil t0] [:or :nil [:fn [[] t1]]] t2 t3 [:or :nil t4]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.ThreadPoolExecutor/-periodic" ["this" "task" "initial" "period" "rate?"] [1 :any "op do"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

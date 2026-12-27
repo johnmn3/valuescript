@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$clojure_lang_IDrop
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3c8c2990244dd347f00f71dcfa7da49440e6dfd357ba1c7296a501c43e01fff5 80
+module value value.wasm sha256:3d3454e19c76a0218148e06a0ee11d803031babea7913d115d33065bf01e4d14 527 kind=2
+module meta meta.wasm sha256:e50349b139b77264ce903efdfd83efd76f2b37b84e21ed64b84da4bc5747b1eb 498 kind=0
+leaf value 0 "cohost.core/is$clojure_lang_IDrop"
+leaf value 1 "\x01clojure.lang.IDrop"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$clojure_lang_IDrop"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$clojure_lang_IDrop" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

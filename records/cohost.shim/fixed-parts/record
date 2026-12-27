@@ -1,0 +1,54 @@
+vs-record 1
+name cohost.shim/fixed-parts
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7c4323bdbc5ed3278430ce1c9944d78cb49d5479294fc4f274536ebb74a095e8 470
+module meta meta.wasm sha256:18bff667f7b2bb8e66deb2c7c94d873af83c729ce1553704af53313776879e23 918 kind=0
+module fn fn.wasm sha256:a6e7177f31e5f353af9d781ebc371cf2b0bbc87f2e77b76b362ff5ce246d82b1 3478 kind=1 arity=67
+leaf meta 0 "cohost.shim/fixed-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fixed-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[integer-digits fraction-digits] of 0.ds * 10^exp with p fraction digits"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01exp"
+leaf meta 13 "\x01p"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 ""
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "0"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-text-subs3"
+leaf fn 7 "str"
+leaf fn 8 "lookup-value"
+leaf fn 9 "repeat"
+leaf fn 10 "apply"
+leaf fn 11 "vs.core/rt-str2-door"
+leaf fn 12 "vs.core/rt-same?"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "vs.core/rt-str2-door-l"
+leaf fn 15 "vs.core/rt-text-subs2"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "vs.core/num-ge"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.core/num-gt"
+inline cohost.shim/zeros
+type 1 [:all [t0 t1] [[:Arith :sub t1 :long :long] [:Counted t0]] [:fn [[t0 t1 :long] [:tuple [:any [:no-summary "vs.core/rt-text-subs3"]] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/fixed-parts" ["ds" "exp" "p"] [1 :let "ip" [2 :if [3 :let "or__0" [4 :any "no-axiom vs.core/num-equals"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom vs.core/num-le"]]] [9 :const :other] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :any "no-axiom vs.core/rt-text-subs3"] [13 :let "a__sdf820870370_0" [14 :var "ds"] [15 :let "b__sdf820870370_0" [16 :call "cohost.shim/zeros" [17 :op "-" ["box" "box"] [18 :var "exp"] [19 :any "count-receiver"]]] [20 :any "str of other than a text and a raw number"]]]]] [21 :let "fs" [22 :if [23 :any "no-axiom vs.core/num-equals"] [24 :const :other] [25 :if [26 :any "no-axiom vs.core/num-le"] [27 :let "a__sdf820870370_1" [28 :call "cohost.shim/zeros" [29 :op "-" ["box"] [30 :var "exp"]]] [31 :let "b__sdf820870370_1" [32 :var "ds"] [33 :any "str of other than a text and a raw number"]]] [34 :if [35 :op ">" ["raw" "raw"] [36 :any "count-receiver"] [37 :var "exp"]] [38 :any "no-axiom vs.core/rt-text-subs2"] [39 :const :other]]]] [40 :any "vector-items"]]]]
+cost none :any 4
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

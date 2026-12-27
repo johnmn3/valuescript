@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.atom/validate!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:4fc0857ac5b93a3d43dee0ad5d5b7955c6fe2daf8c67c6880561355da404df7a 158
+module meta meta.wasm sha256:7df65628d8bfff5887a6182d66f168729529297097bd530dcbe176ef0cc9d0df 798 kind=0
+module fn fn.wasm sha256:a6a3c8c35ecf3583558ac8ace0fd979482c022d76aa6c8e20349cfd817a7f8da 877 kind=1 arity=66
+leaf meta 0 "cohost.atom/validate!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01validate!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01validator"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.IllegalStateException"
+leaf fn 1 "Invalid reference state"
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/validate!" ["validator" "v"] [1 :if [2 :let "and__0" [3 :var "validator"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :any "op throw"] [9 :const nil]]]
+cost none :any 6
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

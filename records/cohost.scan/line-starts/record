@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.scan/line-starts
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:3c76931e59793310e956fb60aed22351387437cecb6bb7c64d3a1bec98b0a5c0 170
+module meta meta.wasm sha256:7cc2c28c037cd7c099d679c654bbb626f0e65f2e53649db7bd9074819cc43427 784 kind=0
+module fn fn.wasm sha256:c106cbd25c868e4f0ebdbe6052c065e1b1d79827c6492eb6080d48ee070ba664 1091 kind=1 arity=65
+leaf meta 0 "cohost.scan/line-starts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-starts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01text"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "\x04\x0a"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "conj"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:vec :long]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/line-starts" ["text"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i" [4 :const 0]] ["out" [5 :any "vector-items"]]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :var "out"] [9 :recur [10 :op "inc" ["raw"] [11 :var "i"]] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :op "conj" ["any" "box"] [15 :var "out"] [16 :op "inc" ["box"] [17 :var "i"]]] [18 :var "out"]]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

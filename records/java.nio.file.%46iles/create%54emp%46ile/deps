@@ -1,0 +1,11 @@
+<
+=
+inc
+java.io.File/-hwrite
+java.nio.file.Files/fail
+java.nio.file.Files/temp-path
+java.nio.file.Path/-make
+nil?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

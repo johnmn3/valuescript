@@ -1,0 +1,29 @@
+vs-record 1
+name java.lang.StringBuilder/set-length!
+source src/java/lang/StringBuilder.vs
+span sha256:42e11c73ec5fe9085a9048ef54d10ce1d2de56290436a635e4ea7a92deef95b0 298
+module fn fn.wasm sha256:e3d0ebf7b0200a7b435a3740aad4f67d81f5bb28caa798d959fe939e0012ba61 1116 kind=1 arity=66
+leaf fn 0 "\x02:buf"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "count"
+leaf fn 4 "String index out of range: "
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "subs"
+leaf fn 13 "reset!"
+leaf fn 14 "lookup-value"
+leaf fn 15 "char"
+leaf fn 16 "repeat"
+leaf fn 17 "apply"
+type 1 [:all [t0] [[:Get t0 [:key :buf] [:atom :string]] [:Get t0 [:key :buf] [:atom [:any :apply-unknown]]]] [:fn [[t0 :string] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.lang.StringBuilder/set-length!" ["sb" "len"] [1 :let "c" [2 :call "java.lang.StringBuilder/content" [3 :var "sb"]] [4 :let "n" [5 :any "no-axiom count"] [6 :any "op do"]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

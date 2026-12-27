@@ -1,0 +1,21 @@
+vs-record 1
+name java.util.TreeMap/-with-entries
+source src/java/util/TreeMap.vs
+span sha256:907c4fe0dc501cf23b3b33a132538b574d4a27b9bd98031c3922a65120979cc3 195
+module fn fn.wasm sha256:83f83e5ecdb05766707af9b218098b0e253bc76960cb4195e2ffe86dcfef83b1 647 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "\x02:sorted"
+leaf fn 2 "\x02:cmp"
+leaf fn 3 "\x02:es"
+leaf fn 4 "vec"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "atom"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.util.TreeMap"
+leaf fn 9 "assoc"
+type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.TreeMap/-with-entries" ["cmp" "es"] [1 :call "vs.interop/new-object" [2 :const :other] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

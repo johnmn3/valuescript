@@ -1,0 +1,12 @@
+vs-record 1
+name clo-36501ef371973a89
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:2e9ecd79d1c74399cd540e328bf93680580000351135b9084f5d0dfbb7e65597 580
+module clo-36501ef371973a89 clo-36501ef371973a89.wasm sha256:85061689af5bc520738301db3256f234f6754d7b2da2bf41e2d8a9c260fe2efe 558 kind=1 cid=clo-36501ef371973a89 capc=1 argc=0 arity=65
+leaf clo-36501ef371973a89 0 "update"
+leaf clo-36501ef371973a89 1 "lookup-value"
+leaf clo-36501ef371973a89 2 "\x02:count"
+leaf clo-36501ef371973a89 3 "vs.core/num-inc"
+leaf clo-36501ef371973a89 4 "vs.core/prog-h-state-swap-plain4"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

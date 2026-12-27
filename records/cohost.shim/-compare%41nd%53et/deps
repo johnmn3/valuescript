@@ -1,0 +1,5 @@
+cohost.atom/atom-value?
+cohost.atom/compare-and-set-atom!
+cohost.shim/host-compare-and-set
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

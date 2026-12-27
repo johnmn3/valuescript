@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/is$java_net_URI
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:dccca574a2e4b6263ef7465dcbbc829ce23b5e550abee740aedb3d92761d6c9f 68
+module value value.wasm sha256:dcfd391d7fcbea9a8b348a22c9d86cfa2194c9c866454fe58ffe6d05ebf3ea3c 515 kind=2
+module meta meta.wasm sha256:44f81adefc82e346cffb289b9e41e68eeb3dc524a361dd7ca8182f335cf9fddb 492 kind=0
+leaf value 0 "cohost.core/is$java_net_URI"
+leaf value 1 "\x01java.net.URI"
+leaf value 2 "cohost.shim/instance-fn"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/is$java_net_URI"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/is$java_net_URI" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

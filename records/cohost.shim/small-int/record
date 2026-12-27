@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.shim/small-int
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:85a090a90c82d95df727feb9f14a1e8533d1a2558d1d90e27517be336241a498 185
+module meta meta.wasm sha256:25e808f0fc3b9b407cd55fde0e36661c2731c0262498ac6c0289339eafb9691f 777 kind=0
+module fn fn.wasm sha256:3ebdc1ccfeefb41ada2e53f032aa59e803c35ecb1176b49d8ad30e5e2af1abe0 947 kind=1 arity=65
+leaf meta 0 "cohost.shim/small-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01small-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "-"
+leaf fn 1 "vs.core/rt-text-subs3"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "+"
+leaf fn 4 "set"
+leaf fn 5 "contains?"
+leaf fn 6 "vs.core/rt-text-subs2"
+leaf fn 7 "clo-f8accc28556ead3a"
+leaf fn 8 "reduce"
+leaf fn 9 "vs.core/num-mul"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/small-int" ["t"] [1 :let "neg" [2 :any "no-axiom vs.core/num-equals"] [3 :let "t'1" [4 :if [5 :any "no-axiom contains?"] [6 :any "no-axiom vs.core/rt-text-subs2"] [7 :var "t"]] [8 :op "*" ["raw" "raw"] [9 :if [10 :var "neg"] [11 :const -1] [12 :const 1]] [13 :any "no-axiom reduce"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

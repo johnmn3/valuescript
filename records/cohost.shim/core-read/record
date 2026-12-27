@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/core-read
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:09ca062923fb1161da066514b837d07990d4e632c664fa1e523717f6c029580a 48
+module value value.wasm sha256:e8080a8c15c273769263457299526571dd24bb2217e30f29e0deb7f4ecbb0334 556 kind=2
+module meta meta.wasm sha256:5b27ddc2e5ce812540b288d9f19eb1fc089c253f96ffc1f7e79b20a208ac0a79 486 kind=0
+leaf value 0 "cohost.shim/core-read"
+leaf value 1 "cohost.shim/layer-read"
+leaf value 2 "make-fn-value"
+leaf value 3 "\x01read"
+leaf value 4 "cohost.shim/read-dispatch"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/core-read"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[] [:any :call-any]] [[[:any :call-any]] [:any :call-any]] [[t0 [:any :call-any]] [:any [:arity "local" 2]]] [[[:any :call-any] t1 t2] [:any [:arity "local" 3]]] [[[:any :call-any] t3 t4 t5] [:any [:arity "local" 4]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-read" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

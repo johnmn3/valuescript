@@ -1,0 +1,54 @@
+vs-record 1
+name cohost.io/unconnected-socket
+source vendor/cohost/src/cohost/io.cljc
+span sha256:013b850d4c4206d5a29c590e5f8eeab934ffc7aee17e9d5a66ad95fea6497375 273
+module meta meta.wasm sha256:530a08a98df878a4925507dd92f67314f79de4f790b564798207aa709d7cc609 875 kind=0
+module fn fn.wasm sha256:016569b5671bec92415871f83a05eb5b18b7e4b2b1848a53233f6763db2d63a7 1153 kind=1 arity=64
+leaf meta 0 "cohost.io/unconnected-socket"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unconnected-socket"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A Socket value with no connection: its pipes are born closed, so\x0a   reads see EOF and writes refuse as closed."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:bytes"
+leaf fn 1 "\x02:closed?"
+leaf fn 2 "zipmap"
+leaf fn 3 "atom"
+leaf fn 4 "vs.core/rt-win-open"
+leaf fn 5 "vs.core/rt-win-q1"
+leaf fn 6 "vs.core/rt-win-q2"
+leaf fn 7 "assoc"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 10 "\x02:cohost.io/socket"
+leaf fn 11 "\x02:in-pipe"
+leaf fn 12 "\x02:out-pipe"
+leaf fn 13 "\x02:port"
+leaf fn 14 "\x02:local-port"
+leaf fn 15 "cohost.io/ephemeral-port"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "swap!"
+leaf fn 18 "\x02:in"
+leaf fn 19 "\x02:out"
+leaf fn 20 "vs.core/rt-ds-lit"
+leaf fn 21 "vs.core/rt-ds-put"
+leaf fn 22 "vs.core/rt-kvmap-ds"
+leaf fn 23 "cohost.io/value"
+inline cohost.io/pipe
+inline cohost.io/socket-over
+type 1 [:fn [[] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/unconnected-socket" [] [1 :let "p1" [2 :call "cohost.io/pipe"] [3 :let "p2" [4 :call "cohost.io/pipe"] [5 :any "op do"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

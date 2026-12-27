@@ -1,0 +1,18 @@
+vs-record 1
+name clo-08c63389e1b97829
+source src/java/util/StringJoiner.vs
+span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
+module clo-08c63389e1b97829 clo-08c63389e1b97829.wasm sha256:78c5b372f17d51b74b2c25b67290020d10ebb5d49fd1659c0e668323d504a88f 950 kind=1 cid=clo-08c63389e1b97829 capc=0 argc=2 arity=66
+leaf clo-08c63389e1b97829 0 "\x02:vs-type"
+leaf clo-08c63389e1b97829 1 "java.lang.NullPointerException"
+leaf clo-08c63389e1b97829 2 "\x02:message"
+leaf clo-08c63389e1b97829 3 "The empty value must not be null"
+leaf clo-08c63389e1b97829 4 "\x02:cause"
+leaf clo-08c63389e1b97829 5 "vs.core/rt-kvmap-own"
+leaf clo-08c63389e1b97829 6 "throw-error"
+leaf clo-08c63389e1b97829 7 "\x02:state"
+leaf clo-08c63389e1b97829 8 "get"
+leaf clo-08c63389e1b97829 9 "clo-45b785d889fa61a6"
+leaf clo-08c63389e1b97829 10 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

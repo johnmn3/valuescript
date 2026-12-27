@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/__form577
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8aa40a9c0e81064487cb9649cbd737a6f206eeda0be84830e3faab2bf91e0615 742
+module meta meta.wasm sha256:e584b1068d4cb9609ef4f9ceaa88b98e3f381de1379e536a61ba584020714205 954 kind=0
+leaf meta 0 "cohost.core/assert"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01assert"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01message"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Evaluates expression x and throws an AssertionError with optional\x0a  message if x does not evaluate to logical true.\x0a\x0a  Assertion checks are omitted from compiled code if '*assert*' is\x0a  false."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

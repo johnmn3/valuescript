@@ -1,0 +1,15 @@
+<
+>
+apply
+char
+count
+java.io.Writer/-jstr
+java.io.Writer/-write-str
+number?
+seq
+str
+subvec
+vec
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,77 @@
+vs-record 1
+name cohost.io/flush-writer!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:969d05e5faf7f457a00da59c65b54a9d30783bfdedf8dec67fa7fec79f26696d 577
+module meta meta.wasm sha256:3a7986322715f5c5eef83e7e427f837607bbdb0cdb5fe2ef9259b54d794c3b97 722 kind=0
+module fn fn.wasm sha256:8a8f73fedb6f8943cda227f87789843c8128e298654629d6046a778ee566ef1b 5406 kind=1 arity=65
+leaf meta 0 "cohost.io/flush-writer!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flush-writer!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:cohost.io/sink"
+leaf fn 5 "\x02:cohost/kind"
+leaf fn 6 "identical?"
+leaf fn 7 "\x02:buf"
+leaf fn 8 ""
+leaf fn 9 "string?"
+leaf fn 10 "sequential?"
+leaf fn 11 "vs.interop/java-str"
+leaf fn 12 "lookup-value"
+leaf fn 13 "apply"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "assoc"
+leaf fn 20 "cohost.io/new-text-buf"
+leaf fn 21 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 22 "\x02:sink"
+leaf fn 23 "\x02:file"
+leaf fn 24 "\x02:text"
+leaf fn 25 "\x02:path"
+leaf fn 26 "cohost.adapter/installed"
+leaf fn 27 "\x02:spit"
+leaf fn 28 "\x02:cohost.adapter/absent"
+leaf fn 29 "vs.core/prog--get--3"
+leaf fn 30 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 31 "vs.core/rt-kvmap-own"
+leaf fn 32 "ex-info"
+leaf fn 33 "throw-error"
+leaf fn 34 "contains?"
+leaf fn 35 "cohost: adapter provides no "
+leaf fn 36 "vs.core/rt-str2-door"
+leaf fn 37 "vs.core/prog--str--2"
+leaf fn 38 "\x02:capability"
+leaf fn 39 "\x02:out"
+leaf fn 40 "\x02:bytes"
+leaf fn 41 "cohost.io/utf8-decode"
+leaf fn 42 "\x02:handle"
+leaf fn 43 "\x02:io-handles"
+leaf fn 44 "\x02:flush!"
+inline cohost.adapter/io-flush!
+inline cohost.io/flush-output!
+inline cohost.io/state-of
+inline cohost.io/string-builder-under
+inline cohost.io/text-buf-str
+inline cohost.io/write-file-text!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t1] [:Get t0 [:key :cohost/kind] t13] [:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :buf] [:or :nil t3]] [:Get t2 [:key :file] t5] [:Get t2 [:key :handle] [:fn [[] t7]]] [:Get t2 [:key :out] t8] [:Get t2 [:key :sink] [:fn [[[:any :apply-unknown]] t11]]] [:Get t2 [:key :text] [:or :nil t12]] [:Get t4 [:key :bytes] t1] [:Get t4 [:key :file] [:or :nil t6]] [:Get t5 [:key :path] t9] [:Get t6 [:key :path] t10] [:Get t8 [:key :state] [:atom t4]] [:Join t11 :nil t14]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/flush-writer!" ["w"] [1 :if [2 :call "cohost.io/string-builder-under" [3 :var "w"]] [4 :const nil] [5 :let "st" [6 :any "no-axiom deref"] [7 :any "op do"]]]]
+cost none :any 6
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

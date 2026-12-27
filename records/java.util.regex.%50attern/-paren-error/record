@@ -1,0 +1,47 @@
+vs-record 1
+name java.util.regex.Pattern/-paren-error
+source src/java/util/regex/Pattern.vs
+span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
+order 2
+module fn fn.wasm sha256:555fab6e805d3764bf680356aebf466476324c22aeb0b6bdd6a1b3f89a784bc4 4027 kind=1 arity=65
+leaf fn 0 "count"
+leaf fn 1 "vs.core/rt-var-of"
+leaf fn 2 "deref"
+leaf fn 3 "java.util.regex.Pattern/count__zhcap"
+leaf fn 4 "lookup-value"
+leaf fn 5 "identical?"
+leaf fn 6 "filter"
+leaf fn 7 "java.util.regex.Pattern/filter__zhcap"
+leaf fn 8 "range"
+leaf fn 9 "\x02:vs.fold/none"
+leaf fn 10 "clo-e12361f4d9a5ae30"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/prog-h-c9-site-e"
+leaf fn 13 "\x02:vs.fold/rerun"
+leaf fn 14 "clo-3309ba2fa3e0bb54"
+leaf fn 15 "identity"
+leaf fn 16 "clo-1190420136125123"
+leaf fn 17 "vs.core/prog-h-worker?"
+leaf fn 18 "vs.core/prog--available-processors--0"
+leaf fn 19 "vs.core/prog-h-fold-counted?"
+leaf fn 20 "less-than"
+leaf fn 21 "clo-9454ae6e8682ecc0"
+leaf fn 22 "clo-9778535bf6a85642"
+leaf fn 23 "quot"
+leaf fn 24 "vs.core/split"
+leaf fn 25 "vs.core/prog-h-fold-site"
+leaf fn 26 "clo-6b7bfc732a7adc90"
+leaf fn 27 "clo-4edd3f8eeefe24af"
+leaf fn 28 "clo-f995f4713a27cb41"
+leaf fn 29 "clo-be64c490ccfcae24"
+leaf fn 30 "clo-459554bf07ce13a6"
+leaf fn 31 "clo-8a3cb02acea16e03"
+leaf fn 32 "clo-9b601237a9af9c2c"
+leaf fn 33 "Unclosed group"
+leaf fn 34 "Unmatched closing ')'"
+type 1 [:fn [[:string] :string]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.regex.Pattern/-paren-error" ["src"] [1 :let "opens" [2 :if [3 :if [4 :op "identical?" ["any" "any"] [5 :any "no-axiom clojure.core/deref"] [6 :any "op var"]] [7 :op "identical?" ["any" "any"] [8 :any "no-axiom clojure.core/deref"] [9 :any "op var"]] [10 :const :other]] [11 :let "b--vs-c9" [12 :any "no-axiom range"] [13 :let "r--vs-c9" [14 :any "no-axiom vs.core/prog-h-c9-site-e"] [15 :if [16 :op "identical?" ["any" "any"] [17 :var "r--vs-c9"] [18 :const :other]] [19 :let "par__f3" [20 :fn []] [21 :let "par__i3" [22 :const 0] [23 :let "par__s3" [24 :var "b--vs-c9"] [25 :let "par__q3" [26 :fn []] [27 :if [28 :if [29 :any "no-axiom vs.core/prog-h-worker?"] [30 :const nil] [31 :if [32 :any "no-axiom <"] [33 :const nil] [34 :if [35 :any "no-axiom vs.core/prog-h-fold-counted?"] [36 :any "no-axiom <"] [37 :const nil]]]] [38 :any "no-axiom vs.core/prog-h-fold-site"] [39 :any "op call"]]]]]] [40 :var "r--vs-c9"]]]] [41 :any "op call"]] [42 :let "closes" [43 :if [44 :if [45 :op "identical?" ["any" "any"] [46 :any "no-axiom clojure.core/deref"] [47 :any "op var"]] [48 :op "identical?" ["any" "any"] [49 :any "no-axiom clojure.core/deref"] [50 :any "op var"]] [51 :const :other]] [52 :let "b--vs-c9'1" [53 :any "no-axiom range"] [54 :let "r--vs-c9'1" [55 :any "no-axiom vs.core/prog-h-c9-site-e"] [56 :if [57 :op "identical?" ["any" "any"] [58 :var "r--vs-c9'1"] [59 :const :other]] [60 :let "par__f7" [61 :fn []] [62 :let "par__i7" [63 :const 0] [64 :let "par__s7" [65 :var "b--vs-c9'1"] [66 :let "par__q7" [67 :fn []] [68 :if [69 :if [70 :any "no-axiom vs.core/prog-h-worker?"] [71 :const nil] [72 :if [73 :any "no-axiom <"] [74 :const nil] [75 :if [76 :any "no-axiom vs.core/prog-h-fold-counted?"] [77 :any "no-axiom <"] [78 :const nil]]]] [79 :any "no-axiom vs.core/prog-h-fold-site"] [80 :any "op call"]]]]]] [81 :var "r--vs-c9'1"]]]] [82 :any "op call"]] [83 :if [84 :any "no-axiom >"] [85 :const :other] [86 :const :other]]]]]
+cost none :any 5
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

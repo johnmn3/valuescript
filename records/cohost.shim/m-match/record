@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/m-match
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9d86600984b68d3535783bb56bb5b478b376f3358e030e93ace2772dce465be0 114
+module meta meta.wasm sha256:1d3d517d7ef3613f690fee1322315f2fba5f3043bc813c09ab29e19a9f69dc56 774 kind=0
+module fn fn.wasm sha256:302be400ff417c6b355269782f6dc4e0a907213bc6aebcaaa033e35bcef2b162 792 kind=1 arity=65
+leaf meta 0 "cohost.shim/m-match"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-match"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mt"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:m"
+leaf fn 5 "\x01java.lang.IllegalStateException"
+leaf fn 6 "No match found"
+leaf fn 7 "cohost.adapter/ex*"
+leaf fn 8 "throw-error"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :m] [:or :nil t1]]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/m-match" ["mt"] [1 :let "or__0" [2 :let "c__gdf1355436302_0" [3 :any "no-axiom deref"] [4 :let "r__gdf1355436302_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1355436302_0"]]]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "op throw"]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

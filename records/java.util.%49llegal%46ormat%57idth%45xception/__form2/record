@@ -1,0 +1,22 @@
+vs-record 1
+name java.util.IllegalFormatWidthException/__form2
+source src/java/util/IllegalFormatWidthException.vs
+span sha256:4073d3841af3bbcb3e36c70c7313b167ede25d8dd57287792951aef0aad44808 205
+module meta meta.wasm sha256:21bf4377ee8bf498328b7015f211948ac180197ddb17d36b3f456e9697cf9804 883 kind=0
+leaf meta 0 "java.util.IllegalFormatWidthException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.IllegalFormatException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-3bca88c2f47fc859"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getWidth"
+leaf meta 8 "clo-0d8d990d7e1ca365"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.core/rt-ds-lit"
+leaf meta 11 "vs.core/rt-ds-put"
+leaf meta 12 "vs.core/rt-kvmap-ds"
+leaf meta 13 "vs.interop/register-class!"
+inline java.util.IllegalFormatWidthException/-new
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.atom/alter-meta-atom
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:1cbc89c214c51332960c0fae935c7c9c407a744fa79f40987507a2935598f7b2 86
+module meta meta.wasm sha256:ee4ff12886036e363c64ff4a5580788e676af5c50a859c9d00882f3fb09e4e5d 757 kind=0
+module fn fn.wasm sha256:e9006a39c02016cadb73df7a1684f28e826312fde12dbdbad48a4b6b4c8fc162 708 kind=1 arity=67
+leaf meta 0 "cohost.atom/alter-meta-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01alter-meta-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01args"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:meta"
+leaf fn 5 "apply"
+leaf fn 6 "cohost.atom/apply-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Assoc t3 [:key :gate] :keyword t3] [:Get t0 [:key :state] [:atom t14]] [:Get t0 [:key :state] [:atom t18]] [:Get t0 [:key :state] [:atom t21]] [:Get t0 [:key :state] [:atom t23]] [:Get t0 [:key :state] [:atom t3]] [:Get t0 [:key :state] [:atom t8]] [:Get t10 [:key :eve] [:atom t11]] [:Get t10 [:key :fresh] [:or :nil t13]] [:Get t10 [:key :gate] t17] [:Get t10 [:key :root] t25] [:Get t10 [:key :validator] [:or :nil t26]] [:Get t14 [:key :gate] t15] [:Get t18 [:key :kind] t19] [:Get t18 [:key :meta] t4] [:Get t21 [:key :meta] t22] [:Get t23 [:key :meta] t6] [:Get t3 [:key :gate] t16] [:Get t3 [:key :readers] t24] [:Get t4 :keyword t5] [:Get t6 [:key :eve/conveys] t7] [:Get t8 [:key :eve] t9] [:Get t8 [:key :frame] [:or :nil t12]] [:Get t8 [:key :kind] t20] [:Join t13 :boolean t27] [:Join t14 t31 t10] [:Join t19 :keyword t29] [:Join t20 :keyword t30] [:Join t25 t11 :nil] [:Join t28 t14 t31] [:Join t3 :keyword t28]] [:fn [[t0 t1 t2] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/alter-meta-atom" ["a" "f" "args"] [1 :call "cohost.atom/apply-meta!" [2 :var "a"] [3 :any "no-axiom apply"]]]
+cost none :any 3
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

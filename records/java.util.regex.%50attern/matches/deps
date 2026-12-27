@@ -1,0 +1,5 @@
+java.util.regex.Pattern/compile
+nil?
+not
+re-matches
+vs.macros/defn-core

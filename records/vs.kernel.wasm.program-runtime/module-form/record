@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/module-form
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:699bffc4278449f51181c86d1aa531d2ce1b3f81acffb509a3273e1c4a6db2b7 200619
-module kcontext context sha256:699bffc4278449f51181c86d1aa531d2ce1b3f81acffb509a3273e1c4a6db2b7 200619
-port sha256:017222de279deb9b877c2684770edf54eac897cb82451bca0c81cbb6dee1302f
+span sha256:0805b74dfcaa5ede5029b126a3e47575f676b7da68b2dd5e776df5276472f70e 200104
+module kcontext context sha256:0805b74dfcaa5ede5029b126a3e47575f676b7da68b2dd5e776df5276472f70e 200104
+port sha256:5ff08bd1da9f5bf455bf9d9da09b3c622caa8ddd2ab9fc8d6ee799eb97a46c67
 link kernel-context   # the module items every defn body of this port is written against
 link ground u.f0 vs.analyzer/js-obj mobj0  # Act 1 closing batch class 2 (2026-09-12): the analyzer's opts record + host-nil ctors
 link ground u.f0 vs.analyzer/host-js-obj nil0
@@ -525,4 +525,4 @@ link leg u.d6 6 direct
 link leg u.d7 7 direct
 link leg u.d8 8 direct
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

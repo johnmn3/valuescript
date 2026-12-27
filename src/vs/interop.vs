@@ -40,6 +40,9 @@
 ;; only place a class's supers or methods change
 (def -chains (atom {}))
 (def -methods (atom {}))
+;; a class's linearization as a set, for subclass? (and so every instance? of a class): computed once per class, emptied
+;; with -chains
+(def -isa (atom {}))
 ;; THE CALL CACHE (lane D2, 2026-11-23): {class {method {argument-count fn}}}, a registered method's fn once a call of
 ;; that count has run through -call-method (its arity proven) — read by `invoke`'s fixed arities with three map reads
 ;; and called with the arguments as they came: no "<class>#<method>" key string, no argument vector, no apply. Before
@@ -71,6 +74,7 @@ L.Keyword J.Object L.IFn,J.Comparable,L.Named,I.Serializable,L.IHashEq
 L.Symbol L.AFn L.IObj,J.Comparable,L.Named,I.Serializable,L.IHashEq
 L.AFn J.Object L.IFn
 L.AFunction L.AFn L.IObj,U.Comparator,L.Fn,I.Serializable
+L.MultiFn L.AFn -
 L.Obj J.Object L.IObj,I.Serializable
 L.ASeq L.Obj L.ISeq,L.Sequential,U.List,I.Serializable,L.IHashEq
 L.APersistentVector L.AFn L.IPersistentVector,J.Iterable,U.List,U.RandomAccess,J.Comparable,I.Serializable,L.IHashEq
@@ -236,6 +240,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
                              :methods (merge (get old :methods) (get info :methods))
                              :interfaces (vec (distinct (concat (get old :interfaces) (get info :interfaces))))))))))
   (reset! -chains {})
+  (reset! -isa {})
   (reset! -methods {})
   (reset! -calls {})
   {:vs-type "java.lang.Class" :name fqcn})
@@ -289,9 +294,14 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     ;; a sorted map is asked nothing, as core.vs prog-h-vs-type asks it nothing: its lookup is a tree search, its
     ;; comparator comparing :vs-type with the keys. MEASURED before (2026-12-03, pair 752a4d890aa451ea):
     ;; (instance? Exception (sorted-map-by > 1 :a)) threw "class clojure.lang.Keyword cannot be cast to class
-    ;; java.lang.Number"; Clojure 1.12.0 answers false
+    ;; java.lang.Number"; Clojure 1.12.0 answers false. Its sortedness is the kernel's mark (vs.core/rt-sorted?), never
+    ;; `sorted?`: a record (typed kind 1, so not -typed-host?, above) is a map, and sorted? of it asks prog-h-implements?,
+    ;; whose " vs-implements?" hook asks this fn again. MEASURED before (K6, dev image 0c99f405cbacf26c-608b17a6a1adb8e4,
+    ;; scratchpad rec5, vs_trap backtrace): a macro answering `(->R 1 2)` recursed class-name-of -> sorted? ->
+    ;; prog-h-implements? -> the hook -> class-name-of until the stack ran out (`unreachable`, no E row); usermanager's
+    ;; `vs run` trapped so at usermanager.main/my-handler, compojure's GET building a clout CompiledRoute
     (map? x)
-    (if (sorted? x)
+    (if (vs.core/rt-sorted? x)
       "clojure.lang.PersistentTreeMap"
       (let [t (vs.core/-c2-get3 x :vs-type nil)]
         (cond
@@ -315,7 +325,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/rt-map-entry? x) "clojure.lang.MapEntry"  ; UP1 finish unit 12
     (vector? x) "clojure.lang.PersistentVector"
     (set? x)
-    (if (sorted? x)
+    (if (vs.core/rt-sorted? x)   ; the kernel's mark, as the map arm's
       "clojure.lang.PersistentTreeSet"
       "clojure.lang.PersistentHashSet")
     (vs.core/rt-cons? x) "clojure.lang.Cons"  ; what cons makes onto a collection (UP1 finish)
@@ -325,6 +335,11 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
       "clojure.lang.PersistentList")
     (vs.core/prog-h-lzclass x) (vs.core/prog-h-lzclass x)  ; a specialized seq class, carried by the value (UP1 seq-class unit)
     (seq? x) "clojure.lang.LazySeq"
+    ;; a multimethod (defmulti: the kernel's mfn block) is the JVM's MultiFn, an AFn: its members are
+    ;; src/clojure/lang/MultiFn.vs's. MEASURED before (`vs run` usermanager, runs 32-33; a probe program, 2026-12-18):
+    ;; clojure.java.data's (.addMethod ^clojure.lang.MultiFn to-java dv f) threw "No matching method addMethod found
+    ;; taking 2 args for class clojure.lang.AFunction", and (instance? clojure.lang.MultiFn tm) answered false
+    (vs.core/rt-mfn? x) "clojure.lang.MultiFn"
     (fn? x) "clojure.lang.AFunction"
     (vs.core/rt-regex? x) "java.util.regex.Pattern"
     (vs.core/prog-h-ref? x) "clojure.lang.Ref"  ; a ref, an agent: atom blocks of a kind (UP1 C6)
@@ -434,12 +449,16 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 (defn subclass?
   "is class `child` (an fqcn) `parent` (an fqcn) or one of its subclasses / implementors"
   [parent child]
+  ;; one set lookup: the class's linearization kept as a set (-isa). MEASURED before (2026-12-19 5:13 PM ET,
+  ;; usermanager's reused launch, gdb samples of the program's load): instaparse building its grammar spent its time in
+  ;; cohost.core/deref -> (instance? clojure.lang.IDeref x) -> this walk of the class's supers, a seq step each
   (if (= parent child)
     true
-    (loop [cs (linearize child)]
-      (cond (empty? cs) false
-            (= (first cs) parent) true
-            :else (recur (rest cs))))))
+    (let [hit (get (deref -isa) child)
+          isa (if (nil? hit)
+                (let [s (set (linearize child))] (swap! -isa assoc child s) s)
+                hit)]
+      (contains? isa parent))))
 
 ;; the catch dispatch's view of the registry (UP1 A3): core.vs `prog-h-catch?` asks it whether a thrown throwable's
 ;; class is a clause's class or a subclass, past vs.core's own table of the JDK's throwables — the classes the shims
@@ -688,7 +707,16 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
               pf (if (nil? h) nil (h obj mname))]
           (if (nil? pf)
             (let [fv (if (= 0 (count args)) (-instance-field obj mname) :vs-no-field)]
-              (if (= fv :vs-no-field) (-no-method! mname cn args) fv))
+              (if (= fv :vs-no-field)
+                ;; K6: an object the cohost shim made (its Matcher, its StringBuilder …) answers the shim's method, the
+                ;; hook cohost's VS adapter sets (" vs-shim-member"; :vs-no-field when it has none). Code outside
+                ;; cohost.core reaches it through this reflector, not the shim's dispatchers. MEASURED before (`vs run`,
+                ;; scratchpad rec26): instaparse's (.lookingAt (re-matcher re text)) threw "No matching field found:
+                ;; lookingAt for class cohost.shim.Matcher", so every regexp terminal of every grammar failed
+                (let [sm (vs.core/rt-var-find " vs-shim-member")
+                      r  (if (nil? sm) :vs-no-field (sm obj mname args))]
+                  (if (= r :vs-no-field) (-no-method! mname cn args) r))
+                fv))
             (-call-method pf obj mname cn args k)))
         (let [r (-call-method f obj mname cn args k)]
           (if (nil? f0) nil (swap! -calls assoc-in [cn mname (count args)] f0))
@@ -731,7 +759,19 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; (it never answers java.lang.Object's), the one `str` / `hash` read a registered toString / hashCode through.
 (defn -nth-method [x]
   (let [cn (class-name-of x)]
-    (if (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth") nil)))
+    (cond
+      (subclass? "clojure.lang.Indexed" cn) (-own-method cn "nth")
+      ;; K6: a CharSequence's char at i, as RT.nth reads one (nthFrom: `((CharSequence) coll).charAt(n)`), notFound past
+      ;; its length. MEASURED before (`vs run`, scratchpad rec26): instaparse.gll's Segment, a deftype over
+      ;; CharSequence, answered (.charAt seg 1) "nth: can't apply to object"
+      (subclass? "java.lang.CharSequence" cn)
+        (let [ca (-own-method cn "charAt")
+              ln (-own-method cn "length")]
+          (if (or (nil? ca) (nil? ln))
+            nil
+            (fn ([o i] (ca o i))
+                ([o i d] (if (and (<= 0 i) (< i (ln o))) (ca o i) d)))))
+      :else nil)))
 (vs.core/rt-var-set! " vs-nth-method" -nth-method)
 ;; the same for every clojure.lang interface core.vs's rows read through (prog-h-iface-method): the fn x's class registers
 ;; for mname when the class implements iface (Counted / count, Seqable / seq, ILookup / valAt, IPersistentCollection /
@@ -748,7 +788,12 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; it as before). MEASURED (2026-11-18): (count u) threw "count not supported on this type: U" while
 ;; (vs.core/prog--count--1 u) answered 3
 (vs.core/rt-var-set! " vs-jcount"
-  (fn [x] (let [f (-iface-method x "clojure.lang.Counted" "count")] (if (nil? f) nil (f x)))))
+  (fn [x] (let [f (or (-iface-method x "clojure.lang.Counted" "count")
+                      ;; K6: a CharSequence counts its chars, as RT.count reads one (`((CharSequence) o).length()`).
+                      ;; MEASURED before (scratchpad rec26): (count seg) of instaparse.gll's Segment threw "count not
+                      ;; supported on this type: Segment"
+                      (-iface-method x "java.lang.CharSequence" "length"))]
+            (if (nil? f) nil (f x)))))
 ;; the kernel's = / not= (num-equals/2), hash and fn call of a deftype instance (program-runtime $jdt_p decides who asks),
 ;; as Clojure's Util.equiv / Util.hasheq / IFn read one — MEASURED before (2026-11-18, the landed pair 80bd638cb, a map
 ;; deftype H over {:a 1 :b 2}): (= h m) false, (hash h) another number than (hash m), (h :b) nil
@@ -776,6 +821,17 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
       (apply m f args))))
 (vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (if (vs.core/rt-tuple? f) (nth f a) (-jinvoke f [a]))))
 (vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (if (vs.core/rt-tuple? f) (nth f a b) (-jinvoke f [a b]))))
+;; the kernel's 0- and 3-arg calls of a deftype or IFn record instance (program-runtime leg_W0, apply-value-3):
+;; " vs-jinvoke3" answers a fn of the third arg, the kernel's hooks taking at most three
+(vs.core/rt-var-set! " vs-jinvoke0" (fn [f] (-jinvoke f [])))
+(vs.core/rt-var-set! " vs-jinvoke3" (fn [f a b] (fn [c] (-jinvoke f [a b c]))))
+;; the kernel's call of one on four or more args (program-runtime calln: a direct call through a value and `apply`), the
+;; args a vector: past twenty its class's applyTo over them as a seq, as Clojure's AFn (invoke stops at twenty), else
+;; its invoke
+(vs.core/rt-var-set! " vs-jinvokev"
+  (fn [f args]
+    (let [ap (when (> (count args) 20) (-iface-method f "clojure.lang.IFn" "applyTo"))]
+      (if (some? ap) (ap f (seq args)) (-jinvoke f args)))))
 ;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
 ;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
 (vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))

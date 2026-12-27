@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/typed-rep-of" ["type-key" "fingerprint" "values"] [1 :let "->TypedVal" [2 :call "eve.flat.sister/chunk-var" [3 :any "op quote"]] [4 :let "to-rep" [5 :call "eve.flat.sister/chunk-var" [6 :any "op quote"]] [7 :if [8 :let "and__0" [9 :var "->TypedVal"] [10 :if [11 :var "and__0"] [12 :var "to-rep"] [13 :var "and__0"]]] [14 :any "op call"] [15 :const nil]]]]]
 cost none :any 3
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

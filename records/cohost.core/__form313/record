@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/__form313
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:dc60fb55ead8f7ecaa48cd32ca2624b57f66810b11640f2bcd81f5d70620d830 465
+module meta meta.wasm sha256:ec71707d4b40a7be679134e4721e0239e57e595d8ff0273c9f19926cefa7b7f7 995 kind=0
+leaf meta 0 "cohost.core/lazy-seq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01body"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Takes a body of expressions that returns an ISeq or nil, and yields\x0a  a Seqable object that will invoke the body only the first time seq\x0a  is called, and will cache the result and return it on all subsequent\x0a  seq calls. See also - realized?"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

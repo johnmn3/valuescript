@@ -1,0 +1,7 @@
+fn?
+java.util.AbstractCollection/-has-method?
+java.util.AbstractCollection/-shim?
+not
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

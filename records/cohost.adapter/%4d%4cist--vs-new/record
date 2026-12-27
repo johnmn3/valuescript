@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.adapter/MList--vs-new
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:17b33c3d46ec65759ac961983f1901f3b960d51c4dcd7b7612405d15c89d93a3 99
+order 1000000
+module fn fn.wasm sha256:d77cc9150782d87f6468944b9c5436ed9597589708f702aee10d683f04a7bbb5 601 kind=1 arity=65
+leaf fn 0 "cohost.adapter/MList--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--307679806"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/MList--vs-new" ["state"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :any "op do"]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

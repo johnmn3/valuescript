@@ -1,0 +1,12 @@
+clojure.core/merge
+clojure.core/nth
+cohost.adapter/intern!
+cohost.shim/cast-fn
+list
+mapv
+symbol
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

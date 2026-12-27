@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.shim/inc-digits
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:81594759587268c799d651972f68c5070c44c8de21f0f9fd482a1fa37048fdf0 236
+module meta meta.wasm sha256:6226fd0497a6cc81b76635b7c652abe16b7f5518d103c333dbf089f4785a14aa 780 kind=0
+module fn fn.wasm sha256:3e405e2b41611346a0ff243a3869171d04cda956b6fc5978a30f7e0715ae667e 1757 kind=1 arity=65
+leaf meta 0 "cohost.shim/inc-digits"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01inc-digits"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ds"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 ""
+leaf fn 3 "1"
+leaf fn 4 "vs.core/rt-str2-door"
+leaf fn 5 "vs.core/prog--str--2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "cohost.shim/h-char-code"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "0"
+leaf fn 14 "vs.core/rt-text-subs3"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "str"
+inline cohost.shim/digit-val
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/inc-digits" ["ds"] [1 :loop [["i" [2 :op "dec" ["raw"] [3 :any "count-receiver"]]] ["tail" [4 :const :other]]] [5 :if [6 :any "no-axiom vs.core/num-neg?"] [7 :let "a__sdf1252369360_0" [8 :const :other] [9 :let "b__sdf1252369360_0" [10 :var "tail"] [11 :any "str of other than a text and a raw number"]]] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :recur [15 :op "dec" ["raw"] [16 :var "i"]] [17 :let "a__sdf1252369360_2" [18 :const :other] [19 :let "b__sdf1252369360_2" [20 :var "tail"] [21 :any "str of other than a text and a raw number"]]]] [22 :any "no-axiom str"]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

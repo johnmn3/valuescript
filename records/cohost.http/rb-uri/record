@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.http/rb-uri
+source vendor/cohost/src/cohost/http.cljc
+span sha256:12c5f6d3c455f798d0b59a98d8b25d4ddd1b172f2d5f24b02fbee1e104c2d1f6 40
+module meta meta.wasm sha256:3d20bf7106e2c450dec5576cc6cb884e93e64e7db4c5c1cf014cf318d2e28deb 726 kind=0
+module fn fn.wasm sha256:07d07d275ad5e8d2108f841db3bfa4b09875c5d8d1aac22cb852dd4beb733f78 476 kind=1 arity=66
+leaf meta 0 "cohost.http/rb-uri"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rb-uri"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01uri"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:uri"
+leaf fn 1 "assoc"
+type 1 [:all [t0 t1 t2] [[:Assoc t0 [:key :uri] t1 t2]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/rb-uri" ["b" "uri"] [1 :any "no-axiom assoc"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

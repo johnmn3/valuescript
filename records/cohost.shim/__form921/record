@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.shim/__form921
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:db6d80fe85a10974001aae855bd12809a8b8ee6c6cdf9b740388fdad9e4e54d1 530
+order 1
+module meta meta.wasm sha256:9a486351dcabd6fe39af45a7c8d31bbfc54e12fe7a7e1b1dfc2dc4386069f9ef 490 kind=0
+leaf meta 0 "cohost.shim/cal-civil-from-days"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

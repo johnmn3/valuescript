@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.shim/__form279
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:14e43f863bf9f271752830278ba2b674cd0328b56cebabe7a2edd929a44c0b01 325
+order 1
+module meta meta.wasm sha256:e9d8f71a3042db36c21c797e827f22322b429d3bc8f700fc8a810a8f64f6625c 482 kind=0
+leaf meta 0 "cohost.shim/host-reduce"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

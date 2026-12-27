@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/absent
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2355808d8c4855c596745ea971acd7ca5346e3dfd9ca9b84077bce5f9c18a844 54
+module value value.wasm sha256:6a55e981f34350c53fed844f6dd95da7a8623a655197768fdd2e6fa3b3c223da 660 kind=2
+module meta meta.wasm sha256:547958fb589786fa1616be9a00cbb5d29e2c900269da61d4d89e60911d68390e 674 kind=0
+leaf value 0 "cohost.shim/absent"
+leaf value 1 "cohost.adapter/SB--vs-shape"
+leaf value 2 "lookup-value"
+leaf value 3 "\x02:vs-lay--1908327289"
+leaf value 4 "vs.core/rt-struct-alloc-t"
+leaf value 5 "\x02:cohost.shim/absent"
+leaf value 6 "vs.core/rt-struct-set-mut"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/absent"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01absent"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+inline cohost.adapter/->SB
+type 1 [:any [:no-summary "vs.core/rt-struct-alloc-t"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/absent" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

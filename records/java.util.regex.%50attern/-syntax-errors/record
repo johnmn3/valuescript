@@ -1,0 +1,26 @@
+vs-record 1
+name java.util.regex.Pattern/-syntax-errors
+source src/java/util/regex/Pattern.vs
+span sha256:2c20582f983c2913398d9e30792a474ac8b8d39dc68886f79ebcf06e504080ad 520
+module value value.wasm sha256:3ece0ce135b336c7996a78e83b733a3c6474ca794c3a3085765c120ab9ca22b8 841 kind=2
+leaf value 0 "java.util.regex.Pattern/-syntax-errors"
+leaf value 1 "unclosed class"
+leaf value 2 "trailing \\"
+leaf value 3 "bad quantifier"
+leaf value 4 "repeat bound"
+leaf value 5 "bad class range"
+leaf value 6 "bad escape"
+leaf value 7 "Unclosed character class"
+leaf value 8 "Unexpected internal error"
+leaf value 9 "Dangling meta character"
+leaf value 10 "Illegal repetition range"
+leaf value 11 "Illegal character range"
+leaf value 12 "Illegal/unsupported escape sequence"
+leaf value 13 "zipmap"
+leaf value 14 "vs.core/rt-def-set!"
+type 1 [:map :string :string]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.regex.Pattern/-syntax-errors" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

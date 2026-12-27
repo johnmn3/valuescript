@@ -1148,42 +1148,61 @@
      (specs/eve-surface/probes/d6.vs; the dev image of 0bf7afd15f8981c7): every entry of a lifted closure whose captures
      + params pass 3 was `unreachable` but this packed one, so `(reduce (fn [acc x] (+ acc x a b)) 0 xs)` — two captures,
      two params — trapped the image; eve's type macros stopped THE SESSION there (and S2's, by the same trace shape);
-   - Lane F's PACKED call (D0-32: the image's one convention for a 4-8-param fn — program-runtime $calln's 'pak ' block
-     applied through clo-invoke1, boot.vs $lk_rowfill's packed entry): a0 a 'pak ' block of exactly arity args — its
-     typekey @+0 (spelled (n|1) xor 1, as wb/i32-const-int spells an aligned constant), its count @+16 — calls $entry
-     with the args RAW from +24;
+   - Lane F's PACKED call (D0-32: the image's one convention for a 4-8-arg call — program-runtime $calln's and $vfn_acc's
+     'pak ' block applied through clo-invoke1): a0 a 'pak ' block — its typekey @+0 (spelled (n|1) xor 1, as
+     wb/i32-const-int spells an aligned constant), its count n @+16, the args RAW from +24 — whose n args and the block's
+     c captures (local 3) fill the arity: param i is capture i (blk +24 + 4i) while i < c, else pack arg i - c, read
+     at +24 + 4i from local 4 = a0 - 4c. This is the convention THE LINK's own closure rows keep (boot.vs $lk_rowfill's
+     packed entry: the captures through clo-cap-at, then fnth(a0, j) for the call's argc): the pack holds the call's
+     args, never the captures. MEASURED before (K6, usermanager's `vs run`, dev image 0c99f405cbacf26c-608b17a6a1adb8e4,
+     a vs_trap backtrace): cohost.shim/dot's arity-4 closure (3 captures, 4 args) applied through `apply` reached this
+     entry with a pack of 4 and trapped `unreachable` — only a pack of exactly arity (a capture-free fn) was served;
    anything else `unreachable`. The UNI frame's twin of vs.jit.runtime-abi/invoke-packed-body, byte for byte.
-   44 + 10 x arity bytes (<= 124: one size byte). Named limit: a closure WITH captures called with four or more
-   arguments (a pack shorter than its arity) is still `unreachable`"
+   66 + 24 x arity bytes (162 … 258: a two-byte size)"
   [mb efi arity]
-  (wb/wasm-buffer-byte mb (+ 44 (* 10 arity)))
-  (wb/wasm-buffer-bytes mb [0x00                                 ;; no locals
-                            0x20 0x01 0x28 0x02 0x10 0x41])      ;; local.get 1 (blk) · i32.load @+16 (capc) · i32.const
-  (wb/wasm-buffer-byte mb (- arity 1))
-  (wb/wasm-buffer-bytes mb [0x46 0x04 0x7f])                     ;; i32.eq · if (result i32)
-  (loop [i 0]
-    (when (< i (- arity 1))
-      (wb/wasm-buffer-bytes mb [0x20 0x01 0x28 0x02])            ;; local.get 1 · i32.load capture i @+24+4i
-      (wb/wasm-buffer-byte mb (+ 24 (* 4 i)))
-      (recur (inc i))))
-  (wb/wasm-buffer-bytes mb [0x20 0x02 0x10])                     ;; local.get 2 (a0) · call $entry
-  (wb/wasm-buffer-byte mb efi)
-  (wb/wasm-buffer-bytes mb [0x05                                 ;; else: the packed call
-                            0x20 0x02 0x28 0x02 0x00             ;; local.get 2 · i32.load @+0
-                            0x41 0xf1 0xc2 0xad 0x83 0x02        ;; i32.const 543908209
-                            0x41 0x01 0x73 0x46                  ;; i32.const 1 · i32.xor ('pak ') · i32.eq
-                            0x20 0x02 0x28 0x02 0x10 0x41])      ;; local.get 2 · i32.load @+16 · i32.const
-  (wb/wasm-buffer-byte mb arity)
-  (wb/wasm-buffer-bytes mb [0x46 0x71 0x04 0x7f])                ;; i32.eq · i32.and · if (result i32)
-  (loop [j 0]
-    (when (< j arity)
-      (wb/wasm-buffer-bytes mb [0x20 0x02 0x28 0x02])            ;; local.get 2 · i32.load @+24+4j
-      (wb/wasm-buffer-byte mb (+ 24 (* 4 j)))
-      (recur (inc j))))
-  (wb/wasm-buffer-byte mb 0x10)                                  ;; call $entry
-  (wb/wasm-buffer-byte mb efi)
-  (wb/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b 0x0b])           ;; else · unreachable · end · end (outer if) · end
-  :ok)
+  (let [size (+ 66 (* 24 arity))]
+    (wb/wasm-buffer-byte mb (bit-or (bit-and size 0x7f) 0x80))
+    (wb/wasm-buffer-byte mb (unsigned-bit-shift-right size 7))
+    (let [b0 (wb/wasm-buffer-length mb)]
+      (wb/wasm-buffer-bytes mb [0x01 0x02 0x7f                       ;; two i32 locals: 3 (c), 4 (a0 - 4c)
+                                0x20 0x01 0x28 0x02 0x10 0x41])      ;; local.get 1 (blk) · i32.load @+16 (capc) · i32.const
+      (wb/wasm-buffer-byte mb (- arity 1))
+      (wb/wasm-buffer-bytes mb [0x46 0x04 0x7f])                     ;; i32.eq · if (result i32)
+      (loop [i 0]
+        (when (< i (- arity 1))
+          (wb/wasm-buffer-bytes mb [0x20 0x01 0x28 0x02])            ;; local.get 1 · i32.load capture i @+24+4i
+          (wb/wasm-buffer-byte mb (+ 24 (* 4 i)))
+          (recur (inc i))))
+      (wb/wasm-buffer-bytes mb [0x20 0x02 0x10])                     ;; local.get 2 (a0) · call $entry
+      (wb/wasm-buffer-byte mb efi)
+      (wb/wasm-buffer-bytes mb [0x05                                 ;; else: the packed call
+                                0x20 0x01 0x28 0x02 0x10 0x21 0x03   ;; local.get 1 · i32.load @+16 · local.set 3 (c)
+                                0x20 0x02 0x28 0x02 0x00             ;; local.get 2 · i32.load @+0
+                                0x41 0xf1 0xc2 0xad 0x83 0x02        ;; i32.const 543908209
+                                0x41 0x01 0x73 0x46                  ;; i32.const 1 · i32.xor ('pak ') · i32.eq
+                                0x20 0x02 0x28 0x02 0x10             ;; local.get 2 · i32.load @+16 (n)
+                                0x20 0x03 0x6a 0x41])                ;; local.get 3 · i32.add · i32.const
+      (wb/wasm-buffer-byte mb arity)
+      (wb/wasm-buffer-bytes mb [0x46 0x71 0x04 0x7f                  ;; i32.eq (n + c = arity) · i32.and · if (result i32)
+                                0x20 0x02 0x20 0x03 0x41 0x02 0x74   ;; local.get 2 · local.get 3 · i32.const 2 · i32.shl
+                                0x6b 0x21 0x04])                     ;; i32.sub · local.set 4 (a0 - 4c)
+      (loop [i 0]
+        (when (< i arity)
+          (wb/wasm-buffer-byte mb 0x41)                              ;; i32.const i
+          (wb/wasm-buffer-byte mb i)
+          (wb/wasm-buffer-bytes mb [0x20 0x03 0x49 0x04 0x7f         ;; local.get 3 · i32.lt_u · if (result i32)
+                                    0x20 0x01 0x28 0x02])            ;; local.get 1 · i32.load capture i @+24+4i
+          (wb/wasm-buffer-byte mb (+ 24 (* 4 i)))
+          (wb/wasm-buffer-bytes mb [0x05 0x20 0x04 0x28 0x02])       ;; else · local.get 4 · i32.load pack arg i - c @+24+4i
+          (wb/wasm-buffer-byte mb (+ 24 (* 4 i)))
+          (wb/wasm-buffer-byte mb 0x0b)                              ;; end
+          (recur (inc i))))
+      (wb/wasm-buffer-byte mb 0x10)                                  ;; call $entry
+      (wb/wasm-buffer-byte mb efi)
+      (wb/wasm-buffer-bytes mb [0x05 0x00 0x0b 0x0b 0x0b])           ;; else · unreachable · end · end (outer if) · end
+      (when (not (= (- (wb/wasm-buffer-length mb) b0) size))
+        (refuse! (str "invoke.d1's packed body wrote " (pr-str (- (wb/wasm-buffer-length mb) b0)) " bytes, not " (pr-str size))))
+      :ok)))
 
 (defn- invoke-bodies!
   "the four entries' bodies after $entry's (wuni-code-end has closed it): invoke.d<k>(cid, blk, a0 … ak-1) for k <= arity

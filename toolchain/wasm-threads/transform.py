@@ -331,7 +331,14 @@ def global_names_from_wat(wat):
     return out
 
 
-def image_globals(wat, spans, names=None):
+def reloc_chunks(names_path):
+    """THE RELOCATION CHUNKS' function indices: a program link writes `_start`'s leaf relocations into functions of 2,048,
+    which only `_start` calls and the names file spells `_start.r<k>` (boot.vs $lk_rchunk)."""
+    with open(names_path) as f:
+        return {int(m.group(1)) for m in (re.match(r'(\d+)\t_start\.r\d+$', l) for l in f) if m}
+
+
+def image_globals(wat, spans, names=None, chunks=()):
     """The relocated-leaf globals: mutable i32 globals whose every `global.set` is inside `_start`. Returns
     (sorted list of global indices, start func index, mixed, excluded). A mutable global `_start` sets AND another function sets
     is per-thread state seeded by init, not an image member (reported in `mixed`).
@@ -340,7 +347,11 @@ def image_globals(wat, spans, names=None):
     adopted from main's image — if a tier-2 inline ever puts its only set inside `_start`, index-only selection
     would adopt it and every worker would share main's copy. Names come from `names` (the caller resolves them
     from the module's name section) merged over any names the WAT itself carries; a `ThreadUnsafe_`-named global
-    that would enter the image is EXCLUDED instead and reported in `excluded`."""
+    that would enter the image is EXCLUDED instead and reported in `excluded`.
+
+    `chunks` (reloc_chunks): their sets are `_start`'s own. MEASURED before (2026-12-23, pair 149fe813939a249f,
+    test/perf/scaling_fold.vs): 513 of the program's leaves were set by `_start.r0`, so the image left them out, a worker
+    read 0 for each and the mesh trapped."""
     m = re.search(r'\(export "_start" \(func (\d+)\)\)', wat)
     if not m:
         print('FATAL: no _start export', file=sys.stderr)
@@ -349,7 +360,7 @@ def image_globals(wat, spans, names=None):
     sets = {}
     for fi, (s, e) in spans.items():
         for g in re.findall(r'global\.set (\d+)', wat[s:e]):
-            sets.setdefault(int(g), set()).add(fi)
+            sets.setdefault(int(g), set()).add(start if fi in chunks else fi)
     types = {}
     for mm in re.finditer(r'^  \(global \(;(\d+);\) (?:\$[^\s()]+ )?(\(mut )?(\w+)\)?', wat, re.M):
         types[int(mm.group(1))] = (bool(mm.group(2)), mm.group(3))
@@ -1280,7 +1291,7 @@ def main():
     note_typed_instances(wat)
     spans = func_spans(wat)
 
-    img, start_idx, mixed, excluded = image_globals(wat, spans, global_names_from_wasm(wasm_path))
+    img, start_idx, mixed, excluded = image_globals(wat, spans, global_names_from_wasm(wasm_path), reloc_chunks(names_path))
     if mixed:
         print(f'note: {len(mixed)} global(s) set by _start AND by other functions are per-thread state, not image '
               f'members: {mixed[:12]}', file=sys.stderr)

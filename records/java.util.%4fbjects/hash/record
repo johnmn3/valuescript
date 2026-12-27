@@ -1,0 +1,31 @@
+vs-record 1
+name java.util.Objects/hash
+source src/java/util/Objects.vs
+span sha256:66faf6a4dcab82b74161b97dfe0aa6a8493f1af5ef3bf045bfdce9655b9cf40a 237
+module fn fn.wasm sha256:97f22bb04d339ced4325297e57d075e08c15ca7070b1c34b91faadc8b6e289f1 1960 kind=1 arity=65 rest=1
+leaf fn 0 "seq"
+leaf fn 1 "first"
+leaf fn 2 "vs.interop/class-name-of"
+leaf fn 3 "#"
+leaf fn 4 "hashCode"
+leaf fn 5 "str"
+leaf fn 6 "vs.interop/-methods"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "contains?"
+leaf fn 10 "get"
+leaf fn 11 "vs.interop/find-method*"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 17 "hash"
+leaf fn 18 "mod"
+leaf fn 19 "next"
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil [:seq t0]] [:or :nil [:seq t1]] [:or :nil t2]] [:Seqable t2 t1]] [:fn [[& t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.Objects/hash" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

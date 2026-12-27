@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.atom/atom-over-handle
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:a185c41ac3e2f1e4e3e192c015cd19623bab6c275ee966ea1fe60216217c847d 243
+module meta meta.wasm sha256:5725560a98cafb540f6459ce7bf89438de9b294711274d42b820148bbc4992d1 858 kind=0
+module fn fn.wasm sha256:5e17c62e68956d1e486ae15fd696b171e7837b21cd6e7e03087804c9ac8f1386 865 kind=1 arity=65
+leaf meta 0 "cohost.atom/atom-over-handle"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01atom-over-handle"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A layer atom over Eve handle h (an atom that crossed from another\x0a   realm)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01h"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:eve"
+leaf fn 1 "\x02:gate"
+leaf fn 2 "\x02:open"
+leaf fn 3 "\x02:root"
+leaf fn 4 "\x02:kind"
+leaf fn 5 "\x02:mem"
+leaf fn 6 "\x02:watches"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "\x02:validator"
+leaf fn 9 "\x02:meta"
+leaf fn 10 "\x02:readers"
+leaf fn 11 "vs.core/rt-ds-lit"
+leaf fn 12 "vs.core/rt-ds-put"
+leaf fn 13 "vs.core/rt-kvmap-ds"
+leaf fn 14 "atom"
+leaf fn 15 "\x02:cohost/kind"
+leaf fn 16 "\x02:cohost.atom/atom"
+leaf fn 17 "\x02:state"
+inline cohost.atom/layer-atom
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/atom-over-handle" ["h"] [1 :call "cohost.atom/layer-atom" [2 :any "no-axiom atom"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

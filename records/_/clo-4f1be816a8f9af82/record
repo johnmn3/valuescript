@@ -1,0 +1,27 @@
+vs-record 1
+name clo-4f1be816a8f9af82
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:76c1d348e7caea787e974515f5e4ce1384be91e37c9a8a94cba19f3f02191159 1121
+module clo-4f1be816a8f9af82 clo-4f1be816a8f9af82.wasm sha256:8460c2978589c0e47e82eaa383490559938eb5ec48540e926708a2fcc7255a4e 2397 kind=1 cid=clo-4f1be816a8f9af82 capc=3 argc=0 arity=67
+leaf clo-4f1be816a8f9af82 0 "cohost.core/seq"
+leaf clo-4f1be816a8f9af82 1 "lookup-value"
+leaf clo-4f1be816a8f9af82 2 "cohost.core/into"
+leaf clo-4f1be816a8f9af82 3 "cohost.core/take"
+leaf clo-4f1be816a8f9af82 4 "cohost.core/count"
+leaf clo-4f1be816a8f9af82 5 "cohost.core/="
+leaf clo-4f1be816a8f9af82 6 "cohost.core/cons"
+leaf clo-4f1be816a8f9af82 7 "cohost.core/pos?"
+leaf clo-4f1be816a8f9af82 8 "cohost.core/is$clojure_lang_IDrop"
+leaf clo-4f1be816a8f9af82 9 "cohost.core/dot$drop"
+leaf clo-4f1be816a8f9af82 10 "cohost.core/is$java_lang_Long"
+leaf clo-4f1be816a8f9af82 11 "cohost.core/is$java_lang_Integer"
+leaf clo-4f1be816a8f9af82 12 "cohost.core/is$java_lang_Short"
+leaf clo-4f1be816a8f9af82 13 "cohost.core/is$java_lang_Byte"
+leaf clo-4f1be816a8f9af82 14 "cohost.shim/Math-ceil"
+leaf clo-4f1be816a8f9af82 15 "cohost.shim/Numbers-dec"
+leaf clo-4f1be816a8f9af82 16 "cohost.core/rest"
+leaf clo-4f1be816a8f9af82 17 "identity"
+leaf clo-4f1be816a8f9af82 18 "list"
+leaf clo-4f1be816a8f9af82 19 "cohost.core/partitionv"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

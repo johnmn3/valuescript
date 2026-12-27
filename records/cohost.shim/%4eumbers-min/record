@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Numbers-min
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1da11b6b31e3d4725f3d5b7ba427f5ca1a82703ece67ed424cbe937400f543cb 79
+module meta meta.wasm sha256:b0be586f061e2f3b346a9021204366cce76a3ffd686d77b29dc8094b0d7855c3 491 kind=0
+module fn fn.wasm sha256:422839f338f25f4f026b8565b876cc6347a3c1924efca19f7bbd884ade2c3c72 1244 kind=1 arity=66
+leaf meta 0 "cohost.shim/Numbers-min"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-nan?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-lt"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 t1 t4] [:Join t0 t3 t2] [:Join t1 t4 t3]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Numbers-min" ["x" "y"] [1 :if [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :var "x"] [6 :if [7 :let "callee__v'1" [8 :any "op var"] [9 :any "op call"]] [10 :var "y"] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "x"] [14 :var "y"]] [15 :var "x"] [16 :var "y"]]]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

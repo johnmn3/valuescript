@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ds_hits_row
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9820d6b42de9276599e5e9ab1da859e855dc182186b0cc2201cfe8327c300edb 96
-module kbody k1.body sha256:d79ed8e3b39ea3da2240c0d5054768e577020f5cc84085cea11ae8e3cc7e320b 8 mode=k1
+module kbody k1.body sha256:aa2669c80a5b0dc3f72085e8c9bc0ded0d90cea8f40d24b268220a0f1aba95a4 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ds-hits"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

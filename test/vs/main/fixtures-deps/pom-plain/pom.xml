@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- e and - stand before everything this pom says -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>my</groupId>
+  <artifactId>lib</artifactId>
+  <version>1</version>
+  <description><![CDATA[<e> & <->]]></description>
+  <url/>
+  <developers><developer><name>Jose &amp; Zoe -</name></developer></developers>
+  <dependencies>
+    <dependency><groupId>commons-io</groupId><artifactId>commons-io</artifactId><version>2.20.0</version></dependency>
+  </dependencies>
+  <profiles>
+    <profile>
+      <id>jdk-e</id>
+      <activation><jdk>[1.5,99)</jdk></activation>
+      <dependencies>
+        <dependency><groupId>org.apache.commons</groupId><artifactId>commons-lang3</artifactId><version>3.20.0</version></dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>absent</id>
+      <activation><property><name>!ne.pas</name></property></activation>
+      <dependencies>
+        <dependency><groupId>org.threeten</groupId><artifactId>threetenbp</artifactId><version>1.6.8</version></dependency>
+      </dependencies>
+    </profile>
+    <profile>
+      <id>off</id>
+      <activation><property><name>ne</name></property></activation>
+      <dependencies>
+        <dependency><groupId>my</groupId><artifactId>never</artifactId><version>1</version></dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

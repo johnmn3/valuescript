@@ -1,0 +1,52 @@
+vs-record 1
+name cohost.atom/tier-representable?
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:43bbef09a9d1e2f6c21bae28b981cb805ee3fa9a11d26445ade0764f99dac412 766
+module meta meta.wasm sha256:246aad81022870d94a99ef2e1c49343dd7b818696825520dce207c2bbcc2b72f 1142 kind=0
+module fn fn.wasm sha256:f358703f98e22fbd633250dac3e3781e853c8d817c83c5ddec226e87a8ed899f 2396 kind=1 arity=65
+leaf meta 0 "cohost.atom/tier-representable?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tier-representable?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "What a shared (disk/net) tier can hold: Eve's codec data, and\x0a   Eve values themselves at any depth (a swap fn receives the\x0a   atom's own Eve root and returns Eve structure sharing it; an\x0a   Eve value of a foreign domain Eve refuses loudly on its own).\x0a   Not a unit-3 stand-in (a cohost wrapper over a heap-domain\x0a   root), never a fn or a host object."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/eve-value?"
+leaf fn 1 "cohost.atom/factory"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:eve-value?"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "boolean"
+leaf fn 8 "boolean?"
+leaf fn 9 "string?"
+leaf fn 10 "keyword?"
+leaf fn 11 "symbol?"
+leaf fn 12 "number?"
+leaf fn 13 "map?"
+leaf fn 14 "cohost.atom/tier-representable?"
+leaf fn 15 "make-fn-value"
+leaf fn 16 "keys"
+leaf fn 17 "every?"
+leaf fn 18 "vals"
+leaf fn 19 "set?"
+leaf fn 20 "vector?"
+leaf fn 21 "sequential?"
+inline cohost.atom/eve-typed?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :cohost/kind] t1] [:Seqable t0 [:tuple t2 t3]] [:Seqable t0 [:tuple t4 t5]]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/tier-representable?" ["v"] [1 :if [2 :call "cohost.memory/eve-value?" [3 :var "v"]] [4 :const :other] [5 :if [6 :call "cohost.atom/eve-typed?" [7 :var "v"]] [8 :const :other] [9 :if [10 :let "or__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :any "no-axiom boolean?"] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :let "or__2" [21 :any "no-axiom string?"] [22 :if [23 :var "or__2"] [24 :var "or__2"] [25 :let "or__3" [26 :any "no-axiom keyword?"] [27 :if [28 :var "or__3"] [29 :var "or__3"] [30 :let "or__4" [31 :any "no-axiom symbol?"] [32 :if [33 :var "or__4"] [34 :var "or__4"] [35 :any "no-axiom number?"]]]]]]]]]]] [36 :const :other] [37 :if [38 :any "no-axiom map?"] [39 :let "and__0" [40 :any "no-axiom every?"] [41 :if [42 :var "and__0"] [43 :any "no-axiom every?"] [44 :var "and__0"]]] [45 :if [46 :let "or__0'1" [47 :any "no-axiom set?"] [48 :if [49 :var "or__0'1"] [50 :var "or__0'1"] [51 :let "or__1'1" [52 :any "no-axiom vector?"] [53 :if [54 :var "or__1'1"] [55 :var "or__1'1"] [56 :any "no-axiom sequential?"]]]]] [57 :any "no-axiom every?"] [58 :const :other]]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

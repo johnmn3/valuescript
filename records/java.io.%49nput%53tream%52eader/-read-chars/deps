@@ -1,0 +1,12 @@
+=
+assoc
+count
+deref
+get
+java.io.InputStreamReader/fetch
+java.io.Reader/-closed!
+java.io.Reader/-st
+min
+reset!
+subvec
+vs.macros/defn-core

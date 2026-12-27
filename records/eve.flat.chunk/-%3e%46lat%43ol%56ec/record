@@ -19,7 +19,7 @@ module value.6 value.6.wasm sha256:2ef9ebb725a93dc7f27f3f9b2159b5d6b9eb1ab17761e
 module meta.6 meta.6.wasm sha256:3bcc132eb6fdc02a9a848bae87d2a620d55be6b3cf7b513c7ba00d872a2770d3 696 kind=0
 module value.7 value.7.wasm sha256:9e92874cce7ae9a6cb7b9e2e2c989e1b6d5c2d0c42fe44072c671cd9b34d6532 522 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%54agged
 module meta.7 meta.7.wasm sha256:d2ab9b10b41704465d3feaa7838f2ac790e207d24a4570b5718ec6badc277442 696 kind=0
-module fn fn.wasm sha256:377cca5c27754969858c2e3c0561a986b14a243d31212016b470121695ec4a42 908 kind=1 arity=69
+module fn fn.wasm sha256:aee7a184c9e5e39613120359b416f2a453029a4b33c9c9a9a1bda1e2ab49c1ab 1001 kind=1 arity=69
 leaf value 0 "eve.flat.chunk/->FlatColVec"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -165,4 +165,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/->FlatColVec" ["ctx" "off" "mm" "_h" "_d"] [1 :call "eve.flat.chunk/FlatColVec--vs-new" [2 :var "ctx"] [3 :var "off"] [4 :var "mm"] [5 :var "_h"] [6 :var "_d"]]]
 cost none :callee 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

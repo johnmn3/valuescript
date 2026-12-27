@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/nnext
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1998e433ad0f61f6c2cb6f9fa18dbd86907d45748105dab5f537f146ae875e1 142
+module meta meta.wasm sha256:0d68b5be10f174cc8f44f714925e92e0c8eaf8168ceb9fb9d94c2bdb7a34ca2d 901 kind=0
+module fn fn.wasm sha256:681ee85d5c49b6760c375fc67ba999426d8b210a4d7b3804057388c33ca04adf 513 kind=1 arity=65
+leaf meta 0 "cohost.core/nnext"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nnext"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Same as (next (next x))"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/next"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil [:seq t1]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/nnext" ["x"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

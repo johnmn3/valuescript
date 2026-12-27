@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.shim/group-index
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5261e9e67351e546e1384cd115881a8096b10a11af4e4c38f17eba77f46cbebb 189
+module meta meta.wasm sha256:7b76a626e261f0cd7ee176dd51be00390bf6e72314ca12e9e455b85d2ce13498 795 kind=0
+module fn fn.wasm sha256:77d6756030abb77b22bd2e9a69b2c87942897e20305264cf2ec8cf436edd2826 967 kind=1 arity=66
+leaf meta 0 "cohost.shim/group-index"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01group-index"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mt"
+leaf meta 10 "\x01g"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "\x02:re"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "cohost.shim/group-names"
+leaf fn 5 "\x01java.lang.IllegalArgumentException"
+leaf fn 6 "No group with name <"
+leaf fn 7 ">"
+leaf fn 8 "str"
+leaf fn 9 "cohost.adapter/ex*"
+leaf fn 10 "throw-error"
+type 1 [:all [t0 t1] [[:Get t0 [:key :re] t1]] [:fn [[t0 :string] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/group-index" ["mt" "g"] [1 :if [2 :any "no-axiom string?"] [3 :let "or__0" [4 :let "c__gdf403355755_0" [5 :call "cohost.shim/group-names" [6 :let "r__gdf403355755_1" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf403355755_1"]]]] [12 :let "k__gdf403355755_0" [13 :var "g"] [14 :let "r__gdf403355755_0" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf403355755_0"]]]]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "op throw"]]] [24 :var "g"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.shim/radix-str
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:acd7b1d8a8ad8f334267df4b41335de4e616a159406308e780cf4e9f90288237 316
+module meta meta.wasm sha256:a9aa97f81caaff339d6d7b2a3900c81462da421e051de627dc68cfcfb06d938f 794 kind=0
+module fn fn.wasm sha256:ec777671c68882b3c2fa0458c640dde8b17c3f5a1567eeb44803820ab9da7e62 2195 kind=1 arity=66
+leaf meta 0 "cohost.shim/radix-str"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01radix-str"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01radix"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-le"
+leaf fn 1 "0"
+leaf fn 2 "str"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.shim/Numbers-minusP"
+leaf fn 5 "list"
+leaf fn 6 "vs.core/num-zero?"
+leaf fn 7 "-"
+leaf fn 8 "cons"
+leaf fn 9 "apply"
+leaf fn 10 "vs.core/num-quot"
+leaf fn 11 "cohost.shim/radix-digits"
+leaf fn 12 "vs.core/num-rem"
+leaf fn 13 "vs.core/rt-nth-door"
+leaf fn 14 "vs.core/prog--nth--2"
+leaf fn 15 "vs.core/num-neg?"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :quot [:any :call-any] t2 t3] [:Arith :rem [:any :call-any] t2 t4] [:Join t1 :long t2]] [:fn [[t0 t1] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/radix-str" ["x" "radix"] [1 :let "radix'1" [2 :if [3 :let "and__0" [4 :any "no-axiom vs.core/num-le"] [5 :if [6 :var "and__0"] [7 :any "no-axiom vs.core/num-le"] [8 :var "and__0"]]] [9 :var "radix"] [10 :const 10]] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :const :other] [14 :let "str__h8" [15 :any "op var"] [16 :loop [["v" [17 :if [18 :any "no-axiom vs.core/num-neg?"] [19 :let "callee__v" [20 :any "op var"] [21 :any "op call"]] [22 :var "x"]]] ["acc" [23 :const :other]]] [24 :if [25 :any "no-axiom vs.core/num-zero?"] [26 :any "no-axiom apply"] [27 :recur [28 :op "quot" ["raw" "raw"] [29 :var "v"] [30 :var "radix'1"]] [31 :any "no-axiom cons"]]]]]]]]
+cost none :any 4
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

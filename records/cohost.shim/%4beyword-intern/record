@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/Keyword-intern
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4df7dae65d013ead80b2bbadd8be65a767d4739a5bf6dbfb7ce1363674e6a678 252
+module meta meta.wasm sha256:1066b8a3434efdfb2c47f5a13e4f88869db32a3d9c787962cdfaa29dd1924a56 494 kind=0
+module fn fn.wasm sha256:ab8570331555159e768c753784847408300ceca2cee8509bcaff4a994d9c1387 588 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:f2efa934adc9ebf7bfacc28713ddf78a43aab403d975a51ced11895b1446f50a 465 kind=1 arity=66
+leaf meta 0 "cohost.shim/Keyword-intern"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "symbol?"
+leaf fn 1 "namespace"
+leaf fn 2 "name"
+leaf fn 3 "keyword"
+leaf fn.1 0 "keyword"
+type 1 [:fn [[:string] :keyword] [[:string :string] :keyword]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Keyword-intern" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

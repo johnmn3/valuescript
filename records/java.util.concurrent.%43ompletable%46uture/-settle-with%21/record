@@ -1,0 +1,46 @@
+vs-record 1
+name java.util.concurrent.CompletableFuture/-settle-with!
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:eae60eb45acc0a6d9b0f7ec1e5a41086fc7555354fa1b2e93cd47fb31b768883 221
+module fn fn.wasm sha256:6293b5b00ed3dac67c9b2de078b6ebe33f0f075a9fed1306e9afe7e723dd5655 3789 kind=1 arity=66
+leaf fn 0 "first"
+leaf fn 1 "\x02:ok"
+leaf fn 2 "values-equal"
+leaf fn 3 "second"
+leaf fn 4 "\x02:state"
+leaf fn 5 "get"
+leaf fn 6 "deref"
+leaf fn 7 "\x02:status"
+leaf fn 8 "\x02:pending"
+leaf fn 9 "\x02:done"
+leaf fn 10 "\x02:value"
+leaf fn 11 "assoc"
+leaf fn 12 "\x02:error"
+leaf fn 13 "\x02:deps"
+leaf fn 14 "compare-and-set!"
+leaf fn 15 "reverse"
+leaf fn 16 "vs.core/rt-kvec?"
+leaf fn 17 "count"
+leaf fn 18 "seq"
+leaf fn 19 "nth"
+leaf fn 20 "next"
+leaf fn 21 "map?"
+leaf fn 22 "java.util.concurrent.CompletionException"
+leaf fn 23 "vs.interop/instance-of?"
+leaf fn 24 "\x02:message"
+leaf fn 25 "string?"
+leaf fn 26 "vs.interop/class-name-of"
+leaf fn 27 "java.lang.NullPointerException"
+leaf fn 28 ""
+leaf fn 29 ": "
+leaf fn 30 "str"
+leaf fn 31 "\x02:vs-type"
+leaf fn 32 "\x02:cause"
+leaf fn 33 "vs.core/rt-kvmap-own"
+leaf fn 34 "\x02:failed"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom [:any [:arity "assoc" 5]]]] [:Seqable t1 t2]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.CompletableFuture/-settle-with!" ["dst" "r"] [1 :if [2 :any "no-axiom ="] [3 :call "java.util.concurrent.CompletableFuture/-settle!" [4 :var "dst"] [5 :const :other] [6 :any "no-axiom second"] [7 :const nil]] [8 :call "java.util.concurrent.CompletableFuture/-settle!" [9 :var "dst"] [10 :const :other] [11 :const nil] [12 :call "java.util.concurrent.CompletableFuture/-wrap" [13 :any "no-axiom second"]]]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

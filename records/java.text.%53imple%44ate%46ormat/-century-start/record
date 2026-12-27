@@ -1,0 +1,59 @@
+vs-record 1
+name java.text.SimpleDateFormat/-century-start
+source src/java/text/SimpleDateFormat.vs
+span sha256:5370f29689d866b798ea79b7c30d9fc0be4955d44af4bcda4765ce54fb838fcf 239
+module fn fn.wasm sha256:6d594c1402b2c33ffc9a12cc0254f069e1434b7c3d7f4c989d81c210ca0e20cd 2523 kind=1 arity=64
+leaf fn 0 "System/currentTimeMillis"
+leaf fn 1 "java.util.TimeZone/-default"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "TZ"
+leaf fn 5 "System/getenv"
+leaf fn 6 "string?"
+leaf fn 7 "java.util.TimeZone/-zones"
+leaf fn 8 "contains?"
+leaf fn 9 "java.util.TimeZone/-aliases"
+leaf fn 10 "UTC"
+leaf fn 11 "\x02:id"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "java.util.TimeZone"
+leaf fn 15 "assoc"
+leaf fn 16 "reset!"
+leaf fn 17 "\x02:state"
+leaf fn 18 "\x02:millis"
+leaf fn 19 "\x02:zone"
+leaf fn 20 "\x02:lenient"
+leaf fn 21 "\x02:fdow"
+leaf fn 22 "\x02:mdays"
+leaf fn 23 "\x02:set"
+leaf fn 24 "\x02:stamps"
+leaf fn 25 "\x02:next"
+leaf fn 26 "vs.core/rt-ds-lit"
+leaf fn 27 "vs.core/rt-ds-put"
+leaf fn 28 "vs.core/rt-kvmap-ds"
+leaf fn 29 "atom"
+leaf fn 30 "java.util.GregorianCalendar"
+leaf fn 31 "java.util.GregorianCalendar/-add!"
+leaf fn 32 "java.util.GregorianCalendar/-complete"
+leaf fn 33 "get"
+leaf fn 34 "identity"
+leaf fn 35 "vs.core/num-integer?"
+leaf fn 36 "less-than"
+leaf fn 37 "greater-than"
+leaf fn 38 "Index "
+leaf fn 39 " out of bounds for length 17"
+leaf fn 40 "str"
+leaf fn 41 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 42 "\x02:message"
+leaf fn 43 "\x02:cause"
+leaf fn 44 "throw-error"
+leaf fn 45 "java.util.GregorianCalendar/-all-fields"
+leaf fn 46 "nth"
+leaf fn 47 "vs.core/rt-vec-lit"
+type 1 [:fn [[] [:tuple [:any [:arity "assoc" 5]] [:any [:no-instance :Seqable "[:tuple :long [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] t0 t1 [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :long [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any :union-width] [:any :union-width]]"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.text.SimpleDateFormat/-century-start" [] [1 :let "now" [2 :call "System/currentTimeMillis"] [3 :let "c" [4 :call "java.util.GregorianCalendar/-calendar" [5 :var "now"] [6 :call "java.util.TimeZone/getDefault"]] [7 :any "op do"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

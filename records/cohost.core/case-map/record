@@ -1,0 +1,56 @@
+vs-record 1
+name cohost.core/case-map
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:03e698c3cef73264ea04a8cf21ef17c6f0a28fa2b7dab050695f34e5e62505c3 429
+module meta meta.wasm sha256:635b627bf42f247b888a8e1623769e94be1c7bb303094839c233e6977ce71be8 1006 kind=0
+module fn fn.wasm sha256:e56cfee1e9bdf2a7ee2f13415bfcefa6a6992315adb62ccc3659699b2f213438 2096 kind=1 arity=68
+leaf meta 0 "cohost.core/case-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01case-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01case-f"
+leaf meta 11 "\x01test-f"
+leaf meta 12 "\x01tests"
+leaf meta 13 "\x01thens"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "\x02:doc"
+leaf meta 17 "Transforms a sequence of test constants and a corresponding sequence of then\x0a  expressions into a sorted map to be consumed by case*. The form of the map\x0a  entries are {(case-f test) [(test-f test) then]}."
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq-rest"
+leaf fn 1 "\x01vacohost.core/sorted-map"
+leaf fn 2 "cohost.core/map"
+leaf fn 3 "lookup-value"
+leaf fn 4 "cohost.core/vector"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "\x01vacohost.core/vector"
+leaf fn 7 "make-variadic-fn"
+leaf fn 8 "cons"
+leaf fn 9 "make-arity-fn"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "cohost.core/dot$asTransient"
+leaf fn 12 "cohost.core/seq"
+leaf fn 13 "cohost.core/first"
+leaf fn 14 "cohost.core/assoc!"
+leaf fn 15 "cohost.core/next"
+leaf fn 16 "cohost.core/dot$persistent"
+leaf fn 17 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 18 "cohost.core/is$clojure_lang_IEditableCollection"
+leaf fn 19 "cohost.core/conj!"
+leaf fn 20 "cohost.core/reduce1"
+leaf fn 21 "cohost.core/conj"
+inline cohost.core/into1
+inline cohost.core/zipmap
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil [:seq t1]] [:or :nil [:seq t5]] [:or :nil t6]] [:Seqable [:or :nil t6] t5] [:Seqable t3 t0]] [:fn [[[:fn [[t0] t1]] [:fn [[t0] t2]] t3 t4] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/case-map" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

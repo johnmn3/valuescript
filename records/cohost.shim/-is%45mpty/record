@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/-isEmpty
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7e088ba162f5b55f46525d4e83b65a5e7ae64de7b63df29a8e14974df289631a 195
+module meta meta.wasm sha256:51c7670b9207bfcecca9117bfce961ef05f7c73888646d7ec20043051e0491ae 488 kind=0
+module fn fn.wasm sha256:0f72fe11b5b77db1c18247f645bdf429e957982e6ed7571bbb061b06a50a777b 814 kind=1 arity=65
+leaf meta 0 "cohost.shim/-isEmpty"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.adapter/MList"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:state"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "deref"
+leaf fn 9 "empty?"
+inline cohost.adapter/mlist?
+type 1 [:all [t0 t1] [[:Get t0 [:key :state] [:atom t1]]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-isEmpty" ["x"] [1 :if [2 :call "cohost.adapter/mlist?" [3 :var "x"]] [4 :any "no-axiom empty?"] [5 :any "no-axiom empty?"]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

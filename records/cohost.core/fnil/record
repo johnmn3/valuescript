@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.core/fnil
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0cb690f1d4156615f6c96f3ec077b74663797c600146145e568b07b37cb42c5d 979
+module meta meta.wasm sha256:a0e0819f1a839fec67d89659df68c5f40920f0cbad56b56f8e413e550bfd1608 1237 kind=0
+module fn fn.wasm sha256:dc62f763b5ec6d6edd9ad81ad13669ff8bc48a9c96ec664034aaaf76646bcc5b 852 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9bf375e80f2550d31a8dd228cfa237f94fa1fb4bccb02cfbdf0743d85b69bb8f 828 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:5bb76dc2cfe4e8528df17bb78f86eb8adff4a188520dd8fced4425fce29b1127 985 kind=1 arity=68
+leaf meta 0 "cohost.core/fnil"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fnil"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01y"
+leaf meta 13 "\x01z"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "Takes a function f, and returns a function that calls f, replacing\x0a  a nil first argument to f with the supplied value x. Higher arity\x0a  versions can replace arguments in the second and third\x0a  positions (y, z). Note that the function f can take any number of\x0a  arguments, not just the one(s) being nil-patched."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.2"
+leaf meta 19 "\x02:static"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-293f7e7dc3ea0e15"
+leaf fn 1 "clo-91dd5ffb3bbd1b49"
+leaf fn 2 "clo-ea02c585b401402d"
+leaf fn 3 "clo-b8e2237f2c97e399"
+leaf fn 4 "make-variadic-fn"
+leaf fn 5 "cons"
+leaf fn 6 "make-arity-fn"
+leaf fn.1 0 "clo-9d558f370cc7aaf0"
+leaf fn.1 1 "clo-b6b105199e6b7360"
+leaf fn.1 2 "clo-f2717244be1ec1f4"
+leaf fn.1 3 "make-variadic-fn"
+leaf fn.1 4 "cons"
+leaf fn.1 5 "make-arity-fn"
+leaf fn.2 0 "clo-dfe8a15a73943642"
+leaf fn.2 1 "clo-2e8e80e4b6997c35"
+leaf fn.2 2 "clo-2d7eeb69460fa661"
+leaf fn.2 3 "make-variadic-fn"
+leaf fn.2 4 "cons"
+leaf fn.2 5 "make-arity-fn"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57] [[:Join t17 t19 t14] [:Join t17 t21 t45] [:Join t17 t24 t46] [:Join t18 t20 t15] [:Join t18 t22 t47] [:Join t18 t25 t48] [:Join t2 t3 t0] [:Join t2 t4 t49] [:Join t2 t6 t50] [:Join t2 t9 t51] [:Join t32 t35 t29] [:Join t32 t37 t52] [:Join t32 t40 t53] [:Join t33 t36 t30] [:Join t33 t38 t54] [:Join t33 t41 t55] [:Join t34 t39 t56] [:Join t34 t42 t57]] [:fn [[[:fn [[t0] t1]] t2] [:fn [[t3] t1] [[t4 t5] [:any [:arity "local" 2]]] [[t6 t7 t8] [:any [:arity "local" 3]]] [[t9 t10 t11 & t12] t13]]] [[[:fn [[t14 t15] t16]] t17 t18] [:fn [[t19 t20] t16] [[t21 t22 t23] [:any [:arity "local" 3]]] [[t24 t25 t26 & t27] t28]]] [[[:fn [[t29 t30] t31]] t32 t33 t34] [:fn [[t35 t36] t31] [[t37 t38 t39] [:any [:arity "local" 3]]] [[t40 t41 t42 & t43] t44]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/fnil" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

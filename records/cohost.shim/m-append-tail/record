@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.shim/m-append-tail
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c26844eb2fc0714c4f8afb8df581e7035977b7913776906682acc703d614934c 108
+module meta meta.wasm sha256:b303468ecc81bcb86d84c96a562aa82ad24ed79044cbfdded809d14213acec8a 800 kind=0
+module fn fn.wasm sha256:33507aafeaa006f0798a6c52e75ef9719006648a4ac8770734bce86f4e34a306 941 kind=1 arity=66
+leaf meta 0 "cohost.shim/m-append-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-append-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mt"
+leaf meta 10 "\x01sb"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:s"
+leaf fn 7 "\x02:append"
+leaf fn 8 "cohost.shim/h-sb-append!"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/rt-text-subs2"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :state] [:atom t5]] [:Get t2 [:key :append] t3] [:Get t2 [:key :s] t4] [:Join [:map :keyword t6] t5 t2] [:Seqable t5 [:tuple :keyword t6]]] [:fn [[t0 t1] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/m-append-tail" ["mt" "sb"] [1 :let "map__0" [2 :any "no-axiom deref"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "s" [9 :let "r__gdf1490577406_2" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1490577406_2"]]] [15 :let "append" [16 :let "r__gdf1490577406_3" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1490577406_3"]]] [22 :any "op do"]]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

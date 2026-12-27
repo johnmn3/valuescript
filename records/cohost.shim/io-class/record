@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.shim/io-class
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8c8e6fec4bca6fda2ed641c6a80bb7734731490d8075c5c6b2a55845bd53cc69 381
+module meta meta.wasm sha256:beb414f102dc15242dc4dbca0f36f9e4f3c5fa9cedd7052020a238a610311462 1094 kind=0
+module fn fn.wasm sha256:ec8d57b832c0aace2677b899545e9eb9bfd4a6f77fe222b7aea6602242baac7c 2513 kind=1 arity=65
+leaf meta 0 "cohost.shim/io-class"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01io-class"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The io layer's record class object standing for a java.io token,\x0a   for a host type table's extend positions (a host whose protocols\x0a   dispatch on types names these in its table; URL/URI name the\x0a   layer's never-constructed dispatch types -- their values are\x0a   cohost.http's and cannot dispatch there, a named boundary)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01token"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.io.File"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "cohost.io/FileValue"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x01java.io.InputStream"
+leaf fn 5 "cohost.io/InputStreamValue"
+leaf fn 6 "\x01java.io.BufferedInputStream"
+leaf fn 7 "cohost.io/BufferedInputStreamValue"
+leaf fn 8 "\x01java.io.OutputStream"
+leaf fn 9 "cohost.io/OutputStreamValue"
+leaf fn 10 "\x01java.io.BufferedOutputStream"
+leaf fn 11 "cohost.io/BufferedOutputStreamValue"
+leaf fn 12 "\x01java.io.Reader"
+leaf fn 13 "cohost.io/ReaderValue"
+leaf fn 14 "\x01java.io.BufferedReader"
+leaf fn 15 "cohost.io/BufferedReaderValue"
+leaf fn 16 "\x01java.io.Writer"
+leaf fn 17 "cohost.io/WriterValue"
+leaf fn 18 "\x01java.io.BufferedWriter"
+leaf fn 19 "cohost.io/BufferedWriterValue"
+leaf fn 20 "\x01java.net.URL"
+leaf fn 21 "cohost.io/UrlDispatch"
+leaf fn 22 "\x01java.net.URI"
+leaf fn 23 "cohost.io/UriDispatch"
+leaf fn 24 "\x01java.net.Socket"
+leaf fn 25 "cohost.io/SocketValue"
+leaf fn 26 "\x01java.net.ServerSocket"
+leaf fn 27 "cohost.io/ServerSocketValue"
+inline cohost.io/dispatch-class
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/prog-h-type-def!"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/io-class" ["token"] [1 :call "cohost.io/dispatch-class" [2 :var "token"]]]
+cost none :callee 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,3 @@
+java.nio.file.Files/readAllLines
+seq
+vs.macros/defn-core

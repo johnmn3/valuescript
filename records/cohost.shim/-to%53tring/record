@@ -1,0 +1,87 @@
+vs-record 1
+name cohost.shim/-toString
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:96347ad5df81f426a33071613d5b0b296298c949608731d822929adf262d1873 1069
+module meta meta.wasm sha256:2090c62784749fde2577a179a132c07d35f4e4d5b9828ee56097188985394cde 489 kind=0
+module fn fn.wasm sha256:7b2bfe7d01ce191f9e6d4a9ac1303c81f2796ac2feeca8e4e9fd1bd8dfa75efa 10013 kind=1 arity=65
+leaf meta 0 "cohost.shim/-toString"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-sb?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/h-sb-str"
+leaf fn 3 "cohost.shim/h-regex?"
+leaf fn 4 "cohost.adapter/installed"
+leaf fn 5 "deref"
+leaf fn 6 "\x02:re-source"
+leaf fn 7 "\x02:cohost.adapter/absent"
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--3"
+leaf fn 10 "identical?"
+leaf fn 11 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "contains?"
+leaf fn 16 "cohost: adapter provides no "
+leaf fn 17 "vs.core/rt-str2-door"
+leaf fn 18 "vs.core/prog--str--2"
+leaf fn 19 "\x02:capability"
+leaf fn 20 "map?"
+leaf fn 21 "\x02:cohost.http/uri"
+leaf fn 22 "\x02:cohost/kind"
+leaf fn 23 "vs.core/prog--get--2"
+leaf fn 24 "vs.core/num-equals"
+leaf fn 25 "\x02:cohost.http/url"
+leaf fn 26 "\x02:raw"
+leaf fn 27 "\x02:cohost.io/file"
+leaf fn 28 "vs.core/prog-h-vs-type"
+leaf fn 29 "cohost.io/FileValue"
+leaf fn 30 "vs.core/prog-h-type-key"
+leaf fn 31 "cohost.io/InputStreamValue"
+leaf fn 32 "cohost.io/BufferedInputStreamValue"
+leaf fn 33 "cohost.io/OutputStreamValue"
+leaf fn 34 "cohost.io/BufferedOutputStreamValue"
+leaf fn 35 "cohost.io/ReaderValue"
+leaf fn 36 "cohost.io/BufferedReaderValue"
+leaf fn 37 "cohost.io/WriterValue"
+leaf fn 38 "cohost.io/BufferedWriterValue"
+leaf fn 39 "cohost.io/ServerSocketValue"
+leaf fn 40 "cohost.io/SocketValue"
+leaf fn 41 "\x02:kind"
+leaf fn 42 "\x02:path"
+leaf fn 43 "\x02:cohost.io/string-writer"
+leaf fn 44 ""
+leaf fn 45 "string?"
+leaf fn 46 "sequential?"
+leaf fn 47 "vs.interop/java-str"
+leaf fn 48 "apply"
+leaf fn 49 "\x02:state"
+leaf fn 50 "\x02:out"
+leaf fn 51 "\x02:bytes"
+leaf fn 52 "cohost.io/utf8-decode"
+leaf fn 53 "\x02:text"
+leaf fn 54 "\x02:cohost.io/byte-output-stream"
+leaf fn 55 "cohost.shim/h-exception-string"
+leaf fn 56 "cohost.shim/h-exception?"
+leaf fn 57 "cohost.shim/h-namespace?"
+leaf fn 58 "ns-name"
+leaf fn 59 "str"
+leaf fn 60 "cohost.shim/h-double-str"
+leaf fn 61 "vs.core/num-float?"
+leaf fn 62 "\x01java.lang.NullPointerException"
+leaf fn 63 "cohost.adapter/ex*"
+inline cohost.adapter/ns-name*
+inline cohost.adapter/re-source
+inline cohost.http/is?
+inline cohost.io/file-path
+inline cohost.io/is?
+inline cohost.io/output-bytes
+inline cohost.io/written-text
+inline cohost.shim/nn
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Counted t1] [:Counted t2] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t10]] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t8]] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t9]] [:Get [:or :nil t0] [:key :kind] t11] [:Get [:or :nil t0] [:key :path] t12] [:Get [:or :nil t0] [:key :raw] t13] [:Get [:or :nil t0] [:key :state] [:atom t3]] [:Get [:or :nil t0] [:key :state] [:atom t5]] [:Get t3 [:key :bytes] t1] [:Get t4 [:key :bytes] t2] [:Get t5 [:key :out] t6] [:Get t5 [:key :text] [:or :nil t7]] [:Get t6 [:key :state] [:atom t4]] [:Join :keyword t14 t15] [:Join :keyword t16 t17] [:Join :keyword t18 t19] [:Join t10 t11 t22] [:Join t20 :nil t14] [:Join t21 :nil t16] [:Join t22 :nil t18] [:Join t8 t11 t20] [:Join t9 t11 t21]] [:fn [[[:or :nil t0]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-toString" ["x"] [1 :if [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :let "callee__v'1" [6 :any "op var"] [7 :any "op call"]] [8 :if [9 :let "callee__v'2" [10 :any "op var"] [11 :any "op call"]] [12 :call "cohost.adapter/re-source" [13 :var "x"]] [14 :if [15 :let "or__0" [16 :call "cohost.http/is?" [17 :const :other] [18 :var "x"]] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "cohost.http/is?" [23 :const :other] [24 :var "x"]]]] [25 :let "r__gdf1364419921_0" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf1364419921_0"]]] [31 :if [32 :call "cohost.io/is?" [33 :const :other] [34 :var "x"]] [35 :call "cohost.io/file-path" [36 :var "x"]] [37 :if [38 :call "cohost.io/is?" [39 :const :other] [40 :var "x"]] [41 :call "cohost.io/written-text" [42 :var "x"]] [43 :if [44 :call "cohost.io/is?" [45 :const :other] [46 :var "x"]] [47 :call "cohost.io/utf8-decode" [48 :call "cohost.io/output-bytes" [49 :var "x"]]] [50 :if [51 :let "and__0" [52 :any "op var"] [53 :if [54 :var "and__0"] [55 :let "callee__v'3" [56 :any "op var"] [57 :any "op call"]] [58 :var "and__0"]]] [59 :let "callee__v'4" [60 :any "op var"] [61 :any "op call"]] [62 :if [63 :let "callee__v'5" [64 :any "op var"] [65 :any "op call"]] [66 :any "no-axiom str"] [67 :if [68 :let "and__0'1" [69 :any "op var"] [70 :if [71 :var "and__0'1"] [72 :any "no-axiom vs.core/num-float?"] [73 :var "and__0'1"]]] [74 :let "callee__v'6" [75 :any "op var"] [76 :any "op call"]] [77 :any "no-axiom str"]]]]]]]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

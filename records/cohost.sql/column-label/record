@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.sql/column-label
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:99e33e783ad40e2180250323db203797e3491b231d51ad2f4042882e23fa4cff 214
+module meta meta.wasm sha256:13859e8adc8503a9cb8663c77ec0480b7e19585b065a2548cefb8b6e10a04596 795 kind=0
+module fn fn.wasm sha256:b708399399c4f662237dc35f74c741cf3e742ffe42439c751dc0348db50e1b81 2142 kind=1 arity=66
+leaf meta 0 "cohost.sql/column-label"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01column-label"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rs"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "\x02:cols"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "The column index is out of range: "
+leaf fn 7 "vs.core/rt-str2-door-l"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "\x01java.sql.SQLException"
+leaf fn 11 "str"
+leaf fn 12 "cohost.adapter/ex*"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/prog--nth--2"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "vs.core/rt-str2-door"
+inline cohost.sql/sql-error
+type 1 [:all [t0 t1 t2] [[:Counted t2] [:Get t0 [:key :cols] t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/column-label" ["rs" "c"] [1 :if [2 :any "no-axiom number?"] [3 :let "i" [4 :op "dec" ["raw"] [5 :any "no-axiom vs.core/num-long"]] [6 :any "op do"]] [7 :any "no-axiom str"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

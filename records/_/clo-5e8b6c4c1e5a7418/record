@@ -1,0 +1,10 @@
+vs-record 1
+name clo-5e8b6c4c1e5a7418
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-5e8b6c4c1e5a7418 clo-5e8b6c4c1e5a7418.wasm sha256:72c1feaa2cc7cb558a8fb1dd2cd22092953ad0352edd3dea490f4335ba706ef3 517 kind=1 cid=clo-5e8b6c4c1e5a7418 capc=0 argc=1 arity=65
+leaf clo-5e8b6c4c1e5a7418 0 "clojure.lang/IPending"
+leaf clo-5e8b6c4c1e5a7418 1 "vs.core/prog-h-type-object"
+leaf clo-5e8b6c4c1e5a7418 2 "vs.interop/instance-of?"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

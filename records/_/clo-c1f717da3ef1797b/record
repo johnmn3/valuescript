@@ -2,7 +2,7 @@ vs-record 1
 name clo-c1f717da3ef1797b
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
-module clo-c1f717da3ef1797b clo-c1f717da3ef1797b.wasm sha256:73ad20ee27494ecfd8b898533ca5136fc2749e308749a9b9319e8c8bee0553c5 2271 kind=1 cid=clo-c1f717da3ef1797b capc=4 argc=0 arity=68
+module clo-c1f717da3ef1797b clo-c1f717da3ef1797b.wasm sha256:a2985a1a3f91624b2557165a7cdaa15c2646eb97a5a3d14c01cd51cb8ab8f5ed 2350 kind=1 cid=clo-c1f717da3ef1797b capc=4 argc=0 arity=68
 leaf clo-c1f717da3ef1797b 0 "clo-bc24a9c1a008874a"
 leaf clo-c1f717da3ef1797b 1 "clo-481cdd6c1c4c4747"
 leaf clo-c1f717da3ef1797b 2 "try-runtime"
@@ -30,4 +30,4 @@ leaf clo-c1f717da3ef1797b 23 "dissoc"
 leaf clo-c1f717da3ef1797b 24 "vs.core/prog-h-state-swap-plain3"
 leaf clo-c1f717da3ef1797b 25 "vs.core/num-mul"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

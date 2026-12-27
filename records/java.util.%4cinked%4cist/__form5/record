@@ -1,0 +1,75 @@
+vs-record 1
+name java.util.LinkedList/__form5
+source src/java/util/LinkedList.vs
+span sha256:448ca886f14429e489e1538a39eda7f20cc7cd40f92a58c0e57453e119b69cd5 1965
+module meta meta.wasm sha256:7ee7f26f59c81d053062acd24886eaca89bedff37204b084fb38d8001f031bb9 2462 kind=0
+leaf meta 0 "java.util.LinkedList"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractSequentialList"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.List"
+leaf meta 5 "java.util.Deque"
+leaf meta 6 "java.util.Queue"
+leaf meta 7 "java.lang.Cloneable"
+leaf meta 8 "java.io.Serializable"
+leaf meta 9 "java.util.SequencedCollection"
+leaf meta 10 "java.util.Collection"
+leaf meta 11 "java.lang.Iterable"
+leaf meta 12 "vs.core/rt-ds-lit"
+leaf meta 13 "vs.core/rt-ds-put"
+leaf meta 14 "vs.core/rt-vec-ds"
+leaf meta 15 "\x02:ctor"
+leaf meta 16 "clo-f36ab8dfacb110ed"
+leaf meta 17 "clo-9b1df65198f8ac8c"
+leaf meta 18 "cons"
+leaf meta 19 "make-arity-fn"
+leaf meta 20 "\x02:methods"
+leaf meta 21 "get"
+leaf meta 22 "clo-cdccf1a1e868572d"
+leaf meta 23 "set"
+leaf meta 24 "clo-10c8e5a34740d3db"
+leaf meta 25 "remove"
+leaf meta 26 "clo-4d38dd932f3b1c04"
+leaf meta 27 "clo-10e6908560035f4f"
+leaf meta 28 "offer"
+leaf meta 29 "clo-a349f0a8288d7016"
+leaf meta 30 "offerFirst"
+leaf meta 31 "clo-58bb2022f8782e63"
+leaf meta 32 "offerLast"
+leaf meta 33 "push"
+leaf meta 34 "clo-e936f3583d8f7631"
+leaf meta 35 "pop"
+leaf meta 36 "element"
+leaf meta 37 "clo-926f7d8ec523bc20"
+leaf meta 38 "poll"
+leaf meta 39 "clo-6136d8cd9c72bd1a"
+leaf meta 40 "pollFirst"
+leaf meta 41 "pollLast"
+leaf meta 42 "clo-b4b69ae8492c7753"
+leaf meta 43 "peek"
+leaf meta 44 "clo-9ef0e8345671037d"
+leaf meta 45 "peekFirst"
+leaf meta 46 "peekLast"
+leaf meta 47 "clo-e40ebe1dce605f2d"
+leaf meta 48 "descendingIterator"
+leaf meta 49 "clo-7a4714ce59605213"
+leaf meta 50 "removeFirstOccurrence"
+leaf meta 51 "clo-4a1430f2a4fdbfae"
+leaf meta 52 "removeLastOccurrence"
+leaf meta 53 "clo-00540951cf9c416f"
+leaf meta 54 "vs.core/rt-kvmap-ds"
+leaf meta 55 "vs.interop/register-class!"
+inline java.util.AbstractList/-first-or-throw
+inline java.util.AbstractList/-from
+inline java.util.AbstractList/-new
+inline java.util.AbstractList/-remove-at!
+inline java.util.AbstractList/-remove-element!
+inline java.util.AbstractList/-set-v!
+inline java.util.AbstractList/-v
+inline java.util.Iterator/-over
+inline java.util.LinkedList/-check-element-index
+inline java.util.LinkedList/-poll-first!
+inline java.util.LinkedList/-poll-last!
+inline java.util.LinkedList/-remove-last-occurrence!
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

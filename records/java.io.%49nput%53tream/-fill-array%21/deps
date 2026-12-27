@@ -1,0 +1,14 @@
++
+<
+aset
+clojure.core/get
+count
+inc
+java.io.InputStream/-signed
+string?
+vector?
+vs.core/rt-map?
+vs.interop/invoke
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core

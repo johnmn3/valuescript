@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.io/written-text
+source vendor/cohost/src/cohost/io.cljc
+span sha256:77082d4c40307fadfcf7b5a3ab76a2c316cf22daf4f906fd4a4918f8d1edc684 597
+module meta meta.wasm sha256:d91406ff9610c529337c5a042f2e9855990ed2155b501864c58b315b63a07237 905 kind=0
+module fn fn.wasm sha256:0da70f89788461da934a27513b232747fce0cff6754edb07d10165f223adedac 1927 kind=1 arity=65
+leaf meta 0 "cohost.io/written-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01written-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The writer's accumulated text. On the JVM a StringWriter's buffer is\x0a   `.toString` of the StringBuilder on the record, no atom deref."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01w"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 ""
+leaf fn 1 "string?"
+leaf fn 2 "sequential?"
+leaf fn 3 "vs.interop/java-str"
+leaf fn 4 "lookup-value"
+leaf fn 5 "apply"
+leaf fn 6 "\x02:state"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:out"
+leaf fn 11 "\x02:bytes"
+leaf fn 12 "cohost.io/utf8-decode"
+leaf fn 13 "\x02:text"
+inline cohost.io/output-bytes
+inline cohost.io/string-builder-under
+inline cohost.io/text-buf-str
+inline cohost.io/writer-state-atom
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t1] [:Get t0 [:key :state] [:atom t3]] [:Get t2 [:key :bytes] t1] [:Get t3 [:key :out] t4] [:Get t3 [:key :text] [:or :nil t5]] [:Get t4 [:key :state] [:atom t2]]] [:fn [[t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/written-text" ["w"] [1 :let "if_let__0" [2 :call "cohost.io/string-builder-under" [3 :var "w"]] [4 :if [5 :var "if_let__0"] [6 :let "sb" [7 :var "if_let__0"] [8 :call "cohost.io/text-buf-str" [9 :var "sb"]]] [10 :let "st" [11 :any "no-axiom deref"] [12 :if [13 :let "r__gdf1785655912_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf1785655912_1"]]] [19 :call "cohost.io/utf8-decode" [20 :call "cohost.io/output-bytes" [21 :let "r__gdf1785655912_2" [22 :any "no-axiom vs.core/rt-get-door"] [23 :if [24 :any "no-axiom vs.core/rt-same?"] [25 :any "no-axiom vs.core/prog--get--2"] [26 :var "r__gdf1785655912_2"]]]]] [27 :let "buf" [28 :let "r__gdf1785655912_3" [29 :any "no-axiom vs.core/rt-get-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--get--2"] [33 :var "r__gdf1785655912_3"]]] [34 :call "cohost.io/text-buf-str" [35 :var "buf"]]]]]]]]
+cost none :callee 8
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

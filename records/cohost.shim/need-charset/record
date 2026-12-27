@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.shim/need-charset
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c6a757f49bca9690b6a8b8f6fa86ce764ec90c7d9d5e975ba328e4d45814b774 127
+module meta meta.wasm sha256:67526beb1ff78e21c4aa3138ba47aeaf267997547f121d86d022de041d3f87c6 784 kind=0
+module fn fn.wasm sha256:2574e484097aa994c0083a808360e0d02b315b441e783ec3c3a235471fd11e49 1284 kind=1 arity=65
+leaf meta 0 "cohost.shim/need-charset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01need-charset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "cohost.shim/charset-aliases"
+leaf fn 2 "lookup-value"
+leaf fn 3 "cohost.shim/h-lower-case"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "vs.core/prog-h-vs-type"
+leaf fn 7 "cohost.shim/Charset"
+leaf fn 8 "vs.core/prog-h-type-key"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "\x02:name"
+leaf fn 11 "\x01java.io.UnsupportedEncodingException"
+leaf fn 12 "str"
+leaf fn 13 "cohost.adapter/ex*"
+leaf fn 14 "throw-error"
+inline cohost.shim/charset-canonical
+type 1 [:all [t0 t1] [[:Get t0 [:key :name] t1]] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/need-charset" ["cs"] [1 :let "or__0" [2 :call "cohost.shim/charset-canonical" [3 :var "cs"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "op throw"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

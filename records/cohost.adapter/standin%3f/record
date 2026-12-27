@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.adapter/standin?
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:7accc6f4786b92a398a499568b2b33821a8636b12ecd9642914f7fa730268a06 70
+module meta meta.wasm sha256:d0d0b47993e1de42f7f22a7d66f428b6f056d2aa8952520be5e03b90b60bb6d5 736 kind=0
+module fn fn.wasm sha256:3648ae7f0ac6130578c0ff729ed76cda3de7fe81c0b9f1847879b44866ee20d6 720 kind=1 arity=66
+leaf meta 0 "cohost.adapter/standin?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01standin?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tag"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost/standin"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "vs.core/num-equals"
+type 1 [:all [t0 t1 t2] [[:Get t1 [:key :cohost/standin] t2]] [:fn [[t0 t1] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/standin?" ["tag" "x"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-equals"] [6 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

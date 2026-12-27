@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.shim/-getLineNumber
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:12d33e34cb0934b7b4957c9a2e2c5d4102d756ceabb8b3e8d1aa5cf8c8d77625 156
+module value value.wasm sha256:5c5b51d3fa2ef544c8f0306576b746c05824f90b6131b949e83578e32f6bf97c 772 kind=2
+module meta meta.wasm sha256:3d6d4d7f991658c94818878a15ba4c401ad294d01fd356ae34f470dbbcfd531b 491 kind=0
+leaf value 0 "cohost.shim/-getLineNumber"
+leaf value 1 "getLineNumber"
+leaf value 2 "\x02:cohost.io/pushback-reader"
+leaf value 3 "cohost.io/line-number"
+leaf value 4 "make-fn-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "identity"
+leaf value 8 "clo-b7f5665d423a6319"
+leaf value 9 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getLineNumber"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil] [:any [:no-summary "vs.core/prog--nth--2"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getLineNumber" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

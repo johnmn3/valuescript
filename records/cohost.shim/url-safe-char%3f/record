@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/url-safe-char?
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fb211557fb6f9cd6ef6e4c0f68c59f69c10c78a3a96a9b16dbc3446c61221256 119
+module meta meta.wasm sha256:2d5591bdc7673cf14bb4ebea451b9e06907cf95ceb6bf064d6af8a1a1ba535e9 787 kind=0
+module fn fn.wasm sha256:0d27cad2cee26ef25414ea6dbd659e0d49dac63e9a54b875a737399b2a7c7791 1394 kind=1 arity=65
+leaf meta 0 "cohost.shim/url-safe-char?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01url-safe-char?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01u"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-le"
+leaf fn 1 "=="
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/url-safe-char?" ["u"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom vs.core/num-le"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-le"] [7 :var "and__0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :let "and__0'1" [13 :any "no-axiom vs.core/num-le"] [14 :if [15 :var "and__0'1"] [16 :any "no-axiom vs.core/num-le"] [17 :var "and__0'1"]]] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "or__2" [22 :let "and__0'2" [23 :any "no-axiom vs.core/num-le"] [24 :if [25 :var "and__0'2"] [26 :any "no-axiom vs.core/num-le"] [27 :var "and__0'2"]]] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :let "or__3" [32 :any "no-axiom =="] [33 :if [34 :var "or__3"] [35 :var "or__3"] [36 :let "or__4" [37 :any "no-axiom =="] [38 :if [39 :var "or__4"] [40 :var "or__4"] [41 :let "or__5" [42 :any "no-axiom =="] [43 :if [44 :var "or__5"] [45 :var "or__5"] [46 :any "no-axiom =="]]]]]]]]]]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,13 @@
+<
+=
+count
+first
+map?
+not
+seq?
+vec
+vector?
+vs.core/rt-arr-kind
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

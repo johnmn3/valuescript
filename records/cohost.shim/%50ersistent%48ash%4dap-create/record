@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/PersistentHashMap-create
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f0bace1f80737b2abf1216fdf48585efb30f732e2f5386bc82ec0bd39c564981 119
+module meta meta.wasm sha256:4123dc68774c4fb58f6f34a2a769e2bb7e9e3b8f6be0d1a26011ce49f4f88cc7 504 kind=0
+module fn fn.wasm sha256:4fed9889dce0a93dcff5513246ed53c90c5d075a3e240fb2a43aced147480970 1268 kind=1 arity=65
+leaf meta 0 "cohost.shim/PersistentHashMap-create"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:on"
+leaf fn 1 "cohost.memory/fill-state"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "identical?"
+leaf fn 5 "seq"
+leaf fn 6 "cohost.memory/hosting"
+leaf fn 7 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 8 "\x02:type"
+leaf fn 9 "\x02:cohost.memory/no-hosting"
+leaf fn 10 "\x02:op"
+leaf fn 11 "\x02:constructors"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-get-door"
+leaf fn 16 "vs.core/prog--get--2"
+leaf fn 17 "\x02:map"
+leaf fn 18 "hash-map"
+leaf fn 19 "apply"
+inline cohost.memory/fill-on?
+inline cohost.memory/make-map
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/PersistentHashMap-create" ["kvs"] [1 :if [2 :call "cohost.memory/fill-on?"] [3 :call "cohost.memory/make-map" [4 :any "no-axiom seq"]] [5 :any "no-axiom apply"]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

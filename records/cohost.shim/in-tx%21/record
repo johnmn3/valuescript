@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.shim/in-tx!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:89f11ab00b51b31a1b216bf3ec455c2d8d6addb0b11ef63663e9b9d3f53a1fe2 112
+module meta meta.wasm sha256:638410def174699f44ba0dac5beb71d66cfa83d5405c87dde1671aa9f4a6e163 755 kind=0
+module fn fn.wasm sha256:c0a9662608723cafcadeaad69cc36bea537158196182d276c8909d7b792b1554 734 kind=1 arity=64
+leaf meta 0 "cohost.shim/in-tx!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01in-tx!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/tx"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x01java.lang.IllegalStateException"
+leaf fn 4 "No transaction running"
+leaf fn 5 "cohost.adapter/ex*"
+leaf fn 6 "throw-error"
+type 1 [:fn [[] :nil]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/in-tx!" [] [1 :if [2 :any "no-axiom nil?"] [3 :any "op throw"] [4 :const nil]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

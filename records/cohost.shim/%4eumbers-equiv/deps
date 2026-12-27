@@ -1,0 +1,6 @@
+==
+apply
+cohost.shim/Numbers-equiv
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/and-core

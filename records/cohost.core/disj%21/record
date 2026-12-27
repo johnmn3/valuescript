@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.core/disj!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2ccffc9ab790070890f696f310cb94e568fe65a2645dee688ef37eff2253a3b1 428
+module meta meta.wasm sha256:0a447a254dd07bea189fddfc178002ab7cd4c3a1e6c10bc7bc7f7f013056f74e 1028 kind=0
+module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:50cf3a2d8017c67c2f23ce27fa916d670843f0219a03c091366119ebcf6627d1 598 kind=1 arity=66
+leaf meta 0 "cohost.core/disj!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01disj!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01set"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01ks"
+leaf meta 14 "list"
+leaf meta 15 "\x02:doc"
+leaf meta 16 "disj[oin]. Returns a transient set of the same (hashed/sorted) type, that\x0a  does not contain key(s)."
+leaf meta 17 "\x02:added"
+leaf meta 18 "1.1"
+leaf meta 19 "\x02:static"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf fn.1 0 "cohost.core/dot$disjoin"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.core/cast$clojure_lang_ITransientSet"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0] t0] [[:nil t1] t2] [[:nil t3 & t4] t5]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/disj!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

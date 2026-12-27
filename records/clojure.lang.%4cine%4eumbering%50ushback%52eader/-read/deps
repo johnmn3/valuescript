@@ -1,0 +1,10 @@
+=
+assoc
+deref
+get
+inc
+java.io.PushbackReader/-read
+java.io.Reader/-st
+reset!
+vs.macros/defn-core
+vs.macros/or-core

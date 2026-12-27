@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/-isAlive
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c456ff835a93743cb3f74a482664de69b7d3dc71469b3d56975d9ae66e96e81d 247
+module meta meta.wasm sha256:b899b4039becf46e59aa8321a2097651368c8f002efd733b522c81949c2fd78a 488 kind=0
+module fn fn.wasm sha256:86d2aec01aafd7d116f283fc99692a878c143161c3ad45fe56cdc142021d8d0d 1054 kind=1 arity=65
+leaf meta 0 "cohost.shim/-isAlive"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/thread"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:running"
+leaf fn 7 "\x02:state"
+leaf fn 8 "deref"
+leaf fn 9 "\x01java.lang.ClassCastException"
+leaf fn 10 "class "
+leaf fn 11 "cohost.shim/class-of"
+leaf fn 12 " cannot be cast to class java.lang.Thread"
+leaf fn 13 "str"
+leaf fn 14 "cohost.adapter/ex*"
+leaf fn 15 "throw-error"
+inline cohost.thread/thread-alive?
+inline cohost.thread/thread-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t0] [:Counted t1] [:Get [:or :nil t0] [:key :cohost/kind] t2] [:Get [:or :nil t0] [:key :state] [:atom t3]] [:Get t0 [:key :cohost/kind] [:or :nil t4]] [:Get t0 [:key :kind] t5] [:Get t0 [:key :supers] t1] [:Join :keyword t6 t7] [:Join [:or :nil [:seq t13]] [:or :nil [:seq t10]] t9] [:Join [:or :nil t4] :nil t12] [:Join t4 t5 t8] [:Join t8 :nil t6] [:Join t9 [:or :nil [:seq t10]] [:or :nil t11]] [:Seqable t1 t13] [:Seqable t11 t10]] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-isAlive" ["x"] [1 :if [2 :call "cohost.thread/thread-value?" [3 :var "x"]] [4 :call "cohost.thread/thread-alive?" [5 :var "x"]] [6 :any "op throw"]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

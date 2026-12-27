@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/SDFVal--vs-mat
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5a0a470fc7ec0527d6bd4e301ec110f4e9fa6d6976b61bd5aa896b390fde0b30 120
+order 1000000
+module fn fn.wasm sha256:d2cb2b0d785f3bdd63f0a6699e1e9afaf167837629ec8035fa8228a83662a3bf 582 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.shim/SDFVal"
+leaf fn 2 "\x02:state"
+leaf fn 3 "vs.core/rt-struct-get"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.core/rt-typed-t"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/SDFVal--vs-mat" ["s__vsrec"] [1 :any "no-axiom vs.core/rt-typed-t"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.scan/with-source
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:2e9ecd79d1c74399cd540e328bf93680580000351135b9084f5d0dfbb7e65597 580
+module meta meta.wasm sha256:c9ad2a40c799e520b183aa33bc26b3fc46431174d67d9a16762b47f7d2dacf92 1118 kind=0
+module fn fn.wasm sha256:576a13f3f7fb529300f18dc7ce98ed66a953fdef0c1cfbfc7974738a177df4b0 1397 kind=1 arity=68
+leaf meta 0 "cohost.scan/with-source"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-source"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Run thunk as the read of text (resolved) with its spans; path (or nil) is\x0a   where it came from. thunk gets a fn of no args that read-forms calls as\x0a   each top-level form is read (before its cb), so provenance-key knows which\x0a   one is being read. Nests: a load inside a form is read inside it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01text"
+leaf meta 12 "\x01spans"
+leaf meta 13 "\x01path"
+leaf meta 14 "\x01thunk"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:text"
+leaf fn 1 "\x02:spans"
+leaf fn 2 "\x02:path"
+leaf fn 3 "\x02:file-key"
+leaf fn 4 "cohost.scan/ext-key"
+leaf fn 5 "\x02:count"
+leaf fn 6 "vs.core/rt-ds-lit"
+leaf fn 7 "vs.core/rt-ds-put"
+leaf fn 8 "vs.core/rt-kvmap-ds"
+leaf fn 9 "atom"
+leaf fn 10 "identity"
+leaf fn 11 "vs.core/rt-win-open"
+leaf fn 12 "vs.core/rt-win-q1"
+leaf fn 13 "vs.core/rt-win-q2"
+leaf fn 14 "cohost.scan/reading"
+leaf fn 15 "lookup-value"
+leaf fn 16 "conj"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 18 "clo-9c0e1143b57ec6c4"
+leaf fn 19 "clo-e27ee6484da03acb"
+leaf fn 20 "try-runtime"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t2]] [:fn [[t0 t1 [:or :nil t2] [:fn [[[:fn [[] :nil]]] t3]]] t3]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/with-source" ["text" "spans" "path" "thunk"] [1 :let "info" [2 :any "no-axiom atom"] [3 :any "op do"]]]
+cost none :any 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

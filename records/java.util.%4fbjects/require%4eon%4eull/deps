@@ -1,0 +1,6 @@
+java.util.Objects/-call0
+nil?
+string?
+vs.interop/throw!
+vs.macros/defn-core
+vs.macros/or-core

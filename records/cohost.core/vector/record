@@ -1,0 +1,55 @@
+vs-record 1
+name cohost.core/vector
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5de1de65ecb90b1439a6c2d3d8cad8e75b84a4391f305f5703149a9eb3d01932 460
+module meta meta.wasm sha256:46a93fd8c2c65d16e79dae0a9b8e1ffa3675d55d692acb240fa1bde573f9b611 1171 kind=0
+module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:6862da187a9327a2ce3c5ba44d8810daab692b7f9a12c8aa00c035fc23614da7 447 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:f892905382b76b24d320c57ec73cbb210d03e8a4d930b21787672b44378a8afb 476 kind=1 arity=66
+module fn.3 fn.3.wasm sha256:b0661e4f5b85662f39612c305e17a0d6e9f72af7873a0e06c93c26a0794a4fd0 513 kind=1 arity=67
+module fn.4 fn.4.wasm sha256:ee64738d8ef91e02136601737e069e5acc6c48881ecf8e09191c5b787268b84f 668 kind=1 arity=68
+module fn.5 fn.5.wasm sha256:d17ce7c5c1f5bfdc7fddd45a4c07f6fe297af1985e52e69842b7d789fb3a6dc4 709 kind=1 arity=69
+module fn.6 fn.6.wasm sha256:cd66df1c1dc91082feb058f880885f598c468f6e2217b753dc965f993ab5ef35 750 kind=1 arity=70
+leaf meta 0 "cohost.core/vector"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vector"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01c"
+leaf meta 13 "\x01d"
+leaf meta 14 "\x01e"
+leaf meta 15 "\x01f"
+leaf meta 16 "\x01&"
+leaf meta 17 "\x01args"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-vec-ds"
+leaf meta 21 "vs--listv"
+leaf meta 22 "\x02:doc"
+leaf meta 23 "Creates a new vector containing the args."
+leaf meta 24 "\x02:added"
+leaf meta 25 "1.0"
+leaf meta 26 "\x02:static"
+leaf meta 27 "vs.core/rt-kvmap-ds"
+leaf meta 28 "merge"
+leaf meta 29 "vs.core/prog-h-def-meta!"
+leaf fn.1 0 "vs.core/rt-vec-lit"
+leaf fn.2 0 "vs.core/rt-vec-lit"
+leaf fn.3 0 "vs.core/rt-vec-lit"
+leaf fn.4 0 "vs.core/rt-vec-lit"
+leaf fn.5 0 "vs.core/rt-vec-lit"
+leaf fn.6 0 "vs.core/rt-vec-lit"
+inline cohost.shim/LazilyPersistentVector-create
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [] [:fn [[] [:tuple]] [[t0] [:tuple t0]] [[t1 t2] [:tuple t1 t2]] [[t3 t4 t5] [:tuple t3 t4 t5]] [[t6 t7 t8 t9] [:tuple t6 t7 t8 t9]] [[t10 t11 t12 t13 t14] [:tuple t10 t11 t12 t13 t14]] [[t15 t16 t17 t18 t19 t20] [:tuple t15 t16 t17 t18 t19 t20]] [[t21 t22 t23 t24 t25 t26 & t27] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/vector" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

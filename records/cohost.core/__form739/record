@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.core/__form739
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a6119880fd2f18b7d56162a8fa7393ee00cebc6d47c0545d7ef439de5a61bacd 657
+module meta meta.wasm sha256:0a3ab6e91289b7bd41a86bed91b6b3452790afe459ce29d6164dbafc0cfb2b94 887 kind=0
+leaf meta 0 "cohost.core/some->>"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01some->>"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01expr"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01forms"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "When expr is not nil, threads it into the first form (via ->>),\x0a  and when that result is not nil, through the next etc"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.5"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline cohost.core/butlast
+inline cohost.core/empty?
+inline cohost.core/repeat
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

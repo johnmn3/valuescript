@@ -1,0 +1,6 @@
+apply
+char
+map
+number?
+str
+vs.macros/defn-core

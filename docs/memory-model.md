@@ -217,6 +217,10 @@ Who takes runs:
   `contains?`, `conj` and `disj` need a key's canonical bytes laid out as a string leaf. The leaf is written in a run, in
   eve's shape; the map that keeps the key copies those bytes into its own node, which is the copy on escape. A key that
   is not an integer, a keyword or a short plain string still takes the allocator's leaf.
+- **A collection key that is only asked for (2026-12-24).** `get`, `contains?`, `find`, `dissoc` and `disj` by a collection
+  need its digest and nothing else: `dskey_probe` has the kernel compute the image in a run and probes with that. Only a
+  key being stored is registered (`kmap.vs` tkr, permanent), so a key a program asks for and never stores is kept by
+  nothing.
 
 Number boxes are not in it: `tally_ds_box`, `tally_ds_promote` and `tally_hold_w` exist and are pinned by
 `test/vs/dstack_test.vs`, but no frame emits them, because a box may only go there once every store it can reach promotes

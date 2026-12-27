@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/eval-hook
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:a16a0608f747a9403be0f963e6cc3333675b5a06373ee0874a909aabcaa07a0d 124
+module value value.wasm sha256:5b237ae461601f1f1257127d378fec3ead39934f9abc73191b44dbc67791a305 558 kind=2
+module meta meta.wasm sha256:a78d141ba64e38e879de677def985150b31ace7210766bd50c9a7de7e3dadbc0 727 kind=0
+leaf value 0 "cohost.shim/eval-hook"
+leaf value 1 "clo-7f2e14d683fa03f0"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/eval-hook"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eval-hook"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Set by cohost.boot: eval through the codemod, in cohost.core."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+inline cohost.adapter/eval-form
+type 1 [:all [t0] [] [:atom [:fn [[t0] [:any :call-any]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/eval-hook" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

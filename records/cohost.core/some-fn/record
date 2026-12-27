@@ -1,0 +1,78 @@
+vs-record 1
+name cohost.core/some-fn
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6d739ad6d26b7b9f8eed30533114f4e3921a02518bdf48a4bbece76c42605636 4010
+module meta meta.wasm sha256:67ecfa3fff635c345a40538c090eba98d55b8784735b0644e2591c3a3f379b34 1173 kind=0
+module fn fn.wasm sha256:800f2960618a95d4b3bee3db0735365ed437fc67302e1680229b87b3ef5c9e6b 1070 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:51d491426acb1ef5ce08bb35231dc0a975c58f5a7c93b53ea940bed622056e67 1105 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:245c3d6a2ae951166ba4b567e0fcfb89f02ab16b0dee95547a79625cda1dbbe7 1147 kind=1 arity=67
+leaf meta 0 "cohost.core/some-fn"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01some-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01p1"
+leaf meta 12 "\x01p2"
+leaf meta 13 "\x01p3"
+leaf meta 14 "\x01&"
+leaf meta 15 "\x01ps"
+leaf meta 16 "list"
+leaf meta 17 "\x02:doc"
+leaf meta 18 "Takes a set of predicates and returns a function f that returns the first logical true value\x0a  returned by one of its composing predicates against any of its arguments, else it returns\x0a  logical false. Note that f is short-circuiting in that it will stop execution on the first\x0a  argument that triggers a logical true result against the original predicates."
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.3"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/new-Volatile"
+leaf fn 1 "lookup-value"
+leaf fn 2 "identity"
+leaf fn 3 "clo-e7e2beb7ed8e309c"
+leaf fn 4 "make-variadic-fn"
+leaf fn 5 "clo-b754c49fa0ba2bec"
+leaf fn 6 "clo-7fbd2f7cad0c4924"
+leaf fn 7 "clo-41d0f112e6432e0a"
+leaf fn 8 "clo-5ea7a642016c18cf"
+leaf fn 9 "clo-de3ab48eedb0a595"
+leaf fn 10 "cons"
+leaf fn 11 "make-arity-fn"
+leaf fn 12 "cohost.core/dot$reset"
+leaf fn.1 0 "cohost.shim/new-Volatile"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "identity"
+leaf fn.1 3 "clo-7b71cabd5ce255c3"
+leaf fn.1 4 "make-variadic-fn"
+leaf fn.1 5 "clo-b754c49fa0ba2bec"
+leaf fn.1 6 "clo-98c81630468d88b7"
+leaf fn.1 7 "clo-97a00e3c28f2731f"
+leaf fn.1 8 "clo-e5b86d6725709524"
+leaf fn.1 9 "clo-6b89c8e211e3877f"
+leaf fn.1 10 "cons"
+leaf fn.1 11 "make-arity-fn"
+leaf fn.1 12 "cohost.core/dot$reset"
+leaf fn.2 0 "cohost.shim/new-Volatile"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "identity"
+leaf fn.2 3 "clo-1d205472af3e6afe"
+leaf fn.2 4 "make-variadic-fn"
+leaf fn.2 5 "clo-b754c49fa0ba2bec"
+leaf fn.2 6 "clo-84172c1e750628ea"
+leaf fn.2 7 "clo-8361323b521c290c"
+leaf fn.2 8 "clo-17a10feb8c5cc7b9"
+leaf fn.2 9 "clo-64e24b7d327ff180"
+leaf fn.2 10 "cons"
+leaf fn.2 11 "make-arity-fn"
+leaf fn.2 12 "cohost.core/dot$reset"
+inline cohost.core/volatile!
+inline cohost.core/vreset!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43] [[:Join t1 :nil t21] [:Join t1 [:or :nil t1] t22] [:Join t1 t22 t23] [:Join t10 [:or :nil t10] t24] [:Join t10 t24 t25] [:Join t17 :nil t18] [:Join t19 :nil t20] [:Join t4 [:or :nil t5] [:or :nil t17]] [:Join t4 t26 t27] [:Join t4 t27 t28] [:Join t4 t29 t30] [:Join t4 t30 t31] [:Join t4 t31 t32] [:Join t5 [:or :nil t5] t26] [:Join t5 t26 t29] [:Join t8 t33 t34] [:Join t8 t34 t35] [:Join t8 t36 t37] [:Join t8 t37 t38] [:Join t8 t38 t39] [:Join t8 t40 [:or :nil t19]] [:Join t9 [:or :nil t10] t40] [:Join t9 t24 t41] [:Join t9 t25 t42] [:Join t9 t41 t33] [:Join t9 t42 t43] [:Join t9 t43 t36]] [:fn [[[:fn [[[:or :nil t0]] [:or :nil t1]]]] t2] [[[:fn [[[:or :nil t3]] [:or :nil t4]]] [:fn [[[:or :nil t3]] [:or :nil t5]]]] t6] [[[:fn [[[:or :nil t7]] [:or :nil t8]]] [:fn [[[:or :nil t7]] [:or :nil t9]]] [:fn [[[:or :nil t7]] [:or :nil t10]]]] t11] [[t12 t13 t14 & t15] t16]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/some-fn" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

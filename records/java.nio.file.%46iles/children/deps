@@ -1,0 +1,10 @@
+=
+java.io.File/-hlist
+java.io.File/-resolve
+java.nio.file.Files/fail
+java.nio.file.Files/path-str
+java.nio.file.Path/-make
+mapv
+number?
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.adapter/generic-sb?
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:2135b5ea77b12e2d4037518e24a61bad5089769f37d38570c64f6b99a57cda88 117
+module meta meta.wasm sha256:30fe3b53befc6ae26f43abcdf2ac76eece568b82dd55587e116c8c7ae118e5a3 787 kind=0
+module fn fn.wasm sha256:f92d2dda8df86c5836c104bb77472ec770535da79c0238338323c818e22ff242 589 kind=1 arity=65
+leaf meta 0 "cohost.adapter/generic-sb?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01generic-sb?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.adapter/SB"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/generic-sb?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

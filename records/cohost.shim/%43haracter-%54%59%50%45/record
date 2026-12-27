@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Character-TYPE
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f1f21448dd6aaaeb800bff32ec548d24f4dbd3830a3e3a75c6ae6538ba01f749 26
+module value value.wasm sha256:69df06198ca571204e8b336b9ee6e858e46ea30a5ffc1fcb3527d6a703849dbd 473 kind=2
+module meta meta.wasm sha256:4b29b9270cc831325d4aedad0a9d92828fcc42fea3423f0f5a3df836f809b10d 491 kind=0
+leaf value 0 "cohost.shim/Character-TYPE"
+leaf value 1 "\x01char"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Character-TYPE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 :string
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Character-TYPE" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

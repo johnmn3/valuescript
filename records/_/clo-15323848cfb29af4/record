@@ -1,0 +1,31 @@
+vs-record 1
+name clo-15323848cfb29af4
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-15323848cfb29af4 clo-15323848cfb29af4.wasm sha256:cecdfb835c5e337aab1408bf2a95c014f822622c09b449b277ec824094eef659 3045 kind=1 cid=clo-15323848cfb29af4 capc=0 argc=3 arity=67
+leaf clo-15323848cfb29af4 0 "\x02:add"
+leaf clo-15323848cfb29af4 1 "vs.core/num-equals"
+leaf clo-15323848cfb29af4 2 "vs.core/rt-lng-bits"
+leaf clo-15323848cfb29af4 3 "vs.core/rt-nth-door"
+leaf clo-15323848cfb29af4 4 "vs.core/prog--nth--2"
+leaf clo-15323848cfb29af4 5 "defmethod-add"
+leaf clo-15323848cfb29af4 6 "\x02:remove"
+leaf clo-15323848cfb29af4 7 "remove-method"
+leaf clo-15323848cfb29af4 8 "\x02:get"
+leaf clo-15323848cfb29af4 9 "get-method"
+leaf clo-15323848cfb29af4 10 "\x02:table"
+leaf clo-15323848cfb29af4 11 "methods"
+leaf clo-15323848cfb29af4 12 "\x02:prefer"
+leaf clo-15323848cfb29af4 13 "prefer-method"
+leaf clo-15323848cfb29af4 14 "\x02:prefers"
+leaf clo-15323848cfb29af4 15 "prefers"
+leaf clo-15323848cfb29af4 16 "\x02:reset"
+leaf clo-15323848cfb29af4 17 "remove-all-methods"
+leaf clo-15323848cfb29af4 18 "java.lang.IllegalArgumentException"
+leaf clo-15323848cfb29af4 19 "No matching clause: "
+leaf clo-15323848cfb29af4 20 "vs.core/rt-str2-door"
+leaf clo-15323848cfb29af4 21 "vs.core/prog--str--2"
+leaf clo-15323848cfb29af4 22 "vs.core/prog-h-throwable"
+leaf clo-15323848cfb29af4 23 "throw-error"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

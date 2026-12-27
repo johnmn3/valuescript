@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.memory/fill-state
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:fbf86028a1b83df39fad50987f99296da6aa75fe210d2fc8c95235a6b052c78c 42
+module value value.wasm sha256:ca983815d2b1255caad97fa483907c3d9fdf2207ee1466d599ecc1b654f8bb67 608 kind=2
+module meta meta.wasm sha256:ae9b0d7a5049405d6aacee5600d08446581c58372975b9e121e2e13b5d6cb491 686 kind=0
+leaf value 0 "cohost.memory/fill-state"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-d93f0a788b0b1b62"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.memory/fill-state"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fill-state"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:any [:no-summary "vs.core/prog-h-defonce"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.memory/fill-state" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

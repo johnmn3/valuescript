@@ -1,0 +1,8 @@
+vs-record 1
+name clo-9c0e1143b57ec6c4
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:2e9ecd79d1c74399cd540e328bf93680580000351135b9084f5d0dfbb7e65597 580
+module clo-9c0e1143b57ec6c4 clo-9c0e1143b57ec6c4.wasm sha256:f67a466f496b17ad90401e4790161817f1f0c6efe09e7ff1f49e3b9dcc233eb1 581 kind=1 cid=clo-9c0e1143b57ec6c4 capc=2 argc=0 arity=66
+leaf clo-9c0e1143b57ec6c4 0 "clo-36501ef371973a89"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

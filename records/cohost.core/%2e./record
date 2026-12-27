@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.core/..
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e7a0fc398a4ac6339ee94c1ba3463fd655ec0b84eea770cb8a7612f0bc219f24 759
+order 1000000
+module fn fn.wasm sha256:8de33ba13ebe3f2c775d74b6777a3a90b4de57a4bb00249d039011b6a106d8e8 705 kind=1 arity=68
+leaf fn 0 "\x01."
+leaf fn 1 "list"
+leaf fn 2 "concat"
+leaf fn 3 "seq"
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 :string :string] [:or :nil [:seq :string]]] [[t2 t3 :string :string & t4] [:or :nil [:seq :string]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/.." [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.adapter/*raw-macro-output*
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:94daabd382c64f09aa65585fd36a7dcfad3e23ea39e847957d83c5d954bfecb9 185
+module value value.wasm sha256:9d6be99e3accc0340e0eda366b0502a5d2460304ccfc3fb05cb2d2aee95246be 485 kind=2
+module meta meta.wasm sha256:86feffe2c544fc965ead2e8410a60ab85982549608c0a0cac4da218c7c3e5023 876 kind=0
+leaf value 0 "cohost.adapter/*raw-macro-output*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.adapter/*raw-macro-output*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*raw-macro-output*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "True while stock macroexpand-1 runs: a stock macro's expansion comes back as\x0a   the macro wrote it, not rewritten for the host's compiler."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 :boolean
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/*raw-macro-output*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

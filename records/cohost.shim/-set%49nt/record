@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/-setInt
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:94f8e8d6deb513495798d5df7825bb88bad8e319f30e1c68f3a93f62b82705cd 35
+module value value.wasm sha256:8dda874fd20e3202612a554a674a5f49d87c4e995aa5007194b6c3baef6a18e2 612 kind=2
+module meta meta.wasm sha256:84f640b45002521fd734561dd6dd87fe8da2f22285f5322f05a359f8b6029e89 484 kind=0
+leaf value 0 "cohost.shim/-setInt"
+leaf value 1 "setInt"
+leaf value 2 "\x02:cohost.sql/statement"
+leaf value 3 "cohost.sql/set-param!"
+leaf value 4 "make-fn-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-setInt"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/sql-setter
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-setInt" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,25 @@
+vs-record 1
+name clojure.math/floor-div
+source src/clojure/math.vs
+span sha256:2d97f2798e54ec62a5114aa77f5b1a01bcb90e410697be64554b2f05b1edd936 39
+module fn fn.wasm sha256:3f0cff6b924a84ca7c8c39550a69cbfc6188ae961a7bbafc68acab00aae9f234 1510 kind=1 arity=66
+leaf fn 0 "floorDiv"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "/ by zero"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "less-or-equal"
+leaf fn 11 "quot"
+leaf fn 12 "less-than"
+leaf fn 13 "values-not-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul t3 t1 t4] [:Arith :quot t0 t1 t3] [:Arith :sub t3 :long t5] [:Join t0 t6 t2] [:Join t5 t3 t6]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.math/floor-div" ["x" "y"] [1 :call "java.lang.Math/floorDiv" [2 :var "x"] [3 :var "y"]]]
+cost none :callee 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

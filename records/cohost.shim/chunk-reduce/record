@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/chunk-reduce
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e11e3f0788ca9fcf1b355a15aa65bf8708125c458118ba71dfe87db8752982a2 454
+module meta meta.wasm sha256:9f375c0c9e8e25517318e4d4bef6430c3e889ac652dfcfb849d9a2a41a9a5709 1058 kind=0
+module fn fn.wasm sha256:8ee7d31ae30f762b72decb1b63056299c97fb083eb23b12c92e1a3aa9fc69d87 1595 kind=1 arity=67
+leaf meta 0 "cohost.shim/chunk-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01chunk-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "IChunk.reduce: the chunk's elements by index, a reduced result returned\x0a   unopened (the stock caller tests reduced? itself). The codemod sends\x0a   (.reduce (chunk-first s) f val) here: a host's chunk may be one of its\x0a   vectors, whose own reduce opens it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01init"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "reduced?"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Join t2 t1 t4] [:Join t3 t2 t1]] [:fn [[t0 [:fn [[t1 [:any [:no-summary "vs.core/prog--nth--2"]]] t2]] t3] t4]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/chunk-reduce" ["c" "f" "init"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :var "init"]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "acc'1" [11 :any "op call"] [12 :if [13 :any "no-axiom reduced?"] [14 :var "acc'1"] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :var "acc'1"]]]] [19 :var "acc"]]]]]
+cost none :any 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

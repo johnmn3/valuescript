@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.shim/-getConnection
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0dc01803adac0d2c2cb80528e43105704aff63624479078850b40d102c9a174b 194
+module value value.wasm sha256:0a7a70f545ece8abc9a07f17c192e802e0517c1260713f4c490c39e61a829ea9 767 kind=2
+module meta meta.wasm sha256:b360fdc5b23fffe057aec4f2fe2cf99d79cd1dc6da8c880b1e14db7d76b05d1c 491 kind=0
+leaf value 0 "cohost.shim/-getConnection"
+leaf value 1 "getConnection"
+leaf value 2 "\x02:cohost.sql/statement"
+leaf value 3 "cohost.sql/statement-connection"
+leaf value 4 "make-fn-value"
+leaf value 5 "\x02:cohost.sql/db-meta"
+leaf value 6 "clo-4c7d0866e3d7fc3d"
+leaf value 7 "vs.core/rt-kvmap-own"
+leaf value 8 "cohost.shim/http-member"
+leaf value 9 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getConnection"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getConnection" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

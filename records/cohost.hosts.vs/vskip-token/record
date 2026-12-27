@@ -1,0 +1,49 @@
+vs-record 1
+name cohost.hosts.vs/vskip-token
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:57ea481c64dc52aaddc3be70a6f1b23186fc71ca347a51327a38a29e085cd0ba 324
+module meta meta.wasm sha256:d1cc3b34074e33a1b8bbbb196a9b9baf27183a103368bae921fe76cc9cb58527 815 kind=0
+module fn fn.wasm sha256:827450a523ba55b1484b6252597ab2041aa34daca2bb61f23ae983ab3d2282cb 4043 kind=1 arity=67
+leaf meta 0 "cohost.hosts.vs/vskip-token"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vskip-token"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "\x04 "
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x04\x0a"
+leaf fn 7 "\x04\x09"
+leaf fn 8 "\x04\x0d"
+leaf fn 9 "\x04,"
+leaf fn 10 "\x04("
+leaf fn 11 "\x04)"
+leaf fn 12 "\x04["
+leaf fn 13 "\x04]"
+leaf fn 14 "\x04{"
+leaf fn 15 "\x04}"
+leaf fn 16 "\x04\""
+leaf fn 17 "\x04;"
+leaf fn 18 "vs.core/num-inc"
+type 1 [:all [t0 t1 t2 t3] [[:Join t1 t3 t3] [:Num t3]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/vskip-token" ["cs" "i" "n"] [1 :loop [["i'1" [2 :var "i"]]] [3 :if [4 :let "and__0" [5 :op "<" ["raw" "raw"] [6 :var "i'1"] [7 :var "n"]] [8 :if [9 :var "and__0"] [10 :let "c" [11 :let "r__gdf1110945587_0" [12 :any "no-axiom vs.core/rt-nth-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--nth--2"] [16 :var "r__gdf1110945587_0"]]] [17 :any "no-axiom not"]] [18 :var "and__0"]]] [19 :recur [20 :op "inc" ["raw"] [21 :var "i'1"]]] [22 :var "i'1"]]]]
+cost none :any 12
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

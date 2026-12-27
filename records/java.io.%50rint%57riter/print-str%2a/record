@@ -1,0 +1,19 @@
+vs-record 1
+name java.io.PrintWriter/print-str*
+source src/java/io/PrintWriter.vs
+span sha256:88197192324592c92c111655fa635d295316512c9d6b91cbf466688b37f68d23 34
+module fn fn.wasm sha256:2d50b9ebf5c5d2f41b80f4c56893b2790c4a1d18d5a6f4d4ab0e722f723ae9a9 983 kind=1 arity=65
+leaf fn 0 "null"
+leaf fn 1 "string?"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "toString"
+leaf fn 6 "vs.interop/invoke"
+leaf fn 7 "str"
+type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join :string t3 t1] [:Join [:or :nil t0] :string t3]] [:fn [[[:or :nil t0]] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.PrintWriter/print-str*" ["x"] [1 :call "java.io.Writer/-jstr" [2 :var "x"]]]
+cost none :callee 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

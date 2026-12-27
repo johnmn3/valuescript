@@ -1,0 +1,12 @@
+vs-record 1
+name clo-619a085bbd2402be
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
+module clo-619a085bbd2402be clo-619a085bbd2402be.wasm sha256:8bc4b0aedffe71e9595cefc44bbdd9728948c014144c8b3a7373402580c4f8ec 847 kind=1 cid=clo-619a085bbd2402be capc=1 argc=1 arity=66
+leaf clo-619a085bbd2402be 0 "cohost.core/dot$getNamespace"
+leaf clo-619a085bbd2402be 1 "lookup-value"
+leaf clo-619a085bbd2402be 2 "cohost.core/is$java_lang_String"
+leaf clo-619a085bbd2402be 3 "cohost.core/dot$getName"
+leaf clo-619a085bbd2402be 4 "cohost.core/keyword"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

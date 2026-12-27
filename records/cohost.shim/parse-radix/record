@@ -1,0 +1,71 @@
+vs-record 1
+name cohost.shim/parse-radix
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:68392b4046c2a256b90e1764d5e7936190eed7acf2db5f3d67e2118fc9420c7d 1170
+module meta meta.wasm sha256:c657ec23bbb7b26b9446a194c308c63ccf6a1f46bcd5782fa5c7de5a4e44e169 1096 kind=0
+module fn fn.wasm sha256:45fe9676e0a1f5817adbbaf7266b4a967405612accbb1afca4969736fae35915 9952 kind=1 arity=68
+leaf meta 0 "cohost.shim/parse-radix"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-radix"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Long.parseLong / Integer.parseInt: an optional sign and the radix's digits,\x0a   in [lo, hi], else NumberFormatException. Decimal asks the host's own\x0a   parser first (h-parse-long); the text it refuses is read here, for the\x0a   message."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01radix"
+leaf meta 13 "\x01lo"
+leaf meta 14 "\x01hi"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "string?"
+leaf fn 1 "cohost.shim/nfe"
+leaf fn 2 "throw-error"
+leaf fn 3 "cohost.shim/h-parse-long"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "\x01java.lang.NumberFormatException"
+leaf fn 7 "Cannot parse null string"
+leaf fn 8 "For input string: \""
+leaf fn 9 "\""
+leaf fn 10 " under radix "
+leaf fn 11 "vs.core/rt-str2-door-l"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "str"
+leaf fn 15 "cohost.adapter/ex*"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.core/rt-nth-door"
+leaf fn 19 "vs.core/prog--nth--2"
+leaf fn 20 "-"
+leaf fn 21 "+"
+leaf fn 22 "set"
+leaf fn 23 "contains?"
+leaf fn 24 "radix "
+leaf fn 25 " less than Character.MIN_RADIX"
+leaf fn 26 " greater than Character.MAX_RADIX"
+leaf fn 27 "cohost.shim/h-char-code"
+leaf fn 28 "vs.core/num-sub"
+leaf fn 29 "vs.core/num-lt"
+leaf fn 30 "cohost.shim/Numbers-addP"
+leaf fn 31 "cohost.shim/Numbers-multiplyP"
+leaf fn 32 "vs.core/num-equals"
+leaf fn 33 "cohost.shim/Numbers-minusP"
+leaf fn 34 "vs.core/num-gt"
+leaf fn 35 "vs.core/rt-str2-door"
+inline cohost.shim/digit-of
+inline cohost.shim/nfe
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string] :string t0 t1] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/parse-radix" ["s" "radix" "lo" "hi"] [1 :any "op do"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

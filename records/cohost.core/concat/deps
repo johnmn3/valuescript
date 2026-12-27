@@ -1,0 +1,17 @@
+clojure.core/merge
+cohost.core/chunk-cons
+cohost.core/chunk-first
+cohost.core/chunk-rest
+cohost.core/chunked-seq?
+cohost.core/concat
+cohost.core/cons
+cohost.core/first
+cohost.core/next
+cohost.core/rest
+cohost.core/seq
+cohost.shim/new-LazySeq
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

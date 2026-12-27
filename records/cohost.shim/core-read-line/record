@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.shim/core-read-line
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b5d6f75a662bcc265d20512f9f66c85a1f58a6b48ec37636cd97d73c25517da7 123
+module meta meta.wasm sha256:18259a8275b98cf357ec0fc2e4bdbbbf4c63813b8d6a68b5feabc25ffc574510 494 kind=0
+module fn fn.wasm sha256:feca51b9869626111786991c97a51a8833f0b0fab935ad74e483448ee3ba1789 2683 kind=1 arity=64
+leaf meta 0 "cohost.shim/core-read-line"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01*in*"
+leaf fn 1 "cohost.shim/core-var-value"
+leaf fn 2 "cohost.io/reader-kinds"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/prog-h-vs-type"
+leaf fn 5 "cohost.io/FileValue"
+leaf fn 6 "vs.core/prog-h-type-key"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "\x02:cohost.io/file"
+leaf fn 9 "cohost.io/InputStreamValue"
+leaf fn 10 "cohost.io/BufferedInputStreamValue"
+leaf fn 11 "cohost.io/OutputStreamValue"
+leaf fn 12 "cohost.io/BufferedOutputStreamValue"
+leaf fn 13 "cohost.io/ReaderValue"
+leaf fn 14 "cohost.io/BufferedReaderValue"
+leaf fn 15 "cohost.io/WriterValue"
+leaf fn 16 "cohost.io/BufferedWriterValue"
+leaf fn 17 "cohost.io/ServerSocketValue"
+leaf fn 18 "cohost.io/SocketValue"
+leaf fn 19 "\x02:cohost/kind"
+leaf fn 20 "vs.core/rt-get-door"
+leaf fn 21 "vs.core/prog--get--2"
+leaf fn 22 "\x02:kind"
+leaf fn 23 "contains?"
+leaf fn 24 "cohost.io/read-line!"
+inline cohost.io/reader-value?
+type 1 [:fn [[] [:any [:no-summary "vs.interop/invoke"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-read-line" [] [1 :let "in" [2 :call "cohost.shim/core-var-value" [3 :any "op quote"]] [4 :if [5 :call "cohost.io/reader-value?" [6 :var "in"]] [7 :call "cohost.io/read-line!" [8 :var "in"]] [9 :const nil]]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

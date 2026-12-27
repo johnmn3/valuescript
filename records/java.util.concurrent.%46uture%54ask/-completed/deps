@@ -1,0 +1,4 @@
+java.util.concurrent.FutureTask/-future
+java.util.concurrent.FutureTask/-run!
+vs.core/rt-kvmap-own
+vs.macros/defn-core

@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.shim/math-fn
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:07c3eaa1222cc582cd006e2dfc9135f563ae324a7015a98940fb9babaa6423ce 60
+module meta meta.wasm sha256:8d7c94cec549b6c2e5297da41dbc190c6656317d353c93551208adf50c04e8b0 790 kind=0
+module fn fn.wasm sha256:78a3c71fb6662b6c7eb420fd886f9f1416d6a6dcf3adc6e708546b0e659ea986 822 kind=1 arity=66
+leaf meta 0 "cohost.shim/math-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01math-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01dflt"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "\x02:math"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--3"
+leaf fn 7 "vs.core/prog--get--2"
+inline cohost.adapter/math-fns
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/math-fn" ["nm" "dflt"] [1 :let "or__0" [2 :let "c__gdf223284489_0" [3 :call "cohost.adapter/math-fns"] [4 :let "k__gdf223284489_0" [5 :var "nm"] [6 :let "r__gdf223284489_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf223284489_0"]]]]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :var "dflt"]]]]
+cost none :callee 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

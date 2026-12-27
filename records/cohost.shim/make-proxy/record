@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.shim/make-proxy
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8bffa2bc852ded58df8646e4999469b702f70d2b66f3d9d5d6c78683c643c640 278
+module meta meta.wasm sha256:2e50486d1f4430c6a43176de7ed78cb645e97441aea97b5d4e87de806033fac0 993 kind=0
+module fn fn.wasm sha256:e125f50cbf96de0efea5824cfd607b5b2783716e96e4338023d35ac1545cad22 662 kind=1 arity=66
+leaf meta 0 "cohost.shim/make-proxy"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01make-proxy"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A proxy over supers (symbols) whose members answer from methods\x0a   {name fn-of [this & args]}. Superclass constructor arguments have\x0a   no shim meaning (there is no superclass) and are not evaluated."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01supers"
+leaf meta 12 "\x01methods"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "cohost.shim/ProxyValue--vs-shape"
+leaf fn 2 "lookup-value"
+leaf fn 3 "\x02:vs-lay--1528620806"
+leaf fn 4 "vs.core/rt-struct-alloc-t"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+inline cohost.shim/->ProxyValue
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/make-proxy" ["supers" "methods"] [1 :call "cohost.shim/->ProxyValue" [2 :var "methods"] [3 :any "no-axiom vec"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

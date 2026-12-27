@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.core/dot$getName
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5ca253164b21b0ffc24d79b76a88aaf2eda9f821b17803e534133058ef56d54e 66
+module value value.wasm sha256:4466a207bfa54ab576d590917d8b6db0b1abd294632b00a25d344d4038f77c20 548 kind=2
+module meta meta.wasm sha256:add75e6b33e251ef87c1f1af051dd0aff948030dc517be91cb2bc7f518243607 488 kind=0
+leaf value 0 "cohost.core/dot$getName"
+leaf value 1 "getName"
+leaf value 2 "cohost.shim/-getName"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$getName"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28] [[:Counted t0] [:Counted t11] [:Counted t12] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t13]] [:Get [:or :nil t0] [:key :kind] t14] [:Get [:or :nil t0] [:key :path] t11] [:Get t0 [:key :cohost/kind] [:or :nil t15]] [:Get t0 [:key :kind] t16] [:Get t0 [:key :supers] t12] [:Join :keyword t17 t18] [:Join :keyword t19 t20] [:Join [:or :nil [:seq t27]] [:or :nil [:seq t24]] t23] [:Join [:or :nil t0] :symbol t28] [:Join [:or :nil t15] :nil t26] [:Join t13 t14 t21] [:Join t15 t16 t22] [:Join t21 :nil t17] [:Join t22 :nil t19] [:Join t23 [:or :nil [:seq t24]] [:or :nil t25]] [:Seqable t12 t27] [:Seqable t25 t24]] [:fn [[[:or :nil t0]] [:any :call-any]] [[[:or :nil t0] t1] [:any [:arity "local" 2]]] [[[:or :nil t0] t2 t3] [:any [:arity "local" 3]]] [[[:or :nil t0] t4 t5 t6] [:any [:arity "local" 4]]] [[[:or :nil t0] t7 t8 t9 & t10] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/dot$getName" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

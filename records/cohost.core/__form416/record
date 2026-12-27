@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.core/__form416
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8e453465346891caf1f1e3b43e27ba9c1bec4e06f790a3172ddba55a694966c5 2113
+module meta meta.wasm sha256:ceff3ae137e1c9f26be0456952c3ea8a0f74dd91c0806cb6f0712e6c101ad5d5 1618 kind=0
+leaf meta 0 "cohost.core/defmulti"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defmulti"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01docstring?"
+leaf meta 11 "\x01attr-map?"
+leaf meta 12 "\x01dispatch-fn"
+leaf meta 13 "\x01&"
+leaf meta 14 "\x01options"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "\x02:doc"
+leaf meta 18 "Creates a new multimethod with the associated dispatch function.\x0a  The docstring and attr-map are optional.\x0a\x0a  Options are key-value pairs and may be one of:\x0a\x0a  :default\x0a\x0a  The default dispatch value, defaults to :default\x0a\x0a  :hierarchy\x0a\x0a  The value used for hierarchical dispatch (e.g. ::square is-a ::shape)\x0a\x0a  Hierarchies are type-like relationships that do not depend upon type\x0a  inheritance. By default Clojure's multimethods dispatch off of a\x0a  global hierarchy map.  However, a hierarchy relationship can be\x0a  created with the derive function used to augment the root ancestor\x0a  created with make-hierarchy.\x0a\x0a  Multimethods expect the value of the hierarchy option to be supplied as\x0a  a reference type e.g. a var (i.e. via the Var-quote dispatch macro #'\x0a  or the var special form)."
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.0"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+inline cohost.core/map?
+inline cohost.core/meta
+inline cohost.core/name
+inline cohost.core/string?
+inline cohost.core/with-meta
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

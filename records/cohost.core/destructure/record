@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/destructure
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d8c21908e80e1d556795c2bad9794be6ae886ea34e348e335a077cd8e8778549 3059
+module meta meta.wasm sha256:af6273020f7e6f8abb447512e811ab19c58d468347d188c0ee4947b2a7d9bfcd 706 kind=0
+module fn fn.wasm sha256:78e7b73ecd30fd6eb857cb7b8c33b1cf1c0e99a367349a50cbc87cabb04a0a40 944 kind=1 arity=65
+leaf meta 0 "cohost.core/destructure"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01destructure"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/partition"
+leaf fn 1 "clo-f8f008c523a3a022"
+leaf fn 2 "identity"
+leaf fn 3 "clo-9fee1efd40673c18"
+leaf fn 4 "cohost.core/symbol?"
+leaf fn 5 "make-fn-value"
+leaf fn 6 "cohost.core/map"
+leaf fn 7 "lookup-value"
+leaf fn 8 "cohost.core/first"
+leaf fn 9 "cohost.core/every?"
+leaf fn 10 "cohost.core/reduce1"
+type 1 [:fn [[[:any [:refused "literal"]]] [:any [:refused "literal"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/destructure" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

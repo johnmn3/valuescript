@@ -1,0 +1,11 @@
+=
+java.io.File/-directory?
+java.io.File/-hmkdir
+java.io.File/-lexical
+java.io.File/parent-of
+nil?
+not
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

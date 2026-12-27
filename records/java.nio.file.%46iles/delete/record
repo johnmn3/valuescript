@@ -1,0 +1,37 @@
+vs-record 1
+name java.nio.file.Files/delete
+source src/java/nio/file/Files.vs
+span sha256:6d27f9b8a74e6f6f702382eccd914c9c4a5ca4835f67c6d2a7fa25da8eca5129 197
+module fn fn.wasm sha256:d17df1773347d6e19cf0ee0828356c27ced2059a648793d1b99228043e6df9bf 2244 kind=1 arity=65
+leaf fn 0 "map?"
+leaf fn 1 "sun.nio.fs.UnixPath"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+leaf fn 5 "string?"
+leaf fn 6 "java.nio.file.Path/-normalize"
+leaf fn 7 "\x02:path"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "java.io.File"
+leaf fn 10 "java.lang.NullPointerException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "path is null"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.interop/class-name-of"
+leaf fn 16 " cannot be cast to class java.nio.file.Path"
+leaf fn 17 "str"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "java.io.File/-hstat"
+leaf fn 20 "number?"
+leaf fn 21 "java.nio.file.Files/fail"
+leaf fn 22 "\x02:type"
+leaf fn 23 "java.io.File/-arms?"
+leaf fn 24 "wasi/path-remove-directory"
+leaf fn 25 "wasi/path-unlink-file"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t0]] [:Counted t1] [:Get [:or :nil t0] [:key :path] t1] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join [:or :nil t0] :string t4] [:Join t1 :string t3]] [:fn [[[:or :nil t0]] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.nio.file.Files/delete" ["x"] [1 :let "q" [2 :call "java.nio.file.Files/path-str" [3 :var "x"]] [4 :let "st" [5 :call "java.io.File/-hstat" [6 :var "q"]] [7 :if [8 :any "no-axiom number?"] [9 :call "java.nio.file.Files/fail" [10 :var "q"] [11 :var "st"]] [12 :let "r" [13 :if [14 :any "no-axiom ="] [15 :call "java.io.File/-hrmdir" [16 :var "q"]] [17 :call "java.io.File/-hunlink" [18 :var "q"]]] [19 :if [20 :any "no-axiom ="] [21 :const nil] [22 :call "java.nio.file.Files/fail" [23 :var "q"] [24 :var "r"]]]]]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

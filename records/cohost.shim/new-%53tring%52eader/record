@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/new-StringReader
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:533b87e29467c2e460c76f629f68b13b2c99fa8b3a22820f9f5b34f9f7e86b20 52
+module meta meta.wasm sha256:d86a32978a128221ada80cde74019f99e508c76ed3bb3a287094ce7fdf933051 496 kind=0
+module fn fn.wasm sha256:7b2940c19fe5b7b42547d22dd3cd9ca1cecae6f6d9b24f8904b4a4150802a8ab 616 kind=1 arity=65
+leaf meta 0 "cohost.shim/new-StringReader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:cohost.io/string-reader"
+leaf fn 1 "\x02:text"
+leaf fn 2 "vs.interop/java-str"
+leaf fn 3 "\x02:pos"
+leaf fn 4 "\x02:closed?"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "atom"
+leaf fn 7 "cohost.io/value"
+inline cohost.io/string-reader
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/new-StringReader" ["s"] [1 :call "cohost.io/string-reader" [2 :var "s"]]]
+cost none :callee 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

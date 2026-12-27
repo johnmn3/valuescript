@@ -3,7 +3,7 @@ name eve.set/write-value!
 source vendor/eve/src/eve/set.cljc
 span sha256:e21eb3b97b37cacc07666e05495adf142f1557a6535cb85715f165b835f590fd 288
 module meta meta.wasm sha256:a89910f30a0cc5fd2610703582662b13181262eff5e60fa11327744659b5bf61 930 kind=0
-module fn fn.wasm sha256:0f5569c05880702c9b823df8fc3cb9c49a70a1938d07dc92d5a250e801c45dab 7469 kind=1 arity=68
+module fn fn.wasm sha256:4d2acd12b843289e715f28290c69aadc01206c3e5ad31b66520bbed3ae64b113 7548 kind=1 arity=68
 leaf meta 0 "eve.set/write-value!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/write-value!" ["sio" "node-off" "pos" "vb"] [1 :let "vlen" [2 :call "eve.set/bytes-length" [3 :var "vb"]] [4 :any "op do"]]]
 cost none :callee 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

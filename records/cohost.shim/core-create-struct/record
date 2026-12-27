@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.shim/core-create-struct
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c8ba9d28ef88aa8dc535922c33cc516d97c7232a0dbe7eb73d0188490eecc4e9 198
+module meta meta.wasm sha256:96c35ace8f04deb3ee2b3002cbbdb13decd0ef29b95b6aedc9f80e735d54b317 807 kind=0
+module fn fn.wasm sha256:1832eba5f2e239843ca9813e16f6032c70a131f9065071072a372abc869c0a43 490 kind=1 arity=65 rest=1
+leaf meta 0 "cohost.shim/core-create-struct"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-create-struct"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A struct basis over plain maps: the basis records its keys;\x0a   instances are maps (keyword access is the struct access)."
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:cohost/struct-keys"
+leaf fn 1 "vec"
+leaf fn 2 "vs.core/rt-kvmap-own"
+type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-create-struct" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

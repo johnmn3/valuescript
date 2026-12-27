@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.http/uri->url
+source vendor/cohost/src/cohost/http.cljc
+span sha256:6bde842b47502948b28c682b3e13e54ddd95db81b2cd5a0a233fe1f621676a71 142
+module meta meta.wasm sha256:bf29ba2666d9ebbc023f04d34ddbada02d4fa17d8ac1c406033293fab5f598bf 716 kind=0
+module fn fn.wasm sha256:757cc6ab9088889b7288ccfa54a69c513ae8a5f59f6b7a6f7d2b85e48aa0aa86 891 kind=1 arity=65
+leaf meta 0 "cohost.http/uri->url"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uri->url"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01u"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:scheme"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x01java.lang.IllegalArgumentException"
+leaf fn 4 "URI is not absolute"
+leaf fn 5 "cohost.adapter/ex*"
+leaf fn 6 "throw-error"
+leaf fn 7 "\x02:raw"
+leaf fn 8 "cohost.http/new-url"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :raw] [:or :nil t1]] [:Get t0 [:key :scheme] t2]] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/uri->url" ["u"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

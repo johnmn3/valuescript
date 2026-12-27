@@ -1,0 +1,13 @@
+vs-record 1
+name clo-7a459717656775ab
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d5fb7b3ab01ea7fdcee4470ac96eedfeccb21e06ff67d177bccdf3f7f6d3dd0f 99
+module clo-7a459717656775ab clo-7a459717656775ab.wasm sha256:3b3f25d1e69bb3b7cd6c2b82cb6114bd313d3be46b9dffa78931efb73f5485dd 574 kind=1 cid=clo-7a459717656775ab capc=0 argc=1 arity=65
+leaf clo-7a459717656775ab 0 "GET"
+leaf clo-7a459717656775ab 1 "str"
+leaf clo-7a459717656775ab 2 "\x02:method"
+leaf clo-7a459717656775ab 3 "vs.core/prog-h-ac-open"
+leaf clo-7a459717656775ab 4 "\x02:publisher"
+leaf clo-7a459717656775ab 5 "vs.core/prog-h-ac-last"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,14 @@
+assoc
+clojure.core/merge
+cohost.adapter/try-all
+cohost.http/execution-exception
+cohost.thread/available?
+cohost.thread/completed-future
+cohost.thread/send-off-executor
+cohost.thread/submit-future
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

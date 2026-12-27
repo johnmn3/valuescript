@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/shift-mask
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:fc73728570bed845d764d2d65b9d6716be474408ffdd86244acedf0246e2221a 144
+module meta meta.wasm sha256:a3a51081bb59e36a32c607bfec2657b39d4f5c7eb009ed71759a8445398a9ffa 762 kind=0
+module fn fn.wasm sha256:eace4513bdd9c344ce784dc248ae86811bad0fe694bf06078d9931a5be66f233 966 kind=1 arity=67
+leaf meta 0 "cohost.core/shift-mask"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shift-mask"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "\x02:arglists"
+leaf meta 10 "\x01shift"
+leaf meta 11 "\x01mask"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "cohost.core/bit-and"
+inline cohost.core/bit-shift-right
+type 1 [:fn [[:long :long :long] :long]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/shift-mask" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

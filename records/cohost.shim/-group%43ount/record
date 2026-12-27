@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.shim/-groupCount
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:041cf36e1d6021d016e6cc80c7129e51d4edae279317807c6eaa1dcd2f64a04d 191
+module meta meta.wasm sha256:eeafbb3426d7f58d338880b80d6d97bfd92ec8989453ba9e42d67ba99ceda98e 491 kind=0
+module fn fn.wasm sha256:45d44583b441251aac10f5bf7215291997a030e981a66da1e00a7e02c95c4552 1921 kind=1 arity=65
+leaf meta 0 "cohost.shim/-groupCount"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:gc"
+leaf fn 5 "\x02:re"
+leaf fn 6 "cohost.adapter/installed"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:re-group-count"
+leaf fn 9 "\x02:cohost.adapter/absent"
+leaf fn 10 "vs.core/prog--get--3"
+leaf fn 11 "identical?"
+leaf fn 12 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "contains?"
+leaf fn 17 "cohost: adapter provides no "
+leaf fn 18 "vs.core/rt-str2-door"
+leaf fn 19 "vs.core/prog--str--2"
+leaf fn 20 "\x02:capability"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "assoc"
+leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.adapter/re-group-count
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :re] t3] [:Get t0 [:key :state] [:atom t1]] [:Get t1 [:key :gc] [:or :nil t2]]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-groupCount" ["mt"] [1 :let "st" [2 :let "r__gdf715334474_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf715334474_0"]]] [8 :let "or__0" [9 :let "c__gdf715334474_1" [10 :any "no-axiom deref"] [11 :let "r__gdf715334474_1" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--2"] [16 :var "r__gdf715334474_1"]]]] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :let "n" [21 :call "cohost.adapter/re-group-count" [22 :let "r__gdf715334474_2" [23 :any "no-axiom vs.core/rt-get-door"] [24 :if [25 :any "no-axiom vs.core/rt-same?"] [26 :any "no-axiom vs.core/prog--get--2"] [27 :var "r__gdf715334474_2"]]]] [28 :any "op do"]]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

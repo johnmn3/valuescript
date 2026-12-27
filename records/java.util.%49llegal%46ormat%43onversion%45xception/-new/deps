@@ -1,0 +1,7 @@
+get
+merge
+str
+vs.core/rt-kvmap-own
+vs.interop/class?*
+vs.interop/throwable
+vs.macros/defn-core

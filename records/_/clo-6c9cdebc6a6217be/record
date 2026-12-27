@@ -1,0 +1,13 @@
+vs-record 1
+name clo-6c9cdebc6a6217be
+source src/java/util/concurrent/atomic/AtomicReference.vs
+span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
+module clo-6c9cdebc6a6217be clo-6c9cdebc6a6217be.wasm sha256:80ace36594d4f63b0f9d62fdc1ef99c977b1644ae4b059eb99bb1829d9d591b9 563 kind=1 cid=clo-6c9cdebc6a6217be capc=0 argc=0 arity=64
+leaf clo-6c9cdebc6a6217be 0 "\x02:value"
+leaf clo-6c9cdebc6a6217be 1 "atom"
+leaf clo-6c9cdebc6a6217be 2 "vs.core/rt-kvmap-own"
+leaf clo-6c9cdebc6a6217be 3 "\x02:vs-type"
+leaf clo-6c9cdebc6a6217be 4 "java.util.concurrent.atomic.AtomicReference"
+leaf clo-6c9cdebc6a6217be 5 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

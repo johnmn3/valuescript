@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.shim/h-mm-hit
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:48fa55612f61e10820d6696e0795dbb5f3529468d7732cae4320cd04183d8cf2 61
+module value value.wasm sha256:cb8d331010ea4e0c4a88de9c531d74c0af2ffd4f868107ab4d848b6c103c0161 629 kind=2
+module meta meta.wasm sha256:32678e59be97dd7b0e2796e62d6459515ff18a57c072e05ce865fc7d78da6c78 678 kind=0
+leaf value 0 "cohost.shim/h-mm-hit"
+leaf value 1 "cohost.shim/h-mm-cache?"
+leaf value 2 "lookup-value"
+leaf value 3 "fn?"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/h-mm-hit"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01h-mm-hit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:any :ambiguous]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/h-mm-hit" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

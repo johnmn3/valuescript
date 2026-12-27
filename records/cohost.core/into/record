@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/into
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a4e09e51a4e719ef9853b5a26c6cf18748fe7cc981a57c3754eec4a205f177c1 28
+module value value.wasm sha256:c743e5d3f096ffaceb9e3f04260dca8098c1606943196ee35ef8efe60fec863a 484 kind=2
+module meta meta.wasm sha256:70a906e566d794250e3f3a821517478c0fde2e5954623b3f33c2012cf020c53d 481 kind=0
+leaf value 0 "cohost.core/into"
+leaf value 1 "into"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/into"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2 t3] [[:Conj t0 t3 t2] [:Seqable t1 t3]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/into" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

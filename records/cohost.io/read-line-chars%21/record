@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.io/read-line-chars!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:3196aaf86877ef454d6aac7ff01741ba4c8518bbf1d29528dfbbe50ccbadb870 569
+module meta meta.wasm sha256:0021a2885fabb452813d315340886e92ea9da3af2cd33add174864d761fad8a0 957 kind=0
+module fn fn.wasm sha256:285c62fce387f31729833f3ed46c9bde5a9272d7b2f0fb9ca4e2f4a3ac017cf6 1621 kind=1 arity=65
+leaf meta 0 "cohost.io/read-line-chars!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-line-chars!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "readLine built on read-char!: for a pushback reader over a socket\x0a   reader, whose buffer and under the char path already composes."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "java.lang.StringBuilder"
+leaf fn 1 "vs.interop/construct"
+leaf fn 2 "cohost.io/read-char!"
+leaf fn 3 "number?"
+leaf fn 4 "toString"
+leaf fn 5 "vs.interop/invoke"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "\x04\x0a"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "\x04\x0d"
+leaf fn 11 "vs.core/num-not-equals"
+leaf fn 12 "cohost.io/unread!"
+leaf fn 13 "lookup-value"
+leaf fn 14 "append"
+inline cohost.io/lb-append!
+inline cohost.io/lb-str
+inline cohost.io/line-buffer
+type 1 [:fn [[:none] [:any [:no-summary "vs.interop/invoke"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/read-line-chars!" ["r"] [1 :loop [["sb" [2 :call "cohost.io/line-buffer"]]] [3 :let "c" [4 :call "cohost.io/read-char!" [5 :var "r"]] [6 :if [7 :any "no-axiom number?"] [8 :if [9 :any "no-axiom vs.core/num-pos?"] [10 :call "cohost.io/lb-str" [11 :var "sb"]] [12 :const nil]] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :call "cohost.io/lb-str" [16 :var "sb"]] [17 :if [18 :any "no-axiom vs.core/num-equals"] [19 :let "d" [20 :call "cohost.io/read-char!" [21 :var "r"]] [22 :any "op do"]] [23 :any "op do"]]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

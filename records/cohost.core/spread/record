@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/spread
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:796921a8723ffcf321041ec52caecee5d27b88ed6865871086e1f8ef0bd4803e 237
+module meta meta.wasm sha256:687ac2fcec9b2edd32437b3ca8932d8955712b7f78e06a1f4997dc850ff7df05 753 kind=0
+module fn fn.wasm sha256:2d0e0fe903dc27b3c6277f39bf7c7bbd7ea9e9c0b5854cbe76bc8cbb7bc92633 1013 kind=1 arity=65
+leaf meta 0 "cohost.core/spread"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01spread"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arglist"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:private"
+leaf meta 13 "\x02:static"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Util-identical"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/next"
+leaf fn 3 "cohost.core/seq"
+leaf fn 4 "cohost.core/first"
+leaf fn 5 "\x02:else"
+leaf fn 6 "cohost.core/cons"
+leaf fn 7 "cohost.core/spread"
+inline cohost.core/nil?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join :nil t2 t1] [:Join [:or :nil [:seq t3]] t4 t2] [:Join [:seq [:or :nil t0 t5]] :nil t4] [:Seqable [:or :nil t0] t3] [:Seqable t1 t5]] [:fn [[[:or :nil [:seq t0]]] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/spread" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

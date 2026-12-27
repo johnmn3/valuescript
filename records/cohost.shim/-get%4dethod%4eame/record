@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-getMethodName
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:24fb41a47adb1d345e959b71e0442a74fefc049e82807caa051314774078e794 53
+module meta meta.wasm sha256:760dc034e68f79c3e371e1f4bcc2f34a911c7e5b63480a54b2490db08b22c1c6 494 kind=0
+module fn fn.wasm sha256:56606ecc9cceda0b62155004acb2e3f6f0292f766609a17866cd2f4401d63927 524 kind=1 arity=65
+leaf meta 0 "cohost.shim/-getMethodName"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/rt-nth-door"
+leaf fn 1 "vs.core/prog--nth--2"
+leaf fn 2 "str"
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getMethodName" ["frame"] [1 :any "no-axiom str"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

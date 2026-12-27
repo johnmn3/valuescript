@@ -1,0 +1,55 @@
+vs-record 1
+name cohost.scan/index-in
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:20684e7720e0d7438c5c96af8e4cd2fbaad679b4cdfdd95f2c8526ef2bf0f97c 256
+module meta meta.wasm sha256:92ee6a258bea33ef8c8dd3382978402baa0256c3c2a33d1fad52b559278f891b 808 kind=0
+module fn fn.wasm sha256:57d52eccd72c741c095ac9f8d42331a530f477832babe5b7f5bed9ad6479c693 3567 kind=1 arity=67
+leaf meta 0 "cohost.scan/index-in"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01index-in"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01info"
+leaf meta 10 "\x01line"
+leaf meta 11 "\x01col"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "deref"
+leaf fn 1 "\x02:starts"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "\x02:text"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "\x04\x0a"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "assoc"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 20 "number?"
+leaf fn 21 "vs.core/num-dec"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "vs.core/num-le"
+inline cohost.scan/line-starts
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add [:any [:no-summary "vs.core/prog--nth--2"]] t2 t4] [:Counted t5] [:Counted t6] [:Get t0 [:key :starts] [:or :nil t7]] [:Get t0 [:key :text] t5] [:Join t4 :nil t3] [:Join t7 [:vec :long] t6] [:Num t1] [:Num t2]] [:fn [[[:atom t0] t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/index-in" ["info" "line" "col"] [1 :let "starts" [2 :let "or__0" [3 :let "c__gdf1000532084_0" [4 :any "no-axiom deref"] [5 :let "r__gdf1000532084_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1000532084_0"]]]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "s" [15 :call "cohost.scan/line-starts" [16 :let "c__gdf1000532084_1" [17 :any "no-axiom deref"] [18 :let "r__gdf1000532084_1" [19 :any "no-axiom vs.core/rt-get-door"] [20 :if [21 :any "no-axiom vs.core/rt-same?"] [22 :any "no-axiom vs.core/prog--get--2"] [23 :var "r__gdf1000532084_1"]]]]] [24 :any "op do"]]]] [25 :if [26 :let "and__0" [27 :any "no-axiom number?"] [28 :if [29 :var "and__0"] [30 :let "and__1" [31 :any "no-axiom number?"] [32 :if [33 :var "and__1"] [34 :let "and__0'1" [35 :any "no-axiom vs.core/num-le"] [36 :if [37 :var "and__0'1"] [38 :let "cmp__0" [39 :any "count-receiver"] [40 :any "no-axiom vs.core/num-le"]] [41 :var "and__0'1"]]] [42 :var "and__1"]]] [43 :var "and__0"]]] [44 :op "+" ["raw" "raw"] [45 :let "v__gdf1000532084_2" [46 :var "starts"] [47 :let "i__gdf1000532084_2" [48 :op "dec" ["raw"] [49 :var "line"]] [50 :let "r__gdf1000532084_2" [51 :any "no-axiom vs.core/rt-nth-door"] [52 :if [53 :any "no-axiom vs.core/rt-same?"] [54 :any "no-axiom vs.core/prog--nth--2"] [55 :var "r__gdf1000532084_2"]]]]] [56 :op "dec" ["raw"] [57 :var "col"]]] [58 :const nil]]]]
+cost none :any 4
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

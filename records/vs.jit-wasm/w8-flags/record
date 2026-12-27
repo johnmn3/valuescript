@@ -1,0 +1,45 @@
+vs-record 1
+name vs.jit-wasm/w8-flags
+source src/vs/jit_wasm.vs
+span sha256:4334e38272e66d1d648409c13b22a69748544ccab4a004feb3ac45985475f6ff 2197
+module fn fn.wasm sha256:38b44fa44f256e863d8622f1bf946fcb6ecab6d06b16ca0d6a1d620c8990182d 4482 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "fn"
+leaf fn 6 "vs.jit-wasm/w8-call-flags"
+leaf fn 7 "vs.jit-wasm/w8-seq"
+leaf fn 8 "body"
+leaf fn 9 "bindings"
+leaf fn 10 "else"
+leaf fn 11 "then"
+leaf fn 12 "test"
+leaf fn 13 "forms"
+leaf fn 14 "vs.jit-wasm/-ir-node-block?"
+leaf fn 15 "vs.jit-wasm/-ir-slab-get"
+leaf fn 16 "items"
+leaf fn 17 "vals"
+leaf fn 18 "keys"
+leaf fn 19 "target"
+leaf fn 20 "vs.jit-wasm/w6-fn-call-method?"
+leaf fn 21 "val"
+leaf fn 22 "meta"
+leaf fn 23 "params"
+leaf fn 24 "init"
+leaf fn 25 "finally"
+leaf fn 26 "catches"
+leaf fn 27 "expr"
+leaf fn 28 "form"
+leaf fn 29 "template"
+leaf fn 30 "vs.core/rt-lng-bits"
+inline vs.jit-wasm/-ir-args
+inline vs.jit-wasm/ir-type-key
+type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] :long] :long]]
+typed 0 any,long>long fn$t0
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w8-flags" ["n" "acc"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit-wasm/w8-seq" [7 :call "vs.jit-wasm/ir-get" [8 :var "n"] [9 :const :other]] [10 :call "vs.jit-wasm/w8-seq" [11 :call "vs.jit-wasm/ir-get" [12 :var "n"] [13 :const :other]] [14 :any "no-axiom bit-or"]]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit-wasm/w8-seq" [18 :call "vs.jit-wasm/ir-get" [19 :var "n"] [20 :const :other]] [21 :call "vs.jit-wasm/w8-seq" [22 :call "vs.jit-wasm/ir-get" [23 :var "n"] [24 :const :other]] [25 :var "acc"]]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.jit-wasm/w8-seq" [29 :call "vs.jit-wasm/ir-get" [30 :var "n"] [31 :const :other]] [32 :call "vs.jit-wasm/w8-seq" [33 :call "vs.jit-wasm/ir-get" [34 :var "n"] [35 :const :other]] [36 :var "acc"]]] [37 :if [38 :any "no-axiom ="] [39 :call "vs.jit-wasm/w8-seq" [40 :call "vs.jit-wasm/ir-get" [41 :var "n"] [42 :const :other]] [43 :call "vs.jit-wasm/w8-seq" [44 :call "vs.jit-wasm/ir-get" [45 :var "n"] [46 :const :other]] [47 :call "vs.jit-wasm/w8-seq" [48 :call "vs.jit-wasm/ir-get" [49 :var "n"] [50 :const :other]] [51 :var "acc"]]]] [52 :if [53 :any "no-axiom ="] [54 :call "vs.jit-wasm/w8-seq" [55 :call "vs.jit-wasm/ir-get" [56 :var "n"] [57 :const :other]] [58 :var "acc"]] [59 :if [60 :any "no-axiom ="] [61 :call "vs.jit-wasm/w8-seq" [62 :call "vs.jit-wasm/-ir-args" [63 :var "n"]] [64 :var "acc"]] [65 :if [66 :any "no-axiom ="] [67 :call "vs.jit-wasm/w8-seq" [68 :call "vs.jit-wasm/ir-get" [69 :var "n"] [70 :const :other]] [71 :var "acc"]] [72 :if [73 :any "no-axiom ="] [74 :call "vs.jit-wasm/w8-seq" [75 :call "vs.jit-wasm/ir-get" [76 :var "n"] [77 :const :other]] [78 :var "acc"]] [79 :if [80 :any "no-axiom ="] [81 :call "vs.jit-wasm/w8-seq" [82 :call "vs.jit-wasm/ir-get" [83 :var "n"] [84 :const :other]] [85 :call "vs.jit-wasm/w8-seq" [86 :call "vs.jit-wasm/ir-get" [87 :var "n"] [88 :const :other]] [89 :var "acc"]]] [90 :if [91 :any "no-axiom ="] [92 :call "vs.jit-wasm/w8-seq" [93 :call "vs.jit-wasm/-ir-args" [94 :var "n"]] [95 :call "vs.jit-wasm/w8-seq" [96 :call "vs.jit-wasm/ir-get" [97 :var "n"] [98 :const :other]] [99 :if [100 :call "vs.jit-wasm/w6-fn-call-method?" [101 :var "n"]] [102 :any "no-axiom bit-or"] [103 :var "acc"]]]] [104 :if [105 :any "no-axiom ="] [106 :call "vs.jit-wasm/w8-seq" [107 :call "vs.jit-wasm/ir-get" [108 :var "n"] [109 :const :other]] [110 :var "acc"]] [111 :if [112 :any "no-axiom ="] [113 :call "vs.jit-wasm/w8-seq" [114 :call "vs.jit-wasm/ir-get" [115 :var "n"] [116 :const :other]] [117 :call "vs.jit-wasm/w8-seq" [118 :call "vs.jit-wasm/ir-get" [119 :var "n"] [120 :const :other]] [121 :var "acc"]]] [122 :if [123 :any "no-axiom ="] [124 :call "vs.jit-wasm/w8-seq" [125 :call "vs.jit-wasm/ir-get" [126 :var "n"] [127 :const :other]] [128 :call "vs.jit-wasm/w8-seq" [129 :call "vs.jit-wasm/ir-get" [130 :var "n"] [131 :const :other]] [132 :call "vs.jit-wasm/w8-seq" [133 :call "vs.jit-wasm/ir-get" [134 :var "n"] [135 :const :other]] [136 :var "acc"]]]] [137 :if [138 :any "no-axiom ="] [139 :call "vs.jit-wasm/w8-seq" [140 :call "vs.jit-wasm/ir-get" [141 :var "n"] [142 :const :other]] [143 :call "vs.jit-wasm/w8-seq" [144 :call "vs.jit-wasm/ir-get" [145 :var "n"] [146 :const :other]] [147 :var "acc"]]] [148 :if [149 :any "no-axiom ="] [150 :call "vs.jit-wasm/w8-seq" [151 :call "vs.jit-wasm/ir-get" [152 :var "n"] [153 :const :other]] [154 :call "vs.jit-wasm/w8-seq" [155 :call "vs.jit-wasm/ir-get" [156 :var "n"] [157 :const :other]] [158 :call "vs.jit-wasm/w8-seq" [159 :call "vs.jit-wasm/ir-get" [160 :var "n"] [161 :const :other]] [162 :var "acc"]]]] [163 :if [164 :any "no-axiom ="] [165 :call "vs.jit-wasm/w8-seq" [166 :call "vs.jit-wasm/ir-get" [167 :var "n"] [168 :const :other]] [169 :var "acc"]] [170 :if [171 :any "no-axiom ="] [172 :call "vs.jit-wasm/w8-seq" [173 :call "vs.jit-wasm/ir-get" [174 :var "n"] [175 :const :other]] [176 :var "acc"]] [177 :if [178 :any "no-axiom ="] [179 :call "vs.jit-wasm/w8-seq" [180 :call "vs.jit-wasm/ir-get" [181 :var "n"] [182 :const :other]] [183 :var "acc"]] [184 :if [185 :any "no-axiom ="] [186 :call "vs.jit-wasm/w8-seq" [187 :call "vs.jit-wasm/ir-get" [188 :var "n"] [189 :const :other]] [190 :var "acc"]] [191 :if [192 :any "no-axiom ="] [193 :call "vs.jit-wasm/w8-seq" [194 :call "vs.jit-wasm/ir-get" [195 :var "n"] [196 :const :other]] [197 :call "vs.jit-wasm/w8-seq" [198 :call "vs.jit-wasm/ir-get" [199 :var "n"] [200 :const :other]] [201 :var "acc"]]] [202 :if [203 :any "no-axiom ="] [204 :call "vs.jit-wasm/w8-seq" [205 :call "vs.jit-wasm/ir-get" [206 :var "n"] [207 :const :other]] [208 :call "vs.jit-wasm/w8-seq" [209 :call "vs.jit-wasm/ir-get" [210 :var "n"] [211 :const :other]] [212 :var "acc"]]] [213 :var "acc"]]]]]]]]]]]]]]]]]]]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

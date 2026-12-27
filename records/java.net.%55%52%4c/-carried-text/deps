@@ -1,0 +1,9 @@
++
+clojure.string/index-of
+deref
+get
+java.net.URL/-carried
+subs
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

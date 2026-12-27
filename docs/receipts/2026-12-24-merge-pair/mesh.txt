@@ -1,0 +1,16 @@
+# pair 7f39dc69ba6be0c3, 2026-12-23 ET, one 4-core box
+## worker_constants.vs under bin/vs run, five runs
+constants= true
+run 1 rc=0 398s 10:33:43 PM ET
+constants= true
+run 2 rc=0 2s 10:33:45 PM ET
+constants= true
+run 3 rc=0 2s 10:33:47 PM ET
+constants= true
+run 4 rc=0 2s 10:33:49 PM ET
+constants= true
+run 5 rc=0 2s 10:33:51 PM ET
+WC-DONE
+## scripts/check-scaling
+SCALING: serial 32900 ms mesh4w 15162 ms ratio 2.17 (min 1.6; rows 500000, best of 3, load 1.49) -> PASS
+rc=0 10:40 PM ET

@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.shim/-split
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2127607e241bfacd9f0806f591e9459d6af8bba426b711c61c18b905c008c208 164
+module meta meta.wasm sha256:454a729dd21a5dd8514fba06eeddf6bd7898c12ae252197a319bbf344efe12b4 486 kind=0
+module fn fn.wasm sha256:7be8f4f698f06a9b478c69baa222c4d19c3d5b713577390379a605a9324b191a 480 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:e4ebd4715e6aa5df693cbbba74798a1ff75a70fc9739a1b7089c32de0e19842a 2415 kind=1 arity=67
+leaf meta 0 "cohost.shim/-split"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/-split"
+leaf fn.1 0 "cohost.shim/h-regex?"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.shim/regex-split"
+leaf fn.1 3 "cohost.adapter/installed"
+leaf fn.1 4 "deref"
+leaf fn.1 5 "\x02:re-pattern"
+leaf fn.1 6 "\x02:cohost.adapter/absent"
+leaf fn.1 7 "vs.core/rt-get-door"
+leaf fn.1 8 "vs.core/prog--get--3"
+leaf fn.1 9 "identical?"
+leaf fn.1 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn.1 11 "vs.core/rt-kvmap-own"
+leaf fn.1 12 "ex-info"
+leaf fn.1 13 "throw-error"
+leaf fn.1 14 "contains?"
+leaf fn.1 15 "cohost: adapter provides no "
+leaf fn.1 16 "vs.core/rt-str2-door"
+leaf fn.1 17 "vs.core/prog--str--2"
+leaf fn.1 18 "\x02:capability"
+leaf fn.1 19 "\x02:to-array"
+inline cohost.shim/Pattern-compile
+inline cohost.shim/to-array*
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52] [[:Counted t0] [:Counted t1] [:Counted t2] [:Counted t3] [:Counted t5] [:Counted t6] [:Counted t7] [:Counted t8] [:Get [:or :nil t0] [:key :cohost/kind] t9] [:Get [:or :nil t1] [:key :cohost/kind] t10] [:Get [:or :nil t2] [:key :cohost/kind] t11] [:Get [:or :nil t3] [:key :cohost/kind] t12] [:Get t0 [:key :cohost/kind] [:or :nil t13]] [:Get t0 [:key :kind] t14] [:Get t0 [:key :supers] t6] [:Get t1 [:key :cohost/kind] [:or :nil t15]] [:Get t1 [:key :kind] t16] [:Get t1 [:key :supers] t5] [:Get t2 [:key :cohost/kind] [:or :nil t17]] [:Get t2 [:key :kind] t18] [:Get t2 [:key :supers] t8] [:Get t3 [:key :cohost/kind] [:or :nil t19]] [:Get t3 [:key :kind] t20] [:Get t3 [:key :supers] t7] [:Join :keyword t21 t22] [:Join :keyword t23 t24] [:Join :keyword t25 t26] [:Join :keyword t27 t28] [:Join [:or :nil [:seq t49]] [:or :nil [:seq t34]] t33] [:Join [:or :nil [:seq t50]] [:or :nil [:seq t37]] t36] [:Join [:or :nil [:seq t51]] [:or :nil [:seq t40]] t39] [:Join [:or :nil [:seq t52]] [:or :nil [:seq t43]] t42] [:Join [:or :nil t13] :nil t46] [:Join [:or :nil t15] :nil t45] [:Join [:or :nil t17] :nil t48] [:Join [:or :nil t19] :nil t47] [:Join t13 t14 t30] [:Join t15 t16 t29] [:Join t17 t18 t32] [:Join t19 t20 t31] [:Join t29 :nil t21] [:Join t30 :nil t23] [:Join t31 :nil t25] [:Join t32 :nil t27] [:Join t33 [:or :nil [:seq t34]] [:or :nil t35]] [:Join t36 [:or :nil [:seq t37]] [:or :nil t38]] [:Join t39 [:or :nil [:seq t40]] [:or :nil t41]] [:Join t42 [:or :nil [:seq t43]] [:or :nil t44]] [:Num t4] [:Seqable t35 t34] [:Seqable t38 t37] [:Seqable t41 t40] [:Seqable t44 t43] [:Seqable t5 t49] [:Seqable t6 t50] [:Seqable t7 t51] [:Seqable t8 t52]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :call-any]] [[[:or :nil t2] [:or :nil t3] t4] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-split" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

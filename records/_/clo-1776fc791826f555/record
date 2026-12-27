@@ -1,0 +1,14 @@
+vs-record 1
+name clo-1776fc791826f555
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c29d711701a13e7986b00db77b933dc347ce127f8f360257c0467c55694e4edf 1573
+module clo-1776fc791826f555 clo-1776fc791826f555.wasm sha256:73da52e2b36f6f9a890a08a145883a98684fc66f083741fb68697d3345ea4924 657 kind=1 cid=clo-1776fc791826f555 capc=0 argc=1 arity=65
+leaf clo-1776fc791826f555 0 "cohost.core/list"
+leaf clo-1776fc791826f555 1 "lookup-value"
+leaf clo-1776fc791826f555 2 "\x01quote"
+leaf clo-1776fc791826f555 3 "cohost.core/first"
+leaf clo-1776fc791826f555 4 "identity"
+leaf clo-1776fc791826f555 5 "cohost.core/next"
+leaf clo-1776fc791826f555 6 "vs.core/rt-vec-lit"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

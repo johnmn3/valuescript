@@ -3,7 +3,7 @@ name eve.map/make-child-and-entry-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:555f091c0c4f17ee80a101db4f51fbf2acf1b558aaa1ef37e2ccb61eaf36c84a 675
 module meta meta.wasm sha256:02d1edde0a825ef979e6352550181d93b34421bb6fb73c15d653d0bf381ac7fc 1125 kind=0
-module fn fn.wasm sha256:02967b57650de5d25ec0b2e51dc437bd83f250674ee0019321bcb8c84ff5f476 17961 kind=1 arity=71
+module fn fn.wasm sha256:79290f41b4354d8633bb091ca1d501f993f80d0f812134a6eae566d0c1e47a7b 18082 kind=1 arity=71
 leaf meta 0 "eve.map/make-child-and-entry-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/make-child-and-entry-node!" ["sio" "data-bm" "node-bm" "child-off" "kh" "kb" "vb"] [1 :let "kv-size" [2 :call "eve.map/calc-kv-size" [3 :var "kb"] [4 :var "vb"]] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box" "box" "box"] [9 :any "op var"] [10 :const 4] [11 :const 4] [12 :var "kv-size"]]] [13 :any "op do"]]]]
 cost none :callee 2
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

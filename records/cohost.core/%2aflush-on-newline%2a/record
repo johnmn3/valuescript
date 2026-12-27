@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/*flush-on-newline*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5723c930162d03a812f86ffabb1c2b6709c2104df8803c7baab395c14d589e4a 46
+module value value.wasm sha256:caf42f23122dabe9d9c04c3c167473b6423aca0fcfb9f14a549a21a3b64fc07e 482 kind=2
+module meta meta.wasm sha256:607727d2a83ca60c0a020e5bd9186e1703129c7e6009385141d1762686a181ce 698 kind=0
+leaf value 0 "cohost.core/*flush-on-newline*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/*flush-on-newline*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*flush-on-newline*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :boolean
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/*flush-on-newline*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

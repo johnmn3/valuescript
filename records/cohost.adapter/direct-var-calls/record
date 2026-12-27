@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.adapter/direct-var-calls
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:04a9c702f06940e9aa8ffa6d1a783d6d5529fced0eb374f5905298dd0586ab0a 154
+module meta meta.wasm sha256:556b677b907fbb18f2272c4c61ffe24196c8d7fbb09867c40faf5f42c1d0bc83 843 kind=0
+module fn fn.wasm sha256:b0938207ec5179c89590c355e4ba9476533df518f175c4d782f1967f1500d102 688 kind=1 arity=64
+leaf meta 0 "cohost.adapter/direct-var-calls"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01direct-var-calls"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A7-4: nil, or the host's fn [(var f) args] -> a direct call form or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:direct-var-calls"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+inline cohost.adapter/current
+type 1 [:fn [[] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/direct-var-calls" [] [1 :let "when_let__0" [2 :call "cohost.adapter/current"] [3 :if [4 :var "when_let__0"] [5 :let "m" [6 :var "when_let__0"] [7 :let "r__gdf80299131_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf80299131_0"]]]] [13 :const nil]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

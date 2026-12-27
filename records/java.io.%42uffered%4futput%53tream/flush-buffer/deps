@@ -1,0 +1,10 @@
+>
+apply
+assoc
+bytes
+deref
+get
+java.io.OutputStream/-st
+reset!
+vs.interop/invoke
+vs.macros/defn-core

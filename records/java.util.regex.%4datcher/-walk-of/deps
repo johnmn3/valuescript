@@ -1,0 +1,8 @@
+assoc
+get
+java.util.regex.Matcher/-st
+java.util.regex.Matcher/-walk
+nil?
+subs
+vs.core/prog-h-state-swap-plain2
+vs.macros/defn-core

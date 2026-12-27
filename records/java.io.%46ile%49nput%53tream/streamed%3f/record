@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.FileInputStream/streamed?
+source src/java/io/FileInputStream.vs
+span sha256:3c1224c01089925553de1c8075c1feafcbac02b68b59f7634ded927e038bf34a 57
+module fn fn.wasm sha256:9a99b84187a0d54582d2562a6a0b033ca5f1e953ec984fb0905ff5696b24c1d5 490 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:fd"
+leaf fn 4 "some?"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :st] [:atom t1]] [:Get t1 [:key :fd] t2]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.FileInputStream/streamed?" ["this"] [1 :any "no-axiom some?"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

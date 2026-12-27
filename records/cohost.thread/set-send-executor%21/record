@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.thread/set-send-executor!
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:4bf17f7e7319bf5b06682042ddfa8df89eab2cb9238eb2d0fe6a76ce04cdd5dc 74
+module meta meta.wasm sha256:bdf51638915d57852c4fce078314b34fe3ef0804090eedeff78c682f781b6220 741 kind=0
+module fn fn.wasm sha256:a9406061cf8fc6fd6f653d06774a342378fb21896961893acb2b11d07a857b70 677 kind=1 arity=65
+leaf meta 0 "cohost.thread/set-send-executor!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-send-executor!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ex"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "cohost.thread/registry"
+leaf fn 4 "lookup-value"
+leaf fn 5 "assoc"
+leaf fn 6 "\x02:send-executor"
+leaf fn 7 "vs.core/prog-h-state-swap-stmt4"
+type 1 [:all [t0] [] [:fn [[t0] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/set-send-executor!" ["ex"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

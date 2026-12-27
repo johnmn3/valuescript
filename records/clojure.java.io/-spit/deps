@@ -1,0 +1,5 @@
+clojure.java.io/close-after
+clojure.java.io/make-writer
+str
+vs.interop/invoke
+vs.macros/defn-core

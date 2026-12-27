@@ -1,0 +1,10 @@
+vs-record 1
+name clo-cef024cbd666184d
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:731a694829431e7407dc1cf9f016ac4a11774d2c9ac31831ffcf5b7268c4bf83 633
+module clo-cef024cbd666184d clo-cef024cbd666184d.wasm sha256:34cfd76bb626f25531452297d042398c0f81572ad7e1aecc619f00f50478e4bc 555 kind=1 cid=clo-cef024cbd666184d capc=2 argc=0 arity=66
+leaf clo-cef024cbd666184d 0 "\x02:value"
+leaf clo-cef024cbd666184d 1 "cohost.thread/conveyed"
+leaf clo-cef024cbd666184d 2 "vs.core/rt-kvmap-own"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

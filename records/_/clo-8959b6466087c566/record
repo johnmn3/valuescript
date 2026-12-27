@@ -2,7 +2,7 @@ vs-record 1
 name clo-8959b6466087c566
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:6b9291b1f9cedb814b2fbdbcf65728fcdf907be90178c965444b0b94be223d65 754
-module clo-8959b6466087c566 clo-8959b6466087c566.wasm sha256:e5ab221dd116672a1e5c5f0811697ed10869db4b227a87515f93114cbc992c79 1883 kind=1 cid=clo-8959b6466087c566 capc=4 argc=1 arity=69
+module clo-8959b6466087c566 clo-8959b6466087c566.wasm sha256:9d8bf3b3697ca20b7bd5dd9d7897c6ac2925f5140a26de17c7c6bab06dc2654e 1976 kind=1 cid=clo-8959b6466087c566 capc=4 argc=1 arity=69
 leaf clo-8959b6466087c566 0 "eve.thread-host/window"
 leaf clo-8959b6466087c566 1 "lookup-value"
 leaf clo-8959b6466087c566 2 "mmap/add-i32!"
@@ -31,4 +31,4 @@ leaf clo-8959b6466087c566 24 "zipmap"
 leaf clo-8959b6466087c566 25 "ex-info"
 leaf clo-8959b6466087c566 26 "throw-error"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

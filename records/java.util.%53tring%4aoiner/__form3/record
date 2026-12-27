@@ -1,0 +1,35 @@
+vs-record 1
+name java.util.StringJoiner/__form3
+source src/java/util/StringJoiner.vs
+span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
+module meta meta.wasm sha256:d59296ca2e0587ddf52a8e31fba09b270b02370d4fbefa0fafc51300948fcf7e 1247 kind=0
+leaf meta 0 "java.util.StringJoiner"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-7f204baa7ec1035b"
+leaf meta 6 "clo-18d4a301c86c85b3"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "add"
+leaf meta 11 "clo-eb0ed219acf72845"
+leaf meta 12 "toString"
+leaf meta 13 "clo-bf36574b55dc0f14"
+leaf meta 14 "length"
+leaf meta 15 "clo-cc1dcc1c541b3832"
+leaf meta 16 "setEmptyValue"
+leaf meta 17 "clo-08c63389e1b97829"
+leaf meta 18 "merge"
+leaf meta 19 "clo-9d2c48ed82b7be22"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "vs.interop/register-class!"
+inline java.util.StringJoiner/-st
+inline java.util.StringJoiner/-text
+inline vs.interop/new-object
+inline vs.interop/throw!
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

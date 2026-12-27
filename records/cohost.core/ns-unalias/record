@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/ns-unalias
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:828074093db5f1ddbb8e6384f2d0d0c10625ae1c1f506399f0f2b3483e21cb0f 40
+module value value.wasm sha256:0ab22c2369f701d2e35f56c304c7afd6d9d511ba9cea1a17181469f3abadce35 496 kind=2
+module meta meta.wasm sha256:6fa01fa62c9e3cf17766c5ada4011230b0f0bdc75dd8850631c329b0f89fef75 487 kind=0
+leaf value 0 "cohost.core/ns-unalias"
+leaf value 1 "ns-unalias"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/ns-unalias"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:any [:no-summary "clojure.core/ns-unalias"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/ns-unalias" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

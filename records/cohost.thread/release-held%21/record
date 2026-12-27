@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.thread/release-held!
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:e0e7e33e033e4662de78b0a7f3a3b96568187eb6767fa575fe6703581c168a30 90
+module meta meta.wasm sha256:f2b327f3385b6685e3a637c71ec3855e5ae5fad8a199fe7accc250ab1df7fc20 792 kind=0
+module fn fn.wasm sha256:4365ab4b4c801d49010990cf7829da7a5ac526176327c6bddcd4ecc14728506a 1688 kind=1 arity=65
+leaf meta 0 "cohost.thread/release-held!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01release-held!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01held"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "seq"
+leaf fn 4 "first"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "\x02:ag"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "\x02:queue"
+leaf fn 12 "cohost.thread/q-conj"
+leaf fn 13 "make-fn-value"
+leaf fn 14 "vs.core/prog-h-state-swap-plain3"
+leaf fn 15 "cohost.thread/kick!"
+leaf fn 16 "next"
+inline cohost.thread/enqueue-action!
+type 1 [:fn [[[:tuple]] :nil]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/release-held!" ["held"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

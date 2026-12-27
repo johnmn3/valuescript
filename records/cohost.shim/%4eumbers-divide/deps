@@ -1,0 +1,8 @@
+cohost.shim/divide-by-zero
+cohost.shim/ieee-div-zero
+vs.core/num-div
+vs.core/num-float?
+vs.core/num-zero?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of
+vs.macros/or-core

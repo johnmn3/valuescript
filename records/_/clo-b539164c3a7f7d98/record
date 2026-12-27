@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b539164c3a7f7d98
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d972caec7c5c58960046df615fbae1e1840b35b39276da122186518a80290c4a 773
+module clo-b539164c3a7f7d98 clo-b539164c3a7f7d98.wasm sha256:a347bc1065bb248bfd67aa59b3085a55b40cc84178d149b2d1fd7067832cb409 534 kind=1 cid=clo-b539164c3a7f7d98 capc=0 argc=1 arity=65
+leaf clo-b539164c3a7f7d98 0 "cohost.core/is$clojure_lang_IPersistentVector"
+leaf clo-b539164c3a7f7d98 1 "lookup-value"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -235,15 +235,15 @@
 (declare prog-h-fmt-group prog-h-fmt-hex13 prog-h-fmt-hexdbl prog-h-fmt-hexfloat prog-h-fmt-hexw prog-h-fmt-i32 prog-h-fmt-int-of)
 (declare prog-h-fmt-lead prog-h-fmt-lower prog-h-fmt-magnitude prog-h-fmt-pow2 prog-h-fmt-rep prog-h-fmt-scale prog-h-fmt-short-digits prog-h-fmt-tiny-digits prog-h-fmt-trail)
 (declare prog-h-fmt-zero-dig prog-h-future-check prog-h-future-deref prog-h-future-failed? prog-h-fxpull prog-h-fxseq)
-(declare prog-h-has-root? prog-h-hexdigit? prog-h-hexval prog-h-hier-class? prog-h-hier-set prog-h-hier-union)
+(declare prog-h-has-root? prog-h-root-stored? prog-h-hexdigit? prog-h-hexval prog-h-hier-class? prog-h-hier-set prog-h-hier-union)
 (declare prog-h-mm-atom prog-h-mm-st prog-h-mm-methods prog-h-mm-state0 prog-h-mm-add prog-h-mm-rm)
 (declare prog-h-hof-apply prog-h-hof-applyv prog-h-hof-bitfn? prog-h-hof-cat prog-h-hof-lzapply-afn prog-h-hof-lzmapn prog-h-hof-lzsrcs)
 (declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfdone prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
 (declare prog-h-host-unseqable? prog-h-ident-key? prog-h-idrop-count prog-h-int-cast prog-h-interleave prog-h-jdouble-small)
-(declare prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
+(declare prog-h-cast-num prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
 (declare prog-h-misc-join prog-h-misc-last-slash prog-h-ns-intern! prog-h-nth-method prog-h-nth-unsupported prog-h-nth-unsupported?)
-(declare prog-h-iface-method prog-h-implements?)
+(declare prog-h-iface-method prog-h-implements? prog-h-reduce3 prog-h-reduce2)
 (declare prog-h-iatom-swap prog-h-iatom-reset prog-h-iatom-cas)
 (declare prog-h-num-cast prog-h-pa-cap prog-h-pa-long prog-h-pcalls-of prog-h-place prog-h-place-swap!)
 (declare prog-h-pm-call prog-h-pp-deep? prog-h-pp-map-entries prog-h-pr-install! prog-h-pr-join prog-h-pr-join0)
@@ -254,7 +254,7 @@
 (declare prog-h-rec-plain prog-h-record-lit prog-h-reduced? prog-h-pr-reduced prog-h-kv-map? prog-h-reduce-map prog-h-fmt-hex32
          prog-h-print1)
 (declare prog-h-rgx-text prog-h-sioobe prog-h-sq prog-h-sr-args prog-h-sr-nokv prog-h-state-aset-body)
-(declare prog-h-state-bsnap prog-h-state-cas-once prog-h-state-meta prog-h-state-notify-a prog-h-state-reset-vals-once prog-h-state-swapn)
+(declare coll-nth-index-error prog-h-state-spread! prog-h-state-bsnap prog-h-state-cas-once prog-h-state-meta prog-h-state-notify-a prog-h-state-reset-vals-once prog-h-state-swapn)
 (declare prog-h-str-object prog-h-str1 prog-h-struct-call prog-h-struct? prog-h-takedrop prog-h-takedrop-finite)
 (declare prog-h-tuple? prog-h-tuple-pr prog-h-tuple-shape prog-h-tuple-build prog-h-force-tuple prog-h-tup-class prog-h-tup-join prog-h-tup-key prog-h-tup-new prog-h-tuple-lit1 prog-h-tuple-lit2 prog-h-tuple-lit3 prog-h-tuple-lit4 prog-h-tuple-lit5 prog-h-tuple-lit6)
 (declare prog-h-throwable prog-h-throwable? prog-h-tr-check prog-h-trampoline prog-h-txn-deref prog-h-type-kind)
@@ -335,8 +335,8 @@
 (declare rt-try1 rt-try2 rt-try3 rt-txn rt-txn! rt-typed rt-u1-lazy-off)
 (declare rt-mesh-hold rt-take rt-tally-store! rt-typed-kind rt-unit-begin rt-unit-end rt-unit-end-hold rt-untyped rt-var-dynamic! rt-var-find)
 (declare rt-known-swap-fn?)   ;; D10-50: program_runtime.vs prog:vs.core/rt-known-swap-fn?
-(declare rt-var-flags rt-var-flags! rt-var-flags-swap! rt-var-get rt-var-meta rt-var-meta! rt-var-cas-meta! rt-var-name)
-(declare rt-var-named rt-var-of rt-var-put-absent! rt-var-root rt-var-root! rt-var-row? rt-var-cas-root!)
+(declare rt-var-bound? rt-var-flags rt-var-flags! rt-var-flags-swap! rt-var-get rt-var-meta rt-var-meta! rt-var-cas-meta! rt-var-name)
+(declare rt-var-named rt-var-of rt-var-of-fnv rt-var-put-absent! rt-var-root rt-var-root! rt-var-row? rt-var-cas-root!)
 (declare rt-var-set! rt-var-set-binding! rt-var-text rt-var? rt-vconj rt-vconj-lin)
 (declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)
 (declare rt-vfn-call rt-vfn? rt-volatile-new rt-vpop rt-vslice rt-win-fresh?)
@@ -2535,6 +2535,15 @@
                 (rt-accpush o piece)
                 (recur (+ i 1) (+ i 1)))))))))
 
+;; THE DEFAULT CORE'S NAMES (K6; clojure.core IS cohost.core, K6-SCOPE.md §1): a var of cohost.core — the core a
+;; program on the default surface refers — prints as Clojure names it, #'clojure.core/<name>; any other var as
+;; rt-var-text writes it. MEASURED before (2026-12-11 9:46 AM ET, the default core, p1.vs): (str #'map) printed
+;; #'cohost.core/map.
+(defn prog-h-var-text [v]
+  (let [t (rt-var-text v) n (rt-strlen t)]
+    (if (if (> n 14) (= (rt-ssub t 0 14) "#'cohost.core/") false)
+      (rt-scat "#'clojure.core/" (rt-ssub t 14 n))
+      t)))
 (defn print-scalar
   "Print a non-Ref scalar: nil→\"nil\"; a keyword (its own value class, UP1
    A1) its text `:ns/name`; a char (likewise its own class) as the reader reads
@@ -2552,7 +2561,7 @@
       (if (rt-char? x)
       (rt-ch-pr x)
       (if (rt-var? x)
-      (rt-var-text x)
+      (prog-h-var-text x)
       (if (rt-ns? x)
       (rt-ns-text x)
       ;; an exact number (UP1 A2) as Clojure's printer writes it: 1N, 1/2, 0.5M
@@ -4414,11 +4423,11 @@
 ;; `host.construct-1`, lowered to `(ex-info m {})` they trip `TRIP!ex-info` —
 ;; vs.core's code links no ex-info row (MEASURED by UP1: `(try (nth [10] 5)
 ;; (catch :default e …))` died uncaught both ways) — and thrown as their bare
-;; message string no catch could tell one from another. The kept members
-;; coll-nth-total and coll-first-rest are not among them: THE LINK keeps the
-;; frozen pair's bodies for those (valuescript.manifest.json `generation.kept`),
-;; so their source stays the pair's, byte for byte, and their throws are as
-;; they were.
+;; message string no catch could tell one from another. coll-nth-total and
+;; coll-first-rest raise the same way (2026-12-22): spelled `(js/TypeError. m)`
+;; they lowered to `ex-info`, which a pair link binds to prog--ex-info--2, and
+;; its prog-h-pr-install! linked every record, Throwable and Java-object
+;; printer into any program that reaches `nth` (gate 10: `(println "hi")`).
 ;;
 (defn coll-nth-oob [idx]
   (throw (prog-h-throwable "java.lang.IndexOutOfBoundsException" (__vs-strConcat "nth: index out of bounds: " idx))))
@@ -4431,7 +4440,7 @@
 ;;
 (defn coll-nth-total [coll idx not-found]
   (if (if (nil? idx) true (if (= (js-typeof idx) "number") false true))
-    (throw (js/TypeError. (__vs-strConcat "nth: index must be a number, got " (js-typeof idx))))
+    (coll-nth-index-error idx)
     ;; a nil coll answers nil when no not-found was supplied, the
     ;; not-found otherwise (`(nth nil 0)` -> nil, measured).
     (if (nil? coll)
@@ -4454,11 +4463,11 @@
                       (if (nil? not-found) (coll-nth-oob idx) not-found)
                       (if (nil? not-found) (line-view-nth coll idx) (line-view-nth-d coll (rt-trunc idx) not-found)))
                     (if (nil? not-found)
-                      (throw (js/TypeError.
+                      (throw (prog-h-throwable "java.lang.UnsupportedOperationException"
                                (__vs-strConcat "nth: unsupported collection type 0x" (coll-hex-byte tb))))
                       not-found))))
               (if (nil? not-found)
-                (throw (js/TypeError. (__vs-strConcat "nth: can't apply to " t)))
+                (throw (prog-h-throwable "java.lang.UnsupportedOperationException" (__vs-strConcat "nth: can't apply to " t)))
                 not-found))))))))
 
 ;; the total path's throws, as program throws, for a linked program's `nth` (prog--nth--2 / prog--nth--3). The KEPT
@@ -4583,10 +4592,10 @@
     js/undefined
     (let [t (js-typeof coll)]
       (if (if (= t "number") true (if (= t "boolean") true (= t "bigint")))
-        (throw (js/TypeError. (__vs-strConcat "first: not seqable: " t)))
+        (throw (prog-h-throwable "java.lang.IllegalArgumentException" (__vs-strConcat "first: not seqable: " t)))
         (if (= t "string")
           (if (if (> (.-length coll) 0) (= (char-code-at-0 coll) 58) false)
-            (throw (js/TypeError. "first: not seqable: keyword"))
+            (throw (prog-h-throwable "java.lang.IllegalArgumentException" "first: not seqable: keyword"))
             (if (= (.-length coll) 0) js/undefined (.charAt coll 0)))
           (if (js/Array.isArray coll)
             (if (coll-jsmap-tagged? coll)
@@ -6280,7 +6289,15 @@
 ;; char-escape-string / char-name-string answer as Clojure's maps do when called (nil for any other char); the
 ;; roster (core_vars.vs) names both, so a program's call resolves.
 (defn prog--char?--1 [x] (rt-char? x))
-(defn prog--char--1 [x] (if (rt-char? x) x (rt-char-of-code x)))
+;; a number is range-checked before it is made an int, as short's is: MEASURED before (2026-12-24), (char 2147483648.0) ended
+;; the program — rt-char-of-code reads its operand with a trapping truncation — where the JVM throws
+(defn prog--char--1 [x]
+  (if (rt-char? x)
+    x
+    (let [v (prog-h-cast-num x)]
+      (if (if (rt-nan? v) true (if (> v 1114111) true (< v 0)))
+        (throw (prog-h-throwable "java.lang.IllegalArgumentException" (rt-scat "Value out of range for char: " (prog-h-jnum-str v))))
+        (rt-char-of-code (rt-trunc v))))))
 (defn prog--char-escape-string--1 [c]
   (cond (= c \newline) "\\n" (= c \tab) "\\t" (= c \return) "\\r" (= c \") "\\\"" (= c \\) "\\\\"
         (= c \formfeed) "\\f" (= c \backspace) "\\b" :else nil))
@@ -6506,7 +6523,10 @@
   (if (>= j n)
     (rt-nil)
     (let [e (if (< (+ j 32) n) (+ j 32) n)
-          t (lazy-seq-named (fn [] (prog-h-lzixc it e n cname)) cname)
+          ;; the last chunk's rest is nil, a cell's own end (its `rest` answers (), as ChunkedSeq's does), not a delayed
+          ;; seq over nothing. MEASURED before (2026-12-25, 6ca2360c219, native): `seq` of a four-item vector 9.4 us, a
+          ;; third of it that carrier — a closure, a state frame, an atom, a second closure and the carrier's own frame
+          t (if (< e n) (lazy-seq-named (fn [] (prog-h-lzixc it e n cname)) cname) (rt-nil))
           ;; the class decided ONCE a chunk, not once an element (wave 8 paths, seq-entry-kind-first (c)): a vector's
           ;; cells compared the two class names as strings 32 times a chunk — MEASURED 4.9 % of vec-seq-walk
           ss (= cname "clojure.lang.StringSeq")]
@@ -7538,7 +7558,23 @@
                   (if (= g 9)
                     (prog-h-reduce-linechunk f init c seeded)   ;; a LINE CHUNK of a text (prog-h-line-chunk)
                     (prog-h-reduce-cycle f init c seeded)))))))))))
+;; K6: a value that implements clojure.lang.IReduceInit / IReduce (a deftype, or a reify — whose methods ride its
+;; :vs-reify map) is reduced by its own reduce, as clojure.core/reduce sends such a coll to (.reduce coll f init).
+;; MEASURED before (2026-12-18, pair probe42): ring.util.codec/form-decode over its (reify IReduceInit …) answered
+;; {[:vs-type "ring.util.codec/reify__1"] "", [:vs-reify {"reduce" fn}] ""} — the reify's own entries — and
+;; usermanager's POST /user/save threw "class clojure.lang.MapEntry cannot be cast to class clojure.lang.Named"
+(defn prog-h-own-reduce [c iface]
+  (let [m (prog-h-iface-method c iface "reduce")]
+    (if (rt-nil? m)
+      (if (if (rt-map? c) (if (rt-sorted? c) false (if (rt-nil? (-c2-get3 c :vs-type (rt-nil))) false true)) false)
+        (let [r (-c2-get3 c :vs-reify (rt-nil))]
+          (if (rt-map? r) (-c2-get3 r "reduce" (rt-nil)) (rt-nil)))
+        (rt-nil))
+      m)))
 (defn prog--reduce--3 [f init c]
+  (let [own (if (rt-kvec? c) (rt-nil) (prog-h-own-reduce c "clojure.lang.IReduceInit"))]
+  (if (rt-nil? own) (prog-h-reduce3 f init c) (rt-call3 own c f init))))
+(defn prog-h-reduce3 [f init c]
   ;; A KERNEL VEC FIRST (wave 8 paths, vec-reduce-kernel (b)): a kernel VEC root is no java.util shim, no delayed seq,
   ;; no FileRange / LineRange / flat map (structs), no text, no list and no map, so `kv` — its boolean row — sends it
   ;; to the items loop at the end with none of those questions asked; each of them is a generic `=` of two small
@@ -7609,6 +7645,10 @@
           acc)))
     (prog--reduce--3 f init (prog--map m v))))
 (defn prog--reduce--2 [f c]
+  ;; K6: an IReduce coll by its own reduce (prog-h-own-reduce's note)
+  (let [own (if (rt-kvec? c) (rt-nil) (prog-h-own-reduce c "clojure.lang.IReduce"))]
+  (if (rt-nil? own) (prog-h-reduce2 f c) (rt-call2 own c f))))
+(defn prog-h-reduce2 [f c]
   ;; a kernel VEC first (prog--reduce--3's note): `kv` sends it to the items loop with no other question asked
   (let [kv (rt-kvec? c)
         c (if kv c (prog-h-jview c))]
@@ -10829,17 +10869,17 @@
   (if (rt-var? r) (prog-h-var-meta-swap! r f a b 2)
     (if (-atom? r) (prog-h-atom-alter-meta! r f [a b]) (prog--reset-meta!--2 r (rt-call3 f (prog-h-ref-meta r) a b)))))
 (defn prog--alter-meta!--5 [r f a b c]
-  (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c] (rt-nil) 3)
+  (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c] (prog-h-state-spread!) 3)
     (if (-atom? r) (prog-h-atom-alter-meta! r f [a b c]) (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) [a b c] true)))))
 (defn prog--alter-meta!--6 [r f a b c d]
-  (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c d] (rt-nil) 3)
+  (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c d] (prog-h-state-spread!) 3)
     (if (-atom? r) (prog-h-atom-alter-meta! r f [a b c d])
       (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) [a b c d] true)))))
 ;; the any-count row `apply` reaches past the fixed ones (as prog--alter--&, prog--swap!--&): MEASURED before (vs-cohost
 ;; build13), `(apply alter-meta! v assoc [:k 1])` in a compiled program threw Clojure's arity error at four args
 (defn prog--alter-meta!--& [v]
   (let [r (rt-seqat v 1 0) f (rt-seqat v 1 1) as (rt-vslice v 2 (rt-vcount v))]
-    (if (rt-var? r) (prog-h-var-meta-swap! r f as (rt-nil) 3)
+    (if (rt-var? r) (prog-h-var-meta-swap! r f as (prog-h-state-spread!) 3)
       (if (-atom? r) (prog-h-atom-alter-meta! r f as)
         (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) as true))))))
 ;; a def's var metadata (UP1 A5, analyzer.vs def-var-meta-form: {:ns :name}, the name's, the docstring's, a defn's
@@ -10877,9 +10917,9 @@
 (defn prog--alter-var-root--2 [v f] (prog-h-var-swap! (prog-h-var-check v) f (rt-nil) (rt-nil) 0))
 (defn prog--alter-var-root--3 [v f a] (prog-h-var-swap! (prog-h-var-check v) f a (rt-nil) 1))
 (defn prog--alter-var-root--4 [v f a b] (prog-h-var-swap! (prog-h-var-check v) f a b 2))
-(defn prog--alter-var-root--5 [v f a b c] (prog-h-var-swap! (prog-h-var-check v) f [a b c] (rt-nil) 3))
+(defn prog--alter-var-root--5 [v f a b c] (prog-h-var-swap! (prog-h-var-check v) f [a b c] (prog-h-state-spread!) 3))
 (defn prog--alter-var-root--& [v]                 ;; the any-count row, as prog--alter-meta!--&
-  (prog-h-var-swap! (prog-h-var-check (rt-seqat v 1 0)) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (rt-nil) 3))
+  (prog-h-var-swap! (prog-h-var-check (rt-seqat v 1 0)) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (prog-h-state-spread!) 3))
 (defn prog-h-redef-set [ks xs n]
   (loop [i 0]
     (if (< i n)
@@ -11537,7 +11577,7 @@
     (loop [i 0]
       (if (< i n)
         (let [k (rt-seqat ord 1 i)]
-          (prog-h-hof-apply (-c2-get3 w k (rt-nil)) (rt-nil) [k a old nv] false)
+          (rt-call2 (rt-var-find " vs-watch-call") (-c2-get3 w k (rt-nil)) [k a old nv])   ;; made by add-watch
           (recur (+ i 1)))
         (> n 0)))))
 (defn prog-h-state-notify [a old nv]
@@ -11666,6 +11706,14 @@
 ;; captures, and no vector.
 ;; n's compares are T5 (1)'s (above -atom?): every caller passes n as an integer literal 0-3 (the swap!, alter-var-root and
 ;; meta-swap entries), so the boolean is the one `=` answered (atom-swap: 3.7 % in values-equal)
+;; n = 3's region is ONE lambda, once made and held by a var-table row (THE GUARDED REGIONS' FN VALUES, above), and the
+;; ENTRIES THAT PASS n = 3 make it, in the y operand n = 3 does not read (n stays a literal: its compares, above). MEASURED before (2026-12-22, gate 10): the
+;; arm's own `(fn [] (prog-h-hof-apply f old x true))` was reached by every swap — n is a value here, so the link keeps
+;; the arm — and prog-h-hof-spread names every rest fn of vs.core, so any program that wrote an atom linked them all.
+(defn prog-h-state-spread! []
+  (do (when (rt-nil? (rt-var-find " vs-try-spread"))
+        (rt-var-put-absent! " vs-try-spread" (fn [f old x] (prog-h-hof-apply f old x true))))
+      (rt-nil)))
 (defn prog-h-state-guarded-apply [f old x y n]
   (let [k (num-long n)]
     (if (num-equals k 0)
@@ -11675,7 +11723,7 @@
         (let [s (rt-swap-add2 f old x)] (if (rt-nil? s) (rt-try2 f old x) s))
         (if (num-equals k 2)
           (rt-try3 f old x y)
-          (rt-try0 (fn [] (prog-h-hof-apply f old x true))))))))
+          (rt-try3 (rt-var-find " vs-try-spread") f old x))))))
 (defn prog-h-state-pinned-apply [e a f old x y n]
   (let [r (prog-h-state-guarded-apply f old x y n)
         v (if (rt-thrown? r)
@@ -11850,8 +11898,8 @@
 ;; walled at the variadic fn's js/Array.of) and swap! through `apply` or a value (prog-h-hof-updn, kind 14)
 (defn prog-h-state-swapn [a f more]
   (if (prog-h-state-known? f)
-    (prog-h-state-commit-loop! a f more (rt-nil) 3 false)
-    (prog-h-state-swap-loop! a f more (rt-nil) 3 false)))
+    (prog-h-state-commit-loop! a f more (prog-h-state-spread!) 3 false)
+    (prog-h-state-swap-loop! a f more (prog-h-state-spread!) 3 false)))
 (defn prog--swap!--5 [a f x y z] (prog-h-state-swapn a f [x y z]))
 (defn prog--swap!--6 [a f x y z p] (prog-h-state-swapn a f [x y z p]))
 (defn prog--swap!--7 [a f x y z p q] (prog-h-state-swapn a f [x y z p q]))
@@ -12059,6 +12107,10 @@
     (prog-h-var-add-watch a key f)
     (do
       (prog-h-iref-check a)
+      ;; the watches' call is made here, where an atom gets one: written in prog-h-state-notify-w it linked
+      ;; prog-h-hof-apply, and every rest fn it names, into every program that writes an atom (gate 10, 2026-12-22)
+      (when (rt-nil? (rt-var-find " vs-watch-call"))
+        (rt-var-put-absent! " vs-watch-call" (fn [f1 v] (prog-h-hof-apply f1 (rt-nil) v false))))
       (prog-h-atom-meta-swap! a (fn [m key1 f1]
                                   (let [w0 (rt-hm-get3 m "watches" (rt-nil))
                                         w (if (rt-map? w0) w0 (rt-map0))
@@ -12812,7 +12864,7 @@
 (defn prog--swap-vals!--3 [a f x] (prog-h-state-swap-loop! a f x (rt-nil) 1 true))
 (defn prog--swap-vals!--4 [a f x y] (prog-h-state-swap-loop! a f x y 2 true))
 (defn prog--swap-vals!--& [v]
-  (prog-h-state-swap-loop! (rt-seqat v 1 0) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (rt-nil) 3 true))
+  (prog-h-state-swap-loop! (rt-seqat v 1 0) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (prog-h-state-spread!) 3 true))
 (defn prog-h-state-reset-vals-once [a v]
   (prog-h-state-validate a v)
   (loop [i 0]
@@ -12988,7 +13040,7 @@
         (if (prog-h-unbound? r)
           false
           (if (rt-fn? r) (= 0 (prog--bit-and--2 (rt-var-flags v) 1)) true))))
-    (prog-h-has-root? v)))
+    (prog-h-root-stored? v)))
 (defn prog-h-defonce [v f] (if (prog-h-defonce-rooted? v) (rt-var-get v) (rt-call0 f)))
 
 ;; VAR$UNBOUND (UP1 D1) — the root of a var no def gave a value: a `(def x)` with no init (analyzer.vs vs-def: in a user
@@ -13002,8 +13054,11 @@
 ;; is no Unbound — a binding in force is no root (rt-var-root reads past it to the value the oldest binding put
 ;; aside). A var with no row has the root its definition links: a core var's fn (a bare name), a defn's fn (MAYBE-FN,
 ;; bit 1) or a core dynamic var's root (MAIN-BOUND, bit 4); a with-local-vars var, or a var a def of the program has
-;; not reached yet, has none. Its fn slot is no witness: a read of the name, (var x), mints one.
-(defn prog-h-has-root? [v]
+;; not reached yet, has none. Its fn slot is no witness here: a read of the name, (var x), mints one — defonce and
+;; intern ask this (prog-h-defonce-rooted?, prog-h-var-intern). MEASURED before (2026-12-20 11:48 PM ET, the dev image
+;; link of pair 2794ca87d325e141): with the fn slot taken as a root here, symtab.vs's defonce of an atom found its var
+;; rooted by an earlier read, kept the minted fn, and its reset! threw `reset: not an atom` (seal round 1)
+(defn prog-h-root-stored? [v]
   (if (rt-var-row? v)
     (not (prog-h-unbound? (rt-var-root v)))
     (if (prog-h-var-local? v)
@@ -13011,6 +13066,14 @@
       (if (rt-nil? (rt-str-find (rt-var-name v) "/" 0))
         true
         (not (= 0 (prog--bit-and--2 (rt-var-flags v) 5)))))))
+;; bound? / .hasRoot / .isBound: a stored root, else — no row, no local — the var block's own fn value: a def served from
+;; records runs no root store, so its fn value is the var's only root (rt-var-bound?). MEASURED before
+;; (pkt_d1_var_surface under `vs run`, pair e08b72a305d97469): (.isBound #'inc) and (.hasRoot #'inc) false, #'inc
+;; cohost.core's var (its registry row empty, its fn value at +36)
+(defn prog-h-has-root? [v]
+  (if (prog-h-root-stored? v)
+    true
+    (if (rt-var-row? v) false (if (prog-h-var-local? v) false (rt-truthy? (rt-var-bound? v))))))
 ;; a def with no init: the root the var's row holds (an Unbound too), else an Unbound
 (defn prog-h-def-unbound [v] (if (rt-var-row? v) (rt-var-root v) (prog-h-unbound v)))
 ;; a field read on a var of a name that is neither ns nor sym (UP1 host-surface, c0308): Clojure's reflector
@@ -13026,7 +13089,11 @@
         k (rt-str-find nm "/" 0)]
     (if (rt-nil? k)
       ["clojure.core" nm]
-      (if (= k 0) ["clojure.core" nm] [(rt-ssub nm 0 k) (rt-ssub nm (+ k 1) (rt-strlen nm))]))))
+      (if (= k 0)
+        ["clojure.core" nm]
+        (let [s (rt-ssub nm 0 k)]
+          ;; cohost.core's var under Clojure's name (prog-h-var-text): clojure.core IS cohost.core
+          [(if (= s "cohost.core") "clojure.core" s) (rt-ssub nm (+ k 1) (rt-strlen nm))])))))
 ;; Var's public fields ns and sym — nil for a with-local-vars var, which has neither (Clojure's Var.create)
 (defn prog-h-var-local? [v] (not (= 0 (prog--bit-and--2 (rt-var-flags v) 16))))
 (defn prog-h-var-ns [v] (if (prog-h-var-local? v) (rt-nil) (rt-ns-of (rt-seqat (prog-h-var-split v) 1 0))))
@@ -13089,7 +13156,7 @@
 (defn prog-h-var-unbind-root! [v] (rt-var-root! v (prog-h-unbound v)) (rt-nil))
 ;; Var.alterRoot: the var's swap (Y1's prog-h-var-swap!, f inside it; G1 Y7 — MEASURED before on c3b47e11: f ran outside and a
 ;; write while it ran was lost, vs/test/vs/var_block_atom_test.vs f-alterRoot-re-runs-f-on-a-lost-swap)
-(defn prog-h-var-alter-root! [v f args] (prog-h-var-swap! v f args (rt-nil) 3))
+(defn prog-h-var-alter-root! [v f args] (prog-h-var-swap! v f args (prog-h-state-spread!) 3))
 (defn prog-h-var-symbol [v]
   (let [p (prog-h-var-split v)] (rt-mksym2 (rt-seqat p 1 0) (rt-seqat p 1 1))))
 
@@ -13317,14 +13384,89 @@
 ;; defined with the repl family below) is the run-time roster of the carried publics: a name it does
 ;; not know is no public of nm, and answers nil as before (UP1 ns-reflection unit: c2364 c3711 c5730).
 (declare prog-h-doc-find)
+;; the var resolve answers, as the analyzer lowers #'ns/name (rt-var-of): it mints its fn value from its own name, so a
+;; var whose name is linked, not stored (a defn of a carried library, of the unit) derefs to the fn the name reads as;
+;; a value def's registry row still answers first. MEASURED before (K6, 2026-12-09 ~4:20 PM ET, the default core): in a
+;; macro, @(resolve 'clojure.string/capitalize) was nil while @(resolve 'inc) was the fn, so camel-snake-kebab's
+;; defconversion, which calls (resolve first-fn) while it expands, threw NullPointerException
+;; a qualified name's var, its fn value callable from a LOADED record: under THE SESSION (program-runtime
+;; `prog:__vs-session-exec?`, the flag vs.wasm.backend reads; a `:redef` image) the fn value by name is the loaded reader's,
+;; clo1(name, name), which the chain's service arm applies through `DIRECT/redef-<k>` (program-runtime $ld_value,
+;; `prog:lookup-value/L`); rt-var-of's clo0(name) reaches the chain's own arms, which carry only the names the image's
+;; link saw read as values. A `:direct` image writes no service arm, so there the var keeps rt-var-of's value.
+;; MEASURED before (the cohost default core, THE SESSION, usermanager's camel-snake-kebab): its macro helper's
+;; `(convert-case (resolve first-fn) …)` called the var of clojure.string/capitalize -> `E 5 1310 2 … clojure.string/capitalize`.
+;; A var whose deref is nil (a def of nil in the registry) keeps rt-var-of's: rt-var-of-fnv sets MAYBE-FN, under which
+;; var-get answers the fn value in place of a registry nil.
+;; MEASURED (probe t3, dev image of records c49316a170): the header cell read 0 inside a defmacro's body, so it is no
+;; test of the image; the session flag is.
+;; THE SERVICE ARM'S MARK: a process that has applied a user macro's fn is a compiler that loaded it — THE SESSION, whose
+;; dev image's chain carries the service arm — so clo1 is applied there whatever the session's posture. The analyzer
+;; sets it before it applies a user macro (vs.analyzer/mx-call-loaded); a registry Var, as " vs-load-ns" is.
+;; MEASURED before (probe t10, the cohost default core, THE SESSION under `vs run`): inside a defmacro's body
+;; `(__vs-session-exec?)` read false — the `exec` posture's mark is not a `vs run` compile's — so `(resolve
+;; 'clojure.string/capitalize)` kept clo0 and camel-snake-kebab's defconversion threw `E 1 4 2 … clojure.string/capitalize`.
+;; THE MINT STAYS THE COMPILER'S (K6 landing, 2026-12-11): the var that derefs to the fn its name reads as is minted from a
+;; name computed at run time (rt-var-of, rt-clo-mk1: closures/clo-new with an unknown cid), and the core's walk keeps every
+;; chain arm for such a mint — MEASURED before (the collation landing, 2026-12-10, 8ad2f105ad6): byform-land refused the
+;; core, "the core verb's walk took a coarse fallback: E 1817 40128 34006177 0", its path prog-h-ns-own -> prog-h-name-var ->
+;; rt-var-of-fnv -> clo-new. So the core mints nothing here: the minter is THE SERVICE ARM'S fn, which the compiler that
+;; loaded a user macro installs (vs.analyzer/mx-name-var, set by mx-call-loaded through prog-h-svc-arm!); the core only
+;; calls the fn the registry Var holds, as it calls " vs-at-exit" and " vs-task-sleep". With none installed (a program on
+;; a `:direct` image) the var is the registry's, as before K6.
+(defn prog-h-svc-arm! [f] (rt-var-set! " vs-svc-arm" f))
+(defn prog-h-name-var [qn v]
+  (let [h (rt-var-find " vs-svc-arm")]
+    (if (rt-nil? h) v (rt-call1 h qn))))
+(defn prog-h-var-minted [v] (if (rt-var? v) (prog-h-name-var (rt-var-name v) v) v))
+;; clojure.core's var of n: on the default core (cohost.core loaded: clojure.core IS cohost.core, K6-SCOPE.md §1) the
+;; cohost.core var a surface namespace refers by that name — so (resolve 'clojure.core/map) is (resolve 'map) — but
+;; for VS's macros, which stay the language's (PLAN.md K6); else the language's core var. MEASURED before (2026-12-11
+;; 9:46 AM ET, the default core, p1.vs): (identical? (resolve 'map) (resolve 'clojure.core/map)) was false.
 (defn prog-h-ns-own [nm n]
   (if (= nm "clojure.core")
-    (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
+    ;; only a name cohost.core has DEFINED (its def interned it, prog-h-def-var!): before cohost.core loads, clojure.core
+    ;; is the language's, which is what the host adapter cohost.hosts.vs names when it roots and resolves the core's vars
+    ;; (root-core-vars!, resolve-core: `(ns-resolve 'clojure.core …)`) for the shim that cohost.core is built on.
+    ;; MEASURED before (s2, 2026-12-11 9:53 PM ET, the dev image's seal): `RUN-TRIP form 1018
+    ;; cohost.shim/PersistentTreeSet-create` — the shim's (host-fn 'sorted-set) got cohost.core/sorted-set, a doc-known
+    ;; name not yet defined, which calls PersistentTreeSet-create itself
+    (let [cv (if (prog-h-core-macro? n)
+               (rt-nil)
+               (let [v (-c2-get3 (prog-h-ns-get "cohost.core" "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
+                 (if (rt-nil? v) (rt-nil) (prog-h-var-minted v))))]
+      (if (rt-nil? cv)
+        (if (prog-h-core-name? n) (rt-var-named n) (rt-nil))
+        cv))
     (let [v (-c2-get3 (prog-h-ns-get nm "interns") (rt-mksym2 (rt-nil) n) (rt-nil))]
       (if (rt-nil? v)
         (let [qn (rt-scat (rt-scat nm "/") n)]
-          (if (rt-nil? (prog-h-doc-find qn)) (rt-nil) (rt-var-named qn)))
-        v))))
+          ;; a doc-known name, else a var whose registry row holds a value: THE SESSION's store of a defn's fn
+          ;; (vs.analyzer/ses-defn-store, `(vs.core/rt-var-set! "ns/f" ns/f)`) fills the row but runs no def, so nothing
+          ;; interned it. MEASURED before (2026-12-12 1:03 AM ET, usermanager um1, the default core): camel-snake-kebab's
+          ;; defconversion resolves camel-snake-kebab.internals.misc/capitalize-http-header at expansion time, got nil and
+          ;; threw a NullPointerException (E 5 4017); `vs -e` repro: (resolve 'zz.a/ff) nil in a macro, (var zz.a/ff) bound
+          ;; A name nm unmapped (ns-unmap) is none here, whatever its row holds. MEASURED before (pkt_d1_ns under `vs run`,
+          ;; pair e08b72a305d97469): (intern 'n 'nuv 1) (ns-unmap 'n 'nuv) then (ns-resolve 'n 'nuv) answered #'n/nuv
+          (if (if (if (rt-nil? (prog-h-doc-find qn)) (rt-nil? (rt-var-find qn)) false)
+                true
+                (prog--contains?--2 (prog-h-ns-get nm "unmapped") (rt-mksym2 (rt-nil) n)))
+            (rt-nil)
+            (prog-h-name-var qn (rt-var-named qn))))
+        (prog-h-var-minted v)))))
+;; a refer's var ("<ns>/<name>", register #43): the var its namespace interns by the name; else, the namespace known, the
+;; var of that name — a namespace served from records (THE DEFAULT CORE's cohost.core) runs no def at load, so nothing
+;; interned its vars, and the refer is the evidence the name is defined (the front wrote it from the namespace's
+;; publics, vs.main.compose). A refer of a namespace not loaded yet answers nil, as an unloaded refer does in Clojure.
+;; MEASURED before (pkt_d1_ns under `vs run`, pair e08b72a305d97469): (resolve 'inc) nil, (resolve {} 'inc) nil and
+;; (get (ns-map *ns*) 'inc) nil in a surface namespace, whose refers name cohost.core/inc
+(defn prog-h-refer-var [rq]
+  (let [v (rt-cs-split rq "/" 0)
+        q (rt-seqat v 1 0)
+        own (prog-h-ns-own q (rt-seqat v 1 1))]
+    (if (rt-nil? own)
+      (if (prog-h-ns-known? q) (prog-h-name-var rq (rt-var-named rq)) own)
+      own)))
 ;; Clojure's Compiler.maybeResolveIn: sym in namespace nm — a qualified symbol the var its namespace (an alias of nm's
 ;; first) interns by the name; an unqualified one nm's mapping: an intern, a refer of clojure.core's (one nm unmapped
 ;; is none), an import (a Class)
@@ -13338,8 +13480,7 @@
           ;; the name is unmapped from clojure.core, the standard exclude-then-refer pattern
           (let [rq (-c2-get3 (prog-h-ns-get nm "refers") sym (rt-nil))]
             (if (rt-str? rq)
-              (let [v (rt-cs-split rq "/" 0)]
-                (prog-h-ns-own (rt-seqat v 1 0) (rt-seqat v 1 1)))
+              (prog-h-refer-var rq)
               (if (= nm "clojure.core")
                 (-c2-get3 (prog-h-default-imports) sym (rt-nil))
                 (if (prog--contains?--2 (prog-h-ns-get nm "unmapped") sym)
@@ -13508,7 +13649,7 @@
                   v (rt-seqat e 1 1)]
               (recur (+ i 1)
                      (if (and (rt-var? v)
-                              (prog-h-has-root? v)
+                              (prog-h-root-stored? v)
                               (let [root (rt-var-root v)]
                                 (and (rt-str? root)
                                      (= root (rt-scat (rt-scat nm "/") (prog--name--1 s))))))
@@ -13549,8 +13690,7 @@
         (loop [j 0 r base]
           (if (< j n2)
             (let [e (rt-seqat it2 1 j)
-                  v (rt-cs-split (rt-seqat e 1 1) "/" 0)
-                  tvar (prog-h-ns-own (rt-seqat v 1 0) (rt-seqat v 1 1))]
+                  tvar (prog-h-refer-var (rt-seqat e 1 1))]
               (recur (+ j 1) (if (rt-nil? tvar) r (rt-passoc r (rt-seqat e 1 0) tvar))))
             r))))))
 (defn prog--ns-map--1 [x]
@@ -13587,10 +13727,15 @@
         s (if (rt-sym? sym) sym (prog-h-cast-error sym))]
     (prog-h-ns-update! nm
       (fn [st]
+        ;; the name's refer goes too: Clojure's unmap removes the mapping, whatever made it. MEASURED before (pkt_d1_ns
+        ;; under `vs run`, pair e08b72a305d97469): (ns-unmap *ns* 'map) left the surface's refer of cohost.core/map, and
+        ;; (ns-resolve *ns* 'map) still answered it
         (let [i (-c2-get3 st "interns" (rt-nil))
-              u (-c2-get3 st "unmapped" (rt-nil))]
-          (rt-passoc (rt-passoc st "interns" (rt-map-dissoc (if (rt-map? i) i (rt-map0)) s))
-                     "unmapped" (rt-passoc (if (rt-map? u) u (rt-map0)) s true)))))
+              u (-c2-get3 st "unmapped" (rt-nil))
+              r (-c2-get3 st "refers" (rt-nil))
+              st1 (rt-passoc (rt-passoc st "interns" (rt-map-dissoc (if (rt-map? i) i (rt-map0)) s))
+                             "unmapped" (rt-passoc (if (rt-map? u) u (rt-map0)) s true))]
+          (if (rt-map? r) (rt-passoc st1 "refers" (rt-map-dissoc r s)) st1))))
     (rt-nil)))
 ;; Var.intern: ns's var of sym's name (the namespace made first when ns is a symbol, find-or-create — the 2-arity of a
 ;; symbol only), its root replaced when root? (bindRoot: validated, the watches called), else an Unbound when it has
@@ -13599,7 +13744,7 @@
   (let [s (if (rt-sym? sym) sym (prog-h-cast-error sym))
         nm (rt-ns-name n)
         v (rt-var-named (if (= nm "clojure.core") (prog--name--1 s) (rt-scat (rt-scat nm "/") (prog--name--1 s))))]
-    (if root? (prog-h-var-root! v root) (if (prog-h-has-root? v) v (rt-var-root! v (prog-h-unbound v))))
+    (if root? (prog-h-var-root! v root) (if (prog-h-root-stored? v) v (rt-var-root! v (prog-h-unbound v))))
     (prog-h-ns-intern! v)))
 (defn prog-h-var-intern2 [x sym]
   (prog-h-var-intern (if (rt-ns? x) x (prog-h-ns-create! (prog-h-ns-sym x))) sym false (rt-nil)))
@@ -13678,7 +13823,11 @@
     (if (prog-h-tuple? x)
       (vs-pr-str x)
       (if (prog-h-struct? x)   ;; a fixed-layout deftype instance (L11 C12)
-      (if (flat-map? x) (flat-map-pr x false) (let [t (prog-h-struct-call " vs-struct-print" x)] (if (rt-nil? t) (rt-str1 x) t)))   ;; RACE-NK FLAT U1
+      ;; its class's own toString first, as for a typed map (K6: MEASURED before, scratchpad rec26: instaparse's Segment,
+      ;; a deftype over CharSequence with toString, gave (str seg) its fields map)
+      (if (flat-map? x) (flat-map-pr x false)
+        (let [o (prog-h-str-object x)]
+          (if (rt-nil? o) (let [t (prog-h-struct-call " vs-struct-print" x)] (if (rt-nil? t) (rt-str1 x) t)) o)))   ;; RACE-NK FLAT U1
       ;; a Reduced is Object.toString's "clojure.lang.Reduced@<hash in hex>", as Clojure's str reads it — the printer's
       ;; #object[…] form is pr / print's (MEASURED before on 8ce22d33: (str (reduced 1)) answered the #object form; the
       ;; U2.1 review, misc)

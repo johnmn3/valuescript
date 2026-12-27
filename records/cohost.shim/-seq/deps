@@ -1,0 +1,11 @@
+cohost.adapter/ex*
+cohost.memory/eve-backed?
+cohost.memory/transient-class-token
+cohost.shim/transient-value?
+reverse
+rseq
+seq
+str
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core

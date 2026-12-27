@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.AccessDeniedException/__form1
+source src/java/nio/file/AccessDeniedException.vs
+span sha256:164d50f0dd8617f4e9ba6023d515eef8a9be38d0c1a3598287c48699a33e2b88 178
+module meta meta.wasm sha256:3e122015b708957332bc51b7968d23fba3cacc88dcfdcb0e7e1063031d942c6d 649 kind=0
+leaf meta 0 "java.nio.file.AccessDeniedException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.nio.file.FileSystemException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "java.nio.file.FileSystemException/-ctor"
+leaf meta 6 "vs.core/rt-kvmap-own"
+leaf meta 7 "vs.interop/register-class!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

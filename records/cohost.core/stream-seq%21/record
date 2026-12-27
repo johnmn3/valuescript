@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.core/stream-seq!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:41dea0e04ba7ced450e1926276490e15b84aad9e3c18e3edf0edff16cf297e58 265
+module meta meta.wasm sha256:f8b21504eca61d0abe272ed781f2c8259e7065578ba5e36b9f11c9b0b4e2d568 882 kind=0
+module fn fn.wasm sha256:1c974d56f089a73441efe99464cf1aff0faac8f154e0e3ee4ff8a122ec238f0e 554 kind=1 arity=65
+leaf meta 0 "cohost.core/stream-seq!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stream-seq!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stream"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Takes a java.util.stream.BaseStream instance s and returns a seq of its\x0a  contents. This is a terminal operation on the stream."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.12"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$iterator"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/RT-chunkIteratorSeq"
+inline cohost.core/iterator-seq
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/stream-seq!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

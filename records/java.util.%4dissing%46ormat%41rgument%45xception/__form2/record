@@ -1,0 +1,22 @@
+vs-record 1
+name java.util.MissingFormatArgumentException/__form2
+source src/java/util/MissingFormatArgumentException.vs
+span sha256:3086de80c2f5ccf2e91fdfc9a7c0c09101f86473794759708b2f6528690abdfe 228
+module meta meta.wasm sha256:ebec3b51fcfbbc0051ec75ceae266d2fde97dffdfa9e506d733401149b4261be 896 kind=0
+leaf meta 0 "java.util.MissingFormatArgumentException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.IllegalFormatException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-cc0ff2b61118df89"
+leaf meta 6 "\x02:methods"
+leaf meta 7 "getFormatSpecifier"
+leaf meta 8 "clo-7d82185c8db6ede2"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "vs.core/rt-ds-lit"
+leaf meta 11 "vs.core/rt-ds-put"
+leaf meta 12 "vs.core/rt-kvmap-ds"
+leaf meta 13 "vs.interop/register-class!"
+inline java.util.MissingFormatArgumentException/-new
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

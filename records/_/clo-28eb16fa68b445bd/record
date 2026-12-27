@@ -1,0 +1,25 @@
+vs-record 1
+name clo-28eb16fa68b445bd
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-28eb16fa68b445bd clo-28eb16fa68b445bd.wasm sha256:33d3155d4d1b83416b719e2a5a4069e681be5f22a59fef8acc5fb3f6a0615e62 928 kind=1 cid=clo-28eb16fa68b445bd capc=0 argc=2 arity=66
+leaf clo-28eb16fa68b445bd 0 "System/currentTimeMillis"
+leaf clo-28eb16fa68b445bd 1 "\x02:state"
+leaf clo-28eb16fa68b445bd 2 "\x02:millis"
+leaf clo-28eb16fa68b445bd 3 "\x02:zone"
+leaf clo-28eb16fa68b445bd 4 "\x02:lenient"
+leaf clo-28eb16fa68b445bd 5 "\x02:fdow"
+leaf clo-28eb16fa68b445bd 6 "\x02:mdays"
+leaf clo-28eb16fa68b445bd 7 "\x02:set"
+leaf clo-28eb16fa68b445bd 8 "vs.core/rt-kvmap-own"
+leaf clo-28eb16fa68b445bd 9 "\x02:stamps"
+leaf clo-28eb16fa68b445bd 10 "\x02:next"
+leaf clo-28eb16fa68b445bd 11 "vs.core/rt-ds-lit"
+leaf clo-28eb16fa68b445bd 12 "vs.core/rt-ds-put"
+leaf clo-28eb16fa68b445bd 13 "vs.core/rt-kvmap-ds"
+leaf clo-28eb16fa68b445bd 14 "atom"
+leaf clo-28eb16fa68b445bd 15 "\x02:vs-type"
+leaf clo-28eb16fa68b445bd 16 "java.util.GregorianCalendar"
+leaf clo-28eb16fa68b445bd 17 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

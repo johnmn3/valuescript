@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-createNewFile
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:de6f233f4dd485a40cae9a104eba12ca251cd83d085aac2e420cf36fe03f5ea3 149
+module value value.wasm sha256:c379b736f74cac5b3c46fa41a954726f3a39faa853552dbe5fb924c72f5f691d 673 kind=2
+module meta meta.wasm sha256:65f176c8b07a1ba2075dbb73fb78789a9aeda7d4badc70b7f79f1b22358475e6 491 kind=0
+leaf value 0 "cohost.shim/-createNewFile"
+leaf value 1 "createNewFile"
+leaf value 2 "\x02:cohost.io/file"
+leaf value 3 "java.io.File/createNewFile: no adapter surface for file mutation"
+leaf value 4 "cohost.shim/unsupported"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-createNewFile"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-createNewFile" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

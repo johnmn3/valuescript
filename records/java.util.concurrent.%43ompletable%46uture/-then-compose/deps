@@ -1,0 +1,12 @@
+=
+first
+get
+java.util.concurrent.CompletableFuture/-fn1
+java.util.concurrent.CompletableFuture/-new-cf
+java.util.concurrent.CompletableFuture/-outcome
+java.util.concurrent.CompletableFuture/-settle!
+java.util.concurrent.CompletableFuture/-st
+java.util.concurrent.CompletableFuture/-when-done!
+java.util.concurrent.CompletableFuture/-wrap
+second
+vs.macros/defn-core

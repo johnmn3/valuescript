@@ -1,0 +1,58 @@
+vs-record 1
+name clojure.java.io/make-writer
+source src/clojure/java/io.vs
+span sha256:25d54586d8e23fe4b903095a255cfcd5830bac4c3196db078d9e6703576c3028 440
+module fn fn.wasm sha256:d02ebddcf41ff5da45b7e06d51b472d8b43e73e86de5934e01d018af1f6344b9 3333 kind=1 arity=66
+leaf fn 0 "java.io.BufferedWriter"
+leaf fn 1 "vs.interop/instance-of?"
+leaf fn 2 "java.io.Writer"
+leaf fn 3 "vs.interop/construct"
+leaf fn 4 "java.io.OutputStream"
+leaf fn 5 "java.io.OutputStreamWriter"
+leaf fn 6 "\x02:encoding"
+leaf fn 7 "get"
+leaf fn 8 "UTF-8"
+leaf fn 9 "clojure.java.io/make-writer"
+leaf fn 10 "Cannot open <"
+leaf fn 11 "pr-str"
+leaf fn 12 "> as "
+leaf fn 13 "a Writer"
+leaf fn 14 "."
+leaf fn 15 "str"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.lang.IllegalArgumentException"
+leaf fn 18 "\x02:message"
+leaf fn 19 "\x02:cause"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "throw-error"
+leaf fn 22 "values-equal"
+leaf fn 23 "clojure.java.io/file-of"
+leaf fn 24 "java.lang.NullPointerException"
+leaf fn 25 "string?"
+leaf fn 26 "map?"
+leaf fn 27 "java.io.File"
+leaf fn 28 "\x02:path"
+leaf fn 29 "\x02:append"
+leaf fn 30 "Buffer size <= 0"
+leaf fn 31 ""
+leaf fn 32 "java.io.File/-hwrite"
+leaf fn 33 "values-not-equal"
+leaf fn 34 " ("
+leaf fn 35 "java.io.File/-reasons"
+leaf fn 36 "lookup-value"
+leaf fn 37 "error "
+leaf fn 38 ")"
+leaf fn 39 "java.io.FileNotFoundException"
+leaf fn 40 "\x02:st"
+leaf fn 41 "vs.core/rt-vec-lit"
+leaf fn 42 "vs.core/rt-stream-new"
+leaf fn 43 "vs.core/rt-stream-set!"
+leaf fn 44 "atom"
+leaf fn 45 "assoc"
+leaf fn 46 "clojure.java.io/make-output-stream"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Get t1 [:key :append] t3] [:Get t1 [:key :encoding] [:or :nil t4]] [:Get t1 [:key :encoding] [:or :nil t5]] [:Join :string t6 :string] [:Join [:or :nil t0] :string t6] [:Join t4 :string t7] [:Join t5 :string t8]] [:fn [[[:or :nil t0] t1] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.java.io/make-writer" ["x" "opts"] [1 :if [2 :call "clojure.java.io/is?" [3 :const :other] [4 :var "x"]] [5 :var "x"] [6 :if [7 :call "clojure.java.io/is?" [8 :const :other] [9 :var "x"]] [10 :call "vs.interop/construct" [11 :const :other] [12 :var "x"]] [13 :if [14 :call "clojure.java.io/is?" [15 :const :other] [16 :var "x"]] [17 :call "clojure.java.io/make-writer" [18 :call "vs.interop/construct" [19 :const :other] [20 :var "x"] [21 :call "clojure.java.io/encoding" [22 :var "opts"]]] [23 :var "opts"]] [24 :if [25 :any "no-axiom nil?"] [26 :call "clojure.java.io/cannot-open" [27 :var "x"] [28 :const :other]] [29 :let "or__0" [30 :call "clojure.java.io/file-writer" [31 :var "x"] [32 :var "opts"]] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :call "clojure.java.io/make-writer" [37 :call "clojure.java.io/make-output-stream" [38 :var "x"] [39 :var "opts"]] [40 :var "opts"]]]]]]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

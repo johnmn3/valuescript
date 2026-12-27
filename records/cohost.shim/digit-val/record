@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/digit-val
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:de65125f2ee515e1135a2a725285a835e415d23fa76185a66cd6cf519e07d4f5 44
+module meta meta.wasm sha256:d74815d5436246cc93bca8c1955bbd4f20be5c2337aae8002eb1e1edb7ac0de8 777 kind=0
+module fn fn.wasm sha256:9d6bf7d975fcbaa533ee6927b0ec06baa9d3a3a0a0e0aef2f4a3a4be0c09f0c4 553 kind=1 arity=65
+leaf meta 0 "cohost.shim/digit-val"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01digit-val"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-char-code"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-sub"
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/digit-val" ["c"] [1 :op "-" ["raw" "raw"] [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :const 48]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

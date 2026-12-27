@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.shim/stock-compare-fn
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9c5cda0507e1815e1ff1d8639b8911965cae36b43dcb49a3fdfa7c6cee875a0b 48
+module value value.wasm sha256:e414befd4ce4e248afa728218d26561139100ecc25252b51fc4d063404ba65c3 499 kind=2
+module meta meta.wasm sha256:c108cbf80f3f5c97e8e33a95bf2128a232a48b68c4199ea889a2438aa4787367 694 kind=0
+leaf value 0 "cohost.shim/stock-compare-fn"
+leaf value 1 "volatile!"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/stock-compare-fn"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stock-compare-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:volatile :nil]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/stock-compare-fn" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Integer-parseInt
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ceb77608f443ae852189013dc6c9151dc6117b4dc6894dc0f35468be742fea44 132
+module meta meta.wasm sha256:783506d98b39763cd61d850b1c63ef7faa56958187d50b7318746936ca36a95a 496 kind=0
+module fn fn.wasm sha256:c968da310b2c4f0dc20c805fa3cbf50f192c5bdf39be5ab135f6f685752006a8 472 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:c71dff953a1a1436254ff4a4a699505c092104d36b6373780f873d0a56536668 497 kind=1 arity=66
+leaf meta 0 "cohost.shim/Integer-parseInt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/parse-radix"
+leaf fn.1 0 "cohost.shim/parse-radix"
+type 1 [:fn [[[:or :nil :string]] [:any :call-any]] [[[:or :nil :string] :string] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Integer-parseInt" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

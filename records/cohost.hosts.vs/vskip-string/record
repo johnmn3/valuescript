@@ -1,0 +1,39 @@
+vs-record 1
+name cohost.hosts.vs/vskip-string
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:1996f78016f077fdf83f60b46db87746ed18b0bfc16d55cb9bdd58426b1651fe 265
+module meta meta.wasm sha256:e34ab65576837c4ee6f7bb42138fd014bb9acbc19def83ea4abeabd4c93a2a8f 817 kind=0
+module fn fn.wasm sha256:1b2befabdb842d7959ce0125ec9a44f9543ff7ca8a1255039496c97340b76192 1791 kind=1 arity=67
+leaf meta 0 "cohost.hosts.vs/vskip-string"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vskip-string"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "\x04\\"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x04\""
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t4 :long t5] [:Join t1 t5 t6] [:Join t2 t4 t3] [:Join t6 t4 t4] [:Num t1] [:Num t4]] [:fn [[t0 t1 t2] t3]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.hosts.vs/vskip-string" ["cs" "i" "n"] [1 :loop [["i'1" [2 :op "inc" ["raw"] [3 :var "i"]]]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :var "n"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :recur [10 :op "+" ["raw" "raw"] [11 :var "i'1"] [12 :const 2]]] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :op "inc" ["raw"] [16 :var "i'1"]] [17 :recur [18 :op "inc" ["raw"] [19 :var "i'1"]]]]]]]]
+cost none :any 5
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

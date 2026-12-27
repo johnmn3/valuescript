@@ -1,0 +1,48 @@
+vs-record 1
+name cohost.scan/coll-end
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:6e94563b70ba43188bd91cc90768285cdfa7f49862e0bb54fc01aa9b21a20013 202
+module meta meta.wasm sha256:534b778be5887982b7a80ddeee6291f04dcbadb983e43baf6b8116407607f802 805 kind=0
+module fn fn.wasm sha256:f84e4e144ba319a1120c4d6ad05bcc57587c8f7771d47e877285c9429f67ec39 7749 kind=1 arity=67
+leaf meta 0 "cohost.scan/coll-end"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-end"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01close"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "\x04 "
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x04,"
+leaf fn 8 "\x04\x0a"
+leaf fn 9 "\x04\x09"
+leaf fn 10 "\x04\x0d"
+leaf fn 11 "\x04\x0c"
+leaf fn 12 "\x04;"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "cohost.scan/form-end"
+leaf fn 16 "lookup-value"
+inline cohost.scan/skip-ws
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0 :long :char] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/coll-end" ["cs" "i" "close"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i'1" [4 :call "cohost.scan/skip-ws" [5 :var "cs"] [6 :var "i"]]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :var "n"] [10 :if [11 :any "no-axiom vs.core/num-equals"] [12 :op "inc" ["raw"] [13 :var "i'1"]] [14 :recur [15 :call "cohost.scan/skip-ws" [16 :var "cs"] [17 :call "cohost.scan/form-end" [18 :var "cs"] [19 :var "i'1"]]]]]]]]]
+cost none :any 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

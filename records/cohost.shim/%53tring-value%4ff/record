@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.shim/String-valueOf
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d67d062f59decb4159a55efe0fa08695d5d6ce03d1ca077ffb68d24925ca33a2 58
+module meta meta.wasm sha256:5b2feba5c008cbc0e95994085e0762dc80a9e5ac25c8843b04ef99219be80184 494 kind=0
+module fn fn.wasm sha256:0d8a7a04716ab1d9f03bc5645a277c6c04793756fe9393df17f7d51b5f91cfbf 601 kind=1 arity=65
+leaf meta 0 "cohost.shim/String-valueOf"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "null"
+leaf fn 1 "str"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/String-valueOf" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :any "no-axiom str"]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

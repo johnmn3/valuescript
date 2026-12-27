@@ -1,0 +1,33 @@
+vs-record 1
+name vacohost.core/merge
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:36c0bbe34379bf16244ba46df52e94c56b9dcdd4fb32bf28842b269ea100f1bb 451
+module meta meta.wasm sha256:cc1754fddca24c083e7c13088ba23c85021dc4d1bef759cc0794d4ce900edc13 1089 kind=0
+leaf meta 0 "cohost.core/merge"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01merge"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01maps"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a map that consists of the rest of the maps conj-ed onto\x0a  the first.  If a key occurs in more than one map, the mapping from\x0a  the latter (left-to-right) will be the mapping in the result."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/merge" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

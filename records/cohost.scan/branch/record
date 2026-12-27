@@ -1,0 +1,82 @@
+vs-record 1
+name cohost.scan/branch
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:5ae0daacc9d02c5a67c6f02f14cc4d2416571ce49a79304b562a606e50db6017 1467
+module meta meta.wasm sha256:cbec0cb560ab13f7811ce03719969cd6c5083baf78aaf4c1d6c5af8c3a983827 1111 kind=0
+module fn fn.wasm sha256:87c43b7423b990e83b21642498dc021cdcac42a8cf06d09e09bbe4f40caca420 20696 kind=1 arity=68
+leaf meta 0 "cohost.scan/branch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01branch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The reader conditional at i -> [text end spans]: text is as long as the\x0a   conditional, its best-ranked branch in place (a #?@ branch's collection by\x0a   its elements) and the rest blank; spans are [start end key] of each branch\x0a   taken, in src's indices."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01src"
+leaf meta 12 "\x01cs"
+leaf meta 13 "\x01i"
+leaf meta 14 "\x01ranking"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x04@"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "cohost.scan/form-end"
+leaf fn 8 "\x04 "
+leaf fn 9 "\x04,"
+leaf fn 10 "\x04\x0a"
+leaf fn 11 "\x04\x09"
+leaf fn 12 "\x04\x0d"
+leaf fn 13 "\x04\x0c"
+leaf fn 14 "\x04;"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "\x04)"
+leaf fn 17 "cohost.scan/delims"
+leaf fn 18 "lookup-value"
+leaf fn 19 "contains?"
+leaf fn 20 "vs.core/num-inc"
+leaf fn 21 "str"
+leaf fn 22 "subvec"
+leaf fn 23 "apply"
+leaf fn 24 "seq"
+leaf fn 25 "first"
+leaf fn 26 "next"
+leaf fn 27 "vs.core/num-lt"
+leaf fn 28 "vs.core/rt-vec-lit"
+leaf fn 29 "nth"
+leaf fn 30 "vs.core/num-dec"
+leaf fn 31 "identity"
+leaf fn 32 ":clj"
+leaf fn 33 "cohost.scan/clj-arm-route"
+leaf fn 34 "deref"
+leaf fn 35 "cohost.scan/blank"
+leaf fn 36 "\x02:clj"
+leaf fn 37 "cohost.scan/resolve*"
+leaf fn 38 "clo-aff2ebc7c3e8dd32"
+leaf fn 39 "mapv"
+leaf fn 40 "vs.core/rt-text-subs2"
+leaf fn 41 "keyword"
+leaf fn 42 "conj"
+leaf fn 43 "vs.core/num-add"
+inline cohost.scan/at
+inline cohost.scan/cut
+inline cohost.scan/rank-of
+inline cohost.scan/skip-ws
+inline cohost.scan/token-end
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[[:any :apply-unknown] [:vec [:any :apply-unknown]] :long t0] [:tuple [:any :apply-unknown] :long [:vec [:or [:tuple :nil :nil :keyword] [:tuple [:any [:no-instance :Num ":nil"]] [:any [:no-instance :Num ":nil"]] :nil]]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.scan/branch" ["src" "cs" "i" "ranking"] [1 :let "splice?" [2 :any "no-axiom vs.core/num-equals"] [3 :let "end" [4 :call "cohost.scan/form-end" [5 :var "cs"] [6 :var "i"]] [7 :let "open" [8 :call "cohost.scan/skip-ws" [9 :var "cs"] [10 :op "+" ["box" "box"] [11 :var "i"] [12 :if [13 :var "splice?"] [14 :const 3] [15 :const 2]]]] [16 :let "best" [17 :loop [["k" [18 :call "cohost.scan/skip-ws" [19 :var "cs"] [20 :op "inc" ["box"] [21 :var "open"]]]] ["best'1" [22 :const nil]]] [23 :if [24 :let "or__0" [25 :any "no-axiom vs.core/num-ge"] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :any "no-axiom vs.core/num-equals"]]] [30 :var "best'1"] [31 :let "fe" [32 :call "cohost.scan/token-end" [33 :var "cs"] [34 :var "k"]] [35 :let "b" [36 :call "cohost.scan/skip-ws" [37 :var "cs"] [38 :var "fe"]] [39 :let "be" [40 :call "cohost.scan/form-end" [41 :var "cs"] [42 :var "b"]] [43 :let "r" [44 :call "cohost.scan/rank-of" [45 :var "ranking"] [46 :call "cohost.scan/cut" [47 :var "cs"] [48 :var "k"] [49 :var "fe"]]] [50 :recur [51 :call "cohost.scan/skip-ws" [52 :var "cs"] [53 :var "be"]] [54 :if [55 :let "and__0" [56 :var "r"] [57 :if [58 :var "and__0"] [59 :let "or__0'1" [60 :any "no-axiom nil?"] [61 :if [62 :var "or__0'1"] [63 :var "or__0'1"] [64 :any "op < on a non-number"]]] [65 :var "and__0"]]] [66 :any "vector-items"] [67 :var "best'1"]]]]]]]]] [68 :if [69 :var "best"] [70 :let "vec__0" [71 :var "best"] [72 :let "_" [73 :any "no-axiom clojure.core/nth"] [74 :let "k'1" [75 :any "no-axiom clojure.core/nth"] [76 :let "b'1" [77 :any "no-axiom clojure.core/nth"] [78 :let "be'1" [79 :any "no-axiom clojure.core/nth"] [80 :let "vec__0'1" [81 :if [82 :var "splice?"] [83 :any "vector-items"] [84 :any "vector-items"]] [85 :let "s" [86 :any "no-axiom clojure.core/nth"] [87 :let "e" [88 :any "no-axiom clojure.core/nth"] [89 :let "raw" [90 :call "cohost.scan/cut" [91 :var "cs"] [92 :var "s"] [93 :var "e"]] [94 :let "route" [95 :if [96 :any "no-axiom vs.core/num-equals"] [97 :any "no-axiom deref"] [98 :const nil]] [99 :if [100 :var "route"] [101 :any "vector-items"] [102 :let "vec__0'2" [103 :call "cohost.scan/resolve*" [104 :var "raw"] [105 :var "ranking"]] [106 :let "text" [107 :any "no-axiom clojure.core/nth"] [108 :let "spans" [109 :any "no-axiom clojure.core/nth"] [110 :any "vector-items"]]]]]]]]]]]]]]] [111 :any "vector-items"]]]]]]]
+cost none :any 2
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,33 @@
+vs-record 1
+name java.util.PriorityQueue/-new
+source src/java/util/PriorityQueue.vs
+span sha256:ef89af18a7283b3a8f805fd3cb96a41abd1126ebe0ec09dc57047341b442cfeb 223
+order 2
+module fn fn.wasm sha256:fd10ea81fa48fc9a327f5883ec3d665f63f48ee9c9a7d3fb28eea1f47ba59354 1910 kind=1 arity=66
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "count"
+leaf fn 2 "seq"
+leaf fn 3 "first"
+leaf fn 4 "nth"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "next"
+leaf fn 12 "\x02:cmp"
+leaf fn 13 "\x02:q"
+leaf fn 14 "\x02:state"
+leaf fn 15 "quot"
+leaf fn 16 "vec"
+leaf fn 17 "java.util.PriorityQueue/-sift-down"
+leaf fn 18 "assoc"
+leaf fn 19 "atom"
+leaf fn 20 "java.util.PriorityQueue"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t1] [:Join [:or :nil [:seq t8]] t3 t5] [:Join [:or :nil t8] t8 [:or :nil t9]] [:Join t1 :nil t6] [:Join t2 :nil t3] [:Join t4 t5 [:or :nil t2]] [:Join t6 [:or :nil [:seq t7]] t4] [:Seqable t1 t7] [:Seqable t2 t8]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.PriorityQueue/-new" ["cmp" "xs"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

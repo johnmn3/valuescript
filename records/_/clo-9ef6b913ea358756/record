@@ -1,0 +1,21 @@
+vs-record 1
+name clo-9ef6b913ea358756
+source src/java/io/CharArrayReader.vs
+span sha256:42f46086971241bd932132b8b956483708fadc68fadaaab6ab5a9c13bd7640dd 346
+module clo-9ef6b913ea358756 clo-9ef6b913ea358756.wasm sha256:2c1f75c1437d33e254b9a2455c13c15868c2378c0468792f8f6594b3b97fe9b4 776 kind=1 cid=clo-9ef6b913ea358756 capc=0 argc=1 arity=65
+leaf clo-9ef6b913ea358756 0 "java.io.Writer/-chars-of"
+leaf clo-9ef6b913ea358756 1 "\x02:st"
+leaf clo-9ef6b913ea358756 2 "\x02:s"
+leaf clo-9ef6b913ea358756 3 "\x02:pos"
+leaf clo-9ef6b913ea358756 4 "\x02:mark"
+leaf clo-9ef6b913ea358756 5 "\x02:closed"
+leaf clo-9ef6b913ea358756 6 "vs.core/rt-ds-lit"
+leaf clo-9ef6b913ea358756 7 "vs.core/rt-ds-put"
+leaf clo-9ef6b913ea358756 8 "vs.core/rt-kvmap-ds"
+leaf clo-9ef6b913ea358756 9 "atom"
+leaf clo-9ef6b913ea358756 10 "vs.core/rt-kvmap-own"
+leaf clo-9ef6b913ea358756 11 "\x02:vs-type"
+leaf clo-9ef6b913ea358756 12 "java.io.CharArrayReader"
+leaf clo-9ef6b913ea358756 13 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

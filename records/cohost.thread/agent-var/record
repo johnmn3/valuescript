@@ -1,0 +1,27 @@
+vs-record 1
+name cohost.thread/agent-var
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:69eeac7840e5ff028025ad82d85a19bb7a36d24409c41fcdf12701697108da45 181
+module value value.wasm sha256:dc302f6548c2e370db44476ac1ce26a61de38c3601ff3eb5b48eb99781b989fc 489 kind=2
+module meta meta.wasm sha256:218c915799742eedcf699c55029ae4063b0e16518799055cf5b86a3188255e42 684 kind=0
+leaf value 0 "cohost.thread/agent-var"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.thread/agent-var"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agent-var"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:atom :nil]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.thread/agent-var" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

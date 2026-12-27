@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.sql/connection-close!
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:20e655579e8aa3cc664f107ae786424607d3e0d09376282fb51a518e8b074bea 182
+module meta meta.wasm sha256:627ebce805e2744f67879fb57feb137528fb4d3e984228e96eed901938856dc8 735 kind=0
+module fn fn.wasm sha256:cf6b499dffc591b8acae3017d667f85d8fd6f91935471a146924ee3339046950 1130 kind=1 arity=65
+leaf meta 0 "cohost.sql/connection-close!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01connection-close!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01conn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:auto-commit?"
+leaf fn 5 "ROLLBACK"
+leaf fn 6 "cohost.sql/exec"
+leaf fn 7 "vs.core/rt-win-open"
+leaf fn 8 "vs.core/rt-win-q1"
+leaf fn 9 "vs.core/rt-win-q2"
+leaf fn 10 "assoc"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 13 "\x02:closed?"
+inline cohost.sql/auto-commit?
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom t1]] [:Get t1 [:key :auto-commit?] t2]] [:fn [[t0] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/connection-close!" ["conn"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

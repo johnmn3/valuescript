@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.shim/d2l
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:96803045a58d83197ba568b431215a7e4808fcb8fff2ec4c7bfd1ce04a1171ce 89
+module meta meta.wasm sha256:9cd173d134ed3ca57bba5313f0b4c15022982d211cd8189760efbc9fec988018 792 kind=0
+module fn fn.wasm sha256:e23870fd9ec0e1474523546a74c5038b46e42d891fd7393f9ee6a64056adc0bb 1342 kind=1 arity=67
+leaf meta 0 "cohost.shim/d2l"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d2l"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "\x01lo"
+leaf meta 11 "\x01hi"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-nan?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/RT-longCast"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/num-le"
+type 1 [:all [t0 t1] [] [:fn [[:none t0 t1] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/d2l" ["d" "lo" "hi"] [1 :if [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :const 0] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :var "hi"] [9 :if [10 :any "no-axiom vs.core/num-le"] [11 :var "lo"] [12 :let "callee__v'1" [13 :any "op var"] [14 :any "op call"]]]]]]
+cost none :any 3
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

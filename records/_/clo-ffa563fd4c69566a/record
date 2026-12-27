@@ -1,0 +1,22 @@
+vs-record 1
+name clo-ffa563fd4c69566a
+source src/java/io/PrintWriter.vs
+span sha256:8914d2e376ead22e2f1e0759ba930c00ad1d869e845ad564fe3911b0c42543a0 251
+module clo-ffa563fd4c69566a clo-ffa563fd4c69566a.wasm sha256:0ddf93b517c3ca07e24a979e0ee639fb11ead3ab2c3cbbe1b63fecf8a9f04206 1000 kind=1 cid=clo-ffa563fd4c69566a capc=0 argc=2 arity=66
+leaf clo-ffa563fd4c69566a 0 "boolean?"
+leaf clo-ffa563fd4c69566a 1 "\x02:st"
+leaf clo-ffa563fd4c69566a 2 "\x02:out"
+leaf clo-ffa563fd4c69566a 3 "java.io.PrintWriter/target"
+leaf clo-ffa563fd4c69566a 4 "\x02:auto"
+leaf clo-ffa563fd4c69566a 5 "\x02:error"
+leaf clo-ffa563fd4c69566a 6 "\x02:closed"
+leaf clo-ffa563fd4c69566a 7 "vs.core/rt-ds-lit"
+leaf clo-ffa563fd4c69566a 8 "vs.core/rt-ds-put"
+leaf clo-ffa563fd4c69566a 9 "vs.core/rt-kvmap-ds"
+leaf clo-ffa563fd4c69566a 10 "atom"
+leaf clo-ffa563fd4c69566a 11 "vs.core/rt-kvmap-own"
+leaf clo-ffa563fd4c69566a 12 "\x02:vs-type"
+leaf clo-ffa563fd4c69566a 13 "java.io.PrintWriter"
+leaf clo-ffa563fd4c69566a 14 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

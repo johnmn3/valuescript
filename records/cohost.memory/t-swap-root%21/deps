@@ -1,0 +1,12 @@
+apply
+clojure.core/merge
+cohost.memory/t-check!
+cohost.memory/t-state
+list
+swap!
+update
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

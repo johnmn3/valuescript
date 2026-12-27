@@ -1,0 +1,12 @@
+cohost.adapter/host-class
+cohost.adapter/try-all
+cohost.shim/host-fn
+cohost.shim/to-array*
+every?
+nil?
+some?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of
+vs.interop/instance-of?
+vs.macros/and-core
+vs.macros/or-core

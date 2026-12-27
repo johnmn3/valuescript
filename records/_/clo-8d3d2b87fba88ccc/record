@@ -1,0 +1,8 @@
+vs-record 1
+name clo-8d3d2b87fba88ccc
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2b58aa278a3446b6156e90716083d759548f319b1a874964ab6d166499615e8a 1235
+module clo-8d3d2b87fba88ccc clo-8d3d2b87fba88ccc.wasm sha256:3923840aa71158d90fc8fe07f2222ae2bed86f6f47c3c3041bff41711fa4c7c8 477 kind=1 cid=clo-8d3d2b87fba88ccc capc=1 argc=0 arity=65
+leaf clo-8d3d2b87fba88ccc 0 "vs.core/rt-vec-lit"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

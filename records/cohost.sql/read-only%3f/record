@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.sql/read-only?
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:0851c490b3d705e0b6a0ac94538ec17ebd29f88768035dc3789f0f2e053306ea 53
+module meta meta.wasm sha256:9ef90754e694f0c8887d38239c8f3722af0a60c1d35caddf5ae11040c37963ea 721 kind=0
+module fn fn.wasm sha256:ef2ce3a6cdbb5ca5df90b6003f969c7adc683a732a4676b260595ab6977170fb 599 kind=1 arity=65
+leaf meta 0 "cohost.sql/read-only?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.sql"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-only?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01conn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:read-only?"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :read-only?] t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.sql/read-only?" ["conn"] [1 :let "c__gdf1023757369_0" [2 :any "no-axiom deref"] [3 :let "r__gdf1023757369_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1023757369_0"]]]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

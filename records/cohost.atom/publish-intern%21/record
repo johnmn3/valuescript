@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.atom/publish-intern!
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:06422e76b2ffa8b71bc9dd0f23979919cc722e3407716d877c6403cf5eb2b5a9 430
+module meta meta.wasm sha256:8532a018c4822ff8e590297643986caa727dcca59f2e6539e2d46a074d9af5c3 949 kind=0
+module fn fn.wasm sha256:730ec7c8be33e1906bafcc090aed2708c6f81bfe809692a060d150217de183bf 1102 kind=1 arity=66
+leaf meta 0 "cohost.atom/publish-intern!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01publish-intern!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Record that var-sym is interned in ns-sym. The entry starts\x0a   as a resident: the host var is the seat until a data root is\x0a   published over it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ns-sym"
+leaf meta 12 "\x01var-sym"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/fill-flag"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "boolean"
+leaf fn 4 "cohost.atom/factory"
+leaf fn 5 "\x02:registry-atom"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "clo-7ee075176ff6c308"
+leaf fn 9 "swap!"
+inline cohost.atom/fill-active?
+inline cohost.atom/registry-atom
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/publish-intern!" ["ns-sym" "var-sym"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,15 @@
+vs-record 1
+name java.nio.file.DirectoryNotEmptyException/__form1
+source src/java/nio/file/DirectoryNotEmptyException.vs
+span sha256:08d62bdc013569743137874ba44c5248e97859e0a7f224f0fae864c20e72d19e 188
+module meta meta.wasm sha256:66b717255f5bb6b1026a7a5becf8e6a86613f72a1c0d66fd2e258c19b8fe9385 654 kind=0
+leaf meta 0 "java.nio.file.DirectoryNotEmptyException"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.nio.file.FileSystemException"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "java.nio.file.FileSystemException/-ctor"
+leaf meta 6 "vs.core/rt-kvmap-own"
+leaf meta 7 "vs.interop/register-class!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

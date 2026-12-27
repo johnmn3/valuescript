@@ -1,0 +1,16 @@
+vs-record 1
+name vacohost.core/vary-meta
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+order 1000000
+module fn fn.wasm sha256:9480641a964d6417d9b22a71844f5cffa68ba1f1cda5ae9014542dab6ecf968a 802 kind=1 arity=67
+leaf fn 0 "cohost.core/is$clojure_lang_IMeta"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/dot$meta"
+leaf fn 3 "cohost.core/apply"
+leaf fn 4 "cohost.core/dot$withMeta"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/vary-meta" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,36 @@
+vs-record 1
+name java.io.BufferedWriter/-of-file
+source src/java/io/BufferedWriter.vs
+span sha256:28e9bc3017574dfe4a019ed3858065a131300331112ba7fd0167719f891c56b5 371
+module fn fn.wasm sha256:be288dd95ab40ad5cb8a5b12b1dd40242fafc026f8049f0b3ad36549b828347f 1345 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Buffer size <= 0"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 ""
+leaf fn 8 "java.io.File/-hwrite"
+leaf fn 9 "values-not-equal"
+leaf fn 10 " ("
+leaf fn 11 "java.io.File/-reasons"
+leaf fn 12 "lookup-value"
+leaf fn 13 "error "
+leaf fn 14 "str"
+leaf fn 15 "get"
+leaf fn 16 ")"
+leaf fn 17 "java.io.FileNotFoundException"
+leaf fn 18 "\x02:st"
+leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 20 "vs.core/rt-stream-new"
+leaf fn 21 "vs.core/rt-stream-set!"
+leaf fn 22 "atom"
+leaf fn 23 "java.io.BufferedWriter"
+leaf fn 24 "assoc"
+type 1 [:all [t0 t1] [] [:fn [[:string [:or :nil t0] t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.BufferedWriter/-of-file" ["p" "append?" "sz"] [1 :any "op do"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

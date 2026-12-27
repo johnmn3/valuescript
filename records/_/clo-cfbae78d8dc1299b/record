@@ -1,0 +1,16 @@
+vs-record 1
+name clo-cfbae78d8dc1299b
+source src/java/util/concurrent/FutureTask.vs
+span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
+module clo-cfbae78d8dc1299b clo-cfbae78d8dc1299b.wasm sha256:60bc17c1a472f44c2b57dec4168810c3873f292333e34316b7ca8d8c70599cd6 677 kind=1 cid=clo-cfbae78d8dc1299b capc=0 argc=1 arity=65
+leaf clo-cfbae78d8dc1299b 0 "\x02:status"
+leaf clo-cfbae78d8dc1299b 1 "\x02:new"
+leaf clo-cfbae78d8dc1299b 2 "\x02:value"
+leaf clo-cfbae78d8dc1299b 3 "\x02:error"
+leaf clo-cfbae78d8dc1299b 4 "\x02:task"
+leaf clo-cfbae78d8dc1299b 5 "vs.core/rt-ds-lit"
+leaf clo-cfbae78d8dc1299b 6 "vs.core/rt-ds-put"
+leaf clo-cfbae78d8dc1299b 7 "vs.core/rt-kvmap-ds"
+leaf clo-cfbae78d8dc1299b 8 "java.util.concurrent.FutureTask/-future"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

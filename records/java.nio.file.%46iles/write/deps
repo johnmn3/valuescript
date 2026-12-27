@@ -1,0 +1,9 @@
+apply
+java.nio.charset.Charset/-byte-string
+java.nio.charset.Charset/-canonical
+java.nio.charset.Charset/-encode
+java.nio.file.Files/byte-data?
+java.nio.file.Files/write-bytes
+map
+str
+vs.macros/defn-core

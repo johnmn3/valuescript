@@ -1,0 +1,32 @@
+vs-record 1
+name java.lang.Runtime/__form4
+source src/java/lang/Runtime.vs
+span sha256:8126da1008f45fa6c5b40fc8c0b0512512f075c5c91e81d2bfde64546de967d1 648
+module meta meta.wasm sha256:8832db27fdb82187284316eb156029c708f2466e08f908f7b6cc7113d6adcc20 1296 kind=0
+leaf meta 0 "java.lang.Runtime"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "\x02:methods"
+leaf meta 4 "java.lang.Object"
+leaf meta 5 "availableProcessors"
+leaf meta 6 "clo-9fb472d7780f52d0"
+leaf meta 7 "maxMemory"
+leaf meta 8 "clo-7d7289c0073ff186"
+leaf meta 9 "totalMemory"
+leaf meta 10 "freeMemory"
+leaf meta 11 "gc"
+leaf meta 12 "clo-fbc315dde97e9c86"
+leaf meta 13 "exit"
+leaf meta 14 "clo-ed195d1546f619c2"
+leaf meta 15 "halt"
+leaf meta 16 "addShutdownHook"
+leaf meta 17 "clo-6baba6b882358aef"
+leaf meta 18 "removeShutdownHook"
+leaf meta 19 "clo-5952e070bb6a6e0d"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "zipmap"
+leaf meta 24 "vs.interop/register-class!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

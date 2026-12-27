@@ -1,0 +1,18 @@
+vs-record 1
+name clo-f386c8f2732dc1b1
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-f386c8f2732dc1b1 clo-f386c8f2732dc1b1.wasm sha256:e4061f0bb875a103b0d210d4938829eadf040c73976c19d8bcd7db575cf12f21 944 kind=1 cid=clo-f386c8f2732dc1b1 capc=0 argc=2 arity=66
+leaf clo-f386c8f2732dc1b1 0 "\x02:vs-type"
+leaf clo-f386c8f2732dc1b1 1 "java.lang.IllegalArgumentException"
+leaf clo-f386c8f2732dc1b1 2 "\x02:message"
+leaf clo-f386c8f2732dc1b1 3 "Pattern cannot be null"
+leaf clo-f386c8f2732dc1b1 4 "\x02:cause"
+leaf clo-f386c8f2732dc1b1 5 "vs.core/rt-kvmap-own"
+leaf clo-f386c8f2732dc1b1 6 "throw-error"
+leaf clo-f386c8f2732dc1b1 7 "\x02:state"
+leaf clo-f386c8f2732dc1b1 8 "get"
+leaf clo-f386c8f2732dc1b1 9 "clo-01425337db1fd163"
+leaf clo-f386c8f2732dc1b1 10 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

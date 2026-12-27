@@ -1,0 +1,27 @@
+vs-record 1
+name java.io.CharArrayReader/__form3
+source src/java/io/CharArrayReader.vs
+span sha256:42f46086971241bd932132b8b956483708fadc68fadaaab6ab5a9c13bd7640dd 346
+module meta meta.wasm sha256:3ca23220d1557021b767a8eb6bbd3ad36214ba0b4f1ea475f73de9a25715566d 1053 kind=0
+leaf meta 0 "java.io.CharArrayReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.Reader"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-9ef6b913ea358756"
+leaf meta 6 "clo-296e5f55ddf62d44"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "java.io.CharArrayReader/-string-methods"
+leaf meta 11 "lookup-value"
+leaf meta 12 "skip"
+leaf meta 13 "clo-aff68127da6f73b1"
+leaf meta 14 "assoc"
+leaf meta 15 "vs.core/rt-ds-lit"
+leaf meta 16 "vs.core/rt-ds-put"
+leaf meta 17 "vs.core/rt-kvmap-ds"
+leaf meta 18 "vs.interop/register-class!"
+inline java.io.CharArrayReader/make
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

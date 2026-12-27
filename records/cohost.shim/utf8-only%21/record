@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.shim/utf8-only!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bb8b92acb770263e55d3f97e5df7455f25579cb1a971502b033dde3c6f8b5270 397
+module meta meta.wasm sha256:ed47ea8cba2b9c8f299b097d45eedc37b4da5867e98cfed9747ce33dc4adebd9 921 kind=0
+module fn fn.wasm sha256:86c79b343b2a0363e712ce079aa0547407e6ead457ed003156658f3ee7401697 1286 kind=1 arity=65
+leaf meta 0 "cohost.shim/utf8-only!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01utf8-only!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The wrapper constructors' charset gate: the layer answers UTF-8;\x0a   another charset is refused by name."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-upper-case"
+leaf fn 1 "lookup-value"
+leaf fn 2 "string?"
+leaf fn 3 "\x02:name"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "str"
+leaf fn 7 "UTF-8"
+leaf fn 8 "UTF8"
+leaf fn 9 "set"
+leaf fn 10 "contains?"
+leaf fn 11 "\x01java.io.UnsupportedEncodingException"
+leaf fn 12 "cohost.io answers UTF-8 only, not "
+leaf fn 13 "vs.core/rt-str2-door"
+leaf fn 14 "vs.core/prog--str--2"
+leaf fn 15 "cohost.adapter/ex*"
+leaf fn 16 "throw-error"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :name] t1] [:Join t0 t1 t2]] [:fn [[[:or :nil t0]] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/utf8-only!" ["cs"] [1 :if [2 :var "cs"] [3 :let "n" [4 :let "callee__v" [5 :any "op var"] [6 :any "op call"]] [7 :if [8 :any "no-axiom not"] [9 :any "op throw"] [10 :const nil]]] [11 :const nil]]]
+cost none :any 5
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

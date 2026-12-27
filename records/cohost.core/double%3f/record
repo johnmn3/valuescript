@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/double?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d63f3a25aeed8c1602e49cdcf19cfc6c785a1f2dc4c990d9e24369ec14832894 137
+module meta meta.wasm sha256:844d41d1dfbee346bfb5ed2edffc87793ee816b62b8e0b105292074be0e0ede9 766 kind=0
+module fn fn.wasm sha256:d6a9e9d2de9fafd122db0f75b08401c60b7582d1acd701c6a98d2143dd737cf2 516 kind=1 arity=65
+leaf meta 0 "cohost.core/double?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01double?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Return true if x is a Double"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.9"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/is$java_lang_Double"
+leaf fn 1 "lookup-value"
+type 1 [:fn [[:nil] [:any [:no-summary "boolean"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/double?" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

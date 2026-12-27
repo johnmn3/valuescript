@@ -1,0 +1,8 @@
+clojure.core/hash-map
+cohost.adapter/macroexpand-1*
+pop-thread-bindings
+push-thread-bindings
+vs.core/prog-h-def-var!
+vs.core/rt-var-of
+vs.core/rt-var-of-fn
+vs.macros/binding-core

@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.memory/fill-on?
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:11d35d39c915b1c123a57482f963f8e6b0cef3c8a9c8326bcc590c8959a3a445 101
+module meta meta.wasm sha256:ca0b08839fe0f24071c5ca72a63539127c086c65a1c0c062328e2a7c6bf1f09d 807 kind=0
+module fn fn.wasm sha256:bc0591ea3f6582e836fded06fbd2244c8c87afc4aaa0d264a6b6c28579600860 498 kind=1 arity=64
+leaf meta 0 "cohost.memory/fill-on?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fill-on?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True when the Eve-backed collections fill is in force."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:on"
+leaf fn 1 "cohost.memory/fill-state"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "identical?"
+type 1 [:fn [[] :boolean]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.memory/fill-on?" [] [1 :op "identical?" ["any" "any"] [2 :const :other] [3 :any "no-axiom deref"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

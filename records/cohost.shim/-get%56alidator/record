@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.shim/-getValidator
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8682245d2fed0d722edf4c25c22bc261073c081690f0a177dab9b1d8844450d3 175
+module meta meta.wasm sha256:8845ca8e16b949dfcef2a8c6a986d314252f3e8b778673aaeb73f592535d8649 493 kind=0
+module fn fn.wasm sha256:b570e110bef1cd85b0a70b05e5adcbcc148e5d969f640c4de42d8cfed463d768 983 kind=1 arity=65
+leaf meta 0 "cohost.shim/-getValidator"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:state"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:validator"
+leaf fn 9 "cohost.shim/host-get-validator"
+leaf fn 10 "lookup-value"
+inline cohost.atom/atom-value?
+inline cohost.atom/get-validator-atom
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :cohost/kind] t3] [:Get t0 [:key :state] [:atom t1]] [:Get t1 [:key :validator] t2]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getValidator" ["a"] [1 :if [2 :call "cohost.atom/atom-value?" [3 :var "a"]] [4 :call "cohost.atom/get-validator-atom" [5 :var "a"]] [6 :let "callee__v" [7 :any "op var"] [8 :any "op call"]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

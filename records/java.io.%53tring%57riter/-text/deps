@@ -1,0 +1,11 @@
+=
+apply
+count
+deref
+first
+get
+java.io.Writer/-st
+reset!
+str
+vs.macros/cond-core
+vs.macros/defn-core

@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.shim/tx-write!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:75881747a8b2490be018880dfb10d517a32965da7e200f73d462a85f01f847cf 93
+module meta meta.wasm sha256:4f3502d9b1358a1aa5362ff2f15ba18de6e26c7e62af33a147c71171b1083540 790 kind=0
+module fn fn.wasm sha256:aead2256a1c512c952c7970a776b13484c1e25acb80575670a37d1f947c12d19 1201 kind=1 arity=66
+leaf meta 0 "cohost.shim/tx-write!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tx-write!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/tx"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x01java.lang.IllegalStateException"
+leaf fn 4 "No transaction running"
+leaf fn 5 "cohost.adapter/ex*"
+leaf fn 6 "throw-error"
+leaf fn 7 "contains?"
+leaf fn 8 "vs.core/rt-win-open"
+leaf fn 9 "vs.core/rt-win-q1"
+leaf fn 10 "vs.core/rt-win-q2"
+leaf fn 11 "assoc"
+leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.shim/in-tx!
+type 1 [:all [t0 t1] [] [:fn [[[:atom t0] [:fn [[] t1]]] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/tx-write!" ["r" "f"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

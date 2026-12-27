@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/rseq
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:96a5c62be09d5691188560e9cf573d8f8ab51f1a6eba35d3250cc784dce1e962 254
+module meta meta.wasm sha256:fe3cc0254d22c6314558e8ff9af93fcd25c9d9d6bbed54d213e3781951ecc314 1018 kind=0
+module fn fn.wasm sha256:377d7f50346cc955dbba691a1eb9d24273970f908ad5f893555238abc47358bd 505 kind=1 arity=65
+leaf meta 0 "cohost.core/rseq"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rseq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rev"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns, in constant time, a seq of the items in rev (which\x0a  can be a vector or sorted-map), in reverse order. If rev is empty returns nil"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$rseq"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/rseq" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

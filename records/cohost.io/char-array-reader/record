@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.io/char-array-reader
+source vendor/cohost/src/cohost/io.cljc
+span sha256:bb94008c3018f677c61fa41f9b14dd8248ef86b0614a6df70d6a7dac29346fc1 91
+module meta meta.wasm sha256:b72b21f77ea8d70545697e0fbbc696f97132edd85223edf9258b979af8f18467 734 kind=0
+module fn fn.wasm sha256:44f6816ae3ad7d5ec4bcec34323d02bbfeb799bcbd64ed714a266e4bcca07c4a 665 kind=1 arity=65
+leaf meta 0 "cohost.io/char-array-reader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char-array-reader"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01chars"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.interop/java-str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "apply"
+leaf fn 3 "\x02:cohost.io/char-array-reader"
+leaf fn 4 "\x02:text"
+leaf fn 5 "\x02:pos"
+leaf fn 6 "\x02:closed?"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "atom"
+leaf fn 9 "cohost.io/value"
+inline cohost.io/reader-over-text
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/char-array-reader" ["chars"] [1 :call "cohost.io/reader-over-text" [2 :const :other] [3 :any "no-axiom apply"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

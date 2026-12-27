@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.http/run-async
+source vendor/cohost/src/cohost/http.cljc
+span sha256:252c4a516ff6f6c5ae7d8c3dc573efe13fa17e585bcc0d7ede0da2ef79ff2527 619
+module meta meta.wasm sha256:986b9105457aff86e9caf0f0f2523075dbfac62d42914abfc3f0efc7c50af6d1 1027 kind=0
+module fn fn.wasm sha256:a4a84de926987388273723e51237f7a74129afd0ef337ca1f0c224f8bf0171ff 988 kind=1 arity=65
+leaf meta 0 "cohost.http/run-async"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01run-async"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A layer future of (f): on the thread layer's send-off executor where the\x0a   host has one, else run now, on the caller's thread, into a completed\x0a   future. A failure is held as the ExecutionException get throws."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-3eb1d89941f67344"
+leaf fn 1 "identity"
+leaf fn 2 "cohost.thread/available?"
+leaf fn 3 "cohost.thread/send-off-executor"
+leaf fn 4 "cohost.thread/submit-future"
+leaf fn 5 "clo-b889575f54946e19"
+leaf fn 6 "clo-fc26e14058dbd60d"
+leaf fn 7 "cohost.adapter/try-all"
+leaf fn 8 "cohost.thread/completed-future"
+leaf fn 9 "\x02:cohost.http/async"
+leaf fn 10 "assoc"
+type 1 [:all [t0] [] [:fn [[[:fn [[] t0]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/run-async" ["f"] [1 :let "g" [2 :fn []] [3 :any "no-axiom assoc"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

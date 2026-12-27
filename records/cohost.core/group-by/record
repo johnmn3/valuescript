@@ -1,0 +1,44 @@
+vs-record 1
+name cohost.core/group-by
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:13308e4d1eb6c563fdffaeaeff27bb151a341f91490614e43f1c689e833440c7 411
+module meta meta.wasm sha256:b1d5d8159c88b4a3f07b8e25dbf06540d4e5bcc6b400f29712c59862fd55c715 1087 kind=0
+module fn fn.wasm sha256:dea0e652e95ca8a3ce3af40b24abc5b60e6e2df118d77f3ed6f50eba62829832 835 kind=1 arity=66
+leaf meta 0 "cohost.core/group-by"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01group-by"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns a map of the elements of coll keyed by the result of\x0a  f on each element. The value at each key will be a vector of the\x0a  corresponding elements, in the order they appeared in coll."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.2"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/reduce"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-134e43343bab953c"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "cohost.core/dot$asTransient"
+leaf fn 5 "cohost.core/dot$persistent"
+leaf fn 6 "cohost.core/cast$clojure_lang_ITransientCollection"
+inline cohost.core/persistent!
+inline cohost.core/transient
+type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[t0] t1]] t2] :none]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/group-by" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

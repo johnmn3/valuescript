@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-getRow
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e42e39d261aabfa17e385abff42f32fbac9191072b47ecdc7588dd3373517589 72
+module value value.wasm sha256:16b69bf73b6f9c1f1905924ab0f67d4a7f99539c75a015c33bc44f91ec75b070 609 kind=2
+module meta meta.wasm sha256:2778fd1bc3e58b6ae3ac95fb6f8587306bcad6ec09b18eec6439685b05481a09 484 kind=0
+leaf value 0 "cohost.shim/-getRow"
+leaf value 1 "getRow"
+leaf value 2 "\x02:cohost.sql/result-set"
+leaf value 3 "cohost.sql/rs-row"
+leaf value 4 "make-fn-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getRow"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getRow" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

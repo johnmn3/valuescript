@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/*read-eval*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ce458ec45a0ad4145f0ad197a6fbfdccd2acbf1e154ef4710062e36d4d3d16b6 39
+module value value.wasm sha256:88144afc75aa4a1e1f5d2e963131cf810b4f7aab39dce3a24b9c86a6979d0bfd 475 kind=2
+module meta meta.wasm sha256:77d36c566eacf2b221fb1c874f45b336f460d1a6e09629e9c3aa5271f5fae340 684 kind=0
+leaf value 0 "cohost.core/*read-eval*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/*read-eval*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*read-eval*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :boolean
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/*read-eval*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

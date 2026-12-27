@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.core/ns-name
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:66f8ed86e0f279d4abbebd42030f9333171199202e69f651806f989307f27081 170
+module meta meta.wasm sha256:106c215bc6bb99a3504878bd87d05386a566dc0e7e806c73084e0b73cb871300 927 kind=0
+module fn fn.wasm sha256:0635d7d3b497d539be75b362a6bc3ce5c0fb7c44489a518b9feed92daea2666a 524 kind=1 arity=65
+leaf meta 0 "cohost.core/ns-name"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the name of the namespace, a symbol."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$getName"
+leaf fn 1 "lookup-value"
+leaf fn 2 "the-ns"
+type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/ns-name" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

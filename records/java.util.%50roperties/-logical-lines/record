@@ -1,0 +1,36 @@
+vs-record 1
+name java.util.Properties/-logical-lines
+source src/java/util/Properties.vs
+span sha256:a6f566818a9b555a484c3db7924b3891a2413a877fdec2f0d23266cb7437a62d 742
+module fn fn.wasm sha256:11baf5ee65c7da08e48cf9a331d0890b841892a1d894dae05456fec55f5a83e9 2995 kind=1 arity=65
+leaf fn 0 "\\r\\n|\\n|\\r"
+leaf fn 1 "vs--regex"
+leaf fn 2 "clojure.string/split"
+leaf fn 3 "empty?"
+leaf fn 4 "conj"
+leaf fn 5 "first"
+leaf fn 6 "count"
+leaf fn 7 "less-than"
+leaf fn 8 " "
+leaf fn 9 "\x09"
+leaf fn 10 "\x0c"
+leaf fn 11 "set"
+leaf fn 12 "subs"
+leaf fn 13 "contains?"
+leaf fn 14 "identity"
+leaf fn 15 "str"
+leaf fn 16 "\\\\+$"
+leaf fn 17 "re-find"
+leaf fn 18 ""
+leaf fn 19 "values-equal"
+leaf fn 20 "#"
+leaf fn 21 "clojure.string/starts-with?"
+leaf fn 22 "!"
+leaf fn 23 "rest"
+leaf fn 24 "odd?"
+type 1 [:all [t0] [] [:fn [[t0] [:vec :string]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.Properties/-logical-lines" ["text"] [1 :let "raw" [2 :call "clojure.string/split" [3 :var "text"] [4 :const :other] [5 :const -1]] [6 :loop [["ls" [7 :var "raw"]] ["acc" [8 :const nil]] ["out" [9 :op "vector" []]]] [10 :if [11 :any "no-axiom empty?"] [12 :if [13 :any "no-axiom nil?"] [14 :var "out"] [15 :op "conj" ["any" "any"] [16 :var "out"] [17 :var "acc"]]] [18 :let "l0" [19 :any "no-axiom first"] [20 :let "l" [21 :if [22 :any "no-axiom nil?"] [23 :call "java.util.Properties/-triml" [24 :var "l0"]] [25 :any "str of other than a text and a raw number"]] [26 :let "trailing" [27 :any "no-axiom count"] [28 :if [29 :let "and__0" [30 :any "no-axiom nil?"] [31 :if [32 :var "and__0"] [33 :let "or__0" [34 :any "no-axiom ="] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :let "or__1" [39 :call "clojure.string/starts-with?" [40 :var "l"] [41 :const :other]] [42 :if [43 :var "or__1"] [44 :var "or__1"] [45 :call "clojure.string/starts-with?" [46 :var "l"] [47 :const :other]]]]]] [48 :var "and__0"]]] [49 :recur [50 :any "no-axiom rest"] [51 :const nil] [52 :var "out"]] [53 :if [54 :any "no-axiom odd?"] [55 :recur [56 :any "no-axiom rest"] [57 :any "no-axiom subs"] [58 :var "out"]] [59 :recur [60 :any "no-axiom rest"] [61 :const nil] [62 :op "conj" ["any" "any"] [63 :var "out"] [64 :var "l"]]]]]]]]]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

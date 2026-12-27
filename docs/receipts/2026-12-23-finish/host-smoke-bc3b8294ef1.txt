@@ -1,0 +1,17 @@
+PASS  wasmtime/timers_core_test.py  wasmtime checks=28 pass=28 fail=0  (260s)
+PASS  wasmtime/blob_io_test.py  wasmtime checks=11 pass=11 fail=0  (930s)
+PASS  wasmtime/fetch_test.py  wasmtime checks=6 pass=6 fail=0  (177s)
+PASS  wasmtime/fetch_on_miss_test.py  wasmtime checks=6 pass=6 fail=0  (626s)
+PASS  node/timers_core_test.py  node checks=14 pass=14 fail=0  (5s)
+PASS  node/blob_io_test.py  node checks=11 pass=11 fail=0  (8s)
+PASS  node/fetch_test.py  node checks=6 pass=6 fail=0  (3s)
+PASS  node/fetch_on_miss_test.py  node checks=5 pass=5 fail=0  (14s)
+PASS  node/serve_test.py  node checks=9 pass=9 fail=0  (151s)
+PASS  workerd/timers_core_test.py  workerd checks=15 pass=15 fail=0  (110s)
+PASS  workerd/worker_test.py  workerd checks=16 pass=16 fail=0  (112s)
+PASS  browser/timers_core_test.py  browser checks=16 pass=16 fail=0  (148s)
+HOST-SMOKE: GREEN (12 drivers)
+
+real	42m23.241s
+user	67m25.594s
+sys	3m9.003s

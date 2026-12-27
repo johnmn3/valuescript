@@ -1,0 +1,7 @@
+84.4 s:  3064 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir /root/.cache/vs/run-record
+429.9 s: 18911 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir /tmp/claude-0/s/034846819
+640.8 s: 18911 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir /tmp/claude-0/s/034846819
+641.3 s: 18911 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir /tmp/claude-0/s/034846819
+927.3 s: 24754 /home/user/valuescript/src/engine/aot/out/vs-load --dir /tmp/claude-0/s/034846819771/scratchpad/inc/marke
+FIRST PAGE 200 at 1190.5 s
+page equal

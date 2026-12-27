@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.core/dot$groupCount
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d25b23ad3d48b7496649c17fd36c951b1ef1ec31b3b5a2ccdfb336075d8fb06d 75
+module value value.wasm sha256:03ffafbab684cb96117500fac339fc8e7ff2e105151a91a5d85406d33ae4dab9 557 kind=2
+module meta meta.wasm sha256:7c5873b8b738fc7c4b0b1d044dd88a6eb0dd3fa24bff4a616716bc69182aea38 491 kind=0
+leaf value 0 "cohost.core/dot$groupCount"
+leaf value 1 "groupCount"
+leaf value 2 "cohost.shim/-groupCount"
+leaf value 3 "make-fn-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$groupCount"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Get [:or :nil t0] [:key :re] t13] [:Get [:or :nil t0] [:key :state] [:atom t11]] [:Get t11 [:key :gc] [:or :nil t12]]] [:fn [[[:or :nil t0]] [:any :call-any]] [[[:or :nil t0] t1] [:any [:arity "local" 2]]] [[[:or :nil t0] t2 t3] [:any [:arity "local" 3]]] [[[:or :nil t0] t4 t5 t6] [:any [:arity "local" 4]]] [[[:or :nil t0] t7 t8 t9 & t10] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/dot$groupCount" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

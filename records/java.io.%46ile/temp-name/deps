@@ -1,0 +1,9 @@
+*
++
+System/nanoTime
+inc
+java.io.File/-temp-seq
+mod
+str
+swap!
+vs.macros/defn-core

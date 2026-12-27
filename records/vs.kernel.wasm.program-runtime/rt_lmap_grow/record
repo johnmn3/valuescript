@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_lmap_grow
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:408a37a63844277570a580a5bcee0379c88486a15f4d26f433169648c5257ad2 3336
-module kbody k1.body sha256:dbf3c13aecf50fb4dcb5e05de3c90beaa15f7d5f8c16a3ef0fb1a0b926d9fee8 621 mode=k1
+module kbody k1.body sha256:2aaba53d3d45a290aa26d8ada43213e1a9925a49bb61412594d3b77769d0b9c7 621 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-lmap-grow!"
 layout kernel
-minter 1419dcc7c9b5e783b5d4000e03f0156628d63e59382fe5f8b6868a632401a06c
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

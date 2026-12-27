@@ -1,0 +1,5 @@
+get
+java.io.File/-hlist
+number?
+vec
+vs.macros/defn-core

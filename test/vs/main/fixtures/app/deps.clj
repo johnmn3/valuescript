@@ -9,4 +9,4 @@
               [^:js npm.mod :git/repo "x" :as m]
               [plain.lib]))
 #_{:splint/disable [lint/prefer-method-values]}
-(defn ^:export f [] (js/fetch "u") (vs.eve-disk/named-atom "x") (.getName (java.io.File. "a")) (Long/parseLong "1"))
+(defn ^:export f [] (js/fetch "u") (vs.atom/named-atom "x") (.getName (java.io.File. "a")) (Long/parseLong "1"))

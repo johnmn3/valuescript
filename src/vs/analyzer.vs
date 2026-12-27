@@ -45,7 +45,7 @@
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
 (declare eo-note-def-site! eo-qverdict)   ;; unit 3's section (step 4): vs-def-core notes every def, F1 reads the projection
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
+(declare leg-foreign-class leg-foreign-new accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -135,12 +135,46 @@
     (if (= argc 2) "vs.core/rt-text-subs2" "vs.core/rt-text-subs3")
     full))
 
+;; THE DEFAULT CORE'S NAMES (K6; the parfuse decision: clojure.core IS cohost.core — K6-SCOPE.md §1). A namespace on the
+;; default core's surface refers cohost.core's public functions (vs.main.compose core-surface-text), so its bare `map`
+;; is cohost.core's; there `clojure.core/map` names that same var, as Clojure's spelling of it: the qualified
+;; name -> the refer's target "cohost.core/<nm>", else nil (no surface, no refer, or the namespace refers another's).
+;; MEASURED before (2026-12-11 9:46 AM ET, the default core, p1.vs): (resolve 'clojure.core/map) was a different var
+;; from (resolve 'map).
+(defn surface-core-target [ns sNs nm head?]        ;; head?: a call's head, where an inlined core name is no refer
+  (if (and (not (nil? ns)) (not (nil? sNs))
+           (= (or (vs.analyzer-scope/nsc-resolve-alias ns sNs) sNs) "clojure.core"))
+    (let [r (if head? (vs.analyzer-scope/nsc-resolve-refer ns nm) (vs.analyzer-scope/nsc-resolve-refer-var ns nm))]
+      (if (and (not (nil? r)) (= r (str "cohost.core/" nm))) r nil))
+    nil))
+(defn core-inline-head? [ns sNs nm scope]
+  (if (nil? sNs)
+    (and (= (vs.analyzer-scope/nsc-name ns) "cohost.core") (vs.analyzer-scope/core-inline? nm) (nil? (scope-local scope nm)))
+    (and (= (or (vs.analyzer-scope/nsc-resolve-alias ns sNs) sNs) "cohost.core") (vs.analyzer-scope/core-inline? nm))))
+;; A CALL INSIDE THE DEFAULT CORE OF ONE OF ITS OWN ALIASES. cohost.core takes ~90 of its fns whole from the host,
+;; (def first clojure.core/first); clojure.core itself is compiled with direct linking, so on the JVM core.clj's own call
+;; of first is the fn, whatever #'first holds later. Such a call, bare or spelled cohost.core/first, is clojure.core/first
+;; (note-value-def! marks the names). A program's call of first still reads the var. MEASURED before (2026-12-25, pair
+;; e355e094286b03a7): (with-redefs [first (fn [_] 5)] (first [1])) answered 5, then threw `nth not supported on this
+;; type: Long`, with-redefs-fn's own restoring loop calling the redefined first.
+(defn core-alias-head? [ns sNs nm scope]
+  (and (= (vs.analyzer-scope/nsc-name ns) "cohost.core")
+       (if (nil? sNs) (nil? (scope-local scope nm)) (= sNs "cohost.core"))
+       (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-core-alias/" nm))))
 (defn vs-analyze-symbol [sym scope ns opts]
   (let [nm  (reader-symbol-name sym)
         sNs (reader-symbol-ns sym)
+        head? (= (.-allowUnresolved opts) "call-head")          ;; this symbol heads a call (vs-analyze-call)
         argc @call-head-argc                                    ;; 2 or 3: this symbol heads such a call (subs-call-name)
         _ac (if (= argc -1) nil (reset! call-head-argc -1))]    ;; taken here: every nested analysis reads -1
     (cond
+      ;; clojure.core/<nm> on the default core's surface: the referred cohost.core var (surface-core-target)
+      (not (nil? (surface-core-target ns sNs nm head?)))
+        (vs-analyze-symbol (vs.reader-host/sym nm "cohost.core") scope ns opts)
+      ;; a call of a name Clojure's compiler inlines (vs.analyzer-scope/core-inline?), spelled cohost.core/<nm> or, inside
+      ;; core.clj itself, bare: the operation, clojure.core/<nm> as VS's own core compiles it
+      (and head? (not (nil? ns)) (or (core-inline-head? ns sNs nm scope) (core-alias-head? ns sNs nm scope)))
+        (vs-analyze-symbol (vs.reader-host/sym nm "clojure.core") scope ns opts)
       ;; a `js/` name: the CLJS lowering's in a ClojureScript namespace (CLJS INTEROP, end of file); in a user namespace
       ;; one the artifact serves (vs.analyzer-scope/js-arm?, the JS-ARMS roster) or refused here, as Clojure refuses a
       ;; symbol nothing binds — bare or a call head, `(js/Uint8Array. 4)` too (L15 C1, C3; MEASURED before: `js/console`
@@ -259,7 +293,9 @@
         (let [localObj (scope-local scope nm)]
           (if localObj
             (make-local-node (vs.analyzer-scope/bind-slot localObj) nm)
-            (let [referred (cljs-reserved-route ns (cljs-string-route ns (vs.analyzer-scope/nsc-resolve ns nm)))]
+            (let [referred (cljs-reserved-route ns (cljs-string-route ns (if head?
+                                                                           (vs.analyzer-scope/nsc-resolve ns nm)
+                                                                           (vs.analyzer-scope/nsc-resolve-var ns nm))))]
               (if referred
                 (let [r (subs-call-name ns (num-full-name ns (text-full-name ns referred)) argc)]   ;; a referred index-of in chars (UP1 A1; CLJS routes already in `referred`); a referred subs called, its kernel row
                   (make-var-node (__vs-internId r) r))
@@ -1314,8 +1350,8 @@
 ;; (bit-and len 1) == 0 is the even test; bit-and is a native arm — see
 ;; ir.vs.
 (defn vs-let [form scope nsc opts]
-  (if (and (cljs-lowering? nsc) (cljs-let-defs? form nsc))
-    (vs-analyze (cljs-let-defs-form form nsc) scope nsc opts)        ;; CLJS INTEROP: a def inside the let
+  (if (and (or (cljs-lowering? nsc) (user-def-meta? nsc)) (cljs-let-defs? form nsc))
+    (vs-analyze (cljs-let-defs-form form nsc) scope nsc opts)        ;; a def inside the let (CLJS, and a program's Clojure)
     (vs-let-core form scope nsc opts)))
 (defn vs-let-core [form scope nsc opts]
   (let [bindings (polymorphic-nth form 1)
@@ -1679,13 +1715,15 @@
   (let [v-ns (reader-symbol-ns var-sym)
         v-name (reader-symbol-name var-sym)]
     (cond
+      (and v-ns (not (nil? (surface-core-target ns v-ns v-name false))))
+      (surface-core-target ns v-ns v-name false)
       v-ns
       (let [resolved (or (vs.analyzer-scope/nsc-resolve-alias ns v-ns) v-ns)]
         (if (and (or (= resolved "clojure.core") (= resolved "cljs.core")) (or (core-var? v-name) (core-macro-var-name? v-name)))
           v-name
           (str resolved "/" v-name)))
       ns
-      (let [referred (vs.analyzer-scope/nsc-resolve ns v-name)]
+      (let [referred (vs.analyzer-scope/nsc-resolve-var ns v-name)]
         (cond
           referred referred
           (core-var? v-name) v-name
@@ -2516,11 +2554,20 @@
              (not (purity-fn-form? (form-nth form init-idx)))
              (not (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")))
       (vs.analyzer-scope/nsc-add-def! ns (str "--vs-value/" name))
+      nil)
+    ;; cohost.core's (def first clojure.core/first): core-alias-head?, above vs-analyze-symbol
+    (if (and (> (form-count form) init-idx)
+             (= (vs.analyzer-scope/nsc-name ns) "cohost.core")
+             (reader-symbol? (form-nth form init-idx))
+             (= (reader-symbol-ns (form-nth form init-idx)) "clojure.core")
+             (= (reader-symbol-name (form-nth form init-idx)) name))
+      (vs.analyzer-scope/nsc-add-def! ns (str "--vs-core-alias/" name))
       nil)))
 (defn value-call? [head scope ns]
   (and (nil? (reader-symbol-ns head))
        (nil? (scope-local scope (reader-symbol-name head)))
-       (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-value/" (reader-symbol-name head)))))
+       (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-value/" (reader-symbol-name head)))
+       (not (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-core-alias/" (reader-symbol-name head))))))   ;; core-alias-head?
 (defn value-call-form [head form]
   (make-list (accumulator-3 (reader-symbol "let")
                             (make-vector (accumulator-2 (reader-symbol "callee__v") head))
@@ -3364,11 +3411,15 @@
 (defn vs-new [form scope ns opts]
   (let [classSym (form-nth form 1)
         leg      (if (reader-symbol? classSym) (leg-class (reader-symbol-ns classSym) (reader-symbol-name classSym) ns) nil)
-        jc       (if (and (nil? leg) (reader-symbol? classSym) (nil? (reader-symbol-ns classSym)))
+        fr       (if (and (nil? leg) (reader-symbol? classSym) (nil? (reader-symbol-ns classSym)))
+                   (leg-foreign-class (reader-symbol-name classSym) ns)
+                   nil)
+        jc       (if (and (nil? leg) (nil? fr) (reader-symbol? classSym) (nil? (reader-symbol-ns classSym)))
                    (java-class-symbol ns (reader-symbol-name classSym))
                    nil)]
     (cond
       leg (leg-new leg form 2 scope ns opts)                 ;; a deftype / js/Error (leg-class)
+      fr  (leg-foreign-new fr form 2 scope ns opts)          ;; another namespace's deftype (leg-foreign-class)
       jc  (java-call-node "vs.interop/construct" (vs-analyze jc scope ns opts) form 2 scope ns opts)   ;; a class
       :else (host-new form scope ns opts))))
 (defn host-new [form scope ns opts]
@@ -4722,6 +4773,48 @@
     (and (= sns "js") (or (= c "Error") (= c "TypeError") (= c "RangeError") (= c "Date") (= c "URL")))
       (str "js/" (if (or (= c "TypeError") (= c "RangeError")) "Error" c))
     :else nil))
+;; K6: `T.` / `a.b.T.` / `(new T …)` naming a deftype of ANOTHER namespace this compile has loaded — an :import of it
+;; (`(:import [selmer.node TextNode])`) or its dotted class name — → the class name "<ns>.<T>", else nil. Clojure
+;; compiles the form to that class's constructor; the type's constructor here is its own namespace's T--vs-new
+;; (leg-foreign-new), as a deftype of this ns keeps its own (leg-class, asked first). A type with a Java block registers
+;; its class with vs.interop (java-deftype-form) and one with protocol blocks only registers nothing, so
+;; vs.interop/construct held no :ctor for it. MEASURED before (2026-12-18, usermanager run 42, GET /): selmer.parser's
+;; `(TextNode. (.toString buf))` — selmer.node's `(deftype TextNode [text] INode …)` — answered 500 "No matching ctor
+;; found for class selmer.node.TextNode taking 1 args". The class's package is the namespace's name, or its munged
+;; spelling (a_b for the namespace a-b), as Clojure names the class.
+(defn leg-pkg-ns [pkg]
+  (let [n (string-length pkg)]
+    (loop [i 0 acc ""]
+      (if (>= i n)
+        acc
+        (recur (+ i 1) (str acc (if (= (subs pkg i (+ i 1)) "_") "-" (subs pkg i (+ i 1)))))))))
+(defn leg-foreign-home [pkg t]          ;; the namespace named pkg (or its unmunged spelling) when it defines the type t
+  (let [c (vs.analyzer-scope/nsc-registered pkg)]
+    (if (and c (vs.analyzer-scope/nsc-defs-has? c (str t "--vs-new")))
+      pkg
+      (let [u (leg-pkg-ns pkg)
+            d (if (= u pkg) nil (vs.analyzer-scope/nsc-registered u))]
+        (if (and d (vs.analyzer-scope/nsc-defs-has? d (str t "--vs-new"))) u nil)))))
+(defn leg-foreign-class [c ns]
+  (if (java-lowering? ns)
+    (let [fq (vs.analyzer-scope/class-name-for ns c)
+          i  (if (nil? fq) -1 (vs.analyzer-scope/-last-dot fq))]
+      (if (and (> i 0) (leg-foreign-home (subs fq 0 i) (subs fq (+ i 1)))) fq nil))
+    nil))
+(defn leg-foreign-ctor [head ns]        ;; the head `T.` / `a.b.T.` of such a constructor call → its class name
+  (let [nm (reader-symbol-name head)
+        n  (string-length nm)]
+    (if (and (> n 1) (string-ends-with? nm ".") (not (string-starts-with? nm ".")) (nil? (reader-symbol-ns head)))
+      (leg-foreign-class (subs nm 0 (- n 1)) ns)
+      nil)))
+(defn leg-foreign-new [fq form start scope ns opts]
+  (let [i    (vs.analyzer-scope/-last-dot fq)
+        t    (subs fq (+ i 1))
+        home (leg-foreign-home (subs fq 0 i) t)]
+    (vs-analyze (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (str t (leg-new-suffix t form start (vs.analyzer-scope/nsc-registered home)))
+                                                                             home))
+                                          (form-slice form start)))
+                scope ns opts)))
 ;; (no method interop here: a member that calls h.c0-2 is dropped by THE LINK's DROP_HC rule and keeps
 ;; the template's body — a new member has none, so it would not exist: MEASURED, a gen-1 with the
 ;; `.endsWith` / `.slice` spelling tripped `X 2 0 1745 vs.analyzer/leg-ctor-name` on every program)
@@ -4827,9 +4920,19 @@
                                       (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
                                                                (make-literal-node k)))))
                     (if (not (host-get-served? k))
-                      (make-call-node (make-var-node (__vs-internId "get") "get")
-                                      (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
-                                                               (make-literal-node (reader-keyword k)))))
+                      ;; a field of a deftype of this ns: the FIELD, never `get` (the prog-h-dot-get arm below): a
+                      ;; deftype implementing ILookup answers get through its valAt. K6: MEASURED before (scratchpad
+                      ;; rec36): instaparse's AutoFlattenSeq read (.premix-hashcode v1) as (get v1 :premix-hashcode), its
+                      ;; vector's nil, and every grammar with a hiccup reduction of a sequence threw NullPointerException
+                      (if (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-field/" k))
+                        (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
+                                      (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "prog-h-dot-get" "vs.core") tform (reader-keyword k))) scope ns opts)
+                                      (make-call-node (make-var-node (__vs-internId "get") "get")
+                                                      (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
+                                                                               (make-literal-node (reader-keyword k))))))
+                        (make-call-node (make-var-node (__vs-internId "get") "get")
+                                        (form-vec (accumulator-2 (vs-analyze-child tform scope ns opts 1)
+                                                                 (make-literal-node (reader-keyword k))))))
                       (if (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-field/" k))
                         (make-if-node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-fieldable?" "vs.core") tform)) scope ns opts)
                                       (vs-analyze (make-list (accumulator-3 (vs.reader-host/sym "get" "clojure.core") tform (reader-keyword k))) scope ns opts)
@@ -5047,35 +5150,52 @@
 ;; quotes into a resolve links nothing: the core stays minimal. The call itself is kept, its head qualified so it
 ;; reaches this arm once: what it answers is still the run-time resolution (an exclude, a refer, an intern of the name).
 (declare rd-name-ok?)
-(defn rv-core-quoted [x]   ;; the name of a quoted symbol naming a clojure.core var (bare or clojure.core/), else nil
+;; A name of a namespace the core carries (vs.analyzer-scope/carried-publics: 'clojure.string/upper-case, or by its alias
+;; here) is pinned the same way, and so is a call on THE DEFAULT CORE, where `resolve` is a refer of cohost.core's: the pins
+;; were for clojure.core's names and head alone. MEASURED before (2026-12-25, fdeb927f7de, k6_resolve_fn_test):
+;; @(resolve 'clojure.string/upper-case) nil, ((resolve 'clojure.string/upper-case) "ab") threw.
+(defn rv-carried? [full nm]
+  (let [ps (vs.analyzer-scope/carried-publics full)]
+    (if (nil? ps)
+      false
+      (let [n (count ps)]
+        (loop [i 0] (if (< i n) (if (= nm (nth ps i)) true (recur (+ i 1))) false))))))
+(defn rv-core-quoted [x ns]   ;; the qualified symbol of a quoted one naming a var the core holds, else nil
   (if (if (form-list? x) (= (form-count x) 2) false)
     (let [h (form-nth x 0) s (form-nth x 1)]
       (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (if (= (reader-symbol-name h) "quote") (reader-symbol? s) false) false) false)
         (let [q (reader-symbol-ns s) nm (reader-symbol-name s)]
-          (if (if (or (nil? q) (= q "clojure.core")) (core-var? nm) false) nm nil))
+          (if (if (or (nil? q) (= q "clojure.core")) (core-var? nm) false)
+            (vs.reader-host/sym nm "clojure.core")
+            (if (nil? q)
+              nil
+              (let [a (vs.analyzer-scope/nsc-resolve-alias ns q) full (if (nil? a) q a)]
+                (if (rv-carried? full nm) (vs.reader-host/sym nm full) nil)))))
         nil))
     nil))
-(defn rv-pins [form]   ;; the (var clojure.core/<name>) pins of form's quoted core-name operands, nil when none
+(defn rv-pins [form ns]   ;; the (var <ns>/<name>) pins of form's quoted operands, nil when none
   (let [n (form-count form)]
     (loop [i 1 a (reader-accum-new) k 0]
       (if (< i n)
-        (let [nm (rv-core-quoted (form-nth form i))]
-          (if (nil? nm)
+        (let [v (rv-core-quoted (form-nth form i) ns)]
+          (if (nil? v)
             (recur (+ i 1) a k)
-            (recur (+ i 1)
-                   (reader-accum-push a (make-list (accumulator-2 (reader-symbol "var") (vs.reader-host/sym nm "clojure.core"))))
-                   (+ k 1))))
+            (recur (+ i 1) (reader-accum-push a (make-list (accumulator-2 (reader-symbol "var") v))) (+ k 1))))
         (if (= k 0) nil a)))))
-(defn rv-head? [head scope ns]
+(defn rv-home [head scope ns]   ;; the namespace whose resolve / ns-resolve / find-var the head is, else nil
   (if (if (reader-symbol? head) (nil? (reader-symbol-ns head)) false)
     (let [hn (reader-symbol-name head)]
       (if (or (= hn "resolve") (= hn "ns-resolve") (= hn "find-var"))
-        (if (nil? (scope-local scope hn)) (if (nil? ns) false (rd-name-ok? ns hn)) false)
-        false))
-    false))
-(defn rv-pinned-form [head form pins]
+        (if (if (nil? (scope-local scope hn)) (not (nil? ns)) false)
+          (if (rd-name-ok? ns hn)
+            "clojure.core"
+            (if (= (vs.analyzer-scope/nsc-resolve-refer ns hn) (str "cohost.core/" hn)) "cohost.core" nil))
+          nil)
+        nil))
+    nil))
+(defn rv-pinned-form [head form pins home]
   (make-list (reader-accum-push (__vs-jsConcat (accumulator-1 (reader-symbol "do")) pins)
-                                (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name head) "clojure.core"))
+                                (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name head) home))
                                                           (form-slice form 1))))))
 ;; ── THE GET DOOR AT THE CALL (P, 2026-12-09) ─────────────────────────────────────────────────────────────────────────
 ;; A program namespace's (get c k), (get c k d), (:k c), (:k c d) and (nth v i) take their first step at the site. Core's
@@ -5303,8 +5423,8 @@
               body))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
-    (if (rv-head? head scope ns) (not (nil? (rv-pins form))) false)
-      (vs-analyze (rv-pinned-form head form (rv-pins form)) scope ns opts)
+    (if (rv-home head scope ns) (not (nil? (rv-pins form ns))) false)
+      (vs-analyze (rv-pinned-form head form (rv-pins form ns) (rv-home head scope ns)) scope ns opts)
     (and (reader-symbol? head) (nil? (reader-symbol-ns head))
          (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name head)))
          (vs.analyzer-scope/nsc-defs-has? ns (reader-symbol-name head))
@@ -5437,6 +5557,8 @@
     (and (reader-symbol? head) (= (reader-symbol-ns head) "js") (java-lowering? ns)
          (string-ends-with? (reader-symbol-name head) "."))
       (vs-compile-error! (str "Unable to resolve symbol: js/" (reader-symbol-name head) " in this context"))
+    (and (reader-symbol? head) (leg-foreign-ctor head ns))     ;; (T. a …) of another namespace's deftype: its T--vs-new
+      (leg-foreign-new (leg-foreign-ctor head ns) form 1 scope ns opts)
     (and (reader-symbol? head) (java-ctor-class head ns))      ;; (C. a …) of a class: vs.interop/construct
       (do (vs.analyzer-scope/nsc-add-def! ns "--vs-java")       ;; …and the ns's str reads a Java object's toString
           (java-call-node "vs.interop/construct" (vs-analyze (java-ctor-class head ns) scope ns opts) form 1 scope ns opts))
@@ -25349,7 +25471,11 @@
                             (form-vec (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                                            (vs-analyze-child (form-nth form 2) scope ns opts 2))
                                                          (make-literal-node (if (= m "indexOf") 0 2147483647)))))
-            (make-interop-node m (vs-analyze-child t scope ns opts 1) (vs-analyze-children form scope ns opts 2 true)))
+            ;; K6: any other receiver is the reflector's (vs.interop/invoke): a vector's or a seq's indexOf is
+            ;; java.util.List's (clojure.lang.APersistentVector, ASeq). The host leg serves a string only, so it
+            ;; RUN-TRIPped one. MEASURED before (2026-12-18, a probe program on the program's core): `(.indexOf [1 2 3] 2)`
+            ;; read `RUN-TRIP form 9463 indexOf`, as usermanager's POST /user/save did (run 40)
+            (java-invoke-node m form scope ns opts))
           :else
           (make-interop-node m (vs-analyze-child t scope ns opts 1) (vs-analyze-children form scope ns opts 2 true))))
       (vs-analyze (make-list (accumulator-3 (reader-symbol "let")
@@ -26213,6 +26339,11 @@
 ;; declared first and set where it stood, so its value closes over the let's locals and the var is the one name:
 ;;   (let [x e …] (defn f …) …) → (do (def f nil) … (let [x e …] (vs.cljs/set-var! "<ns>/f" (fn f …)) …))
 ;; def defn defn- defonce, bare or through a cljs.core alias; a defn's docstring and attribute map are dropped.
+;; K6: a PROGRAM's Clojure namespace too (user-def-meta?: not a language namespace), as `(let [x e …] (vs.core/rt-var-set!
+;; "<ns>/f" (fn f …)) …)`. MEASURED before (dev image 49864fb6c9476cf4-6eada64d7d548cec): instaparse.cfg's
+;; `(let [string-reader (wrap-reader …)] (defn safe-read-string [s] …))` left the var holding a fn value BY NAME with no
+;; def of that name linked, so `(insta/parser "S = 'a'")` stopped `E … instaparse.cfg/safe-read-string` (a trip: no catch
+;; sees it), and `(@#'instaparse.cfg/safe-read-string "ab\"")` the same.
 (defn cljs-def-kind [ns x]
   (if (and (form-list? x) (> (form-count x) 1) (reader-symbol? (form-nth x 0)) (reader-symbol? (form-nth x 1))
            (or (nil? (reader-symbol-ns (form-nth x 0))) (cljs-core-alias? ns (reader-symbol-ns (form-nth x 0)))))
@@ -26244,7 +26375,9 @@
                              acc
                              (reader-accum-push acc (make-list (accumulator-3 (reader-symbol "def") (form-nth x 1) nil))))))
                   acc))
-        body (loop [i 2 acc (reader-accum-push (reader-accum-push (reader-accum-new) (vs.reader-host/sym "let" "cljs.core")) (form-nth form 1))]
+        cl (cljs-lowering? ns)
+        body (loop [i 2 acc (reader-accum-push (reader-accum-push (reader-accum-new) (if cl (vs.reader-host/sym "let" "cljs.core") (vs.reader-host/sym "let" nil)))
+                                               (form-nth form 1))]
                (if (< i n)
                  (let [x (form-nth form i)
                        kind (cljs-def-kind ns x)]
@@ -26252,7 +26385,7 @@
                           (reader-accum-push acc
                             (if (nil? kind)
                               x
-                              (make-list (accumulator-3 (cljs-sym "set-var!")
+                              (make-list (accumulator-3 (if cl (cljs-sym "set-var!") (vs.reader-host/sym "rt-var-set!" "vs.core"))
                                                         (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x 1)))
                                                         (cljs-def-value kind x)))))))
                  acc))]
@@ -27170,8 +27303,64 @@
           ;; `ClassCastException "#object[fn]"` at L's load — IG was the lazy install's stand-in fn (fn? true, map? false)
           ;; while L's class registered; the eve mint stopped so at eve.guard's LazyMap and LazyColl (E 1557, E 1558)
           (= hn "defprotocol") true
+          ;; … and every extension of one: Clojure's compiler has run a top-level extend-protocol / extend-type / extend
+          ;; before the next form, so a macro may call the protocol on the types it extends. MEASURED before (dev image
+          ;; 49864fb6c9476cf4-786b4c3437a2ab94, scratchpad rec41): compojure.response's `(extend-protocol Renderable …
+          ;; String …)` was never loaded at compile time, so `((GET "/" [] "hi") request)` in a macro threw `No
+          ;; implementation of method: :render of protocol: #'compojure.response/Renderable found for class:
+          ;; java.lang.String`
+          (= hn "extend-protocol") true
+          (= hn "extend-type") true
+          (= hn "extend") true
+          ;; … and a top-level let that defines a var — `(let [x e] (defn f …))`, vs-let's rewrite to `(def f nil)` and
+          ;; `(vs.core/rt-var-set! "<ns>/f" (fn f …))` — loads: Clojure's compiler has run it before the next form, so a
+          ;; value def or a macro after it calls f. MEASURED before (dev image 49864fb6c9476cf4-ac62f330b274dc19, scratchpad
+          ;; rec37): a library's `(let [k 3] (defn ladd …))` left no var (`(resolve 'k37.lib/ladd)` nil) and a call of it
+          ;; at compile time stopped `E … k37.lib/ladd`; instaparse.cfg's safe-read-string so, under insta/parser
+          (or (= hn "let") (= hn "let*"))
+            (let [ns (vs.analyzer-scope/nsc-registered (vs.core/prog-h-load-ns))]
+              (if (nil? ns) false (cljs-let-defs? form ns)))
           :else false))
       false)))
+;; THE HELD VALUE DEF (boot.vs ses_hold; John's ruling 2026-12-22): a form ses-load-now? loads whose value may wait for its
+;; first read — `(def name init)`, init a call that computes. Clojure runs it at load; the library mint runs it when
+;; something at compile time first reads the name, and never when nothing does: instaparse.abnf's abnf-parser parses a whole
+;; grammar, and no macro reads it. Run at once, as before: a literal, a cell or a collection built by its constructor
+;; (ses-def-cell-head?), a def whose init calls a fn named with a final `!` (its effect is what a macro may read, not the
+;; value) or derefs a cell (its value is the cell's at this point of the load), a def of a language namespace, a name led by `_` (a def for its effect), and a ^:dynamic or ^:macro name (its Var's metadata is read, not its value).
+(defn ses-bang? [x]
+  (if (reader-symbol? x)
+    (let [n (reader-symbol-name x) k (count n)] (or (= n "deref") (and (> k 1) (= (subs n (- k 1) k) "!"))))
+    (if (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)]
+        (loop [i 0] (if (< i n) (if (ses-bang? (form-nth x i)) true (recur (+ i 1))) false)))
+      false)))
+(defn ses-meta-key? [mf k]
+  (if (or (form-map? mf) (form-list? mf))
+    (let [n (form-count mf)]
+      (loop [i 0]
+        (if (< i n)
+          (let [e (form-nth mf i)]
+            (if (if (reader-keyword? e) (= (.-name e) k) (ses-meta-key? e k)) true (recur (+ i 1))))
+          false)))
+    (if (reader-keyword? mf) (= (.-name mf) k) false)))
+(defn ses-hold? [form ns]
+  (if (and (not @ses-saw-defmacro) (form-list? form) (> (form-count form) 2) (reader-symbol? (form-nth form 0))
+           (= (reader-symbol-name (form-nth form 0)) "def") (reader-symbol? (form-nth form 1)))
+    (let [nm (form-nth form 1)
+          mf (reader-symbol-meta-form nm)
+          init (form-nth form (- (form-count form) 1))]
+      (cond
+        (not (user-def-meta? ns)) false
+        (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0)))) false
+        (ses-def-cell-head? (reader-symbol-name (form-nth init 0))) false
+        (string-starts-with? (reader-symbol-name nm) "_") false
+        (ses-bang? init) false
+        (or (ses-meta-key? mf "dynamic") (ses-meta-key? mf "macro")) false
+        :else true))
+    false))
+;; the held def's Var, interned in its namespace with no root: resolve finds it, and its first deref runs the init
+(defn ses-hold! [nm] (do (vs.core/prog-h-def-var! (vs.core/rt-var-named nm)) nil))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
 ;; Clojure macroexpands a top-level form — its head, to the fixpoint — and a `(do …)` is then not one form but its forms:
 ;; each is expanded, compiled and RUN before the next is looked at. That, and nothing about macros, is why a macro may
@@ -27289,10 +27478,19 @@
 ;; through ~fields, a with-meta the macro attaches, a defn name's ^:private. MEASURED before (EVE-IN-LANDING-PLAN E1,
 ;; specs/macro/sem/meta1.vs: 4 of its 5 rows wrong): every mark dropped by pr-str, so a macro-built deftype's mutable
 ;; field was immutable and its set! lost
+;; THE SERVICE ARM'S MINTER (core.vs prog-h-name-var, K6): in a compiler that loaded a user macro — THE SESSION, whose dev
+;; image's chain carries the service arm — the var of the qualified name qn derefs to the loaded reader's fn value by
+;; name, clo1(qn, qn), which the service arm applies through `DIRECT/redef-<k>`; a var whose deref is nil keeps
+;; rt-var-of's (rt-var-of-fnv sets MAYBE-FN). The mint lives here, in the compiler, so the core's walk meets no clo-new of
+;; a computed name (core.vs THE MINT STAYS THE COMPILER'S).
+(defn mx-name-var [qn]
+  (let [v (vs.core/rt-var-of qn)]
+    (if (vs.core/rt-nil? (vs.core/rt-var-get v)) v (vs.core/rt-var-of-fnv qn (vs.core/rt-clo-mk1 qn qn)))))
 (defn mx-call-loaded [f form env]
   (let [n (form-count form)
         args (loop [i 1 v [(vs.core/prog-h-misc-form-val form) (vs.core/prog-h-misc-form-val env)]]
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
+        _ (vs.core/prog-h-svc-arm! mx-name-var)   ;; THE SERVICE ARM'S MINTER (core.vs prog-h-name-var): this process is THE SESSION
         r (vs.core/prog--apply--2 f args)
         acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
     ;; the read placed the forms at their places in the printed text, not the source: unplaced (rt-loc-unplace), so the
@@ -27492,6 +27690,9 @@
 (defn sq-qualify [n ns]                           ;; an unqualified name, as Compiler.resolveSymbol resolves it
   (cond
     (vs.analyzer-scope/nsc-defs-has? ns n) (vs.reader-host/sym n (vs.analyzer-scope/nsc-name ns))
+    ;; a cohost.core refer (the default core's surface) qualifies as Clojure spells it, clojure.core/<n>, which
+    ;; surface-core-target reads back as the same var
+    (= (vs.analyzer-scope/nsc-resolve-refer-var ns n) (str "cohost.core/" n)) (vs.reader-host/sym n "clojure.core")
     (not (nil? (vs.analyzer-scope/nsc-resolve-refer ns n))) (sq-split-qualified (vs.analyzer-scope/nsc-resolve-refer ns n))
     (and (sq-core? n) (vs.analyzer-scope/nsc-core-referred? ns n)) (vs.reader-host/sym n "clojure.core")
     :else (let [cls (java-class-symbol ns n)]

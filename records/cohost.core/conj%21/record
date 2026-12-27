@@ -1,0 +1,43 @@
+vs-record 1
+name cohost.core/conj!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f73c7f2542616bb99725bc81bb5756e980630ec123607f46acbae1648d0022a5 344
+module meta meta.wasm sha256:1ec127df27e48ca89165c5b8afa8292023d4c029f3f0aa7c641bfcd9a133353a 1034 kind=0
+module fn fn.wasm sha256:5b7ba754dd83fe9b09ba5e49de6b98e699b783fe82a2eae0c1d2b45f2584c11c 496 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:e0ca2d6a7e15d304f01da8aa71749b822fd0f06510995c708ed63dfa2acd27e6 602 kind=1 arity=66
+leaf meta 0 "cohost.core/conj!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conj!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Adds x to the transient collection, and return coll. The 'addition'\x0a  may happen at different 'places' depending on the concrete type."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.1"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$asTransient"
+leaf fn 1 "lookup-value"
+leaf fn.2 0 "cohost.core/dot$conj"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "cohost.core/cast$clojure_lang_ITransientCollection"
+inline cohost.core/transient
+type 1 [:all [t0 t1 t2] [] [:fn [[] :none] [[t0] t0] [[:nil t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/conj!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

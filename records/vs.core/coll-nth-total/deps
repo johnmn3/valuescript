@@ -3,8 +3,6 @@
 >=
 aget
 alength
-ex-info
-hash-map
 js/Array.isArray
 nil?
 ref-instance?
@@ -12,6 +10,7 @@ type-byte
 vs.core/-c2-nth3
 vs.core/__vs-strConcat
 vs.core/coll-hex-byte
+vs.core/coll-nth-index-error
 vs.core/coll-nth-oob
 vs.core/consish?
 vs.core/js-typeof
@@ -19,6 +18,7 @@ vs.core/line-view-nth
 vs.core/line-view-nth-d
 vs.core/line-view?
 vs.core/nth-carrier
+vs.core/prog-h-throwable
 vs.core/rt-nan?
 vs.core/rt-trunc
 vs.macros/defn-core

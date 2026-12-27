@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.memory/t-swap-root!
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:74196efa0a97e71bdc389280b0ac8eb8f2fd8050c1b328c5c1e194d7507fb9bc 102
+module meta meta.wasm sha256:4d4c27b83ed13b18ea6e1e90bfdd45bee4ee52a18e3923e88e45eabece3a0d5b 827 kind=0
+module fn fn.wasm sha256:dbad15df2bb374cd61fd4be2f5ef77115f76e79d22831c29e86a4e456dfc9c7e 1334 kind=1 arity=67 rest=1
+leaf meta 0 "cohost.memory/t-swap-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.memory"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01t-swap-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01args"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:memory/state"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:sealed"
+leaf fn 5 "Transient used after persistent! call"
+leaf fn 6 "\x02:type"
+leaf fn 7 "\x02:cohost.memory/transient-sealed"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:memory/scope"
+leaf fn 12 "\x02:closed"
+leaf fn 13 "Transient used outside its scope"
+leaf fn 14 "\x02:cohost.memory/transient-scope-closed"
+leaf fn 15 "swap!"
+leaf fn 16 "lookup-value"
+leaf fn 17 "update"
+leaf fn 18 "\x02:root"
+leaf fn 19 "apply"
+inline cohost.memory/t-check!
+inline cohost.memory/t-state
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :memory/scope] [:atom t3]] [:Get t0 [:key :memory/state] [:atom t5]] [:Get t3 [:key :closed] t4] [:Get t5 [:key :sealed] t6]] [:fn [[t0 t1 & t2] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.memory/t-swap-root!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,12 @@
+-
+=
+assoc
+count
+get
+java.util.PriorityQueue/-sift-down
+java.util.PriorityQueue/-sift-up
+java.util.PriorityQueue/-stays-down?
+nth
+pop
+vs.core/prog-h-state-swap-plain2
+vs.macros/defn-core

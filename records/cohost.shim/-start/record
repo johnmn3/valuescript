@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.shim/-start
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4448ce4c2497c673ab0e008fa383475aa88000de6742c895da7ae57874dc50c6 137
+module meta meta.wasm sha256:0429e220603730539c6070371629bef8ee217f9bd471b223f75924756ad9870d 486 kind=0
+module fn fn.wasm sha256:9fc6f11bf7a75f556225ef37ae44860fe7f1b8263672dca8569ae9e1163868f3 1213 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:55fd240c040f8745931a93e52947e7bff7ca2005cc45eb87e16e5347e767d3ba 480 kind=1 arity=66
+leaf meta 0 "cohost.shim/-start"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/thread"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "cohost.thread/start-thread!"
+leaf fn 7 "\x02:state"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:m"
+leaf fn 10 "\x01java.lang.IllegalStateException"
+leaf fn 11 "No match found"
+leaf fn 12 "cohost.adapter/ex*"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/rt-nth-door"
+leaf fn 15 "vs.core/prog--nth--2"
+leaf fn.1 0 "cohost.shim/m-span"
+inline cohost.shim/m-match
+inline cohost.thread/thread-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Get t0 [:key :bell] t6] [:Get t0 [:key :cohost/kind] t7] [:Get t0 [:key :handle] t8] [:Get t0 [:key :runnable] [:fn [[] t9]]] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :state] [:atom t2]] [:Get t1 [:key :re] t11] [:Get t1 [:key :state] [:atom t4]] [:Get t2 [:key :m] [:or :nil t3]] [:Get t4 [:key :m] [:or :nil t5]] [:Seqable t5 t12]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]] [[t1 :string] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-start" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

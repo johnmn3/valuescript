@@ -1,0 +1,42 @@
+vs-record 1
+name clo-06c81e288c8fa4b9
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 8288
+module clo-06c81e288c8fa4b9 clo-06c81e288c8fa4b9.wasm sha256:dcb4df211a98a507d250cc3177f31fc45c7ab89af18cbca68e321812df6a0185 9527 kind=1 cid=clo-06c81e288c8fa4b9 capc=2 argc=1 arity=67
+leaf clo-06c81e288c8fa4b9 0 "cohost.shim/dec-digits"
+leaf clo-06c81e288c8fa4b9 1 "nth"
+leaf clo-06c81e288c8fa4b9 2 "vs.core/rt-count-raw"
+leaf clo-06c81e288c8fa4b9 3 "vs.core/char-count"
+leaf clo-06c81e288c8fa4b9 4 "vs.core/rt-vec-lit"
+leaf clo-06c81e288c8fa4b9 5 ""
+leaf clo-06c81e288c8fa4b9 6 "vs.core/rt-lng-bits"
+leaf clo-06c81e288c8fa4b9 7 "vs.core/rt-nth-door"
+leaf clo-06c81e288c8fa4b9 8 "vs.core/prog--nth--2"
+leaf clo-06c81e288c8fa4b9 9 "cohost.shim/h-char-code"
+leaf clo-06c81e288c8fa4b9 10 "lookup-value"
+leaf clo-06c81e288c8fa4b9 11 "vs.core/num-sub"
+leaf clo-06c81e288c8fa4b9 12 "vs.core/num-lt"
+leaf clo-06c81e288c8fa4b9 13 "vs.core/rt-text-subs3"
+leaf clo-06c81e288c8fa4b9 14 "1"
+leaf clo-06c81e288c8fa4b9 15 "vs.core/rt-str2-door"
+leaf clo-06c81e288c8fa4b9 16 "vs.core/prog--str--2"
+leaf clo-06c81e288c8fa4b9 17 "vs.core/num-equals"
+leaf clo-06c81e288c8fa4b9 18 "0"
+leaf clo-06c81e288c8fa4b9 19 "vs.core/num-inc"
+leaf clo-06c81e288c8fa4b9 20 "str"
+leaf clo-06c81e288c8fa4b9 21 "vs.core/num-ge"
+leaf clo-06c81e288c8fa4b9 22 "vs.core/num-le"
+leaf clo-06c81e288c8fa4b9 23 "repeat"
+leaf clo-06c81e288c8fa4b9 24 "apply"
+leaf clo-06c81e288c8fa4b9 25 "vs.core/num-gt"
+leaf clo-06c81e288c8fa4b9 26 "vs.core/rt-text-subs2"
+leaf clo-06c81e288c8fa4b9 27 "."
+leaf clo-06c81e288c8fa4b9 28 "cohost.shim/e-parts"
+leaf clo-06c81e288c8fa4b9 29 "e"
+leaf clo-06c81e288c8fa4b9 30 "vs.core/num-neg?"
+leaf clo-06c81e288c8fa4b9 31 "-"
+leaf clo-06c81e288c8fa4b9 32 "+"
+leaf clo-06c81e288c8fa4b9 33 "vs.core/num-zero?"
+leaf clo-06c81e288c8fa4b9 34 "vs.core/num-dec"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

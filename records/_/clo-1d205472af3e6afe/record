@@ -1,0 +1,12 @@
+vs-record 1
+name clo-1d205472af3e6afe
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:44e67a3bb1158baf2bbf39563123db8a63337905959e24b54bfa6fe407c1b607 4262
+module clo-1d205472af3e6afe clo-1d205472af3e6afe.wasm sha256:3f4a7733820bc7bfd8196a6b859452558b95c63c39a394ac284c0ce34ca936cf 741 kind=1 cid=clo-1d205472af3e6afe capc=1 argc=1 arity=66
+leaf clo-1d205472af3e6afe 0 "cohost.core/is$clojure_lang_IDeref"
+leaf clo-1d205472af3e6afe 1 "lookup-value"
+leaf clo-1d205472af3e6afe 2 "cohost.core/dot$deref"
+leaf clo-1d205472af3e6afe 3 "cohost.core/dot$get"
+leaf clo-1d205472af3e6afe 4 "cohost.core/apply"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

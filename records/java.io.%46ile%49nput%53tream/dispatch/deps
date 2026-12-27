@@ -1,0 +1,6 @@
+apply
+get
+java.io.FileInputStream/-stream-methods
+java.io.FileInputStream/-whole-methods
+java.io.FileInputStream/streamed?
+vs.macros/defn-core

@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/-startsWith
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:55f79a76feed563afa1d36870fc0acbcc4a31794ac8b1f9547fb900567126c2c 112
+module meta meta.wasm sha256:7b279e82822310c280530fb9b104d8071ed07fcbb7eb376edad51d40a3ef2618 491 kind=0
+module fn fn.wasm sha256:355a2078cf32e6b63a3cf8042336d7651d1075231760f4c7221c140a8d4d5236 1232 kind=1 arity=66
+leaf meta 0 "cohost.shim/-startsWith"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-text-subs3"
+leaf fn 7 "vs.core/num-equals"
+inline cohost.shim/nn
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-startsWith" ["s" "p"] [1 :let "s'1" [2 :call "cohost.shim/nn" [3 :var "s"]] [4 :let "p'1" [5 :call "cohost.shim/nn" [6 :var "p"]] [7 :let "and__0" [8 :any "no-axiom vs.core/num-ge"] [9 :if [10 :var "and__0"] [11 :any "no-axiom vs.core/num-equals"] [12 :var "and__0"]]]]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

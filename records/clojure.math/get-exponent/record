@@ -1,0 +1,28 @@
+vs-record 1
+name clojure.math/get-exponent
+source src/clojure/math.vs
+span sha256:8596519fa68b4c20b8e52a05f569eda1b0862e3313c0d0a00e7279465835728b 50
+module fn fn.wasm sha256:aa5dde1b3a20a050c72ec275109338aeeb48b755215628e6ffb10fea26fd0ada 1464 kind=1 arity=65
+leaf fn 0 "double"
+leaf fn 1 "number?"
+leaf fn 2 "No matching method "
+leaf fn 3 "getExponent"
+leaf fn 4 " found taking "
+leaf fn 5 " args"
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "NaN?"
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.StrictMath/-bexp"
+leaf fn 16 "nth"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple :long :double]"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.math/get-exponent" ["d"] [1 :call "java.lang.Math/getExponent" [2 :any "no-axiom double"]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

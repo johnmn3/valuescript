@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.shim/emit-replacement!
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:84d066c014e9df51a176945d57074f53e30cee5dc8c4d648ddb500824f8ec77c 61
+module meta meta.wasm sha256:0acb2d21f450d3a3b699bb6887a0c71ca1a7da1ed84ff905e5d4ceb70954cbb8 795 kind=0
+module fn fn.wasm sha256:2a54f1a47251381d2607be58f85080c4f6d55314134a766d6c2a52f8c3b61136 729 kind=1 arity=65
+leaf meta 0 "cohost.shim/emit-replacement!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-replacement!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01out"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "cohost.shim/RT-charCast"
+leaf fn 2 "lookup-value"
+leaf fn 3 "str"
+leaf fn 4 "vs.core/rt-conj-door"
+leaf fn 5 "vs.core/prog--conj!--2"
+inline cohost.shim/char-str
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-conj-door"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/emit-replacement!" ["out"] [1 :let "t__tdf1645440933_0" [2 :var "out"] [3 :let "x__tdf1645440933_0" [4 :call "cohost.shim/char-str" [5 :const 65533]] [6 :let "r__tdf1645440933_0" [7 :any "no-axiom vs.core/rt-conj-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :var "r__tdf1645440933_0"] [11 :any "no-axiom vs.core/prog--conj!--2"]]]]]]
+cost none :callee 4
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

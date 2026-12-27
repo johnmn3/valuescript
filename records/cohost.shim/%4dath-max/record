@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.shim/Math-max
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4292ded11dcf6f304b5d5dc6440d34be5f34fbe6977e4ba1690a85496fce477c 213
+module meta meta.wasm sha256:d6275de113c1d2b267f6b320a8f95c7b7e82d28e08468266972e06b723382e60 488 kind=0
+module fn fn.wasm sha256:027828f86fcd981045453ef9a763c0bb4b356df7e436bbdf0c33fbc9c501c513 2635 kind=1 arity=66
+leaf meta 0 "cohost.shim/Math-max"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-nan?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-float?"
+leaf fn 3 "vs.core/num-zero?"
+leaf fn 4 "vs.core/num-double"
+leaf fn 5 "vs.core/num-ge"
+inline cohost.shim/neg-zero?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :div :double t0 t3] [:Join t0 t1 t5] [:Join t0 t7 t2] [:Join t1 t0 t4] [:Join t1 t6 t7] [:Join t4 t5 t6]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Math-max" ["a" "b"] [1 :if [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :var "a"] [6 :if [7 :let "callee__v'1" [8 :any "op var"] [9 :any "op call"]] [10 :var "b"] [11 :if [12 :let "and__0" [13 :any "no-axiom vs.core/num-zero?"] [14 :if [15 :var "and__0"] [16 :let "and__1" [17 :any "no-axiom vs.core/num-zero?"] [18 :if [19 :var "and__1"] [20 :let "and__2" [21 :any "no-axiom vs.core/num-float?"] [22 :if [23 :var "and__2"] [24 :any "no-axiom vs.core/num-float?"] [25 :var "and__2"]]] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :if [29 :call "cohost.shim/neg-zero?" [30 :var "a"]] [31 :var "b"] [32 :var "a"]] [33 :if [34 :any "no-axiom vs.core/num-ge"] [35 :var "a"] [36 :var "b"]]]]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

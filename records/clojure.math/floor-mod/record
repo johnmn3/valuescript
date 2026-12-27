@@ -1,0 +1,24 @@
+vs-record 1
+name clojure.math/floor-mod
+source src/clojure/math.vs
+span sha256:3feed9b917416dd618d5ad66f5e916b47e5455626d58777b9ba46ded6b5c24b8 39
+module fn fn.wasm sha256:63c3e35c65bec84d8d09af7232863fb560d8aeadb155f9f4f69244f1f3774864 1165 kind=1 arity=66
+leaf fn 0 "floorMod"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "/ by zero"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "rem"
+leaf fn 11 "values-not-equal"
+leaf fn 12 "less-than"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 t1 t4] [:Arith :rem t0 t1 t3] [:Join t4 t3 t2]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.math/floor-mod" ["x" "y"] [1 :call "java.lang.Math/floorMod" [2 :var "x"] [3 :var "y"]]]
+cost none :callee 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

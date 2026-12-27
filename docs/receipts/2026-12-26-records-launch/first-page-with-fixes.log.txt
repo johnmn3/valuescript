@@ -1,0 +1,10 @@
+oj1: FIRST PAGE 200 after 14179 ms first page: equal to the JVM's codes: equal list: equal form: equal save: equal list2: equal  vs-mesh: 10978 records installed (10978 from ready objects, 0 built or interpreted) on main 2377.6 ms 
+kj1: FIRST PAGE 200 after 11775 ms first page: equal to the JVM's codes: equal list: equal form: equal save: equal list2: equal  vs-mesh: 10978 records installed (10978 from ready objects, 0 built or interpreted) on main 2152.7 ms 
+sj1: FIRST PAGE 200 after 6702 ms first page: equal to the JVM's codes: equal list: equal form: equal save: equal list2: equal  vs-mesh: 10978 records installed (10976 from ready objects, 2 built or interpreted) on main 2641.8 ms 
+sbj1: FIRST PAGE 200 after 4274 ms first page: equal to the JVM's codes: equal list: equal form: equal save: equal list2: equal  vs-mesh: 10978 records installed (10976 from ready objects, 2 built or interpreted) on main 1732.5 ms 
+JVM: JVM: 200 after 4465 ms, load 1.69 2.36 2.45
+oj2: FIRST PAGE 200 after 12777 ms first page: equal to the JVM's codes: equal list: equal form: equal save: equal list2: equal  vs-mesh: 10978 records installed (10978 from ready objects, 0 built or interpreted) on main 2339.0 ms 
+kj2: FIRST PAGE 200 after 10475 ms first page: equal to the JVM's codes: equal list: equal form: equal save: equal list2: equal  vs-mesh: 10978 records installed (10978 from ready objects, 0 built or interpreted) on main 1801.7 ms 
+sj2: FIRST PAGE 200 after 5715 ms first page: equal to the JVM's codes: equal list: equal form: equal save: equal list2: equal  vs-mesh: 10978 records installed (10976 from ready objects, 2 built or interpreted) on main 2277.1 ms 
+sbj2: FIRST PAGE 200 after 4388 ms first page: equal to the JVM's codes: equal list: equal form: equal save: equal list2: equal  vs-mesh: 10978 records installed (10976 from ready objects, 2 built or interpreted) on main 1751.4 ms 
+JVM: JVM: 200 after 4307 ms, load 1.91 2.33 2.44

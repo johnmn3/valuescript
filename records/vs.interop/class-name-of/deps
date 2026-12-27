@@ -11,7 +11,6 @@ nil?
 number?
 seq?
 set?
-sorted?
 string?
 symbol?
 type
@@ -32,10 +31,12 @@ vs.core/rt-atom-meta-get
 vs.core/rt-bigdec?
 vs.core/rt-cons?
 vs.core/rt-map-entry?
+vs.core/rt-mfn?
 vs.core/rt-nkind
 vs.core/rt-ns?
 vs.core/rt-ratio?
 vs.core/rt-regex?
+vs.core/rt-sorted?
 vs.core/rt-tuple?
 vs.core/rt-var?
 vs.interop/-typed-host?

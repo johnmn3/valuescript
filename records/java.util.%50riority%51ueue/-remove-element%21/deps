@@ -1,0 +1,6 @@
+<
+get
+java.util.AbstractCollection/-index-of
+java.util.PriorityQueue/-remove-at!
+java.util.PriorityQueue/-st
+vs.macros/defn-core

@@ -17,6 +17,7 @@
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.io.File]
+            [java.lang.System]
             [java.net.URL]
             [java.net.URI]
             [java.net.URLEncoder]
@@ -309,10 +310,51 @@
   (let [p (i/invoke (reduce (fn [acc x] (file acc x)) (file f) more) "getParentFile")]
     (if (nil? p) nil (i/invoke p "mkdirs"))))
 
+(declare -slurp)
+
+(defn- -deps-paths
+  "the :paths strings of the deps.edn text t, [\"src\"] when it names none (the Clojure CLI's default)"
+  [t]
+  (let [m (re-find #":paths\s*\[([^\]]*)\]" (or t ""))
+        ps (when m (mapv second (re-seq #"\"([^\"]*)\"" (second m))))]
+    (if (seq ps) ps ["src"])))
+
+(defn- -guest-dirs
+  "the guest paths a host directory d may be read at: d itself (a run that preopens the host's / at /), and d under the
+   working directory pwd with pwd taken off (`vs run` preopens the working directory at /: the run contract)"
+  [pwd d]
+  (let [under (when (and pwd (not= pwd "/") (s/starts-with? d (str pwd "/"))) (subs d (count pwd)))]
+    (if under [d under] [d])))
+
+(defn- -classpath
+  "the program's classpath directories, as the Clojure CLI builds the classpath: the working directory's deps.edn :paths
+   (relative to the working directory, which a run preopens at /), then the library roots the run was given
+   (VS_CLJ_ROOTS, colon-separated), each at the guest paths it may be read at (-guest-dirs)"
+  []
+  (let [pwd (java.lang.System/getenv "PWD")
+        deps (some (fn [d] (when (i/invoke (i/construct "java.io.File" d) "isFile") d))
+                   (if pwd ["/deps.edn" (str pwd "/deps.edn")] ["/deps.edn"]))
+        own (mapcat (fn [p] (if (s/starts-with? p "/") (-guest-dirs pwd p) (cons (str "/" p) (if pwd [(str pwd "/" p)] []))))
+                    (-deps-paths (when deps (-slurp deps nil))))
+        roots (remove (fn [r] (= r "")) (s/split (or (java.lang.System/getenv "VS_CLJ_ROOTS") "") #":"))]
+    (into (vec own) (mapcat (fn [r] (-guest-dirs pwd r)) roots))))
+
 (defn resource
-  "Returns the URL for a named resource — nil: a ValueScript program has no classpath."
-  ([n] nil)
-  ([n loader] nil))
+  "Returns the URL for a named resource: the first classpath directory (-classpath) holding n, as a file: URL; else a
+   resource the compile carried in from a library root (java.net.URL/-carried-url: a jar: URL, as the JVM answers a
+   dependency's resource); nil when neither has it. MEASURED before (2026-12-17, usermanager runs 30 and 31 on
+   cohost.core, natively): selmer.validator's (slurp (io/resource \"selmer-error-template.html\")) stopped the program's
+   load at form 2831 with \"Cannot open <nil> as a Reader.\" — resource answered nil for every name (run 30), and a
+   library root outside the working directory is not readable from the run (run 31); selmer's render-file reads every
+   template through it."
+  ([n] (resource n nil))
+  ([n loader]
+   (let [n (if (s/starts-with? (str n) "/") (subs (str n) 1) (str n))]
+     (or (some (fn [r]
+                 (let [f (i/construct "java.io.File" (str r "/" n))]
+                   (when (i/invoke f "exists") (as-url f))))
+               (-classpath))
+         (java.net.URL/-carried-url n)))))
 
 ;; ── slurp / spit over any source ─────────────────────────────────────────────────────────────────────────
 (defn -slurp

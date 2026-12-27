@@ -1,0 +1,35 @@
+vs-record 1
+name cohost.adapter/shim-members!
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:c06e7774f748423e1ee0f25eb2d21b750cc14f77104b55aceb4817dc5b764503 163
+module meta meta.wasm sha256:70e7e3ca274a5725364c0e594d793d74459f8822474da5e38085b5c3572fd3f6 859 kind=0
+module fn fn.wasm sha256:c22de0a04fafffb6ca73b34c3c4e05efef52f0d05b16c327010b1a447cdc7857 741 kind=1 arity=65
+leaf meta 0 "cohost.adapter/shim-members!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01shim-members!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Hands the host the shim's instance methods by name (optional :shim-members!)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:shim-members!"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/shim-members!" ["m"] [1 :let "when_let__0" [2 :let "c__gdf1941601250_0" [3 :any "no-axiom deref"] [4 :let "r__gdf1941601250_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1941601250_0"]]]] [10 :if [11 :var "when_let__0"] [12 :let "f" [13 :var "when_let__0"] [14 :any "op call"]] [15 :const nil]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

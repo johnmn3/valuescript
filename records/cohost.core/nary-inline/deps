@@ -1,0 +1,12 @@
+clojure.core/concat
+clojure.core/list
+clojure.core/merge
+clojure.core/seq
+cohost.core/*unchecked-math*
+cohost.core/nary-inline
+cohost.core/reduce1
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

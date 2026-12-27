@@ -1,0 +1,373 @@
+/* ── THE PROGRAM'S RECORDS (`--records <run list>`) ───────────────────────────────────────────────────────────────
+ * The module is VS's own part linked for threads (boot.vs THE THREADED IMAGE), the same file for every program; the
+ * program is its stored records, a wasm module a definition, each with a native object of its own that every program with
+ * the same record shares (vs-aot --records). A line of the run list is `objects <shared object>`, or a record in load order:
+ *
+ *   <sha256> <kind> <arity> <captures> <name>
+ *
+ * kind 0 a statement and 2 a value definition (run once, on main); 1 a function, 3 one its program redefines (called through its
+ * Var), 4 and 5 those with a rest parameter; arity its row count (64 + its parameters, | 65536 a rest parameter), a statement's its
+ * form number; captures a closure's, which its parameters include.
+ *
+ * Main answers every import of every record once ($mrec_know), as THE LINK would: a call by name is the program's own function of
+ * that name and count, else VS's own (`fn-fi`), else the record's own `by <n> <name>`, the call through its u.d<n> member as it
+ * was compiled (a name the program redefines, a rest parameter's arguments to pack, a count the function does not take). Then
+ * every thread makes its instance of each record and fills its own table's rows, and main runs the list: a function is published
+ * when its turn comes, a statement run, form-end after each, at-exit last, as a linked program's driver does (boot.vs). */
+typedef struct {
+  uint8_t how;       /* MB_* */
+  uint32_t ix;       /* the image's function, global, table or tag; the record whose $entry it is; the record's own function */
+  void *p;           /* the slot of a text's value; a function nothing supplies: its name */
+} mbind_t;
+enum { MB_MEMORY = 1, MB_SLOT, MB_FUNC, MB_GLOBAL, MB_TABLE, MB_TAG, MB_ENTRY, MB_OWN, MB_NONE };
+typedef struct {
+  const char *name;
+  const module *mod;
+  int kind, arity, caps, entry, row;   /* entry: its $entry's function index */
+  uint32_t same;                       /* the next record of its name, + 1 */
+  mbind_t *bind;                       /* an answer an import */
+} mrec_t;
+/* texts by hash: the image's functions, the records' names, the texts the records hold, the calls by name */
+typedef struct { const char *key; uint32_t next, ix; uint64_t *slot; int how; } mtext_t;
+typedef struct { mtext_t *e; uint32_t n, head[1 << 15]; } mtexts_t;
+static const char *mr_list;
+static mrec_t *mr;
+static int mr_n, mr_rows;
+static vs_inst **mr_inst[MESH_MAXW + 1];
+static mtexts_t mr_image, mr_names, mr_leaves, mr_calls;
+static pthread_barrier_t mr_known;
+static struct { uint32_t rec, at; } *mr_late;   /* the imports that are another record's function: its instance, once all are made */
+static uint32_t mr_nlate;
+
+static uint32_t mtext(mtexts_t *t, const char *key, int make) {   /* its place + 1, or 0 */
+  uint32_t h = strhash(key) & (sizeof t->head / sizeof *t->head - 1);
+  for (uint32_t i = t->head[h]; i; i = t->e[i - 1].next) if (!strcmp(t->e[i - 1].key, key)) return i;
+  if (!make) return 0;
+  if (!(t->n & 1023) && !(t->e = realloc(t->e, sizeof *t->e * (size_t) (t->n + 1024)))) mdie(1, "out of memory", NULL);
+  t->e[t->n] = (mtext_t) {key, t->head[h], 0, NULL, 0};
+  return t->head[h] = ++t->n;
+}
+static mtext_t *mtext_at(mtexts_t *t, const char *key) { uint32_t i = mtext(t, key, 1); return &t->e[i - 1]; }   /* good until the next is made */
+static module *mrec_module(void **so, int nso, const char *sha, const char *name) {
+  char sym[40];
+  snprintf(sym, sizeof sym, "vsmod_describe_%.16s", sha);
+  vsmod_describe_fn f = NULL;
+  for (int i = 0; i < nso && !f; i++) f = (vsmod_describe_fn) dlsym(so[i], sym);
+  if (!f) mdie(1, "a record's native object is not in the run list's", name);
+  module *m = calloc(1, sizeof *m);
+  if (!m) mdie(1, "out of memory", NULL);
+  m->path = name;
+  m->d = f();
+  if (m->d->abi != VSMOD_ABI) mdie(1, "a record's native object is of another module ABI", name);
+  return m;   /* no hash of its exports: they are a handful (mrec_export) */
+}
+static int mrec_export(const module *m, const char *name) {
+  for (uint32_t i = 0; i < m->d->nexports; i++)
+    if (m->d->exports[i].kind == VSMOD_FUNC && !strcmp(m->d->exports[i].name, name)) return (int) m->d->exports[i].index;
+  return -1;
+}
+static int mrec_isfn(const mrec_t *r) { return r->kind != 0 && r->kind != 2; }
+static int mrec_isclosure(const mrec_t *r) { return mrec_isfn(r) && !strncmp(r->name, "clo-", 4); }
+static void mrec_read(void) {
+  FILE *f = fopen(mr_list, "r");
+  char *l = NULL;
+  size_t cap = 0;
+  void **so = NULL;
+  int nso = 0;
+  if (!f) mdie(1, "cannot read the run list", mr_list);
+  while (getline(&l, &cap, f) > 0) {
+    l[strcspn(l, "\n")] = 0;
+    if (!strncmp(l, "objects ", 8)) {
+      so = realloc(so, sizeof *so * (size_t) (nso + 1));
+      if (!so) mdie(1, "out of memory", NULL);
+      if (!(so[nso++] = dlopen(l + 8, RTLD_LAZY | RTLD_LOCAL))) mdie(1, "cannot load the records' native object", dlerror());
+      continue;
+    }
+    mrec_t r = {0};
+    char sha[65];
+    int at = 0;
+    if (sscanf(l, "%64s %d %d %d%n", sha, &r.kind, &r.arity, &r.caps, &at) < 4 || !at || l[at] != ' ') mdie(1, "a line of the run list", l);
+    if (!(mr_n & 1023) && !(mr = realloc(mr, sizeof *mr * (size_t) (mr_n + 1024)))) mdie(1, "out of memory", NULL);
+    r.name = strdup(l + at + 1);
+    r.mod = mrec_module(so, nso, sha, r.name);
+    r.row = -1;
+    if ((r.entry = mrec_export(r.mod, "$entry")) < 0) mdie(1, "a record without its $entry", r.name);
+    mr[mr_n++] = r;
+  }
+  fclose(f);
+  free(l);
+  free(so);
+  for (int i = mr_n; i--;) {   /* from the last: a name's records in the list's order */
+    if (!mr[i].name[0]) continue;
+    mtext_t *t = mtext_at(&mr_names, mr[i].name);
+    mr[i].same = t->ix;
+    t->ix = (uint32_t) i + 1;
+  }
+}
+/* the image's name table (THE LINK's sealed symbol table, rooted at header cell 65508): its functions by name — a runtime function
+ * (kind 3), then a leg (kind 5), then a definition (kind 1) — for what the records and the driver ask of it */
+static void mrec_image_names(void) {
+  static const uint8_t KINDS[] = {3, 5, 1};
+  uint32_t t, n, rows, pool;
+  memcpy(&t, mbase() + 65508, 4);
+  const uint8_t *T = mbase() + t;
+  if (!t || memcmp(T, "VSYM", 4)) mdie(1, "the module holds no name table", m_path);
+  memcpy(&n, T + 16, 4);
+  memcpy(&rows, T + 20, 4);
+  memcpy(&pool, T + 32, 4);
+  for (int k = 0; k < 3; k++)
+    for (uint32_t i = 0; i < n; i++) {
+      const uint8_t *r = T + rows + 24 * i;
+      uint32_t at;
+      uint16_t len;
+      int32_t fi;
+      memcpy(&at, r, 4);
+      memcpy(&len, r + 4, 2);
+      memcpy(&fi, r + 8, 4);
+      const char *key = (const char *) T + pool + at;
+      if (r[6] != KINDS[k] || fi < 0 || (KINDS[k] == 1 && !(len > 16 && !memcmp(key, "vs.core/prog--vs", 16)))) continue;   /* a definition: the driver's hooks */
+      char *own = strndup(key, len);
+      if (mtext(&mr_image, own, 0)) free(own);
+      else mtext_at(&mr_image, own)->ix = (uint32_t) fi;
+    }
+}
+static int mrec_image_fn(const char *name) {
+  const vsmod_export *x = export_find(mmod, name);
+  if (x && x->kind == VSMOD_FUNC) return (int) x->index;
+  uint32_t t = mtext(&mr_image, name, 0);
+  return t ? (int) mr_image.e[t - 1].ix : -1;
+}
+static int32_t mrec_ask(thr_t *th, vs_inst *I, const char *name, int32_t a, int32_t b) {
+  int fi = mrec_image_fn(name);
+  int64_t v[MAXARG] = {a, b};
+  uint64_t out = 0;
+  char *why = NULL;
+  if (fi < 0) mdie(1, "the module has no", name);
+  if (!pcall(th, func_ref(mmod, I, (uint32_t) fi), v, &out, &why)) mdie(1, name, why);
+  return (int32_t) out;
+}
+/* the value of a text a record holds: a closure's is its row (THE LINK's closure ids, boot.vs §5.6b), else the text interned */
+static uint64_t *mrec_leaf(thr_t *th, vs_inst *I, const char *text) {
+  mtext_t *t = mtext_at(&mr_leaves, text);
+  if (t->slot) return t->slot;
+  uint64_t *slot = t->slot = zalloc(1, sizeof *slot);
+  uint32_t c = strncmp(text, "clo-", 4) ? 0 : mtext(&mr_names, text, 0);
+  int32_t v;
+  if (c) v = mr[mr_names.e[c - 1].ix - 1].row;
+  else {
+    size_t len = strlen(text);
+    char *plain = text_plain(text, &len);
+    uint32_t at = (uint32_t) mrec_ask(th, I, "ThreadUnsafeLoadScratch", (int32_t) len, 0);
+    if (at < 65536 || (uint64_t) at + len > msize()) mdie(1, "ThreadUnsafeLoadScratch: out of bounds", text);
+    memcpy(mbase() + at, plain ? plain : text, len);
+    free(plain);
+    v = mrec_ask(th, I, "vs.load.intern", (int32_t) at, (int32_t) len);
+  }
+  slot_set_i32(slot, v);
+  return slot;
+}
+/* whose function is the call "<n> <name>": MB_ENTRY a record's, MB_FUNC the image's, MB_OWN the caller's own `by` */
+static mtext_t mrec_call(thr_t *th, vs_inst *I, const char *key) {
+  mtext_t *c = mtext_at(&mr_calls, key);
+  if (c->how) return *c;
+  char *name;
+  int n = (int) strtol(key, &name, 10);
+  uint32_t own = mtext(&mr_names, ++name, 0);
+  c->how = MB_OWN;
+  if (own) {
+    uint32_t first = mr_names.e[own - 1].ix;
+    for (uint32_t i = first; i; i = mr[i - 1].same) if (mr[i - 1].kind == 2 || mr[i - 1].kind == 3 || mr[i - 1].kind == 4) return *c;
+    for (uint32_t i = first; i; i = mr[i - 1].same)
+      if (mrec_isfn(&mr[i - 1]) && (mr[i - 1].arity & 65535) - 64 == n) { c->how = MB_ENTRY; c->ix = i - 1; break; }
+    return *c;
+  }
+  int32_t fi = mrec_ask(th, I, "fn-fi", slot_i32(mrec_leaf(th, I, name)), n);
+  if (fi >= 0 && fi < 1 << 24) { c->how = MB_FUNC; c->ix = (uint32_t) fi; }   /* above: a rest parameter's place, for the member to pack */
+  return *c;
+}
+static void mrec_know(thr_t *th, vs_inst *I) {
+  mrec_image_names();
+  const vsmod_export *tbl = export_find(mmod, "tbl");
+  if (!tbl || tbl->kind != VSMOD_TABLE) mdie(1, "the module exports no table", m_path);
+  int32_t base = (int32_t) (mmod->d->table_min[tbl->index] / 4);
+  for (int pass = 0; pass < 2; pass++)   /* the closures' rows first: a record holds the row of a closure that comes later */
+    for (int i = 0; i < mr_n; i++) {
+      mrec_t *r = &mr[i];
+      if (!mrec_isfn(r) || r->row >= 0 || (!pass && !mrec_isclosure(r))) continue;
+      r->row = mrec_ask(th, I, "vr-row-alloc", base, 0);
+      if (r->row < base) mdie(1, "no table row for", r->name);
+      if (r->row >= mr_rows) mr_rows = r->row + 1;
+      if (!pass) for (uint32_t j = r->same; j; j = mr[j - 1].same) mr[j - 1].row = r->row;   /* one closure's arities, one row */
+    }
+  for (int i = 0; i < mr_n; i++) {
+    mrec_t *r = &mr[i];
+    const vsmod_desc *d = r->mod->d;
+    r->bind = zalloc(d->nimports, sizeof *r->bind);
+    if (mrec_isfn(r) && !mrec_isclosure(r)) {   /* its name and its count, which its publication reads */
+      mrec_ask(th, I, "vs.load.rowname", 1000000 + i, slot_i32(mrec_leaf(th, I, r->name)));
+      mrec_ask(th, I, "vs.load.rowarity", 1000000 + i, r->arity);
+    }
+    for (uint32_t k = 0; k < d->nimports; k++) {
+      const vsmod_import *im = &d->imports[k];
+      mbind_t *b = &r->bind[k];
+      char full[3100];
+      if (im->kind == VSMOD_GLOBAL && !strcmp(im->module, "l")) { *b = (mbind_t) {MB_SLOT, 0, mrec_leaf(th, I, im->name)}; continue; }
+      if (im->kind == VSMOD_FUNC && !strcmp(im->module, "s")) {
+        mtext_t c = mrec_call(th, I, im->name);
+        uint64_t sig = c.how == MB_ENTRY ? mr[c.ix].mod->d->fsigs[mr[c.ix].entry] : c.how == MB_FUNC ? mmod->d->fsigs[c.ix] : 0;
+        if (sig == vs_sigcode(im->sig)) *b = (mbind_t) {(uint8_t) c.how, c.ix, NULL};
+        else {   /* the call as it was compiled */
+          snprintf(full, sizeof full, "by %s", im->name);
+          int own = mrec_export(r->mod, full);
+          if (own < 0) mdie(1, r->name, im->name);
+          *b = (mbind_t) {MB_OWN, (uint32_t) own, NULL};
+        }
+        if (b->how == MB_ENTRY) {
+          if (!(mr_nlate & 1023) && !(mr_late = realloc(mr_late, sizeof *mr_late * (size_t) (mr_nlate + 1024)))) mdie(1, "out of memory", NULL);
+          mr_late[mr_nlate].rec = (uint32_t) i;
+          mr_late[mr_nlate++].at = k;
+        }
+        continue;
+      }
+      if (im->kind == VSMOD_MEMORY && !strcmp(im->module, "env")) { b->how = MB_MEMORY; continue; }
+      const char *name = im->name;
+      if (strcmp(im->module, "c")) { snprintf(full, sizeof full, "%s.%s", im->module, im->name); name = full; }
+      if (im->kind == VSMOD_FUNC) {
+        int fi = mrec_image_fn(name);
+        if (fi < 0) { *b = (mbind_t) {MB_NONE, 0, strdup(name)}; continue; }
+        if (mmod->d->fsigs[fi] != vs_sigcode(im->sig)) mdie(1, r->name, name);
+        *b = (mbind_t) {MB_FUNC, (uint32_t) fi, NULL};
+        continue;
+      }
+      const vsmod_export *x = export_find(mmod, name);
+      if (!x || x->kind != im->kind) mdie(1, r->name, name);
+      *b = (mbind_t) {im->kind == VSMOD_GLOBAL ? MB_GLOBAL : im->kind == VSMOD_TABLE ? MB_TABLE : MB_TAG, x->index, NULL};
+    }
+  }
+}
+typedef struct { vs_inst *image; const mrec_t *r; } mrec_ctx;
+static int mrec_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
+  const mrec_ctx *c = ctx;
+  const mbind_t *b = &c->r->bind[im - m->d->imports];
+  (void) why;
+  switch (b->how) {
+    case MB_MEMORY: I->memories[kidx] = mshm; return 1;
+    case MB_SLOT: I->gimp[kidx] = b->p; return 1;
+    case MB_FUNC: I->fimp[kidx] = *func_ref(mmod, c->image, b->ix); return 1;
+    case MB_GLOBAL: I->gimp[kidx] = global_slot(mmod, c->image, b->ix); return 1;
+    case MB_TABLE: I->tables[kidx] = c->image->tables[b->ix]; return 1;
+    case MB_TAG: I->tags[kidx] = c->image->tags[b->ix]; return 1;
+    case MB_OWN: I->fimp[kidx] = *func_ref(m, I, b->ix); return 1;
+    case MB_ENTRY: return 1;   /* mrec_install, once every record has its instance */
+    case MB_NONE: {
+      vs_inst *s = zalloc(1, sizeof *s);
+      s->thr = I->thr;
+      s->memory = mshm;
+      s->mem = mbase();
+      s->host = b->p;
+      I->fimp[kidx] = (vs_ref) {vs_sigcode(im->sig), (void *) stub_fn, s};
+      return 1;
+    }
+  }
+  return 0;
+}
+static uint32_t mrec_kidx(const vsmod_desc *d, uint32_t k) {   /* an import's index in its own kind's space */
+  uint32_t n = 0;
+  for (uint32_t j = 0; j < k; j++) n += d->imports[j].kind == d->imports[k].kind;
+  return n;
+}
+/* the program on one thread: an instance of every record, the calls between them, and this thread's table rows */
+static void mrec_install(thr_t *th, vs_inst *image, const char *who) {
+  vs_inst **R = mr_inst[th->tid] = zalloc((size_t) mr_n, sizeof *R);
+  char *why = NULL;
+  int64_t a[MAXARG] = {0};
+  for (int i = 0; i < mr_n; i++) {
+    const module *m = mr[i].mod;
+    mrec_ctx c = {image, &mr[i]};
+    if (!(R[i] = inst_new(m, &th->vt, mrec_bind, &c, &why))) mdie(1, who, why);
+    vs_ref init = {vs_sigcode(":"), (void *) m->d->init, R[i]};
+    if (m->d->init && !pcall(th, &init, a, NULL, &why)) mdie(1, mr[i].name, why);
+  }
+  for (uint32_t i = 0; i < mr_nlate; i++) {
+    const mrec_t *r = &mr[mr_late[i].rec];
+    uint32_t to = r->bind[mr_late[i].at].ix;
+    R[mr_late[i].rec]->fimp[mrec_kidx(r->mod->d, mr_late[i].at)] = *func_ref(mr[to].mod, R[to], (uint32_t) mr[to].entry);
+  }
+  vs_table *t = image->tables[export_find(mmod, "tbl")->index];
+  uint32_t need = 4 * (uint32_t) mr_rows;
+  if (t->size < need && vs_table_grow(image, t, need - t->size, NULL) < 0) mdie(1, who, "the table does not grow to the program's rows");
+  for (int i = 0; i < mr_n; i++) {
+    if (!mrec_isfn(&mr[i])) continue;
+    int argc = (mr[i].arity & 65535) - 64 - mr[i].caps, closure = mrec_isclosure(&mr[i]);
+    for (int k = 0; k < 4; k++) {
+      /* a closure's arities share its row: an entry is the one of that count (4 to 8 arguments come packed, through invoke.d1:
+       * boot.vs $lk_rowfill), and any of them answers a count none has with the arity error */
+      const vs_ref **e = &t->e[4 * (uint32_t) mr[i].row + (uint32_t) k];
+      if (closure && *e && argc != k && !(k == 1 && argc >= 4 && argc <= 8)) continue;
+      char nm[12];
+      snprintf(nm, sizeof nm, "invoke.d%d", k);
+      int x = mrec_export(mr[i].mod, nm);
+      if (x >= 0) *e = func_ref(mr[i].mod, R[i], (uint32_t) x);
+    }
+  }
+}
+/* the program run, on main -> as mcall */
+static int mrec_run(thr_t *th, vs_inst *image, char **why, int *code) {
+  int form_end = mrec_image_fn("vs.core/prog--vs--form-end--0"), at_exit = mrec_image_fn("vs.core/prog--vs--at-exit--0");
+  int form = 0, summary = -1;
+  for (int i = 0; i < mr_n + 3; i++) {   /* the records; then the test summary, the exit hook, the thread's release */
+    int64_t a[MAXARG] = {0};
+    const vs_ref *f = NULL;
+    if (i < mr_n) {
+      const mrec_t *r = &mr[i];
+      if (mrec_isfn(r)) {
+        size_t n = strlen(r->name);
+        if (r->arity == 64 && n > 16 && !strcmp(r->name + n - 16, "-vs-test-summary")) summary = i;
+        if (!mrec_isclosure(r)) mrec_ask(th, image, "vr-row-record", 1000000 + i, r->row);
+        continue;
+      }
+      form = r->arity;
+      f = func_ref(r->mod, mr_inst[0][i], (uint32_t) r->entry);
+    } else if (i == mr_n) f = summary < 0 ? NULL : func_ref(mr[summary].mod, mr_inst[0][summary], (uint32_t) mr[summary].entry);
+    else if (i == mr_n + 1) f = at_exit < 0 ? NULL : func_ref(mmod, image, (uint32_t) at_exit);
+    else if (mexported("vs_end")) f = func_ref(mmod, image, export_find(mmod, "vs_end")->index);
+    if (!f) continue;
+    th->host.t.exit_code = 0;
+    if (pcall(th, f, a, NULL, why) && (i >= mr_n || form_end < 0 || pcall(th, func_ref(mmod, image, (uint32_t) form_end), a, NULL, why))) continue;
+    if (!th->host.trapped && *why && !strncmp(*why, "thrown Wasm exception", 21)) {   /* the driver's catch: it reports the throw and exits */
+      int64_t t[MAXARG] = {last_exn_word, form};
+      free(*why);
+      *why = NULL;
+      th->host.t.exit_code = 0;
+      if (pcall(th, func_ref(mmod, image, export_find(mmod, "vs_trip")->index), t, NULL, why)) { *code = 1; return 2; }
+    }
+    if (th->host.trapped) return 1;
+    if (*why && !strncmp(*why, "thrown Wasm exception", 21)) return 3;
+    *code = th->host.t.exit_code;
+    return 2;
+  }
+  return 0;
+}
+static int mrec_main(thr_t *th, vs_inst *image, char **why, int *code) {
+  long long t0 = now_ns();
+  if (!mexported("vs_trip")) mdie(1, "not a module that runs records (no vs_trip)", m_path);
+  free(*why);
+  *why = NULL;
+  mrec_know(th, image);
+  long long t1 = now_ns();
+  pthread_barrier_wait(&mr_known);
+  mrec_install(th, image, "main: the program's records");
+  if (getenv("VS_MESH_STATS")) {
+    int n[MB_NONE + 1] = {0};
+    for (uint32_t i = 0; i < mr_calls.n; i++) n[mr_calls.e[i].how]++;
+    fprintf(stderr, "vs-embed-native mesh: %d records, %u texts, calls by name: %d the program's, %d VS's own, %d as compiled; known in %.1f ms, installed in %.1f ms\n",
+            mr_n, mr_leaves.n, n[MB_ENTRY], n[MB_FUNC], n[MB_OWN], (t1 - t0) / 1e6, (now_ns() - t1) / 1e6);
+  }
+#ifdef MREC_DEBUG
+  for (uint32_t i = 0; i < mr_calls.n; i++) fprintf(stderr, "CALL %d %u %s\n", mr_calls.e[i].how, mr_calls.e[i].ix, mr_calls.e[i].key);
+  for (int i = 0; i < 9; i++) { char q[8]; snprintf(q, 8, "u.d%d", i); fprintf(stderr, "FN %s %d\n", q, mrec_image_fn(q)); }
+  fprintf(stderr, "FN fn-fi %d\n", mrec_image_fn("fn-fi"));
+  fprintf(stderr, "ASK merge/2 %d\n", mrec_ask(th, image, "fn-fi", slot_i32(mrec_leaf(th, image, "cohost.core/merge")), 2));
+#endif
+  return mrec_run(th, image, why, code);
+}

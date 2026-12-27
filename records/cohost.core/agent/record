@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/agent
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ee5415372ec14b83714696e913cfa5cd22bed59a958280255c30678f973208b5 30
+module value value.wasm sha256:46bd983edb5da8ad2cb0a4dcc720712c6fb006926a0c619c0260dfa9db5680a8 486 kind=2
+module meta meta.wasm sha256:03712528d5f8aa0f9eabd9cae5e87b4600133dc231869be2e6c145554e8c347e 482 kind=0
+leaf value 0 "cohost.core/agent"
+leaf value 1 "agent"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/agent"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:all [t0] [] [:fn [[t0] [:atom t0]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/agent" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,50 @@
+vs-record 1
+name cohost.shim/ste->vec
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:3b38b62a8e0335bd18a20a3b6420933d8456436b1743ca8365b48e043f094732 138
+module meta meta.wasm sha256:8d3f6b2f6e9a1c94d0f03affe9c9b6e99b6ae0512a9d2d8db6339b8e1154f8c3 779 kind=0
+module fn fn.wasm sha256:0262c2057c023a7c940eaf305f1c61620f267581bb86c25c4c914103201d06f2 1966 kind=1 arity=65
+leaf meta 0 "cohost.shim/ste->vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ste->vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01frame"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "str"
+leaf fn 4 "cohost.shim/h-index-of"
+leaf fn 5 "lookup-value"
+leaf fn 6 "$"
+leaf fn 7 "vs.core/num-neg?"
+leaf fn 8 "vs.core/rt-text-subs3"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "cohost."
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "cohost.shim/stock-lib-names"
+leaf fn 14 "vs.core/rt-text-subs2"
+leaf fn 15 "contains?"
+leaf fn 16 "clojure."
+leaf fn 17 ""
+leaf fn 18 "symbol"
+leaf fn 19 "identity"
+leaf fn 20 "vs.core/rt-vec-lit"
+inline cohost.shim/display-class-name
+type 1 [:all [t0] [] [:fn [[t0] [:tuple :symbol :symbol [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/ste->vec" ["frame"] [1 :any "vector-items"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

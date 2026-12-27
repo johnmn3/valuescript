@@ -1,0 +1,8 @@
+>=
+clojure.core/get
+inc
+java.net.URI/one-of?
+vs.core/rt-map?
+vs.interop/invoke
+vs.macros/cond-core
+vs.macros/defn-core

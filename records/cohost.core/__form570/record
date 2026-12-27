@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/__form570
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
+module meta meta.wasm sha256:ddf0295cef2840a80a60cb34cb62683129918559c96556b00ed18c00ca911c8b 1258 kind=0
+leaf meta 0 "cohost.core/for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01seq-exprs"
+leaf meta 10 "\x01body-expr"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "List comprehension. Takes a vector of one or more\x0a   binding-form/collection-expr pairs, each followed by zero or more\x0a   modifiers, and yields a lazy sequence of evaluations of expr.\x0a   Collections are iterated in a nested fashion, rightmost fastest,\x0a   and nested coll-exprs can refer to bindings created in prior\x0a   binding-forms.  Supported modifiers are: :let [binding-form expr ...],\x0a   :while test, :when test.\x0a\x0a  (take 100 (for [x (range 100000000) y (range 1000000) :while (< y x)] [x y]))"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline cohost.core/meta
+inline cohost.core/second
+inline cohost.core/vector?
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

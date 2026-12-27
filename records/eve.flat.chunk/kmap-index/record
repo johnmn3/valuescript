@@ -3,7 +3,7 @@ name eve.flat.chunk/kmap-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1d04b3fed39228c6098837f2415fb3c92df3a1837e4da7068f4aa5615dba39b4 688
 module meta meta.wasm sha256:09bbcdc682daf5d61ec2328d6809ad302c116b6659572d9f8e52158fe65b8c08 1141 kind=0
-module fn fn.wasm sha256:f62732195cce970e27345e24b10e5704b4b6d0acb7263f497c3be53b7675f689 6501 kind=1 arity=68
+module fn fn.wasm sha256:54e67675af090dab7b3f2174cc8e329f7bcebbb953fc88daa1efbff963f38796 6580 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/kmap-index"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/kmap-index" ["ctx" "ko" "n" "k"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

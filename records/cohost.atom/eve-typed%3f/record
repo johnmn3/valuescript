@@ -1,0 +1,37 @@
+vs-record 1
+name cohost.atom/eve-typed?
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:a0b776eeed4f7eb80bef00e91640d6a7b942be1edf47fca4e60e6665dcffa21e 295
+module meta meta.wasm sha256:55f910c437456a2fe0875de70e990d4aa2c9e51bc3d37e554d74de592f059781 983 kind=0
+module fn fn.wasm sha256:7ae24c6e38c73b17c304be555f7e82db0bfbc7309747e86804a42e760fab2875 844 kind=1 arity=65
+leaf meta 0 "cohost.atom/eve-typed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-typed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An Eve value itself (an EveVector and kin), as opposed to\x0a   host data Eve can serialize. Asked of the seat hosting: the\x0a   portable layer does not name Eve's types."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/factory"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:eve-value?"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "boolean"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "boolean"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/eve-typed?" ["v"] [1 :any "no-axiom boolean"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

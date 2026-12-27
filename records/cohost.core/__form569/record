@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/__form569
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:687e91f9e785e45a84c2202a9062cfad403c3be3666decd8ad13a8a9dd1b6547 511
+module meta meta.wasm sha256:fa3aa06ea808e355a692c84f7ef819ccb9fda5414e83a7503cc838417852df45 982 kind=0
+leaf meta 0 "cohost.core/lazy-cat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-cat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01colls"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Expands to code which yields a lazy sequence of the concatenation\x0a  of the supplied colls.  Each coll expr is not evaluated until it is\x0a  needed. \x0a\x0a  (lazy-cat xs ys zs) === (concat (lazy-seq xs) (lazy-seq ys) (lazy-seq zs))"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

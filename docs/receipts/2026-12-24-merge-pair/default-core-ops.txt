@@ -1,0 +1,58 @@
+# pair 7f39dc69ba6be0c3, 2026-12-23 ET: ns a call, VS_CORE=vs then the default (cohost) core; wasmtime 45.0.1, both beside the re-stamp's sessions (load about 4): read the ratios
+mod 6 ns	mod 4068 ns
+quot 123 ns	quot 1418 ns
+abs 63 ns	abs 467 ns
+nth-vec 118 ns	nth-vec 492 ns
+str5 2081 ns	str5 2999 ns
+str1 826 ns	str1 1862 ns
+index-of 294 ns	index-of 612 ns
+subs2 896 ns	subs2 2008 ns
+subs1 1067 ns	subs1 2120 ns
+parse-long 121 ns	parse-long 13423 ns
+first-str 506 ns	first-str 1853 ns
+=char 90 ns	=char 3018 ns
+conj! 395412 ns	conj! 645275 ns
+assoc! 686610 ns	assoc! 914096 ns
+get-trans 2257 ns	get-trans 6390 ns
+min 122 ns	min 1702 ns
+max 122 ns	max 1647 ns
++ 109 ns	+ 543 ns
+vec4 2950 ns	vec4 2234 ns
+destr 381 ns	destr 2606 ns
+map1000 4244384 ns	map1000 3783085 ns
+mapv-red 60216 ns	mapv-red 71503 ns
+reduce-vec 14881 ns	reduce-vec 28280 ns
+deref 599 ns	deref 5369 ns
+## the program
+(ns ops (:require [clojure.string :as str]))
+(defmacro t [label n e] `(let [t0# (System/nanoTime)] (loop [i# 0 a# nil] (if (< i# ~n) (recur (inc i#) ~e) a#)) (println ~label (quot (- (System/nanoTime) t0#) ~n) "ns")))
+(def stations (mapv #(str "Station" %) (range 128)))
+(def line "Station77;-12.5")
+(def k 7)
+(def tm (atom (transient {"a" [1 2 3 4]})))
+(def s4 [1 2 3 4])
+(t "mod" 20000 (mod 2147480000 1200))
+(t "quot" 20000 (quot 2147480000 10))
+(t "abs" 20000 (abs -5))
+(t "nth-vec" 20000 (nth stations 77))
+(t "str5" 5000 (str "Station77" ";" -12 "." 5))
+(t "str1" 5000 (str 12))
+(t "index-of" 20000 (str/index-of line ";"))
+(t "subs2" 20000 (subs line 0 9))
+(t "subs1" 20000 (subs line 10))
+(t "parse-long" 20000 (parse-long "125"))
+(t "first-str" 20000 (first line))
+(t "=char" 20000 (= \a \-))
+(t "conj!" 20 (loop [i 0 a (transient [])] (if (< i 1000) (recur (inc i) (conj! a i)) (persistent! a))))
+(t "assoc!" 20 (loop [i 0 a (transient {})] (if (< i 1000) (recur (inc i) (assoc! a "k" s4)) (persistent! a))))
+(t "get-trans" 20000 (get @tm "a"))
+(t "min" 20000 (min 4 k))
+(t "max" 20000 (max 4 k))
+(t "+" 20000 (+ 4 k))
+(t "vec4" 20000 [k k k k])
+(t "destr" 20000 (let [[a b] s4] b))
+(t "map1000" 20 (count (doall (map inc (range 1000)))))
+(def xs (vec (range 1000)))
+(t "mapv-red" 20 (reduce + 0 (map inc xs)))
+(t "reduce-vec" 20 (reduce + 0 xs))
+(t "deref" 20000 @tm)

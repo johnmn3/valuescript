@@ -1,0 +1,6 @@
+{:paths ["src"]
+ :deps {x/b {:local/root "../lib-b" :exclusions [org.clojure/clojure]}}
+ :aliases {:dev {:extra-paths ["dev"] :ns-default app.core :ns-aliases {o app.other}}
+           :run {:exec-fn app.core/go :exec-args {:a 1 :m {:k 2}}}
+           :old {:override-deps {x/c {:local/root "../lib-c/old"}}}
+           :main {:main-opts ["-m" "app.core"]}}}

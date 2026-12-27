@@ -1,0 +1,27 @@
+vs-record 1
+name clo-46bf0deff14ee9c7
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-46bf0deff14ee9c7 clo-46bf0deff14ee9c7.wasm sha256:46a1c0cfa89de7ddf296016cc444ece73f3c318a6af818a197ccfcac38103d57 949 kind=1 cid=clo-46bf0deff14ee9c7 capc=0 argc=2 arity=66
+leaf clo-46bf0deff14ee9c7 0 "\x02:state"
+leaf clo-46bf0deff14ee9c7 1 "get"
+leaf clo-46bf0deff14ee9c7 2 "deref"
+leaf clo-46bf0deff14ee9c7 3 "\x02:pattern"
+leaf clo-46bf0deff14ee9c7 4 "str"
+leaf clo-46bf0deff14ee9c7 5 "\x02:input"
+leaf clo-46bf0deff14ee9c7 6 "\x02:from"
+leaf clo-46bf0deff14ee9c7 7 "\x02:to"
+leaf clo-46bf0deff14ee9c7 8 "count"
+leaf clo-46bf0deff14ee9c7 9 "\x02:walk"
+leaf clo-46bf0deff14ee9c7 10 "\x02:next"
+leaf clo-46bf0deff14ee9c7 11 "\x02:cur"
+leaf clo-46bf0deff14ee9c7 12 "\x02:append"
+leaf clo-46bf0deff14ee9c7 13 "\x02:hit"
+leaf clo-46bf0deff14ee9c7 14 "\x02:transparent"
+leaf clo-46bf0deff14ee9c7 15 "\x02:anchoring"
+leaf clo-46bf0deff14ee9c7 16 "vs.core/rt-ds-lit"
+leaf clo-46bf0deff14ee9c7 17 "vs.core/rt-ds-put"
+leaf clo-46bf0deff14ee9c7 18 "vs.core/rt-kvmap-ds"
+leaf clo-46bf0deff14ee9c7 19 "reset!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

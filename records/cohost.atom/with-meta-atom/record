@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.atom/with-meta-atom
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:3d73428a560404cf6683447de552f8a99fa6db5d15ac95d851e0364df8c0e678 65
+module meta meta.wasm sha256:9e957890813d0f21331a4280c76ab3610488f202c613122f4a6bde87e755b978 740 kind=0
+module fn fn.wasm sha256:83beae732a664959b88e64015fd4b544c419057d8113b8c2e062edd4becf74b5 505 kind=1 arity=66
+leaf meta 0 "cohost.atom/with-meta-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-meta-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.atom/apply-meta!"
+leaf fn 1 "with-meta"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Assoc t2 [:key :gate] :keyword t2] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t17]] [:Get t0 [:key :state] [:atom t20]] [:Get t0 [:key :state] [:atom t2]] [:Get t0 [:key :state] [:atom t7]] [:Get t13 [:key :gate] t14] [:Get t17 [:key :kind] t18] [:Get t17 [:key :meta] t3] [:Get t2 [:key :gate] t15] [:Get t2 [:key :readers] t21] [:Get t20 [:key :meta] t5] [:Get t3 :keyword t4] [:Get t5 [:key :eve/conveys] t6] [:Get t7 [:key :eve] t8] [:Get t7 [:key :frame] [:or :nil t11]] [:Get t7 [:key :kind] t19] [:Get t9 [:key :eve] [:atom t10]] [:Get t9 [:key :fresh] [:or :nil t12]] [:Get t9 [:key :gate] t16] [:Get t9 [:key :root] t22] [:Get t9 [:key :validator] [:or :nil t23]] [:Join [:or :nil t1] :keyword t29] [:Join t12 :boolean t24] [:Join t13 t28 t9] [:Join t18 :keyword t26] [:Join t19 :keyword t27] [:Join t2 :keyword t25] [:Join t22 t10 :nil] [:Join t25 t13 t28]] [:fn [[t0 [:map :keyword t1]] t0]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/with-meta-atom" ["a" "m"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

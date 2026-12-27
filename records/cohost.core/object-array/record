@@ -1,0 +1,55 @@
+vs-record 1
+name cohost.core/object-array
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3b04b68bf0e9dbc455bf13f687174ed2e5072fd3e88ae038641ccb9e051523b1 308
+module meta meta.wasm sha256:ee40dc27cca3a467c077503ba8a4211a7ddbbedbc2ddd48a669309524be631f9 1001 kind=0
+module fn fn.wasm sha256:8c319bdd8e4514b8f14c18635c90b5509276a147b09becac9baf6cc6f68e5b62 2437 kind=1 arity=65
+leaf meta 0 "cohost.core/object-array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01object-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01size-or-seq"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Creates an array of objects"
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-1324d74f65fec3c0"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.2"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "repeat"
+leaf fn 2 "cohost.adapter/installed"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:to-array"
+leaf fn 6 "\x02:cohost.adapter/absent"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--3"
+leaf fn 9 "identical?"
+leaf fn 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "contains?"
+leaf fn 15 "cohost: adapter provides no "
+leaf fn 16 "vs.core/rt-str2-door"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "\x02:capability"
+inline cohost.shim/RT-object_array
+type 1 [:fn [[:long] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/object-array" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

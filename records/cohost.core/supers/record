@@ -1,0 +1,77 @@
+vs-record 1
+name cohost.core/supers
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:053d9c78d5e7c01c543206b34a3515a025986be4989d1015666560f2dec3db39 234
+module meta meta.wasm sha256:02a45e214a86f26928f8b16defcfc4fa173d3862ba28430f3e058b0b29ae7c63 818 kind=0
+module fn fn.wasm sha256:7987f95e7bd434ed68abc2393434e617f146e543cabbde4b8518b3c2148dc4b7 3453 kind=1 arity=65
+leaf meta 0 "cohost.core/supers"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01supers"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01class"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the immediate and indirect superclasses and interfaces of c, if any"
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/token-ancestors"
+leaf fn 1 "lookup-value"
+leaf fn 2 "symbol?"
+leaf fn 3 "cohost.shim/canon-cache"
+leaf fn 4 "deref"
+leaf fn 5 "cohost.shim/absent"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--3"
+leaf fn 8 "identical?"
+leaf fn 9 "cohost.shim/short-name"
+leaf fn 10 "contains?"
+leaf fn 11 "vs.core/rt-same?"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "cohost.shim/short-name-extra"
+leaf fn 14 "name"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "."
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/rt-nth-door"
+leaf fn 20 "vs.core/prog--nth--2"
+leaf fn 21 "str"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "java.lang."
+leaf fn 24 "vs.core/rt-str2-door"
+leaf fn 25 "vs.core/prog--str--2"
+leaf fn 26 "symbol"
+leaf fn 27 "vs.core/rt-win-open"
+leaf fn 28 "vs.core/rt-win-q1"
+leaf fn 29 "vs.core/rt-win-q2"
+leaf fn 30 "assoc"
+leaf fn 31 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 32 "vs.core/rt-setof-own"
+leaf fn 33 "cohost.core/is$clojure_lang_IPersistentSet"
+leaf fn 34 "cohost.core/dot$withMeta"
+leaf fn 35 "cohost.core/is$clojure_lang_IReduceInit"
+leaf fn 36 "cohost.core/dot$reduce"
+leaf fn 37 "cohost.core/conj!"
+leaf fn 38 "make-fn-value"
+leaf fn 39 "cohost.core/dot$asTransient"
+leaf fn 40 "cohost.core/dot$persistent"
+leaf fn 41 "cohost.core/cast$clojure_lang_ITransientCollection"
+leaf fn 42 "cohost.core/reduce1"
+leaf fn 43 "cohost.core/seq"
+inline cohost.core/not-empty
+inline cohost.core/set
+inline cohost.shim/class-supers
+type 1 [:all [t0 t1] [[:Join t0 :symbol t1]] [:fn [[[:or :nil t0]] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/supers" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

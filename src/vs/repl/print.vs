@@ -90,6 +90,10 @@
             one (fn [x] (walk st len l readably? x))]
         (cond
           ;; a map entry is a [k v] vector here (`key` / `val` are not in the core a program links over)
+          ;; an object of a class (a Date, a UUID, a record: a map with its class under :vs-type) prints as the language
+          ;; prints it. MEASURED before (2026-12-25, 17fd16e38b2, session_test): `#inst "2020-01-02"` printed
+          ;; {:vs-type "java.util.Date", :millis 1577923200000}
+          (and (map? v) (string? (get v :vs-type)) (some? (vs.core/prog-h-pr-object0 v))) (emit! st (vs.core/prog-h-pr-object0 v))
           (map? v) (items! st len "{" ", " "}" v (fn [e] (one (nth e 0)) (emit! st " ") (one (nth e 1))))
           (vector? v) (items! st len "[" " " "]" v one)
           (set? v) (items! st len "#{" " " "}" v one)

@@ -1,0 +1,35 @@
+vs-record 1
+name java.io.ByteArrayInputStream/__form3
+source src/java/io/ByteArrayInputStream.vs
+span sha256:54f0813d91c3c921dc562f10ff4993a13cc7117afb3f6bed59eccc945c08ba39 612
+module meta meta.wasm sha256:e184425b56a8e77bd30d24a1e911ccdd148c034852e7555f2b6577dfc7866aef 1294 kind=0
+leaf meta 0 "java.io.ByteArrayInputStream"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.InputStream"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-f6a8c6f02a5779b8"
+leaf meta 6 "clo-d841f3b29e2aebbb"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "clo-3ef319f67bfac53d"
+leaf meta 11 "java.io.ByteArrayInputStream/-methods"
+leaf meta 12 "markSupported"
+leaf meta 13 "clo-66d4407855536914"
+leaf meta 14 "mark"
+leaf meta 15 "clo-b2eb92f92421fee8"
+leaf meta 16 "reset"
+leaf meta 17 "clo-ff9006f66521b3ec"
+leaf meta 18 "close"
+leaf meta 19 "clo-fbc315dde97e9c86"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.interop/register-class!"
+inline java.io.ByteArrayInputStream/make
+inline java.io.InputStream/-st
+inline java.nio.charset.Charset/-byte-string
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

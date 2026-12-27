@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.shim/catch-all-tokens
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:faf1c552d5f61c727ff4dd5a771d3d5c452a2de384f3512165184a9bf9b32249 78
+module value value.wasm sha256:dadfe83d4087d587eb2de8e0a8e4ff83cd9da4e2de27d60a5d570d9bb0d04c32 556 kind=2
+module meta meta.wasm sha256:9bf2eff36be666cf09b8aefe5b661ed1c23c3aa1b36ea392de6c448e8a5bc8df 694 kind=0
+leaf value 0 "cohost.shim/catch-all-tokens"
+leaf value 1 "\x01java.lang.Throwable"
+leaf value 2 "\x01java.lang.Object"
+leaf value 3 "vs.core/rt-vec-lit"
+leaf value 4 "set"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/catch-all-tokens"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01catch-all-tokens"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:set [:any [:refused "quote"]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/catch-all-tokens" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/fold-hash-int" ["hb"] [1 :call "eve.int32/i32" [2 :call "eve.hamt-util/xor32" [3 :call "eve.hamt-util/xor32" [4 :call "eve.hamt-util/read-u32be" [5 :var "hb"] [6 :const 0]] [7 :call "eve.hamt-util/read-u32be" [8 :var "hb"] [9 :const 4]]] [10 :call "eve.hamt-util/xor32" [11 :call "eve.hamt-util/read-u32be" [12 :var "hb"] [13 :const 8]] [14 :call "eve.hamt-util/read-u32be" [15 :var "hb"] [16 :const 12]]]]]]
 cost none :callee 4
 layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

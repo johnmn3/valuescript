@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.shim/-atLineStart
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f95a1098cab8d914d37365703edde5a6acdae9437c63c2626c530804a28867df 89
+module value value.wasm sha256:383c63f3b666b8cf97ea30a26990cd7b7632de6a9b7cead6af2240442dd2b4ba 678 kind=2
+module meta meta.wasm sha256:734bb3ab0ed7eca5bae88a096d48548344b1d0ea6da2d665feff611567abc62b 489 kind=0
+leaf value 0 "cohost.shim/-atLineStart"
+leaf value 1 "atLineStart"
+leaf value 2 "\x02:cohost.io/pushback-reader"
+leaf value 3 "clo-66d4407855536914"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-atLineStart"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-atLineStart" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

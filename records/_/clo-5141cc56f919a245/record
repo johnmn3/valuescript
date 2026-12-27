@@ -1,0 +1,23 @@
+vs-record 1
+name clo-5141cc56f919a245
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-5141cc56f919a245 clo-5141cc56f919a245.wasm sha256:68d7a20c0d8ba2deb945c751b9bcde15a6da1e0ea0f01cfef47406fc60569d48 957 kind=1 cid=clo-5141cc56f919a245 capc=0 argc=2 arity=66
+leaf clo-5141cc56f919a245 0 "\x02:ctx"
+leaf clo-5141cc56f919a245 1 "vs.core/prog-h-raw-get"
+leaf clo-5141cc56f919a245 2 "\x02:off"
+leaf clo-5141cc56f919a245 3 "\x02:_h"
+leaf clo-5141cc56f919a245 4 "\x02:_d"
+leaf clo-5141cc56f919a245 5 "\x02:tkey"
+leaf clo-5141cc56f919a245 6 "\x02:fp"
+leaf clo-5141cc56f919a245 7 "vs.core/prog-h-cell-get"
+leaf clo-5141cc56f919a245 8 "\x02:vs-type"
+leaf clo-5141cc56f919a245 9 "eve.flat.chunk/FlatRecord"
+leaf clo-5141cc56f919a245 10 "\x02:mm"
+leaf clo-5141cc56f919a245 11 "vs.core/prog-h-field-cell"
+leaf clo-5141cc56f919a245 12 "vs.core/rt-ds-lit"
+leaf clo-5141cc56f919a245 13 "vs.core/rt-ds-put"
+leaf clo-5141cc56f919a245 14 "vs.core/rt-kvmap-ds"
+leaf clo-5141cc56f919a245 15 "vs.core/rt-typed-t"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

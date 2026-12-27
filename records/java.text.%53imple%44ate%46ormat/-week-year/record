@@ -1,0 +1,14 @@
+vs-record 1
+name java.text.SimpleDateFormat/-week-year
+source src/java/text/SimpleDateFormat.vs
+span sha256:e6033f2e4aa00dbcd3d5391cf2aa327239947842b6a237d9409caa4f981b4085 222
+module fn fn.wasm sha256:3c924cc9f22e6506258ba1d2503ff8b7244006124af5cec17e4f7d8e4888dacd 1259 kind=1 arity=65
+leaf fn 0 "nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "greater-or-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t3] [:Arith :sub :long t4 t5] [:Arith :sub t2 :long t6] [:Join t3 t7 t1] [:Join t5 t4 t2] [:Join t6 t2 t7] [:Seqable t0 t4]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.text.SimpleDateFormat/-week-year" ["fs"] [1 :let "y" [2 :if [3 :any "no-axiom ="] [4 :any "no-axiom -"] [5 :any "no-axiom nth"]] [6 :if [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :any "no-axiom ="] [12 :var "and__0"]]] [13 :any "no-axiom +"] [14 :if [15 :let "and__0'1" [16 :any "no-axiom >="] [17 :if [18 :var "and__0'1"] [19 :any "no-axiom ="] [20 :var "and__0'1"]]] [21 :any "no-axiom -"] [22 :var "y"]]]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

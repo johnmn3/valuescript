@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/npe-on
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:90ebc04ca7cd70d83c3cbd6b14b699e81d7574d61a4795381bbdcb1723d4cd24 122
+module meta meta.wasm sha256:a1c494116c40f2d701a4da9dff50a5c882d2584e10028060b4c50e9ea480cf86 771 kind=0
+module fn fn.wasm sha256:9e81aea1d19924b771e1d1174c992569d6a811cf6a64b2a03ac2a32e680857b6 560 kind=1 arity=65
+leaf meta 0 "cohost.shim/npe-on"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01npe-on"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 "Cannot invoke \""
+leaf fn 2 "()\" because the target is null"
+leaf fn 3 "str"
+leaf fn 4 "cohost.adapter/ex*"
+type 1 [:fn [[:string] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/npe-on" ["m"] [1 :call "cohost.adapter/ex*" [2 :any "op quote"] [3 :any "no-axiom str"]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

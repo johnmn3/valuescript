@@ -1,0 +1,3 @@
+java.util.concurrent.CompletableFuture/-new-cf
+java.util.concurrent.CompletableFuture/-settle!
+vs.macros/defn-core

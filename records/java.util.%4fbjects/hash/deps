@@ -1,0 +1,9 @@
+*
++
+first
+java.util.Objects/-int32
+java.util.Objects/-java-hash
+next
+nil?
+seq
+vs.macros/defn-core

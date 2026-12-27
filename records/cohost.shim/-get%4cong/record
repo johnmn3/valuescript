@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-getLong
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0d619eef5544d494efa9ab276fb6763cac314989200ba08234682347a69d805c 79
+module value value.wasm sha256:c3ae35ce19c5c5e3fee890896c6bd0bae18441216b13e637a07a758d1f3bb02c 616 kind=2
+module meta meta.wasm sha256:cb0ecf252a860abb8905d98a00bb24cf8221480256ed391389dc698598ed0daa 485 kind=0
+leaf value 0 "cohost.shim/-getLong"
+leaf value 1 "getLong"
+leaf value 2 "\x02:cohost.sql/result-set"
+leaf value 3 "cohost.sql/rs-get-long"
+leaf value 4 "make-fn-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getLong"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getLong" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

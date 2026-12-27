@@ -1,0 +1,42 @@
+vs-record 1
+name cohost.io/socket-reader
+source vendor/cohost/src/cohost/io.cljc
+span sha256:f0d4d3980d5db38d8b5d672ceff3ce32a733e763c83ecc1c18f94f33ce029f55 256
+module meta meta.wasm sha256:374302b1ed713abac6c392f1fb677d63d42be394cb1a9cdfc8a3030f33e9010f 932 kind=0
+module fn fn.wasm sha256:86718e698dcc123443415b756c9cdf9329a19e1085247e87fe23570fb8f8ab09 866 kind=1 arity=65
+leaf meta 0 "cohost.io/socket-reader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01socket-reader"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The incremental Reader over a socket input (the layer's other\x0a   stream readers decode whole content at wrap time; a socket's\x0a   content has not arrived yet)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01in"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:closed?"
+leaf fn 1 "\x02:pending"
+leaf fn 2 "zipmap"
+leaf fn 3 "atom"
+leaf fn 4 "cohost.io/ctors"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:cohost.io/socket-reader"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/rt-same?"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "\x02:cohost/kind"
+leaf fn 11 "assoc"
+inline cohost.io/value
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/socket-reader" ["in"] [1 :call "cohost.io/value" [2 :const :other] [3 :any "no-axiom atom"] [4 :var "in"]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

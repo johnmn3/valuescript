@@ -1,0 +1,33 @@
+vs-record 1
+name clojure.java.io/file
+source src/clojure/java/io.vs
+span sha256:da449c7e9f32fb5a62e98b32ecaa2e4c9d3bd045295cc3c729d88fabfe39c087 606
+order 1
+module fn fn.wasm sha256:38d9ea9d876e91a405895f31a74173e6d17246a0c5fc529142d26de5c53da885 452 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:ecc1ec71d64b9875b195be80497fe735e1e5e5075b4ce374e773c8e48838616b 1406 kind=1 arity=66
+leaf fn 0 "clojure.java.io/as-file"
+leaf fn.1 0 "java.io.File"
+leaf fn.1 1 "clojure.java.io/as-file"
+leaf fn.1 2 "isAbsolute"
+leaf fn.1 3 "vs.interop/invoke"
+leaf fn.1 4 "null"
+leaf fn.1 5 "string?"
+leaf fn.1 6 "map?"
+leaf fn.1 7 "\x02:vs-type"
+leaf fn.1 8 "get"
+leaf fn.1 9 "toString"
+leaf fn.1 10 "str"
+leaf fn.1 11 " is not a relative path"
+leaf fn.1 12 "java.lang.IllegalArgumentException"
+leaf fn.1 13 "\x02:message"
+leaf fn.1 14 "\x02:cause"
+leaf fn.1 15 "vs.core/rt-kvmap-own"
+leaf fn.1 16 "throw-error"
+leaf fn.1 17 "getPath"
+leaf fn.1 18 "vs.interop/construct"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t8] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t9] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t10] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t11] [:Get [:or :nil t4] :keyword :keyword] [:Get [:or :nil t4] [:key :vs-type] t12] [:Get [:or :nil t5] :keyword :keyword] [:Get [:or :nil t5] [:key :vs-type] t13] [:Get [:or :nil t6] :keyword :keyword] [:Get [:or :nil t6] [:key :vs-type] t14] [:Get [:or :nil t7] :keyword :keyword] [:Get [:or :nil t7] [:key :vs-type] t15] [:Join :string t16 :string] [:Join :string t17 :string] [:Join :string t18 :string] [:Join :string t19 :string] [:Join :string t20 :string] [:Join :string t21 :string] [:Join :string t22 :string] [:Join :string t23 :string] [:Join [:or :nil t0] :string t16] [:Join [:or :nil t1] :string t17] [:Join [:or :nil t2] :string t18] [:Join [:or :nil t3] :string t21] [:Join [:or :nil t4] :string t22] [:Join [:or :nil t5] :string t23] [:Join [:or :nil t6] :string t20] [:Join [:or :nil t7] :string t19]] [:fn [[[:or :nil t0]] [:any :apply-unknown]] [[[:or :nil t1] [:or :nil t2]] [:any :apply-unknown]] [[[:or :nil t3] [:or :nil t4] [:or :nil t5] & [:or :nil t6]] [:or :nil t7]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.java.io/file" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

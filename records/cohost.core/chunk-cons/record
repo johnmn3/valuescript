@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/chunk-cons
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:81bbc1031c3119c209e6e1fbed85d30b5487b596e48708e0b96860adcf2c82ec 40
+module value value.wasm sha256:1b31d2354e43f4b77164bf2547aea9f52bfdc1cdbdd07acf046b22c9be2ba9ca 496 kind=2
+module meta meta.wasm sha256:f2b6485e3041c2fcec2c5d25c410be69f33d926fcf010d49a787642cce7dad1a 487 kind=0
+leaf value 0 "cohost.core/chunk-cons"
+leaf value 1 "chunk-cons"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/chunk-cons"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:any [:no-summary "clojure.core/chunk-cons"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/chunk-cons" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

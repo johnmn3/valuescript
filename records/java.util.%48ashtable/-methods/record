@@ -1,0 +1,43 @@
+vs-record 1
+name java.util.Hashtable/-methods
+source src/java/util/Hashtable.vs
+span sha256:bad92518d15a959ed24ec6cecea839c0eb04457dc044b0e411ab3abc25440f9b 785
+module value value.wasm sha256:973a3b489f8cdb5f8a1bfbf5176429cc979b3b6e4073e8a6c6127ec87858da9c 1429 kind=2
+leaf value 0 "java.util.Hashtable/-methods"
+leaf value 1 "java.util.AbstractMap/-methods"
+leaf value 2 "lookup-value"
+leaf value 3 "get"
+leaf value 4 "clo-c033020604bb152d"
+leaf value 5 "containsKey"
+leaf value 6 "clo-c707ed2d770a02a1"
+leaf value 7 "containsValue"
+leaf value 8 "clo-b3c7c42cfcb9f9c9"
+leaf value 9 "contains"
+leaf value 10 "put"
+leaf value 11 "clo-63bd881ed44aec8d"
+leaf value 12 "putIfAbsent"
+leaf value 13 "clo-ad4b036b924f8a4b"
+leaf value 14 "remove"
+leaf value 15 "clo-1dbccec2dd08afa8"
+leaf value 16 "clo-570f7675d6e3c51e"
+leaf value 17 "cons"
+leaf value 18 "make-arity-fn"
+leaf value 19 "keys"
+leaf value 20 "clo-a307f30dab4930f6"
+leaf value 21 "elements"
+leaf value 22 "clo-20493cabe18e0ad9"
+leaf value 23 "vs.core/rt-ds-lit"
+leaf value 24 "vs.core/rt-ds-put"
+leaf value 25 "vs.core/rt-kvmap-ds"
+leaf value 26 "merge"
+leaf value 27 "vs.core/rt-def-set!"
+inline java.util.AbstractMap/-st
+inline java.util.Enumeration/-over
+inline java.util.Hashtable/-m
+inline java.util.Hashtable/-nn
+type 1 [:all [t0 t1] [] [:map t0 t1]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.Hashtable/-methods" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Math-PI
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4d2bb2c8a225aef003a7fc873d0fd35e81246b066daa7172856e0dddf69f9714 31
+module value value.wasm sha256:d3182d6a042937e6cf4bdd0d35b6264b3e8b6f97d698226790fc1301c1675ef7 501 kind=2
+module meta meta.wasm sha256:57b34bf8f4d0bfeb6b8a438111a1418ba0ce60fdbb58678df9eccb7586e709bf 484 kind=0
+leaf value 0 "cohost.shim/Math-PI"
+leaf value 1 "vs.core/rt-dbl-bits"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Math-PI"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 :double
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/Math-PI" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

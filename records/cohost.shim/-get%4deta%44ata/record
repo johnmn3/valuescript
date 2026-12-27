@@ -1,0 +1,25 @@
+vs-record 1
+name cohost.shim/-getMetaData
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:91d6852bd29e22c97bb9d51864c6e547c7f213a8b9f2c8836bc73522e5dc8851 164
+module value value.wasm sha256:433aa01ad08c21da4395ea813c7b5f1903ca50dad38c854f75110cbad70735be 681 kind=2
+module meta meta.wasm sha256:a3c594ff7a8fc117b1dcf0f76431c726b95bf9b2fcb4132dddb2d7c988918b6c 489 kind=0
+leaf value 0 "cohost.shim/-getMetaData"
+leaf value 1 "getMetaData"
+leaf value 2 "\x02:cohost.sql/connection"
+leaf value 3 "cohost.sql/db-meta"
+leaf value 4 "make-fn-value"
+leaf value 5 "\x02:cohost.sql/result-set"
+leaf value 6 "cohost.sql/rs-meta"
+leaf value 7 "vs.core/rt-kvmap-own"
+leaf value 8 "cohost.shim/http-member"
+leaf value 9 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getMetaData"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getMetaData" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

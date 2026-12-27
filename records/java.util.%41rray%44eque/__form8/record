@@ -1,0 +1,85 @@
+vs-record 1
+name java.util.ArrayDeque/__form8
+source src/java/util/ArrayDeque.vs
+span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
+module meta meta.wasm sha256:a6fa3c1ff29c92b38328f33f08fd2a7d9d891ee3e52b365226bef093c741dfe7 2872 kind=0
+leaf meta 0 "java.util.ArrayDeque"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.util.AbstractCollection"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.util.Deque"
+leaf meta 5 "java.util.Queue"
+leaf meta 6 "java.lang.Cloneable"
+leaf meta 7 "java.io.Serializable"
+leaf meta 8 "java.util.SequencedCollection"
+leaf meta 9 "java.util.Collection"
+leaf meta 10 "java.lang.Iterable"
+leaf meta 11 "vs.core/rt-ds-lit"
+leaf meta 12 "vs.core/rt-ds-put"
+leaf meta 13 "vs.core/rt-vec-ds"
+leaf meta 14 "\x02:ctor"
+leaf meta 15 "clo-c0326ce6d142dd83"
+leaf meta 16 "clo-600078e9366a72f4"
+leaf meta 17 "cons"
+leaf meta 18 "make-arity-fn"
+leaf meta 19 "\x02:methods"
+leaf meta 20 "add"
+leaf meta 21 "clo-919079d5a3e1c9fa"
+leaf meta 22 "addFirst"
+leaf meta 23 "clo-b41f7c755e5b9a3d"
+leaf meta 24 "addLast"
+leaf meta 25 "clo-0335b9624c93a420"
+leaf meta 26 "offer"
+leaf meta 27 "offerFirst"
+leaf meta 28 "clo-7ddca08078a84c4f"
+leaf meta 29 "offerLast"
+leaf meta 30 "push"
+leaf meta 31 "pop"
+leaf meta 32 "clo-1c66d638c4ec18e3"
+leaf meta 33 "poll"
+leaf meta 34 "clo-9fced7de835e12a4"
+leaf meta 35 "pollFirst"
+leaf meta 36 "pollLast"
+leaf meta 37 "clo-97b9653e132f1191"
+leaf meta 38 "remove"
+leaf meta 39 "clo-4a1430f2a4fdbfae"
+leaf meta 40 "removeFirst"
+leaf meta 41 "removeLast"
+leaf meta 42 "clo-0a6383ad109cc150"
+leaf meta 43 "peek"
+leaf meta 44 "clo-9ef0e8345671037d"
+leaf meta 45 "peekFirst"
+leaf meta 46 "peekLast"
+leaf meta 47 "clo-e40ebe1dce605f2d"
+leaf meta 48 "element"
+leaf meta 49 "clo-32dd7e0f315d5b78"
+leaf meta 50 "getFirst"
+leaf meta 51 "getLast"
+leaf meta 52 "clo-4795e26df83dd18a"
+leaf meta 53 "removeFirstOccurrence"
+leaf meta 54 "size"
+leaf meta 55 "java.util.ArrayDeque/-m"
+leaf meta 56 "isEmpty"
+leaf meta 57 "contains"
+leaf meta 58 "clear"
+leaf meta 59 "toArray"
+leaf meta 60 "forEach"
+leaf meta 61 "iterator"
+leaf meta 62 "descendingIterator"
+leaf meta 63 "clo-b03c6fbed85e3fac"
+leaf meta 64 "toString"
+leaf meta 65 "clone"
+leaf meta 66 "vs.core/rt-kvmap-ds"
+leaf meta 67 "vs.interop/register-class!"
+inline java.util.AbstractCollection/-items
+inline java.util.AbstractList/-new
+inline java.util.AbstractList/-remove-element!
+inline java.util.AbstractList/-v
+inline java.util.ArrayDeque/-add-first!
+inline java.util.ArrayDeque/-add-last!
+inline java.util.ArrayDeque/-or-throw
+inline java.util.ArrayDeque/-poll-first!
+inline java.util.ArrayDeque/-poll-last!
+inline java.util.Iterator/-over
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

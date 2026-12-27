@@ -1,0 +1,53 @@
+vs-record 1
+name cohost.shim/-setValidator
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:74edf4bf7c36451ee36d64e9a91d3e106c9b307cf0677a9f0eb2e37b4905f8fb 212
+module meta meta.wasm sha256:e4c72832ead14473a9ffe43cff34444d79818128123f3bd12e6faf3de9928fcb 493 kind=0
+module fn fn.wasm sha256:456fcf59ac2c8d847f3d3f8a5d7ffe77e805000682be7dd52bf25fe591372f43 2839 kind=1 arity=66
+leaf meta 0 "cohost.shim/-setValidator"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:state"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:gate"
+leaf fn 9 "\x02:host"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "\x02:root"
+leaf fn 12 "\x02:open"
+leaf fn 13 "\x02:eve"
+leaf fn 14 "\x01java.lang.IllegalStateException"
+leaf fn 15 "Invalid reference state"
+leaf fn 16 "cohost.adapter/ex*"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/rt-win-open"
+leaf fn 19 "vs.core/rt-win-q1"
+leaf fn 20 "vs.core/rt-win-q2"
+leaf fn 21 "assoc"
+leaf fn 22 "lookup-value"
+leaf fn 23 "\x02:validator"
+leaf fn 24 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 25 "cohost.shim/host-set-validator"
+leaf fn 26 "cohost.memory/hosting"
+leaf fn 27 "some?"
+leaf fn 28 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 29 "\x02:type"
+leaf fn 30 "\x02:cohost.memory/no-hosting"
+leaf fn 31 "\x02:op"
+leaf fn 32 "\x02:resolve"
+leaf fn 33 "vs.core/rt-kvmap-own"
+leaf fn 34 "ex-info"
+inline cohost.atom/atom-value?
+inline cohost.atom/set-validator-atom!
+inline cohost.memory/resolve-resident
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :cohost/kind] t6] [:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :eve] [:atom t3]] [:Get t2 [:key :gate] t4] [:Get t2 [:key :root] t5] [:Join t5 t3 t7]] [:fn [[t0 [:or :nil t1]] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-setValidator" ["a" "f"] [1 :if [2 :call "cohost.atom/atom-value?" [3 :var "a"]] [4 :call "cohost.atom/set-validator-atom!" [5 :var "a"] [6 :var "f"]] [7 :let "callee__v" [8 :any "op var"] [9 :any "op call"]]]]
+cost none :callee 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

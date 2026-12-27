@@ -129,3 +129,45 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   `<name>` or `<ns>/<name>`, never as the `va<ns>/<name>` the V rows print for these vars, so the record stayed in a
   later request's form group under another unit's name. Fixed c1a358661ad; the family re-minted over the K3 session
   (6a007aae650): definitions 23,003 (+50) · stale 0 · doubled 0.
+- 2026-12-11 (cohost / Grok Bot, branch `grok/k6-um-1211`) — K6 re-applied over main 0b3ad8fd4e0 (73e1854caf5: the
+  deferral's six commits reverted; 440 of 458 non-record files equal hopeful-fermat, 18 carry main's later changes).
+  Fixed at their producers: resolve's fn-valued vars mint no closure in the core (c3b595f5257: the minter is the
+  analyzer's, installed as THE SERVICE ARM's fn); src/vs/base/bin.vs keeps the marker; cohost.core re-minted
+  (057b3c44c5c: a952af5241e had dropped its 48 rest-arm fn records, so the build tool composed on the default core and
+  its link left cohost.core/update-in & co. unresolved — measured, probe1 9:53–10:21 AM ET); the naming
+  (420bfd0cc27: `#'clojure.core/map`, one var for `map` and `clojure.core/map`). Measured on the default core before
+  the naming fix (9:46 AM ET): `(str #'map)` = `#'cohost.core/map`, the two resolves different vars. A program's
+  first `vs run` (p1.vs, the K6 front just built): 6 m 53 s; the same file again: 1 m 53 s (no run cache hit) —
+  owed: the 1-second bar. Not yet measured: the walk with the new records, the 14 tests, usermanager.
+- 2026-12-20 (K6 lane, branch `claude/dreamy-meitner-3h03ct`, pair e08b72a305d97469) — measured on this pair:
+  usermanager-example serves 4/4 (GET /, /user/list, /user/form, POST /user/save on :8080); its first `vs run` ~35 min
+  end to end (the harvest refused at the slab and fell back, the compile ~12 min, the link ~6 min, the family's gcc the
+  rest), its second launch 11.2 s (instaparse's grammars built at load, 29 of 43 busy samples). `vs -e '(+ 1 2 3)'` 6 in
+  27-31 ms once the evaluator snapshot exists. The named tests (K6-SCOPE §4): under `vs test`, 9 of 14 files pass, 723
+  passed / 9 failed; `vs test` and `vs run` answer differently for one file (pkt_d1_ns 45/1 against 35/11), so the
+  surface is measured with `vs run`. After the host adapter's fixes (namespace fns, runtime var roots, classed
+  exceptions, tagged classes; family re-minted), `vs run` of the five that failed: pkt_a5_vars 42/0, pkt_a5_dynamic 74/0,
+  collate_a5a2smap 67/0, pkt_d1_var_surface 29/2, pkt_d1_ns 40/6 (was 18 failures, now 8). The eight are VS core's:
+  a cohost.core var served from records is in neither cohost.core's interns nor the registry's rows (its fn value is
+  the var block's +36), so prog-h-ns-own "clojure.core" answers the language's var and a surface `resolve` answers nil
+  (5); prog-h-has-root? reads only the row and the flags (1); ns-unmap leaves a refer and a row answering (2).
+  usermanager on b0ab8bdf857 (the adapter's fixes): 4/4 on each of four launches; the clean launch 11.5 s. Two launches
+  repeated whole work (measured, um201/um202): launch 2 (27.4 min) — the family re-mint moved the records tree's id, the
+  committed dev image's key no longer named it, launch 1 linked a new box image at 9:11 PM ET and filed its compile
+  under the old image's run-records key, so launch 2 found none (a landing re-keys the dev image with its records);
+  launch 3 (30.1 min) — the installed front rebuilt itself over the changed family sources, and the program's compiled
+  link missed under the new front. A launch after a launch that compiled is 11.5 s.
+- 2026-12-21 (K6 lane, branch `claude/dreamy-meitner-3h03ct`, pair d3831ba2b7643aee, dc3b66146bf) — the core landing
+  (8511f4b3cf5, 01fac36db56, 8cfe5eef79c: refers of a served namespace resolve, a served def has a stored root, ns-unmap
+  unmaps; speed gate 13.24 s against 13.22 s, ratio 1.00; records check stale 0 over 31,645 definitions) and the REPL
+  evaluator's doors (dc3b66146bf). Measured on this pair: the five named files that failed, under `vs run`:
+  pkt_d1_var_surface 30/1, pkt_d1_ns 45/1, pkt_a5_dynamic 74/0, collate_a5a2smap 67/0, pkt_a5_vars 42/0 — 258 passed,
+  2 failed (was 8). The two are `(= #'clojure.core/inc #'clojure.core/inc)`'s identity of a referred var with the
+  language's (Var/find, ns-resolve of clojure.core answering cohost's var), which needs a "cohost.core has loaded" guard
+  first: the shim's own host lookups go through the same path. usermanager-example 4/4 on both launches: the first
+  `vs run` 26.3 min to 8080 (the harvest session trapped at load 275 of 289 — `unreachable`, exit 134, 20,406 records
+  loaded, 10 min — then the run's session compiled the program, ~12 min, the native build the rest), the second 11.5 s.
+  `vs -e '(+ 1 2 3)'` 6 in 40 ms on this commit's evaluator, and `(get m k)`, `(nth v i)`, `(str a b)`, conj!, assoc!,
+  reset! 39-44 ms: before dc3b66146bf each raised in the evaluator ("Unable to resolve symbol: vs.core/rt-str2-door",
+  the analyzer's doors had no row there) and took the compiled route, `(str "a" 1)` 435 s. The first `-e` at a new
+  commit builds that commit's evaluator (178 s here; on a fresh clone the engine pack carries it).

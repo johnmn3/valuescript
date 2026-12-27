@@ -1,0 +1,7 @@
++
+clojure.string/index-of
+java.util.regex.Matcher/-index-of
+nil?
+str
+subs
+vs.macros/defn-core

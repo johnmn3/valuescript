@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.core/__form432
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d744e753df12166d07f1609d16f959b2c07061579141553e071e093b559a4e69 1384
+module meta meta.wasm sha256:4f3815a7b93886340277159157db5624d17234c0aeb74a6309f8b2469849bebb 1123 kind=0
+leaf meta 0 "cohost.core/binding"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01binding"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01&"
+leaf meta 11 "\x01body"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "binding => var-symbol init-expr\x0a\x0a  Creates new bindings for the (already-existing) vars, with the\x0a  supplied initial values, executes the exprs in an implicit do, then\x0a  re-establishes the bindings that existed before.  The new bindings\x0a  are made in parallel (unlike let); all init-exprs are evaluated\x0a  before the vars are bound to their new values."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline cohost.core/meta
+inline cohost.core/vector?
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

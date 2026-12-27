@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-getAutoCommit
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7fcdca37f4acc699b9d27c8cd3b40b9963e47d74fce8212ac4dcc59eab6e50ad 92
+module value value.wasm sha256:84a77e649d2044150b5e0eaf41aef4a8f61c25746ffc95728680285c61af6d6f 629 kind=2
+module meta meta.wasm sha256:3b23aa296e4ac5c8934e71ec230667e4d975923d7de2e97f3b8f4c30b0757f10 491 kind=0
+leaf value 0 "cohost.shim/-getAutoCommit"
+leaf value 1 "getAutoCommit"
+leaf value 2 "\x02:cohost.sql/connection"
+leaf value 3 "cohost.sql/auto-commit?"
+leaf value 4 "make-fn-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getAutoCommit"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:fn [[:nil & :none] [:any :apply-unknown]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-getAutoCommit" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

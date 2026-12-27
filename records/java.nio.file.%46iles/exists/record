@@ -1,0 +1,54 @@
+vs-record 1
+name java.nio.file.Files/exists
+source src/java/nio/file/Files.vs
+span sha256:d356868d41d1bbcd11e54b80a0ae06132477a168248c49a302585657d16e4ea1 66
+module fn fn.wasm sha256:c82ac98441476c077e2e419c0d068ff27a474766fea05629b2d1dd3070495333 1695 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:5f21c650af71a6e00364a0765d15fa23cc08e291653a59dea366d68cebb12b5a 1722 kind=1 arity=66
+leaf fn 0 "map?"
+leaf fn 1 "sun.nio.fs.UnixPath"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "get"
+leaf fn 4 "values-equal"
+leaf fn 5 "string?"
+leaf fn 6 "java.nio.file.Path/-normalize"
+leaf fn 7 "\x02:path"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "java.io.File"
+leaf fn 10 "java.lang.NullPointerException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "path is null"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.interop/class-name-of"
+leaf fn 16 " cannot be cast to class java.nio.file.Path"
+leaf fn 17 "str"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "java.io.File/-hstat"
+leaf fn 20 "number?"
+leaf fn.1 0 "map?"
+leaf fn.1 1 "sun.nio.fs.UnixPath"
+leaf fn.1 2 "\x02:vs-type"
+leaf fn.1 3 "get"
+leaf fn.1 4 "values-equal"
+leaf fn.1 5 "string?"
+leaf fn.1 6 "java.nio.file.Path/-normalize"
+leaf fn.1 7 "\x02:path"
+leaf fn.1 8 "vs.core/rt-kvmap-own"
+leaf fn.1 9 "java.io.File"
+leaf fn.1 10 "java.lang.NullPointerException"
+leaf fn.1 11 "\x02:message"
+leaf fn.1 12 "path is null"
+leaf fn.1 13 "\x02:cause"
+leaf fn.1 14 "throw-error"
+leaf fn.1 15 "vs.interop/class-name-of"
+leaf fn.1 16 " cannot be cast to class java.nio.file.Path"
+leaf fn.1 17 "str"
+leaf fn.1 18 "java.lang.ClassCastException"
+leaf fn.1 19 "java.io.File/-hstat"
+leaf fn.1 20 "number?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted [:or :nil t0]] [:Counted [:or :nil t1]] [:Counted t3] [:Counted t4] [:Get [:or :nil t0] [:key :path] t3] [:Get [:or :nil t0] [:key :vs-type] t5] [:Get [:or :nil t1] [:key :path] t4] [:Get [:or :nil t1] [:key :vs-type] t6] [:Join [:or :nil t0] :string t9] [:Join [:or :nil t1] :string t10] [:Join t3 :string t7] [:Join t4 :string t8]] [:fn [[[:or :nil t0]] :boolean] [[[:or :nil t1] t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.nio.file.Files/exists" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

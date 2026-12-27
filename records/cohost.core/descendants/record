@@ -1,0 +1,68 @@
+vs-record 1
+name cohost.core/descendants
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6e92fb010c7d1cd8f1b1223acaed65b145df34574c0165d23c7b88f5e69e9746 566
+module meta meta.wasm sha256:e53a4fea1a032ba7e13be9ebbd0ccd448c7888aefbe7c3ef60f80d739cff2258 1033 kind=0
+module fn fn.wasm sha256:72de7fe4aca3d1cf1189274f903c143b17475810fa885933bdfb052cc1f04919 510 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7e4f9b52c9a279006d5f65c39eb343dddd7e512a814665c2b52149bb3782a46a 2893 kind=1 arity=66
+leaf meta 0 "cohost.core/descendants"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01descendants"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tag"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x01h"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns the immediate and indirect children of tag, through a\x0a  relationship established via derive. h must be a hierarchy obtained\x0a  from make-hierarchy, if not supplied defaults to the global\x0a  hierarchy. Note: does not work on Java type inheritance\x0a  relationships."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/global-hierarchy"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.core/descendants"
+leaf fn.1 0 "cohost.core/is$java_lang_Class"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "cohost.shim/new-UnsupportedOperationException"
+leaf fn.1 3 "Can't get descendants of classes"
+leaf fn.1 4 "throw-error"
+leaf fn.1 5 "\x02:descendants"
+leaf fn.1 6 "vs.core/rt-get-door"
+leaf fn.1 7 "vs.core/prog--get--2"
+leaf fn.1 8 "cohost.shim/h-sorted?"
+leaf fn.1 9 "map?"
+leaf fn.1 10 "\x02:cohost.memory/transient"
+leaf fn.1 11 "\x02:cohost/kind"
+leaf fn.1 12 "identical?"
+leaf fn.1 13 "cohost.memory/t-get"
+leaf fn.1 14 "cohost.memory/hosting"
+leaf fn.1 15 "deref"
+leaf fn.1 16 "\x02:value?"
+leaf fn.1 17 "boolean"
+leaf fn.1 18 "\x02:vector"
+leaf fn.1 19 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn.1 20 "\x02:type"
+leaf fn.1 21 "\x02:cohost.memory/no-hosting"
+leaf fn.1 22 "\x02:op"
+leaf fn.1 23 "\x02:kind"
+leaf fn.1 24 "vs.core/rt-kvmap-own"
+leaf fn.1 25 "ex-info"
+leaf fn.1 26 "vs.core/num-integer?"
+leaf fn.1 27 "\x02:ops"
+leaf fn.1 28 "\x02:get"
+leaf fn.1 29 "cohost.core/seq"
+inline cohost.core/class?
+inline cohost.core/get
+inline cohost.core/not-empty
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :descendants] t1] [:Get t1 :nil t2] [:Get t1 [:key :cohost/kind] t5] [:Get t1 [:key :memory/scope] [:atom t3]] [:Get t1 [:key :memory/state] [:atom t6]] [:Get t1 [:key :memory/state] [:atom t7]] [:Get t3 [:key :closed] t4] [:Get t6 [:key :sealed] t9] [:Get t7 [:key :root] t8]] [:fn [[:nil] [:any :call-any]] [[t0 :nil] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/descendants" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -5,8 +5,7 @@ vs.core/prog--contains?--2
 vs.core/prog-h-core-map
 vs.core/prog-h-ns-get
 vs.core/prog-h-ns-of
-vs.core/prog-h-ns-own
-vs.core/rt-cs-split
+vs.core/prog-h-refer-var
 vs.core/rt-items
 vs.core/rt-map-dissoc
 vs.core/rt-map0

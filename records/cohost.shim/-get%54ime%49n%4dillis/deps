@@ -1,0 +1,12 @@
+cohost.shim/cal-millis
+cohost.shim/dateval?
+cohost.shim/gregcal?
+cohost.shim/miss!
+cohost.shim/timestampval?
+deref
+vs.core/prog--get--2
+vs.core/prog-h-def-var!
+vs.core/rt-get-door
+vs.core/rt-same?
+vs.core/rt-var-of-fn
+vs.macros/cond-core

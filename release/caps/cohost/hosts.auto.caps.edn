@@ -1,0 +1,12 @@
+;; release/caps/cohost/hosts.auto.caps.edn — library cohost/hosts.auto's capability budget (docs/release-model-PLAN.md §11.3).
+;; REVIEWED (K6, claude/dreamy-meitner-3h03ct, 2026-12-14): THE DEFAULT CORE serves the cohost family from records, so
+;; its namespaces need an owner. :caps is the proven reach of the family records in this tree (`release census`), each
+;; capability with the first call path that reaches it; :dynamic only where a record names a Var by a runtime name.
+;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
+{:library "cohost/hosts.auto"
+ :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.hosts.auto, served from records with the family (vendor/cohost, minted by eve-mint); 1 records; :caps from release census of this tree, one :review path per capability"
+ :namespaces #{"cohost.hosts.auto"}
+ :caps #{}
+ :review {}
+ :dynamic false}

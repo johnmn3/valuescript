@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.core/get-validator
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2f060ad2a5e1b59311e7d889a42f0ea11401042572b6a58f4b2822f44260e086 181
+module meta meta.wasm sha256:ac3a5bfd8afbc5444348be4cb4495cfdb66c6a3d80984e2d2cc95df8391ab66f 944 kind=0
+module fn fn.wasm sha256:33460e230d7f4c42fa420c2351d713d39cfcfdf0b5eb136396750c1940088184 513 kind=1 arity=65
+leaf meta 0 "cohost.core/get-validator"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get-validator"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01iref"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Gets the validator-fn for a var/ref/agent/atom."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$getValidator"
+leaf fn 1 "lookup-value"
+type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/get-validator" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

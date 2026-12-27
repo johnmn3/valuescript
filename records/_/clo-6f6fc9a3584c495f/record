@@ -1,0 +1,24 @@
+vs-record 1
+name clo-6f6fc9a3584c495f
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:4419e40cc93a255f0cb9c72a3d59220166f9e5c58addf1db4d308bf8f6ac98de 12113
+module clo-6f6fc9a3584c495f clo-6f6fc9a3584c495f.wasm sha256:7f91522fb48a9fb591ee9f64e8338bf04569b91e9755031fbbd1a6950bf96d73 1058 kind=1 cid=clo-6f6fc9a3584c495f capc=0 argc=1 arity=65
+leaf clo-6f6fc9a3584c495f 0 "cohost.adapter/cap"
+leaf clo-6f6fc9a3584c495f 1 "lookup-value"
+leaf clo-6f6fc9a3584c495f 2 "\x02:invoke-member"
+leaf clo-6f6fc9a3584c495f 3 "next"
+leaf clo-6f6fc9a3584c495f 4 "\x02:cohost.adapter/absent"
+leaf clo-6f6fc9a3584c495f 5 "vs.core/rt-vec-lit"
+leaf clo-6f6fc9a3584c495f 6 "apply"
+leaf clo-6f6fc9a3584c495f 7 "identical?"
+leaf clo-6f6fc9a3584c495f 8 "class "
+leaf clo-6f6fc9a3584c495f 9 "vs.interop/type-of"
+leaf clo-6f6fc9a3584c495f 10 " cannot be cast to class java.util.Iterator"
+leaf clo-6f6fc9a3584c495f 11 "str"
+leaf clo-6f6fc9a3584c495f 12 "\x02:cohost/class"
+leaf clo-6f6fc9a3584c495f 13 "\x01java.lang.ClassCastException"
+leaf clo-6f6fc9a3584c495f 14 "vs.core/rt-kvmap-own"
+leaf clo-6f6fc9a3584c495f 15 "ex-info"
+leaf clo-6f6fc9a3584c495f 16 "throw-error"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

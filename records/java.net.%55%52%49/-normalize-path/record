@@ -1,0 +1,51 @@
+vs-record 1
+name java.net.URI/-normalize-path
+source src/java/net/URI.vs
+span sha256:4906fb91e7eeaf023d692a5f099062bd153ca62c616f63e4cf01db52bcb8dc13 1816
+order 1
+module fn fn.wasm sha256:fc3486dda33c950e1d3120498b843219957a6284427e1768eaa805fbdeda3fe0 4163 kind=1 arity=65
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 ""
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-map?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "get"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "/"
+leaf fn 9 "vs--regex"
+leaf fn 10 "clojure.string/split"
+leaf fn 11 "vec"
+leaf fn 12 "transient"
+leaf fn 13 "count"
+leaf fn 14 "persistent!"
+leaf fn 15 "nth"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "conj!"
+leaf fn 18 "greater-than"
+leaf fn 19 "clojure.string/ends-with?"
+leaf fn 20 "peek"
+leaf fn 21 "first"
+leaf fn 22 "assoc"
+leaf fn 23 "."
+leaf fn 24 ".."
+leaf fn 25 "values-not-equal"
+leaf fn 26 "pop"
+leaf fn 27 "conj"
+leaf fn 28 "less-than"
+leaf fn 29 "second"
+leaf fn 30 "str"
+leaf fn 31 "lookup-value"
+leaf fn 32 "clo-46044f3ab81cf069"
+leaf fn 33 "map"
+leaf fn 34 "apply"
+leaf fn 35 ":"
+leaf fn 36 "clojure.string/index-of"
+leaf fn 37 "./"
+type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join [:or :nil t0] :string t1] [:Join t2 :boolean t3]] [:fn [[[:or :nil t0]] t1]]]
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.net.URI/-normalize-path" ["ps"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :var "ps"] [9 :let "abs?" [10 :any "no-axiom ="] [11 :let "parts" [12 :call "clojure.string/split" [13 :var "ps"] [14 :const :other]] [15 :let "segs" [16 :loop [["xs" [17 :any "no-axiom vec"]] ["k" [18 :const 0]] ["out" [19 :op "vector" []]]] [20 :if [21 :any "no-axiom >="] [22 :var "out"] [23 :let "nm" [24 :any "no-axiom nth"] [25 :recur [26 :var "xs"] [27 :any "no-axiom inc"] [28 :if [29 :any "no-axiom ="] [30 :var "out"] [31 :op "conj" ["any" "any"] [32 :var "out"] [33 :any "vector-items"]]]]]]] [34 :let "segs'1" [35 :if [36 :let "and__0" [37 :any "no-axiom >"] [38 :if [39 :var "and__0"] [40 :any "no-axiom not"] [41 :var "and__0"]]] [42 :any "no-axiom assoc"] [43 :var "segs"]] [44 :let "kept" [45 :loop [["k'1" [46 :const 0]] ["out'1" [47 :op "vector" []]]] [48 :if [49 :any "no-axiom >="] [50 :var "out'1"] [51 :let "vec__0" [52 :any "no-axiom nth"] [53 :let "nm'1" [54 :any "no-axiom clojure.core/nth"] [55 :let "sl" [56 :any "no-axiom clojure.core/nth"] [57 :if [58 :any "no-axiom ="] [59 :recur [60 :any "no-axiom inc"] [61 :var "out'1"]] [62 :if [63 :let "and__0'1" [64 :any "no-axiom ="] [65 :if [66 :var "and__0'1"] [67 :let "and__1" [68 :any "no-axiom >"] [69 :if [70 :var "and__1"] [71 :any "no-axiom not="] [72 :var "and__1"]]] [73 :var "and__0'1"]]] [74 :recur [75 :any "no-axiom inc"] [76 :any "no-axiom pop"]] [77 :recur [78 :any "no-axiom inc"] [79 :op "conj" ["any" "any"] [80 :var "out'1"] [81 :any "vector-items"]]]]]]]]]] [82 :let "kept'1" [83 :if [84 :let "and__0'2" [85 :any "no-axiom >"] [86 :if [87 :var "and__0'2"] [88 :let "and__1'1" [89 :any "no-axiom <"] [90 :if [91 :var "and__1'1"] [92 :let "and__2" [93 :any "no-axiom not"] [94 :if [95 :var "and__2"] [96 :any "no-axiom not="] [97 :var "and__2"]]] [98 :var "and__1'1"]]] [99 :var "and__0'2"]]] [100 :var "kept"] [101 :var "kept"]] [102 :let "body" [103 :any "no-axiom apply"] [104 :let "body'1" [105 :if [106 :let "and__0'3" [107 :any "no-axiom not"] [108 :if [109 :var "and__0'3"] [110 :let "and__1'2" [111 :any "no-axiom >"] [112 :if [113 :var "and__1'2"] [114 :any "no-axiom not"] [115 :var "and__1'2"]]] [116 :var "and__0'3"]]] [117 :any "str of other than a text and a raw number"] [118 :var "body"]] [119 :any "str of other than a text and a raw number"]]]]]]]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

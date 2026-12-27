@@ -1,0 +1,12 @@
+vs-record 1
+name clo-5025f7494f3a5029
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-5025f7494f3a5029 clo-5025f7494f3a5029.wasm sha256:1d1c18b3e13ddc34090188c660617f032378fcc18174566109524c57d5218af1 672 kind=1 cid=clo-5025f7494f3a5029 capc=0 argc=3 arity=67
+leaf clo-5025f7494f3a5029 0 "str"
+leaf clo-5025f7494f3a5029 1 "vs.core/prog-h-throwable"
+leaf clo-5025f7494f3a5029 2 "some?"
+leaf clo-5025f7494f3a5029 3 "\x02:cause"
+leaf clo-5025f7494f3a5029 4 "assoc"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

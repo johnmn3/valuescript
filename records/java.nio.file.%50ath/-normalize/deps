@@ -1,0 +1,16 @@
+=
+>
+char
+clojure.string/ends-with?
+clojure.string/index-of
+clojure.string/join
+clojure.string/split
+clojure.string/starts-with?
+count
+nil?
+not
+remove
+str
+vs.interop/construct
+vs.macros/and-core
+vs.macros/defn-core

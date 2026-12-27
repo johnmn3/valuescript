@@ -1,0 +1,33 @@
+vs-record 1
+name vacohost.core/sorted-map
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c0934dd8038b836896cf92e7ae5a2ac072a7fa782a6de0cb26a62353a3deac48 310
+module meta meta.wasm sha256:23e84fd0141a9f4745b6f7ff7cf82af2d468a7b474a3012db37100bb6ff53472 1049 kind=0
+leaf meta 0 "cohost.core/sorted-map"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sorted-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01keyvals"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "keyval => key val\x0a  Returns a new sorted map with supplied mappings.  If any keys are\x0a  equal, they are handled as if by repeated uses of assoc."
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.0"
+leaf meta 17 "\x02:static"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/sorted-map" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

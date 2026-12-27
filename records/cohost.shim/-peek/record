@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.shim/-peek
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7df0a70671cf57754bd39e7514875b456564f69db27306804dee9451239de717 303
+module meta meta.wasm sha256:97a1856205a5b378a0153377b4368c045698d4da2ccf1ecd74740fe5fe4837e3 485 kind=0
+module fn fn.wasm sha256:2d6278bb9bae53eb574eb95d6a9aa5cd331c44f41edb9a298406872f317233a1 2263 kind=1 arity=65
+leaf meta 0 "cohost.shim/-peek"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "\x02:memory/state"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:sealed"
+leaf fn 11 "Transient used after persistent! call"
+leaf fn 12 "\x02:type"
+leaf fn 13 "\x02:cohost.memory/transient-sealed"
+leaf fn 14 "zipmap"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+leaf fn 17 "\x02:memory/scope"
+leaf fn 18 "\x02:closed"
+leaf fn 19 "Transient used outside its scope"
+leaf fn 20 "\x02:cohost.memory/transient-scope-closed"
+leaf fn 21 "cohost.memory/hosting"
+leaf fn 22 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 23 "\x02:cohost.memory/no-hosting"
+leaf fn 24 "\x02:op"
+leaf fn 25 "\x02:ops"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "\x02:peek"
+leaf fn 28 "\x02:root"
+leaf fn 29 "peek"
+inline cohost.memory/t-peek
+inline cohost.shim/transient-value?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :cohost/kind] t7] [:Get t0 [:key :memory/scope] [:atom t1]] [:Get t0 [:key :memory/state] [:atom t3]] [:Get t0 [:key :memory/state] [:atom t5]] [:Get t1 [:key :closed] t2] [:Get t3 [:key :root] t4] [:Get t5 [:key :sealed] t6] [:Seqable t0 t8]] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/-peek" ["x"] [1 :if [2 :call "cohost.shim/transient-value?" [3 :var "x"]] [4 :call "cohost.memory/t-peek" [5 :var "x"]] [6 :any "no-axiom peek"]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

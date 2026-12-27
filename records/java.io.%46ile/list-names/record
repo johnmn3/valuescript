@@ -1,0 +1,16 @@
+vs-record 1
+name java.io.File/list-names
+source src/java/io/File.vs
+span sha256:06bf0382d8201ef795e6d9fb1e226bd10fc015eaacf770f72c246162cadfba45 92
+module fn fn.wasm sha256:4843be56a67ea965e9e500de7c42c7506f3641f2c9beab6c1d9da7e1059fba25 617 kind=1 arity=65
+leaf fn 0 "\x02:path"
+leaf fn 1 "get"
+leaf fn 2 "java.io.File/-hlist"
+leaf fn 3 "number?"
+leaf fn 4 "vec"
+type 1 [:all [t0 t1] [[:Get t0 [:key :path] t1]] [:fn [[t0] [:or :nil [:vec [:any [:no-summary "wasi/path-readdir"]]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.File/list-names" ["this"] [1 :let "r" [2 :call "java.io.File/-hlist" [3 :any "no-axiom get"]] [4 :if [5 :any "no-axiom number?"] [6 :const nil] [7 :any "no-axiom vec"]]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

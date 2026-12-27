@@ -1,0 +1,11 @@
+vs-record 1
+name cohost.shim/__form741
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b75d698684433cc1b6a36e301a6f71a4289c82fb9971f8fdd8e36d4fcc070259 111
+order 1
+module meta meta.wasm sha256:4708251306da1ab62a15260e1bc1e4b1f98e0ec0a19c1dc41af7e67dd41131da 480 kind=0
+leaf meta 0 "cohost.shim/pop-count"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

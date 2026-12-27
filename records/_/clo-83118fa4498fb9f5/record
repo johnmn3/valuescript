@@ -2,7 +2,7 @@ vs-record 1
 name clo-83118fa4498fb9f5
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eefdfa2d66031b863d6beb0954c2b381134eb95d8f3ad4e896a71e0d2cb2b8ea 2897
-module clo-83118fa4498fb9f5 clo-83118fa4498fb9f5.wasm sha256:b81d24b4e97c663932ad8f5fb810a5ade429efe336bbd18eed1052ee64c70a1d 13640 kind=1 cid=clo-83118fa4498fb9f5 capc=4 argc=0 arity=68
+module clo-83118fa4498fb9f5 clo-83118fa4498fb9f5.wasm sha256:f3508ef6c1cfa4cb36defcdc9323575f1a822128089c173da8b3065561ededcc 13719 kind=1 cid=clo-83118fa4498fb9f5 capc=4 argc=0 arity=68
 leaf clo-83118fa4498fb9f5 0 "eve.flat.chunk/grown-buf"
 leaf clo-83118fa4498fb9f5 1 "eve.flat.chunk/writer-cx-of"
 leaf clo-83118fa4498fb9f5 2 "vs.core/rt-lng-bits"
@@ -58,4 +58,4 @@ leaf clo-83118fa4498fb9f5 51 "=="
 leaf clo-83118fa4498fb9f5 52 "eve.flat-io/buf-u16"
 leaf clo-83118fa4498fb9f5 53 "eve.flat.chunk/finish-append"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

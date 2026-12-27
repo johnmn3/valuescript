@@ -1,0 +1,17 @@
+cohost.shim/canon
+cohost.shim/interface-token?
+cohost.shim/token-ancestors
+contains?
+every?
+filter
+first
+remove
+vs.core/num-equals
+vs.core/prog--get--2
+vs.core/prog--get--3
+vs.core/prog-h-def-var!
+vs.core/rt-get-door
+vs.core/rt-same?
+vs.core/rt-setof-own
+vs.core/rt-var-of-fn
+vs.macros/or-core

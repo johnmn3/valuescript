@@ -259,7 +259,14 @@ public final class ModI {
         }
 
         void str(String s) {
-            bytes(s.getBytes(StandardCharsets.UTF_8));
+            byte[] x = s.getBytes(StandardCharsets.UTF_8);
+            int nul = 0;
+            for (byte c : x) if (c == 0) nul++;
+            if (nul == 0) { bytes(x); return; }
+            byte[] y = new byte[x.length + nul];   // a NUL as C0 80, as ModC.cstr writes it: the loader reads C strings
+            int k = 0;
+            for (byte c : x) if (c == 0) { y[k++] = (byte) 0xc0; y[k++] = (byte) 0x80; } else y[k++] = c;
+            bytes(y);
         }
 
         void words(int[] w, int k) {

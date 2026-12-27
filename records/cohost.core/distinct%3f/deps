@@ -1,0 +1,15 @@
+clojure.core/first
+clojure.core/merge
+clojure.core/next
+clojure.core/seq
+cohost.core/=
+cohost.core/conj
+cohost.core/contains?
+cohost.core/not
+cohost.core/not=
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-setof-own
+vs.core/rt-var-of

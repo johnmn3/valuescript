@@ -1,0 +1,46 @@
+vs-record 1
+name cohost.adapter/host-instance?
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:cd502b04898e1b5eacd72b2a9b29394d1ef85689c13b1ba865c0944b891f1756 441
+module meta meta.wasm sha256:bba54ff875c363f3bd0c4beb399fc68a991a6d21ab15df826f1bba7804800bdd 862 kind=0
+module fn fn.wasm sha256:c57b08d655b3eb3e43cdbaca02ccc21ab27cac4c4609e4360f24413723c7080c 1399 kind=1 arity=66
+leaf meta 0 "cohost.adapter/host-instance?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-instance?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The host's own instance? answer for a JVM class token, or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01token"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.adapter/installed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:host-instance?"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "cohost.adapter/host-classes"
+leaf fn 7 "contains?"
+leaf fn 8 "clo-ee6761647f9acfc7"
+leaf fn 9 "cohost.adapter/try-all"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "assoc"
+leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 15 "vs.interop/instance-of?"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.interop/instance-of?"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.adapter/host-instance?" ["token" "x"] [1 :let "if_let__0" [2 :let "c__gdf867413873_0" [3 :any "no-axiom deref"] [4 :let "r__gdf867413873_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf867413873_0"]]]] [10 :if [11 :var "if_let__0"] [12 :let "f" [13 :var "if_let__0"] [14 :any "op call"]] [15 :let "m" [16 :any "no-axiom deref"] [17 :let "k" [18 :if [19 :any "no-axiom contains?"] [20 :let "r__gdf867413873_1" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf867413873_1"]]] [26 :let "k'1" [27 :call "cohost.adapter/try-all" [28 :fn []]] [29 :any "op do"]]] [30 :if [31 :var "k"] [32 :call "vs.interop/instance-of?" [33 :var "k"] [34 :var "x"]] [35 :const nil]]]]]]]
+cost none :any 3
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-0a22dbda422d0b53
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:af6c51658590f0523dcf98c2b02728d1dab4799af337446e1a75c730bee13af1 102
+module clo-0a22dbda422d0b53 clo-0a22dbda422d0b53.wasm sha256:797fe79f0029b96d10e6df41a984d521e92768ac7fd650e11c77de04ad028690 586 kind=1 cid=clo-0a22dbda422d0b53 capc=0 argc=2 arity=66
+leaf clo-0a22dbda422d0b53 0 "POST"
+leaf clo-0a22dbda422d0b53 1 "str"
+leaf clo-0a22dbda422d0b53 2 "\x02:method"
+leaf clo-0a22dbda422d0b53 3 "vs.core/prog-h-ac-open"
+leaf clo-0a22dbda422d0b53 4 "\x02:publisher"
+leaf clo-0a22dbda422d0b53 5 "vs.core/prog-h-ac-last"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

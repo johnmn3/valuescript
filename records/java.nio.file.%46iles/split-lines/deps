@@ -1,0 +1,6 @@
+=
+clojure.string/ends-with?
+clojure.string/replace
+clojure.string/split
+vs.macros/cond-core
+vs.macros/defn-core

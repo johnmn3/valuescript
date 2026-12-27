@@ -1,0 +1,30 @@
+vs-record 1
+name cohost.http/kind-of
+source vendor/cohost/src/cohost/http.cljc
+span sha256:e121fb9cdfd0c9de377fbf6a4a19820ba2047338bf2fcec741b18e158edc17ef 55
+module meta meta.wasm sha256:c476d6decd273eb6a8a0d5b3eafe0b79b3e4b3a5d9879444c1e5cb6eae68f0c1 714 kind=0
+module fn fn.wasm sha256:c9f20fb120613e65a55bb24ca2f0703e5b4f0c12bbdd7a6916f15d15b520b33e 642 kind=1 arity=65
+leaf meta 0 "cohost.http/kind-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kind-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost/kind"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :cohost/kind] t2] [:Join t2 :nil t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.http/kind-of" ["x"] [1 :if [2 :any "no-axiom map?"] [3 :let "r__gdf1928858578_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1928858578_0"]]] [9 :const nil]]]
+cost none :any 2
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

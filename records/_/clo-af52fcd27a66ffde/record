@@ -1,0 +1,10 @@
+vs-record 1
+name clo-af52fcd27a66ffde
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:6436e5deb4b08b63a4fdf6803863924461c164e65b08eaf38134a9bf8bb8e234 10224
+module clo-af52fcd27a66ffde clo-af52fcd27a66ffde.wasm sha256:4eacde085bda324d57e357a2daa95dfa3b27da8ed3a24d6935119b720c6cc9cf 516 kind=1 cid=clo-af52fcd27a66ffde capc=0 argc=1 arity=65
+leaf clo-af52fcd27a66ffde 0 "clojure.lang/LazySeq"
+leaf clo-af52fcd27a66ffde 1 "vs.core/prog-h-type-object"
+leaf clo-af52fcd27a66ffde 2 "vs.interop/instance-of?"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

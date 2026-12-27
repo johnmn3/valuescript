@@ -1,0 +1,16 @@
+clojure.core/merge
+cohost.adapter/ex*
+list
+nil?
+not
+str
+vs.core/num-equals
+vs.core/prog--str--2
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-same?
+vs.core/rt-str2-door
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-not-core

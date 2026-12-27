@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.core/bound-fn*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:27fd6345066448610cefc7ee3926ef9a513aadbe7513a418fd051ec82898450e 476
+module meta meta.wasm sha256:3c9c914fe767ce0ad2c3b75559385867fdd7d709fa0b15aaf45273f31116fd10 1168 kind=0
+module fn fn.wasm sha256:2ecd61ca157349813b963dac2584c694b24b950435ed742f8cbee2bbb796acd1 669 kind=1 arity=65
+leaf meta 0 "cohost.core/bound-fn*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bound-fn*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns a function, which will install the same bindings in effect as in\x0a  the thread at the time bound-fn* was called and then call f with any given\x0a  arguments. This may be used to define a helper function which runs on a\x0a  different thread, but needs the same bindings in place."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.1"
+leaf meta 16 "\x02:static"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Var-getThreadBindings"
+leaf fn 1 "lookup-value"
+leaf fn 2 "identity"
+leaf fn 3 "clo-9008ec08e26a9e51"
+leaf fn 4 "make-variadic-fn"
+inline cohost.core/get-thread-bindings
+type 1 [:all [t0 t1 t2] [] [:fn [[t0] [:fn [[& t1] t2]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/bound-fn*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

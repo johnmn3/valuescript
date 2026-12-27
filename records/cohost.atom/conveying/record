@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.atom/conveying
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:0e30c726070e49f79137f69e0ba8b01104a1e950ecc82dafe2d8e52ec95cb280 109
+module value value.wasm sha256:e7e7951dd4100948dc39127675a86bc074ce6d5e4570901b3c79fb54f7e20b85 605 kind=2
+module meta meta.wasm sha256:27bbe0b85d9df65e6aa426e1fec90722e4fa511d2bbaf550add436e9dc1e10df 680 kind=0
+leaf value 0 "cohost.atom/conveying"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-3aa1a7bb4aa5b3bc"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.atom/conveying"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conveying"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:any [:no-summary "vs.core/prog-h-defonce"]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.atom/conveying" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

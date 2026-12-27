@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.shim/char-str
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cf9c33508eaec97eb6ff1fb5b07d8b8aea4e1fc363096c2da11f295ae6f5e06c 61
+module meta meta.wasm sha256:c01f59c42870434e9136126716f93fc25726ccd386646484e2b8f2d5e4160ea5 775 kind=0
+module fn fn.wasm sha256:c6f3bb0724e1cc2486cb22e3110e9d6c200534b1480ce521895ecaae374cfe33 627 kind=1 arity=65
+leaf meta 0 "cohost.shim/char-str"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char-str"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "cohost.shim/RT-charCast"
+leaf fn 2 "lookup-value"
+leaf fn 3 "str"
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/char-str" ["c"] [1 :any "no-axiom str"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

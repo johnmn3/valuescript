@@ -2,7 +2,7 @@ vs-record 1
 name clo-ffb9589399aa8ae3
 source src/java/util/HashMap.vs
 span sha256:98336bb12e09830580b299c73b81f369216d4668f1b17016aaa535dd54ace436 498
-module clo-ffb9589399aa8ae3 clo-ffb9589399aa8ae3.wasm sha256:d4aac045636e17fe83c48c2167aa2d82bbd0535e0044bcc594a24c4cc3212bf7 889 kind=1 cid=clo-ffb9589399aa8ae3 capc=1 argc=3 arity=68
+module clo-ffb9589399aa8ae3 clo-ffb9589399aa8ae3.wasm sha256:43c622933c9d0e191b6097f5704d60e196f39a7f8d198b80ac0fd43344f91027 968 kind=1 cid=clo-ffb9589399aa8ae3 capc=1 argc=3 arity=68
 leaf clo-ffb9589399aa8ae3 0 "\x02:state"
 leaf clo-ffb9589399aa8ae3 1 "\x02:sorted"
 leaf clo-ffb9589399aa8ae3 2 "\x02:cmp"
@@ -16,4 +16,4 @@ leaf clo-ffb9589399aa8ae3 9 "atom"
 leaf clo-ffb9589399aa8ae3 10 "\x02:vs-type"
 leaf clo-ffb9589399aa8ae3 11 "assoc"
 layout value collection
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314 diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

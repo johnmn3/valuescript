@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a2845429bb333e7e
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
+module clo-a2845429bb333e7e clo-a2845429bb333e7e.wasm sha256:fdc26fae6efb69db69c224445c46896650f7dff983789a3c0b0bf9b30fcedc0a 576 kind=1 cid=clo-a2845429bb333e7e capc=1 argc=1 arity=66
+leaf clo-a2845429bb333e7e 0 "nth"
+leaf clo-a2845429bb333e7e 1 "clo-886f845ae7cc1cfb"
+leaf clo-a2845429bb333e7e 2 "vs.core/rt-vec-lit"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

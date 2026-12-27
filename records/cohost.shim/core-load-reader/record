@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.shim/core-load-reader
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7d8352d32fcdf055d9fa4ce5911e766bc66d05cc07aa3401afbc57dfe6daf5f6 791
+module meta meta.wasm sha256:f524066c37bce7c8896ca1c627fd236c1651e8bdc16bedda1c3ad95000d1eebc 496 kind=0
+module fn fn.wasm sha256:c2ed00fdd60a4cba70c8e168d15e6fbfbf8db9066d8dfe84789ba2061a9a1611 2290 kind=1 arity=65
+leaf meta 0 "cohost.shim/core-load-reader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/as-reader"
+leaf fn 1 "cohost.shim/eval-top-hook"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "cohost.adapter/installed"
+leaf fn 5 "\x02:current-ns"
+leaf fn 6 "\x02:cohost.adapter/absent"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--3"
+leaf fn 9 "identical?"
+leaf fn 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "contains?"
+leaf fn 15 "cohost: adapter provides no "
+leaf fn 16 "vs.core/rt-str2-door"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "\x02:capability"
+leaf fn 19 "cohost.shim/read-one"
+leaf fn 20 "nth"
+leaf fn 21 "\x02:cohost.shim/eof"
+leaf fn 22 "second"
+leaf fn 23 "cohost.shim/eval-hook"
+inline cohost.adapter/current-ns
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Counted t0] [:Counted t1] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t4]] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t5]] [:Get [:or :nil t0] [:key :cohost/kind] [:or :nil t6]] [:Get [:or :nil t0] [:key :kind] t7] [:Get [:or :nil t0] [:key :state] [:atom t2]] [:Get t0 [:key :cohost/kind] [:or :nil t8]] [:Get t0 [:key :kind] t9] [:Get t0 [:key :supers] t1] [:Get t2 [:key :bytes] [:vec t3]] [:Get t2 [:key :pos] :long] [:Join :keyword t10 t11] [:Join :keyword t12 t13] [:Join :keyword t14 t15] [:Join :keyword t16 t17] [:Join [:or :nil [:seq t26]] [:or :nil [:seq t23]] t22] [:Join [:or :nil t8] :nil t25] [:Join t18 :nil t10] [:Join t19 :nil t12] [:Join t20 :nil t14] [:Join t21 :nil t16] [:Join t22 [:or :nil [:seq t23]] [:or :nil t24]] [:Join t4 t7 t18] [:Join t5 t7 t19] [:Join t6 t7 t20] [:Join t8 t9 t21] [:Seqable t1 t26] [:Seqable t24 t23]] [:fn [[[:or :nil t0]] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/core-load-reader" ["rdr"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,12 @@
+=
+apply
+assoc
+bytes
+count
+deref
+first
+get
+java.io.OutputStream/-st
+reset!
+vs.macros/cond-core
+vs.macros/defn-core

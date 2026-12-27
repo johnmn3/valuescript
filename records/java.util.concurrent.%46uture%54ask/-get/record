@@ -1,0 +1,38 @@
+vs-record 1
+name java.util.concurrent.FutureTask/-get
+source src/java/util/concurrent/FutureTask.vs
+span sha256:00764d3b87e77a62a499e8e8587fbdb2b64dcc26e54d38b550b87f4334f0e6e4 396
+module fn fn.wasm sha256:4cd3286335f851dfeef058ac3d3549afd2ea931a548a55e6bc43156678eed9ba 483 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0466cee029b36f339f0bea40cc909606a6df07e2b7aab4a2a3d908d615afa3f9 1876 kind=1 arity=66
+leaf fn 0 "java.util.concurrent.FutureTask/-get"
+leaf fn.1 0 "java.util.concurrent.FutureTask/-await"
+leaf fn.1 1 "\x02:vs-type"
+leaf fn.1 2 "java.util.concurrent.TimeoutException"
+leaf fn.1 3 "\x02:message"
+leaf fn.1 4 "\x02:cause"
+leaf fn.1 5 "vs.core/rt-kvmap-own"
+leaf fn.1 6 "throw-error"
+leaf fn.1 7 "\x02:state"
+leaf fn.1 8 "get"
+leaf fn.1 9 "deref"
+leaf fn.1 10 "\x02:status"
+leaf fn.1 11 "\x02:done"
+leaf fn.1 12 "values-equal"
+leaf fn.1 13 "\x02:value"
+leaf fn.1 14 "\x02:failed"
+leaf fn.1 15 "\x02:error"
+leaf fn.1 16 "map?"
+leaf fn.1 17 "string?"
+leaf fn.1 18 "vs.interop/class-name-of"
+leaf fn.1 19 "java.lang.NullPointerException"
+leaf fn.1 20 ""
+leaf fn.1 21 ": "
+leaf fn.1 22 "str"
+leaf fn.1 23 "java.util.concurrent.ExecutionException"
+leaf fn.1 24 "java.util.concurrent.CancellationException"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34] [[:Arith :add [:any [:no-summary "System/nanoTime"]] t3 t5] [:Get [:or :nil t7] [:key :message] t28] [:Get [:or :nil t9] [:key :message] t29] [:Get t0 [:key :state] [:atom t12]] [:Get t0 [:key :state] [:atom t14]] [:Get t0 [:key :state] [:atom t16]] [:Get t0 [:key :state] [:atom t18]] [:Get t0 [:key :state] [:atom t6]] [:Get t0 [:key :worker] [:atom [:atom t30]]] [:Get t12 [:key :status] t13] [:Get t14 [:key :status] t15] [:Get t16 [:key :status] t17] [:Get t18 [:key :status] t19] [:Get t2 [:key :state] [:atom t20]] [:Get t2 [:key :state] [:atom t22]] [:Get t2 [:key :state] [:atom t24]] [:Get t2 [:key :state] [:atom t26]] [:Get t2 [:key :state] [:atom t8]] [:Get t2 [:key :worker] [:atom [:atom t31]]] [:Get t20 [:key :status] t21] [:Get t22 [:key :status] t23] [:Get t24 [:key :status] t25] [:Get t26 [:key :status] t27] [:Get t6 [:key :error] [:or :nil t7]] [:Get t6 [:key :status] t10] [:Get t6 [:key :value] t1] [:Get t8 [:key :error] [:or :nil t9]] [:Get t8 [:key :status] t11] [:Get t8 [:key :value] t4] [:Join :nil t5 t32] [:Join [:or :nil t7] :nil t33] [:Join [:or :nil t9] :nil t34] [:Join t28 t33 [:or :nil :string]] [:Join t29 t34 [:or :nil :string]]] [:fn [[t0] t1] [[t2 [:or :nil t3]] t4]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.concurrent.FutureTask/-get" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

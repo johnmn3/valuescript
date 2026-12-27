@@ -1,0 +1,71 @@
+vs-record 1
+name cohost.io/set-line-number!
+source vendor/cohost/src/cohost/io.cljc
+span sha256:08f5e146d1a50524bd3b51c4a17142c2067d8d2308012812a4a58be47ca67835 213
+module meta meta.wasm sha256:d00e598eb446a72b8cab3b7684b696107d066a69647a72feaf496e0292a00899 857 kind=0
+module fn fn.wasm sha256:a8ad39bedd99ce7cd1cf10799f1087957195e9f9001de83d2f2354ea668bbc3e 2778 kind=1 arity=66
+leaf meta 0 "cohost.io/set-line-number!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-line-number!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "LineNumberingPushbackReader.setLineNumber: the line here becomes n."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01n"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "\x02:state"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "assoc"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:line-base"
+leaf fn 9 "cohost.io/socket-backed?"
+leaf fn 10 "\x02:under"
+leaf fn 11 "deref"
+leaf fn 12 "\x02:buf"
+leaf fn 13 "\x02:pos"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-max"
+leaf fn 17 "\x02:text"
+leaf fn 18 "vs.core/rt-text-subs3"
+leaf fn 19 "cohost.adapter/installed"
+leaf fn 20 "\x02:index-of"
+leaf fn 21 "\x02:cohost.adapter/absent"
+leaf fn 22 "vs.core/prog--get--3"
+leaf fn 23 "identical?"
+leaf fn 24 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "ex-info"
+leaf fn 27 "throw-error"
+leaf fn 28 "contains?"
+leaf fn 29 "cohost: adapter provides no "
+leaf fn 30 "vs.core/rt-str2-door"
+leaf fn 31 "vs.core/prog--str--2"
+leaf fn 32 "\x02:capability"
+leaf fn 33 "\x0a"
+leaf fn 34 "vs.core/num-neg?"
+leaf fn 35 "vs.core/rt-lng-bits"
+leaf fn 36 "vs.core/num-inc"
+leaf fn 37 "vs.core/prog-h-state-swap-stmt4"
+inline cohost.io/consumed-text
+inline cohost.io/newlines-in
+inline cohost.io/state-of
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :max :long t2 t3] [:Arith :sub t1 :long t5] [:Arith :sub t4 :long t2] [:Counted t6] [:Get t0 [:key :state] [:atom t7]] [:Get t0 [:key :under] t15] [:Get t14 [:key :pos] t4] [:Get t14 [:key :text] t16] [:Get t15 [:key :state] [:atom t14]] [:Get t7 [:key :buf] t6] [:Get t8 [:key :cohost/kind] [:or :nil t10]] [:Get t8 [:key :cohost/kind] [:or :nil t11]] [:Get t8 [:key :cohost/kind] [:or :nil t12]] [:Get t8 [:key :cohost/kind] [:or :nil t9]] [:Get t8 [:key :kind] t13] [:Get t8 [:key :under] t17] [:Join :keyword t18 t19] [:Join :keyword t20 t21] [:Join :keyword t22 t23] [:Join :keyword t24 t25] [:Join t0 t17 [:or :nil t8]] [:Join t10 t13 t26] [:Join t11 t13 t27] [:Join t12 t13 t28] [:Join t26 :nil t24] [:Join t27 :nil t18] [:Join t28 :nil t20] [:Join t29 :nil t22] [:Join t9 t13 t29]] [:fn [[t0 t1] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.io/set-line-number!" ["r" "n"] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

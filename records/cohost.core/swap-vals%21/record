@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.core/swap-vals!
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5c59cdc20f8d2caf967416db807c5caa2746dcd0f985a1bc855930fa231ce231 534
+module meta meta.wasm sha256:ded5fbd2b8103456d968fa4003ae50363cd80841411ea039ab3e48d545c2c77c 1068 kind=0
+module fn fn.wasm sha256:85c6cbce82497f7ca877af0cc1c3598a713cc9913ebf4115f8d02ce64ffa273e 538 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:f1f245e714b055c8e6b60eb01520bc77f865f4a5b2b7057dc4bbf2f2b4e8a100 575 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:68fc6050987a72331c7324335a0bb554faa9fc0ac4acb5ea403ce5516dbb381b 743 kind=1 arity=68
+leaf meta 0 "cohost.core/swap-vals!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01swap-vals!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01atom"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x01x"
+leaf meta 13 "\x01y"
+leaf meta 14 "\x01&"
+leaf meta 15 "\x01args"
+leaf meta 16 "list"
+leaf meta 17 "\x02:doc"
+leaf meta 18 "Atomically swaps the value of atom to be:\x0a  (apply f current-value-of-atom args). Note that f may be called\x0a  multiple times, and thus should be free of side effects.\x0a  Returns [old new], the value of the atom before and after the swap."
+leaf meta 19 "\x02:added"
+leaf meta 20 "1.9"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/dot$swapVals"
+leaf fn 1 "lookup-value"
+leaf fn.1 0 "cohost.core/dot$swapVals"
+leaf fn.1 1 "lookup-value"
+leaf fn.2 0 "cohost.core/dot$swapVals"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "vs.core/rt-vec-lit"
+leaf fn.2 3 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [] [:fn [[t0 t1] t2] [[t3 t4 t5] t6] [[t7 t8 t9 t10] t11] [[t12 t13 t14 t15 & t16] t17]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/swap-vals!" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

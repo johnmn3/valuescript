@@ -1,0 +1,15 @@
+apply
+clojure.core/str
+cohost.shim/h-index-of
+cohost.shim/nn
+conj
+mapcat
+str
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-neg?
+vs.core/prog-h-def-var!
+vs.core/rt-text-subs2
+vs.core/rt-text-subs3
+vs.core/rt-var-of-fn

@@ -1,0 +1,36 @@
+vs-record 1
+name cohost.shim/token-name
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f1215f04903c1c3b3da2bad0c103d08fb4cbfa7332a1dddf40b5ac691c4f2a2a 123
+module meta meta.wasm sha256:862dd38c5ae49f1181d1a366606e019d771b24d2f088d86ed73185aadf518214 797 kind=0
+module fn fn.wasm sha256:d94c81b1161701909321e753ada6db810346fd03c53dc9f146ce06884849ec40 712 kind=1 arity=66
+leaf meta 0 "cohost.shim/token-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01token-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01prefix"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-f7fe2510ccef5f87"
+leaf fn 3 "map"
+leaf fn 4 "apply"
+leaf fn 5 "vs.core/rt-str2-door"
+leaf fn 6 "vs.core/prog--str--2"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/token-name" ["prefix" "c"] [1 :let "a__sdf332353393_0" [2 :var "prefix"] [3 :let "b__sdf332353393_0" [4 :any "no-axiom apply"] [5 :any "str of other than a text and a raw number"]]]]
+cost none :any 4
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,33 @@
+vs-record 1
+name java.io.File/-hlist
+source src/java/io/File.vs
+span sha256:03aaae1ea29992c049686d0e6bc5badd6d5027d9784a53ba042b784a2981932c 411
+order 1
+module fn fn.wasm sha256:c5f1e19a3fb60e641134d143de767867e01e88885ee451cac98d34221550876f 2984 kind=1 arity=65
+leaf fn 0 "java.io.File/-arms?"
+leaf fn 1 "wasi/path-readdir"
+leaf fn 2 "number?"
+leaf fn 3 "count"
+leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 5 "transient"
+leaf fn 6 "persistent!"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "vs.core/rt-map?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "get"
+leaf fn 11 "charCodeAt"
+leaf fn 12 "vs.interop/invoke"
+leaf fn 13 "subs"
+leaf fn 14 "conj!"
+leaf fn 15 "nth"
+leaf fn 16 "clo-7c2a093f4dadc857"
+leaf fn 17 "remove"
+leaf fn 18 "into"
+leaf fn 19 "less-than"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "wasi/path-readdir"]]]]]
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.File/-hlist" ["p"] [1 :if [2 :call "java.io.File/-arms?"] [3 :loop [["cookie" [4 :const 0]] ["acc" [5 :op "vector" []]]] [6 :let "r" [7 :call "wasi/path-readdir" [8 :var "p"] [9 :var "cookie"]] [10 :if [11 :any "no-axiom number?"] [12 :var "r"] [13 :let "vec__0" [14 :call "java.io.File/dirents" [15 :var "r"]] [16 :let "names" [17 :any "no-axiom clojure.core/nth"] [18 :let "c" [19 :any "no-axiom clojure.core/nth"] [20 :let "acc'1" [21 :any "no-axiom into"] [22 :if [23 :let "or__0" [24 :any "no-axiom <"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom nil?"]]] [29 :var "acc'1"] [30 :recur [31 :var "c"] [32 :var "acc'1"]]]]]]]]]] [33 :const 52]]]
+cost none :callee 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.core/*unchecked-math*
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4870ea78870762d29e73ac16d1de6155dcb7edacdbcfd91e1136dc7f1550d48d 45
+module value value.wasm sha256:b10c1c5748f49299979b5c7f194fd67ab7b2c7069e5482320ae1b09c7dfea67b 480 kind=2
+module meta meta.wasm sha256:95e387f855554e3d16f19dc239dcd7a677fdf419bcd10895e6249ce022bc3b8b 694 kind=0
+leaf value 0 "cohost.core/*unchecked-math*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/*unchecked-math*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*unchecked-math*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :boolean
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.core/*unchecked-math*" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

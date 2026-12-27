@@ -1,0 +1,35 @@
+vs-record 1
+name java.io.PushbackReader/-methods
+source src/java/io/PushbackReader.vs
+span sha256:05895b99af61dddc7105550dba9b2702ea393d1c0c2573a6257fe4b07ae2c4cb 1123
+order 1
+module fn fn.wasm sha256:db3cfd5a184e7f9d1defff52ed5628d1e4f039cd8c327ff4f3d74d936e98ba05 1206 kind=1 arity=64
+leaf fn 0 "-readChars"
+leaf fn 1 "java.io.PushbackReader/-read-chars"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "-ready"
+leaf fn 4 "clo-c33235ef62bf48d7"
+leaf fn 5 "read"
+leaf fn 6 "java.io.PushbackReader/-read"
+leaf fn 7 "unread"
+leaf fn 8 "java.io.PushbackReader/-unread"
+leaf fn 9 "ready"
+leaf fn 10 "skip"
+leaf fn 11 "java.io.PushbackReader/-skip"
+leaf fn 12 "markSupported"
+leaf fn 13 "clo-e96a4f9622b37fa4"
+leaf fn 14 "mark"
+leaf fn 15 "clo-43d8ac598c99976d"
+leaf fn 16 "reset"
+leaf fn 17 "clo-0ceb72d327bdefc8"
+leaf fn 18 "close"
+leaf fn 19 "clo-ae8cd98441f11fc4"
+leaf fn 20 "vs.core/rt-ds-lit"
+leaf fn 21 "vs.core/rt-ds-put"
+leaf fn 22 "vs.core/rt-kvmap-ds"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.io.PushbackReader/-methods" [] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
+cost none :any 1
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

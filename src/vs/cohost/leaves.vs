@@ -72,8 +72,9 @@
 
 (defn http-serve
   "cohost's :http-serve leaf: serves `handler` on vs.http.net on the calling thread. A program reaches the host's
-   sockets only on the bridge's loader (vs-aot --host), whose program is one thread (`vs run`'s mesh serves no bridge:
-   src/vs/main/run.vs, build-run), so the server cannot be handed to a future: the leaf serves until the bridge closes
+   sockets only on a bridge host's main thread: vs-aot --host, whose program is one thread, and `vs run`'s mesh, whose
+   workers are muted (BRIDGE_MUTE, src/engine/aot/vs-embed-native-mesh.c: the frame cutter and the answer queue are
+   main's), so the server cannot be handed to a future: the leaf serves until the bridge closes
    and does not return. A caller that starts the server and then waits (ring-jetty's :join? false, then a deref) waits
    inside the server instead; what it serves is the same. :on-listen (fn [port]), when given, is called once the socket
    listens."
