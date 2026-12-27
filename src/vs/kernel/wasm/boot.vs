@@ -16504,10 +16504,46 @@
            (wasm/when (wasm/= c2 35) (wasm/return i))
            (wasm/return (ses_form src (ses_skip src i n) n)))
          (ses_tok src i n)))
+     ;; i at a `#?(` -> 1 when the reader takes a branch of it, else 0 (vs.reader rc-feature?: `:default`, `:vs`, or the file's
+     ;; dialect, the string literal at $dp that `#vs/dialect` named), or -1 for `#?@(`, which reads as any number of forms
+     (wasm/defn- ses_cond [src i n dp]
+       (wasm/let [f 0 e 0 l 0 k 0]
+         (wasm/set! i (wasm/+ i 2))
+         (wasm/when (wasm/bit-or (wasm/>= i n) (wasm/not= (ses_b src i) 40)) (wasm/return -1))
+         (wasm/set! i (wasm/+ i 1))
+         (wasm/block d
+           (wasm/loop lp
+             (wasm/set! f (ses_skip src i n))
+             (wasm/br-if d (wasm/bit-or (wasm/>= f n) (wasm/= (ses_b src f) 41)))
+             (wasm/when (wasm/not= (ses_b src f) 58) (wasm/return -1))
+             (wasm/set! e (ses_tok src f n))
+             (wasm/set! l (wasm/- (wasm/- e f) 1))
+             (wasm/when (wasm/= l 7)   ;; "default"
+               (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load (wasm/+ src (wasm/+ f 25)) :align 1) 1634100580)
+                            (wasm/= (wasm/i32-load (wasm/+ src (wasm/+ f 28)) :align 1) 1953264993))
+                 (wasm/return 1)))
+             (wasm/when (wasm/= l 2)   ;; "vs"
+               (wasm/when (wasm/bit-and (wasm/= (ses_b src (wasm/+ f 1)) 118) (wasm/= (ses_b src (wasm/+ f 2)) 115))
+                 (wasm/return 1)))
+             (wasm/when (wasm/= (ses_b src (wasm/+ dp (wasm/+ l 1))) 34)   ;; the dialect is l bytes
+               (wasm/set! k 0)
+               (wasm/block m
+                 (wasm/loop ml
+                   (wasm/when (wasm/>= k l) (wasm/return 1))
+                   (wasm/br-if m (wasm/not= (ses_b src (wasm/+ (wasm/+ f 1) k)) (ses_b src (wasm/+ (wasm/+ dp 1) k))))
+                   (wasm/set! k (wasm/+ k 1))
+                   (wasm/br ml))))
+             (wasm/set! i (ses_form src (ses_skip src e n) n))
+             (wasm/when (wasm/<= i e) (wasm/return -1))
+             (wasm/br lp)))
+         0))
      ;; the top-level form spans of STRING_LEAF src into block b ([start, end) pairs from b+8; b 0 only counts) -> the
-     ;; count, or -1 (a `#_` or `#?` at the top level, or a span the rules cannot advance over)
+     ;; count, or -1 (a `#_`, a `#?@`, a `#?` in a file that names no dialect, or a span the rules cannot advance over). A
+     ;; `#?(…)` the reader takes a branch of is one form, its span the whole conditional's; one it takes none of is none.
+     ;; MEASURED before (2026-12-26): a file with a `#?` at its top level had no span at all — clout.core, com.stuartsierra.
+     ;; component and two of camel-snake-kebab's, whose every form was compiled again on every edit
      (wasm/defn- ses_scan [src b]
-       (wasm/let [n 0 i 0 s 0 e 0 k 0 c 0]
+       (wasm/let [n 0 i 0 s 0 e 0 k 0 c 0 dp 0]
          (wasm/set! n (wasm/i32-load src :offset 16))
          (wasm/block d
            (wasm/loop l
@@ -16516,7 +16552,18 @@
              (wasm/set! s i)
              (wasm/when (wasm/bit-and (wasm/= (ses_b src i) 35) (wasm/< (wasm/+ i 1) n))
                (wasm/set! c (ses_b src (wasm/+ i 1)))
-               (wasm/when (wasm/bit-or (wasm/= c 95) (wasm/= c 63)) (wasm/return -1)))
+               (wasm/when (wasm/= c 95) (wasm/return -1))
+               (wasm/when (wasm/= c 118)   ;; `#vs/dialect "clj"`: where its string stands
+                 (wasm/set! dp (ses_skip src (ses_tok src i n) n))
+                 (wasm/when (wasm/bit-or (wasm/>= dp n) (wasm/not= (ses_b src dp) 34)) (wasm/return -1)))
+               (wasm/when (wasm/= c 63)
+                 (wasm/when (wasm/zero? dp) (wasm/return -1))
+                 (wasm/set! c (ses_cond src i n dp))
+                 (wasm/when (wasm/< c 0) (wasm/return -1))
+                 (wasm/when (wasm/zero? c)
+                   (wasm/set! i (ses_form src i n))
+                   (wasm/when (wasm/<= i s) (wasm/return -1))
+                   (wasm/br l))))
              (wasm/set! e (ses_form src i n))
              (wasm/when (wasm/<= e s) (wasm/return -1))
              (wasm/when b
@@ -17117,6 +17164,13 @@
                (ses_put stg ss src (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
                  (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) ck rec0 (wasm/- (ses_nrec stg) rec0) deps
                  (program/gapname (program/fnth pir 0))))
+             ;; WHERE A FORM STANDS: `Z <first record> <records> <span start> <span end> 0 0 -` for a form with records. A
+             ;; statement, an expansion's def and the Var store of a defn (its span empty, at its reader form's end) have no K
+             ;; row; by this one the writer keeps each unit under the form it came from (records.vs form-units)
+             (wasm/when (wasm/bit-and (wasm/= nsp pnf) (wasm/>u (ses_nrec stg) rec0))
+               (ses_row ss 90 rec0 (wasm/- (ses_nrec stg) rec0)
+                 (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
+                 (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) 0 0 0))
              ;; THE MACRO LOAD (U2.5): Clojure loads each top-level form before it compiles the next, so a macro defined in a
              ;; request expands in the same request's later forms. Under `exec` (ss+1500: exec and not `units`), an `eval`
              ;; request's defmacro form that compiled whole, with a form after it, is run now — its records and every one

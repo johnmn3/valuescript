@@ -1584,7 +1584,7 @@
               out))
           [] ls))
 
-(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "X" "F"})
+(def ^:private row-tags #{"V" "C" "N" "T" "D" "K" "Y" "E" "I" "S" "R" "J" "A" "X" "F" "Z"})
 
 (defn type-row-entry
   "an F row's line (THE SESSION's `F <id> 0 0 0 0 0 <name> <text>`) -> [name text], or nil for any other line"
@@ -2470,31 +2470,65 @@
                       (swap! u assoc :name (cat* (get @(:stmt-ns ctx) src (basename-noext src)) "/__form" (str stmt))))
                     (swap! u assoc :s 0 :e (count rb))))))))))))
 
-(defn- stmt-named! [src us recs reqbytes]
+(defn form-units
+  "the units one file's load framed, each at its reader form -> {first-record [form seq statement start end]}.
+   spans: [[start end] …], the file's top-level forms; zrows: [[first-record records start end] …], the session's Z rows,
+   where each form it compiled stands (boot.vs ses_unit; an expansion's form stands at its reader form's end); us:
+   [[first-record name start end] …], a K row's unit with its span, any other with nils. A unit no row places is left out.
+   A form has more records than one unit when it is a `do`, a macro call or a defn (its Var's store is a unit of its
+   own): seq is the unit's rank among them, and an unnamed one's number is j, then j + 1,000,000 a unit (request-units).
+   MEASURED before (2026-12-26, dev image 32cd4035276eca52): the form was read off the unit's root number less one
+   offset, though a defn has two roots and a `do` one a form of its own — of usermanager's statements 1,701 had no
+   record, and in a file of ten forms `(note :one)`'s record carried the span of the `do` after it, so an edited
+   statement would have stood as fresh"
+  [spans zrows us]
+  (let [n (count spans)
+        at (fn [s e]   ;; the last form that starts before e holds it
+             (loop [lo 0 hi n]
+               (if (< lo hi)
+                 (let [mid (quot (+ lo hi) 2)] (if (< (first (nth spans mid)) e) (recur (inc mid) hi) (recur lo mid)))
+                 (when (and (> lo 0) (<= (first (nth spans (dec lo))) s) (<= e (second (nth spans (dec lo))))) (dec lo)))))
+        zs (vec zrows)
+        los (mapv first zs)
+        z-of (fn [r0] (let [k (dec (bisect-right los r0))]
+                        (when (>= k 0) (let [z (nth zs k)] (when (< r0 (+ (first z) (second z))) z)))))
+        placed (keep (fn [[r0 nm s e]]
+                       (let [[s e] (if (some? s) [s e] (let [z (z-of r0)] (if z [(nth z 2) (nth z 3)] [nil nil])))
+                             j (when (some? s) (at s e))]
+                         (when (some? j) [j r0 nm])))
+                     us)
+        by-form (reduce (fn [m [j r0 nm]] (assoc m j (conj (get m j []) [r0 nm]))) {} placed)]
+    (reduce (fn [out [j v]]
+              (loop [v (b/sort-by-index (fn [x y] (< (first x) (first y))) v) k 0 m 0 out out]
+                (if (empty? v)
+                  out
+                  (let [[r0 nm] (first v) un (nil? nm) [s e] (nth spans j)]
+                    (recur (rest v) (inc k) (if un (inc m) m)
+                           (assoc out r0 [j k (when un (+ j (* m 1000000))) s e]))))))
+            {} (sort-by first (vec by-form)))))
+
+(defn- stmt-named! [src us recs reqbytes zrows]
   (when-not (contains? compiler-corpus src)
-    (let [todo (filterv (fn [u] (and (nil? (:s @u)) (not (:held @u)))) us)
+    (let [late? (fn [m] (or (= (:seq m) 1000000) (clo? (or (:name m) ""))))
+          mine (filterv (fn [u] (let [m @u] (and (not (:held m)) (not (late? m))))) us)
           srcbytes (some (fn [u] (get reqbytes (:req @u))) us)]
-      (when (and (seq todo) (some? srcbytes))
-        (let [fts (form-texts srcbytes)
-              starts (mapv second fts)
-              by-start (reduce (fn [m [j s]] (assoc m s j)) {} (map-indexed vector starts))
-              deltas (set (keep (fn [u] (let [m @u] (when (and (some? (:name m)) (some? (:s m)) (contains? by-start (:s m)))
-                                                      (- (:form (nth recs (:r0 m))) (get by-start (:s m)))))) us))
-              deltas (if (empty? deltas) #{(reduce min (map (fn [u] (:form (nth recs (:r0 @u)))) us))} deltas)]
-          (if (not= (count deltas) 1)
-            (println (cat* "RECORDS-STATEMENTS " (py-text src) ": the form offset is not one value (["
-                                    (b/join-bytes (interpose ", " (map str (b/sort-ints (vec deltas))))) "]) — statements left unnamed"))
-            (let [delta (first deltas)
-                  nsn (or (ns-of srcbytes) (basename-noext src))]
-              (doseq [u todo]
-                (let [m @u j (- (:form (nth recs (:r0 m))) delta)]
-                  (when (and (<= 0 j) (< j (count fts)))
-                    (let [[f s] (nth fts j)]
-                      (if (some? (:name m))
-                        (if (not (contains-bytes? f (short-name (:name m))))
-                          (println (cat* "RECORDS-STATEMENTS " (py-text src) ": " (py-text (:name m)) " is not named by form " (str j) " — left without a span"))
-                          (swap! u assoc :s s :e (+ s (count f))))
-                        (swap! u assoc :name (cat* nsn "/__form" (str j)) :s s :e (+ s (count f)))))))))))))))
+      (when (and (seq (filterv (fn [u] (nil? (:s @u))) mine)) (some? srcbytes))
+        (let [spans (mapv (fn [[f s]] [s (+ s (count f))]) (form-texts srcbytes))
+              nsn (or (ns-of srcbytes) (basename-noext src))
+              at (form-units spans zrows (mapv (fn [u] (let [m @u] [(:r0 m) (:name m) (:s m) (:e m)])) mine))
+              many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
+              lost (atom [])]
+          (doseq [u mine]
+            (let [m @u v (get at (:r0 m))]
+              (if (nil? v)
+                (when (nil? (:s m)) (swap! lost conj (if (:name m) (py-text (:name m)) (str "record " (:r0 m)))))
+                (let [[j k stmt s e] v]
+                  (when (> (get many j) 1) (swap! u assoc :seq k))
+                  (when (nil? (:s m)) (swap! u assoc :s s :e e))
+                  (when (nil? (:name m)) (swap! u assoc :name (cat* nsn "/__form" (str stmt))))))))
+          (when (seq @lost)
+            (println (cat* "RECORDS-UNPLACED " (py-text src) ": " (str (count @lost)) " units stand at no form the session named, first "
+                           (first @lost) " — the records do not hold the whole file"))))))))
 
 ;; ── the divergence mark (records.py snapshot / mark_divergence) ─────────────────────────────────────────────────
 
@@ -2663,11 +2697,15 @@
                    (om-put units src stay)))
                units (:k units))
         acc (atom {:written [] :changed [] :skipped []})
+        zrows (b/sort-by-index (fn [x y] (< (first x) (first y)))
+                               (vec (keep (fn [f] (when (= (first f) "Z") [(to-int (nth f 1)) (to-int (nth f 2)) (to-int (nth f 3)) (to-int (nth f 4))])) rows)))
         made (atom {})]   ;; source -> the names this write produced from it
     (trace "write: rehomed")
     (doseq [src (:k units)]
       (let [us (om-get units src) produced (atom #{})]
-        (if forms (stmt-form-spans! ctx src us recs reqsrc reqbytes) (stmt-named! src us recs reqbytes))
+        (if forms
+          (stmt-form-spans! ctx src us recs reqsrc reqbytes)
+          (stmt-named! src us recs reqbytes zrows))
         (doseq [u us]
           (let [m @u srcbytes (get reqbytes (:req m))]
             (cond

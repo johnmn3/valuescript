@@ -125,9 +125,19 @@
                                   (let [e (or (:err r) "")] (subs e (max 0 (- (count e) 4000))))))
               false)
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
-              (with-out-str (records/write lay w (str w "/harvest.rows") rec
-                                           (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
-                                           nil))
+              ;; a unit the writer could place at no form has no record: the records do not hold the whole program, so it is
+              ;; said, and kept beside them for a launch that would load them alone. MEASURED before (2026-12-26): the
+              ;; writer's lines were discarded with the rest of its report, 102 of usermanager's 144 files among them
+              (let [un (filterv (fn [l] (str/starts-with? l "RECORDS-UNPLACED "))
+                                (str/split-lines
+                                 (with-out-str (records/write lay w (str w "/harvest.rows") rec
+                                                              (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
+                                                              nil))))
+                    uf (str (fs/dirname rec) "/harvest.unplaced")]
+                (if (seq un)
+                  (do (fs/write-file uf (str (str/join "\n" un) "\n"))
+                      (b/err! ctx (str (str/join "\n" un) "\n")))
+                  (fs/unlink uf)))
               (with-out-str (records/stamps lay rec))
               (fs/unlink (str (fs/dirname rec) "/harvest.refused"))
               (if (and (pos? (or (fs/size (str w "/p.rec")) 0))
@@ -185,15 +195,31 @@
             0 16)
     "-"))
 
+(defn found-dirs
+  "the folders whose listings decide where each of the source files `srcs` was found over `roots` (compose.vs lib-path:
+   the first root that holds the name): a source's own folder, and in every root before its own the folder it would be
+   in, or, where that is absent, the nearest one above it that exists (dir-sig lists a folder's folders too) up to the
+   root itself. MEASURED before (2026-12-26): lx/a.vs written beside the program, whose library lx.a a later root held,
+   and the next launch still ran the later root's"
+  [roots srcs]
+  (let [root-of (fn [p] (some (fn [r] (when (str/starts-with? p (str r "/")) r)) (sort-by (fn [r] (- (count r))) roots)))
+        rels (distinct (map (fn [p] (let [r (root-of p)] [r (if r (fs/dirname (subs p (inc (count r)))) (fs/dirname p))])) srcs))
+        near (fn [r rel] (loop [d (if (= rel ".") r (str r "/" rel))]
+                           (if (or (= d r) (fs/directory? d)) d (recur (fs/dirname d)))))]
+    (vec (distinct (mapcat (fn [[r rel]]
+                             (if r (map (fn [x] (near x rel)) (concat (take-while (fn [x] (not= x r)) roots) [r])) [rel]))
+                           rels)))))
+
 (defn- launch-put!
   "THE LAUNCH's record written: the kept link `ldir` (its `stem`, the records `rec` and sources `lay` its trap map
-   reads), the stat signature of every input and of the threads module (`f`), and each input's folder's (`d`, dir-sig)"
-  [lf ldir stem rec lay inputs]
+   reads), the stat signature of every input and of the threads module (`f`; `-` for one that is not there, so a file
+   that appears is noticed), and that of each folder an input's name was looked up in (`d`, dir-sig: found-dirs)"
+  [lf ldir stem rec lay inputs dirs]
   (let [tw (str ldir "/" stem ".threads.wasm")
         files (distinct (concat inputs [tw]))
         t (str "vs-run-launch 2\ndir " ldir "\nstem " stem "\nrec " rec "\nlay " lay "\n"
                (str/join "\n" (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) files)) "\n"
-               (str/join "\n" (map (fn [p] (str "d " (dir-sig p) " " p)) (distinct (map fs/dirname inputs)))) "\n")]
+               (str/join "\n" (map (fn [p] (str "d " (dir-sig p) " " p)) (distinct (concat (map fs/dirname inputs) dirs)))) "\n")]
     (fs/mkdirs (fs/dirname lf))
     (when (fs/write-file (str lf ".tmp") t) (fs/rename (str lf ".tmp") lf))))
 
@@ -414,9 +440,12 @@
                              (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
             ;; THE LAUNCH's record of a link run or kept (launch-put!): what the next launch checks before deciding
             launch! (fn [ldir]
-                      (launch-put! (launch-file ctx0 abs workers) ldir stem rec lay
-                                   (concat [abs img] (when eve [eve]) (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)])
-                                           (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm)))))
+                      (let [srcs (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm))]
+                        (launch-put! (launch-file ctx0 abs workers) ldir stem rec lay
+                                     ;; the working directory's deps.edn names roots (compose.vs project-paths)
+                                     (concat [abs img (fs/absolute (:pwd ctx0) "deps.edn")] (when eve [eve])
+                                             (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)]) srcs)
+                                     (found-dirs (c/lib-roots ctx) srcs))))
             hit (linked (if unfit? (whole-key) (lkey-of p0)))]
         (if hit
           (do (launch! hit)
