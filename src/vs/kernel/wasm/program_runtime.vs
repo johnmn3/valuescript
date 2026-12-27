@@ -10332,7 +10332,7 @@
        (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return 0))
        (wasm/= (wasm/i32-load x :offset 16) x))
      (wasm/defn- kcc_entry [x own]
-       (wasm/+ (wasm/+ (tmemo 7 213008) 16384)
+       (wasm/+ (wasm/+ (tmemo 7 278544) 16384)
                (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor x own) -1640531535) 20) 5)))
      (wasm/defn- kcc_fill {:return :none} [x own r]
        (wasm/let [e 0 ox 0 ro 0]
@@ -26804,7 +26804,7 @@
            (wasm/set! k (wasm/bit-or b 1))
            ;; THE MULTIMETHOD'S ONE PASS ($ptc_at, $mm_rcv, $mm_kwget at the module's end): this thread's table base once,
            ;; the state word once while no program code runs, the door's receiver tests once
-           (wasm/set! tb (tmemo 7 213008))
+           (wasm/set! tb (tmemo 7 278544))
            (wasm/set! e (ptc_at tb k 0))
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
              (wasm/set! aw (kernel/tally_atom_now a))
@@ -29627,7 +29627,8 @@
                                     (wasm/bit-and (wasm/= (wasm/i32-load (wasm/+ p 8) :align 1) 1734964083)
                                                   (wasm/= (wasm/i32-load8-u (wasm/+ p 12)) 110)))))
        0)
-     (wasm/defn fn_fi {:export "leg:fn-fi"} [name n]
+     ;; the search itself; $fn_fi at the module's end answers a name it has met before without it
+     (wasm/defn- fn_fi_find [name n]
        (wasm/let [t 0 rows 0 pool 0 kp 0 kl 0 lo 0 hi 0 mid 0 r 0 m -1 g -1 k 0 i 0 q 0 ar 1 x 0 hit -1 nh 0 al 0]
          (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return -1))
          (wasm/set! t (ffi_tab))
@@ -95726,7 +95727,7 @@
      ;; slot 1 (P--vs-fn: the kind cond, prog-h-proto-find, the interface hook, "default", Clojure's miss message) — and
      ;; only a type's own entry fills. Leaks bounded by the entries: at most 512 tables and values a thread holds.
      (wasm/defn- ptc_entry [name w]
-       (wasm/+ (tmemo 7 213008)
+       (wasm/+ (tmemo 7 278544)
                (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor name (wasm/* w -2048144789)) -1640531535) 23) 5)))
      ;; the fill: only when the table's own entry for w answers (re-read here under one pin with the Var's root and the
      ;; table's value, so the three words the entry keeps are one consistent read), both holds taken before the pin ends;
@@ -97245,6 +97246,28 @@
            (wasm/i32-store e v :offset 24)
            (wasm/when o (wasm/drop (kernel/tally_drop o))))
          v))
+     ;; THE MEMBER BY NAME, REMEMBERED: $fn_fi_find's answer for (name, n), kept in this thread's $tmemo 7 after its other
+     ;; tables (+213008): 4096 entries [name : 4][n : 4][answer : 4][0 : 4], direct-mapped. MEASURED before (2026-12-27,
+     ;; usermanager's boot with every record's object ready, sampled at 5 ms): $fn_fi 9.8 s of 46.5 s, 9.3 s of it under
+     ;; `DIRECT/redef-<n>`, a loaded record's call of an image's function, which searched the name's text at each call.
+     ;; The key is the leaf's OFFSET, and only a PERMANENT leaf's is kept (tally_count = TALLY_PERM): it is never freed and
+     ;; its text never changes, so its offset names that text for the run and the entry needs no hold. A loaded record's
+     ;; names are such leaves (string_intern, tally_permanent); any other name is searched every time. The answer is fixed:
+     ;; the image's table is sealed before the first form runs ($ffi_tab 0 until then: nothing is kept), and a name that was
+     ;; defined again is $redef_var's to answer, asked before this. (rule 12: per thread, never published; no value of the
+     ;; program's in it; an entry is written whole before it can match; thrown away with the instance.)
+     (wasm/defn fn_fi {:export "leg:fn-fi"} [name n]
+       (wasm/let [e 0 r 0]
+         (wasm/set! e (wasm/+ (wasm/+ (tmemo 7 278544) 213008)
+                              (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor name (wasm/* n -2048144789)) -1640531535) 20) 4)))
+         (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name) (wasm/= (wasm/i32-load e :offset 4) n))
+           (wasm/when name (wasm/return (wasm/i32-load e :offset 8))))
+         (wasm/set! r (fn_fi_find name n))
+         (wasm/when (wasm/bit-and (wasm/= (kernel/tally_count name) 2147483647) (wasm/not= (ffi_tab) 0))
+           (wasm/i32-store e name)
+           (wasm/i32-store e n :offset 4)
+           (wasm/i32-store e r :offset 8))
+         r))
      ;; THE SITE OF NO VAR. Most `:redef` sites of a loaded record name a definition of the image, which has no Var: the call
      ;; asked the registry by content every time and was told so. MEASURED before (2026-12-23, pair cfceda763b7e7369,
      ;; usermanager's compile session, 250 s sampled at 10 ms): 22 % of the session under redef-var's misses. The answers are
@@ -97264,7 +97287,7 @@
              (wasm/set! b (wasm/+ b 1))
              (wasm/br l)))
          h))
-     (wasm/defn- rsc_ntab [] (wasm/+ (tmemo 7 213008) 147456))
+     (wasm/defn- rsc_ntab [] (wasm/+ (tmemo 7 278544) 147456))
      (wasm/defn- rsc_nentry [tb :- :i32 h :- :i64]
        (wasm/+ (wasm/+ tb 16)
          (wasm/shl (wasm/bit-and (wasm/i32-wrap-i64 (wasm/bit-xor h (wasm/shr-u h (wasm/i64-const "32")))) 4095) 4)))
