@@ -392,7 +392,9 @@
         form (fn [d] (get (:by (forms (:part d))) (:dig d)))
         end (apply max (map (fn [i] (:end (forms i))) loaded))
         stood? (fn [d] (and (pos? (:part d)) (< (:part d) top) (not (contains? loaded (:part d))) (not (str/includes? (:name d) "/__form"))))
-        fact? (fn [d] (and (stood? d) (not (flag? d "m"))))
+        ;; a macro's record says all of it (its rest arm's record does not say macro: the text does)
+        macro? (fn [d] (or (flag? d "m") (boolean (re-find #"^\(\s*defmacro\s" (or (:text (form d)) "")))))
+        fact? (fn [d] (and (stood? d) (not (macro? d))))
         some-def (fn [ok? x] (some ok? (defs-of ix x)))
         text? (fn [ok? d] (when-let [f (and (fact? d) (form d))] (ok? f)))
         known (set (mapcat :inlines (:defs ix)))
@@ -414,12 +416,24 @@
                  (filter (fn [y] (some-def ok? y))
                          (mapcat (fn [y] (stands ix y))
                                  (mapcat (fn [x] (mapcat (fn [d] (concat (names-of d) (when-let [f (form d)] (text-names (:part d) (:text f)))))
-                                                         (filter fact? (defs-of ix x))))
+                                                         (filter stood? (defs-of ix x))))
                                          xs))))
-        near (into whole (naming whole (fn [d] (text? (fn [f] (not (re-find #"^\(\s*defmacro\s" (:text f)))) d))))
-        marks (into (set (filter (fn [x] (some-def (fn [d] (text? (fn [f] (<= (:root f) end)) d)) x)) whole))
-                    (filter (fn [x] (some-def (fn [d] (text? (fn [f] (not (str/starts-with? (:text f) "(defn"))) d)) x)) near))
-        by (reduce (fn [m d] (update m (:part d) (fn [v] (conj (or v #{}) (:dig d))))) {} (filter fact? (mapcat (fn [x] (defs-of ix x)) near)))
+        ;; a text the session analyses: one taken in whole that some file loaded can take, a value's, and that of a type, which no
+        ;; cache answers. Whatever it names is given too, to any depth: a name it cannot resolve ends its analysis, silently
+        read? (fn [x] (or (and (contains? whole x) (some-def (fn [d] (text? (fn [f] (<= (:root f) end)) d)) x))
+                          (some-def (fn [d] (text? (fn [f] (not (re-find #"^\(\s*defn-?\s" (:text f)))) d)) x)
+                          (some-def (fn [d] (and (stood? d) (macro? d) (= 1 (.charCodeAt (:name d) 0)))) x)))
+        near (loop [near (into whole (naming whole fact?)) work (vec (filter read? near))]
+               (if (empty? work)
+                 near
+                 (let [more (remove near (distinct (concat (naming work fact?)
+                                                           ;; a macro of the file itself, which it calls by its bare name
+                                                           (mapcat (fn [x] (let [ps (set (map :part (defs-of ix x)))]
+                                                                             (naming [x] (fn [d] (and (contains? ps (:part d)) (stood? d) (macro? d))))))
+                                                                   work))))]
+                   (recur (into near more) (vec (filter read? more))))))
+        marks (vec (filter read? near))   ;; (a macro with a rest arm is compiled: the cache does not answer it)
+        by (reduce (fn [m d] (update m (:part d) (fn [v] (conj (or v #{}) (:dig d))))) {} (filter stood? (mapcat (fn [x] (defs-of ix x)) near)))
         source (fn [nsf ts] (when (seq ts) (str nsf "\n" (str/join "\n" ts) "\n")))]
     {:names (into near (naming marks stood?))
      :marks (vec (sort (distinct (mapcat (fn [x] (map :name (filter fact? (defs-of ix x)))) marks))))
