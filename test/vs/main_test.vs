@@ -617,6 +617,24 @@
     (is (= [] (run/meaning-check! ctx rd rec [a])) "a file that is not in this launch keeps its mark")
     (is (= [] (run/meaning-check! ctx rd rec [a (unit "b.vs" "b" "(ns b)" g)])))
     (is (= [true true] [(held? "a") (held? "b")]))
+    ;; set aside, not gone: a launch whose compile never finished leaves them, and the text they were made of takes them back
+    (let [b1 (unit "b.vs" "b" "(ns b)" g) b2 (unit "b.vs" "b" "(ns b (:require [libb :as l]))" g)
+          empties (fn [] (fs/read-text (str rd "/empty")))]
+      (fs/write-file (str rd "/empty") "d1 a.vs\nd2 b.vs\n")
+      (is (= ["b.vs"] (run/meaning-check! ctx rd rec [a b2])))
+      (is (= [true false "d1 a.vs\n"] [(held? "a") (held? "b") (empties)]))
+      (is (= [] (run/meaning-check! ctx rd rec [a b1])) "the first text again: its records again")
+      (is (= [true true "d1 a.vs\nd2 b.vs\n"] [(held? "a") (held? "b") (empties)]))
+      ;; both kept, each under its own marks
+      (run/meaning-check! ctx rd rec [a b2]) (put! "b") (fs/write-file (str rec "/b/g/record") "second")
+      (is (= [] (run/meaning-check! ctx rd rec [a b1])))
+      (is (= "r" (fs/read-text (str rec "/b/g/record"))))
+      (is (= [] (run/meaning-check! ctx rd rec [a b2])))
+      (is (= "second" (fs/read-text (str rec "/b/g/record"))))
+      ;; a launch stopped before the marks were written: records of no known mark are compiled again, never set aside as another's
+      (fs/write-file (str rd "/meanings") (str (get (run/meanings ctx [a b2]) "a.vs") " a.vs\n"))
+      (is (= ["b.vs"] (run/meaning-check! ctx rd rec [a b1])))
+      (is (not (held? "b"))))
     (fs/rm-rf rd)))
 
 (deftest a-kept-launch-is-of-one-overflow-mode

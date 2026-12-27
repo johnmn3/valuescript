@@ -127,14 +127,35 @@
       (with-out-str (records/bundle lay rec f f [] {:types true :type-limit (ses/type-limit img)}))
       f)))
 
+(defn- names-given
+  "a file that stands as its records, whose names a loaded file may take whole (:refer :all, :use, refer: unit-marks' :all):
+   the evals that make its namespace known to the session with the names its definitions have, before its records are
+   installed. The compiler takes such names from a namespace it has compiled, and an installed record compiles nothing.
+   MEASURED before (2026-12-27, usermanager): an edit of one of four selmer files was refused, `Unable to resolve symbol:
+   parse-accessor in this context`, and the program was linked whole"
+  [rd rec logical n]
+  (let [own (str n "/") at (second (records/named-records rec []))
+        dyn (reduce (fn [m d]
+                      ;; a definition with a rest arm alone stands as that arm's record, `\x01va<ns>/<name>`
+                      (let [nm (:name d) i (.indexOf nm own) x (when-not (neg? i) (subs nm (+ i (count own))))]
+                        (if (and x (or (= i 0) (and (<= i 3) (str/ends-with? (subs nm 0 i) "va"))) (not (str/starts-with? x "__form"))
+                                 (re-matches #"[A-Za-z*+!_?<>=&%$|.'-][A-Za-z0-9*+!_?<>=&%$|.'#-]*" x))
+                          (let [r (second (at nm))]
+                            (if r (update m x (fn [v] (or v (<= 0 (records/find-bytes (:raw r) "\"\\x02:dynamic\"" 0))))) m))
+                          m)))
+                    {} (plan/defs-in (plan/deps-part rd logical)))
+        names (map (fn [x] (str (when (get dyn x) "^:dynamic ") x)) (sort (keys dyn)))]
+    (when (seq names) [[:eval (str "(ns " n ")")] [:eval (str "(declare " (str/join " " names) ")")]])))
+
 (defn- inc-steps
   "a harvest over files ({:logical :nsf} …, the program last), of which those named in changed are loaded and any other
    stands as its records -> {:steps (ses/run-requests) :types}. A file that stands is one bundle of its kept install entries
    (plan/install-part); a changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
-   changed one are no part of the harvest. :types is the bundle that comes first: every file's part of the type table (a
+   changed one are no part of the harvest. whole: {logical namespace} of the files that stand whose names a loaded file may
+   take whole (names-given). :types is the bundle that comes first: every file's part of the type table (a
    summary never depends on which records a session installed), and which definitions of the files that stand are templates;
    nil where no file stands, whose parts may not be kept (type-bundle! then)"
-  [rd lay rec img files changed fns]
+  [rd lay rec img files changed fns whole]
   (let [part (vec (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files))))
         stand (remove (fn [l] (contains? changed l)) (map :logical part))
         have (atom #{})]
@@ -148,7 +169,8 @@
                            (let [l (:logical f)]
                              (if (contains? changed l)
                                (concat (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have)] [[:inst b]]) [[:file l (:nsf f) l]])
-                               [[:body (str "unit-" i ".vsrb") (records/install-bundle (plan/install-part rd rec l have))]])))
+                               (concat (when-let [n (get whole l)] (names-given rd rec l n))
+                                       [[:body (str "unit-" i ".vsrb") (records/install-bundle (plan/install-part rd rec l have))]]))))
                          (range) part))}))
 
 (defn- made-names "the names the last harvest's write left with each source: {source [name …]}" [rd]
@@ -496,22 +518,49 @@
   (into {} (map (fn [[l m]] [l (:mark m)]) (unit-marks ctx units))))
 
 (defn meaning-check!
-  "The records of every unit whose mark (meanings) is not the one they were compiled under are removed, and the marks
-   kept beside them (<rd>/meanings, `<mark> <logical>` lines). A record is reused by its form's text and by the records it
-   was built against (ses/partition-set); neither says that a name in it now means something else. Removed first, the
-   marks written after, so a launch stopped between leaves records of the marks that stand. A whole file's definitions
-   are compiled again, and those built against them. MEASURED before (2026-12-26): a program run on the default core, then
-   unchanged on VS's own, was refused with the first run's records in it (`E 7 230 … cohost.core/merge`)"
+  "The records of every unit whose mark (meanings) is not the one they were compiled under are set aside, and the marks kept
+   beside them (<rd>/meanings, `<mark> <logical>` lines) -> the logical names of the units that have none now. A record is
+   reused by its form's text and by the records it was built against (ses/partition-set); neither says that a name in it now
+   means something else. A whole file's definitions are compiled again, and those built against them. MEASURED before
+   (2026-12-26): a program run on the default core, then unchanged on VS's own, was refused with the first run's records in
+   it (`E 7 230 … cohost.core/merge`).
+   Set aside is one step back, not gone: <rd>/moved/<namespace> with <rd>/moved/<namespace>.marks (the marks it was compiled
+   under, then the namespace's lines of <rd>/empty), and what lies there comes back when its marks are the ones of this
+   launch. MEASURED before (2026-12-27, usermanager): the records were deleted before the compile that replaces them had
+   succeeded; it was refused, and the old text's 272 definitions were compiled again too.
+   The marks of these units are taken out first and written last, and records with no mark are never set aside: a launch
+   stopped between compiles them again and never reads one under another's mark"
   [ctx rd rec units now]
-  (let [f (str rd "/meanings")
+  (let [f (str rd "/meanings") aside (str rd "/moved") empties (str rd "/empty")
         old (into {} (keep (fn [l] (let [i (.indexOf l " ")] (when (pos? i) [(subs l (inc i)) (subs l 0 i)])))
                            (str/split-lines (or (fs/read-text f) ""))))
-        moved (filterv (fn [u] (not= (get old (:logical u)) (get now (:logical u)))) units)]
-    (when (seq moved)
-      (doseq [u moved] (fs/rm-rf (str rec "/" (ses/esc (:ns u)))))
-      (when (fs/write-file (str f ".tmp") (str/join (map (fn [[l m]] (str m " " l "\n")) (sort-by first (merge old now)))))
-        (fs/rename (str f ".tmp") f)))
-    (mapv :logical moved)))
+        moved (filterv (fn [u] (not= (get old (:logical u)) (get now (:logical u)))) units)
+        put! (fn [m] (when (fs/write-file (str f ".tmp") (str/join (map (fn [[l m]] (str m " " l "\n")) (sort-by first m))))
+                       (fs/rename (str f ".tmp") f)))
+        nss (set (map :ns moved))
+        of (fn [n] (sort (map :logical (filter (fn [u] (= n (:ns u))) units))))
+        marks (fn [m ls] (when (every? m ls) (str/join (map (fn [l] (str (m l) " " l "\n")) ls))))
+        back (when (seq moved)
+               (put! (apply dissoc old (map :logical moved)))
+               (fs/mkdirs aside)
+               (vec (mapcat (fn [n]
+                              (let [ls (of n) d (str rec "/" (ses/esc n)) a (str aside "/" (ses/esc n)) note (str a ".marks") t (str a ".tmp")
+                                    [was were] (str/split (or (fs/read-text note) "") #"--\n" 2)
+                                    back? (and (some? were) (= was (marks now ls)) (fs/directory? a))
+                                    here (when (fs/directory? d) (marks old ls))
+                                    lines (filter (fn [l] (contains? (set ls) (subs l (inc (.indexOf l " "))))) (str/split-lines (or (fs/read-text empties) "")))]
+                                (fs/unlink note)
+                                (fs/rm-rf t)
+                                (if here (fs/rename d t) (fs/rm-rf d))
+                                (when back? (fs/rename a d))
+                                (lines-of-files empties (set ls) (when back? (remove (fn [l] (= l "")) (str/split-lines were))))
+                                (when here
+                                  (fs/rm-rf a)
+                                  (when (fs/rename t a) (fs/write-file note (str here "--\n" (str/join (map (fn [l] (str l "\n")) lines))))))
+                                (when back? ls)))
+                            nss)))]
+    (when (seq moved) (put! (merge old now)))
+    (vec (remove (set back) (map :logical moved)))))
 
 (defn- run-tree
   "the records tree of the program abs under the session image img -> {:key :rd :lay :rec :long-overflow}.
@@ -650,7 +699,9 @@
                         hv (if (empty? loaded) true
                                (do (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str (if-let [e (get edited l)] (count (remove (had l) (:digs e))) 0) " " l "\n"))
                                                                                          (filter loaded (map :logical units)))))
-                                   (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img files loaded fns) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
+                                   (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img files loaded fns
+                                                                              (let [taken (set (mapcat (fn [u] (when (contains? loaded (:logical u)) (:all u))) units))]
+                                                                                (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
                         _ (when (string? hv) (fs/rm-rf hv))
                         _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
                         none (none-of rd)
@@ -769,7 +820,7 @@
                     (lines-of-files (str rd "/empty") names (:empty got))
                     (lines-of-files f names (map (fn [l] (str (get marks l) " " l)) (:taken got))))))
             _ (when-not unfit?
-                (lines-of-files (str rd "/empty") (set (meaning-check! ctx rd rec munits marks)) nil))
+                (meaning-check! ctx rd rec munits marks))
             p0 (when-not unfit? (part))
             h0 (when p0 (held))
             changed (when p0 (changed-files units p0 h0 (none)))
@@ -913,7 +964,9 @@
                     (do
                       (when-not (= loaded named) (keep-units! p0 h0))
                       (inc-harvest! ctx img key lay rec
-                                    (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0)))
+                                    (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
+                                               (let [taken (set (mapcat (fn [l] (:all (get marks+ l))) loaded))]
+                                                 (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits))))
                                     eve (= loaded named) nil)))
                dump (when (string? hv) hv)
                _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))

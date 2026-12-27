@@ -773,8 +773,8 @@
                (conj reqs ["eval" rid] ["load" (inc rid)]))))))
 
 (defn run-requests
-  "{:stream :mapping :reqs :insts} of a program's harvest (vs.main.run): steps in load order, [:inst bundle-file] or
-   [:file base ns-form logical], each file an `eval` of its ns form and a `load`; then `emit` and `dump`. :insts the
+  "{:stream :mapping :reqs :insts} of a program's harvest (vs.main.run): steps in load order, [:inst bundle-file],
+   [:eval text] or [:file base ns-form logical], each file an `eval` of its ns form and a `load`; then `emit` and `dump`. :insts the
    requests that install past the first load (records write's `--inst=`)"
   [steps]
   (loop [ss steps rid 1 out [] mapping [] reqs [] insts []]
@@ -784,8 +784,10 @@
       (let [[op base ns logical] (first ss)]
         (if (= op :inst)
           (recur (rest ss) (inc rid) (conj out (request "inst" rid base)) mapping (conj reqs ["inst" rid]) (if (seq mapping) (conj insts rid) insts))
-          (recur (rest ss) (+ rid 2) (conj out (request "eval" rid ns) (request "load" (inc rid) base))
-                 (conj mapping (str (inc rid) "=" logical ":" base)) (conj reqs ["eval" rid] ["load" (inc rid)]) insts))))))
+          (if (= op :eval)
+            (recur (rest ss) (inc rid) (conj out (request "eval" rid base)) mapping (conj reqs ["eval" rid]) insts)
+            (recur (rest ss) (+ rid 2) (conj out (request "eval" rid ns) (request "load" (inc rid) base))
+                   (conj mapping (str (inc rid) "=" logical ":" base)) (conj reqs ["eval" rid] ["load" (inc rid)]) insts)))))))
 
 (defn- ascii-lstrip "bytes.lstrip(): t past its leading ASCII whitespace" [t]
   (let [n (count t)
