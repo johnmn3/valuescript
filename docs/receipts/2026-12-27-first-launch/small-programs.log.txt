@@ -1,0 +1,47 @@
+== tiny-main-1
+label tiny-main-1, started 4:27:10 PM ET, tree 958fa00a9e273550057161e55932056e795200a9, load 1.38 1.46 1.52
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE /tmp/claude-0/s/034846819771/scratchpad/bench/main/bin/vs run tiny.vs
+launch 1: exit 0 after 95489 ms, printed: tiny 3
+launch 2: exit 0 after 1731 ms, printed: tiny 3
+== after-check-1
+== vs run tiny.vs : exit 124, 900052 ms, 2 lines, modules built 2171
+== tiny-after-0
+label tiny-after-0, started 4:41:08 PM ET, tree a3b9d48c8d8ee2eb735a292f00fe89ad9f783ab3, load 1.74 1.78 1.53
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run tiny.vs
+launch 1: exit 0 after 127404 ms, printed: tiny 3
+launch 2: exit 0 after 62 ms, printed: tiny 3
+== tiny-after-1
+label tiny-after-1, started 5:08:45 PM ET, tree 27fddba7ce21a9faf3e45b92bcbece4d299080e7, load 2.24 3.07 2.50
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run tiny.vs
+launch 1: exit 0 after 106894 ms, printed: tiny 3
+launch 2: exit 0 after 63 ms, printed: tiny 3
+== tiny-after-2
+label tiny-after-2, started 5:32:55 PM ET, tree cc69eb423ac8f38a675063800df3ef37b4397e3e, load 0.94 1.92 2.17
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run tiny.vs
+launch 1: exit 0 after 72953 ms, printed: tiny 3
+launch 2: exit 0 after 64 ms, printed: tiny 3
+== tiny-after-3
+label tiny-after-3, started 5:46:06 PM ET, tree b194850f2c6f80865b1ad260ce477c23a59761bc, load 0.53 1.70 2.16
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run tiny.vs
+launch 1: exit 0 after 47412 ms, printed: tiny 3
+launch 2: exit 0 after 57 ms, printed: tiny 3
+== ring-after-1
+label ring-after-1, started 5:11:04 PM ET, tree 27fddba7ce21a9faf3e45b92bcbece4d299080e7, load 1.44 2.53 2.38
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs; right answer: ring 200 c
+launch 1: exit 0 after 165691 ms, printed: ring 200 c
+launch 2: exit 0 after 70 ms, printed: ring 200 c
+== ring-after-3
+label ring-after-3, started 5:41:35 PM ET, tree cc69eb423ac8f38a675063800df3ef37b4397e3e, load 2.70 2.85 2.54
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs; right answer: ring 200 c
+launch 1: exit 0 after 129796 ms, printed: ring 200 c
+launch 2: exit 0 after 67 ms, printed: ring 200 c
+== ring-after-4
+label ring-after-4, started 5:46:54 PM ET, tree b194850f2c6f80865b1ad260ce477c23a59761bc, load 1.62 1.81 2.17
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs; right answer: ring 200 c
+launch 1: exit 0 after 103055 ms, printed: ring 200 c
+launch 2: exit 0 after 70 ms, printed: ring 200 c
+== ring-after-5
+label ring-after-5, started 5:49:11 PM ET, tree b194850f2c6f80865b1ad260ce477c23a59761bc, load 1.01 1.63 2.06
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs; right answer: ring 200 c
+launch 1: exit 0 after 102970 ms, printed: ring 200 c
+launch 2: exit 0 after 69 ms, printed: ring 200 c

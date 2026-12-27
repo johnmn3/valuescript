@@ -1,0 +1,22 @@
+label after-1
+started 2026-12-27 5:52:29 PM ET
+vs tree b194850f2c6f80865b1ad260ce477c23a59761bc
+changed files 0
+machine 4 cores, 5627 MB, load 1.65 1.59 1.96
+command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=<box> SSL_CERT_FILE=<box> PORT=8171 VS_CLJ_ROOTS=<40 library folders> <tree>/bin/vs run um_run.vs
+TIME TO FIRST PAGE: 2015139 ms, HTTP 000
+vs ended by itself, exit code 1
+programs killed for memory: 0
+--- vs's own output, lines that are not one of the per-record builds
+6 ms | vs: no records release is installed yet; `vs hydrate` installs the one this tree pins (fetch + verify, no compile)
+86 ms | vs: the front is this engine pack's own (/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/prebuilt/front)
+15599 ms | vs: compiling 11 Java classes this program names (once): org.apache.commons.codec.binary.Base32, org.apache.commons.codec.binary.Base64, org.apache.commons.codec.binary.Hex, org.apache.commons.fileupload2.core.AbstractFileUpload, org.apache.commons.fileupload2.core.FileItemInput, org.apache.commons.fileupload2.core.FileUploadException, org.apache.commons.fileupload2.core.ProgressListener, org.apache.commons.fileupload2.core.RequestContext, org.apache.commons.io.IOUtils, selmer.node.FunctionNode, selmer.node.TextNode
+269205 ms | vs: the Java classes were not compiled, so a use of one is an error: javac the seat failed (rc 1): t-track-b/tmp-seat-67898215/src/SeatDispatch.java:994: error: cannot find symbol
+269206 ms | (/tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-1/home/.cache/vs/seat/7214cd05adfaafd4.log)
+1977896 ms | vs: session compile of /tmp/vs-run.1798411951543-513-0/um_run.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)
+1977898 ms | vs: compile: session: E row fails the compile: E 5 18298 5 0 0 0 {"t":"ans","r":5,"error":"build: vs-aot --build failed"}
+1980621 ms | E 5 18298 5 0 0 0 {"t":"ans","r":5,"error":"build: vs-aot --build failed"}
+1980623 ms | vs-embed-native: 307 leg rows, 853 function rows from /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.symtab
+1980624 ms | vs-embed-native: image ready: toolchain 20021 us, dlopen 4677 us, instantiate 1162 us (107532 functions)
+2016154 ms | vs-aot: build failed after 191 ms; log /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-1/home/.cache/vs/aot/9dc33b703f9fc29e692867c8259a46ecbd5e181f421f49e4c76a0388e3ee0634.tools/build.log (the tools failed, not the module: the next launch builds it again)
+2016157 ms | vs-aot: build failed after 192 ms; log /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-1/home/.cache/vs/aot/9dc33b703f9fc29e692867c8259a46ecbd5e181f421f49e4c76a0388e3ee0634.tools/build.log (the tools failed, not the module: the next launch builds it again)
