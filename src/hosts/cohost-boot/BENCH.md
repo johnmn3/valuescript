@@ -62,6 +62,13 @@ Run lines:
 
 # usermanager-example: launch to the first page, JVM against VS
 
+## As a user has it: clean install, empty cache, type analysis on (2026-12-27, ET)
+
+`main` 958fa00a9e2 with its own engine pack: **no page**; vs ended by itself after 3,169,979 ms with `Unable to resolve
+symbol: enumeration-seq in this context`. JVM, same machine and same page check, three runs: 4,962 / 4,816 / 4,736 ms.
+Commands, scripts and raw logs: `docs/receipts/2026-12-27-first-launch/`. The launch times further down ran under
+other settings and are not comparable with these.
+
 Measured 2026-12-25 (morning, ET) at 76bfdf3980b on one 4-core Linux x86-64 box, one side at a time. Same sources, same
 libraries. JVM: `java -cp … clojure.main -m usermanager.main <port>`. VS: `vs run um_run.vs`, the program and its
 libraries on cohost.core (the default core), `VS_TYPES=0`. A launch is timed from the process start to the first answered

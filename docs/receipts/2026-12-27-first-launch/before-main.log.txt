@@ -1,0 +1,38 @@
+label before-main-1
+started 2026-12-27 2:58:06 PM ET
+vs tree 958fa00a9e273550057161e55932056e795200a9
+changed files 0
+machine 4 cores, 5775 MB, load 1.02 1.77 2.30
+command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=<box> SSL_CERT_FILE=<box> PORT=8171 VS_CLJ_ROOTS=<40 library folders> <tree>/bin/vs run um_run.vs
+--- second timer script (the first one was ended before its 3,000 s limit; vs was not restarted)
+timing script paused 3:26:42 PM ET, vs (process 27551) runs on; started 2:58:06 PM ET by the kernel's clock
+3:31 PM no page yet, disk   870 MB, ram 5832 MB, built 5187
+3:37 PM no page yet, disk   828 MB, ram 5749 MB, built 6031
+3:42 PM no page yet, disk   790 MB, ram 5650 MB, built 6763
+3:47 PM no page yet, disk   752 MB, ram 5555 MB, built 7499
+TIME TO FIRST PAGE: 3169979 ms, HTTP 000
+vs ended by itself without a page
+programs killed for memory in all: 23
+WAIT-END
+--- vs own output, lines that are not one of the 8,243 per-record builds: first 3, last 12
+77 ms | vs: the front is this engine pack's own (/tmp/claude-0/s/034846819771/scratchpad/bench/main/src/engine/aot/prebuilt/front)
+3101354 ms | vs: session compile of /tmp/vs-compile.1798401487575-238-0/um_run.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)
+3101356 ms | vs: compile: session: E row fails the compile: E 5 2942 2 8871 11105 19648 Unable to resolve symbol: enumeration-seq in this context
+...
+3105992 ms | V 5 2933 577 8858 11105 105657 #'ring.util.response/jar-directory?
+3105993 ms | V 5 2934 434 8859 11105 13008 -
+3105994 ms | V 5 2935 577 8861 11105 86940 #'ring.util.response/connection-content-length
+3105996 ms | V 5 2936 434 8862 11105 12801 -
+3105997 ms | V 5 2937 577 8864 11105 94075 #'ring.util.response/connection-last-modified
+3105999 ms | V 5 2938 434 8865 11105 12470 -
+3106000 ms | V 5 2939 413 8867 11105 47747 -
+3106001 ms | V 5 2940 616 8868 11105 125503 #'ring.util.response/url-response
+3106002 ms | V 5 2941 434 8869 11105 12244 -
+3106004 ms | E 5 2942 2 8871 11105 19648 Unable to resolve symbol: enumeration-seq in this context
+3106005 ms | vs-embed-native: 297 leg rows, 855 function rows from /tmp/claude-0/s/034846819771/scratchpad/bench/main/src/vs/kernel/wasm/valuescript-dev.symtab
+3106007 ms | vs-embed-native: image ready: toolchain 59291807 us, dlopen 4054 us, instantiate 881 us (30060 functions)
+--- the last 4 per-record lines
+3169016 ms | vs-aot: m.wasm: 6 C files for linux-x86_64: 5 from the object cache (0 from the pack), 1 to compile, 4 at a time
+3169017 ms | vs-aot: m.wasm: compiled in 89 ms, linked in 63 ms
+3169019 ms | vs-embed-native: record 8870 1149 B f221f05f8747 cache-hit emit 0 us cc 0 us dlopen 3925 us
+3169021 ms | vs-embed-native: record 8869 434 B cb00e7d417cb cache-hit emit 0 us cc 0 us dlopen 2874 us
