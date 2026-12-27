@@ -1946,8 +1946,11 @@
 (defn- units-of
   "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
    source -> [unit atom …]. insts: the requests, past the first mapped one, that installed records too (`write --inst=`):
-   what they brought is no unit of a file, as what the first install brought is none"
-  [sdir rows reqsrc every insts]
+   what they brought is no unit of a file, as what the first install brought is none.
+   load? (`write --load`): a definition its request framed no K row for (a declare, a def inside a `do`) joins a unit of its
+   name in the same form only: each form of a file has its own records. MEASURED before (2026-12-27, usermanager): `(declare
+   combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none"
+  [sdir rows reqsrc every insts load?]
   (let [[recs clos] (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
         rec (fn [i] (nth recs i))
         named-kind? (fn [r] (contains? #{1 2 3 4} (:kind r)))
@@ -2038,7 +2041,7 @@
                       dr (if (and (nil? dr) (in-req? rid)) (other-file-definer nssrc firstleaf src-of nm rid) dr)
                       cur (when (and (some? dr) (in-req? dr)) nm)]
                   (when cur
-                    (late-add! dr [cur [i] nil]) (swap! kcov conj i) (swap! walked conj i) (reset! cur-dr dr) (reset! cur-form (:form r))
+                    (late-add! dr [cur [i] nil (when (and load? (= dr rid)) (:form r))]) (swap! kcov conj i) (swap! walked conj i) (reset! cur-dr dr) (reset! cur-form (:form r))
                     (reset! cur-late (and (in-req? rid) (not= dr rid))))
                   (recur (inc i) cur))
                 (and (some? cur) (= (:form r) @cur-form) (follows-late? cur @cur-late r))
@@ -2100,8 +2103,8 @@
                                                           :s nil :e nil :deps nil :source src :req rid}))))
                                    units (b/sort-ints (vec (keys groups))))
                      units (reduce (fn [units la]
-                                     (let [[nm idx dps] @la
-                                           u (some (fn [u] (when (= (:name @u) nm) u)) units)]
+                                     (let [[nm idx dps form] @la
+                                           u (some (fn [u] (when (and (= (:name @u) nm) (or (nil? form) (empty? (idxs-of u)) (= form (:form (rec (first (idxs-of u))))))) u)) units)]
                                        (if (nil? u)
                                          (if (seq idx)
                                            (conj units (atom {:name nm :r0 (first idx) :nr (count idx) :idxs idx :s nil :e nil :deps dps :source src :req rid}))
@@ -2855,7 +2858,7 @@
         _ (trace "write: snapshot")
         rows (parse-rows (or (read-bytes out) (die 1 (cat* "records: cannot read " out))))
         _ (trace (str "write: rows " (count rows)))
-        [units recs clos] (units-of sdir rows reqsrc forms insts)
+        [units recs clos] (units-of sdir rows reqsrc forms insts load?)
         _ (trace "write: units-of")
         arity (reduce (fn [m f] (if (= (first f) "A") (assoc m (to-int (nth f 2)) (to-int (nth f 3))) m)) {} rows)
         vanames (into (set (filter va? (map :name recs)))
