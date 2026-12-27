@@ -5,9 +5,8 @@
    Programs a and b, each in a folder of its own, use the library in lib/ (VS_LIB_ROOTS). What a launch compiled is the
    list its harvest leaves (<cache>/vs/run-records/…/harvest.loaded: `<forms no record holds> <file>`). The library is a
    copy under a path of its own, so no earlier run has compiled it.
-   - a's first launch compiles the library and itself; b's compiles b alone, and answers the same;
-   - shelf/local.vs has a letfn: its functions are named by their address in one compile, so its records are never shared
-     and every program compiles it;
+   - a's first launch compiles the library and itself; b's compiles b alone, and answers the same (shelf/local.vs has a
+     letfn, whose functions are named by their form, so another program's are never taken for them);
    - one function of the library edited: c compiles that one form of it, and answers with the edit;
    - d and e launched at once with a library no program has compiled: both answer; f then compiles f alone."
   (:require [clojure.string :as str]
@@ -53,7 +52,7 @@
   (check! "a compiles the library and itself" (= (set (keys c)) #{"util.vs" "top.vs" "local.vs" "a.vs"}) c))
 (let [o (launch "b" "one") c (compiled "b")]
   (check! "b answers" (= o right) o)
-  (check! "b compiles b alone, and the file that names functions by address" (= (set (keys c)) #{"b.vs" "local.vs"}) c))
+  (check! "b compiles b alone" (= (set (keys c)) #{"b.vs"}) c))
 (library! "one" (fn [t] (str/replace t "\"!\"" "\"?\"")))
 (let [o (launch "c" "one") c (compiled "c")]
   (check! "c answers with the edit" (= o edited) o)
@@ -63,7 +62,7 @@
 (let [[d e] (launches ["d" "e"] "two") o (launch "f" "two") c (compiled "f")]
   (check! "d and e at once" (= [d e] [right right]) [d e])
   (check! "f answers" (= o right) o)
-  (check! "f compiles f alone, and that file" (= (set (keys c)) #{"f.vs" "local.vs"}) c))
+  (check! "f compiles f alone" (= (set (keys c)) #{"f.vs"}) c))
 (fs/rm-rf dir)
 (println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
 (System/exit (if (= 0 @bad) 0 1))

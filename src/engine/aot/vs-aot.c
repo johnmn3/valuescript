@@ -1871,9 +1871,14 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
 }
 
 /* ---- THE RECORDS' OBJECTS (`--records <list> <run list>`): `vs run` starts a program from its stored records ----
- * A line of the list is `<a record's module> <the sha256 its record gives it> <what the loader needs of it>`; the run list gets `objects <a shared object>` for each
- * object that holds one of them, then a line a record, `<the sha256 of its bytes> <what the loader needs>`, in the list's order.
- * The line `program` (the program's own file begins there) keeps its place.
+ * A line of the list is `<a record's module> <the sha256 its record gives it> <kind> <what the loader needs of it>`; the run list gets
+ * `objects <a shared object>` for each object that holds one of them, then a line a record, the list's less its path, in the list's
+ * order. The line `program` (the program's own file begins there) keeps its place. Three more lines of the list:
+ *   `root <dir>`   the modules named after it are under dir
+ *   `core <file>`  the run list of the ready-made core the program starts on (vs.main.build run-core): its records are in the core, so
+ *                  each takes its line out of the program's, one for one. A core that holds a definition the program does not is not
+ *                  this program's: exit 68, nothing written
+ *   a statement (kind 0 or 2) is numbered here, in the order the statements run
  *
  * A record's native code is keyed by its bytes, whatever program names it: the store <cache>/.records/<toolchain, 16>/<HOST>.<recipe8>
  * holds batches, <id>.so beside <id>.sha, the records in it (vsmod_describe_<sha, 16> each). Only the records no batch holds are

@@ -19808,8 +19808,8 @@
      ;; THE FORM IN A PRIVATE NAME. A node's address tells the names of one compile apart, and no more: a program run from its
      ;; records holds definitions of several sessions, whose addresses repeat, and two private names that are one name are one
      ;; function. So THE SESSION gives each form's digest before its stages (boot.vs ses_unit: $formtext), and a private name
-     ;; carries it. MEASURED before (2026-12-27, test/hosts/library-records letfn.clj): two files, each with a letfn, the second
-     ;; edited after the first launch: the first file's function answered the second's body
+     ;; carries it. MEASURED before (2026-12-27, test/hosts/private-names): two files, each with a letfn, compiled by two
+     ;; sessions alike up to there: a program of both answered `:a1 :a2 :a1 :b2`, the second file's f with the first's body
      (wasm/defn- form_digest []
        (wasm/let [v 0]
          (wasm/set! v (vars/vr-find-str (lx_intern 979658241 0 4)))   ;; 01 'f' 'd' ':'
