@@ -305,7 +305,15 @@
         given (keep (fn [d] (when (and (own? d) (not (statement? d)) (or (flag? d "v") (contains? inlined (:name d)))) (:name d))) (:defs ix))]
     (if asks?
       (everything ix)
-      {:run run :clo clo :fact (set (remove (fn [n] (contains? run n)) (concat given (mapcat (fn [n] (stands ix n)) used))))})))
+      ;; a fact's records are there too, so the closures their code makes are, and what those make
+      (loop [work (into (vec given) (mapcat (fn [n] (stands ix n)) used)) fact #{} clo clo]
+        (if (empty? work)
+          {:run run :clo clo :fact fact}
+          (let [n (peek work) work (pop work) made (fn [ns] (filter (fn [x] (str/starts-with? x "clo-")) ns))]
+            (cond (or (contains? run n) (contains? fact n) (contains? clo n)) (recur work fact clo)
+                  (get-in ix [:clo n]) (recur (into work (made (get-in ix [:clo n :names]))) fact (conj clo n))
+                  (seq (defs-of ix n)) (recur (into work (made (mapcat :code (defs-of ix n)))) (conj fact n) clo)
+                  :else (recur work fact clo))))))))
 
 (defn- tokens [t] (set (re-seq #"[^\s()\[\]{}\"`~@^,;\\#']+[^\s()\[\]{}\"`~@^,;\\]*" t)))
 

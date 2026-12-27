@@ -47,7 +47,9 @@
   (let [r (reach ["a/plain" "a/rest-fn"])]
     (is (= #{} (:run r)))
     (is (= #{"a/plain" "a/rest-fn"} (:fact r)))
-    (is (= #{} (:clo r)))))
+    (is (= #{} (:clo r))))
+  (testing "with the closures its code makes, and not what those call"
+    (is (= {:run #{} :fact #{"a/lookup"} :clo #{"clo-1"}} (reach ["a/lookup"])))))
 
 (deftest a-macro-is-run-with-what-it-reaches
   (let [r (reach ["a/mac"])]
