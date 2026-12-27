@@ -129,6 +129,17 @@ int main(void) {
   rc = records("VS_AOT_NO_COMPILE=1", fresh, 2, out, sizeof out);
   check(rc == 69, "VS_AOT_NO_COMPILE with one missing: refused, exit 69");
 
+  {   /* the same text through the build of one module, the compile session's way */
+    char so[PATH_MAX * 2], b[PATH_MAX * 2];
+    int whole = 0;
+    snprintf(b, sizeof b, "%s/a b0.wasm", T);
+    rc = run(so, sizeof so, "'%s' --build '%s' 2> \"$T/err\"%s", AOT, b, "");
+    void *h = rc ? 0 : dlopen(so, RTLD_LAZY | RTLD_LOCAL);
+    vsmod_describe_fn g = h ? (vsmod_describe_fn) dlsym(h, "vsmod_describe") : 0;
+    for (uint32_t i = 0; g && i < g()->nimports; i++)
+      if (g()->imports[i].kind == VSMOD_GLOBAL && strstr(g()->imports[i].name, "\xc0\x80thing")) whole = 1;
+    check(whole, "vs-aot --build keeps it whole too");
+  }
   const vsmod_desc *d = object(0);
   check(d != 0, "a record's object found by its bytes");
   if (d) {
