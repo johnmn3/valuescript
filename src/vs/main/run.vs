@@ -22,6 +22,7 @@
             [vs.main.compose :as c]
             [vs.main.deps :as deps]
             [vs.main.fs :as fs]
+            [vs.main.library-store :as libstore]
             [vs.main.read :as rd]
             [vs.main.seat :as seat]
             [vs.main.test :as t]
@@ -429,17 +430,20 @@
   "what the names in each unit's definitions mean, as far as the unit's own text and the core say it: {logical mark}. A
    unit is {:logical :ns :forms}, its text as the compose reads it. A mark is of the core, of the unit's ns form with
    the requires this front wrote into it, of its other top-level require, use, refer, alias and import forms, and, when
-   one of them takes every name of a namespace (:refer :all, use), of all the names the units define. The reporter's
-   require (vs.cohost.report, compose.vs) names nothing and is left out: `vs run x.vs` and `vs -M x.vs` share records"
+   one of them takes every name of a namespace (:refer :all, use), of all the
+   names defined by the units it may mean. The reporter's require (vs.cohost.report, compose.vs) names nothing and is left out: `vs run x.vs` and `vs -M x.vs` share records"
   [ctx units]
   (let [core (c/core-surface-key (dissoc ctx :report-of))
         head? (fn [f h] (and (str/starts-with? f h) (> (.-length f) (.-length h)) (contains? #{32 9 10 12 13 41} (.charCodeAt f (.-length h)))))
-        every (delay (str/join "\n" (sort (keep (fn [[n f]] (when-let [d (ses/def-head f)] (str n "/" d)))
-                                                (mapcat (fn [u] (map (fn [f] [(:ns u) f]) (:forms u))) units)))))]
+        ;; the names of the units a text may name: by the last part of the namespace, so a prefix list names it too; a
+        ;; unit with no ns form is a part of another's namespace, and counts for every text
+        every (memoize (fn [seen] (str/join "\n" (sort (keep (fn [[n f]] (when-let [d (ses/def-head f)] (str n "/" d)))
+                                                             (mapcat (fn [u] (map (fn [f] [(:ns u) f]) (:forms u))) (filter (fn [u] (contains? seen (:logical u))) units)))))))
+        named-in (fn [t] (set (map :logical (filter (fn [u] (let [n (:ns u)] (or (= n "user") (str/includes? t (subs n (inc (.lastIndexOf n "."))))))) units))))]
     (into {} (map (fn [u]
                     (let [t (str/join "\n" (filter (fn [f] (some (fn [h] (head? f h)) names-forms)) (map str/triml (:forms u))))
                           t (str/replace t " [vs.cohost.report]" "")]
-                      [(:logical u) (ses/sha (str core "\n" t (when (some (fn [x] (str/includes? t x)) [":all" "(:use" "(use"]) (str "\n" @every))))]))
+                      [(:logical u) (ses/sha (str core "\n" t (when (some (fn [x] (str/includes? t x)) [":all" "(:use" "(use"]) (str "\n" (every (named-in t))))))]))
                   units))))
 
 (defn meaning-check!
@@ -449,11 +453,10 @@
    marks written after, so a launch stopped between leaves records of the marks that stand. A whole file's definitions
    are compiled again, and those built against them. MEASURED before (2026-12-26): a program run on the default core, then
    unchanged on VS's own, was refused with the first run's records in it (`E 7 230 … cohost.core/merge`)"
-  [ctx rd rec units]
+  [ctx rd rec units now]
   (let [f (str rd "/meanings")
         old (into {} (keep (fn [l] (let [i (.indexOf l " ")] (when (pos? i) [(subs l (inc i)) (subs l 0 i)])))
                            (str/split-lines (or (fs/read-text f) ""))))
-        now (meanings ctx units)
         moved (filterv (fn [u] (not= (get old (:logical u)) (get now (:logical u)))) units)]
     (when (seq moved)
       (doseq [u moved] (fs/rm-rf (str rec "/" (ses/esc (:ns u)))))
@@ -493,7 +496,7 @@
             ;; source: the prelude's piece for it, under its path with `/` spelled `%` — so a library's definitions are
             ;; records of this run's tree, reused by their spans as the program's own are
             libs (mapv (fn [[l text]] (let [fs0 (ses/split-forms text)]
-                                         {:logical (str "lib" (str/replace l "/" "%")) :text text
+                                         {:logical (str "lib" (str/replace l "/" "%")) :path l :text text
                                           :nsf (ses/ns-form fs0) :forms fs0}))
                        (:lib-pieces cm))
             raw (program-text ctx abs)
@@ -533,10 +536,25 @@
             ;; A PROGRAM NO SESSION HOLDS (below): its records are not read — the whole compile links it from source
             unfit (str rd "/session.unfit")
             unfit? (fs/file? unfit)
+            munits (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
+                         {:logical logical :ns nsn :forms forms})
+            marks (when-not unfit? (meanings ctx munits))
+            ;; THE LIBRARY STORE (library_store.vs): the files that are no part of the project, by their mark
+            mine (vec (concat (when-let [d (env ctx "VS_SOURCE_DIR")] [(fs/strip-one-slash (b/path ctx d))]) (c/project-paths ctx)))
+            shared (when marks
+                     (mapv (fn [l] (assoc l :mark (get marks (:logical l))))
+                           (filter (fn [l] (and (str/starts-with? (:path l) "/") (not-any? (fn [d] (fs/under? (:path l) d)) mine))) libs)))
+            shelf (str (b/cache-home ctx) "/vs/library-records/" key)
+            _ (when (seq shared)
+                (let [f (str rd "/meanings")
+                      has (set (map (fn [l] (subs l (inc (.indexOf l " ")))) (str/split-lines (or (fs/read-text f) ""))))
+                      got (libstore/take! shelf rec (remove (fn [l] (contains? has (:logical l))) shared))
+                      names (set (:taken got))]
+                  (when (seq names)
+                    (lines-of-files (str rd "/empty") names (:empty got))
+                    (lines-of-files f names (map (fn [l] (str (get marks l) " " l)) (:taken got))))))
             _ (when-not unfit?
-                (lines-of-files (str rd "/empty") (set
-              (meaning-check! ctx rd rec (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
-                                                 {:logical logical :ns nsn :forms forms}))) nil))
+                (lines-of-files (str rd "/empty") (set (meaning-check! ctx rd rec munits marks)) nil))
             p0 (when-not unfit? (part))
             h0 (when p0 (held))
             changed (when p0 (changed-files units p0 h0 (none)))
@@ -666,6 +684,10 @@
                files (when (every? :nsf libs) units)
                ;; without the ready-made core the dump is what is linked, so every file is loaded
                loaded (if core changed named)
+               ;; what this harvest is to compile, a line a file: `<its forms no record holds> <logical>`
+               _ (when (and need? files (not unfit?))
+                   (let [gap (frequencies (map first (:missing h0)))]
+                     (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str (get gap l 0) " " l "\n")) (filter loaded (map :logical units)))))))
                hv (when (and need? files (not unfit?))
                     (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0) (:clos h0)) eve (= loaded named)))
                dump (when (string? hv) hv)
@@ -674,6 +696,11 @@
                out? (fs/file? unfit)
                p (when-not out? (if hv (part) p0))
                h1 (when (and hv core (not out?)) (held))
+               _ (when (and h1 (not (fs/file? (str rd "/harvest.unplaced"))))
+                   (let [gap (into (set (map first (:missing h1))) (map (fn [n] (:source (:record (get (:infos p) n)))) (:stale p)))]
+                     ;; the program has its own records: a store that cannot be written costs the next program a compile, not this one its start
+                     (try (libstore/give! shelf rec (none) (filter (fn [l] (and (contains? loaded (:logical l)) (not (contains? gap (:logical l))))) shared))
+                          (catch :default e (b/err! ctx (str "vs: the library store was not written: " (ex-message e) "\n"))))))
                rest1 (when h1 (changed-files units p h1 (none)))
                ran (when (and h1 (empty? rest1)) (start! h1))
                kept (when-not (or out? ran dump) (linked (lkey-of p)))]

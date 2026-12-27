@@ -677,7 +677,7 @@
   (let [i (if (starts? raw "minter ") 0 (let [j (find-bytes raw "\nminter " 0)] (if (< j 0) -1 (inc j))))]
     (if (< i 0) [] [(subs raw i (line-end raw i (count raw)))])))
 
-(defn- leaf-clos
+(defn leaf-clos
   "the lifted closures the record's leaf lines name (records.py's `\"(clo-[0-9a-f]{16})\"$` on each `leaf ` line), in
    line order"
   [r]
