@@ -17,6 +17,7 @@
    native engine (BUILD-CUTOVER §5a groups 3 and 4)."
   (:require [clojure.string :as str]
             [vs.host :as h]
+            [vs.main.beside :as beside]
             [vs.main.build :as b]
             [vs.main.clj :as clj]
             [vs.main.compose :as c]
@@ -281,9 +282,10 @@
   "inc-harvest!'s session and write over steps, a file at a time: the session hands out what a file made and goes on with the
    next (vs.toolchain.session part-requests), and the file's records and their stamps are written meanwhile (records.vs
    write-part!). A launch killed on the way leaves the files written before: the next one compiles the others. w: the session's
-   directory; early: is there a session begun with the core (open-session). -> true, false or {:more …} as inc-harvest!, a
+   directory; early: is there a session begun with the core (open-session); written! is told each file that was written, and
+   the names it made. -> true, false or {:more …} as inc-harvest!, a
    refused or lost file's records and those of the files after it not written"
-  [ctx img key lay rec w ovf lacks steps early]
+  [ctx img key lay rec w ovf lacks steps early written!]
   (let [rd (fs/dirname rec) parts (ses/part-requests steps) lost (atom [])
         standing? (boolean (seq (fs/list-names rec)))
         writer (records/part-writer lay w rec key (when (seq ovf) "throw"))
@@ -304,6 +306,7 @@
                            {:gone gone}
                            (do (lines-of-files (str rd "/empty") #{logical} (map (fn [l] (subs l 14)) (report-lines report "RECORDS-EMPTY ")))
                                (swap! lost into (lost-lines report))
+                               (written! logical (:made @writer))
                                nil))))))))
         through (fn [s] (when s (open/through! s parts file-of took)))
         r (or (when early (through (taken! (:early ctx))))
@@ -337,13 +340,14 @@
    harvest session is launched in the mode — the word `ovfthrow` among its launch words (build.vs ovf-words) — and each
    record written says so (`overflow throw`). types: the type table's bundle, when the caller has it (its bytes); stamp!:
    given the names the write left with each source ({source [name …]}), it stamps the records, else every one is.
-   by-file?: written a file at a time (harvest-by-file!), for a launch that starts from the records and needs no dump.
+   by-file: nil, or told of each file (its name and those it made) as it is written, a file at a time (harvest-by-file!), for a
+   launch that starts from the records and needs no dump.
    <rec>/../made says those names, a line each.
    Kept beside the records: <rec>/../empty, the forms that made no code (`<digest> <source>`), and
    <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
    discarded with the rest of its report, 102 of usermanager's 144 files among them"
-  [ctx img key lay rec {:keys [steps types stream lacks] known :first} eve whole? stamp! by-file?]
+  [ctx img key lay rec {:keys [steps types stream lacks] known :first} eve whole? stamp! by-file]
   (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")
         early (when-let [a (:early ctx)] @a)
         ;; what the served stream's bundle holds past the core's, which a session begun early has installed (early-session!)
@@ -375,8 +379,8 @@
                                             :body [:inst f]
                                             s))
                                         steps)))]
-       (if by-file?
-        (harvest-by-file! ctx img key lay rec w ovf lacks steps early)
+       (if by-file
+        (harvest-by-file! ctx img key lay rec w ovf lacks steps early by-file)
         (let [{:keys [stream mapping reqs insts]} (ses/run-requests steps)
             r (or (when early (open/finish! (taken! (:early ctx)) stream)) (inc-session! (inc-session-argv ctx img w) stream))
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
@@ -424,9 +428,9 @@
    definition it named and was not told of, and once more with everything when a form was refused: a reach too small costs
    time, never another record. MEASURED before (2026-12-27, usermanager.controllers.user with nothing installed): its
    render-page compiled to other code, a call's rest arguments not packed, and the session said nothing"
-  [ctx img key lay rec steps-of eve whole? stamp! by-file?]
+  [ctx img key lay rec steps-of eve whole? stamp! by-file]
   (loop [more []]
-    (let [r (inc-harvest! ctx img key lay rec (steps-of more) eve whole? stamp! by-file?) m (when (map? r) (:more r))]
+    (let [r (inc-harvest! ctx img key lay rec (steps-of more) eve whole? stamp! by-file) m (when (map? r) (:more r))]
       (if m (recur (if (or (= m :all) (every? (set more) m)) :all (into more m))) r))))
 
 (def ^:private silent-heads
@@ -779,6 +783,20 @@
 (defn- stream-bundle [ctx]
   (let [u (env ctx "VS_EVE_STREAM_USE")] (when (and u (pos? (or (fs/size (str u "/eve.vsrb")) 0))) (str u "/eve.vsrb"))))
 
+(defn- objects-io
+  "the builds vs.main.beside asks for: `vs-aot --records` over a list, for the objects alone (its run list is not kept). Two
+   jobs: the compile and the front's own work go on beside it"
+  [ctx rd]
+  (let [f (str rd "/objects") gone (fn [] (fs/unlink (str f ".list")) (fs/unlink (str f ".run")))]
+    {:start! (fn [t]
+               (when (fs/write-file (str f ".list") t)
+                 (try (assoc (h/proc-open [(b/aot ctx) "--records" (str f ".list") (str f ".run")]
+                                          {:in :null :out :null :err :pipe :env {"VS_AOT_JOBS" "2"}})
+                             :said (atom {:text [] :rid nil :over? false}))
+                      (catch :default _ (gone) nil))))
+     :ended? said!
+     :close! (fn [p] (h/net-close (:err p)) (h/proc-wait (:id p)) (gone))}))
+
 (defn- start-list!
   "the run list of a program's files (units: their {:clos :run}, in load order, its own the last), made ready (run-list!)"
   [ctx rd rec core units]
@@ -896,7 +914,7 @@
                                    (reach-harvest! ctx img key lay rec (fn [more] (inc-steps rd lay rec img files loaded fns
                                                                               (let [taken (taken-whole (into {} (map (fn [u] [(:logical u) (:all u)]) units)) loaded)]
                                                                                 (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))
-                                                                              (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp! false)))
+                                                                              (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp! nil)))
                         _ (when (string? hv) (fs/rm-rf hv))
                         _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
                         none (none-of rd)
@@ -1063,9 +1081,24 @@
             launch! (fn [how] (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of))
             link-of (fn [ldir] {:dir ldir :stem stem :rec rec :lay lay})
             ;; THE RECORDS' RUN of what the tree holds, when it holds the whole program: h is held's
+            lim (when (ses/builder-types? img) (ses/type-limit img))
+            ;; the files whose part of the plan was kept as they were written (written!), each with its run lines then and its
+            ;; closures': one that had no record then may have a later file's now
+            kept-parts (atom {})
             keep-units! (fn [p h]
-                          (let [at (second (records/named-records rec [])) lim (when (ses/builder-types? img) (ses/type-limit img))]
-                            (every? (fn [u] (plan/keep-unit! rd rec (:logical u) (get (:units h) (:logical u)) at (fn [n] (:record-sha (get (:infos p) n))) lim true)) units)))
+                          (let [at (second (records/named-records rec []))]
+                            (every? (fn [u]
+                                      (let [l (:logical u) unit (get (:units h) l)]
+                                        (or (= (get @kept-parts l) [(:run unit) (:clos unit)])
+                                            (plan/keep-unit! rd rec l unit at (fn [n] (:record-sha (get (:infos p) n))) lim true))))
+                                    units)))
+            objects (beside/builder (objects-io ctx rd) rec 400)
+            ;; a file is written: what a later launch asks of it is kept, and its objects are begun, while the next is compiled
+            written! (fn [l names]
+                       (let [[rs at] (records/named-records rec names) unit (records/file-unit rs (or (fs/read-text (str lay "/" l)) "") (none) at)]
+                         (when (empty? (:missing unit))
+                           (when (plan/keep-unit! rd rec l unit at (fn [_] nil) lim false) (swap! kept-parts assoc l [(:run unit) (:clos unit)]))
+                           (beside/add! objects unit))))
             keep-plan! (fn [p h]
                          (let [none (none)]
                            (when (and (not (:seat-failed ctx)) (keep-units! p h))
@@ -1167,8 +1200,10 @@
                                                eve (j/java-builtin ctx) more))
                                     eve (= loaded named) nil
                                     ;; the ready-made core starts from the records: files that have none yet are written as they come
-                                    (and core (> (count loaded) 1)
-                                         (not-any? (fn [n] (contains? loaded (:source (:record (get (:infos p0) n))))) (:fresh p0))))))
+                                    (when (and core (> (count loaded) 1)
+                                               (not-any? (fn [n] (contains? loaded (:source (:record (get (:infos p0) n))))) (:fresh p0)))
+                                      written!))))
+               _ (beside/done! objects)
                dump (when (string? hv) hv)
                _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
                    (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))

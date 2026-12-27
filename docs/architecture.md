@@ -73,6 +73,9 @@ The records of a first launch are written a file at a time (`src/vs/main/run.vs`
 session hands out what that file made (`part`) and goes on with the next, while the front writes the file's records and stamps
 (`src/vs/toolchain/records.vs` write-part!). They are, byte for byte, those one write of the whole session makes. A launch
 killed on the way leaves the files it finished; the next one compiles the others.
+What a later launch asks of a file (`<tree>/units`, `src/vs/main/plan.vs`) is kept as the file is written, and its records'
+native objects are begun then, in batches, one build at a time (`src/vs/main/beside.vs`); the launch's own `vs-aot --records`
+makes what is left.
 
 A program linked whole remains for `vs compile`, for a program on the builder (`VS_CORE=vs`), and for a program whose records do
 not hold a whole file: that launch says so on stderr.

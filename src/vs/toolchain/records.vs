@@ -2859,10 +2859,14 @@
      :missing (vec (mapcat (fn [[src u]] (map (fn [i] [src i]) (:missing u))) units))}))
 
 (defn named-records
-  "the records of the named definitions (those there are) and how a closure's is found, for file-unit -> [[[relpath record] …] at]"
+  "the records of the named definitions (those there are), in the tree's own order (all-defs: records of one form with one
+   place stand in it), and how a closure's is found, for file-unit -> [[[relpath record] …] at]"
   [root names]
   (let [rd (memoize (fn [n] (let [rel (def-rel n) raw (read-bytes (join-path (join-path root rel) "record"))] (when raw [rel (read-record raw)]))))]
-    [(vec (keep rd names)) rd]))
+    [(let [cut (fn [rel] (let [i (index-of-byte rel 47 0)] [(subs rel 0 i) (subs rel (inc i))]))]
+       (b/sort-by-index (fn [[x _] [y _]] (let [[n a] (cut x) [m z] (cut y) c (b/cmp-bytes n m)] (if (= c 0) (< (b/cmp-bytes a z) 0) (< c 0))))
+                        (vec (keep rd names))))
+     rd]))
 
 (defn run-order
   "units ([{:run :clos} …], in load order) as one text of a run list, a closure once, ahead of the first that names it;
@@ -3425,7 +3429,7 @@
 (defn write-part!
   "the records of the part request rid handed out, of the file its request req loaded ([req source file]), into the tree, and
    their stamps; insts: the requests that installed records in it -> 0, or 3 (write: a record lost). Its report is write's.
-   The stamps are what `stamps` leaves once every part is written: a record written before a definition it depends on has its
+   Its names are then (:made @w). The stamps are what `stamps` leaves once every part is written: a record written before a definition it depends on has its
    own again when that one is"
   [w rid t [req source file] insts]
   (let [{:keys [root users texts] :as st} @w
@@ -3438,7 +3442,7 @@
                                (text-lines (read-bytes (join-path (join-path root (def-rel nm)) "deps")))))
             before (into #{} (mapcat (fn [nm] (get users nm))) names)]
         (swap! texts (fn [m] (reduce (fn [m nm] (dissoc m (def-rel nm))) m names)))
-        (swap! w assoc :vanames (:vanames r) :cidinfo (:cidinfo r)
+        (swap! w assoc :vanames (:vanames r) :cidinfo (:cidinfo r) :made names
                :users (reduce (fn [m nm] (reduce (fn [m d] (assoc m d (conj (get m d []) nm))) m (deps nm))) users names))
         (let [text (fn [rel] (let [m @texts] (if (contains? m rel) (get m rel)
                                                  ;; one that is not there may come with a later part

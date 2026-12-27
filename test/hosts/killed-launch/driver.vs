@@ -80,6 +80,7 @@
       (cond ended? (do (println (str "     first launch: killed " kills " times, " middle " launches went on from another's files"))
                        (check! "first launch: the answer" "true" out)
                        (check! "first launch: no unit is without a record" "" (sh "find" (tree) "-name" "harvest.unplaced"))
+                       (check! "first launch: no list of the builds beside it is left" "" (sh "find" (tree) "-name" "objects.*"))
                        (check! "first launch: one went on with the files another left" true (pos? middle))
                        (check! "nothing changed, nothing is compiled" [true "true" now] (let [[e o] (launch! 600)] [e o (records)])))
             (< s 300) (recur (+ s 3) now (or at open) middle (inc kills))
