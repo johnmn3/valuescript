@@ -12146,7 +12146,7 @@
      ;; `((fn [] (+ 5 20)))` both 3, `((fn [] :a))` / `((fn [] :b))` both :a; eve_integration_test.vs read
      ;; `@(future (+ 10 20))` as 3. $cidfix answers "clo-" + 16 hex of an FNV-1a-64 over the closure node's
      ;; CONTENT: the typekeys and counts, every node field by its shape's kind (an i32 field its value, a ref its
-     ;; content, the IRFn meta handle whether it is present), every list element, a leaf by its bytes, a boxed
+     ;; content, the IRFn meta handle whether it is present, a self slot which fn it is: $cidn), every list element, a leaf by its bytes, a boxed
      ;; number by its payload. The producer fix is jit_wasm.vs `-u37-hash-flat-node` at a bake; this row retires
      ;; then.
      ;; P2.6 (§5 history-free, L4): NOTHING HASHES AN ADDRESS, and nothing past a block's own bytes is read. A
@@ -12189,8 +12189,49 @@
          (wasm/when (wasm/= tk 1313624096) (wasm/return (wasm/= i 2)))   ;; IRLoop budget
          (wasm/when (wasm/= tk 1313427028) (wasm/return (wasm/zero? i)))   ;; IRInterop kind
          0))
-     (wasm/defn- cidh {:return :i64} [h :- :i64 x :- :i32 dep :- :i32]
-       (wasm/let [n 0 i 0 tk 0 w 0]
+     ;; A SELF SLOT is a number of the process: $ass counts every named fn the process analyzed, so what it had compiled before
+     ;; stood in the name of every closure that calls itself. MEASURED 2026-12-27: three times `(defn a. [g] (fn nm [x] (g x)))`
+     ;; in one session, three names (…a85efc, …051799, …950dd8) for one module; the same without `nm`, one name. So it is hashed
+     ;; as which fn of the closure it is: the count of the fns with a self slot that stand before it. No two fns of a closure
+     ;; share it, and the code a closure is lowered to holds no self slot (sc_walk: a self-call is by name). A slot no fn of
+     ;; the closure has is another closure's, which its code would name: it stays the number it is.
+     (wasm/defn- cid_self [tk i w]
+       (wasm/bit-and (wasm/< w 0)
+         (wasm/bit-or (wasm/bit-and (wasm/= tk 1313623875) (wasm/zero? i))     ;; IRLocal slot
+                      (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 3)))))   ;; IRFn selfSlot
+     ;; the fns with a self slot in $x, c met before it: their count so far, or -1 - (the count before the one whose slot is $s)
+     (wasm/defn- cidn [x s dep c]
+       (wasm/let [n 0 i 0 tk 0 w 0 nd 0]
+         (wasm/when (wasm/> dep 400) (wasm/return c))
+         (wasm/set! nd (irnode_p x))
+         (wasm/when (wasm/zero? (wasm/bit-or nd (irlist_p x)))
+           (wasm/when (wasm/bit-or (wasm/bit-or (wasm/< x 0) (wasm/<u x 65536))
+                        (wasm/>u (wasm/+ x 32) (slab_bytes)))
+             (wasm/return c))
+           (wasm/when (wasm/= (wasm/i32-load x) -791621423)   ;; an INT32 box around a node or a list ($il_copy)
+             (wasm/set! w (wasm/i32-load (wasm/+ x 16)))
+             (wasm/when (wasm/bit-or (irnode_p w) (irlist_p w))
+               (wasm/return (cidn w s (wasm/+ dep 1) c))))
+           (wasm/return c))
+         (wasm/when nd (wasm/set! tk (wasm/i32-load x)))
+         (wasm/when (wasm/= tk 1313230368)   ;; IRFn [params body meta selfSlot variadic]
+           (wasm/set! w (wasm/i32-load (wasm/+ x 36)))
+           (wasm/when (wasm/< w 0)
+             (wasm/when (wasm/= w s) (wasm/return (wasm/- -1 c)))
+             (wasm/set! c (wasm/+ c 1))))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (wasm/zero? (wasm/bit-and nd (wasm/bit-or (cid_rawf tk i x)
+                                                       (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 2)))))
+               (wasm/set! c (cidn (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) s (wasm/+ dep 1) c))
+               (wasm/when (wasm/< c 0) (wasm/return c)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         c))
+     (wasm/defn- cidh {:return :i64} [h :- :i64 x :- :i32 dep :- :i32 root :- :i32]
+       (wasm/let [n 0 i 0 tk 0 w 0 k 0]
          (wasm/when (wasm/> dep 400) (wasm/return h))
          (wasm/when (irlist_p x)
            (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -12198,7 +12239,7 @@
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1)))
+               (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1) root))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return h))
@@ -12213,10 +12254,14 @@
                ;; every field by its shape's kind (see $cid_rawf); the IRFn meta handle hashes as present or absent
                ;; (its slot is the 'map ' FORM $irfncreate stored, as jit_wasm.vs -u37-hash-handle-field reads it)
                (wasm/if (cid_rawf tk i x)
-                 (wasm/set! h (cidh_w h w))
+                 (wasm/do
+                   (wasm/set! k (wasm/if (cid_self tk i w) (cidn root w 0 0) 0))
+                   (wasm/if (wasm/< k 0)
+                     (wasm/set! h (cidh_w (cidh_w h 543583347) k))   ;; 'slf '
+                     (wasm/set! h (cidh_w h w))))
                  (wasm/if (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 2))
                    (wasm/set! h (cidh_w h (wasm/>u (irunboxn w) 65535)))
-                   (wasm/set! h (cidh h w (wasm/+ dep 1)))))
+                   (wasm/set! h (cidh h w (wasm/+ dep 1) root))))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return h))
@@ -12241,7 +12286,7 @@
          (wasm/when (wasm/= tk -791621423)
            (wasm/set! w (wasm/i32-load (wasm/+ x 16)))
            (wasm/when (wasm/bit-or (irnode_p w) (irlist_p w))
-             (wasm/return (cidh (cidh_w h tk) w (wasm/+ dep 1))))
+             (wasm/return (cidh (cidh_w h tk) w (wasm/+ dep 1) root)))
            (wasm/return (cidh_w (cidh_w h tk) w)))
          (wasm/when (wasm/= tk -151587082)   ;; FLOAT64: its eight payload bytes
            (wasm/return
@@ -12266,7 +12311,7 @@
              (wasm/block d
                (wasm/loop l
                  (wasm/br-if d (wasm/>= i n))
-                 (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1)))
+                 (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1) root))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l)))
              (wasm/return h)))
@@ -12287,7 +12332,7 @@
          ;; every append is a fresh coalescing-region block (MEASURED: vs.wasm.parse form 112's closure trapped
          ;; in $st, then in $alloc_sized). The content hash below is what tells two closures apart.
          (wasm/set! s0 (mklit 7302243 0 3))   ;; "clo"
-         (wasm/set! h (cidh (wasm/i64-const "0xcbf29ce484222325") (uzp node) 0))
+         (wasm/set! h (cidh (wasm/i64-const "0xcbf29ce484222325") (uzp node) 0 (uzp node)))
          (wasm/set! stg (alloc_sized 18))
          (wasm/i32-store8 stg 45)   ;; '-'
          (wasm/block d
