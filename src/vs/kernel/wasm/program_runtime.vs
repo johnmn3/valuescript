@@ -29124,6 +29124,13 @@
          (wasm/when o (wasm/drop (vars/vr-set ln o)))
          (wasm/when (wasm/not= x -1) (wasm/throw f1gap x))
          (vars/vr-find-root name)))
+     ;; does name's value wait for its first read (held_def), its init not begun? Runs nothing
+     (wasm/defn- heldp [name]
+       (wasm/let [h 0]
+         (wasm/when (wasm/zero? (wasm/i32-load 564)) (wasm/return 0))
+         (wasm/set! h (vars/vr-find-root (intern_leaf (scat (mklit 980837377 0 4) name))))   ;; "\x01dv:"
+         (wasm/when (wasm/zero? h) (wasm/return 0))
+         (wasm/zero? (nilp h))))
      (wasm/defn- var_lookup [name]
        (wasm/let [v 0 i 0 n 0]
          ;; the registry's own read (vars/vr-find-str): this thread's binding first, else the table's row, its
@@ -97434,7 +97441,11 @@
          ;; a registry value is a root, but for the name's own by-name value: `(declare f)` publishes what its Var reads with no
          ;; root (rt-var-root: `f` by name), and a call of f is still Clojure's error. MEASURED before (2026-12-27, a program
          ;; run from its records): `(declare f) (try (f 1 2) (catch Throwable e …)) (defn f …)` stopped `RUN-TRIP form 25 f`
-         (wasm/set! r (var_lookup name))
+         ;; asked, never read: a held value def (held_def) has a value waiting, and only a read of it runs its init. MEASURED
+         ;; before (2026-12-27, kept rows of a session over instaparse): the Var record after abnf-parser's held value asked
+         ;; here through $var_lookup, and the init ran: 12.1 s of that session, 188 MB
+         (wasm/when (heldp name) (wasm/return 0))
+         (wasm/set! r (vars/vr-find-str name))
          (wasm/when r (wasm/when (wasm/zero? (bynamep r name)) (wasm/return 0)))
          (wasm/set! t (alloc_sized (wasm/+ i 2)))   ;; the namespace, as rt-ns-find looks it up: "#n" + its name
          (wasm/i32-store16 t 28195)
