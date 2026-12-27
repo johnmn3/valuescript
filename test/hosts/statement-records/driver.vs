@@ -26,11 +26,13 @@
       (throw (ex-info (str "not written: " p) {})))))
 
 (defn records-of
-  "what the cache keeps of the program's file f: the names in its records folder"
+  "what the cache keeps of the program's file f: the names in its records folders (listed by a process: a program sees its own
+   folder only)"
   [f]
-  (let [home (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache"))
-        at (str home "/vs/run-records") p (str/replace (str pwd "/" dir "/" f) "/" "%")]
-    (vec (mapcat (fn [k] (or (fs/list-names (str at "/" k "/" p)) [])) (or (fs/list-names at) [])))))
+  (let [at (str (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache")) "/vs/run-records")
+        ls (fn [d] (str/split-lines (or (:out (h/proc-run ["ls" "-1" d] {:in :null :out :capture :err :null})) "")))
+        p (str/replace (str pwd "/" dir "/" f) "/" "%")]
+    (vec (mapcat (fn [k] (if (= k "") [] (ls (str at "/" k "/" p)))) (ls at)))))
 
 (defn launch-of!
   "f run once: its answer, its exit code, no unit unplaced, and the program started from its records (its run list kept,
