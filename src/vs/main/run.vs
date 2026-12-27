@@ -128,20 +128,29 @@
       (with-out-str (records/bundle lay rec f f [] {:types true :type-limit (ses/type-limit img)}))
       f)))
 
+(defn- taken-whole
+  "the files whose namespaces' names the files loaded take whole, and those the ns forms of these take so: alls, {logical [logical …]}"
+  [alls loaded]
+  (loop [work (vec (mapcat alls loaded)) seen #{}]
+    (if (empty? work)
+      seen
+      (let [l (peek work)] (recur (into (pop work) (when-not (contains? seen l) (alls l))) (conj seen l))))))
+
 (defn- names-given
   "a file that stands as its records, whose names a loaded file may take whole (:refer :all, :use, refer: unit-marks' :all):
    the evals that make its namespace known to the session with the names its definitions have, before anything is installed:
-   a declare is a definition, and one after a fact (plan/needs) drops what may be taken in whole of it.
+   a declare is a definition, and one after a fact (plan/needs) drops what may be taken in whole of it. The compiler notes in
+   the same table what the ns form imports and which names are private, and the order the names are written in is the table's.
    The compiler takes such names from a namespace it has compiled, and an installed record compiles nothing.
    MEASURED before (2026-12-27, usermanager): an edit of one of four selmer files was refused, `Unable to resolve symbol:
    parse-accessor in this context`, and the program was linked whole"
-  [rd rec logical n]
+  [rd rec logical nsf n]
   (let [at (second (records/named-records rec []))
-        dynamic? (fn [x] (some (fn [nm] (let [r (second (at nm))] (and r (<= 0 (records/find-bytes (:raw r) "\"\\x02:dynamic\"" 0)))))
-                               [(str n "/" x) (records/va-name (str n "/" x))]))
-        names (map (fn [x] (str (when (dynamic? x) "^:dynamic ") x))
+        is? (fn [x k] (some (fn [nm] (let [r (second (at nm))] (and r (<= 0 (records/find-bytes (:raw r) (str "\"\\x02:" k "\"") 0)))))
+                            [(str n "/" x) (records/va-name (str n "/" x))]))
+        names (map (fn [x] (str (when (is? x "dynamic") "^:dynamic ") (when (is? x "private") "^:private ") x))
                    (filter (fn [x] (re-matches #"[A-Za-z*+!_?<>=&%$|.'-][A-Za-z0-9*+!_?<>=&%$|.'#-]*" x)) (plan/names-made (plan/deps-part rd logical) n)))]
-    (when (seq names) [[:eval (str "(ns " n ")")] [:eval (str "(declare " (str/join " " names) ")")]])))
+    (when (seq names) [[:eval nsf] [:eval (str "(declare " (str/join " " names) ")")]])))
 
 (defn- inc-steps
   "a harvest over files ({:logical :nsf} …, the program last), of which those named in changed are loaded and any other
@@ -185,7 +194,7 @@
                (concat (when (ses/builder-types? img) (map (fn [f] (plan/types-part rd (:logical f))) files))
                        (when (ses/builder-templates? img)
                          [(records/template-entries (:marks need))]))))
-     :first (vec (mapcat (fn [f] (let [l (:logical f)] (when-not (contains? changed l) (when-let [n (get whole l)] (names-given rd rec l n))))) part))
+     :first (vec (mapcat (fn [f] (let [l (:logical f)] (when-not (contains? changed l) (when-let [n (get whole l)] (names-given rd rec l (:nsf f) n))))) part))
      :steps (loop [i 0 facts [] out []]
               (if (>= i (count part))
                 out
@@ -756,7 +765,7 @@
                                (do (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str (if-let [e (get edited l)] (count (remove (had l) (:digs e))) 0) " " l "\n"))
                                                                                          (filter loaded (map :logical units)))))
                                    (reach-harvest! ctx img key lay rec (fn [more] (inc-steps rd lay rec img files loaded fns
-                                                                              (let [taken (set (mapcat (fn [u] (when (contains? loaded (:logical u)) (:all u))) units))]
+                                                                              (let [taken (taken-whole (into {} (map (fn [u] [(:logical u) (:all u)]) units)) loaded)]
                                                                                 (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))
                                                                               (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
                         _ (when (string? hv) (fs/rm-rf hv))
@@ -1022,7 +1031,7 @@
                       (when-not (= loaded named) (keep-units! p0 h0))
                       (reach-harvest! ctx img key lay rec
                                     (fn [more] (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
-                                               (let [taken (set (mapcat (fn [l] (:all (get marks+ l))) loaded))]
+                                               (let [taken (taken-whole (fn [l] (:all (get marks+ l))) loaded)]
                                                  (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits)))
                                                eve (j/java-builtin ctx) more))
                                     eve (= loaded named) nil)))
