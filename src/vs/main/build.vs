@@ -988,10 +988,11 @@
           (if (and (= rc 0) (fs/size (p ".wasm")) (pos? (fs/size (p ".wasm"))) (some (fn [l] (str/starts-with? l "MESH ")) (lines-of e)))
             (do (fs/rename (p ".wasm") (p ".threads.wasm"))
                 (when (fs/file? (p ".names")) (fs/rename (p ".names") (p ".threads.names")))
-                ;; and THE WHOLE STREAM its own was selected from, which `vs build --run-core` ships beside it
+                ;; and THE WHOLE STREAM its own was selected from, which `vs build --run-core` ships beside it, with its own
+                ;; bundle (core-bundle): the two directories, a line each
                 (when core? (let [d (env ctx "VS_EVE_STREAM_USE")]
                               (fs/copy-file (str d "/run") (p ".threads.run"))
-                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\n"))))
+                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\n" d "\n"))))
                 (when-not (or only core?) (mesh-link-map ctx lk stem)))   ; :mesh-only: the map waits for a trap (run.vs run-incremental)
             (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
                 (when-not (= rc 0)
@@ -1487,6 +1488,32 @@
               (fs/rm-rf w)
               (java-stream-ready? ctx d)))))))
 
+(defn- landed-stream "where the whole stream stands beside the pair" [ctx]
+  (path ctx (str (fs/dirname (artifact ctx)) "/valuescript-run.stream")))
+
+(defn- stream-dirs "where a whole stream of this tree's records stands: beside the pair, when its key says so, then this box's" [ctx]
+  (let [d (eve-stream-dir ctx) landed (landed-stream ctx)]
+    (filterv (fn [x] (nonempty? (str x "/index")))
+             (concat (when (= (read-trim (str landed "/key")) (fs/basename d)) [landed]) [d]))))
+
+(defn core-bundle
+  "THE CORE'S OWN BUNDLE: what the ready-made core was linked from (an empty program's selection), as `vs build --run-core`
+   lays it beside the whole stream -> {:file :srcs}, its install bundle and the sources it is of; nil when there is none. It
+   is one for every program, so a session installs it before a program's selection is known, and the rest of that after it
+   (vs.toolchain.served rest-bundle). Whether its sources still stand is asked where the program's selection is made
+   (full-stream): with none, a session begun on this is dropped"
+  [ctx]
+  (some (fn [d] (when (and (nonempty? (str d "/core.vsrb")) (nonempty? (str d "/core.srcs")))
+                  {:file (str d "/core.vsrb") :srcs (lines-of (fs/read-text (str d "/core.srcs")))}))
+        (stream-dirs ctx)))
+
+(defn rest-bundle
+  "what the program's selection in the directory d holds past the core's (core-bundle), as an install bundle; nil when it is
+   not a selection that holds all of the core's"
+  [d core]
+  (let [srcs (fs/read-text (str d "/srcs"))]
+    (when srcs (try (served/rest-bundle (stream-whole d) (vec (lines-of srcs)) (vec (:srcs core))) (catch :default _ nil)))))
+
 (defn full-stream
   "THE WHOLE STREAM: every served source's records, which a program's own stream is selected from. It is made once, at the
    factory: `vs build --run-core` makes it (VS_LINK_CORE) and lands it beside the pair as valuescript-run.stream, its `key`
@@ -1495,9 +1522,8 @@
    it: where there is none the pack is incomplete, and the launch says that"
   [ctx]
   (let [d (eve-stream-dir ctx)
-        landed (path ctx (str (fs/dirname (artifact ctx)) "/valuescript-run.stream"))
-        there (filterv (fn [x] (nonempty? (str x "/index")))
-                       (concat (when (= (read-trim (str landed "/key")) (fs/basename d)) [landed]) [d]))]
+        landed (landed-stream ctx)
+        there (stream-dirs ctx)]
     (or (first (filter (fn [x] (java-stream-ready? ctx x)) there))
         (when (and (= "1" (env ctx "VS_LINK_CORE")) (eve-stream-mint! ctx d)) d)
         (if (seq there)

@@ -24,6 +24,7 @@
             [vs.main.fs :as fs]
             [vs.main.java :as j]
             [vs.main.library-store :as libstore]
+            [vs.main.open-session :as open]
             [vs.main.plan :as plan]
             [vs.main.read :as rd]
             [vs.main.seat :as seat]
@@ -75,11 +76,33 @@
   [p]
   (ses/run-installs p))
 
+(defn- inc-session-argv
+  "the harvest's session over the image img, `work` its first preopen: `lazy`, with an `emit` before the dump, as the
+   compile's session runs (build.vs compile-session) and a mint does: without them a library's form compiled against a closure
+   the session had not yet emitted. MEASURED (2026-12-19 10:30 AM ET, usermanager's 143 libraries): `macros library` answered
+   E rows `E 25 … clo-a92dc7ba3a65ee5f` at javax/crypto/Cipher's load and the harvest was refused; the same stream under
+   `lazy macros library` with the emit answered none"
+  [ctx img work]
+  (vec (concat (b/embedder-argv ctx) ["--exec-load" "abi" "--dir" (str work "::/") img "session" "lazy" "macros" "library"] (b/ovf-words ctx) ["session.vs"])))
+
 (defn- inc-session!
-  "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out"
-  [ctx img work words stream]
-  (h/proc-run (vec (concat (b/embedder-argv ctx) ["--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
-              {:in :text :in-text stream :out :capture :err :capture}))
+  "THE SESSION over a whole request stream -> proc-run's map, rows in :out"
+  [argv stream]
+  (h/proc-run argv {:in :text :in-text stream :out :capture :err :capture}))
+
+(def ^:private session-io
+  "a session's process, for vs.main.open-session"
+  {:open! (fn [argv out err] (h/proc-open argv {:in :pipe :out :file :out-file out :err :file :err-file err}))
+   :write! (fn [p t] (h/net-write (:in p) t :text))
+   :end! (fn [p] (h/net-close (:in p)) (h/proc-wait (:id p)))
+   :kill! (fn [p] (h/proc-kill (:id p) nil) (h/proc-wait (:id p)))
+   :text fs/read-text
+   :gone! fs/unlink})
+
+(defn- taken! "what the atom a holds, which holds nothing after" [a] (let [x (when a @a)] (when x (reset! a nil)) x))
+
+(defn- early-gone! "the early session, when none took it, stopped" [ctx]
+  (when-let [s (taken! (:early ctx))] (open/drop! s)))
 
 (defn- lost-lines
   "the lines of a records write's report that say a unit has no record: placed at no form, unnamed, refused"
@@ -221,8 +244,12 @@
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
    discarded with the rest of its report, 102 of usermanager's 144 files among them"
   [ctx img key lay rec {:keys [steps types stream lacks] known :first} eve whole? stamp!]
-  (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")]
-    (fs/rm-rf w)
+  (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")
+        early (when-let [a (:early ctx)] @a)
+        ;; what the served stream's bundle holds past the core's, which a session begun early has installed (early-session!)
+        past (when (and early eve (not stream) (empty? known)) (b/rest-bundle (fs/dirname eve) (:core early)))
+        early (if past early (early-gone! ctx))]
+    (when-not early (fs/rm-rf w))
     (fs/rm-rf dumped)
     (fs/mkdirs w)
     (try
@@ -234,7 +261,11 @@
       (let [ovf (b/ovf-words ctx)
             ;; the served stream's bundle first, as the compile's session installs it ahead of the program's
             pre (concat known
-                        (when (and eve (if stream (fs/write-file (str w "/eve.vsrb") stream) (fs/copy-file eve (str w "/eve.vsrb")))) [[:inst "eve.vsrb"]])
+                        (if early
+                          (do (when-not (fs/write-file (str w "/rest.vsrb") past) (throw (ex-info (str "cannot write " w "/rest.vsrb") {})))
+                              (when (env ctx "VS_COMPOSE_TRACE") (b/err! ctx "SESSION-TRACE went on with rest.vsrb\n"))
+                              [[:inst "core.vsrb"] [:inst "rest.vsrb"]])
+                          (when (and eve (if stream (fs/write-file (str w "/eve.vsrb") stream) (fs/copy-file eve (str w "/eve.vsrb")))) [[:inst "eve.vsrb"]]))
                         (if types
                           (when (fs/write-file (str w "/types.vsrb") types) [[:inst "types.vsrb"]])
                           (when-let [t (type-bundle! w lay rec img)] [[:inst (fs/basename t)]])))
@@ -244,13 +275,8 @@
                                             :body [:inst f]
                                             s))
                                         steps)))
-            ;; `lazy` with an `emit` before the dump, as the compile's session runs (build.vs compile-session) and a
-            ;; mint does: without them a library's form compiled against a closure the session had not yet emitted.
-            ;; MEASURED (2026-12-19 10:30 AM ET, usermanager's 143 libraries): `macros library` answered E rows
-            ;; `E 25 … clo-a92dc7ba3a65ee5f` at javax/crypto/Cipher's load and the harvest was refused; the same
-            ;; stream under `lazy macros library` with the emit answered none
             {:keys [stream mapping reqs insts]} (ses/run-requests steps)
-            r (inc-session! ctx img w (into ["lazy" "macros" "library"] ovf) stream)
+            r (or (when early (open/finish! (taken! (:early ctx)) stream)) (inc-session! (inc-session-argv ctx img w) stream))
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
             bad? (or missing (seq (ses/e-rows (vec (apply concat rows)))))
             ;; a session given only what is reached is believed when nothing it made names a definition it was not told of
@@ -632,6 +658,24 @@
         rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))]
     {:key key :rd rd :lay (str rd "/src") :rec (str rd "/records") :long-overflow long-overflow}))
 
+(defn- early-session!
+  "A FIRST LAUNCH'S SESSION, begun before the program's sources are read: it installs VS's own core (build.vs core-bundle),
+   the same for every program, and inc-harvest! gives it the rest. nil unless the program abs has no plan (none of its
+   launches started it from its records) and the ready-made core and its bundle stand; a program no session holds, or one its
+   records did not hold after a harvest, is given none. Its folder is the harvest's, <rd>/work"
+  [ctx img abs]
+  (when (and img (not (:seat-failed ctx)) (str/ends-with? abs ".vs") (fs/file? abs) (not= "0" (env ctx "VS_RUN_SESSION")) (fs/file? (b/path ctx img)))
+    (let [img (b/path ctx img) rd (:rd (run-tree ctx img abs))]
+      (when-not (some (fn [n] (fs/file? (str rd "/" n))) ["plan" "session.unfit" "partial"])
+        (when-let [core (when (b/run-core ctx) (b/core-bundle ctx))]
+          (let [w (str rd "/work")]
+            (fs/rm-rf w)
+            (fs/mkdirs w)
+            (when (fs/copy-file (:file core) (str w "/core.vsrb"))
+              (when-let [s (open/open! session-io (inc-session-argv ctx img w) (str rd "/session.out") (str rd "/session.err") (ses/request "inst" 1 "core.vsrb"))]
+                (when (env ctx "VS_COMPOSE_TRACE") (b/err! ctx "SESSION-TRACE begun with core.vsrb\n"))
+                (assoc s :core core)))))))))
+
 (defn- plan-vars "what a plan was decided under beside its files: the variables this front reads, the core's surface, a reported run's file" [ctx]
   (ses/sha (str (str/join "\n" (front-vars ctx)) "\n" (:vsroot ctx) "\n" (:pwd ctx) "\n" (c/core-surface-key ctx) "\n" (or (:report-of ctx) "-"))))
 
@@ -791,7 +835,7 @@
                           (launch-put! (launch-file ctx0 abs workers) how (map second (:files pl)) (map second (:dirs pl)) sig-of dir-of)
                           (run-exec ctx how workers args capture))))))))))))))
 
-(defn- run-incremental
+(defn- run-incremental*
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
    file that is not .vs, a program whose prelude is more than its libraries, VS_RUN_SESSION=0): the caller runs it
    whole. A prelude is what the whole compile links ahead of the file (build.vs compose's :pre): clojure.test's
@@ -811,6 +855,7 @@
         sig-of (memoize (fn [p] (or (fs/stat-sig p) "-")))
         dir-of (memoize dir-sig)
         _ (sig-of abs)
+        _ (when-let [a (:early ctx)] (reset! a (early-session! ctx img abs)))
         ;; the compile's own decision (build.vs served-ctx, as compile-here makes it): the libraries the served stream
         ;; carries leave the composed chain, and its bundle is installed instead. MEASURED before (2026-12-19 7:30 AM ET,
         ;; a two-line program requiring one library): composed without it, the chain held 165 libraries — the Java
@@ -889,6 +934,7 @@
             partial (str rd "/partial")
             partial? (and (seq changed) (= (fs/read-text partial) @texts))
             need? (and (seq changed) (not partial?))
+            _ (when-not (and need? (not unfit?) (every? :nsf libs)) (early-gone! ctx))
             stem (fs/stem logical)
             ;; THE LINKED PROGRAM, reused: the link is a function of the fresh records it installs (bkey), each definition
             ;; no installed record holds (its own content: a value definition, or one the harvest refused, is compiled by
@@ -1053,6 +1099,13 @@
                  ran (do (fs/unlink partial) (when dump (fs/rm-rf dump)) ran)
                  kept (do (launch! (link-of kept)) (run-exec ctx (link-of kept) workers args capture))
                  :else (link! p dump))))))))
+
+(defn- run-incremental
+  "run-incremental*, with the session a first launch begins early (early-session!) stopped when none took it"
+  [ctx file workers args capture]
+  (let [ctx (assoc ctx :early (atom nil))]
+    (try (run-incremental* ctx file workers args capture)
+         (finally (early-gone! ctx)))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"

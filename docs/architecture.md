@@ -66,6 +66,9 @@ threads with the policy `host`: its members ask for a definition that comes late
 Beside it stands THE WHOLE STREAM (`valuescript-run.stream`), the records of every source VS serves. A launch selects its
 program's part from it (`docs/build.md`, THE SERVED STREAM) and never makes one: where it is missing, the launch names the
 missing folder as a defect of the engine pack and stops.
+In it lies the core's own bundle (`core.vsrb`, its sources in `core.srcs`), one for every program. A first launch starts its
+compile session with it before it reads the program's sources (`src/vs/main/open_session.vs`), and gives the session the rest
+of the program's part once that is selected. The session gets, byte for byte, the request stream one begun later gets.
 
 A program linked whole remains for `vs compile`, for a program on the builder (`VS_CORE=vs`), and for a program whose records do
 not hold a whole file: that launch says so on stderr.

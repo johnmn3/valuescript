@@ -76,6 +76,29 @@
         (is (< (peek sforms) (parse-long (first (lines sel "forms")))) "a program's forms are numbered after them")
         (is (= ahead? (zero? (first sforms))) "what another source carries is numbered from 0, below every source's")))))
 
+;; a session that has the ready-made core's bundle is given the rest: its own selection first, then what the program's holds
+;; past it. URISyntaxException carries lifted closures InvalidPathException names, so each is once the core of the other.
+(deftest a-core-and-the-rest-are-the-selection
+  (let [full (str dir "/full")
+        names (fn [bun] (let [s (r/bundle-deps bun)] (sort (distinct (keep (fn [l] (when (str/starts-with? l "N\t") (peek (str/split l #"\t")))) (str/split-lines s))))))
+        modules (fn [bun] (count (:mods (#'served/bundle-places bun))))]
+    (doseq [[k core wants] [[4 ["src/java/net/URISyntaxException.vs"] sources]
+                            [5 ["src/java/nio/file/InvalidPathException.vs"] ["src/java/nio/file/InvalidPathException.vs" "src/java/net/URISyntaxException.vs"]]
+                            [6 ["src/java/util/UnknownFormatConversionException.vs"] ["src/java/util/UnknownFormatConversionException.vs"]]]]
+      (let [c (str dir "/core" k) w (str dir "/all" k)]
+        (fs/mkdirs c) (fs/mkdirs w)
+        (with-out-str (served/select full c core) (served/select full w wants))
+        (let [had (lines c "srcs") whole (r/read-bytes (str w "/eve.vsrb")) first-part (r/read-bytes (str c "/eve.vsrb"))
+              rest-part (served/rest-bundle full (lines w "srcs") had)]
+          (testing (str core " then the rest of " wants)
+            (is (= (names whole) (sort (distinct (concat (names first-part) (names rest-part))))) "every definition, and no other")
+            (is (<= (modules whole) (+ (modules first-part) (modules rest-part))))
+            (is (empty? (filter (fn [n] (and (contains? (set (names first-part)) n) (not (str/starts-with? n "clo-")))) (names rest-part)))
+                "a definition the core has is not given again")
+            (is (= rest-part (served/rest-bundle full (lines w "srcs") had)) "the same bytes each time")))))
+    (testing "a core with a source the program does not reach has no rest: the session is given the selection whole"
+      (is (nil? (served/rest-bundle full ["src/java/net/URISyntaxException.vs"] sources))))))
+
 (deftest a-source-outside-the-closure-is-refused
   (is (= "java-closure: src/none.vs is outside the closure"
          (try (served/select (str dir "/full") (str dir "/none") ["src/none.vs"]) (catch :default e (ex-message e))))))

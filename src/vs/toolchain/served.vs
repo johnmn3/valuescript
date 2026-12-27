@@ -391,6 +391,36 @@
 (defn- spans "[[a z] …] with those that meet made one" [ps]
   (reduce (fn [out [a z]] (cond (= a z) out (and (seq out) (= (second (peek out)) a)) (conj (pop out) [(first (peek out)) z]) :else (conj out [a z]))) [] ps))
 
+(defn- ahead-of
+  "[entries have]: the lifted closures the sources srcs (THE INDEX's) name and neither carry nor have (a set of closures'
+   ids), linked ahead of them, in evestream's own order; and all that is had with them"
+  [ix srcs have]
+  (loop [want (into [] (mapcat :w) srcs) have (into have (mapcat :c) srcs) out []]
+    (if (empty? want) [out have]
+        (let [cid (peek want) want (pop want)]
+          (if (contains? have cid) (recur want have out)
+              (let [xs (or (get (:x ix) cid) (r/die 1 (cat* "evestream: no closure record carries " cid)))]
+                (recur (into want (mapcat :want) xs) (conj have cid) (into out xs))))))))
+
+(defn rest-bundle
+  "the install bundle of what a selection of the sources srcs holds past the one of the sources core, both as select
+   answered them from the whole stream in full: a session given core's bundle, then this, has the definitions of
+   srcs' own. The ready-made core's selection is one for every program (vs.main.build core-bundle), so a session installs it
+   while the program's is still being chosen. nil when srcs lack one of core's: that session has what the program does not.
+   The closures linked ahead are numbered after core's, below every source's"
+  [full srcs core]
+  (let [ix (read-index (or (r/read-bytes (r/join-path full "index")) (r/die 1 (cat* "served-stream: no index in " full))))
+        all (:srcs ix) in (set srcs) had (set core)
+        of (fn [in?] (filterv (fn [i] (in? (:src (nth all i)))) (range (dec (count all)))))]
+    (when (every? in core)
+      (let [[first-ahead have] (ahead-of ix (mapv (fn [i] (nth all i)) (of had)) #{})
+            at (of (fn [s] (and (contains? in s) (not (contains? had s)))))
+            [ahead _] (ahead-of ix (mapv (fn [i] (nth all i)) at) have)
+            bun (r/read-bytes (r/join-path full "eve.vsrb")) n (count first-ahead)]
+        (b/join-bytes (concat [(subs bun 0 5)] (map-indexed (fn [i x] (renumber (apply subs bun (:bun x)) (+ n i))) ahead)
+                              (map (fn [[a z]] (subs bun a z)) (spans (map (fn [i] [(:bun (nth all i)) (:bun (nth all (inc i)))]) at)))
+                              [(b/uleb 0)]))))))
+
 (defn select
   "the stream of the closure sources wants (paths under the tree) and of all they reach, selected from the whole stream in
    full into sdir -> its sources, in closure order; ex-info when one is outside the closure. sdir's files are what
@@ -403,13 +433,7 @@
         in (into #{} (mapcat (fn [w] (:r (nth all (num w)))) wants))
         at (filterv in (range (dec (count all))))
         srcs (mapv (fn [i] (nth all i)) at)
-        ;; the lifted closures named and carried by none of them, linked ahead: evestream's own order
-        ahead (loop [want (into [] (mapcat :w) srcs) have (into #{} (mapcat :c) srcs) out []]
-                (if (empty? want) out
-                    (let [cid (peek want) want (pop want)]
-                      (if (contains? have cid) (recur want have out)
-                          (let [xs (or (get (:x ix) cid) (r/die 1 (cat* "evestream: no closure record carries " cid)))]
-                            (recur (into want (mapcat :want) xs) (conj have cid) (into out xs)))))))
+        ahead (first (ahead-of ix srcs #{}))
         ranges (fn [k] (spans (map (fn [i] [(get (nth all i) k) (get (nth all (inc i)) k)]) at)))
         cut (fn [s ps] (map (fn [[a z]] (subs s a z)) ps))
         read! (fn [n] (or (r/read-bytes (r/join-path full n)) (r/die 1 (cat* "served-stream: no " full "/" n))))

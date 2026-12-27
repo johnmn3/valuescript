@@ -1684,12 +1684,14 @@
    whose members ask for later definitions (VS_LINK_CORE), shipped as valuescript-run.wasm + .run (its run list) + .key
    (the dev image's rule: <pair sha16>-<HEAD:records id16>) in k, and built natively into this box's cache, as the dev
    image is, for no launch to build; and THE WHOLE STREAM its own was selected from (vs.main.build full-stream) as
-   valuescript-run.stream, its `key` the stream's name -> true when shipped. Refused while the records tree has uncommitted changes"
+   valuescript-run.stream, its `key` the stream's name, with the core's own bundle in it (core.vsrb, core.srcs) -> true when shipped. Refused while the records tree has uncommitted changes"
   [tree w work k]
   (let [out (fn [a] (trimmed (or (:out (host/proc-run a {:out :capture :err :null})) "")))
         rid (let [o (out ["git" "-C" tree "rev-parse" "HEAD:records"])] (.slice o 0 (min 16 (.-length o))))
         key (str (.slice (sha-file (str k "/valuescript.wasm")) 0 16) "-" (if (= rid "") "norev" rid))
-        src (str work "/core.vs") m (str work "/core.wasm") tw (str work "/core.threads.wasm")]
+        src (str work "/core.vs") m (str work "/core.wasm") tw (str work "/core.threads.wasm")
+        ;; the whole stream's directory, and the core's own selection's (vs.main.build mesh-link!)
+        streams (delay (records/text-lines (file/read-file (str work "/core.threads.stream"))))]
     (file/write-file src "(ns user)\n")
     (cond (not= "" (out ["git" "-C" tree "status" "--porcelain" "--" "records"]))
           (do (say "run core: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --run-core") false)
@@ -1697,14 +1699,20 @@
                                    (str w "/run-core.log")))
                     (exists? tw) (exists? (str work "/core.threads.run")) (exists? (str work "/core.threads.stream"))))
           (do (say "run core link FAILED (" w "/run-core.log)") false)
+          (not (exists? (str (second @streams) "/srcs")))
+          (do (say "run core: FAILED: the core was not linked from a selection of the whole stream (" (second @streams) " has no srcs), so it has no bundle of its own (" w "/run-core.log)") false)
           :else
           (let [to (str k "/valuescript-run")]
             (doseq [[f t] [[tw (str to ".wasm")] [(str tw ".tcb.json") (str to ".wasm.tcb.json")] [(str work "/core.threads.run") (str to ".run")]]]
               (file/write-file t (file/read-file f)))
             (file/write-file (str to ".key") (str key "\n"))
-            (let [from (trimmed (file/read-file (str work "/core.threads.stream"))) sd (str to ".stream")]
+            (let [[from own] @streams sd (str to ".stream")]
+              (mp/mkdir! sd)
+              ;; the core's own bundle, which a first launch's session installs before the program's selection is known
+              ;; (vs.main.build core-bundle)
+              (doseq [[n t] [["eve.vsrb" "core.vsrb"] ["srcs" "core.srcs"]]]
+                (file/write-file (str sd "/" t) (file/read-file (str own "/" n))))
               (when (not= from sd)
-                (mp/mkdir! sd)
                 (doseq [n ["p.rec" "eve.vsrb" "eve.vsrb.deps" "run" "names" "macros" "namespaces" "files.sha256" "forms" "shapes.vs" "shapes.forms" "index" "places" "mods"]]
                   (file/write-file (str sd "/" n) (file/read-file (str from "/" n))))
                 (file/write-file (str sd "/key") (str (.slice from (inc (.lastIndexOf from "/")) (.-length from)) "\n"))))
