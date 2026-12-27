@@ -16883,15 +16883,35 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (wasm/when (wasm/bit-or (wasm/not= c 1) (wasm/<=u s 65535)) (wasm/return))
-         (wasm/when (vars/vr-find-root s) (wasm/return))
-         (wasm/drop (program/rowname h (ses_key stg ss 980837377 s 0)))   ;; "\x01dv:"
-         (lk_bset (wasm/i32-load ss :offset 1524) h)
-         (wasm/i32-store 564 1)
-         (wasm/drop (compiler/vs.analyzer/ses-hold! s))))
+         (ses_held stg ss h s)))
+     ;; record $h, the value of $s, held (above); the record of a name with a root already runs instead
+     (wasm/defn- ses_held {:return :none} [stg ss h s]
+       (wasm/when (vars/vr-find-root s) (wasm/return))
+       (wasm/drop (program/rowname h (ses_key stg ss 980837377 s 0)))   ;; "\x01dv:"
+       (lk_bset (wasm/i32-load ss :offset 1524) h)
+       (wasm/i32-store 564 1)
+       (wasm/drop (compiler/vs.analyzer/ses-hold! s)))
+     ;; is one of the records [$i, now) held?
+     (wasm/defn- ses_heldp [stg ss i]
+       (wasm/let [n 0]
+         (wasm/set! n (ses_nrec stg))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (lk_bget (wasm/i32-load ss :offset 1524) i) (wasm/return 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; record $i runs with the request's (ses_exec: the marks ss+1516, the lowest + 1 in ss+1520)
+     (wasm/defn- ses_mark {:return :none} [ss i]
+       (wasm/let [lo 0]
+         (lk_bset (wasm/i32-load ss :offset 1516) i)
+         (wasm/set! lo (wasm/i32-load ss :offset 1520))
+         (wasm/when (wasm/bit-or (wasm/zero? lo) (wasm/<u i (wasm/- lo 1))) (wasm/i32-store ss (wasm/+ i 1) :offset 1520))))
      (wasm/defn- ses_unit {:return :none} [stg ss id src name load]
        (wasm/let [acc 0 why 0 pnf 0 pfi 0 pf 0 pct 0 pnode 0 pir 0 prn 0 prj 0 nd 0 len 0 prc 0 m0 0 nerr 0 dcl 0 r0 0
                   t0 :- :i64 0 t1 :- :i64 0 t2 :- :i64 0 tr :- :i64 0 pg0 0 pg1 0 pg2 0
-                  nsp 0 scap 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0
+                  nsp 0 scap 0 sb 0 ck 0 ce 0 hd 0 rec0 0 deps 0 nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0 zn 0 zl 0
                   udo 0 sl 0 sj 0 sk 0]
          (wasm/set! tr (ses_now ss))
          (wasm/drop (program/srcbegin name 0 src 0))
@@ -17213,13 +17233,8 @@
                (ses_put stg ss src (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
                  (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) ck rec0 (wasm/- (ses_nrec stg) rec0) deps
                  (program/gapname (program/fnth pir 0))))
-             ;; WHERE A FORM STANDS: `Z <first record> <records> <span start> <span end> 0 0 -` for a form with records. A
-             ;; statement, an expansion's def and the Var store of a defn (its span empty, at its reader form's end) have no K
-             ;; row; by this one the writer keeps each unit under the form it came from (records.vs form-units)
-             (wasm/when (wasm/bit-and (wasm/= nsp pnf) (wasm/>u (ses_nrec stg) rec0))
-               (ses_row ss 90 rec0 (wasm/- (ses_nrec stg) rec0)
-                 (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
-                 (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) 0 0 0))
+             (wasm/set! zn (wasm/- (ses_nrec stg) rec0))
+             (wasm/set! zl 0)
              ;; THE MACRO LOAD (U2.5): Clojure loads each top-level form before it compiles the next, so a macro defined in a
              ;; request expands in the same request's later forms. Under `exec` (ss+1500: exec and not `units`), an `eval`
              ;; request's defmacro form that compiled whole, with a form after it, is run now — its records and every one
@@ -17253,10 +17268,20 @@
                    (wasm/do
                      (ses_exm stg ss 1)
                      (ses_hold stg ss pf rec0)
+                     (wasm/set! zl (wasm/+ 1 (ses_heldp stg ss rec0)))
                      (ses_exec stg ss id rec0)
                      (ses_exm stg ss 0))
                    (ses_exec stg ss id (wasm/i32-load ss :offset 1496)))
                  (wasm/i32-store ss (ses_nrec stg) :offset 1496)))
+             ;; WHERE A FORM STANDS: `Z <first record> <records> <span start> <span end> <load> 0 -` for a form with records. A
+             ;; statement, an expansion's def and the Var store of a defn (its span empty, at its reader form's end) have no K
+             ;; row; by this one the writer keeps each unit under the form it came from (records.vs form-units). <load> is what
+             ;; this compile did with the form: 0 nothing, 1 loaded it (THE MACRO LOAD), 2 loaded it with its value held (ses_hold); a
+             ;; later session that installs the form's records does the same with them (THE INSTALL's tag 12)
+             (wasm/when (wasm/bit-and (wasm/= nsp pnf) (wasm/not= zn 0))
+               (ses_row ss 90 rec0 zn
+                 (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
+                 (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) zl 0 0))
              (wasm/set! pfi (wasm/+ pfi 1))
              (wasm/br fl)))
          (wasm/when (wasm/zero? load) (wasm/i32-store ss prc :offset 1412))
@@ -18060,7 +18085,7 @@
      ;; sq and add3 answered C, their meta records never ran, and the file's (println (add3 1 2 3) …) trapped on the unbound
      ;; p/add3
      (wasm/defn- ses_cexec {:return :none} [stg ss ce]
-       (wasm/let [r 0 i 0 e 0 lo 0]
+       (wasm/let [r 0 i 0 e 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
          (wasm/when (wasm/zero? r) (wasm/return))
          (wasm/set! i (wasm/i32-load ce :offset 4))
@@ -18069,10 +18094,7 @@
          (wasm/block d
            (wasm/loop L
              (wasm/br-if d (wasm/>=u i e))
-             (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
-               (lk_bset (wasm/i32-load ss :offset 1516) i)
-               (wasm/set! lo (wasm/i32-load ss :offset 1520))
-               (wasm/when (wasm/bit-or (wasm/zero? lo) (wasm/<u i (wasm/- lo 1))) (wasm/i32-store ss (wasm/+ i 1) :offset 1520)))
+             (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8)) (ses_mark ss i))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br L)))))
      ;; the request's run (above): the stream, the frame, the answer, the R row
@@ -18289,6 +18311,9 @@
      ;;          site the offset in the module of a 5-byte i32.const (0x41 before it) holding a placeholder
      ;;   tag 2 · cidlen · cid · capc · argc                                                                   a closure's row
      ;;   tag 8 · namelen · name · spanlen · span · nrec · ndeps · (namelen · name)*   the cache entry of the last nrec records
+     ;;   tag 12 · load                                             the record just read, one that is no fn, and what the compile
+     ;;          that framed it did with its form (the Z row's <load>): 0 nothing, 1 ran it, 2 held its value (ses_hold). A
+     ;;          bundle with one runs these alone (THE MACROS POSTURE, below): a program's `(start-server)` is installed, never run
      ;;   tag 0
      ;; A leaf's bytes are interned (kernel string_intern — as a linked `_start` re-interns THE LEAF RELOCATION's) and its
      ;; address written at each of its sites (ses_put5): the session decides every address, the bundle only says where its
@@ -18296,9 +18321,10 @@
      ;; entry's dependencies take their generation now (0: left out, as ses_put rules) and its name's generation bumps, as a
      ;; compile's does. -> `I <id> <records> <closures> <entries> <leaves> <pages> -`; a site that is no 5-byte i32.const in
      ;; its module, or a tag unknown here, is counted and answered `E <id> 0 6 <bad> <pages> 0 -` after it
-     (wasm/defn- ses_install {:return :none} [stg ss id b]
+     ;; -> does the bundle say what runs (tag 12)?
+     (wasm/defn- ses_install [stg ss id b]
        (wasm/let [lv 0 p 0 e 0 t 0 form0 0 fmax 0 form 0 kind 0 nl 0 nm 0 nleaf 0 li 0 ll 0 lp 0 lf 0 ns 0 si 0 off 0 ml 0
-                  mb 0 nrec 0 nclo 0 nent 0 nlv 0 cid 0 capc 0 sp 0 sl 0 nr 0 nd 0 E 0 di 0 dn 0 dk 0 g 0 j 0 k 0 bad 0]
+                  mb 0 nrec 0 nclo 0 nent 0 nlv 0 cid 0 capc 0 sp 0 sl 0 nr 0 nd 0 E 0 di 0 dn 0 dk 0 g 0 j 0 k 0 bad 0 sel 0]
          (wasm/set! lv (wasm/+ ss 2560))
          (wasm/set! p (wasm/+ b 24))
          (wasm/set! e (wasm/+ p (wasm/i32-load b :offset 16)))
@@ -18306,7 +18332,7 @@
          (wasm/when (wasm/bit-or (wasm/<u (wasm/i32-load b :offset 16) 5)
                       (wasm/bit-or (wasm/not= (wasm/i32-load p) 1112691542) (wasm/not= (wasm/i32-load8-u p :offset 4) 1)))   ;; "VSRB" 1
            (ses_row ss 69 id 0 6 0 (wasm/memory-size) 0 0)
-           (wasm/return))
+           (wasm/return 0))
          (wasm/set! p (wasm/+ p 5))
          (wasm/block done
            (wasm/loop L
@@ -18470,11 +18496,21 @@
                (wasm/drop (compiler/vs.analyzer/ty-install! nm (program/leg!stext p ll)))
                (wasm/set! p (wasm/+ p ll))
                (wasm/br L))
+             (wasm/when (wasm/= t 12)
+               (wasm/set! sel 1)
+               (wasm/set! k (lk_rdu lv p))
+               (wasm/set! p (wasm/i32-load lv :offset 88))
+               (wasm/set! j (wasm/- (ses_nrec stg) 1))
+               (wasm/when (wasm/i32-load ss :offset 1504)
+                 (wasm/when (wasm/bit-and (wasm/= k 2) (wasm/= kind 2)) (ses_held stg ss j nm))
+                 (wasm/when k (ses_mark ss j)))
+               (wasm/br L))
              (wasm/set! bad (wasm/+ bad 1000))   ;; a tag unknown here: the rest is not read
              (wasm/br done)))
          (wasm/i32-store ss (wasm/+ form0 fmax) :offset 1412)
          (ses_row ss 73 id nrec nclo nent nlv (wasm/memory-size) 0)
-         (wasm/when bad (ses_row ss 69 id 0 6 bad (wasm/memory-size) 0 0))))
+         (wasm/when bad (ses_row ss 69 id 0 6 bad (wasm/memory-size) 0 0))
+         sel))
      ;; `session [units] [exec] [lazy] <name>` — the request loop (THE SESSION, above): boot-init, the pair posture (`pair`: link
      ;; · modules — every module written as m<k>.wasm and recorded), the analyzer's scope, ns context and opts, the
      ;; F15 ledger armed; under `units` (THE UNITS POSTURE, ses_keep) the records' and closure rows' tables made first
@@ -18724,14 +18760,14 @@
                    (wasm/set! p (ses_src stg ss fd (wasm/i32-wrap-i64 (wasm/i64-load (wasm/+ stg 160)))))
                    (wasm/drop (wasi_snapshot_preview1/fd_close fd))
                    (wasm/set! r (ses_nrec stg))
-                   (ses_install stg ss id p)
+                   (wasm/set! sm (ses_install stg ss id p))
                    ;; THE MACROS POSTURE RUNS WHAT IT INSTALLS (EVE-IN-LANDING-PLAN E4): a bundle of a library's records (eve's,
                    ;; vendored) is loaded into the running image as a macro's load is — its forms run in the bundle's order, the
                    ;; fn definitions they reach held (ses_exec's lazy install) — so its defmacros publish their Vars and every
                    ;; later request expands them with nothing of the library compiled
                    (wasm/when (wasm/i32-load ss :offset 1504)
                      (ses_exm stg ss 1)
-                     (ses_exec stg ss id r)
+                     (ses_exec stg ss id (wasm/if sm (ses_nrec stg) r))   ;; the marked ones alone, or the whole bundle
                      (ses_exm stg ss 0))))
                (ses_unbind)   ;; what the bundle's tripped forms left, as a load's request end
                (ses_unpin)
