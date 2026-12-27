@@ -9,6 +9,8 @@
    that it has no such closure: the record goes with its file and ce.one still names it. MEASURED before (2026-12-27,
    usermanager, ring.util.response edited): `E 24 14 2 … clo-24587ab4ace2f64d`, the harvest refused, the launch over.
    ce.gr: a function with a rest parameter that a macro of its own file calls (instaparse's alt in clout's route macro).
+   ce.arm: a function of several arities with a rest arm, two records, that a macro of its own file calls; another function of
+   the file edited, the file is compiled with both of them installed. MEASURED before (2026-12-27, clout): the arm was not.
    It is a program and not a deftest because `vs test` runs a test with no host that starts processes."
   (:require [clojure.string :as str]
             [vs.host :as h]
@@ -72,6 +74,13 @@
 (launch! "the first edit once more, the closure's record the earlier file's" "[2 :twice] [3] 18 :is-alt")
 (put! "r/ce/one.clj" "(ns ce.one)\n(deftype Box [cnt] clojure.lang.Counted (count [_] (inc cnt)))\n(defn pick [xs] [(count (->Box (count xs)))])\n")
 (launch! "the file of the function" "[3 :twice] [4] 18 :is-alt")
+(put! "n.vs" "(ns n (:require [ce.arm :as a]))\n(println (a/g) (a/f) (a/f 4 5))\n")
+(defn arm! [end] (put! "r/ce/arm.clj" (str "(ns ce.arm)\n(defn f ([] :none) ([a & r] [a r]))\n(defmacro mm [] (pr-str (f 1 2 3)))\n(def at-load (f 6 7))\n"
+                                           "(defn g [] [(mm) at-load " end "])\n")))
+(arm! ":first")
+(launch-of! "n.vs" [] nil "[[1 (2 3)] [6 (7)] :first] :none [4 (5)]" 0 "a function of two arities, first run")
+(arm! ":edited")
+(launch-of! "n.vs" [] nil "[[1 (2 3)] [6 (7)] :edited] :none [4 (5)]" 0 "its file edited beside it")
 (fs/rm-rf dir)
 (println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad " launches)"))))
 (System/exit (if (= 0 @bad) 0 1))

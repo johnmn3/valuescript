@@ -1386,6 +1386,28 @@ static void mprime(void) {
   free(ev);
 #endif
 }
+/* ONE KEPT BOOT A PROGRAM: every edit is another run list, so another snapshot (60 to 120 MB on disk), and the one before it is of a
+ * text that is gone. The run list's neighbour `<run list>.snap` names the program's last, `<its name less what it was given>\n<its
+ * file>\n`; the one it named before goes, with its .given and .cut. A launch that runs from it has it mapped and keeps its pages */
+static void msnap_one(const char *snap, const char *file) {
+  char p[4400], tmp[4430], old[2][4400] = {"", ""}, q[4420];
+  snprintf(p, sizeof p, "%.4390s.snap", mr_list);
+  FILE *f = fopen(p, "r");
+  if (f) {
+    for (int i = 0; i < 2 && fgets(old[i], sizeof old[i], f); i++) old[i][strcspn(old[i], "\n")] = 0;
+    fclose(f);
+  }
+  if (!strcmp(old[0], snap) && !strcmp(old[1], file)) return;
+  snprintf(tmp, sizeof tmp, "%s.%d", p, (int) getpid());
+  if (!(f = fopen(tmp, "w"))) return;
+  fprintf(f, "%s\n%s\n", snap, file);
+  if (fclose(f) || rename(tmp, p)) { unlink(tmp); return; }
+  if (old[1][0] && strcmp(old[1], file)) unlink(old[1]);
+  if (old[0][0] && strcmp(old[0], snap)) {
+    snprintf(q, sizeof q, "%s.given", old[0]), unlink(q);
+    snprintf(q, sizeof q, "%s.cut", old[0]), unlink(q);
+  }
+}
 /* THE BOOT of `snap` ended before any form it was not to run: its snapshot kept, or why none is and where the next one stops */
 static void msettle(const char *snap, char *snapg, size_t cap) {
   const char *no = HOST_TOUCHED ? HOST_TOUCHED : mtasks_posted() ? "a task given to a worker" : hfds_open() ? "a file left open" : NULL;
@@ -1399,7 +1421,12 @@ static void msettle(const char *snap, char *snapg, size_t cap) {
     snprintf(snapg, cap, "%.*s-%s.snap", (int) l, snap, gk);
   }
 #endif
-  if (!no) msnap_write(snapg[0] ? snapg : snap);
+  if (!no) {
+    msnap_write(snapg[0] ? snapg : snap);
+#ifndef _WIN32
+    if (mr_list) msnap_one(snap, snapg[0] ? snapg : snap);
+#endif
+  }
   else if (getenv("VS_MESH_STATS")) fprintf(stderr, "vs-embed-native mesh: no snapshot kept: %s, form %d\n", no, HOST_CUT);
   if (HOST_TOUCHED && HOST_CUT >= 0) { mcut_write(snap, HOST_CUT, HDEP_OFF[0] ? HDEP_OFF : m_changed); mprime(); }
   if (m_prime) _exit(0);

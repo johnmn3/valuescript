@@ -104,13 +104,16 @@
       (when (fs/write-file (str f ".tmp") (str (str/join "\n" ls) "\n")) (fs/rename (str f ".tmp") f))
       (fs/unlink f)))))
 
+(defn- closures-of "a record's name -> the lifted closures it names that have a record, over the tree rec" [rec]
+  (let [at (second (records/named-records rec []))]
+    (memoize (fn [n] (if-let [[_ r] (at n)] (filterv at (records/leaf-clos r)) [])))))
+
 (defn- fresh-bundle!
   "the bundle of a file's fresh fn definitions (names), deps first, with the closures they name that have (an atom) does
    not hold, for the session image img -> its file under rd, or nil for none"
   [rd lay rec img logical names have]
   (when (seq names)
-    (let [at (second (records/named-records rec []))
-          all (records/with-closures (vec names) @have (memoize (fn [n] (if-let [[_ r] (at n)] (filterv at (records/leaf-clos r)) []))))
+    (let [all (records/with-closures (vec names) @have (closures-of rec))
           f (str rd "/bundle-fresh-" (.slice (ses/sha logical) 0 16) ".vsrb")]
       (swap! have into all)
       (with-out-str (records/bundle lay rec f f all {:templates (ses/builder-templates? img) :keep-drophc true}))
@@ -865,7 +868,7 @@
                   _ (when (and (seq defs) (not dump) (not (fs/file? bundle)))
                       (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
                       (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
-                        (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
+                        (with-out-str (records/bundle lay rec tmp tmp (records/with-closures defs #{} (closures-of rec)) {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
                         (fs/rename tmp bundle)))
                   ldir (str rd "/linked-" (lkey-of p))]
               (with-scratch ctx "vs-run"

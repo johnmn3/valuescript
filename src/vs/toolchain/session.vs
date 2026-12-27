@@ -564,6 +564,21 @@
             (rename! tmp key)
             dig))))))
 
+(defn- with-rest-arms
+  "a program's collected records with the rest arm of each function of several arities. `(defn f ([] …) ([a & r] …))` is two
+   records: f, and its rest arm `\\x01vaf` under a namespace of that spelling, with no stamps of its own; the arm is f's code, so it
+   carries f's. An arm with no f (a macro's: its record is the macro) is none of these. MEASURED before (2026-12-27, clout):
+   instaparse.combinators-source/ord stood fresh without its arm, so an edited launch installed it with the arm unresolved,
+   and clout.core/route-parser, which calls it as it loads, stayed nil: `No matching clause:`"
+  [root namespaces [order infos]]
+  (let [va (str (byte1 1) "va")
+        [names arms] (collect root (map (fn [n] (str va n)) namespaces))]
+    (reduce (fn [[order infos] nm]
+              (if-let [f (get infos (subs nm 3))]
+                [(conj order nm) (assoc infos nm (assoc (get arms nm) :stamps (:stamps f)))]
+                [order infos]))
+            [order infos] names)))
+
 (defn- stamp-parts
   "[dependency digest12] of a `built/` stamp's file name `<esc dep>@<digest12>`"
   [f]
@@ -583,12 +598,13 @@
    record compiled under the other mode (its `overflow ` line: header-keys) is stale, whatever its span and stamps.
    own?: the tree is a program's own (vs run): a drop-hc record is one of its definitions as any other is, not a member the
    built-in core serves in its place, so there is no builtin; and a body with no span of its own (a protocol's method, a
-   lifted closure) stands while the form it came from does (its `of ` line). MEASURED before (2026-12-27): 393 records of the kept
+   lifted closure) stands while the form it came from does (its `of ` line), and a function's rest arm stands or falls with
+   the function (with-rest-arms). MEASURED before (2026-12-27): 393 records of the kept
    programs were never fresh, so each launch of those compiled them again"
   ([root vsdir namespaces cache closure?] (partition-set root vsdir namespaces cache closure? "wrap"))
   ([root vsdir namespaces cache closure? mode] (partition-set root vsdir namespaces cache closure? mode false))
   ([root vsdir namespaces cache closure? mode own?]
-  (let [[order infos] (collect root namespaces)
+  (let [[order infos] (cond->> (collect root namespaces) own? (with-rest-arms root namespaces))
         builtin? (fn [n] (and (not own?) (= (:link (:record (get infos n))) "drop-hc")))
         checked (remove builtin? order)
         at-of (fn [r] (or (:span r) (when own? (or (:of r) "sha256:-"))))   ;; the form a record comes from
