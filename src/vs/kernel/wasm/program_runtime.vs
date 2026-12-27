@@ -27083,7 +27083,7 @@
            ;; closure's cid IS the name's block and no edge of the closure ($tl_edges walks its captures), so a name built at
            ;; run time, for a var an earlier call named, went at its scope's toss under the closure. By reading
            (wasm/drop (kernel/tally_hold s))
-           (wasm/set! f (fnval s))
+           (wasm/set! f (wasm/if (wasm/if (img_fnp s) 1 (unboundp s)) (ld_byname s) (fnval s)))   ;; a loaded reader's var: a value it can call
            (wasm/drop (kernel/tally_hold f))
            (wasm/when (wasm/not= (kernel/ks_atomic_cas32 (wasm/+ v 36) 0 f) 0)
              (wasm/drop (kernel/tally_release f 0)))))
@@ -27101,9 +27101,7 @@
          (wasm/when (wasm/zero? f) (wasm/return v))
          (wasm/set! c (kernel/ks_atomic_load32 (wasm/+ v 36)))
          (wasm/set! up (wasm/zero? c))
-         (wasm/when (closures/clo-is c)
-           (wasm/when (wasm/zero? (wasm/i32-load c :offset 16))
-             (wasm/set! up (leafeq (wasm/i32-load c :offset 20) (wasm/i32-load v :offset 24)))))
+         (wasm/when c (wasm/set! up (bynamep c (wasm/i32-load v :offset 24))))
          (wasm/when up
            ;; THE TALLY: the var holds its fn value for its life
            (wasm/drop (kernel/tally_hold f))
@@ -29237,7 +29235,11 @@
          (wasm/when e
            (wasm/when (wasm/i32-load e :offset 28) (wasm/return 0))
            (wasm/set! v (vars/vr-var-word (wasm/i32-load e :offset 8)))
-           (wasm/when (closures/clo-is v) (wasm/return v))
+           (wasm/when (closures/clo-is v)
+             ;; what with-redefs puts back, the name's own by-name value: the image's own function
+             (wasm/when (wasm/= (wasm/i32-load v :offset 16) 1)
+               (wasm/when (bynamep v name) (wasm/return 0)))
+             (wasm/return v))
            (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
            (wasm/return 0))
          (wasm/when (rsc_none name) (wasm/return 0))   ;; no Var, and no name registered since that was found
@@ -29263,6 +29265,7 @@
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br al)))))
          (rsc_fill name 0)
+         (wasm/when (bynamep v name) (wasm/return 0))
          (wasm/when (closures/clo-is v) (wasm/return v))
          (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
          0))
@@ -94626,7 +94629,7 @@
      ;; evict the other's block, each hit reads only its own kind). MEASURED before (dev image f7201240): `(identical?
      ;; conj conj)` in a defmacro's body answered false (Clojure: true), each read minting its block.
      (wasm/defn ld_value {:export "prog:lookup-value/L"} [name]
-       (wasm/let [v 0 i 1 l 0 b 0 e 0 c 0]
+       (wasm/let [v 0 i 1 l 0 b 0]
          (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return (f1024 name)))
          (wasm/set! b (kernel/string_bytes_off name))
          (wasm/set! l (kernel/string_length name))
@@ -94639,7 +94642,12 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ql)))
          (wasm/when v (wasm/return (vl_val name v)))   ;; THE SESSION, a redefined linked rest name: its raw callers' 'vfn '
-         (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
+         (wasm/when (wasm/zero? (img_fnp name))
+           (wasm/when (wasm/zero? (unboundp name)) (wasm/return (f1024 name))))
+         (ld_byname name)))
+     ;; that value, for a name the caller has decided is read so ($ld_value; a var's own fn value, $var_fn)
+     (wasm/defn- ld_byname [name]
+       (wasm/let [e 0 c 0]
          (wasm/set! e (wasm/+ (tmemo 3 16384) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 4)))
          (wasm/set! c (wasm/i32-load e :offset 4))
          (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name)
@@ -97268,6 +97276,63 @@
            (wasm/i32-store e n :offset 4)
            (wasm/i32-store e r :offset 8))
          r))
+     ;; A NAME'S OWN BY-NAME VALUE: is fn value v the closure that calls name by its name — $fnval's clo0(name) or
+     ;; $ld_byname's clo1(name, name)? A row's closure (cid below 65536) and another name's are not. A Var holds one after
+     ;; `with-redefs` puts back the root it read, or `(alter-var-root #'f identity)`: that is the image's function again,
+     ;; so $redef_var answers 0 for it and the call takes the by-name route, at any arity. MEASURED before (2026-12-27,
+     ;; dev image 32cd4035276eca52, a loaded record): after `(with-redefs [clojure.set/union (fn [& _] :un)] …)` every
+     ;; call of clojure.set/union threw its name, and `(#'clojure.set/union #{1} #{2})` and `(apply #'clojure.set/union
+     ;; …)` threw it with no redefinition at all
+     (wasm/defn- bynamep [v name]
+       (wasm/let [c 0]
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return 0))
+         (wasm/set! c (wasm/i32-load v :offset 20))
+         (wasm/when (wasm/<u c 65536) (wasm/return 0))
+         (wasm/when (wasm/i32-load v :offset 16)
+           (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load v :offset 16) 1) (wasm/not= (wasm/i32-load v :offset 24) c))
+             (wasm/return 0)))
+         (leafeq c name)))
+     ;; A DECLARED NAME WITH NO ROOT, asked by a loaded record: name is qualified by a namespace this run has made, not a
+     ;; language one ("vs.", "clojure."), the image has no function of it and the registry no value. THE LINK reads the
+     ;; same from the program's defs ($lk_progdef) and writes $unbound_throw at the site; a loaded record's call learns it
+     ;; at the call. 0 where no image table is ($ffi_tab: a linked program)
+     (wasm/defn- unboundp [name]
+       (wasm/let [i 1 l 0 b 0 t 0 r 0]
+         (wasm/when (wasm/zero? (ffi_tab)) (wasm/return 0))
+         (wasm/when (wasm/<=u name 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return 0))
+         (wasm/set! l (kernel/string_length name))
+         (wasm/when (wasm/<u l 3) (wasm/return 0))
+         (wasm/set! b (kernel/string_bytes_off name))
+         (wasm/block qd
+           (wasm/loop ql
+             (wasm/when (wasm/>=u i (wasm/- l 1)) (wasm/return 0))   ;; bare, or nothing after the slash
+             (wasm/br-if qd (wasm/= (wasm/i32-load8-u (wasm/+ b i)) 47))   ;; '/'
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br ql)))
+         (wasm/when (wasm/= (wasm/bit-and (wasm/i32-load b) 16777215) 3044214) (wasm/return 0))   ;; "vs."
+         (wasm/when (wasm/>u i 8)
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load b) 1785687139) (wasm/= (wasm/i32-load b :offset 4) 778400373))   ;; "cloj" "ure."
+             (wasm/return 0)))
+         (wasm/when (img_fnp name) (wasm/return 0))
+         (wasm/when (var_lookup name) (wasm/return 0))
+         (wasm/set! t (alloc_sized (wasm/+ i 2)))   ;; the namespace, as rt-ns-find looks it up: "#n" + its name
+         (wasm/i32-store16 t 28195)
+         (wasm/memory-copy (wasm/+ t 2) b i)
+         (wasm/set! r (kw_find t (wasm/+ i 2)))
+         (free_sized t (wasm/+ i 2))
+         (wasm/not= r 0)))
+     ;; THE MEMBER's last question before the pair's own names (boot.vs $lk_dredef): such a name's call is Clojure's error,
+     ;; which a catch receives ($unbound_throw), as in a linked program; any other name answers 0 and goes on.
+     ;; MEASURED before (2026-12-27, the same image): `(declare f) (try (f 1) (catch Throwable e …))` was not caught
+     (wasm/defn fn_unbound {:export "leg:fn-unbound"} [name]
+       (wasm/when (unboundp name) (wasm/drop (unbound_throw name)))
+       0)
+     ;; THE VALUE'S MEMBER's (boot.vs $lk_dredef, -2): a by-name value is made for an image function or for a declared name with
+     ;; no root ($ld_value), and the second is Clojure's Unbound object, whatever its name has come to hold since
+     (wasm/defn fn_unbound_val {:export "leg:fn-unbounv"} [name]
+       (wasm/when (wasm/zero? (img_fnp name)) (wasm/drop (unbound_throw name)))
+       0)
      ;; THE SITE OF NO VAR. Most `:redef` sites of a loaded record name a definition of the image, which has no Var: the call
      ;; asked the registry by content every time and was told so. MEASURED before (2026-12-23, pair cfceda763b7e7369,
      ;; usermanager's compile session, 250 s sampled at 10 ms): 22 % of the session under redef-var's misses. The answers are
