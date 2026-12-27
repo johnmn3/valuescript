@@ -97431,7 +97431,11 @@
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load b) 1785687139) (wasm/= (wasm/i32-load b :offset 4) 778400373))   ;; "cloj" "ure."
              (wasm/return 0)))
          (wasm/when (img_fnp name) (wasm/return 0))
-         (wasm/when (var_lookup name) (wasm/return 0))
+         ;; a registry value is a root, but for the name's own by-name value: `(declare f)` publishes what its Var reads with no
+         ;; root (rt-var-root: `f` by name), and a call of f is still Clojure's error. MEASURED before (2026-12-27, a program
+         ;; run from its records): `(declare f) (try (f 1 2) (catch Throwable e …)) (defn f …)` stopped `RUN-TRIP form 25 f`
+         (wasm/set! r (var_lookup name))
+         (wasm/when r (wasm/when (wasm/zero? (bynamep r name)) (wasm/return 0)))
          (wasm/set! t (alloc_sized (wasm/+ i 2)))   ;; the namespace, as rt-ns-find looks it up: "#n" + its name
          (wasm/i32-store16 t 28195)
          (wasm/memory-copy (wasm/+ t 2) b i)

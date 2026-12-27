@@ -1399,24 +1399,34 @@
    <kind> <arity> <captures> <name>`, the path of its canonical module under the records root, rel its definition's
    directory there. kind 0 a statement and 2 a value definition; 1 a function, 3 one its program redefines, 4 and 5
    those with a rest parameter; arity its row count (64 + its parameters, a closure's captures among them; | 65536 a rest
-   parameter), a statement's its form (0 here: the list's composer numbers them). -> [[named-late? line] …]"
+   parameter), a statement's its form (0 here: the list's composer numbers them). -> [[named-late? function? name line] …]"
   [rel r]
   (let [shas (reduce (fn [m l] (if (starts? l "module ") (let [f (fields l)] (assoc m (nth f 1) (after-colon (nth f 3)))) m)) {} (lines (:raw r)))
         late (and (= (:order r) 1000000) (not (starts? (:name r) "clo-")))]
     (mapv (fn [m]
             (let [k (get m "kind") fn? (not (contains? #{0 2} k)) rest? (some? (present m "rest"))
+                  nm (let [n (mod-name m r)] (if (= n "") (:name r) n))
                   ar (when fn? (or (present m "arity") (+ 64 (or (get m "argc") 0))))]
-              [late (cat* rel "/" (get m "file") " " (get shas (get m "role")) " " (str (if (and (= k 1) rest?) 5 k)) " "
-                          (str (if fn? (if rest? (bit-or ar 65536) ar) 0)) " " (str (if (present m "cid") (or (get m "capc") 0) 0)) " "
-                          (let [n (mod-name m r)] (if (= n "") (:name r) n)))]))
+              [late fn? nm (cat* rel "/" (get m "file") " " (get shas (get m "role")) " " (str (if (and (= k 1) rest?) 5 k)) " "
+                          (str (if fn? (if rest? (bit-or ar 65536) ar) 0)) " " (str (if (present m "cid") (or (get m "capc") 0) 0)) " " nm)]))
           (:mods r))))
 
-(defn- late-first
-  "a source's lines with its late functions' ahead: a body the session framed after the file's forms (`order 1000000`, no
-   span of its own) is a function a form of it names, which the form's statement may read as a value ((defmulti m f)
-   reads m--vs-dispatch), so it is published before them"
+(defn- fns-first
+  "a form's lines with its functions' ahead of its statements': a statement may read a function of its own form as a value
+   ((defmulti m f) reads m--vs-dispatch, a defrecord's shape its T--vs-mat), and a linked program holds every function
+   before its first statement. A form that defines one name twice keeps its order. MEASURED before (2026-12-27): the
+   first read of a record as a map stopped `RUN-TRIP form 30 cmp.lib/Pt--vs-mat`"
   [ls]
-  (concat (map second (filter first ls)) (map second (remove first ls))))
+  (let [fs (filterv second ls) ns (filterv (fn [n] (not (starts? n "clo-"))) (map (fn [l] (nth l 2)) fs))]
+    (if (= (count ns) (count (set ns))) (into fs (remove second ls)) (vec ls))))
+
+(defn- source-lines
+  "a served source's lines, runs of [form lines]: the functions its session framed after the file's forms first (`order
+   1000000`, a form of it names each and none is said to), then each form's (fns-first)"
+  [runs]
+  (let [late (filter first (mapcat second runs))
+        ls (mapcat (fn [part] (fns-first (remove first (mapcat second part)))) (partition-by first runs))]
+    (map (fn [l] (nth l 3)) (concat late ls))))
 
 (defn evestream
   "records.py evestream: eve's vendored records as ONE run, a program link's run 0 (p.rec + m<k>.wasm, names, macros,
@@ -1479,11 +1489,11 @@
                                      (and (= rx 0) (not= (get order (dig x)) (get order (dig y)))) (< (get order (dig x)) (get order (dig y)))
                                      (and (= rx 0) (not= (or (:order x) 0) (or (:order y) 0))) (< (or (:order x) 0) (or (:order y) 0))
                                      :else (< (b/cmp-bytes (:name x) (:name y)) 0))))]
-               (swap! run into (late-first @run-src))
+               (swap! run into (source-lines @run-src))
                (reset! run-src [])
                (reduce
                 (fn [[parts k form clos unmatched names macros] [d r]]
-                  (swap! run-src into (run-lines (def-rel (:name r)) r))
+                  (swap! run-src conj [(get order (dig r)) (run-lines (def-rel (:name r)) r)])
                   (let [unmatched (if (or (contains? order (dig r)) (lifted? r)) unmatched (conj unmatched (:name r)))
                         [parts k clos mac]
                         (reduce (fn [[parts k clos mac] [m mod lv]]
@@ -1514,7 +1524,7 @@
         (die 1 (cat* "evestream: " (str (count unmatched)) " stale records — re-mint their files (toolchain/eve-mint)")))
       (write-bytes! (cat* outd "/p.rec") rec)
       ;; THE RUN LIST of the served sources: what a program started from its records takes that the ready-made core lacks
-      (write-bytes! (cat* outd "/run") (b/join-bytes (mapcat (fn [l] [l "\n"]) (into @run (late-first @run-src)))))
+      (write-bytes! (cat* outd "/run") (b/join-bytes (mapcat (fn [l] [l "\n"]) (into @run (source-lines @run-src)))))
       (write-bytes! (cat* outd "/names") (b/join-bytes (mapcat (fn [n] [n "\n"]) names)))
       (write-bytes! (cat* outd "/macros") (b/join-bytes (mapcat (fn [n] [n "\n"]) macros)))
       (write-bytes! (cat* outd "/forms") (cat* (str form) "\n"))
@@ -2678,13 +2688,13 @@
                                   by-dig))]
          (loop [i 0 seen {} own [] missing (:missing out)]
            (if (= i (count digs))
-             (let [ls (map (fn [[rel r]] [(:name r) (run-lines rel r)]) own)]
-               {:lines (into (:lines out) (late-first (mapcat second ls)))
-                :names (assoc (:names out) src (vec (late-first (map (fn [[n l]] [(boolean (first (first l))) n]) ls))))
-                :missing missing})
+             {:lines (into (:lines out) (map (fn [l] (nth l 3)) (mapcat (fn [rs] (fns-first (mapcat second rs))) own)))
+              :names (assoc (:names out) src (vec (mapcat (fn [rs] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? rs) (remove fn? rs))))) own)))
+              :missing missing}
              (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
                (recur (inc i) (assoc seen d (inc k))
-                      (into own (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g)))
+                      (conj own (mapv (fn [[rel r]] [(:name r) (run-lines rel r)])
+                                      (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
                       (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
      {:lines [] :names {} :missing []} files)))
 
