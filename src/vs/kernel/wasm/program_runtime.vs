@@ -94642,11 +94642,15 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ql)))
          (wasm/when v (wasm/return (vl_val name v)))   ;; THE SESSION, a redefined linked rest name: its raw callers' 'vfn '
+         ;; THE TABLE FIRST: an entry is made only of a name decided so below, and that answer never changes. MEASURED before
+         ;; (2026-12-27): $img_fnp's nine searches ran at every read of a fn by name — `(swap! a inc)` 12.7 us, 1.5 without them
+         (wasm/set! v (ld_memo name))
+         (wasm/when v (wasm/return v))
          (wasm/when (wasm/zero? (img_fnp name))
            (wasm/when (wasm/zero? (unboundp name)) (wasm/return (f1024 name))))
          (ld_byname name)))
-     ;; that value, for a name the caller has decided is read so ($ld_value; a var's own fn value, $var_fn)
-     (wasm/defn- ld_byname [name]
+     ;; that value where this thread's table holds it, else 0
+     (wasm/defn- ld_memo [name]
        (wasm/let [e 0 c 0]
          (wasm/set! e (wasm/+ (tmemo 3 16384) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 4)))
          (wasm/set! c (wasm/i32-load e :offset 4))
@@ -94658,6 +94662,13 @@
                         (wasm/bit-and (wasm/= (wasm/i32-load c :offset 20) name)
                           (wasm/= (wasm/i32-load c :offset 24) name)))
              (wasm/return c)))
+         0))
+     ;; that value, for a name the caller has decided is read so ($ld_value; a var's own fn value, $var_fn)
+     (wasm/defn- ld_byname [name]
+       (wasm/let [e 0 c 0]
+         (wasm/set! c (ld_memo name))
+         (wasm/when c (wasm/return c))
+         (wasm/set! e (wasm/+ (tmemo 3 16384) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 4)))
          (wasm/set! c (closures/clo1 name name))
          (wasm/drop (kernel/tally_hold c))
          (wasm/when (wasm/>u (wasm/i32-load e :offset 4) 0)
