@@ -1986,7 +1986,11 @@
                          (= tag "K") (let [r0 (to-int (nth f 1)) nr (to-int (nth f 2)) s (to-int (nth f 3)) e (to-int (nth f 4))]
                                        (assoc st :kinfo (om-put (:kinfo st) r0 {:name (nth f 7) :r0 r0 :nr nr :s s :e e :deps (get (:ys st) r0 [])})
                                               :ys (dissoc (:ys st) r0)))
-                         (= tag "D") (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) (to-int (nth f 6))))
+                         (= tag "D") (let [e (to-int (nth f 6))] (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) e) :end e))
+                         ;; an install has no D row: its I row counts the records it brought, after those before it. MEASURED
+                         ;; before (2026-12-27): a file installed between two loaded ones counted as the later one's, its two
+                         ;; functions were refused (`its home … is not mapped in this write`) and the program was linked whole
+                         (and load? (= tag "I")) (let [e (+ (:end st) (to-int (nth f 2)))] (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) e) :end e))
                          (= tag "C") (let [rid (to-int (nth f 1))] (assoc st :cby (assoc (:cby st) rid (conj (get (:cby st) rid []) [(to-int (nth f 4)) (to-int (nth f 3)) (nth f 7)]))))
                          ;; TYPES AS FACTS (U1 §2.6): F <id> 0 0 0 0 0 <name> <text> — the name is field 7 up to its first space
                          (and (= tag "F") (= (count f) 8))
@@ -2000,7 +2004,7 @@
                                  (assoc st :tys (assoc (:tys st) nm t))))
                              st))
                          :else st)))
-                   {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {}} rows)
+                   {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :end 0 :cby {} :tys {} :costs {}} rows)
         js (:js p1) cby (:cby p1) facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1)}   ;; each unit's by its name (unit-facts!)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
