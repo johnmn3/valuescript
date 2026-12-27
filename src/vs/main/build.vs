@@ -967,8 +967,8 @@
   (when (= "1" (env ctx "VS_LINK_MESH"))
     (let [p (fn [s] (str lk "/" stem s))
           plain (str lk "/.plain/" stem)
-          only (:mesh-only ctx)
-          core? (= "1" (env ctx "VS_LINK_CORE"))]
+          core? (= "1" (env ctx "VS_LINK_CORE"))
+          only (or (:mesh-only ctx) (and core? (not (fs/file? (p ".wasm")))))]
       (doseq [s [".threads.wasm" ".threads.names" ".threads.wasm.tcb.json"]] (fs/unlink (p s)))
       (fs/mkdirs (str lk "/.plain"))
       (when (or only (fs/rename (p ".wasm") (str plain ".wasm")))
@@ -1963,6 +1963,11 @@
         (let [rc (cond
                    ;; THE INCREMENTAL RUN (:mesh-only): the threads module is the only link — no plain link, no plain map
                    (:mesh-only ctx) (session-mesh! ctx lk stem dir)
+                   ;; THE READY-MADE CORE is one link too, and no trap frame of it is mapped: the compile's module is it.
+                   ;; MEASURED before (2026-12-26): the plain link, and its source map's tool, another ten minutes
+                   (= "1" (env ctx "VS_LINK_CORE"))
+                   (let [rc (session-mesh! ctx lk stem dir)]
+                     (if (and (= rc 0) (not (fs/copy-file (str lk "/" stem ".threads.wasm") (str lk "/" stem ".wasm")))) 1 rc))
                    (not (fs/copy-file rec (str lk "/" stem ".rec"))) 1
                    (not (session-renumber ctx (str lk "/" stem ".rec") ses)) 1
                    ;; a served eve stream's records (r0's first modules, no marks) are mapped from the records tree
