@@ -725,10 +725,13 @@
                     part-of (into {} parts)
                     gone (vec (mapcat (fn [[l u]] (let [now (set (:digs u))] (map :name (remove (fn [d] (contains? now (:dig d))) (plan/defs-in (get part-of l)))))) edited))
                     against (if (seq gone) (plan/dependents parts gone true) {})
-                    stale (into (set gone) (keys against))
+                    ;; and those a form added or taken away above them, or above what they call, makes to be built otherwise
+                    turned (let [now (fn [l] (or (fs/read-text (str lay "/" l)) ""))]
+                             (plan/turned parts (set (keys edited)) (fn [l] (if-let [u (get edited l)] (:old u) (now l))) (fn [l] (if-let [u (get edited l)] (:text u) (now l)))))
+                    stale (-> (set gone) (into (keys against)) (into (keys turned)))
                     had (fn [l] (into none (map :dig (plan/defs-in (get part-of l)))))
                     new? (fn [[l u]] (some (complement (had l)) (:digs u)))
-                    first-loaded (-> (set (vals against))
+                    first-loaded (-> (into (set (vals against)) (vals turned))
                                      (into (map first (filter new? edited)))
                                      (into (keep (fn [[l u]] (when (some (fn [d] (contains? stale (:name d))) (plan/defs-in (get part-of l))) l)) edited)))
                     loaded (loop [us units out #{}]

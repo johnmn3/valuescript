@@ -388,6 +388,55 @@
 (defn- value-form? [t] (boolean (re-find #"^\(\s*def(once)?\s" t)))
 (defn- ns-form? [t] (boolean (re-find #"^\(\s*ns\s" t)))
 
+(defn- numbered "text's forms, defs its definitions: {:forms [{:text :dig :root its first root's number :roots how many} ...] :end :by {digest form}}" [text defs]
+  (let [n (frequencies (map :dig defs))]
+    (loop [ts (seq (map first (records/form-texts text))) k 0 out []]
+      (if-let [t (first ts)]
+        (let [h (records/sha t) c (roots-of t (get n h 1))] (recur (next ts) (+ k c) (conj out {:text t :dig h :root k :roots c})))
+        {:forms out :end k :by (into {} (map (fn [f] [(:dig f) f]) (reverse out)))}))))
+
+(defn- held "the names ns of a definition's code, and those its closures' code holds, to depth" [ix ns depth]
+  (into (set ns) (when (pos? depth) (mapcat (fn [c] (held ix (get-in ix [:clo c :names]) (dec depth))) (filter (fn [n] (str/starts-with? n "clo-")) ns)))))
+
+(defn- gone-in
+  "the names definition d of ix was compiled against that neither its code nor its closures' hold: those it took in whole,
+   whether its record says so or not (a function of several arities does not)"
+  [ix d]
+  (when (seq (:deps d)) (remove (held ix (:code d) 8) (:deps d))))
+
+(defn turned
+  "the definitions {name logical} that a compile of the texts as they are now builds otherwise than their records stand, though
+   nothing they name changed: a function is taken in whole only by a definition whose root has a number not below its own
+   (program_runtime.vs $il_late, across files too), and a form that came or went above it, or above its caller, moved one of the
+   two. parts: [[logical deps-part] ...]; was, now: logical -> its text, equal for a file not edited (edited: #{logical})"
+  [parts edited was now]
+  (let [of (into {} parts)
+        at (memoize (fn [l] (let [ds (defs-in (get of l)) o (numbered (was l) ds) n (if (contains? edited l) (numbered (now l) ds) o)]
+                              (into {} (keep (fn [d] (let [a (get (:by o) (:dig d)) b (get (:by n) (:dig d))]
+                                                       (when (and a b (not (str/includes? (:name d) "/__form"))) [(:name d) [(:root a) (:root b)]])))
+                                             ds)))))
+        moves? (fn [[a b]] (not= a b))
+        ;; a pair of a callee and a caller, one of them moved, whose order turned
+        turns (distinct
+               (concat (for [l edited [f [fo fz]] (at l) :when (not= fo fz) [p t] parts :when (not= p l) c (built-on t f)
+                             :let [[co cn] (get (at p) c)] :when (and co (not= (<= fo co) (<= fz cn)))]
+                         [f c p (<= fo co)])
+                       (for [p edited :let [t (get of p) mine (at p)] :when (some moves? (vals mine))
+                             d (:defs (index [[p t]])) :let [[co cn] (get mine (:name d))] :when (and co (not= co cn))
+                             f (:deps d) l (map first parts) :when (and (not= l p) (contains? (at l) f))
+                             :let [[fo fz] (get (at l) f)] :when (not= (<= fo co) (<= fz cn))]
+                         [f (:name d) p (<= fo co)])))]
+    (if (empty? turns)
+      {}
+      (let [ix (index parts)
+            took (memoize (fn [c] (set (mapcat (fn [d] (gone-in ix d)) (defs-of ix c)))))
+            ;; may f be taken in whole at all? Some definition did, or none that could have calls it
+            may? (memoize (fn [f] (let [by (mapcat (fn [[p t]] (map (fn [c] [c (first (get (at p) c))]) (built-on t f))) parts)
+                                        fo (some (fn [[p _]] (first (get (at p) f))) parts)
+                                        could (filter (fn [[_ co]] (and co (<= fo co))) by)]
+                                    (or (empty? could) (some (fn [[c _]] (contains? (took c) f)) could)))))]
+        (into {} (keep (fn [[f c p before?]] (when (if before? (contains? (took c) f) (may? f)) [c p])) turns))))))
+
 (defn needs
   "what the files of parts loaded (#{part}) are given of the definitions of the files before the last of them, their sources
    (text-of part): {:names, for reach :marks, those whose texts are analysed :facts {part [the values' source, the functions'],
@@ -395,13 +444,7 @@
   [ix text-of loaded used]
   (let [top (apply max loaded)
         own (reduce (fn [m d] (if (pos? (:part d)) (update m (:part d) (fn [v] (conj (or v []) d))) m)) {} (:defs ix))
-        ;; a file's forms, each with the number of its first root, and by digest
-        forms (memoize (fn [i]
-                         (let [n (frequencies (map :dig (get own i)))]
-                           (loop [ts (seq (map first (records/form-texts (text-of i)))) k 0 out []]
-                             (if-let [t (first ts)]
-                               (let [h (records/sha t) c (roots-of t (get n h 1))] (recur (next ts) (+ k c) (conj out {:text t :dig h :root k :roots c})))
-                               {:forms out :end k :by (into {} (map (fn [f] [(:dig f) f]) (reverse out)))})))))
+        forms (memoize (fn [i] (numbered (text-of i) (get own i))))
         ;; a declared name that no text of its own defines (a macro's `(defn ...)` in a `do`) stands under its declare; what it is
         ;; says the statement whose own records name it
         said (memoize (fn [i] (reduce (fn [m d] (if (str/includes? (:name d) "/__form") (reduce (fn [m n] (if (contains? m n) m (assoc m n (:dig d)))) m (:code d)) m)) {} (get own i))))
@@ -416,10 +459,6 @@
         text? (fn [ok? d] (when-let [f (and (fact? d) (form d))] (ok? f)))
         known (set (mapcat :inlines (:defs ix)))
         known (into known (mapcat (fn [x] (stands ix x)) known))
-        ;; a name a definition was compiled against that neither its code nor its closures' (to any depth) hold was taken in whole
-        ;; there, whether its record says so or not (a function of several arities does not)
-        held (fn held [ns depth] (into (set ns) (when (pos? depth) (mapcat (fn [c] (held (get-in ix [:clo c :names]) (dec depth))) (filter (fn [n] (str/starts-with? n "clo-")) ns)))))
-        gone-in (fn [d] (when (seq (:deps d)) (remove (held (:code d) 8) (:deps d))))
         ;; what may be taken in whole: of the names used, and of what those bring
         whole (loop [work (vec (mapcat (fn [x] (stands ix x)) (concat used (mapcat :inlines (mapcat (fn [i] (get own i)) loaded))))) seen #{}]
                 (if (empty? work)
@@ -427,7 +466,7 @@
                   (let [x (peek work) work (pop work) ds (filter fact? (defs-of ix x))]
                     (if (or (contains? seen x) (empty? ds))
                       (recur work seen)
-                      (recur (-> work (into (filter known (mapcat (fn [y] (stands ix y)) (mapcat names-of ds)))) (into (mapcat (fn [y] (stands ix y)) (mapcat gone-in ds)))) (conj seen x))))))
+                      (recur (-> work (into (filter known (mapcat (fn [y] (stands ix y)) (mapcat names-of ds)))) (into (mapcat (fn [y] (stands ix y)) (mapcat (fn [d] (gone-in ix d)) ds)))) (conj seen x))))))
         nss (spaces-in ix)
         spaces (memoize (fn [i] (into (spaces-of nss (or (some (fn [f] (when (ns-form? (:text f)) (:text f))) (:forms (forms i))) ""))
                                       (map (fn [d] (let [nm (:name d) nm (if (= 1 (.charCodeAt nm 0)) (.slice nm 3 (.-length nm)) nm)] (.slice nm 0 (max 0 (.indexOf nm "/")))))
