@@ -60,13 +60,13 @@ static const char *which(const char *b, char *out, size_t cap) {
   }
   return 0;
 }
-static void cwasm_init(void) {
+static void cwasm_init(int fetched) {
   const char *off = getenv("VS_CC_WASM_PRECOMPILED");
   char w[PATH_MAX], tmp[PATH_MAX + 128], lk[PATH_MAX + 128];
   struct stat st;
   CWASM[0] = 0;
   struct stat ms;
-  if ((off && !strcmp(off, "0")) || !which(wasmtime_bin(), w, sizeof w) || stat(w, &st) != 0 || stat(MODULE, &ms) != 0) return;
+  if ((off && !strcmp(off, "0")) || !which(wasmtime_bin(), w, sizeof w) || stat(w, &st) != 0 || stat(MODULE, &ms) != 0) { if (fetched) warm_cache(MODULE); return; }
   {
     char base[PATH_MAX];
     snprintf(base, sizeof base, "%s", MODULE);
@@ -89,7 +89,7 @@ static void cwasm_init(void) {
     char *a[] = {(char *) wasmtime_bin(), "compile", "-W", "max-wasm-stack=8388608", MODULE, "-o", tmp, 0};
 #endif
     fprintf(stderr, "cc-wasm-boot: precompiling the module for this wasmtime (once)\n");
-    if (!spawn_quiet(a) || rename(tmp, CWASM) != 0) { unlink(tmp); fprintf(stderr, "cc-wasm-boot: precompile failed; using wasmtime's cache\n"); }
+    if (!spawn_quiet(a) || rename(tmp, CWASM) != 0) { unlink(tmp); fprintf(stderr, "cc-wasm-boot: precompile failed; using wasmtime's cache\n"); if (fetched) warm_cache(MODULE); }
 #ifdef __APPLE__
     else { /* the module precompiled with unwind tables, and its lock: the same name without the tag */
       char old[PATH_MAX + 128];
@@ -106,6 +106,7 @@ static void cwasm_init(void) {
 }
 
 static int module_init(void) {
+  int fetched = 0;
   const char *m = getenv("VS_CC_WASM"), *x = getenv("XDG_CACHE_HOME"), *hm = getenv("HOME");
   if (m && *m) snprintf(MODULE, sizeof MODULE, "%s", m);
   else {
@@ -116,6 +117,8 @@ static int module_init(void) {
     if (access(MODULE, F_OK) != 0) {
       const char *nf = getenv("VS_CC_WASM_NO_FETCH");
       if (nf && *nf && strcmp(nf, "0")) { fprintf(stderr, "cc-wasm-boot: no module at %s (VS_CC_WASM_NO_FETCH)\n", MODULE); return 0; }
+      WARM_CACHE = 0;
+      fetched = 1;
       if (!fetch_module(dir)) { fprintf(stderr, "cc-wasm-boot: the module fetch failed\n"); return 0; }
     }
   }
@@ -126,7 +129,7 @@ static int module_init(void) {
   if (!*RESDIR) snprintf(RESDIR, sizeof RESDIR, "%s/resource", MODDIR);
   snprintf(BINDIR, sizeof BINDIR, "%s/bin/", MODDIR);
   if (!getcwd(CWD, sizeof CWD)) snprintf(CWD, sizeof CWD, "/");
-  cwasm_init();
+  cwasm_init(fetched);
   return 1;
 }
 
