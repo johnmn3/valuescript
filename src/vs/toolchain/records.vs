@@ -1958,6 +1958,16 @@
   [nm costs]
   (and (some? nm) (ends? nm "__zhcap") (not (contains? costs nm))))
 
+(defn- unit-head
+  "the name a K row's unit goes by in a `--load` write: the definition its span [s e) of text t is of. The session names the
+   row by the form's first root, which is a helper stage 3 hoisted ahead of the definition when there is one (`<x>__zh…`):
+   entry-name's rule. MEASURED before (2026-12-27, `(defn fr …)` calling a private function through an inlined `resp`): the
+   record of the hoisted fd__zhcap had fr's `inline` and `deps` lines and its docstring, fr's own had none, so after an edit
+   of resp fr was held as unchanged and answered with the old resp inlined in it"
+  [t {:keys [name s e]}]
+  (let [h (when (and (some? t) (< s e) (>= (find-bytes name "__zh" 0) 0)) (ses/def-head (subs t s e)))]
+    (if (and h (> (count h) 0) (< (index-of-byte h 47 0) 0)) (cat* (first (split-name name)) "/" h) name)))
+
 (defn- units-of
   "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
    source -> [unit atom …]. insts: the requests, past the first mapped one, that installed records too (`write --inst=`):
@@ -1973,6 +1983,9 @@
         rec (fn [i] (nth recs i))
         named-kind? (fn [r] (contains? #{1 2 3 4} (:kind r)))
         in-req? (fn [rid] (om-has? reqsrc rid))
+        texts (atom {})
+        text-of (fn [rid] (if (contains? @texts rid) (get @texts rid)
+                              (let [t (read-bytes (join-path sdir (second (om-get reqsrc rid))))] (swap! texts assoc rid t) t)))
         p1 (reduce (fn [st f]
                      (let [tag (first f)]
                        (cond
@@ -2016,9 +2029,11 @@
                      (let [rid (first ks) hi (get (:req-end p1) rid)] (recur (rest ks) hi (conj out [rid prev hi])))))
         start-of (into {} (map (fn [[rid lo hi]] [rid [lo hi]]) starts))
         kinfo (reduce (fn [o [r0 k]]
-                        (om-put o r0 (assoc k :req (some (fn [[rid lo hi]] (when (and (<= lo r0) (< r0 hi)) rid)) starts))))
+                        (let [req (some (fn [[rid lo hi]] (when (and (<= lo r0) (< r0 hi)) rid)) starts)]
+                          (om-put o r0 (assoc k :req req :name (if (and load? (in-req? req)) (unit-head (text-of req) k) (:name k))))))
                       (om) (om-entries (:kinfo p1)))
         vdef (reduce (fn [m f] (if (and (= (first f) "V") (starts? (nth f 7) "#'")) (assoc m (subs (nth f 7) 2) (to-int (nth f 1))) m)) {} rows)
+        vdef (if load? (reduce (fn [m [_ k]] (if (or (nil? (:req k)) (contains? m (:name k))) m (assoc m (:name k) (:req k)))) vdef (om-entries kinfo)) vdef)
         src-of (fn [rid] (first (om-get reqsrc rid)))
         nssrc (reduce (fn [m [nm rid]]
                         (let [i (index-of-byte nm 47 1)]
@@ -2877,8 +2892,8 @@
 
 (defn unit-deps
   "what a later launch judges a file's definitions by without reading their records (unit: file-unit's), a line a record:
-   `N <v|f|-> <the digest of its form> <its record's digest, 12> <its entry's name> <name>`, v a value definition, f a
-   function, - a top-level form, and its fact-flags after it, the fields parted by tabs; then `R` and the other names its
+   `N <v|f|-> <the digest of its form> <its record's digest, 12> <its entry's name> <name>`, v a value definition (a value
+   stage 3 hoisted ahead of a function, `<x>__zh…`, makes it none), f a function, - a top-level form, and its fact-flags after it, the fields parted by tabs; then `R` and the other names its
    modules stand under, `D <name>` for each of its `deps` lines, `L` and the names its code holds (a dep that is not among them was only read by its compile), `C` and the
    classes it may name (class-leaves; a tab between), and `I <name>` for each definition it inlines. After them the lifted closures the file's records name (at: a closure's name -> [relpath record]), each
    `K <closure>`, the names its code holds and the classes it may name, a tab before each. sha-of: a name's record digest, or nil"
@@ -2890,7 +2905,7 @@
              (let [nm (:name r) raw (:raw r) span (when (some? (:span r)) (source-span r))
                    deps (mapv (fn [l] (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))
                               (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) [])))]
-               (concat ["N\t" (cond (contains-bytes? raw " kind=2") "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
+               (concat ["N\t" (cond (some (fn [m] (and (= 2 (get m "kind")) (< (find-bytes (mod-name m r) "__zh" 0) 0))) (:mods r)) "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
                         (fact-flags (pos? (or (:load r) 0)) (set (leaf-values r)) (some (fn [m] (present m "rest")) (:mods r)) (some (fn [m] (= 1 (get m "kind"))) (:mods r)))
                         "\t" (after-colon (or (:span r) (:of r) "sha256:-")) "\t" (subs (or (sha-of nm) (record-digest raw)) 0 12)
                         "\t" (if (some? span) (entry-name r span) "-") "\t" nm "\n"]
