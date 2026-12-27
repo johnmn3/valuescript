@@ -23,6 +23,7 @@
 static const char *const VS_CAP_HOST[][2] = {
   {"*command-line-args*", "wasi:cli/environment"},
   {"System/currentTimeMillis", "wasi:clocks/wall-clock"},
+  {"System/entropy32", "wasi:random/random"},
   {"System/exit", "wasi:cli/exit"},
   {"System/getenv", "wasi:cli/environment"},
   {"System/nanoTime", "wasi:clocks/monotonic-clock"},
