@@ -1418,7 +1418,7 @@
    first read of a record as a map stopped `RUN-TRIP form 30 cmp.lib/Pt--vs-mat`"
   [ls]
   (let [fs (filterv second ls)
-        ns (mapv (fn [l] (str (nth (str/split (nth l 3) #" ") 3) " " (nth l 2))) (remove (fn [l] (clo? (nth l 2))) fs))]
+        ns (mapv (fn [l] (str (nth (str/split (nth l 3) #" ") 3) " " (nth l 2))) (remove (fn [l] (starts? (nth l 2) "clo-")) fs))]
     (if (= (count ns) (count (set ns))) (into fs (remove second ls)) (vec ls))))
 
 (defn- source-lines
