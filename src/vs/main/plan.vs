@@ -507,10 +507,10 @@
                                            ;; compiled here, and names what the file defines after it
                                            (filter (fn [f] (and (or (contains? want (:dig f)) (re-find #"^\(\s*declare\s" (:text f))) (after? f))) fs))]
                                (when (seq given)
-                                 [i [;; a value may name the functions of its file, which come after it here
+                                 [i [;; a value may name the functions and protocols of its file, which come after it here
                                      (source head
                                              (let [vs (map :text (filter (fn [f] (value-form? (:text f))) given))
-                                                   fns (keep (fn [f] (when (str/starts-with? (:text f) "(defn") (ses/def-head (:text f)))) given)]
+                                                   fns (keep (fn [f] (when (re-find #"^\(\s*(defn-?|defprotocol)\s" (:text f)) (ses/def-head (:text f)))) given)]
                                                (if (and (seq vs) (seq fns)) (cons (str "(declare " (str/join " " fns) ")") vs) vs)))
                                      (source head
                                              (loop [gs (seq (remove (fn [f] (value-form? (:text f))) given)) at (+ (:root nsf) (:roots nsf)) out []]
