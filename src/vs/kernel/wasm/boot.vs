@@ -8962,19 +8962,26 @@
      ;; the answer; its output is discarded). The arena is grown past the compile's memory exactly as $link
      ;; grows its own — after stage 4, never during it (the kernel's region counter owns the frontier then).
      ;; Receipt: `P <modules> <closures> <gaps> <non-leaf constants>` on stderr, then the `N` histogram lines.
-     (wasm/defn- pair_dump {:return :none} [stg gaps]
+     ;; A PART (THE SESSION's `part`, $ses_part): with W, a block of ws bytes inside the slab, the records from $lo and the closure
+     ;; rows from $clo on go to the file the np bytes at stg+3900 name, and memory is not grown, so the session goes on; W 0 is
+     ;; the dump: every record, `p.rec`, the arena past the slab's frontier
+     (wasm/defn- pair_dump {:return :none} [stg gaps W ws lo clo np]
        (wasm/let [L 0 snap 0 pages 0 base 0 r 0 n 0 i 0 e 0 mb 0 len 0 tbl 0 m 0 ci 0 d 0 x 0 fmap 0 tmap 0 p
                   0 end 0 sid 0 sz 0 q 0 sC 0 nb 0 j 0 bl 0 bp 0 def 0 store 0 name 0 v 0 nclo 0 a 0]
          (wasm/set! snap (wasm/shl (wasm/memory-size) 16))
-         (wasm/set! pages 4096)
-         (wasm/when (wasm/>u pages (wasm/- 32768 (wasm/memory-size)))
-           (wasm/set! pages (wasm/- 32768 (wasm/memory-size))))
-         (wasm/when (wasm/<u pages 512) (die 120))
-         (wasm/when (wasm/< (wasm/memory-grow pages) 0) (die 121))
-         (wasm/set! L snap)
+         (wasm/if W
+           (wasm/set! L W)
+           (wasm/do
+             (wasm/set! pages 4096)
+             (wasm/when (wasm/>u pages (wasm/- 32768 (wasm/memory-size)))
+               (wasm/set! pages (wasm/- 32768 (wasm/memory-size))))
+             (wasm/when (wasm/<u pages 512) (die 120))
+             (wasm/when (wasm/< (wasm/memory-grow pages) 0) (die 121))
+             (wasm/set! L snap)
+             (wasm/set! ws (wasm/shl pages 16))))
          (wasm/memory-fill L 0 1088)
          (wasm/i32-store L (wasm/+ L 1088))
-         (wasm/i32-store L (wasm/+ snap (wasm/shl pages 16)) :offset 4)
+         (wasm/i32-store L (wasm/+ L ws) :offset 4)
          (wasm/i32-store L snap :offset 8)   ;; the heap bound: every leaf lies below it
          (wasm/i32-store L 1 :offset 960)   ;; THE STREAM'S LITERALS: a canonical keyword / char constant is a leaf too ($lk_note)
          (wasm/i32-store L 16777216 :offset 404)   ;; the non-leaf count starts above the baked data (16 MB; no template here)
@@ -8994,16 +9001,18 @@
              (wasm/br il)))
          (wasm/set! base (wasm/i32-load L))
          ;; `p.rec` in the source's preopen (oflags CREAT|TRUNC, rights FD_WRITE)
-         (wasm/i32-store (wasm/+ stg 3900) 1701981808)   ;; "p.re"
-         (wasm/i32-store8 (wasm/+ stg 3904) 99)   ;; "c"
-         (wasm/when (wasi_snapshot_preview1/path_open (wasm/i32-load stg :offset 4008) 0 (wasm/+ stg 3900) 5 9
+         (wasm/when (wasm/zero? W)
+           (wasm/i32-store (wasm/+ stg 3900) 1701981808)   ;; "p.re"
+           (wasm/i32-store8 (wasm/+ stg 3904) 99)   ;; "c"
+           (wasm/set! np 5))
+         (wasm/when (wasi_snapshot_preview1/path_open (wasm/i32-load stg :offset 4008) 0 (wasm/+ stg 3900) np 9
                       64 0 0 (wasm/+ stg 8))
            (die 74))
          (wasm/i32-store L (wasm/i32-load (wasm/+ stg 8)) :offset 20)
          ;; the modules, in record order
          (wasm/set! r (wasm/i32-load stg :offset 4024))
          (wasm/set! n (wasm/if r (wasm/i32-load r) 0))
-         (wasm/set! i 0)
+         (wasm/set! i lo)
          (wasm/block pd
            (wasm/loop pl
              (wasm/br-if pd (wasm/>=u i n))
@@ -9104,8 +9113,8 @@
          (wasm/set! r (wasm/i32-load stg :offset 4032))
          (wasm/set! nclo (wasm/if r (wasm/i32-load r) 0))
          (o_u L 2)
-         (o_u L nclo)
-         (wasm/set! i 0)
+         (o_u L (wasm/- nclo clo))
+         (wasm/set! i clo)
          (wasm/block zd
            (wasm/loop zl
              (wasm/br-if zd (wasm/>=u i nclo))
@@ -16033,6 +16042,8 @@
      ;;         same source name in the position marks, the def marks from the whole file, the root index from 0)
      ;;   inst  the bytes name a record bundle in the preopen: records another session wrote, read back as this
      ;;         session's own (THE INSTALL, ses_install; every op is a 4-letter word: `inst`, never `install`)
+     ;;   part  the records, their arities and types made since the last `part` (or the start), written as `dump` writes them
+     ;;         to p<id>.rec; the session goes on ($ses_part)
      ;;   stat · dump (the record stream p.rec and the modules' receipt — the session's last act: the dump's arena
      ;;   grows memory past the slab's frontier, $pair_dump) · quit
      ;; and on stdout one line per root and one per request (ses_row): V (a root compiled — its record), N (a root
@@ -18554,6 +18565,9 @@
          ;; 3757e831f9e04dcc): every session start faulted in atom_deref (func 3021 <- ses_stnow 4143 <- ses_ckout 4145 <-
          ;; session 4193 <- _start 4195) at wasm address 0x77207384
          (wasm/i32-store ss 0 :offset 1492)
+         (wasm/i32-store ss 0 :offset 1436)   ;; `part` ($ses_part): nothing handed out, no block
+         (wasm/i32-store ss 0 :offset 1444)
+         (wasm/i32-store ss 0 :offset 1448)
          (wasm/i32-store stg 0 :offset 4148)   ;; the units posture's flag ($e4_emit, $e4_frames), set below under `units`
          (wasm/i32-store ss 0 :offset 1452)   ;; `exec`: the funcref table's size its host last answered (0: the builder's own)
          (wasm/i32-store ss (kernel/string_create stg 0) :offset 1432)   ;; the CID stamp ses_leaf copies
@@ -18827,13 +18841,18 @@
                    (wasm/set! i (wasm/+ i 1))
                    (wasm/br fl)))
                (ses_pub stg ss)
-               (pair_dump stg (wasm/i32-load ss :offset 1424))
+               (pair_dump stg (wasm/i32-load ss :offset 1424) 0 0 0 0 0)
                ;; the transients' persistent!: no write reaches either table after the dump (tx_own refuses it)
                (tx_freeze (wasm/i32-load stg :offset 4024))
                (tx_freeze (wasm/i32-load stg :offset 4144))
                (ses_row ss 68 id (wasm/i32-load ss :offset 1416) (wasm/i32-load ss :offset 1420) (wasm/memory-size) 0
                  (ses_nrec stg) 0)
                (wasm/br done))
+             ;; "part": what was made since the last one, handed out; the session goes on ($ses_part)
+             (wasm/when (wasm/= op 1953653104)
+               (ses_part stg ss id)
+               (ses_pub stg ss)
+               (wasm/br L))
              ;; "emit": every pending definition framed (`lazy`), in definition order — `D <id> <framed> 0 <pages> 0 <records>`
              ;; … with n bytes `<k> <m>`: THE SLICED EMIT, the roots of index k mod m (ses_emitall)
              (wasm/when (wasm/= op 1953066341)
@@ -19466,7 +19485,7 @@
            ;; `V` row — the walk stopped there — exit 77)
            ;; `pair` — the record stream, then exit 0 (a gapped form was its V receipt; the driver reads them)
            (wasm/when (wasm/i32-load stg :offset 4036)
-             (pair_dump stg e4gaps)
+             (pair_dump stg e4gaps 0 0 0 0 0)
              (wasi_snapshot_preview1/proc_exit 0))
            (wasm/when (wasm/i32-load stg :offset 4016)
              (wasm/when e4gaps
@@ -19689,6 +19708,80 @@
              (wasm/br dl)))
          (wasm/i32-store X n :offset 4)
          X))
+     ;; THE PART (`part`, THE SESSION): what the session made since its last `part` (its start: the first) as `dump` writes it —
+     ;; the A rows, the F rows and the record stream, here p<id>.rec — and the session goes on, so that one session can compile a
+     ;; file, hand it out and take the next. `emit` before it: a definition still pending is in no part until it is framed. The
+     ;; stream is $pair_dump's own over a 3 MB block of the slab, made at the first `part` and used again by the next (the
+     ;; session's one thread's; every use writes what it reads; no value names it). ss+1436 the records and ss+1444 the closure
+     ;; rows already handed out · ss+1448 that block (0: none yet). -> D <id> <first record> <errors> <pages> <first closure row>
+     ;; <records>
+     (wasm/defn- ses_part {:return :none} [stg ss id]
+       (wasm/let [lo 0 clo 0 n 0 i 0 r 0 W 0 p 0]
+         (wasm/set! lo (wasm/i32-load ss :offset 1436))
+         (wasm/set! clo (wasm/i32-load ss :offset 1444))
+         (wasm/set! n (ses_nrec stg))
+         (wasm/set! i lo)
+         (wasm/block ad
+           (wasm/loop al
+             (wasm/br-if ad (wasm/>=u i n))
+             (wasm/set! r (program/rowarity_get i))
+             (wasm/when r (ses_row ss 65 id i r 0 0 0 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br al)))
+         (wasm/drop (compiler/vs.analyzer/ty-close!))
+         (wasm/set! r (compiler/vs.analyzer/ty-dump-rows))
+         (wasm/set! i 0)
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>= i (program/uzp1 (program/fc r))))
+             (wasm/when (ses_since stg ss (program/fnth r i) lo) (ses_row ss 70 id 0 0 0 0 0 (program/fnth r i)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br fl)))
+         (wasm/set! W (wasm/i32-load ss :offset 1448))
+         (wasm/when (wasm/zero? W)
+           (wasm/set! W (wasm/+ (ses_leaf stg ss 3145704) 24))   ;; 3 MB less the leaf's own head
+           (wasm/i32-store ss W :offset 1448))
+         (wasm/i32-store8 (wasm/+ stg 3900) 112)   ;; 'p'
+         (wasm/set! p (put_dec (wasm/+ stg 3901) id))
+         (wasm/i32-store p 1667592750)   ;; ".rec"
+         (pair_dump stg (wasm/i32-load ss :offset 1424) W 3145704 lo clo (wasm/- (wasm/+ p 4) (wasm/+ stg 3900)))
+         (wasm/i32-store ss n :offset 1436)
+         (wasm/i32-store ss (wasm/if (wasm/i32-load stg :offset 4032) (wasm/i32-load (wasm/i32-load stg :offset 4032)) 0) :offset 1444)
+         (ses_row ss 68 id lo (wasm/i32-load ss :offset 1420) (wasm/memory-size) clo n 0)))
+     ;; is the F row text $t (`<name> <text>`) of a record from $lo on? 0 only where every record of that name stands before it
+     ;; (its row went with an earlier part); a name of no record, or one longer than the path buffer (ss+1536), is always told
+     (wasm/defn- ses_since [stg ss t lo]
+       (wasm/let [n 0 c 0 X 0 e 0 h 0 k 0 seen 0 i 0 d 0]
+         (wasm/when (wasm/zero? lo) (wasm/return 1))
+         (wasm/set! k (wasm/+ ss 1536))
+         (wasm/block nd
+           (wasm/loop nl
+             (wasm/when (wasm/>=u n 960) (wasm/return 1))
+             (wasm/br-if nd (wasm/>= n (kernel/string_length t)))
+             (wasm/set! c (sbyte t n))
+             (wasm/when (wasm/< c 0) (wasm/return 1))
+             (wasm/br-if nd (wasm/= c 32))
+             (wasm/i32-store8 (wasm/+ (wasm/+ k 24) n) c)
+             (wasm/set! n (wasm/+ n 1))
+             (wasm/br nl)))
+         (wasm/i32-store k n :offset 16)
+         (wasm/set! X (six_sync stg ss))
+         (wasm/when (wasm/zero? X) (wasm/return 1))
+         (wasm/set! h (six_hash (wasm/+ k 24) n))
+         (wasm/set! e (six_first X h))
+         (wasm/block dd
+           (wasm/loop dl
+             (wasm/set! e (six_seek X e h 0))
+             (wasm/br-if dd (wasm/zero? e))
+             (wasm/set! i (six_rec X e))
+             (wasm/set! d (wasm/i32-load (wasm/+ (wasm/i32-load stg :offset 4024) (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+             (wasm/when (wasm/>u d 65535)
+               (wasm/when (lk_leq d k)
+                 (wasm/when (wasm/>=u i lo) (wasm/return 1))
+                 (wasm/set! seen 1)))
+             (wasm/set! e (six_succ X e))
+             (wasm/br dl)))
+         (wasm/zero? seen)))
      ;; the walk of a bucket: the first entry of hash $h's bucket (entry + 1; 0 none) · from entry $c, the first (it or
      ;; a later one) of hash $h and kind $k · entry $c's record · the entry after $c
      (wasm/defn- six_first [X h]

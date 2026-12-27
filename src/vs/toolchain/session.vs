@@ -873,7 +873,7 @@
 ;; emit ends on its D row as dump does. MEASURED before (2026-12-19 12:15 PM ET, THE INCREMENTAL RUN's harvest of
 ;; usermanager's first 61 libraries): the session answered `D 124 231 …` to `emit 124` and exited 0, and answer-rows read
 ;; the emit unanswered (`unanswered requests: ["emit" 124]`), so the harvest was refused and the run compiled whole
-(def ^:private term-tags {"stat" "S" "inst" "IE" "eval" "D" "load" "D" "quit" "D" "dump" "D" "emit" "D"})
+(def ^:private term-tags {"stat" "S" "inst" "IE" "eval" "D" "load" "D" "quit" "D" "dump" "D" "emit" "D" "part" "D"})
 
 (defn- terminal?
   "does row end request [op rid]? (session-start.py Session.request: its first byte one of the op's terminal tags, its
