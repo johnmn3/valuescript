@@ -590,7 +590,8 @@
                      (delay (vec (remove (fn [l] (= l "")) (str/split-lines (or (fs/read-text (str u "/run")) ""))))))
             start! (fn [h]
                      (when (and core (empty? (:missing h)) (not (fs/file? (str rd "/harvest.unplaced"))))
-                       (when-let [how (run-list! ctx rd core [[(str (:vsroot ctx) "/records") (when stream @stream)] [rec (:lines h)]])]
+                       (when-let [how (run-list! ctx rd core [[(str (:vsroot ctx) "/records") (when stream @stream)] [rec (subvec (:lines h) 0 (:from h))]
+                                                                     [nil ["program"]] [rec (subvec (:lines h) (:from h))]])]
                          (launch! how)
                          (run-exec ctx how workers args capture))))
             ;; A PROGRAM NO SESSION HOLDS: one whose session ran out of the slab (its harvest, or its compile) is noted in

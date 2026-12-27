@@ -1873,6 +1873,7 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
 /* ---- THE RECORDS' OBJECTS (`--records <list> <run list>`): `vs run` starts a program from its stored records ----
  * A line of the list is `<a record's module> <the sha256 its record gives it> <what the loader needs of it>`; the run list gets `objects <a shared object>` for each
  * object that holds one of them, then a line a record, `<the sha256 of its bytes> <what the loader needs>`, in the list's order.
+ * The line `program` (the program's own file begins there) keeps its place.
  *
  * A record's native code is keyed by its bytes, whatever program names it: the store <cache>/.records/<toolchain, 16>/<HOST>.<recipe8>
  * holds batches, <id>.so beside <id>.sha, the records in it (vsmod_describe_<sha, 16> each). Only the records no batch holds are
@@ -1990,11 +1991,12 @@ static int records_main(const char *listp, const char *outp) {
   char cache[4096], tid[65], rhex[65], dir[4400], pre[4400], tmpo[4500];
   char *l = 0, **paths = 0, **rest = 0, **miss = 0, (*sha)[65] = 0, (*msha)[65] = 0;
   size_t cap = 0;
-  int n = 0, nm = 0;
+  int n = 0, nm = 0, own = -1;
   FILE *f = fopen(listp, "r");
   if (!f) die(66, "the records' list", listp);
   while (getline(&l, &cap, f) > 0) {
     l[strcspn(l, "\n")] = 0;
+    if (!strcmp(l, "program")) { own = n; continue; }
     char *sp = strstr(l, ".wasm ");   /* a path may hold a space: it ends at its .wasm */
     if (sp) sp += 5;
     if (!sp || strlen(sp) < 67 || sp[65] != ' ') { if (*l) die(66, "a line of the records' list", l); continue; }
@@ -2042,7 +2044,10 @@ static int records_main(const char *listp, const char *outp) {
   snprintf(tmpo, sizeof tmpo, "%s.tmp.%ld", outp, (long) getpid());
   if (!(f = fopen(tmpo, "w"))) die(73, "the run list", tmpo);
   for (int k = 0; k < NRSO; k++) if (RSO_USED[k]) fprintf(f, "objects %s\n", RSO[k]);
-  for (int i = 0; i < n; i++) fprintf(f, "%s %s\n", sha[i], rest[i]);
+  for (int i = 0; i <= n; i++) {
+    if (i == own) fputs("program\n", f);
+    if (i < n) fprintf(f, "%s %s\n", sha[i], rest[i]);
+  }
   if (fclose(f) || rename(tmpo, outp)) die(73, "the run list", outp);
   printf("%d %d\n", n, nm);   /* the definitions of the program, and how many were compiled now */
   return 0;

@@ -2689,7 +2689,7 @@
 
 (defn program-run
   "the run list of a program's own records: each of files ([[source text] …], in load order) whole, its definitions in
-   its forms' order -> {:lines [line …] :names {source [name …]} :missing [[source form-index] …]}, :names in the lines'
+   its forms' order -> {:lines [line …] :from <the lines before the last file's: the program's own> :names {source [name …]} :missing [[source form-index] …]}, :names in the lines'
    order. A form's records are found by its text
    (their span); one whose text has none, and is not in empty (the digests of forms that make no code), is missing: the
    records do not hold the program. Forms of one text take their records by the numbers in their statements' names, in
@@ -2717,7 +2717,8 @@
                                   by-dig))]
          (loop [i 0 seen {} own [] missing (:missing out)]
            (if (= i (count digs))
-             {:lines (into (:lines out) (map (fn [l] (nth l 3)) (mapcat (fn [rs] (fns-first (mapcat second rs))) own)))
+             {:from (count (:lines out))
+              :lines (into (:lines out) (map (fn [l] (nth l 3)) (mapcat (fn [rs] (fns-first (mapcat second rs))) own)))
               :names (assoc (:names out) src (vec (mapcat (fn [rs] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? rs) (remove fn? rs))))) own)))
               :missing missing}
              (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
@@ -2725,21 +2726,24 @@
                       (conj own (mapv (fn [[rel r]] [(:name r) (run-lines rel r)])
                                       (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
                       (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
-     {:lines [] :names {} :missing []} files)))
+     {:lines [] :from 0 :names {} :missing []} files)))
 
 (defn run-list
   "one run list of parts ([[records-root lines] …], in load order) less what the ready-made core holds already (core: its
    own list's lines, matched by content, one for one): the paths made whole and the statements numbered -> text, or nil
-   when the core holds a definition the parts do not (a program of another core)"
+   when the core holds a definition the parts do not (a program of another core). A part's line `program` stands before
+   the first line of the program's own file and is passed on: a boot snapshot holds nothing from there on"
   [parts core]
   (let [body (fn [l] (subs l (inc (index-of-byte l 32 0))))
         have (reduce (fn [m l] (let [b (body l)] (assoc m b (inc (get m b 0))))) {} core)]
     (loop [ps (mapcat (fn [[root ls]] (map (fn [l] [root l]) ls)) parts) have have form 1 out []]
       (if (empty? ps)
         (when (every? (fn [[_ n]] (= n 0)) have) (b/join-bytes (mapcat (fn [l] [l "\n"]) out)))
-        (let [[root l] (first ps) b (body l) n (get have b 0)]
-          (if (> n 0)
-            (recur (rest ps) (assoc have b (dec n)) form out)
+        (let [[root l] (first ps) own? (= l "program") b (if own? l (body l)) n (get have b 0)]
+          (cond
+            own? (recur (rest ps) have form (conj out l))
+            (> n 0) (recur (rest ps) (assoc have b (dec n)) form out)
+            :else
             (let [[h k a & more] (fields b) stmt (or (= k "0") (= k "2"))]
               (recur (rest ps) have (if stmt (inc form) form)
                      (conj out (cat* root "/" (subs l 0 (index-of-byte l 32 0)) " " h " " k " " (if stmt (str form) a) " " (b/join-bytes (interpose " " more))))))))))))
