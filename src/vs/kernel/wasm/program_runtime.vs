@@ -29672,6 +29672,69 @@
                                     (wasm/bit-and (wasm/= (wasm/i32-load (wasm/+ p 8) :align 1) 1734964083)
                                                   (wasm/= (wasm/i32-load8-u (wasm/+ p 12)) 110)))))
        0)
+     ;; WHAT THE IMAGE HOLDS, by a qualified name (boot.vs $st_held, which THE LINK asks for a program's site): the member
+     ;; row above is read only of a name that begins `vs.`, and it is the name's first def's. An image that carries a library
+     ;; (the ready-made core: cohost.core, clojure.set, …) has it under the library's own name, each further arity in a row of
+     ;; kind 9 and the rest arm of a name with several under 0x01"va"+S. MEASURED before (2026-12-26, usermanager's records
+     ;; over the ready-made core): `cohost.core/subs` at 3, `cohost.core/str`'s rest arm and every cohost.core fn with no
+     ;; `vs.core` twin answered -1 and the call threw the name. Read last, so an answer the steps above gave stays. The row's
+     ;; shape is $ffi_hit's; a rest arm of any fixed count the members apply (p <= n + 1) is taken
+     (wasm/defn- ffi_vcmp [a al kp kl]   ;; the row's key [a, a+al) against 0x01"va"+[kp, kp+kl), the table's order
+       (wasm/let [i 0 x 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i 3))
+             (wasm/when (wasm/>=u i al) (wasm/return -1))
+             (wasm/set! x (wasm/- (wasm/i32-load8-u (wasm/+ a i))
+                                  (wasm/bit-and (wasm/shr-u 6387201 (wasm/shl i 3)) 255)))   ;; 01 76 61
+             (wasm/when x (wasm/return x))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (ffi_cmp (wasm/+ a 3) (wasm/- al 3) kp kl)))
+     (wasm/defn- ffi_held [t kp kl n]
+       (wasm/let [rows 0 pool 0 lo 0 hi 0 mid 0 r 0 k 0 s 0 p 0 va 0 c 0]
+         (wasm/set! rows (wasm/+ t (wasm/i32-load t :offset 20)))
+         (wasm/set! pool (wasm/+ t (wasm/i32-load t :offset 32)))
+         (wasm/block no
+           (wasm/loop pass   ;; S's own rows, then its rest arm's
+             (wasm/set! lo 0)
+             (wasm/set! hi (wasm/i32-load t :offset 16))
+             (wasm/block bd
+               (wasm/loop bl
+                 (wasm/br-if bd (wasm/>=u lo hi))
+                 (wasm/set! mid (wasm/shr-u (wasm/+ lo hi) 1))
+                 (wasm/set! r (wasm/+ rows (wasm/* mid 24)))
+                 (wasm/set! c (wasm/if va
+                                (ffi_vcmp (wasm/+ pool (wasm/i32-load r)) (wasm/i32-load16-u r :offset 4) kp kl)
+                                (ffi_cmp (wasm/+ pool (wasm/i32-load r)) (wasm/i32-load16-u r :offset 4) kp kl)))
+                 (wasm/if (wasm/< c 0)
+                   (wasm/set! lo (wasm/+ mid 1))
+                   (wasm/set! hi mid))
+                 (wasm/br bl)))
+             (wasm/block sd
+               (wasm/loop sl
+                 (wasm/br-if sd (wasm/>=u lo (wasm/i32-load t :offset 16)))
+                 (wasm/set! r (wasm/+ rows (wasm/* lo 24)))
+                 (wasm/set! c (wasm/if va
+                                (ffi_vcmp (wasm/+ pool (wasm/i32-load r)) (wasm/i32-load16-u r :offset 4) kp kl)
+                                (ffi_cmp (wasm/+ pool (wasm/i32-load r)) (wasm/i32-load16-u r :offset 4) kp kl)))
+                 (wasm/br-if sd c)
+                 (wasm/set! k (wasm/i32-load8-u r :offset 6))
+                 (wasm/set! p (wasm/i32-load8-u r :offset 14))
+                 (wasm/set! s (wasm/i32-load8-u r :offset 15))
+                 (wasm/when (wasm/bit-and (wasm/>= (wasm/i32-load r :offset 8) 0)
+                              (wasm/bit-or (wasm/bit-or (wasm/= k 1) (wasm/= k 2)) (wasm/= k 9)))
+                   (wasm/when (wasm/bit-and (wasm/zero? va) (wasm/bit-and (wasm/= p n) (wasm/zero? s)))
+                     (wasm/return (wasm/i32-load r :offset 8)))
+                   (wasm/when (wasm/bit-and (wasm/bit-or va (wasm/bit-and (wasm/= s 1) (wasm/not= k 9)))
+                                (wasm/<=u (wasm/- p 1) n))
+                     (wasm/return (wasm/bit-or (wasm/i32-load r :offset 8) (wasm/shl (wasm/+ 64 p) 24)))))
+                 (wasm/set! lo (wasm/+ lo 1))
+                 (wasm/br sl)))
+             (wasm/br-if no va)
+             (wasm/set! va 1)
+             (wasm/br pass)))
+         -1))
      ;; the search itself; $fn_fi at the module's end answers a name it has met before without it
      (wasm/defn- fn_fi_find [name n]
        (wasm/let [t 0 rows 0 pool 0 kp 0 kl 0 lo 0 hi 0 mid 0 r 0 m -1 g -1 k 0 i 0 q 0 ar 1 x 0 hit -1 nh 0 al 0]
@@ -29767,8 +29830,8 @@
          (wasm/when ar
            (wasm/set! x (ffi_pfind t kp kl 38 n))
            (wasm/when (wasm/>= x 0) (wasm/return x)))
-         ;; a qualified S past (0b): none, as before (the ground and alias steps below read a bare S)
-         (wasm/when q (wasm/return -1))
+         ;; a qualified S past (0b): WHAT THE IMAGE HOLDS ($ffi_held), or none (the ground and alias steps below read a bare S)
+         (wasm/when q (wasm/return (ffi_held t kp kl n)))
          ;; (1) the ground row
          (wasm/when (wasm/>= g 0) (wasm/return g))
          ;; (3) the alias index (8-byte entries: key off · key len u16 · row u16, sorted by key, then row; header @24 count,
