@@ -1684,7 +1684,7 @@
    whose members ask for later definitions (VS_LINK_CORE), shipped as valuescript-run.wasm + .run (its run list) + .key
    (the dev image's rule: <pair sha16>-<HEAD:records id16>) in k, and built natively into this box's cache, as the dev
    image is, for no launch to build; and THE WHOLE STREAM its own was selected from (vs.main.build full-stream) as
-   valuescript-run.stream, its `key` the stream's name -> true when shipped. Refused while the records tree has uncommitted changes"
+   valuescript-run.stream, its `key` the stream's name; and THE FACTORY'S SCANS (vs.main.compose) as valuescript-run.scans -> true when shipped. Refused while the records tree has uncommitted changes"
   [tree w work k]
   (let [out (fn [a] (trimmed (or (:out (host/proc-run a {:out :capture :err :null})) "")))
         rid (let [o (out ["git" "-C" tree "rev-parse" "HEAD:records"])] (.slice o 0 (min 16 (.-length o))))
@@ -1695,11 +1695,12 @@
           (do (say "run core: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --run-core") false)
           (not (and (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" m] {:cwd tree :env {"VS_LINK_MESH" "1" "VS_LINK_CORE" "1" "VS_COMPILE_CACHE" "0"}}
                                    (str w "/run-core.log")))
-                    (exists? tw) (exists? (str work "/core.threads.run")) (exists? (str work "/core.threads.stream"))))
+                    (exists? tw) (exists? (str work "/core.threads.run")) (exists? (str work "/core.threads.stream")) (exists? (str work "/core.threads.scans"))))
           (do (say "run core link FAILED (" w "/run-core.log)") false)
           :else
           (let [to (str k "/valuescript-run")]
-            (doseq [[f t] [[tw (str to ".wasm")] [(str tw ".tcb.json") (str to ".wasm.tcb.json")] [(str work "/core.threads.run") (str to ".run")]]]
+            (doseq [[f t] [[tw (str to ".wasm")] [(str tw ".tcb.json") (str to ".wasm.tcb.json")] [(str work "/core.threads.run") (str to ".run")]
+                            [(str work "/core.threads.scans") (str to ".scans")]]]
               (file/write-file t (file/read-file f)))
             (file/write-file (str to ".key") (str key "\n"))
             (let [from (trimmed (file/read-file (str work "/core.threads.stream"))) sd (str to ".stream")]

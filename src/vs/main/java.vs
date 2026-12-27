@@ -473,21 +473,7 @@
 (defn- own-scan
   "java-scan's findings of `file`'s own text, from THE SCAN CACHE when the file is unchanged."
   [ctx file]
-  (let [p (fs/absolute (:pwd ctx) file)
-        d (c/scan-home ctx)
-        sig (when (and d (not= "0" (c/env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
-        cf (str d "/" (str/replace p "/" "%"))
-        head (str scan-version " " sig)
-        t (when sig (fs/read-text cf))
-        i (if t (.indexOf t "\n") -1)]
-    (if (and (pos? i) (= (.slice t 0 i) head))
-      (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
-      (let [r (vec (java-scan (or (c/own-text ctx file) "")))]
-        (when sig
-          (fs/mkdirs d)
-          (let [tmp (str cf ".tmp")]
-            (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
-        r))))
+  (c/own-lines ctx scan-version file (fn [] (java-scan (or (c/own-text ctx file) "")))))
 
 (defn scan-lines
   "java-scan's findings of `file` as the compile reads it: those of its own text (own-scan), and those of the default
@@ -643,6 +629,9 @@
             (and (= "" (:tok st)) (= c 35) (contains? #{95 39} nx)) (recur (+ i 2) st)
             :else (let [j (max (inc i) (run-end src i n))] (recur j (update st :tok str (.slice src i j))))))))))
 
+(defn- file-regs "every method name the file registers (regs-of)" [ctx f]
+  (c/memo ctx [:regs-of f] (fn [] (c/own-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) (text ctx f)))))))
+
 (defn java-regs
   "java_regs: which of the method names `names` each file REGISTERS — a string \"m\" that is a map key whose value is
    not a literal, or that a (fn …) / #(…) follows — as [name file] pairs, file by file."
@@ -656,12 +645,9 @@
   (let [want (set names)
         sp (split-names (vec want))]
     (vec (mapcat (fn [f]
-                   (let [t (text ctx f)]
-                     (if (not (quotes-any? ctx f sp))
-                       []
-                       (map (fn [m] [m f])
-                            (filter (fn [m] (contains? want m))
-                                    (c/memo ctx [:regs-of f] (fn [] (c/own-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) t))))))))))
+                   (if (not (quotes-any? ctx f sp))
+                     []
+                     (map (fn [m] [m f]) (filter (fn [m] (contains? want m)) (file-regs ctx f)))))
                  files))))
 
 (def ^:private make-re
@@ -717,6 +703,14 @@
     (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2)))
     []))
 
+(defn- file-made "the classes the file makes (made-classes)" [ctx f]
+  (c/memo ctx [:java-class-lits f] (fn [] (c/own-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
+
+(defn- file-ctors "the classes the file registers with a :ctor; a source without the name registers none" [ctx f]
+  (c/memo ctx [:java-ctor-classes f]
+          (fn [] (c/own-lines ctx "ctors-v1" f
+                              (fn [] (let [s (text ctx f)] (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))))
+
 (defn java-classes
   "java_classes: the classes whose instances the files can make — every `new-object` / `construct` / `throwable` /
    `throw!` / `:vs-type` \"C\" literal, file by file and line by line; then the class of every `(register-class! \"C\"
@@ -726,15 +720,7 @@
   ;; usermanager on the default core, ~250 Clojure libraries): compose runs java-libs once per library, and each run
   ;; scanned the Java prelude's sources again, character by character — 30+ min of the front in registered-ctor-classes
   ;; (gdb: compile-cache-key → compose → java-libs → java-classes) before any compile
-  (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
-                             (fn [] (c/own-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
-        ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
-                              (fn [] (c/own-lines ctx "ctors-v1" f
-                                                 (fn [] (let [s (text ctx f)]
-                                                          ;; the scan answers only `(register-class! "C" …)` forms: a
-                                                          ;; source without the name has none
-                                                          (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))))]
-    (vec (concat (mapcat lits files) (mapcat ctors files)))))
+  (vec (concat (mapcat (fn [f] (file-made ctx f)) files) (mapcat (fn [f] (file-ctors ctx f)) files))))
 
 ;; ── java_libs ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -765,6 +751,15 @@
   "The namespace a file's first `(ns NAME` line names (sed's `s/^[ \\t]*(ns[ \\t]\\{1,\\}\\([^ \\t()]*\\).*/\\1/p`), or nil."
   [src]
   (some (fn [l] (when-let [m (re-find #"^[ \t]*\(ns[ \t]+([^ \t()]*)" l)] (nth m 1))) (rd/source-lines src)))
+
+(defn- file-ns-name [ctx f]
+  (c/memo ctx [:ns-name-line f] (fn [] (first (c/own-lines ctx "nsname-v1" f (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] []))))))))
+
+(defn- file-reg-classes "each class the file registers" [ctx f]
+  (c/memo ctx [:reg-classes f]
+          (fn [] (c/own-lines ctx "regcls-v1" f
+                              (fn [] (vec (map (fn [m] (nth m 1))
+                                               (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f))))))))))
 
 (defn- registers?
   "Does the file `f` register a class (its text holds `register-class!`)? Kept on disk per file (c/disk-lines: its path
@@ -812,9 +807,7 @@
                     (vswap! state update :out conj p)))))
         ;; kept per file: compose asks it of each candidate once per library (K6 run 15, 2026-12-16, gdb:
         ;; java-libs -> ns-name-line -> source-lines, the line split byte by byte, per library)
-        carried-file? (fn [f] (let [n (c/memo ctx [:ns-name-line f]
-                                                      (fn [] (first (c/own-lines ctx "nsname-v1" f
-                                                                                (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] [])))))))]
+        carried-file? (fn [f] (let [n (file-ns-name ctx f)]
                                 (and n (not= n "") (carried? n))))
         add (fn [f]
               (when-not (or (seen? f) (carried-file? f))
@@ -852,10 +845,7 @@
                              regf (vec (sort (distinct (map second (java-regs ctx ms cands)))))]
                          (when (seq regf)
                            ;; each file's registered classes kept per file, as its ns name (one scan per context)
-                           (let [fcls (into {} (map (fn [f] [f (c/memo ctx [:reg-classes f]
-                                                                        (fn [] (c/own-lines ctx "regcls-v1" f
-                                                                                           (fn [] (vec (map (fn [m] (nth m 1))
-                                                                                                            (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f)))))))))])
+                           (let [fcls (into {} (map (fn [f] [f (file-reg-classes ctx f)])
                                                     regf))
                                  live (atom (set (concat (java-builtin ctx) @named (java-classes ctx (into [file] (:out @state))))))]
                              (loop []
@@ -926,3 +916,25 @@
                          (reduce (fn [[out seen] l] (if (contains? seen l) [out seen] [(conj out l) (conj seen l)]))
                                  [out seen] (conj (c/lib-chain ctx w) w)))
                        [[] #{}] want))))))
+
+;; ── THE FACTORY'S SCANS (vs.main.compose) ─────────────────────────────────────────────────────────────────────────────
+
+(defn write-factory-scans!
+  "Every scan of a source's own text, asked of those a program reaches (the served ones, cohost's own among them, and those
+   under src/) and of the default core's file, and the Java tables of analyzer_scope.vs, written into the file `to`: how many
+   sources it holds. Of the factory's run (VS_LINK_CORE=1); a context of another run notes nothing. MEASURED before
+   (2026-12-27, an engine pack's install, two lines that print): 43 s of the first launch were these scans"
+  [ctx to]
+  (let [src (str (:vsroot ctx) "/src")
+        ;; what a program outside this tree reaches: the Java layer, Clojure's namespaces, the host's
+        under (concat (mapcat (fn [d] (vs-files-under ctx (str src "/" d))) ["java" "javax" "clojure" "vs/base" "vs/cljs" "vs/host"])
+                      [(str src "/vs/cap.vs") (str src "/vs/host.vs")])
+        core (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")
+        tables (str src "/vs/analyzer_scope.vs")
+        files (vec (sort (distinct (filter (fn [p] (c/file? ctx p)) (concat (c/served-closure ctx) under [core])))))
+        al (c/js-aliases ctx)]
+    (c/core-surface-names ctx)
+    (when (c/file? ctx tables) (java-tables ctx))
+    (doseq [f files]
+      (doseq [scan [scan-lines file-made file-ctors file-regs file-ns-name file-reg-classes quoted-idents registers? c/ns-requires c/file-modules (fn [ctx f] (c/file-aliases ctx al f))]] (scan ctx f)))
+    (c/write-factory-notes! ctx (distinct (conj files core tables)) to)))

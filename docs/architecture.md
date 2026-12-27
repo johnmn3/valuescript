@@ -66,6 +66,8 @@ threads with the policy `host`: its members ask for a definition that comes late
 Beside it stands THE WHOLE STREAM (`valuescript-run.stream`), the records of every source VS serves. A launch selects its
 program's part from it (`docs/build.md`, THE SERVED STREAM) and never makes one: where it is missing, the launch names the
 missing folder as a defect of the engine pack and stops.
+The third part is THE FACTORY'S SCANS (`valuescript-run.scans`): what the front's scans of VS's own sources answer
+(`src/vs/main/compose.vs`), each beside the bytes it was read from. An edited source is scanned as a program's file is.
 
 A program linked whole remains for `vs compile`, for a program on the builder (`VS_CORE=vs`), and for a program whose records do
 not hold a whole file: that launch says so on stderr.

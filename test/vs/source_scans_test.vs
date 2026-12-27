@@ -125,3 +125,27 @@
   (is (= [] (differing (fn [f _] (long-forms (compiled f))) (fn [f _] (vec (ses/split-forms (compiled f)))))))
   (doseq [t ["" "a" "a b" "a-1/x (b c)" "(a) b;c\nd" "\"x\" y" "\"x" "\\a b" "\\newline" "^x (y)" "'a" ")" "(a" "a,b" "#{a} [b] {c d}" "a\"b\"c" "Z a"]]
     (is (= (long-forms t) (vec (ses/split-forms t))) (pr-str t))))
+
+;; ── what the factory answers ──────────────────────────────────────────────────────────────────────────────────────────
+
+(def tree "/tmp/vs-source-scans-test")
+
+(deftest the-factorys-answers
+  (let [put (fn [nm t] (let [p (str tree "/src/java/" nm)] (fs/mkdirs (fs/dirname p)) (fs/write-file p t) p))
+        a (put "util/A.vs" "(ns java.util.A (:require [b.c :as c]))\n(j/construct* \"x.Y\")\n(register-class! \"java.util.A\" {:ctor f \"size\" (fn [_] 1)})\n(.foo x)\n")
+        b (put "B.vs" "(def x 1)\n")
+        to (str tree "/scans")
+        of (fn [m] (merge {:vsroot tree :pwd "/" :env {} :memo (atom {}) :scans to} m))
+        ask (fn [ctx p] [(j/scan-lines ctx p) (c/ns-requires ctx p) (vec (j/java-classes ctx [p])) (vec (j/java-regs ctx ["size" "foo"] [p]))])
+        none (of {:scans (str tree "/absent")})
+        kept (fn [ctx p k] (c/own-lines ctx k p (fn [] ["scanned"])))]
+    (is (= 2 (j/write-factory-scans! (of {:env {"VS_LINK_CORE" "1"}}) to)))
+    (testing "are a scan's own" (doseq [p [a b]] (is (= (ask none p) (ask (of {}) p)) p)))
+    (testing "are read, not made again"
+      (is (= ["x.Y"] (kept (of {}) a "lits-v1")))
+      (is (= [] (kept (of {}) b "lits-v1"))))
+    (testing "do not stand for an edited source, a new kind of scan or a file outside the tree"
+      (put "util/A.vs" "(ns java.util.A)\n(j/construct* \"x.Z\")\n")
+      (is (= ["scanned"] (kept (of {}) a "lits-v1")))
+      (is (= ["scanned"] (kept (of {}) b "lits-v2")))
+      (is (= ["scanned"] (kept (of {:vsroot (str tree "/src")}) b "lits-v1"))))))

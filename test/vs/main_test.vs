@@ -728,3 +728,25 @@
     (doseq [s [(str (head 20) ";; vs-test-core: vs\n") "(ns a.b)\n" ";; vs-test-core: clojure\n" ";; vs-test-core: vsx\n"
                ";; as with ;; vs-test-core: vs\n" ""]]
       (is (nil? (t/marker-core s)) s))))
+
+(deftest a-first-launch-is-given-what-it-reaches-of-the-served-stream
+  ;; MEASURED before (2026-12-27): where no file stood the session installed the whole stream, 13,078 modules for two lines that print
+  (let [root "/.scan-first" rd (str root "/rd") lay (str root "/lay") eve (str root "/eve.vsrb")
+        n (fn [flags nm span] (str "N\t" flags "\tdig\t" span "\t" nm "\t" nm "\n"))
+        files [{:logical "p.vs" :nsf "(ns p)"}]
+        steps (fn [text more]
+                (fs/write-file (str lay "/p.vs") text)
+                (#'run/inc-steps rd lay (str rd "/records") nil files #{"p.vs"} {} {} eve [] more))
+        given (fn [text more] (subs (or (:stream (steps text more)) "     no part of it") 5))]
+    (fs/rm-rf root) (fs/mkdirs rd) (fs/mkdirs lay)
+    (fs/write-file eve (str "VSRB" (char 1) "<used><helper><other><table>" (char 0)))
+    (fs/write-file (str eve ".deps") (str (n "f" "lib/used" "5-11") "L lib/helper\n" (n "f" "lib/helper" "11-19") (n "f" "lib/other" "19-26") (n "vrh" "lib/table" "26-33")))
+    (is (= (str "<used>" (char 0)) (given "(ns p (:require [lib :as l]))\n(println (l/used 1))\n" [])) "the definition the program names, no other")
+    (is (= (str (char 0)) (given "(ns p)\n(println 3)\n" [])) "none, when it names none")
+    (is (= (str "<used><helper><other><table>" (char 0)) (given "(ns p)\n(println 3)\n" :all)) "all of it, when that is asked for")
+    (testing "and a definition its records name and it was not told of is asked for"
+      (let [deps (str (fs/read-text (str eve ".deps")) (n "fm" "lib/mac" "26-33"))]
+        (fs/write-file (str eve ".deps") deps)
+        (is (= ["lib/mac"] ((:lacks (steps "(ns p (:require [lib :as l]))\n(println 3)\n" [])) ["lib/mac"])))
+        (is (= [] ((:lacks (steps "(ns p (:require [lib :as l]))\n(println 3)\n" ["lib/mac"])) ["lib/mac"])))))
+    (fs/rm-rf root)))
