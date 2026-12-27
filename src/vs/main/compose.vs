@@ -82,20 +82,15 @@
   (let [h (env ctx "HOME") x (env ctx "XDG_CACHE_HOME")]
     (cond x (str x "/vs/scan-v2") (and h (not= h "")) (str h "/.cache/vs/scan-v2"))))
 
-(defn disk-lines
-  "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
-   and version: bump it with any change to the scan) keyed by the file's path, stat signature and read-key — THE SCAN CACHE
-   (vs.main.java's scans, alias-libs, default-libs, java-tables) for every scan of one file's text: a file is scanned again only when it changed. VS_JAVA_SCAN_CACHE=0
-   turns it off. MEASURED before (2026-12-19, gdb samples of the front, THE INCREMENTAL RUN's second launch of a
-   two-line program): ~40 s a launch before its session in these scans of the Java prelude's shims — the served
-   stream's decision composes the program with the stream off, so every shim file was scanned again on every launch"
-  [ctx kind file f]
+(defn- kept-lines
+  "disk-lines' answer under the scan's name `kind`, `key` what the scanned text depends on beside the file."
+  [ctx kind key file f]
   (let [p (fs/absolute (:pwd ctx) file)
         home (scan-home ctx)
         sig (when (and home (not= "0" (env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
         d (str home "/" kind)
         cf (str d "/" (str/replace p "/" "%"))
-        head (str kind " " sig (read-key ctx file))
+        head (str kind " " sig key)
         t (when sig (fs/read-text cf))
         i (if t (.indexOf t "\n") -1)]
     (if (and (pos? i) (= (.slice t 0 i) head))
@@ -107,6 +102,22 @@
             (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
         r))))
 
+(defn own-lines
+  "disk-lines for a scan `(f)` of the file's OWN text (own-text), which neither the core's surface nor the front has a part
+   in: another front or core reads what was kept."
+  [ctx kind file f]
+  (kept-lines ctx kind "" file f))
+
+(defn disk-lines
+  "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
+   and version: bump it with any change to the scan) keyed by the file's path, stat signature and read-key — THE SCAN CACHE
+   (vs.main.java's scans, alias-libs, default-libs, java-tables) for every scan of one file's text: a file is scanned again only when it changed. VS_JAVA_SCAN_CACHE=0
+   turns it off. MEASURED before (2026-12-19, gdb samples of the front, THE INCREMENTAL RUN's second launch of a
+   two-line program): ~40 s a launch before its session in these scans of the Java prelude's shims — the served
+   stream's decision composes the program with the stream off, so every shim file was scanned again on every launch"
+  [ctx kind file f]
+  (kept-lines ctx kind (read-key ctx file) file f))
+
 (defn- path
   "The path `p` as the WASI arms read it: absolute against the context's working directory."
   [ctx p]
@@ -115,7 +126,16 @@
 (defn file? [ctx p] (fs/file? (path ctx p)))
 (defn directory? [ctx p] (fs/directory? (path ctx p)))
 
-(declare core-surface-text core-surface-key core-surface? lang-ns-src?)
+(declare core-surface-text core-surface-key core-surface? surface-requires lang-ns-src?)
+
+(defn own-text
+  "The bytes of the file at `p` as they lie on disk, or nil: what a scan of a source reads. read-source's text holds the
+   default core's refer clause besides, 518 names in every library's file, of which a scan's answer takes two constants
+   (surface-requires, surface-adds)."
+  [ctx p]
+  (let [f (path ctx p)
+        rd (fn [] (fs/read-text f))]
+    (if-let [sig (fs/stat-sig f)] (memo ctx [:own-text f sig] rd) (rd))))
 
 (defn read-source
   "The bytes of the file at `p`, or nil — a source on THE DEFAULT CORE's surface with cohost.core's functions referred
@@ -125,7 +145,7 @@
   ;; (2026-12-19 4:28 PM ET, usermanager's second launch, its link reused): each library file was opened 10 times and
   ;; the served stream's `namespaces` 2,407 times in the 51 s the front took before the program ran
   (let [f (path ctx p)
-        rd (fn [] (when-let [t (fs/read-text f)] (core-surface-text ctx p t)))]
+        rd (fn [] (when-let [t (own-text ctx p)] (core-surface-text ctx p t)))]
     (if-let [sig (fs/stat-sig f)] (memo ctx [:read-source f sig (core-surface? ctx p) (= f (:report-of ctx))] rd) (rd))))
 
 (defn libs-dir
@@ -336,8 +356,8 @@
                 head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl (read-key ctx file)))
                 kept (when head (requires-kept (fs/read-text kf) head))]
             (or kept
-                (let [src (or (read-source ctx file) "")
-                      py (rd/requires src dl)
+                (let [src (or (own-text ctx file) "")
+                      py (surface-requires ctx file (fn [] (rd/requires src dl)))
                       ;; the reporter first (core-surface-text requires it last, after the names): an error in a library's
                       ;; own top-level form is reported too. MEASURED before (2026-12-26, `vs -M y.clj`, y requiring an x
                       ;; whose last form divides by zero): "RUN-TRIP form 9583 throw #error {…}"
@@ -346,7 +366,8 @@
                            (rd/distinct-strings
                             (concat py
                                     (rd/top-level-requires src)
-                                    (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src))
+                                    (when (and (str/includes? src "(:require-wit")
+                                               (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))
                                       ["vs.wasm.cabi"])))]]
                   (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
                     (requires-keep! kf head ans))
@@ -569,6 +590,41 @@
                                     (core-surface-key (if (= (path ctx p) (:report-of ctx)) ctx (dissoc ctx :report-of))))
         :else " own"))
 
+(defn- surface-of-text
+  "What core-surface-text writes into the text `t` of `p` -> {:span :names :lang :report}, or nil when it leaves `t` as it is."
+  [ctx p t]
+  (when-not (or (str/includes? t core-surface-marker) (not (core-surface? ctx p))
+                ;; a LANGUAGE namespace ({:vs/lang true}) keeps the language's core: `make-array`, `aget`, `byte` and the rest are
+                ;; the language's there (main's ruling, d2135ad42a3). MEASURED before (the 12-10 collation, a surface that ignored
+                ;; the marker): vs.toolchain.records' `pct` called cohost.core/make-array with one argument, RUN-TRIP form 6236
+                (lang-ns-src? t))
+    (let [{:keys [own only span]} (surface-of ctx p t)
+          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))]
+      {:span span :keep? keep?
+       :lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] [n ns])
+       ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
+       :report (= (path ctx p) (:report-of ctx))})))
+
+(defn- own-surface "surface-of-text of the file `p` as it lies on disk, once a context" [ctx p]
+  (let [f (path ctx p)]
+    (memo ctx [:own-surface f (fs/stat-sig f) (= f (:report-of ctx))] (fn [] (surface-of-text ctx p (or (own-text ctx p) ""))))))
+
+(defn surface-requires
+  "The requires of the text read-source answers for `p`: `(own)`, those of its own text (vs.main.read/requires), then what
+   the surface's clause requires. A text with no ns form is read as the clause's own (ns user …), nothing before it."
+  [ctx p own]
+  (if-let [s (own-surface ctx p)]
+    (rd/distinct-strings (concat (when (:span s) (own)) ["cohost.core"] (map second (:lang s)) (when (:report s) ["vs.cohost.report"])))
+    (own)))
+
+(defn surface-adds
+  "What the surface's clause adds to the file `p` for a scan of Java spellings -> {:ns? it is an (ns user …) form of its own,
+   :refers? it refers one of `words`}, nil for a file it leaves as it is."
+  [ctx p words]
+  (when-let [s (own-surface ctx p)]
+    (let [words (memo ctx [:surface-words words] (fn [] (filterv (set (core-surface-names ctx)) words)))]
+      {:ns? (nil? (:span s)) :refers? (boolean (some (:keep? s) words))})))
+
 (defn core-surface-text
   "The text `t` of the file `p` as THE DEFAULT CORE reads it: on the surface, `t` with cohost.core's publics referred
    — but the names the source keeps for itself (vs.main.read/own-names: its :refer-clojure :exclude, its other refers,
@@ -579,22 +635,15 @@
    'Could not locate cohost/core__init.class': MEASURED K6, `vs -e`). No newline is added, so every line keeps its
    number. A text that carries the clause already, or a source off the surface, is `t`."
   [ctx p t]
-  (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p))
-          ;; a LANGUAGE namespace ({:vs/lang true}) keeps the language's core: `make-array`, `aget`, `byte` and the rest are
-          ;; the language's there (main's ruling, d2135ad42a3). MEASURED before (the 12-10 collation, a surface that ignored
-          ;; the marker): vs.toolchain.records' `pct` called cohost.core/make-array with one argument, RUN-TRIP form 6236
-          (lang-ns-src? t))
-    t
-    (let [{:keys [own only span]} (surface-of ctx p t)
-          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))
-          names (filter keep? (core-surface-names ctx))
-          lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] (str " [" ns " :refer [" n "]]"))
-          ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
-          refer (str "[cohost.core :refer [" (str/join " " names) "]]" (str/join "" lang) (when (= (path ctx p) (:report-of ctx)) " [vs.cohost.report]"))]
+  (if-let [{:keys [span keep? lang report]} (surface-of-text ctx p t)]
+    (let [names (filter keep? (core-surface-names ctx))
+          refer (str "[cohost.core :refer [" (str/join " " names) "]]"
+                     (str/join "" (map (fn [[n ns]] (str " [" ns " :refer [" n "]]")) lang)) (when report " [vs.cohost.report]"))]
       (if-let [[_ end] span]
         (str (.slice t 0 (dec end)) " " core-surface-marker " (:require " refer ")" (.slice t (dec end) (.-length t)))
         (let [i (if (str/starts-with? t "#!") (let [k (.indexOf t "\n")] (if (neg? k) (.-length t) (inc k))) 0)]
-          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))))
+          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))
+    t))
 
 (defn- root-dirs
   "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."
@@ -974,6 +1023,18 @@
   (when-let [p (lib-path ctx ns)]
     (conj (lib-chain ctx p) p)))
 
+(defn js-names-in
+  "Those of the names `nms` whose `js/<name>` the text `t` spells in its code. A text without `js/` spells none, so the word is
+   asked for before the code is read."
+  [nms t]
+  (if-not (str/includes? t "js/")
+    []
+    (let [ls (rd/code-lines t)]
+      (vec (filter (fn [nm]
+                     (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
+                       (some (fn [l] (re-find re l)) ls)))
+                   nms)))))
+
 (defn alias-libs
   "alias_libs, THE JS ALIASES: for each alias whose `js/<name>` the file or a Clojure-dialect library of its chain
    spells in its code (code_text: not in a comment or a string), the library's chain, then the library."
@@ -990,18 +1051,24 @@
         (let [al (js-aliases ctx)
               kind (str "jsalias-v1-" (hash (str/join " " (map first al))))
               hit (set (mapcat (fn [f]
-                                 (disk-lines ctx kind f
-                                             (fn [] (let [ls (rd/code-lines (or (read-source ctx f) ""))]
-                                                      (vec (keep (fn [[nm _]]
-                                                                   (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
-                                                                     (when (some (fn [l] (re-find re l)) ls) nm)))
-                                                                 al))))))
+                                 (own-lines ctx kind f
+                                             (fn [] (js-names-in (map first al) (or (own-text ctx f) "")))))
                                files))]
           (vec (mapcat (fn [[nm q]] (when (contains? hit nm) (composes ctx (first (str/split q #"/"))))) al)))))))
 
 (def default-modules
   "THE DEFAULT MODULES (ruling D1, 2026-10-19): composed when a program spells a name of theirs."
   ["vs.atom" "vs.region"])   ; the public names (John's layering, INSPECT-SIMULATOR-PLAN U1 L2/L3; were vs.eve-disk / vs.mmap)
+
+(defn modules-in
+  "The default modules of which the text `t` spells a qualified name in its code; `<module>/` is asked for first."
+  [t]
+  (let [nms (filter (fn [ns] (str/includes? t (str ns "/"))) default-modules)
+        ls (if (seq nms) (rd/code-lines t) [])]
+    (vec (filter (fn [ns]
+                   (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
+                     (some (fn [l] (re-find re l)) ls)))
+                 nms))))
 
 (defn default-libs
   "default_libs, THE DEFAULT MODULES: for each default module whose namespace the file or a Clojure-dialect library of
@@ -1014,11 +1081,7 @@
         []
         ;; each file's answer kept on disk, as alias-libs keeps its own
         (let [hit (set (mapcat (fn [f]
-                                 (disk-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
-                                             (fn [] (let [ls (rd/code-lines (or (read-source ctx f) ""))]
-                                                      (vec (filter (fn [ns]
-                                                                     (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
-                                                                       (some (fn [l] (re-find re l)) ls)))
-                                                                   default-modules))))))
+                                 (own-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
+                                             (fn [] (modules-in (or (own-text ctx f) "")))))
                                files))]
           (vec (mapcat (fn [ns] (when (contains? hit ns) (composes ctx ns))) default-modules)))))))

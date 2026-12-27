@@ -148,16 +148,27 @@
   [d]
   (if (str/ends-with? d "/") (.slice d 0 (dec (.-length d))) d))
 
+(defn- plain-path?
+  "Is `p` an absolute path `normalize` answers as it is: no empty, `.` or `..` component, no slash at its end. Asked first,
+   since nearly every path is one and the front asks for the same roots' paths at every file it looks for."
+  [p]
+  (let [n (.-length p)]
+    (and (> n 1) (= 47 (.charCodeAt p 0))
+         (let [e (.charCodeAt p (dec n))] (not (or (= e 47) (= e 46))))
+         (neg? (.indexOf p "//")) (neg? (.indexOf p "/./")) (neg? (.indexOf p "/../")))))
+
 (defn normalize
   "An absolute path with `.` and empty components removed and each `..` folding the component before it (the root's
    `..` is the root): bash's logical `cd`, and `realpath -m` where no symlink stands in the path."
   [p]
+  (if (plain-path? p)
+    p
   (let [parts (reduce (fn [acc part]
                         (cond (or (= part "") (= part ".")) acc
                               (= part "..") (if (seq acc) (pop acc) acc)
                               :else (conj acc part)))
                       [] (str/split p #"/"))]
-    (str "/" (str/join "/" parts))))
+    (str "/" (str/join "/" parts)))))
 
 (defn absolute
   "`p` made absolute against the working directory `pwd`, normalized."

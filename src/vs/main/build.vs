@@ -504,9 +504,7 @@
    `(defmacro` (at its head, or after anything but a quote) finds the candidate, macro-live? reads it as the compile
    reads it."
   [ctx file]
-  (let [re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
-        has (fn [f] (let [t (c/read-source ctx f)]
-                      (boolean (and t (some (fn [l] (re-find re l)) (lines-of t)) (macro-live? t (c/read-dialect ctx f))))))]
+  (let [has (fn [f] (boolean (and (rd/defmacro-line? (c/own-text ctx f)) (macro-live? (c/read-source ctx f) (c/read-dialect ctx f)))))]
     (boolean (or (has file) (some has (c/lib-chain ctx file))))))
 
 ;; THE OVERFLOW MODE IS A WORD OF THE COMPILE'S COMMAND LINE (type-system unit N; docs/type-system/UN-one-number-system.md
@@ -545,7 +543,7 @@
   [ctx libs]
   (let [roots (vec (for [d (fs/colon-fields (env ctx "VS_CLJ_ROOTS")) :when (not= d "")] (fs/strip-one-slash d)))
         names (when (seq roots)
-                (distinct (mapcat (fn [l] (map second (re-seq #"\((?:clojure\.java\.io|io)/resource\s+\"([^\"\\]+)\"" (or (c/read-source ctx l) ""))))
+                (distinct (mapcat (fn [l] (map second (re-seq #"\((?:clojure\.java\.io|io)/resource\s+\"([^\"\\]+)\"" (or (c/own-text ctx l) ""))))
                                   libs)))
         found (keep (fn [n]
                       (some (fn [r]
@@ -613,7 +611,7 @@
          libs (if (seq clibs) (into clibs (remove (fn [l] (some (fn [x] (= x l)) clibs)) libs)) libs)
          repl? (repl-mode? ctx file)
          ctest (str v "/src/vs/kernel/wasm/vs1_clojure_test.vs")
-         names-test (boolean (some (fn [l] (str/includes? l "clojure.test")) (lines-of (c/read-source ctx file))))
+         names-test (boolean (str/includes? (or (c/own-text ctx file) "") "clojure.test"))
          ;; THE REPL MODE's map of the program reads clojure.test's runtime too when the prelude composes it: `is`
          ;; expands to bare report-pass! / report-fail!, which the REPL reads as user/<name> (stream 8, 2026-11-23)
          [libs rstart] (if repl?
@@ -1439,8 +1437,7 @@
         (let [d (java-stream-dir ctx libs)]
           (when (or (java-stream-ready? ctx d) (java-stream-mint! ctx d libs))
             (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
-                  re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
-                  defm? (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))]
+                  defm? (some (fn [f] (rd/defmacro-line? (c/own-text ctx f))) (cons file rest))]
               (when-not (or defm?
                             (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))
                 d))))))))
@@ -1534,8 +1531,7 @@
       (trace
        (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
         (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
-              re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
-              macro? (or (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))
+              macro? (or (some (fn [f] (rd/defmacro-line? (c/own-text ctx f))) (cons file rest))
                          (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))]
           (cond (not macro?) {:use d}
                 (nonempty? (str d "/eve.vsrb")) {:use d :session true}

@@ -70,15 +70,6 @@
 ;; rest compiles — and its dump is linked once, as the mesh's threads module (:mesh-only), and run on a thread a core
 ;; (mesh-exec). No whole-program key: a definition is reused by its own span and dependencies, nothing else.
 
-(defn- inc-ns-name
-  "the namespace an `(ns …)` form names, or nil"
-  [nsf]
-  (when nsf
-    (let [s (str/trim (.slice (str/trim nsf) 3))
-          n (.-length s)
-          e (loop [i 0] (if (and (< i n) (not (contains? #{32 9 10 13 12 41} (.charCodeAt s i)))) (recur (inc i)) i))]
-      (when (pos? e) (.slice s 0 e)))))
-
 (defn- inc-defs
   "the names the records tree may install ahead of the program's source (ses/run-installs)"
   [p]
@@ -842,8 +833,8 @@
             raw (program-text ctx abs)
             forms (ses/split-forms raw)
             nsf0 (ses/ns-form forms)
-            nsn (or (inc-ns-name nsf0) "user")
-            lib-ns (vec (distinct (keep (fn [l] (inc-ns-name (:nsf l))) libs)))
+            nsn (or (rd/form-ns-name nsf0) "user")
+            lib-ns (vec (distinct (keep (fn [l] (rd/form-ns-name (:nsf l))) libs)))
             nsf (or nsf0 "(ns user)")
             {:keys [key rd lay rec long-overflow]} (run-tree ctx img abs)
             logical (fs/basename abs)
@@ -870,7 +861,7 @@
             ;; A PROGRAM NO SESSION HOLDS (below): its records are not read — the whole compile links it from source
             unfit (str rd "/session.unfit")
             unfit? (fs/file? unfit)
-            munits (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
+            munits (conj (mapv (fn [l] {:logical (:logical l) :ns (or (rd/form-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
                          {:logical logical :ns nsn :forms forms})
             marks+ (when-not unfit? (unit-marks ctx munits))
             marks (into {} (map (fn [[l m]] [l (:mark m)]) marks+))

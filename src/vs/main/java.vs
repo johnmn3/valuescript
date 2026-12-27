@@ -306,10 +306,10 @@
 ;; ── cached reads ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- text
-  "The bytes of the file `p` (\"\" when it cannot be read), kept in the context's memo: the class trees are read once
+  "The own bytes of the file `p` (compose.vs own-text; \"\" when it cannot be read), kept in the context's memo: the class trees are read once
    per context, as the bash's greps re-read them per call."
   [ctx p]
-  (c/memo ctx [:text p] (fn [] (or (c/read-source ctx p) ""))))
+  (c/memo ctx [:text p] (fn [] (or (c/own-text ctx p) ""))))
 
 (defn- ident-char? [c] (or (alnum? c) (= c 95) (= c 36)))
 
@@ -321,7 +321,7 @@
   [ctx p]
   (c/memo ctx [:quoted-idents p]
           (fn []
-           (set (c/disk-lines ctx "quoted-v1" p (fn []
+           (set (c/own-lines ctx "quoted-v1" p (fn []
             (let [t (text ctx p) n (.-length t)]
               (loop [i 0 out #{}]
                 (cond (>= i n) out
@@ -399,7 +399,7 @@
    of a two-line program): 2 of 14 samples were this scan's block-lines over analyzer_scope.vs, on every launch"
   [ctx]
   (let [p (str (:vsroot ctx) "/src/vs/analyzer_scope.vs")
-        ls (c/disk-lines ctx "jtables-v1" p
+        ls (c/own-lines ctx "jtables-v1" p
                          (fn [] (let [{:keys [lang served arms bare]} (java-tables-scan ctx)]
                                   (vec (concat (map (fn [[k v]] (str "L\t" k "\t" v)) lang) (map (fn [m] (str "S\t" m)) served)
                                                (map (fn [m] (str "A\t" m)) arms) (map (fn [[k v]] (str "B\t" k "\t" v)) bare))))))
@@ -462,7 +462,7 @@
 ;; scanned again only when it changed. Bump scan-version with any change to java-scan. VS_JAVA_SCAN_CACHE=0 turns it off.
 ;; MEASURED before (2026-12-19, gdb samples of the front composing usermanager, 284 s before the compile's session
 ;; started): vs.main.java/java-scan in 21 of 60 samples, every Java class file scanned again on every compile
-(def ^:private scan-version "java-scan-v1")
+(def ^:private scan-version "java-scan-v2")
 
 (defn- jfile
   "the file `rel` under the Java root, else under a VS_JAVA_ROOTS folder, or nil"
@@ -470,24 +470,34 @@
   (some (fn [r] (let [p (str r "/" rel)] (when (c/file? ctx p) p)))
         (cons (jsrc ctx) (remove (fn [d] (= d "")) (fs/colon-fields (or (c/env ctx "VS_JAVA_ROOTS") ""))))))
 
-(defn scan-lines
-  "java-scan's findings of `file`, from THE SCAN CACHE when the file is unchanged."
+(defn- own-scan
+  "java-scan's findings of `file`'s own text, from THE SCAN CACHE when the file is unchanged."
   [ctx file]
   (let [p (fs/absolute (:pwd ctx) file)
         d (c/scan-home ctx)
         sig (when (and d (not= "0" (c/env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
         cf (str d "/" (str/replace p "/" "%"))
-        head (str scan-version " " sig (c/read-key ctx file))
+        head (str scan-version " " sig)
         t (when sig (fs/read-text cf))
         i (if t (.indexOf t "\n") -1)]
     (if (and (pos? i) (= (.slice t 0 i) head))
       (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
-      (let [r (vec (java-scan (or (c/read-source ctx file) "")))]
+      (let [r (vec (java-scan (or (c/own-text ctx file) "")))]
         (when sig
           (fs/mkdirs d)
           (let [tmp (str cf ".tmp")]
             (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
         r))))
+
+(defn scan-lines
+  "java-scan's findings of `file` as the compile reads it: those of its own text (own-scan), and those of the default
+   core's clause: `N` where the clause is an ns form of its own, `K` for the interop words it refers (java-roots asks only
+   whether there is one)."
+  [ctx file]
+  (let [r (own-scan ctx file)
+        {:keys [ns? refers?]} (c/surface-adds ctx file interop-words)
+        r (if ns? (into ["N"] r) r)]
+    (if refers? (conj r "K surface") r)))
 
 (defn java-roots
   "java_roots: what the Java spellings of the file load, in order — [\"NS\"] when it has an ns form; [\"F\" path] for
@@ -651,7 +661,7 @@
                        []
                        (map (fn [m] [m f])
                             (filter (fn [m] (contains? want m))
-                                    (c/memo ctx [:regs-of f] (fn [] (c/disk-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) t))))))))))
+                                    (c/memo ctx [:regs-of f] (fn [] (c/own-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) t))))))))))
                  files))))
 
 (def ^:private make-re
@@ -699,8 +709,13 @@
               (recur (inc i) (-> st (update :d dec) (assoc :hd false))))
             :else (let [j (max (inc i) (run-end src i n))] (recur j (update st :tok str (.slice src i j))))))))))
 
-(defn made-classes "the classes a source text makes by a literal (make-re), in its order" [t]
-  (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2))))
+(defn made-classes
+  "the classes a source text makes by a literal (make-re), in its order. make-re's words are asked for first: a library's file
+   rarely holds one"
+  [t]
+  (if (some (fn [w] (str/includes? t w)) ["new-object" "construct" "throwable" "throw!" ":vs-type"])
+    (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2)))
+    []))
 
 (defn java-classes
   "java_classes: the classes whose instances the files can make — every `new-object` / `construct` / `throwable` /
@@ -712,9 +727,9 @@
   ;; scanned the Java prelude's sources again, character by character — 30+ min of the front in registered-ctor-classes
   ;; (gdb: compile-cache-key → compose → java-libs → java-classes) before any compile
   (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
-                             (fn [] (c/disk-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
+                             (fn [] (c/own-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
         ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
-                              (fn [] (c/disk-lines ctx "ctors-v1" f
+                              (fn [] (c/own-lines ctx "ctors-v1" f
                                                  (fn [] (let [s (text ctx f)]
                                                           ;; the scan answers only `(register-class! "C" …)` forms: a
                                                           ;; source without the name has none
@@ -756,7 +771,7 @@
    and stat signature), so shim-trees reads a file of the Java root's other trees (edit/, repl/, veil/, … ~110 files,
    none registering) once, not on every launch."
   [ctx f]
-  (= ["1"] (c/disk-lines ctx "regany-v1" f (fn [] [(if (neg? (.indexOf (text ctx f) "register-class!")) "0" "1")]))))
+  (= ["1"] (c/own-lines ctx "regany-v1" f (fn [] [(if (neg? (.indexOf (text ctx f) "register-class!")) "0" "1")]))))
 
 (defn- shim-trees
   "The trees under the Java root `root` that rule (4) reads for registering files: a directory, but vs/, holding a
@@ -798,7 +813,7 @@
         ;; kept per file: compose asks it of each candidate once per library (K6 run 15, 2026-12-16, gdb:
         ;; java-libs -> ns-name-line -> source-lines, the line split byte by byte, per library)
         carried-file? (fn [f] (let [n (c/memo ctx [:ns-name-line f]
-                                                      (fn [] (first (c/disk-lines ctx "nsname-v1" f
+                                                      (fn [] (first (c/own-lines ctx "nsname-v1" f
                                                                                 (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] [])))))))]
                                 (and n (not= n "") (carried? n))))
         add (fn [f]
@@ -838,7 +853,7 @@
                          (when (seq regf)
                            ;; each file's registered classes kept per file, as its ns name (one scan per context)
                            (let [fcls (into {} (map (fn [f] [f (c/memo ctx [:reg-classes f]
-                                                                        (fn [] (c/disk-lines ctx "regcls-v1" f
+                                                                        (fn [] (c/own-lines ctx "regcls-v1" f
                                                                                            (fn [] (vec (map (fn [m] (nth m 1))
                                                                                                             (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f)))))))))])
                                                     regf))
@@ -883,7 +898,7 @@
                                                   (sort (filter (fn [nm] (and (str/ends-with? nm ".vs") (not (str/starts-with? nm "."))))
                                                                 (fs/list-names (fs/absolute (:pwd ctx) js)))))))
             findings (map (fn [l] (let [i (.indexOf l " ")] (if (neg? i) [l ""] [(subs l 0 i) (subs l (inc i))])))
-                          (rd/scan (map (fn [f] (text ctx f)) cf)))
+                          (rd/scan (map (fn [f] (or (c/read-source ctx f) "")) cf)))
             registers? (fn [p x] (str/includes? (text ctx p) (str "(j/register-global! \"" x "\"")))
             want (reduce
                   (fn [want [k x]]

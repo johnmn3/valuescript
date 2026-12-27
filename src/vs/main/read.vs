@@ -372,13 +372,19 @@
               (recur e (conj out (.slice m r e))))
             (recur (inc q) out)))))))
 
+(defn quotes-requires?
+  "Can `src` hold a form top-level-requires reads: `(require` or `(use`, clojure.core/ before it or not. The words are asked
+   for first: they are found in the text as it lies, and most files hold none of them."
+  [src]
+  (boolean (some (fn [w] (str/includes? src w)) ["(require" "(use" "(clojure.core/require" "(clojure.core/use"])))
+
 (defn top-level-requires
   "The libraries the require and use forms of `src` quote, outside strings and comments — vs-wasm-leg
    ns_requires_raw's scan: code_text's lines joined by spaces, every `(require …)` / `(use …)` (clojure.core/
    qualified or not) with at most one level of parentheses inside, then every lib quoted in it, `'a.b`, `'[a.b …]`,
    `(quote a.b)`, `(quote [a.b …])`."
   [src]
-  (let [s (str/join (map (fn [l] (str l " ")) (code-lines src)))
+  (let [s (if (quotes-requires? src) (str/join (map (fn [l] (str l " ")) (code-lines src))) "")
         n (.-length s)]
     (loop [i 0 out []]
       (if (>= i n)
@@ -388,8 +394,6 @@
             (recur e (into out (quoted-libs (.slice s i e))))
             (recur (inc i) out))
           (recur (inc i) out))))))
-
-;; ── vs-wasm-leg ns_form_src, first_form_is_ns ────────────────────────────────────────────────────────────────────────
 
 (defn source-lines
   "The lines of `src` as awk reads its records: split at each newline, a last line with no newline kept, none after
@@ -401,6 +405,26 @@
         out
         (let [j (line-end src i n)]
           (recur (inc j) (conj out (.slice src i j))))))))
+
+(defn defmacro-line?
+  "Does a line of the text `t` spell `(defmacro`, at its head or after anything but a quote. The word is asked for first."
+  [t]
+  (boolean (and t (str/includes? t "(defmacro")
+                (some (fn [l] (re-find #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)" l)) (source-lines t)))))
+
+(defn form-ns-name
+  "the namespace an `(ns …)` form names, or nil"
+  [nsf]
+  ;; read from the form's front by byte: the form holds the surface's 518 names, and a trim of it walks them all
+  (when nsf
+    (let [n (.-length nsf)
+          blank? (fn [c] (or (= c 32) (and (>= c 9) (<= c 13)) (and (>= c 28) (<= c 31))))
+          skip (fn [i] (loop [i i] (if (and (< i n) (blank? (.charCodeAt nsf i))) (recur (inc i)) i)))
+          s (skip (+ 3 (skip 0)))
+          e (loop [i s] (if (and (< i n) (let [c (.charCodeAt nsf i)] (not (or (blank? c) (= c 41))))) (recur (inc i)) i))]
+      (when (< s e) (.slice nsf s e)))))
+
+;; ── vs-wasm-leg ns_form_src, first_form_is_ns ────────────────────────────────────────────────────────────────────────
 
 (defn- blanks-end
   "The index of the first byte of `line` at or after `i` that is neither a space nor a tab."
