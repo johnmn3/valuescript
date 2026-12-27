@@ -416,6 +416,10 @@
         text? (fn [ok? d] (when-let [f (and (fact? d) (form d))] (ok? f)))
         known (set (mapcat :inlines (:defs ix)))
         known (into known (mapcat (fn [x] (stands ix x)) known))
+        ;; a name a definition was compiled against that neither its code nor its closures' (to any depth) hold was taken in whole
+        ;; there, whether its record says so or not (a function of several arities does not)
+        held (fn held [ns depth] (into (set ns) (when (pos? depth) (mapcat (fn [c] (held (get-in ix [:clo c :names]) (dec depth))) (filter (fn [n] (str/starts-with? n "clo-")) ns)))))
+        gone-in (fn [d] (when (seq (:deps d)) (remove (held (:code d) 8) (:deps d))))
         ;; what may be taken in whole: of the names used, and of what those bring
         whole (loop [work (vec (mapcat (fn [x] (stands ix x)) (concat used (mapcat :inlines (mapcat (fn [i] (get own i)) loaded))))) seen #{}]
                 (if (empty? work)
@@ -423,7 +427,7 @@
                   (let [x (peek work) work (pop work) ds (filter fact? (defs-of ix x))]
                     (if (or (contains? seen x) (empty? ds))
                       (recur work seen)
-                      (recur (into work (filter known (mapcat (fn [y] (stands ix y)) (mapcat names-of ds)))) (conj seen x))))))
+                      (recur (-> work (into (filter known (mapcat (fn [y] (stands ix y)) (mapcat names-of ds)))) (into (mapcat (fn [y] (stands ix y)) (mapcat gone-in ds)))) (conj seen x))))))
         nss (spaces-in ix)
         spaces (memoize (fn [i] (into (spaces-of nss (or (some (fn [f] (when (ns-form? (:text f)) (:text f))) (:forms (forms i))) ""))
                                       (map (fn [d] (let [nm (:name d) nm (if (= 1 (.charCodeAt nm 0)) (.slice nm 3 (.-length nm)) nm)] (.slice nm 0 (max 0 (.indexOf nm "/")))))
