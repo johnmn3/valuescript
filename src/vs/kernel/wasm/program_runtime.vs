@@ -19805,19 +19805,59 @@
      ;; root answers IRDo [hoisted defs… root]. MEASURED: every letfn gapped at w5-emit-typed#6 (the value
      ;; emitter has no IRLetfn arm) — parse.vs's parse-sexpr (read-one / read-list, mutually recursive).
      ;; A letfn whose fns capture an outer local, or are multi-arity / variadic, is left as it is.
-     (wasm/defn- lf_name [f]
+     ;; THE FORM IN A PRIVATE NAME. A node's address tells the names of one compile apart, and no more: a program run from its
+     ;; records holds definitions of several sessions, whose addresses repeat, and two private names that are one name are one
+     ;; function. So THE SESSION gives each form's digest before its stages (boot.vs ses_unit: $formtext), and a private name
+     ;; carries it. MEASURED before (2026-12-27, test/hosts/library-records letfn.clj): two files, each with a letfn, the second
+     ;; edited after the first launch: the first file's function answered the second's body
+     (wasm/defn- form_digest []
+       (wasm/let [v 0]
+         (wasm/set! v (vars/vr-find-str (lx_intern 979658241 0 4)))   ;; 01 'f' 'd' ':'
+         (wasm/if v (runtime/runtime_unbox_i32 v) 0)))
+     ;; $formtext [ns src from to]: the form now compiled is the text src[from, to) read in namespace ns; from = to: a form with
+     ;; no text of its own (a macro's, a do's), one more of the last text's
+     (wasm/defn formtext {:return :none} [ns src from to]
+       (wasm/let [h 0 i 0 n 0]
+         (wasm/if (wasm/= from to)
+           (wasm/set! h (wasm/* (wasm/bit-xor (form_digest) 1) 16777619))
+           (wasm/do
+             (wasm/set! h -2128831035)
+             (wasm/when (kernel/string_is_string ns)
+               (wasm/set! n (wasm/i32-load ns :offset 16))
+               (wasm/block nd
+                 (wasm/loop nl
+                   (wasm/br-if nd (wasm/>=u i n))
+                   (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ ns i) :offset 24)) 16777619))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br nl))))
+             (wasm/set! h (wasm/* h 16777619))
+             (wasm/set! i from)
+             (wasm/block d
+               (wasm/loop l
+                 (wasm/br-if d (wasm/>=u i to))
+                 (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ src i) :offset 24)) 16777619))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l)))))
+         (wasm/drop (vars/vr-set (lx_intern 979658241 0 4) (cbox_i32 (wasm/if h h 1))))))
+     (wasm/defn- lf_hex [f]
        (wasm/let [b 0 i 0 nib 0]
          (wasm/set! b (alloc_sized 24))
-         (wasm/i32-store b 1852206081)   ;; 01 'l' 'f' 'n'
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i 8))
              (wasm/set! nib (wasm/bit-and (wasm/shr-u f (wasm/- 28 (wasm/shl i 2))) 15))
-             (wasm/i32-store8 (wasm/+ (wasm/+ b 4) i)
+             (wasm/i32-store8 (wasm/+ b i)
                (wasm/select (wasm/+ nib 87) (wasm/+ nib 48) (wasm/>=u nib 10)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         (intern_leaf (kernel/string_create b 12))))
+         (kernel/string_create b 8)))
+     ;; the private name s with the form's digest, where a session gave one
+     (wasm/defn- lf_ofform [s]
+       (wasm/let [d 0]
+         (wasm/set! d (form_digest))
+         (intern_leaf (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s))))   ;; "-"
+     (wasm/defn- lf_name [f]
+       (lf_ofform (scat (mklit 1852206081 0 4) (lf_hex f))))   ;; 01 'l' 'f' 'n'
      ;; re-tag every IRLocal whose slot is bound in $bs (a letfn bindings list [local fn …]) -> IRSymRef $nms[j]
      ;; and an IRFn among them sheds the bindings' slots from its closedOver ($meta_co_drop): their refs are names now, so a
      ;; capture of one would read a local the hoist took out of the frame. MEASURED on main's builder 9e1619396 (EM0): a
@@ -19980,8 +20020,9 @@
          ;; the private name: 0x01 "hb" + the public name + "#" + the decimal address of THIS site's IRDef (L12 round 5, M4: a name
          ;; of the public name alone was shared by every same-named def below a branch, so `(if false (defn pf [] 1) (defn pf [] 2))`
          ;; lifted two defs of ONE name and the link's first-wins resolution gave both sites the first body: the else arm that ran
-         ;; answered 1 where Clojure answers 2). A compile frees nothing, so a site's address names it for the whole compile.
-         (wasm/set! p (intern_leaf (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x))))   ;; 0x01 'h' 'b' little-endian
+         ;; answered 1 where Clojure answers 2). A compile frees nothing, so a site's address names it for the whole compile,
+         ;; and with the form's digest among a program's records ($lf_ofform).
+         (wasm/set! p (lf_ofform (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x))))   ;; 0x01 'h' 'b' little-endian
          (wasm/set! x2 (ppblk 1313097030 3))
          (wasm/i32-store (wasm/+ x2 24) p)
          (wasm/i32-store (wasm/+ x2 28) init)
