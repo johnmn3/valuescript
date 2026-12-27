@@ -1417,7 +1417,8 @@
    before its first statement. A form that defines one name twice (at one arity) keeps its order. MEASURED before (2026-12-27): the
    first read of a record as a map stopped `RUN-TRIP form 30 cmp.lib/Pt--vs-mat`"
   [ls]
-  (let [fs (filterv second ls) ns (filterv (fn [n] (not (starts? n "clo-"))) (map (fn [l] (let [ws (str/split (nth l 3) #" ")] (str (nth ws 3) " " (nth l 2)))) fs))]
+  (let [fs (filterv second ls)
+        ns (mapv (fn [l] (str (nth (str/split (nth l 3) #" ") 3) " " (nth l 2))) (remove (fn [l] (clo? (nth l 2))) fs))]
     (if (= (count ns) (count (set ns))) (into fs (remove second ls)) (vec ls))))
 
 (defn- source-lines
