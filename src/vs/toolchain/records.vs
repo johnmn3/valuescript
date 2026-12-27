@@ -2678,6 +2678,31 @@
         still (set (keep-indexed (fn [j t] (when-not (contains? made j) (cat* "sha256:" (sha t)))) texts))]
     (set (keep (fn [[nm [s span _ of]]] (when (and (= s src) (contains? still (or span of "-"))) nm)) have))))
 
+(defn said-of
+  "a closure's record text, its file and the form it comes from those given"
+  [raw source digest]
+  (b/join-bytes (interpose "\n" (map (fn [l] (cond (starts? l "source ") (cat* "source " source)
+                                                  (starts? l "of ") (cat* "of sha256:" digest)
+                                                  :else l))
+                                     (lines raw)))))
+
+(defn- still-named
+  "in a `--load` write, of the closures' records its sources no longer make (doomed: names), those a record that stays
+   names: {closure [source form-digest]}, the file and form of that record (gone: the directories that go)"
+  [root doomed gone]
+  (loop [work (vec (for [[rel _ raw] (all-defs root) :when (not (contains? gone rel))
+                         :let [r (read-record raw)] c (leaf-clos r) :when (contains? doomed c)]
+                     [c (:source r) (after-colon (or (:span r) (:of r) "sha256:-"))]))
+         out {}]
+    (if (empty? work)
+      out
+      (let [[c src dig] (peek work) work (pop work)]
+        (if (contains? out c)
+          (recur work out)
+          (recur (into work (map (fn [x] [x src dig]) (filter (fn [x] (contains? doomed x))
+                                                              (leaf-clos (read-record (read-bytes (join-path (join-path root (def-rel c)) "record")))))))
+                 (assoc out c [src dig])))))))
+
 (defn- no-code
   "in a `--load` write, the digests of src's forms the session framed no record for, and no record of the tree is of: an ns
    form, a comment, a macro call that expands to nothing. A form that framed one and has none kept is not among them"
@@ -2687,16 +2712,33 @@
         had (set (keep (fn [[_ [s span _ of]]] (when (= s src) (or span of))) have))]
     (distinct (keep-indexed (fn [j t] (let [d (sha t)] (when-not (or (contains? made j) (contains? had (cat* "sha256:" d))) d))) texts))))
 
+(defn with-closures
+  "names with the lifted closures their records name put ahead of them, and those these name, but the ones in have (a set).
+   clos: a record's name -> the closures it names that have a record (program-run's :clos). Two files whose functions have
+   one closure have one record of it, which says one file (its name is its content), so what stands without that file
+   needs it by name. MEASURED before (2026-12-27, usermanager, 123 such closures): ring.util.response edited, the bundle
+   of the files before it held instaparse.auto-flatten-seq and not its closure, whose record says clojure.core.reducers, a
+   later file; a macro of the harvest called it: `E 24 14 2 … clo-24587ab4ace2f64d`, the harvest refused"
+  [names have clos]
+  (loop [work (vec names) have (into have names) extra ()]
+    (if (empty? work)
+      (into (vec extra) names)
+      (let [cs (vec (distinct (remove have (get clos (peek work)))))]
+        (recur (into (pop work) cs) (into have cs) (into extra cs))))))
+
 (defn program-run
   "the run list of a program's own records: each of files ([[source text] …], in load order) whole, its definitions in
-   its forms' order -> {:lines [line …] :from <the lines before the last file's: the program's own> :names {source [name …]} :missing [[source form-index] …]}, :names in the lines'
-   order. A form's records are found by its text
+   its forms' order -> {:lines [line …] :from <the lines before the last file's: the program's own> :names {source [name …]}
+   :clos {name [closure …]} :missing [[source form-index] …]}, :names in the lines' order, :clos the closures with a record
+   that a record names. A closure stands once, ahead of the first file whose records name it (with-closures). A form's records are found by its text
    (their span); one whose text has none, and is not in empty (the digests of forms that make no code), is missing: the
    records do not hold the program. Forms of one text take their records by the numbers in their statements' names, in
    order (stmt-named!), the definition that kept its name last (named-twice!)"
   [root files empty]
   (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
                        {} (all-defs root))
+        clo-rec (into {} (for [[_ v] by-src [rel r] v :when (clo? (:name r))] [(:name r) [rel r]]))
+        clos (into {} (for [[_ v] by-src [_ r] v :let [cs (filterv (fn [c] (contains? clo-rec c)) (leaf-clos r))] :when (seq cs)] [(:name r) cs]))
         form-of (fn [r] (let [nm (:name r) i (find-bytes nm "/__form" 0)] (when (>= i 0) (mod (parse-int (subs nm (+ i 7))) 1000000))))]
     (reduce
      (fn [out [src text]]
@@ -2717,16 +2759,25 @@
                                   by-dig))]
          (loop [i 0 seen {} own [] missing (:missing out)]
            (if (= i (count digs))
+            (let [have (:have out)
+                  names (vec (mapcat (fn [rs] (map first rs)) own))
+                  all (with-closures names have clos)
+                  ahead (subvec all 0 (- (count all) (count names)))
+                  first? (fn [[n _]] (not (and (clo? n) (contains? have n))))]
              {:from (count (:lines out))
-              :lines (into (:lines out) (map (fn [l] (nth l 3)) (mapcat (fn [rs] (fns-first (mapcat second rs))) own)))
+              :clos clos
+              :have (into have (filter clo? all))
+              :lines (into (:lines out)
+                           (map (fn [l] (nth l 3)) (concat (mapcat (fn [c] (let [[rel r] (get clo-rec c)] (run-lines rel r))) ahead)
+                                                           (mapcat (fn [rs] (fns-first (mapcat second (filter first? rs)))) own))))
               :names (assoc (:names out) src (vec (mapcat (fn [rs] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? rs) (remove fn? rs))))) own)))
-              :missing missing}
+              :missing missing})
              (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
                (recur (inc i) (assoc seen d (inc k))
                       (conj own (mapv (fn [[rel r]] [(:name r) (run-lines rel r)])
                                       (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
                       (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
-     {:lines [] :from 0 :names {} :missing []} files)))
+     {:lines [] :from 0 :clos {} :have #{} :names {} :missing []} files)))
 
 (defn run-list
   "one run list of parts ([[records-root lines] …], in load order) less what the ready-made core holds already (core: its
@@ -2962,8 +3013,11 @@
     ;; the definitions a written source no longer makes: one pass over the tree, after every source is written (a
     ;; definition another source took is that one's by then). MEASURED before (2026-12-23): the pass ran once a source,
     ;; the whole tree each time — a first run writes 143 libraries
+    ;; a closure another file's record names stays, and says that file. MEASURED before (2026-12-27, ce.late edited, whose
+    ;; closure ce.one has too): its one record said ce.late and went, and ce.one's function named nothing
     (when-not forms
-      (doseq [[rel d] (def-dirs root)]
+     (let [going
+      (vec (keep (fn [[rel d]]
         (let [known (contains? @src-of rel)
               raw (when-not known (read-bytes (join-path d "record")))
               rs (if known (get @src-of rel) (when raw (:source (read-record raw))))]
@@ -2971,7 +3025,14 @@
             (let [sl (index-of-byte rel 47 0) ns (unesc (subs rel 0 sl)) n (unesc (subs rel (inc sl)))
                   nm (if (not= ns "_") (cat* ns "/" n) n)]
               (when-not (contains? (get @made rs) nm)
-                (snapshot-dir! snap touched d) (rm-tree! d) (println (py-text (cat* "RECORDS-DELETED " nm)))))))))
+                [rel d nm]))))) (def-dirs root)))
+           doomed (set (filter clo? (map (fn [g] (nth g 2)) going)))
+           stay (if (and load? (seq doomed)) (still-named root doomed (set (map first going))) {})]
+      (doseq [[_ d nm] going]
+        (snapshot-dir! snap touched d)
+        (if-let [[src dig] (get stay nm)]
+          (write-bytes! (join-path d "record") (said-of (read-bytes (join-path d "record")) src dig))
+          (do (rm-tree! d) (println (py-text (cat* "RECORDS-DELETED " nm))))))))
     (trace "write: units written")
     (pm-report)
     (let [{:keys [written changed skipped]} @acc

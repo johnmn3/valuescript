@@ -127,20 +127,22 @@
   "the harvest's steps (ses/run-requests) over files ({:logical :nsf} …, the program last), of which those named in
    changed are loaded and any other stands as its records: a run of these is one bundle, in load order (names: source ->
    its records' names, records/program-run); a changed file's fresh fns are installed before it. The files past the last
-   changed one are no part of the harvest"
-  [rd lay rec img p files changed names]
+   changed one are no part of the harvest. clos (records/program-run): a bundle holds the closures its records name too"
+  [rd lay rec img p files changed names clos]
   (let [fns (group-by (fn [n] (:source (:record (get (:infos p) n)))) (inc-defs p))
         files (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files)))]
-    (loop [fs files out []]
+    (loop [fs files have #{} out []]
       (if (empty? fs)
         out
-        (let [l (:logical (first fs))]
+        (let [l (:logical (first fs))
+              whole (fn [ns] (records/with-closures (vec (remove have ns)) have clos))]
           (if (contains? changed l)
-            (recur (rest fs) (cond-> out (seq (get fns l)) (conj [:inst (inc-bundle! rd lay rec img (:infos p) (get fns l) false)])
-                                     true (conj [:file l (:nsf (first fs)) l])))
+            (let [ns (whole (get fns l))]
+              (recur (rest fs) (into have ns) (cond-> out (seq ns) (conj [:inst (inc-bundle! rd lay rec img (:infos p) ns false)])
+                                                      true (conj [:file l (:nsf (first fs)) l]))))
             (let [[same more] (split-with (fn [f] (not (contains? changed (:logical f)))) fs)
-                  ns (vec (mapcat (fn [f] (get names (:logical f))) same))]
-              (recur more (if (seq ns) (conj out [:inst (inc-bundle! rd lay rec img (:infos p) ns true)]) out)))))))))
+                  ns (whole (mapcat (fn [f] (get names (:logical f))) same))]
+              (recur more (into have ns) (if (seq ns) (conj out [:inst (inc-bundle! rd lay rec img (:infos p) ns true)]) out)))))))))
 
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
@@ -665,7 +667,7 @@
                ;; without the ready-made core the dump is what is linked, so every file is loaded
                loaded (if core changed named)
                hv (when (and need? files (not unfit?))
-                    (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0)) eve (= loaded named)))
+                    (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0) (:clos h0)) eve (= loaded named)))
                dump (when (string? hv) hv)
                _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
                    (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
