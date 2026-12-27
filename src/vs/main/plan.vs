@@ -327,14 +327,28 @@
 
 (defn- tokens [t] (set (re-seq #"[^\s()\[\]{}\"`~@^,;\\#']+[^\s()\[\]{}\"`~@^,;\\]*" t)))
 
+(defn- spaces-in
+  "the namespaces ix's parts define something in: {:all #{...} :class {a class's bare name [namespace ...]}}. A static method is
+   called by its class's bare name, `(DateTimeFormatter/ofPattern x)`, whose namespace only an :import spells out"
+  [ix]
+  (let [all (set (map (fn [n] (.slice n 0 (max 0 (.indexOf n "/")))) (keys (:at ix))))]
+    {:all all
+     :class (reduce (fn [m n] (let [c (.slice n (inc (.lastIndexOf n ".")) (.-length n))]
+                                (if (re-find #"^[A-Z]" c) (update m c (fn [v] (conj (or v []) n))) m)))
+                    {} all)}))
+
+(defn- spaces-named "of nss (spaces-in), those among tokens ts: one that is a namespace, one before a slash that is a class's bare name" [nss ts]
+  (into (vec (filter (:all nss) ts))
+        (mapcat (fn [t] (let [i (.indexOf t "/")] (when (pos? i) (get (:class nss) (.slice t 0 i))))) ts)))
+
 (defn- spaces-of
-  "the namespaces a text names, of those (nss) something is defined in: its ns form's (rd/requires), a token that is one, a
-   class's package"
+  "the namespaces a text names, of those (nss: spaces-in) something is defined in: its ns form's (rd/requires), a token that is
+   one, a class's (spaces-named), a class's package"
   [nss text]
   (let [ts (tokens text) dashed (fn [n] (str/replace n "_" "-"))]
-    (into #{"cohost.core" "clojure.core" "vs.core"}
-          (filter nss (concat ts (map dashed ts) (rd/requires text "clj") (rd/top-level-requires text)
-                              (keep (fn [t] (let [i (.lastIndexOf t ".")] (when (pos? i) (dashed (.slice t 0 i))))) ts))))))
+    (into (into #{"cohost.core" "clojure.core" "vs.core"} (spaces-named nss ts))
+          (filter (:all nss) (concat (map dashed ts) (rd/requires text "clj") (rd/top-level-requires text)
+                                     (keep (fn [t] (let [i (.lastIndexOf t ".")] (when (pos? i) (dashed (.slice t 0 i))))) ts))))))
 
 (defn- shorts-of "what a text's tokens may be the names of, each less a namespace or alias before a slash" [text]
   (set (mapcat (fn [t] (let [i (.indexOf t "/") s (if (and (pos? i) (> (.-length t) 1)) (.slice t (inc i) (.-length t)) t)
@@ -343,17 +357,15 @@
                          (cond-> [s (str "->" s)] ty (conj ty (str "->" ty)))))
                (tokens text))))
 
-(defn- spaces-in "the namespaces ix's parts define something in" [ix]
-  (set (map (fn [n] (.slice n 0 (max 0 (.indexOf n "/")))) (keys (:at ix)))))
-
 (defn- among [ix spaces shorts] (vec (for [n spaces s shorts :let [q (str n "/" s)] :when (seq (stands ix q))] q)))
 
 (defn names-in
   "the definitions of ix that a text may name: each of its tokens, less a namespace or alias before a slash, in every namespace
    it names (its ns form's: rd/requires; a token that is one) and in the default core's. A macro's expansion is not among
-   them: what it names, its code holds"
-  [ix text]
-  (among ix (spaces-of (spaces-in ix) text) (shorts-of text)))
+   them: what it names, its code holds. head: the ns form of a text that is a part of its file, which says what namespaces the
+   part names and names nothing itself"
+  ([ix text] (names-in ix "" text))
+  ([ix head text] (among ix (spaces-of (spaces-in ix) (str head "\n" text)) (shorts-of text))))
 
 ;; ── THE FACTS: what a compile knows of a definition whose record stands ─────────────────────────────────────
 ;; A record says that its definition is a macro and what its rest arm takes. Its template (what a caller takes in whole) and the
@@ -390,7 +402,11 @@
                              (if-let [t (first ts)]
                                (let [h (records/sha t) c (roots-of t (get n h 1))] (recur (next ts) (+ k c) (conj out {:text t :dig h :root k :roots c})))
                                {:forms out :end k :by (into {} (map (fn [f] [(:dig f) f]) (reverse out)))})))))
-        form (fn [d] (get (:by (forms (:part d))) (:dig d)))
+        ;; a declared name that no text of its own defines (a macro's `(defn ...)` in a `do`) stands under its declare; what it is
+        ;; says the statement whose own records name it
+        said (memoize (fn [i] (reduce (fn [m d] (if (str/includes? (:name d) "/__form") (reduce (fn [m n] (if (contains? m n) m (assoc m n (:dig d)))) m (:code d)) m)) {} (get own i))))
+        form (fn [d] (let [by (:by (forms (:part d))) f (get by (:dig d))]
+                       (if (and f (re-find #"^\(\s*declare\s" (:text f))) (or (get by (get (said (:part d)) (:name d))) f) f)))
         end (apply max (map (fn [i] (:end (forms i))) loaded))
         stood? (fn [d] (and (pos? (:part d)) (< (:part d) top) (not (contains? loaded (:part d))) (not (str/includes? (:name d) "/__form"))))
         ;; a macro's record says all of it (its rest arm's record does not say macro: the text does)
@@ -412,7 +428,7 @@
         spaces (memoize (fn [i] (into (spaces-of nss (or (some (fn [f] (when (ns-form? (:text f)) (:text f))) (:forms (forms i))) ""))
                                       (map (fn [d] (let [nm (:name d) nm (if (= 1 (.charCodeAt nm 0)) (.slice nm 3 (.-length nm)) nm)] (.slice nm 0 (max 0 (.indexOf nm "/")))))
                                            (get own i)))))
-        text-names (memoize (fn [i t] (among ix (into (spaces i) (filter nss (tokens t))) (shorts-of t))))
+        text-names (memoize (fn [i t] (among ix (into (spaces i) (spaces-named nss (tokens t))) (shorts-of t))))
         naming (fn [xs ok?]
                  (filter (fn [y] (some-def ok? y))
                          (mapcat (fn [y] (stands ix y))
@@ -434,7 +450,7 @@
                                                                    work))))]
                    (recur (into near more) (vec (filter read? more))))))
         marks (vec (filter read? near))   ;; (a macro with a rest arm is compiled: the cache does not answer it)
-        by (reduce (fn [m d] (update m (:part d) (fn [v] (conj (or v #{}) (:dig d))))) {} (filter stood? (mapcat (fn [x] (defs-of ix x)) near)))
+        by (reduce (fn [m d] (update m (:part d) (fn [v] (conj (or v #{}) (:dig (or (form d) d)))))) {} (filter stood? (mapcat (fn [x] (defs-of ix x)) near)))
         source (fn [nsf ts] (when (seq ts) (str nsf "\n" (str/join "\n" ts) "\n")))]
     {:names (into near (naming marks stood?))
      :marks (vec (sort (distinct (mapcat (fn [x] (map :name (filter fact? (defs-of ix x)))) marks))))

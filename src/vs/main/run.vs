@@ -183,7 +183,7 @@
                           (into (vec more)
                                 (mapcat (fn [f] (let [l (:logical f)]
                                                   (when-let [t (plan/macro-text (text-of l) (filter (fn [d] (= (:part d) (get at l))) (:defs ix)))]
-                                                    (plan/names-in ix (str (:nsf f) "\n" t)))))
+                                                    (plan/names-in ix (:nsf f) t))))
                                         loaded))
                           classes (fn [d] (= 0 (:part d))))))
         given (when ix (plan/install-parts rd rec ix r stand? stream))]
