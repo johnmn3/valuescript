@@ -135,17 +135,11 @@
    MEASURED before (2026-12-27, usermanager): an edit of one of four selmer files was refused, `Unable to resolve symbol:
    parse-accessor in this context`, and the program was linked whole"
   [rd rec logical n]
-  (let [own (str n "/") at (second (records/named-records rec []))
-        dyn (reduce (fn [m d]
-                      ;; a definition with a rest arm alone stands as that arm's record, `\x01va<ns>/<name>`
-                      (let [nm (:name d) i (.indexOf nm own) x (when-not (neg? i) (subs nm (+ i (count own))))]
-                        (if (and x (or (= i 0) (and (<= i 3) (str/ends-with? (subs nm 0 i) "va"))) (not (str/starts-with? x "__form"))
-                                 (re-matches #"[A-Za-z*+!_?<>=&%$|.'-][A-Za-z0-9*+!_?<>=&%$|.'#-]*" x))
-                          (let [r (second (at nm))]
-                            (if r (update m x (fn [v] (or v (<= 0 (records/find-bytes (:raw r) "\"\\x02:dynamic\"" 0))))) m))
-                          m)))
-                    {} (plan/defs-in (plan/deps-part rd logical)))
-        names (map (fn [x] (str (when (get dyn x) "^:dynamic ") x)) (sort (keys dyn)))]
+  (let [at (second (records/named-records rec []))
+        dynamic? (fn [x] (some (fn [nm] (let [r (second (at nm))] (and r (<= 0 (records/find-bytes (:raw r) "\"\\x02:dynamic\"" 0)))))
+                               [(str n "/" x) (records/va-name (str n "/" x))]))
+        names (map (fn [x] (str (when (dynamic? x) "^:dynamic ") x))
+                   (filter (fn [x] (re-matches #"[A-Za-z*+!_?<>=&%$|.'-][A-Za-z0-9*+!_?<>=&%$|.'#-]*" x)) (plan/names-made (plan/deps-part rd logical) n)))]
     (when (seq names) [[:eval (str "(ns " n ")")] [:eval (str "(declare " (str/join " " names) ")")]])))
 
 (defn- inc-steps
@@ -621,8 +615,10 @@
   [ctx img abs]
   (let [long-overflow (when (= "throw" (:long-overflow ctx)) "throw")
         key (.slice (ses/sha (str img "\n" (fs/stat-sig img) (if long-overflow "\nlong-overflow throw" "")
-                                  ;; a record written before it said what its load was is no part of this tree
-                                  "\nrecords 2")) 0 16)
+                                  ;; THE WRITER'S RULE: raised with every change to what records.vs writes of a record's
+                                  ;; dependencies, so no record of an older writer is trusted (2: what its load was;
+                                  ;; 3: the copies an unhoisted definition holds)
+                                  "\nrecords 3")) 0 16)
         rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))]
     {:key key :rd rd :lay (str rd "/src") :rec (str rd "/records") :long-overflow long-overflow}))
 

@@ -1754,7 +1754,7 @@
 
 (defn- basename [p] (subs p (inc (last-index-of-byte p 47))))
 
-(defn- form-texts
+(defn form-texts
   "records.py's `for f in split_forms(t): p = t.find(f, p) …`: each form's text and the place str.find gives it"
   [t]
   (loop [fs (split-forms t) p 0 out []]
@@ -2688,17 +2688,21 @@
 
 (defn- kept-records
   "in a `--load` write, the names of src's records that stand though this write makes none of them: those of a form of the
-   file as it is now (texts) that the session did not compile — it held the form's definition as installed, and answered a
-   C row for that one name. have: every record's name -> [source span order of]. MEASURED before (2026-12-27): the deletion
-   pass took the other units of such a form and its late bodies, a defmulti's dispatch function among them. A function's
-   rest arm, whose record names no form, stands with the function. MEASURED before (2026-12-27, a function of two arities,
-   another of its file edited): the arm's record went, and the launch ended in `Wrong number of args (2) passed to a fn`"
-  [src us have spans texts zrows]
-  (let [made (into (set (keep (fn [z] (form-holding spans (nth z 2) (nth z 3))) zrows))
-                   (keep (fn [u] (let [m @u] (when (and (not (:held m)) (some? (:s m))) (form-holding spans (:s m) (:e m))))) us))
-        still (set (keep-indexed (fn [j t] (when-not (contains? made j) (cat* "sha256:" (sha t)))) texts))
-        kept (set (keep (fn [[nm [s span _ of]]] (when (and (= s src) (contains? still (or span of "-"))) nm)) have))]
-    (into kept (filter (fn [n] (contains? have n)) (map va-name kept)))))
+   file as it is now (texts) that the session did not compile. have: every record's name -> [source span order of]. Where it
+   held the form's definition as installed it answered a C row for that one name (held: those records' names) and ran the
+   form's statement again, which has a Z row: the form's other records stand but for the statement's own
+   (`<ns>/__form<n>`), unless a definition of the form was compiled. MEASURED before (2026-12-27): the deletion pass took
+   the other units of such a form and its late bodies, a defmulti's dispatch function among them, and, the Z row read as a
+   compile, the private function ring.util.response/file-response captures and a function's rest arm: another function of
+   its file edited, the launch ended in `Wrong number of args (2) passed to a fn`"
+  [src us have spans texts zrows held]
+  (let [compiled (set (keep (fn [u] (let [m @u] (when (and (not (:held m)) (some? (:s m)) (< (:s m) (:e m))) (form-holding spans (:s m) (:e m))))) us))
+        made (into compiled (keep (fn [z] (form-holding spans (nth z 2) (nth z 3))) zrows))
+        digests (fn [without] (set (keep-indexed (fn [j t] (when-not (contains? without j) (cat* "sha256:" (sha t)))) texts)))
+        still (digests made)
+        ran (into #{} (comp (keep (fn [n] (let [[_ span _ of] (get have n)] (or span of)))) (filter (digests compiled))) held)
+        stands? (fn [nm d] (or (contains? still d) (and (contains? ran d) (< (find-bytes nm "/__form" 0) 0))))]
+    (into (set held) (keep (fn [[nm [s span _ of]]] (when (and (= s src) (stands? nm (or span of "-"))) nm))) have)))
 
 (defn said-of
   "a closure's record text, its file and the form it comes from those given"
@@ -2832,8 +2836,13 @@
       (and (>= (index-of-byte l 47 1) 1) (< (count l) 200) (not= (.charCodeAt l 0) 2)
            (< (find-bytes l " " 0) 0) (< (find-bytes l "\t" 0) 0) (< (find-bytes l "\n" 0) 0))))
 
+(defn- named "a leaf as the name it may be: a qualified symbol's leaf (what a macro's template names) is <mark>ns<NUL>name.
+   A look-up a template names is looked up by the code made, not while the macro runs" [l]
+  (let [i (if (and (> (count l) 2) (= 1 (.charCodeAt l 0))) (index-of-byte l 0 1) -1)]
+    (if (and (> i 1) (not (contains? look-ups (subs l (inc i))))) (b/join-bytes [(subs l 1 i) "/" (subs l (inc i))]) l)))
+
 (defn- leaf-names "the names among a record's leaves (code-name?), each once, but those in had" [r had]
-  (vec (distinct (remove had (filter code-name? (leaf-values r))))))
+  (vec (distinct (remove had (filter code-name? (map named (leaf-values r)))))))
 
 (defn- class-leaves
   "the names with a dot and no slash among leaves, each once, in order: the classes a record's code may name (a symbol's
@@ -2898,7 +2907,7 @@
                                      :else [m at])))
                            [{} 0] (filter (fn [l] (or (starts? l "I ") (starts? l "D "))) rows))]
     (vec (distinct (mapcat (fn [rid] (let [[a z] (get ranges rid [0 0])]
-                                       (mapcat (fn [i] (keep (fn [[_ l]] (let [l (if (and (> (count l) 1) (= 1 (.charCodeAt l 0)) (not (va? l))) (subs l 1) l)] (when (code-name? l) l)))
+                                       (mapcat (fn [i] (keep (fn [[_ l]] (let [l (named l) l (if (and (> (count l) 1) (= 1 (.charCodeAt l 0)) (not (va? l))) (subs l 1) l)] (when (code-name? l) l)))
                                                              (:leaves (nth recs i))))
                                                (range a (min z (count recs))))))
                            rids)))))
@@ -2972,7 +2981,7 @@
                                (into ["N\tf" (fact-flags (or (contains? kinds 0) (contains? kinds 2)) (set leaves) v (contains? kinds 1)) "\t-\t" (str from) "-" (str q) "\t" nm "\t" nm "\n"])
                                (into (tab-line "R" (distinct (remove (fn [x] (or (= x "") (= x nm))) recs))))
                                (into (mapcat (fn [d] ["D " d "\n"]) deps))
-                               (into (tab-line "L" (distinct (filter code-name? (remove #{nm} leaves)))))
+                               (into (tab-line "L" (distinct (filter code-name? (map named (remove #{nm} leaves))))))
                                (into (tab-line "C" (class-leaves leaves))))))
           :else (die 1 (cat* "records: a tag " (str t) " at " (str p) " of an install bundle")))))))
 
@@ -3211,7 +3220,8 @@
               (let [fs (form-texts t) spans (mapv (fn [[f p]] [p (+ p (count f))]) fs) texts (mapv first fs)
                     [lo hi] (get ranges (get reqof src) [0 0])
                     zs (filterv (fn [z] (and (<= lo (first z)) (< (first z) hi))) zrows)   ;; the file's own
-                    kept (kept-records src us home-of spans texts zs)
+                    kept (kept-records src us home-of spans texts zs
+                                       (keep (fn [u] (let [m @u] (when (:held m) (if (contains? home-of (:name m)) (:name m) (held-record root (:name m) t))))) us))
                     used (atom (into kept (keep (fn [u] (:name @u)) us)))]
                 (stmt-named! src us recs reqbytes zs used)
                 (named-twice! us used)

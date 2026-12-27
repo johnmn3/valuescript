@@ -910,6 +910,7 @@ typedef struct {
 enum { MB_MEMORY = 1, MB_SLOT, MB_FUNC, MB_GLOBAL, MB_TABLE, MB_TAG, MB_ENTRY, MB_OWN, MB_NONE };
 typedef struct {
   const char *name;
+  char sha[17];                        /* its module's */
   const module *mod;
   int kind, arity, caps, entry, row;   /* entry: its $entry's function index */
   uint32_t same;                       /* the next record of its name, + 1 */
@@ -983,6 +984,7 @@ static void mrec_read(void) {
     if (sscanf(l, "%64s %d %d %d%n", sha, &r.kind, &r.arity, &r.caps, &at) < 4 || !at || l[at] != ' ') mdie(1, "a line of the run list", l);
     if (!(mr_n & 1023) && !(mr = realloc(mr, sizeof *mr * (size_t) (mr_n + 1024)))) mdie(1, "out of memory", NULL);
     r.name = strdup(l + at + 1);
+    snprintf(r.sha, sizeof r.sha, "%.16s", sha);
     r.mod = mrec_module(so, nso, sha, r.name);
     r.row = -1;
     if ((r.entry = mrec_export(r.mod, "$entry")) < 0) mdie(1, "a record without its $entry", r.name);
@@ -1330,34 +1332,54 @@ static void *mworker(void *arg) {
   return NULL;
 }
 /* THE CUT: how many of the forms before the program's own a snapshot may hold, kept beside it: the number, then the dep whose
- * change last kept a snapshot from being used. No file: all of them (-1) */
+ * change last kept a snapshot from being used. No file: all of them (-1).
+ * A program's records keep it beside their run list, `<run list>.cut`, and as the statement it stops before (its module and its
+ * name) in the number's place: an edit is another run list and another snapshot, and its first launch stops where the last one
+ * learned to, so it leaves the snapshot itself. MEASURED before (2026-12-27, usermanager): the launch after an edit booted past
+ * ring.middleware.defaults/default-session-store, left no snapshot, and the launch after that one took 14 s again */
+static int m_recs;   /* the snapshot holds the program's records too (not on Windows, whose snapshot is the core's own boot) */
+static int32_t mcut_place(const char *l) {   /* the statement's place in this run list: its module, else its name; none: -1 */
+  int32_t named = -1;
+  if (strlen(l) < 18) return -1;
+  for (int i = 0; i < mr_n; i++) {
+    if (mrec_isfn(&mr[i]) || strcmp(mr[i].name, l + 17)) continue;
+    if (!strncmp(mr[i].sha, l, 16)) return i;
+    if (named < 0) named = i;
+  }
+  return named;
+}
 static int32_t mcut_read(const char *snap, char *dep, size_t cap) {
   char p[4500], b[4200];
   int32_t n = -1;
   dep[0] = 0;
-  snprintf(p, sizeof p, "%s.cut", snap);
+  snprintf(p, sizeof p, "%.4390s.cut", m_recs ? mr_list : snap);
   FILE *f = fopen(p, "rb");
   if (!f) return -1;
   size_t k = fread(b, 1, sizeof b - 1, f);
   fclose(f);
   b[k] = 0;
   char *nl = strchr(b, '\n');
-  if (!nl || sscanf(b, "%d", &n) != 1) return -1;
+  if (!nl || (!m_recs && sscanf(b, "%d", &n) != 1)) return -1;
+  *nl = 0;
+  if (m_recs) n = mcut_place(b);
   nl[1 + strcspn(nl + 1, "\n")] = 0;
   snprintf(dep, cap, "%s", nl + 1);
   return n;
 }
 static void mcut_write(const char *snap, int32_t n, const char *dep) {
   char p[4500], tmp[4600];
-  snprintf(p, sizeof p, "%s.cut", snap);
+  snprintf(p, sizeof p, "%.4390s.cut", m_recs ? mr_list : snap);
   snprintf(tmp, sizeof tmp, "%s.%d.tmp", p, (int) getpid());
   FILE *f = fopen(tmp, "wb");
   if (!f) return;
-  fprintf(f, "%d\n%s\n", n, strchr(dep, '\n') ? "" : dep);
+  if (!m_recs) fprintf(f, "%d", n);
+  else if (n >= 0 && n < mr_n) fprintf(f, "%s %s", mr[n].sha, mr[n].name);
+  fprintf(f, "\n%s\n", strchr(dep, '\n') ? "" : dep);
   if (fclose(f) || rename(tmp, p)) unlink(tmp);
 }
 /* THE PRIMER: a boot that touched the host in form n leaves no snapshot of itself, so this same launch is started once more
- * in the background, silent: it boots to form n, keeps the snapshot and ends before any later form. All it does is what the
+ * in the background, silent: it boots to form n, keeps the snapshot and ends before any later form. It is a session of its own, so
+ * a server stopped soon after its first page (Ctrl-C, or its process group ended) does not end it. All it does is what the
  * forms before n do, which is to compute and read files (VS_MESH_PRIME=0: no primer, the next launch keeps the snapshot) */
 static char **m_argv;
 static int m_prime;
@@ -1381,14 +1403,22 @@ static void mprime(void) {
   posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
   posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
   pid_t pid;
-  posix_spawn(&pid, self, &fa, NULL, m_argv, ev);
+  posix_spawnattr_t at;
+  posix_spawnattr_init(&at);
+#ifdef POSIX_SPAWN_SETSID
+  posix_spawnattr_setflags(&at, POSIX_SPAWN_SETSID);
+#else
+  posix_spawnattr_setflags(&at, POSIX_SPAWN_SETPGROUP);
+#endif
+  posix_spawn(&pid, self, &fa, &at, m_argv, ev);
+  posix_spawnattr_destroy(&at);
   posix_spawn_file_actions_destroy(&fa);
   free(ev);
 #endif
 }
 /* ONE KEPT BOOT A PROGRAM: every edit is another run list, so another snapshot (60 to 120 MB on disk), and the one before it is of a
  * text that is gone. The run list's neighbour `<run list>.snap` names the program's last, `<its name less what it was given>\n<its
- * file>\n`; the one it named before goes, with its .given and .cut. A launch that runs from it has it mapped and keeps its pages */
+ * file>\n`; the one it named before goes, with its .given. A launch that runs from it has it mapped and keeps its pages */
 static void msnap_one(const char *snap, const char *file) {
   char p[4400], tmp[4430], old[2][4400] = {"", ""}, q[4420];
   snprintf(p, sizeof p, "%.4390s.snap", mr_list);
@@ -1405,7 +1435,6 @@ static void msnap_one(const char *snap, const char *file) {
   if (old[1][0] && strcmp(old[1], file)) unlink(old[1]);
   if (old[0][0] && strcmp(old[0], snap)) {
     snprintf(q, sizeof q, "%s.given", old[0]), unlink(q);
-    snprintf(q, sizeof q, "%s.cut", old[0]), unlink(q);
   }
 }
 /* THE BOOT of `snap` ended before any form it was not to run: its snapshot kept, or why none is and where the next one stops */
@@ -1469,7 +1498,7 @@ static void *mrun_main(void *arg) {
 #ifdef _WIN32
   int recs = 0;   /* the packed snapshot has no tail for what the host holds: the core's own boot is kept, as without records */
 #else
-  int recs = split && mr_list;
+  int recs = m_recs = split && mr_list;
 #endif
   int restored = 0;
   if (split) { long long a = now_ns(); restored = msnap_map(snapg[0] ? snapg : snap);
