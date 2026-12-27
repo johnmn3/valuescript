@@ -176,16 +176,6 @@
             hits (vec (mapcat (fn [[l t]] (map (fn [x] [x l]) (remove seen (built-on t n)))) parts))]
         (recur (if deep? (into (pop work) (map first hits)) (pop work)) (into seen (map first hits)) (into out hits))))))
 
-(defn templates
-  "the entry names of the definitions some record inlines, of the files in from (deps-parts)"
-  [all from]
-  (let [names (distinct (mapcat (fn [t] (loop [p (records/find-bytes t "\nI " 0) out []]
-                                          (if (< p 0) out (let [e (records/find-bytes t "\n" (inc p))] (recur (records/find-bytes t "\nI " e) (conj out (.slice t (+ p 3) e)))))))
-                                all))
-        text (str/join from)
-        entry (into {} (map (fn [d] [(:name d) (:entry d)]) (filter (fn [d] (not= "-" (:entry d))) (defs-in text))))]
-    (vec (keep entry names))))
-
 ;; ── THE REACH: what a session that loads a file is given of the files before it ────────────────────────────
 ;; A compile reads of a definition before it what an install says of one (boot.vs ses_install): that it is a macro, how many
 ;; arguments its rest arm takes, its template. Only a macro runs. So the session installs the definitions the loaded files

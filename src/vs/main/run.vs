@@ -130,8 +130,9 @@
 
 (defn- names-given
   "a file that stands as its records, whose names a loaded file may take whole (:refer :all, :use, refer: unit-marks' :all):
-   the evals that make its namespace known to the session with the names its definitions have, before its records are
-   installed. The compiler takes such names from a namespace it has compiled, and an installed record compiles nothing.
+   the evals that make its namespace known to the session with the names its definitions have, before anything is installed:
+   a declare is a definition, and one after a fact (plan/needs) drops what may be taken in whole of it.
+   The compiler takes such names from a namespace it has compiled, and an installed record compiles nothing.
    MEASURED before (2026-12-27, usermanager): an edit of one of four selmer files was refused, `Unable to resolve symbol:
    parse-accessor in this context`, and the program was linked whole"
   [rd rec logical n]
@@ -150,8 +151,9 @@
    (reach-harvest!); :lacks says of a harvest's records which definitions they name that a compile asks something of and
    that were not given. classes: the built-in classes' names (java.vs java-builtin). A changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
    changed one are no part of the harvest. whole: {logical namespace} of the files that stand whose names a loaded file may
-   take whole (names-given). :types is the bundle that comes first: every file's part of the type table (a
-   summary never depends on which records a session installed), and which definitions of the files that stand are templates;
+   take whole; :first is what makes them known (names-given). :types is the bundle that comes first: every file's part of the
+   type table (a summary never depends on which records a session installed), and which definitions of the files that stand are
+   analysed again from their texts (plan/needs), whose sources are loaded once the records are installed, before the loaded file;
    nil where no file stands, whose parts may not be kept (type-bundle! then)"
   [rd lay rec img files changed fns whole eve classes more]
   (let [part (vec (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files))))
@@ -163,10 +165,12 @@
         stand? (into #{} (concat (when stream [0]) (map at stand)))
         text-of (fn [l] (or (fs/read-text (str lay "/" l)) ""))
         loaded (filter (fn [f] (contains? changed (:logical f))) part)
+        used (when ix (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
+        need (when ix (plan/needs ix (fn [i] (text-of (:logical (nth part (dec i))))) (set (map (fn [f] (get at (:logical f))) loaded)) used))
         r (when ix
             (if (= more :all)
               (plan/everything ix)
-              (plan/reach ix (into (vec more) (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
+              (plan/reach ix (into (into (vec more) used) (:names need))
                           (into (vec more)
                                 (mapcat (fn [f] (let [l (:logical f)]
                                                   (when-let [t (plan/macro-text (text-of l) (filter (fn [d] (= (:part d) (get at l))) (:defs ix)))]
@@ -180,15 +184,20 @@
               (records/install-bundle
                (concat (when (ses/builder-types? img) (map (fn [f] (plan/types-part rd (:logical f))) files))
                        (when (ses/builder-templates? img)
-                         [(records/template-entries (plan/templates (map (fn [f] (plan/deps-part rd (:logical f))) files)
-                                                                    (map (fn [l] (plan/deps-part rd l)) stand)))]))))
-     :steps (vec (mapcat (fn [i f]
-                           (let [l (:logical f)]
-                             (if (contains? changed l)
-                               (concat (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have)] [[:inst b]]) [[:file l (:nsf f) l]])
-                               (concat (when-let [n (get whole l)] (names-given rd rec l n))
-                                       (when-let [b (get given (inc i))] [[:body (str "unit-" i ".vsrb") b]])))))
-                         (range) part))}))
+                         [(records/template-entries (:marks need))]))))
+     :first (vec (mapcat (fn [f] (let [l (:logical f)] (when-not (contains? changed l) (when-let [n (get whole l)] (names-given rd rec l n))))) part))
+     :steps (loop [i 0 facts [] out []]
+              (if (>= i (count part))
+                out
+                (let [f (nth part i) l (:logical f)]
+                  (if (contains? changed l)
+                    (recur (inc i) []
+                           (-> (into out facts)
+                               (into (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have)] [[:inst b]]))
+                               (conj [:file l (:nsf f) l])))
+                    (recur (inc i)
+                           (into facts (keep (fn [[k t]] (when t [:load (str "facts-" i k ".src") t])) (map vector ["v" ""] (get-in need [:facts (inc i)]))))
+                           (if-let [b (get given (inc i))] (conj out [:body (str "unit-" i ".vsrb") b]) out))))))}))
 
 (defn- made-names "the names the last harvest's write left with each source: {source [name …]}" [rd]
   (reduce (fn [m l] (let [i (.indexOf l "\t")] (if (pos? i) (update m (subs l 0 i) (fn [v] (conj (or v []) (subs l (inc i))))) m)))
@@ -211,7 +220,7 @@
    <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
    discarded with the rest of its report, 102 of usermanager's 144 files among them"
-  [ctx img key lay rec {:keys [steps types stream lacks]} eve whole? stamp!]
+  [ctx img key lay rec {:keys [steps types stream lacks] known :first} eve whole? stamp!]
   (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")]
     (fs/rm-rf w)
     (fs/rm-rf dumped)
@@ -221,10 +230,11 @@
         (doseq [o (or (fs/list-names rd) [])] (when (and (str/starts-with? o "bundle-") (not (contains? used o))) (fs/rm-rf (str rd "/" o)))))
       (doseq [[op f b] steps]
         (when (= op :file) (fs/copy-file (str lay "/" f) (str w "/" f)))
-        (when (= op :body) (when-not (fs/write-file (str w "/" f) b) (throw (ex-info (str "cannot write " w "/" f) {})))))
+        (when (or (= op :body) (= op :load)) (when-not (fs/write-file (str w "/" f) b) (throw (ex-info (str "cannot write " w "/" f) {})))))
       (let [ovf (b/ovf-words ctx)
             ;; the served stream's bundle first, as the compile's session installs it ahead of the program's
-            pre (concat (when (and eve (if stream (fs/write-file (str w "/eve.vsrb") stream) (fs/copy-file eve (str w "/eve.vsrb")))) [[:inst "eve.vsrb"]])
+            pre (concat known
+                        (when (and eve (if stream (fs/write-file (str w "/eve.vsrb") stream) (fs/copy-file eve (str w "/eve.vsrb")))) [[:inst "eve.vsrb"]])
                         (if types
                           (when (fs/write-file (str w "/types.vsrb") types) [[:inst "types.vsrb"]])
                           (when-let [t (type-bundle! w lay rec img)] [[:inst (fs/basename t)]])))
