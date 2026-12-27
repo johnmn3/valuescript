@@ -26650,6 +26650,14 @@
          ;; populate's "Wrong number of args (9) passed to a fn" and every request's 500 "(> 20)"
          (wasm/when (wasm/bit-or (jdt_p f) (jrec_ifn_p f))
            (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x76656b6f") 12) f (accvec o))))   ;; " vs-jinvokev"
+         ;; THE LOADED READER's fn value by name of a program namespace's fn: its spread row where it has one, else the call
+         ;; its capture-free value takes just below — the pack, which the chain's packed arm of the name classifies. MEASURED
+         ;; before (2026-12-27, usermanager run from its records): `(alter-meta! v assoc :a 1 :b 2)` and `(swap! a assoc …)`
+         ;; past three args threw "Wrong number of args (5) passed to a fn"; a linked program and Clojure answer
+         (wasm/set! i (ld_pname f))
+         (wasm/when i
+           (wasm/set! v (calln_spread f n))
+           (wasm/return (wasm/if v (pcall1 v (accvec o)) (calln (fnval i) o))))
          ;; K6: past eight args, a PROGRAM fn value by name (a capture-free clo0 whose cid is a name qualified by a
          ;; program namespace — `cohost.core/str` on THE DEFAULT CORE, so `(apply str xs)`) packs too: the chain's packed
          ;; arm serves any count past eight through the name's rest arm ($lk_pkarm), else the arity error at the pack's
@@ -26785,7 +26793,7 @@
      ;; docs/cohost-in-vs/k6-probes/apply-arity.vs): `(apply min [5 4 3 1 2])` threw "Wrong number of args (5) passed to
      ;; a fn" — $clo_core read cohost.core/min as a core fn value, so $calln never packed it and fell to the arity throw
      (wasm/defn- clo_core [f]
-       (wasm/let [s 0 n 0 i 0]
+       (wasm/let [s 0]
          (wasm/when (wasm/i32-load f :offset 16)
            (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load f :offset 16) 1)
                         (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)))
@@ -26794,6 +26802,10 @@
            (wasm/return (kernel/string_is_string (wasm/i32-load f :offset 20))))
          (wasm/set! s (wasm/i32-load f :offset 20))
          (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return 0))
+         (name_core s)))
+     ;; is the fn name $s (a leaf) the core's: bare, or `vs.core/…`?
+     (wasm/defn- name_core [s]
+       (wasm/let [n 0 i 0]
          (wasm/set! n (wasm/i32-load s :offset 16))
          ;; `vs.core/…`: the core's own qualified name ("vs.core/" little-endian)
          (wasm/when (wasm/>u n 8)
@@ -26808,6 +26820,16 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          1))
+     ;; THE LOADED READER'S fn value by name ($ld_value: one capture, the cid itself) of a name another namespace than the
+     ;; core's qualifies (`cohost.core/assoc`): its name, else 0
+     (wasm/defn- ld_pname [f]
+       (wasm/let [s 0]
+         (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load f :offset 16) 1) (wasm/return 0))
+         (wasm/set! s (wasm/i32-load f :offset 20))
+         (wasm/when (wasm/not= (wasm/i32-load f :offset 24) s) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return 0))
+         (wasm/if (name_core s) 0 s)))
      ;; a PROGRAM fn value by name: capture-free, its cid a name leaf, not the core's ($clo_core)
      (wasm/defn- clo_pname [f]
        (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
