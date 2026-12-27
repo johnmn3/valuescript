@@ -161,6 +161,8 @@
     (write-lines! (r/join-path sdir "shapes.vs") shape-lines)
     (r/write-bytes! (r/join-path sdir "shapes.forms") (cat* (str (count shape-lines)) "\n"))
     (r/bundle vsdir rroot (r/join-path sdir "eve.vsrb") (r/join-path sdir-label "eve.vsrb") names {:keep-order true :keep-drophc true})
+    ;; what each of its definitions names (plan.vs stream-part), so no launch reads it out of the bundle
+    (let [f (r/join-path sdir "eve.vsrb")] (r/write-bytes! (cat* f ".deps") (r/bundle-deps (r/read-bytes f))))
     (reset! r/sform-memo nil)
     (println (cat* "SERVED-STREAM: " sdir-label " · from records · files " (str (count srcs)) " · namespaces " (str (count nss))))
     0))
