@@ -1384,7 +1384,7 @@
    files.sha256 from the tree)."
   [ctx d]
   (and (nonempty? (str d "/p.rec")) (nonempty? (str d "/files.sha256")) (nonempty? (str d "/namespaces"))
-       (fs/file? (str d "/macros")) (nonempty? (str d "/forms"))
+       (fs/file? (str d "/macros")) (nonempty? (str d "/forms")) (nonempty? (str d "/run"))
        (every? (fn [l] (let [i (.indexOf l "  ")]
                          (and (pos? i) (= (.slice l 0 i) (file-sha ctx (str (:vsroot ctx) "/" (.slice l (+ i 2) (.-length l))))))))
                (remove (fn [l] (= l "")) (lines-of (fs/read-text (str d "/files.sha256")))))))
