@@ -40,6 +40,33 @@ top-level form in order. A program that names a compiler namespace links over th
 A source that names `clojure.test` is compiled behind its prelude (`src/vs/kernel/wasm/vs1_clojure_test.vs`); a source that
 requires a library under `src/vs/` (say `vs.file`) is compiled behind that library's source.
 
+## How `vs run` starts a program
+
+`vs run p.vs` compiles by definition and links nothing. Each definition of the program and of its libraries, and each top-level
+statement, is kept as a record (`~/.cache/vs/run-records/<compiler>/<program>/`): its wasm module, what it was compiled
+against, and what its load did. A launch goes:
+
+1. **What changed.** Every file is split into its forms, and each form's text and dependencies are compared with its records
+   (`vs.toolchain.records`). A session of the dev image compiles the definitions whose records do not answer, and nothing
+   else; what ran before the edited file is installed from its records.
+2. **Machine code.** `vs-aot --records` gives each record its native object, found by the record's bytes and the module
+   compiler's id, whatever program holds it. Only a record without one is compiled.
+3. **The run list** names the objects and the records in load order (`vs.toolchain.records` program-run): a form's functions,
+   then its statements, as the link publishes them.
+4. **The run.** `vs-embed-native mesh <ready-made core> --records <run list>` instantiates THE READY-MADE CORE and the records.
+   A call by name is bound once, to the program's own function of that name and count, else the core's (`fn-fi`), else to the
+   call through its member that the record itself carries (a name the program redefines, a rest parameter). These are
+   the link's own rules. Then the list runs from top to bottom.
+
+A launch with nothing changed stats the files the last launch named and goes straight to 4 (`~/.cache/vs/run-launch/`).
+
+THE READY-MADE CORE (`src/vs/kernel/wasm/valuescript-run.wasm`, its `.run` list and its `.key`) is the default core linked for
+threads with the policy `host`: its members ask for a definition that comes later. A landing makes it with the dev image
+(`vs build --run-core <work>`); it is valid for one pair and one records tree, which its key names.
+
+A program linked whole remains for `vs compile`, for a program on the builder (`VS_CORE=vs`), and for a program whose records do
+not hold a whole file: that launch says so on stderr.
+
 ## How the builder is built: the by-form build and THE LINK
 
 The builder is made by compiling the corpus per form and linking the records over the template cut: a resident

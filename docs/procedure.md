@@ -27,7 +27,8 @@ a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt)
    (`toolchain/vs-build.vs`, run by `bin/vs build`); no Python or bash records tool is a step of this procedure. Take
    **the dev image** — the `:redef` link of the tree's records, its `.symtab` beside it — from the landing:
    `vs build --land` ships it beside the pair (`valuescript-dev.wasm`, `.symtab`, and `.key` naming the pair and the
-   records tree), and `vs build --dev-image <work>` links it for the installed pair over the committed records. Every
+   records tree), and `vs build --dev-image <work>` links it for the installed pair over the committed records. The landing
+   ships THE READY-MADE CORE of `vs run` the same way (`vs build --run-core <work>`; `docs/architecture.md`). Every
    cross-form call goes through the callee's Var, so a redefinition reaches every caller. It is made once per landing and
    shared by every lane on the box, never per change. The shipped pair stays `:direct`.
 2. **Start THE SESSION in the dev image, once:** `src/term/hosts/c/vs-embed --exec-load abi --dir <w>::/ <dev-image.wasm>
