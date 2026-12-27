@@ -3091,9 +3091,24 @@
    them is there again, so one that is not is a loss, whatever the session answered for the form. A form built against a
    macro this write changes may come to others. MEASURED before (2026-12-27, usermanager, three bodies of
    ring/util/response.clj edited): file-response's record of the private function its code captures went with nothing in its
-   place, and the launch said nothing"
-  [root have made stand units recs]
-  (let [macros (delay (set (for [[_ us] (om-entries units) u us :let [m @u]
+   place, and the launch said nothing. A record without a name of its own (`<ns>/__form<j>`) goes by its form's place in the
+   file, which a form put in above it moves: of these a form has to have as many as it had. MEASURED before (2026-12-27,
+   usermanager's controllers/user.clj with one function put in under its ns form): (defn render-page ...)'s went from
+   __form4 to __form5, and the write was refused as one that loses __form4"
+  [root have made stand units recs texts]
+  (let [numbered? (fn [nm] (>= (find-bytes nm "/__form" 0) 0))
+        digs (delay (reduce (fn [m [src us]]
+                              (reduce (fn [m u]
+                                        (let [{nm :name s :s e :e of :of held :held} @u t (get texts src)]
+                                          (if (and nm (not held)) (assoc m [src nm] (if of (cat* "sha256:" of) (when (and s e t) (cat* "sha256:" (sha (subs t s e)))))) m)))
+                                      m us))
+                            {} (om-entries units)))
+        ;; how many records without a name form d of src has after this write: those it makes, and those it keeps
+        after (fn [src d] (count (filter (fn [nm] (and (numbered? nm)
+                                                       (= d (if (contains? @digs [src nm]) (get @digs [src nm]) (let [[s span _ of] (get have nm)] (when (= s src) (or span of)))))))
+                                         (get made src))))
+        short? (fn [src d] (< (after src d) (count (filter (fn [[nm [s span _ of]]] (and (= s src) (= d (or span of)) (numbered? nm))) have))))
+        macros (delay (set (for [[_ us] (om-entries units) u us :let [m @u]
                                  :when (and (:name m) (not (:held m)) (some (fn [i] (some (fn [[_ l]] (= l "\x02:macro")) (:leaves (nth recs i)))) (idxs-of u)))]
                              (:name m))))
         by-form (fn [src d] (keep (fn [[nm [s span _ of]]] (when (and (= s src) (= d (or span of))) nm)) have))
@@ -3102,6 +3117,7 @@
     (vec (sort (for [[nm [src span _ of]] have
                      :let [d (or span of)]
                      :when (and (contains? made src) (some? d) (not (clo? nm)) (contains? (get stand src #{}) d) (not (contains? (get made src) nm))
+                                (or (not (numbered? nm)) (short? src d))
                                 (not (some expands? (by-form src d))))]
                  [src nm])))))
 
@@ -3245,7 +3261,7 @@
               (swap! produced conj (:name m))
               (when (:held m) (when-let [r (held-record root (:name m) (get reqbytes (:req m)))] (swap! produced conj r))))))
         (swap! made assoc src @produced)))
-    (let [lost (if load? (lost-names root home-of @made @stand units recs) [])]
+    (let [lost (if load? (lost-names root home-of @made @stand units recs (into {} (map (fn [src] [src (get reqbytes (get reqof src))]) (keys @stand)))) [])]
      (if (seq lost)
       (do (doseq [[src nm] lost] (println (cat* "RECORDS-LOST " (py-text src) " " (py-text nm)))) 3)
       (do
