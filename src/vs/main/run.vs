@@ -22,6 +22,7 @@
             [vs.main.compose :as c]
             [vs.main.deps :as deps]
             [vs.main.fs :as fs]
+            [vs.main.java :as j]
             [vs.main.library-store :as libstore]
             [vs.main.plan :as plan]
             [vs.main.read :as rd]
@@ -149,17 +150,39 @@
 
 (defn- inc-steps
   "a harvest over files ({:logical :nsf} …, the program last), of which those named in changed are loaded and any other
-   stands as its records -> {:steps (ses/run-requests) :types}. A file that stands is one bundle of its kept install entries
-   (plan/install-part); a changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
+   stands as its records -> {:steps (ses/run-requests) :types :stream :lacks}. Of the files that stand, and of the served
+   stream (eve: its bundle's file, or nil), the session is given what the loaded ones reach (plan/reach), a bundle a file;
+   :stream is the stream's (its bytes), nil when all of it is installed. more: names given besides, or :all for everything
+   (reach-harvest!); :lacks says of a harvest's records which definitions they name that a compile asks something of and
+   that were not given. classes: the built-in classes' names (java.vs java-builtin). A changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
    changed one are no part of the harvest. whole: {logical namespace} of the files that stand whose names a loaded file may
    take whole (names-given). :types is the bundle that comes first: every file's part of the type table (a
    summary never depends on which records a session installed), and which definitions of the files that stand are templates;
    nil where no file stands, whose parts may not be kept (type-bundle! then)"
-  [rd lay rec img files changed fns whole]
+  [rd lay rec img files changed fns whole eve classes more]
   (let [part (vec (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files))))
         stand (remove (fn [l] (contains? changed l)) (map :logical part))
-        have (atom #{})]
-    {:types (when (seq stand)
+        have (atom #{})
+        at (into {} (map-indexed (fn [i f] [(:logical f) (inc i)]) part))
+        stream (when (and eve (seq stand)) (fs/read-text eve))
+        ix (when (seq stand) (plan/index (into [["" (if stream (plan/stream-part eve stream) "\n")]] (map (fn [f] [(:logical f) (plan/deps-part rd (:logical f))]) part))))
+        stand? (into #{} (concat (when stream [0]) (map at stand)))
+        text-of (fn [l] (or (fs/read-text (str lay "/" l)) ""))
+        loaded (filter (fn [f] (contains? changed (:logical f))) part)
+        r (when ix
+            (if (= more :all)
+              (plan/everything ix)
+              (plan/reach ix (into (vec more) (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
+                          (into (vec more)
+                                (mapcat (fn [f] (let [l (:logical f)]
+                                                  (when-let [t (plan/macro-text (text-of l) (filter (fn [d] (= (:part d) (get at l))) (:defs ix)))]
+                                                    (plan/names-in ix (str (:nsf f) "\n" t)))))
+                                        loaded))
+                          classes (fn [d] (= 0 (:part d))))))
+        given (when ix (plan/install-parts rd rec ix r stand? stream))]
+    {:stream (when stream (get given 0 (records/install-bundle [])))
+     :lacks (when (and ix (not= more :all)) (fn [names] (plan/lacking ix r stand? names)))
+     :types (when (seq stand)
               (records/install-bundle
                (concat (when (ses/builder-types? img) (map (fn [f] (plan/types-part rd (:logical f))) files))
                        (when (ses/builder-templates? img)
@@ -170,7 +193,7 @@
                              (if (contains? changed l)
                                (concat (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have)] [[:inst b]]) [[:file l (:nsf f) l]])
                                (concat (when-let [n (get whole l)] (names-given rd rec l n))
-                                       [[:body (str "unit-" i ".vsrb") (records/install-bundle (plan/install-part rd rec l have))]]))))
+                                       (when-let [b (get given (inc i))] [[:body (str "unit-" i ".vsrb") b]])))))
                          (range) part))}))
 
 (defn- made-names "the names the last harvest's write left with each source: {source [name …]}" [rd]
@@ -194,7 +217,7 @@
    <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
    discarded with the rest of its report, 102 of usermanager's 144 files among them"
-  [ctx img key lay rec {:keys [steps types]} eve whole? stamp!]
+  [ctx img key lay rec {:keys [steps types stream lacks]} eve whole? stamp!]
   (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")]
     (fs/rm-rf w)
     (fs/rm-rf dumped)
@@ -207,7 +230,7 @@
         (when (= op :body) (when-not (fs/write-file (str w "/" f) b) (throw (ex-info (str "cannot write " w "/" f) {})))))
       (let [ovf (b/ovf-words ctx)
             ;; the served stream's bundle first, as the compile's session installs it ahead of the program's
-            pre (concat (when (and eve (fs/copy-file eve (str w "/eve.vsrb"))) [[:inst "eve.vsrb"]])
+            pre (concat (when (and eve (if stream (fs/write-file (str w "/eve.vsrb") stream) (fs/copy-file eve (str w "/eve.vsrb")))) [[:inst "eve.vsrb"]])
                         (if types
                           (when (fs/write-file (str w "/types.vsrb") types) [[:inst "types.vsrb"]])
                           (when-let [t (type-bundle! w lay rec img)] [[:inst (fs/basename t)]])))
@@ -224,7 +247,15 @@
             ;; stream under `lazy macros library` with the emit answered none
             {:keys [stream mapping reqs insts]} (ses/run-requests steps)
             r (inc-session! ctx img w (into ["lazy" "macros" "library"] ovf) stream)
-            {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)]
+            {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
+            bad? (or missing (seq (ses/e-rows (vec (apply concat rows)))))
+            ;; a session given only what is reached is believed when nothing it made names a definition it was not told of
+            again (when lacks
+                    (if bad?
+                      :all
+                      (seq (lacks (records/names-made (str w "/p.rec") (apply concat rows) (map (fn [m] (parse-long (.slice m 0 (.indexOf m "=")))) mapping))))))]
+       (if again
+        {:more again}
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
           (do (fs/write-file (str rd "/harvest.refused")
                              (str (if missing (str "unanswered requests: " (pr-str missing) "\n") "")
@@ -233,30 +264,49 @@
                                   (let [e (or (:err r) "")] (subs e (max 0 (- (count e) 4000))))))
               false)
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat rows)) "\n"))
-              (plan/drop! rd)
+              (plan/aside! rd)
               (let [report (with-out-str (records/write lay w (str w "/harvest.rows") rec
                                                         (cond-> (into (conj mapping (str "--minter=" key) (str "--made=" rd "/made") "--load") (map (fn [i] (str "--inst=" i)) insts))
                                                           (seq ovf) (conj "--overflow=throw"))
                                                         nil))
                     lost (lost-lines report)
+                    gone (filterv (fn [l] (str/starts-with? l "RECORDS-LOST ")) (str/split-lines report))
                     loaded (set (keep (fn [[op f]] (when (= op :file) f)) steps))
                     none (keep (fn [l] (when (str/starts-with? l "RECORDS-EMPTY ") (subs l 14))) (str/split-lines report))]
-                (lines-of-files (str rd "/empty") loaded none)
-                (if (seq lost)
-                  (do (fs/write-file (str rd "/harvest.unplaced") (str (str/join "\n" lost) "\n"))
-                      (b/err! ctx (str (str/join "\n" lost) "\n")))
-                  (fs/unlink (str rd "/harvest.unplaced"))))
-              (if stamp! (stamp! (made-names rd)) (with-out-str (records/stamps lay rec)))
-              (fs/unlink (str rd "/harvest.refused"))
-              (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
-                       (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
-                       (fs/rename w dumped))
-                dumped
-                true))))
+               (if (seq gone)
+                ;; the records stand as they were, and the launch says which would have gone
+                (do (plan/back! rd)
+                    (fs/write-file (str rd "/harvest.refused") (str (str/join "\n" gone) "\n"))
+                    (b/err! ctx (str (str/join "\n" gone) "\n"))
+                    false)
+                (do
+                 (lines-of-files (str rd "/empty") loaded none)
+                 (if (seq lost)
+                   (do (fs/write-file (str rd "/harvest.unplaced") (str (str/join "\n" lost) "\n"))
+                       (b/err! ctx (str (str/join "\n" lost) "\n")))
+                   (fs/unlink (str rd "/harvest.unplaced")))
+                 (fs/unlink (str rd "/plan.aside"))
+                 (if stamp! (stamp! (made-names rd)) (with-out-str (records/stamps lay rec)))
+                 (fs/unlink (str rd "/harvest.refused"))
+                 (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
+                          (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
+                          (fs/rename w dumped))
+                   dumped
+                   true))))))))
       (catch :default e
         (fs/write-file (str rd "/harvest.refused") (str "threw: " (ex-message e) "\n"))
         false)
       (finally (fs/rm-rf w)))))
+
+(defn- reach-harvest!
+  "inc-harvest! with what the loaded files reach (steps-of: given the names to give besides, inc-steps); asked again with a
+   definition it named and was not told of, and once more with everything when a form was refused: a reach too small costs
+   time, never another record. MEASURED before (2026-12-27, usermanager.controllers.user with nothing installed): its
+   render-page compiled to other code, a call's rest arguments not packed, and the session said nothing"
+  [ctx img key lay rec steps-of eve whole? stamp!]
+  (loop [more []]
+    (let [r (inc-harvest! ctx img key lay rec (steps-of more) eve whole? stamp!) m (when (map? r) (:more r))]
+      (if m (recur (if (or (= m :all) (every? (set more) m)) :all (into more m))) r))))
 
 (def ^:private silent-heads
   "the heads whose forms make no code whatever the files before them say"
@@ -699,9 +749,10 @@
                         hv (if (empty? loaded) true
                                (do (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str (if-let [e (get edited l)] (count (remove (had l) (:digs e))) 0) " " l "\n"))
                                                                                          (filter loaded (map :logical units)))))
-                                   (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img files loaded fns
+                                   (reach-harvest! ctx img key lay rec (fn [more] (inc-steps rd lay rec img files loaded fns
                                                                               (let [taken (set (mapcat (fn [u] (when (contains? loaded (:logical u)) (:all u))) units))]
-                                                                                (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
+                                                                                (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))
+                                                                              (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
                         _ (when (string? hv) (fs/rm-rf hv))
                         _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
                         none (none-of rd)
@@ -963,10 +1014,11 @@
                hv (when (and need? files (not unfit?))
                     (do
                       (when-not (= loaded named) (keep-units! p0 h0))
-                      (inc-harvest! ctx img key lay rec
-                                    (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
+                      (reach-harvest! ctx img key lay rec
+                                    (fn [more] (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
                                                (let [taken (set (mapcat (fn [l] (:all (get marks+ l))) loaded))]
-                                                 (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits))))
+                                                 (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits)))
+                                               eve (j/java-builtin ctx) more))
                                     eve (= loaded named) nil)))
                dump (when (string? hv) hv)
                _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))

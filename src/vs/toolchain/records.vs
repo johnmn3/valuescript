@@ -1101,7 +1101,8 @@
 
 (defn- install-entries
   "one definition's part of an install bundle (bundle), its entries numbered form -> {:parts :nrec :nleaf :ent :tpl :lf}, or
-   nil for a drop-hc record that is not kept; tset: the names whose entry is a template (tag 9)"
+   nil for a drop-hc record that is not kept; tset: the names whose entry is a template (tag 9). form nil: its number stands
+   as :form among the parts, and what each form's compile did with it as [load] (def-entry's holes)"
   [root tset keep-drophc loads form n]
   (let [d (join-path root (def-rel n))
         raw (or (read-bytes (join-path d "record")) (die 1 (cat* "records: no record for " n)))
@@ -1117,13 +1118,13 @@
             parts (reduce (fn [parts [m mod lv sites]]
                             (let [nm (mod-name m r)]
                               (into parts
-                                    (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
+                                    (concat [(b/uleb 1) (if form (b/uleb form) :form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
                                             (mapcat (fn [leaf ss] (concat [(b/uleb (count leaf)) leaf (b/uleb (count ss))] (map b/uleb ss))) lv sites)
                                             [(b/uleb (count mod)) mod]
                                             (if (present m "arity")
                                               [(b/uleb 10) (b/uleb (+ (get m "arity") (if (present m "rest") 0x10000 0)))]
                                               [])
-                                            (if (and loads (contains? #{0 2} (get m "kind"))) [(b/uleb 12) (b/uleb (or (:load r) 0))] [])))))
+                                            (if (and loads (contains? #{0 2} (get m "kind"))) [(b/uleb 12) (if form (b/uleb (or (:load r) 0)) [(or (:load r) 0)])] [])))))
                           [] mods)
             parts (reduce (fn [parts [m _ _ _]]
                             (if (present m "cid")
@@ -1551,7 +1552,7 @@
 
 (def ^:private big 1073741824)   ; records.py's 1 << 30: a unit with no request sorts after every request
 
-(defn- va-name "\\x01va + nm (a rest arm's record name)" [nm] (cat* (b/byte-str 1) "va" nm))
+(defn va-name "\\x01va + nm (a rest arm's record name)" [nm] (cat* (b/byte-str 1) "va" nm))
 (defn- va? "a name that begins \\x01va" [nm] (and (>= (count nm) 3) (= (.charCodeAt nm 0) 1) (= (subs nm 1 3) "va")))
 (defn- clo? [nm] (and (some? nm) (starts? nm "clo-")))
 
@@ -2820,24 +2821,87 @@
   [units have]
   (b/join-bytes (mapcat (fn [u] (concat (keep (fn [[c t]] (when-not (contains? @have c) (swap! have conj c) t)) (:clos u)) [(:run u)])) units)))
 
+(def look-ups
+  "the functions that look a name up while they run (analyzer.vs rd-dyn-name?, and those that ask what a namespace is or expand a
+   form), as code names them: what a function that calls one reads stands in no record of it"
+  #{"eval" "resolve" "ns-resolve" "requiring-resolve" "find-var" "ns-interns" "ns-map" "ns-publics" "ns-refers" "ns-aliases" "find-ns"
+    "the-ns" "all-ns" "load-string" "load-file" "load-reader" "load" "macroexpand" "macroexpand-1"})
+
+(defn- code-name? "may a leaf be the name of a definition or a lifted closure, or one of look-ups" [l]
+  (or (clo? l) (contains? look-ups l)
+      (and (>= (index-of-byte l 47 1) 1) (< (count l) 200) (not= (.charCodeAt l 0) 2)
+           (< (find-bytes l " " 0) 0) (< (find-bytes l "\t" 0) 0) (< (find-bytes l "\n" 0) 0))))
+
+(defn- leaf-names "the names among a record's leaves (code-name?), each once, but those in had" [r had]
+  (vec (distinct (remove had (filter code-name? (leaf-values r))))))
+
+(defn- class-leaves
+  "the names with a dot and no slash among leaves, each once, in order: the classes a record's code may name (a symbol's
+   leaf less its mark, a constructor's less its last dot)"
+  [ls]
+  (vec (distinct (keep (fn [l]
+                         (let [n (count l) l (if (and (> n 1) (<= 1 (.charCodeAt l 0) 4)) (subs l 1) l) n (count l)
+                               l (if (and (> n 1) (= 46 (.charCodeAt l (dec n)))) (subs l 0 (dec n)) l)]
+                           (when (and (>= (index-of-byte l 46 1) 1) (< (count l) 200)
+                                      (loop [i 0] (or (>= i (count l))
+                                                      (let [c (.charCodeAt l i)]
+                                                        (and (or (<= 48 c 57) (<= 65 c 90) (<= 97 c 122) (= c 46) (= c 95) (= c 36) (= c 45)) (recur (inc i)))))))
+                             l)))
+                       ls))))
+
+(defn- fact-flags
+  "what a compile may ask of a definition besides that it is there: r, a session runs it when it installs it; m, a macro; v, a
+   function that takes the rest of its arguments; h, no function (a value, a multimethod); s, code that says a class whole"
+  [run? leaf? rest? fn?]
+  (cat* (if run? "r" "") (if (leaf? "\x02:macro") "m" "") (if rest? "v" "") (if fn? "" "h") (if (leaf? "\x02:super") "s" "")))
+
+(defn- tab-line [w xs] (if (seq xs) [(cat* w " ") (b/join-bytes (interpose "\t" xs)) "\n"] []))
+
 (defn unit-deps
   "what a later launch judges a file's definitions by without reading their records (unit: file-unit's), a line a record:
    `N <v|f|-> <the digest of its form> <its record's digest, 12> <its entry's name> <name>`, v a value definition, f a
-   function, - a top-level form, the fields parted by tabs; then `D <name>` for each of its `deps` lines and `I <name>` for
-   each definition it inlines. sha-of: a name's record digest, or nil"
-  [vsdir root unit sha-of]
+   function, - a top-level form, and its fact-flags after it, the fields parted by tabs; then `R` and the other names its
+   modules stand under, `D <name>` for each of its `deps` lines, `L` and the names its code holds (a dep that is not among them was only read by its compile), `C` and the
+   classes it may name (class-leaves; a tab between), and `I <name>` for each definition it inlines. After them the lifted closures the file's records name (at: a closure's name -> [relpath record]), each
+   `K <closure>`, the names its code holds and the classes it may name, a tab before each. sha-of: a name's record digest, or nil"
+  [vsdir root unit at sha-of]
   (reset! vs-dir vsdir)
   (b/join-bytes
-   (mapcat (fn [[rel r]]
-             (let [nm (:name r) raw (:raw r) span (when (some? (:span r)) (source-span r))]
+   (concat
+    (mapcat (fn [[rel r]]
+             (let [nm (:name r) raw (:raw r) span (when (some? (:span r)) (source-span r))
+                   deps (mapv (fn [l] (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))
+                              (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) [])))]
                (concat ["N\t" (cond (contains-bytes? raw " kind=2") "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
+                        (fact-flags (pos? (or (:load r) 0)) (set (leaf-values r)) (some (fn [m] (present m "rest")) (:mods r)) (some (fn [m] (= 1 (get m "kind"))) (:mods r)))
                         "\t" (after-colon (or (:span r) (:of r) "sha256:-")) "\t" (subs (or (sha-of nm) (record-digest raw)) 0 12)
                         "\t" (if (some? span) (entry-name r span) "-") "\t" nm "\n"]
-                       (mapcat (fn [l] ["D " (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)) "\n"])
-                               (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) [])))
+                       (tab-line "R" (distinct (remove (fn [x] (or (= x "") (= x nm))) (map (fn [m] (mod-name m r)) (:mods r)))))
+                       (mapcat (fn [d] ["D " d "\n"]) deps)
+                       (tab-line "L" (leaf-names r #{nm}))
+                       (tab-line "C" (class-leaves (leaf-values r)))
                        (loop [p (find-bytes raw "\ninline " 0) out []]
                          (if (< p 0) out (let [e (line-end raw (inc p) (count raw))] (recur (find-bytes raw "\ninline " e) (conj out "I " (subs raw (+ p 8) e) "\n"))))))))
-           (:recs unit))))
+           (:recs unit))
+    (mapcat (fn [[c _]] (concat ["K " c] (mapcat (fn [n] ["\t" n]) (concat (leaf-names (second (at c)) #{c}) (class-leaves (leaf-values (second (at c)))))) ["\n"])) (:clos unit)))))
+
+(defn names-made
+  "the names the code of a session's mapped requests (rids) names: the leaves of the records each brought (f: its p.rec, rows:
+   its rows), a symbol's less its mark"
+  [f rows rids]
+  (let [[recs _] (parse-prec (or (read-bytes f) (die 1 (cat* "records: cannot read " f))))
+        ;; an install has no D row: its I row counts what it brought (units-of)
+        [ranges _] (reduce (fn [[m at] l]
+                             (let [w (fields l) t (first w)]
+                               (cond (= t "I") [m (+ at (to-int (nth w 2)))]
+                                     (= t "D") (let [e (to-int (nth w 6))] [(assoc m (to-int (nth w 1)) [at e]) e])
+                                     :else [m at])))
+                           [{} 0] (filter (fn [l] (or (starts? l "I ") (starts? l "D "))) rows))]
+    (vec (distinct (mapcat (fn [rid] (let [[a z] (get ranges rid [0 0])]
+                                       (mapcat (fn [i] (keep (fn [[_ l]] (let [l (if (and (> (count l) 1) (= 1 (.charCodeAt l 0)) (not (va? l))) (subs l 1) l)] (when (code-name? l) l)))
+                                                             (:leaves (nth recs i))))
+                                               (range a (min z (count recs))))))
+                           rids)))))
 
 (defn unit-types
   "a file's part of THE TYPE TABLE (type-table) as install entries, its closures' with it; limit: bundle's type-limit"
@@ -2845,15 +2909,87 @@
   (b/join-bytes (type-entries (keep (fn [r] (when (and (some? (:type r)) (ses/type-fits? (:type r) limit)) [(:name r) (:type r)]))
                                     (concat (map second (:recs unit)) (keep (fn [[c _]] (second (at c))) (:clos unit)))))))
 
-(defn unit-body
-  "a file's records as install entries, each to do what its own compile did (bundle :loads) -> {:own <the entries of names>
-   :clos [[closure <its entries>] …]}: a session installs a file that did not change from these, so they are made once"
-  [vsdir root names clos]
+(defn def-entry
+  "one definition's install entries, each to do what its own compile did (bundle :loads), as a text kept beside its record
+   that entry-parts gives a number: a line `<head> <a hole's kind> <the bytes after it> …`, then those bytes; the kinds: -, no
+   hole (the first), f, the form's number, and a number, what the compile did with a form. A definition's entries are made so
+   once, however often it is installed"
+  [vsdir root head n]
   (reset! vs-dir vsdir)
-  (let [k (count clos)
-        part (fn [form n] (let [e (install-entries root #{} true true form n)] (link-flavored! (:lf e)) (b/join-bytes (:parts e))))]
-    {:clos (vec (map-indexed (fn [i c] [c (part i c)]) clos))
-     :own (b/join-bytes (map-indexed (fn [i n] (part (+ k i) n)) names))}))
+  (let [e (install-entries root #{} true true nil n)
+        _ (link-flavored! (:lf e))
+        segs (reduce (fn [segs x]
+                       (cond (= x :form) (conj segs ["f" []])
+                             (vector? x) (conj segs [(str (first x)) []])
+                             :else (let [[k ps] (peek segs)] (conj (pop segs) [k (conj ps x)]))))
+                     [["-" []]] (:parts e))
+        texts (mapv (fn [[k ps]] [k (b/join-bytes ps)]) segs)]
+    (b/join-bytes (concat [head] (mapcat (fn [[k t]] [" " k " " (str (count t))]) texts) ["\n"] (map second texts)))))
+
+(defn entry-parts
+  "the install entries of a def-entry's text, its form's number n; run?: each form does what its compile did, else none does"
+  [t n run?]
+  (let [e (index-of-byte t 10 0) ws (rest (fields (subs t 0 e)))]
+    (loop [ws ws p (inc e) out []]
+      (if (empty? ws)
+        out
+        (let [k (first ws) z (+ p (to-int (second ws)))]
+          (recur (drop 2 ws) z
+                 (into out (cond (= k "-") [(subs t p z)]
+                                 (= k "f") [(b/uleb n) (subs t p z)]
+                                 :else [(b/uleb (if run? (to-int k) 0)) (subs t p z)]))))))))
+
+(defn- past-ulebs "past the n ulebs at p" [s p n] (loop [n n p p] (if (= n 0) p (recur (dec n) (wasm/leb-end s p)))))
+(defn- len-at "the uleb at p and the place after it" [s p] [(wasm/uleb s p) (wasm/leb-end s p)])
+
+(defn bundle-deps
+  "the definitions of an install bundle (bundle, without :loads: the served stream's) as unit-deps has them, their digests
+   the places [from, to) of their entries: `<from>-<to>`. The lifted closures an entry carries are names its modules stand under"
+  [s]
+  (let [z (count s)]
+    (loop [p 5 from 5 recs [] leaves [] v false kinds #{} out []]
+      (let [t (if (>= p z) 0 (.charCodeAt s p)) q (inc p)]
+        (cond
+          (= t 0) (b/join-bytes out)
+          (= t 1) (let [q (past-ulebs s q 1) kind (wasm/uleb s q) q (wasm/leb-end s q) [n q] (len-at s q) nm (subs s q (+ q n)) [c q] (len-at s (+ q n))
+                        [q leaves] (loop [c c q q leaves leaves]
+                                     (if (= c 0) [q leaves]
+                                         (let [[n q] (len-at s q) l (subs s q (+ q n)) [k q] (len-at s (+ q n))]
+                                           (recur (dec c) (past-ulebs s q k) (conj leaves l)))))
+                        [n q] (len-at s q)]
+                    (recur (+ q n) from (conj recs nm) leaves v (conj kinds kind) out))
+          (= t 2) (let [[n q] (len-at s q)] (recur (past-ulebs s (+ q n) 2) from (conj recs (subs s q (+ q n))) leaves v kinds out))
+          (= t 9) (let [[n q] (len-at s q)] (recur (+ q n) from recs leaves v kinds out))
+          (= t 12) (recur (wasm/leb-end s q) from recs leaves v kinds out)
+          (= t 10) (recur (wasm/leb-end s q) from recs leaves (or v (>= (wasm/uleb s q) 65536)) kinds out)
+          (= t 11) (let [[n q] (len-at s q) [n q] (len-at s (+ q n))] (recur (+ q n) from recs leaves v kinds out))
+          (= t 8) (let [[n q] (len-at s q) nm (subs s q (+ q n)) [n q] (len-at s (+ q n)) [c q] (len-at s (wasm/leb-end s (+ q n)))
+                        [q deps] (loop [c c q q deps []]
+                                   (if (= c 0) [q deps] (let [[n q] (len-at s q)] (recur (dec c) (+ q n) (conj deps (subs s q (+ q n)))))))]
+                    ;; the session runs each of its forms (boot.vs ses_install: a bundle that says of none what is done with it)
+                    (recur q q [] [] false #{}
+                           (-> out
+                               (into ["N\tf" (fact-flags (or (contains? kinds 0) (contains? kinds 2)) (set leaves) v (contains? kinds 1)) "\t-\t" (str from) "-" (str q) "\t" nm "\t" nm "\n"])
+                               (into (tab-line "R" (distinct (remove (fn [x] (or (= x "") (= x nm))) recs))))
+                               (into (mapcat (fn [d] ["D " d "\n"]) deps))
+                               (into (tab-line "L" (distinct (filter code-name? (remove #{nm} leaves)))))
+                               (into (tab-line "C" (class-leaves leaves))))))
+          :else (die 1 (cat* "records: a tag " (str t) " at " (str p) " of an install bundle")))))))
+
+(defn stream-entries
+  "the entries [from, z) of a definition in an install bundle s that says of no form what a session is to do with it (tag 12), said
+   here: run? each is run, else none"
+  [s from z run?]
+  (loop [p from a from out []]
+    (if (or (>= p z) (not= 1 (.charCodeAt s p)))
+      (conj out (subs s a z))
+      (let [q (wasm/leb-end s (inc p)) kind (wasm/uleb s q) [n q] (len-at s (wasm/leb-end s q)) [c q] (len-at s (+ q n))
+            q (loop [c c q q] (if (= c 0) q (let [[n q] (len-at s q) [k q] (len-at s (+ q n))] (recur (dec c) (past-ulebs s q k)))))
+            [n q] (len-at s q)
+            e (let [q (+ q n)] (if (= 10 (.charCodeAt s q)) (wasm/leb-end s (inc q)) q))]
+        (if (contains? #{0 2} kind)
+          (recur e e (conj out (subs s a e) (b/uleb 12) (b/uleb (if run? 1 0))))
+          (recur e a out))))))
 
 (defn install-bundle "install entries (texts) as one bundle's bytes" [entries]
   (b/join-bytes (concat ["VSRB" (b/byte-str 1)] entries [(b/uleb 0)])))
@@ -2930,6 +3066,27 @@
                 (reduce (fn [out n] (conj out [(cat* ns "/" n) (join-path nd n)])) out (sort-strs (or (list-dir nd) []))))))
           [] (sort-strs (or (list-dir root) []))))
 
+(defn- lost-names
+  "in a `--load` write, [[source name] …]: the records a written source has of a form whose text stands in it unchanged that
+   this write neither makes nor keeps (made: {source #{name}}, stand: {source #{form digest}}; have: every record's name ->
+   [source span order of]). What records a form comes to is its text's and its macros' to say: with neither changed each of
+   them is there again, so one that is not is a loss, whatever the session answered for the form. A form built against a
+   macro this write changes may come to others. MEASURED before (2026-12-27, usermanager, three bodies of
+   ring/util/response.clj edited): file-response's record of the private function its code captures went with nothing in its
+   place, and the launch said nothing"
+  [root have made stand units recs]
+  (let [macros (delay (set (for [[_ us] (om-entries units) u us :let [m @u]
+                                 :when (and (:name m) (not (:held m)) (some (fn [i] (some (fn [[_ l]] (= l "\x02:macro")) (:leaves (nth recs i)))) (idxs-of u)))]
+                             (:name m))))
+        by-form (fn [src d] (keep (fn [[nm [s span _ of]]] (when (and (= s src) (= d (or span of))) nm)) have))
+        expands? (fn [nm] (let [t (read-bytes (join-path (join-path root (def-rel nm)) "deps"))]
+                            (some (fn [l] (contains? @macros (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))) (if t (text-lines t) []))))]
+    (vec (sort (for [[nm [src span _ of]] have
+                     :let [d (or span of)]
+                     :when (and (contains? made src) (some? d) (not (clo? nm)) (contains? (get stand src #{}) d) (not (contains? (get made src) nm))
+                                (not (some expands? (by-form src d))))]
+                 [src nm])))))
+
 (defn- held-record
   "the record a held unit (a C row of THE SESSION's harvest) stands for when the row names the definition's ENTRY name
    (entry-name: ns/<def head>) and the record goes by its form's first root — the record of that namespace whose span is
@@ -2954,7 +3111,8 @@
    compiled under `--long-overflow throw`, and each record says so (record-text). --load: each record says what the
    session did with its form (its `load ` line), which a later session installing it does again (bundle :loads), and a body
    with no span the form it came from (`of `); and a definition of a form this write holds no compile of stays; a
-   form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. --inst=<request>, one each: a request that
+   form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. A write that would lose a record of a form
+   that did not change writes nothing: a line `RECORDS-LOST <source> <name>` each (lost-names), and 3. --inst=<request>, one each: a request that
    installed records after the first mapped one"
   [vsdir sdir out root pairs vanames-file]
   (reset! vs-dir vsdir)
@@ -3039,9 +3197,11 @@
                                (vec (keep (fn [f] (when (= (first f) "Z") [(to-int (nth f 1)) (to-int (nth f 2)) (to-int (nth f 3)) (to-int (nth f 4)) (to-int (nth f 5))])) rows)))
         ;; once for the write (MEASURED before, 2026-12-27: once a source, 15.5 s of the 124 s write of a first launch's 144 files)
         ranges (req-ranges rows)
-        made (atom {})]   ;; source -> the names this write produced from it (--made=<file>: `<source>\t<name>` lines)
+        srcs (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))
+        made (atom {})   ;; source -> the names this write produced from it (--made=<file>: `<source>\t<name>` lines)
+        stand (atom {})]   ;; in a `--load` write, source -> the digests of its forms as they are now
     (trace "write: rehomed")
-    (doseq [src (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))]
+    (doseq [src srcs]
       (let [us (or (om-get units src) []) produced (atom #{})]
         (if forms
           (stmt-form-spans! ctx src us recs reqsrc reqbytes)
@@ -3057,24 +3217,36 @@
                 (named-twice! us used)
                 (load-facts! us zs recs spans texts)
                 (doseq [d (no-code src us home-of spans texts zs)] (println (cat* "RECORDS-EMPTY " d " " (py-text src))))
+                (swap! stand assoc src (set (map (fn [t] (cat* "sha256:" (sha t))) texts)))
                 (swap! produced into kept)))))
+        ;; every name is known before a record is written, so a write that would lose one writes nothing (lost-names)
+        (doseq [u us]
+          (let [m @u]
+            (when (:name m)
+              (swap! produced conj (:name m))
+              (when (:held m) (when-let [r (held-record root (:name m) (get reqbytes (:req m)))] (swap! produced conj r))))))
+        (swap! made assoc src @produced)))
+    (let [lost (if load? (lost-names root home-of @made @stand units recs) [])]
+     (if (seq lost)
+      (do (doseq [[src nm] lost] (println (cat* "RECORDS-LOST " (py-text src) " " (py-text nm)))) 3)
+      (do
+    (doseq [src srcs]
+      (let [us (or (om-get units src) [])]
         (doseq [u us]
           (let [m @u srcbytes (get reqbytes (:req m))]
             (cond
               (nil? (:name m))
               (let [ix (idxs-of u)]
                 (swap! acc update :skipped conj [src (count ix) (b/sort-ints (vec (set (map (fn [i] (:kind (nth recs i))) ix))))]))
-              (and (some? only) (not (contains? only (:name m))) (not (contains? held (:name m)))) (swap! produced conj (:name m))
-              (:held m) (do (swap! produced conj (:name m))
-                            (when-let [r (held-record root (:name m) srcbytes)] (swap! produced conj r)))
+              (and (some? only) (not (contains? only (:name m))) (not (contains? held (:name m)))) nil
+              (:held m) nil
               :else
               (let [[nm ch] (write-unit ctx root u recs clos sdir srcbytes)]
                 (swap! src-of assoc (def-rel nm) (:source @u))
-                (swap! produced conj nm)
+                (swap! made update src conj nm)
                 (swap! acc update :written conj nm)
                 (when ch (swap! acc update :changed conj nm))))))
-        (trace (str "write: units of " src))
-        (swap! made assoc src @produced)))
+        (trace (str "write: units of " src))))
     ;; the definitions a written source no longer makes: one pass over the tree, after every source is written (a
     ;; definition another source took is that one's by then). MEASURED before (2026-12-23): the pass ran once a source,
     ;; the whole tree each time — a first run writes 143 libraries
@@ -3110,7 +3282,7 @@
       (doseq [[src nr kinds] skipped]
         (println (cat* "RECORDS-SKIPPED " (py-text src) ": an unnamed unit of " (str nr) " records, kinds [" (b/join-bytes (interpose ", " (map str kinds)))
                                 "] — no directory (the layout's rule)")))
-      0)))
+      0))))))
 
 ;; ── verify: a sealed artifact against the root ──────────────────────────────────────────────────────────────────
 
