@@ -369,6 +369,7 @@
 ;;     root number, so the values stand in a source of their own, before the functions.
 (defn- roots-of "how many root numbers a form takes: a function's var and its def, a value's or macro's def, else one a statement (n: its records)" [t n]
   (cond (re-find #"^\(\s*defn-?\s" t) 2
+        (str/starts-with? t "#vs/") 0   ;; the tag of the form after it (the dialect line a laid-out file begins with)
         (re-find #"^\(\s*(def|defonce|defmacro)\s" t) 1
         :else (max 1 n)))
 
@@ -440,13 +441,15 @@
      :facts (into {} (keep (fn [[i want]]
                              (let [fs (:forms (forms i)) nsf (first (filter (fn [f] (ns-form? (:text f))) fs))
                                    after? (fn [f] (> (:root f) (:root nsf)))
+                                   ;; from its first line on, so that every form has its own number
+                                   head (when nsf (str/join "\n" (map :text (take-while (fn [f] (<= (:root f) (:root nsf))) fs))))
                                    given (when (and nsf (some (fn [f] (and (contains? want (:dig f)) (after? f))) fs))
                                            ;; with the file's declares: a type's form is no definition the cache answers, it is
                                            ;; compiled here, and names what the file defines after it
                                            (filter (fn [f] (and (or (contains? want (:dig f)) (re-find #"^\(\s*declare\s" (:text f))) (after? f))) fs))]
                                (when (seq given)
-                                 [i [(source (:text nsf) (map :text (filter (fn [f] (value-form? (:text f))) given)))
-                                     (source (:text nsf)
+                                 [i [(source head (map :text (filter (fn [f] (value-form? (:text f))) given)))
+                                     (source head
                                              (loop [gs (seq (remove (fn [f] (value-form? (:text f))) given)) at (+ (:root nsf) (:roots nsf)) out []]
                                                (if-let [g (first gs)]
                                                  (recur (next gs) (+ (:root g) (:roots g)) (conj out (str (str/join (repeat (- (:root g) at) "nil\n")) (:text g))))
