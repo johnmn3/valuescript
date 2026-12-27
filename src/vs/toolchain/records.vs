@@ -1475,7 +1475,7 @@
                     (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
                     [(conj parts (stream-entry form m r mod lv)) (inc k) (inc form) (conj clos [(get m "cid") (get m "capc") (get m "argc")])])
                   [[] 0 0 []] extra)
-          run (atom (vec (distinct (mapcat (fn [[m _ _ r]] (let [c (get m "cid")] (keep (fn [[_ l]] (when (ends? l (cat* " " c)) l)) (run-lines (def-rel (:name r)) r)))) extra))))
+          run (atom (vec (distinct (mapcat (fn [[m _ _ r]] (let [c (get m "cid")] (keep (fn [[_ _ _ l]] (when (ends? l (cat* " " c)) l)) (run-lines (def-rel (:name r)) r)))) extra))))
           run-src (atom [])
           [parts k form clos unmatched names macros]
           (reduce
