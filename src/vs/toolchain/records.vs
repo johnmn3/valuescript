@@ -2822,7 +2822,8 @@
    `N <v|f|-> <the digest of its form> <its record's digest, 12> <its entry's name> <name>`, v a value definition, f a
    function, - a top-level form, the fields parted by tabs; then `D <name>` for each of its `deps` lines and `I <name>` for
    each definition it inlines. sha-of: a name's record digest, or nil"
-  [root unit sha-of]
+  [vsdir root unit sha-of]
+  (reset! vs-dir vsdir)
   (b/join-bytes
    (mapcat (fn [[rel r]]
              (let [nm (:name r) raw (:raw r) span (when (some? (:span r)) (source-span r))]
@@ -2844,7 +2845,8 @@
 (defn unit-body
   "a file's records as install entries, each to do what its own compile did (bundle :loads) -> {:own <the entries of names>
    :clos [[closure <its entries>] …]}: a session installs a file that did not change from these, so they are made once"
-  [root names clos]
+  [vsdir root names clos]
+  (reset! vs-dir vsdir)
   (let [k (count clos)
         part (fn [form n] (let [e (install-entries root #{} true true form n)] (link-flavored! (:lf e)) (b/join-bytes (:parts e))))]
     {:clos (vec (map-indexed (fn [i c] [c (part i c)]) clos))

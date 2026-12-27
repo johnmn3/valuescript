@@ -8,7 +8,8 @@
    - a first launch compiles all four;
    - a file touched and not changed: nothing compiled, nothing decided;
    - one body edited: that file, one form of it, and the file whose function calls it (a caller is compiled against what it
-     calls), no other; the program's own file edited: that file alone;
+     calls), no other; the program's own file edited: that file alone, and the files that stand are installed, one with a
+     closure among them (MEASURED before, 2026-12-27: such a file ended the front with a NullPointerException);
    - a macro edited: its file and the file that used it, no other;
    - a definition edited to throw at its load: the launch says so; the edit taken back: the right answer, that file alone;
    - a requirement added, and a file that now stands before another in the roots: decided as a first launch is, and right."
@@ -46,7 +47,7 @@
      (set (keep (fn [[k i]] (when-not (= i (get was k)) k)) now))]))
 
 (def price "(ns shop.price)\n(defmacro cents [x] (list '* 100 x))\n(defn of [x] (get {:tea 3 :cup 5} x))\n(def shelf [:tea :cup])\n")
-(def tax "(ns shop.tax)\n(defn on [x] (quot x 10))\n(defn label [] \"tax\")\n")
+(def tax "(ns shop.tax)\n(defn on [x] (quot x 10))\n(defn label [] (apply str (map (fn [c] (if (= c \\é) (str \"\" \\é \\ü \\ß) (str c))) \"tax\")))\n")
 (def cart "(ns shop.cart (:require [shop.price :as p] [shop.tax :as t]))\n(defn total [] (let [s (p/cents (reduce + (map p/of p/shelf)))] [(t/label) (+ s (t/on s))]))\n")
 (def p "(ns p (:require [shop.cart :as c]))\n(println (c/total))\n")
 

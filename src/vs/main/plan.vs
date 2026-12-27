@@ -97,17 +97,20 @@
     (fs/unlink (unit-file rd logical ".own"))
     (fs/unlink (unit-file rd logical ".clos")))
   (and (put! (unit-file rd logical ".run") (str (str/join (map (fn [[c t]] (str "c " c " " (.-length t) "\n" t)) (:clos unit))) "r\n" (:run unit)))
-       (put! (unit-file rd logical ".deps") (records/unit-deps rec unit sha-of))
+       (put! (unit-file rd logical ".deps") (records/unit-deps (str rd "/src") rec unit sha-of))
        (put! (unit-file rd logical ".types") (records/unit-types unit at lim))))
 
 (defn- chunks
-  "[[[name bytes] …] rest] of a text of `c <name> <length>\\n<bytes>` parts closed by a line `r`"
+  "[[[name bytes] …] rest] of a text of `c <name> <length>\\n<bytes>` parts closed by a line `r`. Read by byte (.charCodeAt,
+   .-length, .slice, records/find-bytes): `subs` and `count` index characters here. MEASURED before (2026-12-27,
+   usermanager): two bytes of an install entry read as one character, the next part was looked for past its place and the
+   front ended with a NullPointerException"
   [t]
   (loop [p 0 out []]
     (if (= 114 (.charCodeAt t p))
-      [out (subs t (+ p 2))]
-      (let [e (records/find-bytes t "\n" p) i (records/find-bytes t " " (+ p 2)) n (parse-long (subs t (inc i) e))]
-        (recur (+ e 1 n) (conj out [(subs t (+ p 2) i) (subs t (inc e) (+ e 1 n))]))))))
+      [out (.slice t (+ p 2) (.-length t))]
+      (let [e (records/find-bytes t "\n" p) i (records/find-bytes t " " (+ p 2)) n (parse-long (.slice t (inc i) e))]
+        (recur (+ e 1 n) (conj out [(.slice t (+ p 2) i) (.slice t (inc e) (+ e 1 n))]))))))
 
 (defn run-part "a file's {:clos :run} as records/run-order reads them, or nil when it is not kept" [rd logical]
   (when-let [t (fs/read-text (unit-file rd logical ".run"))]
@@ -125,7 +128,7 @@
     (if (< p 0)
       out
       (let [e (records/find-bytes t "\n" (inc p))
-            [_ kind dig sha entry name] (str/split (subs t (inc p) e) #"\t" 6)]
+            [_ kind dig sha entry name] (str/split (.slice t (inc p) e) #"\t" 6)]
         (recur (records/find-bytes t "\nN\t" e) (conj out {:kind kind :dig dig :sha sha :entry entry :name name}))))))
 
 (defn- built-on
@@ -139,7 +142,7 @@
         (let [n (loop [n (if (= n 0) (records/find-bytes t "\nN\t" 0) n)]
                   (let [m (records/find-bytes t "\nN\t" (inc n))] (if (or (< m 0) (> m p)) n (recur m))))
               e (records/find-bytes t "\n" (inc n))]
-          (recur (records/find-bytes t line (inc p)) n (conj out (nth (str/split (subs t (inc n) e) #"\t" 6) 5))))))))
+          (recur (records/find-bytes t line (inc p)) n (conj out (nth (str/split (.slice t (inc n) e) #"\t" 6) 5))))))))
 
 (defn dependents
   "the definitions built against one of names, and those built against these, over parts ([[logical deps-part] …])
@@ -156,7 +159,7 @@
   "the entry names of the definitions some record inlines, of the files in from (deps-parts)"
   [all from]
   (let [names (distinct (mapcat (fn [t] (loop [p (records/find-bytes t "\nI " 0) out []]
-                                          (if (< p 0) out (let [e (records/find-bytes t "\n" (inc p))] (recur (records/find-bytes t "\nI " e) (conj out (subs t (+ p 3) e)))))))
+                                          (if (< p 0) out (let [e (records/find-bytes t "\n" (inc p))] (recur (records/find-bytes t "\nI " e) (conj out (.slice t (+ p 3) e)))))))
                                 all))
         text (str/join from)
         entry (into {} (map (fn [d] [(:name d) (:entry d)]) (filter (fn [d] (not= "-" (:entry d))) (defs-in text))))]
@@ -171,9 +174,9 @@
         k (str "k " (ses/sha (str/join "\n" (concat (map (fn [d] (str (:sha d) " " (:name d))) defs) closures))) "\n")
         kept (fs/read-text cl)]
     (when-not (and kept (str/starts-with? kept k) (fs/file? own))
-      (let [b (records/unit-body rec (mapv :name defs) closures)]
+      (let [b (records/unit-body (str rd "/src") rec (mapv :name defs) closures)]
         (fs/unlink cl)
         (when-not (and (put! own (:own b)) (put! cl (str k (str/join (map (fn [[c t]] (str "c " c " " (.-length t) "\n" t)) (:clos b))) "r\n")))
           (throw (ex-info (str "cannot write " own) {})))))
-    (let [[clos _] (chunks (subs (fs/read-text cl) (.-length k)))]
+    (let [[clos _] (chunks (let [t (fs/read-text cl)] (.slice t (.-length k) (.-length t))))]
       (concat (keep (fn [[c t]] (when-not (contains? @have c) (swap! have conj c) t)) clos) [(fs/read-text own)]))))
