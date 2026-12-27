@@ -1,0 +1,80 @@
+;; build_tags_java.edn — the Java Layer-1 table (IMPL-PLAN §3.6), read AS DATA by vs.toolchain.build-tags-java.
+;; Versioned with bazel/rules_vs/teavm. Capability names are vs.cap/capabilities keys only (the tagger refuses others).
+;;
+;; :teavm/imports  a TeaVM 0.14 wasm-gc host import ["module" "name"] (or ["module" "*"]) → the JDK API it serves:
+;;                 the shim index's attribution of a crossing call to Java surface. An import not here is unattributed
+;;                 (a finding), never dropped.
+;; :api            JDK API (class, or class#member) → the capabilities a crossing call to it needs. #{} is an explicit
+;;                 "crosses, needs nothing" — distinct from absent, which is a table gap (a finding naming the API).
+;; :findings       JDK API with no capability in the registry (process spawn): always a finding, never a tag.
+{:build-tags/version 1
+ :sister :teavm
+ :teavm/imports
+ {["teavmDate" "currentTimeMillis"]   "java.lang.System#currentTimeMillis"
+  ["teavmDate" "*"]                   "java.util.Date#local-time"
+  ["teavmConsole" "putcharStdout"]    "java.lang.System#out"
+  ["teavmConsole" "putcharStderr"]    "java.lang.System#err"
+  ["teavmMath" "random"]              "java.lang.Math#random"
+  ["teavmMath" "*"]                   "java.lang.Math"
+  ["wasm:js-string" "*"]              "java.lang.String"
+  ["teavm" "takeStackTrace"]          "java.lang.Throwable#getStackTrace"
+  ["teavm" "decorateException"]       "java.lang.Throwable"
+  ["teavm" "createWeakRef"]           "java.lang.ref.WeakReference"
+  ["teavm" "deref"]                   "java.lang.ref.WeakReference#get"
+  ["teavmJso" "*"]                    "org.teavm.jso"
+  ["teavmAsync" "*"]                  "org.teavm.runtime.Fiber"
+  ["teavmMemory" "*"]                 "org.teavm.runtime.heap"}
+ :api
+ {;; clocks (§8.1 time family)
+  "java.lang.System#currentTimeMillis"   #{"wasi:clocks/wall-clock"}
+  "java.lang.System#nanoTime"            #{"wasi:clocks/monotonic-clock"}
+  "java.time.Instant#now"                #{"wasi:clocks/wall-clock"}
+  "java.time.Clock#systemUTC"            #{"wasi:clocks/wall-clock"}
+  "java.time.Clock#systemDefaultZone"    #{"wasi:clocks/wall-clock"}
+  "java.time.LocalDate#now"              #{"wasi:clocks/wall-clock"}
+  "java.time.LocalDateTime#now"          #{"wasi:clocks/wall-clock"}
+  "java.time.ZonedDateTime#now"          #{"wasi:clocks/wall-clock"}
+  "java.util.Date#local-time"            #{"wasi:clocks/wall-clock"}
+  ;; stdio (cli family)
+  "java.lang.System#out"                 #{"wasi:cli/stdout"}
+  "java.lang.System#err"                 #{"wasi:cli/stderr"}
+  "java.lang.System#in"                  #{"wasi:cli/stdin"}
+  "java.lang.System#getenv"              #{"wasi:cli/environment"}
+  "java.lang.System#exit"                #{"wasi:cli/exit"}
+  "java.lang.Runtime#exit"               #{"wasi:cli/exit"}
+  "java.lang.Runtime#halt"               #{"wasi:cli/exit"}
+  ;; files (filesystem family) — only when they cross; TeaVM's classlib serves java.nio.file in memory
+  "java.nio.file.Files"                  #{"wasi:filesystem/types" "wasi:filesystem/preopens"}
+  "java.io.FileInputStream"              #{"wasi:filesystem/types" "wasi:filesystem/preopens"}
+  "java.io.FileOutputStream"             #{"wasi:filesystem/types" "wasi:filesystem/preopens"}
+  "java.io.RandomAccessFile"             #{"wasi:filesystem/types" "wasi:filesystem/preopens"}
+  "java.io.File"                         #{"wasi:filesystem/types" "wasi:filesystem/preopens"}
+  ;; randomness (random family)
+  "java.lang.Math#random"                #{"wasi:random/insecure"}
+  "java.util.Random#<init>"              #{"wasi:random/insecure-seed"}
+  "java.security.SecureRandom"           #{"wasi:random/random"}
+  "java.util.UUID#randomUUID"            #{"wasi:random/random"}
+  ;; network (sockets / http families)
+  "java.net.Socket"                      #{"wasi:sockets/network" "wasi:sockets/instance-network" "wasi:sockets/tcp" "wasi:sockets/tcp-create-socket"}
+  "java.net.ServerSocket"                #{"wasi:sockets/network" "wasi:sockets/instance-network" "wasi:sockets/tcp" "wasi:sockets/tcp-create-socket"}
+  "java.net.DatagramSocket"              #{"wasi:sockets/network" "wasi:sockets/instance-network" "wasi:sockets/udp" "wasi:sockets/udp-create-socket"}
+  "java.net.InetAddress#getByName"       #{"wasi:sockets/network" "wasi:sockets/ip-name-lookup"}
+  "java.net.InetAddress#getAllByName"    #{"wasi:sockets/network" "wasi:sockets/ip-name-lookup"}
+  "java.net.http.HttpClient"             #{"wasi:http/types" "wasi:http/outgoing-handler"}
+  "java.net.URL#openConnection"          #{"wasi:http/types" "wasi:http/outgoing-handler"}
+  "java.net.URL#openStream"              #{"wasi:http/types" "wasi:http/outgoing-handler"}
+  ;; threads (extension)
+  "java.lang.Thread#start"               #{"vsx:threads"}
+  ;; the TeaVM runtime's own crossings: the JSO door can call any host function (host extension); the rest need nothing
+  "org.teavm.jso"                        #{"vsx:host"}
+  "java.lang.Math"                       #{}
+  "java.lang.String"                     #{}
+  "java.lang.Throwable"                  #{}
+  "java.lang.Throwable#getStackTrace"    #{}
+  "java.lang.ref.WeakReference"          #{}
+  "java.lang.ref.WeakReference#get"      #{}
+  "org.teavm.runtime.Fiber"              #{}
+  "org.teavm.runtime.heap"               #{}}
+ :findings
+ {"java.lang.ProcessBuilder"  "process spawn: no WASI capability exists for it"
+  "java.lang.Runtime#exec"    "process spawn: no WASI capability exists for it"}}
