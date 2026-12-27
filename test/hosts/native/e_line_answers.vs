@@ -25,6 +25,13 @@
 (def dir (delay (fs/temp-dir (or (System/getenv "TMPDIR") "/tmp") "vs-e-lines")))
 (defn- made [name] (let [d (str @dir "/" name)] (fs/mkdirs d) d))
 (defn- drop-dir! [] (fs/rm-rf @dir))
+(def cache
+  "a cache of this test's own with this machine's C compiler in it, which an install or the first new function makes ready: a line's
+   bound is the line's, not clang's"
+  (delay (let [d (made "cache") x (System/getenv "XDG_CACHE_HOME")]
+           (fs/mkdirs (str d "/vs"))
+           (h/proc-run ["ln" "-s" (str (if (str/blank? x) (str (System/getenv "HOME") "/.cache") x) "/vs/cc-wasm") (str d "/vs/cc-wasm")] {})
+           d)))
 
 (defn- answer
   "`vs -e line` run in directory `cwd` with a cache of this test's own: {:exit :out :raw :err}, :out trimmed; :exit :late after `bound` seconds"
@@ -33,7 +40,7 @@
    (let [top (made "log") out (str top "/out") err (str top "/err")
          id (h/proc-spawn [vs-path "-e" line]
                           {:session true :cwd cwd :in :null :out :file :out-file out :err :file :err-file err
-                           :env {"XDG_CACHE_HOME" (made "cache") "PWD" cwd "VS_E_FORM" nil "VS_E_REST" nil}})
+                           :env {"XDG_CACHE_HOME" @cache "PWD" cwd "VS_E_FORM" nil "VS_E_REST" nil}})
          clock (h/proc-spawn ["sleep" (str bound)] {:session true :in :null :out :null :err :null})
          done (h/proc-wait nil)
          late (= (:id done) clock)]
@@ -176,7 +183,8 @@
    "(do (defprotocol Q (q [x])) (defrecord R [a] Q (q [r] (:a r))) (q (->R 7)))" [0 "7"]
    "(do (defprotocol Q (q [x])) (try (q 1) (catch IllegalArgumentException e (ex-message e))))"
    [0 "No implementation of method: :q of protocol: #'user/Q found for class: java.lang.Long"]
-   ;; a recur to the head of a fn that uses an outer local: compiled, it never ends (docs/semantics.md, 2026-12-25)
+   ;; a recur to the head of a fn that uses an outer local: compiled, it never ends (docs/semantics.md, 2026-12-25).
+   ;; Its row is green on a pair with kernel commit 19984f832cf, and red (:late, stopped after BOUND-S) on one before it
    "(defn c3 [k] (fn [n] (if (= n 0) k (recur (dec n))))) (println ((c3 7) 3))" [0 "7"]
    "(let [k 7 m 2] ((fn [a b] (if (= a 0) [k m b] (recur (dec a) (+ b m)))) 3 0))" [0 "[7 2 6]"]
    "(str (reify Object (toString [_] \"me\")))"                  [0 "me"]
@@ -429,6 +437,36 @@
         (testing line
           (let [a (answer d line)] (is (= answer-is [(:exit a) (:out a) (:err a)]))))))))
 
+;; A DEFINITION IN FRONT CHANGES NOTHING OF WHAT THE REST PRINTS (2026-12-26). A line with a new function is a program of its own
+;; (vs-unit.c), one without is the ready evaluator's: a line for each kind of value, of ending and of stream, asked both ways.
+;; MEASURED before: a string, "a" and :k in a map had their quotes, a class lost its word, "" printed a line, and a uuid ended the
+;; run with "call stack exhausted". An object's address and a form's place in the program are the run's own.
+;; Not in the table: `(declare a)`, `(defmulti a :k)` and `(defprotocol P (a [x]))` as the last form. After a definition they print
+;; the var, as Clojure does for the first two; alone they print nothing, as in the release before.
+(def kinds
+  ["nil" "true" "false" "\"\"" "\"a \\\"q\\\" b\\nc\"" "\\a" "\\newline" "[\\a \"s\" nil]" ":k" ":n/k" "'sym" "'n/sym" "1N" "1.50M" "1/2" "2.0" "1e20" "0.1" "##NaN" "##Inf" "[##NaN -0.0 1e-7]"
+   "String" "(class 1)" "(do (defrecord R [a]) (->R 1))" "(do (deftype T [a]) (T. 1))" "(do (deftype Q [a] Object (toString [_] \"qq\")) (Q. 1))" "(reify Object (toString [_] \"me\"))"
+   "inc" "(fn [x] x)" "#'inc" "(do (def q 5) #'q)" "(def q 5)" "(defn q [] 5)" "(def x)" "(uuid \"00000000-0000-0000-0000-000000000000\")" "(map #'uuid [\"00000000-0000-0000-0000-000000000000\"])"
+   "(atom 1)" "(volatile! 1)" "(delay 1)" "(promise)" "(agent 1)" "(ref 1)" "(reduced 1)" "*ns*" "(find-ns 'user)"
+   "(ex-info \"m\" {:a 1})" "(try (/ 1 0) (catch Exception e e))" "(throw (ex-info \"m\" {:a 1}))" "(throw (Exception. \"z\"))" "(/ 1 0)" "(nth [1 2] 9)" "(assert (= 1 2))"
+   "(map inc [1 2 3])" "(range 200)" "(lazy-seq nil)" "()" "#{1}" "{:a \"b\" :c \\d}" "(first {:a 1})" "(with-meta [1] {:m 1})" "(transient [])" "(sorted-map 3 4 1 2)"
+   "(java.util.Date. 0)" "#inst \"2020-01-01\"" "[#inst \"2020-01-01\"]" "#uuid \"00000000-0000-0000-0000-000000000000\"" "[#uuid \"00000000-0000-0000-0000-000000000000\"]"
+   "(byte-array [1 2])" "(int-array 2)" "(object-array 1)" "(char-array \"ab\")" "(re-pattern \"a.b\")" "(StringBuilder. \"x\")" "(java.util.ArrayList. [1 2])" "(java.util.HashMap. {:a 1})"
+   "(do (set! *print-length* 2) (range 9))" "(binding [*print-length* 2] (range 9))" "(binding [*print-length* 2] (println (range 9)))" "(do (set! *print-level* 1) [[1 [2]]])"
+   "(println \"x\")" "(print \"x\")" "(prn \"x\")" "(println \"\")" "(println \"nil\")" "\"nil\"" "(do (print \"x\") 5)" "(do (println \"x\") \"y\")" "(do (print \"x\\n\\n\") \"y\\n\\n\")" "(with-out-str (println 1))"
+   "(binding [*out* *err*] (println \"e\") 3)" "(do (println \"a\") (/ 1 0))" "(System/exit 3)" "(do (println \"a\") (System/exit 0))" "(println 1) (println 2)" "1 2 3"
+   "(ns foo.bar) *ns*" "(in-ns 'x) *ns*" "(require '[clojure.string :as s]) (s/upper-case \"a\")" "(eval '(+ 1 2))" "(pr-str \"a\\\"b\")" "(comment 1)" "\"é 漢 😀\""])
+
+(deftest a-definition-in-front-changes-nothing
+  (when packed?
+    (let [d (made "kinds")
+          said (fn [line]
+                 (let [a (answer d line)]
+                   [(:exit a) (:raw a) (str/replace (str/replace (:err a) #"^vs: preparing[^\n]*\n" "") #"RUN-TRIP form \d+" "RUN-TRIP")]))
+          own (fn [r] (mapv (fn [s] (if (string? s) (str/replace s #"0x[0-9a-f]+|@[0-9a-f]{5,}" "#") s)) r))]
+      (doseq [line kinds]
+        (is (= (own (said line)) (own (said (str "(defn zz [] 1) " line)))) line)))))
+
 ;; the launcher's rule on every route (vs.c line_print, the released version's text): an answer that is only nil prints nothing, a
 ;; last line that is only nil is left out, and a nil behind text that ended without a newline stays: `anil`
 (deftest a-nil-answer-prints-nothing
@@ -455,7 +493,7 @@
       (testing "a working directory that is gone: the launcher says so before any line is read, as in the release before"
         (let [g (made "gone")
               a (h/proc-run ["sh" "-c" (str "cd '" g "' && rmdir '" g "' && '" vs-path "' -e '(try (slurp \"a.txt\") (catch Exception e :none))'")]
-                            {:out :capture :err :capture :env {"XDG_CACHE_HOME" (made "cache")}})]
+                            {:out :capture :err :capture :env {"XDG_CACHE_HOME" @cache}})]
           (is (= [71 ""] [(:exit a) (str (:out a))]) (pr-str a))
           (is (str/includes? (str (:err a)) "vs: the working directory: No such file or directory") (pr-str a)))))))
 

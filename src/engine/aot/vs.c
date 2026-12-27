@@ -910,6 +910,20 @@ static int e_head_is(const char *f, size_t len, const char *word) {   /* `(word 
   while (i < len && strchr(" \t\r\n,", f[i])) i++;
   return i + w < len && !strncmp(f + i, word, w) && strchr(" \t\r\n,)", f[i + w]);
 }
+/* does the form f[0,n) hold code of its own: a function, or a body that is run again or later */
+static int e_code(const char *f, size_t n) {
+  static const char *const w[] = {"fn", "fn*", "letfn", "loop", "for", "doseq", "dotimes", "while", "reify", "proxy", "delay", "lazy-seq", "lazy-cat", "future", 0};
+  for (size_t i = 0; i < n; i++) {
+    if (f[i] == ';') { while (i < n && f[i] != '\n') i++; }
+    else if (f[i] == '\\') i++;
+    else if (f[i] == '"') { for (i++; i < n && f[i] != '"'; i++) if (f[i] == '\\') i++; }
+    else if (f[i] == '(') {
+      if (i && f[i - 1] == '#') return 1;
+      for (int k = 0; w[k]; k++) if (e_head_is(f + i, n - i, w[k])) return 1;
+    }
+  }
+  return 0;
+}
 /* the line's definitions program in *prog and its rest in *rest (the caller frees both), and each definition's own text in
  * defs[0..*nd), as many as `max`: 1 when the text is leading definitions then at least one other form; 0 otherwise (nothing
  * here is keyed by it) */
@@ -930,6 +944,11 @@ static int e_split(const char *text, char **prog, char **rest, char **defs, int 
                    e_head_is(t + st[d], en[d] - st[d], "def")))
     d++;
   if (d == 0 || d == k) return 0;
+  /* values alone, `(def y 1) (inc y)`: nothing of them would run faster compiled, so the line is the ready evaluator's, as one
+   * without a definition is. MEASURED before (2026-12-26): 0.8 s for the compile of a constant */
+  int code = 0;
+  for (int j = 0; j < d; j++) code |= !e_head_is(t + st[j], en[j] - st[j], "def") || e_code(t + st[j], en[j] - st[j]);
+  if (!code) return 0;
   for (int j = d; j < k; j++)   /* a definition after the rest: its order with the rest's effects is the line's own */
     if (e_head_is(t + st[j], en[j] - st[j], "defn") || e_head_is(t + st[j], en[j] - st[j], "defn-") ||
         e_head_is(t + st[j], en[j] - st[j], "def") || e_head_is(t + st[j], en[j] - st[j], "ns"))
@@ -2032,7 +2051,10 @@ static int unit_answer(int argc, char **argv, char *const *defs, int nd, const c
   for (char **e = environ; *e; e++) {
     int ok = strncmp(*e, "VS_", 3) != 0 && strncmp(*e, "VALUESCRIPT_", 12) != 0;
     for (int k = 0; known[k] && !ok; k++) ok = !strncmp(*e, known[k], strlen(known[k]));
-    if (!ok && strncmp(*e, "VS_E_TIER", 9) != 0) return -1;
+    if (!ok && strncmp(*e, "VS_E_TIER", 9) != 0) {
+      snprintf(LINE_WHY, sizeof LINE_WHY, "%.*s is set, and the ready program is made without it", (int) strcspn(*e, "="), *e);
+      return -1;
+    }
   }
   if (!unit_where(&u, self_aot)) return -1;
   setenv("VSROOT", ROOT, 1);

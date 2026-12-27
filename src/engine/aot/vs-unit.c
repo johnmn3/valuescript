@@ -743,15 +743,21 @@ static int32_t lookup_import(vs_inst *I, int32_t name) { (void) I; return lookup
  * clo-invoke<k>). A function value of code 0 is a core function by name: its Var when something redefined it, else the builder's
  * function (fn-fi: its index, and in the high byte how it takes its arguments — 64 and over, the rest in a list). */
 static vs_ref CHAIN[4], SERVED[4];
-static int32_t call_name(int k, int32_t name, const int32_t *x) {
+/* a Var may hold the core function of its own name (the evaluator gives a line such Vars: `uuid`'s value is the name uuid). Then
+ * the Var's value is called through these chains again, and by its name found the Var again, without end (2026-12-26: a line
+ * with a definition and `#uuid "…"` ended in "call stack exhausted"). VIA is the name whose Var is being called: met at once,
+ * as the very next call of a chain, it is that case, and the builder's function is meant. */
+static __thread int32_t VIA;
+static int32_t call_name(int k, int32_t name, const int32_t *x, int32_t via) {
   int32_t a[5] = {0};
   int n = 0;
   const vs_ref *r = FN(HD.f[F_VAR]);
-  int32_t var = ((int32_t (*)(vs_inst *, int32_t)) r->fn)(r->inst, name);
+  int32_t var = name == via ? 0 : ((int32_t (*)(vs_inst *, int32_t)) r->fn)(r->inst, name);
   if (var) {
     r = FN(HD.f[F_APPLY0 + k]);
     a[n++] = var;
     for (int i = 0; i < k; i++) a[n++] = x[i];
+    VIA = name;
   } else {
     int32_t *cell = (int32_t *) (BI->mem + HD.root), old = *cell;
     r = FN(HD.f[F_FNFI]);
@@ -770,32 +776,38 @@ static int32_t call_name(int k, int32_t name, const int32_t *x) {
     }
     r = FN(fi & 0xffffff);
   }
+  int32_t v;
   switch (n) {
-    case 0: return ((int32_t (*)(vs_inst *)) r->fn)(r->inst);
-    case 1: return ((int32_t (*)(vs_inst *, int32_t)) r->fn)(r->inst, a[0]);
-    case 2: return ((int32_t (*)(vs_inst *, int32_t, int32_t)) r->fn)(r->inst, a[0], a[1]);
-    case 3: return ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t)) r->fn)(r->inst, a[0], a[1], a[2]);
-    default: return ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t, int32_t)) r->fn)(r->inst, a[0], a[1], a[2], a[3]);
+    case 0: v = ((int32_t (*)(vs_inst *)) r->fn)(r->inst); break;
+    case 1: v = ((int32_t (*)(vs_inst *, int32_t)) r->fn)(r->inst, a[0]); break;
+    case 2: v = ((int32_t (*)(vs_inst *, int32_t, int32_t)) r->fn)(r->inst, a[0], a[1]); break;
+    case 3: v = ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t)) r->fn)(r->inst, a[0], a[1], a[2]); break;
+    default: v = ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t, int32_t)) r->fn)(r->inst, a[0], a[1], a[2], a[3]);
   }
+  if (var) VIA = 0;   /* its value was no function: nobody has taken it */
+  return v;
 }
+static int32_t via(void) { int32_t v = VIA; VIA = 0; return v; }
 static int32_t serve0(vs_inst *I, int32_t c, int32_t b) {
+  int32_t w = via();
   (void) I;
-  return c ? ((int32_t (*)(vs_inst *, int32_t, int32_t)) CHAIN[0].fn)(CHAIN[0].inst, c, b) : call_name(0, b, 0);
+  return c ? ((int32_t (*)(vs_inst *, int32_t, int32_t)) CHAIN[0].fn)(CHAIN[0].inst, c, b) : call_name(0, b, 0, w);
 }
 static int32_t serve1(vs_inst *I, int32_t c, int32_t b, int32_t x) {
+  int32_t w = via();
   (void) I;
-  return c ? ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t)) CHAIN[1].fn)(CHAIN[1].inst, c, b, x) : call_name(1, b, &x);
+  return c ? ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t)) CHAIN[1].fn)(CHAIN[1].inst, c, b, x) : call_name(1, b, &x, w);
 }
 static int32_t serve2(vs_inst *I, int32_t c, int32_t b, int32_t x, int32_t y) {
-  int32_t a[] = {x, y};
+  int32_t a[] = {x, y}, w = via();
   (void) I;
-  return c ? ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t, int32_t)) CHAIN[2].fn)(CHAIN[2].inst, c, b, x, y) : call_name(2, b, a);
+  return c ? ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t, int32_t)) CHAIN[2].fn)(CHAIN[2].inst, c, b, x, y) : call_name(2, b, a, w);
 }
 static int32_t serve3(vs_inst *I, int32_t c, int32_t b, int32_t x, int32_t y, int32_t z) {
-  int32_t a[] = {x, y, z};
+  int32_t a[] = {x, y, z}, w = via();
   (void) I;
   return c ? ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t, int32_t, int32_t)) CHAIN[3].fn)(CHAIN[3].inst, c, b, x, y, z)
-           : call_name(3, b, a);
+           : call_name(3, b, a, w);
 }
 static void serve_names(void) {
   void *f[4] = {(void *) serve0, (void *) serve1, (void *) serve2, (void *) serve3};
@@ -1336,6 +1348,26 @@ static void unit_check(const char *unit) {
   span_t why = *log ? read_whole(log) : s;
   not_here("the unit %s is refused: %.*s", unit, why.b ? (int) strcspn((const char *) why.b, "\n") : 0, why.b ? (const char *) why.b : "");
 }
+/* THE LINE'S VALUE IS PRINTED AS EVERY OTHER `vs -e` PRINTS IT, by scripts/eval-render.vs around the program's last form, as
+ * vs.main.read eval-source puts it around a line's, and the run ends there, as toolchain/eval-any.vs ends its own: a nil is
+ * printed like any value (the launcher drops a last line `nil`, vs.c line_print), and the program's driver adds none. MEASURED before (2026-12-26): the program's own driver printed it, so
+ * `(defn f [] "a b") (f)` answered "a b" in quotes and {:a "b"} with them, where the release before wrote a b and {:a b} */
+static span_t entry_source(const char *root) {
+  static const char last[] = "\n(vs.repl.line/run!";
+  char p[PATH_MAX];
+  snprintf(p, sizeof p, "%s/toolchain/eval-unit.vs", root);
+  span_t src = read_whole(p), rend;
+  snprintf(p, sizeof p, "%s/scripts/eval-render.vs", root);
+  rend = read_whole(p);
+  char *at = src.b ? strstr((char *) src.b, last) : 0;
+  if (!at || strstr(at + 1, last)) not_here("no toolchain/eval-unit.vs, or not one last (vs.repl.line/run! …) in it");
+  if (!rend.b) not_here("no scripts/eval-render.vs");
+  size_t head = (size_t) (++at - (char *) src.b), n = src.n + rend.n + 256;
+  char *t = need(malloc(n));
+  int k = snprintf(t, n, "%.*s(let [vs--eval-v %s\n] (println (\n%s\n vs--eval-v)) (System/exit 0))\n", (int) head, (const char *) src.b, at, (const char *) rend.b);
+  if (k < 0 || (size_t) k >= n) not_here("the entry's source is longer than its room");
+  return (span_t) {(const uint8_t *) t, (size_t) k};
+}
 static int pack_main(int argc, char **argv) {
   if (argc != 4 && argc != 5) return 64;
   const char *root = argv[2], *out = argv[3], *stream = argc == 5 ? argv[4] : 0;
@@ -1364,12 +1396,11 @@ static int pack_main(int argc, char **argv) {
   if (!sh.b || !write_whole(p, sh.b, sh.n)) not_here("no shapes in %s", stream);
   snprintf(p, sizeof p, "%s/shapes.vs", out);
   write_whole(p, sh.b, sh.n);
-  snprintf(p, sizeof p, "%s/toolchain/eval-unit.vs", root);
-  span_t src = read_whole(p);
+  span_t src = entry_source(root);
   snprintf(p, sizeof p, "%s/entry", work);
   make_dirs(p);
   snprintf(p, sizeof p, "%s/entry/e.vs", work);
-  if (!src.b || !write_whole(p, src.b, src.n)) not_here("no toolchain/eval-unit.vs");
+  if (!write_whole(p, src.b, src.n)) not_here("cannot write %s", p);
   snprintf(d1, sizeof d1, "%s/entry::/", work);
   snprintf(d2, sizeof d2, "%s::/vs1", wd);
   snprintf(d3, sizeof d3, "%s/lib::/vs1-lib", work);
@@ -1417,12 +1448,18 @@ static int pack_main(int argc, char **argv) {
     }
     printf("vs-unit: %s: %u definitions, %u names\n", to, u.ndef, u.nleaf);
   }
-  /* what it is of: the builder, the evaluator's sources (the stream's namespaces) */
+  /* what it is of: the builder, the program every line shares and its printer, the evaluator's sources (the stream's namespaces) */
   buf of = {0};
   char l[PATH_MAX + 80];
   snprintf(p, sizeof p, "%s/valuescript.wasm", wd);
   if (!sha_file(p, hex)) not_here("no %s", p);
   put(&of, l, (size_t) snprintf(l, sizeof l, "%s src/vs/kernel/wasm/valuescript.wasm\n", hex));
+  for (int k = 0; k < 2; k++) {
+    const char *rel = k ? "scripts/eval-render.vs" : "toolchain/eval-unit.vs";
+    snprintf(p, sizeof p, "%s/%s", root, rel);
+    if (!sha_file(p, hex)) not_here("no %s", p);
+    put(&of, l, (size_t) snprintf(l, sizeof l, "%s %s\n", hex, rel));
+  }
   snprintf(p, sizeof p, "%s/namespaces", stream);
   span_t ns = read_whole(p);
   buf nt = {0};
@@ -1512,6 +1549,55 @@ static int class_here(const char *c, size_t n) {
   snprintf(p, sizeof p, "%s%s", D_ROOT, rel);
   return access(p, F_OK) != 0;
 }
+/* a file <dir>/<rel>.{vs,clj,cljc,cljs} */
+static int lib_in(const char *dir, const char *rel) {
+  static const char *const ext[] = {"vs", "clj", "cljc", "cljs", 0};
+  char p[2 * PATH_MAX];
+  for (int k = 0; ext[k]; k++) {
+    snprintf(p, sizeof p, "%s/%s.%s", dir, rel, ext[k]);
+    if (access(p, F_OK) == 0) return 1;
+  }
+  return 0;
+}
+static int lib_below(const char *dir, const char *sub, const char *rel) {   /* the same in each <dir>/<any><sub> */
+  DIR *d = opendir(dir);
+  int y = 0;
+  char p[PATH_MAX];
+  for (struct dirent *e; d && !y && (e = readdir(d));)
+    if (e->d_name[0] != '.' && (size_t) snprintf(p, sizeof p, "%s/%s%s", dir, e->d_name, sub) < sizeof p) y = lib_in(p, rel);
+  if (d) closedir(d);
+  return y;
+}
+/* a name with dots in it that nobody has a source for: a symbol that is data, a class of the line's own, a library that is nowhere
+ * (a require of it throws as it runs, in the compiled program too: analyzer.vs ns-op-unlocated). The roots are vs.main.compose
+ * lib-roots*'s; where they cannot be told from here (a project's deps.edn, a namespace of ours) it is not taken. Asked at every
+ * line, so a library that comes to be is seen. MEASURED before (2026-12-26): `(defn f [] (require '[no-such.lib :as n]))` and
+ * `(defn f [] 'a.b)` were compiled as whole programs */
+static int nobody_has(const char *c, size_t n) {
+  static const char *const ours[] = {"eve.", "vs.", "clojure.", "cljs.", "cohost.", 0};
+  char rel[512], p[PATH_MAX];
+  const char *cwd = getenv("PWD");
+  struct stat a, b;
+  if (n >= sizeof rel || !cwd || !*cwd) return 0;
+  for (int k = 0; ours[k]; k++) if (n >= strlen(ours[k]) && !memcmp(c, ours[k], strlen(ours[k]))) return 0;
+  for (size_t i = 0; i < n; i++) rel[i] = c[i] == '.' ? '/' : c[i] == '-' ? '_' : c[i];
+  rel[n] = 0;
+  if (stat(cwd, &a) != 0) return 0;
+  snprintf(p, sizeof p, "%s/deps.edn", cwd);
+  if (access(p, F_OK) == 0 && !(stat(D_ROOT, &b) == 0 && a.st_dev == b.st_dev && a.st_ino == b.st_ino)) return 0;
+  if (lib_in(cwd, rel)) return 0;
+  snprintf(p, sizeof p, "%s/src", cwd);
+  if (lib_in(p, rel)) return 0;
+  snprintf(p, sizeof p, "%s/src", D_ROOT);
+  if (lib_in(p, rel)) return 0;
+  snprintf(p, sizeof p, "%s/vendor/cljs", D_ROOT);
+  if (lib_below(p, "", rel)) return 0;
+  snprintf(p, sizeof p, "%s", D_ROOT);
+  char *up = strrchr(p, '/');
+  if (!up || strlen(p) + 8 > sizeof p) return 0;
+  strcpy(up, "/libs");
+  return !lib_below(p, "/src", rel);
+}
 /* A DEFINITION THIS DOES NOT TAKE: one that starts threads (the program's own runtime carries the mesh, this one thread
  * does not), and one that names a library the front would compose into the program (a dotted namespace, `js/`, or a class
  * file the evaluator does not carry). REFUSED: which, for the line the user reads before the wait */
@@ -1552,7 +1638,8 @@ static int takes(const def *d) {
       continue;
     }
     if (dot || shrt) {
-      int ok = java || shrt ? class_here(d->text + i, cn) : 0;
+      int lang = cn > 13 && !memcmp(d->text + i, "clojure.lang.", 13);
+      int ok = java || shrt || lang ? class_here(d->text + i, cn) : !slash && nobody_has(d->text + i, cn);
       for (int k = 0; own[k]; k++) if (slash && strlen(own[k]) == e - i + 1 && !memcmp(own[k], d->text + i, e - i + 1)) ok = 1;
       if (!ok) return refuse(d, "names", d->text + i, e - i);
     }
@@ -1779,7 +1866,13 @@ static int line_main(int argc, char **argv) {
       char *av[] = {(char *) aot, "--cc-ready", 0};
       if (finish(start(av, 0, 0)) != 0) {   /* VS_UNIT_FD: the user's stderr; this process's is kept to the end */
         const char *fd = getenv("VS_UNIT_FD");
-        dprintf(fd && *fd ? atoi(fd) : 2, "vs: preparing the C compiler, once on this machine; a new function then compiles in under a second\n");
+        char boot[PATH_MAX + 16];
+        snprintf(boot, sizeof boot, "%.*s/cc-wasm-boot", (int) (strrchr(aot, '/') - aot), aot);
+        char *bv[] = {boot, "--ready", 0};
+        int how = access(boot, X_OK) == 0 ? finish(start(bv, 0, 0)) : 1;   /* its exits: 1 a download, 3 clang compiled here, 4 neither */
+        if (how == 4) not_here("the C compiler runs on wasmtime, and there is none on PATH");
+        dprintf(fd && *fd ? atoi(fd) : 2, "vs: preparing the C compiler, once on this machine (%s); a new function then takes about a second\n",
+                how == 3 ? "it is compiled here: a minute or more" : "one download");
       }
     }
     char *av[] = {(char *) aot, "--build", P->wasm, 0};

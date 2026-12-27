@@ -54,8 +54,18 @@
         (is (= "6765" (says "(defn fib [n] (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2))))) (fib 20)"))))
       ;; the link wrote a name that is on no list as an address of the packing process (vs-unit.c write_streams, 2026-12-25)
       (testing "a value nothing names again"
-        (is (= "7" (says "(def nobody-names-it 41) 7")))
-        (is (= "[41 2]" (says "(def nobody-names-it 41) (def b 2) [@(resolve 'nobody-names-it) b]"))))
+        (is (= "7" (says "(def nobody-names-it 41) (defn seven [] 7) (seven)")))
+        (is (= "[41 2 7]" (says "(def nobody-names-it 41) (def b 2) (defn seven [] 7) [@(resolve 'nobody-names-it) b (seven)]"))))
+      ;; the line's answer is printed by the printer of every `vs -e` (scripts/eval-render.vs); the program's own driver gave a b
+      ;; its quotes and a class without its word (2026-12-26)
+      (testing "an answer is printed as without a definition"
+        (is (= "a b" (says "(defn text [] \"a b\") (text)")))
+        (is (= "[class java.lang.String {:a b} nil]" (says "(defn text [] \"b\") [(class (text)) {:a (text)} nil]")))
+        (is (= "" (says "(defn none [] nil) (none)")))
+        (is (= "3" (says "(defn say [n] (println n)) (say 3)"))))
+      (testing "values alone need no compile: the ready evaluator's line, as one without a definition"
+        (is (= "1 2\n2" (says "(def y 1) (do (add-watch #'y :k (fn [_ _ a b] (println a b))) (alter-var-root #'y inc))")))
+        (is (= "[1 (2 3)]" (says "(def y 1) (def z (map inc [y 2])) [y z]"))))
       (testing "one that calls another new function"
         (is (= "25" (says "(defn sq [x] (* x x)) (defn sum-sq [a b] (+ (sq a) (sq b))) (sum-sq 3 4)"))))
       (testing "the same name with a different body: never the old one's answer"
@@ -85,6 +95,20 @@
              ["(defn at [] (pos? (.getTime (java.util.Date.)))) (at)" "true"]
              ["(defn made [] (count (str (java.util.UUID/randomUUID)))) (made)" "36"]]]
       (is (= answer (says line)) line))))
+
+;; A name with dots in it is not a library because of its dots. Each of these was compiled as a whole program, which takes minutes
+;; (2026-12-26): a symbol that is data, a class the evaluator carries, a library nobody has.
+(deftest a-definition-may-hold-a-name-with-dots
+  (if-not packed?
+    (is true "no engine pack in this tree: nothing to run")
+    (doseq [[line answer]
+            [["(defn f [] 'a.b) (f)" "a.b"]
+             ["(defn f [x] (try (throw (ex-info \"m\" {:x x})) (catch clojure.lang.ExceptionInfo e (:x (ex-data e))))) (f 4)" "4"]
+             ["(defn f [] (require '[no-such.lib :as n])) (try (f) (catch java.io.FileNotFoundException e (.getMessage e)))"
+              "Could not locate no_such/lib__init.class, no_such/lib.clj or no_such/lib.cljc on classpath."]]]
+      (let [a (answer line)]
+        (is (= [0 answer] [(:exit a) (:out a)]) line)
+        (is (not (str/includes? (:err a) "compiling this line")) line)))))
 
 ;; What the compiler writes for these is not the definition's own code but calls into the ready program beside it (its rows for a
 ;; read by a number, a method kept by name, a count of bits), its memory, its globals and its atomics: the seam between a unit
