@@ -9,8 +9,9 @@ analysis is on (no `VS_TYPES`), and the only `VS_*` switch is `VS_CLJ_ROOTS`, th
 | `main` 958fa00a9e2 with its own engine pack, before any change | **no page**: vs ended by itself after 3,169,979 ms | `before-main.log.txt` |
 | our branch's work in progress as a pack would carry it (b194850 upon 958fa00a9e2, not pushed) | **no page**: vs ended by itself after 2,015,139 ms | `after-1.log.txt` |
 | our branch's work in progress, later the same evening (dca55eb29 upon 958fa00a9e2, not pushed) | **662,598 ms**, HTTP 200 | `after-2.log.txt` |
+| the same with the plan step and the records writer changed (3ecb5486b, not pushed) | **555,508 ms**, HTTP 200 | `after-3.log.txt` |
 | JVM, three runs | 4,962 / 4,816 / 4,736 ms | `jvm.log.txt` |
-| JVM, right after that run | 4,912 ms | `jvm.log.txt` |
+| JVM, right after dca55eb29's run and right after 3ecb5486b's | 4,912 / 4,999 ms | `jvm.log.txt` |
 
 `main` stops with `Unable to resolve symbol: enumeration-seq in this context`, in ring.util.response.
 
@@ -30,6 +31,11 @@ The later small programs, first launch (`small-programs.log.txt`): two lines 15,
 before, 34,030 ms after; instaparse 359,788 ms before, 212,704 and 210,494 ms after. The bar for a step is half, so
 instaparse is not met. Known wrong in `um1-a`: `url-encode` of a non-ASCII character prints 16 digits a byte, and a
 multipart upload throws.
+
+At 3ecb5486b the pages are equal again; the C compiler came from the local folder again, and a sampler (`samp.py.txt`)
+read the process list four times a second. The launch writes its own step times: the compile session takes 296,497 ms of
+the 555,508. Instaparse 128,581 ms, ring.util.response 29,706 ms, two lines 15,101 ms. Neither usermanager nor
+instaparse is halved against dca55eb29.
 
 What was not clean in the `main` run: other light file checks ran on the machine during its first half hour, and its timer
 script was replaced by a second one before the first one's 3,000 s limit. vs itself was not restarted.

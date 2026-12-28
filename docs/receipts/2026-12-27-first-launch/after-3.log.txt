@@ -1,0 +1,82 @@
+label after-3
+started 2026-12-27 11:22:40 PM ET
+vs tree 3ecb5486bd1ea9d99c311d32831ac5125b4ee18b
+changed files 0
+machine 4 cores, 8060 MB, load 0.87 1.71 2.09
+stand-in: the ready-made C compiler comes from a folder on this machine, its download time is not real (cc-guard)
+a sampler reads the process list 4 times a second (procs, procs.t)
+command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=<box> SSL_CERT_FILE=<box> PORT=8171 VS_CLJ_ROOTS=<40 library folders> <tree>/bin/vs run um_run.vs
+TIME TO FIRST PAGE: 555508 ms, HTTP 200
+first page equal to the JVM's
+answer codes equal
+page list equal
+page form equal
+page save equal
+page list2 equal
+programs killed for memory: 0
+--- vs's own output
+5 ms | vs: no records release is installed yet; `vs hydrate` installs the one this tree pins (fetch + verify, no compile)
+6 ms | vs: preparing this install (once per install or upgrade; nothing is compiled)
+11 ms | vs:   1/1 C compiler ... beside the program's start
+76 ms | vs: the front is this engine pack's own (/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/prebuilt/front)
+16295 ms | vs: compiling 9 Java classes this program names (once): org.apache.commons.codec.binary.Base32, org.apache.commons.codec.binary.Base64, org.apache.commons.codec.binary.Hex, org.apache.commons.fileupload2.core.AbstractFileUpload, org.apache.commons.fileupload2.core.FileItemInput, org.apach
+555010 ms | Starting up on port 8171
+555044 ms | Created database and addressbook table!
+555071 ms | Populated database with initial data!
+555091 ms | cohost.ring: listening on 127.0.0.1:8171
+
+steps (ms since 1970, written by the launch itself)
+1798431763176 front started
+1798431810752 seat
+1798431819621 stream chosen
+1798431820858 composed
+1798431823875 files laid out, records read
+1798431865330 plan
+1798431865523 session's input written
+1798432162020 session
+1798432170391 session's answers read
+1798432219395 records written
+1798432222957 records stamped
+1798432234882 records read again
+1798432242566 library store
+1798432290208 objects and run list
+1798432303395 plan kept
+
+processes (first seen, last seen, cpu, memory), those over 1 s of cpu
+       14    556241 ms  cpu  165.63 s  mem  1641 MB  8311 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/out/vs-load --host --inhe
+       15      8347 ms  cpu    2.67 s  mem     1 MB  8320 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/out/cc-wasm-boot --prepar
+     3793      5304 ms  cpu    1.65 s  mem     1 MB  8481 gzip -dc /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/home/.cache/vs/cc-wasm/l
+    17668     18927 ms  cpu    3.97 s  mem   183 MB  9025 javac -nowarn -encoding UTF-8 -d /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/
+    19178     31587 ms  cpu   35.34 s  mem  1085 MB  9075 java -Xmx3g -Xss512m -Dsister.listed=/tmp/claude-0/s/034846819771/scratchpad/bench/runs/afte
+    31839     39907 ms  cpu    7.93 s  mem   238 MB  9481 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/prebuilt/seat/wasi-sdk-c-
+    31839     49245 ms  cpu   17.09 s  mem   317 MB  9482 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/prebuilt/seat/wasi-sdk-c-
+    31839     49245 ms  cpu   13.24 s  mem   313 MB  9483 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/prebuilt/seat/wasi-sdk-c-
+    31839     49245 ms  cpu   11.34 s  mem   260 MB  9484 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/prebuilt/seat/wasi-sdk-c-
+   105014    398755 ms  cpu  171.20 s  mem  1535 MB  11214 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/out/vs-embed-native --ex
+   481775    528984 ms  cpu    1.50 s  mem    10 MB  7161 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/out/vs-aot --records /tmp
+   481775    489842 ms  cpu    8.01 s  mem    73 MB  7166 /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/home/.cache/vs/aot/.toolchain/mod
+   481775    491355 ms  cpu    9.53 s  mem    74 MB  7167 /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/home/.cache/vs/aot/.toolchain/mod
+   481775    492113 ms  cpu   10.24 s  mem    74 MB  7168 /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/home/.cache/vs/aot/.toolchain/mod
+   481775    492113 ms  cpu    9.38 s  mem    74 MB  7169 /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/home/.cache/vs/aot/.toolchain/mod
+   493631    494640 ms  cpu    1.06 s  mem   134 MB  7400 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   493631    494640 ms  cpu    1.05 s  mem   129 MB  7403 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   496659    497670 ms  cpu    1.17 s  mem   137 MB  7557 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   497164    498176 ms  cpu    1.10 s  mem   130 MB  7583 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   497923    498940 ms  cpu    1.11 s  mem   129 MB  7619 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   498429    499445 ms  cpu    1.10 s  mem   133 MB  7654 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   502983    503999 ms  cpu    1.06 s  mem   128 MB  7888 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   507025    508033 ms  cpu    1.17 s  mem   135 MB  8100 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   509547    510556 ms  cpu    1.01 s  mem   137 MB  8241 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   510808    511817 ms  cpu    1.12 s  mem   150 MB  8292 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   514088    515097 ms  cpu    1.04 s  mem   141 MB  8463 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   515853    516862 ms  cpu    1.02 s  mem   135 MB  8553 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   516106    517115 ms  cpu    1.12 s  mem   136 MB  8564 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   518125    519386 ms  cpu    1.23 s  mem   135 MB  8674 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   519134    520394 ms  cpu    1.40 s  mem   134 MB  8713 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   519638    520899 ms  cpu    1.23 s  mem   135 MB  8739 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   520646    522417 ms  cpu    1.78 s  mem   141 MB  8785 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   521152    522669 ms  cpu    1.54 s  mem   138 MB  8800 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   522922    524185 ms  cpu    1.39 s  mem   137 MB  8881 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   526965    527974 ms  cpu    1.04 s  mem   133 MB  9088 wasmtime run --allow-precompiled -W max-wasm-stack=8388608 --dir /::/
+   542357    556241 ms  cpu   13.82 s  mem   777 MB  9439 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/out/vs-embed-native mesh 
+   555231    556241 ms  cpu    1.26 s  mem   318 MB  9704 /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/out/vs-embed-native mesh 

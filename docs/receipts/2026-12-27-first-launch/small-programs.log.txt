@@ -106,3 +106,18 @@ programs killed for memory: 0
 262168 ms | random base32 16
 262170 ms | no multipart {}
 262174 ms | upload THROWN clojure.lang.PersistentArrayMap String is empty
+== inst-c1
+label inst-c1, started 11:18:54 PM ET (1798431534), tree 3ecb5486bd1ea9d99c311d32831ac5125b4ee18b + 0 changed, load 2.39 2.13 2.28
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run inst1.vs
+launch 1: exit 0 after 128581 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+launch 2: exit 0 after 394 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+== ring-c1
+label ring-c1, started 11:21:25 PM ET (1798431685), tree 3ecb5486bd1ea9d99c311d32831ac5125b4ee18b + 0 changed, load 1.65 2.00 2.21
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs
+launch 1: exit 0 after 29706 ms, printed: ring 200 c
+launch 2: exit 0 after 70 ms, printed: ring 200 c
+== tiny-c1
+label tiny-c1, started 11:22:00 PM ET, tree 3ecb5486bd1ea9d99c311d32831ac5125b4ee18b, load 1.33 1.89 2.16
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run tiny.vs
+launch 1: exit 0 after 15101 ms, printed: tiny 3
+launch 2: exit 0 after 57 ms, printed: tiny 3
