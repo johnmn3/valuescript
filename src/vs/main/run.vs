@@ -77,6 +77,17 @@
   [p]
   (ses/run-installs p))
 
+;; THE STEPS of a first launch and when each ended: <rd>/steps, a line `<ms since 1970> <step>`. MEASURED before (2026-12-28, a
+;; first launch of 662,598 ms): told from the times of the files it left, 96 s of it stood between two steps nobody could name
+(def ^:private steps-ended (atom []))
+
+(defn- step!
+  "the step `nm` of this launch ends now; said in the tree rd once there is one (rd nil: not yet)"
+  [rd nm]
+  (swap! steps-ended conj (str (System/currentTimeMillis) " " nm "\n"))
+  (when rd (fs/write-file (str rd "/steps") (str/join @steps-ended)))
+  nil)
+
 (defn- inc-session!
   "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out"
   [ctx img work words stream]
@@ -169,20 +180,22 @@
         stand? (into #{} (concat (when stream [0]) (map at stand)))
         text-of (fn [l] (or (fs/read-text (str lay "/" l)) ""))
         loaded (filter (fn [f] (contains? changed (:logical f))) part)
-        used (when ix (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
+        ;; each loaded file is read once, and each of its words asked once what it may name
+        reads (into {} (when ix (map (fn [f] [(:logical f) (plan/said (text-of (:logical f)))]) loaded)))
+        ix (when ix (plan/knowing ix (vals reads)))
+        used (when ix (mapcat (fn [f] (plan/names-in ix (get reads (:logical f)))) loaded))
         need (when (seq stand) (plan/needs ix (fn [i] (text-of (:logical (nth part (dec i))))) (set (map (fn [f] (get at (:logical f))) loaded)) used))
         r (when ix
             (if (= more :all)
               (plan/everything ix)
               (let [runs (keep (fn [f] (let [l (:logical f)]
-                                         (when-let [t (plan/macro-text (text-of l) (filter (fn [d] (= (:part d) (get at l))) (:defs ix)))] [(:nsf f) t])))
+                                         (when-let [t (plan/macro-text (get reads l) (filter (fn [d] (= (:part d) (get at l))) (:defs ix)))] [(:nsf f) t])))
                                loaded)
-                    said (plan/look-ups-listed (map second runs) (map (fn [f] [(:nsf f) (text-of (:logical f))]) loaded))]
+                    said (plan/look-ups-listed (map second runs) (map (fn [f] [(:nsf f) (get reads (:logical f))]) loaded))]
                 (plan/reach ix (into (into (vec more) used) (:names need))
                             (-> (vec more)
-                                (into (mapcat (fn [[nsf t]] (plan/names-in ix nsf t)) runs))
-                                (into (:names said))
-                                (into (mapcat (fn [[nsf t]] (plan/names-in ix nsf t)) (:runs said))))
+                                (into (plan/names-in-parts ix (concat runs (:runs said))))
+                                (into (:names said)))
                             classes (fn [d] (= 0 (:part d))) (boolean said)))))
         given (when ix (plan/install-parts rd rec ix r stand? stream))]
     {:stream (when stream (get given 0 (records/install-bundle [])))
@@ -257,7 +270,9 @@
             ;; `E 25 … clo-a92dc7ba3a65ee5f` at javax/crypto/Cipher's load and the harvest was refused; the same
             ;; stream under `lazy macros library` with the emit answered none
             {:keys [stream mapping reqs insts]} (ses/run-requests steps)
+            _ (step! rd "session's input written")
             r (inc-session! ctx img w (into ["lazy" "macros" "library"] ovf) stream)
+            _ (step! rd "session")
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
             bad? (or missing (seq (ses/e-rows (vec (apply concat rows)))))
             ;; a session given only what is reached is believed when nothing it made names a definition it was not told of
@@ -265,6 +280,7 @@
                     (if bad?
                       :all
                       (seq (lacks (records/names-made (str w "/p.rec") (apply concat rows) (map (fn [m] (parse-long (.slice m 0 (.indexOf m "=")))) mapping))))))]
+       (step! rd "session's answers read")
        (if again
         {:more again}
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
@@ -280,6 +296,7 @@
                                                         (cond-> (into (conj mapping (str "--minter=" key) (str "--made=" rd "/made") "--load") (map (fn [i] (str "--inst=" i)) insts))
                                                           (seq ovf) (conj "--overflow=throw"))
                                                         nil))
+                    _ (step! rd "records written")
                     lost (lost-lines report)
                     gone (filterv (fn [l] (str/starts-with? l "RECORDS-LOST ")) (str/split-lines report))
                     loaded (set (keep (fn [[op f]] (when (= op :file) f)) steps))
@@ -299,6 +316,7 @@
                  (fs/unlink (str rd "/plan.aside"))
                  (if stamp! (stamp! (made-names rd)) (with-out-str (records/stamps lay rec)))
                  (fs/unlink (str rd "/harvest.refused"))
+                 (step! rd "records stamped")
                  (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
                           (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
                           (fs/rename w dumped))
@@ -316,7 +334,8 @@
    render-page compiled to other code, a call's rest arguments not packed, and the session said nothing"
   [ctx img key lay rec steps-of eve whole? stamp!]
   (loop [more []]
-    (let [r (inc-harvest! ctx img key lay rec (steps-of more) eve whole? stamp!) m (when (map? r) (:more r))]
+    (let [given (steps-of more) _ (step! (fs/dirname rec) "plan")
+          r (inc-harvest! ctx img key lay rec given eve whole? stamp!) m (when (map? r) (:more r))]
       (if m (recur (if (or (= m :all) (every? (set more) m)) :all (into more m))) r))))
 
 (def ^:private silent-heads
@@ -811,7 +830,8 @@
    while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
    2 passed."
   [ctx file workers args capture]
-  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
+  (let [_ (step! nil "front started") ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
+        _ (step! nil "seat")
         img (b/session-image ctx)
         abs (fs/abs-file (:pwd ctx) file)
         ;; each input's signature from before its text is read: one edited meanwhile is seen by the next launch
@@ -823,9 +843,11 @@
         ;; a two-line program requiring one library): composed without it, the chain held 165 libraries — the Java
         ;; prelude and clojure.lang the stream serves — and the harvest session compiled them all, 28 min, unfinished
         ctx (if (and img (str/ends-with? abs ".vs") (fs/file? abs)) (b/served-ctx ctx abs) ctx)
+        _ (step! nil "stream chosen")
         cm (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
                       (fs/file? (b/path ctx img)) (fs/file? abs))
              (b/compose ctx abs false))
+        _ (step! nil "composed")
         eve (stream-bundle ctx)]
     ;; no prelude, or one of libraries alone (and the stream's shapes): :lib-pieces, empty when no library is left
     (when (and cm (or (nil? (:pre cm)) (some? (:lib-pieces cm))))
@@ -891,6 +913,7 @@
             p0 (when-not unfit? (part))
             h0 (when p0 (held))
             changed (when p0 (changed-files units p0 h0 (none)))
+            _ (step! rd "files laid out, records read")
             ;; a program its records did not hold after a harvest of these very texts is not harvested for it again
             texts (delay (ses/sha (str/join "\n" (map (fn [u] (ses/sha (:text u))) units))))
             partial (str rd "/partial")
@@ -950,8 +973,10 @@
             start! (fn [p h]
                      (when (and core (empty? (:missing h)) (not (fs/file? (str rd "/harvest.unplaced"))))
                        (when-let [how (start-list! ctx rd rec core (map (fn [u] (get (:units h) (:logical u))) units))]
+                         (step! rd "objects and run list")
                          (keep-plan! p h)
                          (launch! how)
+                         (step! rd "plan kept")
                          (run-exec ctx how workers args capture))))
             ;; A PROGRAM NO SESSION HOLDS: one whose session ran out of the slab (its harvest, or its compile) is noted in
             ;; session.unfit, and compiled whole (mesh-run, the run THE INCREMENTAL RUN replaces) from then on, its link kept
@@ -1042,9 +1067,11 @@
                out? (fs/file? unfit)
                p (when-not out? (if hv (part) p0))
                h1 (when (and hv core (not out?)) (held))
+               _ (step! rd "records read again")
                _ (when (and h1 (not (fs/file? (str rd "/harvest.unplaced"))))
                    (let [gap (into (set (map first (:missing h1))) (map (fn [n] (:source (:record (get (:infos p) n)))) (:stale p)))]
                      (give-store! ctx key rec (none) (filter (fn [l] (and (contains? loaded (:logical l)) (not (contains? gap (:logical l))))) shared))))
+               _ (step! rd "library store")
                rest1 (when h1 (changed-files units p h1 (none)))
                ran (when (and h1 (empty? rest1)) (start! p h1))
                kept (when-not (or out? ran dump) (linked (lkey-of p)))]

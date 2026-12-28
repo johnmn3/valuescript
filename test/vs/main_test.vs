@@ -19,6 +19,7 @@
             [vs.main.fs :as fs]
             [vs.main.help :as help]
             [vs.main.java :as j]
+            [vs.main.plan :as plan]
             [vs.main.read :as rd]
             [vs.main.run :as run]
             [vs.main.seslink :as seslink]
@@ -728,6 +729,35 @@
     (doseq [s [(str (head 20) ";; vs-test-core: vs\n") "(ns a.b)\n" ";; vs-test-core: clojure\n" ";; vs-test-core: vsx\n"
                ";; as with ;; vs-test-core: vs\n" ""]]
       (is (nil? (t/marker-core s)) s))))
+
+(deftest a-plan-asks-each-question-once
+  ;; MEASURED before (2026-12-27, a pack's first launch of three lines over instaparse, 19 files loaded): 92.9 s of the plan, what
+  ;; stands under a name asked at every mention of it (28.7 s) and the names of each of the 216 forms an eval may be handed looked
+  ;; up apart, their file's ns form read again for each (25.3 s). Questions are counted here, not time
+  (let [root "/.scan-once" rd (str root "/rd") lay (str root "/lay") eve (str root "/eve.vsrb")
+        n (fn [flags nm deps code] (str "N\t" flags "\tdig\t5-11\t" nm "\t" nm "\n" (str/join (map (fn [x] (str "D " x "\n")) deps)) (when (seq code) (str "L " (str/join "\t" code) "\n"))))
+        nsf "(ns p (:require [lib :as l]))"
+        text (fn [k] (str nsf "\n(defmacro if-so [t a b] (if (eval t) a b))\n"
+                          (str/join (map (fn [i] (str "(defn f" i " [] (if-so (resolve 'lib/used) (l/used " i ") (l/other)))\n")) (range k)))))
+        counted (fn [k]
+                  (let [names (atom []) heads (atom 0) stands (deref #'plan/stands) requires (deref #'rd/requires)]
+                    (fs/write-file (str lay "/p.vs") (text k))
+                    (with-redefs [plan/stands (fn [ix x] (swap! names conj x) (stands ix x))
+                                  rd/requires (fn [t f] (swap! heads inc) (requires t f))]
+                      (:stream (#'run/inc-steps rd lay (str rd "/records") nil [{:logical "p.vs" :nsf nsf}] #{"p.vs"} {} {} eve [] [])))
+                    {:names @names :heads @heads}))]
+    (fs/rm-rf root) (fs/mkdirs rd) (fs/mkdirs lay)
+    (fs/write-file eve (str "VSRB" (char 1) "<used>" (char 0)))
+    ;; a table with two statements that may change it, all of them through one function
+    (fs/write-file (str eve ".deps") (str (n "f" "lib/used" ["lib/helper"] ["lib/helper" "lib/table"]) (n "f" "lib/helper" [] ["lib/table"]) (n "f" "lib/other" ["lib/used"] ["lib/used" "lib/helper"])
+                                          (n "vrh" "lib/table" [] []) (n "f" "lib/put!" ["cohost.core/swap!"] ["lib/table" "cohost.core/swap!"])
+                                          (n "-rh" "lib/__form5" ["lib/put!"] ["lib/put!"]) (n "-rh" "lib/__form6" ["lib/put!"] ["lib/put!" "lib/helper"])))
+    (let [two (counted 2) many (counted 12)]
+      (is (pos? (count (:names two))) "the questions are counted")
+      (is (= [] (vec (sort (map key (filter (fn [e] (> (val e) 1)) (frequencies (:names many))))))) "what stands under a name is asked once")
+      (is (= (count (:names two)) (count (:names many))) "and no more often for more forms")
+      (is (= (:heads two) (:heads many)) "a file's ns form is not read again for each of its forms"))
+    (fs/rm-rf root)))
 
 (deftest a-first-launch-is-given-what-it-reaches-of-the-served-stream
   ;; MEASURED before (2026-12-27): where no file stood the session installed the whole stream, 13,078 modules for two lines that print
