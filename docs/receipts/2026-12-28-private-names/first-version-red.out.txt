@@ -1,0 +1,16 @@
+ok   a
+ok   b in its place
+ok   both
+ok   a function above
+ok   c alone
+FAIL three files: , not :a1 :a2 :b1 :b2 :c1 :c2 (exit 1) RECORDS-LOST lib%dev%shm%pn-green%p%build%private-names-1798480497958%k%a.clj hbk.a/inner#1-10ec40fa-ecf511edb541a925
+RUN-TRIP form 1  lfn2-9a622900-dd96d9e242f1302b
+
+FAIL three files, the other way round: , not :c1 :c2 :b1 :b2 :a1 :a2 (exit 1) RECORDS-LOST lib%dev%shm%pn-green%p%build%private-names-1798480497958%k%a.clj hbk.a/inner#1-10ec40fa-ecf511edb541a925
+RUN-TRIP form 1  lfn2-555d0c14-f4213ffa39cb98e5
+
+FAIL one of three edited in its letfn: , not :a1 :a2 :b9 :b2 :c1 :c2 (exit 1) RECORDS-LOST lib%dev%shm%pn-green%p%build%private-names-1798480497958%k%a.clj hbk.a/inner#1-10ec40fa-ecf511edb541a925
+RECORDS-LOST lib%dev%shm%pn-green%p%build%private-names-1798480497958%k%b.clj hbk.b/inner#1-41cbef28-76b619ef2fa209b6
+RUN-TRIP form 1  lfn2-9a622900-dd96d9e242f1302b
+
+(stopped here)

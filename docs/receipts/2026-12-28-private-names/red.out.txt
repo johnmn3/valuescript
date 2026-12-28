@@ -1,0 +1,13 @@
+ok   a
+FAIL b in its place: , not :b1 :b2 (exit 1) RECORDS-REFUSED lfn07550400: built in lib%dev%shm%pn-red%p%build%private-names-1798479669298%k%b.clj's request, its home lib%dev%shm%pn-red%p%build%private-names-1798479669298%k%a.clj is not mapped in this write — not written
+vs: build/private-names-1798479669298/m.vs is linked whole: a unit of it has no record (/root/.cache/vs/run-records/3d888c1ce3ea2222/%dev%shm%pn-red%p%build%private-names-1798479669298%m.vs/harvest.unplaced)
+RUN-TRIP form 23222 cohost.core/nary-inline
+
+FAIL both: :a1 :a2 :a1 :b2, not :a1 :a2 :b1 :b2 (exit 0) 
+FAIL c alone: , not :c1 :c2 (exit 1) RECORDS-REFUSED lfn07550400: built in lib%dev%shm%pn-red%p%build%private-names-1798479669298%k%c.clj's request, its home lib%dev%shm%pn-red%p%build%private-names-1798479669298%k%a.clj is not mapped in this write — not written
+vs: build/private-names-1798479669298/m.vs is linked whole: a unit of it has no record (/root/.cache/vs/run-records/3d888c1ce3ea2222/%dev%shm%pn-red%p%build%private-names-1798479669298%m.vs/harvest.unplaced)
+RUN-TRIP form 23222 cohost.core/nary-inline
+
+FAIL three files: :a1 :a2 :a1 :b2 :a1 :c2, not :a1 :a2 :b1 :b2 :c1 :c2 (exit 0) 
+RESULT: FAIL (4)
+exit 1 after 261777 ms; image shipped

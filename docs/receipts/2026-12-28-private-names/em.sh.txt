@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; cd /dev/shm/em; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4
+one(){ s=$SECONDS; cp $1/$2.vs k/$1-$2.vs; bash toolchain/dsl-emit wat-port.wasm k/$1-$2.vs $1-$2.wat w-$1-$2 2>&1 | tail -1; wat2wasm --enable-threads --enable-exceptions $1-$2.wat -o $1-$2.wasm; a=$?; wasm-validate --enable-threads --enable-exceptions $1-$2.wasm; echo "$1-$2 rc $a valid $? $((SECONDS-s)) s"; }
+for x in "$@"; do one ${x/:/ }; done; echo EM-END

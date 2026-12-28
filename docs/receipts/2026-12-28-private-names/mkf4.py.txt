@@ -1,0 +1,20 @@
+import re
+H='/dev/shm/bk/src/vs/kernel/wasm/'
+r=lambda p: open(p,encoding='utf8').read()
+# boot: the two calls and the import
+t=r('b4/boot.vs'); h=r(H+'boot.vs')
+if 'program/formtext' not in t:
+    im=[l for l in h.split('\n') if 'import program/formtext' in l][0]
+    L=t.split('\n'); i=[k for k,l in enumerate(L) if '(wasm/import program/' in l][-1]; L.insert(i+1,im); t='\n'.join(L)
+    a='           (wasm/set! nsp -1))\n         (wasm/block fd\n           (wasm/loop fl\n             (wasm/br-if fd (wasm/>= pfi pnf))\n'
+    assert t.count(a)==1; s=h.index('         (wasm/drop (program/formtext'); e=h.index('             (wasm/set! t0 (ses_now ss))',s); o=t.index(a)
+    assert t[o+len(a):].startswith('             (wasm/set! t0 (ses_now ss))')
+    t=t[:o]+'           (wasm/set! nsp -1))\n'+h[s:e]+t[o+len(a):]
+open('f4/boot.vs','w',encoding='utf8').write(t)
+# program_runtime: everything from LETFN HOISTING to the end of lf_walk is the branch's (with the fix)
+t=r('b4/program_runtime.vs'); h=r(H+'program_runtime.vs'); A='     ;; LETFN HOISTING.'
+def end(x):
+    p=x.index('     (wasm/defn- lf_walk ['); return x.index('\n     (wasm/defn',p+10)
+o=t[t.index(A):end(t)]; n=h[h.index(A):end(h)]
+open('o.seg','w').write(o); open('n.seg','w').write(n)
+open('f4/program_runtime.vs','w',encoding='utf8').write(t.replace(o,n))

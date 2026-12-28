@@ -1,0 +1,189 @@
+# splice.py <core.wasm> <out.wasm> <port-base.wasm,port-base.wat,port-new.wasm,port-new.wat> …: the changed and new functions of a kernel port
+# put into a linked core (a TEST aid: the build links them in from the port's records). Found by matching bodies; every index proven by votes
+retype={}
+import sys,re,collections
+sys.dont_write_bytecode=True; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/p5/nb')
+from w import u,sk,ul,secs,imports,bodies
+VT=(0x40,0x7f,0x7e,0x7d,0x7c,0x70,0x6f)
+def walk(b,p,e):
+    """yields (kind,at,end,value) for every index immediate; kinds c(all) t(ype) g(lobal) x(tag)"""
+    n,q=u(b,p)
+    for _ in range(n): _,q=u(b,q); q+=1
+    p=q
+    while p<e:
+        c=b[p]; p+=1
+        if c in(0x10,0x12,0xd2): f,r=u(b,p); yield('c',p,r,f); p=r
+        elif c in(0x11,0x13): f,r=u(b,p); yield('t',p,r,f); _,p=u(b,r)
+        elif c in(2,3,4,6):
+            if b[p] in VT: p+=1
+            else: f,r=u(b,p); yield('t',p,r,f); p=r
+        elif c==0x1f:
+            if b[p] in VT: p+=1
+            else: f,r=u(b,p); yield('t',p,r,f); p=r
+            n,p=u(b,p)
+            for _ in range(n):
+                k=b[p]; p+=1
+                if k<2: f,r=u(b,p); yield('x',p,r,f); p=r
+                p=sk(b,p)
+        elif c in(0x08,7): f,r=u(b,p); yield('x',p,r,f); p=r
+        elif c in(0x23,0x24): f,r=u(b,p); yield('g',p,r,f); p=r
+        elif c in(0x09,0x18,0x0c,0x0d,0x20,0x21,0x22,0x41,0x42,0x3f,0x40,0x25,0x26): p=sk(b,p)
+        elif c==0x0e:
+            n,p=u(b,p)
+            for _ in range(n+1): p=sk(b,p)
+        elif 0x28<=c<=0x3e:
+            f,p=u(b,p)
+            if f&64: p=sk(b,p)
+            p=sk(b,p)
+        elif c==0x43: p+=4
+        elif c==0x44: p+=8
+        elif c==0xfc:
+            s,p=u(b,p)
+            if s in(8,10,12,14): p=sk(b,sk(b,p))
+            elif s in(9,11,13,15,16,17): p=sk(b,p)
+        elif c==0xfe:
+            s,p=u(b,p)
+            if s==3: p+=1
+            else: p=sk(b,sk(b,p))
+        elif c==0xd0: p=sk(b,p)
+        elif c==0x1c: n,p=u(b,p); p+=n
+    assert p==e,(p,e)
+def skel(b,p,e):
+    o=[];a=p;I=[]
+    for k,x,y,v in walk(b,p,e): o.append(b[a:x]); a=y; I.append((k,v))
+    o.append(b[a:e]); return b'\0\1'.join(o),I
+class M:
+    def __init__(s,path):
+        s.b=b=open(path,'rb').read(); s.S={x[0]:x for x in secs(b)}; s.order=secs(b)
+        s.im=imports(b,s.S[2]) if 2 in s.S else []; fi=[i for i in s.im if i[0]==0]; s.fi=fi; s.nf=len(fi)
+        s.bd=bodies(b,s.S[10]); n,p=u(b,s.S[1][1]); s.ty=[]
+        for _ in range(n):
+            a=p
+            if b[p]!=0x60: raise Exception('type form %x'%b[p])
+            k,p=u(b,p+1); p+=k; k,p=u(b,p); p+=k; s.ty.append(b[a:p])
+        n,p=u(b,s.S[3][1]); s.ft=[i[3] for i in fi]
+        for _ in range(n): t,p=u(b,p); s.ft.append(t)
+def exps(m):
+    b=m.b; n,p=u(b,m.S[7][1]); r={}
+    for _ in range(n):
+        l,p=u(b,p); nm=b[p:p+l].decode(); p+=l; k=b[p]; f,p=u(b,p+1)
+        if k==0: r[nm]=f
+    return r
+EX={}   # exported name of a spliced port -> its index in the core
+def names(wat):
+    t=open(wat,encoding='utf8').read(); fn=[]; im=[]
+    for m in re.finditer(r'\(import "[^"]*" "[^"]*" \(func (\$\S+)|\(func (\$[^\s()]+) ',t):
+        (im if m[1] else fn).append(m[1] or m[2])
+    return im,fn
+C=M(sys.argv[1]); Cs={}; 
+import time; t0=time.time()
+CI={}
+for i,(p,e) in enumerate(C.bd):
+    if e-p<14: continue
+    k,I=skel(C.b,p,e); Cs.setdefault(k,[]).append(i+C.nf); CI[i+C.nf]=I
+print('core bodies',len(C.bd),'%.0f s'%(time.time()-t0))
+repl={}; app=[]; newty=[]; tyix={t:i for i,t in reversed(list(enumerate(C.ty)))}
+for spec in sys.argv[3:]:
+    a,aw,b,bw=spec.split(','); A=M(a); B=M(b); ai,af=names(aw); bi,bf=names(bw)
+    assert len(ai)==A.nf and len(af)==len(A.bd),(len(ai),A.nf,len(af),len(A.bd)); assert len(bi)==B.nf and len(bf)==len(B.bd)
+    V=collections.defaultdict(collections.Counter); off=collections.Counter(); AK={}; hits=[]
+    for i,(p,e) in enumerate(A.bd):
+        k,I=skel(A.b,p,e); AK[af[i]]=(k,I,i)
+        h=Cs.get(k,[])
+        if len(h)==1: off[h[0]-A.nf-i]+=1; hits.append((i,h[0]-A.nf-i))
+    good={x for x,n in off.items() if n>=5}; hits=[h for h in hits if h[1] in good]; offs=[]; j=0
+    for i in range(len(A.bd)):
+        while j+1<len(hits) and hits[j+1][0]<=i: j+=1
+        l=hits[j][1]; r=hits[min(j+1,len(hits)-1)][1]; offs.append(l if hits[j][0]<=i else hits[0][1])
+        if l!=r and hits[j][0]<i<hits[j+1][0] and AK[af[i]][0]!=skel(C.b,*C.bd[l+A.nf+i-C.nf])[0] and AK[af[i]][0]==skel(C.b,*C.bd[r+A.nf+i-C.nf])[0]: hits.insert(j+1,(i,r)); j+=1; offs[-1]=r
+    print('offset steps',[(af[i],offs[i]) for i in range(1,len(offs)) if offs[i]!=offs[i-1]])
+    (o,n),*rest=off.most_common(3); print(a.split('/')[-1],'functions',len(af),'uniquely matched at offset',o,':',n,'others',rest)
+    same=0; diff=[]
+    for f,(k,I,i) in AK.items():
+        g=offs[i]+A.nf+i; V['c',A.nf+i][g]+=1
+        if CI.get(g) is None: p,e=C.bd[g-C.nf]; k2,I2=skel(C.b,p,e)
+        else: p,e=C.bd[g-C.nf]; k2,I2=skel(C.b,p,e)
+        if k2!=k: diff.append(f); continue
+        same+=1
+        for (x,v),(y,w) in zip(I,I2): assert x==y; V[x,v][w]+=1
+    print('equal in the core',same,'of',len(AK),'not equal:',diff[:40])
+    import os as _o   # FIX=name:index,… : functions a splice before this one appended
+    for w in filter(None,_o.environ.get('FIX','').split(',')):
+        f,g=w.split(':')
+        if f in af: i=af.index(f); offs[i]=int(g)-A.nf-i; V['c',A.nf+i]=collections.Counter({int(g):1})
+    amb={k:dict(v) for k,v in V.items() if len(v)>1 and k[0]!='t'}; print('ambiguous',{(k[0],(ai+af)[k[1]] if k[0]=='c' else k[1]):v for k,v in list(amb.items())[:12]})
+    ix={n:i for i,n in enumerate(ai+af)}; bn=bi+bf
+    def text(w):
+        t=open(w,encoding='utf8').read(); r={}; ps=[(m.start(),m[1]) for m in re.finditer(r'\(func (\$[^\s()]+) ',t) if not t[:m.start()].endswith('" ')]
+        for (s,n),(e,_) in zip(ps,ps[1:]+[(len(t),0)]): r[n]=re.sub(r'\s*\(export .*$','',t[s:e],flags=re.S) if '(export' in t[s:e] else t[s:e]
+        return r
+    ta,tb=text(aw),text(bw); ch=[f for f in bf if f in ta and ta[f].strip()!=tb[f].strip()]; nw=[f for f in bf if f not in ta]; gone=[f for f in af if f not in tb]
+    # a function the link left out (its body in the core a bare `unreachable`) that a changed or new one now reaches: put back, with all it reaches
+    stub=lambda g: skel(C.b,*C.bd[g-C.nf])[0].endswith(b'\0\x0b') and C.bd[g-C.nf][1]-C.bd[g-C.nf][0]<=4
+    todo=ch+nw; back=[]
+    while todo:
+        f=todo.pop(); j=bf.index(f); p,e=B.bd[j]
+        for k,x,y,v in walk(B.b,p,e):
+            n=bn[v] if k=='c' else None
+            if n is None or v<B.nf or n in ch or n in nw or n in back: continue
+            g=offs[af.index(n)]+A.nf+af.index(n)
+            if n in diff and stub(g): back.append(n); todo.append(n)
+    print('put back',back); ch=ch+back
+    print('changed',len(ch),ch); print('new',len(nw),nw,'gone',gone)
+    miss=[f for f in ch if f in diff]; print('changed ones the core has in another form:',miss)
+    at={}; at_all={} if 'at_all' not in globals() else at_all
+    for f in nw: at[f]=C.nf+len(C.bd)+len(app); app.append((f,None))
+    def fidx(j):
+        n=bn[j]
+        if n in at: return at[n]
+        v=V.get(('c',ix[n])) if n in ix else None
+        if not v: assert j<B.nf and B.fi[j][2] in EX,('unknown callee',n); return EX[B.fi[j][2]]
+        (w,k),*r=v.most_common(2); assert not r or k>=3*r[0][1],(n,dict(v)); return w
+    def tidx(t):
+        z=B.ty[t]
+        if z not in tyix: tyix[z]=len(C.ty)+len(newty); newty.append(z)
+        return tyix[z]
+    def conv(f):
+        j=bf.index(f); p,e=B.bd[j]; o_=[]; a_=p
+        for k,x,y,v in walk(B.b,p,e):
+            o_.append(B.b[a_:x]); a_=y
+            if k=='c': w=fidx(v)
+            elif k=='t': w=tidx(v)
+            else: q=V.get((k,v)); assert q and len(q)==1,(f,k,v,q); w=next(iter(q))
+            o_.append(ul(w))
+        o_.append(B.b[a_:e]); return b''.join(o_),tidx(B.ft[B.nf+j])
+    for f in ch+nw:
+        p,e=B.bd[bf.index(f)]
+        for v in {v for k,x,y,v in walk(B.b,p,e) if k=='c' and v>=B.nf}:
+            n=bn[v]
+            if n in at or n in ch: continue
+            w=fidx(v); q=skel(C.b,*C.bd[w-C.nf])[0]; assert q==AK[n][0],('a link to another body',f,n,w)
+    print('links checked')
+    for nm,j in exps(B).items():
+        if j>=B.nf and (bn[j] in at or ('c',ix.get(bn[j],-1)) in V): EX[nm]=at[bn[j]] if bn[j] in at else next(iter(V['c',ix[bn[j]]]))
+    import os
+    if os.environ.get('SHOW'):
+        for f in os.environ['SHOW'].split(): i=af.index(f); print('SHOW',f,'port fn',A.nf+i,'core fn',offs[i]+A.nf+i)
+    for f in ch:
+        g=offs[af.index(f)]+A.nf+af.index(f); body,t=conv(f)
+        if C.ty[C.ft[g]]!=B.ty[B.ft[B.nf+bf.index(f)]]: retype[g-C.nf]=t; print('retyped (its callers are all replaced: check)',f)
+        repl[g-C.nf]=body
+    at_all.update(at)
+    for k,(f,x) in enumerate(app):
+        if x is None and f in at: app[k]=(f,conv(f))
+o=[C.b[:8]]
+for i,x,y in C.order:
+    pay=C.b[x:y]
+    if i==1 and newty: n,p=u(pay,0); pay=ul(n+len(newty))+pay[p:]+b''.join(newty)
+    if i==3:
+        n,p=u(pay,0); q=[]
+        for k in range(n): t,p=u(pay,p); q.append(retype.get(k,t))
+        q+=[t for f,(b_,t) in app]; pay=ul(len(q))+b''.join(map(ul,q))
+    if i==10:
+        n,p=u(pay,0); out=[ul(n+len(app))]
+        for j,(p,e) in enumerate(C.bd): z=repl.get(j); z=C.b[p:e] if z is None else z; out+=[ul(len(z)),z]
+        for f,(b_,t) in app: out+=[ul(len(b_)),b_]
+        pay=b''.join(out)
+    o+=[bytes([i]),ul(len(pay)),pay]
+open(sys.argv[2],'wb').write(b''.join(o)); print('written: replaced',len(repl),'appended',len(app),'types',len(newty),'at',C.nf+len(C.bd))
+import json; json.dump(at_all,open(sys.argv[2]+'.at','w'))

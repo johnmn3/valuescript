@@ -23,6 +23,6 @@ same in one file `:a1 :a2`; all exit 0. Point 1 waits there for whoever keeps re
 run (2026-12-28) was on the installed pack of 3ecb5486b. a9cc1fa80bf itself was not run: whether it already answered wrong
 that day is not known.
 
-**The fix** is `g2x/pair/s/3-private-ord.patch`: the name says the form's text and the function's number in the form, not
-an address. It was tried on the assembled kernel module alone, in no compiler pair. No front that keeps records per file
-may land without it.
+**The fix** is in the source since the commit that adds `docs/receipts/2026-12-28-private-names` (its README has the test
+before and after). `g2x/pair/s/3-private-ord.patch` here is the first version, which trapped in a compiler pair and still
+lost a record after an edit. No pair is built from the fix yet. No front that keeps records per file may land without it.

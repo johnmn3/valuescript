@@ -1,0 +1,46 @@
+core bodies 107510 6 s
+offset steps []
+b4-closures.wasm functions 20 uniquely matched at offset 5337 : 14 others []
+equal in the core 16 of 20 not equal: ['$clo_new', '$clo_is', '$clo_DASH_invoke_DASH_n', '$ks_lowered']
+ambiguous {}
+put back []
+changed 0 []
+new 0 [] gone []
+changed ones the core has in another form: []
+links checked
+offset steps [('$vs1_nth_total', 1476), ('$cv_lzhead', 1477), ('$mfn_calln', 1476), ('$jdt_p', 1477), ('$var_lookup', 1476), ('$lr_key', 1474), ('$rowarity_get', 1472), ('$rsc_hash', 1467)]
+b4-program_runtime.wasm functions 3331 uniquely matched at offset 1477 : 1279 others [(1474, 923), (1476, 133)]
+equal in the core 3239 of 3331 not equal: ['$list3', '$irfnmulti', '$qcollwrap', '$isfrm', '$imax', '$w5mt', '$canonraw', '$wb_chunk_at', '$wbpatch', '$wb_f64_of', '$wbf64', '$wbu8', '$wbmp_val', '$wbst_has', '$wbst_add', '$wb_set_flag', '$wbcloi', '$wbssf', '$wbsat', '$wbgmm', '$wbgfmm', '$wbsfp', '$wbmsb', '$wbmns', '$wbmsfi', '$wbsrb', '$wbmsa', '$wbmrn', '$wbmwhp', '$wbmwbf', '$wbmuni', '$wbmstr', '$wbmrc', '$wb_irlocal_slot', '$wb_ircall_fn', '$wbwidx', '$wbatyi', '$wblfi', '$wblwi', '$wbccs']
+ambiguous {('c', '$fn_fi'): {3904: 4, 5316: 1}}
+put back ['$cid_rawf', '$cidh_w']
+changed 7 ['$cidh', '$cidfix1', '$lf_name', '$hb_lift', '$lf_walk', '$cid_rawf', '$cidh_w']
+new 8 ['$cid_self', '$cidn', '$form_digest', '$formtext', '$lf_hex', '$form_nth', '$lf_ofform', '$lf_cid'] gone []
+changed ones the core has in another form: ['$cidh', '$cidfix1', '$cid_rawf', '$cidh_w']
+links checked
+retyped (its callers are all replaced: check) $cidh
+retyped (its callers are all replaced: check) $lf_name
+offset steps []
+b4-vars.wasm functions 40 uniquely matched at offset 1941 : 28 others []
+equal in the core 38 of 40 not equal: ['$vr_DASH_get', '$ks_lowered']
+ambiguous {}
+put back []
+changed 0 []
+new 0 [] gone []
+changed ones the core has in another form: []
+links checked
+offset steps [('$lk_legfi', 1299), ('$ses_scan', 1298), ('$ses_unit', 1295), ('$ses_inc', 1297), ('$lk_mesh_limits', 1296), ('$lk_rchunkp', 1295)]
+b4-boot.wasm functions 543 uniquely matched at offset 1300 : 377 others [(1299, 58), (1297, 29)]
+equal in the core 535 of 543 not equal: ['$lk_members', '$ses_cond', '$ses_held', '$ses_heldp', '$ses_mark', '$lk_thr_begin', '$lk_mesh_imgbody', '$ks_lowered']
+ambiguous {}
+put back []
+changed 1 ['$ses_unit']
+new 0 [] gone []
+changed ones the core has in another form: []
+links checked
+written: replaced 8 appended 8 types 1 at 107532
+IMAGE VALID 12 s
+-rw-r--r-- 1 root root  2395081 Dec 28 18:04 fixdev.names
+-rw-r--r-- 1 root root   902996 Dec 28 18:04 fixdev.symtab
+-rw-r--r-- 1 root root 39202120 Dec 28 18:04 fixdev.wasm
+-rw-r--r-- 1 root root      164 Dec 28 18:04 fixdev.wasm.at
+SP-END
