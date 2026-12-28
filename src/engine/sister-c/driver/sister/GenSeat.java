@@ -634,7 +634,9 @@ public final class GenSeat {
             }
             String sup = !fq.equals(k.getName()) && !k.isInterface() ? k.getName()
                     : k.getSuperclass() == null ? "java.lang.Object" : k.getSuperclass().getName();
-            s.append("\n(i/register-class! \"").append(fq).append("\"\n  {:super \"").append(sup).append("\" :interfaces [").append(ifs)
+            // the name in full: a vs.* namespace gets no load mark (analyzer.vs ns-load-form), so whether this form registers
+            // at compile time would hang on the alias i of the namespace loaded before it
+            s.append("\n(vs.interop/register-class! \"").append(fq).append("\"\n  {:super \"").append(sup).append("\" :interfaces [").append(ifs)
                     .append("]");
             if (k.isInterface()) {
                 s.append(" :interface true");
