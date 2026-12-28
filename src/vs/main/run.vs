@@ -15,7 +15,8 @@
 (ns vs.main.run
   "The `vs` front's run, eval, -e, count, the clj grammar's runs, detranspile, dwarf and src, in ValueScript, on the
    native engine (BUILD-CUTOVER §5a groups 3 and 4)."
-  (:require [clojure.string :as str]
+  (:require [clojure.edn :as edn]
+            [clojure.string :as str]
             [vs.host :as h]
             [vs.main.build :as b]
             [vs.main.clj :as clj]
@@ -268,146 +269,204 @@
 
 (defn- harvest-write!
   "the records of a session's rows written into rec -> the lines of the writer's report"
-  [key rd lay rec w {:keys [mapping insts]} rows ovf]
+  [key rd lay rec w {:keys [mapping insts theirs]} rows ovf]
   (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat rows)) "\n"))
   (str/split-lines
    (with-out-str (records/write lay w (str w "/harvest.rows") rec
                                 (cond-> (into (conj mapping (str "--minter=" key) (str "--made=" rd "/made") "--load") (map (fn [i] (str "--inst=" i)) insts))
+                                  theirs (conj (str "--theirs=@" theirs))
                                   (seq ovf) (conj "--overflow=throw"))
                                 nil))))
 
 (defn- ended!
   "waits until one of the sessions open (an atom: {id {:err a pipe's handle :rid the read asked of it :said [text …]}}) has ended
-   and takes it out -> proc-wait's map with its :id and :err. Told by its stderr's end: a wait for a child holds the host, and
+   and takes it out -> proc-wait's map with its :id and :err; an answer waited for beside them ({:rid :then}) does its :then. Told by its stderr's end: a wait for a child holds the host, and
    the first session's requests are still being written"
   [open]
   (loop []
     (let [s @open [rid m] (h/await-any! (mapv :rid (vals s)))
           id (first (keep (fn [[id x]] (when (= rid (:rid x)) id)) s))
-          v (h/value-of m) x (get s id)]
-      (if (get v "eof")
-        (do (swap! open dissoc id)
-            (h/net-close (:err x))
-            (assoc (h/proc-wait id) :id id :err (str/join (:said x))))
-        (do (swap! open assoc id (assoc x :said (conj (:said x) (get v "data")) :rid (h/net-read-request (:err x) 65536 :text)))
-            (recur))))))
+          x (get s id) v (if (:then x) nil (h/value-of m))]
+      (cond
+        (:then x) (do (swap! open dissoc id) ((:then x)) (recur))
+        (get v "eof") (do (swap! open dissoc id)
+                          (h/net-close (:err x))
+                          (assoc (h/proc-wait id) :id id :err (str/join (:said x))))
+        :else (do (swap! open assoc id (assoc x :said (conj (:said x) (get v "data")) :rid (h/net-read-request (:err x) 65536 :text)))
+                  (recur))))))
+
+(defn- session-records!
+  "the records of one session that ended, written into a root of its own: what a front process does for `--session-records
+   <job>` beside the sessions that still compile, so that no session waits for another's records. job: a file, an edn map:
+   :w the session's directory, :lay the texts' (<rd>/src), :files its files, :reqs, :mapping and :insts its requests
+   (ses/run-requests), :end how it ended, :key, :ovf, :lim, and :theirs, a file of names (records/write's --theirs). In <w>:
+   rec, the records; units, each file's unit as the plan keeps it; made and empty as the program's tree has them; told, an edn
+   map: :why the session gave no records, or nil, and :missing, the files with a form no record holds. MEASURED before
+   (2026-12-28, usermanager in three sessions, written by the front in turn): the sessions done, 72 files' records and units
+   took 49,000 ms more, and the first session waited 40,000 ms for them"
+  [job]
+  (let [{:keys [w lay files reqs mapping insts end key ovf lim theirs]} (edn/read-string (fs/read-text job))
+        rec (str w "/rec")
+        a (ses/answer-rows (or (fs/read-text (str w ".out")) "") reqs)
+        refused (harvest-refused a end (or (fs/read-text (str w "/err")) ""))
+        ls (when-not refused (fs/mkdirs rec) (harvest-write! key w lay rec w {:mapping mapping :insts insts :theirs theirs} (:rows a) ovf))
+        bad (concat (filter (fn [l] (str/starts-with? l "RECORDS-LOST ")) ls) (lost-lines (str/join "\n" ls)))
+        why (or refused (when (seq bad) (str (str/join "\n" bad) "\n")))
+        told (if why
+               {:why why}
+               (do
+                 (lines-of-files (str w "/empty") #{} (keep (fn [l] (when (str/starts-with? l "RECORDS-EMPTY ") (subs l 14))) ls))
+                 (let [{:keys [units missing]} (records/program-run rec (mapv (fn [l] [l (or (fs/read-text (str lay "/" l)) "")]) files) (none-of w))
+                       at (second (records/named-records rec []))]
+                   (doseq [l files] (plan/keep-unit! w rec l (get units l) at (fn [_] nil) lim true lay))
+                   {:missing (vec (distinct (map first missing)))})))]
+    (fs/write-file (str w "/told.tmp") (pr-str told))
+    (fs/rename (str w "/told.tmp") (str w "/told"))
+    0))
+
+(defn- pump!
+  "writes the parts of feed (an atom: {:in a child's stdin :parts [text …] :busy :close?}) one by one, each once the one before
+   is taken, and closes it after the last with :close?: a pipe holds less than a part, and nothing may wait for it to be read.
+   The answers come through open (ended!)"
+  [open feed]
+  (let [{:keys [in parts busy close?]} @feed]
+    (cond busy nil
+          (seq parts) (do (swap! feed assoc :parts (subvec parts 1) :busy true)
+                          (swap! open assoc :feed {:rid (h/request! [:net :write in (first parts) "text"]) :then (fn [] (swap! feed assoc :busy false) (pump! open feed))}))
+          close? (do (swap! feed assoc :close? false) (h/net-close in)))))
+
+;; What the parts of cut-harvest! have in common is one map, o: the caller's :ctx :img :key :lay :rec, :rd (rec's directory),
+;; :logicals and :ns-of ({logical namespace}) of the files, :lim (the type table's limit), and the atoms :open and :at-work (what
+;; runs, by id: ended!'s entry, and what it is), :done (the logicals whose records stand) and :made (their lines).
+
+(defn- cut-left "the files that have no records yet" [o] (set (remove @(:done o) (:logicals o))))
+
+(defn- cut-no! "says why the files ls got no records, and keeps it" [o ls why]
+  (fs/append-file (str (:rd o) "/sessions.refused") (str "a session of " (count ls) " files gave no records: " why))
+  (b/err! (:ctx o) (str "vs: a session of " (count ls) " files gave no records, they are compiled again: " (first (str/split-lines why)) "\n")))
+
+(defn- cut-started! "p, a child with its stderr a pipe, is one of those ended! waits for; x: what it is" [o p x]
+  (swap! (:open o) assoc (:id p) {:err (:err p) :said [] :rid (h/net-read-request (:err p) 65536 :text)})
+  (swap! (:at-work o) assoc (:id p) x)
+  p)
+
+(defn- cut-start! "a session in directory w, its answers in <w>.out; in: its stdin (proc-open)" [o w in x]
+  (cut-started! o (h/proc-open (session-argv (:ctx o) (:img o) w (into ["lazy" "macros" "library"] (b/ovf-words (:ctx o))))
+                               (merge in {:out :file :out-file (str w ".out") :err :pipe}))
+                x))
+
+(defn- cut-job! "the job of session-records! for the session that ran in w -> its file" [o w ls reqs end theirs]
+  (fs/write-file (str w "/err") (:err end))
+  (fs/write-file (str w "/job") (pr-str {:w w :lay (:lay o) :files (vec ls) :reqs (:reqs reqs) :mapping (:mapping reqs) :insts (:insts reqs) :key (:key o)
+                                         :ovf (seq (b/ovf-words (:ctx o))) :lim (:lim o) :theirs theirs :end {:exit (:exit end) :signal (:signal end)}}))
+  (str w "/job"))
+
+(defn- cut-untold
+  "`<name> (<file>)` of the definitions that the records of files ls, their units in d, name and their session was not told of:
+   asks: what a session was given says so of names (inc-steps' :lacks), each or nil; apart?: and every one of a file of the
+   program that is not of ls"
+  [o d ls asks apart?]
+  (let [had (set ls)
+        apart (when apart? (reduce disj (set (keep (fn [l] (when-not (contains? had l) (get (:ns-of o) l))) (:logicals o))) (map (:ns-of o) ls)))
+        of-apart? (fn [n] (let [i (records/find-bytes n "/" 0)] (and (pos? i) (contains? apart (.slice n 0 i)))))]
+    (vec (mapcat (fn [l]
+                   (let [names (plan/names-held (plan/deps-part d l))]
+                     (map (fn [n] (str n " (" l ")")) (concat (mapcat (fn [ask] (when ask (ask names))) asks) (when apart? (filter of-apart? names))))))
+                 ls))))
+
+(defn- cut-take!
+  "the records of files ls, which session-records! wrote in w, taken in beside the others' -> were they (asks, apart?: cut-untold)"
+  [o w ls asks apart?]
+  (let [{:keys [rd rec done made]} o
+        {:keys [why missing]} (if-let [t (fs/read-text (str w "/told"))] (edn/read-string t) {:why "its records were not written\n"})
+        more (when-not why (cut-untold o w ls asks apart?))]
+    (if (or why (seq more))
+      (do (cut-no! o ls (or why (str "definitions it was not told of: " (str/join " " (take 9 (distinct more))) "\n"))) false)
+      (let [had (set (filter @done ls)) new (vec (remove had ls)) new? (set new)
+            of-file (group-by first (map (fn [l] (str/split l #"\t" 2)) (remove (fn [l] (= l "")) (str/split-lines (or (fs/read-text (str w "/made")) "")))))
+            clos (into #{} (mapcat (fn [l] (map first (:clos (plan/run-part w l))))) new)
+            bad (records/take-in! rec (str w "/rec") (map (fn [[s v]] [s (map second v)]) of-file) had clos)]
+        (if (seq bad)
+          (do (cut-no! o ls (str (str/join "\n" bad) "\n")) false)
+          (do
+            (fs/mkdirs (str rd "/units"))
+            (doseq [l new x [".run" ".deps" ".types"]] (fs/rename (plan/unit-file w l x) (plan/unit-file rd l x)))
+            (lines-of-files (str rd "/empty") #{}
+                            (filter (fn [l] (contains? new? (subs l (inc (.indexOf l " "))))) (remove (fn [l] (= l "")) (str/split-lines (or (fs/read-text (str w "/empty")) "")))))
+            (swap! made into (mapcat (fn [l] (map (fn [[s n]] (str s "\t" n "\n")) (get of-file l))) new))
+            (when (seq missing) (cut-no! o missing "forms with no record\n"))
+            (swap! done into (remove (set missing) new))
+            true))))))
 
 (defn- cut-harvest!
-  "the harvest of a program of which no file stands, by several sessions at once (cut: vs.main.cut's :first, :rest and
-   :others, a list of files a session) -> the files that have no records yet, a set of their logicals: none, or those the
-   caller compiles in one session more, beside the records there are. given: inc-steps over all files. The first session
-   compiles its files while each other compiles its own; as one of these ends its records are written, and what the last files
-   (:rest) reach of them is worked out as after an edit (inc-steps with those files alone changed); once all are there the
-   first session installs that and compiles the last files.
+  "the harvest of a program of which no file stands, by several sessions at once (cut: vs.main.cut's :sets, a list of files a
+   session, and :rest) -> the files that have no records yet, a set of their logicals: none, or those the caller compiles in
+   one session more, beside the records there are. given: inc-steps over all files. Each session compiles its set; as one ends
+   a front process of its own writes its records (session-records!) and they are taken in beside the others'. Once the first
+   has ended, the last files' session is started, so there are never more at once than sets: it installs the served stream
+   and waits; when all records are there, what the last files (:rest) reach of them is worked out as after an edit (inc-steps
+   with those files alone changed), and it installs that and compiles them.
    A session that ended early, that refused a form, or whose records name a definition of a file it had not gives no records:
-   its files are the first session's last ones too. Why is a line of <rec>/../sessions.refused, and said.
-   Every session has the served stream's part the whole program reaches. MEASURED (2026-12-28, usermanager, the harvest's
-   stream replayed, types on): one session 221,112 ms; three 124,325, 126,118 and 122,275"
-  [ctx img key lay rec files {:keys [others] :as cut} {:keys [stream types steps lacks]} whole-of]
-  (let [rd (fs/dirname rec) ovf (b/ovf-words ctx) words (into ["lazy" "macros" "library"] ovf)
-        dir (fn [k] (str rd "/work" k)) dirs (mapv dir (range (inc (count others))))
-        lim (when (ses/builder-types? img) (ses/type-limit img))
-        logicals (mapv :logical files) mine (set (:first cut))
-        done (atom #{})   ;; the files whose records are written
-        eve (concat (when stream [["eve.vsrb" stream]]) (when types [["types.vsrb" types]]))
-        ;; what is no file of the program comes before all of them and is the stream's: every session has it
-        of (fn [ls] (let [s (set ls)] (filterv (fn [[op f]] (or (not= op :file) (contains? s f))) steps)))
-        ;; the definitions named that are of a file of the program the session had not (had: those it had)
-        apart (fn [had] (let [had (set had) nss (set (keep (fn [f] (when-not (contains? had (:logical f)) (rd/form-ns-name (:nsf f)))) files))]
-                          (fn [names] (filter (fn [n] (let [i (records/find-bytes n "/" 0)] (and (pos? i) (contains? nss (.slice n 0 i))))) names))))
-        ;; of a session that ended, the definitions its records name that it was not told of (known: each answers which)
-        untold (fn [w reqs a known]
-                 (let [names (records/names-made (str w "/p.rec") (apply concat (:rows a)) (map (fn [m] (parse-long (.slice m 0 (.indexOf m "=")))) (:mapping reqs)))]
-                   (seq (mapcat (fn [f] (f names)) known))))
-        ;; its records written: nil, or why they are not all there
-        written! (fn [w reqs a]
-                   (let [ls (harvest-write! key rd lay rec w reqs (:rows a) ovf)
-                         gone (filterv (fn [l] (str/starts-with? l "RECORDS-LOST ")) ls)
-                         lost (lost-lines (str/join "\n" ls))]
-                     (lines-of-files (str rd "/empty") #{} (keep (fn [l] (when (str/starts-with? l "RECORDS-EMPTY ") (subs l 14))) ls))
-                     (when (or (seq gone) (seq lost)) (str (str/join "\n" (concat gone lost)) "\n"))))
-        named (fn [more] (str "definitions it was not told of: " (str/join " " (take 9 more)) "\n"))
-        no! (fn [ls why]
-              (fs/append-file (str rd "/sessions.refused") (str "a session of " (count ls) " files gave no records: " why))
-              (b/err! ctx (str "vs: a session of " (count ls) " files gave no records, they are compiled again: " (first (str/split-lines why)) "\n")))
-        open (atom {})
-        start! (fn [w in out]
-                 (let [p (h/proc-open (session-argv ctx img w words) (merge in {:out :file :out-file out :err :pipe}))]
-                   (swap! open assoc (:id p) {:err (:err p) :said [] :rid (h/net-read-request (:err p) 65536 :text)})
-                   p))
-        out-of (fn [w] (str w ".out"))
-        answers (fn [w reqs] (ses/answer-rows (or (fs/read-text (out-of w)) "") (:reqs reqs)))
-        ;; the files done, each as its records come to, for inc-steps; one with a form no record holds is done no more
-        stand! (fn []
-                 (let [order (filterv (fn [l] (contains? @done l)) logicals)
-                       {:keys [units missing]} (records/program-run rec (mapv (fn [l] [l (or (fs/read-text (str lay "/" l)) "")]) order) (none-of rd))
-                       at (second (records/named-records rec [])) short (set (map first missing))]
-                   (when (seq short) (no! short (str "forms with no record: " (pr-str (vec (take 9 missing))) "\n")) (swap! done (fn [d] (reduce disj d short))))
-                   (doseq [l order] (when-not (contains? short l) (plan/keep-unit! rd rec l (get units l) at (fn [_] nil) lim true)))))
-        left (fn [] (set (remove @done logicals)))]
+   its files are the last session's too. Why is a line of <rec>/../sessions.refused, and said.
+   What a session says on its stderr is read whatever else is waited for: MEASURED before (2026-12-28), the front waited for
+   its second part to be read and the session for its stderr to be, and neither went on"
+  [ctx img key lay rec files {:keys [sets]} {:keys [stream types steps lacks]} whole-of]
+  (let [rd (fs/dirname rec) dirs (mapv (fn [k] (str rd "/work" k)) (range (inc (count sets)))) w0 (peek dirs)
+        logicals (mapv :logical files) open (atom {}) at-work (atom {}) feed (atom nil)
+        o {:ctx ctx :img img :key key :lay lay :rec rec :rd rd :logicals logicals :open open :at-work at-work :done (atom #{}) :made (atom [])
+           :lim (when (ses/builder-types? img) (ses/type-limit img)) :ns-of (into {} (map (fn [f] [(:logical f) (rd/form-ns-name (:nsf f))]) files))}
+        eve (concat (when stream [["eve.vsrb" stream]]) (when types [["types.vsrb" types]]))]
     (try
       (doseq [d dirs] (fs/rm-rf d) (fs/mkdirs d))
-      (fs/unlink (str rd "/empty"))
-      (fs/unlink (str rd "/sessions.refused"))
-      (let [w0 (first dirs)
-            r0 (harvest-requests! w0 lay "" eve (of (:first cut)) nil false)
-            a (start! w0 {:in :pipe} (out-of w0))
-            ;; not waited for: a pipe holds less than these requests, and the other sessions are to begin
-            sent (h/request! [:net :write (:in a) (:stream r0) "text"])
-            ran (into {} (map (fn [k ls]
-                                (let [w (nth dirs (inc k)) r (harvest-requests! w lay "" eve (of ls) nil true)]
-                                  [(:id (start! w {:in :text :in-text (:stream r)} (out-of w))) {:w w :reqs r :files ls}]))
-                              (range) others))
-            _ (step! rd "sessions' input written")
-            first?   ;; does the first session still wait for the last files
-            (loop [left ran first? true]
-              (if (empty? left)
-                first?
-                (let [end (ended! open) x (get left (:id end))]
-                  (step! rd (if x (str "session of " (count (:files x)) " files") "the first session, before its last files"))
-                  (if (nil? x)
-                    (do (no! mine (str "ended before its last files\n" (or (harvest-refused (answers w0 r0) end (:err end)) "")))
-                        (recur left false))
-                    (let [a (answers (:w x) (:reqs x))
-                          why (or (harvest-refused a end (:err end))
-                                  (when-let [more (untold (:w x) (:reqs x) a (keep identity [lacks (apart (:files x))]))] (named more))
-                                  (written! (:w x) (:reqs x) a))]
-                      (if why (no! (:files x) why) (swap! done into (:files x)))
-                      (step! rd "its records written")
-                      (recur (dissoc left (:id end)) first?))))))]
-        (stand!)
-        (when first?
-          ;; a file that two sessions compile, this one among them, it has: it is given no records of it
-          (let [late (set (remove mine (left))) g (inc-steps rd lay rec img (filterv (fn [f] (or (contains? late (:logical f)) (and (contains? @done (:logical f)) (not (contains? mine (:logical f)))))) files)
-                                                             late {} (whole-of late) nil (j/java-builtin ctx) [])
+      (doseq [f ["empty" "sessions.refused"]] (fs/unlink (str rd "/" f)))
+      ;; what is no file of the program comes before all of them and is the stream's: every session has it
+      (doseq [[w ls] (map vector dirs sets)]
+        (let [s (set ls) r (harvest-requests! w lay "" eve (filterv (fn [[op f]] (or (not= op :file) (contains? s f))) steps) nil true)]
+          (cut-start! o w {:in :text :in-text (:stream r)} {:w w :files ls :reqs (dissoc r :stream)})))
+      (let [r0 (harvest-requests! w0 lay "" eve (filterv (fn [[op f]] (not= op :file)) steps) nil false)]
+        (step! rd "sessions' input written")
+        (loop []
+          (when (some (fn [x] (not (:last x))) (vals @at-work))
+            (let [end (ended! open) {:keys [w files reqs writes] :as x} (get @at-work (:id end))]
+              (swap! at-work dissoc (:id end))
+              (cond
+                (:last x) (do (cut-no! o [] (str "the last files' ended before it had them, exit " (:exit end) " " (:signal end) "\n")) (step! rd "the last files' session, early"))
+                writes (do (when-not (fs/file? (str w "/told")) (b/err! ctx (:err end)))
+                           (cut-take! o w files [lacks] true)
+                           (step! rd (str "records of " (count files) " files")))
+                :else (do (step! rd (str "session of " (count files) " files"))
+                          (cut-started! o (h/proc-open (t/front-argv ctx ["--session-records" (cut-job! o w files reqs end nil)]) {:in :null :out :null :err :pipe :env (t/child-env ctx)})
+                                        (assoc x :writes true))
+                          (when (nil? @feed)
+                            (let [p (cut-start! o w0 {:in :pipe} {:last true})]
+                              (reset! feed {:in (:in p) :parts [(:stream r0)] :busy false :close? false})
+                              (pump! open feed))))))
+            (recur)))
+        (when (seq @at-work)
+          (let [late (cut-left o) done @(:done o) ls (filterv late logicals)
+                g (inc-steps rd lay rec img (filterv (fn [f] (or (contains? late (:logical f)) (contains? done (:logical f)))) files) late {} (whole-of late) nil (j/java-builtin ctx) [])
                 r1 (harvest-requests! w0 lay "last-" (when (:types g) [["types.vsrb" (:types g)]]) (concat (:first g) (:steps g)) r0 true)
-                _ (step! rd "what the last files reach")
-                _ (h/value-of (h/await! sent))
-                _ (h/net-write (:in a) (:stream r1) :text)
-                _ (h/net-close (:in a))
-                end (ended! open)
-                _ (step! rd "the first session")
-                a (answers w0 r1) refused (harvest-refused a end (:err end))
-                ;; a form of the last files refused, or these told of too little: its own files it has compiled as it should
-                own? (and (not (:missing a)) (empty? (ses/e-rows (vec (apply concat (take (count (:reqs r0)) (:rows a)))))))
-                no (when-not own? refused)
-                more (when own? (or refused (when-let [m (untold w0 r1 a (keep identity [lacks (:lacks g)]))] (named m))))
-                why (or no (written! w0 (if more (assoc r1 :mapping (:mapping r0)) r1) a))]
-            (cond why (no! (into mine late) why)
-                  more (do (no! late more) (swap! done into mine))
-                  :else (reset! done (set logicals)))
-            (step! rd "its records written")))
-        (if (empty? (left))
-          (do (with-out-str (records/stamps lay rec))
-              (doseq [f ["harvest.unplaced" "harvest.refused"]] (fs/unlink (str rd "/" f)))
-              (step! rd "records stamped"))
-          (stand!))
-        (left))
+                theirs (str w0 "/theirs")]
+            (fs/write-file theirs (str/join (map (fn [n] (str n "\n")) (mapcat (fn [l] (map :name (plan/defs-in (plan/deps-part rd l)))) done))))
+            (step! rd "what the last files reach")
+            (swap! feed (fn [f] (assoc f :parts (conj (vec (:parts f)) (:stream r1)) :close? true)))
+            (pump! open feed)
+            (let [end (ended! open)]
+              (step! rd (str "session of the last " (count ls) " files"))
+              (session-records! (cut-job! o w0 ls r1 end theirs))
+              (cut-take! o w0 ls [lacks (:lacks g)] false)
+              (step! rd "their records")))))
+      (fs/write-file (str rd "/made") (str/join @(:made o)))
+      (when (empty? (cut-left o))
+        (with-out-str (records/stamps lay rec))
+        (doseq [f ["harvest.unplaced" "harvest.refused"]] (fs/unlink (str rd "/" f)))
+        (step! rd "records stamped"))
+      (cut-left o)
       (catch :default e
-        (let [l (left)] (no! l (str "threw: " (ex-message e) "\n")) (try (stand!) (catch :default _ nil)) l))
+        (let [l (cut-left o)] (cut-no! o l (str "threw: " (ex-message e) "\n")) l))
       (finally
-        (doseq [id (keys @open)] (try (h/proc-kill id nil) (h/proc-wait id) (catch :default _ nil)))
-        (doseq [d dirs] (fs/rm-rf d) (fs/unlink (out-of d)))))))
+        (doseq [id (remove (fn [id] (= id :feed)) (keys @open))] (try (h/proc-kill id nil) (h/proc-wait id) (catch :default _ nil)))
+        (doseq [d dirs] (fs/rm-rf d) (fs/unlink (str d ".out")))))))
 
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
@@ -788,25 +847,23 @@
                         (or (seat/free-mb fs/read-text) (cut/mac-free-mb (said ["vm_stat"]))))]
     (when (> n 1)
       (let [words (fn [t] (set (str/split t #"[\s()\[\]{}'`\"]+")))
-            ;; what a file requires: the namespaces its ns form and its like name, whole or behind a prefix list's first part
-            requires (loop [us units before [] out {}]
-                       (if (empty? us)
-                         out
-                         (let [u (first us) w (words (names-text (:forms u))) t (str/join "\n" (:forms u))
-                               ;; a definition of a namespace may be named whole where nothing requires it: another file did
-                               named? (fn [n] (or (contains? w n) (str/includes? t (str n "/"))
-                                                  (loop [i (records/find-bytes n "." 0)]
-                                                    (cond (< i 0) false
-                                                          (and (contains? w (.slice n 0 i)) (contains? w (.slice n (inc i) (.-length n)))) true
-                                                          :else (recur (records/find-bytes n "." (inc i)))))))]
-                           (recur (rest us) (conj before u) (assoc out (:logical u) (mapv :logical (filter (fn [b] (named? (:ns b))) before)))))))
-            by (into {} (map (fn [u] [(:logical u) u]) units))
-            defines (memo1 (fn [l] (filterv some? (map (fn [f] (when (str/starts-with? f "(defmacro") (let [d (ses/def-head f)] (when d (.slice d (inc (.lastIndexOf d "/")) (.-length d)))))) (:forms (get by l))))))
-            macros (memo1 (fn [l] (let [t (str/join "\n" (:forms (get by l)))]
-                                      (filterv (fn [q] (some (fn [m] (or (str/includes? t (str "(" m)) (str/includes? t (str "/" m)))) (defines q))) (get requires l)))))
+            ;; what a file requires: the namespaces its ns form and its like name, whole or behind a prefix list's first part,
+            ;; and those of a require inside another form: MEASURED (2026-12-28), instaparse.viz tries rhizome.viz in a `try` and
+            ;; takes instaparse.viz-not-found in its catch; without it in the session the form is refused (`No such namespace: r`)
+            asks? (fn [f] (some (fn [h] (>= (records/find-bytes f h 0) 0)) ["(require " "(use "]))
+            requires (into {} (map (fn [u] ; nothing requires the program, the last
+                                     (let [w (words (str/join "\n" (cons (names-text (:forms u)) (filter asks? (:forms u))))) t (str/join "\n" (:forms u))
+                                           ;; a definition of a namespace may be named whole where nothing requires it: another file did
+                                           named? (fn [n] (or (contains? w n) (str/includes? t (str n "/"))
+                                                              (loop [i (records/find-bytes n "." 0)]
+                                                                (cond (< i 0) false
+                                                                      (and (contains? w (.slice n 0 i)) (contains? w (.slice n (inc i) (.-length n)))) true
+                                                                      :else (recur (records/find-bytes n "." (inc i)))))))]
+                                       [(:logical u) (mapv :logical (filter (fn [b] (and (not= (:logical b) (:logical u)) (named? (:ns b)))) (pop (vec units))))])))
+                           units)
             size (into {} (map (fn [u] [(:logical u) (reduce (fn [n f] (+ n (.-length f))) 0 (:forms u))]) units))
             files (mapv :logical units)]
-        (some (fn [n] (cut/cut n files requires macros size 30000)) (range n 1 -1))))))
+        (some (fn [n] (cut/cut n files requires size 30000)) (range n 1 -1))))))
 
 (defn meanings "each unit's mark (unit-marks): {logical mark}" [ctx units]
   (into {} (map (fn [[l m]] [l (:mark m)]) (unit-marks ctx units))))
@@ -2656,6 +2713,7 @@
       :src (src ctx p)
       :test (t/test-mode (with-overflow ctx (:long-overflow (:options p))) p)
       ;; a sixth word, `throw`, is the parent run's overflow mode (vs.main: the mode is a word of the command line)
+      :session-records (session-records! (:file p))
       :test-one (let [[f res dir tmo core ovf] (:args p)]
                   (t/test-one-to (with-overflow (b/table-ctx ctx) ovf) f res dir (parse-long tmo) (= core "1")))
       :compile-windowed (let [ctx (with-overflow (b/table-ctx ctx) (:long-overflow p))]

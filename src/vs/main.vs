@@ -18,7 +18,8 @@
 ;; THE WORK (§5a groups 3, 4 and 5): compile (and `--print-sources`), run, `<file>.vs`, eval, -e, count, detranspile,
 ;; dwarf, src, src!, the clj grammar's script / stdin / -e runs and test are done by vs.main.run (vs.main.test for test)
 ;; on the native engine (vs.main.build: every program the bash ran under wasmtime runs as `<aot> … <module>` through
-;; the vs.host bridge). Three argvs are the front's own children, never typed: `--test-one <file> <result> <dir>
+;; the vs.host bridge). Four argvs are the front's own children, never typed: `--session-records <job>` (the records of one
+;; compile session of a first launch), `--test-one <file> <result> <dir>
 ;; <timeout> <core>` (a --jobs file) and `--compile-windowed` / `--compile-core <file>` (a bounded compile) — the
 ;; bash's test_one subshell and `vs-wasm-leg --compile-windowed`; through bin/vs the bash calls them unknown options.
 ;;
@@ -692,6 +693,7 @@
       ;; `vs-wasm-leg --compile-windowed` and its test_one subshell
       ;; a sixth word of --test-one and a second of the compile children is the overflow mode of the parent's run
       ;; (`throw`; absent for the default): the mode is a word of the command line here too, never the environment
+      (and (= verb "--session-records") (= 1 (count args))) {:do :session-records :file (first args)}
       (and (= verb "--test-one") (contains? #{5 6} (count args))) {:do :test-one :args args}
       (and (contains? #{"--compile-windowed" "--compile-core"} verb) (contains? #{1 2} (count args)))
       (cond-> {:do :compile-windowed :file (first args) :single (= verb "--compile-core")}

@@ -1687,10 +1687,11 @@
 (defn split-max
   "s.split(chr(c), n): at most n splits, the rest in the last field"
   [s c n]
-  (let [sep (b/byte-str c) len (count s)]
-    (loop [st 0 k 0 out []]
-      (let [i (if (< k n) (find-bytes s sep st) -1)]
-        (if (< i 0) (conj out (subs s st len)) (recur (inc i) (inc k) (conj out (subs s st i))))))))
+  (let [len (count s)]
+    (loop [st 0 i 0 k 0 out []]
+      (cond (or (>= i len) (= k n)) (conj out (subs s st len))
+            (= (.charCodeAt s i) c) (recur (inc i) (inc i) (inc k) (conj out (subs s st i)))
+            :else (recur st (inc i) k out)))))
 
 
 ;; THE TYPED ENTRY (type-system unit 2, step 4; docs/type-system/U2-unboxing.md §2.2 (c)): a definition's typed instances
@@ -1748,25 +1749,48 @@
 (defn parse-prec
   "records.py parse_prec: a session's p.rec -> [[{:form :kind :name :leaves [[address bytes] …]} …] [[cid capc argc] …]]"
   [b]
+  ;; each LEB is read by two loops in place: MEASURED before (2026-12-28, VS's own writer, 1.5 MB of LEBs): a call for a
+  ;; LEB's value and one for its end 2,092 ms, the loops in place 32 ms; this function was 3.0 s of a session's records
   (let [n (count b)]
     (loop [p 0 recs [] clos []]
       (if (>= p n)
         [recs clos]
-        (let [t (wasm/uleb b p) p (wasm/leb-end b p)]
+        (let [t (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+              p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))]
           (cond
             (= t 0) (recur p recs clos)
             (= t 1)
-            (let [form (wasm/uleb b p) p (wasm/leb-end b p) kind (wasm/uleb b p) p (wasm/leb-end b p) nl (wasm/uleb b p) p (wasm/leb-end b p) name (subs b p (+ p nl)) p (+ p nl) lc (wasm/uleb b p) p (wasm/leb-end b p)
+            (let [form (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                  p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))
+                  kind (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                  p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))
+                  nl (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                  p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))
+                  name (subs b p (+ p nl)) p (+ p nl)
+                  lc (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                  p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))
                   [lv p] (loop [k 0 p p lv []]
                            (if (= k lc) [lv p]
-                               (let [a (wasm/uleb b p) p (wasm/leb-end b p) ll (wasm/uleb b p) p (wasm/leb-end b p)] (recur (inc k) (+ p ll) (conj lv [a (subs b p (+ p ll))])))))
-                  ml (wasm/uleb b p) p (wasm/leb-end b p)]
+                               (let [a (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                                     p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))
+                                     ll (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                                     p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))]
+                                 (recur (inc k) (+ p ll) (conj lv [a (subs b p (+ p ll))])))))
+                  ml (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                  p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))]
               (recur p (conj recs {:form form :kind kind :name name :leaves lv :modlen ml}) clos))
             (= t 2)
-            (let [cnt (wasm/uleb b p) p (wasm/leb-end b p)
+            (let [cnt (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                  p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))
                   [clos p] (loop [k 0 p p clos clos]
                              (if (= k cnt) [clos p]
-                                 (let [l (wasm/uleb b p) p (wasm/leb-end b p) cid (subs b p (+ p l)) p (+ p l) a (wasm/uleb b p) p (wasm/leb-end b p) c (wasm/uleb b p) p (wasm/leb-end b p)]
+                                 (let [l (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                                       p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))
+                                       cid (subs b p (+ p l)) p (+ p l)
+                                       a (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                                       p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))
+                                       c (loop [i p r 0 m 1] (let [x (.charCodeAt b i)] (if (< x 128) (+ r (* x m)) (recur (inc i) (+ r (* (- x 128) m)) (* m 128)))))
+                                       p (loop [i p] (if (< (.charCodeAt b i) 128) (inc i) (recur (inc i))))]
                                    (recur (inc k) p (conj clos [cid a c])))))]
               (recur p recs clos))
             :else (die 1 (cat* "p.rec: tag " (str t) " at " (str p)))))))))
@@ -2060,30 +2084,30 @@
         text-of (fn [rid] (if (contains? @texts rid) (get @texts rid)
                               (let [t (read-bytes (join-path sdir (second (om-get reqsrc rid))))] (swap! texts assoc rid t) t)))
         p1 (reduce (fn [st f]
-                     (let [tag (first f)]
-                       (cond
-                         (= tag "Y") (let [r0 (to-int (nth f 1))] (assoc st :ys (assoc (:ys st) r0 (conj (get (:ys st) r0 []) [(nth f 7) (to-int (nth f 2))]))))
-                         (= tag "J") (let [r0 (to-int (nth f 1))] (assoc st :js (assoc (:js st) r0 (conj (get (:js st) r0 []) (nth f 7)))))
+                     (let [tag (.charCodeAt (first f) 0)]
+                       (cond   ;; a tag is one letter: Y 89 J 74 X 88 K 75 D 68 I 73 C 67 F 70
+                         (= tag 89) (let [r0 (to-int (nth f 1))] (assoc st :ys (assoc (:ys st) r0 (conj (get (:ys st) r0 []) [(nth f 7) (to-int (nth f 2))]))))
+                         (= tag 74) (let [r0 (to-int (nth f 1))] (assoc st :js (assoc (:js st) r0 (conj (get (:js st) r0 []) (nth f 7)))))
                          ;; THE TYPED ENTRY (type-system unit 2): a named def's typed / typed-call lines; a later form of the
                          ;; same name replaces them
-                         (= tag "X") (let [r0 (to-int (nth f 1)) e (typed-row-entry (nth f 7))]
+                         (= tag 88) (let [r0 (to-int (nth f 1)) e (typed-row-entry (nth f 7))]
                                        (if (nil? e)
                                          st
                                          (let [nm (nth e 0) o (get (:xs st) nm)]
                                            (assoc st :xs (assoc (:xs st) nm (if (and (some? o) (= (:r0 o) r0))
                                                                               (assoc o :lines (conj (:lines o) (nth e 1)))
                                                                               {:r0 r0 :lines [(nth e 1)]}))))))
-                         (= tag "K") (let [r0 (to-int (nth f 1)) nr (to-int (nth f 2)) s (to-int (nth f 3)) e (to-int (nth f 4))]
+                         (= tag 75) (let [r0 (to-int (nth f 1)) nr (to-int (nth f 2)) s (to-int (nth f 3)) e (to-int (nth f 4))]
                                        (assoc st :kinfo (om-put (:kinfo st) r0 {:name (nth f 7) :r0 r0 :nr nr :s s :e e :deps (get (:ys st) r0 [])})
                                               :ys (dissoc (:ys st) r0)))
-                         (= tag "D") (let [e (to-int (nth f 6))] (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) e) :end e))
+                         (= tag 68) (let [e (to-int (nth f 6))] (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) e) :end e))
                          ;; an install has no D row: its I row counts the records it brought, after those before it. MEASURED
                          ;; before (2026-12-27): a file installed between two loaded ones counted as the later one's, its two
                          ;; functions were refused (`its home … is not mapped in this write`) and the program was linked whole
-                         (and load? (= tag "I")) (let [e (+ (:end st) (to-int (nth f 2)))] (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) e) :end e))
-                         (= tag "C") (let [rid (to-int (nth f 1))] (assoc st :cby (assoc (:cby st) rid (conj (get (:cby st) rid []) [(to-int (nth f 4)) (to-int (nth f 3)) (nth f 7)]))))
+                         (and load? (= tag 73)) (let [e (+ (:end st) (to-int (nth f 2)))] (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) e) :end e))
+                         (= tag 67) (let [rid (to-int (nth f 1))] (assoc st :cby (assoc (:cby st) rid (conj (get (:cby st) rid []) [(to-int (nth f 4)) (to-int (nth f 3)) (nth f 7)]))))
                          ;; TYPES AS FACTS (U1 §2.6): F <id> 0 0 0 0 0 <name> <text> — the name is field 7 up to its first space
-                         (and (= tag "F") (= (count f) 8))
+                         (and (= tag 70) (= (count f) 8))
                          ;; and a certificate line (U7 §2.6, §3 step 6): a `cost ` text; a `cost v1 ` head starts the name's lines
                          ;; afresh, so a later form of the name replaces them
                          (let [x (nth f 7) i (index-of-byte x 32 0)]
@@ -2300,100 +2324,118 @@
                                  (body-parts s a e))))
                        secs))))))
 
+(defn- seen-ints "the numbers under 512 marked in m, with those of big" [m big]
+  (loop [i 0 out big] (if (= i 512) out (recur (inc i) (if (= (aget m i) 1) (conj out i) out)))))
+
+(defn- code-walk
+  "the code section [a e) of module s, walked once, every address of a leaf (addr-idx: address -> its number; lo the least)
+   by `# <number>` -> {:pay its canonical payload :sites the offsets pos-map answers by, [raw offset, body, offset in the
+   canonical body] in order :seen the leaves met, marked :offs the memory offsets (mem-offsets' set) :calls the functions
+   called :i64 the leaf sites that are i64.const}. The bytes between two leaf sites are one run.
+   One loop, each LEB read by a loop in place, the opcode table a local, what is met marked in an array and a set made of it
+   at the end. MEASURED before (2026-12-28, VS's own writer, 2,161 modules): this walk by calls 7.1 s and the same walk
+   again for the marks' offsets 0.9 s, of 36 s"
+  [s a e addr-idx lo n]
+  (let [oc op-class seen (int-array (max n 1)) offs (int-array 512) calls (int-array 512) big-offs (atom #{}) big-calls (atom #{})
+        cnt (wasm/uleb s a)]
+    (loop [bi 0 p (wasm/leb-end s a) bodies [] sites [] i64 0]
+      (if (= bi cnt)
+        {:pay (cat* (b/uleb bi) (joined bodies)) :sites sites :seen seen :offs (seen-ints offs @big-offs) :calls (seen-ints calls @big-calls) :i64 i64}
+        (let [sz (wasm/uleb s p) bs (wasm/leb-end s p) be (+ bs sz) nl (wasm/uleb s bs)
+              is (loop [j 0 q (wasm/leb-end s bs)] (if (< j nl) (recur (inc j) (inc (wasm/leb-end s q))) q))
+              ;; moved: how much further from its body's start an offset is in the canonical body than here
+              [nb sites i64]
+              (loop [p is cut bs moved 0 parts [] sites (conj sites [is bi (- is bs)]) i64 i64]
+                (if (>= p be)
+                  [(if (= cut bs) (subs s bs be) (joined (conj parts (subs s cut be)))) (conj sites [be bi (+ (- be bs) moved)]) i64]
+                  (let [op (.charCodeAt s p) c (aget oc op)]
+                    (if (= c 0)
+                      (recur (inc p) cut moved parts sites i64)
+                      (let [q (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))]
+                        (cond
+                          (= op 0x41)
+                          (let [k (if (or (> (- q p) 2) (< lo 64)) (get addr-idx (wasm/sleb s (inc p))) nil)]
+                            (if (nil? k)
+                              (recur q cut moved parts sites i64)
+                              (let [at (+ (- p bs) moved) after (+ at (+ 1 (b/uleb-len k)))]
+                                (aset seen k 1)
+                                (recur q q (- after (- q bs)) (conj (conj (conj parts (subs s cut p)) "#") (b/uleb k))
+                                       (conj (conj sites [p bi at]) [q bi after]) i64))))
+                          (= op 0x42)
+                          (recur q cut moved parts sites (if (and (or (> (- q p) 2) (< lo 64)) (contains? addr-idx (wasm/sleb s (inc p)))) (inc i64) i64))
+                          (or (= op 0x10) (= op 0x12))
+                          (let [c0 (.charCodeAt s (inc p)) x (if (< c0 128) c0 (wasm/uleb s (inc p)))]
+                            (if (< x 512) (aset calls x 1) (swap! big-calls conj x))
+                            (recur q cut moved parts sites i64))
+                          (= c 1) (recur q cut moved parts sites i64)
+                          (= c 2)
+                          (let [q2 (loop [q q] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))]
+                            (when (and (>= op 0x28) (<= op 0x3e))
+                              (let [c0 (.charCodeAt s q) x (if (< c0 128) c0 (wasm/uleb s q))]
+                                (if (< x 512) (aset offs x 1) (swap! big-offs conj x))))
+                            (recur q2 cut moved parts sites i64))
+                          :else
+                          (do (when (= op 0xfe)
+                                (let [x (wasm/uleb s (inc p)) r (wasm/leb-end s (inc p))]
+                                  (when (not (= x 3))
+                                    (let [x (wasm/uleb s (wasm/leb-end s r))] (if (< x 512) (aset offs x 1) (swap! big-offs conj x))))))
+                              (recur (step s p) cut moved parts sites i64))))))))]
+          (recur (inc bi) be (conj (conj bodies (b/uleb (count nb))) nb) sites i64))))))
+
 (defn- canonical
   "records.py canonical: a session's module (leaves as i32.const <address>) and its leaves [[address bytes] …] ->
    [canonical bytes, the leaf order [address …], the vs.pos payload or nil, the module's memory offsets (mem-offsets:
-   a leaf rewrite moves no memarg, so the one walk serves both), what it calls, does it call `h`'s c0, c1 or c2]"
+   a leaf rewrite moves no memarg, so the one walk serves both), what it calls, does it call `h`'s c0, c1 or c2, what
+   pos-map asks: [the code section's start and end, code-walk's sites], or nil without code]"
   [s leaves]
-  (let [addr-idx (reduce (fn [m [k [a _]]] (if (contains? m a) (die 1 (cat* "records: a leaf address twice in one record: " (str a))) (assoc m a k)))
-                         {} (map-indexed vector leaves))
+  (let [n (count leaves)
+        addr-idx (loop [k 0 m {}]
+                   (if (= k n) m
+                       (let [a (first (nth leaves k))]
+                         (if (contains? m a) (die 1 (cat* "records: a leaf address twice in one record: " (str a))) (recur (inc k) (assoc m a k))))))
+        lo (loop [k 0 lo 0] (if (= k n) lo (let [a (first (nth leaves k))] (recur (inc k) (if (or (= k 0) (< a lo)) a lo)))))
         names (mapv second leaves)
         _ (when (not= (count (set names)) (count names)) (die 1 "records: two leaves of one record share name bytes — their imports cannot be told apart"))
-        walked (atom [[] #{} #{} #{} 0]) pos (atom nil) hc (atom nil)
-        out (reduce
-             (fn [out [id a e]]
-               (cond
-                 (and (or (= id 6) (= id 11))) (die 1 (cat* "records: a record module with a global or data section (section " (str id) ")"))
-                 (and (= id 0) (let [nl (wasm/uleb s a) q (wasm/leb-end s a)] (= (subs s q (+ q nl)) "vs.pos")))
-                 (let [nl (wasm/uleb s a) q (wasm/leb-end s a)] (reset! pos (subs s (+ q nl) e)) out)
-                 (= id 10)
-                 ;; cut only at a leaf site: the bytes between are one run (MEASURED 2026-11-24: a piece an
-                 ;; instruction was 35.6 s of a 1,362-unit write)
-                 (let [w (each-body s a e
-                                    (fn [[bodies seen offs calls i64] bs is be]
-                                      (loop [p is cut bs parts [] seen seen offs offs calls calls i64 i64]
-                                        (if (>= p be)
-                                          (let [nb (if (= cut bs) (subs s cut be) (joined (conj parts (subs s cut be))))]
-                                            [(conj bodies (b/uleb (count nb)) nb) seen offs calls i64])
-                                          (let [op (.charCodeAt s p) k (aget op-class op) q (if (= k 0) (inc p) (if (= k 1) (wasm/leb-end s (inc p)) (step s p)))]
-                                            (cond
-                                              (= k 0) (recur q cut parts seen offs calls i64)
-                                              (= op 0x41)
-                                              (let [v (wasm/sleb s (inc p)) k (get addr-idx v)]
-                                                (if (some? k)
-                                                  (recur q q (conj parts (subs s cut p) "#" (b/uleb k)) (if (contains? seen v) seen (conj seen v)) offs calls i64)
-                                                  (recur q cut parts seen offs calls i64)))
-                                              (= op 0x42) (recur q cut parts seen offs calls (if (contains? addr-idx (wasm/sleb s (inc p))) (inc i64) i64))
-                                              (or (= op 0x10) (= op 0x12))
-                                              (let [x (wasm/uleb s (inc p))] (recur q cut parts seen offs (if (contains? calls x) calls (conj calls x)) i64))
-                                              (= k 1) (recur q cut parts seen offs calls i64)
-                                              (and (>= op 0x28) (<= op 0x3e))
-                                              (let [o (wasm/uleb s (wasm/leb-end s (inc p)))] (recur q cut parts seen (if (contains? offs o) offs (conj offs o)) calls i64))
-                                              (= op 0xfe)
-                                              (let [x (wasm/uleb s (inc p)) r (wasm/leb-end s (inc p)) o (if (= x 3) nil (wasm/uleb s (wasm/leb-end s r)))]
-                                                (recur q cut parts seen (if (or (nil? o) (contains? offs o)) offs (conj offs o)) calls i64))
-                                              :else (recur q cut parts seen offs calls i64))))))
-                                    @walked)
-                       bodies (nth w 0)]
-                   (reset! walked (assoc w 0 []))
-                   (conj out [id (cat* (b/uleb (quot (count bodies) 2)) (joined bodies))]))
-                 :else (conj out [id (subs s a e)])))
-             [] (sections s))
-        [_ seen offs calls i64] @walked]
-    (when (> i64 0) (die 1 (cat* "records: " (str i64) " leaf sites are i64.const — the canonical form carries i32 leaves only")))
-    (when (some (fn [[a _]] (not (contains? seen a))) leaves) (die 1 "records: leaves the stream names that no i32.const holds"))
-    (let [order (mapv first leaves)
+        [out pos w at]
+        (reduce
+         (fn [[out pos w at] [id a e]]
+           (cond
+             (or (= id 6) (= id 11)) (die 1 (cat* "records: a record module with a global or data section (section " (str id) ")"))
+             (and (= id 0) (let [nl (wasm/uleb s a) q (wasm/leb-end s a)] (= (subs s q (+ q nl)) "vs.pos")))
+             (let [nl (wasm/uleb s a) q (wasm/leb-end s a)] [out (subs s (+ q nl) e) w at])
+             (= id 10) (let [w (code-walk s a e addr-idx lo n)] [(conj out [id (:pay w)]) pos w (or at [a e (:sites w)])])
+             :else [(conj out [id (subs s a e)]) pos w at]))
+         [[] nil nil nil] (sections s))]
+    (when (and (some? w) (> (:i64 w) 0)) (die 1 (cat* "records: " (str (:i64 w)) " leaf sites are i64.const — the canonical form carries i32 leaves only")))
+    (when (and (> n 0) (or (nil? w) (let [seen (:seen w)] (loop [k 0] (cond (= k n) false (= (aget seen k) 1) (recur (inc k)) :else true)))))
+      (die 1 "records: leaves the stream names that no i32.const holds"))
+    (let [hc (atom nil) calls (if (nil? w) #{} (:calls w))
           out (mapv (fn [[id pay]]
                       (if (= id 2)
                         (let [[end h] (import-scan pay) from (wasm/leb-end pay 0)]
                           (reset! hc h)
                           ;; the entries stand as they are, the leaves' after them
                           [id (joined (reduce (fn [v lb] (conj v (b/byte-str 1) "l" (b/uleb (count lb)) lb (b/byte-str 3) "\u007f\u0000"))
-                                              [(b/uleb (+ (wasm/uleb pay 0) (count order))) (subs pay from end)] names))])
+                                              [(b/uleb (+ (wasm/uleb pay 0) n)) (subs pay from end)] names))])
                         [id pay]))
                     out)]
-      (when (and (seq order) (not (some (fn [[id _]] (= id 2)) out))) (die 1 "records: leaves but no import section"))
-      [(joined (reduce (fn [v [id pay]] (conj v (b/byte-str id) (b/uleb (count pay)) pay)) ["\u0000asm\u0001\u0000\u0000\u0000"] out)) order @pos offs calls
-       (boolean (some (fn [i] (contains? calls i)) @hc))])))
+      (when (and (> n 0) (not (some (fn [[id _]] (= id 2)) out))) (die 1 "records: leaves but no import section"))
+      [(joined (reduce (fn [v [id pay]] (conj v (b/byte-str id) (b/uleb (count pay)) pay)) ["\u0000asm\u0001\u0000\u0000\u0000"] out))
+       (mapv first leaves) pos (if (nil? w) #{} (:offs w)) calls (boolean (some (fn [i] (contains? calls i)) @hc)) at])))
 
 (defn- pos-map
-  "records.py pos_map: a vs.pos mark's raw offset -> `b<body>+<offset in the canonical body>` · `c+<n>` · `e+<n>`"
-  [s leaves]
-  (let [addrs (into {} (map-indexed (fn [k [a _]] [a k]) leaves))
-        code (some (fn [[id a e]] (when (= id 10) [a e])) (sections s))
-        sites (if (nil? code) []
-                  (let [[a e] code]
-                    (reduce (fn [sites [bi [bs is be]]]
-                              ;; records.py keeps a mark per instruction; between leaf sites raw and canonical
-                              ;; offsets move together, so the instruction that starts each run serves the same
-                              ;; answer (a site's own start, the instruction after it, the body's start and end)
-                              (let [pre (- is bs)
-                                    [sites new] (loop [p is sites (conj sites [is bi pre]) new pre]
-                                                  (if (>= p be) [sites new]
-                                                      (let [op (.charCodeAt s p) q (step s p)]
-                                                        (if (and (= op 0x41) (contains? addrs (wasm/sleb s (inc p))))
-                                                          (let [n2 (+ new 1 (b/uleb-len (get addrs (wasm/sleb s (inc p)))))]
-                                                            (recur q (conj (conj sites [p bi new]) [q bi n2]) n2))
-                                                          (recur q sites (+ new (- q p)))))))]
-                                (conj sites [be bi new])))
-                            [] (map-indexed vector (body-parts s a e)))))
-        ks (mapv first sites)]
+  "records.py pos_map: a vs.pos mark's raw offset -> `b<body>+<offset in the canonical body>` · `c+<n>` · `e+<n>`, by what
+   canonical's walk of the module kept (at). records.py keeps a mark per instruction; between leaf sites raw and canonical
+   offsets move together, so the instruction that starts each run serves the same answer (a site's own start, the
+   instruction after it, the body's start and end)"
+  [at]
+  (let [[a e sites] at n (count sites)]
     (fn [off]
-      (cond (or (nil? code) (< off (first code))) (cat* "c+" (str off))
-            (>= off (second code)) (cat* "e+" (str (- off (second code))))
-            :else (let [j (dec (bisect-right ks off))]
+      (cond (or (nil? at) (< off a)) (cat* "c+" (str off))
+            (>= off e) (cat* "e+" (str (- off e)))
+            :else (let [j (loop [lo 0 hi n] (if (< lo hi) (let [mid (quot (+ lo hi) 2)] (if (< off (first (nth sites mid))) (recur lo mid) (recur (inc mid) hi))) (dec lo)))]
                     (if (< j 0) (cat* "c+" (str off))
-                        (let [[a bi new] (nth sites j)] (cat* "b" (str bi) "+" (str (+ new (- off a)))))))))))
+                        (let [[r bi new] (nth sites j)] (cat* "b" (str bi) "+" (str (+ new (- off r)))))))))))
 
 (defn- rstrip-py "str.rstrip(): trailing whitespace off (Latin-1 code points)" [s]
   (let [e (loop [e (count s)] (if (and (> e 0) (space? (.charCodeAt s (dec e)))) (recur (dec e)) e))] (subs s 0 e)))
@@ -2425,7 +2467,7 @@
       (if (>= i n)
         (if (nil? parts) (cat* "\"" s "\"") (joined (conj parts (subs s st n) "\"")))
         (let [c (.charCodeAt s i)]
-          (if (and (>= c 32) (< c 127) (not= c 0x22) (not= c 0x5c))
+          (if (and (>= c 32) (< c 127) (not (= c 0x22)) (not (= c 0x5c)))
             (recur (inc i) st parts)
             (recur (inc i) (inc i) (conj (or parts ["\""]) (subs s st i)
                                          (if (or (= c 0x22) (= c 0x5c)) (cat* "\\" (b/byte-str c)) (cat* "\\x" (wasm/hex2 c)))))))))))
@@ -2551,7 +2593,7 @@
                   (let [r (nth recs i)]
                     (if (= (count raw) 0)
                       [(conj mods {:role role :kind (:kind r) :canon "" :leaves [] :offs #{}}) poss]
-                      (let [[canon order pos offs] c
+                      (let [[canon order pos offs _ _ at] c
                             lb (into {} (:leaves r))
                             m {:role role :kind (:kind r) :canon canon :leaves (mapv (fn [a] (get lb a)) order) :offs offs}
                             m (if (and (clo? (:name r)) (contains? cidinfo (:name r)))
@@ -2564,7 +2606,7 @@
                                 m)
                             m (if (and (contains? #{1 2 3 4} (:kind r)) (not (:cid m)) (> (count (:name r)) 0) (not= (:name r) name))
                                 (assoc m :fname (esc (:name r))) m)]
-                        [(conj mods m) (conj poss [role (when (and (some? pos) (not (forms-quiet? ctx))) (rel-pos pos form-line (pos-map raw (:leaves r))))])]))))
+                        [(conj mods m) (conj poss [role (when (and (some? pos) (not (forms-quiet? ctx))) (rel-pos pos form-line (pos-map at)))])]))))
                 [[] []] (mapv vector (roles recs idxs) idxs raws cans))
         d (join-path root (def-rel name))
         _ (pm :w-canonical+pos)
@@ -2981,31 +3023,43 @@
     "the-ns" "all-ns" "load-string" "load-file" "load-reader" "load" "macroexpand" "macroexpand-1"})
 
 (defn- code-name? "may a leaf be the name of a definition or a lifted closure, or one of look-ups" [l]
-  (or (clo? l) (contains? look-ups l)
-      (and (>= (index-of-byte l 47 1) 1) (< (count l) 200) (not= (.charCodeAt l 0) 2)
-           (< (find-bytes l " " 0) 0) (< (find-bytes l "\t" 0) 0) (< (find-bytes l "\n" 0) 0))))
+  (let [n (count l)]
+    (or (and (> n 1) (< n 200) (not (= (.charCodeAt l 0) 2))
+             (loop [i 0 slash 0]
+               (if (= i n) (= slash 1)
+                   (let [c (.charCodeAt l i)]
+                     (cond (or (= c 32) (= c 9) (= c 10)) false
+                           (and (= c 47) (> i 0)) (recur (inc i) 1)
+                           :else (recur (inc i) slash))))))
+        (clo? l) (contains? look-ups l))))
 
 (defn- named "a leaf as the name it may be: a qualified symbol's leaf (what a macro's template names) is <mark>ns<NUL>name.
    A look-up a template names is looked up by the code made, not while the macro runs" [l]
   (let [i (if (and (> (count l) 2) (= 1 (.charCodeAt l 0))) (index-of-byte l 0 1) -1)]
     (if (and (> i 1) (not (contains? look-ups (subs l (inc i))))) (b/join-bytes [(subs l 1 i) "/" (subs l (inc i))]) l)))
 
-(defn- leaf-names "the names among a record's leaves (code-name?), each once, but those in had" [r had]
-  (vec (distinct (remove had (filter code-name? (map named (leaf-values r)))))))
+(defn- leaf-names "the names among a record's leaves lv (code-name?), each once, but those in had" [lv had]
+  (first (reduce (fn [[out had] l] (let [l (named l)] (if (and (code-name? l) (not (contains? had l))) [(conj out l) (conj had l)] [out had])))
+                 [[] had] lv)))
 
 (defn- class-leaves
   "the names with a dot and no slash among leaves, each once, in order: the classes a record's code may name (a symbol's
    leaf less its mark, a constructor's less its last dot)"
   [ls]
-  (vec (distinct (keep (fn [l]
-                         (let [n (count l) l (if (and (> n 1) (<= 1 (.charCodeAt l 0) 4)) (subs l 1) l) n (count l)
-                               l (if (and (> n 1) (= 46 (.charCodeAt l (dec n)))) (subs l 0 (dec n)) l)]
-                           (when (and (>= (index-of-byte l 46 1) 1) (< (count l) 200)
-                                      (loop [i 0] (or (>= i (count l))
-                                                      (let [c (.charCodeAt l i)]
-                                                        (and (or (<= 48 c 57) (<= 65 c 90) (<= 97 c 122) (= c 46) (= c 95) (= c 36) (= c 45)) (recur (inc i)))))))
-                             l)))
-                       ls))))
+  (first (reduce (fn [[out had] l]
+                   (let [n (count l)
+                         a (if (> n 1) (let [c (.charCodeAt l 0)] (if (and (<= 1 c) (<= c 4)) 1 0)) 0)
+                         z (if (and (> (- n a) 1) (= 46 (.charCodeAt l (dec n)))) (dec n) n)]
+                     (if (and (> (- z a) 1) (< (- z a) 200)
+                              (loop [i a dot 0]
+                                (if (= i z) (= dot 1)
+                                    (let [c (.charCodeAt l i)]
+                                      (cond (= c 46) (recur (inc i) (if (> i a) 1 dot))
+                                            (or (and (<= 97 c) (<= c 122)) (and (<= 65 c) (<= c 90)) (and (<= 48 c) (<= c 57)) (= c 95) (= c 36) (= c 45)) (recur (inc i) dot)
+                                            :else false)))))
+                       (let [x (subs l a z)] (if (contains? had x) [out had] [(conj out x) (conj had x)]))
+                       [out had])))
+                 [[] #{}] ls)))
 
 (defn- fact-flags
   "what a compile may ask of a definition besides that it is there: r, a session runs it when it installs it; m, a macro; v, a
@@ -3014,7 +3068,10 @@
   (cat* (if run? "r" "") (if (some (fn [l] (keyword-leaf? ":macro" l)) leaves) "m" "") (if rest? "v" "") (if fn? "" "h")
         (if (some (fn [l] (keyword-leaf? ":super" l)) leaves) "s" "")))
 
-(defn- tab-line [w xs] (if (seq xs) [(cat* w " ") (b/join-bytes (interpose "\t" xs)) "\n"] []))
+(defn- tabbed "out and a line of it: w, then the strings xs, a tab before each but the first; no line without any" [out w xs]
+  (if (empty? xs) out (conj (reduce (fn [o x] (conj o "\t" x)) (conj out w " " (first xs)) (rest xs)) "\n")))
+
+(defn- tab-line [w xs] (tabbed [] w xs))
 
 (defn unit-deps
   "what a later launch judges a file's definitions by without reading their records (unit: file-unit's), a line a record:
@@ -3025,24 +3082,25 @@
    `K <closure>`, the names its code holds and the classes it may name, a tab before each. sha-of: a name's record digest, or nil"
   [vsdir root unit at sha-of]
   (reset! vs-dir vsdir)
-  (b/join-bytes
-   (concat
-    (mapcat (fn [[rel r]]
-             (let [nm (:name r) raw (:raw r) span (when (some? (:span r)) (source-span r))
-                   deps (mapv (fn [l] (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))
-                              (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) [])))]
-               (concat ["N\t" (cond (some (fn [m] (and (= 2 (get m "kind")) (< (find-bytes (mod-name m r) "__zh" 0) 0))) (:mods r)) "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
-                        (fact-flags (pos? (or (:load r) 0)) (leaf-values r) (some (fn [m] (present m "rest")) (:mods r)) (some (fn [m] (= 1 (get m "kind"))) (:mods r)))
-                        "\t" (after-colon (or (:span r) (:of r) "sha256:-")) "\t" (subs (or (sha-of nm) (record-digest raw)) 0 12)
-                        "\t" (if (some? span) (entry-name r span) "-") "\t" nm "\n"]
-                       (tab-line "R" (distinct (remove (fn [x] (or (= x "") (= x nm))) (map (fn [m] (mod-name m r)) (:mods r)))))
-                       (mapcat (fn [d] ["D " d "\n"]) deps)
-                       (tab-line "L" (leaf-names r #{nm}))
-                       (tab-line "C" (class-leaves (leaf-values r)))
-                       (loop [p (find-bytes raw "\ninline " 0) out []]
-                         (if (< p 0) out (let [e (line-end raw (inc p) (count raw))] (recur (find-bytes raw "\ninline " e) (conj out "I " (subs raw (+ p 8) e) "\n"))))))))
-           (:recs unit))
-    (mapcat (fn [[c _]] (concat ["K " c] (mapcat (fn [n] ["\t" n]) (concat (leaf-names (second (at c)) #{c}) (class-leaves (leaf-values (second (at c)))))) ["\n"])) (:clos unit)))))
+  (let [of-def
+        (fn [out [rel r]]
+          (let [nm (:name r) raw (:raw r) mods (:mods r) lv (leaf-values r) span (when (some? (:span r)) (source-span r))
+                deps (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) []))
+                out (conj out "N\t" (cond (some (fn [m] (and (= 2 (get m "kind")) (< (find-bytes (mod-name m r) "__zh" 0) 0))) mods) "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
+                          (fact-flags (pos? (or (:load r) 0)) lv (some (fn [m] (present m "rest")) mods) (some (fn [m] (= 1 (get m "kind"))) mods))
+                          "\t" (after-colon (or (:span r) (:of r) "sha256:-")) "\t" (subs (or (sha-of nm) (record-digest raw)) 0 12)
+                          "\t" (if (some? span) (entry-name r span) "-") "\t" nm "\n")
+                out (tabbed out "R" (vec (distinct (remove (fn [x] (or (= x "") (= x nm))) (map (fn [m] (mod-name m r)) mods)))))
+                out (reduce (fn [o l] (conj o "D " (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)) "\n")) out deps)
+                out (tabbed out "L" (leaf-names lv #{nm}))
+                out (tabbed out "C" (class-leaves lv))]
+            (loop [p (find-bytes raw "\ninline " 0) out out]
+              (if (< p 0) out (let [e (line-end raw (inc p) (count raw))] (recur (find-bytes raw "\ninline " e) (conj out "I " (subs raw (+ p 8) e) "\n")))))))
+        of-clo
+        (fn [out [c _]]
+          (let [lv (leaf-values (second (at c)))]
+            (conj (reduce (fn [o n] (conj o "\t" n)) (conj out "K " c) (into (leaf-names lv #{c}) (class-leaves lv))) "\n")))]
+    (joined (reduce of-clo (reduce of-def [] (:recs unit)) (:clos unit)))))
 
 (defn names-made
   "the names the code of a session's mapped requests (rids) names: the leaves of the records each brought (f: its p.rec, rows:
@@ -3288,7 +3346,8 @@
    with no span the form it came from (`of `); and a definition of a form this write holds no compile of stays; a
    form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. A write that would lose a record of a form
    that did not change writes nothing: a line `RECORDS-LOST <source> <name>` each (lost-names), and 3. --inst=<request>, one each: a request that
-   installed records after the first mapped one"
+   installed records after the first mapped one. --theirs=@<file>: names, a line each, that are definitions of files of the
+   program that are no part of this write, where root does not hold them (take-in!)"
   [vsdir sdir out root pairs vanames-file]
   (reset! vs-dir vsdir)
   (reset! plast (System/currentTimeMillis))
@@ -3296,7 +3355,8 @@
         load? (boolean (some (fn [p] (= p "--load")) pairs))
         insts (set (keep (fn [p] (when (starts? p "--inst=") (to-int (subs p 7)))) pairs))
         made-file (some (fn [p] (when (starts? p "--made=") (subs p 7))) pairs)
-        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (starts? p "--inst=") (starts? p "--made=") (= p "--load"))) pairs))
+        theirs-file (some (fn [p] (when (starts? p "--theirs=@") (subs p 10))) pairs)
+        pairs (vec (remove (fn [p] (or (starts? p "--theirs=") (starts? p "--overflow=") (starts? p "--inst=") (starts? p "--made=") (= p "--load"))) pairs))
         [reqsrc only forms minter]
         (reduce (fn [[reqsrc only forms minter] p]
                   (cond (starts? p "--only=@") [reqsrc (set (name-lines (or (read-bytes (subs p 8)) (die 1 (cat* "records: cannot read " (subs p 8)))))) forms minter]
@@ -3327,6 +3387,7 @@
         theirs (if load? (let [mine (set (map (fn [[_ [src _]]] src) (om-entries reqsrc)))]
                            (set (keep (fn [[nm [src]]] (when (and (some? src) (not (contains? mine src)) (not (clo? nm))) nm)) home-of)))
                    #{})
+        theirs (if theirs-file (into theirs (name-lines (or (read-bytes theirs-file) (die 1 (cat* "records: cannot read " theirs-file))))) theirs)
         [units recs clos] (units-of sdir rows reqsrc forms insts load? theirs)
         _ (trace "write: units-of")
         arity (reduce (fn [m f] (if (= (first f) "A") (assoc m (to-int (nth f 2)) (to-int (nth f 3))) m)) {} rows)
@@ -3480,6 +3541,35 @@
         (println (cat* "RECORDS-SKIPPED " (py-text src) ": an unnamed unit of " (str nr) " records, kinds [" (b/join-bytes (interpose ", " (map str kinds)))
                                 "] — no directory (the layout's rule)")))
       0))))))
+
+(defn take-in!
+  "the records a session wrote into a root of its own, from, moved into the program's, root -> the refusals, a line each.
+   made: {source [name …]}, what that write left with each file; not the names of a file of had, whose records root has from
+   another session, unless a closure one of the others' functions has too (clos: the closures of those). A closure root has: the
+   record that stays says the file that stands-first?, and one of other code is refused"
+  [root from made had clos]
+  (let [skip (set (remove (fn [n] (contains? clos n)) (mapcat (fn [[src ns]] (when (contains? had src) ns)) made)))
+        skip (into #{} (map def-rel) skip)
+        mv! (fn [a b] (let [e (wasi/path-rename a b)] (when-not (= e 0) (die 1 (cat* "records: cannot move " a " (errno " (str e) ")")))))]
+    (vec
+     (mapcat
+      (fn [ns]
+        (let [fd (join-path from ns) d (join-path root ns)]
+          (if (and (not (dir? d)) (or (empty? skip) (not-any? (fn [r] (starts? r (cat* ns "/"))) skip)))
+            (do (mv! fd d) nil)
+            (do (mkdirs! d)
+                (doall
+                 (keep (fn [n]
+                         (let [rel (cat* ns "/" n) a (join-path fd n) b (join-path d n)]
+                           (cond (contains? skip rel) nil
+                                 (not (dir? b)) (do (mv! a b) nil)
+                                 :else (let [x (read-bytes (join-path a "record")) y (read-bytes (join-path b "record"))]
+                                         (cond (or (not= (code-of x) (code-of y)) (not (clo? (:name (read-head x)))))
+                                               (cat* "RECORDS-REFUSED " (py-text (:name (read-head x))) ": two sessions made it, of other code — not written")
+                                               (stands-first? (:source (read-head x)) (:source (read-head y))) (do (write-bytes! (join-path b "record") x) nil)
+                                               :else nil)))))
+                       (or (list-dir fd) [])))))))
+      (sort-strs (or (list-dir from) []))))))
 
 ;; ── verify: a sealed artifact against the root ──────────────────────────────────────────────────────────────────
 

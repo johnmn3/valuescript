@@ -7,29 +7,27 @@
 ;; two libraries of one size that know nothing of each other, a macro file, and the program that needs all three
 (def files ["base" "a1" "a2" "b1" "b2" "mac" "app"])
 (def requires {"a1" ["base"] "a2" ["a1"] "b1" [] "b2" ["b1"] "mac" [] "app" ["a2" "b2" "mac"]})
-(def macros {"app" ["mac"]})
 (def size {"base" 10 "a1" 400 "a2" 400 "b1" 400 "b2" 400 "mac" 10 "app" 10})
 
 (defn closed? [c]
-  (every? (fn [s] (every? (fn [f] (every? (set s) (get requires f))) s)) (cons (:first c) (:others c))))
+  (every? (fn [s] (every? (fn [f] (every? (set s) (get requires f))) s)) (:sets c)))
 
 (deftest every-set-has-what-its-files-require
   (doseq [n [2 3]]
-    (let [c (cut/cut n files requires macros size 5)]
+    (let [c (cut/cut n files requires size 5)]
       (when c
         (is (closed? c))
-        (is (= (set files) (set (concat (:first c) (apply concat (:others c)) (:rest c)))))))))
+        (is (= (set files) (set (concat (apply concat (:sets c)) (:rest c)))))))))
 
 (deftest two-libraries-are-two-sessions-work
-  (let [c (cut/cut 2 files requires macros size 5)]
+  (let [c (cut/cut 2 files requires size 5)]
     (is (= ["app"] (:rest c)))
-    (is (some #{"mac"} (:first c)))
-    (is (= #{#{"base" "a1" "a2"} #{"b1" "b2"}} (set (map (fn [s] (disj (set s) "mac")) (cons (:first c) (:others c))))))))
+    (is (= #{#{"base" "a1" "a2"} #{"b1" "b2"}} (set (map (fn [s] (disj (set s) "mac")) (:sets c)))))))
 
 (deftest no-cut-where-one-session-is-as-fast
-  (is (nil? (cut/cut 2 ["app"] {} {} {"app" 100} 5)))
-  (is (nil? (cut/cut 2 ["a" "b" "app"] {"b" ["a"] "app" ["b"]} {} {"a" 100 "b" 100 "app" 10} 5)))
-  (is (nil? (cut/cut 2 files requires macros size 5000))))
+  (is (nil? (cut/cut 2 ["app"] {} {"app" 100} 5)))
+  (is (nil? (cut/cut 2 ["a" "b" "app"] {"b" ["a"] "app" ["b"]} {"a" 100 "b" 100 "app" 10} 5)))
+  (is (nil? (cut/cut 2 files requires size 5000))))
 
 (deftest sessions-by-cores-and-memory
   (is (= [3 2 1 1 2 1 1] (mapv (fn [[c m]] (cut/sessions c m)) [[4 8336] [4 4500] [4 3000] [2 9000] [3 9000] [8 nil] [1 9000]]))))

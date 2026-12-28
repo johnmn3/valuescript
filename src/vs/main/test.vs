@@ -51,10 +51,10 @@
   [ctx]
   (or (env ctx "VS_FRONT") (str (:vsroot ctx) "/src/vs/main/front.wasm")))
 
-(defn- front-argv [ctx words]
+(defn front-argv "the front as a program of its own, its words" [ctx words]
   (vec (concat [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" (front-module ctx)] words)))
 
-(defn- child-env
+(defn child-env
   "The context's environment as a child's overrides (a name the context unsets is unset there too), with the tree,
    the working directory and the front's module from the context — a child never depends on its parent's process
    environment for them."

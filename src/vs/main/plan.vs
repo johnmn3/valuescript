@@ -24,7 +24,7 @@
 (def ^:private head "vs-run-plan 2")
 
 (defn- lines [t] (remove (fn [l] (= l "")) (str/split-lines (or t ""))))
-(defn- unit-file [rd logical kind] (str rd "/units/" logical kind))
+(defn unit-file [rd logical kind] (str rd "/units/" logical kind))
 (defn- put! [f t] (and (fs/write-file (str f ".tmp") t) (fs/rename (str f ".tmp") f)))
 
 (defn- memo1 [f] (let [a (atom {})] (fn [x] (let [m @a] (if (contains? m x) (get m x) (let [v (f x)] (swap! a assoc x v) v))))))
@@ -100,15 +100,17 @@
 
 (defn keep-unit!
   "what the records of the file logical come to (records/file-unit's unit), kept for later launches; its install entries
-   are of its records before, so they go (stands?: they are the same records). lim: the type table's limit"
-  [rd rec logical unit at sha-of lim stands?]
+   are of its records before, so they go (stands?: they are the same records). lim: the type table's limit; lay: the
+   directory of the files' texts, <rd>/src"
+  ([rd rec logical unit at sha-of lim stands?] (keep-unit! rd rec logical unit at sha-of lim stands? (str rd "/src")))
+  ([rd rec logical unit at sha-of lim stands? lay]
   (fs/mkdirs (str rd "/units"))
   (when-not stands?
     (fs/unlink (unit-file rd logical ".own"))
     (fs/unlink (unit-file rd logical ".clos")))
   (and (put! (unit-file rd logical ".run") (str (str/join (map (fn [[c t]] (str "c " c " " (.-length t) "\n" t)) (:clos unit))) "r\n" (:run unit)))
-       (put! (unit-file rd logical ".deps") (records/unit-deps (str rd "/src") rec unit at sha-of))
-       (put! (unit-file rd logical ".types") (records/unit-types unit at lim))))
+       (put! (unit-file rd logical ".deps") (records/unit-deps lay rec unit at sha-of))
+       (put! (unit-file rd logical ".types") (records/unit-types unit at lim)))))
 
 (defn- chunks
   "[[[name bytes] …] rest] of a text of `c <name> <length>\\n<bytes>` parts closed by a line `r`. Read by byte (.charCodeAt,
@@ -130,6 +132,9 @@
 
 (defn deps-part "a file's definitions (records/unit-deps), each line after a newline" [rd logical]
   (str "\n" (or (fs/read-text (unit-file rd logical ".deps")) "")))
+
+(defn names-held "the names the records of a deps-part hold, and their closures', each once" [t]
+  (vec (distinct (mapcat (fn [l] (cond (str/starts-with? l "L ") (str/split (.slice l 2 (.-length l)) #"\t") (str/starts-with? l "K ") (rest (str/split l #"\t")) :else nil)) (str/split-lines t)))))
 
 (defn defs-in
   "the definitions of a deps-part: [{:kind :flags :dig :sha :entry :name} …], kind v, f or -, flags what follows it (records/unit-deps)"
