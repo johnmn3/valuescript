@@ -9,9 +9,10 @@ R="$(tr -d '\n' < /home/user/um-deps/roots-k6.txt)"
 exec > >(tee $O/log) 2>&1
 echo "label $L"; echo "started $(TZ=America/New_York date '+%Y-%m-%d %-I:%M:%S %p ET')"; echo "vs tree $(git -C $T log -1 --format=%H)"; echo "changed files $(git -C $T status --porcelain | wc -l)"
 echo "machine $(nproc) cores, $(/home/user/k6logs/ram) MB, load $(cut -d' ' -f1-3 /proc/loadavg)"
+echo "stand-in: the ready-made C compiler comes from a folder on this machine, its download time is not real (cc-guard)"
 echo "command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=<box> SSL_CERT_FILE=<box> PORT=$PORT VS_CLJ_ROOTS=<40 library folders> <tree>/bin/vs run um_run.vs"
 cd $O/um; k=$(dmesg | grep -c 'Killed process'); s=$(date +%s%N)
-setsid env -i HOME=$O/home PATH=/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt PORT=$PORT VS_CLJ_ROOTS="$R" $T/bin/vs run um_run.vs > >(while IFS= read -r x; do echo "$(( ($(date +%s%N)-s)/1000000 )) ms | $x"; done > $O/vs.log) 2>&1 < /dev/null & P=$!
+setsid env -i HOME=$O/home PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt PORT=$PORT VS_CLJ_ROOTS="$R" $T/bin/vs run um_run.vs > >(while IFS= read -r x; do echo "$(( ($(date +%s%N)-s)/1000000 )) ms | $x"; done > $O/vs.log) 2>&1 < /dev/null & P=$!
 c=000; while kill -0 $P 2>/dev/null && [ $(( ($(date +%s%N)-s)/1000000000 )) -lt ${LIM:-3000} ]; do c=$(/usr/bin/curl -s -o $O/first.html -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.2; done
 echo "TIME TO FIRST PAGE: $(( ($(date +%s%N)-s)/1000000 )) ms, HTTP $c"
 if [ "$c" = 000 ]; then kill -0 $P 2>/dev/null && echo "still running at the limit" || { wait $P; echo "vs ended by itself, exit code $?"; }; else

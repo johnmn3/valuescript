@@ -68,6 +68,8 @@ Run lines:
 symbol: enumeration-seq in this context`. JVM, same machine and same page check, three runs: 4,962 / 4,816 / 4,736 ms.
 Our branch's work in
 progress, the same way: **no page** either, vs ended by itself after 2,015,139 ms (void as a time: the disk was full).
+Later the same evening, with the work since (dca55eb29, not pushed): **first page after 662,598 ms**, every page equal to the
+JVM's; the JVM right after it: 4,912 ms. In that run the C compiler came from a local folder, not over the network.
 Commands, scripts and raw logs: `docs/receipts/2026-12-27-first-launch/`. The launch times further down ran under
 other settings and are not comparable with these.
 

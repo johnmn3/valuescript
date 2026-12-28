@@ -45,3 +45,64 @@ label ring-after-5, started 5:49:11 PM ET, tree b194850f2c6f80865b1ad260ce477c23
 command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs; right answer: ring 200 c
 launch 1: exit 0 after 102970 ms, printed: ring 200 c
 launch 2: exit 0 after 69 ms, printed: ring 200 c
+== lazy-ring-1
+label lazy-ring-1, started 6:36:53 PM ET (1798414613), tree b194850f2c6f80865b1ad260ce477c23a59761bc + 1 changed, load 1.69 2.02 1.74
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs
+launch 1: exit 0 after 80977 ms, printed: ring 200 c
+launch 2: exit 0 after 65 ms, printed: ring 200 c
+== base-inst-1
+label base-inst-1, started 7:09:59 PM ET (1798416599), tree b194850f2c6f80865b1ad260ce477c23a59761bc + 0 changed, load 0.96 2.04 2.52
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run inst1.vs
+launch 1: exit 0 after 359788 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+launch 2: exit 0 after 382 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+== lazy-inst-1
+label lazy-inst-1, started 6:43:49 PM ET (1798415029), tree b194850f2c6f80865b1ad260ce477c23a59761bc + 1 changed, load 2.72 2.86 2.27
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run inst1.vs
+launch 1: exit 0 after 238882 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+launch 2: exit 0 after 380 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+== ring-a6
+label ring-a6, started 7:53:54 PM ET (1798419234), tree 8b7ae26a53a63270dfa2e34a3925d394c785c56e + 0 changed, load 1.05 1.36 1.85
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs
+launch 1: exit 0 after 74108 ms, printed: ring 200 c
+launch 2: exit 0 after 73 ms, printed: ring 200 c
+== inst-a6
+label inst-a6, started 7:55:43 PM ET (1798419343), tree 8b7ae26a53a63270dfa2e34a3925d394c785c56e + 0 changed, load 1.05 1.35 1.80
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run inst1.vs
+launch 1: exit 0 after 212704 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+launch 2: exit 0 after 354 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+== inst-b1
+label inst-b1, started 9:32:54 PM ET (1798425174), tree dca55eb29bcb9b203c97b1f94c2f789fecbec066 + 0 changed, load 0.80 1.77 2.06
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run inst1.vs
+launch 1: exit 0 after 210494 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+launch 2: exit 0 after 384 ms, printed: inst [:S [:A "a" "a"] [:B "b" "b"]]
+== ring-b1
+label ring-b1, started 9:36:29 PM ET (1798425389), tree dca55eb29bcb9b203c97b1f94c2f789fecbec066 + 0 changed, load 1.53 1.64 1.94
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE VS_EMBED=(vs-embed-native, its stderr kept) VS_CLJ_ROOTS=(usermanager's roots) /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ring1.vs
+launch 1: exit 0 after 34030 ms, printed: ring 200 c
+launch 2: exit 0 after 74 ms, printed: ring 200 c
+== tiny-b1
+label tiny-b1, started 9:37:14 PM ET, tree dca55eb29bcb9b203c97b1f94c2f789fecbec066, load 1.35 1.58 1.91
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run tiny.vs
+launch 1: exit 0 after 15724 ms, printed: tiny 3
+launch 2: exit 0 after 63 ms, printed: tiny 3
+== um1-b (ring, sqlite and one page, Java part on)
+label um1-b, started 9:45:34 PM ET, tree dca55eb29bcb9b203c97b1f94c2f789fecbec066, changed files 0, parts in the tree, ram 8013, disk 3389, load 2.47 1.71 1.79
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE PORT=8173 VS_CLJ_ROOTS=<40 library folders> /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run b.vs
+page at 483703 ms, HTTP 200: ["Accounting" "Sales"]
+exit 143 after 483794 ms
+programs killed for memory: 0
+483499 ms | rows [{:dept/id 1, :dept/name "Accounting"} {:dept/id 2, :dept/name "Sales"}]
+483501 ms | cohost.ring: listening on 127.0.0.1:8173
+== um1-a (Java classes of commons-codec and fileupload)
+label um1-a, started 9:41:08 PM ET, tree dca55eb29bcb9b203c97b1f94c2f789fecbec066, changed files 0, parts in the tree, ram 8025, disk 3392, load 1.33 1.46 1.78
+command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE PORT=8173 VS_CLJ_ROOTS=<40 library folders> /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run a.vs
+exit 0 after 262604 ms
+programs killed for memory: 0
+233146 ms | url-encode "a%20b%2F%FFFFFFFFFFFFFFC3%FFFFFFFFFFFFFFA9"
+233148 ms | form-decode {"a" ["1" "2"], "b" "x y"}
+233152 ms | base64 "c2l4dGVlbiBieXRlcyBvaw=="
+262164 ms | random hex 32
+262166 ms | random base64 20
+262168 ms | random base32 16
+262170 ms | no multipart {}
+262174 ms | upload THROWN clojure.lang.PersistentArrayMap String is empty

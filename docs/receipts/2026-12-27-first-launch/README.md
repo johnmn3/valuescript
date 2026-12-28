@@ -8,7 +8,9 @@ analysis is on (no `VS_TYPES`), and the only `VS_*` switch is `VS_CLJ_ROOTS`, th
 | --- | --- | --- |
 | `main` 958fa00a9e2 with its own engine pack, before any change | **no page**: vs ended by itself after 3,169,979 ms | `before-main.log.txt` |
 | our branch's work in progress as a pack would carry it (b194850 upon 958fa00a9e2, not pushed) | **no page**: vs ended by itself after 2,015,139 ms | `after-1.log.txt` |
+| our branch's work in progress, later the same evening (dca55eb29 upon 958fa00a9e2, not pushed) | **662,598 ms**, HTTP 200 | `after-2.log.txt` |
 | JVM, three runs | 4,962 / 4,816 / 4,736 ms | `jvm.log.txt` |
+| JVM, right after that run | 4,912 ms | `jvm.log.txt` |
 
 `main` stops with `Unable to resolve symbol: enumeration-seq in this context`, in ring.util.response.
 
@@ -18,6 +20,16 @@ Clojure types of selmer were taken for Java classes.
 
 Small programs, same conditions (`small-programs.log.txt`, `tiny.sh.txt`): two lines on `main` 95,489 ms, then 1,731 ms;
 on our work in progress first no answer in 900,052 ms, after the fixes 47,412 ms, then 57 ms.
+
+In the run at dca55eb29 the first page, the list, the form, a save and the list after it are byte-equal to the JVM's.
+What was not as a user has it in that run, and in the `inst-b1`, `ring-b1`, `tiny-b1`, `um1-*` runs: the ready-made C
+compiler, which is on no server yet, came from a folder on the machine, so its download time is not real. The data is
+kept in memory: the database file the program names is not made.
+
+The later small programs, first launch (`small-programs.log.txt`): two lines 15,724 ms; ring.util.response 102,970 ms
+before, 34,030 ms after; instaparse 359,788 ms before, 212,704 and 210,494 ms after. The bar for a step is half, so
+instaparse is not met. Known wrong in `um1-a`: `url-encode` of a non-ASCII character prints 16 digits a byte, and a
+multipart upload throws.
 
 What was not clean in the `main` run: other light file checks ran on the machine during its first half hour, and its timer
 script was replaced by a second one before the first one's 3,000 s limit. vs itself was not restarted.
