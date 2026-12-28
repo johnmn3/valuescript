@@ -137,10 +137,10 @@
 (def flatten-seq
   "a library's file as instaparse.auto-flatten-seq is: a macro evals the test it is given, which looks one name up"
   "(ns lib.f)\n(defmacro compile-if [test then else] (if (eval test) then else))\n(defmacro mix [x y] `(compile-if (resolve 'clojure.core/mix-collection-hash) (mix-collection-hash ~x ~y) ~x))\n(defn f [a b] (mix a b))\n")
-(defn listed [& texts] (plan/look-ups-listed (keep (fn [t] (plan/macro-text t nil)) texts) texts))
+(defn listed [& texts] (plan/look-ups-listed (keep (fn [t] (plan/macro-text t nil)) texts) (map (fn [t] ["" t]) texts)))
 
 (deftest a-look-up-whose-name-the-text-says
-  (is (= {:evals true :names ["clojure.core/mix-collection-hash"]} (listed flatten-seq)))
+  (is (= ["clojure.core/mix-collection-hash"] (:names (listed flatten-seq))))
   (testing "the name is given and run, and nothing else for it"
     (let [ix (plan/index [["" (str "\n" (d "f" "clojure.core/mix-collection-hash" [] ["a/deep"]) (d "f" "a/deep") (d "f" "clojure.core/resolve" [] ["a/all"])
                                    (d "f" "a/all") (d "f" "a/apart"))]])
@@ -151,8 +151,12 @@
         (is (contains? (:run (plan/reach (plan/index [["" (str "\n" (d "f" "a/apart"))] ["a.clj" part-a]]) ["a/asks"] [] [] (fn [_] false) true)) "a/apart")))))
   (testing "a call elsewhere hands the macro another look-up"
     (is (= ["clojure.core/mix-collection-hash" "b/c"] (:names (listed flatten-seq "(ns lib.g (:require [lib.f :as f]))\n(defn g [] (f/compile-if (resolve 'b/c) 1 2))\n")))))
+  (testing "a form no eval is handed may look up what it likes (instaparse.viz), and an ns form, where the launch writes the core's names, calls nothing"
+    (is (= ["clojure.core/mix-collection-hash"]
+           (:names (listed (str/replace flatten-seq "(ns lib.f)" "(ns lib.f (:require [cohost.core :refer [eval resolve ns-resolve find-ns]]))")
+                           "(ns lib.viz)\n(defn viz [x] (ns-resolve (find-ns 'rhizome.dot) x))\n")))))
   (testing "no macro runs a look-up that a function makes when it is called"
-    (is (= {:evals false :names []} (listed "(ns lib.h)\n(defmacro m [x] x)\n(defn h [s] (resolve (symbol s)))\n")))))
+    (is (= {:names [] :runs []} (listed "(ns lib.h)\n(defmacro m [x] x)\n(defn h [s] (resolve (symbol s)))\n")))))
 
 (deftest a-look-up-of-a-made-name-is-not-listed
   (doseq [t ["(ns a)\n(defmacro m [x] (resolve x))\n"
@@ -161,5 +165,7 @@
              "(ns a)\n(defn look [x] (clojure.core/ns-resolve 'b x))\n(defmacro m [x] (look x))\n"
              "(ns a)\n(defmacro m [x] (map eval x))\n"]]
     (is (nil? (listed t)) t))
-  (testing "nor one that a file beside it may hand to an eval"
-    (is (nil? (listed flatten-seq "(ns lib.g)\n(defn g [x] (find-ns x))\n")))))
+  (testing "nor one that a form handed to an eval runs, wherever it is defined"
+    (is (nil? (listed flatten-seq "(ns lib.g (:require [lib.f :as f]))\n(defn has? [x] (find-ns x))\n(defn g [] (f/compile-if (has? 'a.b) 1 2))\n")))
+    (is (nil? (listed flatten-seq "(ns lib.g (:require [lib.f :as f]))\n(defmacro either [t] `(f/compile-if ~t 1 2))\n(defn g [] (either (find-ns 'a.b)))\n")))
+    (is (nil? (listed flatten-seq "(ns lib.g (:require [lib.f :as f]))\n(defn g [] (-> (resolve (symbol \"a\" \"b\")) (f/compile-if 1 2)))\n")))))
