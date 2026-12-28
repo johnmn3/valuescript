@@ -201,7 +201,7 @@
 (def ^:private registrar "vs.interop/register-class!")
 (def ^:private registry-ns "vs.interop/")
 
-(declare name-tables)
+(declare name-tables names-in-parts ns-form?)
 
 (defn index
   "what parts ([[logical deps-part] …], in load order) define: {:parts :defs [def …] :at {name [its place in :defs …]} :in {a name its
@@ -242,37 +242,96 @@
 
 (defn- statement? [d] (and (flag? d "r") (str/includes? (:name d) "/__form")))
 
+;; THE GRAPH: what stands under each name, and what each definition names, asked once a reach and carried through its walks
+;; (g: {:means {name [definition ...]} :nodes {definition or closure: its node} :asked how many names were asked}). MEASURED before
+;; (2026-12-27, a pack's first launch of three lines over instaparse): `stands` was asked again at every mention, 28.7 s of the
+;; plan's 92.9 s
+(def ^:private no-graph {:means {} :nodes {} :asked 0})
+
+(defn- asked
+  "[g with each of ns asked, what they mean, one after the other]: what stands under a name (stands), a closure itself"
+  [ix g ns]
+  (loop [ns (seq ns) means (:means g) k (:asked g) out []]
+    (if (nil? ns)
+      [(assoc g :means means :asked k) out]
+      (let [n (first ns) m (get means n)]
+        (if (nil? m)
+          (let [m (if (contains? (:clo ix) n) [n] (vec (stands ix n)))] (recur (next ns) (assoc means n m) (inc k) (into out m)))
+          (recur (next ns) means k (into out m)))))))
+
+(defn- meant "asked, of names a text or a reach gives: no closure is one" [ix g ns]
+  (let [[g out] (asked ix g ns)] [g (vec (distinct (remove (fn [n] (contains? (:clo ix) n)) out)))]))
+
+(defn- class-word? "a name in a closure's row that is a class's" [x] (not (or (str/includes? x "/") (str/starts-with? x "clo-"))))
+
+(defn- noded
+  "g with the node of n, a definition or a closure: {:code what its code names :deps what else it was built against :near what
+   stands under its own name besides it :of its code's classes' names (a closure's) :classes :clo?}"
+  [ix g n]
+  (if (contains? (:nodes g) n)
+    g
+    (let [node (if-let [c (get (:clo ix) n)]
+                 (let [ns (:names c) [g code] (asked ix g (remove class-word? ns)) cs (vec (filter class-word? ns)) [g of] (asked ix g cs)]
+                   [g {:clo? true :code code :deps [] :near [] :of of :classes cs}])
+                 (let [ds (defs-of ix n) [g code] (asked ix g (mapcat :code ds)) [g deps] (asked ix g (mapcat :deps ds)) [g near] (asked ix g [n])]
+                   [g {:clo? false :code code :deps deps :near (vec (remove (fn [m] (= m n)) near)) :of [] :classes (vec (mapcat :classes ds))}]))]
+      (assoc (first node) :nodes (assoc (:nodes (first node)) n (second node))))))
+
 (defn- changing
-  "{:holders {a definition that is no function: #{the statements that may change it, by anything they call, to any depth}}
-    :classes {a class: #{the statements that register it}}}"
-  [ix]
+  "[g {:holders {a definition that is no function: #{the statements that may change it, by anything they call, to any depth}}
+       :classes {a class: #{the statements that register it}}}]: walked from the statements down, as only what one calls to some
+   depth is a change of its"
+  [ix g]
   (let [stmts (set (map :name (filter statement? (:defs ix))))
-        ;; the callers of each definition, through the closures they make
-        callers (reduce (fn [m d]
-                          (loop [work (vec (names-of d)) seen #{} m m]
-                            (if (empty? work)
-                              m
-                              (let [n (peek work) work (pop work)]
-                                (cond (contains? seen n) (recur work seen m)
-                                      (get-in ix [:clo n]) (recur (into work (get-in ix [:clo n :names])) (conj seen n) m)
-                                      :else (recur work (conj seen n) (reduce (fn [m x] (update m x (fn [v] (conj (or v #{}) (:name d))))) m (stands ix n))))))))
-                        {} (:defs ix))
-        above (memoize (fn [n] (loop [work [n] seen #{}]
-                                 (if (empty? work) seen
-                                     (let [x (peek work)] (if (contains? seen x) (recur (pop work) seen) (recur (into (pop work) (get callers x)) (conj seen x))))))))
-        stmts-above (memoize (fn [n] (filter stmts (above n))))
-        no-fn? (fn [n] (and (seq (defs-of ix n)) (every? (fn [d] (flag? d "h")) (defs-of ix n)) (not (str/starts-with? n registry-ns))))]
-    {:holders (reduce (fn [m d]
-                        (let [ns (names-of d)]
-                          (if (some changers ns)
-                            (let [ss (stmts-above (:name d))]
-                              (if (seq ss) (reduce (fn [m h] (update m h (fn [v] (into (or v #{}) ss)))) m (filter no-fn? (mapcat (fn [n] (stands ix n)) ns))) m))
-                            m)))
-                      {} (:defs ix))
-     :classes (reduce (fn [m n]
-                        (reduce (fn [m d] (reduce (fn [m c] (update m c (fn [v] (conj (or v #{}) n)))) m (if (flag? d "s") (take 1 (:classes d)) (:classes d))))
-                                m (defs-of ix n)))
-                      {} (stmts-above registrar))}))
+        [g seen callers]
+        (loop [work (vec stmts) seen #{} callers {} g g]
+          (if (empty? work)
+            [g seen callers]
+            (let [n (peek work) work (pop work)]
+              (if (contains? seen n)
+                (recur work seen callers g)
+                (let [g (noded ix g n) nd (get (:nodes g) n) to (into (into (:code nd) (:deps nd)) (:of nd))]
+                  (recur (into work to) (conj seen n) (reduce (fn [m x] (assoc m x (conj (get m x []) n))) callers to) g))))))
+        above (fn [n] (loop [work [n] up #{}]
+                        (if (empty? work) (filter stmts up)
+                            (let [x (peek work)] (if (contains? up x) (recur (pop work) up) (recur (into (pop work) (get callers x)) (conj up x)))))))
+        no-fn? (fn [n] (and (seq (defs-of ix n)) (every? (fn [d] (flag? d "h")) (defs-of ix n)) (not (str/starts-with? n registry-ns))))
+        [g holders]
+        (loop [ds (seq (mapcat (fn [n] (defs-of ix n)) seen)) g g m {}]
+          (if (nil? ds)
+            [g m]
+            (let [d (first ds) ns (names-of d) ss (when (some changers ns) (seq (above (:name d))))]
+              (if ss
+                (let [[g hs] (meant ix g ns)]
+                  (recur (next ds) g (reduce (fn [m h] (assoc m h (into (get m h #{}) ss))) m (filter no-fn? hs))))
+                (recur (next ds) g m)))))]
+    [g {:holders holders
+        :classes (reduce (fn [m n]
+                           (reduce (fn [m d] (reduce (fn [m c] (update m c (fn [v] (conj (or v #{}) n)))) m (if (flag? d "s") (take 1 (:classes d)) (:classes d))))
+                                   m (defs-of ix n)))
+                         {} (above registrar))}]))
+
+(defn- asks
+  "[g does what the definitions seeds run look a name up?]: what a macro runs is what its code names; a macro its records were
+   only built against was run by their own compile"
+  [ix g seeds]
+  (loop [work (vec (remove askers seeds)) seen #{} g g]
+    (if (empty? work)
+      [g false]
+      (let [n (peek work) work (pop work)]
+        (cond (contains? seen n) (recur work seen g)
+              (some askers (or (get-in ix [:clo n :names]) (mapcat :code (defs-of ix n)))) [g true]
+              :else (let [g (noded ix g n) nd (get (:nodes g) n)] (recur (into (into work (:code nd)) (:of nd)) (conj seen n) g)))))))
+
+(defn- closed "[g run clo classes] with work, definitions and closures, and all they name" [ix g work run clo classes]
+  (loop [work (vec work) run run clo clo classes classes g g]
+    (if (empty? work)
+      [g run clo classes]
+      (let [n (peek work) work (pop work)]
+        (if (or (contains? run n) (contains? clo n))
+          (recur work run clo classes g)
+          (let [g (noded ix g n) nd (get (:nodes g) n) work (into (into (into work (:near nd)) (:code nd)) (:deps nd)) classes (into classes (:classes nd))]
+            (if (:clo? nd) (recur work run (conj clo n) classes g) (recur work (conj run n) clo classes g))))))))
 
 (defn reach
   "of the definitions of ix (index): {:run #{…} :fact #{…} :clo #{…}}. used: the names the loaded files name; deep: those among
@@ -283,50 +342,36 @@
    say each name (listed: look-ups-listed), which are among deep then. What is only named is a fact, and so are the definitions some record inlines or that take the rest of their
    arguments among those no text names, the compiler's own (own?: a def -> is it of the served stream)"
   [ix used deep builtin own? listed]
-  (let [seeds (into (set (mapcat (fn [n] (stands ix n)) deep))
-                    (filter (fn [m] (some (fn [d] (flag? d "m")) (defs-of ix m))) (mapcat (fn [n] (stands ix n)) used)))
-        ch (delay (changing ix))
-        ;; what a macro runs is what its code names; a macro its records were only built against was run by their own compile
-        asks? (or (and (not listed) (some askers deep))
-                  (loop [work (vec (remove askers seeds)) seen #{}]
-                    (if (empty? work) false
-                        (let [n (peek work) work (pop work)]
-                          (if (contains? seen n) (recur work seen)
-                              (let [ns (or (get-in ix [:clo n :names]) (mapcat :code (defs-of ix n)))]
-                                (or (some askers ns)
-                                    (recur (into work (mapcat (fn [x] (if (get-in ix [:clo x]) [x] (stands ix x))) ns)) (conj seen n)))))))))
-        close (fn [work run clo classes]
-                (loop [work (vec work) run run clo clo classes classes]
-                  (if (empty? work)
-                    [run clo classes]
-                    (let [n (peek work) work (pop work)]
-                      (cond
-                        (or (contains? run n) (contains? clo n)) (recur work run clo classes)
-                        (get-in ix [:clo n]) (let [ns (get-in ix [:clo n :names]) class? (fn [x] (not (or (str/includes? x "/") (str/starts-with? x "clo-"))))]
-                                               (recur (into work (remove class? ns)) run (conj clo n) (into classes (filter class? ns))))
-                        :else (let [ds (defs-of ix n)]
-                                (recur (-> work (into (remove (fn [m] (= m n)) (stands ix n))) (into (mapcat names-of ds)))
-                                       (if (seq ds) (conj run n) run) clo (into classes (mapcat :classes ds)))))))))
-        [run clo] (if (or asks? (empty? seeds))
-                    [#{} #{}]
-                    (loop [[run clo classes] (close seeds #{} #{} builtin)]
-                      (let [more (concat (mapcat (fn [n] (get (:holders @ch) n)) run) (mapcat (fn [c] (get (:classes @ch) c)) classes))
-                            more (remove (fn [n] (contains? run n)) (distinct more))]
-                        (if (empty? more) [run clo] (recur (close more run clo classes))))))
-        inlined (set (mapcat :inlines (:defs ix)))
-        given (keep (fn [d] (when (and (own? d) (not (statement? d)) (or (flag? d "v") (contains? inlined (:name d)))) (:name d))) (:defs ix))]
-    (if asks?
-      (everything ix)
-      ;; a fact's records are there too, so the closures their code makes are, and what those make; and a function a caller takes
-      ;; in whole brings what its own code names, which stands in the caller's then
-      (loop [work (into (vec given) (mapcat (fn [n] (stands ix n)) used)) fact #{} clo clo]
-        (if (empty? work)
-          {:run run :clo clo :fact fact}
-          (let [n (peek work) work (pop work) made (fn [ns] (filter (fn [x] (str/starts-with? x "clo-")) ns))]
-            (cond (or (contains? run n) (contains? fact n) (contains? clo n)) (recur work fact clo)
-                  (get-in ix [:clo n]) (recur (into work (made (get-in ix [:clo n :names]))) fact (conj clo n))
-                  (seq (defs-of ix n)) (recur (into work (if (contains? inlined n) (mapcat (fn [x] (stands ix x)) (mapcat names-of (defs-of ix n))) (made (mapcat :code (defs-of ix n))))) (conj fact n) clo)
-                  :else (recur work fact clo))))))))
+  (if (and (not listed) (some askers deep))
+    (everything ix)
+    (let [[g deep] (meant ix no-graph deep)
+          [g used] (meant ix g used)
+          seeds (into (set deep) (filter (fn [m] (some (fn [d] (flag? d "m")) (defs-of ix m))) used))
+          [g asks?] (asks ix g seeds)]
+      (if asks?
+        (everything ix)
+        (let [[g ch] (if (empty? seeds) [g nil] (changing ix g))
+              [g run clo]
+              (if (empty? seeds)
+                [g #{} #{}]
+                (loop [[g run clo classes] (closed ix g seeds #{} #{} builtin)]
+                  (let [more (concat (mapcat (fn [n] (get (:holders ch) n)) run) (mapcat (fn [c] (get (:classes ch) c)) classes))
+                        more (remove (fn [n] (contains? run n)) (distinct more))]
+                    (if (empty? more) [g run clo] (recur (closed ix g more run clo classes))))))
+              inlined (set (mapcat :inlines (:defs ix)))
+              given (keep (fn [d] (when (and (own? d) (not (statement? d)) (or (flag? d "v") (contains? inlined (:name d)))) (:name d))) (:defs ix))
+              made (fn [ns] (filter (fn [x] (str/starts-with? x "clo-")) ns))]
+          ;; a fact's records are there too, so the closures their code makes are, and what those make; and a function a caller takes
+          ;; in whole brings what its own code names, which stands in the caller's then
+          (loop [work (into (vec given) used) fact #{} clo clo g g]
+            (if (empty? work)
+              (with-meta {:run run :clo clo :fact fact} {:asked (:asked g) :names (count (:means g))})
+              (let [n (peek work) work (pop work)]
+                (cond (or (contains? run n) (contains? fact n) (contains? clo n)) (recur work fact clo g)
+                      (get-in ix [:clo n]) (recur (into work (made (get-in ix [:clo n :names]))) fact (conj clo n) g)
+                      (empty? (defs-of ix n)) (recur work fact clo g)
+                      (contains? inlined n) (let [[g to] (meant ix g (mapcat names-of (defs-of ix n)))] (recur (into work to) (conj fact n) clo g))
+                      :else (recur (into work (made (mapcat :code (defs-of ix n)))) (conj fact n) clo g))))))))))
 
 (defn- tokens [t] (set (re-seq #"[^\s()\[\]{}\"`~@^,;\\#']+[^\s()\[\]{}\"`~@^,;\\]*" t)))
 
@@ -340,25 +385,37 @@
                                 (if (re-find #"^[A-Z]" c) (update m c (fn [v] (conj (or v []) n))) m)))
                     {} all)}))
 
-(defn- spaces-named "of nss (spaces-in), those among tokens ts: one that is a namespace, one before a slash that is a class's bare name" [nss ts]
-  (into (vec (filter (:all nss) ts))
-        (mapcat (fn [t] (let [i (.indexOf t "/")] (when (pos? i) (get (:class nss) (.slice t 0 i))))) ts)))
+(defn- token-named "of nss (spaces-in), those token t is: a namespace, one before a slash that is a class's bare name" [nss t]
+  (let [i (.indexOf t "/") c (if (pos? i) (get (:class nss) (.slice t 0 i)) nil)]
+    (if (contains? (:all nss) t) (into [t] c) (or c []))))
+
+(defn- spaces-named "token-named, of tokens ts" [nss ts] (mapcat (fn [t] (token-named nss t)) ts))
+
+(defn- dashed [n] (str/replace n "_" "-"))
+
+(defn- token-spaces
+  "the namespaces of nss token t names: what it is (token-named), as a file's name spells it, a class's package" [nss t]
+  (let [i (.lastIndexOf t ".") all (:all nss)]
+    (cond-> (token-named nss t)
+      (contains? all (dashed t)) (conj (dashed t))
+      (and (pos? i) (contains? all (dashed (.slice t 0 i)))) (conj (dashed (.slice t 0 i))))))
+
+(defn- text-spaces "the namespaces of nss a text's ns form and its quoted requires name; ns-text: where its ns form is" [nss ns-text text]
+  (into #{"cohost.core" "clojure.core" "vs.core"} (filter (:all nss) (concat (rd/requires ns-text "clj") (rd/top-level-requires text)))))
 
 (defn- spaces-of
   "the namespaces a text names, of those (nss: spaces-in) something is defined in: its ns form's (rd/requires), a token that is
    one, a class's (spaces-named), a class's package"
   [nss text]
-  (let [ts (tokens text) dashed (fn [n] (str/replace n "_" "-"))]
-    (into (into #{"cohost.core" "clojure.core" "vs.core"} (spaces-named nss ts))
-          (filter (:all nss) (concat (map dashed ts) (rd/requires text "clj") (rd/top-level-requires text)
-                                     (keep (fn [t] (let [i (.lastIndexOf t ".")] (when (pos? i) (dashed (.slice t 0 i))))) ts))))))
+  (into (text-spaces nss text text) (mapcat (fn [t] (token-spaces nss t)) (tokens text))))
 
-(defn- shorts-of "what a text's tokens may be the names of, each less a namespace or alias before a slash" [text]
-  (set (mapcat (fn [t] (let [i (.indexOf t "/") s (if (and (pos? i) (> (.-length t) 1)) (.slice t (inc i) (.-length t)) t)
-                             s (if (and (> (.-length s) 1) (str/ends-with? s ".")) (.slice s 0 (dec (.-length s))) s)
-                             i (.lastIndexOf s ".") ty (when (pos? i) (.slice s (inc i) (.-length s)))]
-                         (cond-> [s (str "->" s)] ty (conj ty (str "->" ty)))))
-               (tokens text))))
+(defn- token-shorts "what token t may be the name of, less a namespace or alias before a slash" [t]
+  (let [i (.indexOf t "/") s (if (and (pos? i) (> (.-length t) 1)) (.slice t (inc i) (.-length t)) t)
+        s (if (and (> (.-length s) 1) (str/ends-with? s ".")) (.slice s 0 (dec (.-length s))) s)
+        i (.lastIndexOf s ".") ty (when (pos? i) (.slice s (inc i) (.-length s)))]
+    (cond-> [s (str "->" s)] ty (conj ty (str "->" ty)))))
+
+(defn- shorts-of "what a text's tokens may be the names of (token-shorts)" [text] (set (mapcat token-shorts (tokens text))))
 
 (defn- name-tables
   "what a text's names are looked up in, of all of ix: {:spaces its spaces-in, :names #{every name something stands under (stands)},
@@ -375,13 +432,57 @@
 (defn- among [{:keys [names shorts]} spaces asked]
   (let [asked (filterv shorts asked)] (vec (for [n spaces s asked :let [q (str n "/" s)] :when (contains? names q)] q))))
 
+(defn said
+  "a text read once: {:text :forms [{:text a top-level form :toks #{its tokens}} ...] :toks those of all of it, of what stands
+   between its forms too}, itself when it is one"
+  [t]
+  (if (map? t)
+    t
+    (loop [fs (seq (ses/split-forms t)) p 0 forms [] rest-of []]
+      (if (nil? fs)
+        {:text t :forms forms :toks (reduce into (tokens (str/join " " (conj rest-of (.slice t p (.-length t))))) (map :toks forms))}
+        (let [f (first fs) i (records/find-bytes t f p)]
+          (recur (next fs) (+ i (.-length f)) (conj forms {:text f :toks (tokens f)}) (conj rest-of (.slice t p i))))))))
+
+(defn- some-forms "forms of a text (said), as one" [forms] {:text nil :forms (vec forms) :toks (reduce into #{} (map :toks forms))})
+
+(defn- token-says "what token t says of the definitions of ix: {:shorts [...] :spaces [...]}, nil for nothing" [ix t]
+  (let [nm @(:naming ix) shorts (filterv (:shorts nm) (token-shorts t)) spaces (token-spaces (:spaces nm) t)]
+    (when (or (seq shorts) (seq spaces)) {:shorts shorts :spaces spaces})))
+
+(defn knowing
+  "ix with what each token of texts (said) says, each asked once however many texts and forms hold it (:tokens). MEASURED
+   before (2026-12-27, three lines over instaparse, 19 files): names-in was asked of each of the 216 forms an eval may be
+   handed, its file's ns form read again and its tokens looked up again each time, 25.3 s"
+  [ix texts]
+  (assoc ix :tokens (reduce (fn [m x] (reduce (fn [m t] (if (contains? m t) m (assoc m t (token-says ix t)))) m (:toks x))) {} texts)))
+
+(defn- says-of [ix t] (let [e (get (:tokens ix) t :none)] (if (= e :none) (token-says ix t) e)))
+
 (defn names-in
   "the definitions of ix that a text may name: each of its tokens, less a namespace or alias before a slash, in every namespace
    it names (its ns form's: rd/requires; a token that is one) and in the default core's. A macro's expansion is not among
    them: what it names, its code holds. head: the ns form of a text that is a part of its file, which says what namespaces the
    part names and names nothing itself"
-  ([ix text] (names-in ix "" text))
-  ([ix head text] (let [nm @(:naming ix)] (among nm (spaces-of (:spaces nm) (str head "\n" text)) (shorts-of text)))))
+  ([ix text]
+   (let [x (said text) nm @(:naming ix) says (keep (fn [t] (says-of ix t)) (:toks x)) nsf (some (fn [f] (when (ns-form? (:text f)) (:text f))) (:forms x))]
+     (among nm (into (text-spaces (:spaces nm) (or nsf (:text x)) (:text x)) (mapcat :spaces says)) (set (mapcat :shorts says)))))
+  ([ix head text] (names-in-parts ix [[head text]])))
+
+(defn names-in-parts
+  "names-in of parts ([[head text] ...]), each name once: what a head says of its file's parts is asked once"
+  [ix parts]
+  (let [nm @(:naming ix) nss (:spaces nm)
+        by (reduce (fn [m [h t]] (assoc m h (conj (get m h []) (said t)))) {} parts)]
+    (vec (distinct (mapcat (fn [h]
+                             (let [base (spaces-of nss h)
+                                   each (map (fn [x] (let [says (keep (fn [t] (says-of ix t)) (:toks x))]
+                                                       [(set (mapcat :shorts says))
+                                                        (set (remove base (concat (mapcat :spaces says) (filter (:all nss) (mapcat (fn [f] (rd/top-level-requires (:text f))) (:forms x))))))]))
+                                             (get by h))]
+                               (concat (among nm base (reduce into #{} (map first each)))
+                                       (mapcat (fn [[shorts more]] (when (seq more) (among nm more shorts))) each))))
+                           (distinct (map first parts)))))))
 
 ;; ── THE FACTS: what a compile knows of a definition whose record stands ─────────────────────────────────────
 ;; A record says that its definition is a macro and what its rest arm takes. Its template (what a caller takes in whole) and the
@@ -576,48 +677,51 @@
 
 (defn look-ups-listed
   "what the loaded files look up by name while they are compiled, when their texts say each name, else nil (every definition could be
-   meant then): {:names, those looked up :runs [[head text] ...], what an eval of theirs may run}. macros: their macro-texts; texts:
-   [head, a file's ns form, and its text], the whole files. A look-up of a quoted name says it. An eval of a macro's argument runs
+   meant then): {:names, those looked up :runs [[head text (said)] ...], what an eval of theirs may run}. macros: their macro-texts; texts:
+   [head, a file's ns form, and its text (or said)], the whole files. A look-up of a quoted name says it. An eval of a macro's argument runs
    what a caller wrote: a form that names the macro (or one that names it in turn), or a definition such a form names; those are
    asked the same, and no other form is, as none is handed to an eval. An ns form names and calls nothing. MEASURED before
    (2026-12-27, a pack's first launch of three lines over instaparse, whose auto-flatten-seq evals (resolve
    'clojure.core/mix-collection-hash)): all 14,224 records installed for it"
   [macros texts]
   (let [plain (fn [t] (map bare (tokens (str/replace (str/replace t said-look-up " ") given-eval " "))))
-        none-of (fn [ts words] (not-any? (fn [t] (some words (plain t))) ts))
-        still? (fn [f] (or (ns-form? f) (re-find #"^\(\s*comment\s" f)))
-        entry (fn [head f] {:head head :text f :name (when (re-find #"^\(\s*def" f) (ses/def-head f)) :says (set (map bare (tokens f)))})
-        run (mapcat (fn [m] (map (fn [f] (entry nil f)) (remove still? (ses/split-forms m)))) macros)
-        evals (filter (fn [e] (re-find given-eval (:text e))) run)]
-    (when (and (none-of (map :text run) records/look-ups) (every? :name evals))
+        ;; a form none of whose names is one of words is not read again without its look-ups
+        none-of (fn [es words] (not-any? (fn [e] (and (some words (:says e)) (some words (plain (:text e))))) es))
+        looked (fn [es] (mapcat (fn [e] (when (some #{"resolve" "requiring-resolve" "find-var"} (:says e)) (map second (re-seq said-look-up (:text e))))) es))
+        still? (fn [f] (or (ns-form? (:text f)) (re-find #"^\(\s*comment\s" (:text f))))
+        entry (fn [head f] {:head head :text (:text f) :form f :name (when (re-find #"^\(\s*def" (:text f)) (ses/def-head (:text f))) :says (mapv bare (:toks f))})
+        entries (fn [head t] (mapv (fn [f] (entry head f)) (remove still? (:forms (said t)))))
+        run (vec (mapcat (fn [m] (entries nil m)) macros))
+        evals (filterv (fn [e] (and (some #{"eval"} (:says e)) (re-find given-eval (:text e)))) run)]
+    (when (and (none-of run records/look-ups) (every? :name evals))
       (if (empty? evals)
-        {:names (vec (distinct (mapcat (fn [m] (map second (re-seq said-look-up m))) macros))) :runs []}
+        {:names (vec (distinct (looked run))) :runs []}
         (let [handed (loop [to (set (map :name evals))]
                        (let [more (into to (keep (fn [e] (when (some to (:says e)) (:name e))) run))]
                          (if (= (count more) (count to)) to (recur more))))
-              all (mapcat (fn [[head t]] (map (fn [f] (entry head f)) (remove still? (ses/split-forms t)))) texts)
+              all (vec (mapcat (fn [[head t]] (entries head t)) texts))
               by (reduce (fn [m e] (if (:name e) (update m (:name e) (fn [v] (conj (or v []) e))) m)) {} all)
               asked (loop [work (vec (filter (fn [e] (some handed (:says e))) all)) seen #{} out []]
                       (if (empty? work) out
                           (let [e (peek work)]
                             (if (contains? seen (:text e)) (recur (pop work) seen out)
                                 (recur (into (pop work) (mapcat by (:says e))) (conj seen (:text e)) (conj out e))))))]
-          (when (none-of (map :text asked) (into #{"symbol" "intern" "read-string" "read"} records/look-ups))
-            {:names (vec (distinct (mapcat (fn [t] (map second (re-seq said-look-up t))) (concat macros (map :text asked)))))
-             :runs (vec (map (fn [e] [(:head e) (:text e)]) asked))}))))))
+          (when (none-of asked (into #{"symbol" "intern" "read-string" "read"} records/look-ups))
+            {:names (vec (distinct (looked (concat run asked))))
+             :runs (mapv (fn [e] [(:head e) (some-forms [(:form e)])]) asked)}))))))
 
 (defn macro-text
   "the part of a text its own compile may run: nil when the file has no macro (own: its definitions as they stood, nil for
-   none), else its macros, its statements and its values, and the functions of the file these name, to any depth"
+   none), else its macros, its statements and its values, and the functions of the file these name, to any depth (said)"
   [text own]
-  (when (or (str/includes? text "defmacro") (some (fn [d] (flag? d "m")) own))
-    (let [forms (ses/split-forms text)
-          fns (into {} (keep (fn [f] (when (re-find #"^\(\s*defn-?\s" f) (when-let [n (ses/def-head f)] [n f]))) forms))
-          still? (fn [f] (or (re-find #"^\(\s*(ns|comment|declare|defn-?)\s" f) (not (str/starts-with? f "("))))]
+  (when (or (str/includes? (if (map? text) (:text text) text) "defmacro") (some (fn [d] (flag? d "m")) own))
+    (let [forms (:forms (said text))
+          fns (into {} (keep (fn [f] (when (re-find #"^\(\s*defn-?\s" (:text f)) (when-let [n (ses/def-head (:text f))] [n f]))) forms))
+          still? (fn [f] (or (re-find #"^\(\s*(ns|comment|declare|defn-?)\s" (:text f)) (not (str/starts-with? (:text f) "("))))]
       (loop [work (vec (remove still? forms)) seen #{} out []]
         (if (empty? work)
-          (str/join "\n" out)
-          (let [f (peek work) more (remove seen (filter (fn [t] (contains? fns t)) (tokens f)))]
+          (some-forms out)
+          (let [f (peek work) more (remove seen (filter (fn [t] (contains? fns t)) (:toks f)))]
             (recur (into (pop work) (map fns more)) (into seen more) (conj out f))))))))
 
 (defn- entry-text

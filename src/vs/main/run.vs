@@ -167,20 +167,22 @@
         stand? (into #{} (concat (when stream [0]) (map at stand)))
         text-of (fn [l] (or (fs/read-text (str lay "/" l)) ""))
         loaded (filter (fn [f] (contains? changed (:logical f))) part)
-        used (when ix (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
+        ;; each loaded file is read once, and each of its words asked once what it may name
+        reads (into {} (when ix (map (fn [f] [(:logical f) (plan/said (text-of (:logical f)))]) loaded)))
+        ix (when ix (plan/knowing ix (vals reads)))
+        used (when ix (mapcat (fn [f] (plan/names-in ix (get reads (:logical f)))) loaded))
         need (when (seq stand) (plan/needs ix (fn [i] (text-of (:logical (nth part (dec i))))) (set (map (fn [f] (get at (:logical f))) loaded)) used))
         r (when ix
             (if (= more :all)
               (plan/everything ix)
               (let [runs (keep (fn [f] (let [l (:logical f)]
-                                         (when-let [t (plan/macro-text (text-of l) (filter (fn [d] (= (:part d) (get at l))) (:defs ix)))] [(:nsf f) t])))
+                                         (when-let [t (plan/macro-text (get reads l) (filter (fn [d] (= (:part d) (get at l))) (:defs ix)))] [(:nsf f) t])))
                                loaded)
-                    said (plan/look-ups-listed (map second runs) (map (fn [f] [(:nsf f) (text-of (:logical f))]) loaded))]
+                    said (plan/look-ups-listed (map second runs) (map (fn [f] [(:nsf f) (get reads (:logical f))]) loaded))]
                 (plan/reach ix (into (into (vec more) used) (:names need))
                             (-> (vec more)
-                                (into (mapcat (fn [[nsf t]] (plan/names-in ix nsf t)) runs))
-                                (into (:names said))
-                                (into (mapcat (fn [[nsf t]] (plan/names-in ix nsf t)) (:runs said))))
+                                (into (plan/names-in-parts ix (concat runs (:runs said))))
+                                (into (:names said)))
                             classes (fn [d] (= 0 (:part d))) (boolean said)))))
         given (when ix (plan/install-parts rd rec ix r stand? stream))]
     {:stream (when stream (get given 0 (records/install-bundle [])))
