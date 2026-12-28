@@ -375,6 +375,83 @@ static int unquote(char *line, char **out, int max) {
   return n;
 }
 
+/* THE LINKER'S LINE IS ASKED ONCE. `clang -###` says what line a link is; it takes a start of clang of its own, and the
+ * answer is the same for every link of the same flags on one host but for the objects and the output. MEASURED 2026-12-28
+ * (this box): a compile session's module of 3.6 KB linked in 243 ms, the linker's own run 41 ms of it. So the line is kept
+ * beside the module, the linker's name and then a word a line, the objects' place and the output's as marks, under the sha256
+ * of the compiler (the module file's name, size and time, as cwasm_init's), the folder and the flags, the caller's and the
+ * driver's own (defaults: target, resource folder, sysroot). A link that fails by a kept line (the host's C library was
+ * replaced) forgets it and asks again. No line is kept of a link that also compiles, whose objects do not stand together,
+ * or that clang says in more than one command. */
+#define LINE_OBJS "\x01objects"
+#define LINE_OUT "\x01output"
+static int line_name(char *out, size_t cap, int nf, char **flags, int nobj) {
+  sha256 s;
+  char hex[65], id[80];
+  struct stat ms;
+  char **d = calloc((size_t) nf + 64, sizeof *d);
+  if (!d || stat(MODULE, &ms) != 0) { free(d); return 0; }
+  sha_init(&s);
+  sha_update(&s, "link-line-v1", 13);
+  sha_update(&s, MODULE, strlen(MODULE) + 1);
+  snprintf(id, sizeof id, "%llx-%llx", (unsigned long long) ms.st_size, (unsigned long long) ms.st_mtime);
+  sha_update(&s, id, strlen(id) + 1);
+  sha_update(&s, CWD, strlen(CWD) + 1);
+  for (int i = 0, k = defaults(d, 0, nf, flags); i < k; i++) sha_update(&s, d[i], strlen(d[i]) + 1);
+  sha_update(&s, "", 1);
+  free(d);
+  for (int i = 0; i < nf; i++) if (!flags[i][0] || strchr(flags[i], '\n')) return 0; else sha_update(&s, flags[i], strlen(flags[i]) + 1);
+  sha_hex(&s, hex);
+  return nobj > 0 && (size_t) snprintf(out, cap, "%s/link-%.32s", MODDIR, hex) < cap;
+}
+static void line_keep(const char *name, const char *tool, int k, char **la, int nobj, char **objs, const char *base) {
+  char tmp[PATH_MAX + 128];
+  int at = -1, outs = 0;
+  for (int j = 1; j < k; j++) {
+    if (!la[j][0] || la[j][0] == 1 || strchr(la[j], '\n')) return;
+    if (!strcmp(la[j], base)) outs++;
+    if (at < 0 && !strcmp(la[j], objs[0])) at = j;
+  }
+  if (at < 0 || outs != 1 || at + nobj > k) return;
+  for (int i = 0; i < nobj; i++) if (strcmp(la[at + i], objs[i])) return;
+  snprintf(tmp, sizeof tmp, "%s.%ld", name, (long) getpid());
+  FILE *f = fopen(tmp, "w");
+  if (!f) return;
+  fprintf(f, "%s\n", tool);
+  for (int j = 1; j < k; j++) {
+    if (j == at) { fputs(LINE_OBJS "\n", f); j += nobj - 1; }
+    else fprintf(f, "%s\n", strcmp(la[j], base) ? la[j] : LINE_OUT);
+  }
+  if (fclose(f) != 0 || rename(tmp, name) != 0) remove(tmp);
+}
+/* the link by its kept line: 0 done, -1 no such line (or it failed, and is forgotten) */
+static int line_link(const char *name, int nobj, char **objs, char *base) {
+  static char line[PATH_MAX * 2];
+  FILE *f = fopen(name, "r");
+  int cap = 1024, m, seen = 0, rc;
+  if (!f) return -1;
+  char **e = calloc((size_t) cap + nobj + 64, sizeof *e);
+  if (!e) { fclose(f); return -1; }
+  static char tool[64];
+  if (!fgets(tool, sizeof tool, f)) tool[0] = 0;
+  tool[strcspn(tool, "\n")] = 0;
+  m = engine(e, tool);
+  while (m < cap && fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\n")] = 0;
+    if (!strcmp(line, LINE_OBJS)) { for (int i = 0; i < nobj; i++) e[m++] = objs[i]; cap += nobj; seen |= 1; }
+    else if (!strcmp(line, LINE_OUT)) { e[m++] = base; seen |= 2; }
+    else e[m++] = strdup(line);
+  }
+  int whole = feof(f) && seen == 3;
+  fclose(f);
+  e[m] = 0;
+  rc = whole ? run_argv(e) : -1;
+  free(e);
+  if (rc != 0) { unlink(name); return -1; }
+  chmod(base, 0755);
+  return 0;
+}
+
 static int link_(int argc, char **argv) {
   char **flags = calloc((size_t) argc + 64, sizeof *flags), **objs = calloc((size_t) argc + 1, sizeof *objs);
   char **srcs = calloc((size_t) argc + 1, sizeof *srcs);
@@ -398,6 +475,19 @@ static int link_(int argc, char **argv) {
     a[n++] = "-Wno-unused-command-line-argument"; a[n++] = "-c"; a[n++] = srcs[i]; a[n++] = "-o"; a[n++] = objs[i]; a[n] = 0;
     rc = run_argv(a);
     free(a);
+  }
+  /* the flags' objects: a link of objects alone, its flags the rest */
+  char lname[PATH_MAX + 64];
+  char **lf = calloc((size_t) nf + 1, sizeof *lf), **lo = calloc((size_t) nf + 1, sizeof *lo);
+  int nlf = 0, nlo = 0;
+  lname[0] = 0;
+  if (lf && lo && ns == 0) {
+    for (int i = 0; i < nf; i++) {
+      size_t L = strlen(flags[i]);
+      if (flags[i][0] == '/' && L > 2 && !strcmp(flags[i] + L - 2, ".o")) lo[nlo++] = flags[i]; else lf[nlf++] = flags[i];
+    }
+    if (!line_name(lname, sizeof lname, nlf, lf, nlo)) lname[0] = 0;
+    if (lname[0] && line_link(lname, nlo, lo, base) == 0) return 0;
   }
   if (rc == 0) {
     /* clang -### of the link (objects only): its command line on stderr */
@@ -437,7 +527,8 @@ static int link_(int argc, char **argv) {
       if (!text) { fprintf(stderr, "cc-wasm-boot: out of memory reading clang's link line\n"); rc = 1; }
       else text[len] = 0;
     }
-    int ran = 0;
+    int ran = 0, cmds = 0;
+    for (char *l = text; l && *l; l += strcspn(l, "\n"), l += *l == '\n') cmds += l[strspn(l, " ")] == '"';
     if (rc != 0 && text) fputs(text, stderr);
     for (char *line = text, *next; rc == 0 && line && *line; line = next) {
       char *p = line, **la;
@@ -459,6 +550,7 @@ static int link_(int argc, char **argv) {
       e[m] = 0;
       rc = run_argv(e);
       free(e);
+      if (rc == 0 && lname[0] && cmds == 1) line_keep(lname, tool, k, la, nlo, lo, base);
       free(la);
       ran = 1;
     }

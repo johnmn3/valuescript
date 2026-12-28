@@ -1389,6 +1389,7 @@ static char **list_c(const char *dir, int *count) {
   while ((e = readdir(d)) != 0) {
     size_t len = strlen(e->d_name);
     if (len < 3 || strcmp(e->d_name + len - 2, ".c") != 0) continue;
+    if (len > 6 && !strcmp(e->d_name + len - 6, ".one.c")) continue; /* made of the others (one_text) */
     if (n == cap) { cap = cap ? 2 * cap : 16; v = realloc(v, cap * sizeof *v); if (!v) die(71, "memory", dir); }
     v[n++] = xstrdup(e->d_name);
   }
@@ -1433,6 +1434,69 @@ static int log_kills(const char *log) {
   return n;
 }
 
+/* A SMALL MODULE IS ONE TEXT. The emitter parts every module's functions into five files beside the main one, so that a
+ * large module's compiles run side by side. A module a compile session builds is one definition: MEASURED 2026-12-28 (this
+ * box, cc-wasm-boot, 613 modules of three sessions) half of them hold under 5,230 B of C in all, nine of ten under 16,595,
+ * and 600 were six compiler starts each. One of 33 KB: its six files 569 ms of compiler, one after another; as one text
+ * 200 ms. So where all of a module's files are small they are compiled as one: the parts, then the main file, their one
+ * header once. It stands beside them as <base>.one.c (list_c passes it by). A named build's files are its objects' keys
+ * and stay apart. The limit: a larger module's parts are worth their starts, they compile side by side; the largest module
+ * of those sessions had 83,678 B, all of them are under it.
+ * One file must say what the several said. What a name twice in it does not refuse is a macro (it reaches the files after
+ * its own) and a static variable with no value (two of one name are one variable): a part with either keeps the module
+ * apart. Any other name twice is the compiler's error, and a text that does not compile is built in its parts. */
+#define ONE_TEXT_BYTES (128 * 1024)
+static int NO_ONE_TEXT;
+static int one_says_same(const char *t, const char *end) {
+  while (t < end) {
+    const char *e = memchr(t, '\n', (size_t) (end - t));
+    size_t L = (size_t) ((e ? e : end) - t);
+    if (*t == '#') return 0;
+    if (L > 7 && !memcmp(t, "static ", 7) && !memchr(t, '(', L) && !memchr(t, '=', L) && !memchr(t, '{', L)) return 0;
+    t += L + 1;
+  }
+  return 1;
+}
+static int one_text(const char *cdir, char **srcs, int n) {
+  static const char inc[] = "#include \"module.h\"\n";
+  char out[4600], tmp[4700], *text = malloc(ONE_TEXT_BYTES + sizeof inc);
+  size_t len = 0;
+  int main_ = -1, ok = text != 0;
+  for (int i = 0; ok && i < n; i++) if (strchr(srcs[i], '.') == strrchr(srcs[i], '.')) { ok = main_ < 0; main_ = i; }
+  ok = ok && main_ >= 0;
+  for (int k = 0; ok && k <= n; k++) {
+    int i = k < n ? k : main_;
+    char src[4600];
+    size_t at = len, r;
+    if (k < n && k == main_) continue;
+    snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+    FILE *f = fopen(src, "rb");
+    if (!f) { ok = 0; break; }
+    r = fread(text + len, 1, ONE_TEXT_BYTES + sizeof inc - len, f);
+    fclose(f);
+    len += r;
+    if (r < sizeof inc - 1 || memcmp(text + at, inc, sizeof inc - 1)
+        || !one_says_same(text + at + sizeof inc - 1, text + len)) { ok = 0; break; }
+    if (at) { memmove(text + at, text + at + sizeof inc - 1, r - (sizeof inc - 1)); len -= sizeof inc - 1; }
+    if (len > ONE_TEXT_BYTES) { ok = 0; break; }
+  }
+  if (ok) {
+    snprintf(out, sizeof out, "%s/%.*s.one.c", cdir, (int) (strlen(srcs[main_]) - 2), srcs[main_]);
+    snprintf(tmp, sizeof tmp, "%s.%ld", out, (long) getpid());
+    FILE *f = fopen(tmp, "wb");
+    ok = f != 0;
+    if (f) { ok = fwrite(text, 1, len, f) == len; ok = fclose(f) == 0 && ok; }
+    ok = ok && rename(tmp, out) == 0;
+    if (!ok) remove(tmp);
+  }
+  if (ok) {
+    for (int i = 0; i < n; i++) free(srcs[i]);
+    srcs[0] = xstrdup(strrchr(out, '/') + 1);
+  }
+  free(text);
+  return ok;
+}
+
 /* objcache: each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8>. A named build's
  * files are self-contained, so a file's object is keyed by vsmod.h, the recipe and its text. An unnamed build's files
  * all include the module's own module.h, so its hash joins the key (`shared`): MEASURED before (2026-11-28, CP33e's
@@ -1441,7 +1505,7 @@ static int log_kills(const char *log) {
 static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
   char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
   char **srcs, **objs, **fin;
-  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0;
+  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0, one = 0;
   double t0 = now_ms(), t1;
   pid_t *pid;
   char *retried; /* 1: killed, to compile again alone; 2: compiled again */
@@ -1449,6 +1513,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   int *slot;
   srcs = list_c(cdir, &n);
   if (n == 0) die(73, "compile: no C files in", cdir);
+  if (shared && n > 1 && !NO_ONE_TEXT && one_text(cdir, srcs, n)) { n = 1; one = 1; }
   mkdirs(hostdir);
   snprintf(tmpdir, sizeof tmpdir, "%s/build.%ld", hostdir, (long) getpid());
   rm_rf(tmpdir);
@@ -1679,6 +1744,18 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
     fprintf(stderr, "vs-aot: %s failed (%s); log %s\n", bad < n ? "compile" : "link", bad < n ? srcs[bad] : tmpobj, log);
     for (int i = 0; i < n; i++) if (fin[i] && objs[i] && strcmp(objs[i], fin[i])) remove(objs[i]); /* a .tmp left */
     remove(tmpobj);
+    if (one) { /* the module is sound where its parts are: they are built, and what one text said is kept */
+      char said[4700];
+      snprintf(said, sizeof said, "%s/one-text.log", hostdir);
+      rename(log, said);
+      fprintf(stderr, "vs-aot: %s: as one text it does not build (%s); its parts\n", CUR_MODULE, said);
+      free(srcs[0]); free(objs[0]); free(fin[0]);
+      free(srcs); free(objs); free(fin); free(pid); free(retried); free(tstart); free(slot);
+      NO_ONE_TEXT = 1;
+      compile_native(cdir, hostdir, obj, objcache, shared);
+      NO_ONE_TEXT = 0;
+      return;
+    }
     exit(73);
   }
   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
