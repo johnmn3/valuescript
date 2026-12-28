@@ -1446,8 +1446,16 @@
 
 ;; ── evestream: eve's vendored records as one run ───────────────────────────────────────────────────────────────
 
-(defn- macro-leaf? "the :macro keyword as a leaf: `\\x02:macro` or `:macro`" [x]
-  (or (= x ":macro") (and (= (count x) 7) (= (.charCodeAt x 0) 2) (= (subs x 1) ":macro"))))
+(defn- keyword-leaf?
+  "is leaf x the keyword k, named with its colon: byte 2, then k. The byte is asked for by its number: a string literal has no
+   escape for it that VS's reader and the JVM's read alike. MEASURED before (2026-12-28, usermanager): fact-flags compared
+   with \"\\x02:macro\", nine characters on VS; of 5,506 stored definitions none said it is a macro, and usermanager.main
+   edited stopped at compojure's let-routes, `Unable to resolve symbol: wrap`"
+  [k x]
+  (and (= (count x) (inc (count k))) (= (.charCodeAt x 0) 2) (= (subs x 1) k)))
+
+(defn- macro-leaf? "the :macro keyword as a leaf: with its mark (keyword-leaf?) or `:macro`" [x]
+  (or (= x ":macro") (keyword-leaf? ":macro" x)))
 
 (defn- rest-arm? "a rest arm's name: `\\x01va<ns>/<name>`" [nm]
   (and (>= (count nm) 3) (= (.charCodeAt nm 0) 1) (= (subs nm 1 3) "va")))
@@ -2824,9 +2832,26 @@
                                                   :else l))
                                      (lines raw)))))
 
+(defn- stands-first?
+  "of two files whose functions have one closure, does its record say a and not b: the one whose name sorts first, whichever
+   session compiled which file and whichever was written first. MEASURED before (2026-12-28, usermanager): the last write's
+   was said, so two sessions' records differed from one's in 12 closures by that alone"
+  [a b]
+  (and (not= a b) (= a (first (sort-strs [a b])))))
+
+(defn- closure-files
+  "in a `--load` write, {closure the file of units its record says} (stands-first?)"
+  [units]
+  (reduce (fn [m [src us]]
+            (reduce (fn [m u] (let [{nm :name held :held} @u]
+                                (if (and (not held) (clo? nm) (or (not (contains? m nm)) (stands-first? src (get m nm)))) (assoc m nm src) m)))
+                    m us))
+          {} (om-entries units)))
+
 (defn- still-named
   "in a `--load` write, of the closures' records its sources no longer make (doomed: names), those a record that stays
-   names: {closure [source form-digest]}, the file and form of that record (gone: the directories that go)"
+   names: {closure [source form-digest]}, the file and form of that record, of several the one that stands-first?
+   (gone: the directories that go)"
   [root doomed gone]
   (loop [work (vec (for [[rel _ raw] (all-defs root) :when (not (contains? gone rel))
                          :let [r (read-record raw)] c (leaf-clos r) :when (contains? doomed c)]
@@ -2835,7 +2860,7 @@
     (if (empty? work)
       out
       (let [[c src dig] (peek work) work (pop work)]
-        (if (contains? out c)
+        (if (and (contains? out c) (not (stands-first? src (first (get out c)))))
           (recur work out)
           (recur (into work (map (fn [x] [x src dig]) (filter (fn [x] (contains? doomed x))
                                                               (leaf-clos (read-record (read-bytes (join-path (join-path root (def-rel c)) "record")))))))
@@ -2973,8 +2998,9 @@
 (defn- fact-flags
   "what a compile may ask of a definition besides that it is there: r, a session runs it when it installs it; m, a macro; v, a
    function that takes the rest of its arguments; h, no function (a value, a multimethod); s, code that says a class whole"
-  [run? leaf? rest? fn?]
-  (cat* (if run? "r" "") (if (leaf? "\x02:macro") "m" "") (if rest? "v" "") (if fn? "" "h") (if (leaf? "\x02:super") "s" "")))
+  [run? leaves rest? fn?]
+  (cat* (if run? "r" "") (if (some (fn [l] (keyword-leaf? ":macro" l)) leaves) "m" "") (if rest? "v" "") (if fn? "" "h")
+        (if (some (fn [l] (keyword-leaf? ":super" l)) leaves) "s" "")))
 
 (defn- tab-line [w xs] (if (seq xs) [(cat* w " ") (b/join-bytes (interpose "\t" xs)) "\n"] []))
 
@@ -2994,7 +3020,7 @@
                    deps (mapv (fn [l] (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))
                               (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) [])))]
                (concat ["N\t" (cond (some (fn [m] (and (= 2 (get m "kind")) (< (find-bytes (mod-name m r) "__zh" 0) 0))) (:mods r)) "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
-                        (fact-flags (pos? (or (:load r) 0)) (set (leaf-values r)) (some (fn [m] (present m "rest")) (:mods r)) (some (fn [m] (= 1 (get m "kind"))) (:mods r)))
+                        (fact-flags (pos? (or (:load r) 0)) (leaf-values r) (some (fn [m] (present m "rest")) (:mods r)) (some (fn [m] (= 1 (get m "kind"))) (:mods r)))
                         "\t" (after-colon (or (:span r) (:of r) "sha256:-")) "\t" (subs (or (sha-of nm) (record-digest raw)) 0 12)
                         "\t" (if (some? span) (entry-name r span) "-") "\t" nm "\n"]
                        (tab-line "R" (distinct (remove (fn [x] (or (= x "") (= x nm))) (map (fn [m] (mod-name m r)) (:mods r)))))
@@ -3090,7 +3116,7 @@
                     ;; the session runs each of its forms (boot.vs ses_install: a bundle that says of none what is done with it)
                     (recur q q [] [] false #{}
                            (-> out
-                               (into ["N\tf" (fact-flags (or (contains? kinds 0) (contains? kinds 2)) (set leaves) v (contains? kinds 1)) "\t-\t" (str from) "-" (str q) "\t" nm "\t" nm "\n"])
+                               (into ["N\tf" (fact-flags (or (contains? kinds 0) (contains? kinds 2)) leaves v (contains? kinds 1)) "\t-\t" (str from) "-" (str q) "\t" nm "\t" nm "\n"])
                                (into (tab-line "R" (distinct (remove (fn [x] (or (= x "") (= x nm))) recs))))
                                (into (mapcat (fn [d] ["D " d "\n"]) deps))
                                (into (tab-line "L" (distinct (filter code-name? (map named (remove #{nm} leaves))))))
@@ -3212,7 +3238,7 @@
                                          (get made src))))
         short? (fn [src d] (< (after src d) (count (filter (fn [[nm [s span _ of]]] (and (= s src) (= d (or span of)) (numbered? nm))) have))))
         macros (delay (set (for [[_ us] (om-entries units) u us :let [m @u]
-                                 :when (and (:name m) (not (:held m)) (some (fn [i] (some (fn [[_ l]] (= l "\x02:macro")) (:leaves (nth recs i)))) (idxs-of u)))]
+                                 :when (and (:name m) (not (:held m)) (some (fn [i] (some (fn [[_ l]] (keyword-leaf? ":macro" l)) (:leaves (nth recs i)))) (idxs-of u)))]
                              (:name m))))
         by-form (fn [src d] (keep (fn [[nm [s span _ of]]] (when (and (= s src) (= d (or span of))) nm)) have))
         expands? (fn [nm] (let [t (read-bytes (join-path (join-path root (def-rel nm)) "deps"))]
@@ -3333,6 +3359,8 @@
         ;; once for the write (MEASURED before, 2026-12-27: once a source, 15.5 s of the 124 s write of a first launch's 144 files)
         ranges (req-ranges rows)
         srcs (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))
+        clo-file (if load? (closure-files units) {})
+        passed (atom #{})   ;; the closures whose record said a file of this write that no longer has them
         made (atom {})   ;; source -> the names this write produced from it (--made=<file>: `<source>\t<name>` lines)
         stand (atom {})]   ;; in a `--load` write, source -> the digests of its forms as they are now
     (trace "write: rehomed")
@@ -3376,6 +3404,14 @@
                 (swap! acc update :skipped conj [src (count ix) (b/sort-ints (vec (set (map (fn [i] (:kind (nth recs i))) ix))))]))
               (and (some? only) (not (contains? only (:name m))) (not (contains? held (:name m)))) nil
               (:held m) nil
+              ;; a closure's record says one file of those that have it (stands-first?): of this write's, and of a file that stands
+              (and load? (clo? (:name m))
+                   (or (not= src (get clo-file (:name m)))
+                       (let [raw (read-bytes (join-path (join-path root (def-rel (:name m))) "record")) was (when raw (:source (read-record raw)))]
+                         (cond (or (nil? was) (= was src)) false
+                               (not (contains? @made was)) (stands-first? was src)
+                               :else (do (when-not (contains? (get @made was) (:name m)) (swap! passed conj (:name m))) false)))))
+              nil
               :else
               (let [[nm ch] (write-unit ctx root u recs clos sdir srcbytes)]
                 (swap! src-of assoc (def-rel nm) (:source @u))
@@ -3400,7 +3436,12 @@
               (when-not (contains? (get @made rs) nm)
                 [rel d nm]))))) (def-dirs root)))
            doomed (set (filter clo? (map (fn [g] (nth g 2)) going)))
-           stay (if (and load? (seq doomed)) (still-named root doomed (set (map first going))) {})]
+           stay (if (and load? (or (seq doomed) (seq @passed))) (still-named root (into doomed @passed) (set (map first going))) {})]
+      (doseq [nm @passed]
+        (let [d (join-path root (def-rel nm)) raw (read-bytes (join-path d "record")) [src dig] (get stay nm)]
+          (when (and raw src (stands-first? src (:source (read-record raw))))
+            (snapshot-dir! snap touched d)
+            (write-bytes! (join-path d "record") (said-of raw src dig)))))
       (doseq [[_ d nm] going]
         (snapshot-dir! snap touched d)
         (if-let [[src dig] (get stay nm)]

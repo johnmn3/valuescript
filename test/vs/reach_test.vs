@@ -179,3 +179,18 @@
     (is (nil? (listed flatten-seq "(ns lib.g (:require [lib.f :as f]))\n(defn has? [x] (find-ns x))\n(defn g [] (f/compile-if (has? 'a.b) 1 2))\n")))
     (is (nil? (listed flatten-seq "(ns lib.g (:require [lib.f :as f]))\n(defmacro either [t] `(f/compile-if ~t 1 2))\n(defn g [] (either (find-ns 'a.b)))\n")))
     (is (nil? (listed flatten-seq "(ns lib.g (:require [lib.f :as f]))\n(defn g [] (-> (resolve (symbol \"a\" \"b\")) (f/compile-if 1 2)))\n")))))
+
+;; MEASURED before (2026-12-28, usermanager): records.vs asked for the byte before a keyword's name with "\\x02", which VS reads as
+;; three characters: none of 5,506 rows written by VS said m or s, and a file edited did not know the macros of the files
+;; that stand. So the row is written here, by the writer that runs, and read back
+(defn flags-of "the flags of the row written for a definition whose code holds leaf, as a record spells it" [leaf]
+  (let [r (records/read-record
+           (str "vs-record 1\nname a/mac\nsource a.clj\norder 1\nof sha256:" (str/join (repeat 64 "0"))
+                "\nload 1\nmodule meta meta.wasm sha256:" (str/join (repeat 64 "0")) " 8 kind=0\n" "leaf meta 0 \"" leaf "\"\n"))]
+    (:flags (first (plan/defs-in (str "\n" (records/unit-deps "." "." {:recs [["a/mac" r]] :clos []} (fn [_] nil) (fn [_] nil))))))))
+
+(deftest a-row-says-that-its-definition-is-a-macro
+  (is (= "rmh" (flags-of "\\x02:macro")))
+  (is (= "rhs" (flags-of "\\x02:super")))
+  (is (= "rh" (flags-of ":macro")) "the text, not the keyword")
+  (is (= "rh" (flags-of "\\x02:macros"))))
