@@ -72,8 +72,13 @@
 (launch! "again" "[2 :edited] [3] 18 :is-alt")
 (use! ":twice")
 (launch! "the first edit once more, the closure's record the earlier file's" "[2 :twice] [3] 18 :is-alt")
+;; ce.late has ce.one's closure again: ce.one stands and is no part of this harvest. MEASURED before (2026-12-28, two sessions of
+;; usermanager's files): `RECORDS-REFUSED clo-… its home … is not mapped in this write`
+(late! "cnt")
+(launch! "the later file, its closure again the earlier one's" "[2 :twice] [3] 9 :is-alt")
+(launch! "again" "[2 :twice] [3] 9 :is-alt")
 (put! "r/ce/one.clj" "(ns ce.one)\n(deftype Box [cnt] clojure.lang.Counted (count [_] (inc cnt)))\n(defn pick [xs] [(count (->Box (count xs)))])\n")
-(launch! "the file of the function" "[3 :twice] [4] 18 :is-alt")
+(launch! "the file of the function" "[3 :twice] [4] 9 :is-alt")
 (put! "n.vs" "(ns n (:require [ce.arm :as a]))\n(println (a/g) (a/f) (a/f 4 5))\n")
 (defn arm! [end] (put! "r/ce/arm.clj" (str "(ns ce.arm)\n(defn f ([] :none) ([a & r] [a r]))\n(defmacro mm [] (pr-str (f 1 2 3)))\n(def at-load (f 6 7))\n"
                                            "(defn g [] [(mm) at-load " end "])\n")))

@@ -782,19 +782,24 @@
   "{:stream :mapping :reqs :insts} of a program's harvest (vs.main.run): steps in load order, [:inst bundle-file],
    [:eval text], [:load file] (nothing of it is written) or [:file base ns-form logical], each file an `eval` of its ns form and
    a `load`; then `emit` and `dump`. :insts the
-   requests that install past the first load (records write's `--inst=`)"
-  [steps]
-  (loop [ss steps rid 1 out [] mapping [] reqs [] insts []]
+   requests that install past the first load (records write's `--inst=`). A session that is given its requests in parts: `before`
+   is what this function said of the parts before (nil for the first), whose requests these follow, and only the last? part ends
+   with `emit` and `dump`; the answer is of all parts so far, but :stream, which is this one's"
+  ([steps] (run-requests steps nil true))
+  ([steps before last?]
+  (loop [ss steps rid (inc (count (:reqs before))) out [] mapping (or (:mapping before) []) reqs (or (:reqs before) []) insts (or (:insts before) [])]
     (if (empty? ss)
-      {:stream (b/join-bytes (conj out (request "emit" rid "") (request "dump" (inc rid) ""))) :mapping mapping
-       :reqs (conj reqs ["emit" rid] ["dump" (inc rid)]) :insts insts}
+      (if last?
+        {:stream (b/join-bytes (conj out (request "emit" rid "") (request "dump" (inc rid) ""))) :mapping mapping
+         :reqs (conj reqs ["emit" rid] ["dump" (inc rid)]) :insts insts}
+        {:stream (b/join-bytes out) :mapping mapping :reqs reqs :insts insts})
       (let [[op base ns logical] (first ss)]
         (if (= op :inst)
           (recur (rest ss) (inc rid) (conj out (request "inst" rid base)) mapping (conj reqs ["inst" rid]) (if (seq mapping) (conj insts rid) insts))
           (if (or (= op :eval) (= op :load))
             (recur (rest ss) (inc rid) (conj out (request (name op) rid base)) mapping (conj reqs [(name op) rid]) insts)
             (recur (rest ss) (+ rid 2) (conj out (request "eval" rid ns) (request "load" (inc rid) base))
-                   (conj mapping (str (inc rid) "=" logical ":" base)) (conj reqs ["eval" rid] ["load" (inc rid)]) insts)))))))
+                   (conj mapping (str (inc rid) "=" logical ":" base)) (conj reqs ["eval" rid] ["load" (inc rid)]) insts))))))))
 
 (defn- ascii-lstrip "bytes.lstrip(): t past its leading ASCII whitespace" [t]
   (let [n (count t)

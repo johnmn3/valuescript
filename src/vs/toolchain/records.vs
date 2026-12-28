@@ -2051,7 +2051,7 @@
    combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none; and the
    28 functions camel-snake-kebab.core's `(defconversion …)`s define were records of the `(declare …)` before them: a
    defconversion edited, no caller of what it defines was known to be"
-  [sdir rows reqsrc every insts load?]
+  [sdir rows reqsrc every insts load? theirs]
   (let [[recs clos] (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
         rec (fn [i] (nth recs i))
         named-kind? (fn [r] (contains? #{1 2 3 4} (:kind r)))
@@ -2120,6 +2120,11 @@
                                                   m (:leaves (rec i))))
                                         m (range lo hi))))
                           {} starts)
+        ;; a definition of a file that stands (theirs), its source loaded between two files of this write for what a compile
+        ;; asks of it (vs.main.plan/needs): what the session made of it then is no late body of the first form that names it.
+        ;; MEASURED before (2026-12-28, usermanager in three sessions): selmer.parser/render-file and three more, loaded for
+        ;; usermanager.controllers.user, `its home ... is not mapped in this write`; no program started from those records
+        firstleaf (reduce dissoc firstleaf theirs)
         ;; THE INSTALLED BUNDLE STANDS: in a whole-file write (THE SESSION's harvest) a record the session held before
         ;; its first mapped request ran is the bundle's `inst` — no request of this write framed it, so it is no late
         ;; body and its closures are no orphans, whoever names it. MEASURED 2026-12-07 (079c6429145, a harvest of
@@ -2514,7 +2519,7 @@
   (and (:forms ctx) (not= (System/getenv "RECORDS_FORMS_POS") "1")))
 
 (defn- write-unit
-  "records.py write_unit -> [name changed?]"
+  "records.py write_unit -> [name changed?]; with (:text ctx) nothing is written: the record's text"
   [ctx root u recs clos sdir srcbytes]
   (let [_ (pm :w-other)
         m0 @u
@@ -2563,7 +2568,12 @@
                 [[] []] (mapv vector (roles recs idxs) idxs raws cans))
         d (join-path root (def-rel name))
         _ (pm :w-canonical+pos)
-        role-set (set (map :role mods))]
+        role-set (set (map :role mods))
+        rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) [(or (:typed m0) []) (or (:cost m0) [])] (:type m0)
+                        (:overflow ctx) (when (:load ctx) (or (:load m0) 0)) (:of m0))]
+   (if (:text ctx)
+    rt
+    (do
     ((:touch ctx) d)
     (when (dir? d)
       (doseq [f (or (list-dir d) [])]
@@ -2573,9 +2583,6 @@
     (let [rp (join-path d "record")
           old (read-bytes rp)
           _ (pm :w-dir)
-          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) [(or (:typed m0) []) (or (:cost m0) [])] (:type m0)
-                          (:overflow ctx) (when (:load ctx) (or (:load m0) 0)) (:of m0))
-          _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))
           _ (pm :w-with-minter)
           changed (or (nil? old) (not= (record-digest old) (record-digest rec)))]
@@ -2598,7 +2605,7 @@
             pp (join-path d "pos")]
         (cond (> (count pt) 0) (write-bytes! pp (py-text pt))
               (and (:forms ctx) (exists? pp)) (wasi/path-unlink-file pp)))
-      [name changed])))
+      [name changed])))))
 
 ;; ── the statements' spans (records.py stmt_form_spans / stmt_named) ─────────────────────────────────────────────
 
@@ -2838,6 +2845,11 @@
    was said, so two sessions' records differed from one's in 12 closures by that alone"
   [a b]
   (and (not= a b) (= a (first (sort-strs [a b])))))
+
+(defn- code-of
+  "a closure's record without the lines that say which file it is of, and by whom it was written: its code and what it asks for"
+  [raw]
+  (filterv (fn [l] (not (or (= l "") (some (fn [w] (starts? l w)) ["source " "order " "of " "minter "])))) (lines raw)))
 
 (defn- closure-files
   "in a `--load` write, {closure the file of units its record says} (stands-first?)"
@@ -3311,7 +3323,11 @@
         _ (trace "write: snapshot")
         rows (parse-rows (or (read-bytes out) (die 1 (cat* "records: cannot read " out))))
         _ (trace (str "write: rows " (count rows)))
-        [units recs clos] (units-of sdir rows reqsrc forms insts load?)
+        ;; the definitions whose records say a file that is no part of this write
+        theirs (if load? (let [mine (set (map (fn [[_ [src _]]] src) (om-entries reqsrc)))]
+                           (set (keep (fn [[nm [src]]] (when (and (some? src) (not (contains? mine src)) (not (clo? nm))) nm)) home-of)))
+                   #{})
+        [units recs clos] (units-of sdir rows reqsrc forms insts load? theirs)
         _ (trace "write: units-of")
         arity (reduce (fn [m f] (if (= (first f) "A") (assoc m (to-int (nth f 2)) (to-int (nth f 3))) m)) {} rows)
         vanames (into (set (filter va? (map :name recs)))
@@ -3335,7 +3351,8 @@
                        (reduce
                         (fn [[units stay] u]
                           (let [nm (:name @u) h (when nm (get home-of nm))]
-                            (if (or (nil? h) (nil? (first h)) (= (first h) src) (:held @u))
+                            ;; a closure's name is its code's: of several files that have it the record says one (stands-first?, below)
+                            (if (or (nil? h) (nil? (first h)) (= (first h) src) (:held @u) (and load? (clo? nm)))
                               [units (conj stay u)]
                               (let [[hsrc hspan horder] h
                                     hreq (get reqof hsrc)
@@ -3409,6 +3426,9 @@
                    (or (not= src (get clo-file (:name m)))
                        (let [raw (read-bytes (join-path (join-path root (def-rel (:name m))) "record")) was (when raw (:source (read-record raw)))]
                          (cond (or (nil? was) (= was src)) false
+                               ;; two files, one name: one code. Another is no record of either
+                               (and (nil? (get reqof was)) (not= (code-of raw) (code-of (write-unit (assoc ctx :text true) root u recs clos sdir srcbytes))))
+                               (do (println (cat* "RECORDS-REFUSED " (py-text (:name m)) ": built in " (py-text src) "'s request, its record of " (py-text was) " is of other code — not written")) true)
                                (not (contains? @made was)) (stands-first? was src)
                                :else (do (when-not (contains? (get @made was) (:name m)) (swap! passed conj (:name m))) false)))))
               nil

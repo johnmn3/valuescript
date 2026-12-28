@@ -412,16 +412,21 @@
   (boolean (and t (str/includes? t "(defmacro")
                 (some (fn [l] (re-find #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)" l)) (source-lines t)))))
 
+(declare lf-ws-end lf-tok-end lf-form)
+
 (defn form-ns-name
-  "the namespace an `(ns …)` form names, or nil"
+  "the namespace an `(ns ...)` form names, or nil: the name after the metadata before it, which may be a map over several
+   lines. MEASURED before (2026-12-28, usermanager): com.stuartsierra.dependency's form, `(ns ^{:author ...`, named the
+   namespace `^{:author`, so no file was seen to require it, and com.stuartsierra.component compiled without it"
   [nsf]
   ;; read from the form's front by byte: the form holds the surface's 518 names, and a trim of it walks them all
   (when nsf
     (let [n (.-length nsf)
-          blank? (fn [c] (or (= c 32) (and (>= c 9) (<= c 13)) (and (>= c 28) (<= c 31))))
-          skip (fn [i] (loop [i i] (if (and (< i n) (blank? (.charCodeAt nsf i))) (recur (inc i)) i)))
-          s (skip (+ 3 (skip 0)))
-          e (loop [i s] (if (and (< i n) (let [c (.charCodeAt nsf i)] (not (or (blank? c) (= c 41))))) (recur (inc i)) i))]
+          s (loop [i (lf-ws-end nsf (+ 3 (lf-ws-end nsf 0 n)) n)]
+              (if (and (< i n) (= 94 (.charCodeAt nsf i)))
+                (recur (lf-ws-end nsf (lf-form nsf (lf-ws-end nsf (inc i) n) n (atom {})) n))
+                i))
+          e (if (< s n) (lf-tok-end nsf s n) s)]
       (when (< s e) (.slice nsf s e)))))
 
 ;; ── vs-wasm-leg ns_form_src, first_form_is_ns ────────────────────────────────────────────────────────────────────────
