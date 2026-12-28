@@ -90,6 +90,16 @@
          (set (plan/names-in ix "(ns b (:require [a :as x]))\n(defn f [] (x/plain 1) (x/rest-fn))"))))
   (is (= [] (plan/names-in ix "(ns b)\n(defn f [] (plain 1))"))))
 
+(deftest a-name-stands-under-its-rest-arm-its-constructor-and-its-mark
+  (let [va (records/va-name "a/only-rest")
+        ix (plan/index [["" "\n"] ["a.clj" (str "\n" (d "fv" va) (d "f" "vaa/marked") (d "f" "a/Box") "R a/->Box\n" (d "f" "vals/x"))]])
+        names (fn [t] (plan/names-in ix "(ns b (:require a vals))" t))]
+    (is (= ["a/only-rest"] (names "(only-rest 1)")))
+    (is (= ["a/marked"] (names "(marked 1)")))
+    (is (= #{"a/Box" "a/->Box"} (set (names "(Box. 1)"))))
+    (is (= ["vals/x"] (names "(vals/x 1)")))
+    (is (= [] (names "(none 1)")))))
+
 ;; ── what a form put in or taken away above a definition turns ─────────────────────────────────────────────────
 (defn of-text "a function's lines, its digest that of the form text" [nm text deps code]
   (str/replace (d "f" nm deps code) "\tdig\t" (str "\t" (records/sha text) "\t")))
