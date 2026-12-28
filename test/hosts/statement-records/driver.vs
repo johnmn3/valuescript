@@ -78,6 +78,10 @@
 (put! "r3/sx/a.vs" "(ns sx.a)\n(def log (atom [:other-paths]))\n")
 (put! "deps.edn" "{:paths [\"r3\"]}")
 (launch! "deps.edn names another folder" "[:other-paths]")
+;; a file in the compiler's own mode: a function of fixed arities and a rest argument has its rest arm in a record of its own
+(put! "r3/sx/lang.vs" "(ns sx.lang {:vs/lang true})\n(defn jn ([] 0) ([a & more] (if more 2 a)))\n(defn u [] [(jn) (jn 1) (jn 1 2 3)])\n")
+(put! "l.vs" "(ns l (:require [sx.lang :as x]))\n(println (pr-str (x/u)))\n")
+(launch-of! "l.vs" [] nil "[0 1 2]" 0 "a rest arm in the compiler's own mode")
 ;; THE FORMS a record run has to put in the linked program's order, and the program's edges: a record type read as a map, a
 ;; multimethod, two arities, a name declared, called and then defined, a reader conditional in a file that names no
 ;; dialect, a namespaced symbol (its text holds a NUL), arguments, stdin, and an error nobody catches (exit 1)

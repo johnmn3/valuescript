@@ -2705,6 +2705,16 @@
                            (assoc out r0 [j k (when un (+ j (* m 1000000))) s e]))))))
             {} (sort-by first (vec by-form)))))
 
+(defn root-places
+  "where each definition's root stands -> {[request root] [nil nil start end]}, a row as form-units reads one. us:
+   [[request [root …] start end] …], a unit with the roots of its records and its span, or nil for none. A rest arm beside fixed
+   ones is a unit of its own with no span, of its definition's root. In a file in the compiler's own mode a defn's records follow
+   its rows, which count none of them, so no row says where the arm stands. MEASURED before (2026-12-27): `(defn jn ([] 0)
+   ([a & more] …))` in such a file, a program's or vs/interop.vs, left the arm at no form, and every program that loads the
+   file was linked whole"
+  [us]
+  (reduce (fn [m [req roots s e]] (if (nil? s) m (reduce (fn [m r] (assoc m [req r] [nil nil s e])) m roots))) {} us))
+
 (defn- req-ranges "each request's records -> {request [first past-last]} (the D rows: units-of's starts)" [rows]
   (first (reduce (fn [[m prev] [rid hi]] [(assoc m rid [prev hi]) hi]) [{} 0]
                  (b/sort-by-index (fn [x y] (< (first x) (first y)))
@@ -2731,9 +2741,10 @@
               ;; a definition emitted after its form's records (a defn inside a `do`: its body is held) stands in no row; its
               ;; root is its form's own. MEASURED before (2026-12-27): `(do (defn twice …) …)` left twice at no form
               by-root (reduce (fn [m z] (assoc m (:form (nth recs (first z))) z)) {} zrows)
-              held-in (fn [r0] (when-not (some (fn [z] (and (<= (first z) r0) (< r0 (+ (first z) (second z))))) zrows)
-                                 (get by-root (:form (nth recs r0)))))
-              at (form-units spans zrows (mapv (fn [u] (let [m @u z (when (and (nil? (:s m)) (:name m)) (held-in (:r0 m)))]
+              roots (delay (root-places (map (fn [u] [(:req @u) (map (fn [i] (:form (nth recs i))) (idxs-of u)) (:s @u) (:e @u)]) mine)))
+              held-in (fn [r0 req] (when-not (some (fn [z] (and (<= (first z) r0) (< r0 (+ (first z) (second z))))) zrows)
+                                     (let [root (:form (nth recs r0))] (or (get by-root root) (get @roots [req root])))))
+              at (form-units spans zrows (mapv (fn [u] (let [m @u z (when (and (nil? (:s m)) (:name m)) (held-in (:r0 m) (:req m)))]
                                                          [(:r0 m) (:name m) (if z (nth z 2) (:s m)) (if z (nth z 3) (:e m))])) mine))
               many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
               ;; a late body has no span of its own, and its form all the same: named-twice! asks which of a name's units is the last

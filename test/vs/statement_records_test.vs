@@ -30,3 +30,13 @@
   (is (nil? (get (records/form-units spans (vec (take 3 zrows)) units) 4)))
   (is (= {} (records/form-units spans [] [[4 nil nil nil]])))
   (is (= {} (records/form-units [] zrows [[4 nil nil nil]]))))
+
+;; (ns l) · (defn jn ([] 0) ([a & more] …)) in a file in the compiler's own mode, as THE SESSION's rows give them: the Var's
+;; store (record 2, root 2), then the fixed arm (3) and the rest arm (4), both of root 1; the defn's own row counts none
+(deftest a-rest-arm-stands-with-its-definition
+  (let [spans [[0 24] [25 68]] zrows [[0 2 0 24] [2 1 68 68]]
+        at (records/root-places [[4 [0] nil nil] [4 [1] 25 68] [4 [1] nil nil]])]
+    (is (= {[4 1] [nil nil 25 68]} at))
+    (is (nil? (get at [5 1])) "another request's root 1 is another form")
+    (is (nil? (get (records/form-units spans zrows [[4 "rest arm" nil nil]]) 4)) "no row places it")
+    (is (= [1 0 nil 25 68] (get (records/form-units spans zrows [(into [4 "rest arm"] (drop 2 (get at [4 1])))]) 4)))))
