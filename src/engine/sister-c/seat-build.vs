@@ -26,6 +26,11 @@
    its namespaces open it by (without it VS_SISTER names it). `vs run` calls this for a program's own classes
    (src/vs/main/seat.vs).
 
+   WHAT IS VS'S OWN STANDS IN THE PACK, <repo>/src/engine/aot/prebuilt/seat: the pinned jars, the classes of step 2 and the
+   part of wasi-sdk the C needs, looked for there before the cache, so on a user's machine only the user's classes are
+   compiled. `seat-build.wasm <repo-root> --parts=<folder>` makes them (`vs build --seat-pack`, toolchain/vs-build.vs).
+   MEASURED before (2026-12-27, a two-file program's first launch): fetched and compiled there from 229,344 to 246,558 ms
+
      EJT_FIXTURE_CACHE   the cache (shared with fixtures.vs)   default $HOME/.cache/ejt-track-b
      EJT_M2              a Maven repository                    default $HOME/.m2/repository (read only)
      JAVA, JAVAC, CURL   default java, javac, curl on PATH"
@@ -48,6 +53,9 @@
 ;; the JVM's own options are not the build's: the session's proxy and trust store settings print on stderr
 (def jvm-env {"JAVA_TOOL_OPTIONS" nil "_JAVA_OPTIONS" nil})
 
+(def pack (s/join repo "src/engine/aot/prebuilt/seat"))
+(def parts "the folder the pack's parts are made into, nil in any other run" (some (fn [a] (when (s/starts? a "--parts=") (subs a 8))) args))
+
 (defn- fail [& xs] (throw (ex-info (apply str xs) {})))
 (defn- run [argv & [opts]] (host/proc-run (vec argv) (merge {:out :capture :err :capture :in :null :env jvm-env} opts)))
 (defn- run! [what argv & [opts]]
@@ -67,22 +75,24 @@
 (defn- pins-of [kind nm] (filter #(and (= kind (:kind %)) (= nm (:name %))) pins))
 
 (defn- entry
-  "the cache entry <name>-<key>: made by (build! tmp) in a fresh tmp directory, then renamed into place"
+  "the entry <name>-<key>: the pack's, or the cache's, made by (build! tmp) in a fresh tmp directory, then renamed into place"
   [nm k build!]
-  (let [final (s/join cache (str nm "-" k))]
-    (when-not (s/exists? final)
-      (let [t (s/join cache (str "tmp-" nm "-" (now-ms)))]
-        (s/mkdirs! t)
-        (build! t)
-        (s/rename! t final)))
-    final))
+  (let [packed (s/join pack (str nm "-" k)) home (or parts cache) final (s/join home (str nm "-" k))]
+    (if (and (nil? parts) (s/exists? packed))
+      packed
+      (do (when-not (s/exists? final)
+            (let [t (s/join home (str "tmp-" nm "-" (now-ms)))]
+              (s/mkdirs! t)
+              (build! t)
+              (s/rename! t final)))
+          final))))
 
 (defn- fetched
-  "a file with sha256 `sha`: `local` when it exists with that sha, else <cache>/dl/<sha> fetched from the first of `urls`
-   that serves it, and checked: the sha decides what is taken, whoever served it"
+  "a file with sha256 `sha`: the pack's or `local` when it exists with that sha, else <cache>/dl/<sha> fetched from the first
+   of `urls` that serves it, and checked: the sha decides what is taken, whoever served it"
   [sha urls local]
-  (if (and local (s/exists? local) (= sha (file-sha local)))
-    local
+  (if-let [at (some (fn [p] (when (and p (s/exists? p) (= sha (file-sha p))) p)) [(when (nil? parts) (s/join pack (str "dl/" sha))) local])]
+    at
     (let [dst (s/join cache (str "dl/" sha))]
       (when-not (and (s/exists? dst) (= sha (file-sha dst)))
         (s/mkdirs! (s/join cache "dl"))
@@ -106,11 +116,19 @@
 (def maven-roots ["https://maven-central.storage-download.googleapis.com/maven2/" "https://repo1.maven.org/maven2/"])
 (defn- jar [p] (fetched (:sha p) (map (fn [r] (str r (:ref p))) maven-roots) (s/join m2 (:ref p))))
 
+(def wasi-parts
+  "of wasi-sdk, what C for wasm32-wasip1 takes: the compiler, its linker and their two libraries, the compiler's headers and
+   built-ins, and that target's C library. The archive whole is 422 MB, its other targets, C++ and tools most of it"
+  ["VERSION" "bin/clang" "bin/clang-20" "bin/clang.cfg" "bin/lld" "bin/wasm-ld" "lib/libLLVM.so.20.1-wasi-sdk" "lib/libclang-cpp.so.20.1-wasi-sdk"
+   "lib/clang/20/include" "lib/clang/20/lib/wasm32-unknown-wasip1" "share/wasi-sysroot/include/wasm32-wasip1" "share/wasi-sysroot/lib/wasm32-wasip1"])
+(def wasi-left ["*/wasm32-wasip1/c++" "*/wasm32-wasip1/llvm-lto" "*/wasm32-wasip1/libc++*" "*/wasm32-wasip1/*.so"])
+
 (defn- wasi-sdk []
-  (let [p (first (pins-of "tarball" "wasi-sdk"))]
-    (str (entry "wasi-sdk" (subs (:sha p) 0 16)
-                (fn [t] (run! "tar" ["tar" "-xzf" (fetched (:sha p) [(:ref p)] nil) "-C" t])))
-         "/wasi-sdk-27.0-x86_64-linux")))
+  (let [p (first (pins-of "tarball" "wasi-sdk")) top "wasi-sdk-27.0-x86_64-linux"]
+    (str (entry "wasi-sdk-c" (key-of (concat [(:sha p)] wasi-parts wasi-left))
+                (fn [t] (run! "tar" (concat ["tar" "-xzf" (fetched (:sha p) [(:ref p)] nil) "-C" t] (map (fn [x] (str "--exclude=" x)) wasi-left)
+                                            (map (fn [x] (str top "/" x)) wasi-parts)))))
+         "/" top)))
 
 (defn- java-files [d]
   (sort (mapcat (fn [n] (let [p (s/join d n)]
@@ -130,20 +148,20 @@
    "spatch" (java-files (s/join here "patches"))
    "driver" (java-files (s/join here "driver"))})
 
-(defn- version-line [argv] (let [r (run argv)] (str/trim (first (s/text-lines (str (:err r) (:out r)))))))
-
-(defn- classes [tcp]
+(defn- classes
+  "VS's own Java classes, for Java 17 whatever JDK compiles them: made once, they serve every later one"
+  [tcp]
   (let [srcs (sources)
         port (concat (c-files (s/join ejt "wasi-port")) (c-files (s/join here "patches/core/org/teavm/backend/c")))
         names ["tpatch" "tpatch-gc" "overlay" "spatch" "driver"]
-        k (key-of (concat [(version-line [javac "-version"])] (map :sha (pins-of "jar" "tcp"))
+        k (key-of (concat ["--release 17"] (map :sha (pins-of "jar" "tcp"))
                           (map (fn [p] (str (subs p (count repo)) " " (file-sha p)))
                                (concat (mapcat #(get srcs %) names) port))))]
     (entry "seat-classes" k
            (fn [t]
              (doseq [nm names]
                (run! (str "javac " nm)
-                     (concat [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join t nm) "-cp" (str/join ":" tcp)]
+                     (concat [javac "--release" "17" "-nowarn" "-encoding" "UTF-8" "-d" (s/join t nm) "-cp" (str/join ":" tcp)]
                              (get srcs nm))))
              (let [od (s/join t "overlay/org/teavm/backend/c")]
                (s/mkdirs! od)
@@ -212,7 +230,17 @@
     (try (apply seat-in! w args)
          (finally (s/rm-tree! w)))))
 
-(defn main []
+(defn- parts!
+  "the pack's parts into the folder `parts`: dl/<sha> of each jar, the classes, and wasi-sdk's part"
+  [tcp]
+  (s/mkdirs! (s/join parts "dl"))
+  (doseq [f tcp]
+    (let [to (s/join parts (str "dl/" (file-sha f)))]
+      (when-not (s/exists? to) (run! "cp" ["cp" f to]))))
+  (println (str "SEAT-PARTS " (classes tcp) "\nSEAT-PARTS " (wasi-sdk)))
+  0)
+
+(defn- seat-main! []
   (when (< (count args) 3)
     (fail "usage: seat-build.wasm <repo-root> <classes.txt> <out.wasm> [<jar> …]"))
   (s/mkdirs! cache)
@@ -228,6 +256,11 @@
     (println (str "SEAT-SRC " vsd))
     (println "SEAT ok")
     0))
+
+(defn main []
+  (if parts
+    (parts! (mapv jar (concat (pins-of "jar" "tcp") (pins-of "jar" "jzlib"))))
+    (seat-main!)))
 
 (let [code (try (main) (catch :default e (println (str "SEAT FAIL " (ex-message e))) 1))]
   (when (not= code 0) (System/exit code)))

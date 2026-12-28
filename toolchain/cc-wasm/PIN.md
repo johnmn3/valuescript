@@ -94,6 +94,27 @@ contents API with a token, or `gh api`); check the zst's sha256, then the decomp
 three-backend build (lost with a box reset, never pushed) was e72f0082…65a4d7, 103,507,125 B: not byte-identical to
 fafec52e (+14,806 B; same source, recipe and targets; build dir /var/r8 vs /workspace/r8 — cause not investigated).
 
+## The module precompiled (linux x86_64; pin.h CC_WASM_PIN_READY)
+
+wasmtime compiled the module inside the first `vs run` on every machine: 27.7 s of a 212.7 s first launch, on all 4 cores
+(MEASURED 2026-12-27). It is compiled once here instead, for a baseline x86-64 (no instruction of the building machine's own), and
+unpacked by `cc-wasm-boot --prepare` (vs.c THE PREPARE). It runs under the one wasmtime version that made it; with any other, or
+without the files, the first compile precompiles as before.
+
+    wasmtime compile --target x86_64-unknown-linux-gnu -W max-wasm-stack=8388608 llvm-x86_64-o2.wasm -o llvm-x86_64-o2.wasmtime-45.0.1.cwasm
+    gzip -9 -n -c llvm-x86_64-o2.wasmtime-45.0.1.cwasm > gz
+    split -b 64M -d -a 1 gz llvm-x86_64-o2.wasmtime-45.0.1.cwasm.gz.      # GitHub takes no file over 100 MiB
+
+| File | Bytes | sha256 |
+|---|---|---|
+| `llvm-x86_64-o2.wasmtime-45.0.1.cwasm` | 364,605,960 | `cdf9a57b4a6b060069f4422e25b313ee89ea5aa20cc846906c8f8e45dd14f0ec` |
+| `llvm-x86_64-o2.wasmtime-45.0.1.cwasm.gz.0` | 67,108,864 | `e1bb33c5d9ebb5c76fe6926d01745cdc837a509dad210e8aabcc45b46156936f` |
+| `llvm-x86_64-o2.wasmtime-45.0.1.cwasm.gz.1` | 55,876,929 | `bf05486ff61cc12f0ae3f369593d699c2e62fe8ed8c3a7e1b0451362821f636b` |
+
+Made twice, byte-equal. Twenty C files of a program compiled with it and with the module this machine compiled for itself: 40 objects
+byte-equal; -O2 55,995 ms against 54,221; -O0 18,206 and 17,762 against 18,088 and 17,120. NOT YET UPLOADED: the two .gz parts belong
+beside the module on the artifacts branch, and CC_WASM_PIN_COMMIT then moves to that commit.
+
 ## License
 
 LLVM, clang, lld: Apache-2.0 WITH LLVM-exception (llvm-project LICENSE.TXT). YoWASP recipe: ISC.

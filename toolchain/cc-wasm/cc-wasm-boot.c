@@ -6,6 +6,12 @@
  *
  *   cc-wasm-boot [clang args…]     compile (-c, -S, -E, …: one clang run) or compile-and-link (each source to an
  *                                  object beside the output, `clang -###` for the link line, lld run on it, chmod +x)
+ *   cc-wasm-boot --prepare         an install's or upgrade's step (vs.c THE PREPARE): the module fetched, and beside it the one
+ *                                  precompiled at the factory for the pinned wasmtime (pin.h CC_WASM_PIN_READY). Compiles nothing:
+ *                                  with no such file for this machine or its wasmtime, the first compile precompiles, as before
+ *   cc-wasm-boot --prepare-behind  the same, going on after this command returned: a program's start needs no C compiler in its first
+ *                                  seconds. A compile that comes sooner waits for it (prepare_gate), at most VS_CC_WASM_PREPARE_S
+ *                                  seconds (default 600). What fails is said on the launch's stderr; all it said is in <dir>/prepare.log
  *
  * The same defaults as toolchain/cc-wasm.vs (the driver it stands in for): --target=<the host's>, -resource-dir <the
  * module's resource/>, --sysroot=/ for *-linux-gnu, -isysroot $SDKROOT or `xcrun --show-sdk-path` on a Mac, and
@@ -60,6 +66,105 @@ static const char *which(const char *b, char *out, size_t cap) {
   }
   return 0;
 }
+static int READY_NOT;   /* the precompiled module was to be laid and was not */
+static int PREPARE;   /* cc-wasm-boot --prepare: 1, --prepare-behind: 2 */
+static int ERR_FD = -1;       /* --prepare-behind: the launch's stderr, held no longer than the launch lives */
+static void prepare_say(const char *what) {
+  char m[256];
+  int n = snprintf(m, sizeof m, "vs: the ready-made C compiler could not be laid (%s); the first compile makes it instead\n", what);
+  if (ERR_FD >= 0 && write(ERR_FD, m, (size_t) n) < 0) {}
+}
+#ifndef _WIN32
+static volatile sig_atomic_t LEFT_S;
+static pid_t LAUNCH;
+static void prepare_tick(int sig) {   /* each second; only async-signal-safe calls */
+  static const char late[] = "vs: the ready-made C compiler took too long; the first compile makes it instead\n";
+  (void) sig;
+  if (ERR_FD >= 0 && kill(LAUNCH, 0) != 0) { close(ERR_FD); ERR_FD = -1; }
+  if (--LEFT_S > 0) { alarm(1); return; }
+  if (ERR_FD >= 0 && write(ERR_FD, late, sizeof late - 1) < 0) {}
+  kill(0, SIGKILL);   /* its own group: the transfer too. The lock falls with it */
+}
+static void prepare_behind(const char *dir) {
+  char p[PATH_MAX];
+  const char *lim = getenv("VS_CC_WASM_PREPARE_S");
+  struct sigaction sa;
+  LAUNCH = getppid();
+  if (fork() > 0) _exit(0);   /* the lock stays with the child */
+  setpgid(0, 0);
+  ERR_FD = fcntl(2, F_DUPFD_CLOEXEC, 3);
+  snprintf(p, sizeof p, "%s/prepare.log", dir);
+  int fd = open(p, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644), nul = open("/dev/null", O_RDWR | O_CLOEXEC);
+  if (nul >= 0) { dup2(nul, 0); dup2(nul, 1); }
+  if (fd >= 0) dup2(fd, 2); else if (nul >= 0) dup2(nul, 2);
+  LEFT_S = lim && atoi(lim) > 0 ? atoi(lim) : 600;
+  memset(&sa, 0, sizeof sa);
+  sa.sa_handler = prepare_tick;
+  sa.sa_flags = SA_RESTART;
+  sigaction(SIGALRM, &sa, 0);
+  alarm(1);
+}
+#endif
+/* <dir>/.prepare, held by a prepare from before its first byte to its last: a compile meanwhile waits here instead of fetching and
+ * compiling the module a second time. The kernel drops the lock of a killed prepare, and the compile then makes the module itself */
+static void prepare_gate(const char *dir) {
+  char p[PATH_MAX];
+  snprintf(p, sizeof p, "%s/.prepare", dir);
+  if (PREPARE && !mkdirs(dir)) exit(69);
+  int fd = open(p, PREPARE ? O_CREAT | O_RDWR : O_RDONLY, 0644);
+  if (fd < 0) { if (PREPARE) exit(69); return; }
+  if (!PREPARE) { while (flock(fd, LOCK_SH) != 0 && errno == EINTR) {} close(fd); return; }
+  if (flock(fd, LOCK_EX | (PREPARE == 2 ? LOCK_NB : 0)) != 0) exit(0);   /* another prepare is at it */
+#ifndef _WIN32
+  if (PREPARE == 2) prepare_behind(dir);
+#endif
+}
+/* the install's stamp (vs.c cc_stamp): the C compiler stands ready */
+static void prepare_stamp(void) {
+  char p[PATH_MAX + 16];
+  if (!CWASM[0]) return;
+  snprintf(p, sizeof p, "%s/prepared", MODDIR);
+  FILE *f = fopen(p, "w");
+  if (f) fclose(f);
+}
+#ifdef CC_WASM_PIN_READY
+/* the module precompiled at the factory, into `tmp`: 1 when it is the pinned one and the wasmtime here is the one it is for */
+static int ready_fetch(const char *tmp) {
+  static const char *want[] = {CC_WASM_PIN_READY_GZ0_SHA256, CC_WASM_PIN_READY_GZ1_SHA256};
+  char gz[2][PATH_MAX + 160], v[128] = "", name[160];
+  char *a[] = {(char *) wasmtime_bin(), "--version", 0};
+  int ok = spawn_to(a, tmp);
+  FILE *f = fopen(tmp, "r");
+  if (f) { if (!fgets(v, sizeof v, f)) v[0] = 0; fclose(f); }
+  unlink(tmp);
+  if (!ok || strncmp(v, "wasmtime " CC_WASM_PIN_READY_WASMTIME, strlen("wasmtime " CC_WASM_PIN_READY_WASMTIME))
+      || (v[strlen("wasmtime " CC_WASM_PIN_READY_WASMTIME)] > ' ')) {
+    fprintf(stderr, "cc-wasm-boot: the precompiled module is for wasmtime " CC_WASM_PIN_READY_WASMTIME ", here is %s", *v ? v : "none\n");
+    return 0;
+  }
+  for (int i = 0; i < 2; i++) snprintf(gz[i], sizeof gz[i], "%s.gz%d", tmp, i);
+  for (int i = 0; ok && i < 2; i++) {
+    snprintf(name, sizeof name, CC_WASM_PIN_READY ".gz.%d", i);
+    ok = get_file(name, gz[i]) && sha_is(gz[i], want[i]);
+  }
+  if (ok) {   /* the second after the first: one gzip stream */
+    static char b[1 << 16];
+    FILE *o = fopen(gz[0], "ab"), *in = fopen(gz[1], "rb");
+    size_t k;
+    ok = o && in;
+    while (ok && (k = fread(b, 1, sizeof b, in)) > 0) ok = fwrite(b, 1, k, o) == k;
+    if (in) { ok = ok && !ferror(in); fclose(in); }
+    if (o && fclose(o)) ok = 0;
+    char *z[] = {"gzip", "-dc", gz[0], 0};
+    ok = ok && spawn_to(z, tmp) && sha_is(tmp, CC_WASM_PIN_READY_SHA256);
+  }
+  for (int i = 0; i < 2; i++) unlink(gz[i]);
+  if (!ok) unlink(tmp);
+  return ok;
+}
+#else
+static int ready_fetch(const char *tmp) { (void) tmp; return 0; }
+#endif
 static void cwasm_init(int fetched) {
   const char *off = getenv("VS_CC_WASM_PRECOMPILED");
   char w[PATH_MAX], tmp[PATH_MAX + 128], lk[PATH_MAX + 128];
@@ -83,6 +188,11 @@ static void cwasm_init(int fetched) {
   if (fd >= 0) flock(fd, LOCK_EX);
   if (access(CWASM, R_OK) != 0) {
     snprintf(tmp, sizeof tmp, "%s.part%ld", CWASM, (long) getpid());
+    if (PREPARE) {
+      snprintf(tmp, sizeof tmp, "%s.ready", CWASM);   /* one name: what a killed prepare left is written over */
+      if (!ready_fetch(tmp) || rename(tmp, CWASM) != 0) { unlink(tmp); fprintf(stderr, "cc-wasm-boot: no precompiled module for this machine: the first compile makes it\n"); READY_NOT = 1; }
+      goto made;
+    }
 #ifdef __APPLE__
     char *a[] = {(char *) wasmtime_bin(), "compile", "-W", "max-wasm-stack=8388608", "-C", "native-unwind-info=n", MODULE, "-o", tmp, 0};
 #else
@@ -101,6 +211,7 @@ static void cwasm_init(int fetched) {
     }
 #endif
   }
+made:
   if (fd >= 0) { flock(fd, LOCK_UN); close(fd); }
   if (access(CWASM, R_OK) != 0) CWASM[0] = 0;
 }
@@ -114,6 +225,7 @@ static int module_init(void) {
     if (x && *x) snprintf(dir, sizeof dir, "%s/vs/cc-wasm", x);
     else snprintf(dir, sizeof dir, "%s/.cache/vs/cc-wasm", hm && *hm ? hm : "");
     snprintf(MODULE, sizeof MODULE, "%s/" CC_WASM_PIN_MOD, dir);
+    prepare_gate(dir);
     if (access(MODULE, F_OK) != 0) {
       const char *nf = getenv("VS_CC_WASM_NO_FETCH");
       if (nf && *nf && strcmp(nf, "0")) { fprintf(stderr, "cc-wasm-boot: no module at %s (VS_CC_WASM_NO_FETCH)\n", MODULE); return 0; }
@@ -363,6 +475,15 @@ static int link_(int argc, char **argv) {
 int main(int argc, char **argv) {
   static const char *only[] = {"-c", "-S", "-E", "-M", "-MM", "-fsyntax-only", "--version", "-v", "-###", "-print-targets",
                                "--help", "-dumpversion", "-dumpmachine", 0};
+  if (argc == 2 && !strncmp(argv[1], "--prepare", 9)) {
+    PREPARE = argv[1][9] ? 2 : 1;
+    if (!module_init()) { prepare_say("its fetch failed"); return 69; }
+#ifdef CC_WASM_PIN_READY
+    if (READY_NOT) prepare_say("not fetched, or made for another wasmtime");
+#endif
+    prepare_stamp();
+    return 0;
+  }
   if (!module_init()) return 69;
   for (int i = 1; i < argc; i++)
     for (int k = 0; only[k]; k++)

@@ -11,6 +11,9 @@
  *
  *   cc -Wno-format-truncation -o <aot>/out/prepare-lazy-test <aot>/test/prepare-lazy.c && <aot>/out/prepare-lazy-test
  *
+ * A command that compiles a program also prepares the C compiler (cc-wasm-boot --prepare-behind; its
+ * stamp is beside it, in the user's cache), once a cache.
+ *
  * It needs <aot>/out/vs built from this <aot>'s vs.c (aot/build.c). PREPARE_TEST_AOT / PREPARE_TEST_VS name another
  * <aot> or vs. It prints PASS or FAIL for each check and exits 0 only when all pass.
  */
@@ -71,14 +74,35 @@ static void expect(int ok, const char *what) {
   printf("%s %s\n", ok ? "PASS" : "FAIL", what);
   if (!ok) { FAILS++; printf("     stderr: %s\n", ERR); }
 }
+static int cc_ready(void) { char p[PATH_MAX * 2]; snprintf(p, sizeof p, "%s/xdg/vs/cc-wasm/prepared", T); return has(p); }
 static int said(const char *s) { return strstr(ERR, s) != 0; }
 
+/* the C compiler's stand-in (this test under its name): what it was asked, a line a run */
+static int cc_asked(const char *want) {
+  char p[PATH_MAX * 2], b[256];
+  snprintf(p, sizeof p, "%s/cc-wasm-boot.asked", OUTT);
+  FILE *f = fopen(p, "r");
+  size_t k = f ? fread(b, 1, sizeof b - 1, f) : 0;
+  b[k] = 0;
+  if (f) fclose(f);
+  return strcmp(b, want) == 0;
+}
+
 int main(int argc, char **argv) {
-  (void) argc;
+  if (strstr(argv[0], "/cc-wasm-boot")) {
+    char l[PATH_MAX + 8];
+    snprintf(l, sizeof l, "%s.asked", argv[0]);
+    FILE *f = fopen(l, "a");
+    if (f) { fprintf(f, "%s\n", argc > 1 ? argv[1] : ""); fclose(f); }
+    snprintf(l, sizeof l, "mkdir -p %s/vs/cc-wasm && : > %s/vs/cc-wasm/prepared", getenv("XDG_CACHE_HOME"), getenv("XDG_CACHE_HOME"));
+    return system(l) != 0;
+  }
   char self[PATH_MAX], aot[PATH_MAX], vsbin[PATH_MAX + 16], p[PATH_MAX * 2], q[PATH_MAX * 2];
   ssize_t r = readlink("/proc/self/exe", self, sizeof self - 1);
   if (r <= 0) { perror(argv[0]); return 2; }
   self[r] = 0;
+  char me[PATH_MAX];
+  snprintf(me, sizeof me, "%s", self);
   *strrchr(self, '/') = 0;   /* <aot>/out */
   snprintf(aot, sizeof aot, "%s", self);
   *strrchr(aot, '/') = 0;    /* <aot> */
@@ -104,6 +128,8 @@ int main(int argc, char **argv) {
   }
   snprintf(q, sizeof q, "%s/vs", OUTT);
   copy(vsbin, q, 0755);
+  snprintf(q, sizeof q, "%s/cc-wasm-boot", OUTT);
+  copy(me, q, 0755);
   if (!engine_manifest_write(AOTT, OUTT)) { fprintf(stderr, "prepare-lazy-test: the manifest\n"); return 2; }
   snprintf(p, sizeof p, "%s/stub/out", T); mkdirs(p);
   snprintf(p, sizeof p, "%s/stub/out/vs-aot", T);
@@ -132,6 +158,17 @@ int main(int argc, char **argv) {
   expect(stamp("prepared-repl"), "first REPL launch: out/prepared-repl written");
   vs("");
   expect(!said("preparing"), "second REPL launch: prepares nothing");
+  /* the C compiler: for the commands that compile a program, once, at the install and not inside the program's compile */
+  expect(cc_asked("") && !cc_ready(), "-e and the REPL: no C compiler is fetched");
+  vs("run nothing.clj");
+  expect(said("C compiler") && cc_asked("--prepare-behind\n") && cc_ready(), "first run after an unpack: prepares the C compiler");
+  expect(!said("evaluator") && !said("REPL start"), "first run after an -e: prepares nothing else");
+  vs("run nothing.clj");
+  expect(!said("preparing") && cc_asked("--prepare-behind\n"), "second run: prepares nothing");
+  snprintf(p, sizeof p, "%s/xdg/vs/cc-wasm/prepared", T);
+  unlink(p);
+  vs("run nothing.clj");
+  expect(said("C compiler") && cc_asked("--prepare-behind\n--prepare-behind\n"), "a run with another cache: prepares its C compiler");
   /* a newer pack unpacked: -e prepares its evaluator again, still not the REPL */
   {
     struct timeval tv[2];

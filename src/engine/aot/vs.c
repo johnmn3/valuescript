@@ -2842,9 +2842,9 @@ static void launch_notices(const char *root, const char *outd) {
   }
 }
 
-/* one step of THE PREPARE: this engine run with `av`, `in` on its stdin, its output dropped, the environment this
+/* one step of THE PREPARE: this engine run with `av`, `in` on its stdin, its output dropped (errs: its stderr is ours), the environment this
  * process's without VS_UPGRADE and with `set` (NAME=VALUE strings) added. Waited for; its result is not the install's. */
-static void prepare_step(const char *self, char *const av[], const char *in, const char *const set[]) {
+static void prepare_step(const char *self, char *const av[], const char *in, const char *const set[], int errs) {
   size_t ne = 0, ns = 0;
   while (environ[ne]) ne++;
   while (set[ns]) ns++;
@@ -2868,7 +2868,7 @@ static void prepare_step(const char *self, char *const av[], const char *in, con
   if (in && pipe(p) == 0) { posix_spawn_file_actions_adddup2(&fa, p[0], 0); posix_spawn_file_actions_addclose(&fa, p[1]); }
   else posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
   posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
-  posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
+  if (!errs) posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
   pid_t pid;
   int r = posix_spawn(&pid, self, &fa, 0, av, env);
   posix_spawn_file_actions_destroy(&fa);
@@ -2892,12 +2892,29 @@ static void prepare_step(const char *self, char *const av[], const char *in, con
  * C, disp-1207/c-first-run) until it moved here with the rest of the launcher's work. */
 #define PREP_E 1      /* the -e evaluator: stamp out/prepared */
 #define PREP_REPL 2   /* the REPL's entry and start image: stamp out/prepared-repl */
-static void prepare(const char *outd, int what) {
+#define PREP_CC 4     /* the C compiler, precompiled at the factory (cc-wasm-boot --prepare): stamp prepared beside it (cc_stamp). Before, the first
+                       * `vs run` compiled it: MEASURED 2026-12-27, 27.7 s of a 212.7 s first launch, on all 4 cores */
+/* the C compiler is a user's, in their cache, not the tree's: so is its stamp (a second user of this tree, or an emptied cache, gets
+ * it again). 0: none to prepare ($VS_CC_WASM names the user's own) */
+static int cc_stamp(char *out, size_t n) {
+  const char *own = getenv("VS_CC_WASM"), *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (own && *own) return 0;
+  if (xdg && *xdg) snprintf(out, n, "%s/vs/cc-wasm/prepared", xdg);
+  else if (h && *h) snprintf(out, n, "%s/.cache/vs/cc-wasm/prepared", h);
+  else return 0;
+  return 1;
+}
+
+static void prepare(const char *outd, int what, int behind) {
   char self[PATH_MAX + 16], stamp[PATH_MAX + 32], rstamp[PATH_MAX + 32];
   snprintf(self, sizeof self, "%s/vs", outd);
   snprintf(stamp, sizeof stamp, "%s/prepared", outd);
   snprintf(rstamp, sizeof rstamp, "%s/prepared-repl", outd);
-  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0), k = 0;
+  char cc[PATH_MAX + 32], cstamp[PATH_MAX + 32];
+  snprintf(cc, sizeof cc, "%s/cc-wasm-boot", outd);
+  if (!exists(cc) || !cc_stamp(cstamp, sizeof cstamp)) what &= ~PREP_CC;
+  if (!what) return;
+  int n = ((what & PREP_E) != 0) + ((what & PREP_REPL) != 0) + ((what & PREP_CC) != 0), k = 0;
   if (what == PREP_REPL) fprintf(stderr, "vs: preparing the REPL (once per install or upgrade; nothing is compiled)\n");
   else fprintf(stderr, "vs: preparing this install (once per install or upgrade; nothing is compiled)\n");
   const char *es = getenv("VS_E_SNAP");
@@ -2906,17 +2923,26 @@ static void prepare(const char *outd, int what) {
     fprintf(stderr, "vs:   %d/%d `vs -e` evaluator ... ", ++k, n);
     char *av[] = {self, "-e", "(+ 1 2)", 0};
     const char *set[] = {"VS_E_SNAP_SYNC=1", "VS_E_TIER=0", 0};
-    prepare_step(self, av, 0, set);
+    prepare_step(self, av, 0, set, 0);
     fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t0));
   }
   if (what & PREP_E) put_file(stamp, "");
+  if (what & PREP_CC) {
+    time_t t2 = time(0);
+    fprintf(stderr, "vs:   %d/%d C compiler ... ", ++k, n);
+    char *av[] = {cc, behind ? "--prepare-behind" : "--prepare", 0};   /* it writes the stamp when the compiler stands */
+    const char *set[] = {0};
+    prepare_step(cc, av, 0, set, behind);   /* behind: it says what fails, nothing else */
+    if (behind) fprintf(stderr, "beside the program's start\n");
+    else fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t2));
+  }
   if (what & PREP_REPL) {
     time_t t1 = time(0);
     fprintf(stderr, "vs:   %d/%d `vs` REPL start ... ", ++k, n);
     char *av[] = {self, 0};
     const char *set[] = {"VS_REPL_SNAP_SYNC=2", 0};
-    prepare_step(self, av, ":exit\n", set);
-    prepare_step(self, av, ":exit\n", set);
+    prepare_step(self, av, ":exit\n", set, 0);
+    prepare_step(self, av, ":exit\n", set, 0);
     fprintf(stderr, "done (%ld s)\n", (long) (time(0) - t1));
     put_file(rstamp, "");
   }
@@ -2932,14 +2958,21 @@ static int repl_launch(int argc, char **argv) {
 /* A PACK UNPACKED SINCE THE LAST PREPARE (a fresh clone's first launch) prepares what THIS command runs on, and nothing
  * else (John via the coordinator, 2026-12-13: the first `vs -e` spent 31.5 s of its 70.0 s baking the REPL's two images,
  * MEASURED on a fresh clone at 3298335813a): the REPL on the REPL's first launch, the -e evaluator on any other.
- * `vs upgrade` still prepares both (the upgrade leaves every command hot, John 2026-12-08). The guard is
- * aot/test/prepare-lazy.c. */
+ * `vs upgrade` still prepares both (the upgrade leaves every command hot, John 2026-12-08). A command that compiles a program also
+ * gets the C compiler. The guard is aot/test/prepare-lazy.c. */
+static int compiles(int argc, char **argv) {
+  static const char *verbs[] = {"run", "compile", "test", "build", 0};
+  for (int i = 0; argc > 1 && verbs[i]; i++) if (!strcmp(argv[1], verbs[i])) return 1;
+  return 0;
+}
 static void prepare_once(const char *outd, int argc, char **argv) {
   char unp[PATH_MAX + 32], stamp[PATH_MAX + 32];
   int repl = repl_launch(argc, argv);
   snprintf(unp, sizeof unp, "%s/pin.unpacked", outd);
   snprintf(stamp, sizeof stamp, "%s/%s", outd, repl ? "prepared-repl" : "prepared");
-  if (exists(unp) && newer(unp, stamp)) prepare(outd, repl ? PREP_REPL : PREP_E);
+  int what = exists(unp) && newer(unp, stamp) ? repl ? PREP_REPL : PREP_E : 0;
+  if (exists(unp) && compiles(argc, argv) && cc_stamp(stamp, sizeof stamp) && newer(unp, stamp)) what |= PREP_CC;
+  if (what) prepare(outd, what, 1);
 }
 
 /* `vs upgrade [<command…>]` (John, 2026-12-04: the one explicit upgrade): this engine is retired and the stub fetches
@@ -2986,7 +3019,7 @@ static char **upgrade(const char *root, const char *outd, int *argc, char **argv
     if (r == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
     if (r != 0 || !WIFEXITED(st) || WEXITSTATUS(st) != 0) exit(r != 0 ? 71 : WIFEXITED(st) ? WEXITSTATUS(st) : 1);
   }
-  prepare(outd, PREP_E | PREP_REPL);
+  prepare(outd, PREP_E | PREP_REPL | PREP_CC, 0);
   fprintf(stderr, "vs: upgrade complete: every `vs` command is ready\n");
   if (*argc <= 2) exit(0);
   argv[1] = argv[0];

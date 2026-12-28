@@ -91,6 +91,8 @@ static int spawn_to(char *const argv[], const char *out) {
 
 /* one pinned file into `out`: $VS_CC_WASM_URL/<name> when set; else, the repository being private, GitHub's contents
  * API with $GH_TOKEN / $GITHUB_TOKEN, else through `gh api` (its own login); else the raw URL. sha256-checked after */
+/* a transfer that stands still ends (and is tried again), it does not hold the compiles that wait for it */
+#define CURL_LIMITS "--connect-timeout", "30", "--speed-limit", "1024", "--speed-time", "60"
 static int get_file(const char *name, const char *out) {
   char url[PATH_MAX + 256], hdr[512], api[PATH_MAX];
   const char *base = getenv("VS_CC_WASM_URL"), *tok = getenv("GH_TOKEN");
@@ -98,13 +100,13 @@ static int get_file(const char *name, const char *out) {
   snprintf(api, sizeof api, "/repos/" CC_WASM_PIN_REPO "/contents/%s?ref=" CC_WASM_PIN_COMMIT, name);
   if (base && *base) {
     snprintf(url, sizeof url, "%s/%s", base, name);
-    char *a[] = {"curl", "-fsSL", "--retry", "3", "-o", (char *) out, url, 0};
+    char *a[] = {"curl", "-fsSL", "--retry", "3", CURL_LIMITS, "-o", (char *) out, url, 0};
     return spawn_wait(a);
   }
   if (tok && *tok) {
     snprintf(url, sizeof url, "https://api.github.com%s", api);
     snprintf(hdr, sizeof hdr, "Authorization: Bearer %s", tok);
-    char *a[] = {"curl", "-fsSL", "--retry", "3", "-H", hdr, "-H", "Accept: application/vnd.github.raw", "-o", (char *) out, url, 0};
+    char *a[] = {"curl", "-fsSL", "--retry", "3", CURL_LIMITS, "-H", hdr, "-H", "Accept: application/vnd.github.raw", "-o", (char *) out, url, 0};
     if (spawn_wait(a)) return 1;
   }
   {
@@ -113,7 +115,7 @@ static int get_file(const char *name, const char *out) {
   }
   snprintf(url, sizeof url, "%s/%s", CC_WASM_PIN_BASE, name);
   {
-    char *a[] = {"curl", "-fsSL", "--retry", "3", "-o", (char *) out, url, 0};
+    char *a[] = {"curl", "-fsSL", "--retry", "3", CURL_LIMITS, "-o", (char *) out, url, 0};
     return spawn_wait(a);
   }
 }

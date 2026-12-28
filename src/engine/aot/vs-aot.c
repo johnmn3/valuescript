@@ -647,9 +647,11 @@ static int jvm_reachable(void) { return on_path("JAVA", "java"); }
  * module's build. The C is the same bytes (toolchain/build-modc-native.vs's gate). MEASURED (2026-12-27, x86_64, 4 cores): a
  * record of 174 B took 6-7 ms and one of 3,978 B 10 ms natively; a compile session's 215 records 37,956 ms through a JVM
  * each. A large module stays with the JVM where there is one: it has the larger heap, and is the faster there (one of 11 C
- * files: 1,781 ms, natively 2,975). */
+ * files: 1,781 ms, natively 2,975). A program's own definitions (--records) are many small modules in one list, so they are
+ * translated natively too: with a JVM, a first launch fetched the Endive jar and compiled this repository's own emitter with
+ * the user's javac first. Test: aot/test/no-java.c. */
 #define NATIVE_BYTES (64 * 1024)
-/* bytes: the module's size; 0 when it is not known (asked in general) */
+/* bytes: the module's size (1: a list of small ones); 0 when it is not known (asked in general) */
 static int native_translator(const char *cache, const char *tid, long long bytes, char *out, size_t n) {
   const char *given = getenv("VS_AOT_MODC");
   if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
@@ -711,7 +713,7 @@ static int emitter_ready(const char *cache, const char *tid, const char *wasm, c
                          char *cls, size_t cn, int *killed) {
   char src[4300], modc[4500], clsclass[4500], clstmp[4500];
   struct stat ws;
-  int ok = 1, native = native_translator(cache, tid, !wasm || stat(wasm, &ws) ? 0 : (long long) ws.st_size, nat, nn);   /* ModC as a native executable */
+  int ok = 1, native = native_translator(cache, tid, !wasm ? 1 : stat(wasm, &ws) ? 0 : (long long) ws.st_size, nat, nn);   /* ModC as a native executable */
   if (!native && !ensure_jar(cache, jar, jn, log)) ok = 0;
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
@@ -1939,6 +1941,47 @@ static void robj_store(const char *dir) {
   }
   closedir(d);
 }
+static int jobs_default(void);
+/* THE LIST'S C BY SEVERAL NATIVE TRANSLATORS AT ONCE, each given whole files' worth of the records at paths (no two the same) and a
+ * directory of its own, whose r000.c ... take their numbers in cdir: the files one translator makes of the whole list, byte for
+ * byte. One is single-threaded: MEASURED (2026-12-27, x86_64, 4 cores) 1,371 records 5,786-5,993 ms by one. 1 made, 0 not (log) */
+#define RECORDS_A_FILE 64   /* ModC.Records.GROUP */
+static int records_native(const char *nat, const char *tmp, const char *cdir, char **paths, int n, const char *log, int *killed) {
+  int files = (n + RECORDS_A_FILE - 1) / RECORDS_A_FILE, jobs = jobs_default(), ok = 1;
+  if (jobs > files) jobs = files;
+  struct { char list[4700], dir[4700]; pid_t pid; } *w = calloc((size_t) jobs, sizeof *w);
+  if (!w) die(71, "memory", "out of memory");
+  for (int j = 0; j < jobs; j++) {
+    int a = (int) ((long) files * j / jobs) * RECORDS_A_FILE, z = (int) ((long) files * (j + 1) / jobs) * RECORDS_A_FILE;
+    char nl[4800], nc[4800];
+    snprintf(w[j].list, sizeof w[j].list, "%s/list.%d", tmp, j);
+    snprintf(w[j].dir, sizeof w[j].dir, "%s/c.%d", tmp, j);
+    mkdirs(w[j].dir);
+    FILE *f = fopen(w[j].list, "w");
+    if (!f) die(73, "records: the list", w[j].list);
+    for (int i = a; i < z && i < n; i++) fprintf(f, "%s\n", paths[i]);
+    if (fclose(f)) die(73, "records: the list", w[j].list);
+    char *av[] = {(char *) nat, "--records", (char *) native_path(w[j].list, nl, sizeof nl), (char *) native_path(w[j].dir, nc, sizeof nc), 0};
+    w[j].pid = spawn(av, log, 1);
+  }
+  for (int j = 0; j < jobs; j++) {
+    int a = (int) ((long) files * j / jobs), z = (int) ((long) files * (j + 1) / jobs), done = wait_ok(w[j].pid);
+    if (!done && last_signal && !log_has(log, NATIVE_OOM)) {   /* the kernel's doing, not the records': once more, by itself */
+      char nl[4800], nc[4800];
+      char *av[] = {(char *) nat, "--records", (char *) native_path(w[j].list, nl, sizeof nl), (char *) native_path(w[j].dir, nc, sizeof nc), 0};
+      done = run_kill_retry(av, log, killed);
+    }
+    ok = ok && done;
+    for (int k = a; ok && k <= z; k++) {   /* and no file more than it was given */
+      char p[4800], q[4800];
+      snprintf(p, sizeof p, "%s/r%03d.c", w[j].dir, k - a);
+      snprintf(q, sizeof q, "%s/r%03d.c", cdir, k);
+      if (k < z ? rename(p, q) != 0 : exists(p)) { logf_(log, "vs-aot: the translator did not make the files asked of it: %s%.0f\n", p, 0); ok = 0; }
+    }
+  }
+  free(w);
+  return ok;
+}
 /* the records at paths[0..n) compiled as one batch of the store */
 static void records_build(const char *cache, const char *tid, const char *rhex, const char *dir, char **paths, char (*shas)[65], int n) {
   char id[65], tmp[4600], cdir[4650], log[4700], list[4700], nat[4400], jar[4400], cls[4400], so[4700], p[4800], q[4800], hdr[4400], objcache[4300];
@@ -1968,12 +2011,11 @@ static void records_build(const char *cache, const char *tid, const char *rhex, 
   int ok = emitter_ready(cache, tid, NULL, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
   if (ok) {
     const char *java = getenv("JAVA");
-    char cp[9000], xmx[32], nl[4800], nc[4800];
+    char cp[9000], xmx[32];
     snprintf(xmx, sizeof xmx, "-Xmx%ldm", emit_heap_mb());
     snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     char *av[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", "--records", list, cdir, 0};
-    char *nv[] = {nat, "--records", (char *) native_path(list, nl, sizeof nl), (char *) native_path(cdir, nc, sizeof nc), 0};
-    ok = run_kill_retry(native ? nv : av, log, &killed);
+    ok = native ? records_native(nat, tmp, cdir, paths, n, log, &killed) : run_kill_retry(av, log, &killed);
   }
   if (!ok) {
     fprintf(stderr, "vs-aot: the C of %d definitions could not be made; log %s\n", n, log);
