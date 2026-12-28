@@ -16315,16 +16315,16 @@
      ;; sub-walk from it, so a name passed to itself — `(h h)` — inlines once and stops).
      ;; THE INLINED CLOSURE (U3, P3, 2026-11-30): a callee that is a LOCAL whose binding is a fn literal of this root
      ;; ($il_lfn: a let-bound single fixed arity of the admitted kinds, never set!) is inlined the same way, its own
-     ;; bound slots renumbered and its captures left as they are (slots are unique per form). MEASURED before (hand shape,
+     ;; bound slots renumbered and its captures left as they are (in scope at the call, so their slots are theirs there). MEASURED before (hand shape,
      ;; shipped pair of 842e88c8bce5, p3-callee-hand.txt): closure-call `(let [g (fn [x] (+ x k))] … (g i) …)` 1,300–1,529
      ;; ns and 1.686 allocations an op (the arg boxed, apply-value, the answer boxed); its body inlined by hand 1.74–2.15 / 0
-     (wasm/defn- il_call [a sub]
+     (wasm/defn- il_call [a sub m]
        (wasm/let [c 0 f 0 nm 0 t 0]
          (wasm/set! c (wasm/i32-load a))
          (wasm/set! f (wasm/i32-load (wasm/+ c 24)))
          (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
          (wasm/when (wasm/= (wasm/i32-load f) 1313623875)   ;; the callee: a local
-           (wasm/set! t (il_lfn (wasm/i32-load (wasm/+ f 24))))
+           (wasm/set! t (il_lfn (wasm/i32-load (wasm/+ f 24)) m))
            (wasm/when (wasm/zero? t) (wasm/return 0))
            (wasm/return (il_splice a c t 0 (fv_walk t 1 (vec_create)) sub)))
          (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return 0))   ;; the callee: a name
@@ -16403,7 +16403,7 @@
          (wasm/set! tk (wasm/i32-load x))
          (wasm/when (wasm/= tk 1313030476)   ;; IRCall: the args, then the call
            (il_subwalk (wasm/+ x 28) as)
-           (wasm/when (il_argname (wasm/i32-load (wasm/+ x 24)) as) (wasm/drop (il_call a 1)))
+           (wasm/when (il_argname (wasm/i32-load (wasm/+ x 24)) as) (wasm/drop (il_call a 1 0)))
            (wasm/return))
          (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
          (wasm/block d2
@@ -16427,26 +16427,39 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          0))
-     ;; THE INLINED CLOSURE's map, for the root $il_root walks (01 "ilv"): [slot-box fn …] of every let binding in the root
-     ;; whose init is a fn literal $il_lfok admits; a slot some set! targets is listed with a box in place of the fn
-     (wasm/defn- il_lfkey []
-       (mklit 1986816257 0 4))
-     ;; the fn literal local slot $s is bound to, or 0 (none, a set! slot, or no map)
-     (wasm/defn- il_lfn [s]
-       (wasm/let [v 0 n 0 i 0 r 0 y 0]
-         (wasm/set! v (vars/vr-find-str (il_lfkey)))
-         (wasm/when (wasm/zero? v) (wasm/return 0))
-         (wasm/set! n (kernel/vec_count v))
+     ;; THE INLINED CLOSURE's map at a point of $il_root's walk: a chain of cells [slot fn-or-mark next] (IR leaves, $ppblk),
+     ;; innermost binding first, handed down by $il_walk and dropped where the binding's let ends. A slot is bound again by a
+     ;; later sibling let and by the lets inside a nested fn (both number from the slots in scope), so a map by slot over the
+     ;; whole root answered another binding's fn. MEASURED before: `(if c (let [g (fn [x] (+ x 1))] (g 1)) (let [h (fn [x]
+     ;; (* x 100))] (h 1)))` answered 100 for c true, Clojure 2 (test/vs/inlined_closure_scope_test.vs).
+     ;; mark 0: the slot is bound to no fn taken here. mark -1: some set! of the root targets it ($il_lfscan's cells, the
+     ;; chain's end), so it is never a fn's
+     (wasm/defn- il_lfcell [s y m]
+       (wasm/let [c 0]
+         (wasm/set! c (ppblk 1313621332 3))
+         (wasm/i32-store (wasm/+ c 24) s)
+         (wasm/i32-store (wasm/+ c 28) y)
+         (wasm/i32-store (wasm/+ c 32) m)
+         c))
+     ;; the fn literal local slot $s is bound to under chain $m, or 0
+     (wasm/defn- il_lfn [s m]
+       (wasm/let [r 0 y 0 seen 0]
          (wasm/block d
            (wasm/loop l
-             (wasm/br-if d (wasm/>= (wasm/+ i 1) n))
-             (wasm/when (wasm/= (uzp1 (vnth v i)) s)
-               (wasm/set! y (vnth v (wasm/+ i 1)))
-               (wasm/when (wasm/zero? (irnode_p y)) (wasm/return 0))   ;; a set! slot
-               (wasm/set! r y))
-             (wasm/set! i (wasm/+ i 2))
+             (wasm/br-if d (wasm/zero? m))
+             (wasm/when (wasm/= (wasm/i32-load (wasm/+ m 24)) s)
+               (wasm/set! y (wasm/i32-load (wasm/+ m 28)))
+               (wasm/when (wasm/= y -1) (wasm/return 0))
+               (wasm/when (wasm/zero? seen) (wasm/set! r y) (wasm/set! seen 1)))
+             (wasm/set! m (wasm/i32-load (wasm/+ m 32)))
              (wasm/br l)))
          r))
+     ;; chain $m with let binding $p = $y in front: its fn when $il_lfok admits it, mark 0 when the slot had one
+     (wasm/defn- il_lfbind [p y m]
+       (wasm/when (wasm/zero? (nlocp p)) (wasm/return m))
+       (wasm/when (il_lfok y) (wasm/return (il_lfcell (wasm/i32-load (wasm/+ p 24)) y m)))
+       (wasm/when (il_lfn (wasm/i32-load (wasm/+ p 24)) m) (wasm/return (il_lfcell (wasm/i32-load (wasm/+ p 24)) 0 m)))
+       m)
      ;; a fn literal THE INLINED CLOSURE takes: one fixed arity of at most 8 IRLocal params, a body $il_size admits as a
      ;; vs. template (64 nodes, no interop, no `js/` name, no self slot)
      (wasm/defn- il_lfok [f]
@@ -16468,9 +16481,9 @@
              (wasm/br l)))
          (wasm/when (wasm/< (il_size (wasm/i32-load (wasm/+ f 28)) (mklit 1 0 1) 64 0 0) 0) (wasm/return 0))
          1))
-     ;; the map's entries under $x, onto $acc: each IRLet binding whose init $il_lfok admits; each set! of a local poisons it
+     ;; a cell of mark -1 for each set! of a local under $x, nested fns' included, onto chain $acc
      (wasm/defn- il_lfscan [x acc]
-       (wasm/let [tk 0 n 0 i 0 b 0 p 0 y 0]
+       (wasm/let [tk 0 n 0 i 0 y 0]
          (wasm/when (wasm/<=u x 65535) (wasm/return acc))
          (wasm/when (irlist_p x)
            (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -16483,25 +16496,10 @@
            (wasm/return acc))
          (wasm/when (wasm/zero? (irnode_p x)) (wasm/return acc))
          (wasm/set! tk (wasm/i32-load x))
-         (wasm/when (wasm/= tk 1313621332)   ;; IRLet: [local init …]
-           (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
-           (wasm/when (irlist_p b)
-             (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
-             (wasm/block d1
-               (wasm/loop l1
-                 (wasm/br-if d1 (wasm/>= (wasm/+ i 1) n))
-                 (wasm/set! p (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))))
-                 (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))))
-                 (wasm/when (nlocp p)
-                   (wasm/when (il_lfok y)
-                     (wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ p 24)))) y))))
-                 (wasm/set! i (wasm/+ i 2))
-                 (wasm/br l1))))
-           (wasm/set! i 0))
          (wasm/when (wasm/= tk 1314079265)   ;; IRSetBang: a local target is never a fn's
            (wasm/set! y (wasm/i32-load (wasm/+ x 24)))
            (wasm/when (nlocp y)
-             (wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ y 24)))) (cbox_i32 0)))))
+             (wasm/set! acc (il_lfcell (wasm/i32-load (wasm/+ y 24)) -1 acc))))
          (wasm/when (wasm/= tk 1313230368)   ;; IRFn: its body (a set! there poisons a capture too)
            (wasm/return (il_lfscan (wasm/i32-load (wasm/+ x 28)) acc)))
          (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -16546,35 +16544,49 @@
          (wasm/return (wasm/zero? i)))
        0)
      ;; the calls under slot address $a inlined, depth first (args before their call), outside nested fns; $k sites
-     ;; inlined so far in this root -> the new count
-     (wasm/defn- il_walk [a k]
-       (wasm/let [x 0 tk 0 n 0 i 0]
+     ;; inlined so far in this root -> the new count; $m: THE INLINED CLOSURE's map here
+     (wasm/defn- il_walk [a k m]
+       (wasm/let [x 0 tk 0 n 0 i 0 b 0]
          (wasm/set! x (wasm/i32-load a))
          (wasm/when (irlist_p x)
            (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/set! k (il_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) k))
+               (wasm/set! k (il_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) k m))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return k))
          (wasm/when (wasm/zero? (irnode_p x)) (wasm/return k))
          (wasm/set! tk (wasm/i32-load x))
          (wasm/when (wasm/= tk 1313030476)   ;; IRCall: the args, then the call
-           (wasm/set! k (il_walk (wasm/+ x 28) k))
+           (wasm/set! k (il_walk (wasm/+ x 28) k m))
            (wasm/when (wasm/not= (wasm/i32-load (wasm/i32-load (wasm/+ x 24))) 1314085197)
-             (wasm/set! k (il_walk (wasm/+ x 24) k)))
+             (wasm/set! k (il_walk (wasm/+ x 24) k m)))
            (wasm/when (wasm/< k 64)
-             (wasm/when (il_call a 0)
+             (wasm/when (il_call a 0 m)
                (wasm/set! k (wasm/+ k 1))))
            (wasm/return k))
+         ;; IRLet · IRLoop: each init under the bindings before it, the body under all of them
+         (wasm/when (wasm/bit-or (wasm/= tk 1313621332) (wasm/= tk 1313624096))
+           (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (irlist_p b)
+             (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+             (wasm/block d1
+               (wasm/loop l1
+                 (wasm/br-if d1 (wasm/>= (wasm/+ i 1) n))
+                 (wasm/set! k (il_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) k m))
+                 (wasm/set! m (il_lfbind (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2)))
+                                (wasm/select (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))) 0 (wasm/= tk 1313621332)) m))
+                 (wasm/set! i (wasm/+ i 2))
+                 (wasm/br l1)))
+             (wasm/return (il_walk (wasm/+ x 28) k m))))
          (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
          (wasm/block d2
            (wasm/loop l2
              (wasm/br-if d2 (wasm/>= i n))
              (wasm/when (il_walkslot tk i)
-               (wasm/set! k (il_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) k)))
+               (wasm/set! k (il_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) k m)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l2)))
          k))
@@ -16595,17 +16607,12 @@
            (wasm/drop (vars/vr-set (intern_leaf key) 0)))
          (wasm/set! f (wasm/i32-load (wasm/+ d 28)))
          (wasm/when (wasm/zero? (irnode_p f)) (wasm/return))
-         ;; THE INLINED CLOSURE's map ($il_lfn) holds for this root's walk only: set from the root's own IR, cleared after
          (wasm/when (wasm/not= (wasm/i32-load f) 1313230368)   ;; not a fn: the init itself
-           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan f (vec_create))))
-           (wasm/drop (il_walk (wasm/+ d 28) 0))
-           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
+           (wasm/drop (il_walk (wasm/+ d 28) 0 (il_lfscan f 0)))
            (wasm/return))
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return))   ;; multi-arity: masplit's
-         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan (wasm/i32-load (wasm/+ f 28)) (vec_create))))
-         (wasm/drop (il_walk (wasm/+ f 28) 0))
-         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
+         (wasm/drop (il_walk (wasm/+ f 28) 0 (il_lfscan (wasm/i32-load (wasm/+ f 28)) 0)))
          ;; D9-41: never a template of an OPTED def (^:dynamic / ^:redef, $defvarp on the def's meta, slot 2): its callers
          ;; must CALL it, so THE LINK routes the call through its Var (boot.vs, the per-var opt-out) — as Clojure never
          ;; inlines a dynamic or redef var. MEASURED before (probe build 15841a6009785ff9, PROBE rows of $lk_dres): a 1-arity

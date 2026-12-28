@@ -35,8 +35,12 @@ Whichever part is ready first waits for the other. P4b runs the build.
   - **THE INLINED CLOSURE (closure-call).** A call whose callee is a local bound by a `let` to a fn literal
     (`il_lfok`: one fixed arity, at most 8 params, a body `il_size` admits as a `vs.` template, no self slot, the
     slot never `set!`) is inlined. The fn's own bound slots are renumbered (`il_copy`'s new `bnd`); its captures
-    stay as they are, because slots are unique per form. The map comes from `il_lfscan`, is built from the root's
-    own IR and lives only for `il_root`'s walk.
+    stay as they are: their bindings are in scope at the call. The map is the chain of let bindings in scope that
+    `il_walk` hands down, a binding's cell standing only while its let is open; `il_lfscan` lists the slots some
+    `set!` targets, which are never taken. **Corrected 2026-12-27:** until then the map was one `slot -> fn` list
+    over the whole definition, on the premise that slots are unique per form. They are not: sibling lets and the
+    lets inside a nested fn bind a slot again, and the call ran the slot's last fn
+    (`test/vs/inlined_closure_scope_test.vs`: 9 of 12 answers wrong).
   - Anything else keeps today's call exactly.
 - **Not in this pair: protocol-mono.** Its impl lives in the deftype's method table, which is not a template at
   the pre-pass. That proof needs the type table (U1) to name the constructor's type and the impl's body. It is
@@ -46,7 +50,7 @@ Whichever part is ready first waits for the other. P4b runs the build.
   - `il_copy` gains `bnd`; its root callers pass 0;
   - `il_call` gains `sub` and the local-callee path, its tail moved into the new `il_splice`;
   - new `il_subwalk`, `il_argname`, `il_lfkey` / `il_lfn` / `il_lfok` / `il_lfscan`;
-  - `il_root` sets and clears the map (var key 01 "ilv", unused before);
+  - `il_root` sets and clears the map (var key 01 "ilv", unused before; gone since the correction above);
   - `il_walk` calls `(il_call a 0)`.
 - **Hand gate:** `bench/perfc/p3_callee_hand.vs`, receipt `p3-callee-hand.txt` (shipped pair of 842e88c8bce5, 3 runs,
   load 4.3–4.7):
