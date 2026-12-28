@@ -1,0 +1,4 @@
+#!/bin/bash
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/seatnat
+echo "== modc $(TZ=America/New_York date '+%-I:%M:%S %p ET')"; bash $D/modc.sh; for t in old new; do echo "== no-java $t"; timeout 100 bash $D/c.sh $t; done
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/jvma/run.sh > /tmp/claude-0/s/034846819771/scratchpad/g2x/jvma/out.log 2>&1; echo jvm lines done

@@ -1,0 +1,1 @@
+exec 2>&1; T=/dev/shm/g2x/me/sel/jv; XMX=3200m MIN=5000 LIM=${LIM:-290} bash $T/go.sh load $T/big.clj 2>&1

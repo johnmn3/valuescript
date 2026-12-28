@@ -1,0 +1,8 @@
+# chain.sh: after lk3: the relinked core built natively, then the spliced compile image
+L=/home/user/k6logs/heavy.lock; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3
+until grep -q 'core link rc' $N/all/lk3.log; do sleep 5; done
+grep -q 'core link rc 0' $N/all/lk3.log || { echo "NO CORE"; exit 1; }
+cp $N/w11/lk/p.wasm $N/all/nb/core.wasm.new && mv $N/all/nb/core.wasm.new $N/all/nb/core.wasm; rm -f $N/all/nb/core.wasm.tcb.json
+flock $L bash $N/all/nb.sh > $N/all/nb.log 2>&1; cat $N/all/nb.log
+source $N/w9/env; unset VS_AOT_CACHE; cd $N/all/img; s=$SECONDS
+flock $L timeout 2400 /home/user/valuescript/src/engine/aot/out/vs-aot --build $PWD/byform.wasm > byform.so 2> cb.err; echo "image native rc $? $((SECONDS-s)) s"; cat byform.so; df -m / | tail -1; echo CHAIN-DONE

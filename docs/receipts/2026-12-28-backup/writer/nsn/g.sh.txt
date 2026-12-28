@@ -1,0 +1,2 @@
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; cd /dev/shm/rx/wv/nsn; s=$(date +%s)
+env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout 300 $B/after/bin/vs run ${1:-t}.vs 2>&1 | cut -c1-200 | tail -20; echo "rc ${PIPESTATUS[0]} $(( $(date +%s)-s )) s EV-END"

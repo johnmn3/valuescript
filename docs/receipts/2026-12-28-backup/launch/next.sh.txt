@@ -1,0 +1,8 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; W=$N/../s2/rl; cd $N
+flock /home/user/k6logs/heavy.lock bash cc2.sh; ls g/*.o > s2.l; gcc -shared -o s2.so @s2.l -lm; find g -name '*.o' -delete; echo "s2 $(nm -D s2.so | grep -c describe_)"
+export LIM=80 EV=$W/ev10 DEV=$N/../s2/X6/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm VS_EMBED_NATIVE_TIMES=1
+VS_RECORD_GROUPS=$N/p.so flock /home/user/k6logs/heavy.lock timeout 108 bash goN.sh n1 umC.vsrb serve > n1.txt 2>&1
+find $N/run-n1/{u,w,p} -xdev -type f -delete
+VS_RECORD_GROUPS=$N/s.so:$N/s2.so:$N/p.so flock /home/user/k6logs/heavy.lock timeout 108 bash goN.sh n2 umC.vsrb serve > n2.txt 2>&1
+find $N/run-n2/{u,w,p} -xdev -type f -delete
+grep 'load \|installed\|FIRST\|equal\|session' n1.txt n2.txt

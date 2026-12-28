@@ -1,0 +1,4 @@
+# emit.sh <boot|program_runtime>: one kernel port of byform5 emitted whole, assembled, validated; its cache goes on where it was stopped
+source /home/user/k6logs/env; cd /dev/shm/g2x/b5em; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4; s=$SECONDS; echo "$1 start $(TZ=America/New_York date +%T) ram $(/home/user/k6logs/ram)"
+bash toolchain/dsl-emit wat-port.wasm k/$1.vs $1.wat w-$1 2>&1 | tail -2; [ -s $1.wat ] || { echo "$1 NO WAT"; exit 1; }
+wat2wasm --enable-threads --enable-exceptions $1.wat -o $1.wasm && wasm-validate --enable-threads --enable-exceptions $1.wasm && echo "$1 VALID $((SECONDS-s)) s"

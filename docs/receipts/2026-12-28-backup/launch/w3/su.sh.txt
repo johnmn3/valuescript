@@ -1,0 +1,9 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3/w3/mini; mkdir -p .work/su; cp ../b/src/vs/kernel/wasm/boot.vs p/boot.vs
+WT="wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir $PWD::/ p/drv.wasm"
+date; $WT plan p/boot.vs 65536 --keystream --spans .work/su/spans --context .work/su/context --defns .work/su/defns > .work/su/plan; echo plan $?; date
+python3 -I - <<'P'
+b=open('p/boot.vs','rb').read()
+for i,l in enumerate(open('.work/su/defns')):
+    s,e=map(int,l.split())
+    if b[s:s+40].startswith((b'(wasm/defn- ses_unit ',b'(wasm/defn- ses_scan ',b'(wasm/defn- ses_cond ')): print(i,b[s:s+22])
+P

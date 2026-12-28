@@ -1,0 +1,39 @@
+(ns cl)
+
+;; A call of four or more arguments whose head is a literal, written so or put there when a small function is
+;; inlined. The compiler left the whole body around such a call out of the program: the try answered nothing and the
+;; program stopped with `a closure by its name`.
+(def call4 (fn [f] (f 1 2 3 4)))
+(defn call5 [f] (f 1 2 3 4 5))
+
+(defmacro thrown [form]
+  `(try ~form
+        (catch ClassCastException e# :class-cast)
+        (catch IllegalArgumentException e# :illegal-argument)
+        (catch NullPointerException e# :null-pointer)))
+
+(println "a-literal-handed-to-a-function-that-calls-it")
+(do
+  (println (= :class-cast (thrown (call4 42))))
+  (println (= :class-cast (thrown (call4 "s"))))
+  (println (= :class-cast (thrown (call4 true))))
+  (println (= :class-cast (thrown (call4 \c))))
+  (println (= :class-cast (thrown (call4 1.5))))
+  (println (= :null-pointer (thrown (call4 nil))))
+  (println (= :illegal-argument (thrown (call4 'sym))))
+  (println (= :illegal-argument (thrown (call4 :k))))
+  (println (= :class-cast (thrown (call5 42)))))
+
+(println "a-literal-called-where-it-stands")
+(do
+  (println (= :class-cast (thrown (42 1 2 3 4))))
+  (println (= :class-cast (thrown ("s" 1 2 3 4))))
+  (println (= :illegal-argument (thrown ('sym 1 2 3 4)))))
+
+(println "the-rest-of-the-try-runs")
+(do
+  (println (= [:before :caught]
+         (let [seen (atom [])]
+           (try (swap! seen conj :before) (call4 42) (swap! seen conj :after)
+                (catch ClassCastException e (swap! seen conj :caught)))
+           @seen))))

@@ -1,0 +1,14 @@
+import sys; from collections import Counter
+sys.argv=['x','usermanager%main.clj','reach','/dev/shm/rx/zz']
+src=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/reachx.py').read().split("os.makedirs(out,exist_ok=True)")[0]; exec(src)
+L=[x for x in stm if x['name'] in keep]; print('statements',len(stm),'kept',len(L))
+C=Counter(); 
+for x in stm:
+    ds=[d for d in x['deps'] if d in by]
+    C[tuple(sorted(ds))[:3]]+=1
+for k,v in C.most_common(25): print(v,k)
+print(Counter(x['name'].split(b'/')[0] for x in L).most_common(12))
+R=[x for f,g,b in gs for x in g if x['name'] in keep and x['load']>0]
+print('kept runs',len(R),'forms',sum(b'__form' in x['name'] for x in R), Counter(x['name'].split(b'/')[0] for x in R if b'__form' not in x['name']).most_common(12))
+regs=[x for x in stm if any(l in (b'vs.interop/registry',) for l in x['deps']+x['leaves'])]; print('touch registry directly',len(regs),[x['name'] for x in regs][:8])
+f=[x for x in stm if x['name']==b'java.lang.StringBuilder/__form15'][0]; print(f)

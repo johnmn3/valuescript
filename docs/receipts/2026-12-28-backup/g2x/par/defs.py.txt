@@ -1,0 +1,13 @@
+# top-level definitions a file: functions, and those a caller may take in whole or that hold a value (rough: a short body)
+import json,re,os
+S='/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/src/'
+w=json.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/par/w.json')); o={}
+for k in w:
+    p=S+k
+    if not os.path.exists(p): continue
+    t=open(p,encoding='latin1').read(); fs=re.split(r'\n(?=\()',t)
+    d=[f for f in fs if re.match(r'\(\s*(def|defn-?|defonce|deftype|defrecord|defprotocol|defmulti)\s',f)]
+    o[k]=(len(d),sum(1 for f in d if not re.match(r'\(\s*defn-?\s',f) or (len(f)<700 and '& ' not in f[:200] and '(fn' not in f and '#(' not in f)))
+json.dump(o,open('defs.json','w')); 
+lib={k:v for k,v in o.items() if '%ov%' not in k and '%valuescript%' not in k}
+print(len(lib),'files',sum(a for a,_ in lib.values()),'defs',sum(b for _,b in lib.values()),'facts at most')

@@ -1,0 +1,4 @@
+# pp.sh <name> <text file>: tags' session with the file replaced by a small one; the closures' names
+cd /dev/shm/rx; rm -rf p$1-vs p$1-vs.*; mkdir p$1-vs; for f in tags-vs/*; do ln "$f" p$1-vs/ 2>/dev/null; done; f=$(ls tags-vs | grep 'selmer%tags.clj$'); rm "p$1-vs/$f"; cp $2 "p$1-vs/$f"; cp tags-vs.in p$1-vs.in
+flock /home/user/k6logs/heavy.lock bash /tmp/claude-0/s/034846819771/scratchpad/la/s3/rx6.sh p$1=$1 | grep -v RX6 | tail -1 | cut -c1-200
+python3 -I /tmp/claude-0/s/034846819771/scratchpad/la/s3/pp.py p$1-vs

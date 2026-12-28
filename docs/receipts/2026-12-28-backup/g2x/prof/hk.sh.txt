@@ -1,0 +1,3 @@
+W=/tmp/claude-0/s/034846819771/scratchpad/g2x/prof; O=/dev/shm/g2x/pr
+for v in none HH HN "HH HN"; do echo "== $v"; e=; for x in $v; do [ $x = none ] || e="$e $x=1"; done; env $e PRE=$O/h.so bash $W/run.sh g2x-mx 1 | sed -n '/round 1/,$p' | awk '{printf "%s %s | ",$1,$2} END{print ""}'; grep HOOK /dev/shm/g2x/mx/err; done
+rm -f $O/out.*; MREC_FUNCS=$O/funcs PRE=$O/s.so bash $W/run.sh g2x-mx 1 | tail -1; ls $O/out.*

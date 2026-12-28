@@ -1,0 +1,80 @@
+;; the bundles plan.vs itself makes for one file's compile, written to <dir>: eve.vsrb, unit-<i>.vsrb
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/deps.clj")
+(alter-var-root #'plan/changing memoize)
+(def builtin (str/split-lines (rd "/dev/shm/rx/builtin.txt")))
+(def eve (rd "/dev/shm/rc-um/u/vs-hosts/eve-stream/jp-a1a37f84456761ca4b55ab99/eve.vsrb"))
+(def erec "/dev/shm/rx/jvrec") ; the kept entries go beside a copy of nothing: entry-text's put! needs a tree of its own
+(alter-var-root #'plan/entry-text (fn [_] (memoize (fn [_ _ nm head] (r/def-entry (str R "/src") rec head nm)))))
+(doseq [[w out] (partition 2 (rest *command-line-args*))]
+  (let [n (first (keep-indexed (fn [i l] (when (str/ends-with? l w) i)) files)) l (nth files n)
+        part (subvec files 0 (inc n)) txt (rd (str R "/src/" l))
+        ix (plan/index (into [["" (str "\n" (rd (str O "units/eve.deps")))]] (map (fn [f] [f (str "\n" (rd (str O "units/" f ".deps")))]) part)))
+        used (plan/names-in ix txt) mt (plan/macro-text txt (filter (fn [d] (= (:part d) (inc n))) (:defs ix)))
+        r (plan/reach ix used (if mt (plan/names-in ix mt) []) builtin (fn [d] (= 0 (:part d)))) _ (at "index and reach")
+        g0 (atom nil)]
+    (.mkdirs (java.io.File. ^String out))
+    ;; the sources of what the file may inline: the functions and types it names and, of those some record inlines, what they name
+    (let [known (set (mapcat :inlines (:defs ix))) st (fn [x] (#'plan/stands ix x)) flag? (fn [d c] (str/includes? (:flags d) c))
+          know? (into known (mapcat st known))
+          ok? (fn [d] (and (pos? (:part d)) (<= (:part d) n) (not (flag? d "m")) (not (#'plan/statement? d)) (not (str/includes? (:name d) "/__form"))))
+          L (loop [work (vec (mapcat st (into (vec used) (mapcat :inlines (filter (fn [d] (= (:part d) (inc n))) (:defs ix)))))) seen #{}]
+              (if (empty? work) seen
+                (let [x (peek work) work (pop work) ds (filter ok? (#'plan/defs-of ix x))]
+                  (if (or (contains? seen x) (empty? ds)) (recur work seen)
+                    (recur (into work (filter know? (mapcat st (mapcat #'plan/names-of ds)))) (conj seen x))))))
+          ;; what these name: their names alone, so that their texts resolve
+          ;; what the texts of these name, twice over: a text whose names all resolve is analysed whole
+          texts (memoize (fn [p] (reduce (fn [m x] (assoc m (#'r/sha x) x)) {} (map first (#'r/form-texts (rd (str R "/src/" (nth files (dec p)))))))))
+          shas (memoize (fn [p] (reduce (fn [m l] (let [w (str/split l #"\t" -1)] (if (= "N" (first w)) (update m (nth w 4) (fnil conj #{}) (nth w 2)) m))) {} (str/split-lines (rd (str O "units/" (nth files (dec p)) ".deps"))))))
+          ns-text (memoize (fn [p] (str (first (filter (fn [x] (re-find #"^\(\s*ns\s" x)) (map first (#'r/form-texts (rd (str R "/src/" (nth files (dec p)))))))))))
+          names-of-text (memoize (fn [x] (plan/names-in ix x)))
+          bare (memoize (fn [p] (reduce (fn [m d] (let [nm (:name d) i (str/index-of nm "/")] (if i (update m (subs nm (inc i)) (fnil conj #{}) nm) m))) {} (filter (fn [d] (= p (:part d))) (:defs ix)))))
+          own-names (memoize (fn [p t] (mapcat (fn [w] (get (bare p) w)) (distinct (re-seq #"[^\s()\[\]{}\"'`~@^,;]+" t)))))
+          named2 (fn [S0 S ok?1] (into S0 (mapcat (fn [x] (filter (fn [y] (seq (filter ok?1 (#'plan/defs-of ix y))))
+                                                 (mapcat st (mapcat (fn [d] (concat (#'plan/names-of (#'plan/defs-of ix (:name d)))
+                                                   (mapcat (fn [h] (if-let [t (get (texts (:part d)) h)] (concat (let [own (set (mapcat (fn [w] (let [i (str/index-of w "/") s (if (and i (> (count w) 1)) (subs w (inc i)) w)] [w s (str/replace s #"\.$" "") (str "->" (str/replace s #"\.$" ""))])) (re-seq #"[^\s()\[\]{}\"'`~@^,;]+" t)))]
+                                                                                               (filter (fn [q] (contains? own (subs q (inc (str/index-of q "/"))))) (names-of-text (str (ns-text (:part d)) "\n" t)))) (own-names (:part d) t)) [])) (get (shas (:part d)) (:name d)))))
+                                           (filter ok? (#'plan/defs-of ix x))))))) S))
+          named (fn [S ok?1] (named2 S S ok?1))
+          macro? (fn [d] (some (fn [h] (some-> (get (texts (:part d)) h) (str/starts-with? "(defmacro"))) (get (shas (:part d)) (:name d))))
+          L2 (named L (fn [d] (and (ok? d) (not (macro? d)))))
+          ;; analysed: what may be inlined, and of what these name the values and types (a value's kind is its text's); the rest gives its name
+          ;; THE FORM ORDER: a definition past the file's own last root number is never copied into it
+          nroots (fn [x k] (cond (re-find #"^\(defn-?\s" x) 2 (re-find #"^\((def|defonce|defmacro)\s" x) 1 :else (max 1 k)))
+          units-of (fn [f] (frequencies (keep (fn [l] (let [w (str/split l #"\t" -1)] (when (= "N" (first w)) (nth w 2)))) (str/split-lines (rd (str O "units/" f ".deps"))))))
+          nums (memoize (fn [p] (let [u (units-of (nth files (dec p)))] (loop [fs (map first (#'r/form-texts (rd (str R "/src/" (nth files (dec p)))))) k 0 m {}] (if (empty? fs) (assoc m :end k) (let [x (first fs) h (#'r/sha x)] (recur (rest fs) (+ k (nroots x (get u h 1))) (assoc m h k))))))))
+          end (:end (nums (inc n)))
+          early? (fn [x] (some (fn [d] (some (fn [h] (some-> (get (nums (:part d)) h) (<= end))) (get (shas (:part d)) (:name d)))) (#'plan/defs-of ix x)))
+          mark? (into (set (filter early? L)) (filter (fn [x] (some (fn [d] (some (fn [h] (some-> (get (texts (:part d)) h) (str/starts-with? "(defn") not)) (get (shas (:part d)) (:name d)))) (#'plan/defs-of ix x))) L2))
+          M2 (named2 L2 mark? (fn [d] (and (pos? (:part d)) (<= (:part d) n) (not (str/includes? (:name d) "/__form")))))
+          by (group-by :part (mapcat (fn [x] (filter ok? (#'plan/defs-of ix x))) L2))
+          ents (atom #{})]
+      (doseq [[p ds] (sort-by key by)]
+        (let [f (nth files (dec p)) t (rd (str R "/src/" f))
+              want (set (mapcat (fn [d] (keep (fn [l] (let [w (str/split l #"\t" -1)] (when (and (= "N" (first w)) (= (nth w 4) (:name d))) (nth w 2)))) (str/split-lines (rd (str O "units/" f ".deps"))))) ds))
+              forms (map first (#'r/form-texts t)) nsf (first (filter (fn [x] (re-find #"^\(\s*ns\s" x)) forms))
+              hit (filter (fn [x] (contains? want (#'r/sha x))) forms)]
+          (when (seq hit)
+            (swap! ents into (filter mark? (map :name ds)))
+            (let [ns-of (frequencies (keep (fn [l] (let [w (str/split l #"\t" -1)] (when (= "N" (first w)) (nth w 2)))) (str/split-lines (rd (str O "units/" f ".deps")))))
+                  value? (fn [x] (re-find #"^\(def(once)?\s" x))
+                  roots (fn [x] (cond (re-find #"^\(defn-?\s" x) 2 (or (value? x) (re-find #"^\(defmacro\s" x)) 1 :else (max 1 (get ns-of (#'r/sha x) 1))))
+                  fs (rest (drop-while (fn [x] (not= x nsf)) forms))
+                  vals* (filter (fn [x] (and (value? x) (contains? want (#'r/sha x)))) fs)
+                  body (loop [fs fs k 0 o []]
+                         (if (empty? fs) o (let [x (first fs)] (if (and (contains? want (#'r/sha x)) (not (value? x))) (recur (rest fs) 0 (conj o (str (apply str (repeat k "nil\n")) x))) (recur (rest fs) (+ k (roots x)) o)))))]
+              (when (seq vals*) (spit (str out "/facts-" (dec p) "v.src") (str nsf "\n" (str/join "\n" vals*) "\n") :encoding "ISO-8859-1"))
+              (when (seq body)
+              (spit (str out "/facts-" (dec p) ".src") (str nsf "\n" (str/join "\n" body) "\n") :encoding "ISO-8859-1"))))))
+      (reset! g0 (plan/reach ix (into (vec used) M2) (if mt (plan/names-in ix mt) []) builtin (fn [d] (= 0 (:part d)))))
+      (when-let [m (System/getenv "MINUS")] (let [q (set (str/split-lines (slurp m)))] (swap! g0 (fn [r] (assoc r :run (set (remove q (:run r))) :fact (into (:fact r) (filter q (:run r))))))))
+      (when-let [w (System/getenv "SETS")] (spit w (str (str/join "\n" (sort (concat (map (fn [x] (str "run " x)) (:run @g0)) (map (fn [x] (str "fact " x)) (:fact @g0)) (map (fn [x] (str "clo " x)) (:clo @g0))))) "\n")))
+      (when (System/getenv "DBG") (doseq [x (sort (remove L2 M2)) :let [ds (filter (fn [d] (or (str/includes? (:flags d) "m") )) (#'plan/defs-of ix x))] :when (seq ds)] (println "M2" x (map (juxt :part :flags) ds))) (let [wide (named L2 (fn [d] (and (pos? (:part d)) (<= (:part d) n) (not (str/includes? (:name d) "/__form"))))) rr (fn [M] (plan/reach ix (into (vec used) M) (if mt (plan/names-in ix mt) []) builtin (fn [d] (= 0 (:part d))))) A (rr M2) B (rr wide)]
+          (println "WIDE run" (remove (set (map str (:run A))) (map str (:run B))) "fact" (remove (set (map str (:fact A))) (map str (:fact B))) "in M" (sort (map str (remove M2 wide)))))
+        (println "MARKS" (sort (map str mark?))) (doseq [x ["selmer.util/*tag-open*" "selmer.util/open-tag?" "selmer.util/read-tag-content"]] (println "DBG" x (boolean (L x)) (boolean (L2 x)) (map (juxt :part :flags ok?) (#'plan/defs-of ix x)) (map (fn [d] (take 9 (own-names (:part d) (str (some (texts (:part d)) (get (shas (:part d)) (:name d))))))) (#'plan/defs-of ix x)))))
+      (println "  analysed" (count L) "named" (count L2) "and" (count M2) "marks" (count @ents) "macros" (filter (fn [x] (some (fn [d] (flag? d "m")) (#'plan/defs-of ix x))) M2) "of" (count by) "files")
+      (spit (str out "/types.vsrb") (str (r/install-bundle [(r/template-entries (sort @ents))])) :encoding "ISO-8859-1"))
+    (let [r @g0 g (plan/install-parts "/dev/shm/rx/none" rec ix r (set (range (inc n))) eve)]
+      (at w "run" (count (:run r)) "fact" (count (:fact r)) "clo" (count (:clo r)) "parts" (count g) "bytes" (reduce + (map count (vals g))))
+    (doseq [[i b] g] (let [b (if (str/ends-with? b "\u0000") b (str b "\u0000"))] (spit (str out "/" (if (= i 0) "eve.vsrb" (str "unit-" (dec i) ".vsrb"))) b :encoding "ISO-8859-1"))))
+    (at "written")))

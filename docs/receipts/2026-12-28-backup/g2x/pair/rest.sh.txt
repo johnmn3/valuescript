@@ -1,0 +1,5 @@
+# rest.sh: the remaining checks, one after another, each only while nobody holds or waits for the lock; a step with a log is skipped
+P=/tmp/claude-0/s/034846819771/scratchpad; L=/dev/shm/g2x/lockrun.sh; H=$P/g2x/ses/late
+q() { until ! pgrep -f 'flock.*heavy.lock' >/dev/null && [ $(/home/user/k6logs/ram | tr -dc 0-9) -ge $1 ]; do sleep 5; done; }
+run() { [ -s $2 ] && return; q $1; $L bash "${@:3}" > $2 2>&1; echo "=== ${2##*/} $(TZ=America/New_York date '+%-I:%M %p ET')"; cut -c1-230 $2 | head -120; }
+run 4100 $H/red-inline-order.log $H/hosts.sh $P/bench/after $P/g2x/ses/late/new/test/hosts/inline-order/driver.vs $H/red-inline-order.out

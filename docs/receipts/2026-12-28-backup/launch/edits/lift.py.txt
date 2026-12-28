@@ -1,0 +1,147 @@
+import sys
+W=sys.argv[1]
+def ed(f,rs):
+    s=open(W+f,encoding='utf-8').read()
+    for a,b in rs:
+        assert s.count(a)==1,(f,s.count(a),a[:80]); s=s.replace(a,b)
+    open(W+f,'w',encoding='utf-8').write(s)
+ed('vs-load.c',[('''  const vsmod_desc *d = describe();
+  if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
+  module *m = calloc''','''  return module_of(path, so, describe());
+}
+'''.replace('  return','  return')+'''@@'''),])  if False else None
+s=open(W+'vs-load.c',encoding='utf-8').read()
+i=s.index('#ifdef VS_LOAD_LINKED\n/* THE LINKED LOADER'); 
+a='''  const vsmod_desc *d = describe();
+  if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
+'''
+j=s.index(a); k=s.index('  return m;\n}\n',j)+len('  return m;\n}\n')
+body=s[j+len(a):k]
+f='''/* an object's module from its descriptor (one shared object may hold many: the records' libraries) */
+static module *module_of(const char *path, void *so, const vsmod_desc *d) {
+  if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
+'''+body+'\n'
+s=s[:i]+f+s[i:j]+'  return module_of(path, so, describe());\n}\n'+s[k:]
+open(W+'vs-load.c','w',encoding='utf-8').write(s)
+
+ed('vs-embed-native.c',[
+('''typedef struct { long long emit_ns, cc_ns; int hit; char sha[65]; } build_t;
+''','''typedef struct { long long emit_ns, cc_ns; int hit; char sha[65]; const vsmod_desc *lib; } build_t;   /* lib: found in the pack's library */
+'''),
+('''/* the key alone: the bytes' sha, the object's place, whether it is there */
+static void rb_key(''','''/* THE PACK'S LIBRARY FOR THIS SESSION: the native code of VS's own layer (valuescript-run.stream), one shared object,
+ * <aot>/prebuilt/session/<HOST>/<the stream's key>.so, a descriptor a module, vsmod_describe_<its sha's first 16> — the module
+ * with its leaf addresses open (vs-lift.h), so any session's copy of it is found. A pack whose stream has no library here is the
+ * pack's defect, and is said so: what it lacks would be compiled at the user's launch. */
+static void *layer_so;
+static char layer_path[8400];
+static void layer_open(void) {
+  char p[4400], key[64] = "", host[160];
+  snprintf(p, sizeof p, "%s/../../vs/kernel/wasm/valuescript-run.stream/key", aot_dir);
+  FILE *f = fopen(p, "r");
+  if (!f) return;
+  if (!fgets(key, sizeof key, f)) key[0] = 0;
+  fclose(f);
+  key[strcspn(key, "\\r\\n")] = 0;
+  snprintf(host, sizeof host, "%s", hostrecipe);
+  char *dot = strrchr(host, '.');
+  if (dot) *dot = 0;
+  snprintf(layer_path, sizeof layer_path, "%s/prebuilt/session/%s/%s.so", aot_dir, host, key);
+  layer_so = dlopen(layer_path, RTLD_LAZY | RTLD_LOCAL);
+  if (!layer_so && !emitd_in)
+    fprintf(stderr, "vs-embed-native: a defect of this engine pack: it has no native code of VS's own Java layer (%s), which is compiled now\\n",
+            layer_path);
+}
+static const vsmod_desc *layer_find(const char *sha) {
+  char sym[48];
+  if (!layer_so) return NULL;
+  snprintf(sym, sizeof sym, "vsmod_describe_%.16s", sha);
+  vsmod_describe_fn f = (vsmod_describe_fn) dlsym(layer_so, sym);
+  return f ? f() : NULL;
+}
+/* the key alone: the bytes' sha, the object's place, whether it is there */
+static void rb_key('''),
+('''  j->bt.hit = access(j->so, R_OK) == 0;
+}
+''','''  j->bt.lib = layer_find(j->bt.sha);
+  if (j->bt.lib) snprintf(j->so, sizeof j->so, "%s", layer_path);
+  j->bt.hit = j->bt.lib || access(j->so, R_OK) == 0;
+}
+'''),
+('''  size_t irn, wasmn;
+} rec_t;''','''  size_t irn, wasmn;
+  uint64_t *open;              /* the leaf addresses its module had as constants (vs-lift.h), its imports k.<n>; never written again */
+  int nopen;
+} rec_t;'''),
+('''static int rec_add(int k, const char *path, const uint8_t *b, size_t n, int kernel, char **why) {
+  char so[4500];
+  build_t bt;
+  long long t0 = now_ns();
+''','''static int rec_add(int k, const char *path, const uint8_t *b, size_t n, int kernel, char **why) {
+  char so[4500];
+  build_t bt;
+  long long t0 = now_ns();
+  int32_t *vals = NULL;
+  int nv = 0;
+  size_t ln = 0;
+  uint8_t *lb = kernel ? NULL : vs_lift(b, n, &ln, &vals, &nv);
+  if (!lb) { nv = 0; ln = n; }
+  const uint8_t *cb = lb ? lb : b;   /* what is built, and looked for */
+'''),
+('''    rb_key(b, n, &j, key);
+    if (!j.bt.hit) {
+      int i = rec_add_interp(''','''    rb_key(cb, ln, &j, key);
+    if (!j.bt.hit) {
+      if (lb) rb_key(b, n, &j, key);   /* its IR is the file's own: the constants stand in it */
+      int i = rec_add_interp('''),
+('''      if (i != -2) return i;
+    }
+  }
+  char *w = rec_build(b, n, so, sizeof so, &bt);
+  if (w) { *why = w; return -1; }
+  long long t1 = now_ns();
+  module *m = module_open(strdup(so));
+''','''      if (i != -2) { free(lb); free(vals); return i; }
+    }
+  }
+  char *w = rec_build(cb, ln, so, sizeof so, &bt);
+  free(lb);
+  uint64_t *open = nv ? zalloc((size_t) nv, sizeof *open) : NULL;
+  for (int i = 0; i < nv; i++) slot_set_i32(&open[i], vals[i]);
+  free(vals);
+  if (w) { *why = w; return -1; }
+  long long t1 = now_ns();
+  module *m = bt.lib ? module_of(layer_path, layer_so, bt.lib) : module_open(strdup(so));
+'''),
+('''  recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1};
+''','''  recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1};
+  recs[i].open = open;
+  recs[i].nopen = nv;
+'''),
+('''    rb_begin(b, n, &jobs[nj]);
+    free(b);
+''','''    int32_t *vals;
+    int nv;
+    size_t ln;
+    uint8_t *lb = vs_lift(b, n, &ln, &vals, &nv);
+    rb_begin(lb ? lb : b, lb ? ln : n, &jobs[nj]);
+    free(lb);
+    free(vals);
+    free(b);
+'''),
+('''  /* THE LOADER RULE (vs-caps.h; release gate G9)''','''  if (im->kind == VSMOD_GLOBAL && c->rc->open && !strcmp(im->module, "k")) {   /* a leaf's address, from the module's own file */
+    int at = atoi(im->name);
+    if (at < 0 || at >= c->rc->nopen) { *why = strdup("a leaf address its module does not hold"); return 0; }
+    I->gimp[kidx] = &c->rc->open[at];
+    return 1;
+  }
+  /* THE LOADER RULE (vs-caps.h; release gate G9)'''),
+])
+s=open(W+'vs-embed-native.c',encoding='utf-8').read()
+a='  if (!have) { rec_tier_interp = 0; return; }\n'; assert s.count(a)==1
+s=s.replace(a,'  if (!have) { rec_tier_interp = 0; layer_open(); return; }\n')
+a='  emitd_out = fdopen(pout[0], "r");\n'; assert s.count(a)==1
+s=s.replace(a,a+'  layer_open();\n')
+# prototypes
+a='static void toolchain_init(const char *self) {'; s=s.replace(a,'static void layer_open(void);\n'+a)
+open(W+'vs-embed-native.c','w',encoding='utf-8').write(s)

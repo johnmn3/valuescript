@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/s3')
+from vsrb import uleb
+def of(d,nm):
+    b=open(d+'/p.rec','rb').read(); p=0; r=None
+    while p<len(b):
+        t,p=uleb(b,p)
+        if t==1:
+            f,p=uleb(b,p);k,p=uleb(b,p);n,p=uleb(b,p);x=b[p:p+n];p+=n;c,p=uleb(b,p);lv=[]
+            for _ in range(c): a,p=uleb(b,p);n,p=uleb(b,p);lv.append(b[p:p+n]);p+=n
+            ml,p=uleb(b,p)
+            if x==nm: r=lv
+        elif t==2:
+            c,p=uleb(b,p)
+            for _ in range(c): n,p=uleb(b,p);p+=n;_x,p=uleb(b,p);_x,p=uleb(b,p)
+    return r

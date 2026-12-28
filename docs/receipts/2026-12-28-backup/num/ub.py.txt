@@ -1,0 +1,10 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+ed('src/clojure/lang/Util.vs',
+('        (keyword? x) (m/hasheq* x)\n','        (keyword? x) (m/int32 (+ (java-hash (symbol (namespace x) (name x))) 2654435769))   ; Keyword.hashCode: the symbol\'s + 0x9e3779b9\n'))
+p='src/vs/nrepl/bencode.vs'; t=open(p).read()
+import re
+a,b=t.split(';; ── decoding',1)
+a=a.replace('(str (count s) ":" s)','(str (byte-count s) ":" s)')
+assert b.count('(count s)')==6,b.count('(count s)')
+b=b.replace('(count s)','(byte-count s)').replace('(subs s start end)','(byte-subs s start end)').replace('(subs s i)','(byte-subs s i)')
+open(p,'w').write(a+';; ── decoding'+b)

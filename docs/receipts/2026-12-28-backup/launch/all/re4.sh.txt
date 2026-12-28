@@ -1,0 +1,7 @@
+# re4.sh: program_runtime emitted again; its changed functions put into the compile image (byform3 -> byform4), native
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd $N/all/em; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4 V=.; s=$SECONDS
+[ -n "$SKIP" ] || { cp $N/all/repo/src/vs/kernel/wasm/program_runtime.vs k/program_runtime-e4.vs; bash toolchain/dsl-emit wat-port.wasm k/program_runtime-e4.vs program_runtime-e4.wat w-program_runtime-e4 2>&1 | tail -1; }
+wat2wasm --enable-threads --enable-exceptions program_runtime-e4.wat -o program_runtime-e4.wasm; echo "emit rc $? $((SECONDS-s)) s"
+FIX="\$unboundp:107521${FIX:+,$FIX}" python3 -I ../splice/splice.py ../img/byform3.wasm ../img/byform4.wasm $V/closures.wasm,$V/closures.wat,$V/closures.wasm,$V/closures.wat $V/program_runtime-e2.wasm,$V/program_runtime-e2.wat,$V/program_runtime-e4.wasm,$V/program_runtime-e4.wat $V/vars-new.wasm,$V/vars-new.wat,$V/vars-new.wasm,$V/vars-new.wat 2>&1 | cut -c1-500; wasm-validate --enable-threads --enable-exceptions ../img/byform4.wasm && echo VALID || exit 1
+cp ../img/byform3.names ../img/byform4.names; cp ../img/byform3.symtab ../img/byform4.symtab
+bash $N/all/nb2.sh $N/all/img/byform4.wasm; echo "all $((SECONDS-s)) s"

@@ -1,0 +1,14 @@
+import struct
+b=open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/core.wasm','rb').read(); b=b[b.find(b'VSYM'):]
+n,ro=struct.unpack_from('<II',b,16); po=struct.unpack_from('<I',b,32)[0]; T=[]
+for i in range(n):
+    r=ro+24*i; ko,kl=struct.unpack_from('<IH',b,r); T.append((b[po+ko:po+ko+kl].decode('latin1'),b[r+6],struct.unpack_from('<i',b,r+8)[0],b[r+14],b[r+15]))
+from collections import Counter; print(n,Counter(t[1] for t in T))
+for q in ('vs.core/prog-h-ns-load!','make-fn-value/1','make-fn-value','cohost.core/swap!','cohost.core/deref','vs.core/rt-def-set!/3','lookup-value','println','thread-future'):
+    print(q,[t for t in T if t[0]==q or t[0]==q+'/1'][:5])
+print([t[0] for t in T if t[0].startswith('cohost.')][:5])
+print([t for t in T if t[0] in('u.d5','u.d0','h.c0','u.t:al>l') ])
+import sys
+for q in sys.argv[1:]: print(q,[t for t in T if t[0]==q or t[0].endswith(' '+q)])
+print(Counter((t[1],t[4]) for t in T if t[0].startswith('cohost.')))
+print(Counter((t[1],t[4]) for t in T))

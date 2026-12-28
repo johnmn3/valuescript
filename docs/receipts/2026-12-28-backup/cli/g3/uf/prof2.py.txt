@@ -1,0 +1,12 @@
+# prof2.py <samples> <from s> <to s>: self time by the nearest named function, and the time under each function called from the given ones
+import sys,collections,re
+F0,A0,B0=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); under=sys.argv[4] if len(sys.argv)>4 else None
+sys.argv=["x",F0,"1"]; exec(open('/home/user/k6logs/prof/rep.py').read().split("c=collections.Counter()")[0])
+S=pcs[A0*200:B0*200]; near=collections.Counter(); kid=collections.Counter(); T=len(S)
+for s in S:
+    ns=[name(x) for x in s]; f=[re.sub(r'^F_','',x) for x in ns if re.match(r'F_(vs\.main|vs\.toolchain|vs\.cli)',x)]
+    if f: near[f[0]]+=1
+    if under and under in f:
+        i=f.index(under); kid[f[i-1] if i else '(itself)']+=1
+print(T,'samples'); print('nearest VS function:'); [print('  %5.1f%% %s'%(100*v/T,k)) for k,v in near.most_common(16)]
+if under: print('called from',under); [print('  %5.1f%% %s'%(100*v/T,k)) for k,v in kid.most_common(14)]

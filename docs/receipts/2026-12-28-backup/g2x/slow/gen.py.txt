@@ -1,0 +1,21 @@
+import re,sys
+# m.vs from the kept arguments of write number K: old, new, old, new; each into an empty folder
+K=sys.argv[1]; C='/dev/shm/g2x/slow/cap/'
+a=open(C+'args'+K).read()
+g=lambda k: re.search(r':'+k+r' ("(?:[^"\\]|\\.)*"|nil)',a).group(1)
+pairs=re.search(r':pairs \[(.*?)\]',a,re.S) or re.search(r':pairs \((.*?)\)',a,re.S)
+sdir='"w%s"'%K
+import json
+body='(def pairs [%s])\n'%pairs.group(1)
+vsdir='"lay"'
+def step(ns,i): return '''(let [root "out/%s%d"]
+  (%s/prof-reset!)
+  (let [t (System/currentTimeMillis) r (with-out-str (%s/write %s %s %s root (conj (vec (remove (fn [p] (= 0 (.indexOf p "--made="))) pairs)) (str "--made=" root ".made")) nil))]
+    (println "%s round %d write" (- (System/currentTimeMillis) t) "ms, lines said" (count r)))
+  (let [b (%s/read-bytes (str %s "/p.rec")) t (System/currentTimeMillis) x (%s/parse-prec b)]
+    (println "%s round %d parse-prec alone" (- (System/currentTimeMillis) t) "ms," (count (first x)) "records")))
+'''%(ns,i,ns,ns,vsdir,sdir,'(str %s "/harvest.rows")'%sdir,ns,i,ns,sdir,ns,ns,i)
+open('/dev/shm/g2x/slow/mp/m.vs','w').write('(ns m "the writer over one session, old mode (o) and new (n), twice each"\n  (:require [vs.tco.records :as o] [vs.tcn.records :as n]))\n'+body+''.join(step(ns,i) for i in (1,2) for ns in ('o','n')))
+j='(load-file "/dev/shm/g2x/slow/pre.clj") (load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")\n(require \'[vs.toolchain.records :as o]) (doseq [[k v] {\'mkdirs! (fn [p] (.mkdirs (java.io.File. (str p))))}] nil)\n'
+j='(require (quote clojure.string)) '+j+body.replace('(def pairs','(def pairs')+''.join(step('o',i).replace('out/o','jout/o') for i in (1,2,3))+'(shutdown-agents)\n'
+open('/dev/shm/g2x/slow/jp.clj','w').write(j)

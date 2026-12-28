@@ -1,0 +1,3 @@
+# q.sh <file> [args]: a small program by bench/after's vs, in hv
+cd ${D:-/dev/shm/rx/wv/hv}; B=/tmp/claude-0/s/034846819771/scratchpad/bench; s=$(date +%s%3N)
+flock -w 7000 /home/user/k6logs/heavy.lock env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout 1200 $B/after/bin/vs run "$@" > /dev/shm/rx/wv/q.log 2>&1; echo "Q-END $(( $(date +%s%3N)-s )) ms" >> /dev/shm/rx/wv/q.log

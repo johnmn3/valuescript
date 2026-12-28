@@ -1,0 +1,8 @@
+;; the tests' own expectations on Clojure itself; the vs.* rows (blocks, tally) answer nothing here
+(create-ns 'vs.core) (intern 'vs.core 'start-alloc-tracking (fn [])) (intern 'vs.core 'stop-alloc-tracking (fn [] []))
+(create-ns 'vs.memstat) (intern 'vs.memstat 'tally (fn [] {:counters (vec (repeat 14 0))}))
+(dosync (commute @#'clojure.core/*loaded-libs* conj 'vs.memstat 'vs.core))
+(require 'clojure.test)
+(doseq [t ["get_of_nil" "core_own_conj" "assoc_one_probe"]]
+  (load-file (str "w/vs/b/test/vs/" t "_test.vs"))
+  (let [n (symbol (str (.replace t "_" "-") "-test"))] (println t (select-keys (clojure.test/run-tests n) [:test :pass :fail :error]))))

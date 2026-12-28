@@ -1,0 +1,18 @@
+# fairseed.py <.objects of the start cache> <run tree's records>…: takes out of a start cache every native object that holds code of a user's program or of its libraries (vsmod_describe_<digest> named by the tree's records), and says how many
+import os,re,sys
+prog=set()
+for R in sys.argv[2:]:
+    for ns in os.listdir(R):
+        for d in os.listdir(R+'/'+ns):
+            try: s=open(R+'/'+ns+'/'+d+'/record','rb').read()
+            except OSError: continue
+            m=re.search(rb'^source (.*)$',s,re.M); src=m.group(1).decode('latin1') if m else ''
+            if '%ov%src' in src or '%ov%vendor' in src: continue
+            prog|={x[:16] for x in re.findall(rb'^module .* sha256:([0-9a-f]{64})',s,re.M)}
+n=gone=b=0
+for d,_,fs in os.walk(sys.argv[1]):
+    for f in fs:
+        if not f.endswith('.o'): continue
+        n+=1; t=open(d+'/'+f,'rb').read(); m=set(re.findall(rb'vsmod_describe_([0-9a-f]{16})',t))
+        if m & prog: os.unlink(d+'/'+f); gone+=1; b+=len(t)
+print('start cache: objects',n,'taken out (program or library code)',gone,b>>20,'MB; program digests',len(prog))

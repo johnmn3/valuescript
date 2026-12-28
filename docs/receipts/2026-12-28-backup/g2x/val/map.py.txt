@@ -1,0 +1,7 @@
+import re
+def idx(path):
+    d={};k=0
+    for l in open(path):
+        m=re.match(r'\s*\(wasm/defn-? (\S+)',l)
+        if m: d[m[1]]=k; k+=1
+    return d

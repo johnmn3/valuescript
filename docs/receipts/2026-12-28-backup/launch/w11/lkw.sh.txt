@@ -1,0 +1,5 @@
+# the ready-made core linked again by the new linker (native, over the old core): lk/p.wasm
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; W=$A/p5; H=$A/s3/w11; O=/home/user/valuescript/src/engine/aot/out; mkdir -p $H/tool $H/snap; cp $H/hc-h.wasm $H/tool/; s=$SECONDS
+true; echo "linker built rc $? $((SECONDS-s)) s"; [ -s $H/lk/p.rec ] || { mkdir -p $H/lk; cp -al $W/lk/. $H/lk/; }; rm -f $H/lk/p.wasm; s=$SECONDS
+VS_MESH_MMAP=0 VS_MESH_CWASM_DIR=$H/snap DELTA_SLOTS=4096 VS_MESH_PREOPEN=$H/lk timeout 200 $A/emb/vs-embed-native mesh $W/core.wasm --workers 1 --delta $H/tool/hc-h.wasm -- pairlink valuescript.wasm $WORDS p.rec > $H/im.o 2> $H/im.e < /dev/null; echo "link rc $? $((SECONDS-s)) s"
+grep -v 'MESH-REP\|unresolved' $H/im.e | tail -14 | cut -c1-300; grep unresolved $H/im.e | sort | uniq -c | sort -rn | head -5; ls -la $H/lk/p.wasm; tail -3 $H/im.o; echo LK-DONE

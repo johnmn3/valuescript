@@ -1,0 +1,8 @@
+# umr.sh <tag> <workers>: usermanager from its records on the ready-made default core, threads; process start to first page, then the four other requests against the JVM's
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; W=$A/p5; U=$A/../cli/g3/uf; R=/dev/shm/rr-um/run-$1; w=$2; mkdir -p $R; find $R -type f -delete; cp -r /home/user/um/resources /home/user/um/deps.edn /home/user/um/src $R/; cd $R
+source $A/s3/rr/grant; export PORT=8153 VS_MESH_STATS=1 VS_MESH_SNAP=0 VS_MESH_CWASM_DIR=$A/s3/th/boots VS_SEAT=0 VS_RECORD_GROUPS=/dev/shm/rr-um/um.so; curl -s -o /dev/null --max-time 2 http://127.0.0.1:$PORT/ && { echo "port taken"; exit 1; }
+echo "start $1: load $(cut -d' ' -f1-3 /proc/loadavg)"; s=$(date +%s%N); timeout ${LIM:-90} $A/s3/th/emb/vs-embed-native mesh $W/core.wasm --workers $w --symtab $W/lk/valuescript.symtab --records /dev/shm/rr-um/d.man < /dev/null > out 2> err & P=$!
+c=000; while kill -0 $P 2>/dev/null; do c=$(curl -s -o b1 -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.02; done; echo "FIRST PAGE $c after $(( ($(date +%s%N)-s)/1000000 )) ms"
+[ $c = 000 ] || { bash $U/pages.sh $PORT $R/pg; cmp b1 $W/jvm/b1 && echo "first page: equal to the JVM's"; diff pg/codes $W/jvm/pg/codes && echo "codes: equal"; for x in list form save list2; do cmp pg/$x.b $W/jvm/pg/$x.b && echo "$x: equal"; done; }
+kill $P 2>/dev/null; pkill -TERM -P $P 2>/dev/null; wait $P 2>/dev/null; echo "rc $?"
+grep -a 'calls bound\|groups opened\|stats' err | cut -c1-300; grep -avE 'nothing supplies|calls bound|groups opened' err | head -${N:-12} | cut -c1-400; tail -4 out | cut -c1-200

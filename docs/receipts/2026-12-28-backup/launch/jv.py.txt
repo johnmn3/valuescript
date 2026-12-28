@@ -1,0 +1,8 @@
+import sys,re
+src=open('/tmp/claude-0/s/034846819771/scratchpad/g2x/st/ex.py').read().split("a,an=need(")[0]; exec(src)
+A='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/'
+fx=lambda t:re.sub(r'(?<!\\)\\x([0-9a-f]{2})',r'\\u00\1',t).replace('(.charCodeAt ','(shim/cca ').replace('catch :default','catch Throwable')
+a,an=need(A+'toolchain/session.vs',J+'ss.clj',['partition-set','collect','read-record-header','order-defs','split-forms','stamp-digest','run-installs'])
+b,bn=need(A+'toolchain/records.vs',J+'reca.clj',['bundle','read-record','unit-body','named-records','with-closures','leaf-clos','find-bytes'])
+o=open('/dev/shm/jv/arm.clj','w',encoding='latin1')
+o.write("(require 'reca 'ss '[clojure.string :as str])\n(create-ns 'fs)\n(intern 'wasi 'path-rename (fn [a z] 0))\n(intern 'fs 'read-text #(let [f (java.io.File. ^String %)] (when (.isFile f) (String. (java.nio.file.Files/readAllBytes (.toPath f)) \"ISO-8859-1\"))))\n(in-ns 'ss)\n"+fx('\n'.join(a)).replace('(slurp ','(fs/read-text ')+"\n(in-ns 'reca)\n"+fx('\n'.join(b))+"\n")

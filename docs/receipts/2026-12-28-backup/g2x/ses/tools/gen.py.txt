@@ -1,0 +1,52 @@
+# gen.py <outdir> <inline-max-bytes, 0 = none> <ks: 1 = word 480 / global 462 taken as 0> <base: 1 = memory base in a const local>
+import pickle,re,os,sys
+out,INL,KS,BASE=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); os.makedirs(out,exist_ok=True)
+F,D,pre=pickle.load(open('am.pkl','rb')); A,leaf=pickle.load(open('hot.pkl','rb'))
+if KS: pre+='\n#define KS0 ((int32_t) 0)\n'
+if BASE:
+    pre=pre.replace('static inline CAST name(vs_inst *I, uint32_t a','static inline CAST name(uint8_t *M, uint32_t a').replace('VS_CHECK(I, e, W)','(void) 0').replace('memcpy(&u, I->mem + e, W)','memcpy(&u, M + e, W)').replace('static inline void name(vs_inst *I, uint32_t a','static inline void name(uint8_t *M, uint32_t a').replace('memcpy(I->mem + e, &v, W)','memcpy(M + e, &v, W)')
+call=re.compile(r'\b((?:U|F)_\w+)\(I\b')
+def body(t):
+    s='\n'.join(t)
+    if KS:
+        s=re.sub(r'(s\w\d+) = \(\(int32_t\) 0x1e0u\);\n(\s*)(s\w\d+) = ld_i32\(I, \(uint32_t\) \1, 0u\);',r'\3 = KS0;',s)
+        s=re.sub(r'(s\w\d+) = \(\(int32_t\) 0x1e0u\);\n(\s*)(s\w\d+) = \(int32_t\) \(uint32_t\) __atomic_load_n[^\n]*',r'\3 = KS0;',s)
+        s=s.replace('gget_i((I->globals + 462))','KS0')
+    if BASE:
+        s2=re.sub(r'\b((?:ld|st)_(?:i32|i64|f32|f64)\w*)\(I, ',r'\1(M_, ',s)
+        if s2!=s: i=s2.index('{\n'); s=s2[:i+2]+'  uint8_t *const M_ = I->mem;\n'+s2[i+2:]
+    return s
+B={x:body(F[x][3]) for x in A}
+C={x:set(c for c in call.findall(b) if c!=x) for x,b in B.items()}
+H={x for x in A if INL and len(B[x])<=INL and 'setjmp' not in B[x] and 'vs_handler' not in B[x]}
+A=sorted(A,key=lambda x:(F[x][0],x)); TU=[];cur=[];n=0
+for x in A:
+    cur.append(x); n+=len(B[x])
+    if n>330000: TU.append(cur);cur=[];n=0
+if cur: TU.append(cur)
+mis=set()
+EXT={}
+import glob
+for f in glob.glob('c/module.n.*.c'):
+    for l in open(f):
+        if l.startswith('extern'): EXT[l.rstrip(';\n').split()[-1].split('[')[0].lstrip('*')]=l.rstrip()
+print(len(EXT),'externs')
+for k,t in enumerate(TU):
+    need=set();st=[c for x in t for c in C[x] if c in H]
+    while st:
+        c=st.pop()
+        if c in need: continue
+        need.add(c); st+=[d for d in C[c] if d in H]
+    R=lambda s:call.sub(lambda m:('i_'+m.group(1) if m.group(1) in need else m.group(1))+'(I',s)
+    ext={c for x in t for c in C[x]}|{c for x in need for c in C[x]}|set(t)
+    txt=''.join(B[x] for x in t)+''.join(B[x] for x in need)
+    o=[pre]+sorted({EXT[g] for g in set(re.findall(r'\b[A-Z]_\w+|\bK\w+',txt)) if g in EXT})
+    for c in sorted(ext):
+        if c in D: o.append(D[c])
+        elif c in F: o.append(F[c][3][0].split('{')[0]+';')
+        else: mis.add(c)
+    for c in sorted(need): o.append('static inline '+F[c][1]+' i_'+c+'(vs_inst *I'+F[c][2]+');')
+    for c in sorted(need): o.append('static inline '+re.sub(r'\b'+c+r'\(',' i_'+c+'(',R(B[c]).replace('VS_HIDDEN ','',1),count=1))
+    for x in t: o.append(R(B[x]))
+    open('%s/h%03d.c'%(out,k),'w').write('\n'.join(o)+'\n')
+print(len(A),'functions',len(H),'inlinable',len(TU),'files, undeclared',len(mis),list(mis)[:5]); os.system('du -sm '+out)

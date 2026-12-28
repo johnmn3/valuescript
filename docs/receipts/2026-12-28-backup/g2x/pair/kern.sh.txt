@@ -1,0 +1,7 @@
+# kern.sh: kernel.vs with the patched eve_core.vs and numtower.vs spliced in: WAT, assembled, validated (nothing installed)
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 3800 ] || { echo "short $r"; exit 9; }
+P=/tmp/claude-0/s/034846819771/scratchpad; A=$P/bench/after; T=/dev/shm/g2x/ktree; source /home/user/k6logs/env
+rm -rf $T; mkdir -p $T/src $T/w; cp -rs $A/src/vs $T/src/vs; cp -rs $A/scripts $T/scripts; [ -e $A/toolchain ] && ln -s $A/toolchain $T/toolchain; [ -e $A/vendor ] && ln -s $A/vendor $T/vendor
+for f in eve_core numtower; do rm $T/src/vs/kernel/wasm/$f.vs; cp /dev/shm/g2x/pair/src/vs/kernel/wasm/$f.vs $T/src/vs/kernel/wasm/; done
+s=$(date +%s%N); ARTIFACT=$A/src/vs/kernel/wasm/valuescript.wasm KERNEL_REBUILD_DIR=$T/w timeout 590 bash $T/scripts/kernel-rebuild $T/kernel.wat 2>&1 | tail -6; echo "kernel: $(( ($(date +%s%N)-s)/1000000 )) ms"
+wat2wasm --enable-threads --enable-exceptions $T/kernel.wat -o /dev/shm/g2x/byt/kernel-new.wasm; a=$?; wasm-validate --enable-threads --enable-exceptions /dev/shm/g2x/byt/kernel-new.wasm; echo "kernel: assembled rc $a, valid rc $?"; ls -l /dev/shm/g2x/byt/kernel-new.wasm; for k in $A/src/vs/kernel/wasm/kernel.wasm /dev/shm/g2x/byt/kernel-new.wasm; do wasm-objdump -x -j Export $k | grep -c '^ - '; done

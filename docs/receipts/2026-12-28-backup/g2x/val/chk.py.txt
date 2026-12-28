@@ -1,0 +1,17 @@
+import sys,re,subprocess
+exec(open('map.py').read()); W='/dev/shm/g2x/val/w/'; src=open('b/src/vs/kernel/wasm/boot.vs',encoding='utf8').read()
+sig={}
+for g in re.finditer(r'\(wasm/defn-? (\S+)\s*(\{[^}]*\})?\s*\[([^\]]*)\]',src): 
+    ps=re.sub(r':-\s*:(i64|i32|f64)',r'\1!',g[3]).split(); t=[]
+    for p in ps:
+        if p.endswith('!'): t[-1]=p[:-1]
+        else: t.append('i32')
+    sig[g[1]]=(t,'' if ':return :none' in (g[2] or '') else 'i32')
+for f in sys.argv[1:]:
+    w=open(W+f).read(); w=w[:w.rindex('(export')] if '(export' in w else w
+    me=re.search(r'\(func \$(\S+)',w)[1]; calls=set(re.findall(r'call \$([^\s()]+)',w))-{me}; miss=[c for c in calls if c not in sig]
+    st=''.join('(func $%s %s %s unreachable)'%(c,''.join('(param %s)'%t for t in sig[c][0]),'(result %s)'%sig[c][1] if sig[c][1] else '') for c in calls if c in sig)
+    st+=''.join('(func $%s (param i32) (result i32) unreachable)'%c for c in miss)
+    gl=''.join('(global $%s (mut i32) (i32.const 0))'%x for x in set(re.findall(r'global\.\w+ \$([^\s()]+)',w)))
+    open('/dev/shm/g2x/val/w/x.wat','w').write('(module (memory 1) '+gl+st+w+')')
+    r=subprocess.run(['wat2wasm','--enable-all','/dev/shm/g2x/val/w/x.wat','-o','/dev/null'],capture_output=True,text=True); print(me,'OK' if r.returncode==0 else 'FAIL '+r.stderr[:400],'assumed one-arg:',miss)

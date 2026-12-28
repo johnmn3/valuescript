@@ -1,0 +1,2 @@
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr '\n' ':'); B=/tmp/claude-0/s/034846819771/scratchpad/g2x/byte
+cp $B/new/test/vs/byte_class_test.vs /dev/shm/g2x/byt/t.clj; cd /dev/shm/g2x/byt; timeout 100 java -Xmx800m -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main -e '(load-file "t.clj") (clojure.test/run-tests (quote byte-class-test))' 2>&1 | tail -40

@@ -1,0 +1,6 @@
+# in a mount namespace where rc-d is read only
+[ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -gt 3500 ] || { echo "too little memory"; exit 7; }
+
+
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr '\n' ':')
+exec timeout ${LIM:-115} java -Xss16m -Xmx${XMX:-1500m} -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main "$@"

@@ -1,0 +1,20 @@
+import os,glob,re,collections
+S='/tmp/claude-0/s/034846819771/scratchpad'; R=glob.glob(S+'/bench/runs/after-3/kept/run-records/*/*/')[0]+'records/'
+own=set(); us=collections.Counter(); byfile=collections.defaultdict(set); dep=set()
+for d,_,fs in os.walk(R):
+    if 'record' in fs:
+        t=open(d+'/record','rb').read().decode('latin1'); s=re.search(r'\nsource ([^\n]*)',t)[1]; o='%after%src%' in s; n=t.split('\n')[1][5:]
+        if o: own.add(n)
+        for x in re.findall(r'\ninline ([^\n]*)',t):
+            (own_in if False else us)[(o,x.split()[0].strip('"'))]+=1
+        if not o: dep.update(re.findall(r'\nleaf \S+ \d+ "([^"\n]*)"',t))
+print('names inlined in own files:',len([1 for (o,x) in us if o]),' in the rest:',len([1 for (o,x) in us if not o]))
+r=[(x,c) for (o,x),c in us.items() if not o]; print('in the rest, bodies of VS own:',[(x,c) for x,c in r if x in own])
+T=set(); n=0
+for root in ['/dev/shm/rx/st/records', S+'/bench/after/records']:
+    if os.path.isdir(root):
+        for d,_,fs in os.walk(root,followlinks=True):
+            if 'record' in fs:
+                n+=1; T.update(x.split()[0].strip('"') for x in re.findall(r'\ninline ([^\n]*)',open(d+'/record','rb').read().decode('latin1')))
+        break
+print('records in the served tree read',n,'names some record of it inlines',len(T)); H=T&dep; print('of these called by the 108 files:',len(H)); print(collections.Counter(x.split('/')[0] for x in H).most_common(12)); print(sorted(H)[:60])

@@ -1,0 +1,7 @@
+# prep.sh <cut>: the front's own selection for the last files, then the inputs
+cd /dev/shm/rx/rep; S=/tmp/claude-0/s/034846819771/scratchpad; mkdir -p k-$1; python3 -I -c "
+import json,sys;c=json.load(open('/dev/shm/rx/rep/$1.json')); W='/dev/shm/rx/rep/k-$1/l.'
+q=[x for k in c if k not in('P','rest') for x in c[k]]
+for k,v in (('P',c['P']),('Q',q),('rest',c['rest'])): open(W+k,'w',encoding='latin1').write('\n'.join(v)+'\n')"
+export REF=/dev/shm/rx/rep/refm; VSA=$S/la/s3/all/f9/src/vs/ XMX=2500m LIM=280 bash $S/la/s3/jv/run.sh mk4.clj k-$1/l k-$1/part 2>&1 | grep '^files\|^marks\|rror\|xception' | cut -c1-260
+python3 -I mkk.py $1; ls k-$1/part | wc -l; cat k-$1/part/*.vsrb | wc -c

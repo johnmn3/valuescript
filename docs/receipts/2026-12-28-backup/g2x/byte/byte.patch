@@ -1,0 +1,491 @@
+--- a/src/java/lang/Byte.vs
++++ b/src/java/lang/Byte.vs
+@@ -1,13 +1,16 @@
+ (ns java.lang.Byte
+   "java.lang.Byte — the JDK surface Clojure programs call (UP1 A6a; contract
+-   test/up1-conformance/A6-CONTRACT.md). A byte collapses into java.lang.Long; the statics keep the JDK's
+-   range checks and messages (Byte.parseByte parses an int, then range-checks it, as the JDK's)." {:vs/lang true}
++   test/up1-conformance/A6-CONTRACT.md). A Byte is a whole number told by its box (vs.core/rt-byte?, program_runtime.vs
++   A BYTE): what answers one here goes through the cast to 8 bits, vs.core/num-ubyte. The statics keep the JDK's
++   range checks and messages (Byte.parseByte parses an int, then range-checks it, as the JDK's). Its instance methods
++   are java/lang/Long.vs's (vs.interop/find-method*)." {:vs/lang true}
+   (:require [vs.interop :as i]
++            [java.lang.Long]
+             [java.lang.Number :as n]
+             [java.lang.Integer]))
+ 
+-(def MIN_VALUE -128)
+-(def MAX_VALUE 127)
++(def MIN_VALUE (vs.core/num-ubyte -128))
++(def MAX_VALUE (vs.core/num-ubyte 127))
+ (def SIZE 8)
+ (def BYTES 1)
+ ;; Long/TYPE and its kin: the primitive class (Clojure's `(make-array Long/TYPE 2 3)` reads the name to pick the array's kind; L09 C11)
+@@ -20,10 +23,10 @@
+    (let [v (java.lang.Integer/parseInt s radix)]
+      (if (or (< v MIN_VALUE) (> v MAX_VALUE))
+        (n/nfe! (str "Value out of range. Value:\"" s "\" Radix:" radix))
+-       v))))
++       (vs.core/num-ubyte v)))))
+ 
+ (defn valueOf
+-  ([x] (if (number? x) x (parseByte x)))
++  ([x] (if (number? x) (vs.core/num-ubyte x) (parseByte x)))
+   ([s radix] (parseByte s radix)))
+ 
+ (defn decode
+@@ -32,7 +35,7 @@
+   (let [v (java.lang.Integer/decode nm)]
+     (if (or (< v MIN_VALUE) (> v MAX_VALUE))
+       (n/nfe! (str "Value " v " out of range from input " nm))
+-      v)))
++      (vs.core/num-ubyte v))))
+ 
+ (defn toString [x] (n/integral->string (n/number-arg! x) 10))
+ (defn compare [x y] (- x y))
+@@ -42,4 +45,4 @@
+ (i/register-class! "java.lang.Byte"
+   {:super "java.lang.Number"
+    :interfaces ["java.lang.Comparable"]
+-   :ctor (fn [x] (if (string? x) (parseByte x) (n/number-arg! x)))})
++   :ctor (fn [x] (if (string? x) (parseByte x) (vs.core/num-ubyte (n/number-arg! x))))})
+--- a/src/java/lang/Long.vs
++++ b/src/java/lang/Long.vs
+@@ -136,9 +136,10 @@
+              "byteValue"   (fn [this] (n/wrap-bits this 8))
+              "doubleValue" (fn [this] (n/->double this))
+              "floatValue"  (fn [this] (n/->double this))
+-             "compareTo"   (fn [this o] (compare-longs this o))
+-             "equals"      (fn [this o] (and (= (i/class-name-of o) "java.lang.Long") (= this o)))
+-             "hashCode"    (fn [this] (hashCode this))
++             ;; a Byte's methods too (vs.interop/find-method*): Byte.compareTo is the difference, Byte.hashCode the value
++             "compareTo"   (fn [this o] (if (vs.core/rt-byte? this) (- this o) (compare-longs this o)))
++             "equals"      (fn [this o] (and (= (i/class-name-of o) (i/class-name-of this)) (= this o)))
++             "hashCode"    (fn [this] (if (vs.core/rt-byte? this) (n/wrap-bits this 32) (hashCode this)))
+              "toString"    (fn [this] (toString this))
+              ;; the JS Number formatters, through the double surface (a Long past 2^53 is already held
+              ;; as its nearest double in this dialect, so the delegation is exact for every held value)
+--- a/src/vs/analyzer.vs
++++ b/src/vs/analyzer.vs
+@@ -9074,7 +9074,7 @@
+         (= nm "vs.core/num-div") (= nm "vs.core/num-shr") (= nm "vs.core/rt-sorted?") (= nm "vs.core/rt-ident?")
+         (= nm "vs.core/rt-thrown?") (= nm "vs.core/rt-count") (= nm "vs.core/rt-raw?") (= nm "vs.core/rt-char?")
+         (= nm "vs.core/rt-trunc") (= nm "vs.core/rt-rec-struct?") (= nm "vs.core/rt-klist?")
+-        (= nm "vs.core/rt-char-code") (= nm "vs.core/rt-vec?") (= nm "vs.core/rt-nkind") (= nm "vs.core/rt-idx")
++        (= nm "vs.core/rt-char-code") (= nm "vs.core/rt-vec?") (= nm "vs.core/rt-nkind") (= nm "vs.core/rt-byte?") (= nm "vs.core/rt-idx")
+         (= nm "vs.core/rt-typed-kind") (= nm "vs.core/rt-strlen-gt?") (= nm "vs.core/rt-nan?")
+         (= nm "vs.core/rt-transient?") (= nm "vs.core/rt-str-byte-at") (= nm "vs.core/rt-fn?") (= nm "vs.core/rt-cell?")
+         (= nm "vs.core/rt-kvec?") (= nm "vs.core/rt-kroot?") (= nm "vs.core/rt-bigint?") (= nm "vs.core/rt-arr-kind")
+@@ -29931,7 +29931,7 @@
+     ["vs.core/num-long" "[:all [t0] [] [:fn [[t0] :long]]]"]
+     ["vs.core/num-int" "[:all [t0] [] [:fn [[t0] :long]]]"]
+     ["vs.core/num-short" "[:all [t0] [] [:fn [[t0] :long]]]"]
+-    ["vs.core/num-byte" "[:all [t0] [] [:fn [[t0] :long]]]"]
++    ["vs.core/num-byte" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]   ;; a Byte is told by its box (program-runtime $byte_box): never a bare long
+     ["vs.core/num-bigint" "[:all [t0] [] [:fn [[t0] :bigint]]]"]
+     ["vs.core/num-bigdec" "[:all [t0] [] [:fn [[t0] :bigdec]]]"]
+     ["vs.core/num-numerator" "[:fn [[:ratio] :long]]"]
+@@ -30146,7 +30146,7 @@
+     ["odd?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+     ["long" "[:all [t0] [] [:fn [[t0] :long]]]"]
+     ["int" "[:all [t0] [] [:fn [[t0] :long]]]"]
+-    ["byte" "[:all [t0] [] [:fn [[t0] :long]]]"]
++    ["byte" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+     ["char" "[:all [t0] [] [:fn [[t0] :char]]]"]
+     ["double" "[:all [t0] [] [:fn [[t0] :double]]]"]
+     ["bigint" "[:all [t0] [] [:fn [[t0] :bigint]]]"]
+@@ -30206,7 +30206,7 @@
+     ["alength" "[:all [t0] [] [:fn [[t0] :long]]]"]
+     ["aget" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
+     ["aset" "[:all [t0 t1] [] [:fn [[t0 :long t1] t1]]]"]
+-    ["byte-array" "[:all [t0] [] [:fn [[t0] [:array :long]]]]"]
++    ["byte-array" "[:all [t0 t1] [] [:fn [[t0] [:array t1]]]]"]
+     ["object-array" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array t1]]]]"]
+     ["toArray" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array t1]]]]"]
+     ["length" "[:all [t0] [] [:fn [[t0] :long]]]"]
+--- a/src/vs/cohost/sister.vs
++++ b/src/vs/cohost/sister.vs
+@@ -107,7 +107,7 @@
+         :else
+         (let [c (i/class-name-of x)]
+           (case c
+-            "java.lang.Long" [(str "l" x)]
++            ("java.lang.Long" "java.lang.Byte") [(str "l" x)]
+             "java.lang.Class" [(str "C" (escape (:name x)))]
+             "java.lang.Double" [(str "d" (cond (= x ##Inf) "Infinity" (= x ##-Inf) "-Infinity" (not= x x) "NaN" :else x))]
+             ("clojure.lang.BigInt" "java.math.BigInteger") [(str "n" x)]
+--- a/src/vs/core.vs
++++ b/src/vs/core.vs
+@@ -298,6 +298,7 @@
+ (declare rt-map-vals rt-map0 rt-map? rt-memory-pages rt-meta-carry rt-meta-idkey rt-meter-left rt-meter-set!)
+ (declare rt-mfn-methods rt-mfn-new rt-mfn? rt-mix-coll-hash rt-mksym2)
+ (declare rt-mnum-pr rt-mnum? rt-nan? rt-nano-time rt-nil rt-nil?)
++(declare rt-byte?)   ;; program-runtime rt_bytep: a java.lang.Byte, told from the Long of its value by its box
+ (declare rt-nkind rt-ns-cur rt-ns-find rt-ns-name rt-ns-of rt-ns-text)
+ (declare rt-ns? rt-num rt-num? rt-parse-dbl rt-passoc rt-persisted?)
+ (declare rt-pint rt-range-n rt-ratio? rt-raw? rt-re-find rt-re-find-m)
+@@ -16343,7 +16344,7 @@
+                                    (prog-h-fmt-trail f neg))
+                           f w)
+       (do (prog-h-fmt-bad-flag 0 f (if (prog-h-fmt-has? f 256) (- c 32) c) 76)
+-          (let [ds (prog-h-fmt-bits64 x (if (= c 120) 4 3))
++          (let [ds (prog-h-fmt-bits64 (if (rt-byte? x) (num-band x 255) x) (if (= c 120) 4 3))   ;; a Byte's own 8 bits, as Formatter.print(byte)
+                 pfx (if (prog-h-fmt-has? f 2) (if (= c 111) "0" (if (prog-h-fmt-has? f 256) "0X" "0x")) "")
+                 zs (if (prog-h-fmt-has? f 16) (prog-h-fmt-rep "0" (- w (+ (rt-strlen ds) (rt-strlen pfx)))) "")]
+             (prog-h-fmt-justify (rt-scat (rt-scat pfx zs) (if (prog-h-fmt-has? f 256) (prog-h-fmt-upper ds) ds)) f w))))))
+@@ -16944,7 +16945,7 @@
+     (rt-bool? x) "java.lang.Boolean"
+     (rt-num? x) (let [k (rt-nkind x)]   ;; the number's class (UP1 A2: $nkind — 1.0 is a Double, 1 a Long)
+                   (cond (= k 1) "java.lang.Double" (= k 2) "clojure.lang.BigInt" (= k 3) "clojure.lang.Ratio"
+-                        (= k 4) "java.math.BigDecimal" :else "java.lang.Long"))
++                        (= k 4) "java.math.BigDecimal" (rt-byte? x) "java.lang.Byte" :else "java.lang.Long"))
+     (rt-kw? x) "clojure.lang.Keyword"
+     (rt-sym? x) "clojure.lang.Symbol"
+     (prog--string?--1 x) "java.lang.String"
+@@ -22521,7 +22522,7 @@
+           (= k 9) "[Ljava.lang.Object;"
+           :else (rt-scat (rt-scat "[L" (rt-seqat (prog-h-arr-classes) 1 (- k 16))) ";"))))
+ (defn prog-h-arr-default [k]
+-  (cond (< k 5) 0 (< k 7) (prog--double--1 0) (= k 7) (rt-char-of-code 0) (= k 8) false :else (rt-nil)))
++  (cond (= k 1) (num-ubyte 0) (< k 5) 0 (< k 7) (prog--double--1 0) (= k 7) (rt-char-of-code 0) (= k 8) false :else (rt-nil)))
+ (defn prog-h-arr-num [v]
+   (if (rt-num? v)
+     v
+--- a/src/vs/interop.vs
++++ b/src/vs/interop.vs
+@@ -67,6 +67,7 @@
+ L.ExceptionInfo J.RuntimeException L.IExceptionInfo
+ J.Number J.Object I.Serializable
+ J.Long J.Number J.Comparable
++J.Byte J.Number J.Comparable
+ J.Double J.Number J.Comparable
+ J.Boolean J.Object I.Serializable,J.Comparable
+ J.String J.Object I.Serializable,J.Comparable,J.CharSequence
+@@ -316,7 +317,9 @@
+     ;; a Long or a Double by the value's CLASS (UP1 A2 slice 2, program-runtime.wat $nkind): 1.0 is a Double, an
+     ;; integral FLOAT64 the emitter's arithmetic boxed a Long
+     (number? x)
+-    (if (= (vs.core/rt-nkind x) 1) "java.lang.Double" "java.lang.Long")
++    (cond (= (vs.core/rt-nkind x) 1) "java.lang.Double"
++          (vs.core/rt-byte? x) "java.lang.Byte"
++          :else "java.lang.Long")
+     (keyword? x) "clojure.lang.Keyword"
+     (symbol? x) "clojure.lang.Symbol"
+     (char? x) "java.lang.Character"
+@@ -555,11 +558,13 @@
+   ([fqcn a b c d e & more] (construct* fqcn (into [a b c d e] more))))
+ 
+ (defn find-method*
+-  "the fn registered for Java method `mname` on `fqcn` or the nearest class it extends or implements, or nil"
++  "the fn registered for Java method `mname` on `fqcn` or the nearest class it extends or implements, or nil. A
++   Byte's are java/lang/Long.vs's, which tells the two apart where Java's answers differ (equals, hashCode, compareTo):
++   a program may hold a Byte (an element of a byte array) and name neither class"
+   [fqcn mname]
+   (loop [cs (linearize fqcn)]
+     (if (empty? cs)
+-      nil
++      (if (= fqcn "java.lang.Byte") (find-method* "java.lang.Long" mname) nil)
+       (let [f (get (get (class-info (first cs)) :methods) mname)]
+         (if (nil? f) (recur (rest cs)) f)))))
+ 
+@@ -593,6 +598,7 @@
+                             (bit-or (+ (* 31 h) cp) 0)))
+                         0
+                         (map int x))
++    (vs.core/rt-byte? x) (+ x 0)                         ; Byte's: its value, an int
+     (and (integer? x) (< -2147483649 x 2147483648)) (if (neg? x) (- -1 x) x)
+     :else (hash x)))
+ 
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -4084,7 +4084,8 @@
+          (wasm/when (wasm/< c 0) (nr_notnum x))
+          (wasm/when (wasm/= c 0)
+            (wasm/set! v (lng_v x))
+-           (wasm/return (wasm/if (wasm/< v 0N) (mk_lng (wasm/- 0N v)) x)))
++           ;; below 128 the Long of its value: x may be a Byte, and Numbers.abs answers a Long
++           (wasm/return (wasm/if (wasm/< v 0N) (mk_lng (wasm/- 0N v)) (wasm/if (wasm/< v 128N) (mk_lng v) x))))
+          (wasm/when (wasm/= c 4) (wasm/return (mk_dbl (wasm/f64-abs (wasm/f64-load x :offset 16)))))
+          (wasm/when (wasm/= c 3) (wasm/return (bd_mc (wasm/if (wasm/= (nsign x) -1) (bd_negate x) x))))   ;; abs(mc)
+          (wasm/if (wasm/= (nsign x) -1) (n_neg x 2) x)))
+@@ -4169,7 +4170,7 @@
+            (wasm/when (wasm/= bits 32) (wasm/set! v (wasm/i64-extend-i32-s (wasm/i32-wrap-i64 v))))
+            (wasm/when (wasm/= bits 16) (wasm/set! v (wasm/shr (wasm/shl v 48N) 48N)))
+            (wasm/when (wasm/= bits 8) (wasm/set! v (wasm/shr (wasm/shl v 56N) 56N)))
+-           (wasm/return (mk_lng v)))
++           (wasm/return (cast_box v bits)))
+          (wasm/set! b x)
+          (wasm/when (wasm/= c 2) (wasm/set! b (rat_quot x 1)))
+          (wasm/when (wasm/= c 3) (wasm/set! b (bd_int x)))
+@@ -4182,7 +4183,7 @@
+            (wasm/when (wasm/bit-or (wasm/< v (wasm/- 0N lim)) (wasm/>= v lim))
+              (wasm/when (wasm/= bits 32) (nr_ovf))
+              (nr_range bits x)))
+-         (mk_lng v)))
++         (cast_box v bits)))
+      ;; Clojure's unchecked casts — java's narrowing: bits 64 long, 32 int, 16 short, 8 byte, 17 char (16 bits, no
+      ;; sign): an integer's low bits (a BIGINT's, a RATIO's, a BIGDEC's integer value's low 64), a Double's truncation
+      ;; saturating at the long range (below a long, at the int range first, as java's Number.byteValue) then its low
+@@ -4206,7 +4207,7 @@
+          (wasm/when (wasm/= bits 16) (wasm/set! v (wasm/shr (wasm/shl v 48N) 48N)))
+          (wasm/when (wasm/= bits 8) (wasm/set! v (wasm/shr (wasm/shl v 56N) 56N)))
+          (wasm/when (wasm/= bits 17) (wasm/return (ch_of_cp (wasm/i32-wrap-i64 (wasm/bit-and v 65535N)))))
+-         (mk_lng v)))
++         (cast_box v bits)))
+      ;; Clojure's double (which 0) / float (1): a number's double — a non-number, a char too, throws — float checks the
+      ;; Float range first ((float 1e300) throws IllegalArgumentException); a Double is itself
+      (wasm/defn- n_dbl [x which]
+@@ -21873,7 +21874,8 @@
+      ;; benignly across threads (two boxes of one value are both that value). 2026-10-11: slen/cca above rejoin the
+      ;; sharing (s4.1 step 5a) — the per-byte fresh box was the P1 #10 site; every byte < 4096 hits the static table.
+      ;; (+32780: the NIL box ($box_nil); +32784: the fn-value memo's,
+-     ;; $fnval; +32788: unused since the intern table became an atom at cell 532, $itab_atom — R23 + V13; +32792 the
++     ;; $fnval; +32788: THE BYTES' table ($byte_box), unused before it since the intern table became an atom at cell 532,
++     ;; $itab_atom — R23 + V13; +32792 the
+      ;; char table's.)
+      ;; THE BOX TABLE IS AN INIT-ONCE CONSTANT TABLE (model-migration P6 "split the box table", census V12; scope §5:
+      ;; "init-once constant tables ... Write-once data is not mutation"). $bc_build makes it WHOLE before its one CAS
+@@ -21886,7 +21888,7 @@
+      ;; thread's binding base +32832) are kernel thread_word.vs's per-thread globals; the words not split out yet start
+      ;; 0, written so by the builder. Every box and char it makes is held for the run (tally_permanent) once its table
+      ;; wins the publish; a racing builder's table, seen by no one, is freed with every block it made. Built under the
+-     ;; quiet tally (L24's run's keeper table: no open scope's log notes it). Cost: 8,323 blocks (~270 KB) made once a
++     ;; quiet tally (L24's run's keeper table: no open scope's log notes it). Cost: 8,579 blocks (~280 KB) made once a
+      ;; process, at its first box — what a long run filled lazily anyway; G2 to measure on the train's pair.
+      ;; CAS-publish (the string_intern_ensure idiom, string.vs): exactly one table is ever published. The plain store this
+      ;; replaced let two workers first-touching together each publish their own table — MEASURED 2026-10-13, the
+@@ -21931,25 +21933,38 @@
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br l2)))
+          (wasm/i32-store t c :offset 32792)
++         ;; THE BYTES: one more INT32 box for each of 0..127, -128..-1, by its low 8 bits ($byte_box)
++         (wasm/set! c (alloc_sized 1024))
++         (wasm/set! i 0)
++         (wasm/block d3
++           (wasm/loop l3
++             (wasm/br-if d3 (wasm/>=u i 256))
++             (wasm/i32-store (wasm/+ c (wasm/shl i 2)) (bc_box (runtime/runtime_box_i32 (wasm/i32-extend8-s i))))
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/br l3)))
++         (wasm/i32-store t c :offset 32788)
+          (wasm/drop (kernel/tally_quiet_end))
+          t))
+      ;; every block table t names, held for the run (keep 1: t won its publish) or freed (keep 0: it lost — no one saw it)
+      (wasm/defn- bc_each {:return :none} [t keep]
+-       (wasm/let [i 0 c 0 b 0]
++       (wasm/let [i 0 c 0 b 0 y 0]
+          (wasm/set! c (wasm/i32-load t :offset 32792))
++         (wasm/set! y (wasm/i32-load t :offset 32788))
+          (wasm/block d
+            (wasm/loop l
+-             (wasm/br-if d (wasm/>=u i 8323))
++             (wasm/br-if d (wasm/>=u i 8579))
+              (wasm/set! b (wasm/if (wasm/<u i 8192) (wasm/i32-load (wasm/+ t (wasm/shl i 2)))
+                             (wasm/if (wasm/= i 8192) (wasm/i32-load t :offset 32768)
+                               (wasm/if (wasm/= i 8193) (wasm/i32-load t :offset 32772)
+                                 (wasm/if (wasm/= i 8194) (wasm/i32-load t :offset 32780)
+-                                  (wasm/i32-load (wasm/+ c (wasm/shl (wasm/- i 8195) 2))))))))
++                                  (wasm/if (wasm/<u i 8323) (wasm/i32-load (wasm/+ c (wasm/shl (wasm/- i 8195) 2)))
++                                    (wasm/i32-load (wasm/+ y (wasm/shl (wasm/- i 8323) 2)))))))))
+              (wasm/if keep (wasm/drop (kernel/tally_permanent b)) (wasm/drop (kernel/free_block_off b)))
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br l)))
+          (wasm/when (wasm/zero? keep)
+            (free_sized c 512)
++           (free_sized y 1024)
+            (free_sized t 32852))))
+      (wasm/defn- bcache []
+        (wasm/let [t 0 w 0]
+@@ -98134,6 +98149,25 @@
+        (wasm/when (lzfam_p x) (wasm/set! x (lzall x)))
+        (wasm/if (acc_is x) (accvec x) x))
+      ;; ── A COLLECTION KEY'S PROBE ── end
++     ;; ── A BYTE ── appended after every function the module had, so no function index moves. A java.lang.Byte is one of 256
++     ;; INT32 boxes of its own, made whole with the box table and held for the run ($bc_build, +32788); a Long of the same
++     ;; value is any other box. So a Byte is an INT32 to every reader — its value, =, hash, a key, arithmetic, a slot's image
++     ;; and the wire read the box as they read any (its CID is INT32's: eve.vs _tier2_span compares the whole of it, so a
++     ;; mark there would give [(byte 5)] another content address than [5]) — and only its ADDRESS says its class. What
++     ;; rebuilds a number from its value (an atom's block, a map's key read back) answers a Long. MEASURED before
++     ;; (2026-12-27): (class (byte -61)) java.lang.Long, (format "%02X" (byte -61)) "FFFFFFFFFFFFFFC3" for the JVM's "C3".
++     ;; Who makes one: the casts to 8 bits, $n_icast and $n_ucast (byte, unchecked-byte, a byte array's elements)
++     (wasm/defn- byte_box [v]
++       (wasm/i32-load (wasm/+ (wasm/i32-load (bcache) :offset 32788) (wasm/shl (wasm/bit-and v 255) 2))))
++     ;; what a cast to bits answers for its value v
++     (wasm/defn- cast_box [v :- :i64 bits :- :i32]
++       (wasm/if (wasm/= bits 8) (byte_box (wasm/i32-wrap-i64 v)) (mk_lng v)))
++     ;; is x a Byte?
++     (wasm/defn rt_bytep {:export "prog:vs.core/rt-byte?"} [x]
++       (wasm/when (wasm/<u x 65536) (wasm/return (box_bool 0)))
++       (wasm/when (wasm/zero? (i32p x)) (wasm/return (box_bool 0)))
++       (box_bool (wasm/= x (byte_box (wasm/i32-load x :offset 16)))))
++     ;; ── A BYTE ── end
+ ))
+      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
+      ;; ── post-string-nth THE INDEX WORD ── end
+--- a/test/vs/byte_class_test.vs
++++ b/test/vs/byte_class_test.vs
+@@ -0,0 +1,66 @@
++(ns byte-class-test
++  "A java.lang.Byte is told from the Long of its value (program_runtime.vs A BYTE: 256 boxes of its own). Every answer
++   here is the JVM's (Clojure 1.12.1, 2026-12-27). Before: (class (byte -61)) java.lang.Long and (format \"%02X\" …)
++   \"FFFFFFFFFFFFFFC3\", for an element of a byte array too, so a hex dump of bytes was wrong.
++   A Byte is a Long again where the value is rebuilt from its number: out of an atom, and a map's key read back."
++  (:require [clojure.test :refer [deftest is testing]]))
++
++(def bs (byte-array [-61 5 127 -128]))
++(defn two-uses [x] (let [y (+ x 1)] [(class x) y (class y) (if (< x 10) (class x) :big)]))
++(defn sum [^bytes a] (loop [i 0 s 0] (if (< i (alength a)) (recur (inc i) (+ s (aget a i))) s)))
++
++(deftest a-byte-from-each-source
++  (doseq [[w b] [["an array" (aget bs 0)] ["the cast" (byte -61)] ["a seq" (first (seq bs))] ["unchecked" (unchecked-byte 195)]]]
++    (testing w
++      (is (= ["C3" "c3" "303" "-61" "-61"] (mapv (fn [f] (format f b)) ["%02X" "%x" "%o" "%d" "%s"])))
++      (is (= [Byte "-61" "-61"] [(class b) (str b) (pr-str b)]))
++      (is (= [true true true true false] [(= b -61) (= -61 b) (== b -61) (= b (byte -61)) (= b -61.0)]))
++      (is (= [false true false] [(.equals b -61) (.equals b (byte -61)) (.equals -61 b)]))
++      (is (= [true -61] [(= (hash b) (hash -61)) (.hashCode b)]))
++      (is (= [:l :b true 1 1 :c] [(get {-61 :l} b) (get {b :b} -61) (contains? #{-61} b) (count (hash-set b -61))
++                                  (count (assoc {-61 1} b 2)) (case b -61 :c :no)]))
++      (is (= [-60 Long 61 Long 3721 195 Long -30 -61/2 0 1]
++             [(+ b 1) (class (+ b 1)) (- b) (class (- b)) (* b b) (bit-and b 0xff) (class (bit-and b 0xff)) (quot b 2)
++              (/ b 2) (compare b -61) (max b 1)]))
++      (is (= [true true true true false true] [(number? b) (integer? b) (int? b) (instance? Byte b) (instance? Long b)
++                                               (instance? Number b)]))
++      (is (= [-61 -61 "-61" 195 -62] [(.byteValue b) (.intValue b) (.toString b) (Byte/toUnsignedInt b) (.compareTo b (byte 1))])))))
++
++(deftest the-class-is-kept-and-lost-where-the-jvm-does
++  (let [b (byte 5) m {:k b}]
++    (is (= [Byte Byte Byte Byte Byte Byte]
++           [(class (nth [b] 0)) (class (:k m)) (class (:k (assoc m :z 1))) (class (nth (list 1 b) 1)) (class ((constantly b)))
++            (class (identity b))]))
++    (is (= [Long Long Long Long Long Long Byte Byte]
++           [(class (abs b)) (class (+ b 0)) (class (* b 1)) (class (quot b 1)) (class (long b)) (class (bit-or b 0))
++            (class (num b)) (class (min b 9))]))
++    (is (= [Byte 6 Long Byte] (two-uses b)))
++    (is (= [Byte 128 Long :big] (two-uses (aget bs 2))))
++    (is (= Long (class 5)))
++    (is (thrown? ClassCastException (cast Long b)))))
++
++(deftest arrays-of-bytes
++  (is (= [-57 Long -57 127 [-128 -61 5 127]] [(sum bs) (class (sum bs)) (reduce + bs) (apply max bs) (vec (sort bs))]))
++  (is (= "68c3a9" (apply str (map (fn [x] (format "%02x" x)) (.getBytes "hé" "UTF-8")))))
++  (is (= [Byte Byte Byte] [(class (aget (byte-array 2) 0)) (class (aget (byte-array 2 7) 1)) (class (first (aclone bs)))]))
++  (let [c (aclone bs)]
++    (aset c 0 (byte 9)) (aset-byte c 1 7)
++    (is (= [Byte Byte [9 7 127 -128]] [(class (aget c 0)) (class (aget c 1)) (vec c)])))
++  (is (= [true true] [(= (vec bs) [-61 5 127 -128]) (= (hash (vec bs)) (hash [-61 5 127 -128]))])))
++
++(deftest the-class-java-lang-byte
++  (is (= [-128 127 Byte -127 Byte "5" 66] [Byte/MIN_VALUE Byte/MAX_VALUE (class Byte/MIN_VALUE) (Byte/parseByte "-7f" 16)
++                                           (class (Byte/decode "0x10")) (Byte/toString (byte 5)) (Byte/compare (byte 5) (byte -61))]))
++  (is (= [Byte Byte] [(class (Byte/valueOf "5")) (class (Byte. (byte 3)))]))
++  (is (thrown? NumberFormatException (Byte/parseByte "128")))
++  (is (= ["    5|5    |00005|+5" "0xc3 C3 0303"]
++         [(format "%5d|%-5d|%05d|%+d" (byte 5) (byte 5) (byte 5) (byte 5)) (format "%#x %X %#o" (byte -61) (byte -61) (byte -61))])))
++
++;; the cast is ValueScript's (docs/semantics.md D5): the low 8 bits, where the JVM throws
++(deftest the-cast-wraps
++  (is (= [-56 44 127] [(byte 200) (byte 300) (byte -129)])))
++
++(defmulti kind class)
++(defmethod kind Byte [_] :byte)
++(defmethod kind Long [_] :long)
++(deftest dispatch-on-the-class (is (= [:byte :long] [(kind (byte 5)) (kind 5)])))
+--- a/vendor/cohost/src/cohost/adapter.cljc
++++ b/vendor/cohost/src/cohost/adapter.cljc
+@@ -237,6 +237,7 @@
+    :bigint?         [['x] "is x an integer of the host's arbitrary-precision type, distinct from its long (clojure.lang.BigInt)?"]
+    :ratio?          [['x] "is x a ratio?"]
+    :decimal?        [['x] "is x a BigDecimal?"]
++   :byte?           [['x] "is x a java.lang.Byte? (default nil: the host's bytes are Longs)"]
+    :indexed?        [['x] "does x take nth in constant time (clojure.lang.Indexed)?"]
+    :counted?        [['x] "does x count in constant time (clojure.lang.Counted)?"]
+    :reversible?     [['x] "does x take rseq (clojure.lang.Reversible)?"]
+@@ -573,6 +574,7 @@
+     :bigint? (fn [_] false)
+     :ratio? (fn [_] false)
+     :decimal? (fn [_] false)
++    :byte? nil
+     :indexed? (fn [x] (vector? x))
+     :counted? (fn [x] (coll? x))
+     :reversible? (fn [x] (vector? x))
+--- a/vendor/cohost/src/cohost/hosts/vs.vs
++++ b/vendor/cohost/src/cohost/hosts/vs.vs
+@@ -430,6 +430,7 @@
+    ;; as its fields' map, and `re-matcher` over it "class class instaparse.gll.Segment cannot be cast to class
+    ;; java.lang.CharSequence", so `instaparse.core/parser` threw it for every grammar
+    :user-type? user-inst?
++   :byte? (fn [x] (vs.core/rt-byte? x))
+    :invoke-member (fn [x nm args absent]
+                     (if (user-member? x nm) (interop/invoke* x nm (vec args)) absent))
+    :shim-members! (fn [m] (reset! shim-members m))
+--- a/vendor/cohost/src/cohost/shim.cljc
++++ b/vendor/cohost/src/cohost/shim.cljc
+@@ -71,6 +71,8 @@
+ (def ^:private h-multifn-op (host/capability :multifn-op))
+ (def ^:private h-delay? (host/capability :delay?))
+ (def ^:private h-decimal? (host/capability :decimal?))
++;; nil where the host has no Byte class of its own: a byte is a Long there
++(def ^:private h-byte? (host/capability :byte?))
+ (def ^:private h-uuid? (host/capability :uuid?))
+ (def ^:private h-reversible? (host/capability :reversible?))
+ (def ^:private h-ratio? (host/capability :ratio?))
+@@ -249,6 +251,7 @@
+     clojure.lang.Namespace [clojure.lang.IReference clojure.lang.IMeta java.lang.Object]
+     java.lang.String [java.lang.CharSequence java.lang.Comparable java.lang.Object]
+     java.lang.Long [java.lang.Number java.lang.Comparable java.lang.Object]
++    java.lang.Byte [java.lang.Number java.lang.Comparable java.lang.Object]
+     java.lang.Double [java.lang.Number java.lang.Comparable java.lang.Object]
+     java.lang.Boolean [java.lang.Comparable java.lang.Object]
+     java.lang.Character [java.lang.Comparable java.lang.Object]
+@@ -535,7 +538,7 @@
+     (h-ratio? x) 'clojure.lang.Ratio
+     (h-decimal? x) 'java.math.BigDecimal
+     (h-bigint? x) 'clojure.lang.BigInt
+-    (integer? x) 'java.lang.Long
++    (integer? x) (if (and h-byte? (h-byte? x)) 'java.lang.Byte 'java.lang.Long)
+     (number? x) 'java.lang.Double
+     (keyword? x) 'clojure.lang.Keyword
+     (symbol? x) 'clojure.lang.Symbol
+@@ -724,7 +727,7 @@
+    'java.lang.Number number?
+    'java.lang.Integer integer?
+    'java.lang.Short integer?
+-   'java.lang.Byte integer?
++   'java.lang.Byte (or h-byte? integer?)
+    'java.lang.Float #(host/host-instance? 'java.lang.Float %)
+    'java.math.BigInteger h-bigint?
+    'java.lang.Iterable #(or (jank-impl? % :seq) (host-record? %) (and (not (cohost-inst? %)) (coll? %)))
+@@ -4353,11 +4356,14 @@
+ 
+ (def -kvreduce (let [rk (host-fn 'reduce-kv (fn [f init coll] (reduce (fn [acc [k v]] (f acc k v)) init coll)))] (fn [coll f init] (rk f init coll))))
+ (def -equiv Util-equiv)
+-(def -equals Util-equals)
++(def -equals (if h-byte?
++               (fn [x y] (and (Util-equals x y) (or (not (number? x)) (= (h-byte? x) (h-byte? y)))))
++               Util-equals))
+ (declare java-hash)
+ (def -hashCode (jstatic 'Object/hashCode
+                         (fn [x] (cond (nil? x) (throw (host/ex* 'java.lang.NullPointerException ""))
+                                       (boolean? x) (if x 1231 1237)
++                                      (and h-byte? (h-byte? x)) (long x)
+                                       (or (string? x) (h-char? x) (integer? x)) (java-hash (if (h-char? x) (str x) x))
+                                       :else (Util-hasheq x)))))
+ (def -hasheq Util-hasheq)
+@@ -4376,7 +4382,7 @@
+                              (h-namespace? x) (str (host/ns-name* x))
+                              (and h-double-str (float? x)) (h-double-str x)
+                              :else (str (nn x)))))
+-(def -compareTo compare)
++(def -compareTo (if h-byte? (fn [x y] (if (and (h-byte? x) (h-byte? y)) (- x y) (compare x y))) compare))
+ (def -isEmpty (fn [x] (if (host/mlist? x) (empty? @(:state x))
+                          #?(:jank (if (cohost-inst? x) (not (seq x)) (empty? x))
+                             :default (empty? x)))))
+@@ -5147,6 +5153,7 @@
+                                  (throw (wrong)))
+                            ("o" "x") (if (integer? arg)
+                                        (let [radix (if (= lc "o") 8 16)
++                                             arg (if (and h-byte? (neg? arg) (h-byte? arg)) (+ arg 256) arg)
+                                              big-neg? (and (neg? arg) (h-bigint? arg))
+                                              mag (cond big-neg? (radix-str (- arg) radix)
+                                                        (neg? arg) (if (= radix 8) (Long-toOctalString arg) (Long-toHexString arg))

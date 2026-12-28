@@ -1,0 +1,2 @@
+(println (mapv (fn [[a b]] (hash-combine a b)) [[1 "a"] [0 "a"] [3 "é"] [5 :k] [17 :kw] [5 7] [5 nil] [5 'x/y]]))
+(println (.hashCode :k) (.hashCode :kw) (.hashCode 'x/y))

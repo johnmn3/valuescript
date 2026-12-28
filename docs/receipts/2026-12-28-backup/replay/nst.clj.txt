@@ -1,0 +1,2 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj") (require 'clojure.test)
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/test/vs/ns_name_test.vs") (shutdown-agents)

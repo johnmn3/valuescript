@@ -1,0 +1,6 @@
+import sys
+W='/dev/shm/rx/rep/'; ops=[('inst',b'eve.vsrb'),('inst',b'types.vsrb'),('inst',b'marks.vsrb')]
+def probe(k): return [('eval',b'(ns qq.zz)'),('eval',b'(defn z%d [s] (-> s (assoc :a 1) (dissoc :b)))'%k)]
+ops+=probe(99)
+for k in range(15): ops+=[('load',b'facts-%d.src'%k)]+probe(k)
+open(W+sys.argv[1],'wb').write(b''.join(b'%s %d %d\n%s'%(op.encode(),n+1,len(p),p) for n,(op,p) in enumerate(ops)))

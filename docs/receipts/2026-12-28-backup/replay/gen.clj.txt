@@ -1,0 +1,10 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str])
+(let [[w loaded out] *command-line-args*
+      rd (fn [f] (shim/src f))
+      ls (map #(subs % (inc (.indexOf % " "))) (remove #{""} (str/split-lines (rd loaded))))
+      steps (into [[:inst "eve.vsrb"] [:inst "types.vsrb"]] (map (fn [l] [:file l (vs.toolchain.session/ns-form (vs.toolchain.session/split-forms (rd (str w "/" l)))) l]) ls))
+      {:keys [stream reqs]} (vs.toolchain.session/run-requests steps)]
+  (with-open [o (java.io.FileOutputStream. out)] (.write o (.getBytes (str stream) "ISO-8859-1")))
+  (println "steps" (count steps) "requests" (count reqs) "bytes" (count stream)))
+(shutdown-agents)

@@ -1,0 +1,1 @@
+cd /dev/shm/g2x/c; for f in s-new/eve.vsrb $1; do echo "$f raw $(stat -c %s $f) gzip9 $(gzip -9 -c $f | wc -c) xz6 $(xz -6 -T1 -c $f | wc -c)"; done

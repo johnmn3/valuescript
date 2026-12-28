@@ -1,0 +1,44 @@
+# split for K sessions with ONE hand-over: session 1 does A, then takes the others' records, then the rest. Files needed by two groups are compiled by both.
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/c/split.py').read().split("for K in (1,2,3,4,8)")[0].replace('print(','(lambda *a:None)('))
+import random,json
+cl=[]
+for i in range(n):
+    c={i}
+    for x in dep[i]: c|=cl[x]
+    cl.append(c)
+c=lambda S:sum(F[i][2] for i in S)
+H=float(sys.argv[4]); best={}
+def cost(own,K):   # own[i] = group 1..K-1 (helpers), 0 = session 1 (its files before the hand-over are those needing no helper-only file)
+    G=[set() for _ in range(K)]
+    for i in range(n):
+        if own[i]: G[own[i]]|=cl[i]
+    help_=set().union(*G[1:])
+    A=[i for i in range(n) if i not in help_]
+    pre=set()
+    for i in A:
+        if all(x in pre for x in dep[i]) : pre.add(i)
+    # session 1 may also compile a small shared file itself
+    need=set()
+    for i in A:
+        m=cl[i]-pre-{i}
+        if m and c(m)<1.0 and all(x in cl[i] for x in m): need|=m
+    pre2=set(pre)
+    for i in range(n):
+        if (i in need or i in A) and all(x in pre2 for x in dep[i]): pre2.add(i)
+    post=set(A)-pre2
+    t=max(c(pre2),max(c(g) for g in G[1:])+H)+c(post)
+    global last; last=(sorted(pre2),[sorted(g) for g in G[1:]],sorted(post))
+    return t,c(pre2),[round(c(g),1) for g in G[1:]],c(post)
+for K in (2,4):
+    random.seed(1); own=[0]*n; b=cost(own,K); 
+    for r in range(12):
+        cur=[random.randrange(K) if random.random()<.3 else 0 for _ in range(n)]; cb=cost(cur,K); T=3.0
+        for s in range(5000):
+            j=random.randrange(n); o=cur[j]; cur[j]=random.randrange(K); x=cost(cur,K)
+            if x[0]<=cb[0] or random.random()<2.718**((cb[0]-x[0])/T): cb=x
+            else: cur[j]=o
+            T=max(.02,T*.999)
+            if cb[0]<b[0]: b=cb; own=cur[:]
+    sys.stdout.write('%d sessions: files %.1f s (before hand-over %.1f, helpers %s, after %.1f); with start 12.3, dump 2.5: %.1f\n'%(K,b[0],b[1],b[2],b[3],b[0]+14.8))
+    cost(own,K); nm=lambda S:[F[i][0] for i in S]
+    json.dump({'pre':nm(last[0]),'help':[nm(g) for g in last[1]],'post':nm(last[2])},open('/dev/shm/g2x/ho/groups%d.json'%K,'w'))

@@ -1,0 +1,32 @@
+(ns probe)
+(defn cls [e] (loop [e e] (if (and (instance? java.util.concurrent.ExecutionException e) (.getCause e)) (recur (.getCause e)) (last (re-find #"([A-Za-z]+)$" (.getName (class e)))))))
+(defmacro t [n e] `(println ~n (try (pr-str ~e) (catch Throwable x# (str "THROW " (cls x#))))))
+(def kinds [["promise" (promise)] ["delivered" (deliver (promise) 1)] ["future" (let [f (future 2)] @f f)] ["delay" (delay 3)] ["forced" (let [d (delay 4)] @d d)]
+            ["lazy" (map inc [1 2])] ["atom" (atom 5)] ["ref" (ref 6)] ["agent" (agent 7)] ["var" #'cls] ["volatile" (volatile! 8)] ["reduced" (reduced 9)] ["fn" inc] ["map" {:a 1}]])
+(doseq [[n x] kinds]
+  (println n "IDeref" (instance? clojure.lang.IDeref x) "IBlockingDeref" (instance? clojure.lang.IBlockingDeref x) "IPending" (instance? clojure.lang.IPending x)
+           "IFn" (instance? clojure.lang.IFn x) "Fn" (instance? clojure.lang.Fn x) "fn?" (fn? x) "ifn?" (ifn? x) "Future" (instance? java.util.concurrent.Future x) "future?" (future? x) "delay?" (delay? x)))
+(doseq [[n x] kinds]
+  (t (str n " realized?") (realized? x)))
+(doseq [[n x] kinds :when (not (#{"promise" "var"} n))]
+  (t (str n " deref") (deref x)))
+(doseq [[n x] kinds :when (not (#{"var"} n))]
+  (t (str n " deref-timed") (deref x 20 :late)))
+(t "let" (let [p (promise)] (deliver p 1) @p))
+(t "deliver twice" (let [p (promise)] [(identical? p (deliver p 1)) (deliver p 2) @p]))
+(t "deliver nil" (let [p (promise)] (deliver p nil) [@p (realized? p) (deref p 10 :late)]))
+(t "call" (let [p (promise)] [(identical? p (p 3)) (p 4) @p (realized? p)]))
+(t "timed" (let [p (promise)] [(realized? p) (deref p 20 :late) (do (deliver p :v) (deref p 20 :late)) (realized? p)]))
+(t "zero" (let [p (promise)] (deref p 0 :late)))
+(t "thread" (let [p (promise) f (future (Thread/sleep 30) (deliver p :from))] [(deref p 5000 :late) (do @f @p)]))
+(t "thread blocks" (let [p (promise)] (future (Thread/sleep 30) (deliver p :b)) @p))
+(t "reader thread" (let [p (promise) f (future @p)] (deliver p 5) @f))
+(t "future timed" (let [p (promise) f (future @p)] [(deref f 20 :late) (realized? f) (do (deliver p 6) (deref f 5000 :late)) (realized? f)]))
+(t "future error" @(future (throw (IllegalStateException. "x"))))
+(t "map promises" (let [ps (mapv (fn [_] (promise)) (range 3))] (doseq [[i p] (map-indexed vector ps)] (deliver p i)) (mapv deref ps)))
+(t "deliver to number" (deliver 5 1))
+(t "deref 1" (deref 1))
+(t "deref nil" (deref nil))
+(t "arity 0" ((promise)))
+(t "arity 2" ((promise) 1 2))
+(shutdown-agents)

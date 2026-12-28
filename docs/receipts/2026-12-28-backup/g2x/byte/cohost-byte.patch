@@ -1,0 +1,88 @@
+--- a/src/cohost/shim.cljc
++++ b/src/cohost/shim.cljc
+@@ -71,6 +71,8 @@
+ (def ^:private h-multifn-op (host/capability :multifn-op))
+ (def ^:private h-delay? (host/capability :delay?))
+ (def ^:private h-decimal? (host/capability :decimal?))
++;; nil where the host has no Byte class of its own: a byte is a Long there
++(def ^:private h-byte? (host/capability :byte?))
+ (def ^:private h-uuid? (host/capability :uuid?))
+ (def ^:private h-reversible? (host/capability :reversible?))
+ (def ^:private h-ratio? (host/capability :ratio?))
+@@ -249,6 +251,7 @@
+     clojure.lang.Namespace [clojure.lang.IReference clojure.lang.IMeta java.lang.Object]
+     java.lang.String [java.lang.CharSequence java.lang.Comparable java.lang.Object]
+     java.lang.Long [java.lang.Number java.lang.Comparable java.lang.Object]
++    java.lang.Byte [java.lang.Number java.lang.Comparable java.lang.Object]
+     java.lang.Double [java.lang.Number java.lang.Comparable java.lang.Object]
+     java.lang.Boolean [java.lang.Comparable java.lang.Object]
+     java.lang.Character [java.lang.Comparable java.lang.Object]
+@@ -535,7 +538,7 @@
+     (h-ratio? x) 'clojure.lang.Ratio
+     (h-decimal? x) 'java.math.BigDecimal
+     (h-bigint? x) 'clojure.lang.BigInt
+-    (integer? x) 'java.lang.Long
++    (integer? x) (if (and h-byte? (h-byte? x)) 'java.lang.Byte 'java.lang.Long)
+     (number? x) 'java.lang.Double
+     (keyword? x) 'clojure.lang.Keyword
+     (symbol? x) 'clojure.lang.Symbol
+@@ -724,7 +727,7 @@
+    'java.lang.Number number?
+    'java.lang.Integer integer?
+    'java.lang.Short integer?
+-   'java.lang.Byte integer?
++   'java.lang.Byte (or h-byte? integer?)
+    'java.lang.Float #(host/host-instance? 'java.lang.Float %)
+    'java.math.BigInteger h-bigint?
+    'java.lang.Iterable #(or (jank-impl? % :seq) (host-record? %) (and (not (cohost-inst? %)) (coll? %)))
+@@ -4353,11 +4356,14 @@
+ 
+ (def -kvreduce (let [rk (host-fn 'reduce-kv (fn [f init coll] (reduce (fn [acc [k v]] (f acc k v)) init coll)))] (fn [coll f init] (rk f init coll))))
+ (def -equiv Util-equiv)
+-(def -equals Util-equals)
++(def -equals (if h-byte?
++               (fn [x y] (and (Util-equals x y) (or (not (number? x)) (= (h-byte? x) (h-byte? y)))))
++               Util-equals))
+ (declare java-hash)
+ (def -hashCode (jstatic 'Object/hashCode
+                         (fn [x] (cond (nil? x) (throw (host/ex* 'java.lang.NullPointerException ""))
+                                       (boolean? x) (if x 1231 1237)
++                                      (and h-byte? (h-byte? x)) (long x)
+                                       (or (string? x) (h-char? x) (integer? x)) (java-hash (if (h-char? x) (str x) x))
+                                       :else (Util-hasheq x)))))
+ (def -hasheq Util-hasheq)
+@@ -4376,7 +4382,7 @@
+                              (h-namespace? x) (str (host/ns-name* x))
+                              (and h-double-str (float? x)) (h-double-str x)
+                              :else (str (nn x)))))
+-(def -compareTo compare)
++(def -compareTo (if h-byte? (fn [x y] (if (and (h-byte? x) (h-byte? y)) (- x y) (compare x y))) compare))
+ (def -isEmpty (fn [x] (if (host/mlist? x) (empty? @(:state x))
+                          #?(:jank (if (cohost-inst? x) (not (seq x)) (empty? x))
+                             :default (empty? x)))))
+@@ -5147,6 +5153,7 @@
+                                  (throw (wrong)))
+                            ("o" "x") (if (integer? arg)
+                                        (let [radix (if (= lc "o") 8 16)
++                                             arg (if (and h-byte? (neg? arg) (h-byte? arg)) (+ arg 256) arg)
+                                              big-neg? (and (neg? arg) (h-bigint? arg))
+                                              mag (cond big-neg? (radix-str (- arg) radix)
+                                                        (neg? arg) (if (= radix 8) (Long-toOctalString arg) (Long-toHexString arg))
+--- a/src/cohost/adapter.cljc
++++ b/src/cohost/adapter.cljc
+@@ -237,6 +237,7 @@
+    :bigint?         [['x] "is x an integer of the host's arbitrary-precision type, distinct from its long (clojure.lang.BigInt)?"]
+    :ratio?          [['x] "is x a ratio?"]
+    :decimal?        [['x] "is x a BigDecimal?"]
++   :byte?           [['x] "is x a java.lang.Byte? (default nil: the host's bytes are Longs)"]
+    :indexed?        [['x] "does x take nth in constant time (clojure.lang.Indexed)?"]
+    :counted?        [['x] "does x count in constant time (clojure.lang.Counted)?"]
+    :reversible?     [['x] "does x take rseq (clojure.lang.Reversible)?"]
+@@ -573,6 +574,7 @@
+     :bigint? (fn [_] false)
+     :ratio? (fn [_] false)
+     :decimal? (fn [_] false)
++    :byte? nil
+     :indexed? (fn [x] (vector? x))
+     :counted? (fn [x] (coll? x))
+     :reversible? (fn [x] (vector? x))

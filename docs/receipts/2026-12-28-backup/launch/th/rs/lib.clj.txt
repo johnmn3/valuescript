@@ -1,0 +1,3 @@
+(ns lib)
+(defn own [x] (* 2 x))
+(def val1 5)

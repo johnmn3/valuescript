@@ -1,0 +1,23 @@
+import json,re
+sp=json.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/par/split.json'))
+F={};cur=None
+for l in open('need.txt',encoding='latin1'):
+    p=l.split()
+    if p[:1]==['FILE']: cur=p[2]; F[cur]=dict(i=int(p[1]),run={},fact={},clo={})
+    elif p and p[0] in('run','fact','clo') and cur: F[cur][p[0]][int(p[1])]=set(map(int,p[2:]))
+rows=[]
+for k,x in F.items():
+    r=[v for s,v in sp.items() if k[3:].endswith(s.lstrip('%')) or k.endswith(s)]
+    if not r: continue
+    r=r[0]; er=len(x['run'].get(0,())); lr=sum(len(v) for p,v in x['run'].items() if p); lf=sum(len(v) for p,v in x['fact'].items() if p); ef=len(x['fact'].get(0,()))
+    rows.append((er,lr,ef,lf,r['inst'],r['facts'],r['load'],k[-34:]))
+def ls(X,y):   # normal equations, tiny
+    n=len(X[0]); A=[[sum(a[i]*a[j] for a in X) for j in range(n)]+[sum(a[i]*b for a,b in zip(X,y))] for i in range(n)]
+    for i in range(n):
+        p=max(range(i,n),key=lambda r:abs(A[r][i])); A[i],A[p]=A[p],A[i]
+        for r in range(n):
+            if r!=i: f=A[r][i]/A[i][i]; A[r]=[a-f*b for a,b in zip(A[r],A[i])]
+    return [A[i][n]/A[i][i] for i in range(n)]
+c=ls([(1,a[0],a[1]) for a in rows],[a[4] for a in rows]); print(len(rows),'install = %.2f + %.5f*eveRun + %.5f*libRun'%tuple(c))
+c2=ls([(1,a[3]) for a in rows],[a[5] for a in rows]); print('facts = %.2f + %.5f*libFacts'%tuple(c2))
+for a in sorted(rows,key=lambda a:-a[4])[:14]+sorted(rows,key=lambda a:-a[3])[:8]: print(a, 'pred inst %.1f facts %.1f'%(c[0]+c[1]*a[0]+c[2]*a[1],c2[0]+c2[1]*a[3]))

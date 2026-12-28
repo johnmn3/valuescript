@@ -1,0 +1,226 @@
+diff -Nru old/src/vs/kernel/wasm/boot.vs new/src/vs/kernel/wasm/boot.vs
+--- old/src/vs/kernel/wasm/boot.vs	2026-12-28 04:54:32.078978843 +0000
++++ new/src/vs/kernel/wasm/boot.vs	2026-12-28 04:54:32.179260994 +0000
+@@ -9088,9 +9088,16 @@
+                  ;; emitted in the loader's flavor holds ($lk_note) — as the MARKED leaf a link-flavored record carries for
+                  ;; it: the emitter's mark (0x02 a keyword, 0x04 a char; one ULEB byte), then the block's text
+                  (wasm/if (wasm/= (wasm/i32-load v) 2610732338)
+-                   (wasm/do
+-                     (o_u L (wasm/i32-load v :offset 16))
+-                     (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16)))
++                   ;; … a string literal whose first byte is 1-4, its escape stripped for the code that runs here (its index
++                   ;; word TXT1 or TXTE, program_runtime.vs): the escape 0x03 written again
++                   (wasm/if (wasm/bit-or (wasm/= (wasm/i32-load v :offset 20) 1415050245) (wasm/= (wasm/i32-load v :offset 20) 1415050249))
++                     (wasm/do
++                       (o_u L (wasm/+ (wasm/i32-load v :offset 16) 1))
++                       (o_u L 3)
++                       (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16)))
++                     (wasm/do
++                       (o_u L (wasm/i32-load v :offset 16))
++                       (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16))))
+                    (wasm/do
+                      (o_u L (wasm/+ (wasm/i32-load v :offset 16) 1))
+                      (o_u L (wasm/select 2 4 (wasm/= (wasm/i32-load v) 1802988646)))
+@@ -18393,10 +18400,11 @@
+                    ;; under THE MACROS POSTURE the installed records are RUN (the `inst` op, ses_exec), so a keyword or char
+                    ;; literal's marked leaf (0x02 / 0x04, jit_wasm.vs -w1istr) is the canonical block a linked `_start` makes of
+                    ;; it (leg!intern) — the record's code needs the value; `dump` writes the block back as the same marked leaf
+-                   ;; ($lk_note's 'kwlf' / 'chlf'). Every other leaf (a name, a string, 0x03's escaped string) as it stands
++                   ;; ($lk_note's 'kwlf' / 'chlf'). An escaped string's (0x03) is its text, marked so that `dump` escapes it
++                   ;; again (TXT1 / TXTE). Every other leaf (a name, a string) as it stands
+                    (wasm/set! lf 0)
+                    (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load ss :offset 1504) 0) (wasm/>u ll 1))
+-                     (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load8-u lp) 2) (wasm/= (wasm/i32-load8-u lp) 4))
++                     (wasm/when (wasm/<=u (wasm/- (wasm/i32-load8-u lp) 2) 2)
+                        (wasm/set! lf (program/leg!intern lp ll))))
+                    (wasm/when (wasm/zero? lf) (wasm/set! lf (kernel/string_intern lp ll)))
+                    (wasm/set! nlv (wasm/+ nlv 1))
+diff -Nru old/src/vs/kernel/wasm/program_runtime.vs new/src/vs/kernel/wasm/program_runtime.vs
+--- old/src/vs/kernel/wasm/program_runtime.vs	2026-12-28 04:54:32.068086875 +0000
++++ new/src/vs/kernel/wasm/program_runtime.vs	2026-12-28 04:54:32.166936729 +0000
+@@ -30268,10 +30268,13 @@
+              (wasm/set! p (wasm/+ p 1))
+              (wasm/set! n (wasm/- n 1))
+              ;; B1 round 3: text led by 0x01 is a fresh TXT1 leaf ($leaf_of_buf marks it) — the intern table holds that
+-             ;; text's symbol
+-             (wasm/when (wasm/= (wasm/i32-load8-u p) 1)
+-               (wasm/set! r (leaf_of_buf p n))
++             ;; text's symbol. Text led by 2, 3 or 4 is a fresh leaf too, marked TXTE ($lit_txte): the intern table may
++             ;; hold the same bytes as a keyword's or a char's marked leaf. Both are held for the run, as the interned
++             ;; leaf of any other literal is
++             (wasm/when (wasm/<=u (wasm/- (wasm/i32-load8-u p) 1) 3)
++               (wasm/set! r (wasm/if (wasm/= (wasm/i32-load8-u p) 1) (leaf_of_buf p n) (lit_txte p n)))
+                (wasm/when (wasm/<= r 0) (wasm/unreachable))
++               (wasm/when (wasm/<=u (wasm/+ n 24) 983040) (wasm/drop (kernel/tally_permanent r)))
+                (wasm/return r))))
+          (wasm/set! r (pg_string_intern p n))
+          (wasm/when (wasm/<= r 0) (wasm/unreachable))
+@@ -98134,6 +98137,22 @@
+        (wasm/when (lzfam_p x) (wasm/set! x (lzall x)))
+        (wasm/if (acc_is x) (accvec x) x))
+      ;; ── A COLLECTION KEY'S PROBE ── end
++     ;; ── TXTE, THE MARK OF A LITERAL LED BY BYTE 2, 3 OR 4 ── appended after every function the module had, so no function
++     ;; index moves. The emitter's literals are told apart by their first byte: 2 a keyword's, 4 a char's, 3 a string's
++     ;; escape ($lit_mark). $leg!intern strips the escape for the code that runs here; boot.vs's stream writer then has to
++     ;; put it back, or the next load reads the string as a keyword or a char. TXTE (0x54585409 = 1415050249) in the
++     ;; leaf's index word @+20 says so: = 1 mod 4 and > 1, as TXT1 is, so every reader of the word walks the bytes; outside
++     ;; every seal and CID; read by the writer alone, so `=`, hash and a map's key are the text's. MEASURED before
++     ;; (2026-12-27): `(def s "\u0002l")` read back from its kept record as the keyword's bytes, the escape gone.
++     ;; [p, p+n) as a fresh leaf with the mark, every field written
++     (wasm/defn- lit_txte [p n]
++       (wasm/let [r 0]
++         (wasm/set! r (leaf_new n))
++         (wasm/when (wasm/<= r 0) (wasm/return r))
++         (wasm/memory-copy (wasm/+ r 24) p n)
++         (wasm/i32-store r 1415050249 :offset 20)
++         r))
++     ;; ── TXTE ── end
+ ))
+      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
+      ;; ── post-string-nth THE INDEX WORD ── end
+diff -Nru old/src/vs/wasm/backend.vs new/src/vs/wasm/backend.vs
+--- old/src/vs/wasm/backend.vs	2026-12-28 04:54:32.059511949 +0000
++++ new/src/vs/wasm/backend.vs	2026-12-28 04:54:32.095881636 +0000
+@@ -3319,10 +3319,15 @@
+       acc)))
+ 
+ (defn- sym-bytes
+-  "the isSym byte test over the operand form off: (len@+16 > 1) & (byte0@+24 == 0x01)"
++  "the isSym byte test over the operand form off: (len@+16 > 1) & (byte0@+24 == 0x01) & (word@+20 != TXT1): text led by
++   byte 1 is no symbol (program_runtime.vs $txt1p; jit_wasm.vs's three tests are the same). The one place this backend
++   asks it. MEASURED before (2026-12-27, a pair with 745 functions holding a byte-1 test and none the mark): the compiler
++   read the string literal \"\\u0001l\" as the symbol l"
+   [off]
+-  (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/> (cu/dsl-list4 'wasm/i32-load off :offset 16) 1)
+-        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load8-u off :offset 24) 1)))
++  (cu/dsl-list3 'wasm/bit-and
++        (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/> (cu/dsl-list4 'wasm/i32-load off :offset 16) 1)
++              (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load8-u off :offset 24) 1))
++        (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load off :offset 20) 1415050245)))
+ 
+ (defn- guarded-pred
+   "the scalar predicates' shared shape over the operand form off: an out-of-slab HANDLE -> 0, else the in-slab body,
+@@ -3351,10 +3356,8 @@
+   (let [off (d-host-operand cx operand env)]
+     (guarded-pred cx off
+                   (cu/dsl-list3 'wasm/bit-or (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) 1801812343)
+-                        (cu/dsl-list3 'wasm/bit-and
+-                              (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) -1684234958)
+-                                    (cu/dsl-list3 'wasm/> (cu/dsl-list4 'wasm/i32-load off :offset 16) 1))
+-                              (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load8-u off :offset 24) 1))))))
++                        (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) -1684234958)
++                              (sym-bytes off))))))
+ 
+ (defn d-emit-stringlit-pred
+   "w5-emit-stringlit-pred: (tk==STRING) & !isSym-bytes, HANDLE-guarded, boxed -> [form mt]"
+@@ -3493,10 +3496,8 @@
+             (cu/pair (call-fi cx (pred-box-fi cx)
+                       (cu/dsl-list1 (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u off (slab-end))
+                              0
+-                             (cu/dsl-list3 'wasm/bit-and
+-                                   (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) -1684234958)
+-                                         (cu/dsl-list3 'wasm/> (cu/dsl-list4 'wasm/i32-load off :offset 16) 1))
+-                                   (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load8-u off :offset 24) 1))))) host-type))
++                             (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) -1684234958)
++                                   (sym-bytes off))))) host-type))
+         (and (= argc 1) (= name "nil?") (jw/uni-flag mb) (jw/boolbox-abi mb) (>= (jw/numbox-scratch mb) 0))
+           (d-emit-nilnot-pred cx (jw/call-arg node 0) env true)
+         (and (= argc 1) (= name "quote-nilish?") (or (jw/host-call-abi mb) (jw/uni-flag mb)))
+diff -Nru old/test/vs/b1_text_u0001_test.vs new/test/vs/b1_text_u0001_test.vs
+--- old/test/vs/b1_text_u0001_test.vs	2026-12-28 04:55:23.400700177 +0000
++++ new/test/vs/b1_text_u0001_test.vs	2026-12-28 04:55:23.415184802 +0000
+@@ -43,7 +43,7 @@
+   (is (= x1 (subs y1 0 6)))
+   (is (= 13 (count (cs/join "\n" [x1 x1]))))
+   (is (= 13 (count (apply str [x1 "a" x1]))))
+-  (is (= 5 (count (str (char 1) "va-x"))))   ;; a "\u0001…" LITERAL walls the compile today (the reader reads a symbol)
++  (is (= 5 (count (str (char 1) "va-x"))))   ;; the same as a literal: string_literal_lead_byte_test.vs
+   (is (= 5 (count (with-out-str (print (str (char 1) "va-x"))))))
+   (is (= -96 (compare (str (char 1) "va") "a"))))
+ 
+diff -Nru old/test/vs/string_literal_lead_byte_test.vs new/test/vs/string_literal_lead_byte_test.vs
+--- old/test/vs/string_literal_lead_byte_test.vs	1970-01-01 00:00:00.000000000 +0000
++++ new/test/vs/string_literal_lead_byte_test.vs	2026-12-28 04:55:23.403226794 +0000
+@@ -0,0 +1,82 @@
++;; vs-test-timeout: 300
++(ns string-literal-lead-byte-test
++  "A string literal whose first character is U+0001 to U+0004 is that string wherever it stands. The compiler tells a
++   symbol, a keyword, a char and an escaped string apart by such a first byte, so a literal beginning with one was read as
++   a symbol (U+0001) or came back from its kept record as a keyword's or a char's bytes (U+0002 to U+0004). Every
++   expected value is Clojure 1.12.0's: this file runs unchanged on the JVM."
++  (:require [clojure.test :refer [deftest is]]))
++
++(defn made
++  "the text \"<c>l\", made while the program runs: no literal"
++  [c]
++  (str (char c) "l"))
++
++(def all-made (mapv made [1 2 3 4]))
++
++(def alone-1 "\u0001l")
++(def alone-2 "\u0002l")
++(def alone-3 "\u0003l")
++(def alone-4 "\u0004l")
++
++(deftest a-literal-alone
++  (is (= all-made [alone-1 alone-2 alone-3 alone-4]))
++  (is (every? string? [alone-1 alone-2 alone-3 alone-4]))
++  (is (not-any? symbol? [alone-1 alone-2 alone-3 alone-4]))
++  (is (not-any? keyword? [alone-1 alone-2 alone-3 alone-4]))
++  (is (not-any? char? [alone-1 alone-2 alone-3 alone-4]))
++  (is (= [2 2 2 2] (mapv count [alone-1 alone-2 alone-3 alone-4])))
++  (is (= [1 2 3 4] (mapv (fn [s] (int (first s))) [alone-1 alone-2 alone-3 alone-4]))))
++
++(def in-vector ["\u0001l" "\u0002l" "\u0003l" "\u0004l"])
++
++(deftest in-a-vector
++  (is (= all-made in-vector))
++  (is (every? string? in-vector)))
++
++(def by-text {"\u0001l" 1 "\u0002l" 2 "\u0003l" 3 "\u0004l" 4})
++
++(deftest as-a-map-key
++  (is (= [1 2 3 4] (mapv by-text all-made)))
++  (is (= 1 (get by-text "\u0001l")))
++  (is (= 4 (get by-text "\u0004l")))
++  (is (= (set all-made) (set (keys by-text))))
++  (is (nil? (get by-text 'l)))
++  (is (nil? (get by-text :l))))
++
++(defn kind [x]
++  (cond (string? x) :string (symbol? x) :symbol (keyword? x) :keyword (char? x) :char :else :other))
++
++(deftest as-an-argument
++  (is (= [:string :string :string :string] [(kind "\u0001l") (kind "\u0002l") (kind "\u0003l") (kind "\u0004l")]))
++  (is (= "\u0001lx" (str "\u0001l" "x")))
++  (is (= 3 (count (str "\u0002l" "x")))))
++
++(deftest quoted
++  (is (= [:string :symbol :keyword :char] (mapv kind '("\u0001l" l :l \l))))
++  (is (= all-made '["\u0001l" "\u0002l" "\u0003l" "\u0004l"])))
++
++(deftest beside-the-symbol-the-keyword-and-the-char
++  (is (not= "\u0001l" 'l))
++  (is (not= "\u0002l" :l))
++  (is (not= "\u0004l" \l))
++  (is (= 'l (symbol "l")))
++  (is (= :l (keyword "l")))
++  (is (= \l (char 108)))
++  (is (= 4 (count (conj #{'l :l \l} "\u0001l")))))
++
++(deftest the-hash-is-the-texts
++  (is (= (mapv hash all-made) (mapv hash in-vector)))
++  (is (= (mapv hash all-made) [(hash "\u0001l") (hash "\u0002l") (hash "\u0003l") (hash "\u0004l")])))
++
++(defn first-definition [] ["\u0001same" "\u0002same" "\u0003same" "\u0004same"])
++(defn second-definition [] ["\u0001same" "\u0002same" "\u0003same" "\u0004same"])
++
++(deftest the-same-literal-in-two-definitions
++  (is (= (first-definition) (second-definition)))
++  (is (= (mapv hash (first-definition)) (mapv hash (second-definition))))
++  (is (= 4 (count (into (set (first-definition)) (second-definition)))))
++  (is (= (first-definition) (mapv (fn [c] (str (char c) "same")) [1 2 3 4]))))
++
++(deftest one-character-alone
++  (is (= (mapv (fn [c] (str (char c))) [1 2 3 4]) ["\u0001" "\u0002" "\u0003" "\u0004"]))
++  (is (every? string? ["\u0001" "\u0002" "\u0003" "\u0004"])))

@@ -1,0 +1,8 @@
+; t.clj <run.vs> : reach_test and main_test's two plan tests over VSA's sources
+(def F "/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/test/vs/")
+(let [s (slurp "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/inc.clj") i (.indexOf s "(println (ct/run-tests")]
+  (load-string (-> (subs s 0 i) (clojure.string/replace "(deftest a-first-launch-is-given\")] (eval (read-string (subs t i)))" "(deftest a-first-launch-is-given\") k (.indexOf t \"(deftest a-plan-asks\")] (alias 'plan 'vs.main.plan) (alias 'rd 'vs.main.read) (eval (read-string (subs t i))) (eval (read-string (subs t k)))"))))
+(println (ct/run-tests 'mt))
+(shim/load-vs (str F "reach_test.vs"))
+(println (ct/run-tests 'reach-test))
+(shutdown-agents)

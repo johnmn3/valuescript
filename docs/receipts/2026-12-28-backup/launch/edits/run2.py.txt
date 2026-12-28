@@ -1,0 +1,32 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/edits/run.py').read().split("ed('main/run.vs',[")[0])
+ed('main/run.vs',[
+('''(defn- names-given
+''','''(defn- taken-whole
+  "the files whose namespaces' names the files loaded take whole, and those the ns forms of these take so: alls, {logical [logical …]}"
+  [alls loaded]
+  (loop [work (vec (mapcat alls loaded)) seen #{}]
+    (if (empty? work)
+      seen
+      (let [l (peek work)] (recur (into (pop work) (when-not (contains? seen l) (alls l))) (conj seen l))))))
+
+(defn- names-given
+'''),
+('''   a declare is a definition, and one after a fact (plan/needs) drops what may be taken in whole of it.
+''','''   a declare is a definition, and one after a fact (plan/needs) drops what may be taken in whole of it. The compiler notes in
+   the same table what the ns form imports and which names are private, and the order the names are written in is the table's.
+'''),
+('''  [rd rec logical n]
+''','''  [rd rec logical nsf n]
+'''),
+('''        dynamic? (fn [x] (some (fn [nm] (let [r (second (at nm))] (and r (<= 0 (records/find-bytes (:raw r) "\\"\\\\x02:dynamic\\"" 0)))))
+                               [(str n "/" x) (records/va-name (str n "/" x))]))
+        names (map (fn [x] (str (when (dynamic? x) "^:dynamic ") x))
+''','''        is? (fn [x k] (some (fn [nm] (let [r (second (at nm))] (and r (<= 0 (records/find-bytes (:raw r) (str "\\"\\\\x02:" k "\\"") 0)))))
+                            [(str n "/" x) (records/va-name (str n "/" x))]))
+        names (map (fn [x] (str (when (is? x "dynamic") "^:dynamic ") (when (is? x "private") "^:private ") x))
+'''),
+('''[[:eval (str "(ns " n ")")] [:eval''','''[[:eval nsf] [:eval'''),
+('''(names-given rd rec l n)''','''(names-given rd rec l (:nsf f) n)'''),
+('''(let [taken (set (mapcat (fn [u] (when (contains? loaded (:logical u)) (:all u))) units))]''','''(let [taken (taken-whole (into {} (map (fn [u] [(:logical u) (:all u)]) units)) loaded)]'''),
+('''(let [taken (set (mapcat (fn [l] (:all (get marks+ l))) loaded))]''','''(let [taken (taken-whole (fn [l] (:all (get marks+ l))) loaded)]'''),
+])

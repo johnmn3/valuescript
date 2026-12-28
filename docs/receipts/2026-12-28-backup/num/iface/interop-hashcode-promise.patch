@@ -1,0 +1,274 @@
+--- a/src/vs/interop.vs
++++ b/src/vs/interop.vs
+@@ -578,23 +578,59 @@
+   [fqcn mname]
+   (-find-method-k (str fqcn "#" mname) fqcn mname))
+ 
++(defn -int32
++  "the low 32 bits of the integer n as a signed int, as Java's int arithmetic wraps"
++  [n]
++  (- (mod (+ n 2147483648) 4294967296) 2147483648))
++
++(declare -java-hash)
++
++(defn -java-hash-in
++  "the hashCode a collection reads of the item x: 0 for nil, its class's registered hashCode, else -java-hash"
++  [x]
++  (if (nil? x)
++    0
++    (let [f (find-method (class-name-of x) "hashCode")]
++      (if (nil? f) (-java-hash x) (f x)))))
++
+ (defn -java-hash
+-  "hashCode as the JDK answers it for a value no class file registers one for: String's s[0]*31^(n-1) + … over UTF-16
+-   code units, Long's for an int-sized integer, Boolean's 1231 / 1237; else ValueScript's hash"
++  "hashCode as the JVM answers it for a value no class file registers one for: String's s[0]*31^(n-1) + … over UTF-16
++   code units, a Long's and a Double's high word ^ low word, Boolean's 1231 / 1237, a
++   Character's code, a Symbol's Util.hashCombine of its
++   name's and its namespace's, a Keyword's its symbol's + 0x9e3779b9, a List's 31-fold, a Map's sum of key ^ value, a
++   Set's sum; else ValueScript's hash. hashCode is not `hash`: MEASURED before (2026-12-25), (.hashCode :a)
++   answered 805734676 and (.hashCode {:a 1}) 555847589, their `hash`; Clojure 1.12.5: 1013910569 and 1013910568"
+   [x]
+   (cond
+     (boolean? x) (if x 1231 1237)                       ; asked first: `string?` answers true for a boolean (class-name-of)
+-    (or (keyword? x) (symbol? x)) (hash x)
++    (keyword? x) (-int32 (+ (-java-hash (symbol (namespace x) (name x))) 2654435769))
++    (symbol? x) (let [h (-java-hash (name x)) n (if (nil? (namespace x)) 0 (-java-hash (namespace x)))]
++                  (bit-xor h (-int32 (+ n 2654435769 (* 64 h) (bit-shift-right h 2)))))
+     (string? x) (reduce (fn [h cp]
+                           (if (> cp 65535)
+                             (let [v (- cp 65536)
+-                                  h (bit-or (+ (* 31 h) (+ 55296 (quot v 1024))) 0)]
+-                              (bit-or (+ (* 31 h) (+ 56320 (rem v 1024))) 0))
+-                            (bit-or (+ (* 31 h) cp) 0)))
++                                  h (-int32 (+ (* 31 h) (+ 55296 (quot v 1024))))]
++                              (-int32 (+ (* 31 h) (+ 56320 (rem v 1024)))))
++                            (-int32 (+ (* 31 h) cp))))
+                         0
+                         (map int x))
+-    (and (integer? x) (< -2147483649 x 2147483648)) (if (neg? x) (- -1 x) x)
+-    :else (hash x)))
++    :else
++    (let [cn (class-name-of x)]
++      (cond
++        (= cn "java.lang.Double") (bit-xor (vs.core/rt-litbits-hi x) (vs.core/rt-litbits-lo x))
++        (= cn "java.lang.Long")
++        (if (< -2147483649 x 2147483648)
++          (if (neg? x) (- -1 x) x)
++          (let [v (long x)] (bit-xor (vs.core/rt-litbits-hi v) (vs.core/rt-litbits-lo v))))
++        (= cn "java.lang.Character") (int x)
++        (or (= cn "clojure.lang.PersistentArrayMap") (= cn "clojure.lang.PersistentHashMap") (= cn "clojure.lang.PersistentTreeMap"))
++        (reduce (fn [h e] (-int32 (+ h (bit-xor (-java-hash-in (first e)) (-java-hash-in (second e)))))) 0 x)
++        (or (= cn "clojure.lang.PersistentHashSet") (= cn "clojure.lang.PersistentTreeSet"))
++        (reduce (fn [h e] (-int32 (+ h (-java-hash-in e)))) 0 x)
++        ;; a vector, a list, a map entry, a seq of the runtime's own (a deftype's class is outside clojure.lang)
++        (and (clojure.string/starts-with? cn "clojure.lang.") (sequential? x))
++        (reduce (fn [h e] (-int32 (+ (* 31 h) (-java-hash-in e)))) 1 x)
++        :else (hash x)))))
+ 
+ (defn -hex
+   "Integer.toHexString of an int"
+--- a/src/java/util/AbstractCollection.vs
++++ b/src/java/util/AbstractCollection.vs
+@@ -44,7 +44,7 @@
+   "Objects.hashCode(x)"
+   [x]
+   (cond (nil? x) 0
+-        :else (let [f (-method x "hashCode")] (if (nil? f) (hash x) (f x)))))
++        :else (let [f (-method x "hashCode")] (if (nil? f) (i/-java-hash x) (f x)))))
+ 
+ (defn -int32 [x] (- (mod (+ x 2147483648) 4294967296) 2147483648))
+ 
+--- a/src/clojure/lang/Util.vs
++++ b/src/clojure/lang/Util.vs
+@@ -29,7 +29,7 @@
+         (number? x) (if (and (integer? x) (not (m/float-box? x)))
+                       (let [[hi lo] (n/split64 x)] (bit-xor hi (m/int32 lo)))
+                       (d/hashCode x))
+-        (keyword? x) (m/hasheq* x)
++        (keyword? x) (m/int32 (+ (java-hash (symbol (namespace x) (name x))) 2654435769))
+         (symbol? x) (m/hash-combine (o/string-hash (name x)) (if (nil? (namespace x)) 0 (o/string-hash (namespace x))))
+         (map? x) (if (some? (get x :vs-type))
+                    (i/invoke x "hashCode")
+--- a/test/vs/pkt_a6a_clojure_lang_test.vs
++++ b/test/vs/pkt_a6a_clojure_lang_test.vs
+@@ -29,7 +29,7 @@
+     (is (= [-2123407586 156247261 460223544 0 1073217536]
+            [(clojure.lang.Util/hasheq :a) (clojure.lang.Util/hasheq [1 2]) (clojure.lang.Util/hasheq #{1 2})
+             (clojure.lang.Util/hasheq nil) (clojure.lang.Util/hasheq 1.5)]))
+-    (is (= [994 -2123407586 -2123407585] [(i/invoke [1 2] "hashCode") (i/invoke :a "hashCode") (i/invoke {:a 1} "hashCode")]))))
++    (is (= [994 1013910569 1013910568] [(i/invoke [1 2] "hashCode") (i/invoke :a "hashCode") (i/invoke {:a 1} "hashCode")]))))
+ 
+ (deftest symbol-and-keyword-statics
+   (is (= [["a" "b"] [nil "b"] ["n" "b"] [nil "c"] ["a" "b/c"]]
+--- /dev/null
++++ b/test/vs/java_hashcode_test.vs
+@@ -0,0 +1,46 @@
++(ns java-hashcode-test
++  "hashCode of Clojure's own values, as Clojure 1.12.5 on the JVM answers it (every expected number was printed there).
++   hashCode is not `hash`: `hash` is ValueScript's own scheme (fin_u15_hash_test.vs holds its values), hashCode the
++   JVM's; the last block holds that `hash` did not move."
++  (:require [clojure.test :refer [deftest is testing]]))
++
++(defn hc [xs] (mapv (fn [x] (.hashCode x)) xs))
++
++(deftest keywords-and-symbols
++  (is (= 1013910569 (.hashCode :a)))
++  (is (= [1013910569 1013910508 1013910665 1013911920 -849763301 385710031]
++         (hc [:a :b :a/b :k/v :héllo (keyword "a💥b")])))
++  (is (= [-1640525200 -1640525104 -1634134448 2026241558] (hc ['a 'a/b 'foo/bar (symbol "a💥b")]))))
++
++(deftest maps
++  (is (= 1013910568 (.hashCode {:a 1})))
++  (is (= [1013910568 0 2027821078 195 1013913422 0 1074145360]
++         (hc [{:a 1} {} {:a 1 :b 2} {"a" -1 "b" 4294967297} {:a {:b [1 :c]}} {nil nil} {:x 1.5 :y true}])))
++  (is (= 1013910568 (.hashCode (sorted-map :a 1)))))
++
++(deftest vectors-lists-sets
++  (is (= [1 30817 30817 1 924547 1026 31 2064955672 -2147482687]
++         (hc [[] [1 2 3] '(1 2 3) () (range 4) (map inc [1 2]) [nil] [:a "b" 'c] [-1 9223372036854775807]])))
++  (is (= [0 3 2027821077 60612 128] (hc [#{} #{1 2} #{:a :b} [[1] #{2} {3 4}] [\a]]))))
++
++;; a java.util collection is no IHashEq, so Clojure's `hash` of it is its hashCode
++(deftest java-util-collections
++  (let [cs [(java.util.ArrayList. [1 :a]) (java.util.HashSet. [:a 2]) (java.util.HashMap. {:a 1}) (java.util.ArrayList.)]]
++    (is (= [1013911561 1013910571 1013910568 1] (hc cs)))
++    (is (= [1013911561 1013910571 1013910568 1] (mapv hash cs)))))
++
++(deftest numbers-strings-booleans
++  (is (= [1 0 0 2147483647 -2147483648 -2147483648 2097153 -2147483648 -2147483648]
++         (hc [1 -1 0 2147483647 2147483648 -2147483649 9007199254740993 9223372036854775807 -9223372036854775808])))
++  (is (= [1073217536 -1074266112 -1507852285 1644339295 1079574528] (hc [1.5 -1.5 0.1 1.0E10 100.0])))
++  (is (= [0 103094734 57838937 1231 1237] (hc ["" "héllo" "a💥b" true false]))))
++
++(deftest java-util-reads-the-same
++  (is (= [1013910569 1013910568 -589489463]
++         [(java.util.Objects/hashCode :a) (java.util.Objects/hashCode {:a 1}) (java.util.Arrays/hashCode (to-array [:a 1 "b"]))]))
++  (is (= -1914599260 (.hashCode (java.util.ArrayList. [:a :b]))))
++  (is (= 1013910568 (.hashCode (java.util.HashMap. {:a 1})))))
++
++(deftest hash-is-untouched
++  (is (= [805734676 -454931345 -1475831036 106371574 555847589 1845751850 -822519274 504630184]
++         (mapv hash [:a :a/b 'a 'a/b {:a 1} [1 2 3] #{1 2} ""]))))
+--- a/src/vs/interop.vs
++++ b/src/vs/interop.vs
+@@ -96,6 +96,8 @@
+ L.Volatile J.Object L.IDeref
+ L.Delay J.Object L.IDeref,L.IPending
+ L.Reduced J.Object L.IDeref
++clojure.core$promise$reify L.AFn L.IObj,L.IDeref,L.IBlockingDeref,L.IPending,L.IFn
++clojure.core$future_call$reify C.FutureTask L.IDeref,L.IBlockingDeref,L.IPending,C.Future
+ L.BigInt J.Number L.IHashEq
+ L.Ratio J.Number J.Comparable,L.IHashEq
+ java.math.BigDecimal J.Number J.Comparable
+@@ -129,6 +131,7 @@
+ L.Sorted - - i
+ L.IPending - - i
+ L.IDeref - - i
++L.IBlockingDeref - - i
+ L.IRef - L.IDeref i
+ L.IReference - L.IMeta i
+ L.IAtom - - i
+@@ -306,6 +309,11 @@
+       (let [t (vs.core/-c2-get3 x :vs-type nil)]
+         (cond
+           (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
++          ;; a core future (vs.core prog-h-vfuture-new: its state in :cell): Clojure's future-call answers a reify of
++          ;; IDeref, IBlockingDeref, IPending and Future; an executor's FutureTask (java/util/concurrent/FutureTask.vs,
++          ;; its state in :state) is no IDeref there or here
++          (and (= t "java.util.concurrent.FutureTask") (not (nil? (vs.core/-c2-get3 x :cell nil))))
++          "clojure.core$future_call$reify"
+           (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
+           (vs.core/rt-array-map? x) "clojure.lang.PersistentArrayMap"  ; insertion-ordered (UP1 finish unit 11)
+           :else "clojure.lang.PersistentHashMap")))
+@@ -340,6 +348,11 @@
+     ;; clojure.java.data's (.addMethod ^clojure.lang.MultiFn to-java dv f) threw "No matching method addMethod found
+     ;; taking 2 args for class clojure.lang.AFunction", and (instance? clojure.lang.MultiFn tm) answered false
+     (vs.core/rt-mfn? x) "clojure.lang.MultiFn"
++    ;; a promise is a fn object whose environment holds its state (vs.core PROMISES): Clojure's is a reify of IDeref,
++    ;; IBlockingDeref, IPending and IFn, no AFunction. MEASURED before (2026-12-25, `vs run`, the default core):
++    ;; (let [p (promise)] (deliver p 1) @p) threw "AFunction cannot be cast to class java.util.concurrent.Future" —
++    ;; cohost.core/deref asks (instance? clojure.lang.IDeref p), which answered false
++    (vs.core/prog-h-promise? x) "clojure.core$promise$reify"
+     (fn? x) "clojure.lang.AFunction"
+     (vs.core/rt-regex? x) "java.util.regex.Pattern"
+     (vs.core/prog-h-ref? x) "clojure.lang.Ref"  ; a ref, an agent: atom blocks of a kind (UP1 C6)
+--- /dev/null
++++ b/test/vs/default_core_promise_test.vs
+@@ -0,0 +1,76 @@
++(ns default-core-promise-test
++  "Promises, futures, delays and the other references, as Clojure 1.12.5 on the JVM answers each form below (printed
++   there 2026-12-25). MEASURED before (2026-12-25, `vs run`): (let [p (promise)] (deliver p 1) @p) threw
++   'AFunction cannot be cast to class java.util.concurrent.Future'."
++  (:require [clojure.test :refer [deftest is testing]]))
++
++(defn refs
++  "one of each, new for each question: a deref forces a delay"
++  []
++  [[:promise (promise)] [:delivered (deliver (promise) 1)] [:future (let [f (future 2)] @f f)] [:delay (delay 3)]
++   [:forced (let [d (delay 4)] @d d)] [:lazy (map inc [1 2])] [:atom (atom 5)] [:ref (ref 6)] [:agent (agent 7)]
++   [:var #'clojure.core/inc] [:volatile (volatile! 8)] [:reduced (reduced 9)] [:fn inc] [:map {:a 1}]])
++
++(defn refusal
++  "f's value, or :cast / :null / :execution / :other for what it throws"
++  [f]
++  (try (f)
++       (catch ClassCastException e :cast)
++       (catch NullPointerException e :null)
++       (catch java.util.concurrent.ExecutionException e :execution)
++       (catch Throwable e :other)))
++
++(defn yes [f] (vec (keep (fn [[k x]] (when (f x) k)) (refs))))
++
++(deftest what-each-one-is
++  (is (= [:promise :delivered :future :delay :forced :atom :ref :agent :var :volatile :reduced]
++         (yes (fn [x] (instance? clojure.lang.IDeref x)))))
++  (is (= [:promise :delivered :future] (yes (fn [x] (instance? clojure.lang.IBlockingDeref x)))))
++  (is (= [:promise :delivered :future :delay :forced :lazy] (yes (fn [x] (instance? clojure.lang.IPending x)))))
++  (is (= [:promise :delivered :ref :var :fn :map] (yes (fn [x] (instance? clojure.lang.IFn x)))))
++  (is (= [:promise :delivered :ref :var :fn :map] (yes ifn?)))
++  (is (= [:fn] (yes (fn [x] (instance? clojure.lang.Fn x)))))
++  (is (= [:fn] (yes fn?)))
++  (is (= [:future] (yes (fn [x] (instance? java.util.concurrent.Future x)))))
++  (is (= [:future] (yes future?)))
++  (is (= [:delay :forced] (yes delay?))))
++
++(deftest realized
++  (is (= [[:promise false] [:delivered true] [:future true] [:delay false] [:forced true] [:lazy false] [:atom :cast]
++          [:ref :cast] [:agent :cast] [:var :cast] [:volatile :cast] [:reduced :cast] [:fn :cast] [:map :cast]]
++         (mapv (fn [[k x]] [k (refusal (fn [] (realized? x)))]) (refs)))))
++
++(deftest deref-of-each
++  (is (= [[:delivered 1] [:future 2] [:delay 3] [:forced 4] [:lazy :cast] [:atom 5] [:ref 6] [:agent 7] [:volatile 8]
++          [:reduced 9] [:fn :cast] [:map :cast]]
++         (mapv (fn [[k x]] [k (refusal (fn [] (deref x)))]) (remove (fn [[k _]] (#{:promise :var} k)) (refs)))))
++  (is (= [:cast :null] [(refusal (fn [] (deref 1))) (refusal (fn [] (deref nil)))])))
++
++(deftest timed-deref-of-each
++  (is (= [[:promise :late] [:delivered 1] [:future 2]]
++         (mapv (fn [[k x]] [k (deref x 20 :late)]) (take 3 (refs)))))
++  (testing "a reference that never blocks has no timed deref: Clojure casts it to a Future"
++    (is (= [[:forced :cast] [:lazy :cast] [:atom :cast] [:ref :cast] [:agent :cast] [:volatile :cast] [:reduced :cast]
++            [:fn :cast] [:map :cast]]
++           (mapv (fn [[k x]] [k (refusal (fn [] (deref x 20 :late)))]) (remove (fn [[k _]] (= :var k)) (drop 4 (refs))))))))
++
++(deftest deliver-and-read
++  (is (= 1 (let [p (promise)] (deliver p 1) @p)))
++  (is (= [true nil 1] (let [p (promise)] [(identical? p (deliver p 1)) (deliver p 2) @p])))
++  (is (= [nil true nil] (let [p (promise)] (deliver p nil) [@p (realized? p) (deref p 10 :late)])))
++  (is (= [true nil 3 true] (let [p (promise)] [(identical? p (p 3)) (p 4) @p (realized? p)])))
++  (is (= [false :late :v true]
++         (let [p (promise)] [(realized? p) (deref p 20 :late) (do (deliver p :v) (deref p 20 :late)) (realized? p)])))
++  (is (= :late (deref (promise) 0 :late)))
++  (is (= [0 1 2] (let [ps (mapv (fn [_] (promise)) (range 3))]
++                   (doseq [[i p] (map-indexed vector ps)] (deliver p i))
++                   (mapv deref ps)))))
++
++(deftest across-threads
++  (is (= [:from :from] (let [p (promise) f (future (Thread/sleep 30) (deliver p :from))] [(deref p 5000 :late) (do @f @p)])))
++  (is (= :b (let [p (promise)] (future (Thread/sleep 30) (deliver p :b)) @p)))
++  (is (= 5 (let [p (promise) f (future @p)] (deliver p 5) @f)))
++  (is (= [:late false 6 true]
++         (let [p (promise) f (future @p)]
++           [(deref f 20 :late) (realized? f) (do (deliver p 6) (deref f 5000 :late)) (realized? f)])))
++  (is (= :execution (refusal (fn [] @(future (throw (IllegalStateException. "x"))))))))

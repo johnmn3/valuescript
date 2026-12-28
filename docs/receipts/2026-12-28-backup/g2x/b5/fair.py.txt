@@ -1,0 +1,20 @@
+# fair.py <aot/.objects dir> <run tree's records> [marks]: which of a program's definitions have their native object in an object cache
+# (their C is keyed by its text and names its record: vsmod_describe_<sha16>)
+import os,re,sys
+have=set(); nobj=0; nrec=0; big=0
+for d,_,fs in os.walk(sys.argv[1]):
+    for f in fs:
+        if not f.endswith('.o'): continue
+        b=open(d+'/'+f,'rb').read(); nobj+=1; m=set(re.findall(rb'vsmod_describe_([0-9a-f]{16})',b))
+        if m: nrec+=1; big+=len(b); have|=m
+want={}; R=sys.argv[2]
+for ns in os.listdir(R):
+    for d in os.listdir(R+'/'+ns):
+        try: s=open(R+'/'+ns+'/'+d+'/record','rb').read()
+        except OSError: continue
+        src=re.search(rb'^source (.*)$',s,re.M); src=src.group(1).decode() if src else '?'
+        for m in re.findall(rb"^module .* sha256:([0-9a-f]{64})",s,re.M): want.setdefault(m[:16],src)
+hit={k:v for k,v in want.items() if k in have}
+import collections
+c=collections.Counter('VS own' if ('%ov%src' in v or '%ov%vendor' in v) else 'program' if '%um%' in v else 'library' for v in hit.values())
+print('objects',nobj,'of records',nrec,big>>20,'MB, definitions in them',len(have),'; digests named by the tree',len(want),'found',len(hit),dict(c))

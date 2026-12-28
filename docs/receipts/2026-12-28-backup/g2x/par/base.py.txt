@@ -1,0 +1,26 @@
+import collections,sys,subprocess,re
+so=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/img/byform4.so').read().split()[-1]
+import os
+if not os.path.exists(so): so=so.replace('/root/.cache/','/dev/shm/rc-um/u/')
+d=open(so,'rb').read(); print(so,len(d))
+secs=[]
+for l in subprocess.run(['readelf','-lW',so],capture_output=True,text=True).stdout.split('\n'):
+    q=l.split()
+    if q and q[0]=='LOAD': print(l); 
+    if q and q[0]=='LOAD' and ' R E ' in l: off,va,sz=int(q[1],16),int(q[2],16),int(q[4],16)
+pcs=collections.Counter()
+for l in open('/dev/shm/g2x/me/bk/S.par'):
+    p=l.split()
+    if p[0]=="27275" and len(p)>5:
+        for x in [y for y in p[2:-3] if y.startswith("7f99e")]: pcs[int(x,16)]+=1
+A=[a for a,_ in pcs.most_common(400)]; print(len(pcs),hex(min(A)),hex(max(A)))
+best=[]
+lo=min(A); 
+for b in range((min(pcs)-sz)&~4095,(max(pcs)+4096)&~4095,4096):   # b = address of va start of text
+    c=0
+    for i,a in enumerate(A[:60]):
+        o=a-b+off-5+0
+        if off<=o<off+sz and d[o]==0xE8: c+=1
+        if i==15 and c<6: break
+    if c>30: best.append((c,hex(b)))
+best.sort(reverse=True); print(best[:3])

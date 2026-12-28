@@ -1,0 +1,1 @@
+PRIO=2 FRONT=$1 HEADT=${3:-} exec /home/user/k6logs/share timeout 200 bash /tmp/claude-0/s/034846819771/scratchpad/g2x/ce/va.sh $2 > /dev/shm/g2x/va-$2.log 2>&1

@@ -1,0 +1,10 @@
+import sys,glob,os; sys.path[:0]=['/home/user/valuescript/toolchain','/tmp/claude-0/s/034846819771/scratchpad/la/s3/rr']; sys.dont_write_bytecode=True
+import records as R; from sites import sites0
+W='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/rw/'; ok=bad=K=0
+for f in open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/list').read().split():
+    p,k,_=sites0(open(f,'rb').read()); j=open(W+os.path.basename(f),'rb').read(); K+=k
+    a=dict(R.sections(p)); b=dict(R.sections(j)); ca=R.code_bodies(a[10]); cb=R.code_bodies(b[10])
+    e=cb[:len(ca)]==ca and len(cb)==len(ca)+k and a.get(2)==b.get(2) and a.get(1)==b.get(1) and a.get(9)==b.get(9)
+    ok+=e; bad+=not e
+    if not e and bad<4: print(os.path.basename(f),k,cb[:len(ca)]==ca,len(cb)-len(ca),a.get(2)==b.get(2),a.get(1)==b.get(1))
+print('same',ok,'different',bad,'sites',K)

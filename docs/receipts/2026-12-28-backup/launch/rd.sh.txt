@@ -1,0 +1,2 @@
+# rd.sh <ns/def dir> …: record differences between the first launch's and wv
+for n in "$@"; do echo "== $n"; diff <(grep -av '^span\|^minter' /dev/shm/rx/rd/records/$n/record) <(grep -av '^span\|^minter' /dev/shm/rx/wv/records/$n/record) | grep -a 'leaf\|inline\|module' | cut -c1-150 | head -${H:-14}; done

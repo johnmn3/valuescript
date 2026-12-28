@@ -1,0 +1,31 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str] '[vs.toolchain.records :as r])
+(def ll (resolve 'vs.main.plan/look-ups-listed)) (def mt (resolve 'vs.main.plan/macro-text)) (def ni (resolve 'vs.main.plan/names-in))
+(def ix-f (resolve 'vs.main.plan/index)) (def stands (resolve 'vs.main.plan/stands)) (def defs-of (resolve 'vs.main.plan/defs-of)) (def askers @(resolve 'vs.main.plan/askers))
+(let [[deps src & fs] *command-line-args*
+      ix (ix-f [["" (str "\n" (rd deps))]])
+      fs (filter #(.isFile ^java.io.File %) (.listFiles (java.io.File. ^String src)))
+      T (mapv (fn [f] [(.getName ^java.io.File f) (rd (.getPath ^java.io.File f))]) fs)
+      nsf (fn [t] (or (first (re-seq #"(?s)\(ns .*?\)\s*\n\s*\n" t)) "(ns x)"))
+      runs (keep (fn [[n t]] (when-let [m (mt t nil)] [n (nsf t) m])) T)
+      T0 T said (ll (map peek runs) (map (fn [[n t]] [(nsf t) t]) T))]
+  (println "said" (:names said) "runs" (map (fn [[_ t]] (subs t 0 (min 60 (count t)))) (:runs said)))
+  (when-not said
+    (doseq [[n _ m] runs] (println n)))
+  (let [names (fn [f t] (try (vec (ni ix f t)) (catch Throwable e (println "names-in threw" (str e)) [])))
+        used (mapcat (fn [[n t]] (names (nsf t) t)) T)
+        deep (concat (mapcat (fn [[n f m]] (names f m)) runs) (:names said) (mapcat (fn [[h t]] (names h t)) (:runs said)))
+        go (fn [label deep used]
+             (let [seeds (into (set (mapcat #(stands ix %) deep)) (filter (fn [m] (some (fn [d] (str/includes? (:flags d) "m")) (defs-of ix m))) (mapcat #(stands ix %) used)))]
+               (println label "deep" (count (set deep)) "used" (count (set used)) "seeds" (count seeds))
+               (loop [work (vec (remove askers seeds)) from {} seen #{} hits 0]
+                 (when (and (seq work) (< hits 8))
+                   (let [n (peek work) work (pop work)]
+                     (if (seen n) (recur work from seen hits)
+                       (let [ns (or (get-in ix [:clo n :names]) (mapcat :code (defs-of ix n))) a (first (filter askers ns))
+                             nx (mapcat (fn [x] (if (get-in ix [:clo x]) [x] (stands ix x))) ns)]
+                         (when a (println "  asks" a "<-" (str/join " <- " (take 12 (take-while some? (iterate from n))))))
+                         (recur (into work nx) (reduce (fn [m x] (if (or (m x) (seen x)) m (assoc m x n))) from nx) (conj seen n) (if a (inc hits) hits)))))))))]
+    (go "ALL" deep used)
+    (let [r ((resolve (quote vs.main.plan/reach)) ix used deep [] (fn [d] true) (boolean said))] (println "reach: run" (count (:run r)) "fact" (count (:fact r)) "clo" (count (:clo r)) "of" (count (:defs ix)) "mix" (contains? (:run r) "clojure.core/mix-collection-hash"))) (go "macros' names only" (concat (mapcat (fn [[n f m]] (names f m)) runs) (:names said)) used)))
+(shutdown-agents)

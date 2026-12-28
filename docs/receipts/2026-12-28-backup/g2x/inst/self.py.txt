@@ -1,0 +1,11 @@
+import sys; from ph import *
+sys.path.insert(0,'../gap'); G=pickle.load(open('../gap/G.pkl','rb'))
+import re
+H={1031:'tl_desc',1032:'tl_col',1036:'tl_col_pg',1041:'tl_dn',1045:'tl_count_word_n',1059:'tl_chunk',1061:'tl_chunk_take',1062:'tl_chunk_give',1065:'tl_push',1076:'tl_freeable',1077:'tl_flushable',1080:'tl_edges',1085:'tl_park',1096:'tl_hold_one',1097:'tl_hold_one_d',1098:'tl_hold_one_dn',1101:'tally_hold',1102:'tl_hold_dv',1105:'tl_hold_dn',1106:'tl_drop_y',1107:'tl_drop_dv',1110:'tl_drop_yd',1127:'tl_flush_round',1129:'tally_flush',1130:'tl_toss_flush_due',1131:'tally_flush_gated',1132:'tl_zp_drain',1133:'tl_flush_run',1134:'tl_forget',1136:'tl_log_note',1137:'tl_lost_free'}
+def fn(n):
+    m=re.match(r'U_(\d+)',n)
+    if m: i=int(m.group(1)); return '%s(%d)'%(H.get(i) or G.get(i) or '?',i)
+    return n
+for a,b in W:
+    I=[i for i,t in enumerate(T) if a<=t<b]; c=collections.Counter(fn(N[i][0]) for i in I); n=len(I)
+    print('---',a,b,n,'samples; the function running'); print('\n'.join('%5.1f %% %s'%(100*v/n,x[:90]) for x,v in c.most_common(28)))

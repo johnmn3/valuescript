@@ -1,0 +1,55 @@
+import re
+p='src/vs/main/run.vs'; s=open(p,encoding='utf8').read()
+i=s.index('            hit (when-not (and core (not unfit?)'); j=s.index('(defn- eval-text\n',i)
+seg=s[i:j]
+# pieces kept as they are
+slab=seg[seg.index('            ;; A PROGRAM NO SESSION HOLDS: one whose'):seg.index('            hv (when (and need?')]
+keep=seg[seg.index('            keep-link! (fn [ldir]'):seg.index('            whole! (fn []')]
+whole='            whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (str rd "/linked-" (whole-key)))))\n'
+a=seg.index('        (let [defs (inc-defs p)\n'); b=seg.index("                  c {:exit rc :log @cerr}",a)
+link=seg[a:b].replace('        (let [defs (inc-defs p)\n','''            ;; THE LINK of the program over the partition p; dump: the harvest's own dump is this program, so no bundle and no
+            ;; second session
+            link! (fn [p dump]
+        (let [defs (inc-defs p)
+''').replace('''            dumped (when (string? hv) hv)   ;; the harvest's own dump is this program: no bundle and no second session
+''','').replace('(not dumped)','(not dump)').replace('(if dumped (b/session-link! cctx dumped src)','(if dump (b/session-link! cctx dump src)')
+assert 'dumped' not in link
+c=seg.index('              (cond\n                ;; the session ran out',b)
+mid=seg[b:c]; cnd=seg[c:].rstrip().rstrip(')')
+link=link+mid+cnd+')))))))))'
+new=slab+keep+whole+link+'''
+            hit (when-not (and core (not unfit?) (not partial?)) (linked (if unfit? (whole-key) (lkey-of p0))))]
+        (or
+         (when hit (launch! (link-of hit)) (run-exec ctx (link-of hit) workers args capture))
+         (when (and p0 (empty? changed)) (start! h0))
+         (let [;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
+               files (when (every? :nsf libs) units)
+               ;; without the ready-made core the dump is what is linked, so every file is loaded
+               loaded (if core changed named)
+               hv (when (and need? files (not unfit?))
+                    (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0)) eve (= loaded named)))
+               dump (when (string? hv) hv)
+               _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
+                   (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\\n"))
+               out? (fs/file? unfit)
+               p (when-not out? (if hv (part) p0))
+               h1 (when (and hv core (not out?)) (held))
+               rest1 (when h1 (changed-files units p h1 (none)))
+               ran (when (and h1 (empty? rest1)) (start! h1))
+               kept (when-not (or out? ran dump) (linked (lkey-of p)))]
+           (when (and core (not out?) (not ran))
+             (when (or h1 (false? hv)) (fs/write-file partial @texts))
+             ;; a refused file is compiled again below, and that compile says what is wrong with it
+             (when-not (false? hv)
+               (b/err! ctx (str "vs: " file " is linked whole: "
+                                (cond (or (seq rest1) partial?) (str "its records do not hold it (" (str/join ", " (take 3 (or (seq rest1) (seq changed)))) ")")
+                                      (fs/file? (str rd "/harvest.unplaced")) (str "a unit of it has no record (" rd "/harvest.unplaced)")
+                                      :else "the ready-made core is not the core it runs on") "\\n"))))
+           (cond out? (whole!)
+                 ran (do (fs/unlink partial) (when dump (fs/rm-rf dump)) ran)
+                 kept (do (launch! (link-of kept)) (run-exec ctx (link-of kept) workers args capture))
+                 :else (link! p dump))))))))
+
+'''
+s=s[:i]+new+s[j:]
+open(p,'w',encoding='utf8').write(s)

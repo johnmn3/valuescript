@@ -1,0 +1,55 @@
+(ns ar)
+(defn call [f n] (try (case n 0 (f) 1 (f 1) 2 (f 1 2) 3 (f 1 2 3) 4 (f 1 2 3 4) 5 (f 1 2 3 4 5) 6 (f 1 2 3 4 5 6) 7 (f 1 2 3 4 5 6 7) 8 (f 1 2 3 4 5 6 7 8)) (catch clojure.lang.ArityException e :arity) (catch Throwable e [:other (str (class e))])))
+(defn f0 [] [])
+(defn f1 [a] [a])
+(defn f2 [a b] [a b])
+(defn f3 [a b c] [a b c])
+(defn f4 [a b c d] [a b c d])
+(defn f5 [a b c d e] [a b c d e])
+(defn f6 [a b c d e f] [a b c d e f])
+(defn f7 [a b c d e f g] [a b c d e f g])
+(defn f8 [a b c d e f g h] [a b c d e f g h])
+(defn m13 ([a] [a]) ([a b c] [a b c]))
+(defn m5r ([a] [a]) ([a b c d e & r] [a b c d e r]))
+(defn r2 [a b & r] [a b r])
+(def fs [["f0" f0]
+ ["fn0" (fn [] [])]
+ ["cap0" (let [x (str "x" 0) y (count x)] (fn [] [x y]))]
+ ["f1" f1]
+ ["fn1" (fn [a] [a])]
+ ["cap1" (let [x (str "x" 1) y (count x)] (fn [a] [x y a]))]
+ ["f2" f2]
+ ["fn2" (fn [a b] [a b])]
+ ["cap2" (let [x (str "x" 2) y (count x)] (fn [a b] [x y a b]))]
+ ["f3" f3]
+ ["fn3" (fn [a b c] [a b c])]
+ ["cap3" (let [x (str "x" 3) y (count x)] (fn [a b c] [x y a b c]))]
+ ["f4" f4]
+ ["fn4" (fn [a b c d] [a b c d])]
+ ["cap4" (let [x (str "x" 4) y (count x)] (fn [a b c d] [x y a b c d]))]
+ ["f5" f5]
+ ["fn5" (fn [a b c d e] [a b c d e])]
+ ["cap5" (let [x (str "x" 5) y (count x)] (fn [a b c d e] [x y a b c d e]))]
+ ["f6" f6]
+ ["fn6" (fn [a b c d e f] [a b c d e f])]
+ ["cap6" (let [x (str "x" 6) y (count x)] (fn [a b c d e f] [x y a b c d e f]))]
+ ["f7" f7]
+ ["fn7" (fn [a b c d e f g] [a b c d e f g])]
+ ["cap7" (let [x (str "x" 7) y (count x)] (fn [a b c d e f g] [x y a b c d e f g]))]
+ ["f8" f8]
+ ["fn8" (fn [a b c d e f g h] [a b c d e f g h])]
+ ["cap8" (let [x (str "x" 8) y (count x)] (fn [a b c d e f g h] [x y a b c d e f g h]))]
+ ["m13" m13]
+ ["m5r" m5r]
+ ["r2" r2]
+ ["var" (var f4)]
+ ["partial" (partial f4 :p)]
+ ["comp" (comp vector f4)]
+ ["str" str]
+ ["assoc" assoc]
+ ["kw" :k]
+ ["map" {1 2}]
+ ["set" #{1}]
+ ["vec" [7 8]]])
+(doseq [[nm f] fs] (println nm (mapv (fn [n] (call f n)) (range 9))))
+(println "apply" (mapv (fn [[nm f]] (mapv (fn [n] (try (apply f (range n)) (catch clojure.lang.ArityException e :arity) (catch Throwable e :other))) (range 9))) fs))

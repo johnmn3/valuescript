@@ -1,0 +1,3 @@
+# nb2.sh <in.wasm> : native object of a module with this lane's vs-aot -> <in>.so beside it holds the path
+source /tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/env; unset VS_AOT_CACHE; s=$SECONDS
+timeout 2400 $A --build $1 > ${1%.wasm}.so.new 2> $1.err; r=$?; mv ${1%.wasm}.so.new ${1%.wasm}.so; echo "native $1 rc $r $((SECONDS-s)) s"; tr '\r' '\n' < $1.err | grep -v still | tail -2 | cut -c1-220; cat ${1%.wasm}.so; df -m / | tail -1

@@ -1,0 +1,31 @@
+import os,re,shutil,json,sys
+W='/dev/shm/rx/rep/'; l,cut=sys.argv[1:3]; c=json.load(open(W+cut+'.json')); ks=[k for k in c if k!='rest']
+who={}
+for n,k in enumerate(ks):
+    for p in c[k]: who.setdefault(p,'a' if n==0 else str(n))
+for p in c['rest']: who[p]='a'
+order=[]
+for f in ['a']+['q%d'%n for n in range(1,len(ks))]: pass
+d=open(W+'i-st10/in','rb').read(); i=0
+while i<len(d):
+    j=d.index(b'\n',i); op,r,n=d[i:j].decode().split(); n=int(n)
+    if op=='load': order.append(d[j+1:j+1+n].decode('latin1'))
+    i=j+1+n
+at={p:n for n,p in enumerate(order)}
+O=W+'w-%s/records'%l; shutil.rmtree(W+'w-'+l,ignore_errors=True); os.makedirs(O); src={}; all_={}; dup=0; best={}; dif=[]; other=[]
+for w in ['a']+[str(n) for n in range(1,len(ks))]:
+    D=W+'w-%s-%s/records'%(l,w); mine=set(c['P'])|set(c['rest']) if w=='a' else set(c[ks[int(w)]])
+    for d,_,fs in os.walk(D):
+        if 'record' in fs:
+            p=os.path.relpath(d,D); r=open(d+'/record','rb').read(); s=re.search(rb'\nsource ([^\n]*)',r)[1].decode('latin1')
+            if s not in mine: continue
+            body=[x for x in r.split(b'\n') if not x.startswith((b'source ',b'order '))]
+            if p in all_:
+                dup+=1
+                if all_[p][0]!=body: dif.append((p,s[-36:],sum(1 for x in set(all_[p][0])^set(body)),[x[:60] for x in set(all_[p][0])^set(body)][:2]))
+            else: all_[p]=(body,s)
+            # one definition, two sessions: the record with the definition's own text before a late body, then the file loaded first (as one session names it)
+            k=(b'\norder 1000000\n' in r,at.get(s,10**6))
+            if p not in best or k<best[p][0]: best[p]=(k,d,s)
+for p,(k,d,s) in best.items(): shutil.copytree(d,O+'/'+p,copy_function=os.link); src[p]=s
+print('records',len(src),'made by two sessions',dup,'of them different',len(dif),[x[0] for x in dif][:14])

@@ -1,0 +1,5 @@
+import sys; sys.argv=['x','controllers%user.clj','reach','/dev/shm/rx/zz']
+src=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/reachx.py').read().split("os.makedirs(out,exist_ok=True)")[0]; exec(src)
+L=[(x['nrec'],x['name'],f,x['load'],sum(r[:4]==b'clo-' for r in x['recs'])) for f,g,b in gs for x in g if x['name'] in keep]; L.sort(key=lambda t:-t[0]); print(L[:14]); print(sum(l[0] for l in L), sum(l[0] for l in L[:40]),sum(l[3]>0 for l in L), [l[1] for l in L if l[3]>0][:30])
+from collections import Counter
+C=Counter(l[1] for l in L); print(C.most_common(12))

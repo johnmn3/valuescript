@@ -1,0 +1,17 @@
+;; (byte -61), from a byte array and from (byte …): what the JVM answers
+(defn l [k f] (println k (try (pr-str (f)) (catch Throwable e (str "THROWN " (.getName (class e)) " " (ex-message e))))))
+(def a (byte-array [-61 5])) 
+(doseq [[w b] [["array" (aget a 0)] ["cast" (byte -61)] ["seq" (first (seq a))]]]
+  (l (str w " format %02X") (fn [] (format "%02X" b))) (l (str w " format %x") (fn [] (format "%x" b))) (l (str w " format %d") (fn [] (format "%d" b)))
+  (l (str w " format %o") (fn [] (format "%o" b))) (l (str w " format %s") (fn [] (format "%s" b)))
+  (l (str w " class") (fn [] (class b))) (l (str w " str") (fn [] (str b))) (l (str w " pr") (fn [] b))
+  (l (str w " =") (fn [] [(= b -61) (= -61 b) (== b -61) (= b (byte -61)) (= b (short -61)) (= b -61.0) (identical? b (byte -61)) (.equals b -61) (.equals -61 b) (.equals b (byte -61))]))
+  (l (str w " hash") (fn [] [(hash b) (hash -61) (.hashCode b) (.hashCode -61)]))
+  (l (str w " key") (fn [] [(get {-61 :l} b) (get {b :b} -61) (contains? #{-61} b) (count (hash-set b -61)) (count (assoc {-61 1} b 2)) (get (sorted-map -61 :s) b) (case (long b) -61 :c :no) (case b -61 :c :no)]))
+  (l (str w " arithmetic") (fn [] [(+ b 1) (class (+ b 1)) (- b) (class (- b)) (* b b) (inc b) (bit-and b 0xff) (class (bit-and b 0xff)) (quot b 2) (/ b 2) (compare b -61) (max b 1) (class (max b -100)) (unsigned-bit-shift-right b 4) (< b 0) (neg? b) (even? b)]))
+  (l (str w " kinds") (fn [] [(number? b) (integer? b) (int? b) (nat-int? b) (rational? b) (instance? Byte b) (instance? Long b) (instance? Number b) (type b)]))
+  (l (str w " casts") (fn [] [(class (long b)) (class (int b)) (class (short b)) (class (byte b)) (class (num b)) (class (identity b)) (class (unchecked-byte 200)) (unchecked-byte 200) (char (bit-and b 0x7f)) (double b)]))
+  (l (str w " methods") (fn [] [(.byteValue b) (.intValue b) (.toString b) (Byte/toUnsignedInt b) (Integer/toHexString (bit-and b 0xff)) (.compareTo b (byte 1))])))
+(l "vec" (fn [] [(vec a) (class (first (vec a))) (= (vec a) [-61 5]) (hash (vec a)) (hash [-61 5]) (into #{} a) (class (nth a 0)) (class (get a 0)) (class (reduce (fn [_ x] x) nil a)) (class (areduce a i r nil (aget a i)))]))
+(l "into" (fn [] [(class (first (into [] a))) (class (first (map identity a))) (vec (byte-array (map byte [1 2]))) (class (aset a 1 (byte 7))) (java.util.Arrays/toString a)]))
+(l "Byte" (fn [] [(class Byte/MAX_VALUE) (class (Byte/parseByte "5")) (class (Byte/valueOf "5")) (class (Byte. (byte 3)))]))

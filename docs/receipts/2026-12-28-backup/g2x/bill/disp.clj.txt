@@ -1,0 +1,8 @@
+(ns disp (:require [clojure.string :as str]))
+(create-ns 'sha) (intern 'sha 'hex (fn [b] (apply str (map #(format "%02x" %) (.digest (java.security.MessageDigest/getInstance "SHA-256") b)))))
+(create-ns 'file) (intern 'file 'read-file (fn [p] (java.nio.file.Files/readAllBytes (.toPath (java.io.File. ^String p)))))
+(def vs (first *command-line-args*))
+(let [r (java.io.PushbackReader. (clojure.java.io/reader (str vs "/toolchain/cohost-boot.vs")))
+      fs (binding [*ns* (find-ns 'disp)] (doall (take-while #(not= % ::e) (repeatedly #(read {:eof ::e} r)))))]
+  (doseq [f fs :when (and (seq? f) (contains? '#{sha-hex pin-line dispatch-line own-ops own-op-line dispatch!} (second f)))] (binding [*ns* (find-ns 'disp)] (eval f))))
+(println "rc" ((resolve 'disp/dispatch!) vs))

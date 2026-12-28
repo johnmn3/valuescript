@@ -1,0 +1,4 @@
+# noisy.sh …: fake.sh, but the first session says 300,000 bytes on stderr when the last files' requests are about to be sent, before it reads them
+for a in "$@"; do case "$a" in */work[0-9]::/) W=${a%::/};; esac; done
+k=${W##*/}; if [ $k = work0 ]; then until grep -q 'last files reach' ${W%/*}/steps 2>/dev/null; do sleep .1; done; sleep 1; head -c 300000 /dev/zero | tr '\0' x >&2; fi
+cat > /dev/null; cp -rn /dev/shm/rx/wv/kept/$k/. $W/; exec cat "/dev/shm/rx/wv/kept/$k.out"

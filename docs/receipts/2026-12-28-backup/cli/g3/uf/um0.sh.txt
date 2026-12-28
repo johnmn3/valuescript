@@ -1,0 +1,8 @@
+# the same measurement with today's installed front: no factory folder, the same starting cache (as after hello.vs), usermanager's src in place. Called with heavy.lock held
+source /home/user/k6logs/env
+U=/tmp/claude-0/s/034846819771/scratchpad/cli/g3/uf; [ -f $U/um3.start ] || { echo "um3 results are not put aside: no run"; exit 1; }
+find /tmp/claude-0/s/034846819771/scratchpad/cli/g3/uf/X -newer $U/um3.start -type f -delete; find /tmp/claude-0/s/034846819771/scratchpad/cli/g3/uf/X -mindepth 2 -type d -empty -delete
+F='/root/.cache/vs/aot/front/%home%user%valuescript/front.wasm'; k=$(/home/user/valuescript/src/engine/aot/out/vs-aot --build "$F" | tail -1 | sed 's#/linux-x86_64.*##'); [ -d "$k" ] && ln -sfn $k $U/X/vs/aot/$(basename $k) || { echo "no native code of the installed front"; exit 1; }
+sed "s#F=\$U/../fr2/out/front.wasm#F='$F'#; s#LD_PRELOAD=\$U/../fp/u.so setsid bash \$U/ns.sh timeout#setsid timeout#" $U/um.sh > $U/um.old.sh; grep -c 'ns.sh timeout' $U/um.old.sh; grep -o "F='[^']*'" $U/um.old.sh; bash $U/um.old.sh 0
+for x in list list2 form save; do cmp $U/um3/pg/$x.b $U/run-jvm1/pg/$x.b && echo "trial front, $x: equal"; done
+python3 -I $U/oth.py $U/um0.ps

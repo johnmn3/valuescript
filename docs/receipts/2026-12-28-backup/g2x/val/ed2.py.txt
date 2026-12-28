@@ -1,0 +1,62 @@
+B='b/src/vs/kernel/wasm/boot.vs'; s=open(B,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+r('(wasm/i32-store L (lk_alloc L 131144) :offset 1012)','(wasm/i32-store L (lk_alloc L 131216) :offset 1012)',2)
+r('(wasm/memory-fill (wasm/i32-load L :offset 1012) 0 131144)','(wasm/memory-fill (wasm/i32-load L :offset 1012) 0 131216)',2)
+r(''';; $lk_dinit's (a word per stream def up to $lk_defadd's cap, 32,768, then the members at +131072)''',''';; $lk_dinit's (a word per stream def up to $lk_defadd's cap, 32,768, then the members at +131072, THE VALUE'S MEMBERS at
+     ;; +131144: each nine words and, 36 bytes on, their nine placeholders)''')
+r('''(wasm/when (wasm/i32-load (wasm/+ c (wasm/+ 131108 (wasm/shl k 2)))) (wasm/set! any 1))''','''(wasm/when (wasm/i32-load (wasm/+ c (wasm/+ 131108 (wasm/shl k 2)))) (wasm/set! any 1))
+             (wasm/when (wasm/i32-load (wasm/+ c (wasm/+ 131180 (wasm/shl k 2)))) (wasm/set! any 1))   ;; THE VALUE'S MEMBER''')
+r('''(wasm/let [c 0 k 0 p 0]
+         (wasm/set! c (wasm/i32-load L :offset 1012))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>u k 8))
+             (wasm/set! p (wasm/i32-load (wasm/+ c (wasm/+ 131108 (wasm/shl k 2)))))''','''(wasm/let [c 0 k 0 p 0]
+         (wasm/set! c (wasm/i32-load L :offset 1012))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>u k 17))   ;; the nine members', then THE VALUE'S MEMBERS' (+131180)
+             (wasm/set! p (wasm/i32-load (wasm/+ c (wasm/+ (wasm/select 131108 131144 (wasm/<u k 9)) (wasm/shl k 2)))))''')
+r('''                 (wasm/when (lk_redef L)
+                   (wasm/set! mfi (lk_dredef L -1 k))
+''','''                 ;; THE VALUE'S MEMBER (lk_dredef -2): the value is the image's function, not its name, so the member does not ask
+                 ;; the Var. MEASURED before (2026-12-27, the macro image over round 2's pair): `(let [f st/union]
+                 ;; (with-redefs [st/union (fn [& a] [:w (apply f a)])] (st/union a b)))`, and the same through alter-var-root,
+                 ;; called the wrapper from the wrapper until the process ended
+                 (wasm/when (lk_redef L)
+                   (wasm/set! mfi (lk_dredef L -2 k))
+                   (wasm/when (wasm/< mfi 0) (wasm/set! mfi (lk_dredef L -1 k)))
+''')
+r('''(wasm/+ c (wasm/shl i 2)) (wasm/+ c (wasm/+ 131072 (wasm/shl n 2)))))
+         (wasm/when (wasm/i32-load a) (wasm/return''','''(wasm/+ c (wasm/shl i 2))
+                        (wasm/+ c (wasm/+ (wasm/select 131144 131072 (wasm/= i -2)) (wasm/shl n 2)))))
+         (wasm/when (wasm/i32-load a) (wasm/return''')
+r('''(wasm/set! a (wasm/+ c (wasm/+ 131072 (wasm/shl n 2)))))   ;; the member's cache word again''','''(wasm/set! a (wasm/+ c (wasm/+ (wasm/select 131144 131072 (wasm/= i -2)) (wasm/shl n 2)))))   ;; the member's cache word again''')
+r('''(wasm/i32-store (wasm/+ c (wasm/+ 131108 (wasm/shl n 2))) (wasm/+ d 1))''','''(wasm/i32-store a (wasm/+ d 1) :offset 36)   ;; its placeholder ($lk_region_patch)''')
+r('''         ;; D9-16: a stream def's site with no Var route (no redef-pack leg past 3)''','''         (wasm/when (wasm/= i -2) (wasm/set! vr 0))   ;; THE VALUE'S MEMBER: no Var route
+         ;; D9-16: a stream def's site with no Var route (no redef-pack leg past 3)''')
+r('''(wasm/i32-store16 k 25710 :offset 8)   ;; "nd"
+           (wasm/set! ub (lk_legfi L k 10)))''','''(wasm/i32-store16 k (wasm/select 30318 25710 (wasm/= i -2)) :offset 8)   ;; "nd", THE VALUE'S MEMBER: "nv"
+           (wasm/set! ub (lk_legfi L k 10)))
+         (wasm/when (wasm/bit-and (wasm/= i -2) (wasm/bit-or (wasm/< ff 0) (wasm/< ub 0))) (wasm/return -1))   ;; the member -1 then''')
+r('''(wasm/i32-store8 lab (wasm/+ n 48) :offset 13)
+         (wasm/set! fi (lk_addf L (lk_typeidx L ty (wasm/+ n 5)) b (wasm/- d b) lab 14))''','''(wasm/i32-store8 lab (wasm/+ n 48) :offset 13)
+         (wasm/when (wasm/= i -2)
+           (wasm/i64-store lab (wasm/i64-const "0x762f544345524944"))   ;; "DIRECT/v"
+           (wasm/i64-store lab (wasm/i64-or (wasm/i64-const "0x2d65756c61") (wasm/i64-shl (wasm/i64-extend-i32-u (wasm/+ n 48)) (wasm/i64-const 40))) :offset 8))   ;; "alue-" n
+         (wasm/set! fi (lk_addf L (lk_typeidx L ty (wasm/+ n 5)) b (wasm/- d b) lab 14))''')
+open(B,'w',encoding='utf8').write(s)
+P='b/src/vs/kernel/wasm/program_runtime.vs'; s=open(P,encoding='utf8').read()
+r('''       (wasm/when (unboundp name) (wasm/drop (unbound_throw name)))
+       0)
+''','''       (wasm/when (unboundp name) (wasm/drop (unbound_throw name)))
+       0)
+     ;; THE VALUE'S MEMBER's (boot.vs $lk_dredef, -2): a by-name value is made for an image function or for a declared name with
+     ;; no root ($ld_value), and the second is Clojure's Unbound object, whatever its name has come to hold since
+     (wasm/defn fn_unbound_val {:export "leg:fn-unbounv"} [name]
+       (wasm/when (wasm/zero? (img_fnp name)) (wasm/drop (unbound_throw name)))
+       0)
+''')
+open(P,'w',encoding='utf8').write(s)

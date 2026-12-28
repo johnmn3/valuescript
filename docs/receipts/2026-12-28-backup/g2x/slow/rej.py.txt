@@ -1,0 +1,29 @@
+import re,sys
+# take a .rej: per hunk, replace runs of -lines by +lines where the -run is found exactly once
+root=sys.argv[1]
+f=open(root).read().split('\n'); r=open(root+'.rej').read().split('\n')
+txt='\n'.join(f); ok=0; bad=[]
+hunks=[];cur=None
+for l in r:
+    if l.startswith('@@'): cur=[];hunks.append(cur);continue
+    if cur is not None and not l.startswith(('---','+++')): cur.append(l)
+for h in hunks:
+    i=0
+    while i<len(h):
+        if h[i][:1]=='-':
+            m=[];p=[]
+            while i<len(h) and h[i][:1]=='-': m.append(h[i][1:]);i+=1
+            while i<len(h) and h[i][:1]=='+': p.append(h[i][1:]);i+=1
+            if len(m)==len(p):
+                for a,b in zip(m,p):
+                    if a==b: continue
+                    n=txt.count('\n'+a+'\n')
+                    if n>=1: txt=txt.replace('\n'+a+'\n','\n'+b+'\n');ok+=1
+                    else: bad.append((a,b))
+            else: 
+                a='\n'.join(m)
+                if txt.count(a)==1: txt=txt.replace(a,'\n'.join(p));ok+=1
+                else: bad.append((a,'\n'.join(p)))
+        else: i+=1
+open(root,'w').write(txt); print(root,'replaced',ok,'left',len(bad))
+for a,b in bad: print('-'+a[:170]+'\n+'+b[:170])

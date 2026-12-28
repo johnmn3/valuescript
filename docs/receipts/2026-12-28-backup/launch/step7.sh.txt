@@ -1,0 +1,6 @@
+# step7.sh: ONE usermanager launch with front8, nothing kept but the records
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front8.wasm
+M=$N/m; L=$M/log; U=/dev/shm/rc-um/u; source /home/user/k6logs/env; cd $M
+rm -rf /dev/shm/rc-um/u/vs/run-launch; rm -f $U/vs/run-records/*/*/program.run* $U/vs/run-records/*/*/plan
+l=${1:-F8-one}; python3 -I $M/samp.py $L/$l.proc & S=$!; bash $M/umm.sh um $l 900 > $L/$l.log 2>&1; kill $S; wait $S 2>/dev/null
+R=$(ls -d $U/vs/run-records/*/*um_run.vs); echo "$l: $(grep -a FIRST $L/$l.log) | $(grep -ac equal $L/$l.log) equal | $(ls $R | grep -v '^forms' | tr '\n' ' ') | free $(free -m | awk 'NR==2{print $7}')"; echo STEP7-END

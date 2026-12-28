@@ -1,0 +1,384 @@
+diff --git a/src/vs/main/library_store.vs b/src/vs/main/library_store.vs
+new file mode 100644
+index 0000000..527b280
+--- /dev/null
++++ b/src/vs/main/library_store.vs
+@@ -0,0 +1,143 @@
++(ns vs.main.library-store
++  "THE LIBRARY STORE: the records of a library's files, kept for every program of this machine.
++
++   A program keeps its records under its own path (run.vs run-incremental). Nothing in a library file's record says which
++   program compiled it: a record is judged by its form's text, by the records it was built against (its stamps) and by what
++   the names in its file mean (run.vs meanings). So a file's records are given to the store when a program has compiled the
++   whole of it, and another program takes them before it compiles: its own rules (vs.toolchain.session partition-set,
++   records/program-run) then judge each one as they judge its own after an edit, and what does not stand is compiled.
++
++   <store>/<the file, `/` spelled `%`>/<its mark, 16 digits>/<version>/ holds the definitions' directories and `meta`.
++   <store> is of the compiler's image (run.vs's records key). A version is named by the file's text and by the stamps that
++   name another file's records, so two versions of a library stand side by side; a version is written beside its place and
++   renamed into it, and never changed after."
++  (:require [clojure.string :as str]
++            [vs.main.fs :as fs]
++            [vs.toolchain.records :as records]
++            [vs.toolchain.session :as ses]))
++
++(defn- lines [t] (vec (remove (fn [l] (= l "")) (str/split-lines (or t "")))))
++(defn- after [s c] (subs s (inc (.indexOf s c))))
++(defn- form-digest "the digest of the form a record comes from, or nil" [r]
++  (when-let [s (or (:span r) (:of r))] (after s ":")))
++
++(defn- copy-dir! [from to]
++  (fs/mkdirs to)
++  (doseq [n (or (fs/list-names from) [])]
++    (let [a (str from "/" n) z (str to "/" n)]
++      (if (fs/directory? a)
++        (copy-dir! a z)
++        (when-not (fs/copy-file a z) (throw (ex-info (str "library store: cannot copy " a " to " z) {})))))))
++
++(defn- read-meta
++  "a version's `meta`: {:form #{digest} :empty [digest] :stamp #{stamp} :name [stamp] :def [[digest path]]}"
++  [f]
++  (reduce (fn [m l]
++            (let [i (.indexOf l " ") k (subs l 0 i) v (subs l (inc i))]
++              (case k
++                "form" (update m :form conj v)
++                "empty" (update m :empty conj v)
++                "stamp" (update m :stamp conj v)
++                "name" (update m :name conj v)
++                "def" (let [j (.indexOf v " ")] (update m :def conj [(subs v 0 j) (subs v (inc j))]))
++                m)))
++          {:form #{} :empty [] :stamp #{} :name [] :def []} (lines (fs/read-text f))))
++
++(defn take!
++  "the stored records of units ([{:logical :mark :forms}], in load order: library files this program's tree rec has none
++   of) copied into rec -> {:taken [logical] :empty [\"<digest> <logical>\"]}. Of a file's versions the one that holds most
++   of its forms is taken, then the one built against most of what was taken before it; of that, the records of forms the
++   file has. A closure's record that stands in rec already stays: its name is its content"
++  [store rec units]
++  (loop [us units have #{} taken [] empties []]
++    (if (empty? us)
++      {:taken taken :empty empties}
++      (let [{:keys [logical mark forms]} (first us)
++            base (str store "/" logical "/" (subs mark 0 16))
++            now (set (map ses/sha forms))
++            in (fn [xs s] (count (filter (fn [x] (contains? s x)) xs)))
++            best (reduce (fn [b v]
++                           (let [m (read-meta (str base "/" v "/meta")) n (in (:form m) now) s (+ (* 1000000 n) (in (:stamp m) have))]
++                             (if (and (pos? n) (or (nil? b) (> s (:score b)))) {:at (str base "/" v) :meta m :score s} b)))
++                         nil (sort (remove (fn [n] (str/starts-with? n ".")) (or (fs/list-names base) []))))]
++        (if (nil? best)
++          (recur (rest us) have taken empties)
++          (let [m (:meta best)]
++            (doseq [[d rel] (:def m) :when (contains? now d)]
++              (let [to (str rec "/" rel)]
++                (when-not (and (str/starts-with? rel "_/clo-") (fs/file? (str to "/record")))
++                  (fs/rm-rf to)
++                  (copy-dir! (str (:at best) "/" rel) to))))
++            (recur (rest us) (into have (:name m)) (conj taken logical)
++                   (into empties (map (fn [d] (str d " " logical)) (filter (fn [d] (contains? now d)) (:empty m)))))))))))
++
++(defn- closures
++  "the lifted closures the records rs name, and those these name -> {path form-digest}, the form the one of rs comes from.
++   A closure's record is named by its content and says one file; two files with one closure have one record of it, which
++   says the file written first, so each file is given a copy that says itself"
++  [by-path rs]
++  (loop [work (vec (mapcat (fn [r] (map (fn [c] [c (form-digest r)]) (records/leaf-clos r))) rs)) out {}]
++    (if (empty? work)
++      out
++      (let [[c d] (peek work) work (pop work) rel (records/def-rel c) r (get by-path rel)]
++        (if (or (nil? r) (contains? out rel))
++          (recur work out)
++          (recur (into work (map (fn [x] [x d]) (records/leaf-clos r))) (assoc out rel d)))))))
++
++(defn- said-of
++  "a closure's record text, its file and the form it comes from those of the file that is given"
++  [raw logical digest]
++  (let [ls (str/split raw #"\n" -1)
++        ls (map (fn [l] (cond (str/starts-with? l "source ") (str "source " logical)
++                              (str/starts-with? l "of ") (str "of sha256:" digest)
++                              :else l)) ls)]
++    (str/join "\n" ls)))
++
++(def ^:private by-address
++  "the private names a compile makes from a node's address (program_runtime.vs lf_name, hb_lift): byte 1, then `lfn` or `hb`.
++   A record's text spells that byte `\\x01` in a leaf and `%01` in a module line"
++  ["01lfn" "01hb"])
++(defn- of-one-session?
++  "does a record name a function by its address? Another session may give that name to another function, so records that
++   have one stay with the program whose session wrote them"
++  [r]
++  (boolean (some (fn [m] (str/includes? (:raw r) m)) by-address)))
++
++(defn give!
++  "the records of units ([{:logical :mark :text :forms}]: library files every form of which rec holds, or empty says makes
++   no code) put into the store -> [logical] of those it did not have. A version that stands is left as it is. A file with a
++   record of-one-session? is not given"
++  [store rec empty units]
++  (let [defs (mapv (fn [[rel dir raw]] [rel dir (records/read-record raw)]) (if (seq units) (records/all-defs rec) []))
++        by-path (into {} (map (fn [[rel _ r]] [rel r]) defs))
++        by-src (group-by (fn [[_ _ r]] (:source r)) defs)]
++    (vec (keep
++          (fn [{:keys [logical mark text forms]}]
++            (let [own (get by-src logical [])
++                  names (set (map (fn [[_ _ r]] (ses/esc (:name r))) own))
++                  stamps (sort (set (remove (fn [s] (contains? names (subs s 0 (.lastIndexOf s "@"))))
++                                            (mapcat (fn [[_ dir _]] (or (fs/list-names (str dir "/built")) [])) own))))
++                  ;; the closures its records name that say another file
++                  mine (set (map first own))
++                  clos (remove (fn [[rel _]] (contains? mine rel)) (closures by-path (map (fn [x] (nth x 2)) own)))
++                  base (str store "/" logical "/" (subs mark 0 16))
++                  v (str (subs (ses/sha text) 0 16) "-" (subs (ses/sha (str/join "\n" stamps)) 0 16))]
++              (when-not (or (fs/file? (str base "/" v "/meta")) (some of-one-session? (concat (map (fn [x] (nth x 2)) own) (map (fn [[rel _]] (get by-path rel)) clos))))
++                (let [tmp (str base "/.tmp-" (fs/unique))
++                      digs (distinct (map ses/sha forms))]
++                  (fs/mkdirs tmp)
++                  (doseq [[rel dir _] own] (copy-dir! dir (str tmp "/" rel)))
++                  (doseq [[rel d] clos]
++                    (copy-dir! (str rec "/" rel) (str tmp "/" rel))
++                    (fs/write-file (str tmp "/" rel "/record") (said-of (:raw (get by-path rel)) logical d)))
++                  (fs/write-file (str tmp "/meta")
++                                 (str (str/join "\n" (concat (map (fn [d] (str "form " d)) digs)
++                                                             (map (fn [d] (str "empty " d)) (filter (fn [d] (contains? empty d)) digs))
++                                                             (map (fn [s] (str "stamp " s)) stamps)
++                                                             (map (fn [[_ _ r]] (str "name " (ses/esc (:name r)) "@" (subs (records/record-digest (:raw r)) 0 12))) own)
++                                                             (map (fn [[rel _ r]] (str "def " (form-digest r) " " rel)) own)
++                                                             (map (fn [[rel d]] (str "def " d " " rel)) clos)))
++                                      "\n"))
++                  ;; another launch may have put it there meanwhile, of the same bytes: its own stands
++                  (if (fs/rename tmp (str base "/" v)) logical (do (fs/rm-rf tmp) nil))))))
++          units))))
+diff --git a/src/vs/main/run.vs b/src/vs/main/run.vs
+index 82e4504..44eb4d5 100644
+--- a/src/vs/main/run.vs
++++ b/src/vs/main/run.vs
+@@ -22,6 +22,7 @@
+             [vs.main.compose :as c]
+             [vs.main.deps :as deps]
+             [vs.main.fs :as fs]
++            [vs.main.library-store :as libstore]
+             [vs.main.read :as rd]
+             [vs.main.seat :as seat]
+             [vs.main.test :as t]
+@@ -427,17 +428,20 @@
+   "what the names in each unit's definitions mean, as far as the unit's own text and the core say it: {logical mark}. A
+    unit is {:logical :ns :forms}, its text as the compose reads it. A mark is of the core, of the unit's ns form with
+    the requires this front wrote into it, of its other top-level require, use, refer, alias and import forms, and, when
+-   one of them takes every name of a namespace (:refer :all, use), of all the names the units define. The reporter's
+-   require (vs.cohost.report, compose.vs) names nothing and is left out: `vs run x.vs` and `vs -M x.vs` share records"
++   one of them takes every name of a namespace (:refer :all, use), of all the
++   names defined by the units it may mean. The reporter's require (vs.cohost.report, compose.vs) names nothing and is left out: `vs run x.vs` and `vs -M x.vs` share records"
+   [ctx units]
+   (let [core (c/core-surface-key (dissoc ctx :report-of))
+         head? (fn [f h] (and (str/starts-with? f h) (> (.-length f) (.-length h)) (contains? #{32 9 10 12 13 41} (.charCodeAt f (.-length h)))))
+-        every (delay (str/join "\n" (sort (keep (fn [[n f]] (when-let [d (ses/def-head f)] (str n "/" d)))
+-                                                (mapcat (fn [u] (map (fn [f] [(:ns u) f]) (:forms u))) units)))))]
++        ;; the names of the units a text may name: by the last part of the namespace, so a prefix list names it too; a
++        ;; unit with no ns form is a part of another's namespace, and counts for every text
++        every (memoize (fn [seen] (str/join "\n" (sort (keep (fn [[n f]] (when-let [d (ses/def-head f)] (str n "/" d)))
++                                                             (mapcat (fn [u] (map (fn [f] [(:ns u) f]) (:forms u))) (filter (fn [u] (contains? seen (:logical u))) units)))))))
++        named-in (fn [t] (set (map :logical (filter (fn [u] (let [n (:ns u)] (or (= n "user") (str/includes? t (subs n (inc (.lastIndexOf n "."))))))) units))))]
+     (into {} (map (fn [u]
+                     (let [t (str/join "\n" (filter (fn [f] (some (fn [h] (head? f h)) names-forms)) (map str/triml (:forms u))))
+                           t (str/replace t " [vs.cohost.report]" "")]
+-                      [(:logical u) (ses/sha (str core "\n" t (when (some (fn [x] (str/includes? t x)) [":all" "(:use" "(use"]) (str "\n" @every))))]))
++                      [(:logical u) (ses/sha (str core "\n" t (when (some (fn [x] (str/includes? t x)) [":all" "(:use" "(use"]) (str "\n" (every (named-in t))))))]))
+                   units))))
+ 
+ (defn meaning-check!
+@@ -447,11 +451,10 @@
+    marks written after, so a launch stopped between leaves records of the marks that stand. A whole file's definitions
+    are compiled again, and those built against them. MEASURED before (2026-12-26): a program run on the default core, then
+    unchanged on VS's own, was refused with the first run's records in it (`E 7 230 … cohost.core/merge`)"
+-  [ctx rd rec units]
++  [ctx rd rec units now]
+   (let [f (str rd "/meanings")
+         old (into {} (keep (fn [l] (let [i (.indexOf l " ")] (when (pos? i) [(subs l (inc i)) (subs l 0 i)])))
+                            (str/split-lines (or (fs/read-text f) ""))))
+-        now (meanings ctx units)
+         moved (filterv (fn [u] (not= (get old (:logical u)) (get now (:logical u)))) units)]
+     (when (seq moved)
+       (doseq [u moved] (fs/rm-rf (str rec "/" (ses/esc (:ns u)))))
+@@ -491,7 +494,7 @@
+             ;; source: the prelude's piece for it, under its path with `/` spelled `%` — so a library's definitions are
+             ;; records of this run's tree, reused by their spans as the program's own are
+             libs (mapv (fn [[l text]] (let [fs0 (ses/split-forms text)]
+-                                         {:logical (str "lib" (str/replace l "/" "%")) :text text
++                                         {:logical (str "lib" (str/replace l "/" "%")) :path l :text text
+                                           :nsf (ses/ns-form fs0) :forms fs0}))
+                        (:lib-pieces cm))
+             raw (program-text ctx abs)
+@@ -531,10 +534,25 @@
+             ;; A PROGRAM NO SESSION HOLDS (below): its records are not read — the whole compile links it from source
+             unfit (str rd "/session.unfit")
+             unfit? (fs/file? unfit)
++            munits (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
++                         {:logical logical :ns nsn :forms forms})
++            marks (when-not unfit? (meanings ctx munits))
++            ;; THE LIBRARY STORE (library_store.vs): the files that are no part of the project, by their mark
++            mine (vec (concat (when-let [d (env ctx "VS_SOURCE_DIR")] [(fs/strip-one-slash (b/path ctx d))]) (c/project-paths ctx)))
++            shared (when marks
++                     (mapv (fn [l] (assoc l :mark (get marks (:logical l))))
++                           (filter (fn [l] (and (str/starts-with? (:path l) "/") (not-any? (fn [d] (fs/under? (:path l) d)) mine))) libs)))
++            shelf (str (b/cache-home ctx) "/vs/library-records/" key)
++            _ (when (seq shared)
++                (let [f (str rd "/meanings")
++                      has (set (map (fn [l] (subs l (inc (.indexOf l " ")))) (str/split-lines (or (fs/read-text f) ""))))
++                      got (libstore/take! shelf rec (remove (fn [l] (contains? has (:logical l))) shared))
++                      names (set (:taken got))]
++                  (when (seq names)
++                    (lines-of-files (str rd "/empty") names (:empty got))
++                    (lines-of-files f names (map (fn [l] (str (get marks l) " " l)) (:taken got))))))
+             _ (when-not unfit?
+-                (lines-of-files (str rd "/empty") (set
+-              (meaning-check! ctx rd rec (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
+-                                                 {:logical logical :ns nsn :forms forms}))) nil))
++                (lines-of-files (str rd "/empty") (set (meaning-check! ctx rd rec munits marks)) nil))
+             p0 (when-not unfit? (part))
+             h0 (when p0 (held))
+             changed (when p0 (changed-files units p0 h0 (none)))
+@@ -663,6 +681,10 @@
+                files (when (every? :nsf libs) units)
+                ;; without the ready-made core the dump is what is linked, so every file is loaded
+                loaded (if core changed named)
++               ;; what this harvest is to compile, a line a file: `<its forms no record holds> <logical>`
++               _ (when (and need? files (not unfit?))
++                   (let [gap (frequencies (map first (:missing h0)))]
++                     (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str (get gap l 0) " " l "\n")) (filter loaded (map :logical units)))))))
+                hv (when (and need? files (not unfit?))
+                     (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0)) eve (= loaded named)))
+                dump (when (string? hv) hv)
+@@ -671,6 +693,11 @@
+                out? (fs/file? unfit)
+                p (when-not out? (if hv (part) p0))
+                h1 (when (and hv core (not out?)) (held))
++               _ (when (and h1 (not (fs/file? (str rd "/harvest.unplaced"))))
++                   (let [gap (into (set (map first (:missing h1))) (map (fn [n] (:source (:record (get (:infos p) n)))) (:stale p)))]
++                     ;; the program has its own records: a store that cannot be written costs the next program a compile, not this one its start
++                     (try (libstore/give! shelf rec (none) (filter (fn [l] (and (contains? loaded (:logical l)) (not (contains? gap (:logical l))))) shared))
++                          (catch :default e (b/err! ctx (str "vs: the library store was not written: " (ex-message e) "\n"))))))
+                rest1 (when h1 (changed-files units p h1 (none)))
+                ran (when (and h1 (empty? rest1)) (start! h1))
+                kept (when-not (or out? ran dump) (linked (lkey-of p)))]
+diff --git a/src/vs/toolchain/records.vs b/src/vs/toolchain/records.vs
+index 96c2421..d9a5b4c 100644
+--- a/src/vs/toolchain/records.vs
++++ b/src/vs/toolchain/records.vs
+@@ -677,7 +677,7 @@
+   (let [i (if (starts? raw "minter ") 0 (let [j (find-bytes raw "\nminter " 0)] (if (< j 0) -1 (inc j))))]
+     (if (< i 0) [] [(subs raw i (line-end raw i (count raw)))])))
+ 
+-(defn- leaf-clos
++(defn leaf-clos
+   "the lifted closures the record's leaf lines name (records.py's `\"(clo-[0-9a-f]{16})\"$` on each `leaf ` line), in
+    line order"
+   [r]
+diff --git a/test/hosts/library-records/driver.vs b/test/hosts/library-records/driver.vs
+new file mode 100644
+index 0000000..731e1de
+--- /dev/null
++++ b/test/hosts/library-records/driver.vs
+@@ -0,0 +1,69 @@
++(ns library-records.driver
++  "A library compiled for one program is not compiled for the next (src/vs/main/library_store.vs).
++   Run: bin/vs run test/hosts/library-records/driver.vs
++
++   Programs a and b, each in a folder of its own, use the library in lib/ (VS_LIB_ROOTS). What a launch compiled is the
++   list its harvest leaves (<cache>/vs/run-records/…/harvest.loaded: `<forms no record holds> <file>`). The library is a
++   copy under a path of its own, so no earlier run has compiled it.
++   - a's first launch compiles the library and itself; b's compiles b alone, and answers the same;
++   - shelf/local.vs has a letfn: its functions are named by their address in one compile, so its records are never shared
++     and every program compiles it;
++   - one function of the library edited: c compiles that one form of it, and answers with the edit;
++   - d and e launched at once with a library no program has compiled: both answer; f then compiles f alone."
++  (:require [clojure.string :as str]
++            [vs.host :as h]
++            [vs.main.fs :as fs]))
++
++(def home "test/hosts/library-records")
++(def pwd (System/getenv "PWD"))
++(def stamp (str "library-records-" (System/currentTimeMillis)))
++(def dir (str "build/" stamp))
++(def bad (atom 0))
++(defn check! [what ok? shown] (println (str (if ok? "ok   " "FAIL ") what (if ok? "" (str ": " shown)))) (when-not ok? (swap! bad inc)))
++
++(defn put! [f t] (fs/mkdirs (fs/dirname f)) (when-not (fs/write-file f t) (throw (ex-info (str "not written: " f) {}))))
++(defn library! [n edit]
++  (doseq [f ["util" "top" "local"]] (put! (str dir "/" n "/shelf/" f ".vs") (edit (fs/read-text (str home "/lib/shelf/" f ".vs"))))))
++(defn program! [n] (put! (str dir "/" n "/" n ".vs") (str "(ns " n " (:require [shelf.top :as t] [shelf.local :as l]))\n(println (t/all-pairs) (t/size) (l/evens 6))\n")))
++
++(defn launches
++  "the programs ns started one right after the other, each with the library lib -> what each printed"
++  [ns lib]
++  (let [ids (mapv (fn [n] (h/proc-spawn [(str pwd "/bin/vs") "run" (str dir "/" n "/" n ".vs")]
++                                        {:in :null :out :capture :err :capture :env {"VS_LIB_ROOTS" (str pwd "/" dir "/" lib)}})) ns)]
++    (mapv (fn [id] (let [r (h/proc-wait id)] (when (not= 0 (:exit r)) (println (:err r))) (str/trim (:out r)))) ids)))
++(defn launch [n lib] (first (launches [n] lib)))
++
++(defn compiled
++  "{file forms} of n's last harvest; the cache is outside what a program may open, so `find` and `cat` read it"
++  [n]
++  (let [sh (fn [& a] (:out (h/proc-run (vec a) {:in :null :out :capture :err :capture})))
++        cache (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache"))
++        f (str/trim (sh "find" (str cache "/vs/run-records") "-path" (str "*" stamp "%" n "%" n ".vs/harvest.loaded")))]
++    (into {} (map (fn [l] (let [[k v] (str/split l #" ")] [(last (str/split v #"%")) (parse-long k)]))
++                  (remove str/blank? (str/split-lines (if (= f "") "" (sh "cat" f))))))))
++
++(def right "[[A! A!] [B! B!] [C! C!]] 6 true")
++(def edited "[[A? A?] [B? B?] [C? C?]] 6 true")
++
++(doseq [n ["a" "b" "c" "d" "e" "f"]] (program! n))
++(library! "one" identity)
++(let [o (launch "a" "one") c (compiled "a")]
++  (check! "a answers" (= o right) o)
++  (check! "a compiles the library and itself" (= (set (keys c)) #{"util.vs" "top.vs" "local.vs" "a.vs"}) c))
++(let [o (launch "b" "one") c (compiled "b")]
++  (check! "b answers" (= o right) o)
++  (check! "b compiles b alone, and the file that names functions by address" (= (set (keys c)) #{"b.vs" "local.vs"}) c))
++(library! "one" (fn [t] (str/replace t "\"!\"" "\"?\"")))
++(let [o (launch "c" "one") c (compiled "c")]
++  (check! "c answers with the edit" (= o edited) o)
++  (check! "c compiles one form of the edited file" (= 1 (get c "util.vs")) c)
++  (check! "c compiles no form of the other for its text" (= 0 (get c "top.vs" 0)) c))
++(library! "two" identity)
++(let [[d e] (launches ["d" "e"] "two") o (launch "f" "two") c (compiled "f")]
++  (check! "d and e at once" (= [d e] [right right]) [d e])
++  (check! "f answers" (= o right) o)
++  (check! "f compiles f alone, and that file" (= (set (keys c)) #{"f.vs" "local.vs"}) c))
++(fs/rm-rf dir)
++(println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
++(System/exit (if (= 0 @bad) 0 1))
+diff --git a/test/hosts/library-records/lib/shelf/local.vs b/test/hosts/library-records/lib/shelf/local.vs
+new file mode 100644
+index 0000000..d8df2cf
+--- /dev/null
++++ b/test/hosts/library-records/lib/shelf/local.vs
+@@ -0,0 +1,6 @@
++(ns shelf.local
++  "a file whose letfn functions get names of their compile alone")
++(defn evens [n]
++  (letfn [(ev? [k] (if (= k 0) true (od? (dec k))))
++          (od? [k] (if (= k 0) false (ev? (dec k))))]
++    (ev? n)))
+diff --git a/test/hosts/library-records/lib/shelf/top.vs b/test/hosts/library-records/lib/shelf/top.vs
+new file mode 100644
+index 0000000..b3216e8
+--- /dev/null
++++ b/test/hosts/library-records/lib/shelf/top.vs
+@@ -0,0 +1,4 @@
++(ns shelf.top (:require [shelf.util :as u]))
++
++(defn all-pairs [] (u/pairs u/words))
++(defn size [] (u/total (map first (all-pairs))))
+diff --git a/test/hosts/library-records/lib/shelf/util.vs b/test/hosts/library-records/lib/shelf/util.vs
+new file mode 100644
+index 0000000..bd0928b
+--- /dev/null
++++ b/test/hosts/library-records/lib/shelf/util.vs
+@@ -0,0 +1,7 @@
++(ns shelf.util (:require [clojure.string :as str]))
++
++(defmacro twice [x] `(let [x# ~x] [x# x#]))
++(def words ["a" "b" "c"])
++(defn shout [s] (str (str/upper-case s) "!"))
++(defn pairs [xs] (mapv (fn [x] (twice (shout x))) xs))
++(defn total [xs] (reduce + 0 (map count xs)))

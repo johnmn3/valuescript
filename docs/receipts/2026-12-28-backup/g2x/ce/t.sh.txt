@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/mk/jv; J=/root/.m2/repository/org/clojure; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+exec timeout 28 java -Dv=$1 -Xss64m -Xmx1500m -cp .:$J/clojure/1.12.1/clojure-1.12.1.jar:$J/spec.alpha/0.5.238/spec.alpha-0.5.238.jar:$J/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar clojure.main /tmp/claude-0/s/034846819771/scratchpad/g2x/ce/t.clj

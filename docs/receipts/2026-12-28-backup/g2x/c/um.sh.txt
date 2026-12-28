@@ -1,0 +1,5 @@
+# um.sh new|old <n>: usermanager's compile session on pp5's compiler, alone; new = VS's 48 files installed ready-made
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la/rd; C=/dev/shm/g2x/c; W=$C/t/w; rm -rf $W; mkdir -p $W; cp -r $A/a-$1/. $W/; [ $1 = new ] && cp $C/s-new/eve.vsrb $W/ ; ls $W/eve.vsrb >/dev/null || exit 1
+I=/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm; L=$(cut -d' ' -f1-3 /proc/loadavg); s=$(date +%s%N)
+VS_TYPES=0 VS_SEAT=0 timeout 400 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir $W::/ $I session lazy macros library session.vs < $A/in.$1 2> $C/t/$1$2.err | if [ $2 = 2 ]; then python3 -I /tmp/claude-0/s/034846819771/scratchpad/g2x/c/ts.py $C/t/ts; sed 's/^[0-9.]* //' $C/t/ts > $C/t/$1$2.rows; else cat > $C/t/$1$2.rows; fi; r=${PIPESTATUS[0]}
+echo "$1$2 rc $r $(( ($(date +%s%N)-s)/1000000 )) ms, load before $L, E $(grep -ac '^E ' $C/t/$1$2.rows) X $(grep -ac '^X ' $C/t/$1$2.rows) R $(grep -ac '^R ' $C/t/$1$2.rows) K $(grep -ac '^K ' $C/t/$1$2.rows) forms $(grep -ac '^V ' $C/t/$1$2.rows) p.rec $(stat -c %s $W/p.rec)"; rm -rf $C/t/w-$1; mv $W $C/t/w-$1

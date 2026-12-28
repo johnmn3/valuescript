@@ -1,0 +1,15 @@
+; ho.clj <commands>: stays loaded; each input line is `<session dir> <rows> <requests> <tree> <bundle or ->`:
+; the session's records into tree (records.vs write, stamps), then the fn definitions of its files as one bundle. Answers `done …` with the milliseconds
+(require 'reca 'ss)
+(let [v (fn [n] @(ns-resolve 'reca n)) lat "ISO-8859-1" now #(System/nanoTime) ms (fn [a b] (quot (- b a) 1000000))]
+  (println "ready") (flush)
+  (doseq [l (line-seq (java.io.BufferedReader. *in*)) :let [[dir rows reqs tree out] (.split ^String l " ")]]
+    (try
+      (let [pairs (vec (remove #(= "" %) (.split (slurp reqs) "\n"))) a (now)
+            r1 (with-out-str ((v 'write) dir dir rows tree (conj pairs "--minter=x") nil)) b (now)
+            r2 (with-out-str ((v 'stamps) dir tree)) c (now)
+            fns (when (not= out "-") (keep (fn [[rel d raw]] (let [r ((v 'read-record) raw)] (when-not (or (neg? (.indexOf ^String (:name r) "/")) (.contains ^String (:name r) "/__form") (.contains ^String raw " kind=2")) (:name r)))) ((v 'all-defs) tree)))
+            r3 (when fns (with-out-str ((v 'bundle) dir tree out out (vec fns) {:templates true :types true :type-limit (ss/type-limit "/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm")}))) e (now)]
+        (println "done write" (ms a b) "stamps" (ms b c) "bundle" (ms c e) "names" (count fns) "|" (last (.split r1 "\n")) "|" (last (.split (str r3) "\n"))))
+      (catch Throwable t (println "FAILED" (str t)) (.printStackTrace t)))
+    (flush)))

@@ -1,0 +1,4 @@
+# the proof: image, control image with a canary of our own, then first page old new old new under heavy.lock
+A=/tmp/claude-0/s/034846819771/scratchpad/g2x/A; D=/dev/shm/g2x/A; mkdir -p $D
+bash $A/make.sh $D/core.snap; bash $A/make.sh $D/ctl.snap g2xcanary$RANDOM$RANDOM; rm -f $D/ctl.snap*
+for i in 1 2; do bash $A/uma.sh o$i 3; bash $A/uma.sh n$i 3 $D/core.snap; done; echo done

@@ -1,0 +1,37 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/g2x/miss/load.clj")
+(require '[vs.main.compose :as c] '[vs.main.build :as b] '[vs.main.fs :as fs])
+(def D "/tmp/claude-0/s/034846819771/scratchpad/g2x/miss/")
+(def table (fs/read-text (str A "src/vs/kernel/wasm/valuescript.symtab")))
+(def V (subs A 0 (dec (count A))))
+(def roots (str/trim (str/replace (slurp "/home/user/um-deps/roots-k6.txt") "\n" "")))
+(defn ctx [pwd env] (c/with-table (c/context V pwd env) table))
+(def ours? (fn [p] (boolean (some (fn [d] (str/starts-with? p (str V d))) ["/src/" "/vendor/"]))))
+(def um (ctx "/home/user/um" {"VS_CLJ_ROOTS" roots "VS_SOURCE_DIR" "/home/user/um"}))
+(def prog "/home/user/um/um_run.vs")
+(println "usermanager: missing" (pr-str (time (b/missing-ns um prog ours?))))
+(def read (atom #{})) (def r0 c/requires-of) (alter-var-root #'c/requires-of (fn [f] (fn [x p] (swap! read conj p) (f x p))))
+(b/missing-ns um prog ours?)
+(let [plan (->> (str/split-lines (slurp (str D "plan-files.txt"))) (map (fn [l] (str/replace l #"^.*/runs/after-3/um/" "/home/user/um/")))
+                (remove (fn [l] (or (str/includes? l "/bench/") (not (re-find #"\.(vs|cljc?)$" l))))) set)]
+  (println "files read" (count @read) "of the plan's own and library files" (count plan) "not read" (pr-str (remove @read plan)) "read, not in the plan" (pr-str (remove plan @read))))
+(println "with vs's own files read too:" (pr-str (b/missing-ns um prog)))
+;; the check itself sees one: a namespace of each depth taken away
+(doseq [n ["usermanager.model.user_manager" "ring.util.codec" "next.jdbc.sql"]]
+  (let [n (str/replace n "_" "-") l0 c/lib-path]
+    (with-redefs [c/lib-path (fn ([x ns] (when-not (= ns n) (l0 x ns))) ([x ns d q] (when-not (= ns n) (l0 x ns d q))))]
+      (println "  without" n "->" (pr-str (b/missing-ns (assoc um :memo (atom {})) prog ours?))))))
+;; every Clojure file of the 40 libraries as the program itself: what is called missing, and by whom
+(let [fs* (for [r (str/split roots #":") f (file-seq (java.io.File. ^String r)) :let [p (str f)] :when (re-find #"\.cljc?$" p)] p)
+      ms (keep (fn [p] (when-let [m (try (b/missing-ns um p ours?) (catch Throwable e [(str e) p]))] [(first m) (second m)])) fs*)]
+  (println "library files asked" (count fs*) "called missing:") (doseq [[n who] (sort-by first (group-by first ms))] (println "  " n "by" (str/join " " (distinct (map second who))))))
+;; the namespaces of Clojure's own jar, with no library root given: which of them vs has
+(let [z (java.util.zip.ZipFile. "/root/.m2/repository/org/clojure/clojure/1.12.5/clojure-1.12.5.jar") x (ctx "/dev/shm/g2x" {"VS_SOURCE_DIR" "/dev/shm/g2x/none"})
+      ns* (sort (distinct (keep (fn [e] (when-let [[_ n] (re-find #"^(clojure/.*)\.clj$" (str e))] (let [t (slurp (.getInputStream z e))] (second (re-find #"(?m)^\(ns\s+(?:\^\{[^}]*\}\s*)?([\w.\-]+)" t))))) (enumeration-seq (.entries z)))))
+      gone (filter (fn [n] (and (not (contains? #{"clojure.core" "clojure.test"} n)) (nil? (c/lib-path x n)) (not (c/art-has-ns? x n)) (not (c/core-serves-ns? x n)))) ns*)]
+  (println "Clojure's namespaces" (count ns*) "not in vs:" (str/join " " gone)))
+;; every namespace the served streams carry
+(let [x (ctx "/dev/shm/g2x" {"VS_SOURCE_DIR" "/dev/shm/g2x/none"})
+      ns* (distinct (mapcat (fn [d] (str/split-lines (or (fs/read-text (str d "/namespaces")) ""))) (.listFiles (java.io.File. "/root/.cache/vs-hosts/eve-stream"))))
+      gone (filter (fn [n] (and (seq n) (not (str/starts-with? n "eve")) (nil? (c/lib-path x n)) (not (c/art-has-ns? x n)) (not (c/core-serves-ns? x n)))) ns*)]
+  (println "served namespaces" (count ns*) "without a source on the roots:" (str/join " " gone)))
+(shutdown-agents)

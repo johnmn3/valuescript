@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export VS_LIB_ROOTS=/dev/shm/ep/over:/dev/shm/ep/lib FRONT=${FRONT:-$N/front/front6.wasm} RC=${RC:-post}
+s=$(date +%s.%N); bash $N/r.sh /dev/shm/ep vs run p.vs 2>&1 | tail -4 | cut -c1-300; echo "$(echo "$(date +%s.%N)-$s"|bc | cut -c1-5) s"; D=$(ls -d /dev/shm/rc-$RC/u/vs/run-records/*/*shm%ep%p.vs); ls -la --time-sort=yes $D 2>/dev/null | grep -v forms- | cut -c30- | head -12; [ -f $D/plan ] && head -c 3000 $D/plan

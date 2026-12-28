@@ -1,0 +1,6 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N W=/dev/shm/g2x/me/par X="$1"
+[ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -gt 5000 ] || { echo "too little memory"; exit 7; }
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache /root/.cache || exit 9
+A=$N/w9/T2/src/engine/aot; export VS_AOT_DIR=$A VS_AOT=$A/out/vs-aot VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+for x in $X; do ( [ $x = TA0 ] && export VS_TYPES=0 || export VS_TYPES=1; d=${x%0}; s=$(date +%s%N); timeout 58 $A/out/vs-embed-native --engine $VS_AOT --exec-load abi --dir $W/$d::/ $N/all/img/byform4.wasm session lazy macros library session.vs < $W/$d.in 2> $W/$x.err > $W/$x.out; echo "$x exit $? $(( ($(date +%s%N)-s)/1000000 )) ms, F rows $(grep "^F " $W/$x.out | grep -vc " cost "), $(tail -1 $W/$x.out)" ); done'

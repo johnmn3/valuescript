@@ -1,0 +1,5 @@
+(ns copen.shims (:import [java.util Base64 StringTokenizer]))
+;; two shims that are in no served list (toolchain/eve-closure.txt, cohost-closure.txt): compiled from source in the user's program
+(println (.encodeToString (Base64/getEncoder) (.getBytes "hello")))
+(let [t (StringTokenizer. "a,b;c" ",;")]
+  (println (.countTokens t) (.nextToken t) (.nextToken t) (.hasMoreTokens t)))

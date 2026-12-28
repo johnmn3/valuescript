@@ -1,0 +1,147 @@
+import re
+B='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w3/b/'
+def sub(f,prs):
+    s=open(B+f,encoding='utf8').read()
+    for a,b in prs:
+        assert s.count(a)==1,(f,s.count(a),a[:80]); s=s.replace(a,b)
+    open(B+f,'w',encoding='utf8').write(s)
+R='src/vs/toolchain/records.vs'
+s=open(B+R,encoding='utf8').read()
+i=s.index('(defn- stmt-named! [src us recs reqbytes]'); j=s.index(';; ── the divergence mark',i)
+new='''(defn form-units
+  "the units one file's load framed, each at its reader form -> {first-record [form seq statement start end]}.
+   spans: [[start end] …], the file's top-level forms; zrows: [[first-record records start end] …], the session's Z rows,
+   where each form it compiled stands (boot.vs ses_unit; an expansion's form stands at its reader form's end); us:
+   [[first-record name start end] …], a K row's unit with its span, any other with nils. A unit no row places is left out.
+   A form has more records than one unit when it is a `do`, a macro call or a defn (its Var's store is a unit of its
+   own): seq is the unit's rank among them, and an unnamed one's number is j, then j + 1,000,000 a unit (request-units).
+   MEASURED before (2026-12-26, dev image 32cd4035276eca52): the form was read off the unit's root number less one
+   offset, though a defn has two roots and a `do` one a form of its own — of usermanager's statements 1,701 had no
+   record, and in a file of ten forms `(note :one)`'s record carried the span of the `do` after it, so an edited
+   statement would have stood as fresh"
+  [spans zrows us]
+  (let [n (count spans)
+        at (fn [s e]   ;; the last form that starts before e holds it
+             (loop [lo 0 hi n]
+               (if (< lo hi)
+                 (let [mid (quot (+ lo hi) 2)] (if (< (first (nth spans mid)) e) (recur (inc mid) hi) (recur lo mid)))
+                 (when (and (> lo 0) (<= (first (nth spans (dec lo))) s) (<= e (second (nth spans (dec lo))))) (dec lo)))))
+        zs (vec zrows)
+        los (mapv first zs)
+        z-of (fn [r0] (let [k (dec (bisect-right los r0))]
+                        (when (>= k 0) (let [z (nth zs k)] (when (< r0 (+ (first z) (second z))) z)))))
+        placed (keep (fn [[r0 nm s e]]
+                       (let [[s e] (if (some? s) [s e] (let [z (z-of r0)] (if z [(nth z 2) (nth z 3)] [nil nil])))
+                             j (when (some? s) (at s e))]
+                         (when (some? j) [j r0 nm])))
+                     us)
+        by-form (reduce (fn [m [j r0 nm]] (assoc m j (conj (get m j []) [r0 nm]))) {} placed)]
+    (reduce (fn [out [j v]]
+              (loop [v (b/sort-by-index (fn [x y] (< (first x) (first y))) v) k 0 m 0 out out]
+                (if (empty? v)
+                  out
+                  (let [[r0 nm] (first v) un (nil? nm) [s e] (nth spans j)]
+                    (recur (rest v) (inc k) (if un (inc m) m)
+                           (assoc out r0 [j k (when un (+ j (* m 1000000))) s e]))))))
+            {} (sort-by first (vec by-form)))))
+
+(defn- stmt-named! [src us recs reqbytes zrows]
+  (when-not (contains? compiler-corpus src)
+    (let [late? (fn [m] (or (= (:seq m) 1000000) (clo? (or (:name m) ""))))
+          mine (filterv (fn [u] (let [m @u] (and (not (:held m)) (not (late? m))))) us)
+          srcbytes (some (fn [u] (get reqbytes (:req @u))) us)]
+      (when (and (seq (filterv (fn [u] (nil? (:s @u))) mine)) (some? srcbytes))
+        (let [spans (mapv (fn [[f s]] [s (+ s (count f))]) (form-texts srcbytes))
+              nsn (or (ns-of srcbytes) (basename-noext src))
+              at (form-units spans zrows (mapv (fn [u] (let [m @u] [(:r0 m) (:name m) (:s m) (:e m)])) mine))
+              many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
+              lost (atom [])]
+          (doseq [u mine]
+            (let [m @u v (get at (:r0 m))]
+              (if (nil? v)
+                (when (nil? (:s m)) (swap! lost conj (if (:name m) (py-text (:name m)) (str "record " (:r0 m)))))
+                (let [[j k stmt s e] v]
+                  (when (> (get many j) 1) (swap! u assoc :seq k))
+                  (when (nil? (:s m)) (swap! u assoc :s s :e e))
+                  (when (nil? (:name m)) (swap! u assoc :name (cat* nsn "/__form" (str stmt))))))))
+          (when (seq @lost)
+            (println (cat* "RECORDS-UNPLACED " (py-text src) ": " (str (count @lost)) " units stand at no form the session named, first "
+                           (first @lost) " — the records do not hold the whole file"))))))))
+
+'''
+s=s[:i]+new+s[j:]
+open(B+R,'w',encoding='utf8').write(s)
+sub(R,[('"X" "F"})','"X" "F" "Z"})'),
+ ('(if forms (stmt-form-spans! ctx src us recs reqsrc reqbytes) (stmt-named! src us recs reqbytes))',
+  '''(if forms
+          (stmt-form-spans! ctx src us recs reqsrc reqbytes)
+          (stmt-named! src us recs reqbytes (get zrows src [])))''')])
+K='src/vs/kernel/wasm/boot.vs'
+sub(K,[
+('''     ;; the top-level form spans of STRING_LEAF src into block b ([start, end) pairs from b+8; b 0 only counts) -> the
+     ;; count, or -1 (a `#_` or `#?` at the top level, or a span the rules cannot advance over)
+     (wasm/defn- ses_scan [src b]
+       (wasm/let [n 0 i 0 s 0 e 0 k 0 c 0]
+''','''     ;; i at a `#?(` -> 1 when the reader takes a branch of it, else 0 (vs.reader rc-feature?: `:default`, `:vs`, or the file's
+     ;; dialect, the string literal at $dp that `#vs/dialect` named), or -1 for `#?@(`, which reads as any number of forms
+     (wasm/defn- ses_cond [src i n dp]
+       (wasm/let [f 0 e 0 l 0 k 0]
+         (wasm/set! i (wasm/+ i 2))
+         (wasm/when (wasm/or (wasm/>= i n) (wasm/not= (ses_b src i) 40)) (wasm/return -1))
+         (wasm/set! i (wasm/+ i 1))
+         (wasm/block d
+           (wasm/loop lp
+             (wasm/set! f (ses_skip src i n))
+             (wasm/br-if d (wasm/or (wasm/>= f n) (wasm/= (ses_b src f) 41)))
+             (wasm/when (wasm/not= (ses_b src f) 58) (wasm/return -1))
+             (wasm/set! e (ses_tok src f n))
+             (wasm/set! l (wasm/- (wasm/- e f) 1))
+             (wasm/when (wasm/and (wasm/= l 7) (wasm/= (ses_b src (wasm/+ f 1)) 100)) (wasm/return 1))   ;; :default
+             (wasm/when (wasm/and (wasm/= l 2) (wasm/= (ses_b src (wasm/+ f 1)) 118)) (wasm/return 1))   ;; :vs
+             (wasm/when (wasm/= (ses_b src (wasm/+ dp (wasm/+ l 1))) 34)   ;; the dialect is l bytes
+               (wasm/set! k 0)
+               (wasm/block m
+                 (wasm/loop ml
+                   (wasm/when (wasm/>= k l) (wasm/return 1))
+                   (wasm/br-if m (wasm/not= (ses_b src (wasm/+ (wasm/+ f 1) k)) (ses_b src (wasm/+ (wasm/+ dp 1) k))))
+                   (wasm/set! k (wasm/+ k 1))
+                   (wasm/br ml))))
+             (wasm/set! i (ses_form src (ses_skip src e n) n))
+             (wasm/when (wasm/<= i e) (wasm/return -1))
+             (wasm/br lp)))
+         0))
+     ;; the top-level form spans of STRING_LEAF src into block b ([start, end) pairs from b+8; b 0 only counts) -> the
+     ;; count, or -1 (a `#_`, a `#?@`, a `#?` in a file that names no dialect, or a span the rules cannot advance over). A
+     ;; `#?(…)` the reader takes a branch of is one form, its span the whole conditional's; one it takes none of is none.
+     ;; MEASURED before (2026-12-26): a file with a `#?` at its top level had no span at all — clout.core, com.stuartsierra.
+     ;; component and two of camel-snake-kebab's, whose every form was compiled again on every edit
+     (wasm/defn- ses_scan [src b]
+       (wasm/let [n 0 i 0 s 0 e 0 k 0 c 0 dp 0]
+'''),
+('''               (wasm/when (wasm/bit-or (wasm/= c 95) (wasm/= c 63)) (wasm/return -1)))
+             (wasm/set! e (ses_form src i n))
+''','''               (wasm/when (wasm/= c 95) (wasm/return -1))
+               (wasm/when (wasm/= c 118)   ;; `#vs/dialect "clj"`: where its string stands
+                 (wasm/set! dp (ses_skip src (ses_tok src i n) n))
+                 (wasm/when (wasm/or (wasm/>= dp n) (wasm/not= (ses_b src dp) 34)) (wasm/return -1)))
+               (wasm/when (wasm/= c 63)
+                 (wasm/when (wasm/zero? dp) (wasm/return -1))
+                 (wasm/set! c (ses_cond src i n dp))
+                 (wasm/when (wasm/< c 0) (wasm/return -1))
+                 (wasm/when (wasm/zero? c)
+                   (wasm/set! i (ses_form src i n))
+                   (wasm/when (wasm/<= i s) (wasm/return -1))
+                   (wasm/br l))))
+             (wasm/set! e (ses_form src i n))
+'''),
+('''             ;; THE MACRO LOAD (U2.5): Clojure loads each top-level form before it compiles the next, so a macro defined in a
+''','''             ;; WHERE A FORM STANDS: `Z <first record> <records> <span start> <span end> 0 0 -` for a form with records and no
+             ;; K row — a statement, an expansion's def, the Var store of a defn (its span empty, at its reader form's end) — so
+             ;; the writer keeps each unit under the form it came from (records.vs form-units) and never counts roots for it
+             (wasm/when (wasm/and (wasm/= nsp pnf) (wasm/>u (ses_nrec stg) rec0))
+               (wasm/when (wasm/or (wasm/zero? ck) (wasm/not= nerr nerr0))
+                 (ses_row ss 90 rec0 (wasm/- (ses_nrec stg) rec0)
+                   (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
+                   (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))) 0 0 0)))
+             ;; THE MACRO LOAD (U2.5): Clojure loads each top-level form before it compiles the next, so a macro defined in a
+''')])

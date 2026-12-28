@@ -1,0 +1,27 @@
+# two small sessions with types on: A compiles time, io, parsing, response; B compiles response over the other three's records and A's type texts
+import os,shutil,sys
+P='/dev/shm/g2x/me/par/'
+def reqs(b):
+    p=0; r=[]
+    while p<len(b):
+        e=b.index(b'\n',p); op,i,n=b[p:e].decode().split(); n=int(n); r.append((op,b[e+1:e+1+n])); p=e+1+n
+    return r
+def stream(rs): return b''.join(b'%s %d %d\n%s'%(op.encode(),i,len(x),x) for i,(op,x) in enumerate(rs,1))
+r1=reqs(open(P+'keep/S1.in','rb').read()); own=[k for k,(op,x) in enumerate(r1) if op=='load' and x.startswith(b'lib')]
+names=[r1[k][1].decode().split('%')[-1] for k in own[:4]]; print(names)
+assert names[3]=='response.clj'
+for d in ('TA','TB'):
+    os.makedirs(P+d,exist_ok=True)
+    for f in os.listdir(P+'S1'):
+        if f.startswith(('unit-','types-','facts-','eve')) or any(f.endswith('%'+n) for n in names): shutil.copy(P+'S1/'+f,P+d+'/'+f)
+end=[('emit',b''),('dump',b'')]
+A=r1[:own[3]+1]
+open(P+'TA.in','wb').write(stream(A+end))
+# B: the three loads (and their ns forms) out; the three's records and types in, before response's ns form
+skip=set(k for o in own[:3] for k in (o,o-1))
+idx=[58,56,57]
+for i in idx: shutil.copy(P+'S2/unit-%d.vsrb'%i,P+'TB/')
+ins=[('inst',b'ty-%d.vsrb'%i) for i in idx]+[('inst',b'unit-%d.vsrb'%i) for i in idx]
+body=[x for k,x in enumerate(r1[:own[3]+1]) if k not in skip]
+open(P+'TB.in','wb').write(stream(body[:-2]+ins+body[-2:]+end))
+print(len(A),len(body)+6)

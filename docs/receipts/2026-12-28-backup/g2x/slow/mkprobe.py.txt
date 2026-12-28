@@ -1,0 +1,22 @@
+import os,re,shutil
+W='/tmp/claude-0/s/034846819771/scratchpad/g2x/slow/'; O='/dev/shm/rx/wv/hv1/vs/toolchain/'; N=W+'t/src/vs/toolchain/'; M='/dev/shm/g2x/slow/mp/'
+os.makedirs(M+'vs/tco',exist_ok=True); os.makedirs(M+'vs/tcn',exist_ok=True)
+def one(s,a,b): assert s.count(a)==1,(s.count(a),a); return s.replace(a,b)
+for src,ns in ((O,'tco'),(N,'tcn')):
+    for f in ('records','session','wasm','bytes','sha256'):
+        s=open(src+f+'.vs').read()
+        if f=='records':
+            s=one(s,'(:text ctx)\n    rt','(:text ctx)\n    rt')
+            s=one(s,"(:overflow ctx) (when (:load ctx) (or (:load m0) 0)) (:of m0))]\n","(:overflow ctx) (when (:load ctx) (or (:load m0) 0)) (:of m0))\n         _ (pm :w-record-text)]\n")
+            i=s.index('(defn- write-unit'); h=s[i:]
+            a=h.index('        ;; ONE COPY OF A CLOSURE'); h=h[:a]+'        _ (pm :w-read-raws)\n'+h[a:]
+            a=h.index('        keep (first (reduce'); h=h[:a]+'        _ (pm :w-canonical)\n'+h[a:]
+            s=s[:i]+h
+            i=s.index('(defn write\n'); h=s[i:]
+            h=one(h,'        rows (parse-rows ','        _ (pm :before-rows)\n        rows (parse-rows ')
+            h=re.sub(r'(        _ \(trace \(str "write: rows )',r'        _ (pm :parse-rows)\n\1',h,count=1)
+            h=one(h,'        _ (trace "write: units-of")','        _ (pm :units-of)\n        _ (trace "write: units-of")')
+            s=s[:i]+h+'\n(defn prof-reset! [] (reset! prof {}))\n(defn prof-report [] (pm-report))\n'
+        if ns=='tco': os.makedirs(W+'tvp/toolchain',exist_ok=True); open(W+'tvp/toolchain/'+f+'.vs','w').write(s)
+        s=s.replace('vs.toolchain.','vs.'+ns+'.')
+        open(M+'vs/'+ns+'/'+f+'.vs','w').write(s)

@@ -1,0 +1,14 @@
+import os,re,sys,time,collections
+T=sys.argv[2]; want=set()
+for ns in os.listdir(T):
+    for d in os.listdir(T+'/'+ns):
+        try: s=open(T+'/'+ns+'/'+d+'/record','rb').read()
+        except OSError: continue
+        want|={m[:16] for m in re.findall(rb"^module .* sha256:([0-9a-f]{64})",s,re.M)}
+h=collections.Counter(); 
+for d,_,fs in os.walk(sys.argv[1]):
+    for f in fs:
+        if f.endswith('.o'):
+            b=open(d+'/'+f,'rb').read(); m=set(re.findall(rb'vsmod_describe_([0-9a-f]{16})',b))&want
+            if m: st=os.stat(d+'/'+f); h[time.strftime('%m-%d %H:%M',time.gmtime(st.st_mtime-5*3600)),st.st_nlink]+=len(m)
+for k in sorted(h): print(k,h[k])

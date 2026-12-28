@@ -1,0 +1,27 @@
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; W=$A/p5; R=/dev/shm/rr-um/run-g; mkdir -p $R; find $R -type f -delete; cp -r /home/user/um/resources /home/user/um/deps.edn /home/user/um/src $R/; cd $R; source $A/s3/rr/grant
+export PORT=8144 MREC_FUNCS=funcs VS_MESH_SNAP=0 VS_MESH_CWASM_DIR=$A/s3/th/boots VS_RECORD_GROUPS=/dev/shm/rr-um/um.so
+cat > $R/g.py <<'X'
+import gdb,bisect
+gdb.execute('set pagination off'); gdb.execute('handle SIGSEGV SIGUSR2 SIGUSR1 nostop noprint pass')
+gdb.execute('break mrec_brk'); gdb.execute('run')
+T=[]; F={}
+for l in open('funcs'):
+    a,n,i=l.rsplit(' ',2)[0].split(' ',1)[0] if 0 else l.split(' ')[0],' '.join(l.split(' ')[1:-1]),int(l.split(' ')[-1]); T.append((int(a,16),n,i))
+    if n=='core': F[i]=int(a,16)
+T.sort(); K=[t[0] for t in T]
+gdb.execute('delete'); gdb.execute('break *%d'%F[3701])
+class B(gdb.Breakpoint):
+  def stop(self): global L; f=gdb.newest_frame(); L=(int(f.read_register('rdi')),int(f.read_register('rsi'))&0xffffffff); return False
+B('*%d'%F[3707])
+import struct
+def blk(p,n=48):
+  q=gdb.selected_inferior(); mb=struct.unpack('<Q',bytes(q.read_memory(L[0]&0xffffffffffffffff,8)))[0]; return bytes(q.read_memory(mb+p,n))
+for k in range(1):
+    gdb.execute('continue'); f=gdb.newest_frame(); print('HIT',L); b=blk(L[1]); w=struct.unpack('<12I',b); print('  F blk',b[:4],w); c=blk(w[5],300) if w[5]>65536 else b''; print('  F cid',c[24:24+c[16]] if c else w[5]); n=0
+    try:
+        while f and n<3:
+            pc=int(f.pc()); i=bisect.bisect_right(K,pc)-1; print('  F',f.name() or '',T[i][1:] if i>=0 and pc-T[i][0]<2000000 else ''); f=f.older(); n+=1
+    except Exception as e: print(e)
+gdb.execute('kill')
+X
+timeout 90 gdb -q -batch -x $R/g.py --args $A/s3/th/emb/vs-embed-native mesh $W/core.wasm --workers 1 --symtab $W/lk/valuescript.symtab --records /dev/shm/rr-um/d.man < /dev/null > $R/g.out 2>&1; grep -a 'HIT\|^  F' $R/g.out | cut -c1-150 | head -90; grep -a 'stub ' $R/g.out | sort | uniq -c; tail -5 $R/g.out | cut -c1-200

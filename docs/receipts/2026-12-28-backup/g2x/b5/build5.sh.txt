@@ -1,0 +1,7 @@
+# build5.sh: byform5 and core4 from the emitted ports, then their native code, in a directory of their own. ONLY on the coordinator's go
+B=/tmp/claude-0/s/034846819771/scratchpad/g2x/b5; A=/tmp/claude-0/s/034846819771/scratchpad/la/s3/all; O=${OUT:-/dev/shm/g2x/b5}; mkdir -p $O; r=$(/home/user/k6logs/ram); [ $r -ge $([ -n "$NATIVE" ] && echo 5000 || echo 4000) ] || { echo "RAM $r"; exit 1; }
+bash $B/splice5.sh image $O/byform5.wasm | tee $O/image.log; grep -q VALID $O/image.log || exit 1
+bash $B/splice5.sh core $O/core4.wasm | tee $O/core.log; grep -q VALID $O/core.log || exit 1
+cp $A/img/byform4.names $O/byform5.names; cp $A/img/byform4.symtab $O/byform5.symtab; cp $A/nb/core3.wasm.tcb.json $O/core4.wasm.tcb.json; cp $A/nb/core3.run $O/core4.run
+[ -z "$NATIVE" ] && { echo "SPLICED ONLY (NATIVE=1 builds)"; exit 0; }
+bash $A/nb2.sh $O/byform5.wasm; bash $A/nb2.sh $O/core4.wasm; echo BUILD5-END

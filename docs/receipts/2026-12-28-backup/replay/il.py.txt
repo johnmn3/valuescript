@@ -1,0 +1,13 @@
+import os,glob,re,sys,collections
+S='/tmp/claude-0/s/034846819771/scratchpad'; R=glob.glob(S+'/bench/runs/after-3/kept/run-records/*/*/')[0]+'records/'; O='/dev/shm/rx/rep/w-%s/records/'%sys.argv[1]
+def inl(D):
+    m={}
+    for d,_,fs in os.walk(D):
+        if 'record' in fs: m[os.path.relpath(d,D)]=set(x.split()[0].strip('"') for x in re.findall(r'\ninline ([^\n]*)',open(d+'/record','rb').read().decode('latin1')))
+    return m
+A,B=inl(R),inl(O); more=collections.Counter(); less=collections.Counter(); ex={}
+for p in B:
+    if p in A:
+        for x in B[p]-A[p]: more[x]+=1; ex.setdefault(x,p)
+        for x in A[p]-B[p]: less[x]+=1; ex.setdefault(x,p)
+print('inlined here, not in the launch:',[(x,c,ex[x]) for x,c in more.most_common(12)]); print('inlined in the launch, not here:',[(x,c,ex[x]) for x,c in less.most_common(12)])

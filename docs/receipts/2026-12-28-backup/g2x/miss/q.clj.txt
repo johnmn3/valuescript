@@ -1,0 +1,4 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/g2x/miss/load.clj")
+(require '[vs.main.read :as rd])
+(prn (rd/read-forms (rd/strip-noise "(ns k.a \"d\")\n(ns ^{:doc \"made here\" :x [1]} k.c)\n(ns ^:dead k.d (:require x))\n(in-ns 'k.e)\n(in-ns (quote k.f))\n;; (in-ns 'k.g)\n(clojure.core/in-ns 'k.h)\n#?(:clj (in-ns 'k.i))")))
+(shutdown-agents)

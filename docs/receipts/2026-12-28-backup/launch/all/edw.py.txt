@@ -1,0 +1,34 @@
+p='src/vs/main/run.vs'; s=open(p,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:140]); s=s.replace(a,b)
+r('''   when none is left -> them"
+  [f gone more]
+  (let [ls (vec''','''   when none is left"
+  [f gone more]
+  (when (or (seq gone) (seq more))
+   (let [ls (vec''')
+r('''      (fs/unlink f))
+    ls))
+''','''      (fs/unlink f)))))
+''')
+r('''(cond-> {:templates (ses/builder-templates? img)} loads (assoc :keep-order true :keep-drophc true :loads true))''','''(cond-> {:templates (ses/builder-templates? img) :keep-drophc true} loads (assoc :keep-order true :loads true))''')
+r('''      (doseq [[op f] steps] (when (= op :file)''','''      (let [used (set (keep (fn [[op f]] (when (= op :inst) (fs/basename f))) steps))]
+        (doseq [o (or (fs/list-names rd) [])] (when (and (str/starts-with? o "bundle-") (not (contains? used o))) (fs/rm-rf (str rd "/" o)))))
+      (doseq [[op f] steps] (when (= op :file)''')
+i=s.index('        (let [_ (when core\n'); j=s.index('            defs (inc-defs p)\n',i)
+s=s[:i]+'''        (let [_ (when (and core (or h1 (false? hv))) (fs/write-file partial @texts))
+              _ (when (and core (not (false? hv)))
+                  (b/err! ctx (str "vs: " file " is linked whole: "
+                                   (cond (or (seq rest1) partial?) (str "its records do not hold it (" (str/join ", " (take 3 (or (seq rest1) (seq changed)))) ")")
+                                         (fs/file? (str rd "/harvest.unplaced")) (str "a unit of it has no record (" rd "/harvest.unplaced)")
+                                         :else "the ready-made core is not the core it runs on") "\\n")))
+              kept (when-not (string? hv) (linked (lkey-of p)))]
+        (if kept
+          (do (launch! (link-of kept)) (run-exec ctx (link-of kept) workers args capture))
+        (let [
+'''+s[j:]
+r('''(fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem)))))))))))))))))))''','''(fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem))))))))))))))))))))))''')
+s=s.replace('''        (let [
+            defs (inc-defs p)''','''        (let [defs (inc-defs p)''')
+open(p,'w',encoding='utf8').write(s)

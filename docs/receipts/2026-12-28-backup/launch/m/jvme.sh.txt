@@ -1,0 +1,8 @@
+# jvme.sh <label> <src dir> [<library root put first>]: the JVM's start to its first page with these sources
+U=/tmp/claude-0/s/034846819771/scratchpad/la/p5; [ -z "$NN" ] && exec unshare -n env NN=1 bash $0 "$@"
+python3 -I -c 'import socket,fcntl,struct
+s=socket.socket(); fcntl.ioctl(s,0x8914,struct.pack("16sh22x",b"lo",1))'
+R=/dev/shm/jvme; rm -rf $R; mkdir -p $R; cp -r /home/user/um/resources /home/user/um/deps.edn $R/; cp -r $2 $R/src; cd $R; export PORT=8143 no_proxy='*'; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
+s=$(date +%s%N); timeout 100 java -cp "src:resources:${3:+$3:}/home/user/um-deps/jars/*" clojure.main -m usermanager.main < /dev/null > out 2> err & P=$!
+c=000; while kill -0 $P 2>/dev/null; do c=$(/usr/bin/curl -s -o b1 -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.2; done; e=$(( ($(date +%s%N)-s)/1000000 ))
+kill $P; wait $P 2>/dev/null; echo "JVM $1: $c after $e ms, load $(cut -c1-14 /proc/loadavg)"; cp b1 /dev/shm/jvme.b1

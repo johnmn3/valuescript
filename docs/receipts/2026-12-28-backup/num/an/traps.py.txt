@@ -1,0 +1,9 @@
+import re,sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/num/an')
+B='/tmp/claude-0/s/034846819771/scratchpad/r2d/src/vs/'
+for f in('analyzer.vs','analyzer_scope.vs'):
+    fn='';k=0
+    for i,l in enumerate(open(B+f),1):
+        m=re.match(r'\((?:defn-?|def)\s+(\S+)',l)
+        if m: fn=m[1]
+        c=re.sub(r'(?<!\\);.*','',l) if '"' not in l.split(';')[0] or l.lstrip().startswith(';') else l
+        if re.search(r'\((subs|last-index-of|index-of|substring-from|string-slice|char-code-at|str-index-of|\.indexOf|\.lastIndexOf|\.length|\.substring|\.charAt|\.charCodeAt|vs\.core/rt-(?:str-find|subs|str-len)\S*|str-last-slash|string-length)\s',c): print(f[:-3],i,fn,c.strip()[:170])

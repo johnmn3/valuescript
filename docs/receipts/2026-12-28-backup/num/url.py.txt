@@ -1,0 +1,19 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+f='src/java/net/URL.vs'; t=open(f).read()
+a=t.index('(defn- index-from'); b=t.index('(defn -of\n'); m=t[a:b]
+k=m.count('(subs spec '); m=m.replace('(subs spec ','(vs.core/byte-subs spec '); print(k)
+t=t[:a]+m+t[b:]; open(f,'w').write(t)
+ed(f,('  (let [j (s/index-of (subs st from) c)] (if (nil? j) -1 (+ from j))))','  (let [j (vs.core/byte-index-of st c from)] (if (nil? j) -1 j)))'),
+ ('(let [lim0 (count spec)','(let [lim0 (vs.core/byte-count spec)'))
+f='src/java/net/URLDecoder.vs'
+ed(f,('(subs s k (+ k 2)) "\\"")','(apply str (take 2 (vs.core/byte-subs s k (vs.core/byte-count s)))) "\\"")'),
+ ('(let [n (count s)]','(let [n (vs.core/byte-count s)]'),
+ ('(conj out (subs s run k)) out))\n','(conj out (vs.core/byte-subs s run k)) out))\n'),
+ ('(conj out (subs s run k)) out)]','(conj out (vs.core/byte-subs s run k)) out)]'),
+ ('(byte (escape-byte','(bytes (escape-byte'))
+ed('src/java/net/URLEncoder.vs',('(range (count bs))','(range (vs.core/byte-count bs))'))
+import re
+for f in ('src/java/nio/charset/Charset.vs','src/java/nio/charset/cjk.vs'):
+    t=open(f).read(); n=t.count('(byte '); t=t.replace('(byte ','(bytes '); m=t.count('(count bs)'); t=t.replace('(count bs)','(vs.core/byte-count bs)'); q=t.count('(subs bs '); t=t.replace('(subs bs ','(vs.core/byte-subs bs ')
+    print(f,n,m,q); open(f,'w').write(t)
+t=open('src/java/nio/charset/Charset.vs').read(); print([l for l in t.split('\n') if 'map byte' in l])

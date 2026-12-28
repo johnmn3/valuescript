@@ -1,0 +1,12 @@
+# ses.sh: the small program's modules, compiled by the dev image's session as `vs run` does (nothing of it runs)
+source /home/user/k6logs/env; P=/tmp/claude-0/s/034846819771/scratchpad/la/s3/th; I=/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm
+rm -f $P/s/m*.wasm $P/s/*.rec; cp $P/q/lib/tools.vs $P/s/tools.vs; cp $P/q/main.vs $P/s/main.vs
+python3 -I - $P <<'X'
+import sys
+P=sys.argv[1]
+a='(ns lib.tools {:vs/lang true})'; b='(ns main {:vs/lang true} (:require [lib.tools :as t]))'
+R=[('eval',a),('load','tools.vs'),('eval',b),('load','main.vs'),('emit',''),('dump','')]
+open(P+'/s.in','w').write(''.join(f'{o} {i} {len(t)}\n{t}' for i,(o,t) in enumerate(R)))
+X
+PRIO=5 /home/user/k6logs/share timeout 100 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir $P/s::/ $I session lazy macros library main.vs < $P/s.in > $P/s.rows 2> $P/s.err; echo "rc $?"
+cut -d' ' -f1 $P/s.rows | sort | uniq -c | tr '\n' ' '; ls $P/s | head -80 | tr '\n' ' '; tail -2 $P/s.err | cut -c1-200; cut -c1-150 $P/s.rows | head -80

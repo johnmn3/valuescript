@@ -1,0 +1,2 @@
+cd /dev/shm/g2x/ses; A=/tmp/claude-0/s/034846819771/scratchpad/bench/after; K=$A/src/vs/kernel/wasm/valuescript-dev.wasm
+bash cc.sh hot $1; bash cc.sh link $1; rm -f $1/*.o; ls $A/src/engine/aot/prebuilt/3d879*/linux-x86_64/; MIN=4000 SO=$PWD/$1.so bash rep.sh $1-12 $K $PWD/in12; R=/tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs; cmp $R/d12b/all $R/$1-12/all && echo all files equal

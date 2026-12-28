@@ -1,0 +1,7 @@
+# drive10.sh <pid>: after drive9, the web programs, kencode, then the tests that cover the other group 1 files, both forms each. PRIO=0 (named by the coordinator); every start under 10 minutes; results kept
+N=/tmp/claude-0/s/034846819771/scratchpad/num; Q=/home/user/k6logs/share; b=$(date +%s); while [ -n "$1" ] && kill -0 $1 2>/dev/null; do sleep 10; done; export PRIO=0 SINCE=0
+for a in 1 2; do grep -qs '^WEB:' $N/web/out.txt || { $Q bash -c "source /home/user/k6logs/env; . $N/tmpd.sh; timeout 560 python3 -I $N/web/drive.py > $N/web/out.txt 2>&1"; grep -vE '^ok' $N/web/out.txt | tail -40 | cut -c1-300; }; done
+for p in digest_module closures; do grep -qs '^KENC-SAME .*k1' $N/kenc/$p.sum || { $Q bash $N/kenc/run.sh $p > $N/kenc/$p.sum 2>&1; cat $N/kenc/$p.sum; }; done
+left() { for n in $(cat $N/S/order2.n); do [ -e $N/S/done/$n ] || echo $n; done | wc -l; }; z=0
+while [ $(($(date +%s)-b)) -lt 6400 ] && [ $(left) -gt 0 ]; do l=$(left); $Q bash $N/S/hold5.sh; echo "$(date +%T) left $(left)"; python3 -I $N/S/pairs2.py > $N/S/pairs2.out || { echo "a pair differs or fails: stopped"; break; }; [ $(left) = $l ] && { z=$((z+1)); [ $z -gt 1 ] && { echo "two starts did nothing: stopped"; break; }; }; done
+cat $N/S/pairs2.out

@@ -1,0 +1,5 @@
+# arg 1: minutes already waited, for the first hold only
+N=/tmp/claude-0/s/034846819771/scratchpad/num; b=$(date +%s); t=$(wc -l < $N/hc/jobs); s=${1:-0}
+while [ $(ls $N/hc/done | wc -l) -lt $t ] && [ $(($(date +%s)-b)) -lt 7000 ]; do SINCE=$s PRIO=2 /home/user/k6logs/share bash $N/hc/hold3.sh; s=0; done
+for n in $(seq $t); do echo "## $n $(sed -n ${n}p $N/hc/jobs)"; tail -40 $N/hc/done/$n 2>/dev/null | cut -c1-300; done
+echo "--- promise probe against the JVM"; diff $N/pr/probe.jvm $N/pr/probe.def.out

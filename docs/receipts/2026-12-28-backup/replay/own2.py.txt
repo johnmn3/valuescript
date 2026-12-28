@@ -1,0 +1,45 @@
+import sys,re,collections
+S='/tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep/'; L=S+sys.argv[1]
+data=open('/dev/shm/rx/rep/i-st1/in','rb').read(); i=0; req={}
+while i<len(data):
+    j=data.index(b'\n',i); op,r,n=data[i:j].decode().split(); n=int(n); req[int(r)]=(op,data[j+1:j+1+n].decode('latin1')); i=j+1+n
+fileof={r:(p if op=='load' else None) for r,(op,p) in req.items()}
+for r in list(fileof):
+    if fileof[r] is None and req[r][0]=='eval': fileof[r]=fileof.get(r+1)
+def owner(f):
+    if f is None: return 'emit/dump/install'
+    if '%after%src%' in f or 'carried' in f: return "VS's own"
+    if 'seat.vs-src' in f: return 'seat namespaces (libraries\' Java)'
+    if 'cohost' in f: return 'cohost'
+    if '%um%src%' in f or f.startswith('um_run'): return 'program'
+    return 'libraries'
+b=[];st=None
+for l in open(L+'/err',errors='replace'):
+    t,x=l.split(' ',1); t=float(t)
+    if 'building module' in x: st=t
+    if ' linked in ' in x: b.append((st,t))
+# request windows: a request ends at its D row (or the last row naming it)
+end={};first=None
+for l in open(L+'/rows',errors='replace'):
+    p=l.split(' '); t=float(p[0]); first=first or t
+    if p[1] in('D','R','Q') and p[2].isdigit() or p[1]=='V' and p[2].isdigit(): end[int(p[2])]=t
+rs=sorted(end); W={};prev=first
+s0=float(open(L+'/err').readline().split()[0])
+prev=s0
+for r in rs: W[r]=(prev,max(prev,end[r])); prev=max(prev,end[r])
+O=collections.defaultdict(lambda:[0,0,0.0,0.0]); F=collections.defaultdict(lambda:[0,0.0,0.0])
+for r,(a,e) in W.items():
+    k=fileof.get(r); n=0;s=0
+    for x,y in b:
+        if a<=x<e: n+=1;s+=y-x
+    o=O[owner(k)]; o[1]+=n;o[2]+=s;o[3]+=e-a
+    f=F[k]; f[0]+=n;f[1]+=s;f[2]+=e-a
+for k in F: O[owner(k)][0]+=1
+if __name__=='__main__':
+    print('%-36s files builds  build s   wall s'%'owner')
+    for k,o in sorted(O.items(),key=lambda z:-z[1][3]): print('%-36s %4d %5d %8.1f %8.1f'%(k,*o))
+    print()
+    for k,f in sorted(F.items(),key=lambda z:-z[1][2])[:int(sys.argv[2]) if len(sys.argv)>2 else 30]: print('%5.1f s wall %5.1f builds %3d  %s'%(f[2],f[1],f[0],re.sub(r'.*(roots|bench)%','',k or '-').replace('%','/')[:90]))
+    print()
+    for k,f in F.items():
+        if owner(k)=="VS's own": print('%5.1f %5.1f %3d %s'%(f[2],f[1],f[0],re.sub(r'.*after%src%','',k).replace('%','/')))

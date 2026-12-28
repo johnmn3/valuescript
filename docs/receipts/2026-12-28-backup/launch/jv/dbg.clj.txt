@@ -1,0 +1,12 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/deps.clj")
+(let [w "usermanager%main.clj" n (first (keep-indexed (fn [i l] (when (str/ends-with? l w) i)) files)) part (subvec files 0 (inc n)) txt (rd (str R "/src/" (nth files n)))
+      ix (plan/index (into [["" (str "\n" (rd (str O "units/eve.deps")))]] (map (fn [f] [f (str "\n" (rd (str O "units/" f ".deps")))]) part)))
+      used (plan/names-in ix txt)
+      builtin (str/split-lines (or (rd "/dev/shm/rx/builtin.txt") ""))
+      ch (#'plan/changing ix)]
+  (println "used" (count used) (take 60 (shuffle used)))
+  (println "used by ns" (sort-by (comp - val) (frequencies (map (fn [u] (subs u 0 (max 0 (.indexOf u "/")))) used))))
+  (println "stands of cohost.core/str" (#'plan/stands ix "cohost.core/str") (map (fn [d] (dissoc d :deps :code)) (#'plan/defs-of ix "cohost.core/str")))
+  (println "holders" (count (:holders ch)) "statements" (count (set (mapcat val (:holders ch)))) )
+  (println (take 25 (sort-by (comp - val) (update-vals (:holders ch) count))))
+  (println "classes" (count (:classes ch)) "statements" (count (set (mapcat val (:classes ch)))) (take 25 (sort-by (comp - val) (update-vals (:classes ch) count)))))

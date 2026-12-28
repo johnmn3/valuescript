@@ -1,0 +1,76 @@
+p='src/vs/toolchain/records.vs'; s=open(p,encoding='latin1').read()
+L=lambda t:t.encode('utf8').decode('latin1')
+def rep(a,b,n=1):
+    global s
+    a=L(a);b=L(b); assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+rep('''        made (atom {})]   ;; source -> the names this write produced from it (--made=<file>: `<source>\\t<name>` lines)
+''','''        made (atom {})   ;; source -> the names this write produced from it (--made=<file>: `<source>\\t<name>` lines)
+        stand (atom {})]   ;; in a `--load` write, source -> the digests of its forms as they are now
+''')
+rep('''                (doseq [d (no-code src us home-of spans texts zs)] (println (cat* "RECORDS-EMPTY " d " " (py-text src))))
+                (swap! produced into kept)))))
+        (doseq [u us]
+          (let [m @u srcbytes (get reqbytes (:req m))]
+''','''                (doseq [d (no-code src us home-of spans texts zs)] (println (cat* "RECORDS-EMPTY " d " " (py-text src))))
+                (swap! stand assoc src (set (map (fn [t] (cat* "sha256:" (sha t))) texts)))
+                (swap! produced into kept)))))
+        ;; every name is known before a record is written, so a write that would lose one writes nothing (lost-names)
+        (doseq [u us]
+          (let [m @u]
+            (when (:name m)
+              (swap! produced conj (:name m))
+              (when (:held m) (when-let [r (held-record root (:name m) (get reqbytes (:req m)))] (swap! produced conj r))))))
+        (swap! made assoc src @produced)))
+    (let [lost (if load? (lost-names root home-of @made @stand units recs) [])]
+     (if (seq lost)
+      (do (doseq [[src nm] lost] (println (cat* "RECORDS-LOST " (py-text src) " " (py-text nm)))) 3)
+      (do
+    (doseq [src (keys @made)]
+      (let [us (or (om-get units src) [])]
+        (doseq [u us]
+          (let [m @u srcbytes (get reqbytes (:req m))]
+''')
+rep('''              (and (some? only) (not (contains? only (:name m))) (not (contains? held (:name m)))) (swap! produced conj (:name m))
+              (:held m) (do (swap! produced conj (:name m))
+                            (when-let [r (held-record root (:name m) srcbytes)] (swap! produced conj r)))
+''','''              (and (some? only) (not (contains? only (:name m))) (not (contains? held (:name m)))) nil
+              (:held m) nil
+''')
+rep('''                (swap! produced conj nm)
+                (swap! acc update :written conj nm)''','''                (swap! made update src conj nm)
+                (swap! acc update :written conj nm)''')
+rep('''        (trace (str "write: units of " src))
+        (swap! made assoc src @produced)))
+''','''        (trace (str "write: units of " src))))
+''')
+rep('''                                "] — no directory (the layout's rule)")))
+      0)))
+''','''                                "] — no directory (the layout's rule)")))
+      0))))))
+''')
+k=s.index("(defn- held-record\n")
+s=s[:k]+L('''(defn- lost-names
+  "in a `--load` write, [[source name] …]: the records a written source has of a form whose text stands in it unchanged that
+   this write neither makes nor keeps (made: {source #{name}}, stand: {source #{form digest}}; have: every record's name ->
+   [source span order of]). What records a form comes to is its text's and its macros' to say: with neither changed each of
+   them is there again, so one that is not is a loss, whatever the session answered for the form. A form built against a
+   macro this write changes may come to others. MEASURED before (2026-12-27, usermanager, three bodies of
+   ring/util/response.clj edited): file-response's record of the private function its code captures went with nothing in its
+   place, and the launch said nothing"
+  [root have made stand units recs]
+  (let [macros (delay (set (for [[_ us] (om-entries units) u us :let [m @u]
+                                 :when (and (:name m) (not (:held m)) (some (fn [i] (some (fn [[_ l]] (= l "\\x02:macro")) (:leaves (nth recs i)))) (idxs-of u)))]
+                             (:name m))))
+        by-form (fn [src d] (keep (fn [[nm [s span _ of]]] (when (and (= s src) (= d (or span of))) nm)) have))
+        expands? (fn [nm] (let [t (read-bytes (join-path (join-path root (def-rel nm)) "deps"))]
+                            (some (fn [l] (contains? @macros (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))) (if t (text-lines t) []))))]
+    (vec (sort (for [[nm [src span _ of]] have
+                     :let [d (or span of)]
+                     :when (and (contains? made src) (some? d) (not (clo? nm)) (contains? (get stand src #{}) d) (not (contains? (get made src) nm))
+                                (not (some expands? (by-form src d))))]
+                 [src nm])))))
+
+''')+s[k:]
+open(p,'w',encoding='latin1').write(s)
+p='src/vs/main/run.vs'; s=open(p,encoding='latin1').read()
+i=s.index("              (plan/drop! rd)\n              (let [report (with-out-str"); print(s[i:i+1700])

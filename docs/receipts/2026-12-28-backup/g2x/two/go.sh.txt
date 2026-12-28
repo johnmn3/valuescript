@@ -1,0 +1,4 @@
+R=/tmp/claude-0/s/034846819771/scratchpad/g2x/../la/s3/rr/rr.sh
+for t in cf two one; do d=$t; [ $t = one ] && d=two; rm -rf /dev/shm/rr-$t; echo "## build $t"; bash $R $t 1 /tmp/claude-0/s/034846819771/scratchpad/g2x/$d "" $t.clj 2>&1 | grep -v 'nothing supp\|^stream\|^session\|^vs-mesh: \(name\|calls\)' | cut -c1-300; done
+L=/dev/shm/g2x/pr/h.so:/dev/shm/g2x/pr/dt.so:/dev/shm/g2x/pr/door2.so
+for r in 1 2; do for d in 0 23 87; do for w in 1 2 4; do echo "## door $d workers $w"; for t in cf two; do HH=1 HN=1 DM=0 DOOR=$d PRE=$L bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh $t $w 2>&1 | cut -c1-300; grep -i 'trip\|unheld\|crash' /dev/shm/g2x/mx/err | head -3 | cut -c1-200; done; done; done; done

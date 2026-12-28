@@ -1,0 +1,47 @@
+import pickle,re,sys
+sys.argv=['x']; src=open('nm.py').read().split("A=S+'bench")[0]; exec(src)
+A=S+'bench/after/src/vs/'
+fb,b=funcs(A+'kernel/wasm/valuescript-dev.wasm',7000)
+OUT={}
+def loc(x): # locals decl prefix + size
+    n,i=leb(x,0); j=i
+    for _ in range(n): _,j=leb(x,j); j+=1
+    return x[:j],len(x),x[j:j+6]
+def align(mod,lo,hi):
+    fi,a=funcs('/dev/shm/g2x/nmw/%s.wasm'%mod,9000); nm={}
+    for l in open('/dev/shm/g2x/nmw/%s.fn'%mod):
+        p=l.split(); 
+        if len(p)>1: nm[int(p[0])]=p[1]
+    X=[loc(x[1]) for x in a]; Y=[loc(x[1]) for x in b[lo-fb:hi-fb]]
+    n,m=len(X),len(Y); W=900
+    # banded DP maximizing score
+    prev=[0]*(m+1); bt=[]
+    for i in range(n):
+        cur=[0]*(m+1); r=bytearray(m+1); x=X[i]
+        for j in range(m):
+            y=Y[j]; s=-1
+            if x[0]==y[0]:
+                d=abs(x[1]-y[1]); 
+                if d<=3+x[1]*0.12: s=1+(2 if d==0 else 1-d/(4+x[1]*0.12))+(1 if x[2]==y[2] else 0)
+            u=prev[j]+s if s>0 else -1
+            c,k=prev[j+1],1
+            if cur[j]>c: c,k=cur[j],2
+            if u>c: c,k=u,3
+            cur[j+1]=c; r[j+1]=k
+        bt.append(r); prev=cur
+    i,j=n,m; c=0
+    while i and j:
+        k=bt[i-1][j]
+        if k==3: OUT[lo+j-1]=mod+':'+nm.get(fi+i-1,'?'); i-=1;j-=1;c+=1
+        elif k==1: i-=1
+        else: j-=1
+    print(mod,n,m,'matched',c)
+import os
+align('kernel',22,1440)
+align('vars',1990,2045)
+align('boot',1440,2000)
+pickle.dump(OUT,open('O.pkl','wb'))
+D=pickle.load(open('D.pkl','rb'))
+bad=[(i,OUT[i],D[i]) for i in OUT if i in D and '?' not in D[i] and OUT[i].split(':')[1]!=D[i].split(':')[-1].split('/')[-1]]
+print('disagree',len(bad),bad[:20])
+for q in (1031,1041,1098,1110,1134,1136,1127,363,362,361,1608,1821,1936,1929,1950,1925,2029,1956,1938,1942,1908,1475,1930,1922,1873,1473,1197,1138,663,522,1747,448,1059): print(q,OUT.get(q),D.get(q))

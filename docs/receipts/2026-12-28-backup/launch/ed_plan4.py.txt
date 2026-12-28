@@ -1,0 +1,10 @@
+p='all/repo/src/vs/main/java.vs'; s=open(p,encoding='utf-8').read()
+for a,b in [('(fn [] (vec (for [l (rd/source-lines (text ctx f)) m (re-seq make-re l)] (nth m 2))))','(fn [] (made-classes (text ctx f)))'),
+('''(defn java-classes
+''','''(defn made-classes "the classes a source text makes by a literal (make-re), in its order" [t]
+  (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2))))
+
+(defn java-classes
+''')]:
+    assert s.count(a)==1,a; s=s.replace(a,b)
+open(p,'w',encoding='utf-8').write(s)

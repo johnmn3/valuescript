@@ -1,0 +1,16 @@
+;; turn.clj: a form added after the ns form of each file in turn: what plan/turned says
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str] '[vs.toolchain.records :as r] '[vs.main.plan :as plan])
+(def R "/dev/shm/rx/rd/")
+(def fsz (sort (filter #(.endsWith ^String % ".deps") (.list (java.io.File. "/dev/shm/rx/jvd/units")))))
+(def logs (vec (map #(subs % 0 (- (count %) 5)) fsz)))
+(def parts (vec (keep (fn [l] (when-let [t (rd (str R "src/" l))] [l (str "\n" (or (rd (str "/dev/shm/rx/jvd/units/" l ".deps")) ""))])) logs)))
+(def text (memoize (fn [l] (or (rd (str R "src/" l)) ""))))
+(println "parts" (count parts))
+(println "nothing edited" (plan/turned parts #{} text text) "same text" (plan/turned parts #{(first (first parts))} text text))
+(doseq [[l _] parts :when (or (nil? *command-line-args*) (some #(.contains ^String l %) *command-line-args*))]
+  (let [t (text l) fs (map first (r/form-texts t)) nsf (first (filter #(re-find #"^\(\s*ns\s" %) fs))]
+    (when nsf
+      (let [i (+ (.indexOf ^String t ^String nsf) (count nsf)) new (str (subs t 0 i) "\n(defn zz-added [x] x)\n" (subs t i)) t0 (System/currentTimeMillis)
+            x (plan/turned parts #{l} text (fn [k] (if (= k l) new (text k))))]
+        (when (seq x) (println (last (str/split l #"%")) (- (System/currentTimeMillis) t0) "ms" (count x) (take 6 (map key x))))))))

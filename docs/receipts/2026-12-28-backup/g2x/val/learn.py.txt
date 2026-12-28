@@ -1,0 +1,25 @@
+import re,subprocess,sys,glob; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/g2x')
+from w import *
+m=M('/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm'); n=m.nimp; L={}
+exec(open('map.py').read())
+for l in open('old.idx'):
+    f,i=l.split(); w=open('q%s-%s.wat'%(f,i)).read(); w=w[:w.rindex('(export')] if '(export' in w else w
+    cs=re.findall(r'\bcall \$([^\s()]+)',w); u_=sorted(set(cs)); 
+    for k,c in enumerate(u_): w=re.sub(r'call \$%s(?=[\s()])'%re.escape(c),'call %d'%(1000000+k),w)
+    open('f.wat','w').write('(module (memory 1) '+w+')'); subprocess.run(['wat2wasm','--no-check','f.wat','-o','f.wasm'],check=True)
+    a=M('f.wasm').code[0]; b=m.code[int(i)+2035-n]
+    def calls(code):
+        open('g.wasm','wb').write(b'')
+        return code
+    # walk both: at a placeholder call in a, read the real index in b
+    p=q=0; ok=1
+    while p<len(a) and q<len(b):
+        if a[p]==0x10:
+            x,p2=u(a,p+1)
+            if 1000000<=x<1000000+len(u_):
+                assert b[q]==0x10,(f,p,q); y,q2=u(b,q+1); c=u_[x-1000000]
+                assert L.get(c,y)==y,(f,c,y,L[c]); L[c]=y; p=p2;q=q2; continue
+        if a[p]!=b[q]: ok=0; break
+        p+=1;q+=1
+    print(f,'match' if ok and p==len(a) and q==len(b) else 'DIFF at %d/%d'%(p,len(a)))
+import json; json.dump(L,open('L.json','w')); print(L)

@@ -1,0 +1,11 @@
+# roots.py <listfile>: A = worktree file as it is, B = the same with the marker dropped
+import sys,os,re
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/front.py').read().split('BB={')[0])
+W='/home/user/wt-numbers/'; O='/tmp/claude-0/s/034846819771/scratchpad/num/fr/'
+RB=sys.argv[2] if len(sys.argv)>2 else 'B'
+for f in open(sys.argv[1]).read().split('\n'):
+    if not f: continue
+    t=open(W+f).read(); c=code(t); x=[y.start() for y in re.finditer(r'\s*\{:vs/lang true\}',t) if c[y.end()-2]]; assert len(x)==1,(f,x)
+    u=t[:x[0]]+re.sub(r'^\s*\{:vs/lang true\}','',t[x[0]:],count=1)
+    for r,s in ((('A',t),('B',u)) if RB=='B' else ((RB,u),)):
+        p=O+r+'/'+f; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(s)

@@ -1,0 +1,24 @@
+;; calls in a .vs file that Clojure 1.12.5's core fn of that name does not take with that many arguments
+(require '[clojure.walk :as w])
+(defn takes? [v n] (some (fn [a] (let [i (.indexOf ^java.util.List a '&)] (if (neg? i) (= n (count a)) (>= n i)))) (:arglists (meta v))))
+(defn thread [f] (if (and (seq? f) ('#{-> ->> some-> some->> cond-> cond->> doto ..} (first f))) nil f))
+(doseq [p *command-line-args*]
+  (let [r (java.io.PushbackReader. (java.io.StringReader. (slurp p))) seen (atom #{})]
+    (binding [*default-data-reader-fn* (fn [_ x] x)]
+      (try
+        (loop []
+          (let [f (read {:read-cond :allow :features #{:vs :clj} :eof ::e} r)]
+            (when-not (= f ::e)
+              ((fn go [x]
+                 (cond (and (seq? x) ('#{quote ns} (first x))) nil
+                       (and (seq? x) (nil? (thread x))) nil
+                       (seq? x) (do (let [h (first x) v (when (and (symbol? h) (nil? (namespace h))) (ns-resolve 'clojure.core h))]
+                                      (when (and (var? v) (= "clojure.core" (str (.ns ^clojure.lang.Var v))) (:arglists (meta v)) (not (:macro (meta v))) (not (takes? v (count (rest x)))))
+                                        (swap! seen conj [h (count (rest x))])))
+                                    (run! go x))
+                       (map? x) (run! go (mapcat identity x))
+                       (coll? x) (run! go x)))
+               f)
+              (recur))))
+        (catch Throwable e (swap! seen conj [:unread (.getMessage e)]))))
+    (when (seq @seen) (println p (vec @seen)))))

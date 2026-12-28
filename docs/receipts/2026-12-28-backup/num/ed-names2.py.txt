@@ -1,0 +1,12 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+ed('src/vs/toolchain/mintplan.vs',
+ ('    (let [s (str x)\n          n (count s)\n','    (let [s (str x)\n          n (vs.core/byte-count s)\n'),
+ ('(if (and (< i (count all)) (= (.charCodeAt all i) 48))','(if (and (< i (vs.core/byte-count all)) (= (.charCodeAt all i) 48))'),
+ ('t (loop [i (count all)]','t (loop [i (vs.core/byte-count all)]'),
+ ('dg (subs all z t)','dg (vs.core/byte-subs all z t)'))
+N='/tmp/claude-0/s/034846819771/scratchpad/num/'
+import subprocess
+for f in ('manifest','release','mintplan'):
+    p='vs/toolchain/%s.vs'%f; w=open(W+'src/'+p).read(); a0=open(N+'A/src/'+p).read(); b0=open(N+'B/src/'+p).read()
+    how=[x for x in ('  {:vs/lang true}\n',' {:vs/lang true}','{:vs/lang true}') if a0.replace(x,'',1)==b0]; assert how,f
+    open(N+'A/src/'+p,'w').write(w); open(N+'B/src/'+p,'w').write(w.replace(how[0],'',1)); print(f,repr(how[0]))

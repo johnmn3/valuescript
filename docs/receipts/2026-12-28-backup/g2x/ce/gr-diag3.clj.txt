@@ -1,0 +1,30 @@
+(ns ce.gr (:require [clout.core :as c] [instaparse.core :as insta] [instaparse.cfg :as cfg] [instaparse.gll :as gll]))
+(defmacro t [nm e] `(try (str "|" ~nm " = " (let [s# (pr-str ~e)] (subs s# 0 (min 160 (count s#))))) (catch Throwable x# (str "|" ~nm " THROWS " x#))))
+(defn w [nm s] (t nm (count (:grammar (insta/parser s :no-slurp true)))))
+(defn b [nm s] (t nm (count (:grammar (cfg/build-parser s :hiccup)))))
+(def spec (let [letter "\\p{L}"]
+     (str
+      "route    = (scheme / part) part*
+       scheme   = #'(https?:)?//'
+       <part>   = literal | escaped | wildcard | param
+       literal  = #'(:[^" letter "_*{}\\\\]|[^:*{}\\\\])+'
+       escaped  = #'\\\\.'
+       wildcard = '*'
+       param    = key pattern?
+       key      = <':'> #'([" letter "_][" letter "_0-9-]*)'
+       pattern  = '{' (#'(?:[^{}\\\\]|\\\\.)+' | pattern)* '}'")))
+(defn diag [] (apply str [
+  (t "nil?" (nil? @(var c/route-parser)))
+  (w "small" "a = 'x'")
+  (b "all" spec)
+  (w "all-w" spec)
+  (b "l1" "route    = (scheme / part) part*\nscheme='a'\npart='b'")
+  (b "l2" "scheme   = #'(https?:)?//'")
+  (b "l3" "<part>   = 'a' | 'b'")
+  (b "l4" "literal  = #'(:[^\\p{L}_*{}\\\\]|[^:*{}\\\\])+'")
+  (b "l5" "escaped  = #'\\\\.'")
+  (b "l6" "wildcard = '*'")
+  (b "l7" "param    = key 'x'?\nkey='a'")
+  (b "l8" "key      = <':'> #'([\\p{L}_][\\p{L}_0-9-]*)'")
+  (b "l9" "pattern  = '{' (#'(?:[^{}\\\\]|\\\\.)+' | pattern)* '}'")]))
+(defmacro k [] (throw (ex-info (diag) {})) [(pr-str (:keys (c/route-compile "/")))])

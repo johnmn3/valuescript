@@ -1,0 +1,32 @@
+(require '[clojure.java.io :as io] '[clojure.string :as str])
+(def before (loaded-libs))
+(require 'usermanager.main)
+(def libs (sort (remove #{'usermanager.main} (loaded-libs))))
+(defn res [n] (let [b (-> (str n) (str/replace "." "/") (str/replace "-" "_"))] (or (io/resource (str b ".clj")) (io/resource (str b ".cljc")))))
+(defn forms [n] (when-let [r (res n)] (with-open [rd (java.io.PushbackReader. (io/reader r))] (binding [*ns* (the-ns n)] (loop [a []] (let [x (try (read {:read-cond :allow :eof ::e} rd) (catch Throwable t (println "READ" n (.getMessage t)) ::e))] (if (= x ::e) a (recur (conj a x)))))))))
+(defn flat [f] (if (and (seq? f) (#{'do 'let 'when} (first f))) (mapcat flat (rest f)) [f]))
+(defn kind [v seen] ; :data when the whole value is printable data
+  (cond (or (nil? v) (boolean? v) (number? v) (string? v) (char? v) (keyword? v) (symbol? v)) nil
+        (instance? java.util.regex.Pattern v) :regex
+        (or (fn? v)) :fn
+        (instance? clojure.lang.IDeref v) :ref
+        (class? v) :class
+        (and (record? v)) (or (some #(kind % seen) (vals v)) :record)
+        (map? v) (some #(or (kind (key %) seen) (kind (val %) seen)) v)
+        (or (vector? v) (set? v) (seq? v)) (some #(kind % seen) v)
+        :else :java))
+(def rows (for [n (cons 'usermanager.main libs) :let [fs (mapcat flat (forms n))] f fs
+                :when (and (seq? f) (symbol? (first f)) (#{"def" "defonce"} (name (first f))) (symbol? (second f)) (> (count f) 2))
+                :let [i (last f) s (symbol (str n) (name (second f))) v (resolve s)]]
+            {:v s :once (= "defonce" (name (first f))) :dyn (boolean (:dynamic (meta v)))
+             :init (cond (and (seq? i) (#{"fn" "fn*"} (name (if (symbol? (first i)) (first i) 'x)))) :fnlit
+                         (seq? i) :call (symbol? i) :alias
+                         (and (coll? i) (some #(or (seq? %) (symbol? %)) (tree-seq coll? seq i))) :mixed :else :literal)
+             :head (when (seq? i) (first i))
+             :val (if (and v (.isBound ^clojure.lang.Var v)) (or (kind (.getRawRoot ^clojure.lang.Var v) nil) :data) :none)
+             :meta (boolean (when (and v (.isBound ^clojure.lang.Var v)) (let [x (.getRawRoot ^clojure.lang.Var v)] (and (instance? clojure.lang.IObj x) (not (fn? x)) (meta x)))))}))
+(println "namespaces" (inc (count libs)) "forms" (reduce + (map #(count (forms %)) (cons 'usermanager.main libs))) "defs with a value" (count rows))
+(println (into (sorted-map) (frequencies (map (juxt :init :val) rows))))
+(println "metadata on value" (map :v (filter :meta rows)) "dynamic" (count (filter :dyn rows)) "once" (count (filter :once rows)))
+(doseq [r (sort-by (comp str :v) (filter #(#{:call :mixed} (:init %)) rows))] (println (:v r) (:init r) (:head r) (:val r) (when (:once r) "once") (when (:dyn r) "dynamic")))
+(shutdown-agents)

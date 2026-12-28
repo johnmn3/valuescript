@@ -1,0 +1,52 @@
+import sys
+N='/tmp/claude-0/s/034846819771/scratchpad/g2x/seatbg/new/'
+def ed(f,rs):
+    s=open(N+f).read()
+    for a,b in rs:
+        if s.count(a)!=1: sys.exit(f"{f}: {s.count(a)} x {a[:70]!r}")
+        s=s.replace(a,b)
+    open(N+f,'w').write(s)
+ed('src/engine/sister-c/seat-build.vs',[
+("""[--members=<file>] [--at=<path>] [<jar or folder> …]
+
+   prints `SEAT <out.wasm>` and `SEAT-SRC <out>.vs-src` (the VS namespace of each served class, GenSeat's: a source
+   root a program requires them from), then `SEAT ok`; exit 0, or 1 with a `SEAT FAIL <why>` line.
+""","""[--members=<file>] [--at=<path>] [--native=<vs-aot>] [<jar or folder> …]
+
+   prints `SEAT-SRC <out>.vs-src` (the VS namespace of each served class, GenSeat's: a source root a program requires them
+   from) as soon as that folder stands whole, before the rest is begun: a compile needs no more. Then `SEAT <out.wasm>` and
+   `SEAT ok`; exit 0, or 1 with a `SEAT FAIL <why>` line, or `SEAT KILLED <why>` when a signal ended one of its children
+   (the machine ran out of memory, say): no fault of the classes. <out.wasm> gets its name when it is whole, so a folder without
+   it is no seat, whenever its builder ended. --native: that engine makes the module's native code last (`SEAT-NATIVE ok`).
+"""),
+("""  (let [r (run argv opts)]
+    (when-not (= 0 (:exit r))
+      (let [t (str (:err r) (:out r))]
+        (fail what " failed (rc " (:exit r) "): " (subs t (max 0 (- (count t) 3000))))))
+    r))""","""  (let [r (run argv opts)]
+    (when-not (= 0 (:exit r))
+      (let [t (str (:err r) (:out r))]
+        (ended r what " failed (rc " (:exit r) "): " (subs t (max 0 (- (count t) 3000))))))
+    r))"""),
+("""(defn- run [argv & [opts]]""","""(defn- ended "fail, of a child that ended as r says" [r & xs] (throw (ex-info (apply str xs) {:killed (some? (:signal r))})))
+(defn- run [argv & [opts]]"""),
+("""          (fail "clang failed (rc " (:exit r) "): " (subs t 0 (min (count t) 3000))))))""",
+ """          (ended r "clang failed (rc " (:exit r) "): " (subs t 0 (min (count t) 3000))))))"""),
+("""      (println l))
+    ;; what a library""","""      (println l))
+    (println (str "SEAT-SRC " vsd))
+    ;; what a library"""),
+("""    (clang! (s/join sdk "bin/clang") (s/join w "c") out)
+    vsd))""","""    (clang! (s/join sdk "bin/clang") (s/join w "c") (str out ".part"))
+    (s/rename! (str out ".part") out)))"""),
+("""        vsd (seat! cls tcp (wasi-sdk) list out jars (opt "--members=") (opt "--at="))]
+    (println (str "SEAT " out))
+    (println (str "SEAT-SRC " vsd))
+""","""        _ (seat! cls tcp (wasi-sdk) list out jars (opt "--members=") (opt "--at="))
+        native (opt "--native=")
+        made (when native (run [native "--build" out]))]
+    (println (str "SEAT " out))
+    (when made (println (if (= 0 (:exit made)) "SEAT-NATIVE ok" (str "SEAT-NATIVE " (:err made)))))
+"""),
+("""(catch :default e (println (str "SEAT FAIL " (ex-message e))) 1)""","""(catch :default e (println (str (if (:killed (ex-data e)) "SEAT KILLED " "SEAT FAIL ") (ex-message e))) 1)"""),
+])

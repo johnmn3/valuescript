@@ -1,0 +1,112 @@
+# Unit N, last step (N.5 and N.6): the change list for one build
+
+Lines read at d1ac1b64dd5 with the shared tree's uncommitted changes, 2026-12-25 9:20 PM ET. Nothing here is built.
+Design: UN-one-number-system.md §2.6a (what each meaning of the marker becomes) and §3 N.5, N.6. Where §7 Q2 and Q3 say
+otherwise, §2.6a is newer and is followed (confirmed by the coordinator, 12-25). §7 items 2 and 3 get one line each, in the
+same commit: "replaced by §2.6a".
+
+## A. Before this build may start
+1. No file outside groups B and C carries the marker (N.4 done, front sources included: 729 files today, see §F).
+2. A pair and a front that know `:vs/user-values` are shipped; compose.vs:859-871 and scripts/vs-wasm-leg:664-666 have it already
+   (uncommitted). `user-values-ns?` is not in the shared tree's analyzer.vs yet.
+3. Rows first (rows-page.md, a definition's installation as a table row). Then ONE measurement with metadata on everywhere: c0343 and
+   the `println` size. Both hold: no image-build property is built, one rule for everyone, and C1 is only a deletion. Only if one
+   fails is C1 built as below, and then it gives the same records as the marker did, form by form, while the marker is still there.
+4. `gd-site?` (C6) has been measured: size and speed of the shims.
+
+## B. Kernel ports (N.5)
+- Every `src/vs/kernel/wasm/*.vs` with the marker (all but mesh.vs and vs1_clojure_test.vs, which have none);
+  `test/kernels/{codec,probe,xxh3}`; `test/eve-kernel` (jvm_values.clj, kernel_values.py, run-values write the marker into text);
+  `toolchain/eve-kernel.vs:528` writes `(ns … {:vs/lang true})` into a generated port.
+- Gate, port by port: the WAT is byte-identical before and after (`scripts/dsl-port-gate`, `kernel-encode-parity`).
+  Look first at integral float literals and `float?`: they change class.
+
+## C. Analyzer
+| # | place | change |
+| --- | --- | --- |
+| 1 | `user-def-meta?` 2052-2057 and its 20 or so callers (529, 569, 629, 1353, 1913, 2001-2014, 2090, 2136, 2454, 2520-2531, 27354, 28057, 33513-33516) | after rows, if A3 holds: true for every named namespace; the marker test goes. Else: asks "is this session minting the image's records?". The callers stay as they are |
+| 2 | `vs-analyze-expansion` 2132, `vs-declare-lang` 2118 | the same as C1 (a declare as a row). Gate: `(println "hi")` links no larger than 291,695 B (498,417 B when every declare makes a var) |
+| 3 | `fn-arities-error` 2803 | the marker test goes; every namespace is checked |
+| 4 | `text-chars-ns?` 25083; its readers 134, 408, 2999, 18145, 25101, 25103 | deleted; each reader keeps `(not (cljs-lowering? ns))` |
+| 5 | `num-ns?` 25231 (readers 2599, 2634, 25277, 25283, 25317) | becomes `(not (cljs-lowering? ns))` |
+| 6 | `gd-site?` 5217 | `(java-lowering? ns)` alone, its own step |
+| 7 | the Java text arms 5537, 25434, 25441, 25453 | keep only `java-lowering?` |
+| 8 | `nsc-lang?` analyzer_scope.vs:1369-1374, and `user-values-ns?` | deleted last; a grep for both names must be empty |
+| 9 | comments 96, 121, 401, 2045-2061, 2792, 5213, 5536, 12174, 25071, 25107, 25216, 25248, 25456, 27010, 27063; macros.vs:6307; cabi.vs:24; main/read.vs:11 | reworded: there is one model |
+
+C-open, a test program for the compiler agent's rows (given 12-25): a Java or Clojure shim compiled from its source inside a user's program (changed file, or a class outside the served
+list) gets metadata and vars, which the marker prevents today. Measure it on one such program. The c0343 row is the gate (124 ms
+without metadata, 248 ms with). The property must not reach user files evaluated in the same session.
+
+## D. Emitter
+1. jit_wasm.vs: `w5-intrinsic-numeric-call?` 4082, mode 2 of `w5-rung-scan` 4086-4110, `w5-fold-safe-int-lit?` 8535, `w5-arith-rt` 8541,
+   `w5-arith-rt-n` 8544, and their twins in wasm/backend.vs. Delete only what no namespace of the ClojureScript dialect reaches: that dialect
+   keeps its own number path. NOT VERIFIED yet; decide with a count of callee names over the corpus and the cljs tests.
+2. jit/wasm_numtype.vs is deleted only if D1 leaves no reader. Then the corpus is twelve files. Change with it: docs/build.md:177, docs/architecture.md:11,
+   scripts/check-artifact-freshness:84, toolchain/byform-land:58, toolchain/chain:138 and 148, toolchain/core-set.tsv,
+   toolchain/caps-ctor-src-files.txt:341, build/targets.edn:314 and the generated bazel/gen files, the linktools fixture tree.
+3. The corpus files lose the marker and the switch in one edit each; their values moved before (round 2 and N.4).
+
+## E. Generators, checks, documents
+- compose.vs: 108, 409, 552-555, 859-871, 901, 912 (front source: goes with its packs).
+- scripts/vs-wasm-leg:652-666; toolchain/chain:387-395 (it stops when a half has no marker); scripts/check-member-arity (patch ready: `cma/cma.patch`);
+  scripts/check-compiler-lints:1613. These are bash and Python: remove lines, add none. 
+- What happens to each place that selects by the marker when no file has it:
+  | place | on an empty set |
+  | --- | --- |
+  | scripts/check-member-arity:107 | PASSES SILENTLY. Already today it reads 64 of the 210 marked files under src/vs: its pattern stops at the first `)` of a docstring. compiler_utils, wasm/backend and wasm/encode are among the unread. The patch reads the corpus list, fails on a missing file and on no defn; it is a commit of its own, not part of unit N |
+  | scripts/check-compiler-lints:1613 | safe: the marker is only in a planted text; it picks files by folder and stops when it finds none |
+  | toolchain/chain:395 `ns_form` | safe: stops loudly; the test is removed with the marker |
+  | compose.vs:555 `core-surface-text` | CHANGES SILENTLY: 225 marked files (toolchain 80, tests 61, src/vs/toolchain 55, bazel 28, docs 1; an earlier 243 counted files that only contain the text) would get Clojure's core instead of VS's on the default core. Measured on 12-10: vs.toolchain.records' `pct` then failed in make-array |
+  | compose.vs:912 `carried-data`, scripts/vs-wasm-leg:664 | CHANGES: a carried namespace loses its declares; measured on 12-04 as `Unable to resolve symbol: make-vector`. Loud, but only in programs that carry one |
+- compose.vs:555, decided 12-25: the number change changes nobody's core. By folder in `core-surface?`: `toolchain/*.vs` (the root
+  only), `src/vs/toolchain/`, `bazel/` stay on VS's own core. 13 root tools, 4 files of src/vs/toolchain (cap_table, caps, caps_ctor_check,
+  invs_engine) and 5 of bazel (tools/teavm_gate, tools/teavm_shim, three files of examples/mini) are unmarked and on Clojure's core
+  TODAY: a plain folder rule would move them, so all 22 are named as exceptions (coordinator, 12-25). docs/image-runner/image_jar.vs is marked and in no folder of the
+  rule: named too. Comment for compose.vs:406-410, in place of the marker's sentence:
+    ;; the language's build tools (toolchain/*.vs, src/vs/toolchain, bazel, but for the files named below) keep VS's own core. That
+    ;; is where they stand, not where they stay: moving them is stage 2 of K6 (docs/cohost-in-vs/PLAN.md), a step with tests of its own.
+- The 61 marked tests (`num/marked-tests.lst`; the 74 counted before were files that contain the text) go to Clojure's core. Before that each is
+  run three ways: as today; without the marker on VS's core (the number change alone); without it on the default core (both). Every
+  changed answer or outcome is listed. A test about VS's own core says so in its runner line. No such line exists: test.vs reads
+  `vs-test-timeout`, `-tier`, `-engine`. A `vs-test-core: vs` line is a change of src/vs/main/test.vs, goal 3's file. They wrote it (scratchpad/cli/g3/core/test-core.patch, not run) and put it in their next front build; it sets VS_CORE=vs for the whole test. By reading, no library of the marked tests `vs test` runs is on Clojure's core, so that equals today's per-file marker.
+- Ten unmarked tests call (make-array n) (num/tr/arity-unmarked.txt). None changes before the coordinator has the list with results and has told John.
+  Then: (object-array n) where the test is about something else; a test about make-array states Clojure's ArityException on the default core and
+  tests VS's one-argument form on VS's own core. deftest running its body at load is goal 3's.
+- docs/cohost-in-vs/PLAN.md:90: num/cma/plan.patch goes with this change; send it when the runs are through.
+- src/repl/gen-vocab.py and vs.repl.session `-overrides` (session.vs:455, 502-518): they exist because the REPL's user namespace and
+  the language's differ. Read whether anything is left for them; vocab.vs is generated, never edited.
+- docs/semantics.md 14, 15, 32, 246, 268, 469; docs/abi.md:213; docs/binary-native.md 123, 203, 218, 291, 327; docs/maintenance.md:356;
+  docs/scaling-solutions-design.md:319. Receipts and status files are history and stay.
+- New check, in .vs: fails when a function uses `(bit-or x 0)` or `(>>> x 0)` as a 32-bit wrap. In the one model both keep 64 bits.
+
+## F. Tests
+- Retired in this commit: `test/vs/ns_marker_opt_in_test.vs` only. Its three answers are the old model's (6, 256, true).
+- KEPT, header reworded: `ns_marker_clojure_prefix_test.vs` and `ns_marker_js_prefix_test.vs`. Neither carries the marker. They test
+  that a user namespace named `clojure.x` or `js.x` gets the same answers as any other, which nothing else tests:
+  un_semantics_test runs in one namespace and passes its operands through a function, these two write constants.
+  Their nine answers and where un_semantics_test.vs has them (the two files hold the same nine):
+  | answer | deftest in un_semantics_test.vs |
+  | --- | --- |
+  | (bit-shift-left 1 40) = 1099511627776 | bits-are-64-bit |
+  | (bit-and 4294967295 4294967295) = 4294967295 | bits-are-64-bit |
+  | (/ 1 3) prints 1/3 | division-answers-ratio (pr-str, here str) |
+  | (count "héllo") = 5 | strings-count-chars |
+  | (subs "héllo" 1 3) = "él" | strings-count-chars |
+  | (= 1 1.0) false | equality-and-numeric-equality |
+  | (* 4294967296 4294967296) = 0, or "long overflow" in throw mode | long-arithmetic-by-mode |
+  | (str 1.0) = "1.0" | printing |
+  | (integer? 1.0) false | classes |
+  `un_no_marker_test.vs` (its last deftest) asks for all three files gone and must then ask for one. un_semantics_test.vs is still in
+  test/xfail: it must be green in test/vs before opt_in goes.
+- `test/xfail/type-system/un/` (10 tests; mode_keys.vs is a helper): the green ones move to test/vs in the same commit.
+- Tests that spell the marker inside a string: build_gen, build_install (2), build_starlark, main_test (8), numerics_strings, pkt_a6d_lowering,
+  src_registry (3), vsm_vendor, wasm/backend_uni_module (2), test/src-cli/run, test/xfail/jit-backend/compile_refusals (4). main_test is goal 3's.
+- A new test: `{:vs/lang true}` on an ns form changes nothing, and the compiler says nothing about it (decided 12-25: Clojure ignores unknown
+  metadata on an ns). docs/semantics.md says so.
+
+## G. Gates after the build
+1. User programs of the suite give byte-identical records under the pair before and the pair after; tests that carried the marker are listed.
+2. `println` size (C2), c0343 (C1), the first `vs -e '(+ 1 2 3)'` on a fresh clone in 50 ms or less with no build.
+3. The land step's speed gate, `harvest-form` and `t-edit` at or under the N.0 baseline, fixed point, build twice, tier 3.
+4. `git grep ':vs/lang' -- src toolchain test bazel` finds only the new test of §F.

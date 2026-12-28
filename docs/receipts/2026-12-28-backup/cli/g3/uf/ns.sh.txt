@@ -1,0 +1,3 @@
+# ns.sh <cmd…>: the command in a mount namespace where the engine folder has the trial front's factory folder in prebuilt/, as an installed pack has it; the tree is not touched
+U=/tmp/claude-0/s/034846819771/scratchpad/cli/g3/uf; export U; mkdir -p $U/ov/u/prebuilt/factory $U/ov/w $U/factory
+exec unshare -m bash -c 'mount --make-rprivate / || exit 9; A=/home/user/valuescript/src/engine/aot; mount -t overlay overlay -o lowerdir=$A,upperdir=$U/ov/u,workdir=$U/ov/w $A || exit 9; mount --bind $U/factory $A/prebuilt/factory || exit 9; exec "$@"' x "$@"

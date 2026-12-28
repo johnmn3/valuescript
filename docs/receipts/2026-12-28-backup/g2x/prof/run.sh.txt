@@ -1,0 +1,3 @@
+# run.sh <tag> <workers>: the compiled program of runner tag <tag>, with my copy of the engine; PRE= a preload
+source /home/user/k6logs/env; P=/tmp/claude-0/s/034846819771/scratchpad/la; T=/dev/shm/rr-$1; w=$2; cd /dev/shm/g2x/mx
+exec env ${PRE:+LD_PRELOAD=$PRE} VS_SEAT=0 VS_MESH_CWASM_DIR=$P/s3/th/boots VS_MESH_SNAP=0 VS_MESH_PRIME=0 VS_MESH_PREOPEN=$PWD timeout 60 /dev/shm/g2x/pr/embd/vs-embed-native mesh $P/p5/core.wasm --workers $w --symtab $P/p5/lk/valuescript.symtab --records $T/d.man -- 2> /dev/shm/g2x/mx/err

@@ -1,0 +1,54 @@
+# keep2: from front10-v2, on vs3's arrangement: (1) the first session's requests are sent while every session's stderr is read,
+# (2) what a file requires: at a fixpoint, in any form, whatever the load order
+import subprocess
+D='/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/src/vs/main/'
+def rd(f): return open(D+f,encoding='latin1').read()
+def v2(f): return subprocess.run(['git','-C',D,'show','front10-v2:src/vs/main/'+f],capture_output=True).stdout.decode('latin1')
+def r(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:90]); return s.replace(a,b)
+c=rd('cut.vs'); w=v2('cut.vs')
+a=c[c.index('(defn closures'):c.index('(defn- tops')]; b=w[w.index('(defn closures'):w.index('(defn- tops')]; c=r(c,a,b)
+t=rd('run.vs'); w=v2('run.vs'); x='            ;; what a file requires: the namespaces its ns form'
+a=t[t.index(x):t.index('            by (into {} (map (fn [u] [(:logical u) u]) units))')]; b=w[w.index(x):w.index('            size (into {} (map (fn [u] [(:logical u) (reduce',w.index(x))]; t=r(t,a,b)
+a=t[t.index('(defn- ended!'):t.index('(defn- cut-harvest!')]
+b='''(defn- ended!
+  "waits until one of the sessions open (an atom: {id {:err a pipe's handle :rid the read asked of it :said [text …]}}) has ended
+   and takes it out -> proc-wait's map with its :id and :err. Told by its stderr's end: a wait for a child holds the host, and
+   the first session's requests are still being written (feed!: an entry with :then, what follows once :rid is answered)"
+  [open]
+  (loop []
+    (let [s @open [rid m] (h/await-any! (mapv :rid (vals s)))
+          id (first (keep (fn [[id x]] (when (= rid (:rid x)) id)) s))
+          x (get s id) v (when-not (:then x) (h/value-of m))]
+      (cond
+        (:then x) (do (swap! open dissoc id) ((:then x) (not (get m "error"))) (recur))
+        (get v "eof")
+        (do (swap! open dissoc id)
+            (h/net-close (:err x))
+            (assoc (h/proc-wait id) :id id :err (str/join (:said x))))
+        :else
+        (do (swap! open assoc id (assoc x :said (conj (:said x) (get v "data")) :rid (h/net-read-request (:err x) 65536 :text)))
+            (recur))))))
+
+(defn- feed!
+  "the texts written to the pipe `in` one after the other once the write rid is answered, then its end; none is waited for but
+   by ended!, which reads what the sessions say meanwhile. A pipe holds 64 KB each way: a session whose stderr is full reads
+   no request, and a write waited for while nobody reads that stderr never ends. A write refused (the session is gone) is the
+   last: its stderr's end tells the rest"
+  [open in rid texts]
+  (swap! open assoc :feed {:rid rid
+                           :then (fn [done?]
+                                   (if (and done? (seq texts))
+                                     (feed! open in (h/request! [:net :write in (first texts) "text"]) (rest texts))
+                                     (h/net-close in)))})
+  nil)
+
+'''.encode('utf-8').decode('latin1')
+t=r(t,a,b)
+t=r(t,'''                _ (h/value-of (h/await! sent))
+                _ (h/net-write (:in a) (:stream r1) :text)
+                _ (h/net-close (:in a))
+''','''                _ (feed! open (:in a) sent [(:stream r1)])
+''')
+t=r(t,'(doseq [id (keys @open)] (try (h/proc-kill id nil)','(doseq [[id x] @open :when (:err x)] (try (h/proc-kill id nil)')
+open(D+'cut.vs','w',encoding='latin1').write(c); open(D+'run.vs','w',encoding='latin1').write(t)

@@ -1,0 +1,7 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N W=/dev/shm/g2x/me/par
+[ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -gt 5000 ] || { echo "too little memory"; exit 7; }
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache /root/.cache || exit 9
+A=$N/w9/T2/src/engine/aot; export VS_AOT_DIR=$A VS_AOT=$A/out/vs-aot VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar VS_TYPES=0
+s=$(date +%s%N); SK=par LD_PRELOAD=/dev/shm/g2x/me/bk/sk.so timeout 60 $A/out/vs-embed-native --engine $VS_AOT --exec-load abi --dir $W/big::/ $N/all/img/byform4.wasm session lazy macros library session.vs < $W/big.in 2> $W/big.err > $W/big.out & P=$!
+while kill -0 $P 2>/dev/null; do for q in $(cat /proc/$P/task/$P/children 2>/dev/null) $P; do grep -q vs-embed /proc/$q/comm 2>/dev/null && { echo "$(( ($(date +%s%N)-$s)/1000000 )) $(grep -c "^I " $W/big.out) $(grep -c "^D " $W/big.out) $(tr "\0" " " < /proc/$q/statm | cut -d" " -f2)"; grep "VmHWM\|RssAnon" /proc/$q/status | tr -s "\t \n" " "; }; done; sleep 0.25; done > $W/tl; wait $P; echo "exit $? after $(( ($(date +%s%N)-$s)/1000000 )) ms"'

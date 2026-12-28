@@ -1,0 +1,16 @@
+# the interop hashCode test: HEAD's sources (expected to fail), the patch with the marker on, the patch with it off
+N=/tmp/claude-0/s/034846819771/scratchpad/num; H=/home/user/k6logs/share
+L="$N/hc/java_hashcode_test.vs=test/vs/java_hashcode_test.vs test/vs/fin_u15_hash_test.vs test/vs/pkt_a6_interop_test.vs test/vs/pkt_a6c_util_test.vs test/vs/pkt_a6c_collections_static_test.vs"
+python3 -I $N/mkcw.py $N/hc/cw $L; python3 -I $N/mkcw.py $N/hc/cwn $L
+for f in java_hashcode_test pkt_a6_interop_test; do sed -i 1d $N/hc/cwn/test/vs/$f.vs; done
+for f in src/vs/interop.vs src/java/util/AbstractCollection.vs; do mkdir -p $N/hc/c/$(dirname $f); sed 's/ {:vs\/lang true}//' $N/hc/b/$f > $N/hc/c/$f; done; grep -c 'vs/lang true' $N/hc/c/src/vs/interop.vs $N/hc/c/src/java/util/AbstractCollection.vs
+cat > $N/hc/one.sh <<'X'
+# one.sh <root> <pattern> <tag> <interp|native>
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; . /tmp/claude-0/s/034846819771/scratchpad/num/tmpd.sh; export VS_TEST_TIMEOUT=300 VS_CLJ_ROOTS=$N/hc/$1/src; unset VS_CORE
+if [ $4 = native ]; then cd $N/hc/cwn; else cd $N/hc/cw; export VS_PROMOTE=1000000000; fi; s=$(date +%s)
+/home/user/valuescript/bin/vs test --verbose --jobs 3 $2 > $N/hc/out.$1.$3.$4 2>&1; echo "$1 $3 $4 rc=$? $(($(date +%s)-s)) s"; grep -E 'VS-TEST:|FAIL|WALL|PASS' $N/hc/out.$1.$3.$4 | cut -c1-200
+X
+for r in c a b; do $H bash $N/hc/one.sh $r '/test/vs/java_hashcode_test\.vs$' new interp; done
+$H bash $N/hc/one.sh c '/test/vs/java_hashcode_test\.vs$' new native
+$H bash $N/hc/one.sh b '/test/vs/(fin_u15_hash|pkt_a6_interop|pkt_a6c_util|pkt_a6c_collections_static)_test\.vs$' old interp
+$H bash $N/hc/one.sh b '/test/vs/pkt_a6_interop_test\.vs$' old native

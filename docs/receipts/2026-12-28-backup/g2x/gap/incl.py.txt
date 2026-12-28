@@ -1,0 +1,15 @@
+import collections
+from kinds import *
+H={1031:'tl_desc',1032:'tl_col',1036:'tl_col_pg',1041:'tl_dn',1045:'tl_count_word_n',1059:'tl_chunk',1061:'tl_chunk_take',1062:'tl_chunk_give',1065:'tl_push',1076:'tl_freeable',1077:'tl_flushable',1080:'tl_edges',1085:'tl_park',1096:'tl_hold_one',1097:'tl_hold_one_d',1098:'tl_hold_one_dn',1101:'tally_hold',1102:'tl_hold_dv',1105:'tl_hold_dn',1106:'tl_drop_y',1107:'tl_drop_dv',1110:'tl_drop_yd',1127:'tl_flush_round',1129:'tally_flush',1130:'tl_toss_flush_due',1131:'tally_flush_gated',1132:'tl_zp_drain',1133:'tl_flush_run',1134:'tl_forget',1136:'tl_log_note',1137:'tl_lost_free'}
+def nm(n):
+    i=idx(n); 
+    return H.get(i) or fn(n).split(':')[-1] if i is not None else n
+if __name__=='__main__':
+    T=len(N); inc=collections.Counter()
+    for s in N:
+        for x in set(map(nm,s)): inc[x]+=1
+    for x,v in inc.most_common(4000):
+        if v>T*0.004 and (kind_of:=1) and ('leg:' in x or not ('/' in x or x.startswith(('clo-','ROW','cohost','vs.')))): print('%5.1f %s'%(100*v/T,x),end=' | ')
+    print()
+    for t in ('tl_desc','tl_dn','tl_flush_round','tl_forget','tl_log_note','bcache'):
+        p=collections.Counter(nm(s[1]) for s in N if len(s)>1 and nm(s[0])==t); print(t,[(a,round(100*b/T,2)) for a,b in p.most_common(9)])

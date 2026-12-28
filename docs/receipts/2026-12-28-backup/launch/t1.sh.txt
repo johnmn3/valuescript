@@ -1,0 +1,9 @@
+# t1.sh: byform4 with the fixed il_lfscan and a line "ILW A|a <definition>" for every call the unfixed one would have given another fn's body (A: as many arguments as that fn takes)
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd $N/all/em; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4; s=$SECONDS; V=.
+if [ -z "$SKIP" ]; then cp k/program_runtime-e4.vs k/program_runtime-t1.vs; (cd $N && python3 -I edits/ilscope.py all/em/k/program_runtime-t1.vs trace) || exit 1
+bash toolchain/dsl-emit wat-port.wasm k/program_runtime-t1.vs program_runtime-t1.wat w-program_runtime-t1 2>&1 | tail -3; fi
+wat2wasm --enable-threads --enable-exceptions program_runtime-t1.wat -o program_runtime-t1.wasm || exit 1; echo "emit $((SECONDS-s)) s"
+FIX="$FIXI" python3 -I ../splice/splice.py ../img/byform4.wasm ../img/byformt.wasm $V/closures.wasm,$V/closures.wat,$V/closures.wasm,$V/closures.wat $V/program_runtime-e4.wasm,$V/program_runtime-e4.wat,$V/program_runtime-t1.wasm,$V/program_runtime-t1.wat 2>&1 | cut -c1-900
+wasm-validate --enable-threads --enable-exceptions ../img/byformt.wasm && echo IMAGE VALID || exit 1
+cp ../img/byform4.names ../img/byformt.names; cp ../img/byform4.symtab ../img/byformt.symtab
+s=$SECONDS; RC=um bash $N/r.sh $N $N/w9/T2/src/engine/aot/out/vs-aot --build $N/all/img/byformt.wasm 2>&1 | tail -3 | cut -c1-300; echo "native $((SECONDS-s)) s ram $(/home/user/k6logs/ram)"; df -m / | tail -1; echo T1-END

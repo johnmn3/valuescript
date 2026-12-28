@@ -1,0 +1,8 @@
+# usermanager with ring/util/response.clj edited, front8: the JVM's page after the edit, then vs twice; own upper layer over rc-um
+[ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -gt 5000 ] || { echo "too little memory"; exit 7; }
+F=/home/user/um-deps/roots/ring-core-1.15.1; rm -rf /dev/shm/g2x/ringe; cp -r $F /dev/shm/g2x/ringe; cp /tmp/claude-0/s/034846819771/scratchpad/la/s3/m/response.clj /dev/shm/g2x/ringe/ring/util/response.clj
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/lib/jvme.sh edited /home/user/um/src /dev/shm/g2x/ringe
+export FRONT=${FRONT:-/tmp/claude-0/s/034846819771/scratchpad/la/s3/front/front8.wasm} LIBF=$F/ring/util/response.clj LIBE=/tmp/claude-0/s/034846819771/scratchpad/la/s3/m/response.clj
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/lib/umlib.sh lib edited 900
+R=$(ls -d /dev/shm/g2x/umlib/u/vs/run-records/*/*um_run.vs); ls -la $R | tail -n +2; [ -e $R/harvest.refused ] && head -c 1500 $R/harvest.refused; cut -f1 $R/made | sort | uniq -c
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/lib/umlib.sh lib again 900

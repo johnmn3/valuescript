@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; V=/home/user/valuescript; export VS_CORE=vs; unset VSROOT VS_CLJ_ROOTS; S=/dev/shm/g2x/me/sel; cd $S/run
+P=m.vs; [ "$1" = none ] && P=t.vs
+s=$(date +%s); timeout ${LIM:-280} $V/bin/vs run $S/run/$P -- "$@" > $S/go.out 2> $S/go.err; echo "rc $? $(($(date +%s)-s)) s"; tail -30 $S/go.out | cut -c1-600; grep -v "^W " $S/go.err | head -c 2500

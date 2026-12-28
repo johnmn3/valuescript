@@ -1,0 +1,103 @@
+import sys
+D=sys.argv[1]
+def sub(f,pairs):
+    s=open(f,encoding='utf-8').read()
+    for a,b in pairs:
+        assert s.count(a)==1,(f,s.count(a),a[:60]); s=s.replace(a,b)
+    open(f,'w',encoding='utf-8').write(s)
+sub(D+'/new/src/vs/main/build.vs',[
+('''(defn missing-ns
+  "missing_ns: the first namespace the file or a library it composes requires that nothing serves, as [ns requirer
+   basename]; nil when every one is served (a source on the roots, the artifact, the core's members, clojure.test,
+   vs.wasm, clojure.core, a guarded probe's caught absence, THE SERVED STREAM)."
+  [ctx file]
+  (let [walk (fn walk [f seen]
+               (if-not (= "clj" (c/file-dialect ctx f))
+                 [nil seen]
+                 (let [g (set (rd/guarded (or (c/read-source ctx f) "") "clj"))]
+''','''(defn- makes-ns?
+  "does the source `f` make the namespace `ns`: a top-level (ns …) or (in-ns …) form names it"
+  [ctx f ns]
+  (let [t (or (c/read-source ctx f) "")]
+    (and (str/includes? t ns)
+         (boolean (some (fn [x] (let [[h n] (when (rd/coll-form? x "(") (nth x 2))]
+                                  (and (contains? #{"ns" "in-ns" "clojure.core/in-ns"} h)
+                                       (= ns (if (rd/coll-form? n "(") (second (nth n 2)) n)))))
+                        (rd/select (rd/read-forms (rd/strip-noise t)) "clj"))))))
+
+(defn- alias-only?
+  "does the source `f` name the namespace `ns` with :as-alias alone, which loads nothing"
+  [ctx f ns]
+  (let [t (or (c/read-source ctx f) "")
+        specs (fn specs [x] (if-not (rd/coll-form? x) [] (if (and (rd/coll-form? x "[") (= ns (first (nth x 2)))) [(nth x 2)] (mapcat specs (nth x 2)))))]
+    (and (str/includes? t ":as-alias")
+         (let [ss (mapcat specs (rd/select (rd/read-forms (rd/strip-noise t)) "clj"))]
+           (and (boolean (seq ss)) (every? (fn [s] (boolean (some (fn [x] (= x ":as-alias")) s))) ss))))))
+
+(defn missing-ns
+  "missing_ns: the first namespace the file or a library it composes requires that nothing serves, as [ns requirer
+   basename]; nil when every one is served (a source on the roots, the artifact, the core's members, clojure.test,
+   vs.wasm, clojure.core, a guarded probe's caught absence, THE SERVED STREAM, a file read before it that makes the
+   namespace: makes-ns?; a spec that only names an alias). `ours?`: the libraries (paths) that are not read, vs's own."
+  ([ctx file] (missing-ns ctx file (fn [_] false)))
+  ([ctx file ours?]
+  (let [walk (fn walk [f seen]
+               (if-not (= "clj" (c/file-dialect ctx f))
+                 [nil seen]
+                 (let [g (delay (set (rd/guarded (or (c/read-source ctx f) "") "clj")))]
+'''),
+('''                                 (contains? g ns) (recur (rest nss) seen)
+''','''                                 (contains? @g ns) (recur (rest nss) seen)
+'''),
+('''                                 (c/core-serves-ns? ctx ns) (recur (rest nss) seen)
+                                 :else (let [who (if''','''                                 (c/core-serves-ns? ctx ns) (recur (rest nss) seen)
+                                 (or (alias-only? ctx f ns) (some (fn [x] (makes-ns? ctx x ns)) (cons f seen))) (recur (rest nss) seen)
+                                 :else (let [who (if'''),
+('''                                 (contains? seen p) (recur (rest nss) seen)
+                                 :else (let [[m''','''                                 (or (contains? seen p) (ours? p)) (recur (rest nss) seen)
+                                 :else (let [[m'''),
+('''    (first (walk file #{}))))
+
+(defn missing-ns-row
+  "missing_ns_row: the refusal row on stderr (`X 2 0 0 Could not locate …`) and 75, or nil when nothing is missing."
+  [ctx file]
+  (when-let [[ns who] (missing-ns ctx file)]
+    (let [rel (c/ns-rel ns)]
+      (errln! ctx (str "X 2 0 0 Could not locate " rel ".vs, " rel ".clj, " rel ".cljc or " rel ".cljs on the library roots: no source for namespace " ns " (required by " who ")"))
+      75)))
+''','''    (first (walk file #{})))))
+
+(defn missing-ns-row
+  "missing_ns_row: the refusal row on stderr (`X 2 0 0 Could not locate …`) and 75, or nil when nothing is missing."
+  ([ctx file] (missing-ns-row ctx file (fn [_] false)))
+  ([ctx file ours?]
+  (when-let [[ns who] (missing-ns ctx file ours?)]
+    (let [rel (c/ns-rel ns)]
+      (errln! ctx (str "X 2 0 0 Could not locate " rel ".vs, " rel ".clj, " rel ".cljc or " rel ".cljs on the library roots: no source for namespace " ns " (required by " who ")"))
+      75))))
+''')])
+sub(D+'/new/src/vs/main/run.vs',[
+('''(defn run-program
+  "run_program: the CLI's `run`''','''(defn- located
+  "`ctx` when every namespace the program `file` and its libraries require has a source or is vs's own (vs's own files are
+   not read for it), with the git libraries fetched when one had none before; else the run's end as the whole compile ends it
+   (build.vs missing-ns-row: the row, 75), {:exit :out}. Asked before the seat, the served stream and any session.
+   MEASURED before (2026-12-28): THE INCREMENTAL RUN of (ns m (:require [k.c :as c])) (println (c/u 1)) with no k/c anywhere
+   compiled and ran it, `RUN-TRIP form 3 … Attempting to call unbound fn: #'k.c/u`, exit 1; the whole compile named the file"
+  [ctx file]
+  (let [abs (fs/abs-file (:pwd ctx) file)
+        ours? (fn [p] (boolean (some (fn [d] (str/starts-with? p (str (:vsroot ctx) d))) ["/src/" "/vendor/"])))]
+    (if-not (b/missing-ns ctx abs ours?)
+      ctx
+      (let [ctx (b/table-ctx (b/git-prefetch ctx abs)) said (atom "")]
+        (if-let [x (b/missing-ns-row (assoc ctx :sink-err said) abs ours?)]
+          (not-compiled ctx ctx abs {:exit x :log @said})
+          ctx)))))
+
+(defn run-program
+  "run_program: the CLI's `run`'''),
+('''(planned-run cctx file workers args capture)
+                                    (run-incremental cctx file workers args capture)))]
+''','''(planned-run cctx file workers args capture)
+                                    (let [l (located cctx file)] (if (:exit l) l (run-incremental l file workers args capture)))))]
+''')])

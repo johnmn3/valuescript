@@ -1,0 +1,36 @@
+import re,collections,json
+L=open('/tmp/claude-0/s/034846819771/scratchpad/la/s2/rl/wG.log',encoding='latin1')
+F=collections.defaultdict(list);U=collections.defaultdict(list)
+for l in L:
+    p=l.rstrip('\n').split('\t')
+    if p[0]=='FT': F[p[1]].append((int(p[2]),int(p[3]),int(p[4]),p[5]))
+    if p[0]=='UN': U[p[1]].append((int(p[2]),int(p[3]),p[4],p[5],p[7]))
+tot=eq=0; amb=[]; second=0; st=0; same=0
+for src,us in U.items():
+    fs=F[src]
+    if len(fs)>1 and fs[0][3].startswith('"#vs/dialect'): fs=[(j-1,)+x[1:] for j,x in enumerate(fs)]; fs=fs[1:]
+    bys={s:j for j,s,_,_ in fs}
+    anc={}
+    for r,f,nm,s,rec in us:
+        if nm and s and int(s) in bys: anc[f]=(bys[int(s)],nm)
+    A=sorted(anc); todo=collections.OrderedDict()
+    for r,f,nm,s,rec in sorted(us):
+        if s: continue
+        st+=1
+        if f in anc: same+=1; continue
+        prev=max([a for a in A if a<f],default=None)
+        if prev is not None and f==prev+1 and ('"'+anc[prev][1].split('__')[0]+'"') in rec and 'rt-var-set!' in rec: second+=1; continue
+        todo.setdefault(f,(nm,rec))
+    B=[-1]+A+[10**9]
+    for a,b in zip(B,B[1:]):
+        R=[f for f in todo if a<f<b]
+        ja=anc[a][0] if a in anc else -1; jb=anc[b][0] if b in anc else fs[-1][0]+1
+        G=[x for x in fs if ja<x[0]<jb]
+        if not R: continue
+        tot+=1
+        if len(R)==len(G): eq+=1
+        else:
+            print('GAP',src[-34:],'roots',len(R),'forms',len(G),'bytes',(G[-1][1]+G[-1][2]-G[0][1]) if G else 0)
+            amb.append((src[-40:],len(R),len(G),[x[3][:46] for x in G][:6],[(todo[f][0],todo[f][1][:150]) for f in R][:3]))
+print('statements',st,'in a definition\'s own root',same,'second root',second,'gaps',tot,'one to one',eq,'ambiguous',len(amb))
+c=collections.Counter((x[1]-x[2]) 

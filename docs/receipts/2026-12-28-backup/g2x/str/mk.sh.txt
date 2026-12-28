@@ -1,0 +1,17 @@
+# str-alone.patch: over 3ecb5486b; str-after-byte.patch: the same change over byte.patch
+P=/tmp/claude-0/s/034846819771/scratchpad; cd $P/g2x/str; diff -Nru old new > str-alone.patch
+t=$(mktemp -d /dev/shm/g2x/ap.XXXX); R=src/vs/kernel/wasm/program_runtime.vs
+cp -r old $t/old; cp -r new $t/new; cp $P/g2x/byte/new/$R $t/old/$R; cp $P/g2x/byte/new/$R $t/new/$R
+python3 -I - $t/new/$R new/$R <<'Y'
+import sys
+d,s=sys.argv[1:]; n=open(s).read(); t=open(d).read()
+i=n.index("     ;; ── TXTE, THE MARK OF"); e="     ;; ── TXTE ── end\n"; blk=n[i:n.index(e)+len(e)]
+tail="\n))\n     ;; ── U11 / Y7 A VAR"
+assert t.count(tail)==1; t=t.replace(tail,"\n"+blk.rstrip("\n")+tail)
+a=n.index("             ;; B1 round 3: text led by 0x01 is a fresh TXT1 leaf ($leaf_of_buf marks it) — the intern"); b=n.index("(wasm/return r))))",a)
+x=t.index("             ;; B1 round 3: text led by 0x01 is a fresh TXT1 leaf ($leaf_of_buf marks it) — the intern"); y=t.index("(wasm/return r))))",x)
+open(d,'w').write(t[:x]+n[a:b]+t[y:])
+Y
+(cd $t; diff -Nru old new) > str-after-byte.patch
+mkdir $t/c; (cd $P/bench/after; for f in $(cd $P/g2x/str/old; find . -type f) $(cd $P/g2x/byte/old; find . -type f); do mkdir -p $t/c/$(dirname $f); cp $f $t/c/$f; done)
+(cd $t/c; patch -p1 --dry-run -s < $P/g2x/str/str-alone.patch && echo "alone applies"; patch -p1 -s < $P/g2x/byte/byte.patch && patch -p1 -s < $P/g2x/str/str-after-byte.patch && echo "after byte applies"; cmp $R $t/new/$R; find . -name '*.rej'); rm -r $t; rm -f str.patch; sha256sum str-*.patch

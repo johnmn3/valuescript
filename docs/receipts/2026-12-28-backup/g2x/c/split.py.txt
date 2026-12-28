@@ -1,0 +1,47 @@
+# wall seconds per file of the timed session (arrival of each request's D row), by library, longest chain, 1-8 sessions
+import sys,re,os,collections,heapq
+A=sys.argv[1]; ts=sys.argv[2]; W=sys.argv[3]
+b=open(A,'rb').read(); i=0; R=[]
+while i<len(b):
+    j=b.index(b'\n',i); h=b[i:j].split(); l=int(h[2]) if len(h)>2 else 0; R.append((h[0].decode(),int(h[1]),b[j+1:j+1+l].decode('latin1'))); i=j+1+l
+    if b[i:i+1]==b'\n': i+=1
+end={}
+for l in open(ts,encoding='latin1'):
+    f=l.split(' ')
+    if f[1]=='D': end[int(f[2])]=float(f[0])
+prev=0; w={}
+for op,n,t in R:
+    if n in end: w[n]=end[n]-prev; prev=end[n]
+by=collections.Counter(); F=[]; pend=0; last=None
+for op,n,t in R:
+    s=w.get(n,0); by[op]+=s
+    if op=='eval': pend+=s; h=t; m=re.match(r'\(ns\s+(?:\^\S+\s+|\^\{[^}]*\}\s+)*([^\s()]+)',t); last=(m[1] if m else None,t)
+    elif op=='load': F.append([t,(last or ('?',''))[0] or t,s+pend,(last or ('',''))[1]]); pend=0; last=None
+print('by request',{k:round(v,1) for k,v in by.items()},'total',round(prev,1),'files',len(F))
+for f in sorted(F,key=lambda f:-f[2])[:14]: print('%6.1f %s'%(f[2],f[1][:60]))
+tok=re.compile(r'[A-Za-z_][\w.\-$*+!?<>=]*'); names={f[1]:i for i,f in enumerate(F)}; clo=[]; cp=[];pr=[];dep=[]
+for i,f in enumerate(F):
+    h=re.sub(r'"(?:[^"\\]|\\.)*"','',f[3]); d={names[t] for t in tok.findall(h) if t in names}
+    for m in re.finditer(r'[\(\[]([\w.\-]+)((?:\s+\[[^\]]*\]|\s+[\w.\-]+)+)',h):
+        for t in tok.findall(m[2]):
+            if m[1]+'.'+t in names: d.add(names[m[1]+'.'+t])
+    p=W+'/'+f[0]
+    if os.path.exists(p): d|={names[t] for t in re.findall(r'([A-Za-z_][\w.\-$]*)/',open(p,errors='replace').read()) if t in names}
+    d={x for x in d if x<i}; dep.append(d); b=max(d,key=lambda x:cp[x],default=None); cp.append(f[2]+(cp[b] if b is not None else 0)); pr.append(b)
+k=max(range(len(F)),key=lambda i:cp[i]); print('files s',round(sum(f[2] for f in F),1),'longest chain',round(cp[k],1)); c=[]
+while k is not None: c.append('%s %.1f'%(F[k][1],F[k][2])); k=pr[k]
+print(' <- '.join(c))
+st=F[0][2]; F[0][2]=0.0; print("start+first file",round(st,1),"program own",round(sum(f[2] for f in F if f[1].startswith("usermanager") or f[1]=="um-run"),1),[(f[1],round(f[2],1)) for f in F if f[1].startswith("usermanager") or f[1]=="um-run"])
+n=len(F); suc=[[] for _ in F]; bl=[0]*n
+for i in range(n):
+    for x in dep[i]: suc[x].append(i)
+for i in reversed(range(n)): bl[i]=F[i][2]+max([bl[x] for x in suc[i]],default=0)
+for K in (1,2,3,4,8):
+    indeg=[len(d) for d in dep]; ready=[(-bl[i],i) for i in range(n) if not indeg[i]]; heapq.heapify(ready); run=[]; t=0
+    while ready or run:
+        while ready and len(run)<K: _,i=heapq.heappop(ready); heapq.heappush(run,(t+F[i][2],i))
+        t,i=heapq.heappop(run)
+        for x in suc[i]:
+            indeg[x]-=1
+            if not indeg[x]: heapq.heappush(ready,(-bl[x],x))
+    print(K,'sessions, files only: %.1f'%t)

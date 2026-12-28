@@ -1,0 +1,365 @@
+# patches 1..8 on r2d's analyzer.vs / analyzer_scope.vs; python3 -I gen.py [numbers]   (no numbers: all) -> an/out/
+import re,sys
+B='/tmp/claude-0/s/034846819771/scratchpad/r2d/src/vs/'; O='/tmp/claude-0/s/034846819771/scratchpad/num/an/out/'
+T={f:open(B+f).read() for f in('analyzer.vs','analyzer_scope.vs')}
+W=set(sys.argv[1:]) or set(map(str,range(1,12)))   # 12 only when named (it needs 11)
+def rep(f,a,b):
+    assert T[f].count(a)==1,(T[f].count(a),a[:80]); T[f]=T[f].replace(a,b)
+A,C='analyzer.vs','analyzer_scope.vs'
+if '1' in W:   # F6 FWD: walk a form only when it names a def that can still be proved
+    rep(A,'(defn f6-fwd-note-form! [form ns]\n',''';; THE NAMES THE WALK CAN COUNT FOR: the unit's names with a def and no defn (a defn's reads are read by no verdict). A
+;; form that holds none of them bumps nothing, and is not walked; under VS_F1=why it is, for the lines the walk prints
+(def f6-fwd-cands (atom nil))
+(defn f6-fwd-cand-note! [q nm]
+  (let [c (deref f6-fwd-cands)]
+    (if (if (> (f6-fwd-count q "def") 0) (= (f6-fwd-count q "defn") 0) false)
+      (reset! f6-fwd-cands (assoc (if (nil? c) {} c) nm true))
+      (if (if (nil? c) true (nil? (get c nm))) nil (reset! f6-fwd-cands (dissoc c nm))))
+    nil))
+(defn f6-fwd-names? [x c]
+  (cond
+    (reader-symbol? x) (if (nil? (get c (reader-symbol-name x))) false true)
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)]
+        (loop [i 0] (if (< i n) (if (f6-fwd-names? (form-nth x i) c) true (recur (+ i 1))) false)))
+    :else false))
+(defn f6-fwd-walk? [x]
+  (if (f1-why?) true (let [c (deref f6-fwd-cands)] (if (nil? c) false (f6-fwd-names? x c)))))
+(defn f6-fwd-note-form! [form ns]
+''')
+    rep(A,'(if (nil? (deref f6-fwd-unit)) (reset! f6-fwd-unit uns) nil)','(if (nil? (deref f6-fwd-unit)) (do (reset! f6-fwd-unit uns) (reset! f6-fwd-cands nil)) nil)')
+    rep(A,'(f6-fwd-walk form (f1-locals0) ns uns)\n              (let [q (str uns "/" tn)','(if (f6-fwd-walk? form) (f6-fwd-walk form (f1-locals0) ns uns) nil)\n              (let [q (str uns "/" tn)')
+    rep(A,'(f6-fwd-bump! q (if (= hdn "def") "def" "defn"))\n','(f6-fwd-bump! q (if (= hdn "def") "def" "defn"))\n                (f6-fwd-cand-note! q tn)\n')
+    rep(A,'(do (if (= i 1) nil (f6-fwd-walk (form-nth form i) kl ns uns)) (recur (+ i 1)))','(do (if (if (= i 1) false (f6-fwd-walk? (form-nth form i))) (f6-fwd-walk (form-nth form i) kl ns uns) nil) (recur (+ i 1)))')
+if '2' in W:   # EAGERMAP: a form with no symbol spelled map holds no (map f coll)
+    rep(A,'(defn rd-eager-root [form ns]\n  (if (if (form-list? form) (rd-em-has? form ns) false)',''';; rd-em-has? needs a (map f coll) of clojure.core's, whatever its alias: a form with no symbol spelled map is not asked
+(defn rd-em-map-name? [x]
+  (if (reader-symbol? x)
+    (= (reader-symbol-name x) "map")
+    (if (if (form-list? x) true (form-vector? x))
+      (let [n (form-count x)]
+        (loop [i 0] (if (< i n) (if (rd-em-map-name? (form-nth x i)) true (recur (+ i 1))) false)))
+      false)))
+(defn rd-eager-root [form ns]
+  (if (if (form-list? form) (if (rd-em-map-name? form) (rd-em-has? form ns) false) false)''')
+if '3' in W:   # a form's text through one accumulator
+    t=T[A]; a=t.index('(defn vs-form-to-string [form]\n'); b=t.index('\n(defn vs-forms-text [form]\n',a) if '\n(defn vs-forms-text [form]\n' in t[a:] else None
+    i=t.index('(defn vs-forms-text [form]\n'); old_ts=re.compile(r'\(defn vs-form-to-string \[form\]\n.*?\n\s+:else \(str form\)\)\)',re.S).search(t); old_ft=re.compile(r'\(defn vs-forms-text \[form\]\n.*?\n        s\)\)\)\)',re.S).search(t)
+    assert old_ts and old_ft
+    rep(A,old_ts[0],'''(defn vs-form-to-string [form]
+  (if (or (form-list? form) (form-vector? form) (form-map? form) (form-set? form))
+    (vs-text-of (vs-form-text-push! (vs.core/rt-accnew) form))
+    (vs-form-leaf-text form)))''')
+    rep(A,old_ft[0],'''(defn vs-forms-text [form] (vs-text-of (vs-forms-text-push! (vs.core/rt-accnew) form)))''')
+    first=min(T[A].index('(defn vs-form-to-string [form]\n'),T[A].index('(defn vs-forms-text [form]'))
+    new=''';; A FORM'S TEXT, pushed piece by piece into one accumulator and joined once. MEASURED before (2026-12-25, usermanager's
+;; replayed compile): (str s " " x) per item copied the text so far and built an argument vector for each, 2.9 s
+(declare vs-form-text-push!)
+(defn vs-text-of [o]
+  (let [k (vs.core/rt-seqkind o)] (if (= k 0) "" (vs.core/rt-str-all o k (vs.core/rt-seqn o k)))))
+(defn vs-form-leaf-text [form]
+  (cond
+    (nil? form) "nil"
+    (reader-symbol? form)
+      (let [sn (reader-symbol-ns form)]
+        (if sn (string-concat-3 sn "/" (reader-symbol-name form)) (reader-symbol-name form)))
+    (reader-keyword? form) (str ":" (.-name form))
+    (vs.core/rt-char? form) (vs.core/rt-ch-pr form)   ;; a char as the reader reads it (UP1 A1)
+    (analyzer-string? form) (string-concat-3 "\\"" form "\\"")
+    :else (str form)))
+(defn vs-forms-text-push! [o form]
+  (let [n (form-count form)]
+    (loop [i 0]
+      (if (< i n)
+        (do (if (= i 0) nil (vs.core/rt-accpush o " "))
+            (vs-form-text-push! o (form-nth form i))
+            (recur (+ i 1)))
+        o))))
+(defn vs-form-text-push! [o x]
+  (if (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+    (do (vs.core/rt-accpush o (cond (form-list? x) "(" (form-vector? x) "[" (form-map? x) "{" :else "#{"))
+        (vs-forms-text-push! o x)
+        (vs.core/rt-accpush o (cond (form-list? x) ")" (form-vector? x) "]" :else "}"))
+        o)
+    (do (vs.core/rt-accpush o (vs-form-leaf-text x)) o)))
+'''
+    T[A]=T[A][:first]+new+T[A][first:]
+if '4' in W:   # names of three pieces without an argument vector
+    rep(A,'''            (if (or (vs.analyzer-scope/nsc-defs-has? ns nm)
+                    (not (nil? (mx-lookup (str (vs.analyzer-scope/nsc-name ns) "/" nm)))))
+              (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+              (vs.analyzer-scope/nsc-resolve-refer ns nm))
+            (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)]
+              (str (if (nil? a) sn a) "/" nm))))]''','''            (let [own (string-concat-3 (vs.analyzer-scope/nsc-name ns) "/" nm)]
+              (if (or (vs.analyzer-scope/nsc-defs-has? ns nm) (not (nil? (mx-lookup own))))
+                own
+                (vs.analyzer-scope/nsc-resolve-refer ns nm)))
+            (let [a (vs.analyzer-scope/nsc-resolve-alias ns sn)]
+              (string-concat-3 (if (nil? a) sn a) "/" nm))))]''')
+    rep(A,'''      (if (vs.analyzer-scope/nsc-defs-has? ns nm)
+        (str (vs.analyzer-scope/nsc-name ns) "/" nm)
+        (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
+          (if (nil? r)
+            (if (vs.analyzer-scope/nsc-core-referred? ns nm) (str "clojure.core/" nm) nil)''','''      (if (vs.analyzer-scope/nsc-defs-has? ns nm)
+        (string-concat-3 (vs.analyzer-scope/nsc-name ns) "/" nm)
+        (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
+          (if (nil? r)
+            (if (vs.analyzer-scope/nsc-core-referred? ns nm) (str "clojure.core/" nm) nil)''')
+    rep(A,'(str (f1-stock-ns t) "/" nm)','(string-concat-3 (f1-stock-ns t) "/" nm)')
+    rep(A,'(str (if (nil? a) hns a) "/" hn)))]\n      (if (and (not (nil? q)) (vs.macros/carried-macro? q)) q nil))','(string-concat-3 (if (nil? a) hns a) "/" hn)))]\n      (if (and (not (nil? q)) (vs.macros/carried-macro? q)) q nil))')
+    rep(C,'(frame-set-slot-string nm (+ p 1) (str nsname "/" r))','(frame-set-slot-string nm (+ p 1) (string-concat-3 nsname "/" r))')
+if '5' in W:   # an ns form's clauses are read once
+    rep(C,'(defn -strlist-append [l s]\n',''';; THE LAST NS FORM READ and the context it gave, a two-item list (0: none). boot.vs reads each top-level form for its
+;; namespace and vs.analyzer/vs-ns then analyzes that form under that context: the clauses are not read a second time
+(def ns-last-read (atom 0))
+(defn ns-read-note! [form ctx]
+  (let [l (frame-create -FORM-LIST-TK 2)]
+    (frame-set-slot-offset l 0 form)
+    (frame-set-slot-offset l 1 ctx)
+    (reset! ns-last-read l)
+    nil))
+(defn ns-just-read? [form ctx]
+  (let [l @ns-last-read]
+    (if (= 0 l) false (if (= (frame-slot-offset l 0) form) (= (frame-slot-offset l 1) ctx) false))))
+(defn -strlist-append [l s]
+''')
+    rep(C,'(defn parse-ns-form [form]\n','''(declare ns-read-note!)
+(defn parse-ns-form [form]
+''')
+    rep(C,'''      (loop [i 2]
+        (if (>= i len)
+          ctx
+          (let [clause (form-nth form i)]
+            (cond
+              ;; map/coll''','''      (loop [i 2]
+        (if (>= i len)
+          (do (ns-read-note! form ctx) ctx)
+          (let [clause (form-nth form i)]
+            (cond
+              ;; map/coll''')
+    rep(A,'(defn vs-ns [form scope ns opts]\n  (let [ctx (parse-ns-form form)\n','(defn vs-ns [form scope ns opts]\n  (let [ctx (if (vs.analyzer-scope/ns-just-read? form ns) ns (parse-ns-form form))\n')
+if '6' in W:   # a :refer vector's names, one list
+    rep(C,'''  (let [rlen (scope-form-count rv)]
+    (loop [k 0 acc l]
+      (if (< k rlen)
+        (recur (+ k 1) (-strlist-append acc (sym-or-str (form-nth rv k))))
+        acc))))''','''  (-strlist-append-names l rv))''')
+    rep(C,'(defn collect-refers [','(declare -strlist-append-names)\n(defn collect-refers [')
+    T[C]=T[C].rstrip('\n')+'''
+;; l (0: none) with the names of the vector form rv behind it, in one new list: a list per name copied the ones before it
+(defn -strlist-append-names [l rv]
+  (let [rlen (scope-form-count rv)
+        n (if (= 0 l) 0 (frame-count l))]
+    (if (= 0 rlen)
+      l
+      (let [nl (frame-create -FORM-LIST-TK (+ n rlen))]
+        (loop [i 0]
+          (when (< i n)
+            (frame-set-slot-offset nl i (frame-slot-offset l i))
+            (recur (+ i 1))))
+        (loop [k 0]
+          (when (< k rlen)
+            (frame-set-slot-string nl (+ n k) (sym-or-str (form-nth rv k)))
+            (recur (+ k 1))))
+        nl))))
+'''
+if '7' in W:   # a call's capability label by its spelling
+    rep(A,'''  (let [k (caps-key nm) rows caps-label-rows n (count rows)]
+    (loop [i 0]
+      (if (< i n)
+        (let [r (nth rows i)] (if (= (nth r 0) k) (nth r 1) (recur (+ i 1))))
+        (let [ps caps-label-prefixes m (count ps)]
+          (loop [j 0]
+            (if (< j m)
+              (let [r (nth ps j)] (if (string-starts-with? k (nth r 0)) (nth r 1) (recur (+ j 1))))
+              nil)))))))''','''  (let [k (caps-key nm) e (get (caps-label-table) k)]
+    (if (not (nil? e))
+      e
+      (if (string-starts-with? k "\\njs/")   ;; every caps-label-prefixes row is a js/ spelling
+        (let [ps caps-label-prefixes m (count ps)]
+          (loop [j 0]
+            (if (< j m)
+              (let [r (nth ps j)] (if (string-starts-with? k (nth r 0)) (nth r 1) (recur (+ j 1))))
+              nil)))
+        nil))))''')
+    rep(A,'(defn caps-label-of [nm]',''';; caps-label-rows by spelling, made at the first question
+(def caps-label-ix (atom nil))
+(defn caps-label-table []
+  (let [m (deref caps-label-ix)]
+    (if (nil? m)
+      (let [rows caps-label-rows
+            t (loop [i (- (count rows) 1) t {}]
+                (if (< i 0) t (let [r (nth rows i)] (recur (- i 1) (assoc t (nth r 0) (nth r 1))))))]
+        (reset! caps-label-ix t)
+        t)
+      m)))
+(defn caps-label-of [nm]''')
+if '8' in W:   # a name's hash: the whole words, then the tail once
+    m=re.search(r'  \[k\]\n  \(let \[n \(frame-count k\)\]\n    \(loop \[i 0\n           h n\].*?\(bit-xor a \(bit-shift-right a 13\)\)\)\)\)\)\)',T[C],re.S); assert m
+    cm=re.search(r"          ;; a word's top byte.*?\(now 1\.35 and 7\)\n",m[0],re.S)[0]
+    rep(C,m[0],'''  [k]
+  (let [n (long (frame-count k))
+        q (bit-shift-right n 2)
+        r (bit-and n 3)]
+'''+re.sub('^    ','',cm,flags=re.M)+'''    (loop [i 0
+           h n]
+      (if (< i q)
+        (let [w (long (frame-slot-int k i))]
+          (recur (+ i 1) (bit-and (bit-xor (bit-xor (* h 31) (bit-and w 16777215))
+                                           (* (bit-and (bit-shift-right w 24) 255) 2654))
+                                  16777215)))
+        (let [h (if (< 0 r)
+                  (bit-and (bit-xor (* h 31)
+                                    (bit-and (long (frame-slot-int k q)) (if (< r 2) 255 (if (< r 3) 65535 16777215))))
+                           16777215)
+                  h)
+              a (bit-xor h (bit-shift-right h 7))]
+          (bit-xor a (bit-shift-right a 13)))))))''')
+if '9' in W:   # a defn's own expansion holds the defn's own items: compared by place before their texts are printed
+    rep(A,'(defn agg-defn-expansion? [oldf form]\n',''';; do two forms hold the same items, a from item i on, b from item j on? One place is one item; two places are two texts.
+;; A true answer is agg-tail-str's: equal items print equal
+(defn agg-items-same? [a i b j]
+  (let [n (form-count a) m (form-count b)]
+    (if (= (- n i) (- m j))
+      (loop [i i j j]
+        (if (< i n)
+          (let [x (form-nth a i) y (form-nth b j)]
+            (if (if (identical? x y) true (= (str x) (str y))) (recur (+ i 1) (+ j 1)) false))
+          true))
+      false)))
+;; fx's tail is oldf's params and (do <oldf's body>), agg-defn-do-tail's shape
+(defn agg-do-items-same? [fx oldf from]
+  (if (if (= (form-count fx) 4) (> (- (form-count oldf) from) 2) false)
+    (let [p (form-nth oldf from) d (form-nth fx 3)]
+      (if (if (form-vector? p) (if (identical? (form-nth fx 2) p) (form-list? d) false) false)
+        (if (> (form-count d) 0)
+          (if (if (reader-symbol? (form-nth d 0)) (if (nil? (reader-symbol-ns (form-nth d 0))) (= (reader-symbol-name (form-nth d 0)) "do") false) false)
+            (agg-items-same? d 1 oldf (+ from 1))
+            false)
+          false)
+        false))
+    false))
+(defn agg-defn-expansion? [oldf form]
+''')
+    rep(A,'''                  (let [ft (agg-tail-str fx 2)
+                        from (agg-defn-tail-from oldf)]
+                    (if (= ft (agg-tail-str oldf from))
+                      true
+                      (let [dt (agg-defn-do-tail oldf from)] (if (nil? dt) false (= ft dt)))))''','''                  (let [from (agg-defn-tail-from oldf)]
+                    (if (if (agg-items-same? fx 2 oldf from) true (agg-do-items-same? fx oldf from))
+                      true
+                      (let [ft (agg-tail-str fx 2)]
+                        (if (= ft (agg-tail-str oldf from))
+                          true
+                          (let [dt (agg-defn-do-tail oldf from)] (if (nil? dt) false (= ft dt)))))))''')
+if '10' in W:  # a name whose verdict is "unknown" is not judged again: f1-verdict! keeps "unknown" whatever is noted
+    rep(A,'''                    (= hn "def")
+                      (let [init (form-nth form (- n 1))]''','''                    (= hn "def")
+                      (if (= (f1-verdict-find (str (vs.analyzer-scope/nsc-name ns) "/" nm)) "unknown")
+                        nil   ;; f1-verdict! joins every later note to "unknown"
+                      (let [init (form-nth form (- n 1))]''')
+    rep(A,'''                                       (if (f1-fn-literal? init (f1-locals0) ns) (f1-purity init (f1-locals0) ns) "unknown"))))
+''','''                                       (if (f1-fn-literal? init (f1-locals0) ns) (f1-purity init (f1-locals0) ns) "unknown")))))
+''')
+if '11' in W:  # the :def row takes the text agg-note-def! wrote for the same form
+    rep(A,'''(defn agg-census-walk [x ns ridx depth acc]
+''',''';; the whole form's text, for the :def row: agg-note-def! has just written it for this very form
+(defn agg-census-def-text [x q]
+  (let [e (if (nil? (deref agg-defs)) nil (f6-direct-def-ent (deref agg-defs) q))]
+    (if (if (nil? e) false (if (> (form-count e) 4) (identical? (form-nth e 1) x) false)) (form-nth e 4) (agg-census-text x))))
+(defn agg-census-walk [x ns ridx depth acc]
+''')
+    rep(A,'''                           (agg-vec-append acc (make-vector (accumulator-5 (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x 1))) ridx depth (agg-census-text x) :def)))
+''','''                           (let [q (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth x 1)))]
+                             (agg-vec-append acc (make-vector (accumulator-5 q ridx depth (agg-census-def-text x q) :def))))
+''')
+if '12' in W:  # NOT in the default set (about 0.7 s for 80 lines). the census walks a defn's items once; its other presentations take the rows over, at their own root index
+    rep(A,'''(defn agg-census-walk [x ns ridx depth acc]
+''',''';; ONE DEFN, ONE WALK: a defn arrives here as (clojure.core/defn f …), as (defn f …) and as its expansion's (fn f …), each a
+;; root of its own (agg-root-count moves for each), over the same items. The rows of the items are kept from the first
+;; walk with the item each came from; a later presentation whose items are the same blocks takes them over with its own
+;; root index. The head is not kept: (defn …) adds the :def row, (clojure.core/defn …) none, and fn may be a user macro.
+;; Not taken over when the name f was or is a user macro's: the def between the presentations changes that answer.
+(def agg-census-kept (atom nil))   ;; [form namespace-name rows first-row-of-each-item], the last defn walked item by item
+(defn agg-census-plain-name? [x ns] (if (reader-symbol? x) (nil? (mx-macro-for-head x ns)) false))
+(defn agg-census-same-items? [a i b j]
+  (let [n (form-count a)]
+    (if (= (- n i) (- (form-count b) j))
+      (loop [i i j j]
+        (if (< i n)
+          (if (identical? (form-nth a i) (form-nth b j)) (recur (+ i 1) (+ j 1)) false)
+          true))
+      false)))
+;; the item of the kept defn that form's item 2 is, or -1: 2 for a defn head, the params' or first arity's place for fn
+(defn agg-census-kept-at [form ns]
+  (let [k (deref agg-census-kept)]
+    (if (if (nil? k) true (if (form-list? form) (< (form-count form) 3) true))
+      -1
+      (let [h (form-nth form 0) f (form-nth k 0)]
+        (if (if (reader-symbol? h) (= (form-nth k 1) (vs.analyzer-scope/nsc-name ns)) false)
+          (let [hn (reader-symbol-name h)
+                at (cond (or (= hn "defn") (= hn "defn-")) 2
+                         (= hn "fn") (agg-defn-tail-from f)
+                         :else -1)]
+            (if (< at 0)
+              -1
+              (if (if (reader-symbol? (form-nth form 1)) (= (reader-symbol-name (form-nth form 1)) (reader-symbol-name (form-nth f 1))) false)
+                (if (agg-census-same-items? form 2 f at)
+                  (if (agg-census-plain-name? (form-nth form 1) ns) at -1)
+                  -1)
+                -1)))
+          -1)))))
+(defn agg-census-take [at ridx acc]
+  (let [k (deref agg-census-kept) rows (form-nth k 2) n (form-count rows)]
+    (loop [i (if (< at (form-count (form-nth k 3))) (form-nth (form-nth k 3) at) n) a acc]
+      (if (< i n)
+        (let [e (form-nth rows i)]
+          (recur (+ i 1) (agg-vec-append a (make-vector (accumulator-5 (form-nth e 0) ridx (form-nth e 2) (form-nth e 3) (form-nth e 4))))))
+        a))))
+(defn agg-census-walk [x ns ridx depth acc]
+''')
+    rep(A,'''(defn agg-census-root! [form ns]
+  (let [ridx (deref agg-root-count)
+        walked (if (agg-census-expansion? form ns)
+                 (make-vector (reader-accum-new))
+                 (agg-census-walk form ns ridx 0 (make-vector (reader-accum-new))))
+''',''';; a root presentation of a defn: its head's row, then its items' rows, kept or taken over
+(defn agg-census-defn-root [form ns ridx at]
+  (let [h (form-nth form 0)
+        hn (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) "")
+        q (str (vs.analyzer-scope/nsc-name ns) "/")
+        a0 (make-vector (reader-accum-new))
+        a1 (cond
+             (or (= hn "defn") (= hn "defn-"))
+               (let [q (str q (reader-symbol-name (form-nth form 1)))]
+                 (agg-vec-append a0 (make-vector (accumulator-5 q ridx 0 (agg-census-def-text form q) :def))))
+             (= hn "") a0
+             (nil? (mx-macro-for-head h ns)) a0
+             :else (agg-vec-append a0 (make-vector (accumulator-5 q ridx 0 nil :macro))))]
+    (if (< at 0)
+      (let [n (form-count form)]
+        (loop [i 0 rows (make-vector (reader-accum-new)) starts []]
+          (if (< i n)
+            (recur (+ i 1) (agg-census-walk (form-nth form i) ns ridx 1 rows) (conj starts (form-count rows)))
+            (do (reset! agg-census-kept (if (agg-census-plain-name? (form-nth form 1) ns) [form (vs.analyzer-scope/nsc-name ns) rows starts] nil))
+                (let [m (form-count rows)]
+                  (loop [i 0 a a1] (if (< i m) (recur (+ i 1) (agg-vec-append a (form-nth rows i))) a)))))))
+      (agg-census-take at ridx a1))))
+(defn agg-census-defn-form? [form]
+  (if (if (form-list? form) (> (form-count form) 2) false)
+    (let [h (form-nth form 0)]
+      (if (if (reader-symbol? h) (or (= (reader-symbol-name h) "defn") (= (reader-symbol-name h) "defn-")) false)
+        (if (or (nil? (reader-symbol-ns h)) (= (reader-symbol-ns h) "clojure.core")) (reader-symbol? (form-nth form 1)) false)
+        false))
+    false))
+(defn agg-census-root! [form ns]
+  (let [ridx (deref agg-root-count)
+        walked (if (agg-census-expansion? form ns)
+                 (make-vector (reader-accum-new))
+                 (let [at (agg-census-kept-at form ns)]
+                   (if (if (< at 0) (agg-census-defn-form? form) true)
+                     (agg-census-defn-root form ns ridx at)
+                     (agg-census-walk form ns ridx 0 (make-vector (reader-accum-new))))))
+''')
+for f in T: open(O+f,'w').write(T[f])
+print('patches',' '.join(sorted(W,key=int)),{f:len(T[f]) for f in T})

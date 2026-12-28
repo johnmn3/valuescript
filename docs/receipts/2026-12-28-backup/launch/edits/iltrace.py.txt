@@ -1,0 +1,60 @@
+p='all/em/k/program_runtime-t1.vs'; s=open(p,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+# nested entries kept, marked
+r('''               (wasm/when (wasm/zero? (irnode_p y))
+                 (wasm/set! acc (vjl (vjl acc (vnth b i)) y)))
+''','''               (wasm/set! p (uzp1 (vnth b i)))
+               (wasm/when (wasm/bit-and (wasm/not= (irnode_p y) 0) (wasm/< p 1000000)) (wasm/set! p (wasm/+ p 1000000)))
+               (wasm/set! acc (vjl (vjl acc (cbox_i32 p)) y))
+''')
+r('(il_lfscan f (vec_create))','(il_lfscan f (vjl (vjl (vec_create) (cbox_i32 -7)) nm))')
+r('(il_lfscan (wasm/i32-load (wasm/+ f 28)) (vec_create))','(il_lfscan (wasm/i32-load (wasm/+ f 28)) (vjl (vjl (vec_create) (cbox_i32 -7)) nm))')
+r('''           (wasm/set! t (il_lfn (wasm/i32-load (wasm/+ f 24))))
+''','''           (il_trace (wasm/i32-load (wasm/+ f 24)) c)
+           (wasm/set! t (il_lfn (wasm/i32-load (wasm/+ f 24))))
+''')
+r('''     (wasm/defn- il_call [a sub]
+''','''     (wasm/defn- il_trace {:return :none} [s c]
+       (wasm/let [v 0 n 0 i 0 k 0 o 0 w 0 y 0 nm 0 b 0 f 0 dv 0]
+         (wasm/set! v (vars/vr-find-str (il_lfkey)))
+         (wasm/when (wasm/zero? v) (wasm/return))
+         (wasm/set! n (kernel/vec_count v))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= (wasm/+ i 1) n))
+             (wasm/set! k (uzp1 (vnth v i)))
+             (wasm/set! y (vnth v (wasm/+ i 1)))
+             (wasm/when (wasm/= k -7) (wasm/set! nm y))
+             (wasm/when (wasm/= k s)
+               (wasm/when (wasm/zero? (irnode_p y)) (wasm/return))
+               (wasm/set! o y) (wasm/set! w y))
+             (wasm/when (wasm/= k (wasm/+ s 1000000)) (wasm/set! o y))
+             (wasm/set! i (wasm/+ i 2))
+             (wasm/br l)))
+         (wasm/when (wasm/= o w) (wasm/return))
+         (wasm/set! b (alloc_sized 400))
+         (wasm/set! f (wasm/+ b 32))
+         (wasm/i32-store8 f 73) (wasm/i32-store8 (wasm/+ f 1) 76) (wasm/i32-store8 (wasm/+ f 2) 87) (wasm/i32-store8 (wasm/+ f 3) 32)
+         ;; A: the call has as many arguments as the fn has params, so the splice was made; a: not
+         (wasm/i32-store8 (wasm/+ f 4) (wasm/select 65 97 (wasm/= (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ c 28)) 16)) (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ o 24)) 16)))))
+         (wasm/i32-store8 (wasm/+ f 5) 32)
+         (wasm/set! f (wasm/+ f 6))
+         (wasm/set! n (kernel/string_length nm))
+         (wasm/when (wasm/> n 300) (wasm/set! n 300))
+         (wasm/set! i 0)
+         (wasm/block d1
+           (wasm/loop l1
+             (wasm/br-if d1 (wasm/>= i n))
+             (wasm/set! dv (pg_string_byte_at nm i))
+             (wasm/i32-store8 (wasm/+ f i) (wasm/select 32 dv (wasm/<u dv 32)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l1)))
+         (wasm/i32-store8 (wasm/+ f n) 10)
+         (wasm/i32-store b (wasm/+ b 32))
+         (wasm/i32-store b (wasm/- (wasm/+ (wasm/+ f n) 1) (wasm/+ b 32)) :offset 4)
+         (wasm/drop (wasi_snapshot_preview1/fd_write 2 b 1 (wasm/+ b 8)))))
+     (wasm/defn- il_call [a sub]
+''')
+open(p,'w',encoding='utf8').write(s); print('ok')

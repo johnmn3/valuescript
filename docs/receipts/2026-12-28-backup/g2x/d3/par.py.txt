@@ -1,0 +1,23 @@
+import sys
+for f in sys.argv[1:]:
+    s=open(f,encoding='latin-1').read(); st=[];i=0;ln=1;top=None
+    while i<len(s):
+        c=s[i]
+        if c=='\n': ln+=1
+        if c==';':
+            while i<len(s) and s[i]!='\n': i+=1
+            continue
+        if c=='"':
+            i+=1
+            while s[i]!='"':
+                if s[i]=='\n': ln+=1
+                i+=2 if s[i]=='\\' else 1
+        elif c=='\\': i+=1
+        elif c in '([{':
+            if i and s[i-1]=='\n' and st: print(f,'open at',ln,'inside',st[0]); st=[]
+            st.append((c,ln))
+        elif c in ')]}':
+            if not st or '([{'.index(st[-1][0])!=')]}'.index(c): print(f,'bad',c,ln,st[-1:]); break
+            st.pop()
+        i+=1
+    print(f.split('/')[-1],'end',st[:1])

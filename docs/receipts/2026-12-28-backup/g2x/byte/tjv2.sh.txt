@@ -1,0 +1,3 @@
+sleep 0; r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 4000 ] || { echo short $r; exit 9; }
+B=/tmp/claude-0/s/034846819771/scratchpad/g2x/byte; bash $B/tjv.sh
+cd /dev/shm/g2x/byt; timeout 100 java -Xss64m -Xmx1200m -XX:+UseSerialGC -cp $(ls /root/.m2/repository/org/clojure/{clojure/1.12.1,spec.alpha/*,core.specs.alpha/*}/*.jar | tr '\n' ':') clojure.main $B/readall.clj 2>&1 | tail -30

@@ -1,0 +1,1 @@
+cd /dev/shm/rx/wv; bash wr.sh wr-old2 /dev/shm/rx/wv/hv1; bash wr.sh wr-new2 /dev/shm/rx/wv/hv2; unset FAKE; HVD=/dev/shm/rx/wv/hv2 bash one.sh vs8; diff -r /dev/shm/rx/rep/w-vs8/rd/records /dev/shm/rx/rep/w-vs7c/rd/records | grep -c '^diff\|^Only\|^Binary' >> hv-vs8.log; echo R8-END >> hv-vs8.log

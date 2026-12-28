@@ -1,0 +1,604 @@
+(require 'reca 'ss '[clojure.string :as str])
+(create-ns 'fs)
+(intern 'wasi 'path-rename (fn [a z] (.renameTo (java.io.File. ^String a) (java.io.File. ^String z)) 0))
+(let [f (fn [p] (java.io.File. ^String p)) i (fn [n v] (intern 'fs n v))]
+ (i 'directory? #(.isDirectory (f %))) (i 'file? #(.isFile (f %))) (i 'list-names #(some-> (.list (f %)) vec))
+ (i 'read-text #(when (.isFile (f %)) (String. (java.nio.file.Files/readAllBytes (.toPath (f %))) "ISO-8859-1")))
+ (i 'write-file (fn [p t] (java.nio.file.Files/write (.toPath (f p)) (.getBytes ^String t "ISO-8859-1") (make-array java.nio.file.OpenOption 0)) true))
+ (i 'copy-file (fn [a z] (java.nio.file.Files/copy (.toPath (f a)) (.toPath (f z)) ^"[Ljava.nio.file.CopyOption;" (into-array java.nio.file.CopyOption [java.nio.file.StandardCopyOption/REPLACE_EXISTING])) true))
+ (i 'mkdirs #(.mkdirs (f %))) (i 'unique #(str (System/nanoTime)))
+ (i 'rename (fn [a z] (try (java.nio.file.Files/move (.toPath (f a)) (.toPath (f z)) ^"[Ljava.nio.file.CopyOption;" (into-array java.nio.file.CopyOption [java.nio.file.StandardCopyOption/ATOMIC_MOVE])) true (catch java.io.IOException _ false))))
+ (i 'rm-rf (fn rm [p] (when (.isDirectory (f p)) (doseq [n (.list (f p))] (rm (str p "/" n)))) (.delete (f p)))))
+(in-ns 'ss)
+(defn exists? [p] (not (number? (wasi/path-filestat p))))
+
+(defn dir? [p] (let [r (wasi/path-filestat p)] (and (not (number? r)) (= (vs.core/rt-str-byte-at r 16) 3))))
+
+(defn list-dir
+  "the names in directory p (without . and ..), in the directory's own order; [] when it cannot be read"
+  [p]
+  (loop [cookie 0 acc []]
+    (let [r (wasi/path-readdir p cookie)]
+      (if (number? r)
+        acc
+        (let [[acc last] (dirents acc r)]
+          ;; a full buffer may hold more: read on from the last complete entry's d_next
+          (if (or (< (count r) 16384) (< last 0)) acc (recur (u64 r last) acc)))))))
+
+(defn rename! "renames file a to b" [a b] (wasi/path-rename a b))
+
+(def provenance ["layout " "load " "minter " "of " "order "])
+
+(defn record-digest
+  "sha256 of a `record` file's bytes with its provenance lines (layout, load, minter, of, order) left out: the lines between them
+   kept as runs of the text, joined by a newline as bytes.split / join leaves them"
+  [raw]
+  (let [n (count raw)
+        starts (vec (sort (mapcat (fn [k] (lines-starting raw k (str "\n" k))) provenance)))]
+    (if (empty? starts)
+      (sha raw)
+      (let [runs (loop [ss starts from 0 out []]
+                   (if (empty? ss)
+                     (if (< from 0) out (conj out (subs raw from)))
+                     (let [s (first ss) e (line-end raw s)]
+                       (recur (rest ss) (if (< e n) (inc e) -1) (if (> s from) (conj out (subs raw from (dec s))) out)))))]
+        (sha (b/join-bytes (interpose "\n" runs)))))))
+
+(defn stamp-digest
+  "the digest (12 hex) a `built/` stamp of dep carries: its record-digest — for a vs.macros definition, the digest of
+   its closure within vs.macros (THE MACRO EDGE): `<name> <record-digest>\\n` for every vs.macros definition its deps
+   reach, sorted. nil when dep has no record. memo: an atom of name -> digest (nil kept too)"
+  [root dep memo]
+  (if (contains? @memo dep)
+    (get @memo dep)
+    (let [rp (str (def-dir root dep) "/record")
+          v (cond
+              (not (exists? rp)) nil
+              (not (starts? dep "vs.macros/")) (subs (record-digest (fs/read-text rp)) 0 12)
+              :else
+              (let [seen (loop [seen #{dep} todo [dep]]
+                           (if (empty? todo)
+                             seen
+                             (let [[seen todo] (reduce (fn [[seen todo] line]
+                                                         (let [d (resolve-dep root line)]
+                                                           (if (and d (starts? d "vs.macros/") (not (contains? seen d)))
+                                                             [(conj seen d) (conj todo d)]
+                                                             [seen todo])))
+                                                       [seen (pop todo)] (deps-lines root (peek todo)))]
+                               (recur seen todo))))]
+                (subs (sha (b/join-bytes (map (fn [n] (str n " " (record-digest (fs/read-text (str (def-dir root n) "/record"))) "\n"))
+                                           (sort-bytes (vec seen)))))
+                      0 12)))]
+      (swap! memo assoc dep v)
+      v)))
+
+(defn order-defs
+  "deps first (each definition after every dependency of the set it names), ties by name; a cycle's first member first"
+  [root names]
+  (let [deps (into {} (map (fn [n] [n (sort-bytes (deps-lines root n))]) names))]
+    (loop [todo (sort-bytes (vec names)) stack [] state {} out []]
+      (if (empty? stack)
+        (if (empty? todo)
+          out
+          (let [n (first todo)]
+            (if (contains? state n)
+              (recur (rest todo) stack state out)
+              (recur (rest todo) [[n (get deps n)]] (assoc state n 1) out))))
+        (let [[n xs] (peek stack)]
+          (if (empty? xs)
+            (recur todo (pop stack) (assoc state n 2) (conj out n))
+            (let [x (first xs) stack (conj (pop stack) [n (rest xs)])]
+              (if (and (contains? deps x) (not (contains? state x)))
+                (recur todo (conj stack [x (get deps x)]) (assoc state x 1) out)
+                (recur todo stack state out)))))))))
+
+(defn split-forms
+  "a source's top-level forms, as bytes (records.py split_forms: comments, strings, chars, brackets; a byte is a
+   Latin-1 character to its space and alphanumeric tests). Comments and strings are crossed by search, the rest a byte
+   at a time"
+  [t]
+  (let [n (count t)
+        piece (fn [s e] (subs t s (min e n)))]
+    (loop [i 0 depth 0 start -1 out []]
+      (if (>= i n)
+        (if (>= start 0) (conj out (subs t start)) out)
+        (let [c (vs.core/rt-str-byte-at t i)]
+          (cond
+            (= c 59) (recur (let [j (find-str t "\n" i)] (if (< j 0) n j)) depth start out)
+            (= c 34) (let [st (if (< start 0) i start) j (string-end t (inc i) n)]
+                       (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
+            (= c 92) (let [st (if (< start 0) i start)
+                           j (loop [j (+ i 2)] (if (and (< j n) (py-alnum? (vs.core/rt-str-byte-at t j))) (recur (inc j)) j))]
+                       (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
+            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc depth) (if (< start 0) i start) out)
+            (or (= c 41) (= c 93) (= c 125)) (if (and (= depth 1) (>= start 0))
+                                                (recur (inc i) 0 -1 (conj out (subs t start (inc i))))
+                                                (recur (inc i) (dec depth) start out))
+            (or (py-space? c) (= c 44)) (if (and (= depth 0) (>= start 0))
+                                          (recur (inc i) depth -1 (conj out (subs t start i)))
+                                          (recur (inc i) depth start out))
+            :else (recur (inc i) depth (if (< start 0) i start) out)))))))
+
+(def ^:private odd-breaks (atom nil))
+
+(defn- odd-break?
+  "does t hold a line break other than \\n (\\r, \\v, \\f, \\x1c-\\x1e, U+0085, U+2028, U+2029)?"
+  [t]
+  (let [seps (or @odd-breaks
+                 (reset! odd-breaks (vec (concat (map byte1 [13 11 12 28 29 30])
+                                                 [(str (byte1 194) (byte1 133)) (str (byte1 226) (byte1 128) (byte1 168))
+                                                  (str (byte1 226) (byte1 128) (byte1 169))]))))]
+    (boolean (some (fn [x] (>= (find-str t x 0) 0)) seps))))
+
+(defn- line-breaks
+  "the lines of a record as Python's str.splitlines of its UTF-8 text cuts them (\\n, \\r\\n, \\r, \\v, \\f, \\x1c-\\x1e,
+   U+0085, U+2028, U+2029) — split at its newlines when it holds no other break"
+  [t]
+  (if (not (odd-break? t))
+    (text-lines t)
+    (let [n (count t)]
+      (loop [i 0 s 0 out []]
+        (if (>= i n)
+          (if (< s n) (conj out (subs t s)) out)
+          (let [c (vs.core/rt-str-byte-at t i)
+                k (cond (= c 13) (if (and (< (inc i) n) (= (vs.core/rt-str-byte-at t (inc i)) 10)) 2 1)
+                        (or (= c 10) (= c 11) (= c 12) (<= 28 c 30)) 1
+                        (and (= c 194) (< (inc i) n) (= (vs.core/rt-str-byte-at t (inc i)) 133)) 2
+                        (and (= c 226) (< (+ i 2) n) (= (vs.core/rt-str-byte-at t (inc i)) 128)
+                             (or (= (vs.core/rt-str-byte-at t (+ i 2)) 168) (= (vs.core/rt-str-byte-at t (+ i 2)) 169))) 3
+                        :else 0)]
+            (if (= k 0) (recur (inc i) s out) (recur (+ i k) (+ i k) (conj out (subs t s i))))))))))
+
+(def header-keys {"name" :name "source" :source "span" :span "link" :link "overflow" :overflow "of" :of})
+
+(def header-lines [["name " "\nname " :name] ["source " "\nsource " :source] ["span " "\nspan " :span] ["link " "\nlink " :link]
+                   ["overflow " "\noverflow " :overflow] ["of " "\nof " :of]])
+
+(defn read-record-header
+  "{name source span link overflow of} of a record's text, from its header lines (the last line of a key wins; a value is
+   the line's second space-separated field; :overflow nil for a record of the default mode). A record cut only at
+   newlines is read at the keys' own lines"
+  [raw]
+  (if (odd-break? raw)
+    (reduce (fn [r line]
+              (if (or (starts? line "module ") (starts? line "leaf "))
+                r
+                (let [parts (split-on line 32) kw (get header-keys (first parts))]
+                  (if (and (>= (count parts) 2) kw) (assoc r kw (second parts)) r))))
+            {:name nil :source nil :span nil :link nil :overflow nil :of nil} (line-breaks raw))
+    (reduce (fn [r [k nk kw]]
+              (let [ss (lines-starting raw k nk)]
+                (if (empty? ss)
+                  r
+                  (let [p (+ (peek ss) (count k)) e (line-end raw p) sp (find-str raw " " p)]
+                    (assoc r kw (subs raw p (if (and (>= sp 0) (< sp e)) sp e)))))))
+            {:name nil :source nil :span nil :link nil :overflow nil :of nil} header-lines)))
+
+(defn collect
+  "[names-in-order {name {:dir :record :record-sha :stamps :value?}}] for every record under the namespaces (:stamps the
+   names in its built/ directory, nil when it has none; :value? — it has a value module, `kind=2`, code its load runs)"
+  [root namespaces]
+  (reduce (fn [acc ns]
+            (let [nd (join root (esc ns))]
+              (if (not (dir? nd))
+                acc
+                (reduce (fn [[order infos] sub]
+                          (let [d (join nd sub) rp (join d "record")]
+                            (if (not (exists? rp))
+                              [order infos]
+                              (let [raw (fs/read-text rp) r (read-record-header raw) nm (:name r) bd (join d "built")]
+                                [(if (contains? infos nm) order (conj order nm))
+                                 (assoc infos nm {:dir d :record r :record-sha (record-digest raw)
+                                                  :stamps (when (dir? bd) (list-dir bd))
+                                                  :value? (>= (find-str raw " kind=2" 0) 0)})]))))
+                        acc (sort-bytes (list-dir nd))))))
+          [[] {}] namespaces))
+
+(defn source-digests
+  "the set of a source file's top-level form digests (split-forms), nil when the file is gone — cached on disk at
+   <cache>/forms-<sha256 of the file>.digests (sorted, one a line)"
+  [vsdir cache source]
+  (let [p (join vsdir source)]
+    (when (exists? p)
+      (let [data (fs/read-text p)
+            key (join cache (str "forms-" (sha data) ".digests"))]
+        (if (exists? key)
+          (set (remove (fn [x] (= x "")) (mapcat (fn [l] (split-on l 32)) (split-on (fs/read-text key) 10))))
+          (let [dig (set (map sha (split-forms data)))
+                tmp (str key ".tmp-" (System/currentTimeMillis))]
+            (spit tmp (b/join-bytes (interpose "\n" (sort-bytes (vec dig)))))
+            (rename! tmp key)
+            dig))))))
+
+(defn- stamp-parts
+  "[dependency digest12] of a `built/` stamp's file name `<esc dep>@<digest12>`"
+  [f]
+  (let [i (last-index-of f 64)] [(unesc (subs f 0 i)) (subs f (inc i))]))
+
+(defn- span-digest "the digest of a span `sha256:<hex>`: the text after its first ':'" [s]
+  (subs s (inc (index-of s 58 0))))
+
+(defn partition-set
+  "the startup set split by the records rules: {:infos :order :fresh :stale :builtin :stale-files :why}.
+   builtin = link drop-hc; stale = a span not among its source's forms, a source gone, a stamp naming a deleted or
+   older dependency — and with closure? every definition built against a stale one, transitively over the stamps;
+   stale-files = the stale definitions' sources, deps first. vsdir: the tree the sources are read from.
+   In passes, each a plain map: the records; every distinct stamp name parsed once; every distinct dependency's stamp
+   digest once (the namespaces' own from their record digests, any other by stamp-digest); every source scanned once.
+   mode: THE OVERFLOW MODE the set is read for, \"wrap\" (the default, and the five-argument call's) or \"throw\" — a
+   record compiled under the other mode (its `overflow ` line: header-keys) is stale, whatever its span and stamps.
+   own?: the tree is a program's own (vs run): a drop-hc record is one of its definitions as any other is, not a member the
+   built-in core serves in its place, so there is no builtin; and a body with no span of its own (a protocol's method, a
+   lifted closure) stands while the form it came from does (its `of ` line). MEASURED before (2026-12-27): 393 records of the kept
+   programs were never fresh, so each launch of those compiled them again"
+  ([root vsdir namespaces cache closure?] (partition-set root vsdir namespaces cache closure? "wrap"))
+  ([root vsdir namespaces cache closure? mode] (partition-set root vsdir namespaces cache closure? mode false))
+  ([root vsdir namespaces cache closure? mode own?]
+  (let [[order infos] (collect root namespaces)
+        builtin? (fn [n] (and (not own?) (= (:link (:record (get infos n))) "drop-hc")))
+        checked (remove builtin? order)
+        at-of (fn [r] (or (:span r) (when own? (or (:of r) "sha256:-"))))   ;; the form a record comes from
+        builtin (set (filter builtin? order))
+        parts (reduce (fn [m n] (reduce (fn [m f] (if (contains? m f) m (assoc m f (stamp-parts f)))) m (:stamps (get infos n))))
+                      {} order)
+        own (into {} (keep (fn [n] (when-not (starts? n "vs.macros/") [n (subs (:record-sha (get infos n)) 0 12)])) order))
+        memo (atom own)
+        cur (reduce (fn [m [dep _]] (if (contains? m dep) m (assoc m dep (stamp-digest root dep memo)))) own (vals parts))
+        sources (reduce (fn [m n] (let [r (:record (get infos n))]
+                                    (if (and (at-of r) (not (contains? m (:source r))))
+                                      (assoc m (:source r) (source-digests vsdir cache (:source r)))
+                                      m)))
+                        {} checked)
+        why (reduce
+             (fn [why name]
+               (let [info (get infos name) r (:record info)
+                     bad (when (not= (or (:overflow r) "wrap") mode)
+                           (str "overflow " (or (:overflow r) "wrap") ": compiled under the other --long-overflow mode"))
+                     bad (or bad
+                             (when (at-of r)
+                               (let [dig (get sources (:source r))]
+                                 (cond (nil? dig) "source file gone"
+                                       (not (contains? dig (span-digest (at-of r)))) "span not in source (source moved)"))))
+                     bad (or bad
+                             (some (fn [f]
+                                     (let [[dep d12] (get parts f) c (get cur dep)]
+                                       (cond (nil? c) (str "stamp: " dep " deleted")
+                                             (not= c d12) (str "stamp: built against an older " dep)
+                                             :else nil)))
+                                   (:stamps info)))]
+                 (if bad (assoc why name bad) why)))
+             (into {} (map (fn [n] [n "drop-hc"]) builtin)) checked)
+        seeds (set (remove (fn [n] (contains? builtin n)) (keys why)))
+        [seeds why]
+        (if (not closure?)
+          [seeds why]
+          (let [rdeps (reduce (fn [m name]
+                                (reduce (fn [m f] (update m (first (get parts f)) (fn [s] (conj (or s #{}) name))))
+                                        m (:stamps (get infos name))))
+                              {} order)]
+            (loop [work (vec seeds) seeds seeds why why]
+              (if (empty? work)
+                [seeds why]
+                (let [n (peek work)
+                      cs (remove (fn [c] (or (contains? seeds c) (contains? builtin c))) (sort-bytes (vec (get rdeps n #{}))))]
+                  (recur (into (pop work) cs) (into seeds cs)
+                         (reduce (fn [w c] (assoc w c (str "closure: built against " n ", which recompiles"))) why cs)))))))
+        stale (sort-bytes (vec seeds))
+        fresh (sort-bytes (vec (remove (fn [n] (or (contains? seeds n) (contains? builtin n))) order)))
+        stale-files (reduce (fn [acc n] (let [s (:source (:record (get infos n)))] (if (some (fn [x] (= x s)) acc) acc (conj acc s))))
+                            [] (order-defs root stale))]
+    {:infos infos :order order :fresh fresh :stale stale :builtin (sort-bytes (vec builtin))
+     :stale-files stale-files :why why})))
+
+(in-ns 'reca)
+(def ^:private provenance ["layout " "load " "minter " "of " "order "])
+
+(defn- provenance-cuts
+  "the [start end) ranges record_digest leaves out: each line that starts with a provenance prefix, with the newline
+   that joins it to the line before (the first line: itself alone — record-digest then drops the newline the cut
+   leaves first), by byte search"
+  [raw]
+  (let [n (count raw)
+        first-cut (when (some (fn [k] (starts? raw k)) provenance)
+                    (let [e (find-bytes raw "\n" 0)] [0 (if (< e 0) n e)]))]
+    (reduce (fn [cuts k]
+              (let [pat (cat* "\n" k)]
+                (loop [p 0 cuts cuts]
+                  (let [i (find-bytes raw pat p)]
+                    (if (< i 0) cuts
+                        (let [e (find-bytes raw "\n" (inc i)) e (if (< e 0) n e)]
+                          (recur e (conj cuts [i e]))))))))
+            (if first-cut [first-cut] []) provenance)))
+
+(defn record-digest
+  "sha256 of a `record` file's bytes with its provenance lines left out (the stamps' and seals' digest)"
+  [raw]
+  (let [cuts (provenance-cuts raw)]
+    (if (empty? cuts)
+      (sha raw)
+      (let [cuts (b/sort-by-index (fn [x y] (< (first x) (first y))) cuts)
+            [parts p] (reduce (fn [[parts p] [s e]] [(if (> s p) (conj parts (subs raw p s)) parts) (if (> e p) e p)]) [[] 0] cuts)]
+        (let [out (b/join-bytes (conj parts (subs raw p)))]
+          (sha (if (and (= (first (first cuts)) 0) (> (count out) 0)) (subs out 1) out)))))))
+
+(defn- head-line
+  "the value of a record's head line k, one a tree of vs run alone has (record-text: ahead of the modules), or nil. `load `
+   is what the session that compiled the record did with its form: 0 nothing, 1 ran it, 2 held its value; `of ` the form a
+   body with no span of its own came from, `sha256:<its text's digest>`"
+  [raw k]
+  (let [m (find-bytes raw "\nmodule " 0) i (find-bytes raw (cat* "\n" k) 0)]
+    (when (and (>= i 0) (or (< m 0) (< i m))) (let [a (+ i 1 (count k))] (subs raw a (line-end raw a (count raw)))))))
+
+(defn read-record
+  "a record file's text -> {:name :source :span :link :layout :order :mods [{…}] :raw} — line by line by position:
+   a leaf line (more than half of a record's lines) is only stepped over; the leaves are parsed when first asked for
+   ((leaves-of r role), once a record). MEASURED 2026-11-24: the vector-of-lines parse cost 14.3 s over the tree's
+   15,261 records"
+  [raw]
+  (let [n (count raw) lt (atom nil)]
+    (loop [p 0 name nil source nil span nil order nil link nil layout nil mods [] l0 -1 l1 -1]
+      (if (>= p n)
+        (let [r {:name name :source source :span span :order order :link link :layout layout :mods mods :raw raw :lrange [l0 l1] :lt lt}
+              ty (record-type raw (if (< l1 0) 0 l1))
+              ld (head-line raw "load ") of (head-line raw "of ")
+              r (if (some? ld) (assoc r :load (parse-int ld)) r)
+              r (if (some? of) (assoc r :of of) r)]
+          (if (some? ty) (assoc r :type ty) r))
+        (let [e (line-end raw p n) c (shim/cca raw p)]
+          (cond
+            (and (= c 108) (at? raw p "leaf ")) (recur (inc e) name source span order link layout mods (if (< l0 0) p l0) e)
+            (or (= c 109) (= c 110) (= c 115) (= c 111) (= c 108))
+            ;; by the line's first two bytes, then its one prefix (a line of none of them is stepped over)
+            (let [c2 (if (< (inc p) n) (shim/cca raw (inc p)) 0)]
+              (cond
+                (and (= c 109) (= c2 111) (at? raw p "module ")) (recur (inc e) name source span order link layout (conj mods (parse-module (subs raw p e))) l0 l1)
+                (and (= c 110) (= c2 97) (at? raw p "name ")) (recur (inc e) (subs raw (+ p 5) e) source span order link layout mods l0 l1)
+                (and (= c 115) (= c2 111) (at? raw p "source ")) (recur (inc e) name (field1 (subs raw p e)) span order link layout mods l0 l1)
+                (and (= c 115) (= c2 112) (at? raw p "span ")) (recur (inc e) name source (field1 (subs raw p e)) order link layout mods l0 l1)
+                (and (= c 111) (= c2 114) (at? raw p "order ")) (recur (inc e) name source span (parse-int (field1 (subs raw p e))) link layout mods l0 l1)
+                (and (= c 108) (= c2 105) (at? raw p "link ")) (recur (inc e) name source span order (or link (field1 (subs raw p e))) layout mods l0 l1)
+                (and (= c 108) (= c2 97) (at? raw p "layout ")) (recur (inc e) name source span order link (subs raw (+ p 7) e) mods l0 l1)
+                (and (= (- e p) 4) (at? raw p "name")) (recur (inc e) "" source span order link layout mods l0 l1)
+                (and (= (- e p) 6) (at? raw p "layout")) (recur (inc e) name source span order link "" mods l0 l1)
+                :else (recur (inc e) name source span order link layout mods l0 l1)))
+            :else (recur (inc e) name source span order link layout mods l0 l1)))))))
+
+(defn leaf-clos
+  "the lifted closures the record's leaf lines name (records.py's `\"(clo-[0-9a-f]{16})\"$` on each `leaf ` line), in
+   line order"
+  [r]
+  (let [raw (:raw r) [a z] (:lrange r)]
+    (if (< a 0) []
+        (loop [p a out []]
+          (let [i (find-bytes raw "\"clo-" p)]
+            (if (or (< i 0) (>= i z))
+              out
+              (let [e (+ i 22)
+                    ok (and (<= (inc e) (count raw)) (= (shim/cca raw (dec e)) 34)
+                            (or (= e (count raw)) (= (shim/cca raw e) 10))
+                            (loop [k (+ i 5)] (cond (>= k (dec e)) true
+                                                    (let [c (shim/cca raw k)] (or (<= 48 c 57) (<= 97 c 102))) (recur (inc k))
+                                                    :else false))
+                            (let [ls (inc (last-index-of-byte (subs raw 0 i) 10))] (at? raw ls "leaf ")))]
+                (recur (inc i) (if ok (conj out (subs raw (inc i) (dec e))) out)))))))))
+
+(defn run-lines
+  "a definition's lines of a run list (aot/vs-aot.c --records), one a module in the record's order: `<path> <sha256>
+   <kind> <arity> <captures> <name>`, the path of its canonical module under the records root, rel its definition's
+   directory there. kind 0 a statement and 2 a value definition; 1 a function, 3 one its program redefines, 4 and 5
+   those with a rest parameter; arity its row count (64 + its parameters, a closure's captures among them; | 65536 a rest
+   parameter), a statement's its form (0 here: the list's composer numbers them). -> [[named-late? function? name line] …]"
+  [rel r]
+  (let [shas (reduce (fn [m l] (if (starts? l "module ") (let [f (fields l)] (assoc m (nth f 1) (after-colon (nth f 3)))) m)) {} (lines (:raw r)))
+        late (and (= (:order r) 1000000) (not (starts? (:name r) "clo-")))]
+    (mapv (fn [m]
+            (let [k (get m "kind") fn? (not (contains? #{0 2} k)) rest? (some? (present m "rest"))
+                  nm (let [n (mod-name m r)] (if (= n "") (:name r) n))
+                  ar (when fn? (or (present m "arity") (+ 64 (or (get m "argc") 0))))]
+              [late fn? nm (cat* rel "/" (get m "file") " " (get shas (get m "role")) " " (str (if (and (= k 1) rest?) 5 k)) " "
+                          (str (if fn? (if rest? (bit-or ar 65536) ar) 0)) " " (str (if (present m "cid") (or (get m "capc") 0) 0)) " " nm)]))
+          (:mods r))))
+
+(defn- fns-first
+  "a form's lines with its functions' ahead of its statements': a statement may read a function of its own form as a value
+   ((defmulti m f) reads m--vs-dispatch, a defrecord's shape its T--vs-mat), and a linked program holds every function
+   before its first statement. A form that defines one name twice (at one arity) keeps its order. MEASURED before (2026-12-27): the
+   first read of a record as a map stopped `RUN-TRIP form 30 cmp.lib/Pt--vs-mat`"
+  [ls]
+  (let [fs (filterv second ls)
+        ns (mapv (fn [l] (str (nth (str/split (nth l 3) #" ") 3) " " (nth l 2))) (remove (fn [l] (starts? (nth l 2) "clo-")) fs))]
+    (if (= (count ns) (count (set ns))) (into fs (remove second ls)) (vec ls))))
+
+(defn program-run
+  "the run list of a program's own records: each of files ([[source text] …], in load order) whole, its definitions in
+   its forms' order -> {:lines [line …] :names {source [name …]} :missing [[source form-index] …]}, :names in the lines'
+   order. A form's records are found by its text
+   (their span); one whose text has none, and is not in empty (the digests of forms that make no code), is missing: the
+   records do not hold the program. Forms of one text take their records by the numbers in their statements' names, in
+   order (stmt-named!), the definition that kept its name last (named-twice!)"
+  [root files empty]
+  (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
+                       {} (all-defs root))
+        form-of (fn [r] (let [nm (:name r) i (find-bytes nm "/__form" 0)] (when (>= i 0) (mod (parse-int (subs nm (+ i 7))) 1000000))))]
+    (reduce
+     (fn [out [src text]]
+       (let [rs (get by-src src [])
+             by-dig (reduce (fn [m [rel r]] (update m (after-colon (or (:span r) (:of r) "sha256:-")) (fn [v] (conj (or v []) [rel r])))) {} rs)
+             digs (mapv (fn [[f _]] (sha f)) (form-texts text))
+             times (reduce (fn [m d] (assoc m d (inc (get m d 0)))) {} digs)
+             ;; a text's records, one group an occurrence, or nil when they are not that many
+             groups (into {} (map (fn [[d v]]
+                                    (let [n (get times d 0)
+                                          js (b/sort-ints (vec (set (keep (fn [[_ r]] (form-of r)) v))))
+                                          named (filterv (fn [[_ r]] (nil? (form-of r))) v)
+                                          of (fn [j] (filterv (fn [[_ r]] (= j (form-of r))) v))]
+                                      [d (cond (= n 1) [v]
+                                               (and (= (count js) n) (seq js)) (let [g (mapv of js)] (conj (pop g) (into (peek g) named)))
+                                               (and (= (inc (count js)) n) (seq named)) (conj (mapv of js) named)
+                                               :else nil)]))
+                                  by-dig))]
+         (loop [i 0 seen {} own [] missing (:missing out)]
+           (if (= i (count digs))
+             {:lines (into (:lines out) (map (fn [l] (nth l 3)) (mapcat (fn [rs] (fns-first (mapcat second rs))) own)))
+              :names (assoc (:names out) src (vec (mapcat (fn [rs] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? rs) (remove fn? rs))))) own)))
+              :missing missing}
+             (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
+               (recur (inc i) (assoc seen d (inc k))
+                      (conj own (mapv (fn [[rel r]] [(:name r) (run-lines rel r)])
+                                      (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
+                      (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
+     {:lines [] :names {} :missing []} files)))
+
+(defn layout
+  "records.py layout <root>: every record's `layout` line recomputed from its modules (the census rule) -> 0"
+  [root]
+  (let [[n changed]
+        (reduce (fn [[n changed] [_ d raw]]
+                  (let [r (read-record raw)]
+                    (if (contains? kernel-links (:link r))
+                      [n changed]
+                      (let [offs (reduce (fn [o m] (mem-offsets (or (read-bytes (join-path d (get m "file"))) "") o)) #{} (:mods r))
+                            tag (cat* "layout " (layout-family offs))
+                            ls (filterv (fn [l] (> (count l) 0)) (lines raw))
+                            at (keep-indexed (fn [i l] (when (starts? l "layout ") i)) ls)
+                            ls (if (seq at)
+                                 (vec (keep-indexed (fn [i l] (cond (= i (first at)) tag (some (fn [j] (= j i)) (rest at)) nil :else l)) ls))
+                                 (let [k (or (first (keep-indexed (fn [i l] (when (starts? l "minter ") i)) ls)) (count ls))]
+                                   (vec (concat (subvec ls 0 k) [tag] (subvec ls k)))))
+                            new (b/join-bytes (mapcat (fn [l] [l "\n"]) ls))]
+                        (if (not= new raw)
+                          (do (write-bytes! (join-path d "record") new) [(inc n) (inc changed)])
+                          [(inc n) changed])))))
+                [0 0] (all-defs root))]
+    (println (cat* "RECORDS-LAYOUT: " (str n) " records · " (str changed) " rewritten"))
+    0))
+
+(ns store (:require [clojure.string :as str]))
+(alias 'records 'reca) (alias 'ses 'ss)
+(clojure.core/alter-meta! #'reca/leaf-clos dissoc :private)
+(defn- lines [t] (vec (remove (fn [l] (= l "")) (str/split-lines (or t "")))))
+(defn- after [s c] (subs s (inc (.indexOf s c))))
+(defn- form-digest "the digest of the form a record comes from, or nil" [r]
+  (when-let [s (or (:span r) (:of r))] (after s ":")))
+
+(defn- copy-dir! [from to]
+  (fs/mkdirs to)
+  (doseq [n (or (fs/list-names from) [])]
+    (let [a (str from "/" n) z (str to "/" n)]
+      (if (fs/directory? a)
+        (copy-dir! a z)
+        (when-not (fs/copy-file a z) (throw (ex-info (str "library store: cannot copy " a " to " z) {})))))))
+
+(defn- read-meta
+  "a version's `meta`: {:form #{digest} :empty [digest] :stamp #{stamp} :name [stamp] :def [[digest path]]}"
+  [f]
+  (reduce (fn [m l]
+            (let [i (.indexOf l " ") k (subs l 0 i) v (subs l (inc i))]
+              (case k
+                "form" (update m :form conj v)
+                "empty" (update m :empty conj v)
+                "stamp" (update m :stamp conj v)
+                "name" (update m :name conj v)
+                "def" (let [j (.indexOf v " ")] (update m :def conj [(subs v 0 j) (subs v (inc j))]))
+                m)))
+          {:form #{} :empty [] :stamp #{} :name [] :def []} (lines (fs/read-text f))))
+
+(defn take!
+  "the stored records of units ([{:logical :mark :forms}], in load order: library files this program's tree rec has none
+   of) copied into rec -> {:taken [logical] :empty [\"<digest> <logical>\"]}. Of a file's versions the one that holds most
+   of its forms is taken, then the one built against most of what was taken before it; of that, the records of forms the
+   file has. A closure's record that stands in rec already stays: its name is its content"
+  [store rec units]
+  (loop [us units have #{} taken [] empties []]
+    (if (empty? us)
+      {:taken taken :empty empties}
+      (let [{:keys [logical mark forms]} (first us)
+            base (str store "/" logical "/" (subs mark 0 16))
+            now (set (map ses/sha forms))
+            in (fn [xs s] (count (filter (fn [x] (contains? s x)) xs)))
+            best (reduce (fn [b v]
+                           (let [m (read-meta (str base "/" v "/meta")) n (in (:form m) now) s (+ (* 1000000 n) (in (:stamp m) have))]
+                             (if (and (pos? n) (or (nil? b) (> s (:score b)))) {:at (str base "/" v) :meta m :score s} b)))
+                         nil (sort (remove (fn [n] (str/starts-with? n ".")) (or (fs/list-names base) []))))]
+        (if (nil? best)
+          (recur (rest us) have taken empties)
+          (let [m (:meta best)]
+            (doseq [[d rel] (:def m) :when (contains? now d)]
+              (let [to (str rec "/" rel)]
+                (when-not (and (str/starts-with? rel "_/clo-") (fs/file? (str to "/record")))
+                  (fs/rm-rf to)
+                  (copy-dir! (str (:at best) "/" rel) to))))
+            (recur (rest us) (into have (:name m)) (conj taken logical)
+                   (into empties (map (fn [d] (str d " " logical)) (filter (fn [d] (contains? now d)) (:empty m)))))))))))
+
+(defn- closures
+  "the lifted closures the records rs name, and those these name -> {path form-digest}, the form the one of rs comes from.
+   A closure's record is named by its content and says one file; two files with one closure have one record of it, which
+   says the file written first, so each file is given a copy that says itself"
+  [by-path rs]
+  (loop [work (vec (mapcat (fn [r] (map (fn [c] [c (form-digest r)]) (records/leaf-clos r))) rs)) out {}]
+    (if (empty? work)
+      out
+      (let [[c d] (peek work) work (pop work) rel (records/def-rel c) r (get by-path rel)]
+        (if (or (nil? r) (contains? out rel))
+          (recur work out)
+          (recur (into work (map (fn [x] [x d]) (records/leaf-clos r))) (assoc out rel d)))))))
+
+(defn- said-of
+  "a closure's record text, its file and the form it comes from those of the file that is given"
+  [raw logical digest]
+  (let [ls (str/split raw #"\n" -1)
+        ls (map (fn [l] (cond (str/starts-with? l "source ") (str "source " logical)
+                              (str/starts-with? l "of ") (str "of sha256:" digest)
+                              :else l)) ls)]
+    (str/join "\n" ls)))
+
+(def ^:private by-address
+  "the private names a compile makes from a node's address (program_runtime.vs lf_name, hb_lift): byte 1, then `lfn` or `hb`.
+   A record's text spells that byte `\\x01` in a leaf and `%01` in a module line"
+  ["01lfn" "01hb"])
+(defn- of-one-session?
+  "does a record name a function by its address? Another session may give that name to another function, so records that
+   have one stay with the program whose session wrote them"
+  [r]
+  (boolean (some (fn [m] (str/includes? (:raw r) m)) by-address)))
+
+(defn give!
+  "the records of units ([{:logical :mark :text :forms}]: library files every form of which rec holds, or empty says makes
+   no code) put into the store -> [logical] of those it did not have. A version that stands is left as it is. A file with a
+   record of-one-session? is not given"
+  [store rec empty units]
+  (let [defs (mapv (fn [[rel dir raw]] [rel dir (records/read-record raw)]) (if (seq units) (records/all-defs rec) []))
+        by-path (into {} (map (fn [[rel _ r]] [rel r]) defs))
+        by-src (group-by (fn [[_ _ r]] (:source r)) defs)]
+    (vec (keep
+          (fn [{:keys [logical mark text forms]}]
+            (let [own (get by-src logical [])
+                  names (set (map (fn [[_ _ r]] (ses/esc (:name r))) own))
+                  stamps (sort (set (remove (fn [s] (contains? names (subs s 0 (.lastIndexOf s "@"))))
+                                            (mapcat (fn [[_ dir _]] (or (fs/list-names (str dir "/built")) [])) own))))
+                  ;; the closures its records name that say another file
+                  mine (set (map first own))
+                  clos (remove (fn [[rel _]] (contains? mine rel)) (closures by-path (map (fn [x] (nth x 2)) own)))
+                  base (str store "/" logical "/" (subs mark 0 16))
+                  v (str (subs (ses/sha text) 0 16) "-" (subs (ses/sha (str/join "\n" stamps)) 0 16))]
+              (when-not (or (fs/file? (str base "/" v "/meta")) (some of-one-session? (concat (map (fn [x] (nth x 2)) own) (map (fn [[rel _]] (get by-path rel)) clos))))
+                (let [tmp (str base "/.tmp-" (fs/unique))
+                      digs (distinct (map ses/sha forms))]
+                  (fs/mkdirs tmp)
+                  (doseq [[rel dir _] own] (copy-dir! dir (str tmp "/" rel)))
+                  (doseq [[rel d] clos]
+                    (copy-dir! (str rec "/" rel) (str tmp "/" rel))
+                    (fs/write-file (str tmp "/" rel "/record") (said-of (:raw (get by-path rel)) logical d)))
+                  (fs/write-file (str tmp "/meta")
+                                 (str (str/join "\n" (concat (map (fn [d] (str "form " d)) digs)
+                                                             (map (fn [d] (str "empty " d)) (filter (fn [d] (contains? empty d)) digs))
+                                                             (map (fn [s] (str "stamp " s)) stamps)
+                                                             (map (fn [[_ _ r]] (str "name " (ses/esc (:name r)) "@" (subs (records/record-digest (:raw r)) 0 12))) own)
+                                                             (map (fn [[rel _ r]] (str "def " (form-digest r) " " rel)) own)
+                                                             (map (fn [[rel d]] (str "def " d " " rel)) clos)))
+                                      "\n"))
+                  ;; another launch may have put it there meanwhile, of the same bytes: its own stands
+                  (if (fs/rename tmp (str base "/" v)) logical (do (fs/rm-rf tmp) nil))))))
+          units))))
+

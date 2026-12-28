@@ -1,0 +1,31 @@
+import sys,bisect,collections,subprocess,os
+f=sys.argv[1]; M=[];S=[]
+for l in open(f):
+    if l.startswith('M '):
+        p=l.split(); a,b=[int(x,16) for x in p[1].split('-')]; M.append((a,b,int(p[3],16),p[6] if len(p)>6 else 'anon'))
+    else: t,i,pc=l.split(); S.append((int(t),i,int(pc,16)))
+sy={}
+def sym(path,off):
+    if path not in sy:
+        t=[]
+        p=path
+        for d in ('/dev/shm/rc-um/u',):
+            if path.startswith('/root/.cache') and not os.path.exists(path): p=d+path[len('/root/.cache'):]
+        if os.path.exists(p):
+            for fl in (['-n'],['-n','-D']):
+                o=subprocess.run(['nm']+fl+[p],capture_output=True,text=True).stdout
+                t+=[(int(x.split()[0],16),x.split()[2]) for x in o.splitlines() if len(x.split())==3 and x.split()[1] in 'tTwW']
+        t.sort(); sy[path]=t
+    t=sy[path]; i=bisect.bisect(t,(off+1,))-1
+    return t[i][1] if i>=0 else '?'
+M.sort()
+def res(pc):
+    for a,b,o,p in M:
+        if a<=pc<b: return os.path.basename(p), sym(p,pc-a+o) if p.startswith('/') else ''
+    return 'kernel/none',''
+mt=collections.Counter(i for t,i,p in S).most_common(6); print(len(S),'samples (1 ms CPU each); threads',mt)
+B=collections.defaultdict(collections.Counter)
+R=[(t//100000,i,res(p)) for t,i,p in S]
+for b,i,r in R: B[b][r[0][:26]]+=1
+for b in sorted(B): print('%4d ms'%(b*100),sum(B[b].values()),dict(B[b].most_common(5)))
+print(collections.Counter(r for b,i,r in R).most_common(28))

@@ -1,0 +1,4 @@
+O=/dev/shm/g2x/pr; L=$O/h.so:$O/dt.so:$O/door.so
+for r in 1 2; do for d in 0 15 16 31; do echo "== vd door $d $(/dev/shm/g2x/cal)"; DOOR=$d DM=0 PRE=$L bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh vd 1 2>&1 | grep -v 'nothing supp' | sort -k1,1 -s | awk '{if($1==p){s=s" "$2}else{if(p)print p,s;p=$1;s=$2}}END{print p,s}'; done; done
+for r in 1 2; do
+for v in "HH=1 HN=1" "HH=1 HN=1 DOOR=1" "HH=1 HN=1 DOOR=15" "HH=1 HN=1 DOOR=16" "HH=1 HN=1 DOOR=31" "HH=1 HN=1 DM=2 DOOR=31"; do echo "== $v $(/dev/shm/g2x/cal)"; env DM=0 DOOR=0 $v PRE=$L bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh ip 1 2>&1 | grep 'ebnf\|DIGIT' | cut -c1-600 | sed 's/^\[33.*/&/' > /dev/shm/g2x/o; grep ebnf /dev/shm/g2x/o | tr '\n' ' '; grep DIGIT /dev/shm/g2x/o | md5sum | cut -c1-8; done; done

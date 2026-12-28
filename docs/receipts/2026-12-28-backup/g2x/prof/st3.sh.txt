@@ -1,0 +1,3 @@
+O=/dev/shm/g2x/pr; L=$O/h.so:$O/dt.so:$O/door2.so
+for r in 1 2 3; do
+for v in "HH=1 HN=1" "HH=1 HN=1 DOOR=7" "HH=1 HN=1 DOOR=71" "HH=1 HN=1 DOOR=23" "HH=1 HN=1 DM=2" "HH=1 HN=1 DM=2 DOOR=23"; do echo "== $v $(/dev/shm/g2x/cal)"; env DM=0 DOOR=0 $v PRE=$L bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh ip 1 2>&1 | grep 'ebnf\|DIGIT' > /dev/shm/g2x/o; grep ebnf /dev/shm/g2x/o | tr '\n' ' '; grep DIGIT /dev/shm/g2x/o | md5sum | cut -c1-8; done; done

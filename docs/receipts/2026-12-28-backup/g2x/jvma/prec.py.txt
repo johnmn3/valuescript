@@ -1,0 +1,18 @@
+import sys
+b=open(sys.argv[1],'rb').read(); p=0
+def u():
+    global p; r=s=0
+    while 1:
+        c=b[p]; p+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r
+recs=[]
+while p<len(b):
+    t=u()
+    if t==1:
+        form=u(); kind=u(); n=u(); nm=b[p:p+n]; p+=n; lv=[]
+        for _ in range(u()):
+            a=u(); n=u(); lv.append(b[p:p+n]); p+=n
+        ml=u(); recs.append((form,kind,nm,lv,ml))
+    else: break
+for i in range(int(sys.argv[2]),min(len(recs),int(sys.argv[3]))): print(i,recs[i][:3],recs[i][3][:5],recs[i][4])
+print(len(recs))

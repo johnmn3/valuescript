@@ -1,0 +1,2 @@
+J=/tmp/claude-0/s/034846819771/scratchpad/g2x/jvma; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; cd $J/v
+for k in 1 2 3 4; do echo "== s$k: $(cat s$k.vs)"; echo "JVM: $(timeout 60 unshare -n env -i HOME=/dev/shm/g2x PATH=/usr/local/bin:/usr/bin:/bin java -cp "/home/user/um-deps/jars/*" clojure.main s$k.vs 2>&1 | cat -v | head -3)"; bash $J/v.sh $J/v s$k.vs $J/s$k.out 2>&1 | grep "^exit\|^vs: compile\|RUN-TRIP"; echo "VS: $(cat -v $J/s$k.out)"; done

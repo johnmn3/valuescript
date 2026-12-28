@@ -1,0 +1,38 @@
+import sys,bisect,subprocess,re,collections,pickle
+f=sys.argv[1]; t0=int(sys.argv[2])
+maps=[];S=[];T=[];I=[]
+for l in open(f):
+    if l[0]=='M':
+        p=l[2:].split(); a,b=[int(x,16) for x in p[0].split('-')]; maps.append((a,b,int(p[2],16),p[-1]))
+    elif l[0]=='T':
+        w=l.split(); q=w[0][1:].split(','); T.append(int(q[0])-t0); I.append(int(q[1])); S.append([int(x,16) for x in w[1:]])
+D={}
+for q in {m[3] for m in maps if m[3][0]=='/'}:
+    for l in subprocess.run(['readelf','-lW',q],capture_output=True,text=True).stdout.splitlines():
+        w=l.split()
+        if w and w[0]=='LOAD': D[(q,int(w[1],16)//4096*4096)]=int(w[2],16)-int(w[1],16)
+syms={}
+def load(p):
+    if p in syms: return syms[p]
+    o=subprocess.run(['nm','-n',p],capture_output=True,text=True).stdout+subprocess.run(['nm','-nD',p],capture_output=True,text=True).stdout
+    r=sorted({(int(x.split()[0],16),x.split()[2]) for x in o.splitlines() if len(x.split())==3 and x.split()[1] in 'tTwWi'}); syms[p]=([a for a,_ in r],[n for _,n in r]); return syms[p]
+def dec(n):
+    if re.match(r'U_\d',n) or n.startswith('__'): return n
+    return re.sub(r'_([0-9a-f]{2})',lambda m:chr(int(m.group(1),16)),n[2:] if n[:2] in('F_','E_') else n)
+C={}
+def name(pc):
+    if pc in C: return C[pc]
+    r='?'
+    for a,b,o,p in maps:
+        if a<=pc<b:
+            r=p.split('/')[-1]
+            if p[0]=='/':
+                A,N=load(p); k=bisect.bisect(A,pc-a+o+D.get((p,o),0))-1
+                if k>=0: r=dec(N[k])
+            break
+    C[pc]=r; return r
+N=[[name(x) for x in s] for s in S]
+pickle.dump((T,N,I),open('/dev/shm/rx/pf/'+sys.argv[3],'wb'))
+print(len(T),T[0],T[-1]); print(collections.Counter(n[0] for n in N).most_common(12))
+
+print('samples a thread',collections.Counter(I).most_common(8))

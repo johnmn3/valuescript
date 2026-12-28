@@ -1,0 +1,2 @@
+# the library's class files, as selmer's jar carries its own: compiled by Clojure itself
+R=/home/user/um-deps/roots; cd /tmp/claude-0/s/034846819771/scratchpad/g2x/seat/rt; env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS java -Xmx400m -Dclojure.compile.path=lib -cp lib:$R/clojure-1.12.5:$R/spec.alpha-0.5.238:$R/core.specs.alpha-0.4.74:$R/commons-codec-1.15 clojure.main -e "(compile (quote rt.node)) (compile (quote rt.dash-ed.parts)) (require 'rt.use) (prn (rt.use/go))"

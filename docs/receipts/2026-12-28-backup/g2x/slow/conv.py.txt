@@ -1,0 +1,28 @@
+import sys,re
+# outside strings and comments: the byte form of count, subs, str/index-of, str/last-index-of
+M={'count':'vs.core/byte-count','subs':'vs.core/byte-subs','str/index-of':'vs.core/byte-index-of','str/last-index-of':'vs.core/byte-last-index-of'}
+def conv(s):
+    out=[];i=0;n=0;hits=[]
+    line=1
+    while i<len(s):
+        c=s[i]
+        if c=='\n': line+=1
+        if c=='\\': out.append(s[i:i+2]);i+=2;continue
+        if c==';':
+            j=s.find('\n',i); j=len(s) if j<0 else j
+            out.append(s[i:j]);i=j;continue
+        if c=='"':
+            j=i+1
+            while s[j]!='"': j+=2 if s[j]=='\\' else 1
+            line+=s.count('\n',i,j); out.append(s[i:j+1]);i=j+1;continue
+        m=re.match(r"[A-Za-z0-9*+!_?<>=./&$%'#:-]+",s[i:])
+        if m:
+            t=m.group(0)
+            if t in M:
+                hits.append((line,t)); t=M[t]
+            out.append(t);i+=len(m.group(0));continue
+        out.append(c);i+=1
+    return ''.join(out),hits
+for f in sys.argv[1:]:
+    s=open(f).read(); r,h=conv(s)
+    open(f,'w').write(r); print(f,'converted',len(h))

@@ -1,0 +1,4 @@
+from mk import *
+J=f[f.index('        job! (fn [w ls'):f.index("        ;; a session's records, written into its own root, taken")]
+def j(b): return r(f,(J,'        job! (fn [w ls reqs end theirs] '+b+')\n'))
+out({'caps4':j('(pr-str [w ls reqs end theirs lay key ovf lim])'),'caps3':j('(pr-str [w ls reqs end theirs lay key ovf])'),'rows':j('(pr-str [(:a reqs) (:b reqs) (:c reqs) lay key ovf lim])'),'one':j('(str lay key ovf lim)'),'none':j('(str w)')},'v4.vs')

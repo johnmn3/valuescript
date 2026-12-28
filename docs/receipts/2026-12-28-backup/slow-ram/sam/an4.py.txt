@@ -1,0 +1,27 @@
+import pickle,collections,re,sys
+# windows of each round from s1.log's stamps; names: launch agent's N.pkl for the kernel's part, prog.names for the rest
+W={};prev=None
+for l in open('../s1.log',errors='replace'):
+    m=re.match(r'(\d{13}) ([on]) round (\d) (write|parse-prec)[^0-9]* (\d+) ms',l)
+    if m: e=int(m.group(1)); W[m.group(2)+m.group(3)+m.group(4)[0]]=(e-int(m.group(5)),e)
+N=pickle.load(open('/dev/shm/rx/wv/sam/N.pkl','rb')); N={i:v for i,v in N.items() if i<5342}
+for l in open('prog.names',errors='replace'):
+    a=l.rstrip('\n').split('\t')
+    if len(a)==2 and a[0].isdigit(): N[int(a[0])]=a[1]
+def nn(x):
+    y=x.split('.part.')[0].split('~')[0].lstrip('\x01')
+    if y[:2]=='U_' and y[2:].isdigit(): y=N.get(int(y[2:]),y)
+    y=y.split('~')[0].lstrip('\x01'); return y[2:] if y.startswith('va') else y
+T,S,I=pickle.load(open('w.pkl','rb')); c={}
+S=[[c.setdefault(x,nn(x)) for x in s] for s in S]
+src=open('tab.py').read().split("def cat(x):")[1].split("c=collections.Counter")[0]; exec("def cat(x):"+src.replace("x.startswith('vs.')","x.startswith(('vs.t','m/'))"))
+own=('vs.tco.','vs.tcn.')
+def win(k): a,b=W[k]; return [s for t,s in zip(T,S) if a<=t<b]
+for k in sorted(W): 
+    s=win(k); C=collections.Counter(cat(x[0]) for x in s); print(k,W[k][1]-W[k][0],'ms wall,',len(s),'samples:',', '.join('%s %d'%(a,b*5) for a,b in C.most_common()))
+for k in ('o2w','n2w'):
+    s=win(k); print('==',k,'own time'); print('  '+'\n  '.join('%5d ms %s'%(v*5,a) for a,v in collections.Counter(x[0] for x in s).most_common(28)))
+    # which function outside the kernel/program asked for it: nearest frame that is core or the writer, and nearest writer frame
+    q=collections.Counter(next((y for y in x if y.startswith(('vs.core','clojure')+own)),'?') for x in s); print('== nearest compiled function'); print('  '+'\n  '.join('%5d ms %s'%(v*5,a) for a,v in q.most_common(28)))
+    q=collections.Counter(next((y for y in x if y.startswith(own)),'?') for x in s); print('== nearest writer function'); print('  '+'\n  '.join('%5d ms %s'%(v*5,a) for a,v in q.most_common(28)))
+    inc=collections.Counter(y for x in s for y in set(x) if y.startswith(('kernel/','program/'))); print('== inclusive kernel/runtime'); print('  '+'\n  '.join('%5d ms %s'%(v*5,a) for a,v in inc.most_common(24)))

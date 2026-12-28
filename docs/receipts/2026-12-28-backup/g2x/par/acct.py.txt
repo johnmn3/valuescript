@@ -1,0 +1,19 @@
+import re,sys
+for j in '02':
+    b=open(f'S{j}.in','rb').read(); p=0; reqs=[]
+    while p<len(b):
+        e=b.index(b'\n',p); op,i,n=b[p:e].decode().split(); n=int(n); reqs.append((op,int(i),b[e+1:e+1+n].decode('latin1')[:120])); p=e+1+n
+    # time of the k-th answered request: I or D rows
+    tl=[(int(l.split()[0]),int(l.split()[3])+int(l.split()[5])) for l in open('two.tl') if f' S{j} ' in l]
+    def at(k):
+        for t,c in tl:
+            if c>=k: return t
+        return {'0':172657,'1':146081}[j]
+    kinds={}; prev=at(1); rows=[]
+    lastop=None
+    for k,(op,i,txt) in enumerate(reqs,1):
+        t=at(k); d=t-prev; prev=t
+        kind='own' if (op=='load' and txt.startswith('lib')) else 'facts' if op=='load' else ('inst '+txt.split('-')[0] if op=='inst' else op)
+        kinds[kind]=kinds.get(kind,0)+d; rows.append((d,kind,txt[-60:]))
+    print('S'+j,'start',at(1),{k:round(v/1000,1) for k,v in kinds.items()})
+    for r in sorted(rows,reverse=True)[:14]: print('   ',*r)

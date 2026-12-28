@@ -1,0 +1,22 @@
+#!/bin/bash
+# real.sh: seat-build.vs (old, new) over commons-codec's Base32 on bench/after's engine: when each line comes, the peak of the JVMs; then new with TeaVM's JVM killed
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+S=/tmp/claude-0/s/034846819771/scratchpad/g2x/seatbg; A=/tmp/claude-0/s/034846819771/scratchpad/bench/after; W=/dev/shm/g2x/seatbg; mkdir -p $W/u $W/w $W/ejt
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 5000 ] && [ $(df -m / | awk 'NR==2{print $4}') -ge 1000 ] || { echo "short $r"; exit 9; }
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+source /home/user/k6logs/env; unset VS_CORE VSROOT VS_CLJ_ROOTS; export PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:$PATH EJT_FIXTURE_CACHE=$W/ejt
+AOT=$A/src/engine/aot/out/vs-aot; [ -x $AOT ] || { echo "no engine"; exit 9; }
+JAR=$(tr ':' '\n' < /home/user/um-deps/roots-k6.txt | grep commons-codec | head -1); echo "class path $JAR"
+now() { echo $(( ($(date +%s%N)-s)/1000000 )); }
+for v in old new; do [ -s $W/$v.wasm ] || { s=$(date +%s%N); VS_CORE=vs timeout 500 $A/bin/vs compile $S/$v/src/engine/sister-c/seat-build.vs -o $W/$v.wasm > $W/$v.c 2>&1; echo "compile $v exit $? after $(now) ms"; [ -s $W/$v.wasm ] || tail -5 $W/$v.c; }; done
+seat() { # <old|new> <folder> [kill]
+  D=$W/$2; rm -rf $D; mkdir -p $D; echo "? org.apache.commons.codec.binary.Base32" > $D/classes.txt; printf 'decode\nencodeToString\n' > $D/members.txt; s=$(date +%s%N)
+  N=; [ $1 = new ] && N=--native=$AOT
+  ( timeout 400 $AOT --host --inherit-env --dir /::/ $W/$1.wasm $A $D/classes.txt $D/seat.wasm --members=$D/members.txt --at=$W/at/seat.wasm $N $JAR; echo "exit $?" ) 2> $D/err | while IFS= read -r l; do echo "$1 $(now) ms: ${l:0:220}"; done &
+  k=$!; m=0; hit=0
+  while kill -0 $k 2>/dev/null; do for p in $(pgrep -x java); do x=$(awk '/^VmRSS/{print int($2/1024)}' /proc/$p/status 2>/dev/null); [ "${x:-0}" -gt $m ] && m=$x
+      # only the JVM this builder started: its work folder is in EJT_FIXTURE_CACHE
+      if [ -n "$3" ] && [ $hit = 0 ] && tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -q "$W/ejt.* sister.Build"; then sleep 1; kill -9 $p; hit=1; echo "TeaVM's JVM killed at $(now) ms"; fi; done; sleep 0.1; done; wait $k
+  echo "$1 ended at $(now) ms, largest JVM $m MB, module: $(ls -l $D/seat.wasm 2>/dev/null | awk '{print $5}'), folder: $(ls $D | tr '\n' ' ')"; [ -s $D/err ] && head -c 300 $D/err; echo; }
+seat old o1; seat new n1; cmp $W/o1/seat.wasm $W/n1/seat.wasm && echo "modules equal"; diff -r $W/o1/seat.vs-src $W/n1/seat.vs-src > $W/d; echo "namespaces: $(wc -l < $W/d) lines of difference"; head -4 $W/d | cut -c1-200
+seat new n2 kill; ls $W/ejt

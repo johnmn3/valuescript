@@ -1,0 +1,18 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; H=/home/user/k6logs/share
+$H bash $N/S/ev.sh > $N/S/ev.log 2>&1
+$H bash $N/S/prog.sh hash1 H $N/fr/hn.lst > $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh numb H $N/fr/hn.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh h2 H $N/fr/hn.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh h2 T - >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh sm H $N/fr/hn.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh hash1 H $N/fr/hn.lst >> $N/S/p1.log 2>&1
+$H bash $N/mac/r.sh > $N/mac/log 2>&1
+bash $N/hc/run.sh > $N/hc/log 2>&1
+$H bash $N/S/ev3.sh > $N/S/ev3.log 2>&1
+$H bash $N/S/prog.sh numb H $N/fr/hnn.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh io1 T - >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh io1 H $N/fr/io.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh ju1 H $N/fr/ju.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh net1 H $N/fr/net.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh ju1 T - >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh net1 T - >> $N/S/p1.log 2>&1

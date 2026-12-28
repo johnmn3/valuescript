@@ -1,0 +1,27 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+R='src/java/util/Random.vs'
+ed(R,('    (/ (+ (* a 134217728) b) 9007199254740992)))','    (/ (double (+ (* a 134217728) b)) 9007199254740992.0)))'),
+ ('(loop [r 1 k n] (if (= k 0) r (recur (* r 2) (- k 1))))\n','(loop [r 1.0 k n] (if (= k 0) r (recur (* r 2.0) (- k 1))))\n'),
+ ('(loop [r 1 k n] (if (= k 0) r (recur (/ r 2) (+ k 1))))','(loop [r 1.0 k n] (if (= k 0) r (recur (/ r 2.0) (+ k 1))))'),
+ ('    (* (+ 4503599627370496 m) (-pow2','    (* (double (+ 4503599627370496 m)) (-pow2'),
+ ('      (if (= f 0)\n        (if (= k 0) 0 (+','      (if (zero? f)\n        (if (= k 0) 0.0 (+'),
+ ('(if (or (>= s 1) (= s 0))','(if (or (>= s 1) (zero? s))'),
+ ('(/ (-next! this 24) 16777216)','(/ (double (-next! this 24)) 16777216.0)'),
+ ('(fn [x] (mod (* x 1181783497) -p48))','(fn [x] (mod (+ (* (mod (* (quot x -p24) 1181783497) -p24) -p24)\n                                                                   (* (mod x -p24) 1181783497)) -p48))'))
+ed('src/java/util/UUID.vs',('(bit-xor (bit-xor (nth w 0) (nth w 2)) (bit-xor (nth w 1) (nth w 3)))','(-signed32 (bit-xor (bit-xor (nth w 0) (nth w 2)) (bit-xor (nth w 1) (nth w 3))))'))
+T='src/java/util/concurrent/TimeUnit.vs'
+ed(T,('''    (let [r (* d (quot from to))]
+      (cond (> r -long-max) -long-max (< r -long-min) -long-min :else r))''','''    (let [r (quot from to) m (quot -long-max r)]
+      (cond (> d m) -long-max (< d (- m)) -long-min :else (* d r)))'''),
+ ('   as the JDK\'s do (a whole-number result past 2^53 is the nearest double: VS has no 64-bit long, packet A2).\n','   as the JDK\'s do.\n'))
+A='src/java/util/concurrent/atomic/AtomicLong.vs'
+t=open(A).read()
+a=t.index('(defn -wrap64'); b=t.index('(defn -apply1')
+t=t[:a]+'(defn -wrap64 "a long is its own value: long arithmetic wraps at 64 bits" [x] x)\n\n'+t[b:]
+for o,n,c in (('(fn [x] (+ x 1))','(fn [x] (vs.core/num-add x 1))',2),('(fn [x] (- x 1))','(fn [x] (vs.core/num-sub x 1))',2),('(fn [x] (+ x d))','(fn [x] (vs.core/num-add x d))',2)):
+    assert t.count(o)==c,(o,t.count(o)); t=t.replace(o,n)
+for k in ('doubleValue"      ','floatValue"       '):
+    o='"'+k+'(fn [this] (deref (cell this)))'; assert t.count(o)==1; t=t.replace(o,'"'+k+'(fn [this] (double (deref (cell this))))')
+open(A,'w').write(t)
+ed(A,("Arithmetic wraps at Long's range as the JDK's does (a value past\n   2^53 is the nearest double: no 64-bit long, packet A2). This","Arithmetic wraps at Long's range as the JDK's does.\n   This"))
+ed('src/clojure/lang/RT.vs',('        :else (quot x 1)))','        :else (int x)))'))

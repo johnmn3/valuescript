@@ -1,0 +1,3 @@
+cd /dev/shm/g2x/inst/rw; LIM=110 bash /tmp/claude-0/s/034846819771/scratchpad/g2x/inst/gona.sh /tmp/claude-0/s/034846819771/scratchpad/g2x/recs/rwn.clj 2>&1 | grep -v Reflection
+for k in 1 2 3; do for x in records made report; do diff -rq out/ref/$x out/jfew/$k/$x > /dev/null && echo "$k $x equal" || echo "$k $x DIFFERS"; done; done
+LIM=110 bash /tmp/claude-0/s/034846819771/scratchpad/g2x/inst/gona.sh /tmp/claude-0/s/034846819771/scratchpad/g2x/seatnat/sn.clj 2>&1 | grep -v Reflection

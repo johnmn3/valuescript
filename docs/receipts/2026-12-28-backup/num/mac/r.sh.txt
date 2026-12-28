@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; cd $N/mac; export TMPDIR=$N/tmp VS_PROMOTE=1000000000
+VS_CORE=vs /home/user/valuescript/bin/vs run m.vs; unset VS_CORE; echo; /home/user/valuescript/bin/vs run m.vs

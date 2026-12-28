@@ -1,0 +1,4 @@
+# run.sh <vs>: two files edited, one between them that stands
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; V=${1:-$B/after/bin/vs}; cd /dev/shm/rx/wv/two
+go(){ s=$(date +%s%3N); env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout 600 $V run two.vs 2>&1 | cut -c1-300 | tail -6; echo "   $1 $(( $(date +%s%3N)-s )) ms"; }
+sed -i 's/\[:a.* x\]/[:a x]/' r/tw/aa.clj; sed -i 's/(c \[\]\|defn c \[\] \[.*(a/defn c [] [(a/' r/tw/cc.clj; go "first"; sed -i 's/\[:a x\]/[:a2 x]/' r/tw/aa.clj; sed -i 's/defn c \[\] \[/defn c [] [:edited /' r/tw/cc.clj; go "two edited"; go "again"

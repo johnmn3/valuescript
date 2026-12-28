@@ -1,0 +1,21 @@
+import sys; from ph import *
+import re,pickle
+G=pickle.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/gap/G.pkl','rb'))
+def base(x): return x.split('.part.')[0].split('~')[0].lstrip('\x01')
+def nm(x):
+    m=re.match(r'U_(\d+)$',x); return (G.get(int(m.group(1)),x) if isinstance(G,dict) else x) if m else x
+a,b=170216,194274; f=sys.argv[3]; n=k=0; self=collections.Counter(); R=[0,{}]
+for t,s in zip(T,N):
+    if not a<=t<b: continue
+    s=[base(x) for x in s]
+    if 'vs.toolchain.records/write' not in s: continue
+    n+=1; j=[i for i,y in enumerate(s) if y==f]
+    if not j: continue
+    k+=1; j=j[-1]; self[nm(s[0])]+=1; q=R
+    for y in reversed(s[:j]): q=q[1].setdefault(nm(y),[0,{}]); q[0]+=1
+print(n,k,'under',f); print('SELF (share of the write)'); print('; '.join('%.1f %s'%(100*v/n,y) for y,v in self.most_common(24)))
+def show(q,d):
+    for y,c in sorted(q[1].items(),key=lambda x:-x[1][0]):
+        if 100*c[0]/n<.8 or d>7: continue
+        print('%5.1f %s%s'%(100*c[0]/n,'  '*d,y)); show(c,d+1)
+show(R,0)

@@ -1,0 +1,8 @@
+cd /dev/shm/g2x/m; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; G=/dev/shm/g2x/gen; H=/dev/shm/g2x/m/hk4.so
+export LIM=100 EV=$N/../s2/rl/ev10 DEV=$N/../s2/X6/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm VS_EMBED_NATIVE_TIMES=1
+r(){ rm -rf /dev/shm/g2x/s-$1; echo "== $1"; flock /home/user/k6logs/heavy.lock timeout 118 bash goM.sh $1 umC.vsrb serve > $1.txt 2>&1; grep "load \|installed\|FIRST\|equal\|session\|stopped" $1.txt; grep "HOOKED\|FNFI\|SELF" /dev/shm/g2x/s-$1/err | tail -7; rm -rf /dev/shm/g2x/s-$1/{u,w,p,um}; }
+HK=1 HKS=1 PRE=/dev/shm/g2x/m/hk5.so VS_RECORD_GROUPS=$G/s.so:$G/s2.so:$N/p.so r self3
+
+export VS_RECORD_GROUPS=$G/s.so:$G/s2.so:$N/p.so
+PRE=$H r a3; HK=1 PRE=$H r b3
+echo done

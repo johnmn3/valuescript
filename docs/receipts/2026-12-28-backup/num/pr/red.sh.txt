@@ -1,0 +1,3 @@
+export PRIO=3; N=/tmp/claude-0/s/034846819771/scratchpad/num/pr; q=/home/user/k6logs/share; cd $N
+$q bash $N/run.sh default_core_promise_test.vs def red.def; $q bash $N/run.sh probe.vs def probe.def; diff probe.jvm probe.def.out; $q bash $N/run.sh default_core_promise_test.vs vs red.vs
+R=$N/b/src; $q bash $N/run.sh default_core_promise_test.vs def green.def $R; $q bash $N/run.sh default_core_promise_test.vs vs green.vs $R; $q bash $N/run.sh promise_wait_test.vs def pw.def $R

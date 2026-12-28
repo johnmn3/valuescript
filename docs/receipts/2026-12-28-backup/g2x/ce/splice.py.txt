@@ -1,0 +1,38 @@
+# splice.py <bundle> <arm bundle>: the arm's entry put at the end of the bundle
+import sys
+def ul(b,p):
+    v=s=0
+    while 1:
+        c=b[p]; p+=1; v|=(c&127)<<s; s+=7
+        if c<128: return v,p
+def en(v):
+    o=b''
+    while 1:
+        c=v&127; v>>=7
+        if v: o+=bytes([c|128])
+        else: return o+bytes([c])
+def walk(b):
+    p=5; mx=-1; names=[]
+    while 1:
+        q=p; t,p=ul(b,p)
+        if t==0: return q,mx,names
+        if t==1:
+            f,p=ul(b,p); mx=max(mx,f); k,p=ul(b,p); n,p=ul(b,p); names.append(b[p:p+n]); p+=n; nl,p=ul(b,p)
+            for _ in range(nl):
+                n,p=ul(b,p); p+=n; ns,p=ul(b,p)
+                for _ in range(ns): _,p=ul(b,p)
+            n,p=ul(b,p); p+=n
+        elif t==2:
+            n,p=ul(b,p); p+=n; _,p=ul(b,p); _,p=ul(b,p)
+        elif t==8:
+            n,p=ul(b,p); p+=n; n,p=ul(b,p); p+=n; _,p=ul(b,p); d,p=ul(b,p)
+            for _ in range(d): n,p=ul(b,p); p+=n
+        elif t==9: n,p=ul(b,p); p+=n
+        elif t in(10,12): _,p=ul(b,p)
+        elif t==11: n,p=ul(b,p); p+=n; n,p=ul(b,p); p+=n
+        else: raise Exception((t,q))
+a=open(sys.argv[1],'rb').read(); m=open(sys.argv[2],'rb').read()
+q,mx,names=walk(a); q2,mx2,n2=walk(m); print(len(names),'records, forms to',mx,'adds',n2,'at',q,len(a))
+assert not any(n==n2[0] for n in names) and m[5:7]==b'\x01\x00'
+open(sys.argv[1]+'.new','wb').write(a[:q]+b'\x01'+en(mx+1)+m[7:q2]+a[q:])
+q,mx,names=walk(open(sys.argv[1]+'.new','rb').read()); print(len(names),mx,names[-1])

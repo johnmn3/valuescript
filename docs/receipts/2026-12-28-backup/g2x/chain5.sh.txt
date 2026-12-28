@@ -1,0 +1,21 @@
+#!/bin/bash
+# chain.sh: my queued checks, one after another, each only when nobody else holds or waits for the lock
+P=/tmp/claude-0/s/034846819771/scratchpad; cd /dev/shm/g2x/ses
+quiet() { local n=0; while [ $n -lt 3 ]; do if pgrep -af 'heavy.lock' | grep -v "pgrep\|chain.sh" | grep -q flock || [ $(/home/user/k6logs/ram | tr -dc 0-9) -lt 3900 ]; then n=0; else n=$((n+1)); fi; sleep 10; done; }
+step() { quiet; /dev/shm/g2x/lockrun.sh "$@"; }
+case $1 in
+1) R=$P/g2x/ses/runs; for l in fx7 fx9; do [ -s $R/$l/all ] || step bash fixr.sh $l >> fixr.log 2>&1; done; cat fixr.log
+ if [ -s $R/fx7/all ] && [ -s $R/fx9/all ]; then echo "files $(wc -l < $R/fx7/all) $(wc -l < $R/fx9/all) differing: $(diff $R/fx7/all $R/fx9/all | grep -c '^<')"; else echo "NO COMPARISON: a run is missing"; fi;;
+2) step bash $P/g2x/ses/rx/three.sh > $P/g2x/ses/rx/three.log 2>&1; cut -c1-700 $P/g2x/ses/rx/three.log;;
+3) step bash $P/g2x/ses/head/jchk.sh > $P/g2x/ses/head/jchk.log 2>&1; cut -c1-3000 $P/g2x/ses/head/jchk.log;;
+4) step bash $P/g2x/moved/mv.sh $P/bench/after red-1 > $P/g2x/moved/red-1.log 2>&1; cut -c1-400 $P/g2x/moved/red-1.log;;
+5) R=$P/g2x/ses/runs; for l in cx7 cx9; do [ -s $R/$l/all ] || step bash fixr.sh $l NOFIX=1 >> ctl.log 2>&1; done; cat ctl.log
+ if [ -s $R/cx7/all ] && [ -s $R/cx9/all ]; then echo "control, fix off: files $(wc -l < $R/cx7/all) $(wc -l < $R/cx9/all) differing: $(diff $R/cx7/all $R/cx9/all | grep -c '^<')"; else echo "NO COMPARISON: a run is missing"; fi;;
+esac
+if [ "$1" = rx2 ]; then quiet; /dev/shm/g2x/lockrun.sh bash $P/g2x/ses/rx2/three.sh > $P/g2x/ses/rx2/three.log 2>&1; cat $P/g2x/ses/rx2/three.log; quiet; /dev/shm/g2x/lockrun.sh bash $P/g2x/ses/head/jchk.sh > $P/g2x/ses/head/jchk2.log 2>&1; cut -c1-2500 $P/g2x/ses/head/jchk2.log; fi
+if [ "$1" = rx3 ]; then quiet; /dev/shm/g2x/lockrun.sh bash $P/g2x/ses/rx3/three.sh > $P/g2x/ses/rx3/three.log 2>&1; cat $P/g2x/ses/rx3/three.log; quiet; /dev/shm/g2x/lockrun.sh bash $P/g2x/moved/mvlib.sh $P/bench/after red-lib > $P/g2x/moved/red-lib.log 2>&1; cut -c1-400 $P/g2x/moved/red-lib.log; fi
+if [ "$1" = rx4 ]; then quiet; /dev/shm/g2x/lockrun.sh bash $P/g2x/ses/rx4/run.sh > $P/g2x/ses/rx4/run.log 2>&1; cat $P/g2x/ses/rx4/run.log; fi
+if [ "$1" = hosts ]; then for d in late:inline-order ord:private-names; do quiet; /dev/shm/g2x/lockrun.sh bash $P/g2x/ses/late/hosts.sh $P/bench/after $P/g2x/ses/${d%:*}/new/test/hosts/${d#*:}/driver.vs $P/g2x/ses/late/red-${d#*:}.out > $P/g2x/ses/late/red-${d#*:}.log 2>&1; echo "== ${d#*:}"; cat $P/g2x/ses/late/red-${d#*:}.log; done; fi
+if [ "$1" = j ]; then step bash $P/g2x/pair/j.sh > $P/g2x/pair/j.log 2>&1; cat $P/g2x/pair/j.log; fi
+if [ "$1" = fl2 ]; then step bash $P/g2x/ses/fl/go2.sh > $P/g2x/ses/fl/go2.log 2>&1; cut -c1-230 $P/g2x/ses/fl/go2.log; fi
+if [ "$1" = kasm ]; then step bash $P/g2x/pair/kasm.sh > $P/g2x/pair/kasm.log 2>&1; cut -c1-200 $P/g2x/pair/kasm.log; fi

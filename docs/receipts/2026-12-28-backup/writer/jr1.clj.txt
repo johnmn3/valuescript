@@ -1,0 +1,62 @@
+;; runcut.clj <cut json's lists prefix> <root dir> <embedder argv file>: run.vs's own cut-harvest! on the JVM with real sessions, over usermanager's first launch with VS's own files in the stream
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")
+(require '[vs.toolchain.records :as r] '[vs.main.plan :as plan] '[vs.toolchain.session :as ses] '[clojure.string :as str])
+(import '[java.io File InputStream OutputStream] '[java.util.concurrent LinkedBlockingQueue])
+(def F10 "/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/src/vs/") (def REF (System/getenv "REF"))
+(defn w! [p b] (Files/write (shim/pth p) (.getBytes (str b) shim/L1) (make-array OpenOption 0)) true)
+(defn rmrf [p] (let [f (.toFile (shim/pth p))] (when (.exists f) (doseq [x (reverse (file-seq f))] (.delete ^File x)))) true)
+(doseq [[k v] {'append-file (fn [p t] (spit (.toFile (shim/pth p)) t :append true)) 'unlink (fn [p] (let [f (.toFile (shim/pth p))] (when (.exists f) (if (and (System/getenv "KEEP") (re-find (re-pattern (System/getenv "KEEP")) p)) (.renameTo f (File. (str p ".kept"))) (.delete f))))) 'rm-rf (fn [p] (let [f (.toFile (shim/pth p))] (if (and (System/getenv "KEEP") (re-find #"/work[0-9]$" p) (.exists f)) (.renameTo f (File. (str p ".kept"))) (rmrf p)))) 'copy-file (fn [a b] (w! b (rd a))) 'dirname (fn [p] (subs p 0 (.lastIndexOf ^String p "/"))) 'size (fn [p] (let [f (.toFile (shim/pth p))] (when (.isFile f) (.length f))))}] (intern 'vs.main.fs k v))
+(def IMG "/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm")
+(def builtin (str/split-lines (rd "/dev/shm/rx/builtin.txt")))
+(create-ns 'vs.main.java) (intern 'vs.main.java 'java-builtin (fn [_] builtin))
+(def EMB (vec (remove str/blank? (str/split-lines (rd (nth *command-line-args* 2))))))
+(intern 'vs.main.seat 'free-mb (fn [_] (or (some-> (System/getenv "FREEMB") parse-long) (quot (parse-long (second (re-find #"MemAvailable:\s+(\d+)" (rd "/proc/meminfo")))) 1024))))
+(shim/load-vs (str F10 "main/cut.vs"))
+(stub 'vs.main.test {'front-argv (fn [_ ws] (into ["FRONT"] ws)) 'child-env (fn [_] {})})
+(stub 'vs.main.build {'embedder-argv (fn [_] EMB) 'ovf-words (fn [_] []) 'env (fn [& _] nil) 'err! (fn [_ t] (println "ERR" t))})
+;; the host's calls: answers come through one queue, a request at a time done by a thread
+(def q (LinkedBlockingQueue.)) (def filed (atom {})) (def rids (atom 0)) (def hs (atom {})) (def ps (atom {}))
+(defn ask [f] (let [rid (swap! rids inc)] (doto (Thread. (fn [] (.put q [rid (try {"v" (f)} (catch Throwable e {"error" (str e)}))]))) (.setDaemon true) .start) rid))
+(defn await-any [rs] (loop [] (if-let [r (first (filter (fn [r] (contains? @filed r)) rs))] (let [m (get @filed r)] (swap! filed dissoc r) [r m]) (let [[r m] (.take q)] (swap! filed assoc r m) (recur)))))
+(defn value-of [m] (if (get m "error") (throw (ex-info (get m "error") {})) (get m "v")))
+(defn wr [h t] (let [^OutputStream o (get @hs h)] (.write o (.getBytes (str t) shim/L1)) (.flush o) (count t)))
+(def job (atom nil))
+(stub 'vs.host {'proc-open (fn [argv {:keys [in in-text out-file]}]
+                            (if (= "FRONT" (first argv))
+                             (let [id (swap! rids inc) d (promise)]
+                               (doto (Thread. (fn [] (let [r (try (@job (nth argv 2)) (catch Throwable e (.printStackTrace e) 1))] (deliver d r)))) .start)
+                               (swap! ps assoc id d) (swap! hs assoc [id :err] (proxy [InputStream] [] (read ([] (do @d -1)) ([b] (do @d -1)) ([b o l] (do @d -1))) (close [])))
+                               {:id id :err [id :err]})
+                             (let [b (ProcessBuilder. ^java.util.List argv) _ (.redirectOutput b (File. ^String out-file)) p (.start b) id (swap! rids inc)]
+                               (swap! ps assoc id p) (swap! hs assoc [id :in] (.getOutputStream p) [id :err] (.getErrorStream p))
+                               (when (= in :text) (doto (Thread. (fn [] (wr [id :in] in-text) (.close (.getOutputStream p)))) .start))
+                               {:id id :in [id :in] :err [id :err]})))
+  'net-read-request (fn [h mx enc] (ask (fn [] (let [a (byte-array mx) n (.read ^InputStream (get @hs h) a)] (if (neg? n) {"eof" true} {"data" (String. a 0 n shim/L1)})))))
+  'request! (fn [[_ _ h t _]] (ask (fn [] (wr h t)))) 'await! (fn [r] (second (await-any [r]))) 'await-any! await-any 'value-of value-of 'net-write (fn [h t _] (wr h t)) 'proc-run (fn [argv _] (let [p (.start (ProcessBuilder. ^java.util.List argv)) o (slurp (.getInputStream p))] {:exit (.waitFor p) :out o})) 'net-close (fn [h] (.close ^java.io.Closeable (get @hs h)))
+  'proc-wait (fn [id] (let [p (get @ps id)] {:exit (if (instance? Process p) (.waitFor ^Process p) @p)})) 'proc-kill (fn [id _] (let [p (get @ps id)] (when (instance? Process p) (.destroyForcibly ^Process p))))})
+(create-ns 'vs.main.cutx) (shim/load-vs (str (or (System/getenv "HVD") "/dev/shm/rx/wv/hv1") "/vs/main/cutx.vs"))
+;; the time inside each writer function, its callees' too (a recursive call once); threads: this one only
+(def spent (atom {})) (def deep (atom #{}))
+(def phases (atom []))
+(defn watch! [ns n] (when-let [v (ns-resolve ns n)] (when (fn? @v) (alter-var-root v (fn [f] (fn [& a] (if (@deep v) (apply f a) (let [t (System/nanoTime)] (swap! deep conj v) (try (let [x (apply f a)] (if (instance? clojure.lang.LazySeq x) (doall x) x)) (finally (swap! deep disj v) (swap! spent update (str ns "/" n) (fn [[c s]] [(inc (or c 0)) (+ (or s 0) (- (System/nanoTime) t))]))))))))))))
+(doseq [n (str/split (or (System/getenv "WATCH") "") #",")] (when (seq n) (let [[a b] (str/split n #"/")] (watch! (symbol a) (symbol b)))))
+(let [[lists root _] *command-line-args* ls (fn [k] (vec (remove str/blank? (str/split-lines (or (rd (str lists "." k)) ""))))) 
+      lay (str REF "/src") rd* (str root "/rd") rec (str rd* "/records") W "/dev/shm/rx/rep/i-st10/w/"
+      order (ls "order") nsf-of (fn [l] (first (filter (fn [x] (re-find #"^\(\s*ns\s" x)) (map first (r/form-texts (rd (str lay "/" l)))))))
+      files (mapv (fn [l] {:logical l :nsf (or (nsf-of l) "(ns user)")}) order)
+      head (loop [p 0 a []] (let [t (rd "/dev/shm/rx/rep/i-st10/in") e (.indexOf ^String t "\n" p) [op _ n] (str/split (subs t p e) #" ") n (parse-long n) x (subs t (inc e) (+ e 1 n))]
+                              (if (or (and (= op "eval") (> (count a) 3) (str/includes? (subs t (+ e 1 n) (min (count t) (+ e 200 n))) "load ") (some (fn [l] (str/includes? (subs t (+ e 1 n) (min (count t) (+ e 400 n))) l)) order))) a (recur (+ e 1 n) (conj a [op x])))))
+      steps (concat (keep (fn [[op x]] (case op "inst" (when-not (#{"eve.vsrb" "types.vsrb"} x) [:body x (rd (str W x))]) "load" [:load x (rd (str W x))] "eval" [:eval x])) head)
+                    (map (fn [f] [:file (:logical f) (:nsf f) (:logical f)]) files))
+      given {:stream (rd (str W "eve.vsrb")) :types (rd (str W "types.vsrb")) :steps steps :lacks nil}
+      t0 (System/currentTimeMillis)
+      cut (if (str/ends-with? lists "front") (@#'vs.main.cutx/session-cut {} (mapv (fn [{:keys [logical nsf]}] {:logical logical :ns (or (vs.main.read/form-ns-name nsf) "user") :forms (ses/split-forms (rd (str lay "/" logical)))}) files)) nil)]
+  (println "cut decided in" (- (System/currentTimeMillis) t0) "ms; rest" (map (fn [f] (last (str/split f #"%"))) (:rest cut)) "length" (:length cut))
+  (println "head" (frequencies (map first head)) "files" (count files) "cut" (count (:first cut)) (mapv count (:others cut)) (count (:rest cut)))
+  (.mkdirs (File. rec)) (.mkdirs (File. (str rd* "/units"))) (Files/createSymbolicLink (shim/pth (str rd* "/src")) (shim/pth lay) (make-array java.nio.file.attribute.FileAttribute 0))
+  (when-not (System/getenv "DRY")
+   (let [t (System/currentTimeMillis) a (@#'vs.main.cutx/cut-harvest! {} IMG "3d888c1ce3ea2222" lay rec files cut given (fn [_] {}))]
+    (println "cut-harvest! left" (count a) (sort (map (fn [f] (last (str/split f #"%"))) a)) (- (System/currentTimeMillis) t) "ms")
+    (doseq [l (str/split-lines (rd (str rd* "/steps")))] (let [[ms & w] (str/split l #" ")] (println " " (- (parse-long ms) t) (str/join " " w)))))))
+(doseq [[n [c s]] (sort-by (fn [[_ [_ s]]] (- s)) @spent)] (println (format "WATCH %8d ms %8d calls  %s" (quot s 1000000) c n)))
+(shutdown-agents) (System/exit 0)

@@ -1,0 +1,27 @@
+import re,sys,io,contextlib,os
+src=open('/home/user/valuescript/scripts/check-member-arity').read().replace('\nmain()\n','\n'); g={'__file__':'x','__name__':'m'}; exec(src,g)
+def scan(p):
+    d=0;r=[];e=0
+    for line,form in g['forms'](open(p,encoding='utf-8',errors='replace').read()):
+        n,a=g['arities'](form)
+        if not n: continue
+        d+=1
+        for nf,rest in a:
+            if nf>8: r.append(f'{p}:{line} {n} {nf}')
+            e+=nf==8
+    return d,r,e
+C='reader ir analyzer_scope macros analyzer core jit_wasm compiler_utils jit/wasm_numtype jit/wasm_builder jit/runtime_abi wasm/backend wasm/encode'.split()
+for c in C:
+    d,r,e=scan(f'src/vs/{c}.vs'); print('corpus',c,'defns',d,'eight',e,'over',r)
+def today(p): return re.search(r'\(ns\s+\S+[^)]*:vs/lang\s+true',open(p,encoding='utf-8',errors='replace').read()[:4000],re.S)
+t=0
+for dp,_,fs in os.walk('src/vs'):
+    for f in sorted(fs):
+        p=os.path.join(dp,f)
+        if f.endswith('.vs') and p[7:-3] not in C:
+            s=open(p,encoding='utf-8',errors='replace').read(6000)
+            if ':vs/lang true' in s:
+                d,r,e=scan(p)
+                if today(p): print('today',p,d,e,r) if d else None; t+=1
+                elif r: print('not read today, over:',r)
+print('noncorpus read today',t)

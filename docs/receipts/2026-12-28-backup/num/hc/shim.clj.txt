@@ -1,0 +1,4 @@
+(import (clojure.lang Util))
+(doseq [[k xs] [["keyword" [:a :a/b :héllo]] ["symbol" ['a 'a/b 'foo/bar]] ["map" [{:a 1} {} {"a" -1} {1 2}]] ["vector" [[] [1 2 3] [:a] [nil]]] ["list" [() (list 1 2 3) (map inc [1 2])]] ["set" [#{} #{1 2} #{:a :b}]] ["string" ["" "abc" "héllo" "a💥b"]] ["long" [0 1 -1 2147483647 2147483648 -2147483649 4294967295 4294967297 9007199254740993 9223372036854775807 -9223372036854775808]] ["double" [0.0 1.5 -1.5 0.1 1.0E10 100.0]] ["char" [\a \é]] ["boolean" [true false]]]] (println k "-hashCode" (mapv (fn [x] (.hashCode ^Object x)) xs)) (println k "Util-hash" (mapv (fn [x] (Util/hash x)) xs)))
+(println "nil Util-hash" (Util/hash nil))
+(println "%h" (mapv (fn [x] (format "%h" x)) [:a 'a {:a 1} [1 2] 4294967297 1.5 "abc"]))

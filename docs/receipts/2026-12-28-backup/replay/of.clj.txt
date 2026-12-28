@@ -1,0 +1,9 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str] '[clojure.java.io :as io])
+(let [X "/dev/shm/rx/st/" n (atom 0) miss (atom 0)
+      len (into {} (for [l (take-last 47 (str/split-lines (rd (str X "toolchain/cohost-closure.txt")))) f (map str (vs.toolchain.session/split-forms (rd (str X l)))) t (distinct [f (str/triml f) (str/trim f)])]
+            [(str (vs.toolchain.session/sha t)) (count t)]))]
+  (doseq [d (.listFiles (io/file (str X "records/_"))) :let [p (str d "/record") t (rd p) m (when t (re-find #"(?m)^of sha256:(\S+)$" t))] :when m]
+    (if-let [k (len (m 1))] (do (swap! n inc) (spit p (str/replace-first t (m 0) (str "span sha256:" (m 1) " " k)) :encoding "ISO-8859-1")) (swap! miss inc)))
+  (println "of -> span" @n "without a form" @miss))
+(shutdown-agents)

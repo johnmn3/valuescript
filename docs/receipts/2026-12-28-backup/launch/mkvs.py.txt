@@ -1,0 +1,22 @@
+# mkvs.py <reach session dir> <dir>: the reach trial's requests with the bundles of <dir> in place of its own
+import os,re,sys
+a,d=sys.argv[1:3]; t=open(a+'.in','rb').read(); p=0; ops=[]
+while p<len(t):
+    e=t.index(b'\n',p); op,k,n=t[p:e].split(b' '); n=int(n); ops.append((op,t[e+1:e+1+n])); p=e+1+n
+# the names of a namespace a :refer :all takes, in the file's order, stand before anything is installed: a declare after a fact drops what may be inlined of it
+D=[i for i,(op,b) in enumerate(ops) if op==b'eval' and b.startswith(b'(declare ')]
+decl=[ops[j] for i in D for j in (i-1,i)] if os.environ.get('DECL','1')=='1' else []
+ops=decl+[x for i,x in enumerate(ops) if i not in D and i+1 not in D]
+fs=sorted((f for f in os.listdir(d) if f.endswith('.vsrb')),key=lambda f:-2 if f=='eve.vsrb' else -1 if f=='types.vsrb' else int(f[5:-5]))
+o=b'';k=0;done=False
+for op,b in ops:
+    L=[(op,b)]
+    if op==b'inst': L=[] if done else [(b'inst',f.encode()) for f in fs]; done=True; L+=[(b'load',f.encode()) for f in sorted((f for f in os.listdir(d) if f.startswith('facts-')),key=lambda f:(int(f[6:-4].rstrip('v')),not f.endswith('v.src')))] if L and L[0][0]==b'inst' else []
+    L=[z for q in L for z in ([q,(b'eval',b'(def busy-probe (fn [x] (->> x (map inc) (filter odd?) (map dec))))\n')] if q[0]==b'load' and q[1].startswith(b'facts-') and os.environ.get('BUSY') else [q])]
+    if os.environ.get('PROBE2') and op==b'emit': L=[(b'eval',open(os.environ['PROBE2'],'rb').read())]+L
+    if os.environ.get('PROBE'): L=[z for q in L for z in ([q,(b'eval',open(os.environ['PROBE'],'rb').read())] if q[1]==b'facts-140.src' else [q])]
+    for x,y in L: k+=1; o+=x+b' %d %d\n'%(k,len(y))+y
+open(d+'.in','wb').write(o)
+for f in os.listdir(a):
+    if not f.endswith('.vsrb') and os.path.isfile(a+'/'+f) and f.startswith('lib'): open(d+'/'+f,'wb').write(open(a+'/'+f,'rb').read())
+print(d,len(fs),'bundles',k,'requests')

@@ -1,0 +1,16 @@
+# mkcw.py <dir> <test file (repo path) | src=dst>...: a run folder like the tree's, the listed tests copied with the interpreter line on top
+import os,sys,shutil
+T='/home/user/valuescript/'; D=sys.argv[1].rstrip('/')+'/'; shutil.rmtree(D,ignore_errors=True); os.makedirs(D)
+real={''}; files={}
+for a in sys.argv[2:]:
+    s,_,d=a.partition('='); d=d or (s if '/' in s else 'test/vs/'+s); s=s if '/' in s else 'test/vs/'+s; files[d]=s if s[0]=='/' else T+s
+    p=os.path.dirname(d)
+    while p: real.add(p); p=os.path.dirname(p)
+for r in sorted(real):
+    os.makedirs(D+r,exist_ok=True)
+    names=os.listdir(T+r) if r else ['bin','docs','records','src','test','toolchain']
+    for n in names:
+        q=(r+'/'+n) if r else n
+        if q in real or q in files: continue
+        os.symlink(T+q,D+q)
+for d,s in files.items(): open(D+d,'w').write(';; vs-test-tier: interp\n'+open(s).read())

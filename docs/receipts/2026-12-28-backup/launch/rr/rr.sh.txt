@@ -1,0 +1,11 @@
+# rr.sh <tag> <workers> <dir> "<library files, in load order>" <main file> [program args…]: the threaded records runner on one program.
+#   Compiles only when /dev/shm/rr-<tag>/d.man is absent (a session, as `vs run` does), then runs the records on the ready-made core with <workers> threads.
+#   OWN=1: VS's own core instead of the default core. SITES=0: calls by name instead of bound once at load. Exit code, stdin and stdout are the program's.
+# Run it through PRIO=n /home/user/k6logs/share.
+H=/tmp/claude-0/s/034846819771/scratchpad/la/s3/rr; t=$1 w=$2 d=$3 libs=$4 m=$5; shift 5; T=/dev/shm/rr-$t
+if [ ! -f $T/d.man ]; then
+  PRIO=1 RAWSHARE=1 bash $H/mk.sh $t $d $libs $m >&2
+  ST=/root/.cache/vs-hosts/eve-stream/jp-60531deebaf4c5fff1187f90; [ -n "$OWN" ] && ST=-
+  SITES=1 python3 -I $H/man.py $T/s $T/rows $ST $T/d >&2
+fi
+cd $d; [ "$SITES" = 0 ] && DIR=c || DIR=d; export DIR; exec bash $H/run.sh $t $w "$@"

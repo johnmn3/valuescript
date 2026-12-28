@@ -1,0 +1,2 @@
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx; R="bash $D/../../la/s3/jv/run.sh"; r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 2400 ] || { echo "short $r"; exit 9; }
+for t in new; do for f in ${F:-unit needs}; do TT=$t XMX=900m LIM=200 $R $D/$f.clj > $D/$f-$t.log 2>&1; echo "$f $t exit $?"; done; done

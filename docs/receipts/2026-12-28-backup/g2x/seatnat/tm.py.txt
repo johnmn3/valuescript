@@ -1,0 +1,3 @@
+import os,sys,time
+t=time.time(); p=os.spawnvp(os.P_NOWAIT,sys.argv[2],sys.argv[2:]); _,st,ru=os.wait4(p,0)
+print('%s: %.0f ms, %d KB at most, exit %d'%(sys.argv[1],(time.time()-t)*1000,ru.ru_maxrss,os.waitstatus_to_exitcode(st)),flush=True)

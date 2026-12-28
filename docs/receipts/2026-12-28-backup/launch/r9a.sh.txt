@@ -1,0 +1,7 @@
+# r9a.sh: front8, first edit with inference on: its store made whole (objects), an unchanged launch, then one body of user.clj edited, three times from the same stored state
+. /tmp/claude-0/s/034846819771/scratchpad/la/s3/kit.sh; export FRONT=$N/front/front8.wasm OV8=1; echo "== front8, $SW, $(TZ=America/New_York date '+%-I:%M %p') ET"
+V=/dev/shm/rc-ty/u/vs; mkdir -p $V/aot; for x in .objects .records 818eacd59d0e6028fc631ec127315040a03a08781d7c0a696fdaa4c23a001a95 3d879160995c1aaac719243ea38ec775113dab6f8d07d3fc96b98312577b0a48 6ab2b098b8061b9b2a20df6faa81c518fcdc32f582a332ac40bfb3d9b3eed5ea 2b866511b88ae855df68c50eab97bc3d9ab1820128af6a2c0068b84268dcfa4c; do [ -e $V/aot/$x ] || cp -al /dev/shm/rc-um/u/vs/aot/$x $V/aot/; done
+for w in $FRONT $N/all/img/byform4.wasm $N/all/nb/core3.wasm; do for i in 1 2; do s=$(date +%s%N); RC=ty bash $N/r.sh $M $N/w9/T2/src/engine/aot/out/vs-aot --build $w > /dev/null 2>&1; echo "module of $(basename $w) asked $i: $(( ($(date +%s%N)-s)/1000000 )) ms"; done; done
+ls /dev/shm/rc-ty/u/vs-hosts/eve-stream; go ty 8-warm1 700; ls /dev/shm/rc-ty/u/vs-hosts/eve-stream; go ty 8-warm2; save ty
+F=/dev/shm/umv-ty/um/src/usermanager/controllers/user.clj; cp -a $F $M/user.orig
+for i in 1 2 3; do back ty; put $F $M/user.orig 's/Welcome to the User Manager/Welcome again to the User Manager/'; go ty 8-edit$i; echo "  answer on the page: $(grep -c 'Welcome again' $L/8-edit$i.b1)"; unput $F $M/user.orig; done; echo R9A-END

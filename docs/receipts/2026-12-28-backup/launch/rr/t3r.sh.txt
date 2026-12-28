@@ -1,0 +1,7 @@
+# 3 rounds, JVM and VS (records, default core, 3 workers) in turn; under heavy.lock
+A=/tmp/claude-0/s/034846819771/scratchpad/la
+echo "$(TZ=America/New_York date '+%F %T ET') box: $(nproc) cores"
+for i in 1 2 3; do
+  bash $A/p5/jvm.sh $i; for x in list form save list2; do cmp -s $A/p5/run-jvm$i/pg/$x.b $A/p5/jvm/pg/$x.b && printf "$x equal "; done; echo
+  N=0 LIM=90 bash $A/s3/rr/umr.sh t$i 3; grep -a 'installed\|bound' /dev/shm/rr-um/run-t$i/err
+done

@@ -1,0 +1,44 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/bill/ed.py').read().split("K='vs/b")[0])
+sub('vs/b/src/hosts/cohost-boot/emitter-tail.repl',("""(defn mod-text [nsn]
+""",""";; CONJ!, INC, DEC: VS'S OWN OPERATION FIRST. A direct call (inc x) is that operation already (core-inline?); the fns
+;; behind the names, what mapv, into and (map inc xs) call, went through the shim: conj! through cast$ and dot$, inc
+;; and dec through the value def of the host's fn. Any other transient (a deftype's, an Eve-backed value's guarded one) is no
+;; clojure.core/transient? and takes the dispatchers as before. MEASURED before (2026-12-27, core3, ns a call): conj! in
+;; mapv 1,093 against VS's own 160; (f i) with f inc 739-821, with f a fn of the program 252-264. Exactly one site each,
+;; or the emit stops. toolchain/cohost-boot.vs `dispatch` writes the same into the vendored core.
+(defn own-ops [body]
+  (reduce (fn [b [at to]]
+            (let [i (.indexOf b at)]
+              (when (or (neg? i) (<= 0 (.indexOf (subs b (inc i)) at)))
+                (throw (ex-info (str "emit: not exactly one " at) {})))
+              (str (subs b 0 i) to (subs b (+ i (count at))))))
+          body
+          [["([coll x] (dot$conj (cast$clojure_lang_ITransientCollection coll) x))"
+            "([coll x] (if (clojure.core/transient? coll) (clojure.core/conj! coll x) (dot$conj (cast$clojure_lang_ITransientCollection coll) x)))"]
+           ["(cohost.shim/Numbers-inc x)" "(clojure.core/inc x)"]
+           ["(cohost.shim/Numbers-dec x)" "(clojure.core/dec x)"]]))
+(defn mod-text [nsn]
+"""),("""(sorted-by-arities (clojure.string/replace body #"cohost\\.shim/((?:dot|is|cast)\\$)" "$1")))""",
+"""(own-ops (sorted-by-arities (clojure.string/replace body #"cohost\\.shim/((?:dot|is|cast)\\$)" "$1"))))"""))
+sub('vs/b/toolchain/cohost-boot.vs',(""";; ── dispatch: the emitted core's class dispatchers alone""",""";; ── dispatch: the emitted core's class dispatchers and own operations alone"""),("""(defn- dispatch! [vs]
+""",""";; emitter-tail.repl own-ops, over the core as it is vendored: each site rewritten once, one already written left as it is.
+(def ^:private own-ops
+  [["([coll x] (dot$conj (cast$clojure_lang_ITransientCollection coll) x))"
+    "([coll x] (if (clojure.core/transient? coll) (clojure.core/conj! coll x) (dot$conj (cast$clojure_lang_ITransientCollection coll) x)))"]
+   ["(cohost.shim/Numbers-inc x)" "(clojure.core/inc x)"]
+   ["(cohost.shim/Numbers-dec x)" "(clojure.core/dec x)"]])
+(defn- own-op-line [l]
+  (reduce (fn [l [at to]] (if (str/includes? l at) (str/replace l at to) l)) l own-ops))
+
+(defn- dispatch! [vs]
+"""),("""        out (mapv dispatch-line ls)
+""","""        out (mapv (fn [l] (own-op-line (dispatch-line l))) ls)
+"""),("""    (println "cohost-boot: dispatch" heads "class dispatchers," (count (filter true? (map not= ls out))) "rewritten")
+    (if (not= heads by-rule)
+      (do (println "cohost-boot: dispatch:" (- heads by-rule) "dispatcher lines are not of the emitter's shape") 1)
+""","""    (println "cohost-boot: dispatch" heads "class dispatchers," (count (filter true? (map not= ls out))) "lines rewritten")
+    (if (or (not= heads by-rule) (some (fn [[_ to]] (not= 1 (count (filter (fn [l] (str/includes? l to)) out)))) own-ops))
+      (do (println "cohost-boot: dispatch:" (- heads by-rule) "dispatcher lines are not of the emitter's shape, or an own"
+                   "operation is not in exactly one line")
+          1)
+"""))

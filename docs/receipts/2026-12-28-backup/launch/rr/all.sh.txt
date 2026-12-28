@@ -1,0 +1,7 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3
+source /home/user/k6logs/env
+bash $N/rr/gobj.sh /dev/shm/rr-um/d /dev/shm/rr-um/um.so
+rm -f /dev/shm/rr-g2a/d.man /dev/shm/rr-g2b/d.man /dev/shm/rr-rd/d.man
+bash $N/rr/g2.sh
+( cd $N/th/rd; timeout 60 bash $N/rr/t3.sh > /dev/null 2>&1; cmp lin.out rec.out && echo rd-same )
+N=30 LIM=85 bash $N/rr/umr.sh a 3

@@ -1,0 +1,8 @@
+(doseq [f ["src/vs/kernel/wasm/program_runtime.vs" "src/vs/kernel/wasm/boot.vs" "src/vs/wasm/backend.vs"] t ["old" "new"]]
+  (let [p (str "/tmp/claude-0/s/034846819771/scratchpad/g2x/str/" t "/" f)]
+    (try (binding [*default-data-reader-fn* (fn [_ v] v) *read-eval* false
+              clojure.core/*reader-resolver* (reify clojure.lang.LispReader$Resolver (currentNS [_] 'user) (resolveClass [_ s] s) (resolveAlias [_ s] s) (resolveVar [_ s] s))]
+      (let [r (java.io.PushbackReader. (java.io.FileReader. p)) e (Object.)
+            fs (doall (take-while #(not (identical? % e)) (repeatedly #(read {:read-cond :allow :features #{:vs :clj} :eof e} r))))]
+        (println t f (count fs) "forms")))
+      (catch Throwable x (println t f "READ" (ex-message x))))))

@@ -1,0 +1,4 @@
+#!/bin/bash
+# a.vs's and by.clj's lines on the JVM, no network
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; cd /tmp/claude-0/s/034846819771/scratchpad/g2x/jvma; r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 4000 ] || exit 9
+for x in a by; do echo "== $x"; timeout 100 unshare -n env -i HOME=/dev/shm/g2x PATH=/usr/local/bin:/usr/bin:/bin java -cp "/home/user/um-deps/jars/*" clojure.main $x.clj 2>&1; echo "exit $?"; done

@@ -1,0 +1,11 @@
+import os,sys,glob,collections
+rd,mark=sys.argv[1:3]; m=os.path.getmtime(mark); f=rd+'/harvest.loaded'
+if not os.path.exists(f) or os.path.getmtime(f)<=m: print('   compiled: nothing'); sys.exit()
+loaded={l.rstrip().split(' ',1)[1] for l in open(f)}; n=collections.Counter()
+for r in glob.glob(glob.escape(rd)+'/records/*/*/record'):
+    if os.path.getmtime(r)<=m: continue
+    s=next((l[7:].strip() for l in open(r,errors='replace') if l.startswith('source ')),'?')
+    if s in loaded: n[s]+=1
+own=lambda x: x=='app.vs' or 'shapes%area' in x
+for x in sorted(loaded): print('   %-7s %3d definitions  %s'%('own' if own(x) else 'library',n[x],x))
+print('   compiled: own files %d definitions, libraries %d definitions'%(sum(n[x] for x in loaded if own(x)),sum(n[x] for x in loaded if not own(x))))

@@ -1,0 +1,5 @@
+import re
+K='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/src/vs/kernel/wasm/'
+t=open(K+'tally.vs',encoding='latin1').read()
+L=[(m.group(1),t.count('\n',0,m.start())+1) for m in re.finditer(r'\(wasm/defn-? (?:\^\S+ )?([^\s\]\)]+)',t)]
+for j,(n,l) in enumerate(L): print(j,1019+j,n,l)

@@ -1,0 +1,18 @@
+# samp.py <out> <pid of a session leader>: every process of its session, seen every 50 ms: first seen, last seen (ms since start), cpu s, name, arguments (cut at --env)
+import os,sys,time
+out,sid=sys.argv[1],int(sys.argv[2]); T0=int(sys.argv[3])/1e6; H=os.sysconf('SC_CLK_TCK'); P={}
+def ms(): return time.time()*1000-T0
+idle=0
+while idle<40:
+    seen=False
+    for d in os.listdir('/proc'):
+        if not d.isdigit(): continue
+        try:
+            s=open(f'/proc/{d}/stat').read(); r=s[s.rindex(')')+2:].split()
+            if int(r[3])!=sid: continue
+            c=open(f'/proc/{d}/cmdline','rb').read().replace(b'\0',b' ').decode('utf8','replace').split(' --env')[0]
+        except OSError: continue
+        seen=True; k=(d,r[19]); v=P.setdefault(k,[ms(),0,0,'']); v[1]=ms(); v[2]=(int(r[11])+int(r[12]))/H; v[3]=c[:400] or v[3]
+    idle=0 if seen else idle+1; time.sleep(0.05)
+with open(out,'w') as f:
+    for (d,_),v in sorted(P.items(),key=lambda x:x[1][0]): f.write('%9.0f %9.0f ms  cpu %7.2f s  %s %s\n'%(v[0],v[1],v[2],d,v[3]))

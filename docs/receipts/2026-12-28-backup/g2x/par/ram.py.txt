@@ -1,0 +1,19 @@
+# peak VmHWM / Pss of every vs-embed-native whose cwd/cmd is an rx session, sampled each 0.3 s; reads /proc only
+import os,time,sys
+end=time.time()+float(sys.argv[1]); best={}
+while time.time()<end:
+    for p in os.listdir('/proc'):
+        if not p.isdigit(): continue
+        try:
+            if open(f'/proc/{p}/comm').read().strip()!='vs-embed-native': continue
+            a=open(f'/proc/{p}/cmdline','rb').read().split(b'\0')
+            d=[x for x in a if x.startswith(b'/dev/shm/rx/')]
+            if not d or b'session' not in a: continue
+            s={l.split(':')[0]:l.split()[1] for l in open(f'/proc/{p}/status') if l.startswith(('VmHWM','VmRSS','RssAnon','RssFile','RssShmem'))}
+            r={l.split(':')[0]:l.split()[1] for l in open(f'/proc/{p}/smaps_rollup') if l.startswith(('Pss:','Private_Dirty'))}
+            k=(p,os.path.getmtime(f'/proc/{p}'),d[0].decode().split('::')[0].rsplit('/',1)[1])
+            o=best.get(k,[0,0,0,0]); best[k]=[max(o[0],int(s['VmHWM'])),max(o[1],int(s['RssAnon'])),max(o[2],int(r['Pss'])),time.time()]
+        except (OSError,KeyError,IndexError,ValueError): pass
+    time.sleep(0.3)
+    with open(sys.argv[2],'w') as f:
+        for k,v in best.items(): f.write(f"{k[2]} pid {k[0]} HWM {v[0]//1024} MB anon {v[1]//1024} MB pss {v[2]//1024} MB\n")

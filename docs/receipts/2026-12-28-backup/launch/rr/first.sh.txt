@@ -1,0 +1,1 @@
+H=/tmp/claude-0/s/034846819771/scratchpad/la/s3; rm -rf /dev/shm/rr-p; bash $H/rr/mk.sh p $H/th/p lib/tools.vs main.vs; cd $H/th/p; for w in 3 1; do PRIO=4 /home/user/k6logs/share bash $H/rr/run.sh p $w one "two words" 3 < ../q/in; echo "rc $?"; done

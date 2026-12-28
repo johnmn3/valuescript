@@ -1,0 +1,89 @@
+--- a/src/vs/core.vs
++++ b/src/vs/core.vs
+@@ -5489,21 +5489,28 @@
+ ;; (pair 6ef27a1a, native, warm, a build running beside it, n 1,000,000, ns an iteration, over {:kind :a}): the bare
+ ;; loop 99.8, prog-h-kw-door? alone 309.7, rt-hm-get3 alone 623.3, prog--get--2 749.1 — the door 210 of the 649 a get
+ ;; adds; scoreboard kw-lookup 350.6 ns ×11.6, map-get-int 1,362 ns ×34.3, record-field 212.5 ns ×32.3
++;; NIL ANSWERS AT ONCE, below the door: nil, or the caller's default (RT.get). It went the way of an unknown object, the
++;; interface question and then -c2-get3's ladder. MEASURED before (2026-12-27, core3, ns a turn): (:k nil) 821-837,
++;; (:k {}) 64-67
+ (defn prog--get--2 [c k]
+   (let [r (rt-get-door c k (rt-nil))]
+     (if (rt-same? r c)
+-      (if (rt-text? c)
+-        (rt-str-char-at c k (rt-nil))
+-        (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+-          (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k))))
++      (if (rt-nil? c)
++        (rt-nil)
++        (if (rt-text? c)
++          (rt-str-char-at c k (rt-nil))
++          (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
++            (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))
+       r)))
+ (defn prog--get--3 [c k d]
+   (let [r (rt-get-door c k d)]
+     (if (rt-same? r c)
+-      (if (rt-text? c)
+-        (rt-str-char-at c k d)
+-        (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+-          (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d))))
++      (if (rt-nil? c)
++        d
++        (if (rt-text? c)
++          (rt-str-char-at c k d)
++          (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
++            (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))
+       r)))
+ (defn prog--last--1 [c]
+   (if (rt-nil? c)
+--- /dev/null
++++ b/test/vs/get_of_nil_test.vs
+@@ -0,0 +1,47 @@
++;; get_of_nil_test.vs: `get` of nil is nil or the caller's default, at once (core.vs prog--get--2, prog--get--3; Clojure's
++;; RT.get). It went the way of an unknown object, the interface question and then the ladder. MEASURED before (2026-12-27,
++;; default core, ns a turn): (:k nil) 821-837, (:k {}) 64-67.
++(ns get-of-nil-test
++  (:require [clojure.test :refer [deftest is testing]]))
++
++(defn- blocks [f]
++  (vs.core/start-alloc-tracking)
++  (f)
++  (reduce + (map :allocs (vs.core/stop-alloc-tracking))))
++(def held (atom {:none nil :some {:k 1}}))
++(defn- gets [m n] (loop [i 0 r nil] (if (= i n) r (recur (inc i) (get m :k)))))
++
++(deftest nil-answers
++  (let [n (:none @held)]
++    (is (nil? (get n :k)))
++    (is (nil? (get n nil)))
++    (is (nil? (get n 0)))
++    (is (nil? (:k n)))
++    (is (nil? ('k n)))
++    (is (= :d (get n :k :d)))
++    (is (= :d (:k n :d)))
++    (is (nil? (get n :k nil)))
++    (is (false? (get n :k false)))
++    (is (nil? (get-in n [:a :b])))
++    (is (= :d (get-in n [:a :b] :d)))
++    (is (= {:a {:b 1}} (update-in n [:a :b] (fnil inc 0))))))
++
++(defrecord R [k])
++(deftest the-others-answer-as-before
++  (is (= 1 (get (:some @held) :k)))
++  (is (nil? (get {:k nil} :k :d)))
++  (is (= :d (get {} :k :d)))
++  (is (= [2 nil :d] [(get [1 2] 1) (get [1 2] 5) (get [1 2] 5 :d)]))
++  (is (= [1 :d] [(get #{1} 1) (get #{1} 2 :d)]))
++  (is (= [\b nil :d] [(get "ab" 1) (get "ab" 7) (get "ab" 7 :d)]))
++  (is (= [nil :d] [(get 7 :k) (get 7 :k :d)]))
++  (is (= [nil :d] [(get false :k) (get false :k :d)]))
++  (is (= [1 nil :d] [(get (->R 1) :k) (get (->R nil) :k :d) (get (->R 1) :z :d)]))
++  (is (= [1 :d] [(get (transient {:k 1}) :k) (get (transient {:k 1}) :z :d)]))
++  (is (= [9 :nf] [(get (reify clojure.lang.ILookup (valAt [_ k] 9) (valAt [_ k d] :nf)) :k)
++                  (get (reify clojure.lang.ILookup (valAt [_ k] 9) (valAt [_ k d] :nf)) :k 0)])))
++
++(deftest nil-makes-nothing
++  (gets nil 10) (gets {} 10)
++  (let [n (blocks #(gets (:none @held) 1000)) e (blocks #(gets {} 1000))]
++    (is (<= n (+ e 50)) (str "blocks made by 1,000 gets: of nil " n ", of {} " e))))

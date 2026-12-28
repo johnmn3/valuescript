@@ -1,0 +1,12 @@
+import sys
+t=open('t.vs').read(); i=t.index('(defn- cut-harvest!'); j=t.index('(println "left"'); head,f,tail=t[:i],t[i:j],t[j:]
+def r(s,*ps):
+    for a,b in ps:
+        assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+    return s
+def out(v,p):
+    call=tail[tail.index('(cut-harvest!'):tail.index(')\n(println "END")')]; o=head
+    for k,s in v.items(): o+=s.replace('cut-harvest!','ch-'+k,1)+'\n'
+    o=o.replace('(defn b-err! [& a] (println "ERR" (second a)))','(def said (atom []))\n(defn b-err! [& a] (swap! said conj (second a)) nil)').replace('(defn step! [& a] (println "step" (second a)))','(defn step! [& a] nil)')
+    for k in v: o+=f'(reset! said []) {call.replace("cut-harvest!","ch-"+k)}\n(println "{k}" (boolean (some (fn [s] (str/includes? s "Wrong number")) @said)))\n'
+    open(p,'w').write(o+'(println "END")\n')

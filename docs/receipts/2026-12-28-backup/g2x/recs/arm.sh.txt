@@ -1,0 +1,5 @@
+#!/bin/bash
+# arm.sh: the writer over the smallest red program's rows, old and new, then the test file (JVM; takes the lock's turn)
+P=/tmp/claude-0/s/034846819771/scratchpad; I=/dev/shm/g2x/inst/arm; rm -rf $I; mkdir -p $I/src $I/work; cp -a $P/g2x/jvma/vf.rows/. $I/work/; mv $I/work/rows.out $I/work/harvest.rows; cp -a $I/work/lib%* $I/work/vf.vs $I/src/
+LIM=110 bash $P/g2x/inst/gona.sh $P/g2x/recs/arm.clj 2>&1 | grep -v Reflection | cut -c1-400
+for t in old new; do echo "$t: $(find $I/out-$t/records -name record | wc -l) records"; for r in $(find $I/out-$t -path '*val.f*' -name record); do grep -a "^span\|^name" $r | cat -v; done; done; diff -r $I/out-old/records $I/out-new/records | cut -c1-200 | head -20

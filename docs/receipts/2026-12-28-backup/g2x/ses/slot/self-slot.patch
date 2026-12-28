@@ -1,0 +1,43 @@
+diff -Nru old/src/vs/analyzer.vs new/src/vs/analyzer.vs
+--- old/src/vs/analyzer.vs	2026-12-28 09:16:47.335063040 +0000
++++ new/src/vs/analyzer.vs	2026-12-28 09:16:47.368704911 +0000
+@@ -36,6 +36,7 @@
+ ;; census4 over the merged corpus
+ (declare vs-letfn-hoistable mx-acc-from)
+ (declare cost-def-cert cost-meta-with-cert cost-record-note! cost-dump-onto cost-sigma-note!)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
++(declare self-slot-next)   ;; a named fn's own slot (vs-fn-core), numbered beside mx-gensym-form!
+ (declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
+ (declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
+ 
+@@ -2914,7 +2915,7 @@
+     (cond
+       (form-list? head)
+       (if (vs-fn-arities-valid? form idx)
+-        (let [self-slot (if fn-name (__vs-allocSelfSlot) nil)
++        (let [self-slot (if fn-name (self-slot-next) nil)
+               ;; the vs-fn-arity results are fn-arity ANODE offsets, so
+               ;; `form-vec` builds a slab FORM block the mkFnMulti arm pushes
+               ;; RAW into ANODE_FN.arities.
+@@ -2930,7 +2931,7 @@
+                 (recur (inc i))))))
+         nil)
+       (form-vector? head)
+-      (let [self-slot (if fn-name (__vs-allocSelfSlot) nil)
++      (let [self-slot (if fn-name (self-slot-next) nil)
+             arity (vs-fn-arity head (form-slice form (inc idx))
+                                scope ns opts fn-sym self-slot)]
+         (__vs-finalizeSingleFn arity fn-name self-slot form))
+@@ -26880,7 +26881,13 @@
+ ;; serial mint. MEASURED before: eve.flat.chunk's defmaphandle carried this__134__auto__ in the serial eve mint and
+ ;; this__100__auto__ in a split one (docs/build-as-library.md §4). THE SESSION calls this before each top-level form
+ ;; (ses-top-forms, which ses-top-unroll asks first), a spliced `do` form and a macro's expansion included.
++;; A named fn's own slot is numbered in the top-level form too. Its number is in the closure's content, which names it
++;; (program_runtime.vs $cidh), so a counter over the session (__vs-allocSelfSlot, header cell 500) gave one and the same
++;; defn another name, another module and another object for every number of named fns compiled before it.
++(def self-slot-n (atom 0))
++(defn self-slot-next [] (let [n (- (deref self-slot-n) 1)] (reset! self-slot-n n) n))
+ (defn mx-gensym-form! [form]
++  (reset! self-slot-n 0)
+   (let [t (str "f" (bit-and (vs.core/rt-str-hash32 (vs-form-to-string form)) 2147483647) "_")]
+     (reset! mx-gensym-n 0)
+     (reset! mx-gensym-tag t)

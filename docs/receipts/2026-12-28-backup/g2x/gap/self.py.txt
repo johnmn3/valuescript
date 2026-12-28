@@ -1,0 +1,12 @@
+import sys,collections
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/m/pf/'
+sys.argv=['x','/dev/shm/g2x/me/D2.out','x']
+exec(open(P+'rep.py').read().split("self=collections")[0])
+c=collections.Counter(); 
+import pickle
+pickle.dump([[name(x) for x in s] for s in S],open('/dev/shm/g2x/me/D2.names','wb'))
+for s in S:
+    if s: c[name(s[0])]+=1
+T=len(S); print(T,T*.005)
+a=0
+for n,k in c.most_common(110): a+=k; print('%5.2f%% %6.1f%% %s'%(100*k/T,100*a/T,n[:100]))

@@ -1,0 +1,16 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+# C = A (edited, marked) with the switch in the ns form's attribute map: the one line, nothing else
+import sys
+N='/tmp/claude-0/s/034846819771/scratchpad/num/'
+n=0; bad=[]
+for d,_,fs in os.walk(N+'A/src'):
+    for f in fs:
+        p=os.path.join(d,f); t=open(p).read(); q=p.replace('/A/src','/C/src')
+        i=t.index('(ns '); j=t.find('{:vs/lang true}',i)
+        # the marker must sit in the ns form: before the first other top-level form
+        import re
+        m=re.compile(r'^\(',re.M).search(t,i+4)
+        if j<0 or (m and j>m.start()): bad.append(p); u=t
+        else: u=t[:j]+'{:vs/lang true :vs/user-values true}'+t[j+15:]; n+=1
+        os.makedirs(os.path.dirname(q),exist_ok=True); open(q,'w').write(u)
+print(n,'switched; without:',bad)

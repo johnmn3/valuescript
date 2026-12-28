@@ -1,0 +1,3 @@
+L="clojure/core/protocols.clj instaparse/util.clj instaparse/macros.clj instaparse/auto_flatten_seq.clj instaparse/reduction.clj instaparse/print.clj instaparse/failure.clj instaparse/combinators_source.clj instaparse/gll.clj instaparse/cfg.clj"
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/../la/s3/rr/rr.sh ip3 1 /tmp/claude-0/s/034846819771/scratchpad/g2x/ip3 "$L" ip.clj > /tmp/claude-0/s/034846819771/scratchpad/g2x/ip3/def.txt 2>&1; grep -E 'ebnf|warm|plain|off|after|rror' /tmp/claude-0/s/034846819771/scratchpad/g2x/ip3/def.txt | cut -c1-200
+for h in 0 4 5 7; do echo "== off $h"; OFF=$h HH=1 HN=1 PRE=/dev/shm/g2x/pr/h.so:/dev/shm/g2x/pr/e.so bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh ip3 1 2>&1 | grep -av 'nothing supp' | cut -c1-160; done

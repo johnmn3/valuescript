@@ -1,0 +1,73 @@
+# run.py <K> <tag>: usermanager's compile on K sessions with one hand-over; session 1 is fed through a pipe. Alone under heavy.lock.
+import sys,os,json,subprocess,time,threading,shutil
+sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/g2x/ho'); from reqs import rd
+K=int(sys.argv[1]); T='/dev/shm/g2x/ho/'+sys.argv[2]; A='/tmp/claude-0/s/034846819771/scratchpad/la/rd/'; I='/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm'
+P=json.load(open('/dev/shm/g2x/ho/groups%d.json'%K))   # {"pre":[file…],"help":[[…]…],"post":[…]} in load order, files by request name
+Q=rd(A+'in.new'); ns={}
+for a,b in zip(Q,Q[1:]):
+    if b[0]=='load': ns[b[2]]=a[2]
+os.makedirs(T); D=[T+'/w%d'%i for i in range(K)]
+for d in D:
+    shutil.copytree(A+'a-new',d); shutil.copy('/dev/shm/g2x/c/s-new/eve.vsrb',d)
+t0=None; log=[]; peak=[0]*K
+def say(*a): log.append('%7.2f '%(time.time()-t0)+' '.join(map(str,a))); print(log[-1],flush=True)
+class S:
+    def __init__(s,i):
+        s.i=i; s.n=0; s.done={}; s.cv=threading.Condition(); s.map=[]; s.rows=open(T+'/rows%d'%i,'wb'); s.bad=0
+        e=dict(os.environ,VS_TYPES='0',VS_SEAT='0')
+        s.p=subprocess.Popen(['/home/user/valuescript/src/engine/aot/out/vs-embed-native','--exec-load','abi','--dir',D[i]+'::/',I,'session','lazy','macros','library','session.vs'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(T+'/err%d'%i,'wb'),env=e)
+        s.t=threading.Thread(target=s.read); s.t.start()
+    def read(s):
+        for l in s.p.stdout:
+            s.rows.write(l)
+            if l[:2]==b'E ': s.bad+=1
+            if l[:2]==b'D ':
+                with s.cv: s.done[int(l.split()[1])]=time.time(); s.cv.notify_all()
+        s.rows.close()
+        with s.cv: s.done[-1]=1; s.cv.notify_all()
+    def req(s,op,t):
+        k=s.n; s.n+=1; s.p.stdin.write(b'%s %d %d\n%s'%(op.encode(),k,len(t),t)); s.p.stdin.flush(); return k
+    def inst(s,f): return s.req('inst',f)
+    def files(s,F,rec=True):
+        k=None
+        for f in F:
+            s.req('eval',ns[f.encode()]); k=s.req('load',f.encode())
+            if rec: s.map.append('%d=%s:%s'%(k,f,f))
+        return k
+    def wait(s,k):
+        with s.cv:
+            while k not in s.done and -1 not in s.done: s.cv.wait()
+        return k in s.done
+j=subprocess.Popen(['bash','/tmp/claude-0/s/034846819771/scratchpad/g2x/ho/jvm.sh'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(T+'/jvm.err','w'),text=True)
+assert j.stdout.readline().strip()=='ready'   # its start is not counted
+jl=threading.Lock()
+t0=time.time(); X=[S(i) for i in range(K)]; stop=False
+def mem():
+    while not stop:
+        for i,s in enumerate(X):
+            try:
+                for l in open('/proc/%d/status'%s.p.pid):
+                    if l[:6]=='VmHWM:': peak[i]=max(peak[i],int(l.split()[1])//1024)
+            except OSError: pass
+        time.sleep(.5)
+threading.Thread(target=mem,daemon=True).start()
+for s in X: s.inst(b'eve.vsrb'); s.inst(b'bundle.vsrb')
+b0=X[0].files(P['pre']); bun=[None]*K
+def helper(i):
+    s=X[i]; k=s.files(P['help'][i-1]); s.wait(k); say('session',i+1,'files done'); s.req('emit',b''); d=s.req('dump',b''); s.req('quit',b''); s.p.stdin.close(); s.p.wait(); s.t.join(); say('session',i+1,'written, rc',s.p.returncode,'E',s.bad)
+    open(T+'/reqs%d'%i,'w').write('\n'.join(s.map)); os.makedirs(T+'/rec%d'%i,exist_ok=True)
+    with jl:
+        j.stdin.write('%s %s %s %s %s\n'%(D[i],T+'/rows%d'%i,T+'/reqs%d'%i,T+'/rec%d'%i,D[0]+'/help%d.vsrb'%i)); j.stdin.flush(); say('records of session',i+1,j.stdout.readline().strip()[:230])
+    bun[i]=1
+H=[threading.Thread(target=helper,args=(i,)) for i in range(1,K)]
+for h in H: h.start()
+X[0].wait(b0); say('session 1 files before the hand-over done')
+for h in H: h.join()
+s=X[0]
+for i in range(1,K): k=s.inst(b'help%d.vsrb'%i)
+s.wait(k); say('installed'); seen=set(P['pre']); again=[f for g in P['help'] for f in g if f not in seen and not seen.add(f)]
+order={f:i for i,f in enumerate(ns)}; again.sort(key=lambda f:order[f.encode()])
+k=s.files(again); s.wait(k); say('helpers\' files loaded again',len(again)); k=s.files(P['post']); s.wait(k); say('files after done')
+s.req('emit',b''); s.req('dump',b''); s.req('quit',b''); s.p.stdin.close(); s.p.wait(); s.t.join(); say('ALL, rc',s.p.returncode,'E',s.bad,'peak MB',peak,'sum',sum(peak)); stop=True
+open(T+'/reqs0','w').write('\n'.join(s.map)); os.makedirs(T+'/rec0',exist_ok=True)
+j.stdin.write('%s %s %s %s -\n'%(D[0],T+'/rows0',T+'/reqs0',T+'/rec0')); j.stdin.flush(); print('session 1 records (not counted):',j.stdout.readline().strip()[:230]); j.stdin.close(); j.wait()

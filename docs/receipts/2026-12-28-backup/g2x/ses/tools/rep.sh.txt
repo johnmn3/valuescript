@@ -1,0 +1,11 @@
+# rep.sh <label> <image.wasm> <in>: the launch agent's one.sh on my own folders, image and stream given; PRE = preload
+S=/tmp/claude-0/s/034846819771/scratchpad; B=$S/bench; T=${TT:-$B/after}; W=/dev/shm/g2x/ses; H=$W/home; L=$S/g2x/ses/runs/$1; E=$T/src/engine/aot/out/vs-embed-native
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge ${MIN:-5000} ] || { echo short $r; exit 9; }
+[ -e $L ] && { echo exists; exit 1; }; mkdir -p $L $H/.cache/vs; D=$(ls -d $B/runs/after-3/kept/run-records/*/*/dumped); w=$H/w; rm -rf $W/home/w $W/home/.cache/vs/aot; mkdir $w $H/.cache/vs/aot
+(cd $D && ls | grep -v '^m[0-9]*\.wasm$\|^d[0-9]*\.rec$\|^p\.rec$\|^harvest' | while read -r f; do cp -p "$f" $w/; done)
+cp -a /dev/shm/rx/um3/aot/. $H/.cache/vs/aot/; [ -n "$COLD" ] && find $H/.cache/vs/aot -mindepth 1 -maxdepth 1 ! -name .toolchain -exec rm -rf {} +
+cd $H; s=$(date +%s%N); echo "label $1, $(TZ=America/New_York date '+%-I:%M:%S %p ET'), image $(basename $2) so ${SO:-shipped} $(sha256sum $2 | cut -c1-12), load $(cut -c1-15 /proc/loadavg)" | tee $L/log
+TIMEFORMAT='session real %3R s, user %3U s, sys %3S s'
+{ time env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VSROOT=$T PWD=$H LD_PRELOAD=$PRE $XENV $E ${SO:+--so $SO} --exec-load abi --dir "$w::/" $2 session lazy macros library session.vs < $3 2> $L/err > $L/rows; echo "rc ${PIPESTATUS[0]} $?"; } 2>&1 | tee -a $L/log
+grep 'native code:' $L/err | cut -c1-200 | tee -a $L/log; awk '{print $1}' $L/rows | sort | uniq -c | sort -rn | head -14 | tr '\n' ';' | tee -a $L/log
+(cd $w; sha256sum $(ls) | sort -k2 > $L/all; sha256sum $(ls | grep '^m[0-9]*\.wasm$') | sort -k2 > $L/mods; wc -l < $L/mods) | tr '\n' ' ' | tee -a $L/log; echo | tee -a $L/log

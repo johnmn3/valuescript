@@ -1,0 +1,18 @@
+L=/dev/shm/g2x/me/lib; P=/tmp/claude-0/s/034846819771/scratchpad/g2x/ce/arm.py; J=/root/.m2/repository/org/clojure; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+T=$(ls -d /dev/shm/g2x/ce-clt/u/vs/run-records/*/*m.vs)
+for v in a b; do mkdir -p $L/j$v; sed "s#A+'toolchain/session.vs'#'$L/$v/src/vs/toolchain/session.vs'#; s#/dev/shm/g2x/cf/arm.clj#$L/j$v/arm.clj#" $P > $L/j$v/arm.py; python3 -I $L/j$v/arm.py || exit 1
+cat > $L/j$v/t.clj <<C
+(load-file "$L/j$v/arm.clj")
+(in-ns 'ss) (def exists? #(.exists (java.io.File. ^String %))) (def dir? #(.isDirectory (java.io.File. ^String %))) (def list-dir #(vec (.list (java.io.File. ^String %))))
+(def spit clojure.core/spit) (def rename! (fn [a z] (.renameTo (java.io.File. ^String a) (java.io.File. ^String z))))
+(let [nss (vec (distinct (keep (fn [d] (when-not (.startsWith ^String d "%01") (unesc d))) (list-dir "$T/records")))) va? (fn [n] (= 1 (int (first n))))
+      go (fn [src] (let [c (str "/dev/shm/g2x/me/lib/c" (System/nanoTime))] (.mkdirs (java.io.File. c)) (partition-set "$T/records" src nss c true "wrap" true)))
+      p (go "$T/src")]
+  (println "$v" "records" (count (:order p)) "fresh" (count (:fresh p)) "stale" (count (:stale p)) "| arms fresh" (map #(subs % 3) (filter va? (:fresh p))) "in the installs" (count (filter va? (run-installs p))) "of" (count (run-installs p)))
+  (let [q (go "$L/src2")] (println "$v edited ord2: stale" (map (fn [n] (if (va? n) (str "va " (subs n 3)) n)) (:stale q)) "arms fresh" (count (filter va? (:fresh q))))))
+C
+done
+rm -rf $L/src2; cp -r $T/src $L/src2; F=$(find $L/src2 -name '*combinators_source.clj'); python3 -I - "$F" <<'C'
+import sys;p=sys.argv[1];s=open(p).read();a="(defn- ord2";b="(defn ord2";k=a if a in s else b;assert s.count(k)==1;i=s.index(k);j=s.index("[",i);open(p,"w").write(s[:j]+'"changed" '+s[j:] if '"' not in s[i:j] else s[:i]+s[i:].replace('"','"x',1))
+C
+cd /tmp/claude-0/s/034846819771/scratchpad/la/mk/jv; for v in a b; do timeout 25 java -Xss64m -Xmx1500m -cp $L/j$v:.:$J/clojure/1.12.1/clojure-1.12.1.jar:$J/spec.alpha/0.5.238/spec.alpha-0.5.238.jar:$J/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar clojure.main $L/j$v/t.clj 2>&1 | tail -4 | cut -c1-500; done

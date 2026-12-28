@@ -1,0 +1,2 @@
+cd /dev/shm/rx/wv/hv; rm -f /dev/shm/rx/wv/samp.log
+while ! grep -q '^end' /dev/shm/rx/wv/hv-prof.log 2>/dev/null; do [ -e rd/work0.out ] && echo "$(date +%s%3N) $(for k in 0 1 2; do echo "$(stat -c %s rd/work$k.out) $(grep -ac '^D ' rd/work$k.out) $(stat -c %s rd/work$k/p.rec 2>/dev/null || echo -) |"; done | tr '\n' ' ')" >> /dev/shm/rx/wv/samp.log; sleep 2; done

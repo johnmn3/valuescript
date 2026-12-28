@@ -1,0 +1,65 @@
+diff -ruN old/src/vs/toolchain/records.vs new/src/vs/toolchain/records.vs
+--- old/src/vs/toolchain/records.vs	2026-12-28 04:34:14.981024192 +0000
++++ new/src/vs/toolchain/records.vs	2026-12-28 04:34:15.004683899 +0000
+@@ -2705,6 +2705,16 @@
+                            (assoc out r0 [j k (when un (+ j (* m 1000000))) s e]))))))
+             {} (sort-by first (vec by-form)))))
+ 
++(defn root-places
++  "where each definition's root stands -> {[request root] [nil nil start end]}, a row as form-units reads one. us:
++   [[request [root …] start end] …], a unit with the roots of its records and its span, or nil for none. A rest arm beside fixed
++   ones is a unit of its own with no span, of its definition's root. In a file in the compiler's own mode a defn's records follow
++   its rows, which count none of them, so no row says where the arm stands. MEASURED before (2026-12-27): `(defn jn ([] 0)
++   ([a & more] …))` in such a file, a program's or vs/interop.vs, left the arm at no form, and every program that loads the
++   file was linked whole"
++  [us]
++  (reduce (fn [m [req roots s e]] (if (nil? s) m (reduce (fn [m r] (assoc m [req r] [nil nil s e])) m roots))) {} us))
++
+ (defn- req-ranges "each request's records -> {request [first past-last]} (the D rows: units-of's starts)" [rows]
+   (first (reduce (fn [[m prev] [rid hi]] [(assoc m rid [prev hi]) hi]) [{} 0]
+                  (b/sort-by-index (fn [x y] (< (first x) (first y)))
+@@ -2731,9 +2741,10 @@
+               ;; a definition emitted after its form's records (a defn inside a `do`: its body is held) stands in no row; its
+               ;; root is its form's own. MEASURED before (2026-12-27): `(do (defn twice …) …)` left twice at no form
+               by-root (reduce (fn [m z] (assoc m (:form (nth recs (first z))) z)) {} zrows)
+-              held-in (fn [r0] (when-not (some (fn [z] (and (<= (first z) r0) (< r0 (+ (first z) (second z))))) zrows)
+-                                 (get by-root (:form (nth recs r0)))))
+-              at (form-units spans zrows (mapv (fn [u] (let [m @u z (when (and (nil? (:s m)) (:name m)) (held-in (:r0 m)))]
++              roots (delay (root-places (map (fn [u] [(:req @u) (map (fn [i] (:form (nth recs i))) (idxs-of u)) (:s @u) (:e @u)]) mine)))
++              held-in (fn [r0 req] (when-not (some (fn [z] (and (<= (first z) r0) (< r0 (+ (first z) (second z))))) zrows)
++                                     (let [root (:form (nth recs r0))] (or (get by-root root) (get @roots [req root])))))
++              at (form-units spans zrows (mapv (fn [u] (let [m @u z (when (and (nil? (:s m)) (:name m)) (held-in (:r0 m) (:req m)))]
+                                                          [(:r0 m) (:name m) (if z (nth z 2) (:s m)) (if z (nth z 3) (:e m))])) mine))
+               many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
+               ;; a late body has no span of its own, and its form all the same: named-twice! asks which of a name's units is the last
+diff -ruN old/test/hosts/statement-records/driver.vs new/test/hosts/statement-records/driver.vs
+--- old/test/hosts/statement-records/driver.vs	2026-12-28 03:53:26.059107239 +0000
++++ new/test/hosts/statement-records/driver.vs	2026-12-28 03:53:26.083816327 +0000
+@@ -78,6 +78,10 @@
+ (put! "r3/sx/a.vs" "(ns sx.a)\n(def log (atom [:other-paths]))\n")
+ (put! "deps.edn" "{:paths [\"r3\"]}")
+ (launch! "deps.edn names another folder" "[:other-paths]")
++;; a file in the compiler's own mode: a function of fixed arities and a rest argument has its rest arm in a record of its own
++(put! "r3/sx/lang.vs" "(ns sx.lang {:vs/lang true})\n(defn jn ([] 0) ([a & more] (if more 2 a)))\n(defn u [] [(jn) (jn 1) (jn 1 2 3)])\n")
++(put! "l.vs" "(ns l (:require [sx.lang :as x]))\n(println (pr-str (x/u)))\n")
++(launch-of! "l.vs" [] nil "[0 1 2]" 0 "a rest arm in the compiler's own mode")
+ ;; THE FORMS a record run has to put in the linked program's order, and the program's edges: a record type read as a map, a
+ ;; multimethod, two arities, a name declared, called and then defined, a reader conditional in a file that names no
+ ;; dialect, a namespaced symbol (its text holds a NUL), arguments, stdin, and an error nobody catches (exit 1)
+diff -ruN old/test/vs/statement_records_test.vs new/test/vs/statement_records_test.vs
+--- old/test/vs/statement_records_test.vs	2026-12-28 03:53:26.057527132 +0000
++++ new/test/vs/statement_records_test.vs	2026-12-28 03:53:26.083735810 +0000
+@@ -30,3 +30,13 @@
+   (is (nil? (get (records/form-units spans (vec (take 3 zrows)) units) 4)))
+   (is (= {} (records/form-units spans [] [[4 nil nil nil]])))
+   (is (= {} (records/form-units [] zrows [[4 nil nil nil]]))))
++
++;; (ns l) · (defn jn ([] 0) ([a & more] …)) in a file in the compiler's own mode, as THE SESSION's rows give them: the Var's
++;; store (record 2, root 2), then the fixed arm (3) and the rest arm (4), both of root 1; the defn's own row counts none
++(deftest a-rest-arm-stands-with-its-definition
++  (let [spans [[0 24] [25 68]] zrows [[0 2 0 24] [2 1 68 68]]
++        at (records/root-places [[4 [0] nil nil] [4 [1] 25 68] [4 [1] nil nil]])]
++    (is (= {[4 1] [nil nil 25 68]} at))
++    (is (nil? (get at [5 1])) "another request's root 1 is another form")
++    (is (nil? (get (records/form-units spans zrows [[4 "rest arm" nil nil]]) 4)) "no row places it")
++    (is (= [1 0 nil 25 68] (get (records/form-units spans zrows [(into [4 "rest arm"] (drop 2 (get at [4 1])))]) 4)))))

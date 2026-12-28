@@ -1,0 +1,6 @@
+# go9.sh: after front9b: start cache, the two tests that were red, then D and three edits (r9b), front8's three edits (r9a)
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3; L=/home/user/k6logs/heavy.lock
+while ! grep -q 'FRONT9B-END\|RED' front9b.log; do sleep 2; done; grep -q FRONT9B-END front9b.log || exit 1
+flock $L bash r9seed.sh > r9seed.log 2>&1; sleep 3
+bash r9t3.sh reach killed > r9t3.log 2>&1
+flock $L bash r9b.sh > r9b.log 2>&1; flock $L bash r9a.sh > r9a.log 2>&1; echo GO9-END >> r9a.log

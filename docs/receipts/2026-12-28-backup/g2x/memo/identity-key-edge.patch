@@ -1,0 +1,199 @@
+--- a/src/vs/kernel/wasm/tally.vs
++++ b/src/vs/kernel/wasm/tally.vs
+@@ -1084,6 +1084,7 @@
+      (wasm/defn- tl_kv_edges [mode wl e n]
+        (wasm/let [i :- :i32 0
+                len :- :i32 0
++               ik :- :i32 0
+                w :- :i32 wl]
+          (wasm/block d
+            (wasm/loop step
+@@ -1093,12 +1094,22 @@
+              ;; 64 bytes of raw key or value content are content, never an address to count
+              (wasm/when (wasm/= len (wasm/global-get EXTCID_CORE))
+                (wasm/when (_ser_is_ref (wasm/+ e 4)) (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ e 4))))))
++             ;; AN IDENTITY KEY IS AN EDGE: [1][0x07][the value's address, 4 bytes] (program_runtime.vs $ident_key; a text
++             ;; that begins with 0x07 is keyed apart, $str_key and eve_core.vs ec_kb_into) names a function, an atom, a
++             ;; volatile: the node holds it, and lets it go, as it does its value. Read once here, so the hold and the drop
++             ;; are the same edge. MEASURED before (2026-12-26): a function put into a map as a key was freed when the
++             ;; scope that made it closed, and 2,000 functions left 1 entry
++             (wasm/set! ik 0)
++             (wasm/when (wasm/= len 6)
++               (wasm/when (wasm/= (wasm/bit-and (wasm/i32-load (wasm/+ e 4) :memory data) 65535) 1793)
++                 (wasm/set! ik (wasm/i32-load (wasm/+ e 6) :memory data))))
+              (wasm/set! e (wasm/+ e (wasm/+ 4 len)))
+              (wasm/set! len (wasm/i32-load e :memory data))                             ;; vlen
+              ;; a 64-B key or value is an edge only when it IS a slot (eve.vs _ser_is_ref, the seal's own test):
+              ;; 64 bytes of raw key or value content are content, never an address to count
+              (wasm/when (wasm/= len (wasm/global-get EXTCID_CORE))
+-               (wasm/when (_ser_is_ref (wasm/+ e 4)) (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ e 4))))))
++               (wasm/when (_ser_is_ref (wasm/+ e 4)) (wasm/set! w (tl_push_ref mode w (rt_slot_off (wasm/+ e 4))))
++                 (wasm/when ik (wasm/set! w (tl_push_ref mode w ik)))))
+              (wasm/set! e (wasm/+ e (wasm/+ 4 len)))
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br step)))
+--- a/src/vs/kernel/wasm/eve_core.vs
++++ b/src/vs/kernel/wasm/eve_core.vs
+@@ -2054,6 +2054,11 @@
+        (wasm/let [v 0 i 0 n 0 d :- :f64 0 bits :- :i64 0]
+          (wasm/when (wasm/bit-or (wasm/bit-or (ec_stringp x) (ec_keywordp x)) (ec_symbolp x))
+            (wasm/set! b (ec_kb_byte b (wasm/if :- :i32 (ec_stringp x) 1 (wasm/if :- :i32 (ec_keywordp x) 2 3))))
++           ;; a STRING that begins with 0x07 (an identity key's second byte, tally.vs tl_kv_edges) or 0x03 (this escape)
++           ;; keys apart, as program_runtime.vs $str_key keys it: its text is content, never an address to count
++           (wasm/when (wasm/bit-and (wasm/not= (ec_stringp x) 0) (wasm/> (ec_tlen x) 0))
++             (wasm/set! v (wasm/i32-load8-u (wasm/+ x 24)))
++             (wasm/when (wasm/bit-or (wasm/= v 7) (wasm/= v 3)) (wasm/set! b (ec_kb_byte b 3))))
+            (wasm/return (ec_kb_mem b (wasm/+ x 24) (ec_tlen x))))
+          (wasm/when (ec_nilp x) (wasm/return (ec_kb_byte b 5)))
+          (wasm/when (ec_uuidp_raw x)
+--- a/docs/memory-model.md
++++ b/docs/memory-model.md
+@@ -345,6 +345,14 @@
+   the block is parked at zero and a flush two epochs on frees it. The batched toss counts parked blocks, not bytes
+   (1,024 before it flushes), and a doubling array parks few blocks and megabytes: without the flush 300 calls of a
+   100,000-element loop took 114 fresh regions (MEASURED, pair 3f989171cb966781).
++- **A map key that is a block's identity is an edge.** A function, an atom, a Java array or a volatile keys a map or a set
++  by its address (`program_runtime.vs` `$ident_key`: `[1][0x07][address]`). The node that keeps such a key holds the block
++  and drops it with the node, as it does a value (`tally.vs` `tl_kv_edges`, the one reader of a node's entries for both).
++  Content never spells such a key: a text led by 0x07 is keyed with a 0x03 before it (`$str_key`, `eve_core.vs`
++  `ec_kb_into`), and the edge is read only beside a value that is a slot. MEASURED before (2026-12-26): 2,000 new
++  functions put into one map left 1 entry, and a kept key called what stood at its address by then
++  (`test/vs/identity_key_test.vs`). A cycle through a mutable cell is not given back, by a key as by a value: an atom
++  whose map names a function that closes over the atom stays until the atom lets that map go.
+ - **A value kept under a block's identity is a side row.** With-meta's map, a promise's cell, a multimethod's state and
+   a binding frame's boxes are entries of the count table under the block's key (`tally_side_put` / `tally_side_get`).
+   They live exactly as long as the block: its free drops them. ML-13's registry rows remain only for a non-block key.
+--- /dev/null
++++ b/test/vs/identity_key_test.vs
+@@ -0,0 +1,131 @@
++;; vs-test-timeout: 120
++;; identity_key_test.vs — a function, an atom, a Java array or a volatile that only a map KEY or a set names stays alive
++;; while the map does, and is given back once when the map lets it go (src/vs/kernel/wasm/tally.vs tl_kv_edges: an identity key [1][0x07][address] is an edge). Before, the function was
++;; freed when the call that made it ended: a map built from 2,000 new functions held 1 entry, a held function put in
++;; earlier answered another's value, and calling a key called whatever block stood at its address. Every expected value is
++;; Clojure 1.12.5's.
++(ns vs.identity-key-test
++  (:require [clojure.test :refer [deftest is testing]]))
++
++(defn mkf [i] (fn [x] [i x]))
++(defn build [mk n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m (mk i) i)) m)))
++(defn answers? "every key, called, answers its own number" [m]
++  (every? (fn [[k v]] (= [v 0] (k 0))) m))
++
++(deftest new-functions-as-keys
++  (let [m (build mkf 2000)]
++    (is (= 2000 (count m)))
++    (is (= 20000 (count (mapv mkf (range 20000)))) "as many blocks made after it as could take a freed one's place")
++    (is (true? (answers? m)))
++    (is (= 0 (count (filter (fn [i] (contains? m (mkf i))) (range 2000)))) "a new function is no key of it")))
++
++(deftest made-on-another-thread
++  (let [m @(future (build mkf 2000))]
++    (is (= 2000 (count m)))
++    (is (true? (answers? m)))
++    (is (= [2000 true] @(future [(count m) (answers? m)])))))
++
++(deftest sets-distinct-transients
++  (is (= 2000 (count (into #{} (map mkf) (range 2000)))))
++  (is (= 2000 (count (distinct (map mkf (range 2000))))))
++  (let [m (persistent! (reduce (fn [t i] (assoc! t (mkf i) i)) (transient {}) (range 2000)))]
++    (is (= 2000 (count m)))
++    (is (true? (answers? m)))))
++
++(deftest references-as-keys
++  (is (= 2000 (count (build atom 2000))))
++  (is (= 2000 (count (build volatile! 2000))))
++  (is (true? (every? (fn [[k v]] (= v @k)) (build atom 2000))))
++  (is (true? (every? (fn [[k v]] (= v @k)) (build volatile! 2000)))))
++
++(deftest arrays-as-keys
++  (doseq [mk [(fn [i] (long-array [i])) (fn [i] (int-array [i])) (fn [i] (double-array [i])) (fn [i] (object-array [i]))]]
++    (let [m (build mk 2000)]
++      (is (= 2000 (count m)))
++      (is (true? (every? (fn [[k v]] (== v (aget k 0))) m)) "each array holds its own number")
++      (is (true? (nil? (get m (mk 7)))) "an equal array is another key"))))
++
++(deftest a-held-key-keeps-its-value
++  (let [f (mkf -1) a (atom -1)
++        m (reduce (fn [m i] (assoc m (mkf i) i (atom i) i)) {f :f a :a} (range 1000))]
++    (is (= [:f :a 2002] [(get m f) (get m a) (count m)]))
++    (is (= [nil :a 2001] (let [m (dissoc m f)] [(get m f) (get m a) (count m)])))
++    (is (= [:g 2002] (let [m (assoc m f :g)] [(get m f) (count m)])))))
++
++(deftest a-key-read-out-of-a-map-outlives-it
++  (let [ks (mapv (fn [_] (let [m (build mkf 20)] [(first (keys m)) (reduce-kv (fn [_ k _] k) nil m)])) (range 200))]
++    (is (= 20000 (count (mapv mkf (range 20000)))))
++    (is (true? (every? (fn [[a b]] (and (< -1 (first (a 0)) 20) (= [(first (b 0)) 5] (b 5)))) ks)))))
++
++(deftest a-map-in-an-atom
++  (let [at (atom {})]
++    (dotimes [i 300] @(future (swap! at assoc (mkf i) i)))
++    (is (= 300 (count @at)))
++    (is (true? (answers? @at)))))
++
++(deftest text-that-spells-the-key
++  (testing "content is content: the same bytes in a string or a number name no block"
++    (let [f (mkf 7) s [(str (char 7) "abcd") (str (char 3) (char 7) "abc") (str (char 1) (char 7) "abc") "abcd" (str (char 7))]
++          m (into {f :f} (map vector s (range)))]
++      (is (= [0 1 2 3 4] (mapv m s)))
++      (is (= :f (m f)))
++      (is (= 6 (count m))))))
++
++;; ── given back ── each key below holds an array of 100 longs (824 bytes): 50,000 keys kept by mistake would be 40 MB, 40
++;; regions of 1 MB. The region counter only grows, so a difference is what the calls took (long_buffer_blocks_test.vs).
++(def makers
++  {:function (fn [i] (let [a (long-array 100 i)] (fn [] (aget a 0))))
++   :atom     (fn [i] (atom (long-array 100 i)))
++   :volatile (fn [i] (volatile! (long-array 100 i)))
++   :array    (fn [i] (long-array 100 i))})
++
++(defn dropped "n maps of 250 new keys, each map let go" [mk n]
++  (loop [r 0 s 0] (if (< r n) (recur (inc r) (+ s (count (build mk 250)))) s)))
++
++(defn passed-through "one map: a new key put in, the one before taken out, n times" [mk n]
++  (loop [i 0 m {} k nil]
++    (if (< i n) (let [k2 (mk i)] (recur (inc i) (assoc (dissoc m k) k2 i) k2)) (count m))))
++
++(defn swapped-through "the same through an atom, and every write offered a second candidate that loses" [mk n]
++  (let [at (atom {}) lost (atom 0)]
++    (dotimes [i n]
++      (let [old @at]
++        (reset! at {(mk i) i})
++        (when-not (compare-and-set! at old (assoc old (mk i) i)) (swap! lost inc))))
++    [(count @at) @lost]))
++
++(defn regions-taken [f] (let [r0 (vs.core/rt-region-ctr)] (f) (- (vs.core/rt-region-ctr) r0)))
++
++(deftest a-dropped-map-gives-its-keys-back
++  (doseq [[kind mk] makers]
++    (testing kind
++      (is (= 2500 (dropped mk 10)))
++      (is (<= (regions-taken (fn [] (dropped mk 200))) 8)))))
++
++(deftest a-key-taken-out-is-given-back
++  (doseq [[kind mk] makers]
++    (testing kind
++      (is (= 1 (passed-through mk 1000)))
++      (is (<= (regions-taken (fn [] (passed-through mk 50000))) 8)))))
++
++(deftest a-lost-write-gives-its-key-back
++  (doseq [[kind mk] makers]
++    (testing kind
++      (is (= [1 1000] (swapped-through mk 1000)))
++      (is (<= (regions-taken (fn [] (swapped-through mk 25000))) 8)))))
++
++(deftest the-same-key-written-again
++  (doseq [[kind mk] makers]
++    (testing kind
++      (let [k (mk 7)
++            m (loop [i 0 m {k -1}] (if (< i 5000) (recur (inc i) (assoc m k i)) m))
++            t (persistent! (loop [i 0 t (transient m)] (if (< i 5000) (recur (inc i) (assoc! t k i)) t)))]
++        (is (= [4999 4999 1 1] [(get m k) (get t k) (count m) (count t)]))
++        (is (= [0 0] [(count (dissoc m k)) (count (dissoc t k))]))))))
++
++(deftest a-function-over-the-map-it-is-added-to
++  (testing "the new map holds the function, the function the map before it: no cycle, all given back"
++    (let [once (fn [i] (let [m0 {:a (long-array 100 i)} f (fn [] (aget (:a m0) 0)) m1 (assoc m0 f i)]
++                         (if (= i ((first (filter fn? (keys m1))))) 1 0)))]
++      (is (= 1000 (reduce + (map once (range 1000)))))
++      (is (<= (regions-taken (fn [] (dotimes [i 50000] (once i)))) 8)))))

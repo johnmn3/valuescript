@@ -1,0 +1,5 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/g2x/byte
+(diff -ruN old new | sed -E 's#^(---|\+\+\+) (old|new)/([^\t]*)\t.*#\1 \2/\3#; s#^--- old/#--- a/#; s#^\+\+\+ new/#+++ b/#; /^diff -ruN/d') > byte.patch
+(cd old && diff -u vendor/cohost/src/cohost/shim.cljc ../new/vendor/cohost/src/cohost/shim.cljc; diff -u vendor/cohost/src/cohost/adapter.cljc ../new/vendor/cohost/src/cohost/adapter.cljc) | sed -E 's#^--- .*(shim|adapter).cljc.*#--- a/src/cohost/\1.cljc#; s#^\+\+\+ .*(shim|adapter).cljc.*#+++ b/src/cohost/\1.cljc#' > cohost-byte.patch
+rm -rf chk; mkdir -p chk/a/src/cohost; cp -r old chk/t; cp /home/user/cohost.cljc/src/cohost/{shim,adapter}.cljc chk/a/src/cohost/; (cd chk/t && patch -p1 -s --dry-run < ../../byte.patch && echo "byte.patch applies to 3ecb5486b's files"); (cd chk/a && patch -p1 --dry-run < ../../cohost-byte.patch); rm -rf chk; wc -l *.patch; sha256sum *.patch
+for f in rest-arm:recs/rest-arm.patch seat:seat-front.patch; do echo "files shared with ${f%%:*}:"; comm -12 <(grep '^+++ ' byte.patch | sed 's#+++ b/##' | sort) <(grep '^+++ ' ../${f#*:} | sed 's#+++ [a-z]*/##;s#\t.*##' | sort); done

@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/num/p
+export VS_CORE=vs
+for f in pm pu; do s=$(date +%s%N); timeout 300 /home/user/valuescript/bin/vs run $f.vs > $f.vs.out 2>&1 </dev/null; echo "$f vs rc=$? $(( ($(date +%s%N)-s)/1000000 )) ms"; done

@@ -1,0 +1,56 @@
+"""one probe, freed once: rt-passoc and hm_get_off driven through the kernel's exports. argv: kernel.wasm pr.wasm"""
+import wasmtime, sys
+FU=10**15; _C=wasmtime.Config
+def C(*a,**k):
+    c=_C(*a,**k); c.consume_fuel=True; return c
+wasmtime.Config=C; _S=wasmtime.Store; ST=[]
+def Sx(*a,**k):
+    s=_S(*a,**k); s.set_fuel(FU); ST.append(s); return s
+wasmtime.Store=Sx
+exec(open("/dev/shm/g2x/me/idk.py").read().split("for n,f in ((")[0].replace('P+"/.work/bake-cut/wat/program-runtime.wasm"','sys.argv[2]'))
+S,D,K,pr=world(); K["tally_scope_open"]()
+def fuel(): return sum(s.get_fuel() for s in ST)
+def text(s):
+    b=K["alloc_block"](5); ctypes.memmove(S.W.base+b,s.encode(),len(s)); r=K["string_create"](b,len(s)); K["free_block_off"](b); return r
+def vec(*xs):
+    v=pr("rt-vec0")()
+    for x in xs: v=pr("rt-vconj")(v,x)
+    return v
+B={i:D.box(i) for i in range(64)}; keep=[]
+def perm(x): K["tally_permanent"](x); keep.append(x); return x
+KS={"int":perm(D.box(7)),"text":perm(text("a key of text")),"vector":perm(vec(B[1],B[2])),"long text":perm(text("k"*90))}
+NEW={"int":perm(D.box(63)),"text":perm(text("not held")),"vector":perm(vec(B[3],B[2])),"long text":perm(text("n"*90))}
+m=pr("rt-map0")()
+for i in range(20,40): m=pr("rt-passoc")(m,B[i],B[i])
+for j,k in enumerate(KS.values()): m=pr("rt-passoc")(m,k,B[j])
+nil=pr("rt-nil")() if True else 0
+m2=pr("rt-passoc")(m,KS["text"],nil)
+perm(m); perm(m2)
+out=K["alloc_block"](6)
+def track(f,n=300):
+    for _ in range(5): f()
+    K["alloc_track_start"](); s0=D.stats()["unheld"]; a=fuel()
+    for _ in range(n): f()
+    u=(a-fuel())//n; K["alloc_track_stop"](out); t=[S.ld(out+4*i) for i in range(32)]; s1=D.stats()["unheld"]
+    return sum(t[:16])/n,sum(t[16:])/n,{c:(t[c]/n,t[16+c]/n) for c in range(16) if t[c]!=t[16+c]},s1-s0,u
+def scoped(f):
+    def g():
+        d=K["tally_scope_open"](); r=f(); K["tally_scope_close"](d,0); return r
+    return g
+bad=0
+def row(what,ok,f):
+    global bad
+    r=scoped(f)
+    mk,fr,un,uh,u=track(r); good=ok and abs(mk-fr)<0.05 and uh==0; bad+=not good
+    print("%-34s %s made %.2f freed %.2f a turn%s, drops of unheld %d, instructions %d"%(what,"ok " if good else "BAD",mk,fr," "+str(un) if un else "",uh,u),flush=True)
+pa=pr("rt-passoc"); g=K["hm_get_off"]
+for j,(n,k) in enumerate(KS.items()):
+    row(n+": same value",pa(m,k,B[j])==m,lambda:pa(m,k,B[j]))
+    x=pa(m,k,B[50]); row(n+": another value",x!=m and S.ld(pr("rt-count")(x)+16)==24,lambda:pa(m,k,B[50]))
+    y=pa(m,NEW[n],B[1]); row(n+": a new key",y!=m and S.ld(pr("rt-count")(y)+16)==25,lambda:pa(m,NEW[n],B[1]))
+row("text: nil held, nil given",pa(m2,KS["text"],nil)==m2,lambda:pa(m2,KS["text"],nil))
+z=pa(m,NEW["text"],nil); row("text: a new key with nil",z!=m and S.ld(pr("rt-count")(z)+16)==25,lambda:pa(m,NEW["text"],nil))
+mk=perm(K["hm_assoc_off"](K["hm_create"](),KS["text"],B[1])); hit=g(mk,KS["text"]); row("get, held",hit==B[1] and K["runtime_get"](mk,KS["text"])==hit if "runtime_get" in K else hit==B[1],lambda:g(mk,KS["text"]))
+miss=g(mk,NEW["text"]); row("get, not held (answers a nil)",miss not in(0,hit) ,lambda:g(mk,NEW["text"]))
+if "thw_hm_scratch" in K: a,b=S.t[0].K["thw_hm_scratch"](),S.t[1].K["thw_hm_scratch"](); print("scratch of thread 0",a,"thread 1",b,"apart" if a!=b else "SAME")
+print("failures",bad)

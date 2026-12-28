@@ -1,0 +1,49 @@
+--- a/src/engine/aot/vs-embed-native-mesh.c
++++ b/src/engine/aot/vs-embed-native-mesh.c
+@@ -1323,6 +1323,38 @@
+   for (uint32_t i = cr_h[shash(nm)]; i; i = cr_n[i]) if (!strcmp(mr[i - 1].name, nm)) return recs[mr[i - 1].ri].row;
+   return -1;
+ }
++/* A RECORD'S CALL ENTRIES ANSWER THE ARITY ERROR: its own entry of a count it has not is `unreachable`, a function of one parameter
++ * would take the pack of a call of four to eight as that parameter, and one of four to eight checks its pack by `unreachable`. */
++typedef struct { int want, rest; const vs_ref *r; } ent_t;
++static int32_t ent0(vs_inst *I, int32_t cid, int32_t blk) { return arity_err(0); }
++static int32_t ent1(vs_inst *I, int32_t cid, int32_t blk, int32_t a0) {
++  const ent_t *e = I->host;
++  int n = hk_cnt(1, &a0);
++  if (e->rest ? n < e->want : n != e->want) return arity_err(n);
++  return ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t)) e->r->fn)(e->r->inst, cid, blk, a0);
++}
++static int32_t ent2(vs_inst *I, int32_t cid, int32_t blk, int32_t a0, int32_t a1) { return arity_err(2); }
++static int32_t ent3(vs_inst *I, int32_t cid, int32_t blk, int32_t a0, int32_t a1, int32_t a2) { return arity_err(3); }
++static void mrec_entries(thr_t *th, const mrec_t *m) {
++  static void *const E[4] = {ent0, ent1, ent2, ent3};
++  int rest = m->arm > 65535, want = (m->arm & 65535) - 64 - m->caps;   /* a rest function: its least count; its own entries gather the rest */
++  if (want < 0 || want > 8) return;
++  vs_table *t = img_I->tables[tbl_export(th)->index];
++  for (int k = 0; k < 4; k++) {
++    uint64_t at = 4 * (uint64_t) recs[m->ri].row + (uint64_t) k;
++    if (k != 1 && (rest ? k >= want : k == want)) continue;   /* a count it has: the record's entry, untouched */
++    vs_inst *s = zalloc(1, sizeof *s);
++    ent_t *e = zalloc(1, sizeof *e);
++    vs_ref *r = zalloc(1, sizeof *r);
++    s->thr = img_I->thr;
++    s->memory = img_mem;
++    s->mem = img_mem->base;
++    s->host = e;
++    *e = (ent_t) {want, rest, t->e[at]};
++    *r = (vs_ref) {t->e[at]->sig, E[k], s};
++    t->e[at] = r;
++  }
++}
+ static void mrec_install(thr_t *th, vs_inst *I, const char *who) {
+   img_I = I;
+   th->has_image = 1;
+@@ -1356,6 +1388,7 @@
+     if (!th->tid) recs[ri].recorded = 1;   /* published when the list reaches it, on main (mrec_run); a worker writes nothing here */
+     int filled = table_fill(th, 0, ri);
+     if (!mr[i].form && !filled) mdie(1, m, "no table row");
++    if (!mr[i].form) mrec_entries(th, &mr[i]);
+     if (getenv("MREC_TRACE")) fprintf(stderr, "vs-mesh: thread %d row %d %s\n", th->tid, recs[ri].row, mr[i].name);
+   }
+   msites(th);

@@ -1,0 +1,14 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/main/plan.vs'; s=open(p,encoding='latin1').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+r('''        ;; what may be taken in whole: of the names used, and of what those bring
+''','''        ;; a name a definition was compiled against that neither its code nor its closures' (to any depth) hold was taken in whole
+        ;; there, whether its record says so or not (a function of several arities does not)
+        held (fn held [ns depth] (into (set ns) (when (pos? depth) (mapcat (fn [c] (held (get-in ix [:clo c :names]) (dec depth))) (filter (fn [n] (str/starts-with? n "clo-")) ns)))))
+        gone-in (fn [d] (when (seq (:deps d)) (remove (held (:code d) 8) (:deps d))))
+        ;; what may be taken in whole: of the names used, and of what those bring
+''')
+r('''(recur (into work (filter known (mapcat (fn [y] (stands ix y)) (mapcat names-of ds)))) (conj seen x))''',
+'''(recur (-> work (into (filter known (mapcat (fn [y] (stands ix y)) (mapcat names-of ds)))) (into (mapcat (fn [y] (stands ix y)) (mapcat gone-in ds)))) (conj seen x))''')
+b=s.encode('latin1'); open(p,'wb').write(b)

@@ -1,0 +1,22 @@
+import sys; sys.argv=['x','usermanager%main.clj','reach','/dev/shm/rx/zz']
+src=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/reachx.py').read().split("os.makedirs(out,exist_ok=True)")[0]; exec(src)
+from collections import Counter
+nl=0;ex=Counter();q=0;Q=set();macn=[];rn=0;runs=0;arms=0;dl=0
+for f,g,b in gs:
+    for x in g:
+        if x['name'] is None: continue
+        D=set(x['deps']); dl+=len(D)
+        for l in x['leaves']:
+            if l in by or l in own:
+                if l not in D and l not in x['recs']: ex[l]+=1
+            if l[:1]==b'\1' and b'/' in l and (l[1:] in by or VA+l[1:] in by): Q.add((x['name'],l[1:]))
+        runs+=x['load']>0
+        rn+=sum(r!=x['name'] and r!=b'' for r in x['recs'])
+print('leaves that are definitions and no dep',sum(ex.values()),len(ex),ex.most_common(12))
+print('quoted names',len(Q),'runs',runs,'inner records',rn,'dep lines',dl)
+T=set()
+for l,p in files:
+    for ln in open(U+l+'.deps','rb').read().split(b'\n'):
+        if ln.startswith(b'I '): T.add(ln[2:])
+print('templates named by the program\'s files',len(T),sum(t in by for t in T), sorted(T)[:8]); print('deps bytes',sum(os.path.getsize(U+l+'.deps') for l,p in files))
+ts=sum(1 for f,g,b in gs for x in g for e in walk(b[x['s']:x['e']]) if e[0]==9); print('tag 9 in entries',ts)

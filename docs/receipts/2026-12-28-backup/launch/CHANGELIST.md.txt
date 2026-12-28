@@ -1,0 +1,65 @@
+# Change list for the ONE front (and engine): DRAFT, 12-28. Nobody builds before main says so
+Base: bench/after 3ecb5486b. Tree: la/s3/f10, branch front10. "Shown" says where; what ran only on the JVM is not shown on VS.
+Everything here is unbuilt: no launch has run with any of it, so there is no launch time for it.
+
+## Landing conditions
+L1. private-ord (PAIRLIST row 3) is in the pair this front ships with. Our front without it runs one file's function for another's, exit 0.
+L2. prefix-list-front only with a pair that has prefix-list-pair (PAIRLIST rows 10, 11). Otherwise leave it out of the build.
+L3. missing-file's check `located` stays before run-incremental, after launch-run and planned-run.
+L4. The definition of done and John's approval before anything lands (standing).
+
+## A. Written
+| # | change | commit or patch | red before | shown after | still to show on the built front |
+|---|---|---|---|---|---|
+| A1 | seat: beside parts replaced by one front part | e4372ec5d (a9bf) | a9bf's | a9bf's | seat step ends shortly after "compiling 9 Java classes"; g2x/seatbg/kill.sh |
+| A2 | seat names; vs.interop/register-class! in full in GenSeat | 368ed5d0c (a9bf) | a9bf's | a9bf's | a program that loads vs.interop |
+| A3 | rest argument of a fixed+rest function in the compiler's mode | 8e369f444 (a9bf) | RECORDS-UNPLACED, the whole program linked | split_rest_arm_test | that test on VS |
+| A4 | a stored definition says it is a macro | bef196c5c | an edited file's macro use, red on VS | rows written by VS's writer | the edit launch: usermanager.main, one line |
+| A5 | a closure two files share belongs to the file that sorts first; accepted when bytes are equal, refused when they differ | bef196c5c, 846f7f06d | RECORDS-REFUSED clo-3bb2a199b198ce01 after 94,654 ms | JVM; vs3, vs7, vs7c: REAL 0 | test/hosts/shared-closure-records |
+| A6 | a first launch compiles in up to three sessions | 846f7f06d | - | replay with VS's writer: vs3 193,337, vs7b 196,538, vs7c 204,788 ms (the bar 176,936 is NOT met); 0 real differences | usermanager; inst, ring, tiny with one session and not slower |
+| A7 | a refusal compiles only the refused session's files again | 902c40668 | everything again after 93 s | JVM | a real session killed (signal 9) on the built front: right page |
+| A8 | the last requests are sent while every session's stderr is read | keep2, uncommitted | JVM: hung, ended by the 60 s limit; VS: hung, ended by the 120 s limit | JVM: 0 of 15,934 files differ | session_pipes_test on VS (queued now) |
+| A9 | requires: at a fixpoint, in any form, whatever the load order | keep2, uncommitted | JVM: "requires it inside a try" | JVM: scut 7 of 7, cut_test 25 assertions | a replay: it changes usermanager's cut to 36 [48 31], not yet run with this arrangement |
+| A10 | the namespace of `(ns ^{…} x.y` | in 846f7f06d (form-ns-name) | JVM | JVM: ns_name_test | red on 3ecb5486b on VS (queued), test on VS |
+| A11 | plan/turned (callers whose form order turned round are compiled again) | already in 3ecb5486b, unchanged | - | - | stays in this front; comes out only with a pair that has il-late (PAIRLIST row 5) |
+| A12 | a required file that is not there is named, exit 75 | g2x/miss/missing-file.patch, not applied to f10 yet | main 75, ours exit 1 "unbound fn" | JVM 11 of 11 | run_missing_ns_test, driver test/hosts/missing-file |
+| A13 | prefix lists in vectors | g2x/pfx/prefix-list-front.patch, after A12; L2 | JVM 13 of 19 wrong | JVM 19 of 19, 15 of 15 | require_specs, served_macro_specs, run_missing_ns; scans written again |
+
+How many sessions: max 1, min(3, cores - 1, (free MB - 2,500) / 1,000). Memory the machine does not tell: one. Mac: vm_stat. No cut worth it (small program): one.
+
+## B. Ordered for this front, NOT written yet
+B1. VS's own files in the stream (order 1): types, templates and the root number per function in the layer, for own files and eve; the needs over the stream's own part with one request a text, `(ns)` and `(declare all)` before. Generic rule for the 449 of 705 files not served: open.
+B2. The embedder's folder is not compiled in (red own2, green own3; edits/embed-aot-dir.diff), and a missing library says so (NOT written). vs-aot carries the same path.
+B3. Launcher key: deps.edn first, then the environment names (edits/launchkey.py, launch-key.c: neither compiled nor run).
+B4. The stray statement in the launch's records: cause open (test queued now).
+B5. p.rec parsed once a session: main's "next small one", not in this build unless main says so.
+
+## C. Out, and why
+- C changes 7d7ab824c (one text per module, kept linker line): no gain shown. They are on branch parked-c now; front10 is 902c40668 plus what follows. Their own step: the launch's objects (47,642 ms in after-3) alone, before and after.
+- writer.py (front10-v2): 88,472 against 86,420 ms, not a clear drop.
+- workers.py (front10-v2): vs5 238,752 and vs6 208,429 ms, slower than vs3.
+- A kernel change to the tally: John's two-epoch rule.
+- path-free, moved-tree, identity-key-edge: not without main/John.
+
+## Build order, with the price of each step where a log has one
+| step | price measured | checked after it |
+|---|---|---|
+| 1. apply A12 (and A13 only with the pair); order.py; JVM tests | - | all green, git status clean |
+| 2. engine (vs-aot, vs-embed-native) | 21-23 s (step3-5 logs) | engine tests |
+| 3. seat builder (A1, A2: GenSeat.class, prebuilt/seat) | no price in my logs | a9bf's seat tests |
+| 4. front compiled | 541 s (front9b.log), 513 s (f34.log) | rc 0, no E row |
+| 5. front native | 141 s, 94 s (same logs) | it starts; keep .names beside it |
+| 6. scans by the front itself | 183,623-186,631 ms (step logs) | file present, new kind names if A13 |
+| 7. stream key and layer, library renamed to the key | not timed apart | layer files equal, 14 of 14 last time |
+| 8. tests of table A on VS | - | each by its own lines |
+| 9. tiny, ring, inst launches | last: tiny 15,101 / 57, ring 29,706 / 70, inst 128,581 / 394 ms | not slower, right answers |
+| 10. main's usermanager run, then the edit launch | last: 555,508 ms | pages and codes equal |
+Needs: 7,000 MB RAM for step 5, 1.5 GB of disk before each step.
+
+## What gets another id
+- Stream key: records.vs and served.vs are among its makers; the layer and prebuilt/session/<key>.so are renamed, and only when the layer files are equal.
+- Records key (3d888c1ce3ea2222): UNKNOWN whether it moves; to check before the build. If it does, a user's stored records are compiled again once.
+- The front's native key: every front build. B1 changes the layer's content itself: the library must then be built again (8,940 modules: 102 s in one round, lay.sh).
+
+## Open before this list is closed
+1. A8's VS test, then the commit. 2. A9's replay. 3. The number of our programs whose sessions are refused at all. 4. B1-B4: written, or taken off by main. 5. The bar: no version of A6 is under 176,936 ms yet.

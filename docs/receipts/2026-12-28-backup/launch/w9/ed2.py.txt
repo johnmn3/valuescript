@@ -1,0 +1,80 @@
+D='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/b/src/engine/emit-c/spike/modc/ModC.java'
+s=open(D,encoding='utf8').read()
+def r(a,b,c=1):
+    global s
+    assert s.count(a)==c,(s.count(a),a[:90]); s=s.replace(a,b)
+r('''     * depends on the record alone, so its native code is keyed by the record's content whatever program holds it. */
+    static final class Records {''','''     * depends on the record alone, so its native code is keyed by the record's content whatever program holds it.
+     *
+     * AN ARITY THE RECORD HAS NOT: where an entry invoke.d<k> is `unreachable` (a trap no `try` catches) THE LINK writes the
+     * arity error in a linked program (boot.vs $lk_rowfill); so does this: vs.core/rt-arity-throw with k, or a pack's count. */
+    static final class Records {''')
+r('''            if (via.isEmpty() || leaf.isEmpty()) return w;
+''','')
+r('''            int K = all.size();
+            if (K == 0) return w;
+''','''            Map<Integer, Integer> entry = new HashMap<>();   // a defined function that is invoke.d<k> -> k
+            for (int e = 0; e < m.exportSection().exportCount(); e++) {
+                var x = m.exportSection().getExport(e);
+                if (x.exportType() == ExternalType.FUNCTION && x.name().matches("invoke\\\\.d[0-3]")) entry.put(x.index() - nf, x.name().charAt(8) - '0');
+            }
+            boolean miss = false;
+            for (int f : entry.keySet())
+                for (Instruction x : m.codeSection().getFunctionBody(f).instructions()) miss |= x.opcode() == OpCode.UNREACHABLE;
+            int K = all.size(), A = K + (miss ? 1 : 0);   // the imports added: the calls by name, then the arity error
+            if (A == 0) return w;
+''')
+r('''                        o.u(c < nf ? c : c + K);
+                    } else continue;
+''','''                        o.u(c < nf ? c : c + A);
+                    } else if (x.opcode() == OpCode.UNREACHABLE && entry.containsKey(f)) {
+                        o.b(w, done, at);
+                        int d = entry.get(f);
+                        if (d == 1) o.b(PACKED); else { o.write(0x41); o.u(d); }
+                        o.write(0x10);
+                        o.u(nf + K);
+                        o.write(0x0f);
+                        done = at + 1;
+                        continue;
+                    } else continue;
+''')
+r('''        static byte[] byName(byte[] w) {''','''        /** the count of a call through invoke.d1: a pack's ('pak ' at its first word, its count at +16), else 1 */
+        private static final byte[] PACKED = {0x20, 2, 0x41, (byte) 0x80, (byte) 0x80, 4, 0x49, 0x04, 0x7f, 0x41, 1, 0x05, 0x20, 2, 0x28, 2, 0, 0x41, (byte) 0xf0,
+                (byte) 0xc2, (byte) 0xad, (byte) 0x83, 2, 0x46, 0x04, 0x7f, 0x20, 2, 0x28, 2, 16, 0x05, 0x41, 1, 0x0b, 0x0b};
+
+        static byte[] byName(byte[] w) {''')
+r('''            for (Site s : all) {
+                if (type.containsKey(s.n)) continue;
+                type.put(s.n, nt + type.size());
+                types.write(0x60);
+                types.u(s.n);
+                for (int k = 0; k < s.n; k++) types.write(0x7f);
+''','''            for (int k = 0; k < A; k++) {
+                int params = k < K ? all.get(k).n : 1;
+                if (type.containsKey(params)) continue;
+                type.put(params, nt + type.size());
+                types.write(0x60);
+                types.u(params);
+                for (int p = 0; p < params; p++) types.write(0x7f);
+''')
+r('''                        o.u(ni + K).b(w, importsAt, to[2]);
+                        for (Site s : all) { o.u(1).write('s'); o.s(s.text).write(0); o.u(type.get(s.n)); }
+''','''                        o.u(ni + A).b(w, importsAt, to[2]);
+                        for (Site s : all) { o.u(1).write('s'); o.s(s.text).write(0); o.u(type.get(s.n)); }
+                        if (miss) { o.u(1).write('c'); o.s("vs.core/rt-arity-throw".getBytes(StandardCharsets.UTF_8)).write(0); o.u(type.get(1)); }
+''')
+r('o.u(kind == 0 && x >= nf ? x + K : x);','o.u(kind == 0 && x >= nf ? x + A : x);')
+r('o.u(nf + K + n + k);','o.u(nf + A + n + k);')
+r('o.u(x >= nf ? x + K : x); break;','o.u(x >= nf ? x + A : x); break;')
+r('private record Site(int n, int leaf, int via, byte[] text) { }','''private static final class Site {
+            final int n, leaf, via;
+            final byte[] text;
+            Site(int n, int leaf, int via, byte[] text) { this.n = n; this.leaf = leaf; this.via = via; this.text = text; }
+        }''')
+r('byName(','bound(',2+0*1) if s.count('byName(')==2 else r('byName(','bound(',s.count('byName('))
+r('(" + sites + " with calls by name)','(" + sites + " bound)')
+open(D,'w',encoding='utf8').write(s)
+s=open(D,encoding='utf8').read()
+r('|^#define (\\\\w+)", java.util.regex.Pattern.MULTILINE);','|^#define (\\\\w+)|\\\\b([A-Z]+|vsmod_describe)(?:\\\\[\\\\] = |\\\\(void\\\\))", java.util.regex.Pattern.MULTILINE);')
+r('while (d.find()) mine.add(d.group(1) != null ? d.group(1) : d.group(2));','while (d.find()) mine.add(d.group(1) != null ? d.group(1) : d.group(2) != null ? d.group(2) : d.group(3));')
+open(D,'w',encoding='utf8').write(s)

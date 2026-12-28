@@ -1,0 +1,4 @@
+# lt.sh <label> <stop> <in> <depth> <functions>
+cd /dev/shm/g2x/ses; B=/tmp/claude-0/s/034846819771/scratchpad/bench; H=$PWD/home; w=$H/w; rm -rf home; mkdir -p $w $H/.cache/vs/aot sn; D=$(ls -d $B/runs/after-3/kept/run-records/*/*/dumped)
+(cd $D && ls | grep -v '^m[0-9]*\.wasm$\|^d[0-9]*\.rec$\|^p\.rec$\|^harvest' | while read -r f; do cp -p "$f" $w/; done); cp -a /dev/shm/rx/um3/aot/. $H/.cache/vs/aot/
+PYTHONPATH=$(lldb -P) python3 lt.py "$@"; rm -rf home

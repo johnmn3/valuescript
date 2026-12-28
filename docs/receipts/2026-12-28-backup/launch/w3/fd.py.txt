@@ -1,0 +1,10 @@
+W='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w3/'
+s=open(W+'b/src/vs/main/run.vs',encoding='utf8').read()
+i=s.index('(defn found-dirs'); j=s.index('\n(defn- launch-put!',i)
+t=open(W+'b/test/vs/launch_dirs_test.vs').read(); t=t[t.index('(def dir'):]
+open(W+'fd.clj','w').write('''(ns fs) (require '[clojure.java.io :as io])
+(defn dirname [p] (let [i (.lastIndexOf ^String p "/")] (cond (neg? i) "." (zero? i) "/" :else (subs p 0 i))))
+(defn directory? [p] (.isDirectory (io/file p))) (defn mkdirs [p] (.mkdirs (io/file p)))
+(defn rm-rf [p] (when (.exists (io/file p)) (doseq [f (reverse (file-seq (io/file p)))] (.delete f))))
+(ns run (:require [clojure.string :as str]))
+'''+s[i:j]+'\n(ns tt (:require [clojure.test :refer [deftest is run-tests]]))\n'+t+'\n(run-tests)\n')

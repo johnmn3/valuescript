@@ -1,0 +1,43 @@
+import re,subprocess,os,sys
+from collections import Counter
+V='/home/user/valuescript/'
+fs=subprocess.run(['git','ls-files','*.vs'],cwd=V,capture_output=True,text=True).stdout.split()
+def nsf(t):
+    m=re.search(r'^\(ns\s',t,re.M)
+    if not m: return '',''
+    d=0;o='';k=m.start()
+    while k<len(t):
+        c=t[k]
+        if c=='"':
+            k+=1
+            while t[k]!='"': k+=2 if t[k]=='\\' else 1
+            k+=1; continue
+        if c==';':
+            while k<len(t) and t[k]!='\n': k+=1
+            continue
+        o+=c
+        if c in '([{': d+=1
+        if c in ')]}':
+            d-=1
+            if d==0: break
+        k+=1
+    m=re.match(r'\(ns\s+(?:\^\S+\s+)*([^\s()]+)',o); return (m[1] if m else ''),o
+info={}
+for f in fs:
+    n,o=nsf(open(V+f,errors='replace').read()); info[f]=(n,bool(re.search(r':vs/lang\s+true',o)))
+if __name__=='__main__':
+    for pre in ('toolchain/','src/vs/toolchain/','bazel/','src/vs/main/','src/engine/'):
+        g=[f for f in info if f.startswith(pre)]; u=[f for f in g if not info[f][1]]
+        r=[f for f in u if not re.search('fixtures|examples',f)]
+        print(pre,'files',len(g),'marked',len(g)-len(u),'unmarked',len(u),'of them no fixture/example:',len(r),r)
+    cnt=Counter()
+    for l in open(V+'src/vs/kernel/wasm/valuescript.names',errors='replace'):
+        m=re.search(r'([a-z][\w.-]*)/',l)
+        if m: cnt[m[1]]+=1
+    ns={info[f][0]:f for f in info if f.startswith('src/vs/')}
+    img=sorted(ns[n] for n in cnt if n in ns)
+    line=[l for l in open(V+'scripts/check-artifact-freshness') if l.startswith('CORPUS=')][0]; C=sorted(re.findall(r'\$\{P\}(\S+?\.vs)',line))
+    print('image files by names:',len(img),'corpus list:',len(C),'same:',img==C,set(img)^set(C)); print('image names of no src/vs file:',{k:v for k,v in cnt.items() if k not in ns and v>9})
+    mk=[f for f in info if f.startswith('src/vs/') and info[f][1]]
+    print('marked under src/vs',len(mk),'not in image:',Counter(os.path.dirname(f) for f in mk if f not in img), len([f for f in mk if f not in img]))
+    print('marked in all',sum(1 for f in info if info[f][1]))

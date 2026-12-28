@@ -1,0 +1,17 @@
+;; which files a file is said to need: a require, a namespace with metadata, a name written whole with no require
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")
+(require '[vs.main.plan] '[clojure.string :as str])
+(doseq [k '[append-file rm-rf copy-file dirname size unlink mkdirs rename append list-names basename exists?]] (when-not (ns-resolve 'vs.main.fs k) (intern 'vs.main.fs k (fn [& _] nil))))
+(intern 'vs.main.seat 'free-mb (fn [_] 9000)) (create-ns 'vs.main.java) (intern 'vs.main.java 'java-builtin (fn [_] []))
+(shim/load-vs "/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/src/vs/main/cut.vs")
+(stub 'vs.main.build {'embedder-argv (fn [_] []) 'ovf-words (fn [_] []) 'err! (fn [_ t] (println t))})
+(stub 'vs.host {'proc-open nil 'net-read-request nil 'request! nil 'await! nil 'await-any! nil 'value-of nil 'net-write nil 'net-close nil 'proc-wait nil 'proc-kill nil 'proc-run (fn [_ _] {:exit 0 :out "4\n"})})
+(create-ns 'cutx) (shim/load-vs "/dev/shm/rx/rep/cutx.vs")
+(defn u [l n & fs] {:logical l :ns n :forms (vec fs)}) (def pad (apply str (repeat 60000 "x")))
+(defn t [what app want] (let [c (@#'cutx/session-cut {} [(u "base" "lib.base" "(ns lib.base)" (str "(def b \"" pad "\")")) (u "one" "lib.one" "(ns lib.one)" (str "(def o \"" pad pad pad "\")")) (u "two" "lib.two" "(ns lib.two)" (str "(def o \"" pad pad pad "\")")) app (u "m" "user" "(println 1)")])
+                              s (first (filter (fn [s] (some #{"app"} s)) (cons (:first c) (:others c))))]
+                          (println (if (= want (boolean (some #{"base"} s))) "ok  " "FAIL") what "| cut" (dissoc c :length))))
+(defn app [& fs] (apply u "app" "my.app" (concat fs [(str "(def a \"" pad "\")")])))
+(println "n" (vs.main.cut/cores 4 vs.main.fs/read-text) (vs.main.seat/free-mb nil) (vs.main.cut/sessions 4 9000))
+(try (println (vs.main.cut/cut 3 ["a" "b" "c" "d" "m"] {"d" ["a"]} (fn [_] []) {"a" 60000 "b" 180000 "c" 180000 "d" 60000 "m" 10} 30000)) (catch Throwable e (println e)))
+(shutdown-agents)

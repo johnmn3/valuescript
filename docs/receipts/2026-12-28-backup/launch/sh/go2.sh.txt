@@ -1,0 +1,4 @@
+source /home/user/k6logs/env; S=/tmp/claude-0/s/034846819771/scratchpad/la/s3/sh; rm -rf $S/q; mkdir -p $S/q/r2/lx $S/q/r3/lx; cd $S/q; cp ../p/m.vs .
+echo '(ns lx.a) (defn w [] "version 2")' > r2/lx/a.vs; echo '(ns lx.a) (defn w [] "version 3")' > r3/lx/a.vs; echo '{:paths ["r2"]}' > deps.edn
+run(){ s=$(date +%s.%N); PRIO=2 /home/user/k6logs/share timeout 600 /home/user/valuescript/bin/vs run m.vs > ../o.$1 2>&1; rc=$?; tail -1 ../o.$1 | cut -c1-300; echo "$1 rc $rc $(echo "$(date +%s.%N)-$s"|bc) s"; }
+run v2; run v2again; echo '{:paths ["r3"]}' > deps.edn; run v3; export VS_RUN_LAUNCH=0; run v3-decided

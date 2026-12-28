@@ -1,0 +1,16 @@
+f='new/src/vs/cohost/sister.vs'; s=open(f).read()
+a='''(defn invoke "`(.m obj args…)` of a seat object" [obj m args] (call! ["M" (str "h" (:vs-sister obj)) m] args))'''
+assert s.count(a)==1
+s=s.replace(a,'''(defn- not-of-java
+  "what a method of a served class is told of `obj`, which Java did not make: (proxy [C] …) is a reify of C's name, with the
+   methods it writes and none of C's"
+  [obj m]
+  (let [c (i/class-name-of obj)]
+    (i/throwable "java.lang.UnsupportedOperationException"
+                 (str "." m " is a method of the Java class " (str/join ", " (or (seq (:interfaces (i/class-info c))) ["the proxy names"]))
+                      ", and " c " is a proxy (or reify) of it made in VS: VS does not make subclasses of Java classes yet, so it"
+                      " has only the methods it writes itself"))))
+(defn invoke "`(.m obj args…)` of a seat object" [obj m args]
+  (when-not (:vs-sister obj) (throw (not-of-java obj m)))
+  (call! ["M" (str "h" (:vs-sister obj)) m] args))''')
+open(f,'w').write(s)

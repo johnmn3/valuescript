@@ -1,0 +1,6 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/load.clj")
+(require 'clojure.test)
+(shim/load-vs (str D "new/test/vs/require_specs_test.vs")) (println (dissoc (clojure.test/run-tests 'require-specs-test) :type))
+;; the pair's test asks Clojure itself
+(load-string (slurp (str D "new/test/vs/ns_prefix_list_test.vs"))) (println "on Clojure's own ns:" (dissoc (clojure.test/run-tests 'ns-prefix-list-test) :type))
+(shutdown-agents)

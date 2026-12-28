@@ -1,0 +1,8 @@
+import sys
+n=int(sys.argv[1]); d=open('/dev/shm/rx/rep/in','rb').read(); i=0; o=[]; L=[]
+while i<len(d):
+    j=d.index(b'\n',i); op,r,k=d[i:j].split(); k=int(k); L.append((op,k,d[i:j+1+k])); i=j+1+k
+S=b''.join(x[2] for x in L[:n]); r=n+1
+last=[x for x in L if x[0] in(b'emit',b'dump')]
+S+=b'emit %d 0\n'%r+b'dump %d 0\n'%(r+1) if last[0][2]==b'emit 313 0\n' else (print(last) or b'')
+open(sys.argv[2],'wb').write(S); print(n,len(S))

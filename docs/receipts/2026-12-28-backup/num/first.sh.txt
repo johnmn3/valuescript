@@ -1,0 +1,3 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num
+( source /home/user/k6logs/env; cd $N/ov; VS_CLJ_ROOTS=$N/X /home/user/valuescript/bin/vs run ov.vs > ov.out 2>&1; tail -3 ov.out )
+printf 'build_keys_test.vs\nbuild_jar_test.vs\ntoolchain_linktools_test.vs\n' > $N/l0; bash $N/t.sh A def l0 $N/l0

@@ -1,0 +1,4 @@
+# the library stream of usermanager with VS's 48 files, from a copy of the launch agent's record layer; writes only /dev/shm/g2x/c
+A=/tmp/claude-0/s/034846819771/scratchpad/la; C=/dev/shm/g2x/c; J=/root/.m2/repository/org/clojure; unset JAVA_TOOL_OPTIONS
+cat /root/.cache/vs-hosts/eve-stream/jp-885cab6360f400554baff076/srcs $A/rd/list > $C/new.srcs
+unshare -mn bash -c "mount -t overlay overlay -o lowerdir=/home/user/valuescript,upperdir=$C/up,workdir=$C/wk /home/user/valuescript && cd $A/mk/jv && timeout 280 java -Xss64m -Xmx4g -cp .:$J/clojure/1.12.1/clojure-1.12.1.jar:$J/spec.alpha/0.5.238/spec.alpha-0.5.238.jar:$J/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar clojure.main $A/rd/stream.clj $C/new.srcs $C/s-new" > $C/s-new.out 2> $C/s-new.err; echo "rc $?"; tail -4 $C/s-new.out; grep -v Picked $C/s-new.err | tail -3; ls -la $C/s-new/eve.vsrb

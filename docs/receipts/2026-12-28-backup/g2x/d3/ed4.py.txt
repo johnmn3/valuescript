@@ -1,0 +1,26 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/ed3.py').read())
+ed2(M+'compose.vs',[('''(defn surface-refers?
+  "Does the surface refer one of `words` into the file `p`."
+  [ctx p words]
+  (boolean (when-let [s (own-surface ctx p)]
+             (let [names (set (core-surface-names ctx))]
+               (some (fn [w] (and (contains? names w) ((:keep? s) w))) words)))))''','''(defn surface-adds
+  "What the surface's clause adds to the file `p` for a scan of Java spellings -> {:ns? it is an (ns user …) form of its own,
+   :refers? it refers one of `words`}, nil for a file it leaves as it is."
+  [ctx p words]
+  (when-let [s (own-surface ctx p)]
+    (let [names (set (core-surface-names ctx))]
+      {:ns? (nil? (:span s)) :refers? (boolean (some (fn [w] (and (contains? names w) ((:keep? s) w))) words))})))'''),
+('surface-refers?)."','surface-adds)."')])
+ed2(M+'java.vs',[('''those of its own text (own-scan), then `K` for the interop words
+   the default core's surface refers into it (java-roots asks only whether there is one)."
+  [ctx file]
+  (let [r (own-scan ctx file)]
+    (if (c/surface-refers? ctx file interop-words) (conj r "K surface") r)))''','''those of its own text (own-scan), and those of the default
+   core's clause: `N` where the clause is an ns form of its own, `K` for the interop words it refers (java-roots asks only
+   whether there is one)."
+  [ctx file]
+  (let [r (own-scan ctx file)
+        {:keys [ns? refers?]} (c/surface-adds ctx file interop-words)
+        r (if ns? (into ["N"] r) r)]
+    (if refers? (conj r "K surface") r)))''')])

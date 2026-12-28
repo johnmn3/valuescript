@@ -1,0 +1,2 @@
+s=$1; shift; exec python3 -I -c "
+import sys;sys.path.insert(0,'.');sys.argv=['$s']+sys.argv[1:];exec(open('$s').read())" "$@"

@@ -1,0 +1,23 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/toolchain/records.vs'; s=open(p,encoding='latin1').read()
+def e(x): return x.encode('utf8').decode('latin1')
+def r(a,b):
+    global s
+    a=e(a); b=e(b); assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r('''(late-add! dr [cur [i] nil (when (and load? (= dr rid)) (:form r))])''','''(late-add! dr [cur [i] nil (when load? (:form r))])''')
+r('''   name in the same form only: each form of a file has its own records.''','''   name in the same form only, a body emitted in a later request too (it carries the number of the form that defined it): each
+   form of a file has its own records.''')
+r('''   combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none"
+''','''   combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none; and the
+   28 functions camel-snake-kebab.core's `(defconversion …)`s define were records of the `(declare …)` before them: a
+   defconversion edited, no caller of what it defines was known to be"
+''')
+r('''              many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
+''','''              many (reduce (fn [m [_ v]] (assoc m (first v) (inc (get m (first v) 0)))) {} at)
+              ;; a late body has no span of its own, and its form all the same: named-twice! asks which of a name's units is the last
+              _ (when used
+                  (doseq [u us]
+                    (let [m @u z (when (and (= (:seq m) 1000000) (:name m) (not (:held m)) (not (clo? (:name m)))) (get by-root (:form (nth recs (:r0 m)))))
+                          j (when z (form-holding spans (nth z 2) (nth z 3)))]
+                      (when j (swap! u assoc :j j :nsn nsn)))))
+''')
+b=s.encode('latin1'); open(p,'wb').write(b)

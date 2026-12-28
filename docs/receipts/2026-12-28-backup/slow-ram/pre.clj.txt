@@ -1,0 +1,5 @@
+(create-ns 'vs.core)
+(doseq [[k v] {'byte-count (fn [x] (if (instance? CharSequence x) (.length ^CharSequence x) (count x))) 'byte-subs (fn ([s a] (subs (str s) a)) ([s a b] (subs (str s) a b)))
+               'byte-index-of (fn ([s x] (clojure.string/index-of (str s) (str x))) ([s x f] (clojure.string/index-of (str s) (str x) f)))
+               'byte-last-index-of (fn ([s x] (clojure.string/last-index-of (str s) (str x))) ([s x f] (clojure.string/last-index-of (str s) (str x) f)))
+               'rt-byte (fn [b] (str (char b)))}] (intern 'vs.core k v))

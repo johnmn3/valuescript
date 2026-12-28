@@ -1,0 +1,29 @@
+"""instructions of one lookup and one assoc by a vector key (instaparse's [index parser]), and by a rest list. argv: pr.wasm"""
+import sys, wasmtime as w
+OC=w.Config; OS=w.Store
+def C(*a,**k): c=OC(*a,**k); c.consume_fuel=True; return c
+def ST(*a,**k): s=OS(*a,**k); s.set_fuel(2**60); return s
+w.Config=C; w.Store=ST
+src=open("/dev/shm/g2x/me/rest.py").read().split("for f,k in ((memo")[0]; exec(src)
+def go(name,mk,n=300):
+    S,D,K,pr=w0(); at=D.atom(); D.swap(at,lambda o: pr("rt-map0")()); st0=S.t[0].store
+    put=[]; 
+    for i in range(n):
+        K["tally_scope_open"](); k=mk(S,K,pr,i); f0=st0.get_fuel(); D.swap(at,lambda o: pr("rt-passoc")(o,k,S.box(i))); put.append(f0-st0.get_fuel()); K["tally_scope_close"](2,0)
+    m=D.peek(at); hit=0; miss=0; ok=0
+    for i in range(n):
+        K["tally_scope_open"](); k=mk(S,K,pr,i); q=mk(S,K,pr,i+n); f0=st0.get_fuel(); r=has(S,pr,m,k); f1=st0.get_fuel(); has(S,pr,m,q); f2=st0.get_fuel(); hit+=f0-f1; miss+=f1-f2; ok+=(r==i); K["tally_scope_close"](2,0)
+    print("%-28s put %7d  found %7d  not there %7d  right %d/%d"%(name,sum(put[n//2:])//(n-n//2),hit//n,miss//n,ok,n),flush=True)
+go("[i i+1], two numbers",lambda S,K,pr,i: vec(S,pr,i,i+1))
+go("[i [1 2]], one nested",lambda S,K,pr,i: pr("rt-vec-lit/2")(S.box(i),vec(S,pr,1,2)))
+go("rest list (i i+1)",lambda S,K,pr,i: view(S,pr,i,i+1))
+go("a number",lambda S,K,pr,i: S.box(70000+i))
+def text(S,K,pr,i):
+    t=("key-%d"%i).encode(); b=K["alloc_block"](4)
+    for j in range(0,64,4): st(S,b+j,0)
+    st(S,b,-1684234958); st(S,b+4,int.from_bytes((-7523094288207667918).to_bytes(8,"little",signed=True)[4:],"little",signed=True)); 
+    for j,v in ((8,-1431655766),(12,-1431655766)): st(S,b+j,v)
+    st(S,b+16,len(t)); t=t.ljust(12,b"\0")
+    for j in (0,4,8): st(S,b+24+j,int.from_bytes(t[j:j+4],"little",signed=True))
+    return b
+go("a text",text)

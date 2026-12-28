@@ -1,0 +1,30 @@
+# epr2.sh: the refused session of epr.sh's first edit again, as it was (old) and with the standing file's names given first (new)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N; cd /dev/shm/epr2
+python3 -I - <<'P'
+import re
+w='/dev/shm/epr2/w/'; f='lib%dev%shm%epr%lib%shop%face.vs'
+D=open('/dev/shm/epr2/util.deps','rb').read().split(b'\n')
+names=[]
+for l in D:
+    if l.startswith(b'N\t'):
+        n=l.split(b'\t')[5].decode('latin1'); i=n.find('shop.util/')
+        if i>=0:
+            x=n[i+10:]
+            if not x.startswith('__form') and re.fullmatch(r"[A-Za-z*+!_?<>=&%$|.'-][A-Za-z0-9*+!_?<>=&%$|.'#-]*",x) and x not in names: names.append(x)
+names=['^:dynamic '+x if x=='*open*' else x for x in names]
+print(names)
+for m in ('old','new'):
+    o=b''; k=[0]
+    def r(op,b):
+        global o
+        k[0]+=1; b=b.encode(); o+=('%s %d %d\n'%(op,k[0],len(b))).encode()+b
+    r('inst','eve.vsrb'); r('inst','types.vsrb')
+    if m=='new': r('eval','(ns shop.util)'); r('eval','(declare '+' '.join(names)+')')
+    r('inst','unit-0.vsrb'); r('inst','bundle-fresh-f564f6b024a21497.vsrb')
+    r('eval','(ns shop.face (:require [shop.util :refer :all]))'); r('load',f); r('emit',''); r('dump','')
+    open('/dev/shm/epr2/in.'+m,'wb').write(o)
+P
+for m in new; do rm -rf r; cp -r w r; unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache /root/.cache || exit 9
+export VS_AOT_DIR=$N/w9/T2/src/engine/aot VS_AOT=$N/w9/T2/src/engine/aot/out/vs-aot VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar VS_TYPES=0
+timeout 200 $N/w9/T2/src/engine/aot/out/vs-embed-native --engine $VS_AOT --exec-load abi --dir /dev/shm/epr2/r::/ $N/all/img/byform4.wasm session lazy macros library session.vs < in.'$m' 2> err.'$m' > out.'$m; echo "$m rc $?"; grep -a '^[EDI] ' out.$m | cut -c1-160 | tail -12; rm -f r/m*.wasm; rm -rf r.$m; mv r r.$m; done; echo EPR2-END

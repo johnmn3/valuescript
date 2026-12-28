@@ -1,0 +1,12 @@
+# pre.sh <tag>: usermanager's launch with the stored records of 12-25 and meanings beside them, sampled, stopped when the harvest session starts. Real cache only read.
+source /home/user/k6logs/env; T=$1; export N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export O=$N/run-$T; [ -e $O ] && exit 1; mkdir -p $O/{u,w,um,tmp,boots}; cp -a /home/user/um/. $O/um/; rm -f $O/um/usermanager_db $N/fp/out.*
+exec unshare -m bash -c '
+mount --make-rprivate / ; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$O/u,workdir=$O/w /root/.cache || exit 9; mount --bind $O/um /home/user/um || exit 9
+mkdir -p /root/.cache/vs-hosts/vs-embed-native-mesh; mount --bind $O/boots /root/.cache/vs-hosts/vs-embed-native-mesh || exit 9
+D="/root/.cache/vs/run-records/4dd5d5e6b00136ab/%home%user%um%um_run.vs"; rm -rf "$D"/linked-* /root/.cache/vs/run-launch/*; cp /tmp/claude-0/s/034846819771/scratchpad/inc/meanings "$D"/meanings
+export VS_TYPES=0 VS_CLJ_ROOTS="$(cat /home/user/um-deps/roots-k6.txt)" PORT=8093 TMPDIR=$O/tmp; R=/home/user/valuescript; cd /home/user/um; echo "load $(cut -d" " -f1-3 /proc/loadavg)"; s=$(date +%s%N); el(){ echo "$(( ($(date +%s%N)-s)/1000000 )) ms"; }
+LD_PRELOAD=$PRE setsid timeout 110 $R/src/engine/aot/out/vs-aot --host --inherit-env --env VSROOT=$R --env PWD=$PWD --env VS_FRONT=$R/src/vs/main/front.wasm --dir /::/ $R/src/vs/main/front.wasm run um_run.vs > $O/log 2>&1 < /dev/null & P=$!; B=0
+while kill -0 $P 2>/dev/null; do [ $B = 0 ] && [ -e "$D/work" ] && { B=1; echo "work dir (bundle starts) at $(el)"; }; [ $B = 1 ] && [ -e "$D/work/bundle.vsrb" ] && { B=2; echo "bundle file at $(el)"; }
+ps -o args= -g $P | grep -q "[v]s-embed-native --exec-load" && { echo "session starts at $(el)"; break; }; sleep 0.05; done
+for p in $(ps -o pid= -g $P); do tr "\0" " " < /proc/$p/cmdline | grep -q "VS_FRONT=.* run " && { grep -a "^[0-9]" /proc/$p/stat | cut -d" " -f14,15; kill -USR2 $p; }; done; sleep 3; kill -9 -- -$P 2>/dev/null; echo "records $(find "$D/records" -name record | wc -l)"
+'

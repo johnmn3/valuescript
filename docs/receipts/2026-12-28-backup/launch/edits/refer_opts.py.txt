@@ -1,0 +1,107 @@
+# :exclude / :rename / a list of names wherever a form refers a namespace; run on fresh copies in corpus/w (analyzer_scope.vs with refer-order.patch in). latin1 throughout
+W='/tmp/claude-0/s/034846819771/scratchpad/la/s3/edits/corpus/w/'
+def ed(f,rs):
+    t=open(W+f,encoding='latin1').read()
+    for a,b in rs:
+        a=a.encode('utf8').decode('latin1'); b=b.encode('utf8').decode('latin1')
+        assert t.count(a)==1,(f,t.count(a),a[:90]); t=t.replace(a,b)
+    open(W+f,'w',encoding='latin1').write(t)
+ed('analyzer_scope.vs',[
+('(defn collect-refers [l rv]','(defn names-form? [v] (or (form-vector? v) (form-list? v)))   ;; [f g] and (f g) name the same: Clojure takes any seq\n(defn collect-refers [l rv]'),
+('(defn nsc-refer-ns! [ctx nm only exclude]\n','''(defn renamed
+  "the name a refer gives d: its other name in the map form `rename` ({f af}; nil for none), else d"
+  [rename d]
+  (if (and (not (nil? rename)) (form-map? rename))
+    (let [n (scope-form-count rename)]
+      (loop [i 0]
+        (if (< i n)
+          (if (= (sym-or-str (form-nth rename i)) d) (sym-or-str (form-nth rename (+ i 1))) (recur (+ i 2)))
+          d)))
+    d))
+(defn nsc-refer-ns! [ctx nm only exclude rename]
+'''),
+(''';; 0 for none): Clojure's `refer` with its :only / :exclude filters
+''',''';; 0 for none), under its other name where the map form `rename` has one: Clojure's `refer` with its :only / :exclude /
+;; :rename filters. MEASURED before (2026-12-27, against Clojure 1.12.1): `(:require [b :refer :all :exclude [f]])` referred
+;; b's f in place of an earlier a's, a wrong answer without a word; `:rename {f af}` was not read: "Unable to resolve
+;; symbol: af"
+'''),
+('(nsc-add-refer! ctx d (str nm "/" d))','(nsc-add-refer! ctx (renamed rename d) (str nm "/" d))'),
+(''';; a vector of names as a LIST-form of their strings (collect-refers), 0 when v is no vector
+(defn name-list [v] (if (form-vector? v) (collect-refers 0 v) 0))
+''',''';; a vector or list of names as a LIST-form of their strings (collect-refers), 0 when v is neither
+(defn name-list [v] (if (names-form? v) (collect-refers 0 v) 0))
+;; the names a lib spec's :refer names, without its :exclude, under its :rename's names (register-refers' check for each)
+(defn refer-names! [ctx ns refers spec]
+  (let [ex (name-list (spec-opt spec "exclude"))
+        rn (spec-opt spec "rename")]
+    (if (and (= 0 ex) (nil? rn))
+      (register-refers ctx ns refers)
+      (let [n (if (= 0 refers) 0 (frame-count refers))
+            tgt (nsc-registered ns)]
+        (loop [k 0]
+          (when (< k n)
+            (let [d (frame-slot-string refers k)]
+              (when (not (-strlist-has? ex d))
+                (if (and (not (nil? tgt)) (nsc-private? tgt d))
+                  (sc-throw! (str d " does not exist"))
+                  (nsc-add-refer! ctx (renamed rn d) (str ns "/" d)))))
+            (recur (+ k 1))))))))
+'''),
+('                        (register-refers ctx ns refers)\n                        ;; `:refer :all`','                        (refer-names! ctx ns refers spec)\n                        ;; `:refer :all`'),
+('(nsc-refer-ns! ctx ns 0 0))))','(nsc-refer-ns! ctx ns 0 (name-list (spec-opt spec "exclude")) (spec-opt spec "rename")))))'),
+('(if (form-vector? rv) (collect-refers refers rv) refers)))','(if (names-form? rv) (collect-refers refers rv) refers)))'),
+('(nsc-refer-ns! ctx (ns-qual-name spec) 0 0)','(nsc-refer-ns! ctx (ns-qual-name spec) 0 0 nil)'),
+('(name-list (spec-opt spec "only")) (name-list (spec-opt spec "exclude")))','(name-list (spec-opt spec "only")) (name-list (spec-opt spec "exclude")) (spec-opt spec "rename"))'),
+('nsc-import-get nsc-new spec-opt','nsc-import-get nsc-new spec-opt refer-names! name-list renamed nsc-add-refer! -strlist-has?'),
+])
+ed('analyzer.vs',[
+('''(defn ns-names-text [v]
+  (if (form-vector? v)
+''','''(defn ns-names-text [v]
+  (if (or (form-vector? v) (form-list? v) (form-map? v))
+'''),
+('      (make-list (accumulator-5 (vs.reader-host/sym "prog-h-use!" "vs.core") cur tgt\n','      (make-list (accumulator-6 (vs.reader-host/sym "prog-h-use!" "vs.core") cur tgt\n'),
+('(if (form-vector? spec) (ns-names-text (vs.analyzer-scope/spec-opt spec "exclude")) ""))))))','(if (form-vector? spec) (ns-names-text (vs.analyzer-scope/spec-opt spec "exclude")) "")\n                                (if (form-vector? spec) (ns-names-text (vs.analyzer-scope/spec-opt spec "rename")) ""))))))'),
+('''                            (if spec (vs.analyzer-scope/name-list (vs.analyzer-scope/spec-opt spec "exclude")) 0))
+                        all? (vs.analyzer-scope/nsc-refer-ns! ns nm 0 0)
+                        spec (vs.analyzer-scope/register-refers ns nm names)
+''','''                            (if spec (vs.analyzer-scope/name-list (vs.analyzer-scope/spec-opt spec "exclude")) 0)
+                            (if spec (vs.analyzer-scope/spec-opt spec "rename") nil))
+                        all? (vs.analyzer-scope/nsc-refer-ns! ns nm 0 (vs.analyzer-scope/name-list (vs.analyzer-scope/spec-opt spec "exclude"))
+                               (vs.analyzer-scope/spec-opt spec "rename"))
+                        spec (vs.analyzer-scope/refer-names! ns nm names spec)
+'''),
+(''';; - (refer 'lib :only '[n …] :exclude '[n …]): lib's publics, filtered (`:rename` is not read: Clojure's renames);
+''',''';; - (refer 'lib :only '[n …] :exclude '[n …] :rename '{n m …}): lib's publics, filtered and renamed;
+'''),
+('(loop [i 2 only 0 excl 0]\n','(loop [i 2 only 0 excl 0 rnm nil]\n'),
+('(vs.analyzer-scope/nsc-refer-ns! ns nm only excl)','(vs.analyzer-scope/nsc-refer-ns! ns nm only excl rnm)'),
+('(if (= kn "exclude") (vs.analyzer-scope/name-list v) excl))))))))','(if (= kn "exclude") (vs.analyzer-scope/name-list v) excl)\n                           (if (= kn "rename") v rnm))))))))'),
+])
+ed('core.vs',[
+(''';; order, so the first use of a name wins, as Clojure's :use order reads.
+(defn prog-h-use! [cur target onlys excludes]
+''',''';; order, so the first use of a name wins, as Clojure's :use order reads. renames ("n m …"): n is referred as m.
+(defn prog-h-use! [cur target onlys excludes renames]
+'''),
+('''        xn (rt-vcount xs)
+        in-text?''','''        xn (rt-vcount xs)
+        rs (rt-cs-split renames " " 0)
+        rn (rt-vcount rs)
+        as (fn [k] (loop [i 0] (if (< (inc i) rn) (if (= (rt-seqat rs 1 i) k) (rt-seqat rs 1 (inc i)) (recur (+ i 2))) k)))
+        in-text?'''),
+('''                  k (rt-seqat e 1 0)
+                  ks (prog--name--1 k)]
+              (recur (+ i 1)
+                     (if (and (keep? ks) (not (prog--contains?--2 rf k)))''','''                  k0 (rt-seqat e 1 0)
+                  ks (prog--name--1 k0)
+                  ka (as ks)
+                  k (if (= ka ks) k0 (rt-mksym2 (rt-nil) ka))]
+              (recur (+ i 1)
+                     (if (and (keep? ks) (not (prog--contains?--2 rf k)))'''),
+])
+ed('rsession.vs',[
+('(vs.core/prog-h-use! nm tn (names :only) (names :exclude))','(vs.core/prog-h-use! nm tn (names :only) (names :exclude) (str/join " " (mapcat (fn [[a b]] [(str a) (str b)]) (:rename opts))))'),
+])
+print('ok')

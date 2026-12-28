@@ -1,0 +1,65 @@
+import json,re,sys,os,heapq
+sp=json.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/par/split.json'))
+F={};cur=None
+for l in open('need.txt',encoding='latin1'):
+    p=l.split()
+    if p[:1]==['FILE']: cur=p[2]; F[cur]=dict(i=int(p[1]),run={},fact={},clo={})
+    elif p and p[0] in('run','fact','clo') and cur: F[cur][p[0]][int(p[1])]=set(map(int,p[2:]))
+# code bytes and records a file, from the stored records
+W='/tmp/claude-0/s/034846819771/scratchpad/g2x/par/w.json'
+if not os.path.exists(W):
+    D='/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/records'; w={}
+    for a,d,f in os.walk(D):
+        if 'record' in f:
+            s=None;b=0
+            for l in open(a+'/record',errors='replace'):
+                if l.startswith('source '): s=l[7:].strip()
+                elif l.startswith('module '):
+                    m=re.search(r'sha256:[0-9a-f]{64} (\d+)',l); b+=int(m.group(1)) if m else 0
+            x=w.setdefault(s,[0,0]); x[0]+=1; x[1]+=b
+    json.dump(w,open(W,'w'))
+w=json.load(open(W))
+it={}
+for k,x in F.items():
+    if k not in w: continue
+    r=[v for s,v in sp.items() if k.endswith(s)]
+    x['load']=r[0]['load']+r[0]['dump'] if r else 0.0
+    x['rec'],x['kb']=w[k]; x['known']=bool(r); it[k]=x
+by={x['i']:k for k,x in it.items()}
+for k,x in it.items(): x['dep']={by[p] for q in('run','fact','clo') for p in x[q] if 0<p<x['i'] and p in by}
+print('files',len(it),'without a time',[k[-30:] for k in it if not it[k]['known']][:9],'load',round(sum(x['load'] for x in it.values()),1),'rec',sum(x['rec'] for x in it.values()),'KB',sum(x['kb'] for x in it.values())//1000)
+P=dict(start=1.85,eve=.00175,lib=.0035,fact=.029,plan=0.0,wkb=0.0,ent=0.0,par=1.0)
+def cost(x,have,p):
+    er=len(x['run'].get(0,set())-have); lr=sum(len(v-have) for q,v in x['run'].items() if q); lf=sum(len(v-have) for q,v in x['fact'].items() if q)
+    return er*p['eve']+lr*p['lib']+lf*p['fact']+.3
+def sim(k,p,keep=True,log=False):
+    rev={a:[] for a in it}; ind={a:len(x['dep']) for a,x in it.items()}
+    for a,x in it.items():
+        for d in x['dep']: rev[d].append(a)
+    cp={}
+    def c(a):
+        if a not in cp: cp[a]=it[a]['load']+p['plan']+it[a]['kb']/1000*p['wkb']+1+max([c(b) for b in rev[a]],default=0)
+        return cp[a]
+    for a in it: c(a)
+    have=[set() for _ in range(k)]; free=[(0,j) for j in range(k)]; ready={a for a in it if ind[a]==0}; busy=[]; t=0; started=[0]*k; tot=0; cpu=dict(inst=0,load=0,write=0,plan=0)
+    idle=list(range(k)); done=0
+    while done<len(it):
+        while idle and ready:
+            best=min(((cost(it[a],have[j],p)*1.0-0.6*cp[a],a,j) for a in ready for j in idle))
+            _,a,j=best; ready.discard(a); idle.remove(j); x=it[a]
+            if not keep: have[j]=set(); started[j]=0
+            i=cost(x,have[j],p)+(0 if started[j] else p['start']); started[j]=1
+            wr=x['kb']/1000*p['wkb']+x['rec']*p['ent']
+            cpu['inst']+=i; cpu['load']+=x['load']; cpu['write']+=wr; cpu['plan']+=p['plan']
+            for q in('run','fact'):
+                for s in x[q].values(): have[j]|=s
+            heapq.heappush(busy,(t+(i+x['load']+wr+p['plan'])*p['par'],a,j))
+        t,a,j=heapq.heappop(busy); idle.append(j); done+=1
+        for b in rev[a]:
+            ind[b]-=1
+            if ind[b]==0: ready.add(b)
+    return round(t,1),{q:round(v,1) for q,v in cpu.items()}
+if __name__=='__main__':
+    for nm,o in(('sessions only',{}),('+ writing as today (11 ms/KB)',dict(wkb=11.0)),('+ plan 6 s a file',dict(wkb=11.0,plan=6.0)),('+ plan .5',dict(wkb=11.0,plan=.5)),('writer 4x faster, plan .5',dict(wkb=2.8,plan=.5)),('VS core ready in the image, writer 4x, plan .5',dict(wkb=2.8,plan=.5,eve=0)),('core ready, writer as today, plan .5',dict(wkb=11.0,plan=.5,eve=0))):
+        q=dict(P,**o); print(nm); 
+        for keep in(True,False): print('   ','kept sessions' if keep else 'a session a file',{k:sim(k,q,keep)[0] for k in(1,2,3,4)},sim(4,q,keep)[1])

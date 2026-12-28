@@ -1,0 +1,8 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+p='src/vs/repl/read.vs'; t=open(p).read()
+assert t.count('(count s)')==8,t.count('(count s)'); assert t.count('(subs s i j)')==1
+open(p,'w').write(t.replace('(count s)','(byte-count s)').replace('(subs s i j)','(byte-subs s i j)'))
+p='src/vs/repl/print.vs'; t=open(p).read()
+for o,n,c in (('(count s)','(byte-count s)',2),('(subs s 0 k)','(byte-subs s 0 k)',1),('(count t)','(byte-count t)',1),('(subs t 0 (utf8','(byte-subs t 0 (utf8',1)):
+    assert t.count(o)==c,(o,t.count(o)); t=t.replace(o,n)
+open(p,'w').write(t)

@@ -1,0 +1,15 @@
+import re,sys,os
+L={}
+for l in sys.argv[1:]:
+    w='out/'+l+'/w'; r={}
+    for f in os.listdir(w):
+        m=re.match(r'd(\d+)\.rec$',f)
+        if m: r[int(m[1])]=re.findall(rb'clo-[0-9a-f]{16}',open(w+'/'+f,'rb').read())
+    L[l]=r
+lib=set.intersection(*[set(r[min(r)]) for r in L.values()])
+for l,r in L.items():
+    print('==',l); seen=set(lib)
+    rows=open('out/'+l+'/rows','rb').read()
+    for i in sorted(r):
+        n=[x.decode() for x in dict.fromkeys(r[i]) if x not in seen]; seen|=set(r[i])
+        print(i,'new:',' '.join(n[:8]),'(%d)'%len(n) if len(n)>8 else '')

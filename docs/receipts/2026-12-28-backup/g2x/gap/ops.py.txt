@@ -1,0 +1,12 @@
+import pickle,collections
+N=pickle.load(open('/dev/shm/g2x/me/D2.names','rb')); T=len(N)
+A=collections.Counter(); J=collections.Counter(); LZ=0
+for s in N:
+    last=None; lz=False
+    for x in s:
+        if x.startswith(('vs.toolchain.','vs.main','vs.cljs')) and '/' in x: break
+        if x.startswith('vs.core/') or x.startswith('program/prog:'): last=x.split('~')[0]
+        if x.startswith('vs.core/') and ('lz' in x or 'lazy' in x): lz=True
+    A[last]+=1; LZ+=lz
+print('any lazy frame below the front fn %.1f s'%(LZ*.005))
+for k,v in A.most_common(32): print('%6.1f s %s'%(v*.005,k))

@@ -1,0 +1,1 @@
+rm -rf /dev/shm/rr-vo; OWN=1 bash /tmp/claude-0/s/034846819771/scratchpad/g2x/../la/s3/rr/rr.sh vo 1 /tmp/claude-0/s/034846819771/scratchpad/g2x/vo "" vd.clj 2>&1 | grep -v 'nothing supp' | cut -c1-200

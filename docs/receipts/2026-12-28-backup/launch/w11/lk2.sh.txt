@@ -1,0 +1,4 @@
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; W=$A/p5; H=$A/s3/w11; F="-W exceptions=y -W shared-memory=y -W threads=y -W max-wasm-stack=67108864"; s=$SECONDS
+[ -s /dev/shm/la-core2.cwasm ] || { timeout 285 wasmtime compile $F /dev/shm/la-core2.wasm -o /dev/shm/la-core2.cwasm; echo "wasmtime compile rc $? $((SECONDS-s)) s"; }
+rm -f $H/lk/p.wasm; s=$SECONDS; timeout 280 wasmtime run $F --allow-precompiled --preload c=/dev/shm/la-core2.cwasm --dir $H/lk::/ --dir $W/K::/vs1 $H/hc-h.wasm pairlink valuescript.wasm ${WORDS:-mesh host} p.rec > $H/im.o 2> $H/im.e < /dev/null; echo "core link rc $? $((SECONDS-s)) s"
+grep -v 'MESH-REP\|unresolved' $H/im.e | tail -14 | cut -c1-300; grep unresolved $H/im.e | sort | uniq -c | sort -rn | head -5; ls -la $H/lk/p.wasm; tail -3 $H/im.o; echo LK2-DONE

@@ -1,0 +1,15 @@
+--- a/src/vs/analyzer.vs	2026-12-27 16:15:28.890965985 +0000
++++ b/src/vs/analyzer.vs	2026-12-27 16:15:28.924504195 +0000
+@@ -27396,6 +27396,12 @@
+       nil)))
+ (defn ses-top-forms [form scope ns]
+   (mx-gensym-form! form)   ;; THE FORM'S GENSYMS: numbered in this form, whatever the session compiled before it
++  ;; a form whose analysis tripped left auto-walk-analyze before its end: what that says of the form it is analyzing is not said
++  ;; of this one. MEASURED 2026-12-27 (instaparse.core compiled over records): after one form that tripped, each `->>` of the
++  ;; session went through vs.macros/thread-last-core and not expand-auto-thread-last, so the chain was not fused
++  (reset! auto-walk-busy false)
++  (reset! rd-walk-held nil)
++  (reset! f1-walk-q nil)
+   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
+     (let [h (form-nth form 0)
+           hn (reader-symbol-name h)

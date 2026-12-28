@@ -1,0 +1,4 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; export PRIO=3; q=/home/user/k6logs/share
+$q bash $N/hc/h3.sh b def java_hashcode_test; $q bash $N/hc/shim.sh
+for x in "a def java_hashcode_test" "b vs java_hashcode_test" "a vs java_hashcode_test" "b def pkt_a6a_clojure_lang_test" "a def pkt_a6a_clojure_lang_test" "b vs pkt_a6a_clojure_lang_test" "a vs pkt_a6a_clojure_lang_test"; do $q bash $N/hc/h3.sh $x; done
+for f in $N/hc/h3.b.*test; do echo "--- $f"; tail -25 $f | cut -c1-300; done

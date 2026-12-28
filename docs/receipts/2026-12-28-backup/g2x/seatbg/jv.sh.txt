@@ -1,0 +1,1 @@
+LIM=110 bash /tmp/claude-0/s/034846819771/scratchpad/g2x/inst/gona.sh /tmp/claude-0/s/034846819771/scratchpad/g2x/seatbg/sn.clj 2>&1 | grep -v Reflection

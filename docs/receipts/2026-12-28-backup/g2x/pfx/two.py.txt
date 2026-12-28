@@ -1,0 +1,92 @@
+D='/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/'
+def ed(f,subs):
+    s=open(D+'old/'+f,encoding='utf-8').read()
+    for a,b in subs:
+        assert s.count(a)==1,(f,s.count(a),a[:90]); s=s.replace(a,b)
+    open(D+'new/'+f,'w',encoding='utf-8').write(s)
+f='src/vs/toolchain/served.vs'; S=open(D+'old/'+f,encoding='utf-8').read()
+i=S.index('(defn- spec-opts'); j=S.index('(defn calls-macro')
+ed(f,[('''  (:require [vs.toolchain.bytes :as b]
+''','''  (:require [vs.main.read :as rd]
+            [vs.toolchain.bytes :as b]
+'''),(S[i:j],'''(defn- prefix-of "what stands before a library name's last dot, or nil" [ns]
+  (loop [i (dec (count ns))] (cond (< i 0) nil (= 46 (c-at ns i)) (subs ns 0 i) :else (recur (dec i)))))
+
+(defn- lib-specs
+  "every spec of the library ns in code, as its items [ns option …], a reader conditional in one read for each dialect: the
+   bracket before the library's name, or before its prefix (pre; nil: the prefix is not in code), read by the front's one
+   rule for a require (vs.main.read libspecs). MEASURED before (2026-12-28): a library named in a prefix list was not seen"
+  [code ns pre]
+  (let [n (count code)]
+    (reduce (fn [out x]
+              (loop [from 0 out out]
+                (let [i (find-word code x from true false)]
+                  (if (< i 0) out
+                      (let [j (loop [j (dec i)] (if (and (>= j 0) (ws? (c-at code j))) (recur (dec j)) j))
+                            at? (and (>= j 0) (or (= (c-at code j) 91) (= (c-at code j) 40)))]
+                        (recur (+ i (count x))
+                               (if-not at? out
+                                       (let [f (nth (rd/read-form code j n false) 0)]
+                                         (into out (filter (fn [s] (= ns (first s)))
+                                                           (mapcat (fn [d] (mapcat rd/libspecs (rd/select [f] d))) ["clj" "vs" "cljs"])))))))))))
+            [] (if pre [ns pre] [ns]))))
+
+(defn- option "the item after the key k in a spec's items, or nil" [spec k]
+  (loop [xs (rest spec)] (cond (empty? xs) nil (= k (first xs)) (second xs) :else (recur (rest xs)))))
+
+'''),
+('''        hit (reduce (fn [hit [f label]]
+''','''        prefixes (distinct (keep prefix-of (:k macros)))
+        hit (reduce (fn [hit [f label]]
+'''),
+('''                            (let [code (strip-noise t)]
+''','''                            (let [code (strip-noise t)
+                                  here (set (filter (fn [p] (>= (find-word code p 0 true false) 0)) prefixes))]
+'''),
+('''                                        (if (< (find-word code ns 0 true false) 0)
+''','''                                        (if (and (< (find-word code ns 0 true false) 0) (not (contains? here (prefix-of ns))))
+'''),
+('''                                                heads (reduce (fn [heads opts]
+                                                                (let [a (opt-after opts ":as")
+                                                                      heads (if a (conj heads a) heads)
+                                                                      heads (if (refer-all? opts) (conj heads "") heads)
+                                                                      rf (refer-names opts)]
+                                                                  (if (and rf (some rf names)) (conj heads "") heads)))
+                                                              #{ns} (spec-opts code ns))]
+''','''                                                heads (reduce (fn [heads spec]
+                                                                (let [a (option spec ":as") rf (option spec ":refer")
+                                                                      heads (if (string? a) (conj heads a) heads)]
+                                                                  (if (or (= rf ":all") (and (rd/coll-form? rf) (some (set (nth rf 2)) names)))
+                                                                    (conj heads "") heads)))
+                                                              #{ns} (lib-specs code ns (get here (prefix-of ns))))]
+''')])
+ed('src/vs/repl/session.vs',[('''(defn- spec-parts
+''','''(defn- lib-specs
+  "what one require / use argument names, each a spec of its own: a symbol, or a vector whose second item is absent, nil or
+   a keyword, is a library; every other vector, and a list, is a prefix list, (prefix lib [lib :as a] …), whose items are
+   libraries under the prefix (Clojure's libspec? and load-libs; vs.main.read libspecs reads a text's so)"
+  [spec]
+  (if (or (not (sequential? spec)) (and (vector? spec) (or (nil? (second spec)) (keyword? (second spec)))))
+    [spec]
+    (mapv (fn [s] (let [v (if (sequential? s) s [s])] (into [(symbol (str (first spec) "." (first v)))] (rest v)))) (rest spec))))
+
+(defn- spec-parts
+'''),
+('''  (doseq [s specs] (when-not (keyword? s) (require-one s)))
+''','''  (doseq [s (mapcat lib-specs specs)] (when-not (keyword? s) (require-one s)))
+'''),
+('''(defn- r-use [& specs]
+  (doseq [s specs]
+''','''(defn- r-use [& specs]
+  (doseq [s (mapcat lib-specs specs)]
+'''),
+('''        (doseq [spec (rest clause)]
+          (require-one spec)))
+''','''        (doseq [spec (mapcat lib-specs (rest clause))]
+          (require-one spec)))
+'''),
+('''        (doseq [spec (rest clause)]
+          (let [[tn opts] (spec-parts spec)
+''','''        (doseq [spec (mapcat lib-specs (rest clause))]
+          (let [[tn opts] (spec-parts spec)
+''')])

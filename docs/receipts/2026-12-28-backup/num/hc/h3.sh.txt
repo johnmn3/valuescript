@@ -1,0 +1,12 @@
+# h3.sh <root> <core> <test>: the queued slots, given work that reads the patched sources (a session loads them; VS_CLJ_ROOTS does not)
+N=/tmp/claude-0/s/034846819771/scratchpad/num
+case "$*" in
+"b def java_hashcode_test") bash $N/hc/red.sh def $N/hc/java_hashcode_test.vs;;
+"a def java_hashcode_test") bash $N/S/prog.sh hh J $N/fr/J.lst; cat $N/S/p.hh.J/dif;;
+"b vs java_hashcode_test") bash $N/S/prog.sh hh K $N/fr/K.lst; cat $N/S/p.hh.K/dif;;
+"a vs java_hashcode_test") bash $N/S/prog.sh pp J $N/fr/J.lst; cat $N/S/p.pp.J/dif;;
+"b def pkt_a6a_clojure_lang_test") bash $N/S/prog.sh pp K $N/fr/K.lst; cat $N/S/p.pp.K/dif;;
+"a def pkt_a6a_clojure_lang_test") bash $N/hc/red.sh def /home/user/valuescript/test/vs/pkt_a6a_clojure_lang_test.vs;;
+"b vs pkt_a6a_clojure_lang_test") bash $N/tr/one.sh def $N/tr/pkt_a6c_collections_static_test.vs;;
+"a vs pkt_a6a_clojure_lang_test") bash $N/tr/one.sh def /home/user/valuescript/test/vs/fin_u15_hash_test.vs;;
+esac

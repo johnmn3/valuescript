@@ -1,0 +1,4 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/ed4.py').read())
+ed2(M+'compose.vs',[('''    (let [names (set (core-surface-names ctx))]
+      {:ns? (nil? (:span s)) :refers? (boolean (some (fn [w] (and (contains? names w) ((:keep? s) w))) words))})))''','''    (let [words (memo ctx [:surface-words words] (fn [] (filterv (set (core-surface-names ctx)) words)))]
+      {:ns? (nil? (:span s)) :refers? (boolean (some (:keep? s) words))})))''')])

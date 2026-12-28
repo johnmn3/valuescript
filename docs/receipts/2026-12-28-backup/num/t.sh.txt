@@ -1,0 +1,7 @@
+# t.sh <root> <core vs|def> <tag> [list|-] [timeout|-] [native]: the listed tests with the root's sources ahead of the tree's; interpreted unless native
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; L=${4:--}; [ "$L" = - ] && L=$N/$3; O=${5:--}; [ "$O" = - ] && O=300; E=${6:-interp}
+. /tmp/claude-0/s/034846819771/scratchpad/num/tmpd.sh; export VS_CLJ_ROOTS=$N/$1/src VS_TEST_TIMEOUT=$O
+if [ $E = native ]; then W=$N/cw; else export VS_PROMOTE=1000000000; python3 -I $N/mkcw.py $N/cwi.$3 $(cat $L); W=$N/cwi.$3; fi; cd $W
+[ $2 = vs ] && export VS_CORE=vs || unset VS_CORE; case $1 in C|D) export VS_SOURCEMAP=0 VS_CLI_COMPILE=windowed VALUESCRIPT_PATH=/home/user/k6img/pp/link/byform.wasm;; esac
+sed 's|^\([^/]*\)$|test/vs/\1|' $L | while read f; do f=${f##*=}; s=$(date +%s)
+VS_TEST_DIR=$W/$(dirname $f) /home/user/valuescript/bin/vs test --verbose "/$(basename $f .vs)\\.vs\$" > $N/out/$3.$(basename $f .vs).$1.$2.$E 2>&1 < /dev/null; echo "$1 $2 $E $(($(date +%s)-s)) s $(grep -E '^  |files=0' $N/out/$3.$(basename $f .vs).$1.$2.$E | cut -c1-260)"; done

@@ -1,0 +1,4 @@
+J=/tmp/claude-0/s/034846819771/scratchpad/g2x/jvma; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr '\n' ':')
+for x in r1 r2 t1 t2 t3 t4; do echo "== $x"; echo JVM; java -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main $J/w/$x.vs 2>&1 | cat -v; echo VS; bash $J/v.sh $J/w $x.vs $J/w/$x.out | cut -c1-300; cat -v $J/w/$x.out; done
+for x in t1 r2; do echo "== $x, compiled whole (VS_RUN_SESSION=0)"; VS_RUN_SESSION=0 bash $J/v.sh $J/w $x.vs $J/w/$x.out0 | cut -c1-300; cat -v $J/w/$x.out0; done

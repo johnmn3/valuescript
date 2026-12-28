@@ -1,0 +1,177 @@
+--- a/src/hosts/cohost-boot/emitter-tail.repl
++++ b/src/hosts/cohost-boot/emitter-tail.repl
+@@ -97,6 +97,23 @@
+                    (subs b (+ i (count "(clojure.core/fn "))))))
+           body
+           [["PersistentTreeMap" "keyvals"] ["PersistentTreeSet" "keys"]]))
++;; CONJ!, INC, DEC: VS'S OWN OPERATION FIRST. A direct call (inc x) is that operation already (core-inline?); the fns
++;; behind the names, what mapv, into and (map inc xs) call, went through the shim: conj! through cast$ and dot$, inc
++;; and dec through the value def of the host's fn. Any other transient (a deftype's, an Eve-backed value's guarded one) is no
++;; clojure.core/transient? and takes the dispatchers as before. MEASURED before (2026-12-27, core3, ns a call): conj! in
++;; mapv 1,093 against VS's own 160; (f i) with f inc 739-821, with f a fn of the program 252-264. Exactly one site each,
++;; or the emit stops. toolchain/cohost-boot.vs `dispatch` writes the same into the vendored core.
++(defn own-ops [body]
++  (reduce (fn [b [at to]]
++            (let [i (.indexOf b at)]
++              (when (or (neg? i) (<= 0 (.indexOf (subs b (inc i)) at)))
++                (throw (ex-info (str "emit: not exactly one " at) {})))
++              (str (subs b 0 i) to (subs b (+ i (count at))))))
++          body
++          [["([coll x] (dot$conj (cast$clojure_lang_ITransientCollection coll) x))"
++            "([coll x] (if (clojure.core/transient? coll) (clojure.core/conj! coll x) (dot$conj (cast$clojure_lang_ITransientCollection coll) x)))"]
++           ["(cohost.shim/Numbers-inc x)" "(clojure.core/inc x)"]
++           ["(cohost.shim/Numbers-dec x)" "(clojure.core/dec x)"]]))
+ (defn mod-text [nsn]
+   (let [body (clojure.string/join "\n" (map wrap-src (get bodies nsn)))]
+     (if (= nsn "cohost.core")
+@@ -105,7 +122,7 @@
+            "  (:require [cohost.hosts.vs] [cohost.shim] [cohost.adapter]))\n"
+            (clojure.string/join "\n" dots) "\n\n"
+            (clojure.string/join "\n" (map second take-defs)) "\n\n"
+-           (sorted-by-arities (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "$1")))
++           (own-ops (sorted-by-arities (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "$1"))))
+       ;; a library or program namespace resolves a bare name as cohost's loader set it up (ns! refers the booted core):
+       ;; cohost.core's own definition where stock defines one, else the host's (a take — the same value VS's core
+       ;; holds); and keeps its ns form's requires, each booted library under its booted name (MEASURED before,
+--- a/toolchain/cohost-boot.vs
++++ b/toolchain/cohost-boot.vs
+@@ -197,7 +197,7 @@
+                    ["REPL: emit done" "EMIT: written" "EMIT: failures 0 ()" (str "EMIT: assembled " expected " forms")])
+       (do (println "cohost-boot: emit failed in a chunk (" (str w "/emit-<i>.log") ")") 1))))
+ 
+-;; ── dispatch: the emitted core's class dispatchers alone ────────────────────────────────────────────────────────────
++;; ── dispatch: the emitted core's class dispatchers and own operations alone ────────────────────────────────────────────────────────────
+ ;; The is$<class> and cast$<class> lines at the head of cohost.core say nothing about the recorded boot: each is the
+ ;; emitter's rule (emitter-tail.repl dispatcher-def) over a class name the body uses. This writes them again by that rule
+ ;; from the vendored core itself, every other byte kept, when the rule alone moved. (`emit` needs the rig's REPL module,
+@@ -210,16 +210,27 @@
+     (str "(def " kind "$" nm " (cohost.shim/" (if (= kind "is") "instance-fn" "cast-fn") " (quote " cls ")))")
+     l))
+ 
++;; emitter-tail.repl own-ops, over the core as it is vendored: each site rewritten once, one already written left as it is.
++(def ^:private own-ops
++  [["([coll x] (dot$conj (cast$clojure_lang_ITransientCollection coll) x))"
++    "([coll x] (if (clojure.core/transient? coll) (clojure.core/conj! coll x) (dot$conj (cast$clojure_lang_ITransientCollection coll) x)))"]
++   ["(cohost.shim/Numbers-inc x)" "(clojure.core/inc x)"]
++   ["(cohost.shim/Numbers-dec x)" "(clojure.core/dec x)"]])
++(defn- own-op-line [l]
++  (reduce (fn [l [at to]] (if (str/includes? l at) (str/replace l at to) l)) l own-ops))
++
+ (defn- dispatch! [vs]
+   (let [core (str vs "/vendor/cohost-core/src/cohost/core.vs") pin (str vs "/vendor/cohost-core/PIN")
+         ls (str/split (slurp core) #"\n" -1)
+-        out (mapv dispatch-line ls)
++        out (mapv (fn [l] (own-op-line (dispatch-line l))) ls)
+         head? (fn [l] (or (str/starts-with? l "(def is$") (str/starts-with? l "(def cast$")))
+         heads (count (filter head? ls))
+         by-rule (count (filter (fn [l] (and (head? l) (or (str/includes? l " (cohost.shim/instance-fn ") (str/includes? l " (cohost.shim/cast-fn ")))) out))]
+-    (println "cohost-boot: dispatch" heads "class dispatchers," (count (filter true? (map not= ls out))) "rewritten")
+-    (if (not= heads by-rule)
+-      (do (println "cohost-boot: dispatch:" (- heads by-rule) "dispatcher lines are not of the emitter's shape") 1)
++    (println "cohost-boot: dispatch" heads "class dispatchers," (count (filter true? (map not= ls out))) "lines rewritten")
++    (if (or (not= heads by-rule) (some (fn [[_ to]] (not= 1 (count (filter (fn [l] (str/includes? l to)) out)))) own-ops))
++      (do (println "cohost-boot: dispatch:" (- heads by-rule) "dispatcher lines are not of the emitter's shape, or an own"
++                   "operation is not in exactly one line")
++          1)
+       (let [sha (fn [p] (subs (pin-line p) 0 64))]
+         (spit core (str/join "\n" out))
+         (spit pin (str/join "\n"
+--- a/vendor/cohost-core/src/cohost/core.vs
++++ b/vendor/cohost-core/src/cohost/core.vs
+@@ -336,7 +336,7 @@
+ (def ^{:arglists (quote ([x])) :doc "Coerce to int" :inline (fn int__inliner [x] (clojure.core/syntax-quote (. clojure.lang.RT ((clojure.core/unquote (if *unchecked-math* (quote uncheckedIntCast) (quote intCast))) (clojure.core/unquote x))))) :added "1.0"} int (clojure.core/fn ([x] (cohost.shim/RT-intCast x))))
+ (def ^{:arglists (quote ([x] [x y] [x y & more])) :doc "Returns non-nil if nums are in monotonically increasing order,\n  otherwise false." :inline (fn <__inliner [x y] (clojure.core/syntax-quote (. clojure.lang.Numbers (lt (clojure.core/unquote x) (clojure.core/unquote y))))) :added "1.0"} < (clojure.core/fn ([x] true) ([x y] (cohost.shim/Numbers-lt x y)) ([x y & more] (if (< x y) (if (next more) (recur y (first more) (next more)) (< y (first more))) false))))
+ (def ^{:arglists (quote ([x])) :doc "Returns a number one greater than num. Supports arbitrary precision.\n  See also: inc" :inline (fn inc'__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers (incP (clojure.core/unquote x))))) :added "1.0"} inc' (clojure.core/fn ([x] (^{:cohost/host true} clojure.core/inc' x))))
+-(def ^{:arglists (quote ([x])) :doc "Returns a number one greater than num. Does not auto-promote\n  longs, will throw on overflow. See also: inc'" :inline (fn inc__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers ((clojure.core/unquote (if *unchecked-math* (quote unchecked_inc) (quote inc))) (clojure.core/unquote x))))) :added "1.2"} inc (clojure.core/fn ([x] (cohost.shim/Numbers-inc x))))
++(def ^{:arglists (quote ([x])) :doc "Returns a number one greater than num. Does not auto-promote\n  longs, will throw on overflow. See also: inc'" :inline (fn inc__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers ((clojure.core/unquote (if *unchecked-math* (quote unchecked_inc) (quote inc))) (clojure.core/unquote x))))) :added "1.2"} inc (clojure.core/fn ([x] (clojure.core/inc x))))
+ (def ^{:static true :private true :arglists (quote ([f coll] [f val coll]))} reduce1 (clojure.core/fn ([f coll] (let [s (seq coll)] (if s (reduce1 f (first s) (next s)) (f)))) ([f val coll] (let [s (seq coll)] (if s (if (chunked-seq? s) (recur f (cohost.shim/chunk-reduce (chunk-first s) f val) (chunk-next s)) (recur f (f val (first s)) (next s))) val)))))
+ (def ^{:arglists (quote ([coll])) :doc "Returns a seq of the items in coll in reverse order. Not lazy." :added "1.0" :static true} reverse (clojure.core/fn ([coll] (reduce1 conj () coll))))
+ (def ^{:private true :arglists (quote ([op] [op unchecked-op]))} nary-inline (clojure.core/fn ([op] (nary-inline op op)) ([op unchecked-op] (fn ([x] (let [op (if *unchecked-math* unchecked-op op)] (clojure.core/syntax-quote (. clojure.lang.Numbers ((clojure.core/unquote op) (clojure.core/unquote x)))))) ([x y] (let [op (if *unchecked-math* unchecked-op op)] (clojure.core/syntax-quote (. clojure.lang.Numbers ((clojure.core/unquote op) (clojure.core/unquote x) (clojure.core/unquote y)))))) ([x y & more] (let [op (if *unchecked-math* unchecked-op op)] (reduce1 (fn [a b] (clojure.core/syntax-quote (.
+@@ -358,7 +358,7 @@
+ (def ^{:arglists (quote ([x] [x y] [x y & more])) :doc "Returns the least of the nums." :added "1.0" :inline (nary-inline (quote min))} min (clojure.core/fn ([x] x) ([x y] (cohost.shim/Numbers-min x y)) ([x y & more] (reduce1 min (min x y) more))))
+ (def ^{:arglists (quote ([a])) :doc "Returns the absolute value of a.\n  If a is Long/MIN_VALUE => Long/MIN_VALUE\n  If a is a double and zero => +0.0\n  If a is a double and ##Inf or ##-Inf => ##Inf\n  If a is a double and ##NaN => ##NaN" :inline (fn abs__inliner [a] (clojure.core/syntax-quote (clojure.lang.Numbers/abs (clojure.core/unquote a)))) :added "1.11"} abs (clojure.core/fn ([a] (^{:cohost/host true} clojure.core/abs a))))
+ (def ^{:arglists (quote ([x])) :doc "Returns a number one less than num. Supports arbitrary precision.\n  See also: dec" :inline (fn dec'__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers (decP (clojure.core/unquote x))))) :added "1.0"} dec' (clojure.core/fn ([x] (^{:cohost/host true} clojure.core/dec' x))))
+-(def ^{:arglists (quote ([x])) :doc "Returns a number one less than num. Does not auto-promote\n  longs, will throw on overflow. See also: dec'" :inline (fn dec__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers ((clojure.core/unquote (if *unchecked-math* (quote unchecked_dec) (quote dec))) (clojure.core/unquote x))))) :added "1.2"} dec (clojure.core/fn ([x] (cohost.shim/Numbers-dec x))))
++(def ^{:arglists (quote ([x])) :doc "Returns a number one less than num. Does not auto-promote\n  longs, will throw on overflow. See also: dec'" :inline (fn dec__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers ((clojure.core/unquote (if *unchecked-math* (quote unchecked_dec) (quote dec))) (clojure.core/unquote x))))) :added "1.2"} dec (clojure.core/fn ([x] (clojure.core/dec x))))
+ (def ^{:arglists (quote ([x])) :doc "Returns a number one greater than x, an int.\n  Note - uses a primitive operator subject to overflow." :inline (fn unchecked-inc-int__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers (unchecked_int_inc (clojure.core/unquote x))))) :added "1.0"} unchecked-inc-int (clojure.core/fn ([x] (cohost.shim/Numbers-unchecked_int_inc x))))
+ (def ^{:arglists (quote ([x])) :doc "Returns a number one greater than x, a long.\n  Note - uses a primitive operator subject to overflow." :inline (fn unchecked-inc__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers (unchecked_inc (clojure.core/unquote x))))) :added "1.0"} unchecked-inc (clojure.core/fn ([x] (cohost.shim/Numbers-unchecked_inc x))))
+ (def ^{:arglists (quote ([x])) :doc "Returns a number one less than x, an int.\n  Note - uses a primitive operator subject to overflow." :inline (fn unchecked-dec-int__inliner [x] (clojure.core/syntax-quote (. clojure.lang.Numbers (unchecked_int_dec (clojure.core/unquote x))))) :added "1.0"} unchecked-dec-int (clojure.core/fn ([x] (cohost.shim/Numbers-unchecked_int_dec x))))
+@@ -544,7 +544,7 @@
+ (def ^{:arglists (quote ([coll])) :doc "Returns a new, transient version of the collection, in constant time.\n\n  Transients support a parallel set of 'changing' operations, with similar names\n  followed by ! - assoc!, conj! etc. These do the same things as their persistent\n  counterparts except the return values are themselves transient.\n\n  Note in particular that transients are not designed to be bashed in-place. You\n  must capture and use the return value in the next call. In this way, they support\n  the same code structure as the functional persistent code they replace." :added "1.1"
+ :static true} transient (clojure.core/fn ([coll] (dot$asTransient coll))))
+ (def ^{:arglists (quote ([coll])) :doc "Returns a new, persistent version of the transient collection, in\n  constant time. The transient collection cannot be used after this\n  call, any such use will throw an exception." :added "1.1" :static true} persistent! (clojure.core/fn ([coll] (dot$persistent (cast$clojure_lang_ITransientCollection coll)))))
+-(def ^{:arglists (quote ([] [coll] [coll x])) :doc "Adds x to the transient collection, and return coll. The 'addition'\n  may happen at different 'places' depending on the concrete type." :added "1.1" :static true} conj! (clojure.core/fn ([] (transient [])) ([coll] coll) ([coll x] (dot$conj (cast$clojure_lang_ITransientCollection coll) x))))
++(def ^{:arglists (quote ([] [coll] [coll x])) :doc "Adds x to the transient collection, and return coll. The 'addition'\n  may happen at different 'places' depending on the concrete type." :added "1.1" :static true} conj! (clojure.core/fn ([] (transient [])) ([coll] coll) ([coll x] (if (clojure.core/transient? coll) (clojure.core/conj! coll x) (dot$conj (cast$clojure_lang_ITransientCollection coll) x)))))
+ (def ^{:arglists (quote ([coll key val] [coll key val & kvs])) :doc "When applied to a transient map, adds mapping of key(s) to\n  val(s). When applied to a transient vector, sets the val at index.\n  Note - index must be <= (count vector). Returns coll." :added "1.1" :static true} assoc! (clojure.core/fn ([coll key val] (dot$assoc (cast$clojure_lang_ITransientAssociative coll) key val)) ([coll key val & kvs] (let [ret (dot$assoc (cast$clojure_lang_ITransientAssociative coll) key val)] (if kvs (recur ret (first kvs) (second kvs) (nnext kvs)) ret)))))
+ (def ^{:arglists (quote ([map key] [map key & ks])) :doc "Returns a transient map that doesn't contain a mapping for key(s)." :added "1.1" :static true} dissoc! (clojure.core/fn ([map key] (dot$without (cast$clojure_lang_ITransientMap map) key)) ([map key & ks] (let [ret (dot$without (cast$clojure_lang_ITransientMap map) key)] (if ks (recur ret (first ks) (next ks)) ret)))))
+ (def ^{:arglists (quote ([coll])) :doc "Removes the last item from a transient vector. If\n  the collection is empty, throws an exception. Returns coll" :added "1.1" :static true} pop! (clojure.core/fn ([coll] (dot$pop (cast$clojure_lang_ITransientVector coll)))))
+--- a/vendor/cohost-core/PIN
++++ b/vendor/cohost-core/PIN
+@@ -6,9 +6,9 @@
+ bce3e81261ac1dbfdcdeb75a42e847dcc14a6ea3bd817c17aeb6d031d10bdaf2 vendor/cohost/resources/cohost/clojure-1.12.0/clojure/core.clj
+ d6a2485eda6c1e95b624804641f9c49e7f1eefba2d4ec97ef8b81a1db0e6dfef cohost-boot/emit.repl
+ f16f78e836556b55cc43ceaedb615ecf2218152954e850fba5bbf957b20956ad cohost-boot/emitter.repl
+-acd78f8cdd9e1feadfd2cbd0dbeb5f07376833739b1074693d26fa83a5f5be54 src/hosts/cohost-boot/emitter-tail.repl
++d175802614c1abd1850b9026b2462d1b606e39ba5b5b1f75f979958bad245a59 src/hosts/cohost-boot/emitter-tail.repl
+ 377292f2891598d1e53e03b34f0c860a91d9c01fbdbd596df841a167e35f26cf cohost-boot/lib.repl
+ 76ae1dc19be2328b05e82555de4c31f6fd402711cf9d39d67fd9a095c6a405b5 cohost-boot/vs_cohost_boot.vs
+-b388b8c92e93a18dd564038ff7de6c9a7834f07c6b16f082a454b5ad1dec2ee5 toolchain/cohost-boot.vs
++b251b89f473176cdc85d7d9625ba5e5e052e73fda4813640f4111c6e6e23ddcc toolchain/cohost-boot.vs
+ 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710 src/vs/kernel/wasm/valuescript.wasm
+-af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31 vendor/cohost-core/src/cohost/core.vs (output)
++55f327645abc5eafad0fc5d9f3bdb05a6a6018af29bca86df4a28a1f0033fcf5 vendor/cohost-core/src/cohost/core.vs (output)
+--- /dev/null
++++ b/test/vs/core_own_conj_test.vs
+@@ -0,0 +1,52 @@
++;; core_own_conj_test.vs: the default core's own conj!, inc and dec (vendor/cohost-core, written by src/hosts/cohost-boot
++;; emitter-tail.repl own-ops) are VS's operations first; any other transient still takes the shim's dispatchers.
++;; MEASURED before (2026-12-27, ns a call): conj! inside mapv 1,093 against VS's own 160, (f i) with f inc 739-821.
++(ns core-own-conj-test
++  (:require [clojure.test :refer [deftest is testing]]))
++
++(deftype Bag [items]
++  clojure.lang.ITransientCollection
++  (conj [_ x] (Bag. (conj items x)))
++  (persistent [_] items))
++(def add (identity conj!))
++(defn- failure [f] (try (f) (catch Throwable e [(class e) (ex-message e)])))
++
++(deftest conj!-by-name-and-as-a-value
++  (is (= [1 2 3] (persistent! (conj! (conj! (transient [1]) 2) 3))))
++  (is (= [1 2 3] (persistent! (reduce add (transient []) [1 2 3]))))
++  (is (= #{1 2} (persistent! (reduce add (transient #{}) [1 2 1]))))
++  (is (= {:a 1 :b 2} (persistent! (add (add (transient {}) [:a 1]) {:b 2}))))
++  (is (= {:a 1} (persistent! (add (transient {:a 1}) nil))))
++  (is (= [nil] (persistent! (add (transient []) nil))))
++  (is (= [] (persistent! (add))))
++  (is (= [] (persistent! (add (transient []))))))
++
++(deftest what-the-core-builds-with-it
++  (is (= [2 3 4] (mapv inc [1 2 3])))
++  (is (= (vec (range 1 101)) (mapv inc (range 100))))
++  (is (= [2 4] (filterv even? [1 2 3 4])))
++  (is (= [1 2 3 4] (into [1 2] [3 4])))
++  (is (= [2 3] (into [] (map inc) [1 2])))
++  (is (= #{1 2 3} (into #{1} [2 3])))
++  (is (= {:a 1 :b 2} (into {:a 1} [[:b 2]])))
++  (is (= {1 [1 1] 2 [2]} (group-by identity [1 2 1])))
++  (is (= [[1 2] [3]] (mapv vec (partition-all 2 [1 2 3])))))
++
++(deftest another-transient-is-its-own
++  (testing "a program's ITransientCollection answers its own conj"
++    (is (= [1 2 3] (persistent! (conj! (conj! (->Bag [1]) 2) 3))))
++    (is (= [1 2 3] (persistent! (reduce add (->Bag []) [1 2 3])))))
++  (testing "what is no transient, and one already made persistent"
++    (is (thrown? ClassCastException (conj! [1] 2)))
++    (is (thrown? ClassCastException (add {:a 1} [:b 2])))
++    (is (thrown? NullPointerException (add nil 1)))
++    (let [t (transient [1])] (persistent! t) (is (thrown? IllegalAccessError (add t 2))))))
++
++(deftest inc-and-dec-as-values
++  (let [i (identity inc) d (identity dec)]
++    (doseq [x [0 1 -1 65535 65536 2147483647 -2147483648 4294967296 9007199254740993 1.5 -0.5 1/2 10N 1.5M Long/MAX_VALUE Long/MIN_VALUE
++               ##Inf nil "a" :k \c [1]]]
++      (is (= (failure #(+ x 1)) (failure #(i x))) (str "inc " (pr-str x)))
++      (is (= (failure #(- x 1)) (failure #(d x))) (str "dec " (pr-str x)))
++      (is (= (failure #(inc x)) (failure #(i x))) (str "inc, called by name, " (pr-str x)))
++      (is (= (failure #(dec x)) (failure #(d x))) (str "dec, called by name, " (pr-str x))))))

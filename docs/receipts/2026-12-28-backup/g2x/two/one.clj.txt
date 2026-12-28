@@ -1,0 +1,12 @@
+(ns two)
+(def a (atom {}))
+(def v (atom []))
+(defn work [k n] (dotimes [i n] (swap! a assoc k i) (swap! a update :sum (fnil + 0) 1) (swap! v conj i) (when (= 0 (rem i 4)) (swap! v pop))) k)
+(def n 4000)
+(def ts [])
+(def t0 (System/nanoTime))
+
+(work :c n)
+
+(println "ms" (quot (- (System/nanoTime) t0) 1000000))
+(println @a (count @v) (reduce + @v))

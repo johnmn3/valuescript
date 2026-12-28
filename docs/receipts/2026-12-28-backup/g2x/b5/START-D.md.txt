@@ -1,0 +1,27 @@
+# D (usermanager's first launch) with branch nf: what stands before the clock starts, and what must not
+
+A user has it from the pack, so it is there before the clock:
+1. engine binaries of the lane: vs-aot (with --records), vs-embed-native and its mesh (memo row), vs-load, .toolchain (the C emitter)
+2. the front: module + native code. Built from f9 + nf by the new compile image, or by the committed one after ovn.py. (Missing in the 12:12 PM run: 39.8 s)
+3. the compile image byform5: module, names, symtab + native code. (Missing in D2: 48 s)
+4. the core core4: module, run list + native code
+5. the whole served stream (valuescript-run.stream) with core.vsrb, core.srcs, key; NOT a stream already selected for usermanager (jp-…)
+6. native code of the stream's 14,357 definitions the core does not hold (vs-aot --records over core4's run list + the stream's, as stepDT.sh does)
+7. VS's 48 files: valuescript-run.library, its key = byform5's; and their native code in <aot>/prebuilt/records/<host>. Made AFTER 2-6 with the same front, image and core
+
+Not there. A fresh, empty cache as the lower layer, 1-7 put into it by name. The kit mounts over /root/.cache, which holds (counted 2:01 PM ET):
+- vs/sha: digests of 96 of usermanager's files; the 12:12 PM launch wrote none of these again, so it took them from there
+- vs/surf 105, vs/req 99 entries of its files (the 12:12 PM launch wrote 96 of them itself)
+- vs/scan-v2, vs/run-records, vs/library-records, vs/run-launch, vs-hosts/lib-stream (80), vs-hosts/eve-stream (94)
+- vs/aot/.objects: rc-um's copy holds native code of 9,323 of usermanager's 9,326 definitions (fair.py). Keyed by a C file of ~60 definitions, so it
+  answers only when the grouping is the same. In the 12:12 PM launch 147 C files were compiled = all of them. In the next one it may answer. So: of
+  .objects only what 2-4, 6 and 7 name; `fair.py <.objects> <run tree>/records` must say library 0, program 0
+
+The same for before and after: inference on, no seat, host C compiler named, library folders given, cache in RAM, same box, >= 5,000 MB, lock held,
+C emitter the same (the 12:12 PM launch ran it on the JVM; a pack has it native), JVM's own time taken in the same minute.
+Before = 513.8 s measured, 474 s with its front in place. Bar 237 s. Calculated for nf: 216-226 s.
+Checked: six pages equal the JVM's; records equal front9's D but for the known ones; second launch compiles nothing; count of C files compiled = needed.
+
+What no script packs yet (sizes derived from rc-um's 117.5 MB .so of 9,711 definitions, 15.7 MB gzip): stream 75.7 MB (10.6), library records 4.5 MB (1.2),
+library native 35 MB (4.6), stream native 174 MB (23.2). Without them in the pack the measured time is not a user's time.
+2:03 PM ET: seed9.sh now takes the program's and libraries' objects out and hides sha, scan-v2, java-scan, surf, compile, run-records, run-launch, req, clj, deps of the machine's cache (a9f8). Left over: vs-hosts/lib-stream and vs-hosts/eve-stream of the layer below.

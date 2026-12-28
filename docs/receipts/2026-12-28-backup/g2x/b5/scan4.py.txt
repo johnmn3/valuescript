@@ -1,0 +1,101 @@
+# scan4.py <files>: roots a compiler with il_lfscan's fault may compile wrong. Two locals can have one slot when one's scope has ended before the other's
+# begins (measured, /dev/shm/rx/t/il: a nested fn's locals AND a sibling let's). A root's call of local L runs the body of a small fn B when B can have L's slot,
+# takes as many arguments, and stands later in the map than L's own entry (il_lfn takes the last). Map order = il_lfscan's: a let's bindings, then their inits, then its body
+import sys
+exec(open('/dev/shm/rx/t/ib/scan.py').read().split("for f in sys.argv[1:]:")[0])
+import re
+_read=read
+def read(t): return _read(re.sub(r'(?<![\w\\"])#\(',' (fn [%] ',t))   # #( ) is a fn of one or more: see small()
+LET1={'let','let*','loop','loop*','when-let','if-let','when-some','if-some','for','doseq','dotimes','binding-','with-open','when-first'}
+THUNK={'for','lazy-seq','lazy-cat','delay','future','reify','proxy','letfn','defrecord','deftype','extend-type','extend-protocol','try','with-out-str','binding','locking','dosync','with-redefs'}
+QUOTE={'quote','comment'}
+def nms(p,o):
+    if isinstance(p,str):
+        if p not in('V','M','L','&','"s"') and p[0]!=':' : o.append(p)
+    else:
+        for y in p[1:]: nms(y,o)
+def size(x): return 1 if not isinstance(x,tuple) else 1+sum(size(y) for y in x[1:])
+def small(v):
+    """argument count when il_lfok may take it, else None"""
+    if not isfn(v): return None
+    k=2+(isinstance(v[2],str))
+    if k>=len(v) or not isinstance(v[k],tuple) or v[k][0]!='V': return None
+    ps=v[k][1:]
+    if '&' in ps or len(ps)>8: return None
+    if any(hasfn(z) for z in v[k+1:]) or sum(size(z) for z in v[k+1:])>130: return None
+    return -1 if ps==('%',) else len(ps)
+class B: pass
+class R:
+    def __init__(s): s.t=0; s.map=[]; s.calls=[]; s.m=0
+    def bind(s,n,v):
+        b=B(); s.t+=1; b.a=s.t; b.z=None; b.n=n; b.v=small(v) if v is not None else None; b.o=None; return b
+    def walk(s,x,env,root):
+        if not isinstance(x,tuple) or len(x)<2: return
+        if x[0]!='L':
+            for y in x[1:]: s.walk(y,env,root)
+            return
+        h=x[1]
+        if h in QUOTE: return
+        if isfn(x):
+            arms=[x[2:]] if not(isinstance(x[2],tuple) and x[2][0]=='L') else [a[1:] for a in x[2:]]
+            for a in arms:
+                if a and isinstance(a[0],str): a=a[1:]
+                if a and isinstance(a[0],tuple) and a[0][0]=='L': 
+                    for q in a:
+                        if isinstance(q,tuple): s.walk(('L','fn',)+q[1:],env,False)
+                    continue
+                e=dict(env); bs=[]; ns=[]
+                if a: nms(a[0],ns)
+                for n in ns: b=s.bind(n,None); e[n]=b; bs.append(b)
+                for y in a[1:]: s.walk(y,e,False)
+                s.t+=1
+                for b in bs: b.z=s.t
+            return
+        r=root and h not in THUNK
+        if h in LET1 and len(x)>2 and isinstance(x[2],tuple):
+            b_=x[2][1:]; e=dict(env); bs=[]; own=[]; prs=[(b_[k],b_[k+1]) for k in range(0,len(b_)-1,2)]
+            slot=len(s.map); s.map.append(own)     # this let's entries stand here, those of its inits after
+            for p,v in prs:
+                s.walk(v,e,root)
+                ns=[]; nms(p,ns)
+                for n in ns:
+                    b=s.bind(n,v if isinstance(p,str) else None); e[n]=b; bs.append(b)
+                    if b.v is not None: own.append(b)
+            for y in x[3:]: s.walk(y,e,r)
+            s.t+=1
+            for b in bs: b.z=s.t
+            return
+        if isinstance(h,str) and h in env and root: s.calls.append((env[h],len(x)-2))
+        for y in x[1:]: s.walk(y,env,r)
+def body(form):
+    b=form[3:]
+    while b and (b[0]=='"s"' or (isinstance(b[0],tuple) and b[0][0]=='M' and len(b)>1)): b=b[1:]
+    if not b: return []
+    if form[1] in('def','defonce'): return [('init',b)]
+    if isinstance(b[0],tuple) and b[0][0]=='V': return [(b[0],b[1:])]
+    return [(a[1],a[2:]) for a in b if isinstance(a,tuple) and a[0]=='L' and len(a)>1]
+n=0; tot=0
+for f in sys.argv[1:]:
+    try: forms=read(open(f,encoding='latin1').read())
+    except Exception as e: print('UNREAD',f,type(e).__name__); continue
+    for form in forms:
+        if not(isinstance(form,tuple) and len(form)>3 and form[0]=='L' and form[1] in('defn','defn-','defmacro','def','defonce','deftest')): continue
+        tot+=1
+        for ps,bd in body(form) if form[1]!='deftest' else [(('V',),form[3:])]:
+            s=R(); env={}; bs=[]; ns=[]
+            if ps!='init': nms(ps,ns)
+            for q in ns: b=s.bind(q,None); env[q]=b; bs.append(b)
+            for y in bd: s.walk(y,env,True)
+            s.t+=1
+            for b in bs: b.z=s.t
+            m=[b for own in s.map for b in own]
+            for i,b in enumerate(m): b.o=i
+            hit=set()
+            for L,c in s.calls:
+                for b in m:
+                    if b is L or not(b.v==c or b.v==-1): continue
+                    if not(b.z<=L.a or L.z<=b.a): continue
+                    if L.o is not None and L.o>b.o: continue
+                    hit.add((L.n,b.n))
+            if hit: n+=1; print(f.split('/vs/',1)[-1] if '/vs/' in f else f, form[2], sorted('%s may run %s'%h for h in hit)[:8])
+print('roots',tot,'hit',n,file=sys.stderr)

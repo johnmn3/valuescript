@@ -1,0 +1,88 @@
+D='/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/'
+def ed(f,subs):
+    s=open(D+'old/'+f,encoding='utf-8').read()
+    for a,b in subs:
+        assert s.count(a)==1,(f,s.count(a),a[:80]); s=s.replace(a,b)
+    open(D+'new/'+f,'w',encoding='utf-8').write(s)
+R=open(D+'old/src/vs/main/read.vs',encoding='utf-8').read()
+i=R.index('(defn spec-names'); j=R.index('(defn distinct-strings')
+new='''(declare unmeta)
+
+(defn libspecs
+  "The libraries one :require / :use spec names, each as the items of a spec of its own, [name option …]. Clojure's rule
+   (core.clj load-libs, libspec?, load-lib): a symbol is a library, and so is a vector whose second item is absent, nil or
+   a keyword; every other vector, and a list, is a prefix list, (prefix lib [lib :as a] …), and what stands in one is a
+   library under its prefix. MEASURED before (2026-12-28): compojure.handler's (:use [ring.middleware params …]) read as
+   the library ring.middleware, which nobody has"
+  [spec]
+  (let [nm (fn [x] (let [x (unmeta x)] (when (name-token? x) x)))]
+    (if-not (coll-form? spec)
+      (if (nm spec) [[spec]] [])
+      (let [items (nth spec 2) o (nth items 1 nil) p (nm (first items))]
+        (cond
+          (and (coll-form? spec "[") (seq items)
+               (or (nil? o) (= o "nil") (rc-form? o) (and (token? o) (str/starts-with? o ":")))) [items]
+          (and p (or (coll-form? spec "[") (coll-form? spec "(")))
+          (vec (keep (fn [x] (let [x (unmeta x) s (if (coll-form? x) (nth x 2) [x]) n (nm (first s))]
+                               (when n (into [(str p "." n)] (rest s)))))
+                     (rest items)))
+          :else [])))))
+
+(defn spec-names
+  "The namespaces one :require / :use spec names (libspecs)."
+  [spec]
+  (vec (filter name-token? (map (fn [s] (unmeta (first s))) (libspecs spec)))))
+
+'''
+old_ql=R[R.index('(defn- quoted-libs'):R.index('(defn quotes-requires?')]
+new_ql='''(defn- quoted-libs
+  "The libraries quoted in `m`, a require or use form's text, in order: after a `'` or a `(quote ` a name
+   ([a-zA-Z][a-zA-Z0-9.*+!?_$-]*), or a spec in brackets that starts with one, read by libspecs."
+  [m]
+  (let [n (.-length m)]
+    (loop [q 0 out []]
+      (if (>= q n)
+        out
+        (let [r (cond (= 39 (.charCodeAt m q)) (inc q)
+                      (and (starts-at? m q "(quote") (< (+ q 6) n) (contains? space-bytes (.charCodeAt m (+ q 6))))
+                      (loop [r (+ q 7)] (if (and (< r n) (contains? space-bytes (.charCodeAt m r))) (recur (inc r)) r))
+                      :else nil)
+              at? (fn [i] (and (< i n) (alpha? (.charCodeAt m i))))]
+          (cond
+            (nil? r) (recur (inc q) out)
+            (at? r) (let [e (loop [e (inc r)] (if (and (< e n) (lib-byte? (.charCodeAt m e))) (recur (inc e)) e))]
+                      (recur e (conj out (.slice m r e))))
+            (and (< r n) (or (= 91 (.charCodeAt m r)) (= 40 (.charCodeAt m r))) (at? (inc r)))
+            (let [[f j] (read-form m r n false)] (recur j (into out (spec-names f))))
+            :else (recur (inc q) out)))))))
+
+'''
+end_old='''   (where `s` holds a `(`), or nil when no match starts there."
+  [s i n]'''
+end_new='''   (where `s` holds a `(`), or nil when no match starts there. A quoted list in it, a prefix list, may hold lists itself."
+  [s i n]'''
+c_old='''              (= c 40) (let [k (loop [k (inc j)]
+                                 (cond (>= k n) nil'''
+c_new='''              (and (= c 40) (or (= 39 (.charCodeAt s (dec j))) (starts-at? s j "(quote")))
+              (let [k (loop [k (inc j) d 1]
+                        (cond (= d 0) k (>= k n) nil
+                              :else (recur (inc k) (let [b (.charCodeAt s k)] (cond (= b 40) (inc d) (= b 41) (dec d) :else d)))))]
+                (when k (recur k)))
+              (= c 40) (let [k (loop [k (inc j)]
+                                 (cond (>= k n) nil'''
+ed('src/vs/main/read.vs',[(R[i:j],new),(old_ql,new_ql),(end_old,end_new),(c_old,c_new),
+ ('''Reader conditionals''','''Reader conditionals''') if False else ('''every lib quoted in it, `'a.b`, `'[a.b …]`,
+   `(quote a.b)`, `(quote [a.b …])`."''','''every lib quoted in it, `'a.b`, `'[a.b …]`,
+   `(quote a.b)`, `(quote [a.b …])`, a prefix list's (libspecs) among them."'''),
+ ('''(into acc (rest (nth clause 2))) acc))
+                        []''','''(into acc (mapcat libspecs (rest (nth clause 2)))) acc))
+                        []'''),
+ ('''      (distinct-strings (keep spec-git-dep specs)))''','''      (distinct-strings (keep (fn [s] (spec-git-dep [:coll "[" s])) specs)))'''),
+ ('''(mapcat (fn [spec] (when (coll-form? spec "[") (names-of (kv (rest (nth spec 2)) ":refer"))))
+                                   (rest (nth c 2)))''','''(mapcat (fn [s] (names-of (kv (rest s) ":refer"))) (mapcat libspecs (rest (nth c 2))))'''),
+])
+ed('src/vs/main/compose.vs',[('(str "requires-v1-" dl)','(str "requires-v2-" dl)'),('"toprequires-v1"','"toprequires-v2"')])
+B=open(D+'old/src/vs/main/build.vs',encoding='utf-8').read()
+k=B.index('        specs (fn specs [x]'); l=B.index('\n',k)+1
+ed('src/vs/main/build.vs',[(B[k:l],'''        specs (fn specs [x] (if-not (rd/coll-form? x) [] (let [ss (filter (fn [s] (= ns (first s))) (rd/libspecs x))] (if (seq ss) ss (mapcat specs (nth x 2))))))]
+''')])

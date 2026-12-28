@@ -1,0 +1,1 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la/s3/drv; PRIO=2 /home/user/k6logs/share timeout 900 /home/user/valuescript/bin/vs run driver.vs > out 2>&1; echo rc $? >> out; cat out

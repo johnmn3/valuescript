@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num
+bash $N/pr/run.sh default_core_promise_test.vs def red.def; bash $N/pr/run.sh probe.vs def probe.def

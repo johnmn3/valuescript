@@ -1,0 +1,1 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd $N; bash front8.sh; test -s front/front8.wasm && bash all/nb2.sh $N/front/front8.wasm; echo F8-END

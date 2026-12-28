@@ -1,0 +1,7 @@
+# re3.sh: boot emitted again after an edit; its changed functions put into the compile image
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd $N/all/em; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4 V=.; s=$SECONDS
+[ -n "$SKIP" ] || cp $N/all/repo/src/vs/kernel/wasm/boot.vs k/boot-e3.vs
+[ -n "$SKIP" ] || bash toolchain/dsl-emit wat-port.wasm k/boot-e3.vs boot-e3.wat w-boot-e3 2>&1 | tail -1; wat2wasm --enable-threads --enable-exceptions boot-e3.wat -o boot-e3.wasm; echo "emit rc $? $((SECONDS-s)) s"
+FIX="\$ses_cond:107525" python3 -I ../splice/splice.py ../img/byform2.wasm ../img/byform3.wasm $V/closures.wasm,$V/closures.wat,$V/closures.wasm,$V/closures.wat $V/program_runtime-e2.wasm,$V/program_runtime-e2.wat,$V/program_runtime-e2.wasm,$V/program_runtime-e2.wat $V/vars-new.wasm,$V/vars-new.wat,$V/vars-new.wasm,$V/vars-new.wat $V/boot-new.wasm,$V/boot-new.wat,$V/boot-e3.wasm,$V/boot-e3.wat 2>&1 | cut -c1-500; wasm-validate --enable-threads --enable-exceptions ../img/byform3.wasm && echo VALID
+cp ../img/byform2.names ../img/byform3.names; cp ../img/byform2.symtab ../img/byform3.symtab
+bash $N/all/nb2.sh $N/all/img/byform3.wasm

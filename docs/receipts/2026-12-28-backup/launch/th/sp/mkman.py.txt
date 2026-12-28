@@ -1,0 +1,13 @@
+# mkman.py: the session's modules in the stored records' canonical form, and their load list
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/th/pr.py').read().split('for i,x')[0].replace('/th/s/','/th/sp/s/'))
+import os
+D=P[:-2]+'c/'; os.makedirs(D,exist_ok=True)
+ar={int(l.split()[2]):int(l.split()[3]) for l in open(P[:-2]+'s.rows',encoding='latin1') if l.startswith('A ')}
+out=[]
+for i,x in enumerate(r):
+    can=R.canonical(open(P+f'm{i}.wasm','rb').read(),x['leaves'])
+    b=can[0] if isinstance(can,tuple) else can
+    p=D+f'r{i}.wasm'; open(p,'wb').write(b)
+    n=x['name'] or f'__form{i}'
+    out.append(f"{p} fn {n} {ar[i]}" if x['kind']==1 else f'{p} form {n}')
+open(P[:-2]+'c.man','w').write('\n'.join(out)+'\n'); print(len(out),out[-1])

@@ -1,0 +1,5 @@
+# stepS.sh: the unchanged launch with the snapshot, sampled; and the write's cost (VS_MESH_SNAP=0 against a first write)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front8.wasm; M=$N/m; L=$M/log; source /home/user/k6logs/env; cd $M
+go(){ l=$1; bash $M/umm.sh um $l 400 > $L/$l.log 2>&1; echo "$l: $(grep -ao 'FIRST PAGE.*' $L/$l.log) | $(grep -ac equal $L/$l.log) equal"; }
+go w0; go w1; for i in 1 2 3; do VS_MESH_SNAP=0 go nosnap$i; rm -f /dev/shm/rc-um/u/vs-hosts/vs-embed-native-mesh/*.snap*; go write$i; go snap$i; bash jvme.sh s$i /home/user/um/src 2>&1 | tail -1; done
+rm -f pf/E.*; for i in 1 2; do LD_PRELOAD=$M/pf/e.so bash $M/umm.sh um ps 100 > $L/ps.log 2>&1; grep -a FIRST $L/ps.log; done; ls -la pf/E.*; ls -la /dev/shm/rc-um/u/vs-hosts/vs-embed-native-mesh | cut -c20-50; echo STEPS-END

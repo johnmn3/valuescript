@@ -1,0 +1,28 @@
+# on top of p.wasm: THE VALUE'S MEMBERS (0..3), the service arm's call to them, and boot.vs's own four functions (type check only)
+import sys,re,subprocess,json; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/g2x')
+from w import *
+exec(open('map.py').read()); PB=idx('/home/user/k6img/P/src/vs/kernel/wasm/boot.vs')
+m=M('p.wasm'); n=m.nimp; J=json.load(open('own.json')); new=J['new']; W='/dev/shm/g2x/val/w/'
+def comp(file,res):
+    w=open(file).read(); w=w[:w.rindex('(export')] if '(export' in w else w
+    w=re.sub(r'call \$([^\s()]+)',lambda g:'call %d'%res(g[1]),w)
+    open('f.wat','w').write('(module (memory 1) '+w+')'); subprocess.run(['wat2wasm','--no-check','--enable-all','f.wat','-o','f.wasm'],check=True)
+    return M('f.wasm').code[0]
+def add(code,t): m.code.append(code); m.fty.append(t); return n+len(m.code)-1
+ubv=add(comp(W+'v.wat3285.wat',lambda x:{'img_fnp':3687,'unbound_throw':3702}[x]),m.fty[5167-n]); new['fn_unbound_val']=ubv
+val={}
+for k in range(4):
+    c=m.code[98210+k-n]; p=c.index(b'\x20'+U(k)+b'\x10'+U(5212)+b'\x22'+U(k+1)+b'\x04\x7f')
+    q=p+len(b'\x20'+U(k)+b'\x10'+U(5212)+b'\x22'+U(k+1)+b'\x04\x7f')
+    args=b'\x20'+U(k+1)+b''.join(b'\x20'+U(j) for j in range(k))+b'\x10'
+    assert c[q:q+len(args)]==args; q+=len(args)
+    while c[q]&128: q+=1
+    q+=1; assert c[q]==5; q+=1; assert c.endswith(b'\x0b\x0b')
+    b=c[:p]+c[q:-1]; assert b.count(b'\x10'+U(new['fn_unbound']))==1
+    val[k]=add(b.replace(b'\x10'+U(new['fn_unbound']),b'\x10'+U(ubv)),m.fty[98210+k-n]); new['value%d'%k]=val[k]
+arm={}
+for k in range(4):
+    pat=b'\x20\x00\x45\x04\x40'+b''.join(b'\x20'+U(j+2) for j in range(k))+b'\x20\x01\x10'+U(98210+k)+b'\x0f\x0b'
+    h=[i+n for i,c in enumerate(m.code) if pat in c]; print('service arm',k,h,[m.code[i-n].count(pat) for i in h],[len(m.code[i-n]) for i in h]); arm[k]=h
+    for i in h: m.code[i-n]=m.code[i-n].replace(pat,pat.replace(b'\x10'+U(98210+k),b'\x10'+U(val[k])))
+open('p2.wasm','wb').write(m.out()); json.dump({'own':J['own'],'new':new,'arm':arm},open('own2.json','w'))

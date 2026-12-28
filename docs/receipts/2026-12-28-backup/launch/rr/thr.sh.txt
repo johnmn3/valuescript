@@ -1,0 +1,3 @@
+A=/tmp/claude-0/s/034846819771/scratchpad/la
+( sleep 9; for p in $(pgrep -f 'th/emb/vs-embed-native mesh'); do echo "pid $p threads $(ls /proc/$p/task | wc -l)"; for t in /proc/$p/task/*; do echo "$(cat $t/comm) $(awk '{print $3" user "$14" sys "$15}' $t/stat)"; done; done; sleep 9;  for p in $(pgrep -f 'th/emb/vs-embed-native mesh'); do for t in /proc/$p/task/*; do echo "$(cat $t/comm) $(awk '{print $3" user "$14" sys "$15}' $t/stat)"; done; done ) > $A/s3/rr/thr.log 2>&1 &
+N=0 LIM=60 bash $A/s3/rr/umr.sh th 3 | grep FIRST; wait; cat $A/s3/rr/thr.log

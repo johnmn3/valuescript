@@ -1,0 +1,45 @@
+import json,heapq,sys,io,contextlib
+src=open('/tmp/claude-0/s/034846819771/scratchpad/inc/par.py').read(); src=src[:src.index('def run(items')]
+g={}
+with contextlib.redirect_stdout(io.StringIO()): exec(src,g)
+dep,w,n,own=g['dep'],g['w'],g['n'],g['own']
+sp=json.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/par/split.json')); defs=json.load(open('defs.json'))
+files={s for s in w if s not in own}; load={}; miss=[]
+for s in files:
+    r=[v for k,v in sp.items() if s.endswith(k)]
+    if r: load[s]=r[0]['load']+r[0]['dump']+.1
+kb=sum(w[s] for s in load)/1000; rate=sum(load.values())/kb
+for s in files:
+    if s not in load: miss.append(s[-28:]); load[s]=rate*w[s]/1000
+D={}
+def clos(s):
+    if s not in D: D[s]=set(); D[s]=set().union(*[{d}|clos(d) for d in dep[s] if d in files]) if dep[s]&files else set()
+    return D[s]
+for s in files: clos(s)
+idx={}
+print(len(files),'files, load',round(sum(load.values()),1),'s (not measured:',miss,') KB',sum(w[s] for s in files)//1000,'records',sum(n[s] for s in files))
+EVE=13.0   # the whole of VS's core installed once a session (13,488 records; measured 9 to 10 s of the first bundle, 15 by the fit)
+def sim(S,cores,wkb,fact=.029,lib=.0035,eve=EVE,start=1.4,cont=1.0,w0=.05,plan=.1,facts=True):
+    wr={a:w[a]/1000*wkb+w0+n[a]*.0022 for a in files}   # + the install entries, 2.2 ms a record (51 s for the whole tree)
+    rev={a:[b for b in files if a in dep[b]] for a in files}; cp={}
+    def c(a):
+        if a not in cp: cp[a]=load[a]+wr[a]+max([c(b) for b in rev[a]],default=0)
+        return cp[a]
+    for a in files:c(a)
+    have=[set() for _ in range(S)]; st=[0]*S; idle=set(range(S)); todo=set(files); wrote=set(); wq=[]; busy=[]; run=0;t=0; left=len(files); cpu=dict(start=0,install=0,facts=0,load=0,write=0)
+    def ic(a,j):
+        m=D[a]-have[j]; return sum(n[d] for d in m)*lib, (sum(defs.get(d,(0,0))[1] for d in m)*fact if facts else 0)
+    while left:
+        while run<cores:
+            cand=[(sum(ic(a,j))-.6*cp[a]+(0 if st[j] else 3),a,j) for j in idle for a in todo if all(d in wrote or d in have[j] for d in D[a])]
+            if wq: _,a=heapq.heappop(wq); heapq.heappush(busy,(t+wr[a]*cont,1,a,-1)); cpu['write']+=wr[a]; run+=1; continue
+            if not cand: break
+            _,a,j=min(cand); idle.discard(j); todo.discard(a); x,y=ic(a,j); s0=0 if st[j] else start+eve; st[j]=1
+            cpu['start']+=s0; cpu['install']+=x; cpu['facts']+=y; cpu['load']+=load[a]+plan
+            have[j]|=D[a]|{a}; heapq.heappush(busy,(t+(s0+x+y+load[a]+plan)*cont,0,a,j)); run+=1
+        t,k,a,j=heapq.heappop(busy); run-=1
+        if k==0: idle.add(j); heapq.heappush(wq,(-cp[a],a))
+        else: wrote.add(a); left-=1
+    return round(t,1),{k:round(v) for k,v in cpu.items()},max(cp.values())
+for nm,o in(('writer as today',dict(wkb=.011)),('writer 4 times faster',dict(wkb=.0028)),('writer as today, core ready in the image',dict(wkb=.011,eve=0)),('writer 4 times faster, core ready',dict(wkb=.0028,eve=0)),('.. and facts carried by the record (no analysis)',dict(wkb=.0028,eve=0,facts=False))):
+    r=[sim(S,4,**o) for S in(1,2,3,4)]; print(f'{nm:50s}',[x[0] for x in r],'cores shared 1.25:',[sim(S,4,cont=1.25,**o)[0] for S in(2,3,4)],'cpu at 3',r[2][1],'chain %.0f'%r[2][2])

@@ -1,0 +1,12 @@
+# kit.sh (sourced): the rounds' parts. Every line: inference on, seat off, host C compiler, library folders given, cache in RAM
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; M=$N/m; L=$M/log; source /home/user/k6logs/env; cd $M
+SW="inference on, seat off, host C compiler, library folders given, cache in RAM"
+save(){ rm -rf "/dev/shm/st-${1:?}"; mkdir -p /dev/shm/st-$1/vs /dev/shm/st-$1/umt; U=/dev/shm/rc-$1/u; for x in $U/vs/* $U/vs/.[a-z]*; do [ -e "$x" ] || continue; case $x in */aot) cp -al $x /dev/shm/st-$1/vs/;; *) cp -a $x /dev/shm/st-$1/vs/;; esac; done; cp -al $U/vs-hosts /dev/shm/st-$1/; }
+back(){ rm -rf "/dev/shm/rc-${1:?}"; mkdir -p /dev/shm/rc-$1/u/vs /dev/shm/rc-$1/w; S=/dev/shm/st-$1; for x in $S/vs/*; do case $x in */aot) cp -al $x /dev/shm/rc-$1/u/vs/;; *) cp -a $x /dev/shm/rc-$1/u/vs/;; esac; done; cp -al $S/vs-hosts /dev/shm/rc-$1/u/; }
+# go <rc> <label> [limit]: one launch, its pages against the JVM's unedited ones
+go(){ l=$2; for w in $(seq 60); do r=$(/home/user/k6logs/ram); [ $r -ge 5000 ] && break; sleep 5; done; [ $r -ge 5000 ] || { echo "$l: LOW RAM $r, not run"; return 1; }
+  touch $M/mark; sleep 0.05; python3 -I $M/samp.py $L/$l.proc & S=$!; bash $M/ut2.sh $1 $l ${3:-900} > $L/$l.log 2>&1; kill $S; wait $S 2>/dev/null; cp /dev/shm/umv-$1/b1 $L/$l.b1 2>/dev/null; R=$(ls -d /dev/shm/rc-$1/u/vs/run-records/*/*um_run.vs)
+  echo "$l: $(grep -ao 'FIRST PAGE.*' $L/$l.log) | $(grep -ac equal $L/$l.log) equal | records $(find $R/records -name record | wc -l), written $(find $R/records -name record -newer $M/mark | wc -l) | ram $r"; grep -a 'KILLED\|Killed' $L/$l.log; }
+# put <file> <original> <sed>: an edit that keeps the file's inode; put back restores its time too
+put(){ sed "$3" $2 > $M/ed.tmp; cmp -s $2 $M/ed.tmp && echo "EDIT CHANGED NOTHING"; cat $M/ed.tmp > $1; }
+unput(){ cat $2 > $1; touch -r $2 $1; }

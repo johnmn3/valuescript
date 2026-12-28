@@ -1,0 +1,7 @@
+# re6.sh: program_runtime and boot emitted again; their changed functions put into the compile image (byform4 -> byform5) and program_runtime's into the core (core3 -> core4)
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd $N/all/em; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4 V=.; s=$SECONDS
+if [ -z "$SKIP" ]; then for m in program_runtime boot; do cp $N/all/repo/src/vs/kernel/wasm/$m.vs k/$m-e6.vs; bash toolchain/dsl-emit wat-port.wasm k/$m-e6.vs $m-e6.wat w-$m-e6 2>&1 | tail -1; wat2wasm --enable-threads --enable-exceptions $m-e6.wat -o $m-e6.wasm; echo "emit $m rc $? $((SECONDS-s)) s"; done; fi
+q(){ echo $V/$1.wasm,$V/$1.wat,$V/$2.wasm,$V/$2.wat; }
+FIX="$FIXI" python3 -I ../splice/splice.py ../img/byform4.wasm ../img/byform5.wasm $(q closures closures) $(q program_runtime-e4 program_runtime-e6) $(q vars-new vars-new) $(q boot-e3 boot-e6) 2>&1 | cut -c1-900; wasm-validate --enable-threads --enable-exceptions ../img/byform5.wasm && echo IMAGE VALID
+FIX="$FIXC" python3 -I ../splice/splice.py ../nb/core3.wasm ../nb/core4.wasm $(q closures closures) $(q program_runtime-e5 program_runtime-e6) $(q vars-new vars-new) 2>&1 | cut -c1-900; wasm-validate --enable-threads --enable-exceptions ../nb/core4.wasm && echo CORE VALID
+cp ../img/byform4.names ../img/byform5.names; cp ../img/byform4.symtab ../img/byform5.symtab; cp ../nb/core3.wasm.tcb.json ../nb/core4.wasm.tcb.json; cp ../nb/core3.run ../nb/core4.run; echo "all $((SECONDS-s)) s"

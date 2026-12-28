@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3
+bash all/nb2.sh $PWD/front/front6.wasm
+echo "== lfn red (front5, byform4, core3, engine T)"; ENG=T FRONT=$PWD/front/front5.wasm bash lfn.sh

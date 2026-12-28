@@ -1,0 +1,8 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/shim.clj")
+(shim/load-vs "/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/src/vs/main/cut.vs")
+(let [{:keys [files requires macros size]} (clojure.edn/read-string (slurp "/dev/shm/rx/rep/cut.edn")) f (resolve 'vs.main.cut/cut)
+      total (reduce + (vals size)) t (System/currentTimeMillis) cs (mapv (fn [n] (f n files requires macros size 30000)) [1 2 3])]
+  (println "total" total "in" (- (System/currentTimeMillis) t) "ms")
+  (doseq [[n c] (map vector [1 2 3] cs)] (println n (count (:first c)) (mapv count (:others c)) (map (fn [p] (last (clojure.string/split p #"%"))) (:rest c)) (:length c))
+    (when c (spit (str "/dev/shm/rx/rep/cutv" n ".txt") (clojure.string/join "\n" (concat (map (fn [p] (str "P " p)) (:first c)) (mapcat (fn [k o] (map (fn [p] (str "Q" k " " p)) o)) (range) (:others c)) (map (fn [p] (str "rest " p)) (:rest c)))))))
+  (println "sessions" (map (fn [[c m]] ((resolve 'vs.main.cut/sessions) c m)) [[4 8336] [4 5000] [4 3000] [2 9000] [3 9000] [8 nil]])))

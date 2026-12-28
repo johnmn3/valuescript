@@ -1,0 +1,121 @@
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -25650,9 +25650,12 @@
+          (wasm/set! x (dskey k))
+          (wasm/when (wasm/< x 0) (oom_map))
+          ;; the key held with a value identical to v: the map itself, as Clojure's assoc answers (UP1 finish; MEASURED
+-         ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904)
+-         (wasm/when (pg_kp m x)
+-           (wasm/when (ident_raw (pg_rt_get m x) v)
++         ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904). ONE probe:
++         ;; the value, or -1 where the key is not held (no block has that address; a refused scratch answers it too, and
++         ;; the write below then decides). It was two, the key's hash made in each
++         (wasm/set! r (pg_hm_get_or m x -1))
++         (wasm/when (wasm/>= r 0)
++           (wasm/when (ident_raw r v)
+              (dskey_free x)
+              (wasm/return m)))
+          (wasm/set! r (pg_hm_assoc_off m x v))
+--- a/src/vs/kernel/wasm/hamt.vs
++++ b/src/vs/kernel/wasm/hamt.vs
+@@ -647,29 +647,18 @@
+        (wasm/let [span     :- :i64 (key_canonical_span key_off)
+                key_data :- :i32 (wasm/i32-wrap-i64 (wasm/shr-u span 32))
+                key_len  :- :i32 (wasm/i32-wrap-i64 span)
+-               buf      :- :i32 (alloc_block 4)   ;; class 4 = 64 B: the 8-B cookie @0, the 16-B key hash @32
+-               hash_off :- :i32 0
++               ;; the 8-B cookie @0, the 16-B key hash @32: THIS THREAD's 64-B scratch, as hm_get_or_off below takes it
++               ;; (its note holds rule 12's clauses); before, one block claimed and freed a lookup, and lost when a page
++               ;; fault unwound out of hm_get
++               buf      :- :i32 (thw_hm_scratch)
+                found    :- :i32 0
+-               val_off  :- :i32 0
+-               discard  :- :i32 0]
++               val_off  :- :i32 0]
+          ;; Couldn't even stage the read — return NIL.
+          (wasm/when (wasm/< buf 0) (wasm/return (hm_get_off_nil)))
+-         ;; Stage the 16-B xxh3_128 key hash in its own class-3 block.
+-         ;; (A separate alloc rather than reusing buf's tail: hm_get
+-         ;; writes the 8-B cookie at buf+0..7 and reads key_data — both
+-         ;; must stay live across the call, and a 16-B hash + 8-B cookie
+-         ;; would overlap inside one 32-B block at the wrong moment.)
+-         ;; perf-1brc 2026-10-25: the hash rides the same call-local block, past the cookie (buf is class 4, 64 B: the
+-         ;; 8-B cookie @0, the 16-B hash @32 — they never overlap) — one allocation a lookup, not two
+-         (wasm/set! hash_off (wasm/+ buf 32))
+-         (xxh3_128 key_data key_len hash_off)
+-         (wasm/set! found (hm_get root hash_off key_data key_len buf))
+-         ;; Resolve the value-ExtCID offset (map-internal, survives the
+-         ;; scratch free) BEFORE freeing buf. val_off is garbage
+-         ;; on a miss but unused there.
++         (xxh3_128 key_data key_len (wasm/+ buf 32))
++         (wasm/set! found (hm_get root (wasm/+ buf 32) key_data key_len buf))
++         ;; the value slot's offset (map-internal); garbage on a miss, unused there
+          (wasm/set! val_off (wasm/i32-load buf :memory data))
+-         ;; Free this call's block (the cookie and the hash are dead now).
+-         (wasm/set! discard (free_block_off buf))
+          ;; Miss → NIL.
+          (wasm/when (wasm/zero? found) (wasm/return (hm_get_off_nil)))
+          ;; Hit: val_off points at the stored 64-B value slot; resolve
+--- /dev/null
++++ b/test/vs/assoc_one_probe_test.vs
+@@ -0,0 +1,60 @@
++;; assoc_one_probe_test.vs: `assoc` of a key asks the map once for the value it holds (program_runtime.vs passoc), and the
++;; kernel's get (hamt.vs hm_get_off) stages its probe in the thread's scratch, no block of its own. The answers, and that
++;; each block made on the way is let go exactly once: as many frees as makes, and no drop of a block nobody holds (UNHELD,
++;; index 6 of the tally's counters). It asked twice, contains? and then get, before.
++(ns assoc-one-probe-test
++  (:require [clojure.test :refer [deftest is testing]]
++            [vs.memstat :as m]))
++
++(defn- unheld [] (nth (:counters (m/tally)) 6))
++(defrecord R [a b])
++
++(deftest the-same-value-answers-the-same-map
++  (let [v [1 2] m {:a 1 :b v :c nil "s" :t 7 :seven [1] :vec}]
++    (is (identical? m (assoc m :a 1)))
++    (is (identical? m (assoc m :b v)))
++    (is (identical? m (assoc m :c nil)))
++    (is (identical? m (assoc m "s" :t)))
++    (is (identical? m (assoc m 7 :seven)))
++    (is (identical? m (assoc m [1] :vec)))))
++
++(deftest another-value-or-a-new-key
++  (let [m {:a 1 :c nil}]
++    (is (= {:a 2 :c nil} (assoc m :a 2)))
++    (is (= {:a nil :c nil} (assoc m :a nil)))
++    (is (= {:a 1 :c 3} (assoc m :c 3)))
++    (is (= 3 (count (assoc m :d nil))) "a new key with nil is an entry")
++    (is (contains? (assoc m :d nil) :d))
++    (is (= 2 (count m)))
++    (is (= {:a 1} (assoc nil :a 1)))
++    (is (= {:a -1} (assoc {:a 1} :a -1)))
++    (is (= {:a -1} (assoc {:a -1} :a -1)))
++    (is (= {"a" 2 "b" 1} (assoc (sorted-map "b" 1) "a" 2)))
++    (is (= ["a" "b"] (keys (assoc (sorted-map "b" 1 "a" 0) "a" 2))))
++    (is (= (->R 1 3) (assoc (->R 1 2) :b 3)))
++    (is (= [1 9] (assoc [1 2] 1 9))))
++  (let [m (reduce (fn [m i] (assoc m i (* i i))) {} (range 2000))]
++    (is (= 2000 (count m)))
++    (is (every? (fn [i] (identical? m (assoc m i (get m i)))) (range 0 2000 97)))
++    (is (= -5 (get (assoc m 1234 -5) 1234)))
++    (is (= (* 1234 1234) (get m 1234)))))
++
++(defn- turns [f n] (loop [i 0] (when (< i n) (f i) (recur (inc i)))))
++(defn- made-and-freed [f n]
++  (turns f 50)
++  (vs.core/start-alloc-tracking)
++  (turns f n)
++  (let [rows (vs.core/stop-alloc-tracking)] [(reduce + (map :allocs rows)) (reduce + (map :frees rows))]))
++
++(def big (reduce (fn [m i] (assoc m [i :k] i)) {:a 1} (range 100)))
++(deftest each-block-is-freed-once
++  (doseq [[what f] [["a keyword key, the same value" (fn [i] (assoc big :a 1))]
++                    ["a vector key, the same value" (fn [i] (assoc big [7 :k] 7))]
++                    ["a vector key, another value" (fn [i] (assoc big [7 :k] i))]
++                    ["a new vector key" (fn [i] (assoc big [i :new] i))]
++                    ["contains? and get of a vector key" (fn [i] (get big [7 :k]) (get big [i :no]))]]]
++    (let [u (unheld) [made freed] (made-and-freed f 1000)]
++      (is (<= (abs (- made freed)) 20) (str what ": made " made ", freed " freed))
++      (is (= u (unheld)) (str what ": a drop of a block nobody holds"))))
++  (is (= 101 (count big)))
++  (is (= (range 100) (map (fn [i] (get big [i :k])) (range 100)))))

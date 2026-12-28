@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/cli
+for f in deps clj deps_api; do sed -e 's/(\.slice /(subs /g' -e 's/catch :default/catch Throwable/g' -e 's/(\.-length /(count /g' -e 's/(\.charCodeAt \([a-z]*\) /(int (.charAt \1 /g' w/vs/main/$f.vs | sed 's/(int (\.charAt \([a-z]*\) \([a-z]*\|([^()]*)\))/(int (.charAt \1 \2))/' > bb/vs/main/$f.clj; done

@@ -1,0 +1,23 @@
+import sys; from ph import *
+import re
+root=sys.argv[3] if len(sys.argv)>3 and sys.argv[3]!='-' else None
+def base(x): return x.split('.part.')[0].split('~')[0].lstrip('\x01')
+def kern(x): 
+    m=re.match(r'U_(\d+)',x); return int(m.group(1)) if m else None
+for a,b in W:
+    I=[i for i,t in enumerate(T) if a<=t<b and (not root or root in K[i])]
+    if not I: continue
+    n=len(I); c=collections.Counter(); g=collections.Counter(); inc=collections.Counter()
+    for i in I:
+        s=N[i]
+        for x in s:
+            y=base(x)
+            if y.startswith(('vs.core/','cohost.core/','vacohost.core/','vs.main','vs.toolchain')) or '/prog:vs.core/' in y: c[y]+=1; break
+        k=[kern(x) for x in s]
+        # what the kernel is doing: the outermost tally operation on the stack
+        g['tally' if any(z is not None and 1031<=z<=1204 for z in k) else 'sha256' if any(z is not None and 451<=z<=470 for z in k) else 'alloc' if any(z is not None and z<=437 and z>=300 for z in k) else 'rest']+=1
+        for y in set(map(base,s)):
+            if y.startswith(('vs.core/','cohost.core/','vacohost.core/')) or '/prog:' in y or 'leg:' in y: inc[y]+=1
+    print('---',a,b,root,n,'samples'); print({k:'%.1f %%'%(100*v/n) for k,v in g.items()})
+    print('NEAREST'); print('; '.join('%.1f %s'%(100*v/n,x) for x,v in c.most_common(30)))
+    print('ANYWHERE'); print('; '.join('%.1f %s'%(100*v/n,x) for x,v in inc.most_common(45)))

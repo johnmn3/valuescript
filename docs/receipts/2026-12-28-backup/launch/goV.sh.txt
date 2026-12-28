@@ -1,0 +1,8 @@
+# goV.sh <name>=<file suffix> …: bundles, compiles, comparison
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3; rm -f wr8.log rx6.log
+A=(); for t in "$@"; do i=${t%%=*}; rm -rf /dev/shm/rx/$i-vs /dev/shm/rx/$i-vs.*; A+=("${t#*=}" /dev/shm/rx/$i-vs); done
+LIM=110 bash jv/run.sh jv/mk3.clj "${A[@]}" 2>&1 | grep 'rror\|xcep\|bytes\|files\|at ' | cut -c1-300
+flock /home/user/k6logs/heavy.lock bash rx6.sh "$@" > rx6.log 2>&1
+B=(); for t in "$@"; do B+=("${t#*=}" /dev/shm/rx/${t%%=*}-vs); done
+rm -rf /dev/shm/rx/wv; WT=/dev/shm/rx/wv LIM=115 bash jv/run.sh jv/wr.clj "${B[@]}" 2>&1 | grep -v 'Reflec\|RECORDS-EMPTY' | cut -c1-300 > wr8.log
+echo WR8-END >> wr8.log

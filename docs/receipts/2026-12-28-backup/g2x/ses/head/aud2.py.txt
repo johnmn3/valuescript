@@ -1,0 +1,18 @@
+import pickle; exec(open('aud.py').read().split("al=[r for r")[0].split("rows=[]")[0].split("K=sys.argv[1]")[0]); 
+rows=pickle.load(open('rows.pkl','rb'))
+TMP={'free_sized','free_block_off','leaf_of_stg','leaf_of_buf','rt_free','free_manual','retire_block','rt_free_manual'}
+def lit(x):
+    try: return int(x.rstrip('N'),0) if isinstance(x,str) else None
+    except ValueError: return None
+def key(v):
+    n=lit(v) if isinstance(v,str) else None
+    if n is None: return str(v)
+    q=(n&0xffffffff).to_bytes(4,'little'); return repr(q.decode()) if all(32<=c<127 for c in q) else str(n)
+al=[r for r in rows if r[4]=='alloc']; val=[r for r in al if not (TMP&set(r[7]))]
+A=[r for r in val if r[5] and r[6]]; B=[r for r in val if r[5] and not r[6]]; C=[r for r in val if not r[5]]
+print('alloc sites',len(al),'temporaries freed in place',len(al)-len(val),'| values: holes',len(A),'whole',len(B),'no store at +0',len(C))
+print('== HOLES'); 
+for r in A: print('%s:%d %s %s %s %s'%(r[0],r[1],r[2],key(r[5][1]),r[6],','.join(r[7])[:60]))
+print('== WHOLE'); print(' '.join('%s:%d:%s'%r[:3] for r in B))
+print('== NONE');
+for r in C: print('%s:%d %s %s %s'%(r[0],r[1],r[2],r[6],','.join(r[7])[:80]))

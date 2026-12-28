@@ -1,0 +1,33 @@
+import sys,collections
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/m/pf/'
+sys.argv=['x','/dev/shm/g2x/me/D2.out','x']
+exec(open(P+'rep.py').read().split("self=collections")[0])
+W=S[:int(66.2/.005)]
+def nm(x): return name(x).split('.part.')[0].split('~')[0]
+T=[[nm(x) for x in reversed(s)] for s in W]
+# deepest front function of interest, first match wins
+order=['java-scan','made-classes','registered-ctor-classes','regs-of','code-lines','requires','top-level-requires','own-names','core-publics','ns-form-span','lang-ns-src?','split-forms','lib-path','core-serves-ns?','jfile','ns-name-line','quoted-idents','java-tables','sha256','stat-sig','read-text']
+C=collections.Counter(); par=collections.defaultdict(collections.Counter)
+for t in T:
+    v=[x.split('/')[-1] for x in t if x.startswith('vs.')]
+    for o in order:
+        if o in v:
+            C[o]+=1; i=v.index(o); 
+            q=[x for x in v[:i] if x in('java-libs','alias-libs','default-libs','with-seat','served-ctx','compose','inc-ns-name','partition-set','unit-marks','found-dirs','java-roots','java-classes','java-regs')]
+            par[o][q[-1] if q else '-']+=1; break
+    else:
+        q=[x.split('/')[-1] for x in t if x.startswith(('vs.main','vs.toolchain'))]; C['other:'+(q[-1] if q else '-')]+=1
+print(sum(C.values())*.005)
+for o,c in C.most_common(48): print('%6.2f %-28s %s'%(c*.005,o,' '.join('%s %.2f'%(a,b*.005) for a,b in par[o].most_common(5))))
+print('---')
+def under(o,ex,skip=()):
+    A=collections.Counter(); B=collections.Counter(); n=0
+    for t in T:
+        s=[x.split('/')[-1] if x.startswith('vs.') else x for x in t]
+        if o in s and not any(e in s for e in ex):
+            i=len(s)-1-s[::-1].index(o); n+=1
+            r=[x for x in s[i+1:] if not x.startswith(('ROW','clo-','closures','program/leg:util','program/prog:vs.core/rt-call','prog-h','U'))]
+            A[' > '.join(r[:3])]+=1
+            q=[x.split('/')[-1] for x in t[:i] if x.startswith(('vs.main','vs.toolchain'))]; B[' < '.join(q[-1:-3:-1])]+=1
+    print('##',o,n*.005); [print('   %6.2f %s'%(c*.005,a[:140])) for a,c in A.most_common(9)]; print('   by', '; '.join('%s %.2f'%(a,c*.005) for a,c in B.most_common(8)))
+under('disk-lines',order[:20]); under('normalize',[]); under('eve-stream-decide',order[:20]+['disk-lines','normalize','compose']); under('inc-ns-name',order[:20]); under('split-forms',[])

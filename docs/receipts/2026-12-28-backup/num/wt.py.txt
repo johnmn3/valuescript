@@ -1,0 +1,13 @@
+# the head of every edit script: works in the worktree, and refuses to write any source outside it
+import os,re,builtins
+W='/home/user/wt-numbers/'; os.chdir(W); _open=builtins.open
+def open(p,mode='r',*a,**k):
+    q=os.path.realpath(p)
+    if any(c in mode for c in 'wax+') and not (q.startswith(W) or q.startswith('/tmp/claude-0/s/034846819771/scratchpad/num/')):
+        raise SystemExit('REFUSED: write outside the worktree: '+q)
+    return _open(p,mode,*a,**k)
+def ed(f,*p):
+    t=open(W+f).read()
+    for a,b in p:
+        assert t.count(a)==1,(f,a,t.count(a)); t=t.replace(a,b)
+    open(W+f,'w').write(t)

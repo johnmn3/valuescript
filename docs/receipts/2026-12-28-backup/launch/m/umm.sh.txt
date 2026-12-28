@@ -1,0 +1,15 @@
+# umv.sh <rc> <label> [limit]: usermanager through the real `vs run um_run.vs` over the overlay: start to first page, five pages against the JVM's. The cache of <rc> is kept between launches
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N RC=$1 L=$2 LIM=${3:-1700} O=/dev/shm/umv-$1; mkdir -p $O/{um,tmp} /dev/shm/rc-$RC/{u,w}; [ -e $O/um/um_run.vs ] || cp -a /home/user/um/. $O/um/; rm -f $O/um/usermanager_db; export LIBF LIBE
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=/dev/shm/rc-$RC/u,workdir=/dev/shm/rc-$RC/w /root/.cache || exit 9; mount --bind $O/um /home/user/um || exit 9
+export VS_AOT_DIR=$N/w9/${ENG:-T2}/src/engine/aot VS_AOT=$N/w9/${ENG:-T2}/src/engine/aot/out/vs-aot VS_EMBED=${EMB:-$N/w9/${ENG:-T2}/src/engine/aot/out/vs-embed-native} VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+export VS_FRONT=${FRONT-$N/front/front5.wasm} VS_CLI_SESSION_IMAGE=$N/all/img/${IMG:-byform4}.wasm VS_RUN_CORE=${CORE-$N/all/nb/core3.wasm} PATH=$N/ov/bin:$PATH
+[ -z "$LIBF" ] || mount --bind $LIBE $LIBF || exit 9
+export VS_CLJ_ROOTS="$(cat /home/user/um-deps/roots-k6.txt)" VS_TYPES=0 VS_SEAT=0 PORT=8163 TMPDIR=$O/tmp VS_HOST=native VS_HOST_OPS=proc,net,fetch,timer,sql,java; cd /home/user/um
+/usr/bin/curl -s -o /dev/null --max-time 2 http://127.0.0.1:$PORT/ && { echo "port taken"; exit 1; }
+echo "$L: load $(cut -d" " -f1-3 /proc/loadavg)"; s=$(date +%s%N); el(){ echo "$(( ($(date +%s%N)-s)/1000000 )) ms"; }
+setsid timeout $LIM env -u L -u LIM -u LIBF -u LIBE vs run um_run.vs > $O/$L.out 2> $O/$L.err < /dev/null & P=$!; c=000
+while kill -0 $P 2>/dev/null; do c=$(/usr/bin/curl -s -o $O/b1 -w "%{http_code}" --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.2; done; echo "$L: FIRST PAGE $c after $(el)"
+J=/tmp/claude-0/s/034846819771/scratchpad/la/p5/jvm
+[ $c = 000 ] || { rm -rf $O/pg; bash /tmp/claude-0/s/034846819771/scratchpad/cli/g3/uf/pages.sh $PORT $O/pg; cmp $O/b1 $J/b1 && echo "first page equal"; diff $O/pg/codes $J/pg/codes && echo "codes equal"; for x in list form save list2; do cmp $O/pg/$x.b $J/pg/$x.b && echo "$x equal"; done; }
+kill -- -$P 2>/dev/null; wait $P; echo "$L: rc $? $(el)"; tail -c 1500 $O/$L.err; tail -c 300 $O/$L.out; for d in /root/.cache/vs/run-records/*/*um_run.vs; do echo "$d: records $(find $d/records -name record | wc -l)"; ls $d | grep -v digests; done; grep -l um_run /root/.cache/vs/run-launch/* | xargs -r head -c 400 '

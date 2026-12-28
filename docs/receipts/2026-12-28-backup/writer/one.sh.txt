@@ -1,0 +1,3 @@
+HVD=$HVD flock /home/user/k6logs/heavy.lock bash /dev/shm/rx/wv/hv.sh $1 > /dev/shm/rx/wv/hv-$1.log 2>&1
+rm -rf /dev/shm/rx/rep/w-$1; mkdir -p /dev/shm/rx/rep/w-$1/rd; cp -r ${HVD:-/dev/shm/rx/wv/hv}/rd/records /dev/shm/rx/rep/w-$1/rd/; ln -sfn rd/records /dev/shm/rx/rep/w-$1/records
+cd /dev/shm/rx/rep; REF=$(ls -d /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/kept/run-records/*/*/ | sed 's#/$##') flock /home/user/k6logs/heavy.lock python3 -I norm.py $1 > eq-$1.log 2>&1; python3 -I oth.py $1 >> eq-$1.log 2>&1; echo ONE-END >> eq-$1.log

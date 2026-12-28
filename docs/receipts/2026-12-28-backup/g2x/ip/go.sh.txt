@@ -1,0 +1,3 @@
+L="clojure/core/protocols.clj instaparse/util.clj instaparse/macros.clj instaparse/auto_flatten_seq.clj instaparse/reduction.clj instaparse/print.clj instaparse/failure.clj instaparse/combinators_source.clj instaparse/gll.clj instaparse/cfg.clj"
+rm -rf /dev/shm/rr-ip; bash /tmp/claude-0/s/034846819771/scratchpad/la/s3/rr/rr.sh ip 1 /tmp/claude-0/s/034846819771/scratchpad/g2x/ip "$L" ip.clj > /tmp/claude-0/s/034846819771/scratchpad/g2x/ip/def.txt 2>&1
+rm -rf /dev/shm/rr-ipo; OWN=1 bash /tmp/claude-0/s/034846819771/scratchpad/la/s3/rr/rr.sh ipo 1 /tmp/claude-0/s/034846819771/scratchpad/g2x/ip "$L" ip.clj > /tmp/claude-0/s/034846819771/scratchpad/g2x/ip/own.txt 2>&1

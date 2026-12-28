@@ -1,0 +1,2 @@
+#!/bin/bash
+J=/tmp/claude-0/s/034846819771/scratchpad/g2x/jvma; echo "ram $(/home/user/k6logs/ram)"; bash $J/v.sh $J/w r3.vs $J/w/r3.out | cut -c1-300 | head -6; cat -v $J/w/r3.out

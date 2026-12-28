@@ -1,0 +1,90 @@
+import sys
+def sub(f,prs):
+    s=open(f,encoding='utf-8',errors='surrogateescape').read()
+    for a,b,n in prs:
+        assert s.count(a)==n,(f,a[:60],s.count(a)); s=s.replace(a,b)
+    open(f,'w',encoding='utf-8',errors='surrogateescape').write(s)
+N='new/src/'
+s=open(N+'vs/main/seat.vs').read().rstrip('\n')
+s+='''
+
+;; THE SEAT'S NATIVE CODE is made by the launch, not by the program's first call into it. MEASURED before (2026-12-27, a
+;; first launch of a program that decodes one Base32 text): the program was running at 233 s, its first call began the
+;; build of seat.wasm then and got its answer 29 s later.
+(def ^:private at-work "seat folder -> the child building its native code" (atom {}))
+
+(defn- seat-of "the folder of the seat `ctx` runs with, or nil" [ctx]
+  (some (fn [r] (when (str/ends-with? r "/seat.vs-src")
+                  (let [d (.slice r 0 (- (.-length r) 12))] (when (fs/file? (str d "/seat.wasm")) d))))
+        (roots-of ctx "VS_JAVA_ROOTS")))
+
+(defn native!
+  "begins the build of the seat's native code beside whatever `ctx` does next, once per seat; ctx. One that is built
+   already is found at once by the child"
+  [ctx]
+  (when-let [d (seat-of ctx)]
+    (when-not (contains? @at-work d)
+      (swap! at-work assoc d (h/proc-spawn [(b/aot ctx) "--build" (str d "/seat.wasm")] {:in :null :out :null :err :null}))))
+  ctx)
+
+(defn native-ready!
+  "waits for the seat's native code, before a program that may call it starts; ctx. A build that did not come about is asked
+   for once more here, where its words are read: they go to stderr and the program starts, a use of the seat being its error"
+  [ctx]
+  (when-let [d (seat-of ctx)]
+    (when-not (and (contains? @at-work d) (= 0 (:exit (try (h/proc-wait (get @at-work d)) (catch :default _ nil)))))
+      (let [r (b/aot-build ctx (str d "/seat.wasm"))]
+        (when-not (= 0 (:exit r))
+          (b/errln! ctx (str "vs: the Java classes this program names have no native code: " (str/trim (or (:err r) "")))))))
+    (swap! at-work dissoc d))
+  ctx)
+'''
+open(N+'vs/main/seat.vs','w').write(s)
+sub(N+'vs/main/run.vs',[
+ ('(if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)   ;; ctx0','(if (str/ends-with? file ".vs") (seat/native! (seat/with-seat ctx file)) ctx)   ;; ctx0',1),
+ ('          ctx (seat/with-seat ctx file)\n          stem','          ctx (seat/native! (seat/with-seat ctx file))\n          stem',1),
+ ('  ([ctx tw tn workers args capture map!]\n','  ([ctx tw tn workers args capture map!]\n   (seat/native-ready! ctx)\n',1)])
+sub(N+'vs/main/build.vs',[
+ ('(let [r (h/proc-wait nil) i (get running (:id r))]\n            (recur todo (dissoc running (:id r)) (or (done! i (:exit r)) any?)))',
+  '(let [r (h/proc-wait nil) i (get running (:id r))]   ; nil: another\'s child (a seat\'s native build, seat.vs)\n            (recur todo (dissoc running (:id r)) (or (and i (done! i (:exit r))) any?)))',1),
+ ('          (fs/write-file (str lk "/s" (first w) "/rc.txt") (str (:exit r) "\\n"))','          (when w (fs/write-file (str lk "/s" (first w) "/rc.txt") (str (:exit r) "\\n")))   ; nil: another\'s child (seat.vs native!)',1)])
+sub(N+'engine/aot/vs-aot.c',[
+ (''' * the user's javac first. Test: aot/test/no-java.c. */
+#define NATIVE_BYTES (64 * 1024)
+''',''' * the user's javac first. A large module is translated natively too while the JVM's emitter is not made ready here (its
+ * classes compiled, for which the Endive jar is there): the seat of a program's Java classes, 6 MB, made a first launch
+ * fetch and compile it (2026-12-27). One too large for the native translator's heap goes to the JVM (emit_c). Test:
+ * aot/test/no-java.c. */
+#define NATIVE_BYTES (64 * 1024)
+static int JVM_ONLY;   /* the native translator ran out of its heap on this module, and there is a JVM */
+static int emitter_compiled(const char *cache);
+''',1),
+ ('  if (jvm_reachable() && (bytes <= 0 || bytes > NATIVE_BYTES)) return 0;\n','  if (jvm_reachable() && (JVM_ONLY || ((bytes <= 0 || bytes > NATIVE_BYTES) && emitter_compiled(cache)))) return 0;\n',1),
+ ('''/* `vs-aot --emitter`: what''','''static int emitter_compiled(const char *cache) {   /* the JVM's emitter stands in the toolchain, its classes compiled */
+  char modc[4500], enc[4400], cls[4400], cc[4500];
+  snprintf(modc, sizeof modc, "%s/../emit-c/spike/modc/ModC.java", aot_dir());
+  encoding_patch(enc, sizeof enc);
+  emitter_classes(cache, modc, enc, cls, sizeof cls);
+  if (!cls[0]) return 0;
+  snprintf(cc, sizeof cc, "%s/spike/modc/ModC.class", cls);
+  return exists(cc);
+}
+/* `vs-aot --emitter`: what''',1),
+ ('''  if (!ok && native && log_has(log, NATIVE_OOM)) {
+''','''  if (!ok && native && log_has(log, NATIVE_OOM) && jvm_reachable() && !JVM_ONLY && !getenv("VS_AOT_MODC")) {
+    note("vs-aot: too large for the native module compiler's heap%s: the JVM emits it\\n", "");
+    rm_rf(tmp);
+    unlock(lock);
+    JVM_ONLY = 1;
+    emit_c(wasm, names, cache, keydir, tid);
+    JVM_ONLY = 0;
+    return;
+  }
+  if (!ok && native && log_has(log, NATIVE_OOM)) {
+''',1),
+ ('''      char nat[4400];
+      if (native_translator(cache, tid, 0, nat, sizeof nat)) die_too_large(failed);
+''','''      char nat[4400];
+      JVM_ONLY = 1;   /* a Java has come: it builds this one, whether its emitter is ready or not */
+      if (native_translator(cache, tid, 0, nat, sizeof nat)) die_too_large(failed);
+''',1)])

@@ -1,0 +1,3 @@
+J=/root/.m2/repository/org/clojure; R=/home/user/um-deps/roots; cd /dev/shm/g2x; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+printf '(load-file "%s")\n(println (.replace ((resolve (quote ce.gr/diag))) "|" "\\n"))' $1 > j.clj
+timeout 50 java -cp "$J/clojure/1.12.1/clojure-1.12.1.jar:$J/spec.alpha/0.5.238/spec.alpha-0.5.238.jar:$J/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar:$R/clout-2.2.1:$R/instaparse-1.4.8" clojure.main j.clj > jv.out 2>&1; r=$?; cut -c1-260 jv.out | head -40; exit $r

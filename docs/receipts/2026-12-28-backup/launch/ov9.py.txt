@@ -1,0 +1,17 @@
+# ov9.py: after all/f9's sources are copied into ov, for a front compiled by the COMMITTED pair (not in all/f9: the new pair has both fixes)
+#  1. its memoize answers with another key's value: memo1 / memo2; 2. its inliner takes a small fn bound inside a nested fn for the root's local of the same slot (il_lfscan): such a fn gets a fn in its body, which it never takes
+import os,re
+O='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/src/vs/'
+H='''(defn- memo1 [f] (let [a (atom {})] (fn [x] (let [m @a] (if (contains? m x) (get m x) (let [v (f x)] (swap! a assoc x v) v))))))\n'''
+H2='''(defn- memo2 [f] (let [a (atom {})] (fn [x y] (let [m @a k (str x " " y)] (if (contains? m k) (get m k) (let [v (f x y)] (swap! a assoc k v) v))))))\n'''
+def ed(p,before,subs):
+    s=open(O+p,encoding='latin1').read()
+    for a,b in subs:
+        n0=s.count(a); ok=n0==1 or ('memo' not in a and n0==0); print('gone:',p,a[:50]) if n0==0 else None; assert ok,(p,a,n0); s=s.replace(a,b)
+    n=s.count('(memoize '); i=s.index('\n'+before)+1
+    s=(s[:i]+H+(H2 if '(memo2 ' in s else '')+'\n'+s[i:]).replace('(memoize ','(memo1 ')
+    os.unlink(O+p); open(O+p,'w',encoding='latin1').write(s); print(p,'memoize replaced:',n,'other:',len(subs))
+ed('main/plan.vs','(defn ',[('text-names (memoize (fn [i t]','text-names (memo2 (fn [i t]'),
+  ('class? (fn [x] (not (or (str/includes? x "/") (str/starts-with? x "clo-"))))','class? (fn [x] (not (or (some (fn [y] (str/includes? y "/")) [x]) (str/starts-with? x "clo-"))))')])
+ed('main/run.vs','(defn- env [ctx k]',[('own? (fn [n] (contains? named (:source (:record (get (:infos p) n)))))','own? (fn [n] (boolean (some (fn [i] (contains? named (:source (:record i)))) [(get (:infos p) n)])))')])
+ed('toolchain/records.vs','(defn ',[('(fn [[_ ls]] (every? second ls))','(fn [z] (every? (fn [l] (second l)) (second z)))')])

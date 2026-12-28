@@ -1,0 +1,1 @@
+P=/tmp/claude-0/s/034846819771/scratchpad/la/s3; bash $P/rr/rr.sh rd 3 $P/th/rd "" main.clj > $P/th/rd/rec.out; echo "rc $?" >> $P/th/rd/rec.out; tail -n +12 $P/th/rd/rec.out

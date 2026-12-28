@@ -1,0 +1,2 @@
+(ns inst1 (:require [instaparse.core :as insta]))
+(println "inst" (pr-str ((insta/parser "S = A B; A = 'a'+; B = 'b'*") "aabb")))

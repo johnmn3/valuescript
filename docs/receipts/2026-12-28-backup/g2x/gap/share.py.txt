@@ -1,0 +1,44 @@
+import re,collections,pickle
+exec(open('wmap.py').read()); src=open('sz.py').read(); exec(src[src.index('def calls'):src.index("G=pickle")])
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/src/vs/main/front.wasm'
+f=parse(P); fi=len(f['imp']); NM={}; by=collections.defaultdict(list)
+for l in open(P[:-4]+'names',encoding='latin1'):
+    a=l.rstrip('\n').split('\t')
+    if a[0].isdigit(): NM[int(a[0])]=a[1]; by[a[1]].append(int(a[0]))
+CA={}
+def cal(x):
+    if x not in CA: CA[x]={NM.get(v,'U') for v in calls(f['C'][x-fi])}
+    return CA[x]
+OKs=re.compile(r'^(program/leg:(r\.\w+|runtime\.(box-\S+|ks-\S+|unbox\S*))|program/prog:(vs\.core/rt-str-byte-at|values-equal|vs\.core/(num-|rt-num|-?num)\S*)|leg:host\.method-call-1|vs\.core/prog--(inc|dec|count--1)\S*)$')
+def base(n): return n.split('~')[0]
+memo={}
+def body(n):   # callees over the copies that have a body
+    r=set()
+    for x in by.get(n,[]):
+        if len(f['C'][x-fi])>3: r|=cal(x)
+    return r
+def numonly(n,d=0):
+    if n in memo: return memo[n]
+    memo[n]=True
+    b=body(n); ok=bool(b)
+    for c in b:
+        if OKs.match(c) or c==n: continue
+        if d<4 and c.startswith(('vs.','cohost')) and numonly(c,d+1): continue
+        ok=False;break
+    memo[n]=ok; return ok
+def loops(n): return 'program/leg:r.cy' in body(n)
+import sys; sys.argv=['x']
+exec(open('kinds.py').read().split("if __name__")[0]); exec(open('incl.py').read().split("if __name__")[0].replace('from kinds import *',''))
+SC={'program/leg:r.sc','program/leg:r.cy','program/leg:r.so','program/leg:r.ss','program/leg:runtime.box-i32','program/leg:runtime.box-f64','program/leg:runtime.box-bool'}
+T=len(N); A=collections.Counter(); B=collections.Counter(); fl=0; per=collections.Counter()
+for s in N:
+    for i,x in enumerate(s):
+        if x in SC and i+1<len(s):
+            c=base(s[i+1]); per[c]+=1
+            k=('number only' if numonly(c) else 'builds or calls')+(', loop' if loops(c) else ', plain fn')
+            if not body(c): k='closure/other (no body found)'
+            A[k]+=1; B[(k,'box' if 'box' in x else 'scope')]+=1
+            break
+print('under open/close/carry/box', sum(A.values())*100/T)
+for k,v in sorted(B.items()): print('%5.1f %s'%(100*v/T,k))
+print([(a,round(100*b/T,2),numonly(a),loops(a)) for a,b in per.most_common(60)])

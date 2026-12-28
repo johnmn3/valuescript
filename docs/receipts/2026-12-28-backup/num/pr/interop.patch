@@ -1,0 +1,43 @@
+--- a/src/vs/interop.vs	2026-12-26 01:16:18.238956329 +0000
++++ b/src/vs/interop.vs	2026-12-26 01:16:34.127950849 +0000
+@@ -96,6 +96,8 @@
+ L.Volatile J.Object L.IDeref
+ L.Delay J.Object L.IDeref,L.IPending
+ L.Reduced J.Object L.IDeref
++clojure.core$promise$reify L.AFn L.IObj,L.IDeref,L.IBlockingDeref,L.IPending,L.IFn
++clojure.core$future_call$reify C.FutureTask L.IDeref,L.IBlockingDeref,L.IPending,C.Future
+ L.BigInt J.Number L.IHashEq
+ L.Ratio J.Number J.Comparable,L.IHashEq
+ java.math.BigDecimal J.Number J.Comparable
+@@ -129,6 +131,7 @@
+ L.Sorted - - i
+ L.IPending - - i
+ L.IDeref - - i
++L.IBlockingDeref - - i
+ L.IRef - L.IDeref i
+ L.IReference - L.IMeta i
+ L.IAtom - - i
+@@ -306,6 +309,11 @@
+       (let [t (vs.core/-c2-get3 x :vs-type nil)]
+         (cond
+           (= t "clojure.core/Delay") "clojure.lang.Delay"  ; vs.core's delay is a record-style map
++          ;; a core future (vs.core prog-h-vfuture-new: its state in :cell): Clojure's future-call answers a reify of
++          ;; IDeref, IBlockingDeref, IPending and Future; an executor's FutureTask (java/util/concurrent/FutureTask.vs,
++          ;; its state in :state) is no IDeref there or here
++          (and (= t "java.util.concurrent.FutureTask") (not (nil? (vs.core/-c2-get3 x :cell nil))))
++          "clojure.core$future_call$reify"
+           (string? t) (type-key->class-name t)  ; an ex-info too: {:vs-type "clojure.lang.ExceptionInfo" …} (UP1 A3)
+           (vs.core/rt-array-map? x) "clojure.lang.PersistentArrayMap"  ; insertion-ordered (UP1 finish unit 11)
+           :else "clojure.lang.PersistentHashMap")))
+@@ -340,6 +348,11 @@
+     ;; clojure.java.data's (.addMethod ^clojure.lang.MultiFn to-java dv f) threw "No matching method addMethod found
+     ;; taking 2 args for class clojure.lang.AFunction", and (instance? clojure.lang.MultiFn tm) answered false
+     (vs.core/rt-mfn? x) "clojure.lang.MultiFn"
++    ;; a promise is a fn object whose environment holds its state (vs.core PROMISES): Clojure's is a reify of IDeref,
++    ;; IBlockingDeref, IPending and IFn, no AFunction. MEASURED before (2026-12-25, `vs run`, the default core):
++    ;; (let [p (promise)] (deliver p 1) @p) threw "AFunction cannot be cast to class java.util.concurrent.Future" —
++    ;; cohost.core/deref asks (instance? clojure.lang.IDeref p), which answered false
++    (vs.core/prog-h-promise? x) "clojure.core$promise$reify"
+     (fn? x) "clojure.lang.AFunction"
+     (vs.core/rt-regex? x) "java.util.regex.Pattern"
+     (vs.core/prog-h-ref? x) "clojure.lang.Ref"  ; a ref, an agent: atom blocks of a kind (UP1 C6)

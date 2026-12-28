@@ -1,0 +1,6 @@
+# diffown.sh jvm|vs <cmd…>: run own.txt's cases in fresh copies, outputs under o_<side>/<n>.{out,err,rc,files}
+S=$1; shift; cd /tmp/claude-0/s/034846819771/scratchpad/cli; W=$PWD/o_$S; rm -rf $W REPO hc_$S; mkdir -p $W hc_$S; i=0
+export CLJ_CONFIG=$PWD/hc_$S
+while IFS='|' read -r d a; do i=$((i+1)); n=$(printf %02d $i); rm -rf wrk; cp -r rp wrk; (cd wrk/$d; "$@" $a > $W/$n.out 2> $W/$n.err < /dev/null; echo $? > $W/$n.rc
+ cat pom.xml deps.edn > $W/$n.files 2>/dev/null; ls -a >> $W/$n.files); done < own.txt
+find REPO -type f 2>/dev/null | sort | while read f; do echo "== $f"; [ "${f##*.}" = jar ] || cat $f; done > $W/repo.files; cat hc_$S/tools/*.edn > $W/tools.files; rm -rf wrk

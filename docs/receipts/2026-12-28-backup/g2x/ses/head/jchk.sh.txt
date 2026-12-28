@@ -1,0 +1,2 @@
+M=/root/.m2/repository/org/clojure; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+for t in shipped patched; do cd /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/head/$t; echo "== $t"; java -Xmx900m -cp cp:$M/clojure/1.12.1/clojure-1.12.1.jar:$M/spec.alpha/0.5.238/spec.alpha-0.5.238.jar:$M/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar clojure.main -e "(set! *data-readers* {}) (require 'builder-head-test) (clojure.test/run-tests 'builder-head-test)"; done

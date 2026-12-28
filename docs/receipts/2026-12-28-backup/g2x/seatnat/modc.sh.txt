@@ -1,0 +1,8 @@
+#!/bin/bash
+# modc.sh: the seat's module through the pack's native translator and through the JVM, twice each: time, peak memory, same C?
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; A=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot; T=/root/.cache/vs/aot/.toolchain; W=/dev/shm/g2x/inst/../seat9/o/seat.wasm; O=/dev/shm/g2x/seatnat/m; rm -rf $O; mkdir -p $O/n $O/j
+N=$(ls $A/prebuilt/modc-native/*/*/modc); r=$(/home/user/k6logs/ram | tr -dc 0-9); echo "ram $r"; [ $r -ge 5000 ] || exit 9
+for k in 1 2; do
+python3 -I /tmp/claude-0/s/034846819771/scratchpad/g2x/seatnat/tm.py "native $k" $N $W $O/n/module.c --split 8
+python3 -I /tmp/claude-0/s/034846819771/scratchpad/g2x/seatnat/tm.py "jvm $k" java -Xss64m -Xmx3000m -XX:+UseParallelGC -XX:+ExitOnOutOfMemoryError -cp $T/emit-c-25d829fefe1ddd07:$T/lib/wasm-1.2.0.jar spike.modc.ModC $W $O/j/module.c --split 8
+done 2>&1 | grep -v "^ *$" | cut -c1-200; ls $O/n | wc -l; diff -r $O/n $O/j && echo "the same C"; rm -rf $O

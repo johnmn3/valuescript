@@ -1,0 +1,29 @@
+import sys,re
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/off/wd.py').read())
+p=8; TY=[]; FT=[]
+VT={0x7f:'i',0x7e:'l',0x7d:'f',0x7c:'d'}
+while p<len(b):
+    i=b[p]; n,q=leb(p+1); e=q+n
+    if i==1:
+        c,q=leb(q)
+        def comp(q):
+            k=b[q]; q+=1
+            if k in(0x50,0x4f):
+                n,q=leb(q)
+                for _ in range(n): _,q=leb(q)
+                return comp(q)
+            assert k==0x60,hex(k)
+            r=[]
+            for _ in (0,1):
+                n,q=leb(q); s=''
+                for _ in range(n):
+                    s+=VT.get(b[q],'?'); q=q+1 if b[q] in VT or b[q] not in(0x63,0x64) else leb(q+1)[1]
+                r.append(s)
+            return r,q
+        for _ in range(c):
+            r,q=comp(q); TY.append(r)
+    if i==3:
+        c,q=leb(q)
+        for _ in range(c): v,q=leb(q); FT.append(v)
+    p=e
+def ty(ix): return TY[FT[ix-ni]]

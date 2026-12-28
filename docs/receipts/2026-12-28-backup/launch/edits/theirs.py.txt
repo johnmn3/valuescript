@@ -1,0 +1,22 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/src/vs/toolchain/records.vs'
+s=open(p,encoding='latin1').read()
+def x(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+x("(units-of sdir rows reqsrc forms insts load?)","(units-of sdir rows reqsrc forms insts load? theirs)")
+x('''        [units recs clos] (units-of''','''        ;; the definitions whose records say a file that is no part of this write
+        theirs (if load? (let [mine (set (map (fn [[_ [src _]]] src) (om-entries reqsrc)))]
+                           (set (keep (fn [[nm [src]]] (when (and (some? src) (not (contains? mine src)) (not (clo? nm))) nm)) home-of)))
+                   #{})
+        [units recs clos] (units-of''')
+x('''                          {} starts)
+        ;; THE INSTALLED BUNDLE STANDS''','''                          {} starts)
+        ;; a definition of a file that stands (theirs), its source loaded between two files of this write for what a compile
+        ;; asks of it (vs.main.plan/needs): what the session made of it then is no late body of the first form that names it.
+        ;; MEASURED before (2026-12-28, usermanager in three sessions): selmer.parser/render-file and three more, loaded for
+        ;; usermanager.controllers.user, `its home ... is not mapped in this write`; no program started from those records
+        firstleaf (reduce dissoc firstleaf theirs)
+        ;; THE INSTALLED BUNDLE STANDS''')
+import re
+m=re.search(r'\(defn-? units-of.*?\n  \[([^\]]*)\]',s,re.S); print(m[0][-160:])
+s=s[:m.start(1)]+m[1]+' theirs'+s[m.end(1):]
+open(p,'w',encoding='latin1').write(s)

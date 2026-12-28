@@ -1,0 +1,197 @@
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -97251,64 +97251,73 @@
+      ;; THE SITE OF NO VAR. Most `:redef` sites of a loaded record name a definition of the image, which has no Var: the call
+      ;; asked the registry by content every time and was told so. MEASURED before (2026-12-23, pair cfceda763b7e7369,
+      ;; usermanager's compile session, 250 s sampled at 10 ms): 22 % of the session under redef-var's misses. The answers are
+-     ;; kept in this thread's $tmemo 7 after its two tables (+147456), all of them for one registry value, which the table
+-     ;; HOLDS (THE TALLY: one counted hold), so an equal word is the same value and no name was registered since:
+-     ;;   [registry value : 4][stamp : 4][0 : 8], then 4096 entries [FNV-1a of the name's bytes : 8][length : 4][stamp : 4]
+-     ;; An entry is told by its name's bytes, never by a leaf's offset; one of an older stamp is empty. (rule 12: per thread,
++     ;; kept in this thread's $tmemo 7 after its two tables (+147456), all of them true under one registry value, which the
++     ;; table HOLDS (THE TALLY: one counted hold), so an equal word is the same value and no name was registered since:
++     ;;   [registry value : 4][stamp : 4][spread stamp : 4][its newest Var : 4], then 4096 entries
++     ;;   [hash of the name's bytes : 8][length : 4][stamp : 4]
++     ;; An entry is told by its name's bytes, never by a leaf's offset; one of another stamp is empty. (rule 12: per thread,
+      ;; no value of the program's in it, every word written before it is read, thrown away with the instance.)
++     ;; A REGISTRATION TAKES ONE NAME FROM THE TABLE, NOT ALL. Each Var names the one registered before it (+12, vars.vs
++     ;; vr_var_new; a Var is permanent), so the names registered since the table's own value are the Vars from the present
++     ;; newest back to the table's: $rsc_sync empties their entries and leaves the others. A spread site's name, "S &N", also
++     ;; answers for S, so its entry carries the spread stamp, which every sync moves on. MEASURED before (2026-12-26,
++     ;; usermanager's compile session, 167 s of samples): 19.9 s under redef-var, 6.8 of them the hash taken byte by byte
++     ;; and 5.8 the registry asked again for the same names after each definition
+      (wasm/defn- rsc_hash {:return :i64} [s]
+-       (wasm/let [h :- :i64 (wasm/i64-const "0xcbf29ce484222325") b 0 e 0]
++       (wasm/let [h :- :i64 0 b 0 e 0 w 0]
+          (wasm/set! b (kernel/string_bytes_off s))
+          (wasm/set! e (wasm/+ b (kernel/string_length s)))
++         (wasm/set! h (wasm/bit-xor (wasm/i64-const "0xcbf29ce484222325") (wasm/i64-extend-i32-u (kernel/string_length s))))
+          (wasm/block d
+            (wasm/loop l
+-             (wasm/br-if d (wasm/>=u b e))
+-             (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i64-extend-i32-u (wasm/i32-load8-u b))) (wasm/i64-const "0x100000001b3")))
+-             (wasm/set! b (wasm/+ b 1))
++             (wasm/br-if d (wasm/<u (wasm/- e b) 8))
++             (wasm/set! h (rsc_mix h (wasm/i64-load b :align 1)))
++             (wasm/set! b (wasm/+ b 8))
+              (wasm/br l)))
++         (wasm/when (wasm/>=u (wasm/- e b) 4)
++           (wasm/set! h (rsc_mix h (wasm/i64-extend-i32-u (wasm/i32-load b :align 1))))
++           (wasm/set! b (wasm/+ b 4)))
++         (wasm/when (wasm/<u b e)
++           (wasm/block d2
++             (wasm/loop l2
++               (wasm/br-if d2 (wasm/>=u b e))
++               (wasm/set! w (wasm/bit-or (wasm/shl w 8) (wasm/i32-load8-u b)))
++               (wasm/set! b (wasm/+ b 1))
++               (wasm/br l2)))
++           (wasm/set! h (rsc_mix h (wasm/i64-extend-i32-u w))))
+          h))
+      (wasm/defn- rsc_ntab [] (wasm/+ (tmemo 7 278544) 147456))
+      (wasm/defn- rsc_nentry [tb :- :i32 h :- :i64]
+        (wasm/+ (wasm/+ tb 16)
+          (wasm/shl (wasm/bit-and (wasm/i32-wrap-i64 (wasm/bit-xor h (wasm/shr-u h (wasm/i64-const "32")))) 4095) 4)))
+      (wasm/defn- rsc_none [s]
+-       (wasm/let [tb 0 e 0 h :- :i64 0]
++       (wasm/let [tb 0 e 0 st 0 h :- :i64 0]
+          (wasm/when (kernel/bnd_slot s) (wasm/return 0))
+-         (wasm/when (wasm/<=u s 65535) (wasm/return 0))
++         (wasm/when (wasm/zero? (rsc_leaf s)) (wasm/return 0))
+          (wasm/set! tb (rsc_ntab))
+-         (wasm/when (wasm/zero? (wasm/i32-load tb)) (wasm/return 0))
+-         (wasm/when (wasm/not= (wasm/i32-load tb) (vars/vr-gen)) (wasm/return 0))
+-         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return 0))
++         (wasm/when (wasm/zero? (rsc_sync tb)) (wasm/return 0))
+          (wasm/set! h (rsc_hash s))
+          (wasm/set! e (rsc_nentry tb h))
+-         (wasm/bit-and
+-           (wasm/bit-and (wasm/= (wasm/i64-load e) h) (wasm/= (wasm/i32-load e :offset 8) (kernel/string_length s)))
+-           (wasm/= (wasm/i32-load e :offset 12) (wasm/i32-load tb :offset 4)))))
+-     ;; the fill, after a lookup that found none: the table's registry value made the current one, then the lookup again —
+-     ;; the first may have read an older registry than the one the table now names
++         (wasm/when (wasm/not= (wasm/i64-load e) h) (wasm/return 0))
++         (wasm/set! st (wasm/i32-load e :offset 12))
++         (wasm/bit-and (wasm/= (wasm/i32-load e :offset 8) (kernel/string_length s))
++           (wasm/bit-or (wasm/= st (wasm/i32-load tb :offset 4)) (wasm/= st (wasm/i32-load tb :offset 8))))))
++     ;; the fill, after a lookup that found none. $rsc_none brought the table to the registry before that lookup, so what was
++     ;; registered up to the table's value was seen by it, and what is registered later the next sync takes out. A name whose
++     ;; Var exists without a root (a declared one), or a spread site's whose S has one, is not kept: a first root is no
++     ;; registration
+      (wasm/defn- rsc_miss {:return :none} [s]
+-       (wasm/let [tb 0 e 0 r 0 o 0 g -1 ok 0 h :- :i64 0]
++       (wasm/let [tb 0 e 0 h :- :i64 0]
+          (wasm/when (kernel/bnd_slot s) (wasm/return))
+-         (wasm/when (wasm/<=u s 65535) (wasm/return))
+-         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return))
++         (wasm/when (wasm/zero? (rsc_leaf s)) (wasm/return))
+          (wasm/set! tb (rsc_ntab))
+-         (wasm/when (wasm/not= (wasm/i32-load tb) (vars/vr-gen))
+-           (wasm/set! g (kernel/retire_begin_read))
+-           (wasm/set! r (vars/vr-gen))
+-           (wasm/when (wasm/>u r 1)
+-             (wasm/set! ok (wasm/not= (kernel/tally_hold r) 0)))
+-           (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
+-           (wasm/when (wasm/zero? ok) (wasm/return))
+-           (wasm/set! o (wasm/i32-load tb))
+-           (wasm/i32-store tb r)
+-           (wasm/i32-store tb (wasm/+ (wasm/i32-load tb :offset 4) 1) :offset 4)
+-           (wasm/when o (wasm/drop (kernel/tally_drop o))))
+-         (wasm/when (wasm/bit-or (wasm/not= (vars/vr-find-str s) 0) (wasm/not= (redef_spread_var s) 0)) (wasm/return))
++         (wasm/when (wasm/zero? (wasm/i32-load tb)) (wasm/return))
++         (wasm/when (rsc_var s) (wasm/return))
+          (wasm/set! h (rsc_hash s))
+          (wasm/set! e (rsc_nentry tb h))
+          (wasm/i64-store e h)
+          (wasm/i32-store e (kernel/string_length s) :offset 8)
+-         (wasm/i32-store e (wasm/i32-load tb :offset 4) :offset 12)))
++         (wasm/i32-store e (wasm/i32-load (wasm/+ tb (wasm/if (rsc_spread s) 8 4))) :offset 12)))
+      ;; ── THE ZEROED RAW ARRAY (2026-12-19) — after $meter_set, the module's last defn, so no landed index moves.
+      ;; `(rt-arr-zeros k n)` -> a raw array of kind k (2 3 4: i64 elements, class 1; 5 6: f64 elements, class 2 — the
+      ;; kinds rt-arr-kind! makes raw) of n elements, each the number 0, built in one pass: the raw data block (THE RAW
+@@ -97833,6 +97842,86 @@
+              (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
+              (wasm/br again)))
+          (wasm/unreachable)))
++     ;; ── THE SITE OF NO VAR: its table's parts ($rsc_none, above), after every function the module had
++     ;; one word taken in: a bijection of h for every w, so two names of one length that differ in one word never meet
++     (wasm/defn- rsc_mix {:return :i64} [h :- :i64 w :- :i64]
++       (wasm/set! h (wasm/* (wasm/bit-xor h w) (wasm/i64-const "0x9e3779b97f4a7c15")))
++       (wasm/bit-xor h (wasm/shr-u h (wasm/i64-const "32"))))
++     ;; is s a name the table keeps: a STRING_LEAF (a rope's bytes are not after its head)?
++     (wasm/defn- rsc_leaf [s]
++       (wasm/when (wasm/<=u s 65535) (wasm/return 0))
++       (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918")))   ;; STRING_LEAF_CID_LO
++     ;; a spread site's name, "S &N": the length of S; any other name: 0
++     (wasm/defn- rsc_spread [s]
++       (wasm/let [b 0 i 0 c 0]
++         (wasm/set! b (kernel/string_bytes_off s))
++         (wasm/set! i (wasm/- (kernel/string_length s) 1))
++         (wasm/block dd
++           (wasm/loop dl
++             (wasm/br-if dd (wasm/< i 1))
++             (wasm/set! c (wasm/i32-load8-u (wasm/+ b i)))
++             (wasm/br-if dd (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)))
++             (wasm/set! i (wasm/- i 1))
++             (wasm/br dl)))
++         (wasm/when (wasm/< i 1) (wasm/return 0))
++         (wasm/when (wasm/= i (wasm/- (kernel/string_length s) 1)) (wasm/return 0))
++         (wasm/if (wasm/bit-and (wasm/= (wasm/i32-load8-u (wasm/+ b i)) 38) (wasm/= (wasm/i32-load8-u (wasm/+ b (wasm/- i 1))) 32))
++           (wasm/- i 1)
++           0)))
++     ;; does s, or the S of a spread site's "S &N", have a Var (with a root or without)?
++     (wasm/defn- rsc_var [s]
++       (wasm/let [n 0 k 0 v 0]
++         (wasm/when (vars/vr-var-of s) (wasm/return 1))
++         (wasm/set! n (rsc_spread s))
++         (wasm/when (wasm/zero? n) (wasm/return 0))
++         (wasm/set! k (kernel/string_create (kernel/string_bytes_off s) n))
++         (wasm/when (wasm/< k 0) (wasm/return 1))   ;; no room to ask: not kept
++         (wasm/set! v (vars/vr-var-of k))
++         (wasm/drop (kernel/free_block_off k))
++         (wasm/not= v 0)))
++     ;; the table brought to the present registry value: 1, or 0 (no registry yet, or its hold was refused: no table)
++     (wasm/defn- rsc_sync [tb]
++       (wasm/let [r 0 o 0 g -1 ok 0 x 0 last 0 n 0 e 0 k 0 h :- :i64 0]
++         (wasm/set! r (vars/vr-gen))
++         (wasm/when (wasm/<=u r 1) (wasm/return 0))
++         (wasm/when (wasm/= (wasm/i32-load tb) r) (wasm/return 1))
++         (wasm/set! g (kernel/retire_begin_read))
++         (wasm/set! r (vars/vr-gen))
++         (wasm/when (wasm/>u r 1)
++           (wasm/set! ok (wasm/not= (kernel/tally_hold r) 0)))
++         (wasm/when ok (wasm/set! x (k_vnth r 1)))
++         (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
++         (wasm/when (wasm/zero? ok) (wasm/return 0))
++         (wasm/set! o (wasm/i32-load tb))
++         (wasm/set! last (wasm/i32-load tb :offset 12))
++         (wasm/i32-store tb r)
++         (wasm/i32-store tb x :offset 12)
++         (wasm/i32-store tb (wasm/bit-or (wasm/+ (wasm/i32-load tb :offset 8) 2) 1) :offset 8)   ;; odd: the spread entries' stamp
++         ;; the first sync, or more names than the walk is worth: every entry empty (an even stamp)
++         (wasm/set! n (wasm/if last 0 512))
++         (wasm/block d
++           (wasm/loop l
++             (wasm/when (wasm/>=u n 512)
++               (wasm/i32-store tb (wasm/+ (wasm/i32-load tb :offset 4) 2) :offset 4)
++               (wasm/br d))
++             (wasm/br-if d (wasm/= x last))
++             (wasm/set! k (wasm/i32-load x :offset 8))
++             (wasm/when (rsc_leaf k)
++               (wasm/set! h (rsc_hash k))
++               (wasm/set! e (rsc_nentry tb h))
++               (wasm/when (wasm/= (wasm/i64-load e) h) (wasm/i32-store e 0 :offset 12)))
++             (wasm/set! x (wasm/i32-load x :offset 12))
++             (wasm/set! n (wasm/if x (wasm/+ n 1) 512))
++             (wasm/br l)))
++         (wasm/when o (wasm/drop (kernel/tally_drop o)))
++         1))
++     ;; (vs.core/rt-wb-byte mb b) -> nil: byte b appended to the module buffer mb ($wbbyte), nothing for an mb that is no
++     ;; 'WBUF' record: wasm_builder.vs wasm-buffer-put-byte, whose own text took three calls and a boxed read-modify-write a
++     ;; byte. MEASURED before (2026-12-26, usermanager's compile session, 167 s of samples): 4.8 s
++     (wasm/defn rk_wbbyte {:export "prog:vs.core/rt-wb-byte"} [mb b]
++       (wasm/when (wasm/bit-and (wasm/>u mb 65535) (wasm/<u mb (wasm/shl (wasm/memory-size) 16)))
++         (wasm/when (wasm/= (wasm/i32-load mb) 1463964998) (wasm/drop (wbbyte mb b))))
++       (box_nil 0))
+      ;; ── A COLLECTION KEY'S PROBE ── end
+ ))
+      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)

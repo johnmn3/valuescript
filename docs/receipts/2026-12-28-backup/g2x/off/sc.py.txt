@@ -1,0 +1,40 @@
+import sys
+b=open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/core.wasm','rb').read()
+def leb(p):
+    r=s=0
+    while True:
+        c=b[p]; p+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,p
+CN={}
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/core.names',encoding='latin1'):
+    a=l.rstrip('\n').split('\t',1)
+    if len(a)==2: CN[int(a[0])]=a[1]
+p=8; ni=0
+while p<len(b):
+    i=b[p]; n,q=leb(p+1); e=q+n
+    if i==2:
+        c,q=leb(q)
+        for _ in range(c):
+            for _ in (0,1): l,q=leb(q); q+=l
+            k=b[q]; q+=1
+            if k==0: _,q=leb(q); ni+=1
+            elif k==1: q+=1; f=b[q]; q+=1; _,q=leb(q); q=leb(q)[1] if f&1 else q
+            elif k==2: f=b[q]; q+=1; _,q=leb(q); q=leb(q)[1] if f&1 else q
+            elif k==3: q+=2
+            elif k==4: q+=1; _,q=leb(q)
+    if i==10:
+        c,q=leb(q); F=[]
+        for k in range(c): l,q=leb(q); F.append((q,q+l)); q+=l
+    p=e
+L=lambda k: bytes([0x10,k&127|128,k>>7&127|128,128,128,0])
+op=L(1154); op2=L(1155); cl=L(1200)
+tot=opn=0; R={}
+for k,(x,y) in enumerate(F):
+    ix=k+ni; s=b[x:y]; o=s.count(op)+s.count(op2); R[ix]=(o+s.count(b'\x10\x82\x09'),s.count(cl),y-x); tot+=1; opn+=o>0
+print('imports',ni,'functions',tot,'that open a scope',opn)
+import re
+for n in sys.argv[1:]:
+    for ix,nm in CN.items():
+        if re.fullmatch(n,nm): print(nm,ix,'opens %d closes %d bytes %d'%R[ix]) if R[ix][2]>25 else None #)
+import json
+for k,v in json.load(open('/home/user/k6logs/prof/unames.json')).items(): CN.setdefault(int(k[2:]),v)

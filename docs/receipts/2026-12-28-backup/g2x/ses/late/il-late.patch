@@ -1,0 +1,216 @@
+diff -Nru old/src/vs/kernel/wasm/program_runtime.vs new/src/vs/kernel/wasm/program_runtime.vs
+--- old/src/vs/kernel/wasm/program_runtime.vs	2026-12-28 09:10:31.201917138 +0000
++++ new/src/vs/kernel/wasm/program_runtime.vs	2026-12-28 09:15:33.564700524 +0000
+@@ -16160,7 +16160,11 @@
+      ;; definition after every later form was prepared — so without the stamp a closure inlined the templates of forms
+      ;; after its own. MEASURED (the fixed point, analyzer.vs with no declares): 27 lifted closures of forms 229-237 called
+      ;; vs.analyzer/wit-type, wit-kind, … (forms after them) eagerly and inlined their bodies lazily — 4,207,498 vs
+-     ;; 4,209,759 B linked. Absent "ilf" (no boot root set it) nothing is checked
++     ;; 4,209,759 B linked. Absent "ilf" (no boot root set it) nothing is checked.
++     ;; A form's number is its place in its own request (a loaded file's count from 0: boot.vs ses_unit), so only a template of
++     ;; the SAME request ($il_ukey) can be a later form's; one of an earlier request came before every root of this one.
++     ;; Without that a function of another file was inlined or called by where the two stood in their files. MEASURED before
++     ;; (2026-12-28, test/hosts/inline-order): a form put in at the top of a caller's file changed the caller's code
+      (wasm/defn ilform {:return :none} [f]
+        (wasm/drop (vars/vr-set (lx_intern 1718380801 0 4) (cbox_i32 (wasm/+ f 1)))))
+      (wasm/defn- il_fkey [nm]
+@@ -16175,7 +16179,8 @@
+          (wasm/when (wasm/zero? c) (wasm/return 0))
+          (wasm/set! t (vars/vr-find-str (il_fkey nm)))
+          (wasm/when (wasm/zero? t) (wasm/return 0))
+-         (wasm/>u (uzp1 t) (uzp1 c))))
++         (wasm/when (wasm/<=u (uzp1 t) (uzp1 c)) (wasm/return 0))
++         (us_is (vars/vr-find-str (il_ukey nm)))))
+      ;; $n fresh slots of this root: the first; the counter moves past them
+      (wasm/defn- il_fresh [n]
+        (wasm/let [k 0 s 0]
+diff -Nru old/src/vs/main/plan.vs new/src/vs/main/plan.vs
+--- old/src/vs/main/plan.vs	2026-12-28 09:10:31.207381272 +0000
++++ new/src/vs/main/plan.vs	2026-12-28 09:15:33.581471209 +0000
+@@ -495,8 +495,9 @@
+ ;; usermanager's records of the first launch (2026-12-27):
+ ;;   · a text is analysed whole only when each name in it resolves (one that does not ends its analysis, silently), so the
+ ;;     names a marked text names are given too, unmarked;
+-;;   · THE FORM ORDER (program_runtime.vs il_late): a template goes into a definition only when its root number in its file is
+-;;     no greater than the caller's in the caller's file, so each stands at its own number, `nil`s before it;
++;;   · THE FORM ORDER (program_runtime.vs il_late): a template of the same file goes into a definition only when its root number
++;;     is no greater than the caller's, so each stands at its own number, `nil`s before it; one of an earlier file goes in from
++;;     wherever it stands there;
+ ;;   · a value's kind comes from the values it is made of, and a value's def answered from its record counts its records for a
+ ;;     root number, so the values stand in a source of their own, before the functions.
+ (defn- roots-of "how many root numbers a form takes: a function's var and its def, a value's or macro's def, else one a statement (n: its records)" [t n]
+@@ -508,12 +509,12 @@
+ (defn- value-form? [t] (boolean (re-find #"^\(\s*def(once)?\s" t)))
+ (defn- ns-form? [t] (boolean (re-find #"^\(\s*ns\s" t)))
+ 
+-(defn- numbered "text's forms, defs its definitions: {:forms [{:text :dig :root its first root's number :roots how many} ...] :end :by {digest form}}" [text defs]
++(defn- numbered "text's forms, defs its definitions: {:forms [{:text :dig :root its first root's number :roots how many} ...] :by {digest form}}" [text defs]
+   (let [n (frequencies (map :dig defs))]
+     (loop [ts (seq (map first (records/form-texts text))) k 0 out []]
+       (if-let [t (first ts)]
+         (let [h (records/sha t) c (roots-of t (get n h 1))] (recur (next ts) (+ k c) (conj out {:text t :dig h :root k :roots c})))
+-        {:forms out :end k :by (into {} (map (fn [f] [(:dig f) f]) (reverse out)))}))))
++        {:forms out :by (into {} (map (fn [f] [(:dig f) f]) (reverse out)))}))))
+ 
+ (defn- held "the names ns of a definition's code, and those its closures' code holds, to depth" [ix ns depth]
+   (into (set ns) (when (pos? depth) (mapcat (fn [c] (held ix (get-in ix [:clo c :names]) (dec depth))) (filter (fn [n] (str/starts-with? n "clo-")) ns)))))
+@@ -524,39 +525,6 @@
+   [ix d]
+   (when (seq (:deps d)) (remove (held ix (:code d) 8) (:deps d))))
+ 
+-(defn turned
+-  "the definitions {name logical} that a compile of the texts as they are now builds otherwise than their records stand, though
+-   nothing they name changed: a function is taken in whole only by a definition whose root has a number not below its own
+-   (program_runtime.vs $il_late, across files too), and a form that came or went above it, or above its caller, moved one of the
+-   two. parts: [[logical deps-part] ...]; was, now: logical -> its text, equal for a file not edited (edited: #{logical})"
+-  [parts edited was now]
+-  (let [of (into {} parts)
+-        at (memo1 (fn [l] (let [ds (defs-in (get of l)) o (numbered (was l) ds) n (if (contains? edited l) (numbered (now l) ds) o)]
+-                              (into {} (keep (fn [d] (let [a (get (:by o) (:dig d)) b (get (:by n) (:dig d))]
+-                                                       (when (and a b (not (str/includes? (:name d) "/__form"))) [(:name d) [(:root a) (:root b)]])))
+-                                             ds)))))
+-        moves? (fn [[a b]] (not= a b))
+-        ;; a pair of a callee and a caller, one of them moved, whose order turned
+-        turns (distinct
+-               (concat (for [l edited [f [fo fz]] (at l) :when (not= fo fz) [p t] parts :when (not= p l) c (built-on t f)
+-                             :let [[co cn] (get (at p) c)] :when (and co (not= (<= fo co) (<= fz cn)))]
+-                         [f c p (<= fo co)])
+-                       (for [p edited :let [t (get of p) mine (at p)] :when (some moves? (vals mine))
+-                             d (:defs (index [[p t]])) :let [[co cn] (get mine (:name d))] :when (and co (not= co cn))
+-                             f (:deps d) l (map first parts) :when (and (not= l p) (contains? (at l) f))
+-                             :let [[fo fz] (get (at l) f)] :when (not= (<= fo co) (<= fz cn))]
+-                         [f (:name d) p (<= fo co)])))]
+-    (if (empty? turns)
+-      {}
+-      (let [ix (index parts)
+-            took (memo1 (fn [c] (set (mapcat (fn [d] (gone-in ix d)) (defs-of ix c)))))
+-            ;; may f be taken in whole at all? Some definition did, or none that could have calls it
+-            may? (memo1 (fn [f] (let [by (mapcat (fn [[p t]] (map (fn [c] [c (first (get (at p) c))]) (built-on t f))) parts)
+-                                        fo (some (fn [[p _]] (first (get (at p) f))) parts)
+-                                        could (filter (fn [[_ co]] (and co (<= fo co))) by)]
+-                                    (or (empty? could) (some (fn [[c _]] (contains? (took c) f)) could)))))]
+-        (into {} (keep (fn [[f c p before?]] (when (if before? (contains? (took c) f) (may? f)) [c p])) turns))))))
+-
+ (def ^:private tail-heads
+   "the heads whose last form is their value, as the compiler's fresh bit reads them (analyzer.vs lu-tail-fresh?)"
+   #{"defn" "defn-" "do" "let" "let*" "loop" "loop*" "when" "when-not" "when-let" "when-some" "if" "if-not" "if-let" "if-some" "cond" "case"})
+@@ -589,7 +557,6 @@
+         said (memo1 (fn [i] (reduce (fn [m d] (if (str/includes? (:name d) "/__form") (reduce (fn [m n] (if (contains? m n) m (assoc m n (:dig d)))) m (:code d)) m)) {} (get own i))))
+         form (fn [d] (let [by (:by (forms (:part d))) f (get by (:dig d))]
+                        (if (and f (re-find #"^\(\s*declare\s" (:text f))) (or (get by (get (said (:part d)) (:name d))) f) f)))
+-        end (apply max (map (fn [i] (:end (forms i))) loaded))
+         stood? (fn [d] (and (pos? (:part d)) (< (:part d) top) (not (contains? loaded (:part d))) (not (str/includes? (:name d) "/__form"))))
+         ;; a macro's record says all of it (its rest arm's record does not say macro: the text does)
+         macro? (fn [d] (or (flag? d "m") (boolean (re-find #"^\(\s*defmacro\s" (or (:text (form d)) "")))))
+@@ -634,7 +601,7 @@
+         ;; a text the session analyses: one taken in whole that some file loaded can take, one whose answer or whose arguments the
+         ;; compiler may drop, a value's, and that of a type, which no cache answers. Whatever it names is given too, to any depth: a name it cannot resolve ends its analysis, silently
+         read? (fn [x] (or (told? x)
+-                          (and (contains? whole x) (some-def (fn [d] (text? (fn [f] (<= (:root f) end)) d)) x))
++                          (and (contains? whole x) (some-def (fn [d] (text? some? d)) x))
+                           (some-def (fn [d] (text? (fn [f] (not (re-find #"^\(\s*defn-?\s" (:text f)))) d)) x)
+                           (some-def (fn [d] (and (stood? d) (macro? d) (= 1 (.charCodeAt (:name d) 0)))) x)))
+         near (loop [near (into (into whole (naming whole fact?)) (filter told? (mapcat (fn [x] (stands ix x)) used))) work (vec (filter read? near))]
+diff -Nru old/src/vs/main/run.vs new/src/vs/main/run.vs
+--- old/src/vs/main/run.vs	2026-12-28 09:10:31.210550981 +0000
++++ new/src/vs/main/run.vs	2026-12-28 09:15:33.579977167 +0000
+@@ -742,13 +742,10 @@
+                     part-of (into {} parts)
+                     gone (vec (mapcat (fn [[l u]] (let [now (set (:digs u))] (map :name (remove (fn [d] (contains? now (:dig d))) (plan/defs-in (get part-of l)))))) edited))
+                     against (if (seq gone) (plan/dependents parts gone true) {})
+-                    ;; and those a form added or taken away above them, or above what they call, makes to be built otherwise
+-                    turned (let [now (fn [l] (or (fs/read-text (str lay "/" l)) ""))]
+-                             (plan/turned parts (set (keys edited)) (fn [l] (if-let [u (get edited l)] (:old u) (now l))) (fn [l] (if-let [u (get edited l)] (:text u) (now l)))))
+-                    stale (-> (set gone) (into (keys against)) (into (keys turned)))
++                    stale (into (set gone) (keys against))
+                     had (fn [l] (into none (map :dig (plan/defs-in (get part-of l)))))
+                     new? (fn [[l u]] (some (complement (had l)) (:digs u)))
+-                    first-loaded (-> (into (set (vals against)) (vals turned))
++                    first-loaded (-> (set (vals against))
+                                      (into (map first (filter new? edited)))
+                                      (into (keep (fn [[l u]] (when (some (fn [d] (contains? stale (:name d))) (plan/defs-in (get part-of l))) l)) edited)))
+                     loaded (loop [us units out #{}]
+diff -Nru old/test/hosts/inline-order/driver.vs new/test/hosts/inline-order/driver.vs
+--- old/test/hosts/inline-order/driver.vs	1970-01-01 00:00:00.000000000 +0000
++++ new/test/hosts/inline-order/driver.vs	2026-12-28 12:40:02.550496537 +0000
+@@ -0,0 +1,44 @@
++(ns inline-order.driver
++  "A small function of one file is taken in whole by its caller in another wherever the two stand in their files
++   (src/vs/kernel/wasm/program_runtime.vs $il_late, THE FORM ORDER).
++   Run: bin/vs run test/hosts/inline-order/driver.vs
++
++   k/a.clj has a small function s, k/b.clj calls it, m.vs requires both. The texts of s and of its caller u are the same in
++   every case; only the forms above them change: none above either, ten above s, ten above both. What u is built of is read
++   from its record: the line `inline k.a/s`, and the digest of its code.
++
++   MEASURED before (2026-12-28): with ten forms above s, u called s: a form's number was compared across files."
++  (:require [clojure.string :as str]
++            [vs.host :as h]
++            [vs.main.fs :as fs]))
++
++(def pwd (System/getenv "PWD"))
++(def dir (str "build/inline-order-" (System/currentTimeMillis)))
++(def bad (atom 0))
++(defn put! [f t] (fs/mkdirs (fs/dirname (str dir "/" f))) (when-not (fs/write-file (str dir "/" f) t) (throw (ex-info (str "not written: " f) {}))))
++(defn above [n] (str/join (map (fn [i] (str "(defn z" i " [x] (str x " i "))\n")) (range n))))
++(defn sh "the output of a command: this program itself reads its own folder only" [& a] (:out (h/proc-run (vec a) {:in :null :out :capture :err :capture})))
++(def kept (str (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache")) "/vs/run-records"))
++(defn built
++  "of u, in the tree of the case's program: [does it hold s in whole, its code's digest]"
++  [label]
++  (let [prog (str/replace (str pwd "/" dir "/" label "/m.vs") "/" "%")
++        r (sh "find" kept "-path" (str "*" prog "/records/k.b/u/record") "-exec" "cat" "{}" ";")]
++    [(boolean (re-find #"(?m)^inline k\.a/s$" (or r ""))) (second (re-find #"(?m)^module fn \S+ (sha256:\S+)" (or r "")))]))
++(defn built-as! [label na nb]
++  (put! (str label "/k/a.clj") (str "(ns k.a)\n" (above na) "(defn s [x] [x x])\n"))
++  (put! (str label "/k/b.clj") (str "(ns k.b (:require [k.a :as a]))\n" (above nb) "(defn u [x] (count (a/s x)))\n"))
++  (put! (str label "/m.vs") "(ns m (:require [k.a :as a] [k.b :as b]))\n(println (b/u 1) (a/s 2))\n")
++  (let [r (h/proc-run [(str pwd "/bin/vs") "run" (str dir "/" label "/m.vs")] {:in :null :out :capture :err :capture})
++        got (str/trim (:out r)) b (built label)]
++    (println (str "  " label ": " (pr-str got) ", s in whole: " (first b) ", code " (second b)))
++    (when-not (= got "2 [2 2]") (println (str "FAIL " label ": the answer, exit " (:exit r) " " (:err r))) (swap! bad inc))
++    b))
++
++(let [bs [(built-as! "plain" 0 0) (built-as! "above-s" 10 0) (built-as! "above-both" 10 10)]]
++  (if (and (every? first bs) (every? second bs) (apply = bs))
++    (println "ok   u is built alike, and holds s, in all three")
++    (do (println "FAIL u is built by where the two functions stand in their files") (swap! bad inc))))
++(fs/rm-rf dir)
++(println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
++(System/exit (if (= 0 @bad) 0 1))
+diff -Nru old/test/vs/reach_test.vs new/test/vs/reach_test.vs
+--- old/test/vs/reach_test.vs	2026-12-28 09:10:31.213483959 +0000
++++ new/test/vs/reach_test.vs	2026-12-28 09:15:33.581065483 +0000
+@@ -100,32 +100,6 @@
+     (is (= ["vals/x"] (names "(vals/x 1)")))
+     (is (= [] (names "(none 1)")))))
+ 
+-;; ── what a form put in or taken away above a definition turns ─────────────────────────────────────────────────
+-(defn of-text "a function's lines, its digest that of the form text" [nm text deps code]
+-  (str/replace (d "f" nm deps code) "\tdig\t" (str "\t" (records/sha text) "\t")))
+-
+-(def f-text "(defn f [] 1)")
+-(def h-text "(defn h [] (a/f))")
+-(def i-text "(defn i [] (a/f))")
+-(def a-was f-text)
+-(def b-was (str "(ns b)\n" h-text "\n" i-text))
+-(def two-files
+-  [["a.clj" (str "\n" (of-text "a/f" f-text [] []))]
+-   ["b.clj" (str "\n" (of-text "b/h" h-text ["a/f"] []) (of-text "b/i" i-text ["a/f"] ["a/f"]))]])
+-
+-(defn turned [edited texts]
+-  (plan/turned two-files edited {"a.clj" a-was "b.clj" b-was} (merge {"a.clj" a-was "b.clj" b-was} texts)))
+-
+-(deftest a-form-put-in-above-turns-its-callers
+-  (testing "b/h took a/f in whole (its code does not name it): with a function above a/f its number is past b/h's"
+-    (is (= {"b/h" "b.clj"} (turned #{"a.clj"} {"a.clj" (str "(defn z [] 0)\n" f-text)}))))
+-  (testing "one below it, or a text left as it is, moves nothing"
+-    (is (= {} (turned #{"a.clj"} {"a.clj" (str f-text "\n(defn z [] 0)")})))
+-    (is (= {} (turned #{"a.clj"} {})))
+-    (is (= {} (turned #{} {}))))
+-  (testing "nor one above the callers alone: they stand after a/f as before"
+-    (is (= {} (turned #{"b.clj"} {"b.clj" (str "(ns b)\n(defn z [] 0)\n" h-text "\n" i-text)})))))
+-
+ (deftest an-ns-form-names-namespaces
+   (let [nsf "(ns b (:require [a :refer [plain rest-fn]]))"]
+     (testing "a part of a file names what it says itself, in the namespaces its file's ns form gives it"

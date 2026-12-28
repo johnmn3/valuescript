@@ -1,0 +1,13 @@
+;; the six-source test's checks on the JVM: the test file itself, its fs calls supplied
+(create-ns 'vs.main.fs)
+(let [f (fn [p] (java.io.File. ^String p))
+      rm (fn rm [^java.io.File x] (when (.isDirectory x) (run! rm (.listFiles x))) (.delete x))]
+  (doseq [[n v] {'rm-rf (fn [p] (rm (f p))) 'mkdirs (fn [p] (.mkdirs (f p))) 'dirname (fn [p] (.getParent (f p)))
+                 'write-file (fn [p s] (r/write-bytes! p s)) 'read-text (fn [p] (r/read-bytes p)) 'list-names (fn [p] (seq (.list (f p))))
+                 'copy-file (fn [a b] (r/write-bytes! b (r/read-bytes a)))}]
+    (intern 'vs.main.fs n v)))
+(dosync (alter @#'clojure.core/*loaded-libs* conj 'vs.main.fs))
+(require 'clojure.test)
+(shim/load-vs "/dev/shm/g2x/me/sel/b/test/vs/served_select_test.vs")
+(clojure.test/run-tests 'served-select-test)
+(println (slurp "build/served-select-test/full/index"))

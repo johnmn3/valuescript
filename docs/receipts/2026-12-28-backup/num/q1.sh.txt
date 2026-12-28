@@ -1,0 +1,12 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num
+while pgrep -f 'num/chain.sh' > /dev/null; do sleep 3; done
+/home/user/k6logs/share bash $N/S/ev.sh > $N/S/ev.log 2>&1
+/home/user/k6logs/share bash $N/S/run.sh A $N/S/closure.lst c 290 > $N/S/cA.log 2>&1
+/home/user/k6logs/share bash /tmp/claude-0/s/034846819771/scratchpad/num/fr/run.sh free1 A B > /tmp/claude-0/s/034846819771/scratchpad/num/fr/free1.log 2>&1
+/home/user/k6logs/share bash /tmp/claude-0/s/034846819771/scratchpad/num/fr/run.sh hash1 T H > /tmp/claude-0/s/034846819771/scratchpad/num/fr/hash1.log 2>&1
+/home/user/k6logs/share bash /tmp/claude-0/s/034846819771/scratchpad/num/fr/run.sh numb T H > /tmp/claude-0/s/034846819771/scratchpad/num/fr/numb.log 2>&1
+/home/user/k6logs/share bash /tmp/claude-0/s/034846819771/scratchpad/num/t.sh A vs l1 /tmp/claude-0/s/034846819771/scratchpad/num/l1 280 >> /tmp/claude-0/s/034846819771/scratchpad/num/tests.log 2>&1
+/home/user/k6logs/share bash /tmp/claude-0/s/034846819771/scratchpad/num/t.sh B vs l1 /tmp/claude-0/s/034846819771/scratchpad/num/l1 280 >> /tmp/claude-0/s/034846819771/scratchpad/num/tests.log 2>&1
+/home/user/k6logs/share bash /tmp/claude-0/s/034846819771/scratchpad/num/t.sh B def l3 /tmp/claude-0/s/034846819771/scratchpad/num/l3 280 >> /tmp/claude-0/s/034846819771/scratchpad/num/tests.log 2>&1
+/home/user/k6logs/share bash /tmp/claude-0/s/034846819771/scratchpad/num/t.sh A def l2 /tmp/claude-0/s/034846819771/scratchpad/num/l2 280 >> /tmp/claude-0/s/034846819771/scratchpad/num/tests.log 2>&1
+/home/user/k6logs/share bash /tmp/claude-0/s/034846819771/scratchpad/num/t.sh B def l2 /tmp/claude-0/s/034846819771/scratchpad/num/l2 280 >> /tmp/claude-0/s/034846819771/scratchpad/num/tests.log 2>&1

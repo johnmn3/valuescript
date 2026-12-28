@@ -1,0 +1,44 @@
+# fmap.py <prog.wasm> <mod.wasm>: the module's functions in the program: index shift by the longest run of same-length bodies
+import sys
+def leb(b,p):
+    r=s=0
+    while True:
+        c=b[p]; p+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,p
+def secs(b):
+    p=8
+    while p<len(b):
+        i=b[p]; n,q=leb(b,p+1); yield i,q,q+n; p=q+n
+def funcs(f):
+    b=open(f,'rb').read(); imp=0; L=[]; ex={}
+    for i,a,e in secs(b):
+        if i==2:
+            n,p=leb(b,a)
+            for _ in range(n):
+                l,p=leb(b,p); p+=l; l,p=leb(b,p); p+=l; k=b[p]; p+=1
+                if k==0: _,p=leb(b,p); imp+=1
+                elif k==1:
+                    p+=1; fl=b[p]; p+=1; _,p=leb(b,p)
+                    if fl&1: _,p=leb(b,p)
+                elif k==2:
+                    fl=b[p]; p+=1; _,p=leb(b,p)
+                    if fl&1: _,p=leb(b,p)
+                elif k==3: p+=2
+                elif k==4: p+=1; _,p=leb(b,p)
+        if i==7:
+            n,p=leb(b,a)
+            for _ in range(n):
+                l,p=leb(b,p); nm=b[p:p+l].decode(); p+=l; k=b[p]; x,p=leb(b,p+1)
+                if k==0: ex.setdefault(x,nm)
+        if i==10:
+            n,p=leb(b,a)
+            for _ in range(n): l,p=leb(b,p); L.append(l); p+=l
+    return imp,L,ex
+if __name__=='__main__':
+    pi,P,_=funcs(sys.argv[1]); mi,M,ex=funcs(sys.argv[2]); best=[]
+    for o in range(0,min(len(P),9000)-len(M)//2):
+        k=sum(1 for i in range(min(len(M),len(P)-o)) if abs(P[o+i]-M[i])<=max(2,M[i]//12)); best.append((k,o))
+    best.sort(reverse=True); print('imports',pi,mi,'functions',len(P),len(M),'best (matches, shift of body index)',best[:4])
+    o=best[0][1]
+    for i in map(int,sys.argv[3:]):
+        m=i-pi-o; print(i,'->',m+mi if 0<=m<len(M) else None, ex.get(m+mi), P[i-pi], M[m] if 0<=m<len(M) else None)

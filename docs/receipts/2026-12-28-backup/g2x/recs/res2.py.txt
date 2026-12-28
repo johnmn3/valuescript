@@ -1,0 +1,11 @@
+import re
+f='new/src/vs/toolchain/records.vs'; s=open(f,encoding='utf-8',errors='surrogateescape').read()
+a='''
+             ;; an `h`.`c0`-`c2` import's name bytes: a module holding none of them calls none
+             :hc-pats (mapv (fn [d] (cat* "h" (b/byte-str 2) "c" d)) ["0" "1" "2"])}'''
+assert s.count(a)==1; s=s.replace(a,'}')
+a='''        ;; a module without the bytes of an `h`.`c…` import name calls none (the walk only when it might)
+'''
+assert s.count(a)==1; s=s.replace(a,'')
+s=s.replace('(b/init-bytes!)\n\n\n(defn- joined','(b/init-bytes!)\n\n(defn- joined')
+open(f,'w',encoding='utf-8',errors='surrogateescape').write(s)

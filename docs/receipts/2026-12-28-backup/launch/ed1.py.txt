@@ -1,0 +1,109 @@
+p='src/vs/toolchain/records.vs'; s=open(p,encoding='latin1').read()
+L=lambda t:t.encode('utf8').decode('latin1')
+def rep(a,b,n=1):
+    global s
+    a=L(a);b=L(b); assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+rep('''   nil for a drop-hc record that is not kept; tset: the names whose entry is a template (tag 9)"''','''   nil for a drop-hc record that is not kept; tset: the names whose entry is a template (tag 9). form nil: its number stands
+   as :form among the parts, and what each form's compile did with it as [load] (def-entry's holes)"''')
+rep('''                              (into parts
+                                    (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind"))''','''                              (into parts
+                                    (concat [(b/uleb 1) (if form (b/uleb form) :form) (b/uleb (get m "kind"))''')
+rep('''[(b/uleb 12) (b/uleb (or (:load r) 0))] [])))))''','''[(b/uleb 12) (if form (b/uleb (or (:load r) 0)) [(or (:load r) 0)])] [])))))''')
+i=s.index("(defn unit-body\n"); j=s.index('(defn install-bundle "install entries')
+s=s[:i]+L('''(defn def-entry
+  "one definition's install entries, each to do what its own compile did (bundle :loads), as a text kept beside its record
+   that entry-parts gives a number: a line `<head> <a hole's kind> <the bytes after it> …`, then those bytes; the kinds: -, no
+   hole (the first), f, the form's number, and a number, what the compile did with a form. A definition's entries are made so
+   once, however often it is installed"
+  [vsdir root head n]
+  (reset! vs-dir vsdir)
+  (let [e (install-entries root #{} true true nil n)
+        _ (link-flavored! (:lf e))
+        segs (reduce (fn [segs x]
+                       (cond (= x :form) (conj segs ["f" []])
+                             (vector? x) (conj segs [(str (first x)) []])
+                             :else (let [[k ps] (peek segs)] (conj (pop segs) [k (conj ps x)]))))
+                     [["-" []]] (:parts e))
+        texts (mapv (fn [[k ps]] [k (b/join-bytes ps)]) segs)]
+    (b/join-bytes (concat [head] (mapcat (fn [[k t]] [" " k " " (str (count t))]) texts) ["\\n"] (map second texts)))))
+
+(defn entry-parts
+  "the install entries of a def-entry's text, its form's number n; run?: each form does what its compile did, else none does"
+  [t n run?]
+  (let [e (index-of-byte t 10 0) ws (rest (fields (subs t 0 e)))]
+    (loop [ws ws p (inc e) out []]
+      (if (empty? ws)
+        out
+        (let [k (first ws) z (+ p (to-int (second ws)))]
+          (recur (drop 2 ws) z
+                 (into out (cond (= k "-") [(subs t p z)]
+                                 (= k "f") [(b/uleb n) (subs t p z)]
+                                 :else [(b/uleb (if run? (to-int k) 0)) (subs t p z)]))))))))
+
+(defn- past-ulebs "past the n ulebs at p" [s p n] (loop [n n p p] (if (= n 0) p (recur (dec n) (wasm/leb-end s p)))))
+(defn- len-at "the uleb at p and the place after it" [s p] [(wasm/uleb s p) (wasm/leb-end s p)])
+
+(defn bundle-deps
+  "the definitions of an install bundle (bundle, without :loads: the served stream's) as unit-deps has them, their digests
+   the places [from, to) of their entries: `<from>-<to>`. The lifted closures an entry carries are names its modules stand under"
+  [s]
+  (let [z (count s)]
+    (loop [p 5 from 5 recs [] leaves #{} v false out []]
+      (let [t (if (>= p z) 0 (.charCodeAt s p)) q (inc p)]
+        (cond
+          (= t 0) (b/join-bytes out)
+          (= t 1) (let [q (past-ulebs s q 2) [n q] (len-at s q) nm (subs s q (+ q n)) [c q] (len-at s (+ q n))
+                        [q leaves] (loop [c c q q leaves leaves]
+                                     (if (= c 0) [q leaves]
+                                         (let [[n q] (len-at s q) l (subs s q (+ q n)) [k q] (len-at s (+ q n))]
+                                           (recur (dec c) (past-ulebs s q k) (conj leaves l)))))
+                        [n q] (len-at s q)]
+                    (recur (+ q n) from (conj recs nm) leaves v out))
+          (= t 2) (let [[n q] (len-at s q)] (recur (past-ulebs s (+ q n) 2) from (conj recs (subs s q (+ q n))) leaves v out))
+          (= t 9) (let [[n q] (len-at s q)] (recur (+ q n) from recs leaves v out))
+          (= t 12) (recur (wasm/leb-end s q) from recs leaves v out)
+          (= t 10) (recur (wasm/leb-end s q) from recs leaves (or v (>= (wasm/uleb s q) 65536)) out)
+          (= t 11) (let [[n q] (len-at s q) [n q] (len-at s (+ q n))] (recur (+ q n) from recs leaves v out))
+          (= t 8) (let [[n q] (len-at s q) nm (subs s q (+ q n)) [n q] (len-at s (+ q n)) [c q] (len-at s (wasm/leb-end s (+ q n)))
+                        [q deps] (loop [c c q q deps []]
+                                   (if (= c 0) [q deps] (let [[n q] (len-at s q)] (recur (dec c) (+ q n) (conj deps (subs s q (+ q n)))))))]
+                    (recur q q [] #{} false
+                           (-> out
+                               (into ["N\\tf" (if (contains? leaves "\\x02:macro") "m" "") (if v "v" "") "\\t-\\t" (str from) "-" (str q) "\\t" nm "\\t" nm "\\n"])
+                               (into (tab-line "R" (distinct (remove (fn [x] (or (= x "") (= x nm))) recs))))
+                               (into (mapcat (fn [d] ["D " d "\\n"]) deps))
+                               (into (tab-line "L" (filter code-name? (remove (into #{nm} deps) leaves)))))))
+          :else (die 1 (cat* "records: a tag " (str t) " at " (str p) " of an install bundle")))))))
+
+(defn stream-entries
+  "the entries [from, z) of a definition in an install bundle s that says of no form what a session is to do with it (tag 12), said
+   here: run? each is run, else none"
+  [s from z run?]
+  (loop [p from a from out []]
+    (if (or (>= p z) (not= 1 (.charCodeAt s p)))
+      (conj out (subs s a z))
+      (let [q (wasm/leb-end s (inc p)) kind (wasm/uleb s q) [n q] (len-at s (wasm/leb-end s q)) [c q] (len-at s (+ q n))
+            q (loop [c c q q] (if (= c 0) q (let [[n q] (len-at s q) [k q] (len-at s (+ q n))] (recur (dec c) (past-ulebs s q k)))))
+            [n q] (len-at s q)
+            e (let [q (+ q n)] (if (= 10 (.charCodeAt s q)) (wasm/leb-end s (inc q)) q))]
+        (if (contains? #{0 2} kind)
+          (recur e e (conj out (subs s a e) (b/uleb 12) (b/uleb (if run? 1 0))))
+          (recur e a out))))))
+
+''')+s[j:]
+# the leaf test and tab-line stand before their first use
+i=s.index("(defn- leaf-names\n"); j=s.index("(defn unit-deps\n"); s=s[:i]+s[j:]
+k=s.index("(defn unit-deps\n")
+s=s[:k]+L('''(defn- code-name? "may a leaf be the name of a definition or a lifted closure" [l]
+  (or (clo? l)
+      (and (>= (index-of-byte l 47 1) 1) (< (count l) 200) (not= (.charCodeAt l 0) 2)
+           (< (find-bytes l " " 0) 0) (< (find-bytes l "\\t" 0) 0) (< (find-bytes l "\\n" 0) 0))))
+
+(defn- leaf-names "the names among a record's leaves (code-name?), each once, but those in had" [r had]
+  (vec (distinct (remove had (filter code-name? (leaf-values r))))))
+
+(defn- tab-line [w xs] (if (seq xs) [(cat* w " ") (b/join-bytes (interpose "\\t" xs)) "\\n"] []))
+
+''')+s[k:]
+s=s.replace('(defn- va-name "','(defn va-name "')
+open(p,'w',encoding='latin1').write(s)

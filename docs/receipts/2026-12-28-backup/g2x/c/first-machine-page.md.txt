@@ -1,0 +1,75 @@
+# A machine where usermanager has never run
+
+2026-12-27, 1:30 AM ET. Compiler: pp5. Nothing built, nothing committed. [M] measured, [C] calculated, [R] read in the code.
+
+## The number (c): the compile session
+usermanager, one session, one core, alone under heavy.lock, in turn; every record compiles, 0 E rows, 0 X rows [M]:
+
+| VS's own 48 files | run 1 | run 2 | forms compiled | records compiled |
+|---|---|---|---|---|
+| compiled here (as today) | 152.1 s | 151.8 s | 3,810 | 2,163 |
+| installed ready-made | 123.1 s | 107.7 s | 2,613 | 1,421 (1,387 libraries, 34 the program's own files) |
+
+Mean 152.0 -> 115.4 s: a quarter less, not half. The two runs with the files installed are 15 s apart; why is unknown.
+The "225 s before" is another replay (12-25, before round 2, without VS's own files). It is not this table's "before".
+
+The session is not the whole first launch. Not in it: reading and scanning the files, writing the records, their native code, the start.
+Native code: `vs-aot --records` took 2.5 s for 301 records [M, launch agent]; for 1,421 about 12 s [C, if linear].
+The whole launch is not measured. It needs the launch agent's front.
+
+## Where the 107.7 s go [M, one run, arrival times of the rows]
+12.3 s until the first file is done (installing 11,848 definitions and starting), 92.8 s for the other 95 files, 2.5 s writing out.
+Of the 92.8 s, usermanager's own files take 5.7 s. The rest, 87 s, is libraries.
+Largest: next.jdbc.result-set 6.9, instaparse.gll 5.7, usermanager.main 4.0, selmer.tags 3.0. No file stands out: no single function to fix.
+
+## Which single job halves (c)
+Two different answers, for two different users.
+
+1. **The library was compiled before, on this machine or by somebody who hands the records over: do not compile it.**
+   12.3 + 5.7 + 2.5 = about 20 s in place of 115 [C]. It takes the library store below. This is the larger gain.
+2. **Nobody has compiled the library: several sessions side by side**, each installing the finished records of the files it needs.
+   From the measured seconds per file and what each file requires [C]:
+
+   | sessions | files | with 12.3 s start |
+   |---|---|---|
+   | 1 | 92.8 s | 105 s |
+   | 2 | 46.4 s | 59 s |
+   | 3 | 31.1 s | 43 s |
+   | 4 | 24.4 s | 37 s |
+   | 8 | 22.9 s | 35 s |
+
+   The limit is the longest chain, 22.9 s (protocols, instaparse, clout, compojure, main). These are best cases. NOT in them:
+   handing records between running sessions, work done by one file on another without a `require`, memory of four processes
+   (one session's wasm memory was about 1.6 GB at its end on the older compiler). Not tried. I do not know the real figure.
+
+I would do 1 first: it also makes 2 easier, since both need a session to install a library file's finished records in load order.
+
+## (a) VS's own part in the pack
+- `eve.vsrb`, the installed definitions: 22,983,368 -> 27,062,306 bytes, +4.1 MB raw [M]. Compressed: 2,611,263 -> 2,979,705 with gzip -9 (+0.37 MB), 1,504,476 -> 1,716,332 with xz -6 (+0.21 MB) [M].
+- The two sets hold 167 and 215 sources: the difference is the 48 files.
+- The native code of VS's own part is in the ready-made core: 43.0 MB of wasm, 114.0 MB native [M, sizes on disk; pp5's core, whose
+  installed set has none of the 48 files]. Its growth with the 48 files: not measured; 2.07 MB of code on 38.6, about 5 % [C, ready-page.md].
+
+## (b) A store for libraries that belongs to no program
+As `la/lib-page.md`: one folder a compiler, then definition, then version. The version is the hash of the form's text and of everything it was
+compiled against. No program path, no expression text.
+- Safe to share: 0 of 1,697 library records were compiled against a file of the program [M, lib-page.md].
+- The hard part: 110 statements at the top of a file and 360 values, 21 %, must be installed file by file in load order. Without that
+  they are compiled every time.
+- Today: the front keeps records under the program's path (run.vs `rd`), so a second program finds none.
+
+## (b'), the alternative: a records jar beside Maven's jar
+Maven's jar stays as it is and stays the source. A second jar holds the records only. What `vs` needs:
+1. Everything (b) needs. A records jar is that store's folder, packed; the reader is the same.
+2. To find it: an entry on the classpath with, for example, `META-INF/vs/records/<compiler>/`. The name is a proposal.
+3. To check each record against the source in Maven's jar: form hash equal, everything it was compiled against equal, compiler equal.
+   Anything else is compiled as now. A wrong or old records jar then costs time, never a wrong answer.
+4. To trust it: a record is compiled code, and point 3 cannot see whether the code belongs to the form. So its sha256 must be pinned by
+   whoever names the jar, and its capabilities proven again on install, as `vs hydrate` does for VS's own records.
+5. One jar per compiler version. Each VS release that changes the compiler makes all of them useless until they are made again.
+Nothing has to be published for this: a team can pack its own machine's store. Records made by us for common libraries, where they
+lie and who signs them, is John's decision. `docs/release/LIBRARIES.md` says today that library jars carry no records.
+
+## Not known
+The whole first launch; the 15 s between two equal runs; the sessions side by side in practice; the store's gain in practice.
+Files that act on each other without a `require` are not in the chain above.

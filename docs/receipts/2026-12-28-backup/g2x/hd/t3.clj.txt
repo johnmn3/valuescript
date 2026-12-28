@@ -1,0 +1,3 @@
+(ns t3)
+(println "three" (try (42 1 2 3) (catch Throwable e [(str (class e)) (.getMessage e)])))
+(println "body" (try (println "before") (42 1 2 3 4) (catch Throwable e [(str (class e)) (.getMessage e)])))

@@ -1,0 +1,91 @@
+# May VS keep the computed value of a top-level `def`?
+
+Status: a question for John. Nothing is built. Written 2026-12-26, ~11:50 PM ET.
+
+## What it would do
+Today a launch installs stored compiled code and then runs every top-level form again, as Clojure on the JVM does.
+For most defs that costs nothing. Two of usermanager's defs parse a grammar each time and take about half of the first page.
+With this change the factory (or the first compile on the user's machine) runs such a def once and keeps the answer
+beside its compiled code; later launches put the answer in place.
+
+## What it is worth (measured, same box, usermanager to its first page, five pages equal)
+| | first page, two runs |
+|---|---|
+| now, with the two kernel fixes already written | 11.8 / 10.5 s |
+| the two parser values kept, without the fixes | 6.7 / 5.7 s |
+| both | 4.3 / 4.4 s |
+| JVM | 4.5 / 4.3 s |
+
+The two values: `instaparse.abnf/abnf-parser` (7,479 characters printed) and `clout.core/route-parser` (1,412).
+No other def of usermanager gives a visible gain: after these two, the slowest single form is at or below about 0.2 s, and the
+few that near it define functions, which is not this question.
+
+## Which defs would qualify
+Counted on the JVM over usermanager's 109 namespaces: 169 defs with a value (functions made with `defn` left out).
+
+| what the def holds | defs | would qualify |
+|---|---|---|
+| a literal, or another var's value | 92 | no need: nothing is computed |
+| computed, plain data (text, numbers, keywords, maps, vectors, sets) | 18 | in principle |
+| computed, plain data plus regular expressions | 13 | in principle, if a pattern is kept as its source text |
+| computed, a record of plain data | 1 | in principle, tied to its record type |
+| functions, or data holding functions | 14 | no |
+| atoms, delays, volatiles | 18 | no |
+| Java objects (including maps holding one) and classes | 13 | no |
+
+So at most 32 of 169, and only 2 of the 32 are worth anything.
+(The program's complete set is 5,346 records; nearly all are functions.)
+
+Four of the 32 show why "the value is plain data" is not enough:
+- `selmer.validator/error-template` is `(slurp (io/resource …))`: it reads a file.
+- `clojure.spec.alpha/*compile-asserts*` reads a system property.
+- `selmer.util/tools-logging-log*` asks whether a library is present.
+- `next.jdbc.*` option maps read constants of Java classes.
+And one that is ruled out by its type but shows the danger: `ring.middleware.defaults/default-session-store` makes a random
+secret key. Kept, every machine and every launch would share one key.
+
+## How it would be proven that computing the value touched nothing outside
+- **From the code alone: not enough for these two.** The compiler has an inference of pure functions
+  (`f1-purity`, src/vs/analyzer.vs) and a table of what reaches the host (src/vs/toolchain/caps.vs). By the inference's own rule a
+  call of a local is "unknown", and instaparse picks its functions out of maps and calls them. It would not pass the two parsers.
+- **By watching the run.** While the value is computed at compile time, count every call that reaches the host (files, clock, random,
+  environment, properties, network, Java, output), every write to an atom or var that existed before the form, and every var read.
+  One host call or outside write: the value is not kept. The vars read become its dependencies.
+  This proves only the run that was watched. It carries over because a computation that reads nothing but those vars must
+  give the same answer when none of them has changed. The watch has to be complete: one unwatched way out makes it wrong silently.
+- VS has no such watch today. It would be new work in the kernel's host calls, var reads and atom writes.
+
+## What a program could notice
+- **Printing, time, random, files:** nothing, if the watch is complete: such defs are never kept.
+- **Exceptions:** a def that throws is never kept; it throws at every launch as now.
+- **Identity:** `(identical? a b)` for two kept defs that shared one object could change from true to false, unless a value
+  that is the same object as another def's is refused. An object made new at each launch is still one object per launch.
+- **Metadata:** has to be kept with the value, or the def refused. In usermanager none of the 169 values carries any.
+- **Order and laziness:** a lazy sequence would have to be fully computed first; an endless one refused.
+- **A var changed before the def runs** (`alter-var-root`, `with-redefs`, `binding` around a `load`): the var is one of the dependencies, so its
+  current value must be checked at install, not only its source. `instaparse.cfg/*case-insensitive-literals*` is such a var for `abnf-parser`.
+- **A user's debugging print or breakpoint inside a library function** changes that function's code, so the value is computed again.
+
+## When a kept value is thrown away
+Its key is the def's own code, the code of everything it called, the values of the plain vars it read, and VS's version.
+One of them changes: compute again and keep the new one. This is the key by definition that John ruled for compiled code; it is
+not a cache of an expression's text.
+
+## For and against
+For:
+- The first page goes from about 11 s to about 4.4 s, equal to the JVM, and the time no longer depends on how fast VS runs the parser.
+- instaparse does the same itself where it can: its `defparser` computes the grammar at macro time.
+
+Against:
+- VS would no longer run every top-level form at every launch, which the JVM does. That is a new promise to keep true forever.
+- It hides the slowness instead of removing it: a program that parses while it runs stays slow.
+- It helps two defs of this program. How many programs have such a def is not known.
+- A hole in the watch gives a wrong or, as with the session key, an unsafe value without any error.
+
+## A smaller version
+Only on request: a mark on the def (for example `^:const-init`) by the library's or the program's author, with the same watch
+as a check. No guessing, but nobody has marked instaparse, so usermanager gains nothing until VS ships the mark for it.
+
+## The question
+May VS keep the computed value of a top-level def with its compiled code, when the watched run shows that it touched nothing
+outside, and compute it again when anything it read changes? Yes for all such defs, yes only on request, or no.

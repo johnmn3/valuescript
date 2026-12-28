@@ -1,0 +1,36 @@
+f='new/src/vs/kernel/wasm/program_runtime.vs'; s=open(f.replace('new','old',1),encoding='utf8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:60]); s=s.replace(a,b)
+r('''(0x01 "lfn" + its node address
+     ;; in hex — no program can spell it)''','''(0x01 "lfn" + its number in the
+     ;; form, $form_nth — no program can spell it)''')
+r('''A node's address tells the names of one compile apart, and no more: a program run from its
+     ;; records holds definitions of several sessions, whose addresses repeat, and''','''A number tells the names of one form apart, and no more: a program run from its records
+     ;; holds definitions of many forms and several sessions, whose numbers repeat, and''')
+r('''     ;; the private name s with the form's digest, where a session gave one
+''','''     ;; THE NUMBER IN A PRIVATE NAME: 1, 2, … among the private names of the forms with this digest, so a form names its
+     ;; functions alike wherever it is compiled, and the same text compiled again (a macro in it may mean something else by
+     ;; then) gets names of its own. It was the node's address, which moves with all that was compiled before and between two
+     ;; runs. MEASURED before (2026-12-28, one program launched twice from one source): one letfn's function was lfn4e7d1540
+     ;; in the first launch's records and lfn4edd23c0 in the second's
+     (wasm/defn- form_nth []
+       (wasm/let [k 0 v 0 n 0]
+         (wasm/set! k (intern_leaf (scat (mklit 980313601 0 4) (lf_hex (form_digest)))))   ;; 01 'f' 'n' ':'
+         (wasm/set! v (vars/vr-find-str k))
+         (wasm/set! n (wasm/+ (wasm/if v (runtime/runtime_unbox_i32 v) 0) 1))
+         (wasm/drop (vars/vr-set k (cbox_i32 n)))
+         n))
+     ;; the private name s with the form's digest, where a session gave one
+''')
+r('''     (wasm/defn- lf_name [f]
+       (lf_ofform (scat (mklit 1852206081 0 4) (lf_hex f))))''','''     (wasm/defn- lf_name []
+       (lf_ofform (scat (mklit 1852206081 0 4) (dec_leaf (form_nth)))))''')
+r('(lf_name (wasm/i32-load (wasm/+ (wasm/+ bs 28) (wasm/shl j 3))))','(lf_name)')
+r('"hb" + name + "#" + the site\'s address (one','"hb" + name + "#" + the site\'s number (one')
+r('"#" + the decimal address of THIS site\'s IRDef','"#" + THIS site\'s number in its form')
+r('''A compile frees nothing, so a site's address names it for the whole compile,
+         ;; and with the form's digest among a program's records ($lf_ofform).''','''$form_nth numbers it, and the form's digest names it among a program's records
+         ;; ($lf_ofform).''')
+r("(mklit 35 0 1)) (dec_leaf x))))   ;; 0x01 'h' 'b'","(mklit 35 0 1)) (dec_leaf (form_nth)))))   ;; 0x01 'h' 'b'")
+open(f,'w',encoding='utf8').write(s)

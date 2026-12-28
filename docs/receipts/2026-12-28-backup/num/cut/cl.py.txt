@@ -1,0 +1,22 @@
+import re,os,glob
+N='/tmp/claude-0/s/034846819771/scratchpad/num/';R=[N+'D/src/','/home/user/valuescript/src/']
+def f(ns):
+    for r in R:
+        p=r+ns.replace('.','/').replace('-','_')+'.vs'
+        if os.path.exists(p): return p
+def forms(p): return len(re.findall(r'^\(',open(p).read(),re.M))
+def req(p):
+    s=open(p).read(); m=re.search(r'\(:require(.*?)\)\)',s,re.S) or re.search(r'\(:require(.*?)\)',s,re.S)
+    return re.findall(r'\[([a-z][\w.\-]+)',m.group(1)) if m else []
+def clo(p):
+    d={};q=req(p)
+    while q:
+        n=q.pop()
+        if n in d: continue
+        x=f(n); d[n]=forms(x) if x else 0
+        if x: q+=req(x)
+    return d
+A={}
+for p in sorted(glob.glob(N+'cut/*.vs')):
+    d=clo(p);A.update(d);print(os.path.basename(p),forms(p),'forms; libs',len(d),sum(d.values()))
+print('union',len(A),sum(A.values()));print(sorted(A.items(),key=lambda x:-x[1])[:14])

@@ -1,0 +1,60 @@
+# rxcmp.py <dir a> <dir b>: the records the target file made in each, compared: name, kind, leaves, module with each leaf's address replaced by its number
+import sys,re,hashlib
+sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/s3'); from vsrb import uleb
+def lebs(n):   # a 5-byte i32.const operand
+    o=[]
+    for i in range(5):
+        c=(n>>(7*i))&127
+        if i==4: c=(n>>28)&15; c|=0x70 if n>>31 else 0
+        else: c|=128
+        o.append(c)
+    return bytes(o)
+import subprocess
+def wat(f,at):      # the module's text (a data segment and a name kept as they are), each leaf's address as its number
+    o=subprocess.run(['wasm2wat','--enable-all','--no-check',f],capture_output=True,text=True)
+    if o.returncode: raise SystemExit(f+': '+o.stderr[:300])
+    # vs.pos: each mark's place in the code moves with the length of an address: the marks without it
+    b=open(f,'rb').read(); q=8; pos=[]
+    while q<len(b):
+        i=b[q]; n,q=uleb(b,q+1); e=q+n
+        if i==0:
+            l,z=uleb(b,q)
+            if b[z:z+l]==b'vs.pos':
+                z+=l; c=b[z:e]; v=0; r=[c[:2]]; v=2; fs=c[v]; v+=1
+                if fs==0 and False: pass
+                nf,w=uleb(c,v); r.append(c[v:w+nf]); v=w+nf; cnt,v=uleb(c,v); r.append(cnt)
+                for _ in range(cnt):
+                    _o,v=uleb(c,v); g=[]
+                    for _ in range(5): y,v=uleb(c,v); g.append(y)
+                    l2,v=uleb(c,v); g.append(c[v:v+l2]); v+=l2; r.append(g)
+                pos=r
+        q=e
+    o.stdout=re.sub(r'\(@custom "vs\.pos".*',lambda m:'pos '+repr(pos)+')',o.stdout)
+    return re.sub(r'i32\.const (-?\d+)',lambda m:'leaf %d'%at[int(m.group(1))&0xffffffff] if int(m.group(1))&0xffffffff in at else m.group(0),o.stdout)
+def recs(d):
+    b=open(d+'/p.rec','rb').read(); rows=[l.split(b' ') for l in open(d+'.out','rb').read().split(b'\n') if l[:2]==b'I ' ]
+    D=[l.split(b' ') for l in open(d+'.out','rb').read().split(b'\n') if l[:2]==b'D ']; base=int(D[-4][6]); p=0; k=0; out=[]
+    while p<len(b):
+        t,p=uleb(b,p)
+        if t==1:
+            f,p=uleb(b,p);kd,p=uleb(b,p);n,p=uleb(b,p);nm=b[p:p+n];p+=n;c,p=uleb(b,p);lv=[]
+            for _ in range(c):
+                a,p=uleb(b,p);n,p=uleb(b,p);lv.append((a,b[p:p+n]));p+=n
+            ml,p=uleb(b,p)
+            if k>=base:
+                m=wat('%s/m%d.wasm'%(d,k),{a:i for i,(a,x) in enumerate(lv)})
+                out.append((nm,kd,[x for a,x in lv],m))
+            k+=1
+        elif t==2:
+            c,p=uleb(b,p)
+            for _ in range(c): n,p=uleb(b,p);p+=n;_x,p=uleb(b,p);_x,p=uleb(b,p)
+        elif t: raise SystemExit('tag %d'%t)
+    return out,k,base
+a,b=recs(sys.argv[1]),recs(sys.argv[2]); A,B=a[0],b[0]
+same=sum(x==y for x,y in zip(A,B)); print('records of the file: %d against %d (table %d / %d, installed %d / %d); equal in order %d'%(len(A),len(B),a[1],b[1],a[2],b[2],same))
+n=0
+if len(A)==len(B) or True:
+    for x,y in zip(A,B):
+        if x!=y:
+            n+=1
+            if n<=8: print('  differs:',x[0],y[0],'kind',x[1],y[1],'leaves equal',x[2]==y[2],'module',len(x[3]),len(y[3]), [l for l in x[2] if l not in y[2]][:4],[l for l in y[2] if l not in x[2]][:4]); import difflib; print('     ','\n      '.join(list(difflib.unified_diff(x[3].split('\n'),y[3].split('\n'),lineterm='',n=0))[2:12]))

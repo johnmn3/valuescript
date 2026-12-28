@@ -1,0 +1,54 @@
+import re
+def ed(f,rs):
+    s=open('old/'+f,encoding='utf8').read()
+    for a,b in rs:
+        assert s.count(a)==1,(f,s.count(a),a[:70]); s=s.replace(a,b)
+    open('new/'+f,'w',encoding='utf8').write(s)
+ed('src/vs/kernel/wasm/program_runtime.vs',[
+('''4,209,759 B linked. Absent "ilf" (no boot root set it) nothing is checked
+''','''4,209,759 B linked. Absent "ilf" (no boot root set it) nothing is checked.
+     ;; A form's number is its place in its own request (a loaded file's count from 0: boot.vs ses_unit), so only a template of
+     ;; the SAME request ($il_ukey) can be a later form's; one of an earlier request came before every root of this one.
+     ;; Without that a function of another file was inlined or called by where the two stood in their files. MEASURED before
+     ;; (2026-12-28, test/hosts/inline-order): a form put in at the top of a caller's file changed the caller's code
+'''),
+('''         (wasm/when (wasm/zero? t) (wasm/return 0))
+         (wasm/>u (uzp1 t) (uzp1 c))))
+''','''         (wasm/when (wasm/zero? t) (wasm/return 0))
+         (wasm/when (wasm/<=u (uzp1 t) (uzp1 c)) (wasm/return 0))
+         (us_is (vars/vr-find-str (il_ukey nm)))))
+''')])
+s=open('old/src/vs/main/plan.vs',encoding='utf8').read()
+i=s.index('(defn turned\n'); j=s.index('(def ^:private tail-heads',i); s=s[:i]+s[j:]
+a='''        end (apply max (map (fn [i] (:end (forms i))) loaded))
+'''; assert s.count(a)==1; s=s.replace(a,'')
+a='''                          (and (contains? whole x) (some-def (fn [d] (text? (fn [f] (<= (:root f) end)) d)) x))
+'''; assert s.count(a)==1; s=s.replace(a,'''                          (and (contains? whole x) (some-def (fn [d] (text? some? d)) x))
+''')
+a='''     (loop [gs (seq (remove (fn [f] (value-form? (:text f))) given)) at (+ (:root nsf) (:roots nsf)) out []]'''
+open('new/src/vs/main/plan.vs','w',encoding='utf8').write(s)
+ed('src/vs/main/run.vs',[('''                    ;; and those a form added or taken away above them, or above what they call, makes to be built otherwise
+                    turned (let [now (fn [l] (or (fs/read-text (str lay "/" l)) ""))]
+                             (plan/turned parts (set (keys edited)) (fn [l] (if-let [u (get edited l)] (:old u) (now l))) (fn [l] (if-let [u (get edited l)] (:text u) (now l)))))
+                    stale (-> (set gone) (into (keys against)) (into (keys turned)))
+''','''                    stale (into (set gone) (keys against))
+''')])
+f='new/src/vs/main/run.vs'; s=open(f,encoding='utf8').read()
+a='''(-> (into (set (vals against)) (vals turned))
+'''; assert s.count(a)==1; s=s.replace(a,'''(-> (set (vals against))
+'''); open(f,'w',encoding='utf8').write(s)
+f='new/src/vs/main/plan.vs'; s=open(f,encoding='utf8').read()
+for a,b in [(':roots how many} ...] :end :by {digest form}}',':roots how many} ...] :by {digest form}}'),('{:forms out :end k :by','{:forms out :by')]:
+    assert s.count(a)==1; s=s.replace(a,b)
+open(f,'w',encoding='utf8').write(s)
+f='test/vs/reach_test.vs'; s=open('old/'+f,encoding='utf8').read()
+i=s.index(';; ── what a form put in or taken away above'); j=s.index('(deftest an-ns-form-names-namespaces'); s=s[:i]+s[j:]
+open('new/'+f,'w',encoding='utf8').write(s)
+f='new/src/vs/main/plan.vs'; s=open(f,encoding='utf8').read()
+a=''';;   · THE FORM ORDER (program_runtime.vs il_late): a template goes into a definition only when its root number in its file is
+;;     no greater than the caller's in the caller's file, so each stands at its own number, `nil`s before it;
+'''; assert s.count(a)==1
+s=s.replace(a,''';;   · THE FORM ORDER (program_runtime.vs il_late): a template of the same file goes into a definition only when its root number
+;;     is no greater than the caller's, so each stands at its own number, `nil`s before it; one of an earlier file goes in from
+;;     wherever it stands there;
+'''); open(f,'w',encoding='utf8').write(s)

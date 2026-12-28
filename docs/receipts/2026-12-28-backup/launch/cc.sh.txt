@@ -1,0 +1,4 @@
+# cc.sh <src> : compile-check one overlay source with the shipped front
+source /home/user/k6logs/env; O=/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov; cd $O
+export VS_FRONT=/home/user/valuescript/src/vs/main/front.wasm; s=$SECONDS
+nice -n 5 bin/vs compile $1 -o /dev/shm/cc.wasm; echo "rc $? $((SECONDS-s)) s"

@@ -1,0 +1,27 @@
+import re
+src=open('/tmp/claude-0/s/034846819771/scratchpad/num/deps.py').read().split('T={}; L=[]')[0]; exec(src)
+from collections import Counter
+C=Counter()
+def args(u,i):   # number of forms in the list opened at i
+    d=0;n=0;inn=False;j=i
+    while True:
+        ch=u[j]
+        if ch in '([{':
+            if d==1 and not inn: n+=1
+            d+=1; inn=False
+        elif ch in ')]}':
+            d-=1; inn=False
+            if d==0: return n
+        elif ch in ' \n\t,': inn=False
+        else:
+            if d==1 and not inn: n+=1; inn=True
+        j+=1
+for f in fs:
+    if grp(f)!='Java and Clojure shims': continue
+    t=open(R+f).read(); c=code(t); u=''.join(x if m else ('"' if x=='"' else 's' if x!='\n' else x) for x,m in zip(t,c)); u=re.sub(r'\\.','x',u)
+    for m in re.finditer(r'\((get|nth|str|conj!|assoc!|:[A-Za-z][^\s()\[\]]*)(?=[\s)])',u):
+        try: n=args(u,m.start())
+        except IndexError: continue
+        h=m[1]; ok={'get':n in(3,4),'nth':n==3,'str':n==3,'conj!':n==3,'assoc!':n==4}.get(h,n in(2,3))
+        if ok: C[h if h[0]!=':' else ':keyword call']+=1
+print(C)

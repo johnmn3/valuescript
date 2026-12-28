@@ -1,0 +1,20 @@
+import os,re,sys,collections
+def recs(R):
+    o=[]
+    for d,_,f in os.walk(R):
+        if 'record' in f:
+            s=open(d+'/record',encoding='latin1').read(); src=re.search('^source (.*)$',s,re.M)[1]; nm=re.search('^name (.*)$',s,re.M)[1]
+            o.append((nm,src,set(re.findall(r' cid=(clo-\w+)',s)),set(re.findall(r'"(clo-[0-9a-f]{16})"$',s,re.M))))
+    return o
+r=recs(sys.argv[1]); pr=[l for l in open(os.path.dirname(sys.argv[1])+'/program.run',encoding='latin1')] if os.path.exists(os.path.dirname(sys.argv[1])+'/program.run') else []
+hold=collections.defaultdict(list)
+for nm,src,c,l in r:
+    for x in c: hold[x].append((nm,src))
+sfile=collections.defaultdict(set)
+for nm,src,c,l in r: sfile[src]|=c
+k=collections.Counter(); ex=collections.defaultdict(list)
+for nm,src,c,l in r:
+    for x in l-sfile[src]:
+        h=hold.get(x,[]); t='nowhere' if not h else 'own record' if any(a.startswith('clo-') for a,b in h) else 'inside another'
+        k[t]+=1; ex[t].append((nm,x,h[:1]))
+print(len(r),dict(k)); print({t:len({e[1] for e in v}) for t,v in ex.items()}); print({t:v[:3] for t,v in ex.items()})

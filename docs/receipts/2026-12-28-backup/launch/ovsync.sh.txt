@@ -1,0 +1,4 @@
+# ovsync.sh: the overlay tree's changed files = all/repo's (replaced, never written through the hard link)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; O=$N/ov; cd $N/all/repo
+case $(for f in $(git diff --name-only eddcddb; git ls-files -o); do case $(realpath -m $O/$f) in $O/*) ;; *) echo x$f ;; esac; done) in '') ;; *) echo 'refused: a file would be written through a symlink out of ov'; exit 1 ;; esac
+for f in $( (git diff --name-only eddcddb; git ls-files -o) | grep -v '^src/engine/\|^docs/' | sort -u); do cmp -s $f $O/$f || { mkdir -p $O/$(dirname $f); rm -f $O/$f; cp $f $O/$f; echo "sync $f"; }; done

@@ -1,0 +1,10 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str])
+(let [X "/dev/shm/rx/st/" n (atom 0)]
+  (doseq [l (take-last 47 (str/split-lines (rd (str X "toolchain/cohost-closure.txt"))))]
+    (let [fs (vs.toolchain.session/split-forms (rd (str X l))) f (str (first (filter #(re-find #"^\(\s*ns\s" (str %)) (map str/triml fs)))) nsn (second (re-find #"^\(\s*ns\s+(\S+)" f))
+          p (str X "records/" (vs.toolchain.records/def-rel (str nsn "/__form1")) "/record") t (rd p)]
+      (if-not t (println "none" nsn p)
+        (do (swap! n inc) (spit p (str/replace-first t #"(?m)^span sha256:\S+ \d+" (str "span sha256:" (vs.toolchain.session/sha f) " " (count f))) :encoding "ISO-8859-1")))))
+  (println "spans" @n))
+(shutdown-agents)

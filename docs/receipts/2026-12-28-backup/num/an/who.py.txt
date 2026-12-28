@@ -1,0 +1,15 @@
+# who.py <fn>: seconds with fn on the stack, by the nearest two different compiler functions above it, and by which of the walks is on the stack
+import json,collections,sys
+S=json.load(open('/home/user/k6logs/prof100/p2/n2.json')); k=298/len(S)
+def cf(x): return x.startswith('vs.') and not x.startswith('vs.core/')
+for n in sys.argv[1:]:
+    c=collections.Counter();tot=0
+    for t,s in S:
+        i=next((i for i,x in enumerate(s) if x.endswith('/'+n)),None)
+        if i is None: continue
+        tot+=1; u=[]
+        for x in s[i+1:]:
+            if cf(x) and x.split('/')[1] not in u and x!=s[i]: u.append(x.split('/')[1])
+            if len(u)==3: break
+        c[' < '.join(u)]+=1
+    print('%.2f %s'%(tot*k,n)); print('\n'.join('   %5.2f %s'%(b*k,a) for a,b in c.most_common(12)))

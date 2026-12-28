@@ -1,0 +1,13 @@
+import sys,re,subprocess; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/g2x')
+from w import *
+m=M('/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm'); n=m.nimp
+new=n+len(m.code); old=m.code[3904-n]; m.code.append(old); m.fty.append(m.fty[3904-n])
+w=open('/tmp/claude-0/s/034846819771/scratchpad/g2x/memo/b/o/w3280.wat').read(); w=w[:w.rindex('(export')]
+for k,v in {'tmemo':2200,'fn_fi_find':new,'kernel_tally_count':1117,'ffi_tab':3900,'ks_load32':917,'ks_store32':923}.items(): w=w.replace('(call $%s '%k,'(call %d '%v).replace('(call $%s)'%k,'(call %d)'%v)
+assert 'call $' not in w
+open('f.wat','w').write('(module (memory 1) '+w+')'); subprocess.run(['wat2wasm','--no-check','f.wat','-o','f.wasm'],check=True)
+b=M.__new__(M); x=M('f.wasm'); m.code[3904-n]=x.code[0]
+pat=b'\x41'+S(213008); c=0
+for i,k in enumerate(m.code):
+    if pat in k: c+=k.count(pat); m.code[i]=k.replace(pat,b'\x41'+S(278544))
+print('new',new,'body',len(x.code[0]),'tmemo sizes',c); open('p3.wasm','wb').write(m.out())

@@ -1,0 +1,11 @@
+import glob,os,re
+R=glob.glob('/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/')[0]
+from collections import Counter
+C={}
+for d,_,fs in os.walk(R+'records'):
+    if 'record' in fs:
+        t=open(d+'/record','rb').read(); m=re.search(rb'^source (.*)$',t,re.M); l=re.search(rb'^load (\d)',t,re.M)
+        s=m.group(1).decode() if m else '?'; C.setdefault(s[-60:],Counter())[l.group(1).decode() if l else '-']+=1
+for k in C:
+    if any(x in k for x in('usermanager','selmer%parser','selmer%tags','response')): print(k,dict(C[k]))
+print(sum((c for c in C.values()),Counter()))

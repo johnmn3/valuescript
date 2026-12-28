@@ -1,0 +1,8 @@
+# drv8.sh <name>: the shared-closure driver on the launch agent's front, in a cache layer of its own
+set -u; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; W=/dev/shm/g2x/dr-$1; [ -e $W ] && { echo "$W is there"; exit 2; }
+mkdir -p $W/{u,w,t,p/test/hosts} && cp -r $N/all/repo/test/hosts/shared-closure-records $W/p/test/hosts/ && ln -s $N/ov/bin $W/p/bin; export N W FRONT=${FRONT:-$N/front/front8.wasm}
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/g2x/ce-low:/dev/shm/rc-um/u:/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+export VS_AOT_DIR=$N/w9/T2/src/engine/aot VS_AOT=$N/w9/T2/src/engine/aot/out/vs-aot VS_EMBED=$N/w9/T2/src/engine/aot/out/vs-embed-native VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+export VS_FRONT=$FRONT VS_CLI_SESSION_IMAGE=$N/all/img/byform4.wasm VS_RUN_CORE=${CORE:-$N/all/nb/core3.wasm} PATH=$N/ov/bin:$PATH TMPDIR=$W/t; cd $W/p
+timeout ${LIM:-600} vs run test/hosts/shared-closure-records/driver.vs 2> $W/err; echo "driver rc $?"; grep -v "^vs-embed-native: record\|^W " $W/err | tail -5 | cut -c1-400'

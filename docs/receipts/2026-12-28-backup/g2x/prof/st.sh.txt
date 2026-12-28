@@ -1,0 +1,4 @@
+# stacked ceiling: small parser, box to itself, each twice in turn
+O=/dev/shm/g2x/pr; H="HH=1 HN=1"; L=$O/h.so:$O/dt.so:$O/door.so
+for r in 1 2; do
+for v in "XX=1" "HH=1 HN=1" "HH=1 HN=1 DM=2" "HH=1 HN=1 DOOR=31" "HH=1 HN=1 DM=2 DOOR=31"; do echo "== $v"; env DM=0 DOOR=0 $v PRE=$L bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh ip 1 2>&1 | grep ebnf | tr '\n' ' '; echo; grep -c 'DM\|HOOK' /dev/shm/g2x/mx/err; done; done

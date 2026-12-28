@@ -1,0 +1,10 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/bill/ed.py').read().split("K='vs/b")[0])
+for r in ('vs/b/vendor/cohost/','co/b/'):
+    sub(r+'src/cohost/shim.cljc',(""";; path asks this, never memory/transient-value? directly.
+(def ^:private transient-value?
+  (fn [x] (and (not (h-sorted? x)) (memory/transient-value? x))))
+""",""";; path asks this, never memory/transient-value? directly. Without a hosting
+;; (memory/as-transient needs one) there is no such value: asked first.
+(def ^:private transient-value?
+  (fn [x] (and (memory/hosting-registered?) (not (h-sorted? x)) (memory/transient-value? x))))
+"""))

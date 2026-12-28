@@ -1,0 +1,28 @@
+(ns drv
+  (:require [vs.main.deps :as d] [vs.main.fs :as fs] [clojure.string :as str]))
+(def cases (rest (str/split (str/trim (slurp (first *command-line-args*))) #"\n")))
+(def P (second *command-line-args*))
+(def H (nth *command-line-args* 2))
+(defn kws [s] (map keyword (remove (fn [x] (= x "")) (str/split s #":"))))
+(doseq [l (cons "p1|p1|-Srepro -Spath" cases)]
+  (let [_ (println "case" l) [n dir a] (str/split l #"\|") t0 (System/currentTimeMillis)
+        as (str/split a #" ") errs (atom [])
+        opt (loop [as as o {:aliases []}]
+              (cond (empty? as) o
+                    (= (first as) "-Sdeps") (recur (drop 2 as) (assoc o :extra (d/read-edn (second as))))
+                    (= (first as) "-Stree") (recur (rest as) (assoc o :tree true))
+                    (re-find #"^-[AM]:" (first as)) (recur (rest as) (assoc o :aliases (kws (subs (first as) 2))))
+                    :else (recur (rest as) o)))
+        out (d/with-context {:env {"HOME" H} :pwd (str P "/" dir) :err (fn [x] (swap! errs conj x)) :now (System/currentTimeMillis)}
+              (fn []
+                (try
+                  (let [b (d/create-basis {:project "deps.edn" :extra (:extra opt) :aliases (:aliases opt) :args (when (:tree opt) {:trace true})})
+                        u (d/undeclared b (:aliases opt))]
+                    (when (seq u) (swap! errs conj (str "WARNING: Specified aliases are undeclared and are not being used: " (pr-str u))))
+                    (if (:tree opt)
+                      (str (str/join "\n" (d/tree-lines (:trace (meta (:libs b))))) "\n")
+                      (str (str/join ":" (:classpath-roots b)) "\n")))
+                  (catch Throwable e (println "  threw" (ex-message e)) (swap! errs conj (str "Error building classpath. " (ex-message e))) ""))))]
+    (spit (str P "/" n ".vs") out)
+    (spit (str P "/" n ".verr") (str (str/join "\n" @errs) "\n"))
+    (println n (- (System/currentTimeMillis) t0) "ms")))

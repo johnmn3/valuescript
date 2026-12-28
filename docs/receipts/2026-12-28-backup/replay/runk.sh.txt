@@ -1,0 +1,21 @@
+# runk.sh <label> <cut>: the sessions of a cut at once over one object cache; each worker's records written when it ends; A loads the last files once all are there
+S=/tmp/claude-0/s/034846819771/scratchpad; B=$S/bench; H=$B/runs/rep-home; T=$B/after-own; E=$T/src/engine/aot/out/vs-embed-native; W=/dev/shm/rx/rep; L=$B/runs/rep/$1; D=$W/k-$2
+[ -e $L ] && { echo exists; exit 1; }; rm -rf /tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep-home/work* /tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep-home/.cache/vs/aot; fr=$(df -m --output=avail / | tail -1); [ $fr -ge 1500 ] || { echo "disk $fr MB"; exit 1; }
+mkdir -p $L $H/.cache/vs/aot; cp -a /dev/shm/rx/um3/aot/.toolchain $H/.cache/vs/aot/; n=$(ls $D/q* | wc -l); for k in a $(seq $n); do mkdir $H/work$k; cp -p $D/w/* $H/work$k/; done; mkfifo $L/fa; rm -f $L/there*
+for q in $(seq 90); do [ "$(awk '{print ($1<0.7)}' /proc/loadavg)" = 1 ] && break; sleep 5; done   # a quiet machine
+export REF=$(ls -d $B/runs/after-3/kept/run-records/*/*/ | sed 's#/$##'); cd $H; s=$(date +%s%N); el(){ echo "$1 $(( ($(date +%s%N)-s)/1000000 )) ms" | tee -a $L/log; }
+echo "label $1 cut $2, started $(TZ=America/New_York date '+%-I:%M:%S %p ET'), load $(cut -c1-15 /proc/loadavg), free $(awk '/MemAvail/{print int($2/1024)}' /proc/meminfo) MB, disk $fr MB" | tee $L/log
+ses(){ setsid env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt VSROOT=$T PWD=$H $XENV $E --exec-load abi --dir "$1::/" $T/src/vs/kernel/wasm/valuescript-dev.wasm session lazy macros library session.vs 2> >(perl -MTime::HiRes=time -ne 'BEGIN{$|=1} printf "%.3f %s", time, $_' > $L/err$2) | perl -MTime::HiRes=time -ne 'BEGIN{$|=1} printf "%.3f %s", time, $_' > $L/rows$2; }
+( ses $H/worka a < $L/fa; el "session A" ) & pa=$!; pw=
+for k in $(seq $n); do ( ses $H/work$k $k < $D/q$k; el "worker $k"; rm -rf $W/w-$1-$k; mkdir -p $W/w-$1-$k; VSA=$S/la/s3/all/f9/src/vs/ XMX=1300m LIM=280 bash $S/la/s3/jv/run.sh $W/part.clj $D/q$k $H/work$k $L/rows$k $W/w-$1-$k $D/none $L/part$k.vsrb 2>&1 | grep 'PART\|rror\|xcept' | cut -c1-200 | tee -a $L/log; rm -f $L/part$k.vsrb; touch $L/there$k; el "worker $k's records there" ) & pw="$pw $!"; done
+( cat $D/a1; for k in $(seq $n); do while [ ! -e $L/there$k ]; do sleep 0.05; done; done; el "last files handed over"; cat $D/a2 ) > $L/fa & pf=$!
+( while kill -0 $pa 2>/dev/null; do echo "$(( ($(date +%s%N)-s)/1000000 )) $(awk '/MemAvail/{print int($2/1024)}' /proc/meminfo) $(cut -c1-5 /proc/loadavg) $(ps -eo comm,rss --sort=-rss | awk 'NR>1&&NR<11{printf "%s %d ",$1,$2/1024}')"; sleep 1; done > $L/mem ) & pm=$!
+wait $pa $pw; el "all"; wait $pf $pm; rm -f $L/fa $L/there*; grep -h 'native code:' $L/err? | cut -c1-140 | tee -a $L/log; for k in a $(seq $n); do echo "E rows $k: $(grep -c '^[0-9.]* E ' $L/rows$k)"; done | tee -a $L/log
+python3 -I - $L <<'P' | tee -a $L/log
+import sys
+L=sys.argv[1]; R=[l.split() for l in open(L+'/rowsa',encoding='latin1')]; m=[int(l.split()[1]) for l in open(L+'/mem')]
+t=[(float(f[0]),int(f[2])) for f in R if len(f)>2 and f[1]=='R' and f[2].isdigit()]; k=sum(1 for l in open(sys.argv[1]+'/log') if 0); s=float(R[0][0])
+print('least free',min(m),'MB; A first row',s)
+P
+echo "at the end: load $(cut -c1-15 /proc/loadavg), free $(awk '/MemAvail/{print int($2/1024)}' /proc/meminfo) MB, disk $(df -m --output=avail / | tail -1) MB" | tee -a $L/log
+echo REP-END | tee -a $L/log

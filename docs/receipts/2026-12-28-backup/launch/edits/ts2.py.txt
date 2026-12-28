@@ -1,0 +1,76 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/edits/two-sessions.py'; s=open(p).read()
+def r(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+r('''          t (h/value-of m) x (get s id)]
+      (if (nil? t)''','''          v (h/value-of m) x (get s id)]
+      (if (get v "eof")''')
+r('''(conj (:said x) t) :rid (h/request! [:net :read (:err x) 65536 "text"])''','''(conj (:said x) (get v "data")) :rid (h/net-read-request (:err x) 65536 :text)''')
+r(''':rid (h/request! [:net :read (:err p) 65536 "text"])''',''':rid (h/net-read-request (:err p) 65536 :text)''')
+r('''# ── the launch's harvest in its pieces''','''("""            [vs.main.compose :as c]
+            [vs.main.deps :as deps]""","""            [vs.main.compose :as c]
+            [vs.main.cut :as cut]
+            [vs.main.deps :as deps]"""),
+("""               hv (when (and need? files (not unfit?))
+                    (do
+                      (when-not (= loaded named) (keep-units! p0 h0))
+                      (reach-harvest! ctx img key lay rec
+                                    (fn [more] (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
+                                               (let [taken (taken-whole (fn [l] (:all (get marks+ l))) loaded)]
+                                                 (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits)))
+                                               eve (j/java-builtin ctx) more))
+                                    eve (= loaded named) nil)))""","""               ;; the files that stand and whose names the loaded ones may take whole
+               whole-of (fn [loaded]
+                          (let [taken (taken-whole (fn [l] (:all (get marks+ l))) loaded)]
+                            (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits))))
+               steps-of (fn [more] (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
+                                              (whole-of loaded) eve (j/java-builtin ctx) more))
+               ;; no file stands: several sessions, where that is shorter (vs.main.cut)
+               cut-of (when (and need? files core (not unfit?) (= loaded named)) (session-cut ctx munits))
+               given (when cut-of (steps-of []))
+               why (when cut-of (step! rd "plan") (cut-harvest! ctx img key lay rec files cut-of given whole-of))
+               _ (when (string? why)
+                   (fs/write-file (str rd "/sessions.refused") why)
+                   (b/err! ctx (str "vs: compiled again in one session, the several said:\\n" why))
+                   (fs/rm-rf rec)
+                   (fs/mkdirs rec)
+                   (fs/unlink (str rd "/empty")))
+               hv (cond (true? why) true
+                        (and need? files (not unfit?))
+                        (do
+                          (when-not (= loaded named) (keep-units! p0 h0))
+                          (reach-harvest! ctx img key lay rec steps-of eve (= loaded named) nil)))"""),
+("""(defn- changed-files
+""","""(defn- session-cut
+  "vs.main.cut's sessions for a program's units ({:logical :ns :forms}, in load order, the program last), or nil for one"
+  [ctx units]
+  (let [cores (or (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})] (when (= 0 (:exit r)) (parse-long (str/trim (or (:out r) ""))))) 1)
+        n (cut/sessions cores (seat/free-mb fs/read-text))]
+    (when (> n 1)
+      (let [words (fn [t] (set (str/split t #"[\\\\s()\\\\[\\\\]{}'`\\"]+")))
+            ;; what a file requires: the namespaces its ns form and its like name, whole or behind a prefix list's first part
+            requires (loop [us units before [] out {}]
+                       (if (empty? us)
+                         out
+                         (let [u (first us) w (words (names-text (:forms u)))
+                               named? (fn [n] (or (contains? w n)
+                                                  (loop [i (.indexOf n ".")]
+                                                    (cond (< i 0) false
+                                                          (and (contains? w (.slice n 0 i)) (contains? w (.slice n (inc i) (.-length n)))) true
+                                                          :else (recur (.indexOf n "." (inc i)))))))]
+                           (recur (rest us) (conj before u) (assoc out (:logical u) (mapv :logical (filter (fn [b] (named? (:ns b))) before)))))))
+            by (into {} (map (fn [u] [(:logical u) u]) units))
+            defines (memoize (fn [l] (filterv some? (map (fn [f] (when (str/starts-with? f "(defmacro") (let [d (ses/def-head f)] (when d (.slice d (inc (.lastIndexOf d "/")) (.-length d)))))) (:forms (get by l))))))
+            macros (memoize (fn [l] (let [t (str/join "\\n" (:forms (get by l)))]
+                                      (filterv (fn [q] (some (fn [m] (or (str/includes? t (str "(" m)) (str/includes? t (str "/" m)))) (defines q))) (get requires l)))))
+            size (into {} (map (fn [u] [(:logical u) (reduce (fn [n f] (+ n (.-length f))) 0 (:forms u))]) units))
+            files (mapv :logical units)]
+        (some (fn [n] (cut/cut n files requires macros size 30000)) (range n 1 -1))))))
+
+(defn- changed-files
+"""),
+("""(declare mesh-run mesh-exec run-workers with-scratch repl-run)
+""","""(declare mesh-run mesh-exec run-workers with-scratch repl-run none-of)
+"""),
+# ── the launch's harvest in its pieces''')
+s=s.replace('''"\\\\(" m''','''"(" m''')
+open(p,'w').write(s)

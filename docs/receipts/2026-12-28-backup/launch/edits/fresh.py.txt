@@ -1,0 +1,48 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/next/src/vs/main/plan.vs'; s=open(p,encoding='latin1').read()
+def e(x): return x.encode('utf8').decode('latin1')
+def r(a,b):
+    global s
+    a=e(a); b=e(b); assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r('''(defn needs
+  "what the files of parts loaded''','''(def ^:private tail-heads
+  "the heads whose last form is their value, as the compiler's fresh bit reads them (analyzer.vs lu-tail-fresh?)"
+  #{"defn" "defn-" "do" "let" "let*" "loop" "loop*" "when" "when-not" "when-let" "when-some" "if" "if-not" "if-let" "if-some" "cond" "case"})
+
+(defn- fresh-tail
+  "what the last value of function text t is: true, a collection it makes or none (the compiler may then say the function's
+   answer is its caller's alone, to drop once it is read: analyzer.vs A3 THE FRESH BIT); a name, what that answers; or false"
+  [t]
+  (loop [t (str/trim t)]
+    (cond
+      (or (= t "nil") (re-find #"^(\\[|\\{|#\\{)" t)) true
+      (str/starts-with? t "(")
+      (let [kids (mapv first (records/form-texts (.slice t 1 (dec (.-length t))))) h (first kids)]
+        (cond (nil? h) false
+              (= h "recur") true
+              (or (contains? tail-heads h) (str/starts-with? h "[")) (if (> (count kids) 1) (recur (peek kids)) true)
+              :else h))
+      :else false)))
+
+(defn needs
+  "what the files of parts loaded''')
+r('''        ;; a text the session analyses: one taken in whole that some file loaded can take, a value's, and that of a type, which no
+        ;; cache answers.''','''        ;; may a function answer a value that is its caller's alone? The compiler knows it from the text (fresh-tail), and drops
+        ;; such a value after its last read. MEASURED 2026-12-27: vs.http.net/serve, compiled with vs.host/net-listen known from
+        ;; its record alone, kept the map net-listen made for it
+        fresh? (fn fresh? [x depth]
+                 (some-def (fn [d] (text? (fn [f] (when (re-find #"^\\(\\s*defn-?\\s" (:text f))
+                                                    (let [v (fresh-tail (:text f))]
+                                                      (if (string? v)
+                                                        (and (pos? depth) (boolean (some (fn [y] (and (not= y x) (fresh? y (dec depth)))) (text-names (:part d) v))))
+                                                        v))))
+                                          d))
+                           x))
+        fresh (memoize (fn [x] (boolean (fresh? x 4))))
+        ;; of a function of the language's own (vs.*) it knows which arguments are only read, too (C4)
+        told? (fn [x] (or (fresh x) (and (str/starts-with? x "vs.") (some-def (fn [d] (text? (fn [f] (str/starts-with? (:text f) "(defn")) d)) x))))
+        ;; a text the session analyses: one taken in whole that some file loaded can take, one whose answer or whose arguments the
+        ;; compiler may drop, a value's, and that of a type, which no cache answers.''')
+r('''        read? (fn [x] (or (and (contains? whole x)''','''        read? (fn [x] (or (told? x)
+                          (and (contains? whole x)''')
+r('''        near (loop [near (into whole (naming whole fact?)) work''','''        near (loop [near (into (into whole (naming whole fact?)) (filter told? (mapcat (fn [x] (stands ix x)) used))) work''')
+open(p,'wb').write(s.encode('latin1'))

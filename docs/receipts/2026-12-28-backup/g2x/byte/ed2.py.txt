@@ -1,0 +1,91 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/byte/ed.py').read().split("K='src/vs")[0])
+ed('src/vs/core.vs',
+('(prog-h-fmt-bits64 (if (if neg (rt-byte? x) false) (+ x 256) x) (if (= c 120) 4 3))','(prog-h-fmt-bits64 (if (rt-byte? x) (num-band x 255) x) (if (= c 120) 4 3))'))
+ed('src/vs/interop.vs',
+('J.Long J.Number J.Comparable\n','J.Long J.Number J.Comparable\nJ.Byte J.Number J.Comparable\n'),
+('''  "the fn registered for Java method `mname` on `fqcn` or the nearest class it extends or implements, or nil"
+  [fqcn mname]
+  (loop [cs (linearize fqcn)]
+    (if (empty? cs)
+      nil''',
+'''  "the fn registered for Java method `mname` on `fqcn` or the nearest class it extends or implements, or nil. A
+   Byte's are java/lang/Long.vs's, which tells the two apart where Java's answers differ (equals, hashCode, compareTo):
+   a program may hold a Byte (an element of a byte array) and name neither class"
+  [fqcn mname]
+  (loop [cs (linearize fqcn)]
+    (if (empty? cs)
+      (if (= fqcn "java.lang.Byte") (find-method* "java.lang.Long" mname) nil)'''))
+ed('src/java/lang/Long.vs',
+('''             "compareTo"   (fn [this o] (compare-longs this o))
+             "equals"      (fn [this o] (and (= (i/class-name-of o) "java.lang.Long") (= this o)))
+             "hashCode"    (fn [this] (hashCode this))
+''','''             ;; a Byte's methods too (vs.interop/find-method*): Byte.compareTo is the difference, Byte.hashCode the value
+             "compareTo"   (fn [this o] (if (vs.core/rt-byte? this) (- this o) (compare-longs this o)))
+             "equals"      (fn [this o] (and (= (i/class-name-of o) (i/class-name-of this)) (= this o)))
+             "hashCode"    (fn [this] (if (vs.core/rt-byte? this) (n/wrap-bits this 32) (hashCode this)))
+'''))
+ed('src/java/lang/Byte.vs',
+('''A byte collapses into java.lang.Long; the statics keep the JDK's
+   range checks and messages (Byte.parseByte parses an int, then range-checks it, as the JDK's)." {:vs/lang true}
+  (:require [vs.interop :as i]
+''','''A Byte is a whole number told by its box (vs.core/rt-byte?, program_runtime.vs
+   A BYTE): what answers one here goes through the cast to 8 bits, vs.core/num-ubyte. The statics keep the JDK's
+   range checks and messages (Byte.parseByte parses an int, then range-checks it, as the JDK's). Its instance methods
+   are java/lang/Long.vs's (vs.interop/find-method*)." {:vs/lang true}
+  (:require [vs.interop :as i]
+            [java.lang.Long]
+'''),
+('(def MIN_VALUE -128)\n(def MAX_VALUE 127)','(def MIN_VALUE (vs.core/num-ubyte -128))\n(def MAX_VALUE (vs.core/num-ubyte 127))'),
+('''" Radix:" radix))
+       v))))''','''" Radix:" radix))
+       (vs.core/num-ubyte v)))))'''),
+('([x] (if (number? x) x (parseByte x)))','([x] (if (number? x) (vs.core/num-ubyte x) (parseByte x)))'),
+('''out of range from input " nm))
+      v)))''','''out of range from input " nm))
+      (vs.core/num-ubyte v))))'''),
+('(parseByte x) (n/number-arg! x))','(parseByte x) (vs.core/num-ubyte (n/number-arg! x)))'))
+ed('src/vs/cohost/sister.vs',('''            "java.lang.Long" [(str "l" x)]''','''            ("java.lang.Long" "java.lang.Byte") [(str "l" x)]'''))
+C='vendor/cohost/src/cohost/'
+ed(C+'shim.cljc',
+('''(def ^:private h-decimal? (host/capability :decimal?))
+''','''(def ^:private h-decimal? (host/capability :decimal?))
+;; nil where the host has no Byte class of its own: a byte is a Long there
+(def ^:private h-byte? (host/capability :byte?))
+'''),
+('''    java.lang.Double [java.lang.Number java.lang.Comparable java.lang.Object]
+''','''    java.lang.Byte [java.lang.Number java.lang.Comparable java.lang.Object]
+    java.lang.Double [java.lang.Number java.lang.Comparable java.lang.Object]
+'''),
+('''    (integer? x) 'java.lang.Long
+''','''    (integer? x) (if (and h-byte? (h-byte? x)) 'java.lang.Byte 'java.lang.Long)
+'''),
+('''   'java.lang.Byte integer?
+''','''   'java.lang.Byte (or h-byte? integer?)
+'''),
+('''(def -equals Util-equals)
+''','''(def -equals (if h-byte?
+               (fn [x y] (and (Util-equals x y) (or (not (number? x)) (= (h-byte? x) (h-byte? y)))))
+               Util-equals))
+'''),
+('''                                      (boolean? x) (if x 1231 1237)
+                                      (or (string? x)''','''                                      (boolean? x) (if x 1231 1237)
+                                      (and h-byte? (h-byte? x)) (long x)
+                                      (or (string? x)'''),
+('(def -compareTo compare)','(def -compareTo (if h-byte? (fn [x y] (if (and (h-byte? x) (h-byte? y)) (- x y) (compare x y))) compare))'),
+('''                                       (let [radix (if (= lc "o") 8 16)
+''','''                                       (let [radix (if (= lc "o") 8 16)
+                                             arg (if (and h-byte? (neg? arg) (h-byte? arg)) (+ arg 256) arg)
+'''))
+ed(C+'adapter.cljc',
+('''   :decimal?        [['x] "is x a BigDecimal?"]
+''','''   :decimal?        [['x] "is x a BigDecimal?"]
+   :byte?           [['x] "is x a java.lang.Byte? (default nil: the host's bytes are Longs)"]
+'''),
+('''    :decimal? (fn [_] false)
+''','''    :decimal? (fn [_] false)
+    :byte? nil
+'''))
+ed(C+'hosts/vs.vs',('''   :user-type? user-inst?
+''','''   :user-type? user-inst?
+   :byte? (fn [x] (vs.core/rt-byte? x))
+'''))

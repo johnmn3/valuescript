@@ -1,0 +1,2 @@
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/vd/go.sh
+for r in 1 2; do for d in 0 15 16 31; do echo "== vd door $d"; DOOR=$d PRE=/dev/shm/g2x/pr/door.so bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh vd 1 2>&1 | grep -v 'nothing supp' | sort -k1,1 -s | awk '{if($1==p){s=s" "$2}else{if(p)print p,s;p=$1;s=$2}}END{print p,s}'; done; done

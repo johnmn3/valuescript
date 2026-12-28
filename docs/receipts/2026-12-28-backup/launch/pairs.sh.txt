@@ -1,0 +1,3 @@
+# usermanager: unchanged launch and the JVM's, taken in turn, start to first page
+N=/tmp/claude-0/s/034846819771/scratchpad/la
+for i in 1 2 3; do bash $N/s3/umv.sh um p$i 120 2>&1 | grep -a 'load\|FIRST\|equal\|^p' ; bash $N/p5/jvm.sh 2>&1 | tail -4; done

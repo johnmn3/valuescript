@@ -1,0 +1,27 @@
+import sys,re
+def arg(t,i):
+    d=0;j=i;q=False
+    while j<len(t):
+        c=t[j]
+        if q:
+            if c=='\\': j+=1
+            elif c=='"': q=False
+        elif c=='"': q=True
+        elif c=='\\' : j+=1
+        elif c in '([{': d+=1
+        elif c in ')]}':
+            if d==0: return t[i:j]
+            d-=1
+            if d==0: return t[i:j+1]
+        elif c.isspace() and d==0: return t[i:j]
+        j+=1
+from collections import defaultdict
+for f in sys.argv[1:]:
+    t=open('/home/user/wt-numbers/src/vs/'+f+'.vs').read(); m=defaultdict(list)
+    for x in re.finditer(r'\(count ',t):
+        ln=t.count('\n',0,x.start())+1
+        l=t.split('\n')[ln-1]
+        if l.lstrip().startswith(';'): continue
+        m[arg(t,x.end())].append(ln)
+    print('==',f)
+    for a,ls in m.items(): print(a.replace('\n',' ')[:60],':',*ls)

@@ -1,0 +1,15 @@
+# go.sh <session dir>: the write of a kept session again with the repo's records.vs, then what of it is missing
+S=$1; W=/dev/shm/rwz; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; rm -rf $W; mkdir -p $W/vs/toolchain; ln -s $N/all/repo/src/vs/toolchain/*.vs $W/vs/toolchain/; cp $N/rw2/w.vs $W/; cd $W
+python3 -I - $S <<'P'
+import re,sys,glob
+S=sys.argv[1]; b=open(S+'/in','rb').read(); m=[]; o=[]; i=0
+while i<len(b):
+    h=re.match(rb'(\w+) (\d+) (\d+)\n',b[i:i+80]);
+    if not h: raise SystemExit('at %d %r'%(i,b[i:i+80]))
+    n=int(h.group(3)); i+=h.end(); body=b[i:i+n]; i+=n
+    if b[i:i+1]==b'\n': i+=1
+    if h.group(1)==b'load': p=body.decode(); m.append(h.group(2).decode()+'='+p+':'+p); o.append(p)
+    if h.group(1)==b'inst' and int(h.group(2))>2: m.append('--inst='+h.group(2).decode())
+open('map','w').write('\n'.join(m)); open('names','w').write('\n'.join(o)+'\n')
+P
+R=$(ls -d /dev/shm/rc-ins/u/vs/run-records/*/*/); ln -s "$R" rd; ln -s $S ses; source /home/user/k6logs/env; cd $W; export SESD=ses; VS_CORE=vs VS_RUN_SESSION=0 timeout 900 /home/user/k6logs/share /home/user/valuescript/bin/vs run w.vs > w.log 2>&1; echo "rc $?" >> w.log

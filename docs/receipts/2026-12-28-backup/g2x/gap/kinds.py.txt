@@ -1,0 +1,39 @@
+import pickle,collections,re,sys
+N=pickle.load(open('/dev/shm/g2x/me/D2.names','rb')); G=pickle.load(open('G.pkl','rb'))
+def idx(n): 
+    m=re.match(r'U_(\d+)',n); return int(m.group(1)) if m else None
+def fn(n):
+    i=idx(n)
+    return G.get(i,n) if i is not None else n
+def kind(n):
+    i=idx(n); f=fn(n)
+    if i is not None:
+        if i<=437: return 'alloc'
+        if i<=450: return 'atom'
+        if i<=492: return 'hash'
+        if i<=733: return 'coll'     # eve hamt
+        if i<=800: return 'coll'
+        if i<=833: return 'string'
+        if i<=880: return 'coll'
+        if 905<=i<=936: return 'mem shim'
+        if i<=1018: return 'coll'
+        if 1153<=i<=1204 : return 'tally scope'
+        if i<=1204: return 'tally count'
+        if i<=1300: return 'numbers'
+        if i<=1400: return 'tally scope' if 'ds' in f or 'ds_in' in f else 'thread word'
+    b=f.split(':',1)[-1].replace('?','')
+    if n.startswith('U_') or n.startswith('program/') or n.startswith('leg:') or n.startswith('closures') or n.startswith('invoke') or n.startswith('vars/'):
+        if re.search(r'box|numv|numk|xkind|isnan|numtag|cpb1|cadv',f): return 'boxing'
+        if re.search(r'values-equal|eq_raw|leafeq|pcmp|compare|veq|cmp',f): return 'compare'
+        if re.search(r'leg:r\.|leg:utility.*tally|scope|tally',f): return 'tally scope'
+        if re.search(r'string|str-|_str|uzp|srcfl|spit',f): return 'string'
+        if re.search(r'invoke|clo|call-by|pm_enter|spread|DISPATCH',f): return 'call'
+        if re.search(r'k7_|k7|nilp|is_form|lzfam|handlep|vecof|nil\?|kncrootp|shape|_p$|rowarity',f): return 'type test'
+        return 'runtime other'
+    if n.startswith(('ROW','clo-','vs.','cohost','DIRECT','lazy','prog','-','HOST','link','TRIP','FN')) or '/' in n: return 'own'
+    return 'os'
+if __name__=='__main__':
+    T=len(N); c=collections.Counter(kind(s[0]) for s in N)
+    for k,v in c.most_common(): print('%5.1f%% %6.1f s %s'%(100*v/T,v*.005,k))
+    for K in sys.argv[1:]:
+        d=collections.Counter(fn(s[0]) for s in N if kind(s[0])==K); print('##',K); print('; '.join('%s %.2f'%(a[:44],100*b/T) for a,b in d.most_common(24)))

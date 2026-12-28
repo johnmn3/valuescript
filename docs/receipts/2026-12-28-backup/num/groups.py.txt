@@ -1,0 +1,33 @@
+import re
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/front.py').read().split('BB={')[0])
+R='/home/user/valuescript/'
+comp=set('jit_wasm wasm/backend wasm/encode analyzer analyzer_scope ir jit/runtime_abi jit/wasm_builder jit/wasm_numtype compiler_utils macros reader core_vars'.split())
+S=re.compile(r'\((count|subs|\.indexOf|\.lastIndexOf|\.substring|\.charAt|byte|/|float|declare|bit-or|bit-and|bit-xor|bit-shift-left|bit-not|[a-z.]+/(?:last-)?index-of) |\^(?:long|double|int)\b')
+from collections import OrderedDict as D
+def grp(f):
+    if f.startswith('src/vs/'):
+        b=f[7:-3]
+        if b in comp: return '0 compiler (goal 2)'
+        if b=='core' : return '0 core.vs'
+        if b.startswith('kernel/'): return '0 kernel ports'
+        if b.startswith('toolchain/') or b.startswith('base/'): return '1 src/vs/toolchain, base'
+        return '2 src/vs, the rest'
+    if f.startswith('toolchain/'): return '3 toolchain/'
+    for p in 'java clojure js goog javax'.split():
+        if f.startswith('src/'+p+'/'): return '4 shims src/'+p
+    for p in 'edit veil engine'.split():
+        if f.startswith('src/'+p+'/'): return '5 src/'+p
+    if f.startswith('src/'): return '5 src, other'
+    if f.startswith('bazel/'): return '6 bazel'
+    if f.startswith('vendor/'): return '6 vendor'
+    if f.startswith('test/kernels') : return '7 test/kernels'
+    if f.startswith('test/'): return '7 test'
+    if f.startswith('docs/'): return '8 docs (text)'
+    return '9 '+f.split('/')[0]
+g=D()
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/num/marked.all'):
+    f,n=l.split(); t=open(R+f,errors='replace').read(); 
+    try: m=code(t); s=sum(1 for x in S.finditer(t) if m[x.start()])
+    except IndexError: s=0; print('?',f)
+    a=g.setdefault(grp(f),[0,0,0,0]); a[0]+=1; a[1]+=int(n); a[2]+=s; a[3]+=(s==0)
+for k in sorted(g): print('%-28s files %4d  lines %7d  sites %6d  files with none %3d'%(k,*g[k]))

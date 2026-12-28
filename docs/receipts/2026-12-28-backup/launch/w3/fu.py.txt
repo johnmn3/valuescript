@@ -1,0 +1,19 @@
+W='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w3/'
+s=open(W+'b/src/vs/toolchain/records.vs',encoding='utf8').read()
+def fn(n):
+    i=s.index(n); d=0; k=i; q=False
+    while True:
+        c=s[k]
+        if q:
+            if c=='\\': k+=1
+            elif c=='"': q=False
+        elif c=='"': q=True
+        elif c==';':
+            k=s.index('\n',k)
+        elif c in '([{': d+=1
+        elif c in ')]}':
+            d-=1
+            if d==0: return s[i:k+1]
+        k+=1
+t=open(W+'b/test/vs/statement_records_test.vs').read().split('(def spans',1)[1]
+open(W+'fu.clj','w').write('(ns fu (:require [clojure.test :refer [deftest is testing run-tests]]))\n(alias (quote b) (create-ns (quote bb)))\n(intern (quote bb) (quote sort-by-index) (fn [f v] (vec (sort (comparator f) v))))\n'+fn('(defn- bisect-right')+'\n'+fn('(defn form-units')+'\n(alias (quote records) (quote fu))\n(def spans'+t+'\n(run-tests)\n')

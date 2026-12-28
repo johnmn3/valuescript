@@ -1,0 +1,82 @@
+# decode a wasm function body into (op, imm...) tuples; core.wasm of the runner
+import re,json,struct
+W='/tmp/claude-0/s/034846819771/scratchpad/la/p5/core.wasm'
+b=open(W,'rb').read()
+def leb(p):
+    r=s=0
+    while True:
+        c=b[p]; p+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,p
+CN={}
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/core.names',encoding='latin1'):
+    a=l.rstrip('\n').split('\t',1)
+    if len(a)==2: CN[int(a[0])]=a[1]
+for k,v in json.load(open('/home/user/k6logs/prof/unames.json')).items(): CN.setdefault(int(k[2:]),v)
+P='/home/user/k6img/P/src/vs/kernel/wasm/'
+for f,o in (('program_runtime',2035),('vars',1995),('closures',5356)):
+    for i,m in enumerate(re.finditer(r'^\s*\(wasm/defn-?\s+(\S+)',open(P+f+'.vs').read(),re.M)): CN.setdefault(i+o,f[:7]+'/'+m[1])
+p=8; ni=0; F=[]
+while p<len(b):
+    i=b[p]; n,q=leb(p+1); e=q+n
+    if i==2:
+        c,q=leb(q)
+        for _ in range(c):
+            for _ in (0,1): l,q=leb(q); q+=l
+            k=b[q]; q+=1
+            if k==0: _,q=leb(q); ni+=1
+            elif k in(1,2):
+                if k==1: q+=1
+                f=b[q]; q+=1; _,q=leb(q); q=leb(q)[1] if f&1 else q
+            elif k==3: q+=2
+            elif k==4: q+=1; _,q=leb(q)
+    if i==10:
+        c,q=leb(q)
+        for k in range(c): l,q=leb(q); F.append((q,q+l)); q+=l
+    p=e
+def bt(q):
+    return q+1 if b[q] in(0x40,0x7f,0x7e,0x7d,0x7c,0x7b,0x70,0x6f,0x69) else leb(q)[1]
+def body(ix):
+    q,e=F[ix-ni]; n,q=leb(q)
+    for _ in range(n): _,q=leb(q); q+=1
+    R=[]
+    while q<e:
+        s=q; o=b[q]; q+=1
+        if o in(2,3,4,6): q=bt(q); R.append((o,))
+        elif o==0x1f:
+            q=bt(q); n,q=leb(q)
+            for _ in range(n):
+                k=b[q]; q+=1
+                if k<2: _,q=leb(q)
+                _,q=leb(q)
+            R.append((2,))
+        elif o in(0x0c,0x0d,0x20,0x21,0x22,0x23,0x24,0x25,0x26,0x10,0x12,0x08,0xd2,0x41,0x42): v,q=leb(q); R.append((o,v))
+        elif o==0x0e:
+            n,q=leb(q)
+            for _ in range(n+1): _,q=leb(q)
+            R.append((o,))
+        elif o in(0x11,0x13): _,q=leb(q); _,q=leb(q); R.append((o,))
+        elif 0x28<=o<=0x3e:
+            a,q=leb(q)
+            if a&64: _,q=leb(q)
+            _,q=leb(q); R.append((o,))
+        elif o in(0x3f,0x40): _,q=leb(q); R.append((o,))
+        elif o==0x43: q+=4; R.append((o,))
+        elif o==0x44: q+=8; R.append((o,))
+        elif o==0x1c:
+            n,q=leb(q); q+=n; R.append((o,))
+        elif o==0xfe:
+            k,q=leb(q)
+            if k==3: q+=1
+            else:
+                a,q=leb(q)
+                if a&64: _,q=leb(q)
+                _,q=leb(q)
+            R.append((o,k))
+        elif o==0xfc:
+            k,q=leb(q)
+            if k in(8,10,12,14): _,q=leb(q); _,q=leb(q)
+            elif k in(9,11,13,15,16,17): _,q=leb(q)
+            R.append((o,k))
+        elif o==0xd0: _,q=leb(q); R.append((o,))
+        else: R.append((o,))
+    assert q==e,(ix,q,e); return R

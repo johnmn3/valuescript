@@ -1,0 +1,5 @@
+# lk3.sh: the ready-made core linked by the pair of tpl.sh over itself, then built natively
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; F="-W exceptions=y -W shared-memory=y -W threads=y -W max-wasm-stack=67108864"; s=$SECONDS
+timeout 600 wasmtime compile $F $N/all/tpl/vs1/valuescript.wasm -o /dev/shm/tpl.cwasm; echo "wasmtime compile rc $? $((SECONDS-s)) s"; s=$SECONDS
+rm -f $N/w11/lk/p.wasm; timeout 600 wasmtime run $F --allow-precompiled --dir $N/w11/lk::/ --dir $N/all/tpl/vs1::/vs1 /dev/shm/tpl.cwasm pairlink valuescript.wasm mesh host p.rec > $N/all/lk3.o 2> $N/all/lk3.e < /dev/null; echo "core link rc $? $((SECONDS-s)) s"
+grep -v 'MESH-REP\|unresolved' $N/all/lk3.e | tail -5 | cut -c1-300; ls -la $N/w11/lk/p.wasm

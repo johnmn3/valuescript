@@ -1,0 +1,67 @@
+(ns fu (:require [clojure.test :refer [deftest is testing run-tests]]))
+(alias (quote b) (create-ns (quote bb)))
+(intern (quote bb) (quote sort-by-index) (fn [f v] (vec (sort (comparator f) v))))
+(defn- bisect-right "the number of entries of the sorted int vector v at or below x" [v x]
+  (loop [lo 0 hi (count v)]
+    (if (< lo hi) (let [mid (quot (+ lo hi) 2)] (if (< x (nth v mid)) (recur lo mid) (recur (inc mid) hi))) lo)))
+(defn form-units
+  "the units one file's load framed, each at its reader form -> {first-record [form seq statement start end]}.
+   spans: [[start end] …], the file's top-level forms; zrows: [[first-record records start end] …], the session's Z rows,
+   where each form it compiled stands (boot.vs ses_unit; an expansion's form stands at its reader form's end); us:
+   [[first-record name start end] …], a K row's unit with its span, any other with nils. A unit no row places is left out.
+   A form has more records than one unit when it is a `do`, a macro call or a defn (its Var's store is a unit of its
+   own): seq is the unit's rank among them, and an unnamed one's number is j, then j + 1,000,000 a unit (request-units).
+   MEASURED before (2026-12-26, dev image 32cd4035276eca52): the form was read off the unit's root number less one
+   offset, though a defn has two roots and a `do` one a form of its own — of usermanager's statements 1,701 had no
+   record, and in a file of ten forms `(note :one)`'s record carried the span of the `do` after it, so an edited
+   statement would have stood as fresh"
+  [spans zrows us]
+  (let [n (count spans)
+        at (fn [s e]   ;; the last form that starts before e holds it
+             (loop [lo 0 hi n]
+               (if (< lo hi)
+                 (let [mid (quot (+ lo hi) 2)] (if (< (first (nth spans mid)) e) (recur (inc mid) hi) (recur lo mid)))
+                 (when (and (> lo 0) (<= (first (nth spans (dec lo))) s) (<= e (second (nth spans (dec lo))))) (dec lo)))))
+        zs (vec zrows)
+        los (mapv first zs)
+        z-of (fn [r0] (let [k (dec (bisect-right los r0))]
+                        (when (>= k 0) (let [z (nth zs k)] (when (< r0 (+ (first z) (second z))) z)))))
+        placed (keep (fn [[r0 nm s e]]
+                       (let [[s e] (if (some? s) [s e] (let [z (z-of r0)] (if z [(nth z 2) (nth z 3)] [nil nil])))
+                             j (when (some? s) (at s e))]
+                         (when (some? j) [j r0 nm])))
+                     us)
+        by-form (reduce (fn [m [j r0 nm]] (assoc m j (conj (get m j []) [r0 nm]))) {} placed)]
+    (reduce (fn [out [j v]]
+              (loop [v (b/sort-by-index (fn [x y] (< (first x) (first y))) v) k 0 m 0 out out]
+                (if (empty? v)
+                  out
+                  (let [[r0 nm] (first v) un (nil? nm) [s e] (nth spans j)]
+                    (recur (rest v) (inc k) (if un (inc m) m)
+                           (assoc out r0 [j k (when un (+ j (* m 1000000))) s e]))))))
+            {} (sort-by first (vec by-form)))))
+(alias (quote records) (quote fu))
+(def spans [[0 6] [7 30] [31 42] [43 90] [91 110] [111 130] [131 141] [142 154]])
+(def zrows [[0 1 0 6] [1 2 7 30] [3 1 30 30] [4 1 31 42] [5 2 90 90] [7 1 90 90] [8 1 90 90] [9 1 90 90] [10 1 111 130]
+            [11 1 141 141] [12 1 141 141] [13 1 142 154]])
+(def units [[0 nil nil nil] [1 "a/note" 7 30] [3 nil nil nil] [4 nil nil nil] [5 "a/twice" nil nil] [7 nil nil nil]
+            [8 nil nil nil] [9 nil nil nil] [10 nil nil nil] [11 nil nil nil] [12 nil nil nil] [13 nil nil nil]])
+
+(deftest every-unit-under-its-own-form
+  (let [at (records/form-units spans zrows units)]
+    (is (= (count units) (count at)))
+    (testing "[form, rank in it, the statement's number]"
+      (is (= [[0 0 0] [1 0 nil] [1 1 1] [2 0 2]
+              [3 0 nil] [3 1 3] [3 2 1000003] [3 3 2000003]
+              [5 0 5] [6 0 6] [6 1 1000006] [7 0 7]]
+             (mapv (fn [u] (vec (take 3 (get at (first u))))) units))))
+    (testing "the span is the whole reader form's"
+      (is (= [43 90] (vec (drop 3 (get at 7)))))
+      (is (= [142 154] (vec (drop 3 (get at 13))))))))
+
+(deftest a-unit-no-row-places-is-left-out
+  (is (nil? (get (records/form-units spans (vec (take 3 zrows)) units) 4)))
+  (is (= {} (records/form-units spans [] [[4 nil nil nil]])))
+  (is (= {} (records/form-units [] zrows [[4 nil nil nil]]))))
+
+(run-tests)

@@ -1,0 +1,31 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/load.clj")
+;; served.vs as far as calls-macro. The record and byte helpers it calls are plain Clojure stand-ins here (the real ones write
+;; into the kernel's memory); every other name it mentions is a stub that throws.
+(def text (slurp (str D (System/getenv "TT") "/src/vs/toolchain/served.vs")))
+(def cut (subs text 0 (str/index-of text ";; ── lib-mint: THE LIBRARY STREAM")))
+(doseq [[a n] [["r" 'vs.toolchain.records] ["b" 'vs.toolchain.bytes] ["wasm" 'vs.toolchain.wasm]]]
+  (create-ns n)
+  (doseq [x (distinct (map second (re-seq (re-pattern (str "(?<![A-Za-z0-9-])" a "/([A-Za-z0-9*!?<>=+&._%-]+)")) cut)))]
+    (intern n (symbol x) (fn [& _] (throw (ex-info (str "stub " a "/" x) {})))))
+  (dosync (alter @#'clojure.core/*loaded-libs* conj n)))
+(defn put [n m] (doseq [[k f] m] (intern n k f)))
+(def white #{\space \tab \newline \return \formfeed (char 11)})
+(put 'vs.toolchain.bytes {'init-bytes! (fn [] nil) 'byte-str (fn [c] (str (char c))) 'join-bytes (fn [xs] (apply str xs))})
+(put 'vs.toolchain.records
+  {'cat* str 'find-bytes (fn [^String s ^String x ^long from] (.indexOf s x (int from))) 'starts? (fn [^String s ^String p] (.startsWith s p))
+   'index-of-byte (fn [^String s b from] (.indexOf s (int b) (int from))) 'strip str/trim
+   'fields (fn [s] (vec (remove empty? (str/split s #"\s+")))) 'text-lines (fn [s] (str/split-lines s))
+   'join-path (fn [a b] (str a "/" b)) 'read-bytes (fn [p] (let [f (java.io.File. ^String p)] (when (.isFile f) (slurp f :encoding "ISO-8859-1"))))})
+(require 'clojure.test)
+(.mkdirs (java.io.File. "/dev/shm/g2x/pfx-w"))
+(spit "/dev/shm/g2x/pfx-w/served.vs" cut) (shim/load-vs "/dev/shm/g2x/pfx-w/served.vs")
+(spit "/dev/shm/g2x/pfx-w/t.vs" (str/replace (slurp (str D "new/test/vs/served_macro_specs_test.vs")) "\"/build/" "\"/dev/shm/g2x/pfx-w/"))
+(shim/load-vs "/dev/shm/g2x/pfx-w/t.vs") (println (dissoc (clojure.test/run-tests 'served-macro-specs-test) :type))
+(def roots (str/split (str/replace (slurp "/home/user/um-deps/roots-k6.txt") "\n" "") #":"))
+(def files (sort (distinct (for [r (concat roots [(str A "src") (str A "vendor") "/home/user/um"]) f (file-seq (java.io.File. ^String r)) :let [p (str f)] :when (re-find #"\.(cljc?|vs)$" p)] p))))
+(doseq [[n d] [["jp" "/root/.cache/vs-hosts/eve-stream/jp-12c893202065c3fb61e26c58"] ["more" "/dev/shm/g2x/pfx-w/more"]]]
+  (when (= n "more") (.mkdirs (java.io.File. ^String d)) (spit (str d "/macros") "clojure.test/deftest\nclojure.test/is\nclojure.tools.logging/info\nclojure.tools.logging/debug\nring.middleware.params/wrap-params\nring.util.response/response\nclojure.string/join\n"))
+  (let [t0 (System/nanoTime) out (with-out-str (vs.toolchain.served/calls-macro d (map (fn [f] [f f]) files)))]
+    (spit (str D "served-" n "-" (System/getenv "TT") ".txt") out)
+    (println n "macros" (pr-str (try (slurp (str d "/macros")) (catch Exception e (str e)))) "files" (count files) "that call one" (count (remove empty? (str/split-lines out))) "ms" (quot (- (System/nanoTime) t0) 1000000))))
+(shutdown-agents)

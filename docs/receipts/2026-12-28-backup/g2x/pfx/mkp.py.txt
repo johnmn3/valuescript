@@ -1,0 +1,15 @@
+import difflib,os
+F=['src/vs/main/read.vs','src/vs/main/compose.vs','src/vs/main/build.vs','src/vs/toolchain/served.vs','test/vs/require_specs_test.vs','test/vs/served_macro_specs_test.vs','test/vs/run_missing_ns_test.vs']
+P=['src/vs/analyzer_scope.vs','src/vs/analyzer.vs','src/vs/repl/session.vs','test/vs/ns_prefix_list_test.vs','test/vs/repl_prefix_list_test.vs']
+seen=set(F+P)
+for r,_,fs in os.walk('new'):
+  for f in fs:
+    p=os.path.relpath(os.path.join(r,f),'new')
+    if p not in seen: print('NOT IN A PATCH',p)
+for n,l in (('front',F),('pair',P)):
+  o=''
+  for p in l:
+    a=open('old/'+p).read().splitlines(1) if os.path.exists('old/'+p) else []
+    b=open('new/'+p).read().splitlines(1)
+    d=''.join(difflib.unified_diff(a,b,'a/'+p if a else '/dev/null','b/'+p)); assert d,p; o+=d
+  open('prefix-list-%s.patch'%n,'w').write(o)

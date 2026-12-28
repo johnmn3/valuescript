@@ -1,0 +1,48 @@
+import sys
+def u(b,p):
+    r=s=0
+    while 1:
+        c=b[p]; p+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,p
+def U(n):
+    o=b''
+    while 1:
+        c=n&127; n>>=7
+        if n: o+=bytes([c|128])
+        else: return o+bytes([c])
+def S(n):
+    o=b''
+    while 1:
+        c=n&127; n>>=7
+        if (n==0 and not c&64) or (n==-1 and c&64): return o+bytes([c])
+        o+=bytes([c|128])
+class M:
+    def __init__(s,path):
+        b=s.b=open(path,'rb').read(); p=8; s.sec=[]
+        while p<len(b):
+            i=b[p]; n,q=u(b,p+1); s.sec.append([i,b[q:q+n]]); p=q+n
+        s.nimp=0
+        for i,x in s.sec:
+            if i==2:
+                n,p=u(x,0)
+                for _ in range(n):
+                    for _ in range(2): l,p=u(x,p); p+=l
+                    k=x[p]; p+=1
+                    if k==0: _,p=u(x,p); s.nimp+=1
+                    elif k==1: p+=1; f=x[p]; p+=1; _,p=u(x,p); _,p=(u(x,p) if f&1 else (0,p))
+                    elif k==2: f=x[p]; p+=1; _,p=u(x,p); _,p=(u(x,p) if f&1 else (0,p))
+                    elif k==3: p+=2
+                    elif k==4: p+=1; _,p=u(x,p)
+            if i==3:
+                n,p=u(x,0); s.fty=[]
+                for _ in range(n): t,p=u(x,p); s.fty.append(t)
+            if i==10:
+                n,p=u(x,0); s.code=[]
+                for _ in range(n): l,p=u(x,p); s.code.append(x[p:p+l]); p+=l
+    def out(s):
+        o=s.b[:8]
+        for i,x in s.sec:
+            if i==3: x=U(len(s.fty))+b''.join(map(U,s.fty))
+            if i==10: x=U(len(s.code))+b''.join(U(len(c))+c for c in s.code)
+            o+=bytes([i])+U(len(x))+x
+        return o

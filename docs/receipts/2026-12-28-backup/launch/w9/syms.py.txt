@@ -1,0 +1,17 @@
+# syms.py <core.wasm> <out>: the sealed name table of the image
+import sys,struct
+b=open(sys.argv[1],'rb').read()
+def u(p):
+    r=s=0
+    while 1:
+        c=b[p]; p+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,p
+i=-1; o=open(sys.argv[2],'w'); 
+while 1:
+    i=b.find(b'VSYM',i+1)
+    if i<0: break
+    v=struct.unpack('<12I',b[i:i+48]); print(i,v[1:])
+    n,rows,pool=v[4],v[5],v[8]
+    if n>300000 or rows>50000000: continue
+    for k in range(n):
+        r=b[i+rows+24*k:i+rows+24*k+24]; at,ln,kd,fl,fi=struct.unpack('<IHBBi',r[:12]); o.write(f'{i} {kd} {fl} {fi} {b[i+pool+at:i+pool+at+ln].decode("latin1")}\n')

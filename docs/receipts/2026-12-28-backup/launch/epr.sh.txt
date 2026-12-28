@@ -1,0 +1,9 @@
+# epr.sh: files that take the names of one that stands, each edited alone: loaded must name that file (and the program), never the whole link
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export VS_LIB_ROOTS=/dev/shm/epr/over:/dev/shm/epr/lib FRONT=${FRONT:-$N/front/front8.wasm} RC=um; cd /dev/shm/epr
+rm -rf /dev/shm/epr/lib /dev/shm/epr/w; cp -r orig/. .; D=/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%dev%shm%epr%p.vs
+go(){ s=$(date +%s.%N); bash $N/r.sh /dev/shm/epr vs run p.vs 2>&1 | grep -v '^Picked\|^$' | tail -4 | cut -c1-300; echo "== $1 $(echo "$(date +%s.%N)-$s"|bc | cut -c1-5) s; loaded: $(sed 's/ .*%/ /' $D/harvest.loaded 2>/dev/null | tr '\n' ' ') linked $(ls $D | grep -c linked) refused: $(head -2 $D/harvest.refused 2>/dev/null | cut -c1-120 | tr '\n' ' ')"; }
+rm -rf /dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%dev%shm%epr%p.vs; go first
+ed(){ sed -i "$2" lib/shop/$1.vs; cmp -s lib/shop/$1.vs orig/lib/shop/$1.vs && echo "NO EDIT $1"; [ -n "$3" ] && { mkdir -p w/$1; (while [ ! -f w/$1/stop ]; do [ -d $D/work ] && cp -ru $D/work/. w/$1/ 2>/dev/null; sleep 0.1; done) & }; go "edit $1"; [ -n "$3" ] && { touch w/$1/stop; wait; }; }
+ed face 's/(pair x)))$/(pair x x)))/' keep
+ed used 's/"u"/"U"/'; ed list 's/"l"/"L"/' keep; ed as 's/"a"/"A"/'; ed only 's/"o"/"O"/'
+echo EPR-END

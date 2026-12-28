@@ -1,0 +1,9 @@
+# small.sh: core.run (once per front), then the small program through the real `vs run`, twice
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3
+F=${FRONT:-$N/front/front.wasm}
+[ -s $N/all/nb/core2.wasm.so ] || cp $N/all/nb/core2.so $N/all/nb/core2.wasm.so 2>/dev/null
+if [ ! -s $N/all/nb/core2.run ]; then
+  s=$SECONDS; FRONT=$F CORE= RC=a bash $N/r.sh /dev/shm/pc env VS_LINK_MESH=1 VS_LINK_CORE=1 VS_COMPILE_CACHE=0 vs compile core.vs -o /dev/shm/pc/core.wasm > $N/corerun.log 2>&1; echo "core list rc $? $((SECONDS-s)) s"
+  ls -la /dev/shm/pc; cp /dev/shm/pc/core.threads.run $N/all/nb/core2.run 2>/dev/null || cp /dev/shm/pc/core.run $N/all/nb/core2.run; wc -l $N/all/nb/core2.run
+fi
+for i in 1 2; do s=$(date +%s.%N); FRONT=$F RC=a bash $N/r.sh /dev/shm/pp vs run m.vs > $N/small.$i.out 2> $N/small.$i.err; r=$?; e=$(date +%s.%N); echo "small $i rc $r $(echo "$e-$s"|bc) s: $(head -c 300 $N/small.$i.out)"; tail -c 1500 $N/small.$i.err; done

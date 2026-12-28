@@ -1,0 +1,54 @@
+# onetext2.py <vs-aot.c>: one text only where one file says the same as several; a one text that fails is built in its parts
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r(''' * header once. It stands beside them as <base>.one.c (list_c passes it by). A named build's files are its objects' keys
+ * and stay apart. */
+#define ONE_TEXT_BYTES (128 * 1024)
+static int one_text(const char *cdir, char **srcs, int n) {''',''' * header once. It stands beside them as <base>.one.c (list_c passes it by). A named build's files are its objects' keys
+ * and stay apart. The limit: a larger module's parts are worth their starts, they compile side by side; the largest module
+ * of those sessions had 83,678 B, all of them are under it.
+ * One file must say what the several said. What a name twice in it does not refuse is a macro (it reaches the files after
+ * its own) and a static variable with no value (two of one name are one variable): a part with either keeps the module
+ * apart. Any other name twice is the compiler's error, and a text that does not compile is built in its parts. */
+#define ONE_TEXT_BYTES (128 * 1024)
+static int NO_ONE_TEXT;
+static int one_says_same(const char *t, const char *end) {
+  while (t < end) {
+    const char *e = memchr(t, '\\n', (size_t) (end - t));
+    size_t L = (size_t) ((e ? e : end) - t);
+    if (*t == '#') return 0;
+    if (L > 7 && !memcmp(t, "static ", 7) && !memchr(t, '(', L) && !memchr(t, '=', L) && !memchr(t, '{', L)) return 0;
+    t += L + 1;
+  }
+  return 1;
+}
+static int one_text(const char *cdir, char **srcs, int n) {''')
+r('''memcmp(text + at, inc, sizeof inc - 1)) { ok = 0; break; }
+''','''memcmp(text + at, inc, sizeof inc - 1)
+        || !one_says_same(text + at + sizeof inc - 1, text + len)) { ok = 0; break; }
+''')
+r('''  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0;
+''','''  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0, one = 0;
+''')
+r('if (shared && n > 1 && one_text(cdir, srcs, n)) n = 1;','if (shared && n > 1 && !NO_ONE_TEXT && one_text(cdir, srcs, n)) { n = 1; one = 1; }')
+r('''    remove(tmpobj);
+    exit(73);
+''','''    remove(tmpobj);
+    if (one) { /* the module is sound where its parts are: they are built, and what one text said is kept */
+      char said[4700];
+      snprintf(said, sizeof said, "%s/one-text.log", hostdir);
+      rename(log, said);
+      fprintf(stderr, "vs-aot: %s: as one text it does not build (%s); its parts\\n", CUR_MODULE, said);
+      free(srcs[0]); free(objs[0]); free(fin[0]);
+      free(srcs); free(objs); free(fin); free(pid); free(retried); free(tstart); free(slot);
+      NO_ONE_TEXT = 1;
+      compile_native(cdir, hostdir, obj, objcache, shared);
+      NO_ONE_TEXT = 0;
+      return;
+    }
+    exit(73);
+''')
+open(p,'w',encoding='utf-8').write(s)

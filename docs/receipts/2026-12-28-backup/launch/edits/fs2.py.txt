@@ -1,0 +1,61 @@
+import re
+R='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/'
+def ed(p,subs):
+    s=open(R+p,encoding='latin1').read()
+    for a,b in subs:
+        a=a.encode().decode('latin1'); b=b.encode().decode('latin1')
+        assert s.count(a)==1,(p,s.count(a),a[:90]); s=s.replace(a,b)
+    open(R+p,'w',encoding='latin1').write(s)
+ed('src/vs/main/compose.vs',[
+('''(defn alias-libs
+  "alias_libs, THE JS ALIASES''','''(defn file-aliases "which of THE JS ALIASES al the code of the file f spells, kept on disk by own-lines (keyed by the alias list)" [ctx al f]
+  (own-lines ctx (str "jsalias-v1-" (hash (str/join " " (map first al)))) f (fn [] (js-names-in (map first al) (or (own-text ctx f) "")))))
+
+(defn alias-libs
+  "alias_libs, THE JS ALIASES'''),
+('''              kind (str "jsalias-v1-" (hash (str/join " " (map first al))))
+              hit (set (mapcat (fn [f]
+                                 (own-lines ctx kind f
+                                             (fn [] (js-names-in (map first al) (or (own-text ctx f) "")))))
+                               files))]''','''              hit (set (mapcat (fn [f] (file-aliases ctx al f)) files))]'''),
+('''(defn default-libs
+''','''(defn file-modules "the default modules the code of the file f spells, kept on disk by own-lines (keyed by their list)" [ctx f]
+  (own-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f (fn [] (modules-in (or (own-text ctx f) "")))))
+
+(defn default-libs
+'''),
+('''        (let [hit (set (mapcat (fn [f]
+                                 (own-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
+                                             (fn [] (modules-in (or (own-text ctx f) "")))))
+                               files))]''','''        (let [hit (set (mapcat (fn [f] (file-modules ctx f)) files))]'''),
+])
+ed('src/vs/main/java.vs',[
+('''  "Every scan of a source's own text, asked of those under src/ a program reaches and of the default core's file, written into the file
+   `to`: how many sources it holds. Of the factory's run (VS_LINK_CORE=1); a context of another run notes nothing."''',
+'''  "Every scan of a source's own text, asked of those a program reaches (the served ones, cohost's own among them, and those
+   under src/) and of the default core's file, and the Java tables of analyzer_scope.vs, written into the file `to`: how many
+   sources it holds. Of the factory's run (VS_LINK_CORE=1); a context of another run notes nothing. MEASURED before
+   (2026-12-27, an engine pack's install, two lines that print): 43 s of the first launch were these scans"'''),
+('''        served (filter (fn [p] (str/starts-with? p (str src "/"))) (c/served-closure ctx))
+        files (vec (sort (distinct (filter (fn [p] (c/file? ctx p)) (concat served under)))))]
+    (c/core-surface-names ctx)
+''','''        core (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")
+        tables (str src "/vs/analyzer_scope.vs")
+        files (vec (sort (distinct (filter (fn [p] (c/file? ctx p)) (concat (c/served-closure ctx) under [core])))))
+        al (c/js-aliases ctx)]
+    (c/core-surface-names ctx)
+    (when (c/file? ctx tables) (java-tables ctx))
+'''),
+('''quoted-idents registers? c/ns-requires]] (scan ctx f)))
+    (c/write-factory-notes! ctx (distinct (conj files (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs"))) to)))''',
+'''quoted-idents registers? c/ns-requires c/file-modules (fn [ctx f] (c/file-aliases ctx al f))]] (scan ctx f)))
+    (c/write-factory-notes! ctx (distinct (conj files core tables)) to)))'''),
+])
+ed('src/vs/main/build.vs',[
+('''                              (j/write-factory-scans! ctx (p ".threads.scans"))))''','''                              (fs/copy-file (str (eve-stream-dir ctx) ".scans") (p ".threads.scans"))))'''),
+('''        there (filterv (fn [x] (nonempty? (str x "/index")))''','''        core? (= "1" (env ctx "VS_LINK_CORE"))
+        ;; and THE FACTORY'S SCANS of the sources it is made from, beside it
+        _ (when core? (c/memo ctx [:scans-made] (fn [] (fs/mkdirs (fs/dirname d)) (j/write-factory-scans! ctx (str d ".scans")))))
+        there (filterv (fn [x] (nonempty? (str x "/index")))'''),
+('''        (when (and (= "1" (env ctx "VS_LINK_CORE")) (eve-stream-mint! ctx d)) d)''','''        (when (and core? (eve-stream-mint! ctx d)) d)'''),
+])

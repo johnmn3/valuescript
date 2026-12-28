@@ -1,0 +1,13 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/deps.clj")
+(let [w "controllers%user.clj" n (first (keep-indexed (fn [i l] (when (str/ends-with? l w) i)) files)) part (subvec files 0 (inc n)) txt (rd (str R "/src/" (nth files n)))
+      ix (plan/index (into [["" (str "\n" (rd (str O "units/eve.deps")))]] (map (fn [f] [f (str "\n" (rd (str O "units/" f ".deps")))]) part)))
+      st (set (range (inc n)))
+      rows (str/split-lines (rd "/dev/shm/rx/none-none.out"))
+      rids (keep (fn [l] (when (str/starts-with? l "D ") (parse-long (second (str/split l #" "))))) rows)
+      f (first (filter (fn [p] (.exists (java.io.File. ^String p))) ["/dev/shm/rx/none-none/p.rec" "/dev/shm/rx/none-none/dump/p.rec"]))
+      names (r/names-made f rows rids)
+      r0 {:run #{} :fact #{}} r1 (plan/reach ix (plan/names-in ix txt) [] [] (fn [d] (= 0 (:part d))))]
+  (println "names in the new records" (count names))
+  (println "nothing given, lacking:" (sort (plan/lacking ix r0 st names)))
+  (println "reach given, lacking:" (sort (plan/lacking ix r1 st names)))
+  (println "asked again with them, lacking:" (plan/lacking ix (plan/reach ix (plan/lacking ix r0 st names) (plan/lacking ix r0 st names) [] (constantly false)) st names)))

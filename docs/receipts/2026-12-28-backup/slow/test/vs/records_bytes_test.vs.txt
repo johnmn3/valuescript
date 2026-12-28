@@ -1,0 +1,68 @@
+(ns records-bytes-test
+  "The writer of records (vs.toolchain.records and what it reads with: bytes, wasm, sha256) counts, cuts, searches and orders
+   its texts in bytes, and its numbers are exact past 65,535, 2^31 and 2^32. Each row answers the same whether these files'
+   ns forms carry the old marker or not, but only if every length, cut and search in them is written as one of bytes."
+  (:require [clojure.test :refer [deftest is testing]]
+            [vs.toolchain.bytes :as b]
+            [vs.toolchain.sha256 :as sha]
+            [vs.toolchain.wasm :as wasm]
+            [vs.toolchain.records :as r]))
+
+(def numbers [0 1 63 64 127 128 65535 65536 70000 2147483647 2147483648 4294967295 4294967296 1099511627776 4503599627370495])
+
+(deftest numbers-as-they-stand-in-a-record
+  (doseq [n numbers]
+    (is (= n (wasm/uleb (b/uleb n) 0)))
+    (is (= n (wasm/sleb (b/sleb n) 0)))
+    (is (= (- n) (wasm/sleb (b/sleb (- n)) 0)))
+    (is (= n (r/to-int (str n)))))
+  (is (= [255 255 3] (mapv (fn [c] (long c)) (wasm/enc-u 65535))))
+  (testing "the last byte's number, as the module's readers hold it"
+    (is (= -1 (b/i32-at (b/i32-bytes -1) 0)))
+    (is (= -2147483648 (b/i32-at (b/i32-bytes -2147483648) 0)))))
+
+(def mark "the byte a rest arm's name begins with" (b/byte-str 1))
+(def high "three bytes, no text in UTF-8" (r/cat* (b/byte-str 200) (b/byte-str 128) (b/byte-str 255)))
+
+(deftest text-in-bytes
+  (is (= "3c48591d8d098a4538f5e013dfcf406e948eac4d3277b10bf614e295d6068179" (sha/hex "h\u00e9llo")) "its UTF-8")
+  (is (= 6 (r/find-bytes "h\u00e9h\u00e9h" "h" 4)) "a place after two letters of two bytes")
+  (is (= ["\u00e9" "b c"] (r/split-max "\u00e9 b c" 32 1)))
+  (testing "an order by bytes, not by UTF-16's units"
+    (is (= ["a" "\uff5e" "\ud800\udc00"] (r/sort-strs ["\ud800\udc00" "\uff5e" "a"]))))
+  (testing "a name begun with byte 1"
+    (is (= [0 1 2 3] (mapv (fn [x] (r/find-bytes (r/cat* mark "va" high) x 0)) [mark "v" "a" (b/byte-str 200)])))))
+
+;; ── one definition of a session, written ────────────────────────────────────────────────────────────────────────
+
+(def dir "/build/records-bytes-test")
+(def source "(ns n)\n(defn f [& xs] \"h\u00e9\u00e9 \u20ac\")\n")
+(def near 70000) (def far 2000000000)   ;; the addresses of the two texts it names
+
+(defn section [id & parts] (let [x (r/cat* (b/join-bytes parts))] (b/join-bytes [(b/uleb id) (b/uleb (vs.core/byte-count x)) x])))
+(defn op [code v] (r/cat* (b/byte-str code) v))
+(def module
+  (let [body (b/join-bytes [(b/byte-str 0) (op 0x41 (b/sleb near)) (b/byte-str 0x1a) (op 0x41 (b/sleb far)) (b/byte-str 0x1a)
+                            (op 0x42 (b/sleb 4294967301)) (b/byte-str 0x1a) (op 0x10 (b/uleb 0)) (b/byte-str 0x0b)])]
+    (b/join-bytes [(b/byte-str 0) "asm" (b/byte-str 1) (b/byte-str 0) (b/byte-str 0) (b/byte-str 0)
+                   (section 1 (b/uleb 1) (b/byte-str 0x60) (b/uleb 0) (b/uleb 0))
+                   (section 2 (b/uleb 1) (b/uleb 1) "m" (b/uleb 1) "n" (b/uleb 0) (b/uleb 0))
+                   (section 3 (b/uleb 1) (b/uleb 0))
+                   (section 10 (b/uleb 1) (b/uleb (vs.core/byte-count body)) body)])))
+(defn rec [form kind name leaves]
+  (b/join-bytes (concat [(b/uleb 1) (b/uleb form) (b/uleb kind) (b/uleb (vs.core/byte-count name)) name (b/uleb (count leaves))]
+                        (mapcat (fn [[a t]] [(b/uleb a) (b/uleb (vs.core/byte-count t)) t]) leaves) [(b/uleb (vs.core/byte-count module))])))
+
+(deftest one-definition-written
+  (r/mkdirs! (str dir "/s")) (r/mkdirs! (str dir "/r"))
+  (let [leaves [[near (r/cat* "h\u00e9" high)] [far (r/cat* mark "van/f")]]
+        [recs clos] (r/parse-prec (r/cat* (rec 70001 1 "n/f" leaves) (rec 70001 4 (r/cat* mark "van/f") [])))]
+    (is (= [[70001 "n/f" [near far]] [70001 (r/cat* mark "van/f") []]] (mapv (fn [x] [(:form x) (:name x) (mapv first (:leaves x))]) recs)))
+    (is (= [] clos)))
+  (r/write-bytes! (str dir "/s/p.rec") (r/cat* (rec 1 1 "n/f" [[near (r/cat* "h\u00e9" high)] [far (r/cat* mark "van/f")]])))
+  (r/write-bytes! (str dir "/s/m0.wasm") module)
+  (r/write-bytes! (str dir "/s/n.vs") source)
+  (r/write-bytes! (str dir "/s/rows") (str "K 0 1 7 " (dec (vs.core/byte-count source)) " 0 0 n/f\nA 0 0 65537 0 0 0 -\nD 0 0 0 0 0 1 -\n"))
+  (is (= 0 (r/write dir (str dir "/s") (str dir "/s/rows") (str dir "/r") ["0=n.vs"] nil)))
+  (let [[_ _ raw] (first (r/all-defs (str dir "/r")))]
+    (is (= "" raw))))

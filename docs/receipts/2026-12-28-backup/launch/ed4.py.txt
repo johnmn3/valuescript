@@ -1,0 +1,191 @@
+L=lambda t:t.encode('utf8').decode('latin1')
+def edit(p,reps):
+    s=open(p,encoding='latin1').read()
+    for a,b in reps:
+        a=L(a);b=L(b); assert s.count(a)==1,(p,s.count(a),a[:90]); s=s.replace(a,b)
+    open(p,'w',encoding='latin1').write(s)
+edit('src/vs/toolchain/records.vs',[
+('''(defn- tab-line [w xs]''','''(defn- class-leaves
+  "the names with a dot and no slash among leaves, each once, in order: the classes a record's code may name (a symbol's
+   leaf less its mark, a constructor's less its last dot)"
+  [ls]
+  (vec (distinct (keep (fn [l]
+                         (let [n (count l) l (if (and (> n 1) (<= 1 (.charCodeAt l 0) 4)) (subs l 1) l) n (count l)
+                               l (if (and (> n 1) (= 46 (.charCodeAt l (dec n)))) (subs l 0 (dec n)) l)]
+                           (when (and (>= (index-of-byte l 46 1) 1) (< (count l) 200)
+                                      (loop [i 0] (or (>= i (count l))
+                                                      (let [c (.charCodeAt l i)]
+                                                        (and (or (<= 48 c 57) (<= 65 c 90) (<= 97 c 122) (= c 46) (= c 95) (= c 36) (= c 45)) (recur (inc i)))))))
+                             l)))
+                       ls))))
+
+(defn- fact-flags
+  "what a compile may ask of a definition besides that it is there: r, a session runs it when it installs it; m, a macro; v, a
+   function that takes the rest of its arguments; h, no function (a value, a multimethod); s, code that says a class whole"
+  [run? leaf? rest? fn?]
+  (cat* (if run? "r" "") (if (leaf? "\\x02:macro") "m" "") (if rest? "v" "") (if fn? "" "h") (if (leaf? "\\x02:super") "s" "")))
+
+(defn- tab-line [w xs]'''),
+('''   function, - a top-level form (r after it: a session runs it when it installs it; m: a macro; v: a function that takes the
+   rest of its arguments), the fields parted by tabs; then `R` and the other names its modules stand under, `D <name>` for
+   each of its `deps` lines, `L` and the names its code holds beside those (a tab between), and `I <name>` for each definition
+   it inlines.''','''   function, - a top-level form, and its fact-flags after it, the fields parted by tabs; then `R` and the other names its
+   modules stand under, `D <name>` for each of its `deps` lines, `L` and the names its code holds beside those, `C` and the
+   classes it may name (class-leaves; a tab between), and `I <name>` for each definition it inlines.'''),
+('''                        (if (pos? (or (:load r) 0)) "r" "") (if (contains-bytes? raw "\\"\\\\x02:macro\\"") "m" "")
+                        (if (some (fn [m] (present m "rest")) (:mods r)) "v" "")
+''','''                        (fact-flags (pos? (or (:load r) 0)) (set (leaf-values r)) (some (fn [m] (present m "rest")) (:mods r)) (some (fn [m] (= 1 (get m "kind"))) (:mods r)))
+'''),
+('''                       (tab-line "L" (leaf-names r (into #{nm} deps)))
+''','''                       (tab-line "L" (leaf-names r (into #{nm} deps)))
+                       (tab-line "C" (class-leaves (leaf-values r)))
+'''),
+('''    (loop [p 5 from 5 recs [] leaves #{} v false out []]''','''    (loop [p 5 from 5 recs [] leaves [] v false kinds #{} out []]'''),
+('''          (= t 1) (let [q (past-ulebs s q 2) [n q]''','''          (= t 1) (let [q (past-ulebs s q 1) kind (wasm/uleb s q) q (wasm/leb-end s q) [n q]'''),
+('''                    (recur (+ q n) from (conj recs nm) leaves v out))
+          (= t 2) (let [[n q] (len-at s q)] (recur (past-ulebs s (+ q n) 2) from (conj recs (subs s q (+ q n))) leaves v out))
+          (= t 9) (let [[n q] (len-at s q)] (recur (+ q n) from recs leaves v out))
+          (= t 12) (recur (wasm/leb-end s q) from recs leaves v out)
+          (= t 10) (recur (wasm/leb-end s q) from recs leaves (or v (>= (wasm/uleb s q) 65536)) out)
+          (= t 11) (let [[n q] (len-at s q) [n q] (len-at s (+ q n))] (recur (+ q n) from recs leaves v out))
+''','''                    (recur (+ q n) from (conj recs nm) leaves v (conj kinds kind) out))
+          (= t 2) (let [[n q] (len-at s q)] (recur (past-ulebs s (+ q n) 2) from (conj recs (subs s q (+ q n))) leaves v kinds out))
+          (= t 9) (let [[n q] (len-at s q)] (recur (+ q n) from recs leaves v kinds out))
+          (= t 12) (recur (wasm/leb-end s q) from recs leaves v kinds out)
+          (= t 10) (recur (wasm/leb-end s q) from recs leaves (or v (>= (wasm/uleb s q) 65536)) kinds out)
+          (= t 11) (let [[n q] (len-at s q) [n q] (len-at s (+ q n))] (recur (+ q n) from recs leaves v kinds out))
+'''),
+('''                    (recur q q [] #{} false
+                           (-> out
+                               (into ["N\\tf" (if (contains? leaves "\\x02:macro") "m" "") (if v "v" "") "\\t-\\t" ''','''                    ;; the session runs each of its forms (boot.vs ses_install: a bundle that says of none what is done with it)
+                    (recur q q [] [] false #{}
+                           (-> out
+                               (into ["N\\tf" (fact-flags (or (contains? kinds 0) (contains? kinds 2)) (set leaves) v (contains? kinds 1)) "\\t-\\t" '''),
+('''                               (into (tab-line "L" (filter code-name? (remove (into #{nm} deps) leaves)))))))
+''','''                               (into (tab-line "L" (distinct (filter code-name? (remove (into #{nm} deps) leaves)))))
+                               (into (tab-line "C" (class-leaves leaves))))))
+'''),
+])
+p='src/vs/main/plan.vs'; s=open(p,encoding='latin1').read()
+i=s.index(L(";; ── THE REACH")); 
+s=s[:i]+L(r''';; ── THE REACH: what a session that loads a file is given of the files before it ────────────────────────────
+;; A compile reads of a definition before it what an install says of one (boot.vs ses_install): that it is a macro, how many
+;; arguments its rest arm takes, its template. Only a macro runs. So the session installs the definitions the loaded files
+;; name, as facts (their statements not run), and all that a macro they name reaches, as its own compile left it: what it
+;; calls, to any depth, and each statement that may change what it reads. MEASURED before (2026-12-27, usermanager, one file
+;; edited): 23,356 records installed for a file that names 43 definitions, 25.6 s of the launch; those 43 alone: 2.2 s, the
+;; same 28 records.
+
+(def ^:private changers
+  "the functions that change what a macro may read"
+  (set (mapcat (fn [n] [(str "cohost.core/" n) (str "vs.core/" n) (str "clojure.core/" n) n])
+               ["swap!" "reset!" "swap-vals!" "reset-vals!" "vswap!" "vreset!" "compare-and-set!" "derive" "underive" "alter-var-root" "alter-meta!"
+                "reset-meta!" "add-method" "remove-method" "prefer-method" "extend" "intern"])))
+
+;; THE CLASS REGISTRY is the one state of the compiler's own that a statement fills and a macro may read; register-class! is
+;; its only writer (src/vs/interop.vs), and what is read of it is read by a class's name
+(def ^:private registrar "vs.interop/register-class!")
+(def ^:private registry-ns "vs.interop/")
+
+(defn index
+  "what parts ([[logical deps-part] …], in load order) define: {:defs [def …] :at {name [its place in :defs …]} :in {a name its
+   modules stand under besides [name …]} :clo {closure [name …]}}, a def {:part :name :sha :flags :deps :code :classes :inlines}"
+  [parts]
+  (let [split (fn [t from to] (str/split (.slice t from to) #"\t"))]
+    (loop [i 0 p 1 d nil ix {:defs [] :at {} :in {} :clo {}}]
+      (let [close (fn [ix] (if d (-> ix (update :defs conj d) (update-in [:at (:name d)] (fn [v] (conj (or v []) (count (:defs ix)))))) ix))]
+        (if (>= i (count parts))
+          ix
+          (let [t (second (nth parts i)) n (.-length t)]
+            (if (>= p n)
+              (recur (inc i) 1 nil (close ix))
+              (let [e (records/find-bytes t "\n" p) e (if (< e 0) n e) k (.charCodeAt t p)]
+                (cond
+                  (= k 78) (let [[_ kind _ sha _ nm] (str/split (.slice t p e) #"\t" 6)]
+                             (recur i (inc e) {:part i :name nm :sha sha :flags (subs kind 1) :deps [] :code [] :classes [] :inlines []} (close ix)))
+                  (= k 68) (recur i (inc e) (update d :deps conj (.slice t (+ p 2) e)) ix)
+                  (= k 73) (recur i (inc e) (update d :inlines conj (.slice t (+ p 2) e)) ix)
+                  (= k 76) (recur i (inc e) (assoc d :code (split t (+ p 2) e)) ix)
+                  (= k 67) (recur i (inc e) (assoc d :classes (split t (+ p 2) e)) ix)
+                  (= k 82) (recur i (inc e) d (reduce (fn [ix x] (update-in ix [:in x] (fn [v] (conj (or v []) (:name d))))) ix (split t (+ p 2) e)))
+                  (= k 75) (let [[c & ns] (split t (+ p 2) e)] (recur i (inc e) nil (update-in (close ix) [:clo c] (fn [v] (or v (vec ns))))))
+                  :else (recur i (inc e) d ix))))))))))
+
+(defn- defs-of [ix nm] (map (fn [i] (nth (:defs ix) i)) (get-in ix [:at nm])))
+(defn- flag? [d c] (str/includes? (:flags d) c))
+(defn- names-of [d] (concat (:deps d) (:code d)))
+
+(defn- stands
+  "the definitions a name may mean: its own, that of its rest arm, those among whose modules one stands under it, and the same
+   of a symbol's name less its mark"
+  [ix n]
+  (let [ns (concat [n (records/va-name n) (str "va" n)] (when (= 1 (.charCodeAt n 0)) [(.slice n 1 (.-length n))]))]
+    (distinct (concat (filter (fn [m] (contains? (:at ix) m)) ns) (mapcat (fn [m] (get-in ix [:in m])) ns)))))
+
+(defn- statement? [d] (and (flag? d "r") (str/includes? (:name d) "/__form")))
+
+(defn- changing
+  "{:holders {a definition that is no function: #{the statements that may change it, by anything they call, to any depth}}
+    :classes {a class: #{the statements that register it}}}"
+  [ix]
+  (let [stmts (set (map :name (filter statement? (:defs ix))))
+        ;; the callers of each definition, through the closures they make
+        callers (reduce (fn [m d]
+                          (loop [work (vec (names-of d)) seen #{} m m]
+                            (if (empty? work)
+                              m
+                              (let [n (peek work) work (pop work)]
+                                (cond (contains? seen n) (recur work seen m)
+                                      (get-in ix [:clo n]) (recur (into work (get-in ix [:clo n])) (conj seen n) m)
+                                      :else (recur work (conj seen n) (reduce (fn [m x] (update m x (fn [v] (conj (or v #{}) (:name d))))) m (stands ix n))))))))
+                        {} (:defs ix))
+        above (memoize (fn [n] (loop [work [n] seen #{}]
+                                 (if (empty? work) seen
+                                     (let [x (peek work)] (if (contains? seen x) (recur (pop work) seen) (recur (into (pop work) (get callers x)) (conj seen x))))))))
+        stmts-above (memoize (fn [n] (filter stmts (above n))))
+        no-fn? (fn [n] (and (seq (defs-of ix n)) (every? (fn [d] (flag? d "h")) (defs-of ix n)) (not (str/starts-with? n registry-ns))))]
+    {:holders (reduce (fn [m d]
+                        (let [ns (names-of d)]
+                          (if (some changers ns)
+                            (let [ss (stmts-above (:name d))]
+                              (if (seq ss) (reduce (fn [m h] (update m h (fn [v] (into (or v #{}) ss)))) m (filter no-fn? (mapcat (fn [n] (stands ix n)) ns))) m))
+                            m)))
+                      {} (:defs ix))
+     :classes (reduce (fn [m n]
+                        (reduce (fn [m d] (reduce (fn [m c] (update m c (fn [v] (conj (or v #{}) n)))) m (if (flag? d "s") (take 1 (:classes d)) (:classes d))))
+                                m (defs-of ix n)))
+                      {} (stmts-above registrar))}))
+
+(defn reach
+  "of the definitions of ix (index): {:run #{…} :fact #{…} :clo #{…}}. used: the names the loaded files name; deep: those among
+   them that are run whatever they are (what the files' own macros and statements name). A macro is run, and what it reaches:
+   every name it was built against or its code holds, the closures it makes, each statement that may change a value it
+   reaches, and those that say what a class it names is, or one of the classes values have from the start (builtin: their
+   names). What is only named is a fact, and so are the definitions some record inlines or that take the rest of their
+   arguments among those no text names, the compiler's own (own?: a def -> is it of the served stream)"
+  [ix used deep builtin own?]
+  (let [seeds (into (set (mapcat (fn [n] (stands ix n)) deep))
+                    (filter (fn [m] (some (fn [d] (flag? d "m")) (defs-of ix m))) (mapcat (fn [n] (stands ix n)) used)))
+        ch (delay (changing ix))
+        close (fn [work run clo classes]
+                (loop [work (vec work) run run clo clo classes classes]
+                  (if (empty? work)
+                    [run clo classes]
+                    (let [n (peek work) work (pop work)]
+                      (cond
+                        (or (contains? run n) (contains? clo n)) (recur work run clo classes)
+                        (get-in ix [:clo n]) (recur (into work (get-in ix [:clo n])) run (conj clo n) classes)
+                        :else (let [ds (defs-of ix n)]
+                                (recur (-> work (into (remove (fn [m] (= m n)) (stands ix n))) (into (mapcat names-of ds)))
+                                       (if (seq ds) (conj run n) run) clo (into classes (mapcat :classes ds)))))))))
+        [run clo] (if (empty? seeds)
+                    [#{} #{}]
+                    (loop [[run clo classes] (close seeds #{} #{} builtin)]
+                      (let [more (concat (mapcat (fn [n] (get (:holders @ch) n)) run) (mapcat (fn [c] (get (:classes @ch) c)) classes))
+                            more (remove (fn [n] (contains? run n)) (distinct more))]
+                        (if (empty? more) [run clo] (recur (close more run clo classes))))))
+        inlined (set (mapcat :inlines (:defs ix)))
+        given (keep (fn [d] (when (and (own? d) (not (statement? d)) (or (flag? d "v") (contains? inlined (:name d)))) (:name d))) (:defs ix))]
+    {:run run :clo clo :fact (set (remove (fn [n] (contains? run n)) (concat given (mapcat (fn [n] (stands ix n)) used))))}))
+''')
+open(p,'w',encoding='latin1').write(s)

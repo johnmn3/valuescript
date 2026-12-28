@@ -1,0 +1,46 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/ed2.py').read())
+shutil.copy(W+'source_scans_test.vs',W+'b/test/vs/source_scans_test.vs')
+# pure parts where a test reaches them
+p=W+'b/'+M+'build.vs'; s=open(p,encoding='utf-8',errors='surrogateescape').read()
+i=s.index('(defn defmacro-line?'); j=s.index('(defn macro-source?'); dm=s[i:j]; s=s[:i]+s[j:]
+s=s.replace('(defmacro-line? ','(rd/defmacro-line? '); open(p,'w',encoding='utf-8',errors='surrogateescape').write(s)
+p=W+'b/'+M+'run.vs'; s=open(p,encoding='utf-8',errors='surrogateescape').read()
+i=s.index('(defn- inc-ns-name'); j=s.index('(defn- inc-defs'); nn=s[i:j]; s=s[:i]+s[j:]
+assert s.count('(inc-ns-name ')==3; s=s.replace('(inc-ns-name ','(rd/form-ns-name '); open(p,'w',encoding='utf-8',errors='surrogateescape').write(s)
+ed2(M+'read.vs',[(';; ── vs-wasm-leg ns_form_src, first_form_is_ns',dm.replace('(lines-of t)','(source-lines t)')+nn.replace('(defn- inc-ns-name','(defn form-ns-name')+';; ── vs-wasm-leg ns_form_src, first_form_is_ns')])
+p=W+'b/'+M+'read.vs'; s=open(p,encoding='utf-8',errors='surrogateescape').read()
+# source-lines stands before its first use
+i=s.index('(defn source-lines'); j=s.index('\n\n',i)+2; sl=s[i:j]; s=s[:i]+s[j:]; k=s.index('(defn defmacro-line?'); s=s[:k]+sl+s[k:]; open(p,'w',encoding='utf-8',errors='surrogateescape').write(s)
+p=W+'b/'+M+'compose.vs'; s=open(p,encoding='utf-8',errors='surrogateescape').read()
+i=s.index('                                             (fn [] (let [t (or (own-text ctx f) "")\n                                                          ;; the word first'); j=s.index('\n                               files))]',i)
+print(s[i:j])
+s=s[:i]+'                                             (fn [] (js-names-in (map first al) (or (own-text ctx f) "")))))'+s[j:]
+i=s.index('                                             (fn [] (let [t (or (own-text ctx f) "")\n                                                          ls (if (some'); j=s.index('\n                               files))]',i)
+print(s[i:j])
+s=s[:i]+'                                             (fn [] (modules-in (or (own-text ctx f) "")))))'+s[j:]
+s=s.replace('(defn alias-libs\n','''(defn js-names-in
+  "Those of the names `nms` whose `js/<name>` the text `t` spells in its code. A text without `js/` spells none, so the word is
+   asked for before the code is read."
+  [nms t]
+  (if-not (str/includes? t "js/")
+    []
+    (let [ls (rd/code-lines t)]
+      (vec (filter (fn [nm]
+                     (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
+                       (some (fn [l] (re-find re l)) ls)))
+                   nms)))))
+
+(defn alias-libs
+''').replace('(defn default-libs\n','''(defn modules-in
+  "The default modules of which the text `t` spells a qualified name in its code; `<module>/` is asked for first."
+  [t]
+  (let [nms (filter (fn [ns] (str/includes? t (str ns "/"))) default-modules)
+        ls (if (seq nms) (rd/code-lines t) [])]
+    (vec (filter (fn [ns]
+                   (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
+                     (some (fn [l] (re-find re l)) ls)))
+                 nms))))
+
+(defn default-libs
+''')
+open(p,'w',encoding='utf-8',errors='surrogateescape').write(s)

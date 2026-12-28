@@ -1,0 +1,30 @@
+# statics.py <aot root> <max modules>: of every module's parts + main: file-scope names (static or #define, struct, typedef) that stand in more than one file
+import os,re,sys,collections
+root,mx=sys.argv[1],int(sys.argv[2]); mods=0; dup=collections.Counter(); kinds=collections.Counter(); sizes=[]; ex={}; macros=collections.Counter(); starts=collections.Counter()
+for d in sorted(os.listdir(root)):
+    c=f'{root}/{d}/c'
+    if len(d)!=64 or not os.path.isdir(c): continue
+    fs=[f for f in sorted(os.listdir(c)) if f.endswith('.c') and not f.endswith('.one.c')]
+    if not fs or 'module.h' not in os.listdir(c): continue
+    mods+=1
+    if mods>mx: break
+    seen=collections.defaultdict(list); tot=0
+    for f in fs:
+        t=open(f'{c}/{f}',encoding='latin1').read(); tot+=len(t)
+        starts[t[:t.find('\n')]]+=1
+        for l in t.split('\n'):
+            if l.startswith('#'):
+                m=re.match(r'#\s*(\w+)\s*(\w+)?',l); k=m.group(1); kinds['#'+k]+=1
+                if k in('define','undef'): seen[('macro',m.group(2))].append(f)
+            elif l.startswith(('static','struct','typedef','union','enum','extern')):
+                k=l.split()[0]; kinds[k]+=1
+                n=re.search(r'([A-Za-z_]\w*)\s*(?:\[[^\]]*\])*\s*(?:\(|=|;|\{)',l)
+                body = 'def' if ('{' in l or '=' in l) else 'decl'
+                seen[(k+' '+body,n.group(1) if n else l[:40])].append(f)
+    sizes.append((tot,d,len(fs)))
+    for k,v in seen.items():
+        if len(set(v))>1: dup[(k[0],k[1])]+=1; ex.setdefault(k,(d,sorted(set(v))))
+print('modules',mods,'file-scope lines',dict(kinds)); print('first lines',starts.most_common(5))
+print('names in more than one file of a module',len(dup)); 
+for (k,n),c in dup.most_common(25): print(c,k,n,ex[(k,n)][0][:10],str(ex[(k,n)][1])[:90])
+sizes.sort(); print('largest',sizes[-6:]); print('over 128 KB',sum(1 for s in sizes if s[0]>131072),'of',len(sizes))

@@ -1,0 +1,16 @@
+exec(open('a3.py').read().split("c=collections.Counter()")[0])
+u=collections.Counter(); ut=collections.defaultdict(collections.Counter); op=collections.Counter(); ph=collections.Counter(); pc=collections.defaultdict(collections.Counter)
+P=[('emit: encode',r'vs\.wasm\.encode/write-uni-module'),('emit: backend',r'vs\.wasm\.backend/uni-module'),('emit: rest',r'wuni-module-for'),('types',r'vs\.analyzer/ty-'),('analyze',r'vs\.analyzer/vs-analyze(-root)?$'),('ns form',r'parse-ns-form'),('read',r'vs\.reader/'),('unroll/text',r'ses-top'),('install',r'boot:ses_exec'),('closing emit',r'boot:e4_'),]
+def phase(s):
+    for x in s:
+        for a,b in P:
+            if re.search(b,x): return a
+    return 'rest'
+for s in S:
+    k,x=kern(s); u[x]+=1; ut[x][cat(k) if k else 'own']+=1; p=phase(s); ph[p]+=1; pc[p][cat(k) if k else 'own']+=1
+print('phases'); 
+for a,b in ph.most_common(): print('%5.1f%% %6.1f s %s | %s'%(100*b/n,b*168.3/n,a,', '.join('%s %.1f'%(x[:28],v*168.3/n) for x,v in pc[a].most_common(8))))
+print('functions',len(u)); t=0
+for i,(a,b) in enumerate(u.most_common(60)):
+    t+=b; print('%5.2f%% (sum %4.1f) %s | %s'%(100*b/n,100*t/n,a,', '.join('%s %.2f'%(x[:22],100*v/n) for x,v in ut[a].most_common(4))))
+v=[b for _,b in u.most_common()]; print('100 biggest %.1f%%, 300 %.1f%%'%(100*sum(v[:100])/n,100*sum(v[:300])/n))

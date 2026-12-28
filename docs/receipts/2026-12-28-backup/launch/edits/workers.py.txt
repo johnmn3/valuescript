@@ -1,0 +1,193 @@
+J='/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/'
+class F:
+    def __init__(s,p,enc='latin1'): s.p=J+p; s.t=open(s.p,encoding='latin1').read()
+    def x(s,a,b,n=1): 
+        a=a.encode('utf-8').decode('latin1'); b=b.encode('utf-8').decode('latin1')
+        assert s.t.count(a)==n,(s.p,s.t.count(a),a[:90]); s.t=s.t.replace(a,b)
+    def cut(s,a,b,new):
+        i=s.t.index(a); j=s.t.index(b,i); s.t=s.t[:i]+new.encode('utf-8').decode('latin1')+s.t[j:]
+    def save(s): open(s.p,'w',encoding='latin1').write(s.t)
+# ── the cut: every session alike, the last files in one of their own
+f=F('src/vs/main/cut.vs')
+f.x('''such sets, one a session, and a last part, the rest, that needs more than one of them: each session compiles its own set,
+   then the first is given what the rest reaches of the others' (vs.main.plan, as an edited file is) and compiles the rest. A
+   file two sets need is compiled by both.''','''such sets, one a session, and a last part, the rest, that needs more than one of them: each session compiles its own set,
+   then one session more is given what the rest reaches of theirs (vs.main.plan, as an edited file is) and compiles the rest.
+   A file two sets need is compiled by both.''')
+f.cut('(defn closures','(defn- tops','''(defn closures
+  "file -> itself and every file it requires, over files in load order (requires: file -> [file …]). A file may require one
+   that is loaded after it: MEASURED (2026-12-28), next.jdbc.sql's types are those of next.jdbc's functions though it is
+   loaded first, and are `:no-summary` in a session that next.jdbc never enters"
+  [files requires]
+  (loop [m (into {} (map (fn [f] [f #{f}]) files))]
+    (let [n (reduce (fn [m f] (assoc m f (reduce (fn [s q] (into s (get m q #{}))) (get m f) (get requires f)))) m files)]
+      (if (= n m) m (recur n)))))
+
+''')
+f.cut('(defn- long-of','(defn cut\n','''(defn- dealt
+  "n sets for one choice of rest: the longest closure first, each to the set that is then the shortest; of two alike, the one
+   it adds least to"
+  [n files requires all size rest]
+  (let [sets (reduce (fn [sets t]
+                       (let [c (get all t)
+                             i (second (first (sort (map (fn [i] [[(weight size (into (nth sets i) c)) (weight size (remove (nth sets i) c))] i]) (range n)))))]
+                         (update sets i into c)))
+                     (vec (repeat n #{}))
+                     (longest-first all size (tops files requires all rest)))
+        taken (reduce into rest sets)]
+    (update sets 0 into (remove taken files))))
+
+''')
+f.cut('(defn cut\n','(defn sessions','''(defn cut
+  "files: in load order, the program last. requires: file -> the files it requires. size: file -> its text's length. late: what
+   a session costs beside its compile (its start, the writing of its records), as a length of text. -> for n sessions
+   {:sets [[file …] …] :rest [file …] :length the longest way through}, each in load order; nil where no cut is shorter than
+   one session by late"
+  [n files requires size late]
+  (when (and (> n 1) (> (count files) n))
+    (let [all (closures files requires)
+          best (loop [rest #{(peek files)} best nil k 0]
+                 (let [sets (dealt n files requires all size rest)
+                       longs (mapv (fn [s] (weight size s)) sets)
+                       most (reduce max longs)
+                       len (+ late most (weight size rest))
+                       best (if (and (every? seq sets) (or (nil? best) (< len (:length best)))) {:sets sets :rest rest :length len} best)
+                       longer (nth sets (first (filter (fn [i] (= most (nth longs i))) (range n))))
+                       next (filterv (fn [f] (contains? longer f)) (tops files requires all rest))]
+                   (if (or (empty? next) (= k 60))
+                     best
+                     (recur (conj rest (first (longest-first all size next))) best (inc k)))))
+          in-order (fn [s] (filterv (fn [f] (contains? s f)) files))]
+      (when (and best (< (+ late (:length best)) (weight size files)))
+        {:sets (mapv in-order (:sets best)) :rest (in-order (:rest best)) :length (:length best)}))))
+
+''')
+f.save()
+# ── the plan: a file's text from where the caller has it; the names its records hold
+f=F('src/vs/main/plan.vs')
+f.x('''   are of its records before, so they go (stands?: they are the same records). lim: the type table's limit"
+  [rd rec logical unit at sha-of lim stands?]
+''','''   are of its records before, so they go (stands?: they are the same records). lim: the type table's limit; lay: the
+   directory of the files' texts, <rd>/src"
+  ([rd rec logical unit at sha-of lim stands?] (keep-unit! rd rec logical unit at sha-of lim stands? (str rd "/src")))
+  ([rd rec logical unit at sha-of lim stands? lay]
+''')
+f.x('''(records/unit-deps (str rd "/src") rec unit at sha-of))
+       (put! (unit-file rd logical ".types") (records/unit-types unit at lim))))''','''(records/unit-deps lay rec unit at sha-of))
+       (put! (unit-file rd logical ".types") (records/unit-types unit at lim)))))''')
+f.x("(defn- unit-file","(defn unit-file")
+f.x('''(defn defs-in
+''','''(defn names-held "the names the records of a deps-part hold, and their closures', each once" [t]
+  (vec (distinct (mapcat (fn [l] (cond (str/starts-with? l "L ") (str/split (.slice l 2 (.-length l)) #"\\t") (str/starts-with? l "K ") (rest (str/split l #"\\t")) :else nil)) (str/split-lines t)))))
+
+(defn defs-in
+''')
+f.save()
+# ── the writer: a root of a session's own, taken into the program's
+f=F('src/vs/toolchain/records.vs')
+f.x('''installed records after the first mapped one"
+  [vsdir sdir out root pairs vanames-file]''','''installed records after the first mapped one. --theirs=@<file>: names, a line each, that are definitions of files of the
+   program that are no part of this write, where root does not hold them (take-in!)"
+  [vsdir sdir out root pairs vanames-file]''')
+f.x('''        made-file (some (fn [p] (when (starts? p "--made=") (subs p 7))) pairs)
+        pairs (vec (remove (fn [p] (or (starts? p "--overflow=")''','''        made-file (some (fn [p] (when (starts? p "--made=") (subs p 7))) pairs)
+        theirs-file (some (fn [p] (when (starts? p "--theirs=@") (subs p 10))) pairs)
+        pairs (vec (remove (fn [p] (or (starts? p "--theirs=") (starts? p "--overflow=")''')
+f.x('''(when (and (some? src) (not (contains? mine src)) (not (clo? nm))) nm)) home-of)))
+                   #{})''','''(when (and (some? src) (not (contains? mine src)) (not (clo? nm))) nm)) home-of)))
+                   #{})
+        theirs (if theirs-file (into theirs (name-lines (or (read-bytes theirs-file) (die 1 (cat* "records: cannot read " theirs-file))))) theirs)''')
+f.x(''';; ── verify: a sealed artifact against the root''','''(defn take-in!
+  "the records a session wrote into a root of its own, from, moved into the program's, root -> the refusals, a line each.
+   made: {source [name …]}, what that write left with each file; not the names of a file of had, whose records root has from
+   another session, unless a closure one of the others' functions has too (clos: the closures of those). A closure root has: the
+   record that stays says the file that stands-first?, and one of other code is refused"
+  [root from made had clos]
+  (let [skip (set (remove (fn [n] (contains? clos n)) (mapcat (fn [[src ns]] (when (contains? had src) ns)) made)))
+        skip (into #{} (map def-rel) skip)
+        mv! (fn [a b] (let [e (wasi/path-rename a b)] (when-not (= e 0) (die 1 (cat* "records: cannot move " a " (errno " (str e) ")")))))]
+    (vec
+     (mapcat
+      (fn [ns]
+        (let [fd (join-path from ns) d (join-path root ns)]
+          (if (and (not (dir? d)) (or (empty? skip) (not-any? (fn [r] (starts? r (cat* ns "/"))) skip)))
+            (do (mv! fd d) nil)
+            (do (mkdirs! d)
+                (doall
+                 (keep (fn [n]
+                         (let [rel (cat* ns "/" n) a (join-path fd n) b (join-path d n)]
+                           (cond (contains? skip rel) nil
+                                 (not (dir? b)) (do (mv! a b) nil)
+                                 :else (let [x (read-bytes (join-path a "record")) y (read-bytes (join-path b "record"))]
+                                         (cond (or (not= (code-of x) (code-of y)) (not (clo? (:name (read-head x)))))
+                                               (cat* "RECORDS-REFUSED " (py-text (:name (read-head x))) ": two sessions made it, of other code — not written")
+                                               (stands-first? (:source (read-head x)) (:source (read-head y))) (do (write-bytes! (join-path b "record") x) nil)
+                                               :else nil)))))
+                       (or (list-dir fd) [])))))))
+      (sort-strs (or (list-dir from) []))))))
+
+;; ── verify: a sealed artifact against the root''')
+f.save()
+# ── the front's words
+f=F('src/vs/main.vs')
+f.x('''the vs.host bridge). Three argvs are the front's own children, never typed: `--test-one''','''the vs.host bridge). Four argvs are the front's own children, never typed: `--session-records <job>` (the records of one
+;; compile session of a first launch), `--test-one''')
+f.x('''      (and (= verb "--test-one")''','''      (and (= verb "--session-records") (= 1 (count args))) {:do :session-records :file (first args)}
+      (and (= verb "--test-one")''')
+f.save()
+f=F('src/vs/main/test.vs')
+f.x('(defn- front-argv [ctx words]','(defn front-argv "the front as a program of its own, its words" [ctx words]')
+f.x('(defn- child-env\n','(defn child-env\n')
+f.save()
+# ── the harvest
+f=F('src/vs/main/run.vs')
+new=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/edits/workers.run').read()
+f.cut('(defn- cut-harvest!','(defn- inc-harvest!',new)
+f.x('''             ;; what a file requires: the namespaces its ns form and its like name, whole or behind a prefix list's first part
+'''[1:],'''            ;; what a file requires: the namespaces its ns form and its like name, whole or behind a prefix list's first part,
+            ;; and those of a require inside another form: MEASURED (2026-12-28), instaparse.viz tries rhizome.viz in a `try` and
+            ;; takes instaparse.viz-not-found in its catch; without it in the session the form is refused (`No such namespace: r`)
+            asks? (fn [f] (some (fn [h] (>= (records/find-bytes f h 0) 0)) ["(require " "(use "]))
+''')
+f.x('(reduce (fn [n f] (+ n (.-length f))) 0 (:forms u))','(reduce (fn [n f] (+ n (.-length f))) 0 (:forms u))')
+i=f.t.index('            requires (loop [us units before []'); j=f.t.index('            size (into {} (map (fn [u]',i)
+f.t=f.t[:i]+"""            requires (into {} (map (fn [u] ; nothing requires the program, the last
+                                     (let [w (words (str/join "\\n" (cons (names-text (:forms u)) (filter asks? (:forms u))))) t (str/join "\\n" (:forms u))
+                                           ;; a definition of a namespace may be named whole where nothing requires it: another file did
+                                           named? (fn [n] (or (contains? w n) (str/includes? t (str n "/"))
+                                                              (loop [i (records/find-bytes n "." 0)]
+                                                                (cond (< i 0) false
+                                                                      (and (contains? w (.slice n 0 i)) (contains? w (.slice n (inc i) (.-length n)))) true
+                                                                      :else (recur (records/find-bytes n "." (inc i)))))))]
+                                       [(:logical u) (mapv :logical (filter (fn [b] (and (not= (:logical b) (:logical u)) (named? (:ns b)))) (pop (vec units))))])))
+                           units)
+"""+f.t[j:]
+f.x('''  [key rd lay rec w {:keys [mapping insts]} rows ovf]''','''  [key rd lay rec w {:keys [mapping insts theirs]} rows ovf]''')
+k=f.t.index('(defn- harvest-write!'); q=f.t.index('(seq ovf) (conj "--overflow=throw")',k); f.t=f.t[:q]+'theirs (conj (str "--theirs=@" theirs))\n                                  '+f.t[q:]
+f.x('''   and takes it out -> proc-wait's map with its :id and :err.''','''   and takes it out -> proc-wait's map with its :id and :err; an answer waited for beside them ({:rid :then}) does its :then.''')
+f.x('''          v (h/value-of m) x (get s id)]
+      (if (get v "eof")''','''          x (get s id) v (if (:then x) nil (h/value-of m))]
+      (if (:then x)
+       (do (swap! open dissoc id) ((:then x)) (recur))
+      (if (get v "eof")''')
+f.x('''(str/join (:said x))))''','''(str/join (:said x))))''')
+f.x(''':rid (h/net-read-request (:err x) 65536 :text)))
+            (recur))))))''',''':rid (h/net-read-request (:err x) 65536 :text)))
+            (recur)))))))''')
+f.x('''  (:require [clojure.string :as str]''','''  (:require [clojure.edn :as edn]
+            [clojure.string :as str]''')
+f.x('(cut/cut n files requires macros size 30000)','(cut/cut n files requires size 30000)')
+f.x('''      :test-one (let [[f res''','''      :session-records (session-records! (:file p))
+      :test-one (let [[f res''')
+a=f.t.index('      (if (:then x)\n'); b=f.t.index('(defn-',a); 
+f.t=f.t[:a]+"""      (cond
+        (:then x) (do (swap! open dissoc id) ((:then x)) (recur))
+        (get v "eof") (do (swap! open dissoc id)
+                          (h/net-close (:err x))
+                          (assoc (h/proc-wait id) :id id :err (str/join (:said x))))
+        :else (do (swap! open assoc id (assoc x :said (conj (:said x) (get v "data")) :rid (h/net-read-request (:err x) 65536 :text)))
+                  (recur))))))
+
+"""+f.t[b:]
+if '"(defmacro"' in f.t: f.x('"(defmacro"','(str "(def" "macro")')
+f.save()

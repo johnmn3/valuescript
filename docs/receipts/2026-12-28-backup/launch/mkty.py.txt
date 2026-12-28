@@ -1,0 +1,37 @@
+# mknm.py <file suffix> <-vs session dir> <out dir>: the same requests, with the names of every namespace the file mentions said first
+import os,re,sys,shutil
+suf,a,d=sys.argv[1:4]
+R='/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/'; U=R+'units/'
+files=[]
+for l in open(R+'plan',encoding='latin1'):
+    if l.startswith('f '):
+        lg='lib'+l.rstrip('\n').split(' ',2)[2].replace('/','%')
+        if os.path.isfile(U+lg+'.deps'): files.append(lg)
+k0=[i for i,l in enumerate(files) if l.endswith(suf)][0]; src=open(R+'src/'+files[k0],encoding='latin1').read()
+NM=re.compile(r"[A-Za-z*+!_?<>=&%$|.'-][A-Za-z0-9*+!_?<>=&%$|.'#-]*$"); evs=[]; tot=0
+for l in files[:k0]:
+    ns={}
+    for x in open(U+l+'.deps','rb').read().decode('latin1').split('\n'):
+        if x.startswith('N\t'):
+            n=x.split('\t')[5].lstrip('\1'); q,_,s=n.partition('/')
+            if q.startswith('va') and re.search(r'(?<![\w.-])'+re.escape(q[2:])+r'(?![\w-])',src): q=q[2:]
+            if s and not s.startswith('__form') and NM.match(s): ns.setdefault(q,{}).setdefault(s,0)
+    for q,v in ns.items():
+        ty=[t[:-8] for t in v if t.endswith('--vs-new')]
+        if ty and any(re.search(r'(?<![\w.-])'+re.escape(z)+r'(?![\w-])',src) for z in {q,q.replace('-','_')}):
+            fs=[]
+            for t in sorted(ty):
+                fs.append(t+'--vs-new')
+                m=re.search(r'arity=(\d+)',open(R+'records/'+q+'/'+t+'--vs-new/record',encoding='latin1').read())
+                if m: fs.append('--vs-new-arity/%s/%d'%(t,int(m.group(1))-64))
+                if t+'--vs-new-ext' in v: fs.append('--vs-record/'+t)
+            evs+=[('(ns %s)'%q).encode(),('(let [c (vs.analyzer-scope/nsc-registered "%s")] %s nil)'%(q,' '.join('(vs.analyzer-scope/nsc-add-def! c "%s")'%f for f in fs))).encode('latin1')]; tot+=len(fs); print('  ',q,fs[:6])
+t=open(a+'.in','rb').read(); p=0; ops=[]
+while p<len(t):
+    e=t.index(b'\n',p); op,k,n=t[p:e].split(b' '); n=int(n); ops.append((op,t[e+1:e+1+n])); p=e+1+n
+i=next(j for j,o in enumerate(ops) if o[0]==b'inst'); ops=[(b'eval',e) for e in evs]+ops[i:]
+os.makedirs(d,exist_ok=True)
+for f in os.listdir(a):
+    if f.endswith('.vsrb') or f.startswith('lib'): os.link(a+'/'+f,d+'/'+f) if not os.path.exists(d+'/'+f) else None
+open(d+'.in','wb').write(b''.join(b'%s %d %d\n'%(o,k+1,len(b))+b for k,(o,b) in enumerate(ops)))
+print(d,len(evs)//2,'namespaces',tot,'names',len(ops),'requests')

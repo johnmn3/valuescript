@@ -1,0 +1,141 @@
+import re,sys,glob,os
+K=sys.argv[1]
+TOK=re.compile(r'\s+|;[^\n]*|,|"(?:\\.|[^"\\])*"|[()\[\]{}]|\\(?:[a-z]+|.)|[^\s()\[\]{}",;]+',re.S)
+def parse(s):
+    st=[[]]; ln=1
+    for m in TOK.finditer(s):
+        t=m.group(0)
+        if t[0] in ' \n\t\r,;': ln+=t.count('\n'); continue
+        if t in '([{': st.append([('L',ln)])
+        elif t in ')]}': x=st.pop(); st[-1].append(x)
+        else: st[-1].append(t)
+        ln+=t.count('\n')
+    return st[0]
+def head(x): return x[1] if isinstance(x,list) and len(x)>1 and isinstance(x[1],str) else None
+def line(x): return x[0][1]
+def walk(x):
+    if isinstance(x,list):
+        yield x
+        for y in x[1:]: yield from walk(y)
+ALLOC=re.compile(r'(?:\w+/)?(alloc_block|alloc_sized|val-alloc-sized|sx_alloc|rt_alloc_manual|alloc_block_owned)$')
+def lit(x):
+    try: return int(x.rstrip('N'),0) if isinstance(x,str) else None
+    except ValueError: return None
+def off(a,X,o=0):  # address expr -> constant offset from X, 'v' variable offset, None other
+    if a==X: return o
+    if isinstance(a,list) and head(a) in('wasm/+',) and len(a)==4:
+        for p,q in((a[2],a[3]),(a[3],a[2])):
+            r=off(p,X,o)
+            if r is not None:
+                k=lit(q); return r+k if k is not None and r!='v' else 'v'
+def mentions(x,X): return x==X or (isinstance(x,list) and any(mentions(y,X) for y in x[1:]))
+W={'wasm/i32-store':4,'wasm/i64-store':8,'wasm/i32-store8':1,'wasm/i32-store16':2,'wasm/f64-store':8}
+
+DEFS=[]
+for f in sorted(glob.glob(K+'/*.vs')):
+    b=os.path.basename(f)
+    if b.startswith(('vs-to-wat','wat-')): continue
+    for t in parse(open(f,encoding='utf8').read()):
+        for x in walk(t):
+            if head(x) in('wasm/defn','wasm/defn-'): DEFS.append((b,x))
+SEED={'alloc_block','alloc_sized','val-alloc-sized','sx_alloc','rt_alloc_manual','alloc_block_owned'}
+class A:
+    s=set(SEED)
+    def match(self,h): return h.split('/')[-1] in self.s if h else None
+ALLOC=A()
+def fresh(d):
+    out=[]
+    for x in walk(d):
+        if head(x)=='wasm/set!' and len(x)==4 and isinstance(x[3],list) and src(x[3]): out.append(x[2])
+        if head(x)=='wasm/let' and isinstance(x[2],list):
+            v=x[2][1:]; i=0
+            while i<len(v):
+                nm=v[i]; i+=1
+                if i<len(v) and v[i]==':-': i+=2
+                if i>=len(v): break
+                e=v[i]; i+=1
+                if isinstance(e,list) and src(e): out.append(nm)
+    return set(out)
+def src(e):  # is the expression's own value a fresh block
+    h=head(e)
+    if ALLOC.match(h): return True
+    if h=='wasm/if': return any(isinstance(y,list) and src(y) for y in e[3:])
+    return h in('wasm/let','wasm/do') and isinstance(e[-1],list) and src(e[-1])
+def tails(x):
+    if not isinstance(x,list): return [x]
+    h=head(x)
+    if h in('wasm/let','wasm/do','wasm/block','wasm/loop','wasm/return','wasm/defn','wasm/defn-'): return tails(x[-1]) if len(x)>2 else []
+    if h=='wasm/if': return [t for y in x[3:] for t in tails(y)]
+    return [x]
+PLAIN=re.compile(r'(tally_\w+|free_\w+|oom\w*|st_note|k_inslab\d*)$')
+def at0(d,X):
+    for x in walk(d):
+        h=head(x)
+        if h and not h.startswith('wasm/') and X in x[2:] and not PLAIN.search(h.split('/')[-1]): return True
+        if h in W and len(x)>=4 and off(x[2],X) is not None: return True
+    for x in walk(d):
+        h=head(x)
+        if h in W and len(x)>=4 and off(x[2],X)==0 and ':offset' not in x: return True
+        if h in('wasm/memory-copy','wasm/memory-fill') and off(x[2],X)==0: return True
+    return False
+while True:
+    n=len(ALLOC.s)
+    for b,d in DEFS:
+        if d[2] in ALLOC.s: continue
+        T=tails(d)+[t for x in walk(d) if head(x)=='wasm/return' and len(x)>2 for t in tails(x[2])]
+        F=fresh(d)
+        if any((isinstance(t,list) and ALLOC.match(head(t))) or (isinstance(t,str) and t in F and not at0(d,t)) for t in T): ALLOC.s.add(d[2])
+    if len(ALLOC.s)==n: break
+print('allocators',len(ALLOC.s),sorted(ALLOC.s-SEED)); sys.stdout.flush()
+rows=[]
+for f in sorted(glob.glob(K+'/*.vs')):
+    b=os.path.basename(f)
+    if b.startswith(('vs-to-wat','wat-')) : continue
+    top=parse(open(f,encoding='utf8').read())
+    for d in (x for t in top for x in walk(t) if head(x) in('wasm/defn','wasm/defn-')):
+        name=d[2]
+        als=[]
+        for x in walk(d):
+            if head(x)=='wasm/set!' and len(x)==4:
+                if isinstance(x[3],list) and src(x[3]): als.append((x[2],line(x)))
+            if head(x)=='wasm/let' and isinstance(x[2],list):
+                v=x[2][1:]; i=0
+                while i<len(v):
+                    nm=v[i]; i+=1
+                    if i<len(v) and v[i]==':-': i+=2
+                    if i>=len(v): break
+                    e=v[i]; i+=1
+                    if isinstance(e,list) and src(e): als.append((nm,line(e)))
+        if not als:
+            if any(head(x) and ALLOC.match(head(x)) for x in walk(d)): rows.append((b,line(d),name,'-','direct',None,[]))
+            continue
+        seen=set()
+        for X,ln in als:
+            if X in seen: continue
+            seen.add(X); w=set(); calls=[]; kind=None
+            for x in walk(d):
+                h=head(x)
+                if h in W and len(x)>=4:
+                    a,val=x[2],x[3]; o=0
+                    for i,t in enumerate(x):
+                        if t==':offset': o=lit(x[i+1]) or 0
+                    r=off(a,X)
+                    if isinstance(r,int):
+                        r+=o; w|=set(range(r,r+W[h]))
+                        if r==0: kind=(h,val if isinstance(val,str) else head(val))
+                    elif r=='v': calls.append('var-store')
+                elif h in('wasm/memory-copy','wasm/memory-fill') and off(x[2],X)is not None:
+                    r=off(x[2],X); n=lit(x[4]) if len(x)>4 else None
+                    if isinstance(r,int): w|=set(range(r,r+(n if n is not None else 1<<12)))
+                elif h and not h.startswith('wasm/') and X in x[2:]: calls.append(h.split('/')[-1])
+            rows.append((b,ln,name,X,'alloc',kind,[o for o in(0,4,8,12) if not set(range(o,o+4))<=w],sorted(set(calls))))
+import pickle; pickle.dump(rows,open('rows.pkl','wb'))
+al=[r for r in rows if r[4]=='alloc']
+st=[r for r in al if r[5]]
+print('functions/blocks',len(rows),'stamped at +0',len(st),'whole head',sum(1 for r in st if not r[6]),'holes',sum(1 for r in st if r[6]),'no store at +0',len(al)-len(st),'direct',len(rows)-len(al))
+def key(v):
+    n=lit(v) if isinstance(v,str) else None
+    if n is None: return str(v)
+    q=(n&0xffffffff).to_bytes(4,'little'); return repr(q.decode()) if all(32<=c<127 for c in q) else str(n)
+for r in st:
+    if r[6]: print('%s:%d %s %s kind %s unwritten %s calls %s'%(r[0],r[1],r[2],r[3],key(r[5][1]),r[6],','.join(r[7])[:80]))

@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; cd $N/sz; O=/home/user/valuescript/src/engine/aot/out
+for p in $*; do for r in A B; do timeout 100 $O/vs-aot --host --dir /::/ $p.$r.wasm > /dev/null 2> $p.$r.err; echo rc=$?; done; paste <(grep '^TM' $p.A.err) <(grep '^TM' $p.B.err); done

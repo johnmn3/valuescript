@@ -1,0 +1,5 @@
+# rk.sh <label> <cut> <which session, by start: 1 first, 2.. others> <signal> <after s>: rc.sh with one of its sessions killed midway
+cd /dev/shm/rx/rep; bash rc.sh $1 $2 & r=$!
+while :; do j=$(pgrep -f "runcut.clj .*w-$1 " | xargs -r ps -o pid=,comm= -p | awk '$2=="java"{print $1}' | head -1); [ -n "$j" ] && [ "$(pgrep -P $j | wc -l)" -ge 2 ] && break; kill -0 $r 2>/dev/null || exit 1; sleep 0.2; done
+sleep $5; p=$(pgrep -P $j | sort -n | sed -n ${3}p); echo "kill -$4 $p ($(ps -o comm= -p $p)) after $5 s"; kill -$4 $p; wait $r
+echo "sessions left: $(pgrep -P $j 2>/dev/null | wc -l) $(pgrep -fc vs-embed-native)"

@@ -1,0 +1,30 @@
+# hyb.py: program_runtime-e4.wat with THE INLINED CLOSURE's functions as emitted from the final source (g2x/b5em, ilscope.py without the trace)
+import re
+def fns(t):
+    ps=[(m.start(),m[1]) for m in re.finditer(r'\(func (\$[^\s()]+) ',t) if not t[:m.start()].endswith('" ')]
+    r={}
+    for s,n in ps:
+        d=0;i=s;q=False
+        while True:
+            c=t[i]
+            if q:
+                if c=='\\': i+=1
+                elif c=='"': q=False
+            elif c=='"': q=True
+            elif c=='(' : d+=1
+            elif c==')':
+                d-=1
+                if d==0: break
+            i+=1
+        r[n]=(s,i+1)
+    return r
+import sys
+A=open('program_runtime-e4.wat',encoding='utf8').read(); B=open('/dev/shm/g2x/b5em/program_runtime.wat',encoding='utf8').read(); T=open('program_runtime-t1.wat',encoding='utf8').read()
+a,b,t=fns(A),fns(B),fns(T); ch=['$il_call','$il_subwalk','$il_lfn','$il_lfscan','$il_walk','$il_root']; nw=['$il_lfcell','$il_lfbind']
+g=lambda t,r,n: t[r[n][0]:r[n][1]]
+for n in ['$il_subwalk','$il_lfn','$il_lfscan','$il_walk','$il_lfcell','$il_lfbind']: print(n,'same as in byformt:',g(B,b,n)==g(T,t,n))
+print('new callees all in e4:',[c for n in ch+nw for c in set(re.findall(r'\(call (\$\S+?)[\s)]',g(B,b,n))) if c not in a and c not in nw and '(func '+c+' ' not in A and c+' ' not in A])
+o=A
+for n in sorted(ch,key=lambda n:-a[n][0]):
+    s,e=a[n]; o=o[:s]+g(B,b,n)+(''.join('\n  '+g(B,b,m) for m in nw) if n=='$il_lfn' else '')+o[e:]
+open('program_runtime-il.wat','w',encoding='utf8').write(o)

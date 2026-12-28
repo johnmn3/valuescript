@@ -1,0 +1,40 @@
+# man.py <record store> <out>: a load list of the small program's records in the order of its files' forms
+import os,re,sys
+R=sys.argv[1]+'/records'; out=[]
+src={'lib.tools':'lib/tools.vs','main':'main.vs'}
+def forms(t):
+    r=[];d=0;s=None;i=0;q=False
+    while i<len(t):
+        c=t[i]
+        if q:
+            if c=='\\': i+=1
+            elif c=='"': q=False
+        elif c=='"': q=True
+        elif c in '([{':
+            if d==0: s=i
+            d+=1
+        elif c in ')]}':
+            d-=1
+            if d==0: r.append(t[s:i+1])
+        i+=1
+    return r
+for ns,f in src.items():
+    fs=forms(open(f).read()); recs={}
+    for n in sorted(os.listdir(f'{R}/{ns}')):
+        ls=open(f'{R}/{ns}/{n}/record',encoding='latin1').read().split('\n')
+        nm=[l[5:] for l in ls if l.startswith('name ')][0].split('/',1)[1]
+        mods=[l.split(' ') for l in ls if l.startswith('module ')]
+        m=re.match(r'__form(\d+)$',nm)
+        if m: pos=int(m[1])
+        else: pos=next(i for i,x in enumerate(fs) if re.match(r'\(def\w*\s+'+re.escape(nm)+r'[\s\[]',x) or ('defn '+nm+' ') in x)
+        recs.setdefault(pos,[]).append((0 if not m else 1,nm,n,mods))
+    for pos in range(len(fs)):
+        if pos not in recs: print('no record for',ns,pos,fs[pos][:60])
+        for _,nm,n,mods in sorted(recs.get(pos,[])):
+            for w in mods:
+                kv=dict(x.split('=',1) for x in w[5:] if '=' in x)
+                p=f'{R}/{ns}/{n}/{w[2]}'
+                if kv['kind']=='1': out.append(f"{p} fn {ns}/{nm} {int(kv['arity'])|(65536 if kv.get('rest')=='1' else 0)}")
+                else: out.append(f'{p} form {ns}/{nm}')
+            print(ns,pos,nm,[w[1]+':'+' '.join(w[5:]) for w in mods])
+open(sys.argv[2],'w').write('\n'.join(out)+'\n'); print(len(out),'modules')

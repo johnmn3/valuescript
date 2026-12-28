@@ -1,0 +1,3 @@
+# one.sh <core> <file>: today's tree, output and error text kept
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; export TMPDIR=$N/tmp VS_PROMOTE=1000000000; [ $1 = vs ] && export VS_CORE=vs || unset VS_CORE; cd /home/user/valuescript; b=$N/tr/$1.$(basename $2 .vs); s=$(date +%s)
+bash /tmp/claude-0/s/034846819771/scratchpad/num/watch.sh $$ $b.watch & w=$!; timeout 285 /home/user/valuescript/bin/vs run $2 > $b.out 2> $b.err; rc=$?; kill $w; echo "TRACE $1 $(basename $2) rc=$rc $(($(date +%s)-s)) s"; grep -A8 -E '^FAIL|^ERROR|expected|actual|passed' $b.out | cut -c1-300 | head -30; grep TOP $b.out | tail -2; grep -v '^ *$' $b.err | head -30 | cut -c1-300

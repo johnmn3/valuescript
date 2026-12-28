@@ -1,0 +1,2 @@
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/../la/s3/rr/rr.sh tr 1 /tmp/claude-0/s/034846819771/scratchpad/g2x/tr "" tr.clj > /tmp/claude-0/s/034846819771/scratchpad/g2x/tr/def.txt 2>&1; tail -3 /tmp/claude-0/s/034846819771/scratchpad/g2x/tr/def.txt | cut -c1-200
+MREC_FUNCS=/dev/shm/g2x/pr/funcs PRE=/dev/shm/g2x/pr/t2.so bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh tr 1 2>&1 | grep -av 'nothing supp' | cut -c1-200; ls -la /dev/shm/g2x/pr/ev

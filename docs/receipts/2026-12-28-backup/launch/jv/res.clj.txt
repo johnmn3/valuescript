@@ -1,0 +1,15 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/deps.clj")
+(alter-var-root #'plan/changing memoize)
+(def builtin (str/split-lines (rd "/dev/shm/rx/builtin.txt")))
+(def askers (set (mapcat (fn [n] [(str "cohost.core/" n) (str "vs.core/" n)]) ["resolve" "ns-resolve" "find-var" "requiring-resolve" "eval" "load-string" "ns-publics" "ns-map" "ns-interns" "ns-refers" "ns-aliases" "find-ns" "the-ns" "all-ns" "macroexpand" "macroexpand-1" "load-file" "read-string"])))
+(def ix (plan/index (into [["" (str "\n" (rd (str O "units/eve.deps")))]] (map (fn [f] [f (str "\n" (rd (str O "units/" f ".deps")))]) files))))
+(def who (reduce (fn [m d] (reduce (fn [m a] (update m a (fnil conj #{}) (:name d))) m (filter askers (concat (:deps d) (:code d))))) {} (:defs ix)))
+(doseq [[a ns] (sort who)] (println a (count ns) (take 12 (sort ns))))
+(let [cnt (atom {})]
+  (doseq [n (range (count files)) :let [l (nth files n) txt (rd (str R "/src/" l)) used (plan/names-in ix txt)
+                                        ms (filter (fn [m] (some (fn [d] (and (<= (:part d) n) (str/includes? (:flags d) "m"))) (#'plan/defs-of ix m))) (mapcat (fn [u] (#'plan/stands ix u)) used))]]
+    (doseq [m (distinct ms)] (swap! cnt update m (fnil inc 0))))
+  (println "macros used by the files" (count @cnt))
+  (doseq [[m c] (sort-by (comp - val) @cnt)
+          :let [r (:run (plan/reach ix [m] [m] builtin (constantly false))) hit (set (mapcat (fn [n] (keep (fn [d] (when-let [a (some askers (concat (:deps d) (:code d)))] [(:name d) a])) (#'plan/defs-of ix n))) r))]]
+    (println m "files" c "reach" (count r) "askers" (count hit) (take 6 (sort hit)))))

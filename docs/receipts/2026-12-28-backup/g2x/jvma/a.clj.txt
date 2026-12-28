@@ -1,0 +1,25 @@
+(ns a
+  (:require
+            [crypto.random :as random]
+            [ring.middleware.multipart-params :as mp]
+            [ring.middleware.multipart-params.byte-array :as store]
+            [ring.util.codec :as codec])
+  (:import [java.io ByteArrayInputStream]))
+
+(defn line [k f] (println k (try (pr-str (f)) (catch Throwable e (str "THROWN " (class e) " " (ex-message e))))))
+
+(def body (str "--XX\r\nContent-Disposition: form-data; name=\"n\"\r\n\r\nsean\r\n"
+               "--XX\r\nContent-Disposition: form-data; name=\"f\"; filename=\"a.txt\"\r\nContent-Type: text/plain\r\n\r\nhello\r\n--XX--\r\n"))
+
+(line "url-encode" (fn [] (codec/url-encode "a b/é")))
+(line "form-decode" (fn [] (codec/form-decode "a=1&b=x+y&a=2")))
+(line "base64" (fn [] (codec/base64-encode (.getBytes "sixteen bytes ok" "UTF-8"))))
+(line "random hex" (fn [] (count (random/hex 16))))
+(line "random base64" (fn [] (count (random/base64 15))))
+(line "random base32" (fn [] (count (random/base32 10))))
+(line "no multipart" (fn [] (:multipart-params (mp/multipart-params-request {:headers {"content-type" "text/plain"}}))))
+(line "upload"
+      (fn [] (-> (mp/multipart-params-request {:headers {"content-type" "multipart/form-data; boundary=XX" "content-length" (str (count body))}
+                                               :body (ByteArrayInputStream. (.getBytes body "UTF-8"))}
+                                              {:store (store/byte-array-store)})
+                 :multipart-params (update "f" (fn [m] (update m :bytes (fn [b] (String. b "UTF-8"))))))))

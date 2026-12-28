@@ -1,0 +1,50 @@
+# The first launch on several sessions (design, 2026-12-27 11:40 AM ET; nothing written in source, nothing built)
+
+Measured = from D2 (m/log/F8-D2.proc, m/pf/D2.tree) and the reach-only sessions (slices.rx, 89 files and 40 of VS; split.py).
+Calculated = par/sim3.py, sim4.py, sim5.py. Load times of 6 files (main, user, response, parser, tags, um_run) are by code size.
+
+## The number that decides
+| shape, 96 files without VS's 48 | session + writing, ideal | with cores shared (x1.25) |
+| today (measured, all 144 files) | | 384 |
+| a session a file, 4 at once, reach only | 329 | 421 |
+| a session a group of files, ended by dump, 4 at once (no image change) | 177 | 221 |
+| ONE kept session, writers beside it | 147 | 183 |
+| TWO kept sessions, writers beside | 103 | 128 |
+| three | 94 | 117 |
+x1.25 is an assumption, not a measurement.
+Why a session a file fails (measured, 89 files): 750 s in all = installs 505 + facts 146 + the files themselves 90 + dump 9.
+The installs are mostly VS's own core: 13,488 records cost 9 to 15 s in each session that runs a library macro.
+Limits not in the table: planning per file by plan/reach + needs takes 0.25 s (median) on the JVM; the writer is 22 times
+slower on VS than there, so about 6 s a file if that holds here. Hence: install whole files, no reach, in a first launch.
+
+## Objects, D2: 53 s wall = 142 s of processor time (cc1 114, java 25).
+
+## Shape
+- run.vs starts W workers (host/proc-spawn; the pattern stands at build.vs run-windows). A worker is the front itself under an
+  internal verb: one VS program that holds one session open (host/proc-open) and writes that session's records.
+- Nobody hands out files. The parent writes job-<i> a file (its text, what it requires). A worker takes the next one whose
+  required files are written, by renaming job-<i>; rename succeeds for one only. Written = done-<i> stands. None ready: timer-wait.
+- A worker installs whole files (every definition, every fact) of what a file requires and it does not hold yet. No reach.
+- While the session compiles the next file the worker writes the last one's records, into a folder of its own; the parent
+  moves them into the tree in load order, stamps once.
+- W = 2 below 8 GB free, else 3. The first error in load order is the one shown. Workers end with the launch.
+
+## What must be per file
+root numbers: yes (padding, front9) | template store il_ukey: by name; only a name defined in two files depends on the order
+closure names: NO today (self-slot counter of the process), cidn/cid_self in byform5 | walk flags left by a trip: byform5 |
+:refer :all order: byform5 | a closure two files share: its record says the file written first -> the parent decides by load order |
+files that look at everything loaded (tools.macro, auto_flatten_seq, reduction, gll, repeat, instaparse.core, selmer.util):
+wait for every file before them (in the numbers) | type rows (F): solved over the whole session at dump: UNKNOWN per file
+
+## Changes, tests first
+0 by hand, no source: two kept sessions on byform4, files in the order of sim5, dump at the end, records against the first launch
+1 test/vs/first_launch_workers_test.vs: the taking of jobs (order, two takers, a file that never comes, a failed worker); records
+  tree of a small program with six files: one worker = two workers, byte for byte; an error in two files: the first is shown
+2 test/vs/session_part_test.vs: `part` after each file = `dump` at the end, record for record
+3 boot.vs: request `part` (ses_wrec over the records since the last one, with the A and F rows). session.vs: the request, its rows
+4 records.vs: reads a part's stream; writes into a folder of its own; the parent's move
+5 plan.vs: what a file requires; a file's whole bundle and facts, made once when it is written. run.vs: the workers, the verb
+6 library_store.vs: a second, read-only shelf in the pack; build.vs / vs-build.vs: made when the pack is
+7 run.vs + vs-aot --records: a file's objects when its records are written
+
+See STATE.md, 2026-12-27 1:46 PM ET: items 1-4 are commits on branch nf.

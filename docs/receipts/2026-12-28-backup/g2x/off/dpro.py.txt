@@ -1,0 +1,34 @@
+# generate door.h: addresses of hooked and called functions; for hooked, bytes covering the first 5
+import subprocess,re
+M='/root/.cache/vs/aot/be1ee92c08c30e91938e0a6fb3827fdcb0fe954ac7df97e6ef58c7ab61c44719/linux-x86_64.174fde3f/module.so'
+def un(n): return re.sub(r'_([0-9a-f]{2})',lambda m:chr(int(m[1],16)),n[2:])
+ad={}
+for l in open('/dev/shm/g2x/pr/nm'):
+    p=l.split()
+    if len(p)==3 and p[1] in 'tT':
+        s=p[2]; n=un(s.split('.')[0]) if s[:2]=='F_' else s
+        if '.' not in s: ad[n]=int(p[0],16)
+HK=dict(swap2='cohost.core/swap!',swap3='cohost.core/swap!~8',swap4='cohost.core/swap!~17',assoc='cohost.core/assoc',deref='cohost.core/deref',deref1='cohost.core/deref~5',reset='cohost.core/reset!',peek='cohost.core/peek',peek1='cohost.core/peek~5',pop='cohost.core/pop',pop1='cohost.core/pop~5',contains='cohost.core/contains?',get='cohost.core/get',get1='cohost.core/get~5',atom='cohost.core/atom',atom1='cohost.core/atom~5',applyv='vs.core/prog--apply--2~1')
+CL=dict(vswap2='vs.core/prog--swap!--2',vswap3='vs.core/prog--swap!--3',vswap4='vs.core/prog--swap!--4',vassoc='vs.core/prog--assoc--3~1',vderef='vs.core/deref~1',vreset='vs.core/prog--reset!--2~1',vpeek='vs.core/prog--peek--1~1',vpop='vs.core/prog--pop--1',vcontains='vs.core/prog--contains?--2~1',vget='vs.core/prog--get--2~1',vatom='vs.core/prog--atom--1')
+KN=dict(atomp=3282,mapp=3823,passoc=3635,seqkind=3820,tkind=4996,apeek=3312,kderef=3285,box_bool=3321,pak_new=2126,vfnp=3694,afn_pick=3700,clo_core=3708,afnp=3710,varp=3716,seqn=3821,seqat=3822,clo_is=5365,clo_invoke1=5370)
+print('//',[k for k in list(HK.values())+list(CL.values()) if k not in ad])
+import json
+def find(k):
+    for s in (f'U_{k}',):
+        if s in ad: return ad[s]
+    return None
+exec(open('ty.py').read().split("p=8; TY")[0].replace("/s/","/s/"))
+for n,k in KN.items():
+    a=find(k)
+    if a is None: a=ad.get(CN[k])
+    print('#define K_%s 0x%xUL'%(n,a) if a else '//none %s %s'%(n,CN[k]))
+for n,k in CL.items(): print('#define K_%s 0x%xUL'%(n,ad[k]))
+print('#define HOOKS \\')
+for n,k in HK.items():
+    a=ad[k]; o=subprocess.run(['objdump','-d','--no-show-raw-insn',f'--start-address={a}',f'--stop-address={a+64}',M],capture_output=True,text=True).stdout
+    ins=re.findall(r'^\s*([0-9a-f]+):\s+(.*)$',o,re.M)
+    for i,(x,op) in enumerate(ins):
+        if int(x,16)-a>=5: t=int(x,16)-a; break
+    bad=[op for x,op in ins[:i] if 'rip' in op or op[0]=='j' or 'call' in op]
+    print(' X(%s,0x%xUL,%d) /* %s %s */ \\'%(n,a,t,'; '.join(op.strip() for _,op in ins[:i]),'BAD'+str(bad) if bad else ''))
+print()

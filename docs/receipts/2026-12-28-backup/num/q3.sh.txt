@@ -1,0 +1,12 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; H=/home/user/k6logs/share
+while kill -0 25554 2>/dev/null; do sleep 3; done
+$H bash $N/S/prog.sh ju1 H $N/fr/ju.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh net1 H $N/fr/net.lst >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh ju1 T - >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh net1 T - >> $N/S/p1.log 2>&1
+$H bash $N/S/prog.sh free1 B $N/fr/jx.lst >> $N/S/p1.log 2>&1
+$H bash $N/t.sh A vs l1
+$H bash $N/t.sh B vs l1
+$H bash $N/t.sh B def l3
+$H bash $N/t.sh A def l2
+$H bash $N/t.sh B def l2

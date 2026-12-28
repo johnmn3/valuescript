@@ -1,0 +1,83 @@
+import sys
+W=sys.argv[1]+'/new/'
+def ed(f,rs):
+    t=open(W+f).read()
+    for a,b in rs:
+        assert t.count(a)==1,(f,t.count(a),a[:80]); t=t.replace(a,b)
+    open(W+f,'w').write(t)
+ed('src/engine/sister-c/driver/sister/GenSeat.java',[
+('''    static boolean spelled(String member) {
+        return members == null || members.contains(member);
+    }
+''','''    static final java.util.TreeSet<String> unspelled = new java.util.TreeSet<>();   // the names asked for that the program does not spell
+
+    static boolean spelled(String member) {
+        if (members == null || members.contains(member)) {
+            return true;
+        }
+        unspelled.add(member);
+        return false;
+    }
+'''),
+('''                vsNamespace(k, dir);
+            }
+''','''                vsNamespace(k, dir);
+            }
+            // a program that spells none of these gets this very seat, whatever other names it spells (src/vs/main/seat.vs)
+            Files.write(new File(dir, "vs/seat/unspelled.txt").toPath(), unspelled, StandardCharsets.UTF_8);
+''')])
+ed('src/vs/main/seat.vs',[
+('''<cache>/vs/seat/<key>, the key the classes, the members the program names, the class path and the builder's sources;
+   a program''','''<cache>/vs/seat/<key>/<names>, the key the classes, the class path and the builder's sources: a seat serves every
+   program of its key that spells no member it was built without (kept-seat);
+   a program'''),
+('''(defn- failed-lately? [log]''','''(defn unspelled
+  "the members the seat whose namespaces stand in the folder src was built without, as no file of its program spelled them
+   (GenSeat's list): the only names that make it another seat. nil when it keeps no list"
+  [src]
+  (when-let [t (fs/read-text (str src "/vs/seat/unspelled.txt"))] (set (remove (fn [l] (= l "")) (str/split-lines t)))))
+
+(defn kept-seat
+  "the folder under base of a seat that serves a program spelling members: the one named own, else the first built without
+   none of them; nil for none. MEASURED before: no run; by reading, a seat was keyed by every name after a `.` or a `/` in
+   any file, so an edit that spelled one new name, str/upper-case say, built the seat again"
+  [base own members]
+  (some (fn [n] (let [d (str base "/" n)]
+                  (when (fs/file? (str d "/seat.wasm"))
+                    (if (= n own) d
+                        (let [without (unspelled (str d "/seat.vs-src"))]
+                          (when (and without (not-any? (fn [m] (contains? without m)) members)) d))))))
+        (cons own (sort (remove (fn [n] (or (= n own) (str/includes? n "."))) (or (fs/list-names base) []))))))
+
+(defn- failed-lately? [log]'''),
+('''(str "vs-seat 1\\n"''','''(str "vs-seat 2\\n"'''),
+('''                                      (str/join " " (sort (:members w))) "\\n" (str/join "\\n" cp) "\\n"
+''','''                                      (str/join "\\n" cp) "\\n"
+'''),
+('''            d (str (b/cache-home ctx) "/vs/seat/" key)
+''','''            base (str (b/cache-home ctx) "/vs/seat/" key)
+            own (.slice (ses/sha (str/join " " (sort (:members w)))) 0 16)
+            log (str base ".log")
+            d (or (kept-seat base own (:members w)) (str base "/" own))
+'''),
+('''          (failed-lately? (str d ".log"))''','''          (failed-lately? log)'''),
+('''(str/split-lines (or (fs/read-text (str d ".log")) "")))''','''(str/split-lines (or (fs/read-text log) "")))'''),
+('''"\\n(" d ".log: tried again''','''"\\n(" log ": tried again'''),
+('''(if-let [why (build! ctx w cp d)]''','''(if-let [why (build! ctx w cp d log)]'''),
+('''  "the seat of `w` built into `d` (its folder made whole, then renamed into place) -> nil, or why it could not be"
+  [ctx w cp d]''','''  "the seat of `w` built into `d` (its folder made whole, then renamed into place) -> nil, or why it could not be, all of
+   it in the file log"
+  [ctx w cp d log]'''),
+('''                            (str "its builder exited " (:exit r)))
+                  log (str d ".log")]''','''                            (str "its builder exited " (:exit r)))]''') if False else ('''(str "its builder exited " (:exit r)))
+                  log (str d ".log")]''','''(str "its builder exited " (:exit r)))]'''),
+])
+ed('src/vs/main/plan.vs',[
+('''this does not cover. members?: the program runs with a seat, which is of the member names its files spell"''','''this does not cover. java: the program's own folders of Java namespaces, the first its seat's when it runs with one,
+   which is another seat's when a file spells a member it was built without"'''),
+('''[ctx path text members?]''','''[ctx path text java]'''),
+('''     (when members? (seat/members-in text))]))''','''     (when java
+       (let [without (seat/unspelled (first (fs/colon-fields java)))]
+         (filterv (fn [m] (or (nil? without) (contains? without m))) (seat/members-in text))))]))'''),
+])
+t=open(W+'src/vs/main/run.vs').read(); assert t.count('(some? (:java pl))')==2; open(W+'src/vs/main/run.vs','w').write(t.replace('(some? (:java pl))','(:java pl)'))

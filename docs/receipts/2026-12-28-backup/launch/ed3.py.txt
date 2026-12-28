@@ -1,0 +1,68 @@
+L=lambda t:t.encode('utf8').decode('latin1')
+def edit(p,reps):
+    s=open(p,encoding='latin1').read()
+    for a,b in reps:
+        a=L(a);b=L(b); assert s.count(a)==1,(p,s.count(a),a[:90]); s=s.replace(a,b)
+    open(p,'w',encoding='latin1').write(s)
+edit('src/vs/toolchain/records.vs',[
+('''    (doseq [src (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))]
+''','''    (doseq [src srcs]
+'''),
+('''    (doseq [src (keys @made)]
+''','''    (doseq [src srcs]
+'''),
+('''        ranges (req-ranges rows)
+        made (atom {})''','''        ranges (req-ranges rows)
+        srcs (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))
+        made (atom {})'''),
+('''   form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. ''','''   form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. A write that would lose a record of a form
+   that did not change writes nothing: a line `RECORDS-LOST <source> <name>` each (lost-names), and 3. ''')])
+edit('src/vs/main/plan.vs',[
+('''(defn drop! "no plan any more: said before the records change" [rd] (fs/unlink (str rd "/plan")))
+''','''(defn drop! "no plan any more: said before the records change" [rd] (fs/unlink (str rd "/plan")))
+(defn aside! "drop!, for a change that may not come about: back! has the plan again" [rd]
+  (fs/unlink (str rd "/plan.aside"))
+  (when (fs/file? (str rd "/plan")) (fs/rename (str rd "/plan") (str rd "/plan.aside"))))
+(defn back! [rd] (when (fs/file? (str rd "/plan.aside")) (fs/rename (str rd "/plan.aside") (str rd "/plan"))))
+''')])
+edit('src/vs/main/run.vs',[
+('''              (plan/drop! rd)
+              (let [report (with-out-str (records/write''','''              (plan/aside! rd)
+              (let [report (with-out-str (records/write'''),
+('''                    lost (lost-lines report)
+''','''                    lost (lost-lines report)
+                    gone (filterv (fn [l] (str/starts-with? l "RECORDS-LOST ")) (str/split-lines report))
+'''),
+('''                (lines-of-files (str rd "/empty") loaded none)
+                (if (seq lost)
+                  (do (fs/write-file (str rd "/harvest.unplaced") (str (str/join "\\n" lost) "\\n"))
+                      (b/err! ctx (str (str/join "\\n" lost) "\\n")))
+                  (fs/unlink (str rd "/harvest.unplaced"))))
+              (if stamp! (stamp! (made-names rd)) (with-out-str (records/stamps lay rec)))
+              (fs/unlink (str rd "/harvest.refused"))
+              (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
+                       (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
+                       (fs/rename w dumped))
+                dumped
+                true))))
+''','''               (if (seq gone)
+                ;; the records stand as they were, and the launch says which would have gone
+                (do (plan/back! rd)
+                    (fs/write-file (str rd "/harvest.refused") (str (str/join "\\n" gone) "\\n"))
+                    (b/err! ctx (str (str/join "\\n" gone) "\\n"))
+                    false)
+                (do
+                 (lines-of-files (str rd "/empty") loaded none)
+                 (if (seq lost)
+                   (do (fs/write-file (str rd "/harvest.unplaced") (str (str/join "\\n" lost) "\\n"))
+                       (b/err! ctx (str (str/join "\\n" lost) "\\n")))
+                   (fs/unlink (str rd "/harvest.unplaced")))
+                 (fs/unlink (str rd "/plan.aside"))
+                 (if stamp! (stamp! (made-names rd)) (with-out-str (records/stamps lay rec)))
+                 (fs/unlink (str rd "/harvest.refused"))
+                 (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
+                          (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
+                          (fs/rename w dumped))
+                   dumped
+                   true)))))))
+''')])

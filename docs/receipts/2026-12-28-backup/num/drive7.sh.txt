@@ -1,0 +1,5 @@
+# drive7.sh <minutes waited>: only what decides the first group (order.n: names program, modules per form, converted against unconverted)
+N=/tmp/claude-0/s/034846819771/scratchpad/num; w=${1:-0}; b=$(date +%s); touch $N/drive7.mark; r=0
+left() { for n in $(cat $N/S/order.n); do [ -e $N/S/done/$n ] || echo $n; done | wc -l; }
+while [ $(($(date +%s)-b)) -lt 7000 ] && [ $r -lt 14 ] && [ $(left) -gt 0 ]; do r=$((r+1)); SINCE=$w PRIO=3 /home/user/k6logs/share bash $N/S/hold2.sh; w=0; echo "$(date +%T) left $(left)"; done
+for n in $(cat $N/S/order.n); do [ $N/S/done/$n -nt $N/drive7.mark ] && echo "## $n $(sed -n ${n}p $N/S/items)" && head -40 $N/S/done/$n | cut -c1-260; done; true

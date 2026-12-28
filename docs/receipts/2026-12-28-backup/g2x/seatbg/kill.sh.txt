@@ -1,0 +1,10 @@
+#!/bin/bash
+# kill.sh <tree with the new front> <home>: a first launch whose TeaVM JVM is killed, then two more launches of the same program. Needs the lock, ram >= 5000.
+# expected: 1: says the classes were not compiled, starts, the use of Base32 is an error, no run-launch file; 2: builds the seat again, prints the text; 3: no build line, the same text
+T=$1; H=$2; [ -e $H ] && { echo "$H exists"; exit 1; }; mkdir -p $H/p $H/home
+CP=/home/user/um-deps/roots/commons-codec-1.15
+printf '(ns k (:import [org.apache.commons.codec.binary Base32]))\n(println "started")\n(println (String. (.decode (Base32.) "NBSWY3DP")))\n' > $H/p/k.vs
+run() { cd $H/p; env -i HOME=$H/home PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CLJ_ROOTS=$CP timeout 600 $T/bin/vs run k.vs > $H/$1.out 2> $H/$1.err; echo "launch $1 exit $?; out: $(tr '\n' '|' < $H/$1.out)"; grep "Java classes" $H/$1.err | cut -c1-300; echo "kept launches: $(ls $H/home/.cache/vs/run-launch 2>/dev/null | wc -l), plans: $(find $H/home/.cache/vs/run-records -name plan 2>/dev/null | wc -l), seats with a module: $(ls -d $H/home/.cache/vs/seat/*/*/seat.wasm 2>/dev/null | wc -l) of $(ls -d $H/home/.cache/vs/seat/*/*/ 2>/dev/null | wc -l)"; }
+run 1 & r=$!
+while kill -0 $r 2>/dev/null; do for p in $(pgrep -x java); do tr '\0' ' ' < /proc/$p/environ 2>/dev/null | grep -q "HOME=$H/home" && tr '\0' ' ' < /proc/$p/cmdline | grep -q " sister.Build" && { sleep 1; kill -9 $p; echo "TeaVM's JVM killed"; break 2; }; done; sleep 0.1; done; wait $r
+run 2; run 3

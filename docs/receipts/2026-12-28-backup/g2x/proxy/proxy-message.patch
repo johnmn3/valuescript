@@ -1,0 +1,24 @@
+diff -ru old/src/vs/cohost/sister.vs new/src/vs/cohost/sister.vs
+--- old/src/vs/cohost/sister.vs	2026-12-28 03:11:06.845981099 +0000
++++ new/src/vs/cohost/sister.vs	2026-12-28 03:11:06.862781672 +0000
+@@ -243,7 +243,18 @@
+ (defn construct "`(C. args…)` of a served class" [cls args] (call! ["N" cls] args))
+ (defn invoke-static "`(C/m args…)` of a served class" [cls m args] (call! ["S" cls m] args))
+ (defn static-field "`C/FIELD` of a served class" [cls f] (call! ["G" cls f] []))
+-(defn invoke "`(.m obj args…)` of a seat object" [obj m args] (call! ["M" (str "h" (:vs-sister obj)) m] args))
++(defn- not-of-java
++  "what a method of a served class is told of `obj`, which Java did not make: (proxy [C] …) is a reify of C's name, with the
++   methods it writes and none of C's"
++  [obj m]
++  (let [c (i/class-name-of obj)]
++    (i/throwable "java.lang.UnsupportedOperationException"
++                 (str "." m " is a method of the Java class " (str/join ", " (or (seq (:interfaces (i/class-info c))) ["the proxy names"]))
++                      ", and " c " is a proxy (or reify) of it made in VS: VS does not make subclasses of Java classes yet, so it"
++                      " has only the methods it writes itself"))))
++(defn invoke "`(.m obj args…)` of a seat object" [obj m args]
++  (when-not (:vs-sister obj) (throw (not-of-java obj m)))
++  (call! ["M" (str "h" (:vs-sister obj)) m] args))
+ 
+ ;; ── an object of the seat's as Clojure's seq reads it ────────────────────────────────
+ 
+Only in new/test/vs: seat_proxy_test.vs

@@ -1,0 +1,2 @@
+# bg.sh <label>: hv.sh under the lock, its log hv-<label>.log, ends BG-END
+flock -w 7000 /home/user/k6logs/heavy.lock bash /dev/shm/rx/wv/hv.sh $1 > /dev/shm/rx/wv/hv-$1.log 2>&1; echo BG-END >> /dev/shm/rx/wv/hv-$1.log

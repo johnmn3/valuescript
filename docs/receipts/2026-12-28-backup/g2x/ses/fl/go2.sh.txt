@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/fl
+for x in "edit2 edit.in exec lazy" "be be.in exec lazy"; do echo "=== $x"; bash sess.sh $x; done; python3 -I names.py base edit2 | cut -c1-200; for l in base edit2; do echo "$l: $(grep -ao 'vs.macros/expand-auto-thread-first\|vs.macros/thread-first-core' out/$l/rows | tr '\n' ' ')"; done

@@ -1,0 +1,36 @@
+B='/dev/shm/g2x/me/lib/b/src/vs/'
+def ed(p,rs):
+    s=open(B+p,encoding='utf-8').read()
+    for a,b in rs: assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
+    open(B+p,'w',encoding='utf-8').write(s)
+ed('toolchain/session.vs',[("""(defn- stamp-parts
+""","""(defn- with-rest-arms
+  "a program's collected records with the rest arm of each function of several arities. `(defn f ([] …) ([a & r] …))` is two
+   records: f, and its rest arm `\\\\x01vaf` under a namespace of that spelling, with no stamps of its own; the arm is f's code, so it
+   carries f's. An arm with no f (a macro's: its record is the macro) is none of these. MEASURED before (2026-12-27, clout):
+   instaparse.combinators-source/ord stood fresh without its arm, so an edited launch installed it with the arm unresolved,
+   and clout.core/route-parser, which calls it as it loads, stayed nil: `No matching clause:`"
+  [root namespaces [order infos]]
+  (let [va (str (byte1 1) "va")
+        [names arms] (collect root (map (fn [n] (str va n)) namespaces))]
+    (reduce (fn [[order infos] nm]
+              (if-let [f (get infos (subs nm 3))]
+                [(conj order nm) (assoc infos nm (assoc (get arms nm) :stamps (:stamps f)))]
+                [order infos]))
+            [order infos] names)))
+
+(defn- stamp-parts
+"""),("""  (let [[order infos] (collect root namespaces)
+        builtin?""","""  (let [[order infos] (cond->> (collect root namespaces) own? (with-rest-arms root namespaces))
+        builtin?"""),("""   lifted closure) stands while the form it came from does (its `of ` line). MEASURED""","""   lifted closure) stands while the form it came from does (its `of ` line), and a function's rest arm stands or falls with
+   the function (with-rest-arms). MEASURED""")])
+ed('main/run.vs',[("""(defn- fresh-bundle!
+""","""(defn- closures-of "a record's name -> the lifted closures it names that have a record, over the tree rec" [rec]
+  (let [at (second (records/named-records rec []))]
+    (memoize (fn [n] (if-let [[_ r] (at n)] (filterv at (records/leaf-clos r)) [])))))
+
+(defn- fresh-bundle!
+"""),("""    (let [at (second (records/named-records rec []))
+          all (records/with-closures (vec names) @have (memoize (fn [n] (if-let [[_ r] (at n)] (filterv at (records/leaf-clos r)) []))))
+""","""    (let [all (records/with-closures (vec names) @have (closures-of rec))
+"""),("""(records/bundle lay rec tmp tmp defs {:templates""","""(records/bundle lay rec tmp tmp (records/with-closures defs #{} (closures-of rec)) {:templates""")])

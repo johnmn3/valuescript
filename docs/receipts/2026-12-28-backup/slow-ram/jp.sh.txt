@@ -1,0 +1,2 @@
+cd /dev/shm/g2x/slow; rm -rf jout; mkdir -p jout/o1 jout/o2 jout/o3; r=$(/home/user/k6logs/ram); echo "JVM start $(TZ=America/New_York date '+%-I:%M:%S %p ET') ram $r"; [ $r -ge 3500 ] || { echo SHORT; exit 9; }
+export VSA=/tmp/claude-0/s/034846819771/scratchpad/g2x/slow/tvp/ XMX=2000m LIM=300 VS_RECORDS_TRACE=1; bash /tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/run.sh jp.clj 2>&1 | grep -v "Reflection\|RECORDS-TRACE" | cut -c1-300; echo JP-END

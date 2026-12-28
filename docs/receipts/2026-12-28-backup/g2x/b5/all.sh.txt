@@ -1,0 +1,5 @@
+# all.sh: everything of mine in one hold of the lock: two JVM checks, both ports emitted, the splice without native code
+B=/tmp/claude-0/s/034846819771/scratchpad/g2x/b5; S=/dev/shm/g2x/me/sel; s=$SECONDS; r=$(/home/user/k6logs/ram); echo "ram $r $(TZ=America/New_York date +%T)"; [ $r -ge 4000 ] || exit 1
+[ -n "$NO12" ] || timeout 60 bash $S/jv/n3.sh n12 > $S/n12.log 2>&1; timeout 40 bash $S/jv/n3.sh n13 > $S/n13.log 2>&1; echo "jvm $((SECONDS-s)) s"
+for m in boot program_runtime; do bash $B/emit.sh $m 2>&1 | tee -a $B/emit.log; tail -1 $B/emit.log | grep -q VALID || exit 1; done
+bash $B/build5.sh; echo "all $((SECONDS-s)) s"

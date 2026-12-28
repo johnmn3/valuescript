@@ -1,0 +1,12 @@
+# byform5 + core4: one command, price, checks (nothing starts before the coordinator's go)
+
+Carries: closure names by place, private names by place, assoc's one probe (program_runtime, hamt), memoize, `part` + shared closures (boot), the inlined
+closure by scope (edits/ilscope.py on f9's program_runtime.vs = k/program_runtime.vs).
+
+flock /home/user/k6logs/heavy.lock env NATIVE=1 bash /tmp/claude-0/s/034846819771/scratchpad/g2x/b5/build5.sh
+
+Without NATIVE=1 it only splices and validates. Results in /dev/shm/g2x/b5 (VS_CLI_SESSION_IMAGE=…/byform5.wasm, VS_RUN_CORE=…/core4.wasm).
+It does: splice image and core (inputs emitted and validated before), names/symtab/run beside them, native image, native core.
+
+State 2:07 PM ET: emitted and validated: boot 16 s, program_runtime 121 s (/dev/shm/g2x/b5em), hamt (b5/em). NOT done: the splice without native code (needs 4,000 MB and a gap from a9f8); it says how many functions change, so which image price holds.
+Price: native image 15-42 s for a small change, 792 s in full; native core 420-700 s. Checks: closure-names, private-names, session/part, assoc_one_probe_test, seq_key_test, inlined_closure_scope_test, slices (closure names 0); core: usermanager's six pages, memoize's program, m/cmp 0. Every user's records are stale once.

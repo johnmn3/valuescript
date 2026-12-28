@@ -1,0 +1,116 @@
+--- a/vendor/cohost/src/cohost/memory.cljc
++++ b/vendor/cohost/src/cohost/memory.cljc
+@@ -192,7 +192,12 @@
+    (unit 4): a bare Eve collection or its meta wrapper. Distinct
+    from eve-value? (unit 3's stand-ins); a value is never both."
+   [x]
+-  (if-let [f (:value? @hosting)] (boolean (f x)) false))
++  ;; no hosting, no such value: the first question of every shim
++  ;; dispatch (get, assoc, conj, nth, contains?, find ...)
++  (let [h @hosting]
++    (if (nil? h)
++      false
++      (if-let [f (:value? h)] (boolean (f x)) false))))
+ 
+ (defn eve-kind
+   "The collection kind of an Eve-backed value."
+@@ -417,9 +422,10 @@
+       (try (f) (finally (swap! scope assoc :closed true))))))
+ 
+ (defn transient-value?
+-  "True when x is a layer guarded transient."
++  "True when x is a layer guarded transient: only as-transient of
++   an Eve-backed value makes one, so none without a hosting."
+   [x]
+-  (and (map? x) (= ::transient (:cohost/kind x))))
++  (and (some? @hosting) (map? x) (= ::transient (:cohost/kind x))))
+ 
+ (defn transient-kind
+   "The collection kind of a layer guarded transient
+--- a/vendor/cohost/src/cohost/shim.cljc
++++ b/vendor/cohost/src/cohost/shim.cljc
+@@ -102,9 +102,10 @@
+ ;; throws on the keyword probe: a string-keyed sorted map (cohost.http's
+ ;; headers map) dies with "Cannot compare :cohost/kind to date" on the
+ ;; Node seat, a ClassCastException on the JVM seat. Every shim dispatch
+-;; path asks this, never memory/transient-value? directly.
++;; path asks this, never memory/transient-value? directly. Without a hosting
++;; (memory/as-transient needs one) there is no such value: asked first.
+ (def ^:private transient-value?
+-  (fn [x] (and (not (h-sorted? x)) (memory/transient-value? x))))
++  (fn [x] (and (memory/hosting-registered?) (not (h-sorted? x)) (memory/transient-value? x))))
+ 
+ ;; ---------------------------------------------------------------------------
+ ;; misses
+--- /dev/null
++++ b/test/vs/cohost_memory_hosting_test.vs
+@@ -0,0 +1,69 @@
++;; cohost_memory_hosting_test.vs: cohost's memory seam (vendor/cohost src/cohost/memory.cljc) with and without a hosting. The
++;; shim asks it at every get, assoc, conj, nth, contains? and find whether the collection is a hosted (Eve-backed) value or
++;; such a value's transient. With no hosting there is neither, and the question ends at that. The hosting here is a stand-in
++;; over Clojure's own collections whose operations note their names, so a call that no longer reaches a hosting shows.
++(ns cohost-memory-hosting-test
++  (:require [clojure.test :refer [deftest is testing]]
++            [cohost.memory :as memory]
++            [cohost.shim :as shim]))
++
++(deftype Held [kind root])
++(defn- up [f] (fn [h & args] (->Held (.-kind h) (apply f (.-root h) args))))
++(defn- on [f] (fn [h & args] (apply f (.-root h) args)))
++(def calls (atom []))
++(defn- noted [ops] (into {} (map (fn [[k f]] [k (fn [& args] (swap! calls conj k) (apply f args))]) ops)))
++(def a-hosting
++  {:value? (fn [x] (instance? Held x))
++   :kind (fn [h] (.-kind h))
++   :root-of (fn [h] h)
++   :canonical-form (fn [h] (.-root h))
++   :with-meta (fn [h m] h)
++   :ops (noted {:conj (up conj) :assoc (up assoc) :dissoc (up dissoc) :disj (up disj) :pop (up pop) :peek (on peek)
++                :nth (on nth) :count (on count) :get (on get) :contains (on contains?) :find (on find)})})
++
++(def plain
++  [[(get {:a 1} :a) 1] [(get nil :a) nil] [(get nil :a :d) :d] [(get {:a nil} :a :d) nil] [(get [5 6] 1) 6] [(get "ab" 1) \b]
++   [(get 7 :a) nil] [(get 7 :a :d) :d] [(:a nil) nil] [(:a nil :d) :d] [(assoc nil :a 1) {:a 1}] [(assoc {:a 1} :b 2) {:a 1 :b 2}]
++   [(update {:a 1} :a inc) {:a 2}] [(update nil :a (fnil inc 0)) {:a 1}] [(assoc (sorted-map "b" 1) "a" 2) {"a" 2 "b" 1}]
++   [(contains? {:a nil} :a) true] [(find {:a nil} :a) [:a nil]] [(persistent! (conj! (transient [1]) 2)) [1 2]]])
++
++(deftest without-a-hosting
++  (is (not (memory/hosting-registered?)))
++  (doseq [[got want] plain] (is (= want got)))
++  (is (false? (memory/eve-backed? (->Held :map {:a 1}))) "no hosting: no hosted value")
++  (testing "a map that only looks like the layer's transient is a map"
++    (is (false? (memory/transient-value? {:cohost/kind :cohost.memory/transient})))
++    (is (= {:cohost/kind :cohost.memory/transient :a 1} (assoc {:cohost/kind :cohost.memory/transient} :a 1)))))
++
++(deftest a-registered-hosting-answers
++  (try
++    (memory/register-hosting! a-hosting)
++    (let [m (->Held :map {:a 1}) v (->Held :vector [5 6]) root (fn [h] (.-root h))]
++      (is (true? (memory/eve-backed? m)))
++      (is (false? (memory/eve-backed? {:a 1})))
++      (reset! calls [])
++      (is (= 1 (get m :a)))
++      (is (= :d (get m :b :d)))
++      (is (= {:a 1 :b 2} (root (assoc m :b 2))))
++      (is (= {:a 2} (root (update m :a inc))))
++      (is (= [5 6 7] (root (conj v 7))))
++      (is (= 6 (nth v 1)))
++      (is (true? (contains? m :a)))
++      (is (= [:a 1] (find m :a)))
++      (is (= #{:get :assoc :conj :nth :contains :find} (set (remove #{:count} @calls))) "each reached the hosting's operation")
++      (testing "its transient: conj! and assoc! are the hosting's, not VS's own"
++        (let [t (transient v)]
++          (is (true? (memory/transient-value? t)))
++          (reset! calls [])
++          (is (= [5 6 8] (root (persistent! (conj! t 8)))))
++          (is (= [:conj] (remove #{:count} @calls)))
++          (is (thrown-with-msg? Exception #"after persistent!" (conj! t 9))))
++        (is (= {:a 1 :c 3} (root (persistent! (assoc! (transient m) :c 3)))))
++        (is (= [5 6 1 2] (root (persistent! (reduce conj! (transient v) [1 2]))))))
++      (testing "Clojure's own collections beside it"
++        (is (= {:a 1 :b 2} (assoc {:a 1} :b 2)))
++        (is (= {"a" 2 "b" 1} (assoc (sorted-map "b" 1) "a" 2)))
++        (is (= [1 2] (persistent! (conj! (transient [1]) 2))))
++        (is (nil? (get nil :a)))))
++    (finally (memory/register-hosting! nil)))
++  (is (not (memory/hosting-registered?))))

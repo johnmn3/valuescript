@@ -1,0 +1,45 @@
+;; wr.clj <file suffix> <session dir> …: the session's records written by records/write over a copy of the stored tree, and
+;; every record of the file compared with the stored one
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r] '[clojure.string :as str])
+(def R "/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs") (def W (or (System/getenv "WT") "/dev/shm/g2x/me/par/wt"))
+(defn sh [& a] (let [p (.start (.inheritIO (ProcessBuilder. ^java.util.List (vec a))))] (.waitFor p)))
+(when-not (.isDirectory (java.io.File. (str W "/records"))) (.mkdirs (java.io.File. W)) (sh "cp" "-r" (str R "/records") (str W "/records")))
+(def files (vec (for [l (str/split-lines (rd (str R "/plan"))) :when (str/starts-with? l "f ")] (str "lib" (str/replace (nth (str/split l #" " 3) 2) "/" "%")))))
+(def t0 (atom (System/currentTimeMillis)))
+(defn ms [] (let [n (System/currentTimeMillis) d (- n @t0)] (reset! t0 n) d))
+(defn digs [root names] (into {} (map (fn [n] [n (let [raw (r/read-bytes (str root "/" (r/def-rel n) "/record"))] (when raw (subs (r/record-digest raw) 0 12)))]) names)))
+(defn deps [root names] (into {} (map (fn [n] [n (r/read-bytes (str root "/" (r/def-rel n) "/deps"))]) names)))
+(defn bytes-in [d] (into (sorted-map) (map (fn [^java.io.File f] [(.getName f) (String. (java.nio.file.Files/readAllBytes (.toPath f)) shim/L1)]) (filter (fn [^java.io.File f] (and (.isFile f) (not= "deps" (.getName f)))) (.listFiles (java.io.File. ^String d))))))
+(defn plain
+  "a record and its modules with the closures named by their order and without the modules' digests; stray? without the first launch's stray module as well"
+  [root n stray?]
+  (let [m (bytes-in (str root "/" (r/def-rel n))) rec (get m "record" "")
+        order (into {} (map-indexed (fn [i c] [c (format "clo#%016d" i)]) (distinct (re-seq #"clo-[0-9a-f]{16}" (or rec "")))))
+        sub (fn [t] (str/replace t #"clo-[0-9a-f]{16}" (fn [c] (get order c c))))
+        drop (if stray? (set (map second (re-seq #"(?m)^module \S+ (\S+) sha256:b98a70f7" rec))) #{})
+        rec (if stray? (str/join "\n" (remove (fn [l] (or (str/starts-with? l "leaf meta") (str/starts-with? l "module meta"))) (str/split-lines rec))) rec)]
+    [(str/replace (sub (or rec "")) #"sha256:[0-9a-f]+" "") (sort (map (fn [[_ t]] (sub t)) (filter (fn [[k _]] (and (not= k "record") (not (drop k)))) m)))]))
+(def by-src (group-by second (for [f (file-seq (java.io.File. (str R "/records"))) :when (= "record" (.getName ^java.io.File f))
+                                   :let [t (String. (java.nio.file.Files/readAllBytes (.toPath ^java.io.File f)) shim/L1) [_ n s] (re-find #"(?s)^vs-record 1\nname ([^\n]*)\nsource ([^\n]*)\n" t)] :when n] [n s])))
+(println "stored" (count by-src) "sources" (ms) "ms")
+
+(def P "/dev/shm/g2x/me/par/") (def tot (atom {}))
+(def gone (for [j ["S0" "S2"] m (str/split-lines (rd (str P j ".map"))) :when (not (str/starts-with? m "--")) n (map first (get by-src (second (re-find #"^\d+=(.*):[^:]*$" m))))] n))
+(doseq [n gone] (sh "rm" "-rf" (str W "/records/" (r/def-rel n))))
+(println "taken out of my copy" (count gone) "left" (count (filter (fn [n] (r/read-bytes (str W "/records/" (r/def-rel n) "/record"))) gone)) (ms) "ms")
+(doseq [j ["S0" "S2"]]
+  (let [ls (str/split-lines (rd (str P j ".map"))) maps (remove (fn [l] (str/starts-with? l "--")) ls) insts (filter (fn [l] (str/starts-with? l "--")) ls)
+        _ (sh "cp" (str P j ".out") (str P j "/rows.out"))
+        rep (with-out-str (r/write (str R "/src") (str P j) (str P j ".out") (str W "/records") (vec (concat maps insts ["--minter=2310a2aca52b88aa" (str "--made=" W "/made") "--load"])) nil))]
+    (println j "write" (ms) "ms" (str/join " | " (take 6 (filter (fn [l] (re-find #"RECORDS-|records:|refus|LOST" l)) (str/split-lines rep)))) (if (str/includes? rep "RECORDS-WRITE") "" (str "NO WRITE: " (apply str (take 900 rep)))))
+    (spit (str P j ".rep") rep)
+    (doseq [m maps]
+      (let [src (second (re-find #"^\d+=(.*):[^:]*$" m)) names (map first (get by-src src)) a (digs (str R "/records") names) b (digs (str W "/records") names) da (deps (str R "/records") names) db (deps (str W "/records") names)
+            ds (remove (fn [n] (= (a n) (b n))) names) S (str R "/records") T (str W "/records")
+            k (group-by (fn [n] (cond (nil? (b n)) (if (str/starts-with? n "clo-") "closure names" "MISSING") (= (plain S n false) (plain T n false)) "closure names" (= (plain S n true) (plain T n true)) "stray module"
+                        (and (str/includes? n "/__form") (let [f (fn [D] (let [[r ms] (plain D n true)] [(frequencies r) (mapv frequencies ms)]))] (= (f S) (f T)))) "order of names" :else "DIFFERS")) ds)
+            dd (remove (fn [n] (= (da n) (db n))) names)]
+        (swap! tot (fn [t] (merge-with + t {:records (count names) :equal (- (count names) (count ds)) :deps-differ (count dd)} (update-vals k count))))
+        (when (or (seq dd) (seq (dissoc k "closure names"))) (println j src (count names) (into {} (map (fn [[c ns]] [c (count ns)]) k)) "deps" (count dd) (str/join " " (take 5 (concat (get k "DIFFERS") (get k "MISSING") dd)))))))))
+(println "TOTAL" @tot) (println "CMP-END")

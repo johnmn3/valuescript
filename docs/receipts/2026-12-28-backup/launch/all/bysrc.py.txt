@@ -1,0 +1,18 @@
+import sys,re,os; sys.path.insert(0,'/home/user/valuescript/toolchain'); sys.dont_write_bytecode=True
+import records as R; from collections import Counter
+ES='/root/.cache/vs-hosts/eve-stream/'; T='/home/user/valuescript/records'
+pre=lambda p: R.parse_prec(open(p,'rb').read())[0]; key=lambda r:(r['kind'],r['name'],tuple(r['leaves']),r['modlen'])
+rb=pre(ES+'jp-885cab6360f400554baff076/p.rec'); s=Counter(map(key,pre(ES+'jp-60531deebaf4c5fff1187f90/p.rec'))); at=[]
+for i,r in enumerate(rb):
+    if s[key(r)]>0: s[key(r)]-=1
+    else: at.append(i)
+S=lambda d:open(ES+d+'/srcs').read().split('\n')[:-1]
+a,b=S('jp-60531deebaf4c5fff1187f90'),S('jp-885cab6360f400554baff076'); x=[q for q in b if q not in a]; print('core sources not in the program:',[q for q in a if q not in b],'extra',len(x))
+print('order kept',[q for q in b if q in a]==a)
+n=0; names=Counter()
+for d,_,fs in os.walk(T):
+    if 'record' in fs:
+        t=open(d+'/record',encoding='latin1').read(); src=re.search(r'^source (\S+)',t,re.M)
+        if src and src[1] in x:
+            for m in re.findall(r'^module .*',t,re.M): n+=1; names[(int(re.search('kind=(\d)',m)[1]))]+=1
+print('records of the extra sources',n,names,'| extra by content',len(at),Counter(rb[i]['kind'] for i in at),'left over in core',sum(s.values()))

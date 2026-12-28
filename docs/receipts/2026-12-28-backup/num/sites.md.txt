@@ -1,0 +1,16 @@
+# Names led by 0x01 (rest arms, encoded symbols) in the 57 files of the first group — where they can arrive
+Changed to byte cuts (same answer with the marker, needed with the switch):
+- release.vs record-name (:118), record-key (:128)
+- manifest.vs digests (:440), pair-digest (:455), named-functions (:485, :486), dropdel names (:574, :577)
+- mintplan.vs names of a declare (:520), base-of (:734), py-repr (:109-:121; digits only, but `.indexOf` is a byte place)
+Also by bytes now (2026-12-26, §2.6a's table): `.indexOf` on a name in manifest.vs (:440 :455 :485 :486), `.startsWith nm "clo-"` (:28),
+the first byte in release.vs record-key, the trampoline prefix in callgraph.vs (:136)
+Open until the names program answers what `str` does with the mark in a marked file (sw/names.sh):
+- release.vs record-boot-rows (:220) and boot-rows (:231): a record's name joined into a boot row and a sort key, so used as a name again
+- manifest.vs source-digests (:444): the name leads the line it prints
+- code.vs :80 `str` of an import's module and name; release.vs map keys and `distinct` over record names (:365-:385, :593, :607)
+- manifest.vs :481 `distinct` of namespaces, `contains? retyped` (:577)
+Only byte functions there: stream.vs, symtab.vs, sourcemap.vs rd-name, facts.vs, link_latency_run.vs (session answers, no names)
+caps.vs record-ns (:646) cuts by characters: marked, not in this group; the same fix when it is converted
+
+SETTLED (coordinator, 2026-12-26): release.vs :220/:231 and manifest.vs :444 stay as they are.

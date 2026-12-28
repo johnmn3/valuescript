@@ -1,0 +1,8 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/ask.clj'; s=open(p).read()
+s=s.replace('(println "said" (:names said) "runs" (map (fn [[_ t]] (subs t 0 (min 60 (count t)))) (:runs said)))','(println "said" (:names said) "runs" (count (:runs said)))')
+i=s.index('(let [r ((resolve'); 
+s=s[:i]+'''(doseq [[lab dp us] [["all" deep used] ["no runs" (concat (mapcat (fn [[n f m]] (names f m)) runs) (:names said)) used] ["no deep" [] used] ["no used" deep []] ["nothing" [] []]]]
+      (let [r ((resolve (quote vs.main.plan/reach)) ix us dp [] (fn [d] true) true)] (println lab "reach: run" (count (:run r)) "fact" (count (:fact r)) "clo" (count (:clo r)))))))
+(shutdown-agents)
+'''
+open(p.replace('ask.clj','ask2.clj'),'w').write(s)

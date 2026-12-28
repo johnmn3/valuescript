@@ -1,0 +1,10 @@
+# r9t.sh: the short tests on front9 (inference on, seat off, host C compiler, cache in RAM), each a hold of its own
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front9.wasm RC=t0 VS_SEAT=0; G=/tmp/claude-0/s/034846819771/scratchpad/g2x
+H="flock /home/user/k6logs/heavy.lock"; [ -e /dev/shm/rc-t0/u ] || bash $N/seed9.sh t0
+t(){ l=$1; shift; r=$(/home/user/k6logs/ram); s=$SECONDS; $H timeout ${LIM:-900} bash $N/r.sh $N/ov "$@" > $N/t9.$l.log 2>&1; echo "$l: rc $? $((SECONDS-s)) s ram $r | $(grep -a 'RESULT\|VS-TEST\|FAIL\|failures' $N/t9.$l.log | tail -4 | cut -c1-300 | tr '\n' ' ')"; }
+# the stale copy: front8 beside it
+sc(){ D=/dev/shm/rx/t/sc; rm -rf $D; mkdir -p $D; cp -r /dev/shm/g2x/vb/. $D/; for e in first edited; do [ $e = edited ] && sed -i 's/"first"/"edited"/; s/:is :first/:is :edited/' $D/va/lib.vs; $H timeout 700 bash $N/r.sh $D vs run m.vs > $N/t9.$1.$e.out 2> $N/t9.$1.$e.err; echo "$1 $e: rc $? | $(tail -1 $N/t9.$1.$e.out | cut -c1-250) $(tail -1 $N/t9.$1.$e.err | cut -c1-160)"; done; }
+echo "== $(TZ=America/New_York date '+%-I:%M %p') ET"; sc stale9
+for x in lost_names reach served_select source_scans main; do t $x vs test test/vs/${x}_test.vs; done
+t killed vs run test/hosts/killed-launch/driver.vs
+echo R9T-END

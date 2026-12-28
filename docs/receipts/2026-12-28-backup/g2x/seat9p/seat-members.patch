@@ -1,0 +1,196 @@
+--- a/src/engine/sister-c/driver/sister/GenSeat.java	2026-12-28 02:14:21.375948968 +0000
++++ b/src/engine/sister-c/driver/sister/GenSeat.java	2026-12-28 02:14:21.404081789 +0000
+@@ -211,6 +211,8 @@
+             for (Class<?> k : listed) {
+                 vsNamespace(k, dir);
+             }
++            // a program that spells none of these gets this very seat, whatever other names it spells (src/vs/main/seat.vs)
++            Files.write(new File(dir, "vs/seat/unspelled.txt").toPath(), unspelled, StandardCharsets.UTF_8);
+             System.out.println("GenSeat: " + listed.size() + " VS namespaces -> " + args[2]);
+         }
+     }
+@@ -328,8 +330,14 @@
+         return k.getCanonicalName() != null;
+     }
+ 
++    static final java.util.TreeSet<String> unspelled = new java.util.TreeSet<>();   // the names asked for that the program does not spell
++
+     static boolean spelled(String member) {
+-        return members == null || members.contains(member);
++        if (members == null || members.contains(member)) {
++            return true;
++        }
++        unspelled.add(member);
++        return false;
+     }
+ 
+     // a value of the type crosses as a VS value (SisterSeat.encode), never as an object with members to serve
+--- a/src/vs/main/plan.vs	2026-12-28 02:14:21.374843337 +0000
++++ b/src/vs/main/plan.vs	2026-12-28 02:14:21.404669299 +0000
+@@ -78,8 +78,9 @@
+ (defn facts
+   "what the choice of a program's files reads in the text of one of them beside its namespace forms (their marks cover
+    those: run.vs meanings): two texts of the file at path with the same facts compose the same program. nil when it is of a kind
+-   this does not cover. members?: the program runs with a seat, which is of the member names its files spell"
+-  [ctx path text members?]
++   this does not cover. java: the program's own folders of Java namespaces, the first its seat's when it runs with one,
++   which is another seat's when a file spells a member it was built without"
++  [ctx path text java]
+   (when-not (or (= "cljs" (c/file-dialect ctx path)) (str/includes? text "register-class!"))
+     [(vec (distinct (j/java-scan text)))
+      (vec (distinct (j/made-classes text)))
+@@ -88,7 +89,9 @@
+      (vec (distinct (map second (re-seq #"\((?:clojure\.java\.io|io)/resource\s+\"([^\"\\]+)\"" text))))
+      (when (str/includes? text "js/") (vec (distinct (re-seq #"js/[A-Za-z0-9_.$-]+" text))))
+      (filterv (fn [m] (str/includes? text (str m "/"))) c/default-modules)
+-     (when members? (seat/members-in text))]))
++     (when java
++       (let [without (seat/unspelled (first (fs/colon-fields java)))]
++         (filterv (fn [m] (or (nil? without) (contains? without m))) (seat/members-in text))))]))
+ 
+ ;; ── a file's kept parts ──────────────────────────────────────────────────────────────────────────────────────────────
+ 
+--- a/src/vs/main/run.vs	2026-12-28 02:14:21.374875269 +0000
++++ b/src/vs/main/run.vs	2026-12-28 02:14:21.405496598 +0000
+@@ -713,7 +713,7 @@
+                         (let [w (get was (:logical u)) p (:path u)]
+                           (and (:old u) (:nsf u) (= (:nt u) (:nt w))
+                                (or (= (:heads u) (:heads w)) (not-any? (fn [x] (some (fn [l] (= l (:logical u))) (:all x))) units))
+-                               (let [f (plan/facts ctx p (:text u) (some? (:java pl)))] (and f (= f (plan/facts ctx p (:old u) (some? (:java pl))))))
++                               (let [f (plan/facts ctx p (:text u) (:java pl))] (and f (= f (plan/facts ctx p (:old u) (:java pl)))))
+                                ;; a program that called no macro of its served stream, and calls one now, takes the stream another way
+                                (or (:session pl) (nil? (:use pl)) (not (b/calls-served-macro? (:use pl) (fs/absolute (:pwd ctx0) p)))))))]
+             (when (every? same? (vals edited))
+--- a/src/vs/main/seat.vs	2026-12-28 02:14:21.374819463 +0000
++++ b/src/vs/main/seat.vs	2026-12-28 02:14:41.442284441 +0000
+@@ -6,7 +6,8 @@
+    vs.main.java); the ones no .vs file serves, and a class file on the class path (or, for a java.* / javax.* name, TeaVM's
+    own library) does, are compiled into a seat: src/engine/sister-c/seat-build.vs writes the module and beside it the
+    VS namespace of each class, which the compile then finds as it finds VS's own (VS_JAVA_ROOTS). Kept under
+-   <cache>/vs/seat/<key>, the key the classes, the members the program names, the class path and the builder's sources;
++   <cache>/vs/seat/<key>/<names>, the key the classes, the class path and the builder's sources: a seat serves every
++   program of its key that spells no member it was built without (kept-seat);
+    a program that names no such class asks nothing and is what it was."
+   (:require [clojure.string :as str]
+             [vs.host :as h]
+@@ -133,8 +134,9 @@
+    "seat/SisterSeat.java" "c/vsbridge.h"])
+ 
+ (defn- build!
+-  "the seat of `w` built into `d` (its folder made whole, then renamed into place) -> nil, or why it could not be"
+-  [ctx w cp d]
++  "the seat of `w` built into `d` (its folder made whole, then renamed into place) -> nil, or why it could not be, all of
++   it in the file log"
++  [ctx w cp d log]
+   (let [v (:vsroot ctx)
+         tool (b/vs-tool-src ctx "seat-build" (str v "/src/engine/sister-c/seat-build.vs"))]
+     (if-not tool
+@@ -149,14 +151,31 @@
+               out (or (:out r) "")]
+           (fs/write-file (str t "/build.log") (str out (or (:err r) "")))
+           (if (and (= 0 (:exit r)) (fs/file? (str t "/seat.wasm")))
+-            (do (when-not (fs/rename t d) (fs/rm-rf t)) nil)
++            (do (when-not (fs/rename t d) (fs/rm-rf t)) (fs/unlink log) nil)
+             (let [why (or (some (fn [l] (when (str/starts-with? l "SEAT FAIL ") (subs l 10))) (str/split-lines out))
+-                          (str "its builder exited " (:exit r)))
+-                  log (str d ".log")]
++                          (str "its builder exited " (:exit r)))]
+               (fs/write-file log (str out (or (:err r) "")))
+               (fs/rm-rf t)
+               (str why "\n(" log ")"))))))))
+ 
++(defn unspelled
++  "the members the seat whose namespaces stand in the folder src was built without, as no file of its program spelled them
++   (GenSeat's list): the only names that make it another seat. nil when it keeps no list"
++  [src]
++  (when-let [t (fs/read-text (str src "/vs/seat/unspelled.txt"))] (set (remove (fn [l] (= l "")) (str/split-lines t)))))
++
++(defn kept-seat
++  "the folder under base of a seat that serves a program spelling members: the one named own (built for these
++   very names), else the first whose unspelled list holds none of them; nil for none. Before, a seat was keyed by every
++   name after a `.` or a `/` in any file, so an edit that spelled a new one, str/upper-case say, built the seat again"
++  [base own members]
++  (some (fn [n] (let [d (str base "/" n)]
++                  (when (fs/file? (str d "/seat.wasm"))
++                    (if (= n own) d
++                        (let [without (unspelled (str d "/seat.vs-src"))]
++                          (when (and without (not-any? (fn [m] (contains? without m)) members)) d))))))
++        (cons own (sort (remove (fn [n] (or (= n own) (str/includes? n "."))) (or (fs/list-names base) []))))))
++
+ (defn- failed-lately? [log]
+   (let [m (when (fs/file? log) (fs/mtime log))]
+     (boolean (and m (< (- (System/currentTimeMillis) (/ m 1000000)) 3600000)))))
+@@ -174,12 +193,15 @@
+     (if (empty? (:classes w))
+       ctx
+       (let [sc (str (:vsroot ctx) "/src/engine/sister-c/")
+-            key (.slice (ses/sha (str "vs-seat 1\n"
++            key (.slice (ses/sha (str "vs-seat 2\n"
+                                       (str/join "\n" (map (fn [[x p]] (str x " " (if p (fs/stat-sig p) "jdk"))) (:classes w))) "\n"
+-                                      (str/join " " (sort (:members w))) "\n" (str/join "\n" cp) "\n"
++                                      (str/join "\n" cp) "\n"
+                                       (str/join "\n" (map (fn [f] (b/file-sha ctx (str sc f))) builder-files))))
+                         0 16)
+-            d (str (b/cache-home ctx) "/vs/seat/" key)
++            base (str (b/cache-home ctx) "/vs/seat/" key)
++            own (.slice (ses/sha (str/join " " (sort (:members w)))) 0 16)
++            log (str base ".log")
++            d (or (kept-seat base own (:members w)) (str base "/" own))
+             names (str/join ", " (map first (:classes w)))
+             on (fn [] (assoc-in ctx [:env "VS_JAVA_ROOTS"]
+                                 (str/join ":" (cons (str d "/seat.vs-src") (roots-of ctx "VS_JAVA_ROOTS")))))]
+@@ -189,14 +211,14 @@
+           ;; a build that failed is not begun again for an hour: what it could not fetch it would ask for at every launch.
+           ;; MEASURED before (2026-12-25 8:33 and 8:34 AM ET): each launch of a program asked Maven Central, which was
+           ;; refusing this address, for the same jars again
+-          (failed-lately? (str d ".log"))
++          (failed-lately? log)
+           (do (b/errln! ctx (str "vs: the Java classes this program names were not compiled (" names "), so a use of one is an error: "
+                                  (or (some (fn [l] (when (str/starts-with? l "SEAT FAIL ") (subs l 10)))
+-                                           (str/split-lines (or (fs/read-text (str d ".log")) ""))) "their build failed")
+-                                 "\n(" d ".log: tried again an hour after it, or once that file is removed)"))
++                                           (str/split-lines (or (fs/read-text log) ""))) "their build failed")
++                                 "\n(" log ": tried again an hour after it, or once that file is removed)"))
+               (assoc ctx :seat-failed true))
+           :else
+           (do (b/errln! ctx (str "vs: compiling " (count (:classes w)) " Java classes this program names (once): " names))
+-              (if-let [why (build! ctx w cp d)]
++              (if-let [why (build! ctx w cp d log)]
+                 (do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) (assoc ctx :seat-failed true))
+                 (on))))))))
+--- a/test/vs/seat_wanted_test.vs	2026-12-28 02:15:38.029783758 +0000
++++ b/test/vs/seat_wanted_test.vs	2026-12-28 02:32:50.078762685 +0000
+@@ -4,6 +4,7 @@
+    class files here are empty: wanted asks only whether one is there."
+   (:require [clojure.test :refer [deftest is testing]]
+             [vs.main.fs :as fs]
++            [vs.main.plan :as plan]
+             [vs.main.seat :as seat]))
+ 
+ (def root (or (fs/read-text "build/source-scans-root") ""))
+@@ -52,3 +53,25 @@
+ (deftest a-java-class-beside-a-namespace-stays
+   (user "app/b.clj" "[rt.node Gear TextNode]")
+   (is (= ["rt.node.Gear"] (asked ["lib/rt/node.clj" "app/b.clj"]))))
++
++;; WHICH SEAT SERVES A PROGRAM: a seat keeps the members it was built without; only one of those asks for another
++
++(defn- facts [java text] (plan/facts {:vsroot root :pwd "/" :env {} :memo (atom {})} (str dir "/app/e.clj") text java))
++
++(deftest an-edit-keeps-the-seat-unless-it-lacks-the-member
++  (lay! {"kept/aa/seat.wasm" "x" "kept/aa/seat.vs-src/vs/seat/unspelled.txt" "decode\nencodeAsString\n"})
++  (let [java (str dir "/kept/aa/seat.vs-src:/elsewhere") t (fn [body] (str "(ns app.e)\n(defn f [x] " body ")\n"))]
++    (is (= (facts java (t "x")) (facts java (t "(str/upper-case (str/trim x))"))) "names of the program's own")
++    (is (not= (facts java (t "x")) (facts java (t "(Hex/decode x)"))) "a member the seat lacks")
++    (is (= (facts nil (t "x")) (facts nil (t "(str/trim x)"))) "no seat, no names")
++    (is (not= (facts "/elsewhere" (t "x")) (facts "/elsewhere" (t "(str/trim x)"))) "no list kept: every name counts")))
++
++(deftest the-seat-that-serves
++  (lay! {"kept/bb/seat.wasm" "x" "kept/bb/seat.vs-src/vs/seat/unspelled.txt" "encodeAsString\n"
++         "kept/cc.17/seat.wasm" "x" "kept/cc.17/seat.vs-src/vs/seat/unspelled.txt" ""})
++  (let [base (str dir "/kept") at (fn [own ms] (seat/kept-seat base own ms))]
++    (is (= (str base "/bb") (at "bb" ["encodeAsString"])) "the one built for these names")
++    (is (= (str base "/aa") (at "zz" ["trim" "upper-case"])) "the first that lacks none")
++    (is (= (str base "/bb") (at "zz" ["trim" "decode"])))
++    (is (nil? (at "zz" ["encodeAsString"])) "each lacks it; a folder still being made is none")
++    (is (nil? (seat/kept-seat (str dir "/none") "zz" [])))))

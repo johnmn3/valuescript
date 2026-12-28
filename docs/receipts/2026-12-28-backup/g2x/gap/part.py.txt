@@ -1,0 +1,37 @@
+import sys,re,collections
+sys.argv=['x']
+exec(open('incl.py').read())
+C2={'tally count':'T','tally scope':'T','alloc':'T','mem shim':'T','atom':'T','thread word':'T'}
+SC=('program/leg:r.sc','program/leg:r.cy','program/leg:r.so','tally_scope_close','tally_scope_open','tally_scope_open_mark','tally_keep_set','tally_scope_keep','tally_scope_toss','program/leg:r.ss')
+def cls(s):
+    q=[nm(x) for x in s]; st=set(q); k=kind(s[0])
+    if k=='hash': return 'hash (sha256)'
+    if any(x in st for x in('tl_flush_run',)): return 'free: taking blocks apart'
+    if C2.get(k)=='T' or k in('coll',) :
+        if any('runtime.box' in x or x.startswith('box_') for x in q[:14]): return 'boxing (number/bool block)'
+        for x in q:
+            if x in SC: return 'scope open/close, keep'
+            if x in('alloc_block','alloc_block_owned'): return 'allocation'
+            if x in('eq_raw','program/prog:values-equal','pcmpf'): return 'compare'
+        if k in('coll',): return 'map/vector/field ops'
+        if k=='tally count': return 'hold/drop outside scopes'
+        for x,y in zip(q,s):
+            if kind(y)=='coll': return 'map/vector/field ops'
+        return 'other tally/alloc'
+    if any('runtime.box' in x or x.startswith('box_') for x in q[:6]): return 'boxing (number/bool block)'
+    if k in('compare',): return 'compare'
+    if k in('own',): return 'program own (incl. core.vs)'
+    return k
+def rep(NN,t):
+    c=collections.Counter(map(cls,NN)); T=len(NN); print('##',t,round(T*.005,1))
+    for a,b in c.most_common(): print('%5.1f%% %6.1f s %s'%(100*b/T,b*.005,a))
+rep(N,'front D2')
+b=collections.Counter(nm(s[1]) if len(s)>1 else '' for s in N if cls(s)=='other tally/alloc'); print(b.most_common(12))
+# who calls r.sc : first own frame above; scope closes by function
+c=collections.Counter()
+for s in N:
+    q=[nm(x) for x in s]
+    for i,x in enumerate(q):
+        if x=='program/leg:r.sc':
+            c[q[i+1]]+=1; break
+T=len(N); print('sc callers',len(c),[(a[:50],round(100*b/T,2)) for a,b in c.most_common(25)])

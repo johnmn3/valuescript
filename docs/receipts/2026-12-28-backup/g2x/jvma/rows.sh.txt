@@ -1,0 +1,12 @@
+#!/bin/bash
+# rows.sh: the two smallest rest-arm programs, the harvest session's rows kept
+J=/tmp/claude-0/s/034846819771/scratchpad/g2x/jvma; W=/dev/shm/g2x/jvma/rows; mkdir -p $W
+cat > $J/embed <<'X'
+#!/bin/bash
+E=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/out/vs-embed-native; W=/dev/shm/g2x/jvma/rows
+case "$*" in *--exec-load*) $E "$@" | tee $W/last.out; r=${PIPESTATUS[0]}; for d in /root/.cache/vs/run-records/*/*/work; do [ -f $d/p.rec ] && { k=$(basename $(dirname $d)); rm -rf "$W/${k##*%}"; cp -a $d "$W/${k##*%}"; cp $W/last.out "$W/${k##*%}/rows.out"; }; done; exit $r;; *) exec $E "$@";; esac
+X
+chmod +x $J/embed
+for x in f g; do echo "== $x"; VS_EMBED=$J/embed bash $J/v.sh $J/va v$x.vs $J/va/v$x.out | cut -c1-300 | head -6; cat $J/va/v$x.out; done; ls $W $W/*.vs | head -40
+echo "== r3"; bash $J/v.sh $J/w r3.vs $J/w/r3.out | cut -c1-300 | head -6; cat -v $J/w/r3.out
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/seatbg/jv.sh > /tmp/claude-0/s/034846819771/scratchpad/g2x/seatbg/jv.log 2>&1; tail -30 /tmp/claude-0/s/034846819771/scratchpad/g2x/seatbg/jv.log | cut -c1-300

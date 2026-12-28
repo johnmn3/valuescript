@@ -1,0 +1,252 @@
+diff --git a/toolchain/vs-build.vs b/toolchain/vs-build.vs
+--- a/toolchain/vs-build.vs
++++ b/toolchain/vs-build.vs
+@@ -1715,6 +1715,86 @@
+               (say "run core native build " (if (= rc 0) "in " "FAILED after ") (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/run-core-native.log)")
+               (= rc 0))))))
+ 
++(defn- shas! "[[sha256 bytes path under d] …] of every file under the folder d, in path order" [d]
++  (let [n (inc (.-length d))
++        fs (filterv (fn [p] (not (dir? p))) (sort (rest (file-seq d))))]
++    (mapcat (fn [ps]
++              (map (fn [l] (let [p (.slice l 66 (.-length l))]
++                             [(.slice l 0 64) (trimmed (:out (host/proc-run ["stat" "-L" "-c" "%s" p] {:out :capture :err :null}))) (.slice p n (.-length p))]))
++                   (text-lines (:out (host/proc-run (into ["sha256sum"] ps) {:out :capture :err :null})))))
++            (partition-all 200 fs))))
++
++(defn- seat-pack!
++  "THE PACK'S PARTS OF THE SEAT (src/vs/main/seat.vs), so a user's first launch that names a Java class compiles that class
++   and nothing of VS's: they stand in <aot>/prebuilt when the last step says so:
++     vs-tools/seat-build-<key>          the builder program, as the front compiles it for such a launch (build.vs vs-tool-src)
++     core-modules/<key>/                the core the tools are linked on (build.vs core-variant)
++     <module key>/<host>/module.so      the native build of each of the two
++     seat/                              seat-build.vs --parts: TeaVM's jars, VS's own Java classes, wasi-sdk's part
++   and seat/files.tsv names every one: sha256, bytes, path under prebuilt.
++   One call does ONE step, the first whose result <work> does not hold, and names it; a step that was ended goes on from what
++   it left in <work>/cache and <work>/parts. The steps:
++     launch   a program that names a Java class, launched with a cache of its own: the builder and its core are what it leaves
++     parts    seat-build.vs --parts
++     place    both, and the two native builds, copied where the pack has them, and files.tsv
++   -> true when the step held"
++  [tree w work]
++  (let [env (fn [k] (let [v (System/getenv k)] (when (and v (not= v "")) v)))
++        cache (str work "/cache") stage (str work "/parts") pre (str tree "/src/engine/aot/prebuilt")
++        aot (or (env "VS_AOT_CACHE") (str (or (env "XDG_CACHE_HOME") (str (env "HOME") "/.cache")) "/vs/aot"))
++        vars {"XDG_CACHE_HOME" cache "VS_AOT_CACHE" aot}
++        vs-aot (str tree "/src/engine/aot/out/vs-aot")
++        cp! (fn [a b] (host/proc-run ["cp" "-RP" a b] {:out :null :err :capture}))
++        named (fn [d has] (filterv (fn [n] (and (contains-text? n has) (contains-text? n ".wasm"))) (or (mp/list-dir d) [])))
++        names (fn [m] (str (.slice m 0 (- (.-length m) 5)) ".names"))
++        done (fn [step] (str work "/" step ".done"))
++        step! (fn [step t0 ok? & said]
++                (when ok? (file/write-file (done step) ""))
++                (say "seat pack: " step (if ok? " done" " FAILED") " after " (- (System/currentTimeMillis) t0) " ms: " (apply str said))
++                ok?)
++        ;; a module's native build, where vs-aot looks for the pack's (vs-aot.c, THE OFFICIAL PREBUILT)
++        native! (fn [m]
++                  (let [so (last-line (or (:out (host/proc-run [vs-aot "--build" m] {:cwd tree :env vars :out :capture :err :capture})) ""))
++                        up (fn [p] (.slice p 0 (max 0 (.lastIndexOf p "/")))) host-dir (basename (up so)) key (basename (up (up so)))
++                        host (let [i (mp/index-of host-dir "." 0)] (if (< i 0) host-dir (.slice host-dir 0 i)))
++                        to (str pre "/" key "/" host "/module.so")]
++                    (when (and (= 64 (.-length key)) (exists? so))
++                      (when (not= so to) (mkdirs! (up to)) (cp! so to))
++                      (str key "/" host "/module.so"))))
++        t0 (System/currentTimeMillis)
++        tools (named (str cache "/vs-tools") "seat-build-")
++        tool (str cache "/vs-tools/" (first tools))]
++    (cond
++      (not (exists? (done "launch")))
++      (let [prog (str work "/seat-pack.vs")
++            _ (file/write-file prog "(ns seat-pack (:import [java.util BitSet]))\n(let [b (BitSet.)] (.set b 3) (.set b 5) (println \"seat\" (.cardinality b)))\n")
++            rc (run-log! [(str tree "/bin/vs") "run" prog] {:cwd tree :env vars} (str w "/seat-pack.log"))
++            made (named (str cache "/vs-tools") "seat-build-")]
++        (step! "launch" t0 (and (= rc 0) (contains-text? (or (file/read-file (str w "/seat-pack.log")) "") "seat 2") (= 1 (count made)))
++               "exit " rc ", builders " (pr-str made) " (" w "/seat-pack.log)"))
++
++      (not (exists? (done "parts")))
++      (let [rc (run-log! [vs-aot "--host" "--inherit-env" "--dir" "/::/" tool tree (str "--parts=" stage)] {:cwd tree :env vars} (str w "/seat-parts.log"))]
++        (step! "parts" t0 (= rc 0) "exit " rc " (" w "/seat-parts.log)"))
++
++      :else
++      (let [cores (vec (mapcat (fn [k] (map (fn [n] (str k "/" n)) (named (str cache "/vs/core-modules/" k) "core+"))) (or (mp/list-dir (str cache "/vs/core-modules")) [])))
++            _ (do (mkdirs! (str pre "/vs-tools")) (cp! tool (str pre "/vs-tools/")) (cp! (names tool) (str pre "/vs-tools/")))
++            _ (doseq [c cores]
++                (let [d (.slice c 0 (.lastIndexOf c "/")) f (str cache "/vs/core-modules/" c)]
++                  (mkdirs! (str pre "/core-modules/" d)) (cp! f (str pre "/core-modules/" c)) (cp! (names f) (str pre "/core-modules/" d "/"))))
++            sos (mapv native! (into [(str pre "/vs-tools/" (first tools))] (map (fn [c] (str pre "/core-modules/" c)) cores)))
++            _ (delete-tree! (str pre "/seat"))
++            put (:exit (cp! stage (str pre "/seat")))]
++        (if-not (and (= put 0) (every? some? sos))
++          (step! "place" t0 false "copy exit " put ", native builds " (pr-str sos))
++          (let [under (fn [d keep?] (map (fn [[s n p]] [s n (str d "/" p)]) (filter (fn [[_ _ p]] (keep? p)) (shas! (str pre "/" d)))))
++                rows (vec (concat (under "seat" (fn [_] true)) (under "vs-tools" (fn [p] (contains-text? p "seat-build-")))
++                                  (when (seq cores) (under "core-modules" (fn [_] true)))
++                                  (mapcat (fn [so] (under (.slice so 0 (.lastIndexOf so "/")) (fn [_] true))) sos)))]
++            (file/write-file (str pre "/seat/files.tsv") (apply str (map (fn [[s n p]] (str s "\t" n "\t" p "\n")) rows)))
++            (step! "place" t0 true (count rows) " files, builder " (first tools) ", " (count cores) " cores; the pack's parts stand (" pre "/seat/files.tsv)")))))))
++
+ (defn- dev-image-child!
+   "THE LANDING'S DEV IMAGE, in its own process: `vs build --dev-image <work>` over the committed records (the stream,
+    the :redef link, the copies beside the pair and into the cache) -> true on its exit 0. A compiled program frees only
+@@ -1802,7 +1882,7 @@
+ 
+ (defn build
+   "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]
+-   [--tests <names>] [--dev-image <work>] [--run-core <work>] over the tree. --dev-image alone links only the macro
++   [--tests <names>] [--dev-image <work>] [--run-core <work>] [--seat-pack <work>] over the tree. --dev-image alone links only the macro
+    image of the installed pair over the committed records (a landing links it itself, after the install), and --run-core
+    the ready-made core `vs run` starts records on"
+   [tree args]
+@@ -1819,6 +1899,10 @@
+                     (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a) dev core)
+                     (= x "--dev-image") (recur (drop 2 a) plan? jobs link land src kernel tests (second a) core)
+                     (= x "--run-core") (recur (drop 2 a) plan? jobs link land src kernel tests dev (second a))
++                    (= x "--seat-pack")
++                    (let [w (str tree "/.work/vs-build") d (normpath tree (second a))]
++                      (mkdirs! w) (mkdirs! d)
++                      (System/exit (if (seat-pack! tree w d) 0 1)))
+                     :else (fail (str "vs-build: unknown argument " x))))))
+         _ (when core
+             (let [w (str tree "/.work/vs-build") d (normpath tree core)]
+diff --git a/src/engine/sister-c/seat-build.vs b/src/engine/sister-c/seat-build.vs
+--- a/src/engine/sister-c/seat-build.vs
++++ b/src/engine/sister-c/seat-build.vs
+@@ -26,6 +26,11 @@
+    its namespaces open it by (without it VS_SISTER names it). `vs run` calls this for a program's own classes
+    (src/vs/main/seat.vs).
+ 
++   WHAT IS VS'S OWN STANDS IN THE PACK, <repo>/src/engine/aot/prebuilt/seat: the pinned jars, the classes of step 2 and the
++   part of wasi-sdk the C needs, looked for there before the cache, so on a user's machine only the user's classes are
++   compiled. `seat-build.wasm <repo-root> --parts=<folder>` makes them (`vs build --seat-pack`, toolchain/vs-build.vs).
++   MEASURED before (2026-12-27, a two-file program's first launch): fetched and compiled there from 229,344 to 246,558 ms
++
+      EJT_FIXTURE_CACHE   the cache (shared with fixtures.vs)   default $HOME/.cache/ejt-track-b
+      EJT_M2              a Maven repository                    default $HOME/.m2/repository (read only)
+      JAVA, JAVAC, CURL   default java, javac, curl on PATH"
+@@ -48,6 +53,9 @@
+ ;; the JVM's own options are not the build's: the session's proxy and trust store settings print on stderr
+ (def jvm-env {"JAVA_TOOL_OPTIONS" nil "_JAVA_OPTIONS" nil})
+ 
++(def pack (s/join repo "src/engine/aot/prebuilt/seat"))
++(def parts "the folder the pack's parts are made into, nil in any other run" (some (fn [a] (when (s/starts? a "--parts=") (subs a 8))) args))
++
+ (defn- fail [& xs] (throw (ex-info (apply str xs) {})))
+ (defn- run [argv & [opts]] (host/proc-run (vec argv) (merge {:out :capture :err :capture :in :null :env jvm-env} opts)))
+ (defn- run! [what argv & [opts]]
+@@ -67,22 +75,24 @@
+ (defn- pins-of [kind nm] (filter #(and (= kind (:kind %)) (= nm (:name %))) pins))
+ 
+ (defn- entry
+-  "the cache entry <name>-<key>: made by (build! tmp) in a fresh tmp directory, then renamed into place"
++  "the entry <name>-<key>: the pack's, or the cache's, made by (build! tmp) in a fresh tmp directory, then renamed into place"
+   [nm k build!]
+-  (let [final (s/join cache (str nm "-" k))]
+-    (when-not (s/exists? final)
+-      (let [t (s/join cache (str "tmp-" nm "-" (now-ms)))]
+-        (s/mkdirs! t)
+-        (build! t)
+-        (s/rename! t final)))
+-    final))
++  (let [packed (s/join pack (str nm "-" k)) home (or parts cache) final (s/join home (str nm "-" k))]
++    (if (and (nil? parts) (s/exists? packed))
++      packed
++      (do (when-not (s/exists? final)
++            (let [t (s/join home (str "tmp-" nm "-" (now-ms)))]
++              (s/mkdirs! t)
++              (build! t)
++              (s/rename! t final)))
++          final))))
+ 
+ (defn- fetched
+-  "a file with sha256 `sha`: `local` when it exists with that sha, else <cache>/dl/<sha> fetched from the first of `urls`
+-   that serves it, and checked: the sha decides what is taken, whoever served it"
++  "a file with sha256 `sha`: the pack's or `local` when it exists with that sha, else <cache>/dl/<sha> fetched from the first
++   of `urls` that serves it, and checked: the sha decides what is taken, whoever served it"
+   [sha urls local]
+-  (if (and local (s/exists? local) (= sha (file-sha local)))
+-    local
++  (if-let [at (some (fn [p] (when (and p (s/exists? p) (= sha (file-sha p))) p)) [(when (nil? parts) (s/join pack (str "dl/" sha))) local])]
++    at
+     (let [dst (s/join cache (str "dl/" sha))]
+       (when-not (and (s/exists? dst) (= sha (file-sha dst)))
+         (s/mkdirs! (s/join cache "dl"))
+@@ -106,11 +116,19 @@
+ (def maven-roots ["https://maven-central.storage-download.googleapis.com/maven2/" "https://repo1.maven.org/maven2/"])
+ (defn- jar [p] (fetched (:sha p) (map (fn [r] (str r (:ref p))) maven-roots) (s/join m2 (:ref p))))
+ 
++(def wasi-parts
++  "of wasi-sdk, what C for wasm32-wasip1 takes: the compiler, its linker and their two libraries, the compiler's headers and
++   built-ins, and that target's C library. The archive whole is 422 MB, its other targets, C++ and tools most of it"
++  ["VERSION" "bin/clang" "bin/clang-20" "bin/clang.cfg" "bin/lld" "bin/wasm-ld" "lib/libLLVM.so.20.1-wasi-sdk" "lib/libclang-cpp.so.20.1-wasi-sdk"
++   "lib/clang/20/include" "lib/clang/20/lib/wasm32-unknown-wasip1" "share/wasi-sysroot/include/wasm32-wasip1" "share/wasi-sysroot/lib/wasm32-wasip1"])
++(def wasi-left ["*/wasm32-wasip1/c++" "*/wasm32-wasip1/llvm-lto" "*/wasm32-wasip1/libc++*" "*/wasm32-wasip1/*.so"])
++
+ (defn- wasi-sdk []
+-  (let [p (first (pins-of "tarball" "wasi-sdk"))]
+-    (str (entry "wasi-sdk" (subs (:sha p) 0 16)
+-                (fn [t] (run! "tar" ["tar" "-xzf" (fetched (:sha p) [(:ref p)] nil) "-C" t])))
+-         "/wasi-sdk-27.0-x86_64-linux")))
++  (let [p (first (pins-of "tarball" "wasi-sdk")) top "wasi-sdk-27.0-x86_64-linux"]
++    (str (entry "wasi-sdk-c" (key-of (concat [(:sha p)] wasi-parts wasi-left))
++                (fn [t] (run! "tar" (concat ["tar" "-xzf" (fetched (:sha p) [(:ref p)] nil) "-C" t] (map (fn [x] (str "--exclude=" x)) wasi-left)
++                                            (map (fn [x] (str top "/" x)) wasi-parts)))))
++         "/" top)))
+ 
+ (defn- java-files [d]
+   (sort (mapcat (fn [n] (let [p (s/join d n)]
+@@ -130,20 +148,20 @@
+    "spatch" (java-files (s/join here "patches"))
+    "driver" (java-files (s/join here "driver"))})
+ 
+-(defn- version-line [argv] (let [r (run argv)] (str/trim (first (s/text-lines (str (:err r) (:out r)))))))
+-
+-(defn- classes [tcp]
++(defn- classes
++  "VS's own Java classes, for Java 17 whatever JDK compiles them: made once, they serve every later one"
++  [tcp]
+   (let [srcs (sources)
+         port (concat (c-files (s/join ejt "wasi-port")) (c-files (s/join here "patches/core/org/teavm/backend/c")))
+         names ["tpatch" "tpatch-gc" "overlay" "spatch" "driver"]
+-        k (key-of (concat [(version-line [javac "-version"])] (map :sha (pins-of "jar" "tcp"))
++        k (key-of (concat ["--release 17"] (map :sha (pins-of "jar" "tcp"))
+                           (map (fn [p] (str (subs p (count repo)) " " (file-sha p)))
+                                (concat (mapcat #(get srcs %) names) port))))]
+     (entry "seat-classes" k
+            (fn [t]
+              (doseq [nm names]
+                (run! (str "javac " nm)
+-                     (concat [javac "-nowarn" "-encoding" "UTF-8" "-d" (s/join t nm) "-cp" (str/join ":" tcp)]
++                     (concat [javac "--release" "17" "-nowarn" "-encoding" "UTF-8" "-d" (s/join t nm) "-cp" (str/join ":" tcp)]
+                              (get srcs nm))))
+              (let [od (s/join t "overlay/org/teavm/backend/c")]
+                (s/mkdirs! od)
+@@ -212,7 +230,17 @@
+     (try (apply seat-in! w args)
+          (finally (s/rm-tree! w)))))
+ 
+-(defn main []
++(defn- parts!
++  "the pack's parts into the folder `parts`: dl/<sha> of each jar, the classes, and wasi-sdk's part"
++  [tcp]
++  (s/mkdirs! (s/join parts "dl"))
++  (doseq [f tcp]
++    (let [to (s/join parts (str "dl/" (file-sha f)))]
++      (when-not (s/exists? to) (run! "cp" ["cp" f to]))))
++  (println (str "SEAT-PARTS " (classes tcp) "\nSEAT-PARTS " (wasi-sdk)))
++  0)
++
++(defn- seat-main! []
+   (when (< (count args) 3)
+     (fail "usage: seat-build.wasm <repo-root> <classes.txt> <out.wasm> [<jar> …]"))
+   (s/mkdirs! cache)
+@@ -229,5 +257,10 @@
+     (println "SEAT ok")
+     0))
+ 
++(defn main []
++  (if parts
++    (parts! (mapv jar (concat (pins-of "jar" "tcp") (pins-of "jar" "jzlib"))))
++    (seat-main!)))
++
+ (let [code (try (main) (catch :default e (println (str "SEAT FAIL " (ex-message e))) 1))]
+   (when (not= code 0) (System/exit code)))

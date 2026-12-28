@@ -1,0 +1,74 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/main/plan.vs'; s=open(p,encoding='latin1').read()
+def e(x): return x.encode('utf8').decode('latin1')
+def r(a,b):
+    global s
+    a=e(a); b=e(b); assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r('''        forms (memoize (fn [i]
+                         (let [n (frequencies (map :dig (get own i)))]
+                           (loop [ts (seq (map first (records/form-texts (text-of i)))) k 0 out []]
+                             (if-let [t (first ts)]
+                               (let [h (records/sha t) c (roots-of t (get n h 1))] (recur (next ts) (+ k c) (conj out {:text t :dig h :root k :roots c})))
+                               {:forms out :end k :by (into {} (map (fn [f] [(:dig f) f]) (reverse out)))})))))
+''','''        forms (memoize (fn [i] (numbered (text-of i) (get own i))))
+''')
+r('''        ;; a file's forms, each with the number of its first root, and by digest
+''','')
+r('''        ;; a name a definition was compiled against that neither its code nor its closures' (to any depth) hold was taken in whole
+        ;; there, whether its record says so or not (a function of several arities does not)
+        held (fn held [ns depth] (into (set ns) (when (pos? depth) (mapcat (fn [c] (held (get-in ix [:clo c :names]) (dec depth))) (filter (fn [n] (str/starts-with? n "clo-")) ns)))))
+        gone-in (fn [d] (when (seq (:deps d)) (remove (held (:code d) 8) (:deps d))))
+''','')
+r("(mapcat gone-in ds)","(mapcat (fn [d] (gone-in ix d)) ds)")
+r('''(defn needs
+  "what the files of parts loaded''','''(defn- numbered "text's forms, defs its definitions: {:forms [{:text :dig :root its first root's number :roots how many} ...] :end :by {digest form}}" [text defs]
+  (let [n (frequencies (map :dig defs))]
+    (loop [ts (seq (map first (records/form-texts text))) k 0 out []]
+      (if-let [t (first ts)]
+        (let [h (records/sha t) c (roots-of t (get n h 1))] (recur (next ts) (+ k c) (conj out {:text t :dig h :root k :roots c})))
+        {:forms out :end k :by (into {} (map (fn [f] [(:dig f) f]) (reverse out)))}))))
+
+(defn- held "the names ns of a definition's code, and those its closures' code holds, to depth" [ix ns depth]
+  (into (set ns) (when (pos? depth) (mapcat (fn [c] (held ix (get-in ix [:clo c :names]) (dec depth))) (filter (fn [n] (str/starts-with? n "clo-")) ns)))))
+
+(defn- gone-in
+  "the names definition d of ix was compiled against that neither its code nor its closures' hold: those it took in whole,
+   whether its record says so or not (a function of several arities does not)"
+  [ix d]
+  (when (seq (:deps d)) (remove (held ix (:code d) 8) (:deps d))))
+
+(defn turned
+  "the definitions {name logical} that a compile of the texts as they are now builds otherwise than their records stand, though
+   nothing they name changed: a function is taken in whole only by a definition whose root has a number not below its own
+   (program_runtime.vs $il_late, across files too), and a form that came or went above it, or above its caller, moved one of the
+   two. parts: [[logical deps-part] ...]; old, new: logical -> its text, equal for a file not edited (edited: #{logical})"
+  [parts edited old new]
+  (let [of (into {} parts)
+        at (memoize (fn [l] (let [ds (defs-in (get of l)) o (numbered (old l) ds) n (if (contains? edited l) (numbered (new l) ds) o)]
+                              (into {} (keep (fn [d] (let [a (get (:by o) (:dig d)) b (get (:by n) (:dig d))]
+                                                       (when (and a b (not (str/includes? (:name d) "/__form"))) [(:name d) [(:root a) (:root b)]])))
+                                             ds)))))
+        moves? (fn [[a b]] (not= a b))
+        ;; a pair of a callee and a caller, one of them moved, whose order turned
+        turns (distinct
+               (concat (for [l edited [f [fo fn']] (at l) :when (not= fo fn') [p t] parts :when (not= p l) c (built-on t f)
+                             :let [[co cn] (get (at p) c)] :when (and co (not= (<= fo co) (<= fn' cn)))]
+                         [f c p (<= fo co)])
+                       (for [p edited :let [t (get of p) mine (at p)] :when (some moves? (vals mine))
+                             d (:defs (index [[p t]])) :let [[co cn] (get mine (:name d))] :when (and co (not= co cn))
+                             f (:deps d) l (map first parts) :when (and (not= l p) (contains? (at l) f))
+                             :let [[fo fn'] (get (at l) f)] :when (not= (<= fo co) (<= fn' cn))]
+                         [f (:name d) p (<= fo co)])))]
+    (if (empty? turns)
+      {}
+      (let [ix (index parts)
+            took (memoize (fn [c] (set (mapcat (fn [d] (gone-in ix d)) (defs-of ix c)))))
+            ;; may f be taken in whole at all? Some definition did, or none that could have calls it
+            may? (memoize (fn [f] (let [by (mapcat (fn [[p t]] (map (fn [c] [c (first (get (at p) c))]) (built-on t f))) parts)
+                                        fo (some (fn [[p _]] (first (get (at p) f))) parts)
+                                        could (filter (fn [[_ co]] (and co (<= fo co))) by)]
+                                    (or (empty? could) (some (fn [[c _]] (contains? (took c) f)) could)))))]
+        (into {} (keep (fn [[f c p before?]] (when (if before? (contains? (took c) f) (may? f)) [c p])) turns))))))
+
+(defn needs
+  "what the files of parts loaded''')
+b=s.encode('latin1'); open(p,'wb').write(b)

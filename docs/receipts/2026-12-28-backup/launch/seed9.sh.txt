@@ -1,0 +1,7 @@
+# seed9.sh <rc>: a cache with VS's own parts for front9: whole stream, front/image/core modules, their objects; nothing of a program
+RCN=${1:?}; rm -rf "/dev/shm/rc-${RCN:?}"; V=/dev/shm/rc-$RCN/u; mkdir -p $V/vs/aot $V/vs-hosts/eve-stream $V/vs-hosts/vs-embed-native-mesh /dev/shm/rc-$RCN/w; U=/dev/shm/rc-um/u
+cp -al $U/vs/aot/.objects $V/vs/aot/; for d in $U/vs/aot/*/; do [ -d $d/linux-x86_64.174fde3f ] && [ $(du -sm $d | cut -f1) -gt 20 ] && cp -al $d $V/vs/aot/; done
+cp -al $U/vs-hosts/vs-embed-native-mesh/memo $V/vs-hosts/vs-embed-native-mesh/; cp -a /dev/shm/rx/whole9/742ab6d872b8e73709b1f5d9 $V/vs-hosts/eve-stream/
+# nothing of the program: its objects out (this cache's links only), and the machine's own ~/.cache/vs stores hidden (overlay whiteouts), so no digest, scan or launch note of an earlier run is read
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; python3 -I $N/fairseed.py $V/vs/aot/.objects /dev/shm/rc-ty/u/vs/run-records/*/*um_run.vs/records
+for x in sha scan-v2 java-scan surf compile run-records run-launch req clj deps; do [ -e /root/.cache/vs/$x ] && [ ! -e $V/vs/$x ] && mknod $V/vs/$x c 0 0; done; ls -la $V/vs | grep -c '^c'

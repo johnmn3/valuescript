@@ -1,0 +1,1 @@
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/miss; for t in ${TT:-old new}; do TREE=$D/$t XMX=900m bash $D/../../la/s3/jv/run.sh $D/${1:-t.clj} 2>&1 | grep -v 'Reflection\|WARNING' | cut -c1-420 | tail -60; done

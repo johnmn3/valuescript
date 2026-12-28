@@ -1,0 +1,2 @@
+# after ed.py, ed2.py
+('           (wasm/return (wasm/if (wasm/< v 0N) (mk_lng (wasm/- 0N v)) x)))', '           ;; below 128 the Long of its value: x may be a Byte, and Numbers.abs answers a Long\n           (wasm/return (wasm/if (wasm/< v 0N) (mk_lng (wasm/- 0N v)) (wasm/if (wasm/< v 128N) (mk_lng v) x))))')

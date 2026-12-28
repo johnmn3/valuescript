@@ -1,0 +1,49 @@
+;; the .vs toolchain sources on the JVM, for quick checks only: a byte string is a Latin-1 String; `leaf` is a mutable buffer
+(ns shim (:require [clojure.string :as str]) (:import [java.nio.file Files Paths Path OpenOption] [java.nio.charset StandardCharsets]))
+(set! *warn-on-reflection* true)
+(def L1 StandardCharsets/ISO_8859_1)
+(defn pth ^Path [p] (Paths/get (String. (.getBytes ^String p L1) "UTF-8") (make-array String 0)))
+(defn cca [^CharSequence s i] (let [i (long i)] (if (and (>= i 0) (< i (.length s))) (int (.charAt s (int i))) ##NaN)))
+(defn at-1 [^CharSequence s i] (let [i (long i)] (if (and (>= i 0) (< i (.length s))) (int (.charAt s (int i))) -1)))
+(defn leaf [n] (doto (StringBuilder.) (.setLength (int n))))
+(defn sput [^StringBuilder b p s] (let [p (long p) s (str s) n (.length s)] (.replace b (int p) (int (+ p n)) s) (+ p n)))
+(create-ns 'wasi) (create-ns 'vs.core) (create-ns 'vs.interop) (create-ns 'vs.jit-wasm) (create-ns 'vs.macros)
+(defmacro wdef [n v] `(intern '~(symbol (namespace n)) '~(symbol (name n)) ~v))
+(wdef wasi/path-read (fn [p] (let [q (pth p)] (if (Files/isRegularFile q (make-array java.nio.file.LinkOption 0)) (String. (Files/readAllBytes q) L1) 44))))
+(defn le [v n] (apply str (map (fn [i] (char (bit-and (bit-shift-right (long v) (* 8 i)) 255))) (range n))))
+(wdef wasi/path-filestat (fn [p] (let [f (.toFile (pth p))] (if (.exists f) (str (le 0 16) (char (if (.isDirectory f) 3 4)) (le 0 15) (le (.length f) 8) (le 0 24)) 44))))
+(wdef wasi/path-readdir (fn [p c] (let [f (.toFile (pth p)) l (.list f)] (if (or (nil? l)) 44 (if (not= c 0) ""
+   (let [s (apply str (map-indexed (fn [i ^String n] (let [n (String. (.getBytes n "UTF-8") L1)] (str (le (inc i) 8) (le 0 8) (le (count n) 4) (le 4 4) n))) (sort l)))]
+     s))))))
+(wdef wasi/path-create-directory (fn [p] (.mkdir (.toFile (pth p))) 0))
+(wdef wasi/path-write (fn [p s _] (Files/write (pth p) (.getBytes (str s) L1) (make-array OpenOption 0)) 0))
+(wdef wasi/path-unlink-file (fn [p] (.delete (.toFile (pth p))) 0))
+(wdef wasi/path-remove-directory (fn [p] (.delete (.toFile (pth p))) 0))
+(wdef wasi/path-rename (fn [a b] (.renameTo (.toFile (pth a)) (.toFile (pth b))) 0))
+(wdef vs.core/rt-str-byte-at at-1)
+(wdef vs.core/rt-crypto-sha256 (fn [s] (String. (.digest (java.security.MessageDigest/getInstance "SHA-256") (.getBytes (str s) L1)) L1)))
+(wdef vs.core/rt-bin-str identity)
+(wdef vs.core/rt-str-find (fn [^String t sub p] (let [i (.indexOf t (str sub) (int p))] (when (>= i 0) i))))
+(wdef vs.core/rt-def-set! (fn [& _] nil))
+(defn ia [n] (object-array (repeat n 0)))
+(defn ag [^objects a i] (aget a (int i)))
+(defn as [^objects a i v] (aset a (int i) v) v)
+(defn binary? [_] false)
+(defn src [f]
+  (-> (String. (Files/readAllBytes (.toPath (java.io.File. ^String f))) L1)
+      (str/replace #"\\x([0-9a-fA-F]{2})" "\\\\u00$1")
+      (str/replace "(.charCodeAt" "(shim/cca") (str/replace "__vs-rt-strleaf" "shim/leaf") (str/replace "__vs-rt-strput" "shim/sput")
+      (str/replace "(byte b)" "(str (char b))") (str/replace "(make-array " "(object-array ") (str/replace "(int-array " "(shim/ia ") (str/replace "(aget " "(shim/ag ") (str/replace "(aset " "(shim/as ")
+      (str/replace "catch :default" "catch Throwable") (str/replace "(binary? " "(shim/binary? ")))
+(defn load-vs [f]
+  (let [r (clojure.lang.LineNumberingPushbackReader. (java.io.StringReader. (src f)))]
+    (binding [*ns* *ns*]
+      (loop [] (let [x (read {:read-cond :allow :features #{:vs} :eof ::e} r)]
+                 (when-not (= x ::e)
+                   (if (and (seq? x) (= 'ns (first x)))
+                     (let [[_ n & more] x req (some (fn [c] (when (and (seq? c) (= :require (first c))) c)) more)]
+                       (in-ns n) (clojure.core/refer-clojure)
+                       (doseq [q (rest req)] (require q)))
+                     (try (eval x) (catch Throwable e (throw (ex-info (str f ": " (pr-str (take 2 x)) " " (.getMessage (or (.getCause e) e))) {} e)))))
+                   (recur)))))
+    (dosync (alter @#'clojure.core/*loaded-libs* conj (second (read-string (src f)))))))

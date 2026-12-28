@@ -1,0 +1,4 @@
+# cmpk.sh <label> <cut>: every definition's record from the session that had its file, against the launch's
+S=/tmp/claude-0/s/034846819771/scratchpad; W=/dev/shm/rx/rep; export REF=$(ls -d $S/bench/runs/after-3/kept/run-records/*/*/ | sed 's#/$##'); O=$W/w-$1-a; rm -rf "${O:?}"; mkdir -p $O; cd $W
+VSA=$S/la/s3/all/f9/src/vs/ XMX=3000m LIM=560 bash $S/la/s3/jv/run.sh $W/write2.clj $W/k-$2/a $S/bench/runs/rep-home/worka $S/bench/runs/rep/$1/rowsa $O 2>&1 | grep '^written\|rror\|xcept' | cut -c1-300
+python3 -I joink.py $1 $2; python3 -I split.py $1; python3 -I il.py $1 | cut -c1-600; python3 -I norm.py $1 2>/dev/null | head -${3:-24}

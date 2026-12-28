@@ -1,0 +1,11 @@
+import re,sys
+rows={};s=None
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/slices.rx'):
+    if l.startswith('== '): s=l[3:].strip(); first=None
+    m=re.match(r'\s+installs (\d+) done at ([\d.]+); end ([\d.]+)',l)
+    if m and s: rows[s]=(int(m[1]),float(m[2]),float(m[3]))   # last run wins
+v=sorted(rows.items(),key=lambda x:-x[1][2])
+print(len(v),'files; sum end',round(sum(x[1][2] for x in v),1),'sum installs',round(sum(x[1][1] for x in v),1),'sum compile',round(sum(x[1][2]-x[1][1] for x in v),1))
+for k,x in v[:int(sys.argv[1])]: print(x,k[-60:])
+import statistics as S
+print('median end',S.median(x[1][2] for x in v),'min',min(x[1][2] for x in v),'min inst',min(x[1][1] for x in v))

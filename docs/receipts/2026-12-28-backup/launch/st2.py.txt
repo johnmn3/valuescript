@@ -1,0 +1,39 @@
+import sys; from collections import Counter
+sys.argv=['x',sys.argv[1],'reach','/dev/shm/rx/zz']
+T=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/reachx.py').read().split("os.makedirs(out,exist_ok=True)")[0]
+i=T.index("stm=[x for f"); exec(T[:i])
+clo={}
+def names(x): return x['deps']+x['leaves']+x['clos']
+def res(l): return part(l) if l in by or VA+l in by or l in own else ()
+W={}
+MK={p+n for p in (b'cohost.core/',b'vs.core/',b'clojure.core/',b'') for n in b'atom volatile! make-hierarchy agent ref prog-h-atom'.split()}
+HOLD={n for n,xs in by.items() if not any(1 in y['kinds'] for y in xs)}   # a name that is no function: a value, a multimethod
+for n,xs in by.items():
+    for x in xs:
+        a=names(x)
+        if any(l in MUT for l in a): W.setdefault(n,set()).update(m for l in a for m in res(l) if m in HOLD)
+print('definitions that change state',len(W),'holders',len(set().union(*W.values())))
+def fwd(n):
+    seen=set(); st=[n]; o=set()
+    while st:
+        a=st.pop()
+        if a in seen: continue
+        seen.add(a); o|=W.get(a,set())
+        for x in by.get(a,[]):
+            for l in names(x):
+                for m in res(l):
+                    if m not in seen: st.append(m)
+    return o,len(seen)
+ST=[x for f,g,b in gs for x in g if x['name'] is not None and x['load']>0 and b'/__form' in x['name']]
+F={x['name']:fwd(x['name'])[0] for x in ST}
+print('statements',len(ST),'that may change a holder',sum(bool(v) for v in F.values()))
+C=Counter(h for v in F.values() for h in v); print(len(C),[(a.decode('latin1'),n) for a,n in C.most_common(60)])
+base=set(keep)
+for tag,skip in (('all holders',lambda h:False),('but vs.interop',lambda h:h.startswith(b'vs.interop/'))):
+    keep=set(base)
+    while True:
+        n0=len(keep)
+        for x in ST:
+            if x['name'] not in keep and any(h in keep and not skip(h) for h in F[x['name']]): reach([x['name']])
+        if len(keep)==n0: break
+    print(tag,'reach',len(base),'->',len(keep),'defs; records',sum(x['nrec'] for f,g,b in gs for x in g if x['name'] in keep),'statements',sum(x['name'] in keep for x in ST))

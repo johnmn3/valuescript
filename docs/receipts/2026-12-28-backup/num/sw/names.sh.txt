@@ -1,0 +1,4 @@
+# names led by 0x01 (0x02, a cut character) in a marked file without and with the switch, both on k6img/pp, windowed
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; export TMPDIR=$N/tmp VS_PROMOTE=1000000000 VS_CLJ_ROOTS=$N/sw/src VS_CORE=vs VS_CLI_COMPILE=windowed VALUESCRIPT_PATH=/home/user/k6img/pp/link/byform.wasm; cd /home/user/valuescript
+for i in ${1:-noff non}; do s=$(date +%s); timeout 200 bin/vs run $N/sw/$i.vs > $N/sw/$i.out 2> $N/sw/$i.err < /dev/null; echo "== $i rc=$? $(($(date +%s)-s)) s, $(wc -l < $N/sw/$i.out) lines"; grep -v '^ *$' $N/sw/$i.err | cut -c1-300 | head -8; done; diff $N/sw/noff.out $N/sw/non.out
+timeout 60 bin/vs run $N/sw/lit1.vs 2>&1 | head -4; (unset VALUESCRIPT_PATH VS_CLI_COMPILE VS_CORE; echo "== literal, today's pair, default route"; VS_CORE=vs timeout 60 bin/vs run $N/sw/lit1.vs 2>&1 | head -4)

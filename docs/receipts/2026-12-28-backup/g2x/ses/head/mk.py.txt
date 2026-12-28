@@ -1,0 +1,67 @@
+import re,os,difflib
+A='/tmp/claude-0/s/034846819771/scratchpad/bench/after/'; F='src/vs/kernel/wasm/program_runtime.vs'
+old=open(A+F,encoding='utf8').read(); L=old.split('\n'); out=[]; n=0
+i=0
+while i<len(L):
+    l=L[i]; out.append(l)
+    m=re.match(r'^(\s*)\(wasm/i32-store (\w+) (\(wasm/bit-xor \w+ -1\)|-\d{9,10}) :offset 8\)',l)
+    if m and '1297239878' in L[i-1]:
+        if L[i+1].strip()=='(wasm/i32-store (wasm/+ d 20) 0)   ;; sealed: no push writes this block again': pass   # acc_data_new wrote +12
+        else: out.append('%s(wasm/i32-store %s 0 :offset 12)'%(m.group(1),m.group(2))); n+=1
+    i+=1
+s='\n'.join(out); assert n==10,n
+def rep(a,b,c=1):
+    global s
+    assert s.count(a)==c,(a,s.count(a)); s=s.replace(a,b)
+rep('''         (wasm/i32-store blk tk)
+         (wasm/i32-store (wasm/+ blk 16) n)
+         blk))
+     ;; $copy_str_bytes''','''         (wasm/i32-store blk tk)
+         ;; the full 16-byte type id and the pad, as kval.vs val-bytes-blk (Unit KD) writes them: bytes 0..15 head every
+         ;; image of the block (eve.vs _slot_image), so a leftover there made a regex's image, and with it the layout of a
+         ;; map keyed by a collection holding one, differ from run to run (rule 12)
+         (wasm/i32-store blk 0 :offset 4)
+         (wasm/i32-store blk 0 :offset 8)
+         (wasm/i32-store blk 0 :offset 12)
+         (wasm/i32-store (wasm/+ blk 16) n)
+         (wasm/i32-store blk 0 :offset 20)
+         blk))
+     ;; $copy_str_bytes''')
+rep('         (wasm/i32-store blk 1095652128)\n','         (wasm/i32-store blk 1095652128)\n         (wasm/i32-store blk 0 :offset 4)\n         (wasm/i32-store blk 0 :offset 8)\n         (wasm/i32-store blk 0 :offset 12)\n')
+rep('         (wasm/i32-store b 1297237592)\n','         (wasm/i32-store b 1297237592)\n         (wasm/i32-store b 0 :offset 4)\n         (wasm/i32-store b 0 :offset 8)\n         (wasm/i32-store b 0 :offset 12)\n',2)
+rep('''         (wasm/i32-store b (wasm/bit-xor tk -1) :offset 8)  ;; and the typekey's complement
+''','''         (wasm/i32-store b (wasm/bit-xor tk -1) :offset 8)  ;; and the typekey's complement
+         ;; +12 closes the 16-byte type id: bytes 0..15 head the block's image (eve.vs _slot_image), leftovers would be content
+''')
+
+# the WebAssembly builder objects: 'WBUF' 'WBCT' 'WBCH' 'WBU8' 'WBMP' 'WBST'
+for v,k,c in (('r',1463964998,1),('t',1463960404,1),('c',1463960392,1),('nt',1463960392,1),('o',1463964984,1),('m',1463962960,1),('s',1463964500,1)):
+    m=re.findall(r'\n( *)\(wasm/i32-store %s %d\)\n'%(v,k),s); assert len(m)==c,(v,k,len(m))
+    a='\n%s(wasm/i32-store %s %d)\n'%(m[0],v,k); s=s.replace(a,a+''.join('%s(wasm/i32-store %s 0 :offset %d)\n'%(m[0],v,o) for o in(4,8,12)))
+# the source-location records: 'LOCS' once, 'LOCR' twice
+for v,k,c in (('st',1280263763,1),('r',1280262994,1),('n',1280262994,1)):
+    m=re.findall(r'(\n( *)\(wasm/i32-store %s %d\)[^\n]*\n)'%(v,k),s); assert len(m)==c,(v,k,len(m))
+    s=s.replace(m[0][0],m[0][0]+''.join('%s(wasm/i32-store %s 0 :offset %d)\n'%(m[0][1],v,o) for o in(4,8,12)))
+OUT=[(F,old,s)]
+def file(f,reps):
+    o=open(A+f,encoding='utf8').read(); n=o
+    for a,b,c in reps: assert n.count(a)==c,(f,a,n.count(a)); n=n.replace(a,b)
+    OUT.append((f,o,n))
+file('src/vs/kernel/wasm/closures.vs',[('         (wasm/i32-store blk (wasm/global-get TK_CLO))\n','         (wasm/i32-store blk (wasm/global-get TK_CLO))\n         ;; the full 16-byte type id: bytes 0..15 head the block\'s image (eve.vs _slot_image), leftovers would be content (rule 12)\n         (wasm/i32-store blk 0 :offset 4)\n         (wasm/i32-store blk 0 :offset 8)\n         (wasm/i32-store blk 0 :offset 12)\n',1)])
+z=lambda *o:''.join('         (wasm/i32-store (wasm/+ r %d) 0)\n'%x for x in o)
+file('src/vs/kernel/wasm/eve_core.vs',[
+ ('         (wasm/i32-store (wasm/+ r 8) capc)\n         r))','         (wasm/i32-store (wasm/+ r 8) capc)\n         (wasm/i32-store (wasm/+ r 12) 0)   ;; the first capture\'s word: ec_clo1.. writes it, a closure of none leaves it so (rule 12)\n         r))',1),
+ ('         (wasm/i32-store (wasm/+ r 8) x)\n         r))','         (wasm/i32-store (wasm/+ r 8) x)\n'+z(12)+'         r))',1),
+ ('         (wasm/i32-store (wasm/+ r 8) i)\n         r))','         (wasm/i32-store (wasm/+ r 8) i)\n'+z(12)+'         r))',1),
+ ('         (wasm/i32-store (wasm/+ r 8) m)\n         r))','         (wasm/i32-store (wasm/+ r 8) m)\n'+z(12)+'         r))',1),
+ ('         (wasm/i32-store r (wasm/global-get EC_CFN)) (wasm/i32-store (wasm/+ r 4) id)\n','         (wasm/i32-store r (wasm/global-get EC_CFN)) (wasm/i32-store (wasm/+ r 4) id)\n'+z(8,12),1),
+ ('         (wasm/i32-store r (wasm/global-get EC_RDC))\n         (wasm/i32-store (wasm/+ r 4) x)\n','         (wasm/i32-store r (wasm/global-get EC_RDC))\n         (wasm/i32-store (wasm/+ r 4) x)\n'+z(8,12),1),
+ ('         (wasm/i32-store r (wasm/global-get EC_UUID))\n         (wasm/i32-store (wasm/+ r 4) t)\n','         (wasm/i32-store r (wasm/global-get EC_UUID))\n         (wasm/i32-store (wasm/+ r 4) t)\n'+z(8,12),1),
+ ('         (wasm/i32-store (wasm/+ r 8) (ec_i32v n))\n         r))','         (wasm/i32-store (wasm/+ r 8) (ec_i32v n))\n'+z(12)+'         r))',1),
+ ('         (wasm/i32-store d 1986356000)\n','         (wasm/i32-store d 1986356000)\n'+''.join('         (wasm/i32-store d 0 :offset %d)\n'%o for o in(4,8,12)),1),
+ ('         (wasm/i32-store (wasm/+ r 8) msg)\n         r))','         (wasm/i32-store (wasm/+ r 8) msg)\n'+z(12)+'         r))',1)])
+file('src/vs/kernel/wasm/numtower.vs',[('         (wasm/i32-store blk tk)\n         (wasm/i32-store (wasm/+ blk 16) n)\n','         (wasm/i32-store blk tk)\n'+''.join('         (wasm/i32-store blk 0 :offset %d)\n'%o for o in(4,8,12))+'         (wasm/i32-store (wasm/+ blk 16) n)\n',1)])
+os.makedirs('new/src/vs/kernel/wasm',exist_ok=True)
+with open('head.patch','w',encoding='utf8') as p:
+    for f,o,n in OUT:
+        open('new/'+f,'w',encoding='utf8').write(n); p.write(''.join(difflib.unified_diff(o.splitlines(1),n.splitlines(1),'a/'+f,'b/'+f)))

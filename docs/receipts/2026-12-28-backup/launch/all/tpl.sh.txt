@@ -1,0 +1,5 @@
+# tpl.sh: every changed kernel function put into the pair itself, its symbol table told of them; then the pair compiled for wasmtime
+source /home/user/k6logs/env; H=/tmp/claude-0/s/034846819771/scratchpad/la; cd $H/s3/all/em; V=.; mkdir -p ../tpl/vs1
+python3 -I ../splice/splice.py $H/p5/K/valuescript.wasm ../tpl/sp.wasm $V/closures.wasm,$V/closures.wat,$V/closures.wasm,$V/closures.wat $V/program_runtime-base.wasm,$V/program_runtime-base.wat,$V/program_runtime-new.wasm,$V/program_runtime-new.wat $V/vars-base.wasm,$V/vars-base.wat,$V/vars-new.wasm,$V/vars-new.wat $V/boot-base.wasm,$V/boot-base.wat,$V/boot-new.wasm,$V/boot-new.wat 2>&1 | grep 'written\|rror\|another\|uniquely' | cut -c1-200
+python3 -I ../splice/tpl.py ../tpl/sp.wasm ../tpl/sp.wasm.at ../tpl/vs1/valuescript.wasm $H/p5/K/valuescript.names ../tpl/vs1/valuescript.names; rm -f ../tpl/sp.wasm
+wasm-validate --enable-threads --enable-exceptions ../tpl/vs1/valuescript.wasm && echo TPL-VALID; ls -la ../tpl/vs1

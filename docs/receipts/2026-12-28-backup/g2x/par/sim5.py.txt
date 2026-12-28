@@ -1,0 +1,20 @@
+import sim3; from sim3 import *
+order=[l.strip().replace('/','%') for l in open('order.txt')]
+pos={}
+for s in files:
+    k=[i for i,o in enumerate(order) if o.endswith(s.lstrip('lib')) or s.endswith(o)]
+    pos[s]=k[0] if k else 999
+print('not placed',[s[-30:] for s in files if pos[s]==999])
+ask=[s for s in files if s.endswith(('tools%macro.clj','auto_flatten_seq.clj','instaparse%reduction.clj','instaparse%gll.clj','instaparse%repeat.clj','instaparse%core.clj','selmer%util.clj'))]
+print([(pos[s],s[-22:]) for s in ask])
+bad=0
+for s in files:
+    for d in dep[s]&files:
+        if pos[d]>pos[s]: bad+=1
+print('edges against the load order',bad)
+for s in ask: dep[s]=set(dep[s])|{d for d in files if pos[d]<pos[s]}
+for s in files: dep[s]={d for d in dep[s]&files if pos[d]<pos[s]}
+D.clear()
+for s in files: clos(s)
+for nm,o in(('writer as today',dict(wkb=.011)),('writer 4x',dict(wkb=.0028)),('4x + core ready',dict(wkb=.0028,eve=0))):
+    print(nm,[(S,sim(S,4,**o)[0],sim(S,4,cont=1.25,**o)[0]) for S in(1,2,3,4)],sim(2,4,**o)[1],'chain %.0f'%sim(2,4,**o)[2])

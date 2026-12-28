@@ -1,0 +1,13 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/deps.clj")
+(def ix (plan/index (into [["" (str "\n" (rd (str O "units/eve.deps")))]] (map (fn [f] [f (str "\n" (rd (str O "units/" f ".deps")))]) files))))
+(defn why [m] (loop [q [[m]] seen #{} out []]
+  (if (or (empty? q) (= 2 (count out))) out
+    (let [p (first q) n (peek p)]
+      (if (seen n) (recur (subvec q 1) seen out)
+        (let [ds (#'plan/defs-of ix n) nx (concat (mapcat (fn [d] (:code d)) ds) (get-in ix [:clo n :names]))]
+          (if-let [a (some @#'plan/askers nx)] (recur (into (subvec q 1) (map #(conj p %) (mapcat (fn [x] (cons x (#'plan/stands ix x))) nx))) (conj seen n) (conj out (conj p a)))
+            (recur (into (subvec q 1) (map #(conj p %) (mapcat (fn [x] (if (get-in ix [:clo x]) [x] (#'plan/stands ix x))) nx))) (conj seen n) out))))))))
+(doseq [l files :let [n (.indexOf ^java.util.List files l) txt (rd (str R "/src/" l)) used (plan/names-in ix txt) mt (plan/macro-text txt (filter (fn [d] (= (:part d) (inc n))) (:defs ix))) deep (if mt (plan/names-in ix mt) [])
+                      ms (distinct (filter (fn [m] (some (fn [d] (str/includes? (:flags d) "m")) (#'plan/defs-of ix m))) (mapcat (fn [u] (#'plan/stands ix u)) used)))
+                      w (concat (map vector (filter @#'plan/askers deep)) (mapcat why (distinct (concat ms (mapcat (fn [u] (#'plan/stands ix u)) deep)))))]
+        :when (seq w)] (println (subs l (max 0 (- (count l) 50))) (boolean mt) (count w) (first w)))

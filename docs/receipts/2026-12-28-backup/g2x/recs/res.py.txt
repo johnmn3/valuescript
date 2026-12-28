@@ -1,0 +1,8 @@
+import re
+f='new/src/vs/toolchain/records.vs'; s=open(f,encoding='utf-8',errors='surrogateescape').read()
+a=s.index('<<<<<<< cur.vs'); m=s.index('|||||||',a); e=s.index('>>>>>>> base/',m); e2=s.index('\n',e)+1
+s=s[:a]+s[s.index('\n',a)+1:m]+s[e2:]
+l="(defn- memo1 [f] (let [a (atom {})] (fn [x] (let [m @a] (if (contains? m x) (get m x) (let [v (f x)] (swap! a assoc x v) v))))))\n"
+assert s.count(l)==1; s=s.replace(l,'').replace('memo1','memoize')
+i=s.index(':hc-pats'); print(repr(s[i-300:i+120]))
+open(f,'w',encoding='utf-8',errors='surrogateescape').write(s)

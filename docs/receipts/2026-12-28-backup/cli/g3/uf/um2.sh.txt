@@ -1,0 +1,4 @@
+# the kept program launched again, everything it writes kept
+source /home/user/k6logs/env; U=/tmp/claude-0/s/034846819771/scratchpad/cli/g3/uf; R=/home/user/valuescript; F=$U/../fr2/out/front.wasm; X=$U/X; D=$U/um1; cd $D; mkdir -p tmp
+export XDG_CACHE_HOME=$X VS_TYPES=0 VS_CLJ_ROOTS="$(cat /home/user/um-deps/roots-k6.txt)" PORT=8093 TMPDIR=$D/tmp; s=$SECONDS
+bash $U/ns.sh timeout 100 $R/src/engine/aot/out/vs-aot --host --inherit-env --env VSROOT=$R --env PWD=$D --env VS_FRONT=$F "$@" --dir /::/ $F run um_run.vs < /dev/null; echo "rc $? $((SECONDS-s)) s"

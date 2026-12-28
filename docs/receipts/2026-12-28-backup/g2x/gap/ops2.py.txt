@@ -1,0 +1,13 @@
+import pickle,collections
+N=pickle.load(open('/dev/shm/g2x/me/D2.names','rb')); A=collections.Counter()
+G=collections.Counter()
+LZ=('vs.core/prog--vec--1','vs.core/prog--mapcat','vs.core/prog--concat')
+for s in N:
+    last=None; lz=False
+    for x in s:
+        if (x.startswith(('vs.toolchain.','vs.main','vs.cljs','ROW/clo','clo-'))): break
+        if x.startswith('vs.core/') or x.startswith('program/prog:'): last=x.split('~')[0]
+        if x.startswith('vs.core/') and ('-lz' in x or 'lazy' in x): lz=True
+    A[last]+=1; G['lazy sequences' if lz else 'no core function' if last is None else 'direct core call']+=1
+for k,v in G.items(): print('%6.1f s %s'%(v*.005,k))
+for k,v in A.most_common(26): print('%6.1f s %s'%(v*.005,k))

@@ -1,0 +1,5 @@
+# gone.sh …: fake.sh, but the session named by GONE_K is killed (signal 9): GONE_AT=start before it reads, =last when the last files' requests are due
+for a in "$@"; do case "$a" in */work[0-9]::/) W=${a%::/};; esac; done
+k=${W##*/}; read K AT < /dev/shm/rx/wv/gone
+if [ $k = work$K ]; then [ $AT = start ] || until grep -q 'last files reach' ${W%/*}/steps 2>/dev/null; do sleep .1; done; kill -9 $$; fi
+cat > /dev/null; cp -rn /dev/shm/rx/wv/kept/$k/. $W/; exec cat "/dev/shm/rx/wv/kept/$k.out"

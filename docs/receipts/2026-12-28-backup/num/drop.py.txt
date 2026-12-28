@@ -1,0 +1,21 @@
+# drop the marker from the ns form of each file given: (src root, dst root, files)
+import sys,os,re
+S,D,L=sys.argv[1:4]
+for f in open(L).read().split():
+    t=open(os.path.join(S,f)).read(); i=0; ins=False; at=-1
+    while i<len(t):
+        c=t[i]
+        if ins:
+            if c=='\\': i+=2; continue
+            if c=='"': ins=False
+        elif c=='"': ins=True
+        elif c=='\\': i+=2; continue
+        elif c==';':
+            while t[i]!='\n': i+=1
+        elif t.startswith('{:vs/lang true}',i): at=i; break
+        i+=1
+    assert at>0,f
+    a=t[:at].rstrip(' \n'); b=t[at+len('{:vs/lang true}'):]
+    # " {:vs/lang true})" or "\n  {:vs/lang true}\n  (:require": what follows stays where it was
+    t=a+b
+    d=os.path.join(D,f); os.makedirs(os.path.dirname(d),exist_ok=True); open(d,'w').write(t)

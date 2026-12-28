@@ -1,0 +1,9 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N W=/dev/shm/g2x/me/par
+[ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -gt 5000 ] || { echo "too little memory"; exit 7; }
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache /root/.cache || exit 9
+A=$N/w9/T2/src/engine/aot; export VS_AOT_DIR=$A VS_AOT=$A/out/vs-aot VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar VS_TYPES=0
+s=$(date +%s%N); ms(){ echo $(( ($(date +%s%N)-s)/1000000 )); }
+for j in 0 2; do ( TIMEFORMAT="S$j wall %R user %U sys %S"; time timeout 118 $A/out/vs-embed-native --engine $VS_AOT --exec-load abi --dir $W/S$j::/ $N/all/img/byform4.wasm session lazy macros library session.vs < $W/S$j.in 2> $W/S$j.err > $W/S$j.out; echo "S$j exit $? at $(ms) ms" ) & done
+: > $W/two.tl
+while [ $(jobs -r | wc -l) -gt 0 ]; do for q in $(pgrep -x vs-embed-native); do r=$(readlink /proc/$q/fd/1 2>/dev/null); case $r in $W/S?.out) echo "$(ms) $(basename $r .out) I $(grep -c "^I " $r) D $(grep -c "^D " $r) $(grep "VmHWM\|RssAnon" /proc/$q/status 2>/dev/null | tr -s "\t \n" " ")";; esac; done; sleep 0.5; done >> $W/two.tl; wait; uptime'

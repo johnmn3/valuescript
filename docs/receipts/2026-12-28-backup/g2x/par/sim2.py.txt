@@ -1,0 +1,37 @@
+import heapq
+from sim import it,P,cost
+rev={a:[] for a in it}
+for a,x in it.items():
+    for d in x['dep']: rev[d].append(a)
+def sim(S,cores,p,keep=True,cont=1.0,trace=None):
+    wr={a:x['kb']/1000*p['wkb']+p.get('w0',0) for a,x in it.items()}
+    cp={}
+    def c(a):
+        if a not in cp: cp[a]=it[a]['load']+p['plan']+wr[a]+.5+max([c(b) for b in rev[a]],default=0)
+        return cp[a]
+    for a in it: c(a)
+    have=[set() for _ in range(S)]; mine=[set() for _ in range(S)]; st=[0]*S; idle=set(range(S)); todo=set(it); wrote=set(); compiled={}
+    wq=[]; busy=[]; run=0; t=0; cpu=dict(inst=0,load=0,write=0,plan=0); wleft=len(it)
+    while wleft:
+        while run<cores:
+            # a write first when it opens work for others, else a compile
+            cand=[(cost(it[a],have[j],p)-0.6*cp[a],a,j) for j in idle for a in todo if all(d in wrote or d in mine[j] for d in it[a]['dep'])]
+            if wq and (not cand or -wq[0][0]>max(cp[a] for _,a,_ in cand)*0.0): 
+                _,a=heapq.heappop(wq); heapq.heappush(busy,(t+wr[a]*cont,1,a,-1)); cpu['write']+=wr[a]; run+=1; continue
+            if not cand: break
+            _,a,j=min(cand); idle.discard(j); todo.discard(a); x=it[a]
+            if not keep: have[j]=set(); mine[j]=set(); st[j]=0
+            i=cost(x,have[j],p)+(0 if st[j] else p['start']); st[j]=1
+            cpu['inst']+=i; cpu['load']+=x['load']; cpu['plan']+=p['plan']
+            for q in('run','fact'):
+                for s in x[q].values(): have[j]|=s
+            heapq.heappush(busy,(t+(i+x['load']+p['plan'])*cont,0,a,j)); run+=1
+        t,k,a,j=heapq.heappop(busy); run-=1
+        if k==0: idle.add(j); mine[j].add(a); heapq.heappush(wq,(-cp[a],a))
+        else: wrote.add(a); wleft-=1
+    return round(t,1),{q:round(v) for q,v in cpu.items()}
+if __name__=='__main__':
+    print('longest chain load+write', )
+    for nm,o in(('writer as today .011/KB, plan 0',dict(wkb=.011)),('.. plan .5',dict(wkb=.011,plan=.5)),('.. plan 3',dict(wkb=.011,plan=3.)),('writer 4x, plan .5',dict(wkb=.0028,plan=.5)),('core ready, writer today, plan .5',dict(wkb=.011,plan=.5,eve=0)),('core ready, writer 4x, plan .5',dict(wkb=.0028,plan=.5,eve=0))):
+        q=dict(P,**o)
+        for keep in(True,False): print(f'{nm:40s}','kept  ' if keep else 'a file',{k:sim(k,4,q,keep)[0] for k in(1,2,3,4)},'x1.25 (cores shared)',sim(3,4,q,keep,1.25)[0],sim(3,4,q,keep)[1])

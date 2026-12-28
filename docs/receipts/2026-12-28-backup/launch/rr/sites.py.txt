@@ -1,0 +1,77 @@
+# a canonical record module -> the same with each `args… (global.get l.NAME) (call u.d<n>)` as `args… (call s."<n> NAME")`: one import a (name, count), bound once at load
+import sys; sys.path.insert(0,'/home/user/valuescript/toolchain')
+import records as R
+def esc(can):
+    # EXPERIMENT: a NUL in an l.<text> import name (a quoted qualified symbol) as U+E000: the module description holds C strings
+    out=[]; hit=0
+    for sid,pay in R.sections(can):
+        if sid==2:
+            E=R.import_entries(pay); b=R.enc_u(len(E))
+            for e in E:
+                m,n=[x if isinstance(x,bytes) else x.encode('latin1') for x in e[:2]]
+                if m==b'l' and b'\0' in n:
+                    h=R.enc_u(1)+b'l'+R.enc_u(len(n))+n; assert e[3].startswith(h)
+                    x=n.replace(b'\0','\ue000'.encode()); b+=R.enc_u(1)+b'l'+R.enc_u(len(x))+x+e[3][len(h):]; hit=1
+                else: b+=e[3]
+            pay=b
+        if sid: out.append((sid,pay))
+    return R.assemble(out) if hit else can
+def sites(can):
+    b,k,n=sites0(can); return esc(b),k,n
+def sites0(can):
+    secs=R.sections(can); types=[]; imps=[]; 
+    for sid,pay in secs:
+        if sid==2: imps=R.import_entries(pay)
+        if sid==1: tpay=pay
+        if sid==10: cpay=pay
+    fn=[e for e in imps if e[2]==0]; gl=[e for e in imps if e[2]==3]
+    s=lambda x: x if isinstance(x,bytes) else x.encode('latin1')
+    ud={i:int(s(e[1])[1:]) for i,e in enumerate(fn) if s(e[0])==b'u' and s(e[1])[:1]==b'd' and s(e[1])[1:].isdigit() and len(s(e[1]))==2}
+    lf={i:s(e[1]) for i,e in enumerate(gl) if s(e[0])==b'l'}
+    # leaf names may hold any bytes: take them from the entry
+    F=len(fn); new={}; bodies=[]; n=0
+    for body in R.code_bodies(cpay):
+        pre,ins=R.body_split(body); w=list(R.walk(ins)); nb=bytearray(pre); j=0; out=[]
+        while j<len(w):
+            p,q,op=w[j]
+            if op==0x23 and j+1<len(w) and w[j+1][2]==0x10:
+                g,_=R.uleb(ins,p+1); c,_=R.uleb(ins,w[j+1][0]+1)
+                if g in lf and c in ud:
+                    k=new.setdefault((ud[c],lf[g]),len(new)); out.append(('s',k)); j+=2; n+=1; continue
+            if op in (0x10,0x12):
+                c,_=R.uleb(ins,p+1); out.append(('c',op,c))
+            elif op==0xd2: c,_=R.uleb(ins,p+1); out.append(('c',op,c))
+            else: out.append(('r',ins[p:q]))
+            j+=1
+        bodies.append((pre,out))
+    K=len(new)
+    if not K: return can,0,0
+    fi=lambda c: c if c<F else c+K
+    cb=b''
+    for pre,out in bodies:
+        b=bytearray(pre)
+        for o in out:
+            if o[0]=='r': b+=o[1]
+            elif o[0]=='c': b+=bytes([o[1]])+R.enc_u(fi(o[2]))
+            else: b+=b'\x10'+R.enc_u(F+o[1])
+        cb+=R.enc_u(len(b))+bytes(b)
+    nt,p=R.uleb(tpay,0); T0=nt; tadd=b''; tix={}
+    for (a,_) in new:
+        if a not in tix: tix[a]=nt; nt+=1; tadd+=b'\x60'+R.enc_u(a)+b'\x7f'*a+b'\x01\x7f'
+    out=[]
+    for sid,pay in secs:
+        if sid==0: continue
+        if sid==1: pay=R.enc_u(nt)+pay[p:]+tadd
+        if sid==2:
+            ex=b''.join(R.enc_u(1)+b's'+R.enc_u(len(nm))+nm+b'\x00'+R.enc_u(tix[a]) for a,nm in ((a,b'%d '%a+l) for a,l in new))
+            pay=R.enc_u(len(imps)+K)+b''.join(e[3] for e in imps)+ex
+        if sid==7:
+            c,q=R.uleb(pay,0); o=R.enc_u(c)
+            for _ in range(c):
+                l,q2=R.uleb(pay,q); e=q2+l; kd=pay[e]; ix,q3=R.uleb(pay,e+1); o+=pay[q:e+1]+R.enc_u(fi(ix) if kd==0 else ix); q=q3
+            pay=o
+        if sid==8: pay=R.enc_u(fi(R.uleb(pay,0)[0]))
+        assert sid!=9,'an element section'
+        if sid==10: pay=R.enc_u(len(bodies))+cb
+        out.append((sid,pay))
+    return R.assemble(out),K,n

@@ -1,0 +1,29 @@
+import lldb,os,sys,pickle
+S='/tmp/claude-0/s/034846819771/scratchpad'; B=S+'/bench'; T=B+'/after'; W='/dev/shm/g2x/ses'; H=W+'/home'
+lab,stop,IN,depth=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4])
+names=sys.argv[5].split(',')
+Z=pickle.load(open(S+'/g2x/ses/Z.pkl','rb'))
+open(W+'/label','w').write(lab)
+E=T+'/src/engine/aot/out/vs-embed-native'; K=T+'/src/vs/kernel/wasm/valuescript-dev.wasm'
+env=['HOME='+H,'PATH=%s/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin'%B,'VSROOT='+T,'PWD='+H,'LD_PRELOAD='+W+'/snapl.so','EVERY=1','FROM=999999999','TO=999999999','STOP='+stop]
+dbg=lldb.SBDebugger.Create(); dbg.SetAsync(False)
+for c in('settings set target.load-script-from-symbol-file false','settings set symbols.enable-external-lookup false','settings set target.disable-aslr true'): dbg.HandleCommand(c)
+t=dbg.CreateTarget(E); b0=t.BreakpointCreateByName('step_hit')
+err=lldb.SBError(); args=['--exec-load','abi','--dir',H+'/w::/',K,'session','lazy','macros','library','session.vs']
+p=t.Launch(dbg.GetListener(),args,env,IN,W+'/sn/'+lab+'.rows',W+'/sn/'+lab+'.err',H,0,False,err)
+print(lab,err.GetCString(),p.GetState(),flush=True)
+def nm(f):
+    s=f.GetSymbol().GetName() or hex(f.GetPC())
+    if s.startswith('U_') and s[2:].isdigit(): return str(Z.get(int(s[2:]),s))
+    return s[:90]
+th=p.GetSelectedThread(); print('stopped in',th.GetFrameAtIndex(0).GetFunctionName(),flush=True)
+bs=[t.BreakpointCreateByName(x) for x in names]; print([b.GetNumLocations() for b in bs],flush=True)
+o=open(W+'/sn/'+lab+'.tr','w'); n=0
+while n<200000:
+    p.Continue()
+    if p.GetState()!=lldb.eStateStopped: print('state',p.GetState()); break
+    th=p.GetSelectedThread(); f=th.GetFrameAtIndex(0)
+    if f.GetFunctionName()=='step_hit': print('next step reached',n,flush=True); break
+    r=lambda q:f.FindRegister(q).GetValueAsUnsigned()&0xffffffff
+    o.write('%s %d %d | %s\n'%(nm(f),r('rsi'),r('rdx'),' < '.join(nm(th.GetFrameAtIndex(i)) for i in range(1,min(depth,th.GetNumFrames()))))); n+=1
+o.close(); p.Kill(); print('events',n)

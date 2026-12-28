@@ -1,0 +1,1 @@
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/miss; TT=new bash $D/t.sh > $D/t-new.log 2>&1; TT=new bash $D/t.sh um.clj > $D/um.log 2>&1

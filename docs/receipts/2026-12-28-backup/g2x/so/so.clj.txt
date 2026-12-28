@@ -1,0 +1,8 @@
+(ns so)
+(def m (atom {:a 1 :b 2}))
+(defn c1 [] (swap! m assoc :a 5))
+(defn c3 [x] (assoc x :a 5))
+(defmacro tm [nm n & body] `(let [t# (System/nanoTime)] (dotimes [i# ~n] ~@body) (println ~nm (quot (- (System/nanoTime) t#) ~n))))
+(tm "ebnf swap" 60000 (c1))
+(tm "ebnf2 assoc" 150000 (c3 {:a 1}))
+(println "end")

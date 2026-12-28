@@ -1,0 +1,13 @@
+# per function of the profile >= 0.25 s: name reads, comparisons, untyped parameters, text work, from the base's text
+import re,sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/num/an'); from moved import defs
+R='/tmp/claude-0/s/034846819771/scratchpad/r2d/src/vs/'; D={'vs.analyzer':defs(R+'analyzer.vs'),'vs.analyzer-scope':defs(R+'analyzer_scope.vs')}
+import json
+def n(p,t): return len(re.findall(p,t))
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/an/profile.tsv'):
+    p=l.split('\t')
+    if len(p)<3 or '/' not in p[2] or float(p[0])<.25: continue
+    ns,f=p[2].split('/',1); t=D[ns].get(f)
+    if t is None: print(f,'GONE'); continue
+    u=re.sub(r'"(?:\\.|[^"\\])*"','""',t)
+    params=(re.search(r'\[([^\]]*)\]',u) or [0,''])[1].split()
+    print('%s\t%s\t%s\tfld %d frame %d = %d (text %d) params %s str %d str3 %d subs %d nth %d reset %d conj/assoc %d'%(p[0],p[1],f,n(r'\(\.-|\(:[a-z]|get-property',u),n(r'\(frame-slot|\(form-nth|\(form-count|\(frame-count',u),n(r'\(=\s',u),n(r'\(= [^()]+ ""|\(= \([^()]*\) ""',u),params,n(r'\(str\s',u),len([1 for m in re.finditer(r'\(str\s+[^()]*(?:\([^()]*\)[^()]*)*\)',u)]),n(r'\((?:subs|substring-from|string-starts-with\?|starts-with)\s',u),n(r'\(nth\s',u),n(r'\(reset!',u),n(r'\((?:conj|assoc|reader-accum-push)\s',u)))

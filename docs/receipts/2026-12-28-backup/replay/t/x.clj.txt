@@ -1,0 +1,1 @@
+(println (try (let [s (read-string "\"\\x02:m\"")] [(count s) (int (first s))]) (catch Throwable e (.getMessage e))))

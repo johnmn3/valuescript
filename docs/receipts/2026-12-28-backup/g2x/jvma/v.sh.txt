@@ -1,0 +1,7 @@
+#!/bin/bash
+# v.sh <folder> <file.vs> <out>: a small program on bench/after's vs, its cache an overlay in /dev/shm
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+W=/dev/shm/g2x/jvma; mkdir -p $W/u $W/w; r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 4000 ] && [ $(df -m / | awk 'NR==2{print $4}') -ge 1000 ] || { echo short; exit 9; }
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+source /home/user/k6logs/env; unset VS_CORE VSROOT VS_CLJ_ROOTS; export PATH=$PWD/../bench/cc-guard:/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:$PATH; cd $1; s=$(date +%s%N)
+timeout 400 /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run $2 > $3 2> $3.err; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms"; grep -v "^[VW] " $3.err | head -c 1500

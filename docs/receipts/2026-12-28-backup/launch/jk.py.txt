@@ -1,0 +1,15 @@
+import hashlib,subprocess,sys,os
+O='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov'
+h=lambda b:hashlib.sha256(b).hexdigest()
+rd=lambda p:open(p,'rb').read() if os.path.exists(p) else b''
+rid=subprocess.run(['git','-C',O,'rev-parse','HEAD:records'],capture_output=True,text=True).stdout.strip()
+sl=lambda p:(h(rd(p))+'  -\n').encode()
+srcs=[l for l in rd('/dev/shm/rc-ty/u/vs-hosts/eve-stream/jp-a1a37f84456761ca4b55ab99/srcs').split(b'\n') if l]
+def key(rec,srv,libs):
+    t=h(rd(O+'/toolchain/records.py')+rd(O+'/toolchain/served-stream')+rec+srv)
+    a=(rid+'\n').encode() if rid else sl(O+'/src/vs/kernel/wasm/valuescript.wasm')
+    return h(b'java-v1\n'+a+sl(O+'/toolchain/eve-closure.txt')+sl(O+'/vendor/eve/PIN')+(sl(O+'/toolchain/cohost-closure.txt'))+(t+'  -\n').encode()+b''.join(l+b'\n' for l in libs))[:24]
+G=['git','-C','all/f9']
+for c in sys.argv[1:]:
+    rec=subprocess.run(G+['show',c+':src/vs/toolchain/records.vs'],capture_output=True).stdout; srv=subprocess.run(G+['show',c+':src/vs/toolchain/served.vs'],capture_output=True).stdout
+    print(c,key(rec,srv,srcs))

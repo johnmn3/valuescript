@@ -1,0 +1,14 @@
+# series.sh: B (records there, launch file, run list and boot snapshots gone) x3, B without objects, C edits, D empty program cache with VS's own parts
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; M=$N/m; L=$M/log; U=/dev/shm/rc-um/u; O=/dev/shm/umv-um; cd $M; source /home/user/k6logs/env; cd $M
+bare(){ rm -rf $U/vs/run-launch; rm -f $U/vs/run-records/*/*/program.run*; rm -f /dev/shm/rc-um/u/vs-hosts/vs-embed-native-mesh/*.snap*; }
+go(){ l=$1; touch $M/mark; sleep 0.05; python3 -I $M/samp.py $L/$l.proc & S=$!; bash $M/umm.sh ${RCN:-um} $l ${LIMN:-900} > $L/$l.log 2>&1; kill $S; wait $S
+  R=$(ls -d /dev/shm/rc-${RCN:-um}/u/vs/run-records/*/*um_run.vs); echo "$l: $(grep -a FIRST $L/$l.log) | $(grep -ac equal $L/$l.log) equal | records written $(find $R/records -name record -newer $M/mark | wc -l) | program.run $(ls $R | grep -c '^program.run$') linked $(ls $R | grep -c linked) | load $(cut -c1-14 /proc/loadavg)"; cp /dev/shm/umv-${RCN:-um}/b1 $L/$l.b1; }
+{
+for i in 1 2 3; do bare; go B$i; bash jvme.sh B$i /home/user/um/src; done
+bare; rm -rf $U/vs/aot/.records; go Bobj; grep -h '' $L/Bobj.proc | grep -c records
+F=$O/um/src/usermanager/controllers/user.clj
+sed -i 's/Welcome to the User Manager/Welcome again to the User Manager/' $F; go C-own; grep -c 'Welcome again' $L/C-own.b1; bash jvme.sh C-own $O/um/src; cmp /dev/shm/jvme.b1 $L/C-own.b1 && echo "C-own first page equal to the JVM's"; go C-own-again
+export LIBF=/home/user/um-deps/roots/ring-core-1.15.1/ring/util/response.clj LIBE=$M/response.clj; mkdir -p /dev/shm/lroot/ring/util; sed 's/^   :body    body})/   :body    (str body "<!-- edited -->")})/' $LIBF > $LIBE; cmp $LIBF $LIBE; cp $LIBE /dev/shm/lroot/ring/util/response.clj
+go C-lib; grep -c 'edited -->' $L/C-lib.b1; bash jvme.sh C-lib $O/um/src /dev/shm/lroot; cmp /dev/shm/jvme.b1 $L/C-lib.b1 && echo "C-lib first page equal to the JVM's"; go C-lib-again
+unset LIBF LIBE; sed -i 's/Welcome again to/Welcome to/' $F
+} > $L/series.txt 2>&1

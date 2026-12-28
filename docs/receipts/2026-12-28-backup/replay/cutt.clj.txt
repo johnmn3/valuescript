@@ -1,0 +1,4 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")
+(shim/load-vs "/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/src/vs/main/cut.vs") (require 'clojure.test)
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/test/vs/cut_test.vs")
+(shutdown-agents)

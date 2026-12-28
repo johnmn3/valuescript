@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la/s3/sh/p; rm -f lx/a.vs
+run(){ s=$(date +%s.%N); VS_CLJ_ROOTS=/tmp/claude-0/s/034846819771/scratchpad/la/s3/sh/r2 /home/user/k6logs/share timeout 600 /home/user/valuescript/bin/vs run m.vs > ../o.$1 2>&1; rc=$?; tail -2 ../o.$1 | cut -c1-300; echo "$1 rc $rc $(echo "$(date +%s.%N)-$s"|bc) s"; }
+run kept; run again; echo '(ns lx.a) (defn w [] "SHADOW")' > lx/a.vs; run shadow; rm lx/a.vs; run back; touch ../r2/lx/a.vs; run touched

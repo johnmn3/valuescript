@@ -1,0 +1,5 @@
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 4000 ] || { echo short $r; exit 9; }
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr '\n' ':'); B=/tmp/claude-0/s/034846819771/scratchpad/g2x/str
+mkdir -p /dev/shm/g2x/strj; cd /dev/shm/g2x/strj
+for n in string_literal_lead_byte b1_text_u0001; do cp $B/new/test/vs/${n}_test.vs t.clj; timeout 60 java -Xmx800m -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main -e "(load-file \"t.clj\") (clojure.test/run-tests '$(echo ${n}_test | tr _ -))" 2>&1 | tail -30; done
+timeout 100 java -Xss64m -Xmx1200m -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main $B/readall.clj 2>&1 | tail -12

@@ -1,0 +1,8 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+import re
+f='src/vs/term/io.vs'; t=open(f).read(); a=t.index('(defn- index-of-byte'); h,z=t[:a],t[a:]
+c=(z.count('(count '),z.count('(subs ')); z=z.replace('(count s)','(vs.core/byte-count s)').replace('(count line)','(vs.core/byte-count line)').replace('(count p)','(vs.core/byte-count p)').replace('(subs ','(vs.core/byte-subs ')
+print(c,z.count('byte-count'),z.count('byte-subs')); h=h.replace('(= i (count s))','(= i (vs.core/byte-count s))'); open(f,'w').write(h+z)
+ed('src/vs/net/s3_sign.vs',('    (if (< i (count s))\n      (let [c (.charCodeAt s i)]\n        (recur (inc i) (str acc (if (and (>= c 97) (<= c 122)) (char (- c 32)) (.charAt s i)))))','    (if (< i (vs.core/byte-count s))\n      (let [c (.charCodeAt s i)]\n        (recur (inc i) (str acc (if (and (>= c 97) (<= c 122)) (char (- c 32)) (vs.core/byte-subs s i (inc i))))))'),
+ ('(conj! acc (.charAt s i))','(conj! acc (vs.core/byte-subs s i (inc i)))'))
+ed('src/vs/session.vs',('(.substring s i (inc i))\n                    (str "%"','(vs.core/byte-subs s i (inc i))\n                    (str "%"'))

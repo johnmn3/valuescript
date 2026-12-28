@@ -1,0 +1,2 @@
+# keep.sh <dir> <hv dir>: hard links to what stands in <hv dir>/rd/work*, as it appears, until <dir>/stop is there
+mkdir -p $1; while [ ! -e $1/stop ]; do for f in $(find $2/rd -maxdepth 2 -path '*/work*' -type f 2>/dev/null); do t=$1/$(basename $(dirname $f))+$(basename $f); [ -e "$t" ] || ln "$f" "$t" 2>/dev/null; done; sleep 0.5; done

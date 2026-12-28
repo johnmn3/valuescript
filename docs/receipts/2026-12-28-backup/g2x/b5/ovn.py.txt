@@ -1,0 +1,17 @@
+# ovn.py <overlay>: ov9.py for an overlay with branch nf's sources: memoize only, the three fns are named functions there (scan4.py: 0 hits)
+#  1. its memoize answers with another key's value: memo1 / memo2; 2. its inliner takes a small fn bound inside a nested fn for the root's local of the same slot (il_lfscan): such a fn gets a fn in its body, which it never takes
+import os,re
+import sys
+O=sys.argv[1]+'/src/vs/'
+H='''(defn- memo1 [f] (let [a (atom {})] (fn [x] (let [m @a] (if (contains? m x) (get m x) (let [v (f x)] (swap! a assoc x v) v))))))\n'''
+H2='''(defn- memo2 [f] (let [a (atom {})] (fn [x y] (let [m @a k (str x " " y)] (if (contains? m k) (get m k) (let [v (f x y)] (swap! a assoc k v) v))))))\n'''
+def ed(p,before,subs):
+    s=open(O+p,encoding='latin1').read()
+    for a,b in subs:
+        assert s.count(a)==1,(p,a,s.count(a)); s=s.replace(a,b)
+    n=s.count('(memoize '); i=s.index('\n'+before)+1
+    s=(s[:i]+H+(H2 if '(memo2 ' in s else '')+'\n'+s[i:]).replace('(memoize ','(memo1 ')
+    os.unlink(O+p); open(O+p,'w',encoding='latin1').write(s); print(p,'memoize replaced:',n,'other:',len(subs))
+ed('main/plan.vs','(defn ',[('text-names (memoize (fn [i t]','text-names (memo2 (fn [i t]')])
+ed('main/run.vs','(defn- env [ctx k]',[])
+ed('toolchain/records.vs','(defn ',[])

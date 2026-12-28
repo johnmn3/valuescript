@@ -1,0 +1,43 @@
+import re
+D='/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/'
+src=open('/tmp/claude-0/s/034846819771/scratchpad/g2x/ses/fl/gen.py').read(); exec(src[src.index('def forms'):src.index('a,b=forms')])
+rd=lambda t,f: forms(open(D+t+'/src/vs/'+f,encoding='utf8').read())
+alln=lambda t,f: {w for m in re.finditer(r'(?m)^\(declare ([^)]*)\)',open(D+t+'/src/vs/'+f,encoding='utf8').read()) for w in m[1].split()}
+def write(f,evs):
+    o=b'';i=1
+    for n in ('eve.vsrb','types.vsrb','marks.vsrb'): o+=b'inst %d %d\n%s'%(i,len(n),n.encode()); i+=1
+    for e in evs: e=e.encode(); o+=b'eval %d %d\n%s'%(i,len(e),e); i+=1
+    open(D+'ses/'+f,'wb').write(o+b'dump %d 0\n'%i)
+pre=[]
+for f,ns in (('analyzer_scope.vs','vs.analyzer-scope'),('analyzer.vs','vs.analyzer')):
+    a,b=rd('old',f),rd('new',f); ch=sorted([k for k in b if a.get(k)!=b[k]],key=lambda k:k=='parse-ns-form'); print(ns,'changed',ch)
+    names=set(b)|alln('new',f); body=lambda k: re.sub(r'(?m)^\s*;;.*\n','',b[k])
+    use=sorted({w for k in ch for w in re.findall(r"[^\s()\[\]{}\"']+",body(k)) if w in names})
+    q="(in-ns '%s)\n"%ns
+    pre+=[q+'(declare %s)'%' '.join(use)]+[q+b[k] for k in ch]
+probes=['''(ns q.a (:require [clojure walk [string :as s :refer [capitalize]]] (clojure [set :as st])) (:use [clojure [walk :only [postwalk]]] (clojure [set :only [union]])))
+(defn a1 [x] [(s/upper-case x) (capitalize x) ::s/k])''',
+"(in-ns 'q.a)\n(defn a2 [x] [(st/difference x #{2}) (union x #{9})])",
+"(in-ns 'q.a)\n(defn a3 [x] (postwalk (fn [y] (if (number? y) (inc y) y)) x))",
+"(in-ns 'q.a)\n[(a1 \"ab\")]","(in-ns 'q.a)\n[(a2 #{1 2})]","(in-ns 'q.a)\n[(a3 [1 2])]",
+"(ns q.b)\n(require '[clojure [template :as t] [edn :as e :refer [read-string]]] '(clojure [set :as u]))",
+"(in-ns 'q.b)\n(defn b1 [] [(t/apply-template '[x y] '(+ x y) [1 2]) (e/read-string \"[1]\") (u/union #{1} #{2}) ::t/k])","(in-ns 'q.b)\n[(b1)]",
+# what was right stays so
+"(ns q.c (:require [clojure.string :as s :refer [trim]] clojure.set) (:use [clojure.walk :only [prewalk]]))\n(defn c1 [x] [(s/upper-case x) (trim x) (clojure.set/union #{1} #{2}) (prewalk identity [1])])","(in-ns 'q.c)\n[(c1 \" a \")]"]
+write('old.in',probes); write('new.in',pre+probes)
+f,ns='analyzer_scope.vs','vs.analyzer-scope'; a=rd('old',f); q="(in-ns '%s)\n"%ns
+decl=[e for e in pre if e.startswith(q+'(declare')]
+C=lambda ks,src: [decl[0]]+[q+src[k] for k in ks]
+b=rd('new',f)
+write('ctl.in',C(['parse-ns-form','parse-require','parse-use'],a)+probes[-2:])
+write('ctl1.in',C(['parse-ns-form'],a)+probes[-2:])
+write('ctl2.in',C(['parse-require'],a)+probes[-2:])
+# all but parse-require, which cannot be sent (ctl2)
+nf=b['parse-ns-form'].replace('(parse-require ctx clause nil)','(parse-require ctx clause)'); q2="(in-ns 'vs.analyzer)\n"; bb=rd('new','analyzer.vs')
+part=C(['ns-prefix-list?','ns-lib-name'],b)+[q+b['parse-use'],q+nf]+[e for e in pre if e.startswith(q2)]
+write('part.in',part+["(ns q.a (:use [clojure [walk :only [postwalk]]] (clojure [set :only [union]])))\n(defn a3 [x] [(postwalk (fn [y] (if (number? y) (inc y) y)) x) (union #{1} #{2})])","(in-ns 'q.a)\n[(a3 [1 2])]"]+probes[6:])
+# parse-require without the one call the session cannot make (reader-symbol-meta: ctl2 trips on it); no probe's lib carries metadata
+M='(if (reader-symbol? head) (reader-symbol-meta head) nil)'
+def nm(t): assert t.count(M)==1; return t.replace(M,'nil')
+write('ctl3.in',C([],a)+[q+nm(a['parse-require'])]+C(['parse-use','parse-ns-form'],a)[1:]+probes[-2:])
+write('new3.in',[e if not e.startswith(q+'(defn parse-require ') else q+nm(b['parse-require']) for e in pre]+probes)

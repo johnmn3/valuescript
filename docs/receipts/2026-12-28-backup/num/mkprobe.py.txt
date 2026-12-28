@@ -1,0 +1,18 @@
+import sys; sys.argv=['x']
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/front.py').read().split('def code')[0])
+P='/tmp/claude-0/s/034846819771/scratchpad/num/p/'
+t=open(P+'pm.vs').read()
+i=t.index('(defn go []'); body=t[i:]; body=body[body.index('(t ')+3:]
+ex=[];j=0
+while j<len(body):
+    while body[j].isspace(): j+=1
+    if body[j]==')': break
+    a=arg(body,j); ex.append(a); j+=len(a)
+ex=[e for e in ex if 'vs.core/byte ' not in e]
+ex+=['(unchecked-add 9223372036854775807 (id 1))','(unchecked-multiply (id 36028797018963968) 256)','(vs.core/rt-byte 200)','(.length (vs.core/rt-byte 200))','(= "abc" (str "ab" (id "c")))']
+seen=[];[seen.append(e) for e in ex if e not in seen]
+H=t[:i]
+for f,mk in(('pm',' {:vs/lang true}'),('pu','')):
+    h=H.replace('(ns pm {:vs/lang true}','(ns %s%s'%(f,mk))
+    open(P+f+'.vs','w').write(h+'\n'.join('(t %s)'%e for e in seen)+'\n')
+print(len(seen)); print('\n'.join(e for e in seen if 'unchecked' in e))

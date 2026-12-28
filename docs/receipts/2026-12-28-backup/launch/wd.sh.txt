@@ -1,0 +1,10 @@
+# wd.sh <a.wasm> <b.wasm>
+f(){ wasm2wat --enable-all "$1" | python3 -c '
+import sys,re
+t=sys.stdin.read(); fi=[];gi=[]
+for m in re.finditer(r"\(import \"([^\"]*)\" \"((?:[^\"\\]|\\.)*)\" \((func|global)",t): (fi if m[3]=="func" else gi).append(m[1]+"/"+m[2])
+b=t[t.rindex("(import"):]
+b=re.sub(r"\bcall (\d+)",lambda m:"call "+(fi[int(m[1])] if int(m[1])<len(fi) else "own"+str(int(m[1])-len(fi))),b)
+b=re.sub(r"global\.get (\d+)",lambda m:"leaf "+(gi[int(m[1])] if int(m[1])<len(gi) else "own"),b)
+print("\n".join(l.strip() for l in b.split("\n")[1:]))'; }
+diff <(f "$1") <(f "$2")

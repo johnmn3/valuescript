@@ -1,0 +1,3 @@
+# post.sh: the short programs after usermanager, each through the real vs run in one kept cache (rc post)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; mkdir -p /dev/shm/rc-post/{u/vs-hosts/eve-stream,w}; [ -n "$(ls /dev/shm/rc-post/u/vs-hosts/eve-stream)" ] || cp -r /dev/shm/rc-$1/u/vs-hosts/eve-stream/jp-* /dev/shm/rc-post/u/vs-hosts/eve-stream/
+for d in par pbad pq pp pr; do echo "== $d"; KEEP=1 LIM=300 bash $N/two.sh /dev/shm/$d post 2>&1 | cut -c1-500; cp /dev/shm/post.2.out /dev/shm/$d/vs.out; done; diff /dev/shm/par/jvm.out /dev/shm/par/vs.out > /dev/shm/par/diff; echo "ar: $(grep -c '^[<>]' /dev/shm/par/diff) lines differ"

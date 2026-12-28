@@ -1,0 +1,7 @@
+(defrecord R [a])
+(println (pr-str (mapv (fn [x] (.hashCode x)) [:a :b :a/b :k/v :héllo (keyword "a💥b") 'a 'a/b 'foo/bar (symbol "a💥b")])))
+(println (pr-str (mapv (fn [x] (.hashCode x)) [{:a 1} {} {:a 1 :b 2} {"a" -1 "b" 4294967297} {:a {:b [1 :c]}} {nil nil} {:x 1.5 :y true}])))
+(println (pr-str (mapv (fn [x] (.hashCode x)) [[] [1 2 3] '(1 2 3) () (range 4) (map inc [1 2]) [nil] [:a "b" 'c] [-1 9223372036854775807] #{} #{1 2} #{:a :b} [[1] #{2} {3 4}] [\a]])))
+(println (pr-str (mapv (fn [x] (.hashCode x)) [1 -1 0 2147483647 2147483648 -2147483649 9007199254740993 9223372036854775807 -9223372036854775808 1.5 -1.5 0.1 1.0E10 100.0 "" "héllo" "a💥b" true false])))
+(println (pr-str (mapv hash [:a :b :a/b 'a 'a/b {:a 1} [1 2 3] #{1 2} "a"])))
+(println (pr-str [(java.util.Objects/hashCode :a) (java.util.Objects/hashCode {:a 1}) (java.util.Objects/hash (object-array [:a 1 "b"])) (.hashCode (java.util.ArrayList. [:a :b])) (.hashCode (java.util.HashMap. {:a 1}))]))

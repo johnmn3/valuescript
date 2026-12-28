@@ -1,0 +1,58 @@
+# gen.py: request streams for THE SESSION: base (probes) and edit (the two analyzer patches' forms first)
+import re,sys
+A='/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/analyzer.vs'; N='/dev/shm/g2x/pair/src/vs/analyzer.vs'
+def forms(t):
+    out={};i=0;n=len(t)
+    for m in re.finditer(r'(?m)^\((?:defn-?|def|defmacro) (\S+)',t):
+        i=m.start();d=0;s=False;j=i
+        while True:
+            c=t[j]
+            if s:
+                if c=='\\': j+=1
+                elif c=='"': s=False
+            elif c=='\\': j+=1
+            elif c==';': j=t.index('\n',j)
+            elif c=='"': s=True
+            elif c in '([{': d+=1
+            elif c in ')]}':
+                d-=1
+                if d==0: break
+            j+=1
+        out[m.group(1)]=t[i:j+1]
+    return out
+a,b=forms(open(A,encoding='utf8').read()),forms(open(N,encoding='utf8').read())
+ch=[k for k in b if a.get(k)!=b[k]]; print('changed forms:',ch)
+red=lambda k: re.sub(r'(?m)^\s*;;.*\n','',b[k])
+probes=['(ns q.a)\n(defn e2 [g] (fn nm [x] (g x)))',
+ '(ns q.b)\n(defn m1 [g] (fn mm [x] (g (g x))))',
+ '(ns q.c)\n(defn e2 [g] (fn nm [x] (g x)))',
+ # an inner fn that calls its outer: in two forms, the inner texts alike, the outers not
+ '(ns q.d)\n(defn s1 [g] (fn nm [x] (if (pos? x) (g (fn [y] (nm (- x 1)))) :a)))',
+ '(ns q.e)\n(defn s2 [g] (fn nm [x] (if (pos? x) (g (fn [y] (nm (- x 1)))) :b)))',
+ '(ns q.f)\n(defn m2 [g] (fn nm ([x] (g (fn [y] (nm x 1)))) ([x y] [x y :a])))',
+ '(ns q.g)\n(defn m3 [g] (fn nm ([x] (g (fn [y] (nm x 1)))) ([x y] [x y :b])))',
+ '(ns q.h)\n(defn z1 [s] (-> s (assoc :a 1) (dissoc :b)))',
+ '(ns q.i)\n(defn bad [t] (let [u (-no-such-fn (-> t str))] (-> u (str 1) (str 2))))',
+ '(ns q.j)\n(defn z2 [s] (-> s (assoc :a 1) (dissoc :b)))',
+ '(ns q.k)\n(defn h1 [g x] (let [[v at] (g x)] at))']
+calls=['(ns q.x)\n[(q.a/e2 inc) ((q.a/e2 inc) 1) ((q.c/e2 dec) 1) ((q.d/s1 (fn [f] (f 0))) 2) ((q.e/s2 (fn [f] (f 0))) 2) ((q.f/m2 (fn [f] (f 0))) 5) ((q.g/m3 (fn [f] (f 0))) 5)]']
+def write(f,evs):
+    o=b'';i=1
+    for n in ('eve.vsrb','types.vsrb','marks.vsrb'):
+        o+=b'inst %d %d\n%s'%(i,len(n),n.encode()); i+=1
+    for e in evs:
+        e=e.encode(); o+=b'eval %d %d\n%s'%(i,len(e),e); i+=1
+    o+=b'dump %d 0\n'%i; open(f,'wb').write(o)
+names=set(b)|{w for m in re.finditer(r'(?m)^\(declare ([^)]*)\)',open(N,encoding='utf8').read()) for w in m[1].split()}; use=sorted({w for k in ch if len(b[k])<40000 for w in re.findall(r"[^\s()\[\]{}\"']+",red(k)) if w in names})
+print('declared:',use)
+touch=["(in-ns 'vs.analyzer)\n(str [(self-slot-next) (mx-gensym-form! '(a b)) (ses-top-unroll nil 0 nil nil)])"]
+write('base.in',probes+calls); write('edit.in',["(in-ns 'vs.analyzer)\n(declare %s)"%' '.join(use)]+["(in-ns 'vs.analyzer)\n"+b[k] for k in ch if k.startswith('self')]+["(in-ns 'vs.analyzer)\n"+b[k] for k in ch if not k.startswith('self') and len(b[k])<40000]+touch[:0]+["(in-ns 'vs.analyzer)\n(str (self-slot-next))","(in-ns 'vs.analyzer)\n(str (mx-gensym-form! '(a b)))","(in-ns 'vs.analyzer)\n(str (vs-fn-core '(fn) nil nil nil))","(in-ns 'vs.analyzer)\n(str (nil? (ses-top-unroll (reader-accum-push (reader-accum-new) 1) 0 nil nil)))"]+probes+calls)
+# one form alone in its own session: every slot starts at -1
+write('one-d.in',[probes[3]]); write('one-e.in',[probes[4]])
+
+q="(in-ns 'vs.analyzer)\n"
+pre=[q+"(declare %s)"%' '.join(use)]+[q+b[k] for k in ch if k.startswith('self')]+[q+b[k] for k in ('mx-gensym-form!','ses-top-unroll')]
+write('direct.in',pre+[q+"(str [(self-slot-next) (self-slot-next) (do (mx-gensym-form! '(a b)) (self-slot-next)) (do (mx-gensym-form! '(a b)) (self-slot-next))])",
+ q+"(str (do (reset! auto-walk-busy true) (reset! f1-walk-q :left) (ses-top-unroll (reader-accum-push (reader-accum-new) 1) 0 nil nil) [(deref auto-walk-busy) (deref f1-walk-q)]))"])
+write('direct-old.in',[q+"(declare %s)"%' '.join(x for x in use if not x.startswith('self'))]+[q+a['ses-top-unroll'],
+ q+"(str (do (reset! auto-walk-busy true) (reset! f1-walk-q :left) (ses-top-unroll (reader-accum-push (reader-accum-new) 1) 0 nil nil) [(deref auto-walk-busy) (deref f1-walk-q)]))"])

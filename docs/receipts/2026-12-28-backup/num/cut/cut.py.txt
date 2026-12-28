@@ -1,0 +1,80 @@
+# cut.py <test.vs> <out.vs>: the test's assertions, all of them, as a plain program without clojure.test
+import sys
+src=open(sys.argv[1]).read(); src=src[src.index('(ns '):]
+line0=open(sys.argv[1]).read().split('(ns ')[0].count('\n')
+i=0
+def ws():
+    global i
+    while i<len(src):
+        if src[i] in ' \t\r\n,': i+=1
+        elif src[i]==';':
+            while i<len(src) and src[i]!='\n': i+=1
+        else: return
+def form():
+    global i
+    ws(); s=i; c=src[i]; ln=src.count('\n',0,i)+1+line0
+    if c in '([{': return coll(c,ln)
+    if c=='"':
+        i+=1
+        while src[i]!='"': i+=2 if src[i]=='\\' else 1
+        i+=1; return ('a',src[s:i],ln)
+    if c=='\\':
+        i+=2
+        while i<len(src) and src[i] not in ' \t\r\n,()[]{}";': i+=1
+        return ('a',src[s:i],ln)
+    if c in "'`@": i+=1; return ('p',c,form(),ln)
+    if c=='~':
+        i+=1
+        if src[i]=='@': i+=1; return ('p','~@',form(),ln)
+        return ('p','~',form(),ln)
+    if c=='^': i+=1; m=form(); return ('m',m,form(),ln)
+    if c=='#':
+        if src[i+1] in '({': i+=1; f=coll(src[i],ln); return ('p','#',f,ln)
+        if src[i+1]=='"':
+            i+=1; f=form(); return ('a','#'+f[1],ln)
+        if src[i+1] in "_'": k=src[i:i+2]; i+=2; return ('p',k,form(),ln)
+    while i<len(src) and src[i] not in ' \t\r\n,()[]{}";': i+=1
+    return ('a',src[s:i],ln)
+def coll(o,ln):
+    global i
+    i+=1; xs=[]; e={'(':')','[':']','{':'}'}[o]
+    while True:
+        ws()
+        if src[i]==e: i+=1; return ('c',o,xs,ln)
+        xs.append(form())
+def hd(f): return f[2][0][1] if f[0]=='c' and f[1]=='(' and f[2] and f[2][0][0]=='a' else None
+def out(f):
+    if f[0]=='a': return f[1]
+    if f[0]=='p': return f[1]+out(f[2])
+    if f[0]=='m': return '^'+out(f[1])+' '+out(f[2])
+    h=hd(f); xs=f[2]; ln=f[3]
+    if h=='is':
+        x=xs[1]; k=hd(x)
+        if k=='=' and len(x[2])==3: return '(eq! %d %s %s)'%(ln,out(x[2][1]),out(x[2][2]))
+        if k=='thrown?': return '(ck! %d (try %s false (catch %s e true)))'%(ln,' '.join(map(out,x[2][2:])),out(x[2][1]))
+        if k=='thrown-with-msg?': return '(ck! %d (try %s false (catch %s e (some? (re-find %s (ex-message e))))))'%(ln,' '.join(map(out,x[2][3:])),out(x[2][1]),out(x[2][2]))
+        return '(ck! %d %s)'%(ln,out(x))
+    if h=='testing': return '(do '+' '.join(map(out,xs[2:]))+')'
+    assert h not in ('are','use-fixtures','run-tests'),(h,ln)
+    return f[1]+' '.join(map(out,xs))+{'(':')','[':']','{':'}'}[f[1]]
+forms=[]; ws()
+while i<len(src): forms.append(form()); ws()
+nsf=forms[0]; o='(ns cut.prog'
+for x in nsf[2][2:]:
+    if hd(x)==':require':
+        r=[y for y in x[2][1:] if 'clojure.test' not in out(y)]
+        if r: o+='\n  (:require '+'\n            '.join(map(out,r))+')'
+    elif x[0]=='c' and x[1]=='(': o+='\n  '+out(x)
+o+=''')
+(println "LOADED")
+(def res (atom [0 0]))
+(defn ck! [n v] (if v (swap! res (fn [p] [(inc (nth p 0)) (nth p 1)])) (do (println "FAIL line" n "false") (swap! res (fn [p] [(nth p 0) (inc (nth p 1))])))))
+(defn eq! [n a b] (if (= a b) (ck! n true) (do (println "expected" (pr-str a)) (println "  actual" (pr-str b)) (ck! n false))))
+(defn run! [nm f] (try (f) (catch Throwable e (println "THROWS" nm (ex-message e)) (ck! nm false))))
+'''.replace('run!','go!'); ts=[]
+for f in forms[1:]:
+    if hd(f)=='deftest':
+        n=out(f[2][1]).split()[-1]; o+='(defn %s [] %s)\n'%(n,'\n  '.join(map(out,f[2][2:]))); ts.append(n); o+='(go! "%s" %s)\n'%(n,n)
+    else: o+=out(f)+'\n'
+o+='(println "DONE" (nth @res 0) "passed" (nth @res 1) "failed")\n'
+open(sys.argv[2],'w').write(o); print(sys.argv[2].split('/')[-1],len(ts),'tests',o.count('(ck! ')+o.count('(eq! ')-4,'assertions')

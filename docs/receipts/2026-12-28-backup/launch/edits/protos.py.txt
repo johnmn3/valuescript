@@ -1,0 +1,7 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/next/src/vs/main/plan.vs'; s=open(p,encoding='latin1').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r(''';; a value may name the functions of its file, which come after it here''',''';; a value may name the functions and protocols of its file, which come after it here''')
+r('''(when (str/starts-with? (:text f) "(defn") (ses/def-head (:text f)))''','''(when (re-find #"^\\(\\s*(defn-?|defprotocol)\\s" (:text f)) (ses/def-head (:text f)))''')
+open(p,'wb').write(s.encode('latin1'))

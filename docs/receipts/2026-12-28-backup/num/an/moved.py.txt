@@ -1,0 +1,40 @@
+# which functions of the profile have changed since the profiled sources (k6img/P), with their own seconds
+import re,sys
+def defs(p):
+    t=open(p).read(); out={}
+    for m in re.finditer(r'^\((?:defn-?|def|defmacro)\s+(?:\^\S+\s+)*(\S+)',t,re.M):
+        i=m.start();d=0;st=False;k=i;o=[]
+        while k<len(t):
+            c=t[k]
+            if st:
+                o.append(c)
+                if c=='\\': k+=1; o.append(t[k])
+                elif c=='"': st=False
+            elif c=='"': st=True; o.append(c)
+            elif c==';':
+                while t[k]!='\n': k+=1
+                o.append(' ')
+            elif c=='\\': o.append(t[k:k+2]); k+=1
+            else:
+                o.append(c)
+                if c in '([{': d+=1
+                elif c in ')]}':
+                    d-=1
+                    if d==0: break
+            k+=1
+        out[m[1]]=re.sub(r'\s+',' ',''.join(o))
+    return out
+if __name__=='__main__':
+    P='/home/user/k6img/P/src/vs/';R='/tmp/claude-0/s/034846819771/scratchpad/r2d/src/vs/';H='/home/user/valuescript/src/vs/'
+    tot=0;ch=0;A={}
+    for f in('analyzer','analyzer_scope'):
+        a,h,b=defs(P+f+'.vs'),defs(H+f+'.vs'),defs(R+f+'.vs'); A['vs.'+f.replace('_','-')]=(a,h,b)
+        print(f,'P->tree',[n for n in h if a.get(n)!=h[n]]); print(f,'tree->r2d',[n for n in b if h.get(n)!=b[n]])
+    for l in open('/tmp/claude-0/s/034846819771/scratchpad/an/profile.tsv'):
+        p=l.split('\t')
+        if len(p)<3 or '/' not in p[2]: continue
+        ns,n=p[2].split('/',1); a,h,b=A[ns]; v=float(p[0]); tot+=v
+        if a.get(n)!=b.get(n):
+            ch+=v
+            if v>.05: print('changed since the profile',v,n,'in tree' if a.get(n)!=h.get(n) else 'in r2d')
+    print(round(tot,1),round(ch,1))

@@ -1,0 +1,8 @@
+# the functions of run.vs as hv's vs.main.cutx, and the changed sources
+J=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd /dev/shm/rx/rep; rm -rf /dev/shm/rx/rep/rc-dry; [ -e emb ] || echo x > emb
+export REF=$(ls -d /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/kept/run-records/*/*/ | sed 's#/$##')
+FREEMB=9000 DRY=1 VSA=$J/f10/src/vs/ XMX=1300m CUTOUT=/dev/shm/rx/wv/hv/in/cut LIM=200 bash $J/jv/run.sh runcut.clj /dev/shm/rx/rep/front /dev/shm/rx/rep/rc-dry /dev/shm/rx/rep/emb 2>&1 | grep -v Reflection | tail -2 | cut -c1-300
+python3 -I -c "
+import re
+s=open('/dev/shm/rx/rep/cutx.vs',encoding='latin1').read(); s=s.replace('(ns cutx ','(ns vs.main.cutx ',1); s=re.sub(r'\(defn- (cut-harvest!|session-cut|session-records!)',r'(defn \1',s); open('/dev/shm/rx/wv/hv/vs/main/cutx.vs','w',encoding='latin1').write(s)"
+for x in cut fs plan read; do cmp -s $J/f10/src/vs/main/$x.vs /dev/shm/rx/wv/hv/vs/main/$x.vs || cp $J/f10/src/vs/main/$x.vs /dev/shm/rx/wv/hv/vs/main/; done; cp $J/f10/src/vs/toolchain/*.vs /dev/shm/rx/wv/hv/vs/toolchain/

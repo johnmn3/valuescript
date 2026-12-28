@@ -1,0 +1,65 @@
+import sys
+p,q=sys.argv[1:3]
+s=open(p,encoding='utf-8').read()
+a='''    if (len < 3 || strcmp(e->d_name + len - 2, ".c") != 0) continue;
+'''
+assert s.count(a)==1
+s=s.replace(a,a+'''    if (len > 6 && !strcmp(e->d_name + len - 6, ".one.c")) continue; /* made of the others (one_text) */
+''')
+a='''static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
+'''
+i=s.index('/* objcache: each file\'s object is looked up in, and published to')
+assert s.count(a)==1
+s=s[:i]+'''/* A SMALL MODULE IS ONE TEXT. The emitter parts every module's functions into five files beside the main one, so that a
+ * large module's compiles run side by side. A module a compile session builds is one definition: MEASURED 2026-12-28 (this
+ * box, cc-wasm-boot, 613 modules of three sessions) half of them hold under 5,230 B of C in all, nine of ten under 16,595,
+ * and 600 were six compiler starts each. One of 33 KB: its six files 569 ms of compiler, one after another; as one text
+ * 200 ms. So where all of a module's files are small they are compiled as one: the parts, then the main file, their one
+ * header once. It stands beside them as <base>.one.c (list_c passes it by). A named build's files are its objects' keys
+ * and stay apart. */
+#define ONE_TEXT_BYTES (128 * 1024)
+static int one_text(const char *cdir, char **srcs, int n) {
+  static const char inc[] = "#include \\"module.h\\"\\n";
+  char out[4600], tmp[4700], *text = malloc(ONE_TEXT_BYTES + 1);
+  size_t len = 0;
+  int main_ = -1, ok = text != 0;
+  for (int i = 0; ok && i < n; i++) if (strchr(srcs[i], '.') == strrchr(srcs[i], '.')) { ok = main_ < 0; main_ = i; }
+  ok = ok && main_ >= 0;
+  for (int k = 0; ok && k <= n; k++) {
+    int i = k < n ? k : main_;
+    char src[4600];
+    size_t at = len, r;
+    if (k < n && k == main_) continue;
+    snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+    FILE *f = fopen(src, "rb");
+    if (!f) { ok = 0; break; }
+    r = fread(text + len, 1, ONE_TEXT_BYTES + 1 - len, f);
+    fclose(f);
+    len += r;
+    if (len > ONE_TEXT_BYTES || r < sizeof inc - 1 || memcmp(text + at, inc, sizeof inc - 1)) { ok = 0; break; }
+    if (at) { memmove(text + at, text + at + sizeof inc - 1, r - (sizeof inc - 1)); len -= sizeof inc - 1; }
+  }
+  if (ok) {
+    snprintf(out, sizeof out, "%s/%.*s.one.c", cdir, (int) (strlen(srcs[main_]) - 2), srcs[main_]);
+    snprintf(tmp, sizeof tmp, "%s.%ld", out, (long) getpid());
+    FILE *f = fopen(tmp, "wb");
+    ok = f != 0;
+    if (f) { ok = fwrite(text, 1, len, f) == len; ok = fclose(f) == 0 && ok; }
+    ok = ok && rename(tmp, out) == 0;
+    if (!ok) remove(tmp);
+  }
+  if (ok) {
+    for (int i = 0; i < n; i++) free(srcs[i]);
+    srcs[0] = xstrdup(strrchr(out, '/') + 1);
+  }
+  free(text);
+  return ok;
+}
+
+'''+s[i:]
+a='''  if (n == 0) die(73, "compile: no C files in", cdir);
+'''
+assert s.count(a)==1
+s=s.replace(a,a+'''  if (shared && n > 1 && one_text(cdir, srcs, n)) n = 1;
+''')
+open(q,'w',encoding='utf-8').write(s)

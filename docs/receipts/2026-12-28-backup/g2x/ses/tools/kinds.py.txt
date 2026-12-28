@@ -1,0 +1,7 @@
+import collections,sys; from evd import *
+def tk(w): b=struct.pack('<I',w); return b.decode('latin1') if all(32<=x<127 for x in b) else hex(w)
+a=rd('sn/%s.ev'%sys.argv[1]); K=collections.defaultdict(lambda:[0,[collections.Counter() for _ in range(3)]])
+for e in a:
+    k=K[tk(e[3])]; k[0]+=1
+    for j,x in enumerate(e[25:28]): k[1][j][x]+=1
+for n,(c,w) in sorted(K.items(),key=lambda z:-z[1][0]): print('%-10s %7d'%(n,c),'  distinct +4 %d +8 %d +12 %d'%tuple(len(x) for x in w), ' commonest', [hex(x.most_common(1)[0][0]) for x in w])

@@ -1,0 +1,3 @@
+# two.sh <dir> <rc>: the program twice through the real vs run with a cache of its own, each timed, how it ran said
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; [ -n "$KEEP" ] || rm -rf /dev/shm/rc-$2
+for i in 1 2; do s=$(date +%s.%N); FRONT=${FRONT:-$N/front/front5.wasm} RC=$2 timeout ${LIM:-600} bash $N/r.sh $1 vs run m.vs > /dev/shm/$2.$i.out 2> /dev/shm/$2.$i.err; r=$?; e=$(date +%s.%N); echo "launch $i rc $r $(echo "$e-$s"|bc) s: $(head -c 400 /dev/shm/$2.$i.out)"; tail -c 1500 /dev/shm/$2.$i.err; head -3 /dev/shm/rc-$2/u/vs/run-launch/* | cut -c1-200; done

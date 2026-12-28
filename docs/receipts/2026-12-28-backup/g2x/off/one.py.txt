@@ -1,0 +1,14 @@
+import sys
+src=open('ev.py').read().split("want=")[0]; exec(src); a=sys.argv
+cur=None; evs=[]
+for l in open(O+'ev'):
+    if l.startswith('--'): p=l.split(); cur=p[2] if p[1].startswith('@T1') and len(p)>2 else None; continue
+    if l[0]!='B' and cur==a[1]: evs.append(l.split())
+# find iteration boundaries: opens whose owner is R:tr/
+SK=('tally/','alloc/','program/leg:r.','R:__form','<')
+def own(p): return [nm(int(x,16)) for x in p[4:]]
+idx=[i for i,p in enumerate(evs) if p[0]=='open' and any(s.startswith('R:tr/') for s in own(p)[:4])]
+print(len(evs),len(idx)); i0,i1=idx[50],idx[51]
+for p in evs[i0:i1+1]:
+    st=own(p); st=st[:next((k for k,s in enumerate(st) if s.startswith('R:tr/')),len(st))+1]
+    print(p[0],p[1],p[2],p[3],' < '.join(s.replace('vs.core/','').replace('program/','P:').replace('prog:vs.core/','') for s in st[:int(a[2])]))

@@ -1,0 +1,3 @@
+T=/tmp/claude-0/s/034846819771/scratchpad/bench/after; O=/dev/shm/g2x/ses/c; Q=/root/.cache/vs/aot/.toolchain; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 5000 ] || { echo short $r; exit 9; }
+time timeout 900 java -Xss64m -Xmx3400m -XX:+UseParallelGC -XX:+ExitOnOutOfMemoryError -cp $Q/emit-c-25d829fefe1ddd07:$Q/lib/wasm-1.2.0.jar spike.modc.ModC $T/src/vs/kernel/wasm/valuescript-dev.wasm $O/module.c --split 8 --names $T/src/vs/kernel/wasm/valuescript-dev.names 2>&1 | tail -20; echo rc ${PIPESTATUS[0]}; ls -la $O; du -sm $O; /home/user/k6logs/ram

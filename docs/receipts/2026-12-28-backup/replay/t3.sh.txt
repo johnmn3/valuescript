@@ -1,0 +1,2 @@
+J=/tmp/claude-0/s/034846819771/scratchpad/la/s3; bash /dev/shm/rx/wv/gen.sh
+VSA=$J/f10/src/vs/ XMX=900m bash $J/jv/run.sh /dev/shm/rx/rep/scut.clj 2>&1 | grep '^ok\|FAIL\|rror' | cut -c1-120; VSA=$J/f10/src/vs/ XMX=900m bash $J/jv/run.sh /dev/shm/rx/rep/cutt.clj 2>&1 | grep 'fail\|rror' | cut -c1-200

@@ -1,0 +1,14 @@
+--- a/docs/cohost-in-vs/PLAN.md
++++ b/docs/cohost-in-vs/PLAN.md
+@@ -87,8 +87,9 @@
+ and the family is served from its records (K2/K3). Names the source keeps for itself are left out (its
+ `:refer-clojure :exclude`, its other refers, its own defs). Off the surface: the families and their closure, the
+ compiler's tree, `.cljs`, and `VS_CORE=vs` (the opt-out).
+-Stage 1: programs, their libraries and the root `toolchain/*.vs` tools. Stage 2: the front (`src/vs/main`,
+-`src/vs/toolchain`) once a front compiled on the surface builds itself.
++Stage 1: programs and their libraries. Stage 2: the front (`src/vs/main`, `src/vs/toolchain`) once a front compiled on the
++surface builds itself, and the build tools (`toolchain/*.vs`, `bazel/rules_vs`). As of 2026-12-25 78 of the 91 root tools,
++55 of the 59 files of `src/vs/toolchain` and 28 of the 33 of `bazel` run on VS's own core, by the marker on their ns form.
+ Done bar: a program using bare core names answers from cohost.core (its module names `cohost.core/…` rows); the
+ named tests pass on the surface; the cost of a program's first run and of the bench's cases measured and written here.
+ 

@@ -1,0 +1,14 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/deps.clj")
+(alter-var-root #'plan/changing memoize)
+(def builtin (into [] (map second) (re-seq #"(?m)^(\S+)" (or (rd "/dev/shm/rx/builtin.txt") ""))))
+(println "builtin" (count builtin))
+(doseq [w (rest *command-line-args*)]
+  (let [n (first (keep-indexed (fn [i l] (when (str/ends-with? l w) i)) files)) l (nth files n)
+        part (subvec files 0 (inc n)) txt (rd (str R "/src/" l))
+        ix (plan/index (into [["" (str "\n" (rd (str O "units/eve.deps")))]] (map (fn [f] [f (str "\n" (rd (str O "units/" f ".deps")))]) part)))
+        _ (at "index" (count (:defs ix)))
+        used (plan/names-in ix txt) mt (plan/macro-text txt (filter (fn [d] (= (:part d) (inc n))) (:defs ix)))
+        deep (if mt (plan/names-in ix mt) []) _ (at "names" (count used) "deep" (count deep))
+        r (plan/reach ix used deep builtin (fn [d] (= 0 (:part d))))]
+    (at w "run" (count (:run r)) "fact" (count (:fact r)) "clo" (count (:clo r)) "statements run" (count (filter (fn [x] (str/includes? x "/__form")) (:run r)))
+        "StringBuilder" (contains? (:run r) "java.lang.StringBuilder/__form15"))))

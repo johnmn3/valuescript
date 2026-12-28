@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front9.wasm RC=t0 VS_LIB_ROOTS=$N/ov/build/killed-launch-1798395416162/lib
+s=$SECONDS; flock /home/user/k6logs/heavy.lock timeout 200 bash $N/r.sh $N/ov bin/vs run build/killed-launch-1798395416162/p.vs > $N/kl.out 2> $N/kl.err; echo "rc $? $((SECONDS-s)) s"

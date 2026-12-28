@@ -1,0 +1,40 @@
+# bis.py <file suffix> <trap|fn NAME>: which definitions outside the reach the compile of a file needs too: the session run with the reach
+# and part of the rest, halved until the smallest part is left. trap: the session ends; else record NAME comes out as with everything
+import sys,subprocess,os,time
+suf,what=sys.argv[1],sys.argv[2]; sys.argv=['x',suf,'reach','/dev/shm/rx/b']
+src=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/reachx.py').read(); head,tail=src.split("os.makedirs(out,exist_ok=True)")
+exec(head); base=set(keep); deep0=set(deep); N='/tmp/claude-0/s/034846819771/scratchpad/la/s3'; runs=[0]
+sys.path.insert(0,N)
+CMD='''mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache /root/.cache || exit 9
+cd /dev/shm/rx; export VS_AOT_DIR=%s/w9/T2/src/engine/aot VS_AOT=%s/w9/T2/src/engine/aot/out/vs-aot VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar VS_TYPES=0
+timeout 100 %s/w9/T2/src/engine/aot/out/vs-embed-native --engine $VS_AOT --exec-load abi --dir /dev/shm/rx/b::/ %s/all/img/byform4.wasm session lazy macros library session.vs < b.in > b.out 2> b.err'''%(N,N,N,N)
+def leaves(nm):   # the leaves of the record of a name in the dump
+    import rxcmp_lib as r
+    return r.of('/dev/shm/rx/b',nm)
+def bad(extra):
+    global keep,deep
+    runs[0]+=1; keep=base|set(extra); deep=deep0|set(extra); subprocess.run(['rm','-rf','/dev/shm/rx/b']); g=dict(globals()); exec("os.makedirs(out,exist_ok=True)"+tail.split("print('%s %s: before")[0],g)
+    subprocess.run(['unshare','-m','bash','-c',CMD])
+    o=open('/dev/shm/rx/b.out','rb').read(); n=sum(l[:2]==b'D ' for l in o.split(b'\n'))
+    if what=='trap': return n<g['k']-sum(1 for l in open('/dev/shm/rx/b.in','rb').read().split(b'\n') if l.startswith(b'inst '))
+    return leaves(sys.argv_nm)!=want
+rest=[x for f,g,b in gs for x in g if x['name'] is not None and x['name'] not in base]
+file_of={}
+for f,g,b in gs:
+    for x in g:
+        if x['name'] is not None: file_of.setdefault(x['name'],f)
+names=list(dict.fromkeys(x['name'] for x in rest)); 
+if what!='trap': 
+    sys.argv_nm=what.encode(); want=None; bad(names); want=leaves(sys.argv_nm); print('want',len(want))
+print('reach alone bad:',bad([])); print('with all the rest bad:',bad(names),'candidates',len(names),flush=True)
+def dd(cs):       # smallest part whose adding makes it good (one minimal set)
+    need=[]; cs=list(cs)
+    while True:
+        lo,hi=0,len(cs)            # least prefix that, with need, is good
+        if not bad(need): return need
+        while lo+1<hi:
+            m=(lo+hi)//2
+            if bad(need+cs[:m]): lo=m
+            else: hi=m
+        need.append(cs[hi-1]); cs=cs[:hi-1]; print('  needs',cs and '' , need[-1], file_of[need[-1]], 'runs',runs[0],flush=True)
+r=dd(names); print('SMALLEST',r); print('BIS-END')

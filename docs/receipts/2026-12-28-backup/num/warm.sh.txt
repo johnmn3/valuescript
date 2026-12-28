@@ -1,0 +1,4 @@
+# before the timed-out runs of a hold: the native builds they start with. Exit 1 when one had to be built: that hold runs nothing else
+source /home/user/k6logs/env; r=0; A=/home/user/valuescript/src/engine/aot/out/vs-aot; W=/home/user/valuescript/src/vs
+for m in $W/kernel/wasm/valuescript.wasm $W/kernel/wasm/valuescript-dev.wasm $W/main/front.wasm /home/user/k6img/pp/link/byform.wasm; do
+$A --built $m > /dev/null 2>&1 || { s=$(date +%s); $A --build $m > /tmp/claude-0/s/034846819771/scratchpad/num/warm.log 2>&1; echo "$(date +%T) built $m rc $? $(($(date +%s)-s)) s" >> /tmp/claude-0/s/034846819771/scratchpad/num/warm.sum; r=1; }; done; exit $r

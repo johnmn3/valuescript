@@ -1,0 +1,8 @@
+# r9seed.sh: front9: the start cache (VS's own parts only), its objects and modules before the clock; a copy of it for the tests (rc-t0)
+. /tmp/claude-0/s/034846819771/scratchpad/la/s3/kit.sh; export FRONT=$N/front/front9.wasm; unset OV8; echo "== front9, $SW, $(TZ=America/New_York date '+%-I:%M %p') ET"
+bash $N/seed9.sh t9; V=/dev/shm/rc-t9/u; K=$V/vs-hosts/eve-stream/742ab6d872b8e73709b1f5d9
+# the whole stream's records' objects, as a pack would carry them
+{ echo "core $N/all/nb/core3.run"; echo "root $N/ov/records"; cat $K/run; echo; echo "root $V/vs/none"; echo program; } > d9.list
+s=$(date +%s%N); RC=t9 bash $N/r.sh $M $N/w9/T2/src/engine/aot/out/vs-aot --records $M/d9.list $M/d9.run 2>&1 | tail -3 | cut -c1-300; echo "whole stream's objects: rc ${PIPESTATUS[0]} $(( ($(date +%s%N)-s)/1000000 )) ms, $(wc -l < d9.run) lines, $(du -sm $V/vs/aot/.records | cut -f1) MB"; rm -rf /dev/shm/rc-t9/u/vs/aot/.c-text
+for w in $FRONT $N/all/img/byform4.wasm $N/all/nb/core3.wasm; do for i in 1 2; do s=$(date +%s%N); RC=t9 bash $N/r.sh $M $N/w9/T2/src/engine/aot/out/vs-aot --build $w > /dev/null 2>&1; echo "module of $(basename $w) asked $i: $(( ($(date +%s%N)-s)/1000000 )) ms"; done; done
+save t9; rm -rf /dev/shm/rc-t0; mkdir -p /dev/shm/rc-t0/u/vs /dev/shm/rc-t0/w; for x in /dev/shm/st-t9/vs/*; do case $x in */aot) cp -al $x /dev/shm/rc-t0/u/vs/;; *) cp -a $x /dev/shm/rc-t0/u/vs/;; esac; done; cp -a /dev/shm/st-t9/vs-hosts /dev/shm/rc-t0/u/; ls -la /dev/shm/rc-t0/u/vs | cut -c1-90; echo "ram $(/home/user/k6logs/ram)"; echo R9SEED-END

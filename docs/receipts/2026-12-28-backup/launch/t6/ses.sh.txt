@@ -1,0 +1,36 @@
+# ses.sh: the own-file edit's session of C, its answers with their times
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N W=/dev/shm/t6ses; R=/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs; rm -rf $W; mkdir -p $W/w; U=$1
+cp $U/eve.vsrb $W/w/; cp $R/bundle-2af0579c54581b68.vsrb $W/w/a.vsrb; cp $R/bundle-9c8104ea4f966a63.vsrb $W/w/b.vsrb; F='lib%home%user%um%src%usermanager%controllers%user.clj'; cp "$R/src/$F" $W/w/
+python3 -I - $W/w "$F" <<'P2'
+import sys,re
+w,f=sys.argv[1:]; t=open(w+'/'+f,encoding='utf-8').read()
+i=t.index('(ns'); d=0; j=i; 
+while True:
+    c=t[j]
+    if c=='"':
+        j+=1
+        while t[j]!='"': j+= 2 if t[j]=='\\' else 1
+    elif c in '([{': d+=1
+    elif c in ')]}':
+        d-=1
+        if d==0: break
+    j+=1
+ns=t[i:j+1]; o=b''
+def r(op,i,b):
+    global o
+    b=b.encode(); o+=('%s %d %d\n'%(op,i,len(b))).encode()+b
+r('inst',0,'eve.vsrb'); r('inst',1,'a.vsrb'); r('inst',2,'b.vsrb'); r('eval',3,ns); r('load',4,f); r('emit',5,''); r('dump',6,'')
+open(w+'/../in','wb').write(o)
+P2
+unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache /root/.cache || exit 9
+export VS_AOT_DIR=$N/w9/T/src/engine/aot VS_AOT=$N/w9/T/src/engine/aot/out/vs-aot VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar VS_TYPES=0
+cd $W; $N/w9/T/src/engine/aot/out/vs-embed-native --engine $VS_AOT --exec-load abi --dir $W/w::/ $N/all/img/${IMG:-byform4}.wasm session lazy macros library session.vs < in 2> err | python3 -u -c "
+import sys,time
+t=time.time(); last={}
+for l in sys.stdin.buffer:
+    k=l.split(b\" \",2)[:2]; k=b\" \".join(k).decode(\"latin1\"); n=k.split(\" \")[0]
+    if n in \"ISDMQT\" or n==\"E\": print(\"%7.2f %s\"%(time.time()-t,l[:150].decode(\"latin1\").rstrip()))
+    last[n]=(time.time()-t,last.get(n,(0,0))[1]+1)
+print(last)
+"; tail -3 err; ls -la w | head -5; du -sh w'

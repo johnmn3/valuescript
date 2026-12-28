@@ -1,0 +1,14 @@
+# lib2.sh: a hard-linked copy of bench/after whose layer holds VS's own files too: the whole stream, its native library
+S=/tmp/claude-0/s/034846819771/scratchpad; B=$S/bench; X=$B/after-own; F=/dev/shm/rx/st-stream; M=/dev/shm/rx/st-lm; H=$B/runs/lib2-home
+[ -e $X ] || cp -al $B/after $X; K=$X/src/vs/kernel/wasm/valuescript-run.stream; A=$X/src/engine/aot
+[ "$(readlink -f $X)" = "$X" ] || exit 1
+k=0wn0$(cat $F/files.sha256 $F/p.rec | sha256sum | cut -c1-20)
+rm -rf "${K:?}"; cp -r $F $K; echo $k > $K/key
+rm -rf /dev/shm/rx/st-lm; s=$(date +%s%N); $A/out/vs-aot --lift $K $M | tail -2; echo "lift $(( ($(date +%s%N)-s)/1000000 )) ms, distinct $(wc -l < $M/list)"
+for y in $(cat /dev/shm/rx/after/lbad); do grep -v " $y" $M/list | grep -v "/$y" > $M/l2; mv $M/l2 $M/list; done; echo "to build $(wc -l < $M/list)"
+mv $A/prebuilt/records $A/prebuilt/records.aside
+for i in 1 2 3; do rm -rf "${H:?}"; mkdir -p $H; s=$(date +%s%N)
+ env -i HOME=$H PATH=/usr/local/bin:/usr/bin:/bin VS_HOST_CC=1 $A/out/vs-aot --records $M/list /dev/shm/rx/st-lrun > /dev/shm/rx/st-lay.$i 2>&1; r=$?; echo "library round $i rc $r $(( ($(date +%s%N)-s)/1000000 )) ms: $(tail -1 /dev/shm/rx/st-lay.$i | cut -c1-200)"; [ $r = 0 ] && break
+ c=$(ls -d $H/.cache/vs/aot/.records/*/linux*/*.tmp.*/c | tail -1); x=$(grep -lE '__attribute___[0-9a-f]{16}' $c/*.c | xargs -r grep -ohE '__attribute___[0-9a-f]{16}' | sort -u | sed 's/__attribute___//'); echo "not compilable: $x"; [ -n "$x" ] || break; for y in $x; do echo $y >> /dev/shm/rx/st-lbad; grep -v "$y" $M/list > $M/l2; mv $M/l2 $M/list; done; done
+mv $A/prebuilt/records.aside $A/prebuilt/records
+D=$A/prebuilt/session/linux-x86_64; so=$(ls $H/.cache/vs/aot/.records/*/linux*/*.so); n=$(cat $H/.cache/vs/aot/.records/*/linux*/*.sha | wc -l); echo "in the library $n"; rm -f $D/cb4c45f795c253ed4bdf4855.so; mv $so $D/$k.so; ls -la $D | tail -1; rm -rf "${H:?}"; df -m / | tail -1; echo LIB2-END

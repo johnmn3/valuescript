@@ -1,0 +1,35 @@
+import re,subprocess
+R='/dev/shm/g2x/repo/src/vs/'; J='/tmp/claude-0/s/034846819771/scratchpad/la/mk/jv/'
+def forms(p):
+    s=open(p,encoding='latin1').read(); L=re.split(r'\n(?=\()',s); out={}
+    for f in L:
+        m=re.match(r'\((?:def\w*-?)\s+(?:\^:?\w+\s+)*([^\s()]+)',f)
+        if m: out.setdefault(m.group(1),f.split('\n;;')[0])
+    return out
+def need(src,have,roots):
+    F=forms(src); H=set(forms(have))-{'provenance','record-digest','provenance-cuts','read-record','header-keys','split-forms','source-digests','stamp-digest'}; order=list(F); want=set(); w=list(roots)
+    while w:
+        n=w.pop()
+        if n in want: continue
+        want.add(n)
+        for t in set(re.findall(r'[A-Za-z*!?<>=+/_.-][A-Za-z0-9*!?<>=+/_.%-]*',re.sub(r'"(?:\\.|[^"\\])*"','""',F[n]))):
+            if t in F and t not in H and t not in want: w.append(t)
+    return [F[n] for n in order if n in want],[n for n in order if n in want]
+a,an=need(R+'toolchain/session.vs',J+'ss.clj',['partition-set','collect','read-record-header','order-defs','split-forms','stamp-digest'])
+b,bn=need(R+'toolchain/records.vs',J+'reca.clj',['program-run','read-record','record-digest','leaf-clos'])
+print(an,bn)
+fx=lambda t:t.replace('(.charCodeAt ','(shim/cca ').replace('catch :default','catch Throwable')
+st=open(R+'main/library_store.vs',encoding='latin1').read(); st=st[st.index('(defn- lines'):]
+o=open('/tmp/claude-0/s/034846819771/scratchpad/g2x/st/store.clj','w',encoding='latin1')
+o.write('''(require 'reca 'ss '[clojure.string :as str])
+(create-ns 'fs)
+(intern 'wasi 'path-rename (fn [a z] (.renameTo (java.io.File. ^String a) (java.io.File. ^String z)) 0))
+(let [f (fn [p] (java.io.File. ^String p)) i (fn [n v] (intern 'fs n v))]
+ (i 'directory? #(.isDirectory (f %))) (i 'file? #(.isFile (f %))) (i 'list-names #(some-> (.list (f %)) vec))
+ (i 'read-text #(when (.isFile (f %)) (String. (java.nio.file.Files/readAllBytes (.toPath (f %))) "ISO-8859-1")))
+ (i 'write-file (fn [p t] (java.nio.file.Files/write (.toPath (f p)) (.getBytes ^String t "ISO-8859-1") (make-array java.nio.file.OpenOption 0)) true))
+ (i 'copy-file (fn [a z] (java.nio.file.Files/copy (.toPath (f a)) (.toPath (f z)) ^"[Ljava.nio.file.CopyOption;" (into-array java.nio.file.CopyOption [java.nio.file.StandardCopyOption/REPLACE_EXISTING])) true))
+ (i 'mkdirs #(.mkdirs (f %))) (i 'unique #(str (System/nanoTime)))
+ (i 'rename (fn [a z] (try (java.nio.file.Files/move (.toPath (f a)) (.toPath (f z)) ^"[Ljava.nio.file.CopyOption;" (into-array java.nio.file.CopyOption [java.nio.file.StandardCopyOption/ATOMIC_MOVE])) true (catch java.io.IOException _ false))))
+ (i 'rm-rf (fn rm [p] (when (.isDirectory (f p)) (doseq [n (.list (f p))] (rm (str p "/" n)))) (.delete (f p)))))
+(in-ns 'ss)\n'''+fx('\n'.join(a)).replace('(slurp ','(fs/read-text ')+"\n(in-ns 'reca)\n"+fx('\n'.join(b))+"\n(ns store (:require [clojure.string :as str]))\n(alias 'records 'reca) (alias 'ses 'ss)\n(clojure.core/alter-meta! #'reca/leaf-clos dissoc :private)\n"+st+'\n')

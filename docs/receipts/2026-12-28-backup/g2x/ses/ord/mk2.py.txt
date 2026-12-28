@@ -1,0 +1,50 @@
+f='new/src/vs/kernel/wasm/program_runtime.vs'; s=open(f,encoding='utf8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b)
+r('''so a form names its
+     ;; functions alike wherever it is compiled, and the same text compiled again (a macro in it may mean something else by
+     ;; then) gets names of its own. It was''','''so a form names its
+     ;; functions alike wherever it is compiled. It was''')
+r('''     ;; the private name s with the form's digest, where a session gave one
+     (wasm/defn- lf_ofform [s]
+       (wasm/let [d 0]
+         (wasm/set! d (form_digest))
+         (intern_leaf (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s))))   ;; "-"
+     (wasm/defn- lf_name []
+       (lf_ofform (scat (mklit 1852206081 0 4) (dec_leaf (form_nth)))))   ;; 01 'l' 'f' 'n'
+''','''     ;; the private name s with the form's digest, where a session gave one, and with h, the content of what it names ($cidh,
+     ;; as a closure's name is). One text may stand twice in a file and a macro in it mean something else the second time; a
+     ;; session that compiles only the second (the first's records kept) counts from 1 again, and two texts may have one
+     ;; digest: so the number and the digest alone could give two functions one name. With the content in it, two private names
+     ;; are one name only when their code is one
+     (wasm/defn- lf_ofform [s :- :i32 h :- :i64]
+       (wasm/let [d 0 c 0]
+         (wasm/set! d (form_digest))
+         (wasm/set! c (scat (scat (mklit 45 0 1) (lf_hex (wasm/i32-wrap-i64 (wasm/shr-u h 32N)))) (lf_hex (wasm/i32-wrap-i64 h))))   ;; "-"
+         (intern_leaf (scat (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s) c))))
+     (wasm/defn- lf_cid {:return :i64} [x]
+       (cidh (wasm/i64-const "0xcbf29ce484222325") x 0))
+     (wasm/defn- lf_name [h :- :i64]
+       (lf_ofform (scat (mklit 1852206081 0 4) (dec_leaf (form_nth))) h))   ;; 01 'l' 'f' 'n'
+''')
+r('''(wasm/let [n 0 i 0 bs 0 m 0 nms 0 j 0 f 0 d 0 body 0 l 0 dk 0 tk 0]
+         (wasm/when (wasm/zero? (pw_ok x)) (wasm/return acc))''','''(wasm/let [n 0 i 0 bs 0 m 0 nms 0 j 0 f 0 d 0 body 0 l 0 dk 0 tk 0 h :- :i64 0]
+         (wasm/when (wasm/zero? (pw_ok x)) (wasm/return acc))''')
+r('''           (wasm/set! nms (ppblk 1818850164 m))
+           (wasm/block d
+             (wasm/loop lp
+               (wasm/br-if d (wasm/>= j m))
+               (wasm/i32-store (wasm/+ (wasm/+ nms 24) (wasm/shl j 2))
+                 (lf_name))''','''           (wasm/set! nms (ppblk 1818850164 m))
+           (wasm/set! h (lf_cid x))   ;; the whole letfn's: its fns name one another
+           (wasm/block d
+             (wasm/loop lp
+               (wasm/br-if d (wasm/>= j m))
+               (wasm/i32-store (wasm/+ (wasm/+ nms 24) (wasm/shl j 2))
+                 (lf_name h))''')
+r('''$form_nth numbers it, and the form's digest names it among a program's records
+         ;; ($lf_ofform).''','''$form_nth numbers it, and the form's digest and its own content name it among a
+         ;; program's records ($lf_ofform).''')
+r("(mklit 35 0 1)) (dec_leaf (form_nth)))))   ;; 0x01","(mklit 35 0 1)) (dec_leaf (form_nth))) (lf_cid init)))   ;; 0x01")
+open(f,'w',encoding='utf8').write(s)

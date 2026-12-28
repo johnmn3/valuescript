@@ -1,0 +1,15 @@
+# processor seconds of front, session, C compiler per 20 s of the launch
+import sys,re
+snap=[]
+for l in open(sys.argv[1],errors='replace'):
+    if re.fullmatch(r'\d+\n',l): snap.append((int(l),{})); continue
+    m=re.match(r'\s*(\d+)\s+(\d+)\s+(\d+)\s(.*)',l)
+    if m and snap: snap[-1][1][m[2]]=(int(m[3]),m[4])
+t0=snap[0][0]; prev={}; row=[0,0,0,0,0]; nxt=20
+K=lambda a: 0 if ' run um_run' in a and 'VS_FRONT' in a or 'fr2/out/front' in a or 'eb5ffa3d' in a else 1 if 'exec-load' in a else 2 if 'embed-native mesh' in a else 3 if 'cc1' in a or a.startswith('as ') or 'collect2' in a or ' ld' in a else 4
+for t,s in snap:
+    for p,(c,a) in s.items():
+        d=c-(prev[p][0] if p in prev and prev[p][0]<=c else 0); 
+        if d>0 and t>t0: row[K(a)]+=d
+    prev=s
+    if t-t0>=nxt: print(t-t0,'front',row[0],'session',row[1],'mesh build',row[2],'C',row[3],'rest',row[4]); row=[0]*5; nxt=t-t0+20

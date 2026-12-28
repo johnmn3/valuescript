@@ -1,0 +1,3 @@
+cd /dev/shm/rx/rep
+export FREEMB=9000
+for l in "$@"; do flock /home/user/k6logs/heavy.lock bash rc.sh $l front > rc-$l.log 2>&1; ln -sfn rd/records w-$l/records; flock /home/user/k6logs/heavy.lock python3 -I norm.py $l > eq-$l.log 2>&1; python3 -I oth.py $l >> eq-$l.log 2>&1; echo "$l done"; done; echo V3-END

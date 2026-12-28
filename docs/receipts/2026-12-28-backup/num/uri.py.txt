@@ -1,0 +1,11 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+f='src/java/net/URI.vs'; t=open(f).read()
+a=t.index(';; ── normalize / resolve'); h,z=t[:a],t[a:]
+assert h.count('(int (subs s k (+ k w)))')==1
+h=h.replace('(int (subs s k (+ k w)))','(int (first (vs.core/byte-subs s k (+ k w))))')
+import re
+n=len(re.findall(r'\(subs (?=(s|p|ch) )',h)); h=re.sub(r'\(subs (?=(s|p|ch) )','(vs.core/byte-subs ',h)
+k=0
+for x in ('s','ch','p'): k+=h.count('(count %s)'%x); h=h.replace('(count %s)'%x,'(vs.core/byte-count %s)'%x)
+h=h.replace('(conj acc (byte (+ (* 16','(conj acc (bytes (+ (* 16')
+print(n,k); open(f,'w').write(h+z)

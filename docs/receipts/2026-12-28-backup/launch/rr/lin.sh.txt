@@ -1,0 +1,4 @@
+# lin.sh <dir> <file> <out>: the same program linked, `vs run` on the default core, caches in memory
+source /home/user/k6logs/env; export D=$1 F=$2 X=$3 O=/dev/shm/rr-lin; mkdir -p $O/{u,w,tmp}
+exec unshare -m bash -c 'mount --make-rprivate / ; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$O/u,workdir=$O/w /root/.cache || exit 9; cd $D; export TMPDIR=$O/tmp
+timeout -k 5 900 /home/user/valuescript/bin/vs run $F > $X 2> $X.err < /dev/null; echo "rc $?" >> $X'

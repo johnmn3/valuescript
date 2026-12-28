@@ -1,0 +1,5 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; export PRIO=3; q=/home/user/k6logs/share
+$q bash $N/hc/red.sh def $N/pr/default_core_promise_test.vs; $q bash $N/hc/red.sh def $N/hc/java_hashcode_test.vs
+$q bash $N/S/prog.sh hh J $N/fr/J.lst; cat $N/S/p.hh.J/dif; $q bash $N/S/prog.sh hh K $N/fr/K.lst; cat $N/S/p.hh.K/dif
+$q bash $N/S/prog.sh pp J $N/fr/J.lst; cat $N/S/p.pp.J/dif; $q bash $N/S/prog.sh pp K $N/fr/K.lst; cat $N/S/p.pp.K/dif
+$q bash $N/hc/shim.sh; $q bash $N/hc/red.sh def /home/user/valuescript/test/vs/pkt_a6a_clojure_lang_test.vs

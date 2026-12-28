@@ -1,0 +1,5 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; cd $N/sz; V=/home/user/valuescript/bin/vs; O=/home/user/valuescript/src/engine/aot/out; . /tmp/claude-0/s/034846819771/scratchpad/num/tmpd.sh; export VS_CORE=vs
+for p in $*; do for r in A B; do export VS_CLJ_ROOTS=$N/$r/src
+ $V compile $p.vs -o $p.$r.wasm > $p.$r.log 2>&1; echo "$p $r compile rc=$? size=$(stat -c%s $p.$r.wasm)"
+ $O/vs-aot --build $p.$r.wasm > /dev/null 2>&1; timeout 200 $O/vs-aot --host --dir /::/ $p.$r.wasm > $p.$r.out 2> $p.$r.err; echo run rc=$?; done
+ cmp $p.A.out $p.B.out && echo same output; done

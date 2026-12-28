@@ -1,0 +1,49 @@
+p='src/vs/toolchain/records.vs'; s=open(p,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:120]); s=s.replace(a,b)
+# program-run and run-list after form-texts' definition
+i=s.index('(defn program-run\n'); j=s.index('(defn evestream\n',i)
+blk=s[i:j]; s=s[:i]+s[j:]
+r(';; ── the divergence mark (records.py snapshot / mark_divergence)', blk+';; ── the divergence mark (records.py snapshot / mark_divergence)')
+# installed requests
+r('''  [sdir rows reqsrc every]
+''','''  [sdir rows reqsrc every insts]
+''')
+r('''   source -> [unit atom …]"
+  [sdir rows reqsrc every insts]''','''   source -> [unit atom …]. insts: the requests, past the first mapped one, that installed records too (`write --inst=`):
+   what they brought is no unit of a file, as what the first install brought is none"
+  [sdir rows reqsrc every insts]''')
+r('''        kcov (atom (into (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo))
+                         (range first-mapped)))''','''        kcov (atom (into (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo))
+                         (concat (range first-mapped)
+                                 (mapcat (fn [[rid lo hi]] (when (contains? insts rid) (range lo hi))) starts))))''')
+r('''(units-of sdir rows reqsrc forms)''','''(units-of sdir rows reqsrc forms insts)''')
+r('''        load? (boolean (some (fn [p] (= p "--load")) pairs))
+        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (= p "--load"))) pairs))''','''        load? (boolean (some (fn [p] (= p "--load")) pairs))
+        insts (set (keep (fn [p] (when (starts? p "--inst=") (to-int (subs p 7)))) pairs))
+        pairs (vec (remove (fn [p] (or (starts? p "--overflow=") (starts? p "--inst=") (= p "--load"))) pairs))''')
+r('''and a definition of a form this write holds no compile of stays"''','''and a definition of a form this write holds no compile of stays; a
+   form that made no code is a line `RECORDS-EMPTY <its text's sha256> <source>`. --inst=<request>, one each: a request that
+   installed records after the first mapped one"''')
+r('''    (doseq [src (:k units)]
+      (let [us (om-get units src) produced (atom #{})]''','''    (doseq [src (if load? (distinct (concat (:k units) (map (fn [[_ [src _]]] src) (om-entries reqsrc)))) (:k units))]
+      (let [us (or (om-get units src) []) produced (atom #{})]''')
+r('''          (let [t (when load? (some (fn [u] (get reqbytes (:req @u))) us))]''','''          (let [t (when load? (get reqbytes (get reqof src)))]''')
+r('''                (load-facts! us zs recs spans texts)
+                (swap! produced into kept)))))''','''                (load-facts! us zs recs spans texts)
+                (doseq [d (no-code src us home-of spans texts zs)] (println (cat* "RECORDS-EMPTY " d " " (py-text src))))
+                (swap! produced into kept)))))''')
+r('''(defn program-run
+''','''(defn- no-code
+  "in a `--load` write, the digests of src's forms the session framed no record for, and no record of the tree is of: an ns
+   form, a comment, a macro call that expands to nothing. A form that framed one and has none kept is not among them"
+  [src us have spans texts zrows]
+  (let [made (into (set (keep (fn [z] (when (> (second z) 0) (form-holding spans (nth z 2) (nth z 3)))) zrows))
+                   (keep (fn [u] (let [m @u] (when (some? (:s m)) (form-holding spans (:s m) (:e m))))) us))
+        had (set (keep (fn [[_ [s span _ of]]] (when (= s src) (or span of))) have))]
+    (distinct (keep-indexed (fn [j t] (let [d (sha t)] (when-not (or (contains? made j) (contains? had (cat* "sha256:" d))) d))) texts))))
+
+(defn program-run
+''')
+open(p,'w',encoding='utf8').write(s)

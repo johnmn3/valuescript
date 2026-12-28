@@ -1,0 +1,5 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; H=/home/user/k6logs/share
+while pgrep -f num/q3.sh >/dev/null || pgrep -f num/q2.sh > /dev/null; do sleep 3; done
+$H bash $N/S/both.sh $N/S/nj.00 n0 > $N/S/n0.log 2>&1
+$H bash $N/S/both.sh $N/S/nj.01 n1 > $N/S/n1.log 2>&1
+$H bash $N/S/both.sh $N/S/nj.02 n2 > $N/S/n2.log 2>&1

@@ -1,0 +1,77 @@
+B='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/'
+L=lambda t:t.encode('utf8').decode('latin1')
+def ed(p,subs):
+    s=open(B+p,encoding='latin1').read()
+    for a,b in subs:
+        a=L(a); assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,L(b))
+    b=s.encode('latin1'); open(B+p,'wb').write(b)
+ed('main/run.vs',[
+('''  "a file that stands as its records, whose names a loaded file may take whole (:refer :all, :use, refer: unit-marks' :all):
+   the evals that make its namespace known to the session with the names its definitions have, before its records are
+   installed. The compiler takes such names from a namespace it has compiled, and an installed record compiles nothing.
+''','''  "a file that stands as its records, whose names a loaded file may take whole (:refer :all, :use, refer: unit-marks' :all):
+   the evals that make its namespace known to the session with the names its definitions have, before anything is installed:
+   a declare is a definition, and one after a fact (plan/needs) drops what may be taken in whole of it.
+   The compiler takes such names from a namespace it has compiled, and an installed record compiles nothing.
+'''),
+('''   changed one are no part of the harvest. whole: {logical namespace} of the files that stand whose names a loaded file may
+   take whole (names-given). :types is the bundle that comes first: every file's part of the type table (a
+   summary never depends on which records a session installed), and which definitions of the files that stand are templates;
+   nil where no file stands, whose parts may not be kept (type-bundle! then)"
+''','''   changed one are no part of the harvest. whole: {logical namespace} of the files that stand whose names a loaded file may
+   take whole; :first is what makes them known (names-given). :types is the bundle that comes first: every file's part of the
+   type table (a summary never depends on which records a session installed), and which definitions of the files that stand are
+   analysed again from their texts (plan/needs), whose sources are loaded once the records are installed, before the loaded file;
+   nil where no file stands, whose parts may not be kept (type-bundle! then)"
+'''),
+('''        r (when ix
+            (if (= more :all)
+              (plan/everything ix)
+              (plan/reach ix (into (vec more) (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
+''','''        used (when ix (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
+        need (when ix (plan/needs ix (fn [i] (text-of (:logical (nth part (dec i))))) (set (map (fn [f] (get at (:logical f))) loaded)) used))
+        r (when ix
+            (if (= more :all)
+              (plan/everything ix)
+              (plan/reach ix (into (into (vec more) used) (:names need))
+'''),
+('''                         [(records/template-entries (plan/templates (map (fn [f] (plan/deps-part rd (:logical f))) files)
+                                                                    (map (fn [l] (plan/deps-part rd l)) stand)))]))))
+     :steps (vec (mapcat (fn [i f]
+                           (let [l (:logical f)]
+                             (if (contains? changed l)
+                               (concat (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have)] [[:inst b]]) [[:file l (:nsf f) l]])
+                               (concat (when-let [n (get whole l)] (names-given rd rec l n))
+                                       (when-let [b (get given (inc i))] [[:body (str "unit-" i ".vsrb") b]])))))
+                         (range) part))}))
+''','''                         [(records/template-entries (:marks need))]))))
+     :first (vec (mapcat (fn [f] (let [l (:logical f)] (when-not (contains? changed l) (when-let [n (get whole l)] (names-given rd rec l n))))) part))
+     :steps (loop [i 0 facts [] out []]
+              (if (>= i (count part))
+                out
+                (let [f (nth part i) l (:logical f)]
+                  (if (contains? changed l)
+                    (recur (inc i) []
+                           (-> (into out facts)
+                               (into (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have)] [[:inst b]]))
+                               (conj [:file l (:nsf f) l])))
+                    (recur (inc i)
+                           (into facts (keep (fn [[k t]] (when t [:load (str "facts-" i k ".src") t])) (map vector ["v" ""] (get-in need [:facts (inc i)]))))
+                           (if-let [b (get given (inc i))] (conj out [:body (str "unit-" i ".vsrb") b]) out))))))}))
+'''),
+('''  [ctx img key lay rec {:keys [steps types stream lacks]} eve whole? stamp!]''','''  [ctx img key lay rec {:keys [first steps types stream lacks]} eve whole? stamp!]'''.replace('{:keys [first steps types stream lacks]}','{:keys [steps types stream lacks] known :first}')),
+('''        (when (= op :body) (when-not''','''        (when (or (= op :body) (= op :load)) (when-not'''),
+('''            pre (concat (when (and eve''','''            pre (concat known
+                        (when (and eve'''),
+])
+ed('toolchain/session.vs',[
+('''   [:eval text] or [:file base ns-form logical], each file an `eval` of its ns form and a `load`; then `emit` and `dump`. :insts the
+''','''   [:eval text], [:load file] (nothing of it is written) or [:file base ns-form logical], each file an `eval` of its ns form and
+   a `load`; then `emit` and `dump`. :insts the
+'''),
+('''          (if (= op :eval)
+            (recur (rest ss) (inc rid) (conj out (request "eval" rid base)) mapping (conj reqs ["eval" rid]) insts)
+''','''          (if (or (= op :eval) (= op :load))
+            (recur (rest ss) (inc rid) (conj out (request (name op) rid base)) mapping (conj reqs [(name op) rid]) insts)
+'''),
+])

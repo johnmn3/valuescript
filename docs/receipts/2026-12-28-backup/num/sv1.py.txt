@@ -1,0 +1,7 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+ed('src/vs/cf/worker.vs',('        n (count s)]\n    (loop [i 0 out ""]','        n (vs.core/byte-count s)]\n    (loop [i 0 out ""]'),('(str out (subs s i (inc i)))','(str out (vs.core/byte-subs s i (inc i)))'))
+ed('src/vs/http/url.vs',('(if (and (< (+ i 2) (count s)) (= 37','(if (and (< (+ i 2) (vs.core/byte-count s)) (= 37'),
+ ('        n (count s)]\n    (if (not','        n (vs.core/byte-count s)]\n    (if (not'),
+ ('(apply str (conj out (subs s from n)))','(apply str (conj out (vs.core/byte-subs s from n)))'),
+ ('(conj out (subs s from i) (str (char b)))','(conj out (vs.core/byte-subs s from i) (str (char b)))'),
+ ('(conj out (subs s from i) (str (char cp)))','(conj out (vs.core/byte-subs s from i) (str (char cp)))'))

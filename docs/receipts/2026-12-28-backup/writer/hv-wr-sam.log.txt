@@ -1,0 +1,15 @@
+label wr-sam, VS's own writer, start: 8:47:34 AM ET, load 0.69 1.29 1.46 , free 5950 MB, disk  1712 MB
+read in 751 ms; cut decided in 2012 ms: 36 [48 28] 4
+cut-harvest! left 0 [] 96892 ms
+  1074 sessions' input written
+  1076 session of 48 files
+  19711 its records written
+  19719 session of 28 files
+  45380 its records written
+  64933 what the last files reach
+  65184 the first session
+  93104 its records written
+  95533 records stamped
+whole program 100295 ms
+least free 4555 MB
+end: 8:49:14 AM ET, load 0.99 1.23 1.42 , free 5505 MB, disk  1712 MB

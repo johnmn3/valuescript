@@ -1,0 +1,83 @@
+import re
+p='all/repo/src/vs/toolchain/records.vs'; s=open(p,encoding='utf-8').read()
+def cut(a,b,n):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+# 1. bundle: one record's entries by themselves
+a=s.index("(defn bundle\n"); z=s.index("\n;; ── linkstream: THE BUILDER LINK",a); old=s[a:z]
+new='''(defn- install-entries
+  "one definition's part of an install bundle (bundle), its entries numbered form -> {:parts :nrec :nleaf :ent :tpl :lf}, or
+   nil for a drop-hc record that is not kept; tset: the names whose entry is a template (tag 9)"
+  [root tset keep-drophc loads form n]
+  (let [d (join-path root (def-rel n))
+        raw (or (read-bytes (join-path d "record")) (die 1 (cat* "records: no record for " n)))
+        r (read-record raw)]
+    (when-not (and (= (:link r) "drop-hc") (not keep-drophc))
+      (let [mods (mapv (fn [m] (let [lv (leaves-of r (get m "role"))
+                                     [mod sites] (session-form-of d (get m "file") (count lv))]
+                                 [m mod lv sites]))
+                       (remove (fn [m] (declare-store? r m)) (:mods r)))
+            lf (when keep-drophc
+                 (keep (fn [[m mod _ _]] (when (and (contains? #{1 5} (get m "kind")) (not (contains-bytes? mod "invoke.d0")))
+                                           (let [x (mod-name m r)] (if (= x "") (:name r) x)))) mods))
+            parts (reduce (fn [parts [m mod lv sites]]
+                            (let [nm (mod-name m r)]
+                              (into parts
+                                    (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
+                                            (mapcat (fn [leaf ss] (concat [(b/uleb (count leaf)) leaf (b/uleb (count ss))] (map b/uleb ss))) lv sites)
+                                            [(b/uleb (count mod)) mod]
+                                            (if (present m "arity")
+                                              [(b/uleb 10) (b/uleb (+ (get m "arity") (if (present m "rest") 0x10000 0)))]
+                                              [])
+                                            (if (and loads (contains? #{0 2} (get m "kind"))) [(b/uleb 12) (b/uleb (or (:load r) 0))] [])))))
+                          [] mods)
+            parts (reduce (fn [parts [m _ _ _]]
+                            (if (present m "cid")
+                              (let [c (get m "cid")] (into parts [(b/uleb 2) (b/uleb (count c)) c (b/uleb (get m "capc")) (b/uleb (get m "argc"))]))
+                              parts))
+                          parts mods)
+            ;; every record with a span is a cache entry, its deps its `deps` file's lines — none when it has
+            ;; none: a late body (`order 1000000`, no Y rows, so no deps file) is an entry with no dependencies
+            ;; (records.py cmd_bundle: installed with no entry, the session recompiled it in every harvest)
+            dtext (read-bytes (join-path d "deps"))
+            span (when (some? (:span r)) (source-span r))
+            deps (if (some? dtext) (text-lines dtext) [])
+            nm (when (some? span) (entry-name r span))
+            tpl? (and (some? span) (contains? tset (:name r)))]
+        {:parts (if (nil? span)
+                  parts
+                  (into (into parts (concat [(b/uleb 8) (b/uleb (count nm)) nm (b/uleb (count span)) span (b/uleb (count mods)) (b/uleb (count deps))]
+                                            (mapcat (fn [x] [(b/uleb (count x)) x]) deps)))
+                        (if tpl? [(b/uleb 9) (b/uleb (count nm)) nm] [])))
+         :nrec (count mods) :nleaf (reduce + 0 (map (fn [[_ _ lv _]] (count lv)) mods)) :ent (if (nil? span) 0 1) :tpl (if tpl? 1 0) :lf lf}))))
+
+(defn- link-flavored! [lf]
+  (when (seq lf)
+    (die 1 (cat* "RECORDS-BUNDLE: " (str (count lf)) " link-flavored fn modules (first " (first lf) ") — re-mint their sources with "
+                 "toolchain/eve-mint (loader flavor: invoke.d0-d3)"))))
+
+(defn- type-entries [tt]
+  (mapcat (fn [[nm t]] [(b/uleb 11) (b/uleb (count nm)) nm (b/uleb (count t)) t]) tt))
+
+'''
+doc=old[:old.index("  (reset! vs-dir vsdir)")]
+new+=doc+'''  (reset! vs-dir vsdir)
+  (let [tset (if templates (template-names root) #{})
+        es (vec (keep (fn [[form n]] (install-entries root tset keep-drophc loads form n))
+                      (map-indexed vector (if keep-order names (order-defs root names)))))
+        sum (fn [k] (reduce + 0 (map k es)))]
+    (link-flavored! (vec (mapcat :lf es)))
+    (let [tt (if types (filterv (fn [[_ t]] (ses/type-fits? t type-limit)) (type-table root)) [])
+          out (b/join-bytes (concat ["VSRB" (b/byte-str 1)] (mapcat :parts es) (type-entries tt) [(b/uleb 0)]))]
+      (write-bytes! outp out)
+      (println (cat* "RECORDS-BUNDLE: " outp-label " " (str (count out)) " B · records " (str (sum :nrec)) " · leaves " (str (sum :nleaf))
+                     " · entries " (str (sum :ent)) (if templates (cat* " · templates " (str (sum :tpl))) "")
+                     (if types (cat* " · types " (str (count tt))) "")))
+      0)))
+'''
+s=s[:a]+new+s[z:]
+# 2. sets and maps as functions, so a caller may read a record when it is asked for
+cut('''    (when (contains? have (def-rel cand)) cand)))''','''    (when (have (def-rel cand)) cand)))''',1)
+cut('''(cached st :rd nm (fn [] (record-digest (get (:raw st) (def-rel nm))))))''','''(cached st :rd nm (fn [] (record-digest ((:raw st) (def-rel nm))))))''',1)
+cut('''v (cond (not (contains? have (def-rel dep))) nil''','''v (cond (not (have (def-rel dep))) nil''',1)
+open(p,'w',encoding='utf-8').write(s)

@@ -1,0 +1,376 @@
+--- a/src/vs/main/read.vs
++++ b/src/vs/main/read.vs
+@@ -199,24 +199,32 @@
+   [x]
+   (and (token? x) (not (str/starts-with? x ":")) (not (str/starts-with? x "\""))))
+ 
++(declare unmeta)
++
++(defn libspecs
++  "The libraries one :require / :use spec names, each as the items of a spec of its own, [name option …]. Clojure's rule
++   (core.clj load-libs, libspec?, load-lib): a symbol is a library, and so is a vector whose second item is absent, nil or
++   a keyword; every other vector, and a list, is a prefix list, (prefix lib [lib :as a] …), and what stands in one is a
++   library under its prefix. MEASURED before (2026-12-28): compojure.handler's (:use [ring.middleware params …]) read as
++   the library ring.middleware, which nobody has"
++  [spec]
++  (let [nm (fn [x] (let [x (unmeta x)] (when (name-token? x) x)))]
++    (if-not (coll-form? spec)
++      (if (nm spec) [[spec]] [])
++      (let [items (nth spec 2) o (nth items 1 nil) p (nm (first items))]
++        (cond
++          (and (coll-form? spec "[") (seq items)
++               (or (nil? o) (= o "nil") (rc-form? o) (and (token? o) (str/starts-with? o ":")))) [items]
++          (and p (or (coll-form? spec "[") (coll-form? spec "(")))
++          (vec (keep (fn [x] (let [x (unmeta x) s (if (coll-form? x) (nth x 2) [x]) n (nm (first s))]
++                               (when n (into [(str p "." n)] (rest s)))))
++                     (rest items)))
++          :else [])))))
++
+ (defn spec-names
+-  "The namespaces one :require / :use spec names: a symbol, [ns …], or a prefix list (prefix [a …] b) — cljs-ns
+-   spec_names."
+-  ([spec] (spec-names spec nil))
+-  ([spec prefix]
+-   (let [qual (fn [nm] (if prefix (str prefix "." nm) nm))]
+-     (cond
+-       (token? spec) (if (name-token? spec) [(qual spec)] [])
+-       (coll-form? spec)
+-       (let [kind (nth spec 1) items (nth spec 2)]
+-         (cond
+-           (empty? items) []
+-           (= kind "[") (if (name-token? (first items)) [(qual (first items))] [])
+-           (and (= kind "(") (token? (first items)))
+-           (let [p (qual (first items))]
+-             (reduce (fn [acc sub] (into acc (spec-names sub p))) [] (rest items)))
+-           :else []))
+-       :else []))))
++  "The namespaces one :require / :use spec names (libspecs)."
++  [spec]
++  (vec (filter name-token? (map (fn [s] (unmeta (first s))) (libspecs spec)))))
+ 
+ (defn distinct-strings
+   "`xs` with every repeat dropped, first occurrences in order (awk '!seen[$0]++')."
+@@ -334,7 +342,7 @@
+ 
+ (defn- require-form-end
+   "The end (exclusive) of grep's `\\((clojure\\.core/)?(require|use)[[:space:]]([^()]|\\([^()]*\\))*\\)` matched at `i`
+-   (where `s` holds a `(`), or nil when no match starts there."
++   (where `s` holds a `(`), or nil when no match starts there. A quoted list in it, a prefix list, may hold lists itself."
+   [s i n]
+   (let [h (inc i)
+         h (if (starts-at? s h "clojure.core/") (+ h 13) h)
+@@ -345,6 +353,11 @@
+           (let [c (.charCodeAt s j)]
+             (cond
+               (= c 41) (inc j)
++              (and (= c 40) (or (= 39 (.charCodeAt s (dec j))) (starts-at? s j "(quote")))
++              (let [k (loop [k (inc j) d 1]
++                        (cond (= d 0) k (>= k n) nil
++                              :else (recur (inc k) (let [b (.charCodeAt s k)] (cond (= b 40) (inc d) (= b 41) (dec d) :else d)))))]
++                (when k (recur k)))
+               (= c 40) (let [k (loop [k (inc j)]
+                                  (cond (>= k n) nil
+                                        (= 41 (.charCodeAt s k)) (inc k)
+@@ -354,8 +367,8 @@
+               :else (recur (inc j)))))))))
+ 
+ (defn- quoted-libs
+-  "grep -oE \"('|\\(quote[[:space:]]+)\\[?[a-zA-Z][a-zA-Z0-9.*+!?_$-]*\" over `m`, each match with its prefix removed
+-   (the sed after it)."
++  "The libraries quoted in `m`, a require or use form's text, in order: after a `'` or a `(quote ` a name
++   ([a-zA-Z][a-zA-Z0-9.*+!?_$-]*), or a spec in brackets that starts with one, read by libspecs."
+   [m]
+   (let [n (.-length m)]
+     (loop [q 0 out []]
+@@ -365,12 +378,14 @@
+                       (and (starts-at? m q "(quote") (< (+ q 6) n) (contains? space-bytes (.charCodeAt m (+ q 6))))
+                       (loop [r (+ q 7)] (if (and (< r n) (contains? space-bytes (.charCodeAt m r))) (recur (inc r)) r))
+                       :else nil)
+-              r (when r (if (and (< r n) (= 91 (.charCodeAt m r)) (< (inc r) n) (alpha? (.charCodeAt m (inc r))))
+-                          (inc r) r))]
+-          (if (and r (< r n) (alpha? (.charCodeAt m r)))
+-            (let [e (loop [e (inc r)] (if (and (< e n) (lib-byte? (.charCodeAt m e))) (recur (inc e)) e))]
+-              (recur e (conj out (.slice m r e))))
+-            (recur (inc q) out)))))))
++              at? (fn [i] (and (< i n) (alpha? (.charCodeAt m i))))]
++          (cond
++            (nil? r) (recur (inc q) out)
++            (at? r) (let [e (loop [e (inc r)] (if (and (< e n) (lib-byte? (.charCodeAt m e))) (recur (inc e)) e))]
++                      (recur e (conj out (.slice m r e))))
++            (and (< r n) (or (= 91 (.charCodeAt m r)) (= 40 (.charCodeAt m r))) (at? (inc r)))
++            (let [[f j] (read-form m r n false)] (recur j (into out (spec-names f))))
++            :else (recur (inc q) out)))))))
+ 
+ (defn quotes-requires?
+   "Can `src` hold a form top-level-requires reads: `(require` or `(use`, clojure.core/ before it or not. The words are asked
+@@ -382,7 +397,7 @@
+   "The libraries the require and use forms of `src` quote, outside strings and comments — vs-wasm-leg
+    ns_requires_raw's scan: code_text's lines joined by spaces, every `(require …)` / `(use …)` (clojure.core/
+    qualified or not) with at most one level of parentheses inside, then every lib quoted in it, `'a.b`, `'[a.b …]`,
+-   `(quote a.b)`, `(quote [a.b …])`."
++   `(quote a.b)`, `(quote [a.b …])`, a prefix list's (libspecs) among them."
+   [src]
+   (let [s (if (quotes-requires? src) (str/join (map (fn [l] (str l " ")) (code-lines src))) "")
+         n (.-length s)]
+@@ -558,9 +573,9 @@
+    head, ^:js) or naming no repo — cljs-ns git_deps."
+   [src feature]
+   (if-let [f (ns-form-of (strip-noise src true) true)]
+-    (let [specs (reduce (fn [acc clause] (if (require-clause? clause) (into acc (rest (nth clause 2))) acc))
++    (let [specs (reduce (fn [acc clause] (if (require-clause? clause) (into acc (mapcat libspecs (rest (nth clause 2)))) acc))
+                         [] (rest (select (nth f 2) feature)))]
+-      (distinct-strings (keep spec-git-dep specs)))
++      (distinct-strings (keep (fn [s] (spec-git-dep [:coll "[" s])) specs)))
+     []))
+ 
+ ;; ── cljs-ns scan ─────────────────────────────────────────────────────────────────────────────────────────────────────
+@@ -919,8 +934,7 @@
+         rc (some (fn [c] (when (and (coll-form? c "(") (= ":refer-clojure" (first (nth c 2)))) (rest (nth c 2)))) clauses)
+         refers (mapcat (fn [c]
+                          (when (require-clause? c)
+-                           (mapcat (fn [spec] (when (coll-form? spec "[") (names-of (kv (rest (nth spec 2)) ":refer"))))
+-                                   (rest (nth c 2)))))
++                           (mapcat (fn [s] (names-of (kv (rest s) ":refer"))) (mapcat libspecs (rest (nth c 2))))))
+                        clauses)
+         defs (mapcat (fn [f]
+                        (let [items (when (coll-form? f "(") (nth f 2))]
+--- a/src/vs/main/compose.vs
++++ b/src/vs/main/compose.vs
+@@ -425,7 +425,7 @@
+                 kept (when head (requires-kept (fs/read-text kf) head))]
+             (or kept
+                 (let [src (or (own-text ctx file) "")
+-                      py (surface-requires ctx file (fn [] (own-lines ctx (str "requires-v1-" dl) file (fn [] (rd/requires src dl)))))
++                      py (surface-requires ctx file (fn [] (own-lines ctx (str "requires-v2-" dl) file (fn [] (rd/requires src dl)))))
+                       ;; the reporter first (core-surface-text requires it last, after the names): an error in a library's
+                       ;; own top-level form is reported too. MEASURED before (2026-12-26, `vs -M y.clj`, y requiring an x
+                       ;; whose last form divides by zero): "RUN-TRIP form 9583 throw #error {…}"
+@@ -433,7 +433,7 @@
+                       ans [py
+                            (rd/distinct-strings
+                             (concat py
+-                                    (own-lines ctx "toprequires-v1" file (fn [] (rd/top-level-requires src)))
++                                    (own-lines ctx "toprequires-v2" file (fn [] (rd/top-level-requires src)))
+                                     (when (and (str/includes? src "(:require-wit")
+                                                (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))
+                                       ["vs.wasm.cabi"])))]]
+--- a/src/vs/main/build.vs
++++ b/src/vs/main/build.vs
+@@ -314,7 +314,7 @@
+   "does the source `f` name the namespace `ns` with :as-alias alone, which loads nothing"
+   [ctx f ns]
+   (let [t (or (c/read-source ctx f) "")
+-        specs (fn specs [x] (if-not (rd/coll-form? x) [] (if (and (rd/coll-form? x "[") (= ns (first (nth x 2)))) [(nth x 2)] (mapcat specs (nth x 2)))))]
++        specs (fn specs [x] (if-not (rd/coll-form? x) [] (let [ss (filter (fn [s] (= ns (first s))) (rd/libspecs x))] (if (seq ss) ss (mapcat specs (nth x 2))))))]
+     (and (str/includes? t ":as-alias")
+          (let [ss (mapcat specs (rd/select (rd/read-forms (rd/strip-noise t)) "clj"))]
+            (and (boolean (seq ss)) (every? (fn [s] (boolean (some (fn [x] (= x ":as-alias")) s))) ss))))))
+--- a/src/vs/toolchain/served.vs
++++ b/src/vs/toolchain/served.vs
+@@ -5,7 +5,8 @@
+    itself. The stream directory's files and every verb's contract are served-stream's docstring; this file re-encodes
+    them over vs.toolchain.records and decides nothing new. Paths are absolute; each verb prints its report to *out* and
+    answers its exit code; a refusal throws ex-info {:records/exit 1}." {:vs/lang true}
+-  (:require [vs.toolchain.bytes :as b]
++  (:require [vs.main.read :as rd]
++            [vs.toolchain.bytes :as b]
+             [vs.toolchain.records :as r]
+             [vs.toolchain.wasm :as wasm]))
+ 
+@@ -543,52 +544,30 @@
+                 true
+                 (recur (inc i)))))))))
+ 
+-(defn- spec-opts
+-  "every require spec `[ns …]` of ns in code: its options' text (served-stream's `\\[\\s*ns(?=[\\s\\]])`, to its
+-   own closing bracket)"
+-  [code ns]
+-  (let [n (count code) k (count ns)]
+-    (loop [from 0 out []]
+-      (let [i (r/find-bytes code "[" from)]
+-        (if (< i 0) out
+-            (let [s (loop [s (inc i)] (if (and (< s n) (ws? (c-at code s))) (recur (inc s)) s))]
+-              (if (and (<= (+ s k) n) (= (subs code s (+ s k)) ns) (< (+ s k) n) (let [c (c-at code (+ s k))] (or (ws? c) (= c 93))))
+-                (let [m (+ s k)
+-                      j (loop [j m depth 1] (if (and (< j n) (> depth 0)) (let [c (c-at code j)] (recur (inc j) (cond (= c 91) (inc depth) (= c 93) (dec depth) :else depth))) j))]
+-                  (recur (inc i) (conj out (subs code m (max m (dec j))))))
+-                (recur (inc i) out))))))))
+-
+-(defn- opt-after
+-  "the text after `<key>\\s+` in opts matching a run of name bytes (`:as`), or nil"
+-  [opts key]
+-  (let [n (count opts)]
+-    (loop [from 0]
+-      (let [i (r/find-bytes opts key from)]
+-        (if (< i 0) nil
+-            (let [s (+ i (count key)) t (loop [t s] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))
+-                  e (loop [e t] (if (and (< e n) (name-char? (c-at opts e))) (recur (inc e)) e))]
+-              (if (and (> t s) (> e t)) (subs opts t e) (recur (inc i)))))))))
+-
+-(defn- refer-all? [opts]
+-  (loop [from 0]
+-    (let [i (r/find-bytes opts ":refer" from)]
+-      (if (< i 0) false
+-          (let [n (count opts) t (loop [t (+ i 6)] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))]
+-            (if (and (> t (+ i 6)) (r/starts? (subs opts t) ":all")) true (recur (inc i))))))))
+-
+-(defn- refer-names
+-  "the names of every `:refer [ … ]` in opts (served-stream reads the first; a later one is what a re-search would
+-   find only after it) — the first one's, split on whitespace, or nil"
+-  [opts]
+-  (let [n (count opts)]
+-    (loop [from 0]
+-      (let [i (r/find-bytes opts ":refer" from)]
+-        (if (< i 0) nil
+-            (let [t (loop [t (+ i 6)] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))
+-                  close (when (and (> t (+ i 6)) (< t n) (= (c-at opts t) 91)) (r/find-bytes opts "]" (inc t)))]
+-              (if (and (some? close) (>= close 0))
+-                (set (filter (fn [x] (> (count x) 0)) (map r/strip (r/fields (b/join-bytes (map (fn [k] (let [c (c-at opts k)] (if (ws? c) " " (b/byte-str c)))) (range (inc t) close)))))))
+-                (recur (inc i)))))))))
++(defn- prefix-of "what stands before a library name's last dot, or nil" [ns]
++  (loop [i (dec (count ns))] (cond (< i 0) nil (= 46 (c-at ns i)) (subs ns 0 i) :else (recur (dec i)))))
++
++(defn- lib-specs
++  "every spec of the library ns in code, as its items [ns option …], a reader conditional in one read for each dialect: the
++   bracket before the library's name, or before its prefix (pre; nil: the prefix is not in code), read by the front's one
++   rule for a require (vs.main.read libspecs). MEASURED before (2026-12-28): a library named in a prefix list was not seen"
++  [code ns pre]
++  (let [n (count code)]
++    (reduce (fn [out x]
++              (loop [from 0 out out]
++                (let [i (find-word code x from true false)]
++                  (if (< i 0) out
++                      (let [j (loop [j (dec i)] (if (and (>= j 0) (ws? (c-at code j))) (recur (dec j)) j))
++                            at? (and (>= j 0) (or (= (c-at code j) 91) (= (c-at code j) 40)))]
++                        (recur (+ i (count x))
++                               (if-not at? out
++                                       (let [f (nth (rd/read-form code j n false) 0)]
++                                         (into out (filter (fn [s] (= ns (first s)))
++                                                           (mapcat (fn [d] (mapcat rd/libspecs (rd/select [f] d))) ["clj" "vs" "cljs"])))))))))))
++            [] (if pre [ns pre] [ns]))))
++
++(defn- option "the item after the key k in a spec's items, or nil" [spec k]
++  (loop [xs (rest spec)] (cond (empty? xs) nil (= k (first xs)) (second xs) :else (recur (rest xs)))))
+ 
+ (defn calls-macro
+   "served-stream calls-macro <stream dir> <file>…: the files ([path label] pairs) whose code calls a served macro
+@@ -599,21 +578,22 @@
+                                           (let [ns (subs line 0 i) nm (subs line (inc i))]
+                                             (if (contains? (:m o) ns) (update-in o [:m ns] conj nm) {:k (conj (:k o) ns) :m (assoc (:m o) ns #{nm})})))))
+                        {:k [] :m {}} (r/text-lines (or (r/read-bytes (r/join-path sdir "macros")) "")))
++        prefixes (distinct (keep prefix-of (:k macros)))
+         hit (reduce (fn [hit [f label]]
+                       (let [t (r/read-bytes f)]
+                         (if (nil? t) hit
+-                            (let [code (strip-noise t)]
++                            (let [code (strip-noise t)
++                                  here (set (filter (fn [p] (>= (find-word code p 0 true false) 0)) prefixes))]
+                               (reduce (fn [hit ns]
+-                                        (if (< (find-word code ns 0 true false) 0)
++                                        (if (and (< (find-word code ns 0 true false) 0) (not (contains? here (prefix-of ns))))
+                                           hit
+                                           (let [names (get (:m macros) ns)
+-                                                heads (reduce (fn [heads opts]
+-                                                                (let [a (opt-after opts ":as")
+-                                                                      heads (if a (conj heads a) heads)
+-                                                                      heads (if (refer-all? opts) (conj heads "") heads)
+-                                                                      rf (refer-names opts)]
+-                                                                  (if (and rf (some rf names)) (conj heads "") heads)))
+-                                                              #{ns} (spec-opts code ns))]
++                                                heads (reduce (fn [heads spec]
++                                                                (let [a (option spec ":as") rf (option spec ":refer")
++                                                                      heads (if (string? a) (conj heads a) heads)]
++                                                                  (if (or (= rf ":all") (and (rd/coll-form? rf) (some (set (nth rf 2)) names)))
++                                                                    (conj heads "") heads)))
++                                                              #{ns} (lib-specs code ns (get here (prefix-of ns))))]
+                                             (if (some (fn [h] (some (fn [nm] (calls-head? code (if (= h "") nm (cat* h "/" nm)))) names)) heads)
+                                               (if (some (fn [x] (= x label)) hit) hit (conj hit label))
+                                               hit))))
+--- /dev/null
++++ b/test/vs/require_specs_test.vs
+@@ -0,0 +1,36 @@
++(ns require-specs-test
++  "What the front reads a require or use to name (vs.main.read libspecs): Clojure's rule, a vector is a library's spec when
++   its second item is absent, nil or a keyword; every other vector, and a list, is a prefix list. The expected names are
++   those Clojure 1.12's own load-libs hands to load-lib for the same specs (2026-12-28, on the JVM)."
++  (:require [clojure.test :refer [deftest is are]]
++            [vs.main.read :as rd]))
++
++(deftest the-ns-form
++  (are [names clauses] (= names (rd/requires (str "(ns m \"doc\" " clauses ")") "clj"))
++    ["ring.middleware.params" "ring.middleware.flash"] "(:use [ring.middleware params flash])"
++    ["ring.middleware.params" "ring.middleware.flash"] "(:use (ring.middleware params flash))"
++    ["p.a" "p.b" "p.c" "q"] "(:require [p a [b :as x :refer [f g]] [c :refer (h)]] [q :as r])"
++    ["p.b"] "(:require [p [b :as x]])"
++    ["p.b"] "(:use [p [b :only [f] :rename {f g}]])"
++    ["p" "q" "r" "s"] "(:require p [q] [r nil] [s :as t] :reload)"
++    ["p.a"] "(:require [p #?(:clj a :cljs b)])"
++    ["p"] "(:require [p #?@(:clj [:as x])])"
++    ["p.a" "p.b"] "(:require ^:x [p ^:y a ^{:z 1} [b :as c]])"))
++
++(deftest a-require-form
++  (are [names text] (= names (rd/top-level-requires text))
++    ["p.a" "p.b"] "(require '[p a [b :as x]])"
++    ["p.a" "p.b"] "(require '(p a [b :only (f)]) :reload)"
++    ["p.a" "q" "r"] "(use '[p [a :only [f]]] 'q '[r :only (g)])"
++    ["p.a" "p.b" "q"] "(clojure.core/require (quote (p a (b :as c))) (quote [q :as r]))"
++    ["p" "q"] "(require '[p :as x] '[q])"
++    [] "(require (symbol (str \"p\" x)))"))
++
++(deftest a-probe-in-a-try
++  (is (= ["p.a" "p.b"] (rd/guarded "(ns m)\n(try (require '[p a [b :as x]]) (catch Exception e nil))" "clj")))
++  (is (= ["p.b"] (rd/guarded "(ns m (:require [p a]))\n(try (require '[p a b]) (catch Exception e nil))" "clj"))))
++
++(deftest the-names-a-file-keeps
++  (is (= #{"f" "map"} (:own (rd/own-names "(ns m (:require [p [a :refer [map]]] [q :refer [f]]))"))))
++  (is (= [["io.github.u.r" "https://github.com/u/r" "abc"]]
++         (map vec (rd/git-deps "(ns m (:require [p a b] [io.github.u.r :sha \"abc\"]))" "clj")))))
+--- /dev/null
++++ b/test/vs/served_macro_specs_test.vs
+@@ -0,0 +1,35 @@
++(ns served-macro-specs-test
++  "A file that calls a macro of a precompiled library is told from one that does not (vs.toolchain.served calls-macro),
++   however its require names the library: a missed one would be compiled with the macro's call as a function's."
++  (:require [clojure.test :refer [deftest are]]
++            [vs.main.fs :as fs]
++            [vs.toolchain.served :as served]))
++
++(def d "/build/served-macro-specs-test")
++
++(defn calls? [text]
++  (fs/mkdirs d)
++  (fs/write-file (str d "/macros") "p.lib/mac\n")
++  (fs/write-file (str d "/m.clj") text)
++  (let [r (atom nil)] (with-out-str (reset! r (served/calls-macro d [[(str d "/m.clj") "m"]]))) (= 0 @r)))
++
++(deftest a-macro-of-the-library-is-called
++  (are [text] (calls? text)
++    "(ns m (:require [p.lib :as l]))\n(l/mac 1)"
++    "(ns m (:require [p.lib :refer [f mac]]))\n(mac 1)"
++    "(ns m (:require [p.lib :refer :all]))\n(mac 1)"
++    "(ns m (:require p.lib))\n(p.lib/mac 1)"
++    "(ns m (:require #?(:clj [p.lib :as l] :cljs [q :as l])))\n(l/mac 1)"
++    "(ns m (:require [p.lib #?@(:vs [:as l])]))\n(l/mac 1)"
++    "(ns m (:require [p x [lib :as l]]))\n(l/mac 1)"
++    "(ns m (:require (p [lib :refer [mac]])))\n(mac 1)"
++    "(ns m (:require [p lib]))\n(p.lib/mac 1)"
++    "(require '[p [lib :as l]])\n(l/mac 1)"
++    "(require '(p [lib :as l]))\n(l/mac 1)"))
++
++(deftest none-is
++  (are [text] (not (calls? text))
++    "(ns m (:require [p.lib :as l]))\n(l/f 1) (mac 1)"
++    "(ns m (:require [p.lib :refer [f]]))\n(mac 1)"
++    "(ns m (:require [p x [y :as l]]))\n(l/mac 1)"
++    "(ns m (:require [q [lib :as l]]))\n(l/mac 1)"))
+--- a/test/vs/run_missing_ns_test.vs
++++ b/test/vs/run_missing_ns_test.vs
+@@ -28,6 +28,8 @@
+   (is (nil? (missing {"m.vs" m "k/c.clj" "(ns k.c)\n(defn u [x] x)\n"})) "it is there")
+   (is (= ["k.c" "m.clj"] (missing {:main "m.clj" "m.clj" m})) "a .clj program")
+   (is (= ["k.d" "c.clj"] (missing {"m.vs" m "k/c.clj" "(ns k.c (:require [k.d]))\n(defn u [x] x)\n"})) "a required file's")
++  (is (= ["k.d" "m.vs"] (missing {"m.vs" "(ns m (:use [k c [d :only [v]]]))\n" "k/c.clj" "(ns k.c)\n"})) "one of a prefix list's")
++  (is (nil? (missing {"m.vs" "(ns m (:use [k c d]) (:require (k [e :as-alias e])))\n" "k/c.clj" "(ns k.c)\n" "k/d.clj" "(ns k.d)\n"})) "all of it there, and an alias")
+   (is (= ["k.c" "m.vs"] (missing {"m.vs" "(ns m)\n(require '[k.c :as c])\n"})) "a require form's"))
+ 
+ (deftest a-namespace-without-a-file-is-not-missing

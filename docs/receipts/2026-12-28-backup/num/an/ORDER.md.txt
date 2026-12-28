@@ -1,0 +1,54 @@
+# The analyzer patches, repeated walks first (2026-12-25, 10:30 PM ET)
+`python3 -I gen.py [numbers]` writes an/out/{analyzer,analyzer_scope}.vs from r2d. By reading only: brackets 0, every name defined before its
+use, nothing run, no output compared, no time taken. Seconds are ceilings from the profile (298 s replay), after 14a and 14b. For the build after round 2.
+
+## What one defn costs now: the notes of auto-walk-eligible?, by presentation (mat.py; 26.8 s in all)
+| | (clojure.core/defn f ...) | (defn f ...) | (def f (fn f ...)) | (fn f ...) | everything else |
+|---|---|---|---|---|---|
+| f1-note-def! | 0.12 | 1.30 | 0.83 | 0.03 | 0.69 |
+| agg-note-def! | 0.38 | 1.77 | 1.54 | 0.01 | 0.83 |
+| agg-census-root! | 1.54 | 2.02 | 1.27 | 0.99 | 2.41 |
+| f6-fwd-note-form! | 1.08 | 1.09 | 0.93 | 1.29 | 4.56 |
+| ksr-note-def! | 0.12 | 0.70 | 0.49 | 0 | 0.35 |
+| all | 3.33 | 6.91 | 5.12 | 2.39 | 8.84 |
+The first and last columns also hold root forms that are no defn. So at most 10.8 s is repetition of a defn; 8.8 s is other forms (do bodies,
+method bodies, protocols). Patch 1 helps both kinds.
+
+## Why the four are not made one
+Each presentation is a root of its own and three tables count roots. One note per defn changes verdicts, so it changes generated code:
+| fact | clojure.core/defn | defn | def + fn | fn |
+|---|---|---|---|---|
+| docstring, attribute map, ^:dynamic | as written, not read by the notes | read: rebind, flags | in the def's metadata only | gone |
+| the name | item 1; not taken as a definition (head is qualified) | item 1, a definition | item 1, a definition again | item 1 is fn's own local name |
+| the params | as written | as written: destructuring is kept from here | the macro's params, may be rewritten | same as def + fn |
+| body | items | items | items, or one (do ...) | same |
+| F1 purity | not judged | judged; a call of f reads f's older verdict | judged again; f is a LOCAL, so a self call is "unknown"; two different answers make "unknown" | not judged |
+| F6 counts | names in the body +1 | +1 and "defn" +1 | +1 and "def" +1 | +1 |
+| census | rows of the body, own root number | :def row and the body's rows | no rows (recognised), a root number | the body's rows again, AFTER the :def row |
+Three places read exactly that:
+- f6-direct-shift-after? refuses a def when a macro row comes in a later root. For `(def lines (my-macro ...))` the row that refuses it is the
+  init's own presentation. Drop that walk and the def is trusted although a macro made its value: a wrong answer, not only other code.
+- macros.vs -agg-census-count wants exactly one :def row; a def nested in a defn has one row per walk today and is refused.
+- F6's chain wants a name read exactly once; each presentation adds a read.
+A macro in the form: the notes never expand it, they only ask whether the head is one (a private one of another namespace throws there; the
+head's own analysis throws the same). A side effect in the form: no note runs the form. Both are the same with one walk or four.
+The defn macro itself runs once, between the second and the third.
+
+## The order
+Repeated walks:
+| | s | what goes | what it keeps apart |
+|---|---|---|---|
+| 1 | 8.3 | F6's walk of a form that names no def still provable | def/defn/rebind counted in every presentation; a form that names a candidate is walked every time, so its counts are today's |
+| 5 | 3.8 | the second parse of an ns form | only the same form in the same context, by place |
+| 2 | 3.4 | rd-em-has? where no symbol `map` is | nothing to keep: the answer is no |
+| 9 | 1.2 | comparing defn and its expansion by text | items compared by place first; anything rewritten (params) still by text. With the arm moved up in agg-note-def! (compiler agent) it also takes that note's third column, up to 1.5 more |
+| 10 new | 0.8 | F1 judging a name already "unknown" | f1-verdict! keeps "unknown" whatever comes. A "pure" name is judged twice as today, because of the self call above |
+| 11 new | 0.6 | the :def row's text, written a moment before by agg-note-def! | only for the same form by place; metadata is in both |
+Same work, cheaper:
+| 3 | 3.8 | text of a form into one accumulator | |
+| 4 | ~3 | ns/name by string-concat-3 | |
+| 8 | 2.0 | -name-hash | |
+| 7 | 1.9 | caps-label-of by a map | |
+| 6 | 1.4 | one list in collect-refers | |
+Not proposed: 12, taking the census rows of a defn over from its first walk. Written (gen.py 11 12), exact as far as I can read, but it
+is 80 lines for about 0.7 s.

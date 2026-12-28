@@ -1,0 +1,7 @@
+# pr.sh <label>: m.vs in mp/ with bench/after's vs; a first start compiles, so it is started with LIM and again
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; cd /dev/shm/g2x/slow/mp; rm -rf out; mkdir -p out/o1 out/n1 out/o2 out/n2
+r=$(/home/user/k6logs/ram); d=$(df -m --output=avail / | tail -1); echo "$1 start $(TZ=America/New_York date '+%-I:%M:%S %p ET') ram $r disk $d load $(cut -c1-15 /proc/loadavg)"; [ $r -ge 3500 ] && [ $d -ge 1000 ] || { echo SHORT; exit 9; }
+s=$(date +%s%3N); ( TIMEFORMAT='wall %R user %U sys %S'; time env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs VS_RECORDS_TRACE=1 $X HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout ${LIM:-1200} $B/after/bin/vs run ${M:-m.vs} ) 2>&1 | python3 -I -uc "import sys,time
+for l in sys.stdin:
+  if \"RECORDS-TRACE\" not in l and l[:2]!=\"W \": print(int(time.time()*1000),l,end=\"\",flush=True)" | cut -c1-600; echo "rc ${PIPESTATUS[0]}"
+for i in 1 2; do diff -r out/o$i out/n$i > diff$i; echo "round $i: files that differ $(grep -c '^diff\|^Only\|^Binary' diff$i) of $(find out/o$i -type f | wc -l) / $(find out/n$i -type f | wc -l)"; done; echo PR-END

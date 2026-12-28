@@ -1,0 +1,30 @@
+# per edited file: what the marker decides besides the number mode
+import re,subprocess
+from collections import OrderedDict,Counter
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/front.py').read().split('BB={')[0])
+R='/home/user/wt-numbers/'
+fs=subprocess.run(['git','-C',R,'diff','--name-only'],capture_output=True,text=True).stdout.split()
+def grp(f):
+    if f.startswith('src/java') or f.startswith('src/javax') or f.startswith('src/clojure'): return 'Java and Clojure shims'
+    if f.startswith('src/vs/toolchain') or f.startswith('src/vs/base') or f.startswith('toolchain'): return 'build tools'
+    return 'src/vs, the rest'
+P=OrderedDict([('defs',r'\((?:def|defn|defn-|defmacro|defonce|defmulti|deftype|defrecord|defprotocol)[\s]'),
+ ('.charAt',r'\(\.charAt\s'),('.substring',r'\(\.substring\s'),('.indexOf',r'\(\.(?:indexOf|lastIndexOf)\s'),
+ ('str/index-of',r'\((?:str|s|cs|string|clojure\.string)/(?:index-of|last-index-of)\s'),
+ ('count',r'\(count\s'),('subs',r'\(subs\s'),
+ ('str/ other',r'/(?:upper-case|lower-case|trim|blank\?|starts-with\?|ends-with\?|includes\?|replace)[\s)]'),('get',r'\(get\s')])
+T={}; L=[]
+for f in fs:
+    t=open(R+f).read(); c=code(t); u=''.join(x if m else (' ' if x!='\n' else x) for x,m in zip(t,c))
+    r=Counter({k:len(re.findall(p,u)) for k,p in P.items()})
+    names=[]
+    for m in re.finditer(r'\(declare\s+([^()]*)\)',u): names+=m[1].split()
+    r['declared']=len(names); r['declared, no def in file']=sum(1 for n in names if not re.search(r'\((?:def|defn|defn-|defmacro|defonce|defmulti)\s+(?:\^\S+\s+)*'+re.escape(n)+r'[\s)]',u))
+    ns=re.search(r'\(ns\s+(?:\^\S+\s+)?([^\s()"{]+)',u)[1]; r['files']=1; r['files, vs.*']=ns.startswith('vs.'); r['marked']='{:vs/lang true}' in u
+    r['files with declare']=len(names)>0; r['files with charAt/substring/indexOf']=(r['.charAt']+r['.substring']+r['.indexOf'])>0
+    g=grp(f); T.setdefault(g,Counter()).update(r); 
+    if r['.charAt']+r['.substring']+r['.indexOf'] or r['declared, no def in file']: L.append((g,f,r['.charAt'],r['.substring'],r['.indexOf'],r['declared, no def in file'],ns))
+ks=['files','marked','files, vs.*','defs','files with declare','declared','declared, no def in file','files with charAt/substring/indexOf','.charAt','.substring','.indexOf','str/index-of','count','subs','str/ other','get']
+print('%-38s'%'',*T); 
+for k in ks: print('%-38s'%k,*(str(int(T[g][k])).ljust(24) for g in T))
+for l in L: print(*l)

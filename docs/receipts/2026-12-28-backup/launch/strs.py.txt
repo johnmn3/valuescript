@@ -1,0 +1,18 @@
+import sys; sys.argv=['x','selmer%parser.clj','reach','/dev/shm/rx/zz']
+src=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/reachx.py').read().split("os.makedirs(out,exist_ok=True)")[0]; exec(src)
+for f,g,b in gs:
+    for x in g:
+        if any(r.endswith(b'cohost.core/str') for r in x['recs']) or (x['name'] or b'').endswith(b'cohost.core/str'):
+            print(f,x['name'],x['name'] in keep,'load',x['load'],[(e[0],e[1],e[5]) for e in walk(b[x['s']:x['e']])],x['deps'][:12])
+print('---- REST marks'); n=0; odd=[]
+from collections import Counter
+for f,g,b in gs:
+    for x in g:
+        es=walk(b[x['s']:x['e']]); last=None
+        for e in es:
+            if e[0]==1: last=e
+            if e[0]==10 and e[5]&65536:
+                n+=1
+                if not last[1] or last[1]!=x['name'] : odd.append((f,x['name'],last[1],last[5],e[5]&65535))
+print(n,len(odd)); print(Counter((o[2]==b'',o[3]) for o in odd))
+for o in odd[:25]: print(o)

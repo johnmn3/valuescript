@@ -1,0 +1,20 @@
+import glob
+D='/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/new/'
+for f in sorted(glob.glob(D+'**/*.vs',recursive=True)):
+    s=open(f,encoding='utf-8').read(); st=[];i=0;ok=True;top=0
+    while i<len(s):
+        c=s[i]
+        if c=='\\': i+=2; continue
+        if c==';':
+            i=s.find('\n',i)
+            if i<0: break
+        elif c=='"':
+            i+=1
+            while s[i]!='"': i+=2 if s[i]=='\\' else 1
+        elif c in '([{':
+            if s[i-1:i]=='\n' and st and c=='(' and s[i+1:i+4]=='def': ok=False; print('  open at line',s.count('\n',0,i)+1); break
+            st.append(c)
+        elif c in ')]}':
+            if not st or '([{'.index(st.pop())!=')]}'.index(c): ok=False; print('  bad at line',s.count('\n',0,i)+1); break
+        i+=1
+    print(ok and not st,f[len(D):])

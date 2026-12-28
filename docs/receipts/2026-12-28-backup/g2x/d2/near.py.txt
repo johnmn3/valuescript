@@ -1,0 +1,19 @@
+import sys,collections,re
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/m/pf/'; roots=sys.argv[1:]
+sys.argv=['x','/dev/shm/g2x/me/D2.out','x']
+exec(open(P+'rep.py').read().split("self=collections")[0])
+def nm(x): return name(x).split('.part.')[0].split('~')[0]
+skip=re.compile(r"^(U\S{1,4}|ROW.*|clo-.*|closures.*|leg:.*invoke.*)$")
+for r in roots:
+    A=collections.Counter();n=0; B=collections.Counter()
+    for s in S:
+        t=[nm(x) for x in reversed(s)]
+        if r not in t: continue
+        n+=1; t=t[len(t)-1-t[::-1].index(r):]
+        q=[x for x in t if not skip.match(x)]
+        A[q[-1]]+=1
+        k=[x for x in q if x.startswith(('cohost.core','prog','program','DIRECT','leg','vs.core','lazy','invoke','w_'))]
+        B[k[0] if k else 'own code']+=1
+    print('##',r,n*.005); 
+    for a,c in A.most_common(14): print('   near %6.2f %s'%(c*.005,a))
+    for a,c in B.most_common(12): print('   call %6.2f %s'%(c*.005,a))

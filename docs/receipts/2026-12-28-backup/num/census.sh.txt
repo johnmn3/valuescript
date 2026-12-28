@@ -1,0 +1,5 @@
+source /home/user/k6logs/env; export VS_CORE=vs; L=/tmp/claude-0/s/034846819771/scratchpad/num; cd /home/user/valuescript
+[ -f $L/num-census.wasm ] || bin/vs compile toolchain/num-census.vs -o $L/num-census.wasm
+cd /home/user/wt-numbers
+/home/user/valuescript/src/engine/aot/out/vs-aot --host --inherit-env --dir $PWD::/ $L/num-census.wasm --rows g1.rows.tsv --counts g1.counts.tsv $(cat $L/all.txt)
+echo rc=$?; mv g1.*.tsv $L/; ls -l $L/*.tsv

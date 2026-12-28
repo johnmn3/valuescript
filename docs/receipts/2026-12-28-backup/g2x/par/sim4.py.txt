@@ -1,0 +1,27 @@
+from sim3 import *
+def jobs(S,T,wkb,eve=EVE,start=1.4,fact=.029,lib=.0035,cont=1.0,w0=.05,show=False):
+    wr={a:w[a]/1000*wkb+w0+n[a]*.0022 for a in files}; rev={a:[b for b in files if a in dep[b]] for a in files}; cp={}
+    def c(a):
+        if a not in cp: cp[a]=load[a]+max([c(b) for b in rev[a]],default=0)
+        return cp[a]
+    for a in files:c(a)
+    todo=set(files); wrote=set(); busy=[]; t=0; free=S; nj=0; log=[]
+    while todo or busy:
+        while free and todo:
+            job=[];js=set();L=0
+            while L<T:
+                cand=[a for a in todo if a not in js and all(d in wrote or d in js for d in D[a])]
+                if not cand: break
+                # stay in the job's own cone: a file that needs what the job holds first, else the longest chain
+                a=max(cand,key=lambda a:(bool(D[a]&js) or not js,cp[a])); job.append(a);js.add(a);L+=load[a]+.1
+                if len(busy)==0 and False: break
+            if not job: break
+            need=set().union(*[D[a] for a in job])-js
+            cost=start+eve+sum(n[d] for d in need)*lib+sum(defs.get(d,(0,0))[1] for d in need)*fact+L+sum(wr[a] for a in job)
+            todo-=js; free-=1; nj+=1; heapq.heappush(busy,(t+cost*cont,nj,js)); log.append((round(t),round(cost),len(job)))
+        t,_,js=heapq.heappop(busy); free+=1; wrote|=js
+    return round(t,1),nj,log
+for nm,o in(('writer as today',dict(wkb=.011)),('writer 4x',dict(wkb=.0028)),('writer 4x, core ready',dict(wkb=.0028,eve=0))):
+    for S in(3,4):
+        r=min((jobs(S,T,**o)[:2]+(T,) for T in(2,4,6,8,10,12,15,18,20,25,30,40,60,130)),key=lambda x:x[0]); print(nm,S,'workers: best',r,'x1.25',round(r[0]*1.25))
+print(jobs(4,20,.011)[2])

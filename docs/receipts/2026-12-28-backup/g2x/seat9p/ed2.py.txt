@@ -1,0 +1,54 @@
+import sys
+W=sys.argv[1]+'/new/'
+def ed(f,rs):
+    t=open(W+f).read()
+    for a,b in rs:
+        assert t.count(a)==1,(f,t.count(a),a[:80]); t=t.replace(a,b)
+    open(W+f,'w').write(t)
+ed('src/vs/main/seat.vs',[
+('''else the first built without
+   none of them; nil for none. MEASURED before: no run; by reading, a seat was keyed by every name after a `.` or a `/` in
+   any file, so an edit that spelled one new name, str/upper-case say, built the seat again"''','''else the first that
+   was built without none of the others' names it is asked for (unspelled); nil for none. Before, a seat was keyed by every name after a `.` or
+   a `/` in any file, so an edit that spelled a new one, str/upper-case say, built the seat again"'''),
+('''(do (when-not (fs/rename t d) (fs/rm-rf t)) nil)''','''(do (when-not (fs/rename t d) (fs/rm-rf t)) (fs/unlink log) nil)'''),
+])
+t=open(W+'src/vs/main/seat.vs').read()
+t=t.replace('''the one named own, else the first that
+   was built without none of the others' names it is asked for (unspelled); nil for none. Before, a seat was keyed by every name after a `.` or
+   a `/` in any file, so an edit that spelled a new one, str/upper-case say, built the seat again"''','''the one named own (built for these
+   very names), else the first whose unspelled list holds none of them; nil for none. Before, a seat was keyed by every
+   name after a `.` or a `/` in any file, so an edit that spelled a new one, str/upper-case say, built the seat again"''')
+open(W+'src/vs/main/seat.vs','w').write(t)
+f='test/vs/seat_wanted_test.vs'; t=open(W+f).read()
+t=t.replace('''            [vs.main.fs :as fs]
+            [vs.main.seat :as seat]))''','''            [vs.main.fs :as fs]
+            [vs.main.plan :as plan]
+            [vs.main.seat :as seat]))''')
+t=t.rstrip('\n')+'''
+
+;; WHICH SEAT SERVES A PROGRAM: a seat keeps the members it was built without; only one of those asks for another
+
+(defn- facts [java text] (plan/facts {:vsroot root :pwd "/" :env {} :memo (atom {})} (str dir "/app/e.clj") text java))
+
+(deftest an-edit-keeps-the-seat-unless-it-lacks-the-member
+  (lay! {"kept/aa/seat.wasm" "x" "kept/aa/seat.vs-src/vs/seat/unspelled.txt" "decode\\nencodeAsString\\n"})
+  (let [java (str dir "/kept/aa/seat.vs-src:/elsewhere") t (fn [body] (str "(ns app.e)\\n(defn f [x] " body ")\\n"))]
+    (is (= (facts java (t "x")) (facts java (t "(str/upper-case (.trim x))"))) "names of the program's own")
+    (is (not= (facts java (t "x")) (facts java (t "(.decode x)"))) "a member the seat lacks")
+    (is (= (facts nil (t "x")) (facts nil (t "(.decode x)"))) "no seat, no names")
+    (is (not= (facts "/elsewhere" (t "x")) (facts "/elsewhere" (t "(.trim x)"))) "no list kept: every name counts")))
+'''
+old=t
+t+='''
+(deftest the-seat-that-serves
+  (lay! {"kept/bb/seat.wasm" "x" "kept/bb/seat.vs-src/vs/seat/unspelled.txt" "encodeAsString\\n"
+         "kept/cc.17/seat.wasm" "x" "kept/cc.17/seat.vs-src/vs/seat/unspelled.txt" ""})
+  (let [base (str dir "/kept") at (fn [own ms] (seat/kept-seat base own ms))]
+    (is (= (str base "/bb") (at "bb" ["encodeAsString"])) "the one built for these names")
+    (is (= (str base "/aa") (at "zz" ["trim" "upper-case"])) "the first that lacks none")
+    (is (= (str base "/bb") (at "zz" ["trim" "decode"])))
+    (is (nil? (at "zz" ["encodeAsString"])) "each lacks it; a folder still being made is none")
+    (is (nil? (seat/kept-seat (str dir "/none") "zz" [])))))
+'''
+open(W+f,'w').write(t); open(sys.argv[1]+'/old/'+f,'w').write(old)

@@ -1,0 +1,13 @@
+# goS.sh <list of file suffixes, one a line> <slice size>: every file through mk3 → session → wr, a slice at a time; results in slices.log
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3; L=$1; n=$2; k=0; mapfile -t F < $L
+while [ $k -lt ${#F[@]} ]; do
+  S=("${F[@]:$k:$n}"); A=(); T=(); j=$k
+  for f in "${S[@]}"; do A+=("$f" /dev/shm/rx/s$j-vs); T+=("s$j=$f"); j=$((j+1)); done
+  [ "$(df --output=avail -B1M /dev/shm | tail -1)" -gt 900 ] || { echo "LOW SHM" >> slices.log; break; }
+  LIM=280 bash jv/run.sh jv/mk3.clj "${A[@]}" 2>&1 | grep 'rror\|xcep\|bytes\| at ' | cut -c1-260 > mk.log; grep -v bytes mk.log >> slices.log
+  flock /home/user/k6logs/heavy.lock bash rx6.sh "${T[@]}" > rx7.log 2>&1; cat rx7.log >> slices.rx
+  B=(); for t in "${T[@]}"; do i=${t%%=*}; [ -s /dev/shm/rx/$i-vs/p.rec ] && B+=("${t#*=}" /dev/shm/rx/$i-vs) || echo "NO RECORDS ${t#*=}" >> slices.log; done
+  rm -rf /dev/shm/rx/wt; LIM=280 bash jv/run.sh jv/wr.clj "${B[@]}" 2>&1 | grep -v 'Reflec\|RECORDS-EMPTY\|^loaded\|^stored' | cut -c1-420 >> slices.log
+  for t in "${T[@]}"; do i=${t%%=*}; rm -rf "/dev/shm/rx/$i-vs" "/dev/shm/rx/$i-vs.in" "/dev/shm/rx/$i-vs.out" "/dev/shm/rx/$i-vs.err"; done
+  rm -rf /dev/shm/rx/wt; k=$((k+n)); echo "-- $k of ${#F[@]} $(TZ=America/New_York date +%H:%M)" >> slices.log
+done; echo SLICES-END >> slices.log

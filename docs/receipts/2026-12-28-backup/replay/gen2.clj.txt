@@ -1,0 +1,23 @@
+; gen2.clj <tree: a run-records folder> <eve.vsrb with .deps> <classes> <out> <regex: files that stand as records> [<regex: files left out>]
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str])
+(doseq [n '[vs.host vs.main.build vs.main.clj vs.main.deps vs.main.library-store vs.main.test]] (stub n {}))
+(doseq [[n vs] '{vs.main.build [die err! ovf-words] vs.main.compose [env] vs.main.fs [rm-rf dirname basename list-names copy-file size]} v vs] (intern n v nil))
+(def f (str (System/getenv "VSA") "main/run.vs"))
+(def forms (let [r (java.io.PushbackReader. (java.io.StringReader. (shim/src f)))]
+  (binding [*ns* *ns* *default-data-reader-fn* (fn [t v] v)] (loop [out []] (let [x (binding [*ns* (or (find-ns 'vs.main.run) *ns*)] (read {:read-cond :allow :features #{:vs} :eof ::e} r))] (when (and (seq? x) (= 'ns (first x))) (eval x)) (if (or (= x ::e) (and (seq? x) (= 'inc-steps (second x)))) (conj out x) (recur (conj out x))))))))
+(binding [*ns* (find-ns 'vs.main.run)] (doseq [x (rest forms) :when (not= x ::e)] (try (eval x) (catch Throwable e (when (= 'inc-steps (second x)) (throw e))))))
+(let [[tree eve cl out standre outre] *command-line-args* lay (str tree "/dumped") rdd (str out "/rd")
+      wb (fn [f b] (with-open [o (java.io.FileOutputStream. (str out "/w/" f))] (.write o (.getBytes (str b) "ISO-8859-1"))))
+      order (remove (fn [l] (and outre (re-find (re-pattern outre) l))) (map #(subs % (inc (.indexOf % " "))) (remove #{""} (str/split-lines (rd (str tree "/harvest.loaded"))))))
+      files (mapv (fn [l] {:logical l :nsf (vs.toolchain.session/ns-form (vs.toolchain.session/split-forms (rd (str lay "/" l))))}) order)
+      stand? (fn [l] (boolean (re-find (re-pattern standre) l))) loaded (set (remove stand? order))
+      s ((deref (resolve 'vs.main.run/inc-steps)) rdd lay (str rdd "/records") "/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm" files loaded {} {} eve (str/split-lines (rd cl)) [])
+      steps (vec (concat [[:inst "eve.vsrb"]] (when (:types s) [[:inst "types.vsrb"]])
+                         (map (fn [[op f b :as x]] (case op :body (do (wb f b) [:inst f]) :load (do (wb f b) x) x)) (:steps s))))
+      {:keys [stream reqs mapping insts]} (vs.toolchain.session/run-requests steps)]
+  (wb "eve.vsrb" (:stream s)) (when (:types s) (wb "types.vsrb" (:types s)))
+  (doseq [l loaded] (wb l (rd (str lay "/" l))))
+  (with-open [o (java.io.FileOutputStream. (str out "/in"))] (.write o (.getBytes (str stream) "ISO-8859-1")))
+  (println "loaded" (count loaded) "stand" (count (remove loaded order)) "first" (count (:first s)) "requests" (count reqs) "eve" (count (:stream s)) "types" (count (:types s)) "insts" (count insts) "facts" (pr-str (map second (filter #(= :load (first %)) steps)))))
+(shutdown-agents)

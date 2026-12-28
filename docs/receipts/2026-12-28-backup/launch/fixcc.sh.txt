@@ -1,0 +1,7 @@
+# fixcc.sh <dir> <command …>: a command with the shipped front, whose compile windows run in fixc/valuescript.wasm; cache writes in RAM over rc-um
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N D=$1; shift; mkdir -p /dev/shm/rc-sc/u /dev/shm/rc-sc/w
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache,upperdir=/dev/shm/rc-sc/u,workdir=/dev/shm/rc-sc/w /root/.cache || exit 9
+A=$N/w9/T2/src/engine/aot; mount --bind $N/fixload $A/out/vs-load || exit 9
+export VS_AOT_DIR=$A VS_AOT=$A/out/vs-aot VS_EMBED=$A/out/vs-embed-native VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar VS_FRONT=/home/user/valuescript/src/vs/main/front.wasm PATH=$N/ov/bin:$PATH
+cd "$D" && exec "$@"' _ "$@"

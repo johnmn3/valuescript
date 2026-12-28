@@ -1,0 +1,2 @@
+# two.sh <file>: the default core, then VS's own
+bash /tmp/claude-0/s/034846819771/scratchpad/num/tr/one140.sh def $1; bash /tmp/claude-0/s/034846819771/scratchpad/num/tr/one140.sh vs $1

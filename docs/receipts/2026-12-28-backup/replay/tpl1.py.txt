@@ -1,0 +1,5 @@
+# one small session a text: install + marks + the text, then `(ns q) (defn z [s] (-> s str count))`; is z's code the walked one?
+import sys,os
+W='/dev/shm/rx/rep/'
+fs=sys.argv[2:]; ops=[('inst',b'eve.vsrb'),('inst',b'types.vsrb'),('inst',b'marks.vsrb')]+[('load',f.encode()) for f in fs]+[('eval',b'(ns qq.zz)'),('eval',b'(defn z [s] (-> s (assoc :a 1) (dissoc :b)))'),('dump',b'')]
+open(W+sys.argv[1],'wb').write(b''.join(b'%s %d %d\n%s'%(op.encode(),n+1,len(p),p) for n,(op,p) in enumerate(ops)))

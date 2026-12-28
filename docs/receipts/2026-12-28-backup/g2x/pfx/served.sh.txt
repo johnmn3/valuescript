@@ -1,0 +1,1 @@
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx; F="served" bash $D/all.sh

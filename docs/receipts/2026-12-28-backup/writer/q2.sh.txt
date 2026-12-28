@@ -1,0 +1,7 @@
+# q2.sh: the prepared VS tests on the front of 3ecb5486b (bench/after)
+B=/tmp/claude-0/s/034846819771/scratchpad/bench
+v(){ env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=$1 HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout 500 $B/after/bin/vs run $2 2>&1 | cut -c1-260 | tail -${3:-16}; }
+echo "== nsn"; cd /dev/shm/rx/wv/nsn; v vs p.vs
+echo "== two"; bash /dev/shm/rx/wv/two/run.sh
+echo "== stray"; cd /dev/shm/rx/wv/stray; v "" r.vs; R=$(ls -d /dev/shm/rx/wv/home/.cache/vs/run-records/*/*stray%r.vs* | head -1); echo "$R"; find $R -path '*__form*' -name record | wc -l; find $R -name record | grep form | sed "s#$R##" | sort | head -40
+echo Q2-END

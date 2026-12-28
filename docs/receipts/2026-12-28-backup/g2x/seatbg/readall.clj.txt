@@ -1,0 +1,8 @@
+(doseq [t ["old" "new"] f ["src/vs/main/run.vs" "src/vs/main/seat.vs" "src/vs/main/build.vs" "src/vs/main/plan.vs" "src/engine/sister-c/seat-build.vs" "test/vs/seat_native_test.vs" "test/vs/seat_wanted_test.vs"]]
+  (let [p (str "/tmp/claude-0/s/034846819771/scratchpad/g2x/seatfront/" t "/" f)]
+    (when (.exists (java.io.File. p))
+      (binding [*default-data-reader-fn* (fn [_ v] v) *read-eval* false
+                clojure.core/*reader-resolver* (reify clojure.lang.LispReader$Resolver (currentNS [_] 'user) (resolveClass [_ s] s) (resolveAlias [_ s] s) (resolveVar [_ s] s))]
+        (let [r (java.io.PushbackReader. (java.io.FileReader. p)) e (Object.)
+              fs (doall (take-while #(not (identical? % e)) (repeatedly #(read {:read-cond :allow :features #{:clj} :eof e} r))))]
+          (println t f (count fs) "forms; defined twice:" (keys (filter #(< 1 (val %)) (frequencies (keep #(when (and (seq? %) (#{'defn 'defn- 'def} (first %))) (second %)) fs))))))))))

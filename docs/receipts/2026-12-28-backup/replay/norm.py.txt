@@ -1,0 +1,45 @@
+# norm.py <label>: records equal once lifted closures are named by the content of what they reach (not by the session's counter)
+import os,glob,re,sys,hashlib,collections
+S='/tmp/claude-0/s/034846819771/scratchpad'; R=glob.glob(S+'/bench/runs/after-3/kept/run-records/*/*/')[0]+'records/'; O='/dev/shm/rx/rep/w-%s/records/'%sys.argv[1]
+rx=re.compile(rb'clo-[0-9a-f]{16}|_?lfn[0-9a-f]{6,}')
+def load(D):
+    m={}
+    for d,_,fs in os.walk(D):
+        if 'record' in fs: m[os.path.relpath(d,D)]={f:open(d+'/'+f,'rb').read() for f in fs}
+    return m
+A=load(R);B=load(O)
+lf=set(re.findall(rb'\nsource ([^\n]*)',b''.join(x['record'][:900] for x in B.values())))
+src=lambda x: re.search(rb'\nsource ([^\n]*)',x['record'])[1]
+def canon(M):
+    # a closure's code: bytes of every record module role with names blanked, plus names reached, to a fixpoint
+    code={}
+    for p,x in M.items():
+        for f,b in x.items():
+            m=re.match(r'(clo-[0-9a-f]{16})\.wasm$',f)
+            if m: code[m[1].encode()]=b
+    h={c:hashlib.sha256(rx.sub(b'@',b)).hexdigest() for c,b in code.items()}
+    for _ in range(6): h={c:hashlib.sha256((h[c]+''.join(h.get(y,y.decode()) for y in rx.findall(code[c]))).encode()).hexdigest() for c in code}
+    return h
+ha,hb=canon(A),canon(B)
+def key(x,h):
+    s=lambda b: rx.sub(lambda m: b'<'+h.get(m[0],'lfn' if b'lfn' in m[0] else m[0].decode())[:16].encode()+b'>',b)
+    r=re.sub(rb'sha256:[0-9a-f]+(?= \d+ kind)',b'',s(x['record']))
+    return r,tuple(sorted(s(f.encode())+b'|'+s(b) for f,b in x.items() if f.endswith('.wasm'))),s(x.get('deps',b''))
+ka=[(p,key(x,ha)) for p,x in A.items() if src(x) in lf]; kb=[(p,key(x,hb)) for p,x in B.items()]
+ca=collections.Counter(k for _,k in ka); cb=collections.Counter(k for _,k in kb)
+da=[p for p,k in ka if k not in cb]; db=[p for p,k in kb if k not in ca]
+raw=sum(1 for p,x in A.items() if src(x) in lf and p in B and {k:v for k,v in x.items()}==B[p])
+# what is left, by cause: a shared closure whose record says another file (the owner rule); a record the launch put selmer.validator/error-template's
+# statement into, ours without it and all of ours in it; anything else is REAL
+cl=lambda b,h: b'\n'.join(l for l in key({'record':b},h)[0].split(b'\n') if not re.match(rb'(source|order|of|minter) ',l))
+mods=lambda b,h: set(re.sub(rb'^module \S+ \S+ ',b'',l) for l in b.split(b'\n') if l.startswith(b'module '))
+own=[];stray=[];real=[]
+for p in da:
+    a=A[p]['record']; b=B[p]['record'] if p in B else None
+    if b is None: real.append((p,'NOT THERE'))
+    elif p.startswith('_/clo-') and cl(a,ha)==cl(b,hb): own.append(p)
+    elif b'selmer.validator/error-template' in a and b'selmer.validator/error-template' not in b: stray.append((p,len(mods(b,hb)-mods(a,ha))))
+    else: real.append((p,src(A[p]).decode('latin1').split('%')[-1]))
+print('stored',len(ka),'byte-equal',raw,'equal but for closure names',len(ka)-raw-len(da),'other',len(da),'= owner line only',len(own),'+ the launch\'s stray statement',len(stray),'+ REAL',len(real),'| ours not among the stored',len(db))
+print(' stray:',stray)
+for x in real: print('  REAL',*x)

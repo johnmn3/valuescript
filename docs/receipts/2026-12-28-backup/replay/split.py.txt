@@ -1,0 +1,24 @@
+import os,glob,re,sys
+S='/tmp/claude-0/s/034846819771/scratchpad'; R=glob.glob(S+'/bench/runs/after-3/kept/run-records/*/*/')[0]+'records/'
+rd=lambda p: open(p,'rb').read()
+lf=re.compile(rb'lfn[0-9a-f]{6,}')
+def norm(fa):
+    j=b''.join(fa.values()); h=b'lfn' in j
+    return {lf.sub(b'L',f.encode()):lf.sub(b'L',re.sub(rb'sha256:[0-9a-f]+',b'',x) if h else x) for f,x in fa.items()}
+for w in sys.argv[1:]:
+    O='/dev/shm/rx/rep/w-%s/records/'%w; src=set(); B={}
+    for d,_,fs in os.walk(O):
+        if 'record' in fs: B[os.path.relpath(d,O)]=d; src.add(re.search(rb'\nsource ([^\n]*)',rd(d+'/record'))[1])
+    n=eq=addr=diff=miss=missl=0
+    for d,_,fs in os.walk(R):
+        if 'record' not in fs or re.search(rb'\nsource ([^\n]*)',rd(d+'/record'))[1] not in src: continue
+        n+=1; p=os.path.relpath(d,R)
+        if p not in B:
+            if 'lfn' in p: missl+=1
+            else: miss+=1
+            continue
+        fa={f:rd(d+'/'+f) for f in fs}; fb={f:rd(B[p]+'/'+f) for f in os.listdir(B[p]) if os.path.isfile(B[p]+'/'+f)}
+        if fa==fb: eq+=1
+        elif norm(fa)==norm(fb): addr+=1
+        else: diff+=1
+    print('%s: %d stored; equal %d; only an address in a name (lfn: unchanged runs differ too) %d records + %d folders; the rest: %d differ, %d missing'%(w,n,eq,addr,missl,diff,miss))

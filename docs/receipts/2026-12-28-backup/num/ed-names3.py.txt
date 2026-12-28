@@ -1,0 +1,18 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+I='(or (vs.core/byte-index-of %s) -1)'
+ed('src/vs/toolchain/manifest.vs',
+ ('(let [i (.indexOf q "/") ns (if (< i 0) q (vs.core/byte-subs q 0 i)) nm (if','(let [i '+I%'q "/"'+' ns (if (< i 0) q (vs.core/byte-subs q 0 i)) nm (if'),
+ ('(let [i (.indexOf q "/") ns (if (< i 0) q (vs.core/byte-subs q 0 i)) nm (vs.core/byte-subs q (inc i))','(let [i '+I%'q "/"'+' ns (if (< i 0) q (vs.core/byte-subs q 0 i)) nm (vs.core/byte-subs q (inc i))'),
+ ('s (.indexOf nm "/")]','s '+I%'nm "/"'+']'),
+ ('(let [c (.indexOf nm ":")]','(let [c '+I%'nm ":"'+']'),
+ ('clo? (.startsWith nm "clo-")','clo? (= (vs.core/byte-subs nm 0 4) "clo-")'))
+ed('src/vs/toolchain/release.vs',('(= 1 (.charCodeAt nm 0))) (vs.core/byte-subs nm 1) nm)','(= 1 (vs.core/rt-str-byte-at nm 0))) (vs.core/byte-subs nm 1) nm)'))
+ed('src/vs/toolchain/callgraph.vs',('(and (some? nm) (str/starts-with? nm trampoline-prefix))','(and (some? nm) (= (vs.core/byte-subs nm 0 (vs.core/byte-count trampoline-prefix)) trampoline-prefix))'))
+S=N='/tmp/claude-0/s/034846819771/scratchpad/num/'
+for f in ('manifest','release','callgraph'):
+    p='vs/toolchain/%s.vs'%f; w=open(W+'src/'+p).read(); a0=open(N+'A/src/'+p).read(); b0=open(N+'B/src/'+p).read()
+    how=[x for x in ('  {:vs/lang true}\n',' {:vs/lang true}','{:vs/lang true}') if a0.replace(x,'',1)==b0]; assert how,f
+    open(N+'A/src/'+p,'w').write(w); open(N+'B/src/'+p,'w').write(w.replace(how[0],'',1)); print(f)
+for i in ('noff','non'):
+    p=N+'sw/src/swp/%s.vs'%i; t=open(p).read(); a='"endsWith" (t (fn [] (.endsWith nm "g")))'; assert t.count(a)==1
+    open(p,'w').write(t.replace(a,'"str mid" (t (fn [] (str "a" nm "b"))) "scat" (t (fn [] (vs.core/rt-scat nm "x"))) "scat 2" (t (fn [] (vs.core/rt-scat "a" nm))) '+a))

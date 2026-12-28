@@ -1,0 +1,2 @@
+J=/root/.m2/repository/org/clojure; cd /tmp/claude-0/s/034846819771/scratchpad/la/mk/jv; unset JAVA_TOOL_OPTIONS
+exec java -Xss64m -Xmx3g -cp .:$J/clojure/1.12.1/clojure-1.12.1.jar:$J/spec.alpha/0.5.238/spec.alpha-0.5.238.jar:$J/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar clojure.main /tmp/claude-0/s/034846819771/scratchpad/g2x/ho/ho.clj

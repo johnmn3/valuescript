@@ -1,0 +1,10 @@
+import sys,struct; sys.path.insert(0,'.'); from w import *
+m=M(sys.argv[1]); print('imports',m.nimp,'functions',len(m.code),'sections',[(i,len(x)) for i,x in m.sec])
+def s64(h): 
+    v=int(h,16); return S(v-(1<<64) if v>>63 else v)
+a=[i for i,c in enumerate(m.code) if b'\x42'+s64('0x2d6e662d656b616d') in c and b'\x41'+S(13) in c]
+print('make-fn- const in',[(i+m.nimp,len(m.code[i]),m.fty[i]) for i in a])
+for i in a:
+    if len(m.code[i])<120:
+        f=i+m.nimp; k=b'\x10'+U(f); print('callers of',f,[(j+m.nimp,len(c),c.count(k)) for j,c in enumerate(m.code) if k in c]); print(m.code[i].hex())
+for t in (4194,4195,4196,4197,4198,5346,5347,5348,5351,5352): c=m.code[t-m.nimp]; print(t,m.fty[t-m.nimp],len(c),c[:60].hex())

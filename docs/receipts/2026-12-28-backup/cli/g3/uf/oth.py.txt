@@ -1,0 +1,14 @@
+# oth.py <um.ps>: processor seconds, during the launch, of every process outside the launch's own group
+import sys,re
+snap=[];
+for l in open(sys.argv[1],errors='replace'):
+    if re.fullmatch(r'\d+\n',l): snap.append((int(l),{})); continue
+    m=re.match(r'\s*(\d+)\s+(\d+)\s+(\d+)\s(.*)',l)
+    if m and snap: snap[-1][1][m[2]]=(m[1],int(m[3]),m[4])
+own={g for _,s in snap for g,_,a in s.values() if 'timeout 1700' in a and 'src/engine' in a or 'ns.sh' in a}; first={}; last={}
+for t,s in snap:
+    for p,(g,c,a) in s.items():
+        if g in own: continue
+        first.setdefault(p,(c if t==snap[0][0] else 0)); last[p]=(c,a,t-snap[0][0])
+r=sorted(((c-first[p],a,t) for p,(c,a,t) in last.items() if c>first[p]),reverse=True)
+print('others in all: %d s of processor time in %d s'%(sum(x[0] for x in r),snap[-1][0]-snap[0][0])); [print('%5d s, last seen at %d: %s'%(c,t,a[:110])) for c,a,t in r[:12]]

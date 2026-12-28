@@ -1,0 +1,63 @@
+import os
+S='/home/user/valuescript/'; O='/tmp/claude-0/s/034846819771/scratchpad/num/hc/'
+def put(r,f,t): os.makedirs(os.path.dirname(O+r+'/'+f),exist_ok=True); open(O+r+'/'+f,'w').write(t)
+f='src/vs/interop.vs'; t=open(S+f).read(); put('a',f,t)
+i=t.index('(defn -java-hash\n'); j=t.index('(defn -hex\n')
+new='''(defn -int32
+  "the low 32 bits of the integer n as a signed int, as Java's int arithmetic wraps"
+  [n]
+  (- (mod (+ n 2147483648) 4294967296) 2147483648))
+
+(declare -java-hash)
+
+(defn -java-hash-in
+  "the hashCode a collection reads of the item x: 0 for nil, its class's registered hashCode, else -java-hash"
+  [x]
+  (if (nil? x)
+    0
+    (let [f (find-method (class-name-of x) "hashCode")]
+      (if (nil? f) (-java-hash x) (f x)))))
+
+(defn -java-hash
+  "hashCode as the JVM answers it for a value no class file registers one for: String's s[0]*31^(n-1) + \u2026 over UTF-16
+   code units, a Long's and a Double's high word ^ low word, Boolean's 1231 / 1237, a
+   Character's code, a Symbol's Util.hashCombine of its
+   name's and its namespace's, a Keyword's its symbol's + 0x9e3779b9, a List's 31-fold, a Map's sum of key ^ value, a
+   Set's sum; else ValueScript's hash. hashCode is not `hash`: MEASURED before (2026-12-25), (.hashCode :a)
+   answered 805734676 and (.hashCode {:a 1}) 555847589, their `hash`; Clojure 1.12.5: 1013910569 and 1013910568"
+  [x]
+  (cond
+    (boolean? x) (if x 1231 1237)                       ; asked first: `string?` answers true for a boolean (class-name-of)
+    (keyword? x) (-int32 (+ (-java-hash (symbol (namespace x) (name x))) 2654435769))
+    (symbol? x) (let [h (-java-hash (name x)) n (if (nil? (namespace x)) 0 (-java-hash (namespace x)))]
+                  (bit-xor h (-int32 (+ n 2654435769 (* 64 h) (bit-shift-right h 2)))))
+    (string? x) (reduce (fn [h cp]
+                          (if (> cp 65535)
+                            (let [v (- cp 65536)
+                                  h (-int32 (+ (* 31 h) (+ 55296 (quot v 1024))))]
+                              (-int32 (+ (* 31 h) (+ 56320 (rem v 1024)))))
+                            (-int32 (+ (* 31 h) cp))))
+                        0
+                        (map int x))
+    :else
+    (let [cn (class-name-of x)]
+      (cond
+        (= cn "java.lang.Double") (bit-xor (vs.core/rt-litbits-hi x) (vs.core/rt-litbits-lo x))
+        (= cn "java.lang.Long")
+        (if (< -2147483649 x 2147483648)
+          (if (neg? x) (- -1 x) x)
+          (let [v (long x)] (bit-xor (vs.core/rt-litbits-hi v) (vs.core/rt-litbits-lo v))))
+        (= cn "java.lang.Character") (int x)
+        (or (= cn "clojure.lang.PersistentArrayMap") (= cn "clojure.lang.PersistentHashMap") (= cn "clojure.lang.PersistentTreeMap"))
+        (reduce (fn [h e] (-int32 (+ h (bit-xor (-java-hash-in (first e)) (-java-hash-in (second e)))))) 0 x)
+        (or (= cn "clojure.lang.PersistentHashSet") (= cn "clojure.lang.PersistentTreeSet"))
+        (reduce (fn [h e] (-int32 (+ h (-java-hash-in e)))) 0 x)
+        ;; a vector, a list, a map entry, a seq of the runtime's own (a deftype's class is outside clojure.lang)
+        (and (clojure.string/starts-with? cn "clojure.lang.") (sequential? x))
+        (reduce (fn [h e] (-int32 (+ (* 31 h) (-java-hash-in e)))) 1 x)
+        :else (hash x)))))
+
+'''
+put('b',f,t[:i]+new+t[j:])
+f='src/java/util/AbstractCollection.vs'; t=open(S+f).read(); put('a',f,t); o='(let [f (-method x "hashCode")] (if (nil? f) (hash x) (f x)))'; assert t.count(o)==1
+put('b',f,t.replace(o,'(let [f (-method x "hashCode")] (if (nil? f) (i/-java-hash x) (f x)))'))

@@ -1,0 +1,30 @@
+import struct,sys
+def rd(p):
+    d=open(p,'rb').read(); o=52 if d[:8]==b'VSYMSEAL' else 0; b=d[o:]
+    n,ro=struct.unpack_from('<II',b,16); po=struct.unpack_from('<I',b,32)[0]; R=[]
+    for i in range(n):
+        r=ro+24*i; ko,kl,k,x,fi=struct.unpack_from('<IHBBi',b,r); R.append((k,b[po+ko:po+ko+kl].decode('latin1'),fi))
+    return R
+def names(p):
+    m={}
+    for l in open(p,encoding='latin1'):
+        a=l.rstrip('\n').split('\t',1)
+        if len(a)==2: m[int(a[0])]=a[1]
+    return m
+P='/tmp/claude-0/s/034846819771/scratchpad/la/'
+D=P+'s2/X6/vs-hosts/dev-image/32cd4035276eca52-norev/byform'
+from collections import Counter
+B=rd(D+'.symtab'); BN=names(D+'.names'); CN=names(P+'p5/core.names')
+print(Counter(k for k,_,_ in B)); inv={}
+for i,n in CN.items(): inv.setdefault(n,[]).append(i)
+legs=[(k,fi) for t,k,fi in B if t==5 and fi>=0]; print(len(legs))
+for k,fi in legs: print(k,fi,BN.get(fi),inv.get(BN.get(fi),[])[:12])
+for q in ('p5/lk/valuescript.symtab','p5/K/valuescript.symtab'):
+    R=rd(P+q); L=[(k,f) for t,k,f in R if t==5 and f>=0]; print(q,len(L)); print([(k,f,CN.get(f)) for k,f in L[:8]])
+print('=====')
+D2={k:f for t,k,f in rd(P+'p5/lk/valuescript.symtab') if t==5}
+import re
+bad=[(k,D2.get(k),CN.get(D2.get(k)),BN.get(fi)) for k,fi in legs if CN.get(D2.get(k))!=BN.get(fi)]
+print('mismatch',len(bad),bad[:5]); print({k:D2[k] for k in ('u.d0','u.d1','u.d2','u.d8','u.t:>d','u.t:al>l')})
+for n in ('vr-row-alloc','vr-row-record','ThreadUnsafeLoadScratch','vs.load.intern','vs.load.rowname','vs.load.rowarity'):
+    print(n,[i for i,x in CN.items() if x.endswith(n)],[f for t,k,f in rd(P+'p5/lk/valuescript.symtab') if k.endswith(n)])

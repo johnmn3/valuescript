@@ -1,0 +1,38 @@
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/T2/src/engine/aot/vs.c'
+s=open(P,encoding='utf-8').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+rep(''' * MEASURED before (2026-12-23, hello, its link kept): the front loading itself was 1.1 s of a 1.9 s launch, to read this
+ * one record. */
+static pid_t run_child;''',''' * MEASURED before (2026-12-23, hello, its link kept): the front loading itself was 1.1 s of a 1.9 s launch, to read this
+ * one record.
+ * Of the XDG_* variables only the two the front reads are the key's (vs.main/env-names): a login or another terminal sets
+ * the rest anew (XDG_SESSION_ID), and each of them loaded the front again. */
+static pid_t run_child;''')
+rep('''    if (!strncmp(s, "VS_", 3) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) || !strncmp(s, "TMPDIR=", 7)) v[k++] = *e;
+  }
+  v[k++] = vf;
+  v[k++] = vd;
+  for (size_t i = 0; i < k; i++) len''','''    if (!strncmp(s, "VS_", 3) || !strncmp(s, "XDG_CONFIG_HOME=", 16) || !strncmp(s, "XDG_CACHE_HOME=", 15) ||
+        !strncmp(s, "HOME=", 5) || !strncmp(s, "TMPDIR=", 7)) v[k++] = *e;
+    if (!strncmp(s, "VS_", 3)) for (const char *p = eq; p; p = strchr(p + 1, ':')) if (p[1] && p[1] != ':' && p[1] != '/') here = 1;
+  }
+  v[k++] = vf;
+  v[k++] = vd;
+  /* the working directory, where it decides what the program is: its deps.edn names the project's folders (vs.main.compose
+   * project-paths), and a variable's relative path is read against it. Without it the program a launch in one project had
+   * found was run in another */
+  { char dp[PATH_MAX + 16];
+    snprintf(dp, sizeof dp, "%s/deps.edn", CWD);
+    if (here || exists(dp)) { if (asprintf(&vc, "cwd=%s", CWD) < 0) return 0; v[k++] = vc; } }
+  for (size_t i = 0; i < k; i++) len''')
+rep('''  char *vf, *vd;
+  const char *sd = getenv("VS_SOURCE_DIR");
+  for (char **e = environ; *e; e++) n++;
+  char **v = calloc(n + 3,''','''  char *vf, *vd, *vc;
+  int here = 0;
+  const char *sd = getenv("VS_SOURCE_DIR");
+  for (char **e = environ; *e; e++) n++;
+  char **v = calloc(n + 4,''')
+open(P,'w',encoding='utf-8').write(s)

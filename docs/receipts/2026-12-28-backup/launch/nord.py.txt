@@ -1,0 +1,6 @@
+import re,sys
+S="/dev/shm/rx/rd/records"
+def names(p):
+    t=open(p,'rb').read(); return [x.decode()[12:] for x in re.findall(rb'selmer\.util/[^\s\x00\\"]+',t)]
+for f,a,b in (('selmer.tags',1,1),('selmer.parser',2,1)):
+    A=names(S+'/%s/__form2/meta.%d.wasm'%(f,a)); B=names('/dev/shm/rx/wt/records/%s/__form2/meta.%d.wasm'%(f,b)); print(f,len(A),len(B),set(A)^set(B)); print([(i,x,B.index(x)) for i,x in enumerate(A) if x in B and B.index(x)!=i])

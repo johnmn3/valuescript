@@ -1,0 +1,5 @@
+# r9t3.sh <name…>: tests on front9, each a hold of its own (inference on, seat off, host C compiler, cache in RAM)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front9.wasm RC=t0 VS_SEAT=0; H="flock /home/user/k6logs/heavy.lock"
+t(){ l=$1; shift; r=$(/home/user/k6logs/ram); s=$SECONDS; $H timeout ${LIM:-900} bash $N/r.sh $N/ov "$@" > $N/t9.$l.log 2>&1; echo "$l: rc $? $((SECONDS-s)) s ram $r | $(grep -a 'RESULT\|VS-TEST\|FAIL\|failures' $N/t9.$l.log | tail -4 | cut -c1-300 | tr '\n' ' ')"; }
+echo "== $(TZ=America/New_York date '+%-I:%M %p') ET"
+for x in "$@"; do case $x in killed) t killed vs run test/hosts/killed-launch/driver.vs;; *) t $x vs test test/vs/${x}_test.vs;; esac; done; echo R9T3-END

@@ -1,0 +1,2 @@
+for h in 5 7; do echo "== off $h"; OFF=$h HH=1 HN=1 PRE=/dev/shm/g2x/pr/h.so:/dev/shm/g2x/pr/e.so bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh ip3 1 2>&1 | grep -av 'nothing supp' | cut -c1-100; echo "rc ${PIPESTATUS[0]}"; done
+bash /tmp/claude-0/s/034846819771/scratchpad/g2x/ip2/go.sh

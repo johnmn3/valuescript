@@ -1,0 +1,33 @@
+import re,sys
+# top-level names used before their def (no declare)
+for p in sys.argv[1:]:
+    t=open(p,encoding='utf8').read()
+    # strip strings & comments, keep length
+    out=[];i=0;n=len(t)
+    while i<n:
+        c=t[i]
+        if c=='\\': out.append('  ');i+=2;continue
+        if c==';':
+            while i<n and t[i]!='\n': out.append(' ');i+=1
+            continue
+        if c=='"':
+            out.append(' ');i+=1
+            while t[i]!='"':
+                if t[i]=='\\': out.append(' ');i+=1
+                out.append('\n' if t[i]=='\n' else ' ');i+=1
+            out.append(' ');i+=1;continue
+        out.append(c);i+=1
+    s=''.join(out)
+    d=0;lo=0
+    for k,c in enumerate(s):
+        if c in '([{': d+=1
+        if c in ')]}': d-=1
+        assert d>=0,(p,t[:k].count('\n')+1)
+    print(p,'depth',d)
+    defs={}
+    for m in re.finditer(r'^\((?:def|defn|defn-|defmacro|declare)\s+((?:\^\S+\s+)*)([^\s()\[\]]+)(.*)',s,re.M):
+        names=[m[2]]+(m[3].rstrip(')').split() if m[0].startswith('(declare') else [])
+        for x in names: defs.setdefault(x,m.start())
+    for m in re.finditer(r'(?<![\w\-./:?!*<>=+\'])([A-Za-z\-][\w\-?!*<>=]*)(?![\w\-/?!*<>=])',s):
+        x=m[1]
+        if x in defs and m.start()<defs[x]: print('  before def:',x,'line',t[:m.start()].count('\n')+1,'def',t[:defs[x]].count('\n')+1)

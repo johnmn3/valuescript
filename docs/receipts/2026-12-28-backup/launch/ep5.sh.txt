@@ -1,0 +1,4 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front7.wasm; cd /dev/shm/ep; R=/dev/shm/rc-post/u/vs/run-records/2310a2aca52b88aa/%dev%shm%ep%p.vs
+sed -i "s/'\* 10 /'* 100 /" lib/shop/price.vs; rm -rf /dev/shm/rc-post/u/vs/run-records/*/*shm%ep%p.vs; bash $N/ep.sh | head -2; sed -i "s/'\* 100/'* 10/" lib/shop/price.vs
+rm -rf /dev/shm/ep-w; mkdir /dev/shm/ep-w; (while [ ! -f /dev/shm/ep-w/stop ]; do [ -d $R/work ] && cp -ru $R/work/. /dev/shm/ep-w/ 2>/dev/null; sleep 0.1; done) & 
+bash $N/ep.sh | head -9; touch /dev/shm/ep-w/stop; wait; ls -la /dev/shm/ep-w | head -20; cut -c1-200 /dev/shm/ep-w/harvest.rows

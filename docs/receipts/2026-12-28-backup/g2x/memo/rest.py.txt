@@ -1,0 +1,59 @@
+"""a map keyed by the rest list of each call: rows of the program runtime on the shipped kernel. argv: pr.wasm [trace]"""
+import sys
+C="/tmp/claude-0/s/034846819771/scratchpad/seat/jt/ck/"
+exec(open(C+"rig.py").read().split("def A():")[0]); a.pr=sys.argv[1]
+def w0():
+    S,D,K,pr=world(); st(S,968,1); st(S,960,1); st(S,964,1024); return S,D,K,pr
+def view(S,pr,*xs,lead=()):
+    b=pr("rt-accnew")()
+    for x in tuple(lead)+xs: b=pr("rt-accpush")(b,x if x>65535 else S.box(x))
+    return pr("rt-seq-from")(b,S.box(3),S.box(len(lead)))
+def cells(S,K,*xs):
+    s=0
+    for x in reversed(xs):
+        b=K["alloc_block"](4)
+        for j in range(0,64,4): st(S,b+j,0)
+        st(S,b,1397641027); st(S,b+16,3); st(S,b+24,S.box(x)); st(S,b+28,s); st(S,b+32,1); s=b
+    return s
+def vec(S,pr,x,y): return pr("rt-vec-lit/2")(S.box(x),S.box(y))
+def val(S,r): return S.W.ld(r+16) if r>65535 else r
+def has(S,pr,m,k): return val(S,pr("rt-hm-get3")(m,k,S.box(9999)))
+def ok(n,g,*x): print("%-5s %-58s"%("PASS" if g else "FAIL",n),*x,flush=True)
+def memo(n=200,keep=False):
+    """a memoize: every call makes its list in its own scope, asks the map in the atom, puts what is not there; two passes"""
+    S,D,K,pr=w0(); at=D.atom(); comp=0; wrong=[0,0]; adr={}; ex=None; kept=[]
+    D.swap(at,lambda o: pr("rt-map0")())
+    for p in (0,1):
+        for i in range(n):
+            K["tally_scope_open"](); k=view(S,pr,20000+i); 
+            if keep: K["tally_hold"](k)
+            g=has(S,pr,D.peek(at),k)
+            if g==9999:
+                comp+=1; D.swap(at,lambda o: pr("rt-passoc")(o,k,S.box(i))); K["tally_scope_close"](2,0)
+            else:
+                if g!=i:
+                    wrong[p]+=1
+                    if ex is None: ex="call %d of pass %d: list at %d, answered %d's value; map names that address: %s"%(i,p+1,k,g,b"\x01\x07"+k.to_bytes(4,"little") in S.map_entries(D.peek(at)))
+                K["tally_scope_close"](2,0)
+    ok("memoize over %d calls, twice%s"%(n,", every list kept" if keep else ""),wrong==[0,0] and comp==n,"wrong",wrong,"computed",comp,"entries",len(S.map_entries(D.peek(at))),"unheld",D.stats()["unheld"],ex or "")
+KS=(("vector",lambda S,K,pr,x,y: vec(S,pr,x,y)),("rest list",lambda S,K,pr,x,y: view(S,pr,x,y)),("view past one",lambda S,K,pr,x,y: view(S,pr,x,y,lead=(0,))),("cells",lambda S,K,pr,x,y: cells(S,K,x,y)))
+def pairs():
+    for n1,f in KS:
+        for n2,g in KS:
+            S,D,K,pr=w0(); at=D.atom(); D.swap(at,lambda o: pr("rt-passoc")(o,f(S,K,pr,1,2),S.box(3))); m=D.peek(at)
+            r=[has(S,pr,m,g(S,K,pr,1,2)),has(S,pr,m,g(S,K,pr,1,3)),val(S,pr("rt-map-has?")(m,g(S,K,pr,1,2)))]
+            D.swap(at,lambda o: pr("rt-passoc")(o,g(S,K,pr,1,2),S.box(4))); c=K["cnt"](D.peek(at))
+            D.swap(at,lambda o: pr("rt-map-dissoc")(o,g(S,K,pr,1,2))); e=K["cnt"](D.peek(at)); ok("%s in, %s asked, put, taken out"%(n1,n2),r[:2]==[3,9999] and c==1 and e==0,r[:2],"entries",c,e)
+def nested():
+    for n1,f in KS:
+        S,D,K,pr=w0(); at=D.atom(); w=lambda h: pr("rt-vconj")(pr("rt-vec0")(),h(S,K,pr,1,2)); D.swap(at,lambda o: pr("rt-passoc")(o,w(f),S.box(3))); r=[has(S,pr,D.peek(at),w(g)) for _,g in KS]; ok("[%s] in, the four asked"%n1,r==[3]*4,r)
+def asked():
+    """a key only asked for keeps nothing"""
+    S,D,K,pr=w0(); at=D.atom(); D.swap(at,lambda o: pr("rt-passoc")(o,vec(S,pr,1,2),S.box(3))); m=D.peek(at); r=[]
+    for i in range(4000):
+        K["tally_scope_open"](); has(S,pr,m,view(S,pr,i%50,i%7)); K["tally_scope_close"](2,0); K["retire_epoch_inc"](); K["tally_flush"]()
+        if i in(1000,2000,3999): r.append(S.W.ld(0))
+    ok("4,000 lists asked for: memory",r[0]==r[-1],r)
+for f,k in ((memo,{}),(memo,{"keep":True}),(pairs,{}),(nested,{}),(asked,{})):
+    try: f(**k)
+    except Exception as e: ok(f.__name__,False,type(e).__name__,str(e)[-500:].replace("\n"," "))

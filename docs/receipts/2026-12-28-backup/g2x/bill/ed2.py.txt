@@ -1,0 +1,52 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/bill/ed.py').read().split("K='vs/b")[0])
+sub('vs/b/src/vs/core.vs',("""(defn prog--get--2 [c k]
+  (let [r (rt-get-door c k (rt-nil))]
+    (if (rt-same? r c)
+      (if (rt-text? c)
+        (rt-str-char-at c k (rt-nil))
+        (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+          (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k))))
+      r)))""",""";; NIL ANSWERS AT ONCE, below the door: nil, or the caller's default (RT.get). It went the way of an unknown object, the
+;; interface question and then -c2-get3's ladder. MEASURED before (2026-12-27, core3, ns a turn): (:k nil) 821-837,
+;; (:k {}) 64-67
+(defn prog--get--2 [c k]
+  (let [r (rt-get-door c k (rt-nil))]
+    (if (rt-same? r c)
+      (if (rt-nil? c)
+        (rt-nil)
+        (if (rt-text? c)
+          (rt-str-char-at c k (rt-nil))
+          (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+            (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))
+      r)))"""),("""    (if (rt-same? r c)
+      (if (rt-text? c)
+        (rt-str-char-at c k d)
+        (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+          (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d))))
+      r)))""","""    (if (rt-same? r c)
+      (if (rt-nil? c)
+        d
+        (if (rt-text? c)
+          (rt-str-char-at c k d)
+          (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
+            (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))
+      r)))"""))
+for r in ('vs/b/vendor/cohost/','co/b/'):
+    sub(r+'src/cohost/memory.cljc',("""  [x]
+  (if-let [f (:value? @hosting)] (boolean (f x)) false))
+""","""  [x]
+  ;; no hosting, no such value: the first question of every shim
+  ;; dispatch (get, assoc, conj, nth, contains?, find ...)
+  (let [h @hosting]
+    (if (nil? h)
+      false
+      (if-let [f (:value? h)] (boolean (f x)) false))))
+"""),("""  "True when x is a layer guarded transient."
+  [x]
+  (and (map? x) (= ::transient (:cohost/kind x))))
+""","""  "True when x is a layer guarded transient: only as-transient of
+   an Eve-backed value makes one, so none without a hosting."
+  [x]
+  (and (some? @hosting) (map? x) (= ::transient (:cohost/kind x))))
+"""))
+    s=open(B+r+'src/cohost/shim.cljc',encoding='utf8').read(); i=s.index('(def ^:private transient-value?'); print(s[i:i+260])

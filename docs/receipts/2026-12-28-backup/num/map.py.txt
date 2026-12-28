@@ -1,0 +1,22 @@
+# which program or test names each of the 54 files (requires it itself), with its result in the switch form
+import re,os
+N='/tmp/claude-0/s/034846819771/scratchpad/num/'; os.chdir('/home/user/valuescript'); it=open(N+'S/items').read().split('\n')
+g=[l.strip() for l in open(N+'g1.files')]; nsf={f[4:-3].replace('/','.').replace('_','-'):f for f in g}; use={}
+fac={}
+for d in ('src/vs/net','src/vs'):   # a public namespace over a base one
+    for x in os.listdir(d):
+        if x.endswith('.vs'):
+            s=open(d+'/'+x).read(); r={q for q in re.findall(r'\[(vs\.base\.[a-z0-9.\-]+)',s) if q in nsf}
+            if r: fac[(d+'/'+x)[4:-3].replace('/','.').replace('_','-')]=r
+for n in range(1,len(it)+1):
+    w=it[n-1].split()
+    if len(w)<4 or w[1]!='C' or w[0] not in('cut','test') : continue
+    k,p=(w[3],N+'cut/%s.vs'%w[3]) if w[0]=='cut' else (w[4][:-3],'test/vs/'+w[4])
+    d=N+'S/done/%d'%n; r='not run'
+    if os.path.exists(d):
+        t=open(d).read(); m=re.search(r'DONE (\d+) passed (\d+) failed|\((\d+) passed, (\d+) failed\)',t); r='%s/%s'%(m.group(1) or m.group(3),m.group(2) or m.group(4)) if m else 'NO RESULT'
+    s=open(p).read(); R=set(re.findall(r'\[(vs\.[a-z0-9.\-]+)',s))
+    for q in R:
+        for b in ({q} if q in nsf else fac.get(q,())): use.setdefault(nsf[b],[]).append('%s %s'%(k,r))
+for f,k in (('src/vs/base/http.vs','web client'),('src/vs/base/http_server.vs','web server'),('src/vs/toolchain/kencode.vs','kernel census of two ports')): use.setdefault(f,[]).append(k)
+for f in g: print(f[7:],'|',', '.join(use.get(f,['--- NOTHING'])[:5]))

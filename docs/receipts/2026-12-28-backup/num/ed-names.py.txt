@@ -1,0 +1,20 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+B='vs.core/byte-subs'
+ed('src/vs/toolchain/manifest.vs',
+ ('''(let [i (.indexOf q "/") ns (if (< i 0) q (subs q 0 i)) nm (if (< i 0) "" (subs q (inc i)))''','''(let [i (.indexOf q "/") ns (if (< i 0) q (vs.core/byte-subs q 0 i)) nm (if (< i 0) "" (vs.core/byte-subs q (inc i)))'''),
+ ('''(let [i (.indexOf q "/") ns (if (< i 0) q (subs q 0 i)) nm (subs q (inc i))''','''(let [i (.indexOf q "/") ns (if (< i 0) q (vs.core/byte-subs q 0 i)) nm (vs.core/byte-subs q (inc i))'''),
+ ('''(let [nm (subs l (inc t)) s (.indexOf nm "/")]''','''(let [nm (vs.core/byte-subs l (inc t)) s (.indexOf nm "/")]'''),
+ ('''(if (>= s 0) (subs nm 0 s) (let [c (.indexOf nm ":")] (if (>= c 0) (subs nm 0 c) nm)))''','''(if (>= s 0) (vs.core/byte-subs nm 0 s) (let [c (.indexOf nm ":")] (if (>= c 0) (vs.core/byte-subs nm 0 c) nm)))'''),
+ ('''(let [r (subs l 11) e (.indexOf r " ")] (if (< e 0) r (subs r 0 e)))''','''(let [r (vs.core/byte-subs l 11) e (.indexOf r " ")] (if (< e 0) r (vs.core/byte-subs r 0 e)))'''),
+ ('''rest (if (< t 0) "" (subs l (inc t)))]''','''rest (if (< t 0) "" (vs.core/byte-subs l (inc t)))]'''))
+ed('src/vs/toolchain/release.vs',
+ ('(when (str/starts-with? l "name ") (subs l 5))','(when (str/starts-with? l "name ") (vs.core/byte-subs l 5))'),
+ ('(if (and (seq nm) (= 1 (.charCodeAt nm 0))) (subs nm 1) nm)','(if (and (> (vs.core/byte-count nm) 0) (= 1 (.charCodeAt nm 0))) (vs.core/byte-subs nm 1) nm)'))
+ed('src/vs/toolchain/mintplan.vs',
+ ('(let [nm (aget names q) sl (.indexOf nm "/")]','(let [nm (aget names q) sl (.indexOf nm "/")]'),
+ ('(if (>= sl 0) (subs nm (inc sl)) nm)','(if (>= sl 0) (vs.core/byte-subs nm (inc sl)) nm)'),
+ ('(let [i (.lastIndexOf s "/")] (if (< i 0) s (subs s (inc i))))','(let [i (.lastIndexOf s "/")] (if (< i 0) s (vs.core/byte-subs s (inc i))))'),
+ ('mant (subs s 0 epos)','mant (vs.core/byte-subs s 0 epos)'),
+ ('dot (let [i (.indexOf mant ".")] (if (< i 0) (count mant) i))','dot (let [i (.indexOf mant ".")] (if (< i 0) (vs.core/byte-count mant) i))'),
+ ('all (str (subs mant 0 dot) (if (< dot (count mant)) (subs mant (inc dot)) ""))','all (str (vs.core/byte-subs mant 0 dot) (if (< dot (vs.core/byte-count mant)) (vs.core/byte-subs mant (inc dot)) ""))'))
+print('ok')

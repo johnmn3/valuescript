@@ -1,0 +1,25 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+import re
+def go(p,subs,helper=None):
+    t=open(p).read()
+    for o,n,c in subs:
+        assert t.count(o)==c,(p,o,t.count(o)); t=t.replace(o,n)
+    open(p,'w').write(t)
+B='vs.core/byte-index-of'
+go('src/vs/src_api.vs',[(' (str/index-of %s'%a,' (%s %s'%(B,a),c) for a,c in (('line "\\t" i)',1),('s " " i)',1),('p "/" i)',1),('s "\\n" i)',1),('text "\\n" i)',1),('src "\\n")',1),('src "\\n" e1)',1),('index "\\nT\\t" from)',1),('index bare from)',1),('lc pl from)',1))]
+ +[('(str/index-of index "\\t" (+ rs 4))','(%s index "\\t" (+ rs 4))'%B,1),('(str/index-of lc "\\t" (+ rs 4))','(%s lc "\\t" (+ rs 4))'%B,1),
+   ('(.lastIndexOf ','(-last-ix ',9),
+   ('(bit-or (+ (* a 31) c) 0) (bit-or (+ (* b 131) c 7) 0)','(int (+ (* a 31) c)) (int (+ (* b 131) c 7))',1),
+   ('          k (count s)]\n      (loop [i 0\n','          k (.-length s)]\n      (loop [i 0\n',1),
+   ('(defn -path-segs [p]','(defn -last-ix "the byte index of the last x in s, or -1" [s x] (or (vs.core/byte-last-index-of s x) -1))\n\n(defn -path-segs [p]',1)])
+go('src/vs/vsfmt.vs',[('(.lastIndexOf ','(-last-ix ',5),('nli (.indexOf s "\\n")','nli (or (vs.core/byte-index-of s "\\n") -1)',1),
+ (''';; Any non-ASCII byte. (Not `count`: in a vs.* namespace a string's count
+;; is its BYTE length — MEASURED, 2026-10-06: (count " — ") is 5 here, 3 in
+;; a program's own namespace.)
+''',''';; Any non-ASCII byte.
+''',1),
+ ('(defn -str-or-empty [s]',''';; the byte index of the last x in s, or -1 (.slice cuts at bytes)
+(defn -last-ix [s x] (or (vs.core/byte-last-index-of s x) -1))
+
+(defn -str-or-empty [s]''',1)])
+go('src/vs/src_cmd.vs',[('slash (.lastIndexOf anchor "/")','slash (api/-last-ix anchor "/")',1)])

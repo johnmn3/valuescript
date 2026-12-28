@@ -1,0 +1,7 @@
+(load-file "/dev/shm/g2x/me/sel/jv/shim.clj")
+(in-ns 'shim)
+(defn slice ([^String s a] (slice s a (.length s))) ([^String s a b] (let [n (.length s) f (fn [i] (let [i (long i)] (max 0 (min n (if (neg? i) (+ n i) i))))) a (f a) b (f b)] (if (< a b) (.substring s (int a) (int b)) ""))))
+(defn len [^String s] (.length s))
+(def src0 src)
+(defn src [f] (-> (src0 f) (str/replace "(.slice " "(shim/slice ") (str/replace "(.-length " "(shim/len ") (str/replace "#vs/dialect" "")))
+(in-ns 'user)

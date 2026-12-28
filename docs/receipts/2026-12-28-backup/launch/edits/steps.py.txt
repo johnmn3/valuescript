@@ -1,0 +1,79 @@
+# the first launch's steps stamped (run.vs): <rd>/steps
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/src/vs/main/run.vs'
+s=open(p,encoding='latin1').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+r('''(defn- inc-session!
+''',''';; THE STEPS of a first launch and when each ended: <rd>/steps, a line `<ms since 1970> <step>`. MEASURED before (2026-12-28, a
+;; first launch of 662,598 ms): told from the times of the files it left, 96 s of it stood between two steps nobody could name
+(def ^:private steps-ended (atom []))
+
+(defn- step!
+  "the step `nm` of this launch ends now; said in the tree rd once there is one (rd nil: not yet)"
+  [rd nm]
+  (swap! steps-ended conj (str (System/currentTimeMillis) " " nm "\\n"))
+  (when rd (fs/write-file (str rd "/steps") (str/join @steps-ended)))
+  nil)
+
+(defn- inc-session!
+''')
+r('''            r (inc-session! ctx img w (into ["lazy" "macros" "library"] ovf) stream)
+''','''            _ (step! rd "session's input written")
+            r (inc-session! ctx img w (into ["lazy" "macros" "library"] ovf) stream)
+            _ (step! rd "session")
+''')
+r('''       (if again
+        {:more again}
+''','''       (step! rd "session's answers read")
+       (if again
+        {:more again}
+''')
+r('''                    lost (lost-lines report)
+                    gone''','''                    _ (step! rd "records written")
+                    lost (lost-lines report)
+                    gone''')
+r('''                 (fs/unlink (str rd "/harvest.refused"))
+                 (if (and whole?''','''                 (fs/unlink (str rd "/harvest.refused"))
+                 (step! rd "records stamped")
+                 (if (and whole?''')
+r('''    (let [r (inc-harvest! ctx img key lay rec (steps-of more) eve whole? stamp!) m''','''    (let [given (steps-of more) _ (step! (fs/dirname rec) "plan")
+          r (inc-harvest! ctx img key lay rec given eve whole? stamp!) m''')
+r('''  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)''','''  (let [_ (step! nil "front started") ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)''')
+r('''        img (b/session-image ctx)
+        abs (fs/abs-file (:pwd ctx) file)
+        ;; each input's''','''        _ (step! nil "seat")
+        img (b/session-image ctx)
+        abs (fs/abs-file (:pwd ctx) file)
+        ;; each input's''')
+r('''        cm (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
+                      (fs/file? (b/path ctx img)) (fs/file? abs))
+             (b/compose ctx abs false))
+''','''        _ (step! nil "stream chosen")
+        cm (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
+                      (fs/file? (b/path ctx img)) (fs/file? abs))
+             (b/compose ctx abs false))
+        _ (step! nil "composed")
+''')
+r('''            changed (when p0 (changed-files units p0 h0 (none)))
+''','''            changed (when p0 (changed-files units p0 h0 (none)))
+            _ (step! rd "files laid out, records read")
+''')
+r('''               p (when-not out? (if hv (part) p0))
+               h1 (when (and hv core (not out?)) (held))
+''','''               p (when-not out? (if hv (part) p0))
+               h1 (when (and hv core (not out?)) (held))
+               _ (step! rd "records read again")
+''')
+r('''               rest1 (when h1 (changed-files''','''               _ (step! rd "library store")
+               rest1 (when h1 (changed-files''')
+r('''(map (fn [u] (get (:units h) (:logical u))) units))]
+                         (keep-plan! p h)
+                         (launch! how)
+''','''(map (fn [u] (get (:units h) (:logical u))) units))]
+                         (step! rd "objects and run list")
+                         (keep-plan! p h)
+                         (launch! how)
+                         (step! rd "plan kept")
+''')
+open(p,'w',encoding='latin1').write(s)

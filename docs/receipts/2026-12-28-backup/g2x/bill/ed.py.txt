@@ -1,0 +1,68 @@
+import re
+B='/tmp/claude-0/s/034846819771/scratchpad/g2x/bill/w/'
+def sub(f,*prs):
+    p=B+f; s=open(p,encoding='utf8').read()
+    for a,b in prs:
+        assert s.count(a)==1,(f,s.count(a),a[:70]); s=s.replace(a,b)
+    open(p,'w',encoding='utf8').write(s)
+K='vs/b/src/vs/kernel/wasm/'
+sub(K+'program_runtime.vs',("""         ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904)
+         (wasm/when (pg_kp m x)
+           (wasm/when (ident_raw (pg_rt_get m x) v)
+             (dskey_free x)
+             (wasm/return m)))
+         (wasm/set! r (pg_hm_assoc_off m x v))
+         (wasm/when (wasm/< r 0) (oom_map))
+         (wasm/set! r (aord_w""","""         ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904). ONE probe:
+         ;; the value, or -1 where the key is not held (no block has that address; a refused scratch answers it too, and
+         ;; the write below then decides). It was two, the key's hash made in each
+         (wasm/set! r (pg_hm_get_or m x -1))
+         (wasm/when (wasm/>= r 0)
+           (wasm/when (ident_raw r v)
+             (dskey_free x)
+             (wasm/return m)))
+         (wasm/set! r (pg_hm_assoc_off m x v))
+         (wasm/when (wasm/< r 0) (oom_map))
+         (wasm/set! r (aord_w"""))
+sub(K+'hamt.vs',("""               buf      :- :i32 (alloc_block 4)   ;; class 4 = 64 B: the 8-B cookie @0, the 16-B key hash @32
+               hash_off :- :i32 0
+               found    :- :i32 0
+               val_off  :- :i32 0
+               discard  :- :i32 0]
+         ;; Couldn't even stage the read — return NIL.
+         (wasm/when (wasm/< buf 0) (wasm/return (hm_get_off_nil)))
+         ;; Stage the 16-B xxh3_128 key hash in its own class-3 block.
+         ;; (A separate alloc rather than reusing buf's tail: hm_get
+         ;; writes the 8-B cookie at buf+0..7 and reads key_data — both
+         ;; must stay live across the call, and a 16-B hash + 8-B cookie
+         ;; would overlap inside one 32-B block at the wrong moment.)
+         ;; perf-1brc 2026-10-25: the hash rides the same call-local block, past the cookie (buf is class 4, 64 B: the
+         ;; 8-B cookie @0, the 16-B hash @32 — they never overlap) — one allocation a lookup, not two
+         (wasm/set! hash_off (wasm/+ buf 32))
+         (xxh3_128 key_data key_len hash_off)
+         (wasm/set! found (hm_get root hash_off key_data key_len buf))
+         ;; Resolve the value-ExtCID offset (map-internal, survives the
+         ;; scratch free) BEFORE freeing buf. val_off is garbage
+         ;; on a miss but unused there.
+         (wasm/set! val_off (wasm/i32-load buf :memory data))
+         ;; Free this call's block (the cookie and the hash are dead now).
+         (wasm/set! discard (free_block_off buf))
+""","""               ;; the 8-B cookie @0, the 16-B key hash @32: THIS THREAD's 64-B scratch, as hm_get_or_off below takes it
+               ;; (its note holds rule 12's clauses); before, one block claimed and freed a lookup, and lost when a page
+               ;; fault unwound out of hm_get
+               buf      :- :i32 (thw_hm_scratch)
+               found    :- :i32 0
+               val_off  :- :i32 0]
+         ;; Couldn't even stage the read — return NIL.
+         (wasm/when (wasm/< buf 0) (wasm/return (hm_get_off_nil)))
+         (xxh3_128 key_data key_len (wasm/+ buf 32))
+         (wasm/set! found (hm_get root (wasm/+ buf 32) key_data key_len buf))
+         ;; the value slot's offset (map-internal); garbage on a miss, unused there
+         (wasm/set! val_off (wasm/i32-load buf :memory data))
+"""))
+c=lambda d:("""(if (rt-same? r c)
+      (if (rt-text? c)
+        (rt-str-char-at c k %s)"""%d)
+s=open(B+'vs/b/src/vs/core.vs',encoding='utf8').read()
+i=s.index('(defn prog--get--2 [c k]'); j=s.index('(defn prog--get--3',i); e=s.index('\n(',j+5)
+print(s[i-1500:i]); print(s[i:e])

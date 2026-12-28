@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export ENG=T FRONT=$N/front/front5.wasm; cd /dev/shm/ep
+sed -i "s/'\* 10 /'* 100 /" lib/shop/price.vs; rm -rf /dev/shm/rc-post/u/vs/run-records/*/*shm%ep%p.vs; bash $N/ep.sh | head -3; sed -i "s/'\* 100/'* 10/" lib/shop/price.vs; bash $N/ep.sh | head -9; D=$(ls -d /dev/shm/rc-post/u/vs/run-records/*/*shm%ep%p.vs); cat $D/harvest.loaded; ls $D

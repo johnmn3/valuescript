@@ -1,0 +1,3 @@
+source /tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/env; l=$1; unset VS_AOT_CACHE; cd $2
+export VS_AOT_SO=$(cat $W/core.so) VS_SEAT=0 VS_MESH_STATS=1 VS_MESH_CWASM_DIR=$W/boots VS_MESH_SNAP=0 VS_MESH_PREOPEN=$PWD
+timeout 90 gdb -batch -ex 'handle SIGUSR1 nostop noprint' -ex run -ex bt --args $W/T/src/engine/aot/out/vs-embed-native mesh $N/w11/nb/core.wasm --workers 3 --records $l.run < /dev/null 2>&1 | tail -30

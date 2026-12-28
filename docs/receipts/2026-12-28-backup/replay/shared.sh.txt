@@ -1,0 +1,5 @@
+# shared.sh <label> <vs source folder>: base's copy wv/sh/<label>, the second session's rows written into it
+cd /dev/shm/rx/rep; export REF=$(ls -d /tmp/claude-0/s/034846819771/scratchpad/bench/runs/after-3/kept/run-records/*/*/ | sed 's#/$##') Q1=$PWD/k-cut2m/q1
+[ -d ../wv/sh/$1 ] || cp -a ../wv/sh/base ../wv/sh/$1
+VSA=$2 XMX=1300m LIM=200 bash /tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/run.sh shared.clj $PWD/../wv/sh/$1 $1/x $PWD/../wv/sh/$1.rep 2>&1 | grep -v 'Reflection\|^loaded' | tail -6 | cut -c1-300
+grep REFUSED ../wv/sh/$1.rep | sed 's/lib%home%user%um-deps%roots%//g' | cut -c1-230 | head -${3:-4}

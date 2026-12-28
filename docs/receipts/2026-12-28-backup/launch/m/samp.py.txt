@@ -1,0 +1,20 @@
+# samp.py <out> : each process of this lane's launch: when it began and ended (s since the sampler's start), its CPU seconds, its command
+import os,sys,time,signal
+t0=time.time(); seen={}; stop=[0]; me=os.getpid(); tick=os.sysconf('SC_CLK_TCK')
+signal.signal(signal.SIGTERM,lambda *a:stop.__setitem__(0,1))
+old={p for p in os.listdir('/proc') if p.isdigit()}
+while not stop[0]:
+    now=time.time()-t0; live=set()
+    for p in os.listdir('/proc'):
+        if not p.isdigit() or p in old: continue
+        try:
+            a=open('/proc/%s/cmdline'%p,'rb').read().replace(b'\0',b' ').decode('utf8','replace'); s=open('/proc/%s/stat'%p).read().rsplit(')',1)[1].split()
+        except OSError: continue
+        if a.startswith(('curl','ps ','sleep')) or not a: continue
+        k=(p,a[:60]); live.add(k); c=(int(s[11])+int(s[12]))/tick
+        if k not in seen: seen[k]=[now,now,c,a]
+        else: seen[k][1]=now; seen[k][2]=c
+    time.sleep(0.05)
+with open(sys.argv[1],'w') as f:
+    for (p,_),(b,e,c,a) in sorted(seen.items(),key=lambda x:x[1][0]):
+        if e-b>0.15: f.write('%8.2f %8.2f  cpu %7.2f  %s %s\n'%(b,e,c,p,a[:230]))

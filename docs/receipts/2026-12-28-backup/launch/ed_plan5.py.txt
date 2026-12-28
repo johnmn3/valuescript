@@ -1,0 +1,178 @@
+R='all/repo/src/vs/main/'
+s=open(R+'seat.vs',encoding='utf-8').read()
+a=s.index("(defn- members-of\n"); z=s.index("(defn wanted\n",a)
+s=s[:a]+'''(defn members-in
+  "every name the text t spells after a `.`, a `.-` or a `/`"
+  [t]
+  (let [n (.-length t)]
+    (loop [i 0 out #{}]
+      (if (>= i n)
+        (vec (sort out))
+        (let [ch (.charCodeAt t i)]
+          (if (or (= ch 46) (= ch 47))
+            (let [a (if (and (< (inc i) n) (= 45 (.charCodeAt t (inc i)))) (+ i 2) (inc i))
+                  e (loop [k a] (if (and (< k n) (ident-byte? (.charCodeAt t k))) (recur (inc k)) k))]
+              (recur (max e (inc i)) (if (> e a) (conj out (.slice t a e)) out)))
+            (recur (inc i) out)))))))
+
+(defn- members-of
+  "the names file f spells (members-in): its Java members (`(.m x)`, `(-> x .m)`, `C/m`), and more than
+   those, which costs a served class or two and misses none. Kept per file (c/disk-lines)."
+  [ctx f]
+  (c/disk-lines ctx "seat-members-v1" f (fn [] (members-in (or (c/read-source ctx f) "")))))
+
+'''+s[z:]
+def cut(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+cut('''                                 "\\n(" d ".log: tried again an hour after it, or once that file is removed)"))
+              ctx)''','''                                 "\\n(" d ".log: tried again an hour after it, or once that file is removed)"))
+              (assoc ctx :seat-failed true))''')
+cut('''(do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) ctx)''','''(do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) (assoc ctx :seat-failed true))''')
+cut('''for them, or built now, saying so. `ctx` itself when it names none; when the seat cannot be built, `ctx` and a line on
+   stderr naming the classes and why."''','''for them, or built now, saying so. `ctx` itself when it names none; when the seat cannot be built, `ctx` with :seat-failed
+   and a line on stderr naming the classes and why."''')
+open(R+'seat.vs','w',encoding='utf-8').write(s)
+
+s=open(R+'build.vs',encoding='utf-8').read()
+cut('''  "THE READY-MADE CORE a program is started on from its records (vs.main.run): {:wasm its module, :lines its run list's
+   (vs.toolchain.records run-lines)} — VS_RUN_CORE's module;''','''  "THE READY-MADE CORE a program is started on from its records (vs.main.run): {:wasm its module, :run its run list's
+   file (vs.toolchain.records run-lines)} — VS_RUN_CORE's module;''')
+cut('''        t (when (and m (fs/file? (path ctx m))) (fs/read-text (beside m ".run")))]
+    (when t {:wasm (path ctx m) :lines (vec (remove (fn [l] (= l "")) (lines-of t)))})))''','''        run (when m (beside m ".run"))]
+    (when (and m (fs/file? (path ctx m)) (fs/file? run)) {:wasm (path ctx m) :run run})))''')
+cut('''         base (tr "sources" {:libs libs :sources sources})]''','''         base (tr "sources" {:libs libs :sources sources :dial (boolean dial)})]''')
+open(R+'build.vs','w',encoding='utf-8').write(s)
+
+s=open(R+'run.vs',encoding='utf-8').read()
+cut('''            [vs.main.library-store :as libstore]
+''','''            [vs.main.library-store :as libstore]
+            [vs.main.plan :as plan]
+''')
+# steps: a bundle by its bytes too; the harvest's own type table, its stamps
+cut('''its dump the whole program''','''its dump the whole program''')
+a=s.index("(defn- inc-steps\n"); z=s.index("(defn- inc-harvest!\n",a)
+s=s[:a]+'''(defn- inc-steps
+  "the harvest's steps (ses/run-requests) over files ({:logical :nsf} …, the program last), of which those named in
+   changed are loaded and any other stands as its records: (stands logical have) its install entries (plan/install-part),
+   one bundle a file. A changed file's fresh fns ((fns logical)) are installed before it, with the closures they name (have:
+   an atom, those that are there). The files past the last changed one are no part of the harvest"
+  [files changed stands fns have]
+  (vec (mapcat (fn [i f]
+                 (let [l (:logical f)]
+                   (if (contains? changed l)
+                     (concat (when-let [b (fns l have)] [[:inst b]]) [[:file l (:nsf f) l]])
+                     [[:body (str "unit-" i ".vsrb") (records/install-bundle (stands l have))]])))
+               (range)
+               (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files))))))
+
+'''+s[z:]
+cut('''  [ctx img key lay rec steps eve whole?]
+''','''  [ctx img key lay rec steps eve whole? {:keys [types stamp!]}]
+''')
+cut('''   harvest session is launched in the mode — the word `ovfthrow` among its launch words (build.vs ovf-words) — and each
+   record written says so (`overflow throw`).
+''','''   harvest session is launched in the mode — the word `ovfthrow` among its launch words (build.vs ovf-words) — and each
+   record written says so (`overflow throw`). types: the type table's bundle, when the caller has it (its bytes); stamp!:
+   given the names the write left with each source ({source [name …]}), it stamps the records, else every one is.
+   <rec>/../made says those names, a line each.
+''')
+cut('''      (doseq [[op f] steps] (when (= op :file) (fs/copy-file (str lay "/" f) (str w "/" f))))
+''','''      (doseq [[op f b] steps]
+        (when (= op :file) (fs/copy-file (str lay "/" f) (str w "/" f)))
+        (when (= op :body) (when-not (fs/write-file (str w "/" f) b) (throw (ex-info (str "cannot write " w "/" f) {})))))
+''')
+cut('''                        (when-let [t (type-bundle! w lay rec img)] [[:inst (fs/basename t)]]))
+            steps (vec (concat pre (map (fn [[op f & more :as s]]
+                                          (if (= op :inst) (do (fs/copy-file f (str w "/" (fs/basename f))) [:inst (fs/basename f)]) s))
+                                        steps)))''','''                        (if types
+                          (when (fs/write-file (str w "/types.vsrb") types) [[:inst "types.vsrb"]])
+                          (when-let [t (type-bundle! w lay rec img)] [[:inst (fs/basename t)]])))
+            steps (vec (concat pre (map (fn [[op f & more :as s]]
+                                          (case op
+                                            :inst (do (fs/copy-file f (str w "/" (fs/basename f))) [:inst (fs/basename f)])
+                                            :body [:inst f]
+                                            s))
+                                        steps)))''')
+cut('''          (do (fs/write-file (str w "/harvest.rows") (str (str/join "\\n" (apply concat rows)) "\\n"))
+''','''          (do (fs/write-file (str w "/harvest.rows") (str (str/join "\\n" (apply concat rows)) "\\n"))
+              (plan/drop! rd)
+''')
+cut('''(cond-> (into (conj mapping (str "--minter=" key) "--load")''','''(cond-> (into (conj mapping (str "--minter=" key) (str "--made=" rd "/made") "--load")''')
+cut('''              (with-out-str (records/stamps lay rec))
+''','''              (if stamp! (stamp! (made-names rd)) (with-out-str (records/stamps lay rec)))
+''')
+cut('''(defn- inc-harvest!
+''','''(defn- made-names "the names the last harvest's write left with each source: {source [name …]}" [rd]
+  (reduce (fn [m l] (let [i (.indexOf l "\\t")] (if (pos? i) (update m (subs l 0 i) (fn [v] (conj (or v []) (subs l (inc i))))) m)))
+          {} (str/split-lines (or (fs/read-text (str rd "/made")) ""))))
+
+(defn- inc-harvest!
+''')
+# run list
+a=s.index("(defn- run-list!\n"); z=s.index("(defn- run-objects",a)
+s=s[:a]+'''(defn- run-list!
+  "the program's run list made ready: the served stream's lines (stream: its file, or nil), those of the program's files
+   before its own (libs) and its own (own: texts of run-lines, paths under rec), less the ready-made core's and its
+   statements numbered, the objects it lacks built and no other (vs-aot --records) -> {:run its file, :core the core's
+   module}, or nil when the core holds what the program does not (a program of another core)"
+  [ctx rd core stream rec libs own]
+  (let [f (str rd "/program.run") tmp (str f "." (fs/unique))]
+    (when-not (fs/write-file (str tmp ".list")
+                             (str "core " (:run core) "\\n"
+                                  (when stream (str "root " (:vsroot ctx) "/records\\n" (or (fs/read-text stream) "") "\\n"))
+                                  "root " rec "\\n" libs "program\\n" own))
+      (die (str "run: cannot write " tmp ".list") 74))
+    (let [r (h/proc-run [(b/aot ctx) "--records" (str tmp ".list") tmp] {:in :null :out :capture :err :capture})]
+      (fs/unlink (str tmp ".list"))
+      (when-not (= 68 (:exit r))
+        (when-not (and (= 0 (:exit r)) (fs/rename tmp f))
+          (fs/unlink tmp)
+          (die (str (:out r) (:err r) "vs: the program's records make no native code (vs-aot --records, exit " (:exit r) ")") (if (= 0 (:exit r)) 74 (:exit r))))
+        {:run f :core (:wasm core)}))))
+
+'''+s[z:]
+cut('''  (keep (fn [l] (when (str/starts-with? l "objects ") (subs l 8))) (str/split-lines (or (fs/read-text f) ""))))''','''  (let [t (or (fs/read-text f) "")]
+    (loop [p 0 out []]   ;; its first lines
+      (if (= "objects " (subs t p (min (+ p 8) (.-length t))))
+        (let [e (str/index-of t "\\n" p)] (recur (inc e) (conj out (subs t (+ p 8) e))))
+        out))))''')
+# the variables
+cut('''  [ctx abs workers]
+  (let [[at w f] (when-let [a (env ctx "VS_RUN_LAUNCH_AT")] (str/split a #" " 3))
+        e (sort (keep (fn [[k v]]
+                        (when (and v (not= v "")
+                                   (not= k "VS_RUN_LAUNCH_AT")
+                                   (or (str/starts-with? k "VS_") (str/starts-with? k "XDG_") (= k "HOME") (= k "TMPDIR")))
+                          (str k "=" v)))
+                      (:env ctx)))
+''','''  [ctx abs workers]
+  (let [[at w f] (when-let [a (env ctx "VS_RUN_LAUNCH_AT")] (str/split a #" " 3))
+        e (front-vars ctx)
+''')
+cut('''(defn launch-file
+''','''(defn- front-vars "the variables this front reads, `<name>=<value>` in order" [ctx]
+  (sort (keep (fn [[k v]]
+                (when (and v (not= v "")
+                           (not= k "VS_RUN_LAUNCH_AT")
+                           (or (str/starts-with? k "VS_") (str/starts-with? k "XDG_") (= k "HOME") (= k "TMPDIR")))
+                  (str k "=" v)))
+              (:env ctx))))
+
+(defn launch-file
+''')
+# launch-put!: signatures from the caller
+cut('''  [lf {:keys [run core dir stem rec lay]} inputs dirs]
+''','''  [lf {:keys [run core dir stem rec lay]} inputs dirs sig-of dir-of]
+''')
+cut('''   file that appears is noticed), and that of each folder an input's name was looked up in (`d`, dir-sig: found-dirs)"''','''   file that appears is noticed), and that of each folder an input's name was looked up in (`d`, dir-sig: found-dirs).
+   sig-of, dir-of: the inputs' and the folders' signatures as they were when the inputs were read"''')
+cut('''  (let [files (distinct (concat inputs (if run (into [run core] (run-objects run)) [(str dir "/" stem ".threads.wasm")])))
+''','''  (let [ran (if run (into [run core] (run-objects run)) [(str dir "/" stem ".threads.wasm")])
+''')
+cut('''               (str/join "\\n" (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) files)) "\\n"
+               (str/join "\\n" (map (fn [p] (str "d " (dir-sig p) " " p)) (distinct (concat (map fs/dirname inputs) dirs)))) "\\n")]''','''               (str/join "\\n" (concat (map (fn [p] (str "f " (sig-of p) " " p)) (distinct inputs))
+                                      (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) ran)
+                                      (map (fn [p] (str "d " (dir-of p) " " p)) dirs)))
+               "\\n")]''')
+open(R+'run.vs','w',encoding='utf-8').write(s)

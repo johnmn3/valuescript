@@ -1,0 +1,8 @@
+# sess.sh <label> <stream> <words…>: one short session on the current front's dev image; rows in out/<label>
+P=/tmp/claude-0/s/034846819771/scratchpad; B=$P/bench; T=$B/after; H=/dev/shm/g2x/ses/home2; F=/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/ses; L=$F/out/$1; I=$2; l=$1; shift 2
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge ${MIN:-3000} ] || { echo "short $r"; exit 9; }
+rm -rf $L; mkdir -p $L $H/.cache/vs/aot; [ -e $H/.cache/vs/aot/.toolchain ] || cp -a /dev/shm/rx/um3/aot/.toolchain $H/.cache/vs/aot/
+w=$H/w; rm -rf $w; mkdir $w; cp /dev/shm/rx/rep/i-st3/w/*.vsrb $w/; cd $H; s=$(date +%s%N)
+env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VSROOT=$T PWD=$H timeout 280 $T/src/engine/aot/out/vs-embed-native --exec-load abi --dir "$w::/" $T/src/vs/kernel/wasm/valuescript-dev.wasm session "$@" session.vs < $F/$I > $L/rows 2> $L/err
+echo "$l rc $? $(( ($(date +%s%N)-s)/1000000 )) ms, $(ls $w | wc -l) files"; mkdir $L/w; cp $w/*.rec $w/m*.wasm $L/w/ 2>/dev/null; grep -a '^R \|^E \|^X \|^D ' $L/rows | cut -c1-300 | tail -45
+(cd $L/w; ls | grep "^m[0-9]*\.wasm$" | sed "s/^m//;s/\.wasm//" | awk "\$1<16603{print \"m\"\$1\".wasm\"}" | xargs -r rm -f)

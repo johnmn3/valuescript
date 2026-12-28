@@ -1,0 +1,26 @@
+# fn.py <analyzer|analyzer_scope> <name>…: the function's text with the comment above it, from the base copy
+import re,sys
+f=sys.argv[1]; p='/tmp/claude-0/s/034846819771/scratchpad/r2d/src/vs/%s.vs'%f; L=open(p).read().split('\n')
+def end(i):
+    d=0;k=i;st=False
+    while k<len(L):
+        s=L[k];j=0
+        while j<len(s):
+            c=s[j]
+            if st:
+                if c=='\\': j+=1
+                elif c=='"': st=False
+            elif c=='"': st=True
+            elif c==';': break
+            elif c=='\\': j+=1
+            elif c in '([{': d+=1
+            elif c in ')]}':
+                d-=1
+            j+=1
+        if d<=0 and not st: return k
+        k+=1
+    return k
+for n in sys.argv[2:]:
+    for i,l in enumerate(L):
+        if re.match(r'\((defn-?|def|defmacro)\s+(\^\S+\s+)*'+re.escape(n)+r'(\s|$)',l):
+            print('---- %s:%d'%(f,i+1)); print('\n'.join(x[:240] for x in L[i:end(i)+1]))

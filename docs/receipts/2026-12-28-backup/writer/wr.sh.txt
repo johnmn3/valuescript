@@ -1,0 +1,3 @@
+# wr.sh <label> <hv dir>: the writer alone: hv.vs with fake.sh for the sessions; then its records against vs7c's
+export HVD=$2 FAKE=/dev/shm/rx/wv/fake.sh; flock /home/user/k6logs/heavy.lock bash /dev/shm/rx/wv/hv.sh $1 > /dev/shm/rx/wv/hv-$1.log 2>&1
+diff -r $2/rd/records /dev/shm/rx/rep/w-vs7c/rd/records > /dev/shm/rx/wv/diff-$1; echo "files that differ from vs7c's records: $(grep -c '^diff\|^Only\|^Binary' /dev/shm/rx/wv/diff-$1) of $(find $2/rd/records -type f | wc -l)" >> /dev/shm/rx/wv/hv-$1.log; echo WR-END >> /dev/shm/rx/wv/hv-$1.log

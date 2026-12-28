@@ -1,0 +1,4 @@
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/em; cd /dev/shm/g2x/me/em; s=$SECONDS; [ -d cache ] || cp -r $N/cache cache; cp $N/wat-port.wasm .
+cp ../pt/b/src/vs/kernel/wasm/program_runtime.vs k/pr.vs; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4
+timeout 270 bash toolchain/dsl-emit wat-port.wasm k/pr.vs pr.wat w-pr 2>&1 | tail -2; wat2wasm --enable-threads --enable-exceptions pr.wat -o pr.wasm; echo "emit rc $? $((SECONDS-s)) s"
+for p in $N/program_runtime-e6.wasm $PWD/pr.wasm; do echo "== $(basename $p)"; timeout 60 python3 -I ../rest.py $p 2>&1 | tail -30 | cut -c1-330; timeout 60 python3 -I ../cst.py $p 2>&1 | tail -4 | cut -c1-300; done; echo "all $((SECONDS-s)) s"

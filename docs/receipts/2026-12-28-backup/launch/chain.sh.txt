@@ -1,0 +1,5 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3
+while pgrep -f 'bash r9t.sh' > /dev/null; do sleep 2; done
+bash r9t2.sh > r9t2.log 2>&1
+flock /home/user/k6logs/heavy.lock bash r9b.sh > r9b.log 2>&1
+flock /home/user/k6logs/heavy.lock bash r9a.sh > r9a.log 2>&1

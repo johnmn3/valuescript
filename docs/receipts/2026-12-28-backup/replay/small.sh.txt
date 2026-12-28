@@ -1,0 +1,13 @@
+# small.sh <label> <stream file> <work source dir>: a short session over the relocated tree; rows in /dev/shm/rx/rep/s-<label>
+S=/tmp/claude-0/s/034846819771/scratchpad; B=$S/bench; H=$B/runs/rep-home2; T=$B/after-own; L=/dev/shm/rx/rep/s-$1; [ -e $L ] && { echo exists; exit 1; }; mkdir -p $L $H
+[ -e $H/.cache ] || { mkdir -p $H/.cache/vs; for f in $(ls -A $B/runs/rep-home/.cache/vs | grep -v '^aot$'); do cp -al $B/runs/rep-home/.cache/vs/$f $H/.cache/vs/; done; mkdir -p $H/.cache/vs/aot; cp -a /dev/shm/rx/um3/aot/.toolchain $H/.cache/vs/aot/; }
+w=$H/work; rm -rf "${H:?}/work"; mkdir $w; cp -p $3/* $w/; cd $H; s=$(date +%s%N)
+env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt VSROOT=$T PWD=$H $XENV $T/src/engine/aot/out/vs-embed-native --exec-load abi --dir "$w::/" $T/src/vs/kernel/wasm/valuescript-dev.wasm session lazy macros library session.vs  < $2 > $L/rows 2> $L/err
+echo "$1 rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"
+find $w -name 'm*.wasm' -o -name '*.rec' | xargs grep -aoh 'clo-[0-9a-f]\{16\}' | sort -u > $L/clo
+python3 -I - $w $L <<'P'
+import re,sys,os
+w,L=sys.argv[1:]; seen=set(); o=open(L+'/byreq','w')
+for f in sorted((f for f in os.listdir(w) if re.match(r'd\d+\.rec$',f)),key=lambda f:int(f[1:-4])):
+    s=set(re.findall(rb'clo-[0-9a-f]{16}',open(w+'/'+f,'rb').read()))-seen; seen|=s; o.write(f[1:-4]+' '+' '.join(sorted(x.decode() for x in s))+'\n')
+P

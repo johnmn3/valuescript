@@ -1,0 +1,16 @@
+# rx.sh: one file compiled with everything before it installed, and with only what it reaches; time of each request, records compared
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; cd /dev/shm/rx || exit 1
+one(){ d=/dev/shm/rx/$1; unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache /root/.cache || exit 9
+export VS_AOT_DIR=$N/w9/T2/src/engine/aot VS_AOT=$N/w9/T2/src/engine/aot/out/vs-aot VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar VS_TYPES=0
+timeout 300 $N/w9/T2/src/engine/aot/out/vs-embed-native --engine $VS_AOT --exec-load abi --dir '$d'::/ $N/all/img/byform4.wasm session lazy macros library session.vs < '$d'.in 2> '$d'.err' | python3 -I -c '
+import sys,time
+t0=time.time(); f=open(sys.argv[1]+".out","wb"); last=t0; ni=0; ti=0
+for l in sys.stdin.buffer:
+    f.write(l); h=l[:2]
+    if h in(b"I ",b"D ",b"E ",b"Q ",b"J "):
+        t=time.time()
+        if h==b"I ": ni+=1; ti=t-t0
+        if h!=b"I " and (h in (b"D ",b"E ")): print("  %6.2f %s"%(t-t0,l[:150].decode("latin1").strip()))
+print("  installs %d done at %.2f; end %.2f s"%(ni,ti,time.time()-t0))' $d; }
+export N; for t in "$@"; do i=${t%%=*}; s=${t#*=}; echo "== $s"; for m in full none; do rm -rf /dev/shm/rx/$i-$m*; python3 $N/reachx.py "$s" $m /dev/shm/rx/$i-$m; one $i-$m; ls $i-$m | grep -c '^d.*rec'; done; python3 -I $N/rxcmp.py /dev/shm/rx/$i-full /dev/shm/rx/$i-none; done; echo RX3-END

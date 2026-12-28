@@ -1,0 +1,3 @@
+# prof.sh <label>: one B launch (records there, nothing decided) with the front sampled
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; M=$N/m; rm -f $M/pf/out.*; [ -n "$KEEP" ] || { rm -rf /dev/shm/rc-um/u/vs/run-launch; rm -f /dev/shm/rc-um/u/vs/run-records/*/*/program.run*; }
+LD_PRELOAD=$M/pf/p.so bash $M/umm.sh um $1 900 > $M/log/$1.log 2>&1; grep -a 'FIRST\|equal' $M/log/$1.log; ls -la $M/pf/out.*

@@ -1,0 +1,8 @@
+# the clout program's Java stream alone, kept in my lower layer; gives way to a waiter of heavy.lock
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/ce; I=$(stat -c %i /home/user/k6logs/heavy.lock); X=/dev/shm/g2x/ce-clm/u/vs-hosts/eve-stream
+LIM=400 bash $D/cl.sh clm & P=$!
+end() { for q in $(pgrep -P $(pgrep -P $(pgrep -P $P))) $(pgrep -P $(pgrep -P $P)) $(pgrep -P $P) $P; do kill $q; done 2>/dev/null; }
+s=$SECONDS; while kill -0 $P 2>/dev/null; do sleep 1
+ grep -q -- "-> FLOCK .*WRITE .*:$I " /proc/locks && { echo "gave way after $((SECONDS-s)) s"; end; exit 4; }
+ r=$(ls -d $X/jp-*/run 2>/dev/null | grep -v mint | head -1); [ -n "$r" ] && { echo "stream after $((SECONDS-s)) s: $(dirname $r)"; cp -a $(dirname $r) /dev/shm/g2x/ce-low/vs-hosts/eve-stream/; end; exit 0; }
+done

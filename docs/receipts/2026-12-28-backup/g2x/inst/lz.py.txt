@@ -1,0 +1,21 @@
+import sys; from ph import *
+a,b=170216,194274
+def base(x): return x.split('.part.')[0].split('~')[0].lstrip('\x01')
+own=lambda y:y.startswith(('vs.toolchain','vs.main'))
+c=collections.Counter(); d=collections.Counter(); fn=collections.Counter(); n=0
+for t,s0 in zip(T,N):
+    if not a<=t<b: continue
+    s=[base(x) for x in s0]
+    if 'vs.toolchain.records/write' not in s: continue
+    n+=1
+    z=[j for j,y in enumerate(s) if y in('vs.core/lazy-force','vs.core/lazy-run')]
+    if not z: continue
+    j=z[-1]; o=[y for y in s[j:] if own(y)]
+    o=[y for i,y in enumerate(o) if i==0 or o[i-1]!=y]
+    c[' < '.join(o[:3])]+=1
+    i=[y for y in s[:j] if own(y)]; d['own work inside' if i else 'core only']+=1
+    if i: fn[i[-1]+' in '+o[0]]+=1
+print('forced in, consumer < its callers')
+for y,v in c.most_common(22): print('%5.1f %s'%(100*v/n,y.replace('vs.toolchain.','')))
+print({k:'%.1f'%(100*v/n) for k,v in d.items()})
+for y,v in fn.most_common(12): print('%5.1f %s'%(100*v/n,y.replace('vs.toolchain.','')))

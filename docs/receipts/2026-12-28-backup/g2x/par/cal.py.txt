@@ -1,0 +1,5 @@
+import io,contextlib
+src=open('assign.py').read(); src=src[:src.index("r,log=go(2")]
+with contextlib.redirect_stdout(io.StringIO()): exec(src)
+for nm,o in (('as now',dict(start=5.9,eve=19.7,fact=.05)),('core+VS files installed in the image',dict(start=5.9,eve=0,fact=.05)),('the same, facts free',dict(start=5.9,eve=0,facts=False))):
+    for wk in (.011,.0055): print(nm,'writer',wk,[(S,go(S,wk,1.1,**o)[0][0]) for S in(1,2,3)],go(1,wk,1.1,**o)[0][1])

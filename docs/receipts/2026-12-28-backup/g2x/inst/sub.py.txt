@@ -1,0 +1,23 @@
+import sys; from ph import *
+D=int(sys.argv[3])
+def sub(k):
+    if 'vs.main.run/run-incremental' in k: k=k[k.index('vs.main.run/run-incremental')+1:]
+    if k and k[0]=='vs.main.run/reach-harvest!': k=k[1:]
+    return ' > '.join(x.replace('vs.main.','').replace('vs.toolchain.','') for x in k[:D]) or '-'
+for a,b in W:
+    out=[];prev=None
+    I=[i for i,t in enumerate(T) if a<=t<b]
+    for i in I:
+        x=sub(K[i])
+        if x!=prev: out.append([x,T[i],T[i],0]); prev=x
+        out[-1][2]=T[i]; out[-1][3]+=1
+    # join same name separated by little
+    j=[]
+    for o in out:
+        if o[3]<8 : continue
+        if j and j[-1][0]==o[0]: j[-1][2]=o[2]; j[-1][3]+=o[3]
+        else: j.append(o)
+    print('---',a,b)
+    for x,s,e,n in j:
+        if n*.005>=MIN: print('%7d %7d %6d ms cpu %s'%(s,e,n*5,x))
+    c=collections.Counter(sub(K[i]) for i in I); print('TOTAL', '; '.join('%s %d'%(x,v*5) for x,v in c.most_common(25)))

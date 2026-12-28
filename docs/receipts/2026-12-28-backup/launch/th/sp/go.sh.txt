@@ -1,0 +1,4 @@
+# sp/go.sh: the call-heavy program: from its records on the mesh, and linked (`vs run`, its second launch), one after the other
+source /home/user/k6logs/env; P=/tmp/claude-0/s/034846819771/scratchpad/la; cd $P/s3/th/sp/t; echo "load $(cut -d' ' -f1-3 /proc/loadavg)"
+for i in 1 2; do VS_SEAT=0 VS_MESH_CWASM_DIR=$P/s3/th/boots VS_MESH_SNAP=0 timeout 100 $P/s3/th/emb/vs-embed-native mesh $P/p5/core.wasm --workers 3 --symtab $P/p5/lk/valuescript.symtab --records $P/s3/th/sp/c.man -- 2> ../r.err; echo "records rc $?"; done
+for i in 1 2; do timeout 200 vs run main.vs 2> ../l.err; echo "linked rc $?"; done

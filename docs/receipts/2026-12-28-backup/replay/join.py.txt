@@ -1,0 +1,19 @@
+# join.py <label>: w-<label> (A's records, then B's added) made again: each definition's record from the session that had its file (shared files: B's)
+import os,re,shutil,json,sys
+W='/dev/shm/rx/rep/'; l=sys.argv[1]; c=json.load(open(W+(sys.argv[2] if len(sys.argv)>2 else 'cut.json'))); own=set(c['P'])-set(c['Q'])|set(c['rest']); q=set(c['Q'])
+A,B,O=W+'w-%s-a/records'%l,W+'w-%s-b/records'%l,W+'w-%s/records'%l
+shutil.rmtree(W+'w-'+l,ignore_errors=True); os.makedirs(O); src={}
+def recs(D):
+    for d,_,fs in os.walk(D):
+        if 'record' in fs: yield os.path.relpath(d,D),re.search(r'\nsource ([^\n]*)',open(d+'/record',encoding='latin1').read())[1]
+n=[0,0,0]; differ=[]
+for p,s in recs(B):
+    if s in q: shutil.copytree(B+'/'+p,O+'/'+p,copy_function=os.link,dirs_exist_ok=True); src[p]=s; n[0]+=1
+for p,s in recs(A):
+    if s in q and p in src and '/clo-' not in p: # shared files: compiled by both
+        x,y=open(A+'/'+p+'/record','rb').read(),open(B+'/'+p+'/record','rb').read()
+        if x!=y: differ.append((p,[a for a in set(x.split(b'\n'))^set(y.split(b'\n'))][:2]))
+    if s in own:
+        if p in src: n[2]+=1; print('both have',p,src[p][-30:],s[-30:]); continue
+        shutil.copytree(A+'/'+p,O+'/'+p,copy_function=os.link,dirs_exist_ok=True); n[1]+=1
+print('from B',n[0],'from A',n[1],'in both',n[2],'; shared files\' records different',len(differ),'only by their type line',sum(all(b.startswith(b'type ') for b in d) for _,d in differ))

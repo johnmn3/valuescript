@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num
+bash $N/tr/one140.sh vs /home/user/valuescript/test/vs/fin_u15_hash_test.vs; bash $N/tr/one140.sh vs $N/tr/pkt_a6c_collections_static_test.vs

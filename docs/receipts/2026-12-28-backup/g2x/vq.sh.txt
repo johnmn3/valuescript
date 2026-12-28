@@ -1,0 +1,7 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/g2x; V=/home/user/valuescript/src/engine/aot/out/vs
+r(){ s=$(date +%s%N); timeout -k 2 400 "$@" > ve.$n.out 2> ve.$n.err; echo "$n rc $? $(( ($(date +%s%N)-s)/1000000 )) ms: $(head -c 300 ve.$n.out | tr '\n' ' ') / $(grep -v '^vs-embed' ve.$n.err | head -c 300)"; }
+n=1; r $V -e '(+ 1 2)'
+n=2; r $V -e '(let [a 7 w (fn w [n] (if (vector? n) (mapv w n) (+ a n)))] (w [1 2]))'
+n=3; r $V -e '(vec (tree-seq vector? seq [1 [2 3]]))'
+n=4; r $V -e '(flatten [1 [2 [3]]])'
+n=5; printf '(let [a 7 w (fn w [n] (if (vector? n) (mapv w n) (+ a n)))] (w [1 2]))\n(vec (tree-seq vector? seq [1 [2 3]]))\n(flatten [1 [2 [3]]])\n' | { r $V repl; }

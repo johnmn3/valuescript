@@ -1,0 +1,5 @@
+# srt.sh: sr.vs made ready, then the writer alone twice (the second sampled) and its output against old0
+cd /dev/shm/rx/wv/hv; B=/tmp/claude-0/s/034846819771/scratchpad/bench; s=$(date +%s%3N)
+env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt $B/after/bin/vs run sr.vs in/none 2>&1 | tail -4 | cut -c1-400; echo "made ready $(( $(date +%s%3N)-s )) ms"
+TRC= bash /dev/shm/rx/wv/sr.sh; for x in rec units made empty told; do diff -rq /dev/shm/rx/wv/old0/$x /dev/shm/rx/wv/hv/job0/$x | head -5; done; echo compared
+rm -f /dev/shm/rx/wv/sam/out.*; TRC= bash /dev/shm/rx/wv/sr.sh /dev/shm/rx/wv/sam/p.so; echo SRT-END

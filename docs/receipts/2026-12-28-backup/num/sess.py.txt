@@ -1,0 +1,46 @@
+import re,os,shutil,sys
+N='/tmp/claude-0/s/034846819771/scratchpad/num/'; V='/home/user/valuescript/'
+def path(ns): return 'src/'+ns.replace('.','/').replace('-','_')+'.vs'
+def nsform(t):
+    d=0;i=t.index('(ns ');s=i;q=False
+    while True:
+        c=t[i]
+        if q:
+            if c=='\\': i+=1
+            elif c=='"': q=False
+        elif c=='"': q=True
+        elif c==';':
+            while t[i]!='\n': i+=1
+        elif c in '([{': d+=1
+        elif c in ')]}':
+            d-=1
+            if d==0: return t[s:i+1]
+        i+=1
+order=[];seen=set()
+def go(ns):
+    if ns in seen: return
+    seen.add(ns); p=path(ns)
+    if not re.match(r'(java|clojure\.lang|javax)\.',ns) or not os.path.exists(V+p): return
+    f=re.sub(r'"(\\.|[^"\\])*"','',nsform(open(V+p).read()),flags=re.S)
+    for r in re.findall(r'\[?((?:java|javax|clojure\.lang)\.[\w.$-]+)',f):
+        if r!=ns: go(r)
+    order.append(p)
+roots='java.lang.Object java.lang.Number java.lang.Long java.lang.Double java.lang.Boolean java.lang.Character java.lang.String clojure.lang.Util clojure.lang.AFn clojure.lang.Keyword clojure.lang.Symbol java.util.Objects java.util.Arrays java.util.ArrayList java.util.HashSet java.util.HashMap'.split()
+for r in roots: go(r)
+print(len(order),' '.join(order))
+over={'src/clojure/lang/Util.vs','src/java/util/AbstractCollection.vs'}
+def defs(t):  # top-level forms, name -> text
+    r={};i=0
+    for m in re.finditer(r'^\((?:defn-?|def|declare) (\S+)',t,re.M):
+        j=t.find('\n(',m.start()+1); k=t[m.start():j if j>0 else len(t)]
+        k=re.sub(r'\n\s*;[^\n]*(?=(\n\s*;[^\n]*)*\s*$)','',k); r[m[1].rstrip(')')+('' if not m[0].startswith('(declare') else '!')]=k
+    return r
+a=open(V+'src/vs/interop.vs').read(); b=open(N+'iface/src/vs/interop.vs').read(); da,db=defs(a),defs(b)
+ch=[n for n in db if da.get(n)!=db[n]]; print('changed',ch)
+delta=nsform(b)+'\n'+'\n'.join(db[n] for n in ch)+'\n(reset! -builtin nil)\n(reset! -chains {})\n(reset! -isa {})\n(reset! -methods {})\n(reset! -calls {})\n'
+for R in 'JK':
+    shutil.rmtree(N+'fr/'+R,ignore_errors=True)
+    for p in order:
+        os.makedirs(os.path.dirname(N+'fr/'+R+'/'+p),exist_ok=True); shutil.copy((N+'iface/' if R=='J' and p in over else V)+p,N+'fr/'+R+'/'+p)
+os.makedirs(N+'fr/J/src/vs'); open(N+'fr/J/src/vs/interop_delta.vs','w').write(delta)
+open(N+'fr/J.lst','w').write('src/vs/interop_delta.vs\n'+'\n'.join(order)); open(N+'fr/K.lst','w').write('\n'.join(order))

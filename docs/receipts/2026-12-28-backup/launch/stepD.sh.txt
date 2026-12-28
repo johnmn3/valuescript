@@ -1,0 +1,14 @@
+# stepD.sh: D: usermanager's first launch on a machine that has only VS's own parts: the engine, front, compile image and core with their objects, the
+# served stream with its records' objects. Nothing of usermanager or its libraries
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front8.wasm; M=$N/m; L=$M/log; source /home/user/k6logs/env; cd $M
+U=/dev/shm/rc-um/u; rm -rf /dev/shm/rc-d; mkdir -p /dev/shm/rc-d/u/vs/aot /dev/shm/rc-d/u/vs-hosts/eve-stream /dev/shm/rc-d/u/vs-hosts/vs-embed-native-mesh /dev/shm/rc-d/w; V=/dev/shm/rc-d/u
+cp -a $U/vs-hosts/eve-stream/jp-a1a37f84456761ca4b55ab99 $V/vs-hosts/eve-stream/; cp -a $U/vs-hosts/vs-embed-native-mesh/memo $V/vs-hosts/vs-embed-native-mesh/; cp -a $U/vs/aot/.objects /root/.cache/vs/aot/3d879160995c1aaac719243ea38ec775113dab6f8d07d3fc96b98312577b0a48 $U/vs/aot/818eacd59d0e6028fc631ec127315040a03a08781d7c0a696fdaa4c23a001a95 $V/vs/aot/
+cat > d.vs <<'P'
+(println "vs")
+P
+# the served stream's objects, as a pack would carry them
+{ echo "core $N/all/nb/core3.run"; echo "root $N/ov/records"; cat $V/vs-hosts/eve-stream/jp-a1a37f84456761ca4b55ab99/run; echo; echo "root $V/vs/none"; echo program; } > d.list
+s=$(date +%s%N); RC=d bash $N/r.sh $M $N/w9/T2/src/engine/aot/out/vs-aot --records $M/d.list $M/d.run 2>&1 | tail -3 | cut -c1-300; echo "stream objects: rc ${PIPESTATUS[0]} $(( ($(date +%s%N)-s)/1000000 )) ms, $(wc -l < d.run) lines, $(du -sm $V/vs/aot/.records | cut -f1) MB"; head -3 d.run | cut -c1-160
+rm -rf $V/vs/aot/.c-text
+go(){ l=$1; python3 -I $M/samp.py $L/$l.proc & S=$!; bash $M/umm.sh d $l ${2:-1500} > $L/$l.log 2>&1; kill $S; wait $S 2>/dev/null; R=$(ls -d $V/vs/run-records/*/*um_run.vs); echo "$l: $(grep -ao 'FIRST PAGE.*' $L/$l.log) | $(grep -ac equal $L/$l.log) equal | records $(find $R/records -name record | wc -l) linked $(ls $R | grep -c linked) unplaced $(cat $R/harvest.unplaced 2>/dev/null | wc -l) | free $(free -m | awk 'NR==2{print $7}')"; awk '$2-$1>1.5' $L/$l.proc | cut -c1-24,24-190; }
+bash jvme.sh D /home/user/um/src 2>&1 | tail -1; go F8-D; go F8-D-same; echo STEPD-END

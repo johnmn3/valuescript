@@ -1,0 +1,6 @@
+# q.sh: n12 (JVM), then boot and program_runtime emitted; each waits for the lock and gives it back
+L=/home/user/k6logs/heavy.lock; B=/tmp/claude-0/s/034846819771/scratchpad/g2x/b5
+: > /dev/shm/g2x/me/sel/n12.log; bash /dev/shm/g2x/me/sel/wait2.sh n12
+for m in boot program_runtime; do
+  while :; do timeout 1200 flock -w 1000 -E 99 $L timeout 190 bash $B/emit.sh $m >> $B/emit.log 2>&1; r=$?; [ $r = 99 ] || break; sleep 5; done; echo "$m rc $r" >> $B/emit.log
+done; tail -8 $B/emit.log

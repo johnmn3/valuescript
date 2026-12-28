@@ -1,0 +1,28 @@
+B='b/src/vs/kernel/wasm/boot.vs'; s=open(B,encoding='utf8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
+i=s.index('     (wasm/defn- lk_mesh_imgchunk'); print(s[i:i+1200])
+r('''       (wasm/let [a 0 p 0 e 0 q 0 y 0 g 0]
+         (wasm/set! a (lk_rchunkp L x))
+         (wasm/when (wasm/zero? a) (wasm/return n))
+         (wasm/set! p (wasm/i32-load a :offset 4))
+         (wasm/set! e (wasm/+ p (wasm/i32-load a :offset 8)))
+''','''       (wasm/let [a 0]
+         (wasm/set! a (lk_rchunkp L x))
+         (wasm/when (wasm/zero? a) (wasm/return n))
+         (lk_mesh_imgbody L (wasm/i32-load a :offset 4) (wasm/+ (wasm/i32-load a :offset 4) (wasm/i32-load a :offset 8)) tbl ng bm arr n)))
+     ;; … the same of the body [p, e)
+     (wasm/defn- lk_mesh_imgbody {:raw-memory true} [L p e tbl ng bm arr n]
+       (wasm/let [q 0 y 0 g 0]
+''')
+i=s.index("         ;; THE THREADED IMAGE: `pairlink <builder> mesh <stream>`, a pair link with the word."); j=s.index("         ;; A program link and a pair link without the word never read thr",i)
+s=s[:i]+'''         ;; THE THREADED IMAGE: `pairlink <template> mesh host <stream>`, a pair link with both words: VS's own namespaces
+         ;; linked once, before shipping, as the module `vs run` starts a program's stored records over. As a pair link's output
+         ;; it keeps every function its table names and carries the name table; as a mesh link's its memory is the import
+         ;; `env.memory`, its hooks are the worker mesh's primitives, and it exports the host's entries, the four setters and THE
+         ;; BOOT SNAPSHOT. `pl:init` runs run-begin, then the stream's forms with form-end after each, as a program link's driver
+         ;; runs a joined stream's. `_start` returns after it (no verb runs, no proc_exit); the boot main is the export `vs_main`.
+         ;; `vs_boot` is `_start`, then every mutable global saved; `vs_run` does nothing.
+'''+s[j:]
+open(B,'w',encoding='utf8').write(s)

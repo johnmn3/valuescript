@@ -1,0 +1,5 @@
+# link.sh <tag> <file> : vs run, caches in memory
+source /home/user/k6logs/env; export C=/tmp/claude-0/s/034846819771/scratchpad/g2x/cmp O=/dev/shm/g2x/L-$1 F=$2; case $O in /dev/shm/g2x/L-?*) rm -rf "$O";; esac; mkdir -p $O/{u,w,tmp}
+exec unshare -m bash -c 'mount --make-rprivate / ; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$O/u,workdir=$O/w /root/.cache || exit 9; cd $C; export TMPDIR=$O/tmp; s=$(date +%s%N)
+timeout -k 5 900 /home/user/valuescript/bin/vs run $F > $O/out 2> $O/err; echo "exit $?" >> $O/out; echo "$(( ($(date +%s%N)-s)/1000000 )) ms"
+s=$(date +%s%N); timeout -k 5 60 /home/user/valuescript/bin/vs run $F > $O/out2 2> $O/err2; echo "exit $?" >> $O/out2; echo "second $(( ($(date +%s%N)-s)/1000000 )) ms"'

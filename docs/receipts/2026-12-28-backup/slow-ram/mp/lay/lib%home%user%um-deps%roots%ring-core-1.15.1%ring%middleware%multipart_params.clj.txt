@@ -1,0 +1,202 @@
+#vs/dialect "clj"
+(ns ring.middleware.multipart-params
+  "Middleware that parses multipart request bodies into parameters.
+
+  This middleware is necessary to handle file uploads from web browsers.
+
+  Ring comes with two different multipart storage engines included:
+
+    ring.middleware.multipart-params.byte-array/byte-array-store
+    ring.middleware.multipart-params.temp-file/temp-file-store"
+  (:require [ring.middleware.multipart-params.temp-file :as tf]
+            [ring.util.codec :refer [assoc-conj]]
+            [ring.util.request :as req]
+            [ring.util.parsing :as parsing])
+  (:import [org.apache.commons.fileupload2.core
+            AbstractFileUpload
+            RequestContext
+            FileItemInput
+            FileUploadException
+            ProgressListener]
+           [org.apache.commons.io IOUtils]) #_:vs/default-core (:require [cohost.core :refer [cons first next rest conj seq str chunk-buffer chunk-append chunk chunk-first chunk-rest chunk-next chunk-cons chunked-seq? zero? count nth pos? neg? integer? even? odd? map agent send-via send send-off release-pending-sends agent-error restart-agent set-error-handler! error-handler set-error-mode! error-mode shutdown-agents ref commute alter ref-set ref-history-count ref-min-history ref-max-history ensure comp filter remove take range await await-for number? bigint bigdec read read-line ns-imports ns-refers ns-aliases ns-unalias pr-str prn-str print-str println-str re-pattern seque format requiring-resolve future? future-done? inst-ms inst? uuid? random-uuid reduce transduce into future-call future-cancel future-cancelled? promise deliver shuffle keep eduction add-tap remove-tap tap> parse-uuid ->Eduction Throwable->map extend extends? inst-ms* munge record? satisfies? update-proxy *loading-verbosely* *out* *1 *compile-path* *verbose-defrecords* *print-dup* *suppress-read* *assert* *allow-unresolved-vars* *unchecked-math* *ns* *file* *warn-on-reflection* *2 *3 *pending-paths* *print-readably* *print-meta* *print-namespace-maps* *err* *fn-loader* *print-length* *use-context-classloader* *in* *source-path* *read-eval* *print-level* *default-data-reader-fn* *math-context* *flush-on-newline* *compiler-options* *data-readers* *compile-files* *command-line-args* *agent* *e unquote unquote-splicing list second ffirst nfirst fnext nnext instance? seq? char? string? map? vector? assoc meta with-meta last butlast to-array cast vector vec hash-map hash-set sorted-map sorted-map-by sorted-set sorted-set-by nil? false? true? boolean? not some? any? symbol? keyword? symbol gensym keyword find-keyword list* apply vary-meta concat delay? force identical? = not= compare int < inc' inc reverse +' + *' * -' - <= > >= == max min abs dec' dec unchecked-inc-int unchecked-inc unchecked-dec-int unchecked-dec unchecked-negate-int unchecked-negate unchecked-add-int unchecked-add unchecked-subtract-int unchecked-subtract unchecked-multiply-int unchecked-multiply unchecked-divide-int unchecked-remainder-int quot rem rationalize bit-not bit-and bit-or bit-xor bit-and-not bit-clear bit-set bit-flip bit-test bit-shift-left bit-shift-right unsigned-bit-shift-right int? pos-int? neg-int? nat-int? double? complement constantly identity peek pop map-entry? contains? get dissoc disj find select-keys keys vals key val rseq name namespace boolean ident? simple-ident? qualified-ident? simple-symbol? qualified-symbol? simple-keyword? qualified-keyword? remove-all-methods remove-method prefer-method methods get-method prefers push-thread-bindings pop-thread-bindings get-thread-bindings with-bindings* bound-fn* find-var add-watch remove-watch deref atom swap! swap-vals! compare-and-set! reset! reset-vals! set-validator! get-validator alter-meta! reset-meta! volatile! vreset! volatile? juxt partial sequence every? not-every? some not-any? mapcat reduced reduced? ensure-reduced unreduced take-while drop drop-last take-last drop-while cycle split-at split-with repeat replicate iterate merge merge-with comparator sort sort-by dorun doall nthnext nthrest partition eval transient persistent! conj! assoc! dissoc! pop! disj! into-array class type num long float double short byte char unchecked-byte unchecked-short unchecked-char unchecked-int unchecked-long unchecked-float unchecked-double mod ratio? numerator denominator decimal? float? rational? read-string subvec alength aclone aget aset aset-int aset-long aset-boolean aset-float aset-double aset-short aset-byte aset-char make-array to-array-2d macroexpand-1 macroexpand set? set ns-name take-nth interleave var-get var-set array-map seq-to-map-for-destructuring destructure ex-info ex-data ex-message ex-cause test re-matcher re-groups re-seq re-matches re-find rand rand-int tree-seq xml-seq special-symbol? var? subs max-key min-key distinct replace subseq rsubseq repeatedly hash mix-collection-hash hash-ordered-coll hash-unordered-coll interpose empty float-array boolean-array byte-array char-array short-array double-array object-array int-array long-array booleans bytes chars shorts floats ints doubles longs bytes? class? alter-var-root bound? thread-bound? make-hierarchy not-empty bases supers isa? parents ancestors descendants derive underive distinct? iterator-seq printf get-in assoc-in update-in update coll? list? seqable? ifn? fn? associative? sequential? sorted? counted? empty? reversible? indexed? *repl* trampoline memoize fnil zipmap stream-reduce! stream-seq! stream-transduce! stream-into! reduce-kv completing mapv filterv *clojure-version* clojure-version flatten group-by partition-by frequencies reductions rand-nth partition-all splitv-at partitionv partitionv-all map-indexed keep-indexed bounded-count every-pred some-fn with-redefs-fn realized? cat halt-when dedupe random-sample run! tagged-literal? tagged-literal reader-conditional? reader-conditional uri? update-vals update-keys parse-long parse-double parse-boolean NaN? infinite?]]))
+
+(defn- progress-listener [request progress-fn]
+  (reify ProgressListener
+    (update [_ bytes-read content-length item-count]
+      (progress-fn request bytes-read content-length item-count))))
+
+(defn- set-progress-listener [^AbstractFileUpload upload request progress-fn]
+  (when progress-fn
+    (.setProgressListener upload (progress-listener request progress-fn))))
+
+(defn- file-upload [request {:keys [progress-fn max-file-size]}]
+  (doto (proxy [AbstractFileUpload] [])
+    (.setFileSizeMax (or max-file-size -1))
+    (set-progress-listener request progress-fn)))
+
+(defn- multipart-form? [request]
+  (= (req/content-type request) "multipart/form-data"))
+
+(defn- request-context ^RequestContext [request encoding]
+  (reify RequestContext
+    (getContentType [_]       (get-in request [:headers "content-type"]))
+    (getContentLength [_]     (or (req/content-length request) -1))
+    (getCharacterEncoding [_] encoding)
+    (getInputStream [_]       (:body request))
+    (isMultipartRelated [_]   false)))
+
+(defn- file-item-iterable [^AbstractFileUpload upload ^RequestContext context]
+  (reify Iterable
+    (iterator [_]
+      (let [it (.getItemIterator upload context)]
+        (reify java.util.Iterator
+          (hasNext [_] (.hasNext it))
+          (next [_] (.next it)))))))
+
+(defn- parse-content-type-charset [^FileItemInput item]
+  (some->> (.getContentType item) parsing/find-content-type-charset))
+
+(defn- parse-file-item [^FileItemInput item store]
+  {:field? (.isFormField item)
+   :name   (.getFieldName item)
+   :value  (if (.isFormField item)
+             {:bytes    (IOUtils/toByteArray (.getInputStream item))
+              :encoding (parse-content-type-charset item)}
+             (store {:filename     (.getName item)
+                     :content-type (.getContentType item)
+                     :stream       (.getInputStream item)}))})
+
+(defn- find-param [params name]
+  (first (filter #(= name (:name %)) params)))
+
+(defn- parse-html5-charset [params]
+  (when-let [charset (some-> params (find-param "_charset_") :value :bytes)]
+    (String. ^bytes charset "US-ASCII")))
+
+(defn- decode-field
+  [{:keys [bytes encoding]} forced-encoding fallback-encoding]
+  (String. ^bytes bytes (str (or forced-encoding encoding fallback-encoding))))
+
+(defn- build-param-map [encoding fallback-encoding params]
+  (let [enc (or encoding (parse-html5-charset params))]
+    (reduce (fn [m {:keys [name value field?]}]
+              (assoc-conj m name (if field?
+                                   (decode-field value enc fallback-encoding)
+                                   value)))
+            {}
+            params)))
+
+(def ^:private default-store (delay (tf/temp-file-store)))
+
+(defn parse-multipart-params
+  "Parse a multipart request map and return a map of parameters. For a list of
+  available options, see: wrap-multipart-params."
+  {:added "1.14"}
+  ([request]
+   (parse-multipart-params request {}))
+  ([request options]
+   (when (multipart-form? request)
+     (let [store             (or (:store options) @default-store)
+           max-file-count    (:max-file-count options)
+           encoding          (:encoding options)
+           fallback-encoding (or encoding
+                                 (:fallback-encoding options)
+                                 (req/character-encoding request)
+                                 "UTF-8")]
+       (->> (request-context request fallback-encoding)
+            (file-item-iterable (file-upload request options))
+            (sequence
+             (map-indexed (fn [i item]
+                            (if (and max-file-count (>= i max-file-count))
+                              (throw (ex-info "Max file count exceeded"
+                                              {:max-file-count max-file-count}))
+                              (parse-file-item item store)))))
+            (build-param-map encoding fallback-encoding))))))
+
+(defn multipart-params-request
+  "Adds :multipart-params and :params keys to request.
+  See: wrap-multipart-params."
+  {:added "1.2"}
+  ([request]
+   (multipart-params-request request {}))
+  ([request options]
+   (let [params (or (parse-multipart-params request options) {})]
+     (merge-with merge request
+                 {:multipart-params params}
+                 {:params params}))))
+
+(defn content-too-large-handler
+  "A handler function that responds with a minimal 413 Content Too Large
+  response."
+  ([_]
+   {:status  413
+    :headers {"Content-Type" "text/plain; charset=UTF-8"}
+    :body    "Uploaded content exceeded limits."})
+  ([request respond _]
+   (respond (content-too-large-handler request))))
+
+(defn- handle-request-and-errors [requestf handlef errorf]
+  ((try
+     (let [request (requestf)]
+       #(handlef request))
+     (catch FileUploadException _
+       errorf)
+     (catch clojure.lang.ExceptionInfo _
+       errorf))))
+
+(defn wrap-multipart-params
+  "Middleware to parse multipart parameters from a request. Adds the
+  following keys to the request map:
+
+  :multipart-params - a map of multipart parameters
+  :params           - a merged map of all types of parameter
+
+  The following options are accepted
+
+  :encoding          - character encoding to use for multipart parsing.
+                       Overrides the encoding specified in the request. If not
+                       specified, uses the encoding specified in a part named
+                       \"_charset_\", or the content type for each part, or
+                       request character encoding if the part has no encoding,
+                       or \"UTF-8\" if no request character encoding is set.
+
+  :fallback-encoding - specifies the character encoding used in parsing if a
+                       part of the request does not specify encoding in its
+                       content type or no part named \"_charset_\" is present.
+                       Has no effect if :encoding is also set.
+
+  :store             - a function that stores a file upload. The function
+                       should expect a map with :filename, :content-type and
+                       :stream keys, and its return value will be used as the
+                       value for the parameter in the multipart parameter map.
+                       The default storage function is the temp-file-store.
+
+  :progress-fn       - a function that gets called during uploads. The
+                       function should expect four parameters: request,
+                       bytes-read, content-length, and item-count.
+
+  :max-file-size     - the maximum size allowed size of a file in bytes. If
+                       nil or omitted, there is no limit.
+
+  :max-file-count    - the maximum number of files allowed in a single request.
+                       If nil or omitted, there is no limit.
+
+  :error-handler     - a handler that is invoked when the :max-file-size or
+                       :max-file-count limits are exceeded. Defaults to
+                       using the content-too-large-handler function."
+  ([handler]
+   (wrap-multipart-params handler {}))
+  ([handler options]
+   (let [error-handler (:error-handler options content-too-large-handler)]
+     (fn
+       ([request]
+        (handle-request-and-errors
+         #(multipart-params-request request options)
+         handler
+         #(error-handler request)))
+       ([request respond raise]
+        (handle-request-and-errors
+         #(multipart-params-request request options)
+         #(handler % respond raise)
+         #(error-handler request respond raise)))))))
+

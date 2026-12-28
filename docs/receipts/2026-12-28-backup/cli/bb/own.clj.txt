@@ -1,0 +1,6 @@
+(ns own (:require [vs.main.clj :as clj] [clojure.string :as str] [clojure.pprint :as pp]))
+(let [r (clj/own-run {:env (into {} (System/getenv)) :pwd (System/getProperty "user.dir")} (clj/parse (vec *command-line-args*))
+  {:out print :err (fn [l] (binding [*out* *err*] (println l))) :stdin (fn [] (slurp *in*))
+   :pprint (fn [v {:keys [margin miser sorted ns-maps file]}] ((if file (partial spit file) print) (binding [*print-namespace-maps* (boolean ns-maps) pp/*print-right-margin* (or margin 72) pp/*print-miser-width* (or miser 40)] (with-out-str (pp/pprint (if sorted (into (sorted-map) v) v))))))
+   :exec (fn [& a] (prn :exec a) 0)})]
+ (flush) (when (nil? r) (println "NOT OWN")) (System/exit (or r 99)))

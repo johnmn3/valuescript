@@ -1,0 +1,16 @@
+import subprocess,re,collections,sys,pickle
+def fps(f):
+    p=subprocess.Popen(['wasm-objdump','-d',f],stdout=subprocess.PIPE,text=True,errors='replace'); R={};cur=None;nm={}
+    for l in p.stdout:
+        m=re.match(r'^[0-9a-f]+ func\[(\d+)\](?: <(.*)>)?:',l)
+        if m: cur=int(m.group(1)); R[cur]=[]; nm[cur]=m.group(2); continue
+        if cur is None or '|' not in l: continue
+        a=l.split('|',1)[1].strip()
+        if not a: continue
+        w=a.split(); o=w[0]
+        if o=='local[' or o.startswith('local['): R[cur].append(a); continue
+        if o in('i32.const','i64.const','f64.const','br','br_if','local.get','local.set','local.tee') or 'load' in o or 'store' in o: R[cur].append(' '.join(w[:3]).split('<')[0])
+        else: R[cur].append(o)
+    return R,nm
+if __name__=='__main__':
+    for f in sys.argv[1:]: pickle.dump(fps(f),open(f+'.fp','wb')); print(f,'ok')

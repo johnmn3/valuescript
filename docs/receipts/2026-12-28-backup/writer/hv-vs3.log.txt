@@ -1,0 +1,16 @@
+label vs3, VS's own writer, start: 4:45:08 AM ET, load 0.69 1.85 2.41 , free 6058 MB, disk  1501 MB
+read in 582 ms; cut decided in 1745 ms: 36 [48 28] 4
+as the JVM's: true
+cut-harvest! left 0 [] 193337 ms
+  855 sessions' input written
+  60811 session of 48 files
+  79600 its records written
+  100917 session of 28 files
+  123719 its records written
+  141235 what the last files reach
+  162192 the first session
+  189239 its records written
+  191770 records stamped
+whole program 537597 ms
+least free 2596 MB
+end: 4:54:06 AM ET, load 1.51 1.83 2.09 , free 5797 MB, disk  1469 MB

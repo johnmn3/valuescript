@@ -1,0 +1,12 @@
+#!/bin/bash
+# keep-waiting.sh <timer pid> <vs pid> <label>: pauses only the timing script before its limit; vs runs on; same request, same 200 ms, same start time
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; W=$1; P=$2; O=$B/runs/$3; PORT=8171; J=/tmp/claude-0/s/034846819771/scratchpad/la/p5/jvm
+st=$(stat -c %Y /proc/$P); s=$(awk -v u="$(awk '{print $22}' /proc/$P/stat)" -v h="$(getconf CLK_TCK)" -v b="$(awk '/^btime/{print $2}' /proc/stat)" 'BEGIN{printf "%d", (b+u/h)*1000}')
+exec > >(tee -a $O/log2) 2>&1
+echo "timing script paused $(TZ=America/New_York date '+%-I:%M:%S %p ET'), vs (process $P) runs on; started $(TZ=America/New_York date -d @$((s/1000)) '+%-I:%M:%S %p ET') by the kernel's clock"
+kill -STOP $W; c=000; n=0
+while kill -0 $P 2>/dev/null; do c=$(/usr/bin/curl -s -o $O/first.html -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; n=$((n+1)); [ $((n%1500)) = 0 ] && echo "$(TZ=America/New_York date '+%-I:%M %p') no page yet, disk $(df --output=avail -m / | tail -1) MB, ram $(/home/user/k6logs/ram) MB, built $(ls $O/home/.cache/vs/aot | wc -l)"; sleep 0.2; done
+echo "TIME TO FIRST PAGE: $(( $(date +%s%N)/1000000 - s )) ms, HTTP $c"
+if [ "$c" = 000 ]; then echo "vs ended by itself without a page"; else cmp $O/first.html $J/b1 && echo "first page equal to the JVM's"
+bash /tmp/claude-0/s/034846819771/scratchpad/cli/g3/uf/pages.sh $PORT $O/pages; diff $O/pages/codes $J/pg/codes > /dev/null && echo "answer codes equal"; for x in list form save list2; do cmp $O/pages/$x.b $J/pg/$x.b && echo "page $x equal"; done; fi
+kill -CONT $W; echo "programs killed for memory in all: $(dmesg | grep -c 'Killed process')"; echo WAIT-END

@@ -1,0 +1,6 @@
+import sys; sys.path.insert(0,'/home/user/valuescript/toolchain'); sys.dont_write_bytecode=True
+import records as R
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/th/s/'
+r,c=R.parse_prec(open(P+'p.rec','rb').read())
+for i,x in enumerate(r): print(i,x['form'],x['kind'],repr(x['name']),[l[:40] for a,l in x['leaves']][:9])
+print(c)

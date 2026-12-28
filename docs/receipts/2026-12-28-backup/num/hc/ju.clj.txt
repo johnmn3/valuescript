@@ -1,0 +1,1 @@
+(let [cs [(java.util.ArrayList. [1 :a]) (java.util.HashSet. [:a 2]) (java.util.HashMap. {:a 1}) (java.util.ArrayList.)]] (println (mapv #(.hashCode %) cs) (mapv hash cs)))

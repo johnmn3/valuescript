@@ -1,0 +1,204 @@
+#vs/dialect "clj"
+(ns ring.middleware.cookies
+  "Middleware for parsing and generating cookies."
+  (:import [java.time Duration ZonedDateTime ZoneId]
+           [java.time.format DateTimeFormatter]
+           [java.time.temporal ChronoUnit]
+           [java.util Locale])
+  (:require [ring.util.codec :as codec]
+            [clojure.string :as str]
+            [ring.util.parsing :refer [re-token]]) #_:vs/default-core (:require [cohost.core :refer [cons first next rest conj seq str chunk-buffer chunk-append chunk chunk-first chunk-rest chunk-next chunk-cons chunked-seq? zero? count nth pos? neg? integer? even? odd? map agent send-via send send-off release-pending-sends agent-error restart-agent set-error-handler! error-handler set-error-mode! error-mode shutdown-agents ref commute alter ref-set ref-history-count ref-min-history ref-max-history ensure comp filter remove take range await await-for number? bigint bigdec read read-line ns-imports ns-refers ns-aliases ns-unalias pr-str prn-str print-str println-str re-pattern seque format requiring-resolve future? future-done? inst-ms inst? uuid? random-uuid reduce transduce into future-call future-cancel future-cancelled? promise deliver shuffle keep eduction add-tap remove-tap tap> parse-uuid ->Eduction Throwable->map extend extends? inst-ms* munge record? satisfies? update-proxy *loading-verbosely* *out* *1 *compile-path* *verbose-defrecords* *print-dup* *suppress-read* *assert* *allow-unresolved-vars* *unchecked-math* *ns* *file* *warn-on-reflection* *2 *3 *pending-paths* *print-readably* *print-meta* *print-namespace-maps* *err* *fn-loader* *print-length* *use-context-classloader* *in* *source-path* *read-eval* *print-level* *default-data-reader-fn* *math-context* *flush-on-newline* *compiler-options* *data-readers* *compile-files* *command-line-args* *agent* *e unquote unquote-splicing list second ffirst nfirst fnext nnext instance? seq? char? string? map? vector? assoc meta with-meta last butlast to-array cast vector vec hash-map hash-set sorted-map sorted-map-by sorted-set sorted-set-by nil? false? true? boolean? not some? any? symbol? keyword? symbol gensym keyword find-keyword list* apply vary-meta concat delay? force identical? = not= compare int < inc' inc reverse +' + *' * -' - <= > >= == max min abs dec' dec unchecked-inc-int unchecked-inc unchecked-dec-int unchecked-dec unchecked-negate-int unchecked-negate unchecked-add-int unchecked-add unchecked-subtract-int unchecked-subtract unchecked-multiply-int unchecked-multiply unchecked-divide-int unchecked-remainder-int quot rem rationalize bit-not bit-and bit-or bit-xor bit-and-not bit-clear bit-set bit-flip bit-test bit-shift-left bit-shift-right unsigned-bit-shift-right int? pos-int? neg-int? nat-int? double? complement constantly identity peek pop map-entry? contains? get dissoc disj find select-keys keys vals key val rseq name namespace boolean ident? simple-ident? qualified-ident? simple-symbol? qualified-symbol? simple-keyword? qualified-keyword? remove-all-methods remove-method prefer-method methods get-method prefers push-thread-bindings pop-thread-bindings get-thread-bindings with-bindings* bound-fn* find-var add-watch remove-watch deref atom swap! swap-vals! compare-and-set! reset! reset-vals! set-validator! get-validator alter-meta! reset-meta! volatile! vreset! volatile? juxt partial sequence every? not-every? some not-any? mapcat reduced reduced? ensure-reduced unreduced take-while drop drop-last take-last drop-while cycle split-at split-with repeat replicate iterate merge merge-with comparator sort sort-by dorun doall nthnext nthrest partition eval transient persistent! conj! assoc! dissoc! pop! disj! into-array class type num long float double short byte char unchecked-byte unchecked-short unchecked-char unchecked-int unchecked-long unchecked-float unchecked-double mod ratio? numerator denominator decimal? float? rational? read-string subvec alength aclone aget aset aset-int aset-long aset-boolean aset-float aset-double aset-short aset-byte aset-char make-array to-array-2d macroexpand-1 macroexpand set? set ns-name take-nth interleave var-get var-set array-map seq-to-map-for-destructuring destructure ex-info ex-data ex-message ex-cause test re-matcher re-groups re-seq re-matches re-find rand rand-int tree-seq xml-seq special-symbol? var? subs max-key min-key distinct replace subseq rsubseq repeatedly hash mix-collection-hash hash-ordered-coll hash-unordered-coll interpose empty float-array boolean-array byte-array char-array short-array double-array object-array int-array long-array booleans bytes chars shorts floats ints doubles longs bytes? class? alter-var-root bound? thread-bound? make-hierarchy not-empty bases supers isa? parents ancestors descendants derive underive distinct? iterator-seq printf get-in assoc-in update-in update coll? list? seqable? ifn? fn? associative? sequential? sorted? counted? empty? reversible? indexed? *repl* trampoline memoize fnil zipmap stream-reduce! stream-seq! stream-transduce! stream-into! reduce-kv completing mapv filterv *clojure-version* clojure-version flatten group-by partition-by frequencies reductions rand-nth partition-all splitv-at partitionv partitionv-all map-indexed keep-indexed bounded-count every-pred some-fn with-redefs-fn realized? cat halt-when dedupe random-sample run! tagged-literal? tagged-literal reader-conditional? reader-conditional uri? update-vals update-keys parse-long parse-double parse-boolean NaN? infinite?]]))
+
+;; RFC6265 regular expressions
+(def ^:private re-cookie-octet
+  #"[!#$%&'()*+\-./0-9:<=>?@A-Z\[\]\^_`a-z\{\|\}~]")
+
+(def ^:private re-cookie-value
+  (re-pattern (str "\"" re-cookie-octet "*\"|" re-cookie-octet "*")))
+
+(def ^:private re-cookie
+  (re-pattern (str "\\s*(" re-token ")=(" re-cookie-value ")\\s*[;,]?")))
+
+(def ^:private set-cookie-attrs
+  {:domain "Domain", :max-age "Max-Age", :path "Path"
+   :secure "Secure", :expires "Expires", :http-only "HttpOnly"
+   :same-site "SameSite", :partitioned "Partitioned"})
+
+(def ^:private same-site-values
+  {:strict "Strict", :lax "Lax", :none "None"})
+
+(defn- parse-cookie-header [header]
+  (for [[_ name value] (re-seq re-cookie header)]
+    [name value]))
+
+(defn- strip-quotes [value]
+  (str/replace value #"^\"|\"$" ""))
+
+(defn- decode-values [cookies decoder]
+  (for [[name value] cookies]
+    (when-let [value (decoder (strip-quotes value))]
+      [name {:value value}])))
+
+(defn- parse-cookies [request encoder]
+  (if-let [cookie (get-in request [:headers "cookie"])]
+    (->> cookie
+         parse-cookie-header
+         ((fn [c] (decode-values c encoder)))
+         (remove nil?)
+         (into {}))
+    {}))
+
+(defn- write-value [key value encoder]
+  (encoder {key value}))
+
+(defprotocol CookieInterval
+  (->seconds [this]))
+
+(defprotocol CookieDateTime
+  (rfc822-format [this]))
+
+(defn- class-by-name ^Class [s]
+  (try (Class/forName s)
+       (catch ClassNotFoundException _)))
+
+;; RFC2616 requires a 'GMT' timezone, and while this is obsoleted by RFC6262,
+;; which is more permissive in its parsing, in order to be as backward-
+;; compatible as possible, we'll use a fixed 'GMT' timezone, which in this
+;; case is equivalent to UTC.
+(def ^:private datetime-format "EEE, dd MMM yyyy HH:mm:ss 'GMT'")
+
+(when-let [dt (class-by-name "org.joda.time.DateTime")]
+  (extend dt
+    CookieDateTime
+    {:rfc822-format
+     (eval
+      '(let [fmtr (.. (org.joda.time.format.DateTimeFormat/forPattern
+                       datetime-format)
+                      (withZone org.joda.time.DateTimeZone/UTC)
+                      (withLocale java.util.Locale/US))]
+         (fn [interval]
+           (.print fmtr ^org.joda.time.DateTime interval))))}))
+
+(when-let [interval (class-by-name "org.joda.time.Interval")]
+  (extend interval
+    CookieInterval
+    {:->seconds
+     (eval '(fn [dt] (.getSeconds (org.joda.time.Seconds/secondsIn dt))))}))
+
+(extend-protocol CookieInterval
+  Duration
+  (->seconds [this]
+    (.get this ChronoUnit/SECONDS)))
+
+(let [java-rfc822-formatter
+      (.. (DateTimeFormatter/ofPattern datetime-format)
+          (withZone (ZoneId/of "UTC"))
+          (withLocale Locale/US))]
+  (extend-protocol CookieDateTime
+    ZonedDateTime
+    (rfc822-format [this]
+      (.format java-rfc822-formatter this))))
+
+(defn- valid-attr? [[key value]]
+  (and (contains? set-cookie-attrs key)
+       (not (.contains (str value) ";"))
+       (case key
+         :max-age (or (satisfies? CookieInterval value) (integer? value))
+         :expires (or (satisfies? CookieDateTime value) (string? value))
+         :same-site (contains? same-site-values value)
+         true)))
+
+(defn- write-attr-map [attrs]
+  {:pre [(every? valid-attr? attrs)]}
+  (for [[key value] attrs]
+    (let [attr (name (set-cookie-attrs key))]
+      (cond
+        (satisfies? CookieInterval value) (str "; " attr "=" (->seconds value))
+        (satisfies? CookieDateTime value) (str "; " attr "=" (rfc822-format value))
+        (true? value) (str "; " attr)
+        (false? value) ""
+        (= :same-site key) (str "; " attr "=" (same-site-values value))
+        :else (str "; " attr "=" value)))))
+
+(defn- write-cookies [cookies encoder]
+  (for [[key value] cookies]
+    (if (map? value)
+      (apply str (write-value key (:value value) encoder)
+             (write-attr-map (dissoc value :value)))
+      (write-value key value encoder))))
+
+(defn- set-cookies [response encoder]
+  (if-let [cookies (:cookies response)]
+    (update-in response
+               [:headers "Set-Cookie"]
+               concat
+               (doall (write-cookies cookies encoder)))
+    response))
+
+(defn cookies-request
+  "Parses cookies in the request map. See: wrap-cookies."
+  {:added "1.2"}
+  ([request]
+   (cookies-request request {}))
+  ([request options]
+   (let [{:keys [decoder] :or {decoder codec/form-decode-str}} options]
+     (if (request :cookies)
+       request
+       (assoc request :cookies (parse-cookies request decoder))))))
+
+(defn cookies-response
+  "For responses with :cookies, adds Set-Cookie header and returns response
+  without :cookies. See: wrap-cookies."
+  {:added "1.2"}
+  ([response]
+   (cookies-response response {}))
+  ([response options]
+   (let [{:keys [encoder] :or {encoder codec/form-encode}} options]
+     (-> response
+         (set-cookies encoder)
+         (dissoc :cookies)))))
+
+(defn wrap-cookies
+  "Parses the cookies in the request map, then assocs the resulting map
+  to the :cookies key on the request.
+
+  Accepts the following options:
+
+  :decoder - a function to decode the cookie value. Expects a function that
+             takes a string and returns a string. Defaults to URL-decoding.
+
+  :encoder - a function to encode the cookie name and value. Expects a
+             function that takes a name/value map and returns a string.
+             Defaults to URL-encoding.
+
+  Each cookie is represented as a map, with its value being held in the
+  :value key. A cookie may optionally contain a :path, :domain or :port
+  attribute.
+
+  To set cookies, add a map to the :cookies key on the response. The values
+  of the cookie map can either be strings, or maps containing the following
+  keys:
+
+  :value     - the new value of the cookie
+  :path      - the subpath the cookie is valid for
+  :domain    - the domain the cookie is valid for
+  :max-age   - the maximum age in seconds of the cookie
+  :expires   - a date string at which the cookie will expire
+  :secure    - set to true if the cookie requires HTTPS, prevent HTTP access
+  :http-only - set to true if the cookie is valid for HTTP and HTTPS only
+               (ie. prevent JavaScript access)
+  :same-site - set to :strict or :lax to set SameSite attribute of the cookie"
+  ([handler]
+   (wrap-cookies handler {}))
+  ([handler options]
+   (fn
+     ([request]
+      (-> request
+          (cookies-request options)
+          handler
+          (cookies-response options)))
+     ([request respond raise]
+      (handler (cookies-request request options)
+               (fn [response] (respond (cookies-response response options)))
+               raise)))))
+

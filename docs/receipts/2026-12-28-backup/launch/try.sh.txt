@@ -1,0 +1,8 @@
+# try.sh <minus file>: main compiled with these run names as facts; is render-page in my-middleware's deps, and errors
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3
+rm -rf /dev/shm/rx/main-vs /dev/shm/rx/main-vs.*
+MINUS=$1 LIM=60 bash jv/run.sh jv/mk.clj x 'usermanager%main.clj' /dev/shm/rx/main-vs 2>&1 | grep 'rror\|bytes' | cut -c1-120
+python3 mkvs.py /dev/shm/rx/main-reach /dev/shm/rx/main-vs >/dev/null
+flock /home/user/k6logs/heavy.lock bash rx6.sh main=usermanager%main.clj > rx6.log 2>&1
+grep ' E ' rx6.log | cut -c1-120
+rm -rf /dev/shm/rx/wt; LIM=60 bash jv/run.sh jv/wr.clj 'usermanager%main.clj' /dev/shm/rx/main-vs 2>&1 | grep 'equal\|differs' | grep -v __form2 | paste -sd' ' | cut -c1-200

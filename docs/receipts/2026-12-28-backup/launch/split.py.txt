@@ -1,0 +1,16 @@
+import sys,re,collections
+L=sys.argv[1]
+ev=[(float(l.split(' ',1)[0]),l.split(' ',1)[1].rstrip()) for l in open(L+'/err',errors='replace') if ' ' in l]
+p=collections.Counter();n=0;st=None;B=[];sz=collections.Counter()
+for t,l in ev:
+    if 'building module' in l: st=t
+    for r,k in ((r'emitted the universal C in (\d+) ms','emit'),):
+        m=re.search(r,l)
+        if m:p[k]+=int(m[1])
+    m=re.search(r', (\d+) to compile',l)
+    if m: sz[int(m[1])]+=1
+    m=re.search(r'compiled in (\d+) ms, linked in (\d+) ms',l)
+    if m: p['compile']+=int(m[1]);p['link']+=int(m[2]);p['wall from its first line']+=int(1000*(t-st));n+=1;B.append((st,t))
+print(n,dict(p),'files to compile per module',sorted(sz.items()))
+rows=[(float(l.split(' ',1)[0]),l.split(' ',1)[1].rstrip()) for l in open(L+'/rows',errors='replace') if ' ' in l]
+print('rows',collections.Counter(r[1].split(' ')[0] for r in rows).most_common(14)); print('span %.1f s'%(rows[-1][0]-rows[0][0]))

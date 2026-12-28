@@ -1,0 +1,2 @@
+source /home/user/k6logs/env
+for t in t1 t2 t3; do echo "## $t"; timeout 600 bin/vs run /tmp/claude-0/s/034846819771/scratchpad/g2x/hd/$t.clj > /dev/shm/g2x/hd/$t.out 2> /dev/shm/g2x/hd/$t.err; echo "rc $?"; cat /dev/shm/g2x/hd/$t.out; grep -c emit-gap /dev/shm/g2x/hd/$t.err; tail -5 /dev/shm/g2x/hd/$t.err | cut -c1-300; done

@@ -1,0 +1,68 @@
+import re,collections,os,glob,sys
+S='/tmp/claude-0/s/034846819771/scratchpad'; W='/dev/shm/rx/rep/'; run=sys.argv[1]; inn=sys.argv[2]
+d=open(W+inn+'/in','rb').read(); i=0; ops={}
+while i<len(d):
+    j=d.index(b'\n',i); op,r,n=d[i:j].decode().split(); n=int(n); ops[int(r)]=(op,d[j+1:j+1+n].decode('latin1')); i=j+1+n
+t={}; t0=None
+for l in open(S+'/bench/runs/rep/%s/rows'%run,encoding='latin1'):
+    f=l.split(' ',3)
+    if t0 is None: t0=float(f[0])
+    if len(f)>2 and f[1]=='R' and f[2].strip().isdigit() and int(f[2]) in ops: t[int(f[2])]=float(f[0])
+rs=sorted(t); wall={r:t[r]-(t[rs[k-1]] if k else t0) for k,r in enumerate(rs)}
+load=[(r,p) for r,(op,p) in sorted(ops.items()) if op=='load' and not p.startswith('facts-')]
+nsof={}
+def nsname(x):
+    x=re.sub(r'"(?:[^"\\]|\\.)*"','""',x); x=re.sub(r';[^\n]*','',x); k=x.index('(ns')+3
+    while True:
+        while x[k] in ' \n\t\r,': k+=1
+        if x[k]!='^': return re.match(r'[^\s()\[\]{}"]+',x[k:])[0]
+        k+=1
+        if x[k]=='{':
+            q=0
+            while True:
+                q+={'{':1,'}':-1}.get(x[k],0); k+=1
+                if q==0: break
+        else: k+=re.match(r'\S+',x[k:]).end()
+for r,p in load: nsof[p]=nsname(ops[r-1][1]) if ops[r-1][0]=='eval' and '(ns' in ops[r-1][1] else p.split('%')[-1]
+R=glob.glob(S+'/bench/runs/after-3/kept/run-records/*/*/')[0]+'records/'
+defs=collections.defaultdict(set); uses=collections.defaultdict(set)
+for dd,_,fs in os.walk(R):
+    if 'record' in fs:
+        x=open(dd+'/record','rb').read().decode('latin1'); s=re.search(r'\nsource ([^\n]*)',x)[1]; n=x.split('\n')[1][5:]
+        if not n.startswith('clo-'): defs[n].add(s)
+        uses[s]|=set(re.findall(r'\nleaf \S+ \d+ "([^"\n]*)"',x))
+        if 'deps' in fs: uses[s]|=set(open(dd+'/deps',encoding='latin1').read().split('\n'))
+L=[p for _,p in load]; idx={p:k for k,p in enumerate(L)}; G={p:set() for p in L}; byns={nsof[p]:p for p in L}
+for r,p in load:
+    for u in uses.get(p,()):
+        for s in defs.get(u,()):
+            if s in idx and idx[s]<idx[p]: G[p].add(s)
+    for n,q in byns.items():
+        if idx[q]<idx[p] and re.search(r'[\s\[(]'+re.escape(n)+r'[\s\])]',ops[r-1][1]): G[p].add(q)
+wt={p:wall.get(r,0)+wall.get(r-1,0) for r,p in load}
+
+import random,json
+def clos(g):
+    o=set(); w=list(g)
+    while w:
+        p=w.pop()
+        if p not in o: o.add(p); w+=G[p]
+    return o
+C={p:frozenset(clos([p])) for p in L}; T=lambda s: sum(wt[p] for p in s); H=float(sys.argv[3])
+
+K=int(sys.argv[4]); names=['P','Q','Q2'][:K]
+def cost(g):
+    S=[set().union(*[C[p] for p in x]) if x else set() for x in g]; rest=set(L)-set().union(*S)
+    return max(T(s)+(H if k else 0) for k,s in enumerate(S))+T(rest),S,rest
+best=None
+for sd in range(int(sys.argv[5])):
+    random.seed(sd); g=[set(p for p in L if random.random()<.3) for _ in range(K)]; cur=cost(g)[0]; te=12.0
+    for it in range(16000):
+        te*=0.9995; p=random.choice(L); h=[set(x) for x in g]; h[random.randrange(K)].symmetric_difference_update([p]); c=cost(h)[0]
+        if c<cur or random.random()<2.718**((cur-c)/max(te,.01)): g,cur=h,c
+        if best is None or cur<best[0]-1e-9: best=(cur,[set(x) for x in g])
+c,S,rest=cost(best[1])
+print('sum of the plan (not a measurement) %.1f s:'%c,' '.join('%s %.1f s %d files'%(n,T(s),len(s)) for n,s in zip(names,S)),'| rest %.1f s %d:'%(T(rest),len(rest)),' '.join(nsof[p] for p in L if p in rest))
+from collections import Counter
+m=Counter(p for s in S for p in s); print('compiled more than once:',[(nsof[p],n,round(wt[p],1)) for p,n in m.items() if n>1])
+o={n:[p for p in L if p in s] for n,s in zip(names,S)}; o['rest']=[p for p in L if p in rest]; json.dump(o,open('/dev/shm/rx/rep/%s.json'%sys.argv[6],'w'))

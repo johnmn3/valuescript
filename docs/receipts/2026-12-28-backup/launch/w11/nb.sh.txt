@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; W=/tmp/claude-0/s/034846819771/scratchpad/la/s3/w11; O=/home/user/valuescript/src/engine/aot/out; export TZ=America/New_York; cd $W; df -m / | tail -1; cat /proc/loadavg
+mkdir -p nb; cp -f lk/p.wasm nb/core.wasm; s=$(date +%s); timeout 2400 $O/vs-aot --build $W/nb/core.wasm > nb/core.so 2> nb/cb.err; r=$?; echo "$(date +%T) core native rc $r $(( $(date +%s)-s )) s"; tr '\r' '\n' < nb/cb.err | grep -v still | tail -3 | cut -c1-220; cat nb/core.so; df -m / | tail -1

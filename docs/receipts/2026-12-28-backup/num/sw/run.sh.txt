@@ -1,0 +1,4 @@
+# the switch probe: its two files compiled by the pair k6img/pp (windowed), then by the tree's own pair the same way
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; export TMPDIR=$N/tmp VS_PROMOTE=1000000000 VS_CLJ_ROOTS=$N/sw/src VS_CORE=vs VS_CLI_COMPILE=windowed; cd /home/user/valuescript
+for i in pp tree; do s=$(date +%s); [ $i = pp ] && export VALUESCRIPT_PATH=/home/user/k6img/pp/link/byform.wasm || unset VALUESCRIPT_PATH
+timeout 140 bin/vs run $N/sw/main.vs > $N/sw/$i.out 2> $N/sw/$i.err < /dev/null; echo "== $i rc=$? $(($(date +%s)-s)) s"; head -5 $N/sw/$i.out; grep -v '^ *$' $N/sw/$i.err | cut -c1-300 | head -8; done

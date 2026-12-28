@@ -1,0 +1,33 @@
+import collections,subprocess,bisect
+E='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/T2/src/engine/aot/out/vs-embed-native'
+d=open(E,'rb').read()
+pc=collections.Counter()
+L=[l.split() for l in open('/dev/shm/g2x/me/bk/S.par')]; L=[l for l in L if l[0]=='27275']
+for l in L:
+    for x in l[2:]:
+        if x.startswith('55'): pc[int(x,16)]+=1
+for l in subprocess.run(['readelf','-lW',E],capture_output=True,text=True).stdout.split('\n'):
+    q=l.split()
+    if q and q[0]=='LOAD' and ' R E ' in l: off,va,sz=int(q[1],16),int(q[2],16),int(q[4],16)
+A=list(pc); best=(0,0)
+for b in range((max(A)-va-sz)&~4095,(min(A)-va+4096)&~4095,4096):
+    c=sum(1 for a in A if 0<=(o:=a-b-va+off-5)<len(d) and (d[o]==0xE8 or d[o+3]==0xFF or d[o+2]==0xFF or d[o-1]==0xff))
+    if c>best[0]: best=(c,b)
+print(len(A),best[0],hex(best[1]))
+b=best[1]; sy=[]
+for l in subprocess.run(['nm','-n',E],capture_output=True,text=True).stdout.split('\n'):
+    p=l.split()
+    if len(p)==3 and p[1] in 'tT': sy.append((int(p[0],16),p[2]))
+KS=[a for a,_ in sy]
+def f(x):
+    v=int(x,16)
+    if x.startswith('55'): return sy[bisect.bisect_right(KS,v-b-1)-1][1]
+    return None
+n=len(L); inc=collections.Counter(); lf=collections.Counter()
+for l in L:
+    s=set(filter(None,(f(x) for x in l[1:])))
+    for k in s: inc[k]+=1
+    i=next((k for k in(f(x) for x in l[1:]) if k),None); lf[i]+=1
+    # what the innermost embed frame calls outside of it
+print('INCL',[(k,round(100*v/n,1)) for k,v in inc.most_common(25)])
+print('innermost exe frame',[(k,round(100*v/n,1)) for k,v in lf.most_common(14)])

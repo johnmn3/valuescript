@@ -1,0 +1,11 @@
+exec(open('wmap.py').read())
+V='/home/user/valuescript/src/vs/kernel/wasm/'; L='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/'
+k=parse(V+'kernel.wasm'); r=parse(V+'runtime.wasm'); f=parse(L+'src/vs/main/front.wasm'); fi=len(f['imp'])
+print('front imports',fi,'funcs',len(f['F']),'kernel',len(k['imp']),len(k['F']),len(k['names']),'rt',len(r['F']),len(r['names']))
+def sig(m,i): return m['T'][m['F'][i]]
+for nm,m in(('kernel',k),('runtime',r)):
+    best=[]
+    for off in range(0,4000):
+        n=sum(1 for i in range(len(m['F'])) if off+i<len(f['F']) and sig(m,i)==sig(f,off+i) and abs(len(m['C'][i])-len(f['C'][off+i]))<=max(8,len(m['C'][i])//3))
+        best.append((n,off))
+    print(nm,sorted(best)[-3:],len(m['F']))

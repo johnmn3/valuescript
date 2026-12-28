@@ -1,0 +1,1 @@
+cd $(dirname $0); C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr "\n" ":"); env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS timeout ${LIM:-58} java -Xss16m -Xmx900m -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main jt4.clj 2>&1 | grep -v "^Refl\|^WARN" | cut -c1-700 | tail -${N:-60}

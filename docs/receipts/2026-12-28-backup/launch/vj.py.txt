@@ -1,0 +1,63 @@
+import re,collections
+S='/tmp/claude-0/s/034846819771/scratchpad/la/s2/'
+def forms(b):
+    out=[];i=0;n=len(b);d=0;st=None
+    def skip(i):
+        # one token at i, returns end
+        c=b[i:i+1]
+        if c==b'"':
+            j=i+1
+            while b[j:j+1]!=b'"': j+=2 if b[j:j+1]==b'\\' else 1
+            return j+1
+        if c==b'\\': 
+            j=i+2
+            while j<n and b[j:j+1] not in b' \t\n\r()[]{}",;"': j+=1
+            return j
+        return None
+    while i<n:
+        c=b[i:i+1]
+        if c==b';' :
+            while i<n and b[i:i+1]!=b'\n': i+=1
+            continue
+        if c in (b' ',b'\n',b'\t',b'\r',b',',b'\f'):
+            i+=1; continue
+        if d==0 and st is None: st=i
+        e=skip(i)
+        if e: i=e
+        elif c in b'([{': d+=1;i+=1;continue_=1
+        elif c in b')]}': d-=1;i+=1
+        else:
+            j=i
+            while j<n and b[j:j+1] not in (b' ',b'\n',b'\t',b'\r',b',',b'(',b')',b'[',b']',b'{',b'}',b'"',b';'): j+=1
+            i=max(j,i+1)
+            tok=b[st:i]
+            if d==0 and i<n and b[i:i+1] in b'([{"' : continue   # prefix ' # @ ^
+            if d==0 and tok[:1]==b'^': continue
+            if d==0 and tok[:1]==b'#' : continue
+        if d==0: out.append((st,b[st:i])); st=None
+    return out
+m={}
+for l in open(S+'rl/w5.map'):
+    q,v=l.strip().split('=',1); m[int(q)]=v.split(':')[0]
+V=collections.defaultdict(list);K=collections.defaultdict(list); cur=[]
+for l in open(S+'d5/um_run/harvest.rows',encoding='latin1'):
+    f=l.rstrip('\n').split(' ',7)
+    if f[0]=='V': V[int(f[1])].append((int(f[2]),int(f[4]),int(f[3]),f[7])); r=int(f[1])
+    if f[0]=='K': K['k'].append((int(f[1]),int(f[3]),int(f[4]),f[7]))
+ok=bad=0; tot=0; files=0; cnt=[]
+for r,v in V.items():
+    if r not in m: continue
+    b=open(S+'d5/um_run/'+m[r],'rb').read() if __import__('os').path.exists(S+'d5/um_run/'+m[r]) else None
+    if b is None: print('no',m[r]); continue
+    F=forms(b); ix={s:i for i,(s,_) in enumerate(F)}; files+=1; cnt.append((len(v),len(F),m[r]))
+    ks=sorted(v,key=lambda x:x[1])
+    ends=[ks[i+1][1] if i+1<len(ks) else 10**9 for i in range(len(ks))]
+    for (j,k,_,nm),e in zip(ks,ends):
+        for (kk,s,en,name) in K['k']:
+            if k<=kk<e and k and kk<k+3000 and b[s:en].strip() and name.rsplit('/',1)[-1].split('__')[0].encode() in b[s:en]:
+                t=ix.get(s); 
+                if t is None: continue
+                if t==j: ok+=1
+                else: bad+=1; bad<12 and print(m[r][-40:],'V j',j,'src',t,name)
+                break
+print('files',files,'ok',ok,'bad',bad); d=[c for c in cnt if c[0]!=c[1]]; print('count differs',len(d),d[:15])

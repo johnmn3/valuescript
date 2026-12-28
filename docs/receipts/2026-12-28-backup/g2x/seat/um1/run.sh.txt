@@ -1,0 +1,21 @@
+#!/bin/bash
+# um1/run.sh <tree> <a|b> <label>: a small program's first launch with usermanager's library folders, the seat on; b: one page asked and its database file looked for
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; D=/tmp/claude-0/s/034846819771/scratchpad/g2x/seat; T=$1; X=$2; O=$D/runs/$3; H=/dev/shm/g2x/um1home; PORT=8173
+disk() { df -m / | awk 'NR==2{print $4}'; }; ram() { /home/user/k6logs/ram | tr -dc 0-9; }
+[ -e $O ] && { echo "$O exists"; exit 1; }; [ -e $H ] && { echo "$H exists"; exit 1; }
+[ "$(ram)" -ge 5000 ] && [ "$(disk)" -ge 3000 ] || { echo "ram or disk short: $(ram) $(disk)"; exit 9; }
+/usr/bin/curl -s -o /dev/null --max-time 2 http://127.0.0.1:$PORT/ && { echo "port taken"; exit 1; }
+mkdir -p $O $H; cp -a $B/home-installed $H/home; cp $D/um1/$X/$X.vs $O/
+if [ -n "$PARTS" ]; then mkdir $H/u $H/w; mount -t overlay overlay -o lowerdir=$PARTS:$T,upperdir=$H/u,workdir=$H/w $T || { rm -rf $H; exit 8; }; fi
+R="$(tr -d '\n' < /home/user/um-deps/roots-k6.txt)"
+exec > >(tee $O/log) 2>&1; echo "label $3, started $(TZ=America/New_York date '+%-I:%M:%S %p ET'), tree $(git -C $T log -1 --format=%H), changed files $(git -C $T status --porcelain | wc -l), parts ${PARTS:-in the tree}, ram $(ram), disk $(disk), load $(cut -d' ' -f1-3 /proc/loadavg)"
+echo "command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE PORT=$PORT VS_CLJ_ROOTS=<40 library folders> $T/bin/vs run $X.vs"; cd $O; k=$(dmesg | grep -c 'Killed process'); s=$(date +%s%N)
+setsid env -i HOME=$H/home PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt PORT=$PORT VS_CLJ_ROOTS="$R" timeout ${LIM:-900} $T/bin/vs run $X.vs > >(while IFS= read -r x; do echo "$(( ($(date +%s%N)-s)/1000000 )) ms | $x"; done > $O/vs.log) 2>&1 < /dev/null & P=$!
+( while kill -0 $P 2>/dev/null; do [ "$(disk)" -ge 300 ] && [ "$(ram)" -ge 600 ] || { echo "VOID: / under 300 MB or memory under 600 MB"; kill -TERM -- -$P; }; sleep 2; done ) & V=$!
+python3 -I $D/rt/samp.py $O/proc $P $s & S=$!
+if [ $X = b ]; then c=000; while kill -0 $P 2>/dev/null; do c=$(/usr/bin/curl -s -o $O/page -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.2; done
+echo "page at $(( ($(date +%s%N)-s)/1000000 )) ms, HTTP $c: $(head -c 300 $O/page 2>/dev/null)"; kill -TERM -- -$P 2>/dev/null; fi
+wait $P; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms"; wait $S $V; echo "programs killed for memory: $(( $(dmesg | grep -c 'Killed process') - k ))"; ls -la $O | grep _db; cut -c1-400 $O/vs.log | tail -50
+mkdir -p $O/kept; cp -a $H/home/.cache/vs/seat/*.log $O/kept/ 2>/dev/null; cp $H/home/.cache/vs/seat/*/build.log $H/home/.cache/vs/seat/*/*/build.log $O/kept/ 2>/dev/null
+du -sm $H/home; df -m / | tail -1; cd /; rm -rf --one-file-system $H/home; umount $T 2>/dev/null; rm -rf --one-file-system $H

@@ -1,0 +1,8 @@
+#!/bin/bash
+# hosts.sh <tree> <driver.vs> <out>: a test/hosts driver on tree's vs, its scratch and cache in /dev/shm
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+W=/dev/shm/g2x/hosts; T=$1; r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 4000 ] && [ $(df -m / | awk 'NR==2{print $4}') -ge 1000 ] || { echo "short $r"; exit 9; }
+rm -rf $W; mkdir -p $W/u $W/w $W/p/bin; printf '#!/bin/bash\nexec %s/bin/vs "$@"\n' $T > $W/p/bin/vs; chmod +x $W/p/bin/vs; cp $2 $W/p/driver.vs
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+source /home/user/k6logs/env; unset VS_CORE VSROOT VS_CLJ_ROOTS VS_SOURCE_DIR; export PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:$PATH; cd $W/p; export PWD=$W/p; s=$(date +%s%N)
+timeout 580 $T/bin/vs run driver.vs > $3 2> $3.err; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms"; cut -c1-900 $3; grep -v '^[VW] ' $3.err | head -c 1200; cd /; rm -rf --one-file-system $W/p

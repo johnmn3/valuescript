@@ -1,0 +1,51 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/main/plan.vs'; s=open(p,encoding='latin1').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+i=s.index("(defn- spaces-of"); j=s.index("(defn- shorts-of")
+print(s[i:j])
+s=s[:i]+'''(defn- spaces-in
+  "the namespaces ix's parts define something in: {:all #{...} :class {a class's bare name [namespace ...]}}. A static method is
+   called by its class's bare name, `(DateTimeFormatter/ofPattern x)`, whose namespace only an :import spells out"
+  [ix]
+  (let [all (set (map (fn [n] (.slice n 0 (max 0 (.indexOf n "/")))) (keys (:at ix))))]
+    {:all all
+     :class (reduce (fn [m n] (let [c (.slice n (inc (.lastIndexOf n ".")) (.-length n))]
+                                (if (re-find #"^[A-Z]" c) (update m c (fn [v] (conj (or v []) n))) m)))
+                    {} all)}))
+
+(defn- spaces-named "of nss (spaces-in), those among tokens ts: one that is a namespace, one before a slash that is a class's bare name" [nss ts]
+  (into (vec (filter (:all nss) ts))
+        (mapcat (fn [t] (let [i (.indexOf t "/")] (when (pos? i) (get (:class nss) (.slice t 0 i))))) ts)))
+
+(defn- spaces-of
+  "the namespaces a text names, of those (nss: spaces-in) something is defined in: its ns form's (rd/requires), a token that is
+   one, a class's (spaces-named), a class's package"
+  [nss text]
+  (let [ts (tokens text) dashed (fn [n] (str/replace n "_" "-"))]
+    (into (into #{"cohost.core" "clojure.core" "vs.core"} (spaces-named nss ts))
+          (filter (:all nss) (concat (map dashed ts) (rd/requires text "clj") (rd/top-level-requires text)
+                                     (keep (fn [t] (let [i (.lastIndexOf t ".")] (when (pos? i) (dashed (.slice t 0 i))))) ts))))))
+
+'''+s[j:]
+i=s.index('(defn- spaces-in "the namespaces'); j=s.index("(defn- among"); s=s[:i]+s[j:]
+r('''   among ix''','''   among ix''',0)
+r('''   them: what it names, its code holds"
+  [ix text]
+  (among ix (spaces-of (spaces-in ix) text) (shorts-of text)))''','''   them: what it names, its code holds. head: the ns form of a text that is a part of its file, which says what namespaces the
+   part names and names nothing itself"
+  ([ix text] (names-in ix "" text))
+  ([ix head text] (among ix (spaces-of (spaces-in ix) (str head "\\n" text)) (shorts-of text))))''')
+r('(among ix (into (spaces i) (filter nss (tokens t))) (shorts-of t))','(among ix (into (spaces i) (spaces-named nss (tokens t))) (shorts-of t))')
+r('''        form (fn [d] (get (:by (forms (:part d))) (:dig d)))
+''','''        ;; a declared name that no text of its own defines (a macro's `(defn ...)` in a `do`) stands under its declare; what it is
+        ;; says the statement whose own records name it
+        said (memoize (fn [i] (reduce (fn [m d] (if (str/includes? (:name d) "/__form") (reduce (fn [m n] (if (contains? m n) m (assoc m n (:dig d)))) m (:code d)) m)) {} (get own i))))
+        form (fn [d] (let [by (:by (forms (:part d))) f (get by (:dig d))]
+                       (if (and f (re-find #"^\\(\\s*declare\\s" (:text f))) (or (get by (get (said (:part d)) (:name d))) f) f)))
+''')
+r('(fn [v] (conj (or v #{}) (:dig d)))','(fn [v] (conj (or v #{}) (:dig (or (form d) d))))')
+b=s.encode('latin1'); open(p,'wb').write(b)
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/main/run.vs'; s=open(p,encoding='latin1').read()
+r('(plan/names-in ix (str (:nsf f) "\\n" t))','(plan/names-in ix (:nsf f) t)')
+b=s.encode('latin1'); open(p,'wb').write(b)

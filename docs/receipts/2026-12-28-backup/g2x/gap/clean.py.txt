@@ -1,0 +1,72 @@
+import re,collections,pickle
+exec(open('share.py').read().split("T=len(N); A=")[0])
+nf=len(f['F']); ind=set(); G2={}
+def scan(b):
+    n,i=leb(b,0)
+    for _ in range(n): _,i=leb(b,i); i+=1
+    r=set(); ci=False
+    while i<len(b):
+        o=b[i]; i+=1
+        if o==0x10: v,i=leb(b,i); r.add(v)
+        elif o in(2,3,4,6):
+            if b[i] in(0x40,0x7f,0x7e,0x7d,0x7c,0x7b,0x70,0x6f): i+=1
+            else: _,i=leb(b,i)
+        elif o in(12,13,0x12,0x23,0x24,0x25,0x26,0xd0,0xd2,8,9,7,0x18,0x20,0x21,0x22,0x41,0x42): _,i=leb(b,i)
+        elif o==14:
+            c,i=leb(b,i)
+            for _ in range(c+1): _,i=leb(b,i)
+        elif o in(0x11,0x13): ci=True; _,i=leb(b,i); _,i=leb(b,i)
+        elif 0x28<=o<=0x3e: _,i=leb(b,i); _,i=leb(b,i)
+        elif o in(0x3f,0x40): i+=1
+        elif o==0x43: i+=4
+        elif o==0x44: i+=8
+        elif o==0x1c: c,i=leb(b,i); i+=c
+        elif o==0xfc:
+            s,i=leb(b,i)
+            if s in(8,10,12,14): _,i=leb(b,i); _,i=leb(b,i)
+            elif s in(9,11,13,15,16,17): _,i=leb(b,i)
+        elif o==0xfe:
+            s,i=leb(b,i)
+            if s==3: i+=1
+            else: _,i=leb(b,i); _,i=leb(b,i)
+        elif o==0xfd:
+            s,i=leb(b,i)
+            if s<=11: _,i=leb(b,i); _,i=leb(b,i)
+            elif s in(12,13): i+=16
+            elif 21<=s<=34: i+=1
+    return r,ci
+SKIP=re.compile(r'^program/leg:(r\.|runtime\.(box-bool|box-nil|ks-))|^program_runtime:box_(bool|nil)$')
+names2=lambda x: NM.get(x) or G.get(x,'')
+SAFE={x for x in range(fi,fi+nf) if SKIP.match(names2(x))}
+rev=collections.defaultdict(list); dirty=[]; seen=set()
+for k in range(nf):
+    x=k+fi
+    if x in SAFE: continue
+    r,ci=scan(f['C'][k])
+    if ci: seen.add(x)
+    for v in r: rev[v].append(x)
+print('indirect',len(seen)); 
+seen|={328,330,332}|set(range(fi))
+q=list(seen)
+while q:
+    v=q.pop()
+    for u in rev[v]:
+        if u not in seen and u not in SAFE: seen.add(u); q.append(u)
+print('dirty',len(seen),'of',nf)
+def cleanfn(n):
+    b=[x for x in by.get(n,[]) if len(f['C'][x-fi])>3]
+    return bool(b) and all(x not in seen for x in b)
+T=len(N); A=collections.Counter(); L=collections.Counter(); W=collections.Counter()
+for s in N:
+    for i,x in enumerate(s):
+        if x in SC and i+1<len(s):
+            c=base(s[i+1]); lp=loops(c)
+            k=('clean' if cleanfn(c) else 'number only' if numonly(c) else 'allocates')+(' loop' if lp else ' fn')
+            A[k]+=1
+            if k[:5]=='clean': L[c]+=1
+            break
+print({k:round(100*v/T,1) for k,v in A.items()}); print(L.most_common(15))
+pickle.dump([x for x in seen],open('/dev/shm/g2x/me/dirty.pkl','wb'))
+# why are some predicates dirty
+for n in('vs.core/prog-h-struct?','vs.core/-atom?','vs.core/prog--count--1','vs.core/line-view?','vs.core/prog-h-conj-seqv','vs.core/lazy-force','vs.core/prog-h-lzhofix'):
+    print(n,sorted(c for c in body(n))[:24])

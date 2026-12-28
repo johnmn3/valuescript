@@ -1,0 +1,5 @@
+# step8.sh: B on front8: the full set front5 wrote, nothing kept (one run), nothing kept but the plan, unchanged
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front8.wasm
+M=$N/m; L=$M/log; U=/dev/shm/rc-um/u; source /home/user/k6logs/env; cd $M
+go(){ l=$1; python3 -I $M/samp.py $L/$l.proc & S=$!; bash $M/umm.sh um $l ${2:-300} > $L/$l.log 2>&1; kill $S; wait $S 2>/dev/null; R=$(ls -d $U/vs/run-records/*/*um_run.vs); echo "$l: $(grep -a FIRST $L/$l.log) | $(grep -ac equal $L/$l.log) equal | $(ls $R | grep -v '^forms' | tr '\n' ' ') | free $(free -m | awk 'NR==2{print $7}')"; }
+rm -rf /dev/shm/rc-um/u/vs/run-launch; go F8-B1; go F8-same; grep -aq 'FIRST PAGE 200' $L/F8-same.log && rm -rf /dev/shm/rc-um/u/vs/run-launch && go F8-plan; echo STEP8-END

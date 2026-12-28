@@ -1,0 +1,5 @@
+# rec.sh <tag> <dev image> : t.clj's forms in a session, cmp.lib loaded as records
+source /home/user/k6logs/env; export C=/tmp/claude-0/s/034846819771/scratchpad/g2x/cmp R=/dev/shm/g2x/R-$1 DEV=$2; case $R in /dev/shm/g2x/R-?*) rm -rf "$R";; esac; mkdir -p $R/{u,w,p}; cp -r $C/cmp $C/cmp/lib.clj $R/p/
+{ echo "<cmp/lib.clj"; cat $C/t.clj; } > $R/f; python3 -I $C/../mk.py $R/f $R/in
+exec unshare -m bash -c 'mount --make-rprivate / ; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$R/u,workdir=$R/w /root/.cache || exit 9; cd $R/p
+export VS_TYPES=0 VS_SEAT=0 VS_HOST=native; s=$(date +%s%N); env ${PRE:+LD_PRELOAD=$PRE} timeout -k 2 115 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir $R/p::/ $DEV session exec lazy print t.vs < $R/in > $R/out 2> $R/err; echo "rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; rm -rf $R/u/* '

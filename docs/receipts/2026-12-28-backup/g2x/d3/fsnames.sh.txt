@@ -1,0 +1,1 @@
+grep -o "wasi/[a-z-]*" /tmp/claude-0/s/034846819771/scratchpad/g2x/d3/b/src/vs/main/fs.vs | sort | uniq -c

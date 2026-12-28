@@ -1,0 +1,5 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front7.wasm; cd /dev/shm/ep
+go(){ echo "== $1"; (bash $N/ep.sh | head -${2:-3}); D=$(ls -d /dev/shm/rc-post/u/vs/run-records/*/*shm%ep%p.vs); cat $D/harvest.loaded | sed 's/ .*%/ /' | tr '\n' ' '; ls $D | grep -v '^forms' | tr '\n' ' '; echo; }
+rm -rf /dev/shm/rc-post/u/vs/run-records/*/*shm%ep%p.vs
+go first; D=$(ls -d /dev/shm/rc-post/u/vs/run-records/*/*shm%ep%p.vs); grep -v '^I\|vs.core\|clojure' $D/units/*cart.vs.deps | cut -c1-200
+sed -i "s/'\* 100/'* 10/" lib/shop/price.vs; go macro

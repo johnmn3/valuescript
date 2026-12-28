@@ -1,0 +1,28 @@
+import re,os,collections
+N='/tmp/claude-0/s/034846819771/scratchpad/la/s3/'
+U=[l.split() for l in open(N+'uniq')]
+U=[(h,int(k)) for h,k in U]
+cut=None; odd=collections.Counter(); os.makedirs(N+'g',exist_ok=True)
+pre=None; groups={'s':[],'p':[]}
+for h,k in U: groups['s' if k<13488 else 'p'].append(h)
+print({g:len(v) for g,v in groups.items()})
+name=re.compile(r'\b(f\d+|vsmod_init|IMPORTS|EXPORTS|FUNCS|FSIGS|GSIGS|TMIN|TMAX|TAGN|MINIT|MMAX|MSHARED|DESC|vsmod_describe)\b')
+stat=re.compile(r'^(?:static|__attribute__|extern|const)[^\n=;{]*?\b([A-Za-z_]\w*)\s*(?:\(|\[|=)',re.M)
+strs=re.compile(r'("(?:[^"\\]|\\.)*")')
+S=64
+for g,hs in groups.items():
+    for i in range(0,len(hs),S):
+        out=[]
+        for h in hs[i:i+S]:
+            t=open(N+'c/%s.c'%h).read()
+            q=t.split('\n'); p='\n'.join(q[:91])+'\n'; b='\n'.join(q[91:])
+            if pre is None: pre=p
+            if p!=pre: odd['pre']+=1; out.append('/*ODD*/'); p2=p
+            sfx='_'+h[:16]
+            parts=strs.split(b)
+            b=''.join(x if j%2 else name.sub(lambda q:q.group(1)+sfx,x) for j,x in enumerate(parts))
+            for x in stat.findall(b):
+                if not x.endswith(sfx): odd[x]+=1
+            out.append(b)
+        open(N+'g/%s%03d.c'%(g,i//S),'w').write(pre+'\n'.join(out))
+print(odd.most_common(20)); print(len(pre))

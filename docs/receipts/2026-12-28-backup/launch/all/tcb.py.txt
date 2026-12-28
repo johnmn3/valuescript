@@ -1,0 +1,7 @@
+import sys,json
+l=[x for x in open(sys.argv[1],errors='replace') if x.startswith('MESH ')][0]
+m=dict(w.split('=',1) for w in l[5:].split() if '=' in w); I=lambda k:int(m[k])
+d={k:I(k) for k in "tcb_base tcb_size max_data_end region_ctr_target mem_initial mem_maximum image_globals".split()}
+d["setters"]=[x for x in m["setters"].split(',') if x]; d["queue_capacity"]=I("queue_capacity"); d["max_workers"]=I("max_workers"); d["ks_sync"]=m["ks_sync"]=="1"
+d["snap"]=None if m["snap_globals"]=="-" else {"globals":I("snap_globals"),"area":I("snap_area"),"exports":["vs_boot","vs_run","vs_restore"]}
+d["header_size"]=I("header_size"); d["region_size"]=I("region_size"); print(json.dumps(d),end='')

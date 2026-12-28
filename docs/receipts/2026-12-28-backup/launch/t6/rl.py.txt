@@ -1,0 +1,23 @@
+# the native list composer against today's run list of usermanager: from relative parts and the core's list, the same lines
+import os,sys,glob,re
+RD='/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs'; N='/tmp/claude-0/s/034846819771/scratchpad/la/s3'
+old=[l for l in open(RD+'/program.run').read().split('\n') if l and not l.startswith('objects ')]
+recs={}  # sha -> path
+for r in glob.glob(glob.escape(RD)+'/records/*/*/record'):
+    d=os.path.dirname(r)
+    for l in open(r,encoding='latin1'):
+        if l.startswith('module '):
+            f=l.split(); recs.setdefault((f[3][7:]),d+'/'+f[2])
+S=os.readlink('/dev/null') if 0 else None
+out=['core '+N+'/all/nb/core3.run']; n=0; miss=0
+core=[l for l in open(N+'/all/nb/core3.run').read().split('\n') if l]
+out+= ['root /home/user/valuescript/records']+core
+out.append('root /'); seen=False
+for l in old:
+    if l=='program': out.append(l); continue
+    f=l.split(' ',4)
+    p=recs.get(f[0])
+    if not p: miss+=1; p='/nowhere/x.wasm'
+    if f[1] in '02': f[2]='0'
+    out.append(p[1:]+' '+f[0]+' '+' '.join(f[1:]))
+open(N+'/t6/list','w').write('\n'.join(out)+'\n'); open(N+'/t6/old','w').write('\n'.join(old)+'\n'); print(len(old),'lines',len(core),'core',miss,'from the stream')

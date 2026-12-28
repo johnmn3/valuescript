@@ -1,0 +1,19 @@
+import subprocess,difflib,sys
+sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/s3'); from vsrb import uleb
+a,b,nm=sys.argv[1],sys.argv[2],sys.argv[3].encode()
+def get(d):
+    s=open(d+'/p.rec','rb').read(); p=0; k=0; r=None; A={}
+    while p<len(s):
+        t,p=uleb(s,p)
+        if t==1:
+            _x,p=uleb(s,p);kd,p=uleb(s,p); n,p=uleb(s,p); x=s[p:p+n]; p+=n; c,p=uleb(s,p); L={}
+            for _ in range(c): q,p=uleb(s,p); n,p=uleb(s,p); L[q&0xffffffff]=s[p:p+n].decode('latin1'); p+=n
+            _x,p=uleb(s,p)
+            if x==nm and kd==1: r=(k,L)
+            k+=1
+        elif t==2:
+            c,p=uleb(s,p)
+            for _ in range(c): n,p=uleb(s,p);p+=n;_x,p=uleb(s,p);_x,p=uleb(s,p)
+    k,L=r; o=subprocess.run(['wasm2wat','--enable-all','--no-check','%s/m%d.wasm'%(d,k)],capture_output=True,text=True).stdout.split('\n')
+    return [(' '.join(['CONST',repr(L[int(x.split()[1])&0xffffffff])]) if x.strip().startswith('i32.const') and int(x.split()[1])&0xffffffff in L else x.strip()) for x in o]
+print('\n'.join(list(difflib.unified_diff(get(a),get(b),lineterm='',n=7))[2:80]))

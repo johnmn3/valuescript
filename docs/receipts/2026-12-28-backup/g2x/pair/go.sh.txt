@@ -1,0 +1,9 @@
+P=/tmp/claude-0/s/034846819771/scratchpad; cd $P/g2x/pair; L=/dev/shm/g2x/lockrun.sh
+q() { until ! pgrep -f 'flock.*heavy.lock' >/dev/null && [ $(/home/user/k6logs/ram | tr -dc 0-9) -ge 3850 ]; do sleep 5; done; }
+q; $L bash emit.sh program_runtime; q; $L bash kern.sh
+grep -m1 'names.py\|kernel.wasm' $P/g2x/ses/ord/*.log | head -1
+K=/dev/shm/g2x/byt; T=$P/bench/after/src/vs/kernel/wasm
+echo '== v1, the number alone (red)'; python3 drive.py $T/kernel.wasm $T/runtime.wasm $K/pr.wasm old names 2>&1 | tail -6
+K2=$K/kernel-new.wasm; [ -s $K2 ] || K2=$T/kernel.wasm
+echo "== base (red)"; python3 drive.py $T/kernel.wasm $T/runtime.wasm $K/program_runtime-old.wasm old 2>&1 | tail -12
+echo "== patched, over the rebuilt kernel"; python3 drive.py $K2 $T/runtime.wasm $K/program_runtime.wasm new 2>&1 | tail -12

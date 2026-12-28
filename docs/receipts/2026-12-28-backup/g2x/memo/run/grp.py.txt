@@ -1,0 +1,49 @@
+import pickle,json,collections,re
+rows=pickle.load(open('fp/out.14580.pkl','rb')); un=json.load(open('/home/user/k6logs/prof/unames.json'))
+r=[[un.get(x,x) for x in q] for q in rows]
+ab=lambda r: any(x.startswith('f') and x.endswith('644a36d90c03eb8d') for x in r)
+K=[('hash when a value is stored (coll_seal_pending)',r'^coll_seal_pending$'),('hash, elsewhere',r'^sha256/'),('counts and frees (tally)',r'^tally/|^retire/'),('intern a name',r'^string/string_intern'),('allocate/free blocks',r'^alloc/|^digest_module/'),
+('var read by name',r'leg:redef-va|vr-find-str|leg:r\.sc$|vr-var|rsc_'),('loader (host C)',r'^(rec_|instantiate_with|img_find|row_record$|load_leaf|load_on$|session_|img_fd_read)'),('map/set read+write',r'^kmap/|^hamt/|^kcoll|passoc|lookup-value')]
+def cat(q):
+    for x in q:
+        for n,p in K:
+            if re.search(p,x):
+                # innermost match wins, but a seal below in the stack owns its hash/alloc/count work
+                if n!=K[0][0] and 'coll_seal_pending' in q[:60]: return K[0][0]
+                return n
+    return 'other'
+for nm,s in (('ABNF',[q for q in r if ab(q)]),('BEFORE THE PAGE, not abnf',[q for q in r if not ab(q)])):
+    c=collections.Counter(cat(q) for q in s); print(nm,len(s)*.005); [print('  %5.2f %s'%(v*.005,k)) for k,v in c.most_common()]
+    # who asks for the seal
+    d=collections.Counter()
+    for q in s:
+        if 'coll_seal_pending' in q:
+            k=max(i for i,x in enumerate(q) if x=='coll_seal_pending'); u=[x for x in q[k+1:] if not re.match(r'k\d+$|slot_store|coll_',x)]
+            d[' < '.join(u[:4])]+=1
+    print('  seal asked by:'); [print('     %5.2f %s'%(v*.005,k[:150])) for k,v in d.most_common(6)]
+    e=collections.Counter()
+    for q in s:
+        if cat(q)=='other': e[' < '.join(q[:3])[:110]]+=1
+    print('  other:',[(k,round(v*.005,2)) for k,v in e.most_common(8)])
+# phases of the boot
+s=[q for q in r if not ab(q)]
+ph=collections.Counter()
+for q in s:
+    ph['publish a definition (row_record)' if 'row_record' in q else 'record body run (pcall)' if 'pcall' in q else 'intern names/leaves' if any('string_intern' in x or 'leg!intern' in x for x in q) else 'native: instantiate, bind, fill' if any(x in('rec_instantiate','rec_bind','instantiate_with','img_find') for x in q) else 'image own start (pl:init)' if any('pl:init' in x for x in q) else 'reading the bundle (img_fd_read, no load)' if 'img_fd_read' in q and 'load_on' not in q else 'load_on, rest' if 'load_on' in q else 'not in a load']+=1
+print('PHASES'); [print('  %5.2f %s'%(v*.005,k)) for k,v in ph.most_common()]
+nl=[q for q in s if 'img_fd_read' not in q]; c=collections.Counter()
+for q in nl:
+    for x in set(q): c[x]+=1
+print('not in a load:',[(k[:40],round(v*.005,2)) for k,v in c.most_common(40)])
+print('---- one by one into the tables')
+P=[('names (string_intern)',r'^string/string_intern'),('definitions (vr-set)',r'F_vars/vr-set'),('rowname',r'F_program/rowname'),('rowarity',r'rowarity')]
+for lab,ss in (('all',r),('inside record bodies that run',[q for q in r if 'pcall' in q]),('abnf',[q for q in r if ab(q)])):
+    c=collections.Counter(); h=collections.Counter()
+    for q in ss:
+        for n,p in P:
+            if any(re.search(p,x) for x in q):
+                c[n]+=1; h['hash' if 'coll_seal_pending' in q else 'counts, frees' if any(x.startswith(('tally/','retire/')) for x in q) else 'rest']+=1; break
+    print(lab,round(sum(c.values())*.005,2),{k:round(v*.005,2) for k,v in c.items()},{k:round(v*.005,2) for k,v in h.items()})
+f=lambda q,p: any(re.search(p,x) for x in q)
+for lab,ss in (('all',r),('abnf',[q for q in r if ab(q)])):
+    print(lab,'redef-var',sum(f(q,r'leg:redef-var$') for q in ss)*.005,'memo',sum(f(q,r'^[XV]f3904') for q in ss)*.005,'member own time',sum(q[0].startswith('F_DIRECT/redef') for q in ss)*.005)

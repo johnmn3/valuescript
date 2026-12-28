@@ -1,0 +1,20 @@
+# patched copy of the dev image: item 1 (ses_leaves), item 2 (rt-clo-mk1..4)
+import sys,struct; sys.path.insert(0,'.'); from w import *
+m=M('/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm'); n=m.nimp
+i64=lambda s: S(struct.unpack('<q',s)[0])
+CALL=lambda f:b'\x10'+U(f)
+new=n+len(m.code)
+# isvarof(k): lk_isfnval(k) or k's text begins "vs.core/rt-var-of"
+body=b'\x00'+b'\x20\x00'+CALL(1662)+b'\x04\x7f\x41\x01\x05' \
+ +b'\x20\x00\x28\x02\x10\x41\x11\x4f\x04\x7f' \
+ +b'\x20\x00\x29\x00\x18\x42'+i64(b'vs.core/')+b'\x51' \
+ +b'\x20\x00\x29\x00\x20\x42'+i64(b'rt-var-o')+b'\x51\x71' \
+ +b'\x20\x00\x2d\x00\x28\x41'+S(ord('f'))+b'\x46\x71\x05\x41\x00\x0b\x0b\x0b'
+m.code.append(body); m.fty.append(m.fty[1662-n])
+c=m.code[1959-n]; assert c.count(CALL(1662))==1; m.code[1959-n]=c.replace(CALL(1662),CALL(new))
+for k in range(1,5):
+    f=4249+k; old=m.code[f-n]; args=b''.join(b'\x20'+bytes([j]) for j in range(1,k+1)); assert old==b'\x00\x20\x00'+args+CALL(5401+k)+b'\x0b'
+    v=bytes([k+1])
+    m.code[f-n]=b'\x01\x01\x7f'+b'\x20\x00\x41'+S(65536)+b'\x4f\x04\x40\x20\x00'+CALL(3918)+b'\x22'+v+CALL(5406)+b'\x04\x40' \
+      +b'\x20'+v+CALL(5407)+args+CALL(5401+k)+b'\x0f\x0b\x0b'+b'\x20\x00'+args+CALL(5401+k)+b'\x0b'
+open('/dev/shm/g2x/p.wasm','wb').write(m.out()); print('new',new)

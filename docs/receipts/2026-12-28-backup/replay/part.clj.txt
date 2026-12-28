@@ -1,0 +1,20 @@
+;; part.clj <in> <work dir> <rows, stamped> <out tree> <shared list> <bundle>: a session's records written, then those of the files the other session has not as one bundle
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r] '[vs.toolchain.session :as ses] '[clojure.string :as str])
+(def R (System/getenv "REF")) (def t0 (atom (System/currentTimeMillis)))
+(defn ms [] (let [n (System/currentTimeMillis) d (- n @t0)] (reset! t0 n) d))
+(let [[in w rows out shared bundle] *command-line-args* t (rd in) lim (ses/type-limit "/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm")
+      loads (loop [p 0 a []] (if (>= p (count t)) a (let [e (.indexOf ^String t "\n" p) [op k n] (str/split (subs t p e) #" ") n (parse-long n)] (recur (+ e 1 n) (if (= op "load") (conj a [k (subs t (inc e) (+ e 1 n))]) a)))))
+      rf (str out "/rows") sh (set (remove str/blank? (str/split-lines (rd shared)))) at (into {} (map-indexed (fn [i [_ f]] [f i]) loads))]
+  (.mkdirs (java.io.File. (str out "/records")))
+  (with-open [o (java.io.FileOutputStream. rf)] (.write o (.getBytes (str/join "\n" (map (fn [l] (str/replace l #"^\d{10}\.\d{3} " "")) (str/split-lines (rd rows)))) "ISO-8859-1")) (.write o 10))
+  (println "PART loads" (count loads) (ms) "ms")
+  (spit (str out "/report") (with-out-str (r/write (str R "/src") w rf (str out "/records") (into (mapv (fn [[k f]] (str k "=" f ":" f)) loads) ["--minter=3d888c1ce3ea2222" (str "--made=" out "/made") "--load"]) nil)))
+  (println "PART written" (ms) "ms")
+  (let [recs (sort (for [f (file-seq (java.io.File. (str out "/records"))) :when (= "record" (.getName ^java.io.File f))
+                         :let [x (rd (.getPath ^java.io.File f)) s (second (re-find #"\nsource ([^\n]*)" x))] :when (and (at s) (not (str/starts-with? s "facts-")) (not (sh s)))]
+                     [(at s) (parse-long (or (second (re-find #"\norder (\d+)" x)) "0")) (second (re-find #"\nname ([^\n]*)" x))]))]
+    (r/bundle (str R "/src") (str out "/records") (str bundle ".tmp") "part.vsrb" (mapv peek recs) {:templates true :keep-order true :keep-drophc true :loads true :types true :type-limit lim})
+    (.renameTo (java.io.File. (str bundle ".tmp")) (java.io.File. ^String bundle))
+    (println "PART bundled" (count recs) "definitions" (ms) "ms")))
+(shutdown-agents)

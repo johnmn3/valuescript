@@ -1,0 +1,4 @@
+source /home/user/k6logs/env; L=/tmp/claude-0/s/034846819771/scratchpad/la/s3; B=/tmp/claude-0/s/034846819771/scratchpad/g2x/bill; cd /dev/shm/g2x/me/em; rm -rf ck bp; mkdir -p bp; cp -r $L/all/em/cache ck
+export DSL_EMIT_CACHE=$PWD/ck DSL_EMIT_JOBS=2; K=src/vs/kernel/wasm; cmp $L/all/em/wat-port.wasm wat-port.wasm && echo same driver
+for s in b a; do for f in program_runtime hamt; do t=$SECONDS; cp $B/w/vs/$s/$K/$f.vs k/$f.vs
+ flock /home/user/k6logs/heavy.lock timeout 110 bash toolchain/dsl-emit wat-port.wasm k/$f.vs bp/$f-$s.wat bp/w-$f 2>&1 | tail -2 | cut -c1-300; echo "$f $s $((SECONDS-t)) s"; done; done; rm -rf ck bp/w-*; ls -la bp | cut -c20-

@@ -1,0 +1,4 @@
+P=/tmp/claude-0/s/034846819771/scratchpad; B=/dev/shm/g2x/byt; T=$P/bench/after/src/vs/kernel/wasm; F="--enable-threads --enable-exceptions --enable-multi-memory"
+wat2wasm $F /dev/shm/g2x/ktree/kernel.wat -o $B/kernel-new.wasm; a=$?; wasm-validate $F $B/kernel-new.wasm; echo "kernel: assembled rc $a, valid rc $?"; ls -l $B/kernel-new.wasm $T/kernel.wasm | awk '{print $5,$9}'
+for k in $T/kernel.wasm $B/kernel-new.wasm; do wasm-objdump -x -j Export $k | grep '^ - ' | sed 's/.*-> //' | sort > $B/x-$(basename $k); done; echo "exports $(wc -l < $B/x-kernel.wasm) / $(wc -l < $B/x-kernel-new.wasm), differing names: $(diff $B/x-kernel.wasm $B/x-kernel-new.wasm | grep -c '^[<>]')"
+[ -s $B/kernel-new.wasm ] && python3 $P/g2x/pair/drive.py $B/kernel-new.wasm $T/runtime.wasm $B/program_runtime.wasm new 2>&1 | tail -12

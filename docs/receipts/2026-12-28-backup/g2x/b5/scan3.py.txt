@@ -1,0 +1,45 @@
+# scan.py (la, /dev/shm/rx/t/ib) made stricter: root calls of destructured names count; a body that becomes a fn (for, lazy-seq, delay, try, future, binding …) counts as nested too;
+# a root's own small fn does not win: in one let the map takes the root's bindings first, those inside its inits after (il_lfscan), and il_lfn takes the last
+# and only a binding made AFTER the nested fn's let closed can have its slot: position is compared (order of allotment = text order)
+import sys,importlib.util,io,contextlib
+src=open('/dev/shm/rx/t/ib/scan.py').read().split("for f in sys.argv[1:]:")[0]
+exec(src)
+THUNK={'for','lazy-seq','lazy-cat','delay','future','try','binding','with-out-str','with-open','reify','proxy','finally','catch','dosync','locking','with-redefs'}
+def names(p,out):
+    if isinstance(p,str):
+        if p not in('V','M','L','&') and not p.startswith(':') and p!='"s"': out.append(p)
+    else:
+        for y in p[1:]: names(y,out)
+class S: pass
+def walk(x,depth,s):
+    if not isinstance(x,tuple): return
+    if isfn(x):
+        s.n+=1; 
+        for y in x[2:]: walk(y,depth+1,s)
+        return
+    if x[0]=='L' and len(x)>1:
+        h=x[1]; d=depth
+        if h in LET and len(x)>2 and isinstance(x[2],tuple):
+            b=x[2][1:]
+            for k in range(0,len(b)-1,2):
+                walk(b[k+1],d,s); s.t+=1; ns=[]; names(b[k],ns)
+                for n in ns: s.out.append((d,n,b[k+1] if isinstance(b[k],str) else None,s.t))
+            if h=='for': d+=1
+            for y in x[3:]: walk(y,d,s)
+            return
+        if h in THUNK or (isinstance(h,str) and h=='letfn'): d+=1
+        if isinstance(h,str): s.calls.append((d,h))
+        for y in x[1:]: walk(y,d,s)
+        return
+    for y in x[1:]: walk(y,depth,s)
+for f in sys.argv[1:]:
+    for form in read(open(f,encoding='latin1').read()):
+        if not(isinstance(form,tuple) and len(form)>2 and form[0]=='L' and form[1] in('defn','defn-','defmacro','def','defonce','deftest')): continue
+        s=S(); s.n=s.t=0; s.out=[]; s.calls=[]
+        for y in form[3:]: walk(y,0,s)
+        inner=[(n,t) for d,n,v,t in s.out if d>0 and v is not None and isfn(v) and not any(hasfn(z) for z in v[2:])]
+        rootc={h for d,h in s.calls if d==0}
+        if not inner: continue
+        first=min(t for _,t in inner)
+        rl=[n for d,n,v,t in s.out if d==0 and n in rootc and t>first]
+        if rl: print(f.split('/vs/',1)[-1], form[2], 'nested:',sorted({n for n,_ in inner}),'root calls after:',sorted(set(rl)))

@@ -1,0 +1,14 @@
+# one.sh <tag> <forms>: forms in a session on c5, one per line; R rows printed
+source /home/user/k6logs/env; export C=/tmp/claude-0/s/034846819771/scratchpad/g2x/cmp R=/dev/shm/g2x/R-$1 DEV=$(cat /tmp/claude-0/s/034846819771/scratchpad/g2x/cmp/c5path); F=$(readlink -f $2 2>/dev/null || echo $C/$2); rm -rf "/dev/shm/g2x/R-$1"; mkdir -p $R/{u,w,p}; cp -r $C/cmp $R/p/
+python3 -I $C/../mk.py $C/$2 $R/in
+flock /home/user/k6logs/heavy.lock unshare -m bash -c 'mount --make-rprivate / ; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$R/u,workdir=$R/w /root/.cache || exit 9; cd $R/p
+export VS_TYPES=0 VS_SEAT=0 VS_HOST=native; s=$(date +%s%N); env ${PRE:+LD_PRELOAD=$PRE} timeout -k 2 100 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir $R/p::/ $DEV session exec lazy print t.vs < $R/in > $R/out 2> $R/err; echo "rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; rm -rf $R/u/*'
+python3 -I - $C/$2 $R/out <<'P'
+import sys,re
+f=[l for l in open(sys.argv[1]).read().split('\n') if l and l[0]!=';']; o=open(sys.argv[2],'rb').read().decode('utf8','replace')
+r={}
+for l in o.split('\n'):
+    m=re.match(r'([ER]) (\d+) (.*)',l)
+    if m: r.setdefault(int(m[2]),[]).append(m[1]+' '+m[3])
+for i,x in enumerate(f): print(x[:110],' => ',' | '.join(r.get(10+i,['-']))[:200])
+P

@@ -1,0 +1,203 @@
+--- a/src/vs/main/build.vs
++++ b/src/vs/main/build.vs
+@@ -300,15 +300,36 @@
+ 
+ ;; ── THE ABSENT NAMESPACE (missing_ns) ────────────────────────────────────────────────────────────────────────────────
+ 
++(defn- makes-ns?
++  "does the source `f` make the namespace `ns`: a top-level (ns …) or (in-ns …) form names it"
++  [ctx f ns]
++  (let [t (or (c/read-source ctx f) "")]
++    (and (str/includes? t ns)
++         (boolean (some (fn [x] (let [[h n] (when (rd/coll-form? x "(") (nth x 2))]
++                                  (and (contains? #{"ns" "in-ns" "clojure.core/in-ns"} h)
++                                       (= ns (if (rd/coll-form? n "(") (second (nth n 2)) n)))))
++                        (rd/select (rd/read-forms (rd/strip-noise t)) "clj"))))))
++
++(defn- alias-only?
++  "does the source `f` name the namespace `ns` with :as-alias alone, which loads nothing"
++  [ctx f ns]
++  (let [t (or (c/read-source ctx f) "")
++        specs (fn specs [x] (if-not (rd/coll-form? x) [] (if (and (rd/coll-form? x "[") (= ns (first (nth x 2)))) [(nth x 2)] (mapcat specs (nth x 2)))))]
++    (and (str/includes? t ":as-alias")
++         (let [ss (mapcat specs (rd/select (rd/read-forms (rd/strip-noise t)) "clj"))]
++           (and (boolean (seq ss)) (every? (fn [s] (boolean (some (fn [x] (= x ":as-alias")) s))) ss))))))
++
+ (defn missing-ns
+   "missing_ns: the first namespace the file or a library it composes requires that nothing serves, as [ns requirer
+    basename]; nil when every one is served (a source on the roots, the artifact, the core's members, clojure.test,
+-   vs.wasm, clojure.core, a guarded probe's caught absence, THE SERVED STREAM)."
+-  [ctx file]
++   vs.wasm, clojure.core, a guarded probe's caught absence, THE SERVED STREAM, a file read before it that makes the
++   namespace: makes-ns?; a spec that only names an alias). `ours?`: the libraries (paths) that are not read, vs's own."
++  ([ctx file] (missing-ns ctx file (fn [_] false)))
++  ([ctx file ours?]
+   (let [walk (fn walk [f seen]
+                (if-not (= "clj" (c/file-dialect ctx f))
+                  [nil seen]
+-                 (let [g (set (rd/guarded (or (c/read-source ctx f) "") "clj"))]
++                 (let [g (delay (set (rd/guarded (or (c/read-source ctx f) "") "clj")))]
+                    (loop [nss (c/requires-of ctx f) seen seen]
+                      (if (empty? nss)
+                        [nil seen]
+@@ -318,29 +339,31 @@
+                            (let [p (c/lib-path ctx ns nil f)]
+                              (if (nil? p)
+                                (cond
+-                                 (contains? g ns) (recur (rest nss) seen)
++                                 (contains? @g ns) (recur (rest nss) seen)
+                                  (if (or (= ns "eve") (str/starts-with? ns "eve."))
+                                    (and (c/eve-internal-requirer? ctx f) (c/art-has-ns? ctx ns))
+                                    (c/art-has-ns? ctx ns)) (recur (rest nss) seen)
+                                  (c/core-serves-ns? ctx ns) (recur (rest nss) seen)
++                                 (or (alias-only? ctx f ns) (some (fn [x] (makes-ns? ctx x ns)) (cons f seen))) (recur (rest nss) seen)
+                                  :else (let [who (if (and (env ctx "VS_PROGRAM_COPY") (= f (env ctx "VS_PROGRAM_COPY")))
+                                                    (or (env ctx "VS_PROGRAM_SOURCE") f) f)]
+                                          [[ns (fs/basename who)] seen]))
+                                (cond
+                                  (c/art-has-ns? ctx ns) (recur (rest nss) seen)
+                                  (c/eve-stream-has-ns? ctx ns) (recur (rest nss) seen)
+-                                 (contains? seen p) (recur (rest nss) seen)
++                                 (or (contains? seen p) (ours? p)) (recur (rest nss) seen)
+                                  :else (let [[m seen] (walk p (conj seen p))]
+                                          (if m [m seen] (recur (rest nss) seen)))))))))))))]
+-    (first (walk file #{}))))
++    (first (walk file #{})))))
+ 
+ (defn missing-ns-row
+   "missing_ns_row: the refusal row on stderr (`X 2 0 0 Could not locate …`) and 75, or nil when nothing is missing."
+-  [ctx file]
+-  (when-let [[ns who] (missing-ns ctx file)]
++  ([ctx file] (missing-ns-row ctx file (fn [_] false)))
++  ([ctx file ours?]
++  (when-let [[ns who] (missing-ns ctx file ours?)]
+     (let [rel (c/ns-rel ns)]
+       (errln! ctx (str "X 2 0 0 Could not locate " rel ".vs, " rel ".clj, " rel ".cljc or " rel ".cljs on the library roots: no source for namespace " ns " (required by " who ")"))
+-      75)))
++      75))))
+ 
+ ;; ── THE REPL MODE ────────────────────────────────────────────────────────────────────────────────────────────────────
+ 
+--- a/src/vs/main/run.vs
++++ b/src/vs/main/run.vs
+@@ -1093,6 +1093,22 @@
+   [ctx text]
+   (eval-source text (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")))
+ 
++(defn- located
++  "`ctx` when every namespace the program `file` and its libraries require has a source or is vs's own (vs's own files are
++   not read for it), with the git libraries fetched when one had none before; else the run's end as the whole compile ends it
++   (build.vs missing-ns-row: the row, 75), {:exit :out}. Asked before the seat, the served stream and any session.
++   MEASURED before (2026-12-28): THE INCREMENTAL RUN of (ns m (:require [k.c :as c])) (println (c/u 1)) with no k/c anywhere
++   compiled and ran it, `RUN-TRIP form 3 … Attempting to call unbound fn: #'k.c/u`, exit 1; the whole compile named the file"
++  [ctx file]
++  (let [abs (fs/abs-file (:pwd ctx) file)
++        ours? (fn [p] (boolean (some (fn [d] (str/starts-with? p (str (:vsroot ctx) d))) ["/src/" "/vendor/"])))]
++    (if-not (b/missing-ns ctx abs ours?)
++      ctx
++      (let [ctx (b/table-ctx (b/git-prefetch ctx abs)) said (atom "")]
++        (if-let [x (b/missing-ns-row (assoc ctx :sink-err said) abs ours?)]
++          (not-compiled ctx ctx abs {:exit x :log @said})
++          ctx)))))
++
+ (defn run-program
+   "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`, and the clj grammar's runs) — every program
+    run of `vs`, multi-threaded on a thread a core (run-workers; EVERY RUN IS MULTI-THREADED, below). A `run` of a .vs
+@@ -1108,7 +1124,7 @@
+         cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)
+         workers (run-workers ctx)
+         ir (when (= mode :run) (or (launch-run cctx file workers args capture) (planned-run cctx file workers args capture)
+-                                    (run-incremental cctx file workers args capture)))]
++                                    (let [l (located cctx file)] (if (:exit l) l (run-incremental l file workers args capture)))))]
+     (cond
+       ir ir
+       (= mode :eval)
+--- /dev/null
++++ b/test/hosts/missing-file/driver.vs
+@@ -0,0 +1,44 @@
++(ns missing-file.driver
++  "A required file that is not there: `vs run` names it and ends 75 before it compiles anything, on a first start and after
++   the file was deleted, when its records are still kept (src/vs/main/run.vs located).
++   Run: bin/vs run test/hosts/missing-file/driver.vs
++
++   MEASURED before (2026-12-28): exit 1, \"Attempting to call unbound fn: #'k.c/u\"."
++  (:require [clojure.string :as str]
++            [vs.host :as h]
++            [vs.main.fs :as fs]))
++
++(def pwd (System/getenv "PWD"))
++(def dir (str "build/missing-file-" (System/currentTimeMillis)))
++(def bad (atom 0))
++(defn put! [f t] (fs/mkdirs (fs/dirname (str dir "/" f))) (when-not (fs/write-file (str dir "/" f) t) (throw (ex-info (str "not written: " f) {}))))
++(defn row [f ns who] (str "X 2 0 0 Could not locate " f ".vs, " f ".clj, " f ".cljc or " f ".cljs on the library roots: no source for namespace " ns " (required by " who ")"))
++(defn check! [what main exit said]
++  (let [r (h/proc-run [(str pwd "/bin/vs") "run" (str dir "/" main)] {:in :null :out :capture :err :capture})
++        ok? (and (= exit (:exit r)) (if (= exit 0) (= said (str/trim (:out r))) (and (= "" (:out r)) (str/includes? (:err r) said))))]
++    (println (str (if ok? "ok   " "FAIL ") what (if ok? "" (str ": exit " (:exit r) " " (:out r) (:err r)))))
++    (when-not ok? (swap! bad inc))))
++(def m "(ns m (:require [k.c :as c]))\n(println (c/u 1))\n")
++(def c "(ns k.c)\n(defn u [x] (inc x))\n")
++
++(put! "m.vs" m)
++(check! "a first start" "m.vs" 75 (row "k/c" "k.c" "m.vs"))
++(put! "k/c.clj" c)
++(check! "the file is there" "m.vs" 0 "2")
++(check! "a second start" "m.vs" 0 "2")
++(fs/unlink (str dir "/k/c.clj"))
++(check! "the file is deleted" "m.vs" 75 (row "k/c" "k.c" "m.vs"))
++(put! "k/c.clj" (str/replace c "(ns k.c)" "(ns k.c (:require [k.d]))"))
++(check! "a required file's" "m.vs" 75 (row "k/d" "k.d" "c.clj"))
++(put! "k/c.clj" c)
++(check! "the file is back" "m.vs" 0 "2")
++(put! "m.vs" "(ns m (:require [k.a] [k.i :as i]))\n(println (i/u 1))\n")
++(put! "k/a.clj" "(ns k.a)\n(in-ns 'k.i)\n(clojure.core/refer-clojure)\n(defn u [x] (+ x 2))\n")
++(check! "a namespace another file makes" "m.vs" 0 "3")
++(put! "m.vs" "(ns m (:require [k.z :as-alias z]))\n(println ::z/u)\n")
++(check! "an alias alone" "m.vs" 0 ":k.z/u")
++(put! "n.clj" (str/replace m "k.c" "k.e"))
++(check! "a .clj program" "n.clj" 75 (row "k/e" "k.e" "n.clj"))
++(fs/rm-rf dir)
++(println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
++(System/exit (if (= 0 @bad) 0 1))
+--- /dev/null
++++ b/test/vs/run_missing_ns_test.vs
+@@ -0,0 +1,39 @@
++(ns run-missing-ns-test
++  "A required file that is not there is named before the run compiles anything (vs.main.run run-program, located;
++   vs.main.build missing-ns), and a namespace that needs no file of its own is not called missing. The runs themselves:
++   test/hosts/missing-file/driver.vs.
++   MEASURED before (2026-12-28): `vs run` of (ns m (:require [k.c :as c])) (println (c/u 1)), k/c nowhere, exited 1,
++   \"Attempting to call unbound fn: #'k.c/u\"."
++  (:require [clojure.string :as str]
++            [clojure.test :refer [deftest is]]
++            [vs.main.build :as b]
++            [vs.main.compose :as c]
++            [vs.main.fs :as fs]))
++
++(def runs (atom 0))
++(defn- missing
++  "what is missing of m.vs, or of the file named :main, over the files {path text}"
++  [files]
++  (let [dir (str "/build/run-missing-ns-test-" (swap! runs inc))]
++  (fs/rm-rf dir)
++  (doseq [[f t] files :when (string? f)] (fs/mkdirs (fs/dirname (str dir "/" f))) (fs/write-file (str dir "/" f) t))
++  (let [ctx (c/context "" "/" {"VS_SOURCE_DIR" dir})
++        r (b/missing-ns ctx (str dir "/" (get files :main "m.vs")) (fn [p] (str/starts-with? p "/src/")))]
++    (fs/rm-rf dir)
++    r)))
++(def m "(ns m (:require [k.c :as c]))\n(println (c/u 1))\n")
++
++(deftest a-missing-file-is-named
++  (is (= ["k.c" "m.vs"] (missing {"m.vs" m})) "the program's own")
++  (is (nil? (missing {"m.vs" m "k/c.clj" "(ns k.c)\n(defn u [x] x)\n"})) "it is there")
++  (is (= ["k.c" "m.clj"] (missing {:main "m.clj" "m.clj" m})) "a .clj program")
++  (is (= ["k.d" "c.clj"] (missing {"m.vs" m "k/c.clj" "(ns k.c (:require [k.d]))\n(defn u [x] x)\n"})) "a required file's")
++  (is (= ["k.c" "m.vs"] (missing {"m.vs" "(ns m)\n(require '[k.c :as c])\n"})) "a require form's"))
++
++(deftest a-namespace-without-a-file-is-not-missing
++  (is (nil? (missing {"m.vs" "(ns m (:require [k.a] [k.c :as c]))\n(c/u 1)\n" "k/a.clj" "(ns k.a)\n(in-ns 'k.c)\n(clojure.core/defn u [x] x)\n"})) "in-ns")
++  (is (nil? (missing {"m.vs" "(ns m (:require [k.a] [k.c :as c]))\n(c/u 1)\n" "k/a.clj" "(ns k.a)\n(ns ^{:doc \"made here\"} k.c)\n(defn u [x] x)\n"})) "a second ns form")
++  (is (= ["k.c" "m.vs"] (missing {"m.vs" "(ns m (:require [k.a] [k.c :as c]))\n(c/u 1)\n" "k/a.clj" "(ns k.a)\n;; (in-ns 'k.c)\n(def s \"(in-ns 'k.c)\")\n"})) "only spoken of")
++  (is (nil? (missing {"m.vs" "(ns m)\n(try (require 'k.c) (catch Exception e nil))\n"})) "asked for in a try")
++  (is (nil? (missing {"m.vs" "(ns m (:require [k.c :as-alias c]))\n(println ::c/u)\n"})) "an alias alone loads nothing")
++  (is (= ["k.c" "m.vs"] (missing {"m.vs" "(ns m (:require [k.d :as-alias d] [k.c :as c]))\n"})) "beside one that loads"))

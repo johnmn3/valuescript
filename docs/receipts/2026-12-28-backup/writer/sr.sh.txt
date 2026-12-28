@@ -1,0 +1,4 @@
+# sr.sh [sampler]: session-records! on job0 alone by VS
+cd /dev/shm/rx/wv/hv; for x in rec units made empty told harvest.rows; do rm -rf "/dev/shm/rx/wv/hv/job0/$x"; done
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; s=$(date +%s%3N); echo "load $(cut -c1-15 /proc/loadavg)"
+env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs VS_RECORDS_TRACE=$TRC LD_PRELOAD=$1 HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout 1200 $B/after/bin/vs run sr.vs job0/job 2>&1 | cut -c1-200 | grep -v " list \| units of "; echo "SR-END $(( $(date +%s%3N)-s )) ms start $s"; cut -c1-200 /dev/shm/rx/wv/hv/job0/told; echo; ls /dev/shm/rx/wv/hv/job0/rec | wc -l

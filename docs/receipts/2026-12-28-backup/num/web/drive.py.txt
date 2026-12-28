@@ -1,0 +1,87 @@
+# base/http and base/http_server with the marker (D) and with the switch (C) on one pair: same program, same requests, raw bytes compared
+import os,sys,re,subprocess,socket,threading,time,hashlib,json
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+W='/tmp/claude-0/s/034846819771/scratchpad/num/web/'; N=W+'../'; V='/home/user/valuescript/'
+SERVE=V+'src/term/hosts/node/vs-serve-node.mjs'
+def comp(form,name):
+    out=W+'%s.%s.wasm'%(name,form)
+    if os.path.exists(out): return out
+    e=dict(os.environ,VS_CLJ_ROOTS=os.path.realpath(N+form+'/src'),VS_SOURCEMAP='0',VS_CLI_COMPILE='windowed',VS_CORE='vs',VALUESCRIPT_PATH='/home/user/k6img/pp/link/byform.wasm')
+    t=time.time(); r=subprocess.run([V+'bin/vs','compile',W+name+'.vs','-o',out],cwd=V,env=e,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,timeout=400)
+    print('compile',form,name,'rc',r.returncode,round(time.time()-t),'s',flush=True)
+    if r.returncode or not os.path.exists(out): print(r.stdout.decode('utf8','replace')[-900:]); sys.exit(1)
+    return out
+def raw(port,b,wait=60):
+    s=socket.create_connection(('127.0.0.1',port),timeout=wait); s.sendall(b); got=b''
+    while True:
+        d=s.recv(1<<16)
+        if not d: break
+        got+=d
+    s.close(); return got
+def norm(b): return re.sub(rb'(?im)^date:.*\r\n',b'',b)
+def server(form):
+    p=subprocess.Popen(['node','--no-warnings',SERVE,comp(form,'srv')],stdout=subprocess.PIPE,stderr=subprocess.PIPE,stdin=subprocess.PIPE)
+    err=[]; port=None
+    for l in p.stderr:
+        err.append(l); m=re.search(rb'listening on http://127\.0\.0\.1:(\d+)',l)
+        if m: port=int(m.group(1)); break
+    if not port: print(b''.join(err)[-900:]); sys.exit(1)
+    threading.Thread(target=lambda:[err.append(l) for l in p.stderr],daemon=True).start()
+    q=lambda m,path,h='',body=b'':('%s %s HTTP/1.1\r\nHost: x\r\nConnection: close\r\n%s'%(m,path,h)).encode()+(b'Content-Length: %d\r\n'%len(body) if body else b'')+b'\r\n'+body
+    mb='héllo €𝄞'.encode(); big=('x€'*60000).encode()
+    ch=b''.join(b'%x\r\n'%len(c)+c+b'\r\n' for c in (mb[:2],mb[2:9],mb[9:]))+b'0\r\n\r\n'     # a chunk ends inside é and inside €
+    chq=lambda path:('POST %s HTTP/1.1\r\nHost: x\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n'%path).encode()+ch
+    R=[('count-get',q('GET','/count?a=%C3%A9&b=2','X-A: one\r\n')),('count-mb',q('POST','/count','X-A: b\r\n',mb)),('count-chunked',chq('/count')),('count-big',q('POST','/count','',big)),
+       ('count-bytes',q('POST','/count','',bytes(range(256)))),('echo-mb',q('POST','/e','X-A: two\r\n',mb)),('echo-chunked',chq('/e')),('echo-big',q('POST','/e','',big)),
+       ('echo-bytes',q('PUT','/e','',bytes(range(256)))),('big',q('GET','/big')),('none',q('GET','/none')),('throw',q('GET','/throw')),('nomap',q('GET','/nomap'))]
+    A={k:norm(raw(port,b)) for k,b in R}; p.kill(); return A,mb,big
+class H(BaseHTTPRequestHandler):
+    protocol_version='HTTP/1.1'
+    def log_message(s,*a): pass
+    def send(s,code,b,h={}):
+        s.send_response(code); s.send_header('Content-Length',str(len(b))); s.send_header('X-A','val');
+        for k,v in h.items(): s.send_header(k,v)
+        s.end_headers(); s.wfile.write(b)
+    def do_GET(s):
+        if s.path=='/chunked':
+            b='aé€𝄞'.encode()*3; s.send_response(200); s.send_header('Transfer-Encoding','chunked'); s.end_headers()
+            for i in range(0,len(b),2): c=b[i:i+2]; s.wfile.write(b'%x\r\n'%len(c)+c+b'\r\n')
+            s.wfile.write(b'0\r\n\r\n')
+        elif s.path=='/plain': s.send(200,'fix é'.encode())
+        elif s.path=='/big': s.send(200,('aé€𝄞'*100000).encode())
+        elif s.path=='/bytes': s.send(200,bytes(range(256)))
+        elif s.path=='/seen': s.seen(b'')
+        else: s.send(404,b'no')
+    def do_POST(s): s.seen(s.rfile.read(int(s.headers.get('Content-Length') or 0)))
+    def seen(s,b): s.server.seen.append([s.command,s.path,s.headers.get('Content-Length'),s.headers.get('Content-Type'),s.headers.get('x-q'),s.headers.get('x-n'),len(b),hashlib.sha256(b).hexdigest()]); s.send(200,b)
+def client(form):
+    w=comp(form,'cli'); f=ThreadingHTTPServer(('127.0.0.1',0),H); f.seen=[]; threading.Thread(target=f.serve_forever,daemon=True).start()
+    r=socket.socket(); r.bind(('127.0.0.1',0)); rp=r.getsockname()[1]; r.close()
+    p=subprocess.run(['node','--no-warnings',SERVE,'--env','FIXTURE_PORT=%d'%f.server_port,'--env','REFUSED_PORT=%d'%rp,w],stdout=subprocess.PIPE,stderr=subprocess.PIPE,stdin=subprocess.DEVNULL,timeout=120)
+    f.shutdown(); o=p.stdout.decode()
+    if 'cli done' not in o: print('client',form,'did not end:',o[-500:],p.stderr.decode()[-600:])
+    return o,f.seen
+bad=0
+def ck(n,ok,x=''):
+    global bad; bad+=not ok; print(('ok   ' if ok else 'FAIL ')+n,'' if ok else repr(x)[:300],flush=True)
+S={f:server(f) for f in 'DC'}; mb,big=S['C'][1:]
+for f in 'DC':
+    a=S[f][0]; bd=lambda k:a[k].split(b'\r\n\r\n',1)[1]
+    def body(k):
+        h,b=a[k].split(b'\r\n\r\n',1)
+        if b'chunked' in h.lower():
+            o=b''
+            while b:
+                n,b=b.split(b'\r\n',1); n=int(n,16); o+=b[:n]; b=b[n+2:]
+            return o
+        return b
+    st=lambda k:int(a[k].split(b' ')[1])
+    ck(f+' multi-byte body back',body('echo-mb')==mb and st('echo-mb')==201,a['echo-mb']); ck(f+' header there and back',b'x-back: two' in a['echo-mb'].lower(),a['echo-mb'])
+    ck(f+' chunked body back',body('echo-chunked')==mb,a['echo-chunked']); ck(f+' 240 kB body back',body('echo-big')==big,a['echo-big'][:200]); ck(f+' bytes 0-255 back',body('echo-bytes')==bytes(range(256)),a['echo-bytes'][:300])
+    ck(f+' 1 MB answer',body('big')==('aé€𝄞'*100000).encode(),a['big'][:200]); ck(f+' 204',st('none')==204,a['none']); ck(f+' a throw is a 500 with its text',st('throw')==500 and body('throw')=='handler threw: kaputt é'.encode(),a['throw']); ck(f+' no map is a 500',st('nomap')==500,a['nomap'])
+    for k in ('count-get','count-mb','count-chunked','count-big','count-bytes'): print('    ',f,k,body(k).decode()[:160])
+for k in S['D'][0]: ck('same bytes '+k,S['D'][0][k]==S['C'][0][k],(S['D'][0][k][:150],S['C'][0][k][:150]))
+K={f:client(f) for f in 'DC'}; print(K['C'][0]); [print('    seen',x) for x in K['C'][1]]
+ck('client prints the same',K['D'][0]==K['C'][0] and 'cli done' in K['C'][0],K['D'][0]); ck('the server saw the same requests',K['D'][1]==K['C'][1] and len(K['C'][1])==4,K['D'][1])
+ck('client sent content-length in bytes',[x[2] for x in K['C'][1][1:]]==[str(len('héllo €𝄞'.encode())),'2','240000'],K['C'][1])
+print('WEB: %s'%('all equal, all as expected' if not bad else '%d FAILED'%bad))

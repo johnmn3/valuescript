@@ -1,0 +1,5 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3/w3/mini
+WT="wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir $PWD::/ p/drv.wasm"
+$WT fns p/boot.vs .work/su/f 443 2 --keystream --spans .work/su/spans; echo rc $?
+$WT fns p/boot.vs .work/su/f 454 1 --keystream --spans .work/su/spans; echo rc $?
+ls -la .work/su

@@ -1,0 +1,6 @@
+# pgo.sh <src variant> <out> : hot files instrumented, one run on in12, rebuilt with the profile
+cd /dev/shm/g2x/ses; A=/tmp/claude-0/s/034846819771/scratchpad/bench/after; K=$A/src/vs/kernel/wasm/valuescript-dev.wasm; R=/tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs
+case $3 in
+1) rm -rf $2; mkdir $2; cp $1/*.c $2/; XF="-fprofile-generate -fprofile-update=single" bash cc.sh hot $2; ls $PWD/$2/h*.o > g.rsp; ls $PWD/co/*.o >> g.rsp; gcc -shared -s -Wl,-z,muldefs -Wl,--gc-sections -o gen.so @g.rsp -lm -lgcov; rm -f $2/*.o; rm -rf home; MIN=4000 SO=$PWD/gen.so bash rep.sh $2-gen $K $PWD/${4:-in12}; rm -f gen.so; ls $2/*.gcda | wc -l;;
+2) XF="-fprofile-use -fprofile-correction -Wno-missing-profile" bash cc.sh hot $2; bash cc.sh link $2; rm -f $2/*.o; rm -rf home; MIN=4000 SO=$PWD/$2.so bash rep.sh $2-12 $K $PWD/in12; cmp $R/d12b/all $R/$2-12/all && echo all files equal;;
+esac

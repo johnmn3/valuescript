@@ -1,0 +1,35 @@
+# mk.sh <tag> <dir> <file>…: compile the files (relative to dir, in load order, the main one last) in a session as `vs run` does -> /dev/shm/rr-<tag>/{s,c,c.man}. OWN=1: VS's own core, no library stream
+source /home/user/k6logs/env; H=/tmp/claude-0/s/034846819771/scratchpad/la/s3/rr; T=/dev/shm/rr-$1; D=$2; shift 2; mkdir -p $T/s; find $T -type f -delete
+I=/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm; ST=/root/.cache/vs-hosts/eve-stream/jp-60531deebaf4c5fff1187f90; [ -n "$OWN" ] && ST=- || cp $ST/eve.vsrb $T/s/
+python3 -I - $H $T $D "$ST" "$@" <<'X'
+import sys
+H,T,D,ST,*F=sys.argv[1:]
+def first(s):   # the first form's text
+    i=s.index('(ns'); d=0; j=i; q=False
+    while True:
+        ch=s[j]
+        if q:
+            if ch=='\\': j+=1
+            elif ch=='"': q=False
+        elif ch=='\\': j+=1
+        elif ch=='"': q=True
+        elif ch==';': j=s.index('\n',j)
+        elif ch in '([{': d+=1
+        elif ch in ')]}':
+            d-=1
+            if d==0: return s[i:j+1]
+        j+=1
+q=[] if ST=='-' else [('inst','eve.vsrb')]
+for f in F:
+    s=open(D+'/'+f,encoding='latin1').read()
+    if ST!='-':   # the default core: the clause the front writes into the ns form (compose.vs core-surface-text)
+        import re
+        ns=first(s); own=set(re.findall(r'\(def[a-z]*-?\s+(?:\^\S+\s+)*([^\s()\[\]{}]+)',s)); ex=re.search(r':exclude\s*\[([^\]]*)\]',ns)
+        own|=set(ex.group(1).split() if ex else ()); on=[x for x in open(H+'/surface').read().split() if x not in own]
+        s=s.replace(ns,ns[:-1]+' #_:vs/default-core (:require [cohost.core :refer ['+' '.join(on)+']]))',1)
+    n=f.replace('/','%'); open(T+'/s/'+n,'w',encoding='latin1').write(s); q+=[('eval',first(s)),('load',n)]
+q+=[('emit',''),('dump','')]
+open(T+'/in','w',encoding='latin1').write(''.join(f'{o} {i} {len(t)}\n{t}' for i,(o,t) in enumerate(q)))
+X
+$([ -z "$RAWSHARE" ] && echo env PRIO=${PRIO:-4} /home/user/k6logs/share) timeout 600 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir $T/s::/ $I session lazy macros library $(basename ${@: -1}) < $T/in > $T/rows 2> $T/err; echo "session rc $?"; grep -a '^E \|^X ' $T/rows | cut -c1-200 | head
+python3 -I $H/man.py $T/s $T/rows $ST $T/c

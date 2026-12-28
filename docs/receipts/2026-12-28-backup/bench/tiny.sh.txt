@@ -1,0 +1,5 @@
+#!/bin/bash
+# tiny.sh <tree> <label>: a two-line program's first launch, installed HOME, empty program cache, no VS_* switch; ended after 900 s
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; T=$1; O=$B/runs/$2; [ -e $O ] && { echo exists; exit 1; }; mkdir -p $O; cp -a $B/home-installed $O/home; cp $B/tiny/tiny.vs $O/
+exec > >(tee $O/log) 2>&1; echo "label $2, started $(TZ=America/New_York date '+%-I:%M:%S %p ET'), tree $(git -C $T log -1 --format=%H), load $(cut -d' ' -f1-3 /proc/loadavg)"; echo "command: env -i HOME PATH HTTPS_PROXY SSL_CERT_FILE $T/bin/vs run tiny.vs"
+cd $O; for i in 1 2; do s=$(date +%s%N); timeout 900 env -i HOME=$O/home PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt $T/bin/vs run tiny.vs > out$i 2> err$i < /dev/null; r=$?; echo "launch $i: exit $r after $(( ($(date +%s%N)-s)/1000000 )) ms, printed: $(head -c 200 out$i)"; [ $r = 0 ] || break; done; tail -5 err1 | cut -c1-300

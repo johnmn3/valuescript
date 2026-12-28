@@ -1,0 +1,236 @@
+import shutil,os
+shutil.rmtree("/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/b"); shutil.copytree("/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/a","/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/b")
+W='/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/'
+def ed(f,rs):
+    s=open(W+'a/'+f,encoding='utf-8',errors='surrogateescape').read()
+    for o,n in rs:
+        assert s.count(o)==1,(f,s.count(o),o[:90]); s=s.replace(o,n)
+    open(W+'b/'+f,'w',encoding='utf-8',errors='surrogateescape').write(s)
+M='src/vs/main/'
+ed(M+'fs.vs',[('''  [p]
+  (let [parts (reduce (fn [acc part]''','''  [p]
+  (if (plain-path? p)
+    p
+  (let [parts (reduce (fn [acc part]'''),
+('''                      [] (str/split p #"/"))]
+    (str "/" (str/join "/" parts))))''','''                      [] (str/split p #"/"))]
+    (str "/" (str/join "/" parts)))))'''),
+('''(defn normalize
+''','''(defn- plain-path?
+  "Is `p` an absolute path `normalize` answers as it is: no empty, `.` or `..` component, no slash at its end. Asked first,
+   since nearly every path is one and the front asks for the same roots' paths at every file it looks for."
+  [p]
+  (let [n (.-length p)]
+    (and (> n 1) (= 47 (.charCodeAt p 0))
+         (let [e (.charCodeAt p (dec n))] (not (or (= e 47) (= e 46))))
+         (neg? (.indexOf p "//")) (neg? (.indexOf p "/./")) (neg? (.indexOf p "/../")))))
+
+(defn normalize
+''')])
+ed(M+'read.vs',[('''(defn top-level-requires
+''','''(defn quotes-requires?
+  "Can `src` hold a form top-level-requires reads: `(require` or `(use`, clojure.core/ before it or not. The words are asked
+   for first: they are found in the text as it lies, and most files hold none of them."
+  [src]
+  (boolean (some (fn [w] (str/includes? src w)) ["(require" "(use" "(clojure.core/require" "(clojure.core/use"])))
+
+(defn top-level-requires
+'''),
+('''  [src]
+  (let [s (str/join (map (fn [l] (str l " ")) (code-lines src)))
+        n (.-length s)]''','''  [src]
+  (let [s (if (quotes-requires? src) (str/join (map (fn [l] (str l " ")) (code-lines src))) "")
+        n (.-length s)]''')])
+ed(M+'compose.vs',[
+('''(defn disk-lines
+  "The lines''','''(defn- kept-lines
+  "disk-lines' answer under the scan's name `kind`, `key` what the scanned text depends on beside the file."
+  [ctx kind key file f]
+  (let [p (fs/absolute (:pwd ctx) file)
+        home (scan-home ctx)
+        sig (when (and home (not= "0" (env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
+        d (str home "/" kind)
+        cf (str d "/" (str/replace p "/" "%"))
+        head (str kind " " sig key)
+        t (when sig (fs/read-text cf))
+        i (if t (.indexOf t "\\n") -1)]
+    (if (and (pos? i) (= (.slice t 0 i) head))
+      (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\\n")))
+      (let [r (vec (f))]
+        (when sig
+          (fs/mkdirs d)
+          (let [tmp (str cf ".tmp")]
+            (when (fs/write-file tmp (str head "\\n" (str/join "\\n" r))) (fs/rename tmp cf))))
+        r))))
+
+(defn own-lines
+  "disk-lines for a scan `(f)` of the file's OWN text (own-text), which neither the core's surface nor the front has a part
+   in: another front or core reads what was kept."
+  [ctx kind file f]
+  (kept-lines ctx kind "" file f))
+
+(defn disk-lines
+  "The lines'''),
+('''  [ctx kind file f]
+  (let [p (fs/absolute (:pwd ctx) file)
+        home (scan-home ctx)
+        sig (when (and home (not= "0" (env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
+        d (str home "/" kind)
+        cf (str d "/" (str/replace p "/" "%"))
+        head (str kind " " sig (read-key ctx file))
+        t (when sig (fs/read-text cf))
+        i (if t (.indexOf t "\\n") -1)]
+    (if (and (pos? i) (= (.slice t 0 i) head))
+      (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\\n")))
+      (let [r (vec (f))]
+        (when sig
+          (fs/mkdirs d)
+          (let [tmp (str cf ".tmp")]
+            (when (fs/write-file tmp (str head "\\n" (str/join "\\n" r))) (fs/rename tmp cf))))
+        r))))
+''','''  [ctx kind file f]
+  (kept-lines ctx kind (read-key ctx file) file f))
+'''),
+('''(declare core-surface-text core-surface-key core-surface? lang-ns-src?)
+''','''(declare core-surface-text core-surface-key core-surface? surface-requires lang-ns-src?)
+
+(defn own-text
+  "The bytes of the file at `p` as they lie on disk, or nil: what a scan of a source reads. read-source's text holds the
+   default core's refer clause besides, 518 names in every library's file, of which a scan's answer takes two constants
+   (surface-requires, surface-refers?)."
+  [ctx p]
+  (let [f (path ctx p)
+        rd (fn [] (fs/read-text f))]
+    (if-let [sig (fs/stat-sig f)] (memo ctx [:own-text f sig] rd) (rd))))
+'''),
+('''        rd (fn [] (when-let [t (fs/read-text f)] (core-surface-text ctx p t)))]''','''        rd (fn [] (when-let [t (own-text ctx p)] (core-surface-text ctx p t)))]'''),
+('''                (let [src (or (read-source ctx file) "")
+                      py (rd/requires src dl)''','''                (let [src (or (own-text ctx file) "")
+                      py (surface-requires ctx file src (fn [] (rd/requires src dl)))'''),
+('''                                    (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src))''','''                                    (when (and (str/includes? src "(:require-wit")
+                                               (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))'''),
+('''(defn core-surface-text
+''','''(defn- surface-of-text
+  "What core-surface-text writes into the text `t` of `p` -> {:span :names :lang :report}, or nil when it leaves `t` as it is."
+  [ctx p t]
+  (when-not (or (str/includes? t core-surface-marker) (not (core-surface? ctx p))
+                ;; a LANGUAGE namespace ({:vs/lang true}) keeps the language's core: `make-array`, `aget`, `byte` and the rest are
+                ;; the language's there (main's ruling, d2135ad42a3). MEASURED before (the 12-10 collation, a surface that ignored
+                ;; the marker): vs.toolchain.records' `pct` called cohost.core/make-array with one argument, RUN-TRIP form 6236
+                (lang-ns-src? t))
+    (let [{:keys [own only span]} (surface-of ctx p t)
+          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))]
+      {:span span :keep? keep?
+       :lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] [n ns])
+       ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
+       :report (= (path ctx p) (:report-of ctx))})))
+
+(defn surface-requires
+  "The requires of the text read-source answers for `p`: `(own)`, those of its own text `t` (vs.main.read/requires), then what
+   the surface's clause requires. A text with no ns form is read as the clause's own (ns user …), nothing before it."
+  [ctx p t own]
+  (if-let [s (surface-of-text ctx p t)]
+    (rd/distinct-strings (concat (when (:span s) (own)) ["cohost.core"] (map second (:lang s)) (when (:report s) ["vs.cohost.report"])))
+    (own)))
+
+(defn surface-refers?
+  "Does the surface refer one of `words` into the file `p`."
+  [ctx p words]
+  (boolean (when-let [s (surface-of-text ctx p (or (own-text ctx p) ""))]
+             (let [names (set (core-surface-names ctx))]
+               (some (fn [w] (and (contains? names w) ((:keep? s) w))) words)))))
+
+(defn core-surface-text
+'''),
+('''  (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p))
+          ;; a LANGUAGE namespace ({:vs/lang true}) keeps the language's core: `make-array`, `aget`, `byte` and the rest are
+          ;; the language's there (main's ruling, d2135ad42a3). MEASURED before (the 12-10 collation, a surface that ignored
+          ;; the marker): vs.toolchain.records' `pct` called cohost.core/make-array with one argument, RUN-TRIP form 6236
+          (lang-ns-src? t))
+    t
+    (let [{:keys [own only span]} (surface-of ctx p t)
+          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))
+          names (filter keep? (core-surface-names ctx))
+          lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] (str " [" ns " :refer [" n "]]"))
+          ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
+          refer (str "[cohost.core :refer [" (str/join " " names) "]]" (str/join "" lang) (when (= (path ctx p) (:report-of ctx)) " [vs.cohost.report]"))]
+      (if-let [[_ end] span]''','''  (if-let [{:keys [span keep? lang report]} (surface-of-text ctx p t)]
+    (let [names (filter keep? (core-surface-names ctx))
+          refer (str "[cohost.core :refer [" (str/join " " names) "]]"
+                     (str/join "" (map (fn [[n ns]] (str " [" ns " :refer [" n "]]")) lang)) (when report " [vs.cohost.report]"))]
+      (if-let [[_ end] span]'''),
+('''          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))))''','''          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))
+    t))'''),
+('''                                 (disk-lines ctx kind f
+                                             (fn [] (let [ls (rd/code-lines (or (read-source ctx f) ""))]''','''                                 (own-lines ctx kind f
+                                             (fn [] (let [t (or (own-text ctx f) "")
+                                                          ;; the word first: a file without `js/` spells no alias
+                                                          ls (if (str/includes? t "js/") (rd/code-lines t) [])]'''),
+('''                                 (disk-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
+                                             (fn [] (let [ls (rd/code-lines (or (read-source ctx f) ""))]''','''                                 (own-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
+                                             (fn [] (let [t (or (own-text ctx f) "")
+                                                          ls (if (some (fn [ns] (str/includes? t (str ns "/"))) default-modules) (rd/code-lines t) [])]'''),
+])
+J=[('''  "The bytes of the file `p` (\\"\\" when it cannot be read), kept''','''  "The own bytes of the file `p` (compose.vs own-text; \\"\\" when it cannot be read), kept'''),
+('''(fn [] (or (c/read-source ctx p) ""))))''','''(fn [] (or (c/own-text ctx p) ""))))'''),
+('''(rd/scan (map (fn [f] (text ctx f)) cf))''','''(rd/scan (map (fn [f] (or (c/read-source ctx f) "")) cf))'''),
+('''(def ^:private scan-version "java-scan-v1")''','''(def ^:private scan-version "java-scan-v2")'''),
+('''        head (str scan-version " " sig (c/read-key ctx file))
+''','''        head (str scan-version " " sig)
+'''),
+('''  "java-scan's findings of `file`, from THE SCAN CACHE when the file is unchanged."
+  [ctx file]''','''  "java-scan's findings of `file` as the compile reads it: those of its own text (own-scan), then `K` for the interop words
+   the default core's surface refers into it (java-roots asks only whether there is one)."
+  [ctx file]
+  (let [r (own-scan ctx file)]
+    (if (c/surface-refers? ctx file interop-words) (conj r "K surface") r)))'''),
+('''(defn scan-lines
+''','''(defn- own-scan
+  "java-scan's findings of `file`'s own text, from THE SCAN CACHE when the file is unchanged."
+  [ctx file]
+@@
+(defn scan-lines
+'''),
+('''(java-scan (or (c/read-source ctx file) ""))''','''(java-scan (or (c/own-text ctx file) ""))'''),
+('''(defn made-classes "the classes a source text makes by a literal (make-re), in its order" [t]
+  (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2))))''','''(defn made-classes
+  "the classes a source text makes by a literal (make-re), in its order. make-re's words are asked for first: a library's file
+   rarely holds one"
+  [t]
+  (if (some (fn [w] (str/includes? t w)) ["new-object" "construct" "throwable" "throw!" ":vs-type"])
+    (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2)))
+    []))'''),
+]
+s=open(W+'a/'+M+'java.vs',encoding='utf-8',errors='surrogateescape').read()
+i=s.index('  (let [p (fs/absolute (:pwd ctx) file)\n        d (c/scan-home ctx)'); e=s.index('(defn java-roots'); body=s[i:e]
+ed(M+'java.vs',J)
+s=open(W+'b/'+M+'java.vs',encoding='utf-8',errors='surrogateescape').read()
+i=s.index('  (let [p (fs/absolute (:pwd ctx) file)\n        d (c/scan-home ctx)'); e=s.index('(defn java-roots'); body=s[i:e]
+s=s[:i].rstrip('\n')+'\n\n'+s[e:]; s=s.replace('@@\n',body.rstrip('\n')+'\n\n')
+n=s.count('(c/disk-lines ctx'); s=s.replace('(c/disk-lines ctx','(c/own-lines ctx'); print('java own-lines',n)
+open(W+'b/'+M+'java.vs','w',encoding='utf-8',errors='surrogateescape').write(s)
+re1='''(some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))'''
+s=open(W+'a/'+M+'build.vs',encoding='utf-8',errors='surrogateescape').read()
+assert s.count(re1)==2; s=s.replace(re1,'(some (fn [f] (defmacro-line? (c/own-text ctx f))) (cons file rest))')
+assert s.count('''                  re #"(^|[^\\"])\\(defmacro([ \\t\\n\\r\\f\\v]|$)"\n                  defm?''')==1
+s=s.replace('''                  re #"(^|[^\\"])\\(defmacro([ \\t\\n\\r\\f\\v]|$)"\n                  defm?''','''                  defm?''')
+assert s.count('''              re #"(^|[^\\"])\\(defmacro([ \\t\\n\\r\\f\\v]|$)"\n              macro?''')==1
+s=s.replace('''              re #"(^|[^\\"])\\(defmacro([ \\t\\n\\r\\f\\v]|$)"\n              macro?''','''              macro?''')
+o='''  (let [re #"(^|[^\\"])\\(defmacro([ \\t\\n\\r\\f\\v]|$)"
+        has (fn [f] (let [t (c/read-source ctx f)]
+                      (boolean (and t (some (fn [l] (re-find re l)) (lines-of t)) (macro-live? t (c/read-dialect ctx f))))))]'''
+assert s.count(o)==1
+s=s.replace(o,'''  (let [has (fn [f] (boolean (and (defmacro-line? (c/own-text ctx f)) (macro-live? (c/read-source ctx f) (c/read-dialect ctx f)))))]''')
+s=s.replace('(defn macro-source?\n','''(defn defmacro-line?
+  "Does a line of the text `t` spell `(defmacro`, at its head or after anything but a quote. The word is asked for first."
+  [t]
+  (boolean (and t (str/includes? t "(defmacro")
+                (some (fn [l] (re-find #"(^|[^\\"])\\(defmacro([ \\t\\n\\r\\f\\v]|$)" l)) (lines-of t)))))
+
+(defn macro-source?
+''')
+o='''io)/resource\\s+\\"([^\\"\\\\]+)\\"" (or (c/read-source ctx l) ""))))'''
+assert s.count(o)==1; s=s.replace(o,o.replace('c/read-source','c/own-text'))
+o='''(some (fn [l] (str/includes? l "clojure.test")) (lines-of (c/read-source ctx file)))'''
+assert s.count(o)==1; s=s.replace(o,'(str/includes? (or (c/own-text ctx file) "") "clojure.test")')
+open(W+'b/'+M+'build.vs','w',encoding='utf-8',errors='surrogateescape').write(s)

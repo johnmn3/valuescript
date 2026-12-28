@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3; cat files.all files.five > /dev/shm/rx/t/fl; : > asks.log
+for k in 1 36 71 106 141; do A=(); while read -r f; do A+=("$f" /dev/shm/rx/t/ask); done < <(sed -n "$k,$((k+34))p" /dev/shm/rx/t/fl)
+ASKS=1 VSA=$PWD/all/next/src/vs/ LIM=400 bash jv/run.sh jv/mk3.clj "${A[@]}" 2>&1 | grep --line-buffered 'ASKS\|bundles\|xcep\|heap' | cut -c1-300 >> asks.log; done
+rm -rf /dev/shm/rx/t/ask /dev/shm/rx/t/ask.in; echo ASKS-END >> asks.log

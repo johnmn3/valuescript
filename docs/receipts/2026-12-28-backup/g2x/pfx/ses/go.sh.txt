@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/ses
+for x in ${X:-old new}; do echo "=== $x"; MIN=3400 bash sess.sh $x $x.in exec lazy; rm -rf out/$x/w; done

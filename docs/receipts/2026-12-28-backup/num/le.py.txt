@@ -1,0 +1,20 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+import re
+p='src/vs/term/lineedit.vs'; t=open(p).read()
+def R(o,n,c):
+    global t; assert t.count(o)==c,(o,t.count(o)); t=t.replace(o,n)
+R('(byte 27)','(bytes 27)',1); R('(bytes (byte 0xEF) (byte 0xBF) (byte 0xBD))','(bytes 0xEF 0xBF 0xBD)',1); R('(byte 7)','(bytes 7)',1)
+R('(count s)','(byte-count s)',t.count('(count s)')); R('(count text)','(byte-count text)',1); R('(count pat)','(byte-count pat)',1)
+R('(count p)','(byte-count p)',1); R('(let [n (count cp) b0','(let [n (byte-count cp) b0',1); R('(subs ','(byte-subs ',t.count('(subs '))
+R('(if (< (count a) (count b)) (count a) (count b))','(if (< (byte-count a) (byte-count b)) (byte-count a) (byte-count b))',1)
+R('(> (count lcp) (count prefix))','(> (byte-count lcp) (byte-count prefix))',1)
+open(p,'w').write(t)
+p='src/vs/repl/eval.vs'; t=open(p).read()
+R('''  (let [n (count nm)]
+    (loop [i (dec n)]''','''  (let [n (byte-count nm)]
+    (loop [i (dec n)]''',1)
+R('[(subs nm 0 i) (subs nm (inc i))]','[(byte-subs nm 0 i) (byte-subs nm (inc i))]',1)
+R('(let [i (loop [j (dec (count nm))]','(let [i (loop [j (dec (byte-count nm))]',1)
+R('(if (and (> i 0) (< i (dec (count nm)))) (subs nm (inc i)) nm)','(if (and (> i 0) (< i (dec (byte-count nm)))) (byte-subs nm (inc i)) nm)',1)
+R('b (.charCodeAt nsp (if (nil? i) 0 (inc i)))]','b (.charCodeAt (if (nil? i) nsp (subs nsp (inc i))) 0)]',1)
+open(p,'w').write(t)

@@ -1,0 +1,5 @@
+from mk import *
+out({'vec':r(f,(':files (vec ls) :reqs (:reqs',':files ls :reqs (:reqs')),'seqovf':r(f,(':ovf (seq ovf)',':ovf ovf')),'prstr':r(f,('"/job") (pr-str','"/job") (str')),
+'key':r(f,(':insts (:insts reqs) :key key',':insts (:insts reqs) :key "k"')),'lay':r(f,('(pr-str {:w w :lay lay :files (vec ls)','(pr-str {:w w :lay "l" :files (vec ls)')),'lim':r(f,(':ovf (seq ovf) :lim lim',':ovf (seq ovf) :lim nil')),
+'reqs':r(f,(':reqs (:reqs reqs) :mapping (:mapping reqs) :insts (:insts reqs) :key',':reqs reqs :key')),'end':r(f,(':end {:exit (:exit end) :signal (:signal end)}}',':end nil}')),'theirs':r(f,(':theirs theirs :end',':theirs nil :end')),
+'err':r(f,('(fs-write-file (str w "/err") (:err end))\n','')),'late':r(f,('(session-records! (job! w0 ls r1 end theirs))','nil'))},'v2.vs')

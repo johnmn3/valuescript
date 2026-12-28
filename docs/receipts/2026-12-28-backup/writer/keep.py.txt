@@ -1,0 +1,21 @@
+# keep.py <dir> <hv dir>: hard links to every file of <hv dir>/rd/work* as it appears, until <dir>/stop; harvest.rows is the writer's own
+import os,sys,time
+D,H=sys.argv[1:3]; seen=set(); os.makedirs(D,exist_ok=True)
+while not os.path.exists(D+'/stop'):
+    for k in 'work0','work1','work2':
+        if os.path.isfile(f'{H}/rd/{k}.out') and k not in seen:
+            try: os.link(f'{H}/rd/{k}.out',f'{D}/{k}.out'); seen.add(k)
+            except OSError: pass
+        try: it=list(os.scandir(f'{H}/rd/{k}'))
+        except OSError: continue
+        os.makedirs(f'{D}/{k}',exist_ok=True)
+        for e in it:
+            if e.name=='harvest.rows': continue
+            q=(k,e.name,e.inode())
+            if q in seen: continue
+            seen.add(q); t=f'{D}/{k}/{e.name}'
+            try:
+                if os.path.exists(t): os.unlink(t)
+                os.link(e.path,t)
+            except OSError: pass
+    time.sleep(0.2)

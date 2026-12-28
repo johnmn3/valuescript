@@ -1,0 +1,1 @@
+bash /dev/shm/g2x/slow/pr.sh first; bash /dev/shm/g2x/slow/pr.sh second

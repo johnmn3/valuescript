@@ -1,0 +1,3 @@
+# fixr.sh <label>: the whole stream with the heads written before their first image; the label's last digit is the start value
+cd /dev/shm/g2x/ses; l=$1; FN=$(awk '$3=="U_634"{print $1}' syms); rm -rf home sn/$l.* /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$l; echo $l > label
+PRE=$PWD/snapf.so XENV="IMG=1 ${2-FIXH=1} EVERY=1 FROM=999999999 TO=999999999 STOP=3000 ENDK=999999999 FNS=$FN" MIN=4000 bash rep.sh $l /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm $PWD/in176 | grep "label\|real\|rc\|short"; rm -rf home sn/$l.ev; grep -h "FIXED\|BAD ENTRY" /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$l/err; wc -l /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$l/all

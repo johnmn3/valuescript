@@ -1,0 +1,5 @@
+# one.sh <list> <dir> <out> [args]: a list's program on the new core with the new embedder (heavy pieces through share)
+source /tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/env; l=$1 d=$2 o=$3; shift 3
+$A --records $l $l.run || exit 70
+C=$N/all/nb; unset VS_AOT_CACHE; mkdir -p $W/boots; cd $d
+VS_AOT_SO=$(cat $C/core2.so) VS_SEAT=0 VS_MESH_STATS=1 VS_MESH_CWASM_DIR=$W/boots VS_MESH_SNAP=${SNAP:-0} VS_MESH_PREOPEN=$PWD timeout ${LIM:-60} $W/T/src/engine/aot/out/vs-embed-native mesh $C/core2.wasm --workers ${WK:-3} --records $l.run -- "$@" > $o 2> $o.err < /dev/null; echo "rc $?"

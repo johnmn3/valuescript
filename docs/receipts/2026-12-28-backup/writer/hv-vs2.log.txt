@@ -1,0 +1,17 @@
+label vs2, VS's own writer, start: 4:38:19 AM ET, load 0.69 2.50 2.72 , free 6196 MB, disk  1501 MB
+read in 727 ms; cut decided in 1951 ms: 36 [48 28] 4
+as the JVM's: true
+ERR vs: a session of 4 files gave no records, they are compiled again: definitions it was not told of: ring.util.mime-type/filename-ext ring.util.io/last-modified-date ring.util.parsing/find-content-type-charset ring.util.time/formatter ring.util.time/trim-quotes ring.util.time/format-date ring.util.response/canonical-path ring.util.response/safe-path? ring.util.response/directory-transversal?
+
+cut-harvest! left 4 [lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%after-3%um%src%usermanager%main.clj um_run.vs lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%after-3%um%src%usermanager%controllers%user.clj lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%after-3%um%src%usermanager%model%user_manager.clj] 200578 ms
+  962 sessions' input written
+  56079 session of 48 files
+  73854 its records written
+  93625 session of 28 files
+  116843 its records written
+  135416 what the last files reach
+  157799 the first session
+  183091 its records written
+whole program 203845 ms
+least free 3463 MB
+end: 4:41:43 AM ET, load 1.40 2.31 2.63 , free 6056 MB, disk  1470 MB

@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; cd /dev/shm/g2x/e70; J=$(dirname $(dirname $(readlink -f $(which javac))))
+cc -O2 -rdynamic -Wall -Wno-unused-function -Wno-unused-variable -Wno-format-truncation -Wno-discarded-qualifiers -I. -I$J/include -I$J/include/linux '-DVSEN_AOT_DIR="/home/user/valuescript/src/engine/aot"' -o vs-embed-native vs-embed-native.c -ldl -lpthread -lm -lsqlite3 && bash /tmp/claude-0/s/034846819771/scratchpad/g2x/ar/new.sh

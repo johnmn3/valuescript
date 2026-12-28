@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/034846819771/scratchpad; export REF=$(ls -d $S/bench/runs/after-3/kept/run-records/*/*/ | sed 's#/$##'); O=/dev/shm/rx/rep/w-$1; [ -e $O ] && { echo exists; exit 1; }; mkdir -p $O
+VSA=$S/la/s3/all/f9/src/vs/ XMX=3500m LIM=560 bash $S/la/s3/jv/run.sh /dev/shm/rx/rep/write.clj /dev/shm/rx/rep/$2/in $S/bench/runs/rep-home/work $S/bench/runs/rep/$1/rows $O 2>&1 | grep -v Reflection | cut -c1-900

@@ -1,0 +1,31 @@
+import struct,bisect,sys
+from collections import Counter
+D='/dev/shm/rr-um/'; T=[]
+for l in open(D+'funcs',encoding='latin1'):
+    f=l.rstrip('\n').split(' '); T.append((int(f[0],16),' '.join(f[1:-1]),int(f[-1])))
+T.sort(); K=[t[0] for t in T]
+CN={}
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/core.names',encoding='latin1'):
+    a=l.rstrip('\n').split('\t',1)
+    if len(a)==2: CN[int(a[0])]=a[1]
+maps=[]
+for l in open(D+'run-pf/maps'):
+    f=l.split(); a,b=[int(x,16) for x in f[0].split('-')]
+    if 'x' in f[1]: maps.append((a,b,f[5] if len(f)>5 else '?'))
+def nm(a):
+    m=next((x for x in maps if x[0]<=a<x[1]),None)
+    if m is None: return '?'
+    b=m[2].split('/')[-1]
+    if b.startswith(('libc','libgcc','libm','ld-','[')) or 'vs-embed-native' in b: return '<'+b+'>'
+    i=bisect.bisect_right(K,a)-1
+    if i<0: return '<'+b+'>'
+    _,n,ix=T[i]; return CN.get(ix,'core f%d'%ix) if n=='core' else n.split('@')[0]
+d=open(D+'prof','rb').read(); S=[]
+for i in range(60000):
+    r=struct.unpack_from('<40Q',d,i*320)
+    if not r[0]: break
+    S.append([nm(a) for a in r[2:] if a])
+print('samples',len(S),'=',len(S)*2/1000,'s cpu')
+leaf=Counter(s[0] for s in S if s); inc=Counter(x for s in S for x in set(s))
+print('-- self'); [print(f'{100*c/len(S):5.1f}% {n[:110]}') for n,c in leaf.most_common(45)]
+print('-- inclusive (40 innermost frames)'); [print(f'{100*c/len(S):5.1f}% {n[:110]}') for n,c in inc.most_common(90)]

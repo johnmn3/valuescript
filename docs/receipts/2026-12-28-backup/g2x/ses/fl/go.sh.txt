@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/fl
+for x in "base base.in exec lazy" "edit edit.in exec lazy" "one-d one-d.in lazy macros library" "one-e one-e.in lazy macros library" "baseL base.in lazy macros library"; do echo "=== $x"; bash sess.sh $x; done
+echo "=== backend"; bash sess.sh be be.in exec lazy

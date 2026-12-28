@@ -1,0 +1,1 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; bash $N/all/nb2.sh $N/front/front5.wasm > $N/front5nb.log 2>&1; bash $N/two.sh /dev/shm/pr r > /dev/shm/pr.log 2>&1

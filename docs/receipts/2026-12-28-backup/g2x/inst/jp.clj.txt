@@ -1,0 +1,13 @@
+;; plan.vs old and new on the JVM: the names of 19 files, their order, and test/vs/reach_test.vs over each
+(def A "/tmp/claude-0/s/034846819771/scratchpad/bench/after/") (def K "/tmp/claude-0/s/034846819771/scratchpad/bench/runs/inst-a6/kept/")
+(doseq [n '[vs.host vs.main.build]] (create-ns n) (dosync (alter @#'clojure.core/*loaded-libs* conj n)))
+(doseq [m ["fs" "read" "compose" "java" "seat"]] (shim/load-some (str A "src/vs/main/" m ".vs")))
+(require '[clojure.test :as ct])
+(def files (mapv (fn [l] (subs l (inc (.indexOf ^String l " ")))) (str/split-lines (r/read-bytes (str K "harvest.loaded")))))
+(def deps (str "\n" (r/read-bytes (str K "eve.vsrb.deps")))) (def texts (mapv (fn [l] (r/read-bytes (str K "src/" l))) files))
+(def got (doall (for [w ["old" "new"]]
+  (do (shim/load-some (str "/dev/shm/g2x/inst/pl/" w "/vs/main/plan.vs"))
+      (let [ix ((resolve 'vs.main.plan/index) (into [["" deps]] (map (fn [l] [l ""]) files))) ni (resolve 'vs.main.plan/names-in)]
+        (at w "index") (let [x (mapv (fn [t] (vec (ni ix t))) texts)] (at w "names-in" (reduce + (map count x)))
+          (shim/load-vs "/dev/shm/g2x/inst/pl/reach_test.vs") (println w (ct/run-tests 'reach-test)) x))))))
+(println "same names, same order:" (= (first got) (second got)))

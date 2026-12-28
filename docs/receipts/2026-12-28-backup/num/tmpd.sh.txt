@@ -1,0 +1,4 @@
+# sourced: a work folder of this run's own, removed when the run ends; the compiled prelude is kept in num/tmp and linked in
+_N=/tmp/claude-0/s/034846819771/scratchpad/num; export TMPDIR=$_N/tmp/r.$$; mkdir -p $TMPDIR; cp -al $_N/tmp/vs1-prelude-* $TMPDIR/ 2>/dev/null
+_end() { for p in $TMPDIR/vs1-prelude-*; do [ -d "$p" ] && [ ! -e "$_N/tmp/${p##*/}" ] && mv "$p" $_N/tmp/; done; find $_N/tmp/r.$$ -mindepth 0 -maxdepth 0 -exec rm -r {} +; }
+trap _end EXIT; trap 'exit 143' TERM INT HUP

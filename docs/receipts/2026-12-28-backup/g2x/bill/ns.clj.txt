@@ -1,0 +1,5 @@
+(require 'cohost.hosts.jvm '[cohost.shim :as shim])
+(defn t [k f] (dotimes [_ 4] (let [n 3000000 s (System/nanoTime)] (f n) (when (= _ 3) (println k (format "%.1f" (/ (- (System/nanoTime) s) (double n))) "ns")))))
+(def m {:a 1 :b 2})
+(t "RT-get" (fn [n] (dotimes [i n] (shim/RT-get m :a)))) (t "RT-assoc" (fn [n] (dotimes [i n] (shim/RT-assoc m :a i))))
+(t "RT-nth" (fn [n] (let [v [1 2 3]] (dotimes [i n] (shim/RT-nth v 1))))) (t "RT-conj" (fn [n] (dotimes [i n] (shim/RT-conj [1] 2))))

@@ -1,0 +1,9 @@
+# put.py: the generated blocks between the marks of the two loader files, into all/repo; prints the rows that differ
+import subprocess,sys,os
+N='/tmp/claude-0/s/034846819771/scratchpad/la/s3/'; V='/home/user/valuescript/'
+for gen,f in(('c.gen','src/engine/aot/vs-caps.h'),('js.gen','src/term/hosts/node/vs-caps.mjs')):
+    p=N+'all/repo/'+f; o=open(V+f).read() if not os.path.exists(p) else open(p).read(); g=open(N+'caps/w/'+gen).read()
+    b=o.index('BEGIN vs.toolchain.cap-table'); b=o.rindex('\n',0,b)+1; e=o.index('END vs.toolchain.cap-table'); e=o.index('\n',e)+1
+    old=o[b:e].split('\n'); new=g.split('\n')
+    print(f,'rows',len(old),'->',len(new)); print(' out:',[x for x in old if x not in new]); print(' in: ',[x for x in new if x not in old])
+    os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(o[:b]+g+o[e:])

@@ -1,0 +1,11 @@
+import sys,re,statistics as S
+from collections import defaultdict
+D=defaultdict(lambda: defaultdict(list)); w=t=None
+for l in open(sys.argv[1]):
+    m=re.match(r'== (\S+) (.*) \d+$',l)
+    if m: t,w=m[1],m[2]; continue
+    m=re.match(r':(\S+) .* (\d+)$',l)
+    if m: D[t+' '+m[1]][w].append(int(m[2]))
+for k,v in D.items():
+    b=S.median(v['linked'])
+    print(f'{k:12}',' | '.join(f"{w}: median {S.median(x):.0f} min {min(x)} max {max(x)} ({S.median(x)/b:.3f}) n{len(x)}" for w,x in v.items()))

@@ -1,0 +1,1 @@
+exec 2>&1; rm -f /dev/shm/g2x/clt.rows; PRIO=2 exec /home/user/k6logs/share timeout 240 bash /tmp/claude-0/s/034846819771/scratchpad/g2x/ce/cut.sh cled.sh clt > /dev/shm/g2x/ce-clt2.log

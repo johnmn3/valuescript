@@ -1,0 +1,3 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; bash $N/all/nb2.sh $N/front/front5.wasm > $N/front5nb.log 2>&1 || exit 1
+bash $N/umv.sh um first 1500 > /dev/shm/um1.log 2>&1
+bash $N/umv.sh um second 300 > /dev/shm/um2.log 2>&1

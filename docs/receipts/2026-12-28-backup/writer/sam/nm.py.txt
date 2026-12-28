@@ -1,0 +1,33 @@
+import pickle,collections,difflib
+P,_=pickle.load(open('prog.wasm.fp','rb')); names={}
+for l in open('/dev/shm/rx/wv/sam/prog.names',errors='replace'):
+    a=l.rstrip('\n').split('\t')
+    if len(a)==2 and a[0].isdigit(): names[int(a[0])]=a[1]
+idx={}
+for m in ('kn','program_runtime','boot'):
+    R,nm=pickle.load(open(m+'.wasm.fp','rb'))
+    for k,b in R.items():
+        if len(b)>3: idx.setdefault(tuple(b),[]).append(m+':'+(nm[k] or str(k)))
+T,N,I=pickle.load(open('/dev/shm/rx/pf/w1.pkl','rb')); c=collections.Counter(n[0].split('.part.')[0].split('~')[0].lstrip('\x01') for t,n in zip(T,N) if 0<=t<96892); allu={y.split('.part.')[0].split('~')[0].lstrip('\x01') for n in N for y in n}
+out={}
+for u in allu:
+    if u[:2]=='U_' and u[2:].isdigit():
+        i=int(u[2:]); h=idx.get(tuple(P.get(i,[])))
+        if i in names: out[u]=names[i]
+        elif h: out[u]=h[0].split(':',1)[1].strip('$')+('' if len(h)==1 else '|%d'%len(h))
+miss=[(u,v) for u,v in c.most_common(80) if u[:2]=='U_' and u not in out]
+print('unnamed in samples',len([u for u in allu if u[:2]=='U_']),'named by equal body',len(out),'top ones left',miss[:20])
+# nearest body for the rest of the top ones
+B=[(k,v) for k,v in idx.items()]
+for u,v in miss[:25]:
+    b=tuple(P[int(u[2:])]); best=(0,'')
+    for k,w in B:
+        if not .6<len(k)/max(1,len(b))<1.6: continue
+        s=difflib.SequenceMatcher(None,b,k,autojunk=False)
+        if s.real_quick_ratio()<best[0] or s.quick_ratio()<best[0]: continue
+        q=s.ratio()
+        if q>best[0]: best=(q,w[0])
+    print(u,v,'len',len(b),'nearest %.2f %s'%best)
+    if best[0]>.9: out[u]='~'+best[1].split(':',1)[1]
+pickle.dump(out,open('names.pkl','wb'))
+for u,v in c.most_common(50): print('%6d %5.2f%% %s %s'%(v,100*v/19393,u,out.get(u,'')))

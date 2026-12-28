@@ -1,0 +1,11 @@
+;; the seat tests over the old and the new seat.vs and plan.vs, on the JVM
+(def A "/tmp/claude-0/s/034846819771/scratchpad/bench/after/") (def W "/tmp/claude-0/s/034846819771/scratchpad/g2x/seat9p/")
+(doseq [n '[vs.host vs.main.build]] (create-ns n) (dosync (alter @#'clojure.core/*loaded-libs* conj n)))
+(doseq [m ["fs" "read" "compose" "java"]] (shim/load-some (str A "src/vs/main/" m ".vs")))
+(require '[clojure.test :as ct])
+(doseq [w ["old" "new"]]
+  (println "==" w)
+  (when (find-ns 'seat-wanted-test) (remove-ns 'seat-wanted-test))
+  (doseq [m ["seat" "plan"]] (shim/load-some (str W w "/src/vs/main/" m ".vs")))
+  (shim/load-vs (str W w "/test/vs/seat_wanted_test.vs"))
+  (println w (ct/run-tests 'seat-wanted-test)))

@@ -1,0 +1,6 @@
+label vs1, VS's own writer, start: 4:26:58 AM ET, load 0.69 1.73 2.28 , free 6162 MB, disk  1502 MB
+read in 721 ms; cut decided in 2029 ms: 36 [48 28] 4
+as the JVM's: true
+whole program 487602 ms
+least free 2846 MB
+end: 4:35:06 AM ET, load 4.16 3.66 3.04 , free 4648 MB, disk   833 MB

@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3/g; ls s1[6-9]?.c s200.c | while read f; do [ -e ${f%.c}.o ] || echo ${f%.c}; done | timeout 105 xargs -P4 -I{} sh -c 'gcc -O2 -fPIC -fvisibility=hidden -w -DVS_GUARD -I/home/user/valuescript/src/engine/aot -c {}.c -o {}.t 2>{}.log && mv {}.t {}.o && rm {}.log'; ls *.o | wc -l

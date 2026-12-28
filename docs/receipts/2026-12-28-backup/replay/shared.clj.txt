@@ -1,0 +1,13 @@
+; shared.clj <first session's record tree> <records.vs> <out>: the second session's rows (wv/b1) written into a tree the first session's records are in
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")
+
+(ns shx (:require [clojure.string :as str] [vs.toolchain.records :as records] [vs.toolchain.session :as ses]))
+(let [[tree rv out] *command-line-args*
+      ref (str (System/getenv "REF")) b "/dev/shm/rx/wv/b1/"
+      t (slurp (str (System/getenv "Q1")) :encoding "ISO-8859-1")
+      m (loop [p 0 a []] (if (>= p (count t)) a (let [e (.indexOf ^String t "\n" p) [op k n] (str/split (subs t p e) #" ") n (parse-long n)] (recur (+ e 1 n) (if (= op "load") (conj a (let [f (subs t (inc e) (+ e 1 n))] (str k "=" f ":" f))) a)))))
+      t (System/currentTimeMillis)
+      rep (with-out-str (records/write (str ref "/src") (str b "work") (str b "rows.x") tree (into m ["--minter=3d888c1ce3ea2222" "--load"]) nil))]
+  (spit out rep)
+  (println (last (str/split rv #"/")) (- (System/currentTimeMillis) t) "ms;" "REFUSED" (count (filter #(str/starts-with? % "RECORDS-REFUSED") (str/split-lines rep)))))
+(shutdown-agents)

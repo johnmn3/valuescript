@@ -1,0 +1,7 @@
+# r.sh <dir> <command …>: a command over the overlay tree with this lane's front, engine, compile image and ready-made core; ~/.cache writable only in /dev/shm/rc-$RC (default a)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N RC=${RC:-a} D=$1; shift; mkdir -p /dev/shm/rc-$RC/{u,w}
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=/dev/shm/rc-$RC/u,workdir=/dev/shm/rc-$RC/w /root/.cache || exit 9
+export VS_AOT_DIR=$N/w9/${ENG:-T2}/src/engine/aot VS_AOT=$N/w9/${ENG:-T2}/src/engine/aot/out/vs-aot VS_EMBED=${EMB:-$N/w9/${ENG:-T2}/src/engine/aot/out/vs-embed-native} VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+export VS_FRONT=${FRONT-$N/front/front5.wasm} VS_CLI_SESSION_IMAGE=$N/all/img/${IMG:-byform4}.wasm VS_RUN_CORE=${CORE-$N/all/nb/core3.wasm} PATH=$N/ov/bin:$PATH
+cd "$D" && exec "$@"' _ "$@"

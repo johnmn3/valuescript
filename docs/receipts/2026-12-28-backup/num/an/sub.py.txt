@@ -1,0 +1,14 @@
+# per compiler function: the seconds by the first callee under it (core fn or kernel fn), 2 deep; samples scaled to the 298 s replay
+import json,collections,sys
+S=json.load(open('/home/user/k6logs/prof100/p2/n2.json')); k=298/len(S)
+A=('vs.analyzer/','vs.analyzer-scope/')
+own=collections.Counter(); ch=collections.defaultdict(collections.Counter)
+for t,s in S:
+    i=next((i for i,x in enumerate(s) if x.startswith('vs.') and not x.startswith('vs.core/')),None)
+    if i is None or not s[i].startswith(A): continue
+    own[s[i]]+=1; ch[s[i]][' > '.join(x.replace('vs.core/','core/').replace('program/','p/') for x in reversed(s[max(0,i-3):i])) or 'itself']+=1
+w=sys.argv[1:]
+for f,v in own.most_common(200):
+    if w and not any(f.endswith('/'+x) for x in w): continue
+    if not w and v*k<.6: break
+    print('%5.2f %s'%(v*k,f)); print('\n'.join('      %5.2f %s'%(b*k,a[:150]) for a,b in ch[f].most_common(9)))

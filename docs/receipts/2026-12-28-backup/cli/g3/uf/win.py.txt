@@ -1,0 +1,20 @@
+# every shell command any agent of this session started or had running between two UTC times, from the transcripts
+import json,glob,sys,datetime as D
+a,b=sys.argv[1],sys.argv[2]; seen=set(); rows=[]
+for f in glob.glob('/root/.claude/projects/-home-user/**/*.jsonl',recursive=True):
+    who=f.split('/')[-1][:14]; use={}
+    for l in open(f,errors='replace'):
+        if '"tool_use"' not in l and '"tool_result"' not in l: continue
+        try: d=json.loads(l)
+        except Exception: continue
+        t=(d.get('timestamp') or '')[:19]; c=(d.get('message') or {}).get('content')
+        if not isinstance(c,list): continue
+        for x in c:
+            if not isinstance(x,dict): continue
+            if x.get('type')=='tool_use' and x.get('name')=='Bash': use[x['id']]=(t,x['input'])
+            if x.get('type')=='tool_result' and x.get('tool_use_id') in use:
+                t0,i=use.pop(x['tool_use_id'])
+                if t0<=b and t>=a and x['tool_use_id'] not in seen: seen.add(x['tool_use_id']); rows.append((t0,t,who,i))
+for t0,t,who,i in sorted(rows,key=lambda r:r[0]):
+    s=(D.datetime.fromisoformat(t)-D.datetime.fromisoformat(t0)).seconds
+    print(t0[11:],'%4d s'%s,who,'BG' if i.get('run_in_background') else '  ','|',(i.get('description') or '')[:80],'|',i['command'].replace('\n',' ')[:int(sys.argv[3])])

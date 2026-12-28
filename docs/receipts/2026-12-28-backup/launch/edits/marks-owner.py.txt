@@ -1,0 +1,79 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/src/vs/toolchain/records.vs'
+s=open(p,encoding='latin1').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+r('''(defn- macro-leaf? "the :macro keyword as a leaf: `\\\\x02:macro` or `:macro`" [x]
+  (or (= x ":macro") (and (= (count x) 7) (= (.charCodeAt x 0) 2) (= (subs x 1) ":macro"))))
+''','''(defn- keyword-leaf?
+  "is leaf x the keyword k, named with its colon: byte 2, then k. The byte is asked for by its number: a string literal has no
+   escape for it that VS's reader and the JVM's read alike. MEASURED before (2026-12-28, usermanager): fact-flags compared
+   with \\"\\\\x02:macro\\", nine characters on VS; of 5,506 stored definitions none said it is a macro, and usermanager.main
+   edited stopped at compojure's let-routes, `Unable to resolve symbol: wrap`"
+  [k x]
+  (and (= (count x) (inc (count k))) (= (.charCodeAt x 0) 2) (= (subs x 1) k)))
+
+(defn- macro-leaf? "the :macro keyword as a leaf: with its mark (keyword-leaf?) or `:macro`" [x]
+  (or (= x ":macro") (keyword-leaf? ":macro" x)))
+''')
+r('''  [run? leaf? rest? fn?]
+  (cat* (if run? "r" "") (if (leaf? "\\x02:macro") "m" "") (if rest? "v" "") (if fn? "" "h") (if (leaf? "\\x02:super") "s" "")))''',
+'''  [run? leaves rest? fn?]
+  (cat* (if run? "r" "") (if (some (fn [l] (keyword-leaf? ":macro" l)) leaves) "m" "") (if rest? "v" "") (if fn? "" "h")
+        (if (some (fn [l] (keyword-leaf? ":super" l)) leaves) "s" "")))''')
+r('(fact-flags (pos? (or (:load r) 0)) (set (leaf-values r)) ','(fact-flags (pos? (or (:load r) 0)) (leaf-values r) ')
+r('(fact-flags (or (contains? kinds 0) (contains? kinds 2)) (set leaves) v','(fact-flags (or (contains? kinds 0) (contains? kinds 2)) leaves v')
+r('(some (fn [[_ l]] (= l "\\x02:macro")) (:leaves (nth recs i)))','(some (fn [[_ l]] (keyword-leaf? ":macro" l)) (:leaves (nth recs i)))')
+# the file a shared closure stands under
+r('''(defn- still-named
+  "in a `--load` write, of the closures' records its sources no longer make (doomed: names), those a record that stays
+   names: {closure [source form-digest]}, the file and form of that record (gone: the directories that go)"
+''','''(defn- stands-first?
+  "of two files whose functions have one closure, does its record say a and not b: the one whose name sorts first, whichever
+   session compiled which file and whichever was written first. MEASURED before (2026-12-28, usermanager): the last write's
+   was said, so two sessions' records differed from one's in 12 closures by that alone"
+  [a b]
+  (and (not= a b) (= a (first (sort-strs [a b])))))
+
+(defn- closure-files
+  "in a `--load` write, {closure the file of units its record says} (stands-first?)"
+  [units]
+  (reduce (fn [m [src us]]
+            (reduce (fn [m u] (let [{nm :name held :held} @u]
+                                (if (and (not held) (clo? nm) (or (not (contains? m nm)) (stands-first? src (get m nm)))) (assoc m nm src) m)))
+                    m us))
+          {} (om-entries units)))
+
+(defn- still-named
+  "in a `--load` write, of the closures' records its sources no longer make (doomed: names), those a record that stays
+   names: {closure [source form-digest]}, the file and form of that record, of several the one that stands-first?
+   (gone: the directories that go)"
+''')
+r('''        (if (contains? out c)
+          (recur work out)
+          (recur (into work (map (fn [x] [x src dig])''','''        (if (and (contains? out c) (not (stands-first? src (first (get out c)))))
+          (recur work out)
+          (recur (into work (map (fn [x] [x src dig])''')
+r('''        made (atom {})   ;; source -> the names this write produced from it''','''        clo-file (if load? (closure-files units) {})
+        passed (atom #{})   ;; the closures whose record said a file of this write that no longer has them
+        made (atom {})   ;; source -> the names this write produced from it''')
+r('''              (:held m) nil
+              :else
+              (let [[nm ch] (write-unit''','''              (:held m) nil
+              ;; a closure's record says one file of those that have it (stands-first?): of this write's, and of a file that stands
+              (and load? (clo? (:name m))
+                   (or (not= src (get clo-file (:name m)))
+                       (let [raw (read-bytes (join-path (join-path root (def-rel (:name m))) "record")) was (when raw (:source (read-record raw)))]
+                         (cond (or (nil? was) (= was src)) false
+                               (not (contains? @made was)) (stands-first? was src)
+                               :else (do (when-not (contains? (get @made was) (:name m)) (swap! passed conj (:name m))) false)))))
+              nil
+              :else
+              (let [[nm ch] (write-unit''')
+r('''           stay (if (and load? (seq doomed)) (still-named root doomed (set (map first going))) {})]''','''           stay (if (and load? (or (seq doomed) (seq @passed))) (still-named root (into doomed @passed) (set (map first going))) {})]
+      (doseq [nm @passed]
+        (let [d (join-path root (def-rel nm)) raw (read-bytes (join-path d "record")) [src dig] (get stay nm)]
+          (when (and raw src (stands-first? src (:source (read-record raw))))
+            (snapshot-dir! snap touched d)
+            (write-bytes! (join-path d "record") (said-of raw src dig)))))''')
+open(p,'w',encoding='latin1').write(s)

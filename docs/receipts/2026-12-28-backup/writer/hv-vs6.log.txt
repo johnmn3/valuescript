@@ -1,0 +1,21 @@
+RUN-TRIP form 1 throw #error {  :cause "records: no /p.rec"  :data {:records/exit 1}  :via  [{:type clojure.lang.ExceptionInfo    :message "records: no /p.rec"    :data {:recor
+RUN-TRIP form 1 throw #error {  :cause "records: no /p.rec"  :data {:records/exit 1}  :via  [{:type clojure.lang.ExceptionInfo    :message "records: no /p.rec"    :data {:recor
+writer process made ready 358 ms, its start 302 ms
+label vs6, VS's own writer, start: 7:25:57 AM ET, load 0.40 1.00 1.34 , free 6588 MB, disk  1510 MB
+read in 645 ms; cut decided in 2016 ms: [49 33 31] 3
+as the JVM's: true
+cut-harvest! left 0 [] 208429 ms
+  1089 sessions' input written
+  61756 session of 49 files
+  83891 records of 49 files
+  103877 session of 33 files
+  107495 session of 31 files
+  132648 records of 33 files
+  138567 records of 31 files
+  157682 what the last files reach
+  195511 session of the last 3 files
+  203205 their records
+  206307 records stamped
+whole program 216531 ms
+least free 3358 MB
+end: 7:29:34 AM ET, load 1.54 1.66 1.57 , free 6442 MB, disk  1466 MB

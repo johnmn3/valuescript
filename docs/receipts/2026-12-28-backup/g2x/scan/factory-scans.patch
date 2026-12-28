@@ -1,0 +1,409 @@
+diff -ruN c0/docs/architecture.md c/docs/architecture.md
+--- c0/docs/architecture.md	2026-12-27 14:45:30.245236628 +0000
++++ c/docs/architecture.md	2026-12-27 14:45:30.287866121 +0000
+@@ -66,6 +66,8 @@
+ Beside it stands THE WHOLE STREAM (`valuescript-run.stream`), the records of every source VS serves. A launch selects its
+ program's part from it (`docs/build.md`, THE SERVED STREAM) and never makes one: where it is missing, the launch names the
+ missing folder as a defect of the engine pack and stops.
++The third part is THE FACTORY'S SCANS (`valuescript-run.scans`): what the front's scans of VS's own sources answer
++(`src/vs/main/compose.vs`), each beside the bytes it was read from. An edited source is scanned as a program's file is.
+ 
+ A program linked whole remains for `vs compile`, for a program on the builder (`VS_CORE=vs`), and for a program whose records do
+ not hold a whole file: that launch says so on stderr.
+diff -ruN c0/src/vs/main/build.vs c/src/vs/main/build.vs
+--- c0/src/vs/main/build.vs	2026-12-27 14:45:30.245719038 +0000
++++ c/src/vs/main/build.vs	2026-12-27 14:45:30.285594178 +0000
+@@ -991,7 +991,8 @@
+                 ;; and THE WHOLE STREAM its own was selected from, which `vs build --run-core` ships beside it
+                 (when core? (let [d (env ctx "VS_EVE_STREAM_USE")]
+                               (fs/copy-file (str d "/run") (p ".threads.run"))
+-                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\n"))))
++                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\n"))
++                              (j/write-factory-scans! ctx (p ".threads.scans"))))
+                 (when-not (or only core?) (mesh-link-map ctx lk stem)))   ; :mesh-only: the map waits for a trap (run.vs run-incremental)
+             (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
+                 (when-not (= rc 0)
+@@ -1015,7 +1016,7 @@
+       (when-not (= f t)
+         (when (fs/move-file f t) (fs/move-file (str f ".tcb.json") (str t ".tcb.json")))
+         (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm))
+-        (doseq [x [".run" ".stream"]] (when (fs/file? (beside f x)) (fs/move-file (beside f x) (beside t x)))))   ; VS_LINK_CORE=1
++        (doseq [x [".run" ".stream" ".scans"]] (when (fs/file? (beside f x)) (fs/move-file (beside f x) (beside t x)))))   ; VS_LINK_CORE=1
+       (do (fs/unlink t) (fs/unlink (str t ".tcb.json")) (fs/unlink tnm)))))
+ 
+ ;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
+diff -ruN c0/src/vs/main/compose.vs c/src/vs/main/compose.vs
+--- c0/src/vs/main/compose.vs	2026-12-27 14:45:30.232405545 +0000
++++ c/src/vs/main/compose.vs	2026-12-27 14:45:30.282539171 +0000
+@@ -73,7 +73,7 @@
+         hit))
+     (f)))
+ 
+-(declare read-key)
++(declare read-key own-text)
+ 
+ (defn scan-home
+   "The folder THE SCAN CACHE is under, or nil without a home for caches in the environment (then nothing is kept).
+@@ -82,6 +82,74 @@
+   (let [h (env ctx "HOME") x (env ctx "XDG_CACHE_HOME")]
+     (cond x (str x "/vs/scan-v2") (and h (not= h "")) (str h "/.cache/vs/scan-v2"))))
+ 
++;; THE FACTORY'S SCANS: VS's own sources are the same on every machine, so what the scans answer for them is made once, with
++;; the pair (`vs build --run-core`: vs.main.java/write-factory-scans!), and shipped beside it as valuescript-run.scans: a line
++;; a source, `<path in the tree> <where its part starts> <the source's size> <the answers' size>`, an empty line, then the
++;; parts — the source's bytes and a line an answer, `<kind><tab><line>` (`<kind>` alone for a scan that found nothing). It
++;; answers while the source holds those very bytes: an edited one is scanned as any file is, and a scan of a new kind is
++;; not in it. The factory reads none (VS_LINK_CORE=1).
++(defonce ^:private factory-notes (atom {}))
++(defn- at-factory? [ctx] (= "1" (env ctx "VS_LINK_CORE")))
++(defn- tree-name "the absolute path `p` below the tree, nil outside it" [ctx p]
++  (let [v (str (:vsroot ctx) "/")] (when (str/starts-with? p v) (.slice p (.-length v) (.-length p)))))
++
++(defn- factory-scans "{:text the file, :at {path [start size answers' size]}}, or nil" [ctx]
++  (memo ctx [:factory-scans]
++        (fn []
++          (when-let [t (fs/read-text (or (:scans ctx) (str (:vsroot ctx) "/src/vs/kernel/wasm/valuescript-run.scans")))]
++            (let [e (.indexOf t "
++
++")]
++              (when (pos? e)
++                {:text t
++                 :at (into {} (map (fn [l] (let [[a s n] (take-last 3 (str/split l #" "))]
++                                             [(str/join " " (drop-last 3 (str/split l #" "))) [(+ e 2 (parse-long a)) (parse-long s) (parse-long n)]]))
++                                   (str/split (.slice t 0 e) #"
++")))}))))))
++
++(defn- factory-answers "{kind lines} the factory answered for the text of the file at the absolute path `p`, or nil" [ctx p]
++  (when-let [nm (when-not (at-factory? ctx) (tree-name ctx p))]
++    (memo ctx [:factory-answers p]
++          (fn []
++            (when-let [[a s n] (get (:at (factory-scans ctx)) nm)]
++              (let [t (:text (factory-scans ctx)) e (+ a s)]
++                (when (and (<= (+ e n) (.-length t)) (= (.slice t a e) (own-text ctx p)))
++                  (reduce (fn [m l]
++                            (let [j (.indexOf l "	")]
++                              (cond (= l "") m
++                                    (neg? j) (assoc m l [])
++                                    :else (update m (.slice l 0 j) (fnil conj []) (.slice l (inc j) (.-length l))))))
++                          {} (str/split (.slice t e (+ e n)) #"
++")))))))))
++
++(defn- factory-note! "at the factory `ls`, the answer of the scan `kind` for the file at `p`, is noted; answers `ls`" [ctx kind p ls]
++  (when (and (at-factory? ctx) (tree-name ctx p)) (swap! factory-notes assoc-in [p kind] (vec ls)))
++  ls)
++
++(defn write-factory-notes!
++  "What this process noted of the files `files` (absolute), written as THE FACTORY'S SCANS into the file `to`: how many
++   sources it holds."
++  [ctx files to]
++  (let [parts (keep (fn [p]
++                      (let [t (own-text ctx p) ks (get @factory-notes p)]
++                        (when (and t (seq ks))
++                          [(tree-name ctx p) t
++                           (str/join (mapcat (fn [[k ls]] (if (empty? ls) [(str k "
++")] (map (fn [l] (str k "	" l "
++")) ls))) (sort-by first ks)))])))
++                    files)
++        heads (loop [ps parts at 0 out []]
++                (if (empty? ps)
++                  out
++                  (let [[nm t r] (first ps) a (.-length t) b (.-length r)]
++                    (recur (rest ps) (+ at a b) (conj out (str nm " " at " " a " " b))))))]
++    (when-not (fs/write-file to (str (str/join "
++" heads) "
++
++" (str/join (mapcat rest parts))))
++      (throw (ex-info (str "cannot write " to) {})))
++    (count heads)))
++
+ (defn- kept-lines
+   "disk-lines' answer under the scan's name `kind`, `key` what the scanned text depends on beside the file."
+   [ctx kind key file f]
+@@ -95,7 +163,7 @@
+         i (if t (.indexOf t "\n") -1)]
+     (if (and (pos? i) (= (.slice t 0 i) head))
+       (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
+-      (let [r (vec (f))]
++      (let [r (or (when (= key "") (get (factory-answers ctx p) kind)) (vec (f)))]
+         (when sig
+           (fs/mkdirs d)
+           (let [tmp (str cf ".tmp")]
+@@ -106,7 +174,7 @@
+   "disk-lines for a scan `(f)` of the file's OWN text (own-text), which neither the core's surface nor the front has a part
+    in: another front or core reads what was kept."
+   [ctx kind file f]
+-  (kept-lines ctx kind "" file f))
++  (factory-note! ctx kind (fs/absolute (:pwd ctx) file) (kept-lines ctx kind "" file f)))
+ 
+ (defn disk-lines
+   "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
+@@ -357,7 +425,7 @@
+                 kept (when head (requires-kept (fs/read-text kf) head))]
+             (or kept
+                 (let [src (or (own-text ctx file) "")
+-                      py (surface-requires ctx file (fn [] (rd/requires src dl)))
++                      py (surface-requires ctx file (fn [] (own-lines ctx (str "requires-v1-" dl) file (fn [] (rd/requires src dl)))))
+                       ;; the reporter first (core-surface-text requires it last, after the names): an error in a library's
+                       ;; own top-level form is reported too. MEASURED before (2026-12-26, `vs -M y.clj`, y requiring an x
+                       ;; whose last form divides by zero): "RUN-TRIP form 9583 throw #error {…}"
+@@ -365,7 +433,7 @@
+                       ans [py
+                            (rd/distinct-strings
+                             (concat py
+-                                    (rd/top-level-requires src)
++                                    (own-lines ctx "toprequires-v1" file (fn [] (rd/top-level-requires src)))
+                                     (when (and (str/includes? src "(:require-wit")
+                                                (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))
+                                       ["vs.wasm.cabi"])))]]
+@@ -494,7 +562,7 @@
+           (fn []
+             (let [kf (when sig (surface-kept-file ctx a))
+                   head (when kf (str "vs-surf-v1 " (front-sig ctx) " " sig))
+-                  ls (when head (surface-kept (fs/read-text kf) head))
++                  ls (or (when head (surface-kept (fs/read-text kf) head)) (get (factory-answers ctx a) "surface-v1"))
+                   n (when (>= (count ls) 2) (if (= "-" (nth ls 1)) 0 (parse-long (nth ls 1))))
+                   kept (when (and n (<= 0 n) (<= (+ 2 n) (count ls)))
+                          (let [sp (nth ls 0)
+@@ -503,14 +571,17 @@
+                              {:span se
+                               :only (when (not= "-" (nth ls 1)) (set (subvec ls 2 (+ 2 n))))
+                               :own (set (subvec ls (+ 2 n)))})))]
++              (when kept (factory-note! ctx "surface-v1" a ls))
+               (or kept
+                   (let [{:keys [own only]} (rd/own-names t)
+                         span (rd/ns-form-span t)
+-                        ans {:own own :only only :span span}]
++                        ans {:own own :only only :span span}
++                        ls (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
++                                    (if only (str (count only)) "-")]
++                                   (seq only) (seq own))]
++                    (factory-note! ctx "surface-v1" a ls)
+                     (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+-                      (surface-keep! kf head (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
+-                                                      (if only (str (count only)) "-")]
+-                                                     (seq only) (seq own))))
++                      (surface-keep! kf head ls))
+                     ans)))))))
+ 
+ (defn core-surface-on?
+@@ -539,14 +610,14 @@
+                 sig (fs/stat-sig a)
+                 kf (when sig (when-let [f (surface-kept-file ctx a)] (str f ".pub")))
+                 head (when kf (str "vs-pub-v1 " (front-sig ctx) " " sig))
+-                kept (when head (surface-kept (fs/read-text kf) head))]
++                kept (or (when head (surface-kept (fs/read-text kf) head)) (get (factory-answers ctx a) "publics-v1"))]
+             (if (seq kept)
+-              kept
++              (factory-note! ctx "publics-v1" a kept)
+               (let [names (rd/core-publics (or (fs/read-text a) ""))]
+                 (when (and head (= sig (fs/stat-sig a))) (surface-keep! kf head names))   ; unchanged while read: keep it
+-                names))))))
++                (factory-note! ctx "publics-v1" a names)))))))
+ 
+-(defn- served-closure
++(defn served-closure
+   "The served closure list's sources (toolchain/eve-closure.txt, then the cohost family's toolchain/cohost-closure.txt:
+    vs.toolchain.records/served-order), absolute, as a set."
+   [ctx]
+diff -ruN c0/src/vs/main/java.vs c/src/vs/main/java.vs
+--- c0/src/vs/main/java.vs	2026-12-27 14:45:30.232172485 +0000
++++ c/src/vs/main/java.vs	2026-12-27 14:45:30.284338393 +0000
+@@ -473,21 +473,7 @@
+ (defn- own-scan
+   "java-scan's findings of `file`'s own text, from THE SCAN CACHE when the file is unchanged."
+   [ctx file]
+-  (let [p (fs/absolute (:pwd ctx) file)
+-        d (c/scan-home ctx)
+-        sig (when (and d (not= "0" (c/env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
+-        cf (str d "/" (str/replace p "/" "%"))
+-        head (str scan-version " " sig)
+-        t (when sig (fs/read-text cf))
+-        i (if t (.indexOf t "\n") -1)]
+-    (if (and (pos? i) (= (.slice t 0 i) head))
+-      (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
+-      (let [r (vec (java-scan (or (c/own-text ctx file) "")))]
+-        (when sig
+-          (fs/mkdirs d)
+-          (let [tmp (str cf ".tmp")]
+-            (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
+-        r))))
++  (c/own-lines ctx scan-version file (fn [] (java-scan (or (c/own-text ctx file) "")))))
+ 
+ (defn scan-lines
+   "java-scan's findings of `file` as the compile reads it: those of its own text (own-scan), and those of the default
+@@ -643,6 +629,9 @@
+             (and (= "" (:tok st)) (= c 35) (contains? #{95 39} nx)) (recur (+ i 2) st)
+             :else (let [j (max (inc i) (run-end src i n))] (recur j (update st :tok str (.slice src i j))))))))))
+ 
++(defn- file-regs "every method name the file registers (regs-of)" [ctx f]
++  (c/memo ctx [:regs-of f] (fn [] (c/own-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) (text ctx f)))))))
++
+ (defn java-regs
+   "java_regs: which of the method names `names` each file REGISTERS — a string \"m\" that is a map key whose value is
+    not a literal, or that a (fn …) / #(…) follows — as [name file] pairs, file by file."
+@@ -656,12 +645,9 @@
+   (let [want (set names)
+         sp (split-names (vec want))]
+     (vec (mapcat (fn [f]
+-                   (let [t (text ctx f)]
+-                     (if (not (quotes-any? ctx f sp))
+-                       []
+-                       (map (fn [m] [m f])
+-                            (filter (fn [m] (contains? want m))
+-                                    (c/memo ctx [:regs-of f] (fn [] (c/own-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) t))))))))))
++                   (if (not (quotes-any? ctx f sp))
++                     []
++                     (map (fn [m] [m f]) (filter (fn [m] (contains? want m)) (file-regs ctx f)))))
+                  files))))
+ 
+ (def ^:private make-re
+@@ -717,6 +703,14 @@
+     (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2)))
+     []))
+ 
++(defn- file-made "the classes the file makes (made-classes)" [ctx f]
++  (c/memo ctx [:java-class-lits f] (fn [] (c/own-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
++
++(defn- file-ctors "the classes the file registers with a :ctor; a source without the name registers none" [ctx f]
++  (c/memo ctx [:java-ctor-classes f]
++          (fn [] (c/own-lines ctx "ctors-v1" f
++                              (fn [] (let [s (text ctx f)] (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))))
++
+ (defn java-classes
+   "java_classes: the classes whose instances the files can make — every `new-object` / `construct` / `throwable` /
+    `throw!` / `:vs-type` \"C\" literal, file by file and line by line; then the class of every `(register-class! \"C\"
+@@ -726,15 +720,7 @@
+   ;; usermanager on the default core, ~250 Clojure libraries): compose runs java-libs once per library, and each run
+   ;; scanned the Java prelude's sources again, character by character — 30+ min of the front in registered-ctor-classes
+   ;; (gdb: compile-cache-key → compose → java-libs → java-classes) before any compile
+-  (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
+-                             (fn [] (c/own-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
+-        ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
+-                              (fn [] (c/own-lines ctx "ctors-v1" f
+-                                                 (fn [] (let [s (text ctx f)]
+-                                                          ;; the scan answers only `(register-class! "C" …)` forms: a
+-                                                          ;; source without the name has none
+-                                                          (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))))]
+-    (vec (concat (mapcat lits files) (mapcat ctors files)))))
++  (vec (concat (mapcat (fn [f] (file-made ctx f)) files) (mapcat (fn [f] (file-ctors ctx f)) files))))
+ 
+ ;; ── java_libs ────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 
+@@ -766,6 +752,15 @@
+   [src]
+   (some (fn [l] (when-let [m (re-find #"^[ \t]*\(ns[ \t]+([^ \t()]*)" l)] (nth m 1))) (rd/source-lines src)))
+ 
++(defn- file-ns-name [ctx f]
++  (c/memo ctx [:ns-name-line f] (fn [] (first (c/own-lines ctx "nsname-v1" f (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] []))))))))
++
++(defn- file-reg-classes "each class the file registers" [ctx f]
++  (c/memo ctx [:reg-classes f]
++          (fn [] (c/own-lines ctx "regcls-v1" f
++                              (fn [] (vec (map (fn [m] (nth m 1))
++                                               (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f))))))))))
++
+ (defn- registers?
+   "Does the file `f` register a class (its text holds `register-class!`)? Kept on disk per file (c/disk-lines: its path
+    and stat signature), so shim-trees reads a file of the Java root's other trees (edit/, repl/, veil/, … ~110 files,
+@@ -812,9 +807,7 @@
+                     (vswap! state update :out conj p)))))
+         ;; kept per file: compose asks it of each candidate once per library (K6 run 15, 2026-12-16, gdb:
+         ;; java-libs -> ns-name-line -> source-lines, the line split byte by byte, per library)
+-        carried-file? (fn [f] (let [n (c/memo ctx [:ns-name-line f]
+-                                                      (fn [] (first (c/own-lines ctx "nsname-v1" f
+-                                                                                (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] [])))))))]
++        carried-file? (fn [f] (let [n (file-ns-name ctx f)]
+                                 (and n (not= n "") (carried? n))))
+         add (fn [f]
+               (when-not (or (seen? f) (carried-file? f))
+@@ -852,10 +845,7 @@
+                              regf (vec (sort (distinct (map second (java-regs ctx ms cands)))))]
+                          (when (seq regf)
+                            ;; each file's registered classes kept per file, as its ns name (one scan per context)
+-                           (let [fcls (into {} (map (fn [f] [f (c/memo ctx [:reg-classes f]
+-                                                                        (fn [] (c/own-lines ctx "regcls-v1" f
+-                                                                                           (fn [] (vec (map (fn [m] (nth m 1))
+-                                                                                                            (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f)))))))))])
++                           (let [fcls (into {} (map (fn [f] [f (file-reg-classes ctx f)])
+                                                     regf))
+                                  live (atom (set (concat (java-builtin ctx) @named (java-classes ctx (into [file] (:out @state))))))]
+                              (loop []
+@@ -926,3 +916,20 @@
+                          (reduce (fn [[out seen] l] (if (contains? seen l) [out seen] [(conj out l) (conj seen l)]))
+                                  [out seen] (conj (c/lib-chain ctx w) w)))
+                        [[] #{}] want))))))
++
++;; ── THE FACTORY'S SCANS (vs.main.compose) ─────────────────────────────────────────────────────────────────────────────
++
++(defn write-factory-scans!
++  "Every scan of a source's own text, asked of those under src/ a program reaches and of the default core's file, written into the file
++   `to`: how many sources it holds. Of the factory's run (VS_LINK_CORE=1); a context of another run notes nothing."
++  [ctx to]
++  (let [src (str (:vsroot ctx) "/src")
++        ;; what a program outside this tree reaches: the Java layer, Clojure's namespaces, the host's
++        under (concat (mapcat (fn [d] (vs-files-under ctx (str src "/" d))) ["java" "javax" "clojure" "vs/base" "vs/cljs" "vs/host"])
++                      [(str src "/vs/cap.vs") (str src "/vs/host.vs")])
++        served (filter (fn [p] (str/starts-with? p (str src "/"))) (c/served-closure ctx))
++        files (vec (sort (distinct (filter (fn [p] (c/file? ctx p)) (concat served under)))))]
++    (c/core-surface-names ctx)
++    (doseq [f files]
++      (doseq [scan [scan-lines file-made file-ctors file-regs file-ns-name file-reg-classes quoted-idents registers? c/ns-requires]] (scan ctx f)))
++    (c/write-factory-notes! ctx (distinct (conj files (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs"))) to)))
+diff -ruN c0/test/vs/source_scans_test.vs c/test/vs/source_scans_test.vs
+--- c0/test/vs/source_scans_test.vs	2026-12-27 14:45:30.232579249 +0000
++++ c/test/vs/source_scans_test.vs	2026-12-27 14:45:30.287724820 +0000
+@@ -125,3 +125,27 @@
+   (is (= [] (differing (fn [f _] (long-forms (compiled f))) (fn [f _] (vec (ses/split-forms (compiled f)))))))
+   (doseq [t ["" "a" "a b" "a-1/x (b c)" "(a) b;c\nd" "\"x\" y" "\"x" "\\a b" "\\newline" "^x (y)" "'a" ")" "(a" "a,b" "#{a} [b] {c d}" "a\"b\"c" "Z a"]]
+     (is (= (long-forms t) (vec (ses/split-forms t))) (pr-str t))))
++
++;; ── what the factory answers ──────────────────────────────────────────────────────────────────────────────────────────
++
++(def tree "/tmp/vs-source-scans-test")
++
++(deftest the-factorys-answers
++  (let [put (fn [nm t] (let [p (str tree "/src/java/" nm)] (fs/mkdirs (fs/dirname p)) (fs/write-file p t) p))
++        a (put "util/A.vs" "(ns java.util.A (:require [b.c :as c]))\n(j/construct* \"x.Y\")\n(register-class! \"java.util.A\" {:ctor f \"size\" (fn [_] 1)})\n(.foo x)\n")
++        b (put "B.vs" "(def x 1)\n")
++        to (str tree "/scans")
++        of (fn [m] (merge {:vsroot tree :pwd "/" :env {} :memo (atom {}) :scans to} m))
++        ask (fn [ctx p] [(j/scan-lines ctx p) (c/ns-requires ctx p) (vec (j/java-classes ctx [p])) (vec (j/java-regs ctx ["size" "foo"] [p]))])
++        none (of {:scans (str tree "/absent")})
++        kept (fn [ctx p k] (c/own-lines ctx k p (fn [] ["scanned"])))]
++    (is (= 2 (j/write-factory-scans! (of {:env {"VS_LINK_CORE" "1"}}) to)))
++    (testing "are a scan's own" (doseq [p [a b]] (is (= (ask none p) (ask (of {}) p)) p)))
++    (testing "are read, not made again"
++      (is (= ["x.Y"] (kept (of {}) a "lits-v1")))
++      (is (= [] (kept (of {}) b "lits-v1"))))
++    (testing "do not stand for an edited source, a new kind of scan or a file outside the tree"
++      (put "util/A.vs" "(ns java.util.A)\n(j/construct* \"x.Z\")\n")
++      (is (= ["scanned"] (kept (of {}) a "lits-v1")))
++      (is (= ["scanned"] (kept (of {}) b "lits-v2")))
++      (is (= ["scanned"] (kept (of {:vsroot (str tree "/src")}) b "lits-v1"))))))
+diff -ruN c0/toolchain/vs-build.vs c/toolchain/vs-build.vs
+--- c0/toolchain/vs-build.vs	2026-12-27 14:45:30.247112908 +0000
++++ c/toolchain/vs-build.vs	2026-12-27 14:45:30.287331149 +0000
+@@ -1684,7 +1684,7 @@
+    whose members ask for later definitions (VS_LINK_CORE), shipped as valuescript-run.wasm + .run (its run list) + .key
+    (the dev image's rule: <pair sha16>-<HEAD:records id16>) in k, and built natively into this box's cache, as the dev
+    image is, for no launch to build; and THE WHOLE STREAM its own was selected from (vs.main.build full-stream) as
+-   valuescript-run.stream, its `key` the stream's name -> true when shipped. Refused while the records tree has uncommitted changes"
++   valuescript-run.stream, its `key` the stream's name; and THE FACTORY'S SCANS (vs.main.compose) as valuescript-run.scans -> true when shipped. Refused while the records tree has uncommitted changes"
+   [tree w work k]
+   (let [out (fn [a] (trimmed (or (:out (host/proc-run a {:out :capture :err :null})) "")))
+         rid (let [o (out ["git" "-C" tree "rev-parse" "HEAD:records"])] (.slice o 0 (min 16 (.-length o))))
+@@ -1695,11 +1695,12 @@
+           (do (say "run core: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --run-core") false)
+           (not (and (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" m] {:cwd tree :env {"VS_LINK_MESH" "1" "VS_LINK_CORE" "1" "VS_COMPILE_CACHE" "0"}}
+                                    (str w "/run-core.log")))
+-                    (exists? tw) (exists? (str work "/core.threads.run")) (exists? (str work "/core.threads.stream"))))
++                    (exists? tw) (exists? (str work "/core.threads.run")) (exists? (str work "/core.threads.stream")) (exists? (str work "/core.threads.scans"))))
+           (do (say "run core link FAILED (" w "/run-core.log)") false)
+           :else
+           (let [to (str k "/valuescript-run")]
+-            (doseq [[f t] [[tw (str to ".wasm")] [(str tw ".tcb.json") (str to ".wasm.tcb.json")] [(str work "/core.threads.run") (str to ".run")]]]
++            (doseq [[f t] [[tw (str to ".wasm")] [(str tw ".tcb.json") (str to ".wasm.tcb.json")] [(str work "/core.threads.run") (str to ".run")]
++                            [(str work "/core.threads.scans") (str to ".scans")]]]
+               (file/write-file t (file/read-file f)))
+             (file/write-file (str to ".key") (str key "\n"))
+             (let [from (trimmed (file/read-file (str work "/core.threads.stream"))) sd (str to ".stream")]

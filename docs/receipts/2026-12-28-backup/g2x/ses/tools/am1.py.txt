@@ -1,0 +1,23 @@
+import re,glob,pickle,os,collections
+F={};D={};pre=None
+sig=re.compile(r'^(?:VS_HIDDEN |__attribute__\S* |static )*((?:void|int32_t|int64_t|float|double|vs_r_\w+)) (\w+)\(vs_inst \*I([^)]*)\) ?(;|\{.*)$')
+oth=collections.Counter(); pres=collections.Counter()
+for f in sorted(glob.glob('c/module.n.*.c')):
+    L=open(f).read().split('\n'); i=0; first=None
+    while i<len(L):
+        m=sig.match(L[i])
+        if m and m.group(4)==';': D[m.group(2)]=L[i]; first=first or i
+        elif m:
+            j=i
+            if not L[i].rstrip().endswith('}') or L[i].count('{')!=L[i].count('}'):
+                j=i+1
+                while L[j]!='}': j+=1
+            F[m.group(2)]=(f,m.group(1),m.group(3),L[i:j+1]); 
+            if first is None: first=i
+            i=j
+        elif first is not None and L[i].strip(): oth[L[i][:90]]+=1
+        i+=1
+    pres['\n'.join(L[:first])]+=1
+print(len(F),'defs',len(D),'decls; preludes',len(pres),[ (len(a),b) for a,b in pres.most_common(3)]); print(oth.most_common(12))
+pickle.dump((F,D,pres.most_common(1)[0][0]),open('am.pkl','wb'))
+for n in ('U_802','U_917','U_914','U_879','U_1031'): print(n in F, len('\n'.join(F[n][3])) if n in F else '', '\n'.join(F[n][3])[:900] if n in F else '')

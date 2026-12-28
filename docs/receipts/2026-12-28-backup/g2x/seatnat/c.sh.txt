@@ -1,0 +1,7 @@
+#!/bin/bash
+# c.sh old|new: no-java.c over that vs-aot.c, in a copy of the aot folder's links
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/seatnat; A=$D/../../bench/after; T=/dev/shm/g2x/seatnat/$1; rm -rf $T; mkdir -p $T/engine/aot/test $T/engine/aot/out
+for x in $A/src/engine/*; do n=$(basename $x); [ $n = aot ] || ln -s $x $T/engine/$n; done
+for x in $A/src/engine/aot/*; do n=$(basename $x); case $n in test|out|vs-aot.c) ;; *) ln -s $x $T/engine/aot/$n;; esac; done
+cp $D/$1/src/engine/aot/vs-aot.c $T/engine/aot/; cp $D/new/src/engine/aot/test/no-java.c $T/engine/aot/test/
+gcc -Wall -Wno-format-truncation -Wno-unused-function -o $T/engine/aot/out/no-java-test $T/engine/aot/test/no-java.c -lm -lpthread 2>&1 | grep -E "error|warning" | head; $T/engine/aot/out/no-java-test 2>$T/err; echo "exit $?"; tail -5 $T/err | cut -c1-250

@@ -1,0 +1,19 @@
+# callers.py <wasm> <names> <definition name>…: which functions of a linked module call these (0 callers = none left)
+import sys,subprocess,re
+w,nf,*want=sys.argv[1:]; name={}
+for l in open(nf,encoding='latin1'):
+    p=l.rstrip('\n').split('\t')
+    if len(p)<2: p=l.split(None,1)
+    if len(p)>1 and p[0].isdigit(): name[int(p[0])]=p[1].strip()
+ids={i for i,n in name.items() if n in want or any(n.startswith(x+'~') for x in want)}
+if not ids: print('no function named',want); sys.exit(2)
+cur=None; hit={}
+p=subprocess.Popen(['wasm-objdump','-d',w],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+for l in p.stdout:
+    if b'func[' in l:
+        m=re.match(rb'^[0-9a-f]+ func\[(\d+)\]',l)
+        if m: cur=int(m.group(1)); continue
+    if b'| call ' in l or b'ref.func' in l:
+        m=re.search(rb'(?:call|ref\.func) (\d+)',l)
+        if m and int(m.group(1)) in ids and cur not in ids: hit[cur]=hit.get(cur,0)+1
+print('functions',{i:name[i] for i in sorted(ids)}); print('CALLERS',len(hit)); [print('  ',name.get(c,c),k) for c,k in hit.items()]

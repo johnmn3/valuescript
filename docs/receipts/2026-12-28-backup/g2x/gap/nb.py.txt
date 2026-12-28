@@ -1,0 +1,12 @@
+import sys
+r=[l.rstrip('\n').split('\t') for l in open(sys.argv[1],encoding='latin1')]
+r=[(int(a),b) for a,b in (x[:2] for x in r if len(x)>1)]; r.sort()
+pre=None
+import itertools
+for lo,hi in ((2100,6000),):
+    last=None
+    for a,b in r:
+        if lo<=a<=hi:
+            m=b.split('/')[0]
+            if m!=last: print(a,b); last=m
+print(r[0],len(r))

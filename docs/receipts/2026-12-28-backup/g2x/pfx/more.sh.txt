@@ -1,0 +1,2 @@
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx; F="unit orac" ; sed 's/^for t in new old/for t in new/' $D/all.sh > $D/all-new.sh; F="$F" bash $D/all-new.sh
+F=needs bash $D/all.sh

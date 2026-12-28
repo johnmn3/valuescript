@@ -1,0 +1,12 @@
+import re,sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/num/an'); from moved import defs
+R='/tmp/claude-0/s/034846819771/scratchpad/r2d/src/vs/'
+for f in('analyzer.vs','analyzer_scope.vs'):
+    T=open(R+f).read(); D=defs(R+f)
+    for n,t in D.items():
+        u=re.sub(r'(?<!\\);[^\n"]*\n','\n',t); q=re.sub(r'"(?:\\.|[^"\\])*"','""',u)
+        byte=[w for w in('string-length','str-last-slash','rt-str-find','.charCodeAt','cljs-slash-at','-last-dot','vs-str-index','cursor-') if re.search(r'\(?'+re.escape(w)+r'[\s\w-]',q)]
+        subs=len(re.findall(r'\(subs\s(?!"")',q)); cnt=re.findall(r'\(count\s+([^\s()]+)\)',q)
+        m=re.search(r'\((?:defn-?|def)\s+(?:\^\S+\s+)*'+re.escape(n)+r'[\s)]',T); line=T[:m.start()].count(chr(10))+1 if m else 0
+        if subs and byte: print('MIX-SUBS',f[:-3],line,n,byte,'subs',subs)
+        elif '.charCodeAt' in byte and cnt: print('MIX-COUNT',f[:-3],line,n,byte,'count',cnt)
+        elif subs: print('CHARS',f[:-3],line,n,'subs',subs,'count',cnt)

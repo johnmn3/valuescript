@@ -1,0 +1,8 @@
+import collections; from evd import *
+def tk(w): b=struct.pack('<I',w); return b.decode('latin1') if all(32<=x<127 for x in b) else hex(w)
+R={l:rd('sn/%s.ev'%l) for l in('i7','i9') if os.path.exists('sn/%s.ev'%l)}
+for l,a in R.items(): print(l,len(a),'children',len({e[2] for e in a}),collections.Counter(tk(e[3]) for e in a).most_common(12))
+if len(R)==2:
+    a,b=R['i7'],R['i9']; d=[i for i,(x,y) in enumerate(zip(a,b)) if (x[1:4],x[25:])!=(y[1:4],y[25:])]; print('first images whose head differs',d[:5])
+    for i in d[:4]:
+        for q,e in(('7',a[i]),('9',b[i])): print(q,i,'step',e[1],'child',e[2],tk(e[3]),struct.pack('<3I',*e[25:]).hex(),'<',' < '.join(nm(x) for x in e[4:25] if x)[:700])

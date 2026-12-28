@@ -1,0 +1,17 @@
+diff -ru a/src/vs/kernel/wasm/boot.vs b/src/vs/kernel/wasm/boot.vs
+--- a/src/vs/kernel/wasm/boot.vs	2026-12-27 03:24:23.169274520 +0000
++++ b/src/vs/kernel/wasm/boot.vs	2026-12-27 03:24:23.186642207 +0000
+@@ -17512,8 +17512,13 @@
+      ;; first block's end for i >= 4094, so a closure lifted after the session's 4,094th was never answered here, its pending
+      ;; def never framed, and its first call hit THE WALL — `E 5 3096 2 … clo-83a650cab8f67012`, do-rfn's #(…) under
+      ;; clojure.core.reducers' rfn macro; reducers alone compiled and ran it (rec4, 13:54 ET)
++     ;; A cid is "clo-" and 16 hex digits, always (jit_wasm.vs -cid-hex, program_runtime.vs $cidfix): any other leaf is none and
++     ;; is answered before the table is read. MEASURED before (2026-12-27, the install of VS's own 13,078 stored records):
++     ;; 124,254 leaves asked, 2,472 of them of a cid's form; 139.6 million rows compared, 2.2 million with this test first
+      (wasm/defn- ses_cidp [stg v]
+        (wasm/let [r 0 i 0]
++         (wasm/when (wasm/not= (wasm/i32-load v :offset 16) 20) (wasm/return 0))
++         (wasm/when (wasm/not= (wasm/i32-load v :offset 24) 762276963) (wasm/return 0))   ;; "clo-"
+          (wasm/set! r (wasm/i32-load stg :offset 4032))
+          (wasm/when (wasm/zero? r) (wasm/return 0))
+          (wasm/block d

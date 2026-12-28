@@ -1,0 +1,18 @@
+import re,pickle,collections
+S='/tmp/claude-0/s/034846819771/scratchpad/'; D=pickle.load(open('D.pkl','rb'))
+def fn(p):
+    t=open(p,encoding='latin1').read()
+    return re.findall(r'\(func (\$[^\s()]+)(?! *\(param[^)]*\)\s*\)\))',re.sub(r'\(import [^\n]*?\(func[^\n]*','',t) if 0 else t),t
+W={'kernel':S+'g2x/b5/em/kernel-base.wat','pr':'/dev/shm/g2x/byt/pr.wat','boot':'/dev/shm/g2x/b5em/boot.wat','vars':S+'la/s3/all/em/vars-base.wat'}
+R={}
+for m,p in W.items():
+    t=open(p,encoding='latin1').read(); imp=set(x for x in re.findall(r'\(import "[^"]*" "[^"]*" \(func (\$[^\s()]+)',t))
+    al=re.findall(r'\(func (\$[^\s()]+)',t); fs=[x for x in al if x not in imp]; R[m]=fs; print(m,len(al),len(imp),len(fs),fs[:3],fs[-3:])
+inv=collections.defaultdict(list)
+for i,n in D.items(): inv[n.split('/',1)[-1].split(':')[-1]].append(i)
+for m,fs in R.items():
+    o=collections.Counter()
+    for k,f in enumerate(fs):
+        for i in inv.get(f[1:],[]): o[i-k]+=1
+    print(m,o.most_common(8))
+pickle.dump(R,open('R.pkl','wb'))

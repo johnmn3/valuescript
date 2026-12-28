@@ -1,0 +1,2 @@
+cd /dev/shm/rx/rep
+for i in 1 2 3; do for c in cut2m cut3m; do l=${c}-$i; flock /home/user/k6logs/heavy.lock bash runk.sh $l $c; bash cmpk.sh $l $c 6 2>&1 | cut -c1-600; python3 -I oth.py $l; rm -rf /dev/shm/rx/rep/w-$l-1 /dev/shm/rx/rep/w-$l-2 /dev/shm/rx/rep/w-$l-a; gzip -q /tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep/$l/rows? /tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep/$l/err?; done; done; echo SIX-END

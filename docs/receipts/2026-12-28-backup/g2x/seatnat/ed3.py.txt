@@ -1,0 +1,20 @@
+f='new/test/vs/seat_native_test.vs'; s=open(f).read()
+i=s.index('(defn- ctx'); j=s.index('(doseq [k ["a"')
+s=s[:i]+'''(defn- ctx [aot k] {:pwd "/" :memo (atom {}) :sink-err (atom "") :env {"VS_AOT" aot "VS_JAVA_ROOTS" (str "/nowhere:" dir "/" k "/seat.vs-src")}})
+'''+s[j:]
+i=s.index('(deftest a-build-that-came'); j=s.index('(deftest a-program-without')
+s=s[:i]+'''(deftest a-build-that-came-about-says-nothing
+  (let [c (ctx "/usr/bin/true" "a")]
+    (is (= c (seat/native! c)))
+    (is (= c (seat/native! c)) "begun once")
+    (is (= c (seat/native-ready! c)))
+    (is (= c (seat/native-ready! c)) "asked again with no child of its own")
+    (is (= "" @(:sink-err c)))))
+
+(deftest a-build-that-did-not-is-said-before-the-program
+  (let [c (ctx "/usr/bin/false" "b")]
+    (is (= c (seat/native-ready! (seat/native! c))))
+    (is (re-find #"no native code" @(:sink-err c)))))
+
+'''+s[j:]
+open(f,'w').write(s)

@@ -1,0 +1,9 @@
+import sys
+def rd(p):
+    b=open(p,'rb').read(); i=0; R=[]
+    while i<len(b):
+        j=b.index(b'\n',i); h=b[i:j].split(); l=int(h[2]) if len(h)>2 else 0; R.append((h[0].decode(),int(h[1]),b[j+1:j+1+l])); i=j+1+l
+        if b[i:i+1]==b'\n': i+=1
+    return R
+if __name__=='__main__':
+    print('\n'.join('%d=%s:%s'%(n,t.decode(),t.decode()) for o,n,t in rd(sys.argv[1]) if o=='load'))

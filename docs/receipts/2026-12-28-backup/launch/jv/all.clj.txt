@@ -1,0 +1,9 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/deps.clj")
+(alter-var-root #'plan/changing memoize)
+(def builtin (str/split-lines (rd "/dev/shm/rx/builtin.txt")))
+(def ix0 (plan/index (into [["" (str "\n" (rd (str O "units/eve.deps")))]] (map (fn [f] [f (str "\n" (rd (str O "units/" f ".deps")))]) files))))
+(def rs (doall (for [n (range (count files)) :let [l (nth files n) txt (rd (str R "/src/" l)) used (plan/names-in ix0 txt) mt (plan/macro-text txt (filter (fn [d] (= (:part d) (inc n))) (:defs ix0)))
+                             r (plan/reach ix0 used (if mt (plan/names-in ix0 mt) []) builtin (fn [d] (= 0 (:part d))))]]
+          [l (count (:run r)) (count (:fact r)) (some? mt)])))
+(println "files" (count rs) "only facts" (count (filter (fn [r] (= 0 (second r))) rs)) "everything" (map (comp last (fn [r] (str/split r #"%")) first) (filter (fn [r] (> (second r) 9000)) rs)))
+(println "with macros of their own" (count (filter last rs)) "run counts" (sort (map second (remove (fn [r] (= 0 (second r))) rs))))

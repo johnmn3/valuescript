@@ -1,0 +1,8 @@
+(ns rt.use
+  (:require [rt.node :as node] [rt.dash-ed.parts])
+  (:import [rt.node TextNode RecNode]
+           [rt.dash_ed.parts PartOne]
+           [org.apache.commons.codec.binary Hex]))
+(defn go []
+  [(node/render (TextNode. "hi") {}) (instance? TextNode (TextNode. 1)) (node/render (RecNode. 1) {:k 2})
+   (instance? rt.node.INode (TextNode. 1)) (.size (PartOne. 3)) (Hex/encodeHexString (.getBytes "hi"))])

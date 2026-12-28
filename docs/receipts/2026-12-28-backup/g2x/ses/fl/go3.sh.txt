@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/fl
+for x in "direct direct.in exec lazy" "direct-old direct-old.in exec lazy"; do echo "=== $x"; bash sess.sh $x | grep '^E\|^R\|rc'; rm -rf out/${x%% *}/w; done

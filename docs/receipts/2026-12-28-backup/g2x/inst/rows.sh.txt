@@ -1,0 +1,18 @@
+#!/bin/bash
+# first.sh <tree> <label> <program.vs>: a first launch over usermanager's libraries, an installed home in memory, the vs-load processes sampled (PRE=)
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; T=$1; O=/dev/shm/g2x/inst/$2; [ -e $O ] && { echo exists; exit 1; }
+disk() { df -m / | awk 'NR==2{print $4}'; }; ram() { /home/user/k6logs/ram | tr -dc 0-9; }
+[ "$(ram)" -ge 5000 ] && [ "$(disk)" -ge 3000 ] || { echo "ram or disk short: $(ram) $(disk)"; exit 9; }
+mkdir -p $O; cp -a $B/home-installed $O/home; cp $3 $O/; R="$(tr -d '\n' < /home/user/um-deps/roots-k6.txt)"; N=$(basename $3)
+cat > $O/embed <<EOF
+#!/bin/bash
+unset LD_PRELOAD
+case "\$*" in *--exec-load*) tee $O/session.in | $T/src/engine/aot/out/vs-embed-native "\$@" 2>> $O/session.log; r=\${PIPESTATUS[1]}; d=\$(ls -d $O/home/.cache/vs/run-records/*/*/work); printf '%s\\n' "\$@" > $O/session.args; cp -a "\$d" $O/work; cp -a "\$d/../src" $O/src; exit \$r;;
+*) exec $T/src/engine/aot/out/vs-embed-native "\$@" 2>> $O/session.log;; esac
+EOF
+chmod +x $O/embed
+exec > >(tee $O/log) 2>&1; cd $O; s=$(date +%s%N); echo "label $2, started $(TZ=America/New_York date '+%-I:%M:%S %p ET') ($((s/1000000))), tree $(git -C $T log -1 --format=%H) + $(git -C $T status --porcelain | wc -l) changed, ram $(ram), disk $(disk), load $(cut -d' ' -f1-3 /proc/loadavg)"
+setsid env -i HOME=$O/home PATH=/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt VS_EMBED=$O/embed VS_CLJ_ROOTS="$R" ${PRE:+LD_PRELOAD=$PRE} timeout --foreground ${LIM:-420} $T/bin/vs run $N > out1 2> err1 < /dev/null & P=$!
+( while kill -0 $P 2>/dev/null; do [ "$(disk)" -ge 300 ] && [ "$(ram)" -ge 600 ] || { echo "VOID: / under 300 MB or memory under 600 MB"; kill -TERM -- -$P; }; sleep 2; done ) & V=$!
+python3 -I $B/../g2x/seat/rt/samp.py $O/procs $P $s & S=$!; wait $P; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms, printed: $(head -c 200 out1)"; wait $S $V; tail -4 err1 | cut -c1-300
+mkdir $O/rr; cp -a $O/home/.cache/vs/run-records $O/rr/ ; cd /; rm -rf $O/home; du -sm $O; du -sm $O/rr

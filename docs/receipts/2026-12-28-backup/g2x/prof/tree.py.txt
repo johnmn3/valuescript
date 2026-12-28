@@ -1,0 +1,19 @@
+import pickle,sys,collections
+R=pickle.load(open('/dev/shm/g2x/pr/r.pkl','rb')); root=sys.argv[1]; mn=float(sys.argv[2]); 
+S=[]
+for r in R:
+    r=r[::-1]
+    k=[i for i,f in enumerate(r) if f==root or (root.endswith('@') and root in f)]
+    if k: S.append(r[k[0]:])
+n=len(S); print(n,'of',len(R))
+def go(S,d,ind):
+    c=collections.defaultdict(list); self=0
+    for r in S:
+        if len(r)>d: c[r[d]].append(r)
+        else: self+=1
+    for f,l in sorted(c.items(),key=lambda x:-len(x[1])):
+        p=100*len(l)/n
+        if p>=mn: 
+            e=sum(1 for r in l if len(r)==d+1)
+            print('%s%.1f %s%s'%(' '*ind,p,f,' (self %.1f)'%(100*e/n) if e else '')); go(l,d+1,ind+1)
+go(S,0,0)

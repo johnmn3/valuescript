@@ -1,0 +1,20 @@
+label wr-new1, VS's own writer, start: 8:29:50 AM ET, load 0.66 1.36 1.73 , free 6086 MB, disk  1724 MB
+RECORDS-UNPLACED lib%tmp%claude-0%s%034846819771%scratchpad%bench%after%src%vs%interop.vs: 2 units stand at no form the session named, vavs.interop/construct, vavs.interop/invoke — the records do not hold the whole file
+RECORDS-UNPLACED lib%dev%shm%rx%wv%hv2%vs%toolchain%records.vs: 1 units stand at no form the session named, vavs.toolchain.records/cat* — the records do not hold the whole file
+vs: hv.vs is linked whole: its records do not hold it (lib%tmp%claude-0%s%034846819771%scratchpad%bench%after%src%vs%interop.vs, lib%dev%shm%rx%wv%hv2%vs%toolchain%records.vs)
+read in 729 ms; cut decided in 2118 ms: 36 [48 28] 4
+cut-harvest! left 0 [] 85382 ms
+  888 sessions' input written
+  901 session of 48 files
+  17437 its records written
+  17438 session of 28 files
+  40637 its records written
+  55474 what the last files reach
+  55747 the first session
+  81029 its records written
+  83804 records stamped
+whole program 358988 ms
+least free 3118 MB
+end: 8:35:50 AM ET, load 1.47 1.61 1.71 , free 5664 MB, disk  1724 MB
+files that differ from vs7c's records: 0 of 15934
+WR-END

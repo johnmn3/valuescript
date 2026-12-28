@@ -1,0 +1,9 @@
+import re,sys
+o=open('/dev/shm/rx/main-vs.out','rb').read().split(b'\n'); W={}
+for l in open('/dev/shm/rx/main-vs.err','rb').read().split(b'\n'):
+    w=l.split(b' ')
+    if w[0]==b'W' and len(w)==4: W[int(w[2])]=(int(w[1]),int(w[3]))
+for l in o:
+    w=l.split(b' ')
+    if l.startswith(b'V ') and re.search(sys.argv[1].encode(),w[-1]):
+        r=int(w[4]); print(w[1:3],w[-1].decode(),[W[i] for i in range(r,r+4) if i in W and W[i][0]==W[r][0]],[x.split(b' ')[-1].decode() for x in o if x.startswith(b'J %d '%r)])

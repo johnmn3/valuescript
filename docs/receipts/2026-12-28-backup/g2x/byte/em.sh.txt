@@ -1,0 +1,1 @@
+cd /dev/shm/g2x/me/em; for n in n_icast n_ucast n_abs bc_build bc_each byte_box cast_box rt_bytep; do s=$(date +%s%N); timeout 300 bash one.sh program_runtime $n > /tmp/claude-0/s/034846819771/scratchpad/g2x/byte/em.$n 2>&1; echo "$n rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; done

@@ -1,0 +1,160 @@
+diff -Nru old/src/vs/kernel/wasm/program_runtime.vs new/src/vs/kernel/wasm/program_runtime.vs
+--- old/src/vs/kernel/wasm/program_runtime.vs	2026-12-28 06:06:38.253798888 +0000
++++ new/src/vs/kernel/wasm/program_runtime.vs	2026-12-28 09:43:43.248800964 +0000
+@@ -19800,15 +19800,15 @@
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br l)))))
+      ;; LETFN HOISTING. `(letfn [(f …) (g …)] body)` whose fns capture nothing but the letfn's
+-     ;; own bindings: each fn becomes a program fn DEF under a private name (0x01 "lfn" + its node address
+-     ;; in hex — no program can spell it), every reference to a binding becomes a reference to that name
++     ;; own bindings: each fn becomes a program fn DEF under a private name (0x01 "lfn" + its number in the
++     ;; form, $form_nth — no program can spell it), every reference to a binding becomes a reference to that name
+      ;; (the IRLocal re-tagged an IRSymRef in place: a call resolves by name at the link, a value through
+      ;; h.V's clo0(name) — mutual recursion included), and the letfn node becomes an IRDo of its body. The
+      ;; root answers IRDo [hoisted defs… root]. MEASURED: every letfn gapped at w5-emit-typed#6 (the value
+      ;; emitter has no IRLetfn arm) — parse.vs's parse-sexpr (read-one / read-list, mutually recursive).
+      ;; A letfn whose fns capture an outer local, or are multi-arity / variadic, is left as it is.
+-     ;; THE FORM IN A PRIVATE NAME. A node's address tells the names of one compile apart, and no more: a program run from its
+-     ;; records holds definitions of several sessions, whose addresses repeat, and two private names that are one name are one
++     ;; THE FORM IN A PRIVATE NAME. A number tells the names of one form apart, and no more: a program run from its records
++     ;; holds definitions of many forms and several sessions, whose numbers repeat, and two private names that are one name are one
+      ;; function. So THE SESSION gives each form's digest before its stages (boot.vs ses_unit: $formtext), and a private name
+      ;; carries it. MEASURED before (2026-12-27, test/hosts/private-names): two files, each with a letfn, compiled by two
+      ;; sessions alike up to there: a program of both answered `:a1 :a2 :a1 :b2`, the second file's f with the first's body
+@@ -19854,13 +19854,31 @@
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br l)))
+          (kernel/string_create b 8)))
+-     ;; the private name s with the form's digest, where a session gave one
+-     (wasm/defn- lf_ofform [s]
+-       (wasm/let [d 0]
++     ;; THE NUMBER IN A PRIVATE NAME: 1, 2, … among the private names of the forms with this digest, so a form names its
++     ;; functions alike wherever it is compiled. It was the node's address, which moves with all that was compiled before and between two
++     ;; runs. MEASURED before (2026-12-28, one program launched twice from one source): one letfn's function was lfn4e7d1540
++     ;; in the first launch's records and lfn4edd23c0 in the second's
++     (wasm/defn- form_nth []
++       (wasm/let [k 0 v 0 n 0]
++         (wasm/set! k (intern_leaf (scat (mklit 980313601 0 4) (lf_hex (form_digest)))))   ;; 01 'f' 'n' ':'
++         (wasm/set! v (vars/vr-find-str k))
++         (wasm/set! n (wasm/+ (wasm/if v (runtime/runtime_unbox_i32 v) 0) 1))
++         (wasm/drop (vars/vr-set k (cbox_i32 n)))
++         n))
++     ;; the private name s with the form's digest, where a session gave one, and with h, the content of what it names ($cidh,
++     ;; as a closure's name is). One text may stand twice in a file and a macro in it mean something else the second time; a
++     ;; session that compiles only the second (the first's records kept) counts from 1 again, and two texts may have one
++     ;; digest: so the number and the digest alone could give two functions one name. With the content in it, two private names
++     ;; are one name only when their code is one
++     (wasm/defn- lf_ofform [s :- :i32 h :- :i64]
++       (wasm/let [d 0 c 0]
+          (wasm/set! d (form_digest))
+-         (intern_leaf (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s))))   ;; "-"
+-     (wasm/defn- lf_name [f]
+-       (lf_ofform (scat (mklit 1852206081 0 4) (lf_hex f))))   ;; 01 'l' 'f' 'n'
++         (wasm/set! c (scat (scat (mklit 45 0 1) (lf_hex (wasm/i32-wrap-i64 (wasm/shr-u h 32N)))) (lf_hex (wasm/i32-wrap-i64 h))))   ;; "-"
++         (intern_leaf (scat (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s) c))))
++     (wasm/defn- lf_cid {:return :i64} [x]
++       (cidh (wasm/i64-const "0xcbf29ce484222325") x 0))
++     (wasm/defn- lf_name [h :- :i64]
++       (lf_ofform (scat (mklit 1852206081 0 4) (dec_leaf (form_nth))) h))   ;; 01 'l' 'f' 'n'
+      ;; re-tag every IRLocal whose slot is bound in $bs (a letfn bindings list [local fn …]) -> IRSymRef $nms[j]
+      ;; and an IRFn among them sheds the bindings' slots from its closedOver ($meta_co_drop): their refs are names now, so a
+      ;; capture of one would read a local the hoist took out of the frame. MEASURED on main's builder 9e1619396 (EM0): a
+@@ -20006,7 +20024,7 @@
+          1))
+      ;; hoist every hoistable IRLetfn under $x; the lifted defs are appended to kernel vec $acc (returned)
+      ;; L12 round 3 (the hoist divergence): a nested fn def below a branch or a fn body that CAN leave its frame (no arm
+-     ;; captures a local) has its BODY lifted as a program def under a PRIVATE name — 0x01 "hb" + name + "#" + the site's address (one
++     ;; captures a local) has its BODY lifted as a program def under a PRIVATE name — 0x01 "hb" + name + "#" + the site's number (one
+      ;; name per SITE: two same-named defs under different branches stay two defs), which no program can
+      ;; spell — so the compiled path the hoist proved still serves the body, and the def at its site becomes `(def name
+      ;; <private name>)`: a value def whose init is a value-position ref of the private name (a fn value by name; a
+@@ -20020,12 +20038,12 @@
+          (wasm/set! nm (uzp (wasm/i32-load (wasm/+ x 24))))
+          (wasm/when (wasm/<=u nm 65535) (wasm/return acc))
+          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return acc))
+-         ;; the private name: 0x01 "hb" + the public name + "#" + the decimal address of THIS site's IRDef (L12 round 5, M4: a name
++         ;; the private name: 0x01 "hb" + the public name + "#" + THIS site's number in its form (L12 round 5, M4: a name
+          ;; of the public name alone was shared by every same-named def below a branch, so `(if false (defn pf [] 1) (defn pf [] 2))`
+          ;; lifted two defs of ONE name and the link's first-wins resolution gave both sites the first body: the else arm that ran
+-         ;; answered 1 where Clojure answers 2). A compile frees nothing, so a site's address names it for the whole compile,
+-         ;; and with the form's digest among a program's records ($lf_ofform).
+-         (wasm/set! p (lf_ofform (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x))))   ;; 0x01 'h' 'b' little-endian
++         ;; answered 1 where Clojure answers 2). $form_nth numbers it, and the form's digest and its own content name it among a
++         ;; program's records ($lf_ofform).
++         (wasm/set! p (lf_ofform (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf (form_nth))) (lf_cid init)))   ;; 0x01 'h' 'b' little-endian
+          (wasm/set! x2 (ppblk 1313097030 3))
+          (wasm/i32-store (wasm/+ x2 24) p)
+          (wasm/i32-store (wasm/+ x2 28) init)
+@@ -20081,7 +20099,7 @@
+      ;; capturing one stays whole — and its calls go through the var ($rd_mark). A straight-line one keeps the hoist and the
+      ;; direct call. $lf_child_cd is the one place the rule lives.
+      (wasm/defn- lf_walk [x acc cd]
+-       (wasm/let [n 0 i 0 bs 0 m 0 nms 0 j 0 f 0 d 0 body 0 l 0 dk 0 tk 0]
++       (wasm/let [n 0 i 0 bs 0 m 0 nms 0 j 0 f 0 d 0 body 0 l 0 dk 0 tk 0 h :- :i64 0]
+          (wasm/when (wasm/zero? (pw_ok x)) (wasm/return acc))
+          (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load x) 1313623875) (wasm/= (wasm/i32-load x) 1314085197))
+            (wasm/return acc))
+@@ -20126,11 +20144,12 @@
+            (wasm/set! bs (wasm/i32-load (wasm/+ x 24)))
+            (wasm/set! m (wasm/shr-u (wasm/i32-load (wasm/+ bs 16)) 1))
+            (wasm/set! nms (ppblk 1818850164 m))
++           (wasm/set! h (lf_cid x))   ;; the whole letfn's: its fns name one another
+            (wasm/block d
+              (wasm/loop lp
+                (wasm/br-if d (wasm/>= j m))
+                (wasm/i32-store (wasm/+ (wasm/+ nms 24) (wasm/shl j 2))
+-                 (lf_name (wasm/i32-load (wasm/+ (wasm/+ bs 28) (wasm/shl j 3)))))
++                 (lf_name h))
+                (wasm/set! j (wasm/+ j 1))
+                (wasm/br lp)))
+            (wasm/set! body (wasm/i32-load (wasm/+ x 28)))
+diff -Nru old/test/hosts/private-names/driver.vs new/test/hosts/private-names/driver.vs
+--- old/test/hosts/private-names/driver.vs	2026-12-28 06:06:38.257041237 +0000
++++ new/test/hosts/private-names/driver.vs	2026-12-28 12:40:02.556114383 +0000
+@@ -35,6 +35,46 @@
+ (check! "both" ["a" "b"] ":a1 :a2 :b1 :b2")
+ (put! "k/a.clj" (str/replace (lib "a") "(defn f " "(defn z [x] (str x 1))\n(defn f "))
+ (check! "a function above" ["a" "b"] ":a1 :a2 :b1 :b2")
++;; the names themselves, as the records of m.vs keep them: 0x01 "lfn…", 0x01 "hb…", and a closure's, clo-…
++(def kept (str (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache")) "/vs/run-records"))
++(defn sh "the output of a command: this program itself reads its own folder only" [& a] (:out (h/proc-run (vec a) {:in :null :out :capture :err :capture})))
++(defn trees [] (remove str/blank? (str/split-lines (or (sh "find" kept "-mindepth" "2" "-maxdepth" "2" "-name" (str "*" (str/replace (str dir "/m.vs") "/" "%"))) ""))))
++(defn names []
++  (set (for [t (trees) p (str/split-lines (or (sh "find" (str t "/records") "-mindepth" "2" "-maxdepth" "2") ""))
++             :let [n (subs p (min (count p) (count (str t "/records/"))))]
++             :when (or (str/starts-with? n "_/%01lfn") (str/starts-with? n "%01hb") (str/starts-with? n "_/clo-"))]
++         n)))
++;; the program's records gone: what stands after the next run was written by it
++(defn forget! [] (doseq [t (trees)] (sh "rm" "-rf" t)))
++(defn same! [what a b]
++  (let [ok? (and (seq a) (every? b a))]
++    (println (str (if ok? "ok   " "FAIL ") what (if ok? "" (str ": " (pr-str a) ", then " (pr-str b)))))
++    (when-not ok? (swap! bad inc))))
++(put! "k/a.clj" (lib "a"))
++(forget!)
++(check! "a again" ["a"] ":a1 :a2")
++(let [before (names)]
++  (forget!)
++  (put! "k/a.clj" (str/replace (lib "a") "(defn f " "(defn z [x] (let [y (str x 1)] (if (= y \"\") [x y] {:x x :y y})))\n(defn f "))
++  (check! "a function above, alone" ["a"] ":a1 :a2")
++  (same! "it changes no name below it" before (names)))
++;; a named fn's own slot is in its closure's content: numbered in its form (vs.analyzer self-slot-next), not in the session
++(def named "(defn n [g] (fn nm [x] (g x)))\n")
++(put! "k/a.clj" (str (lib "a") named))
++(forget!)
++(check! "a named fn" ["a"] ":a1 :a2")
++(let [before (names)]
++  (forget!)
++  (put! "k/a.clj" (str (str/replace (lib "a") "(defn f " "(defn z [g] (fn zz [x] (g (g x))))\n(defn f ") named))
++  (check! "a named fn above it" ["a"] ":a1 :a2")
++  (same! "it changes no closure's name below it" before (names)))
++;; one text twice, whose macro means something else the second time: two functions, two names
++(put! "k/a.clj" (str "(ns k.a)\n(def at (atom []))\n(defmacro m [] 1)\n(swap! at conj (letfn [(g [] (m))] (g)))\n(defmacro m [] 2)\n"
++                     "(swap! at conj (letfn [(g [] (m))] (g)))\n(defn f [_] @at)\n(defn b [_] :a2)\n"))
++(check! "one text twice" ["a"] "[1 2] :a2")
++;; and the second of the two compiled again alone
++(put! "k/a.clj" (str/replace (fs/read-text (str dir "/k/a.clj")) "[] 2)" "[] 3)"))
++(check! "one text twice, the second's macro edited" ["a"] "[1 3] :a2")
+ (fs/rm-rf dir)
+ (println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
+ (System/exit (if (= 0 @bad) 0 1))

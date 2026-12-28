@@ -1,0 +1,2 @@
+W=/tmp/claude-0/s/034846819771/scratchpad/g2x/prof; rm -f /dev/shm/g2x/pr/out.* /dev/shm/g2x/pr/funcs
+N=2 LIM=60 bash $W/um.sh plain 3; PRE=/dev/shm/g2x/pr/s.so N=4 LIM=80 bash $W/um.sh pf 3; ls -la /dev/shm/g2x/pr

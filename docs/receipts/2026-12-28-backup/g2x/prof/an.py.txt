@@ -1,0 +1,9 @@
+import pickle,collections,sys
+R=pickle.load(open('/dev/shm/g2x/pr/r.pkl','rb')); n=len(R)
+s=collections.Counter(r[0] for r in R); print('SELF',n)
+for f,c in s.most_common(45): print('  %5.1f%% %s'%(100*c/n,f))
+inc=collections.Counter()
+for r in R:
+    for f in set(r): inc[f]+=1
+print('INCL')
+for f,c in inc.most_common(int(sys.argv[1]) if len(sys.argv)>1 else 110): print('  %5.1f%% %s'%(100*c/n,f))

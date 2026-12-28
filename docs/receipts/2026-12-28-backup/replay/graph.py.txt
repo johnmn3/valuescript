@@ -1,0 +1,60 @@
+import re,collections,os,glob,sys
+S='/tmp/claude-0/s/034846819771/scratchpad'; W='/dev/shm/rx/rep/'; run=sys.argv[1]; inn=sys.argv[2]
+d=open(W+inn+'/in','rb').read(); i=0; ops={}
+while i<len(d):
+    j=d.index(b'\n',i); op,r,n=d[i:j].decode().split(); n=int(n); ops[int(r)]=(op,d[j+1:j+1+n].decode('latin1')); i=j+1+n
+t={}; t0=None
+for l in open(S+'/bench/runs/rep/%s/rows'%run,encoding='latin1'):
+    f=l.split(' ',3)
+    if t0 is None: t0=float(f[0])
+    if len(f)>2 and f[1]=='R' and f[2].strip().isdigit() and int(f[2]) in ops: t[int(f[2])]=float(f[0])
+rs=sorted(t); wall={r:t[r]-(t[rs[k-1]] if k else t0) for k,r in enumerate(rs)}
+load=[(r,p) for r,(op,p) in sorted(ops.items()) if op=='load' and not p.startswith('facts-')]
+nsof={}
+def nsname(x):
+    x=re.sub(r'"(?:[^"\\]|\\.)*"','""',x); x=re.sub(r';[^\n]*','',x); k=x.index('(ns')+3
+    while True:
+        while x[k] in ' \n\t\r,': k+=1
+        if x[k]!='^': return re.match(r'[^\s()\[\]{}"]+',x[k:])[0]
+        k+=1
+        if x[k]=='{':
+            q=0
+            while True:
+                q+={'{':1,'}':-1}.get(x[k],0); k+=1
+                if q==0: break
+        else: k+=re.match(r'\S+',x[k:]).end()
+for r,p in load: nsof[p]=nsname(ops[r-1][1]) if ops[r-1][0]=='eval' and '(ns' in ops[r-1][1] else p.split('%')[-1]
+R=glob.glob(S+'/bench/runs/after-3/kept/run-records/*/*/')[0]+'records/'
+defs=collections.defaultdict(set); uses=collections.defaultdict(set)
+for dd,_,fs in os.walk(R):
+    if 'record' in fs:
+        x=open(dd+'/record','rb').read().decode('latin1'); s=re.search(r'\nsource ([^\n]*)',x)[1]; n=x.split('\n')[1][5:]
+        if not n.startswith('clo-'): defs[n].add(s)
+        uses[s]|=set(re.findall(r'\nleaf \S+ \d+ "([^"\n]*)"',x))
+        if 'deps' in fs: uses[s]|=set(open(dd+'/deps',encoding='latin1').read().split('\n'))
+L=[p for _,p in load]; idx={p:k for k,p in enumerate(L)}; G={p:set() for p in L}; byns={nsof[p]:p for p in L}
+for r,p in load:
+    for u in uses.get(p,()):
+        for s in defs.get(u,()):
+            if s in idx and idx[s]<idx[p]: G[p].add(s)
+    for n,q in byns.items():
+        if idx[q]<idx[p] and re.search(r'[\s\[(]'+re.escape(n)+r'[\s\])]',ops[r-1][1]): G[p].add(q)
+wt={p:wall.get(r,0)+wall.get(r-1,0) for r,p in load}
+print('requests answered',len(t),'of',len(ops),'; loads',len(L),'their time %.1f s'%sum(wt.values()),'; everything %.1f s'%(t[rs[-1]]-t0),'; no records found for',[nsof[p] for p in L if p not in uses][:6])
+lev={}; fin={}; prev={}
+for p in L:
+    lev[p]=1+max([lev[q] for q in G[p]],default=0); q=max(G[p],key=lambda x:fin[x],default=None); fin[p]=wt[p]+(fin[q] if q else 0); prev[p]=q
+for k in sorted(set(lev.values())):
+    v=[p for p in L if lev[p]==k]; print('level',k,'files',len(v),'%.1f s'%sum(wt[p] for p in v),' '.join('%s %.1f'%(nsof[p],wt[p]) for p in sorted(v,key=lambda p:-wt[p])[:4]))
+e=max(fin,key=fin.get); ch=[]; q=e
+while q: ch.append('%s %.1f'%(nsof[q],wt[q])); q=prev[q]
+print('longest chain, sum of its files own measured times %.1f s:'%fin[e],' <- '.join(ch))
+un={p:p for p in L}
+def fd(x):
+    while un[x]!=x: x=un[x]
+    return x
+for p in L:
+    for q in G[p]: un[fd(p)]=fd(q)
+c=collections.defaultdict(list)
+for p in L: c[fd(p)].append(p)
+print('groups with nothing between them:',sorted([(round(sum(wt[x] for x in v),1),len(v),nsof[v[0]]) for v in c.values()],reverse=True)[:10])

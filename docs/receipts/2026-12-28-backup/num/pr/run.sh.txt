@@ -1,0 +1,4 @@
+# run.sh <file> <core def|vs> <tag> [roots]: one run in one slot
+[ -n "$4" ] && { M=/tmp/claude-0/s/034846819771/scratchpad/num/tr; case $3 in green.def) bash $M/one.sh def $M/toolchain_linktools_test.vs;; green.vs) bash $M/one.sh vs $M/pkt_a6c_collections_static_test.vs;; *) bash $M/one.sh vs /home/user/valuescript/test/vs/fin_u15_hash_test.vs;; esac; exit 0; }
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; export TMPDIR=$N/tmp VS_PROMOTE=1000000000; [ -n "$4" ] && export VS_CLJ_ROOTS=$4 VS_EVE_STREAM=0
+[ $2 = vs ] && export VS_CORE=vs || unset VS_CORE; cd $N/pr; s=$(date +%s); timeout 285 /home/user/valuescript/bin/vs run $N/pr/$1 > $3.out 2> $3.err; echo "$1 $2 $3 rc=$? $(($(date +%s)-s)) s"; tail -2 $3.err | cut -c1-300; grep -E 'passed|FAIL|ERROR' $3.out | cut -c1-400

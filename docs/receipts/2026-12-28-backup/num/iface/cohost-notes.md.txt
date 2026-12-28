@@ -1,0 +1,10 @@
+# For the cohost.cljc repository (vendor/cohost comes from it). Found 2026-12-25; from reading, runs pending.
+
+1. src/cohost/shim.cljc:686, interface-preds, `clojure.lang.IBlockingDeref`: `(or (h-deref? %) …)` answers true for
+   every value the host can deref. Clojure 1.12.5: `(instance? clojure.lang.IBlockingDeref (atom 1))` is false (so for
+   a ref, an agent, a var, a delay, a volatile and a reduced), and `(deref (atom 1) 20 :late)` throws
+   ClassCastException (cannot be cast to java.util.concurrent.Future). Wanted: its own host question
+   (:blocking-deref?), beside :deref?.
+2. src/cohost/shim.cljc:4358, -hashCode (and Util-hash through it): a keyword, a map, a vector, a set and a list fall to
+   Util-hasheq, which is `hash`. Clojure 1.12.5: (.hashCode :a) 1013910569, (.hashCode {:a 1}) 1013910568.
+   Which kinds are wrong on VS: see the shim run (hc/shim.jvm against hc/shim.out), not run yet.

@@ -1,0 +1,9 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r] '[vs.toolchain.session :as ses] '[clojure.string :as str])
+(let [R (System/getenv "REF") lim (ses/type-limit "/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm")
+      own (for [f (file-seq (java.io.File. (str R "/records"))) :when (= "record" (.getName ^java.io.File f)) :let [t (rd (.getPath ^java.io.File f)) s (second (re-find #"\nsource ([^\n]*)" t))] :when (str/includes? s "%after%src%")] (r/read-record t))
+      ty (keep (fn [x] (when (and (:type x) (ses/type-fits? (:type x) lim)) [(:name x) (:type x)])) own)
+      b (str (vs.toolchain.bytes/join-bytes (concat ["VSRB" (vs.toolchain.bytes/byte-str 1)] (@#'r/type-entries ty) [(vs.toolchain.bytes/uleb 0)])))]
+  (with-open [o (java.io.FileOutputStream. "/dev/shm/rx/rep/i-st2/w/types.vsrb")] (.write o (.getBytes b "ISO-8859-1")))
+  (println "own records" (count own) "types" (count ty) "limit" lim "bytes" (count b)))
+(shutdown-agents)

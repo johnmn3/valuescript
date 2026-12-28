@@ -1,0 +1,6 @@
+import pickle,collections
+T,N=pickle.load(open('/dev/shm/rx/rep/s1.pkl','rb')); n=len(N); print(n,'samples',(T[-1]-T[0])/1000,'s; depth max',max(map(len,N)),'at 199+:',sum(len(s)>=198 for s in N))
+L=collections.Counter(s[0].rsplit('@',1)[-1] if '@' in s[0] else '-' for s in N); print(L.most_common(12))
+slf=collections.Counter(s[0] for s in N); inc=collections.Counter(x for s in N for x in set(s))
+print('SELF'); [print('%5.1f%% %s'%(100*v/n,k)) for k,v in slf.most_common(55)]
+print('INCL'); [print('%5.1f%% %s'%(100*v/n,k)) for k,v in inc.most_common(150)]

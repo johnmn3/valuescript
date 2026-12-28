@@ -1,0 +1,5 @@
+W=/tmp/claude-0/s/034846819771/scratchpad/g2x/prof; O=/dev/shm/g2x/pr
+r(){ echo "$1: $(N=0 LIM=60 bash $W/um.sh $1 3 | grep -a 'FIRST\|equal' | tr '\n' ' ') $(grep -a 'HOOKED\|records installed' $O/run-$1/err | cut -c1-140 | tr '\n' ' ')"; }
+MAN=$O/sv.man r warm
+for i in 3 4; do r o$i; MAN=$O/sv.man r s$i; HH=1 HN=1 PRE=$O/h.so MAN=$O/sv.man r sb$i; echo "JVM: $(bash /tmp/claude-0/s/034846819771/scratchpad/la/p5/jvm.sh $i | tail -1)"; done
+rm -f $O/out.*; FN=$O/funcs PRE=$O/s.so MAN=$O/sv.man r pf2; ls $O/out.*

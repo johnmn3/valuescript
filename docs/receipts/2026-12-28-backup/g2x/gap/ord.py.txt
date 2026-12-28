@@ -1,0 +1,20 @@
+import re,collections
+R="/dev/shm/rc-d/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/"
+fs=[re.split(r'[ \t]',l)[-1] for l in open(R+'plan') .read().split('\n') if l.startswith('u ')]
+ns={}
+import os
+V=collections.defaultdict(set); mx={}
+for l in open(R+'dumped/harvest.rows',encoding='latin1'):
+    t=l.split(' ')
+    if t[0]=='K': mx.setdefault(int(t[1]),0)
+    if t[0]=='F' and int(t[1])>3: V[int(t[1])].add(t[-1] if 0 else t[7] if len(t)>7 else '')
+# rows Z..: file index?
+import itertools
+print(len(fs)); 
+row={}
+for l in open(R+'dumped/harvest.rows',encoding='latin1'):
+    t=l.split(' ')
+    if t[0] in 'RV' and 4<=int(t[1])<=291: row.setdefault(t[0]+t[1],[]).append(t)
+for i in list(range(0,8))+[142,143]:
+    rid=4+2*i
+    print(rid,fs[i][-60:],len(row.get('V%d'%rid,[])),row.get('V%d'%rid,[['']])[-1],row.get('R%d'%rid,[['']])[0])

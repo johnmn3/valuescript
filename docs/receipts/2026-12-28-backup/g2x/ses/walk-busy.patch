@@ -1,0 +1,27 @@
+--- a/src/vs/analyzer.vs
++++ b/src/vs/analyzer.vs
+@@ -27414,9 +27414,15 @@
+ ;; caller tells the two by identity, so no nil crosses to boot.vs (MEASURED, dev image 1bce21e3: this answered nil for
+ ;; a standing form, boot's ses_truthy read the nil block as true — it tells false and the nil it mints itself — and the
+ ;; request's forms became that block: `D 1 3503345872 …`, no V row, an empty program, rc 0)
++;; Every form of a session is asked here before its stage 2, so what a walk left behind when it tripped ends here too:
++;; auto-walk-analyze sets auto-walk-busy and takes it back when the form is analyzed, and a trip between the two (dropped by
++;; boot.vs ses_tmpl, a row of its own elsewhere) left it set, and every later form of the session was compiled unwalked.
+ (defn ses-top-unroll [acc i scope ns]
+   (do
+     (reset! ses-saw-defmacro false)
++    (reset! auto-walk-busy false)
++    (reset! rd-walk-held nil)
++    (reset! f1-walk-q nil)
+     (let [repl (ses-top-forms (form-nth acc i) scope ns)]
+       (if (nil? repl)
+         acc
+@@ -30008,7 +30014,7 @@
+     ["wasm-memory-read-s32" "[:fn [[:long] :long]]"]
+     ;; core leaves: collections and sequences
+     ["str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
+-    ["nth" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[t0 :long] t1] [[t0 :long t2] t2]]]"]
++    ["nth" "[:all [t0 t1 t2] [[:Seqable t0 t1]] [:fn [[t0 :long] t1] [[t0 :long t2] [:or t1 t2]]]]"]
+     ["get" "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
+     ["first" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil t1]]]]"]
+     ["rest" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]

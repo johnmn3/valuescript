@@ -1,0 +1,74 @@
+# tp.py <in-name of base> <out-name>: + the texts of VS's own functions the rest name (with what those inline), each marked a template
+import os,glob,re,sys,collections,hashlib
+S='/tmp/claude-0/s/034846819771/scratchpad'; R=glob.glob(S+'/bench/runs/after-3/kept/run-records/*/*/')[0]; src,dst=sys.argv[1:3]
+rec={}; rest=set(); nrec=collections.Counter()
+for d,_,fs in os.walk(R+'records'):
+    if 'record' in fs:
+        t=open(d+'/record','rb').read().decode('latin1'); s=re.search(r'\nsource ([^\n]*)',t)[1]; n=t.split('\n')[1][5:]
+        L=set(re.findall(r'\nleaf \S+ \d+ "([^"\n]*)"',t))|set(x.split()[0].strip('"') for x in re.findall(r'\ninline ([^\n]*)',t))
+        dg=re.search(r'\n(?:span|of) (sha256:[0-9a-f]+)',t)
+        if dg and '/clo-' not in n: nrec[dg[1][7:]]+=1
+        if '%after%src%' in s: rec[n]=(s,t,set(x.split()[0].strip('"') for x in re.findall(r'\ninline ([^\n]*)',t)))
+        else: rest|=L
+want=set(x for x in rest if x in rec and '/__form' not in x and not x.startswith('_/')); direct=len(want); w=list(want)
+while w:
+    for y in rec[w.pop()][2]:
+        if y in rec and y not in want and '/__form' not in y: want.add(y); w.append(y)
+def forms(b):
+    # top-level forms [start,end) of a source, strings/chars/comments passed over
+    i=0;n=len(b);out=[];dep=0;st=None
+    while i<n:
+        c=b[i]
+        if c==59:
+            while i<n and b[i]!=10: i+=1
+            continue
+        if c==92: i+=2; continue
+        if c==34:
+            if dep==0: st=i
+            i+=1
+            while b[i]!=34: i+=2 if b[i]==92 else 1
+            i+=1; continue
+        if c in b'([{':
+            if dep==0: st=i
+            dep+=1
+        elif c in b')]}':
+            dep-=1
+            if dep==0: out.append((st,i+1))
+        i+=1
+    return out
+by=collections.defaultdict(list); miss=[]
+for n in want: by[rec[n][0]].append(n)
+o=[]; k=0; got=[]
+for s in sorted(by):
+    b=open(R+'src/'+s,'rb').read(); fs=forms(b); ns=next(b[a:e] for a,e in fs if b[a:a+4]==b'(ns ')
+    pick=[]
+    at=0; nums=[]; r=0
+    for a,e in fs:
+        f=b[a:e]; c=2 if re.match(rb'\(\s*defn-?\s',f) else 1 if re.match(rb'\(\s*(def|defonce|defmacro)\s',f) else max(1,nrec[hashlib.sha256(f).hexdigest()]); nums.append((r,c)); r+=c
+    q=next(i for i,(a,e) in enumerate(fs) if b[a:a+4]==b'(ns '); at=nums[q][0]+nums[q][1]
+    for k,(a,e) in enumerate(fs):
+        m=re.match(rb'\(defn-?\s+(?:\^\S+\s+)*([^\s\[\]()"]+)',b[a:e])
+        if m:
+            nm=[x for x in by[s] if x.split('/',1)[1].encode()==m[1]]
+            if nm: pick.append(b'nil\n'*(nums[k][0]-at)+b[a:e]); got+=nm; at=nums[k][0]+nums[k][1]
+    al=[]
+    for a,e in fs:
+        m=re.match(rb'\((?:defn-?|def|defonce)\s+(?:\^\S+\s+)*([^\s\[\]()"]+)',b[a:e])
+        if m and m[1] not in al: al.append(m[1])
+    if pick: o.append((s,ns,b'\n'.join(pick),b'(declare '+b' '.join(al)+b')'))
+miss=sorted(want-set(got)); print('named by the rest',direct,'with what they inline',len(want),'texts found',len(got),'files',len(o),'bytes',sum(len(x[2]) for x in o),'no defn text:',miss[:12])
+B='/dev/shm/rx/rep/%s'%dst; os.makedirs(B+'/w',exist_ok=True)
+def ul(n):
+    r=b''
+    while True:
+        c=n&127; n>>=7; r+=bytes([c|(128 if n else 0)])
+        if not n: return r
+open(B+'/w/marks.vsrb','wb').write(b'VSRB\x01'+b''.join(b'\x09'+ul(len(x))+x.encode('latin1') for x in sorted(got))+b'\x00')
+d=open('/dev/shm/rx/rep/%s/in'%src,'rb').read(); i=0; ops=[]
+while i<len(d):
+    j=d.index(b'\n',i); op,r,n=d[i:j].decode().split(); n=int(n); ops.append((op,d[j+1:j+1+n])); i=j+1+n
+at=max(i for i,(op,p) in enumerate(ops) if op=='inst')+1; new=[('inst',b'marks.vsrb')]
+for i,(s,ns,t,dc) in enumerate(o):
+    f='facts-%d.src'%i; open(B+'/w/'+f,'wb').write(ns+b'\n'+t+b'\n'); new+=[('eval',ns+b'\n'+dc),('load',f.encode())]
+ops=ops[:at]+new+ops[at:]
+open(B+'/in','wb').write(b''.join(b'%s %d %d\n%s'%(op.encode(),n+1,len(p),p) for n,(op,p) in enumerate(ops))); print('requests',len(ops))

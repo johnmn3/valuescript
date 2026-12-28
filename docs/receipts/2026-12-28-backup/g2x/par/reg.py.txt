@@ -1,0 +1,12 @@
+import json,re,os
+sp=json.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/par/split.json'))
+M={'jdbc':'next%jdbc.clj','keep':'keepalive.clj','icore':'instaparse%core.clj','main':'usermanager%main.clj','route':'compojure%route.clj','clout':'clout%core.cljc','codec':'util%codec.clj','rset':'result_set.clj','conn':'jdbc%connection.clj','fpar':'filter_parser.clj','filt':'selmer%filters.clj','rep':'instaparse%repeat.clj','macro':'tools%macro.clj','comp':'component.cljc','cookie':'middleware%cookies.clj','sock':'websocket.clj','dfy':'datafy.clj'}
+for k,v in M.items():
+    f='/dev/shm/rx/%s-vs.out'%k
+    r=[x for s,x in sp.items() if s.endswith(v)]
+    if not os.path.exists(f) or not r: print(k,'no',len(r)); continue
+    I=[l.split() for l in open(f,errors='replace') if l.startswith('I ')]
+    e=open(f[:-3]+'err',errors='replace').read()
+    ms=[(int(a),int(b)) for a,b in re.findall(r'(\d+) us read (\d+) us',e)]
+    m=re.search(r'records (\d+): (\d+) from',e)
+    print(k,'bundles',len(I),'records',sum(int(x[2]) for x in I),'leaves',sum(int(x[5]) for x in I),'eve recs',I[0][2],'modules',m and m[1],'ir s %.1f'%(sum(a+b for a,b in ms)/1e6),'install s',r[0]['inst'],'facts s %.1f'%r[0]['facts'],'load s %.1f'%r[0]['load'])

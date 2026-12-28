@@ -1,0 +1,34 @@
+import sys,bisect,subprocess,re,collections
+f=sys.argv[1]; so=sys.argv[2]; top=int(sys.argv[3]) if len(sys.argv)>3 else 40
+maps=[];S=[]
+for l in open(f):
+    if l[0]=='M':
+        p=l[2:].split(); a,b=[int(x,16) for x in p[0].split('-')]; maps.append((a,b,int(p[2],16),p[-1]))
+    else: S.append([int(x,16) for x in l.split()])
+syms={}
+def load(p):
+    if p in syms: return syms[p]
+    try: o=subprocess.run(['nm','-n',p],capture_output=True,text=True).stdout+subprocess.run(['nm','-nD',p],capture_output=True,text=True).stdout
+    except Exception: o=''
+    r=sorted({(int(x.split()[0],16),x.split()[2]) for x in o.splitlines() if len(x.split())==3 and x.split()[1] in 'tTwWi'}); syms[p]=([a for a,_ in r],[n for _,n in r]); return syms[p]
+def dec(n): return re.sub(r'_([0-9a-f]{2})',lambda m:chr(int(m.group(1),16)),n[2:] if n[:2] in('F_','E_') else n)
+C={}
+def name(pc):
+    if pc in C: return C[pc]
+    r='?'
+    for a,b,o,p in maps:
+        if a<=pc<b:
+            A,N=load(p); off=pc-a+o
+            if 'module' in p or '.so' in p or 'vs-load' in p:
+                k=bisect.bisect(A,off)-1; r=dec(N[k]) if k>=0 else p.split('/')[-1]
+            break
+    C[pc]=r; return r
+self=collections.Counter(); inc=collections.Counter()
+for s in S:
+    n=[name(x) for x in s]
+    if not n: continue
+    self[n[0]]+=1
+    for x in set(n): inc[x]+=1
+T=len(S); print('samples',T,'depth',sum(map(len,S))/max(T,1))
+print('SELF'); [print('%6.1f%% %6d %s'%(100*c/T,c,n[:110])) for n,c in self.most_common(top)]
+print('INCL'); [print('%6.1f%% %6d %s'%(100*c/T,c,n[:110])) for n,c in inc.most_common(top*3)]

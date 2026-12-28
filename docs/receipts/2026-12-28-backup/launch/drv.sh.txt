@@ -1,0 +1,2 @@
+# drv.sh <driver> [rc]: a test/hosts driver over the overlay with r.sh's parts (ENG FRONT IMG CORE)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; RC=${2:-um} exec bash $N/r.sh $N/ov vs run test/hosts/$1/driver.vs

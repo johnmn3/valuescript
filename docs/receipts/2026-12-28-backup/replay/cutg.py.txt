@@ -1,0 +1,86 @@
+# cutg.py: the cut as the front could choose it: load order, requires, text sizes; judged with the measured times of own11
+import re,os,json,sys
+exec(open('/dev/shm/rx/rep/cutm.py').read().split('_cost=cost\n')[0].replace('sys.argv','["","own11","i-st10","5","2"]')) # L nsof wt C T from the measured rows
+src='/dev/shm/rx/rep/refm/src/'; size={p:os.path.getsize(src+p) if os.path.exists(src+p) else 200 for p in L}
+idx={nsof[p]:p for p in L}
+def nsform(t):
+    i=t.find('(ns '); d=0;q=False;k=i
+    while k<len(t):
+        c=t[k]
+        if q:
+            if c=='\\': k+=1
+            elif c=='"': q=False
+        elif c=='"': q=True
+        elif c=='(' : d+=1
+        elif c==')':
+            d-=1
+            if d==0: return t[i:k+1]
+        k+=1
+    return t[i:]
+pos={p:i for i,p in enumerate(L)}; req={}
+for p in L:
+    t=nsform(open(src+p,encoding='latin1').read()) if os.path.exists(src+p) else ''
+    w=set(re.findall(r'[A-Za-z][\w.*+!?<>=-]*',t)); req[p]=[idx[n] for n in idx if n in w and pos[idx[n]]<pos[p]]
+R={}
+for p in L: R[p]={p}|set().union(*[R[q] for q in req[p]]) if req[p] else {p}
+print('files whose measured needs the requires do not cover:',[(nsof[p],[nsof[q] for q in C[p]-R[p]]) for p in L if C[p]-R[p]][:5])
+import statistics as st
+xs=[size[p] for p in L]; ys=[wt[p] for p in L]; mx,my=st.mean(xs),st.mean(ys); r=sum((a-mx)*(b-my) for a,b in zip(xs,ys))/(sum((a-mx)**2 for a in xs)*sum((b-my)**2 for b in ys))**.5
+print('size against time: r %.2f, %.2f s per 10,000 bytes'%(r,sum(ys)/sum(xs)*1e4))
+def pick(w,K,need,H=5.0,rate=None):
+    W=lambda s:sum(w[p] for p in s)
+    rest=[L[-1]]; best=None
+    for step in range(60):
+        rs=set(rest); tops=[]; 
+        for p in L:
+            if p in rs: continue
+            if any(p in req[q] for q in rest) and not any(p in R[q] and q!=p for q in L if q not in rs and any(q in req[x] for x in rest)): tops.append(p)
+        S=[set() for _ in range(K)]
+        for p in L[::-1]:
+            if p in rs: 
+                for q in need.get(p,()):
+                    if q not in rs: S[0]|=R[q]
+        for p in sorted((t for t in tops if t not in S[0]),key=lambda p:-W(R[p])):
+            k=min(range(K),key=lambda k:(max([W(S[k]|R[p])]+[W(S[j]) for j in range(K) if j!=k]),W(R[p]-S[k]))); S[k]|=R[p]
+        left=set(L)-rs-set().union(*S); S[0]|=left
+        c=max(W(S[0]),max([W(s)+H for s in S[1:]] or [0]))+W(rs)
+        if best is None or c<best[0]: best=(c,[set(s) for s in S],set(rs))
+        big=max(range(K),key=lambda k:W(S[k])+(H if k else 0)); cand=[p for p in tops if p in S[big]]
+        if not cand: break
+        rest.append(max(cand,key=lambda p:W(R[p])))
+    return best
+tot=sum(ys)/sum(xs); ws={p:size[p]*tot for p in L}
+nd={p:set(q for q in need[p]) for p in L} if 'need' in globals() else {}
+real=lambda S,rs:max(T(S[0]),max(T(s)+5.0 for s in S[1:]))+T(rs)
+for K in (2,3):
+    for nm,w in (('by size',ws),('by measured time',wt)):
+        c,S,rs=pick(w,K,nd); print(K,nm,'-> in measured file times %.1f s:'%real(S,rs),' '.join('%.1f/%d'%(T(s),len(s)) for s in S),'rest %.1f:'%T(rs),' '.join(nsof[p] for p in L if p in rs)[:200])
+        json.dump({**{k:[p for p in L if p in s] for k,s in zip(('P','Q','Q2'),S)},'rest':[p for p in L if p in rs]},open('/dev/shm/rx/rep/cutg%d%s.json'%(K,'s' if nm=='by size' else 't'),'w'))
+print('one session %.1f s'%T(set(L)))
+q=lambda s:'"'+s.replace('\\','\\\\').replace('"','\\"')+'"'
+mac_={p:[x for x in L if x in need[p]] for p in L} if 'need' in globals() else {}
+open('/dev/shm/rx/rep/cut.edn','w').write('{:files ['+' '.join(map(q,L))+'] :requires {'+' '.join(q(p)+' ['+' '.join(map(q,req[p]))+']' for p in L)+'} :macros {'+' '.join(q(p)+' ['+' '.join(map(q,mac_.get(p,[])))+']' for p in L)+'} :size {'+' '.join(q(p)+' %d'%size[p] for p in L)+'}}')
+json.dump({p:wt[p] for p in L},open('/dev/shm/rx/rep/wt.json','w'))
+def dyn(K,w,rest,H=8.0,late=5.0):
+    # each session takes the next piece when it has done its own: pieces are what the last files require at the top, longest text first
+    W=lambda s:sum(w[p] for p in s); rs=set(rest)
+    tops=[p for p in L if p not in rs and any(p in req[q] for q in rs)]; tops=[p for p in tops if not any(p in R[q] and q!=p for q in tops)]
+    held=[set() for _ in range(K)]; t=[0.0]+[late]*(K-1)
+    for f in rs:
+        for q in need.get(f,()):
+            if q not in rs: held[0]|=R[q]
+    t[0]+=T(held[0]); q=[p for p in tops if p not in held[0]]
+    while q:
+        k=min(range(K),key=lambda k:t[k])
+        p=max(q,key=lambda p:W(R[p]-held[k]) if W(R[p]-held[k]) else 1e18); new=R[p]-held[k]; held[k]|=new; t[k]+=T(new); q.remove(p)
+        q=[x for x in q if not any(x in h for h in held)]
+    return max(t[0],max(x+(H if held[k] else 0) for k,x in enumerate(t) if k))+T(rs),[round(x,1) for x in t],T(rs)
+for K in (2,3):
+    best=[]
+    rest=[L[-1]]
+    for step in range(14):
+        c,t,r=dyn(K,ws,rest); best.append((round(c,1),t,round(r,1),len(rest)))
+        rs=set(rest); tops=[p for p in L if p not in rs and any(p in req[q] for q in rs)]; tops=[p for p in tops if not any(p in R[q] and q!=p for q in tops)]
+        if not tops: break
+        rest.append(max(tops,key=lambda p:sum(ws[x] for x in R[p])))
+    print('taken as they get free, %d sessions:'%K,best[:9])

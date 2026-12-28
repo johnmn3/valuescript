@@ -1,0 +1,9 @@
+# sx.sh <tag> <forms> <words> [img] : one session (WITH=eve: the served stream first)
+source /home/user/k6logs/env; W=/tmp/claude-0/s/034846819771/scratchpad/g2x; export HK R=/dev/shm/g2x/r-$1 F=$2 WORDS="$3" DEV=${4:-/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm}
+case $R in /dev/shm/g2x/r-?*) rm -rf "$R";; *) exit 1;; esac; mkdir -p $R/{u,w,p}
+[ -n "$WITH" ] && cp /root/.cache/vs-hosts/eve-stream/jp-885cab6360f400554baff076/eve.vsrb $R/p/
+python3 -I $W/mk.py $W/$F $R/in ${WITH:+eve.vsrb}
+cp $W/lib/* $R/p/ 2>/dev/null
+unshare -m bash -c 'mount --make-rprivate / ; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$R/u,workdir=$R/w /root/.cache || exit 9; cd $R/p
+export VS_TYPES=0 VS_SEAT=0 VS_HOST=native; s=$(date +%s%N); env ${HK:+HK=$HK LD_PRELOAD=/dev/shm/g2x/m/hk4.so} timeout -k 2 40 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir $R/p::/ $DEV session $WORDS t.vs < $R/in > $R/out 2> $R/err; echo "rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"'
+grep -a "^[ERIX] " $R/out | cut -c1-260; grep -ac "^L" $R/out; grep -a "unresolved" $R/err | head -5; tail -2 $R/err | cut -c1-200; rm -rf "$R/u" "$R/w"

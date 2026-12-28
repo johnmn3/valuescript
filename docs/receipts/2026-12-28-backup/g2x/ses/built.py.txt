@@ -1,0 +1,18 @@
+import sys,os,re
+A,B=sys.argv[1:3]
+def d(r):
+    o={}
+    for p,_,fs in os.walk(r):
+        for f in fs:
+            q=os.path.join(p,f); o[os.path.relpath(q,r)]=q
+    return o
+a,b=d(A),d(B); rx=re.compile(rb'\S*built/\S*'); n=0;kinds={}
+for k in sorted(set(a)&set(b)):
+    x=open(a[k],'rb').read();y=open(b[k],'rb').read()
+    if x==y: continue
+    lx,ly=x.split(b'\n'),y.split(b'\n')
+    for p,q in zip(lx,ly):
+        if p!=q:
+            key=(re.sub(rb'[0-9a-f]{8,}',b'#',p)[:60].split(b' ')[0], b'built/' in p)
+            kinds.setdefault(key,[0,k,p[:260],q[:260]])[0]+=1
+for k,v in kinds.items(): print(k,v[0],v[1]);print('  A',v[2]);print('  B',v[3])

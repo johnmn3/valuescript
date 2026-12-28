@@ -1,0 +1,2 @@
+C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr '\n' ':')
+cd $(dirname $0); exec env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS timeout ${LIM:-55} java -Xss16m -Xmx800m -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main "$@"

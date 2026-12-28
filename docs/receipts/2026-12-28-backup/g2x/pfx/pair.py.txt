@@ -1,0 +1,56 @@
+D='/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/'
+def ed(f,subs):
+    s=open(D+'old/'+f,encoding='utf-8').read()
+    for a,b,n in subs:
+        assert s.count(a)==n,(f,s.count(a),a[:80]); s=s.replace(a,b)
+    open(D+'new/'+f,'w',encoding='utf-8').write(s)
+ed('src/vs/analyzer_scope.vs',[
+ ('(do (parse-require ctx clause) ','(do (parse-require ctx clause nil) ',2),
+ ('(do (parse-use ctx clause) ','(do (parse-use ctx clause nil) ',1),
+ ('(defn parse-require [ctx clause]\n','''(defn parse-require [ctx clause p]
+''',1),
+ (''';; parse-require — per spec in the clause:''',''';; Clojure's rule for a lib spec (core.clj load-libs, libspec?): a symbol, and a vector whose second item is absent, nil or
+;; a keyword, is a library; every other vector, and a list, is a prefix list (prefix lib [lib :as a] …), whose items are
+;; libraries under the prefix. ns-prefix-list? is x a prefix list; ns-lib-name the name of the lib symbol s under the prefix
+;; p (nil: none). A prefix list has a clause's shape, a head and then specs, so parse-require and parse-use read one as
+;; they read the clause, with p its prefix. MEASURED before (2026-12-28): neither read a prefix list in either bracket.
+(defn ns-prefix-list? [x]
+  (cond
+    (form-vector? x)
+      (and (> (scope-form-count x) 1)
+           (reader-symbol? (form-nth x 0))
+           (let [o (form-nth x 1)] (not (or (nil? o) (reader-keyword? o)))))
+    (form-list? x) (and (> (scope-form-count x) 0) (reader-symbol? (form-nth x 0)))
+    :else false))
+(defn ns-lib-name [p s] (if (nil? p) (ns-qual-name s) (str p "." (reader-symbol-name s))))
+
+;; parse-require — per spec in the clause:''',1),
+ ('''        (let [spec (form-nth clause i)]
+          (when (form-vector? spec)
+            (let [head     (form-nth spec 0)''','''        (let [spec (form-nth clause i)]
+          (when (and (nil? p) (ns-prefix-list? spec))
+            (parse-require ctx spec (ns-qual-name (form-nth spec 0))))
+          (when (and (form-vector? spec) (not (and (nil? p) (ns-prefix-list? spec))))
+            (let [head     (form-nth spec 0)''',1),
+ ('''                  ns       (sym-or-str head)
+                  is-js    (or (string-literal? head)
+''','''                  ns       (if (nil? p) (sym-or-str head) (str p "." (sym-or-str head)))
+                  is-js    (or (string-literal? head)
+''',1),
+ ('(defn parse-use [ctx clause]\n','(defn parse-use [ctx clause p]\n',1),
+ ('''            (reader-symbol? spec) (nsc-refer-ns! ctx (ns-qual-name spec) 0 0)
+            (and (form-vector? spec) (> (scope-form-count spec) 0) (reader-symbol? (form-nth spec 0)))
+              (nsc-refer-ns! ctx (ns-qual-name (form-nth spec 0))
+''','''            (reader-symbol? spec) (nsc-refer-ns! ctx (ns-lib-name p spec) 0 0)
+            (and (nil? p) (ns-prefix-list? spec)) (parse-use ctx spec (ns-qual-name (form-nth spec 0)))
+            (and (form-vector? spec) (> (scope-form-count spec) 0) (reader-symbol? (form-nth spec 0)))
+              (nsc-refer-ns! ctx (ns-lib-name p (form-nth spec 0))
+''',1)])
+V='(and (form-vector? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)))'
+L='(and (form-list? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)))'
+ed('src/vs/analyzer.vs',[
+ (V+'\n      [(vs.','(and (form-vector? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)) (not (vs.analyzer-scope/ns-prefix-list? x)))\n      [(vs.',1),
+ (V+'\n      (ns-op-lib op','(and (form-vector? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)) (not (vs.analyzer-scope/ns-prefix-list? x)))\n      (ns-op-lib op',1),
+ (L,'(vs.analyzer-scope/ns-prefix-list? x)',2),
+ (';; the lib names one require / use spec names: a symbol, a vector headed by a symbol, or a prefix\n;; list (whose','; the lib names one require / use spec names: a symbol, a vector headed by a symbol, or a prefix\n;; list in either bracket (vs.analyzer-scope/ns-prefix-list?; whose'.replace('; the',';; the',1),1),
+ (';; one spec of a require / use (its quote taken off): a symbol, a vector, or a prefix list (prefix lib-or-vector …)',';; one spec of a require / use (its quote taken off): a symbol, a vector, or a prefix list (prefix lib-or-vector …) in\n;; either bracket (vs.analyzer-scope/ns-prefix-list?)',1)])

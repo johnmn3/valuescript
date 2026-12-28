@@ -1,0 +1,26 @@
+import os,re,collections
+R='/home/user/valuescript/'
+un=lambda s:re.sub(r'%([0-9a-f]{2})',lambda m:chr(int(m[1],16)),s)
+nss=collections.Counter()
+for d in os.listdir(R+'records'):
+    try: n=len(os.listdir(R+'records/'+d))
+    except NotADirectoryError: continue
+    nss[un(d)]=n
+front={l.split()[1] for l in open(R+'src/vs/main/front.sources') if ' ' in l}
+marked=[l.split()[0] for l in open('/tmp/claude-0/s/034846819771/scratchpad/num/marked.all')]
+nosite=set()
+def ns(f):
+    t=open(R+f).read(); 
+    m=re.search(r'\(ns\s+(?:\^\{[^}]*\}\s*|\^\S+\s*)*([^\s()]+)',t); return m[1] if m else '?'
+g=collections.OrderedDict()
+out=open('/tmp/claude-0/s/034846819771/scratchpad/num/served.tsv','w')
+for f in marked:
+    if not re.match(r'src/(java|javax|clojure|js|goog)/',f): continue
+    n=ns(f); r=nss.get(n,0); k=(f.split('/')[1],'front' if f in front else '-','records' if r else '-')
+    g.setdefault(k,[0,0]); g[k][0]+=1; g[k][1]+=r
+    out.write('%s\t%s\t%s\t%d\n'%(f,n,k[1],r))
+for k in sorted(g): print(k,g[k])
+print(len(front))
+# all front marked elsewhere
+import subprocess
+fm=[f for f in marked if f in front]; c=collections.Counter('/'.join(f.split('/')[:3]) for f in fm); print(len(fm),c)

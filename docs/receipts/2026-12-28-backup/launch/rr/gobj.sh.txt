@@ -1,0 +1,7 @@
+# gobj.sh <dir of the manifest's modules> <out.so>: every distinct module of the directory as native code in one shared object, 64 to a C file (VS_RECORD_GROUPS)
+G=/dev/shm/rr-g; mkdir -p $G; find $G -type f -delete; mkdir -p $G/c $G/g; A=/home/user/valuescript/src/engine/aot; s=$(date +%s)
+sha256sum $1/*.wasm | awk -v G=$G '!u[$1]++{print $2" "G"/c/"$1".c" > (G"/emit.in"); print $1" 0" > (G"/uniq")}'
+/tmp/claude-0/s/034846819771/scratchpad/la/s3/emb/vs-embed-native --emitd $A/out/modc:/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar /usr/lib/jvm/java-21-openjdk-amd64/lib/server/libjvm.so < $G/emit.in > $G/emit.out 2> $G/emit.err
+echo "emitted $(grep -c ^ok $G/emit.out) other $(grep -vc ^ok $G/emit.out) $(( $(date +%s)-s )) s"; sed "s#^N=.*#N='$G/'#" /tmp/claude-0/s/034846819771/scratchpad/la/s3/grp.py > $G/grp.py; python3 -I $G/grp.py; find $G/c -type f -delete
+cd $G/g; ls *.c | xargs -P4 -I{} sh -c 'gcc -O2 -fPIC -fvisibility=hidden -w -DVS_GUARD -I/home/user/valuescript/src/engine/aot -c {} -o {}.o || echo bad {}'
+ls *.o > ../l; gcc -shared -o $2 @../l -lm; echo "objects $(nm -D $2 | grep -c describe_) $(ls -la $2 | awk '{print $5}') B, $(( $(date +%s)-s )) s"; find $G/g -type f -delete

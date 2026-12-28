@@ -1,0 +1,5 @@
+# one hold: the undone jobs in order; the next one starts only within the first 90 s
+bash /tmp/claude-0/s/034846819771/scratchpad/num/warm.sh || exit 0
+N=/tmp/claude-0/s/034846819771/scratchpad/num; b=$(date +%s); n=0
+while read -r j; do n=$((n+1)); [ -e $N/hc/done/$n ] && continue; [ $(($(date +%s)-b)) -gt 90 ] && exit 0
+bash $N/$j > $N/hc/done/.part 2>&1 < /dev/null; mv $N/hc/done/.part $N/hc/done/$n; done < $N/hc/jobs

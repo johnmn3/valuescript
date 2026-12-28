@@ -1,0 +1,17 @@
+label vs8, VS's own writer, start: 8:43:28 AM ET, load 0.68 1.05 1.40 , free 6019 MB, disk  1716 MB
+read in 730 ms; cut decided in 1844 ms: 36 [48 28] 4
+cut-harvest! left 0 [] 190489 ms
+  820 sessions' input written
+  56780 session of 48 files
+  73226 its records written
+  97503 session of 28 files
+  119116 its records written
+  135490 what the last files reach
+  158027 the first session
+  185822 its records written
+  188835 records stamped
+whole program 193532 ms
+least free 3451 MB
+end: 8:46:42 AM ET, load 1.37 1.50 1.53 , free 5933 MB, disk  1675 MB
+0
+R8-END

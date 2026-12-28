@@ -1,0 +1,41 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w11/b/src/vs/kernel/wasm/boot.vs'
+s=open(p,encoding='utf8').read()
+i=s.index("         ;; THE THREADED IMAGE: `vs_main`, the boot main its `_start` does not call\n"); j=s.index("         t))\n",i)
+new='''         ;; THE THREADED IMAGE's own: `vs_main`, the boot main its `_start` does not call; and what a program's driver calls that its
+         ;; name table does not name, for the host that runs a program's stored records over it: `vs_trip`, the driver's catch
+         ;; (leg!trip: payload, form), and `vs_end`, the main thread's release (tally_thread_release)
+         (wasm/when (wasm/i32-load (wasm/i32-load L :offset 1004) :offset 112)
+           (wasm/set! i 0)
+           (wasm/block ed
+             (wasm/loop el
+               (wasm/br-if ed (wasm/>=u i 3))
+               (wasm/set! kl (wasm/select 6 7 (wasm/= i 2)))
+               (wasm/set! kp (lk_alloc L 24))
+               (wasm/if (wasm/= i 0)
+                 (wasm/do
+                   (wasm/set! fi (wasm/i32-load L :offset 640))
+                   (wasm/i64-store kp (wasm/i64-const "0x6e69616d5f7376")))   ;; "vs_main"
+                 (wasm/if (wasm/= i 1)
+                   (wasm/do
+                     (wasm/set! fi (st_slot L 3))
+                     (wasm/i64-store kp (wasm/i64-const "0x706972745f7376")))   ;; "vs_trip"
+                   (wasm/do
+                     (wasm/i64-store kp (wasm/i64-const "0x68745f796c6c6174"))   ;; "tally_th"
+                     (wasm/i64-store kp (wasm/i64-const "0x6c65725f64616572") :offset 8)   ;; "read_rel"
+                     (wasm/i32-store kp 0x65736165 :offset 16)   ;; "ease"
+                     (wasm/set! r (st_find L kp 20 3 -1))
+                     (wasm/set! fi (wasm/if r (wasm/i32-load r :offset 8) -1))
+                     (wasm/i64-store kp (wasm/i64-const "0x646e655f7376")))))   ;; "vs_end"
+               (wasm/when (wasm/>= fi 0)
+                 (wasm/when (wasm/= w 0) (wasm/set! t (wasm/+ t (wasm/+ (wasm/+ 2 kl) (leb_len fi)))))
+                 (wasm/when (wasm/= w 2) (wasm/set! t (wasm/+ t 1)))
+                 (wasm/when (wasm/= w 1)
+                   (o_u L kl)
+                   (o_bytes L kp kl)
+                   (o_byte L 0)
+                   (o_u L fi)))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br el))))
+'''
+s=s[:i]+new+s[j:]
+open(p,'w',encoding='utf8').write(s)

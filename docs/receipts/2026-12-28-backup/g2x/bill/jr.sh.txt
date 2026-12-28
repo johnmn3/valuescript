@@ -1,0 +1,2 @@
+B=/tmp/claude-0/s/034846819771/scratchpad/g2x/bill
+env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS timeout 58 unshare -n java -Xmx900m -cp "$1:$(cat $B/cp.txt)" clojure.main "${@:2}"

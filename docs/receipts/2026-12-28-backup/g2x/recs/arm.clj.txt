@@ -1,0 +1,13 @@
+;; the rest arm's test, then the writer over the smallest red program's rows (jvma/vf.rows), old and new
+(doseq [t ["old" "new"]]
+  (println "==" t (with-out-str (shim/load-some (str "/tmp/claude-0/s/034846819771/scratchpad/g2x/recs/arm/" t "/src/vs/toolchain/records.vs"))))
+  (in-ns 'vs.toolchain.records)
+  (eval '(do (def j0 joined) (def l0 joined-lines) (def c0 cat*)
+             (def joined (fn [v] (str (j0 v)))) (def joined-lines (fn [v] (str (l0 v)))) (def cat* (fn [& xs] (str (apply c0 xs))))))
+  (in-ns 'user)
+  (let [I "/dev/shm/g2x/inst/arm" o (str I "/out-" t)]
+    (.mkdirs (java.io.File. (str o "/records")))
+    (doseq [l (re-seq #"RECORDS-[UL][^\n]*" (with-out-str (r/write (str I "/src") (str I "/work") (str I "/work/harvest.rows") (str o "/records")
+                              ["4=lib%tmp%claude-0%s%034846819771%scratchpad%g2x%jvma%va%l%f.vs:lib%tmp%claude-0%s%034846819771%scratchpad%g2x%jvma%va%l%f.vs" "6=vf.vs:vf.vs" "--minter=3d888c1ce3ea2222" "--load"] nil)))] (println l))))
+(shim/load-vs "/tmp/claude-0/s/034846819771/scratchpad/g2x/recs/arm/new/test/vs/statement_records_test.vs")
+(println (clojure.test/run-tests 'statement-records-test))

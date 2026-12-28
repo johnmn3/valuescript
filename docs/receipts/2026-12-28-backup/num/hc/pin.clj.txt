@@ -1,0 +1,2 @@
+(println "Clojure" (clojure-version))
+(doseq [e '[(.hashCode [1 2]) (.hashCode :a) (.hashCode {:a 1}) (hash :a) (hash {:a 1})]] (println (pr-str e) "=>" (eval e)))

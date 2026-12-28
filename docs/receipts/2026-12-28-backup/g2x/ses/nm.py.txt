@@ -1,0 +1,52 @@
+import pickle,difflib,sys
+S='/tmp/claude-0/s/034846819771/scratchpad/'
+G=pickle.load(open(S+'g2x/gap/G.pkl','rb'))
+def leb(b,i):
+    r=s=0
+    while 1:
+        c=b[i]; i+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,i
+def secs(p):
+    b=open(p,'rb').read(); i=8; o={}
+    while i<len(b):
+        k=b[i]; n,i=leb(b,i+1); o.setdefault(k,(i,n)); i+=n
+    return b,o
+def funcs(p,lim):
+    b,o=secs(p); i,_=o[2]; n,i=leb(b,i); fi=0
+    for _ in range(n):
+        for _ in range(2): l,i=leb(b,i); i+=l
+        k=b[i]; i+=1
+        if k==0: _,i=leb(b,i); fi+=1
+        elif k==1: i+=1; f=b[i]; i+=1; _,i=leb(b,i); _,i=(leb(b,i) if f&1 else (0,i))
+        elif k==2: f=b[i]; i+=1; _,i=leb(b,i); _,i=(leb(b,i) if f&1 else (0,i))
+        elif k==3: i+=2
+        elif k==4: i+=1; _,i=leb(b,i)
+    i,_=o[10]; n,i=leb(b,i); r=[]
+    for k in range(min(n,lim)):
+        l,i=leb(b,i); r.append((l,b[i:i+l])); i+=l
+    return fi,r
+A=S+'bench/after/src/vs/'
+fa,a=funcs(S+'la/s3/ov/src/vs/main/front.wasm',6500); fb,b=funcs(A+'kernel/wasm/valuescript-dev.wasm',6500)
+print('imports',fa,fb)
+key=lambda x:(x[0],x[1][:12])
+m=difflib.SequenceMatcher(None,[key(x) for x in a],[key(x) for x in b],autojunk=False); D={};off=[]
+for i,j,l in m.get_matching_blocks():
+    if l>3: off.append((i+fa,j+fb,l))
+    for t in range(l):
+        g=G.get(i+t+fa)
+        if g: D[j+t+fb]=g
+print(len(D),[(j,j-i,l) for i,j,l in off][:40])
+for f in (A+'main/front.names',):
+    F={int(p[0]):p[1] for p in (l.rstrip('\n').split('\t') for l in open(f,encoding='latin1')) if p[0].isdigit()}
+for i,j,l in m.get_matching_blocks():
+    for t in range(l):
+        g=F.get(i+t+fa)
+        if g and j+t+fb not in D: D[j+t+fb]=g
+for l in open(A+'kernel/wasm/valuescript-dev.names',encoding='latin1'):
+    p=l.rstrip('\n').split('\t')
+    if p[0].isdigit(): D[int(p[0])]=p[1]
+pickle.dump(D,open('D.pkl','wb'))
+T,N=pickle.load(open('/dev/shm/rx/rep/s1.pkl','rb')); import collections
+s=collections.Counter(x for y in N for x in y[:1] if x.startswith('U_'))
+for k,v in s.most_common(60): print(v,k,D.get(int(k[2:].split('.')[0])),end='; ')
+for q in (1942,1908,1938,1475,1930,1922,1873,1473): print(q,D.get(q))

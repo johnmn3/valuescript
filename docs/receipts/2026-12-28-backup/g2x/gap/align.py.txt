@@ -1,0 +1,45 @@
+import re,pickle,collections
+V='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/src/vs/'
+K=V+'kernel/wasm/'
+def defns(f): return re.findall(r'\(wasm/defn-? (?:\^\S+ )?([^\s\]\)]+)',open(K+f,encoding='latin1').read())
+kv=open(K+'kernel.vs').read(); req=dict((b,a) for a,b in re.findall(r'vs\.kernel\.wasm\.(\S+)\s+:as (\S+?)\]',kv))
+print(len(req))
+M=pickle.load(open('M.pkl','rb')); G={}
+N=[l.rstrip('\n').split('\t')[:2] for l in open(V+'main/front.names',encoding='latin1')]; N={int(a):b for a,b in N if a.isdigit()}
+def norm(s): return s.split('/',1)[-1].replace('prog:','')
+allf={}
+for f in list(req.values())+['program_runtime','boot','vars','slab_io','closures','runtime','mesh']:
+    try: allf[f]=defns(f.replace('-','_')+'.vs') 
+    except FileNotFoundError:
+        try: allf[f]=defns(f+'.vs')
+        except FileNotFoundError: print('no',f)
+anch={i:n.split(':',1)[1] for i,n in M.items() if '#' not in n and n.startswith('kernel')}
+for i,n in N.items():
+    if i<5445: anch[i]=norm(n)
+done=0
+for f,ds in allf.items():
+    pos=collections.defaultdict(list)
+    for j,d in enumerate(ds): pos[d].append(j)
+    pts=[(i,pos[n][0]) for i,n in sorted(anch.items()) if len(pos.get(n,[]))==1]
+    # longest chain monotone
+    best=[];prev={}
+    import bisect
+    tails=[];ti=[];back=[None]*len(pts)
+    for k,(i,j) in enumerate(pts):
+        p=bisect.bisect_left(tails,j)
+        back[k]=ti[p-1] if p else None
+        if p==len(tails): tails.append(j); ti.append(k)
+        else: tails[p]=j; ti[p]=k
+    ch=[]; k=ti[-1] if ti else None
+    while k is not None: ch.append(pts[k]); k=back[k]
+    ch=ch[::-1]; ex=ga=0
+    for (a,x),(b,y) in zip(ch,ch[1:]):
+        if b-a==y-x:
+            for t in range(b-a+1): G[a+t]=f+':'+ds[x+t]; 
+            ex+=1
+        else:
+            ga+=1
+            G.setdefault(a,f+':'+ds[x]); G.setdefault(b,f+':'+ds[y])
+            for t in range(1,b-a): G.setdefault(a+t,f+':?'+ds[x]+'..'+ds[y])
+    print(f,len(ds),'anchors',len(pts),'chain',len(ch),'exact gaps',ex,'other',ga, ch[:1],ch[-1:])
+pickle.dump(G,open('G.pkl','wb'))

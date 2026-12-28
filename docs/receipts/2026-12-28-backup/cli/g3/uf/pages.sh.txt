@@ -1,0 +1,4 @@
+# pages.sh <port> <dir>: the four requests after the first page, status, target and body kept for the comparison
+U=http://127.0.0.1:$1; mkdir -p $2
+D=$2; q(){ n=$1; shift; curl -s --max-time 30 -o $D/$n.b -w "$n %{http_code} %{redirect_url} %{size_download}\n" "$@" | sed 's#http://127.0.0.1:[0-9]*##'; }
+{ q list $U/user/list; q form $U/user/form; q save --data-urlencode id= --data-urlencode first_name=Ada --data-urlencode last_name=Lovelace --data-urlencode email=ada@example.com --data-urlencode department_id=2 $U/user/save; q list2 $U/user/list; } > $D/codes

@@ -1,0 +1,2 @@
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx
+for t in new; do for f in miss um; do TREE=$D/$t XMX=900m bash $D/../../la/s3/jv/run.sh $D/$f.clj 2>&1 | grep -v 'Reflection\|WARNING' | cut -c1-420 > $D/$f-$t.log; done; done

@@ -1,0 +1,1 @@
+for i in $(seq 1 27); do sleep 2; grep -q "session over\|^edited" /dev/shm/g2x/ce-clt2.log && break; done; TZ=America/New_York date +%T; grep -a "^E 5 8" /dev/shm/g2x/clt.rows 2>/dev/null | tr '|' '\n' | cut -c1-900; pgrep -lx "vs-load|flock|share" | tr '\n' ' '

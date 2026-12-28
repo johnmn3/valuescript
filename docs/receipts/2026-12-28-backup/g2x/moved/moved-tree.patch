@@ -1,0 +1,38 @@
+--- a/src/vs/main/run.vs
++++ b/src/vs/main/run.vs
+@@ -912,6 +912,7 @@
+                      (mapv (fn [l] (assoc l :mark (get marks (:logical l))))
+                            (filter (fn [l] (and (str/starts-with? (:path l) "/") (not-any? (fn [d] (fs/under? (:path l) d)) ds))) libs)))
+             shelf (str (b/cache-home ctx) "/vs/library-records/" key)
++            _ (when (and marks+ (not (fs/file? (str rd "/meanings")))) (libstore/moved! rd logical marks))
+             _ (when (seq shared)
+                 (let [f (str rd "/meanings")
+                       has (set (map (fn [l] (subs l (inc (.indexOf l " ")))) (str/split-lines (or (fs/read-text f) ""))))
+--- a/src/vs/main/library_store.vs
++++ b/src/vs/main/library_store.vs
+@@ -71,6 +71,25 @@
+             (recur (rest us) (into have (:name m)) (conj taken logical)
+                    (into empties (map (fn [d] (str d " " logical)) (filter (fn [d] (contains? now d)) (:empty m)))))))))))
+ 
++(defn moved!
++  "A PROGRAM IN ANOTHER FOLDER: rd is the tree of a program launched for the first time where it is, name its file's name,
++   marks its files' marks ({logical mark}). Of the other trees beside it that are of a program of that name, the one with
++   most files of the same name and mark gives its records, its forms that make no code and its marks -> that tree or nil.
++   They are then judged as this program's own after an edit (vs.toolchain.session partition-set, run.vs meaning-check!)"
++  [rd name marks]
++  (let [i (.lastIndexOf rd "/") all (subs rd 0 i) own (subs rd (inc i))
++        same (fn [n] (count (filter (fn [l] (let [j (.indexOf l " ")] (and (pos? j) (= (get marks (subs l (inc j))) (subs l 0 j)))))
++                                    (lines (fs/read-text (str all "/" n "/meanings"))))))
++        [n k] (reduce (fn [[_ k :as b] n] (let [s (same n)] (if (> s k) [n s] b))) [nil 0]
++                      (sort (filter (fn [n] (and (not= n own) (str/ends-with? n (str "%" name)))) (or (fs/list-names all) []))))]
++    (when n
++      (let [from (str all "/" n)]
++        (copy-dir! (str from "/records") (str rd "/records"))
++        (when-let [t (fs/read-text (str from "/empty"))] (fs/write-file (str rd "/empty") t))
++        ;; last: a launch stopped before it begins again
++        (fs/write-file (str rd "/meanings") (fs/read-text (str from "/meanings")))
++        from))))
++
+ (defn- closures
+   "the lifted closures the records rs name, and those these name -> {path form-digest}, the form the one of rs comes from.
+    A closure's record is named by its content and says one file; two files with one closure have one record of it, which

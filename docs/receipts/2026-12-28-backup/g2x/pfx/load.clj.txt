@@ -1,0 +1,5 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/shim3.clj")
+(require '[clojure.string :as str])
+(def D "/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/") (def A "/tmp/claude-0/s/034846819771/scratchpad/bench/after/")
+(def T (str D (System/getenv "TT") "/src/vs/main/"))
+(shim/load-vs (str A "src/vs/main/fs.vs")) (shim/load-vs (str T "read.vs"))

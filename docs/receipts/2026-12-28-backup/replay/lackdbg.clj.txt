@@ -1,0 +1,10 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")
+(require '[vs.main.plan :as plan] '[clojure.string :as str])
+(let [rd* "/dev/shm/rx/rep/w-v3-1/rd" order (vec (remove str/blank? (str/split-lines (rd "/dev/shm/rx/rep/front.order"))))
+      ix (plan/index (into [["" "\n"]] (map (fn [l] [l (plan/deps-part rd* l)]) order)))]
+  (println "defs" (count (:defs ix)) "at -" (get-in ix [:at "-"]) "in -" (get-in ix [:in "-"]))
+  (println (filter (fn [d] (= (:name d) "-")) (:defs ix)))
+  (println (filter (fn [[k v]] (some #{"-"} v)) (:in ix)))
+  (doseq [i [(get-in ix [:at "-"])] :when i] (let [d (nth (:defs ix) i)] (println (pr-str (update (update d :deps #(take 4 %)) :code #(take 4 %))) (nth order (dec (:part d))))))
+  (println "inlined?" (some (fn [d] (when (some #{"-"} (:inlines d)) [(:name d) (:part d)])) (:defs ix))))
+(shutdown-agents)

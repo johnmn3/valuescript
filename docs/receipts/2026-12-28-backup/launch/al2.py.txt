@@ -1,0 +1,43 @@
+import pickle,collections
+from al_f import key,sim
+P,_=pickle.load(open('prog.wasm.fp','rb')); names={}
+for l in open('prog.names',errors='replace'):
+    a=l.rstrip('\n').split('\t')
+    if len(a)==2 and a[0].isdigit(): names[int(a[0])]=a[1]
+R,nm=pickle.load(open('program_runtime.wasm.fp','rb')); by={v:k for k,v in nm.items() if v}
+anc=[(i,by[names[i].split('/',1)[1]]) for i in sorted(names) if 1983<i<5342 and names[i].startswith('program/') and names[i].split('/',1)[1] in by and i in P]
+print('anchors',len(anc))
+# longest increasing chain of anchors
+import bisect
+t=[];pos=[];par=[-1]*len(anc)
+for q,(i,j) in enumerate(anc):
+    k=bisect.bisect_left(t,j)
+    if k==len(t): t.append(j);pos.append(q)
+    else: t[k]=j;pos[k]=q
+    par[q]=pos[k-1] if k else -1
+q=pos[-1];ch=[]
+while q>=0: ch.append(anc[q]);q=par[q]
+ch.reverse(); print('kept',len(ch)); out={}
+def al(lo,hi,a,b):
+    A=[i for i in range(lo,hi) if i in P];B=[k for k in range(a,b) if R.get(k)]
+    if not A or not B or len(A)*len(B)>400000: return
+    ka=[key(P[i]) for i in A];kb=[key(R[k]) for k in B];n,m=len(A),len(B);S=[[0.0]*(m+1) for _ in range(n+1)];W=[[0.0]*m for _ in range(n)]
+    for i in range(n):
+        for j in range(m):
+            W[i][j]=sim(ka[i],kb[j])-.45; S[i+1][j+1]=max(S[i][j]+W[i][j],S[i][j+1],S[i+1][j])
+    i,j=n,m
+    while i and j:
+        if S[i][j]==S[i-1][j]: i-=1
+        elif S[i][j]==S[i][j-1]: j-=1
+        else: out[A[i-1]]=(B[j-1],nm[B[j-1]] or '#%d'%B[j-1],round(W[i-1][j-1]+.45,2)); i-=1;j-=1
+c=[(1983,-1)]+ch+[(5342,max(R)+1)]
+for (i,a),(j,b) in zip(c,c[1:]): al(i+1,j,a+1,b)
+k=pickle.load(open('al_k.pkl','rb')); N={i:'kernel/'+v[1] for i,v in k.items() if v[2]>=.85}; N.update({i:'program/'+v[1] for i,v in out.items() if v[2]>=.8}); N.update(names); pickle.dump(N,open('N.pkl','wb'))
+T,S,I=pickle.load(open('/dev/shm/rx/pf/w1.pkl','rb'))
+def nn(x):
+    y=x.split('.part.')[0].split('~')[0].lstrip('\x01')
+    if y[:2]=='U_' and y[2:].isdigit(): return N.get(int(y[2:]),y)
+    return y
+S=[[nn(x) for x in s] for t,s in zip(T,S) if 0<=t<96892]; T=[t for t in T if 0<=t<96892]; pickle.dump((T,S),open('/dev/shm/rx/pf/w2.pkl','wb'))
+c=collections.Counter(s[0] for s in S); n=len(S); print(n,'still unnamed',sum(v for k,v in c.items() if k[:2]=='U_'))
+for k,v in c.most_common(110): print('%5d %5.2f%% %s'%(v,100*v/n,k), end=' ; ')

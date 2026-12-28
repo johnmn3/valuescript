@@ -1,0 +1,1 @@
+timeout 280 bash /tmp/claude-0/s/034846819771/scratchpad/g2x/ho/jvm.sh < /dev/shm/g2x/ho/ref.cmd

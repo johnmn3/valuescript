@@ -1,0 +1,13 @@
+--- a/src/vs/kernel/wasm/program_runtime.vs	2026-12-27 05:44:06.155510306 +0000
++++ b/src/vs/kernel/wasm/program_runtime.vs	2026-12-27 05:44:06.230810479 +0000
+@@ -13369,7 +13369,9 @@
+          (wasm/when (wasm/zero? (pw_ok v)) (wasm/return 0))
+          (wasm/when (wasm/not= (wasm/i32-load v) 1313030476) (wasm/return 0))
+          (wasm/set! f (wasm/i32-load (wasm/+ v 24)))
+-         (wasm/when (wasm/zero? (pw_ok f)) (wasm/return 0))
++         ;; any node, a literal too ($pw_ok refuses the leaf kinds): `(42 1 2 3 4)`, or a function of a function inlined at
++         ;; a literal, kept its bare call, which no emitter serves (`vs.jit-wasm/emit-gap`, the whole body gone)
++         (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
+          (wasm/when (wasm/= (wasm/i32-load f) 1314085197) (wasm/return 0))
+          (wasm/when (wasm/= (wasm/i32-load f) 1313623875)
+            (wasm/when (wasm/< (wasm/i32-load (wasm/+ f 24)) 0) (wasm/return 0)))

@@ -1,0 +1,5 @@
+import collections
+def key(b):  # opcode bag without locals' numbers
+    return collections.Counter(x.split()[0] if 'const' not in x else x for x in b)
+def sim(a,b):
+    n=sum((a&b).values()); return 2*n/max(1,sum(a.values())+sum(b.values()))

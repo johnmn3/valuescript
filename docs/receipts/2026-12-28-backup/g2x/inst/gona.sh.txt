@@ -1,0 +1,5 @@
+# gona.sh <file.clj>: loads bench/after's toolchain sources on the JVM, then the file
+A=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/toolchain/; sed "s#/tmp/claude-0/s/034846819771/scratchpad/g2x/nf/src/vs/toolchain/#$A#g" /dev/shm/g2x/me/sel/jv/gon.clj > /dev/shm/g2x/inst/gona.clj
+[ "$(/home/user/k6logs/ram | tr -dc 0-9)" -ge ${MIN:-3500} ] || { echo "ram short"; exit 9; }
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr '\n' ':'); mkdir -p /dev/shm/g2x/inst/j; cd /dev/shm/g2x/inst/j
+exec timeout ${LIM:-110} java -Xss16m -Xmx${XMX:-1500m} -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main /dev/shm/g2x/inst/gona.clj load "$1"

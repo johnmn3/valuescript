@@ -1,0 +1,82 @@
+import re,sys
+sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/num')
+W='/home/user/wt-numbers/src/vs/'; N='/tmp/claude-0/s/034846819771/scratchpad/num/F/'
+def arg(t,i):
+    d=0;j=i;q=False
+    while 1:
+        c=t[j]
+        if q:
+            if c=='\\': j+=1
+            elif c=='"': q=False
+        elif c=='"': q=True
+        elif c=='\\': j+=1
+        elif c in '([{': d+=1
+        elif c in ')]}':
+            if d==0: return t[i:j]
+            d-=1
+            if d==0: return t[i:j+1]
+        elif c.isspace() and d==0: return t[i:j]
+        j+=1
+def code(t):
+    m=[True]*len(t);q=False;i=0
+    while i<len(t):
+        c=t[i]
+        if q:
+            m[i]=False
+            if c=='\\': m[i+1]=False;i+=1
+            elif c=='"': q=False
+        elif c=='"': q=True;m[i]=False
+        elif c=='\\': i+=1
+        elif c==';':
+            while i<len(t) and t[i]!='\n': m[i]=False;i+=1
+        i+=1
+    return m
+BB={'bs','v','ks'}
+plain={
+'toolchain/bytes':BB,
+'toolchain/bake':BB|set('''rows want names slots pair-abi-imports imps applyval included cands kn-globals rt-globals kept trap-legs order bodies planned armed types named tags toks rows0 strs sym-slots bands segs stale scans hits'''.split())|{'(:imports m)','(:globals m)','(:bk acc)','(:link acc)','(:globals (:vs1 c))','(:globals kn)','(:globals rt)','(:wasi c)','(:kn-included c)','(:rt-included c)','(:redirects c)','(:trap-legs c)','(:types c)','(:types (get c key))','(filter (fn [k2] (= (nth kblanks k2) b)) (range nkb))'},
+'toolchain/records':set('''entries ms digs members names mods deps clos rows defs by-src unmatched missing srcs macros ents order recs sealed outside written changed marked bad spans ks'''.split())|{'(set (map first (concat stale why)))','(:untagged acc)','(:unpriced acc)','(list-dir bd)','(set names)','(:leaves r)','(leaves-of r (get m "role"))','(set (map second us))'},
+'toolchain/seal':set(),
+'toolchain/served':set('labels nss macros recs shape-lines srcs clos keep items'.split())|{'(:leaves x)'},
+'toolchain/serving':{'rs'},
+'toolchain/session':set('ix parts f lines'.split()),
+'toolchain/wasm':{'out','secs','(filter (fn [x] (= 0 (:kind x))) imports)'},
+'base/crypto':{'x'}}
+def sub1(t,a,b,n=1):
+    assert t.count(a)==n,(a,t.count(a)); return t.replace(a,b)
+tot=0
+for f,pl in plain.items():
+    o=t=open(W+f+'.vs').read(); used=set()
+    m=code(t); out=[];last=0
+    for x in re.finditer(r'\((count|subs) ',t):
+        if not m[x.start()]: continue
+        if x[1]=='count':
+            a=arg(t,x.end())
+            if a in pl and not(f=='toolchain/session' and a=='f' and t.count('\n',0,x.start())+1==912): used.add(a); continue
+        out.append(t[last:x.start()]); out.append('(vs.core/byte-'+x[1]+' '); last=x.end()
+    t=''.join(out)+t[last:]
+    if pl-used: print(f,'unused',pl-used)
+    if f in('toolchain/bytes','toolchain/bake'):
+        t=sub1(t,'(__vs-rt-strput t b (byte b))','(__vs-rt-strput t b (vs.core/rt-byte b))')
+        t=sub1(t,'''slash (let [i (.indexOf (vs.core/byte-subs s (inc p) (dec e)) "\\\\")] i)]''','''slash (or (vs.core/byte-index-of (vs.core/byte-subs s (inc p) (dec e)) "\\\\") -1)]''')
+        t=sub1(t,'''nxt (let [i (.indexOf (vs.core/byte-subs s q (dec e)) "\\\\")] (if (< i 0) (dec e) (+ q i)))]''','''nxt (let [i (vs.core/byte-index-of (vs.core/byte-subs s q (dec e)) "\\\\")] (if (nil? i) (dec e) (+ q i)))]''')
+    if f=='toolchain/bake':
+        for v,s,n in [('nm','"/"',2)]:
+            pass
+        t,k=re.subn(r'\(\.lastIndexOf (\w+) ("[^"]*")\)',r'(or (vs.core/byte-last-index-of \1 \2) -1)',t); print('bake last',k)
+        t,k=re.subn(r'\(\.indexOf (\w+) ("[^"\\]*")\)',r'(or (vs.core/byte-index-of \1 \2) -1)',t); print('bake idx',k)
+    if f=='toolchain/records':
+        t=sub1(t,'(str/index-of s x from)','(vs.core/byte-index-of s x from)')
+        t=sub1(t,'(recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j))))','(recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt s (+ k j))))')
+    if f=='toolchain/session':
+        t=sub1(t,'(recur (dec j) (+ (* v 256) (vs.core/rt-str-byte-at st (+ k j))))','(recur (dec j) (unchecked-add (unchecked-multiply v 256) (vs.core/rt-str-byte-at st (+ k j))))')
+    if f=='base/crypto':
+        t=sub1(t,'(__vs-rt-strput t b (byte b))','(__vs-rt-strput t b (vs.core/rt-byte b))')
+        t,k=re.subn(r'\(\.substring (?!t\b)?',r'(vs.core/byte-subs ',t); print('crypto substring',k)
+    ol,tl=o.split('\n'),t.split('\n'); assert len(ol)==len(tl)
+    ch=[i+1 for i in range(len(ol)) if ol[i]!=tl[i]]; tot+=len(ch); print(f,len(ch),'lines')
+    open(N+'o/src/vs/'+f+'.vs','w').write(o); open(N+'e/src/vs/'+f+'.vs','w').write(t)
+    i=[x.start() for x in re.finditer(r'\{:vs/lang true\}',t) if code(t)[x.start()]]; assert len(i)==1,(f,i)
+    d=t[:i[0]].rstrip()+t[i[0]+15:]; open(N+'d/src/vs/'+f+'.vs','w').write(d)
+print(tot)
+b=open(N+'e/src/vs/toolchain/bytes.vs').read(); k=open(N+'e/src/vs/toolchain/bake.vs').read()

@@ -1,0 +1,19 @@
+p='all/repo/src/vs/main/run.vs'; s=open(p,encoding='utf-8').read()
+def cut(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+cut("  (or (planned-run ctx file workers args capture)\n","")
+cut("(or (launch-run cctx file workers args capture) (run-incremental cctx file workers args capture))","(or (launch-run cctx file workers args capture) (planned-run cctx file workers args capture)\n                                    (run-incremental cctx file workers args capture))")
+cut('''(let [w (get was (:logical u)) p (:path u) raw (str rd "/macros.tmp")]''','''(let [w (get was (:logical u)) p (:path u)]''')
+open(p,'w',encoding='utf-8').write(s)
+p='all/repo/src/vs/main/build.vs'; s=open(p,encoding='utf-8').read()
+cut('''(defn eve-stream-decide
+''','''(defn calls-served-macro?
+  "does the source at f define a macro, or call one the stream directory d serves (eve-stream-decide)"
+  [d f]
+  (or (some? (re-find #"(^|[^\\"])\\(defmacro([ \\t\\n\\r\\f\\v]|$)" (or (fs/read-text f) "")))
+      (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d [[f f]]))) @r))))
+
+(defn eve-stream-decide
+''')
+open(p,'w',encoding='utf-8').write(s)

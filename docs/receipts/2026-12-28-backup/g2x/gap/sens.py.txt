@@ -1,0 +1,12 @@
+import pickle,collections
+N=pickle.load(open('/dev/shm/g2x/me/D2.names','rb')); A=collections.Counter(); SL=('vs.toolchain.','vs.main.read','vs.cljs')
+OP={None,'program/prog:values-equal','vs.core/prog--get--2','vs.core/prog--get--3','vs.core/prog--count--1','vs.core/prog--first','vs.core/prog--next','vs.core/prog--seq','vs.core/prog--conj','vs.core/prog--nth--2','program/prog:less-than','program/prog:lookup-value','vs.core/prog--contains?--2'}
+for s in N:
+    last=None; own=None
+    for x in s:
+        if own is None and x.startswith(('vs.toolchain.','vs.main','vs.cljs','ROW/clo','clo-')): own=x; 
+        if own is None and (x.startswith('vs.core/') or x.startswith('program/prog:')): last=x.split('~')[0]
+        if x.startswith(('vs.toolchain.','vs.main','vs.cljs')): own=x; break
+    slow=bool(own) and own.startswith(SL)
+    A[('compiler-mode file' if slow else 'user-mode file', 'loop or read' if last in OP else 'inside a core function')]+=1
+for k,v in A.items(): print('%6.1f s %s'%(v*.005,k))

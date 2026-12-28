@@ -1,0 +1,15 @@
+; inc.clj <run.vs>: inc-steps of that run.vs under main_test's a-first-launch-…
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str] '[clojure.test :as ct])
+(doseq [n '[vs.host vs.main.build vs.main.clj vs.main.deps vs.main.library-store vs.main.test]] (stub n {}))
+(doseq [[n vs] '{vs.main.build [die err! ovf-words] vs.main.compose [env] vs.main.fs [rm-rf dirname basename list-names copy-file size]} v vs] (intern n v nil))
+(def f (first *command-line-args*))
+(def forms (let [r (java.io.PushbackReader. (java.io.StringReader. (shim/src f)))]
+  (binding [*ns* *ns* *default-data-reader-fn* (fn [t v] v)] (loop [out []] (let [x (binding [*ns* (or (find-ns 'vs.main.run) *ns*)] (read {:read-cond :allow :features #{:vs} :eof ::e} r))] (when (and (seq? x) (= 'ns (first x))) (eval x)) (if (or (= x ::e) (and (seq? x) (= 'inc-steps (second x)))) (conj out x) (recur (conj out x))))))))
+(binding [*ns* (find-ns 'vs.main.run)] (doseq [x (rest forms) :when (not= x ::e)] (try (eval x) (catch Throwable e (when (= 'inc-steps (second x)) (throw e))))))
+(defn rm [p] (doseq [x (reverse (file-seq (java.io.File. (str "/dev/shm/rx/inc" p))))] (.delete x)))
+(doseq [[k g] {'read-text 1 'write-file 1 'mkdirs 1}] (let [v (ns-resolve 'vs.main.fs k) o @v] (intern 'vs.main.fs k (fn [p & r] (apply o (if (str/starts-with? p "/.scan") (str "/dev/shm/rx/inc" p) p) r)))))
+(intern 'vs.main.fs 'rm-rf rm)
+(create-ns 'mt) (binding [*ns* (find-ns 'mt)] (refer 'clojure.core) (require '[clojure.test :refer [deftest is testing]] '[clojure.string :as str]) (alias 'fs 'vs.main.fs) (alias 'run 'vs.main.run)
+  (let [t (slurp "/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/test/vs/main_test.vs") i (.indexOf t "(deftest a-first-launch-is-given")] (eval (read-string (subs t i)))))
+(println (ct/run-tests 'mt)) (shutdown-agents)

@@ -1,0 +1,5 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require (quote clojure.test))
+(doseq [t *command-line-args*]
+  (shim/load-vs (str "/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/test/vs/" t "_test.vs"))
+  (clojure.test/run-tests (symbol (str (clojure.string/replace t "_" "-") "-test"))))

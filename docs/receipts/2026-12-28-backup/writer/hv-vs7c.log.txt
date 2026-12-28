@@ -1,0 +1,15 @@
+label vs7c, VS's own writer, start: 8:22:45 AM ET, load 0.56 1.81 1.90 , free 6439 MB, disk  1732 MB
+read in 782 ms; cut decided in 2143 ms: 36 [48 28] 4
+cut-harvest! left 0 [] 204788 ms
+  921 sessions' input written
+  63825 session of 48 files
+  83443 its records written
+  101681 session of 28 files
+  127543 its records written
+  146795 what the last files reach
+  169990 the first session
+  199966 its records written
+  203214 records stamped
+whole program 208291 ms
+least free 3920 MB
+end: 8:26:14 AM ET, load 1.48 2.01 1.99 , free 5963 MB, disk  1689 MB

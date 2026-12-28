@@ -1,0 +1,569 @@
+diff -ru old/src/engine/sister-c/seat-build.vs new/src/engine/sister-c/seat-build.vs
+--- old/src/engine/sister-c/seat-build.vs	2026-12-28 03:28:04.466575566 +0000
++++ new/src/engine/sister-c/seat-build.vs	2026-12-28 03:31:53.242937039 +0000
+@@ -5,10 +5,13 @@
+    in the vs process.\" It replaces the bash seat.sh and the build.sh it called (deleted 2026-12-19; the pipeline runs
+    no bash).
+ 
+-     vs-aot --host --inherit-env --dir /::/ seat-build.wasm <repo-root> <classes.txt> <out.wasm> [--members=<file>] [--at=<path>] [<jar or folder> …]
++     vs-aot --host --inherit-env --dir /::/ seat-build.wasm <repo-root> <classes.txt> <out.wasm> [--members=<file>] [--at=<path>] [--native=<vs-aot>] [<jar or folder> …]
+ 
+-   prints `SEAT <out.wasm>` and `SEAT-SRC <out>.vs-src` (the VS namespace of each served class, GenSeat's: a source
+-   root a program requires them from), then `SEAT ok`; exit 0, or 1 with a `SEAT FAIL <why>` line.
++   prints `SEAT-SRC <out>.vs-src` (the VS namespace of each served class, GenSeat's: a source root a program requires them
++   from) as soon as that folder stands whole, before the rest is begun: a compile needs no more. Then `SEAT <out.wasm>` and
++   `SEAT ok`; exit 0, or 1 with a `SEAT FAIL <why>` line, or `SEAT KILLED <why>` when a signal ended one of its children
++   (the machine ran out of memory, say): no fault of the classes. <out.wasm> gets its name when it is whole, so a folder without
++   it is no seat, whenever its builder ended. --native: that engine makes the module's native code last (`SEAT-NATIVE ok`).
+ 
+    THE STEPS, each a child the bridge's proc family runs:
+      1  the pinned inputs (src/engine/endive-jit-teavm/test/fixtures/pins.txt, sha256-checked): TeaVM 0.14.1's jars
+@@ -57,12 +60,13 @@
+ (def parts "the folder the pack's parts are made into, nil in any other run" (some (fn [a] (when (s/starts? a "--parts=") (subs a 8))) args))
+ 
+ (defn- fail [& xs] (throw (ex-info (apply str xs) {})))
++(defn- ended "fail, of a child that ended as r says" [r & xs] (throw (ex-info (apply str xs) {:killed (some? (:signal r))})))
+ (defn- run [argv & [opts]] (host/proc-run (vec argv) (merge {:out :capture :err :capture :in :null :env jvm-env} opts)))
+ (defn- run! [what argv & [opts]]
+   (let [r (run argv opts)]
+     (when-not (= 0 (:exit r))
+       (let [t (str (:err r) (:out r))]
+-        (fail what " failed (rc " (:exit r) "): " (subs t (max 0 (- (count t) 3000))))))
++        (ended r what " failed (rc " (:exit r) "): " (subs t (max 0 (- (count t) 3000))))))
+     r))
+ (defn- file-sha [p] (when (s/exists? p) (first (str/split (str (:out (run! "sha256sum" ["sha256sum" p]))) #" "))))
+ (defn- key-of [parts] (subs (s/sha (str/join "\n" parts)) 0 16))
+@@ -191,7 +195,7 @@
+     (doseq [r (mapv host/proc-wait kids)]
+       (when-not (= 0 (:exit r))
+         (let [t (str (:err r))]
+-          (fail "clang failed (rc " (:exit r) "): " (subs t 0 (min (count t) 3000))))))
++          (ended r "clang failed (rc " (:exit r) "): " (subs t 0 (min (count t) 3000))))))
+     (run! "the seat's link" (concat [clang "--target=wasm32-wasip1"] (map (fn [i] (str "unit" i ".o")) (range 4))
+                                     link-flags ["-o" out]) {:cwd c})))
+ 
+@@ -208,6 +212,7 @@
+                           (cp (map #(s/join cls %) ["driver" "spatch" "tpatch"]) tcp jars) "sister.GenSeat" list (s/join w "src/SeatDispatch.java") vsd
+                           (or members (s/join w "members.none")) (or at "")]))))]
+       (println l))
++    (println (str "SEAT-SRC " vsd))
+     ;; what a library finds by reflection (driver/sister/SeatReflection.java), TeaVM asking its services for it
+     (s/mkdirs! (s/join w "app/META-INF/services"))
+     (spit (s/join w "app/META-INF/services/org.teavm.classlib.ReflectionSupplier") "sister.SeatReflection\n")
+@@ -221,8 +226,8 @@
+                                    [(s/join cls "driver") (s/join w "app")])
+            "sister.Build" "SisterSeat" (s/join w "c") "2"])
+     (spit (s/join w "c/vsbridge.h") (slurp (s/join here "c/vsbridge.h")))
+-    (clang! (s/join sdk "bin/clang") (s/join w "c") out)
+-    vsd))
++    (clang! (s/join sdk "bin/clang") (s/join w "c") (str out ".part"))
++    (s/rename! (str out ".part") out)))
+ 
+ (defn- seat! "a seat, built in a work folder of its own, which goes whether the build ends well or not (54 MB for commons-io's)"
+   [& args]
+@@ -251,9 +256,11 @@
+         ;; before (2026-12-25): "Class com.jcraft.jzlib.Inflater was not found", and no C was written
+         tcp (mapv jar (concat (pins-of "jar" "tcp") (pins-of "jar" "jzlib")))
+         cls (classes tcp)
+-        vsd (seat! cls tcp (wasi-sdk) list out jars (opt "--members=") (opt "--at="))]
++        _ (seat! cls tcp (wasi-sdk) list out jars (opt "--members=") (opt "--at="))
++        native (opt "--native=")
++        made (when native (run [native "--build" out]))]
+     (println (str "SEAT " out))
+-    (println (str "SEAT-SRC " vsd))
++    (when made (println (if (= 0 (:exit made)) "SEAT-NATIVE ok" (str "SEAT-NATIVE " (:err made)))))
+     (println "SEAT ok")
+     0))
+ 
+@@ -262,5 +269,5 @@
+     (parts! (mapv jar (concat (pins-of "jar" "tcp") (pins-of "jar" "jzlib"))))
+     (seat-main!)))
+ 
+-(let [code (try (main) (catch :default e (println (str "SEAT FAIL " (ex-message e))) 1))]
++(let [code (try (main) (catch :default e (println (str (if (:killed (ex-data e)) "SEAT KILLED " "SEAT FAIL ") (ex-message e))) 1))]
+   (when (not= code 0) (System/exit code)))
+diff -ru old/src/vs/main/run.vs new/src/vs/main/run.vs
+--- old/src/vs/main/run.vs	2026-12-28 03:09:16.559028225 +0000
++++ new/src/vs/main/run.vs	2026-12-28 03:32:13.759665269 +0000
+@@ -52,6 +52,19 @@
+ 
+ (declare mesh-run mesh-exec run-workers with-scratch repl-run)
+ 
++;; THE JAVA CLASSES OF A RUN (vs.main.seat) are compiled beside its plan and its session; nothing of a launch is kept before
++;; they are there, and nothing of one whose classes could not be compiled: such a program is compiled again without them, a use
++;; of one being an error, as where no builder could begin
++(defn- seat-there? "waits for the seat ctx runs with (seat/whole!): true, or false where the run goes without; a build that ended without its seat ends this pass (run-program begins the next)" [ctx]
++  (cond (seat/whole! ctx) true
++        (:seat-failed ctx) false
++        :else (throw (ex-info "the run's Java classes were not compiled" {:vs.main/seat-gone true}))))
++
++(defn- seated "ctx with the seat of the program file, its build begun when none is kept" [ctx file] (seat/native! (seat/with-seat ctx file)))
++
++(defn- seat-or-without "a compile's: ctx with the seat of the program file, whole, or without it" [ctx file]
++  (let [c (seat/with-seat ctx file)] (if (seat/whole! c) c ctx)))
++
+ ;; ── THE INCREMENTAL RUN (2026-12-08) ─────────────────────────────────────────────────────────────────────────────────
+ ;; `vs run <file.vs>` through THE SESSION, per definition: the program's records live in its own records tree
+ ;; (<cache>/vs/run-records/<image key>/<the file's path>/records, the corpus's layout: vs.toolchain.records), split
+@@ -809,7 +822,7 @@
+    while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
+    2 passed."
+   [ctx file workers args capture]
+-  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/native! (seat/with-seat ctx file)) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
++  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seated ctx file) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
+         img (b/session-image ctx)
+         abs (fs/abs-file (:pwd ctx) file)
+         ;; each input's signature from before its text is read: one edited meanwhile is seen by the next launch
+@@ -928,7 +941,7 @@
+             linked (fn [k] (let [d (str rd "/linked-" k) tw (str d "/" stem ".threads.wasm")]
+                              (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
+             ;; THE LAUNCH's record of a link run or kept (launch-put!): what the next launch checks before deciding
+-            launch! (fn [how] (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of))
++            launch! (fn [how] (when (seat-there? ctx) (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of)))
+             link-of (fn [ldir] {:dir ldir :stem stem :rec rec :lay lay})
+             ;; THE RECORDS' RUN of what the tree holds, when it holds the whole program: h is held's
+             keep-units! (fn [p h]
+@@ -936,7 +949,7 @@
+                             (every? (fn [u] (plan/keep-unit! rd rec (:logical u) (get (:units h) (:logical u)) at (fn [n] (:record-sha (get (:infos p) n))) lim true)) units)))
+             keep-plan! (fn [p h]
+                          (let [none (none)]
+-                           (when (and (not (:seat-failed ctx)) (keep-units! p h))
++                           (when (and (seat-there? ctx) (keep-units! p h))
+                              (plan/write! rd {:vars (plan-vars ctx0) :use (env ctx "VS_EVE_STREAM_USE") :session (some? (env ctx "VS_EVE_STREAM_SESSION"))
+                                               :java (let [j (env ctx "VS_JAVA_ROOTS")] (when-not (= j (env ctx0 "VS_JAVA_ROOTS")) j)) :dial (:dial cm)
+                                               :files (map (fn [f] [(sig-of f) f]) inputs) :dirs (map (fn [d] [(dir-of d) d]) dirs)
+@@ -966,6 +979,7 @@
+                                 (str/includes? t "\nsession exit 120\n") (str/includes? t "\nsession exit 121\n"))))
+             keep-link! (fn [ldir]
+                          (fn [t stem]
++                          (when (seat-there? ctx)
+                            (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
+                            (let [tmp (str ldir ".tmp")]
+                              (fs/rm-rf tmp)
+@@ -973,7 +987,7 @@
+                              (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
+                                (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
+                              (fs/rename tmp ldir)
+-                             (launch! (link-of ldir)))))
++                             (launch! (link-of ldir))))))
+             whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (str rd "/linked-" (whole-key)))))
+             ;; THE LINK of the program over the partition p; dump: the harvest's own dump is this program, so no bundle and no
+             ;; second session
+@@ -1070,6 +1084,7 @@
+    file THE SESSION serves is THE INCREMENTAL RUN (its definitions' records reused, only a changed one compiled); every
+    other run compiles (mesh-run) — there is no whole-program run cache."
+   [ctx file mode args capture]
++  (try
+   (let [ctx (b/table-ctx ctx)
+         _ (b/check-env* ctx)
+         ;; `reported`: this program is the one whose uncaught error is written down (compose.vs core-surface-text)
+@@ -1090,7 +1105,10 @@
+             (when-not (fs/write-file src (eval-text ctx (or (fs/read-text (b/path ctx file)) "")))
+               (die (str "eval: cannot write the program into " t) 1))
+             (mesh-run (report-of cctx src) src workers args capture))))
+-      :else (mesh-run cctx file workers args capture))))
++      :else (mesh-run cctx file workers args capture)))
++    (catch :default e
++      (if (:vs.main/seat-gone (ex-data e)) (run-program ctx file mode args capture) (throw e)))   ;; once: with-seat knows it failed
++    (finally (seat/finish!))))
+ 
+ (defn- eval-bb-out!
+   "`-e`'s printing of a captured run `r` ({:exit :out}) as the bash's $(…) reads it (trailing newlines dropped) and a
+@@ -1597,7 +1615,7 @@
+    maps only a trapped run). {:exit :out}."
+   ([ctx tw tn workers args capture] (mesh-exec ctx tw tn workers args capture nil))
+   ([ctx tw tn workers args capture map!]
+-   (seat/native-ready! ctx)
++   (seat-there? ctx)
+    ;; VS_RUN_KEEP=<dir> (the pack builder's, toolchain/engine-prebuilt/build-and-pack.sh): the threads module, its
+    ;; .tcb.json and .names copied into a fresh <dir>/<n>/ before the run, so the pack can carry its per-file objects
+    ;; (vs-aot --pack-objects) — the scratch dir is removed after the run. MEASURED before (C, 2026-12-08 10:29 PM ET):
+@@ -1663,7 +1681,7 @@
+     (when-not (fs/file? (native-embedder ctx))
+       (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): src/engine/aot/out/build")))
+     (let [base (fs/basename file)
+-          ctx (seat/native! (seat/with-seat ctx file))
++          ctx (seated ctx file)
+           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
+       (with-scratch ctx "vs-run"
+         (fn [t]
+@@ -2377,7 +2395,7 @@
+   (try
+     (case (:do p)
+       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
+-      :compile (:exit (b/compile-file (seat/with-seat (with-overflow ctx (:long-overflow (:options p))) (:file p)) (:file p) (assoc (:options p) :out (:out (:options p)))))
++      :compile (:exit (b/compile-file (seat-or-without (with-overflow ctx (:long-overflow (:options p))) (:file p)) (:file p) (assoc (:options p) :out (:out (:options p)))))
+       :run (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :run (:args p) false))
+       :repl (repl-run (cond-> ctx (:java-props p) (assoc :java-props (:java-props p))) p)
+       :edit (edit-run ctx (:file p) (:options p))
+diff -ru old/src/vs/main/seat.vs new/src/vs/main/seat.vs
+--- old/src/vs/main/seat.vs	2026-12-28 03:09:16.557036273 +0000
++++ new/src/vs/main/seat.vs	2026-12-28 03:34:04.224175154 +0000
+@@ -133,30 +133,107 @@
+   ["seat-build.vs" "driver/sister/Build.java" "driver/sister/GenSeat.java" "driver/sister/SyncMethods.java"
+    "seat/SisterSeat.java" "c/vsbridge.h"])
+ 
++
++;; A SEAT IS BUILT BESIDE THE LAUNCH THAT ASKED FOR IT: what follows reads only its namespaces, which the builder writes first
++;; and says (`SEAT-SRC`); javac, TeaVM, clang, the link and the native code go on while the program is planned and compiled, and
++;; the program's start waits for them (whole!). MEASURED before (2026-12-27, usermanager's first launch): the launch stood
++;; still from 18.4 s to 54.0 s, one proc-run for all of it.
++;; Each build has a folder of its own, and the module gets its name there last: a folder without seat.wasm is no seat, whoever
++;; was killed over it, and none is ever completed by a later launch, whose namespaces would be another run of GenSeat's.
++(def ^:private at-work
++  "seat folder -> what this launch started for it: {:seat <its key and name> :id :out :said the builder's child, its stdout's
++   handle and what it wrote so far, :log the file a failure is kept in, :ended, :why it failed} or, of a seat kept from
++   before, {:native the child asking for its native code}"
++  (atom {}))
++
++(defn- said? "a line of the builder's begins with w" [said w] (str/includes? (str "\n" said) (str "\n" w)))
++
++(defn- hear!
++  "reads what the builder of the seat in d writes, up to a line that begins with w, or (w nil) to its end; whether w came"
++  [d w]
++  (loop []
++    (let [{:keys [out said]} (get @at-work d)]
++      (if (and w (said? said w))
++        true
++        (if-let [t (h/net-read out 65536 :text)]
++          (do (swap! at-work assoc-in [d :said] (str said t)) (recur))
++          false)))))
++
++(defn- settle!
++  "waits for the build of the seat in d -> nil when the seat is whole, or why it is not. Asked again it answers the same"
++  [d]
++  (let [{:keys [id out log ended why]} (get @at-work d)]
++    (cond
++      (or ended (nil? id)) why
++      :else
++      (do (hear! d nil)
++          (h/net-close out)
++          (try (h/proc-wait id) (catch :default _ nil))   ;; reaped already by a loop that waits for whichever child ends (build.vs)
++          (let [said (get-in @at-work [d :said])
++                all (str said (or (fs/read-text (str d "/build.err")) ""))
++                why (when-not (fs/file? (str d "/seat.wasm"))
++                      (str (or (some (fn [l] (some (fn [w] (when (str/starts-with? l w) (subs l (count w)))) ["SEAT FAIL " "SEAT KILLED "]))
++                                     (str/split-lines said))
++                               "its builder ended before it was done")
++                           "\n(" log ")"))]
++            (if why
++              (do (fs/write-file log all) (fs/rm-rf d))
++              (do (fs/write-file (str d "/build.log") all) (fs/unlink log)))
++            (swap! at-work update d assoc :ended true :why why)
++            why)))))
++
++(defn begin!
++  "starts argv, the builder of the seat named seat, in its folder d -> nil as soon as the seat's namespaces stand, or why they
++   never will"
++  [argv seat d log]
++  (let [ph (h/proc-open argv {:in :null :out :pipe :err :file :err-file (str d "/build.err")})]
++    (swap! at-work assoc d {:seat seat :id (:id ph) :out (:out ph) :said "" :log log})
++    (when-not (hear! d "SEAT-SRC ") (settle! d))))
++
+ (defn- build!
+-  "the seat of `w` built into `d` (its folder made whole, then renamed into place) -> nil, or why it could not be, all of
+-   it in the file log"
+-  [ctx w cp d log]
++  "the build of the seat of w begun in the folder d (begin!)"
++  [ctx w cp seat d log]
+   (let [v (:vsroot ctx)
+         tool (b/vs-tool-src ctx "seat-build" (str v "/src/engine/sister-c/seat-build.vs"))]
+     (if-not tool
+       "its builder did not compile"
+-      (let [t (str d "." (fs/unique))]
+-        (fs/mkdirs t)
+-        (fs/write-file (str t "/classes.txt") (str/join (map (fn [[x]] (str "? " x "\n")) (:classes w))))
+-        (fs/write-file (str t "/members.txt") (str/join (map (fn [m] (str m "\n")) (sort (:members w)))))
+-        (let [r (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool v (str t "/classes.txt")
+-                                   (str t "/seat.wasm") (str "--members=" t "/members.txt") (str "--at=" d "/seat.wasm")] cp)
+-                            {:in :null :out :capture :err :capture})
+-              out (or (:out r) "")]
+-          (fs/write-file (str t "/build.log") (str out (or (:err r) "")))
+-          (if (and (= 0 (:exit r)) (fs/file? (str t "/seat.wasm")))
+-            (do (when-not (fs/rename t d) (fs/rm-rf t)) (fs/unlink log) nil)
+-            (let [why (or (some (fn [l] (when (str/starts-with? l "SEAT FAIL ") (subs l 10))) (str/split-lines out))
+-                          (str "its builder exited " (:exit r)))]
+-              (fs/write-file log (str out (or (:err r) "")))
+-              (fs/rm-rf t)
+-              (str why "\n(" log ")"))))))))
++      (do
++        (fs/mkdirs d)
++        (fs/write-file (str d "/classes.txt") (str/join (map (fn [[x]] (str "? " x "\n")) (:classes w))))
++        (fs/write-file (str d "/members.txt") (str/join (map (fn [m] (str m "\n")) (sort (:members w)))))
++        (begin! (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool v (str d "/classes.txt") (str d "/seat.wasm")
++                       (str "--members=" d "/members.txt") (str "--at=" d "/seat.wasm") (str "--native=" (b/aot ctx))] cp)
++                seat d log)))))
++
++;; TeaVM's JVM beside a compile session takes both's memory at once: where the machine has less left than this, the launch
++;; waits for the build as it did before, and only then goes on
++(def beside-mb "MB that must be left for a seat to be built beside the launch" 7000)
++
++(defn- num-in "the number after k in the text t, or nil" [t k]
++  (some (fn [l] (when (str/starts-with? l k) (some-> (re-find #"[0-9]+" (subs l (count k))) parse-long))) (str/split-lines (or t ""))))
++
++(defn free-mb
++  "MB the programs of this launch may still take: what Linux has left, less where a control group above them is nearer its
++   limit (the file cache a group holds is given back when asked for); nil when the machine does not say. read: a file's text"
++  [read]
++  (when-let [left (num-in (read "/proc/meminfo") "MemAvailable:")]
++    (let [up (fn [p] (take-while some? (iterate (fn [p] (when-not (or (= p "") (= p "/")) (fs/dirname p))) p)))
++          groups (mapcat (fn [l] (let [[_ kind p] (str/split l #":" 3)]
++                                   (cond (nil? p) nil
++                                         (= kind "") (map (fn [p] [(str "/sys/fs/cgroup" (if (= p "/") "" p)) "/memory.max" "/memory.current" ["active_file " "inactive_file "]]) (up p))
++                                         (some (fn [k] (= k "memory")) (str/split kind #","))
++                                         (map (fn [p] [(str "/sys/fs/cgroup/memory" (if (= p "/") "" p)) "/memory.limit_in_bytes" "/memory.usage_in_bytes" ["total_active_file " "total_inactive_file "]]) (up p)))))
++                         (str/split-lines (or (read "/proc/self/cgroup") "")))]
++      (reduce (fn [mb [g most used files]]
++                (let [most (num-in (read (str g most)) "") used (num-in (read (str g used)) "") stat (when (and most used) (read (str g "/memory.stat")))]
++                  (if stat (min mb (quot (- (+ most (reduce + (map (fn [k] (or (num-in stat k) 0)) files))) used) 1048576)) mb)))
++              (quot left 1024) groups))))
++
++(defn- mac-mb "half of what a Mac has, as the native builds take it (aot/vs-aot.c), or nil" []
++  (let [r (try (h/proc-run ["sysctl" "-n" "hw.memsize"] {:in :null :out :capture :err :null}) (catch :default _ nil))]
++    (when (= 0 (:exit r)) (some-> (num-in (:out r) "") (quot 2097152)))))
++
++(defn- room? [] (let [mb (or (free-mb fs/read-text) (mac-mb))] (and mb (>= mb beside-mb))))
+ 
+ (defn unspelled
+   "the members the seat whose namespaces stand in the folder src was built without, as no file of its program spelled them
+@@ -166,24 +243,28 @@
+ 
+ (defn kept-seat
+   "the folder under base of a seat that serves a program spelling members: the one named own (built for these
+-   very names), else the first whose unspelled list holds none of them; nil for none. Before, a seat was keyed by every
++   very names; a build adds a number of its own to it), else the first whose unspelled list holds none of them; nil for none. Before, a seat was keyed by every
+    name after a `.` or a `/` in any file, so an edit that spelled a new one, str/upper-case say, built the seat again"
+   [base own members]
+-  (some (fn [n] (let [d (str base "/" n)]
+-                  (when (fs/file? (str d "/seat.wasm"))
+-                    (if (= n own) d
+-                        (let [without (unspelled (str d "/seat.vs-src"))]
+-                          (when (and without (not-any? (fn [m] (contains? without m)) members)) d))))))
+-        (cons own (sort (remove (fn [n] (or (= n own) (str/includes? n "."))) (or (fs/list-names base) []))))))
+-
+-(defn- failed-lately? [log]
++  (let [own? (fn [n] (or (= n own) (str/starts-with? n (str own "-"))))
++        ns (sort (remove (fn [n] (str/includes? n ".")) (or (fs/list-names base) [])))]
++    (some (fn [n] (let [d (str base "/" n)]
++                    (when (fs/file? (str d "/seat.wasm"))
++                      (if (own? n) d
++                          (let [without (unspelled (str d "/seat.vs-src"))]
++                            (when (and without (not-any? (fn [m] (contains? without m)) members)) d))))))
++          (concat (filter own? ns) (remove own? ns)))))
++
++(defn- failed-lately?
++  "the build log tells of failed within the hour by its own word: one a signal ended is begun again at once"
++  [log]
+   (let [m (when (fs/file? log) (fs/mtime log))]
+-    (boolean (and m (< (- (System/currentTimeMillis) (/ m 1000000)) 3600000)))))
++    (boolean (and m (< (- (System/currentTimeMillis) (/ m 1000000)) 3600000) (said? (or (fs/read-text log) "") "SEAT FAIL ")))))
+ 
+ (defn with-seat
+   "`ctx` with the namespaces of the Java classes the program `file` names (this ns's doc) on VS_JAVA_ROOTS: the seat kept
+-   for them, or built now, saying so. `ctx` itself when it names none; when the seat cannot be built, `ctx` with :seat-failed
+-   and a line on stderr naming the classes and why."
++   for them, or one whose build is begun now, saying so (whole! waits for it). `ctx` itself when it names none; when the seat
++   cannot be built, `ctx` with :seat-failed and a line on stderr naming the classes and why."
+   [ctx file]
+   (let [cp (roots-of ctx "VS_CLJ_ROOTS")
+         files (conj (vec (remove (fn [l] (or (str/starts-with? l (str (:vsroot ctx) "/src/")) (str/starts-with? l (str (:vsroot ctx) "/vendor/"))))
+@@ -200,56 +281,73 @@
+                         0 16)
+             base (str (b/cache-home ctx) "/vs/seat/" key)
+             own (.slice (ses/sha (str/join " " (sort (:members w)))) 0 16)
++            seat (str base "/" own)
+             log (str base ".log")
+-            d (or (kept-seat base own (:members w)) (str base "/" own))
+             names (str/join ", " (map first (:classes w)))
+-            on (fn [] (assoc-in ctx [:env "VS_JAVA_ROOTS"]
+-                                (str/join ":" (cons (str d "/seat.vs-src") (roots-of ctx "VS_JAVA_ROOTS")))))]
++            on (fn [d] (assoc-in ctx [:env "VS_JAVA_ROOTS"]
++                                 (str/join ":" (cons (str d "/seat.vs-src") (roots-of ctx "VS_JAVA_ROOTS")))))
++            failed (fn [why] (b/errln! ctx (str "vs: the Java classes this program names were not compiled (" names "), so a use of one is an error: " why))
++                             (assoc ctx :seat-failed true))
++            [mine {why :why}] (some (fn [[d a]] (when (= seat (:seat a)) [d a])) @at-work)]
+         (cond
+-          (fs/file? (str d "/seat.wasm"))
+-          (on)
++          mine (if why (assoc ctx :seat-failed true) (on mine))   ;; said already (whole!)
++          (kept-seat base own (:members w)) (on (kept-seat base own (:members w)))
+           ;; a build that failed is not begun again for an hour: what it could not fetch it would ask for at every launch.
+           ;; MEASURED before (2026-12-25 8:33 and 8:34 AM ET): each launch of a program asked Maven Central, which was
+           ;; refusing this address, for the same jars again
+           (failed-lately? log)
+-          (do (b/errln! ctx (str "vs: the Java classes this program names were not compiled (" names "), so a use of one is an error: "
+-                                 (or (some (fn [l] (when (str/starts-with? l "SEAT FAIL ") (subs l 10)))
+-                                           (str/split-lines (or (fs/read-text log) ""))) "their build failed")
+-                                 "\n(" log ": tried again an hour after it, or once that file is removed)"))
+-              (assoc ctx :seat-failed true))
++          (failed (str (or (some (fn [l] (when (str/starts-with? l "SEAT FAIL ") (subs l 10))) (str/split-lines (or (fs/read-text log) ""))) "their build failed")
++                       "\n(" log ": tried again an hour after it, or once that file is removed)"))
+           :else
+-          (do (b/errln! ctx (str "vs: compiling " (count (:classes w)) " Java classes this program names (once): " names))
+-              (if-let [why (build! ctx w cp d log)]
+-                (do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) (assoc ctx :seat-failed true))
+-                (on))))))))
+-
+-;; THE SEAT'S NATIVE CODE is made by the launch, not by the program's first call into it. MEASURED before (2026-12-27, a
+-;; first launch of a program that decodes one Base32 text): the program was running at 233 s, its first call began the
+-;; build of seat.wasm then and got its answer 29 s later.
+-(def ^:private at-work "seat folder -> the child building its native code" (atom {}))
+-
++          (let [d (str seat "-" (fs/unique))]
++            (b/errln! ctx (str "vs: compiling " (count (:classes w)) " Java classes this program names (once): " names))
++            (if-let [why (or (build! ctx w cp seat d log) (when-not (room?) (settle! d)))]
++              (failed why)
++              (on d))))))))
++
++;; THE SEAT'S NATIVE CODE is made by the launch, not by the program's first call into it: a build's last step, or, of a seat kept
++;; from before, asked for here. MEASURED before (2026-12-27, a first launch of a program that decodes one Base32 text): the
++;; program was running at 233 s, its first call began the build of seat.wasm then and got its answer 29 s later.
+ (defn- seat-of "the folder of the seat `ctx` runs with, or nil" [ctx]
+   (some (fn [r] (when (str/ends-with? r "/seat.vs-src")
+-                  (let [d (.slice r 0 (- (.-length r) 12))] (when (fs/file? (str d "/seat.wasm")) d))))
++                  (let [d (.slice r 0 (- (.-length r) 12))] (when (or (contains? @at-work d) (fs/file? (str d "/seat.wasm"))) d))))
+         (roots-of ctx "VS_JAVA_ROOTS")))
+ 
+ (defn native!
+-  "begins the build of the seat's native code beside whatever `ctx` does next, once per seat; ctx. One that is built
+-   already is found at once by the child"
++  "begins the build of the native code of a seat kept from before beside whatever `ctx` does next, once per seat; ctx. One
++   that is built already is found at once by the child"
+   [ctx]
+   (when-let [d (seat-of ctx)]
+     (when-not (contains? @at-work d)
+-      (swap! at-work assoc d (h/proc-spawn [(b/aot ctx) "--build" (str d "/seat.wasm")] {:in :null :out :null :err :null}))))
++      (swap! at-work assoc d {:native (h/proc-spawn [(b/aot ctx) "--build" (str d "/seat.wasm")] {:in :null :out :null :err :null})})))
+   ctx)
+ 
+-(defn native-ready!
+-  "waits for the seat's native code, before a program that may call it starts; ctx. A build that did not come about is asked
+-   for once more here, where its words are read: they go to stderr and the program starts, a use of the seat being its error"
++(defn whole!
++  "waits for all of the seat `ctx` runs with, before a launch is kept or a program that may call it starts -> true, or false
++   when the seat never came about, which is said on stderr once: the launch is made again without it (run.vs run-program) and
++   is not kept, so that the next one tries again. Native code that did not come about is
++   asked for once more here, where its words are read; the first call into the seat asks again"
+   [ctx]
+-  (when-let [d (seat-of ctx)]
+-    (when-not (and (contains? @at-work d) (= 0 (:exit (try (h/proc-wait (get @at-work d)) (catch :default _ nil)))))
+-      (let [r (b/aot-build ctx (str d "/seat.wasm"))]
+-        (when-not (= 0 (:exit r))
+-          (b/errln! ctx (str "vs: the Java classes this program names have no native code: " (str/trim (or (:err r) "")))))))
+-    (swap! at-work dissoc d))
+-  ctx)
++  (if (:seat-failed ctx)
++    false
++    (if-let [d (seat-of ctx)]
++      (if-let [why (settle! d)]
++        (do (when-not (:told (get @at-work d))
++              (swap! at-work update d assoc :told true)
++              (b/errln! ctx (str "vs: the Java classes this program names were not compiled, so a use of one is an error: " why)))
++            false)
++        (let [{:keys [said native ready]} (get @at-work d)]
++          (when-not (or ready (and said (said? said "SEAT-NATIVE ok"))
++                        (and native (= 0 (:exit (try (h/proc-wait native) (catch :default _ nil))))))
++            (let [r (b/aot-build ctx (str d "/seat.wasm"))]
++              (when-not (= 0 (:exit r))
++                (b/errln! ctx (str "vs: the Java classes this program names have no native code: " (str/trim (or (:err r) "")))))))
++          (swap! at-work update d assoc :ready true)
++          true))
++      true)))
++
++(defn finish!
++  "waits for the seats still being built: the end of this process ends its children, and a launch that ended early (an error in
++   the program's text) would leave the next one the whole build again"
++  []
++  (doseq [[d a] @at-work] (when (:id a) (settle! d))))
+diff -ru old/test/vs/seat_native_test.vs new/test/vs/seat_native_test.vs
+--- old/test/vs/seat_native_test.vs	2026-12-28 03:20:05.786106044 +0000
++++ new/test/vs/seat_native_test.vs	2026-12-28 03:50:14.587592403 +0000
+@@ -1,7 +1,9 @@
+ (ns seat-native-test
+-  "The native code of a program's Java seat is begun by the launch and awaited before the program starts (vs.main.seat
+-   native!, native-ready!), so the program's first call into it builds nothing. The engine here is a program that ends at
+-   once: /usr/bin/true answers as a build that came about, /usr/bin/false as one that did not."
++  "A program's Java seat is built beside the launch and awaited before a launch is kept or the program starts (vs.main.seat
++   begin!, native!, whole!): the launch goes on once the namespaces stand, a builder that ends early leaves nothing a later launch
++   takes for a seat, and the program's first call into a seat builds nothing. The engine and the builder here are the system's
++   small programs: /usr/bin/true answers as a native build that came about, /usr/bin/false as one that did not; cat says that
++   the namespaces stand and ends, sed says it and writes the module."
+   (:require [clojure.test :refer [deftest is]]
+             [vs.main.fs :as fs]
+             [vs.main.seat :as seat]))
+@@ -14,15 +16,70 @@
+   (let [c (ctx "/usr/bin/true" "a")]
+     (is (= c (seat/native! c)))
+     (is (= c (seat/native! c)) "begun once")
+-    (is (= c (seat/native-ready! c)))
+-    (is (= c (seat/native-ready! c)) "asked again with no child of its own")
++    (is (true? (seat/whole! c)))
++    (is (true? (seat/whole! c)) "asked again with no child of its own")
+     (is (= "" @(:sink-err c)))))
+ 
+ (deftest a-build-that-did-not-is-said-before-the-program
+   (let [c (ctx "/usr/bin/false" "b")]
+-    (is (= c (seat/native-ready! (seat/native! c))))
++    (is (true? (seat/whole! (seat/native! c))))
+     (is (re-find #"no native code" @(:sink-err c)))))
+ 
+ (deftest a-program-without-a-seat-starts-no-child
+-  (let [c (ctx "/nowhere/vs-aot" "c")] (is (= c (seat/native-ready! (seat/native! c)))))
+-  (let [c {:pwd "/" :memo (atom {}) :env {"VS_AOT" "/nowhere/vs-aot"}}] (is (= c (seat/native-ready! (seat/native! c))))))
++  (let [c (ctx "/nowhere/vs-aot" "c")] (is (true? (seat/whole! (seat/native! c)))))
++  (let [c {:pwd "/" :memo (atom {}) :env {"VS_AOT" "/nowhere/vs-aot"}}] (is (true? (seat/whole! (seat/native! c))))))
++
++;; THE BUILD BESIDE THE LAUNCH: each build has a folder of its own under base, named by the seat's name and a number
++(def base (str dir "/key"))
++(defn- laid "the folder base/n with the namespaces of a seat, as the builder leaves it before the module is there" [n]
++  (let [d (str base "/" n)] (fs/mkdirs (str d "/seat.vs-src/vs/seat")) (fs/write-file (str d "/seat.vs-src/vs/seat/unspelled.txt") "") d))
++(defn- says "a file of the lines a builder writes" [n t] (let [f (str dir "/" n)] (fs/write-file f t) f))
++(defn- with "a launch's ctx with the seat in d" [d aot]
++  {:pwd "/" :memo (atom {}) :sink-err (atom "") :env {"VS_AOT" aot "VS_JAVA_ROOTS" (str d "/seat.vs-src")}})
++
++(deftest a-builder-that-ends-in-the-middle-leaves-no-seat
++  (let [base (str dir "/cut")   ;; of its own: a finished seat beside it would serve "aa" too
++        d (str base "/aa-1") log (str dir "/aa.log")]
++    (fs/mkdirs (str d "/seat.vs-src"))
++    (is (nil? (seat/begin! ["cat" (says "half" "SEAT-SRC there\n")] (str base "/aa") d log)) "the launch goes on: the namespaces stood")
++    (let [c (with d "/usr/bin/true")]
++      (is (false? (seat/whole! c)) "so nothing of the launch is kept")
++      (is (re-find #"were not compiled, so a use of one is an error: its builder ended before it was done" @(:sink-err c)))
++      (is (false? (seat/whole! c)) "asked again the same")
++      (is (= 2 (count (re-seq #"\n" @(:sink-err c)))) "said once: the reason, and the file it is in"))
++    (is (not (fs/directory? d)))
++    (is (fs/file? log))
++    (is (nil? (seat/kept-seat base "aa" ["x"])))))
++
++(deftest a-later-launch-builds-the-seat-a-killed-one-left-half
++  (laid "bb-1")   ;; the launch itself was killed, so nobody cleared its folder
++  (is (nil? (seat/kept-seat base "bb" ["x"])) "namespaces without a module are no seat")
++  (let [d (laid "bb-2") log (str dir "/bb.log")]
++    (fs/write-file log "SEAT KILLED TeaVM\n")
++    (is (nil? (seat/begin! ["sed" "-e" (str "w " d "/seat.wasm") (says "whole" "SEAT-SRC there\nSEAT it\nSEAT-NATIVE ok\nSEAT ok\n")]
++                           (str base "/bb") d log)))
++    (let [c (with d "/usr/bin/false")]
++      (is (true? (seat/whole! c)))
++      (is (= "" @(:sink-err c)) "the builder made the native code, so none is asked for"))
++    (is (= d (seat/kept-seat base "bb" ["x"])))
++    (is (not (fs/file? log)))))
++
++(deftest a-builder-that-fails-before-the-namespaces-says-why
++  (let [d (laid "cc-1")]
++    (is (re-find #"no such jar" (or (seat/begin! ["cat" (says "fail" "SEAT FAIL no such jar\n")] (str base "/cc") d (str dir "/cc.log")) "")))
++    (is (not (fs/directory? d)))))
++
++(deftest what-memory-is-left
++  (let [left (fn [files] (seat/free-mb (fn [p] (get files p))))
++        info {"/proc/meminfo" "MemTotal: 16384000 kB\nMemAvailable:    8192000 kB\n"}]
++    (is (nil? (left {})) "a machine that does not say")
++    (is (= 8000 (left info)))
++    (is (= 3000 (left (merge info {"/proc/self/cgroup" "0::/a/b\n"
++                                   "/sys/fs/cgroup/a/memory.max" "4194304000\n" "/sys/fs/cgroup/a/memory.current" "2097152000\n"
++                                   "/sys/fs/cgroup/a/memory.stat" "anon 1\ninactive_file 524288000\nactive_file 524288000\n"
++                                   "/sys/fs/cgroup/a/b/memory.max" "max\n" "/sys/fs/cgroup/a/b/memory.current" "5\n"})))
++        "the group above has the limit; its file cache is given back")
++    (is (= 1000 (left (merge info {"/proc/self/cgroup" "9:name=systemd:/\n4:memory:/x\n"
++                                   "/sys/fs/cgroup/memory/x/memory.limit_in_bytes" "2097152000\n" "/sys/fs/cgroup/memory/x/memory.usage_in_bytes" "1048576000\n"
++                                   "/sys/fs/cgroup/memory/x/memory.stat" "inactive_file 7\ntotal_inactive_file 0\n"})))
++        "the older layout")))

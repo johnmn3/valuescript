@@ -1,0 +1,234 @@
+diff -ru old/src/engine/aot/test/no-java.c new/src/engine/aot/test/no-java.c
+--- old/src/engine/aot/test/no-java.c	2026-12-28 03:07:54.168605965 +0000
++++ new/src/engine/aot/test/no-java.c	2026-12-28 03:09:36.923871062 +0000
+@@ -1,7 +1,9 @@
+ /*
+  * aot/test/no-java.c: the test that what a launch builds of the user's program starts no Java, though there is one on PATH: one small
+- * module (a compile session's) and a list of definitions (`vs-aot --records`, the program's own). On 2026-12-27 the second fetched
+- * the Endive jar and compiled ModC.java with the user's javac inside a first launch (190,214-194,496 ms of its 212,704).
++ * module (a compile session's), one large one (the seat of its Java classes) and a list of definitions (`vs-aot --records`, the
++ * program's own). On 2026-12-27 the third, and in another program the second, fetched the Endive jar and compiled ModC.java with the
++ * user's javac inside a first launch (190,214-194,496 ms of its 212,704). A module the native translator has no room for still goes
++ * to the Java there is.
+  *
+  *   cc -Wno-format-truncation -o <aot>/out/no-java-test <aot>/test/no-java.c -lm -lpthread && <aot>/out/no-java-test
+  *
+@@ -23,6 +25,18 @@
+   FILE *f = fopen(path, "wb");
+   if (!f || fwrite(m, 1, sizeof m, f) != sizeof m || fclose(f)) { perror(path); exit(2); }
+ }
++/* the same with `bytes` bytes in a custom section behind it: a module of that size and the same code */
++static void large_module_of(const char *path, int n, unsigned bytes) {
++  module_of(path, n, 0);
++  FILE *f = fopen(path, "ab");
++  unsigned len = bytes + 2;   /* the section: its name "p" and the bytes */
++  if (!f) { perror(path); exit(2); }
++  fputc(0, f);
++  for (unsigned v = len; ; v >>= 7) { fputc((int) ((v & 0x7f) | (v > 0x7f ? 0x80 : 0)), f); if (v <= 0x7f) break; }
++  fputc(1, f); fputc('p', f);
++  for (unsigned i = 0; i < bytes; i++) fputc('x', f);
++  if (fclose(f)) { perror(path); exit(2); }
++}
+ static int ends(pid_t c) { int st; waitpid(c, &st, 0); return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st); }
+ static int started(const char *f) { /* how many of the three were started, each printed */
+   char l[300];
+@@ -43,6 +57,7 @@
+     if (s) { fprintf(s, "%s %s\n", b, argc > 1 ? argv[argc - 1] : ""); fclose(s); }
+     return 1;
+   }
++  if (!strcmp(b, "modc")) { fprintf(stderr, "%s\n", NATIVE_OOM); return 1; }
+   if (!getenv("VS_AOT_DIR") && realpath(__FILE__, here)) { /* <aot>/test/no-java.c -> <aot> */
+     for (int k = 0; k < 2; k++) { char *s = strrchr(here, '/'); if (s) *s = 0; }
+     setenv("VS_AOT_DIR", here, 1);
+@@ -77,6 +92,30 @@
+   check(ends(c) == 0, "one small module is built");
+   check(started(f) == 0, "  and no java, javac or curl is started for it");
+ 
++  char big[2][PATH_MAX * 2];
++  for (int i = 0; i < 2; i++) { snprintf(big[i], sizeof big[i], "%s/big%d.wasm", T, i); large_module_of(big[i], 50 + i, 200000); }
++  fflush(stdout);
++  c = fork();
++  if (!c) { native_object(big[0], obj, sizeof obj, 1); _exit(access(obj, R_OK) ? 3 : 0); }
++  check(ends(c) == 0, "one module of 200 KB is built");
++  check(started(f) == 0, "  and no java, javac or curl is started for it");
++
++  { /* a native translator without the room for it, this program under the name `modc`: the Java there is is asked */
++    char dir[PATH_MAX * 2], was[PATH_MAX * 3], now[PATH_MAX * 3];
++    snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
++    snprintf(now, sizeof now, "%s/modc" EXE_SUFFIX, dir); snprintf(was, sizeof was, "%s/modc.kept", dir);
++    mkdirs(dir);
++    int moved = rename(now, was) == 0;
++    if (symlink(self, now)) { perror(now); return 2; }
++    fflush(stdout);
++    c = fork();
++    if (!c) { native_object(big[1], obj, sizeof obj, 1); _exit(0); }
++    ends(c);
++    check(started(f) > 0, "one too large for the native translator's heap goes to the Java on PATH");
++    remove(now);
++    if (moved) rename(was, now);
++  }
++
+   fflush(stdout);
+   recipe_hash(rhex);
+   snprintf(p, sizeof p, "%s/lib", T);
+diff -ru old/src/engine/aot/vs-aot.c new/src/engine/aot/vs-aot.c
+--- old/src/engine/aot/vs-aot.c	2026-12-28 03:07:54.160424362 +0000
++++ new/src/engine/aot/vs-aot.c	2026-12-28 03:09:36.923201025 +0000
+@@ -649,13 +649,18 @@
+  * each. A large module stays with the JVM where there is one: it has the larger heap, and is the faster there (one of 11 C
+  * files: 1,781 ms, natively 2,975). A program's own definitions (--records) are many small modules in one list, so they are
+  * translated natively too: with a JVM, a first launch fetched the Endive jar and compiled this repository's own emitter with
+- * the user's javac first. Test: aot/test/no-java.c. */
++ * the user's javac first. A large module is translated natively too while the JVM's emitter is not made ready here (its
++ * classes compiled, for which the Endive jar is there): the seat of a program's Java classes, 6 MB, made a first launch
++ * fetch and compile it (2026-12-27). One too large for the native translator's heap goes to the JVM (emit_c). Test:
++ * aot/test/no-java.c. */
+ #define NATIVE_BYTES (64 * 1024)
++static int JVM_ONLY;   /* the native translator ran out of its heap on this module, and there is a JVM */
++static int emitter_compiled(const char *cache);
+ /* bytes: the module's size (1: a list of small ones); 0 when it is not known (asked in general) */
+ static int native_translator(const char *cache, const char *tid, long long bytes, char *out, size_t n) {
+   const char *given = getenv("VS_AOT_MODC");
+   if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+-  if (jvm_reachable() && (bytes <= 0 || bytes > NATIVE_BYTES)) return 0;
++  if (jvm_reachable() && (JVM_ONLY || ((bytes <= 0 || bytes > NATIVE_BYTES) && emitter_compiled(cache)))) return 0;
+   char dir[4300], rel[200];
+   snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
+   snprintf(out, n, "%s/modc" EXE_SUFFIX, dir);
+@@ -676,6 +681,15 @@
+   sha_str(both, srchex);
+   snprintf(cls, n, "%s/.toolchain/emit-c-%.16s", cache, srchex);
+ }
++static int emitter_compiled(const char *cache) {   /* the JVM's emitter stands in the toolchain, its classes compiled */
++  char modc[4500], enc[4400], cls[4400], cc[4500];
++  snprintf(modc, sizeof modc, "%s/../emit-c/spike/modc/ModC.java", aot_dir());
++  encoding_patch(enc, sizeof enc);
++  emitter_classes(cache, modc, enc, cls, sizeof cls);
++  if (!cls[0]) return 0;
++  snprintf(cc, sizeof cc, "%s/spike/modc/ModC.class", cls);
++  return exists(cc);
++}
+ /* `vs-aot --emitter`: what this machine can emit a new module's C with, one line — `native <path>`, `java`, or
+  * `none <why, in plain words>` (exit 1). The launcher asks it before it compiles a line's definitions, to say why it
+  * cannot, and to try again when the answer changes (vs.c tier_build). Starts nothing. */
+@@ -790,6 +804,15 @@
+     else logf_(log, native ? "vs-aot: emit-c with the native module compiler (%s), %.0f ms\n"
+                            : "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+   }
++  if (!ok && native && log_has(log, NATIVE_OOM) && jvm_reachable() && !JVM_ONLY && !getenv("VS_AOT_MODC")) {
++    note("vs-aot: too large for the native module compiler's heap: the JVM emits it\n");
++    rm_rf(tmp);
++    unlock(lock);
++    JVM_ONLY = 1;
++    emit_c(wasm, names, cache, keydir, tid);
++    JVM_ONLY = 0;
++    return;
++  }
+   if (!ok && native && log_has(log, NATIVE_OOM)) {
+     snprintf(failed, sizeof failed, "%s.toolarge", keydir);
+     rm_rf(failed);
+@@ -1865,11 +1888,13 @@
+     snprintf(failed, sizeof failed, "%s.toolarge/build.log", keydir);
+     if (exists(failed) && !(retry && !strcmp(retry, "1"))) {
+       char nat[4400];
++      JVM_ONLY = 1;   /* a Java has come: it builds this one, whether its emitter is ready or not */
+       if (native_translator(cache, tid, 0, nat, sizeof nat)) die_too_large(failed);
+     }
+     if (build == 2) note("vs-aot: emitting module %s %.12s (key %.12s) for its plan\n", CUR_MODULE, mhex, key);
+     else note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
+     emit_c(wasm, named ? names : 0, cache, keydir, tid);
++    JVM_ONLY = 0;
+   }
+   {
+     char cdir[4300];
+diff -ru old/src/vs/main/build.vs new/src/vs/main/build.vs
+--- old/src/vs/main/build.vs	2026-12-28 03:07:54.152085623 +0000
++++ new/src/vs/main/build.vs	2026-12-28 03:09:16.560550793 +0000
+@@ -1166,8 +1166,8 @@
+           (and (seq todo) (< (count running) njobs))
+           (recur (rest todo) (assoc running (start (first todo)) (first todo)) any?)
+           (seq running)
+-          (let [r (h/proc-wait nil) i (get running (:id r))]
+-            (recur todo (dissoc running (:id r)) (or (done! i (:exit r)) any?)))
++          (let [r (h/proc-wait nil) i (get running (:id r))]   ; nil: another's child (a seat's native build, seat.vs)
++            (recur todo (dissoc running (:id r)) (or (and i (done! i (:exit r))) any?)))
+           any? d
+           :else (do (errln! ctx "vs: compile: no hydrated window read") nil))))))
+ 
+@@ -2051,7 +2051,7 @@
+         (let [w (first todo)] (recur (rest todo) (assoc running (start w) w)))
+         (seq running)
+         (let [r (h/proc-wait nil) w (get running (:id r))]
+-          (fs/write-file (str lk "/s" (first w) "/rc.txt") (str (:exit r) "\n"))
++          (when w (fs/write-file (str lk "/s" (first w) "/rc.txt") (str (:exit r) "\n")))   ; nil: another's child (seat.vs native!)
+           (recur todo (dissoc running (:id r))))
+         :else nil))))
+ 
+diff -ru old/src/vs/main/run.vs new/src/vs/main/run.vs
+--- old/src/vs/main/run.vs	2026-12-28 03:07:54.177287225 +0000
++++ new/src/vs/main/run.vs	2026-12-28 03:09:16.559028225 +0000
+@@ -809,7 +809,7 @@
+    while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
+    2 passed."
+   [ctx file workers args capture]
+-  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
++  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/native! (seat/with-seat ctx file)) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
+         img (b/session-image ctx)
+         abs (fs/abs-file (:pwd ctx) file)
+         ;; each input's signature from before its text is read: one edited meanwhile is seen by the next launch
+@@ -1597,6 +1597,7 @@
+    maps only a trapped run). {:exit :out}."
+   ([ctx tw tn workers args capture] (mesh-exec ctx tw tn workers args capture nil))
+   ([ctx tw tn workers args capture map!]
++   (seat/native-ready! ctx)
+    ;; VS_RUN_KEEP=<dir> (the pack builder's, toolchain/engine-prebuilt/build-and-pack.sh): the threads module, its
+    ;; .tcb.json and .names copied into a fresh <dir>/<n>/ before the run, so the pack can carry its per-file objects
+    ;; (vs-aot --pack-objects) — the scratch dir is removed after the run. MEASURED before (C, 2026-12-08 10:29 PM ET):
+@@ -1662,7 +1663,7 @@
+     (when-not (fs/file? (native-embedder ctx))
+       (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): src/engine/aot/out/build")))
+     (let [base (fs/basename file)
+-          ctx (seat/with-seat ctx file)
++          ctx (seat/native! (seat/with-seat ctx file))
+           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
+       (with-scratch ctx "vs-run"
+         (fn [t]
+diff -ru old/src/vs/main/seat.vs new/src/vs/main/seat.vs
+--- old/src/vs/main/seat.vs	2026-12-28 03:07:54.177150253 +0000
++++ new/src/vs/main/seat.vs	2026-12-28 03:09:16.557036273 +0000
+@@ -222,3 +222,34 @@
+               (if-let [why (build! ctx w cp d log)]
+                 (do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) (assoc ctx :seat-failed true))
+                 (on))))))))
++
++;; THE SEAT'S NATIVE CODE is made by the launch, not by the program's first call into it. MEASURED before (2026-12-27, a
++;; first launch of a program that decodes one Base32 text): the program was running at 233 s, its first call began the
++;; build of seat.wasm then and got its answer 29 s later.
++(def ^:private at-work "seat folder -> the child building its native code" (atom {}))
++
++(defn- seat-of "the folder of the seat `ctx` runs with, or nil" [ctx]
++  (some (fn [r] (when (str/ends-with? r "/seat.vs-src")
++                  (let [d (.slice r 0 (- (.-length r) 12))] (when (fs/file? (str d "/seat.wasm")) d))))
++        (roots-of ctx "VS_JAVA_ROOTS")))
++
++(defn native!
++  "begins the build of the seat's native code beside whatever `ctx` does next, once per seat; ctx. One that is built
++   already is found at once by the child"
++  [ctx]
++  (when-let [d (seat-of ctx)]
++    (when-not (contains? @at-work d)
++      (swap! at-work assoc d (h/proc-spawn [(b/aot ctx) "--build" (str d "/seat.wasm")] {:in :null :out :null :err :null}))))
++  ctx)
++
++(defn native-ready!
++  "waits for the seat's native code, before a program that may call it starts; ctx. A build that did not come about is asked
++   for once more here, where its words are read: they go to stderr and the program starts, a use of the seat being its error"
++  [ctx]
++  (when-let [d (seat-of ctx)]
++    (when-not (and (contains? @at-work d) (= 0 (:exit (try (h/proc-wait (get @at-work d)) (catch :default _ nil)))))
++      (let [r (b/aot-build ctx (str d "/seat.wasm"))]
++        (when-not (= 0 (:exit r))
++          (b/errln! ctx (str "vs: the Java classes this program names have no native code: " (str/trim (or (:err r) "")))))))
++    (swap! at-work dissoc d))
++  ctx)
+Only in new: test

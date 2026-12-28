@@ -1,0 +1,42 @@
+import pickle,re,sys,collections
+T,S=pickle.load(open('S.pkl','rb')); n=len(S)
+user=re.compile(r'^(vs\.(analyzer|jit|wasm|ir|reader|compiler|macros|toolchain|jit-wasm|analyzer-scope|kernel)|cohost|clojure|compiler\.|user|clo_|ROW|form\d|vs\.analyzer)')
+def kern(s):
+    k=[]
+    for x in s:
+        if user.match(x): return k,x
+        k.append(x)
+    return k,'(top)'
+def cat(k):
+    j=' '.join(k)
+    # innermost decides
+    for x in k:
+        m=x.split(':')[0]
+        if x.startswith('sha256:') or x.startswith('xxhash'): return 'content hash (sha256/xxh)'
+        if m=='tally' or 'tally' in x: 
+            for y in k:
+                if 'tally_scope_close' in y or y.endswith('leg:r.sc'): return 'tally: scope close'
+            for y in k:
+                if y.endswith(('leg:r.cy','r.cyk')): return 'tally: loop carry'
+            return 'tally: hold/drop/log outside a close'
+        if m in('alloc','rb'): 
+            for y in k:
+                if 'tally_scope_close' in y or y.endswith('leg:r.sc'): return 'tally: scope close'
+            return 'allocate/free'
+        if m in('hamt','kmap','hmemo','eve-hamt-util','eve_hamt_util'): return 'hash map/set'
+        if x.startswith('boot:'): return 'session bookkeeping (boot)'
+        if m in('string',): return 'strings'
+        if re.search(r'@vs-embed|\.so$|libc|write|read|openat',x) : return 'host: file, load, libc'
+        if x.startswith('vars:'): return 'var table lookup'
+        if re.search(r'fn_fi|fn_unbound|rsc_hit|clo-invoke|DIRECT|invoke|call-by-name|clobox|apply',x): return 'calling: function value/dispatch'
+    return 'other kernel: '+(k[0] if 0 else 'values, vectors, eq, boxes')
+c=collections.Counter(); op=collections.Counter(); se=collections.Counter()
+for s in S:
+    k,u=kern(s)
+    if not k: c['compiler code itself']+=1; se[u]+=1; continue
+    c[cat(k)]+=1; op[k[-1]]+=1
+for a,b in c.most_common(): print('%5.1f%% %6.1f s %s'%(100*b/n,b*168.3/n,a))
+print('-- kernel operation the compiler code called (inclusive)'); 
+for a,b in op.most_common(60): print('%5.1f%% %s'%(100*b/n,a))
+print('-- own code'); 
+for a,b in se.most_common(30): print('%5.1f%% %s'%(100*b/n,a))

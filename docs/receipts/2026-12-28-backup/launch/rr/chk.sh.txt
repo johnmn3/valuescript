@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3
+bash $N/rr/g2.sh; ( cd $N/th/rd; timeout 60 bash $N/rr/t3.sh > /dev/null 2>&1; cmp lin.out rec.out && echo rd-same ); N=30 LIM=85 bash $N/rr/umx.sh a2 3

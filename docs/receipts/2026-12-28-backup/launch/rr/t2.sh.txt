@@ -1,0 +1,2 @@
+P=/tmp/claude-0/s/034846819771/scratchpad/la/s3; for w in 3 1; do echo "== p default core $w"; bash $P/rr/rr.sh p $w $P/th/p lib/tools.vs main.vs one "two words" 3 < $P/th/q/in; echo "rc $?"; done
+echo "== rd"; bash $P/rr/rr.sh rd 3 $P/th/rd "" main.clj > $P/th/rd/rec.out; echo "rc $?" >> $P/th/rd/rec.out; cat $P/th/rd/rec.out

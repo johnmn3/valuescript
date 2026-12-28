@@ -1,0 +1,27 @@
+"""lf_name driven: argv kernel.wasm runtime.wasm pr.wasm; vars' two rows are a table here"""
+import ctypes, os, sys, argparse
+T="/home/user/valuescript/toolchain/wasm-threads/tests"
+sys.path.insert(0,T); sys.path.insert(0,T+"/atom-domain")
+import kernel_direct_pin_retire_threads as H, wasmtime as w
+C=[c for c in vars(H).values() if isinstance(c,type) and hasattr(c,"_inst")][0]; old=C._inst; tab={}
+def st(k,v): tab[k]=v; return v
+def inst(self,mod,prov):
+    prov=dict(prov)
+    for im in mod.imports:
+        if im.module=="vars" and im.name=="vr-set": prov["vr-set"]=w.Func(self.store,im.type,st)
+        if im.module=="vars" and im.name=="vr-find-str": prov["vr-find-str"]=w.Func(self.store,im.type,lambda k: tab.get(k,0))
+    return old(self,mod,prov)
+C._inst=inst
+import kernel_direct_tally as R, spike
+a=argparse.Namespace(kernel=sys.argv[1], pr=sys.argv[3]); spike.RUNTIME=sys.argv[2]
+S=R.world(a); K=S.t[0].K; Pp=S.t[0].P
+def intern(t):
+    b=K["alloc_block"](6); ctypes.memmove(S.W.base+b,t,len(t)); return K["string_intern"](b,len(t))
+def text(o): n=ctypes.c_int32.from_address(S.W.base+o+16).value; return ctypes.string_at(S.W.base+o+24,n)
+form=Pp["formtext"]; name=lambda: text(Pp["t-lfname"]())
+src=intern(b"(f 1)(g 22)(f 1)"); n1=intern(b"k.a"); n2=intern(b"k.b")
+def run(ns,a,b,k): form(ns,src,a,b); return [name() for _ in range(k)]
+r=[run(n1,0,5,2),run(n1,5,11,1),run(n2,0,5,1),run(n1,11,16,1)]; form(0,src,0,0); r.append([name()])
+for x in r: print(x)
+al=sum(r,[]); print("all different",len(set(al))==len(al)); tab.clear(); K["alloc_block"](40)
+again=[run(n1,0,5,2),run(n1,5,11,1)]; print("a second run, memory elsewhere, same names",again==r[:2])

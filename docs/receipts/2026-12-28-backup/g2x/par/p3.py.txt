@@ -1,0 +1,19 @@
+import sys,collections
+sys.path[:0]=['/dev/shm/g2x/me/bk','/dev/shm/g2x/me/par']; a=sys.argv; sys.argv=['x']
+import sy,nm
+sy.N={}
+S=[s for t,s in sy.load('par') if t=='27275']; n=len(S)
+def f(x):
+    if x.startswith('U_') and int(x[2:].split('.')[0]) in nm.NM: return nm.NM[int(x[2:].split('.')[0])]
+    return x
+P=[[f(x) for x in s[::-1]] for s in S]
+import pickle; pickle.dump(P,open('/dev/shm/g2x/me/par/P.pkl','wb'))
+def tree(P,d,ind,mn):
+    c=collections.defaultdict(list)
+    for p in P:
+        if len(p)>d: c[p[d]].append(p)
+    for k,v in sorted(c.items(),key=lambda x:-len(x[1])):
+        if len(v)<mn*n: break
+        print('  '*ind+f'{100*len(v)/n:.1f} {k[-60:]}'); 
+        if ind<9: tree(v,d+1,ind+1,mn)
+tree(P,3,0,0.012)

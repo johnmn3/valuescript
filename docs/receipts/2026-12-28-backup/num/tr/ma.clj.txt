@@ -1,0 +1,5 @@
+(ns ma (:require [clojure.test :refer [deftest is run-tests]]))
+(deftest a (let [x (make-array 4)] (is (= 4 (alength x)))))
+(deftest b (is (= 1 1)))
+(println (try (make-array 4) (catch Throwable e [(class e) (.getMessage e)])))
+(run-tests)

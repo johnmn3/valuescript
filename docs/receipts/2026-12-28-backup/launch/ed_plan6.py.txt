@@ -1,0 +1,117 @@
+p='all/repo/src/vs/main/run.vs'; s=open(p,encoding='utf-8').read()
+def cut(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+# meanings: with what a later launch needs of them
+a=s.index("(defn meanings\n"); z=s.index("(defn meaning-check!\n",a)
+s=s[:a]+'''(defn- names-text
+  "the forms of a unit that say what its names mean (names-forms). The reporter's require (vs.cohost.report, compose.vs)
+   names nothing and is left out: `vs run x.vs` and `vs -M x.vs` share records"
+  [forms]
+  (let [head? (fn [f h] (and (str/starts-with? f h) (> (.-length f) (.-length h)) (contains? #{32 9 10 12 13 41} (.charCodeAt f (.-length h)))))]
+    (str/replace (str/join "\\n" (filter (fn [f] (some (fn [h] (head? f h)) names-forms)) (map str/triml forms))) " [vs.cohost.report]" "")))
+
+(defn- heads-mark "of the names a unit's forms define" [forms] (ses/sha (str/join "\\n" (sort (keep ses/def-head forms)))))
+
+(defn- unit-marks
+  "what the names in each unit's definitions mean, as far as the unit's own text and the core say it -> {logical {:mark :nt
+   :all}}. A unit is {:logical :ns :forms}, its text as the compose reads it. A mark is of the core, of the unit's ns form
+   with the requires this front wrote into it, of its other top-level require, use, refer, alias and import forms (:nt, their
+   digest), and, when one of them takes every name of a namespace (:refer :all, use), of all the names defined by the units
+   it may mean (:all, their logical names)"
+  [ctx units]
+  (let [core (c/core-surface-key (dissoc ctx :report-of))
+        ;; the names of the units a text may name: by the last part of the namespace, so a prefix list names it too; a
+        ;; unit with no ns form is a part of another's namespace, and counts for every text
+        every (memoize (fn [seen] (str/join "\\n" (sort (keep (fn [[n f]] (when-let [d (ses/def-head f)] (str n "/" d)))
+                                                             (mapcat (fn [u] (map (fn [f] [(:ns u) f]) (:forms u))) (filter (fn [u] (contains? seen (:logical u))) units)))))))
+        named-in (fn [t] (set (map :logical (filter (fn [u] (let [n (:ns u)] (or (= n "user") (str/includes? t (subs n (inc (.lastIndexOf n "."))))))) units))))]
+    (into {} (map (fn [u]
+                    (let [t (names-text (:forms u))
+                          all (when (some (fn [x] (str/includes? t x)) [":all" "(:use" "(use"]) (named-in t))]
+                      [(:logical u) {:mark (ses/sha (str core "\\n" t (when all (str "\\n" (every all))))) :nt (ses/sha t) :all all}]))
+                  units))))
+
+(defn meanings "each unit's mark (unit-marks): {logical mark}" [ctx units]
+  (into {} (map (fn [[l m]] [l (:mark m)]) (unit-marks ctx units))))
+
+'''+s[z:]
+# run-incremental: the tree, the signatures, the units kept, the start
+cut('''  [ctx file workers args capture]
+  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)''','''  [ctx file workers args capture]
+  (or (planned-run ctx file workers args capture)
+  (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)''')
+cut('''        img (b/session-image ctx)
+        abs (fs/abs-file (:pwd ctx) file)
+        ;; the compile's own decision''','''        img (b/session-image ctx)
+        abs (fs/abs-file (:pwd ctx) file)
+        ;; each input's signature from before its text is read: one edited meanwhile is seen by the next launch
+        sig-of (memoize (fn [p] (or (fs/stat-sig p) "-")))
+        dir-of (memoize dir-sig)
+        _ (sig-of abs)
+        ;; the compile's own decision''')
+a=s.index("            ;; THE OVERFLOW MODE (build.vs ovf-words): a `--long-overflow throw` program's"); z=s.index("            logical (fs/basename abs)\n            _ (fs/mkdirs lay)",a)
+s=s[:a]+'''            {:keys [key rd lay rec long-overflow]} (run-tree ctx img abs)
+'''+s[z:]
+cut('''            held (fn [] (records/program-run rec (mapv (fn [u] [(:logical u) (:text u)]) units) (none)))
+''','''            held (fn [] (records/program-run rec (mapv (fn [u] [(:logical u) (:text u)]) units) (none)))
+            srcs (mapv (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm))
+            inputs (vec (distinct (concat (run-inputs ctx0 abs img eve) srcs)))
+            dirs (vec (distinct (concat (map fs/dirname inputs) (found-dirs (c/lib-roots ctx) srcs))))
+            _ (doseq [p inputs] (sig-of p))
+''')
+cut('''            marks (when-not unfit? (meanings ctx munits))
+''','''            marks+ (when-not unfit? (unit-marks ctx munits))
+            marks (into {} (map (fn [[l m]] [l (:mark m)]) marks+))
+''')
+cut('''            shared (when marks
+''','''            shared (when marks+
+''')
+cut('''                        (launch-put! (launch-file ctx0 abs workers) how
+                                     ;; the working directory's deps.edn names roots (compose.vs project-paths)
+                                     (concat [abs img (fs/absolute (:pwd ctx0) "deps.edn")] (when eve [eve])
+                                             (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)]) srcs)
+                                     (found-dirs (c/lib-roots ctx) srcs))))''','''                        (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of)))''')
+i=s.index("            launch! (fn [how]\n"); j=s.index("(launch-put! (launch-file ctx0 abs workers) how inputs dirs",i)
+s=s[:i]+'''            launch! (fn [how] '''+s[j:]
+s=s.replace("(launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of)))","(launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of))",1)
+a=s.index("            stream (when-let [u (env ctx \"VS_EVE_STREAM_USE\")]\n"); z=s.index("            ;; A PROGRAM NO SESSION HOLDS: one whose session ran out",a)
+s=s[:a]+'''            clo-at (fn [] (second (records/named-records rec [])))
+            keep-plan! (fn [p h]
+                         (let [none (none) at (clo-at) lim (ses/type-limit img)]
+                           (when (and (not (:seat-failed ctx)) (every? (fn [u] (plan/keep-unit! rd rec (:logical u) (get (:units h) (:logical u)) at
+                                                                                                (fn [n] (:record-sha (get (:infos p) n))) lim))
+                                                                       units))
+                             (plan/write! rd {:vars (plan-vars ctx0) :use (env ctx "VS_EVE_STREAM_USE") :session (some? (env ctx "VS_EVE_STREAM_SESSION"))
+                                              :java (let [j (env ctx "VS_JAVA_ROOTS")] (when-not (= j (env ctx0 "VS_JAVA_ROOTS")) j)) :dial (:dial cm)
+                                              :files (map (fn [f] [(sig-of f) f]) inputs) :dirs (map (fn [d] [(dir-of d) d]) dirs)
+                                              :units (map (fn [u l]
+                                                            (let [m (get marks+ (:logical u))]
+                                                              {:mark (:mark m) :nt (:nt m) :all (:all m) :heads (heads-mark (:forms u)) :tsha (ses/sha (:text u))
+                                                               :quiet (quiet? (:forms u) none) :ns (:ns l) :logical (:logical u) :path (or (:path u) abs)}))
+                                                          units munits)}))))
+            start! (fn [p h]
+                     (when (and core (empty? (:missing h)) (not (fs/file? (str rd "/harvest.unplaced"))))
+                       (when-let [how (start-list! ctx rd rec core (map (fn [u] (get (:units h) (:logical u))) units))]
+                         (keep-plan! p h)
+                         (launch! how)
+                         (run-exec ctx how workers args capture))))
+'''+s[z:]
+cut("(when (and p0 (empty? changed)) (start! h0))","(when (and p0 (empty? changed)) (start! p0 h0))")
+cut("(start! h1))","(start! p h1))")
+cut('''(inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0) (:clos h0)) eve (= loaded named)))''','''(inc-harvest! ctx img key lay rec
+                                  (inc-steps files loaded
+                                             (fn [l have] (stood-part rd rec l (get (:units h0) l) have))
+                                             (let [fns (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))]
+                                               (fn [l have] (fresh-bundle! rd lay rec img l (get fns l) have)))
+                                             (atom #{}))
+                                  eve (= loaded named) nil))''')
+# changed-files: quiet?
+cut('''                         (and (seq out) (some (fn [f] (and (silent-by-macro? f) (contains? empty (ses/sha f)))) forms)))''','''                         (and (seq out) (quiet? forms empty)))''')
+cut('''(defn- changed-files
+''','''(defn- quiet? "has a file a form that made no code (empty: their digests) and may make some once a file before it changes" [forms empty]
+  (boolean (some (fn [f] (and (silent-by-macro? f) (contains? empty (ses/sha f)))) forms)))
+
+(defn- changed-files
+''')
+open(p,'w',encoding='utf-8').write(s)

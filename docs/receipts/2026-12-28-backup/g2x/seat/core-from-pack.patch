@@ -1,0 +1,21 @@
+--- a/src/vs/main/build.vs
++++ b/src/vs/main/build.vs
+@@ -816,9 +816,16 @@
+   [ctx mods]
+   (let [key (.slice (sha256-hex (str (sha-line ctx (artifact ctx)) (sha-line ctx (core-modules-file ctx)))) 0 24)
+         dir (str (or (env ctx "VS_CORE_MODULES_CACHE") (str (cache-home ctx) "/vs/core-modules")) "/" key)
+-        out (str dir "/valuescript-core+" mods ".wasm")]
+-    (if (and (fs/size out) (pos? (fs/size out)))
++        out (str dir "/valuescript-core+" mods ".wasm")
++        ;; THE PACK'S (`vs build --seat-pack`), its native build in the pack beside it. MEASURED before (2026-12-27, a first
++        ;; launch that compiled a tool of VS's): derived, and built natively from 41,470 to 149,313 ms
++        packed (str (:vsroot ctx) "/src/engine/aot/prebuilt/core-modules/" key "/valuescript-core+" mods ".wasm")]
++    (cond
++      (and (fs/size packed) (pos? (fs/size packed)))
++      packed
++      (and (fs/size out) (pos? (fs/size out)))
+       out
++      :else
+       (let [_ (fs/mkdirs dir)
+             tmp (fs/temp-dir dir ".derive")
+             art (artifact ctx)

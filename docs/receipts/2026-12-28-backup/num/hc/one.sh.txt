@@ -1,0 +1,5 @@
+# one.sh <root> <test> <interp|native>
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; . /tmp/claude-0/s/034846819771/scratchpad/num/tmpd.sh; export VS_TEST_TIMEOUT=280 VS_CLJ_ROOTS=$N/hc/$1/src; unset VS_CORE; cd $N/hc/cw; f=$N/hc/cw/test/vs/$2.vs
+D=$N/hc/cw/test/vs; if [ $3 = interp ]; then export VS_PROMOTE=1000000000; else D=$N/hc/nat; mkdir -p $D; sed 1d $f > $D/$2.vs; fi; s=$(date +%s)
+VS_TEST_DIR=$D /home/user/valuescript/bin/vs test --verbose "/$2\.vs\$" > $N/hc/o.$1.$2.$3 2>&1; echo "$1 $2 $3 $(($(date +%s)-s)) s $(grep -E '^  |files=0' $N/hc/o.$1.$2.$3 | cut -c1-300)"
+if [ $3 = interp ] && ! grep -q '^  PASS' $N/hc/o.$1.$2.$3; then timeout 250 /home/user/valuescript/bin/vs run $f 2>&1 | grep -v '^ *$' | cut -c1-400 | grep -A7 'FAIL\|ERROR\|expected' | head -70 > $N/hc/r.$1.$2; fi

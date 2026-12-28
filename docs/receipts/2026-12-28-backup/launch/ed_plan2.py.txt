@@ -1,0 +1,170 @@
+p='all/repo/src/vs/toolchain/records.vs'; s=open(p,encoding='utf-8').read()
+def cut(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+# stamps of named definitions, their records read when asked for
+a=s.index("(defn- stamp-all*\n"); z=s.index("(defn stamps\n",a); old=s[a:z]
+b0=old.index("(let [have (set (map first entries))"); 
+new=old
+new=new.replace('''  "records.py stamp_all over the tree's entries: the built/ stamps of the named definitions"
+  [root entries names]
+  (let [have (set (map first entries))
+        st (new-stamp-state root have (into {} (map (fn [[rel _ raw]] [rel raw]) entries)))
+        memo (atom {})]''','''  "the built/ stamps of the named definitions. have: is there a record at a relative path; raws: its text"
+  [root have raws names]
+  (let [st (new-stamp-state root have raws)
+        memo (atom {})]''')
+new=new.replace("(not (contains? have (def-rel dep)))","(not (have (def-rel dep)))")
+new=new.replace('''(defn stamp-all
+''','''(defn- entries-by-rel [entries] (into {} (map (fn [[rel _ raw]] [rel raw]) entries)))
+
+(defn stamp-some
+  "the named definitions' built/ stamps against the tree's current records, as stamp-all, the records read being theirs
+   and those they depend on alone -> nil"
+  [vsdir root names]
+  (reset! vs-dir vsdir)
+  (let [text (memoize (fn [rel] (read-bytes (join-path (join-path root rel) "record"))))]
+    (stamp-all* root (fn [rel] (some? (text rel))) text names)))
+
+(defn stamp-all
+''')
+assert "stamp-all* root (all-defs root) names)" in new
+new=new.replace("(stamp-all* root (all-defs root) names)","(let [m (entries-by-rel (all-defs root))] (stamp-all* root m m names))")
+s=s[:a]+new+s[z:]
+cut("    (stamp-all* root entries names)\n","    (let [m (entries-by-rel entries)] (stamp-all* root m m names))\n")
+# with-closures: clos a map or a function
+cut('''   clos: a record's name -> the closures it names that have a record (program-run's :clos).''','''   clos: a record's name -> the closures it names that have a record (a map, or a function).''')
+cut("(distinct (remove have (get clos (peek work))))","(distinct (remove have (clos (peek work))))")
+# program-run -> a unit a file
+a=s.index("(defn program-run\n"); z=s.index("(defn run-list\n",a)
+new='''(defn- own-records
+  "a file's records (rs: [[relpath record] …]) placed at its forms -> {:own [[[relpath record] …] a form] :missing [form-index …]}.
+   A form's records are found by its text (their span); one whose text has none, and is not in empty (the digests of forms
+   that make no code), is missing: the records do not hold the file. Forms of one text take their records by the numbers in
+   their statements' names, in order (stmt-named!), the definition that kept its name last (named-twice!)"
+  [rs text empty]
+  (let [form-of (fn [r] (let [nm (:name r) i (find-bytes nm "/__form" 0)] (when (>= i 0) (mod (parse-int (subs nm (+ i 7))) 1000000))))
+        by-dig (reduce (fn [m [rel r]] (update m (after-colon (or (:span r) (:of r) "sha256:-")) (fn [v] (conj (or v []) [rel r])))) {} rs)
+        digs (mapv (fn [[f _]] (sha f)) (form-texts text))
+        times (reduce (fn [m d] (assoc m d (inc (get m d 0)))) {} digs)
+        ;; a text's records, one group an occurrence, or nil when they are not that many
+        groups (into {} (map (fn [[d v]]
+                               (let [n (get times d 0)
+                                     js (b/sort-ints (vec (set (keep (fn [[_ r]] (form-of r)) v))))
+                                     named (filterv (fn [[_ r]] (nil? (form-of r))) v)
+                                     of (fn [j] (filterv (fn [[_ r]] (= j (form-of r))) v))]
+                                 [d (cond (= n 1) [v]
+                                          (and (= (count js) n) (seq js)) (let [g (mapv of js)] (conj (pop g) (into (peek g) named)))
+                                          (and (= (inc (count js)) n) (seq named)) (conj (mapv of js) named)
+                                          :else nil)]))
+                             by-dig))]
+    (loop [i 0 seen {} own [] missing []]
+      (if (= i (count digs))
+        {:own own :missing missing}
+        (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
+          (recur (inc i) (assoc seen d (inc k))
+                 (conj own (vec (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
+                 (if (or (seq g) (contains? empty d)) missing (conj missing i))))))))
+
+(defn file-unit
+  "what a file of a program is started from: its records rs placed at its forms (own-records) -> {:recs [[relpath record] …]
+   :names [name …] :run <its lines of the run list> :clos [[closure <its lines>] …] :missing [form-index …]}, in load
+   order: its definitions in its forms' order, a form's functions first (fns-first). The lifted closures its records name,
+   and those these name, are apart and in no file's lines (at: a closure's name -> [relpath record], or nil where it has no
+   record): two files whose functions have one closure have one record of it, and it stands once, ahead of the first file
+   that names it (run-order)"
+  [rs text empty at]
+  (let [{:keys [own missing]} (own-records rs text empty)
+        own (mapv (fn [g] (filterv (fn [[_ r]] (not (clo? (:name r)))) g)) own)
+        by-name (into {} (map (fn [[_ r]] [(:name r) r]) (apply concat own)))
+        named (memoize (fn [n] (if-let [r (or (get by-name n) (second (at n)))] (filterv at (leaf-clos r)) [])))
+        lined (mapv (fn [g] (mapv (fn [[rel r]] [[rel r] (run-lines rel r)]) g)) own)
+        recs (vec (mapcat (fn [g] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? g) (remove fn? g))))) lined))
+        names (mapv (fn [[_ r]] (:name r)) recs)
+        all (with-closures names #{} named)
+        text-of (fn [ls] (b/join-bytes (mapcat (fn [l] [(nth l 3) "\\n"]) ls)))]
+    {:recs recs :names names :missing missing
+     :run (text-of (mapcat (fn [g] (fns-first (mapcat second g))) lined))
+     :clos (mapv (fn [c] (let [[rel r] (at c)] [c (text-of (run-lines rel r))])) (subvec all 0 (- (count all) (count names))))}))
+
+(defn program-run
+  "the units (file-unit) of a program's files ([[source text] …], in load order) from the records tree at root
+   -> {:units {source unit} :missing [[source form-index] …]}"
+  [root files empty]
+  (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
+                       {} (all-defs root))
+        clo-rec (into {} (for [[_ v] by-src [rel r] v :when (clo? (:name r))] [(:name r) [rel r]]))
+        units (mapv (fn [[src text]] [src (file-unit (get by-src src []) text empty clo-rec)]) files)]
+    {:units (into {} units)
+     :missing (vec (mapcat (fn [[src u]] (map (fn [i] [src i]) (:missing u))) units))}))
+
+(defn named-records
+  "the records of the named definitions (those there are) and how a closure's is found, for file-unit -> [[[relpath record] …] at]"
+  [root names]
+  (let [rd (memoize (fn [n] (let [rel (def-rel n) raw (read-bytes (join-path (join-path root rel) "record"))] (when raw [rel (read-record raw)]))))]
+    [(vec (keep rd names)) rd]))
+
+(defn run-order
+  "units ([{:run :clos} …], in load order) as one text of a run list, a closure once, ahead of the first that names it;
+   have: an atom, the set of the closures placed before"
+  [units have]
+  (b/join-bytes (mapcat (fn [u] (concat (keep (fn [[c t]] (when-not (contains? @have c) (swap! have conj c) t)) (:clos u)) [(:run u)])) units)))
+
+(defn unit-deps
+  "what a later launch judges a file's definitions by without reading their records (unit: file-unit's), a line a record:
+   `N <v|f|-> <the digest of its form> <its record's digest, 12> <its entry's name> <name>`, v a value definition, f a
+   function, - a top-level form, the fields parted by tabs; then `D <name>` for each of its `deps` lines and `I <name>` for
+   each definition it inlines. sha-of: a name's record digest, or nil"
+  [root unit sha-of]
+  (b/join-bytes
+   (mapcat (fn [[rel r]]
+             (let [nm (:name r) raw (:raw r) span (when (some? (:span r)) (source-span r))]
+               (concat ["N\\t" (cond (contains-bytes? raw " kind=2") "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
+                        "\\t" (after-colon (or (:span r) (:of r) "sha256:-")) "\\t" (subs (or (sha-of nm) (record-digest raw)) 0 12)
+                        "\\t" (if (some? span) (entry-name r span) "-") "\\t" nm "\\n"]
+                       (mapcat (fn [l] ["D " (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)) "\\n"])
+                               (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) [])))
+                       (loop [p (find-bytes raw "\\ninline " 0) out []]
+                         (if (< p 0) out (let [e (line-end raw (inc p) (count raw))] (recur (find-bytes raw "\\ninline " e) (conj out "I " (subs raw (+ p 8) e) "\\n"))))))))
+           (:recs unit))))
+
+(defn unit-types
+  "a file's part of THE TYPE TABLE (type-table) as install entries, its closures' with it; limit: bundle's type-limit"
+  [unit at limit]
+  (b/join-bytes (type-entries (keep (fn [r] (when (and (some? (:type r)) (ses/type-fits? (:type r) limit)) [(:name r) (:type r)]))
+                                    (concat (map second (:recs unit)) (keep (fn [[c _]] (second (at c))) (:clos unit)))))))
+
+(defn unit-body
+  "a file's records as install entries, each to do what its own compile did (bundle :loads) -> {:own <the entries of names>
+   :clos [[closure <its entries>] …]}: a session installs a file that did not change from these, so they are made once"
+  [root names clos]
+  (let [k (count clos)
+        part (fn [form n] (let [e (install-entries root #{} true true form n)] (link-flavored! (:lf e)) (b/join-bytes (:parts e))))]
+    {:clos (vec (map-indexed (fn [i c] [c (part i c)]) clos))
+     :own (b/join-bytes (map-indexed (fn [i n] (part (+ k i) n)) names))}))
+
+(defn install-bundle "install entries (texts) as one bundle's bytes" [entries]
+  (b/join-bytes (concat ["VSRB" (b/byte-str 1)] entries [(b/uleb 0)])))
+
+(defn template-entries "the entries that say of these entry names that each is a template (tag 9)" [names]
+  (b/join-bytes (mapcat (fn [nm] [(b/uleb 9) (b/uleb (count nm)) nm]) names)))
+
+'''
+s=s[:a]+new+s[z:]
+# the names a write leaves with each source
+cut('''[] --load: each''' if False else '''  [vsdir sdir out root pairs vanames-file]
+  (reset! vs-dir vsdir)
+  (reset! plast (System/currentTimeMillis))''','''  [vsdir sdir out root pairs vanames-file]
+  (reset! vs-dir vsdir)
+  (reset! plast (System/currentTimeMillis))''')
+cut('''made (atom {})]   ;; source -> the names this write produced from it''','''made (atom {})]   ;; source -> the names this write produced from it (--made=<file>: `<source>\\t<name>` lines)''')
+cut('''    (trace "write: units written")
+''','''    (when made-file (write-bytes! made-file (b/join-bytes (for [[src ns] @made n (sort-strs (vec ns)) x [src "\\t" n "\\n"]] x))))
+    (trace "write: units written")
+''')
+cut('''        insts (set (keep (fn [p] (when (starts? p "--inst=") (to-int (subs p 7)))) pairs))
+''','''        insts (set (keep (fn [p] (when (starts? p "--inst=") (to-int (subs p 7)))) pairs))
+        made-file (some (fn [p] (when (starts? p "--made=") (subs p 7))) pairs)
+''')
+cut('''(starts? p "--inst=") (= p "--load"))) pairs))''','''(starts? p "--inst=") (starts? p "--made=") (= p "--load"))) pairs))''')
+open(p,'w',encoding='utf-8').write(s)

@@ -1,0 +1,46 @@
+import re,glob,subprocess,json,sys
+SO='/root/.cache/vs/aot/838a546fa8343d405f6f3b131f368492787cf0f24455efe5978238e5107eeda3/linux-x86_64.174fde3f/module.so'
+nm={}
+for l in subprocess.run(['nm',SO],capture_output=True,text=True).stdout.split('\n'):
+    p=l.split()
+    if len(p)==3: nm[p[2]]=p[0]
+names={}
+for l in open('/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.names',encoding='latin1'):
+    q=l.rstrip('\n').split('\t'); names.setdefault(int(q[0]),[]).append(q[-1]) if q[0].isdigit() else None
+cnt={}; ordn={}
+for i in sorted(names):
+    x=names[i][0]; ordn[i]=(x,cnt.get(x,0)); cnt[x]=cnt.get(x,0)+1
+def sym(n):
+    if 'U_%d'%n in nm: return 'U_%d'%n
+    if n not in ordn: raise Exception(n)
+    x,k=ordn[n]; e=lambda t:''.join(ch if ch.isalnum() and ord(ch)<128 else '_%02x'%ord(ch) for ch in t)
+    c=['F_'+e(x)] if cnt[x]==1 else ['F_'+e(x+'~%d'%k)]+(['F_'+e(x)] if k==0 else [])
+    for t in c:
+        if t in nm: return t
+    raise Exception((n,x,k,cnt[x],c))
+J=json.load(open('ownc.json')); hooks=['f%d'%i for i in J['own']]; own=hooks+['f%d'%i for i in J['new'].values()]
+body={}
+for f in glob.glob('c/module*.c'):
+    t=open(f).read()
+    for o in own:
+        g=re.search(r'VS_HIDDEN (int32_t|void) %s\(vs_inst \*I[^)]*\) \{'%o,t)
+        if g: body[o]=t[g.start():t.find('\n}\n',g.start())+3]
+assert len(body)==len(own),set(own)-set(body)
+h=open('c/module.h').read(); used=set(); out=''
+for o,b in body.items():
+    used|=set(re.findall(r'\b(f\d+)\(',b))-set(own)
+    out+=re.sub(r'\b(f\d+)\(',lambda m:('X' if m[1] in own else 'P')+m[1]+'(',b).replace('VS_HIDDEN','__attribute__((visibility("default")))')+'\n'
+dec=''
+for u in sorted(used):
+    d=re.search(r'VS_HIDDEN ([^;(]*?)\b%s\(([^;]*)\);'%u,h); dec+='static %s(*P%s)(%s);\n'%(d[1],u,d[2])
+for o in own: dec+=re.search(r'VS_HIDDEN ([^;(]*?\b%s\([^;]*\);)'%o,h)[1].replace(o+'(','X'+o+'(')+'\n'
+c='#define _GNU_SOURCE\n#include "c/module.h"\n#include <dlfcn.h>\n#include <link.h>\n#include <sys/mman.h>\n#include <stdlib.h>\n#include <stdio.h>\n'+dec+out
+c+='''static void w(char*a,const void*s,int n){ uintptr_t p=(uintptr_t)a&~4095ul; if(mprotect((void*)p,8192,7)){perror("hook");exit(77);} memcpy(a,s,n); mprotect((void*)p,8192,5); }
+static void hook(char *at, void *to){ unsigned char j[14]={0xff,0x25,0,0,0,0}; memcpy(j+6,&to,8); w(at,j,14); }
+void *dlopen(const char *f,int fl){ static void*(*r)(const char*,int); if(!r) r=dlsym(RTLD_NEXT,"dlopen"); void *h=r(f,fl);
+ if(h&&f&&strstr(f,"/838a546fa8343d405f6f3b131f368492787cf0f24455efe5978238e5107eeda3/")){ struct link_map*m; dlinfo(h,RTLD_DI_LINKMAP,&m); char*b=(char*)m->l_addr;
+'''
+for u in sorted(used): c+=' P%s=(void*)(b+0x%s);\n'%(u,nm[sym(int(u[1:]))])
+for o in hooks: c+=' hook(b+0x%s,(void*)X%s);\n'%(nm[sym(int(o[1:]))],o)
+c+=' fprintf(stderr,"HOOKED %d\\n"); } return h; }\n'%len(hooks)
+print({o:sym(int(o[1:])) for o in hooks}); open('ctl.c','w').write(c); print(len(hooks),'hooks',len(used),'callees')

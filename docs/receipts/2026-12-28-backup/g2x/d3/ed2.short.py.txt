@@ -1,0 +1,77 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/ed1.py').read())
+def ed2(f,rs):
+    p=W+'b/'+f; s=open(p,encoding='utf-8',errors='surrogateescape').read()
+    for o,n in rs:
+        assert s.count(o)==1,(f,s.count(o),o[:90]); s=s.replace(o,n)
+    open(p,'w',encoding='utf-8',errors='surrogateescape').write(s)
+ed2(M+'compose.vs',[('''(defn surface-requires
+''','''(defn- own-surface "surface-of-text of the file `p` as it lies on disk, once a context" [ctx p]
+  (let [f (path ctx p)]
+    (memo ctx [:own-surface f (fs/stat-sig f) (= f (:report-of ctx))] (fn [] (surface-of-text ctx p (or (own-text ctx p) ""))))))
+
+(defn surface-requires
+'''),
+('''  "The requires of the text read-source answers for `p`: `(own)`, those of its own text `t` (vs.main.read/requires), then what''','''  "The requires of the text read-source answers for `p`: `(own)`, those of its own text (vs.main.read/requires), then what'''),
+('''  [ctx p t own]
+  (if-let [s (surface-of-text ctx p t)]''','''  [ctx p own]
+  (if-let [s (own-surface ctx p)]'''),
+('''(surface-requires ctx file src (fn''','''(surface-requires ctx file (fn'''),
+('''(when-let [s (surface-of-text ctx p (or (own-text ctx p) ""))]''','''(when-let [s (own-surface ctx p)]'''),
+])
+ed2(M+'run.vs',[('''  (when nsf
+    (let [s (str/trim (.slice (str/trim nsf) 3))
+          n (.-length s)
+          e (loop [i 0] (if (and (< i n) (not (contains? #{32 9 10 13 12 41} (.charCodeAt s i)))) (recur (inc i)) i))]
+      (when (pos? e) (.slice s 0 e)))))''','''  ;; read from the form's front by byte: the form holds the surface's 518 names, and a trim of it walks them all
+  (when nsf
+    (let [n (.-length nsf)
+          blank? (fn [c] (or (= c 32) (and (>= c 9) (<= c 13)) (and (>= c 28) (<= c 31))))
+          skip (fn [i] (loop [i i] (if (and (< i n) (blank? (.charCodeAt nsf i))) (recur (inc i)) i)))
+          s (skip (+ 3 (skip 0)))
+          e (loop [i s] (if (and (< i n) (let [c (.charCodeAt nsf i)] (not (or (blank? c) (= c 41))))) (recur (inc i)) i))]
+      (when (< s e) (.slice nsf s e)))))''')])
+ed2('src/vs/toolchain/session.vs',[('''  (let [n (count t)
+        piece (fn [s e] (subs t s (min e n)))]
+    (loop [i 0 depth 0 start -1 out []]
+      (if (>= i n)
+        (if (>= start 0) (conj out (subs t start)) out)
+        (let [c (vs.core/rt-str-byte-at t i)]
+          (cond
+''','''  (let [n (count t)
+        piece (fn [s e] (subs t s (min e n)))]
+    (loop [i 0 depth 0 start -1 out []]
+      (if (>= i n)
+        (if (>= start 0) (conj out (subs t start)) out)
+        (let [c (vs.core/rt-str-byte-at t i)]
+          (cond
+            ;; a run of letters, digits and `-./` starts a form or goes on in one, and says nothing else: walked by itself,
+            ;; past the tests below and the loop's state. MEASURED 2026-12-27, usermanager's 96 files: 789 -> 348 ms
+            (or (and (>= c 97) (<= c 122)) (and (>= c 45) (<= c 57)))
+            (recur (loop [j (inc i)]
+                     (if (and (< j n) (let [d (vs.core/rt-str-byte-at t j)] (or (and (>= d 97) (<= d 122)) (and (>= d 45) (<= d 57))))) (recur (inc j)) j))
+                   depth (if (< start 0) i start) out)
+'''),
+('''            (or (py-space? c) (= c 44)) (if (and (= depth 0) (>= start 0))
+                                          (recur (inc i) depth -1''','''            (or (= c 32) (= c 10) (= c 44) (py-space? c)) (if (and (= depth 0) (>= start 0))
+                                          (recur (inc i) depth -1''')])
+# java-scan's short path
+part=open(W+'../d2/scan2.part',encoding='latin-1').read()
+i=part.index('(def ^:private scan-words'); j=part.index('(defn java-scan2'); helpers=part[i:j].encode('latin-1').decode('utf-8')
+ed2(M+'java.vs',[('(defn java-scan\n',helpers+'(defn java-scan\n'),
+('''carries across them, an escape and a character literal never do."
+  [src]
+  (let [n (.-length src)]''','''carries across them, an escape and a character literal never do. `long?`: every token by flush-tok's long way, the
+   short one's check (test/vs/source_scans_test.vs)."
+  ([src] (java-scan src false))
+  ([src long?]
+  (let [n (.-length src)]'''),
+('''            (or (= c 32) (= c 9) (= c 13) (= c 44)) (recur (inc i) (assoc (flush-tok st) :pre ""))
+            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (open-bracket''','''            (or (= c 32) (= c 9) (= c 13) (= c 44))
+            (recur (inc i) (if (and (not long?) (= "" (:tok st)) (not (:head st)) (= "" (:pre st))) st (assoc (flush-tok st) :pre "")))
+            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (open-bracket'''),
+('''            (if (= nx 35) (recur (+ i 2) (assoc st :tok "##")) (recur (inc i) st))
+            :else (let [j (max (inc i) (run-end src i n))] (recur j (update st :tok str (.slice src i j))))))))))''','''            (if (= nx 35) (recur (+ i 2) (assoc st :tok "##")) (recur (inc i) st))
+            :else (let [j (max (inc i) (run-end src i n))]
+                    (if (and (not long?) (= "" (:tok st)) (plain-tok? src i j) (calm? st))
+                      (recur j (if (or (:head st) (not= "" (:pre st))) (assoc st :head false :pre "") st))
+                      (recur j (update st :tok str (.slice src i j))))))))))))''')])

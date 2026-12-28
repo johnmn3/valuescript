@@ -1,0 +1,107 @@
+diff -ru e/src/vs/base/crypto.vs d/src/vs/base/crypto.vs
+--- e/src/vs/base/crypto.vs	2026-12-25 19:41:15.948035572 +0000
++++ d/src/vs/base/crypto.vs	2026-12-25 19:41:15.950641954 +0000
+@@ -36,7 +36,7 @@
+    (the kernel forgets memory, it does not scrub it).
+ 
+    THE IV IS THE CALLER'S. A (key, iv) pair must never repeat (GCM under a repeated pair leaks the XOR of the plaintexts and
+-   the GHASH key). A compiled program has no entropy source (vs/docs/abi.md), so nothing here makes an iv." {:vs/lang true})
++   the GHASH key). A compiled program has no entropy source (vs/docs/abi.md), so nothing here makes an iv.")
+ 
+ ;; ── byte strings ────────────────────────────────────────────────────
+ 
+diff -ru e/src/vs/toolchain/bake.vs d/src/vs/toolchain/bake.vs
+--- e/src/vs/toolchain/bake.vs	2026-12-25 19:41:15.781355318 +0000
++++ d/src/vs/toolchain/bake.vs	2026-12-25 19:41:15.814243582 +0000
+@@ -8,7 +8,7 @@
+    Bytes are strings of one character per byte. A leaf the program owns (`__vs-rt-strleaf`) is written in place by
+    `__vs-rt-strput`, which copies a string's bytes raw; `str` never joins bytes (it drops a piece whose first byte is
+    0x01). Loops over bytes carry integers only: a persistent collection costs kilobytes an operation on this runtime.
+-   The modules are read by vs.toolchain.wasm, the files by vs.file." {:vs/lang true}
++   The modules are read by vs.toolchain.wasm, the files by vs.file."
+   (:require [vs.toolchain.wasm :as wasm]
+             [vs.file :as file]))
+ 
+diff -ru e/src/vs/toolchain/bytes.vs d/src/vs/toolchain/bytes.vs
+--- e/src/vs/toolchain/bytes.vs	2026-12-25 19:41:15.743051705 +0000
++++ d/src/vs/toolchain/bytes.vs	2026-12-25 19:41:15.745154059 +0000
+@@ -6,7 +6,7 @@
+    layer is 52 forms of bake's 329.
+ 
+    Everything below the ns form is bake.vs's `;; ── bytes` section through `jget`, byte for byte; vs/toolchain/chain's
+-   cut stage refuses a tree where the two differ. Change it there first, then copy it here." {:vs/lang true})
++   cut stage refuses a tree where the two differ. Change it there first, then copy it here.")
+ 
+ ;; ── bytes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 
+diff -ru e/src/vs/toolchain/records.vs d/src/vs/toolchain/records.vs
+--- e/src/vs/toolchain/records.vs	2026-12-25 19:41:15.859886335 +0000
++++ d/src/vs/toolchain/records.vs	2026-12-25 19:41:15.897962282 +0000
+@@ -15,7 +15,7 @@
+    Paths are absolute: the root, the out dir, and `vs-dir` — the ValueScript tree a record's `source` is read against
+    (records.py's VSDIR). Names are byte strings and are only ever joined by vs.toolchain.bytes/join-bytes: a record's
+    name may begin with the byte 0x01 (a rest arm's `\\x01va<ns>/<name>`), which `str` does not carry as a piece
+-   (merge2.vs stream-bytes)." {:vs/lang true}
++   (merge2.vs stream-bytes)."
+   (:require [clojure.string :as str]
+             [vs.toolchain.bytes :as b]
+             [vs.toolchain.sha256 :as h]
+diff -ru e/src/vs/toolchain/seal.vs d/src/vs/toolchain/seal.vs
+--- e/src/vs/toolchain/seal.vs	2026-12-25 19:41:15.900001409 +0000
++++ d/src/vs/toolchain/seal.vs	2026-12-25 19:41:15.901025024 +0000
+@@ -11,7 +11,7 @@
+ 
+    Every reader here takes its bytes as a binary (the core's value) or a byte string: a binary is read through ONE
+    string view (`view`; the core has no binary sub-range row yet), in place. `seal-bytes` and `module-digest` answer
+-   byte strings: their callers write them through the file arms (wasi/path-write takes a string)." {:vs/lang true}
++   byte strings: their callers write them through the file arms (wasi/path-write takes a string)."
+   (:require [vs.toolchain.bytes :as b]
+             [vs.toolchain.wasm :as wasm]))
+ 
+diff -ru e/src/vs/toolchain/served.vs d/src/vs/toolchain/served.vs
+--- e/src/vs/toolchain/served.vs	2026-12-25 19:41:15.906090408 +0000
++++ d/src/vs/toolchain/served.vs	2026-12-25 19:41:15.914449636 +0000
+@@ -4,7 +4,7 @@
+    into a record stream, which a program that requires them links as run 0 instead of compiling them in front of
+    itself. The stream directory's files and every verb's contract are served-stream's docstring; this file re-encodes
+    them over vs.toolchain.records and decides nothing new. Paths are absolute; each verb prints its report to *out* and
+-   answers its exit code; a refusal throws ex-info {:records/exit 1}." {:vs/lang true}
++   answers its exit code; a refusal throws ex-info {:records/exit 1}."
+   (:require [vs.toolchain.bytes :as b]
+             [vs.toolchain.records :as r]))
+ 
+diff -ru e/src/vs/toolchain/serving.vs d/src/vs/toolchain/serving.vs
+--- e/src/vs/toolchain/serving.vs	2026-12-25 19:41:15.916689976 +0000
++++ d/src/vs/toolchain/serving.vs	2026-12-25 19:41:15.918487589 +0000
+@@ -10,7 +10,7 @@
+    is ASCII (every delimiter, `&`, `def`, the record lines' keys): its whitespace is ASCII's (Python's `\\s` also takes
+    U+0085, U+00A0 and the U+2000 spaces, which no def head carries), a byte >= 0x80 is a word byte to the `&` test
+    (Python's `\\w` holds of letters, not of punctuation like U+2014), and a record's head is its first 2048 code
+-   points, counted by UTF-8 lead bytes." {:vs/lang true}
++   points, counted by UTF-8 lead bytes."
+   (:require [vs.toolchain.bytes :as b]
+             [vs.toolchain.records :as r]))
+ 
+diff -ru e/src/vs/toolchain/session.vs d/src/vs/toolchain/session.vs
+--- e/src/vs/toolchain/session.vs	2026-12-25 19:41:15.926043592 +0000
++++ d/src/vs/toolchain/session.vs	2026-12-25 19:41:15.937010431 +0000
+@@ -18,7 +18,6 @@
+    Bytes are strings of one character per byte (vs.file). A source's text forms (split-forms-text, ses.py's splitter)
+    read code points: Python's str.isspace / str.isalnum decide there, both exact through Latin-1; past U+00FF a
+    character counts as alphanumeric (it matters only to a character literal followed directly by such a character)."
+-  {:vs/lang true}
+   (:require [vs.toolchain.bytes :as b]
+             [vs.toolchain.sha256 :as sha]))
+ 
+diff -ru e/src/vs/toolchain/wasm.vs d/src/vs/toolchain/wasm.vs
+--- e/src/vs/toolchain/wasm.vs	2026-12-25 19:41:15.941246004 +0000
++++ d/src/vs/toolchain/wasm.vs	2026-12-25 19:41:15.945031357 +0000
+@@ -17,7 +17,7 @@
+ 
+    The per-function tables (types, bodies, exports, globals) are int arrays: every persistent conj / assoc costs
+    kilobytes on the compiled path (vs/toolchain/README.md, \"Memory\"), and the builder has 9,920 functions.
+-   Solution code (rule 16): no host interop; every computation here is the language's own." {:vs/lang true})
++   Solution code (rule 16): no host interop; every computation here is the language's own.")
+ 
+ ;; ── bytes and LEB128 ────────────────────────────────────────────────────────────────────────────────────
+ 

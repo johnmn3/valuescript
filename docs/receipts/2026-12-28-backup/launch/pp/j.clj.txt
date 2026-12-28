@@ -1,0 +1,19 @@
+; j.clj <src/vs/main/run.vs> <rows folder> <repeats>: the same on the JVM (VSA names the sources' folder)
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str])
+(doseq [n '[vs.host vs.main.build vs.main.clj vs.main.deps vs.main.library-store vs.main.test]] (stub n {}))
+(doseq [[n vs] '{vs.main.build [die err! ovf-words] vs.main.compose [env] vs.main.fs [rm-rf dirname basename list-names copy-file size]} v vs] (intern n v nil))
+(def f (first *command-line-args*))
+(def forms (let [r (java.io.PushbackReader. (java.io.StringReader. (shim/src f)))]
+  (binding [*ns* *ns* *default-data-reader-fn* (fn [t v] v)] (loop [out []] (let [x (binding [*ns* (or (find-ns 'vs.main.run) *ns*)] (read {:read-cond :allow :features #{:vs} :eof ::e} r))] (when (and (seq? x) (= 'ns (first x))) (eval x)) (if (or (= x ::e) (and (seq? x) (= 'inc-steps (second x)))) (conj out x) (recur (conj out x))))))))
+(binding [*ns* (find-ns 'vs.main.run)] (doseq [x (rest forms) :when (not= x ::e)] (try (eval x) (catch Throwable e (when (= 'inc-steps (second x)) (throw e))))))
+(let [[_ d k] *command-line-args* lay (str d "/lay") order (str/split-lines (rd (str d "/order")))
+      files (mapv (fn [l] {:logical l :nsf (vs.toolchain.session/ns-form (vs.toolchain.session/split-forms (rd (str lay "/" l))))}) order)
+      classes (str/split-lines (rd (str d "/classes")))]
+  (println "JVM rows" d "files" (count files) "classes" (count classes))
+  (dotimes [i (parse-long (or k "3"))]
+    (let [t (System/currentTimeMillis)
+          s ((deref (resolve 'vs.main.run/inc-steps)) (str d "/rd") lay (str d "/rd/records") nil files (set order) {} {} (str d "/eve.vsrb") classes [])
+          e (System/currentTimeMillis) sha vs.toolchain.session/sha]
+      (println "plan phase" (- e t) "ms; stream" (count (:stream s)) "bytes" (sha (:stream s)) "steps" (count (:steps s)) (sha (pr-str (:steps s))) "first" (count (:first s))))))
+(shutdown-agents)

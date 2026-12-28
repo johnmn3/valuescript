@@ -1,0 +1,11 @@
+# lib.py <rows> <unit names in the order of the inst requests of the last block, from steps> <unit>: which records of that bundle were run, at which request
+import sys
+rows,steps,unit=sys.argv[1:]
+R=[l.rstrip('\n').split(' ') for l in open(rows,encoding='latin1')]
+I=[(n,f) for n,f in enumerate(R) if len(f)>5 and f[1]=='I']; u=[l.split()[1] for l in open(steps) if l.startswith('inst')]; b=I[-len(u):]
+nxt=next(int(f[5]) for f in R[b[-1][0]:] if len(f)>5 and f[1]=='V'); st=nxt-sum(int(f[3]) for _,f in b)
+for x,(n,f) in zip(u,b):
+    k=int(f[3])
+    if x==unit:
+        ran=[(int(g[4])-st,g[2]) for g in R[n:] if len(g)>4 and g[1]=='L' and st<=int(g[4])<st+k]; print(unit,'records',k,'from',st,'ran',ran)
+    st+=k

@@ -1,0 +1,21 @@
+import sys; sys.dont_write_bytecode=True; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/p5/nb')
+import re
+from w import *
+B=open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/K/valuescript.wasm','rb').read(); SL=secs(B); S={s[0]:s for s in SL}
+bi=[i for i in imports(B,S[2]) if i[0]==0]; bn=len(bi)
+n,p=u(B,S[7][1]); ex=[]
+for _ in range(n):
+    l,p=u(B,p); nm=B[p:p+l]; p+=l; kd=B[p]; f,p=u(B,p+1); ex.append((nm,kd,f))
+sf=next(f for nm,kd,f in ex if nm==b'_start'); a,e=bodies(B,S[10])[sf-bn]; b=B[a:e]
+m=[x for x in re.finditer(rb'\x10([\x80-\xff]*[\x00-\x7f])\x0b\x00\x0b',b)][-1]; k=m.start(); L=len(m[1]); print('main',u(m[1],0)[0],'of start',sf)
+b2=b[:k]+b'\x01'*(1+L)+b'\x0b\x0f'+b[k+3+L:]; assert len(b2)==len(b)
+o=B[:8]
+for i,x,y in SL:
+    pay=B[x:y]
+    if i==10: pay=B[x:a]+b2+B[e:y]
+    if i==7:
+        r=lambda nm: b'_initialize' if nm==b'_start' else nm
+        have={nm for nm,_,_ in ex}; print('exports',len(ex),b'f0' in have, b'c.f0' in have)
+        pay=ul(len(ex))+b''.join(ul(len(r(nm)))+r(nm)+bytes([kd])+ul(f) for nm,kd,f in ex)
+    o+=bytes([i])+ul(len(pay))+pay
+open('/dev/shm/la-core2.wasm','wb').write(o)

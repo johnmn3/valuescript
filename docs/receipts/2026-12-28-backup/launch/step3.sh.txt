@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3
+bash all/re6.sh
+bash front7.sh | head -3
+bash all/nb2.sh $PWD/front/front7.wasm

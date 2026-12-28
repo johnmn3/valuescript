@@ -1,0 +1,11 @@
+# kencode as `vs build`'s kernel census runs it: every defn of a kernel port encoded, with the marker (D) and with the switch (C)
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; . $N/tmpd.sh; V=/home/user/valuescript; K=$N/kenc; cd $V; export VS_CORE=vs VS_SOURCEMAP=0
+port=src/vs/kernel/wasm/$1.vs; b=$K/$1
+[ -s $b.vec ] || { timeout 280 bin/vs run src/vs/kernel/wasm/wat-port.vs plan $port 65536 --context $b.ctx --defns $b.defns > $b.plan 2> $b.plan.err < /dev/null; echo "plan rc=$?"; python3 -I - $V/$port $b <<'P'
+import sys; s=open(sys.argv[1],'rb').read(); b=sys.argv[2]; sp=[list(map(int,l.split()[:2])) for l in open(b+'.defns') if l.strip()]
+open(b+'.vec','wb').write(b'['+b'\n'.join(s[x:y] for x,y in sp)+b']'); print(len(sp),'defns')
+P
+}
+export VS_CLI_COMPILE=windowed VALUESCRIPT_PATH=/home/user/k6img/pp/link/byform.wasm VS_PROMOTE=1000000000
+for r in D C; do for k in "" k1; do s=$(date +%s); VS_CLJ_ROOTS=$N/$r/src timeout 280 bin/vs run toolchain/kernel-encode.vs $b.ctx $b.vec 0 $k > $b.$r$k.out 2> $b.$r$k.err < /dev/null; echo "KENC $r $1 ${k:-k0} rc=$? $(($(date +%s)-s)) s K $(grep -c '^K ' $b.$r$k.out) R $(grep -c '^R ' $b.$r$k.out) $(head -1 $b.$r$k.out | cut -c1-100)"; tail -2 $b.$r$k.err | cut -c1-200; done; done
+for k in "" k1; do cmp $b.D$k.out $b.C$k.out && [ $(grep -c '^K ' $b.C$k.out) -gt 0 ] && echo "KENC-SAME $1 ${k:-k0}" || echo "KENC-DIFFERS $1 ${k:-k0}"; done

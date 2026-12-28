@@ -1,0 +1,8 @@
+# r9b.sh: front9: D once, unchanged launch twice, then one body of user.clj edited, three times from the same stored state; the JVM after each kind
+. /tmp/claude-0/s/034846819771/scratchpad/la/s3/kit.sh; export FRONT=$N/front/front9.wasm; unset OV8; echo "== front9, $SW, $(TZ=America/New_York date '+%-I:%M %p') ET"
+back t9; V=/dev/shm/rc-t9/u
+go t9 9-D 1500; ls $V/vs-hosts/eve-stream; echo "stages of D (s from start, processes over 1.5 s):"; awk '$2-$1>1.5' $L/9-D.proc | cut -c1-170
+bash $M/jvme.sh 9-D /home/user/um/src
+go t9 9-same1; go t9 9-same2; save t9
+F=/dev/shm/umv-t9/um/src/usermanager/controllers/user.clj; cp -a $F $M/user9.orig
+for i in 1 2 3; do back t9; put $F $M/user9.orig 's/Welcome to the User Manager/Welcome again to the User Manager/'; go t9 9-edit$i; echo "  answer on the page: $(grep -c 'Welcome again' $L/9-edit$i.b1)"; [ $i = 3 ] && { bash $M/jvme.sh 9-edit /dev/shm/umv-t9/um/src; cmp /dev/shm/jvme.b1 $L/9-edit3.b1 && echo "  first page equal to the JVM's"; }; unput $F $M/user9.orig; done; echo R9B-END

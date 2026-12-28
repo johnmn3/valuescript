@@ -1,0 +1,15 @@
+# hv.sh <label> [dry]: hv.vs run by bench/after's vs; label "dry": decides the cut only
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; HV=${HVD:-/dev/shm/rx/wv/hv}; H=$B/runs/rep-home; T=$B/after-own; W=/dev/shm/rx/rep; cd $HV
+rm -rf /dev/shm/rx/wv/hv/rd /dev/shm/rx/wv/hv1/rd /dev/shm/rx/wv/hv2/rd /tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep-home/.cache/vs/aot; mkdir -p rd $H/.cache/vs/aot; cp -a /dev/shm/rx/um3/aot/.toolchain $H/.cache/vs/aot/; ln -s ../lay rd/src
+printf '%s\n' /usr/bin/env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt VSROOT=$T PWD=$H $XENV $T/src/engine/aot/out/vs-embed-native > in/emb
+[ -z "$FAKE" ] || printf '%s\n' /bin/bash "$FAKE" > in/emb
+V="/usr/bin/env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs $TR HTTPS_PROXY=$HTTPS_PROXY SSL_CERT_FILE=/root/.ccr/ca-bundle.crt $B/after/bin/vs run sr.vs"; printf '%s\n' $V > in/front
+[ ! -e sr.vs ] || { s=$(date +%s%3N); $V in/none 2>&1 | tail -2 | cut -c1-300; e=$(date +%s%3N); $V in/none 2>&1 | tail -1 | cut -c1-300; echo "writer process made ready $((e-s)) ms, its start $(( $(date +%s%3N)-e )) ms"; }
+[ "$2" = dry ] || for q in $(seq 90); do [ "$(awk '{print ($1<0.7)}' /proc/loadavg)" = 1 ] && break; sleep 5; done
+say(){ echo "$1: $(TZ=America/New_York date '+%-I:%M:%S %p ET'), load $(cut -c1-15 /proc/loadavg), free $(awk '/MemAvail/{print int($2/1024)}' /proc/meminfo) MB, disk $(df -m --output=avail / | tail -1) MB"; }
+say "label $1, VS's own writer, start"
+rm -f /dev/shm/rx/wv/hv.end; ( while [ ! -e /dev/shm/rx/wv/hv.end ]; do awk '/MemAvail/{print int($2/1024)}' /proc/meminfo; sleep 1; done > /dev/shm/rx/wv/hv.mem ) & m=$!
+[ $(df -m --output=avail / | tail -1) -ge 1500 ] || { echo "VOID: under 1,500 MB of disk"; exit 1; }
+awk '/MemAvail/{print int($2/1024)}' /proc/meminfo > in/free
+s=$(date +%s%3N); env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs $TR HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout ${LIM:-1700} $B/after/bin/vs run hv.vs $2 2>&1 | cut -c1-1500; echo "whole program $(( $(date +%s%3N)-s )) ms"
+touch /dev/shm/rx/wv/hv.end; wait $m; rm -f in/emb in/front; echo "least free $(sort -n /dev/shm/rx/wv/hv.mem | head -1) MB"; say end

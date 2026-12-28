@@ -1,0 +1,8 @@
+# GenSeat old and new on the JVM over Hex and Base64: the same dispatch and namespaces, and the new one's list of names
+P=/tmp/claude-0/s/034846819771/scratchpad; W=$P/g2x/seat9p; K=/dev/shm/g2x/seatpack/tree/src/engine/aot/prebuilt/seat; O=/dev/shm/g2x/seat9/gs; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; rm -rf $O; mkdir -p $O
+[ "$(/home/user/k6logs/ram | tr -dc 0-9)" -ge 3500 ] || { echo "ram short"; exit 9; }
+CL=$(ls -d $K/seat-classes-*); CP=$CL/spatch:$CL/tpatch:$(for h in $(ls $K/dl); do mkdir -p $O/dl; ln -sf $K/dl/$h $O/dl/$h.jar; echo -n $O/dl/$h.jar:; done)
+grep -v "encodeHexString\|^decode$\|encodeBase64URLSafe$" /dev/shm/g2x/seat9/members.txt > $O/members.txt
+for w in old new; do cp -a $CL/driver $O/d-$w; javac --release 17 -nowarn -d $O/d-$w -cp $O/d-$w:$CP $W/$w/src/engine/sister-c/driver/sister/GenSeat.java || exit 1
+timeout 100 java -Xmx1g -cp $O/d-$w:$CP$(tr -d '\n' < /home/user/um-deps/roots-k6.txt) sister.GenSeat /dev/shm/g2x/seat9/classes.txt $O/$w.java $O/$w-src $O/members.txt /x/seat.wasm | cut -c1-300; done
+diff -r $O/old-src $O/new-src; cmp $O/old.java $O/new.java && echo "the same dispatch"; wc -l $O/new-src/vs/seat/unspelled.txt; grep -c "class C[0-9]* " $O/new.java; ls $O/new-src/vs/seat; tr '\n' ' ' < $O/new-src/vs/seat/unspelled.txt | cut -c1-1500

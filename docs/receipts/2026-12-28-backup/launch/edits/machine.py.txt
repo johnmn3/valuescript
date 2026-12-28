@@ -1,0 +1,70 @@
+R='/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/src/vs/main/'
+s=open(R+'cut.vs').read()
+a='(defn- weight "how long'; assert s.count(a)==1
+s=s.replace(''' only where.")''',''' only where."
+  (:require [clojure.string :as str]))''') if ' only where.")' in s else s
+s=s.replace('cut-harvest! takes no session\'s records that name a definition of a file it had not.")','cut-harvest! takes no session\'s records that name a definition of a file it had not."\n  (:require [clojure.string :as str]))')
+assert ':require' in s
+s+='''
+(defn- words [t] (remove (fn [w] (= w "")) (str/split (or t "") #"[\\\\s.]+")))
+
+(defn mac-free-mb
+  "MB a Mac has left, from what vm_stat prints (host_statistics64's counts): the pages free, inactive and speculative, which
+   macOS gives a program that asks; nil when the text is none of its. MEASURED: not yet on a Mac (2026-12-28)"
+  [t]
+  (let [ls (str/split-lines (or t ""))
+        page (some (fn [l] (second (re-find #"page size of ([0-9]+) bytes" l))) ls)
+        pages (keep (fn [k] (some (fn [l] (when (str/starts-with? l k) (parse-long (last (words l))))) ls)) ["Pages free:" "Pages inactive:" "Pages speculative:"])]
+    (when (and page (= 3 (count pages))) (quot (* (parse-long page) (reduce + pages)) 1048576))))
+
+(defn cores
+  "how many cores the programs of this launch may use: the machine's (online: what getconf says, or nil), less where a control
+   group above them is given less time (a container's limit). read: a file's text, or nil"
+  [online read]
+  (let [up (fn [p] (take-while some? (iterate (fn [p] (when-not (= p "") (.slice p 0 (max 0 (.lastIndexOf p "/"))))) (if (= p "/") "" p))))
+        of (fn [quota period] (let [q (when quota (parse-long quota)) p (when period (parse-long period))] (when (and q p (pos? q) (pos? p)) (max 1 (quot (+ q (dec p)) p)))))
+        limits (mapcat (fn [l]
+                         (let [[_ kind p] (str/split l #":" 3)]
+                           (cond (nil? p) nil
+                                 (= kind "") (keep (fn [p] (let [[q n] (words (read (str "/sys/fs/cgroup" p "/cpu.max")))] (when (not= q "max") (of q n)))) (up p))
+                                 (some (fn [k] (= k "cpu")) (str/split kind #","))
+                                 (keep (fn [p] (let [d (str "/sys/fs/cgroup/cpu" p)] (of (first (words (read (str d "/cpu.cfs_quota_us")))) (first (words (read (str d "/cpu.cfs_period_us"))))))) (up p)))))
+                       (str/split-lines (or (read "/proc/self/cgroup") "")))]
+    (reduce min (or online 1) limits)))
+'''
+open(R+'cut.vs','w').write(s)
+r=open(R+'run.vs',encoding='latin1').read()
+def x(a,b):
+    global r; assert r.count(a)==1,(r.count(a),a); r=r.replace(a,b)
+x('''  (let [cores (or (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})] (when (= 0 (:exit r)) (parse-long (str/trim (or (:out r) ""))))) 1)
+        n (cut/sessions cores (seat/free-mb fs/read-text))]''','''  (let [said (fn [argv] (let [r (try (h/proc-run argv {:out :capture :err :null :in :null}) (catch :default _ nil))] (when (and r (= 0 (:exit r))) (:out r))))
+        n (cut/sessions (cut/cores (when-let [t (said ["getconf" "_NPROCESSORS_ONLN"])] (parse-long (str/trim t))) fs/read-text)
+                        (or (seat/free-mb fs/read-text) (cut/mac-free-mb (said ["vm_stat"]))))]''')
+x('''(words (names-text (:forms u)))
+''','''(words (names-text (:forms u))) t (str/join "\\n" (:forms u))
+''')
+x('''                               named? (fn [n] (or (contains? w n)
+''','''                               ;; a definition of a namespace may be named whole where nothing requires it: another file did
+                               named? (fn [n] (or (contains? w n) (str/includes? t (str n "/"))
+''')
+open(R+'run.vs','w',encoding='latin1').write(r)
+t=open(R+'../../../test/vs/cut_test.vs').read()
+t=t.replace('''(deftest a-session-s''','''(deftest what-a-mac-has-left
+  (is (= 4096 (cut/mac-free-mb (str "Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                               65536.\\n"
+                                    "Pages active:                            300000.\\nPages inactive:                          131072.\\nPages speculative:                        65536.\\n"
+                                    "Pages throttled:                              0.\\nPages wired down:                         90000.\\n"))))
+  (is (nil? (cut/mac-free-mb nil)))
+  (is (nil? (cut/mac-free-mb "vm_stat: no such command\\n"))))
+
+(deftest a-container-s-cores
+  (let [in (fn [files] (fn [p] (get files p)))]
+    (is (= 8 (cut/cores 8 (in {}))))
+    (is (= 1 (cut/cores nil (in {}))))
+    (is (= 8 (cut/cores 8 (in {"/proc/self/cgroup" "0::/a/b\\n" "/sys/fs/cgroup/a/b/cpu.max" "max 100000\\n"}))))
+    (is (= 2 (cut/cores 8 (in {"/proc/self/cgroup" "0::/a/b\\n" "/sys/fs/cgroup/a/b/cpu.max" "max 100000\\n" "/sys/fs/cgroup/a/cpu.max" "150000 100000\\n"}))))
+    (is (= 2 (cut/cores 8 (in {"/proc/self/cgroup" "0::/\\n" "/sys/fs/cgroup/cpu.max" "200000 100000\\n"}))))
+    (is (= 3 (cut/cores 8 (in {"/proc/self/cgroup" "4:cpu,cpuacct:/d\\n" "/sys/fs/cgroup/cpu/d/cpu.cfs_quota_us" "300000\\n" "/sys/fs/cgroup/cpu/d/cpu.cfs_period_us" "100000\\n"}))))
+    (is (= 8 (cut/cores 8 (in {"/proc/self/cgroup" "4:cpu,cpuacct:/d\\n" "/sys/fs/cgroup/cpu/d/cpu.cfs_quota_us" "-1\\n" "/sys/fs/cgroup/cpu/d/cpu.cfs_period_us" "100000\\n"}))))))
+
+(deftest a-session-s''')
+open(R+'../../../test/vs/cut_test.vs','w').write(t)

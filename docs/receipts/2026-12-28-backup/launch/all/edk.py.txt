@@ -1,0 +1,125 @@
+p='src/vs/kernel/wasm/boot.vs'; s=open(p,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:120]); s=s.replace(a,b)
+# 1. the held def, apart from the rule that decides it
+r('''         (wasm/when (vars/vr-find-root s) (wasm/return))
+         (wasm/drop (program/rowname h (ses_key stg ss 980837377 s 0)))   ;; "\\x01dv:"
+         (lk_bset (wasm/i32-load ss :offset 1524) h)
+         (wasm/i32-store 564 1)
+         (wasm/drop (compiler/vs.analyzer/ses-hold! s))))
+''','''         (ses_held stg ss h s)))
+     ;; record $h, the value of $s, held (above); the record of a name with a root already runs instead
+     (wasm/defn- ses_held {:return :none} [stg ss h s]
+       (wasm/when (vars/vr-find-root s) (wasm/return))
+       (wasm/drop (program/rowname h (ses_key stg ss 980837377 s 0)))   ;; "\\x01dv:"
+       (lk_bset (wasm/i32-load ss :offset 1524) h)
+       (wasm/i32-store 564 1)
+       (wasm/drop (compiler/vs.analyzer/ses-hold! s)))
+     ;; is one of the records [$i, now) held?
+     (wasm/defn- ses_heldp [stg ss i]
+       (wasm/let [n 0]
+         (wasm/set! n (ses_nrec stg))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (lk_bget (wasm/i32-load ss :offset 1524) i) (wasm/return 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; record $i runs with the request's (ses_exec: the marks ss+1516, the lowest + 1 in ss+1520)
+     (wasm/defn- ses_mark {:return :none} [ss i]
+       (wasm/let [lo 0]
+         (lk_bset (wasm/i32-load ss :offset 1516) i)
+         (wasm/set! lo (wasm/i32-load ss :offset 1520))
+         (wasm/when (wasm/bit-or (wasm/zero? lo) (wasm/<u i (wasm/- lo 1))) (wasm/i32-store ss (wasm/+ i 1) :offset 1520))))
+''')
+r('''             (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
+               (lk_bset (wasm/i32-load ss :offset 1516) i)
+               (wasm/set! lo (wasm/i32-load ss :offset 1520))
+               (wasm/when (wasm/bit-or (wasm/zero? lo) (wasm/<u i (wasm/- lo 1))) (wasm/i32-store ss (wasm/+ i 1) :offset 1520)))
+''','''             (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8)) (ses_mark ss i))
+''')
+i=s.index('(wasm/defn- ses_cexec '); j=s.index('(wasm/let [r 0 i 0 e 0 lo 0]',i); assert j-i<80; s=s[:j]+'(wasm/let [r 0 i 0 e 0]'+s[j+len('(wasm/let [r 0 i 0 e 0 lo 0]'):]
+# 2. the Z row, after the form's load, saying what the load was
+z0=s.index("             ;; WHERE A FORM STANDS: `Z <first record>"); z1=s.index("             ;; THE MACRO LOAD (U2.5)",z0); Z=s[z0:z1]; s=s[:z0]+'             (wasm/set! zn (wasm/- (ses_nrec stg) rec0))\n             (wasm/set! zl 0)\n'+s[z1:]
+r('''                     (ses_exm stg ss 1)
+                     (ses_hold stg ss pf rec0)
+                     (ses_exec stg ss id rec0)
+                     (ses_exm stg ss 0))
+''','''                     (ses_exm stg ss 1)
+                     (ses_hold stg ss pf rec0)
+                     (wasm/set! zl (wasm/+ 1 (ses_heldp stg ss rec0)))
+                     (ses_exec stg ss id rec0)
+                     (ses_exm stg ss 0))
+''')
+Z=Z.replace('''`Z <first record> <records> <span start> <span end> 0 0 -` for a form with records.''','''`Z <first record> <records> <span start> <span end> <load> 0 -` for a form with records.''')
+Z=Z.replace('''row; by this one the writer keeps each unit under the form it came from (records.vs form-units)
+''','''row; by this one the writer keeps each unit under the form it came from (records.vs form-units). <load> is what
+             ;; this compile did with the form: 0 nothing, 1 loaded it (above), 2 loaded it with its value held (ses_hold); a
+             ;; later session that installs the form's records does the same with them (THE INSTALL's tag 12)
+''').replace('(above)','(THE MACRO LOAD)')
+a='''             (wasm/when (wasm/bit-and (wasm/= nsp pnf) (wasm/>u (ses_nrec stg) rec0))
+               (ses_row ss 90 rec0 (wasm/- (ses_nrec stg) rec0)
+'''; assert Z.count(a)==1
+Z=Z.replace(a,'''             (wasm/when (wasm/bit-and (wasm/= nsp pnf) (wasm/not= zn 0))
+               (ses_row ss 90 rec0 zn
+''')
+a=':offset 0'
+assert Z.rstrip().endswith('0 0 0))'),Z[-80:]
+Z=Z.rstrip()[:-len('0 0 0))')]+'zl 0 0))\n'
+r('''                 (wasm/i32-store ss (ses_nrec stg) :offset 1496)))
+             (wasm/set! pfi (wasm/+ pfi 1))
+''','''                 (wasm/i32-store ss (ses_nrec stg) :offset 1496)))
+'''+Z+'''             (wasm/set! pfi (wasm/+ pfi 1))
+''')
+r('''nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0
+                  udo 0 sl 0 sj 0 sk 0]''','''nerr0 0 k 0 inl 0 ii 0 un 0 nu 0 ldn 0 zn 0 zl 0
+                  udo 0 sl 0 sj 0 sk 0]''')
+# 3. the install's tag 12
+r('''     ;;   tag 0
+     ;; A leaf's bytes are interned''','''     ;;   tag 12 · load                                             the record just read, one that is no fn, and what the compile
+     ;;          that framed it did with its form (the Z row's <load>): 0 nothing, 1 ran it, 2 held its value (ses_hold). A
+     ;;          bundle with one runs these alone (THE MACROS POSTURE, below): a program's `(start-server)` is installed, never run
+     ;;   tag 0
+     ;; A leaf's bytes are interned''')
+r('''     (wasm/defn- ses_install {:return :none} [stg ss id b]
+''','''     ;; -> does the bundle say what runs (tag 12)?
+     (wasm/defn- ses_install [stg ss id b]
+''')
+i=s.index('(wasm/defn- ses_install [stg ss id b]'); 
+def rin(a,b):
+    global s
+    k=s.index(a,i); assert k<i+16000 and s.count(a,i,i+16000)==1,(s.count(a,i,i+16000),a[:80]); s=s[:k]+b+s[k+len(a):]
+rin('E 0 di 0 dn 0 dk 0 g 0 j 0 k 0 bad 0]','E 0 di 0 dn 0 dk 0 g 0 j 0 k 0 bad 0 sel 0]')
+rin('''           (ses_row ss 69 id 0 6 0 (wasm/memory-size) 0 0)
+           (wasm/return))
+''','''           (ses_row ss 69 id 0 6 0 (wasm/memory-size) 0 0)
+           (wasm/return 0))
+''')
+rin('''             (wasm/set! bad (wasm/+ bad 1000))   ;; a tag unknown here: the rest is not read
+''','''             (wasm/when (wasm/= t 12)
+               (wasm/set! sel 1)
+               (wasm/set! k (lk_rdu lv p))
+               (wasm/set! p (wasm/i32-load lv :offset 88))
+               (wasm/set! j (wasm/- (ses_nrec stg) 1))
+               (wasm/when (wasm/bit-and (wasm/= k 2) (wasm/= kind 2)) (ses_held stg ss j nm))
+               (wasm/when k (ses_mark ss j))
+               (wasm/br L))
+             (wasm/set! bad (wasm/+ bad 1000))   ;; a tag unknown here: the rest is not read
+''')
+rin('''         (wasm/when bad (ses_row ss 69 id 0 6 bad (wasm/memory-size) 0 0))))
+''','''         (wasm/when bad (ses_row ss 69 id 0 6 bad (wasm/memory-size) 0 0))
+         sel))
+''')
+r('''                   (ses_install stg ss id p)
+''','''                   (wasm/set! sm (ses_install stg ss id p))
+''')
+r('''                     (ses_exm stg ss 1)
+                     (ses_exec stg ss id r)
+                     (ses_exm stg ss 0))))
+''','''                     (ses_exm stg ss 1)
+                     (ses_exec stg ss id (wasm/if sm (ses_nrec stg) r))   ;; the marked ones alone, or the whole bundle
+                     (ses_exm stg ss 0))))
+''')
+open(p,'w',encoding='utf8').write(s)

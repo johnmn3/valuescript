@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3/caps
+timeout 200 /home/user/valuescript/bin/vs test test/vs/loader_caps_table_test.vs > $N/test.log 2>&1; echo "test rc $?" >> $N/test.log

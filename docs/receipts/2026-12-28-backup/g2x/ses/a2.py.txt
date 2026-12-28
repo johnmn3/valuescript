@@ -1,0 +1,24 @@
+import pickle,re,sys,collections
+Z=pickle.load(open('Z.pkl','rb')); T,N=pickle.load(open('/dev/shm/rx/rep/s1.pkl','rb')); C={}
+def dec(x):
+    if x in C: return C[x]
+    y=x.split('@')[0].split('.part.')[0]; b=y
+    if re.match(r'U_\d+$',y): b=Z.get(int(y[2:]),y)
+    elif y[:2]in('F_','E_'): b=re.sub(r'_([0-9a-f]{2})',lambda m:chr(int(m.group(1),16)),y[2:]); b=re.sub(r'~\d+$','',b)
+    elif '@' in x: b=y+'@'+x.split('@')[-1]
+    C[x]=b; return b
+S=[[dec(x) for x in s] for s in N]; pickle.dump((T,S),open('S.pkl','wb'))
+skip=re.compile(r'^(DIRECT|ROW|clo_|closures/|leg:|program/leg:utility|program/leg:redef|program/leg:invoke|clo-|pcall@|\?|-$)')
+R=[0,{}]
+for s in S:
+    q=R; q[0]+=1; l=None; seen=set()
+    for x in reversed(s):
+        if skip.match(x) or x==l: continue
+        l=x
+        q=q[1].setdefault(x,[0,{}]); q[0]+=1
+n=len(S); D=int(sys.argv[1]); M=float(sys.argv[2])
+def show(q,d):
+    for y,c in sorted(q[1].items(),key=lambda x:-x[1][0]):
+        if 100*c[0]/n<M or d>D: continue
+        print('%s%.1f %s'%(' '*d,100*c[0]/n,y)); show(c,d+1)
+show(R,0)

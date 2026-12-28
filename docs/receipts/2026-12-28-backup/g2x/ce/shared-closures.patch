@@ -1,0 +1,253 @@
+diff -ruN a/src/vs/main/run.vs b/src/vs/main/run.vs
+--- a/src/vs/main/run.vs	2026-12-27 08:22:06.015164554 +0000
++++ b/src/vs/main/run.vs	2026-12-27 08:22:06.033181265 +0000
+@@ -127,20 +127,22 @@
+   "the harvest's steps (ses/run-requests) over files ({:logical :nsf} …, the program last), of which those named in
+    changed are loaded and any other stands as its records: a run of these is one bundle, in load order (names: source ->
+    its records' names, records/program-run); a changed file's fresh fns are installed before it. The files past the last
+-   changed one are no part of the harvest"
+-  [rd lay rec img p files changed names]
++   changed one are no part of the harvest. clos (records/program-run): a bundle holds the closures its records name too"
++  [rd lay rec img p files changed names clos]
+   (let [fns (group-by (fn [n] (:source (:record (get (:infos p) n)))) (inc-defs p))
+         files (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files)))]
+-    (loop [fs files out []]
++    (loop [fs files have #{} out []]
+       (if (empty? fs)
+         out
+-        (let [l (:logical (first fs))]
++        (let [l (:logical (first fs))
++              whole (fn [ns] (records/with-closures (vec (remove have ns)) have clos))]
+           (if (contains? changed l)
+-            (recur (rest fs) (cond-> out (seq (get fns l)) (conj [:inst (inc-bundle! rd lay rec img (:infos p) (get fns l) false)])
+-                                     true (conj [:file l (:nsf (first fs)) l])))
++            (let [ns (whole (get fns l))]
++              (recur (rest fs) (into have ns) (cond-> out (seq ns) (conj [:inst (inc-bundle! rd lay rec img (:infos p) ns false)])
++                                                      true (conj [:file l (:nsf (first fs)) l]))))
+             (let [[same more] (split-with (fn [f] (not (contains? changed (:logical f)))) fs)
+-                  ns (vec (mapcat (fn [f] (get names (:logical f))) same))]
+-              (recur more (if (seq ns) (conj out [:inst (inc-bundle! rd lay rec img (:infos p) ns true)]) out)))))))))
++                  ns (whole (mapcat (fn [f] (get names (:logical f))) same))]
++              (recur more (into have ns) (if (seq ns) (conj out [:inst (inc-bundle! rd lay rec img (:infos p) ns true)]) out)))))))))
+ 
+ (defn- inc-harvest!
+   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
+@@ -665,7 +667,7 @@
+                ;; without the ready-made core the dump is what is linked, so every file is loaded
+                loaded (if core changed named)
+                hv (when (and need? files (not unfit?))
+-                    (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0)) eve (= loaded named)))
++                    (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img p0 files loaded (:names h0) (:clos h0)) eve (= loaded named)))
+                dump (when (string? hv) hv)
+                _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
+                    (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
+diff -ruN a/src/vs/toolchain/records.vs b/src/vs/toolchain/records.vs
+--- a/src/vs/toolchain/records.vs	2026-12-27 08:22:06.018266244 +0000
++++ b/src/vs/toolchain/records.vs	2026-12-27 08:26:04.127388140 +0000
+@@ -2678,6 +2678,31 @@
+         still (set (keep-indexed (fn [j t] (when-not (contains? made j) (cat* "sha256:" (sha t)))) texts))]
+     (set (keep (fn [[nm [s span _ of]]] (when (and (= s src) (contains? still (or span of "-"))) nm)) have))))
+ 
++(defn said-of
++  "a closure's record text, its file and the form it comes from those given"
++  [raw source digest]
++  (b/join-bytes (interpose "\n" (map (fn [l] (cond (starts? l "source ") (cat* "source " source)
++                                                  (starts? l "of ") (cat* "of sha256:" digest)
++                                                  :else l))
++                                     (lines raw)))))
++
++(defn- still-named
++  "in a `--load` write, of the closures' records its sources no longer make (doomed: names), those a record that stays
++   names: {closure [source form-digest]}, the file and form of that record (gone: the directories that go)"
++  [root doomed gone]
++  (loop [work (vec (for [[rel _ raw] (all-defs root) :when (not (contains? gone rel))
++                         :let [r (read-record raw)] c (leaf-clos r) :when (contains? doomed c)]
++                     [c (:source r) (after-colon (or (:span r) (:of r) "sha256:-"))]))
++         out {}]
++    (if (empty? work)
++      out
++      (let [[c src dig] (peek work) work (pop work)]
++        (if (contains? out c)
++          (recur work out)
++          (recur (into work (map (fn [x] [x src dig]) (filter (fn [x] (contains? doomed x))
++                                                              (leaf-clos (read-record (read-bytes (join-path (join-path root (def-rel c)) "record")))))))
++                 (assoc out c [src dig])))))))
++
+ (defn- no-code
+   "in a `--load` write, the digests of src's forms the session framed no record for, and no record of the tree is of: an ns
+    form, a comment, a macro call that expands to nothing. A form that framed one and has none kept is not among them"
+@@ -2687,16 +2712,33 @@
+         had (set (keep (fn [[_ [s span _ of]]] (when (= s src) (or span of))) have))]
+     (distinct (keep-indexed (fn [j t] (let [d (sha t)] (when-not (or (contains? made j) (contains? had (cat* "sha256:" d))) d))) texts))))
+ 
++(defn with-closures
++  "names with the lifted closures their records name put ahead of them, and those these name, but the ones in have (a set).
++   clos: a record's name -> the closures it names that have a record (program-run's :clos). Two files whose functions have
++   one closure have one record of it, which says one file (its name is its content), so what stands without that file
++   needs it by name. MEASURED before (2026-12-27, usermanager, 123 such closures): ring.util.response edited, the bundle
++   of the files before it held instaparse.auto-flatten-seq and not its closure, whose record says clojure.core.reducers, a
++   later file; a macro of the harvest called it: `E 24 14 2 … clo-24587ab4ace2f64d`, the harvest refused"
++  [names have clos]
++  (loop [work (vec names) have (into have names) extra ()]
++    (if (empty? work)
++      (into (vec extra) names)
++      (let [cs (vec (distinct (remove have (get clos (peek work)))))]
++        (recur (into (pop work) cs) (into have cs) (into extra cs))))))
++
+ (defn program-run
+   "the run list of a program's own records: each of files ([[source text] …], in load order) whole, its definitions in
+-   its forms' order -> {:lines [line …] :from <the lines before the last file's: the program's own> :names {source [name …]} :missing [[source form-index] …]}, :names in the lines'
+-   order. A form's records are found by its text
++   its forms' order -> {:lines [line …] :from <the lines before the last file's: the program's own> :names {source [name …]}
++   :clos {name [closure …]} :missing [[source form-index] …]}, :names in the lines' order, :clos the closures with a record
++   that a record names. A closure stands once, ahead of the first file whose records name it (with-closures). A form's records are found by its text
+    (their span); one whose text has none, and is not in empty (the digests of forms that make no code), is missing: the
+    records do not hold the program. Forms of one text take their records by the numbers in their statements' names, in
+    order (stmt-named!), the definition that kept its name last (named-twice!)"
+   [root files empty]
+   (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
+                        {} (all-defs root))
++        clo-rec (into {} (for [[_ v] by-src [rel r] v :when (clo? (:name r))] [(:name r) [rel r]]))
++        clos (into {} (for [[_ v] by-src [_ r] v :let [cs (filterv (fn [c] (contains? clo-rec c)) (leaf-clos r))] :when (seq cs)] [(:name r) cs]))
+         form-of (fn [r] (let [nm (:name r) i (find-bytes nm "/__form" 0)] (when (>= i 0) (mod (parse-int (subs nm (+ i 7))) 1000000))))]
+     (reduce
+      (fn [out [src text]]
+@@ -2717,16 +2759,25 @@
+                                   by-dig))]
+          (loop [i 0 seen {} own [] missing (:missing out)]
+            (if (= i (count digs))
++            (let [have (:have out)
++                  names (vec (mapcat (fn [rs] (map first rs)) own))
++                  all (with-closures names have clos)
++                  ahead (subvec all 0 (- (count all) (count names)))
++                  first? (fn [[n _]] (not (and (clo? n) (contains? have n))))]
+              {:from (count (:lines out))
+-              :lines (into (:lines out) (map (fn [l] (nth l 3)) (mapcat (fn [rs] (fns-first (mapcat second rs))) own)))
++              :clos clos
++              :have (into have (filter clo? all))
++              :lines (into (:lines out)
++                           (map (fn [l] (nth l 3)) (concat (mapcat (fn [c] (let [[rel r] (get clo-rec c)] (run-lines rel r))) ahead)
++                                                           (mapcat (fn [rs] (fns-first (mapcat second (filter first? rs)))) own))))
+               :names (assoc (:names out) src (vec (mapcat (fn [rs] (let [fn? (fn [[_ ls]] (every? second ls))] (map first (concat (filter fn? rs) (remove fn? rs))))) own)))
+-              :missing missing}
++              :missing missing})
+              (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
+                (recur (inc i) (assoc seen d (inc k))
+                       (conj own (mapv (fn [[rel r]] [(:name r) (run-lines rel r)])
+                                       (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g))))
+                       (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
+-     {:lines [] :from 0 :names {} :missing []} files)))
++     {:lines [] :from 0 :clos {} :have #{} :names {} :missing []} files)))
+ 
+ (defn run-list
+   "one run list of parts ([[records-root lines] …], in load order) less what the ready-made core holds already (core: its
+@@ -2962,8 +3013,11 @@
+     ;; the definitions a written source no longer makes: one pass over the tree, after every source is written (a
+     ;; definition another source took is that one's by then). MEASURED before (2026-12-23): the pass ran once a source,
+     ;; the whole tree each time — a first run writes 143 libraries
++    ;; a closure another file's record names stays, and says that file. MEASURED before (2026-12-27, ce.late edited, whose
++    ;; closure ce.one has too): its one record said ce.late and went, and ce.one's function named nothing
+     (when-not forms
+-      (doseq [[rel d] (def-dirs root)]
++     (let [going
++      (vec (keep (fn [[rel d]]
+         (let [known (contains? @src-of rel)
+               raw (when-not known (read-bytes (join-path d "record")))
+               rs (if known (get @src-of rel) (when raw (:source (read-record raw))))]
+@@ -2971,7 +3025,14 @@
+             (let [sl (index-of-byte rel 47 0) ns (unesc (subs rel 0 sl)) n (unesc (subs rel (inc sl)))
+                   nm (if (not= ns "_") (cat* ns "/" n) n)]
+               (when-not (contains? (get @made rs) nm)
+-                (snapshot-dir! snap touched d) (rm-tree! d) (println (py-text (cat* "RECORDS-DELETED " nm)))))))))
++                [rel d nm]))))) (def-dirs root)))
++           doomed (set (filter clo? (map (fn [g] (nth g 2)) going)))
++           stay (if (and load? (seq doomed)) (still-named root doomed (set (map first going))) {})]
++      (doseq [[_ d nm] going]
++        (snapshot-dir! snap touched d)
++        (if-let [[src dig] (get stay nm)]
++          (write-bytes! (join-path d "record") (said-of (read-bytes (join-path d "record")) src dig))
++          (do (rm-tree! d) (println (py-text (cat* "RECORDS-DELETED " nm))))))))
+     (trace "write: units written")
+     (pm-report)
+     (let [{:keys [written changed skipped]} @acc
+diff -ruN a/test/hosts/shared-closure-records/driver.vs b/test/hosts/shared-closure-records/driver.vs
+--- a/test/hosts/shared-closure-records/driver.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/test/hosts/shared-closure-records/driver.vs	2026-12-27 08:27:21.632388541 +0000
+@@ -0,0 +1,77 @@
++(ns shared-closure-records.driver
++  "Two files with one closure, and an edit of a third, of either: every launch answers for the text it has now, from its
++   records.
++   Run: bin/vs run test/hosts/shared-closure-records/driver.vs
++
++   The closure of a deftype's method has a record named by its content, so the `(count [_] cnt)` of ce.one's type and of
++   ce.late's are one record, which says one of the files. ce.mac's macro calls ce.one's function while ce.use compiles. ce.use edited: the harvest installs
++   ce.one's records, and the closure must be among them though its record may say ce.late, a later file. ce.late edited so
++   that it has no such closure: the record goes with its file and ce.one still names it. MEASURED before (2026-12-27,
++   usermanager, ring.util.response edited): `E 24 14 2 … clo-24587ab4ace2f64d`, the harvest refused, the launch over.
++   ce.gr: a function with a rest parameter that a macro of its own file calls (instaparse's alt in clout's route macro).
++   It is a program and not a deftest because `vs test` runs a test with no host that starts processes."
++  (:require [clojure.string :as str]
++            [vs.host :as h]
++            [vs.main.fs :as fs]))
++
++(def pwd (System/getenv "PWD"))
++;; relative on purpose: `vs run` gives a program the working directory as its root
++(def dir (str "build/shared-closure-records-" (System/currentTimeMillis)))
++(def bad (atom 0))
++
++(defn put! [f text]
++  (let [p (str dir "/" f)]
++    (when-not (and (fs/mkdirs (subs p 0 (str/last-index-of p "/"))) (fs/write-file p text))
++      (throw (ex-info (str "not written: " p) {})))))
++
++(defn records-of
++  "what the cache keeps of the program's file f: the names in its records folders (listed by a process: a program sees its own
++   folder only)"
++  [f]
++  (let [at (str (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache")) "/vs/run-records")
++        ls (fn [d] (str/split-lines (or (:out (h/proc-run ["ls" "-1" d] {:in :null :out :capture :err :null})) "")))
++        p (str/replace (str pwd "/" dir "/" f) "/" "%")]
++    (vec (mapcat (fn [k] (if (= k "") [] (ls (str at "/" k "/" p)))) (ls at)))))
++
++(defn launch-of!
++  "f run once: its answer, its exit code, no unit unplaced, and the program started from its records (its run list kept,
++   program.run) with nothing linked"
++  [f args in want code what]
++  (let [t0 (System/currentTimeMillis)
++        r (h/proc-run (into [(str pwd "/bin/vs") "run" f] args)
++                      (cond-> {:cwd (str pwd "/" dir) :in :null :out :capture :err :capture} in (assoc :in :text :in-text in)))
++        got (str/trim (:out r))
++        lost (filter (fn [l] (or (str/includes? l "RECORDS-UNPLACED") (str/includes? l "linked whole"))) (str/split-lines (:err r)))
++        kept (records-of f)
++        by-records (and (some #{"program.run"} kept) (not-any? #{"harvest.refused"} kept) (not-any? (fn [n] (str/starts-with? n "linked-")) kept))
++        ok (and (= code (:exit r)) (= want got) (empty? lost) by-records)]
++    (when-not ok (swap! bad inc))
++    (println (str (if ok "ok   " "FAIL ") what " · " (quot (- (System/currentTimeMillis) t0) 1000) " s"
++                  (if ok "" (str " · exit " (:exit r) " · `" got "`, expected `" want "` " (str/join " " lost)
++                                 (if by-records "" " · not started from its records")
++                                 (if (= code (:exit r)) "" (:err r))))))
++    r))
++(defn launch! [what want] (launch-of! "m.vs" [] nil want 0 what))
++
++(put! "deps.edn" "{:paths [\"r\"]}")
++(put! "m.vs" "(ns m (:require [ce.one :as o] [ce.mac] [ce.use :as u] [ce.gr] [ce.late :as l]))\n(println (u/ks) (o/pick [1 2 3]) (l/late 9) l/kd)\n")
++(put! "r/ce/one.clj" "(ns ce.one)\n(deftype Box [cnt] clojure.lang.Counted (count [_] cnt))\n(defn pick [xs] [(count (->Box (count xs)))])\n")
++(put! "r/ce/mac.clj" "(ns ce.mac (:require [ce.one :as one]))\n(defmacro keys-of [xs] (one/pick xs))\n")
++(put! "r/ce/gr.clj" (str "(ns ce.gr)\n(defn alt [& ps] (cond (every? #(= % :eps) ps) :eps (= 1 (count ps)) (first ps) :else {:tag :alt :ps ps}))\n"
++                         "(defn kind [p] (case (:tag p) :alt :is-alt :str :is-str))\n(defmacro k [] (kind (alt {:tag :str} {:tag :str})))\n"))
++(defn use! [end] (put! "r/ce/use.clj" (str "(ns ce.use (:require [ce.mac :as mac]))\n(defn ks [] (conj (mac/keys-of [1 2]) " end "))\n")))
++(defn late! [body] (put! "r/ce/late.clj" (str "(ns ce.late (:require [ce.gr :as gr]))\n(deftype Crate [cnt] clojure.lang.Counted (count [_] " body "))\n(defn late [n] (count (->Crate n)))\n(def kd (gr/k))\n")))
++(use! ":first") (late! "cnt")
++(launch! "first run" "[2 :first] [3] 9 :is-alt")
++(use! ":edited")
++(launch! "the file whose macro calls the closure's function" "[2 :edited] [3] 9 :is-alt")
++(late! "(* 2 cnt)")
++(launch! "the later file, its closure now another" "[2 :edited] [3] 18 :is-alt")
++(launch! "again" "[2 :edited] [3] 18 :is-alt")
++(use! ":twice")
++(launch! "the first edit once more, the closure's record the earlier file's" "[2 :twice] [3] 18 :is-alt")
++(put! "r/ce/one.clj" "(ns ce.one)\n(deftype Box [cnt] clojure.lang.Counted (count [_] (inc cnt)))\n(defn pick [xs] [(count (->Box (count xs)))])\n")
++(launch! "the file of the function" "[3 :twice] [4] 18 :is-alt")
++(fs/rm-rf dir)
++(println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad " launches)"))))
++(System/exit (if (= 0 @bad) 0 1))

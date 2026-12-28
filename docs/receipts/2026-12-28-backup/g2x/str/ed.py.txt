@@ -1,0 +1,96 @@
+B='/tmp/claude-0/s/034846819771/scratchpad/g2x/str/new/src/vs/'
+def ed(f,*prs):
+    t=open(B+f).read()
+    for a,b in prs:
+        assert t.count(a)==1,(f,t.count(a),a[:90]); t=t.replace(a,b)
+    open(B+f,'w').write(t)
+ed('wasm/backend.vs',
+('''  "the isSym byte test over the operand form off: (len@+16 > 1) & (byte0@+24 == 0x01)"
+  [off]
+  (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/> (cu/dsl-list4 'wasm/i32-load off :offset 16) 1)
+        (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load8-u off :offset 24) 1)))
+''','''  "the isSym byte test over the operand form off: (len@+16 > 1) & (byte0@+24 == 0x01) & (word@+20 != TXT1): text led by
+   byte 1 is no symbol (program_runtime.vs $txt1p; jit_wasm.vs's three tests are the same). The one place this backend
+   asks it. MEASURED before (2026-12-27, a pair with 745 functions holding a byte-1 test and none the mark): the compiler
+   read the string literal \\"\\\\u0001l\\" as the symbol l"
+  [off]
+  (cu/dsl-list3 'wasm/bit-and
+        (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/> (cu/dsl-list4 'wasm/i32-load off :offset 16) 1)
+              (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load8-u off :offset 24) 1))
+        (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load off :offset 20) 1415050245)))
+'''),
+('''                        (cu/dsl-list3 'wasm/bit-and
+                              (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) -1684234958)
+                                    (cu/dsl-list3 'wasm/> (cu/dsl-list4 'wasm/i32-load off :offset 16) 1))
+                              (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load8-u off :offset 24) 1))))))
+''','''                        (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) -1684234958)
+                              (sym-bytes off))))))
+'''),
+('''                             (cu/dsl-list3 'wasm/bit-and
+                                   (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) -1684234958)
+                                         (cu/dsl-list3 'wasm/> (cu/dsl-list4 'wasm/i32-load off :offset 16) 1))
+                                   (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load8-u off :offset 24) 1))))) host-type))
+''','''                             (cu/dsl-list3 'wasm/bit-and (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load off) -1684234958)
+                                   (sym-bytes off))))) host-type))
+'''))
+ed('kernel/wasm/program_runtime.vs',
+('''             ;; B1 round 3: text led by 0x01 is a fresh TXT1 leaf ($leaf_of_buf marks it) — the intern table holds that
+             ;; text's symbol
+             (wasm/when (wasm/= (wasm/i32-load8-u p) 1)
+               (wasm/set! r (leaf_of_buf p n))
+               (wasm/when (wasm/<= r 0) (wasm/unreachable))
+               (wasm/return r))))
+''','''             ;; B1 round 3: text led by 0x01 is a fresh TXT1 leaf ($leaf_of_buf marks it) — the intern table holds that
+             ;; text's symbol. Text led by 2, 3 or 4 is a fresh leaf too, marked TXTE ($lit_txte): the intern table may
+             ;; hold the same bytes as a keyword's or a char's marked leaf. Both are held for the run, as the interned
+             ;; leaf of any other literal is
+             (wasm/when (wasm/<=u (wasm/- (wasm/i32-load8-u p) 1) 3)
+               (wasm/set! r (wasm/if (wasm/= (wasm/i32-load8-u p) 1) (leaf_of_buf p n) (lit_txte p n)))
+               (wasm/when (wasm/<= r 0) (wasm/unreachable))
+               (wasm/when (wasm/<=u (wasm/+ n 24) 983040) (wasm/drop (kernel/tally_permanent r)))
+               (wasm/return r))))
+'''),
+('''     ;; ── A COLLECTION KEY'S PROBE ── end
+''','''     ;; ── A COLLECTION KEY'S PROBE ── end
+     ;; ── TXTE, THE MARK OF A LITERAL LED BY BYTE 2, 3 OR 4 ── appended after every function the module had, so no function
+     ;; index moves. The emitter's literals are told apart by their first byte: 2 a keyword's, 4 a char's, 3 a string's
+     ;; escape ($lit_mark). $leg!intern strips the escape for the code that runs here; boot.vs's stream writer then has to
+     ;; put it back, or the next load reads the string as a keyword or a char. TXTE (0x54585409 = 1415050249) in the
+     ;; leaf's index word @+20 says so: = 1 mod 4 and > 1, as TXT1 is, so every reader of the word walks the bytes; outside
+     ;; every seal and CID; read by the writer alone, so `=`, hash and a map's key are the text's. MEASURED before
+     ;; (2026-12-27): `(def s "\\u0002l")` read back from its kept record as the keyword's bytes, the escape gone.
+     ;; [p, p+n) as a fresh leaf with the mark, every field written
+     (wasm/defn- lit_txte [p n]
+       (wasm/let [r 0]
+         (wasm/set! r (leaf_new n))
+         (wasm/when (wasm/<= r 0) (wasm/return r))
+         (wasm/memory-copy (wasm/+ r 24) p n)
+         (wasm/i32-store r 1415050249 :offset 20)
+         r))
+     ;; ── TXTE ── end
+'''))
+ed('kernel/wasm/boot.vs',
+('''                 (wasm/if (wasm/= (wasm/i32-load v) 2610732338)
+                   (wasm/do
+                     (o_u L (wasm/i32-load v :offset 16))
+                     (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16)))
+''','''                 (wasm/if (wasm/= (wasm/i32-load v) 2610732338)
+                   ;; … a string literal whose first byte is 1-4, its escape stripped for the code that runs here (its index
+                   ;; word TXT1 or TXTE, program_runtime.vs): the escape 0x03 written again
+                   (wasm/if (wasm/bit-or (wasm/= (wasm/i32-load v :offset 20) 1415050245) (wasm/= (wasm/i32-load v :offset 20) 1415050249))
+                     (wasm/do
+                       (o_u L (wasm/+ (wasm/i32-load v :offset 16) 1))
+                       (o_u L 3)
+                       (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16)))
+                     (wasm/do
+                       (o_u L (wasm/i32-load v :offset 16))
+                       (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16))))
+'''),
+('''literal's marked leaf (0x02 / 0x04, jit_wasm.vs -w1istr) is the canonical block''','''literal's marked leaf (0x02 / 0x04, jit_wasm.vs -w1istr) is the canonical block'''),
+('''                   ;; ($lk_note's 'kwlf' / 'chlf'). Every other leaf (a name, a string, 0x03's escaped string) as it stands
+''','''                   ;; ($lk_note's 'kwlf' / 'chlf'). An escaped string's (0x03) is its text, marked so that `dump` escapes it
+                   ;; again (TXT1 / TXTE). Every other leaf (a name, a string) as it stands
+'''),
+('''(wasm/when (wasm/bit-or (wasm/= (wasm/i32-load8-u lp) 2) (wasm/= (wasm/i32-load8-u lp) 4))
+                       (wasm/set! lf (program/leg!intern lp ll))))''','''(wasm/when (wasm/<=u (wasm/- (wasm/i32-load8-u lp) 2) 2)
+                       (wasm/set! lf (program/leg!intern lp ll))))'''))

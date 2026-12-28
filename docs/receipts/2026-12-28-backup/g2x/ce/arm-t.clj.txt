@@ -1,0 +1,5 @@
+(load-file "/dev/shm/g2x/cf/arm.clj")
+(in-ns 'ss) (def exists? #(.exists (java.io.File. ^String %))) (def dir? #(.isDirectory (java.io.File. ^String %))) (def list-dir #(vec (.list (java.io.File. ^String %))))
+(in-ns 'reca)
+(defn write-bytes! [p s] (java.nio.file.Files/write (.toPath (java.io.File. ^String p)) (.getBytes ^String s "ISO-8859-1") (make-array java.nio.file.OpenOption 0)))
+(let [R (System/getProperty "r")] (bundle (str R "/src") (str R "/records") "/dev/shm/g2x/arm.vsrb" "arm" [(str (char 1) "vainstaparse.combinators-source/ord")] {:keep-order true}))

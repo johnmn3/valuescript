@@ -1,0 +1,257 @@
+import shutil
+W='/tmp/claude-0/s/034846819771/scratchpad/g2x/d3/'
+shutil.rmtree(W+'c'); shutil.copytree(W+'c0',W+'c')
+M='src/vs/main/'
+def ed(f,rs):
+    p=W+'c/'+f; s=open(p,encoding='utf-8',errors='surrogateescape').read()
+    for o,n in rs:
+        assert s.count(o)==1,(f,s.count(o),o[:90]); s=s.replace(o,n)
+    open(p,'w',encoding='utf-8',errors='surrogateescape').write(s)
+ed(M+'compose.vs',[('''(defn- kept-lines
+''',''';; THE FACTORY'S SCANS: VS's own sources are the same on every machine, so what the scans answer for them is made once, with
+;; the pair (`vs build --run-core`: vs.main.java/write-factory-scans!), and shipped beside it as valuescript-run.scans: a line
+;; a source, `<path in the tree> <where its part starts> <the source's size> <the answers' size>`, an empty line, then the
+;; parts — the source's bytes and a line an answer, `<kind><tab><line>` (`<kind>` alone for a scan that found nothing). It
+;; answers while the source holds those very bytes: an edited one is scanned as any file is, and a scan of a new kind is
+;; not in it. The factory reads none (VS_LINK_CORE=1).
+(defonce ^:private factory-notes (atom {}))
+(defn- at-factory? [ctx] (= "1" (env ctx "VS_LINK_CORE")))
+(defn- tree-name "the absolute path `p` below the tree, nil outside it" [ctx p]
+  (let [v (str (:vsroot ctx) "/")] (when (str/starts-with? p v) (.slice p (.-length v) (.-length p)))))
+
+(defn- factory-scans "{:text the file, :at {path [start size answers' size]}}, or nil" [ctx]
+  (memo ctx [:factory-scans]
+        (fn []
+          (when-let [t (fs/read-text (or (:scans ctx) (str (:vsroot ctx) "/src/vs/kernel/wasm/valuescript-run.scans")))]
+            (let [e (.indexOf t "\n\n")]
+              (when (pos? e)
+                {:text t
+                 :at (into {} (map (fn [l] (let [[a s n] (take-last 3 (str/split l #" "))]
+                                             [(str/join " " (drop-last 3 (str/split l #" "))) [(+ e 2 (parse-long a)) (parse-long s) (parse-long n)]]))
+                                   (str/split (.slice t 0 e) #"\n")))}))))))
+
+(defn- factory-answers "{kind lines} the factory answered for the text of the file at the absolute path `p`, or nil" [ctx p]
+  (when-let [nm (when-not (at-factory? ctx) (tree-name ctx p))]
+    (memo ctx [:factory-answers p]
+          (fn []
+            (when-let [[a s n] (get (:at (factory-scans ctx)) nm)]
+              (let [t (:text (factory-scans ctx)) e (+ a s)]
+                (when (and (<= (+ e n) (.-length t)) (= (.slice t a e) (own-text ctx p)))
+                  (reduce (fn [m l]
+                            (let [j (.indexOf l "\t")]
+                              (cond (= l "") m
+                                    (neg? j) (assoc m l [])
+                                    :else (update m (.slice l 0 j) (fnil conj []) (.slice l (inc j) (.-length l))))))
+                          {} (str/split (.slice t e (+ e n)) #"\n")))))))))
+
+(defn- factory-note! "at the factory `ls`, the answer of the scan `kind` for the file at `p`, is noted; answers `ls`" [ctx kind p ls]
+  (when (and (at-factory? ctx) (tree-name ctx p)) (swap! factory-notes assoc-in [p kind] (vec ls)))
+  ls)
+
+(defn write-factory-notes!
+  "What this process noted of the files `files` (absolute), written as THE FACTORY'S SCANS into the file `to`: how many
+   sources it holds."
+  [ctx files to]
+  (let [parts (keep (fn [p]
+                      (let [t (own-text ctx p) ks (get @factory-notes p)]
+                        (when (and t (seq ks))
+                          [(tree-name ctx p) t
+                           (str/join (mapcat (fn [[k ls]] (if (empty? ls) [(str k "\n")] (map (fn [l] (str k "\t" l "\n")) ls))) (sort-by first ks)))])))
+                    files)
+        heads (loop [ps parts at 0 out []]
+                (if (empty? ps)
+                  out
+                  (let [[nm t r] (first ps) a (.-length t) b (.-length r)]
+                    (recur (rest ps) (+ at a b) (conj out (str nm " " at " " a " " b))))))]
+    (when-not (fs/write-file to (str (str/join "\n" heads) "\n\n" (str/join (mapcat rest parts))))
+      (throw (ex-info (str "cannot write " to) {})))
+    (count heads)))
+
+(defn- kept-lines
+'''),
+('''      (let [r (vec (f))]
+        (when sig
+          (fs/mkdirs d)
+          (let [tmp (str cf ".tmp")]
+''','''      (let [r (or (when (= key "") (get (factory-answers ctx p) kind)) (vec (f)))]
+        (when sig
+          (fs/mkdirs d)
+          (let [tmp (str cf ".tmp")]
+'''),
+('''(defn own-lines
+''','''(defn own-lines
+'''),
+('''  [ctx kind file f]
+  (kept-lines ctx kind "" file f))''','''  [ctx kind file f]
+  (factory-note! ctx kind (fs/absolute (:pwd ctx) file) (kept-lines ctx kind "" file f)))'''),
+('(declare read-key)','(declare read-key own-text)'),
+('(fn [] (rd/requires src dl)))','(fn [] (own-lines ctx (str "requires-v1-" dl) file (fn [] (rd/requires src dl)))))'),
+('''                                    (rd/top-level-requires src)
+                                    (when (and''','''                                    (own-lines ctx "toprequires-v1" file (fn [] (rd/top-level-requires src)))
+                                    (when (and'''),
+('''                  ls (when head (surface-kept (fs/read-text kf) head))
+''','''                  ls (or (when head (surface-kept (fs/read-text kf) head)) (get (factory-answers ctx a) "surface-v1"))
+'''),
+('''              (or kept
+                  (let [{:keys [own only]} (rd/own-names t)
+                        span (rd/ns-form-span t)
+                        ans {:own own :only only :span span}]
+                    (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                      (surface-keep! kf head (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
+                                                      (if only (str (count only)) "-")]
+                                                     (seq only) (seq own))))
+                    ans)))))))''','''              (when kept (factory-note! ctx "surface-v1" a ls))
+              (or kept
+                  (let [{:keys [own only]} (rd/own-names t)
+                        span (rd/ns-form-span t)
+                        ans {:own own :only only :span span}
+                        ls (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
+                                    (if only (str (count only)) "-")]
+                                   (seq only) (seq own))]
+                    (factory-note! ctx "surface-v1" a ls)
+                    (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                      (surface-keep! kf head ls))
+                    ans)))))))'''),
+('''                kept (when head (surface-kept (fs/read-text kf) head))]
+            (if (seq kept)
+              kept
+''','''                kept (or (when head (surface-kept (fs/read-text kf) head)) (get (factory-answers ctx a) "publics-v1"))]
+            (if (seq kept)
+              (factory-note! ctx "publics-v1" a kept)
+'''),
+('''(surface-keep! kf head names))   ; unchanged while read: keep it
+                names))))))''','''(surface-keep! kf head names))   ; unchanged while read: keep it
+                (factory-note! ctx "publics-v1" a names)))))))'''),
+('(defn- served-closure','(defn served-closure'),
+])
+j=open(W+'c/'+M+'java.vs',encoding='utf-8',errors='surrogateescape').read()
+i=j.index('(defn- own-scan'); e=j.index('(defn scan-lines'); 
+j=j[:i]+'''(defn- own-scan
+  "java-scan's findings of `file`'s own text, from THE SCAN CACHE when the file is unchanged."
+  [ctx file]
+  (c/own-lines ctx scan-version file (fn [] (java-scan (or (c/own-text ctx file) "")))))
+
+'''+j[e:]
+open(W+'c/'+M+'java.vs','w',encoding='utf-8',errors='surrogateescape').write(j)
+ed(M+'java.vs',[
+('''(defn java-regs
+''','''(defn- file-regs "every method name the file registers (regs-of)" [ctx f]
+  (c/memo ctx [:regs-of f] (fn [] (c/own-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) (text ctx f)))))))
+
+(defn java-regs
+'''),
+('''                   (let [t (text ctx f)]
+                     (if (not (quotes-any? ctx f sp))
+                       []
+                       (map (fn [m] [m f])
+                            (filter (fn [m] (contains? want m))
+                                    (c/memo ctx [:regs-of f] (fn [] (c/own-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) t))))))))))
+''','''                   (if (not (quotes-any? ctx f sp))
+                     []
+                     (map (fn [m] [m f]) (filter (fn [m] (contains? want m)) (file-regs ctx f)))))
+'''),
+('''(defn java-classes
+''','''(defn- file-made "the classes the file makes (made-classes)" [ctx f]
+  (c/memo ctx [:java-class-lits f] (fn [] (c/own-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
+
+(defn- file-ctors "the classes the file registers with a :ctor; a source without the name registers none" [ctx f]
+  (c/memo ctx [:java-ctor-classes f]
+          (fn [] (c/own-lines ctx "ctors-v1" f
+                              (fn [] (let [s (text ctx f)] (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))))
+
+(defn java-classes
+'''),
+('''  (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
+                             (fn [] (c/own-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
+        ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
+                              (fn [] (c/own-lines ctx "ctors-v1" f
+                                                 (fn [] (let [s (text ctx f)]
+                                                          ;; the scan answers only `(register-class! "C" …)` forms: a
+                                                          ;; source without the name has none
+                                                          (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))))]
+    (vec (concat (mapcat lits files) (mapcat ctors files)))))
+''','''  (vec (concat (mapcat (fn [f] (file-made ctx f)) files) (mapcat (fn [f] (file-ctors ctx f)) files))))
+'''),
+('''(defn- registers?
+''','''(defn- file-ns-name [ctx f]
+  (c/memo ctx [:ns-name-line f] (fn [] (first (c/own-lines ctx "nsname-v1" f (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] []))))))))
+
+(defn- file-reg-classes "each class the file registers" [ctx f]
+  (c/memo ctx [:reg-classes f]
+          (fn [] (c/own-lines ctx "regcls-v1" f
+                              (fn [] (vec (map (fn [m] (nth m 1))
+                                               (mapcat (fn [l] (re-seq #"register-class![ \\t\\r\\f\\v]+\\"([^\\"]+)\\"" l)) (rd/source-lines (text ctx f))))))))))
+
+(defn- registers?
+'''),
+('''(let [n (c/memo ctx [:ns-name-line f]
+                                                      (fn [] (first (c/own-lines ctx "nsname-v1" f
+                                                                                (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] [])))))))]''','''(let [n (file-ns-name ctx f)]'''),
+('''[f (c/memo ctx [:reg-classes f]
+                                                                        (fn [] (c/own-lines ctx "regcls-v1" f
+                                                                                           (fn [] (vec (map (fn [m] (nth m 1))
+                                                                                                            (mapcat (fn [l] (re-seq #"register-class![ \\t\\r\\f\\v]+\\"([^\\"]+)\\"" l)) (rd/source-lines (text ctx f)))))))))])''','''[f (file-reg-classes ctx f)])'''),
+])
+s=open(W+'c/'+M+'java.vs',encoding='utf-8',errors='surrogateescape').read().rstrip('\n')+'''
+
+;; ── THE FACTORY'S SCANS (vs.main.compose) ─────────────────────────────────────────────────────────────────────────────
+
+(defn write-factory-scans!
+  "Every scan of a source's own text, asked of those under src/ a program reaches and of the default core's file, written into the file
+   `to`: how many sources it holds. Of the factory's run (VS_LINK_CORE=1); a context of another run notes nothing."
+  [ctx to]
+  (let [src (str (:vsroot ctx) "/src")
+        ;; what a program outside this tree reaches: the Java layer, Clojure's namespaces, the host's
+        under (concat (mapcat (fn [d] (vs-files-under ctx (str src "/" d))) ["java" "javax" "clojure" "vs/base" "vs/cljs" "vs/host"])
+                      [(str src "/vs/cap.vs") (str src "/vs/host.vs")])
+        served (filter (fn [p] (str/starts-with? p (str src "/"))) (c/served-closure ctx))
+        files (vec (sort (distinct (filter (fn [p] (c/file? ctx p)) (concat served under)))))]
+    (c/core-surface-names ctx)
+    (doseq [f files]
+      (doseq [scan [scan-lines file-made file-ctors file-regs file-ns-name file-reg-classes quoted-idents registers? c/ns-requires]] (scan ctx f)))
+    (c/write-factory-notes! ctx (distinct (conj files (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs"))) to)))
+'''
+open(W+'c/'+M+'java.vs','w',encoding='utf-8',errors='surrogateescape').write(s)
+ed(M+'build.vs',[
+('''                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\\n"))))
+''','''                              (fs/write-file (p ".threads.stream") (str (stream-whole d) "\\n"))
+                              (j/write-factory-scans! ctx (p ".threads.scans"))))
+'''),
+('[x [".run" ".stream"]]','[x [".run" ".stream" ".scans"]]')])
+ed('toolchain/vs-build.vs',[
+('(exists? (str work "/core.threads.stream"))','(exists? (str work "/core.threads.stream")) (exists? (str work "/core.threads.scans"))'),
+('[(str work "/core.threads.run") (str to ".run")]]]','[(str work "/core.threads.run") (str to ".run")]\n                            [(str work "/core.threads.scans") (str to ".scans")]]]'),
+("valuescript-run.stream, its `key` the stream's name -> true","valuescript-run.stream, its `key` the stream's name; and THE FACTORY'S SCANS (vs.main.compose) as valuescript-run.scans -> true")])
+t=open(W+'c/test/vs/source_scans_test.vs').read()
+t+='''
+;; ── what the factory answers ──────────────────────────────────────────────────────────────────────────────────────────
+
+(def tree "/tmp/vs-source-scans-test")
+
+(deftest the-factorys-answers
+  (let [put (fn [nm t] (let [p (str tree "/src/java/" nm)] (fs/mkdirs (fs/dirname p)) (fs/write-file p t) p))
+        a (put "util/A.vs" "(ns java.util.A (:require [b.c :as c]))\\n(j/construct* \\"x.Y\\")\\n(register-class! \\"java.util.A\\" {:ctor f \\"size\\" (fn [_] 1)})\\n(.foo x)\\n")
+        b (put "B.vs" "(def x 1)\\n")
+        to (str tree "/scans")
+        of (fn [m] (merge {:vsroot tree :pwd "/" :env {} :memo (atom {}) :scans to} m))
+        ask (fn [ctx p] [(j/scan-lines ctx p) (c/ns-requires ctx p) (vec (j/java-classes ctx [p])) (vec (j/java-regs ctx ["size" "foo"] [p]))])
+        none (of {:scans (str tree "/absent")})
+        kept (fn [ctx p k] (c/own-lines ctx k p (fn [] ["scanned"])))]
+    (is (= 2 (j/write-factory-scans! (of {:env {"VS_LINK_CORE" "1"}}) to)))
+    (testing "are a scan's own" (doseq [p [a b]] (is (= (ask none p) (ask (of {}) p)) p)))
+    (testing "are read, not made again"
+      (is (= ["x.Y"] (kept (of {}) a "lits-v1")))
+      (is (= [] (kept (of {}) b "lits-v1"))))
+    (testing "do not stand for an edited source, a new kind of scan or a file outside the tree"
+      (put "util/A.vs" "(ns java.util.A)\\n(j/construct* \\"x.Z\\")\\n")
+      (is (= ["scanned"] (kept (of {}) a "lits-v1")))
+      (is (= ["scanned"] (kept (of {}) b "lits-v2")))
+      (is (= ["scanned"] (kept (of {:vsroot (str tree "/src")}) b "lits-v1"))))))
+'''
+open(W+'c/test/vs/source_scans_test.vs','w').write(t)
+s=open(W+'c/docs/architecture.md').read(); o='''missing folder as a defect of the engine pack and stops.
+'''
+assert s.count(o)==1
+s=s.replace(o,o+'''The third part is THE FACTORY'S SCANS (`valuescript-run.scans`): what the front's scans of VS's own sources answer
+(`src/vs/main/compose.vs`), each beside the bytes it was read from. An edited source is scanned as a program's file is.
+'''); open(W+'c/docs/architecture.md','w').write(s)

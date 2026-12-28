@@ -1,0 +1,63 @@
+import difflib
+A='/tmp/claude-0/s/034846819771/scratchpad/bench/after/'
+def ed(f,reps,base=A):
+    o=open(base+f,encoding='utf8').read(); n=o
+    for a,b in reps: assert n.count(a)==1,(f,a[:60],n.count(a)); n=n.replace(a,b)
+    open('new/'+f,'w',encoding='utf8').write(n)
+    return ''.join(difflib.unified_diff(o.splitlines(1),n.splitlines(1),'a/'+f,'b/'+f))
+p=ed('src/vs/main/run.vs',[
+('''(defn- run-tree
+''','''(defn- lib-name
+  "the name a library's file has in a records tree: its namespace's path and its extension after `lib`, `/` spelled `%`. A
+   record says it in its `source` line, which its digest and so every stamp built against it are of: the folder a file was
+   found in is no part of what was compiled. MEASURED before (2026-12-28): two launches of usermanager from two folders
+   had 423 records that differed in that line alone. A file whose path does not end in its namespace's keeps its path"
+  [path ns]
+  (let [i (.lastIndexOf path ".") tail (when (and ns (pos? i)) (str (c/ns-rel ns) (subs path i)))]
+    (str/replace (if (and tail (or (= path tail) (str/ends-with? path (str "/" tail)))) (str "lib/" tail) (str "lib" path)) "/" "%")))
+
+(defn- run-tree
+'''),
+('''                                  ;; 3: the copies an unhoisted definition holds)
+                                  "\\nrecords 3")) 0 16)''','''                                  ;; 3: the copies an unhoisted definition holds; 4: a library's file named by its namespace)
+                                  "\\nrecords 4")) 0 16)'''),
+('''                                         {:logical (str "lib" (str/replace l "/" "%")) :path l :text text
+                                          :nsf (ses/ns-form fs0) :forms fs0}))
+                       (:lib-pieces cm))
+''','''                                         {:logical (lib-name l (rd/form-ns-name (ses/ns-form fs0))) :path l :text text
+                                          :nsf (ses/ns-form fs0) :forms fs0}))
+                       (:lib-pieces cm))
+            ;; two files of one name (one namespace, one extension, two folders) keep their paths
+            twice (set (keep (fn [[n k]] (when (> k 1) n)) (frequencies (map :logical libs))))
+            libs (mapv (fn [l] (if (contains? twice (:logical l)) (assoc l :logical (lib-name (:path l) nil)) l)) libs)
+'''),
+])
+open('path-free.patch','w',encoding='utf8').write(p)
+p=ed('src/vs/main/run.vs',[
+('''            shelf (str (b/cache-home ctx) "/vs/library-records/" key)
+''','''            shelf (str (b/cache-home ctx) "/vs/library-records/" key)
+            _ (when (and marks+ (not (fs/file? (str rd "/meanings")))) (libstore/moved! rd logical marks))
+''')],'new/')
+p+=ed('src/vs/main/library_store.vs',[('''(defn- closures
+''','''(defn moved!
+  "A PROGRAM IN ANOTHER FOLDER: rd is the tree of a program launched for the first time where it is, name its file's name,
+   marks its files' marks ({logical mark}). Of the other trees beside it that are of a program of that name, the one with
+   most files of the same name and mark gives its records, its forms that make no code and its marks -> that tree or nil.
+   They are then judged as this program's own after an edit (vs.toolchain.session partition-set, run.vs meaning-check!)"
+  [rd name marks]
+  (let [i (.lastIndexOf rd "/") all (subs rd 0 i) own (subs rd (inc i))
+        same (fn [n] (count (filter (fn [l] (let [j (.indexOf l " ")] (and (pos? j) (= (get marks (subs l (inc j))) (subs l 0 j)))))
+                                    (lines (fs/read-text (str all "/" n "/meanings"))))))
+        [n k] (reduce (fn [[_ k :as b] n] (let [s (same n)] (if (> s k) [n s] b))) [nil 0]
+                      (sort (filter (fn [n] (and (not= n own) (str/ends-with? n (str "%" name)))) (or (fs/list-names all) []))))]
+    (when n
+      (let [from (str all "/" n)]
+        (copy-dir! (str from "/records") (str rd "/records"))
+        (when-let [t (fs/read-text (str from "/empty"))] (fs/write-file (str rd "/empty") t))
+        ;; last: a launch stopped before it begins again
+        (fs/write-file (str rd "/meanings") (fs/read-text (str from "/meanings")))
+        from))))
+
+(defn- closures
+''')])
+open('moved-tree.patch','w',encoding='utf8').write(p)

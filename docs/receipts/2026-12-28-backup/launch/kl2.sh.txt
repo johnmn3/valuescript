@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front9.wasm RC=t0 VS_LIB_ROOTS=$N/ov/build/killed-launch-1798395416162/lib
+flock /home/user/k6logs/heavy.lock timeout 110 bash $N/r.sh $N/ov gdb -q -batch -x $N/th.gdb --args bash bin/vs run build/killed-launch-1798395416162/p.vs > $N/kl2.out 2>&1; echo "rc $?"

@@ -1,0 +1,2 @@
+cd /dev/shm/g2x/ses; K=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm; L=/tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$1
+rm -rf home; PRE=$PWD/fix2.so XENV="FIX=$2" MIN=4000 bash rep.sh $1 $K $PWD/${3:-inI} | grep "label\|real\|rc\|short"; mkdir -p $L/w; (cd home/w && cp *.rec $L/w/ 2>/dev/null; ls | grep '^m[0-9]*\.wasm$' | sort -V | tail -700 | tar cf $L/m.tar -T -); rm -rf home

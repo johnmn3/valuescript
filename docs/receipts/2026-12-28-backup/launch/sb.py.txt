@@ -1,0 +1,5 @@
+import sys; sys.argv=['x','usermanager%main.clj','reach','/dev/shm/rx/zz']
+src=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/reachx.py').read().split("os.makedirs(out,exist_ok=True)")[0]; exec(src)
+for f,g,b in gs:
+    for x in g:
+        if any(b'StringBuilder' in l for l in x['leaves']): print(f,x['name'],x['load'],x['name'] in keep,x['name'] in deep,x['nrec'],[l for l in x['leaves'] if b'StringB' in l][:3],[d for d in x['deps']][:6])

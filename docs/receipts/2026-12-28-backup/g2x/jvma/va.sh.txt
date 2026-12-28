@@ -1,0 +1,1 @@
+for x in a b d e; do echo "== $x"; bash /tmp/claude-0/s/034846819771/scratchpad/g2x/jvma/v.sh /tmp/claude-0/s/034846819771/scratchpad/g2x/jvma/va v$x.vs /tmp/claude-0/s/034846819771/scratchpad/g2x/jvma/va/v$x.out; cat /tmp/claude-0/s/034846819771/scratchpad/g2x/jvma/va/v$x.out; done

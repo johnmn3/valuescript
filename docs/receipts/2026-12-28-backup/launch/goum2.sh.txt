@@ -1,0 +1,5 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3
+rm -rf /dev/shm/rc-post/u/vs/run-launch; KEEP=1 LIM=200 bash $N/two.sh /dev/shm/pap post > /dev/shm/pap2.log 2>&1
+rm -rf /dev/shm/rc-um/u/vs/run-launch
+bash $N/umv.sh um third 600 > /dev/shm/um3.log 2>&1
+bash $N/umv.sh um fourth 300 > /dev/shm/um4.log 2>&1

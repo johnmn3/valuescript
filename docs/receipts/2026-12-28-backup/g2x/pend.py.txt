@@ -1,0 +1,44 @@
+import sys
+sys.path.insert(0,'.'); from w import u
+def parse(p):
+    b=open(p,'rb').read(); i=5; ms=[]
+    while i<len(b):
+        t,i=u(b,i)
+        if t==0: break
+        if t==1:
+            f,i=u(b,i); k,i=u(b,i); n,i=u(b,i); nm=b[i:i+n]; i+=n; c,i=u(b,i); lv=[]
+            for _ in range(c):
+                n,i=u(b,i); lv.append(b[i:i+n]); i+=n; s,i=u(b,i)
+                for _ in range(s): _,i=u(b,i)
+            n,i=u(b,i); i+=n; ms.append((k,nm,lv))
+        elif t==2:
+            n,i=u(b,i); i+=n; _,i=u(b,i); _,i=u(b,i)
+        elif t==8:
+            for _ in range(2): n,i=u(b,i); i+=n
+            _,i=u(b,i); n,i=u(b,i)
+            for _ in range(n): q,i=u(b,i); i+=q
+        elif t==9: n,i=u(b,i); i+=n
+        elif t==10: _,i=u(b,i)
+        elif t==11:
+            n,i=u(b,i); i+=n; n,i=u(b,i); i+=n
+        else: raise SystemExit('tag %d at %d'%(t,i))
+    return ms
+D='/tmp/claude-0/s/034846819771/scratchpad/la/s2/'
+E=parse(D+'d5/um_run/eve.vsrb'); U=parse(D+'rl/umC.vsrb'); print('modules',len(E),len(U))
+allm=E+U
+def L(t):
+    s={}
+    for l in open('/dev/shm/g2x/u-%s/out'%t,encoding='latin-1'):
+        p=l.split()
+        if l.startswith('L ') and p[1] in '01' and int(p[3])<len(allm): s[int(p[3])]=1
+    return s
+VO=(b'vs.core/rt-var-of-fn',b'vs.core/rt-var-of')
+use=set(); meta=set()
+for k,nm,lv in allm:
+    if any(x in lv for x in VO): (meta if b'vs.core/prog-h-def-meta!' in lv else use).update(lv)
+for t,a,z in (('stream',0,len(E)),('usermanager',len(E),len(allm))):
+    o,n=L('o1'),L('n1')
+    P=[i for i in range(a,z) if i not in o]; Q=[i for i in range(a,z) if i not in n]
+    print(t,'not loaded: before',len(P),'after',len(Q),'| before, by kind',{k:sum(allm[i][0]==k for i in P) for k in {allm[i][0] for i in P}})
+    N={allm[i][1] for i in P}; print('  names',len(N),'closures',sum(x.startswith(b'clo-') for x in N),'named by a #-quote outside metadata',sorted(x.decode('latin-1') for x in N if x in use)[:40], len([x for x in N if x in use]),'only by own metadata',len([x for x in N if x in meta and x not in use]))
+    print('  still not loaded after',[allm[i][1].decode('latin-1') for i in Q if not allm[i][1].startswith(b'clo-')][:12])

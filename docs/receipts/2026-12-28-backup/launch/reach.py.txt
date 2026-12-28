@@ -1,0 +1,67 @@
+# reach.py: how many records the compile of one file needs installed (macros it used and all they reach, what it inlined), by the deps on disk. Read only
+import os,re,sys,collections
+sys.setrecursionlimit(100000)
+B='/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/'; U=B+'units/'; S='/dev/shm/rc-um/u/vs-hosts/eve-stream/jp-a1a37f84456761ca4b55ab99/'
+T='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/records/'
+fix=lambda n:n[2:] if n.startswith('va') and '/' in n and os.path.isdir(B+'records/'+n[2:].split('/')[0]) else n
+deps={}; inl={}; file={}; kind={}; clos={}
+for f in os.listdir(U):
+    if not f.endswith('.deps'): continue
+    cur=None
+    for l in open(U+f,'rb').read().split(b'\n'):
+        if l.startswith(b'N\t'):
+            p=l.split(b'\t'); cur=fix(p[5].decode('latin1')); deps.setdefault(cur,[]); inl.setdefault(cur,[]); file[cur]=f[:-5]; kind[cur]=p[1].decode()
+        elif l.startswith(b'D '): deps[cur].append(l[2:].decode('latin1'))
+        elif l.startswith(b'I '): inl[cur].append(l[2:].decode('latin1'))
+unesc=lambda s:re.sub('%([0-9a-f]{2})',lambda m:chr(int(m.group(1),16)),s)
+# program records: type macro, closures named
+macro=set(); prog=set(deps); clo_of={}
+rec=B+'records/'
+for d,_,fs in os.walk(rec):
+    if 'record' in fs:
+        raw=open(d+'/record','rb').read(); m=re.search(rb'^name (.*)$',raw,re.M); n=fix(m.group(1).decode('latin1'))
+        if re.search(rb':macro',raw,re.M): macro.add(n[3:] if n.startswith('\x01va') else n)
+        clo_of[n]=set(x.decode() for x in re.findall(rb'"(clo-[0-9a-f]{16})"$',raw,re.M))
+        if n not in deps:
+            deps[n]=[(x if '/' in x[1:] else 'vs.core/'+x) for x in open(d+'/deps',encoding='latin1').read().split('\n') if x] if 'deps' in fs else []
+            inl[n]=[]; file[n]='?'
+sm=set(open(S+'macros',encoding='latin1').read().split('\n')) if os.path.isfile(S+'macros') else set()
+names=set(open(S+'names',encoding='latin1').read().split('\n'))
+print('program records',len(clo_of),'macros',len(macro),'| stream names',len(names),'stream macros',len(sm), '| closures in program', sum(1 for n in clo_of if n.startswith('clo-')))
+tree={}
+def treedeps(n):
+    if n in tree: return tree[n]
+    ns,_,x=n.partition('/')
+    if n.startswith('clo-'): ps=[T+'_/'+n]
+    else: ps=[T+(ns if not ns.startswith('\x01') else '%01'+ns[1:])+'/'+''.join(c if re.match(r'[a-z0-9_.\-]',c) else '%%%02x'%ord(c) for c in x)]
+    for p in ps:
+        if os.path.isdir(p):
+            t=open(p+'/deps',encoding='latin1').read().split('\n') if os.path.isfile(p+'/deps') else []
+            raw=open(p+'/record','rb').read() if os.path.isfile(p+'/record') else b''
+            tree[n]=([(d if '/' in d[1:] or d.startswith('clo-') else 'vs.core/'+d) for d in t if d]+[x.decode() for x in re.findall(rb'"(clo-[0-9a-f]{16})"$',raw,re.M)]); return tree[n]
+    tree[n]=None; return None
+def reach(seeds):
+    seen=set(); st=list(seeds); miss=set()
+    while st:
+        n=st.pop()
+        if n in seen: continue
+        seen.add(n)
+        if not n.startswith('\x01va') and ('\x01va'+n in deps or treedeps('\x01va'+n) is not None): st.append('\x01va'+n)
+        if n in deps: st+=deps[n]+list(clo_of.get(n,()))+inl[n]
+        else:
+            d=treedeps(n)
+            if d is None: miss.add(n)
+            else: st+=d
+    return seen,miss
+for lab,pat in [('user.clj','controllers%user.clj'),('selmer parser','selmer%parser.clj'),('selmer tags','selmer%tags.clj'),('main.clj','usermanager%main.clj'),('ring response','ring%util%response.clj')]:
+    ds=[n for n in deps if file[n].endswith(pat)]
+    used=set(d for n in ds for d in deps[n]); used|=set(c for n in ds for c in clo_of.get(n,()))
+    mac={d for d in used if d in macro or d in sm or d.startswith('vs.macros/')}
+    ii=set(x for n in ds for x in inl[n])
+    r,miss=reach(mac|ii)
+    outer=used-set(ds)
+    allu={n for n in outer if n in clo_of or '\x01va'+n in clo_of}
+    print('\n%s: %d definitions, %d names used outside; macros named %d (program %d, stream %d, vs.macros %d); inlined %d'%(lab,len(ds),len(outer),len(mac),len(mac&macro),len(mac&sm),sum(m.startswith('vs.macros/') for m in mac),len(ii)))
+    pr={n for n in r if n in clo_of}; stm={n for n in r if n not in clo_of and n in names}; 
+    print('  reached: %d; of them program records %d, stream %d, rest (image) %d; no deps on disk %d %s'%(len(r),len(pr),len(stm),len(r)-len(pr)-len(stm),len(miss),sorted(miss)[:5]))
+    print('  names of the program used and not reached:',len(allu-pr)); print('  program macros:',sorted(mac&macro)[:12]); print('  inlined:',sorted(ii)[:8])

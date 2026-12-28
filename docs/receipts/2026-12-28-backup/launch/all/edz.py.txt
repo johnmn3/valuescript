@@ -1,0 +1,125 @@
+p='src/vs/main/build.vs'; s=open(p,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:140]); s=s.replace(a,b)
+r('''   runs) there is no plain module: this is the stream's one link."
+  [ctx lk stem]''','''   runs) there is no plain module: this is the stream's one link.
+   Under VS_LINK_CORE=1 (`vs build --run-core`) the module is THE READY-MADE CORE (run-core): `pairlink <builder> mesh
+   host`, the members left to ask for a definition that comes later, and the stream's run list stands beside it as
+   <stem>.threads.run"
+  [ctx lk stem]''')
+r('''                            art (vec (concat ["pairlink" (fs/basename art) "program" "mesh"]
+                                             ;; the served stream's forms run into THE BOOT SNAPSHOT (boot.vs `boot <n>`)
+                                             (when-let [n (when-let''','''                            art (vec (concat ["pairlink" (fs/basename art)] (if core? ["mesh" "host"] ["program" "mesh"])
+                                             ;; the served stream's forms run into THE BOOT SNAPSHOT (boot.vs `boot <n>`)
+                                             (when-let [n (when-let''')
+r('''[d (env ctx "VS_EVE_STREAM_USE")] (read-trim (str d "/forms")))]''','''[d (when-not core? (env ctx "VS_EVE_STREAM_USE"))] (read-trim (str d "/forms")))]''')
+r('''          plain (str lk "/.plain/" stem)
+          only (:mesh-only ctx)]
+''','''          plain (str lk "/.plain/" stem)
+          only (:mesh-only ctx)
+          core? (= "1" (env ctx "VS_LINK_CORE"))]
+''')
+r('''(p ".threads.names")))
+                (when-not only (mesh-link-map ctx lk stem)))''','''(p ".threads.names")))
+                (when core? (fs/copy-file (str (env ctx "VS_EVE_STREAM_USE") "/run") (p ".threads.run")))
+                (when-not (or only core?) (mesh-link-map ctx lk stem)))''')
+r('''        fnm (str (.slice f 0 (- (.-length f) 5)) ".names") tnm (str (.slice t 0 (- (.-length t) 5)) ".names")]''','''        beside (fn [m x] (str (.slice m 0 (- (.-length m) 5)) x))
+        fnm (beside f ".names") tnm (beside t ".names")]''')
+r('''        (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm)))''','''        (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm))
+        (when (fs/file? (beside f ".run")) (fs/move-file (beside f ".run") (beside t ".run"))))   ; VS_LINK_CORE=1''')
+r('''   <pair dir>/valuescript-run.wasm, when its .key names this pair and records tree, as the dev image's does; else this
+   box's, <cache>/vs-hosts/run-core/<that key>/core.wasm. Its list stands beside it under .run. nil when there is none"
+  [ctx]
+  (let [k (str (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev"))
+        beside (fn [m x] (path ctx (str (.slice m 0 (- (.-length m) 5)) x)))
+        landed (str (fs/dirname (artifact ctx)) "/valuescript-run.wasm")
+        m (or (env ctx "VS_RUN_CORE")
+              (when (= k (str/trim (or (fs/read-text (beside landed ".key")) ""))) landed)
+              (str (cache-home ctx) "/vs-hosts/run-core/" k "/core.wasm"))
+        t (when (fs/file? (path ctx m)) (fs/read-text (beside m ".run")))]''','''   <pair dir>/valuescript-run.wasm (`vs build --run-core`), when its .key names this pair and records tree, as the dev
+   image's does. Its list stands beside it under .run. nil when there is none"
+  [ctx]
+  (let [beside (fn [m x] (path ctx (str (.slice m 0 (- (.-length m) 5)) x)))
+        landed (str (fs/dirname (artifact ctx)) "/valuescript-run.wasm")
+        m (or (env ctx "VS_RUN_CORE")
+              (when (= (str/trim (or (fs/read-text (beside landed ".key")) ""))
+                       (str (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev")))
+                landed))
+        t (when (and m (fs/file? (path ctx m))) (fs/read-text (beside m ".run")))]''')
+open(p,'w',encoding='utf8').write(s)
+
+p='toolchain/vs-build.vs'; s=open(p,encoding='utf8').read()
+r('''(defn- dev-image-child!
+''','''(defn- run-core!
+  "THE READY-MADE CORE beside the installed pair (docs/architecture.md; vs.main.build run-core), what `vs run` starts a
+   program's records on: the default core's own stream — an empty program's — linked by the pair as the mesh's module
+   whose members ask for later definitions (VS_LINK_CORE), shipped as valuescript-run.wasm + .run (its run list) + .key
+   (the dev image's rule: <pair sha16>-<HEAD:records id16>) in k, and built natively into this box's cache, as the dev
+   image is, for no launch to build -> true when shipped. Refused while the records tree has uncommitted changes"
+  [tree w work k]
+  (let [out (fn [a] (trimmed (or (:out (host/proc-run a {:out :capture :err :null})) "")))
+        rid (let [o (out ["git" "-C" tree "rev-parse" "HEAD:records"])] (.slice o 0 (min 16 (.-length o))))
+        key (str (.slice (sha-file (str k "/valuescript.wasm")) 0 16) "-" (if (= rid "") "norev" rid))
+        src (str work "/core.vs") m (str work "/core.wasm") tw (str work "/core.threads.wasm")]
+    (file/write-file src "(ns user)\\n")
+    (cond (not= "" (out ["git" "-C" tree "status" "--porcelain" "--" "records"]))
+          (do (say "run core: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --run-core") false)
+          (not (and (= 0 (run-log! [(str tree "/bin/vs") "compile" src "-o" m] {:cwd tree :env {"VS_LINK_MESH" "1" "VS_LINK_CORE" "1" "VS_COMPILE_CACHE" "0"}}
+                                   (str w "/run-core.log")))
+                    (exists? tw) (exists? (str work "/core.threads.run"))))
+          (do (say "run core link FAILED (" w "/run-core.log)") false)
+          :else
+          (let [to (str k "/valuescript-run")]
+            (doseq [[f t] [[tw (str to ".wasm")] [(str tw ".tcb.json") (str to ".wasm.tcb.json")] [(str work "/core.threads.run") (str to ".run")]]]
+              (file/write-file t (file/read-file f)))
+            (file/write-file (str to ".key") (str key "\\n"))
+            (say "run core " (.slice (sha-file (str to ".wasm")) 0 16) " beside the pair, key " key)
+            (let [t0 (System/currentTimeMillis)
+                  rc (run-log! [(str tree "/src/engine/aot/out/vs-aot") "--build" (str to ".wasm")] {:cwd tree} (str w "/run-core-native.log"))]
+              (say "run core native build " (if (= rc 0) "in " "FAILED after ") (quot (- (System/currentTimeMillis) t0) 1000) " s (" w "/run-core-native.log)")
+              (= rc 0))))))
+
+(defn- dev-image-child!
+''')
+r('''   [--tests <names>] [--dev-image <work>] over the tree. --dev-image alone links only the macro image of the installed
+   pair over the committed records (a landing links it itself, after the install)"''','''   [--tests <names>] [--dev-image <work>] [--run-core <work>] over the tree. --dev-image alone links only the macro
+   image of the installed pair over the committed records (a landing links it itself, after the install), and --run-core
+   the ready-made core `vs run` starts records on"''')
+r('''        _ (when (and dev (nil? link))
+''','''        _ (when core
+            (let [w (str tree "/.work/vs-build") d (normpath tree core)]
+              (mkdirs! w) (mkdirs! d)
+              (System/exit (if (run-core! tree w d (str tree "/src/vs/kernel/wasm")) 0 1))))
+        _ (when (and dev (nil? link))
+''')
+i=s.index('  (let [[plan? jobs link land src kernel tests dev]\n'); j=s.index('                    :else (fail (str "vs-build: unknown argument " x))))))',i)
+s=s[:i]+'''  (let [[plan? jobs link land src kernel tests dev core]
+        (loop [a args plan? false jobs nil link nil land false src nil kernel false tests nil dev nil core nil]
+          (if (empty? a)
+            [plan? jobs link land src kernel tests dev core]
+            (let [x (first a)]
+              (cond (= x "--plan") (recur (rest a) true jobs link land src kernel tests dev core)
+                    (= x "--jobs") (recur (drop 2 a) plan? (second a) link land src kernel tests dev core)
+                    (= x "--link") (recur (drop 2 a) plan? jobs (second a) land src kernel tests dev core)
+                    (= x "--land") (recur (drop 3 a) plan? jobs (second a) true (nth (vec a) 2) kernel tests dev core)
+                    (= x "--kernel") (recur (rest a) plan? jobs link land src true tests dev core)
+                    (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a) dev core)
+                    (= x "--dev-image") (recur (drop 2 a) plan? jobs link land src kernel tests (second a) core)
+                    (= x "--run-core") (recur (drop 2 a) plan? jobs link land src kernel tests dev (second a))
+'''+s[j:]
+r('''      (when (not (dev-image-child! tree w link)) (System/exit 1)))''','''      (when (not (dev-image-child! tree w link)) (System/exit 1))
+      (when (not (run-core-child! tree w link)) (System/exit 1)))''')
+r('''    (when (not (dev-image-child! tree w link)) (System/exit 1))
+''','''    (when (not (dev-image-child! tree w link)) (System/exit 1))
+    (when (not (run-core-child! tree w link)) (System/exit 1))
+''')
+r('''(defn- land-step!
+''','''(defn- run-core-child! "the landing's ready-made core (run-core!), in its own process as the dev image is" [tree w link]
+  (let [rc (run-log! [(str tree "/bin/vs") "build" "--run-core" (str link "/run-core")] {:cwd tree} (str w "/run-core-verb.log"))]
+    (say "run core (its own process, rc " rc "): " (last-line (or (file/read-file (str w "/run-core-verb.log")) "")))
+    (= rc 0)))
+
+(defn- land-step!
+''')
+open(p,'w',encoding='utf8').write(s)

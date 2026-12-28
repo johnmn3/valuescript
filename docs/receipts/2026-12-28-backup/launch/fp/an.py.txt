@@ -1,0 +1,20 @@
+import re,collections,sys
+src=open('/home/user/k6logs/prof/rep.py').read().split("c=collections.Counter()")[0]
+f=sys.argv[1]; sys.argv=['x',f]; exec(src)
+D='/tmp/claude-0/s/034846819771/scratchpad/la/s2/X6/vs-hosts/dev-image/32cd4035276eca52-norev/byform.names'
+nm={}
+for l in open(D,encoding='latin1'):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>=2 and q[0].isdigit(): nm.setdefault(int(q[0]),q[-1])
+def N(pc):
+    n=re.sub(r'\.part\.\d+$|\.constprop\.\d+$|\.isra\.\d+$','',name(pc)); m=re.match(r'U_(\d+)$',n)
+    return nm.get(int(m.group(1)),n) if m else n
+rows=[[N(x) for x in s] for s in pcs]
+import pickle; pickle.dump(rows,open(f+'.pkl','wb'))
+print(len(rows))
+inc=collections.Counter(); slf=collections.Counter()
+for r in rows:
+    slf[r[0]]+=1
+    for x in set(r): inc[x]+=1
+print('self'); [print('%6.2f %s'%(v*.005,k[:90])) for k,v in slf.most_common(25)]
+print('inc'); [print('%6.2f %s'%(v*.005,k[:90])) for k,v in inc.most_common(60)]

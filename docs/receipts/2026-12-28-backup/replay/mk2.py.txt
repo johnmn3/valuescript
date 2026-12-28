@@ -1,0 +1,14 @@
+# mk2.py <in> <out> : two inputs from one (cut.json): a1 = head + P, a2 = B's records + the rest, b = head + Q
+import json,os,sys
+W='/dev/shm/rx/rep/'; d=open(W+sys.argv[1]+'/in','rb').read(); i=0; ops=[]
+while i<len(d):
+    j=d.index(b'\n',i); op,r,n=d[i:j].decode().split(); n=int(n); ops.append((op,int(r),d[j+1:j+1+n],d[i:j+2+n] if d[j+1+n:j+2+n]==b'\n' else d[i:j+1+n])); i+=len(ops[-1][3])
+c=json.load(open(W+'cut.json')); O=W+sys.argv[2]; os.makedirs(O,exist_ok=True)
+load=[k for k,o in enumerate(ops) if o[0]=='load' and not o[2].startswith(b'facts-')]; f0=load[0]-1; head=ops[:f0]; tail=ops[load[-1]+1:]
+u={}
+for k in load: assert ops[k-1][0]=='eval'; u[ops[k][2].decode('latin1')]=ops[k-1][3]+ops[k][3]
+assert f0+2*len(load)+len(tail)==len(ops),(f0,len(load),len(tail),len(ops))
+h=b''.join(o[3] for o in head); t=b''.join(o[3] for o in tail)
+open(O+'/a1','wb').write(h+b''.join(u[p] for p in c['P'])); open(O+'/a2','wb').write(b'inst 5000 9\npart.vsrb'+b''.join(u[p] for p in c['rest'])+t); open(O+'/b','wb').write(h+b''.join(u[p] for p in c['Q'])+t)
+open(O+'/a','wb').write(open(O+'/a1','rb').read()+open(O+'/a2','rb').read()); open(O+'/shared','w',encoding='latin1').write('\n'.join(p for p in c['Q'] if p in c['P'])+'\n')
+print('head',len(head),'P',len(c['P']),'Q',len(c['Q']),'rest',len(c['rest']),'tail',[o[0] for o in tail],'separator byte',d[f0:f0+0]); print(ops[0][3],ops[1][3])

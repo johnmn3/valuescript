@@ -1,0 +1,2 @@
+# do my handed-over patches still apply to the shared tree?
+F=/tmp/claude-0/s/034846819771/scratchpad/num/fut; cd /home/user/valuescript; for p in $F/future $F/future-runs $F/future-threads-test $F/runner-threads $F/full-build $F/fnq $F/../group1; do git apply --check $p.patch 2>$F/../applies.err && echo "applies $(basename $p)" || echo "NO LONGER $(basename $p): $(head -2 $F/../applies.err | tr '\n' ' ')"; done

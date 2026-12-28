@@ -1,0 +1,19 @@
+import sys,struct
+sys.path.insert(0,'/home/user/valuescript/toolchain'); sys.dont_write_bytecode=True
+import records as R
+b=open(sys.argv[1],'rb').read()
+for id,pay in [(s[0],s[1]) for s in R.sections(b)]:
+    if id!=11: continue
+    n,p=R.uleb(pay,0); lo=1<<40;hi=0
+    for i in range(n):
+        f,p=R.uleb(pay,p)
+        if f==0:
+            assert pay[p]==0x41; a,p=R.sleb(pay,p+1); p+=1
+        elif f==1: a=None
+        l,p=R.uleb(pay,p); d=pay[p:p+l]; p+=l
+        if a is None: continue
+        j=d.find(b'VSYM')
+        if j>=0: print('seg',i,'at',a,'len',l,'VSYM at',a+j,struct.unpack_from('<9I',d,j))
+        if a<=65508<a+l: print('word 65508 =',struct.unpack_from('<I',d,65508-a)[0])
+        lo=min(lo,a);hi=max(hi,a+l)
+    print(sys.argv[1][-30:],n,'segments',lo,hi)

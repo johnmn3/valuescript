@@ -1,0 +1,4 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; export N; unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache /root/.cache || exit 9
+export VS_AOT_NO_COMPILE=1 VS_AOT_DIR=$N/w9/T2/src/engine/aot VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar; time $N/w9/T2/src/engine/aot/out/vs-aot --records $N/t6/list $N/t6/new; echo rc $?; grep -v "^objects " $N/t6/new | cmp - $N/t6/old && echo same
+sed "s/^core .*/&/;/clo-/d" $N/t6/list > $N/t6/list2; $N/w9/T2/src/engine/aot/out/vs-aot --records $N/t6/list2 $N/t6/new2; echo "a program without what the core holds: rc $?"'

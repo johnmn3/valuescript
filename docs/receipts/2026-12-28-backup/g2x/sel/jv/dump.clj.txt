@@ -1,0 +1,4 @@
+(require (quote clojure.walk))
+(alter-var-root #'served/write-index! (fn [f] (fn [& a] (when-not (.exists (java.io.File. "/dev/shm/g2x/me/sel/pr/in.edn")) (spit "/dev/shm/g2x/me/sel/pr/in.edn" (binding [*print-length* nil] (pr-str (let [[v rr sd root mk shas names shapes] a] {:mk (clojure.walk/postwalk (fn [x] (if (seq? x) (vec x) x)) mk) :shas (vec shas) :names (vec names) :shapes shapes}))))) (apply f a))))
+(require 'clojure.walk)
+(load-file "/dev/shm/g2x/me/sel/jv/six.clj")

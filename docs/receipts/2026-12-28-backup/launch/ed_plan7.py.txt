@@ -1,0 +1,283 @@
+p='all/repo/src/vs/main/plan.vs'; s=open(p,encoding='utf-8').read()
+def cut(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+a=s.index("(defn install-part\n")
+s=s[:a]+'''(defn install-part
+  "the install entries of a file that stands as its records: those of its closures that no part before it had (have: an
+   atom, their names), then its own. Made from its records once, and kept with what they were (its deps-part's digests)"
+  [rd rec logical have]
+  (let [own (unit-file rd logical ".own") cl (unit-file rd logical ".clos")
+        defs (defs-in (deps-part rd logical)) closures (mapv first (:clos (run-part rd logical)))
+        k (str "k " (ses/sha (str/join "\\n" (concat (map (fn [d] (str (:sha d) " " (:name d))) defs) closures))) "\\n")
+        kept (fs/read-text cl)]
+    (when-not (and kept (str/starts-with? kept k) (fs/file? own))
+      (let [b (records/unit-body rec (mapv :name defs) closures)]
+        (fs/unlink cl)
+        (when-not (and (put! own (:own b)) (put! cl (str k (str/join (map (fn [[c t]] (str "c " c " " (.-length t) "\\n" t)) (:clos b))) "r\\n")))
+          (throw (ex-info (str "cannot write " own) {})))))
+    (let [[clos _] (chunks (subs (fs/read-text cl) (.-length k)))]
+      (concat (keep (fn [[c t]] (when-not (contains? @have c) (swap! have conj c) t)) clos) [(fs/read-text own)]))))
+'''
+cut('''  what the records of the file''' if False else '''"what the records of the file logical come to (records/file-unit's unit), kept for later launches; its install entries
+   are of its records before, so they go. lim: the type table's limit"''','''"what the records of the file logical come to (records/file-unit's unit), kept for later launches; its install entries
+   are of its records before, so they go (stands?: they are the same records). lim: the type table's limit"''')
+cut('''  [rd rec logical unit at sha-of lim]
+  (fs/mkdirs (str rd "/units"))
+  (fs/unlink (unit-file rd logical ".own"))
+  (fs/unlink (unit-file rd logical ".clos"))
+''','''  [rd rec logical unit at sha-of lim stands?]
+  (fs/mkdirs (str rd "/units"))
+  (when-not stands?
+    (fs/unlink (unit-file rd logical ".own"))
+    (fs/unlink (unit-file rd logical ".clos")))
+''')
+open(p,'w',encoding='utf-8').write(s)
+
+p='all/repo/src/vs/main/run.vs'; s=open(p,encoding='utf-8').read()
+a=s.index("(defn- inc-bundle!\n"); z=s.index("(defn- type-bundle!\n",a)
+s=s[:a]+'''(defn- fresh-bundle!
+  "the bundle of a file's fresh fn definitions (names), deps first, with the closures they name that have (an atom) does
+   not hold, for the session image img -> its file under rd, or nil for none"
+  [rd lay rec img logical names have]
+  (when (seq names)
+    (let [at (second (records/named-records rec []))
+          all (records/with-closures (vec names) @have (memoize (fn [n] (if-let [[_ r] (at n)] (filterv at (records/leaf-clos r)) []))))
+          f (str rd "/bundle-fresh-" (.slice (ses/sha logical) 0 16) ".vsrb")]
+      (swap! have into all)
+      (with-out-str (records/bundle lay rec f f all {:templates (ses/builder-templates? img) :keep-drophc true}))
+      f)))
+
+'''+s[z:]
+a=s.index("(defn- inc-steps\n"); z=s.index('(defn- made-names',a)
+s=s[:a]+'''(defn- inc-steps
+  "a harvest over files ({:logical :nsf} …, the program last), of which those named in changed are loaded and any other
+   stands as its records -> {:steps (ses/run-requests) :types}. A file that stands is one bundle of its kept install entries
+   (plan/install-part); a changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
+   changed one are no part of the harvest. :types is the bundle that comes first: every file's part of the type table (a
+   summary never depends on which records a session installed), and which definitions of the files that stand are templates;
+   nil where no file stands, whose parts may not be kept (type-bundle! then)"
+  [rd lay rec img files changed fns]
+  (let [part (vec (reverse (drop-while (fn [f] (not (contains? changed (:logical f)))) (reverse files))))
+        stand (remove (fn [l] (contains? changed l)) (map :logical part))
+        have (atom #{})]
+    {:types (when (seq stand)
+              (records/install-bundle
+               (concat (when (ses/builder-types? img) (map (fn [f] (plan/types-part rd (:logical f))) files))
+                       (when (ses/builder-templates? img)
+                         [(records/template-entries (plan/templates (map (fn [f] (plan/deps-part rd (:logical f))) files)
+                                                                    (map (fn [l] (plan/deps-part rd l)) stand)))]))))
+     :steps (vec (mapcat (fn [i f]
+                           (let [l (:logical f)]
+                             (if (contains? changed l)
+                               (concat (when-let [b (fresh-bundle! rd lay rec img l (get fns l) have)] [[:inst b]]) [[:file l (:nsf f) l]])
+                               [[:body (str "unit-" i ".vsrb") (records/install-bundle (plan/install-part rd rec l have))]])))
+                         (range) part))}))
+
+'''+s[z:]
+cut('''  [ctx img key lay rec steps eve whole? {:keys [types stamp!]}]
+''','''  [ctx img key lay rec {:keys [steps types]} eve whole? stamp!]
+''')
+cut('''(inc-harvest! ctx img key lay rec
+                                  (inc-steps files loaded
+                                             (fn [l have] (stood-part rd rec l (get (:units h0) l) have))
+                                             (let [fns (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))]
+                                               (fn [l have] (fresh-bundle! rd lay rec img l (get fns l) have)))
+                                             (atom #{}))
+                                  eve (= loaded named) nil))''','''(do
+                      (when-not (= loaded named) (keep-units! p0 h0))
+                      (inc-harvest! ctx img key lay rec
+                                    (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0)))
+                                    eve (= loaded named) nil)))''')
+a=s.index("            clo-at (fn [] (second"); z=s.index("                             (plan/write! rd {:vars",a)
+s=s[:a]+'''            keep-units! (fn [p h]
+                          (let [at (second (records/named-records rec [])) lim (when (ses/builder-types? img) (ses/type-limit img))]
+                            (every? (fn [u] (plan/keep-unit! rd rec (:logical u) (get (:units h) (:logical u)) at (fn [n] (:record-sha (get (:infos p) n))) lim true)) units)))
+            keep-plan! (fn [p h]
+                         (let [none (none)]
+                           (when (and (not (:seat-failed ctx)) (keep-units! p h))
+'''+s[z:]
+cut('''                             (plan/write! rd {:vars (plan-vars ctx0)''','''                             (plan/write! rd {:vars (plan-vars ctx0)''')
+# helpers ahead of run-incremental
+cut('''(defn- run-incremental
+''','''(defn- run-tree
+  "the records tree of the program abs under the session image img -> {:key :rd :lay :rec :long-overflow}.
+   THE OVERFLOW MODE (build.vs ovf-words): a `--long-overflow throw` program's records live in a tree of their own (the
+   mode joins the key's hashed text; nothing for the default, so its key is what it was). A session serves an installed
+   record by its form's span, whatever mode compiled it, so the two modes' records must never share a tree; partition-set
+   also reads each record's own `overflow` line"
+  [ctx img abs]
+  (let [long-overflow (when (= "throw" (:long-overflow ctx)) "throw")
+        key (.slice (ses/sha (str img "\\n" (fs/stat-sig img) (if long-overflow "\\nlong-overflow throw" "")
+                                  ;; a record written before it said what its load was is no part of this tree
+                                  "\\nrecords 2")) 0 16)
+        rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))]
+    {:key key :rd rd :lay (str rd "/src") :rec (str rd "/records") :long-overflow long-overflow}))
+
+(defn- plan-vars "what a plan was decided under beside its files: the variables this front reads, the core's surface, a reported run's file" [ctx]
+  (ses/sha (str (str/join "\\n" (front-vars ctx)) "\\n" (:vsroot ctx) "\\n" (:pwd ctx) "\\n" (c/core-surface-key ctx) "\\n" (or (:report-of ctx) "-"))))
+
+(defn- run-inputs
+  "the files beside a program's sources that decide how it starts: itself, the working directory's deps.edn (it names roots:
+   compose.vs project-paths), the session image, the served stream's bundle, the front"
+  [ctx abs img eve]
+  (concat [abs img (fs/absolute (:pwd ctx) "deps.edn")] (when eve [eve]) (when-let [f (env ctx "VS_FRONT")] [(b/path ctx f)])))
+
+(defn- stream-bundle [ctx]
+  (let [u (env ctx "VS_EVE_STREAM_USE")] (when (and u (pos? (or (fs/size (str u "/eve.vsrb")) 0))) (str u "/eve.vsrb"))))
+
+(defn- start-list!
+  "the run list of a program's files (units: their {:clos :run}, in load order, its own the last), made ready (run-list!)"
+  [ctx rd rec core units]
+  (let [have (atom #{}) libs (records/run-order (butlast units) have) own (records/run-order [(last units)] have)]
+    (run-list! ctx rd core (when-let [u (env ctx "VS_EVE_STREAM_USE")] (str u "/run")) rec libs own)))
+
+(defn- mine
+  "the folders of the project itself: a library's file is under none of them (THE LIBRARY STORE, library_store.vs)" [ctx]
+  (vec (concat (when-let [d (env ctx "VS_SOURCE_DIR")] [(fs/strip-one-slash (b/path ctx d))]) (c/project-paths ctx))))
+
+(defn- none-of "the digests of the forms of the tree rd that make no code" [rd]
+  (set (keep (fn [l] (let [i (.indexOf l " ")] (when (pos? i) (subs l 0 i)))) (str/split-lines (or (fs/read-text (str rd "/empty")) "")))))
+
+(defn- give-store!
+  "the files us ({:logical :mark :text :forms}) given to the library store: the program has its own records, so a store that
+   cannot be written costs the next program a compile, not this one its start"
+  [ctx key rec empty us]
+  (try (libstore/give! (str (b/cache-home ctx) "/vs/library-records/" key) rec empty us)
+       (catch :default e (b/err! ctx (str "vs: the library store was not written: " (ex-message e) "\\n")))))
+
+(defn- planned-run
+  "THE INCREMENTAL RUN of a program whose plan stands (plan.vs) -> {:exit :out}, or nil: decide it as a first launch does.
+   Nothing whose inputs did not change is decided again, and no file's text or records are read but those of a file that
+   changed: its text is read, is of the facts the choice of the program's files read in it before (plan/facts) and gives
+   its names the same meaning (unit-marks), so the files, their order and the served stream stand; the definitions gone
+   from it, and those of any file built against them (plan/dependents), say which files the harvest loads (changed-files'
+   rule); every other file stands as its kept install entries. The harvest's records are then judged as they are written:
+   each form of a loaded file has one, and no file that was not loaded was built against a definition that came out other
+   than it was. Anything else — a folder that lists another name, a moved image, front or stream, a file of new facts, a
+   refused harvest — is nil"
+  [ctx0 file workers args capture]
+  (let [abs (fs/abs-file (:pwd ctx0) file) img0 (when (and (str/ends-with? abs ".vs") (not= "0" (env ctx0 "VS_RUN_SESSION"))) (b/session-image ctx0))
+        img (when img0 (b/path ctx0 img0))
+        {:keys [key rd lay rec]} (when (and img (fs/file? img) (fs/file? abs)) (run-tree ctx0 img abs))
+        pl (when (and rd (not (fs/file? (str rd "/session.unfit"))) (not (fs/file? (str rd "/harvest.unplaced")))) (plan/read-plan rd (plan-vars ctx0)))
+        core (when pl (b/run-core ctx0))]
+    (when core
+      (let [ctx (plan/context (b/table-ctx ctx0) pl)
+            sig-of (memoize (fn [p] (or (fs/stat-sig p) "-")))
+            dir-of (memoize dir-sig)
+            units (:units pl)
+            by-path (into {} (map (fn [u] [(fs/absolute (:pwd ctx0) (:path u)) u]) units))
+            moved (mapv second (remove (fn [[s f]] (= s (sig-of f))) (:files pl)))
+            own (:logical (peek units))
+            none (none-of rd)
+            ;; a file as this launch reads it, or as the plan did
+            read-unit (fn [u]
+                        (let [own? (= own (:logical u)) p (:path u)
+                              t (if own? (program-text ctx abs)
+                                    (str (if (:dial pl) (str "#vs/dialect \\"" (c/read-dialect ctx p) "\\"\\n") "") (or (c/read-source ctx p) "") "\\n"))]
+                          (when-not (= (:tsha u) (ses/sha t)) (assoc u :text t))))
+            old-text (fn [u] (some (fn [f] (let [t (fs/read-text f)] (when (and t (= (:tsha u) (ses/sha t))) t)))
+                                   [(str lay "/" (:logical u)) (str rd "/units/" (:logical u) ".src")]))]
+        (when (and (every? (fn [f] (and (contains? by-path f) (fs/file? f))) moved) (every? (fn [[s d]] (= s (dir-of d))) (:dirs pl)))
+          (let [edited (into {} (keep (fn [f] (when-let [u (read-unit (get by-path f))]
+                                                (let [fs (ses/split-forms (:text u)) nsf (ses/ns-form fs)]
+                                                  [(:logical u) (assoc u :forms fs :nsf (or nsf (when (= own (:logical u)) "(ns user)")) :digs (mapv ses/sha fs)
+                                                                       :nt (ses/sha (names-text fs)) :heads (heads-mark fs) :old (old-text u) :was u)])))
+                                      moved))
+                was (into {} (map (fn [u] [(:logical u) u]) units))
+                same? (fn [u]
+                        (let [w (get was (:logical u)) p (:path u) raw (str rd "/macros.tmp")]
+                          (and (:old u) (:nsf u) (= (:nt u) (:nt w))
+                               (or (= (:heads u) (:heads w)) (not-any? (fn [x] (some (fn [l] (= l (:logical u))) (:all x))) units))
+                               (let [f (plan/facts ctx p (:text u) (some? (:java pl)))] (and f (= f (plan/facts ctx p (:old u) (some? (:java pl))))))
+                               ;; a program that called no macro of its served stream, and calls one now, takes the stream another way
+                               (or (:session pl) (nil? (:use pl)) (not (b/calls-served-macro? (:use pl) (fs/absolute (:pwd ctx0) p)))))))]
+            (when (every? same? (vals edited))
+              (let [parts (if (seq edited) (mapv (fn [u] [(:logical u) (plan/deps-part rd (:logical u))]) units) [])
+                    part-of (into {} parts)
+                    gone (vec (mapcat (fn [[l u]] (let [now (set (:digs u))] (map :name (remove (fn [d] (contains? now (:dig d))) (plan/defs-in (get part-of l)))))) edited))
+                    against (if (seq gone) (plan/dependents parts gone true) {})
+                    stale (into (set gone) (keys against))
+                    new? (fn [[l u]] (let [had (into none (map :dig (plan/defs-in (get part-of l))))] (some (fn [d] (not (contains? had d))) (:digs u))))
+                    first-loaded (-> (set (vals against))
+                                     (into (map first (filter new? edited)))
+                                     (into (keep (fn [[l u]] (when (some (fn [d] (contains? stale (:name d))) (plan/defs-in (get part-of l))) l)) edited)))
+                    loaded (loop [us units out #{}]
+                             (if (empty? us) out
+                                 (let [u (first us) l (:logical u) quiet (if-let [e (get edited l)] (quiet? (:forms e) none) (:quiet u))]
+                                   (recur (rest us) (if (or (contains? first-loaded l) (and (seq out) quiet)) (conj out l) out)))))
+                    texts-mark (ses/sha (str/join "\\n" (map (fn [u] (if-let [e (get edited (:logical u))] (ses/sha (:text e)) (:tsha u))) units)))
+                    lim (when (ses/builder-types? img) (ses/type-limit img))
+                    stamped (atom nil)]
+                (when-not (and (seq loaded) (= texts-mark (fs/read-text (str rd "/partial"))))
+                  (doseq [[l u] edited]
+                    (fs/mkdirs (str rd "/units"))
+                    (fs/write-file (str rd "/units/" l ".src") (:old u))
+                    (fs/write-file (str lay "/" l) (:text u)))
+                  (let [files (mapv (fn [u] (let [l (:logical u)]
+                                              {:logical l :nsf (when (contains? loaded l)
+                                                                 (or (:nsf (get edited l)) (ses/ns-form (ses/split-forms (fs/read-text (str lay "/" l))))))})) units)
+                        fns (into {} (map (fn [l] [l (let [now (some-> (get edited l) :digs set)]
+                                                       (keep (fn [d] (when (and (= "f" (:kind d)) (not (contains? stale (:name d))) (or (nil? now) (contains? now (:dig d)))) (:name d)))
+                                                             (plan/defs-in (get part-of l))))]) loaded))
+                        ;; the names each loaded file has now; every definition built against a name that came, went or came
+                        ;; out other than it was is stamped again
+                        stamp! (fn [made]
+                                 (let [had (into {} (mapcat (fn [l] (map (fn [d] [(:name d) (:sha d)]) (plan/defs-in (get part-of l)))) loaded))
+                                       has (set (mapcat (fn [l] (get made l)) loaded))
+                                       came (remove (fn [n] (contains? had n)) has)
+                                       at (second (records/named-records rec []))
+                                       sha12 (fn [n] (when-let [[_ r] (at n)] (subs (records/record-digest (:raw r)) 0 12)))
+                                       other (vec (remove (fn [n] (= (get had n) (sha12 n))) (keys had)))
+                                       touched (plan/dependents parts (into other came) false)]
+                                   (reset! stamped {:made made :outside (remove (fn [[n l]] (contains? loaded l)) (plan/dependents parts other false))})
+                                   (records/stamp-some lay rec (vec (into has (filter (fn [n] (some? (at n))) (keys touched)))))))
+                        hv (if (empty? loaded) true
+                               (do (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str l "\\n")) (filter loaded (map :logical units)))))
+                                   (inc-harvest! ctx img key lay rec (inc-steps rd lay rec img files loaded fns) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
+                        _ (when (string? hv) (fs/rm-rf hv))
+                        _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
+                        none (none-of rd)
+                        text-of (fn [l] (or (:text (get edited l)) (fs/read-text (str lay "/" l))))
+                        names-of (fn [l] (if (contains? loaded l) (get-in @stamped [:made l]) (map :name (plan/defs-in (get part-of l)))))
+                        redone (when (and hv (empty? (:outside @stamped)) (not (fs/file? (str rd "/harvest.unplaced"))))
+                                 (into {} (map (fn [l] (let [[rs at] (records/named-records rec (names-of l))]
+                                                         [l [(records/file-unit rs (text-of l) none at) at]]))
+                                               (into loaded (keys edited)))))]
+                    (when (and redone (every? (fn [[_ [u _]]] (empty? (:missing u))) redone))
+                      (let [units (mapv (fn [u] (let [l (:logical u)]
+                                                  (if-let [e (get edited l)]
+                                                    (assoc u :heads (:heads e) :tsha (ses/sha (:text e)) :quiet (quiet? (:forms e) none))
+                                                    u))) units)
+                            shared (let [ds (when (seq loaded) (mine ctx))]
+                                     (filterv (fn [u] (and (contains? loaded (:logical u)) (not= own (:logical u)) (str/starts-with? (:path u) "/")
+                                                           (not-any? (fn [d] (fs/under? (:path u) d)) ds))) units))
+                            _ (doseq [[l [u at]] redone] (plan/keep-unit! rd rec l u at (fn [_] nil) lim (not (contains? loaded l))))
+                            run-units (mapv (fn [u] (or (first (get redone (:logical u))) (plan/run-part rd (:logical u)))) units)
+                            how (when (every? some? run-units) (start-list! ctx rd rec core run-units))]
+                        (when (seq shared)
+                          (give-store! ctx key rec none (map (fn [u] (let [t (text-of (:logical u))] (assoc u :text t :forms (ses/split-forms t)))) shared)))
+                        (when how
+                          (when (or (seq moved) (seq loaded))
+                            (plan/write! rd (assoc pl :units units :files (map (fn [[_ f]] [(sig-of f) f]) (:files pl)))))
+                          (fs/unlink (str rd "/partial"))
+                          (launch-put! (launch-file ctx0 abs workers) how (map second (:files pl)) (map second (:dirs pl)) sig-of dir-of)
+                          (run-exec ctx how workers args capture))))))))))))))
+
+(defn- run-incremental
+''')
+# the full way over the shared helpers
+cut('''        eve (let [u (env ctx "VS_EVE_STREAM_USE")] (when (and u (pos? (or (fs/size (str u "/eve.vsrb")) 0))) (str u "/eve.vsrb")))]''','''        eve (stream-bundle ctx)]''')
+cut('''            none (fn [] (set (keep (fn [l] (let [i (.indexOf l " ")] (when (pos? i) (subs l 0 i)))) (str/split-lines (or (fs/read-text (str rd "/empty")) "")))))
+''','''            none (fn [] (none-of rd))
+''')
+cut('''            mine (vec (concat (when-let [d (env ctx "VS_SOURCE_DIR")] [(fs/strip-one-slash (b/path ctx d))]) (c/project-paths ctx)))
+''','''            ds (mine ctx)
+''')
+cut('''(not-any? (fn [d] (fs/under? (:path l) d)) mine)''','''(not-any? (fn [d] (fs/under? (:path l) d)) ds)''')
+a=s.index("                     ;; the program has its own records: a store that cannot be written costs"); z=s.index("               rest1 (when h1",a)
+s=s[:a]+'''                     (give-store! ctx key rec (none) (filter (fn [l] (and (contains? loaded (:logical l)) (not (contains? gap (:logical l))))) shared))))
+'''+s[z:]
+cut("  (or (planned-run ctx file workers args capture)\n","  (or (planned-run ctx file workers args capture)\n")
+open(p,'w',encoding='utf-8').write(s)

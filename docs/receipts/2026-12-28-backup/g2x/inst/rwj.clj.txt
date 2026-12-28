@@ -1,0 +1,11 @@
+;; records/write over the same rows, on the JVM, three times
+(def I "/dev/shm/g2x/inst/rw/in")
+(def args (vec (remove (fn [l] (= l "")) (str/split-lines (slurp (str I "/args"))))))
+(defn cpu [] (quot (.getProcessCpuTime ^com.sun.management.OperatingSystemMXBean (java.lang.management.ManagementFactory/getOperatingSystemMXBean)) 1000000))
+(doseq [k [1 2 3]]
+  (let [o (str "/dev/shm/g2x/inst/rw/out/jvm/" k)]
+    (.mkdirs (java.io.File. (str o "/records")))
+    (let [a (System/currentTimeMillis) c (cpu)
+          rep (with-out-str (r/write (str I "/src") (str I "/work") (str I "/work/harvest.rows") (str o "/records") (conj args (str "--made=" o "/made")) nil))]
+      (println "records/write run" k (- (System/currentTimeMillis) a) "ms wall" (- (cpu) c) "ms cpu")
+      (spit (str o "/report") rep))))

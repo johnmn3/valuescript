@@ -1,0 +1,24 @@
+import hashlib
+def u(n):
+    o=b''
+    while True:
+        b=n&127; n>>=7
+        if n: o+=bytes([b|128])
+        else: return o+bytes([b])
+nm=lambda s:(lambda b:u(len(b))+b)(s.encode() if isinstance(s,str) else s)
+vec=lambda xs:u(len(xs))+b''.join(xs)
+sec=lambda i,c:bytes([i])+u(len(c))+c
+ty=[(4,1),(2,1),(0,1)]
+g=bytes([0x20,0,0x20,1])
+fs=[(1,g+b'\x6c\x0b'),(1,g+b'\x6a\x0b'),(1,g+b'\x6b\x0b'),(1,g+b'\x6e\x0b'),(1,g+b'\x70\x0b'),
+ (1,bytes([0x20,0,0x20,1,0x36,0,0,0x20,0,0x28,0,0,0x0b])),
+ (2,b'\x01'*200+bytes([0x41,7,0x0b])),
+ (2,bytes([0x41,1,0x41,0,0x41,1,0x41,8,0x10,0,0x1a,0x41,8,0x28,0,0,0x0b]))]
+ex=['mul','add','sub','divu','remu','put','héllo-💥','write']
+m=b'\0asm\1\0\0\0'+sec(1,vec([b'\x60'+bytes([a])+b'\x7f'*a+bytes([r])+b'\x7f'*r for a,r in ty]))
+m+=sec(2,vec([nm('wasi_snapshot_preview1')+nm('fd_write')+b'\0\0']))+sec(3,vec([u(t) for t,_ in fs]))+sec(5,vec([b'\0\1']))
+m+=sec(7,vec([nm('memory')+b'\2\0']+[nm(n)+b'\0'+u(i+1) for i,n in enumerate(ex)]))
+m+=sec(10,vec([(lambda b:u(len(b))+b)(b'\0'+c) for _,c in fs]))
+d=bytes([0x7f,0x80,0xff])+'é💥'.encode()
+m+=sec(11,vec([b'\0\x41\0\x0b'+nm(bytes([16,0,0,0,len(d),0,0,0])),b'\0\x41\x10\x0b'+nm(d)]))
+open('m.wasm','wb').write(m); print(len(m),hashlib.sha256(m).hexdigest(),len(d))

@@ -1,0 +1,16 @@
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -98048,10 +98048,9 @@
+            (wasm/set! x (tup_items x))
+            (wasm/when (recp x) (wasm/set! x (rec_mat x))))
+          (wasm/when (wasm/zero? (k7_collrootp x))
+-           ;; THE SEQ AS A KEY: a builder, a delayed seq or a cell, by the first word (a text pays one load), or no such key
+-           (wasm/set! b (wasm/i32-load x))
+-           (wasm/when (wasm/zero? (wasm/bit-or (wasm/= b 1111704385) (wasm/bit-or (wasm/= b 1364417100) (wasm/= b 1397641027))))
+-             (wasm/return (dskey k)))
++           ;; THE SEQ AS A KEY: a builder's first word, a delayed seq's and a cell's are the ends and the inside of this range, a
++           ;; text's and a keyword's are not in it: they pay one load and one compare
++           (wasm/when (wasm/>u (wasm/- (wasm/i32-load x) 1111704385) 285936642) (wasm/return (dskey k)))
+            (wasm/when (wasm/zero? (seqkeyp x)) (wasm/return (dskey k)))
+            (wasm/set! x (seqkey_v x)))
+          (wasm/when (nstoredp x) (wasm/set! x (kcanon_key x)))   ;; it may run a program's code (a record's map) or take runs of its own: before this one's

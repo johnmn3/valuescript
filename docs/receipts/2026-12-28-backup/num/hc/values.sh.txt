@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num
+for t in fn_values shim_numbers; do bash $N/tr/one140.sh def $N/tr/default_core_${t}_test.vs; done

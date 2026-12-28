@@ -1,0 +1,31 @@
+# busy2.sh <x>: which form of <x>-vs' facts leaves the walks off: a ->> probe before every top-level form of every facts file
+cd /dev/shm/rx; rm -rf bz-vs bz-vs.*; cp -rl $1-vs bz-vs; python3 -I - $1 <<'P'
+import re,glob,os,sys
+n=0
+t=open('/dev/shm/rx/%s-vs.in'%sys.argv[1],'rb').read(); order=re.findall(rb'load \d+ \d+\n(facts-\d+v?\.src)',t); L=[]
+for f in order:
+    p='/dev/shm/rx/bz-vs/'+f.decode(); b=open(p,'rb').read(); i=b.index(b'infinite?]]))') if b'infinite?]]))' in b else 0
+    h,r=b[:i],b[i:]; out=[]; 
+    for part in re.split(rb'(?m)^(?=\((?:def|declare|ext))',r):
+        if out: n+=1; L.append((n,f,part[:60])); out.append(b'(defn zqprobe%d [x] (->> x (map inc) (filter odd?)))\n'%n)
+        out.append(part)
+    n+=1; L.append((n,f,b'END')); out.append(b'\n(defn zqprobe%d [x] (->> x (map inc) (filter odd?)))\n'%n)
+    os.unlink(p); open(p,'wb').write(h+b''.join(out))
+open('/dev/shm/rx/bz.list','wb').write(b'\n'.join(b'%d %s %s'%(a,b,c.replace(b'\n',b' ')) for a,b,c in L))
+# the loaded file is not needed
+P
+cp $1-vs.in bz-vs.in; flock /home/user/k6logs/heavy.lock bash /tmp/claude-0/s/034846819771/scratchpad/la/s3/rx6.sh bz=$1 | grep -v ' D ' | tail -3
+python3 -I - <<'P'
+import re
+o=open('/dev/shm/rx/bz-vs.out','rb').read().split(b'\n'); V={}; Y={}
+for l in o:
+    w=l.split(b' ')
+    if w[0]==b'V' and b'zqprobe' in l: V[int(re.search(rb'zqprobe(\d+)',l)[1])]=w[4]
+    if w[0]==b'Y': Y.setdefault(w[1],[]).append(w[-1])
+L=dict((int(l.split(b' ')[0]),l) for l in open('/dev/shm/rx/bz.list','rb').read().split(b'\n'))
+st=None
+for n in sorted(L):
+    d=Y.get(V.get(n),[]); s='auto' if any(b'auto-thread' in x for x in d) else 'off' if d else 'none'
+    if s!=st: print(n,s,'| before:',L.get(n-1,b'')[:120].decode('latin1'),'| at:',L[n][:110].decode('latin1')); st=s
+P
+rm -rf /dev/shm/rx/bz-vs /dev/shm/rx/bz-vs.*

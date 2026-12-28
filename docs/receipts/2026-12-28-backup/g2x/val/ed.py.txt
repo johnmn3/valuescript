@@ -1,0 +1,120 @@
+p='b/src/vs/kernel/wasm/program_runtime.vs'; s=open(p).read()
+def r(o,n):
+    global s
+    assert s.count(o)==1,(s.count(o),o[:80]); s=s.replace(o,n)
+# 1 the var's own fn value
+r('''           (wasm/set! f (fnval s))
+           (wasm/drop (kernel/tally_hold f))''','''           (wasm/set! f (wasm/if (wasm/if (img_fnp s) 1 (unboundp s)) (ld_byname s) (fnval s)))   ;; a loaded reader's var: a value it can call
+           (wasm/drop (kernel/tally_hold f))''')
+r('''         (wasm/when (closures/clo-is c)
+           (wasm/when (wasm/zero? (wasm/i32-load c :offset 16))
+             (wasm/set! up (leafeq (wasm/i32-load c :offset 20) (wasm/i32-load v :offset 24)))))
+''','''         (wasm/when c (wasm/set! up (bynamep c (wasm/i32-load v :offset 24))))
+''')
+# 2 a var that holds its own by-name value is no redefinition
+r('''           (wasm/set! v (vars/vr-var-word (wasm/i32-load e :offset 8)))
+           (wasm/when (closures/clo-is v) (wasm/return v))
+''','''           (wasm/set! v (vars/vr-var-word (wasm/i32-load e :offset 8)))
+           (wasm/when (bynamep v name) (wasm/return 0))   ;; what with-redefs puts back: the image's own function
+           (wasm/when (closures/clo-is v) (wasm/return v))
+''')
+r('''         (rsc_fill name 0)
+         (wasm/when (closures/clo-is v) (wasm/return v))
+''','''         (rsc_fill name 0)
+         (wasm/when (bynamep v name) (wasm/return 0))
+         (wasm/when (closures/clo-is v) (wasm/return v))
+''')
+# 3 ld_value
+r('''         (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
+         (wasm/set! e (wasm/+ (tmemo 3 16384)''','''         (wasm/when (wasm/zero? (img_fnp name))
+           (wasm/when (wasm/zero? (unboundp name)) (wasm/return (f1024 name))))
+         (ld_byname name)))
+     ;; that value, for a name the caller has decided is read so ($ld_value; a var's own fn value, $var_fn)
+     (wasm/defn- ld_byname [name]
+       (wasm/let [e 0 c 0]
+         (wasm/set! e (wasm/+ (tmemo 3 16384)''')
+r('(wasm/let [v 0 i 1 l 0 b 0 e 0 c 0]\n         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return (f1024 name)))','(wasm/let [v 0 i 1 l 0 b 0]\n         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return (f1024 name)))')
+# 4 the helpers
+a='     ;; THE SITE OF NO VAR. Most `:redef` sites'
+r(a,'''     ;; A NAME'S OWN BY-NAME VALUE: is fn value v the closure that calls name by its name — $fnval's clo0(name) or
+     ;; $ld_byname's clo1(name, name)? A row's closure (cid below 65536) and another name's are not. A Var holds one after
+     ;; `with-redefs` puts back the root it read, or `(alter-var-root #'f identity)`: that is the image's function again,
+     ;; so $redef_var answers 0 for it and the call takes the by-name route, instead of the value whose call asks
+     ;; $redef_var once more. MEASURED before (2026-12-27, dev image 32cd4035276eca52, a loaded record): after
+     ;; `(with-redefs [clojure.set/union (fn [& _] :un)] …)` every call of clojure.set/union threw its name, and
+     ;; `(#'clojure.set/union #{1} #{2})` and `(apply #'clojure.set/union …)` threw it with no redefinition at all
+     (wasm/defn- bynamep [v name]
+       (wasm/let [c 0]
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return 0))
+         (wasm/set! c (wasm/i32-load v :offset 20))
+         (wasm/when (wasm/<u c 65536) (wasm/return 0))
+         (wasm/when (wasm/i32-load v :offset 16)
+           (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load v :offset 16) 1) (wasm/not= (wasm/i32-load v :offset 24) c))
+             (wasm/return 0)))
+         (leafeq c name)))
+     ;; A DECLARED NAME WITH NO ROOT, asked by a loaded record: name is qualified by a namespace this run has made, not a
+     ;; language one ("vs.", "clojure."), the image has no function of it and the registry no value. THE LINK reads the
+     ;; same from the program's defs ($lk_progdef) and writes $unbound_throw at the site; a loaded record's call learns it
+     ;; at the call. 0 where no image table is ($ffi_tab: a linked program)
+     (wasm/defn- unboundp [name]
+       (wasm/let [i 1 l 0 b 0 t 0 r 0]
+         (wasm/when (wasm/zero? (ffi_tab)) (wasm/return 0))
+         (wasm/when (wasm/<=u name 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return 0))
+         (wasm/set! l (kernel/string_length name))
+         (wasm/when (wasm/<u l 3) (wasm/return 0))
+         (wasm/set! b (kernel/string_bytes_off name))
+         (wasm/block qd
+           (wasm/loop ql
+             (wasm/when (wasm/>=u i (wasm/- l 1)) (wasm/return 0))   ;; bare, or nothing after the slash
+             (wasm/br-if qd (wasm/= (wasm/i32-load8-u (wasm/+ b i)) 47))   ;; '/'
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br ql)))
+         (wasm/when (wasm/= (wasm/bit-and (wasm/i32-load b) 16777215) 3044214) (wasm/return 0))   ;; "vs."
+         (wasm/when (wasm/>u i 8)
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load b) 1785687139) (wasm/= (wasm/i32-load b :offset 4) 778400373))   ;; "cloj" "ure."
+             (wasm/return 0)))
+         (wasm/when (img_fnp name) (wasm/return 0))
+         (wasm/when (var_lookup name) (wasm/return 0))
+         (wasm/set! t (alloc_sized (wasm/+ i 2)))   ;; the namespace, as rt-ns-find looks it up: "#n" + its name
+         (wasm/i32-store16 t 28195)
+         (wasm/memory-copy (wasm/+ t 2) b i)
+         (wasm/set! r (kw_find t (wasm/+ i 2)))
+         (free_sized t (wasm/+ i 2))
+         (wasm/not= r 0)))
+     ;; THE MEMBER's last question before the pair's own names (boot.vs $lk_dredef): such a name's call is Clojure's error,
+     ;; which a catch receives ($unbound_throw), as in a linked program; any other name answers 0 and goes on.
+     ;; MEASURED before (2026-12-27, the same image): `(declare f) (try (f 1) (catch Throwable e …))` was not caught
+     (wasm/defn fn_unbound {:export "leg:fn-unbound"} [name]
+       (wasm/when (unboundp name) (wasm/drop (unbound_throw name)))
+       0)
+'''+a)
+open(p,'w').write(s)
+p='b/src/vs/kernel/wasm/boot.vs'; s=open(p).read()
+r('''               (wasm/set! r (wasm/+ r 1))
+               (wasm/br al2)))
+           (wasm/i32-store8 d 11)   ;; end (block)
+''','''               (wasm/set! r (wasm/+ r 1))
+               (wasm/br al2)))
+           ;; a name nothing above took: a declared name with no root is Clojure's catchable error (program_runtime.vs
+           ;; $fn_unbound), not the dispatcher's thrown name: `local.get n · call fn-unbound · drop`
+           (wasm/when (wasm/>= ub 0)
+             (wasm/i32-store8 d 32)
+             (wasm/set! d (put_u (wasm/+ d 1) n))
+             (wasm/i32-store8 d 16)
+             (wasm/set! d (put_u (wasm/+ d 1) ub))
+             (wasm/i32-store8 d 26)
+             (wasm/set! d (wasm/+ d 1)))
+           (wasm/i32-store8 d 11)   ;; end (block)
+''')
+r('''           (wasm/i32-store8 k 105 :offset 4)   ;; "i"
+           (wasm/set! ff (lk_legfi L k 5)))
+''','''           (wasm/i32-store8 k 105 :offset 4)   ;; "i"
+           (wasm/set! ff (lk_legfi L k 5))
+           (wasm/i64-store k (wasm/i64-const "0x756f626e752d6e66"))   ;; "fn-unbou"
+           (wasm/i32-store16 k 25710 :offset 8)   ;; "nd"
+           (wasm/set! ub (lk_legfi L k 10)))
+''')
+r('ab 0 a2 -1 an -1 au -1 av -1 ap2 0 s2 0 s6 0]\n         (wasm/when (wasm/>u n 8) (wasm/return -1))','ab 0 a2 -1 an -1 au -1 av -1 ap2 0 s2 0 s6 0 ub -1]\n         (wasm/when (wasm/>u n 8) (wasm/return -1))')
+r('(wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/+ 380 (wasm/* n 22))','(wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/+ 396 (wasm/* n 22))')
+open(p,'w').write(s)

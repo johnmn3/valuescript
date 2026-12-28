@@ -1,0 +1,4 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str] '[vs.toolchain.records :as r] '[vs.main.plan :as plan])
+(def R "/dev/shm/rx/rd/")
+(println (keys (ns-interns 'vs.main.plan)))

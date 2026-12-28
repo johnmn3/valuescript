@@ -1,0 +1,64 @@
+p='src/vs/toolchain/session.vs'; s=open(p,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:120]); s=s.replace(a,b)
+r('''(defn- ascii-lstrip ''','''(defn run-requests
+  "{:stream :mapping :reqs :insts} of a program's harvest (vs.main.run): steps in load order, [:inst bundle-file] or
+   [:file base ns-form logical], each file an `eval` of its ns form and a `load`; then `emit` and `dump`. :insts the
+   requests that install past the first load (records write's `--inst=`)"
+  [steps]
+  (loop [ss steps rid 1 out [] mapping [] reqs [] insts []]
+    (if (empty? ss)
+      {:stream (b/join-bytes (conj out (request "emit" rid "") (request "dump" (inc rid) ""))) :mapping mapping
+       :reqs (conj reqs ["emit" rid] ["dump" (inc rid)]) :insts insts}
+      (let [[op base ns logical] (first ss)]
+        (if (= op :inst)
+          (recur (rest ss) (inc rid) (conj out (request "inst" rid base)) mapping (conj reqs ["inst" rid]) (if (seq mapping) (conj insts rid) insts))
+          (recur (rest ss) (+ rid 2) (conj out (request "eval" rid ns) (request "load" (inc rid) base))
+                 (conj mapping (str (inc rid) "=" logical ":" base)) (conj reqs ["eval" rid] ["load" (inc rid)]) insts))))))
+
+(defn- ascii-lstrip ''')
+open(p,'w',encoding='utf8').write(s)
+
+p='src/vs/toolchain/records.vs'; s=open(p,encoding='utf8').read()
+r('''its forms' order -> {:lines [line …] :missing [[source form-index] …]}. A form's''','''its forms' order -> {:lines [line …] :names {source [name …]} :missing [[source form-index] …]}, :names in the lines'
+   order. A form's''')
+a=s.index('         (loop [i 0 seen {} ls [] missing (:missing out)]'); z=s.index("     {:lines [] :missing []} files)))",a)
+s=s[:a]+'''         (loop [i 0 seen {} own [] missing (:missing out)]
+           (if (= i (count digs))
+             (let [ls (map (fn [[rel r]] [(:name r) (run-lines rel r)]) own)]
+               {:lines (into (:lines out) (late-first (mapcat second ls)))
+                :names (assoc (:names out) src (vec (late-first (map (fn [[n l]] [(boolean (first (first l))) n]) ls))))
+                :missing missing})
+             (let [d (nth digs i) k (get seen d 0) g (get (get groups d) k)]
+               (recur (inc i) (assoc seen d (inc k))
+                      (into own (b/sort-by-index (fn [[_ x] [_ y]] (< (or (:order x) 0) (or (:order y) 0))) (vec g)))
+                      (if (or (seq g) (contains? empty d)) missing (conj missing [src i]))))))))
+     {:lines [] :names {} :missing []} files)))'''+s[z+len("     {:lines [] :missing []} files)))"):]
+r('''   own list's lines, matched by content, one for one): the paths made whole and the statements numbered -> text"''','''   own list's lines, matched by content, one for one): the paths made whole and the statements numbered -> text, or nil
+   when the core holds a definition the parts do not (a program of another core)"''')
+r('''      (if (empty? ps)
+        (b/join-bytes (mapcat (fn [l] [l "\\n"]) out))''','''      (if (empty? ps)
+        (when (every? (fn [[_ n]] (= n 0)) have) (b/join-bytes (mapcat (fn [l] [l "\\n"]) out)))''')
+open(p,'w',encoding='utf8').write(s)
+
+p='src/vs/main/build.vs'; s=open(p,encoding='utf8').read()
+r('''(defn session-image-link!
+''','''(defn run-core
+  "THE READY-MADE CORE a program is started on from its records (vs.main.run): {:wasm its module, :lines its run list's
+   (vs.toolchain.records run-lines)} — VS_RUN_CORE's module; else the one landed beside the pair,
+   <pair dir>/valuescript-run.wasm, when its .key names this pair and records tree, as the dev image's does; else this
+   box's, <cache>/vs-hosts/run-core/<that key>/core.wasm. Its list stands beside it under .run. nil when there is none"
+  [ctx]
+  (let [k (str (.slice (file-sha ctx (artifact ctx)) 0 16) "-" (or (records-tree-id ctx) "norev"))
+        beside (fn [m x] (path ctx (str (.slice m 0 (- (.-length m) 5)) x)))
+        landed (str (fs/dirname (artifact ctx)) "/valuescript-run.wasm")
+        m (or (env ctx "VS_RUN_CORE")
+              (when (= k (str/trim (or (fs/read-text (beside landed ".key")) ""))) landed)
+              (str (cache-home ctx) "/vs-hosts/run-core/" k "/core.wasm"))
+        t (when (fs/file? (path ctx m)) (fs/read-text (beside m ".run")))]
+    (when t {:wasm (path ctx m) :lines (vec (remove (fn [l] (= l "")) (lines-of t)))})))
+
+(defn session-image-link!
+''')
+open(p,'w',encoding='utf8').write(s)

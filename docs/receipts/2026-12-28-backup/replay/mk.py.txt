@@ -1,0 +1,8 @@
+import sys
+# mk.py <out in> <name:ns-meta:body>... : inst, then for each an eval of its ns form and a load of its file
+out=sys.argv[1]; b=b'inst 1 8\neve.vsrb'; n=2
+for a in sys.argv[2:]:
+    nm,meta,body=a.split('|'); ns='(ns %s %s (:require [vs.interop :as i]))'%(nm,meta); t=ns+'\n'+body+'\n'
+    open('/dev/shm/rx/rep/x-t/%s.vs'%nm,'w').write(t); f=nm+'.vs'
+    b+=b'eval %d %d\n%s'%(n,len(ns),ns.encode())+b'load %d %d\n%s'%(n+1,len(f),f.encode()); n+=2
+open(out,'wb').write(b)

@@ -1,0 +1,51 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10/src/vs/toolchain/records.vs'
+s=open(p,encoding='latin1').read()
+def x(a,b,n=1):
+    a=a.encode('utf-8').decode('latin1'); b=b.encode('utf-8').decode('latin1')
+    global s; assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
+# 1 the record's text before anything of the directory is touched; :text asks for it alone
+x('''(defn- write-unit
+  "records.py write_unit -> [name changed?]"
+  [ctx root u recs clos sdir srcbytes]''','''(defn- write-unit
+  "records.py write_unit -> [name changed?]; with (:text ctx) nothing is written: the record's text"
+  [ctx root u recs clos sdir srcbytes]''')
+x('''        role-set (set (map :role mods))]
+    ((:touch ctx) d)''','''        role-set (set (map :role mods))
+        rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) [(or (:typed m0) []) (or (:cost m0) [])] (:type m0)
+                        (:overflow ctx) (when (:load ctx) (or (:load m0) 0)) (:of m0))]
+   (if (:text ctx)
+    rt
+    (do
+    ((:touch ctx) d)''')
+x('''          _ (pm :w-dir)
+          rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0) [(or (:typed m0) []) (or (:cost m0) [])] (:type m0)
+                          (:overflow ctx) (when (:load ctx) (or (:load m0) 0)) (:of m0))
+          _ (pm :w-record-text)
+''','''          _ (pm :w-dir)
+''')
+i=s.index('(defn- write-unit'); j=s.index('\n(def',i+10); f=s[i:j]
+k=len(f.rstrip()); 
+# the function's own last paren: two more before trailing comments, if any
+import re
+body=f.rstrip(); lines=body.split('\n'); q=len(lines)-1
+while lines[q].strip()=='' or lines[q].lstrip().startswith(';'): q-=1
+lines[q]=lines[q]+'))'
+s=s[:i]+'\n'.join(lines)+f[k:]+s[j:]
+# 2 what a closure's record says of its code
+x('''(defn- closure-files
+''','''(defn- code-of
+  "a closure's record without the lines that say which file it is of, and by whom it was written: its code and what it asks for"
+  [raw]
+  (filterv (fn [l] (not (or (= l "") (some (fn [w] (starts? l w)) ["source " "order " "of " "minter "])))) (lines raw)))
+
+(defn- closure-files
+''')
+x('''                            (if (or (nil? h) (nil? (first h)) (= (first h) src) (:held @u))''','''                            ;; a closure's name is its code's: of several files that have it the record says one (stands-first?, below)
+                            (if (or (nil? h) (nil? (first h)) (= (first h) src) (:held @u) (and load? (clo? nm)))''')
+x('''                         (cond (or (nil? was) (= was src)) false
+''','''                         (cond (or (nil? was) (= was src)) false
+                               ;; two files, one name: one code. Another is no record of either
+                               (and (nil? (get reqof was)) (not= (code-of raw) (code-of (write-unit (assoc ctx :text true) root u recs clos sdir srcbytes))))
+                               (do (println (cat* "RECORDS-REFUSED " (py-text (:name m)) ": built in " (py-text src) "'s request, its record of " (py-text was) " is of other code — not written")) true)
+''')
+open(p,'w',encoding='latin1').write(s)

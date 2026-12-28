@@ -1,0 +1,17 @@
+import sys,os,re,glob,collections,difflib
+S='/tmp/claude-0/s/034846819771/scratchpad'; R=glob.glob(S+'/bench/runs/after-3/kept/run-records/*/*/')[0]+'records/'; O='/dev/shm/rx/rep/w-%s/'%sys.argv[1]
+c=collections.Counter(); ex={}
+rd=lambda p: open(p,'rb').read().decode('latin1') if os.path.isfile(p) else ''
+for p in open(O+'differ').read().split('\n'):
+    if not p: continue
+    a=rd(R+p+'/record').split('\n'); b=rd(O+'records/'+p+'/record').split('\n')
+    k=[]
+    for l in difflib.unified_diff(a,b,n=0,lineterm=''):
+        if l[:3] in('---','+++') or l[:2]=='@@': continue
+        w=l[1:].split(' '); k.append(l[0]+w[0])
+    fs=sorted({('m' if f.endswith('.wasm') else f) for f in set(os.listdir(R+p))|set(os.listdir(O+'records/'+p)) if rd(R+p+'/'+f)!=rd(O+'records/'+p+'/'+f)})
+    key=(tuple(sorted(set(k))),tuple(fs)); c[key]+=1; ex.setdefault(key,[]).append(p)
+for k,n in c.most_common(12):
+    print(n,k,ex[k][:4]); p=ex[k][0]
+    a=rd(R+p+'/record').split('\n'); b=rd(O+'records/'+p+'/record').split('\n')
+    for l in list(difflib.unified_diff(a,b,n=0,lineterm=''))[2:10]: print('     ',l[:230])

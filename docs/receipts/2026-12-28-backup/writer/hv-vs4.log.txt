@@ -1,0 +1,14 @@
+RUN-TRIP form 1 throw #error {  :cause "records: no /p.rec"  :data {:records/exit 1}  :via  [{:type clojure.lang.ExceptionInfo    :message "records: no /p.rec"    :data {:recor
+RUN-TRIP form 1 throw #error {  :cause "records: no /p.rec"  :data {:records/exit 1}  :via  [{:type clojure.lang.ExceptionInfo    :message "records: no /p.rec"    :data {:recor
+writer process made ready 418728 ms, its start 4214 ms
+label vs4, VS's own writer, start: 6:04:36 AM ET, load 0.64 1.45 1.53 , free 7487 MB, disk  1518 MB
+read in 740 ms; cut decided in 1895 ms: [49 33 31] 3
+as the JVM's: true
+ERR vs: a session of 108 files gave no records, they are compiled again: threw: Wrong number of args (1) passed to a fn
+
+cut-harvest! left 108 [lib%home%user%um-deps%roots%instaparse-1.4.8%instaparse%print.clj lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%after-3%um%src%usermanager%main.clj lib%home%user%um-deps%roots%next.jdbc-1.3.1118%next%jdbc.clj lib%home%user%um-deps%roots%selmer-1.13.5%selmer%validator.clj lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%after-3%home%.cache%vs%seat%84fdd0c853ffe4d3%seat.vs-src%org%apache%commons%codec%binary%Base32.vs] 58780 ms
+  1028 sessions' input written
+  57382 session of 49 files
+whole program 426220 ms
+least free 3923 MB
+end: 6:11:43 AM ET, load 3.35 2.08 1.70 , free 5995 MB, disk  1501 MB

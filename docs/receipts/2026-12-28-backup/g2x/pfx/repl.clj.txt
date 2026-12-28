@@ -1,0 +1,13 @@
+;; vs.repl.session lib-specs (its text) over spec-parts, against Clojure's load-libs
+(def D "/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/")
+(def got (atom []))
+(defn load-lib [prefix lib & opts] (swap! got conj [(if prefix (str prefix "." lib) (str lib)) (dissoc (apply hash-map opts) :require)]))
+(defn throw-if [p fmt & args] (when p (throw (Exception. (apply format fmt args)))))
+(defn form-of [file head] (let [s (slurp file) i (.indexOf s ^String head)] (when-not (neg? i) (eval (read (java.io.PushbackReader. (java.io.StringReader. (subs s i))))))))
+(doseq [n ["libspec?" "prependss" "load-libs"]] (form-of "/home/user/um-deps/roots/clojure-1.12.5/clojure/core.clj" (str "(defn- " n)))
+(def S (str D (System/getenv "TT") "/src/vs/repl/session.vs"))
+(when-not (form-of S "(defn- lib-specs") (defn lib-specs [s] [s]))
+(form-of S "(defn- spec-parts")
+(doseq [x '[p p.q [p] [p :as x] [p a] [p [a :as x]] (p a [b :as x :refer [f g]]) [p [a :only (f)] b [c :refer :all]] [ring.middleware params flash]]]
+  (reset! got []) (load-libs :require x)
+  (let [v (mapv (fn [[n o]] [n (dissoc o nil)]) (map spec-parts (lib-specs x))) c (mapv (fn [[n o]] [n (dissoc o nil)]) @got)] (println (if (= v c) "agrees" "NOT") x v (if (= v c) "" c))))

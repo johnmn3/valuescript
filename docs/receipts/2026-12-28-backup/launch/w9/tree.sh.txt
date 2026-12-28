@@ -1,0 +1,8 @@
+# the engine's sources with this lane's edits over them: $W/T/src/engine
+source /home/user/k6logs/env; W=/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9; V=/home/user/valuescript/src/engine; T=$W/T/src/engine
+mkdir -p $T/aot/out $T/emit-c/spike/modc
+cp -u $V/aot/*.c $V/aot/*.h $T/aot/ 2>/dev/null; cp -u $V/emit-c/spike/modc/*.java $T/emit-c/spike/modc/; cp -ru $V/endive-patches $T/
+cp -u $V/pins.sha256 $T/; cp $W/b/src/engine/aot/*.c $T/aot/; cp $W/b/src/engine/emit-c/spike/modc/*.java $T/emit-c/spike/modc/
+cd $T/aot && cc -O2 -Wall -Wno-format-truncation "-DVS_AOT_DIR=\"$T/aot\"" -o out/vs-aot vs-aot.c -lpthread -lm
+J=$(dirname $(dirname $(readlink -f $(which javac)))); cp -u $N/th/emb/vs-interp-adapters.h $T/aot/ 2>/dev/null || cp -u /tmp/claude-0/s/034846819771/scratchpad/la/s3/th/emb/vs-interp-adapters.h $T/aot/
+cc $DBG -O2 -rdynamic -Wall -Wno-unused-function -Wno-unused-variable -Wno-format-truncation -Wno-discarded-qualifiers -I. -I$J/include -I$J/include/linux "-DVSEN_AOT_DIR=\"$T/aot\"" -o out/vs-embed-native vs-embed-native.c -ldl -lpthread -lm -lsqlite3

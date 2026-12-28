@@ -1,0 +1,94 @@
+def ed(p,rs):
+    t=open(p,encoding='utf8').read()
+    for a,b in rs:
+        assert t.count(a)==1,(p,t.count(a),a[:80]); t=t.replace(a,b)
+    open(p,'w',encoding='utf8').write(t)
+K='src/vs/kernel/wasm/'
+ed(K+'program_runtime.vs',[
+('''     (wasm/defn- lf_name [f]
+       (wasm/let [b 0 i 0 nib 0]
+         (wasm/set! b (alloc_sized 24))
+         (wasm/i32-store b 1852206081)   ;; 01 'l' 'f' 'n'
+''','''     ;; THE FORM IN A PRIVATE NAME. A node's address tells the names of one compile apart, and no more: a program run from its
+     ;; records holds definitions of several sessions, whose addresses repeat, and two private names that are one name are one
+     ;; function. So THE SESSION gives each form's digest before its stages (boot.vs ses_unit: $formtext), and a private name
+     ;; carries it. MEASURED before (2026-12-27, test/hosts/library-records letfn.clj): two files, each with a letfn, the second
+     ;; edited after the first launch: the first file's function answered the second's body
+     (wasm/defn- form_digest []
+       (wasm/let [v 0]
+         (wasm/set! v (vars/vr-find-str (lx_intern 979658241 0 4)))   ;; 01 'f' 'd' ':'
+         (wasm/if v (runtime/runtime_unbox_i32 v) 0)))
+     ;; $formtext [ns src from to]: the form now compiled is the text src[from, to) read in namespace ns; from = to: a form with
+     ;; no text of its own (a macro's, a do's), one more of the last text's
+     (wasm/defn formtext {:return :none} [ns src from to]
+       (wasm/let [h 0 i 0 n 0]
+         (wasm/if (wasm/= from to)
+           (wasm/set! h (wasm/* (wasm/bit-xor (form_digest) 1) 16777619))
+           (wasm/do
+             (wasm/set! h -2128831035)
+             (wasm/when (kernel/string_is_string ns)
+               (wasm/set! n (wasm/i32-load ns :offset 16))
+               (wasm/block nd
+                 (wasm/loop nl
+                   (wasm/br-if nd (wasm/>=u i n))
+                   (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ ns i) :offset 24)) 16777619))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br nl))))
+             (wasm/set! h (wasm/* h 16777619))
+             (wasm/set! i from)
+             (wasm/block d
+               (wasm/loop l
+                 (wasm/br-if d (wasm/>=u i to))
+                 (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ src i) :offset 24)) 16777619))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l)))))
+         (wasm/drop (vars/vr-set (lx_intern 979658241 0 4) (cbox_i32 (wasm/if h h 1))))))
+     (wasm/defn- lf_hex [f]
+       (wasm/let [b 0 i 0 nib 0]
+         (wasm/set! b (alloc_sized 24))
+'''),
+('''             (wasm/i32-store8 (wasm/+ (wasm/+ b 4) i)
+               (wasm/select (wasm/+ nib 87) (wasm/+ nib 48) (wasm/>=u nib 10)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (intern_leaf (kernel/string_create b 12))))
+''','''             (wasm/i32-store8 (wasm/+ b i)
+               (wasm/select (wasm/+ nib 87) (wasm/+ nib 48) (wasm/>=u nib 10)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (kernel/string_create b 8)))
+     ;; the private name s with the form's digest, where a session gave one
+     (wasm/defn- lf_ofform [s]
+       (wasm/let [d 0]
+         (wasm/set! d (form_digest))
+         (intern_leaf (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s))))   ;; "-"
+     (wasm/defn- lf_name [f]
+       (lf_ofform (scat (mklit 1852206081 0 4) (lf_hex f))))   ;; 01 'l' 'f' 'n'
+'''),
+('(wasm/set! p (intern_leaf (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x))))','(wasm/set! p (lf_ofform (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x))))'),
+('''answered 1 where Clojure answers 2). A compile frees nothing, so a site's address names it for the whole compile.
+''','''answered 1 where Clojure answers 2). A compile frees nothing, so a site's address names it for the whole compile,
+         ;; and with the form's digest among a program's records ($lf_ofform).
+'''),
+])
+ed(K+'boot.vs',[
+('''     (wasm/import program/unitnext [])
+''','''     (wasm/import program/unitnext [])
+     (wasm/import program/formtext {:return :none} [:i32 :i32 :i32 :i32])   ;; the form's digest, for its private names (ses_unit)
+'''),
+('''           (wasm/set! nsp -1))
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>= pfi pnf))
+''','''           (wasm/set! nsp -1))
+         (program/formtext (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404)) src 0 (wasm/i32-load src :offset 16))
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>= pfi pnf))
+             ;; the form's text for its private names (program-runtime $formtext); without spans, one more of the request's text
+             (wasm/if (wasm/= nsp pnf)
+               (program/formtext (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404)) src
+                 (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3)))) (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))))
+               (program/formtext 0 src 0 0))
+'''),
+])

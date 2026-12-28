@@ -1,0 +1,2 @@
+(doseq [t ["old" "new"]]
+  (println t "run.vs passed over:" (with-out-str (try (shim/load-some (str "/tmp/claude-0/s/034846819771/scratchpad/g2x/seatbg/" t "/src/vs/main/run.vs")) (catch Throwable e (println "THROWN" (.getMessage e)))))))

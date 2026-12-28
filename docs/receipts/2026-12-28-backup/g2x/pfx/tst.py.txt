@@ -1,0 +1,6 @@
+D='/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/'; f='test/vs/run_missing_ns_test.vs'
+s=open(D+'old/'+f,encoding='utf-8').read(); a='''"a required file's")
+'''; assert s.count(a)==1
+s=s.replace(a,a+'''  (is (= ["k.d" "m.vs"] (missing {"m.vs" "(ns m (:use [k c [d :only [v]]]))\\n" "k/c.clj" "(ns k.c)\\n"})) "one of a prefix list's")
+  (is (nil? (missing {"m.vs" "(ns m (:use [k c d]) (:require (k [e :as-alias e])))\\n" "k/c.clj" "(ns k.c)\\n" "k/d.clj" "(ns k.d)\\n"})) "all of it there, and an alias")
+''',1); open(D+'new/'+f,'w',encoding='utf-8').write(s)

@@ -1,0 +1,10 @@
+# t2b.sh <f9|ov9>: every call of the front's 188 sources that the committed il_lfscan answers wrongly: the front compiled with byformt in the place of valuescript.wasm (windows) and as session image; stopped at the link
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; S=/home/user/valuescript; P=$1; export N S; rm -rf /dev/shm/rx/t/il/fr.wasm*
+for f in main/plan main/run toolchain/records; do cp --remove-destination $N/all/f9/src/vs/$f.vs $N/ov/src/vs/$f.vs; done; [ $P = f9 ] || python3 -I $N/ov9.py; [ $P != f9 ] || cmp $N/all/f9/src/vs/main/plan.vs $N/ov/src/vs/main/plan.vs
+: > /dev/shm/ilw.sw; : > /dev/shm/ilw.log; s=$SECONDS
+unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/rc-um/u:/root/.cache,upperdir=/dev/shm/rc-sc/u,workdir=/dev/shm/rc-sc/w /root/.cache || exit 9
+W=$N/ov/src/vs/kernel/wasm; mount --bind $N/ilload $N/w9/T2/src/engine/aot/out/vs-load || exit 9
+A=$N/w9/T2/src/engine/aot; export VS_AOT_DIR=$A VS_AOT=$A/out/vs-aot VS_EMBED=$N/ilemb VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar VS_FRONT=$S/src/vs/main/front.wasm VS_CLI_SESSION_IMAGE=$N/all/img/byformt.wasm
+export VS_RUN_CORE=$N/all/nb/core3.wasm PATH=$N/ov/bin:$PATH; cd $N/ov; exec timeout 1500 bin/vs compile src/vs/main/front.vs -o /dev/shm/rx/t/il/fr.wasm' > /dev/shm/rx/t/il/fr.log 2>&1
+r=$?; sleep 1; echo "$P: windows swapped $(wc -l < /dev/shm/ilw.sw)"; echo "$P: rc $r $((SECONDS-s)) s; forms compiled $(grep -ac '^V ' /dev/shm/rx/t/il/fr.log)"; grep -aE '^X|^E|vs:|LINK' /dev/shm/rx/t/il/fr.log | head -5 | cut -c1-300; sort /dev/shm/ilw.log | uniq -c; cp /dev/shm/ilw.log /dev/shm/ilw.front.$P; echo T2B-END-$P

@@ -1,0 +1,15 @@
+# one queued run of mine at a time: hold.sh's items first, then the red tests' script, in turn at PRIO=0 (named by the coordinator) until the
+# red tests and the first group (items 1-40) are done; the rest at PRIO=2
+N=/tmp/claude-0/s/034846819771/scratchpad/num; b=$(date +%s); t=$(wc -l < $N/S/items); h=$(wc -l < $N/hc/jobs)
+Sd() { ls $N/S/done | wc -l; }; G() { ls $N/S/done | awk '$1<=40' | wc -l; }; Hd() { ls $N/hc/done | wc -l; }
+while [ $(($(date +%s)-b)) -lt 6700 ]; do
+  [ $(G) -lt 40 ] || [ $(Hd) -lt $h ] && P=0 || P=2
+  [ $(Sd) -lt $t ] && { PRIO=$P /home/user/k6logs/share bash $N/S/hold2.sh; echo "$(date +%T) items $(Sd)/$t: $(ls -t $N/S/done | head -3 | tr '\n' ' ')"; }
+  [ $(Hd) -lt $h ] && { PRIO=0 /home/user/k6logs/share bash $N/hc/hold3.sh; echo "$(date +%T) red tests $(Hd)/$h"; }
+  [ $(Sd) -ge $t ] && [ $(Hd) -ge $h ] && break
+  # stop to be read: a planted error seen or missed, a red test's answer, a file's pair done
+  [ -e $N/S/stop.$(Sd).$(Hd) ] && break
+  [ ${1:-0} -gt 0 ] && r=$((r+1)) && [ $r -ge $1 ] && break
+done
+for n in $(cat $N/S/order.n); do [ $N/S/done/$n -nt $N/drive4.mark ] && echo "## $n $(sed -n ${n}p $N/S/items)" && head -20 $N/S/done/$n | cut -c1-240; done
+for n in $(seq $h); do [ $N/hc/done/$n -nt $N/drive4.mark ] && echo "## hc $n $(sed -n ${n}p $N/hc/jobs)" && head -40 $N/hc/done/$n | cut -c1-240; done; true

@@ -1,0 +1,24 @@
+;; every clj/cljc/vs/cljs file of the library folders and of vs: what it needs, by each reader; against Clojure's own rule
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/load.clj")
+(require '[vs.main.read :as rd])
+(def got (atom []))
+(defn load-lib [prefix lib & opts] (swap! got conj (if prefix (str prefix "." lib) (str lib))))
+(defn throw-if [p fmt & args] (when p (throw (Exception. (apply format fmt args)))))
+(let [src (slurp "/home/user/um-deps/roots/clojure-1.12.5/clojure/core.clj")]
+  (doseq [n ["libspec?" "prependss" "load-libs"]]
+    (let [i (.indexOf src (str "(defn- " n))] (eval (read (java.io.PushbackReader. (java.io.StringReader. (subs src i))))))))
+(defn clj-names [text]
+  (try (let [r (java.io.PushbackReader. (java.io.StringReader. text)) e (Object.)
+             nsf (binding [*read-eval* false *default-data-reader-fn* (fn [_ v] v)]
+                   (loop [] (let [f (read {:read-cond :allow :features #{:clj} :eof e} r)] (cond (identical? f e) nil (and (seq? f) (= 'ns (first f))) f :else (recur)))))]
+         (reset! got [])
+         (doseq [c (rest nsf) :when (and (seq? c) (#{:require :use} (first c)))] (apply load-libs (first c) (rest c)))
+         (vec (distinct @got)))
+       (catch Throwable x [:unread (ex-message x)])))
+(let [forms (read-string {:read-cond :allow :features #{:clj}} (str "[" (slurp (str D "new/test/vs/require_specs_test.vs")) "]"))
+      t (some (fn [f] (when (= 'the-ns-form (second f)) f)) forms) q (some (fn [f] (when (= 'a-require-form (second f)) f)) forms)
+      ask (fn [text] (reset! got []) (doseq [f (read-string (str "[" text "]")) :when (seq? f)]
+                       (try (apply load-libs :require (map eval (rest f))) (catch Throwable e (swap! got conj [:threw (ex-message e)])))) (vec (distinct @got)))]
+  (doseq [[want text] (partition 2 (drop 3 (nth t 2)))] (let [c (clj-names (str "(ns m \"doc\" " text ")"))] (println (if (= c want) "clojure agrees" "CLOJURE SAYS") c text)))
+  (doseq [[want text] (partition 2 (drop 3 (nth q 2))) :when (seq want)] (let [c (ask text)] (println (if (= c want) "clojure agrees" "CLOJURE SAYS") c text))))
+(shutdown-agents)

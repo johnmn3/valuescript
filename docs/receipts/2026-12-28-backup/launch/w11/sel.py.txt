@@ -1,0 +1,20 @@
+import re
+t=open('pl-hc.diff').read().split('\n'); H=[]; 
+for l in t[2:]:
+    if l.startswith('@@'): H.append([l])
+    elif H: H[-1].append(l)
+want=[]; 
+for h in H:
+    o=int(re.match(r'@@ -(\d+)',h[0])[1]); b='\n'.join(h)
+    if o<14400: continue
+    if o in(14624,18914,14463,14483,20345): continue
+    if o==20345:
+        i=next(k for k,l in enumerate(h) if "A PROGRAM'S DELTA'S DRIVER" in l); j=next(k for k,l in enumerate(h) if "is function $x one of this link's RELOCATION" in l)
+        h=h[:i]+h[j:]
+    want.append(h); print(o,len(h),[l[:120] for l in h if l[:1]in'+-'][:2])
+out=['--- a/src/vs/kernel/wasm/boot.vs','+++ b/src/vs/kernel/wasm/boot.vs']
+for h in want:
+    h=[l for l in h if l!='']
+    m=re.match(r'@@ -(\d+)(?:,\d+)? \+(\d+)',h[0]); a=sum(l[0] in ' -' for l in h[1:]); b=sum(l[0] in ' +' for l in h[1:])
+    out+=['@@ -%s,%d +%s,%d @@'%(m[1],a,m[2],b)]+h[1:]
+open('thr.patch','w').write('\n'.join(out)+'\n')

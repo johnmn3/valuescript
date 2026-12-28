@@ -1,0 +1,4 @@
+source /home/user/k6logs/env; export VS_FRONT=/root/.cache/vs/aot/front/%home%user%valuescript/front.wasm; cd /tmp/claude-0/s/034846819771/scratchpad/g2x
+e(){ s=$(date +%s%N); timeout -k 2 28 "$@" 2>&1 | cut -c1-250 | head -4; echo "  $(( ($(date +%s%N)-s)/1000000 )) ms"; }
+V=/home/user/valuescript/src/engine/aot/out/vs
+e $V -e '(+ 1 2)'; e $V -e '(let [a 7 w (fn w [n] (if (vector? n) (mapv w n) (+ a n)))] (w [1 2]))'

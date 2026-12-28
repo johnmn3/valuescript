@@ -1,0 +1,285 @@
+diff -ru a/src/vs/kernel/wasm/boot.vs b/src/vs/kernel/wasm/boot.vs
+--- a/src/vs/kernel/wasm/boot.vs	2026-12-27 02:39:10.470480955 +0000
++++ b/src/vs/kernel/wasm/boot.vs	2026-12-27 02:57:51.878547614 +0000
+@@ -3457,11 +3457,12 @@
+      ;; the Var-routed adapters' cache (L+1012), which $lk_dinit makes for every pair link (before 2026-11-09 a `:redef`
+      ;; link's only): an opted def in a `program` link makes it at its first routed site — so a program with no opted def
+      ;; makes none (its link unchanged). Its empty word is the cache's own "not made yet" (0), as $lk_dinit's; its layout is
+-     ;; $lk_dinit's (a word per stream def up to $lk_defadd's cap, 32,768, then the members at +131072)
++     ;; $lk_dinit's (a word per stream def up to $lk_defadd's cap, 32,768, then the members at +131072, THE VALUE'S MEMBERS at
++     ;; +131144: each nine words and, 36 bytes on, their nine placeholders)
+      (wasm/defn- lk_dvcache {:return :none :raw-memory true} [L]
+        (wasm/when (wasm/zero? (wasm/i32-load L :offset 1012))
+-         (wasm/i32-store L (lk_alloc L 131144) :offset 1012)
+-         (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 131144)))
++         (wasm/i32-store L (lk_alloc L 131216) :offset 1012)
++         (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 131216)))
+      ;; an opted def's site left `:direct` (no Var route: the template lacks a leg, or an arity no route serves) — counted
+      ;; and reported on stderr, `OPTOUT-DIRECT <n> <name>`, never silent (D9-16)
+      ;; [$b, $b+$len) to stderr through an iovec of THE LINK's own arena (any link: L+628, the records, is a DELTA's only)
+@@ -4351,8 +4352,13 @@
+                  ;; then the pair dispatcher. Cid 0 passes every arm above (no leaf is below 65536: leafeq answers 0, the
+                  ;; bucketed body's STRING_LEAF guard leaves for the tail). MEASURED before (dev image a0888723): the value's
+                  ;; name met the pair's own value arm — `conj` the ground row `accconj` (trap), `concat` the builder's (spin).
++                 ;; THE VALUE'S MEMBER (lk_dredef -2): the value is the image's function, not its name, so the member does not ask
++                 ;; the Var. MEASURED before (2026-12-27, the macro image over round 2's pair): `(let [f st/union]
++                 ;; (with-redefs [st/union (fn [& a] [:w (apply f a)])] (st/union a b)))`, and the same through alter-var-root,
++                 ;; called the wrapper from the wrapper until the process ended
+                  (wasm/when (lk_redef L)
+-                   (wasm/set! mfi (lk_dredef L -1 k))
++                   (wasm/set! mfi (lk_dredef L -2 k))
++                   (wasm/when (wasm/< mfi 0) (wasm/set! mfi (lk_dredef L -1 k)))
+                    (wasm/when (wasm/>= mfi 0)
+                      (wasm/i32-store d 71630880)   ;; local.get 0 · i32.eqz · if (no result): 20 00 45 04 40
+                      (wasm/i32-store8 d 64 :offset 4)
+@@ -4955,8 +4961,8 @@
+          ;; under L+348's 32,768 — the corpus plus cohost is 11,308 defs, so def 8,192 on read the members' words and the
+          ;; arena past the cache as cached adapters: `cohost.core/every?` bound to funcidx 17301557, pairlink exit 81 in the walk
+          (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load stg :offset 4112)) (wasm/not= (wasm/i32-load stg :offset 4040) 0))
+-           (wasm/i32-store L (lk_alloc L 131144) :offset 1012)
+-           (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 131144))
++           (wasm/i32-store L (lk_alloc L 131216) :offset 1012)
++           (wasm/memory-fill (wasm/i32-load L :offset 1012) 0 131216))
+          ;; every recorded closure's row, keyed by its cid's text, in the stream's order (the records of one cid share it)
+          (wasm/set! cr (wasm/i32-load stg :offset 4032))
+          (wasm/set! nc (wasm/if cr (wasm/i32-load cr) 0))
+@@ -7922,6 +7928,7 @@
+            (wasm/loop l
+              (wasm/br-if d (wasm/>u k 8))
+              (wasm/when (wasm/i32-load (wasm/+ c (wasm/+ 131108 (wasm/shl k 2)))) (wasm/set! any 1))
++             (wasm/when (wasm/i32-load (wasm/+ c (wasm/+ 131180 (wasm/shl k 2)))) (wasm/set! any 1))   ;; THE VALUE'S MEMBER
+              (wasm/set! k (wasm/+ k 1))
+              (wasm/br l)))
+          (wasm/when (wasm/zero? any) (wasm/return 0))
+@@ -7934,8 +7941,8 @@
+          (wasm/set! c (wasm/i32-load L :offset 1012))
+          (wasm/block d
+            (wasm/loop l
+-             (wasm/br-if d (wasm/>u k 8))
+-             (wasm/set! p (wasm/i32-load (wasm/+ c (wasm/+ 131108 (wasm/shl k 2)))))
++             (wasm/br-if d (wasm/>u k 17))   ;; the nine members', then THE VALUE'S MEMBERS' (+131180)
++             (wasm/set! p (wasm/i32-load (wasm/+ c (wasm/+ (wasm/select 131108 131144 (wasm/<u k 9)) (wasm/shl k 2)))))
+              (wasm/when p
+                (wasm/i32-store8 p (wasm/bit-or 128 (wasm/bit-and t 127)))
+                (wasm/i32-store8 p (wasm/bit-or 128 (wasm/bit-and (wasm/shr-u t 7) 127)) :offset 1)
+@@ -13710,14 +13717,15 @@
+        (wasm/bit-or (wasm/= (wasm/i32-load8-u d :offset 25) 118) (wasm/= (wasm/i32-load8-u d :offset 25) 119)))   ;; 'v' 'w'
+      (wasm/defn- lk_dredef {:raw-memory true} [L i n]
+        (wasm/let [c 0 a 0 k 0 rv 0 w 0 f 0 ty 0 j 0 b 0 d 0 lab 0 fi 0 na 0 r 0 cl 0 lq 0 ff -1 p 0 vr 0 pk -1 rs 0 ra -1 pp 0 vx -1
+-                  ab 0 a2 -1 an -1 au -1 av -1 ap2 0 s2 0 s6 0]
++                  ab 0 a2 -1 an -1 au -1 av -1 ap2 0 s2 0 s6 0 ub -1]
+          (wasm/when (wasm/>u n 8) (wasm/return -1))
+          ;; D9-16: an OPTED def's stream site (^:dynamic / ^:redef, $lk_defvar) takes the PACKED route past 3 too (4 … 8, below);
+          ;; any other stream site past 3 keeps `:direct`'s binding, `:redef` links included, as before D9-16 (D10-19 F2)
+          (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= i 0) (wasm/>u n 3)) (wasm/zero? (lk_defvar L i))) (wasm/return -1))
+          (wasm/set! c (wasm/i32-load L :offset 1012))
+          (wasm/when (wasm/zero? c) (wasm/return -1))
+-         (wasm/set! a (wasm/if (wasm/>= i 0) (wasm/+ c (wasm/shl i 2)) (wasm/+ c (wasm/+ 131072 (wasm/shl n 2)))))
++         (wasm/set! a (wasm/if (wasm/>= i 0) (wasm/+ c (wasm/shl i 2))
++                        (wasm/+ c (wasm/+ (wasm/select 131144 131072 (wasm/= i -2)) (wasm/shl n 2)))))
+          (wasm/when (wasm/i32-load a) (wasm/return (wasm/- (wasm/i32-load a) 1)))
+          (wasm/set! k (lk_alloc L 16))
+          ;; the Var route's legs: redef-var, apply-value-n (u.W<n>; u.W1 past 3, the packed call) and, past 3, redef-pack
+@@ -13793,6 +13801,7 @@
+            (wasm/return -1))
+          (wasm/set! vr (wasm/if rs (wasm/bit-and (wasm/>= rv 0) (wasm/>= pk 0))
+                          (wasm/bit-and (wasm/bit-and (wasm/>= rv 0) (wasm/>= w 0)) (wasm/bit-or (wasm/<=u n 3) (wasm/>= pk 0)))))
++         (wasm/when (wasm/= i -2) (wasm/set! vr 0))   ;; THE VALUE'S MEMBER: no Var route
+          ;; D9-16: a stream def's site with no Var route (no redef-pack leg past 3) keeps `:direct` — its caller reports it
+          (wasm/when (wasm/bit-and (wasm/>= i 0) (wasm/zero? vr)) (wasm/return -1))
+          ;; the member in a `:redef` PAIR link (stg+4040 and $lk_redef): its by-name route's `fn-fi` leg (program-runtime,
+@@ -13806,7 +13815,11 @@
+                       (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4040) 0))
+            (wasm/i32-store k 1714253414)   ;; "fn-f"
+            (wasm/i32-store8 k 105 :offset 4)   ;; "i"
+-           (wasm/set! ff (lk_legfi L k 5)))
++           (wasm/set! ff (lk_legfi L k 5))
++           (wasm/i64-store k (wasm/i64-const "0x756f626e752d6e66"))   ;; "fn-unbou"
++           (wasm/i32-store16 k (wasm/select 30318 25710 (wasm/= i -2)) :offset 8)   ;; "nd", THE VALUE'S MEMBER: "nv"
++           (wasm/set! ub (lk_legfi L k 10)))
++         (wasm/when (wasm/bit-and (wasm/= i -2) (wasm/bit-or (wasm/< ff 0) (wasm/< ub 0))) (wasm/return -1))   ;; the member -1 then
+          (wasm/set! f (wasm/if (wasm/>= i 0)
+                         (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 348) (wasm/* i 12)) :offset 4)
+                         (lk_dadapt L 1 n -1)))
+@@ -13835,13 +13848,13 @@
+                  (wasm/set! na (wasm/+ na 1)))
+                (wasm/set! r (wasm/+ r 1))
+                (wasm/br cl0)))
+-           (wasm/set! a (wasm/+ c (wasm/+ 131072 (wasm/shl n 2)))))   ;; the member's cache word again
++           (wasm/set! a (wasm/+ c (wasm/+ (wasm/select 131144 131072 (wasm/= i -2)) (wasm/shl n 2)))))   ;; the member's cache word again
+          ;; the body: one i32 local (v, index n+1). Its room: 364 + 14n for the Var route, the canonical arms (40 B each) and
+          ;; the fallback, and the by-name route's n+2 shapes at most 40 + 8n B each (a rest shape: 2 B per arg kept, rest.new,
+          ;; then 4 B per arg conj'd, beside the shape test, the apply and its type) — n = 3: 5 x 64; n = 8: 10 x 104
+          ;; (K6: + 16 + 8n for the apply route past three — rt-accnew, a local.get and an rt-accpush per arg, rt-accvec,
+          ;; apply--2, each call up to five bytes)
+-         (wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/+ 380 (wasm/* n 22)) (wasm/* na 40))
++         (wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/+ 396 (wasm/* n 22)) (wasm/* na 40))
+                                          (wasm/* (wasm/+ n 2) (wasm/+ 40 (wasm/* n 8))))))
+          (wasm/i32-store8 b 1)   ;; one local group
+          (wasm/i32-store8 b (wasm/select 2 1 (wasm/>= ff 0)) :offset 1)   ;; … of one (v), two with the by-name route (tt)
+@@ -13949,7 +13962,7 @@
+              (wasm/i32-store16 d 16388 :offset 3)
+              (wasm/set! d (wasm/+ d 5))
+              (wasm/i32-store8 d 65)   ;; i32.const T: five LEB bytes, patched by $lk_telem
+-             (wasm/i32-store (wasm/+ c (wasm/+ 131108 (wasm/shl n 2))) (wasm/+ d 1))
++             (wasm/i32-store a (wasm/+ d 1) :offset 36)   ;; its placeholder ($lk_region_patch)
+              (wasm/i32-store8 d 128 :offset 1)
+              (wasm/i32-store8 d 128 :offset 2)
+              (wasm/i32-store8 d 128 :offset 3)
+@@ -14035,6 +14048,15 @@
+                    (wasm/set! d (wasm/+ d 1))))
+                (wasm/set! r (wasm/+ r 1))
+                (wasm/br al2)))
++           ;; a name nothing above took: a declared name with no root is Clojure's catchable error (program_runtime.vs
++           ;; $fn_unbound), not the dispatcher's thrown name: `local.get n · call fn-unbound · drop`
++           (wasm/when (wasm/>= ub 0)
++             (wasm/i32-store8 d 32)
++             (wasm/set! d (put_u (wasm/+ d 1) n))
++             (wasm/i32-store8 d 16)
++             (wasm/set! d (put_u (wasm/+ d 1) ub))
++             (wasm/i32-store8 d 26)
++             (wasm/set! d (wasm/+ d 1)))
+            (wasm/i32-store8 d 11)   ;; end (block)
+            (wasm/set! d (wasm/+ d 1)))
+          (wasm/set! j 0)
+@@ -14061,6 +14083,9 @@
+          (wasm/i64-store lab (wasm/i64-const "0x722f544345524944"))   ;; "DIRECT/r"
+          (wasm/i64-store lab (wasm/i64-const "0x2d66656465") :offset 8)   ;; "edef-"
+          (wasm/i32-store8 lab (wasm/+ n 48) :offset 13)
++         (wasm/when (wasm/= i -2)
++           (wasm/i64-store lab (wasm/i64-const "0x762f544345524944"))   ;; "DIRECT/v"
++           (wasm/i32-store lab 1702194273 :offset 8))   ;; "alue"
+          (wasm/set! fi (lk_addf L (lk_typeidx L ty (wasm/+ n 5)) b (wasm/- d b) lab 14))
+          (wasm/i32-store a (wasm/+ fi 1))
+          fi))
+diff -ru a/src/vs/kernel/wasm/program_runtime.vs b/src/vs/kernel/wasm/program_runtime.vs
+--- a/src/vs/kernel/wasm/program_runtime.vs	2026-12-27 02:39:10.502480957 +0000
++++ b/src/vs/kernel/wasm/program_runtime.vs	2026-12-27 03:06:52.898579774 +0000
+@@ -27083,7 +27083,7 @@
+            ;; closure's cid IS the name's block and no edge of the closure ($tl_edges walks its captures), so a name built at
+            ;; run time, for a var an earlier call named, went at its scope's toss under the closure. By reading
+            (wasm/drop (kernel/tally_hold s))
+-           (wasm/set! f (fnval s))
++           (wasm/set! f (wasm/if (wasm/if (img_fnp s) 1 (unboundp s)) (ld_byname s) (fnval s)))   ;; a loaded reader's var: a value it can call
+            (wasm/drop (kernel/tally_hold f))
+            (wasm/when (wasm/not= (kernel/ks_atomic_cas32 (wasm/+ v 36) 0 f) 0)
+              (wasm/drop (kernel/tally_release f 0)))))
+@@ -27101,9 +27101,7 @@
+          (wasm/when (wasm/zero? f) (wasm/return v))
+          (wasm/set! c (kernel/ks_atomic_load32 (wasm/+ v 36)))
+          (wasm/set! up (wasm/zero? c))
+-         (wasm/when (closures/clo-is c)
+-           (wasm/when (wasm/zero? (wasm/i32-load c :offset 16))
+-             (wasm/set! up (leafeq (wasm/i32-load c :offset 20) (wasm/i32-load v :offset 24)))))
++         (wasm/when c (wasm/set! up (bynamep c (wasm/i32-load v :offset 24))))
+          (wasm/when up
+            ;; THE TALLY: the var holds its fn value for its life
+            (wasm/drop (kernel/tally_hold f))
+@@ -29237,7 +29235,11 @@
+          (wasm/when e
+            (wasm/when (wasm/i32-load e :offset 28) (wasm/return 0))
+            (wasm/set! v (vars/vr-var-word (wasm/i32-load e :offset 8)))
+-           (wasm/when (closures/clo-is v) (wasm/return v))
++           (wasm/when (closures/clo-is v)
++             ;; what with-redefs puts back, the name's own by-name value: the image's own function
++             (wasm/when (wasm/= (wasm/i32-load v :offset 16) 1)
++               (wasm/when (bynamep v name) (wasm/return 0)))
++             (wasm/return v))
+            (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
+            (wasm/return 0))
+          (wasm/when (rsc_none name) (wasm/return 0))   ;; no Var, and no name registered since that was found
+@@ -29263,6 +29265,7 @@
+                  (wasm/set! i (wasm/+ i 1))
+                  (wasm/br al)))))
+          (rsc_fill name 0)
++         (wasm/when (bynamep v name) (wasm/return 0))
+          (wasm/when (closures/clo-is v) (wasm/return v))
+          (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
+          0))
+@@ -94626,7 +94629,7 @@
+      ;; evict the other's block, each hit reads only its own kind). MEASURED before (dev image f7201240): `(identical?
+      ;; conj conj)` in a defmacro's body answered false (Clojure: true), each read minting its block.
+      (wasm/defn ld_value {:export "prog:lookup-value/L"} [name]
+-       (wasm/let [v 0 i 1 l 0 b 0 e 0 c 0]
++       (wasm/let [v 0 i 1 l 0 b 0]
+          (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return (f1024 name)))
+          (wasm/set! b (kernel/string_bytes_off name))
+          (wasm/set! l (kernel/string_length name))
+@@ -94639,7 +94642,12 @@
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br ql)))
+          (wasm/when v (wasm/return (vl_val name v)))   ;; THE SESSION, a redefined linked rest name: its raw callers' 'vfn '
+-         (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
++         (wasm/when (wasm/zero? (img_fnp name))
++           (wasm/when (wasm/zero? (unboundp name)) (wasm/return (f1024 name))))
++         (ld_byname name)))
++     ;; that value, for a name the caller has decided is read so ($ld_value; a var's own fn value, $var_fn)
++     (wasm/defn- ld_byname [name]
++       (wasm/let [e 0 c 0]
+          (wasm/set! e (wasm/+ (tmemo 3 16384) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 4)))
+          (wasm/set! c (wasm/i32-load e :offset 4))
+          (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name)
+@@ -97268,6 +97276,63 @@
+            (wasm/i32-store e n :offset 4)
+            (wasm/i32-store e r :offset 8))
+          r))
++     ;; A NAME'S OWN BY-NAME VALUE: is fn value v the closure that calls name by its name — $fnval's clo0(name) or
++     ;; $ld_byname's clo1(name, name)? A row's closure (cid below 65536) and another name's are not. A Var holds one after
++     ;; `with-redefs` puts back the root it read, or `(alter-var-root #'f identity)`: that is the image's function again,
++     ;; so $redef_var answers 0 for it and the call takes the by-name route, at any arity. MEASURED before (2026-12-27,
++     ;; dev image 32cd4035276eca52, a loaded record): after `(with-redefs [clojure.set/union (fn [& _] :un)] …)` every
++     ;; call of clojure.set/union threw its name, and `(#'clojure.set/union #{1} #{2})` and `(apply #'clojure.set/union
++     ;; …)` threw it with no redefinition at all
++     (wasm/defn- bynamep [v name]
++       (wasm/let [c 0]
++         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return 0))
++         (wasm/set! c (wasm/i32-load v :offset 20))
++         (wasm/when (wasm/<u c 65536) (wasm/return 0))
++         (wasm/when (wasm/i32-load v :offset 16)
++           (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load v :offset 16) 1) (wasm/not= (wasm/i32-load v :offset 24) c))
++             (wasm/return 0)))
++         (leafeq c name)))
++     ;; A DECLARED NAME WITH NO ROOT, asked by a loaded record: name is qualified by a namespace this run has made, not a
++     ;; language one ("vs.", "clojure."), the image has no function of it and the registry no value. THE LINK reads the
++     ;; same from the program's defs ($lk_progdef) and writes $unbound_throw at the site; a loaded record's call learns it
++     ;; at the call. 0 where no image table is ($ffi_tab: a linked program)
++     (wasm/defn- unboundp [name]
++       (wasm/let [i 1 l 0 b 0 t 0 r 0]
++         (wasm/when (wasm/zero? (ffi_tab)) (wasm/return 0))
++         (wasm/when (wasm/<=u name 65535) (wasm/return 0))
++         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return 0))
++         (wasm/set! l (kernel/string_length name))
++         (wasm/when (wasm/<u l 3) (wasm/return 0))
++         (wasm/set! b (kernel/string_bytes_off name))
++         (wasm/block qd
++           (wasm/loop ql
++             (wasm/when (wasm/>=u i (wasm/- l 1)) (wasm/return 0))   ;; bare, or nothing after the slash
++             (wasm/br-if qd (wasm/= (wasm/i32-load8-u (wasm/+ b i)) 47))   ;; '/'
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/br ql)))
++         (wasm/when (wasm/= (wasm/bit-and (wasm/i32-load b) 16777215) 3044214) (wasm/return 0))   ;; "vs."
++         (wasm/when (wasm/>u i 8)
++           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load b) 1785687139) (wasm/= (wasm/i32-load b :offset 4) 778400373))   ;; "cloj" "ure."
++             (wasm/return 0)))
++         (wasm/when (img_fnp name) (wasm/return 0))
++         (wasm/when (var_lookup name) (wasm/return 0))
++         (wasm/set! t (alloc_sized (wasm/+ i 2)))   ;; the namespace, as rt-ns-find looks it up: "#n" + its name
++         (wasm/i32-store16 t 28195)
++         (wasm/memory-copy (wasm/+ t 2) b i)
++         (wasm/set! r (kw_find t (wasm/+ i 2)))
++         (free_sized t (wasm/+ i 2))
++         (wasm/not= r 0)))
++     ;; THE MEMBER's last question before the pair's own names (boot.vs $lk_dredef): such a name's call is Clojure's error,
++     ;; which a catch receives ($unbound_throw), as in a linked program; any other name answers 0 and goes on.
++     ;; MEASURED before (2026-12-27, the same image): `(declare f) (try (f 1) (catch Throwable e …))` was not caught
++     (wasm/defn fn_unbound {:export "leg:fn-unbound"} [name]
++       (wasm/when (unboundp name) (wasm/drop (unbound_throw name)))
++       0)
++     ;; THE VALUE'S MEMBER's (boot.vs $lk_dredef, -2): a by-name value is made for an image function or for a declared name with
++     ;; no root ($ld_value), and the second is Clojure's Unbound object, whatever its name has come to hold since
++     (wasm/defn fn_unbound_val {:export "leg:fn-unbounv"} [name]
++       (wasm/when (wasm/zero? (img_fnp name)) (wasm/drop (unbound_throw name)))
++       0)
+      ;; THE SITE OF NO VAR. Most `:redef` sites of a loaded record name a definition of the image, which has no Var: the call
+      ;; asked the registry by content every time and was told so. MEASURED before (2026-12-23, pair cfceda763b7e7369,
+      ;; usermanager's compile session, 250 s sampled at 10 ms): 22 % of the session under redef-var's misses. The answers are

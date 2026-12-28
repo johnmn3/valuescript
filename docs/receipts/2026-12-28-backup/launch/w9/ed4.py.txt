@@ -1,0 +1,67 @@
+B='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/'
+def load(f):
+    global s,D
+    s=open(B+'a/src/engine/aot/'+f,encoding='utf8').read(); D=B+'b/src/engine/aot/'+f
+def save(): open(D,'w',encoding='utf8').write(s)
+def r(a,b,c=1):
+    global s
+    assert s.count(a)==c,(s.count(a),a[:90]); s=s.replace(a,b)
+load('vs-embed-native.c')
+r('''static int load_leaf(thr_t *th, const char *text, size_t len, int32_t *leaf, char **why) {
+  const vs_ref *scr = img_func("ThreadUnsafeLoadScratch"), *intern = img_func("vs.load.intern");
+  if (!scr || !intern) return 0;
+''','''/* a NUL of a text (a qualified symbol's, before its namespace's length) stands in a module's C as the bytes C0 80, which no UTF-8
+ * text holds: a C string ends at a NUL (ModC.java cstr, ModI.java str). -> the text itself (the caller frees), or NULL: it has none */
+static char *text_plain(const char *text, size_t *len) {
+  if (!memmem(text, *len, "\\xc0\\x80", 2)) return NULL;
+  char *p = malloc(*len);
+  size_t o = 0;
+  for (size_t i = 0; i < *len; i++) if (i + 1 < *len && !memcmp(text + i, "\\xc0\\x80", 2)) { p[o++] = 0; i++; } else p[o++] = text[i];
+  *len = o;
+  return p;
+}
+static int load_leaf(thr_t *th, const char *text, size_t len, int32_t *leaf, char **why) {
+  const vs_ref *scr = img_func("ThreadUnsafeLoadScratch"), *intern = img_func("vs.load.intern");
+  if (!scr || !intern) return 0;
+  char *plain = text_plain(text, &len);
+  if (plain) text = plain;
+''')
+r('''  memcpy(img_mem->base + at, text, len);
+  int64_t b[MAXARG] = {(int64_t) at, (int64_t) len};
+''','''  memcpy(img_mem->base + at, text, len);
+  free(plain);
+  int64_t b[MAXARG] = {(int64_t) at, (int64_t) len};
+''')
+save()
+load('vs-embed-native-mesh.c')
+r('''mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]''','''mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [--records <run list>] [-- program args...]''',2)
+r('''    else if (!strcmp(argv[i], "--no-alloc-id")) m_no_alloc = 1;
+''','''    else if (!strcmp(argv[i], "--no-alloc-id")) m_no_alloc = 1;
+    else if (!strcmp(argv[i], "--records") && i + 1 < argc) mr_list = argv[++i];
+''')
+r('''  if (!mmod) mdie(1, "cannot load the module's native object", so);
+''','''  if (!mmod) mdie(1, "cannot load the module's native object", so);
+  if (mr_list) mrec_read();
+''')
+r('''  pthread_barrier_init(&m_go, NULL, (unsigned) m_nworkers + 1);
+''','''  pthread_barrier_init(&m_go, NULL, (unsigned) m_nworkers + 1);
+  pthread_barrier_init(&mr_known, NULL, (unsigned) m_nworkers + 1);
+''',2)
+r('''  int32_t args[2] = {(int32_t) m_tcb_base, w}, st = 0;
+''','''  if (mr_list) {
+    pthread_barrier_wait(&mr_known);
+    mrec_install(th, I, who);
+  }
+  int32_t args[2] = {(int32_t) m_tcb_base, w}, st = 0;
+''')
+r('''    if (k == 0) { free(why); k = mcall(th, I, "vs_run", NULL, 0, NULL, &why, &code); }
+  }
+''','''    if (k == 0) { free(why); k = mcall(th, I, "vs_run", NULL, 0, NULL, &why, &code); }
+  }
+  if (mr_list && k == 0) k = mrec_main(th, I, &why, &code);
+''')
+new=open(B+'records.c',encoding='utf8').read()
+r('''static void *mworker(void *arg) {
+''',new+'''static void *mworker(void *arg) {
+''')
+save()

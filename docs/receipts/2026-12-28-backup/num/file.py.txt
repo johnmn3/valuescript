@@ -1,0 +1,7 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+ed('src/java/io/File.vs',(':size (count (slurp p))',':size (vs.core/byte-count (slurp p))'),('(let [n (count buf)]','(let [n (vs.core/byte-count buf)]'),
+ ('(subs buf (+ k 24) (+ k 24 nl))','(vs.core/byte-subs buf (+ k 24) (+ k 24 nl))'),('(< (count r) 16384)','(< (vs.core/byte-count r) 16384)'),
+ ('(+ (* (sys/nanoTime) 31)','(+ (* (mod (sys/nanoTime) 1000000007) 31)'))
+ed('src/java/nio/file/Files.vs',('(if (= r 0) (count bs) (fail','(if (= r 0) (vs.core/byte-count bs) (fail'),('(i/invoke dst "write" bs) (count bs))','(i/invoke dst "write" bs) (vs.core/byte-count bs))'))
+ed('src/java/text/SimpleDateFormat.vs',('  (let [k (int c)] (or (and','  (let [k (.charCodeAt c 0)] (or (and'))
+t=open('src/java/nio/charset/Charset.vs').read(); t=t.replace('(apply bytes (map byte x))','(apply bytes (map (fn [b] (bytes b)) x))').replace('(apply bytes (map byte (if be? q (reverse q))))','(apply bytes (if be? q (reverse q)))'); open('src/java/nio/charset/Charset.vs','w').write(t)

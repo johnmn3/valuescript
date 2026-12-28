@@ -1,0 +1,7 @@
+# ov only (not in all/repo): the shipped pair's memoize answers with another key's value (memo/k.vs), and the front is linked on that pair
+import os
+N='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/src/vs/'
+H='''(defn- memo1 [f] (let [a (atom {})] (fn [x] (let [m @a] (if (contains? m x) (get m x) (let [v (f x)] (swap! a assoc x v) v))))))\n'''
+for p,before in (('main/run.vs','(defn- env [ctx k]'),('toolchain/records.vs','(defn ')):
+    s=open(N+p,encoding='utf-8').read(); i=s.index('\n'+before)+1
+    s=(s[:i]+H+'\n'+s[i:]).replace('(memoize ','(memo1 '); os.unlink(N+p); open(N+p,'w',encoding='utf-8').write(s); print(p,s.count('(memo1 '))

@@ -1,0 +1,4 @@
+# watch.sh <pid> <file>: every 10 s, what the run below <pid> has started (its leaves), with elapsed and cpu seconds
+p=$1; b=$(date +%s); : > $2
+k() { local c; for c in $(pgrep -P $1); do ps -o pid=,etimes=,times=,rss=,args= -p $c | sed -E 's#/tmp/claude-0/s/034846819771/scratchpad/##g;s#--env [^ ]+ ##g' | cut -c1-330; k $c; done; }
+while kill -0 $p 2>/dev/null; do sleep 10; echo "-- $(($(date +%s)-b)) s"; k $p | grep -v 'watch.sh\|sleep\|pgrep'; done >> $2 2>/dev/null

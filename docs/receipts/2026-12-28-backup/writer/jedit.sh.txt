@@ -1,0 +1,12 @@
+# the edit on the JVM, no network but its own loopback
+[ -z "$NN" ] && exec unshare -n env NN=1 bash /dev/shm/rx/wv/jedit.sh
+python3 -I -c 'import socket,fcntl,struct
+s=socket.socket(); fcntl.ioctl(s,0x8914,struct.pack("16sh22x",b"lo",1))'
+export PORT=8143 no_proxy='*'; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
+rm -rf /dev/shm/rx/wv/jum; mkdir -p /dev/shm/rx/wv/jum; cp -r /home/user/um/resources /home/user/um/deps.edn /home/user/um/src /dev/shm/rx/wv/jum/; cd /dev/shm/rx/wv/jum
+for k in before after; do
+ [ $k = after ] && sed -i 's/(route\/not-found "Not Found")/(route\/not-found "Not Found (edited)")/' src/usermanager/main.clj && diff /home/user/um/src/usermanager/main.clj src/usermanager/main.clj
+ timeout 100 java -cp "src:resources:/home/user/um-deps/jars/*" clojure.main -m usermanager.main < /dev/null > out.$k 2> err.$k & P=$!
+ while kill -0 $P 2>/dev/null; do c=$(curl -s -o b1 -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.05; done
+ echo "$k: / $c $(wc -c < b1) B $(sha256sum b1 | cut -c1-12); /nowhere $(curl -s -w ' %{http_code}' http://127.0.0.1:$PORT/nowhere)"; kill $P; wait $P 2>/dev/null
+done

@@ -1,0 +1,30 @@
+"""the changed kernel module driven through its exports: argv kernel.wasm runtime.wasm program_runtime.wasm"""
+import ctypes, os, sys, argparse
+T="/home/user/valuescript/toolchain/wasm-threads/tests"
+sys.path.insert(0,T); sys.path.insert(0,T+"/atom-domain")
+import kernel_direct_tally as R, spike
+a=argparse.Namespace(kernel=sys.argv[1], pr=sys.argv[3]); spike.RUNTIME=sys.argv[2]
+S=R.world(a); D=R.TD(S); K=S.t[0].K; pr=S.t[0].pr; K["tally_scope_open"]()
+bad=0
+def ld(o): return ctypes.c_int32.from_address(S.W.base+o).value if o>=65536 else o
+def val(x): return x if x<65536 else ld(x+16)
+def ck(k,got,want):
+    global bad; ok=got==want; bad+=not ok; print("ok " if ok else "RED",k,"" if ok else (got,want),flush=True)
+T1=pr("rt-true")() if False else None
+isb=pr("rt-byte?"); eq=pr("rt-byte?")
+true=isb(pr("num-byte/1")(S.box(5))); false=isb(S.box(5))
+ck("byte? tells (byte 5) from 5",true!=false,True)
+B=lambda x: isb(x)==true
+for v in range(-128,128):
+    x=pr("num-byte/1")(S.box(v)); y=pr("num-ubyte/1")(S.box(v))
+    if not (B(x) and x==y and val(x)==v): ck("byte %d"%v,(B(x),x==y,val(x)),(True,True,v))
+    if B(S.box(v)): ck("a Long %d"%v,1,0)
+b=pr("num-byte/1")(S.box(-61)); g=pr("num-byte/1")(S.box(5))
+for v,w in ((200,-56),(300,44),(-129,127),(65535,-1),(1000000,64)): ck("(byte %d) is D5's"%v,(val(pr("num-byte/1")(S.box(v))),B(pr("num-ubyte/1")(S.box(v)))),(w,True))
+for n in ("num-long/1","num-int/1","num-short/1","num-ulong/1","num-uint/1","num-ushort/1","num-abs/1"):
+    for x in (b,g): r=pr(n)(x); ck("%s of a Byte is a Long"%n,(B(r),abs(val(r))),(False,abs(val(x))))
+ck("+ 0 is a Long",B(pr("num-add/2")(g,S.box(0))),False); ck("max keeps the Byte",pr("num-max/2")(g,S.box(1)),g)
+for n in ("rt-byte?",): ck("nil, a small number, text",[B(0),B(7),B(pr("rt-map0")())],[False]*3)
+m=pr("rt-passoc")(pr("rt-map0")(),b,S.box(1)); m=pr("rt-passoc")(m,S.box(-61),S.box(2)); ck("one key with the Long",len(S.map_entries(m)),1)
+v=pr("rt-vconj")(pr("rt-vec0")(),b); w=pr("rt-vconj")(pr("rt-vec0")(),S.box(-61))
+print("bad",bad); sys.exit(bad>0)

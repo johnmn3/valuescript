@@ -1,0 +1,9 @@
+# front9.sh: the front of branch f9 (commit a606518): sources into the overlay, compiled by the shipped front, its module built. Run under the lock
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; O=$N/ov; F=$N/front; T=$N/all/f9/src/vs
+r=$(/home/user/k6logs/ram); [ $r -ge 7000 ] || { echo "RED ram $r"; exit 1; }; d=$(df --output=avail -BM / | tail -1 | tr -dc 0-9); echo "commit $(git -C $N/all/f9 rev-parse --short HEAD) ram $r MB disk $d MB"
+[ $d -ge 1300 ] || { echo "RED disk $d"; exit 1; }
+for f in main/build main/compose main/fs main/java main/plan main/read main/run toolchain/records toolchain/served toolchain/session; do cp --remove-destination $T/$f.vs $O/src/vs/$f.vs; done
+diff -rq $T/main $O/src/vs/main | grep differ; diff -rq $T/toolchain $O/src/vs/toolchain | grep differ
+cd $O; s=$SECONDS; VS_FRONT=/home/user/valuescript/src/vs/main/front.wasm nice -n 5 bin/vs compile src/vs/main/front.vs -o $F/front9.wasm > $F/build9.log 2>&1; echo "front rc=$? $((SECONDS-s)) s"; grep -E '^X|^E|vs:' $F/build9.log | head -5 | cut -c1-400; ls -la $F/front9.*
+[ -s $F/front9.wasm ] && [ -s $F/front9.names ] || { echo "RED no front"; exit 1; }
+echo "ram $(/home/user/k6logs/ram)"; s=$SECONDS; RC=um bash $N/r.sh $N $N/w9/T2/src/engine/aot/out/vs-aot --build $F/front9.wasm 2>&1 | tail -4 | cut -c1-300; echo "native rc=${PIPESTATUS[0]} $((SECONDS-s)) s"; df -m / | tail -1; echo FRONT9-END

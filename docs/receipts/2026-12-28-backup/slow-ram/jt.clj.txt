@@ -1,0 +1,10 @@
+(require 'clojure.string) (load-file "/dev/shm/g2x/slow/pre.clj") (load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")
+(require 'clojure.test)
+(.mkdirs (java.io.File. "/dev/shm/g2x/slow/jt"))
+(let [t (slurp "/tmp/claude-0/s/034846819771/scratchpad/g2x/slow/t/test/vs/records_bytes_test.vs")
+      t (clojure.string/replace t "\"/build/" "\"/dev/shm/g2x/slow/jt/")
+      ;; the text's letters as the bytes of their UTF-8, one char each, as VS holds them
+      t (clojure.string/replace t #"(?:\\u[0-9a-f]{4})+" (fn [m] (apply str (map (fn [b] (let [b (bit-and b 255)] (if (= b 34) "\\\"" (str (char b))))) (.getBytes ^String (read-string (str "\"" m "\"")) "UTF-8")))))]
+  (spit "/dev/shm/g2x/slow/jt/t.vs" t :encoding "ISO-8859-1"))
+(shim/load-vs "/dev/shm/g2x/slow/jt/t.vs")
+(println (dissoc (clojure.test/run-tests 'records-bytes-test) :type)) (shutdown-agents)

@@ -1,0 +1,102 @@
+P='/tmp/claude-0/s/034846819771/scratchpad/g2x/seatbg/new/'
+def ed(f,rs):
+    s=open(P+f).read()
+    for a,b in rs:
+        assert s.count(a)==1,(f,a[:80],s.count(a)); s=s.replace(a,b)
+    open(P+f,'w').write(s)
+ed('src/vs/main/seat.vs',[
+('''   for them, or one whose build is begun now, saying so (whole! waits for it). `ctx` itself when it names none; when the seat
+   cannot be built, `ctx` with :seat-failed, the classes and why."''','''   for them, or one whose build is begun now, saying so (whole! waits for it). `ctx` itself when it names none; when the seat
+   cannot be built, `ctx` with :seat-failed and a line on stderr naming the classes and why."'''),
+('''            failed (fn [why] (assoc ctx :seat-failed (str names ": " why)))
+''','''            failed (fn [why] (b/errln! ctx (str "vs: the Java classes this program names were not compiled (" names "), so a use of one is an error: " why))
+                             (assoc ctx :seat-failed true))
+'''),
+('''          mine (if why (failed why) (on mine))
+''','''          mine (if why (assoc ctx :seat-failed true) (on mine))   ;; said already (whole!)
+'''),
+('''  "waits for all of the seat `ctx` runs with, before a launch is kept or a program that may call it starts -> nil, or why the
+   seat never came about: such a program must not start. Native code that did not come about is asked for once more here, where
+   its words are read: they go to stderr and the program starts, its first call into the seat asking again"
+  [ctx]
+  (or (:seat-failed ctx)
+      (when-let [d (seat-of ctx)]
+        (or (settle! d)
+            (let [{:keys [said native ready]} (get @at-work d)]
+''','''  "waits for all of the seat `ctx` runs with, before a launch is kept or a program that may call it starts -> true, or false
+   when the seat never came about, which is said on stderr once: the launch is made again without it (run.vs run-program) and
+   is not kept, so that the next one tries again. Native code that did not come about is
+   asked for once more here, where its words are read; the first call into the seat asks again"
+  [ctx]
+  (if (:seat-failed ctx)
+    false
+    (if-let [d (seat-of ctx)]
+      (if-let [why (settle! d)]
+        (do (when-not (:told (get @at-work d))
+              (swap! at-work update d assoc :told true)
+              (b/errln! ctx (str "vs: the Java classes this program names were not compiled, so a use of one is an error: " why)))
+            false)
+            (let [{:keys [said native ready]} (get @at-work d)]
+'''),
+('''              (swap! at-work update d assoc :ready true)
+              nil)))))
+''','''              (swap! at-work update d assoc :ready true)
+              true))
+      true)))
+'''),
+])
+ed('src/vs/main/run.vs',[
+(''';; THE JAVA CLASSES OF A RUN (vs.main.seat) are compiled beside its plan and its session; a program whose classes could not be
+;; compiled is not started, and nothing of its launch is kept
+(defn- seat-whole! "waits until the seat ctx runs with is whole; ends the run when it never will be" [ctx]
+  (when-let [why (seat/whole! ctx)]
+    (die (str "this program is not started: the Java classes it names were not compiled (VS_SEAT=0 starts it without them, a use of one being an error): " why) 1)))
+
+(defn- seated "ctx with the seat of the program file, its build begun when none is kept" [ctx file]
+  (let [c (seat/with-seat ctx file)] (when (:seat-failed c) (seat-whole! c)) (seat/native! c)))
+
+(defn- seat-or-without
+  "a compile's: ctx with the seat of the program file, whole, or without it, saying so: nothing is started here"
+  [ctx file]
+  (let [c (seat/with-seat ctx file)]
+    (if-let [why (seat/whole! c)]
+      (do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) ctx)
+      c)))
+''',''';; THE JAVA CLASSES OF A RUN (vs.main.seat) are compiled beside its plan and its session; nothing of a launch is kept before
+;; they are there, and nothing of one whose classes could not be compiled: such a program is compiled again without them, a use
+;; of one being an error, as where no builder could begin
+(defn- seat-there? "waits for the seat ctx runs with (seat/whole!): true, or false where the run goes without; a build that ended without its seat ends this pass (run-program begins the next)" [ctx]
+  (cond (seat/whole! ctx) true
+        (:seat-failed ctx) false
+        :else (throw (ex-info "the run's Java classes were not compiled" {:vs.main/seat-gone true}))))
+
+(defn- seated "ctx with the seat of the program file, its build begun when none is kept" [ctx file] (seat/native! (seat/with-seat ctx file)))
+
+(defn- seat-or-without "a compile's: ctx with the seat of the program file, whole, or without it" [ctx file]
+  (let [c (seat/with-seat ctx file)] (if (seat/whole! c) c ctx)))
+'''),
+('(fn [how] (seat-whole! ctx) (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of))','(fn [how] (when (seat-there? ctx) (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of)))'),
+('''                           (when (keep-units! p h)''','''                           (when (and (seat-there? ctx) (keep-units! p h))'''),
+('''                         (seat-whole! ctx)   ;; nothing of a launch is kept whose Java classes did not come about
+''',''),
+('''                         (fn [t stem]
+                           (seat-whole! ctx)
+''','''                         (fn [t stem]
+                          (when (seat-there? ctx)
+'''),
+('''                             (launch! (link-of ldir)))))
+''','''                             (launch! (link-of ldir))))))
+'''),
+('''   (seat-whole! ctx)
+''','''   (seat-there? ctx)
+'''),
+])
+ed('src/vs/main/run.vs',[
+("""      :else (mesh-run cctx file workers args capture)))
+    (finally (seat/finish!))))
+""","""      :else (mesh-run cctx file workers args capture)))
+    (catch :default e
+      (if (:vs.main/seat-gone (ex-data e)) (run-program ctx file mode args capture) (throw e)))   ;; once: with-seat knows it failed
+    (finally (seat/finish!))))
+"""),
+])

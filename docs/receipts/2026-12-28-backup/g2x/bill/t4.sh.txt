@@ -1,0 +1,5 @@
+# t4.sh <label> <test>...: each test file alone under the lock, committed vs (tt.sh), at most 120 s each
+B=/tmp/claude-0/s/034846819771/scratchpad/g2x/bill; cd /dev/shm/g2x/me; l=$1; shift; mkdir -p $B/res
+for t in "$@"; do W=bt-$t; [ -e $W ] && rm -r $W
+ while [ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -lt 5000 ]; do sleep 5; done
+ LIM=112 flock /home/user/k6logs/heavy.lock bash tt2.sh $B/w/vs/b/test/vs/${t}_test.vs $W; cp $W/out $B/res/$l.$t.out; cp $W/err $B/res/$l.$t.err; echo "$t $(cat $W/rc) | $(grep -c '^ *FAIL' $W/out) FAIL | $(tail -2 $W/out | tr '\n' ' ' | cut -c1-300)"; rm -r $W; done; echo done

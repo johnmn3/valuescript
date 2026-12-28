@@ -1,0 +1,1 @@
+P=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd $P/th/sp2/t; echo "load $(cut -d' ' -f1-3 /proc/loadavg)"; for i in 1 2; do echo "== records sp2 $i"; bash $P/rr/run.sh sp2 3; done

@@ -1,0 +1,6 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/cli; i=0
+F='^Pick\|^Down\|^Full report\|^/tmp/clojure-\|^$\|^\.cpcache'
+while IFS='|' read -r d a; do i=$((i+1)); n=$(printf %02d $i); r=""
+ for k in out rc files err; do diff <(grep -v "$F" o_jvm/$n.$k | sed 's/ ([a-z.]*:[0-9]*)\././; s/hc_jvm/hc/') <(grep -v "$F" ${2:-o_vs}/$n.$k | sed 's/hc_[a-z]*/hc/') > d.tmp 2>&1 || { r="$r $k"; [ "$1" = v ] && head -8 d.tmp | cut -c1-220; }; done
+ echo "$n ${r:-same} | $a"; done < own.txt
+for k in repo tools; do diff <(sed '/lastUpdated/d' o_jvm/$k.files) <(sed '/lastUpdated/d' ${2:-o_vs}/$k.files) > d.tmp && echo "$k same" || { echo "$k DIFF"; head -20 d.tmp; }; done

@@ -1,0 +1,32 @@
+# The pair's change list (base: bench/after, 3ecb5486b)
+LANDING CONDITION: private-ord (row 3) is a condition of a9cc1fa80bf (the run keeps the records of a program's required files): the front
+must not land without the pair that has it. Main 958fa00a9e2 compiles such a program whole and answers right; our front without private-ord
+runs one file's function for another's, exit 0.
+SECOND LANDING CONDITION: prefix-list-front (row 11) must not land without the pair that has prefix-list-pair (row 10). Today a program with
+[ring.middleware params …] in its ns form is refused, 75; with the front part alone it would get past the check, and the shipped compiler
+reads no prefix list in an ns form, in either bracket ("No such namespace: s", g2x/pfx/ses/out/old/rows).
+AFTER-TEST ON THE BUILT PAIR, as a user has it (HOME installed, no program cache, no VS_*): g2x/ses/late/main/case.sh <tree> 1 <label> and
+<tree> 2 <label>. Main's rows (late/main/main-1, main-2) are what it must print:
+  case 1: a -> `:a1 :a2`; b in its place -> `:b1 :b2`; both files -> `:a1 :a2 :b1 :b2` (our tree, 2026-12-28: `:a1 :a2 :a1 :b2`, wrong)
+  case 2: both files -> `:a1 :a2 :b1 :b2`; a function put in above the letfn, started again -> the same (our tree: does not start)
+
+Apply in this order: g2x/pair/apply.sh; the patches it used: g2x/pair/s/1-…9-. All nine apply together (8:50 AM ET, 12-28: fuzz 0); closures, boot, program_runtime and
+kernel.wasm (eve_core, numtower) assemble and validate; analyzer's and backend's changed forms compile in a session.
+KERNEL TOO: kernel.wasm must be rebuilt (scripts/kernel-rebuild; wat2wasm with --enable-multi-memory): head.patch changes eve_core.vs and
+numtower.vs, which are spliced into kernel.vs. A link alone ships the pair without them.
+
+| # | patch | red | shown without the pair | only on the built pair |
+|---|---|---|---|---|
+| 1 | sibling lets (c9a261c) | inlined_closure_scope_test: 9 of 12 wrong | 12 of 12 with the functions replaced | the test; the speed gate |
+| 2 | head | builder_head_test: 34 builders; two start values: 111 of 20,041 files differ | test 34 -> 0; 0 differ with the preload | two start values, no preload, 0 differing |
+| 3 | private-ord | private-names (late/PRIVATE-NAMES-RED.log): :a1 :a2 :a1 :b2; RECORDS-LOST after a function put in above | names driven in the assembled module | the driver, all cases |
+| 4 | self-slot (+ the missing declare) | one defn twice in a session: clo-76f8c65eec7c9a71, clo-e31321fb8c9ec3ed | called directly: slots -1 -2, next form -1 | the driver's named-fn case |
+| 5 | il-late | driven: a form far down in an earlier file counts as later; inline-order driver on bench/after (7:45 AM): exit 1, u compiled to two different codes (63aa0caee374 / 3e41ac6c0d58) by where s stands in its file; answers right (late/red-inline-order.log) | driven green; reach_test 50/50 (JVM) | the driver; size, compile time, speed (more is inlined across files) |
+| 6 | walk-busy + nth's default type | the same -> before and after a failing form: expand-auto-thread-first, thread-first-core; nth: runs/vr-nil2/w.vs | called directly: left-over state cleared (shipped: kept) | both |
+| 7 | strings | string_literal_lead_byte_test | JVM's answers of the tests | the tests; compile time of one large file, 3 runs before and after |
+| 8 | path-free (front) | library folder moved: 5 definitions compiled again | - | the same script: 0 |
+| 9 | missing-file (front; g2x/miss/missing-file.patch; build.vs, run.vs) | a required file not there: begins a session, exit 1 "unbound fn" (late/main/after-3; main: 75, named) | JVM: miss/t-old.log, t-new.log 11/11, um.log: nothing of usermanager's files called missing | after the FRONT build: run_missing_ns_test, test/hosts/missing-file/driver.vs |
+| 10 | prefix-list-pair (g2x/pfx/prefix-list-pair.patch; analyzer_scope.vs, analyzer.vs, repl/session.vs) | shipped compiler in a session (g2x/pfx/ses/out/old/rows): `(:require [clojure [string :as s]])`, `(clojure [string :as st])`, `(:use [clojure [walk …]])`: "No such namespace: s", "… st", "Unable to resolve symbol: postwalk" | NOTHING of the compiler's part: a session cannot replace parse-require (the shipped one, sent again unchanged, fails too: ses/out/ctl, ctl2, ctl3). REPL's reader on the JVM: old wrong for 5 of 9 specs, new 9 of 9 as Clojure (pfx/repl-old.log, repl-new.log) | ns_prefix_list_test, repl_prefix_list_test; the probes of g2x/pfx/ses/old.in again: none of the 8 E rows (4 errors, 4 definitions missing because of them) |
+| 11 | prefix-list-front (g2x/pfx/prefix-list-front.patch, on top of row 9; main/read.vs, main/compose.vs, main/build.vs, toolchain/served.vs: all four rows of front.sources) | JVM: require_specs_test on the old readers: 13 of 19 wrong; compojure's handler.clj: needs ring.middleware instead of its 6 libraries (pfx/needs-old.log) | JVM: 19 of 19; needs of 1,320 files: only handler.clj changed, 0 unlike Clojure (needs-new.log); macro finder: old 11 of 15, new 15 of 15, same list over 1,320 files (served-old.log, served-new.log) | after the FRONT build, with row 10's pair: require_specs_test, served_macro_specs_test, run_missing_ns_test; valuescript-run.scans written again by that build (the scans' kinds are v2 now, compose.vs) |
+
+OUT: moved-tree and identity-key-edge (John), Byte, proxy, instance? (parked).

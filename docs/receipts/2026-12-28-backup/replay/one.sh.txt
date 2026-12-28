@@ -1,0 +1,10 @@
+# one.sh <label> <embedder>: usermanager's compile session alone, from after-3's kept input; fresh object cache, its own stamps
+S=/tmp/claude-0/s/034846819771/scratchpad; B=$S/bench; H=$B/runs/rep-home; T=$B/${TREE:-after}; E=${2:-$T/src/engine/aot/out/vs-embed-native}; W=/dev/shm/rx/rep; L=$B/runs/rep/$1
+[ -e $L ] && { echo exists; exit 1; }; mkdir -p $L; D=$(ls -d $B/runs/after-3/kept/run-records/*/*/dumped); w=$H/work; rm -rf "${H:?}/work" "${H:?}/.cache/vs/aot"; mkdir $w; mkdir -p $H/.cache/vs/aot
+if [ -n "$IN" ]; then cp -p $W/i-$IN/w/* $w/; else (cd $D && ls | grep -v '^m[0-9]*\.wasm$\|^d[0-9]*\.rec$\|^p\.rec$\|^harvest' | while read -r f; do cp -p "$f" $w/; done); fi; if [ -n "$WARM" ]; then cp -a /dev/shm/rx/um3/aot/. $H/.cache/vs/aot/; else cp -a /dev/shm/rx/um3/aot/.toolchain $H/.cache/vs/aot/; fi
+cd $H; s=$(date +%s%N); echo "label $1, started $(TZ=America/New_York date '+%-I:%M:%S %p ET'), embedder $(sha256sum $E | cut -c1-12), load $(cut -c1-15 /proc/loadavg)" | tee $L/log
+setsid env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt VSROOT=$T PWD=$H $XENV $E --exec-load abi --dir "$w::/" $T/src/vs/kernel/wasm/valuescript-dev.wasm session lazy macros library session.vs < $W/${IN:+i-$IN/}in 2> >(perl -MTime::HiRes=time -ne 'BEGIN{$|=1} printf "%.3f %s", time, $_' > $L/err) | perl -MTime::HiRes=time -ne 'BEGIN{$|=1} printf "%.3f %s", time, $_' > $L/rows & p=$!
+python3 -I $B/samp.py $L/procs $(jobs -p %1) $s > /dev/null 2>&1 & q=$!
+wait $p; e=$(date +%s%N); echo "session $(( (e-s)/1000000 )) ms" | tee -a $L/log; wait $q
+echo "differs from the launch's: $(diff -rq $D $w | wc -l)" | tee -a $L/log; diff -rq $D $w | head -5 | cut -c1-250 | tee -a $L/log; grep 'native code:' $L/err | cut -c1-200 | tee -a $L/log
+echo REP-END | tee -a $L/log

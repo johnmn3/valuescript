@@ -1,0 +1,2 @@
+bash /tmp/claude-0/s/034846819771/scratchpad/la/s3/w11/m/emit-boot.sh; L=/tmp/claude-0/s/034846819771/scratchpad/la; source /home/user/k6logs/env
+cd $L/p5/nb && python3 -I -c "import sys; sys.path.insert(0,'.'); sys.dont_write_bytecode=True; exec(open('mkb.py').read())" $L/ptree/h11.wasm $L/s3/w11/hc-h.wasm; ls -la $L/s3/w11/hc-h.wasm

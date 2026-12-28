@@ -1,0 +1,38 @@
+# fnat.py <wasm> <symtab-name|index> <out.wat>: one function's body as text
+import sys,struct,subprocess
+f,q,o=sys.argv[1:4]; b=open(f,'rb').read()
+def u(p):
+    r=s=0
+    while 1:
+        c=b[p]; p+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,p
+p=8; S={}
+while p<len(b):
+    i=b[p]; n,q2=u(p+1); S[i]=(q2,q2+n); p=q2+n
+ni=0; p,e=S[2]; c,p=u(p)
+for _ in range(c):
+    n,p=u(p); m=b[p:p+n]; p+=n; n,p=u(p); m=b[p:p+n]; p+=n; k=b[p]; p+=1
+    if k==0: _,p=u(p); ni+=1
+    elif k==1: p+=1; fl,p=u(p); _,p=u(p); p=(u(p)[1] if fl&1 else p)
+    elif k==2: fl,p=u(p); _,p=u(p); p=(u(p)[1] if fl&1 else p)
+    elif k==3: p+=2
+    elif k==4: p+=1; _,p=u(p)
+idx=int(q); p,e=S[10]; c,p=u(p)
+for j in range(c):
+    n,p=u(p)
+    if j+ni==idx: body=b[p:p+n]; print('imports',ni,'size',n); break
+    p+=n
+# a module of the same sections, every other body `unreachable`
+def leb(x):
+    r=b''
+    while 1:
+        c=x&127; x>>=7; r+=bytes([c|(128 if x else 0)])
+        if not x: return r
+out=b[:8]; p=8
+while p<len(b):
+    i=b[p]; n,q2=u(p+1)
+    if i==10: B=leb(c)+b''.join((leb(len(body))+body) if j+ni==idx else b'\x03\x00\x00\x0b' for j in range(c)); out+=b'\x0a'+leb(len(B))+B
+    elif i==11 or i==12 or i==0: pass
+    else: out+=b[p:q2+n]
+    p=q2+n
+open(o,'wb').write(out)

@@ -1,0 +1,30 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/T2/src/engine/aot/vs-aot.c'
+s=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/edits/vs-aot.c.b1',encoding='utf-8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+r('''static int native_translator(const char *cache, const char *tid, char *out, size_t n) {
+  const char *given = getenv("VS_AOT_MODC");
+  if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+  if (jvm_reachable()) return 0;
+''','''/* A SMALL MODULE IS TRANSLATED WITHOUT A JVM, where the pack has the native translator: a JVM's start is most of such a
+ * module's build. The C is the same bytes (toolchain/build-modc-native.vs's gate). MEASURED (2026-12-27, x86_64, 4 cores): a
+ * record of 174 B took 6-7 ms and one of 3,978 B 10 ms natively; a compile session's 215 records 37,956 ms through a JVM
+ * each. A large module stays with the JVM where there is one: it has the larger heap, and is the faster there (one of 11 C
+ * files: 1,781 ms, natively 2,975). */
+#define NATIVE_BYTES (64 * 1024)
+/* bytes: the module's size; 0 when it is not known (asked in general) */
+static int native_translator(const char *cache, const char *tid, long long bytes, char *out, size_t n) {
+  const char *given = getenv("VS_AOT_MODC");
+  if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+  if (jvm_reachable() && (bytes <= 0 || bytes > NATIVE_BYTES)) return 0;
+''')
+r('if (native_translator(cache, tid, nat, sizeof nat)) {','if (native_translator(cache, tid, 0, nat, sizeof nat)) {')
+r('static int emitter_ready(const char *cache, const char *tid, const char *log,','static int emitter_ready(const char *cache, const char *tid, const char *wasm, const char *log,')
+r('''  int ok = 1, native = native_translator(cache, tid, nat, nn);   /* no JVM: ModC as a native executable */''','''  struct stat ws;
+  int ok = 1, native = native_translator(cache, tid, !wasm || stat(wasm, &ws) ? 0 : (long long) ws.st_size, nat, nn);   /* ModC as a native executable */''')
+r('''int native = 0, ok = emitter_ready(cache, tid, log, nat,''','''int native = 0, ok = emitter_ready(cache, tid, wasm, log, nat,''')
+r('''int ok = emitter_ready(cache, tid, log, nat,''','''int ok = emitter_ready(cache, tid, NULL, log, nat,''')
+r('''    if (native) fprintf(stderr, "vs-aot: no JVM: emitting with''','''    if (native && !jvm_reachable()) fprintf(stderr, "vs-aot: no JVM: emitting with''')
+r('if (native_translator(cache, tid, nat, sizeof nat)) die_too_large','if (native_translator(cache, tid, 0, nat, sizeof nat)) die_too_large')
+open(p,'w',encoding='utf-8').write(s)

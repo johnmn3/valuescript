@@ -1,0 +1,17 @@
+import re,json
+rows={};s=None
+def fin():
+    global cur
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/slices.rx'):
+    if l.startswith('== '): s=l[3:].strip(); d=[]
+    m=re.match(r'\s+([\d.]+) D (\d+) (\d+) \d+ (\d+) (\d+)',l)
+    if m: d.append((float(m[1]),int(m[2]),int(m[3]),int(m[4]),int(m[5])))
+    m=re.match(r'\s+installs (\d+) done at ([\d.]+); end ([\d.]+)',l)
+    if m and s and len(d)>=3:
+        inst=float(m[2]); load=d[-3]; pre=d[-4][0] if len(d)>3 else inst
+        rows[s]=dict(n=int(m[1]),inst=inst,facts=max(0,pre-inst),nf=len(d)-3,load=load[0]-pre,emit=d[-2][0]-load[0],dump=float(m[3])-d[-2][0],end=float(m[3]),pages=d[-1][3])
+json.dump(rows,open('/tmp/claude-0/s/034846819771/scratchpad/g2x/par/split.json','w'),indent=0)
+for k in('inst','facts','load','emit','dump','end'): print(k,round(sum(r[k] for r in rows.values()),1))
+big=[r for r in rows.values() if r['n']>15]; sm=[r for r in rows.values() if r['n']<=15]
+for nm,g in(('big',big),('small',sm)):
+    print(nm,len(g),{k:round(sum(r[k] for r in g),1) for k in('inst','facts','load','emit','dump','end')},'pages max',max(r['pages'] for r in g))

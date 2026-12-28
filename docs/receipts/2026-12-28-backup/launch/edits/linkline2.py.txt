@@ -1,0 +1,43 @@
+# linkline2.py <cc-wasm-boot.c>: the kept line's key holds the module itself and the driver's own flags; one command only
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r(''' * beside the module, the linker's name and then a word a line, the objects' place and the output's as marks, under the sha256 of the module's
+ * name, the folder and the flags; a link that fails by a kept line (the host's C library or compiler was
+ * replaced) forgets it and asks again. No line is kept of a link that also compiles, or whose objects do not stand
+ * together. */''',''' * beside the module, the linker's name and then a word a line, the objects' place and the output's as marks, under the sha256
+ * of the compiler (the module file's name, size and time, as cwasm_init's), the folder and the flags, the caller's and the
+ * driver's own (defaults: target, resource folder, sysroot). A link that fails by a kept line (the host's C library was
+ * replaced) forgets it and asks again. No line is kept of a link that also compiles, whose objects do not stand together,
+ * or that clang says in more than one command. */''')
+r('''  sha256 s;
+  char hex[65];
+  sha_init(&s);
+  sha_update(&s, "link-line-v1", 13);
+  sha_update(&s, CWASM[0] ? CWASM : MODULE, strlen(CWASM[0] ? CWASM : MODULE) + 1);
+  sha_update(&s, CWD, strlen(CWD) + 1);
+''','''  sha256 s;
+  char hex[65], id[80];
+  struct stat ms;
+  char **d = calloc((size_t) nf + 64, sizeof *d);
+  if (!d || stat(MODULE, &ms) != 0) { free(d); return 0; }
+  sha_init(&s);
+  sha_update(&s, "link-line-v1", 13);
+  sha_update(&s, MODULE, strlen(MODULE) + 1);
+  snprintf(id, sizeof id, "%llx-%llx", (unsigned long long) ms.st_size, (unsigned long long) ms.st_mtime);
+  sha_update(&s, id, strlen(id) + 1);
+  sha_update(&s, CWD, strlen(CWD) + 1);
+  for (int i = 0, k = defaults(d, 0, nf, flags); i < k; i++) sha_update(&s, d[i], strlen(d[i]) + 1);
+  sha_update(&s, "", 1);
+  free(d);
+''')
+r('''    int ran = 0;
+    if (rc != 0 && text) fputs(text, stderr);
+''','''    int ran = 0, cmds = 0;
+    for (char *l = text; l && *l; l += strcspn(l, "\\n"), l += *l == '\\n') cmds += l[strspn(l, " ")] == '"';
+    if (rc != 0 && text) fputs(text, stderr);
+''')
+r('if (rc == 0 && lname[0] && !ran) line_keep(','if (rc == 0 && lname[0] && cmds == 1) line_keep(')
+open(p,'w',encoding='utf-8').write(s)

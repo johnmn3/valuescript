@@ -1,0 +1,48 @@
+import sys,os,struct
+exec(open('wmap.py').read())
+# one-function module: same types, functions imported by count is hard; decode by hand
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/src/vs/main/front.wasm'
+f=parse(P); fi=len(f['imp'])
+N={}
+for l in open(P[:-4]+'names',encoding='latin1'):
+    a=l.rstrip('\n').split('\t')
+    if a[0].isdigit(): N[int(a[0])]=a[1]
+OP={0:'unreachable',1:'nop',5:'else',0xb:'end',0xf:'return',0x1a:'drop',0x1b:'select',0x45:'i32.eqz',0x46:'i32.eq',0x47:'i32.ne',0x48:'i32.lt_s',0x49:'i32.lt_u',0x4a:'i32.gt_s',0x4b:'i32.gt_u',0x4c:'i32.le_s',0x4d:'i32.le_u',0x4e:'i32.ge_s',0x4f:'i32.ge_u',0x50:'i64.eqz',0x51:'i64.eq',0x52:'i64.ne',0x53:'i64.lt_s',0x6a:'i32.add',0x6b:'i32.sub',0x6c:'i32.mul',0x71:'i32.and',0x72:'i32.or',0x73:'i32.xor',0x74:'i32.shl',0x75:'i32.shr_s',0x76:'i32.shr_u',0x7c:'i64.add',0x7d:'i64.sub',0xa7:'i32.wrap_i64',0xac:'i64.extend_i32_s',0xb7:'f64.convert_i32_s',0xaa:'i32.trunc_f64_s'}
+def dis(x):
+    b=f['C'][x-fi]; n,i=leb(b,0); L=[]
+    for _ in range(n): c,i=leb(b,i); L.append((c,hex(b[i]))); i+=1
+    p,r=f['T'][f['F'][x-fi]]; print('func',x,N.get(x),'params',len(p),'results',len(r),'locals',L,'bytes',len(b)); d=1
+    while i<len(b):
+        o=b[i]; i+=1; a=''
+        if o in(2,3,4,6):
+            if b[i] in(0x40,0x7f,0x7e,0x7d,0x7c,0x7b,0x70,0x6f): a=hex(b[i]); i+=1
+            else: a,i=leb(b,i)
+            print('  '*d+{2:'block',3:'loop',4:'if',6:'try'}[o],a); d+=1; continue
+        if o==0xb: d-=1
+        nm=OP.get(o,hex(o))
+        if o in(0x10,0x12): v,i=leb(b,i); nm='call'; a=N.get(v,'U_%d'%v)
+        elif o in(12,13): a,i=leb(b,i); nm={12:'br',13:'br_if'}[o]
+        elif o in(7,8,9,0x18): a,i=leb(b,i); nm={7:'catch',8:'throw'}.get(o,hex(o))
+        elif o in(0x20,0x21,0x22,0x23,0x24): a,i=leb(b,i); nm={0x20:'get',0x21:'set',0x22:'tee',0x23:'global.get',0x24:'global.set'}[o]
+        elif o==14:
+            c,i=leb(b,i)
+            for _ in range(c+1): _,i=leb(b,i)
+            nm='br_table'
+        elif o in(0x11,0x13): t,i=leb(b,i); _,i=leb(b,i); nm='call_indirect';a=t
+        elif 0x28<=o<=0x3e: _,i=leb(b,i); a,i=leb(b,i); nm={0x28:'i32.load',0x29:'i64.load',0x2b:'f64.load',0x2d:'i32.load8_u',0x36:'i32.store',0x37:'i64.store',0x39:'f64.store'}.get(o,hex(o))
+        elif o in(0x41,0x42):
+            v=s=0
+            while 1:
+                y=b[i]; i+=1; v|=(y&127)<<s; s+=7
+                if y<128: break
+            if y&64: v-=1<<s
+            nm={0x41:'i32',0x42:'i64'}[o]+'.const'; a=v
+        elif o==0x44: a=struct.unpack('<d',b[i:i+8])[0]; i+=8; nm='f64.const'
+        elif o==0xd0 or o==0xd2: _,i=leb(b,i)
+        elif o==0xfc: s,i=leb(b,i); a=s; i+=2 if s in(10,) else 1 if s==11 else 0
+        elif o==0xfe: s,i=leb(b,i); a='atomic %x'%s; i+=1 if s==3 else 0; 
+        elif o==0x1c: c,i=leb(b,i); i+=c; nm='select'
+        if o==0xfe and s!=3: _,i=leb(b,i); _,i=leb(b,i)
+        print('  '*(d-(o==5))+nm,a)
+if __name__=='__main__':
+    for x in sys.argv[1:]: dis(int(x))

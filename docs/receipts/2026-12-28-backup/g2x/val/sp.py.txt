@@ -1,0 +1,44 @@
+import sys,re,subprocess; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/g2x')
+from w import *
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/val/map.py').read()); P=idx('/home/user/k6img/P/src/vs/kernel/wasm/program_runtime.vs'); B=idx('b/src/vs/kernel/wasm/program_runtime.vs')
+D=2035; C5='/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/'
+m=M(C5+'byform.wasm'); n=m.nimp; new={}
+one=m.fty[5167-n]; two=m.fty[3904-n]
+for f,t in (('ld_byname',one),('bynamep',two),('unboundp',one),('fn_unbound',one)): new[f]=n+len(m.code); m.code.append(b''); m.fty.append(t)
+names={}
+for l in open(C5+'byform.names',encoding='latin1'):
+    q=l.rstrip('\n').split('\t')
+    if q[0].isdigit(): names.setdefault(int(q[0]),[]).append(q[-1])
+glob={}
+K={}  # imports of other modules: kernel/x -> index by name
+for i,v in names.items():
+    for x in v: K.setdefault(x,i)
+import json; LL=json.load(open('L.json'))
+def res(x):
+    if x in LL and x not in new and x not in('ld_byname',): return LL[x]
+    if x in new: return new[x]
+    if x in P: return P[x]+D
+    g=re.match(r'(kernel|vars|closures|runtime|bake)_(.*)$',x)
+    assert g,x
+    for k in ('%s/%s'%(g[1],g[2]),'%s/%s'%(g[1],g[2].replace('_','-'))):
+        if k in K: return K[k]
+    raise Exception(x+' '+str([k for k in K if g[2].replace('_','-') in k or g[2] in k][:6]))
+def put(at,file):
+    w=open(file).read(); w=w[:w.rindex('(export')] if '(export' in w else w
+    calls=sorted(set(re.findall(r'\(call \$([^\s()]+)',w))|set(re.findall(r'\bcall \$([^\s()]+)',w)))
+    for c in calls: w=re.sub(r'call \$%s(?=[\s()])'%re.escape(c),'call %d'%res(c),w)
+    glo=set(re.findall(r'global\.\w+ \$?\S+',w)); print(file,at,{c:res(c) for c in calls},glo)
+    open('f.wat','w').write('(module (memory 1) '+w+')'); subprocess.run(['wat2wasm','--no-check','f.wat','-o','f.wasm'],check=True)
+    m.code[at-n]=M('f.wasm').code[0]
+put(3724,'o16891689.wat'); put(3725,'o16891690.wat'); put(P['redef_var']+D,'o18491849.wat'); put(5167,'o31313131.wat')
+for f,o in (('ld_byname','o31313132.wat'),('bynamep','o32823282.wat'),('unboundp','o32823283.wat'),('fn_unbound','o32823284.wat')): put(new[f],o)
+mem=[]
+for i,v in names.items():
+    g=[re.match(r'DIRECT/redef-(\d)$',x) for x in v]; g=[x for x in g if x]
+    if not g: continue
+    k=int(g[0][1]); c=m.code[i-n]
+    if b'\x10'+U(5212) in c and b'\x10'+U(3904) in c:
+        a=b''.join(b'\x20'+U(j) for j in range(k+1)); t=re.search(re.escape(b'\x0b'+a)+rb'\x10(...?)\x0b\x0b$',c,re.S); assert t,(i,k)
+        m.code[i-n]=c[:t.start()]+b'\x20'+U(k)+b'\x10'+U(new['fn_unbound'])+b'\x1a'+c[t.start():]; mem.append((i,k))
+print('members',mem,new); open('p.wasm','wb').write(m.out())
+import json; json.dump({'own':[3724,3725,P['redef_var']+D,5167]+[i for i,k in mem],'new':new},open('own.json','w'))

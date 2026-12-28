@@ -1,0 +1,38 @@
+"""lf_name, lf_cid, il_late driven: argv kernel.wasm runtime.wasm pr.wasm old|new; vars' two rows are a table by text here"""
+import ctypes, os, sys, argparse
+T="/home/user/valuescript/toolchain/wasm-threads/tests"
+sys.path.insert(0,T); sys.path.insert(0,T+"/atom-domain")
+import kernel_direct_pin_retire_threads as H, wasmtime as w
+C=[c for c in vars(H).values() if isinstance(c,type) and hasattr(c,"_inst")][0]; old=C._inst; tab={}; S=None
+def text(o): n=ctypes.c_int32.from_address(S.W.base+o+16).value; return ctypes.string_at(S.W.base+o+24,n)
+def st(k,v): tab[text(k)]=v; return v
+def inst(self,mod,prov):
+    prov=dict(prov)
+    for im in mod.imports:
+        if im.module=="vars" and im.name=="vr-set": prov["vr-set"]=w.Func(self.store,im.type,st)
+        if im.module=="vars" and im.name=="vr-find-str": prov["vr-find-str"]=w.Func(self.store,im.type,lambda k: tab.get(text(k),0))
+    return old(self,mod,prov)
+C._inst=inst
+import kernel_direct_tally as R, spike
+new=sys.argv[4]=="new"; a=argparse.Namespace(kernel=sys.argv[1], pr=sys.argv[3]); spike.RUNTIME=sys.argv[2]
+S=R.world(a); K=S.t[0].K; Pp=S.t[0].P; bad=0
+def intern(t):
+    b=K["alloc_block"](6); ctypes.memmove(S.W.base+b,t,len(t)); return K["string_intern"](b,len(t))
+def check(what,ok):
+    global bad; bad+=not ok; print("ok  " if ok else "FAIL",what)
+# one form whose expansion holds two letfns: their code is A and B
+src=intern(b"(pair)"); ns=intern(b"k.a"); A,B=intern(b"code A"),intern(b"code B")
+name=(lambda c: text(Pp["t-lfname"](Pp["t-lfcid"](c)))) if new else (lambda c: text(Pp["t-lfname"]())) if len(sys.argv)>5 else (lambda c: text(Pp["t-lfname"](c)))
+def form(): Pp["formtext"](ns,src,0,6)
+form(); a1,b1=name(A),name(B); print("  first session",a1,b1)
+tab.clear(); form(); b2=name(B); print("  B alone, a second session",b2)
+check("B compiled alone does not take A's name",b2!=a1)
+tab.clear(); form(); a3,b3=name(A),name(B); check("both again: the same two names",(a3,b3)==(a1,b1))
+# il_late: k.a/s, form number fs of request us, seen from form fc of request uc
+if len(sys.argv)>5: sys.exit(bool(bad))   # v1: the names only
+box=Pp["t-box"]; late=Pp["t-illate"]; s=intern(b"k.a/s")
+def says(fs,us,fc,uc):
+    tab.clear(); tab[b"\x01ef:k.a/s"]=box(fs); tab[b"\x01iu:k.a/s"]=box(us); tab[b"\x01ilf"]=box(fc); tab[b"\x01us:"]=box(uc); return bool(late(s))
+check("a later form of the same request is later",says(9,2,3,2)); check("an earlier form of it is not",not says(3,2,9,2)); check("its own form is not",not says(3,2,3,2))
+check("a form far down in an earlier request's file is not later",not says(9,1,3,2)); check("a form near the top of one is not",not says(3,1,9,2))
+print("RESULT:","PASS" if not bad else "FAIL (%d)"%bad); sys.exit(bool(bad))

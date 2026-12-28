@@ -1,0 +1,32 @@
+# mkhv1.py <commit> <dir>: hv's folder with the sources of a commit of f10, cutx.vs from its run.vs: session-cut, cut-harvest! and what they use
+import subprocess,sys,re,os,shutil
+C,D=sys.argv[1:3]; F='/tmp/claude-0/s/034846819771/scratchpad/la/s3/f10'; H='/dev/shm/rx/wv/hv'
+def show(p): return open(F+'/'+p,'rb').read() if C=='WT' else subprocess.run(['git','-C',F,'show',C+':'+p],capture_output=True,check=True).stdout
+os.makedirs(D+'/vs/main',exist_ok=True); os.makedirs(D+'/vs/toolchain',exist_ok=True)
+for x in ['img.key','img.names','img.symtab','img.wasm']:
+    if not os.path.exists(f'{D}/{x}'): os.link(f'{H}/{x}',f'{D}/{x}')
+for x in ['in','lay']: subprocess.run(['cp','-rlT',f'{H}/{x}',f'{D}/{x}'],check=True) if not os.path.exists(f'{D}/{x}') else 0
+for x in ['build','java','seat','test']: shutil.copy(f'{H}/vs/main/{x}.vs',f'{D}/vs/main/{x}.vs')
+for x in ['cut','fs','plan','read']: open(f'{D}/vs/main/{x}.vs','wb').write(show(f'src/vs/main/{x}.vs'))
+for x in os.listdir(H+'/vs/toolchain'): open(f'{D}/vs/toolchain/{x}','wb').write(show('src/vs/toolchain/'+x))
+t=show('src/vs/main/run.vs').decode('latin1')
+# top-level forms: from a line that starts with ( to the next such line
+fs=[x for x in re.split(r'(?m)^(?=\()',t) if x.startswith('(')]
+nm={}
+for f in fs:
+    m=re.match(r'\(def[a-z-]*\s+(?:\^:private\s+)?([^\s()]+)',f)
+    if m: nm[m.group(1)]=f
+old=open(H+'/vs/main/cutx.vs',encoding='latin1').read().split('(def ^:private steps-ended')[0]
+have=set(re.findall(r'\(defn?-?\s+(?:\^:private\s+)?([^\s()]+)',old))
+want=set(); todo=['session-cut','cut-harvest!']
+while todo:
+    x=todo.pop()
+    if x in want or x in have or x in ('env','mine'): continue
+    want.add(x)
+    b=re.sub(r'"(?:\\.|[^"\\])*"','""',nm[x])
+    b=re.sub(r';[^\n]*','',b)
+    for w in set(re.findall(r'[^\s()\[\]{}\'`@#"^,]+',b)):
+        if w in nm and w not in want: todo.append(w)
+o=old+''.join(re.sub(r'\(defn- (cut-harvest!|session-cut)(?=\s)',r'(defn \1',nm[n]) for n in nm if n in want)
+open(D+'/vs/main/cutx.vs','w',encoding='latin1').write(o)
+print(len(want),sorted(want))

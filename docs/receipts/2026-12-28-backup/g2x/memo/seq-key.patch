@@ -1,0 +1,143 @@
+diff -ruN a/src/vs/kernel/wasm/program_runtime.vs b/src/vs/kernel/wasm/program_runtime.vs
+--- a/src/vs/kernel/wasm/program_runtime.vs	2026-12-27 09:35:38.055636250 +0000
++++ b/src/vs/kernel/wasm/program_runtime.vs	2026-12-27 10:03:50.847736875 +0000
+@@ -10168,6 +10168,7 @@
+          (wasm/when (sst_p x)
+            (wasm/when (wasm/zero? (wasm/bit-or (fmp x) (wasm/bit-or (lrp x) (lvp x))))
+              (wasm/return (pg_tkr (sst_canon x)))))
++         (wasm/when (seqkeyp x) (wasm/return (pg_tkr (kcanon_key (seqkey_v x)))))   ;; THE SEQ AS A KEY: by its items
+          ;; any other value — a fn (a closure, an fn object), an atom, a Java array … — keys by its IDENTITY ($ident_key),
+          ;; as Clojure's Object.hashCode / equals key it (UP1 finish unit 9; a trap before: c0093–c0095 c6157)
+          (ident_key x)))
+@@ -10187,7 +10188,7 @@
+      ;; registers the first block of a SHA, so `keys` answers an equal collection). With the kernel halves landed the
+      ;; copy decides the key only for a ROPE (the kernel images a rope by reference) and a LIST (a list node holds its
+      ;; element inline, a leaf's 20..23 pad bytes included); elsewhere it is one redundant copy per key operation. A
+-     ;; builder or a lazy seq is keyed as it is.
++     ;; seq (a builder's view, a lazy seq, a cons cell) is keyed as the vector of its items ($seqkey_v); a bare builder as it is.
+      (wasm/defn- kcanon_elt [e own]
+        (wasm/let [r 0]
+          (wasm/when (wasm/<= e 65535) (wasm/return e))   ;; nil sentinel, raw scalars
+@@ -10216,6 +10217,7 @@
+          ;; unrouted it imaged by where it sits, apart from the equal marked Long / BIGINT element (MD-1 Defect 1)
+          (wasm/when (wasm/bit-or (xkind e) (wasm/bit-or (lngmp e) (wasm/bit-or (wasm/= (nkind e) 1) (wasm/= (nkind e) 0))))
+            (wasm/return (ncanon e 1)))
++         (wasm/when (seqkeyp e) (wasm/return (kcanon (seqkey_v e) 1)))   ;; THE SEQ AS A KEY
+          e))
+      ;; A root that is not its OWN block — a kernel LIST node's inline copy of it (runtime_nth answers the node's inline
+      ;; region, and a map's seq is such a list of its entries) or a block copied out of one ($lix's $lcopy) — carries the
+@@ -22391,6 +22393,7 @@
+        (wasm/when (binp a) (wasm/return (bin_key a)))   ;; a BINARY, by its bytes, as $k7tokey ($bin_key)
+        (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a (wasm/shl (wasm/memory-size) 16)))
+          (wasm/when (wasm/= (wasm/i32-load a) -151587082) (wasm/return (num_key a))))   ;; a FLOAT64 ($num_key, UP1 A2 slice 4)
++       (wasm/when (seqkeyp a) (wasm/set! a (seqkey_v a)))   ;; THE SEQ AS A KEY
+        (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (ident_key a)))   ;; by its identity, as $k7tokey (UP1 finish 9)
+        (pg_tkr (kcanon_key a)))
+      ;; ── three core names the program legs call by name and the pair has no body for
+@@ -98044,7 +98047,13 @@
+          (wasm/if (tupp x)
+            (wasm/set! x (tup_items x))
+            (wasm/when (recp x) (wasm/set! x (rec_mat x))))
+-         (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return (dskey k)))
++         (wasm/when (wasm/zero? (k7_collrootp x))
++           ;; THE SEQ AS A KEY: a builder, a delayed seq or a cell, by the first word (a text pays one load), or no such key
++           (wasm/set! b (wasm/i32-load x))
++           (wasm/when (wasm/zero? (wasm/bit-or (wasm/= b 1111704385) (wasm/bit-or (wasm/= b 1364417100) (wasm/= b 1397641027))))
++             (wasm/return (dskey k)))
++           (wasm/when (wasm/zero? (seqkeyp x)) (wasm/return (dskey k)))
++           (wasm/set! x (seqkey_v x)))
+          (wasm/when (nstoredp x) (wasm/set! x (kcanon_key x)))   ;; it may run a program's code (a record's map) or take runs of its own: before this one's
+          (wasm/set! b (kernel/tally_ds_run 128))   ;; the leaf @0..56; @64 the slot its image is written in
+          (wasm/when (wasm/zero? b) (wasm/return (dskey k)))
+@@ -98113,6 +98122,18 @@
+              (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
+              (wasm/br again)))
+          (wasm/unreachable)))
++     ;; ── THE SEQ AS A KEY ── appended, so no function index moves.
++     ;; `=` and `hash` read any seq by its items, so it keys as the vector of them, as a list does ($kcanon_raw): a view of a
++     ;; builder (the rest list of a call, rest, sort, map over a vector) and a delayed seq or a cons cell, realized whole. No
++     ;; kernel root, it keyed by where it sat ($ident_key), and the map that kept those five bytes held nothing there: the
++     ;; seq went with its call, the next call's stood at its address, and asking by that one answered the other's value.
++     ;; MEASURED before (2026-12-27, pair of 3c86b0240fc): `(memoize f)` over seven strings answered another string's value
++     ;; for some; `(get {[1 2] :a} (rest [0 1 2]))` answered nil
++     (wasm/defn- seqkeyp [x]
++       (wasm/bit-or (lzfam_p x) (seqp x)))
++     (wasm/defn- seqkey_v [x]
++       (wasm/when (lzfam_p x) (wasm/set! x (lzall x)))
++       (wasm/if (acc_is x) (accvec x) x))
+      ;; ── A COLLECTION KEY'S PROBE ── end
+ ))
+      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
+diff -ruN a/test/vs/seq_key_test.vs b/test/vs/seq_key_test.vs
+--- a/test/vs/seq_key_test.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/test/vs/seq_key_test.vs	2026-12-27 10:03:27.402295593 +0000
+@@ -0,0 +1,69 @@
++;; seq_key_test.vs — a seq keys a map or a set by its items, as `=` and `hash` read it: the rest list of a call, `rest`,
++;; `map`, `sort` (src/vs/kernel/wasm/program_runtime.vs THE SEQ AS A KEY). Before, it keyed by where it sat, and nothing held
++;; it there: a later call's rest list stood at the same address, and `(memoize f)` answered another argument's value.
++;; Every expected value is Clojure 1.12.1's.
++(ns vs.seq-key-test
++  (:require [clojure.test :refer [deftest is testing]]))
++
++(def names (vec (concat ["m.vs" "a.txt" (str "a" "x")] ["bb.txx" "ccc.t" "lib/one" "lib/two"] (map #(str "n" %) (range 200)))))
++(defn sig [n] (str (count n) ":" n))
++(defn wrong [f] (count (remove (fn [n] (= (f n) (sig n))) names)))
++(def rest-of "a function read from an atom: its call packs the rest list, no caller builds it" (atom (fn [& r] r)))
++(defn seqs "the same two items through every kind of seq" [a b]
++  [(@rest-of a b) (apply (fn [x & r] r) 0 [a b]) (list a b) (map identity [a b]) (rest [0 a b]) (next [0 a b]) (seq [a b]) (cons a (lazy-seq [b]))
++   (concat [a] [b]) (first (partition 2 [a b])) (take 2 [a b 0]) (drop 1 [0 a b]) (for [x [a b]] x) (sort [b a]) (reverse [b a])])
++
++(deftest memoize-answers-its-own-argument
++  (let [n (atom 0) f (memoize (fn [x] (swap! n inc) (sig x)))]
++    (is (= [0 0 0] [(wrong f) (wrong f) (wrong f)]))
++    (is (= (count names) @n) "each argument computed once"))
++  (let [n (atom 0) f (memoize (fn [a b] (swap! n inc) [a b]))]
++    (is (every? (fn [i] (= [i (inc i)] (f i (inc i)))) (concat (range 300) (range 300))))
++    (is (= 300 @n))))
++
++(deftest a-map-in-an-atom-keyed-by-the-rest-list
++  (let [a (atom {}) f (fn [& k] (let [m @a] (if (contains? m k) (get m k) (let [v (apply sig k)] (swap! a assoc k v) v))))]
++    (is (= [0 0] [(wrong f) (wrong f)]))
++    (is (= (count names) (count @a))))
++  (let [a (atom {}) f (fn [& k] (if-let [e (find @a k)] (val e) (let [v (apply sig k)] (swap! a assoc k v) v)))]
++    (is (= [0 0] [(wrong f) (wrong f)]))))
++
++(deftest a-seq-is-one-key-with-its-equals
++  (let [ks (seqs 1 2) m {[1 2] :v}]
++    (is (every? #(= :v (get m %)) ks))
++    (is (every? #(= [:v :v] (let [m (assoc {} % :v)] [(get m [1 2]) (get m '(1 2))])) ks))
++    (is (every? #(= {[1 2] :w} (assoc m % :w)) ks))
++    (is (every? #(= {} (dissoc m %)) ks))
++    (is (every? #(= {[1 2] [:v]} (update m % vector)) ks))
++    (is (every? #(nil? (get m %)) (seqs 1 3)))))
++
++(deftest sets-and-the-core-fns-over-them
++  (let [ks (seqs 1 2)]
++    (is (every? #(contains? #{[1 2]} %) ks))
++    (is (every? #(= #{} (disj #{[1 2]} %)) ks))
++    (is (= [1 1 1 1] [(count (set ks)) (count (distinct ks)) (count (group-by identity ks)) (count (zipmap ks (range)))]))
++    (is (true? (= {[1 2] (count ks)} (frequencies ks))) "the map itself is not printed: before, its key named a block that was gone, and printing it trapped")
++    (is (true? (= {[1 2] 2 [2 1] 2} (frequencies (partition 2 1 [1 2 1 2 1])))))
++    (is (= [["ab" "ba"] ["cd"]] (sort-by count > (vals (group-by sort ["ab" "cd" "ba"])))))))
++
++(deftest inside-another-key
++  (let [ks (seqs 1 2)]
++    (is (every? #(= :v (get {[[1 2] :x] :v} [% :x])) ks))
++    (is (every? #(= :v (get (assoc {} [% :x] :v) [[1 2] :x])) ks))
++    (is (every? #(= :v (get {{:k [1 2]} :v} {:k %})) ks))
++    (is (every? #(contains? #{#{[1 2]}} #{%}) ks))))
++
++(deftest no-items-and-no-seq
++  (is (= [:e :e :e :e] [(get {[] :e} (map inc [])) (get {[] :e} (rest [1])) (get {(map inc []) :e} []) (get {(rest [1]) :e} ())]))
++  (is (= [:nil :e] (let [m {nil :nil [] :e}] [(get m (@rest-of)) (get m (rest [1]))])) "a call with no rest arguments: nil, not the empty list")
++  (let [n (atom 0) f (memoize (fn [& xs] [(swap! n inc) xs]))]
++    (is (= [[1 nil] [2 [nil]] [1 nil] [2 [nil]]] [(f) (f nil) (f) (f nil)]))))
++
++(deftest a-lazy-seq-is-realized-once
++  (let [n (atom 0) s (map (fn [x] (swap! n inc) x) [1 2]) m (assoc {} s :v)]
++    (is (= [:v :v :v 2] [(get m s) (get m [1 2]) (get m '(1 2)) @n]))
++    (is (= [[1 2] 2] [s @n])))
++  (let [n (atom 0) s (map (fn [x] (swap! n inc) x) (iterate inc 0)) k (take 5000 s) m {(vec (range 5000)) :v}]
++    (is (= [:v :v] [(get m k) (get m k)]))
++    (is (= [5000 5000] [(count k) @n]))
++    (is (nil? (get m (take 4999 s))))))

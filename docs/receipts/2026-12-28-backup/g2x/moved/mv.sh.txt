@@ -1,0 +1,13 @@
+#!/bin/bash
+# mv.sh <tree> <label>: launch a small project, launch it again, move its folder, launch it there; what each launch compiled
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+M=/tmp/claude-0/s/034846819771/scratchpad/g2x/moved; W=/dev/shm/g2x/moved; T=$1; O=$M/$2; [ -e $O ] && { echo "$O exists"; exit 1; }
+r=$(/home/user/k6logs/ram | tr -dc 0-9); d=$(df -m / | awk 'NR==2{print $4}'); [ $r -ge 4000 ] && [ $d -ge 1000 ] || { echo "ram or disk short $r $d"; exit 9; }
+rm -rf $W; mkdir -p $W/u $W/w $W/p $O; cp -r $M/one $W/p/one; cp -r $M/ext $W/p/ext
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+source /home/user/k6logs/env; unset VS_CORE VSROOT VS_SOURCE_DIR; export VS_CLJ_ROOTS=$W/p/ext PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:$PATH
+go() { cd $2; s=$(date +%s%N); timeout 500 $T/bin/vs run app.vs > $O/$1.out 2> $O/$1.err; c=$?; ms=$(( ($(date +%s%N)-s)/1000000 )); rd=$(ls -d /root/.cache/vs/run-records/*/*moved*$(basename $2)%app.vs)
+ echo "== $1: exit $c, $ms ms, $(cat $O/$1.out | head -1)"
+ python3 -I $M/count.py $rd $W/mark; touch $W/mark; grep -v '^[VW] ' $O/$1.err | head -c 600; }
+touch -d '1 hour ago' $W/mark; go first $W/p/one; sleep 1; go again $W/p/one; mv $W/p/one $W/p/two; sleep 1; go moved $W/p/two
+find /root/.cache/vs/library-records -mindepth 2 -maxdepth 2 2>/dev/null | sed 's/.*library-records.//' | grep moved; cd /; rm -rf --one-file-system $W/p

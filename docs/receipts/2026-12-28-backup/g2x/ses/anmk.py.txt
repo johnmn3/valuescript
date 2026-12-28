@@ -1,0 +1,26 @@
+P='/tmp/claude-0/s/034846819771/scratchpad/'
+import os
+W=P+'g2x/ses/walk/'; f='src/vs/analyzer.vs'
+s=open(P+'bench/after/'+f,encoding='utf8').read()
+def w(d,t):
+    os.makedirs(os.path.dirname(W+d+f),exist_ok=True); open(W+d+f,'w',encoding='utf8').write(t)
+w('old/',s)
+a='''(defn ses-top-unroll [acc i scope ns]
+  (do
+    (reset! ses-saw-defmacro false)
+'''
+assert s.count(a)==1
+s=s.replace(a,''';; Every form of a session is asked here before its stage 2, so what a walk left behind when it tripped ends here too:
+;; auto-walk-analyze sets auto-walk-busy and takes it back when the form is analyzed, and a trip between the two (dropped by
+;; boot.vs ses_tmpl, a row of its own elsewhere) left it set, and every later form of the session was compiled unwalked.
+(defn ses-top-unroll [acc i scope ns]
+  (do
+    (reset! ses-saw-defmacro false)
+    (reset! auto-walk-busy false)
+    (reset! rd-walk-held nil)
+    (reset! f1-walk-q nil)
+''')
+a='[:fn [[t0 :long] t1] [[t0 :long t2] t2]]]'
+assert s.count(a)==1
+s=s.replace(a,'[:fn [[t0 :long] t1] [[t0 :long t2] [:or t1 t2]]]]')
+w('new/',s)

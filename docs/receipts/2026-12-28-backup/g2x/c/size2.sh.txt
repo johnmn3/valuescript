@@ -1,0 +1,1 @@
+for f in /tmp/claude-0/s/034846819771/scratchpad/la/p5/core.wasm /root/.cache/vs/aot/be1ee92c08c30e91938e0a6fb3827fdcb0fe954ac7df97e6ef58c7ab61c44719/linux-x86_64.174fde3f/module.so; do echo "$f raw $(stat -c %s $f) gzip9 $(gzip -9 -c $f | wc -c) xz6 $(xz -6 -T1 -c $f | wc -c)"; done

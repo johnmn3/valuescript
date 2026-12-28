@@ -1,0 +1,6 @@
+# jw.sh <label> [watch list]: the writer alone on the JVM: jr1.clj with fake.sh for the sessions, the kept rows; then its records against vs7c's
+S=/tmp/claude-0/s/034846819771/scratchpad; R=/dev/shm/g2x/slow/jw2; rm -rf /dev/shm/g2x/slow/jw2; mkdir -p $R; printf '%s\n' /bin/bash ${FAKE:-/dev/shm/rx/wv/fake.sh} > /dev/shm/g2x/slow/jw2.emb
+export REF=$(ls -d $S/bench/runs/after-3/kept/run-records/*/*/ | sed 's#/$##') FREEMB=6300 WATCH=$2 VSA=/tmp/claude-0/s/034846819771/scratchpad/g2x/slow/tv/ XMX=3000m LIM=${LIM:-500}
+exec 8>/home/user/k6logs/heavy.lock; flock 8;  r=$(/home/user/k6logs/ram); echo "ram $r"; [ $r -ge 3500 ] || { echo "SHORT OF MEMORY"; exit 9; }; echo "label $1, JVM, start $(TZ=America/New_York date '+%-I:%M:%S %p ET'), load $(cut -c1-15 /proc/loadavg)"
+bash $S/la/s3/jv/run.sh /dev/shm/g2x/slow/jnew.clj /dev/shm/rx/wv/hv/in/x.front $R /dev/shm/g2x/slow/jw2.emb 2>&1 | grep -v Reflection | cut -c1-400
+diff -r $R/rd/records /dev/shm/rx/rep/w-vs7c/rd/records > /dev/shm/g2x/slow/diff-$1; echo "files that differ from vs7c's records: $(grep -c '^diff\|^Only\|^Binary' /dev/shm/g2x/slow/diff-$1) of $(find $R/rd/records -type f | wc -l)"; echo JW-END

@@ -1,0 +1,23 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/main/plan.vs'
+E='/tmp/claude-0/s/034846819771/scratchpad/la/s3/edits/'
+L=lambda t:t.encode('utf8').decode('latin1')
+s=open(p,encoding='latin1').read()
+def sub(a,b):
+    global s
+    a=L(a); assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,L(b))
+sub('(= k 75) (let [[c & ns] (split t (+ p 2) e)] (recur i (inc e) nil (update-in (close ix) [:clo c] (fn [v] (or v {:part i :names (vec ns)})))))',
+'''(= k 75) (let [[c & ns] (split t (+ p 2) e) ix (close ix)]
+                             ;; a closure is named by its content: one the served stream holds as well is the stream's, which stands first
+                             (recur i (inc e) nil (if (contains? (:at ix) c) ix (update-in ix [:clo c] (fn [v] (or v {:part i :names (vec ns)}))))))''')
+sub(''';; a fact's records are there too, so the closures their code makes are, and what those make
+''',''';; a fact's records are there too, so the closures their code makes are, and what those make; and a function a caller takes
+      ;; in whole brings what its own code names, which stands in the caller's then
+''')
+sub('(into work (made (mapcat :code (defs-of ix n))))','(into work (if (contains? inlined n) (mapcat (fn [x] (stands ix x)) (mapcat names-of (defs-of ix n))) (made (mapcat :code (defs-of ix n)))))')
+sub('(let [[_ kind _ sha nm rec] (str/split (.slice t p e) #"\\t" 6)]','(let [[_ kind dig sha nm rec] (str/split (.slice t p e) #"\\t" 6)]')
+sub('{:part i :name nm :rec rec :sha sha','{:part i :name nm :rec rec :dig dig :sha sha')
+sub('a def {:part :name :rec :sha :flags','a def {:part :name :rec :dig :sha :flags')
+sub('(defn- built-on\n',open(E+'names-made.txt').read()+'(defn- built-on\n')
+i=s.index('(defn names-in'); j=s.index('(defn macro-text')
+s=s[:i]+L(open(E+'needs.txt').read())+s[j:]
+b=s.encode('latin1'); open(p,'wb').write(b); print(len(b))

@@ -1,0 +1,17 @@
+label wr-new2, VS's own writer, start: 8:40:51 AM ET, load 0.69 1.16 1.49 , free 6032 MB, disk  1716 MB
+read in 734 ms; cut decided in 2194 ms: 36 [48 28] 4
+cut-harvest! left 0 [] 86420 ms
+  1012 sessions' input written
+  1015 session of 48 files
+  18030 its records written
+  18039 session of 28 files
+  40354 its records written
+  56609 what the last files reach
+  56884 the first session
+  82292 its records written
+  85071 records stamped
+whole program 90153 ms
+least free 4649 MB
+end: 8:42:22 AM ET, load 1.06 1.15 1.46 , free 5947 MB, disk  1716 MB
+files that differ from vs7c's records: 0 of 15934
+WR-END

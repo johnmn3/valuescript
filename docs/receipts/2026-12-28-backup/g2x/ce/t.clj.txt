@@ -1,0 +1,41 @@
+(def V (System/getProperty "v"))
+(load-file (str "/dev/shm/g2x/cf/" V ".clj"))
+(in-ns 'ss) (def exists? #(.exists (java.io.File. ^String %))) (def dir? #(.isDirectory (java.io.File. ^String %))) (def list-dir #(vec (.list (java.io.File. ^String %))))
+(in-ns 'run) (def V (System/getProperty "v"))
+(def R "/dev/shm/rc-lib/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs") (def A (str R "/records"))
+(def recs (into {} (map (fn [[rel _ raw]] (let [r (records/read-record raw)] [rel r])) (records/all-defs A))))
+(def held (into {} (for [[_ r] recs :when (.startsWith ^String (:name r) "clo-")] [(:name r) (:source r)])))
+(def old (remove #(re-find #"^objects" %) (.split ^String (fs/read-text (str R "/program.run")) "\n")))
+(defn rel-of [l] (let [[a b] (.split ^String l "/")] (str a "/" b)))
+(def order (vec (distinct (keep (fn [l] (let [p (first (.split ^String l " ")) nm (last (.split ^String l " "))] (when-not (.startsWith ^String nm "clo-") (:source (get recs (str (ss/esc (subs nm 0 (max 0 (.indexOf ^String nm "/")))) "/" (ss/esc (subs nm (inc (.indexOf ^String nm "/"))))))))) ) old))))
+(def rest-of (remove (set order) (vec (.list (java.io.File. (str R "/src"))))))
+(println V "sources in the list's order" (count order) "others" (count rest-of) (take 5 rest-of) "last" (last order))
+(def files (mapv (fn [s] [s (fs/read-text (str R "/src/" s))]) (concat rest-of order)))
+(def silent (set (map #(first (.split ^String % " ")) (remove #(= "" %) (.split ^String (fs/read-text (str R "/empty")) "\n")))))
+(def t0 (System/nanoTime)) (def h (records/program-run A files silent)) (println "program-run ms" (quot (- (System/nanoTime) t0) 1000000) "lines" (count (:lines h)) "distinct" (count (distinct (:lines h))) "missing" (count (:missing h)))
+;; the run list: a record whose closure stands only behind the whole of its file
+(let [ls (:lines h) at (into {} (map-indexed (fn [i l] [(rel-of l) i]) ls))
+      end (reduce-kv (fn [m rel i] (let [r (get recs rel)] (if (.startsWith ^String (:name r) "clo-") m (update m (:source r) (fnil max 0) i)))) {} at)
+      bad (for [[rel i] at :let [r (get recs rel)] :when (not (.startsWith ^String (:name r) "clo-")) c (records/leaf-clos r) :when (and (held c) (> (get at (str "_/" c) Long/MAX_VALUE) (end (:source r))))] [(:name r) c])]
+  (println "RUN LIST: uses of a closure that comes after the file:" (count bad) (take 3 bad)))
+;; the harvest's steps: a bundle whose records name a closure no step up to it holds
+(defn check [ed]
+  (let [src (first (filter #(.endsWith ^String % ed) (map first files))) byname (into {} (map (fn [r] [(:name r) r]) (vals recs)))
+        fresh (vec (remove #(or (re-find #"/__form" %) (some (fn [m] (= 2 (get m "kind"))) (:mods (byname %)))) (keys byname)))
+        p {:infos (into {} (map (fn [[n r]] [n {:record {:source (:source r)}}]) byname)) :fresh fresh}
+        fs* (mapv (fn [[s _]] {:logical s :nsf s}) files)
+        steps (apply inc-steps (concat ["rd" "lay" "rec" "img" p fs* #{src} (:names h)] (when (= V "b") [(:clos h)])))]
+    (println "EDIT" ed "steps" (mapv (fn [[k b]] (if (= k :inst) [(count (:names b)) (count (distinct (:names b)))] k)) steps)
+      "uses without their closure:" (loop [ss steps have #{} n 0 ex []]
+        (if (empty? ss) [n (take 2 ex)]
+          (let [[k b] (first ss) ns (if (= k :inst) (:names b) []) have (into have ns)
+                bad (for [n ns c (records/leaf-clos (byname n)) :when (and (held c) (not (have c)))] [n c])]
+            (recur (rest ss) have (+ n (count bad)) (into ex bad))))))))
+(doseq [e ["ring%util%response.clj" "usermanager%main.clj" "clojure%core%reducers.clj" "ring%util%parsing.clj"]] (check e))
+(when (= V "b")
+  (let [sn (resolve 'reca/still-named) so (resolve 'reca/said-of) src (first (filter #(.endsWith ^String % "clojure%core%reducers.clj") (map first files)))
+        going (for [[rel r] recs :when (= src (:source r))] rel) doomed (set (for [rel going :let [n (:name (recs rel))] :when (.startsWith ^String n "clo-")] n))
+        t (System/nanoTime) st (sn A doomed (set going))]
+    (println "REDUCERS gone: closures" (count doomed) "still named" (count st) "in" (quot (- (System/nanoTime) t) 1000000) "ms;" (get st "clo-24587ab4ace2f64d"))
+    (let [raw (fs/read-text (str A "/_/clo-24587ab4ace2f64d/record")) [s d] (get st "clo-24587ab4ace2f64d") new (so raw s d) ls (fn [t] (vec (.split ^String t "\n" -1)))]
+      (println "its record: lines" (count (ls raw)) (count (ls new)) "changed" (filter (fn [[a b]] (not= a b)) (map vector (ls raw) (ls new)))))))

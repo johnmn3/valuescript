@@ -1,0 +1,4 @@
+# t2.sh: which calls of today's sources get another function's body (byformt's ILW lines): the small program, the corpus, the front's sources as a606518 has them
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; E=$N/w9/T2/src/engine/aot/out/vs-embed-native; I=$N/all/img/byformt.wasm; S=/home/user/valuescript; cd $S
+echo "== corpus"; for f in $(grep -o 'src/[a-z_/]*\.vs' src/vs/toolchain/corpus.vs | sort -u); do s=$SECONDS; RC=um timeout 600 bash $N/r.sh $S $E --engine $N/w9/T2/src/engine/aot/out/vs-aot --dir $S::/ $I compile pair $f > /dev/shm/rx/t/il/c.out 2> /dev/shm/rx/t/il/c.err < /dev/null; r=$?; echo "$f rc $r $((SECONDS-s)) s, forms $(grep -c '^V ' /dev/shm/rx/t/il/c.out)+$(grep -c '^V ' /dev/shm/rx/t/il/c.err), ILW $(grep -c '^ILW' /dev/shm/rx/t/il/c.err)"; grep '^ILW' /dev/shm/rx/t/il/c.err | sort | uniq -c; [ $r = 0 ] || tail -c 300 /dev/shm/rx/t/il/c.err; done
+echo T3-END

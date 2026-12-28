@@ -1,0 +1,14 @@
+# tab.py <module>: where its symbol table rides and what installs it
+import struct,sys
+d=open(sys.argv[1],'rb').read()
+i=d.find(b'VSYM'); L=[]
+while i>=0:
+    h=struct.unpack_from('<48I',d,i); L.append((i,h)); i=d.find(b'VSYM',i+4)
+for i,h in L:
+    if h[1]!=1 or h[5]!=192: continue
+    print(i,'flags',h[2],'size',h[3],'rows',h[4],'at',h[5],'alias',h[6],h[7],'pool',h[8],h[9],'nfunc',h[10],h[11],h[12],'seg',h[13],'dig %08x%08x'%(h[15],h[14]),'ns',h[31],'tr',h[32:41],'stubs',h[41])
+    r=[struct.unpack_from('<IHBBiHBBII',d,i+192+24*k) for k in range(h[4])]; pool=d[i+h[8]:i+h[8]+h[9]]
+    for x in r:
+        k=pool[x[0]:x[0]+x[1]]
+        if k in(b'leg:fn-fi',b'fn-fi',b'leg:redef-var',b'redef-var',b'redef-pack',b'fn-unbound') : print(k,x,pool[x[9]:x[9]+x[6]])
+    import collections; print(collections.Counter(x[2] for x in r))

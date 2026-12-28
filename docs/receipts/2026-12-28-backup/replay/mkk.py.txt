@@ -1,0 +1,30 @@
+# mkk.py <cut> : /dev/shm/rx/rep/k-<cut>/{a1,a2,q1,q2,…,w/} from <cut>.json and the front's own selection in k-<cut>/part*
+import json,os,sys,subprocess,glob,shutil
+W='/dev/shm/rx/rep/'; cut=sys.argv[1]; c=json.load(open(W+cut+'.json')); O=W+'k-'+cut; os.makedirs(O+'/w',exist_ok=True); ks=[k for k in c if k!='rest']
+def rd(f):
+    d=open(f,'rb').read(); i=0; ops=[]
+    while i<len(d):
+        j=d.index(b'\n',i); op,r,n=d[i:j].decode().split(); n=int(n); ops.append((op,d[j+1:j+1+n])); i=j+1+n
+    return ops
+def wr(f,ops,k0=0): open(f,'wb').write(b''.join(b'%s %d %d\n%s'%(o.encode(),k0+k+1,len(p),p) for k,(o,p) in enumerate(ops)))
+def head(sel):
+    n='i-k'+sel.replace('+',''); shutil.rmtree(W+n,ignore_errors=True)
+    print(sel,subprocess.run(['python3','-I',W+'tp10.py','i-st2',n,cut,sel],capture_output=True,text=True).stdout.split('\n')[2][:110])
+    ops=rd(W+n+'/in'); f=next(k for k,(o,p) in enumerate(ops) if o=='load' and not p.startswith(b'facts-'))-1
+    m='marks-%s.vsrb'%sel[:2]
+    for x in glob.glob(W+n+'/w/*'): shutil.copy(x,O+'/w/'+(m if x.endswith('marks.vsrb') else os.path.basename(x)))
+    u={}
+    for k,(o,p) in enumerate(ops):
+        if o=='load' and not p.startswith(b'facts-'): u[p.decode('latin1')]=[ops[k-1],ops[k]]
+    shutil.rmtree(W+n); return [(o,m.encode() if p==b'marks.vsrb' else p) for o,p in ops[:f]],u
+end=[('emit',b''),('dump',b'')]
+h,u=head('P+rest'); a1=h+[x for p in c['P'] for x in u[p]]
+st=[]
+for f in open(O+'/part/steps').read().split('\n'):
+    if f: st.append((f.split()[0],f.split()[1].encode()))
+for x in glob.glob(O+'/part/*'): shutil.copy(x,O+'/w/') if not x.endswith('/steps') else 0
+a2=st+[x for p in c['rest'] for x in u[p]]+end; wr(O+'/a1',a1); wr(O+'/a2',a2,len(a1)); open(O+'/a','wb').write(open(O+'/a1','rb').read()+open(O+'/a2','rb').read())
+for n,k in enumerate(ks[1:]): h,u=head(k); wr(O+'/q%d'%(n+1),h+[x for p in c[k] for x in u[p]]+end)
+for x in glob.glob(W+'i-st2/w/*'):
+    if not os.path.exists(O+'/w/'+os.path.basename(x)): os.link(x,O+'/w/'+os.path.basename(x))
+open(O+'/none','w').close(); print('A',len(a1),'+',len(a2),'workers',len(ks)-1)

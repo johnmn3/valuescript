@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/g2x; for n in bytes text prstr nums; do for i in 1 2 3; do bash jvma/v.sh $PWD/ses/rx4/$n rx.vs $PWD/ses/rx4/$n/s$i.out | cut -c1-300; done
+ for w in atoms regex; do echo "$n $w: $(cat ses/rx4/$n/s?.out | grep -c "^$w") runs, $(cat ses/rx4/$n/s?.out | grep "^$w" | sort -u | wc -l) orders"; done; done

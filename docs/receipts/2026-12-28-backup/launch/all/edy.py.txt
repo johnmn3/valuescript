@@ -1,0 +1,32 @@
+p='src/engine/aot/vs.c'; s=open(p,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:140]); s=s.replace(a,b)
+r('''/* the record's text when it holds: its first line, then `dir`, `stem`, `rec`, `lay`, then `f <signature> <path>` (a file)
+ * and `d <signature> <path>` (a folder) lines */
+static int run_record(const char *path, char *tw, size_t n) {
+  char *t = slurp(path, 0), dir[PATH_MAX] = "", stem[512] = "";
+  int files = 0, ok = t && !strncmp(t, "vs-run-launch 2\\n", 16);''','''/* the record's text when it holds: its first line, then how the program starts — `run` (its run list) and `core` (the
+ * ready-made core it is started on: vs.main.run THE RECORDS' RUN), or a kept link's `dir`, `stem`, `rec`, `lay` — then
+ * `f <signature> <path>` (a file) and `d <signature> <path>` (a folder) lines. tw: the module to run; run: its run list,
+ * or empty */
+static int run_record(const char *path, char *tw, char *run, size_t n) {
+  char *t = slurp(path, 0), dir[PATH_MAX] = "", stem[512] = "", core[PATH_MAX] = "";
+  int files = 0, ok = t && !strncmp(t, "vs-run-launch 3\\n", 16);
+  *run = 0;''')
+r('''    else if (!strncmp(l, "stem ", 5)) snprintf(stem, sizeof stem, "%s", l + 5);
+''','''    else if (!strncmp(l, "stem ", 5)) snprintf(stem, sizeof stem, "%s", l + 5);
+    else if (!strncmp(l, "core ", 5)) snprintf(core, sizeof core, "%s", l + 5);
+    else if (!strncmp(l, "run ", 4)) ok = (size_t) snprintf(run, n, "%s", l + 4) < n;
+''')
+r('''  return ok && files && *dir && *stem && (size_t) snprintf(tw, n, "%s/%s.threads.wasm", dir, stem) < n;''','''  if (*run) return ok && files && *core && (size_t) snprintf(tw, n, "%s", core) < n;
+  return ok && files && *dir && *stem && (size_t) snprintf(tw, n, "%s/%s.threads.wasm", dir, stem) < n;''')
+r('tw[PATH_MAX + 1024], emb[PATH_MAX + 32]','tw[PATH_MAX + 1024], list[PATH_MAX + 1024], emb[PATH_MAX + 32]')
+r('const char *part[] = {"vs-run-launch 2\\n"','const char *part[] = {"vs-run-launch 3\\n"')
+r('if (!run_record(rec, tw, sizeof tw)) {','if (!run_record(rec, tw, list, sizeof tw)) {')
+r('char **av = calloc((size_t) argc + 8, sizeof *av);\n  int n = 0, args','char **av = calloc((size_t) argc + 10, sizeof *av);\n  int n = 0, args')
+r('''av[n++] = "--workers"; av[n++] = wn;
+''','''av[n++] = "--workers"; av[n++] = wn;
+  if (*list) { av[n++] = "--records"; av[n++] = list; }
+''')
+open(p,'w',encoding='utf8').write(s)

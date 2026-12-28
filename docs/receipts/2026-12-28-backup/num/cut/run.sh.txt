@@ -1,0 +1,4 @@
+# run.sh <root> <core> <name>: the cut program with the root's sources ahead of the tree's
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; . /tmp/claude-0/s/034846819771/scratchpad/num/tmpd.sh; export VS_PROMOTE=1000000000 VS_CLJ_ROOTS=$N/$1/src; [ $2 = vs ] && export VS_CORE=vs || unset VS_CORE
+case $1 in C|D) export VS_SOURCEMAP=0 VS_CLI_COMPILE=windowed VALUESCRIPT_PATH=/home/user/k6img/pp/link/byform.wasm;; esac; cd /home/user/valuescript; b=$N/cut/$3.$1.$2; s=$(date +%s); bash /tmp/claude-0/s/034846819771/scratchpad/num/watch.sh $$ $b.watch & w=$!; timeout 280 /home/user/valuescript/bin/vs run $N/cut/$3.vs > $b.out 2> $b.err < /dev/null; rc=$?; kill $w
+echo "CUT $1 $2 $3 rc=$rc $(($(date +%s)-s)) s"; grep -E '^(LOADED|FAIL|THROWS|DONE|expected|  actual)' $b.out | cut -c1-200 | head -40; grep -v '^ *$' $b.err | cut -c1-300 | head -12

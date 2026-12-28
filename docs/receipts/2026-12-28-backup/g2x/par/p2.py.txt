@@ -1,0 +1,20 @@
+import sys,collections
+sys.path.insert(0,'/dev/shm/g2x/me/bk'); sys.argv=['x']
+import sy
+N={}
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/img/byform4.names',encoding='latin1'):
+    p=l.rstrip('\n').split('\t')
+    if p[0].isdigit(): N[int(p[0])]=p[1]
+sy.N=N
+S=sy.load('par'); t=collections.Counter(a for a,_ in S).most_common(3); print(t); T=t[0][0]
+S=[s for a,s in S if a==T]
+def rep(S,h):
+    n=len(S); inc=collections.Counter(); slf=collections.Counter(s[0] for s in S)
+    for s in S:
+        for x in set(s): inc[x]+=1
+    print('==',h,n,'samples'); print('SELF',' | '.join(f'{100*v/n:.1f} {x[-50:]}' for x,v in slf.most_common(22)))
+    print('INCL',' | '.join(f'{100*v/n:.1f} {x[-46:]}' for x,v in inc.most_common(60)))
+n=len(S); 
+is_inst=[any('ses_install' in x for x in s) for s in S]
+print('install samples',sum(is_inst))
+rep([s for s,i in zip(S,is_inst) if i],'install'); rep([s for s,i in zip(S,is_inst) if not i],'other')

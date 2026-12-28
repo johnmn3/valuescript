@@ -1,0 +1,90 @@
+diff --git a/src/vs/main/plan.vs b/src/vs/main/plan.vs
+index 145b96a..b6c093a 100644
+--- a/src/vs/main/plan.vs
++++ b/src/vs/main/plan.vs
+@@ -201,15 +201,17 @@
+ (def ^:private registrar "vs.interop/register-class!")
+ (def ^:private registry-ns "vs.interop/")
+ 
++(declare name-tables)
++
+ (defn index
+   "what parts ([[logical deps-part] …], in load order) define: {:parts :defs [def …] :at {name [its place in :defs …]} :in {a name its
+-   modules stand under besides [name …]} :clo {closure {:part its first :names [name …]}}}, a def {:part :name :rec :dig :sha :flags :deps :code :classes :inlines}"
++   modules stand under besides [name …]} :clo {closure {:part its first :names [name …]}} :naming what a text's names are looked up in, made when first asked for}, a def {:part :name :rec :dig :sha :flags :deps :code :classes :inlines}"
+   [parts]
+   (let [split (fn [t from to] (str/split (.slice t from to) #"\t"))]
+     (loop [i 0 p 1 d nil ix {:parts parts :defs [] :at {} :in {} :clo {}}]
+       (let [close (fn [ix] (if d (-> ix (update :defs conj d) (update-in [:at (:name d)] (fn [v] (conj (or v []) (count (:defs ix)))))) ix))]
+         (if (>= i (count parts))
+-          ix
++          (assoc ix :naming (delay (name-tables ix)))
+           (let [t (second (nth parts i)) n (.-length t)]
+             (if (>= p n)
+               (recur (inc i) 1 nil (close ix))
+@@ -358,7 +360,20 @@
+                          (cond-> [s (str "->" s)] ty (conj ty (str "->" ty)))))
+                (tokens text))))
+ 
+-(defn- among [ix spaces shorts] (vec (for [n spaces s shorts :let [q (str n "/" s)] :when (seq (stands ix q))] q)))
++(defn- name-tables
++  "what a text's names are looked up in, of all of ix: {:spaces its spaces-in, :names #{every name something stands under (stands)},
++   :shorts #{those less their namespace}}. MEASURED before (2026-12-27, three lines over instaparse, 19 files loaded): every namespace
++   a file names was put before every token of it and `stands` asked of each, 108,608 times for 9,522 names"
++  [ix]
++  (let [less (fn [n k] (.slice n k (.-length n)))
++        names (reduce (fn [s n] (cond-> (conj s n)
++                                  (str/starts-with? n "va") (conj (less n 2))
++                                  (str/starts-with? n (records/va-name "")) (conj (less n 3))))
++                      #{} (concat (keys (:at ix)) (keys (:in ix))))]
++    {:spaces (spaces-in ix) :names names :shorts (into #{} (map (fn [n] (less n (inc (.indexOf n "/"))))) names)}))
++
++(defn- among [{:keys [names shorts]} spaces asked]
++  (let [asked (filterv shorts asked)] (vec (for [n spaces s asked :let [q (str n "/" s)] :when (contains? names q)] q))))
+ 
+ (defn names-in
+   "the definitions of ix that a text may name: each of its tokens, less a namespace or alias before a slash, in every namespace
+@@ -366,7 +381,7 @@
+    them: what it names, its code holds. head: the ns form of a text that is a part of its file, which says what namespaces the
+    part names and names nothing itself"
+   ([ix text] (names-in ix "" text))
+-  ([ix head text] (among ix (spaces-of (spaces-in ix) (str head "\n" text)) (shorts-of text))))
++  ([ix head text] (let [nm @(:naming ix)] (among nm (spaces-of (:spaces nm) (str head "\n" text)) (shorts-of text)))))
+ 
+ ;; ── THE FACTS: what a compile knows of a definition whose record stands ─────────────────────────────────────
+ ;; A record says that its definition is a macro and what its rest arm takes. Its template (what a caller takes in whole) and the
+@@ -487,11 +502,11 @@
+                     (if (or (contains? seen x) (empty? ds))
+                       (recur work seen)
+                       (recur (-> work (into (filter known (mapcat (fn [y] (stands ix y)) (mapcat names-of ds)))) (into (mapcat (fn [y] (stands ix y)) (mapcat (fn [d] (gone-in ix d)) ds)))) (conj seen x))))))
+-        nss (spaces-in ix)
++        nss (:spaces @(:naming ix))
+         spaces (memoize (fn [i] (into (spaces-of nss (or (some (fn [f] (when (ns-form? (:text f)) (:text f))) (:forms (forms i))) ""))
+                                       (map (fn [d] (let [nm (:name d) nm (if (= 1 (.charCodeAt nm 0)) (.slice nm 3 (.-length nm)) nm)] (.slice nm 0 (max 0 (.indexOf nm "/")))))
+                                            (get own i)))))
+-        text-names (memoize (fn [i t] (among ix (into (spaces i) (spaces-named nss (tokens t))) (shorts-of t))))
++        text-names (memoize (fn [i t] (among @(:naming ix) (into (spaces i) (spaces-named nss (tokens t))) (shorts-of t))))
+         naming (fn [xs ok?]
+                  (filter (fn [y] (some-def ok? y))
+                          (mapcat (fn [y] (stands ix y))
+diff --git a/test/vs/reach_test.vs b/test/vs/reach_test.vs
+index 42db1cc..9880a8b 100644
+--- a/test/vs/reach_test.vs
++++ b/test/vs/reach_test.vs
+@@ -90,6 +90,16 @@
+          (set (plan/names-in ix "(ns b (:require [a :as x]))\n(defn f [] (x/plain 1) (x/rest-fn))"))))
+   (is (= [] (plan/names-in ix "(ns b)\n(defn f [] (plain 1))"))))
+ 
++(deftest a-name-stands-under-its-rest-arm-its-constructor-and-its-mark
++  (let [va (records/va-name "a/only-rest")
++        ix (plan/index [["" "\n"] ["a.clj" (str "\n" (d "fv" va) (d "f" "vaa/marked") (d "f" "a/Box") "R a/->Box\n" (d "f" "vals/x"))]])
++        names (fn [t] (plan/names-in ix "(ns b (:require a vals))" t))]
++    (is (= ["a/only-rest"] (names "(only-rest 1)")))
++    (is (= ["a/marked"] (names "(marked 1)")))
++    (is (= #{"a/Box" "a/->Box"} (set (names "(Box. 1)"))))
++    (is (= ["vals/x"] (names "(vals/x 1)")))
++    (is (= [] (names "(none 1)")))))
++
+ ;; ── what a form put in or taken away above a definition turns ─────────────────────────────────────────────────
+ (defn of-text "a function's lines, its digest that of the form text" [nm text deps code]
+   (str/replace (d "f" nm deps code) "\tdig\t" (str "\t" (records/sha text) "\t")))

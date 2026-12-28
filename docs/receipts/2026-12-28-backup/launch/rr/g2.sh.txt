@@ -1,0 +1,4 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; D=$N/th/g2; G=/tmp/claude-0/s/034846819771/scratchpad/g2x/cmp
+bash $N/rr/rr.sh g2a 3 $D "cmp/lib.clj" t.clj > $D/t.rec 2> $D/t.err < /dev/null; echo "t rc $?"
+bash $N/rr/rr.sh g2b 3 $D "cmp/lib2.clj" t2.clj > $D/t2.rec 2> $D/t2.err < /dev/null; echo "t2 rc $?"
+echo "== t: linked | records"; diff $G/vs-linked.out $D/t.rec; echo "== t2"; diff $G/vs2-linked.out $D/t2.rec; tail -n 3 $D/t.err $D/t2.err | cut -c1-200

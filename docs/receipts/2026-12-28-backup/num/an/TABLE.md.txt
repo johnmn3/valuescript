@@ -1,0 +1,107 @@
+# analyzer.vs and analyzer_scope.vs: own seconds, largest first (profile of round 1's pair, 298 s replay; text of r2d)
+
+What entries 14a and 14b removed (15.9 s: set-property under vs-analyze-root, prog-h-doc-find) is left out: 68.5 s remain. Rows marked
+"in r2d" are removed by the tables.
+
+Done by reading and by cutting the raw stacks (prof100/p2/n2.json). Nothing here has been run. `P1`..`P9` = a patch in gen.py.
+"boxed =" counts the seconds spent in the general `=` under the function. "text" = `str` with three pieces or more: it builds an
+argument vector for each call (rest:conj, vec_conj, with a sha256 seal), then joins. "in r2d" = your text already removes it.
+
+| own s | incl s | function | field reads by name | boxed = | untyped parameters | text | verdict |
+|---|---|---|---|---|---|---|---|
+| 4.8 | 4.9 | mx-var-of (what 14b leaves) | 0 | - | - | 2 subs | yours. P1, P2 and P5 take away about half of the times it is asked |
+| 3.26 | 3.26 | -name-hash | 0 | 2.02 | k's length, w, m | - | TYPES HELP: three `=` on a boxed m per word. P8. 2.1 of it is asked from the walks of P1, P2, P5 |
+| 3.09 | 4.53 | agg-note-def! | 0 | - | - | 2 whole-form `str` | yours. REPEATED + TEXT: (= (str old) (str form)); mx= as ksr-note-def! uses would stop at the first difference (ask: same answer for metadata?) |
+| 2.94 | 8.9 | mx-macro-ref-for-head | 0 | - | - | ns/nm built twice | TEXT, P4. And REPEATED: asked by several walks for the same head, see below |
+| 2.91 | 3.60 | vs-forms-text | 0 | - | - | whole text copied per item | TEXT, P3 |
+| 2.87 | 2.87 | -list-append-off | 0 | - | - | - | LISTS: one list per referred name inside collect-refers. P6, and P5 halves the calls |
+| 2.83 | 8.6 | agg-census-root! | 0 | - | - | - | LISTS, in r2d (agg-vec-append is conj). The row walk under it: 5.2 s, see below |
+| 2.24 | 2.34 | agg-census-text | 0 | - | - | - | in r2d |
+| 2.04 | 4.75 | f1-qname | 0 | - | - | ns/nm | TEXT, P4. 4.2 of 4.75 s asked from the walks of P1 and P2 |
+| 1.86 | 1.86 | caps-label-of | 0 | .05 | - | - | LISTS: about 130 rows read with (nth (nth rows i) 0), by name, for every call head. P7 |
+| 1.66 | 1.66 | ksr-note-def! | 0 | - | - | - | in r2d |
+| 1.47 | 1.47 | f6-direct-def-ent | 0 | - | - | - | in r2d |
+| 1.32 | 4.33 | nsc-add-refers! | 0 | - | upto, p, e | nsname/r per name | TEXT, P4; P5 halves the calls |
+| 1.32 | 1.32 | eo-kind-find | 0 | - | - | - | in r2d |
+| 1.30 | 1.30 | f6-fwd-bump! | 0 | - | - | - | in r2d |
+| 1.17 | 1.19 | agg-defn-expansion? | 0 | - | - | both tails as text | TEXT: agg-tail-str prints both bodies to compare them; asked twice per def (agg-note-def!, agg-census-expansion?) |
+| 1.10 | 19.56 | vs-analyze-call | 0 | - | - | - | LISTS/atoms: .96 is three reset! per call |
+| 1.08 | 1.08 | eo-table-push! | 0 | - | - | - | in r2d |
+| 1.03 | 1.03 | eo-entries-of | 0 | - | - | - | in r2d |
+| .95 | 1.89 | -refix-get | 0 | .15 | - | - | call cost: .59 is the scope close of one small call. Types save little |
+| .86 | 3.77 | vs-form-to-string | 1 (.-name) | - | - | 5 str of three | TEXT, P3 |
+| .84 | 2.66 | nsc-defs-has? | 0 | - | - | - | call cost; 1.2 s of its 2.66 is the hash of the constant "--vs-only-restricted" |
+| .83 | .83 | nsc-name | 0 | - | - | - | call cost: one slab read and a check |
+| .71 | .73 | f1-verdict! | 0 | - | - | 1 | in r2d |
+| .71 | .96 | -refix-put! | 0 | - | - | - | call cost; P5 halves the calls |
+| .68 | .90 | core-inline? | 0 | - | - | - | same |
+| .55 | 2.72 | vs-analyze-symbol | 3 (opts) | small | - | rare arms | spread, nothing single |
+| .52 | about 5.4 | mx-macro-ref | 0 | - | - | - | follows mx-var-of |
+| .49 | 5.31 | rd-hook? | 0 | - | - | - | .32 is two reset! |
+| .49 | 7.82 | parse-require | 6 (.-name) | - | - | - | REPEATED: an ns form is read twice, P5 |
+| .42 | .42 | eo-root-make! | 0 | - | - | - | atoms: eight conj + reset! per root; one row in one vector would do. eo-* is yours |
+| .41 | 40.9 | vs-def-core | 0 | - | - | - | your data rows change it |
+| .40 | 5.22 | agg-census-walk | 0 | small | depth | - | REPEATED (3.3 s are mx-macro-for-head) |
+| .40 | .40 | eo-settle-round! | 0 | - | n | - | LISTS (nth) |
+| .38 | 9.94 | f6-fwd-walk | 0 | small | - | - | REPEATED, P1 |
+| .38 | 4.13 | vs-analyze-vector | 0 | - | - | - | atoms, four reset! |
+| .35 | .47 | carried-macro-qname | 0 | - | - | 1 | TEXT, P4 |
+| .34 | 1.53 | lu-use-call | 0 | - | - | - | spread |
+| .33 | 1.03 | nsc-registered | 0 | - | - | - | in r2d |
+| .33 | .33 | vs-child-opts | 3 (opts) | - | - | - | builds structPath/defName options; vs-with-loc no longer writes them. Check whether anything else reads them |
+| .32 | 12.2 | vs-if | 0 | - | - | - | two reset! |
+| .32 | 1.22 | f1-qverdict | 0 | small | - | prefix tests | spread |
+
+Rows below .3 s: 306 functions, 15.4 s together.
+
+## 1. Field reads by name
+The analyzer has no ir-get: it reads forms by position (form-nth, form-count). By name it reads only the options record
+(allowUnresolved, _defName, _structPath), a keyword's .-name and the ns metadata. No row above .3 s gets its time from that, so the
+one-reader-per-field functions have nothing to do in these two files.
+
+## 2. Where types help
+Only -name-hash (2.0 s of boxed `=`). The other general `=` in the profile, 6.6 s, is spread over many callers; its largest leaf is the
+question "is this a string" (2.6 s of 8.7), so these compare texts, which no type changes.
+
+## 3. The same question asked again: the larger half of these two files
+- auto-walk-eligible? is 31.2 s inclusive and 26.9 s of it is for forms that are already inside a top-level form. One defn arrives four
+  times: (clojure.core/defn ..), (defn ..), (def f (fn ..)), (fn ..). Each time F6 FWD, the census and the EAGERMAP question walk
+  the whole body. F6 FWD 10.98 s (P1), census 10.26 s, agg-note-def! 4.53, f1-note-def! 3.34, ksr 1.66; EAGERMAP 4.11 s beside it (P2). (Before 14b;
+  after it F6 FWD's walk is 8.3 s, the census 8.6, EAGERMAP 3.35.)
+- mx-macro-for-head: 8.9 s after 14b. f6-fwd-walk, agg-census-walk and rd-em-opaque? ask most; P1 and P2 take the first and the last.
+- an ns form: boot.vs parses it for the context, vs-ns parses it again: 3.84 s of 7.85 (P5).
+
+## 4. Patches: python3 -I gen.py [numbers], output in an/out/, exact replacements on r2d
+Ceilings, from the stacks: what disappears if the frames vanish, before the cost of the new check. They overlap; 1, 2, 3, 5 and 7
+together 21.1 s of the 68.5.
+
+| patch | ceiling | what | why the answer is the same |
+|---|---|---|---|
+| 1 | 8.3 | f6-fwd-walk only for a form that names a def the unit can still prove | only a name with a def and no defn can get a verdict; the walk's one other effect is the VS_F1=why lines, and under it the walk stays |
+| 2 | 3.4 | rd-em-has? only when a symbol spelled map is in the form | it answers true only through (map f coll) resolving to clojure.core/map; f1-qname keeps the name part, and there is no :rename |
+| 3 | 3.8 | a form's text into one accumulator, as agg-census-text | same pieces, same order |
+| 5 | 3.8 | vs-ns takes the context boot.vs just read from this very form | same form and same context, compared by place; anything else parses as before |
+| 4 | about 3 | string-concat-3 for ns/nm in f1-qname, mx-macro-ref-for-head, carried-macro-qname, nsc-add-refers! | all pieces are strings |
+| 8 | 2.0 | -name-hash without the per-word cond | whole words, then the tail once; same formula |
+| 7 | 1.9 | caps-label-of by a map | first row of a spelling wins; every prefix row begins js/ |
+| 6 | 1.4 after 5 | collect-refers makes one list | same list |
+| 9 | 1.2 | agg-defn-expansion? compares the shared items by place first, and prints texts only when that fails | equal items print equal; a no still goes through the texts |
+
+One difference to know: a namespace opened a second time with a git or JS module in its ns form had that module recorded twice more (two parses
+of the registered context), with P5 once.
+A private macro's compile error can be raised by the walks of 1 and 2 today; the head's own analysis raises it too. A quoted head no longer asks.
+
+Checked: brackets 0 in both files, fwd.py clean, each patch generated alone and all together. NOT checked: no run, no time, no output comparison.
+Whether boot.vs's form and vs-ns's form are the same block (P5) I could only read, not see: if a copy lies between, P5 is right but saves nothing.
+Functions of mine.txt touched: none. mx-lookup is called, not changed.
+
+## 5. Characters against bytes under the switch
+No lastIndexOf in either file. string-length, substring-from, str-last-slash, rt-str-find and .charCodeAt stay bytes; count and subs become characters.
+an/traps.txt lists each function with its line. Three kinds:
+- MIX-SUBS, 46 functions (ty-esc and ty-tok among them): a byte length or a byte place drives subs. One non-ASCII letter in a name moves the cut, or the last subs throws where it
+  clamped. Every subs there becomes vs.core/byte-subs. Hot ones: mx-var-of, mx-macro-ref, -last-dot, core-inline?, eo-split.
+- MIX-COUNT, 15 functions, and ty-esc, ty-tok: count is the bound and .charCodeAt the read. The worst is ty-esc: characters are fewer than bytes, so
+  it drops the end of a text with a non-ASCII letter. ty-str-lt states bytewise order. count becomes vs.core/byte-count, subs byte-subs.
+- CHARS, 16 functions: count and subs only, consistent either way. Two answers change: rd-earlier-reader-desc and ty-refusal cut a message at 400 and
+  200 characters instead of bytes. One must stay bytes: string-literal-node and long-string-node cut a literal at 4000, a block's size, so
+  4000 characters of three bytes would be 12,000: byte-count and byte-subs.

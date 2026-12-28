@@ -1,0 +1,340 @@
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -1108,6 +1108,9 @@
+        (wasm/let [st 0 r 0 ta 0]
+          (wasm/set! st (keep_alloc 64))
+          (wasm/i32-store st 1280263763)   ;; 'LOCS'
++         (wasm/i32-store st 0 :offset 4)
++         (wasm/i32-store st 0 :offset 8)
++         (wasm/i32-store st 0 :offset 12)
+          ;; every field is written explicitly below (rule 12: no fill); +56..+63 are not fields —
+          ;; nothing reads them (grep: no (+ st 56) / (+ st 60) loads in the kernel)
+          ;; the table atom is minted over a REAL empty HAMT root, in the quiet tally, exactly as
+@@ -1170,6 +1173,9 @@
+            (wasm/when (wasm/> eline 0) (wasm/set! eline (wasm/+ (wasm/- eline first) 1))))
+          (wasm/set! r (keep_alloc 40))
+          (wasm/i32-store r 1280262994)   ;; 'LOCR'
++         (wasm/i32-store r 0 :offset 4)
++         (wasm/i32-store r 0 :offset 8)
++         (wasm/i32-store r 0 :offset 12)
+          (wasm/i32-store (wasm/+ r 16) line)
+          (wasm/i32-store (wasm/+ r 20) col)
+          (wasm/i32-store (wasm/+ r 24) eline)
+@@ -1982,6 +1988,7 @@
+            (wasm/i32-store blk tk)
+            (wasm/i32-store blk 1297239878 :offset 4)            ;; THE FORM MARK (as $mkblk; tally.vs tl_formp)
+            (wasm/i32-store blk (wasm/bit-xor tk -1) :offset 8)
++           (wasm/i32-store blk 0 :offset 12)
+            (wasm/i32-store (wasm/+ blk 16) n)
+            (wasm/set! i 0)
+            (wasm/block fd
+@@ -1998,6 +2005,7 @@
+          ;; 'list' blocks a tiny defn's emit made were a kind the tally reads as a leaf and never frees
+          (wasm/i32-store blk 1297239878 :offset 4)
+          (wasm/i32-store blk (wasm/bit-xor tk -1) :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) n)
+          (wasm/set! i 0)
+          (wasm/block done
+@@ -2541,7 +2549,14 @@
+        (wasm/let [blk 0]
+          (wasm/set! blk (alloc_sized (wasm/+ 24 n)))
+          (wasm/i32-store blk tk)
++         ;; the full 16-byte type id and the pad, as kval.vs val-bytes-blk (Unit KD) writes them: bytes 0..15 head every
++         ;; image of the block (eve.vs _slot_image), so a leftover there made a regex's image, and with it the layout of a
++         ;; map keyed by a collection holding one, differ from run to run (rule 12)
++         (wasm/i32-store blk 0 :offset 4)
++         (wasm/i32-store blk 0 :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) n)
++         (wasm/i32-store blk 0 :offset 20)
+          blk))
+      ;; $copy_str_bytes — blit `n` bytes of STRING_LEAF/rope `s` (from index `from`)
+      ;; to `dst`, via the rope-aware string_byte_at ($csl / $sym2 precedent).
+@@ -4860,6 +4875,7 @@
+          (wasm/i32-store blk 1835102240)
+          (wasm/i32-store blk 1297239878 :offset 4)   ;; THE FORM MARK (as $mkblk)
+          (wasm/i32-store blk -1835102241 :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) n)
+          blk))
+      ;; concat two 'map '-shaped blocks (a may be 0) into a fresh one
+@@ -5221,6 +5237,9 @@
+          (wasm/set! r (lt_get form))
+          (wasm/set! n (keep_alloc 40))   ;; a record the run's table holds: KEPT, as every other LOCR ($keep_alloc, L24)
+          (wasm/i32-store n 1280262994)   ;; 'LOCR'
++         (wasm/i32-store n 0 :offset 4)
++         (wasm/i32-store n 0 :offset 8)
++         (wasm/i32-store n 0 :offset 12)
+          (wasm/i32-store (wasm/+ n 16) l)
+          (wasm/i32-store (wasm/+ n 20) (wasm/if (wasm/>= c 1) c (wasm/if r (wasm/i32-load (wasm/+ r 20)) 1)))
+          (wasm/i32-store (wasm/+ n 24) (wasm/if r (wasm/i32-load (wasm/+ r 24)) 0))
+@@ -5449,6 +5468,7 @@
+          (wasm/i32-store blk 1818850164)
+          (wasm/i32-store blk 1297239878 :offset 4)   ;; THE FORM MARK (as $mkblk)
+          (wasm/i32-store blk -1818850165 :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) 2)
+          (wasm/i32-store (wasm/+ blk 24) a)
+          (wasm/i32-store (wasm/+ blk 28) b)
+@@ -5459,6 +5479,7 @@
+          (wasm/i32-store blk 1818850164)
+          (wasm/i32-store blk 1297239878 :offset 4)   ;; THE FORM MARK (as $mkblk)
+          (wasm/i32-store blk -1818850165 :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) 3)
+          (wasm/i32-store (wasm/+ blk 24) a)
+          (wasm/i32-store (wasm/+ blk 28) b)
+@@ -5927,6 +5948,8 @@
+          (wasm/i32-store b tk)
+          (wasm/i32-store b 1297239878 :offset 4)            ;; THE FORM MARK (tally.vs tl_formp): 'FORM'
+          (wasm/i32-store b (wasm/bit-xor tk -1) :offset 8)  ;; and the typekey's complement
++         ;; +12 closes the 16-byte type id: bytes 0..15 head the block's image (eve.vs _slot_image), leftovers would be content
++         (wasm/i32-store b 0 :offset 12)
+          (wasm/i32-store (wasm/+ b 16) n)
+          b))
+      (wasm/defn irfnparams [analyzed]
+@@ -9815,6 +9838,7 @@
+          (wasm/i32-store blk t)
+          (wasm/i32-store blk 1297239878 :offset 4)            ;; THE FORM MARK (as $mkblk): every frame-create block
+          (wasm/i32-store blk (wasm/bit-xor t -1) :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) c)
+          (wasm/block d
+            (wasm/loop l
+@@ -10013,6 +10037,9 @@
+          (wasm/when (wasm/not= (wasm/i32-load v) 1313035352) (wasm/unreachable))
+          (wasm/set! blk (alloc_sized 32))
+          (wasm/i32-store blk 1095652128)
++         (wasm/i32-store blk 0 :offset 4)
++         (wasm/i32-store blk 0 :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) 2)
+          (wasm/i32-store (wasm/+ blk 24) (wasm/i32-load (wasm/+ v 24)))
+          (wasm/i32-store (wasm/+ blk 28) 0)
+@@ -10923,6 +10950,9 @@
+        (wasm/let [r 0 i 0]
+          (wasm/set! r (alloc_sized 240))   ;; 24 + 54*4 (UNIT 37: slot 49 _selfNameOff; U39: slots 50..53 the memo)
+          (wasm/i32-store r 1463964998)
++         (wasm/i32-store r 0 :offset 4)
++         (wasm/i32-store r 0 :offset 8)
++         (wasm/i32-store r 0 :offset 12)
+          (wasm/i32-store (wasm/+ r 16) 54)
+          (wasm/set! i 0)
+          (wasm/block d
+@@ -10937,6 +10967,9 @@
+        (wasm/let [t 0 i 0]
+          (wasm/set! t (alloc_sized (wasm/+ 24 (wasm/shl cap 2))))
+          (wasm/i32-store t 1463960404)
++         (wasm/i32-store t 0 :offset 4)
++         (wasm/i32-store t 0 :offset 8)
++         (wasm/i32-store t 0 :offset 12)
+          (wasm/i32-store (wasm/+ t 16) cap)
+          (wasm/set! i 0)
+          (wasm/block d
+@@ -10980,6 +11013,9 @@
+            (wasm/set! cap (wasm/select 64 2048 (wasm/zero? ci)))
+            (wasm/set! c (alloc_sized (wasm/+ 24 (wasm/shl cap 2))))
+            (wasm/i32-store c 1463960392)
++           (wasm/i32-store c 0 :offset 4)
++           (wasm/i32-store c 0 :offset 8)
++           (wasm/i32-store c 0 :offset 12)
+            (wasm/i32-store (wasm/+ c 16) cap)   ;; the capacity in WORDS, as wasm_builder.vs's frame-count reads it
+            (wb_put t ci c)
+            (wasm/return c))
+@@ -10997,6 +11033,9 @@
+              (wasm/when (wasm/>u ncap 2048) (wasm/set! ncap 2048))
+              (wasm/set! nt (alloc_sized (wasm/+ 24 (wasm/shl ncap 2))))
+              (wasm/i32-store nt 1463960392)
++             (wasm/i32-store nt 0 :offset 4)
++             (wasm/i32-store nt 0 :offset 8)
++             (wasm/i32-store nt 0 :offset 12)
+              (wasm/i32-store (wasm/+ nt 16) ncap)
+              (wasm/memory-copy (wasm/+ nt 24) (wasm/+ c 24) (wasm/shl cap 2))
+              (wb_put t 0 nt)   ;; holds the copy, drops the outgrown chunk 0 (the tally frees it at 0: it is counted now)
+@@ -11092,6 +11131,9 @@
+          (wasm/set! len (wasm/i32-load (wb_slot mb 1)))
+          (wasm/set! o (alloc_sized (wasm/+ 28 (wasm/bit-and (wasm/+ len 3) -4))))
+          (wasm/i32-store o 1463964984)
++         (wasm/i32-store o 0 :offset 4)
++         (wasm/i32-store o 0 :offset 8)
++         (wasm/i32-store o 0 :offset 12)
+          (wasm/i32-store (wasm/+ o 16) (wasm/+ 1 (wasm/shr-u (wasm/+ len 3) 2)))
+          (wasm/i32-store (wasm/+ o 24) len)
+          (wasm/set! i 0)
+@@ -11111,6 +11153,9 @@
+          (wasm/set! cap (wasm/+ 1 (wasm/shl pairs 1)))
+          (wasm/set! m (alloc_sized (wasm/+ 24 (wasm/shl cap 2))))
+          (wasm/i32-store m 1463962960)
++         (wasm/i32-store m 0 :offset 4)
++         (wasm/i32-store m 0 :offset 8)
++         (wasm/i32-store m 0 :offset 12)
+          (wasm/i32-store (wasm/+ m 16) cap)
+          (wasm/i32-store (wasm/+ m 24) 0)
+          m))
+@@ -11164,6 +11209,9 @@
+          (wasm/set! cap (wasm/+ 1 elems))
+          (wasm/set! s (alloc_sized (wasm/+ 24 (wasm/shl cap 2))))
+          (wasm/i32-store s 1463964500)
++         (wasm/i32-store s 0 :offset 4)
++         (wasm/i32-store s 0 :offset 8)
++         (wasm/i32-store s 0 :offset 12)
+          (wasm/i32-store (wasm/+ s 16) cap)
+          (wasm/i32-store (wasm/+ s 24) 0)
+          s))
+@@ -20875,6 +20923,7 @@
+          (wasm/i32-store d 1986356000)
+          (wasm/i32-store d 1297239878 :offset 4)   ;; THE FORM MARK (as $mkblk)
+          (wasm/i32-store d -1986356001 :offset 8)
++         (wasm/i32-store d 0 :offset 12)
+          (wasm/i32-store (wasm/+ d 16) 0)
+          (wasm/i32-store (wasm/+ d 20) cap)
+          d))
+@@ -21016,6 +21065,7 @@
+          (wasm/i32-store b tk)
+          (wasm/i32-store b 1297239878 :offset 4)            ;; THE FORM MARK (as $mkblk)
+          (wasm/i32-store b (wasm/bit-xor tk -1) :offset 8)
++         (wasm/i32-store b 0 :offset 12)
+          (wasm/i32-store (wasm/+ b 16) n)
+          (wasm/set! i 0)
+          (wasm/block done
+@@ -21832,6 +21882,7 @@
+          (wasm/i32-store p 1818850164)   ;; 'list'
+          (wasm/i32-store p 1297239878 :offset 4)   ;; THE FORM MARK (as $mkblk)
+          (wasm/i32-store p -1818850165 :offset 8)
++         (wasm/i32-store p 0 :offset 12)
+          (wasm/i32-store p 0 :offset 16)   ;; count 0
+          (wasm/set! b (mkblk 1313230368 5))   ;; 'NFN '
+          (wasm/i32-store b p :offset 24)
+@@ -30758,6 +30809,9 @@
+        (wasm/let [b 0]
+          (wasm/set! b (alloc_sized 24))
+          (wasm/i32-store b 1297237592)
++         (wasm/i32-store b 0 :offset 4)
++         (wasm/i32-store b 0 :offset 8)
++         (wasm/i32-store b 0 :offset 12)
+          (wasm/i32-store b (uzp k) :offset 16)
+          (wasm/i32-store b a :offset 20)
+          (wasm/when (wasm/not= a 0) (wasm/drop (kernel/tally_hold a)))
+@@ -30767,6 +30821,9 @@
+          (wasm/set! a (wasm/i32-wrap-i64 (pint64 n)))
+          (wasm/set! b (alloc_sized 24))
+          (wasm/i32-store b 1297237592)
++         (wasm/i32-store b 0 :offset 4)
++         (wasm/i32-store b 0 :offset 8)
++         (wasm/i32-store b 0 :offset 12)
+          (wasm/i32-store b (uzp k) :offset 16)
+          (wasm/i32-store b a :offset 20)
+          b))
+--- a/src/vs/kernel/wasm/closures.vs
++++ b/src/vs/kernel/wasm/closures.vs
+@@ -440,6 +440,10 @@
+        (wasm/let [blk 0]
+          (wasm/set! blk (alloc_sized (wasm/+ 24 (wasm/shl capc 2))))
+          (wasm/i32-store blk (wasm/global-get TK_CLO))
++         ;; the full 16-byte type id: bytes 0..15 head the block's image (eve.vs _slot_image), leftovers would be content (rule 12)
++         (wasm/i32-store blk 0 :offset 4)
++         (wasm/i32-store blk 0 :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) capc)
+          (wasm/i32-store (wasm/+ blk 20) cid)
+          blk))
+--- a/src/vs/kernel/wasm/eve_core.vs
++++ b/src/vs/kernel/wasm/eve_core.vs
+@@ -583,6 +583,7 @@
+          (wasm/i32-store r (wasm/global-get EC_CLO))
+          (wasm/i32-store (wasm/+ r 4) i)
+          (wasm/i32-store (wasm/+ r 8) capc)
++         (wasm/i32-store (wasm/+ r 12) 0)   ;; the first capture's word: ec_clo1.. writes it, a closure of none leaves it so (rule 12)
+          r))
+      (wasm/defn ec_clo0 [i] (ec_clo_new i 0))
+      (wasm/defn ec_clo1 [i a]
+@@ -684,6 +685,7 @@
+          (wasm/i32-store r (wasm/global-get EC_ITER))
+          (wasm/i32-store (wasm/+ r 4) f)
+          (wasm/i32-store (wasm/+ r 8) x)
++         (wasm/i32-store (wasm/+ r 12) 0)
+          r))
+      (wasm/defn- ec_iterp [x]
+        (wasm/when (wasm/zero? (ec_blockp x 12)) (wasm/return 0))
+@@ -724,6 +726,7 @@
+          (wasm/i32-store r (wasm/global-get EC_VSEQ))
+          (wasm/i32-store (wasm/+ r 4) v)
+          (wasm/i32-store (wasm/+ r 8) i)
++         (wasm/i32-store (wasm/+ r 12) 0)
+          r))
+      (wasm/defn- ec_cons_new [x m]
+        (wasm/let [r 0]
+@@ -732,6 +735,7 @@
+          (wasm/i32-store r (wasm/global-get EC_CONS))
+          (wasm/i32-store (wasm/+ r 4) x)
+          (wasm/i32-store (wasm/+ r 8) m)
++         (wasm/i32-store (wasm/+ r 12) 0)
+          r))
+      ;; a LAZY: tag @0, op @4, a @8, b @12, and @16 its REALIZED word — 0 until $ec_lz_force publishes the seq once (V19,
+      ;; D10-8: the word lives in the LAZY itself; it was a separate 8-byte cell block, one more allocation a node)
+@@ -2385,6 +2389,8 @@
+          (wasm/set! r (alloc_block (size_to_class 8)))
+          (wasm/when (wasm/< r 0) (wasm/unreachable))
+          (wasm/i32-store r (wasm/global-get EC_CFN)) (wasm/i32-store (wasm/+ r 4) id)
++         (wasm/i32-store (wasm/+ r 8) 0)
++         (wasm/i32-store (wasm/+ r 12) 0)
+          r))
+      (wasm/defn- ec_cfnp [f]
+        (wasm/when (wasm/zero? (ec_blockp f 8)) (wasm/return 0))
+@@ -2685,6 +2691,8 @@
+          (wasm/when (wasm/< r 0) (wasm/unreachable))
+          (wasm/i32-store r (wasm/global-get EC_RDC))
+          (wasm/i32-store (wasm/+ r 4) x)
++         (wasm/i32-store (wasm/+ r 8) 0)
++         (wasm/i32-store (wasm/+ r 12) 0)
+          r))
+      (wasm/defn- ec_rdcp [x] (ec_tagp x (wasm/global-get EC_RDC) 8))
+      (wasm/defn ec_reducedp [x] (ec_box_bool (ec_rdcp x)))
+@@ -2749,6 +2757,8 @@
+          (wasm/when (wasm/< r 0) (wasm/unreachable))
+          (wasm/i32-store r (wasm/global-get EC_UUID))
+          (wasm/i32-store (wasm/+ r 4) t)
++         (wasm/i32-store (wasm/+ r 8) 0)
++         (wasm/i32-store (wasm/+ r 12) 0)
+          r))
+      ;; (uuid s) — ClojureScript's constructor, which L19's encoding adapter calls with a canonical text: the same reading,
+      ;; a text it refuses traps
+@@ -2848,6 +2858,9 @@
+          (wasm/set! h (alloc_block 3))
+          (wasm/when (wasm/bit-or (wasm/< d 0) (wasm/< h 0)) (wasm/unreachable))
+          (wasm/i32-store d 1986356000)
++         (wasm/i32-store d 0 :offset 4)
++         (wasm/i32-store d 0 :offset 8)
++         (wasm/i32-store d 0 :offset 12)
+          (wasm/i32-store (wasm/+ d 16) n)
+          (wasm/i32-store (wasm/+ d 20) n)
+          (wasm/i32-store h 1111704385)
+@@ -2932,6 +2945,7 @@
+          (wasm/i32-store r (wasm/global-get EC_VFN))
+          (wasm/i32-store (wasm/+ r 4) f)
+          (wasm/i32-store (wasm/+ r 8) (ec_i32v n))
++         (wasm/i32-store (wasm/+ r 12) 0)
+          r))
+      ;; a native fn called with k args (0…3; the args past k are 0)
+      (wasm/defn- ec_nfn_call [f k a b c]
+@@ -3097,6 +3111,7 @@
+          (wasm/i32-store r (wasm/global-get EC_HEX))
+          (wasm/i32-store (wasm/+ r 4) cls)
+          (wasm/i32-store (wasm/+ r 8) msg)
++         (wasm/i32-store (wasm/+ r 12) 0)
+          r))
+      ;; (Klass.) / (Klass. msg) — an exception class's construction (vs.interop/construct "<fqcn>" …); another class traps
+      (wasm/defn- ec_exn_classp [c]   ;; the class name ends "Exception" or "Error", or names Throwable
+--- a/src/vs/kernel/wasm/numtower.vs
++++ b/src/vs/kernel/wasm/numtower.vs
+@@ -43,6 +43,9 @@
+        (wasm/let [blk 0]
+          (wasm/set! blk (nt_alloc (wasm/+ 24 n)))
+          (wasm/i32-store blk tk)
++         (wasm/i32-store blk 0 :offset 4)
++         (wasm/i32-store blk 0 :offset 8)
++         (wasm/i32-store blk 0 :offset 12)
+          (wasm/i32-store (wasm/+ blk 16) n)
+          blk))
+      ;; this thread's math context's rounding mode (thread_word.vs; mc_prec below its precision)

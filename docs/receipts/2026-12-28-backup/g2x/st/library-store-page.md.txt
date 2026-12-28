@@ -1,0 +1,29 @@
+# The library store: a library compiled for one program is not compiled for the next
+
+Patch: `library-store.patch` (applies to la/s3/all/repo ff86eb2). New file `src/vs/main/library_store.vs`, 132 lines; two calls in `run.vs`.
+Not compiled by VS yet. The real test, `test/hosts/library-records/driver.vs`, has not run: it needs a front with the patch.
+
+## How it works
+- Place: `<cache>/vs/library-records/<compiler key>/<file>/<what its names mean>/<version>/`. A version is the file's text plus the records of other files it was built against.
+- Before compiling, a program copies in the stored records of library files it has none of. The existing rules then judge each record as they do after an edit.
+- After compiling, it puts every complete library file into the store: written beside its place, then renamed. The project's own files are left out.
+- The program's folder holds COPIES of the library records. Links are not possible: that folder is written in place.
+
+## Measured on the JVM, on the 5,023 records the real `vs run` wrote for usermanager
+The front's own rules ran as Clojure code (`st/run.sh`, `st/t.clj`). 13 declare forms were counted as making no code; the front does not do that yet.
+| case | result |
+|---|---|
+| second program, 139 library files | 0 of 2,393 forms to compile, 4,945 records fresh, 0 stale |
+| one function edited | that 1 form missing, and 10 functions built on it stale |
+| two givers at once | all 139 files there, nothing left over, same bytes |
+| a giver stopped while writing | the 10 files it had finished stay; the next adds 129 |
+| size, time | 19 MB; 2.6 s to give, 0.8 s to take, on the JVM; on VS not measured |
+
+## Limits
+- A first launch broken off during compiling keeps nothing: the session writes its records only at its end. Several sessions one after the other would be needed.
+- Nothing is given while a harvest has a unit without a place. usermanager has two today (instaparse), so it would not fill the store yet.
+- A library that takes all names of a namespace is shared only between programs in which the namespaces it may mean define the same names.
+- Nothing removes old versions from the store.
+- A program gets copies of the stored records. Acceptable for now; its run list could name the store's files directly later.
+- A store that cannot be written prints one line and the program still starts (not run yet). An unfinished `.tmp-` folder can stay behind then.
+- Test: `store-test.sh <front.wasm>` must be green, `store-test.sh <front.wasm> off` (same front, store blocked) must be red.

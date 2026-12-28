@@ -1,0 +1,15 @@
+# go1f.sh <list> [log]: one file at a time, types on (ty.env): bundle, session, comparison, bundle deleted; asks k6logs/ram first; a session that does not end by itself is KILLED and not compared
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3; . ./ty.env; L=${2:-one.log}; n=0; mapfile -t F < $1
+echo "== $(TZ=America/New_York date '+%-I:%M %p') ET $1: inference on, seat off, host C compiler, library folders given, cache in RAM; compiler $VSA" >> $L
+for f in "${F[@]}"; do n=$((n+1)); D=/dev/shm/rx/f1-vs
+  for w in $(seq 60); do r=$(/home/user/k6logs/ram); [ $r -ge 4000 ] && break; sleep 5; done; [ $r -ge 4000 ] || { echo "LOW RAM $r: stopped before $f" >> $L; break; }
+  rm -rf $D /dev/shm/rx/f1-vs.*
+  LIM=100 bash jv/run.sh jv/mk3.clj "$f" $D > mk1.log 2>&1; grep 'rror\|xcep' mk1.log | grep -v Reflec | cut -c1-240 >> $L
+  flock /home/user/k6logs/heavy.lock bash rx8.sh "f1=$f" > rx8.log 2>&1; cat rx8.log >> one.rx
+  x=$(grep -o 'EXIT .*' rx8.log); m=$(/home/user/k6logs/ram)
+  if [ "$x" != "EXIT 0" ] || ! grep -aq '^D ' $D.out || [ ! -s $D/p.rec ]; then echo "KILLED $f ($x, ram $m) $(tail -c 200 $D.err | tr '\n' ' ')" >> $L; cp $D.err bad.$n.err
+  else rm -rf /dev/shm/rx/w1; WT=/dev/shm/rx/w1 LIM=100 bash jv/run.sh jv/wr.clj "$f" $D 2>&1 | grep -v 'Reflec\|RECORDS-EMPTY\|^loaded\|^stored\|REFUSED clo' | cut -c1-420 > w1.log; cat w1.log >> $L
+    grep -q 'RECORDS-LOST' w1.log && cp $D.out lost.$n.out; fi
+  rm -rf $D /dev/shm/rx/f1-vs.* /dev/shm/rx/w1
+  echo "-- $n of ${#F[@]} $(TZ=America/New_York date +%H:%M) $(grep -o 'end [0-9.]* s' rx8.log) ram $r/$m" >> $L
+done; echo ONE-END >> $L

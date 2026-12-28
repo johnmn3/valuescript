@@ -1,0 +1,116 @@
+#vs/dialect "clj"
+(ns ring.middleware.anti-forgery
+  "Ring middleware to prevent CSRF attacks."
+  (:require [clojure.string :as str]
+            [ring.middleware.anti-forgery.strategy :as strategy]
+            [ring.middleware.anti-forgery.session :as session]) #_:vs/default-core (:require [cohost.core :refer [cons first next rest conj seq str chunk-buffer chunk-append chunk chunk-first chunk-rest chunk-next chunk-cons chunked-seq? zero? count nth pos? neg? integer? even? odd? map agent send-via send send-off release-pending-sends agent-error restart-agent set-error-handler! error-handler set-error-mode! error-mode shutdown-agents ref commute alter ref-set ref-history-count ref-min-history ref-max-history ensure comp filter remove take range await await-for number? bigint bigdec read read-line ns-imports ns-refers ns-aliases ns-unalias pr-str prn-str print-str println-str re-pattern seque format requiring-resolve future? future-done? inst-ms inst? uuid? random-uuid reduce transduce into future-call future-cancel future-cancelled? promise deliver shuffle keep eduction add-tap remove-tap tap> parse-uuid ->Eduction Throwable->map extend extends? inst-ms* munge record? satisfies? update-proxy *loading-verbosely* *out* *1 *compile-path* *verbose-defrecords* *print-dup* *suppress-read* *assert* *allow-unresolved-vars* *unchecked-math* *ns* *file* *warn-on-reflection* *2 *3 *pending-paths* *print-readably* *print-meta* *print-namespace-maps* *err* *fn-loader* *print-length* *use-context-classloader* *in* *source-path* *read-eval* *print-level* *default-data-reader-fn* *math-context* *flush-on-newline* *compiler-options* *data-readers* *compile-files* *command-line-args* *agent* *e unquote unquote-splicing list second ffirst nfirst fnext nnext instance? seq? char? string? map? vector? assoc meta with-meta last butlast to-array cast vector vec hash-map hash-set sorted-map sorted-map-by sorted-set sorted-set-by nil? false? true? boolean? not some? any? symbol? keyword? symbol gensym keyword find-keyword list* apply vary-meta concat delay? force identical? = not= compare int < inc' inc reverse +' + *' * -' - <= > >= == max min abs dec' dec unchecked-inc-int unchecked-inc unchecked-dec-int unchecked-dec unchecked-negate-int unchecked-negate unchecked-add-int unchecked-add unchecked-subtract-int unchecked-subtract unchecked-multiply-int unchecked-multiply unchecked-divide-int unchecked-remainder-int quot rem rationalize bit-not bit-and bit-or bit-xor bit-and-not bit-clear bit-set bit-flip bit-test bit-shift-left bit-shift-right unsigned-bit-shift-right int? pos-int? neg-int? nat-int? double? complement constantly identity peek pop map-entry? contains? get dissoc disj find select-keys keys vals key val rseq name namespace boolean ident? simple-ident? qualified-ident? simple-symbol? qualified-symbol? simple-keyword? qualified-keyword? remove-all-methods remove-method prefer-method methods get-method prefers push-thread-bindings pop-thread-bindings get-thread-bindings with-bindings* bound-fn* find-var add-watch remove-watch deref atom swap! swap-vals! compare-and-set! reset! reset-vals! set-validator! get-validator alter-meta! reset-meta! volatile! vreset! volatile? juxt partial sequence every? not-every? some not-any? mapcat reduced reduced? ensure-reduced unreduced take-while drop drop-last take-last drop-while cycle split-at split-with repeat replicate iterate merge merge-with comparator sort sort-by dorun doall nthnext nthrest partition eval transient persistent! conj! assoc! dissoc! pop! disj! into-array class type num long float double short byte char unchecked-byte unchecked-short unchecked-char unchecked-int unchecked-long unchecked-float unchecked-double mod ratio? numerator denominator decimal? float? rational? read-string subvec alength aclone aget aset aset-int aset-long aset-boolean aset-float aset-double aset-short aset-byte aset-char make-array to-array-2d macroexpand-1 macroexpand set? set ns-name take-nth interleave var-get var-set array-map seq-to-map-for-destructuring destructure ex-info ex-data ex-message ex-cause test re-matcher re-groups re-seq re-matches re-find rand rand-int tree-seq xml-seq special-symbol? var? subs max-key min-key distinct replace subseq rsubseq repeatedly hash mix-collection-hash hash-ordered-coll hash-unordered-coll interpose empty float-array boolean-array byte-array char-array short-array double-array object-array int-array long-array booleans bytes chars shorts floats ints doubles longs bytes? class? alter-var-root bound? thread-bound? make-hierarchy not-empty bases supers isa? parents ancestors descendants derive underive distinct? iterator-seq printf get-in assoc-in update-in update coll? list? seqable? ifn? fn? associative? sequential? sorted? counted? empty? reversible? indexed? *repl* trampoline memoize fnil zipmap stream-reduce! stream-seq! stream-transduce! stream-into! reduce-kv completing mapv filterv *clojure-version* clojure-version flatten group-by partition-by frequencies reductions rand-nth partition-all splitv-at partitionv partitionv-all map-indexed keep-indexed bounded-count every-pred some-fn with-redefs-fn realized? cat halt-when dedupe random-sample run! tagged-literal? tagged-literal reader-conditional? reader-conditional uri? update-vals update-keys parse-long parse-double parse-boolean NaN? infinite?]]))
+
+(def ^{:doc "Binding that stores an anti-forgery token that must be included
+            in POST forms or in HTTP headers if the handler is wrapped in the
+            wrap-anti-forgery middleware.
+
+            The default session strategy stores the token directly,
+            but other strategies may wrap the token in a delay if the
+            token is expensive to compute. The var should therefore be
+            realized with clojure.core/force before use."
+       :dynamic true}
+  *anti-forgery-token*)
+
+(defn- form-params [request]
+  (merge (:form-params request)
+         (:multipart-params request)))
+
+(defn- default-request-token [request]
+  (or (-> request form-params (get "__anti-forgery-token"))
+      (-> request :headers (get "x-csrf-token"))
+      (-> request :headers (get "x-xsrf-token"))))
+
+(defn- get-request? [{method :request-method}]
+  (or (= method :head)
+      (= method :get)
+      (= method :options)))
+
+(defn- valid-request? [strategy request read-token safe-header]
+  (or (get-request? request)
+      (when safe-header
+        (not (str/blank? (get-in request [:headers safe-header]))))
+      (when-let [token (read-token request)]
+        (strategy/valid-token? strategy request token))))
+
+(def ^:private default-error-response
+  {:status  403
+   :headers {"Content-Type" "text/html"}
+   :body    "<h1>Invalid anti-forgery token</h1>"})
+
+(defn- constant-handler [response]
+  (fn
+    ([_] response)
+    ([_ respond _] (respond response))))
+
+(defn- make-error-handler [options]
+  (or (:error-handler options)
+      (constant-handler (:error-response options default-error-response))))
+
+(defn wrap-anti-forgery
+  "Middleware that prevents CSRF attacks. Any POST request to the handler
+  returned by this function must contain a valid anti-forgery token, or else an
+  access-denied response is returned.
+
+  The anti-forgery token can be placed into a HTML page via the
+  *anti-forgery-token* var, which is bound to a (possibly deferred) token.
+  The token is also available in the request under
+  `:anti-forgery-token`.
+
+  By default, the token is expected to be POSTed in a form field named
+  '__anti-forgery-token', or in the 'X-CSRF-Token' or 'X-XSRF-Token'
+  headers.
+
+  Accepts the following options:
+
+  :read-token     - a function that takes a request and returns an anti-forgery
+                    token, or nil if the token does not exist
+
+  :error-response - the response to return if the anti-forgery token is
+                    incorrect or missing
+
+  :error-handler  - a handler function to call if the anti-forgery token is
+                    incorrect or missing
+
+  :safe-header    - a header that, if found on the request, will make this
+                    middleware treat the request as safe without the need for
+                    a valid anti-forgery token
+
+  :strategy       - a strategy for creating and validating anti-forgety tokens,
+                    which must satisfy the
+                    ring.middleware.anti-forgery.strategy/Strategy protocol
+                    (defaults to the session strategy:
+                    ring.middleware.anti-forgery.session/session-strategy)
+
+  Only one of :error-response, :error-handler may be specified."
+  ([handler]
+   (wrap-anti-forgery handler {}))
+  ([handler options]
+   {:pre [(not (and (:error-response options) (:error-handler options)))]}
+   (let [read-token    (:read-token options default-request-token)
+         strategy      (:strategy options (session/session-strategy))
+         error-handler (make-error-handler options)
+         safe-header   (some-> (:safe-header options) str/lower-case)]
+     (fn
+       ([request]
+        (if (valid-request? strategy request read-token safe-header)
+          (let [token (strategy/get-token strategy request)]
+            (binding [*anti-forgery-token* token]
+              (when-let [response (handler (assoc request :anti-forgery-token token))]
+                (strategy/write-token strategy request response token))))
+          (error-handler request)))
+       ([request respond raise]
+        (if (valid-request? strategy request read-token safe-header)
+          (let [token (strategy/get-token strategy request)]
+            (binding [*anti-forgery-token* token]
+              (handler (assoc request :anti-forgery-token token)
+                       #(respond
+                         (when %
+                           (strategy/write-token strategy request % token)))
+                       raise)))
+          (error-handler request respond raise)))))))
+

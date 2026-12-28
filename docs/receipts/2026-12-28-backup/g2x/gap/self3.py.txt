@@ -1,0 +1,14 @@
+import pickle,collections,bisect
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/m/pf/'
+import sys; sys.argv=['x','/dev/shm/g2x/me/D2.out','x']
+exec(open(P+'rep.py').read().split("self=collections")[0].replace("def dec(n): return","def dec(n): return n if n.startswith('U_') else"))
+N=[[name(x).split('.part')[0].split('.constprop')[0] for x in s] for s in S if s]
+pickle.dump(N,open('/dev/shm/g2x/me/D2.names','wb'))
+M=pickle.load(open('G.pkl','rb')); K=sorted(M)
+def lab(n):
+    if not n.startswith('U_'): return n
+    i=int(n[2:].split('.')[0].split('_')[0])
+    if i in M: return n+' '+M[i]
+    k=bisect.bisect(K,i); return n+' ~['+(M[K[k-1]] if k else '')+' .. '+(M[K[k]] if k<len(K) else '')+']'
+c=collections.Counter(s[0] for s in N); T=len(N); a=0
+for n,k in c.most_common(170): a+=k; print('%5.2f %5.1f %s'%(100*k/T,100*a/T,lab(n)[:120]))

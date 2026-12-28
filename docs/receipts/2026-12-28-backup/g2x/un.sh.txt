@@ -1,0 +1,10 @@
+# um.sh <tag> : HEAD's dev image; the served stream then usermanager's records (umC), then ev.in. All output in memory
+source /home/user/k6logs/env; export HK T=$1 R=/dev/shm/g2x/u-$1; case $R in /dev/shm/g2x/u-?*) rm -rf "$R";; esac; mkdir -p $R/{u,w,um,p}; cp -a /home/user/um/. $R/um/; rm -f $R/um/usermanager_db
+exec unshare -m bash -c '
+mount --make-rprivate / ; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$R/u,workdir=$R/w /root/.cache || exit 9; W=/tmp/claude-0/s/034846819771/scratchpad/la/s2/rl; DEV=/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm
+cp $W/../d5/um_run/eve.vsrb $R/p/; cp $W/umC.vsrb $R/p/um.vsrb; cp -a $R/um/resources $R/um/deps.edn $R/um/src $R/p/; cd $R/um
+export VS_CLJ_ROOTS="$(cat /home/user/um-deps/roots-k6.txt)" VS_TYPES=0 VS_SEAT=0 PORT=8097 VS_HOST=native VS_HOST_OPS=proc,net,fetch,timer,sql,java
+{ printf "inst 0 8\neve.vsrbinst 1 7\num.vsrb"; cat /dev/shm/g2x/ev.in; } > $R/in; s=$(date +%s%N); el(){ echo "$(( ($(date +%s%N)-s)/1000000 ))"; }
+env ${HK:+HK=$HK LD_PRELOAD=/dev/shm/g2x/hk2.so} timeout -k 2 100 $W/emb/vs-embed-native --engine /home/user/valuescript/src/engine/aot/out/vs-aot --exec-load abi --dir $R/p::/ --dir $R/um::/vs1-cwd $DEV session lazy macros um_run.vs < $R/in > $R/out 2> $R/err & P=$!
+a=; while kill -0 $P 2>/dev/null; do [ -z "$a" ] && grep -aq "^I 0 " $R/out && { a=$(el); }; [ -n "$a" ] && [ -z "$b" ] && grep -aq "^I 1 " $R/out && b=$(el); sleep 0.02; done; wait $P; echo "$T HK=$HK rc $? stream $a ms records-installed $b ms end $(el) load $(cut -d" " -f1-2 /proc/loadavg)"'
+grep -a "^I \|^E \|^X " $R/out | cut -c1-190; grep -a "^R [01] " $R/out | cut -c1-120; echo "L rows of request 1: $(grep -ac '^L 1 ' $R/out), held $(grep -a '^L 1 ' $R/out | grep -c held)"; grep -a "maxrss\|slab" $R/err | tail -2; rm -rf $R/u $R/w $R/p $R/um

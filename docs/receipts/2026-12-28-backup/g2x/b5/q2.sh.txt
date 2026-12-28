@@ -1,0 +1,4 @@
+# q2.sh: after the emission: the read of vs-build.vs, then the splice without native code
+B=/tmp/claude-0/s/034846819771/scratchpad/g2x/b5; : > /dev/shm/g2x/me/sel/n13.log; bash /dev/shm/g2x/me/sel/wait2.sh n13
+grep -q "program_runtime VALID" $B/emit.log && grep -q "boot VALID" $B/emit.log || { echo "NOT EMITTED"; tail -3 $B/emit.log; exit 1; }
+flock -w 6000 /home/user/k6logs/heavy.lock timeout 118 bash $B/build5.sh; echo "splice rc $?"

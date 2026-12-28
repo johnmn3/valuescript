@@ -1,0 +1,9 @@
+# spd.sh: speed of records (by name · by name with fnfi's memo · each call bound once at load) and linked, one after another, on the two programs
+P=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; echo "load $(cut -d' ' -f1-3 /proc/loadavg)"
+for t in sp sp2; do cd $P/th/$t/t
+for i in 1 2 3 4 5; do
+echo "== $t by name $i"; DIR=c bash $P/rr/run.sh $t 3 2>&1 | grep '^:'
+echo "== $t memo $i"; UDMEMO=1 DIR=c bash $P/rr/run.sh $t 3 2>&1 | grep '^:'
+echo "== $t bound $i"; DIR=d bash $P/rr/run.sh $t 3 2>&1 | grep '^:\|bound\|another\|ended'
+[ -z "$NOLINK" ] && { echo "== $t linked $i"; timeout 200 /home/user/valuescript/bin/vs run main.vs 2>/dev/null; }
+done; done

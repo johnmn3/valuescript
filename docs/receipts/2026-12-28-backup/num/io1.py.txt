@@ -1,0 +1,25 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/wt.py').read())
+J='src/java/io/'
+def cnt(f,args,subs=()):
+    t=open(J+f+'.vs').read(); n=0
+    for a in args:
+        k=t.count('(count %s)'%a); assert k,(f,a); n+=k; t=t.replace('(count %s)'%a,'(vs.core/byte-count %s)'%a)
+    for a in subs:
+        k=t.count('(subs %s '%a); assert k,(f,a); n+=k; t=t.replace('(subs %s '%a,'(vs.core/byte-subs %s '%a)
+    open(J+f+'.vs','w').write(t); print(f,n)
+cnt('BufferedReader',['tb','t','(get s :tb)'])
+cnt('StringReader',['s','st'])
+ed(J+'StringReader.vs',('[(int (subs s k (+ k w))) w]','[(int (first (vs.core/byte-subs s k (+ k w)))) w]'))
+cnt('CharArrayReader',['(get s :s)'])
+cnt('BufferedInputStream',['(get s :buf)','kept'],['(get s :buf)'])
+cnt('OutputStream',['bs'],['bs'])
+cnt('BufferedOutputStream',['bs'])
+cnt('ByteArrayInputStream',['bs'],['(get s :buf)'])
+cnt('ByteArrayOutputStream',['bs'])
+cnt('InputStreamReader',['bs'],['all'])
+cnt('OutputStreamWriter',['bs'])
+cnt('FileInputStream',['bs','r'])
+cnt('FileOutputStream',['bs'])
+cnt('PipedInputStream',['b'],['b'])
+ed(J+'PipedInputStream.vs',('(map count (get @p :data))','(map (fn [b] (vs.core/byte-count b)) (get @p :data))'))
+cnt('InputStream',['bs'])

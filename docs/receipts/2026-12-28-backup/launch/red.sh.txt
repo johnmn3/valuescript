@@ -1,0 +1,3 @@
+# red.sh: the wider test program on the committed vs (its own front, engine, image), cache writes kept in RAM and dropped after
+source /home/user/k6logs/env; mkdir -p /dev/shm/rc-e/u /dev/shm/rc-e/w; s=$SECONDS
+unshare -m bash -c 'mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=/dev/shm/rc-e/u,workdir=/dev/shm/rc-e/w /root/.cache || exit 9; cd /dev/shm/rx/t/il; timeout 500 /home/user/valuescript/bin/vs run m2.vs' > /dev/shm/rx/t/il/red.out 2>&1; echo "committed vs run m2.vs: rc $? $((SECONDS-s)) s"; tail -14 /dev/shm/rx/t/il/red.out | cut -c1-300; rm -rf /dev/shm/rc-e; echo RED-END

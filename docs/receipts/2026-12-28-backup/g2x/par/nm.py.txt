@@ -1,0 +1,12 @@
+import re,sys
+K='/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov/src/vs/kernel/wasm/'
+def defs(f): return [m[1] for l in open(K+f,encoding='latin1') if (m:=re.match(r'\s+\(wasm/defn-?\s+(\S+)',l))]
+b=defs('boot.vs'); o=1942-b.index('session'); NM={o+i:'boot/'+n for i,n in enumerate(b)}
+# F_<module>_2f<name> are exports: their neighbours give the other modules' offsets
+syms=[l.split() for l in open('/dev/shm/g2x/me/U.nm')]
+if __name__=='__main__':
+    print('boot starts',o)
+    for f in('closures.vs','program_runtime.vs','vars.vs','slab_io.vs'): print(f,len(defs(f)))
+    e=o
+    for f in sys.argv[1:]:
+        d=defs(f); e-=len(d); print(f,'starts',e,'->',{x:d[x-e] for x in(804,808,1143,634,629,523,527,626,536,1141,456,458,522,1608,1098,618,1031,1110,1133,1127,1105,1200,1475) if 0<=x-e<len(d)})

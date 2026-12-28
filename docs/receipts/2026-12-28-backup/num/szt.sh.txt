@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/num/sz; source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/num/sz; O=/home/user/valuescript/src/engine/aot/out
+for p in hs wr; do for c in vs def; do for r in A B A B; do b=999999999; for i in 1 2 3 4 5 6 7; do s=$(date +%s%N); $O/vs-aot --host --dir /::/ $p.$r.$c.wasm >/dev/null 2>&1; t=$(( ($(date +%s%N)-s)/1000 )); [ $t -lt $b ] && b=$t; done; echo "$p $r $c best_us=$b"; done; done; done

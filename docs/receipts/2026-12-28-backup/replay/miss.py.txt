@@ -1,0 +1,7 @@
+import re,glob,os,sys,subprocess
+W='/tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep-home/work/'
+def wat(p): 
+    return subprocess.run(['/usr/local/bin/wasm2wat','--enable-all','--no-check',p],capture_output=True,text=True).stdout
+def skel(b):  # drop every 5-byte i32.const and import section
+    return re.sub(rb'\x41[\x80-\xff]{4}[\x00-\x7f]',b'\x41#',b)
+t=wat(W+'m13489.wasm'); print(t[-1500:])

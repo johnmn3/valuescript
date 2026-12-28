@@ -1,0 +1,12 @@
+# step9.sh: x3 in turn: JVM; B0 (records on disk, nothing derived: launch file, run list, plan, units, snapshot gone); S1, S2 (unchanged); T (a source touched, same bytes); C (one function's text edited)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front8.wasm
+M=$N/m; L=$M/log; source /home/user/k6logs/env; cd $M; R=/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs; F=/dev/shm/umv-um/um/src/usermanager/controllers/user.clj; OB=/dev/shm/rc-um/u/vs/aot/.records
+go(){ l=$1; touch $M/mark; sleep 0.05; python3 -I $M/samp.py $L/$l.proc & S=$!; bash $M/umm.sh um $l 400 > $L/$l.log 2>&1; kill $S; wait $S 2>/dev/null; echo "$l: $(grep -ao 'FIRST PAGE.*' $L/$l.log) | $(grep -ac equal $L/$l.log) equal | records written $(find $R/records -name record -newer $M/mark | wc -l) objects $(find $OB /root/.cache/vs/aot/.records -name '*.so' -newer $M/mark 2>/dev/null | wc -l) | front $(awk '/vs-load --host/{c+=$4} END{print c+0}' $L/$l.proc) prog $(awk '/ mesh /{c+=$4} END{print c+0}' $L/$l.proc) session $(awk '/exec-load abi/{c+=$4} END{print c+0}' $L/$l.proc) | snap $(stat -c %s $R/program.run.snap 2>/dev/null) | free $(free -m | awk 'NR==2{print $7}')"; cp /dev/shm/umv-um/b1 $L/$l.b1; }
+cp $F /dev/shm/user.clj.orig
+for i in 1 2 3; do
+bash jvme.sh B$i /home/user/um/src 2>&1 | tail -1 | cut -c1-200
+rm -rf /dev/shm/rc-um/u/vs/run-launch /dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/units; rm -f $R/program.run* $R/plan; go F8-B0-$i
+go F8-S1-$i; go F8-S2-$i; touch $F; go F8-T-$i
+sed -i "s/Welcome to the User Manager/Welcome $i to the User Manager/" $F; go F8-C-$i; grep -c "Welcome $i to" $L/F8-C-$i.b1
+cp /dev/shm/user.clj.orig $F; go F8-back-$i
+done; echo STEP9-END

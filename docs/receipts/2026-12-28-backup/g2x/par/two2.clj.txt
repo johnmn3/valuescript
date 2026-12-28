@@ -1,0 +1,82 @@
+;; mk3.clj <file suffix> <outdir> …: the session run.vs itself composes (inc-steps) for one file loaded and every one before it standing
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r] '[vs.main.plan :as plan] '[vs.toolchain.session :as ses] '[clojure.string :as str])
+(def RD "/dev/shm/rx/rd") (def R "/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs") (def rec (str RD "/records")) (def lay (or (System/getenv "LAY") (str RD "/src")))
+(def IMG "/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/img/byform4.wasm") (def EVE "/dev/shm/rx/eve/eve.vsrb")
+(def files (vec (for [l (str/split-lines (rd (str R "/plan"))) :when (str/starts-with? l "f ")] (str "lib" (str/replace (nth (str/split l #" " 3) 2) "/" "%")))))
+(alter-var-root #'plan/changing memoize)
+(alter-var-root #'plan/entry-text (fn [_] (memoize (fn [_ _ nm head] (r/def-entry lay rec head nm)))))
+(alter-var-root #'plan/index memoize)
+(alter-var-root #'plan/put! (fn [_] (fn [& _] nil)))
+(def named0 @#'r/named-records) (def named* (memoize (fn [rec] (named0 rec []))))
+(alter-var-root #'r/named-records (fn [f] (fn [& xs] (if (= [] (second xs)) (named* (first xs)) (apply f xs)))))
+;; run.vs' own forms, in a namespace with its aliases
+(let [t (rd "/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/main/run.vs") fs (map first (r/form-texts t))
+      want (filter (fn [f] (re-find #"^\(defn-? (names-given|inc-steps)\s" f)) fs)]
+  (create-ns 'runx) (binding [*ns* (the-ns 'runx)] (refer-clojure) (alias 'records 'vs.toolchain.records) (alias 'plan 'vs.main.plan) (alias 'ses 'vs.toolchain.session) (alias 'fs 'vs.main.fs) (alias 'str 'clojure.string)
+    (intern 'runx 'fresh-bundle! (fn [& _] nil)))
+  (spit "/dev/shm/g2x/me/par/t/runx.vs" (str "(ns runx (:require [vs.toolchain.records :as records] [vs.main.plan :as plan] [vs.toolchain.session :as ses] [vs.main.fs :as fs] [clojure.string :as str]))\n(def fresh-bundle! (fn [& _] nil))\n" (str/join "\n" want)) :encoding "ISO-8859-1"))
+(shim/load-vs "/dev/shm/g2x/me/par/t/runx.vs")
+(def builtin (str/split-lines (rd "/dev/shm/rx/builtin.txt")))
+(def nsf-of (memoize (fn [l] (first (filter (fn [x] (re-find #"^\(\s*ns\s" x)) (map first (r/form-texts (rd (str lay "/" l)))))))))
+(def ns-of (memoize (fn [l] (second (re-find #"^\(\s*ns\s+(?:\^\S+\s+|\^\{[^}]*\}\s+)*([^\s()]+)" (or (nsf-of l) ""))))))
+(def by-ns (into {} (map (fn [l] [(ns-of l) l]) files)))
+(defn whole-of [l] (let [t (or (nsf-of l) "")] (into {} (for [n (concat (map second (re-seq #"\[\s*([^\s\[\]]+)[^\[\]]*:refer\s+:all" t)) (mapcat (fn [u] (re-seq #"[A-Za-z][A-Za-z0-9.*+!_?-]*\.[A-Za-z0-9.*+!_?-]+" u)) (re-seq #"\(:use [^\n]*" t))) :when (by-ns n)] [(by-ns n) n]))))
+(defn w! [p b] (java.nio.file.Files/write (shim/pth p) (.getBytes (str b) shim/L1) (make-array java.nio.file.OpenOption 0)))
+(when-let [q (System/getenv "Q")] (alter-var-root (var plan/needs) (fn [f] (fn [ix text-of loaded used] (let [r (f ix text-of loaded used)] (doseq [x (str/split q #" ")] (println "Q" x "stands" (@#'plan/stands ix x) "at" (mapv (fn [i] (dissoc (nth (:defs ix) i) :code :deps)) (mapcat (fn [y] (get-in ix [:at y])) (@#'plan/stands ix x))) "marked" (some #{x} (:marks r)) "named" (contains? (:names r) x))) r)))))
+(when (System/getenv "ASKS")
+  (alter-var-root (var plan/reach) (fn [f] (fn [ix used deep builtin own?]
+    (let [st @#'plan/stands df @#'plan/defs-of fl @#'plan/flag? askers @#'plan/askers
+          seeds (into (set (mapcat (fn [n] (st ix n)) deep)) (filter (fn [m] (some (fn [d] (fl d "m")) (df ix m))) (mapcat (fn [n] (st ix n)) used)))]
+      (println "  ASKS" (or (when-let [a (some askers deep)] (str "named by the file's macros or statements: " a))
+        (loop [work (vec (map vector seeds)) seen #{}]
+          (when (seq work)
+            (let [path (peek work) n (peek path) work (pop work)]
+              (if (contains? seen n) (recur work seen)
+                (let [ns (or (get-in ix [:clo n :names]) (mapcat :code (df ix n)))]
+                  (if-let [a (some askers ns)] (str/join " > " (conj path a))
+                    (recur (into work (map (fn [y] (conj path y)) (mapcat (fn [x] (if (get-in ix [:clo x]) [x] (st ix x))) ns))) (conj seen n))))))))))
+      (f ix used deep builtin own?))))))
+
+(def O "/dev/shm/g2x/me/par/")
+(def two (vec (for [l (str/split-lines (rd (str O "two.txt")))] (let [[j a ds] (str/split l #"\t" 3)] [(Integer/parseInt j) a (set (remove empty? (str/split (or ds "") #" ")))]))))
+(def prog (first (filter (fn [l] (str/ends-with? l "um_run.vs")) files)))
+(def parts (conj (vec (remove (fn [l] (or (= l prog) (str/ends-with? l ".wasm") (str/ends-with? l "deps.edn"))) files)) prog))
+(def at (into {} (map-indexed (fn [i l] [l (inc i)]) parts)))
+(def logical (fn [a] (if (str/ends-with? a "um_run.vs") prog a)))
+(def t0 (atom (System/currentTimeMillis))) (defn lap [s] (let [n (System/currentTimeMillis)] (println s (- n @t0) "ms") (reset! t0 n)))
+(def stream (rd EVE))
+(def text-of (memoize (fn [i] (rd (str lay "/" (nth parts (dec i)))))))
+(def wholes (into {} (mapcat (fn [[_ a _]] (whole-of (logical a))) two)))
+(println "taken whole" (vals wholes))
+(def lib? (set (map (fn [[_ a _]] (logical a)) two)))
+(doseq [j (distinct (map first two))]
+  (let [dir (str O "S" j)
+        own (set (map (fn [[_ a _]] (logical a)) (filter (fn [x] (= j (first x))) two)))
+        ix (plan/index (into [["" (plan/stream-part EVE stream)]] (map (fn [l] [l (if (own l) "\n" (plan/deps-part RD l))]) parts)))
+        used (vec (distinct (mapcat (fn [l] (let [x (rd (str lay "/" l))] (when-not x (println "NO TEXT" l)) (plan/names-in ix (or x "")))) own)))
+        need (plan/needs ix text-of (set (map at own)) used)
+        _ (println "S" j "used" (count used) "marks" (count (:marks need)) "facts of" (count (:facts need)) "bytes" (reduce + 0 (map (fn [[_ ts]] (reduce + 0 (map count (remove nil? ts)))) (:facts need))))
+        given (plan/install-parts RD rec ix (plan/everything ix) (fn [_] true) stream)
+        marks-of (group-by (fn [n] (:part (first (map (fn [i] (nth (:defs ix) i)) (get-in ix [:at n]))))) (:marks need))]
+    (.mkdirs (java.io.File. dir))
+    (loop [ts (filter (fn [x] (= j (first x))) two) have #{} steps [[:inst "eve.vsrb"]]]
+      (if-let [[_ a ds] (first ts)]
+        (let [l (logical a) k (at l)
+              ;; what its requires hold, and every one of VS's own files before it (they stand from the pack)
+              want (into (set (map logical ds)) (filter (fn [p] (and (not (lib? p)) (< (at p) k))) parts))
+              new (sort (map at (remove have want)))
+              pre (mapcat (fn [i] (let [p (nth parts (dec i)) ty (plan/types-part RD p) te (r/template-entries (sort (get marks-of i [])))
+                                        b (r/install-bundle (remove empty? [ty te]))]
+                                    (w! (str dir "/types-" i ".vsrb") b)
+                                    (when-let [u (get given i)] (w! (str dir "/unit-" i ".vsrb") u))
+                                    (concat (when-let [n (get wholes p)] (@#'runx/names-given RD rec p (nsf-of p) n))
+                                            [[:inst (str "types-" i ".vsrb")]] (when (get given i) [[:inst (str "unit-" i ".vsrb")]])))) new)
+              fs (mapcat (fn [i] (keep (fn [[q t]] (when t (w! (str dir "/facts-" i q ".src") t) [:load (str "facts-" i q ".src")])) (map vector ["v" ""] (get-in need [:facts i])))) new)]
+          (w! (str dir "/" l) (rd (str lay "/" l)))
+          (recur (next ts) (into (conj have l) want) (-> steps (into pre) (into fs) (conj [:file l (nsf-of l) l]))))
+        (let [q (ses/run-requests steps)]
+          (w! (str dir "/eve.vsrb") (get given 0))
+          (w! (str O "S" j ".in") (:stream q))
+          (w! (str O "S" j ".map") (str/join "\n" (concat (:mapping q) (map (fn [i] (str "--inst=" i)) (:insts q)))))
+          (println "S" j "steps" (count steps) (frequencies (map first steps)) "files" (count (:mapping q)))))))) (lap "written") (println "TWO-END")

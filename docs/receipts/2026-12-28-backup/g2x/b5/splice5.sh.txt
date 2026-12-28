@@ -1,0 +1,11 @@
+# splice5.sh <image|core> <out.wasm>: the kernel ports' changed functions put into the compile image (byform4 -> byform5) or the ready-made core
+# (core3 -> core4): program_runtime (closure and private names by place, assoc's one probe, memoize, the inlined closure by scope), boot (`part`,
+# shared closures; image only), hamt (the second lookup). Emitted by emit.sh into /dev/shm/g2x/b5em. Nothing native is built here
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la/s3/all; O=$A/em; W=/dev/shm/g2x/b5em; B=/tmp/claude-0/s/034846819771/scratchpad/g2x/b5; s=$SECONDS
+q(){ echo $1.wasm,$1.wat,$2.wasm,$2.wat; }; at(){ python3 -I -c 'import json,sys; print(",".join(f"{k}:{v}" for k,v in json.load(open(sys.argv[1])).items()))' $1.wasm.at; }
+case $1 in
+ image) IN=$A/img/byform4; F='$calln_spread:107514,$unboundp:107521,$ld_byname:107519,$bynamep:107520,$ld_memo:107518'; P="$(q $O/program_runtime-e4 $W/program_runtime) $(q $O/vars-new $O/vars-new) $(q $O/boot-e3 $W/boot)";;
+ core) IN=$A/nb/core3; F='$calln_spread:26138,$unboundp:26145,$ld_byname:26143,$bynamep:26144,$ld_memo:26142'; P="$(q $O/program_runtime-e5 $W/program_runtime) $(q $O/vars-new $O/vars-new)";;
+esac
+FIX="$F,$(at $IN)" python3 -I $A/splice/splice.py $IN.wasm $2 $(q $O/closures $O/closures) $P $(q $B/em/kernel-base $B/em/kernel-new) 2>&1 | cut -c1-1500
+wasm-validate --enable-threads --enable-exceptions $2 && echo "$1 VALID $(stat -c%s $2) B $((SECONDS-s)) s ram $(/home/user/k6logs/ram)"

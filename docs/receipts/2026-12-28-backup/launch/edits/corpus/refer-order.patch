@@ -1,0 +1,42 @@
+--- a/src/vs/analyzer_scope.vs
++++ b/src/vs/analyzer_scope.vs
+@@ -326,21 +326,24 @@
+   (let [cp (carried-publics nm)
+         src (if (nil? cp) (nsc-registered nm) nil)
+         ds (if (nil? src) 0 (frame-slot-offset (-nx src) 2))
+-        n (if (not (nil? cp)) (count cp) (if (= 0 ds) 0 (frame-count ds)))]
+-    (loop [i 0]
+-      (when (< i n)
+-        (let [d (if (not (nil? cp))
+-                  (nth cp i)
+-                  ;; the hashed set ($-nameset-new): slot 0 its count, an empty slot 0
+-                  (if (or (= i 0) (= 0 (frame-slot-offset ds i)))
+-                    nil
+-                    (frame-slot-string ds i)))]
+-          (when (and (not (nil? d))
+-                     (not (and (>= (count d) 4) (= (subs d 0 4) "--vs")))
+-                     (or (= 0 only) (-strlist-has? only d))
+-                     (not (-strlist-has? exclude d)))
+-            (nsc-add-refer! ctx d (str nm "/" d))))
+-        (recur (+ i 1))))))
++        ;; the unit's own names in the order of the names, not of the hashed set ($-nameset-new: slot 0 its count, an empty
++        ;; slot 0): where two names met in the set, their order there is that of the definitions and of the analyzer's notes
++        ;; beside them, which a namespace whose records stand (vs run after an edit) does not repeat; the ns form's record
++        ;; writes the names in this order. MEASURED: selmer.tags' ns record, 9 of 66 names at another place
++        names (if (nil? cp)
++                (let [n (if (= 0 ds) 0 (frame-count ds))]
++                  (sort (loop [i 1 out []]
++                          (if (< i n)
++                            (recur (+ i 1) (if (= 0 (frame-slot-offset ds i)) out (conj out (frame-slot-string ds i))))
++                            out))))
++                cp)]
++    (reduce (fn [_ d]
++              (when (and (not (and (>= (count d) 4) (= (subs d 0 4) "--vs")))
++                         (or (= 0 only) (-strlist-has? only d))
++                         (not (-strlist-has? exclude d)))
++                (nsc-add-refer! ctx d (str nm "/" d)))
++              nil)
++            nil names)))
+ ;; the first name of the LIST-form `names` (0 for none) that a namespace the core carries has no public of — Clojure's
+ ;; refer raises IllegalAccessError "<name> does not exist" for it (c3741, c3744) — else nil. nil for any other
+ ;; namespace: a unit's own keeps no user macro among its defs (check-reserved-defmacro), so a name missing there may be one

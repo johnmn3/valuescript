@@ -1,0 +1,62 @@
+;; mk3.clj <file suffix> <outdir> …: the session run.vs itself composes (inc-steps) for one file loaded and every one before it standing
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r] '[vs.main.plan :as plan] '[vs.toolchain.session :as ses] '[clojure.string :as str])
+(def RD "/dev/shm/rx/rd") (def R "/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs") (def rec (str RD "/records")) (def lay (or (System/getenv "LAY") (str RD "/src")))
+(def IMG "/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/img/byform4.wasm") (def EVE "/dev/shm/rx/eve/eve.vsrb")
+(def files (vec (for [l (str/split-lines (rd (str R "/plan"))) :when (str/starts-with? l "f ")] (str "lib" (str/replace (nth (str/split l #" " 3) 2) "/" "%")))))
+(alter-var-root #'plan/changing memoize)
+(alter-var-root #'plan/entry-text (fn [_] (memoize (fn [_ _ nm head] (r/def-entry lay rec head nm)))))
+(alter-var-root #'plan/index memoize)
+(alter-var-root #'plan/put! (fn [_] (fn [& _] nil)))
+(def named0 @#'r/named-records) (def named* (memoize (fn [rec] (named0 rec []))))
+(alter-var-root #'r/named-records (fn [f] (fn [& xs] (if (= [] (second xs)) (named* (first xs)) (apply f xs)))))
+;; run.vs' own forms, in a namespace with its aliases
+(let [t (rd "/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/main/run.vs") fs (map first (r/form-texts t))
+      want (filter (fn [f] (re-find #"^\(defn-? (names-given|inc-steps)\s" f)) fs)]
+  (create-ns 'runx) (binding [*ns* (the-ns 'runx)] (refer-clojure) (alias 'records 'vs.toolchain.records) (alias 'plan 'vs.main.plan) (alias 'ses 'vs.toolchain.session) (alias 'fs 'vs.main.fs) (alias 'str 'clojure.string)
+    (intern 'runx 'fresh-bundle! (fn [& _] nil)))
+  (spit "/dev/shm/g2x/me/par/t/runx.vs" (str "(ns runx (:require [vs.toolchain.records :as records] [vs.main.plan :as plan] [vs.toolchain.session :as ses] [vs.main.fs :as fs] [clojure.string :as str]))\n(def fresh-bundle! (fn [& _] nil))\n" (str/join "\n" want)) :encoding "ISO-8859-1"))
+(shim/load-vs "/dev/shm/g2x/me/par/t/runx.vs")
+(def builtin (str/split-lines (rd "/dev/shm/rx/builtin.txt")))
+(def nsf-of (memoize (fn [l] (first (filter (fn [x] (re-find #"^\(\s*ns\s" x)) (map first (r/form-texts (rd (str lay "/" l)))))))))
+(def ns-of (memoize (fn [l] (second (re-find #"^\(\s*ns\s+(?:\^\S+\s+|\^\{[^}]*\}\s+)*([^\s()]+)" (or (nsf-of l) ""))))))
+(def by-ns (into {} (map (fn [l] [(ns-of l) l]) files)))
+(defn whole-of [l] (let [t (or (nsf-of l) "")] (into {} (for [n (concat (map second (re-seq #"\[\s*([^\s\[\]]+)[^\[\]]*:refer\s+:all" t)) (mapcat (fn [u] (re-seq #"[A-Za-z][A-Za-z0-9.*+!_?-]*\.[A-Za-z0-9.*+!_?-]+" u)) (re-seq #"\(:use [^\n]*" t))) :when (by-ns n)] [(by-ns n) n]))))
+(defn w! [p b] (java.nio.file.Files/write (shim/pth p) (.getBytes (str b) shim/L1) (make-array java.nio.file.OpenOption 0)))
+(when-let [q (System/getenv "Q")] (alter-var-root (var plan/needs) (fn [f] (fn [ix text-of loaded used] (let [r (f ix text-of loaded used)] (doseq [x (str/split q #" ")] (println "Q" x "stands" (@#'plan/stands ix x) "at" (mapv (fn [i] (dissoc (nth (:defs ix) i) :code :deps)) (mapcat (fn [y] (get-in ix [:at y])) (@#'plan/stands ix x))) "marked" (some #{x} (:marks r)) "named" (contains? (:names r) x))) r)))))
+(when (System/getenv "ASKS")
+  (alter-var-root (var plan/reach) (fn [f] (fn [ix used deep builtin own?]
+    (let [st @#'plan/stands df @#'plan/defs-of fl @#'plan/flag? askers @#'plan/askers
+          seeds (into (set (mapcat (fn [n] (st ix n)) deep)) (filter (fn [m] (some (fn [d] (fl d "m")) (df ix m))) (mapcat (fn [n] (st ix n)) used)))]
+      (println "  ASKS" (or (when-let [a (some askers deep)] (str "named by the file's macros or statements: " a))
+        (loop [work (vec (map vector seeds)) seen #{}]
+          (when (seq work)
+            (let [path (peek work) n (peek path) work (pop work)]
+              (if (contains? seen n) (recur work seen)
+                (let [ns (or (get-in ix [:clo n :names]) (mapcat :code (df ix n)))]
+                  (if-let [a (some askers ns)] (str/join " > " (conj path a))
+                    (recur (into work (map (fn [y] (conj path y)) (mapcat (fn [x] (if (get-in ix [:clo x]) [x] (st ix x))) ns))) (conj seen n))))))))))
+      (f ix used deep builtin own?))))))
+
+(println "files" (count files))
+(def IDS (atom {})) (defn id [n] (or (@IDS n) (get (swap! IDS (fn [m] (if (m n) m (assoc m n (count m))))) n)))
+(def OUT (java.io.PrintWriter. "/dev/shm/g2x/me/par/need.txt" "ISO-8859-1"))
+(def CUR (atom nil))
+(alter-var-root (var plan/reach) (fn [f] (fn [ix & a] (let [r (apply f ix a)] (reset! CUR [ix r]) r))))
+(alter-var-root (var plan/everything) (fn [f] (fn [ix & a] (let [r (apply f ix a)] (reset! CUR [ix r]) r))))
+(alter-var-root (var plan/install-parts) (fn [f] (fn [& a] {})))
+(doseq [i (range (count files))]
+  (let [l (nth files i) t0 (System/currentTimeMillis)]
+    (when-not (or (str/includes? l "%ov%") (str/includes? l "%valuescript%"))
+      (try
+        (reset! CUR nil)
+        (@#'runx/inc-steps RD lay rec IMG (mapv (fn [l] {:logical l :nsf (nsf-of l)}) files) #{l} {} (whole-of l) EVE builtin [])
+        (let [[ix r] @CUR part (fn [n] (:part (first (@#'plan/defs-of ix n))))
+              by (fn [ns pf] (reduce (fn [m n] (update m (or (pf n) -1) (fnil conj []) (id n))) {} ns))]
+          (.println OUT (str "FILE " i " " l))
+          (doseq [[k s pf] [["run" (:run r) part] ["fact" (:fact r) part] ["clo" (:clo r) (fn [c] (get-in ix [:clo c :part]))]] [p xs] (sort-by first (by s pf))]
+            (.println OUT (str k " " p " " (str/join " " (sort xs)))))
+          (.flush OUT))
+        (println i l (- (System/currentTimeMillis) t0) "ms")
+        (catch Throwable e (println i l "FAILED" (.getMessage e)))))))
+(.println OUT (str "FILES\n" (str/join "\n" files))) (.close OUT) (println "NEED-END")

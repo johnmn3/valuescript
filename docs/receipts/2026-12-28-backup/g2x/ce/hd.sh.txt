@@ -1,0 +1,9 @@
+# hd.sh <name> <step> [sed-expr]: the committed vs, default core, over an own cache layer; one `vs run m.vs`
+set -u; source /home/user/k6logs/env; W=/dev/shm/g2x/hd-$1; mkdir -p $W/{u,w,t}; [ -d $W/p ] || cp -r $SRC $W/p; export W STEP=$2 ED="${3:-}"
+unset VS_CORE VSROOT VS_CLJ_ROOTS
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+export PATH=/home/user/valuescript/bin:$PATH TMPDIR=$W/t; cd $W/p
+[ -n "$ED" ] && { sed -i "$ED" va/lib.vs; grep -n edited va/lib.vs; }
+s=$(date +%s.%N); timeout ${LIM:-115} vs run m.vs > $W/$STEP.out 2> $W/$STEP.err; r=$?; echo "$STEP: rc $r $(echo "$(date +%s.%N)-$s" | bc | cut -c1-6) s: $(head -c 400 $W/$STEP.out)"
+grep -v "^vs-embed-native: record\|^W \|^[VDLKYZTPA] [0-9]" $W/$STEP.err | cat -v | head -c 900'

@@ -1,0 +1,11 @@
+import re,sys,glob,os,collections
+for f in sys.argv[1:]:
+    ir=rd=n=b=0; kinds=collections.Counter(); 
+    for l in open(f,errors='replace'):
+        m=re.search(r'record (\d+) (\d+) B \w+ (.*?)(\d+) us read (\d+) us',l)
+        if m: n+=1; b+=int(m[2]); ir+=int(m[4]); rd+=int(m[5]); kinds[m[3].strip()]+=1
+        else: kinds[re.sub(r'[\d.]+|\b[0-9a-f]{12,}\b','#',l)[:70].strip()]+=1
+    o=f[:-3]+'out'; I=[l.split() for l in open(o,errors='replace') if l.startswith('I ')]
+    col=[sum(int(x[i]) for x in I) for i in range(1,7)] if I else []
+    print(os.path.basename(f),'n',n,'MB',b/1e6,'ir s',ir/1e6,'read s',rd/1e6,'I cols',len(I),col)
+    for k,v in kinds.most_common(6): print('   ',v,k)

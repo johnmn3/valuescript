@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; P=/tmp/claude-0/s/034846819771/scratchpad/la/s3/th; echo "load $(cut -d' ' -f1-3 /proc/loadavg)"
+for d in sp sp2; do cd $P/$d/t; for i in 1 2; do echo "== linked $d $i"; timeout 200 /home/user/valuescript/bin/vs run main.vs 2>> $P/$d/l.err; echo "rc $?"; done; done

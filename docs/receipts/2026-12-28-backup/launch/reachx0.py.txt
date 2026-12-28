@@ -1,0 +1,147 @@
+# reachx.py <file suffix> <full|reach|none> <outdir>: the session of one file's compile, everything before it installed
+# (full) or only what its old records reach (reach); writes the session's directory and `in`. A trial by hand, no front
+import os,re,sys
+sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/s3')
+import vsrb
+suf,mode,out=sys.argv[1:4]
+R='/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/'; U=R+'units/'
+EVE='/dev/shm/rc-um/u/vs-hosts/eve-stream/jp-a1a37f84456761ca4b55ab99/eve.vsrb'
+uleb=vsrb.uleb
+def en(n):
+    o=b''
+    while True:
+        c=n&127;n>>=7
+        if n: o+=bytes([c|128])
+        else: return o+bytes([c])
+def walk(b):   # vsrb.walk with tag 12, and a record's leaves, an entry's deps
+    p=5 if b[:5]==b'VSRB\1' else 0; res=[]
+    while p<len(b):
+        s=p;t,p=uleb(b,p); nm=b'';refs=[];x=None
+        if t==0: break
+        if t==1:
+            f,p=uleb(b,p);k,p=uleb(b,p);n,p=uleb(b,p);nm=b[p:p+n];p+=n;c,p=uleb(b,p);x=k
+            for _ in range(c):
+                n,p=uleb(b,p);refs.append(b[p:p+n]);p+=n;m,p=uleb(b,p)
+                for _ in range(m): _x,p=uleb(b,p)
+            n,p=uleb(b,p);p+=n
+        elif t==2: n,p=uleb(b,p);nm=b[p:p+n];p+=n;_x,p=uleb(b,p);_x,p=uleb(b,p)
+        elif t==8:
+            n,p=uleb(b,p);nm=b[p:p+n];p+=n;n,p=uleb(b,p);p+=n;_x,p=uleb(b,p);c,p=uleb(b,p)
+            for _ in range(c): n,p=uleb(b,p);refs.append(b[p:p+n]);p+=n
+        elif t in(10,12): x,p=uleb(b,p)
+        elif t==9: n,p=uleb(b,p);nm=b[p:p+n];p+=n
+        elif t==11: n,p=uleb(b,p);nm=b[p:p+n];p+=n;n,p=uleb(b,p);p+=n
+        else: raise SystemExit('tag %d at %d'%(t,s))
+        res.append((t,nm,s,p,refs,x))
+    return res
+def groups(b):
+    cur=[];o=[]
+    for e in walk(b):
+        cur.append(e)
+        if e[0]==8: o.append(cur);cur=[]
+    if cur: o.append(cur)
+    g=[]
+    for es in o:
+        name=es[-1][1] if es[-1][0]==8 else None
+        g.append(dict(name=name,s=es[0][2],e=es[-1][3],nrec=sum(e[0]==1 for e in es),deps=[d for e in es if e[0]==8 for d in e[4]],
+          leaves=[l for e in es if e[0]==1 for l in e[4]],load=max([e[5] for e in es if e[0]==12] or [0]),recs=[e[1] for e in es if e[0]==1],clos=[e[1] for e in es if e[0]==2]))
+    return g
+files=[]
+for l in open(R+'plan'):
+    if l.startswith('f '):
+        p=l.rstrip('\n').split(' ',2)[2]; lg='lib'+p.replace('/','%')
+        if os.path.isfile(U+lg+'.deps'): files.append((lg,p))
+ix=[i for i,(l,p) in enumerate(files) if l.endswith(suf)]; assert len(ix)==1,(suf,ix,len(files)); ix=ix[0]
+target,tpath=files[ix]
+bodies=[('eve.vsrb',open(EVE,'rb').read())]; have=set(); skipped=[]
+for i,(l,p) in enumerate(files[:ix]):
+    if not os.path.isfile(U+l+'.own'): skipped.append(l); continue
+    t=open(U+l+'.clos','rb').read(); q=t.index(b'\n')+1; b=b''
+    while t[q:q+1]==b'c':
+        e=t.index(b'\n',q); _c,c,n=t[q:e].split(b' '); n=int(n)
+        if c not in have: have.add(c); b+=t[e+1:e+1+n]
+        q=e+1+n
+    bodies.append(('unit-%d.vsrb'%i,b'VSRB\1'+b+open(U+l+'.own','rb').read()))
+gs=[(f,groups(b),b) for f,b in bodies]
+by={}
+for f,g,b in gs:
+    for x in g:
+        if x['name'] is not None: by.setdefault(x['name'],[]).append(x)
+if os.path.isfile(U+target+'.own'):   # the file's own macros call what they call while it is compiled
+    for x in groups(b'VSRB\1'+open(U+target+'.own','rb').read()):
+        if x['name'] is not None: by.setdefault(x['name'],[]).append(x)
+total=sum(x['nrec'] for f,g,b in gs for x in g); tent=sum(x['name'] is not None for f,g,b in gs for x in g)
+used=set(); inl=set(); names=set()
+for l in open(U+target+'.deps','rb').read().split(b'\n'):
+    if l.startswith(b'D '): used.add(l[2:])
+    elif l.startswith(b'I '): inl.add(l[2:])
+    elif l.startswith(b'N\t'): names.add(l.split(b'\t')[5])
+VA=b'\1va'
+part=lambda n:[m for m in (n,VA+n,b'va'+n) if m in by]
+ismac=lambda n:any(b':macro' in l and len(l)<9 for m in part(n) for x in by[m] for l in x['leaves'])
+keep=set()
+def reach(seed):
+    st=list(seed)
+    while st:
+        n=st.pop()
+        if n in keep: continue
+        ps=part(n)
+        if not ps: continue
+        keep.add(n); st+=[m for m in ps if m!=n]
+        for x in by.get(n,[]):
+            st+=x['deps']+[l for l in x['leaves'] if l.startswith(b'clo-') or l in by]+[c for c in x['clos']]
+cand=used-names
+macs={n for n in used|names if ismac(n)}
+reach(macs)
+stm=[x for f,g,b in gs for x in g if x['name'] is not None and b'/__form' in x['name'] and x['load']>0]
+while True:                     # a statement the compile ran, over something a macro reaches: it may be what the macro reads
+    n0=len(keep)
+    for x in stm:
+        if x['name'] not in keep and any(d in keep for d in x['deps']): reach([x['name']])
+    if len(keep)==n0: break
+nm=len(keep)
+keep|={m for n in cand|inl for m in part(n)}
+if mode=='none': keep=set()
+if mode=='macro': keep=set(); reach(macs)
+os.makedirs(out,exist_ok=True); req=b''; k=0
+def r(op,b):
+    global req,k
+    k+=1; req+=('%s %d %d\n'%(op,k,len(b))).encode()+b
+kr=ke=0
+for f,g,b in gs:
+    if mode!='full':
+        nb=b''
+        for x in g:
+            if x['name'] in keep: nb+=b[x['s']:x['e']]; kr+=x['nrec']; ke+=1
+        b=nb and b'VSRB\1'+nb
+    if not b: continue
+    if not b.endswith(b'\0') or mode!='full': b+=b'\0'
+    open(out+'/'+f,'wb').write(b); r('inst',f.encode())
+for l in skipped:               # no install entries kept for it: its names said, in both
+    ns={}
+    for x in open(U+l+'.deps','rb').read().split(b'\n'):
+        if x.startswith(b'N\t'):
+            n=x.split(b'\t')[5]
+            if b'/' in n and b'__form' not in n and not n.startswith((b'\1',b'va',b'clo-')): a,b=n.split(b'/',1); ns.setdefault(a,[]).append(b)
+    for a,v in ns.items(): r('eval',b'(ns '+a+b')'); r('eval',b'(declare '+b' '.join(dict.fromkeys(v))+b')')
+src=open(tpath,'rb').read(); base='file'+os.path.splitext(tpath)[1]; base=target
+open(out+'/'+target,'wb').write(src)
+i=src.index(b'(ns '); d=0;j=i;instr=False;esc=False;com=False
+while True:
+    c=src[j]
+    if com: com=c!=10
+    elif instr:
+        if esc: esc=False
+        elif c==92: esc=True
+        elif c==34: instr=False
+    elif c==59: com=True
+    elif c==34: instr=True
+    elif c in b'([{': d+=1
+    elif c in b')]}':
+        d-=1
+        if d==0: break
+    j+=1
+r('eval',src[i:j+1]); r('load',target.encode()); r('emit',b''); r('dump',b'')
+open(out+'.in','wb').write(req)
+print('%s %s: before it %d records in %d definitions; macros it uses %d, they reach %d; names used %d; installed %d records in %d definitions; of them the session runs (load>0) %d, all of them %d'%(suf,mode,total,tent,len(macs),nm,len(cand),kr if mode!='full' else total,ke if mode!='full' else tent,sum(x['load']>0 for f,g,b in gs for x in g if mode=='full' or x['name'] in keep),sum(x['load']>0 for f,g,b in gs for x in g)))
+print('   macros:',sorted(x.decode('latin1') for x in macs)[:14])

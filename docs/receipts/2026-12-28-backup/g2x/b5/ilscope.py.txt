@@ -1,0 +1,110 @@
+# ilscope.py <program_runtime.vs> [trace]: THE INLINED CLOSURE's map by scope (a chain handed down the walk), not by slot over the whole root
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf8').read(); s0=s
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+def cut(a,z):
+    i=s.index(a); return s[i:s.index(z,i)]
+# --- the map
+old=cut("     ;; THE INLINED CLOSURE's map, for the root $il_root walks","     ;; a fn literal THE INLINED CLOSURE takes:")
+r(old,''';; THE INLINED CLOSURE's map at a point of $il_root's walk: a chain of cells [slot fn-or-mark next] (IR leaves, $ppblk),
+     ;; innermost binding first, handed down by $il_walk and dropped where the binding's let ends. A slot is bound again by a
+     ;; later sibling let and by the lets inside a nested fn (both number from the slots in scope), so a map by slot over the
+     ;; whole root answered another binding's fn. MEASURED before: `(if c (let [g (fn [x] (+ x 1))] (g 1)) (let [h (fn [x]
+     ;; (* x 100))] (h 1)))` answered 100 for c true, Clojure 2 (test/vs/inlined_closure_scope_test.vs).
+     ;; mark 0: the slot is bound to no fn taken here. mark -1: some set! of the root targets it ($il_lfscan's cells, the
+     ;; chain's end), so it is never a fn's
+     (wasm/defn- il_lfcell [s y m]
+       (wasm/let [c 0]
+         (wasm/set! c (ppblk 1313621332 3))
+         (wasm/i32-store (wasm/+ c 24) s)
+         (wasm/i32-store (wasm/+ c 28) y)
+         (wasm/i32-store (wasm/+ c 32) m)
+         c))
+     ;; the fn literal local slot $s is bound to under chain $m, or 0
+     (wasm/defn- il_lfn [s m]
+       (wasm/let [r 0 y 0 seen 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/zero? m))
+             (wasm/when (wasm/= (wasm/i32-load (wasm/+ m 24)) s)
+               (wasm/set! y (wasm/i32-load (wasm/+ m 28)))
+               (wasm/when (wasm/= y -1) (wasm/return 0))
+               (wasm/when (wasm/zero? seen) (wasm/set! r y) (wasm/set! seen 1)))
+             (wasm/set! m (wasm/i32-load (wasm/+ m 32)))
+             (wasm/br l)))
+         r))
+     ;; chain $m with let binding $p = $y in front: its fn when $il_lfok admits it, mark 0 when the slot had one
+     (wasm/defn- il_lfbind [p y m]
+       (wasm/when (wasm/zero? (nlocp p)) (wasm/return m))
+       (wasm/when (il_lfok y) (wasm/return (il_lfcell (wasm/i32-load (wasm/+ p 24)) y m)))
+       (wasm/when (il_lfn (wasm/i32-load (wasm/+ p 24)) m) (wasm/return (il_lfcell (wasm/i32-load (wasm/+ p 24)) 0 m)))
+       m)
+'''.replace(';; THE INLINED','     ;; THE INLINED',1))
+# --- the scan: set! only
+r(";; the map's entries under $x, onto $acc: each IRLet binding whose init $il_lfok admits; each set! of a local poisons it",
+  ";; a cell of mark -1 for each set! of a local under $x, nested fns' included, onto chain $acc")
+sc=cut("     (wasm/defn- il_lfscan [x acc]","     ;; slot $i of node kind"); n=sc
+def rn(a,b):
+    global n
+    assert n.count(a)==1,(n.count(a),a[:80]); n=n.replace(a,b)
+i=n.index("         (wasm/when (wasm/= tk 1313621332)"); j=n.index("         (wasm/when (wasm/= tk 1314079265)"); n=n[:i]+n[j:]
+rn("(wasm/let [tk 0 n 0 i 0 b 0 p 0 y 0]","(wasm/let [tk 0 n 0 i 0 y 0]")
+rn("(wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ y 24)))) (cbox_i32 0)))","(wasm/set! acc (il_lfcell (wasm/i32-load (wasm/+ y 24)) -1 acc))")
+r(sc,n)
+# --- the callers
+r("(wasm/defn- il_call [a sub]","(wasm/defn- il_call [a sub m]")
+r("(il_lfn (wasm/i32-load (wasm/+ f 24)))","(il_lfn (wasm/i32-load (wasm/+ f 24)) m)")
+r("bound slots renumbered and its captures left as they are (slots are unique per form).","bound slots renumbered and its captures left as they are (in scope at the call, so their slots are theirs there).")
+r("(il_call a 1)","(il_call a 1 0)"); r("(il_call a 0)","(il_call a 0 m)")
+w=cut("     (wasm/defn- il_walk [a k]","     ;; a DEF root:"); n=w
+rn("(wasm/defn- il_walk [a k]","(wasm/defn- il_walk [a k m]"); rn("(wasm/let [x 0 tk 0 n 0 i 0]","(wasm/let [x 0 tk 0 n 0 i 0 b 0]")
+rn("(il_walk (wasm/+ x 28) k)","(il_walk (wasm/+ x 28) k m)"); rn("(il_walk (wasm/+ x 24) k)","(il_walk (wasm/+ x 24) k m)")
+assert n.count("(wasm/shl i 2)) k)")==2; n=n.replace("(wasm/shl i 2)) k)","(wasm/shl i 2)) k m)")
+i=n.rindex("         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))\n")
+n=n[:i]+'''         ;; IRLet · IRLoop: each init under the bindings before it, the body under all of them
+         (wasm/when (wasm/bit-or (wasm/= tk 1313621332) (wasm/= tk 1313624096))
+           (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (irlist_p b)
+             (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+             (wasm/block d1
+               (wasm/loop l1
+                 (wasm/br-if d1 (wasm/>= (wasm/+ i 1) n))
+                 (wasm/set! k (il_walk (wasm/+ (wasm/+ b 28) (wasm/shl i 2)) k m))
+                 (wasm/set! m (il_lfbind (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2)))
+                                (wasm/select (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))) 0 (wasm/= tk 1313621332)) m))
+                 (wasm/set! i (wasm/+ i 2))
+                 (wasm/br l1)))
+             (wasm/return (il_walk (wasm/+ x 28) k m))))
+'''+n[i:]
+r(w,n)
+r("inlined so far in this root -> the new count\n","inlined so far in this root -> the new count; $m: THE INLINED CLOSURE's map here\n")
+r("         ;; THE INLINED CLOSURE's map ($il_lfn) holds for this root's walk only: set from the root's own IR, cleared after\n","")
+r('''           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan f (vec_create))))
+           (wasm/drop (il_walk (wasm/+ d 28) 0))
+           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
+''','''           (wasm/drop (il_walk (wasm/+ d 28) 0 (il_lfscan f 0)))
+''')
+r('''         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan (wasm/i32-load (wasm/+ f 28)) (vec_create))))
+         (wasm/drop (il_walk (wasm/+ f 28) 0))
+         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
+''','''         (wasm/drop (il_walk (wasm/+ f 28) 0 (il_lfscan (wasm/i32-load (wasm/+ f 28)) 0)))
+''')
+if len(sys.argv)>2:   # the probe: the old map beside it, a line for each call the two answer differently
+    o=old[old.index("     (wasm/defn- il_lfkey []"):]+sc
+    o=o.replace("il_lfkey","il_okey").replace("il_lfscan","il_oscan").replace("(wasm/defn- il_lfn [s]","(wasm/defn- il_ofn [s]")
+    t=open('/tmp/claude-0/s/034846819771/scratchpad/la/s3/edits/iltrace.py').read(); t=t[t.index("     (wasm/defn- il_trace"):t.index("     (wasm/defn- il_call [a sub]\n''')")]
+    i=t.index("         (wasm/set! v (vars/vr-find-str"); j=t.index("         (wasm/set! b (alloc_sized 400))")
+    t=t[:i]+'''         (wasm/set! o (il_ofn s))
+         (wasm/when (wasm/zero? o) (wasm/return))
+         (wasm/when (wasm/= o w) (wasm/return))
+         (wasm/set! nm (vnth (vars/vr-find-str (il_okey)) 1))
+'''+t[j:]
+    t=t.replace("[s c]\n       (wasm/let [v 0 n 0 i 0 k 0 o 0 w 0 y 0 nm 0 b 0 f 0 dv 0]","[s c w]\n       (wasm/let [n 0 i 0 o 0 nm 0 b 0 f 0 dv 0]")
+    r("     (wasm/defn- il_call [a sub m]\n",o+t+"     (wasm/defn- il_call [a sub m]\n")
+    r("           (wasm/when (wasm/zero? t) (wasm/return 0))\n           (wasm/return (il_splice a c t 0","           (il_trace (wasm/i32-load (wasm/+ f 24)) c t)\n           (wasm/when (wasm/zero? t) (wasm/return 0))\n           (wasm/return (il_splice a c t 0")
+    st="(wasm/drop (vars/vr-set (intern_leaf (il_okey)) (il_oscan %s (vjl (vjl (vec_create) (cbox_i32 -7)) nm))))\n"
+    r("           (wasm/drop (il_walk (wasm/+ d 28) 0 (il_lfscan f 0)))\n","           "+st%"f"+"           (wasm/drop (il_walk (wasm/+ d 28) 0 (il_lfscan f 0)))\n")
+    r("         (wasm/drop (il_walk (wasm/+ f 28) 0 (il_lfscan (","         "+st%"(wasm/i32-load (wasm/+ f 28))"+"         (wasm/drop (il_walk (wasm/+ f 28) 0 (il_lfscan (")
+open(p,'w',encoding='utf8').write(s); print('ok',p.split('/')[-1],len(s)-len(s0))

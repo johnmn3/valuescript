@@ -1,0 +1,10 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; cd $N/sz; V=/home/user/valuescript/bin/vs; O=/home/user/valuescript/src/engine/aot/out
+. /tmp/claude-0/s/034846819771/scratchpad/num/tmpd.sh
+for c in vs def; do [ $c = vs ] && export VS_CORE=vs || unset VS_CORE
+for r in A B; do export VS_CLJ_ROOTS=$N/$r/src
+for p in ${*:-hs wr jr cg}; do
+ s=$(date +%s%N); $V compile $p.vs -o $p.$r.$c.wasm > $p.$r.$c.log 2>&1; rc=$?; e=$(( ($(date +%s%N)-s)/1000000 ))
+ $O/vs-aot --host --dir /::/ $p.$r.$c.wasm > $p.$r.$c.out 2>$p.$r.$c.err; q=$?
+
+ echo "$p $r $c compile rc=$rc ${e}ms size=$(stat -c%s $p.$r.$c.wasm 2>/dev/null) run rc=$q $(tr '\n' '|' < $p.$r.$c.out | cut -c1-100) $(grep -E 'ms ' $p.$r.$c.err | head -1)"
+done; done; done

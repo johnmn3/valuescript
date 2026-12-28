@@ -1,0 +1,10 @@
+# ex.py <a|b>: program-run and inc-steps of that tree as Clojure text, /dev/shm/g2x/cf/<a|b>.clj
+import sys,re
+W=sys.argv[1]; src=open('/tmp/claude-0/s/034846819771/scratchpad/g2x/st/ex.py').read().split("a,an=need(")[0]; exec(src)
+B='/dev/shm/g2x/cf/%s/src/vs/'%W; A='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/repo/src/vs/'
+fx=lambda t:re.sub(r'(?<!\\)\\x([0-9a-f]{2})',r'\\u00\1',t).replace('(.charCodeAt ','(shim/cca ').replace('catch :default','catch Throwable')
+a,an=need(A+'toolchain/session.vs',J+'ss.clj',['partition-set','collect','read-record-header','order-defs','split-forms','stamp-digest','run-installs'])
+b,bn=need(B+'toolchain/records.vs',J+'reca.clj',['program-run','read-record','record-digest','leaf-clos']+(['with-closures','still-named','said-of'] if W=='b' else []))
+F=forms(B+'main/run.vs')
+o=open('/dev/shm/g2x/cf/%s.clj'%W,'w',encoding='latin1')
+o.write("(require 'reca 'ss '[clojure.string :as str])\n(create-ns 'fs)\n(intern 'wasi 'path-rename (fn [a z] 0))\n(intern 'fs 'read-text #(let [f (java.io.File. ^String %)] (when (.isFile f) (String. (java.nio.file.Files/readAllBytes (.toPath f)) \"ISO-8859-1\"))))\n(in-ns 'ss)\n"+fx('\n'.join(a)).replace('(slurp ','(fs/read-text ')+"\n(in-ns 'reca)\n"+fx('\n'.join(b))+"\n(ns run)\n(alias 'records 'reca) (alias 'ses 'ss)\n(clojure.core/alter-meta! #'reca/leaf-clos dissoc :private)\n(when-let [v (resolve 'reca/still-named)] (clojure.core/alter-meta! v dissoc :private))\n(defn inc-bundle! [rd lay rec img infos names loads] {:names (vec names) :loads loads})\n"+F['inc-defs'].replace('defn-','defn')+"\n"+F['inc-steps'].replace('defn-','defn')+"\n")

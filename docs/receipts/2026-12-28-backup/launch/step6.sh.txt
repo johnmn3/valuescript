@@ -1,0 +1,6 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd $N; export FRONT=$N/front/front7.wasm
+echo "== a throwing load"; (cd /dev/shm/ep; R=$(ls -d /dev/shm/rc-post/u/vs/run-records/*/*shm%ep%p.vs); rm -rf "$R"; bash $N/ep.sh | head -2; cp lib/shop/tax.vs /dev/shm/ep-tax; sed -i 's/^(defn label/(throw (ex-info "not today" {}))\n(defn label/' lib/shop/tax.vs; bash $N/ep.sh | head -12; cp /dev/shm/ep-tax lib/shop/tax.vs)
+M=$N/m; L=$M/log; U=/dev/shm/rc-um/u; O=/dev/shm/umv-um; F=$O/um/src/usermanager/controllers/user.clj; source /home/user/k6logs/env; cd $M
+bare(){ rm -rf $U/vs/run-launch; rm -f $U/vs/run-records/*/*/program.run* ; rm -f $U/vs/run-records/*/*/plan; }
+go(){ l=$1; python3 -I $M/samp.py $L/$l.proc & S=$!; bash $M/umm.sh um $l 900 > $L/$l.log 2>&1; kill $S; wait $S 2>/dev/null; R=$(ls -d $U/vs/run-records/*/*um_run.vs); echo "$l: $(grep -a FIRST $L/$l.log) | $(grep -ac equal $L/$l.log) equal | $(ls $R | grep -v '^forms' | tr '\n' ' ') | free $(free -m | awk 'NR==2{print $7}')"; }
+go F7-first; bare; go F7-B1; go F7-same; sed -i 's/Welcome to the User Manager/Welcome again to the User Manager/' $F; go F7-own; go F7-own-again; sed -i 's/Welcome again to/Welcome to/' $F; go F7-own-back

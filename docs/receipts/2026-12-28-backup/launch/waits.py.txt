@@ -1,0 +1,22 @@
+import gzip,re,collections,datetime
+F=[]
+for l in gzip.open('kept/files.txt.gz','rt',errors='replace'):
+    p=l.rstrip('\n').split(' ',4)
+    if len(p)==5: F.append((float(p[0]),float(p[1]),int(p[2]),p[3],p[4]))
+t0=datetime.datetime(2026,12,28,4,22,40,tzinfo=datetime.timezone.utc).timestamp()
+mods=collections.defaultdict(list)
+for m,c,s,y,p in F:
+    k=re.match(r'(?:\./)?\.cache/vs/aot/([0-9a-f]{64})/(.*)',p)
+    if k and y=='f': mods[k[1]].append((m,c,s,k[2]))
+rows=[]
+for k,v in mods.items():
+    cs=[x for x in v if x[3].startswith('c/')]; so=[x for x in v if x[3].endswith('module.so')]
+    if cs and so: rows.append((min(x[0] for x in cs)-t0,max(x[1] for x in so)-t0,k,so[0][2]))
+rows.sort(); S=[r for r in rows if 105<r[0]<402]
+print('keys',len(mods),'modules with own C',len(rows),'in session',len(S),'sum first C file -> module there %.1f s'%sum(b-a for a,b,_,_ in S))
+print('overlaps',sum(1 for a,b in zip(S,S[1:]) if b[0]<a[1]), 'first',S[0][:2],'last',S[-1][:2])
+h=collections.Counter(int((r[0]-105)//30) for r in S); print('per 30 s',sorted(h.items()))
+d=collections.defaultdict(list)
+for m,c,s,y,p in F:
+    if '/dumped/' in p and y=='f': d[re.sub(r'\d+','N',p.rsplit('/',1)[1])].append((m-t0,s))
+for n,x in sorted(d.items(),key=lambda z:-len(z[1]))[:10]: print(n,len(x),'files',sum(s for _,s in x)//1024,'KB','%.1f..%.1f'%(min(t for t,_ in x),max(t for t,_ in x)))

@@ -1,0 +1,4 @@
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3/caps
+T=/home/user/valuescript
+mkdir -p $N/w/vs/toolchain; cp $T/src/vs/toolchain/cap_table.vs $T/src/vs/toolchain/caps.vs $N/w/vs/toolchain/; cp $N/gen.vs $N/w/; cd $N/w
+VS_CORE=vs timeout 600 $T/bin/vs run gen.vs > $N/gen.log 2>&1; echo "gen rc $?" >> $N/gen.log

@@ -1,0 +1,214 @@
+--- a/src/vs/analyzer_scope.vs
++++ b/src/vs/analyzer_scope.vs
+@@ -108,12 +108,12 @@
+                   (recur (inc i))
+                   (let [hn (.-name head)]
+                     (cond
+-                      (= hn "require")      (do (parse-require ctx clause)      (recur (inc i)))
++                      (= hn "require")      (do (parse-require ctx clause nil)      (recur (inc i)))
+                       (= hn "require-wasm") (do (parse-require-wasm ctx clause) (recur (inc i)))
+                       (= hn "require-wit")  (do (parse-require-wit ctx clause)  (recur (inc i)))
+                       (= hn "import")       (do (parse-import ctx clause)       (recur (inc i)))
+-                      (= hn "refer-macros") (do (parse-require ctx clause)      (recur (inc i)))
+-                      (= hn "use")          (do (parse-use ctx clause)          (recur (inc i)))
++                      (= hn "refer-macros") (do (parse-require ctx clause nil)      (recur (inc i)))
++                      (= hn "use")          (do (parse-use ctx clause nil)          (recur (inc i)))
+                       (= hn "refer-clojure") (do (parse-refer-clojure ctx clause) (recur (inc i)))
+                       :else                 (recur (inc i))))))))))))))
+ 
+@@ -155,6 +155,21 @@
+     (when (< bad n) (sc-throw! (str (frame-slot-string refers bad) " does not exist")))
+     nil))
+ 
++;; Clojure's rule for a lib spec (core.clj load-libs, libspec?): a symbol, and a vector whose second item is absent, nil or
++;; a keyword, is a library; every other vector, and a list, is a prefix list (prefix lib [lib :as a] …), whose items are
++;; libraries under the prefix. ns-prefix-list? is x a prefix list; ns-lib-name the name of the lib symbol s under the prefix
++;; p (nil: none). A prefix list has a clause's shape, a head and then specs, so parse-require and parse-use read one as
++;; they read the clause, with p its prefix. MEASURED before (2026-12-28): neither read a prefix list in either bracket.
++(defn ns-prefix-list? [x]
++  (cond
++    (form-vector? x)
++      (and (> (scope-form-count x) 1)
++           (reader-symbol? (form-nth x 0))
++           (let [o (form-nth x 1)] (not (or (nil? o) (reader-keyword? o)))))
++    (form-list? x) (and (> (scope-form-count x) 0) (reader-symbol? (form-nth x 0)))
++    :else false))
++(defn ns-lib-name [p s] (if (nil? p) (ns-qual-name s) (str p "." (reader-symbol-name s))))
++
+ ;; parse-require — per spec in the clause: bare-sym specs are skipped (a
+ ;; non-vector is skipped too); a vector spec parses :as / :refer / :sha /
+ ;; :tag / :branch, then detects a JS/npm module (string literal OR ^:js) vs
+@@ -167,15 +182,17 @@
+   (let [n (vs.core/rt-strlen p)]
+     (if (< (vs.core/rt-strlen s) n) false (= (vs.core/rt-ssub s 0 n) p))))
+ 
+-(defn parse-require [ctx clause]
++(defn parse-require [ctx clause p]
+   (let [clen (scope-form-count clause)]
+     (loop [i 1]
+       (when (< i clen)
+         (let [spec (form-nth clause i)]
+-          (when (form-vector? spec)
++          (when (and (nil? p) (ns-prefix-list? spec))
++            (parse-require ctx spec (ns-qual-name (form-nth spec 0))))
++          (when (and (form-vector? spec) (not (and (nil? p) (ns-prefix-list? spec))))
+             (let [head     (form-nth spec 0)
+                   meta     (if (reader-symbol? head) (reader-symbol-meta head) nil)
+-                  ns       (sym-or-str head)
++                  ns       (if (nil? p) (sym-or-str head) (str p "." (sym-or-str head)))
+                   is-js    (or (string-literal? head)
+                                (if meta (meta-get meta "js") nil))
+                   git-repo (if meta (meta-get meta "git/repo") nil)
+@@ -417,15 +434,16 @@
+         out))))
+ ;; the ns form's (:use spec …): each lib's publics referred (nsc-refer-ns!), kept to its :only, without its :exclude;
+ ;; a bare symbol refers them all
+-(defn parse-use [ctx clause]
++(defn parse-use [ctx clause p]
+   (let [clen (scope-form-count clause)]
+     (loop [i 1]
+       (when (< i clen)
+         (let [spec (form-nth clause i)]
+           (cond
+-            (reader-symbol? spec) (nsc-refer-ns! ctx (ns-qual-name spec) 0 0)
++            (reader-symbol? spec) (nsc-refer-ns! ctx (ns-lib-name p spec) 0 0)
++            (and (nil? p) (ns-prefix-list? spec)) (parse-use ctx spec (ns-qual-name (form-nth spec 0)))
+             (and (form-vector? spec) (> (scope-form-count spec) 0) (reader-symbol? (form-nth spec 0)))
+-              (nsc-refer-ns! ctx (ns-qual-name (form-nth spec 0))
++              (nsc-refer-ns! ctx (ns-lib-name p (form-nth spec 0))
+                              (name-list (spec-opt spec "only")) (name-list (spec-opt spec "exclude")))
+             :else nil))
+         (recur (inc i))))))
+--- a/src/vs/analyzer.vs
++++ b/src/vs/analyzer.vs
+@@ -27854,13 +27854,13 @@
+                               (if (nil? ctx) "" (vs.analyzer-scope/nsc-refers-text ctx))
+                               (if (nil? ctx) "" (vs.analyzer-scope/nsc-onlys-text ctx))))))
+ ;; the lib names one require / use spec names: a symbol, a vector headed by a symbol, or a prefix
+-;; list (whose sub-specs resolve under the prefix) — read at analysis time from the spec alone
++;; list in either bracket (vs.analyzer-scope/ns-prefix-list?; whose sub-specs resolve under the prefix) — read at analysis time from the spec alone
+ (defn ns-op-spec-names [x]
+   (cond
+     (reader-symbol? x) [(vs.analyzer-scope/ns-qual-name x)]
+-    (and (form-vector? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)))
++    (and (form-vector? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)) (not (vs.analyzer-scope/ns-prefix-list? x)))
+       [(vs.analyzer-scope/ns-qual-name (form-nth x 0))]
+-    (and (form-list? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)))
++    (vs.analyzer-scope/ns-prefix-list? x)
+       (let [p (vs.analyzer-scope/ns-qual-name (form-nth x 0))
+             n (form-count x)]
+         (loop [i 1 out []]
+@@ -28113,13 +28113,14 @@
+                         :else nil)
+                       nil)
+                     nil)))))))))
+-;; one spec of a require / use (its quote taken off): a symbol, a vector, or a prefix list (prefix lib-or-vector …)
++;; one spec of a require / use (its quote taken off): a symbol, a vector, or a prefix list (prefix lib-or-vector …) in
++;; either bracket (vs.analyzer-scope/ns-prefix-list?)
+ (defn ns-op-spec [op x ns top?]
+   (cond
+     (reader-symbol? x) (ns-op-lib op (vs.analyzer-scope/ns-qual-name x) nil ns top?)
+-    (and (form-vector? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)))
++    (and (form-vector? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)) (not (vs.analyzer-scope/ns-prefix-list? x)))
+       (ns-op-lib op (vs.analyzer-scope/ns-qual-name (form-nth x 0)) x ns top?)
+-    (and (form-list? x) (> (form-count x) 0) (reader-symbol? (form-nth x 0)))
++    (vs.analyzer-scope/ns-prefix-list? x)
+       (let [p (vs.analyzer-scope/ns-qual-name (form-nth x 0))
+             n (form-count x)]
+         (loop [i 1]
+--- a/src/vs/repl/session.vs
++++ b/src/vs/repl/session.vs
+@@ -280,6 +280,15 @@
+                       (throw (ex-info (str "Error loading " nm " (" (nth src 0) "): " (:error bad)) {:vs.repl/ns nm})))
+               :else nil)))))))
+ 
++(defn- lib-specs
++  "what one require / use argument names, each a spec of its own: a symbol, or a vector whose second item is absent, nil or
++   a keyword, is a library; every other vector, and a list, is a prefix list, (prefix lib [lib :as a] …), whose items are
++   libraries under the prefix (Clojure's libspec? and load-libs; vs.main.read libspecs reads a text's so)"
++  [spec]
++  (if (or (not (sequential? spec)) (and (vector? spec) (or (nil? (second spec)) (keyword? (second spec)))))
++    [spec]
++    (mapv (fn [s] (let [v (if (sequential? s) s [s])] (into [(symbol (str (first spec) "." (first v)))] (rest v)))) (rest spec))))
++
+ (defn- spec-parts
+   "a require spec -> [ns-name {:as … :refer …}]"
+   [spec]
+@@ -335,7 +344,7 @@
+       (rt-refers! (ev/current-ns) (map (fn [s] [s (str nm "/" s)]) names)))))
+ 
+ (defn- r-require [& specs]
+-  (doseq [s specs] (when-not (keyword? s) (require-one s)))
++  (doseq [s (mapcat lib-specs specs)] (when-not (keyword? s) (require-one s)))
+   nil)
+ 
+ ;; refer / use / alias at run time, Clojure 1.12's (UP1 C2): a namespace's publics are its vars as the session sees
+@@ -369,7 +378,7 @@
+       nil)))
+ 
+ (defn- r-use [& specs]
+-  (doseq [s specs]
++  (doseq [s (mapcat lib-specs specs)]
+     (when-not (keyword? s)
+       (require-one s)
+       (let [[nm opts] (spec-parts s)]
+@@ -779,12 +788,12 @@
+       ;; prog-h-rd-kw). MEASURED before (cohost REPL, 2026-12-04): a file `(ns a5 (:require [a1 :as q])) (def x ::q/k)`
+       ;; refused "Invalid token: ::q/k", and `(ns-aliases 'a7)` after `(ns a7 (:require [clojure.string :as s]))` had no s
+       (when (and (seq? clause) (= :require (first clause)))
+-        (doseq [spec (rest clause)]
++        (doseq [spec (mapcat lib-specs (rest clause))]
+           (require-one spec)))
+       ;; :use — each spec's namespace loaded and its run-time interns referred, :only / :exclude honored, as the
+       ;; compiled ns form's (vs.core/prog-h-use!, analyzer.vs ns-use-op-form; c2327 c2328)
+       (when (and (seq? clause) (= :use (first clause)))
+-        (doseq [spec (rest clause)]
++        (doseq [spec (mapcat lib-specs (rest clause))]
+           (let [[tn opts] (spec-parts spec)
+                 names (fn [k] (str/join " " (map str (get opts k))))]
+             (load-ns! tn)
+--- /dev/null
++++ b/test/vs/ns_prefix_list_test.vs
+@@ -0,0 +1,22 @@
++(ns ns-prefix-list-test
++  "Prefix lists in square and in round brackets, in the ns form and in a require of its own: each library under its prefix
++   gets its alias and its refers. The expected answers are the JVM's (Clojure 1.12)."
++  (:require [clojure.test :refer [deftest is]]
++            [clojure walk [string :as s :refer [capitalize]]]
++            (clojure [set :as st]))
++  (:use [clojure [walk :only [postwalk]]]))
++
++(require '[clojure [template :as t]] '(clojure [set :refer [union]]))
++
++(deftest the-ns-form
++  (is (= "AB" (s/upper-case "ab")))
++  (is (= "Ab" (capitalize "ab")))
++  (is (= #{1} (st/difference #{1 2} #{2})))
++  (is (= {:a 1} (clojure.walk/keywordize-keys {"a" 1})))
++  (is (= [2 3] (postwalk (fn [x] (if (number? x) (inc x) x)) [1 2])))
++  (is (= :clojure.string/k ::s/k)))
++
++(deftest a-require-form
++  (is (= #{1 2} (union #{1} #{2})))
++  (is (= '(+ 1 2) (t/apply-template '[x y] '(+ x y) [1 2])))
++  (is (= :clojure.template/k ::t/k)))
+--- /dev/null
++++ b/test/vs/repl_prefix_list_test.vs
+@@ -0,0 +1,17 @@
++;; vs-test-timeout: 240
++(ns ^{:vs/repl true} repl-prefix-list-test
++  "The REPL's require, use and ns read a prefix list as Clojure does, in square and in round brackets (vs.repl.session
++   lib-specs). The expected answers are the JVM's (Clojure 1.12)."
++  (:require [clojure.test :refer [deftest is]]))
++
++(deftest a-require-and-a-use
++  (eval '(require '[clojure [string :as zs] [set :as zt :refer [union]]]))
++  (is (= "AB" (eval '(zs/upper-case "ab"))))
++  (is (= #{1} (eval '(zt/difference #{1 2} #{2}))))
++  (is (= #{1 2} (eval '(union #{1} #{2}))))
++  (eval '(use '(clojure [walk :only (postwalk)])))
++  (is (= [2 3] (eval '(postwalk (fn [x] (if (number? x) (inc x) x)) [1 2])))))
++
++(deftest an-ns-form
++  (is (= "AB" (load-string "(ns zz.a (:require (clojure [string :as s] set))) (s/upper-case \"ab\")")))
++  (is (= [1] (load-string "(ns zz.b (:use [clojure [walk :only [prewalk]]])) (prewalk identity [1])"))))

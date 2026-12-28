@@ -1,0 +1,4 @@
+# go.sh <workers> [list]: the small program run from its records on the mesh, over the ready-made core
+source /home/user/k6logs/env; P=/tmp/claude-0/s/034846819771/scratchpad/la; cd $P/s3/th/q; mkdir -p $P/s3/th/boots
+echo "start $(TZ=America/New_York date +%T) load $(cut -d' ' -f1-3 /proc/loadavg)"
+VS_SEAT=0 VS_MESH_CWASM_DIR=$P/s3/th/boots VS_MESH_SNAP=${SNAP:-0} VS_MESH_STATS=1 PRIO=5 ${RAW-/home/user/k6logs/share} timeout 100 $P/s3/th/emb/vs-embed-native mesh $P/p5/core.wasm --workers $1 --symtab $P/p5/lk/valuescript.symtab --records ${2:-$P/s3/th/c.man} -- one "two words" 3 < in > ../g.out 2> ../g.err; echo "rc $?"; cat ../g.out; grep -v 'thread .* row' ../g.err | tail -${TL:-12} | cut -c1-300; cmp ../g.out ../q.out && echo SAME

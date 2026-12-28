@@ -1,0 +1,17 @@
+# store-test.sh <front.wasm> [off]: test/hosts/library-records/driver.vs through the real `vs run` on that front, with a cache of its
+# own (/dev/shm/rc-st, or rc-st-off). `off`: the store's folder is a plain file, so nothing can be given or taken: the test must be red.
+# IMG and CORE: the compile image and the ready-made core that go with the front. Run it under k6logs/share, a timeout inside.
+set -u; F=$(readlink -f "$1"); M=${2:-on}; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3
+[ -f "$F" ] || { echo "no front $F"; exit 2; }
+source /home/user/k6logs/env; export N M FRONT=$F RC=st$([ "$M" = off ] && echo -off) IMG=${IMG:-$N/all/img/byform4.wasm} CORE=${CORE:-$N/all/nb/core3.wasm} D=/dev/shm/g2x/store-tree SRC=/dev/shm/g2x/repo
+[ -e /dev/shm/rc-$RC ] && { echo "/dev/shm/rc-$RC is there: a first launch needs an empty cache"; exit 2; }
+mkdir -p /dev/shm/rc-$RC/{u,w} $D/build $D/test/hosts
+# the overlay tree as the launch agent keeps it, with a build/ and a test folder of this test's own
+for x in $N/ov/* $N/ov/.[a-z]*; do b=$(basename "$x"); case $b in build|test) ;; *) [ -e $D/$b ] || ln -s "$x" $D/$b;; esac; done
+rm -rf $D/test/hosts/library-records; cp -r $SRC/test/hosts/library-records $D/test/hosts/
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=/dev/shm/rc-$RC/u,workdir=/dev/shm/rc-$RC/w /root/.cache || exit 9
+[ $M = off ] && { mkdir -p /root/.cache/vs; [ -e /root/.cache/vs/library-records ] && { echo "a store is there"; exit 9; }; : > /root/.cache/vs/library-records; }
+export VS_AOT_DIR=$N/w9/T/src/engine/aot VS_AOT=$N/w9/T/src/engine/aot/out/vs-aot VS_EMBED=${EMB:-$N/w9/T/src/engine/aot/out/vs-embed-native} VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+export VS_FRONT=$FRONT VS_CLI_SESSION_IMAGE=$IMG VS_RUN_CORE=$CORE PATH=$D/bin:$PATH
+cd $D; s=$(date +%s); bin/vs run test/hosts/library-records/driver.vs; r=$?; echo "store $M: rc $r, $(( $(date +%s)-s )) s"; exit $r'

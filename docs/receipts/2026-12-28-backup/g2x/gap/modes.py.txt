@@ -1,0 +1,13 @@
+import pickle,collections
+N=pickle.load(open('/dev/shm/g2x/me/D2.names','rb')); T=len(N)
+A=collections.Counter(); B=collections.Counter()
+for s in N:
+    a=b=None
+    for x in s:
+        if '/' in x and x.split('/')[0] in ('vs.core','cohost.core') or x.startswith('vs.core/'):
+            b=b or 'vs.core'
+        elif x.startswith(('vs.toolchain.','vs.main','vs.cljs','vs.')) and '/' in x:
+            a=x.split('/')[0]; b=b or a; break
+    A[a]+=1; B[b]+=1
+print('nearest function of the front itself:'); [print('%6.1f s %s'%(v*.005,k)) for k,v in A.most_common(12)]
+print('innermost named function, core counted:'); [print('%6.1f s %s'%(v*.005,k)) for k,v in B.most_common(10)]

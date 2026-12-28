@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; L=/tmp/claude-0/s/034846819771/scratchpad/la; s=$SECONDS; cd $L/ptree && cp $L/s3/w11/b/src/vs/kernel/wasm/boot.vs src/vs/kernel/wasm/boot.vs && DSL_EMIT_CACHE=$L/held/cache-tc bash toolchain/dsl-emit wat-port.wasm src/vs/kernel/wasm/boot.vs h11.wat w-tc 2>&1 | tail -3; echo "emit $((SECONDS-s)) s"
+wat2wasm --enable-threads --enable-exceptions h11.wat -o h11.wasm && ls -la h11.wasm; echo EMIT-DONE

@@ -1,0 +1,29 @@
+;; every clj/cljc/vs/cljs file of the library folders and of vs: what it needs, by each reader; against Clojure's own rule
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/g2x/pfx/load.clj")
+(require '[vs.main.read :as rd])
+(def got (atom []))
+(defn load-lib [prefix lib & opts] (swap! got conj (if prefix (str prefix "." lib) (str lib))))
+(defn throw-if [p fmt & args] (when p (throw (Exception. (apply format fmt args)))))
+(let [src (slurp "/home/user/um-deps/roots/clojure-1.12.5/clojure/core.clj")]
+  (doseq [n ["libspec?" "prependss" "load-libs"]]
+    (let [i (.indexOf src (str "(defn- " n))] (eval (read (java.io.PushbackReader. (java.io.StringReader. (subs src i))))))))
+(defn clj-names [text]
+  (try (let [r (java.io.PushbackReader. (java.io.StringReader. text)) e (Object.)
+             nsf (binding [*read-eval* false *default-data-reader-fn* (fn [_ v] v)]
+                   (loop [] (let [f (read {:read-cond :allow :features #{:clj} :eof e} r)] (cond (identical? f e) nil (and (seq? f) (= 'ns (first f))) f :else (recur)))))]
+         (reset! got [])
+         (doseq [c (rest nsf) :when (and (seq? c) (#{:require :use} (first c)))] (apply load-libs (first c) (rest c)))
+         (vec (distinct @got)))
+       (catch Throwable x [:unread (ex-message x)])))
+(def roots (str/split (str/replace (slurp "/home/user/um-deps/roots-k6.txt") "\n" "") #":"))
+(def files (sort (distinct (for [r (concat roots [(str A "src") (str A "vendor") "/home/user/um"]) f (file-seq (java.io.File. ^String r)) :let [p (str f)] :when (re-find #"\.(cljc?|vs)$" p)] p))))
+(println "folders" (count roots) "files" (count files))
+(with-open [w (java.io.FileWriter. (str D "needs-" (System/getenv "TT") ".txt"))]
+  (let [bad (atom 0) un (atom 0)]
+    (doseq [p files :let [t (or (vs.main.fs/read-text p) (do (println "not readable:" p (.length (java.io.File. ^String p))) ""))  lib? (not (str/starts-with? p A)) q (rd/requires t "clj")]]
+      (.write w (str p "\t" (pr-str [q (rd/requires t "vs") (rd/top-level-requires t) (rd/guarded t "clj") (rd/git-deps t "clj") (sort (:own (rd/own-names t)))]) "\n"))
+      (when (and lib? (str/includes? t "(ns "))
+        (let [c (clj-names (slurp p))]
+          (cond (= :unread (first c)) (swap! un inc)
+                (not= c (vec q)) (do (swap! bad inc) (println "not Clojure's:" p "\n   clojure" c "\n   vs     " (vec q)))))))
+    (println "files whose ns form names other libraries than Clojure reads:" @bad ", not read by the JVM's reader:" @un)))

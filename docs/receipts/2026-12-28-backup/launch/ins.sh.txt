@@ -1,0 +1,1 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export VS_CLJ_ROOTS="$(cat /home/user/um-deps/roots-k6.txt)" EMB=/dev/shm/emb.sh KEEPW=1 RC=ins; s=$(date +%s); timeout ${LIM:-900} bash $N/r.sh /dev/shm/pins vs run m.vs > /dev/shm/ins.out 2> /dev/shm/ins.err; echo "rc $? $(( $(date +%s)-s )) s" > /dev/shm/ins.log

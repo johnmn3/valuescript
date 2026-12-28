@@ -1,0 +1,17 @@
+import sys; from ph import *
+root=sys.argv[3]
+def tree(): return [0,collections.defaultdict(tree),10**9,0]
+for a,b in W:
+    R=tree(); n=0
+    for t,k in zip(T,K):
+        if a<=t<b and root in k:
+            n+=1; x=R; seen=set()
+            for y in k[k.index(root):][:14]:
+                if y in seen: continue
+                seen.add(y); x=x[1][y]; x[0]+=1; x[2]=min(x[2],t); x[3]=max(x[3],t)
+    if not n: continue
+    print('---',a,b,n*5,'ms cpu under',root)
+    def show(t,d):
+        for x,c in sorted(t[1].items(),key=lambda z:-z[1][0]):
+            if c[0]*.005>=MIN: print('%s%6d ms (%d..%d) %s'%('  '*d,c[0]*5,c[2],c[3],x.replace('vs.main.','').replace('vs.toolchain.',''))); show(c,d+1)
+    show(R,0)

@@ -1,0 +1,25 @@
+import json,collections
+S=json.load(open('/home/user/k6logs/prof100/p2/n2.json')); k=298/len(S)
+notes=['f1-note-def!','agg-note-def!','agg-shift-root!','agg-census-root!','f6-fwd-note-form!','ksr-note-def!','auto-walk-has?','f1-has?','zh-has?','agg-has?','f6-c9-has?','ksr-has?','esc-cap-wants?']
+gone=('vs.core/prog-h-doc-find','vs.core/prog-h-ns-own')   # 14a/14b
+def who(s,i):
+    for x in s[i+1:]:
+        if x.startswith('vs.analyzer/'):
+            f=x.split('/')[1]
+            if f in('vs-analyze','vs-analyze-root','auto-walk-eligible?') or f.startswith('fn-'): continue
+            return f
+    return 'top'
+m=collections.Counter(); m2=collections.Counter(); W=collections.Counter()
+for t,s in S:
+    i=next((i for i,x in enumerate(s) if x.endswith('/auto-walk-eligible?')),None)
+    if i is None: continue
+    n=next((x.split('/')[1] for x in s[:i][::-1] if x.split('/')[-1] in notes),'self'); w=who(s,i)
+    m[n,w]+=1; W[w]+=1
+    if not any(x in gone for x in s[:i]): m2[n,w]+=1
+ws=[w for w,_ in W.most_common(9)]
+for nm,c in(('raw',m),('without the macro table look-ups (14b)',m2)):
+    print(nm); print('%-18s'%''+''.join('%11s'%w[:10] for w in ws)+'      all')
+    for n in notes+['self']:
+        r=[c[n,w]*k for w in ws]; a=sum(v for (x,_),v in c.items() if x==n)*k
+        if a>.2: print('%-18s'%n+''.join('%11.2f'%x for x in r)+'%9.2f'%a)
+    print('%-18s'%'all'+''.join('%11.2f'%(sum(c[n,w] for n in notes+['self'])*k) for w in ws)+'%9.2f'%(sum(c.values())*k))

@@ -1,0 +1,42 @@
+import json,re,itertools
+W='/dev/shm/rx/rep/refm/src/'; wt=json.load(open('/dev/shm/rx/rep/wt.json')); import os
+def forms(t):
+    # top-level forms by their head word and length
+    out=[];d=0;q=False;i=0;st=0;n=len(t)
+    while i<n:
+        c=t[i]
+        if q:
+            if c=='\\': i+=1
+            elif c=='"': q=False
+        elif c=='"': q=True
+        elif c==';':
+            while i<n and t[i]!='\n': i+=1
+        elif c=='\\': i+=1
+        elif c in '([{':
+            if d==0: st=i
+            d+=1
+        elif c in ')]}':
+            d-=1
+            if d==0: out.append((re.match(r'[(\[{]\s*([^\s()\[\]{}"]*)',t[st:])[1],i+1-st))
+        i+=1
+    return out
+rows=[]
+for p,s in wt.items():
+    if not os.path.exists(W+p): continue
+    f=[x for x in forms(open(W+p,encoding='latin1').read()) if x[0] not in('ns','comment')]
+    code=sum(n for h,n in f); fn=sum(h.startswith('defn') for h,_ in f); mac=sum(h=='defmacro' for h,_ in f); oth=sum(not h.startswith('defn') and h!='defmacro' and h!='declare' for h,_ in f)
+    rows.append((s,code,fn,mac,oth,p.split('%')[-1]))
+def solve(cols):
+    n=len(cols[0]); k=len(cols); y=[r[0] for r in rows]
+    A=[[sum(cols[a][i]*cols[b][i] for i in range(n)) for b in range(k)]+[sum(cols[a][i]*y[i] for i in range(n))] for a in range(k)]
+    for a in range(k):
+        pv=A[a][a]; A[a]=[x/pv for x in A[a]]
+        for b in range(k):
+            if b!=a: m=A[b][a]; A[b]=[x-m*z for x,z in zip(A[b],A[a])]
+    c=[A[a][k] for a in range(k)]; e=[sum(c[a]*cols[a][i] for a in range(k)) for i in range(n)]; my=sum(y)/n
+    return c,1-sum((a-b)**2 for a,b in zip(y,e))/sum((a-my)**2 for a in y),e
+F={'one':[1]*len(rows),'code':[r[1]/1000 for r in rows],'fn':[r[2] for r in rows],'mac':[r[3] for r in rows],'oth':[r[4] for r in rows]}
+for ks in (('code',),('one','code'),('fn','mac','oth'),('code','mac'),('code','oth'),('code','mac','oth'),('one','code','mac','oth'),('code','fn','mac','oth')):
+    c,r2,e=solve([F[k] for k in ks]); print(ks,[round(x,3) for x in c],'R2 %.2f'%r2)
+c,r2,e=solve([F[k] for k in ('code','mac','oth')])
+for r,x in sorted(zip(rows,e),key=lambda z:-abs(z[0][0]-z[1]))[:12]: print('%-28s measured %.1f by the rule %.1f'%(r[5],r[0],x),r[1:5])

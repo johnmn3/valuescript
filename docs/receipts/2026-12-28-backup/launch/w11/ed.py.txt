@@ -1,0 +1,103 @@
+import re
+B='b/src/vs/kernel/wasm/boot.vs'; s=open(B,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:100]); s=s.replace(a,b)
+r('''         (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4168) 0)))
+''','''         (wasm/= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4168) 1)))
+     ;; THE HOST POLICY (`pairlink <template> [mesh] host <stream>`, stg+4168 = 2): the ready-made core `vs run` starts a
+     ;; program's stored records over. Its own calls are bound as a `:direct` link binds them; what it offers a loaded record
+     ;; is what a `:redef` pair offers one: the u.d<n> members that ask `fn-fi`, THE VALUE'S MEMBERS, THE CHAIN'S SERVICE ARM
+     ;; and THE DENSE REGION they apply through. $lk_members: does this link make them? The shipped pair is `:direct` (0) and
+     ;; carries none of it
+     (wasm/defn- lk_members {:raw-memory true} [L]
+       (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 624))
+         (wasm/not= (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4168) 0)))
+''')
+r('''                 (wasm/when (lk_redef L)
+                   (wasm/set! mfi (lk_dredef L -2 k))''','''                 (wasm/when (lk_members L)
+                   (wasm/set! mfi (lk_dredef L -2 k))''')
+r('(wasm/when (wasm/bit-and (wasm/bit-and (wasm/< i 0) (lk_redef L))','(wasm/when (wasm/bit-and (wasm/bit-and (wasm/< i 0) (lk_members L))')
+r('(wasm/i32-store stg 0 :offset 4168)   ;; THE LINK\'s policy: 0 `:direct` · 1 `:redef` ($lk_redef)','(wasm/i32-store stg 0 :offset 4168)   ;; THE LINK\'s policy: 0 `:direct` · 1 `:redef` ($lk_redef) · 2 `host` ($lk_members)')
+i=s.index('             ;; <stream>` routes every cross-form call of the link'); j=s.index('(wasm/i32-store stg 1 :offset 4168))',i)+len('(wasm/i32-store stg 1 :offset 4168))')
+s=s[:j]+'''
+             ;; `host` ("host" "\\0") — THE HOST POLICY ($lk_members)
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953722216) (wasm/zero? (wasm/i32-load8-u a1 :offset 4)))
+               (wasm/i32-store stg 2 :offset 4168))'''+s[j:]
+k=s.index('             ;; "redef\\0" — THE LINK\'s `:redef` policy'); k2=s.index('(wasm/i32-store stg 1 :offset 4168))',k)+len('(wasm/i32-store stg 1 :offset 4168))'); assert k<i
+s=s[:k2]+'''
+             ;; "host\\0" — THE HOST POLICY, as $start reads it
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953722216) (wasm/zero? (wasm/i32-load8-u a1 :offset 4)))
+               (wasm/i32-store stg 2 :offset 4168))'''+s[k2:]
+open(B,'w',encoding='utf8').write(s)
+B='b/src/vs/kernel/wasm/program_runtime.vs'; s=open(B,encoding='utf8').read()
+r('''         ;; a qualified S past (0b): none, as before (the ground and alias steps below read a bare S)
+         (wasm/when q (wasm/return -1))
+''','''         ;; a qualified S past (0b): WHAT THE IMAGE HOLDS ($ffi_held), or none (the ground and alias steps below read a bare S)
+         (wasm/when q (wasm/return (ffi_held t kp kl n)))
+''')
+r('''     ;; the search itself; $fn_fi at the module's end''','''     ;; WHAT THE IMAGE HOLDS, by a qualified name (boot.vs $st_held, which THE LINK asks for a program's site): the member
+     ;; row above is read only of a name that begins `vs.`, and it is the name's first def's. An image that carries a library
+     ;; (the ready-made core: cohost.core, clojure.set, …) has it under the library's own name, each further arity in a row of
+     ;; kind 9 and the rest arm of a name with several under 0x01"va"+S. MEASURED before (2026-12-26, usermanager's records
+     ;; over the ready-made core): `cohost.core/subs` at 3, `cohost.core/str`'s rest arm and every cohost.core fn with no
+     ;; `vs.core` twin answered -1 and the call threw the name. Read last, so an answer the steps above gave stays. The row's
+     ;; shape is $ffi_hit's; a rest arm of any fixed count the members apply (p <= n + 1) is taken
+     (wasm/defn- ffi_vcmp [a al kp kl]   ;; the row's key [a, a+al) against 0x01"va"+[kp, kp+kl), the table's order
+       (wasm/let [i 0 x 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i 3))
+             (wasm/when (wasm/>=u i al) (wasm/return -1))
+             (wasm/set! x (wasm/- (wasm/i32-load8-u (wasm/+ a i))
+                                  (wasm/bit-and (wasm/shr-u 6387201 (wasm/shl i 3)) 255)))   ;; 01 76 61
+             (wasm/when x (wasm/return x))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (ffi_cmp (wasm/+ a 3) (wasm/- al 3) kp kl)))
+     (wasm/defn- ffi_held [t kp kl n]
+       (wasm/let [rows 0 pool 0 lo 0 hi 0 mid 0 r 0 k 0 s 0 p 0 va 0 c 0]
+         (wasm/set! rows (wasm/+ t (wasm/i32-load t :offset 20)))
+         (wasm/set! pool (wasm/+ t (wasm/i32-load t :offset 32)))
+         (wasm/block no
+           (wasm/loop pass   ;; S's own rows, then its rest arm's
+             (wasm/set! lo 0)
+             (wasm/set! hi (wasm/i32-load t :offset 16))
+             (wasm/block bd
+               (wasm/loop bl
+                 (wasm/br-if bd (wasm/>=u lo hi))
+                 (wasm/set! mid (wasm/shr-u (wasm/+ lo hi) 1))
+                 (wasm/set! r (wasm/+ rows (wasm/* mid 24)))
+                 (wasm/set! c (wasm/if va
+                                (ffi_vcmp (wasm/+ pool (wasm/i32-load r)) (wasm/i32-load16-u r :offset 4) kp kl)
+                                (ffi_cmp (wasm/+ pool (wasm/i32-load r)) (wasm/i32-load16-u r :offset 4) kp kl)))
+                 (wasm/if (wasm/< c 0)
+                   (wasm/set! lo (wasm/+ mid 1))
+                   (wasm/set! hi mid))
+                 (wasm/br bl)))
+             (wasm/block sd
+               (wasm/loop sl
+                 (wasm/br-if sd (wasm/>=u lo (wasm/i32-load t :offset 16)))
+                 (wasm/set! r (wasm/+ rows (wasm/* lo 24)))
+                 (wasm/set! c (wasm/if va
+                                (ffi_vcmp (wasm/+ pool (wasm/i32-load r)) (wasm/i32-load16-u r :offset 4) kp kl)
+                                (ffi_cmp (wasm/+ pool (wasm/i32-load r)) (wasm/i32-load16-u r :offset 4) kp kl)))
+                 (wasm/br-if sd c)
+                 (wasm/set! k (wasm/i32-load8-u r :offset 6))
+                 (wasm/set! p (wasm/i32-load8-u r :offset 14))
+                 (wasm/set! s (wasm/i32-load8-u r :offset 15))
+                 (wasm/when (wasm/bit-and (wasm/>= (wasm/i32-load r :offset 8) 0)
+                              (wasm/bit-or (wasm/bit-or (wasm/= k 1) (wasm/= k 2)) (wasm/= k 9)))
+                   (wasm/when (wasm/bit-and (wasm/zero? va) (wasm/bit-and (wasm/= p n) (wasm/zero? s)))
+                     (wasm/return (wasm/i32-load r :offset 8)))
+                   (wasm/when (wasm/bit-and (wasm/bit-or va (wasm/bit-and (wasm/= s 1) (wasm/not= k 9)))
+                                (wasm/<=u (wasm/- p 1) n))
+                     (wasm/return (wasm/bit-or (wasm/i32-load r :offset 8) (wasm/shl (wasm/+ 64 p) 24)))))
+                 (wasm/set! lo (wasm/+ lo 1))
+                 (wasm/br sl)))
+             (wasm/br-if no va)
+             (wasm/set! va 1)
+             (wasm/br pass)))
+         -1))
+     ;; the search itself; $fn_fi at the module's end''')
+open(B,'w',encoding='utf8').write(s)

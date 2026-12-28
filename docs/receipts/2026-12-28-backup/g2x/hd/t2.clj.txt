@@ -1,0 +1,3 @@
+(ns t2)
+(defn call [f] (f 1 2 3 4))
+(println "computed" (try (call (inc 41)) (catch Throwable e [(str (class e)) (.getMessage e)])))

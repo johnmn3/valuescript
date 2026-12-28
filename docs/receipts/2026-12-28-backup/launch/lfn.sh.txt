@@ -1,0 +1,5 @@
+# two library files whose letfn / branch defn names are made from node addresses, edited one after another: each launch's answer must be its own file's
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd /dev/shm/lfn; w(){ printf '(ns k.%s)\n(defn f [n] (letfn [(g [x] (if (pos? x) (h (dec x)) :%s%s)) (h [x] (g x))] (g n)))\n(defn b [n] (if (pos? n) (do (defn in%s [] :%s-in%s) (in%s)) :no))\n' $1 $1 "$2" $1 $1 "$2" $1 > k/$1.clj; }
+one(){ timeout 300 env RC=post bash $N/r.sh /dev/shm/lfn vs run m.vs 2>&1 | tail -3 | cut -c1-400; }
+w a 1; w b 1; echo "want a1 b1:"; one; w a 2; echo "want a2 b1:"; one; w b 2; echo "want a2 b2:"; one
+find /dev/shm/rc-post/u/vs/run-records/*/*lfn*m.vs/records -maxdepth 2 | grep -a '%01' 

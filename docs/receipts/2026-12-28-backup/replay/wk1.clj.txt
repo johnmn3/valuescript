@@ -1,0 +1,7 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")
+(require '[vs.toolchain.records :as r] '[clojure.string :as str])
+(let [[_ mapping insts] (read-string (slurp "/dev/shm/rx/rep/k1.map")) t (System/currentTimeMillis)
+      rep (with-out-str (r/write (str (System/getenv "REF") "/src") "/dev/shm/rx/rep/w-k1/rd/work0.kept" "/dev/shm/rx/rep/rows.k1" "/dev/shm/rx/rep/w-k1/rd/records" (into (conj mapping "--minter=3d888c1ce3ea2222" "--load") (map #(str "--inst=" %) insts)) nil))]
+  (println (- (System/currentTimeMillis) t) "ms" (frequencies (map #(first (str/split % #"[ :]")) (str/split-lines rep))))
+  (doseq [l (str/split-lines rep) :when (str/starts-with? l "RECORDS-REFUSED")] (println (subs l 0 90))))
+(shutdown-agents)

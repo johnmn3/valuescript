@@ -1,0 +1,28 @@
+import sys; from ph import *
+import re
+def base(x): return x.split('.part.')[0].split('~')[0].lstrip('\x01')
+def kern(x):
+    m=re.match(r'U_(\d+)',x); return int(m.group(1)) if m else None
+a,b=float(sys.argv[3]),float(sys.argv[4]); root='vs.toolchain.records/write'
+I=[i for i,t in enumerate(T) if a<=t<b and any(root==base(x) or root in x for x in N[i])]
+n=len(I); own=collections.Counter(); ot=collections.Counter(); pair=collections.Counter(); pt=collections.Counter(); inc=collections.Counter()
+ex=[x for i in I[:400] for x in N[i]]
+for i in I:
+    s=[base(x) for x in N[i]]
+    tl=any(k is not None and 1031<=k<=1204 for k in map(kern,N[i]))
+    seen=set()
+    for y in s:
+        if y.startswith(('vs.toolchain','vs.main')) and y not in seen: seen.add(y); inc[y]+=1
+    j=next((j for j,y in enumerate(s) if y.startswith(('vs.toolchain','vs.main'))),None)
+    if j is None: continue
+    own[s[j]]+=1; ot[s[j]]+=tl
+    # the core function it called, the outermost named one below it
+    c=next((y for y in reversed(s[:j]) if y.startswith(('vs.core/','cohost.core/','vacohost.core/')) or '/prog:' in y or 'leg:' in y),'(kernel direct)')
+    pair[(s[j],c)]+=1; pt[(s[j],c)]+=tl
+print(n,'samples; tally',sum(ot.values()))
+print('ANYWHERE'); 
+for y,v in inc.most_common(30): print('%5.1f %s'%(100*v/n,y))
+print('NEAREST own, share / of it tally')
+for y,v in own.most_common(25): print('%5.1f %5.1f %s'%(100*v/n,100*ot[y]/n,y))
+print('PAIRS')
+for y,v in pair.most_common(30): print('%5.1f %5.1f %s -> %s'%(100*v/n,100*pt[y]/n,*y))

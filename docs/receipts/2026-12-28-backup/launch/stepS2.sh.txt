@@ -1,0 +1,3 @@
+# stepS2.sh: the unchanged launch FROM its snapshot sampled (the sampler is part of the environment: the third launch is the first with one)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front8.wasm; M=$N/m; L=$M/log; source /home/user/k6logs/env; cd $M; rm -f pf/E.*
+for i in 1 2 3 4; do E_MS=850 LD_PRELOAD=$M/pf/e.so bash $M/umm.sh um ps$i 100 > $L/ps$i.log 2>&1; echo "ps$i $(grep -ao 'FIRST PAGE.*' $L/ps$i.log)"; for f in pf/E.*; do [ -f "$f" ] && mv $f pf/S$i.$(basename $f); done; done; for i in 1 2 3; do bash $M/umm.sh um un$i 100 > $L/un$i.log 2>&1; echo "un$i $(grep -ao 'FIRST PAGE.*' $L/un$i.log)"; done; echo STEPS2-END

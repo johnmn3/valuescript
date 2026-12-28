@@ -1,0 +1,14 @@
+import re,sys
+d='/dev/shm/rx/%s-vs'%sys.argv[1]
+o=open(d+'.out','rb').read().split(b'\n'); t=open(d+'.in','rb').read(); p=0; prev=None; R={}
+for l in o:
+    w=l.split(b' ')
+    if len(w)>1: R.setdefault(w[1],[]).append(l)
+while p<len(t):
+    e=t.index(b'\n',p); op,k,n=t[p:e].split(b' '); n=int(n); b=t[e+1:e+1+n]; p=e+1+n
+    if op==b'eval' and b'busy-probe' in b:
+        v=[l for l in R.get(k,[]) if l[:2] in(b'V ',b'E ')]; q=v[0].split(b' ') if v else None
+        rec=q[4] if q else b''
+        y=[l.split(b' ')[-1].decode() for l in o if l.startswith(b'Y '+rec+b' ')]
+        print(prev[:24].decode(), v[0][:60].decode() if v else '', 'thread' in ' '.join(y) and [x for x in y if 'thread' in x])
+    prev=b

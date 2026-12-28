@@ -1,0 +1,8 @@
+# drive5.sh <minutes waited> : one run of mine in the queue at a time, PRIO=0. The number work twice, then the first script once
+N=/tmp/claude-0/s/034846819771/scratchpad/num; w=${1:-0}; b=$(date +%s); t=$(wc -l < $N/S/items); h=$(wc -l < $N/hc/jobs); touch $N/drive5.mark; r=0
+Sd() { ls $N/S/done | wc -l; }; Hd() { ls $N/hc/done | wc -l; }
+while [ $(($(date +%s)-b)) -lt 6000 ] && [ $r -lt 4 ]; do r=$((r+1))
+  for k in S S hc; do case $k in S) [ $(Sd) -lt $t ] || continue; f=S/hold2.sh;; hc) [ $r -gt 1 ] || continue; [ $(Hd) -lt $h ] || continue; f=hc/hold3.sh;; esac
+  SINCE=$w PRIO=0 /home/user/k6logs/share bash $N/$f; w=0; echo "$(date +%T) $k: items $(Sd)/$t, red tests $(Hd)/$h"; done; done
+for n in $(cat $N/S/order.n); do [ $N/S/done/$n -nt $N/drive5.mark ] && echo "## $n $(sed -n ${n}p $N/S/items)" && head -30 $N/S/done/$n | cut -c1-240; done
+for n in $(seq $h); do [ $N/hc/done/$n -nt $N/drive5.mark ] && echo "## hc $n $(sed -n ${n}p $N/hc/jobs)" && head -40 $N/hc/done/$n | cut -c1-240; done; true

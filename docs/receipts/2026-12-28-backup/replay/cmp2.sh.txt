@@ -1,0 +1,4 @@
+# cmp2.sh <label> <two-dir>: A's records written, B's laid beside them, both compared with the launch's
+S=/tmp/claude-0/s/034846819771/scratchpad; W=/dev/shm/rx/rep; export REF=$(ls -d $S/bench/runs/after-3/kept/run-records/*/*/ | sed 's#/$##'); O=$W/w-$1; mkdir -p $O
+VSA=$S/la/s3/all/f9/src/vs/ XMX=3500m LIM=560 bash $S/la/s3/jv/run.sh $W/write2.clj $W/$2/a $S/bench/runs/rep-home/work $S/bench/runs/rep/$1/rowsa $O 2>&1 | grep -v Reflection | grep '^stored\|^written\|rror' | cut -c1-900
+mv $W/w-$1 $W/w-$1-a; cd $W; python3 -I join.py $1 $3 | tail -12; python3 -I split.py $1; python3 -I il.py $1 | cut -c1-900; python3 -I norm.py $1 2>/dev/null | head -${4:-40}

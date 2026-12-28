@@ -1,0 +1,8 @@
+cd /dev/shm/rx/rep; S=/tmp/claude-0/s/034846819771/scratchpad; for c in cut2m cut3m; do ONLYQ=1 REF=/dev/shm/rx/rep/refm VSA=$S/la/s3/all/f9/src/vs/ XMX=2500m LIM=280 bash $S/la/s3/jv/run.sh mk4.clj k-$c/l k-$c/partq 2>&1 | grep '^files\|^marks\|rror\|xception' | cut -c1-260
+python3 -I - $c <<'P'
+import os,sys
+c=sys.argv[1]; D='/dev/shm/rx/rep/k-%s/'%c
+rd=lambda d:[(l.split()[0],open(D+d+'/'+l.split()[1],'rb').read()) for l in open(D+d+'/steps').read().split('\n') if l]
+a,b=rd('part'),rd('partq'); print(c,'with all files known',len(a),sum(len(x) for _,x in a),'bytes; with the second session\'s alone',len(b),sum(len(x) for _,x in b),'; equal in order:',a==b,'steps equal',sum(x in b for x in a))
+P
+done

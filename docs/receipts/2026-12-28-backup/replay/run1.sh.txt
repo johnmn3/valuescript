@@ -1,0 +1,4 @@
+# run1.sh <label> <in>: replay, write, compare
+cd /dev/shm/rx/rep; [ -s i-$2/in ] || exit 1; rm -rf /tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep-home/.cache/vs/aot
+[ $(df -m --output=avail / | tail -1) -ge 1500 ] || { echo "disk $(df -m --output=avail / | tail -1)"; exit 1; }
+TREE=after-own IN=$2 flock -w 280 /home/user/k6logs/heavy.lock bash one.sh $1 > o-$1 2>&1; grep -v '^Files\|^Only' o-$1; bash write.sh $1 i-$2 | grep '^stored'; python3 -I split.py $1; python3 -I il.py $1 | cut -c1-500; python3 -I norm.py $1 2>/dev/null | head -20

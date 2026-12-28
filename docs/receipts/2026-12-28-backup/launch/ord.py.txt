@@ -1,0 +1,27 @@
+# every (caller, inlined copy) over files: root number of the definition in its file against the caller's in its own
+import re,os,sys,urllib.parse
+S="/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/"
+num={};fil={}
+for f in os.listdir(S+"units"):
+    if not f.endswith(".deps"): continue
+    rows=[l.split("\t") for l in open(S+"units/"+f,encoding="latin1").read().split("\n") if l.startswith("N\t")]
+    k=0; prev=None
+    for w in rows:
+        nm=w[4]; priv=('v' in w[1] and 'f' not in w[1])
+        num.setdefault(nm,k); fil.setdefault(nm,f[:-5]); k+= 2 if priv else 1
+late=[];ok=0
+for d in os.listdir(S+"records"):
+    p=S+"records/"+d
+    for e in os.listdir(p):
+        r=p+"/"+e+"/record"
+        if not os.path.exists(r): continue
+        c=d+"/"+urllib.parse.unquote(e)
+        if c not in num: continue
+        for l in open(r,encoding="latin1"):
+            if l.startswith("inline "):
+                n=l.split()[1]
+                if n in num and fil[n]!=fil[c]:
+                    if num[n]>num[c]: late.append((num[n],n,num[c],c,fil[c].endswith("clj")))
+                    else: ok+=1
+print("across files: earlier number",ok,"later number",len(late))
+for x in late[:int(sys.argv[1])]: print(x)

@@ -1,0 +1,10 @@
+import os,sys,re,collections
+root=sys.argv[1]; c=collections.Counter(); ex={}
+for d,ds,fs in os.walk(root):
+    if 'record' in fs:
+        t=open(d+'/record','rb').read()
+        dh=b'\nlink drop-hc' in t
+        for m in re.finditer(rb'^module (\S+) (\S+) .*?kind=(\d+)',t,re.M):
+            if m[3] in(b'1',b'5'):
+                b=open(d+'/'+m[2].decode(),'rb').read(); k=(dh,b'invoke.d0' in b, b'\x06invoke\x02d0' in b); c[k]+=1; ex.setdefault(k,d)
+print(c); print(ex)

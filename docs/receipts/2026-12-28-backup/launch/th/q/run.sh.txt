@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la/s3/th/q
+echo "start $(TZ=America/New_York date +%T) load $(cut -d' ' -f1-3 /proc/loadavg)"
+PRIO=5 /home/user/k6logs/share timeout 900 /home/user/valuescript/bin/vs run main.vs one "two words" 3 < in > ../q.out 2> ../q.err; echo "rc $?"; cat ../q.out; tail -5 ../q.err

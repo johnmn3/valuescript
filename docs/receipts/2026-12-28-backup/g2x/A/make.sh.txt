@@ -1,0 +1,8 @@
+# make.sh <image> [CANARY]: the ready-made core's boot kept as an image, made with an EMPTY environment (env -i). With a second argument: the control, one variable of our own whose text must then be found
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; IMG=$1; C=$2; D=/dev/shm/g2x/A; mkdir -p $D/empty $D/tmp; rm -f "$IMG"; cd $D/empty
+s=$(date +%s%N)
+env -i PATH=/usr/bin:/bin TMPDIR=$D/tmp ${C:+G2X_CANARY=$C} VS_SEAT=0 VS_MESH_PRIME=0 VS_MESH_STATS=1 VS_MESH_SNAP=$IMG VS_MESH_CWASM_DIR=$A/s3/th/boots \
+  timeout 100 $A/s3/th/emb/vs-embed-native mesh $A/p5/core.wasm --workers 1 --symtab $A/p5/lk/valuescript.symtab < /dev/null > $D/make.out 2> $D/make.err; echo "make rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"
+grep -a "no snapshot kept\|crash" $D/make.err | cut -c1-200; ls -la "$IMG" | awk '{print "image bytes",$5}'; du -k "$IMG" | awk '{print "on disk KB",$1}'
+[ -f "$IMG.given" ] && echo "given lines (count only): $(grep -c . "$IMG.given")"
+[ -n "$C" ] && echo "canary found $(grep -a -o "$C" "$IMG" | wc -l) times" || true

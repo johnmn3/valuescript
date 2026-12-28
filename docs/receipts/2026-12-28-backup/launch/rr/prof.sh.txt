@@ -1,0 +1,4 @@
+A=/tmp/claude-0/s/034846819771/scratchpad/la; D=/dev/shm/rr-um
+export MREC_FUNCS=$D/funcs MREC_PROF=$D/prof
+sed 's#^\[ $c = 000 \].*#cat /proc/$(pgrep -f "th/emb/vs-embed-native mesh" | tail -1)/maps > maps#' $A/s3/rr/umr.sh > $A/s3/rr/umr-p.sh
+N=0 LIM=60 bash $A/s3/rr/umr-p.sh pf 3; python3 -I $A/s3/rr/prof.py > $A/s3/rr/prof.out; head -${TOP:-60} $A/s3/rr/prof.out

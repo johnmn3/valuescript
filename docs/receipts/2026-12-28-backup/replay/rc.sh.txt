@@ -1,0 +1,12 @@
+# rc.sh <label> <cut> [XMX]: the front's own cut-harvest! (la/s3/f10) on the JVM with real sessions, own-stream, usermanager
+S=/tmp/claude-0/s/034846819771/scratchpad; B=$S/bench; H=$B/runs/rep-home; T=$B/after-own; L=$B/runs/rep/$1; W=/dev/shm/rx/rep; mkdir -p $L; LB=$1
+export REF=$(ls -d $B/runs/after-3/kept/run-records/*/*/ | sed 's#/$##')
+rm -rf /tmp/claude-0/s/034846819771/scratchpad/bench/runs/rep-home/.cache/vs/aot /dev/shm/rx/rep/w-$1; mkdir -p $H/.cache/vs/aot /dev/shm/rx/rep/w-$1; cp -a /dev/shm/rx/um3/aot/.toolchain $H/.cache/vs/aot/
+fr=$(df -m --output=avail / | tail -1); [ $fr -ge 1500 ] || { echo "disk $fr MB"; exit 1; }
+printf '%s\n' env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt VSROOT=$T PWD=$H $XENV $T/src/engine/aot/out/vs-embed-native > $W/emb-$1
+for q in $(seq 90); do [ "$(awk '{print ($1<0.7)}' /proc/loadavg)" = 1 ] && break; sleep 5; done
+say(){ echo "$1: $(TZ=America/New_York date '+%-I:%M:%S %p ET'), load $(cut -c1-15 /proc/loadavg), free $(awk '/MemAvail/{print int($2/1024)}' /proc/meminfo) MB, disk $(df -m --output=avail / | tail -1) MB"; }
+say "label $1 cut $2, start" | tee $L/log
+( while [ ! -e $L/end ]; do echo "$(date +%s%3N) $(awk '/MemAvail/{print int($2/1024)}' /proc/meminfo) $(cut -c1-5 /proc/loadavg) $(ps -eo comm,rss --sort=-rss | awk 'NR>1&&NR<9{printf "%s %d ",$1,$2/1024}') | $(for k in 0 1 2 3; do tail -c 400 $W/w-$LB/rd/work$k.out 2>/dev/null | tail -1 | cut -c1-10; done | tr '\n' ';')"; sleep 1; done > $L/mem ) & m=$!
+VSA=$S/la/s3/f10/src/vs/ XMX=${3:-1500m} LIM=560 bash $S/la/s3/jv/run.sh $W/runcut.clj $W/$2 $W/w-$1 $W/emb-$1 2>&1 | grep -v Reflection | tee -a $L/log | cut -c1-1500; touch $L/end; wait $m; rm -f $L/end $W/emb-$1
+echo "least free $(awk '{print $2}' $L/mem | sort -n | head -1) MB" | tee -a $L/log; say end | tee -a $L/log

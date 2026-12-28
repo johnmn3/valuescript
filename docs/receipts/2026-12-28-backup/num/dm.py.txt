@@ -1,0 +1,10 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/num/free1.py').read().split("ed('src/java/util/Base64.vs'")[0])
+ed('src/java/lang/StrictMath.vs',
+('''   fdlibm reads a double's IEEE-754 words (__HI / __LO). ValueScript has no bit reinterpretation of a double, so
+   -words computes them from the value, exactly: the binary exponent by exact power-of-two scaling, the fraction
+   read off. All other arithmetic is''','''   fdlibm reads a double's IEEE-754 words (__HI / __LO): -words and -from-words, the runtime's own reading of a
+   double's bits. All other arithmetic is'''),
+('''   Representation (the numeric tower is packet A2's): ValueScript arithmetic answers an integer box for an integral
+   result that fits an int, and 0 for -0.0. So a method the JDK types double re-boxes its answer as a double (-dbl)
+   and gives each signed zero explicitly; an integer argument is a long''','''   A method the JDK types double takes its argument as a double (-d) and answers one (-dbl), and gives each signed zero
+   explicitly; an integer argument is a long'''))

@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3; bash red.sh > red.log 2>&1; bash t2.sh > t2.log 2>&1

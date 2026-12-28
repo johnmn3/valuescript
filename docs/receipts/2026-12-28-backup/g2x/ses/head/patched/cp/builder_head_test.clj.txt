@@ -1,0 +1,189 @@
+;; vs-test-timeout: 120
+(ns builder-head-test
+  (:require [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]))
+
+;; THE BUILDER'S HEAD (docs/memory-model.md, "the builder initialises every field it reads"; rule 12: a reused block
+;; holds its last owner's bytes). Bytes 0..15 of a value's block head its image (eve.vs _slot_image: tier 2 and tier 4
+;; copy them), so they are content: a word a builder leaves unwritten there puts leftovers into the digest of every
+;; collection that holds the value, and the layout of a map keyed by one then differs from run to run. Found twice:
+;; kval.vs (Unit KD, 2026-10-07) and the program runtime's lit_bytes / mkblk / clo_new (2026-12-28).
+;;
+;; THE RULE, over every kernel source: a function that allocates a block X and stores at X+0 stores X+4, X+8 and X+12
+;; too, itself or through the functions it hands X to. Left out: a block the same function gives back (a staging). Declared: a block that is no value, below, with the
+;; reason. A declared line the tree no longer needs fails, as a hole does.
+(def dir "src/vs/kernel/wasm/")
+(def files ["alloc.vs" "atom.vs" "attest.vs" "bnd.vs" "boot.vs" "closures.vs" "core.vs" "enc.vs" "eve.vs" "eve_core.vs" "hamt.vs"
+            "hmemo.vs" "kernel.vs" "kmap.vs" "kval.vs" "list.vs" "numtower.vs" "program_runtime.vs" "rb.vs" "retire.vs" "runtime.vs"
+            "sarr.vs" "slab_io.vs" "sstruct.vs" "string.vs" "tally.vs" "thread_word.vs" "vars.vs" "vec.vs" "vec_transient.vs"])
+
+(def no-value
+  {"bnd.vs/bnd_append" "a frame of the dynamic-binding stack"
+   "eve_core.vs/ec_kb_new" "a growing text buffer [used][capacity][bytes]"
+   "eve_core.vs/ec_bytes_buf" "a digest's input bytes; ec_digest frees it"
+   "program_runtime.vs/jb_new" "a JSON text buffer [data][used][capacity]"
+   "program_runtime.vs/u5_lit_unknown" "9 staging bytes a string is copied from"
+   "program_runtime.vs/ppath" "a file path's bytes for the host call"
+   "program_runtime.vs/leg!trip" "the host call's vector of a message on its way to a trap"
+   "program_runtime.vs/rk_ablocks" "a diagnostic's row of raw numbers"
+   "program_runtime.vs/rk_aowners" "a diagnostic's row of raw numbers"
+   "program_runtime.vs/rk_amypages" "a diagnostic's row of raw numbers"
+   "program_runtime.vs/rk_atrread" "a diagnostic's row of raw numbers"
+   "program_runtime.vs/pm_kstat_adopted" "a diagnostic's row of raw numbers"
+   "program_runtime.vs/rx_ra" "a chunk of a regex compiler's working memory"
+   "program_runtime.vs/slab_full" "the host call's vector of a message on its way to a trap"
+   "program_runtime.vs/ds_lit_row" "a map literal's row of keys and values, not yet a map"
+   "boot.vs/session" "the compile session's own counters"
+   "hamt.vs/hm_get_or_off" "this thread's lookup scratch"
+   "hamt.vs/hm_contains_key_off" "this thread's lookup scratch"
+   "program_runtime.vs/rk_kalloc" "a diagnostic's row of raw numbers"
+   "retire.vs/rt_pin_block" "a thread's epoch pin"
+   "tally.vs/tl_cstk" "a thread's stack of frees to come"
+   "tally.vs/tl_frame_seg" "a segment of a thread's stack of frames"
+   "runtime.vs/runtime_comp" "a closure's environment, reached through the closure alone"
+   "runtime.vs/runtime_complement" "a closure's environment, reached through the closure alone"
+   "runtime.vs/runtime_juxt" "a closure's environment, reached through the closure alone"
+   "runtime.vs/runtime_partial" "a closure's environment, reached through the closure alone"
+   "tally.vs/tl_side_stage" "one table operation's staging; the caller frees it"})
+
+;; The functions that hand out a fresh block. A function that answers one it neither wrote nor gave to a writer is one more
+;; (keep_alloc, nt_alloc, …): they are found in the sources, so a new wrapper cannot hide the builders that call it.
+(def base-allocs #{"alloc_block" "alloc_sized" "val-alloc-sized" "sx_alloc" "rt_alloc_manual" "alloc_block_owned"})
+(def ^:dynamic *allocs* base-allocs)
+;; the last two free the staging block they are given (numtower.vs nt_free; kmap.vs km_mk_leaf, once its bytes are copied)
+(def gives-back #{"free_sized" "free_block_off" "leaf_of_stg" "leaf_of_buf" "nt_free" "km_mk_leaf"})
+(def store-size {'wasm/i32-store 4 'wasm/i64-store 8 'wasm/f64-store 8 'wasm/i32-store16 2 'wasm/i32-store8 1})
+
+(defn- op [x] (when (and (seq? x) (symbol? (first x))) (name (first x))))
+(defn- subforms [x] (tree-seq coll? seq x))
+(defn- allocates? "is the value of the expression a fresh block" [x]
+  (when (seq? x)
+    (cond (contains? *allocs* (op x)) true
+          (= (first x) 'wasm/if) (boolean (some allocates? (drop 2 x)))
+          (contains? '#{wasm/let wasm/do} (first x)) (allocates? (last x)))))
+
+(defn- offset-from "a store's address as a constant past the block x; :var past it by an unknown; nil elsewhere" [a x]
+  (cond (= a x) 0
+        (and (seq? a) (= (first a) 'wasm/+) (= (count a) 3))
+        (let [[_ p q] a, r (offset-from p x), s (offset-from q x)]
+          (cond (and (number? r) (number? q)) (+ r q)
+                (and (number? s) (number? p)) (+ s p)
+                (or r s) :var))))
+
+(defn- let-allocs "the names a wasm/let binds to a fresh block" [v]
+  (loop [v (seq v) out []]
+    (if (empty? v) out
+        (let [x (first v) r (rest v) r (if (= (first r) :-) (drop 2 r) r)]
+          (recur (rest r) (if (allocates? (first r)) (conj out x) out))))))
+
+(defn- fresh "the names a function binds to a fresh block" [d]
+  (distinct (mapcat (fn [x]
+                      (cond (and (seq? x) (= (first x) 'wasm/set!) (allocates? (nth x 2 nil))) [(second x)]
+                            (and (seq? x) (= (first x) 'wasm/let)) (let-allocs (second x))))
+                    (subforms d))))
+
+(def ^:dynamic *text* "a kernel function's name -> its source" {})
+(def ^:dynamic *known* "a filler's [name place] -> the bytes it writes" (atom {}))
+(declare filled)
+
+(defn- written "the byte offsets below 16 that d writes in block x, itself or through a function it hands x to" [d x]
+  (reduce (fn [w s]
+            (let [o (when (seq? s) (first s))]
+              (cond (not (symbol? o)) w
+                    (= (namespace o) "wasm")
+                    (let [r (when (> (count s) 2) (offset-from (second s) x))]
+                      (cond (not (number? r)) w
+                            (contains? store-size o)
+                            (let [at (+ r (or (second (drop-while (fn [y] (not= y :offset)) s)) 0))]
+                              (into w (range at (min 16 (+ at (get store-size o))))))
+                            (contains? '#{wasm/memory-copy wasm/memory-fill} o)
+                            (let [n (nth s 3 nil)] (into w (range r (if (number? n) (min 16 (+ r n)) 16))))
+                            :else w))
+                    :else
+                    (reduce (fn [w [i a]] (let [r (offset-from a x)]
+                                            (if (number? r) (into w (filter (fn [y] (< -1 y 16)) (map (fn [y] (+ y r)) (filled (name o) i)))) w)))
+                            w (map-indexed vector (rest s))))))
+          #{} (subforms d)))
+
+(defn- params [d]
+  (loop [v (seq (first (filter vector? d))) out []]
+    (cond (empty? v) out
+          (= (first v) :-) (recur (drop 2 v) out)
+          :else (recur (rest v) (conj out (first v))))))
+(defn- filled "the byte offsets below 16 the function n writes in the block it is given at place i" [n i]
+  (let [k [n i] have @*known*]
+    (if (contains? have k) (get have k)
+        (do (swap! *known* assoc k #{})   ;; a function that calls itself adds nothing by it
+            (let [t (get *text* n) d (when t (read-string t)) p (when d (nth (params d) i nil)) w (if p (written d p) #{})]
+              (swap! *known* assoc k w)
+              w)))))
+
+(defn- given-back? [d x] (some (fn [s] (and (contains? gives-back (op s)) (some (fn [y] (= y x)) (rest s)))) (subforms d)))
+
+(defn- holes "[name unwritten-words] of each fresh block a function stamps at +0 and leaves partly unwritten" [d]
+  (keep (fn [x]
+          (when-not (given-back? d x)
+            (let [w (written d x) miss (filterv (fn [o] (not-every? (fn [i] (contains? w (+ o i))) (range 4))) [0 4 8 12])]
+              (when (and (contains? w 0) (seq miss)) [(name (second d)) miss]))))
+        (fresh d)))
+
+(defn- bookkeeping? [n] (or (str/starts-with? n "tally_") (str/starts-with? n "free_") (str/starts-with? n "oom")))
+(defn- touched? "does d write block x, or give it to a function that may" [d x]
+  (some (fn [s] (when (and (seq? s) (symbol? (first s)))
+                  (if (= (namespace (first s)) "wasm")
+                    (and (or (contains? store-size (first s)) (contains? '#{wasm/memory-copy wasm/memory-fill} (first s)))
+                         (some? (offset-from (second s) x)))
+                    (and (some (fn [y] (= y x)) (rest s)) (not (bookkeeping? (name (first s))))))))
+        (subforms d)))
+(defn- answers "the expressions a function's value may be" [x]
+  (if-not (seq? x) [x]
+          (cond (contains? '#{wasm/let wasm/do wasm/block wasm/loop wasm/return wasm/defn wasm/defn-} (first x)) (when (> (count x) 1) (answers (last x)))
+                (= (first x) 'wasm/if) (mapcat answers (drop 2 x))
+                :else [x])))
+(defn- hands-out? "does d answer a fresh block it did not touch" [d]
+  (let [xs (set (fresh d))]
+    (some (fn [a] (if (seq? a) (contains? *allocs* (op a)) (and (contains? xs a) (not (touched? d a)))))
+          (mapcat answers (cons d (filter (fn [s] (and (seq? s) (= (first s) 'wasm/return))) (subforms d)))))))
+(defn- all-allocs "the names that hand out a fresh block, over the functions ds" [ds]
+  (loop [as base-allocs]
+    (let [more (binding [*allocs* as] (into as (keep (fn [d] (when (hands-out? d) (name (second d)))) ds)))]
+      (if (= (count more) (count as)) as (recur more)))))
+
+;; the wrappers whose names do not say `alloc` (all-allocs finds them; every-wrapper-is-read holds the list)
+(def also ["core_elem_block" "hkdf_sha256" "kvl_side" "leg!buf" "load_scratch" "rk_tally" "string_intern" "string_intern_p" "thw_atom_scratch" "thw_hb_work" "thw_hm_scratch" "thw_hma_scratch" "thw_xxh_ws" "vr_mkey"])
+
+(defn- texts "[name source] of each function of a kernel source" [text]
+  (loop [i (str/index-of text "(wasm/defn") out []]
+    (if (nil? i) out
+        (let [j (str/index-of text "(wasm/defn" (inc i)) s (subs text i (or j (count text)))
+              n (inc (str/index-of s " "))]
+          (recur j (conj out [(subs s n (apply min (keep (fn [c] (str/index-of s c n)) [" " "\n" ")"]))) s]))))))
+(defn- functions "those of texts that may allocate, read: only one that names an allocator, or a wrapper with a name of its own" [ts]
+  (keep (fn [[_ s]] (when (or (str/includes? s "alloc") (some (fn [a] (str/includes? s a)) also)) (read-string s))) ts))
+
+(defn check "file/function -> unwritten words, over the sources (read file) answers" [read]
+  (let [ts (mapv (fn [f] [f (texts (read f))]) files) fs (mapv (fn [[f t]] [f (vec (functions t))]) ts) as (all-allocs (mapcat second fs))]
+    (binding [*allocs* as *text* (into {} (mapcat second ts)) *known* (atom {})]
+      {:allocs as
+       :holes (into {} (mapcat (fn [[f ds]] (map (fn [[n miss]] [(str f "/" n) miss]) (mapcat holes ds))) fs))})))
+
+(defn- one "the holes of a small source" [s]
+  (let [t (texts s) ds (vec (functions t))]
+    (binding [*allocs* (all-allocs ds) *text* (into {} t) *known* (atom {})] (vec (mapcat holes ds)))))
+(deftest the-rule-sees-a-hole
+  (is (= [["b" [4 8 12]]] (one "(wasm/defn- b [n] (wasm/let [x 0] (wasm/set! x (alloc_sized n)) (wasm/i32-store x 7) x))")))
+  (is (= [["b" [12]]] (one "(wasm/defn b [] (wasm/let [x (kernel/alloc_block 4)] (wasm/i64-store x 7) (wasm/i32-store x 1 :offset 8) x))")))
+  (is (= [] (one "(wasm/defn b [] (wasm/let [x (alloc_block 4)] (wasm/i32-store x 7) (wasm/i32-store (wasm/+ x 4) 0) (wasm/i64-store x 0 :offset 8) x))")))
+  (is (= [] (one "(wasm/defn b [] (wasm/let [x (alloc_block 4)] (wasm/i32-store x 7) (wasm/drop (free_block_off x)) 0))")))
+  (testing "through a function that fills it"
+    (is (= [["b" [12]]] (one "(wasm/defn- put [n p] (wasm/i64-store p 7) (wasm/i32-store p n :offset 8)) (wasm/defn b [] (wasm/let [x (alloc_block 4)] (put 1 x) x))")))
+    (is (= [] (one "(wasm/defn- put [p] (wasm/i64-store p 7) (wasm/i64-store p 7 :offset 8)) (wasm/defn b [] (wasm/let [x (alloc_block 4)] (put x) x))"))))
+  (testing "through a wrapper"
+    (is (= [["b" [4 8 12]]] (one "(wasm/defn- my_alloc [n] (wasm/let [r 0] (wasm/set! r (alloc_sized n)) (wasm/drop (tally_hold r)) r)) (wasm/defn b [] (wasm/let [x (my_alloc 4)] (wasm/i32-store x 7) x))")))))
+
+(deftest every-builder-writes-its-head
+  (let [{:keys [allocs holes]} (check (fn [f] (slurp (str dir f))))]
+    (is (contains? allocs "keep_alloc") "the wrappers are found")
+    (is (= #{} (set (remove (fn [a] (or (str/includes? a "alloc") (some (fn [w] (= w a)) also))) allocs))) "a wrapper to add to `also`")
+    (is (= {} (reduce dissoc holes (keys no-value))) "a value's block with an unwritten word in its first 16 bytes")
+    (is (= [] (vec (remove (fn [k] (contains? holes k)) (sort (keys no-value))))) "a declared line no source needs")))

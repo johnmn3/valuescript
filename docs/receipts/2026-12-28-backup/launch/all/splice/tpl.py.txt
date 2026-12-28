@@ -1,0 +1,62 @@
+# tpl.py <spliced pair> <at.json> <out> <names in> <names out>: the pair's own symbol table told of the spliced functions (a TEST aid; the build's
+# symtab tool writes these rows): a leg row for each new `leg:` export, the counts, the digest, the size where _start installs it
+import sys,json,struct
+sys.dont_write_bytecode=True; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/p5/nb')
+from w import *
+d=open(sys.argv[1],'rb').read(); at=json.load(open(sys.argv[2])); SL=secs(d); S={s[0]:s for s in SL}
+nimp=len([i for i in imports(d,S[2]) if i[0]==0]); nfun=u(d,S[3][1])[0]; nty=u(d,S[1][1])[0]
+q=u(d,S[3][1])[1]; ft=[]
+for _ in range(nfun): t,q=u(d,q); ft.append(t)
+i=d.find(b'VSYM',S[11][1])
+while struct.unpack_from('<I',d,i+4)[0]!=1 or struct.unpack_from('<I',d,i+20)[0]!=192: i=d.find(b'VSYM',i+4)
+h=list(struct.unpack_from('<48I',d,i)); size=h[3]; T=d[i:i+size]
+rows=[list(struct.unpack_from('<IHBBiHBBII',T,192+24*k)) for k in range(h[4])]
+al=[list(struct.unpack_from('<IHH',T,h[7]+8*k)) for k in range(h[6])]; stub=T[h[41]:h[8]] if h[41] else b''; pool=T[h[8]:h[8]+h[9]]; tail=T[h[8]+h[9]:]
+assert h[7]==192+24*h[4] and h[41]==h[7]+8*h[6],(h[7],h[41])
+key=lambda r:(pool[r[0]:r[0]+r[1]],r[2],r[3])
+assert all(key(a)<key(b) for a,b in zip(rows,rows[1:]))
+old=[id(r) for r in rows]
+for nm,fn in (('fn-unbound','$fn_unbound'),('fn-unbounv','$fn_unbound_val')):
+    f=at[fn]; o=len(pool); pool+=nm.encode(); rows.append([o,len(nm),5,255,f,ft[f-nimp],len(nm),0,65536,o]); print('row',nm,f)
+keep={x:r for x,r in zip(old,rows)}; rs=sorted(rows,key=key); pos={id(r):k for k,r in enumerate(rs)}
+for a in al: a[2]=pos[old[a[2]]]
+h[4]=len(rs); h[7]=192+24*len(rs); h[41]=h[7]+8*len(al); h[8]=h[41]+len(stub); h[9]=len(pool); h[10]=nimp+nfun; h[12]=nty; h[3]=h[8]+h[9]+len(tail)
+g=0xcbf29ce484222325
+def pay(k): return d[S[k][1]:S[k][2]]
+import ctypes,os,subprocess,tempfile
+t='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/tpl/fnv'
+if not os.path.exists(t+'.so'):
+    open(t+'.c','w').write('unsigned long long fnv(unsigned long long h,const unsigned char*p,unsigned n){while(n--){h^=*p++;h*=0x100000001b3ULL;}return h;}'); subprocess.check_call(['cc','-O2','-shared','-fPIC',t+'.c','-o',t+'.so'])
+F=ctypes.CDLL(t+'.so').fnv; F.restype=ctypes.c_ulonglong; F.argtypes=[ctypes.c_ulonglong,ctypes.c_char_p,ctypes.c_uint]
+def dig(d,S):
+    g=0xcbf29ce484222325
+    for k in(1,2,3,10): g=F(g,d[S[k][1]:S[k][2]],S[k][2]-S[k][1])
+    return g
+base=open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/K/valuescript.wasm','rb').read(); BS={s[0]:s for s in secs(base)}; j=base.find(b'VSYM',BS[11][1])
+while struct.unpack_from('<I',base,j+4)[0]!=1 or struct.unpack_from('<I',base,j+20)[0]!=192: j=base.find(b'VSYM',j+4)
+assert dig(base,BS)==struct.unpack_from('<Q',base,j+56)[0],'digest rule'
+# _start's two size constants
+n,p=u(d,S[7][1]); sf=None
+for _ in range(n):
+    l,p=u(d,p); nm=d[p:p+l]; p+=l; k=d[p]; f,p=u(d,p+1)
+    if nm==b'_start': sf=f
+a,e=bodies(d,S[10])[sf-nimp]; b=d[a:e]
+def s_(v):
+    o=b''
+    while 1:
+        c=v&127; v>>=7
+        if (v==0 and not c&64) or (v==-1 and c&64): return o+bytes([c])
+        o+=bytes([c|128])
+x,y=b'\x41'+s_(size),b'\x41'+s_(h[3]); assert b.count(x)==2 and len(x)==len(y),(b.count(x),size,h[3]); b=b.replace(x,y); d=d[:a]+b+d[e:]
+g=dig(d,S); h[14]=g&0xffffffff; h[15]=g>>32
+N=struct.pack('<48I',*h)+b''.join(struct.pack('<IHBBiHBBII',*r) for r in rs)+b''.join(struct.pack('<IHH',*x) for x in al)+stub+pool+tail; assert len(N)==h[3]
+# the segment's own size LEB, then the section's
+def leb_before(v,at):
+    z=ul(v); assert d[at-len(z):at]==z,(z,d[at-6:at]); return at-len(z)
+k=leb_before(size,i); o=d[:8]
+for c,x,y in SL:
+    P=d[x:y]
+    if c==11: P=d[x:k]+ul(h[3])+N+d[i+size:y]
+    o+=bytes([c])+ul(len(P))+P
+open(sys.argv[3],'wb').write(o); inv=sorted((f,n) for n,f in at.items())
+open(sys.argv[5],'w').write(open(sys.argv[4]).read().rstrip('\n')+'\n'+''.join('%d\t%s\n'%(f,n[1:]) for f,n in inv)); print('table',size,'->',h[3],'rows',h[4],'digest %016x'%g)

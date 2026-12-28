@@ -1,0 +1,2 @@
+CP=$(ls ~/.m2/repository/org/clojure/clojure/1.12.5/*.jar | grep -v sources | head -1):$(find ~/.m2/repository/org/clojure/spec.alpha ~/.m2/repository/org/clojure/core.specs.alpha -name '*.jar' | tr '\n' ':')
+cd /tmp/claude-0/s/034846819771/scratchpad/num/fr/w; java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$CP" clojure.main $1.clj > $1.jvm 2>$1.jvm.err; grep -v 'Picked up' $1.jvm.err | head

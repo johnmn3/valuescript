@@ -1,0 +1,16 @@
+import pickle,re,collections,json
+rows=pickle.load(open('fp/out.7561.pkl','rb')); un=json.load(open('/home/user/k6logs/prof/unames.json'))
+n=lambda x: un.get(x,x)
+ab=[r for r in rows if any(x.startswith('f') and x.endswith('644a36d90c03eb8d') for x in r)]
+print('abnf',len(ab)*.005)
+s=collections.Counter(n(r[0]) for r in ab); i=collections.Counter()
+for r in ab:
+    for x in set(map(n,r)): i[x]+=1
+print('SELF');[print('%5.2f %s'%(v*.005,k)) for k,v in s.most_common(30)]
+print('INC');[print('%5.2f %s'%(v*.005,k)) for k,v in i.most_common(110) if not re.match(r'f\d+_',k)]
+# outside loads
+o=[r for r in rows if 'pcall' not in r]; print('outside pcall',len(o)*.005)
+i=collections.Counter()
+for r in o:
+    for x in set(map(n,r)): i[x]+=1
+[print('%5.2f %s'%(v*.005,k)) for k,v in i.most_common(40)]

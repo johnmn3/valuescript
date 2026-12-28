@@ -1,0 +1,40 @@
+# who compiles what: two kept sessions, writers beside them; the edges are the ns forms' and what the reach said (need.txt)
+import sim3,io,contextlib
+from sim3 import *
+order=[l.strip().replace('/','%') for l in open('order.txt')]
+L={}
+for s in files:
+    k=[i for i,o in enumerate(order) if s=='lib'+o or s==o or (s=='um_run.vs' and o.endswith('um_run.vs'))]
+    if k: L[s]=k[0]
+print('not in the plan:',[s for s in files if s not in L])
+prog=[s for s in files if s.endswith('um_run.vs')]
+for s in list(files):
+    if s not in L: files.discard(s)
+for s in prog: L[s]=len(order)+5
+cur=None; byi={i:'lib'+o for i,o in enumerate(order)}
+for l in open('need.txt',encoding='latin1'):
+    p=l.split()
+    if p[:1]==['FILE']: cur=p[2] if p[2] in files else None
+    elif cur and p and p[0] in('run','fact','clo') and int(p[1])>0:
+        d=byi.get(int(p[1])-1)      # part i is the i-1st file
+        if d in files and L[d]<L[cur]: dep[cur].add(d)
+ask=('tools%macro.clj','auto_flatten_seq.clj','instaparse%reduction.clj','instaparse%gll.clj','instaparse%repeat.clj','instaparse%core.clj','selmer%util.clj')
+for s in files: dep[s]={d for d in dep[s]&files if L[d]<L[s]}
+for s in files:
+    if s.endswith(ask): dep[s]|={d for d in files if L[d]<L[s]}
+for s in prog: dep[s]={d for d in files if d!=s}
+D.clear(); 
+for s in files: clos(s)
+def go(S,wkb,cont=1.25,**k):
+    log=[]; w0=heapq.heappush
+    def hp(h,x):
+        if len(x)==4 and x[1]==0: log.append((x[3],x[2],round(x[0])))
+        w0(h,x)
+    heapq.heappush=hp
+    try: r=sim(S,4,wkb,cont=cont,**k)
+    finally: heapq.heappush=w0
+    return r,log
+r,log=go(2,.011); print(r, 'ideal',go(2,.011,1.0)[0][0],'three',go(3,.011)[0][0])
+with open('two.txt','w') as f:
+    for j,a,t in log: f.write(f'{j}\t{a}\t'+' '.join(sorted(D[a]))+'\n')
+print([sum(1 for x in log if x[0]==j) for j in(0,1)],[round(sum(load[x[1]] for x in log if x[0]==j)) for j in(0,1)])

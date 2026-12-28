@@ -1,0 +1,5 @@
+(require '[vs.main.deps :as deps])
+(def ddir (first *command-line-args*))
+(deps/with-context {:env {} :pwd (str ddir "/app") :err println :now 0}
+ (fn [] (let [b (deps/create-basis {:root nil :user nil :project "deps.edn" :aliases [] :args {:trace true}})]
+  (prn (dissoc b :libs :classpath)) (run! prn (:libs b)) (run! prn (:log (:trace (meta (:libs b))))))))

@@ -1,0 +1,13 @@
+# lst.py <session dir> <ready records> <d.man> <canonical dir> <out>: the list `vs-aot --records` takes, from a session's dump (the front writes it from the stored records)
+import sys,hashlib; sys.path.insert(0,'/home/user/valuescript/toolchain'); sys.dont_write_bytecode=True
+import records as R
+S,nb,M,C,O=sys.argv[1:6]; r=R.parse_prec(open(S+'/p.rec','rb').read())[0][int(nb):]; out=[]
+L=[l.rstrip('\n').split(' ') for l in open(M,encoding='utf8')]; assert len(L)==len(r),(len(L),len(r))
+for w,x in zip(L,r):
+    p=C+'/'+w[0].rsplit('/',1)[1]; h=hashlib.sha256(open(p,'rb').read()).hexdigest(); k=x['kind']; c=w[4][1:] if len(w)>4 and w[4][0]=='c' else 0
+    a=int(w[3]) if w[1]=='fn' else x['form']; k=5 if k==1 and a>65535 else k
+    assert w[2]==(x['name'] or w[2]); out.append(f'{p} {h} {k} {a} {c} {w[2]}')
+open(O,'w',encoding='utf8').write('\n'.join(out)+'\n'); print(len(out))
+# the functions the session framed after the last form (no place of their own in the source) come first, as the program's list puts them
+L=open(sys.argv[-1]).read().splitlines(); k=max(i for i,l in enumerate(L) if l.split(' ')[2] in '02')
+late=[l for l in L[k+1:] if ' clo-' not in l]; open(sys.argv[-1],'w').write('\n'.join(late+[l for l in L if l not in set(late)])+'\n'); print('late first',len(late))

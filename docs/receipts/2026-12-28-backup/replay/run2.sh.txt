@@ -1,0 +1,14 @@
+# run2.sh <label> <two-dir> <in>: two sessions at once over one object cache; B's records written and installed in A, which then loads the rest
+S=/tmp/claude-0/s/034846819771/scratchpad; B=$S/bench; H=$B/runs/rep-home; T=$B/after-own; E=$T/src/engine/aot/out/vs-embed-native; W=/dev/shm/rx/rep; L=$B/runs/rep/$1; D2=$W/$2
+[ -e $L ] && { echo exists; exit 1; }; mkdir -p $L; rm -rf "${H:?}/work" "${H:?}/workb" "${H:?}/.cache/vs/aot" $W/w-$1-b; mkdir -p $H/work $H/workb $H/.cache/vs/aot; cp -p $W/i-$3/w/* $H/work/; cp -p $W/i-$3/w/* $H/workb/; cp -a /dev/shm/rx/um3/aot/.toolchain $H/.cache/vs/aot/; mkfifo $L/fa
+export REF=$(ls -d $B/runs/after-3/kept/run-records/*/*/ | sed 's#/$##')
+cd $H; s=$(date +%s%N); el(){ echo "$1 $(( ($(date +%s%N)-s)/1000000 )) ms" | tee -a $L/log; }
+echo "label $1, started $(TZ=America/New_York date '+%-I:%M:%S %p ET'), load $(cut -c1-15 /proc/loadavg), free $(awk '/MemAvail/{print int($2/1024)}' /proc/meminfo) MB" | tee $L/log
+ses(){ setsid env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt VSROOT=$T PWD=$H $XENV $E --exec-load abi --dir "$1::/" $T/src/vs/kernel/wasm/valuescript-dev.wasm session lazy macros library session.vs 2> >(perl -MTime::HiRes=time -ne 'BEGIN{$|=1} printf "%.3f %s", time, $_' > $L/err$2) | perl -MTime::HiRes=time -ne 'BEGIN{$|=1} printf "%.3f %s", time, $_' > $L/rows$2; }
+( ses $H/work a < $L/fa; el "session A" ) & pa=$!
+( ses $H/workb b < $D2/b; el "session B"
+  mkdir -p $W/w-$1-b; VSA=$S/la/s3/all/f9/src/vs/ XMX=1500m LIM=280 bash $S/la/s3/jv/run.sh $W/part.clj $D2/b $H/workb $L/rowsb $W/w-$1-b $D2/shared $H/work/part.vsrb 2>&1 | grep -v Reflection | cut -c1-300 | tee -a $L/log; el "B's records there" ) & pb=$!
+( cat $D2/a1; while [ ! -s $H/work/part.vsrb ]; do kill -0 $pb 2>/dev/null || break; sleep 0.05; done; [ -s $H/work/part.vsrb ] && cat $D2/a2; el "fed" ) > $L/fa & pf=$!
+( while kill -0 $pa 2>/dev/null || kill -0 $pb 2>/dev/null; do echo "$(( ($(date +%s%N)-s)/1000000 )) $(awk '/MemAvail/{print int($2/1024)}' /proc/meminfo) $(ps -eo comm,rss,pcpu --sort=-rss | awk 'NR>1&&NR<9{printf "%s %d ",$1,$2/1024}') $(cut -c1-5 /proc/loadavg)"; sleep 1; done > $L/mem ) & pm=$!
+wait $pa $pb; el "both"; wait $pf $pm; rm -f $L/fa; grep -h 'native code:' $L/erra $L/errb | cut -c1-200 | tee -a $L/log; echo "E rows: A $(grep -c '^[0-9.]* E ' $L/rowsa) B $(grep -c '^[0-9.]* E ' $L/rowsb)" | tee -a $L/log; echo "least free $(awk '{print $2}' $L/mem | sort -n | head -1) MB" | tee -a $L/log
+echo REP-END | tee -a $L/log

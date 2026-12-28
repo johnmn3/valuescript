@@ -1,0 +1,46 @@
+# vsrb.py: a bundle's entries: [(tag, name, start, end)] grouped per definition (the records before a tag 8 are its)
+import sys
+def uleb(b,p):
+    r=0;s=0
+    while True:
+        c=b[p];p+=1;r|=(c&127)<<s;s+=7
+        if c<128: return r,p
+def walk(b,p=0):
+    if b[p:p+5]==b'VSRB\1': p+=5
+    out=[]
+    while p<len(b):
+        s=p;t,p=uleb(b,p)
+        if t==0: break
+        nm=b''
+        if t==1:
+            f,p=uleb(b,p);k,p=uleb(b,p);n,p=uleb(b,p);nm=b[p:p+n];p+=n;c,p=uleb(b,p)
+            for _ in range(c):
+                n,p=uleb(b,p);p+=n;m,p=uleb(b,p)
+                for _ in range(m): _x,p=uleb(b,p)
+            n,p=uleb(b,p);p+=n
+        elif t==2:
+            n,p=uleb(b,p);nm=b[p:p+n];p+=n;_x,p=uleb(b,p);_x,p=uleb(b,p)
+        elif t==8:
+            n,p=uleb(b,p);nm=b[p:p+n];p+=n;n,p=uleb(b,p);p+=n;_x,p=uleb(b,p);c,p=uleb(b,p)
+            for _ in range(c): n,p=uleb(b,p);p+=n
+        elif t==10: _x,p=uleb(b,p)
+        elif t==9: n,p=uleb(b,p);nm=b[p:p+n];p+=n
+        elif t==11: n,p=uleb(b,p);nm=b[p:p+n];p+=n;n,p=uleb(b,p);p+=n
+        else: raise SystemExit('tag %d at %d'%(t,s))
+        out.append((t,nm,s,p))
+    return out
+def defs(b):
+    "[(name,[(tag,name,s,e)])] the entries of each definition; name None for a closure row standing alone"
+    out=[];cur=[]
+    for x in walk(b):
+        cur.append(x)
+        if x[0] in(8,): out.append((x[1],cur));cur=[]
+        elif x[0] in(9,11): out.append((x[1],cur));cur=[]
+    if cur: out.append((None,cur))
+    return out
+if __name__=='__main__':
+    import collections
+    for f in sys.argv[1:]:
+        b=open(f,'rb').read(); w=walk(b); c=collections.Counter(x[0] for x in w); sz=collections.Counter()
+        for t,n,s,e in w: sz[t]+=e-s
+        print(f[-60:],len(b),dict(c),dict(sz))

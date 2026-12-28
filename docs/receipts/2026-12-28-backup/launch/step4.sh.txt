@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3; N=$PWD
+FIXI='$calln_spread:107514,$unboundp:107521,$ld_byname:107519,$bynamep:107520,$ld_memo:107518' FIXC='$calln_spread:26138,$unboundp:26145,$ld_byname:26143,$bynamep:26144,$ld_memo:26142' bash all/re6.sh
+bash all/nb2.sh $N/all/img/byform5.wasm
+bash all/nb2.sh $N/all/nb/core4.wasm

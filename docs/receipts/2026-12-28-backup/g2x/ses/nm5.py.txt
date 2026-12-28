@@ -1,0 +1,49 @@
+import re,pickle,glob,os,collections,bisect
+A='/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/'; K=A+'kernel/wasm/'
+fn=[l.split()+['?'] for l in open('/dev/shm/g2x/nmw/kernel.fn')]; F={int(a[0]):a[1] for a in fn}
+allf={}
+for p in glob.glob(K+'*.vs'):
+    m=os.path.basename(p)[:-3]
+    if m in('program_runtime','boot','vars','closures','slab_io','kernel'): continue
+    allf[m]=[d for d in re.findall(r'\(wasm/defn-? (?:\^\S+ )?([^\s\]\)]+)',open(p,encoding='latin1').read())]
+own=collections.defaultdict(list)
+for m,ds in allf.items():
+    for j,d in enumerate(ds): own[d].append((m,j))
+NM={}
+# votes: module m starts at k-j
+v=collections.defaultdict(collections.Counter)
+for k,n in F.items():
+    if re.match(r'f\d+$',n): continue
+    for m,j in own.get(n.replace('_BANG_','!'),[]): v[m][k-j]+=1
+for m,c in sorted(v.items(),key=lambda x:x[1].most_common(1)[0][0]):
+    s,ct=c.most_common(1)[0]; print(m,len(allf[m]),s,ct,sum(c.values()),end=' | ')
+    if ct<3: continue
+    for j,d in enumerate(allf[m]):
+        k=s+j
+        if k in F and (re.match(r'f\d+$',F[k]) or F[k]==d): NM.setdefault('kernel:'+F[k],m+':'+d)
+print(len(NM))
+O=pickle.load(open('O.pkl','rb')); D=pickle.load(open('D.pkl','rb')); G=pickle.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/gap/G.pkl','rb'))
+ok=bad=0;Z=dict(D)
+for i,o in O.items():
+    x=NM.get(o,o)
+    if i in D and '?' not in D[i]:
+        if x.split(':')[-1]==D[i].split(':')[-1].split('/')[-1]: ok+=1
+        else: bad+=1; 
+    else: Z[i]=x
+# program_runtime: pr.fn + 1468.. deltas, between equal deltas
+pts=[]; P={int(a.split()[0]):a.split()[1] for a in open('/dev/shm/g2x/nmw/pr.fn') if len(a.split())>1}
+inv=collections.defaultdict(list)
+for i,n in D.items(): inv[n.split('/',1)[-1].split(':')[-1]].append(i)
+for k,n in P.items():
+    for i in inv.get(n,[]):
+        if len(inv[n])<3 and 1460<=i-k<=1482: pts.append((k,i-k))
+for (k,d),(k2,d2) in zip(pts,pts[1:]):
+    for q in range(k,k2):
+        if q+d<k2+d2: Z.setdefault(q+d,'pr:'+P[q]+('' if d==d2 else '~'))
+        if '?' in Z.get(q+d,''): Z[q+d]='pr:'+P[q]
+k,d=pts[-1]
+for q in range(k,max(P)+1): Z.setdefault(q+d,'pr:'+P[q])
+print('agree',ok,'bad',bad,len(Z)); pickle.dump(Z,open('Z.pkl','wb'))
+T,N=pickle.load(open('/dev/shm/rx/rep/s1.pkl','rb')); 
+s=collections.Counter(x for y in N for x in y[:1] if x.startswith('U_')); n=len(N)
+for k,v in s.most_common(75): print('%.1f %s %s'%(100*v/n,k[2:],Z.get(int(k[2:].split('.')[0]))),end='; ')

@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/g2x; V=/home/user/valuescript/src/engine/aot/out/vs
+"$V" -e '(+ 1 2)' > ve.out 2>&1 & P=$!; for i in 1 2 3 4 5 6; do sleep 1; kill -0 $P 2>/dev/null || break; ps --ppid $P -o pid,comm,time --no-headers | head -3; ps -p $P -o comm,time,wchan:20 --no-headers; done; ls -l /proc/$P/fd 2>/dev/null | awk '{print $NF}' | cut -c1-140 | tail -6; pkill -P $P; kill $P 2>/dev/null; head -c 400 ve.out

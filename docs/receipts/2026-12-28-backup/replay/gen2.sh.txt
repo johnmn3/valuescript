@@ -1,0 +1,4 @@
+# gen2.sh <name> <standing regex> [<left-out regex>]
+S=/tmp/claude-0/s/034846819771/scratchpad; O=/dev/shm/rx/rep/i-$1; R=$(ls -d $S/bench/runs/after-3/kept/run-records/*/*/); [ -e $O ] && { echo exists; exit 1; }; mkdir -p $O/w $O/rd/units $O/rd/records
+ls $R/units | grep -E "$2" | while read -r u; do ln -s "$R/units/$u" $O/rd/units/; done; for n in records made meanings; do rm -rf $O/rd/$n; ln -s "$R/$n" $O/rd/$n; done
+VSA=$S/la/s3/all/f9/src/vs/ XMX=2500m LIM=280 bash $S/la/s3/jv/run.sh /dev/shm/rx/rep/gen2.clj "$R" /dev/shm/rx/pp/rows/um/eve.vsrb /dev/shm/rx/pp/rows/um/classes $O "$2" $3 2>&1 | grep -v Reflection | tail -8 | cut -c1-600; du -sm $O/w; ls $O/w | wc -l

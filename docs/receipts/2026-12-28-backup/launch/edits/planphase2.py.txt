@@ -1,0 +1,160 @@
+P='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/src/vs/main/plan.vs'
+s=open(P,encoding='latin1').read()
+L=lambda t:t.encode('utf-8').decode('latin1')
+def cut(a,b,new):
+    global s
+    a,b=L(a),L(b); assert s.count(a)==1,a; i=s.index(a); j=s.index(b,i+1); s=s[:i]+L(new)+s[j:]
+def rep(a,b):
+    global s
+    a=L(a); assert s.count(a)==1,(s.count(a),a); s=s.replace(a,L(b))
+# spaces and shorts, a token at a time
+cut('(defn- spaces-named "of nss','(defn- name-tables',r'''(defn- token-named "of nss (spaces-in), those token t is: a namespace, one before a slash that is a class's bare name" [nss t]
+  (let [i (.indexOf t "/") c (if (pos? i) (get (:class nss) (.slice t 0 i)) nil)]
+    (if (contains? (:all nss) t) (into [t] c) (or c []))))
+
+(defn- spaces-named "token-named, of tokens ts" [nss ts] (mapcat (fn [t] (token-named nss t)) ts))
+
+(defn- dashed [n] (str/replace n "_" "-"))
+
+(defn- token-spaces
+  "the namespaces of nss token t names: what it is (token-named), as a file's name spells it, a class's package" [nss t]
+  (let [i (.lastIndexOf t ".") all (:all nss)]
+    (cond-> (token-named nss t)
+      (contains? all (dashed t)) (conj (dashed t))
+      (and (pos? i) (contains? all (dashed (.slice t 0 i)))) (conj (dashed (.slice t 0 i))))))
+
+(defn- text-spaces "the namespaces of nss a text's ns form and its quoted requires name; ns-text: where its ns form is" [nss ns-text text]
+  (into #{"cohost.core" "clojure.core" "vs.core"} (filter (:all nss) (concat (rd/requires ns-text "clj") (rd/top-level-requires text)))))
+
+(defn- spaces-of
+  "the namespaces a text names, of those (nss: spaces-in) something is defined in: its ns form's (rd/requires), a token that is
+   one, a class's (spaces-named), a class's package"
+  [nss text]
+  (into (text-spaces nss text text) (mapcat (fn [t] (token-spaces nss t)) (tokens text))))
+
+(defn- token-shorts "what token t may be the name of, less a namespace or alias before a slash" [t]
+  (let [i (.indexOf t "/") s (if (and (pos? i) (> (.-length t) 1)) (.slice t (inc i) (.-length t)) t)
+        s (if (and (> (.-length s) 1) (str/ends-with? s ".")) (.slice s 0 (dec (.-length s))) s)
+        i (.lastIndexOf s ".") ty (when (pos? i) (.slice s (inc i) (.-length s)))]
+    (cond-> [s (str "->" s)] ty (conj ty (str "->" ty)))))
+
+(defn- shorts-of "what a text's tokens may be the names of (token-shorts)" [text] (set (mapcat token-shorts (tokens text))))
+
+''')
+rep('''(defn names-in
+  "the definitions''','''(defn said
+  "a text read once: {:text :forms [{:text a top-level form :toks #{its tokens}} ...] :toks those of all of it, of what stands
+   between its forms too}, itself when it is one"
+  [t]
+  (if (map? t)
+    t
+    (loop [fs (seq (ses/split-forms t)) p 0 forms [] rest-of []]
+      (if (nil? fs)
+        {:text t :forms forms :toks (reduce into (tokens (str/join " " (conj rest-of (.slice t p (.-length t))))) (map :toks forms))}
+        (let [f (first fs) i (records/find-bytes t f p)]
+          (recur (next fs) (+ i (.-length f)) (conj forms {:text f :toks (tokens f)}) (conj rest-of (.slice t p i))))))))
+
+(defn- some-forms "forms of a text (said), as one" [forms] {:text nil :forms (vec forms) :toks (reduce into #{} (map :toks forms))})
+
+(defn- token-says "what token t says of the definitions of ix: {:shorts [...] :spaces [...]}, nil for nothing" [ix t]
+  (let [nm @(:naming ix) shorts (filterv (:shorts nm) (token-shorts t)) spaces (token-spaces (:spaces nm) t)]
+    (when (or (seq shorts) (seq spaces)) {:shorts shorts :spaces spaces})))
+
+(defn knowing
+  "ix with what each token of texts (said) says, each asked once however many texts and forms hold it (:tokens). MEASURED
+   before (2026-12-27, three lines over instaparse, 19 files): names-in was asked of each of the 216 forms an eval may be
+   handed, its file's ns form read again and its tokens looked up again each time, 25.3 s"
+  [ix texts]
+  (assoc ix :tokens (reduce (fn [m x] (reduce (fn [m t] (if (contains? m t) m (assoc m t (token-says ix t)))) m (:toks x))) {} texts)))
+
+(defn- says-of [ix t] (let [e (get (:tokens ix) t :none)] (if (= e :none) (token-says ix t) e)))
+
+(defn names-in
+  "the definitions''')
+cut('  ([ix text] (names-in ix "" text))',';; ── THE FACTS:','''  ([ix text]
+   (let [x (said text) nm @(:naming ix) says (keep (fn [t] (says-of ix t)) (:toks x)) nsf (some (fn [f] (when (ns-form? (:text f)) (:text f))) (:forms x))]
+     (among nm (into (text-spaces (:spaces nm) (or nsf (:text x)) (:text x)) (mapcat :spaces says)) (set (mapcat :shorts says)))))
+  ([ix head text] (names-in-parts ix [[head text]])))
+
+(defn names-in-parts
+  "names-in of parts ([[head text] ...]), each name once: what a head says of its file's parts is asked once"
+  [ix parts]
+  (let [nm @(:naming ix) nss (:spaces nm)
+        by (reduce (fn [m [h t]] (assoc m h (conj (get m h []) (said t)))) {} parts)]
+    (vec (distinct (mapcat (fn [h]
+                             (let [base (spaces-of nss h)
+                                   each (map (fn [x] (let [says (keep (fn [t] (says-of ix t)) (:toks x))]
+                                                       [(set (mapcat :shorts says))
+                                                        (set (remove base (concat (mapcat :spaces says) (filter (:all nss) (mapcat (fn [f] (rd/top-level-requires (:text f))) (:forms x))))))]))
+                                             (get by h))]
+                               (concat (among nm base (reduce into #{} (map first each)))
+                                       (mapcat (fn [[shorts more]] (when (seq more) (among nm more shorts))) each))))
+                           (distinct (map first parts)))))))
+
+''')
+rep('(declare name-tables)','(declare name-tables names-in-parts ns-form?)')
+rep('  (let [ts (tokens text) dashed (fn [n] (str/replace n "_" "-"))]\n','') if '  (let [ts (tokens text) dashed' in s else None
+# look-ups-listed
+rep('''  (let [plain (fn [t] (map bare (tokens (str/replace (str/replace t said-look-up " ") given-eval " "))))
+        none-of (fn [ts words] (not-any? (fn [t] (some words (plain t))) ts))
+        still? (fn [f] (or (ns-form? f) (re-find #"^\\(\\s*comment\\s" f)))
+        entry (fn [head f] {:head head :text f :name (when (re-find #"^\\(\\s*def" f) (ses/def-head f)) :says (set (map bare (tokens f)))})
+        run (mapcat (fn [m] (map (fn [f] (entry nil f)) (remove still? (ses/split-forms m)))) macros)
+        evals (filter (fn [e] (re-find given-eval (:text e))) run)]
+    (when (and (none-of (map :text run) records/look-ups) (every? :name evals))
+      (if (empty? evals)
+        {:names (vec (distinct (mapcat (fn [m] (map second (re-seq said-look-up m))) macros))) :runs []}
+''','''  (let [plain (fn [t] (map bare (tokens (str/replace (str/replace t said-look-up " ") given-eval " "))))
+        ;; a form none of whose names is one of words is not read again without its look-ups
+        none-of (fn [es words] (not-any? (fn [e] (and (some words (:says e)) (some words (plain (:text e))))) es))
+        looked (fn [es] (mapcat (fn [e] (when (some #{"resolve" "requiring-resolve" "find-var"} (:says e)) (map second (re-seq said-look-up (:text e))))) es))
+        still? (fn [f] (or (ns-form? (:text f)) (re-find #"^\\(\\s*comment\\s" (:text f))))
+        entry (fn [head f] {:head head :text (:text f) :form f :name (when (re-find #"^\\(\\s*def" (:text f)) (ses/def-head (:text f))) :says (mapv bare (:toks f))})
+        entries (fn [head t] (mapv (fn [f] (entry head f)) (remove still? (:forms (said t)))))
+        run (vec (mapcat (fn [m] (entries nil m)) macros))
+        evals (filterv (fn [e] (and (some #{"eval"} (:says e)) (re-find given-eval (:text e)))) run)]
+    (when (and (none-of run records/look-ups) (every? :name evals))
+      (if (empty? evals)
+        {:names (vec (distinct (looked run))) :runs []}
+''')
+rep('''              all (mapcat (fn [[head t]] (map (fn [f] (entry head f)) (remove still? (ses/split-forms t)))) texts)
+''','''              all (vec (mapcat (fn [[head t]] (entries head t)) texts))
+''')
+rep('''          (when (none-of (map :text asked) (into''','''          (when (none-of asked (into''')
+rep('''            {:names (vec (distinct (mapcat (fn [t] (map second (re-seq said-look-up t))) (concat macros (map :text asked)))))
+             :runs (vec (map (fn [e] [(:head e) (:text e)]) asked))}''','''            {:names (vec (distinct (looked (concat run asked))))
+             :runs (mapv (fn [e] [(:head e) (some-forms [(:form e)])]) asked)}''')
+rep('''   meant then): {:names, those looked up :runs [[head text] ...], what an eval of theirs may run}. macros: their macro-texts; texts:
+   [head, a file's ns form, and its text], the whole files.''','''   meant then): {:names, those looked up :runs [[head text (said)] ...], what an eval of theirs may run}. macros: their macro-texts; texts:
+   [head, a file's ns form, and its text (or said)], the whole files.''')
+# macro-text
+rep('''   none), else its macros, its statements and its values, and the functions of the file these name, to any depth"
+  [text own]
+  (when (or (str/includes? text "defmacro") (some (fn [d] (flag? d "m")) own))
+    (let [forms (ses/split-forms text)
+          fns (into {} (keep (fn [f] (when (re-find #"^\\(\\s*defn-?\\s" f) (when-let [n (ses/def-head f)] [n f]))) forms))
+          still? (fn [f] (or (re-find #"^\\(\\s*(ns|comment|declare|defn-?)\\s" f) (not (str/starts-with? f "("))))]
+''','''   none), else its macros, its statements and its values, and the functions of the file these name, to any depth (said)"
+  [text own]
+  (when (or (str/includes? (if (map? text) (:text text) text) "defmacro") (some (fn [d] (flag? d "m")) own))
+    (let [forms (:forms (said text))
+          fns (into {} (keep (fn [f] (when (re-find #"^\\(\\s*defn-?\\s" (:text f)) (when-let [n (ses/def-head (:text f))] [n f]))) forms))
+          still? (fn [f] (or (re-find #"^\\(\\s*(ns|comment|declare|defn-?)\\s" (:text f)) (not (str/starts-with? (:text f) "("))))]
+''')
+rep('''          (str/join "\\n" out)
+          (let [f (peek work) more (remove seen (filter (fn [t] (contains? fns t)) (tokens f)))]''','''          (some-forms out)
+          (let [f (peek work) more (remove seen (filter (fn [t] (contains? fns t)) (:toks f)))]''')
+open(P,'w',encoding='latin1').write(s)
+R='/tmp/claude-0/s/034846819771/scratchpad/la/s3/all/f9/src/vs/main/run.vs'
+s=open(R,encoding='latin1').read()
+rep('''        used (when ix (mapcat (fn [f] (plan/names-in ix (text-of (:logical f)))) loaded))
+''','''        ;; each loaded file is read once, and each of its words asked once what it may name
+        reads (into {} (when ix (map (fn [f] [(:logical f) (plan/said (text-of (:logical f)))]) loaded)))
+        ix (when ix (plan/knowing ix (vals reads)))
+        used (when ix (mapcat (fn [f] (plan/names-in ix (get reads (:logical f)))) loaded))
+''')
+rep("(plan/macro-text (text-of l) (filter","(plan/macro-text (get reads l) (filter")
+rep("[(:nsf f) (text-of (:logical f))]) loaded))]","[(:nsf f) (get reads (:logical f))]) loaded))]")
+rep("(into (mapcat (fn [[nsf t]] (plan/names-in ix nsf t)) runs))","(into (plan/names-in-parts ix (concat runs (:runs said))))")
+rep("(into (:names said))\n                                (into (mapcat (fn [[nsf t]] (plan/names-in ix nsf t)) (:runs said))))","(into (:names said)))")
+open(R,'w',encoding='latin1').write(s)

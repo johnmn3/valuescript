@@ -1,0 +1,9 @@
+# cc.sh cold <from> <n> | cc.sh hot <dir> | cc.sh link <dir>
+A=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot; W=/dev/shm/g2x/ses; cd $W; FL="-fPIC -ffunction-sections -fdata-sections -fvisibility=hidden -DVS_GUARD -w -I$A -c"
+s=$(date +%s%N)
+case $1 in
+cold) mkdir -p co; ls c/*.c | sort | sed -n "$(($2+1)),$(($2+$3))p" | xargs -P4 -I{} sh -c 'o=co/$(basename {} .c).o; [ -s $o ] || gcc -O0 '"$FL"' {} -o $o || echo RED {}';;
+hot) ls $2/*.c | xargs -P4 -I{} sh -c 'o={}; o=${o%.c}.o; gcc ${OPT:--O2} '"$FL $XF"' {} -o $o || echo RED {}';;
+link) ls $PWD/$2/h*.o > $2.rsp; ls $PWD/co/*.o >> $2.rsp; gcc -shared -Wl,--gc-sections -Wl,-z,muldefs -o $2.so @$2.rsp -lm || echo RED link; ls -la $2.so;;
+esac
+echo "$* $((($(date +%s%N)-s)/1000000)) ms; $(/home/user/k6logs/ram)"

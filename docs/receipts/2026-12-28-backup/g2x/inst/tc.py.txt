@@ -1,0 +1,26 @@
+import sys; from ph import *
+import re,pickle,os
+a,b=float(sys.argv[3]),float(sys.argv[4]); lab=sys.argv[5] if len(sys.argv)>5 else None
+G=pickle.load(open(lab,'rb')) if lab else {}
+def base(x): return x.split('.part.')[0].split('~')[0].lstrip('\x01')
+def kern(x):
+    m=re.match(r'U_(\d+)',x); return int(m.group(1)) if m else None
+nm=lambda x:(G.get(kern(x),x) if kern(x) is not None else x)
+top=collections.Counter(); op=collections.Counter(); core=collections.Counter(); lz=collections.Counter(); n=tn=0; clo=collections.Counter()
+for t,s0 in zip(T,N):
+    if not a<=t<b: continue
+    s=[base(x) for x in s0]
+    if 'vs.toolchain.records/write' not in s: continue
+    n+=1; k=[kern(x) for x in s0]
+    lazy='vs.core/lazy-force' in s or 'vs.core/lazy-run' in s
+    tl=[j for j,z in enumerate(k) if z is not None and 1031<=z<=1204]
+    lz[(lazy,bool(tl))]+=1
+    if not tl: continue
+    tn+=1; j=tl[-1]; op[nm(s[j])]+=1
+    r=[y for y in s[j+1:]]
+    top[nm(s[j])+' <- '+nm(r[0])]+=1
+    c=next((y for y in r if y.startswith(('vs.core/','cohost.core/','vacohost.core/','vs.toolchain','vs.main','clo-')) or 'prog:' in y),'?'); core[c]+=1
+print(n,'samples',tn,'tally'); print('lazy-seq being forced / tally',{str(k):'%.1f'%(100*v/n) for k,v in lz.items()})
+for t,c in (('OUTERMOST TALLY OP',op),('OP <- CALLER',top),('NEAREST NAMED CALLER',core)):
+    print(t)
+    for y,v in c.most_common(28): print('  %5.1f %s'%(100*v/n,y))

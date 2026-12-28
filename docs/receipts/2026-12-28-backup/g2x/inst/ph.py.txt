@@ -1,0 +1,23 @@
+import pickle,sys,collections
+T,N=pickle.load(open('/dev/shm/g2x/inst/'+sys.argv[1],'rb')); W=[(0,67810),(170216,194274)]; MIN=float(sys.argv[2]) if len(sys.argv)>2 else .15
+def keys(s):
+    k=[]
+    for x in reversed(s):
+        x=x.split('.part.')[0].split('~')[0]
+        if x.startswith(('vs.main','vs.toolchain')) and (not k or k[-1]!=x): k.append(x)
+    return k
+K=[keys(s) for s in N]
+def ph(k):
+    if 'vs.main.run/run-incremental' in k: k=k[k.index('vs.main.run/run-incremental')+1:]
+    return k[0] if k else '-'
+if __name__=='__main__':
+  for a,b in W:
+    out=[];prev=None
+    for t,k in zip(T,K):
+        if not a<=t<b: continue
+        x=ph(k)
+        if x!=prev: out.append([x,t,t,0]); prev=x
+        out[-1][2]=t; out[-1][3]+=1
+    print('--- %d..%d ms: %d samples'%(a,b,sum(o[3] for o in out)))
+    for x,s,e,n in out:
+        if n*.005>=MIN: print('%7d %7d ms %6d samples %s'%(s,e,n,x))

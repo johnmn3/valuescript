@@ -1,0 +1,4 @@
+(def src (slurp "/tmp/claude-0/s/034846819771/scratchpad/g2x/d2/scan.clj")) (def i (.indexOf ^String src "(defn tm "))
+(load-string (subs src 0 i))
+(doseq [[k [p t]] (map-indexed vector SL)] (spit (str "/dev/shm/g2x/me/sc/surf/" k) t :encoding "ISO-8859-1"))
+(println (count SL))

@@ -1,0 +1,5 @@
+# drive9.sh <pid>: after that run ends, the 26 comparisons at PRIO=0, one start at a time, stopping at a pair that differs
+N=/tmp/claude-0/s/034846819771/scratchpad/num; b=$(date +%s); while kill -0 $1 2>/dev/null; do sleep 10; done
+left() { for n in $(cat $N/S/order.n); do [ -e $N/S/done/$n ] || echo $n; done | wc -l; }
+while [ $(($(date +%s)-b)) -lt 6400 ] && [ $(left) -gt 0 ]; do l=$(left); PRIO=0 SINCE=0 /home/user/k6logs/share bash $N/S/hold4.sh; echo "$(date +%T) left $(left)"; python3 -I $N/S/pairs.py > $N/S/pairs.out || { echo "a pair differs: stopped"; break; }; [ $(left) = $l ] && { z=$((z+1)); [ $z -gt 1 ] && { echo "two starts did nothing: stopped"; break; }; }; done
+cat $N/S/pairs.out

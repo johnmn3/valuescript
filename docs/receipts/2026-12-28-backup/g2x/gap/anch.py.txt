@@ -1,0 +1,3 @@
+import pickle
+G=pickle.load(open('G.pkl','rb'))
+print([(i,G[i]) for i in sorted(G) if 1008<=i<=1205 and ':?' not in G[i]][:60])

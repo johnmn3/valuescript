@@ -1,0 +1,7 @@
+(ns m (:require [lib :as l]))
+(println "a" (try (resolve 'lib/own) (catch Throwable e (str (class e) (ex-message e)))))
+(println "b" (some? (resolve 'lib/nope)))
+(println "c" (try (resolve 'lib/val1) (catch Throwable e (str (class e) (ex-message e)))))
+(println "d" (var? #'l/own))
+(println "e" (try ((resolve 'lib/own) 4) (catch Throwable e (str (class e) (ex-message e)))))
+(println "f" (find-ns 'lib) (keys (ns-publics 'lib)))

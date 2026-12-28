@@ -1,0 +1,12 @@
+import sys,collections,glob,re
+f,B_,A_,Z_=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])
+sys.argv=['x',f,'1']
+exec(open('/home/user/k6logs/prof/rep.py').read().split("c=collections.Counter()")[0])
+n=len(pcs); B=B_
+for i in range(A_,min(n,Z_),B):
+    c=collections.Counter()
+    for s in pcs[i:i+B]:
+        for x in dict.fromkeys(name(y) for y in s):
+            m=re.match(r'F_(vs\.main\.[^/]+/.*|vs\.toolchain\.[^/]+/.*|vs\.cli.*)',x)
+            if m: c[m.group(1)]+=1
+    print(i//200,'s:', '; '.join('%s %d%%'%(k[:60],100*v//B) for k,v in c.most_common(8)))

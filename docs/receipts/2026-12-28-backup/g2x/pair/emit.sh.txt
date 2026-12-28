@@ -1,0 +1,6 @@
+# emit.sh <module>: a kernel port of the patched copy (or OLD=1 of the unpatched) emitted, assembled, validated
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 3000 ] || { echo "short $r"; exit 9; }
+source /home/user/k6logs/env; cd /dev/shm/g2x/byt; m=$1; t=${OLD:+.base}; o=$m${OLD:+-old}; mkdir -p k; cp /dev/shm/g2x/pair$t/src/vs/kernel/wasm/$m.vs k/$o.vs
+[ $m = program_runtime ] && sed -i 's/(wasm\/defn- lf_name \[/(wasm\/defn lf_name {:export "t-lfname"} [/; s/(wasm\/defn- lf_cid {:return :i64}/(wasm\/defn lf_cid {:return :i64 :export "t-lfcid"}/; s/(wasm\/defn- il_late \[/(wasm\/defn il_late {:export "t-illate"} [/; s/(wasm\/defn uzp1 \[x\] (uzp x))/&\n     (wasm\/defn t_box {:export "t-box"} [v] (cbox_i32 v))/' k/$o.vs
+export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4; s=$(date +%s%N); timeout 900 bash toolchain/dsl-emit wat-port.wasm k/$o.vs $o.wat w-pr 2>&1 | tail -3
+wat2wasm --enable-threads --enable-exceptions $o.wat -o $o.wasm; a=$?; wasm-validate --enable-threads --enable-exceptions $o.wasm; echo "$o: emitted in $(( ($(date +%s%N)-s)/1000000 )) ms, assembled rc $a, valid rc $?"; rm -f $o.wat

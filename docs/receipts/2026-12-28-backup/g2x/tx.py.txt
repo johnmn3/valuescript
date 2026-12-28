@@ -1,0 +1,19 @@
+import json,sys
+F=sys.argv[1]; k=int(sys.argv[2]); lim=int(sys.argv[3]) if len(sys.argv)>3 else 1500
+R=[]
+with open(F,'rb') as f:
+    f.seek(0,2); n=f.tell(); f.seek(max(0,n-k*1024)); f.readline()
+    for l in f:
+        try: d=json.loads(l)
+        except Exception: continue
+        m=d.get('message') or {}
+        c=m.get('content')
+        if isinstance(c,str): R.append((d.get('timestamp','')[11:19],m.get('role'),c)); continue
+        for b in c or []:
+            t=b.get('type')
+            if t=='text': R.append((d['timestamp'][11:19],m['role'],b['text']))
+            elif t=='tool_use': R.append((d['timestamp'][11:19],'CALL',b['name']+' '+(b['input'].get('command') or json.dumps(b['input']))))
+            elif t=='tool_result':
+                x=b.get('content'); x=x if isinstance(x,str) else ' '.join(y.get('text','') for y in x or [])
+                R.append((d['timestamp'][11:19],'RES',x))
+for t,r,x in R: print(f'[{t} {r}] {x[:lim]}')

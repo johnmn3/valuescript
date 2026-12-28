@@ -1,0 +1,39 @@
+# functions that open one scope, have no loop, and whose calls are each a tail call into the close, or in a list that leaves nothing behind
+import sys,collections
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/off/wd.py').read())
+ID={v:k for k,v in CN.items() if v.startswith('program/')}
+SO=ID['program/leg:r.so']; SC=ID['program/leg:r.sc']; print('so',SO,'sc',SC)
+def cls(ix):
+    R=body(ix); so=[i for i,r in enumerate(R) if r==(0x10,SO)]
+    if not so: return None
+    if len(so)>1 or any(r[0]==3 for r in R): return ('loop',)
+    # forward flow: call -> only local moves / end / br / else-skip until SC
+    non=[]; tail=0
+    # match blocks
+    st=[];end={};els={}
+    for i,r in enumerate(R):
+        if r[0] in(2,3,4,6): st.append(i)
+        elif r[0]==5: els[i]=st[-1]
+        elif r[0]==0xb and st: end[st.pop()]=i
+    opens=[None]*len(R); s=[]
+    for i,r in enumerate(R):
+        opens[i]=list(s)
+        if r[0] in(2,4,6,3): s.append(i)
+        elif r[0]==0xb and s: s.pop()
+    for i,r in enumerate(R):
+        if r[0]in(0x10,0x11) and r!=(0x10,SO) and r!=(0x10,SC):
+            j=i+1; ok=False; g=0
+            while j<len(R) and g<60:
+                g+=1; o=R[j]
+                if o==(0x10,SC): ok=True; break
+                if o[0] in(0xb,0x20,0x21,0x22,0x0f): j+=1
+                elif o[0]==5: j=end[els[j]]+1
+                elif o[0]==0x0c:
+                    if o[1]>=len(opens[j]): break
+                    j=end[opens[j][-1-o[1]]]+1
+                else: break
+            if ok: tail+=1
+            else: non.append(CN.get(r[1],str(r[1])) if len(r)>1 else 'indirect')
+    return ('body',tail,non)
+if __name__=='__main__' and len(sys.argv)>1:
+    for a in sys.argv[1:]: print(a,CN.get(int(a)),cls(int(a)))

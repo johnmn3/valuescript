@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/g2x; for i in 1 2 3; do bash jvma/v.sh $PWD/ses/rx rx.vs $PWD/ses/rx/s$i.out; md5sum ses/rx/s$i.out | cut -c1-12; head -c 200 ses/rx/s$i.out; echo; done

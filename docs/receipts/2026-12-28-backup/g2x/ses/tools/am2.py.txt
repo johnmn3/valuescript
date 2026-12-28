@@ -1,0 +1,15 @@
+import pickle,re,collections
+F,D,pre=pickle.load(open('am.pkl','rb')); T,N=pickle.load(open('/dev/shm/rx/rep/s1.pkl','rb'))
+print(N[0][:4])
+leaf=collections.Counter(); any_=collections.Counter()
+for s in N:
+    if s: leaf[s[0].split('@')[0]]+=1
+    for x in set(s): any_[x.split('@')[0]]+=1
+A=[x for x in any_ if x in F]; L=[x for x in leaf if x in F]
+print('seen',len(A),'of',len(any_),'leaf',len(L),'leaf samples in image',sum(leaf[x] for x in L)/len(N)); print([ (x,leaf[x]) for x in leaf.most_common(4000) and sorted(leaf,key=lambda k:-leaf[k]) if x not in F][:12])
+sz={k:sum(map(len,v[3])) for k,v in F.items()}
+print('C bytes of seen',sum(sz[x] for x in A)//1000000,'MB; of all',sum(sz.values())//1000000)
+b=collections.Counter()
+for x in L: b[min(sz[x]//400,30)]+=leaf[x]
+print(sorted(b.items()))
+pickle.dump((A,leaf),open('hot.pkl','wb'))

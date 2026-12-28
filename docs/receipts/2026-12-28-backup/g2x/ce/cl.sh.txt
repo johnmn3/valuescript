@@ -1,0 +1,12 @@
+# ce.sh <name>: the closure program (/dev/shm/g2x/ce) in a cache of its own over the launch agent's copy (read only): first launch, an edit
+# of ce/use.clj, launch, the edit taken back, launch. FRONT, IMG, CORE, EMB override. Each launch: rc, seconds, answer, how it ran
+set -u; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; W=/dev/shm/g2x/ce-$1; [ -e $W ] && { echo "$W is there"; exit 2; }
+mkdir -p $W/{u,w,t} && cp -r /dev/shm/g2x/cl $W/p; export N W FRONT=${FRONT:-$N/front/front5.wasm} IMG=${IMG:-$N/all/img/byform4.wasm} CORE=${CORE:-$N/all/nb/core3.wasm}
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/g2x/ce-low:/dev/shm/rc-lib/u:/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+export VS_AOT_DIR=$N/w9/T/src/engine/aot VS_AOT=$N/w9/T/src/engine/aot/out/vs-aot VS_EMBED=${EMB:-$N/w9/T/src/engine/aot/out/vs-embed-native} VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+export VS_FRONT=$FRONT VS_CLI_SESSION_IMAGE=$IMG VS_RUN_CORE=$CORE PATH=$N/ov/bin:$PATH TMPDIR=$W/t VS_CLJ_ROOTS=$W/p/l:/home/user/um-deps/roots/clout-2.2.1:/home/user/um-deps/roots/instaparse-1.4.8:/home/user/um-deps/roots/clojure-1.12.5; cd $W/p
+go() { s=$(date +%s.%N); timeout ${LIM:-200} vs run m.vs > $W/$1.out 2> $W/$1.err; r=$?; echo "$1: rc $r $(echo "$(date +%s.%N)-$s" | bc | cut -c1-6) s: $(head -c 300 $W/$1.out)"
+  d=$(ls -d /root/.cache/vs/run-records/*/*g2x%ce-*m.vs); echo "   in the tree: $(ls $d | grep -v digests | tr "\n" " ")"; head -c 300 $d/harvest.refused 2>/dev/null | grep "^E\|^una\|^threw"; grep -v "^vs-embed-native: record\|^W " $W/$1.err | head -c ${ERR:-900}; }
+go first; for c in $(ls -d /root/.cache/vs/run-records/*/*g2x%ce-*m.vs)/records/_/clo-*; do echo "   $(basename $c) $(sed -n 3p $c/record)"; done
+sed -i "s/:first/:edited/" l/ce/use.clj; go edited; true'

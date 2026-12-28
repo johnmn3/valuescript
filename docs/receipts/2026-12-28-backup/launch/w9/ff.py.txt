@@ -1,0 +1,15 @@
+# functions of a form ahead of its statements, as records.vs fns-first; form number of a function = 5th field unknown -> take from session dump rows order: r[i].form
+import sys; sys.path.insert(0,'/home/user/valuescript/toolchain'); sys.dont_write_bytecode=True
+import records as R
+S,nb,L=sys.argv[1:4]; r=R.parse_prec(open(S+'/p.rec','rb').read())[0][int(nb):]
+form={}
+for x in r:
+    if x['kind'] not in (0,2) and x['name']: form.setdefault(x['name'],[]).append(x['form'])
+ls=open(L).read().splitlines(); st=[(i,int(l.split(' ')[3])) for i,l in enumerate(ls) if l.split(' ')[2] in '02']
+out=list(ls); moved=0
+for l in ls:
+    f=l.split(' ');n=f[5]
+    if f[2] in '02' or n.startswith('clo-') or len(form.get(n,[]))!=1: continue
+    fm=form[n][0]; b=[i for i,k in st if k==fm]
+    if b and ls.index(l)>b[0]: out.remove(l); out.insert(out.index(ls[b[0]]),l); moved+=1; print(n)
+open(L,'w').write('\n'.join(out)+'\n'); print('moved',moved)

@@ -1,0 +1,5 @@
+(ns rt.node
+  (:gen-class))
+(defprotocol INode (render [this m]))
+(deftype TextNode [text] INode (render [_ m] (str text)) Object (toString [_] (str "text " text)))
+(defrecord RecNode [a] INode (render [_ m] (str a (:k m))))

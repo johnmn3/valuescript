@@ -1,0 +1,22 @@
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf8').read()
+a='''         (wasm/when (wasm/= tk 1313230368)   ;; IRFn: its body (a set! there poisons a capture too)
+           (wasm/return (il_lfscan (wasm/i32-load (wasm/+ x 28)) acc)))
+'''
+b='''         (wasm/when (wasm/= tk 1313230368)   ;; IRFn: of its body only the boxes (a set! there poisons a capture too)
+           ;; a nested fn's own let bindings never: its slots are given out again to the lets the root makes after it.
+           ;; MEASURED (2026-12-27, vs.main.plan/reach): `(made (:names c))`, made bound after a fn whose let bound a
+           ;; small `class?` at the same slot, became class?'s body and answered a boolean
+           (wasm/set! b (il_lfscan (wasm/i32-load (wasm/+ x 28)) (vec_create)))
+           (wasm/set! n (kernel/vec_count b))
+           (wasm/block d3
+             (wasm/loop l3
+               (wasm/br-if d3 (wasm/>= (wasm/+ i 1) n))
+               (wasm/set! y (vnth b (wasm/+ i 1)))
+               (wasm/when (wasm/zero? (irnode_p y))
+                 (wasm/set! acc (vjl (vjl acc (vnth b i)) y)))
+               (wasm/set! i (wasm/+ i 2))
+               (wasm/br l3)))
+           (wasm/return acc))
+'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w',encoding='utf8').write(s); print('ok')

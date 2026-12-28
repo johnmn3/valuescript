@@ -1,0 +1,46 @@
+diff -ruN a/src/vs/toolchain/records.vs b/src/vs/toolchain/records.vs
+--- a/src/vs/toolchain/records.vs	2026-12-27 13:51:13.788547852 +0000
++++ b/src/vs/toolchain/records.vs	2026-12-27 13:51:33.699190218 +0000
+@@ -2688,17 +2688,21 @@
+ 
+ (defn- kept-records
+   "in a `--load` write, the names of src's records that stand though this write makes none of them: those of a form of the
+-   file as it is now (texts) that the session did not compile — it held the form's definition as installed, and answered a
+-   C row for that one name. have: every record's name -> [source span order of]. MEASURED before (2026-12-27): the deletion
+-   pass took the other units of such a form and its late bodies, a defmulti's dispatch function among them. A function's
+-   rest arm, whose record names no form, stands with the function. MEASURED before (2026-12-27, a function of two arities,
+-   another of its file edited): the arm's record went, and the launch ended in `Wrong number of args (2) passed to a fn`"
+-  [src us have spans texts zrows]
+-  (let [made (into (set (keep (fn [z] (form-holding spans (nth z 2) (nth z 3))) zrows))
+-                   (keep (fn [u] (let [m @u] (when (and (not (:held m)) (some? (:s m))) (form-holding spans (:s m) (:e m))))) us))
+-        still (set (keep-indexed (fn [j t] (when-not (contains? made j) (cat* "sha256:" (sha t)))) texts))
+-        kept (set (keep (fn [[nm [s span _ of]]] (when (and (= s src) (contains? still (or span of "-"))) nm)) have))]
+-    (into kept (filter (fn [n] (contains? have n)) (map va-name kept)))))
++   file as it is now (texts) that the session did not compile. have: every record's name -> [source span order of]. Where it
++   held the form's definition as installed it answered a C row for that one name (held: those records' names) and ran the
++   form's statement again, which has a Z row: the form's other records stand but for the statement's own
++   (`<ns>/__form<n>`), unless a definition of the form was compiled. MEASURED before (2026-12-27): the deletion pass took
++   the other units of such a form and its late bodies, a defmulti's dispatch function among them, and, the Z row read as a
++   compile, the private function ring.util.response/file-response captures and a function's rest arm: another function of
++   its file edited, the launch ended in `Wrong number of args (2) passed to a fn`"
++  [src us have spans texts zrows held]
++  (let [compiled (set (keep (fn [u] (let [m @u] (when (and (not (:held m)) (some? (:s m)) (< (:s m) (:e m))) (form-holding spans (:s m) (:e m))))) us))
++        made (into compiled (keep (fn [z] (form-holding spans (nth z 2) (nth z 3))) zrows))
++        digests (fn [without] (set (keep-indexed (fn [j t] (when-not (contains? without j) (cat* "sha256:" (sha t)))) texts)))
++        still (digests made)
++        ran (into #{} (comp (keep (fn [n] (let [[_ span _ of] (get have n)] (or span of)))) (filter (digests compiled))) held)
++        stands? (fn [nm d] (or (contains? still d) (and (contains? ran d) (< (find-bytes nm "/__form" 0) 0))))]
++    (into (set held) (keep (fn [[nm [s span _ of]]] (when (and (= s src) (stands? nm (or span of "-"))) nm))) have)))
+ 
+ (defn said-of
+   "a closure's record text, its file and the form it comes from those given"
+@@ -3211,7 +3215,8 @@
+               (let [fs (form-texts t) spans (mapv (fn [[f p]] [p (+ p (count f))]) fs) texts (mapv first fs)
+                     [lo hi] (get ranges (get reqof src) [0 0])
+                     zs (filterv (fn [z] (and (<= lo (first z)) (< (first z) hi))) zrows)   ;; the file's own
+-                    kept (kept-records src us home-of spans texts zs)
++                    kept (kept-records src us home-of spans texts zs
++                                       (keep (fn [u] (let [m @u] (when (:held m) (if (contains? home-of (:name m)) (:name m) (held-record root (:name m) t))))) us))
+                     used (atom (into kept (keep (fn [u] (:name @u)) us)))]
+                 (stmt-named! src us recs reqbytes zs used)
+                 (named-twice! us used)

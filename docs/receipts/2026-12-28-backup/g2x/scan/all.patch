@@ -1,0 +1,800 @@
+diff -ruN a/src/vs/main/build.vs b/src/vs/main/build.vs
+--- a/src/vs/main/build.vs	2026-12-27 14:17:32.215932093 +0000
++++ b/src/vs/main/build.vs	2026-12-27 14:21:39.947507823 +0000
+@@ -504,9 +504,7 @@
+    `(defmacro` (at its head, or after anything but a quote) finds the candidate, macro-live? reads it as the compile
+    reads it."
+   [ctx file]
+-  (let [re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
+-        has (fn [f] (let [t (c/read-source ctx f)]
+-                      (boolean (and t (some (fn [l] (re-find re l)) (lines-of t)) (macro-live? t (c/read-dialect ctx f))))))]
++  (let [has (fn [f] (boolean (and (rd/defmacro-line? (c/own-text ctx f)) (macro-live? (c/read-source ctx f) (c/read-dialect ctx f)))))]
+     (boolean (or (has file) (some has (c/lib-chain ctx file))))))
+ 
+ ;; THE OVERFLOW MODE IS A WORD OF THE COMPILE'S COMMAND LINE (type-system unit N; docs/type-system/UN-one-number-system.md
+@@ -545,7 +543,7 @@
+   [ctx libs]
+   (let [roots (vec (for [d (fs/colon-fields (env ctx "VS_CLJ_ROOTS")) :when (not= d "")] (fs/strip-one-slash d)))
+         names (when (seq roots)
+-                (distinct (mapcat (fn [l] (map second (re-seq #"\((?:clojure\.java\.io|io)/resource\s+\"([^\"\\]+)\"" (or (c/read-source ctx l) ""))))
++                (distinct (mapcat (fn [l] (map second (re-seq #"\((?:clojure\.java\.io|io)/resource\s+\"([^\"\\]+)\"" (or (c/own-text ctx l) ""))))
+                                   libs)))
+         found (keep (fn [n]
+                       (some (fn [r]
+@@ -613,7 +611,7 @@
+          libs (if (seq clibs) (into clibs (remove (fn [l] (some (fn [x] (= x l)) clibs)) libs)) libs)
+          repl? (repl-mode? ctx file)
+          ctest (str v "/src/vs/kernel/wasm/vs1_clojure_test.vs")
+-         names-test (boolean (some (fn [l] (str/includes? l "clojure.test")) (lines-of (c/read-source ctx file))))
++         names-test (boolean (str/includes? (or (c/own-text ctx file) "") "clojure.test"))
+          ;; THE REPL MODE's map of the program reads clojure.test's runtime too when the prelude composes it: `is`
+          ;; expands to bare report-pass! / report-fail!, which the REPL reads as user/<name> (stream 8, 2026-11-23)
+          [libs rstart] (if repl?
+@@ -1439,8 +1437,7 @@
+         (let [d (java-stream-dir ctx libs)]
+           (when (or (java-stream-ready? ctx d) (java-stream-mint! ctx d libs))
+             (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
+-                  re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
+-                  defm? (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))]
++                  defm? (some (fn [f] (rd/defmacro-line? (c/own-text ctx f))) (cons file rest))]
+               (when-not (or defm?
+                             (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))
+                 d))))))))
+@@ -1534,8 +1531,7 @@
+       (trace
+        (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
+         (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
+-              re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
+-              macro? (or (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))
++              macro? (or (some (fn [f] (rd/defmacro-line? (c/own-text ctx f))) (cons file rest))
+                          (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))]
+           (cond (not macro?) {:use d}
+                 (nonempty? (str d "/eve.vsrb")) {:use d :session true}
+diff -ruN a/src/vs/main/compose.vs b/src/vs/main/compose.vs
+--- a/src/vs/main/compose.vs	2026-12-27 14:17:32.216069253 +0000
++++ b/src/vs/main/compose.vs	2026-12-27 14:21:39.973943067 +0000
+@@ -82,20 +82,15 @@
+   (let [h (env ctx "HOME") x (env ctx "XDG_CACHE_HOME")]
+     (cond x (str x "/vs/scan-v2") (and h (not= h "")) (str h "/.cache/vs/scan-v2"))))
+ 
+-(defn disk-lines
+-  "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
+-   and version: bump it with any change to the scan) keyed by the file's path, stat signature and read-key — THE SCAN CACHE
+-   (vs.main.java's scans, alias-libs, default-libs, java-tables) for every scan of one file's text: a file is scanned again only when it changed. VS_JAVA_SCAN_CACHE=0
+-   turns it off. MEASURED before (2026-12-19, gdb samples of the front, THE INCREMENTAL RUN's second launch of a
+-   two-line program): ~40 s a launch before its session in these scans of the Java prelude's shims — the served
+-   stream's decision composes the program with the stream off, so every shim file was scanned again on every launch"
+-  [ctx kind file f]
++(defn- kept-lines
++  "disk-lines' answer under the scan's name `kind`, `key` what the scanned text depends on beside the file."
++  [ctx kind key file f]
+   (let [p (fs/absolute (:pwd ctx) file)
+         home (scan-home ctx)
+         sig (when (and home (not= "0" (env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
+         d (str home "/" kind)
+         cf (str d "/" (str/replace p "/" "%"))
+-        head (str kind " " sig (read-key ctx file))
++        head (str kind " " sig key)
+         t (when sig (fs/read-text cf))
+         i (if t (.indexOf t "\n") -1)]
+     (if (and (pos? i) (= (.slice t 0 i) head))
+@@ -107,6 +102,22 @@
+             (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
+         r))))
+ 
++(defn own-lines
++  "disk-lines for a scan `(f)` of the file's OWN text (own-text), which neither the core's surface nor the front has a part
++   in: another front or core reads what was kept."
++  [ctx kind file f]
++  (kept-lines ctx kind "" file f))
++
++(defn disk-lines
++  "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
++   and version: bump it with any change to the scan) keyed by the file's path, stat signature and read-key — THE SCAN CACHE
++   (vs.main.java's scans, alias-libs, default-libs, java-tables) for every scan of one file's text: a file is scanned again only when it changed. VS_JAVA_SCAN_CACHE=0
++   turns it off. MEASURED before (2026-12-19, gdb samples of the front, THE INCREMENTAL RUN's second launch of a
++   two-line program): ~40 s a launch before its session in these scans of the Java prelude's shims — the served
++   stream's decision composes the program with the stream off, so every shim file was scanned again on every launch"
++  [ctx kind file f]
++  (kept-lines ctx kind (read-key ctx file) file f))
++
+ (defn- path
+   "The path `p` as the WASI arms read it: absolute against the context's working directory."
+   [ctx p]
+@@ -115,7 +126,16 @@
+ (defn file? [ctx p] (fs/file? (path ctx p)))
+ (defn directory? [ctx p] (fs/directory? (path ctx p)))
+ 
+-(declare core-surface-text core-surface-key core-surface? lang-ns-src?)
++(declare core-surface-text core-surface-key core-surface? surface-requires lang-ns-src?)
++
++(defn own-text
++  "The bytes of the file at `p` as they lie on disk, or nil: what a scan of a source reads. read-source's text holds the
++   default core's refer clause besides, 518 names in every library's file, of which a scan's answer takes two constants
++   (surface-requires, surface-adds)."
++  [ctx p]
++  (let [f (path ctx p)
++        rd (fn [] (fs/read-text f))]
++    (if-let [sig (fs/stat-sig f)] (memo ctx [:own-text f sig] rd) (rd))))
+ 
+ (defn read-source
+   "The bytes of the file at `p`, or nil — a source on THE DEFAULT CORE's surface with cohost.core's functions referred
+@@ -125,7 +145,7 @@
+   ;; (2026-12-19 4:28 PM ET, usermanager's second launch, its link reused): each library file was opened 10 times and
+   ;; the served stream's `namespaces` 2,407 times in the 51 s the front took before the program ran
+   (let [f (path ctx p)
+-        rd (fn [] (when-let [t (fs/read-text f)] (core-surface-text ctx p t)))]
++        rd (fn [] (when-let [t (own-text ctx p)] (core-surface-text ctx p t)))]
+     (if-let [sig (fs/stat-sig f)] (memo ctx [:read-source f sig (core-surface? ctx p) (= f (:report-of ctx))] rd) (rd))))
+ 
+ (defn libs-dir
+@@ -336,8 +356,8 @@
+                 head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl (read-key ctx file)))
+                 kept (when head (requires-kept (fs/read-text kf) head))]
+             (or kept
+-                (let [src (or (read-source ctx file) "")
+-                      py (rd/requires src dl)
++                (let [src (or (own-text ctx file) "")
++                      py (surface-requires ctx file (fn [] (rd/requires src dl)))
+                       ;; the reporter first (core-surface-text requires it last, after the names): an error in a library's
+                       ;; own top-level form is reported too. MEASURED before (2026-12-26, `vs -M y.clj`, y requiring an x
+                       ;; whose last form divides by zero): "RUN-TRIP form 9583 throw #error {…}"
+@@ -346,7 +366,8 @@
+                            (rd/distinct-strings
+                             (concat py
+                                     (rd/top-level-requires src)
+-                                    (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src))
++                                    (when (and (str/includes? src "(:require-wit")
++                                               (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))
+                                       ["vs.wasm.cabi"])))]]
+                   (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                     (requires-keep! kf head ans))
+@@ -569,6 +590,41 @@
+                                     (core-surface-key (if (= (path ctx p) (:report-of ctx)) ctx (dissoc ctx :report-of))))
+         :else " own"))
+ 
++(defn- surface-of-text
++  "What core-surface-text writes into the text `t` of `p` -> {:span :names :lang :report}, or nil when it leaves `t` as it is."
++  [ctx p t]
++  (when-not (or (str/includes? t core-surface-marker) (not (core-surface? ctx p))
++                ;; a LANGUAGE namespace ({:vs/lang true}) keeps the language's core: `make-array`, `aget`, `byte` and the rest are
++                ;; the language's there (main's ruling, d2135ad42a3). MEASURED before (the 12-10 collation, a surface that ignored
++                ;; the marker): vs.toolchain.records' `pct` called cohost.core/make-array with one argument, RUN-TRIP form 6236
++                (lang-ns-src? t))
++    (let [{:keys [own only span]} (surface-of ctx p t)
++          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))]
++      {:span span :keep? keep?
++       :lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] [n ns])
++       ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
++       :report (= (path ctx p) (:report-of ctx))})))
++
++(defn- own-surface "surface-of-text of the file `p` as it lies on disk, once a context" [ctx p]
++  (let [f (path ctx p)]
++    (memo ctx [:own-surface f (fs/stat-sig f) (= f (:report-of ctx))] (fn [] (surface-of-text ctx p (or (own-text ctx p) ""))))))
++
++(defn surface-requires
++  "The requires of the text read-source answers for `p`: `(own)`, those of its own text (vs.main.read/requires), then what
++   the surface's clause requires. A text with no ns form is read as the clause's own (ns user …), nothing before it."
++  [ctx p own]
++  (if-let [s (own-surface ctx p)]
++    (rd/distinct-strings (concat (when (:span s) (own)) ["cohost.core"] (map second (:lang s)) (when (:report s) ["vs.cohost.report"])))
++    (own)))
++
++(defn surface-adds
++  "What the surface's clause adds to the file `p` for a scan of Java spellings -> {:ns? it is an (ns user …) form of its own,
++   :refers? it refers one of `words`}, nil for a file it leaves as it is."
++  [ctx p words]
++  (when-let [s (own-surface ctx p)]
++    (let [words (memo ctx [:surface-words words] (fn [] (filterv (set (core-surface-names ctx)) words)))]
++      {:ns? (nil? (:span s)) :refers? (boolean (some (:keep? s) words))})))
++
+ (defn core-surface-text
+   "The text `t` of the file `p` as THE DEFAULT CORE reads it: on the surface, `t` with cohost.core's publics referred
+    — but the names the source keeps for itself (vs.main.read/own-names: its :refer-clojure :exclude, its other refers,
+@@ -579,22 +635,15 @@
+    'Could not locate cohost/core__init.class': MEASURED K6, `vs -e`). No newline is added, so every line keeps its
+    number. A text that carries the clause already, or a source off the surface, is `t`."
+   [ctx p t]
+-  (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p))
+-          ;; a LANGUAGE namespace ({:vs/lang true}) keeps the language's core: `make-array`, `aget`, `byte` and the rest are
+-          ;; the language's there (main's ruling, d2135ad42a3). MEASURED before (the 12-10 collation, a surface that ignored
+-          ;; the marker): vs.toolchain.records' `pct` called cohost.core/make-array with one argument, RUN-TRIP form 6236
+-          (lang-ns-src? t))
+-    t
+-    (let [{:keys [own only span]} (surface-of ctx p t)
+-          keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))
+-          names (filter keep? (core-surface-names ctx))
+-          lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] (str " [" ns " :refer [" n "]]"))
+-          ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
+-          refer (str "[cohost.core :refer [" (str/join " " names) "]]" (str/join "" lang) (when (= (path ctx p) (:report-of ctx)) " [vs.cohost.report]"))]
++  (if-let [{:keys [span keep? lang report]} (surface-of-text ctx p t)]
++    (let [names (filter keep? (core-surface-names ctx))
++          refer (str "[cohost.core :refer [" (str/join " " names) "]]"
++                     (str/join "" (map (fn [[n ns]] (str " [" ns " :refer [" n "]]")) lang)) (when report " [vs.cohost.report]"))]
+       (if-let [[_ end] span]
+         (str (.slice t 0 (dec end)) " " core-surface-marker " (:require " refer ")" (.slice t (dec end) (.-length t)))
+         (let [i (if (str/starts-with? t "#!") (let [k (.indexOf t "\n")] (if (neg? k) (.-length t) (inc k))) 0)]
+-          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))))
++          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))
++    t))
+ 
+ (defn- root-dirs
+   "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."
+@@ -974,6 +1023,18 @@
+   (when-let [p (lib-path ctx ns)]
+     (conj (lib-chain ctx p) p)))
+ 
++(defn js-names-in
++  "Those of the names `nms` whose `js/<name>` the text `t` spells in its code. A text without `js/` spells none, so the word is
++   asked for before the code is read."
++  [nms t]
++  (if-not (str/includes? t "js/")
++    []
++    (let [ls (rd/code-lines t)]
++      (vec (filter (fn [nm]
++                     (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
++                       (some (fn [l] (re-find re l)) ls)))
++                   nms)))))
++
+ (defn alias-libs
+   "alias_libs, THE JS ALIASES: for each alias whose `js/<name>` the file or a Clojure-dialect library of its chain
+    spells in its code (code_text: not in a comment or a string), the library's chain, then the library."
+@@ -990,12 +1051,8 @@
+         (let [al (js-aliases ctx)
+               kind (str "jsalias-v1-" (hash (str/join " " (map first al))))
+               hit (set (mapcat (fn [f]
+-                                 (disk-lines ctx kind f
+-                                             (fn [] (let [ls (rd/code-lines (or (read-source ctx f) ""))]
+-                                                      (vec (keep (fn [[nm _]]
+-                                                                   (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
+-                                                                     (when (some (fn [l] (re-find re l)) ls) nm)))
+-                                                                 al))))))
++                                 (own-lines ctx kind f
++                                             (fn [] (js-names-in (map first al) (or (own-text ctx f) "")))))
+                                files))]
+           (vec (mapcat (fn [[nm q]] (when (contains? hit nm) (composes ctx (first (str/split q #"/"))))) al)))))))
+ 
+@@ -1003,6 +1060,16 @@
+   "THE DEFAULT MODULES (ruling D1, 2026-10-19): composed when a program spells a name of theirs."
+   ["vs.atom" "vs.region"])   ; the public names (John's layering, INSPECT-SIMULATOR-PLAN U1 L2/L3; were vs.eve-disk / vs.mmap)
+ 
++(defn modules-in
++  "The default modules of which the text `t` spells a qualified name in its code; `<module>/` is asked for first."
++  [t]
++  (let [nms (filter (fn [ns] (str/includes? t (str ns "/"))) default-modules)
++        ls (if (seq nms) (rd/code-lines t) [])]
++    (vec (filter (fn [ns]
++                   (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
++                     (some (fn [l] (re-find re l)) ls)))
++                 nms))))
++
+ (defn default-libs
+   "default_libs, THE DEFAULT MODULES: for each default module whose namespace the file or a Clojure-dialect library of
+    its chain spells by a qualified name in its code, the module's chain, then the module."
+@@ -1014,11 +1081,7 @@
+         []
+         ;; each file's answer kept on disk, as alias-libs keeps its own
+         (let [hit (set (mapcat (fn [f]
+-                                 (disk-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
+-                                             (fn [] (let [ls (rd/code-lines (or (read-source ctx f) ""))]
+-                                                      (vec (filter (fn [ns]
+-                                                                     (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
+-                                                                       (some (fn [l] (re-find re l)) ls)))
+-                                                                   default-modules))))))
++                                 (own-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
++                                             (fn [] (modules-in (or (own-text ctx f) "")))))
+                                files))]
+           (vec (mapcat (fn [ns] (when (contains? hit ns) (composes ctx ns))) default-modules)))))))
+diff -ruN a/src/vs/main/fs.vs b/src/vs/main/fs.vs
+--- a/src/vs/main/fs.vs	2026-12-27 14:17:32.216203445 +0000
++++ b/src/vs/main/fs.vs	2026-12-27 14:21:39.920456899 +0000
+@@ -148,16 +148,27 @@
+   [d]
+   (if (str/ends-with? d "/") (.slice d 0 (dec (.-length d))) d))
+ 
++(defn- plain-path?
++  "Is `p` an absolute path `normalize` answers as it is: no empty, `.` or `..` component, no slash at its end. Asked first,
++   since nearly every path is one and the front asks for the same roots' paths at every file it looks for."
++  [p]
++  (let [n (.-length p)]
++    (and (> n 1) (= 47 (.charCodeAt p 0))
++         (let [e (.charCodeAt p (dec n))] (not (or (= e 47) (= e 46))))
++         (neg? (.indexOf p "//")) (neg? (.indexOf p "/./")) (neg? (.indexOf p "/../")))))
++
+ (defn normalize
+   "An absolute path with `.` and empty components removed and each `..` folding the component before it (the root's
+    `..` is the root): bash's logical `cd`, and `realpath -m` where no symlink stands in the path."
+   [p]
++  (if (plain-path? p)
++    p
+   (let [parts (reduce (fn [acc part]
+                         (cond (or (= part "") (= part ".")) acc
+                               (= part "..") (if (seq acc) (pop acc) acc)
+                               :else (conj acc part)))
+                       [] (str/split p #"/"))]
+-    (str "/" (str/join "/" parts))))
++    (str "/" (str/join "/" parts)))))
+ 
+ (defn absolute
+   "`p` made absolute against the working directory `pwd`, normalized."
+diff -ruN a/src/vs/main/java.vs b/src/vs/main/java.vs
+--- a/src/vs/main/java.vs	2026-12-27 14:17:32.216260489 +0000
++++ b/src/vs/main/java.vs	2026-12-27 14:21:39.969931324 +0000
+@@ -260,6 +260,28 @@
+ (defn- end-of-line [st]
+   (if (:ins st) (update st :sbuf str "\n") (flush-tok st)))
+ 
++(def ^:private scan-words
++  "the tokens flush-tok and flush-rest name, one of which a plain token (plain-tok?) can be"
++  #{"memfn" "ns" "import" "quote" "catch" "thrown?" "thrown-with-msg?" "extend-type" "extend-protocol" "deftype" "defrecord" "reify"
++    "slurp" "spit" "instance?" "class" "type" "supers" "bases" "cast" "class?" "with-open" "line-seq"})
++
++(defn- plain-tok?
++  "Is the token s[i, j) one that flush-tok answers with nothing but the state's reset wherever `calm?` holds: it starts with a
++   lowercase letter, holds no capital, dot, slash or colon, and is no word the scan names."
++  [s i j]
++  (and (lower? (.charCodeAt s i))
++       (loop [k (inc i)]
++         (or (>= k j)
++             (let [c (.charCodeAt s k)]
++               (and (not (or (and (>= c 65) (<= c 90)) (= c 46) (= c 47) (= c 58))) (recur (inc k))))))
++       (or (> (- j i) 16) (not (contains? scan-words (.slice s i j))))))
++
++(defn- calm?
++  "Does the state wait for no token: no member form at this depth, no operand, body, import or field position open."
++  [st]
++  (let [d (:depth st)]
++    (and (not (:isrc st)) (not (:bh st)) (< (:imp st) 0) (= "" (:after st)) (not= d (:mh st)) (not= d (:fd st)) (not= d (:ep st))
++         (= "" (get (:mk st) d "")))))
+ (defn java-scan
+   "The Java spellings in the source `src`, one finding a line, in order — vs-wasm-leg java_scan's awk, kind for kind:
+    N (an ns form) · F <fqcn> (a class token outside strings) · Q <fqcn> (in a string or a quoted form) · S <C> <m|.|->
+@@ -267,8 +289,10 @@
+    · K <word> · I <fqcn> (an import spec) · R <ns> (a lowercase-dotted namespace of ns/name) · D <T> (a deftype /
+    defrecord name) · G <f> (one of its fields) · P <x> (instance?'s first operand) · O <slurp|spit|:append|:encoding|lit>
+    · B <m> (a method a deftype / defrecord / reify of the file defines). Lines are awk's records: a string's state
+-   carries across them, an escape and a character literal never do."
+-  [src]
++   carries across them, an escape and a character literal never do. `long?`: every token by flush-tok's long way, the
++   short one's check (test/vs/source_scans_test.vs)."
++  ([src] (java-scan src false))
++  ([src long?]
+   (let [n (.-length src)]
+     (loop [i 0
+            st {:ins false :depth 0 :imp -1 :tok "" :pre "" :head false :sbuf "" :qd -1 :after "" :fd -1 :fw -1
+@@ -295,21 +319,25 @@
+             (= c 59) (recur (newline-at src i n) (flush-tok st))
+             (= c 34) (let [st (assoc (flush-tok st) :isrc false :ins true :sbuf "")]
+                        (recur (inc i) (count-operand st (:depth st))))
+-            (or (= c 32) (= c 9) (= c 13) (= c 44)) (recur (inc i) (assoc (flush-tok st) :pre ""))
++            (or (= c 32) (= c 9) (= c 13) (= c 44))
++            (recur (inc i) (if (and (not long?) (= "" (:tok st)) (not (:head st)) (= "" (:pre st))) st (assoc (flush-tok st) :pre "")))
+             (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (open-bracket st (cond (= c 40) "(" (= c 91) "[" :else "{")))
+             (or (= c 41) (= c 93) (= c 125)) (recur (inc i) (close-bracket st))
+             (and (= "" (:tok st)) (contains? #{39 96 126 64 94} c)) (recur (inc i) (assoc st :pre (.slice src i (inc i))))
+             (and (= "" (:tok st)) (= c 35) (contains? #{40 34 123 95 39 63 35} nx))
+             (if (= nx 35) (recur (+ i 2) (assoc st :tok "##")) (recur (inc i) st))
+-            :else (let [j (max (inc i) (run-end src i n))] (recur j (update st :tok str (.slice src i j))))))))))
++            :else (let [j (max (inc i) (run-end src i n))]
++                    (if (and (not long?) (= "" (:tok st)) (plain-tok? src i j) (calm? st))
++                      (recur j (if (or (:head st) (not= "" (:pre st))) (assoc st :head false :pre "") st))
++                      (recur j (update st :tok str (.slice src i j))))))))))))
+ 
+ ;; ── cached reads ─────────────────────────────────────────────────────────────────────────────────────────────────────
+ 
+ (defn- text
+-  "The bytes of the file `p` (\"\" when it cannot be read), kept in the context's memo: the class trees are read once
++  "The own bytes of the file `p` (compose.vs own-text; \"\" when it cannot be read), kept in the context's memo: the class trees are read once
+    per context, as the bash's greps re-read them per call."
+   [ctx p]
+-  (c/memo ctx [:text p] (fn [] (or (c/read-source ctx p) ""))))
++  (c/memo ctx [:text p] (fn [] (or (c/own-text ctx p) ""))))
+ 
+ (defn- ident-char? [c] (or (alnum? c) (= c 95) (= c 36)))
+ 
+@@ -321,7 +349,7 @@
+   [ctx p]
+   (c/memo ctx [:quoted-idents p]
+           (fn []
+-           (set (c/disk-lines ctx "quoted-v1" p (fn []
++           (set (c/own-lines ctx "quoted-v1" p (fn []
+             (let [t (text ctx p) n (.-length t)]
+               (loop [i 0 out #{}]
+                 (cond (>= i n) out
+@@ -399,7 +427,7 @@
+    of a two-line program): 2 of 14 samples were this scan's block-lines over analyzer_scope.vs, on every launch"
+   [ctx]
+   (let [p (str (:vsroot ctx) "/src/vs/analyzer_scope.vs")
+-        ls (c/disk-lines ctx "jtables-v1" p
++        ls (c/own-lines ctx "jtables-v1" p
+                          (fn [] (let [{:keys [lang served arms bare]} (java-tables-scan ctx)]
+                                   (vec (concat (map (fn [[k v]] (str "L\t" k "\t" v)) lang) (map (fn [m] (str "S\t" m)) served)
+                                                (map (fn [m] (str "A\t" m)) arms) (map (fn [[k v]] (str "B\t" k "\t" v)) bare))))))
+@@ -462,7 +490,7 @@
+ ;; scanned again only when it changed. Bump scan-version with any change to java-scan. VS_JAVA_SCAN_CACHE=0 turns it off.
+ ;; MEASURED before (2026-12-19, gdb samples of the front composing usermanager, 284 s before the compile's session
+ ;; started): vs.main.java/java-scan in 21 of 60 samples, every Java class file scanned again on every compile
+-(def ^:private scan-version "java-scan-v1")
++(def ^:private scan-version "java-scan-v2")
+ 
+ (defn- jfile
+   "the file `rel` under the Java root, else under a VS_JAVA_ROOTS folder, or nil"
+@@ -470,25 +498,35 @@
+   (some (fn [r] (let [p (str r "/" rel)] (when (c/file? ctx p) p)))
+         (cons (jsrc ctx) (remove (fn [d] (= d "")) (fs/colon-fields (or (c/env ctx "VS_JAVA_ROOTS") ""))))))
+ 
+-(defn scan-lines
+-  "java-scan's findings of `file`, from THE SCAN CACHE when the file is unchanged."
++(defn- own-scan
++  "java-scan's findings of `file`'s own text, from THE SCAN CACHE when the file is unchanged."
+   [ctx file]
+   (let [p (fs/absolute (:pwd ctx) file)
+         d (c/scan-home ctx)
+         sig (when (and d (not= "0" (c/env ctx "VS_JAVA_SCAN_CACHE"))) (fs/stat-sig p))
+         cf (str d "/" (str/replace p "/" "%"))
+-        head (str scan-version " " sig (c/read-key ctx file))
++        head (str scan-version " " sig)
+         t (when sig (fs/read-text cf))
+         i (if t (.indexOf t "\n") -1)]
+     (if (and (pos? i) (= (.slice t 0 i) head))
+       (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
+-      (let [r (vec (java-scan (or (c/read-source ctx file) "")))]
++      (let [r (vec (java-scan (or (c/own-text ctx file) "")))]
+         (when sig
+           (fs/mkdirs d)
+           (let [tmp (str cf ".tmp")]
+             (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
+         r))))
+ 
++(defn scan-lines
++  "java-scan's findings of `file` as the compile reads it: those of its own text (own-scan), and those of the default
++   core's clause: `N` where the clause is an ns form of its own, `K` for the interop words it refers (java-roots asks only
++   whether there is one)."
++  [ctx file]
++  (let [r (own-scan ctx file)
++        {:keys [ns? refers?]} (c/surface-adds ctx file interop-words)
++        r (if ns? (into ["N"] r) r)]
++    (if refers? (conj r "K surface") r)))
++
+ (defn java-roots
+   "java_roots: what the Java spellings of the file load, in order — [\"NS\"] when it has an ns form; [\"F\" path] for
+    vs.interop, then for each class / namespace the text names [\"L\" class] and [\"F\" its file] when the file exists;
+@@ -651,7 +689,7 @@
+                        []
+                        (map (fn [m] [m f])
+                             (filter (fn [m] (contains? want m))
+-                                    (c/memo ctx [:regs-of f] (fn [] (c/disk-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) t))))))))))
++                                    (c/memo ctx [:regs-of f] (fn [] (c/own-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) t))))))))))
+                  files))))
+ 
+ (def ^:private make-re
+@@ -699,8 +737,13 @@
+               (recur (inc i) (-> st (update :d dec) (assoc :hd false))))
+             :else (let [j (max (inc i) (run-end src i n))] (recur j (update st :tok str (.slice src i j))))))))))
+ 
+-(defn made-classes "the classes a source text makes by a literal (make-re), in its order" [t]
+-  (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2))))
++(defn made-classes
++  "the classes a source text makes by a literal (make-re), in its order. make-re's words are asked for first: a library's file
++   rarely holds one"
++  [t]
++  (if (some (fn [w] (str/includes? t w)) ["new-object" "construct" "throwable" "throw!" ":vs-type"])
++    (vec (for [l (rd/source-lines t) m (re-seq make-re l)] (nth m 2)))
++    []))
+ 
+ (defn java-classes
+   "java_classes: the classes whose instances the files can make — every `new-object` / `construct` / `throwable` /
+@@ -712,9 +755,9 @@
+   ;; scanned the Java prelude's sources again, character by character — 30+ min of the front in registered-ctor-classes
+   ;; (gdb: compile-cache-key → compose → java-libs → java-classes) before any compile
+   (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
+-                             (fn [] (c/disk-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
++                             (fn [] (c/own-lines ctx "lits-v1" f (fn [] (made-classes (text ctx f)))))))
+         ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
+-                              (fn [] (c/disk-lines ctx "ctors-v1" f
++                              (fn [] (c/own-lines ctx "ctors-v1" f
+                                                  (fn [] (let [s (text ctx f)]
+                                                           ;; the scan answers only `(register-class! "C" …)` forms: a
+                                                           ;; source without the name has none
+@@ -756,7 +799,7 @@
+    and stat signature), so shim-trees reads a file of the Java root's other trees (edit/, repl/, veil/, … ~110 files,
+    none registering) once, not on every launch."
+   [ctx f]
+-  (= ["1"] (c/disk-lines ctx "regany-v1" f (fn [] [(if (neg? (.indexOf (text ctx f) "register-class!")) "0" "1")]))))
++  (= ["1"] (c/own-lines ctx "regany-v1" f (fn [] [(if (neg? (.indexOf (text ctx f) "register-class!")) "0" "1")]))))
+ 
+ (defn- shim-trees
+   "The trees under the Java root `root` that rule (4) reads for registering files: a directory, but vs/, holding a
+@@ -798,7 +841,7 @@
+         ;; kept per file: compose asks it of each candidate once per library (K6 run 15, 2026-12-16, gdb:
+         ;; java-libs -> ns-name-line -> source-lines, the line split byte by byte, per library)
+         carried-file? (fn [f] (let [n (c/memo ctx [:ns-name-line f]
+-                                                      (fn [] (first (c/disk-lines ctx "nsname-v1" f
++                                                      (fn [] (first (c/own-lines ctx "nsname-v1" f
+                                                                                 (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] [])))))))]
+                                 (and n (not= n "") (carried? n))))
+         add (fn [f]
+@@ -838,7 +881,7 @@
+                          (when (seq regf)
+                            ;; each file's registered classes kept per file, as its ns name (one scan per context)
+                            (let [fcls (into {} (map (fn [f] [f (c/memo ctx [:reg-classes f]
+-                                                                        (fn [] (c/disk-lines ctx "regcls-v1" f
++                                                                        (fn [] (c/own-lines ctx "regcls-v1" f
+                                                                                            (fn [] (vec (map (fn [m] (nth m 1))
+                                                                                                             (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f)))))))))])
+                                                     regf))
+@@ -883,7 +926,7 @@
+                                                   (sort (filter (fn [nm] (and (str/ends-with? nm ".vs") (not (str/starts-with? nm "."))))
+                                                                 (fs/list-names (fs/absolute (:pwd ctx) js)))))))
+             findings (map (fn [l] (let [i (.indexOf l " ")] (if (neg? i) [l ""] [(subs l 0 i) (subs l (inc i))])))
+-                          (rd/scan (map (fn [f] (text ctx f)) cf)))
++                          (rd/scan (map (fn [f] (or (c/read-source ctx f) "")) cf)))
+             registers? (fn [p x] (str/includes? (text ctx p) (str "(j/register-global! \"" x "\"")))
+             want (reduce
+                   (fn [want [k x]]
+diff -ruN a/src/vs/main/read.vs b/src/vs/main/read.vs
+--- a/src/vs/main/read.vs	2026-12-27 14:17:32.216398922 +0000
++++ b/src/vs/main/read.vs	2026-12-27 14:21:39.957933229 +0000
+@@ -372,13 +372,19 @@
+               (recur e (conj out (.slice m r e))))
+             (recur (inc q) out)))))))
+ 
++(defn quotes-requires?
++  "Can `src` hold a form top-level-requires reads: `(require` or `(use`, clojure.core/ before it or not. The words are asked
++   for first: they are found in the text as it lies, and most files hold none of them."
++  [src]
++  (boolean (some (fn [w] (str/includes? src w)) ["(require" "(use" "(clojure.core/require" "(clojure.core/use"])))
++
+ (defn top-level-requires
+   "The libraries the require and use forms of `src` quote, outside strings and comments — vs-wasm-leg
+    ns_requires_raw's scan: code_text's lines joined by spaces, every `(require …)` / `(use …)` (clojure.core/
+    qualified or not) with at most one level of parentheses inside, then every lib quoted in it, `'a.b`, `'[a.b …]`,
+    `(quote a.b)`, `(quote [a.b …])`."
+   [src]
+-  (let [s (str/join (map (fn [l] (str l " ")) (code-lines src)))
++  (let [s (if (quotes-requires? src) (str/join (map (fn [l] (str l " ")) (code-lines src))) "")
+         n (.-length s)]
+     (loop [i 0 out []]
+       (if (>= i n)
+@@ -389,8 +395,6 @@
+             (recur (inc i) out))
+           (recur (inc i) out))))))
+ 
+-;; ── vs-wasm-leg ns_form_src, first_form_is_ns ────────────────────────────────────────────────────────────────────────
+-
+ (defn source-lines
+   "The lines of `src` as awk reads its records: split at each newline, a last line with no newline kept, none after
+    a final newline."
+@@ -402,6 +406,26 @@
+         (let [j (line-end src i n)]
+           (recur (inc j) (conj out (.slice src i j))))))))
+ 
++(defn defmacro-line?
++  "Does a line of the text `t` spell `(defmacro`, at its head or after anything but a quote. The word is asked for first."
++  [t]
++  (boolean (and t (str/includes? t "(defmacro")
++                (some (fn [l] (re-find #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)" l)) (source-lines t)))))
++
++(defn form-ns-name
++  "the namespace an `(ns …)` form names, or nil"
++  [nsf]
++  ;; read from the form's front by byte: the form holds the surface's 518 names, and a trim of it walks them all
++  (when nsf
++    (let [n (.-length nsf)
++          blank? (fn [c] (or (= c 32) (and (>= c 9) (<= c 13)) (and (>= c 28) (<= c 31))))
++          skip (fn [i] (loop [i i] (if (and (< i n) (blank? (.charCodeAt nsf i))) (recur (inc i)) i)))
++          s (skip (+ 3 (skip 0)))
++          e (loop [i s] (if (and (< i n) (let [c (.charCodeAt nsf i)] (not (or (blank? c) (= c 41))))) (recur (inc i)) i))]
++      (when (< s e) (.slice nsf s e)))))
++
++;; ── vs-wasm-leg ns_form_src, first_form_is_ns ────────────────────────────────────────────────────────────────────────
++
+ (defn- blanks-end
+   "The index of the first byte of `line` at or after `i` that is neither a space nor a tab."
+   [line i]
+diff -ruN a/src/vs/main/run.vs b/src/vs/main/run.vs
+--- a/src/vs/main/run.vs	2026-12-27 14:17:32.216434941 +0000
++++ b/src/vs/main/run.vs	2026-12-27 14:21:39.954007598 +0000
+@@ -70,15 +70,6 @@
+ ;; rest compiles — and its dump is linked once, as the mesh's threads module (:mesh-only), and run on a thread a core
+ ;; (mesh-exec). No whole-program key: a definition is reused by its own span and dependencies, nothing else.
+ 
+-(defn- inc-ns-name
+-  "the namespace an `(ns …)` form names, or nil"
+-  [nsf]
+-  (when nsf
+-    (let [s (str/trim (.slice (str/trim nsf) 3))
+-          n (.-length s)
+-          e (loop [i 0] (if (and (< i n) (not (contains? #{32 9 10 13 12 41} (.charCodeAt s i)))) (recur (inc i)) i))]
+-      (when (pos? e) (.slice s 0 e)))))
+-
+ (defn- inc-defs
+   "the names the records tree may install ahead of the program's source (ses/run-installs)"
+   [p]
+@@ -826,8 +817,8 @@
+             raw (program-text ctx abs)
+             forms (ses/split-forms raw)
+             nsf0 (ses/ns-form forms)
+-            nsn (or (inc-ns-name nsf0) "user")
+-            lib-ns (vec (distinct (keep (fn [l] (inc-ns-name (:nsf l))) libs)))
++            nsn (or (rd/form-ns-name nsf0) "user")
++            lib-ns (vec (distinct (keep (fn [l] (rd/form-ns-name (:nsf l))) libs)))
+             nsf (or nsf0 "(ns user)")
+             {:keys [key rd lay rec long-overflow]} (run-tree ctx img abs)
+             logical (fs/basename abs)
+@@ -854,7 +845,7 @@
+             ;; A PROGRAM NO SESSION HOLDS (below): its records are not read — the whole compile links it from source
+             unfit (str rd "/session.unfit")
+             unfit? (fs/file? unfit)
+-            munits (conj (mapv (fn [l] {:logical (:logical l) :ns (or (inc-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
++            munits (conj (mapv (fn [l] {:logical (:logical l) :ns (or (rd/form-ns-name (:nsf l)) "user") :forms (:forms l)}) libs)
+                          {:logical logical :ns nsn :forms forms})
+             marks+ (when-not unfit? (unit-marks ctx munits))
+             marks (into {} (map (fn [[l m]] [l (:mark m)]) marks+))
+diff -ruN a/src/vs/toolchain/session.vs b/src/vs/toolchain/session.vs
+--- a/src/vs/toolchain/session.vs	2026-12-27 14:17:32.218051381 +0000
++++ b/src/vs/toolchain/session.vs	2026-12-27 14:21:39.938722033 +0000
+@@ -327,8 +327,15 @@
+     (loop [i 0 depth 0 start -1 out []]
+       (if (>= i n)
+         (if (>= start 0) (conj out (subs t start)) out)
+-        (let [c (vs.core/rt-str-byte-at t i)]
++        ;; .charCodeAt answers a number the compiler knows for one, so each `=` below is the machine's; rt-str-byte-at's
++        ;; answer went through values-equal, 3.3 of this function's 4.6 s (usermanager's first launch, 2026-12-27)
++        (let [c (.charCodeAt t i)]
+           (cond
++            ;; a run of letters, digits and `-./` starts a form or goes on in one, and says nothing else
++            (or (and (>= c 97) (<= c 122)) (and (>= c 45) (<= c 57)))
++            (recur (loop [j (inc i)]
++                     (if (and (< j n) (let [d (.charCodeAt t j)] (or (and (>= d 97) (<= d 122)) (and (>= d 45) (<= d 57))))) (recur (inc j)) j))
++                   depth (if (< start 0) i start) out)
+             (= c 59) (recur (let [j (find-str t "\n" i)] (if (< j 0) n j)) depth start out)
+             (= c 34) (let [st (if (< start 0) i start) j (string-end t (inc i) n)]
+                        (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
+@@ -339,7 +346,7 @@
+             (or (= c 41) (= c 93) (= c 125)) (if (and (= depth 1) (>= start 0))
+                                                 (recur (inc i) 0 -1 (conj out (subs t start (inc i))))
+                                                 (recur (inc i) (dec depth) start out))
+-            (or (py-space? c) (= c 44)) (if (and (= depth 0) (>= start 0))
++            (or (= c 32) (= c 10) (= c 44) (py-space? c)) (if (and (= depth 0) (>= start 0))
+                                           (recur (inc i) depth -1 (conj out (subs t start i)))
+                                           (recur (inc i) depth start out))
+             :else (recur (inc i) depth (if (< start 0) i start) out)))))))
+diff -ruN a/test/vs/source_scans_test.vs b/test/vs/source_scans_test.vs
+--- a/test/vs/source_scans_test.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/test/vs/source_scans_test.vs	2026-12-27 14:21:39.946188884 +0000
+@@ -0,0 +1,134 @@
++(ns source-scans-test
++  "The front's scans of a program's sources (vs.main.java, vs.main.compose, vs.main.read, vs.toolchain.session) read each
++   file's own text and ask for a scan's words before they walk it. Their answers are those of the text the compile reads, the
++   default core's refer clause in it, walked the long way: the definitions named `long-…` below are the scans as they were
++   until 2026-12-27. Asked of every source under `trees`, and of the files build/source-scans-files names, a line each, when
++   it is there."
++  (:require [clojure.string :as str]
++            [clojure.test :refer [deftest is testing]]
++            [vs.main.compose :as c]
++            [vs.main.fs :as fs]
++            [vs.main.java :as j]
++            [vs.main.read :as rd]
++            [vs.toolchain.session :as ses]))
++
++(def root (or (fs/read-text "build/source-scans-root") ""))
++(def trees ["/src/java/util" "/src/java/io" "/src/clojure" "/src/vs/main" "/vendor/cohost/resources"])
++(def ctx {:vsroot root :pwd "/" :env {} :memo (atom {})})
++
++(defn- sources-under [d]
++  (mapcat (fn [[n ty]]
++            (let [p (str d "/" n)]
++              (cond (= ty 3) (sources-under p)
++                    (re-find #"\.(vs|clj|cljc)$" n) [p]
++                    :else [])))
++          (or (fs/list-entries d) [])))
++
++(def files
++  (vec (concat (mapcat (fn [t] (sources-under (str root t))) trees)
++               (remove (fn [l] (= l "")) (str/split-lines (or (fs/read-text "build/source-scans-files") ""))))))
++
++(defn- differing "the files for which `was` and `is-now` differ, asked over (own text, the text the compile reads)" [was is-now]
++  (vec (take 5 (filter (fn [f] (let [t (or (fs/read-text f) "")] (not= (was f t) (is-now f t)))) files))))
++
++(defn- compiled "the text the compile reads" [f] (or (c/read-source ctx f) ""))
++
++(deftest the-files-are-there
++  (is (< 100 (count files)))
++  (is (some (fn [f] (str/includes? (compiled f) c/core-surface-marker)) files) "none is on the default core's surface"))
++
++(defn- by-k "a scan's findings, its K rows as whether there is one: java-roots asks no more" [rows]
++  [(vec (remove (fn [l] (str/starts-with? l "K ")) rows)) (boolean (some (fn [l] (str/starts-with? l "K ")) rows))])
++
++(deftest java-spellings
++  (is (= [] (differing (fn [f _] (by-k (j/java-scan (compiled f) true))) (fn [f _] (by-k (j/scan-lines ctx f))))))
++  (testing "the short way of a plain word, finding for finding"
++    (is (= [] (differing (fn [_ t] (j/java-scan t true)) (fn [_ t] (j/java-scan t)))))
++    (doseq [t ["(. x foo)" "(.. x foo (bar 1))" "(memfn foo)" "'foo.Bar" "^foo bar" "(catch foo e)" "(import foo)" "(:import (a.b C d))"
++               "(deftype foo [a b] p (m [_] a))" "(reify p (foo [_]))" "(slurp f :encoding x)" "(instance? foo x)" "(extend-protocol p foo (m [_]))"
++               "(quote (a.B c))" "\\a foo" "(ns a.b (:use c))" "(a" "a" "" "(-> x .foo)" "(type x)" "x/y.Z" "a,b" "#\"re\" foo" "##Inf x"
++               "(line-seq r)" "(defrecord r [x] Object (toString [_] x))"]]
++      (is (= (j/java-scan t true) (j/java-scan t)) t))))
++
++(defn- long-requires [src dl]
++  (let [py (rd/requires src dl)]
++    ;; the added form lets top-level-requires past its words' check: it reads every form of the text
++    [py (rd/distinct-strings (concat py (rd/top-level-requires (str src "\n(require )\n"))
++                                     (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)) ["vs.wasm.cabi"])))]))
++
++(deftest requires
++  (is (= [] (differing (fn [f _] (long-requires (compiled f) (c/read-dialect ctx f))) (fn [f _] (c/ns-requires ctx f)))))
++  (is (= ["a.b" "c"] (rd/top-level-requires "(require 'a.b) \"(require 'x)\" ; (use 'y)\n(clojure.core/use '[c :as d])"))))
++
++(def long-make-re
++  #"(new-object|construct\*?|throwable|throw!|:vs-type)[ \t\r\f\v]+\"([A-Za-z_][A-Za-z0-9_.$]*)\"")
++
++(deftest classes-made
++  (is (= [] (differing (fn [f _] (vec (for [l (rd/source-lines (compiled f)) m (re-seq long-make-re l)] (nth m 2)))) (fn [_ t] (j/made-classes t)))))
++  (is (= ["a.B" "C"] (j/made-classes "(j/construct* \"a.B\") (x :vs-type\t\"C\")"))))
++
++(defn- long-spelled [pre post nms t]
++  (let [ls (rd/code-lines t)]
++    (vec (filter (fn [n] (let [re (re-pattern (str pre (str/replace n "." "\\.") post))] (some (fn [l] (re-find re l)) ls))) nms))))
++
++(deftest aliases-and-default-modules
++  (let [nms ["React" "ReactDOM" "console" "JSON" "document"]]
++    (is (= [] (differing (fn [f _] (long-spelled "(^|[^A-Za-z0-9_.$/-])js/" "([^A-Za-z0-9_.$-]|$)" nms (compiled f)))
++                         (fn [_ t] (c/js-names-in nms t)))))
++    (is (= ["React"] (c/js-names-in nms "(js/React x) \"js/console\" ; js/JSON\n(xjs/document)"))))
++  (is (= [] (differing (fn [f _] (long-spelled "(^|[^A-Za-z0-9_.$/-])" "/[A-Za-z0-9_*+!?<>=-]" c/default-modules (compiled f)))
++                       (fn [_ t] (c/modules-in t)))))
++  (is (= ["vs.atom"] (c/modules-in "(vs.atom/open p) \"vs.region/map\""))))
++
++(deftest macros-defined
++  (is (= [] (differing (fn [f _] (boolean (some (fn [l] (re-find #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)" l)) (rd/source-lines (compiled f)))))
++                       (fn [_ t] (rd/defmacro-line? t)))))
++  (is (= [true true false false] (mapv rd/defmacro-line? ["(defmacro a [])" "x\n (defmacro" "\"(defmacro a\"" "(defmacros)"]))))
++
++(defn- long-ns-name [nsf]
++  (when nsf
++    (let [s (str/trim (.slice (str/trim nsf) 3))
++          n (.-length s)
++          e (loop [i 0] (if (and (< i n) (not (contains? #{32 9 10 13 12 41} (.charCodeAt s i)))) (recur (inc i)) i))]
++      (when (pos? e) (.slice s 0 e)))))
++
++(deftest a-namespace-forms-name
++  (is (= [] (differing (fn [f _] (long-ns-name (first (rd/ns-form-src (compiled f))))) (fn [f _] (rd/form-ns-name (first (rd/ns-form-src (compiled f))))))))
++  (doseq [t [nil "(ns)" "(ns a)" " \n(ns\n  a.b\n (:require c))" "(ns a.b(:use c))" "(ns ^{:x 1} a)"]]
++    (is (= (long-ns-name t) (rd/form-ns-name t)) (pr-str t))))
++
++(defn- long-path [p]
++  (str "/" (str/join "/" (reduce (fn [acc x] (cond (or (= x "") (= x ".")) acc (= x "..") (if (seq acc) (pop acc) acc) :else (conj acc x)))
++                                 [] (str/split p #"/")))))
++
++(deftest paths
++  (doseq [p ["/" "//" "/a" "/a/" "/a/b.c" "/a//b" "/a/./b" "/a/../b" "/a/.." "/a/." "/.a/b" "/a/.b" "/a/..b" "/a/b.." "/a./b" "/../a" "a/b" "a" "" "/a/b/../../.."]]
++    (is (= (long-path p) (fs/normalize p)) p)))
++
++(defn- long-space? [c] (or (<= 9 c 13) (= c 32) (<= 28 c 31) (= c 133) (= c 160)))
++(defn- long-alnum? [c]
++  (cond (< c 128) (or (<= 48 c 57) (<= 65 c 90) (<= 97 c 122))
++        (< c 192) (or (= c 170) (= c 178) (= c 179) (= c 181) (= c 185) (= c 186) (<= 188 c 190))
++        :else (and (not= c 215) (not= c 247))))
++(defn- long-forms [t]
++  (let [n (.-length t) sub (fn [s e] (.slice t s (min e n)))]
++    (loop [i 0 depth 0 start -1 out []]
++      (if (>= i n)
++        (if (>= start 0) (conj out (.slice t start n)) out)
++        (let [c (.charCodeAt t i) at (if (< start 0) i start)]
++          (cond
++            (= c 59) (recur (loop [k i] (if (and (< k n) (not= 10 (.charCodeAt t k))) (recur (inc k)) k)) depth start out)
++            (or (= c 34) (= c 92))
++            (let [e (if (= c 34)
++                      (loop [k (inc i)] (cond (>= k n) (inc (max k n)) (= 92 (.charCodeAt t k)) (recur (+ k 2)) (= 34 (.charCodeAt t k)) (inc k) :else (recur (inc k))))
++                      (loop [k (+ i 2)] (if (and (< k n) (long-alnum? (.charCodeAt t k))) (recur (inc k)) k)))]
++              (if (= depth 0) (recur e depth -1 (conj out (sub at e))) (recur e depth at out)))
++            (contains? #{40 91 123} c) (recur (inc i) (inc depth) at out)
++            (contains? #{41 93 125} c) (if (and (= depth 1) (>= start 0)) (recur (inc i) 0 -1 (conj out (sub start (inc i)))) (recur (inc i) (dec depth) start out))
++            (or (long-space? c) (= c 44)) (if (and (= depth 0) (>= start 0)) (recur (inc i) depth -1 (conj out (sub start i))) (recur (inc i) depth start out))
++            :else (recur (inc i) depth at out)))))))
++
++(deftest forms
++  (is (= [] (differing (fn [f _] (long-forms (compiled f))) (fn [f _] (vec (ses/split-forms (compiled f)))))))
++  (doseq [t ["" "a" "a b" "a-1/x (b c)" "(a) b;c\nd" "\"x\" y" "\"x" "\\a b" "\\newline" "^x (y)" "'a" ")" "(a" "a,b" "#{a} [b] {c d}" "a\"b\"c" "Z a"]]
++    (is (= (long-forms t) (vec (ses/split-forms t))) (pr-str t))))

@@ -1,0 +1,3 @@
+# run.sh <tag> <workers> [args…]: the compiled program from its records on the mesh, over the ready-made core; stdin, stdout and the exit code are the program's
+source /home/user/k6logs/env; P=/tmp/claude-0/s/034846819771/scratchpad/la; T=/dev/shm/rr-$1; w=$2; shift 2; mkdir -p $P/s3/th/boots
+VS_SEAT=0 VS_MESH_CWASM_DIR=$P/s3/th/boots VS_MESH_SNAP=0 VS_MESH_PREOPEN=$PWD timeout ${LIM:-100} $P/s3/th/emb/vs-embed-native mesh $P/p5/core.wasm --workers $w --symtab $P/p5/lk/valuescript.symtab --records $T/${DIR:-c}.man -- "$@" 2> $T/run.err; r=$?; grep -v 'nothing supplies\|: record \|emitter ready' $T/run.err | cut -c1-400 >&2; exit $r

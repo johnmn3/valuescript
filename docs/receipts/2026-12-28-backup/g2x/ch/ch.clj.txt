@@ -1,0 +1,6 @@
+(ns ch)
+(def call (fn [f] (f 1 2 3 4)))
+(println "a" (try (call 42) (catch ClassCastException e :cce)))
+(println "b" (try (call 42) false (catch ClassCastException e true)))
+(def call9 (fn [f] (f 1 2 3 4 5 6 7 8 9)))
+(println "c" (call9 +))

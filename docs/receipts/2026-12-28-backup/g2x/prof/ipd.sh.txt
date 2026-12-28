@@ -1,0 +1,5 @@
+# ip.sh <tag> [hooks]: sample the small parser program
+cd /dev/shm/g2x/pr; rm -f out.*; 
+HH=${2:-1} HN=${2:-1} MREC_FUNCS=/dev/shm/g2x/pr/funcs PRE=/dev/shm/g2x/pr/h.so:/dev/shm/g2x/pr/dt.so:/dev/shm/g2x/pr/door.so:/dev/shm/g2x/pr/s.so bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh $1 1 > /dev/shm/g2x/pr/ip.out 2>&1 &
+W=$!; for i in $(seq 400); do [ $(grep -c '^ebnf' /dev/shm/g2x/pr/ip.out) -ge 3 ] && break; kill -0 $W 2>/dev/null || break; sleep 0.1; done
+P=$(pgrep -P $W -f 'embd/vs-embed-native mesh' | head -1); [ -z "$P" ] && P=$(pgrep -n -f '^/dev/shm/g2x/pr/embd/vs-embed-native mesh'); kill -USR2 $P; wait $W; grep ebnf ip.out; ls -la out.*

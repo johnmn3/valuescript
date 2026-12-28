@@ -1,0 +1,5 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r])
+(doseq [lay ["/dev/shm/rx/rd/src/" "/dev/shm/rx/lay2/"]]
+ (let [t (rd (str lay "lib%home%user%um%src%usermanager%controllers%user.clj"))]
+  (doseq [[i [f p]] (map-indexed vector (r/form-texts t))] (println i p (subs (r/sha f) 0 8) (pr-str (subs f 0 (min 50 (count f))))))))

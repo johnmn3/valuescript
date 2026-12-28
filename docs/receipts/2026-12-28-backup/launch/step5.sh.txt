@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/s3; N=$PWD
+echo "== edit-plan, front7"; FRONT=$N/front/front7.wasm timeout 1500 bash drv.sh edit-plan 2>&1 | tail -30 | cut -c1-900

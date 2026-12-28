@@ -1,0 +1,63 @@
+import re,sys
+R='/home/user/wt-numbers/src/vs/toolchain/'
+HEAD=[('(count ','(vs.core/byte-count '),('(subs ','(vs.core/byte-subs '),('(str/index-of ','(vs.core/byte-index-of '),('(str/last-index-of ','(vs.core/byte-last-index-of ')]
+def conv(t):
+    for a,b in HEAD: t=t.replace(a,b)
+    return t
+E={}
+# value: 'A' every string op on the line; a list: only these substrings; a tuple (old,new): exact replacement
+def F(f,**k): pass
+E['text']={14:'A',29:'A'}
+E['install_objs']={41:'A',57:['(count bs)']}
+E['invs_fixture']={17:'A',19:'A',34:'A'}
+E['build_tags_java']={51:'A',52:'A'}
+E['facts']={29:'A',30:'A',32:'A',87:['(count s)'],92:'A'}
+E['w6_lpy_rehearsal']={37:'A',39:'A'}
+E['symtab']={55:'A',57:'A',59:'A',88:'A',114:'A',139:'A'}
+E['build_keys']={68:'A',76:'A',81:'A',83:'A',105:('(integer? x) (str (long x))','(and (number? x) (== x (long x))) (str (long x))')}
+E['image']={109:'A',110:'A',111:'A',112:'A'}
+E['stream']={46:'A',53:'A',59:'A',70:'A',109:'A',114:'A',146:('(bit-or x 0)','(int x)'),149:('(bit-or (aget a j) 0)','(int (aget a j))')}
+E['code']={36:'A',80:'A',104:'A',118:'A',157:[('(bit-or (wasm/sleb (:bytes (:m va)) p) 0)','(int (wasm/sleb (:bytes (:m va)) p))'),('(bit-or (wasm/sleb (:bytes (:m vb)) q) 0)','(int (wasm/sleb (:bytes (:m vb)) q))')]}
+E['corpus']={31:'A',63:'A',137:'A',141:'A',147:'A',148:'A',165:'A',233:('(bit-or (+ (* h 31) (.charCodeAt s i)) 0)','(int (+ (* h 31) (.charCodeAt s i)))'),236:'A',247:'A',250:'A',265:'A',276:'A'}
+E['lpy_grant']={166:'A',168:'A',223:'A',224:'A',244:'A',248:'A'}
+E['sourcemap']={97:'A',129:'A',202:'A',204:'A',207:'A',209:'A',210:'A',221:'A',222:'A',223:'A',239:'A',246:'A',252:'A'}
+E['build_gen']={k:'A' for k in (44,45,52,53,60,64,76,89,97,103,105,106,115,117)}
+E['link_latency_run']={97:'A'}
+E['build_tags_py']={k:'A' for k in (68,70,71,77,109,125,143,301,315)}
+E['build_proof']={173:'A',174:'A'}
+E['callgraph']={24:'A',153:'A'}
+E['build_jar']={166:'A',194:'A',210:'A',214:'A',215:'A',259:'A',260:'A',303:'A',325:'A',326:'A',331:['(count bs)'],335:'A',343:'A'}
+E['build_starlark']={46:'A',49:'A',54:'A'}
+E['build_cas']={102:'A',103:'A',128:'A',141:'A',164:'A',165:'A',173:'A',180:'A',236:'A',237:'A',239:'A',240:'A',280:'A',281:'A',297:'A',401:'A',402:'A',403:'A',415:'A'}
+E['invs_runner']={309:'A',310:'A',383:'A',483:'A',531:'A',537:'A',565:'A',291:('(bit-and v 4294967295)','(int (bit-and v 4294967295))')}
+m={k:'A' for k in (42,44,45,47,57,59,80,96,108,147,148,157,182,184,185,237,290,294,301,307,329,333,335,336,355,370,381,398,407,414,417,523,529,532,543,553,558,560,561,690,697,777)}
+m[55]=('(.indexOf text (str "\\n" key " "))','(or (vs.core/byte-index-of text (str "\\n" key " ")) -1)')
+m[386]='A'
+m[543]=['(count cb)']; m[777]=['(count ab)']; m[697]=['(count ab)']
+E['manifest']=m
+E['release']={55:'A',70:'A',73:'A',82:['(count cd)'],85:'A',86:'A',87:'A',89:'A',92:'A',94:'A',275:'A',276:'A',310:'A',1194:'A'}
+E['validate']={638:'A',640:'A',985:'A'}
+p={k:'A' for k in (48,95,144,153,161,176,214,228,235,264,269,331,375,467,469,479,491,501,527 if False else 526,530,531,532,533,534,541,739,740)}
+p[148]=('(.indexOf (subs s i e) x)','(or (vs.core/byte-index-of (vs.core/byte-subs s i e) x) -1)')
+p[480]=('(.indexOf (subs src ns-e (if (< nxt ns-e) ns-e nxt)) "\\n\\n")','(or (vs.core/byte-index-of (vs.core/byte-subs src ns-e (if (< nxt ns-e) ns-e nxt)) "\\n\\n") -1)')
+p[484]='A'
+p[110]=('(let [i (.indexOf s "e")] (if (< i 0) n i))','(let [i (.indexOf s "e") i (if (< i 0) (.indexOf s "E") i)] (if (< i 0) n i))')
+p[788]=('(/ (* rate-factor (if (> d 0.0) d 0.0)) (max 1 n))','(/ (double (* rate-factor (if (> d 0.0) d 0.0))) (max 1 n))')
+p[869]=('(/ compiled (max 1 owned))','(/ (double compiled) (max 1 owned))')
+E['mintplan']=p
+n=0
+for f,ed in E.items():
+    L=open(R+f+'.vs').read().split('\n')
+    for ln,v in sorted(ed.items()):
+        old=L[ln-1]
+        if v=='A': new=conv(old)
+        else:
+            new=old
+            for x in (v if isinstance(v,list) else [v]):
+                a,b=(x,conv(x)) if isinstance(x,str) else x
+                assert new.count(a)==1,(f,ln,a,old)
+                new=new.replace(a,b)
+        assert new!=old,(f,ln,old)
+        L[ln-1]=new; n+=1
+    if '-n' not in sys.argv: open(R+f+'.vs','w').write('\n'.join(L))
+print(n,'lines',len(E),'files')

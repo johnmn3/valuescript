@@ -1,0 +1,6 @@
+import pickle,collections
+N=pickle.load(open('/dev/shm/g2x/me/D2.names','rb')); c=collections.Counter()
+for s in N:
+    for x in set(s):
+        if x.startswith(('vs.toolchain','vs.main')): c[x]+=1
+for k,v in c.most_common(45): print('%7.1f %s'%(v*.005,k))

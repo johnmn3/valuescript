@@ -1,0 +1,39 @@
+import re,sys
+src,out,keep=sys.argv[1],sys.argv[2],set(sys.argv[3:])
+t=open(src,encoding='utf8').read()
+def skip(i):   # past one form or whitespace/comment run
+    while i<len(t):
+        c=t[i]
+        if c==';': i=t.index('\n',i)
+        elif c.isspace(): i+=1
+        else: return i
+def form(i):
+    i=skip(i); c=t[i]
+    if c in '([{':
+        d=0
+        while True:
+            c=t[i]
+            if c==';': i=t.index('\n',i); continue
+            if c=='"':
+                i+=1
+                while t[i]!='"': i+=2 if t[i]=='\\' else 1
+            elif c=='\\': i+=1
+            elif c in '([{': d+=1
+            elif c in ')]}':
+                d-=1
+                if d==0: return i+1
+            i+=1
+    if c=='^': return form(form(i+1))
+    j=i
+    while not t[j].isspace() and t[j] not in ')]}': j+=1
+    return j
+o=[];p=0;n=0;k=set()
+for m in re.finditer(r'(?m)^     \(wasm/defn-? ',t):
+    a=m.start()+5; e=form(a); i=skip(a+m.group().strip().__len__()+0); 
+    ns=skip(m.end()); ne=form(ns); name=t[ns:ne]
+    if name in keep: k.add(name); continue
+    j=skip(ne)
+    if t[j]=='{': j=skip(form(j))
+    assert t[j]=='[',(name,t[j:j+40])
+    je=form(j); o.append(t[p:je]+' (wasm/unreachable))'); p=e; n+=1
+o.append(t[p:]); open(out,'w',encoding='utf8').write(''.join(o)); print('cut',n,'kept',k,'missing',keep-k)

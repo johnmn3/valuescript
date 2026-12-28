@@ -1,0 +1,34 @@
+import re,json,bisect,collections,sys,pickle
+O='/dev/shm/g2x/pr/'; F=sys.argv[1]
+CN={}
+for l in open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/core.names',encoding='latin1'):
+    a=l.rstrip('\n').split('\t',1)
+    if len(a)==2: CN[int(a[0])]=a[1]
+for k,v in json.load(open('/home/user/k6logs/prof/unames.json')).items(): CN.setdefault(int(k[2:]),v)
+P='/home/user/k6img/P/src/vs/kernel/wasm/'
+for f,o in (('program_runtime',2035),('vars',1995),('closures',5356)):
+    for i,m in enumerate(re.finditer(r'^\s*\(wasm/defn-?\s+(\S+)',open(P+f+'.vs').read(),re.M)):
+        CN.setdefault(i+o,f[:7]+'/'+m[1])
+T=[]
+for l in open(O+'funcs',encoding='latin1'):
+    f=l.rstrip('\n').split(' '); T.append((int(f[0],16),' '.join(f[1:-1]),int(f[-1])))
+T.sort(); K=[t[0] for t in T]; maps=[]; S=[]
+for l in open(F):
+    if l[0]=='M':
+        p=l.split(); a,b=p[1].split('-'); maps.append((int(a,16),int(b,16),p[6].split('/')[-1] if len(p)>6 else '?'))
+        if len(p)>6 and '/aot/' in p[6]: maps[-1]=maps[-1][:2]+('CORE',)
+    else: q=l.split(); S.append((int(q[0]),[int(x,16) for x in q[1:]]))
+memo={}
+def nm(a):
+    if a in memo: return memo[a]
+    r='?'
+    for x in maps:
+        if x[0]<=a<x[1]:
+            if x[2] in('CORE','um.so') or x[2]=='?':
+                i=bisect.bisect_right(K,a)-1; _,n,ix=T[i]; r=CN.get(ix,'core f%d'%ix) if n=='core' else 'R:'+n
+            else: r='<'+x[2]+'>'
+            break
+    memo[a]=r; return r
+main=collections.Counter(t for t,_ in S).most_common(1)[0][0]
+R=[[nm(a) for a in s] for t,s in S if t==main]
+pickle.dump(R,open(O+'r.pkl','wb')); print('main',main,len(R)); 

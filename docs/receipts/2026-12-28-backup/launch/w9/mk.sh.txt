@@ -1,0 +1,4 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; W=$N/w9; J=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar; M=$W/b/src/engine/emit-c/spike/modc
+cp $W/a/src/engine/emit-c/spike/modc/* $M/; python3 -I $W/ed.py && python3 -I $W/ed2.py || exit 1
+sed -i 's/byName(/bound(/' $W/dbg/D.java; javac -nowarn -encoding UTF-8 -cp $J -d $W/cls $M/ModC.java $M/ModI.java /home/user/valuescript/src/engine/emit-c/spike/modc/Adapters.java /home/user/valuescript/src/engine/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java 2>&1 | grep -v 'Picked'; javac -nowarn -cp $W/cls:$J -d $W/dbg $W/dbg/D.java 2>&1 | grep -v Picked
+rm -f $W/rw/*.wasm; java -cp $W/dbg:$W/cls:$J spike.modc.D $W/list $W/rw 2>&1 | grep -v Picked; b=0; for f in $W/rw/*.wasm; do wasm-validate --enable-all $f 2>$W/v || { b=$((b+1)); head -2 $W/v; }; done | head; ls $W/rw/*.wasm | wc -l

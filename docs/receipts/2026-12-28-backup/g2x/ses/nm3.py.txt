@@ -1,0 +1,12 @@
+import pickle,collections
+D=pickle.load(open('D.pkl','rb')); inv=collections.defaultdict(list)
+for i,n in D.items(): inv[n.split('/',1)[-1].split(':')[-1]].append(i)
+for m in ('kernel','pr','boot','vars'):
+    o=collections.OrderedDict()
+    for l in open('/dev/shm/g2x/nmw/%s.fn'%m):
+        a=l.split()
+        if len(a)<2: continue
+        k,f=int(a[0]),a[1]
+        for i in inv.get(f,[]):
+            if len(inv[f])<3: o.setdefault(i-k,[]).append((k,f))
+    print(m,[(d,len(v),v[0],v[-1]) for d,v in o.items() if len(v)>4])

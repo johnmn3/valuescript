@@ -1,0 +1,4 @@
+(ns vs.host (:require [babashka.process :as p] [clojure.java.io :as io]))
+(defn proc-run ([a] (proc-run a {})) ([a o]
+ (let [r @(p/process (vec a) (cond-> {:out :string :err :string :extra-env (into {} (remove (comp nil? val) (:env o)))} (:cwd o) (assoc :dir (:cwd o)) true (assoc :in (if (= :text (:in o)) (:in-text o) ""))))]
+  {:exit (:exit r) :out (:out r) :err (:err r)})))

@@ -1,0 +1,23 @@
+;; write.clj <in> <work dir> <rows, stamped> <out tree> : records/write over an empty tree; every record compared with after-3's stored ones, by source
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r] '[clojure.string :as str])
+(def R (System/getenv "REF")) (def t0 (atom (System/currentTimeMillis)))
+(defn ms [] (let [n (System/currentTimeMillis) d (- n @t0)] (reset! t0 n) d))
+(let [[in w rows out] *command-line-args* t (rd in)
+      loads (loop [p 0 a []] (if (>= p (count t)) a (let [e (.indexOf ^String t "\n" p) [op k n] (str/split (subs t p e) #" ") n (parse-long n)] (recur (+ e 1 n) (if (= op "load") (conj a [k (subs t (inc e) (+ e 1 n))]) a)))))
+      rf (str out "/rows")]
+  (.mkdirs (java.io.File. (str out "/records")))
+  (with-open [o (java.io.FileOutputStream. rf)] (.write o (.getBytes (str/join "\n" (map (fn [l] (str/replace l #"^\d{10}\.\d{3} " "")) (str/split-lines (rd rows)))) "ISO-8859-1")) (.write o 10))
+  (println "loads" (count loads) (ms) "ms")
+  (let [rep (with-out-str (r/write (str R "/src") w rf (str out "/records") (into (mapv (fn [[k f]] (str k "=" f ":" f)) loads) ["--minter=3d888c1ce3ea2222" (str "--made=" out "/made") "--load"]) nil))]
+    (spit (str out "/report") rep) (println "written" (ms) "ms"))
+  (let [recs (fn [D] (into {} (for [f (file-seq (java.io.File. (str D "/records"))) :when (= "record" (.getName ^java.io.File f)) :let [d (.getParentFile ^java.io.File f)]]
+                         [(subs (.getPath d) (count (str D "/records/"))) (into (sorted-map) (map (fn [^java.io.File g] [(.getName g) (seq (.digest (java.security.MessageDigest/getInstance "SHA-256") (java.nio.file.Files/readAllBytes (.toPath g))))]) (filter #(.isFile ^java.io.File %) (.listFiles d))))])))
+        src (fn [D p] (second (re-find #"\nsource ([^\n]*)" (rd (str D "/records/" p "/record")))))
+        a (recs R) b (recs out) lf (set (map second loads)) mine (filter (fn [p] (contains? lf (src R p))) (keys a))
+        eq (filter (fn [p] (= (a p) (b p))) mine) miss (remove b mine) diff (filter (fn [p] (and (b p) (not= (a p) (b p)))) mine) more (remove a (keys b))]
+    (println "stored of these files" (count mine) "equal" (count eq) "differ" (count diff) "missing" (count miss) "extra" (count more) (ms) "ms")
+    (println "files that differ" (pr-str (frequencies (mapcat (fn [p] (map key (remove (fn [[k v]] (= v (get (b p) k))) (a p)))) diff))))
+    (println "by source" (pr-str (take 12 (sort-by (comp - val) (frequencies (map (fn [p] (str/replace (src R p) #".*%" "")) (concat miss diff)))))))
+    (doseq [[c xs] [["differ" diff] ["missing" miss] ["extra" more]]] (spit (str out "/" c) (str (str/join "\n" xs) "\n")) (println c (pr-str (take 5 xs))))))
+(shutdown-agents)

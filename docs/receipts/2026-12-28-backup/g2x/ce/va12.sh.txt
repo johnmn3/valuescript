@@ -1,0 +1,12 @@
+# va.sh <name>: a function of several arities with a rest arm, called by a macro; its file edited elsewhere. HEADT=1: the shipped tree
+set -u; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; W=/dev/shm/g2x/va-$1; [ -e $W ] && { echo "$W is there"; exit 2; }
+mkdir -p $W/{u,w,t} && cp -r ${SRC:-/dev/shm/g2x/va} $W/p; export N W FRONT=${FRONT:-$N/front/front5.wasm} IMG=${IMG:-$N/all/img/byform4.wasm} CORE=${CORE:-$N/all/nb/core3.wasm} HEADT=${HEADT:-}
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/g2x/ce-low:/dev/shm/rc-lib/u:/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+if [ -n "$HEADT" ]; then export PATH=/home/user/valuescript/bin:$PATH TMPDIR=$W/t; else
+export VS_AOT_DIR=$N/w9/${ENG:-T2}/src/engine/aot VS_AOT=$N/w9/${ENG:-T2}/src/engine/aot/out/vs-aot VS_EMBED=${EMB:-$N/w9/${ENG:-T2}/src/engine/aot/out/vs-embed-native} VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+export VS_FRONT=$FRONT VS_CLI_SESSION_IMAGE=$IMG VS_RUN_CORE=$CORE PATH=$N/ov/bin:$PATH TMPDIR=$W/t; fi; cd $W/p
+go() { s=$(date +%s.%N); timeout ${LIM:-150} vs run m.vs > $W/$1.out 2> $W/$1.err; r=$?; echo "$1: rc $r $(echo "$(date +%s.%N)-$s" | bc | cut -c1-6) s: $(head -c 300 $W/$1.out)"
+  d=$(ls -d /root/.cache/vs/run-records/*/*g2x%va-*m.vs); echo "   in the tree: $(ls $d | grep -v digests | tr "\n" " ")"; head -c 600 $d/harvest.refused 2>/dev/null | cat -v | grep "^E\|^una\|^threw"; grep -v "^vs-embed-native: record\|^W " $W/$1.err | cat -v | head -c 700; }
+( for i in $(seq 1 3000); do for d in /root/.cache/vs/run-records/*/*g2x%va-c9*m.vs; do [ -s $d/work/harvest.rows ] && { cp -a $d/work $W/hw; cp -a $d/src $W/hsrc; exit; }; done; sleep 0.03; done ) &
+go first; d=$(ls -d /root/.cache/vs/run-records/*/*g2x%va-c9*m.vs); cp -a $d/records $W/rec1; cp -a $d/plan $W/plan1; ls $W/hw | grep -v "^m[0-9]"; true'

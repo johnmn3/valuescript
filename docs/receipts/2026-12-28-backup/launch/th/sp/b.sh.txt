@@ -1,0 +1,2 @@
+P=/tmp/claude-0/s/034846819771/scratchpad/la/s3; OWN=1 bash $P/rr/mk.sh sp2 $P/th/sp2/t main.vs
+flock /home/user/k6logs/heavy.lock timeout 300 bash $P/th/sp/rec2.sh; flock /home/user/k6logs/heavy.lock timeout 900 bash $P/th/sp/lin.sh

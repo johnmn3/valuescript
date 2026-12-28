@@ -1,0 +1,29 @@
+--- a/src/vs/toolchain/records.vs	2026-12-27 07:17:24.758990717 +0000
++++ b/src/vs/toolchain/records.vs	2026-12-27 07:17:24.873481337 +0000
+@@ -2056,12 +2056,26 @@
+           wlo (b/sort-by-index (fn [x y] (tuple< x y)) (mapv (fn [[rid lo _]] [lo rid]) starts))
+           wlo-lo (mapv first wlo)
+           win (fn [i] (let [j (dec (bisect-right wlo-lo i))] (when (>= j 0) (second (nth wlo j)))))
++          ;; load?: a closure's owner in its own form comes before the session's first record that names the same text.
++          ;; MEASURED before (2026-12-27, usermanager): the text of one closure of instaparse.abnf/abnf-transformer and of
++          ;; the one in instaparse.core/parser that pops its bindings is also an installed record's (cohost.core's), so
++          ;; both closures had no request and stood alone as units with no name and no form: RECORDS-UNPLACED
++          own (if load?
++                (reduce (fn [m [i r]]
++                          (let [w (win i)]
++                            (if (and (some? w) (in-req? w))
++                              (reduce (fn [m [_ t]] (let [k [w (:form r) t]] (if (and (starts? t "clo-") (not= t (:name r)) (not (contains? m k))) (assoc m k i) m)))
++                                      m (:leaves r))
++                              m)))
++                        {} (map-indexed vector recs))
++                {})
+           py-or (fn [& xs] (some (fn [x] (when (and (some? x) (not= x 0)) x)) xs))
+           home (fn home [i depth]
+                  (let [r (rec i) nm (:name r)
+                        dr (when (and (named-kind? r) (not (clo? nm)) (> (count nm) 0))
+                             (py-or (get vdef nm) (when (va? nm) (get vdef (subs nm 3))) (when (va? nm) (get vdef (subs nm 1))) (get firstleaf nm)))]
+                    (cond (and (some? dr) (in-req? dr)) dr
++                         (and (clo? nm) (< depth 12) (contains? own [(win i) (:form r) nm])) (home (get own [(win i) (:form r) nm]) (inc depth))
+                          (and (clo? nm) (< depth 12) (contains? owner nm)) (home (get owner nm) (inc depth))
+                          :else (let [w (win i)] (when (and (some? w) (in-req? w)) w)))))]
+       (doseq [i @orphan]

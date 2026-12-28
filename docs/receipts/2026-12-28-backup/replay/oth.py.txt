@@ -1,0 +1,9 @@
+import sys,os,re
+R='/dev/shm/rx/rep/refm/records/'; W='/dev/shm/rx/rep/w-%s/records/'%sys.argv[1]; c={}
+for x in os.listdir(R+'_'):
+    a=R+'_/'+x+'/record'; b=W+'_/'+x+'/record'
+    if not os.path.exists(b): c.setdefault('missing',[]).append(x); continue
+    A=open(a,'rb').read().split(b'\n'); B=open(b,'rb').read().split(b'\n')
+    if A!=B:
+        k=' '.join(sorted(set((l.split(b' ')[0] or b'-').decode() for l in set(A)^set(B)))); c.setdefault(k,[]).append(x)
+print('shared closures that differ, by the lines that do:',{k:len(v) for k,v in c.items()},{k:v[:4] for k,v in c.items() if set(k.split())-{'source','order','of'}})

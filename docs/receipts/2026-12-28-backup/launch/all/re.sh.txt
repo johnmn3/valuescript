@@ -1,0 +1,8 @@
+# re.sh: program_runtime emitted again after an edit and its changed functions put into the core, the pair and the compile image (all three spliced before)
+source /home/user/k6logs/env; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; cd $N/all/em; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4 V=.; s=$SECONDS
+[ -n "$SKIP" ] || cp $N/all/repo/src/vs/kernel/wasm/program_runtime.vs k/program_runtime-e2.vs
+[ -n "$SKIP" ] || bash toolchain/dsl-emit wat-port.wasm k/program_runtime-e2.vs program_runtime-e2.wat w-program_runtime-e2 2>&1 | tail -1; wat2wasm --enable-threads --enable-exceptions program_runtime-e2.wat -o program_runtime-e2.wasm; echo "emit rc $? $((SECONDS-s)) s"
+[ -n "$SKIP" ] || true
+S(){ python3 -I ../splice/splice.py $1 $2 $V/closures.wasm,$V/closures.wat,$V/closures.wasm,$V/closures.wat $V/program_runtime-new.wasm,$V/program_runtime-new.wat,$V/program_runtime-e2.wasm,$V/program_runtime-e2.wat $V/vars-new.wasm,$V/vars-new.wat,$V/vars-new.wasm,$V/vars-new.wat 2>&1 | cut -c1-500; wasm-validate --enable-threads --enable-exceptions $2 && echo VALID $2; }
+F(){ echo "\$calln_spread:$1,\$ld_memo:$(($1+4)),\$ld_byname:$(($1+5)),\$bynamep:$(($1+6)),\$unboundp:$(($1+7))"; }
+FIX=$(F 26138) S ../nb/core.wasm ../nb/core2.wasm; FIX=$(F 107514) S ../img/byform.wasm ../img/byform2.wasm

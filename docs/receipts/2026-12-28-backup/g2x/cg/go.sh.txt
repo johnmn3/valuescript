@@ -1,0 +1,3 @@
+R=/tmp/claude-0/s/034846819771/scratchpad/g2x/../la/s3/rr/rr.sh; L=/dev/shm/g2x/pr/h.so:/dev/shm/g2x/pr/dt.so:/dev/shm/g2x/pr/door2.so
+for t in cf cg; do rm -rf /dev/shm/rr-$t; echo "## build $t"; SEL=99 bash $R $t 1 /tmp/claude-0/s/034846819771/scratchpad/g2x/$t "" $t.clj 2>&1 | grep -v 'nothing supp\|^stream\|^session\|^vs-mesh: \(name\|calls\)' | cut -c1-300 | head -12; done
+for d in 0 87; do echo "## door $d cf"; DOOR=$d PRE=$L bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh cf 1 2>&1 | cut -c1-200; for k in $(seq 0 15); do SEL=$k DOOR=$d PRE=$L bash /tmp/claude-0/s/034846819771/scratchpad/g2x/prof/run.sh cg 1 2>&1 | cut -c1-200; grep -a -i 'trapped\|trip' /dev/shm/g2x/mx/err | head -2 | cut -c1-200; done; done

@@ -1,0 +1,11 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load10.clj")
+(require '[vs.toolchain.records :as r] '[clojure.string :as str])
+(let [w "/dev/shm/rx/rep/w-k1/rd/work0.kept" rows (@#'r/parse-rows (rd "/dev/shm/rx/rep/rows.k1"))
+      [_ mapping insts] (read-string (slurp "/dev/shm/rx/rep/k1.map"))
+      req (reduce (fn [o p] (let [i (.indexOf ^String p "=") c (.lastIndexOf ^String p ":")] (@#'r/om-put o (parse-long (subs p 0 i)) [(subs p (inc i) c) (subs p (inc c))]))) (@#'r/om) mapping)
+      [units recs clos] (@#'r/units-of w rows req false (set insts) true)]
+  (println "mapped" (count mapping) "insts" (count insts) (take-last 3 mapping))
+  (doseq [[src us] (@#'r/om-entries units) u us :let [m @u] :when (#{"selmer.parser/render-file" "ring.middleware.defaults/wrap-defaults" "next.jdbc.protocols/Sourceable--vs-t-get-datasource" "com.stuartsierra.component/Lifecycle--vs-t-start"} (:name m))]
+    (println (:name m) "in" (last (str/split src #"%")) (dissoc m :idxs :source :name) "idxs" (take 5 (or (:idxs m) (range (:r0 m) (+ (:r0 m) (:nr m))))))
+    (doseq [i (take 4 (or (:idxs m) (range (:r0 m) (+ (:r0 m) (:nr m)))))] (let [x (nth recs i)] (println "    rec" i (:name x) "kind" (:kind x) "form" (:form x) "leaves" (count (:leaves x)))))))
+(shutdown-agents)

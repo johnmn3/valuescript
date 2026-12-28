@@ -1,0 +1,4 @@
+# tt.sh <test file> <name>: the committed vs test over one file, own cache layer
+set -u; source /home/user/k6logs/env; W=/dev/shm/g2x/me/$2; [ -e $W ] && exit 2; mkdir -p $W/{u,w,t,p/test/vs}; cp $1 $W/p/test/vs/; export W F=test/vs/$(basename $1)
+exec unshare -m bash -c 'mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/g2x/ce-low:/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+export TMPDIR=$W/t; cd $W/p; export VS_TEST_DIR=$W/p/test VS_TEST_TIMEOUT=120 VS_TEST_RECEIPT=$W/receipt; s=$(date +%s.%N); timeout ${LIM:-240} /home/user/valuescript/bin/vs test --verbose > $W/out 2> $W/err; echo "rc $? $(echo "$(date +%s.%N)-$s"|bc) s" > $W/rc'
