@@ -13,7 +13,8 @@ compiled before.
 | --- | --- | --- |
 | `red.out.txt` | the pair of 3ecb5486b as it is | FAIL (4) of 5 checks, a short form of the driver (`red.vs.txt`): `both` answers `:a1 :a2 :a1 :b2`, exit 0 |
 | `first-version-red.out.txt` | the first version of this fix | `both` right; stopped after the first refused writes (RECORDS-LOST) |
-| `green.out.txt` | the fix as committed | PASS, 16 of 16 checks |
+| `green.out.txt` | the fix as committed, the driver in two halves | PASS, 16 of 16 checks |
+| `green-whole.out.txt` | the same, the driver as committed in one run | PASS, 16 of 16 checks |
 
 The first version still failed after an edit: a fn that can call itself holds a number the session counts up, and that
 number was in the content hash. `$lf_cid` now hashes which fn of its own node it is. A closure's name still hashes the
@@ -24,7 +25,6 @@ number, as before; no closure's name changes with this commit.
 - No pair was built. The compile session ran the session image of 3ecb5486b (kernel source ff86eb2 of the scratch history)
   with the changed functions of `program_runtime.vs` and `boot.vs` emitted from source and put in place of its own
   (`splice.log.txt`), built natively. `VS_CLI_SESSION_IMAGE` names the image to `vs run`. The rest of that `vs` is as it was.
-- The driver ran in two halves side by side, each with its own empty record store. The driver as one file was not run on
-  the final version.
+- The driver ran first in two halves side by side, then whole, each time from an empty record store.
 - The C compiler is the local folder, a stand-in for the hosted one.
 - Not run on this commit: the battery, the host smoke, the whole suite.
