@@ -309,17 +309,35 @@ static int link_(int argc, char **argv) {
       posix_spawn_file_actions_destroy(&fa);
     }
     free(a);
+    /* clang's lines whole, however long: a module's link line names every object it is made of. MEASURED before
+     * (2026-12-27, the front's native build, over 10,000 objects): read into 1 MB, the line was cut in an object's
+     * name, and lld could not open "….objects/linux-x86_64.d79eac8d/9c1781a614f45fb8cc5340674fc2884b" */
+    char *text = 0;
+    size_t len = 0;
     FILE *f = fopen(tmpl, "r");
-    static char line[1 << 20];
+    if (f) {
+      size_t cap = 1 << 16, got;
+      text = malloc(cap + 1);
+      while (text && (got = fread(text + len, 1, cap - len, f)) > 0) {
+        len += got;
+        if (len == cap) { char *t = realloc(text, (cap *= 2) + 1); if (!t) { free(text); text = 0; } else text = t; }
+      }
+      if (!text) { fprintf(stderr, "cc-wasm-boot: out of memory reading clang's link line\n"); rc = 1; }
+      else text[len] = 0;
+    }
     int ran = 0;
-    if (rc != 0) { if (f) { while (fgets(line, sizeof line, f)) fputs(line, stderr); } }
-    while (rc == 0 && f && fgets(line, sizeof line, f)) {
-      char *p = line, *la[16384];
+    if (rc != 0 && text) fputs(text, stderr);
+    for (char *line = text, *next; rc == 0 && line && *line; line = next) {
+      char *p = line, **la;
+      size_t L = strcspn(line, "\r\n");
+      next = line + L + strspn(line + L, "\r\n");
+      line[L] = 0;
       while (*p == ' ') p++;
       if (*p != '"') continue;
-      line[strcspn(line, "\r\n")] = 0;
-      int k = unquote(p, la, 16384);
-      if (k < 1) continue;
+      int max = (int) (L / 2) + 2;   /* an argument is two quotes at least */
+      if (!(la = calloc((size_t) max, sizeof *la))) { fprintf(stderr, "cc-wasm-boot: out of memory\n"); rc = 1; break; }
+      int k = unquote(p, la, max);
+      if (k < 1) { free(la); continue; }
       const char *b = strrchr(la[0], '/') ? strrchr(la[0], '/') + 1 : la[0];
       const char *tool = strstr(b, "lld-link") ? "lld-link" : strstr(b, "ld64") ? "ld64.lld" : strstr(b, "wasm-ld") ? "wasm-ld"
                        : (k > 1 && (!strcmp(la[1], "-cc1") || !strcmp(la[1], "-cc1as"))) ? "clang" : "ld.lld";
@@ -329,8 +347,10 @@ static int link_(int argc, char **argv) {
       e[m] = 0;
       rc = run_argv(e);
       free(e);
+      free(la);
       ran = 1;
     }
+    free(text);
     if (f) fclose(f);
     unlink(tmpl);
     if (rc == 0 && !ran) { fprintf(stderr, "cc-wasm-boot: clang -### printed no link line\n"); rc = 1; }

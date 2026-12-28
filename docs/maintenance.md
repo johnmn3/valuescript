@@ -142,7 +142,8 @@ test-xfail=130 files in 20 areas, 30 gap ids` (after SIMD-LINK-1, below).
 **Kept outside the tiers, run when their leg changes.** Each checks a leg the tiers do not build:
 
 - `toolchain/cc-wasm-gate.vs`: R8's native front, built by clang.wasm and lld.wasm, for Linux and Windows. Run it when
-  the cc-wasm toolchain or the launcher's C changes.
+  the cc-wasm toolchain or the launcher's C changes. Its step `line` links 3,000 objects through `cc-wasm-boot` and needs no
+  engine.
 - `toolchain/check-go-caps.vs` and `toolchain/check-lpy-determinism.vs`: the Go and lpy sister legs. Run them when those
   legs change.
 - The `vs build` project gates: `toolchain/check-examples.vs`, `check-project-paths.vs`, `check-link-latency.vs`,

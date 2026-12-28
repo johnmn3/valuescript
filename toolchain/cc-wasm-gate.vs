@@ -6,6 +6,8 @@
               comes from clang.wasm too; PASS when it prints 6
      windows  <tree1> = a tree with the win32 port (release/r4-windows): vs-load.exe, vs-aot.exe, vs.exe for
               x86_64-w64-windows-gnu against mingw-w64 ($VS_CC_WASM_MINGW, $VS_CC_WASM_LIBGCC)
+     line     <tree1>: cc-wasm-boot and toolchain/cc-wasm/test/cc-wasm-long-link.c, both by the native CC, then a link of 3,000
+              objects whose line is over 1 MB; needs no engine, front or driver of the tree
      (no darwin step: Mach-O builds run only on a Mac, against its own SDK — John 2026-12-01 3:11 AM ET)
    Each step first builds the driver's native object with a NATIVE CC ($VS_CC_WASM_NATIVE_CC, default cc) into the
    host cache ($VS_CC_WASM_HOST_CACHE, default <work>/cache-host), so nothing under it calls the launcher as the host's
@@ -126,13 +128,24 @@
                                        l ["-lwinmm"]))))
     0))
 
+(defn- line [t w]
+  (let [c (str t "/toolchain/cc-wasm") boot (str w "/cc-wasm-boot") test (str w "/cc-wasm-long-link") d (str w "/line-" (System/currentTimeMillis))]
+    (sh! "mkdir" ["mkdir" "-p" d] {})
+    (product boot (sh! "cc-wasm-boot" [native-cc "-O1" (str "-I" c) "-o" boot (str c "/cc-wasm-boot.c")] {}))
+    (product test (sh! "cc-wasm-long-link" [native-cc "-O1" "-o" test (str c "/test/cc-wasm-long-link.c")] {}))
+    (println (str/join "\t" ["link of 3000 objects" (sh! "the long link" [test boot d] {})]))
+    (sh! "rm" ["rm" "-r" d] {})
+    (println "GATE-LINE: PASS")
+    0))
+
 (defn run [[step t w]]
   (try
     (case step
       "linux" (linux t w)
       "host" (linux t w)   ;; the same step on any host: the driver's default target is the host's (a Mac: Mach-O)
       "windows" (windows t w)
-      (do (println "usage: cc-wasm-gate linux|host|windows <tree> <work> (Mach-O builds run only on a Mac)") 2))
+      "line" (line t w)
+      (do (println "usage: cc-wasm-gate linux|host|windows|line <tree> <work> (Mach-O builds run only on a Mac)") 2))
     (catch Exception e (println (str "GATE " step ": FAIL " (ex-message e))) 1)))
 
 (System/exit (run (vec *command-line-args*)))

@@ -55,9 +55,51 @@
   [ctx f]
   (c/disk-lines ctx "seat-members-v1" f (fn [] (members-in (or (c/read-source ctx f) "")))))
 
+(def ^:private head-and-name
+  "an open list's first word and its second, metadata between them passed over"
+  #"\(([^\s()\[\]{}\",;]+)\s+(?:\^(?:\{[^}]*\}|[^\s()\[\]{}]+)\s+)*([^\s()\[\]{}\",;^:#'`~@]+)")
+
+(defn- class-name "a protocol's name as its interface is called (clojure.core/munge, of what such a name can hold)" [n]
+  (reduce (fn [t [a b]] (str/replace t a b)) n
+          [["-" "_"] ["?" "_QMARK_"] ["!" "_BANG_"] ["*" "_STAR_"] ["+" "_PLUS_"] [">" "_GT_"] ["<" "_LT_"] ["=" "_EQ_"]]))
+
+(defn types-in
+  "the classes a Clojure source text t makes in its namespace's package, by simple name: the name of every (def… Name …) —
+   deftype, defrecord, defprotocol, definterface, and a macro over one. A type's class is called as it is written, a
+   protocol's interface munged: both spellings are here"
+  [t]
+  (set (mapcat (fn [[_ h n]] (when (str/includes? h "def") [n (class-name n)])) (re-seq head-and-name t))))
+
+(defn generated-in "the classes a source text t names to gen-class or gen-interface: each word after a :name" [t]
+  (if (or (str/includes? t "gen-class") (str/includes? t "gen-interface"))
+    (set (map second (re-seq #":name\s+\"?([A-Za-z_$][A-Za-z0-9_.$]*)" t)))
+    #{}))
+
+(defn- clojure-source "the Clojure source of the namespace whose class is x: one of files, or a file under roots; nil for none" [roots files x]
+  (some (fn [ext]
+          (let [rel (str "/" (str/replace x "." "/") ext)]
+            (or (some (fn [f] (when (str/ends-with? f rel) f)) files)
+                (some (fn [r] (when (fs/file? (str r rel)) (str r rel))) roots))))
+        [".clj" ".cljc" ".vs"]))
+
+(defn- source-made?
+  "does Clojure source of the program make class `x`? A library's jar can hold the class files its sources compiled to beside
+   the sources. Such a class is the type its namespace makes when it is loaded, never a Java class. MEASURED before
+   (2026-12-27, usermanager): selmer's jar has selmer/node/TextNode.class and, of selmer.node's gen-class, selmer/node.class;
+   both deftypes went to the seat, where javac reads selmer.node as that class and no package, so all 11 classes failed"
+  [ctx roots files x]
+  (let [text (fn [f] (or (c/own-text ctx f) ""))
+        i (.lastIndexOf x ".")
+        in (when (pos? i) (clojure-source roots files (.slice x 0 i)))
+        own (clojure-source roots files x)]
+    (boolean (or (and in (contains? (types-in (text in)) (.slice x (inc i) (.-length x))))
+                 (and own (str/includes? (text own) "gen-class"))
+                 (some (fn [f] (contains? (c/memo ctx [:seat-generated f] (fn [] (generated-in (text f)))) x)) files)))))
+
 (defn wanted
   "the classes the files `fs` name that no .vs file serves -> {:classes [[class its-file-or-nil] …] :members #{…}}: one
-   with a class file on the class path, or a JDK name the program itself (the last of `files`) spells. A library's JDK names
+   with a class file on the class path that no Clojure source makes (source-made?), or a JDK name the program itself (the last
+   of `files`) spells. A library's JDK names
    are left as they were: it names many the program never reaches."
   [ctx files]
   (let [roots (roots-of ctx "VS_CLJ_ROOTS")
@@ -74,7 +116,8 @@
                                    (if (or (contains? (:seen acc) a) (str/starts-with? a "vs.") (str/starts-with? a "clojure.")) acc
                                        (let [p (class-file roots a)]
                                          (cond (and (or p (and (= f own) (jdk? a) (not (contains? (:builtin acc) a))))
-                                                    (not (vs-class? ctx jroots a)))
+                                                    (not (vs-class? ctx jroots a))
+                                                    (not (and p (source-made? ctx roots files a))))
                                                (-> acc (update :seen conj a) (update :classes conj [a p]))
                                                p (update acc :seen conj a)
                                                :else acc)))

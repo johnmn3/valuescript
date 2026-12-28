@@ -42,7 +42,7 @@
        (d "f" "a/in-clo")))
 
 (def ix (plan/index [["" (str "\n" (d "f" "vs.interop/register-class!"))] ["a.clj" part-a]]))
-(defn reach [used] (plan/reach ix used [] [] (fn [_] false)))
+(defn reach [used] (plan/reach ix used [] [] (fn [_] false) false))
 
 (deftest a-name-only-named-is-a-fact
   (let [r (reach ["a/plain" "a/rest-fn"])]
@@ -69,7 +69,7 @@
     (is (contains? (:run (reach ["a/box-mac"])) "k.Box/__form0")))
   (is (not (contains? (:run (reach ["a/mac"])) "k.Box/__form0")))
   (testing "a class values have from the start comes with any macro"
-    (let [run (:run (plan/reach ix ["a/mac"] [] ["k.Lid"] (fn [_] false)))]
+    (let [run (:run (plan/reach ix ["a/mac"] [] ["k.Lid"] (fn [_] false) false))]
       (is (contains? run "k.Lid/__form0"))
       (testing "and not one that only names it"
         (is (not (contains? run "k.Box/__form0")))))))
@@ -133,3 +133,33 @@
       (is (= "g" (tail "(defn f [x] (g x))")))
       (is (false? (tail "(defn f [x] x)")))
       (is (false? (tail "(defn f [x] \"a\")"))))))
+
+(def flatten-seq
+  "a library's file as instaparse.auto-flatten-seq is: a macro evals the test it is given, which looks one name up"
+  "(ns lib.f)\n(defmacro compile-if [test then else] (if (eval test) then else))\n(defmacro mix [x y] `(compile-if (resolve 'clojure.core/mix-collection-hash) (mix-collection-hash ~x ~y) ~x))\n(defn f [a b] (mix a b))\n")
+(defn listed [& texts] (plan/look-ups-listed (keep (fn [t] (plan/macro-text t nil)) texts) texts))
+
+(deftest a-look-up-whose-name-the-text-says
+  (is (= {:evals true :names ["clojure.core/mix-collection-hash"]} (listed flatten-seq)))
+  (testing "the name is given and run, and nothing else for it"
+    (let [ix (plan/index [["" (str "\n" (d "f" "clojure.core/mix-collection-hash" [] ["a/deep"]) (d "f" "a/deep") (d "f" "clojure.core/resolve" [] ["a/all"])
+                                   (d "f" "a/all") (d "f" "a/apart"))]])
+          deep ["clojure.core/resolve" "clojure.core/mix-collection-hash"]]
+      (is (= #{"clojure.core/resolve" "a/all" "clojure.core/mix-collection-hash" "a/deep"} (:run (plan/reach ix [] deep [] (fn [_] false) true))))
+      (is (contains? (:run (plan/reach ix [] deep [] (fn [_] false) false)) "a/apart") "not listed: everything")
+      (testing "a macro of the files before it that looks names up is still given everything"
+        (is (contains? (:run (plan/reach (plan/index [["" (str "\n" (d "f" "a/apart"))] ["a.clj" part-a]]) ["a/asks"] [] [] (fn [_] false) true)) "a/apart")))))
+  (testing "a call elsewhere hands the macro another look-up"
+    (is (= ["clojure.core/mix-collection-hash" "b/c"] (:names (listed flatten-seq "(ns lib.g (:require [lib.f :as f]))\n(defn g [] (f/compile-if (resolve 'b/c) 1 2))\n")))))
+  (testing "no macro runs a look-up that a function makes when it is called"
+    (is (= {:evals false :names []} (listed "(ns lib.h)\n(defmacro m [x] x)\n(defn h [s] (resolve (symbol s)))\n")))))
+
+(deftest a-look-up-of-a-made-name-is-not-listed
+  (doseq [t ["(ns a)\n(defmacro m [x] (resolve x))\n"
+             "(ns a)\n(defmacro m [x] (eval (list 'f x)))\n"
+             "(ns a)\n(defmacro m [x] (eval x))\n(defmacro n [x] `(m (resolve '~(symbol \"b\" (name x)))))\n"
+             "(ns a)\n(defn look [x] (clojure.core/ns-resolve 'b x))\n(defmacro m [x] (look x))\n"
+             "(ns a)\n(defmacro m [x] (map eval x))\n"]]
+    (is (nil? (listed t)) t))
+  (testing "nor one that a file beside it may hand to an eval"
+    (is (nil? (listed flatten-seq "(ns lib.g)\n(defn g [x] (find-ns x))\n")))))

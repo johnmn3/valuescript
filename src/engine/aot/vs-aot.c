@@ -643,10 +643,17 @@ static const char *native_path(const char *p, char *buf, size_t n) {
 #endif
 }
 static int jvm_reachable(void) { return on_path("JAVA", "java"); }
-static int native_translator(const char *cache, const char *tid, char *out, size_t n) {
+/* A SMALL MODULE IS TRANSLATED WITHOUT A JVM, where the pack has the native translator: a JVM's start is most of such a
+ * module's build. The C is the same bytes (toolchain/build-modc-native.vs's gate). MEASURED (2026-12-27, x86_64, 4 cores): a
+ * record of 174 B took 6-7 ms and one of 3,978 B 10 ms natively; a compile session's 215 records 37,956 ms through a JVM
+ * each. A large module stays with the JVM where there is one: it has the larger heap, and is the faster there (one of 11 C
+ * files: 1,781 ms, natively 2,975). */
+#define NATIVE_BYTES (64 * 1024)
+/* bytes: the module's size; 0 when it is not known (asked in general) */
+static int native_translator(const char *cache, const char *tid, long long bytes, char *out, size_t n) {
   const char *given = getenv("VS_AOT_MODC");
   if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
-  if (jvm_reachable()) return 0;
+  if (jvm_reachable() && (bytes <= 0 || bytes > NATIVE_BYTES)) return 0;
   char dir[4300], rel[200];
   snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
   snprintf(out, n, "%s/modc" EXE_SUFFIX, dir);
@@ -674,7 +681,7 @@ static int emitter_say(void) {
   char cache[4096], tid[65], nat[4400], modc[4500], enc[4400], cls[4400], cc[4500];
   toolchain_id(tid);
   cache_dir(cache, sizeof cache);
-  if (native_translator(cache, tid, nat, sizeof nat)) { printf("native %s\n", nat); return 0; }
+  if (native_translator(cache, tid, 0, nat, sizeof nat)) { printf("native %s\n", nat); return 0; }
   if (!jvm_reachable()) {
     printf("none there is no Java on PATH, and this engine pack has no native module compiler for it\n");
     return 1;
@@ -700,10 +707,11 @@ static void die_too_large(const char *log) {   /* vs.c tier_done reads these wor
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 /* the C emitter made ready: the native module compiler at `nat` (*nativep 1), or a JVM's class path (jar, cls), its classes compiled
  * once; its result: 1 ready, 0 not (the log says why) */
-static int emitter_ready(const char *cache, const char *tid, const char *log, char *nat, size_t nn, int *nativep, char *jar, size_t jn,
+static int emitter_ready(const char *cache, const char *tid, const char *wasm, const char *log, char *nat, size_t nn, int *nativep, char *jar, size_t jn,
                          char *cls, size_t cn, int *killed) {
   char src[4300], modc[4500], clsclass[4500], clstmp[4500];
-  int ok = 1, native = native_translator(cache, tid, nat, nn);   /* no JVM: ModC as a native executable */
+  struct stat ws;
+  int ok = 1, native = native_translator(cache, tid, !wasm || stat(wasm, &ws) ? 0 : (long long) ws.st_size, nat, nn);   /* ModC as a native executable */
   if (!native && !ensure_jar(cache, jar, jn, log)) ok = 0;
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
@@ -752,7 +760,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   mkdirs(cdir);
   snprintf(log, sizeof log, "%s/build.log", cdir);
   char nat[4400];
-  int native = 0, ok = emitter_ready(cache, tid, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
+  int native = 0, ok = emitter_ready(cache, tid, wasm, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
   /* emit */
   if (ok) {
     const char *java = getenv("JAVA");
@@ -767,7 +775,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     char nw[4400], no[4400], nn[4400];
     char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(out, no, sizeof no), "--split", SPLIT,
                      names ? "--names" : 0, (char *) native_path(names, nn, sizeof nn), 0};
-    if (native) fprintf(stderr, "vs-aot: no JVM: emitting with the native module compiler %s\n", nat);
+    if (native && !jvm_reachable()) fprintf(stderr, "vs-aot: no JVM: emitting with the native module compiler %s\n", nat);
     if (!run_kill_retry(native ? nargv : argv, log, &killed) || !exists(out)) {
       ok = 0;
       if (killed) {
@@ -1855,7 +1863,7 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
     snprintf(failed, sizeof failed, "%s.toolarge/build.log", keydir);
     if (exists(failed) && !(retry && !strcmp(retry, "1"))) {
       char nat[4400];
-      if (native_translator(cache, tid, nat, sizeof nat)) die_too_large(failed);
+      if (native_translator(cache, tid, 0, nat, sizeof nat)) die_too_large(failed);
     }
     if (build == 2) note("vs-aot: emitting module %s %.12s (key %.12s) for its plan\n", CUR_MODULE, mhex, key);
     else note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
@@ -1957,7 +1965,7 @@ static void records_build(const char *cache, const char *tid, const char *rhex, 
   if (fclose(f)) die(73, "records: the list", list);
   double t = now_ms();
   snprintf(CUR_MODULE, sizeof CUR_MODULE, "%d definitions", n);
-  int ok = emitter_ready(cache, tid, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
+  int ok = emitter_ready(cache, tid, NULL, log, nat, sizeof nat, &native, jar, sizeof jar, cls, sizeof cls, &killed);
   if (ok) {
     const char *java = getenv("JAVA");
     char cp[9000], xmx[32], nl[4800], nc[4800];

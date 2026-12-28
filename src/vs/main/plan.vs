@@ -280,15 +280,16 @@
    them that are run whatever they are (what the files' own macros and statements name). A macro is run, and what it reaches:
    every name it was built against or its code holds, the closures it makes, each statement that may change a value it
    reaches, and those that say what a class it names is, or one of the classes values have from the start (builtin: their
-   names). A macro that looks a name up as it runs (askers) is given everything. What is only named is a fact, and so are the definitions some record inlines or that take the rest of their
+   names). A macro that looks a name up as it runs (askers) is given everything; one of the loaded files is not where their texts
+   say each name (listed: look-ups-listed), which are among deep then. What is only named is a fact, and so are the definitions some record inlines or that take the rest of their
    arguments among those no text names, the compiler's own (own?: a def -> is it of the served stream)"
-  [ix used deep builtin own?]
+  [ix used deep builtin own? listed]
   (let [seeds (into (set (mapcat (fn [n] (stands ix n)) deep))
                     (filter (fn [m] (some (fn [d] (flag? d "m")) (defs-of ix m))) (mapcat (fn [n] (stands ix n)) used)))
         ch (delay (changing ix))
         ;; what a macro runs is what its code names; a macro its records were only built against was run by their own compile
-        asks? (or (some askers deep)
-                  (loop [work (vec seeds) seen #{}]
+        asks? (or (and (not listed) (some askers deep))
+                  (loop [work (vec (remove askers seeds)) seen #{}]
                     (if (empty? work) false
                         (let [n (peek work) work (pop work)]
                           (if (contains? seen n) (recur work seen)
@@ -555,6 +556,24 @@
                                                  (recur (next gs) (+ (:root g) (:roots g)) (conj out (str (str/join (repeat (- (:root g) at) "nil\n")) (:text g))))
                                                  out)))]])))
                            by))}))
+
+(def ^:private said-look-up "a look-up of one quoted name" #"\((?:clojure\.core/)?(?:resolve|requiring-resolve|find-var)\s+'([^\s()\[\]{}\"`~@^,;\\']+)\s*\)")
+(def ^:private given-eval "an eval of a macro's argument or of a local" #"\((?:clojure\.core/)?eval\s+[^\s()\[\]{}\"`~@^,;\\':]+\s*\)")
+
+(defn look-ups-listed
+  "the names the loaded files look up while they are compiled, when their texts say each one, else nil: every definition could be
+   meant then. macros: their macro-texts; texts: the whole ones. A look-up of a quoted name says it. An eval of a macro's argument runs what
+   a caller wrote, which is in one of the texts, unless a macro makes names. MEASURED before (2026-12-27, a pack's first launch
+   of three lines over instaparse, whose auto-flatten-seq asks (eval test) of (resolve 'clojure.core/mix-collection-hash)): all
+   14,224 records installed for it"
+  [macros texts]
+  (let [evals? (boolean (some (fn [t] (re-find given-eval t)) macros))
+        plain (fn [t] (tokens (str/replace (str/replace t said-look-up " ") given-eval " ")))
+        bare (fn [t] (let [i (.lastIndexOf t "/")] (if (and (pos? i) (> (.-length t) 1)) (.slice t (inc i) (.-length t)) t)))
+        none-of (fn [ts words] (not-any? (fn [t] (some (fn [w] (contains? words (bare w))) (plain t))) ts))]
+    (when (and (none-of macros records/look-ups)
+               (or (not evals?) (and (none-of macros #{"symbol" "intern" "read-string" "read"}) (none-of texts records/look-ups))))
+      {:evals evals? :names (vec (distinct (mapcat (fn [t] (map second (re-seq said-look-up t))) (if evals? texts macros))))})))
 
 (defn macro-text
   "the part of a text its own compile may run: nil when the file has no macro (own: its definitions as they stood, nil for

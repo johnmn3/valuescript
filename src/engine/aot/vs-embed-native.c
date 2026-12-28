@@ -392,6 +392,8 @@ static void rb_key(const uint8_t *b, size_t n, bjob_t *j, char key[65]) {
   if (j->bt.lib) snprintf(j->so, sizeof j->so, "%s", layer_path);
   j->bt.hit = j->bt.lib || access(j->so, R_OK) == 0;
 }
+static long n_built;            /* modules vs-aot built for this session, and how long it took */
+static long long ns_built;
 static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   char key[65], in[4500], cfile[4500];
   rb_key(b, n, j, key);
@@ -411,6 +413,8 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
     char *bav[] = {engine_path, "--build", in, NULL};
     int rc = run_capture(bav, got, sizeof got);
     j->bt.cc_ns = now_ns() - t0;
+    n_built++;
+    ns_built += j->bt.cc_ns;
     unlink(in);
     rmdir(tmpd);
     if (rc != 0 || access(got, R_OK)) { j->why = strdup("build: vs-aot --build failed"); return; }
@@ -1014,6 +1018,7 @@ typedef struct {
   size_t irn, wasmn;
   uint64_t *open;              /* the leaf addresses its module had as constants (vs-lift.h), its imports k.<n>; never written again */
   int nopen;
+  int later;                   /* placed, its native code not made yet (BUILT AT THE FIRST CALL); its bytes are wasm/wasmn */
 } rec_t;
 static rec_t recs[MAXREC];
 static int nrecs;
@@ -1177,7 +1182,12 @@ static int rec_add_interp(int k, const char *path, const uint8_t *b, size_t n, i
           ens / 1000, (t2 - t1) / 1000, irn);
   return i;
 }
+static int rec_add_at(int at, int k, const char *path, const uint8_t *b, size_t n, int kernel, char **why);
 static int rec_add(int k, const char *path, const uint8_t *b, size_t n, int kernel, char **why) {
+  return rec_add_at(-1, k, path, b, n, kernel, why);
+}
+/* at: the slot of a record placed without its native code, which gets it now; -1 a new one */
+static int rec_add_at(int at, int k, const char *path, const uint8_t *b, size_t n, int kernel, char **why) {
   char so[4500];
   build_t bt;
   long long t0 = now_ns();
@@ -1210,17 +1220,107 @@ static int rec_add(int k, const char *path, const uint8_t *b, size_t n, int kern
   int np;
   if (!rec_params(m, kernel, &np, why)) return -1;
   pthread_mutex_lock(&rec_mu);
-  if (nrecs == MAXREC) { pthread_mutex_unlock(&rec_mu); *why = strdup("too-many-records"); return -1; }
-  int i = nrecs++;
-  recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1};
+  if (at < 0 && nrecs == MAXREC) { pthread_mutex_unlock(&rec_mu); *why = strdup("too-many-records"); return -1; }
+  int i = at < 0 ? nrecs++ : at;
+  if (at < 0) recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1};
+  else { recs[i].compile_ns = t2 - t0; recs[i].bt = bt; recs[i].dl_ns = t2 - t1; recs[i].mod = m; }
   recs[i].open = open;
   recs[i].nopen = nv;
   pthread_mutex_unlock(&rec_mu);
   build_note(k, n, &recs[i]);
   return i;
 }
-/* record k from the bytes the image wrote (moved, never read for meaning); -> its slot or -1 */
-static int rec_compile(int k, char **why) {
+/* ── A DEFINITION'S NATIVE CODE IS BUILT AT ITS FIRST CALL. A compile runs the program's macros, what they call and its
+ * top-level statements; the other definitions it only stores. Each was built when it was placed all the same. MEASURED
+ * before (2026-12-27, an engine pack's first `vs run`, usermanager's libraries, 4 cores): 1,373 modules built in the
+ * session, which was at instaparse after 2,015 s.
+ * So a definition whose native code is not there yet is placed without it: its row is allocated and entered as any other's, and
+ * holds stubs with its signatures. The first call through one builds and instantiates the module on the calling thread, sets the
+ * row to the module's own functions, and calls the one it was for; a copy of the stub's ref taken before goes on forwarding.
+ * It is for a module whose placing does nothing but that (rec_plain): no start, no data, no element, no global of its own or
+ * imported, so when it is instantiated nobody can tell. A build that fails at the call is a trap that names the record: the
+ * same end a failed load had. ── */
+/* a session record of the one shape the image writes for a function: its exports $entry and invoke.d0-d3, all i32 -> i32,
+ * d<j> of j + 2; -> $entry's parameter count, or -1 */
+static int rec_plain(const uint8_t *b, size_t n) {
+  lift_in r = {b + 8, b + n, 0};
+  int types[256], funcs[1024], nt = 0, nf = 0, entry = -1, ds = 0;
+  if (n < 8 || memcmp(b, "\0asm\1\0\0\0", 8)) return -1;
+  while (r.p < r.e && !r.bad) {
+    int id = *r.p++;
+    uint64_t len = li_leb(&r);
+    if (r.bad || len > (uint64_t) (r.e - r.p)) return -1;
+    lift_in s = {r.p, r.p + len, 0};
+    r.p += len;
+    if (id == 10 || id == 0) continue;
+    uint64_t c = li_leb(&s);
+    if (id == 1) {
+      for (; c-- && !s.bad; nt++) {   /* the i32 count of (i32 …) -> i32, else -1 */
+        if (nt == 256 || s.p >= s.e || *s.p++ != 0x60) return -1;
+        uint64_t k = li_leb(&s);
+        types[nt] = (int) k;
+        while (k-- && !s.bad) if (li_leb(&s) != 0x7f) types[nt] = -1;
+        k = li_leb(&s);
+        if (k != 1) types[nt] = -1;
+        while (k-- && !s.bad) if (li_leb(&s) != 0x7f) types[nt] = -1;
+      }
+    } else if (id == 2) {
+      for (; c-- && !s.bad;) {
+        li_skip(&s, li_leb(&s));
+        li_skip(&s, li_leb(&s));
+        int kd = !s.bad && s.p < s.e ? *s.p++ : 9;
+        uint64_t f = li_leb(&s);
+        if (kd == 0) { if (nf == 1024 || f >= (uint64_t) nt) return -1; funcs[nf++] = types[f]; }
+        else if (kd == 2) { li_leb(&s); if (f & 1) li_leb(&s); }
+        else return -1;
+      }
+    } else if (id == 3) {
+      for (; c-- && !s.bad;) { uint64_t f = li_leb(&s); if (nf == 1024 || f >= (uint64_t) nt) return -1; funcs[nf++] = types[f]; }
+    } else if (id == 7) {
+      for (; c-- && !s.bad;) {
+        uint64_t l = li_leb(&s);
+        const char *nm = (const char *) s.p;
+        li_skip(&s, l);
+        int kd = !s.bad && s.p < s.e ? *s.p++ : 9;
+        uint64_t f = li_leb(&s);
+        if (s.bad || kd != 0 || f >= (uint64_t) nf) return -1;
+        if (l == 6 && !memcmp(nm, "$entry", 6)) entry = funcs[f];
+        else if (l == 9 && !memcmp(nm, "invoke.d", 8) && nm[8] >= '0' && nm[8] <= '3' && funcs[f] == nm[8] - '0' + 2) ds |= 1 << (nm[8] - '0');
+        else return -1;
+      }
+    } else return -1;
+    if (s.bad) return -1;
+  }
+  return r.bad || ds != 15 ? -1 : entry;
+}
+/* is its native code there already, in the pack or the cache? */
+static int rec_there(const uint8_t *b, size_t n) {
+  bjob_t j;
+  char key[65];
+  int32_t *vals;
+  int nv;
+  size_t ln;
+  uint8_t *lb = vs_lift(b, n, &ln, &vals, &nv);
+  rb_key(lb ? lb : b, lb ? ln : n, &j, key);
+  free(lb);
+  free(vals);
+  return j.bt.hit;
+}
+static int n_later, n_first_call;
+static int rec_later(int k, const uint8_t *b, size_t n, int np, char **why) {
+  uint8_t *wb = malloc(n);
+  memcpy(wb, b, n);
+  pthread_mutex_lock(&rec_mu);
+  if (nrecs == MAXREC) { pthread_mutex_unlock(&rec_mu); free(wb); *why = strdup("too-many-records"); return -1; }
+  int i = nrecs++;
+  recs[i] = (rec_t) {.k = k, .nparams = np, .row = -1, .kind = -1, .wasm = wb, .wasmn = n, .later = 1};
+  n_later++;
+  pthread_mutex_unlock(&rec_mu);
+  return i;
+}
+/* record k from the bytes the image wrote (moved, never read for meaning); fn: its request says it is a function, which a load
+ * does not run; -> its slot or -1 */
+static int rec_compile(int k, int fn, char **why) {
   pthread_mutex_lock(&rec_mu);
   for (int i = 0; i < nrecs; i++) if (recs[i].k == k) { pthread_mutex_unlock(&rec_mu); return i; }
   pthread_mutex_unlock(&rec_mu);
@@ -1229,7 +1329,8 @@ static int rec_compile(int k, char **why) {
   size_t n = 0;
   uint8_t *b = read_file(path, &n);
   if (!b) { *why = strdup("no-module-file"); return -1; }
-  int i = rec_add(k, path, b, n, 0, why);
+  int np = fn && !rec_tier_interp ? rec_plain(b, n) : -1;
+  int i = np >= 0 && !rec_there(b, n) ? rec_later(k, b, n, np, why) : rec_add(k, path, b, n, 0, why);
   free(b);
   return i;
 }
@@ -1507,6 +1608,101 @@ static int kern_fill(thr_t *th, int id, int ri) {
   if (th->tid == 0) row_record(th, id, ri, R, 1);
   return 1;
 }
+/* the stubs of a record placed without its native code (BUILT AT THE FIRST CALL), one ref for each invoke.d<j> */
+typedef struct {
+  vs_ref r[4];                 /* what the row holds until the first call: the record's signatures, a stub, own below */
+  const vs_ref *own[4];        /* the module's own functions, set once (release), read by every stub (acquire) */
+  vs_inst self;                /* the stubs' instance: host is this */
+  thr_t *th;
+  int ri;
+} later_t;
+static pthread_mutex_t later_mu = PTHREAD_MUTEX_INITIALIZER;
+/* -> NULL, or why not */
+static char *later_build(later_t *L) {
+  rec_t *r = &recs[L->ri];
+  char *why = NULL, path[4200];
+  int nstub = 0;
+  snprintf(path, sizeof path, "%s/m%d.wasm", host_dir, r->k);
+  pthread_mutex_lock(&later_mu);
+  int ok = r->mod || rec_add_at(L->ri, r->k, path, r->wasm, r->wasmn, 0, &why) >= 0;
+  if (ok && !L->th->inst[L->ri]) ok = rec_instantiate(L->th, L->ri, &nstub, &why);
+  if (ok && !L->own[0]) {
+    vs_table *t = img_I->tables[tbl_export(L->th)->index];
+    for (int j = 3; j >= 0; j--) {
+      char nm[16];
+      snprintf(nm, sizeof nm, "invoke.d%d", j);
+      const vs_ref *f = func_ref(r->mod, L->th->inst[L->ri], export_find(r->mod, nm)->index);
+      const vs_ref **e = &t->e[4 * (uint64_t) r->row + j];
+      if (*e == &L->r[j]) __atomic_store_n(e, f, __ATOMIC_RELEASE);
+      __atomic_store_n(&L->own[j], f, __ATOMIC_RELEASE);
+    }
+    r->later = 0;
+    n_first_call++;
+  }
+  pthread_mutex_unlock(&later_mu);
+  return ok ? NULL : why ? why : strdup("?");
+}
+static const vs_ref *later_own(vs_inst *I, int j) {
+  later_t *L = I->host;
+  const vs_ref *f = __atomic_load_n(&L->own[j], __ATOMIC_ACQUIRE);
+  if (!f) {
+    int was = L->th->host.armed;   /* the build is the embedder's own code: a fault in it is no guest trap (img_fd_read) */
+    L->th->host.armed = 0;
+    char *why = later_build(L);
+    L->th->host.armed = was;
+    if (why) {
+      char m[400];
+      snprintf(m, sizeof m, "record %d: its native code could not be made at its first call: %s", recs[L->ri].k, why);
+      fprintf(stderr, "vs-embed-native: %s\n", m);
+      free(why);
+      vs_trap(I, m);
+    }
+    f = L->own[j];
+  }
+  return f;
+}
+static int32_t later_d0(vs_inst *I, int32_t a, int32_t b) {
+  const vs_ref *f = later_own(I, 0);
+  return ((int32_t (*)(vs_inst *, int32_t, int32_t)) f->fn)(f->inst, a, b);
+}
+static int32_t later_d1(vs_inst *I, int32_t a, int32_t b, int32_t c) {
+  const vs_ref *f = later_own(I, 1);
+  return ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t)) f->fn)(f->inst, a, b, c);
+}
+static int32_t later_d2(vs_inst *I, int32_t a, int32_t b, int32_t c, int32_t d) {
+  const vs_ref *f = later_own(I, 2);
+  return ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t, int32_t)) f->fn)(f->inst, a, b, c, d);
+}
+static int32_t later_d3(vs_inst *I, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e) {
+  const vs_ref *f = later_own(I, 3);
+  return ((int32_t (*)(vs_inst *, int32_t, int32_t, int32_t, int32_t, int32_t)) f->fn)(f->inst, a, b, c, d, e);
+}
+static later_t *laters[MAXREC];
+/* the row of a record placed without its native code; -> 1 as table_fill */
+static int later_fill(thr_t *th, int id, int ri) {
+  static void *const stubs[4] = {(void *) later_d0, (void *) later_d1, (void *) later_d2, (void *) later_d3};
+  static const char *const sigs[4] = {"ii:i", "iii:i", "iiii:i", "iiiii:i"};
+  const vsmod_export *tx = tbl_export(th);
+  if (!tx) { row("X %d %d %d 0 0 0 load no-tbl", id, th->tid, recs[ri].k); return 0; }
+  int R = row_alloc(th, ri, tx);
+  if (R < 0) { row("X %d %d %d 0 0 0 load no-row", id, th->tid, recs[ri].k); return 0; }
+  vs_table *t = img_I->tables[tx->index];
+  if (!tbl_reach(th, id, ri, t, R)) return 0;
+  later_t *L = zalloc(1, sizeof *L);
+  L->th = th;
+  L->ri = ri;
+  L->self.thr = &th->vt;
+  L->self.memory = img_mem;
+  L->self.mem = img_mem->base;
+  L->self.host = L;
+  for (int j = 0; j < 4; j++) {
+    L->r[j] = (vs_ref) {vs_sigcode(sigs[j]), stubs[j], &L->self};
+    t->e[4 * (uint64_t) R + j] = &L->r[j];
+  }
+  laters[ri] = L;
+  row_record(th, id, ri, R, 0);
+  return 1;
+}
 static int32_t last_form_value;
 static int last_form_ran;
 /* a load on one thread (vs-embed.c load_on): instantiate, fill the row, run a form record once on the loading thread */
@@ -1515,14 +1711,16 @@ static void load_on(thr_t *th, int id, int ri) {
   int nstub = 0;
   char *why = NULL;
   long long t0 = now_ns();
-  if (!rec_instantiate(th, ri, &nstub, &why)) {
+  int later = recs[ri].later && th->tid == 0;
+  if (recs[ri].later && !later && laters[ri]) why = later_build(laters[ri]);   /* a worker's own instance needs the module */
+  if (why || !later && !rec_instantiate(th, ri, &nstub, &why)) {
     row("X %d %d %d 0 0 0 load %s", id, th->tid, recs[ri].k, why);
     free(why);
     return;
   }
   long long t1 = now_ns();
   th->have[ri] = 1;
-  int filled = recs[ri].kernel ? kern_fill(th, id, ri) : table_fill(th, id, ri);
+  int filled = later ? later_fill(th, id, ri) : recs[ri].kernel ? kern_fill(th, id, ri) : table_fill(th, id, ri);
   long long t2 = now_ns();
   const char *st = "held";
   char *tw = NULL;
@@ -1554,6 +1752,10 @@ static void load_on(thr_t *th, int id, int ri) {
 }
 static void call_on(thr_t *th, int id, int ri, int argc, const int32_t *argv) {
   if (!th->have[ri]) { row("X %d %d %d 0 0 0 call not-loaded-on-thread", id, th->tid, recs[ri].k); return; }
+  if (recs[ri].later && laters[ri]) {
+    char *why = later_build(laters[ri]);
+    if (why) { row("X %d %d %d 0 0 0 call %s", id, th->tid, recs[ri].k, why); free(why); return; }
+  }
   const vsmod_export *x = export_find(recs[ri].mod, "$entry");
   if (!x || x->kind != VSMOD_FUNC) { row("X %d %d %d 0 0 0 call no-$entry", id, th->tid, recs[ri].k); return; }
   const vs_ref *r = func_ref(recs[ri].mod, th->inst[ri], x->index);
@@ -1791,13 +1993,18 @@ static char *serve_frame(char *json) {
     for (int j = 0; j < cnt && j < MAXREC; j++) { ks[j] = k0 + j; kinds[j] = -1; }
   }
   last_form_ran = 0;
-  prebuild(ks, cnt < 256 ? cnt : 256);
+  {   /* ahead of the loads: what they run. A function's code waits for its first call */
+    static int run[256];
+    int nr = 0;
+    for (int j = 0; j < cnt && nr < 256; j++) if (rec_tier_interp || (kinds[j] != 1 && kinds[j] != 5)) run[nr++] = ks[j];
+    prebuild(run, nr);
+  }
   for (int pass = 0; pass < 2; pass++)
     for (int j = 0; j < cnt; j++) {
       if ((kinds[j] == 1 || kinds[j] == 5) != (pass == 0) && kinds[j] >= 0) continue;
       if (kinds[j] < 0 && pass == 0) continue;
       char *w = NULL;
-      int ri = rec_compile(ks[j], &w);
+      int ri = rec_compile(ks[j], kinds[j] == 1 || kinds[j] == 5, &w);
       if (ri < 0) { char *a = delta_error(rid, w ? w : "compile"); free(w); return a; }
       if (kinds[j] >= 0) recs[ri].kind = kinds[j];
       load_on(&session_thr, id, ri);
@@ -2057,7 +2264,7 @@ static void serve(void) {
       }
       for (int k = k0; k < k1; k++) {
         char *why = NULL;
-        int ri = rec_compile(k, &why);
+        int ri = rec_compile(k, 0, &why);
         if (ri < 0) { row("X %d 0 %d 0 0 0 load %s", id, k, why); free(why); continue; }
         load_everywhere(id, ri);
         if (recs[ri].nparams == argc) last = ri;
@@ -2266,6 +2473,8 @@ int main(int argc, char **argv) {
       if (recs[r].im0->ready) promoted++;
       swapped += recs[r].im0->nswapped;
     }
+    fprintf(stderr, "vs-embed-native: native code: %ld modules built in %lld ms; %d functions placed without it, %d of them called\n",
+            n_built, ns_built / 1000000, n_later, n_first_call);
     fprintf(stderr, "vs-embed-native: records %d: %d from the cache, %d built at load, %d interpreted (%d promoted, %u "
                     "functions swapped; tier %s, promote at %u)\n", nrecs, hit, built, interp, promoted, swapped,
             rec_tier_interp ? "interp" : "native", rec_promote);
