@@ -81,8 +81,9 @@
 (defn facts
   "what the choice of a program's files reads in the text of one of them beside its namespace forms (their marks cover
    those: run.vs meanings): two texts of the file at path with the same facts compose the same program. nil when it is of a kind
-   this does not cover. members?: the program runs with a seat, which is of the member names its files spell"
-  [ctx path text members?]
+   this does not cover. java: the program's own folders of Java namespaces, the first its seat's when it runs with one,
+   which is another seat's when a file spells a member it was built without"
+  [ctx path text java]
   (when-not (or (= "cljs" (c/file-dialect ctx path)) (str/includes? text "register-class!"))
     [(vec (distinct (j/java-scan text)))
      (vec (distinct (j/made-classes text)))
@@ -91,7 +92,9 @@
      (vec (distinct (map second (re-seq #"\((?:clojure\.java\.io|io)/resource\s+\"([^\"\\]+)\"" text))))
      (when (str/includes? text "js/") (vec (distinct (re-seq #"js/[A-Za-z0-9_.$-]+" text))))
      (filterv (fn [m] (str/includes? text (str m "/"))) c/default-modules)
-     (when members? (seat/members-in text))]))
+     (when java
+       (let [without (seat/unspelled (first (fs/colon-fields java)))]
+         (filterv (fn [m] (or (nil? without) (contains? without m))) (seat/members-in text))))]))
 
 ;; ── a file's kept parts ──────────────────────────────────────────────────────────────────────────────────────────────
 

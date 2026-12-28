@@ -649,13 +649,18 @@ static int jvm_reachable(void) { return on_path("JAVA", "java"); }
  * each. A large module stays with the JVM where there is one: it has the larger heap, and is the faster there (one of 11 C
  * files: 1,781 ms, natively 2,975). A program's own definitions (--records) are many small modules in one list, so they are
  * translated natively too: with a JVM, a first launch fetched the Endive jar and compiled this repository's own emitter with
- * the user's javac first. Test: aot/test/no-java.c. */
+ * the user's javac first. A large module is translated natively too while the JVM's emitter is not made ready here (its
+ * classes compiled, for which the Endive jar is there): the seat of a program's Java classes, 6 MB, made a first launch
+ * fetch and compile it (2026-12-27). One too large for the native translator's heap goes to the JVM (emit_c). Test:
+ * aot/test/no-java.c. */
 #define NATIVE_BYTES (64 * 1024)
+static int JVM_ONLY;   /* the native translator ran out of its heap on this module, and there is a JVM */
+static int emitter_compiled(const char *cache);
 /* bytes: the module's size (1: a list of small ones); 0 when it is not known (asked in general) */
 static int native_translator(const char *cache, const char *tid, long long bytes, char *out, size_t n) {
   const char *given = getenv("VS_AOT_MODC");
   if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
-  if (jvm_reachable() && (bytes <= 0 || bytes > NATIVE_BYTES)) return 0;
+  if (jvm_reachable() && (JVM_ONLY || ((bytes <= 0 || bytes > NATIVE_BYTES) && emitter_compiled(cache)))) return 0;
   char dir[4300], rel[200];
   snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
   snprintf(out, n, "%s/modc" EXE_SUFFIX, dir);
@@ -675,6 +680,15 @@ static void emitter_classes(const char *cache, const char *modc, const char *enc
   snprintf(both, sizeof both, "%s\n%s\n", a, e);
   sha_str(both, srchex);
   snprintf(cls, n, "%s/.toolchain/emit-c-%.16s", cache, srchex);
+}
+static int emitter_compiled(const char *cache) {   /* the JVM's emitter stands in the toolchain, its classes compiled */
+  char modc[4500], enc[4400], cls[4400], cc[4500];
+  snprintf(modc, sizeof modc, "%s/../emit-c/spike/modc/ModC.java", aot_dir());
+  encoding_patch(enc, sizeof enc);
+  emitter_classes(cache, modc, enc, cls, sizeof cls);
+  if (!cls[0]) return 0;
+  snprintf(cc, sizeof cc, "%s/spike/modc/ModC.class", cls);
+  return exists(cc);
 }
 /* `vs-aot --emitter`: what this machine can emit a new module's C with, one line — `native <path>`, `java`, or
  * `none <why, in plain words>` (exit 1). The launcher asks it before it compiles a line's definitions, to say why it
@@ -789,6 +803,15 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     }
     else logf_(log, native ? "vs-aot: emit-c with the native module compiler (%s), %.0f ms\n"
                            : "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+  }
+  if (!ok && native && log_has(log, NATIVE_OOM) && jvm_reachable() && !JVM_ONLY && !getenv("VS_AOT_MODC")) {
+    note("vs-aot: too large for the native module compiler's heap: the JVM emits it\n");
+    rm_rf(tmp);
+    unlock(lock);
+    JVM_ONLY = 1;
+    emit_c(wasm, names, cache, keydir, tid);
+    JVM_ONLY = 0;
+    return;
   }
   if (!ok && native && log_has(log, NATIVE_OOM)) {
     snprintf(failed, sizeof failed, "%s.toolarge", keydir);
@@ -1865,11 +1888,13 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
     snprintf(failed, sizeof failed, "%s.toolarge/build.log", keydir);
     if (exists(failed) && !(retry && !strcmp(retry, "1"))) {
       char nat[4400];
+      JVM_ONLY = 1;   /* a Java has come: it builds this one, whether its emitter is ready or not */
       if (native_translator(cache, tid, 0, nat, sizeof nat)) die_too_large(failed);
     }
     if (build == 2) note("vs-aot: emitting module %s %.12s (key %.12s) for its plan\n", CUR_MODULE, mhex, key);
     else note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
     emit_c(wasm, named ? names : 0, cache, keydir, tid);
+    JVM_ONLY = 0;
   }
   {
     char cdir[4300];

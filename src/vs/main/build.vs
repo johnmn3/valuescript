@@ -1166,8 +1166,8 @@
           (and (seq todo) (< (count running) njobs))
           (recur (rest todo) (assoc running (start (first todo)) (first todo)) any?)
           (seq running)
-          (let [r (h/proc-wait nil) i (get running (:id r))]
-            (recur todo (dissoc running (:id r)) (or (done! i (:exit r)) any?)))
+          (let [r (h/proc-wait nil) i (get running (:id r))]   ; nil: another's child (a seat's native build, seat.vs)
+            (recur todo (dissoc running (:id r)) (or (and i (done! i (:exit r))) any?)))
           any? d
           :else (do (errln! ctx "vs: compile: no hydrated window read") nil))))))
 
@@ -2051,7 +2051,7 @@
         (let [w (first todo)] (recur (rest todo) (assoc running (start w) w)))
         (seq running)
         (let [r (h/proc-wait nil) w (get running (:id r))]
-          (fs/write-file (str lk "/s" (first w) "/rc.txt") (str (:exit r) "\n"))
+          (when w (fs/write-file (str lk "/s" (first w) "/rc.txt") (str (:exit r) "\n")))   ; nil: another's child (seat.vs native!)
           (recur todo (dissoc running (:id r))))
         :else nil))))
 

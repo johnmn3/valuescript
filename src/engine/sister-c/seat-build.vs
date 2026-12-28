@@ -5,10 +5,13 @@
    in the vs process.\" It replaces the bash seat.sh and the build.sh it called (deleted 2026-12-19; the pipeline runs
    no bash).
 
-     vs-aot --host --inherit-env --dir /::/ seat-build.wasm <repo-root> <classes.txt> <out.wasm> [--members=<file>] [--at=<path>] [<jar or folder> …]
+     vs-aot --host --inherit-env --dir /::/ seat-build.wasm <repo-root> <classes.txt> <out.wasm> [--members=<file>] [--at=<path>] [--native=<vs-aot>] [<jar or folder> …]
 
-   prints `SEAT <out.wasm>` and `SEAT-SRC <out>.vs-src` (the VS namespace of each served class, GenSeat's: a source
-   root a program requires them from), then `SEAT ok`; exit 0, or 1 with a `SEAT FAIL <why>` line.
+   prints `SEAT-SRC <out>.vs-src` (the VS namespace of each served class, GenSeat's: a source root a program requires them
+   from) as soon as that folder stands whole, before the rest is begun: a compile needs no more. Then `SEAT <out.wasm>` and
+   `SEAT ok`; exit 0, or 1 with a `SEAT FAIL <why>` line, or `SEAT KILLED <why>` when a signal ended one of its children
+   (the machine ran out of memory, say): no fault of the classes. <out.wasm> gets its name when it is whole, so a folder without
+   it is no seat, whenever its builder ended. --native: that engine makes the module's native code last (`SEAT-NATIVE ok`).
 
    THE STEPS, each a child the bridge's proc family runs:
      1  the pinned inputs (src/engine/endive-jit-teavm/test/fixtures/pins.txt, sha256-checked): TeaVM 0.14.1's jars
@@ -57,12 +60,13 @@
 (def parts "the folder the pack's parts are made into, nil in any other run" (some (fn [a] (when (s/starts? a "--parts=") (subs a 8))) args))
 
 (defn- fail [& xs] (throw (ex-info (apply str xs) {})))
+(defn- ended "fail, of a child that ended as r says" [r & xs] (throw (ex-info (apply str xs) {:killed (some? (:signal r))})))
 (defn- run [argv & [opts]] (host/proc-run (vec argv) (merge {:out :capture :err :capture :in :null :env jvm-env} opts)))
 (defn- run! [what argv & [opts]]
   (let [r (run argv opts)]
     (when-not (= 0 (:exit r))
       (let [t (str (:err r) (:out r))]
-        (fail what " failed (rc " (:exit r) "): " (subs t (max 0 (- (count t) 3000))))))
+        (ended r what " failed (rc " (:exit r) "): " (subs t (max 0 (- (count t) 3000))))))
     r))
 (defn- file-sha [p] (when (s/exists? p) (first (str/split (str (:out (run! "sha256sum" ["sha256sum" p]))) #" "))))
 (defn- key-of [parts] (subs (s/sha (str/join "\n" parts)) 0 16))
@@ -191,7 +195,7 @@
     (doseq [r (mapv host/proc-wait kids)]
       (when-not (= 0 (:exit r))
         (let [t (str (:err r))]
-          (fail "clang failed (rc " (:exit r) "): " (subs t 0 (min (count t) 3000))))))
+          (ended r "clang failed (rc " (:exit r) "): " (subs t 0 (min (count t) 3000))))))
     (run! "the seat's link" (concat [clang "--target=wasm32-wasip1"] (map (fn [i] (str "unit" i ".o")) (range 4))
                                     link-flags ["-o" out]) {:cwd c})))
 
@@ -208,6 +212,7 @@
                           (cp (map #(s/join cls %) ["driver" "spatch" "tpatch"]) tcp jars) "sister.GenSeat" list (s/join w "src/SeatDispatch.java") vsd
                           (or members (s/join w "members.none")) (or at "")]))))]
       (println l))
+    (println (str "SEAT-SRC " vsd))
     ;; what a library finds by reflection (driver/sister/SeatReflection.java), TeaVM asking its services for it
     (s/mkdirs! (s/join w "app/META-INF/services"))
     (spit (s/join w "app/META-INF/services/org.teavm.classlib.ReflectionSupplier") "sister.SeatReflection\n")
@@ -221,8 +226,8 @@
                                    [(s/join cls "driver") (s/join w "app")])
            "sister.Build" "SisterSeat" (s/join w "c") "2"])
     (spit (s/join w "c/vsbridge.h") (slurp (s/join here "c/vsbridge.h")))
-    (clang! (s/join sdk "bin/clang") (s/join w "c") out)
-    vsd))
+    (clang! (s/join sdk "bin/clang") (s/join w "c") (str out ".part"))
+    (s/rename! (str out ".part") out)))
 
 (defn- seat! "a seat, built in a work folder of its own, which goes whether the build ends well or not (54 MB for commons-io's)"
   [& args]
@@ -251,9 +256,11 @@
         ;; before (2026-12-25): "Class com.jcraft.jzlib.Inflater was not found", and no C was written
         tcp (mapv jar (concat (pins-of "jar" "tcp") (pins-of "jar" "jzlib")))
         cls (classes tcp)
-        vsd (seat! cls tcp (wasi-sdk) list out jars (opt "--members=") (opt "--at="))]
+        _ (seat! cls tcp (wasi-sdk) list out jars (opt "--members=") (opt "--at="))
+        native (opt "--native=")
+        made (when native (run [native "--build" out]))]
     (println (str "SEAT " out))
-    (println (str "SEAT-SRC " vsd))
+    (when made (println (if (= 0 (:exit made)) "SEAT-NATIVE ok" (str "SEAT-NATIVE " (:err made)))))
     (println "SEAT ok")
     0))
 
@@ -262,5 +269,5 @@
     (parts! (mapv jar (concat (pins-of "jar" "tcp") (pins-of "jar" "jzlib"))))
     (seat-main!)))
 
-(let [code (try (main) (catch :default e (println (str "SEAT FAIL " (ex-message e))) 1))]
+(let [code (try (main) (catch :default e (println (str (if (:killed (ex-data e)) "SEAT KILLED " "SEAT FAIL ") (ex-message e))) 1))]
   (when (not= code 0) (System/exit code)))

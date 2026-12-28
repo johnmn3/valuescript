@@ -4,6 +4,7 @@
    class files here are empty: wanted asks only whether one is there."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.main.fs :as fs]
+            [vs.main.plan :as plan]
             [vs.main.seat :as seat]))
 
 (def root (or (fs/read-text "build/source-scans-root") ""))
@@ -52,3 +53,25 @@
 (deftest a-java-class-beside-a-namespace-stays
   (user "app/b.clj" "[rt.node Gear TextNode]")
   (is (= ["rt.node.Gear"] (asked ["lib/rt/node.clj" "app/b.clj"]))))
+
+;; WHICH SEAT SERVES A PROGRAM: a seat keeps the members it was built without; only one of those asks for another
+
+(defn- facts [java text] (plan/facts {:vsroot root :pwd "/" :env {} :memo (atom {})} (str dir "/app/e.clj") text java))
+
+(deftest an-edit-keeps-the-seat-unless-it-lacks-the-member
+  (lay! {"kept/aa/seat.wasm" "x" "kept/aa/seat.vs-src/vs/seat/unspelled.txt" "decode\nencodeAsString\n"})
+  (let [java (str dir "/kept/aa/seat.vs-src:/elsewhere") t (fn [body] (str "(ns app.e)\n(defn f [x] " body ")\n"))]
+    (is (= (facts java (t "x")) (facts java (t "(str/upper-case (str/trim x))"))) "names of the program's own")
+    (is (not= (facts java (t "x")) (facts java (t "(Hex/decode x)"))) "a member the seat lacks")
+    (is (= (facts nil (t "x")) (facts nil (t "(str/trim x)"))) "no seat, no names")
+    (is (not= (facts "/elsewhere" (t "x")) (facts "/elsewhere" (t "(str/trim x)"))) "no list kept: every name counts")))
+
+(deftest the-seat-that-serves
+  (lay! {"kept/bb/seat.wasm" "x" "kept/bb/seat.vs-src/vs/seat/unspelled.txt" "encodeAsString\n"
+         "kept/cc.17/seat.wasm" "x" "kept/cc.17/seat.vs-src/vs/seat/unspelled.txt" ""})
+  (let [base (str dir "/kept") at (fn [own ms] (seat/kept-seat base own ms))]
+    (is (= (str base "/bb") (at "bb" ["encodeAsString"])) "the one built for these names")
+    (is (= (str base "/aa") (at "zz" ["trim" "upper-case"])) "the first that lacks none")
+    (is (= (str base "/bb") (at "zz" ["trim" "decode"])))
+    (is (nil? (at "zz" ["encodeAsString"])) "each lacks it; a folder still being made is none")
+    (is (nil? (seat/kept-seat (str dir "/none") "zz" [])))))

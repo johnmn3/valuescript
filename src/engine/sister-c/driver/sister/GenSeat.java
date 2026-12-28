@@ -211,6 +211,8 @@ public final class GenSeat {
             for (Class<?> k : listed) {
                 vsNamespace(k, dir);
             }
+            // a program that spells none of these gets this very seat, whatever other names it spells (src/vs/main/seat.vs)
+            Files.write(new File(dir, "vs/seat/unspelled.txt").toPath(), unspelled, StandardCharsets.UTF_8);
             System.out.println("GenSeat: " + listed.size() + " VS namespaces -> " + args[2]);
         }
     }
@@ -328,8 +330,14 @@ public final class GenSeat {
         return k.getCanonicalName() != null;
     }
 
+    static final java.util.TreeSet<String> unspelled = new java.util.TreeSet<>();   // the names asked for that the program does not spell
+
     static boolean spelled(String member) {
-        return members == null || members.contains(member);
+        if (members == null || members.contains(member)) {
+            return true;
+        }
+        unspelled.add(member);
+        return false;
     }
 
     // a value of the type crosses as a VS value (SisterSeat.encode), never as an object with members to serve

@@ -1,7 +1,9 @@
 /*
  * aot/test/no-java.c: the test that what a launch builds of the user's program starts no Java, though there is one on PATH: one small
- * module (a compile session's) and a list of definitions (`vs-aot --records`, the program's own). On 2026-12-27 the second fetched
- * the Endive jar and compiled ModC.java with the user's javac inside a first launch (190,214-194,496 ms of its 212,704).
+ * module (a compile session's), one large one (the seat of its Java classes) and a list of definitions (`vs-aot --records`, the
+ * program's own). On 2026-12-27 the third, and in another program the second, fetched the Endive jar and compiled ModC.java with the
+ * user's javac inside a first launch (190,214-194,496 ms of its 212,704). A module the native translator has no room for still goes
+ * to the Java there is.
  *
  *   cc -Wno-format-truncation -o <aot>/out/no-java-test <aot>/test/no-java.c -lm -lpthread && <aot>/out/no-java-test
  *
@@ -23,6 +25,18 @@ static void module_of(const char *path, int n, int more) {
   FILE *f = fopen(path, "wb");
   if (!f || fwrite(m, 1, sizeof m, f) != sizeof m || fclose(f)) { perror(path); exit(2); }
 }
+/* the same with `bytes` bytes in a custom section behind it: a module of that size and the same code */
+static void large_module_of(const char *path, int n, unsigned bytes) {
+  module_of(path, n, 0);
+  FILE *f = fopen(path, "ab");
+  unsigned len = bytes + 2;   /* the section: its name "p" and the bytes */
+  if (!f) { perror(path); exit(2); }
+  fputc(0, f);
+  for (unsigned v = len; ; v >>= 7) { fputc((int) ((v & 0x7f) | (v > 0x7f ? 0x80 : 0)), f); if (v <= 0x7f) break; }
+  fputc(1, f); fputc('p', f);
+  for (unsigned i = 0; i < bytes; i++) fputc('x', f);
+  if (fclose(f)) { perror(path); exit(2); }
+}
 static int ends(pid_t c) { int st; waitpid(c, &st, 0); return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st); }
 static int started(const char *f) { /* how many of the three were started, each printed */
   char l[300];
@@ -43,6 +57,7 @@ int main(int argc, char **argv) {
     if (s) { fprintf(s, "%s %s\n", b, argc > 1 ? argv[argc - 1] : ""); fclose(s); }
     return 1;
   }
+  if (!strcmp(b, "modc")) { fprintf(stderr, "%s\n", NATIVE_OOM); return 1; }
   if (!getenv("VS_AOT_DIR") && realpath(__FILE__, here)) { /* <aot>/test/no-java.c -> <aot> */
     for (int k = 0; k < 2; k++) { char *s = strrchr(here, '/'); if (s) *s = 0; }
     setenv("VS_AOT_DIR", here, 1);
@@ -76,6 +91,30 @@ int main(int argc, char **argv) {
   if (!c) { native_object(m[0], obj, sizeof obj, 1); _exit(access(obj, R_OK) ? 3 : 0); }
   check(ends(c) == 0, "one small module is built");
   check(started(f) == 0, "  and no java, javac or curl is started for it");
+
+  char big[2][PATH_MAX * 2];
+  for (int i = 0; i < 2; i++) { snprintf(big[i], sizeof big[i], "%s/big%d.wasm", T, i); large_module_of(big[i], 50 + i, 200000); }
+  fflush(stdout);
+  c = fork();
+  if (!c) { native_object(big[0], obj, sizeof obj, 1); _exit(access(obj, R_OK) ? 3 : 0); }
+  check(ends(c) == 0, "one module of 200 KB is built");
+  check(started(f) == 0, "  and no java, javac or curl is started for it");
+
+  { /* a native translator without the room for it, this program under the name `modc`: the Java there is is asked */
+    char dir[PATH_MAX * 2], was[PATH_MAX * 3], now[PATH_MAX * 3];
+    snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
+    snprintf(now, sizeof now, "%s/modc" EXE_SUFFIX, dir); snprintf(was, sizeof was, "%s/modc.kept", dir);
+    mkdirs(dir);
+    int moved = rename(now, was) == 0;
+    if (symlink(self, now)) { perror(now); return 2; }
+    fflush(stdout);
+    c = fork();
+    if (!c) { native_object(big[1], obj, sizeof obj, 1); _exit(0); }
+    ends(c);
+    check(started(f) > 0, "one too large for the native translator's heap goes to the Java on PATH");
+    remove(now);
+    if (moved) rename(was, now);
+  }
 
   fflush(stdout);
   recipe_hash(rhex);

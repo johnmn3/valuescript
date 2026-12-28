@@ -54,6 +54,19 @@
 
 (declare mesh-run mesh-exec run-workers with-scratch repl-run)
 
+;; THE JAVA CLASSES OF A RUN (vs.main.seat) are compiled beside its plan and its session; nothing of a launch is kept before
+;; they are there, and nothing of one whose classes could not be compiled: such a program is compiled again without them, a use
+;; of one being an error, as where no builder could begin
+(defn- seat-there? "waits for the seat ctx runs with (seat/whole!): true, or false where the run goes without; a build that ended without its seat ends this pass (run-program begins the next)" [ctx]
+  (cond (seat/whole! ctx) true
+        (:seat-failed ctx) false
+        :else (throw (ex-info "the run's Java classes were not compiled" {:vs.main/seat-gone true}))))
+
+(defn- seated "ctx with the seat of the program file, its build begun when none is kept" [ctx file] (seat/native! (seat/with-seat ctx file)))
+
+(defn- seat-or-without "a compile's: ctx with the seat of the program file, whole, or without it" [ctx file]
+  (let [c (seat/with-seat ctx file)] (if (seat/whole! c) c ctx)))
+
 ;; ── THE INCREMENTAL RUN (2026-12-08) ─────────────────────────────────────────────────────────────────────────────────
 ;; `vs run <file.vs>` through THE SESSION, per definition: the program's records live in its own records tree
 ;; (<cache>/vs/run-records/<image key>/<the file's path>/records, the corpus's layout: vs.toolchain.records), split
@@ -734,7 +747,7 @@
                         (let [w (get was (:logical u)) p (:path u)]
                           (and (:old u) (:nsf u) (= (:nt u) (:nt w))
                                (or (= (:heads u) (:heads w)) (not-any? (fn [x] (some (fn [l] (= l (:logical u))) (:all x))) units))
-                               (let [f (plan/facts ctx p (:text u) (some? (:java pl)))] (and f (= f (plan/facts ctx p (:old u) (some? (:java pl))))))
+                               (let [f (plan/facts ctx p (:text u) (:java pl))] (and f (= f (plan/facts ctx p (:old u) (:java pl)))))
                                ;; a program that called no macro of its served stream, and calls one now, takes the stream another way
                                (or (:session pl) (nil? (:use pl)) (not (b/calls-served-macro? (:use pl) (fs/absolute (:pwd ctx0) p)))))))]
             (when (every? same? (vals edited))
@@ -830,7 +843,7 @@
    while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
    2 passed."
   [ctx file workers args capture]
-  (let [_ (step! nil "front started") ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
+  (let [_ (step! nil "front started") ctx0 ctx ctx (if (str/ends-with? file ".vs") (seated ctx file) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
         _ (step! nil "seat")
         img (b/session-image ctx)
         abs (fs/abs-file (:pwd ctx) file)
@@ -953,7 +966,7 @@
             linked (fn [k] (let [d (str rd "/linked-" k) tw (str d "/" stem ".threads.wasm")]
                              (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
             ;; THE LAUNCH's record of a link run or kept (launch-put!): what the next launch checks before deciding
-            launch! (fn [how] (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of))
+            launch! (fn [how] (when (seat-there? ctx) (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of)))
             link-of (fn [ldir] {:dir ldir :stem stem :rec rec :lay lay})
             ;; THE RECORDS' RUN of what the tree holds, when it holds the whole program: h is held's
             keep-units! (fn [p h]
@@ -961,7 +974,7 @@
                             (every? (fn [u] (plan/keep-unit! rd rec (:logical u) (get (:units h) (:logical u)) at (fn [n] (:record-sha (get (:infos p) n))) lim true)) units)))
             keep-plan! (fn [p h]
                          (let [none (none)]
-                           (when (and (not (:seat-failed ctx)) (keep-units! p h))
+                           (when (and (seat-there? ctx) (keep-units! p h))
                              (plan/write! rd {:vars (plan-vars ctx0) :use (env ctx "VS_EVE_STREAM_USE") :session (some? (env ctx "VS_EVE_STREAM_SESSION"))
                                               :java (let [j (env ctx "VS_JAVA_ROOTS")] (when-not (= j (env ctx0 "VS_JAVA_ROOTS")) j)) :dial (:dial cm)
                                               :files (map (fn [f] [(sig-of f) f]) inputs) :dirs (map (fn [d] [(dir-of d) d]) dirs)
@@ -993,6 +1006,7 @@
                                 (str/includes? t "\nsession exit 120\n") (str/includes? t "\nsession exit 121\n"))))
             keep-link! (fn [ldir]
                          (fn [t stem]
+                          (when (seat-there? ctx)
                            (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
                            (let [tmp (str ldir ".tmp")]
                              (fs/rm-rf tmp)
@@ -1000,7 +1014,7 @@
                              (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
                                (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
                              (fs/rename tmp ldir)
-                             (launch! (link-of ldir)))))
+                             (launch! (link-of ldir))))))
             whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (str rd "/linked-" (whole-key)))))
             ;; THE LINK of the program over the partition p; dump: the harvest's own dump is this program, so no bundle and no
             ;; second session
@@ -1099,6 +1113,7 @@
    file THE SESSION serves is THE INCREMENTAL RUN (its definitions' records reused, only a changed one compiled); every
    other run compiles (mesh-run) — there is no whole-program run cache."
   [ctx file mode args capture]
+  (try
   (let [ctx (b/table-ctx ctx)
         _ (b/check-env* ctx)
         ;; `reported`: this program is the one whose uncaught error is written down (compose.vs core-surface-text)
@@ -1119,7 +1134,10 @@
             (when-not (fs/write-file src (eval-text ctx (or (fs/read-text (b/path ctx file)) "")))
               (die (str "eval: cannot write the program into " t) 1))
             (mesh-run (report-of cctx src) src workers args capture))))
-      :else (mesh-run cctx file workers args capture))))
+      :else (mesh-run cctx file workers args capture)))
+    (catch :default e
+      (if (:vs.main/seat-gone (ex-data e)) (run-program ctx file mode args capture) (throw e)))   ;; once: with-seat knows it failed
+    (finally (seat/finish!))))
 
 (defn- eval-bb-out!
   "`-e`'s printing of a captured run `r` ({:exit :out}) as the bash's $(…) reads it (trailing newlines dropped) and a
@@ -1626,6 +1644,7 @@
    maps only a trapped run). {:exit :out}."
   ([ctx tw tn workers args capture] (mesh-exec ctx tw tn workers args capture nil))
   ([ctx tw tn workers args capture map!]
+   (seat-there? ctx)
    ;; VS_RUN_KEEP=<dir> (the pack builder's, toolchain/engine-prebuilt/build-and-pack.sh): the threads module, its
    ;; .tcb.json and .names copied into a fresh <dir>/<n>/ before the run, so the pack can carry its per-file objects
    ;; (vs-aot --pack-objects) — the scratch dir is removed after the run. MEASURED before (C, 2026-12-08 10:29 PM ET):
@@ -1691,7 +1710,7 @@
     (when-not (fs/file? (native-embedder ctx))
       (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): src/engine/aot/out/build")))
     (let [base (fs/basename file)
-          ctx (seat/with-seat ctx file)
+          ctx (seated ctx file)
           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
       (with-scratch ctx "vs-run"
         (fn [t]
@@ -2405,7 +2424,7 @@
   (try
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
-      :compile (:exit (b/compile-file (seat/with-seat (with-overflow ctx (:long-overflow (:options p))) (:file p)) (:file p) (assoc (:options p) :out (:out (:options p)))))
+      :compile (:exit (b/compile-file (seat-or-without (with-overflow ctx (:long-overflow (:options p))) (:file p)) (:file p) (assoc (:options p) :out (:out (:options p)))))
       :run (:exit (run-program (with-overflow (with-max-threads ctx (:max-threads p)) (:long-overflow p)) (:file p) :run (:args p) false))
       :repl (repl-run (cond-> ctx (:java-props p) (assoc :java-props (:java-props p))) p)
       :edit (edit-run ctx (:file p) (:options p))
