@@ -26,6 +26,12 @@
     (is (some #{"mac"} (:first c)))
     (is (= #{#{"base" "a1" "a2"} #{"b1" "b2"}} (set (map (fn [s] (disj (set s) "mac")) (cons (:first c) (:others c))))))))
 
+;; next.jdbc.sql is loaded before next.jdbc, whose functions' types its calls take
+(deftest a-file-loaded-later-is-required-too
+  (is (= {"sql" #{"sql" "jdbc" "opts"} "opts" #{"opts"} "jdbc" #{"jdbc" "opts"} "app" #{"app" "sql" "jdbc" "opts"}}
+         (cut/closures ["sql" "opts" "jdbc" "app"] {"sql" ["jdbc"] "jdbc" ["opts"] "app" ["sql"]})))
+  (is (= {"a" #{"a" "b"} "b" #{"a" "b"}} (cut/closures ["a" "b"] {"a" ["b"] "b" ["a"]}))))
+
 (deftest no-cut-where-one-session-is-as-fast
   (is (nil? (cut/cut 2 ["app"] {} {} {"app" 100} 5)))
   (is (nil? (cut/cut 2 ["a" "b" "app"] {"b" ["a"] "app" ["b"]} {} {"a" 100 "b" 100 "app" 10} 5)))

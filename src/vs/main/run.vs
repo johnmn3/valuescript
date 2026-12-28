@@ -279,18 +279,34 @@
 (defn- ended!
   "waits until one of the sessions open (an atom: {id {:err a pipe's handle :rid the read asked of it :said [text …]}}) has ended
    and takes it out -> proc-wait's map with its :id and :err. Told by its stderr's end: a wait for a child holds the host, and
-   the first session's requests are still being written"
+   the first session's requests are still being written (feed!: an entry with :then, what follows once :rid is answered)"
   [open]
   (loop []
     (let [s @open [rid m] (h/await-any! (mapv :rid (vals s)))
           id (first (keep (fn [[id x]] (when (= rid (:rid x)) id)) s))
-          v (h/value-of m) x (get s id)]
-      (if (get v "eof")
+          x (get s id) v (when-not (:then x) (h/value-of m))]
+      (cond
+        (:then x) (do (swap! open dissoc id) ((:then x) (not (get m "error"))) (recur))
+        (get v "eof")
         (do (swap! open dissoc id)
             (h/net-close (:err x))
             (assoc (h/proc-wait id) :id id :err (str/join (:said x))))
+        :else
         (do (swap! open assoc id (assoc x :said (conj (:said x) (get v "data")) :rid (h/net-read-request (:err x) 65536 :text)))
             (recur))))))
+
+(defn- feed!
+  "the texts written to the pipe `in` one after the other once the write rid is answered, then its end; none is waited for but
+   by ended!, which reads what the sessions say meanwhile. A pipe holds 64 KB each way: a session whose stderr is full reads
+   no request, and a write waited for while nobody reads that stderr never ends. A write refused (the session is gone) is the
+   last: its stderr's end tells the rest"
+  [open in rid texts]
+  (swap! open assoc :feed {:rid rid
+                           :then (fn [done?]
+                                   (if (and done? (seq texts))
+                                     (feed! open in (h/request! [:net :write in (first texts) "text"]) (rest texts))
+                                     (h/net-close in)))})
+  nil)
 
 (defn- cut-harvest!
   "the harvest of a program of which no file stands, by several sessions at once (cut: vs.main.cut's :first, :rest and
@@ -382,9 +398,7 @@
                                                              late {} (whole-of late) nil (j/java-builtin ctx) [])
                 r1 (harvest-requests! w0 lay "last-" (when (:types g) [["types.vsrb" (:types g)]]) (concat (:first g) (:steps g)) r0 true)
                 _ (step! rd "what the last files reach")
-                _ (h/value-of (h/await! sent))
-                _ (h/net-write (:in a) (:stream r1) :text)
-                _ (h/net-close (:in a))
+                _ (feed! open (:in a) sent [(:stream r1)])
                 end (ended! open)
                 _ (step! rd "the first session")
                 a (answers w0 r1) refused (harvest-refused a end (:err end))
@@ -406,7 +420,7 @@
       (catch :default e
         (let [l (left)] (no! l (str "threw: " (ex-message e) "\n")) (try (stand!) (catch :default _ nil)) l))
       (finally
-        (doseq [id (keys @open)] (try (h/proc-kill id nil) (h/proc-wait id) (catch :default _ nil)))
+        (doseq [[id x] @open :when (:err x)] (try (h/proc-kill id nil) (h/proc-wait id) (catch :default _ nil)))
         (doseq [d dirs] (fs/rm-rf d) (fs/unlink (out-of d)))))))
 
 (defn- inc-harvest!
@@ -788,18 +802,20 @@
                         (or (seat/free-mb fs/read-text) (cut/mac-free-mb (said ["vm_stat"]))))]
     (when (> n 1)
       (let [words (fn [t] (set (str/split t #"[\s()\[\]{}'`\"]+")))
-            ;; what a file requires: the namespaces its ns form and its like name, whole or behind a prefix list's first part
-            requires (loop [us units before [] out {}]
-                       (if (empty? us)
-                         out
-                         (let [u (first us) w (words (names-text (:forms u))) t (str/join "\n" (:forms u))
-                               ;; a definition of a namespace may be named whole where nothing requires it: another file did
-                               named? (fn [n] (or (contains? w n) (str/includes? t (str n "/"))
-                                                  (loop [i (records/find-bytes n "." 0)]
-                                                    (cond (< i 0) false
-                                                          (and (contains? w (.slice n 0 i)) (contains? w (.slice n (inc i) (.-length n)))) true
-                                                          :else (recur (records/find-bytes n "." (inc i)))))))]
-                           (recur (rest us) (conj before u) (assoc out (:logical u) (mapv :logical (filter (fn [b] (named? (:ns b))) before)))))))
+            ;; what a file requires: the namespaces its ns form and its like name, whole or behind a prefix list's first part,
+            ;; and those of a require inside another form: MEASURED (2026-12-28), instaparse.viz tries rhizome.viz in a `try` and
+            ;; takes instaparse.viz-not-found in its catch; without it in the session the form is refused (`No such namespace: r`)
+            asks? (fn [f] (some (fn [h] (>= (records/find-bytes f h 0) 0)) ["(require " "(use "]))
+            requires (into {} (map (fn [u] ; nothing requires the program, the last
+                                     (let [w (words (str/join "\n" (cons (names-text (:forms u)) (filter asks? (:forms u))))) t (str/join "\n" (:forms u))
+                                           ;; a definition of a namespace may be named whole where nothing requires it: another file did
+                                           named? (fn [n] (or (contains? w n) (str/includes? t (str n "/"))
+                                                              (loop [i (records/find-bytes n "." 0)]
+                                                                (cond (< i 0) false
+                                                                      (and (contains? w (.slice n 0 i)) (contains? w (.slice n (inc i) (.-length n)))) true
+                                                                      :else (recur (records/find-bytes n "." (inc i)))))))]
+                                       [(:logical u) (mapv :logical (filter (fn [b] (and (not= (:logical b) (:logical u)) (named? (:ns b)))) (pop (vec units))))])))
+                           units)
             by (into {} (map (fn [u] [(:logical u) u]) units))
             defines (memo1 (fn [l] (filterv some? (map (fn [f] (when (str/starts-with? f "(defmacro") (let [d (ses/def-head f)] (when d (.slice d (inc (.lastIndexOf d "/")) (.-length d)))))) (:forms (get by l))))))
             macros (memo1 (fn [l] (let [t (str/join "\n" (:forms (get by l)))]

@@ -16,8 +16,14 @@
 
 (defn- weight "how long the texts of files are together" [size fs] (reduce (fn [n f] (+ n (get size f 0))) 0 fs))
 
-(defn closures "file -> itself and every file it requires, over files in load order (requires: file -> [file …])" [files requires]
-  (reduce (fn [m f] (assoc m f (reduce (fn [s q] (into s (get m q #{}))) #{f} (get requires f)))) {} files))
+(defn closures
+  "file -> itself and every file it requires, over files in load order (requires: file -> [file …]). A file may require one
+   that is loaded after it: MEASURED (2026-12-28), next.jdbc.sql's types are those of next.jdbc's functions though it is
+   loaded first, and are `:no-summary` in a session that next.jdbc never enters"
+  [files requires]
+  (loop [m (into {} (map (fn [f] [f #{f}]) files))]
+    (let [n (reduce (fn [m f] (assoc m f (reduce (fn [s q] (into s (get m q #{}))) (get m f) (get requires f)))) m files)]
+      (if (= n m) m (recur n)))))
 
 (defn- tops "the files that those of rest require and no other such file requires" [files requires all rest]
   (let [asked (into #{} (remove rest) (mapcat (fn [f] (get requires f)) rest))]
