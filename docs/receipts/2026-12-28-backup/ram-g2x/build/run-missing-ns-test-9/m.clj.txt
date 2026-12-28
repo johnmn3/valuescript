@@ -1,0 +1,2 @@
+(ns m (:require [k.c :as c]))
+(println (c/u 1))

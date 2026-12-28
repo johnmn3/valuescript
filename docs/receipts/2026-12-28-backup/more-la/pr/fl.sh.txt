@@ -1,0 +1,9 @@
+# fl.sh [n]: first launch of a fresh one-line default-core program over the threaded core, stage by stage (hand-driven; the linker runs natively over the same core)
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; O=$PWD/src/engine/aot/out; cd $A; export VS_MESH_CWASM_DIR=$A/pr/snap VS_MESH_STATS=1; ms() { echo $(( $(date +%s%N)/1000000 )); }
+TZ=America/New_York date; uptime; [ -s pr/lk/so ] || { mkdir -p pr/lk; cp nb/tc-b.wasm pr/lk/tc-b.wasm; $O/vs-aot --build pr/lk/tc-b.wasm > pr/lk/so 2> pr/lk/be; echo "linker built rc $?"; }
+for r in $(seq ${1:-4}); do D=pr/fl$r; rm -rf $D; mkdir -p $D; X=$RANDOM$RANDOM; printf '(ns user)\n(println (+ %s 1))\n' $X > pr/fl.vs
+ a=$(ms); python3 mkst.py $D pr/fl.vs > $D/mk.o 2>&1; ln pr/core.wasm $D/core.wasm; b=$(ms)
+ VS_MESH_PREOPEN=$A/$D emb/vs-embed-native mesh pr/core.wasm --workers 1 --delta pr/lk/tc-b.wasm -- pairlink core.wasm program delta 22184 0 image p.rec > $D/ln.o 2> $D/ln.e < /dev/null; lr=$?; c=$(ms)
+ $O/vs-aot --build $D/p.wasm > $D/so 2> $D/be; d=$(ms)
+ emb/vs-embed-native mesh pr/core.wasm --workers 1 --delta $D/p.wasm > $D/out 2> $D/err; e=$(ms)
+ echo "want $((X+1)) got $(head -1 $D/out) | compile $((b-a)) link $((c-b)) (rc $lr) native $((d-c)) run $((e-d)) TOTAL $((e-a)) ms"; grep '^delta:' $D/ln.e $D/err | cut -c1-260; done; uptime; echo FL-DONE

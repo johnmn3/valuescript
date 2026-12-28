@@ -1,0 +1,29 @@
+p='/home/user/valuescript/src/engine/sister-c/probe/HandlerProbe.java'; s=open(p).read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+r('''        System.out.println("PROBE ok");
+        System.out.flush();
+        System.exit(0);
+''','''        System.out.println(failures == 0 ? "PROBE ok" : "PROBE " + failures + " FAILED");
+        System.out.flush();
+''')
+r('''            System.out.println("PROBE FAIL " + what + ": want " + want + ", got " + got);
+            System.out.flush();
+            System.exit(1);
+        }
+''','''            failures++;
+            System.out.println("PROBE FAIL " + what + ": want " + want + ", got " + got);
+            System.out.flush();
+            return;
+        }
+''')
+r('    static int notes;\n','    static int notes;\n    static int failures;\n')
+r("Each claim prints one PROBE line; the last line is PROBE ok\n * or the first failure.","Each claim prints one PROBE line; the last is PROBE ok or\n * how many failed.") if "Each claim prints one PROBE line; the last line is PROBE ok\n * or the first failure." in s else print("HEADER DIFFERS")
+open(p,'w').write(s)
+i=s.index('        // 1. commons'); j=s.index('        // 2. the same'); s=s[:i]+s[j:]
+i=s.index('    static String locked('); j=s.index('    static int length('); s=s[:i]+s[j:]
+open('/tmp/claude-0/s/034846819771/scratchpad/seat/hp/s2/HandlerProbe.java','w').write(s)
+h='/tmp/claude-0/s/034846819771/scratchpad/seat/hp.sh'; t=open(h).read()
+a='[ -f $W/c/all.c ] ||'; assert t.count(a)==1
+open(h,'w').write(t.replace(a,'cp /home/user/valuescript/src/engine/sister-c/c/vsbridge.h $W/c/ 2>/dev/null; '+a))

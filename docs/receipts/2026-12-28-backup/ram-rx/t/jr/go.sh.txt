@@ -1,0 +1,2 @@
+source /home/user/k6logs/env
+for m in m1 m2 m3; do s=$SECONDS; timeout 400 /home/user/valuescript/bin/vs run /dev/shm/rx/t/jr/$m.clj > /dev/shm/rx/t/jr/$m.out 2>&1; echo "$m rc $? $((SECONDS-s)) s"; done; echo JR-END

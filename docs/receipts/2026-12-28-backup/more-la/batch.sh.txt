@@ -1,0 +1,5 @@
+# batch.sh: init with and without the intern batch, 5 each in turn; load recorded; the answers must agree
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la
+for i in 1 2 3 4 5; do for t in t tb; do timeout 100 python3 dr4.py $t-c2-many.wasm > run-$t.d 2>&1; echo "$t $(grep LEAVES run-$t.d) $(cut -d' ' -f1 /proc/loadavg)"; done; done
+grep -v '^[0-9.]* [A-Z]\|LEAVES\|ms' run-t.d | sort | uniq -c | sort -rn | head -5; grep -v '^[0-9.]* [A-Z]\|LEAVES\|ms' run-tb.d | sort | uniq -c | sort -rn | head -5; echo BATCH-DONE
+echo "== profile of init without the batch, then with"; for t in t tb; do LD_PRELOAD=$PWD/emb/prof.so timeout 100 python3 dr4.py $t-c2-many.wasm | grep LEAVES; python3 profmap.py; done; echo PROF-DONE

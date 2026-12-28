@@ -1,0 +1,10 @@
+(ns selmer.tags)
+(defn if-result [value]
+  (condp = value
+    nil false
+    "" false
+    "false" false
+    false false
+    true))
+(defn aaa [eval-fn] (fn if-cond-fn [context-map] (if-result (eval-fn context-map))))(defn aab [eval-fn] (fn if-cond-fn [context-map] (if-result (eval-fn context-map))))
+(defn aac [q eval-fn] (fn if-cond-fn [context-map] (if-result (eval-fn context-map))))

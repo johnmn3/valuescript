@@ -1,0 +1,11 @@
+import subprocess,sys,time,resource,os,threading
+# the MB the box may still take, read twice a second: its lowest is printed
+low=[10**9]; stop=[0]
+def w():
+    while not stop[0]:
+        try: low[0]=min(low[0],int(subprocess.run(['/home/user/k6logs/ram'],capture_output=True,text=True).stdout))
+        except Exception: pass
+        time.sleep(.5)
+t=threading.Thread(target=w); t.start(); s=time.time(); a=resource.getrusage(resource.RUSAGE_CHILDREN)
+p=subprocess.Popen(sys.argv[1:]); _,st,ru=os.wait4(p.pid,0); e=time.time(); stop[0]=1; t.join()
+print('rc %d wall %.3f s, user %.3f s, sys %.3f s, the largest process %d MB, least memory left on the box %d MB'%(os.waitstatus_to_exitcode(st),e-s,ru.ru_utime,ru.ru_stime,ru.ru_maxrss//1024,low[0]),flush=True)

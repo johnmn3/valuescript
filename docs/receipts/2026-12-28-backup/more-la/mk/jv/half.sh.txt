@@ -1,0 +1,3 @@
+# old and new over the same half of the files, trees compared; under the lock's shared side
+cd /tmp/claude-0/s/034846819771/scratchpad/la/mk; mkdir -p tc td; bash jv/go.sh b $PWD/td > jv/b.out 2> jv/b.err; tail -1 jv/b.err; bash jv/go.sh a $PWD/tc > jv/a.out 2> jv/a.err; tail -1 jv/a.err; find tc -type f | wc -l; diff -r tc td && echo TREES EQUAL; cmp jv/a.out jv/b.out && echo OUT EQUAL
+# the second write over the same tree, new code over the old's tree and the other way round: nothing may change

@@ -1,0 +1,109 @@
+(ns wm)
+(def hex-bytes (let [a (make-array Object 256)] (dotimes [i 256] (aset a i (format "%02x" i))) a)) (defn hex2 [c] (aget hex-bytes c)) (defn binary? [x] false)
+(defn uleb
+  "the unsigned LEB128 at p"
+  [s p]
+  (loop [p p r 0 m 1]
+    (let [c (shim/cca s p)]
+      (if (< c 128)
+        (+ r (* c m))
+        (recur (+ p 1) (+ r (* (- c 128) m)) (* m 128))))))
+
+(defn sleb
+  "the signed LEB128 at p"
+  [s p]
+  (loop [p p r 0 m 1]
+    (let [c (shim/cca s p)]
+      (if (< c 128)
+        (if (< c 64) (+ r (* c m)) (- (+ r (* c m)) (* m 128)))
+        (recur (+ p 1) (+ r (* (- c 128) m)) (* m 128))))))
+
+(defn leb-end
+  "the offset after the LEB128 at p"
+  [s p]
+  (if (< (shim/cca s p) 128) (+ p 1) (recur s (+ p 1))))
+
+(defn enc-u
+  "the unsigned LEB128 bytes of v, a vector"
+  [v]
+  (loop [v v out []]
+    (let [c (rem v 128) v (quot v 128)]
+      (if (> v 0) (recur v (conj out (+ c 128))) (conj out c)))))
+
+(defn enc-s
+  "the signed LEB128 bytes of v, a vector"
+  [v]
+  (loop [v v out []]
+    (let [c (mod v 128) v (quot (- v c) 128)]
+      (if (or (and (= v 0) (< c 64)) (and (= v -1) (>= c 64)))
+        (conj out c)
+        (recur v (conj out (+ c 128)))))))
+
+(defn refuse "throws the ex-info that names a defect" [msg data] (throw (ex-info msg data)))
+
+(defn view
+  "module bytes b as the string the reader reads in place: a binary's one view (rt-bin-str, one copy: no binary
+   sub-range row yet), a byte string as it is"
+  [b]
+  (if (binary? b) b b))
+
+(defn- limits-end [s p]
+  (let [fl (shim/cca s p) q (leb-end s (+ p 1))]
+    (if (odd? fl) (leb-end s q) q)))
+
+(defn- limits [s p]
+  (let [fl (shim/cca s p) mn (uleb s (+ p 1)) q (leb-end s (+ p 1))]
+    {:flags fl :min mn :max (if (odd? fl) (uleb s q) nil)}))
+
+;; ── the instruction decoder ─────────────────────────────────────────────────────────────────────────────
+
+(defn- blocktype-end [s p]
+  (let [x (shim/cca s p)]
+    (if (or (= x 0x40) (and (>= x 0x6f) (<= x 0x7f))) (+ p 1) (leb-end s p))))
+
+(defn- catches-end [s p]
+  (let [m (uleb s p)]
+    (loop [i 0 p (leb-end s p)]
+      (if (< i m)
+        (let [kk (shim/cca s p) q (leb-end s (+ p 1))]
+          (recur (+ i 1) (if (< kk 2) (leb-end s q) q)))
+        p))))
+
+(defn- lebs-end [s p k]
+  (if (> k 0) (recur s (leb-end s p) (- k 1)) p))
+
+(defn- memarg-end [s p]
+  (let [q (leb-end s p)]
+    (leb-end s (if (= 0 (bit-and (uleb s p) 64)) q (leb-end s q)))))
+
+(defn instr-end
+  "the offset after the instruction at p, or -1 at an opcode the walk does not carry"
+  [s p]
+  (let [op (shim/cca s p) q (+ p 1)]
+    (case op                                   ; `case` never matches 0 (the status file): 0x00 reaches the cond
+      (0x02 0x03 0x04 0x06) (blocktype-end s q)
+      0x1f (catches-end s (blocktype-end s q))
+      (0x10 0x12 0xd2) (leb-end s q)
+      (0x11 0x13) (leb-end s (leb-end s q))
+      (0x0c 0x0d 0x07 0x18 0x08 0x09 0x20 0x21 0x22 0x23 0x24 0x25 0x26 0x41 0x42) (leb-end s q)
+      (0x3f 0x40 0xd0) (+ q 1)
+      0x43 (+ q 4)
+      0x44 (+ q 8)
+      0x0e (lebs-end s (leb-end s q) (+ (uleb s q) 1))
+      0x1c (+ (leb-end s q) (uleb s q))
+      0xfc (let [sub (uleb s q) r (leb-end s q)]
+             (cond (<= sub 7) r
+                   (= sub 10) (+ r 2)
+                   (= sub 11) (+ r 1)
+                   (= sub 8) (+ (leb-end s r) 1)
+                   (or (= sub 9) (= sub 13)) (leb-end s r)
+                   (or (= sub 12) (= sub 14)) (leb-end s (leb-end s r))
+                   (and (>= sub 15) (<= sub 17)) (leb-end s r)
+                   :else -1))
+      0xfe (let [sub (uleb s q) r (leb-end s q)]
+             (if (= sub 3) (+ r 1) (leb-end s (leb-end s r))))
+      (cond (and (>= op 0x28) (<= op 0x3e)) (memarg-end s q)
+            (or (<= op 0x01) (= op 0x05) (= op 0x0b) (= op 0x0f) (= op 0x1a) (= op 0x1b) (= op 0xd1)
+                (= op 0x0a) (= op 0x19) (and (>= op 0x45) (<= op 0xc4))) q
+            :else -1))))
+

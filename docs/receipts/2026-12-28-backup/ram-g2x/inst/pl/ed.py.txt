@@ -1,0 +1,6 @@
+f='/dev/shm/g2x/inst/pl/run.sh'; t=open(f).read()
+a='timeout ${LIM:-1000} /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run pl.vs > $R/$1.out 2> $R/$1.err; echo'
+assert t.count(a)==1
+t=t.replace(a,'export PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:$PATH; setsid timeout ${LIM:-1000} /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run pl.vs > $R/$1.out 2> $R/$1.err & P=$!; python3 -I /tmp/claude-0/s/034846819771/scratchpad/g2x/seat/rt/samp.py $R/$1.proc $P $s & S=$!; wait $P; echo')
+t=t.replace("grep -v \"^W \" $R/$1.err","wait $S; sort -k5 -rn $R/$1.proc | awk '$5>1' | cut -c1-200 | head -12; grep -v \"^W \" $R/$1.err")
+open(f,'w').write(t)

@@ -1,0 +1,3 @@
+(ns ce.one)
+(deftype Box [cnt] clojure.lang.Counted (count [_] cnt))
+(defn pick [xs] [(count (->Box (count xs)))])

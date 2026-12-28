@@ -1,0 +1,5 @@
+(ns tw.bb)
+(defprotocol Src (get-src [this] "its source"))
+(extend-protocol Src String (get-src [s] [:src s]))
+(defn render ([f] (render f {})) ([f m] (render f m {})) ([f m o] [f m o]))
+(defn wrap ([h] (wrap h nil)) ([h o] (fn [r] [(h r) o])))

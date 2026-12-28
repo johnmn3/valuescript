@@ -1,0 +1,10 @@
+import re
+s=open('matrix3.vs').read()
+i=s.index('(def kinds'); head=s[:i].replace('(ns matrix3','(ns matrix4')
+rows=re.findall(r'\(line kind ("(?:[^"\\]|\\.)*") \(fn \[\] \(let \[x \(mk\)\] (.*)\)\)\)\n',s)
+kinds=s[i:s.index('\n\n',i)]
+def body(e): return e
+out=[head,kinds,'\n\n']
+for k in range(0,len(rows),20): out.append('(def r%d [%s])\n'%(k//20,'\n  '.join('[%s (fn [mk] (let [x (mk)] %s))]'%(w,e) for w,e in rows[k:k+20])))
+out.append('(doseq [[kind mk] kinds rs [%s] [w f] rs] (line kind w (fn [] (f mk))))\n(println "MATRIX done")\n'%' '.join('r%d'%k for k in range((len(rows)+19)//20)))
+open('matrix4.vs','w').write(''.join(out)); print(len(rows))

@@ -1,0 +1,5 @@
+(ns ce.arm)
+(defn f ([] :none) ([a & r] [a r]))
+(defmacro mm [] (pr-str (f 1 2 3)))
+(def at-load (f 6 7))
+(defn g [] [(mm) at-load :first])

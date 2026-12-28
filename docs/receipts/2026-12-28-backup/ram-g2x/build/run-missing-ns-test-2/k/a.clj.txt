@@ -1,0 +1,3 @@
+(ns k.a)
+(ns ^{:doc "made here"} k.c)
+(defn u [x] x)

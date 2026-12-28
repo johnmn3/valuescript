@@ -1,0 +1,3 @@
+# first-launch rows of c9 through write: b (held-form only) and c (with unit-head)
+K=/tmp/claude-0/s/034846819771/scratchpad/g2x/kept; C=/dev/shm/g2x/va-c9; for s in b c; do rm -rf $C/out-$s $C/made-$s; mkdir $C/out-$s; echo "== $s"; LIM=55 bash $K/off9.sh off $s $C 2>&1 | grep -av "Reflection" | cat -v | cut -c1-200 | tail -12; done
+diff -rq $C/rec1 $C/out-b | cat -v | head; echo "== b to c"; diff -rq $C/out-b $C/out-c | cat -v | sed "s#$C/##g"; for n in fr fd__zhcap; do echo "-- $n"; ls $C/out-c/va.lib/$n | tr '\n' ' '; grep -a "^name\|^span\|^of\|^order\|^load\|^module\|^inline" $C/out-c/va.lib/$n/record | cut -c1-150; done; cat $C/out-c/va.lib/fr/deps | tr '\n' ' '

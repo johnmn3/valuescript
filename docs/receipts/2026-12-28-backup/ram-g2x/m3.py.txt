@@ -1,0 +1,10 @@
+# program-level split of the parser: which outermost core operation each sample is under
+import pickle,collections
+R=pickle.load(open('/dev/shm/g2x/pr/r.pkl','rb')); n=len(R); c=collections.Counter(); g=collections.Counter()
+for r in R:
+    x=None
+    for f in r:      # innermost first; walk to the first program frame, remember last core fn before it
+        if f.startswith('R:'): break
+        if f.startswith(('vs.','cohost')) or 'prog:' in f: x=f
+    c[x]+=1
+for f,k in c.most_common(45): print('%5.1f%% %s'%(100*k/n,f))

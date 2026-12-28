@@ -1,0 +1,4 @@
+P=/tmp/claude-0/s/034846819771/scratchpad; r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 4000 ] || { echo short $r; exit 9; }
+source /home/user/k6logs/env; cd /dev/shm/g2x/byt; sed 's/(wasm\/defn- lf_name \[\]/(wasm\/defn lf_name {:export "t-lfname"} []/' $P/g2x/ses/ord/new/src/vs/kernel/wasm/program_runtime.vs > k/pr.vs; grep -c t-lfname k/pr.vs; export DSL_EMIT_CACHE=$PWD/cache DSL_EMIT_JOBS=4; s=$(date +%s%N)
+timeout 600 bash toolchain/dsl-emit wat-port.wasm k/pr.vs pr.wat w-pr 2>&1 | tail -5; echo "emit $(( ($(date +%s%N)-s)/1000000 )) ms"
+wat2wasm --enable-threads --enable-exceptions pr.wat -o pr.wasm; echo "assembled rc $?"; wasm-validate --enable-threads --enable-exceptions pr.wasm; echo "valid rc $?"

@@ -1,0 +1,1 @@
+(ns x.t4 (:use [x.a :rename {f af}] [x.b])) (println :use-rename (af) (f))

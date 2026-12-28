@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la
+s=$(date +%s%N); /home/user/valuescript/src/engine/aot/out/vs-aot --build pt3/valuescript.wasm > pt3/build.log 2>&1; tail -1 pt3/build.log > pt3/so; echo "pt3 build $(( ($(date +%s%N)-s)/1000000 )) ms $(cat pt3/so)"
+bash lk.sh $(cat pt3/so) $PWD/pt3 valuescript.wasm grow mesh boot $(cat rig/r0/forms); cmp grow.wasm big.wasm && echo GROW==BIG; echo BATCH3 DONE

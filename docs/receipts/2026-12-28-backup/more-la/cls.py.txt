@@ -1,0 +1,12 @@
+import sys,collections,os
+sys.argv=['x','/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.symtab']
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/la/symt.py').read().split("if __name__")[0])
+D=collections.defaultdict(list)
+for n,k,a,w in R: D[n].append((k,a,'%x'%w[0],'%x'%w[1],'%x'%w[2],'%x'%w[3]))
+rec=lambda n:'/home/user/valuescript/records/cohost.core/'+''.join(c if (c.isalnum() and not c.isupper()) or c in '_.-' else '%%%02x'%ord(c) for c in n)
+for n in 'apply false? float? interpose key keyword? map map? mod name namespace not number? pr-str seq? set? str string? subs symbol? true? val vector?'.split():
+    d=rec(n); mods=[l.split()[1]+':'+l.split()[-1] for l in open(d+'/record') if l.startswith('module')] if os.path.exists(d) else 'NOREC'
+    print(n,mods,D.get(b'cohost.core/'+n.encode()),D.get(b'\x01vacohost.core/'+n.encode()))
+print('kind2',[ (n,k,a,'%x'%w[0],'%x'%w[1]) for n,k,a,w in R if k==2][:14])
+print('kind3',[ (n,k,a,'%x'%w[0],'%x'%w[1]) for n,k,a,w in R if k==3][:6])
+c=collections.Counter(n for n,k,a,w in R if k==1); print('kind1 dup names',[x for x in c.items() if x[1]>1][:5])

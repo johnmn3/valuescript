@@ -1,0 +1,16 @@
+#!/bin/bash
+# hist2.sh — every main commit since 12-16: the source key check of today and the records rule, with the source list cached per records tree
+P=/tmp/claude-0/s/034846819771/scratchpad/la/pushcheck; CK=$P/b/toolchain/engine-prebuilt/check-pin.sh; PH=toolchain/engine-prebuilt/pin.h
+cd /home/user/valuescript; export TMPDIR=$P
+source <(sed -n '/^sha16()/p;/^release_id()/,/^}/p;/^release_records()/,/^}/p' $CK)
+source <(grep '^pins()' $P/hist.sh)
+f() { pins $1 | sed -n "s/^#define ENGINE_PREBUILT_$2 \"\(.*\)\"/\1/p" | sort -u; }
+for c in $(cat $P/list); do
+  R=$(git rev-parse $c:records); S=$P/src.$R
+  [ -s $S ] || { echo; git grep -h '^source ' $c -- records/ | sed 's/^source //' | sort -u; } > $S
+  key=$(git ls-tree -r $c | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release|records|test|scripts)/|\t[^/]*\\.md$|\t\\.githooks/pre-push$' | awk -F'\t' 'NR==FNR{s[$0]=1;next} !($2 in s)' $S - | sha16)
+  sk=$(f $c SOURCE_KEY); pr=$(f $c RECORDS); [ "$sk" = "$key" ] && a=ok || a=REFUSED
+  b=ok; [ "$pr" = "$R" ] || { rr=$(release_records $c); [ "$rr" = "$R" ] && b=release || b=REFUSED; }
+  [ $R = "$(git rev-parse -q --verify $c~1:records)" ] && ch=- || ch=R
+  echo "$(git show -s --format='%h %cI' $c | cut -c1-28) records ${R:0:8} $ch today=$a records-rule=$b | $(git show -s --format=%s $c | cut -c1-80)"
+done

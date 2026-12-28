@@ -1,0 +1,247 @@
+factory-v1 cca39a6750289144 6b4afd8ba3848132c370c26301206c57a84d74c98b1895eea3b527ceafacb6cc af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 203
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+I java.io.Reader
+I java.io.InputStream
+I java.io.InputStreamReader
+I java.io.PushbackReader
+I java.io.BufferedReader
+I java.io.File
+I java.io.OutputStream
+I java.io.OutputStreamWriter
+I java.io.BufferedWriter
+I java.io.Writer
+I java.io.FileInputStream
+I java.io.FileOutputStream
+I java.io.ByteArrayOutputStream
+I java.io.StringReader
+I java.io.ByteArrayInputStream
+I java.io.BufferedInputStream
+I java.io.BufferedOutputStream
+I java.io.CharArrayReader
+I java.io.Closeable
+I clojure.lang.RT
+I java.net.URI
+I java.net.URL
+I java.net.MalformedURLException
+I java.net.Socket
+I java.net.URLDecoder
+I java.net.URLEncoder
+K class
+S Byte TYPE
+K class
+S Character TYPE
+S Coercions -
+F java.io.File
+F java.net.URL
+R clojure.string
+S URLEncoder encode
+S URLDecoder decode
+S File .
+S RT toUrl
+S RT toUrl
+M getProtocol
+M replace
+M getFile
+S File separatorChar
+S IllegalArgumentException .
+M toURL
+S IOFactory -
+Q java.io.Reader
+Q java.io.BufferedReader
+Q java.io.Writer
+Q java.io.BufferedWriter
+Q java.io.InputStream
+Q java.io.BufferedInputStream
+Q java.io.OutputStream
+Q java.io.BufferedOutputStream
+O :append
+O :encoding
+S IllegalArgumentException .
+S IllegalArgumentException .
+S InputStreamReader .
+S OutputStreamWriter .
+S BufferedInputStream -
+S IOFactory -
+S InputStream -
+S IOFactory -
+S BufferedInputStream .
+S Reader -
+S IOFactory -
+S BufferedReader .
+S BufferedReader -
+S IOFactory -
+S Writer -
+S IOFactory -
+S BufferedWriter .
+S BufferedWriter -
+S IOFactory -
+S OutputStream -
+S IOFactory -
+S BufferedOutputStream .
+S BufferedOutputStream -
+S IOFactory -
+S File -
+S IOFactory -
+S FileInputStream .
+S FileOutputStream .
+S URL -
+S IOFactory -
+M getProtocol
+S FileInputStream .
+M openStream
+M getProtocol
+S IllegalArgumentException .
+S URI -
+S IOFactory -
+M toURL
+M toURL
+S String -
+S IOFactory -
+S RT toUrl
+S File .
+S RT toUrl
+S File .
+S Socket -
+S IOFactory -
+M getInputStream
+M getOutputStream
+S IOFactory -
+S ByteArrayInputStream .
+S IOFactory -
+S CharArrayReader .
+S Object -
+S IOFactory -
+S IOFactory -
+S IllegalArgumentException .
+S IllegalArgumentException .
+K type
+K type
+S InputStream -
+S OutputStream -
+S Byte TYPE
+M read
+M write
+S InputStream -
+S Writer -
+S Character TYPE
+S InputStreamReader .
+M read
+M write
+S InputStream -
+S File -
+K with-open
+S FileOutputStream .
+S Reader -
+S OutputStream -
+S Character TYPE
+S OutputStreamWriter .
+M read
+M write
+M flush
+S Reader -
+S Writer -
+S Character TYPE
+M read
+M write
+S Reader -
+S File -
+K with-open
+S FileOutputStream .
+S File -
+S OutputStream -
+K with-open
+S FileInputStream .
+S File -
+S Writer -
+K with-open
+S FileInputStream .
+S File -
+S File -
+K with-open
+S FileInputStream .
+S FileOutputStream .
+M size
+M transferTo
+S String -
+S OutputStream -
+S StringReader .
+S String -
+S Writer -
+S StringReader .
+S String -
+S File -
+S StringReader .
+S OutputStream -
+S CharArrayReader .
+S Writer -
+S CharArrayReader .
+S File -
+S CharArrayReader .
+S OutputStream -
+S ByteArrayInputStream .
+S Writer -
+S ByteArrayInputStream .
+S File -
+S ByteArrayInputStream .
+M isAbsolute
+S IllegalArgumentException .
+M getPath
+Q java.io.File
+S File .
+M delete
+F java.io.IOException
+M getParentFile
+M mkdirs
+M getContextClassLoader
+S Thread currentThread
+M getResource
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+
+= quoted-v1 1
+file
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 5
+2
+cohost.core
+clojure.string
+cohost.core
+clojure.string
+= surf-v1 24
+464 1151 626
+-
+escaped-utf8-urlstring->str
+IOFactory
+do-copy
+as-relative-path
+inputstream->reader
+resource
+default-streams-impl
+outputstream->writer
+make-parents
+char-array-type
+file
+copy
+input-stream
+append?
+Coercions
+encoding
+output-stream
+buffer-size
+delete-file
+byte-array-type
+writer
+reader
+= end 0

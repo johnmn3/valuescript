@@ -1,0 +1,2 @@
+echo "start $(TZ=America/New_York date '+%-I:%M:%S %p ET')"; P=/tmp/claude-0/s/034846819771/scratchpad/g2x/inst; rm -rf /dev/shm/g2x/inst/rw/out/jfew; bash $P/gona.sh $P/rwf.clj 2>&1 | grep -v "Reflection\|WARNING" | cut -c1-800
+cd /dev/shm/g2x/inst/rw/out; for k in 1 2 3; do echo "$k: $(diff -rq lang/1/records jfew/$k/records | wc -l) of $(find lang/1/records -type f | wc -l) files differ; $(diff -rq lang/1/records jfew/$k/records | head -2)"; done; cmp jvm/1/made jfew/1/made && cmp jvm/1/report jfew/1/report && echo "made and report as the old writer's on the JVM"

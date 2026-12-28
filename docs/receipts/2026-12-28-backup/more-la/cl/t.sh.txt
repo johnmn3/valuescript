@@ -1,0 +1,7 @@
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; export VS_AOT_CACHE=$A/cl/cache; V=$A/cl/eng/out/vs-aot; M=$A/ev/d-s1.wasm; C=$A/cl/cache
+st() { for k in $C/[0-9a-f]*/; do echo "  $(basename $k | cut -c1-12): $(ls -A $k | tr '\n' ' ')"; done; }
+clr() { rm -rf $A/cl/cache/[0-9a-f]* $A/cl/cache/.objects $A/cl/cache/.c-text; }
+M=$A/cl/n.wasm; clr; o=$($V --build $M 2>$A/cl/e1); echo "build rc $? $(ls -la "$o" | awk '{print $5}')"; st; $V --built $M >/dev/null; echo built $?
+$V --objects $M > $A/cl/objs 2>$A/cl/oe; echo "objects rc $? n $(wc -l < $A/cl/objs)"; tail -2 $A/cl/oe; st
+clr; p=; for i in 1 2 3 4; do ( $V --build $M >/dev/null 2>$A/cl/c$i; echo "conc $i rc $?" ) & done; wait; st; ls -A $C | tr '\n' ' '
+clr; VS_AOT_KEEP_C=1 $V --build $M > /dev/null 2>&1; echo keep $?; st; ls -A $C | tr '\n' ' '; $V --build $M >/dev/null; st

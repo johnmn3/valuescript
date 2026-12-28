@@ -1,0 +1,13 @@
+--- a/src/vs/core.vs	2026-12-25 22:48:24.436737870 +0000
++++ b/src/vs/core.vs	2026-12-25 22:48:24.456522035 +0000
+@@ -14073,7 +14073,9 @@
+     (if (rt-bin? x) (rt-bin-len x)   ;; a binary's byte count (B1)
+     (if (prog-h-ea? x)
+       (prog-h-ea-alength x)   ;; an eventually-linear array's length (L09 C11)
+-      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (count x))))))   ;; a LineRange's line count (c-speed Unit 1)
++      ;; a LineRange's line count (c-speed Unit 1); a Java collection's items, as seq reads them (prog-h-jview). MEASURED
++      ;; before (2026-12-25): (count (java.util.ArrayList. [7 8 9])) was 2, the shim's own two fields
++      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (count (prog-h-jview x)))))))
+ ;; subs is one body per arity, the names a program link reads for the analyzer's `vs.core/char-subs` (boot.wat
+ ;; $st_pfind, step (0b)): the core keeps a single-arity member, so a two-arity defn served (subs s b) and tripped
+ ;; (subs s b e) — MEASURED on the first slice-3 builder (ed9b2078): `(subs "abc" 1 2)` RUN-TRIP vs.core/char-subs

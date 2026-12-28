@@ -1,0 +1,111 @@
+def ed(p,prs):
+    s=open(p).read()
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+B='src/vs/main/build.vs'
+ed(B,[
+# session-link!: finally
+('''        rc (if (fs/rename ses (str lk "/r0")) (session-mesh! ctx lk stem (fs/dirname src)) 1)]
+    (when (= rc 0) (mesh-move (str lk "/" stem ".wasm") (str (fs/dirname src) "/" stem ".wasm")))
+    (if (= "1" (env ctx "VS_SESSION_KEEP")) (errln! ctx (str "vs: run: session: kept " lk)) (fs/rm-rf lk))
+    rc))''','''        keep (= "1" (env ctx "VS_SESSION_KEEP"))]
+    (try
+      (let [rc (if (fs/rename ses (str lk "/r0")) (session-mesh! ctx lk stem (fs/dirname src)) 1)]
+        (when (= rc 0) (mesh-move (str lk "/" stem ".wasm") (str (fs/dirname src) "/" stem ".wasm")))
+        rc)
+      (finally (if keep (errln! ctx (str "vs: run: session: kept " lk)) (fs/rm-rf lk))))))'''),
+# compile-session
+('''(defn compile-session
+  "compile_session:''','''(declare compile-session-in)
+
+(defn compile-session
+  "compile-session-in with a new scratch directory, removed however the compile ends: a `die` and a throw inside it left
+   the directory before. VS_SESSION_KEEP=1 keeps it (compile-session-in names it)."
+  [ctx src]
+  (let [lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "compile: no scratch directory" 1))]
+    (try (compile-session-in ctx src lk)
+         (finally (when-not (= "1" (env ctx "VS_SESSION_KEEP")) (fs/rm-rf lk))))))
+
+(defn- compile-session-in
+  "compile_session:'''),
+('''   :require-wasm program failed here: `E … cannot read \\"aead.wasm\\"`."
+  [ctx src]
+''','''   :require-wasm program failed here: `E … cannot read \\"aead.wasm\\"`. <lk> is the scratch directory given."
+  [ctx src lk]
+'''),
+('''        dir (fs/dirname src)
+        lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "compile: no scratch directory" 1))
+        ses (str lk "/r0")
+''','''        dir (fs/dirname src)
+        ses (str lk "/r0")
+'''),
+# windowed
+('''(defn- compile-windowed*
+  "compile_windowed's windows:''','''(declare compile-windowed-in)
+
+(defn- compile-windowed*
+  "compile-windowed-in with a new scratch directory, removed however the compile ends."
+  [ctx file single]
+  (let [lk (or (fs/temp-dir (tmpdir ctx) "vs-windows") (die "compile: no scratch directory for the windows" 1))]
+    (try (compile-windowed-in ctx file single lk) (finally (fs/rm-rf lk)))))
+
+(defn- compile-windowed-in
+  "compile_windowed's windows, in the scratch directory <lk>:'''),
+('''   receipts on stdout and stderr as the in-process compile prints them; the rc."
+  [ctx file single]
+''','''   receipts on stdout and stderr as the in-process compile prints them; the rc."
+  [ctx file single lk]
+'''),
+('''        lk (or (fs/temp-dir (tmpdir ctx) "vs-windows") (die "compile: no scratch directory for the windows" 1))
+        starts''','''        starts'''),
+# mint leftovers
+('''(defn- mint-dir
+''','''(defn- mint-leftovers!
+  "the mint directories beside `d` that a killed launch left (<name>.mint.XXXXXX), removed when older than a day: a mint
+   takes minutes. MEASURED 2026-12-24: four stood in eve-stream on this box, none of a running launch."
+  [ctx d]
+  (when-let [now (when-let [f (:now ctx)] (f))]
+    (let [dir (fs/dirname d)]
+      (doseq [n (or (fs/list-names dir) [])]
+        (when (re-find #"\\.mint\\.[0-9a-f]{6}$" n)
+          (let [m (fs/mtime (str dir "/" n))]
+            (when (and m (< (+ (quot m 1000000) 86400000) now)) (fs/rm-rf (str dir "/" n)))))))))
+
+(defn- mint-dir
+'''),
+('''  (fs/mkdirs (fs/dirname d))
+  (when-let [w (mint-dir d)]
+    (if-not (every? (fn [j]
+                      (let [rd (str lk "/r" j)''','''  (fs/mkdirs (fs/dirname d))
+  (mint-leftovers! ctx d)
+  (when-let [w (mint-dir d)]
+    (if-not (every? (fn [j]
+                      (let [rd (str lk "/r" j)'''),
+])
+ed('src/vs/main/run.vs',[
+('''            keep-link! (fn [ldir]
+''','''            ;; THE REPLACED LINK'S OWN FILES go with it: its boot snapshots, named by the module's digest, and its native
+            ;; build, <cache>/<key> (the object files stay in .objects, which other modules share). MEASURED 2026-12-24,
+            ;; this box: 0.5 GB of snapshots, and a 10-60 MB module.so per edited program, that no launch could name again
+            drop-link! (fn [d]
+                         (doseq [n (or (fs/list-names d) []) :when (str/ends-with? n ".threads.wasm")]
+                           (let [m (str d "/" n)
+                                 sha (fs/sha256-file m)
+                                 sd (or (env ctx "VS_MESH_CWASM_DIR") (str (or (env ctx "HOME") "/tmp") "/.cache/vs-hosts/vs-embed-native-mesh"))
+                                 r (h/proc-run [(b/aot ctx) "--built" m] {:out :capture :err :capture :in :null})
+                                 so (str/trim (or (:out r) ""))
+                                 kd (when (and (= 0 (:exit r)) (str/ends-with? so "/module.so")) (fs/dirname (fs/dirname so)))]
+                             (when sha
+                               (doseq [x (or (fs/list-names sd) [])] (when (str/starts-with? x (str sha "-snap")) (fs/unlink (str sd "/" x)))))
+                             ;; a build of the pack (<aot>/prebuilt/<key>) is the pack's, never removed
+                             (when (and kd (not (str/includes? kd "/prebuilt/")) (re-find #"^[0-9a-f]{64}$" (fs/basename kd))) (fs/rm-rf kd))))
+                         (fs/rm-rf d))
+            keep-link! (fn [ldir]
+'''),
+('''(when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
+                           (let [tmp (str ldir ".tmp")]''','''(when (and (str/starts-with? o "linked-") (not= (str rd "/" o) ldir)) (drop-link! (str rd "/" o))))
+                           (fs/rm-rf ldir)
+                           (let [tmp (str ldir ".tmp")]'''),
+])
+ed('toolchain/engine-prebuilt/build-and-pack.sh',[])

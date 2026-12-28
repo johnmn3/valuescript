@@ -1,0 +1,1398 @@
+      778  1.32  11313 MB  vs-load 0.74
+     1787  1.43  11308 MB  vs-load 0.99 cc-wasm-boot 0.09 curl 0.05
+     2797  2.29  11235 MB  vs-load 0.94 gzip 0.49 cc-wasm-boot 0.05
+     3807  2.12  11226 MB  vs-load 0.99 cc-wasm-boot 0.62
+     4818  2.07  11227 MB  vs-load 0.98 cc-wasm-boot 0.60 gzip 0.24
+     5828  2.13  11227 MB  gzip 1.00 vs-load 0.99
+     6840  2.12  11223 MB  vs-load 0.99 gzip 0.99
+     7848  2.09  11212 MB  vs-load 1.00 cc-wasm-boot 0.90
+     8856  1.59  11151 MB  vs-load 1.00 cc-wasm-boot 0.48
+     9865  1.18  11151 MB  vs-load 0.99
+    10875  1.13  11154 MB  vs-load 1.00
+    11885  1.33  11120 MB  vs-load 1.00
+    12898  1.13  11127 MB  vs-load 0.98
+    13907  1.15  11134 MB  vs-load 1.00
+    14916  1.12  11141 MB  vs-load 1.00
+    15925  1.14  11148 MB  vs-load 0.99
+    16933  1.20  11147 MB  vs-load 1.00
+    17941  1.16  11162 MB  vs-load 1.00
+    18949  1.16  11129 MB  vs-load 0.98
+    19957  1.39  11119 MB  vs-load 0.45 java 0.09 javac 0.09
+    20964  3.18  11014 MB  javac 3.10
+    21972  3.03  11011 MB  java 1.61 javac 0.81
+    22979  3.31  10816 MB  java 3.29
+    23987  3.23  10688 MB  java 3.19
+    24997  3.16  10540 MB  java 3.10
+    26009  3.46  10527 MB  java 3.38
+    27018  3.11  10317 MB  java 3.07
+    28029  3.13  10316 MB  java 3.05
+    29039  3.07  10323 MB  java 3.02
+    30050  3.32  10048 MB  java 3.29
+    31058  2.29  10051 MB  java 2.22
+    32068  3.02  10042 MB  java 2.94
+    33077  2.86  10043 MB  java 2.79
+    34085  3.61  10948 MB  clang 3.10 vs-load 0.05
+    35093  4.00  10756 MB  clang 3.93
+    36099  4.01  10660 MB  clang 3.95
+    37109  3.99  10608 MB  clang 3.93
+    38117  4.00  10567 MB  clang 3.92
+    39125  4.00  10567 MB  clang 3.94
+    40132  4.00  10560 MB  clang 3.93
+    41140  4.00  10507 MB  clang 3.95
+    42148  4.01  10438 MB  clang 3.91
+    43155  3.99  10370 MB  clang 3.90
+    44165  2.51  10534 MB  clang 2.42
+    45174  2.07  10504 MB  clang 2.00
+    46182  1.34  10652 MB  clang 1.23
+    47191  1.17  10676 MB  clang 0.99
+    48199  1.25  10703 MB  clang 1.00
+    49208  1.13  10726 MB  clang 1.00
+    50216  1.17  10736 MB  clang 1.00
+    51224  1.12  10981 MB  clang 0.75 vs-load 0.03
+    52233  1.10  11000 MB  vs-load 0.99
+    53241  1.16  11018 MB  vs-load 1.00
+    54250  1.14  11039 MB  vs-load 1.00
+    55259  1.15  11058 MB  vs-load 0.99
+    56267  1.12  11083 MB  vs-load 1.00
+    57275  1.12  11103 MB  vs-load 1.00
+    58284  1.08  11118 MB  vs-load 0.99
+    59293  1.14  11032 MB  vs-load 0.99
+    60301  1.12  10908 MB  vs-load 1.00
+    61309  1.13  10901 MB  vs-load 0.99
+    62316  1.11  10900 MB  vs-load 1.00
+    63324  1.15  10906 MB  vs-load 1.00
+    64332  1.15  10906 MB  vs-load 1.00
+    65341  1.17  10903 MB  vs-load 0.99
+    66348  1.10  10907 MB  vs-load 1.00
+    67357  1.07  10910 MB  vs-load 0.98
+    68364  1.11  10904 MB  vs-load 1.00
+    69372  1.11  10889 MB  vs-load 1.00
+    70381  1.17  10866 MB  vs-load 0.99
+    71389  1.11  10837 MB  vs-load 1.00
+    72396  1.10  10828 MB  vs-load 1.00
+    73405  1.13  10819 MB  vs-load 0.99
+    74414  1.13  10819 MB  vs-load 1.00
+    75423  1.11  10819 MB  vs-load 1.00
+    76435  1.11  10818 MB  vs-load 1.00
+    77443  1.18  10811 MB  vs-load 0.99
+    78451  1.20  10811 MB  vs-load 1.00
+    79460  1.15  10811 MB  vs-load 1.00
+    80467  1.14  10813 MB  vs-load 1.00
+    81475  1.14  10820 MB  vs-load 0.99
+    82485  1.19  10820 MB  vs-load 1.00
+    83492  1.13  10824 MB  vs-load 1.00
+    84500  1.12  10823 MB  vs-load 0.99
+    85508  1.12  10821 MB  vs-load 1.00
+    86518  1.09  10813 MB  vs-load 1.00
+    87526  1.15  10808 MB  vs-load 1.00
+    88533  1.10  10800 MB  vs-load 1.00
+    89540  1.14  10736 MB  vs-load 1.00
+    90548  1.22  10720 MB  vs-load 1.00
+    91556  1.12  10696 MB  vs-load 0.99
+    92564  1.16  10663 MB  vs-load 1.00
+    93572  1.15  10649 MB  vs-load 1.00
+    94580  1.13  10633 MB  vs-load 0.99
+    95588  1.15  10618 MB  vs-load 1.00
+    96596  1.11  10610 MB  vs-load 1.00
+    97609  1.17  10609 MB  vs-load 1.01
+    98620  1.12  10609 MB  vs-load 0.99
+    99628  1.23  10587 MB  vs-load 0.99
+   100635  1.11  10587 MB  vs-load 0.99
+   101642  1.15  10586 MB  vs-load 1.00
+   102649  1.08  10586 MB  vs-load 1.00
+   103657  1.13  10586 MB  vs-load 1.00
+   104665  1.13  10588 MB  vs-load 0.99
+   105672  1.15  10599 MB  vs-load 1.00
+   106680  1.09  10607 MB  vs-load 1.00
+   107687  1.17  10612 MB  vs-load 0.99
+   108694  1.18  10618 MB  vs-load 1.00
+   109702  1.09  10623 MB  vs-load 1.00
+   110709  1.16  10627 MB  vs-load 1.00
+   111716  1.18  10624 MB  vs-load 1.00
+   112723  1.12  10626 MB  vs-load 1.00
+   113732  1.14  10612 MB  vs-load 1.00
+   114739  1.16  10618 MB  vs-load 0.99
+   115747  1.14  10623 MB  vs-load 1.00
+   116755  1.12  10569 MB  vs-load 0.65 vs-embed-native 0.17 vs-aot 0.05
+   117763  1.14  10537 MB  vs-embed-native 1.00
+   118771  1.18  10471 MB  vs-embed-native 0.80
+   119779  1.45  10418 MB  vs-embed-native 0.44
+   120789  1.12  10378 MB  vs-embed-native 0.20 wasmtime 0.03
+   121796  1.35  10326 MB  
+   122803  1.12  10359 MB  vs-embed-native 0.29 wasmtime 0.06
+   123813  1.15  10383 MB  wasmtime 0.06
+   124821  1.90  10347 MB  
+   125829  1.32  10391 MB  wasmtime 0.14 vs-embed-native 0.10
+   126836  1.22  10348 MB  vs-embed-native 0.35
+   127845  1.11  10317 MB  vs-embed-native 0.14 wasmtime 0.04
+   128853  1.19  10333 MB  vs-embed-native 0.31 wasmtime 0.06
+   129862  1.11  10331 MB  vs-embed-native 0.06 wasmtime 0.03
+   130872  1.17  10314 MB  vs-embed-native 0.26 wasmtime 0.04
+   131882  1.13  10340 MB  vs-embed-native 0.18 wasmtime 0.12
+   132891  1.14  10354 MB  wasmtime 0.05
+   133899  1.16  10367 MB  vs-embed-native 0.22
+   134906  1.11  10372 MB  vs-embed-native 0.28
+   135915  1.15  10392 MB  vs-embed-native 0.07
+   136924  1.14  10338 MB  vs-embed-native 0.23 wasmtime 0.05
+   137933  1.13  10327 MB  wasmtime 0.06
+   138943  1.11  10323 MB  vs-embed-native 0.04
+   139951  1.14  10359 MB  vs-embed-native 0.18 wasmtime 0.08
+   140959  1.12  10385 MB  vs-embed-native 0.14 wasmtime 0.06
+   141967  1.18  10404 MB  vs-embed-native 0.21 wasmtime 0.04
+   142975  1.10  10358 MB  vs-embed-native 0.23
+   143982  1.10  10328 MB  vs-embed-native 0.28
+   144991  1.17  10306 MB  vs-embed-native 0.28 wasmtime 0.04
+   145999  1.18  10299 MB  vs-embed-native 0.18 wasmtime 0.04
+   147006  1.10  10244 MB  vs-embed-native 0.25 wasmtime 0.05
+   148014  1.10  10283 MB  vs-embed-native 0.21 wasmtime 0.03
+   149022  1.11  10290 MB  vs-embed-native 0.18 wasmtime 0.09
+   150030  1.14  10280 MB  vs-embed-native 0.27
+   151038  1.15  10261 MB  vs-embed-native 0.32
+   152047  1.22  10307 MB  vs-embed-native 0.26 wasmtime 0.06
+   153056  1.11  10339 MB  wasmtime 0.09 vs-embed-native 0.06
+   154066  1.18  10331 MB  vs-embed-native 0.33 wasmtime 0.03
+   155075  1.22  10345 MB  vs-embed-native 0.30 wasmtime 0.03
+   156085  1.16  10353 MB  wasmtime 0.10
+   157094  1.12  10330 MB  vs-embed-native 0.29 wasmtime 0.06
+   158102  1.22  10300 MB  wasmtime 0.05
+   159111  1.19  10318 MB  wasmtime 0.12
+   160120  1.18  10364 MB  vs-embed-native 0.21 wasmtime 0.05
+   161129  1.24  10349 MB  vs-embed-native 0.18
+   162138  1.14  10337 MB  vs-embed-native 0.15
+   163148  1.17  10346 MB  vs-embed-native 0.24 wasmtime 0.03
+   164157  1.14  10313 MB  vs-embed-native 0.37
+   165168  1.11  10277 MB  wasmtime 0.09
+   166177  1.12  10312 MB  
+   167184  1.13  10344 MB  vs-embed-native 0.26 wasmtime 0.04
+   168193  1.10  10382 MB  wasmtime 0.03
+   169202  1.14  10290 MB  
+   170209  1.12  10221 MB  wasmtime 0.06
+   171218  1.12  10237 MB  vs-embed-native 0.29 wasmtime 0.09
+   172225  1.16  10262 MB  wasmtime 0.03
+   173233  1.11  10201 MB  wasmtime 0.06
+   174241  1.14  10211 MB  vs-embed-native 0.36 wasmtime 0.03
+   175250  1.09  10242 MB  wasmtime 0.03
+   176258  1.12  10214 MB  wasmtime 0.09
+   177267  1.14  10175 MB  wasmtime 0.03
+   178276  1.18  10180 MB  vs-embed-native 0.06
+   179285  1.18  10187 MB  vs-embed-native 0.33
+   180293  1.09  10212 MB  wasmtime 0.03
+   181302  1.15  10185 MB  wasmtime 0.03
+   182311  1.25  10216 MB  vs-embed-native 0.36
+   183321  1.24  10181 MB  wasmtime 0.08
+   184333  1.23  10233 MB  vs-embed-native 0.31
+   185344  1.13  10239 MB  wasmtime 0.11
+   186354  1.21  10248 MB  
+   187362  1.17  10261 MB  vs-embed-native 0.09 wasmtime 0.05
+   188370  1.15  10286 MB  vs-embed-native 0.23
+   189379  1.25  10321 MB  vs-embed-native 0.29 wasmtime 0.08
+   190388  1.21  10257 MB  vs-embed-native 0.13 wasmtime 0.11
+   191396  1.29  10292 MB  vs-embed-native 0.14 wasmtime 0.05
+   192404  1.10  10286 MB  vs-embed-native 0.67 wasmtime 0.03
+   193412  1.09  10263 MB  vs-embed-native 0.46
+   194421  1.32  10219 MB  wasmtime 0.11 vs-embed-native 0.11
+   195428  1.18  10380 MB  vs-load 0.43 vs-embed-native 0.26
+   196436  0.99  10413 MB  vs-load 0.83
+   197445  1.17  10431 MB  vs-load 0.99
+   198453  1.12  10444 MB  vs-load 1.00
+   199462  1.12  10456 MB  vs-load 1.00
+   200470  1.17  10467 MB  vs-load 1.00
+   201478  1.11  10479 MB  vs-load 1.00
+   202486  1.12  10490 MB  vs-load 0.99
+   203494  1.12  10499 MB  vs-load 1.00
+   204503  1.14  10507 MB  vs-load 1.00
+   205511  1.11  10515 MB  vs-load 0.99
+   206519  1.14  10527 MB  vs-load 1.00
+   207526  1.09  10535 MB  vs-load 1.00
+   208534  1.12  10542 MB  vs-load 0.96
+   209542  1.13  10546 MB  vs-load 1.00
+   210550  1.09  10549 MB  vs-load 1.00
+   211557  1.11  10551 MB  vs-load 1.00
+   212565  1.24  10553 MB  vs-load 1.00
+   213574  1.14  10556 MB  vs-load 0.99
+   214582  1.13  10557 MB  vs-load 1.00
+   215590  1.15  10556 MB  vs-load 1.00
+   216598  1.18  10556 MB  vs-load 1.00
+   217606  1.14  10557 MB  vs-load 1.00
+   218614  1.12  10557 MB  vs-load 0.99
+   219622  1.15  10558 MB  vs-load 1.00
+   220631  1.19  10558 MB  vs-load 1.00
+   221639  1.14  10557 MB  vs-load 0.99
+   222647  1.16  10556 MB  vs-load 1.00
+   223655  1.18  10541 MB  vs-load 1.00
+   224663  1.08  10518 MB  vs-load 0.99
+   225672  1.18  10518 MB  vs-load 1.01
+   226681  1.19  10519 MB  vs-load 0.99
+   227691  1.17  10518 MB  vs-load 1.00
+   228699  1.20  10519 MB  vs-load 1.01
+   229708  1.08  10512 MB  vs-load 0.99
+   230717  1.29  10511 MB  vs-load 1.00
+   231725  1.12  10512 MB  vs-load 1.00
+   232733  1.16  10513 MB  vs-load 1.00
+   233741  1.11  10512 MB  vs-load 0.99
+   234749  1.17  10513 MB  vs-load 1.00
+   235757  1.11  10514 MB  vs-load 0.99
+   236765  1.20  10514 MB  vs-load 1.00
+   237772  1.15  10516 MB  vs-load 1.00
+   238780  1.13  10514 MB  vs-load 1.00
+   239788  1.18  10517 MB  vs-load 1.00
+   240797  1.14  10518 MB  vs-load 1.00
+   241805  1.17  10511 MB  vs-load 1.00
+   242813  1.12  10512 MB  vs-load 0.99
+   243821  1.12  10512 MB  vs-load 1.00
+   244829  1.29  10520 MB  vs-load 0.99
+   245838  1.13  10520 MB  vs-load 0.99
+   246846  1.17  10519 MB  vs-load 1.01
+   247855  1.15  10520 MB  vs-load 0.98
+   248864  1.11  10518 MB  vs-load 1.00
+   249873  1.13  10519 MB  vs-load 1.01
+   250881  1.13  10519 MB  vs-load 0.99
+   251889  1.12  10520 MB  vs-load 1.00
+   252899  1.19  10519 MB  vs-load 1.00
+   253909  1.08  10521 MB  vs-load 0.99
+   254917  1.13  10521 MB  vs-load 1.00
+   255926  1.16  10522 MB  vs-load 1.00
+   256934  1.13  10523 MB  vs-load 1.00
+   257942  1.17  10519 MB  vs-load 1.00
+   258951  1.12  10520 MB  vs-load 0.99
+   259959  1.16  10521 MB  vs-load 1.00
+   260968  1.12  10519 MB  vs-load 1.00
+   261976  1.18  10519 MB  vs-load 1.00
+   262983  1.11  10519 MB  vs-load 1.00
+   263991  1.15  10520 MB  vs-load 0.99
+   264998  1.09  10521 MB  vs-load 1.00
+   266006  1.11  10521 MB  vs-load 1.00
+   267014  1.14  10522 MB  vs-load 1.00
+   268022  1.12  10520 MB  vs-load 0.99
+   269029  1.11  10520 MB  vs-load 1.00
+   270037  1.14  10521 MB  vs-load 1.00
+   271044  1.12  10517 MB  vs-load 1.00
+   272052  1.12  10517 MB  vs-load 1.00
+   273060  1.11  10520 MB  vs-load 0.99
+   274068  1.10  10520 MB  vs-load 1.00
+   275076  1.11  10522 MB  vs-load 0.99
+   276085  1.09  10521 MB  vs-load 1.01
+   277093  1.15  10518 MB  vs-load 0.99
+   278101  1.11  10507 MB  vs-load 1.00
+   279109  1.07  10464 MB  vs-embed-native 0.76 vs-load 0.23
+   280117  1.14  10402 MB  vs-embed-native 1.00
+   281124  1.09  10325 MB  vs-embed-native 1.00
+   282132  1.14  10308 MB  vs-embed-native 1.00
+   283140  1.12  10301 MB  vs-embed-native 0.99
+   284148  1.14  10258 MB  vs-embed-native 1.00
+   285156  1.07  10210 MB  vs-embed-native 1.00
+   286164  1.08  10179 MB  vs-embed-native 1.00
+   287172  1.10  10142 MB  vs-embed-native 0.99
+   288180  1.32  10096 MB  vs-embed-native 0.71 wasmtime 0.07
+   289188  1.25  10043 MB  vs-embed-native 0.29 wasmtime 0.11
+   290197  1.27  10001 MB  vs-embed-native 0.49 wasmtime 0.26
+   291208  1.48   9989 MB  vs-embed-native 0.42 wasmtime 0.06
+   292215  1.36   9978 MB  vs-embed-native 0.24 wasmtime 0.03
+   293224  1.35   9948 MB  vs-embed-native 0.13
+   294232  1.33   9974 MB  vs-embed-native 0.26 wasmtime 0.08
+   295245  1.43   9985 MB  wasmtime 0.12
+   296253  1.46   9963 MB  wasmtime 0.06
+   297262  1.47   9954 MB  wasmtime 0.21
+   298270  1.40   9914 MB  wasmtime 0.07
+   299278  1.37   9955 MB  wasmtime 0.08
+   300286  1.35   9960 MB  vs-embed-native 0.24 wasmtime 0.05
+   301297  1.91   9930 MB  wasmtime 0.30 vs-embed-native 0.06
+   302308  1.79   9909 MB  vs-embed-native 0.15 wasmtime 0.06
+   303317  1.17   9891 MB  vs-embed-native 0.10 wasmtime 0.05
+   304325  1.18   9917 MB  vs-embed-native 0.09 wasmtime 0.04
+   305333  1.14   9917 MB  vs-embed-native 0.07 wasmtime 0.06
+   306341  1.30   9894 MB  vs-embed-native 0.08 wasmtime 0.06
+   307349  1.08   9927 MB  wasmtime 0.04
+   308359  1.19   9876 MB  wasmtime 0.10 vs-embed-native 0.06
+   309367  1.37   9912 MB  vs-embed-native 0.09 wasmtime 0.08
+   310375  1.24   9956 MB  vs-embed-native 0.28 wasmtime 0.03
+   311383  1.28   9932 MB  vs-embed-native 0.16 wasmtime 0.16
+   312392  1.28   9882 MB  vs-embed-native 0.40 wasmtime 0.13
+   313400  1.23   9889 MB  vs-embed-native 0.37 wasmtime 0.03
+   314409  1.43   9831 MB  vs-embed-native 0.21 wasmtime 0.07
+   315420  1.68   9812 MB  vs-embed-native 0.08 wasmtime 0.06
+   316429  1.35   9837 MB  vs-embed-native 0.20 wasmtime 0.03
+   317437  1.89   9823 MB  wasmtime 0.37 vs-embed-native 0.05
+   318445  1.32   9808 MB  wasmtime 0.04
+   319460  2.28   9818 MB  wasmtime 0.36
+   320469  1.60   9792 MB  
+   321477  1.78   9795 MB  
+   322486  1.75   9783 MB  wasmtime 0.18
+   323495  2.02   9830 MB  wasmtime 0.25
+   324504  1.45   9773 MB  wasmtime 0.19
+   325513  1.40   9769 MB  wasmtime 0.31
+   326520  1.53   9791 MB  vs-embed-native 0.04
+   327529  1.29   9803 MB  wasmtime 0.27 vs-embed-native 0.04
+   328537  1.33   9859 MB  vs-embed-native 0.37
+   329544  1.24   9784 MB  vs-embed-native 0.36
+   330552  1.22   9774 MB  vs-embed-native 0.54
+   331561  1.29   9754 MB  vs-embed-native 0.61
+   332569  1.35   9712 MB  wasmtime 0.11 vs-embed-native 0.09
+   333577  1.37   9737 MB  vs-embed-native 0.19 wasmtime 0.12
+   334586  1.40   9757 MB  vs-embed-native 0.08
+   335593  1.34   9732 MB  vs-embed-native 0.24 wasmtime 0.14
+   336602  1.09   9771 MB  vs-embed-native 0.30
+   337610  1.17   9745 MB  vs-embed-native 0.57
+   338618  1.32   9749 MB  vs-embed-native 0.27
+   339626  1.15   9718 MB  vs-embed-native 0.72
+   340634  1.21   9672 MB  vs-embed-native 0.25 wasmtime 0.04
+   341643  1.09   9645 MB  vs-embed-native 0.29 wasmtime 0.04
+   342651  1.16   9670 MB  vs-embed-native 0.32
+   343659  1.26   9715 MB  wasmtime 0.03 vs-embed-native 0.03
+   344668  1.13   9682 MB  vs-embed-native 0.74
+   345676  1.16   9707 MB  vs-embed-native 0.64 wasmtime 0.04
+   346684  1.08   9711 MB  vs-embed-native 0.59
+   347693  1.12   9696 MB  vs-embed-native 0.40 wasmtime 0.05
+   348701  1.46   9666 MB  vs-embed-native 0.43 wasmtime 0.05
+   349709  1.48   9637 MB  vs-embed-native 0.42
+   350717  1.13   9643 MB  vs-embed-native 0.84
+   351725  1.12   9659 MB  vs-embed-native 0.85
+   352733  1.14   9662 MB  vs-embed-native 0.85
+   353740  1.12   9685 MB  vs-embed-native 0.86
+   354748  1.07   9691 MB  vs-embed-native 0.99
+   355756  1.19   9672 MB  vs-embed-native 0.72 wasmtime 0.08
+   356764  1.08   9679 MB  vs-embed-native 0.43 wasmtime 0.05
+   357772  1.11   9681 MB  vs-embed-native 0.99
+   358780  1.07   9661 MB  vs-embed-native 0.85
+   359788  1.07   9627 MB  vs-embed-native 0.68
+   360796  1.34   9627 MB  vs-embed-native 0.56 wasmtime 0.09
+   361804  1.41   9673 MB  vs-embed-native 0.55
+   362812  1.08   9672 MB  vs-embed-native 1.00
+   363820  1.47   9655 MB  vs-embed-native 0.11 wasmtime 0.06
+   364829  1.36   9687 MB  wasmtime 0.08 vs-embed-native 0.03
+   365841  1.79   9690 MB  wasmtime 0.07
+   366849  1.35   9724 MB  vs-embed-native 0.14
+   367857  1.13   9703 MB  vs-embed-native 0.82 wasmtime 0.05
+   368865  1.14  10081 MB  vs-load 0.83
+   369873  1.16  10099 MB  vs-load 0.99
+   370881  1.07  10096 MB  vs-load 1.01
+   371889  1.07  10060 MB  vs-load 0.99
+   372897  1.13   9963 MB  vs-load 1.00
+   373905  1.08   9854 MB  vs-load 1.00
+   374912  1.08   9818 MB  vs-load 1.00
+   375920  1.10   9787 MB  vs-load 0.99
+   376928  1.12   9788 MB  vs-load 1.00
+   377936  1.14   9801 MB  vs-load 1.00
+   378944  1.18   9831 MB  vs-load 1.00
+   379951  1.10   9842 MB  vs-load 0.99
+   380959  1.14   9850 MB  vs-load 1.00
+   381967  1.05   9854 MB  vs-load 0.94
+   382977  0.42   9844 MB  vs-load 0.20
+   383987  0.45   9834 MB  vs-load 0.23
+   384995  1.04   9816 MB  vs-load 0.89
+   386003  1.07   9830 MB  vs-load 1.00
+   387011  1.17   9849 MB  vs-load 0.99
+   388019  1.10   9863 MB  vs-load 1.00
+   389027  1.17   9877 MB  vs-load 0.99
+   390036  1.14   9893 MB  vs-load 1.01
+   391044  1.18   9905 MB  vs-load 0.99
+   392052  1.20   9916 MB  vs-load 1.00
+   393060  1.19   9933 MB  vs-load 1.00
+   394068  1.17   9931 MB  vs-load 0.99
+   395077  1.07   9944 MB  vs-load 1.00
+   396084  1.07   9939 MB  vs-load 1.00
+   397092  1.11   9951 MB  vs-load 1.00
+   398101  1.15   9961 MB  vs-load 1.00
+   399109  1.07   9971 MB  vs-load 0.99
+   400117  1.11   9979 MB  vs-load 1.00
+   401125  1.20   9995 MB  vs-load 1.00
+   402133  1.15   9999 MB  vs-load 0.99
+   403140  1.07  10001 MB  vs-load 1.01
+   404148  1.10  10004 MB  vs-load 0.99
+   405156  1.11  10008 MB  vs-load 1.00
+   406163  1.10  10009 MB  vs-load 1.00
+   407172  1.11  10012 MB  vs-load 0.99
+   408180  1.14  10013 MB  vs-load 1.00
+   409188  1.11  10013 MB  vs-load 1.00
+   410196  1.10  10013 MB  vs-load 1.00
+   411204  1.12  10012 MB  vs-load 1.00
+   412212  1.09  10014 MB  vs-load 0.99
+   413220  1.13  10001 MB  vs-load 1.00
+   414227  1.13  10001 MB  vs-load 1.00
+   415234  1.09  10004 MB  vs-load 0.99
+   416241  1.11   9989 MB  vs-load 1.00
+   417249  1.09   9973 MB  vs-load 1.00
+   418257  1.10   9974 MB  vs-load 1.00
+   419265  1.11   9974 MB  vs-load 1.00
+   420273  1.09   9975 MB  vs-load 0.99
+   421280  1.13   9977 MB  vs-load 1.00
+   422288  1.18   9980 MB  vs-load 1.00
+   423296  1.08   9983 MB  vs-load 1.00
+   424304  1.12   9983 MB  vs-load 1.00
+   425312  1.15   9984 MB  vs-load 0.99
+   426320  1.23   9930 MB  vs-load 0.99
+   427328  1.11   9864 MB  vs-embed-native 0.99
+   428336  1.13   9802 MB  vs-embed-native 0.99
+   429345  1.05   9734 MB  vs-embed-native 0.98
+   430352  1.08   9735 MB  vs-embed-native 1.00
+   431360  1.56   9716 MB  vs-embed-native 1.00 vs-load 0.43
+   432368  2.06   9677 MB  vs-load 0.99 vs-embed-native 0.99
+   433377  2.06   9637 MB  vs-embed-native 1.00 vs-load 0.99
+   434384  2.05   9598 MB  vs-embed-native 1.00 vs-load 0.96
+   435393  1.99   9566 MB  vs-embed-native 0.99 vs-load 0.93
+   436400  1.55   9538 MB  vs-embed-native 1.01 vs-load 0.44
+   437408  1.14   9529 MB  vs-embed-native 0.99
+   438417  1.33   9554 MB  wasmtime 0.10 vs-embed-native 0.03
+   439424  1.29   9425 MB  wasmtime 0.04
+   440432  1.17   9415 MB  wasmtime 0.04
+   441441  1.21   9480 MB  wasmtime 0.06
+   442449  1.57   9438 MB  vs-embed-native 0.51 vs-load 0.48 wasmtime 0.04
+   443457  1.67   9372 MB  vs-embed-native 0.64 vs-load 0.54 wasmtime 0.03
+   444464  1.21   9380 MB  wasmtime 0.06 vs-embed-native 0.05 vs-load 0.04
+   445472  1.12   9372 MB  wasmtime 0.04 vs-embed-native 0.03
+   446481  1.25   9355 MB  wasmtime 0.15 vs-embed-native 0.04 vs-load 0.02
+   447489  1.26   9426 MB  wasmtime 0.06 vs-embed-native 0.04 vs-load 0.03
+   448497  1.24   9412 MB  wasmtime 0.05 vs-embed-native 0.04 vs-load 0.02
+   449506  1.15   9399 MB  wasmtime 0.07
+   450514  1.17   9363 MB  vs-embed-native 0.11 vs-load 0.08
+   451522  1.19   9467 MB  vs-embed-native 0.08 vs-load 0.05 wasmtime 0.03
+   452531  1.20   9431 MB  vs-embed-native 0.08 vs-load 0.05
+   453539  1.30   9366 MB  wasmtime 0.05 vs-embed-native 0.03
+   454549  1.19   9376 MB  wasmtime 0.15 vs-embed-native 0.04 vs-load 0.03
+   455556  1.24   9340 MB  vs-embed-native 0.30 vs-load 0.10 wasmtime 0.07
+   456564  1.18   9352 MB  vs-embed-native 1.00
+   457572  1.11   9362 MB  vs-embed-native 0.86
+   458580  1.24   9346 MB  vs-embed-native 0.50 wasmtime 0.05
+   459589  1.18   9318 MB  vs-embed-native 0.24 vs-load 0.05
+   460596  1.28   9306 MB  vs-embed-native 0.45 vs-load 0.06 wasmtime 0.03
+   461604  1.32   9284 MB  vs-embed-native 0.43 vs-load 0.07
+   462612  1.19   9263 MB  vs-embed-native 0.16 wasmtime 0.06 vs-load 0.03
+   463620  1.22   9242 MB  vs-embed-native 0.33 wasmtime 0.05 vs-load 0.04
+   464628  1.16   9240 MB  vs-embed-native 0.82 vs-load 0.06 wasmtime 0.03
+   465636  1.23   9217 MB  vs-embed-native 0.34 wasmtime 0.09
+   466644  1.11   9195 MB  vs-embed-native 0.27 wasmtime 0.08 vs-load 0.02
+   467652  1.19   9176 MB  vs-embed-native 0.31 vs-load 0.04 wasmtime 0.03
+   468660  1.23   9208 MB  vs-embed-native 0.86 vs-load 0.05
+   469668  1.17   9198 MB  vs-embed-native 0.83 vs-load 0.03
+   470677  1.18   9179 MB  vs-embed-native 0.87 vs-load 0.09
+   471687  1.15   9174 MB  vs-embed-native 0.69 vs-load 0.04
+   472696  1.17   9168 MB  vs-embed-native 1.00 vs-load 0.08
+   473704  1.19   9198 MB  vs-embed-native 0.71 vs-load 0.04
+   474712  1.15   9215 MB  vs-embed-native 0.71 vs-load 0.04
+   475721  1.23   9187 MB  vs-embed-native 0.54 wasmtime 0.32 vs-load 0.04
+   476729  1.26   9251 MB  vs-embed-native 0.10
+   477737  1.23   9233 MB  vs-embed-native 0.61 vs-load 0.09
+   478746  1.32   9218 MB  wasmtime 0.06
+   479754  1.15   9255 MB  vs-embed-native 0.42 wasmtime 0.04 vs-load 0.03
+   480761  1.19   9224 MB  vs-embed-native 0.72 vs-load 0.09 wasmtime 0.05
+   481769  1.23   9190 MB  vs-embed-native 0.72 wasmtime 0.09 vs-load 0.04
+   482778  1.12   9191 MB  vs-embed-native 0.84 vs-load 0.03
+   483785  1.18   9190 MB  vs-embed-native 0.71 vs-load 0.10
+   484793  1.19   9216 MB  vs-embed-native 0.78 vs-load 0.08
+   485801  1.20   9217 MB  vs-embed-native 0.71 vs-load 0.06 wasmtime 0.05
+   486808  1.17   9208 MB  vs-embed-native 0.85 vs-load 0.05
+   487816  1.16   9193 MB  vs-embed-native 0.91 vs-load 0.10
+   488825  1.13   9203 MB  vs-embed-native 0.08
+   489832  1.18   9202 MB  vs-embed-native 0.33 vs-load 0.07 wasmtime 0.03
+   490841  1.09   9169 MB  vs-embed-native 0.23 wasmtime 0.07 vs-load 0.05
+   491849  1.13   9151 MB  vs-embed-native 0.19 vs-load 0.04
+   492860  1.22   9188 MB  vs-embed-native 0.47 vs-load 0.12
+   493868  1.20   9232 MB  vs-embed-native 0.49 vs-load 0.10 wasmtime 0.04
+   494876  1.26   9144 MB  vs-embed-native 0.42 wasmtime 0.05 vs-load 0.04
+   495884  1.23   9156 MB  vs-embed-native 0.74 vs-load 0.07
+   496893  1.38   9188 MB  vs-embed-native 0.31 vs-load 0.02
+   497900  1.18   9183 MB  vs-embed-native 0.27 vs-load 0.04 wasmtime 0.03
+   498909  1.18   9176 MB  vs-embed-native 0.30 wasmtime 0.03
+   499919  1.34   9180 MB  vs-embed-native 0.23 wasmtime 0.17 vs-load 0.03
+   500929  1.21   9158 MB  vs-embed-native 0.33 wasmtime 0.04 vs-load 0.03
+   501937  1.19   9151 MB  vs-embed-native 0.49 wasmtime 0.13 vs-load 0.04
+   502946  1.26   9151 MB  vs-embed-native 0.27
+   503955  1.19   9139 MB  vs-embed-native 0.40 wasmtime 0.09 vs-load 0.04
+   504964  1.21   9166 MB  vs-embed-native 0.27 wasmtime 0.12 vs-load 0.03
+   505972  1.15   9132 MB  vs-embed-native 0.66 vs-load 0.05
+   506981  1.17   9186 MB  vs-embed-native 0.19 wasmtime 0.05 vs-load 0.04
+   507991  1.18   9102 MB  vs-embed-native 0.19 wasmtime 0.05 vs-load 0.03
+   509000  1.20   9147 MB  vs-embed-native 0.17 wasmtime 0.10
+   510013  1.20   9077 MB  vs-embed-native 0.12 wasmtime 0.04
+   511022  1.19   9093 MB  vs-embed-native 0.64 vs-load 0.10
+   512030  1.27   9109 MB  vs-embed-native 0.62 wasmtime 0.16 vs-load 0.09
+   513040  1.33   9109 MB  vs-embed-native 0.54 vs-load 0.06
+   514049  1.23   9110 MB  vs-embed-native 0.97 vs-load 0.12
+   515059  1.25   9143 MB  vs-embed-native 0.24 wasmtime 0.11 vs-load 0.03
+   516068  1.17   9163 MB  vs-embed-native 0.24 vs-load 0.05 wasmtime 0.04
+   517077  1.15   9141 MB  vs-embed-native 0.17 vs-load 0.03 wasmtime 0.03
+   518086  1.15   9226 MB  vs-embed-native 0.21 vs-load 0.04 wasmtime 0.03
+   519099  1.21   9174 MB  wasmtime 0.10 vs-embed-native 0.08 vs-load 0.02
+   520107  1.05   9207 MB  vs-embed-native 0.35 vs-load 0.07 wasmtime 0.03
+   521116  1.39   9170 MB  vs-embed-native 0.58 wasmtime 0.10 vs-load 0.03
+   522125  1.14   9169 MB  vs-embed-native 0.54 wasmtime 0.10 vs-load 0.04
+   523132  1.17   9146 MB  vs-embed-native 0.11 wasmtime 0.05 vs-load 0.03
+   524141  1.21   9093 MB  vs-embed-native 0.15 wasmtime 0.05 vs-load 0.03
+   525149  1.15   9083 MB  vs-embed-native 0.14 vs-load 0.03
+   526159  1.16   9076 MB  vs-embed-native 0.16 wasmtime 0.06 vs-load 0.02
+   527167  1.26   9041 MB  vs-embed-native 0.40 vs-load 0.08
+   528175  1.21   9023 MB  vs-embed-native 0.20 wasmtime 0.05 vs-load 0.03
+   529183  1.21   8988 MB  vs-embed-native 0.35 vs-load 0.06 wasmtime 0.06
+   530191  1.22   8988 MB  vs-embed-native 0.72 vs-load 0.07
+   531199  1.19   8968 MB  vs-embed-native 0.85 vs-load 0.03
+   532208  1.16   8978 MB  vs-embed-native 0.70 vs-load 0.07 wasmtime 0.03
+   533216  1.18   8950 MB  vs-embed-native 0.43 vs-load 0.06
+   534224  1.23   8959 MB  vs-embed-native 0.65 vs-load 0.06
+   535232  1.14   8936 MB  vs-embed-native 0.29 vs-load 0.03 wasmtime 0.03
+   536240  1.20   8938 MB  vs-embed-native 0.49 vs-load 0.08
+   537248  1.13   8948 MB  vs-embed-native 0.99 vs-load 0.08
+   538256  1.19   8946 MB  vs-embed-native 0.84 vs-load 0.03
+   539265  1.14   8951 MB  wasmtime 0.06
+   540273  1.07   8930 MB  wasmtime 0.09
+   541282  1.17   8932 MB  vs-embed-native 0.24 vs-load 0.04
+   542290  1.16   8911 MB  vs-embed-native 0.87 vs-load 0.05
+   543299  1.18   8962 MB  vs-embed-native 0.47 vs-load 0.03 wasmtime 0.03
+   544307  1.16   8975 MB  vs-embed-native 0.31 wasmtime 0.06 vs-load 0.03
+   545316  1.25   8972 MB  vs-embed-native 0.62 vs-load 0.04
+   546326  1.17   8975 MB  vs-embed-native 0.68 vs-load 0.04
+   547337  1.13   8978 MB  vs-embed-native 0.12
+   548346  1.17   8957 MB  vs-embed-native 0.73 vs-load 0.03
+   549355  1.16   8974 MB  vs-embed-native 0.58 wasmtime 0.07 vs-load 0.03
+   550363  1.57   8973 MB  vs-embed-native 0.55 wasmtime 0.12 vs-load 0.02
+   551371  1.24   8950 MB  vs-embed-native 0.47 wasmtime 0.07 vs-load 0.05
+   552379  1.13   8969 MB  vs-embed-native 0.84
+   553388  1.21   8973 MB  vs-embed-native 0.20 wasmtime 0.11 vs-load 0.04
+   554396  1.25   8999 MB  vs-embed-native 0.71 vs-load 0.07
+   555404  1.17   9001 MB  vs-embed-native 0.42 vs-load 0.06
+   556413  1.17   9001 MB  vs-embed-native 0.48 wasmtime 0.09 vs-load 0.06
+   557421  1.15   8963 MB  vs-embed-native 0.27 wasmtime 0.06 vs-load 0.03
+   558429  1.20   8943 MB  vs-embed-native 0.25 wasmtime 0.05 vs-load 0.03
+   559437  1.24   8945 MB  vs-embed-native 0.84
+   560445  1.11   8944 MB  vs-embed-native 0.66 wasmtime 0.04
+   561457  1.15   8967 MB  vs-embed-native 0.35 wasmtime 0.05
+   562464  1.23   9088 MB  vs-embed-native 0.38 wasmtime 0.04 vs-load 0.03
+   563472  1.17   9079 MB  vs-embed-native 0.86 vs-load 0.04
+   564480  1.52   9049 MB  vs-embed-native 0.56
+   565488  1.15   9032 MB  vs-embed-native 0.94 vs-load 0.03
+   566496  1.17   9032 MB  vs-embed-native 0.85 vs-load 0.05
+   567504  1.14   9032 MB  vs-embed-native 1.00 vs-load 0.02
+   568513  1.11   9032 MB  vs-embed-native 1.00
+   569521  1.13   9033 MB  vs-embed-native 0.99 vs-load 0.02
+   570528  1.12   9033 MB  vs-embed-native 1.00
+   571536  1.12   9037 MB  vs-embed-native 0.99
+   572544  1.15   9070 MB  vs-embed-native 0.87 vs-load 0.02
+   573552  1.16   9069 MB  vs-embed-native 1.00 vs-load 0.02
+   574561  1.13   9029 MB  vs-embed-native 0.68 vs-load 0.03
+   575569  1.14   9004 MB  vs-embed-native 0.40
+   576581  1.20   8945 MB  vs-embed-native 0.18 wasmtime 0.12 vs-load 0.02
+   577589  1.17   8944 MB  vs-embed-native 0.71 vs-load 0.06
+   578597  1.33   8968 MB  wasmtime 0.20 vs-embed-native 0.18 vs-load 0.02
+   579604  1.51   8968 MB  
+   580614  1.20   8940 MB  wasmtime 0.06
+   581623  1.46   8928 MB  wasmtime 0.16
+   582632  1.56   8956 MB  vs-embed-native 0.13 wasmtime 0.04
+   583640  1.22   8962 MB  vs-embed-native 0.35
+   584648  1.07   8960 MB  vs-embed-native 1.00
+   585657  1.11   8937 MB  vs-embed-native 0.99
+   586664  1.09   8921 MB  vs-embed-native 1.01
+   587673  1.14   8906 MB  vs-embed-native 0.99
+   588681  1.13   8891 MB  vs-embed-native 1.00
+   589689  1.14   8895 MB  vs-embed-native 1.00
+   590696  1.11   8888 MB  vs-embed-native 0.99
+   591704  1.08   8887 MB  vs-embed-native 1.00
+   592712  1.12   8878 MB  vs-embed-native 1.00
+   593721  1.20   8872 MB  vs-embed-native 0.92
+   594729  1.27   8833 MB  wasmtime 0.19 vs-embed-native 0.14
+   595737  1.20   8842 MB  vs-embed-native 0.82 vs-load 0.04
+   596745  1.19   8886 MB  vs-embed-native 0.41 vs-load 0.04 wasmtime 0.03
+   597754  1.11   8885 MB  vs-embed-native 1.00 vs-load 0.03
+   598762  1.19   8884 MB  vs-embed-native 0.60
+   599771  1.29   8842 MB  vs-embed-native 0.65 vs-load 0.05
+   600779  1.15   8859 MB  vs-embed-native 0.46
+   601787  1.13   8818 MB  vs-embed-native 0.54 wasmtime 0.16 vs-load 0.04
+   602795  1.50   8845 MB  vs-embed-native 0.10 wasmtime 0.04
+   603803  1.34   8819 MB  vs-embed-native 0.44 wasmtime 0.29 vs-load 0.03
+   604811  1.18   8793 MB  vs-embed-native 0.80 vs-load 0.04
+   605820  1.11   8796 MB  vs-embed-native 1.00
+   606828  1.11   8796 MB  vs-embed-native 0.98 vs-load 0.04
+   607836  1.16   8730 MB  vs-embed-native 0.55 vs-load 0.05 wasmtime 0.05
+   608845  1.16   8659 MB  vs-embed-native 0.46 vs-load 0.04
+   609854  1.28   8647 MB  vs-embed-native 0.95 vs-load 0.18
+   610862  1.15   8642 MB  vs-embed-native 0.68 vs-load 0.06
+   611871  1.19   8625 MB  vs-embed-native 0.59 vs-load 0.06
+   612879  1.51   8620 MB  vs-embed-native 0.34 vs-load 0.03
+   613887  1.30   8635 MB  vs-embed-native 0.70 vs-load 0.09
+   614895  1.19   8633 MB  vs-embed-native 0.43 wasmtime 0.08 vs-load 0.04
+   615903  1.14   8641 MB  vs-embed-native 0.99 vs-load 0.07
+   616911  1.14   8602 MB  vs-embed-native 0.64 vs-load 0.05 wasmtime 0.05
+   617919  1.19   8601 MB  vs-embed-native 0.80 vs-load 0.06
+   618926  1.13   8602 MB  vs-embed-native 0.72 vs-load 0.06 wasmtime 0.06
+   619934  1.21   8637 MB  vs-embed-native 0.71 vs-load 0.07
+   620942  1.18   8634 MB  vs-embed-native 0.86 vs-load 0.08 wasmtime 0.07
+   621950  1.19   8633 MB  vs-embed-native 0.84 vs-load 0.06 wasmtime 0.03
+   622957  1.14   8631 MB  vs-embed-native 0.88 vs-load 0.07
+   623964  1.20   8659 MB  vs-embed-native 0.96 vs-load 0.11
+   624972  1.15   8673 MB  vs-embed-native 0.87 vs-load 0.03
+   625980  1.16   8642 MB  vs-embed-native 0.77 vs-load 0.09
+   626988  1.18   8638 MB  vs-embed-native 0.15 wasmtime 0.08
+   627996  1.17   8618 MB  vs-embed-native 0.61 vs-load 0.05
+   629004  1.14   8594 MB  vs-embed-native 0.30 vs-load 0.04
+   630011  1.14   8610 MB  vs-embed-native 0.86 vs-load 0.05
+   631021  1.27   8638 MB  vs-embed-native 0.56 vs-load 0.04
+   632029  1.18   8630 MB  vs-embed-native 0.37 wasmtime 0.05 vs-load 0.05
+   633040  1.19   8644 MB  vs-embed-native 0.23 vs-load 0.03
+   634052  1.26   8717 MB  vs-embed-native 0.50 wasmtime 0.08
+   635061  1.21   8673 MB  vs-embed-native 0.62 wasmtime 0.15 vs-load 0.05
+   636069  1.15   8666 MB  vs-embed-native 0.86 vs-load 0.06
+   637077  1.20   8685 MB  vs-embed-native 0.18 wasmtime 0.06 vs-load 0.02
+   638085  1.28   8686 MB  vs-embed-native 0.92 vs-load 0.11 wasmtime 0.06
+   639093  1.12   8646 MB  vs-embed-native 0.23 vs-load 0.02
+   640101  1.14   8736 MB  vs-embed-native 0.51 vs-load 0.05 wasmtime 0.04
+   641109  1.20   8735 MB  vs-embed-native 0.99 vs-load 0.07
+   642117  1.16   8754 MB  vs-embed-native 0.72 vs-load 0.06 wasmtime 0.04
+   643126  1.14   8752 MB  vs-embed-native 0.85 vs-load 0.07
+   644134  1.18   8706 MB  vs-embed-native 0.72 vs-load 0.04
+   645142  1.11   8669 MB  vs-embed-native 0.44 vs-load 0.02
+   646151  1.11   8688 MB  vs-embed-native 0.51 wasmtime 0.05 vs-load 0.02
+   647159  1.16   8654 MB  vs-embed-native 0.64 vs-load 0.05
+   648168  2.06   8691 MB  vs-embed-native 0.25 wasmtime 0.06
+   649176  1.71   8689 MB  wasmtime 0.30
+   650184  1.15   8641 MB  wasmtime 0.41 vs-embed-native 0.17
+   651193  1.44   8640 MB  vs-embed-native 0.80 vs-load 0.04
+   652201  1.19   8642 MB  vs-embed-native 0.99 vs-load 0.08
+   653209  1.49   8619 MB  vs-embed-native 0.27 vs-load 0.03
+   654218  1.19   8608 MB  vs-embed-native 0.65 wasmtime 0.04 vs-load 0.02
+   655226  1.12   8666 MB  vs-embed-native 0.82 vs-load 0.03
+   656234  1.36   8596 MB  vs-embed-native 0.23 wasmtime 0.10
+   657241  1.14   8595 MB  vs-embed-native 0.98 vs-load 0.06
+   658249  1.13   8591 MB  vs-embed-native 0.89 vs-load 0.04
+   659257  1.21   8592 MB  vs-embed-native 0.92 vs-load 0.09 wasmtime 0.04
+   660265  1.10   8689 MB  vs-embed-native 0.43 vs-load 0.04
+   661273  1.17   8669 MB  vs-embed-native 0.73 vs-load 0.06
+   662281  1.16   8636 MB  vs-embed-native 0.49 vs-load 0.03
+   663288  1.12   8623 MB  vs-embed-native 0.62 vs-load 0.05
+   664296  1.15   8634 MB  vs-embed-native 0.58 vs-load 0.05
+   665304  1.68   8627 MB  vs-embed-native 0.37
+   666312  1.26   8613 MB  vs-embed-native 0.56 vs-load 0.03
+   667320  1.15   8577 MB  vs-embed-native 0.71 vs-load 0.06
+   668328  1.12   8618 MB  vs-embed-native 0.47 vs-load 0.04
+   669337  1.18   8569 MB  vs-embed-native 0.71 wasmtime 0.06 vs-load 0.05
+   670344  1.16   8570 MB  vs-embed-native 0.99 vs-load 0.07
+   671352  1.18   8570 MB  vs-embed-native 0.99 vs-load 0.06
+   672360  1.17   8570 MB  vs-embed-native 1.00 vs-load 0.05
+   673369  1.15   8571 MB  vs-embed-native 0.99 vs-load 0.06
+   674377  1.12   8559 MB  vs-embed-native 0.95 wasmtime 0.03
+   675385  1.34   8561 MB  vs-embed-native 0.46 vs-load 0.06
+   676393  1.13   8535 MB  vs-embed-native 0.60 vs-load 0.06
+   677401  1.21   8509 MB  vs-embed-native 0.65 vs-load 0.05
+   678408  1.12   8528 MB  vs-embed-native 0.55 vs-load 0.04
+   679416  1.20   8510 MB  vs-embed-native 0.72 vs-load 0.06
+   680424  1.27   8509 MB  vs-embed-native 0.86 wasmtime 0.09 vs-load 0.07
+   681433  1.35   8513 MB  wasmtime 0.41
+   682440  1.18   8524 MB  vs-embed-native 0.58 wasmtime 0.06
+   683448  1.28   8509 MB  vs-embed-native 0.90 vs-load 0.17
+   684456  1.17   8508 MB  vs-embed-native 1.00
+   685464  1.21   8493 MB  vs-embed-native 1.00
+   686472  1.14   8480 MB  vs-embed-native 1.00
+   687480  1.10   8480 MB  vs-embed-native 1.00
+   688488  1.16   8544 MB  vs-embed-native 0.99
+   689497  1.14   8537 MB  vs-embed-native 1.00
+   690504  1.16   8529 MB  vs-embed-native 0.99
+   691512  1.07   8528 MB  vs-embed-native 0.98 vs-load 0.03
+   692520  1.18   9905 MB  vs-load 0.90 vs-embed-native 0.12
+   693528  1.08   9904 MB  vs-load 0.99
+   694536  1.18   9905 MB  vs-load 1.00
+   695544  1.13   9906 MB  vs-load 1.00
+   696552  1.15   9880 MB  vs-load 0.99
+   697559  1.10   9878 MB  vs-load 1.00
+   698568  1.08   9883 MB  vs-load 1.00
+   699575  1.12   9887 MB  vs-load 1.00
+   700583  1.17   9890 MB  vs-load 0.99
+   701591  1.16   9900 MB  vs-load 1.00
+   702599  0.73   9874 MB  vs-load 0.49
+   703606  0.62   9862 MB  vs-load 0.37
+   704614  0.70   9825 MB  vs-load 0.45
+   705622  1.15   9690 MB  vs-load 0.98
+   706630  1.14   9534 MB  vs-load 1.00
+   707639  1.17   9455 MB  vs-load 1.00
+   708647  1.17   9384 MB  vs-load 1.00
+   709655  1.12   9384 MB  vs-load 0.99
+   710664  1.19   9389 MB  vs-load 1.00
+   711672  1.09   9388 MB  vs-load 1.00
+   712680  1.17   9393 MB  vs-load 1.00
+   713688  1.15   9380 MB  vs-load 1.00
+   714696  1.10   9368 MB  vs-load 1.00
+   715704  1.06   9358 MB  vs-load 0.99
+   716713  1.10   9352 MB  vs-load 1.00
+   717721  1.14   9345 MB  vs-load 1.00
+   718729  1.10   9337 MB  vs-load 1.00
+   719737  1.09   9299 MB  vs-load 0.99
+   720745  1.21   9298 MB  vs-load 1.00
+   721754  1.16   9862 MB  vs-load 0.95
+   722764  0.92   9820 MB  javac 0.43 vs-aot 0.19 vs-load 0.11
+   723776  3.18   9718 MB  javac 2.55 java 0.12
+   724784  2.76   9129 MB  java 2.69
+   725793  2.63   8434 MB  java 2.46
+   726804  2.88   7509 MB  java 2.30
+   727812  2.83   7030 MB  java 2.69
+   728821  1.82   6952 MB  java 1.70
+   729829  1.65   6825 MB  java 1.47
+   730837  1.15   6815 MB  java 1.00
+   731845  1.51   6814 MB  java 1.42
+   732853  2.16   6699 MB  java 2.07
+   733863  2.91   6632 MB  java 2.79
+   734874  2.66   6619 MB  java 2.59
+   735884  1.93   6461 MB  java 1.84
+   736892  1.39   6338 MB  java 1.30
+   737900  1.29   6230 MB  java 1.17
+   738908  1.42   6093 MB  java 1.31
+   739916  1.53   6085 MB  java 1.44
+   740925  1.64   6021 MB  java 1.46
+   741933  1.67   5947 MB  java 1.49
+   742941  1.71   5941 MB  java 1.58
+   743949  2.09   7516 MB  java 1.75
+   744957  1.23   9438 MB  vs-aot 0.91
+   745966  1.18   9458 MB  vs-aot 0.99
+   746974  1.15   9471 MB  vs-aot 0.96
+   747982  1.16   9482 MB  vs-aot 1.00
+   748989  1.15   9482 MB  vs-aot 1.00
+   749997  1.19   9503 MB  vs-aot 1.00
+   751005  1.14   9512 MB  vs-aot 0.99
+   752012  1.14   9522 MB  vs-aot 1.00
+   753020  2.07   9465 MB  wasmtime 1.34 vs-aot 0.61
+   754029  4.00   9387 MB  wasmtime 3.93
+   755037  4.00   9343 MB  wasmtime 3.79
+   756045  4.00   9344 MB  wasmtime 3.76
+   757052  4.00   9077 MB  wasmtime 3.94
+   758059  4.01   9056 MB  wasmtime 3.84
+   759066  3.97   9074 MB  wasmtime 3.85
+   760074  4.01   8946 MB  wasmtime 3.69
+   761082  4.00   8909 MB  wasmtime 3.96
+   762090  4.00   9030 MB  wasmtime 3.70
+   763097  3.98   9203 MB  wasmtime 3.87
+   764104  4.01   9142 MB  wasmtime 3.78
+   765112  3.99   9051 MB  wasmtime 3.75
+   766120  3.99   9114 MB  wasmtime 3.63
+   767128  4.00   9218 MB  wasmtime 3.75
+   768135  4.00   9262 MB  wasmtime 3.39
+   769142  3.93   9300 MB  wasmtime 2.53
+   770150  3.96   9271 MB  wasmtime 2.50
+   771158  3.97   9456 MB  wasmtime 1.69
+   772167  3.97   9451 MB  wasmtime 1.42
+   773175  3.99   9437 MB  wasmtime 1.50
+   774183  3.96   9416 MB  wasmtime 1.31
+   775191  3.97   9386 MB  wasmtime 1.23
+   776199  3.99   9355 MB  wasmtime 1.57
+   777208  3.98   9316 MB  wasmtime 1.32
+   778216  3.97   9317 MB  wasmtime 1.64
+   779225  3.99   9328 MB  wasmtime 1.37
+   780236  3.99   9342 MB  wasmtime 1.19
+   781245  3.98   9680 MB  wasmtime 1.30
+   782257  3.95   9674 MB  wasmtime 0.46
+   783268  3.94   9689 MB  wasmtime 0.43
+   784277  3.98   9703 MB  wasmtime 0.97
+   785286  3.98   9719 MB  wasmtime 1.03
+   786294  3.90   9716 MB  wasmtime 0.96
+   787302  3.96   9726 MB  wasmtime 0.58
+   788311  3.98   9738 MB  wasmtime 0.88
+   789320  3.95   9742 MB  wasmtime 0.98
+   790328  3.96   9759 MB  wasmtime 1.00
+   791336  3.96   9771 MB  wasmtime 0.29
+   792343  3.97   9759 MB  wasmtime 0.84
+   793350  3.98   9731 MB  wasmtime 2.64
+   794358  3.99   9728 MB  wasmtime 2.94
+   795365  4.00   9742 MB  wasmtime 2.24
+   796372  4.00   9717 MB  wasmtime 2.78
+   797380  3.99   9714 MB  wasmtime 3.34
+   798388  4.00   9729 MB  wasmtime 3.19
+   799396  3.99   9753 MB  wasmtime 3.00
+   800404  4.00   9740 MB  wasmtime 3.36
+   801412  3.99   9728 MB  wasmtime 3.66
+   802419  3.99   9735 MB  wasmtime 2.90
+   803426  3.97   9741 MB  wasmtime 3.33
+   804434  3.99   9746 MB  wasmtime 3.17
+   805441  4.00   9744 MB  wasmtime 3.70
+   806449  4.00   9739 MB  wasmtime 3.72
+   807456  3.99   9740 MB  wasmtime 3.66
+   808464  4.00   9751 MB  wasmtime 3.07
+   809472  3.99   9755 MB  wasmtime 3.09
+   810481  3.99   9746 MB  wasmtime 3.50
+   811489  3.99   9760 MB  wasmtime 2.93
+   812498  3.97   9750 MB  wasmtime 3.41
+   813507  3.99   9760 MB  wasmtime 2.77
+   814516  4.00   9745 MB  wasmtime 3.42
+   815525  3.98   9747 MB  wasmtime 3.47
+   816534  3.99   9740 MB  wasmtime 3.11
+   817543  4.00   9743 MB  wasmtime 3.86
+   818552  3.97   9764 MB  wasmtime 2.37
+   819565  4.00   9762 MB  wasmtime 3.09
+   820574  3.99   9745 MB  wasmtime 3.37
+   821582  4.00   9750 MB  wasmtime 3.36
+   822590  3.98   9764 MB  wasmtime 2.13
+   823598  4.00   9771 MB  wasmtime 1.40
+   824609  3.99   9760 MB  wasmtime 1.33
+   825617  3.99   9745 MB  wasmtime 2.68
+   826626  3.98   9752 MB  wasmtime 2.09
+   827634  3.98   9759 MB  wasmtime 2.15
+   828643  3.99   9769 MB  wasmtime 2.20
+   829653  3.98   9761 MB  wasmtime 1.79
+   830662  3.99   9761 MB  wasmtime 0.90
+   831671  3.98   9764 MB  wasmtime 1.79
+   832680  4.00   9769 MB  wasmtime 1.63
+   833688  3.99   9740 MB  wasmtime 2.78
+   834696  3.98   9746 MB  wasmtime 1.93
+   835704  4.00   9759 MB  wasmtime 1.67
+   836712  3.99   9760 MB  wasmtime 1.63
+   837721  3.98   9759 MB  wasmtime 1.33
+   838730  4.00   9741 MB  wasmtime 2.36
+   839739  3.99   9751 MB  wasmtime 2.41
+   840746  3.99   9755 MB  wasmtime 2.20
+   841753  3.98   9767 MB  wasmtime 1.75
+   842761  3.99   9753 MB  wasmtime 2.25
+   843768  3.99   9760 MB  wasmtime 1.19
+   844779  3.99   9744 MB  wasmtime 2.09
+   845787  3.99   9753 MB  wasmtime 1.91
+   846795  4.00   9722 MB  wasmtime 3.32
+   847804  3.96   9733 MB  wasmtime 2.25
+   848816  4.00   9750 MB  wasmtime 2.07
+   849823  4.00   9758 MB  wasmtime 2.16
+   850831  3.97   9759 MB  wasmtime 2.31
+   851850  3.98   9759 MB  wasmtime 1.63
+   852858  3.96   9754 MB  wasmtime 2.15
+   853866  3.98   9757 MB  wasmtime 1.94
+   854874  4.00   9758 MB  wasmtime 2.37
+   855884  3.99   9764 MB  wasmtime 1.34
+   856892  3.98   9754 MB  wasmtime 1.66
+   857899  3.99   9770 MB  wasmtime 1.83
+   858908  3.97   9753 MB  wasmtime 1.79
+   859915  3.98   9759 MB  wasmtime 1.58
+   860923  4.00   9745 MB  wasmtime 2.93
+   861932  3.97   9738 MB  wasmtime 2.52
+   862941  4.00   9741 MB  wasmtime 1.50
+   863950  3.99   9741 MB  wasmtime 2.52
+   864968  3.98   9762 MB  wasmtime 1.44
+   865977  4.00   9762 MB  wasmtime 1.52
+   866986  3.97   9759 MB  wasmtime 2.06
+   867995  3.99   9773 MB  wasmtime 1.50
+   869004  3.99   9725 MB  wasmtime 3.35
+   870013  3.99   9737 MB  wasmtime 1.92
+   871022  3.99   9748 MB  wasmtime 1.70
+   872030  3.98   9753 MB  wasmtime 2.08
+   873043  3.99   9760 MB  wasmtime 1.62
+   874050  3.99   9765 MB  wasmtime 2.38
+   875060  3.99   9765 MB  wasmtime 1.69
+   876069  3.98   9759 MB  wasmtime 1.74
+   877078  3.98   9751 MB  wasmtime 1.77
+   878087  3.96   9755 MB  wasmtime 1.48
+   879096  3.97   9752 MB  wasmtime 1.99
+   880105  3.98   9753 MB  wasmtime 1.36
+   881115  4.00   9748 MB  wasmtime 1.76
+   882125  3.98   9754 MB  wasmtime 1.48
+   883142  4.00   9756 MB  wasmtime 2.34
+   884151  3.99   9759 MB  wasmtime 1.53
+   885160  3.99   9747 MB  wasmtime 2.68
+   886170  3.98   9759 MB  wasmtime 1.79
+   887182  3.99   9753 MB  wasmtime 1.90
+   888194  3.98   9761 MB  wasmtime 1.18
+   889205  4.00   9749 MB  wasmtime 2.66
+   890215  4.00   9758 MB  wasmtime 2.26
+   891245  3.95   9759 MB  wasmtime 1.86
+   892259  3.99   9751 MB  wasmtime 1.41
+   893268  3.99   9756 MB  wasmtime 2.19
+   894278  3.96   9757 MB  wasmtime 2.33
+   895291  3.98   9764 MB  wasmtime 2.49
+   896301  4.00   9750 MB  wasmtime 2.00
+   897314  3.99   9755 MB  wasmtime 1.69
+   898331  4.01   9750 MB  wasmtime 2.11
+   899341  3.97   9723 MB  wasmtime 2.97
+   900351  3.98   9728 MB  wasmtime 3.52
+   901360  4.00   9726 MB  wasmtime 3.33
+   902369  3.99   9734 MB  wasmtime 2.51
+   903378  3.98   9729 MB  wasmtime 2.85
+   904388  4.01   9707 MB  wasmtime 3.89
+   905400  3.98   9737 MB  wasmtime 2.02
+   906412  3.99   9742 MB  wasmtime 2.67
+   907425  4.00   9737 MB  wasmtime 3.40
+   908442  3.98   9755 MB  wasmtime 2.51
+   909451  3.99   9745 MB  wasmtime 1.48
+   910464  3.99   9786 MB  wasmtime 2.54
+   911476  3.99   9784 MB  wasmtime 2.29
+   912488  3.99   9781 MB  wasmtime 2.23
+   913498  3.99   9780 MB  wasmtime 2.01
+   914509  3.98   9786 MB  wasmtime 1.94
+   915525  3.99   9791 MB  wasmtime 2.04
+   916537  3.98   9792 MB  wasmtime 1.81
+   917552  4.00   9784 MB  wasmtime 3.24
+   918566  3.98   9789 MB  wasmtime 2.30
+   919578  3.99   9793 MB  wasmtime 1.97
+   920587  4.00   9784 MB  wasmtime 1.60
+   921596  3.99   9786 MB  wasmtime 2.37
+   922605  3.98   9775 MB  wasmtime 3.14
+   923614  3.98   9781 MB  wasmtime 1.85
+   924626  3.98   9784 MB  wasmtime 2.20
+   925638  4.00   9787 MB  wasmtime 2.30
+   926650  3.99   9789 MB  wasmtime 2.33
+   927661  4.00   9788 MB  wasmtime 2.26
+   928673  3.99   9791 MB  wasmtime 1.99
+   929685  3.99   9785 MB  wasmtime 2.51
+   930698  3.97   9791 MB  wasmtime 2.72
+   931709  4.00   9790 MB  wasmtime 1.02
+   932720  4.00   9791 MB  wasmtime 2.09
+   933731  3.99   9773 MB  wasmtime 2.78
+   934745  4.00   9785 MB  wasmtime 1.71
+   935754  3.98   9783 MB  wasmtime 1.91
+   936766  3.98   9784 MB  wasmtime 1.49
+   937775  3.99   9791 MB  wasmtime 1.81
+   938787  3.99   9787 MB  wasmtime 1.49
+   939800  3.98   9792 MB  wasmtime 1.97
+   940809  3.98   9786 MB  wasmtime 1.61
+   941822  3.98   9779 MB  wasmtime 2.11
+   942831  4.00   9782 MB  wasmtime 1.71
+   943841  3.98   9767 MB  wasmtime 2.22
+   944853  3.98   9777 MB  wasmtime 2.07
+   945861  3.99   9782 MB  wasmtime 1.65
+   946870  3.99   9789 MB  wasmtime 1.59
+   947880  3.98   9789 MB  wasmtime 1.89
+   948890  3.98   9784 MB  wasmtime 2.89
+   949900  4.00   9782 MB  wasmtime 2.12
+   950910  3.99   9789 MB  wasmtime 1.79
+   951919  3.97   9787 MB  wasmtime 1.62
+   952929  4.00   9786 MB  wasmtime 1.62
+   953939  3.98   9786 MB  wasmtime 1.87
+   954948  3.98   9787 MB  wasmtime 1.55
+   955958  3.98   9788 MB  wasmtime 2.01
+   956971  3.86   9789 MB  wasmtime 2.06
+   957983  4.00   9791 MB  wasmtime 1.86
+   958997  3.99   9784 MB  wasmtime 2.57
+   960009  3.98   9790 MB  wasmtime 2.02
+   961025  3.98   9782 MB  wasmtime 2.63
+   962040  3.97   9788 MB  wasmtime 1.77
+   963050  4.00   9786 MB  wasmtime 1.70
+   964062  4.01   9785 MB  wasmtime 1.60
+   965076  3.98   9789 MB  wasmtime 1.63
+   966089  3.98   9788 MB  wasmtime 2.11
+   967104  4.00   9784 MB  wasmtime 1.54
+   968117  3.99   9782 MB  wasmtime 1.91
+   969134  3.97   9780 MB  wasmtime 2.25
+   970144  3.99   9786 MB  wasmtime 1.98
+   971156  3.98   9789 MB  wasmtime 1.96
+   972168  4.00   9791 MB  wasmtime 1.81
+   973180  3.98   9790 MB  wasmtime 1.75
+   974192  3.97   9783 MB  wasmtime 1.63
+   975203  3.98   9774 MB  wasmtime 1.27
+   976212  3.98   9784 MB  wasmtime 2.02
+   977223  4.00   9787 MB  wasmtime 1.35
+   978237  3.95   9782 MB  wasmtime 2.13
+   979248  3.98   9773 MB  wasmtime 2.13
+   980260  4.01   9772 MB  wasmtime 2.19
+   981282  3.98   9779 MB  wasmtime 1.82
+   982296  3.99   9779 MB  wasmtime 1.91
+   983309  4.01   9783 MB  wasmtime 1.92
+   984321  3.97   9778 MB  wasmtime 1.51
+   985333  3.98   9784 MB  wasmtime 1.63
+   986346  3.99   9789 MB  wasmtime 1.94
+   987361  4.00   9784 MB  wasmtime 2.09
+   988376  3.98   9779 MB  wasmtime 2.48
+   989388  3.95   9785 MB  wasmtime 2.12
+   990400  3.96   9783 MB  wasmtime 2.17
+   991409  3.96   9769 MB  wasmtime 2.22
+   992421  3.98   9769 MB  wasmtime 1.46
+   993432  3.97   9778 MB  wasmtime 1.86
+   994449  3.99   9779 MB  wasmtime 2.89
+   995459  4.00   9774 MB  wasmtime 2.26
+   996469  3.98   9763 MB  wasmtime 2.16
+   997480  3.98   9783 MB  wasmtime 1.89
+   998498  3.96   9782 MB  wasmtime 1.52
+   999508  3.98   9779 MB  wasmtime 1.24
+  1000519  3.98   9776 MB  wasmtime 2.27
+  1001532  4.00   9780 MB  wasmtime 2.45
+  1002547  3.99   9786 MB  wasmtime 1.97
+  1003556  3.99   9779 MB  wasmtime 1.85
+  1004568  3.98   9779 MB  wasmtime 1.87
+  1005579  3.98   9772 MB  wasmtime 1.91
+  1006590  3.98   9779 MB  wasmtime 1.71
+  1007600  4.00   9780 MB  wasmtime 2.07
+  1008609  3.92   9785 MB  wasmtime 1.19
+  1009620  3.81   9784 MB  wasmtime 1.67
+  1010631  3.92   9782 MB  wasmtime 1.42
+  1011647  3.99   9782 MB  wasmtime 1.14
+  1012658  3.98   9775 MB  wasmtime 2.23
+  1013673  3.99   9781 MB  wasmtime 1.70
+  1014684  4.01   9771 MB  wasmtime 2.56
+  1015694  3.98   9774 MB  wasmtime 2.69
+  1016704  3.99   9766 MB  wasmtime 2.52
+  1017718  3.97   9777 MB  wasmtime 1.47
+  1018735  4.02   9780 MB  wasmtime 2.28
+  1019745  3.96   9774 MB  wasmtime 2.06
+  1020761  4.00   9779 MB  wasmtime 1.51
+  1021773  4.00   9776 MB  wasmtime 1.81
+  1022784  3.99   9764 MB  wasmtime 2.91
+  1023793  3.98   9754 MB  wasmtime 2.15
+  1024811  3.98   9766 MB  wasmtime 2.00
+  1025822  4.00   9773 MB  wasmtime 1.17
+  1026834  3.88   9780 MB  wasmtime 2.29
+  1027851  4.00   9772 MB  wasmtime 2.07
+  1028868  3.97   9769 MB  wasmtime 2.18
+  1029881  3.98   9778 MB  wasmtime 2.04
+  1030897  3.98   9776 MB  wasmtime 2.46
+  1031906  3.98   9778 MB  wasmtime 1.24
+  1032924  4.00   9779 MB  wasmtime 1.82
+  1033942  3.98   9777 MB  wasmtime 2.40
+  1034964  4.00   9779 MB  wasmtime 1.66
+  1035978  3.99   9776 MB  wasmtime 1.33
+  1036989  3.99   9781 MB  wasmtime 1.81
+  1038001  4.00   9772 MB  wasmtime 1.67
+  1039014  3.97   9777 MB  wasmtime 1.49
+  1040026  3.98   9774 MB  wasmtime 2.63
+  1041036  3.99   9780 MB  wasmtime 2.15
+  1042046  3.99   9786 MB  wasmtime 2.14
+  1043058  3.98   9770 MB  wasmtime 2.21
+  1044070  3.98   9768 MB  wasmtime 2.12
+  1045081  3.97   9771 MB  wasmtime 2.51
+  1046093  3.99   9774 MB  wasmtime 2.47
+  1047106  4.01   9776 MB  wasmtime 1.91
+  1048118  3.98   9775 MB  wasmtime 1.07
+  1049129  4.00   9772 MB  wasmtime 1.59
+  1050141  3.96   9784 MB  wasmtime 1.97
+  1051155  3.98   9785 MB  wasmtime 1.58
+  1052165  3.50   9778 MB  wasmtime 2.32
+  1053183  4.01   9776 MB  wasmtime 2.20
+  1054201  3.97   9779 MB  wasmtime 2.02
+  1055216  4.01   9781 MB  wasmtime 2.12
+  1056231  3.95   9788 MB  wasmtime 0.75
+  1057247  3.97   9790 MB  wasmtime 0.91
+  1058260  3.99   9790 MB  wasmtime 0.77
+  1059276  3.96   9784 MB  wasmtime 1.27
+  1060299  3.98   9783 MB  wasmtime 1.83
+  1061309  3.99   9774 MB  wasmtime 1.84
+  1062320  3.98   9779 MB  wasmtime 1.24
+  1063333  3.99   9779 MB  wasmtime 2.25
+  1064347  4.00   9775 MB  wasmtime 2.21
+  1065362  3.97   9785 MB  wasmtime 2.27
+  1066381  4.00   9783 MB  wasmtime 2.23
+  1067394  3.98   9783 MB  wasmtime 1.52
+  1068407  4.03   9763 MB  wasmtime 3.24
+  1069422  3.97   9764 MB  wasmtime 2.89
+  1070440  4.00   9777 MB  wasmtime 2.61
+  1071453  3.98   9782 MB  wasmtime 2.61
+  1072473  3.99   9786 MB  wasmtime 1.90
+  1073485  3.99   9782 MB  wasmtime 2.47
+  1074504  3.99   9786 MB  wasmtime 2.08
+  1075518  3.95   9782 MB  wasmtime 1.82
+  1076535  3.99   9775 MB  wasmtime 2.20
+  1077553  3.98   9771 MB  wasmtime 2.79
+  1078567  3.98   9776 MB  wasmtime 2.14
+  1079584  4.00   9785 MB  wasmtime 1.77
+  1080600  4.00   9780 MB  wasmtime 2.11
+  1081614  3.98   9780 MB  wasmtime 2.89
+  1082632  3.99   9785 MB  wasmtime 1.59
+  1083650  3.98   9776 MB  wasmtime 2.15
+  1084667  4.00   9778 MB  wasmtime 2.18
+  1085681  3.99   9778 MB  wasmtime 1.40
+  1086699  3.98   9784 MB  wasmtime 1.96
+  1087713  3.98   9775 MB  wasmtime 1.61
+  1088727  3.98   9779 MB  wasmtime 1.75
+  1089739  4.00   9781 MB  wasmtime 1.43
+  1090750  3.96   9783 MB  wasmtime 1.70
+  1091764  4.00   9780 MB  wasmtime 1.45
+  1092779  4.01   9784 MB  wasmtime 1.82
+  1093793  3.98   9784 MB  wasmtime 1.85
+  1094809  3.98   9784 MB  wasmtime 1.27
+  1095825  4.01   9780 MB  wasmtime 2.22
+  1096841  3.98   9772 MB  wasmtime 2.25
+  1097853  3.97   9773 MB  wasmtime 1.20
+  1098868  4.00   9779 MB  wasmtime 2.20
+  1099883  3.98   9780 MB  wasmtime 2.29
+  1100913  3.98   9777 MB  wasmtime 2.39
+  1101926  3.97   9768 MB  wasmtime 2.06
+  1102944  4.00   9781 MB  wasmtime 1.87
+  1103957  3.98   9776 MB  wasmtime 1.92
+  1104968  4.00   9772 MB  wasmtime 1.93
+  1105982  3.99   9771 MB  wasmtime 2.41
+  1107000  4.00   9774 MB  wasmtime 2.37
+  1108015  3.98   9770 MB  wasmtime 3.15
+  1109033  3.99   9773 MB  wasmtime 2.18
+  1110056  3.95   9771 MB  wasmtime 1.49
+  1111071  3.98   9780 MB  wasmtime 1.80
+  1112081  3.98   9767 MB  wasmtime 2.45
+  1113092  4.02   9778 MB  wasmtime 1.86
+  1114105  3.96   9784 MB  wasmtime 1.08
+  1115121  4.00   9780 MB  wasmtime 1.60
+  1116133  4.00   9780 MB  wasmtime 2.33
+  1117146  3.99   9772 MB  wasmtime 2.36
+  1118161  3.99   9778 MB  wasmtime 1.49
+  1119174  3.97   9772 MB  wasmtime 2.57
+  1120186  3.97   9775 MB  wasmtime 1.41
+  1121201  3.91   9780 MB  wasmtime 1.14
+  1122217  4.00   9766 MB  wasmtime 2.06
+  1123230  3.98   9761 MB  wasmtime 2.97
+  1124243  3.99   9777 MB  wasmtime 1.48
+  1125256  4.00   9776 MB  wasmtime 2.04
+  1126271  3.98   9778 MB  wasmtime 2.24
+  1127284  4.00   9772 MB  wasmtime 2.14
+  1128301  3.97   9778 MB  wasmtime 2.28
+  1129314  3.99   9780 MB  wasmtime 1.95
+  1130327  3.99   9777 MB  wasmtime 2.07
+  1131338  3.98   9780 MB  wasmtime 1.77
+  1132351  3.99   9780 MB  wasmtime 2.57
+  1133365  3.99   9784 MB  wasmtime 1.62
+  1134378  3.99   9784 MB  wasmtime 1.97
+  1135400  3.98   9766 MB  wasmtime 2.16
+  1136422  3.96   9776 MB  wasmtime 2.47
+  1137441  3.88   9769 MB  wasmtime 2.51
+  1138458  3.98   9771 MB  wasmtime 2.03
+  1139471  3.99   9770 MB  wasmtime 3.06
+  1140489  3.99   9769 MB  wasmtime 1.80
+  1141502  3.99   9776 MB  wasmtime 2.03
+  1142515  3.99   9752 MB  wasmtime 2.06
+  1143527  3.99   9755 MB  wasmtime 2.18
+  1144540  3.98   9761 MB  wasmtime 2.16
+  1145555  4.01   9770 MB  wasmtime 1.90
+  1146569  3.98   9774 MB  wasmtime 1.74
+  1147589  4.00   9773 MB  wasmtime 2.23
+  1148604  3.99   9781 MB  wasmtime 1.23
+  1149624  3.99   9777 MB  wasmtime 1.45
+  1150643  4.00   9776 MB  wasmtime 1.37
+  1151661  3.95   9775 MB  wasmtime 1.21
+  1152678  3.98   9776 MB  wasmtime 1.36
+  1153693  4.01   9774 MB  wasmtime 2.40
+  1154713  3.99   9746 MB  wasmtime 3.08
+  1155733  3.99   9754 MB  wasmtime 3.18
+  1156745  3.99   9771 MB  wasmtime 1.94
+  1157762  3.98   9768 MB  wasmtime 1.24
+  1158781  4.00   9772 MB  wasmtime 1.66
+  1159792  3.97   9778 MB  wasmtime 1.62
+  1160805  3.99   9774 MB  wasmtime 2.06
+  1161821  3.99   9777 MB  wasmtime 1.65
+  1162838  3.99   9773 MB  wasmtime 2.60
+  1163854  3.99   9777 MB  wasmtime 2.07
+  1164870  3.98   9766 MB  wasmtime 1.47
+  1165882  3.99   9755 MB  wasmtime 2.40
+  1166901  3.99   9763 MB  wasmtime 1.45
+  1167918  4.00   9769 MB  wasmtime 1.27
+  1168936  4.01   9772 MB  wasmtime 1.42
+  1169946  3.98   9771 MB  wasmtime 2.13
+  1170965  3.99   9777 MB  wasmtime 1.98
+  1171986  3.99   9778 MB  wasmtime 1.76
+  1173001  3.99   9772 MB  wasmtime 2.06
+  1174018  4.00   9779 MB  wasmtime 1.38
+  1175034  4.00   9780 MB  wasmtime 1.59
+  1176047  4.00   9777 MB  wasmtime 1.70
+  1177064  3.98   9785 MB  wasmtime 1.14
+  1178077  3.98   9774 MB  wasmtime 1.88
+  1179096  4.00   9780 MB  wasmtime 1.17
+  1180111  3.99   9774 MB  wasmtime 2.07
+  1181125  4.00   9776 MB  wasmtime 1.91
+  1182139  4.00   9777 MB  wasmtime 1.51
+  1183150  3.98   9762 MB  wasmtime 2.58
+  1184163  4.00   9774 MB  wasmtime 1.95
+  1185175  4.00   9775 MB  wasmtime 1.52
+  1186194  3.99   9780 MB  wasmtime 1.30
+  1187208  3.99   9774 MB  wasmtime 1.73
+  1188220  3.99   9777 MB  wasmtime 1.34
+  1189233  3.99   9777 MB  wasmtime 1.98
+  1190255  3.99   9777 MB  wasmtime 2.30
+  1191268  3.99   9773 MB  wasmtime 2.07
+  1192281  3.98   9770 MB  wasmtime 1.88
+  1193294  3.97   9750 MB  wasmtime 2.19
+  1194313  3.96   9753 MB  wasmtime 1.64
+  1195331  4.02   9774 MB  wasmtime 1.30
+  1196347  4.00   9773 MB  wasmtime 2.59
+  1197361  3.97   9763 MB  wasmtime 1.76
+  1198381  4.00   9772 MB  wasmtime 2.31
+  1199400  4.00   9768 MB  wasmtime 2.04
+  1200414  3.98   9774 MB  wasmtime 1.96
+  1201430  4.00   9768 MB  wasmtime 1.58
+  1202447  3.99   9773 MB  wasmtime 1.86
+  1203458  3.97   9760 MB  wasmtime 1.43
+  1204472  4.00   9760 MB  wasmtime 2.31
+  1205486  3.98   9767 MB  wasmtime 1.74
+  1206499  4.01   9770 MB  wasmtime 1.59
+  1207521  3.96   9769 MB  wasmtime 1.58
+  1208536  3.99   9774 MB  wasmtime 1.03
+  1209551  3.98   9774 MB  wasmtime 1.75
+  1210565  3.98   9776 MB  wasmtime 1.50
+  1211587  4.01   9773 MB  wasmtime 1.83
+  1212599  3.98   9771 MB  wasmtime 2.52
+  1213613  3.98   9755 MB  wasmtime 2.70
+  1214629  4.00   9772 MB  wasmtime 1.65
+  1215651  4.01   9750 MB  wasmtime 2.82
+  1216665  3.94   9760 MB  wasmtime 1.97
+  1217681  3.99   9760 MB  wasmtime 2.72
+  1218703  3.99   9768 MB  wasmtime 1.85
+  1219717  3.99   9772 MB  wasmtime 1.19
+  1220742  3.96   9769 MB  wasmtime 1.60
+  1221758  3.98   9779 MB  wasmtime 2.21
+  1222774  4.00   9778 MB  wasmtime 1.33
+  1223799  3.99   9778 MB  wasmtime 1.55
+  1224817  3.99   9780 MB  wasmtime 1.83
+  1225832  3.98   9772 MB  wasmtime 2.57
+  1226844  4.00   9778 MB  wasmtime 1.62
+  1227857  3.99   9784 MB  wasmtime 1.43
+  1228873  3.98   9786 MB  wasmtime 1.69
+  1229883  4.00   9781 MB  wasmtime 1.68
+  1230900  3.98   9779 MB  wasmtime 1.28
+  1231914  3.98   9777 MB  wasmtime 2.19
+  1232928  3.98   9781 MB  wasmtime 1.85
+  1233942  3.98   9784 MB  wasmtime 1.56
+  1234957  4.00   9784 MB  wasmtime 1.68
+  1235974  3.94   9780 MB  wasmtime 1.58
+  1236989  3.97   9781 MB  wasmtime 1.68
+  1238003  3.97   9780 MB  wasmtime 1.92
+  1239021  3.98   9780 MB  wasmtime 1.82
+  1240037  4.01   9776 MB  wasmtime 2.65
+  1241050  3.98   9783 MB  wasmtime 1.67
+  1242064  4.00   9784 MB  wasmtime 1.79
+  1243077  3.99   9785 MB  wasmtime 1.28
+  1244093  3.97   9785 MB  wasmtime 2.04
+  1245105  3.99   9782 MB  wasmtime 1.85
+  1246115  3.98   9767 MB  wasmtime 2.07
+  1247128  3.98   9769 MB  wasmtime 1.51
+  1248143  3.98   9785 MB  wasmtime 1.76
+  1249161  4.00   9783 MB  wasmtime 0.65
+  1250176  3.99   9765 MB  wasmtime 1.40
+  1251187  4.00   9780 MB  wasmtime 1.38
+  1252197  3.97   9783 MB  wasmtime 1.23
+  1253214  3.98   9787 MB  wasmtime 1.94
+  1254229  3.98   9784 MB  wasmtime 1.40
+  1255241  3.98   9782 MB  wasmtime 1.54
+  1256261  3.98   9781 MB  wasmtime 1.82
+  1257281  3.98   9784 MB  wasmtime 1.97
+  1258297  3.98   9787 MB  wasmtime 1.52
+  1259315  4.00   9780 MB  wasmtime 1.91
+  1260328  4.01   9779 MB  wasmtime 1.42
+  1261340  3.98   9788 MB  wasmtime 1.90
+  1262355  4.01   9786 MB  wasmtime 1.63
+  1263369  3.97   9780 MB  wasmtime 1.25
+  1264398  3.99   9782 MB  wasmtime 1.84
+  1265414  3.99   9783 MB  wasmtime 1.94
+  1266437  3.99   9779 MB  wasmtime 1.79
+  1267460  4.00   9779 MB  wasmtime 2.35
+  1268480  3.98   9781 MB  wasmtime 2.52
+  1269506  3.97   9768 MB  wasmtime 2.44
+  1270529  3.98   9778 MB  wasmtime 1.68
+  1271543  3.97   9779 MB  wasmtime 1.83
+  1272553  3.99   9781 MB  wasmtime 1.64
+  1273567  3.99   9774 MB  wasmtime 1.31
+  1274584  3.97   9767 MB  wasmtime 2.08
+  1275598  3.98   9775 MB  wasmtime 1.14
+  1276613  4.00   9776 MB  wasmtime 1.86
+  1277625  3.98   9776 MB  wasmtime 1.66
+  1278638  3.96   9769 MB  wasmtime 2.24
+  1279649  3.93   9778 MB  wasmtime 1.26
+  1280663  4.00   9775 MB  wasmtime 2.20
+  1281679  3.98   9778 MB  wasmtime 1.91
+  1282704  3.99   9782 MB  wasmtime 0.98
+  1283717  3.96   9780 MB  wasmtime 1.39
+  1284730  3.97   9776 MB  wasmtime 1.49
+  1285747  4.00   9778 MB  wasmtime 1.81
+  1286760  4.00   9775 MB  wasmtime 1.71
+  1287781  3.99   9777 MB  wasmtime 1.80
+  1288800  3.98   9777 MB  wasmtime 1.89
+  1289817  3.99   9775 MB  wasmtime 2.75
+  1290834  3.96   9769 MB  wasmtime 2.03
+  1291855  4.01   9768 MB  wasmtime 1.64
+  1292869  3.98   9774 MB  wasmtime 2.23
+  1293887  3.98   9781 MB  wasmtime 1.54
+  1294902  4.00   9781 MB  wasmtime 1.01
+  1295919  4.00   9770 MB  wasmtime 2.00
+  1296936  3.97   9775 MB  wasmtime 1.97
+  1297953  3.96   9772 MB  wasmtime 1.24
+  1298971  4.01   9780 MB  wasmtime 2.31
+  1299991  3.99   9781 MB  wasmtime 2.00
+  1301006  3.98   9776 MB  wasmtime 2.13
+  1302020  3.98   9781 MB  wasmtime 1.52
+  1303038  3.98   9776 MB  wasmtime 1.81
+  1304055  4.00   9776 MB  wasmtime 2.31
+  1305072  3.97   9769 MB  wasmtime 1.73
+  1306088  4.00   9776 MB  wasmtime 1.48
+  1307101  4.00   9777 MB  wasmtime 1.48
+  1308120  3.94   9776 MB  wasmtime 1.10
+  1309137  3.97   9773 MB  wasmtime 1.44
+  1310157  3.98   9775 MB  wasmtime 1.46
+  1311168  4.00   9774 MB  wasmtime 1.24
+  1312187  3.99   9777 MB  wasmtime 1.04
+  1313205  3.97   9775 MB  wasmtime 1.70
+  1314222  3.97   9777 MB  wasmtime 1.35
+  1315243  4.01   9775 MB  wasmtime 1.62
+  1316260  3.99   9775 MB  wasmtime 1.54
+  1317285  3.99   9771 MB  wasmtime 2.23
+  1318301  4.00   9773 MB  wasmtime 1.82
+  1319317  3.98   9773 MB  wasmtime 1.70
+  1320344  3.98   9762 MB  wasmtime 1.93
+  1321361  4.00   9761 MB  wasmtime 1.24
+  1322378  3.95   9767 MB  wasmtime 1.44
+  1323396  3.99   9774 MB  wasmtime 1.42
+  1324417  3.96   9774 MB  wasmtime 2.03
+  1325432  3.99   9776 MB  wasmtime 0.98
+  1326447  3.99   9771 MB  wasmtime 1.82
+  1327465  3.98   9771 MB  wasmtime 1.87 vs-aot 0.02
+  1328478  3.97   9776 MB  wasmtime 1.30
+  1329495  3.97   9778 MB  wasmtime 1.58
+  1330509  3.99   9779 MB  wasmtime 1.40
+  1331523  4.00   9773 MB  wasmtime 1.05
+  1332538  3.97   9766 MB  wasmtime 1.40
+  1333555  4.00   9776 MB  wasmtime 1.13
+  1334577  3.94   9773 MB  wasmtime 1.30
+  1335593  3.97   9772 MB  wasmtime 1.42
+  1336617  3.99   9772 MB  wasmtime 2.21
+  1337637  3.99   9774 MB  wasmtime 1.60
+  1338649  4.00   9777 MB  wasmtime 1.44
+  1339662  3.97   9773 MB  wasmtime 1.88
+  1340674  3.99   9774 MB  wasmtime 1.85
+  1341692  4.00   9773 MB  wasmtime 1.90
+  1342707  3.96   9771 MB  wasmtime 1.83
+  1343726  4.02   9772 MB  wasmtime 2.02
+  1344742  4.00   9765 MB  wasmtime 1.34
+  1345760  3.99   9760 MB  wasmtime 1.58
+  1346781  3.90   9764 MB  wasmtime 1.84
+  1347793  3.98   9764 MB  wasmtime 1.89
+  1348810  3.97   9758 MB  wasmtime 1.72
+  1349828  3.98   9759 MB  wasmtime 2.13
+  1350849  3.98   9769 MB  wasmtime 1.63
+  1351862  3.98   9771 MB  wasmtime 1.13
+  1352889  4.00   9770 MB  wasmtime 1.40
+  1353909  4.00   9773 MB  wasmtime 2.50
+  1354929  3.98   9776 MB  wasmtime 2.09
+  1355953  3.98   9777 MB  wasmtime 1.82
+  1356976  4.00   9774 MB  wasmtime 1.49
+  1358006  3.98   9759 MB  wasmtime 1.97
+  1359026  3.99   9771 MB  wasmtime 1.15
+  1360049  3.99   9778 MB  wasmtime 1.71
+  1361073  3.99   9775 MB  wasmtime 0.93
+  1362090  3.94   9767 MB  wasmtime 1.90
+  1363107  3.95   9773 MB  wasmtime 1.03
+  1364123  3.98   9774 MB  wasmtime 1.96
+  1365143  3.96   9776 MB  wasmtime 1.45
+  1366161  4.00   9777 MB  wasmtime 1.63
+  1367181  3.96   9759 MB  wasmtime 2.27
+  1368198  3.98   9777 MB  wasmtime 1.31
+  1369225  4.00   9783 MB  wasmtime 1.71
+  1370242  3.97   9778 MB  wasmtime 2.46
+  1371258  4.00   9771 MB  wasmtime 1.80
+  1372283  3.98   9779 MB  wasmtime 1.57
+  1373309  3.97   9777 MB  wasmtime 2.18
+  1374329  3.96   9772 MB  wasmtime 2.05
+  1375350  4.00   9772 MB  wasmtime 1.91
+  1376369  3.90   9775 MB  wasmtime 0.99
+  1377385  4.00   9774 MB  wasmtime 2.03
+  1378400  3.99   9777 MB  wasmtime 1.46
+  1379418  3.99   9776 MB  wasmtime 1.37
+  1380435  3.98   9777 MB  wasmtime 0.98
+  1381453  3.99   9774 MB  wasmtime 1.03
+  1382478  3.98   9778 MB  wasmtime 1.11
+  1383504  3.98   9776 MB  wasmtime 0.87
+  1384521  3.93   9780 MB  wasmtime 0.65
+  1385541  3.98   9781 MB  wasmtime 1.08
+  1386561  3.96   9781 MB  wasmtime 1.00
+  1387578  3.99   9779 MB  wasmtime 1.13
+  1388599  3.99   9779 MB  wasmtime 1.16
+  1389613  4.01   9779 MB  wasmtime 0.60
+  1390629  3.94   9781 MB  wasmtime 0.82
+  1391650  4.00   9779 MB  wasmtime 1.31
+  1392666  3.98   9777 MB  wasmtime 0.98
+  1393702  2.46   9769 MB  wasmtime 0.87
+  1394762  1.19   9713 MB  wasmtime 0.79
+  1395822  1.18   9131 MB  wasmtime 0.98
+  1396841  1.17   9742 MB  vs-embed-native 0.81
+  1397857  1.17   9711 MB  vs-embed-native 1.01
+  1398870  1.12   9687 MB  vs-embed-native 0.98
+  1399886  1.20   9590 MB  vs-embed-native 1.00
+  1400900  1.18   9566 MB  vs-embed-native 0.99
+  1401912  1.13   9543 MB  vs-embed-native 0.97
+  1402925  1.17   9512 MB  vs-embed-native 1.01
+  1403936  1.14   9488 MB  vs-embed-native 1.01
+  1404949  1.13   9464 MB  vs-embed-native 1.01
+  1405962  1.12   9441 MB  vs-embed-native 1.02
+  1406974  1.17   9424 MB  vs-embed-native 0.96
+  1407988  1.68   9645 MB  vs-embed-native 1.12 vs-load 0.42
+  1409001  1.40   9637 MB  vs-embed-native 1.01 vs-load 0.20
+  1410014  1.40   9628 MB  vs-embed-native 1.00 vs-load 0.18
+  1411028  1.12  11344 MB  vs-embed-native 0.73 vs-load 0.13
+  1412041  0.42  11350 MB  
+  1413055  1.39  11328 MB  

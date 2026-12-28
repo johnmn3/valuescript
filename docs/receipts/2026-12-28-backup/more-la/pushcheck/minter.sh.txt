@@ -1,0 +1,3 @@
+cd /home/user/valuescript
+for c in $(git log origin/main --reverse --format=%h --since=2026-12-16 -- records); do
+ echo "$c files $(git diff --name-only $c~1 $c -- records | wc -l) beyond-minter $(git diff --no-renames -I'^minter ' --numstat $c~1 $c -- records | wc -l) outside-records $(git diff --name-only $c~1 $c -- . ':(exclude)records' | wc -l)"; done

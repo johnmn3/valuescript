@@ -1,0 +1,7 @@
+# run.sh <root C|D> <group>: the group's files compiled by k6img/pp in one harvest session; its rows and every module's hash kept
+N=/tmp/claude-0/s/034846819771/scratchpad/num; source /home/user/k6logs/env; P=/home/user/k6img/P; cd $P; W=$N/hv/w.$1.$2; rm -rf $W; r=$(readlink -f $N/$1)/src
+F=$(sed "s#.*#$r/&=src/&#" $N/hv/$2.lst); s=$(date +%s)
+timeout 285 $P/src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $P/.work/vs-build/session-start.wasm --root $P/.work/layout --builder /home/user/k6img/pp/link/byform.wasm --work $W --split harvest $F > $N/hv/$1.$2.log 2>&1; rc=$?
+cp $W/session.out $N/hv/$1.$2.rows 2>/dev/null; (cd $W && find . -name 'm*.wasm' -printf '%f\n' | sort -V | xargs sha256sum | awk '{print $2,substr($1,1,16)}') > $N/hv/$1.$2.mods; m=$(wc -l < $N/hv/$1.$2.mods)
+echo "HARVEST $1 $2 rc=$rc $(($(date +%s)-s)) s modules $m $(tail -1 $N/hv/$1.$2.log | cut -c1-120)"; rm -rf $W
+[ $1 = C ] && python3 -I $N/hv/mods.py $N/hv/D.$2.rows $N/hv/C.$2.rows $N/hv/D.$2.mods $N/hv/C.$2.mods && echo "  modules of the same number with the same bytes: $(comm -12 <(sort $N/hv/D.$2.mods) <(sort $N/hv/C.$2.mods) | wc -l)"

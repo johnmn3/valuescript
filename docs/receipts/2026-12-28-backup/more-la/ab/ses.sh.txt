@@ -1,0 +1,12 @@
+# ses.sh: the one-form program compiled in the session, its delta over a core, native build, run. ab/ses.sh <core dir pr|pc>
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; c=$1; cd $A
+if [ ! -s ab/ses/p.rec ]; then
+  mkdir -p ab/ses; cp -rn /home/user/k6logs/cs/w/. ab/ses/; cp ab/abp.vs ab/ses/abp.vs; s=$(date +%s)
+  VS_TYPES=0 VS_SEAT=0 timeout 280 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir $A/ab/ses::/ /home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm session lazy macros library session.vs < ab/in > ab/ses.rows 2> ab/ses.err
+  echo "session rc $? $(( $(date +%s)-s )) s"; grep -aE '^[XE] ' ab/ses.rows | cut -c1-250 | tail -8; tail -c 500 ab/ses.err; [ -s ab/ses/p.rec ] || exit 1; exit 0 # SESSION-ONLY
+fi
+D=$c/w-abp; mkdir -p $D; [ -s $D/p.rec ] || python3 -I um/dst.py $A/$D $A/ab/ses || exit 1
+DELTA_SLOTS=4096 timeout 120 bash $c/ln.sh $D; [ -s $D/p.wasm ] || exit 1; W=$D/p.wasm; O=/home/user/valuescript/src/engine/aot/out
+s=$(date +%s%N); timeout 250 $O/vs-aot --build $W > $D/so 2> $D/be; echo "delta native build rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"
+export VS_MESH_CWASM_DIR=$A/$c/snap VS_MESH_STATS=1 VS_MESH_SNAP=0 DELTA_SLOTS=32768; echo "load $(cut -d' ' -f1-3 /proc/loadavg)"
+timeout 100 env PROF2=$A/$D/samples LD_PRELOAD=$A/emb/prof4.so $A/emb/vs-embed-native mesh $c/core.wasm --workers 1 --delta $W > $D/out 2> $D/err < /dev/null; echo "run rc $?"; cut -c1-300 $D/out; tail -5 $D/err | cut -c1-300; ls -la $D/samples; echo AB-DONE

@@ -1,0 +1,44 @@
+import sys
+d=sys.argv[1]; src=sys.argv[2]
+s=open(src+'/stack.h').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+r('''#if TEAVM_INCREMENTAL
+
+    #define TEAVM_ALLOC_STACK_DEF''','''// valuescript src/engine/sister-c: a function with a TEAVM_TRY declares teavm_tries, the depth its tries nest to
+// (CodeGenerator), and there the frame holds one jump buffer a level and is reached through teavm_stackTop. clang's wasm
+// setjmp (LLVM's WebAssemblyLowerEmscriptenEHSjLj) stores every value that lives past a setjmp again at each call, the
+// address of each stack slot among them, so a buffer a try and an address of the frame kept in a value cost tries x calls.
+// MEASURED 2026-12-25 (clang 20, -O2): java.util.concurrent.ThreadPoolExecutor.next, 37 tries and 193 calls, was 99,321
+// lines of wasm, 30,944 of them those stores
+enum { teavm_tries = 0 };
+#if TEAVM_USE_SETJMP
+    #define TEAVM_JUMP_BUFFERS TeaVM_LongjmpDesc jumps[teavm_tries];
+#else
+    #define TEAVM_JUMP_BUFFERS
+#endif
+#define TEAVM_FRAME ((__typeof__(teavm_shadowStack)*) (teavm_tries ? (void*) teavm_stackTop : (void*) &teavm_shadowStack))
+
+#if TEAVM_INCREMENTAL
+
+    #define TEAVM_ALLOC_STACK_DEF''')
+r('struct { TeaVM_StackFrame header; void* data[(sz)]; } teavm_shadowStack;','struct { TeaVM_StackFrame header; void* data[(sz)]; TEAVM_JUMP_BUFFERS } teavm_shadowStack;',2)
+for a in ['(teavm_stackTop = teavm_shadowStack.header.next)','teavm_shadowStack.data[index] = ptr','teavm_shadowStack.data[index] = NULL','(teavm_shadowStack.header.callSiteId = (id))','(teavm_shadowStack.header.callSiteId)']:
+    r(a,a.replace('teavm_shadowStack.','TEAVM_FRAME->'))
+open(d+'/stack.h','w').write(s)
+s=open(src+'/exceptions.h').read()
+r('teavm_shadowStack.header.jmpTarget = teavm_shadowStack.header.jmpTarget->previous','TEAVM_FRAME->header.jmpTarget = TEAVM_FRAME->header.jmpTarget->previous')
+r('''            TeaVM_LongjmpDesc teavm_longJmpdesc; \\
+            teavm_longJmpdesc.previous = teavm_shadowStack.header.jmpTarget; \\
+            teavm_shadowStack.header.jmpTarget = &teavm_longJmpdesc; \\
+            int teavm_exceptionHandler = setjmp(teavm_longJmpdesc.buffer); \\
+''','''            enum { teavm_tryLevel = teavm_tryDepth }; \\
+            enum { teavm_tryDepth = teavm_tryLevel + 1 }; \\
+            TEAVM_FRAME->jumps[teavm_tryLevel].previous = TEAVM_FRAME->header.jmpTarget; \\
+            TEAVM_FRAME->header.jmpTarget = &TEAVM_FRAME->jumps[teavm_tryLevel]; \\
+            int teavm_exceptionHandler = setjmp(TEAVM_FRAME->header.jmpTarget->buffer); \\
+''')
+r('longjmp(teavm_shadowStack.header.jmpTarget->buffer','longjmp(TEAVM_FRAME->header.jmpTarget->buffer')
+r('    #define TEAVM_TRY',"    // stack.h teavm_tries: a try takes its level's buffer of the frame\n    enum { teavm_tryDepth = 0 };\n\n    #define TEAVM_TRY")
+open(d+'/exceptions.h','w').write(s)

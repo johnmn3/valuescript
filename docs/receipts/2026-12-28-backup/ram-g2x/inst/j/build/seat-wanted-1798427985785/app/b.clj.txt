@@ -1,0 +1,2 @@
+(ns app.use (:import [rt.node Gear TextNode]))
+(defn f [] 1)

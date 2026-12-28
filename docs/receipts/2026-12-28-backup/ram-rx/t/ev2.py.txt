@@ -1,0 +1,12 @@
+import sys,re
+b=open('/dev/shm/rx/val-vs.in','rb').read(); p=0; reqs=[]
+while p<len(b):
+    e=b.index(b'\n',p); op=b[p:e].split(b' '); L=int(op[2]); reqs.append([op[0],b[e+1:e+1+L]]); p=e+1+L
+ro=open('/dev/shm/rx/t/ro.vs','rb').read()
+pre=[[b'eval',b"(in-ns 'vs.analyzer-scope)"],[b'eval',b"(declare carried-publics nsc-registered frame-slot-offset -nx frame-count frame-slot-string -strlist-has? nsc-add-refer!)"],[b'eval',ro],[b'eval',b"(in-ns 'user)"]]
+import os
+k=0; out=b''; 
+mid=[0]
+n0=len(pre)
+for i,(o,t) in enumerate(pre+reqs): out+=b'%s %d %d\n'%(o,i+1,len(t))+t
+open('/dev/shm/rx/val-vs.in','wb').write(out); print([(r[0],len(r[1])) for r in pre], len(reqs))

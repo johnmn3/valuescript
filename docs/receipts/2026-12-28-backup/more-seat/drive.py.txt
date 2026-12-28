@@ -1,0 +1,10 @@
+import sys,wasmtime as w
+c=w.Config()
+for k in ('wasm_exceptions','wasm_function_references','wasm_gc'):
+    try: setattr(c,k,True)
+    except Exception as e: print(k,e)
+e=w.Engine(c); s=w.Store(e); wa=w.WasiConfig(); wa.inherit_stdout(); wa.inherit_stderr(); s.set_wasi(wa); l=w.Linker(e); l.define_wasi()
+i=l.instantiate(s,w.Module.from_file(e,sys.argv[1])); X=i.exports(s); X['_start'](s)
+def ask(q):
+    b=q.encode(); p=X['vs_seat_alloc'](s,len(b)); m=X['memory']; m.write(s,b,p); n=X['vs_seat_answer'](s,len(b)); o=X['vs_seat_out'](s); print('>',repr(q),'\n<',repr(bytes(m.read(s,o,o+n)).decode()),flush=True)
+for q in sys.argv[2:]: ask(q.replace('\\t','\t'))

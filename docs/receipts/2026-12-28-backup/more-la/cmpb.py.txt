@@ -1,0 +1,56 @@
+# eve.vsrb of the program's 167 namespaces against the streams: every record's kind, name, leaves and module bytes (leaf address sites masked)
+import sys; sys.path.insert(0,'/home/user/valuescript/toolchain'); sys.dont_write_bytecode=True
+import records as R
+from collections import Counter
+P='/root/.cache/vs-hosts/eve-stream/'; A=P+'jp-60531deebaf4c5fff1187f90/'; B=P+'jp-885cab6360f400554baff076/'
+b=open(B+'eve.vsrb','rb').read(); i=5
+def u():
+    global i
+    r=s=0
+    while 1:
+        x=b[i]; i+=1; r|=(x&127)<<s; s+=7
+        if x<128: return r
+def by(n):
+    global i
+    v=b[i:i+n]; i+=n; return v
+V=[]; T=Counter(); clo=0
+while i<len(b):
+    t=u(); T[t]+=1
+    if t==0: break
+    if t==1:
+        f=u(); k=u(); n=by(u()); L=[]
+        for _ in range(u()): l=by(u()); L.append((l,[u() for _ in range(u())]))
+        V.append([f,k,n,L,by(u())])
+    elif t==2: by(u()); u(); u()
+    elif t==8:
+        by(u()); by(u()); u(); 
+        for _ in range(u()): by(u())
+    elif t==9: by(u())
+    elif t==10: u()
+    elif t==11: by(u()); by(u())
+    else: print('tag',t); break
+print('eve.vsrb tags',dict(T),'records',len(V))
+def mask(m,L):
+    m=bytearray(m)
+    for l,S in L:
+        for s in S: m[s:s+5]=b'\0'*5
+    return bytes(m)
+rb,cb=R.parse_prec(open(B+'p.rec','rb').read()); c=Counter(); ex=[]
+for j,(r,v) in enumerate(zip(rb,V)):
+    m=open(B+'m%d.wasm'%j,'rb').read(); lv=[l for _,l in r['leaves']]; nm=r['name'].encode('latin1')
+    ok=(r['kind']==v[1] and nm==v[2],sorted(set(lv))==sorted(set(x[0] for x in v[3])),len(m)==len(v[4]) and mask(m,v[3])==mask(v[4],v[3]))
+    c[ok]+=1
+    if not all(ok) and len(ex)<6: ex.append((j,r['kind'],nm[:60],v[1],v[2][:60],len(m),len(v[4])))
+print('B stream',len(rb),'(kind+name, leaves, bytes) equal:',c); print(ex)
+ra,ca=R.parse_prec(open(A+'p.rec','rb').read()); b2={}
+key=lambda r:(r['kind'],r['name'],tuple(sorted(l for _,l in r['leaves'])),r['modlen'])
+for j,r in enumerate(rb): b2.setdefault(key(r),[]).append(j)
+same=miss=diff=0; D=[]
+for j,r in enumerate(ra):
+    q=b2.get(key(r)); 
+    if not q: miss+=1; continue
+    m=open(A+'m%d.wasm'%j,'rb').read(); hit=next((x for x in q if mask(m,V[x][3])==mask(open(B+'m%d.wasm'%x,'rb').read(),V[x][3])),None)
+    if hit is None: diff+=1; D.append(r['name'])
+    else: q.remove(hit); same+=1
+print('core stream',len(ra),'same',same,'missing',miss,'differ',diff,D[:8])
+left=[rb[x] for q in b2.values() for x in q]; print('not in the core:',len(left),Counter(r['kind'] for r in left),Counter(r['name'].split('/')[0] for r in left if '/' in r['name'] and not r['name'].startswith('\1')).most_common(40))

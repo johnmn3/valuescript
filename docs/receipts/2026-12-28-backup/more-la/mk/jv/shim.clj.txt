@@ -1,0 +1,6 @@
+(ns shim) (set! *warn-on-reflection* false)
+(defmacro cca [s i] `(let [^java.lang.String s# ~s i# (int ~i)] (let [c# (.charAt s# i#)] (long (int c#)))))
+(defn strleaf ^StringBuilder [n] (doto (StringBuilder. (int n)) (.setLength (int n))))
+(defn strput [^StringBuilder b p s] (let [^String s (str s) p (int p)] (dotimes [i (.length s)] (.setCharAt b (int (+ p i)) (.charAt s i))) (+ p (.length s))))
+(defn cut [^StringBuilder b n] (.substring b 0 (int n)))
+(defn bytes->s [^bytes a] (String. a "ISO-8859-1"))

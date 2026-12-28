@@ -1,0 +1,70 @@
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -26693,9 +26693,51 @@
+          ;; the tail, Clojure's split (L07 C12): a CALLABLE no arm above serves (a closure past eight args — four to
+          ;; eight are the packed entries' to classify — any other fn object), a keyword or a collection (an IFn of one
+          ;; or two args) is the ArityException; only a value that is no IFn is the ClassCastException (a watch value 42)
++         (wasm/when (closures/clo-is f)
++           ;; THE LOADED READER's fn value by name whose arities past its exact rows are one SPREAD row (`clojure.set/union`:
++           ;; core.vs prog--clojure-set--union--&, one vector param): that row over the args, as a direct call takes. MEASURED
++           ;; before (2026-12-27, a program run from its records): `((var clojure.set/union) #{1} #{2} #{3} #{4})` and `(apply
++           ;; clojure.set/union four-sets)` threw "Wrong number of args (4) passed to a fn"; Clojure answers #{1 4 3 2}
++           (wasm/set! v (calln_spread f n))
++           (wasm/when v (wasm/return (pcall1 v (accvec o)))))
+          (wasm/when (wasm/bit-or (closures/clo-is f) (fobjp f)) (wasm/return (arity_throw n)))
+          (wasm/when (leg_ifnp f) (wasm/return (arity_throw n)))
+          (leg_notfn f)))
++     ;; the by-name fn value of the spread row of by-name fn value $f, or 0: f's name N/L mangled as boot.vs $st_pfind reads a
++     ;; row's key — "vs.core/prog--" · N/L with `.` spelled `-` and `/` spelled `--` · "--&" — where the image binds it at one
++     ;; param. A bare name (the core's own fns, whose spread core.vs prog-h-hof-spreadkind decides) is never mangled
++     (wasm/defn- calln_spread [f n]
++       (wasm/let [s 0 l 0 b 0 w 0 d 0 i 0 c 0 q 0 r 0]
++         (wasm/set! s (wasm/i32-load f :offset 20))
++         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return 0))
++         (wasm/when (wasm/< (fn_fi s n) 0) (wasm/return 0))   ;; THE LINK's order: a count the name's `;;@arity` set holds
++         (wasm/set! l (kernel/string_length s))
++         (wasm/set! b (kernel/string_bytes_off s))
++         (wasm/set! w (alloc_sized (wasm/+ 18 (wasm/shl l 1))))
++         (wasm/i64-store w (wasm/i64-const "0x2f65726f632e7376"))   ;; "vs.core/"
++         (wasm/i32-store w 1735357040 :offset 8)   ;; "prog"
++         (wasm/i32-store16 w 11565 :offset 12)   ;; "--"
++         (wasm/set! d (wasm/+ w 14))
++         (wasm/block nd
++           (wasm/loop nl
++             (wasm/br-if nd (wasm/>= i l))
++             (wasm/set! c (wasm/i32-load8-u (wasm/+ b i)))
++             (wasm/when (wasm/bit-and (wasm/= c 47) (wasm/> i 0))   ;; "/"
++               (wasm/set! q 1)
++               (wasm/i32-store8 d 45)
++               (wasm/set! d (wasm/+ d 1)))
++             (wasm/i32-store8 d (wasm/if (wasm/bit-or (wasm/= c 46) (wasm/= c 47)) 45 c))
++             (wasm/set! d (wasm/+ d 1))
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/br nl)))
++         (wasm/i32-store16 d 11565)   ;; "--"
++         (wasm/i32-store8 d 38 :offset 2)   ;; "&"
++         (wasm/when q
++           (wasm/set! s (k_string_intern w (wasm/- (wasm/+ d 3) w)))
++           (wasm/when (wasm/> s 0)
++             (wasm/when (wasm/>= (fn_fi s 1) 0) (wasm/set! r (ld_byname s)))))
++         (free_sized w (wasm/+ 18 (wasm/shl l 1)))
++         r))
+      ;; an 'mfn ' applied to the n >= 4 args an ACC builder holds: the dispatch fn over the first arg alone (the block's
+      ;; first-arg-only flag @+32) or over all of them, the method looked up as $mfn_call looks it up, then the method over
+      ;; the args
+--- a/src/vs/kernel/wasm/boot.vs
++++ b/src/vs/kernel/wasm/boot.vs
+@@ -5290,10 +5290,9 @@
+                    (wasm/br rl)))))
+            (wasm/i32-store8 d 16)
+            (wasm/return (put_u (wasm/+ d 1) fi)))
+-         (wasm/when (wasm/bit-and (wasm/= kind 1) (wasm/= p 1))
+-           (wasm/i32-store16 d 544)   ;; local.get 2: the pack IS the rest ($lk_spshape's kind-1 shortcut)
+-           (wasm/i32-store8 (wasm/+ d 2) 16)
+-           (wasm/return (put_u (wasm/+ d 3) fi)))
++         ;; no shortcut for a `[& xs]` callee (kind 1, one param), as $lk_spshape has for a spread: local 2 is a PACK ('pak ',
++         ;; $calln), no collection — the rest is built of its items below. MEASURED before (2026-12-27, a linked program):
++         ;; `(apply clojure.set/union four-sets)` handed the pack to the spread row, "Don't know how to create ISeq from: object"
+          (wasm/when (wasm/= kind 2)
+            (wasm/i32-store8 d 65)
+            (wasm/set! d (put_s (wasm/+ d 1) n)))

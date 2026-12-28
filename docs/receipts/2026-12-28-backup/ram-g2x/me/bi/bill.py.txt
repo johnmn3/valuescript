@@ -1,0 +1,16 @@
+import sys,collections; sys.path.insert(0,'/dev/shm/g2x/me/bi')
+from stk import load
+import re
+def bill(k,root,ns,D,n=45):
+    S=[s for s in load(k) if any(root in x for x in s)]; C=collections.Counter()
+    for s in S:
+        i=next(j for j,x in enumerate(s) if root in x); p=s[:i+1][::-1]; j=0
+        while j+1<len(p) and any(p[j].startswith(d) for d in D): j+=1
+        par=p[j-1] if j else '-'
+        while par.startswith(('F_closures/','F_ROW','F_program/leg:utility')) and p.index(par)>0: par=p[p.index(par)-1]
+        C[(par,p[j]) if j else ('-',p[0])]+=1
+    print(f'{k}: {len(S)} samples, {ns} ns'); 
+    for (a,b),v in C.most_common(n): print(f'{ns*v/len(S):7.0f} ns {100*v/len(S):5.1f}%  {b[:52]:52s} <- {a}')
+W=['F_closures/clo-invoke','F_ROW','F_program/leg:utility.apply','F_invoke/']
+P=['F_bib/','F_vs.bia/','F_cohost.core/','F_cohost.shim/','F_vs.core/prog--assoc--3','F_program/prog:vs.core/rt-passoc','program_runtime:?spit2..leafeq!#3625','F_vs.core/prog--update--3']
+if __name__=='__main__': bill(sys.argv[1],sys.argv[2],float(sys.argv[3]),W+P+sys.argv[4:])

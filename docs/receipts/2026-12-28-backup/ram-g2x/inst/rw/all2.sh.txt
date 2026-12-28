@@ -1,0 +1,5 @@
+cd /dev/shm/g2x/inst/rw; bash run.sh user; bash run.sh lang
+for m in new old; do bash /dev/shm/g2x/inst/pl/run.sh $m; done; cmp /dev/shm/g2x/inst/pl/old/names /dev/shm/g2x/inst/pl/new/names && echo "names equal, order too"
+P=/tmp/claude-0/s/034846819771/scratchpad/g2x/inst; bash $P/gona.sh $P/rwj.clj 2>&1 | grep -v "Reflection\|WARNING" | cut -c1-600
+for k in 1 2 3; do for m in user jvm; do echo "$m $k against lang 1: $(diff -rq out/lang/1/records out/$m/$k/records | wc -l) differ of $(find out/lang/1/records -type f | wc -l) files; made $(cmp out/lang/1/made out/$m/$k/made && echo equal); report $(cmp <(sed 's#/lang/1/##' out/lang/1/report) <(sed "s#/$m/$k/##" out/$m/$k/report) && echo equal)"; done; done
+for k in 2 3; do echo "lang $k: $(diff -rq out/lang/1/records out/lang/$k/records | wc -l) differ"; done

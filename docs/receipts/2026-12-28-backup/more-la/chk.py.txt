@@ -1,0 +1,24 @@
+import re,subprocess,sys
+s=open('held/NP.vs').read(); i=s.index('(wasm/defn- lk_dinit1'); t=s[i:]; t=t[t.index('(wasm/set! d b)')+15:t.index('(wasm/set! a (lk_alloc L 16))')]
+mem=bytearray(400); d=0
+def leb(v,sg):
+    o=b''
+    while 1:
+        b=v&127; v>>=7
+        if (sg and ((v==0 and not b&64))) or (not sg and v==0): return o+bytes([b])
+        o+=bytes([b|128])
+V={'total':12345,'m':3,'tbl':4,'ad':5,'(wasm/shl n 2)':40028}
+for l in t.strip().split('\n'):
+    l=l.split('   ;;')[0].strip()
+    if m:=re.match(r'\(wasm/set! d \(wasm/\+ d (\d+)\)\)$',l): d+=int(m[1])
+    elif m:=re.match(r'\(wasm/set! d \((put_[us]) d (.*)\)\)$',l): b=leb(V[m[2]],m[1]=='put_s'); mem[d:d+len(b)]=b; d+=len(b)
+    elif m:=re.match(r'\(wasm/i(32|64)-store(8|16)? d (?:\(wasm/i64-const "(0x[0-9a-f]+)"\)|(-?\d+))(?: :offset (\d+))?\)$',l):
+        n=int(m[2])//8 if m[2] else int(m[1])//8; v=int(m[3],16) if m[3] else int(m[4]); o=d+int(m[5] or 0); mem[o:o+n]=(v&(1<<8*n)-1).to_bytes(n,'little')
+    else: sys.exit('? '+l)
+body=bytes(mem[:d]); L=lambda b:leb(len(b),0)+b
+sec=lambda i,b:bytes([i])+L(b)
+g=b'\x7f\x01\x41\0\x0b'
+mod=b'\0asm\1\0\0\0'+sec(1,b'\4\x60\1\x7f\1\x7f\x60\2\x7f\x7f\1\x7f\x60\1\x7f\0\x60\0\1\x7f')+sec(2,b'\5\1c\1m\2\0\1\1c\1a\0\0\1c\1b\0\0'[:1]+b'\1c\1m\2\0\1'+b'\1c\1a\0\0'+b'\1c\1b\0\0'+b'\1c\1c\0\0'+b'\1c\1d\0\0')+b''
+mod=b'\0asm\1\0\0\0'+sec(1,b'\4\x60\1\x7f\1\x7f\x60\2\x7f\x7f\1\x7f\x60\1\x7f\0\x60\0\1\x7f')+sec(2,b'\6\1c\1m\2\0\1'+b'\1c\1x\0\0'*3+b'\1c\1a\0\0'+b'\1c\1b\0\1')+sec(3,b'\2\2\3')+sec(6,b'\1'+g)+sec(12,b'\1')+sec(10,b'\2'+L(b'\0\x20\0\x28\2\0\x24\0\x0b')+L(body))+sec(11,b'\1\1\0')
+open('chk.wasm','wb').write(mod)
+print(subprocess.run('wasm-validate chk.wasm && wasm2wat chk.wasm | sed -n "/func (;6;)/,/data/p"',shell=True,capture_output=True,text=True))

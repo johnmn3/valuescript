@@ -1,0 +1,3 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r])
+(doseq [x (take 3 (map first (r/form-texts (rd (first (filter #(.endsWith ^String % "mime_type.clj") (map str (.listFiles (java.io.File. "/dev/shm/rx/rd/src/")))))))))] (println (pr-str (subs x 0 (min 40 (count x))))))

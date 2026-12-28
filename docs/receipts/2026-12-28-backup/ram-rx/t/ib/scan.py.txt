@@ -1,0 +1,58 @@
+# roots where a let-bound fn of a NESTED fn (small, no fn in it) and a later direct call of another let-bound local of the root can meet at one slot
+import re,sys
+def read(t):
+    i=0;n=len(t);st=[[]];br=[]
+    while i<n:
+        c=t[i]
+        if c in ' \t\r\n,': i+=1
+        elif c==';':
+            while i<n and t[i]!='\n': i+=1
+        elif c=='"' or (c=='#' and t[i:i+2]=='#"'):
+            j=i+(1 if c=='"' else 2)
+            while t[j]!='"': j+=2 if t[j]=='\\' else 1
+            st[-1].append('"s"'); i=j+1
+        elif c=='\\':
+            j=i+2
+            while j<n and (t[j].isalnum()): j+=1
+            st[-1].append('\\c'); i=j
+        elif c in '([{': st.append([{'(':'L','[':'V','{':'M'}[c]]); br.append(i); i+=1
+        elif c in ')]}': x=st.pop(); st[-1].append(tuple(x)); br.pop(); i+=1
+        elif c in "'`~@^#": 
+            i+=1
+        else:
+            j=i
+            while j<n and t[j] not in ' \t\r\n,;"()[]{}': j+=1
+            st[-1].append(t[i:j]); i=j
+    return st[0]
+def isfn(x): return isinstance(x,tuple) and len(x)>2 and x[0]=='L' and x[1] in('fn','fn*')
+def hasfn(x): return isinstance(x,tuple) and (isfn(x) or any(hasfn(y) for y in x))
+LET={'let','let*','loop','loop*','when-let','if-let','when-some','if-some','for','doseq'}
+HO={'map','mapv','filter','filterv','remove','keep','mapcat','reduce','some','every?','into','for','doseq','sort-by','group-by','delay','try','lazy-seq','partial','comp'}
+def lets(x,depth,out,calls,names):
+    if not isinstance(x,tuple): return
+    if isfn(x): 
+        for y in x[2:]: lets(y,depth+1,out,calls,names)
+        return
+    if x[0]=='L' and len(x)>1:
+        h=x[1]
+        if h in LET and len(x)>2 and isinstance(x[2],tuple):
+            b=x[2][1:]
+            for k in range(0,len(b)-1,2):
+                lets(b[k+1],depth,out,calls,names)
+                if isinstance(b[k],str): out.append((depth,b[k],b[k+1])); 
+            for y in x[3:]: lets(y,depth,out,calls,names)
+            return
+        if isinstance(h,str): calls.append((depth,h))
+    for y in x[1:]: lets(y,depth,out,calls,names)
+for f in sys.argv[1:]:
+    t=open(f,encoding='latin1').read()
+    for form in read(t):
+        if not(isinstance(form,tuple) and len(form)>2 and form[0]=='L' and form[1] in('defn','defn-','defmacro','def')): continue
+        out=[];calls=[]
+        for y in form[3:]: lets(y,0,out,calls,None)
+        inner=[n for d,n,v in out if d>0 and isfn(v) and not any(hasfn(z) for z in v[2:])]
+        rootc={h for d,h in calls if d==0}
+        rl=[n for d,n,v in out if d==0 and n in rootc]
+        # listed itself (small literal without a nested fn) comes later and wins
+        rl=[n for n in rl if not any(d==0 and m==n and isfn(v) and not any(hasfn(z) for z in v[2:]) for d,m,v in out)]
+        if inner and rl: print(f.split('/vs/',1)[-1], form[2], 'nested:',sorted(set(inner)),'root calls:',sorted(set(rl)))

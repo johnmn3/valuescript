@@ -1,0 +1,31 @@
+import re,glob,collections,difflib
+def fns(f):
+    o={};c=None
+    for l in open(f,errors='replace'):
+        m=re.match(r'^[0-9a-f]+ func\[(\d+)\]',l)
+        if m:
+            c=int(m[1])
+            if c>5561 and 'core' in f:break
+            o[c]=[];continue
+        if c is None or '|' not in l:continue
+        t=l.split('|',1)[1].strip()
+        if not t:continue
+        w=t.split();op=w[0]
+        o[c].append(op if op in('call','global.get','global.set','call_indirect','ref.func','i32.const','throw','try_table') else ' '.join(w[:3]))
+    return {k:hash('\n'.join(v)) for k,v in o.items()},{k:len(v) for k,v in o.items()}
+C,CL=fns('kn/core.d');by=collections.defaultdict(list)
+for k,h in C.items():by[h].append(k)
+out={}
+for f in glob.glob('kn/*.d'):
+    b=f[3:-2]
+    if b=='core':continue
+    F,L=fns(f);nm={}
+    for l in list(open('kn/%s.f'%b))+list(open('kn/%s.x'%b)):
+        a,n=l.rstrip('\n').split('\t');nm[int(a)]=n
+    a=sorted(F);c=sorted(C);sm=difflib.SequenceMatcher(None,[F[x] for x in a],[C[x] for x in c],autojunk=False);n=0
+    for i,j,k in sm.get_matching_blocks():
+        for t in range(k):
+            if a[i+t] in nm:out.setdefault(c[j+t],b+':'+nm[a[i+t]]);n+=1
+            else:out.setdefault(c[j+t],b+':#%d'%a[i+t])
+    print(b,len(a),'named',len(nm),'placed',n)
+open('kn/map.tsv','w').write(''.join('%d\t%s\n'%x for x in sorted(out.items())));print(len(out))

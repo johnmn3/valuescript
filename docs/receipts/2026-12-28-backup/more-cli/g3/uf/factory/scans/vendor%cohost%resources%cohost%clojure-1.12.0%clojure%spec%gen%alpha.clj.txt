@@ -1,0 +1,67 @@
+factory-v1 cca39a6750289144 c2c71bd3d379b915522002f7ad49f2f4b1093bff9a2812874c984346932b1531 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 14
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+S Object .
+S RuntimeException .
+S RuntimeException .
+F java.net.URI
+S BigDecimal valueOf
+F java.util.Date
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+clojure.spec.gen.alpha
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 4
+1
+cohost.core
+cohost.core
+clojure.spec.gen.alpha
+= surf-v1 35
+464 667 490
+-
+not-empty
+shuffle
+gen-for-name
+lazy-prims
+keyword
+int
+boolean
+map
+qualified?
+bytes
+for-all*-ref
+lazy-combinators
+list
+double
+hash-map
+cat
+quick-check
+delay-impl
+vector
+lazy-prim
+gen-builtins
+set
+string
+lazy-combinator
+dynalock
+dynaload
+delay
+quick-check-ref
+char
+gen-for-pred
+uuid
+symbol
+for-all*
+= end 0

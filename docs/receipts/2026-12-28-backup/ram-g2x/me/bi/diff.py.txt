@@ -1,0 +1,29 @@
+import sys,os,pickle,collections; sys.path.insert(0,'/dev/shm/g2x/me/bi')
+from cgp import load
+G=pickle.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/gap/G.pkl','rb'))
+sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/g2x/gap')
+import re
+H={int(a):b for a,b in re.findall(r"(\d{4}):\s*'([^']+)'",open('/tmp/claude-0/s/034846819771/scratchpad/g2x/gap/incl.py').read())}
+N={}
+for l in open('/dev/shm/g2x/me/bi/keep/m.threads.names',errors='replace'):
+    p=l.rstrip('\n').split('\t')
+    if len(p)>1 and p[0].isdigit(): N[int(p[0])]=p[1]
+def name(k):
+    o,f=k; m=re.match(r'U_(\d+)(.*)$',f)
+    if m and 'module.so' in (o or ''):
+        i=int(m.group(1)); g=G.get(i)
+        return ('tally:'+H[i] if i in H else g if g and '?' not in g else (g+'!' if g else N.get(i,f)))+'#'+m.group(1)
+    if m: return os.path.basename(os.path.dirname(o))[:12]+'/'+f
+    return re.sub(r'_([0-9a-f]{2})',lambda q:chr(int(q.group(1),16)),f)
+def diff(k,turns=40000,a='1',b='3'):
+    s1,c1=load(f'cg.{k}.{a}'); s2,c2=load(f'cg.{k}.{b}')
+    s={x:(s2[x]-s1.get(x,0))/turns for x in s2}
+    c={x:((c2[x][0]-c1.get(x,[0,0])[0])/turns,(c2[x][1]-c1.get(x,[0,0])[1])/turns) for x in c2}
+    return s,c
+if __name__=='__main__':
+    k=sys.argv[1]; s,c=diff(k,float(sys.argv[3]) if len(sys.argv)>3 else 40000); n=int(sys.argv[2])
+    cnt=collections.Counter()
+    for (a,b),(q,i) in c.items():
+        if a!=b: cnt[b]+=q
+    T=sum(s.values()); print(k,'instr/turn',round(T))
+    for x,v in sorted(s.items(),key=lambda t:-t[1])[:n]: print(f'{v:8.0f} {100*v/T:5.1f}% calls {cnt[x]:7.2f} each {v/cnt[x] if cnt[x] else 0:7.0f}  {name(x)}')

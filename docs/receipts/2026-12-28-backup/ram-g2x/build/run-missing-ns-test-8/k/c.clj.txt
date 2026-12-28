@@ -1,0 +1,2 @@
+(ns k.c)
+(defn u [x] x)

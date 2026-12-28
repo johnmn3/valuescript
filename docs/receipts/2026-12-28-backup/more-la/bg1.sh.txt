@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la
+for p in lits many; do echo "== $p"; timeout 300 python3 mkst.py c2-$p c2/$p.vs > c2-$p.o 2>&1; grep -E '^[0-9.]+ [XEVW] ' c2-$p.o | grep -v ' V 1 ' | head -20 | cut -c1-250; tail -4 c2-$p.o | cut -c1-300; timeout 200 bash ld.sh c2-$p | cut -c1-300; tail -8 c2-$p/er.ld | cut -c1-200; done; echo BG1-DONE

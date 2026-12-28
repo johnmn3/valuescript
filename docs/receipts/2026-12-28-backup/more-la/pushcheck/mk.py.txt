@@ -1,0 +1,59 @@
+import sys,re
+P,R=sys.argv[1:3]; d='/toolchain/engine-prebuilt/'
+def ed(f, reps):
+    t=open(P+'/a'+d+f).read()
+    for o,n in reps:
+        assert t.count(o)==1,(f,o[:60],t.count(o)); t=t.replace(o,n)
+    open(P+'/b'+d+f,'w').write(t)
+ed('check-pin.sh',[
+("set -euo pipefail\nsha16()", r'''# THE RECORDS a user gets: a pack carries what the factory made from records/ (the libraries' ready-made parts), so
+# records/ on main are the pinned pack's (git's id of records/, ENGINE_PREBUILT_RECORDS in pin.h) or the pinned release's
+# (records/ of the commit that brought RELEASE.edn's present chain; docs/procedure.md 1a: the two move together).
+# A cut or a refreeze is the second and needs no pack (John, 2026-12-09, above). Refused: records changed with neither.
+set -euo pipefail
+sha16()'''),
+("engine_names() {", r'''release_id() { # the chain <rev>'s RELEASE.edn pins: its base and deltas; a refreeze just made is still the chain it folded
+  local t s
+  t=$(git show "$1:release/RELEASE.edn" 2>/dev/null | sed -e '/^;;/d' -e 's/ :pair {.*//')
+  s=$(grep -o ':sha256 "[0-9a-f]*"' <<< "$t" | cut -d'"' -f2)
+  case "$s" in *[!0-9a-f]*) ;; *) s=$(sed -n 's/.* :refrozen {:deltas \[\([^]]*\)\] :from "\([0-9a-f]*\)".*/\2 \1/p' <<< "$t" | tr -d '"' | grep . || echo "$s") ;; esac
+  echo $s
+}
+release_records() { # git's id of records/ at the oldest commit with <rev>'s release; empty when a shallow clone may hide it
+  local id c old=""
+  id=$(release_id "$1")
+  for c in $(git log --format=%H "$1" -- release/RELEASE.edn); do [ "$(release_id "$c")" != "$id" ] || old=$c; done
+  if [ -n "$old" ] && ! grep -qs "$old" "$(git rev-parse --git-path shallow)"; then git rev-parse -q --verify "$old:records" || true; fi
+}
+engine_names() {'''),
+('bad=0 n=0 host="" commit="" skey="" ekey_pin=""', 'recs=$(git rev-parse -q --verify "$rev:records" || true)\n\nbad=0 n=0 host="" commit="" skey="" ekey_pin="" precs="" rrecs=""'),
+('''      bad=1
+    fi
+  fi
+  host="" commit="" skey="" ekey_pin=""
+''','''      bad=1
+    fi
+    if [ "$precs" != "$recs" ]; then
+      rrecs=${rrecs:-$(release_records "$rev")}
+      if [ "$rrecs" != "$recs" ]; then
+        echo "check-pin: ${host:-?}: records/ of $rev ($recs) are neither the pinned pack's (${precs:-names none}) nor the pinned release's (${rrecs:-unknown here, fetch more history}): ship them as a delta (bin/vs release cut, docs/procedure.md 1a; no pack needed), or build the pack of $rev and pin it with its RECORDS" >&2
+        bad=1
+      fi
+    fi
+  fi
+  host="" commit="" skey="" ekey_pin="" precs=""
+'''),
+("        ENGINE_PREBUILT_ENGINE_KEY) ekey_pin=$z ;;\n","        ENGINE_PREBUILT_ENGINE_KEY) ekey_pin=$z ;;\n        ENGINE_PREBUILT_RECORDS) precs=$z ;;\n"),
+])
+ed('build-and-pack.sh',[('''  echo "SOURCE_KEY=$srckey"
+''','''  echo "SOURCE_KEY=$srckey"
+  # the records its ready-made library parts are of (git's id of records/): pin.h's ENGINE_PREBUILT_RECORDS
+  records=$(git -C "$tree" rev-parse HEAD:records)
+  echo "RECORDS=$records" >> "$dest/PIN-$host.txt"
+  echo "RECORDS=$records"
+''')])
+t=open(P+'/a'+d+'pin.h').read()
+t,n=re.subn(r'(#define ENGINE_PREBUILT_ENGINE_KEY "[0-9a-f]+"\n)', lambda m:m.group(1)+'#define ENGINE_PREBUILT_RECORDS "%s"\n'%R, t)
+assert n==2; open(P+'/b'+d+'pin.h','w').write(t)
+o=r"\`check-pin.sh\` refuses a pin whose engine key is not the tree's,"
+ed('PIN.md',[(o,r"\`RECORDS=\` beside them is git's id of the pack's \`records/\`: copy it into \`ENGINE_PREBUILT_RECORDS\`. \`check-pin.sh\`"+"\n"+r"refuses a main whose records are neither the pinned pack's nor the pinned release's; a \`vs release cut\` needs no pack."+"\n"+o)])

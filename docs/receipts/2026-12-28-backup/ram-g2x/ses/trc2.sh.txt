@@ -1,0 +1,1 @@
+cd /dev/shm/g2x/ses; bash trc.sh ${2:-122067} $1; python3 evd.py 6

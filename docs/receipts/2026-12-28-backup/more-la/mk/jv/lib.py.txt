@@ -1,0 +1,52 @@
+# lib.py <a|b> : X-records.vs (up to `verify`) as a JVM Clojure namespace recX over a shim of wasi/bytes/wasm/session
+import sys,re
+D='/tmp/claude-0/s/034846819771/scratchpad/la/mk/'; V='/home/user/valuescript/src/vs/toolchain/'
+fix=lambda s: s.replace('(make-array ','(make-array Object ').replace('(.charCodeAt ','(shim/cca ').replace('__vs-rt-strleaf','shim/strleaf').replace('__vs-rt-strput','shim/strput')
+def body(s): return s[s.index('\n(def'):]
+sh='''(ns shim) (set! *warn-on-reflection* false)
+(defmacro cca [s i] `(long (.charAt ~(with-meta s nil) (int ~i))))
+(defn strleaf ^StringBuilder [n] (doto (StringBuilder. (int n)) (.setLength (int n))))
+(defn strput [^StringBuilder b p s] (let [^String s (str s) p (int p)] (dotimes [i (.length s)] (.setCharAt b (int (+ p i)) (.charAt s i))) (+ p (.length s))))
+(defn cut [^StringBuilder b n] (.substring b 0 (int n)))
+(defn bytes->s [^bytes a] (String. a "ISO-8859-1"))
+'''
+sh='\n'.join([l if not l.startswith('(defmacro cca') else '(defmacro cca [s i] `(let [^java.lang.String s# ~s i# (int ~i)] (let [c# (.charAt s# i#)] (long (int c#)))))' for l in sh.split('\n')])
+open(D+'jv/shim.clj','w').write(sh)
+b=fix(open(V+'bytes.vs').read()); b='(ns bt)\n'+body(b)
+i=b.index('(def byte-strs'); b=b.replace(b[i:b.index('\n\n',i)],'(def byte-strs (let [a (make-array Object 256)] (dotimes [i 256] (aset a i (str (char i)))) a))')
+i=b.index('(def byte-state'); b=b.replace(b[i:b.index('\n',i)],'')
+i=b.index('(defn- byte-table'); j=b.index('(def byte-strs'); b=b[:i]+b[j:]
+i=b.index('(defn init-bytes!'); j=b.index('(defn byte-str '); b=b[:i]+'(def byte-state (atom [nil (apply str (repeat 4096 (char 0)))])) (defn init-bytes! [])\n'+b[j:]
+b+='''
+(defn join-bytes [parts] (let [sb (StringBuilder.)] (doseq [^String p parts] (.append sb (.toString ^Object p))) (.toString sb)))
+(defn uleb [n] (.toString ^Object (let [b (leaf (uleb-len n))] (put-uleb b 0 n) b)))
+(defn sleb [n] (.toString ^Object (let [b (leaf (sleb-len n))] (put-sleb b 0 n) b)))
+'''
+open(D+'jv/bt.clj','w').write(b)
+w=fix(open(V+'wasm.vs').read()); w='(ns wm)\n(def hex-bytes (let [a (make-array Object 256)] (dotimes [i 256] (aset a i (format "%02x" i))) a)) (defn hex2 [c] (aget hex-bytes c)) (defn binary? [x] false)\n'+w[w.index('(defn uleb'):w.index(';; An edge is one int')]
+w=w.replace('(vs.core/rt-bin-str b)','b'); open(D+'jv/wm.clj','w').write(w)
+s=open(D+'a2.clj').read(); s=s.replace('(ns sesa ','(ns ss ',1)
+open(D+'jv/ss.clj','w').write(s+'\n(defn type-fits? [& _] true) (defn type-limit [& _] 0)\n')
+wasi='''
+(ns wasi)
+(defn- f ^java.io.File [^String p] (java.io.File. (String. (.getBytes p "ISO-8859-1") "ISO-8859-1")))
+(defn path-read [p] (let [x (f p)] (if (.isFile x) (shim/bytes->s (java.nio.file.Files/readAllBytes (.toPath x))) 44)))
+(defn path-write [p s app] (with-open [o (java.io.FileOutputStream. (f p) (= app 1))] (.write o (.getBytes (str s) "ISO-8859-1"))) 0)
+(defn path-filestat [p] (let [x (f p)] (if (.exists x) (str (apply str (repeat 16 "0")) (char (if (.isDirectory x) 3 4))) 44)))
+(defn path-readdir [p c] 44)
+(defn path-create-directory [p] (.mkdir (f p)) 0)
+(defn path-remove-directory [p] (.delete (f p)) 0)
+(defn path-unlink-file [p] (.delete (f p)) 0)
+'''
+open(D+'jv/wasi.clj','w').write(wasi)
+for k in sys.argv[1:]:
+    t=fix(open(D+k+'-records.vs').read()); e=t.index(';; ── verify: a sealed'); t=t[t.index('(b/init-bytes!)'):e]
+    i=t.index('(defn list-dir'); j=t.index('\n\n',i); t=t[:i]+'(defn list-dir [p] (let [l (.list (java.io.File. (str p)))] (when l (vec l))))'+t[j:]
+    if '(defn- cut-leaf' in t: i=t.index('(defn- cut-leaf'); j=t.index('\n\n',i); t=t[:i]+'(defn- cut-leaf [b n] (shim/cut b n))'+t[j:]
+    t='(ns rec%s (:refer-clojure :exclude [partition-by]) (:require shim wasi [clojure.string :as str] [bt :as b] [ss :as ses] [wm :as wasm]))\n(create-ns (quote h)) (intern (quote h) (quote hex) (fn [^String x] (let [d (.digest (java.security.MessageDigest/getInstance "SHA-256") (.getBytes x "ISO-8859-1"))] (let [sb (StringBuilder.)] (doseq [b d] (.append sb (wasm/hex2 (bit-and b 255)))) (.toString sb)))))\n'%k+t
+    open(D+'jv/rec%s.clj'%k,'w').write(t)
+d=open('/home/user/k6logs/cs/in.full','rb').read(); p=0; m=[]
+while p<len(d):
+    e=d.index(b'\n',p); h=d[p:e].split(); k=int(h[2]); bd=d[e+1:e+1+k]; p=e+1+k
+    if h[0]==b'load': m.append('%d=%s:%s'%(int(h[1]),bd.decode(),bd.decode()))
+open(D+'jv/pairs','w').write('\n'.join(m)+'\n')

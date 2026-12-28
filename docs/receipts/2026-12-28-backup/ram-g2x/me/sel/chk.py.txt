@@ -1,0 +1,9 @@
+import sys
+for f in sys.argv[1:]:
+    d=0;s=False;t=open(f).read()
+    for i,c in enumerate(t):
+        if s: s = not(c=='"' and t[i-1]!='\\'); continue
+        if c=='"': s=True
+        d+=(c in '([{')-(c in ')]}')
+        assert d>=0,(f,i)
+    print(f,d)

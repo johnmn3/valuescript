@@ -1,0 +1,7 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(in-ns 'vs.main.plan)
+(let [n (fn [flags nm span] (str "N\t" flags "\tdig\t" span "\t" nm "\t" nm "\n"))
+      p (str "\n" (n "f" "lib/used" "5-11") "L lib/helper\n"  (n "fv" "lib/rest-fn" "26-33"))
+      ix (index [["" p] ["p.vs" "\n"]]) r (reach ix [] [] [] (fn [d] (= 0 (:part d))))]
+  (prn r (stands ix "lib/rest-fn") (map :flags (defs-of ix "lib/rest-fn")) (lacking ix r #{0} ["lib/rest-fn"])))
+(shutdown-agents)

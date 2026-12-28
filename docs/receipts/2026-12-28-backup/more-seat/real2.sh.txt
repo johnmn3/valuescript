@@ -1,0 +1,3 @@
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; J=/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar
+flock /home/user/k6logs/heavy.lock bash -c "s=\$(date +%s); bash $S/run2.sh $S/t/$1.txt $S/out/$1.wasm $J; echo \"rc \$? \$(( \$(date +%s)-s )) s\"" > /home/user/k6logs/seat-$1.log 2>&1
+grep '^ERROR\|FAIL' /home/user/k6logs/seat-$1.log | sort | uniq -c | sort -rn | head -40 | cut -c1-220; tail -4 /home/user/k6logs/seat-$1.log | cut -c1-400; ls -la $S/out; df -h / | tail -1

@@ -1,0 +1,12 @@
+import sys,re
+n=int(sys.argv[1])
+for f in sys.argv[2:]:
+    L=open(f).read().split('\n'); st=None; t=0; hit=[]
+    for i,l in enumerate(L):
+        if re.match(r'^[a-zA-Z].*\) ?\{$',l): st=i; t=0
+        if 'TEAVM_TRY' in l: t+=1
+        if l=='}' and st is not None:
+            if t>n: hit.append(st)
+            st=None
+    for i in hit: L[i]='__attribute__((optnone,noinline)) '+L[i]
+    if hit: open(f,'w').write('\n'.join(L)); print(f,len(hit))

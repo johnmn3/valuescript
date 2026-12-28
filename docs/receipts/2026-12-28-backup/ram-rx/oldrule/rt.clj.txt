@@ -1,0 +1,8 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str] '[clojure.test :as ct])
+(let [t (slurp "/dev/shm/rx/oldrule/reach_test.vs")] (load-string t))
+(println (ct/run-tests 'reach-test))
+(let [fs (mapv slurp *command-line-args*) ll (resolve 'vs.main.plan/look-ups-listed) mt (resolve 'vs.main.plan/macro-text)]
+  (println "whole:" (ll (keep (fn [t] (mt t nil)) fs) fs))
+  (doseq [[f t] (map vector *command-line-args* fs)] (println (last (str/split f #"/")) "macros" (boolean (mt t nil)) "alone" (ll (keep (fn [t] (mt t nil)) [t]) [t]))))
+(shutdown-agents)

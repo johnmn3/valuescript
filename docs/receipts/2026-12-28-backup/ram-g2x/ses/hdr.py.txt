@@ -1,0 +1,8 @@
+s=open('snap.c').read()
+a=s[s.index('static uint8_t filt'):s.index('static long k; static long every')]
+b='''
+static void snap(long k){ base=0; find(); if(!base) return; uint32_t n=*(uint32_t*)base; char nm[300]; snprintf(nm,300,"/dev/shm/g2x/ses/sn/%s.%ld",L(),k); FILE*f=fopen(nm,"wb"); uint64_t e=(uint64_t)n<<20; fwrite(&e,8,1,f); static uint8_t buf[1<<20];
+  for(uint32_t i=0;i<n;i++){ uint8_t*r=base+65536+(size_t)i*1048576; uint64_t h=7; if(r+1048576<=base+lim&&*(uint32_t*)r==1346455365){ uint32_t d=*(uint32_t*)(r+DOFF); if(d>1048576)d=64; memcpy(buf,r,d); memset(buf+4,0,16); for(uint32_t q=0;q+8<=d;q+=8){uint64_t v; memcpy(&v,buf+q,8); h=(h^v)*0x9E3779B97F4A7C15ull; h^=h>>29;}
+      const char*w=getenv("PAGE"); if(w&&strtoul(w,0,0)==i){ char x[320]; snprintf(x,320,"%s.p",nm); FILE*g=fopen(x,"wb"); fwrite(buf,1,d,g); fclose(g);} } fwrite(&h,8,1,f);} fclose(f); }
+'''
+s=s.replace(a,b); open('snaph.c','w').write(s)

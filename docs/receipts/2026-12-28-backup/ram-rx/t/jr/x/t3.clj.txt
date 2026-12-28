@@ -1,0 +1,1 @@
+(ns x.t3 (:use [x.a] [x.b :exclude [f]])) (println :use-exclude (f) (k))

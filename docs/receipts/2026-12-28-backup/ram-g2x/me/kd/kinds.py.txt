@@ -1,0 +1,51 @@
+"""every kind keyed by its address: kept while the map is, given back once with it; and the cycle through an atom.
+argv: kernel.wasm. Observation only, through the kernel's exports."""
+import sys
+exec(open("/dev/shm/g2x/me/idk.py").read().split("for n,f in ((")[0])
+def w0():
+    S,D,K,pr=world(); st(S,968,1); st(S,960,1); st(S,964,1024); K["tally_scope_open"](); return S,D,K,pr
+def addrs(S,m): return [int.from_bytes(k[2:6],"little") for k in S.map_entries(m) if len(k)==6 and k[:2]==b"\x01\x07"]
+def quiet(D):
+    for _ in range(4): D.quiesce()
+KIND=dict(function=lambda S,pr,i:clo(S,i),
+  atom=lambda S,pr,i:pr("rt-atom-new")(S.box(i)),
+  volatile=lambda S,pr,i:pr("rt-volatile-new")(S.box(i)),
+  int_array=lambda S,pr,i:pr("rt-arr-zeros")(3,4),
+  double_array=lambda S,pr,i:pr("rt-arr-zeros")(6,4))
+def kind(name,n=400):
+    S,D,K,pr=w0(); mk=KIND[name]; m=pr("rt-map0")(); A=[]
+    for i in range(n):
+        d=K["tally_scope_open"](); x=mk(S,pr,i); A.append(x); m=K["tally_scope_close"](d,pr("rt-passoc")(m,x,S.box(i)))
+    quiet(D); ents=len(S.map_entries(m)); there=sum(not S.is_free(x) for x in set(A)); held=sorted(set(K["tally_count"](x) for x in set(A)))
+    s0=D.stats()
+    # half taken out one by one, then the map dropped
+    for x in A[::2]:
+        d=K["tally_scope_open"](); m=K["tally_scope_close"](d,pr("rt-map-dissoc")(m,x))
+    K["tally_hold"](m); K["tally_scope_close"](1,0); quiet(D); K["tally_scope_open"]()
+    half=sum(S.is_free(x) for x in A[::2]); left=sum(not S.is_free(x) for x in A[1::2])
+    K["tally_drop"](m); quiet(D); allf=sum(S.is_free(x) for x in A); s=D.stats()
+    print("%-13s entries %d of %d | there %d | holders of each %s | after dissoc of half: given back %d, left %d | map dropped: given back %d of %d | drops never taken %d"%(name,ents,n,there,held,half,left,allf,n,s["unheld"]),flush=True)
+def cyc(place,brk):
+    """an atom whose map has, as `place`, a function that closes over the atom; then nothing outside names either"""
+    S,D,K,pr=w0(); a=pr("rt-atom-new")(pr("rt-map0")()); f=K["alloc_block"](4)
+    for j in range(0,64,4): st(S,f+j,0)
+    st(S,f,CLO); st(S,f+16,1); st(S,f+20,7); st(S,f+24,a)
+    pa=pr("rt-passoc"); new=pa(pr("rt-map0")(),f,S.box(1)) if place=="key" else pa(pr("rt-map0")(),S.box(1),f)
+    pr("rt-atom-write!")(a,new)
+    if brk: pr("rt-atom-write!")(a,pr("rt-map0")())
+    K["tally_scope_close"](1,0); quiet(D); K["tally_scope_open"]()
+    print("cycle, function as %-5s %-22s atom given back %s, function given back %s, holders atom %s function %s"%(place,"(atom emptied first)" if brk else "",S.is_free(a),S.is_free(f),K["tally_count"](a),K["tally_count"](f)),"| unheld",D.stats()["unheld"],flush=True)
+def nested():
+    """no atom: a function that closes over the map it is then put into (a new map): m1 -> f -> m0, no cycle"""
+    S,D,K,pr=w0(); pa=pr("rt-passoc"); m0=pa(pr("rt-map0")(),S.box(1),S.box(2)); f=K["alloc_block"](4)
+    for j in range(0,64,4): st(S,f+j,0)
+    st(S,f,CLO); st(S,f+16,1); st(S,f+24,m0); m1=pa(m0,f,S.box(3)); K["tally_hold"](m1); K["tally_scope_close"](1,0); quiet(D); K["tally_scope_open"]()
+    k=(not S.is_free(f),not S.is_free(m0)); K["tally_drop"](m1); quiet(D)
+    print("function over the map before it: kept with the map",k,"| map dropped: function and first map given back",(S.is_free(f),S.is_free(m0)),"| unheld",D.stats()["unheld"],flush=True)
+def safe(f,*a):
+    try: f(*a)
+    except Exception as e: print(f.__name__,*a,"TRAP",type(e).__name__," ".join(str(e).split("\n")[-2:])[:200],flush=True)
+for k in KIND: safe(kind,k)
+for p in ("value","key"):
+    for b in (False,True): safe(cyc,p,b)
+safe(nested)

@@ -1,0 +1,41 @@
+p="test/hosts/killed-launch/driver.vs"; s=open(p,encoding="utf-8").read()
+def one(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+one('''   macro is then edited and killed over the same way, since a new macro empties a file's records before the file is compiled."''','''   macro is then edited and killed over the same way, since a new macro empties a file's records before the file is compiled.
+   A first launch is killed over too, of a program q over six files of forty functions: it writes each file's records while the
+   session compiles the next (run.vs harvest-by-file!), so what a kill leaves is whole files, no record of them is lost by the
+   launches after it, and those compile only the rest."''')
+one('''(defn tree [] (str/trim (sh "find" (str cache "/vs/run-records") "-maxdepth" "2" "-name" (str "*" stamp "%p.vs"))))
+''','''(def prog (atom "p.vs"))
+(defn tree [] (str/trim (sh "find" (str cache "/vs/run-records") "-maxdepth" "2" "-name" (str "*" stamp "%" @prog))))
+''')
+one('(str dir "/p.vs")]\n','(str dir "/" @prog)]\n')
+one('''(fs/rm-rf dir)
+''','''
+(def big ["a" "b" "c" "d" "e" "f"])
+(doseq [n big]
+  (put! (str "lib/many/" n ".vs")
+        (str "(ns many." n ")\\n"
+             (str/join (map (fn [i] (str "(defn f" i " [x] (let [m {:n x :k " i "} v [x " i " (:k m)]] (if (> x " i ") (reduce + (map inc v)) (get m :n))))\\n")) (range 40)))
+             "(defn all [x] (+ " (str/join " " (map (fn [i] (str "(f" i " x)")) (range 40))) "))\\n")))
+(put! "q.vs" (str "(ns q (:require " (str/join " " (map (fn [n] (str "[many." n " :as " n "]")) big)) "))\\n(println (= " (str/join " " (map (fn [n] (str "(" n "/all 7)")) big)) "))\\n"))
+(reset! prog "q.vs")
+(def srcs (into #{"q.vs"} (map (fn [n] (str n ".vs")) big)))
+(defn left "what the launch that ran found open: [files forms]" []
+  (let [ls (remove str/blank? (str/split-lines (sh "cat" (str (tree) "/harvest.loaded"))))]
+    [(set (map (fn [l] (last (str/split (subs l (inc (str/index-of l " "))) #"%"))) ls)) (reduce + 0 (map (fn [l] (parse-long (subs l 0 (str/index-of l " ")))) ls))]))
+(loop [s 4 was #{} open nil middle 0 kills 0]
+  (let [[ended? out] (launch! s) at (if (= "" (tree)) nil (left)) now (if (= "" (tree)) #{} (records))]
+    (check! (str "first launch, " s " s: no record of a file written before went") [] (vec (sort (remove now was))))
+    (when (and open at (pos? (second at))) (check! (str "first launch, " s " s: no more open than before") true (<= (second at) (second open))))
+    (let [middle (if (and at (seq (first at)) (not= srcs (first at))) (inc middle) middle)]
+      (cond ended? (do (println (str "     first launch: killed " kills " times, " middle " launches went on from another's files"))
+                       (check! "first launch: the answer" "true" out)
+                       (check! "first launch: one went on with the files another left" true (pos? middle))
+                       (check! "nothing changed, nothing is compiled" [true "true" now] (let [[e o] (launch! 600)] [e o (records)])))
+            (< s 300) (recur (+ s 3) now (or at open) middle (inc kills))
+            :else (check! "first launch ends" true false)))))
+(fs/rm-rf dir)
+''')
+open(p,"w",encoding="utf-8").write(s)

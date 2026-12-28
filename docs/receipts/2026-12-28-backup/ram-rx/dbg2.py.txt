@@ -1,0 +1,234 @@
+# reachx.py <file suffix> <full|reach|none> <outdir>: the session of one file's compile, everything before it installed
+# (full) or only what its old records reach (reach); writes the session's directory and `in`. A trial by hand, no front
+import os,re,sys
+sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/s3')
+import vsrb
+suf,mode,out=sys.argv[1:4]
+R='/dev/shm/rc-um/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/'; U=R+'units/'
+EVE='/dev/shm/rc-um/u/vs-hosts/eve-stream/jp-a1a37f84456761ca4b55ab99/eve.vsrb'
+uleb=vsrb.uleb
+def en(n):
+    o=b''
+    while True:
+        c=n&127;n>>=7
+        if n: o+=bytes([c|128])
+        else: return o+bytes([c])
+def walk(b):   # vsrb.walk with tag 12, and a record's leaves, an entry's deps
+    p=5 if b[:5]==b'VSRB\1' else 0; res=[]
+    while p<len(b):
+        s=p;t,p=uleb(b,p); nm=b'';refs=[];x=None
+        if t==0: break
+        if t==1:
+            f,p=uleb(b,p);k,p=uleb(b,p);n,p=uleb(b,p);nm=b[p:p+n];p+=n;c,p=uleb(b,p);x=k
+            for _ in range(c):
+                n,p=uleb(b,p);refs.append(b[p:p+n]);p+=n;m,p=uleb(b,p)
+                for _ in range(m): _x,p=uleb(b,p)
+            n,p=uleb(b,p);p+=n
+        elif t==2: n,p=uleb(b,p);nm=b[p:p+n];p+=n;_x,p=uleb(b,p);_x,p=uleb(b,p)
+        elif t==8:
+            n,p=uleb(b,p);nm=b[p:p+n];p+=n;n,p=uleb(b,p);p+=n;_x,p=uleb(b,p);c,p=uleb(b,p)
+            for _ in range(c): n,p=uleb(b,p);refs.append(b[p:p+n]);p+=n
+        elif t in(10,12): x,p=uleb(b,p)
+        elif t==9: n,p=uleb(b,p);nm=b[p:p+n];p+=n
+        elif t==11: n,p=uleb(b,p);nm=b[p:p+n];p+=n;n,p=uleb(b,p);p+=n
+        else: raise SystemExit('tag %d at %d'%(t,s))
+        res.append((t,nm,s,p,refs,x))
+    return res
+def groups(b):
+    cur=[];o=[]
+    for e in walk(b):
+        cur.append(e)
+        if e[0]==8: o.append(cur);cur=[]
+    if cur: o.append(cur)
+    g=[]
+    for es in o:
+        name=es[-1][1] if es[-1][0]==8 else None
+        g.append(dict(name=name,s=es[0][2],e=es[-1][3],nrec=sum(e[0]==1 for e in es),deps=[d for e in es if e[0]==8 for d in e[4]],
+          leaves=[l for e in es if e[0]==1 for l in e[4]],load=max([e[5] for e in es if e[0]==12] or [0]),recs=[e[1] for e in es if e[0]==1],kinds=[e[5] for e in es if e[0]==1],clos=[e[1] for e in es if e[0]==2]))
+    return g
+files=[]
+for l in open(R+'plan'):
+    if l.startswith('f '):
+        p=l.rstrip('\n').split(' ',2)[2]; lg='lib'+p.replace('/','%')
+        if os.path.isfile(U+lg+'.deps'): files.append((lg,p))
+ix=[i for i,(l,p) in enumerate(files) if l.endswith(suf)]; assert len(ix)==1,(suf,ix,len(files)); ix=ix[0]
+target,tpath=files[ix]; tpath=R+'src/'+target   # the text as the front composes it
+bodies=[('eve.vsrb',open(EVE,'rb').read())]; have=set(); skipped=[]
+for i,(l,p) in enumerate(files[:ix]):
+    if not os.path.isfile(U+l+'.own'): skipped.append(l); continue
+    t=open(U+l+'.clos','rb').read(); q=t.index(b'\n')+1; b=b''
+    while t[q:q+1]==b'c':
+        e=t.index(b'\n',q); _c,c,n=t[q:e].split(b' '); n=int(n)
+        if c not in have: have.add(c); b+=t[e+1:e+1+n]
+        q=e+1+n
+    bodies.append(('unit-%d.vsrb'%i,b'VSRB\1'+b+open(U+l+'.own','rb').read()))
+gs=[(f,groups(b),b) for f,b in bodies]
+for x in gs[0][1]:   # the stream's bundle says of no form what is done with it: the session runs each (ses_install, tag 12)
+    if any(k in (0,2) for k in x['kinds']): x['load']=1
+by={}
+for f,g,b in gs:
+    for x in g:
+        if x['name'] is not None: by.setdefault(x['name'],[]).append(x)
+if os.path.isfile(U+target+'.own'):   # the file's own macros call what they call while it is compiled
+    for x in groups(b'VSRB\1'+open(U+target+'.own','rb').read()):
+        if x['name'] is not None: by.setdefault(x['name'],[]).append(x)
+own={}     # a record's name -> the entries that hold it: a deftype's constructor stands in the type's entry
+for ns_,xs in by.items():
+    for x in xs:
+        for r_ in x['recs']:
+            if r_ and r_!=ns_ and r_ not in by: own.setdefault(r_,set()).add(ns_)
+total=sum(x['nrec'] for f,g,b in gs for x in g); tent=sum(x['name'] is not None for f,g,b in gs for x in g)
+used=set(); inl=set(); names=set()
+for l in open(U+target+'.deps','rb').read().split(b'\n'):
+    if l.startswith(b'D '): used.add(l[2:])
+    elif l.startswith(b'I '): inl.add(l[2:])
+    elif l.startswith(b'N\t'): names.add(l.split(b'\t')[5])
+VA=b'\1va'
+MUT={p+n for p in (b'cohost.core/',b'vs.core/',b'') for n in b'swap! reset! swap-vals! reset-vals! vswap! vreset! compare-and-set! derive underive alter-var-root alter-meta! reset-meta! add-method remove-method prefer-method extend intern'.split()}
+part=lambda n:[m for m in (n,VA+n,b'va'+n) if m in by]+[o for m in (n,VA+n,b'va'+n) for o in own.get(m,())]
+ismac=lambda n:any(b':macro' in l and len(l)<9 for m in part(n) for x in by[m] for l in x['leaves'])
+keep=set()
+# a namespace's name among a record's leaves (a class it makes or asks about): the namespace's statements, which say what it is
+nsf={}
+for n_ in by:
+    if b'/__form' in n_: nsf.setdefault(n_.split(b'/__form')[0],[]).append(n_)
+def nsof(l,own_):
+    l=l.lstrip(b'\1\2\3\4').rstrip(b'.'); return nsf.get(l,()) if l!=own_ else ()
+def reach(seed):
+    st=list(seed)
+    while st:
+        n=st.pop()
+        if n in keep: continue
+        ps=part(n)
+        if not ps: continue
+        if n in by: keep.add(n)
+        st+=[m for m in ps if m!=n and m not in keep]
+        for x in by.get(n,[]):
+            st+=x['deps']+[l for l in x['leaves'] if l.startswith(b'clo-') or l in by or l in own]+[c for c in x['clos']]
+cand=used-names
+macs={n for n in used|names if ismac(n)}
+# a form of the file itself that its compile runs calls what it calls (not where the file has no entries kept: user.clj)
+runs_={x['name'] for n in names for x in by.get(n,[]) if x['load']>0}
+if not any(ismac(n) for n in names): runs_=set()    # nothing of the file is run by its own compile
+reach(macs); m0=len(keep); reach(runs_); print('own forms the compile runs',len(runs_),'reach',len(keep)-m0)
+names_=lambda x: x['deps']+x['leaves']+x['clos']
+res=lambda l: part(l) if (l in by or VA+l in by or l in own) else ()
+HOLD={n for n,xs in by.items() if not any(1 in y['kinds'] for y in xs)}   # a name that is no function: a value, a multimethod
+W={}
+for n,xs in by.items():
+    for x in xs:
+        a=names_(x)
+        if any(l in MUT for l in a): W.setdefault(n,set()).update(m for l in a for m in res(l) if m in HOLD)
+def fwd(n):          # what running n may change, to any depth, and does it register a class
+    seen=set(); st=[n]; o=set()
+    while st:
+        a=st.pop()
+        if a in seen: continue
+        seen.add(a); o|=W.get(a,set())
+        for x in by.get(a,[]):
+            for l in names_(x): st+=[m for m in res(l) if m not in seen]
+    return o,b'vs.interop/register-class!' in seen
+OWN=[x for n in names for x in by.get(n,[]) if x['load']>0 and b'/__form' in n]
+ST={x['name']:x for x in [y for f,g,b in gs for y in g]+OWN if x['name'] is not None and x['load']>0 and b'/__form' in x['name']}
+F={n:fwd(n) for n in ST}
+strip=lambda l: l.lstrip(b'\1\2\3\4').rstrip(b'.')
+def klass(x):        # the classes a statement registers: its first leaf, or, when it says no class whole, any
+    L=x['leaves']; return {strip(L[0])} if L and b'\2:super' in L else {strip(l) for l in L}
+KS={}
+for n,x in ST.items():
+    if F[n][1]:
+        for c in klass(x): KS.setdefault(c,set()).add(n)
+import subprocess
+BI=set(); PX=dict(L='clojure.lang.',J='java.lang.',U='java.util.',C='java.util.concurrent.',R='java.util.regex.',I='java.io.')
+for l in re.search(r'\(def builtin-text.*?\n\n',open('/home/user/valuescript/src/vs/interop.vs').read(),re.S).group(0).split('\n'):
+    m=re.match(r'\s*\[?"?([LJUCRI])\.(\S+) \S+ \S+',l)
+    if m: BI.add((PX[m.group(1)]+m.group(2)).encode())
+def classes(ns_):    # the classes these definitions name
+    return {strip(l) for n in ns_ for x in by.get(n,[]) for l in x['leaves']}
+done=set(); first=True
+while keep:
+    n0=len(keep)
+    new=keep-done; done|=new
+    want=(BI if first else set())|classes(new); first=False
+    reach([n for c in want for n in KS.get(c,())])
+    reach([n for n in ST if n not in keep and any(h in keep and not h.startswith(b'vs.interop/') for h in F[n][0])])
+    if len(keep)==n0 and keep==done: break
+
+from collections import Counter
+print('eve',sum(1 for x in gs[0][1] if x['name'] and b'/__form' in x['name']),'with load',sum(1 for x in gs[0][1] if x['name'] and b'/__form' in x['name'] and x['load']>0)); print('files',sum(1 for f,g,b in gs[1:] for x in g if x['name'] and b'/__form' in x['name']),Counter(x['load'] for f,g,b in gs[1:] for x in g if x['name'] and b'/__form' in x['name']))
+raise SystemExit
+print('HOLD of W',len(set().union(*W.values())),'changers',len(W)); c=Counter(m for n in ST for m in F[n][0]); print(c.most_common(25)); print('any',sum(1 for n in ST if F[n][0]),'class st',sum(1 for n in ST if F[n][1])); print([y['kinds'] for y in by[b'cohost.core/str']])
+print('statements',len(ST),'kept',sum(n in keep for n in ST),'of them for a class',sum(n in keep and F[n][1] for n in ST),'builtin classes',len(BI))
+nm=len(keep)
+deep=set(keep)      # what a macro reaches is run as its own compile ran it; a name only used is a fact: its records, not run
+keep|={m for n in cand|inl for m in part(n)}
+# whatever the text says: of the stream's functions, which the compiler names by itself, those some record inlines and those that take the rest
+# of their arguments (a call of one is packed)
+T=set()
+for l_,p_ in files[:ix]:
+    for ln in open(U+l_+'.deps','rb').read().split(b'\n'):
+        if ln.startswith(b'I '): T.add(ln[2:])
+for f,g,b in gs:
+    for x in g:
+        if x['name'] is not None and any(e[0]==10 and e[5]&65536 for e in walk(b[x['s']:x['e']])): T.add(x['name'])
+EV={x['name'] for f,g,b in gs[:1] for x in g if x['name'] is not None and x['load']==0}; T&=EV; n0=len(keep); keep|=T; print('templates and rest definitions',len(T),'added',len(keep)-n0)
+if mode=='none': keep=set()
+if mode=='macro': keep=set(); reach(macs)
+os.makedirs(out,exist_ok=True); req=b''; k=0
+def r(op,b):
+    global req,k
+    k+=1; req+=('%s %d %d\n'%(op,k,len(b))).encode()+b
+kr=ke=0
+nsrc=open(tpath,'rb').read(); ALL={a.decode() for a in re.findall(rb'\[([A-Za-z0-9._-]+)[^\[\]]*:refer :all',nsrc)}|{a.decode() for a in re.findall(rb'\(:use \[?([A-Za-z0-9._-]+)\]?\)',nsrc)}
+allsay=[]
+for l,p in files[:ix]:           # a namespace the file takes whole: its names said before its records, in both (names-given)
+    ns={}
+    for x in open(U+l+'.deps','rb').read().split(b'\n'):
+        if x.startswith(b'N\t'):
+            n=x.split(b'\t')[5]; n=n[1:] if n[:1]==b'\1' else n; n=n[2:] if n[:2]==b'va' and n[2:].split(b'/')[0].decode('latin1') in ALL else n
+            if b'/' in n and b'__form' not in n and n.split(b'/')[0].decode('latin1') in ALL: a,b=n.split(b'/',1); ns.setdefault(a,[]).append(b)
+    for a,v in ns.items(): allsay.append((a,list(dict.fromkeys(v))))
+for a,v in allsay: r('eval',b'(ns '+a+b')'); r('eval',b'(declare '+b' '.join((b'^:dynamic ' if x.startswith(b'*') and x.endswith(b'*') and len(x)>2 else b'')+x for x in v)+b')')
+for f,g,b in gs:
+    if mode!='full':
+        nb=b''
+        for x in g:
+            if x['name'] in keep:
+                kr+=x['nrec']; ke+=1
+                if x['name'] in deep: nb+=b[x['s']:x['e']]
+                else:
+                    c=b[x['s']:x['e']]; nb+=b''.join(b'\x0c\0' if e[0]==12 else c[e[2]:e[3]] for e in walk(c))
+        b=nb and b'VSRB\1'+nb
+    if not b: continue
+    if not b.endswith(b'\0') or mode!='full': b+=b'\0'
+    open(out+'/'+f,'wb').write(b); r('inst',f.encode())
+for l in skipped:               # no install entries kept for it: its names said, in both
+    ns={}
+    for x in open(U+l+'.deps','rb').read().split(b'\n'):
+        if x.startswith(b'N\t'):
+            n=x.split(b'\t')[5]
+            if b'/' in n and b'__form' not in n and not n.startswith((b'\1',b'va',b'clo-')): a,b=n.split(b'/',1); ns.setdefault(a,[]).append(b)
+    for a,v in ns.items(): r('eval',b'(ns '+a+b')'); r('eval',b'(declare '+b' '.join(dict.fromkeys(v))+b')')
+src=open(tpath,'rb').read(); base='file'+os.path.splitext(tpath)[1]; base=target
+open(out+'/'+target,'wb').write(src)
+i=src.index(b'(ns '); d=0;j=i;instr=False;esc=False;com=False
+while True:
+    c=src[j]
+    if com: com=c!=10
+    elif instr:
+        if esc: esc=False
+        elif c==92: esc=True
+        elif c==34: instr=False
+    elif c==59: com=True
+    elif c==34: instr=True
+    elif c in b'([{': d+=1
+    elif c in b')]}':
+        d-=1
+        if d==0: break
+    j+=1
+r('eval',src[i:j+1]); r('load',target.encode()); r('emit',b''); r('dump',b'')
+open(out+'.in','wb').write(req)
+print('%s %s: before it %d records in %d definitions; macros it uses %d, they reach %d; names used %d; installed %d records in %d definitions; of them the session runs (load>0) %d, all of them %d'%(suf,mode,total,tent,len(macs),nm,len(cand),kr if mode!='full' else total,ke if mode!='full' else tent,sum(x['load']>0 for f,g,b in gs for x in g if mode=='full' or x['name'] in keep),sum(x['load']>0 for f,g,b in gs for x in g)))
+mm=[x for f,g,b in gs for x in g if x['load']>0 and any(l in MUT for l in x['deps']+x['leaves'])]
+if mode!='full': print('   run by the session today and changing state (swap!, alter-meta!, defmethod, extend …) %d; of them installed here %d; statements that touch a name only used, not reached by a macro: %d'%(len(mm),sum(x['name'] in keep for x in mm),sum(1 for x in ST.values() if x['name'] not in keep and any(d in keep for d in x['deps'])))); dup=[n for n in keep if len(by.get(n,[]))>1]; print('   names defined more than once before the file, and installed: %d %s'%(len(dup),sorted(dup)[:6]))
+print('   macros:',sorted(x.decode('latin1') for x in macs)[:14])

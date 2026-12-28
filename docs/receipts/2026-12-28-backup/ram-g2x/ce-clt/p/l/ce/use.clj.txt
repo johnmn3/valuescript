@@ -1,0 +1,2 @@
+(ns ce.use (:require [ce.mac :as mac]))
+(defn ks [] (conj (mac/keys-of [1 2]) :edited))

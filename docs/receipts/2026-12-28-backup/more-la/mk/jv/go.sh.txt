@@ -1,0 +1,3 @@
+# go.sh a|b <out dir (fresh)>
+cd /tmp/claude-0/s/034846819771/scratchpad/la/mk/jv; J=/root/.m2/repository/org/clojure; unset JAVA_TOOL_OPTIONS
+VS_RECORDS_TRACE= flock -s /home/user/k6logs/heavy.lock timeout 118 nice -n 19 java -Xss64m -Xmx3g -cp .:$J/clojure/1.12.1/clojure-1.12.1.jar:$J/spec.alpha/0.5.238/spec.alpha-0.5.238.jar:$J/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar clojure.main run.clj $1 $2

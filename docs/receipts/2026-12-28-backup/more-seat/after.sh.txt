@@ -1,0 +1,4 @@
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; L=/home/user/k6logs
+again() { while :; do while [ $(df -m / | tail -1 | awk '{print $4}') -lt 1200 ]; do sleep 20; done; flock $L/heavy.lock bash $1 > $2 2>&1; [ $? = 9 ] || break; sleep 20; done; }
+again $S/runs.sh $L/seat-auto4.log
+again $S/libs.sh $L/seat-libs.log

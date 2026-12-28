@@ -1,0 +1,411 @@
+(ns sesa (:require [clojure.string :as str]))
+(create-ns 'vs.core) (intern 'vs.core 'rt-str-byte-at (fn [t i] (if (< -1 i (count t)) (int (.charAt ^String t (int i))) -1)))
+(defn- at? [t p s] (and (<= 0 p) (str/starts-with? (subs t (min p (count t))) s)))
+(defn- find-str [t s p] (.indexOf ^String t ^String s (int p)))
+(defn- index-of [t c p] (.indexOf ^String t (int c) (int p)))
+(defn- last-index-of [t c] (.lastIndexOf ^String t (int c)))
+(defn has-byte? [t c from] (>= (index-of t c from) 0))
+(defn- starts? [t s] (str/starts-with? t s))
+(defn- utf8-at [t p] [(int (.charAt ^String t (int p))) 1])
+(defn- py-space? [c] (or (<= 9 c 13) (= c 32) (<= 28 c 31)))
+(defn sort-bytes [v] (vec (sort v)))
+(defn sha [x] (str "h" (hash x)))
+(defn- split-on [t c] (str/split t (re-pattern (str (char c)))))
+(create-ns 'b) (intern 'b 'join-bytes (fn [xs] (apply str xs)))
+(def byte1 (comp str char))
+(def def-words ["defn" "defn-" "def" "defmacro" "defonce" "defmulti" "deftype" "defrecord" "defprotocol"])
+
+(defn- ws-len
+  "the byte length of the whitespace character (Python's str.isspace) at p of t, 0 when none is there"
+  [t p]
+  (if (>= p (count t)) 0 (let [[c k] (utf8-at t p)] (if (py-space? c) k 0))))
+
+(defn- skip-spaces [t p] (loop [p p] (let [k (ws-len t p)] (if (> k 0) (recur (+ p k)) p))))
+
+(defn- run-end
+  "the end of the run of characters from p that are neither whitespace nor (when brackets?) a bracket"
+  [t p brackets?]
+  (let [n (count t)]
+    (loop [j p]
+      (if (or (>= j n) (> (ws-len t j) 0)
+              (and brackets? (let [c (vs.core/rt-str-byte-at t j)] (or (= c 40) (= c 41) (= c 91) (= c 93) (= c 123) (= c 125)))))
+        j
+        (recur (+ j (second (utf8-at t j))))))))
+
+(defn- meta-ends
+  "the ends of one `^…` metadata item and the whitespace after it at p, in the regex's order: a `{…}` map of one level
+   of braces, then any run of non-whitespace"
+  [t p]
+  (let [n (count t)]
+    (if (or (>= p n) (not= (vs.core/rt-str-byte-at t p) 94))
+      []
+      (let [q (inc p)
+            m (when (and (< q n) (= (vs.core/rt-str-byte-at t q) 123))
+                (loop [j (inc q)]
+                  (cond (>= j n) nil
+                        (= (vs.core/rt-str-byte-at t j) 125) (inc j)
+                        (= (vs.core/rt-str-byte-at t j) 123) nil
+                        :else (recur (inc j)))))
+            s (run-end t q false)
+            ok (fn [e] (when (and e (> (ws-len t e) 0)) (skip-spaces t e)))]
+        (vec (remove nil? [(ok m) (when (> s q) (ok s))]))))))
+
+(defn- name-at [t p] (let [e (run-end t p true)] (when (> e p) (subs t p e))))
+
+(defn- after-meta
+  "the name after any metadata items from p, trying another item before the name, as the regex's greedy * backtracks"
+  [t p]
+  (or (some (fn [q] (after-meta t q)) (meta-ends t p)) (name-at t p)))
+
+(defn def-head
+  "the name a top-level form defines — `(` · whitespace · a def word · whitespace · `^meta` items · the name — or nil
+   (session-start.py DEF_HEAD, a str regex: its whitespace is Python's str.isspace). Matched at the form's start,
+   leading whitespace allowed"
+  [form]
+  (let [n (count form) p (skip-spaces form 0)]
+    (when (and (< p n) (= (vs.core/rt-str-byte-at form p) 40))
+      (let [p (skip-spaces form (inc p))]
+        (some (fn [w]
+                (let [e (+ p (count w))]
+                  (when (and (at? form p w) (> (ws-len form e) 0))
+                    (after-meta form (skip-spaces form e)))))
+              def-words)))))
+
+(defn duplicate-defs
+  "[[name [form index …]] …] for every name two top-level forms define, in first-definition order"
+  [forms]
+  (let [[order seen] (reduce (fn [[order seen] [i f]]
+                               (let [nm (def-head f)]
+                                 (cond (nil? nm) [order seen]
+                                       (contains? seen nm) [order (update seen nm conj i)]
+                                       :else [(conj order nm) (assoc seen nm [i])])))
+                             [[] {}] (map-indexed vector forms))]
+    (vec (keep (fn [nm] (let [ix (get seen nm)] (when (> (count ix) 1) [nm ix]))) order))))
+
+(defn ns-form
+  "the first top-level form that starts `(ns` and whitespace after its whitespace (str.lstrip), or nil. Any whitespace:
+   MEASURED before (2026-12-19, usermanager's THE INCREMENTAL RUN): clojure.java.data and clojure.tools.macro write
+   `(ns` with the name on the next line, read as no ns form, and the whole harvest of the program's libraries was refused"
+  [forms]
+  (first (filter (fn [f] (let [p (skip-spaces f 0)] (and (at? f p "(ns") (> (ws-len f (+ p 3)) 0)))) forms)))
+
+;; ── the names a unit defines again or redefines ─────────────────────────────────────────────────────────────────────
+
+;; A call of a definition is linked to it, or has its body inlined, unless the unit defines the name more than once or
+;; names it in a with-redefs, a with-redefs-fn or an alter-var-root: then every call goes through the var
+;; (program_runtime.vs $dfcount, THE REDEF SCAN). So how a caller is compiled depends on forms that are neither the
+;; caller nor its callee, and no stamp of the caller says so. `name-marks` reads those names out of the source; the ones
+;; whose mark differs from the last harvest's are recompiled with everything that names them (partition-set, `more`).
+
+(declare item-end)
+
+(defn- blank-end
+  "p past whitespace, commas, `;` comments and `#_` items"
+  [t p]
+  (let [n (count t)]
+    (loop [p p]
+      (if (>= p n)
+        n
+        (let [c (vs.core/rt-str-byte-at t p)]
+          (cond
+            (= c 44) (recur (inc p))
+            (= c 59) (recur (let [j (find-str t "\n" p)] (if (< j 0) n (inc j))))
+            (and (= c 35) (at? t p "#_")) (recur (item-end t (+ p 2)))
+            :else (let [k (ws-len t p)] (if (> k 0) (recur (+ p k)) p))))))))
+
+(defn- token-end [t p]
+  (let [n (count t)]
+    (loop [j p]
+      (if (or (>= j n) (> (ws-len t j) 0)
+              (contains? #{34 40 41 44 59 91 93 123 125} (vs.core/rt-str-byte-at t j)))
+        j
+        (recur (+ j (second (utf8-at t j))))))))
+
+(defn- item-string-end [t p]
+  (let [n (count t)]
+    (loop [j (inc p)]
+      (cond (>= j n) n
+            (= (vs.core/rt-str-byte-at t j) 92) (recur (+ j 2))
+            (= (vs.core/rt-str-byte-at t j) 34) (inc j)
+            :else (recur (inc j))))))
+
+(defn- items-of
+  "[[start end] …] of the items inside the bracket at p, and the end of the bracket"
+  [t p]
+  (let [n (count t)]
+    (loop [q (blank-end t (inc p)) out []]
+      (cond (>= q n) [out n]
+            (contains? #{41 93 125} (vs.core/rt-str-byte-at t q)) [out (inc q)]
+            :else (let [e (item-end t q)] (recur (blank-end t e) (conj out [q e])))))))
+
+(defn- item-end
+  "the end of the item at p (one reader form with its prefixes)"
+  [t p]
+  (let [n (count t) p (blank-end t p)]
+    (if (>= p n)
+      n
+      (let [c (vs.core/rt-str-byte-at t p) d (if (< (inc p) n) (vs.core/rt-str-byte-at t (inc p)) 0)]
+        (cond
+          (= c 34) (item-string-end t p)
+          (or (= c 40) (= c 91) (= c 123)) (second (items-of t p))
+          (= c 92) (if (< (inc p) n) (token-end t (+ p 1 (second (utf8-at t (inc p))))) n)
+          (or (= c 39) (= c 96) (= c 126) (= c 64)) (item-end t (inc p))
+          (= c 94) (item-end t (item-end t (inc p)))
+          (= c 35) (cond (or (= d 34) (= d 40) (= d 123)) (item-end t (inc p))
+                         (= d 39) (item-end t (+ p 2))
+                         (= d 63) (item-end t (+ p (if (at? t p "#?@") 3 2)))
+                         (= d 94) (item-end t (item-end t (+ p 2)))
+                         (= d 35) (token-end t (+ p 2))
+                         :else (item-end t (token-end t (inc p))))
+          (or (= c 41) (= c 93) (= c 125)) (inc p)
+          :else (let [e (token-end t p)] (if (> e p) e (inc p))))))))
+
+(defn- past-meta
+  "where the item at s starts past its metadata (`^m`, `#^m`)"
+  [t s e]
+  (loop [s s]
+    (cond (and (< s e) (= (vs.core/rt-str-byte-at t s) 94)) (recur (blank-end t (item-end t (inc s))))
+          (and (< s e) (at? t s "#^")) (recur (blank-end t (item-end t (+ s 2))))
+          :else s)))
+
+(defn- plain-name "the text of the item [s e] past its metadata" [t [s e]] (let [q (past-meta t s e)] (if (< q e) (subs t q e) "")))
+
+(defn- var-name
+  "the name in the item [s e] when it is `#'name` or `(var name)`, else nil"
+  [t [s e]]
+  (cond (at? t s "#'") (plain-name t [(+ s 2) e])
+        (= (vs.core/rt-str-byte-at t s) 40)
+        (let [[its _] (items-of t s)] (when (and (= (count its) 2) (= (plain-name t (first its)) "var")) (plain-name t (second its))))
+        :else nil))
+
+(defn- bare-head [h] (let [i (last-index-of h 47)] (if (and (>= i 0) (> (count h) 1)) (subs h (inc i)) h)))
+
+(def mark-words "the words whose form defines the name after them, for a mark" (into def-words ["deftest" "deftest-" "definline" "defstruct"]))
+
+(defn- mark-word? [h] (boolean (some (fn [w] (= w h)) mark-words)))
+
+(defn- def-like?
+  "may the head h define a var, by its look alone? What a macro does that is not in the program's own files (one of the
+   core) is not known here; one that defines is named `def…`"
+  [h]
+  (and (starts? h "def") (not (starts? h "default")) (not= h "defmethod") (not= h "definterface")))
+
+(defn- redef-word? [h] (or (= h "with-redefs") (= h "with-redefs-fn") (= h "alter-var-root")))
+
+(defn- maybe-defines?
+  "does the text of t from p on hold a word that defines or redefines (def-like?, redef-word?), a string's and a
+   comment's included? It decides whether a form is read, so it may say yes too often, never no"
+  [t p]
+  (or (>= (find-str t "with-redefs" p) 0) (>= (find-str t "alter-var-root" p) 0)
+      (loop [i (find-str t "def" p)]
+        (cond (< i 0) false
+              (and (not (at? t i "default")) (not (at? t i "defmethod"))
+                   (or (= i 0) (let [c (vs.core/rt-str-byte-at t (dec i))]
+                                 (or (<= c 41) (>= c 128) (contains? #{44 47 59 64 91 92 93 94 96 123 125 126} c))))) true
+              :else (recur (find-str t "def" (+ i 3)))))))
+
+(defn- readable-name
+  "the name in the item, past its metadata: :unread when the reader decides it (`#?(…)`, `#=(…)`), nil when it is no
+   name (a template's `~name`, a keyword, a string, a list)"
+  [t it]
+  (let [x (plain-name t it)]
+    (cond (or (= (count x) 0) (at? x 0 "#?") (at? x 0 "#=")) :unread
+          (contains? #{34 35 39 40 58 64 91 92 96 123 126} (vs.core/rt-str-byte-at x 0)) nil
+          :else x)))
+
+(defn- quiet-head?
+  "is the head it, behind a reader conditional, one that defines nothing in any branch: each a keyword or a word that is
+   no def word, no redefinition's and none that may define?"
+  [doubt? t it]
+  (let [s (past-meta t (first it) (second it))]
+    (and (at? t s "#?(")
+         (every? (fn [x] (let [w (plain-name t x)]
+                           (or (starts? w ":")
+                               (let [n (readable-name t x)]
+                                 (and (string? n) (let [h (bare-head n)] (not (or (mark-word? h) (redef-word? h) (doubt? h)))))))))
+                 (first (items-of t (+ s 2)))))))
+
+(defn- item-marks
+  "acc with a [:def name] for each def form, a [:redef name] for each name with-redefs, with-redefs-fn or
+   alter-var-root names, and an [:unread] for each form that may define or redefine a name its text does not tell: a
+   head or a name behind `#?` or `#=`, and a call of a head that (doubt? head) says may — anywhere in the item [s e].
+   Comments, `#_` items and metadata are read past, wherever they stand; every branch of a reader conditional is read"
+  [doubt? t [s e] acc]
+  (loop [s s]
+    (if (>= s e)
+      acc
+      (let [c (vs.core/rt-str-byte-at t s) p (past-meta t s e)]
+        (cond
+          (> p s) (recur p)
+          (or (= c 39) (= c 96) (= c 126) (= c 64)) (recur (inc s))
+          (at? t s "#=") (conj acc [:unread])
+          (at? t s "#?") (recur (blank-end t (+ s (if (at? t s "#?@") 3 2))))
+          (and (= c 35) (contains? #{34 39 40 123} (vs.core/rt-str-byte-at t (inc s)))) (recur (inc s))
+          (= c 35) (recur (blank-end t (max (inc s) (token-end t (inc s)))))   ; a tagged literal, a namespaced map
+          (or (= c 40) (= c 91) (= c 123))
+          (let [[its _] (items-of t s)
+                hx (when (and (= c 40) (> (count its) 0)) (readable-name t (first its)))
+                h (when (and (string? hx) (> (count its) 1)) (bare-head hx))
+                a (when h (second its))
+                q (when h (past-meta t (first a) (second a)))
+                ac (when h (vs.core/rt-str-byte-at t q))
+                put (fn [acc k x] (cond (nil? x) acc (= x :unread) (conj acc [:unread]) :else (conj acc [k x])))
+                keys-of (fn [] (take-nth 2 (first (items-of t q))))
+                the-var (fn [x] (or (var-name t x) (when (= (readable-name t x) :unread) :unread)))
+                acc (cond
+                      (= hx :unread) (if (quiet-head? doubt? t (first its)) acc (conj acc [:unread]))
+                      (nil? h) acc
+                      (mark-word? h) (put acc :def (readable-name t a))
+                      (= h "with-redefs") (cond (= ac 91) (reduce (fn [acc x] (put acc :redef (readable-name t x))) acc (keys-of))
+                                                (= ac 126) acc
+                                                :else (conj acc [:unread]))
+                      (= h "with-redefs-fn") (if (= ac 123) (reduce (fn [acc x] (put acc :redef (the-var x))) acc (keys-of)) acc)
+                      (= h "alter-var-root") (put acc :redef (the-var a))
+                      (doubt? h) (conj acc [:unread])
+                      :else acc)]
+            ;; a macro's text runs where it is called: the calls are read (doubt?), the text only names the macro
+            (if (= h "defmacro") acc (reduce (fn [acc x] (item-marks doubt? t x acc)) acc its)))
+          :else acc)))))
+
+(defn- def-body
+  "where a def form's text goes on after its def word"
+  [form]
+  (let [p (skip-spaces form (inc (skip-spaces form 0)))] (skip-spaces form (run-end form p false))))
+
+(defn- plain-def-head
+  "def-head's answer when it is certain: a bare name right after the def word; else nil"
+  [form]
+  (when-let [h (def-head form)]
+    (when (and (string? (readable-name h [0 (count h)])) (at? form (def-body form) h) (not (has-byte? h 59 0)) (not (has-byte? h 34 0))) h)))
+
+(defn form-marks
+  "a top-level form's marks (item-marks), in order. A form that starts as a def and holds no other word that defines or
+   redefines is not walked: a program's libraries are megabytes. doubt? and names: def-doubts"
+  ([form] (form-marks form def-like? []))
+  ([form doubt? names]
+   (let [h (plain-def-head form) p (if h (def-body form) 0)]
+     (if (or (maybe-defines? form p) (>= (find-str form "#=" p) 0) (and (nil? h) (>= (find-str form "#?" p) 0))
+             (some (fn [m] (>= (find-str form m p) 0)) names))
+       (item-marks doubt? form [(blank-end form 0) (count form)] [])
+       (if h [[:def h]] [])))))
+
+(defn- item-words
+  "acc reduced with (f acc word made?) over the words of the item [s e], each without its namespace. made?: the word
+   stands in a form the text makes (under a ` or a quote, not under a ~), not in one it runs. A string that is such a
+   word counts, made (`(symbol \"def\")`); comments, `#_` items and metadata do not"
+  [f acc t [s e] made?]
+  (loop [s (blank-end t s) made? made?]
+    (if (>= s e)
+      acc
+      (let [c (vs.core/rt-str-byte-at t s) p (past-meta t s e)]
+        (cond
+          (> p s) (recur p made?)
+          (or (= c 96) (= c 39)) (recur (blank-end t (inc s)) true)
+          (= c 126) (recur (blank-end t (+ s (if (at? t s "~@") 2 1))) false)
+          (= c 64) (recur (inc s) made?)
+          (at? t s "#?") (recur (blank-end t (+ s (if (at? t s "#?@") 3 2))) made?)
+          (and (= c 35) (contains? #{34 39 40 123} (vs.core/rt-str-byte-at t (inc s)))) (recur (inc s) made?)
+          (= c 35) (recur (blank-end t (max (inc s) (token-end t (inc s)))) made?)
+          (= c 34) (f acc (subs t (inc s) (max (inc s) (dec e))) true)
+          (or (= c 40) (= c 91) (= c 123))
+          (let [its (first (items-of t s)) made? (or made? (and (= c 40) (> (count its) 0) (= (plain-name t (first its)) "quote")))]
+            (reduce (fn [acc x] (item-words f acc t x made?)) acc its))
+          (contains? #{58 92} c) acc
+          :else (f acc (bare-head (subs t s e)) made?))))))
+
+(defn def-macros
+  "[names digest]: the macros of `forms` whose expansion may define or redefine a name, and the sha of the texts that say
+   so. One may when its text makes a form with a word that does (item-words), or names a macro that may, or runs a
+   definition of `forms` of which the same holds, through any number of them. By bare name: a macro of one namespace
+   stands for its namesakes"
+  [forms]
+  (let [by (reduce (fn [m f] (if-let [h (def-head f)] (update m h (fn [v] (conj (or v []) f))) m)) {} forms)
+        macro? (fn [f] (at? f (skip-spaces f (inc (skip-spaces f 0))) "defmacro"))
+        macros (set (filter (fn [n] (some macro? (get by n))) (keys by)))
+        defines? (fn [w] (or (mark-word? w) (redef-word? w) (and (def-like? w) (or (contains? macros w) (not (contains? by w))))))
+        ;; the definitions the macros reach, each with the ones it names; \"\" among them: it makes a form that defines
+        reach (loop [work (vec macros) m {}]
+                (if (empty? work)
+                  m
+                  (let [n (peek work) work (pop work)]
+                    (if (contains? m n)
+                      (recur work m)
+                      (let [u (reduce (fn [s f] (item-words (fn [s w made?] (cond (and made? (defines? w)) (conj s "")
+                                                                                  (contains? (if made? macros by) w) (conj s w)
+                                                                                  :else s))
+                                                            s f [(blank-end f 0) (count f)] false))
+                                      #{} (get by n))]
+                        (recur (into work (disj u "" n)) (assoc m n u)))))))]
+    (loop [s #{""}]
+      (let [t (into s (filter (fn [n] (some s (get reach n))) (keys reach)))]
+        (if (= (count t) (count s))
+          [(set (filter macros s)) (sha (b/join-bytes (map sha (mapcat (fn [n] (get by n)) (sort-bytes (vec s))))))]
+          (recur t))))))
+
+(defn def-doubts
+  "[doubt? names digest] for form-marks, of a program's forms. doubt? h: h is a macro of the program that may define
+   (def-macros), or looks like one and is no definition of the program's own; names: those macros; digest: their texts'"
+  [forms]
+  (let [[ms digest] (def-macros forms) own (set (keep def-head forms))]
+    [(fn [h] (or (contains? ms h) (and (def-like? h) (not (contains? own h))))) (vec ms) digest]))
+
+(defn- ns-named
+  "the namespace a top-level `(ns x …)` or `(in-ns 'x)` names, or nil"
+  [form]
+  (let [p (skip-spaces form 0)]
+    (when (or (at? form p "(ns") (at? form p "(in-ns"))
+      (let [[its _] (items-of form p) h (when (> (count its) 1) (plain-name form (first its)))]
+        (when (or (= h "ns") (= h "in-ns"))
+          (let [x (plain-name form (second its))]
+            (cond (starts? x "'") (subs x 1)
+                  (starts? x "(quote ") (plain-name form (second (first (items-of form (first (second its))))))
+                  :else x)))))))
+
+(defn name-marks
+  "{name mark} over units [[ns [form …]] …] in load order: `twice <sha>` for a name more than one form defines — the sha
+   of those forms, in order —, `unread <sha>` for every name of a namespace with forms that may define or redefine a
+   name their text does not tell (item-marks) — the sha of those forms and of the macros that define: when one comes, goes or changes, every
+   definition of the namespace counts as changed, which costs a compile and never answers with an old one — and `redef`
+   for one a redefinition names"
+  [units]
+  (let [[doubt? names macros] (def-doubts (mapcat second units))
+        push (fn [v form] (conj (or v []) form))
+        [defs redefs unread]
+        (reduce (fn [acc [ns forms]]
+                  (first
+                   (reduce (fn [[acc ns] form]
+                             (let [q (fn [n] (if (and (has-byte? n 47 0) (> (count n) 1)) n (str ns "/" n)))]
+                               [(reduce (fn [[defs redefs unread] [k n]]
+                                          (cond (= k :def) [(update defs (q n) push form) redefs unread]
+                                                (= k :redef) [defs (conj redefs (q n)) unread]
+                                                :else [defs redefs (update unread ns push form)]))
+                                        acc (form-marks form doubt? names))
+                                (or (ns-named form) ns)]))
+                           [acc ns] forms)))
+                [{} #{} {}] units)
+        digest (fn [fs] (sha (b/join-bytes (interpose "\n" (map sha fs)))))
+        unread (into {} (map (fn [[ns fs]] [ns (str "unread " (sha (str macros (digest fs))) " ")]) unread))
+        more (fn [m n x] (assoc m n (str (get m n "") x)))
+        m (reduce (fn [m [n fs]] (if (> (count fs) 1) (more m n (str "twice " (digest fs) " ")) m)) {} defs)
+        m (if (empty? unread)
+            m
+            (reduce (fn [m n] (if-let [x (get unread (subs n 0 (index-of n 47 0)))] (more m n x) m)) m (keys defs)))]
+    (reduce (fn [m n] (more m n "redef")) m redefs)))
+
+(defn marks-text "name-marks as lines `<name>\t<mark>`, by name" [m]
+  (b/join-bytes (map (fn [n] (str n "\t" (get m n) "\n")) (sort-bytes (vec (keys m))))))
+
+(defn marks-changed
+  "{name why} of the names whose mark in m is not the one in the marks-text t (nil: no harvest wrote one)"
+  [t m]
+  (let [old (into {} (keep (fn [l] (let [i (index-of l 9 0)] (when (> i 0) [(subs l 0 i) (subs l (inc i))]))) (split-on (or t "") 10)))]
+    (reduce (fn [w n] (if (= (get old n) (get m n)) w (assoc w n "the forms that define or redefine it changed")))
+            {} (into (set (keys old)) (keys m)))))
+
+(defn- names-it?
+  "does a record's text name the definition n in a leaf? A name the text writes escaped is taken as named"
+  [raw n]
+  (if (every? (fn [i] (let [c (vs.core/rt-str-byte-at n i)] (and (< 32 c 127) (not= c 34) (not= c 92)))) (range (count n)))
+    (>= (find-str raw (str " \"" n "\"") 0) 0)
+    true))
+

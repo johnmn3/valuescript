@@ -1,0 +1,2 @@
+# dbg.sh <SisterSeat.java> : small seat at -O2 into dbg/x.wasm
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; cd $S; unset LIGHT; sed 's/ -O0 / -O2 /' gen.sh > gen2.sh; SEATSRC=$1 bash gen2.sh $S/t/dbg.txt /root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar | tail -3; cp gen/dbg/x.wasm dbg/x.wasm

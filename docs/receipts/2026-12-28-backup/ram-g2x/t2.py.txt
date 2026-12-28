@@ -1,0 +1,6 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/off/ty.py').read())
+for ix in (13786,3312,15673,4054,3953,4059,13521,106):
+    if ix<ni: continue
+    print(ix,CN[ix],[ (r[1],CN.get(r[1])) for r in body(ix) if r[0]==0x10])
+def f(n): return [k for k in CN if CN[k]==n]
+for n in ('vs.core/prog--atom--1','vs.core/atom','program/prog:vs.core/rt-atom-new','vs.core/prog--count--1'): print(n,[(k,ty(k),F[k-ni][1]-F[k-ni][0]) for k in f(n) if k>=ni])

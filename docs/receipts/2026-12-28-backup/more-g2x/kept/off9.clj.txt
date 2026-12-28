@@ -1,0 +1,9 @@
+;; the harvest's writer over kept rows: args <a|b> <case dir>
+(let [[_ side c] *command-line-args*] (def SIDE side) (def C c))
+(shim/load-vs (str "/tmp/claude-0/s/034846819771/scratchpad/g2x/kept/" SIDE "/src/vs/toolchain/records.vs"))
+(let [w (str C "/hw") rec (str C "/out-" SIDE) r 'vs.toolchain.records
+      logical (first (filter #(re-find #"lib\.vs$" %) (.list (java.io.File. (str C "/hsrc")))))
+      write @(ns-resolve r 'write)]
+  (println "rc" (write (str C "/hsrc") w (str w "/harvest.rows") rec [(str "4=" logical ":" logical) "--minter=2310a2aca52b88aa" (str "--made=" C "/made-" SIDE) "--load"] nil)))
+(when (= SIDE "c") (let [g #(deref (ns-resolve 'vs.toolchain.records %)) rd (g 'read-record) f (fn [n] (let [p (str "va.lib/" n)] [p (rd (slurp (str C "/out-c/" p "/record") :encoding "ISO-8859-1"))]))]
+  (println (apply str (map #(str (first (clojure.string/split % #"\nD|\nR|\nL")) "\n") (map (fn [n] (try (str ((g 'unit-deps) (str C "/hsrc") (str C "/out-c") {:recs [(f n)] :clos []} (fn [c] nil) (fn [n] nil))) (catch Throwable e (str n " " e)))) ["fr" "resp" "__form7"]))))))

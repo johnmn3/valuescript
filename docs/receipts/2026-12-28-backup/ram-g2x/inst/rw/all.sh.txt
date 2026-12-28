@@ -1,0 +1,3 @@
+cd /dev/shm/g2x/inst/rw; bash run.sh user; bash run.sh lang
+bash run.sh user
+bash all2.sh

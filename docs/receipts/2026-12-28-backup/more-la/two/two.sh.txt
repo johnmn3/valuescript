@@ -1,0 +1,28 @@
+#!/bin/bash
+# two.sh <first|edit|mixed|kill|self> <from> <to>: rounds of two simultaneous `vs run` of one program; every answer checked.
+#   first  a program never run before, two launches at once
+#   edit   it ran once; then a callee is edited, its caller is not; two launches at once
+#   mixed  a launch, the edit while it compiles, a second launch: each must answer the text it read
+#   kill   a first launch killed outright 3, 8, 15, 25 … s into its compile, a second one started 1 s after it: the second answers, and so does a third
+#   self   a program that starts `vs run` on itself, never run before
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la/two; m=$1; VS=/home/user/valuescript/bin/vs; bad=0
+text() { printf '(ns two.lib)\n(defn f [x] (+ x %s))\n(defn c [x] (* 2 (f x)))\n(def table {:k %s})\n' $1 $1 > $2/two/lib.vs; }
+want() { echo "TWO $((2*(1+$1))) $1 $((2*$1))"; }
+one() { (cd $1 && $VS run p.vs > $2.out 2> $2.err; echo $? > $2.rc); }
+check() { local w; w=$(want $3); if [ "$(cat $1/$2.out)" = "$w" ] && [ "$(cat $1/$2.rc)" = 0 ]; then echo "ok   $m $n $2 $w"; else bad=$((bad+1)); echo "BAD  $m $n $2 want [$w] got [$(head -c 200 $1/$2.out)] rc $(cat $1/$2.rc)"; tail -3 $1/$2.err | cut -c1-200; fi; }
+for n in $(seq $2 $3); do
+  d=$A/$m-$n; mkdir -p $d/two; text $n $d
+  printf '(ns p (:require [two.lib :as l]))\n(println (str "TWO " (l/c 1) " " (:k l/table) " " (- (l/c 0) 0)))\n' > $d/p.vs
+  case $m in
+    first) one $d a & one $d b & wait; check $d a $n; check $d b $n;;
+    edit) one $d w; check $d w $n; e=$((n+100)); text $e $d; one $d a & one $d b & wait; check $d a $e; check $d b $e;;
+    mixed) one $d a & sleep 3; e=$((n+100)); text $e $d; one $d b & wait; echo "     a answered [$(cat $d/a.out)], before the edit [$(want $n)], after [$(want $e)]"; check $d b $e; one $d z; check $d z $e;;
+    kill) (cd $d && exec $VS run p.vs > a.out 2> a.err) & a=$!; k=$(echo 3 8 15 25 40 60 | cut -d' ' -f$(((n-1)%6+1))); (sleep 1; one $d b) & sleep $k
+          if kill -9 $a 2>/dev/null; then echo "     killed after $k s"; else echo "     ended before $k s: no kill"; fi; wait; check $d b $n; one $d z; check $d z $n;;
+    self) printf '(ns p (:require [two.lib :as l] [vs.host :as h]))\n(println (str "TWO " (l/c 1) " " (:k l/table) " " (- (l/c 0) 0)))\n(when-not (System/getenv "TWO_INNER") (println (:out (h/proc-run ["env" "TWO_INNER=1" "%s" "run" "p.vs"] {:out :capture :err :inherit :in :null}))))\n' $VS > $d/p.vs
+          (cd $d && timeout 280 $VS run p.vs > a.out 2> a.err; echo $? > a.rc)
+          if [ "$(grep -c "^$(want $n)$" $d/a.out)" = 2 ] && [ "$(cat $d/a.rc)" = 0 ]; then echo "ok   self $n"; else bad=$((bad+1)); echo "BAD  self $n: [$(head -c 200 $d/a.out)] rc $(cat $d/a.rc)"; tail -3 $d/a.err | cut -c1-200; fi;;
+  esac
+  [ -f $d/b.err ] && echo "     said it waits: $(cat $d/a.err $d/b.err | grep -c 'another launch is compiling this program; waiting for it')"
+done
+echo "TWO-DONE $m $2-$3 bad=$bad"

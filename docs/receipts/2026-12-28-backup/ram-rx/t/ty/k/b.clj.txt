@@ -1,0 +1,4 @@
+(ns k.b (:require [k.a :as a]))
+(defn g [x] (a/f x))
+(defn h [x] (let [y (a/f x)] (if (string? y) [:s y] [:n (+ y 1)])))
+(defn i [x] (loop [n 0 s 0] (if (< n 3) (recur (inc n) (+ s (count (str (a/f x))))) s)))

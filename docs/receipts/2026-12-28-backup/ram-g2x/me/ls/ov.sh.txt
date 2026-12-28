@@ -1,0 +1,4 @@
+# the timing with everything written in /dev/shm: the real cache is only read
+W=/dev/shm/g2x/me/up; mkdir -p $W/u $W/w
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+bash /dev/shm/g2x/me/ls/go.sh

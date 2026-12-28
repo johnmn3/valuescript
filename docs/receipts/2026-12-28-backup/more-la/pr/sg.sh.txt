@@ -1,0 +1,8 @@
+# sg.sh <rounds> <stream dir>:<arg>...: whole against delta, in turn, same loader, one worker; fastest of each and the ratio
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; cd $A; export VS_MESH_CWASM_DIR=$A/pr/snap; n=$1; shift
+[ -s pr/input ] || yes 'vs speed probe: the same 1,000,000 bytes on every landing' | head -c ${BYTES:-4000000} > pr/input
+TZ=America/New_York date; uptime
+for x in "$@"; do p=${x%%:*}; a=${x#*:}; bw=; bd=; for i in $(seq $n); do for k in w d; do
+ [ $k = w ] && c="pr/sw-$p/p.wasm" || c="pr/core.wasm --delta pr/sd-$p/p.wasm"
+ s=$(date +%s%N); emb/vs-embed-native mesh $c --workers 1 -- $a > pr/sg.$k 2> pr/sg.$k.err; r=$?; t=$(( ($(date +%s%N)-s)/1000000 )); echo "$p $i $k rc $r $t ms | $(tail -1 pr/sg.$k | cut -c1-200)"
+ v=b$k; [ -z "${!v}" ] || [ $t -lt ${!v} ] && eval b$k=$t; done; done; echo "$p: whole $bw delta $bd ms ratio $(awk "BEGIN{printf \"%.3f\",$bd/$bw}")"; done; uptime; echo SG-DONE

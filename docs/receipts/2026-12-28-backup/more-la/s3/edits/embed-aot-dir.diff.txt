@@ -1,0 +1,12 @@
+280,281c280,284
+<   if (*VSEN_AOT_DIR) snprintf(aot_dir, sizeof aot_dir, "%s", VSEN_AOT_DIR);
+<   else {   /* <aot>/out/vs-embed-native -> <aot>: the outputs carry no checkout path, so they are cached by content */
+---
+>   /* <aot>/out/vs-embed-native -> <aot>, wherever the engine stands: a pack's embedder has the builder's directory compiled in,
+>    * and by that path it looked for the pack's own library (layer_open) in a folder no user has. The path compiled in is for
+>    * an executable that was put elsewhere (vs-aot.c aot_dir, the same) */
+>   {
+>     char at[4200];
+284a288,289
+>     snprintf(at, sizeof at, "%s/vsmod.h", aot_dir);
+>     if (*VSEN_AOT_DIR && access(at, R_OK) != 0) snprintf(aot_dir, sizeof aot_dir, "%s", VSEN_AOT_DIR);

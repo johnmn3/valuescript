@@ -1,0 +1,74 @@
+(ns abp
+  (:require [instaparse.cfg :as cfg]
+            [instaparse.gll :as gll]
+            [instaparse.reduction :as red]
+            [instaparse.combinators-source :refer [nt]]))
+(def abnf-grammar-common
+  "
+<rulelist> = <opt-whitespace> (rule | hide-tag-rule)+;
+rule = rulename-left <defined-as> alternation <opt-whitespace>;
+hide-tag-rule = hide-tag <defined-as> alternation <opt-whitespace>;
+rulename-left = rulename;
+rulename-right = rulename;
+<hide-tag> = <'<' opt-whitespace> rulename-left <opt-whitespace '>'>;
+defined-as = <opt-whitespace> ('=' | '=/') <opt-whitespace>;
+alternation = concatenation (<opt-whitespace '/' opt-whitespace> concatenation)*;
+concatenation = repetition (<whitespace> repetition)*;
+repetition = [repeat] <opt-whitespace> element;
+repeat = NUM | (NUM? '*' NUM?);
+<element> = rulename-right | group | hide | option | char-val | num-val
+          | look | neg | regexp;
+look = <'&' opt-whitespace> element;
+neg = <'!' opt-whitespace> element;
+<group> = <'(' opt-whitespace> alternation <opt-whitespace ')'>;
+option = <'[' opt-whitespace> alternation <opt-whitespace ']'>;
+hide = <'<' opt-whitespace> alternation <opt-whitespace '>'>;
+char-val = <'\\u0022'> #'[\\u0020-\\u0021\\u0023-\\u007E]'* <'\\u0022'> (* double-quoted strings *)
+         | <'\\u0027'> #'[\\u0020-\\u0026\u0028-\u007E]'* <'\\u0027'>;  (* single-quoted strings *)
+<num-val> = <'%'> (bin-val | dec-val | hex-val);
+bin-val = <'b'> bin-char
+          [ (<'.'> bin-char)+ | ('-' bin-char) ];
+bin-char = ('0' | '1')+;
+dec-val = <'d'> dec-char
+          [ (<'.'> dec-char)+ | ('-' dec-char) ];
+dec-char = DIGIT+;
+hex-val = <'x'> hex-char
+          [ (<'.'> hex-char)+ | ('-' hex-char) ];
+hex-char = HEXDIG+;
+NUM = DIGIT+;
+<DIGIT> = #'[0-9]';
+<HEXDIG> = #'[0-9a-fA-F]';
+
+
+(* extra entrypoint to be used by the abnf combinator *)
+<rules-or-parser> = rulelist | alternation;
+  ")
+
+(def abnf-grammar-clj-only
+  "
+<rulename> = #'[a-zA-Z][-a-zA-Z0-9]*(?x) #identifier';
+opt-whitespace = #'\\s*(?:;.*?(?:\\u000D?\\u000A\\s*|$))*(?x) # optional whitespace or comments';
+whitespace = #'\\s+(?:;.*?\\u000D?\\u000A\\s*)*(?x) # whitespace or comments';
+regexp = #\"#'[^'\\\\]*(?:\\\\.[^'\\\\]*)*'(?x) #Single-quoted regexp\"
+       | #\"#\\\"[^\\\"\\\\]*(?:\\\\.[^\\\"\\\\]*)*\\\"(?x) #Double-quoted regexp\"
+")
+
+
+(defn ms [f] (let [s (System/nanoTime) r (f)] [(/ (quot (- (System/nanoTime) s) 10000) 100.0) r]))
+(def full (str abnf-grammar-common abnf-grammar-clj-only))
+;; the first n characters of the grammar's text, cut after a whole rule
+(defn head [t n] (let [i (.lastIndexOf ^String t ";\n" (int n))] (subs t 0 (+ i 2))))
+(defn nodes [text]
+  (let [tr (gll/make-tramp cfg/cfg text) st (:stack tr) ng (:negative-listeners tr)]
+    (gll/push-full-listener tr [0 (nt :rules)] (gll/TopListener tr))
+    (loop [n 0]
+      (cond @(:success tr) [n (count @(:nodes tr)) (count @(:msg-cache tr))]
+            (pos? (count @st)) (do (gll/step st) (recur (inc n)))
+            (pos? (count @ng)) (let [[i ls] (first @ng)] ((peek ls)) (if (= (count ls) 1) (swap! ng dissoc i) (swap! ng update-in [i] pop)) (recur (inc n)))
+            :else [n :none]))))
+(println "text" (count full))
+(doseq [d [8 4 2 1]] (let [x (head full (quot (count full) d)) [t r] (ms #(gll/parse cfg/cfg :rules x false))] (println "parse 1 /" d "chars" (count x) "rules" (count r) "ms" t "steps nodes messages" (nodes x))))
+(let [[t g] (ms #(red/apply-standard-reductions :hiccup (cfg/ebnf full)))] (println "abnf-parser" t (count g)))
+(let [p (get cfg/cfg :rules) q (get cfg/cfg :cat) k [7 q] n 2000
+      rep (fn [f] (first (ms #(dotimes [_ n] (f)))))]
+  (println "us each: hash map" (/ (rep #(hash q)) 2.0) "hash [i map]" (/ (rep #(hash [7 q])) 2.0) "= same" (/ (rep #(= q q)) 2.0) "assoc" (/ (rep #(assoc {} k 1)) 2.0)))

@@ -1,0 +1,2 @@
+cd /dev/shm/g2x/ses; R=/tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs
+for x in "ng1 r" "ng2 cs"; do /dev/shm/g2x/lockrun.sh bash nd.sh $x in176; set -- $x; cmp $R/nf1/all $R/$1/all && echo "$1 ($2) = nf1, all files"; grep "d17[3-6].rec" $R/$1/all | cut -c1-8 | tr '\n' ' '; echo; done

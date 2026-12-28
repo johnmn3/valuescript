@@ -1,0 +1,11 @@
+# jd.sh <prog>...: compile pr/src/<prog>.vs in the session (default core), link it as a delta over the threaded core of 146 namespaces, run it on one thread under wasmtime
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; cd $A
+F="-W exceptions=y -W shared-memory=y -W threads=y -W max-wasm-stack=67108864"; ms() { echo $(( $(date +%s%N)/1000000 )); }
+WT="wasmtime run $F --allow-precompiled --preload env=fit/env.wasm --preload c=nb/o/imgc.cwasm"
+for p in "$@"; do D=pr/w-$p; rm -rf $D; mkdir -p $D; echo "== $p"
+ timeout 100 python3 mkst.py $D pr/src/$p.vs > $D/mk.o 2>&1; grep -E '^[0-9.]+ [XEV] ' $D/mk.o | cut -c1-200 | head -8; ls $D/m*.wasm | wc -l
+ s=$(ms); timeout 120 $WT --preload bl=pr/bl.wasm --dir $A/$D::/ --dir $A/pr::/vs1 nb/tc-b.wasm pairlink core.wasm program delta 22184 0 image p.rec > $D/ln.o 2> $D/ln.e < /dev/null; echo "link rc $? $(( $(ms)-s )) ms"; grep unresolved $D/ln.e | sort | uniq -c | head -5; tail -2 $D/ln.e | cut -c1-200
+ [ -s $D/p.wasm ] || continue; wasm-validate --enable-all $D/p.wasm && echo "VALID $(stat -c %s $D/p.wasm) B"; wasm-objdump -x -j Export $D/p.wasm | tail -4 | cut -c1-100
+ g=go; wasm-objdump -x -j Export $D/p.wasm | grep -q '"init"' || g=go0
+ s=$(ms); timeout 60 $WT --preload bt=pr/bt.wasm --preload p=$D/p.wasm pr/$g.wasm 2>&1 < /dev/null | cut -c1-300 | head -30; echo "run rc ${PIPESTATUS[0]} $(( $(ms)-s )) ms"
+done; echo JD-DONE

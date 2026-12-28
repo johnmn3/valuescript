@@ -1,0 +1,1 @@
+(ns x.t5 (:require [x.a :refer [f] :rename {f af}] [x.b :refer :all])) (println :require-rename (af) (f))

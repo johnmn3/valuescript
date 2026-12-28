@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la; bash pr/jd.sh one thr > pr/jd.log 2>&1; bash pr/mr.sh one thr > pr/mr.log 2>&1; bash ar/run.sh > ar/run.log 2>&1; echo Q1-DONE

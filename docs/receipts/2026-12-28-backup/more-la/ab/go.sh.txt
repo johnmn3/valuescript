@@ -1,0 +1,7 @@
+S=/home/user/k6logs/share; A=/tmp/claude-0/s/034846819771/scratchpad/la; cd $A
+python3 -I - <<'P'
+p='/tmp/claude-0/s/034846819771/scratchpad/la/ab/ses.sh'; s=open(p).read()
+if 'SESSION-ONLY' not in s: s=s.replace("ab/ses.err; [ -s ab/ses/p.rec ] || exit 1\nfi","ab/ses.err; [ -s ab/ses/p.rec ] || exit 1; exit 0 # SESSION-ONLY\nfi"); open(p,'w').write(s)
+P
+[ -s ab/ses/p.rec ] || PRIO=1 $S bash ab/ses.sh pr > ab/go.1 2>&1; cat ab/go.1; [ -s ab/ses/p.rec ] || exit 1
+PRIO=1 $S bash ab/ses.sh pr > ab/go.2 2>&1; cat ab/go.2

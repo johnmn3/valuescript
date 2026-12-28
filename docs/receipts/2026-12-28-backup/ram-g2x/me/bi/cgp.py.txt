@@ -1,0 +1,23 @@
+# callgrind file -> self[fn], calls[(caller,callee)]=[n, incl]; names compressed "(id) name"
+import re,collections
+def load(p):
+    N={}; O={}; self_=collections.Counter(); calls=collections.defaultdict(lambda:[0,0]); cur=None; ob=None; cob=None; nx=None; pend=0
+    def nm(d,s):
+        m=re.match(r'\((\d+)\)(?: (.*))?$',s)
+        if m.group(2): d[m.group(1)]=m.group(2)
+        return d.get(m.group(1),'?')
+    for l in open(p,errors='replace'):
+        l=l.rstrip('\n')
+        if not l: continue
+        c=l[0]
+        if l.startswith('ob='): ob=nm(O,l[3:]); continue
+        if l.startswith('fn='): cur=(ob,nm(N,l[3:])); cob=None; continue
+        if l.startswith('cob='): cob=nm(O,l[4:]); continue
+        if l.startswith('cfn='): nx=(cob or ob,nm(N,l[4:])); cob=None; continue
+        if l.startswith('calls='): pend=int(l[6:].split()[0]); continue
+        if c.isdigit() or c in '+-*':
+            if cur is None: continue
+            p2=l.split(); v=int(p2[-1]) if len(p2)>1 else 0
+            if pend: e=calls[(cur,nx)]; e[0]+=pend; e[1]+=v; pend=0
+            else: self_[cur]+=v
+    return self_,calls

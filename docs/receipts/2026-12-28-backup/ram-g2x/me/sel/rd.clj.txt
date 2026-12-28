@@ -1,0 +1,4 @@
+(doseq [f *command-line-args*]
+  (let [r (java.io.PushbackReader. (java.io.StringReader. (-> (slurp f) (.replaceAll "\\\\x([0-9a-f]{2})" "\\\\u00$1"))))]
+    (try (println f (count (take-while #(not= % ::e) (repeatedly #(binding [*default-data-reader-fn* (fn [_ v] v) *ns* (the-ns 'user)] (read {:eof ::e :read-cond :allow} r))))))
+         (catch Throwable e (println f "READ" (.getMessage e))))))

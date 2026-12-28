@@ -1,0 +1,9 @@
+import sys
+a=open(sys.argv[1],'rb').read(); b=open(sys.argv[2],'rb').read()
+i=0;n=0
+while i<4096 and n<int(sys.argv[3]):
+    if a[i]!=b[i]:
+        j=i
+        while j<4096 and a[j:j+12]!=b[j:j+12]: j+=1
+        s=max(0,i-48); print(hex(i),j-i); print(' ',a[s:j+16].hex(' ',4)[:300]); print(' ',b[s:j+16].hex(' ',4)[:300]); n+=1; i=j+12
+    else: i+=1

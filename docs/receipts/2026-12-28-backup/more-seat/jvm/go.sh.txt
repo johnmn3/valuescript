@@ -1,0 +1,5 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/seat; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+J=/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar
+rm -rf jvm/out/*; javac -nowarn -d jvm/gen/c jvm/gen/GenSeat.java && java -cp jvm/gen/c:$J sister.GenSeat t/c2.txt jvm/gen/SeatDispatch.java jvm/vs-src $1 && wc -l jvm/gen/SeatDispatch.java
+javac -nowarn -J-Xmx1500m -d jvm/out -cp $J $(find jvm/stub -name '*.java') repo/src/engine/sister-c/seat/SisterSeat.java jvm/gen/SeatDispatch.java jvm/T.java 2>&1 | grep -A3 error | head -${2:-40}
+timeout 60 java -cp jvm/out:$J T

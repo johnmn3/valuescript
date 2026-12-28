@@ -1,0 +1,28 @@
+# the five files with the marker dropped; what the mode reads otherwise is named as the language's own (vs.core/<name>), nothing else changed
+import re,sys
+B='/dev/shm/g2x/inst/rw/'
+OWN=['count','subs','byte','make-array','int-array','aget','aset','sort']
+tot={}
+for f in ['records','bytes','wasm','session','sha256']:
+    s=open(B+'lang/vs/toolchain/'+f+'.vs',encoding='utf-8').read()
+    # split code from strings and comments
+    out=[];i=0;n=0
+    tok=re.compile(r';[^\n]*|"(?:[^"\\]|\\.)*"|\\(?:[a-zA-Z]+|.)|[^\s()\[\]{}"\';`~@^,\\]+|.',re.S)
+    ns_done=False
+    for m in tok.finditer(s):
+        t=m.group(0)
+        if t in OWN:
+            n+=1; head=out and out[-1]=='('
+            assert head or t in('byte',) ,(f,t,''.join(out[-12:]))
+            t={'count':'vs.core/byte-count','subs':'vs.core/byte-subs','byte':'vs.core/byte','make-array':'object-array','sort':'vs.core/prog--sort--1'}.get(t,t)
+        out.append(t)
+    r=''.join(out)
+    a=r.count(' {:vs/lang true}'); assert a==1,(f,a)
+    r=r.replace(' {:vs/lang true}','',1)
+    if f=='records': assert r.count('(str/index-of s x from)')==1; r=r.replace('(let [i (str/index-of s x from)] (if (nil? i) -1 i))','(let [i (vs.core/byte-index-of s x from)] (if (nil? i) -1 i))')
+    if f=='bytes':
+        assert r.count('.indexOf')==2
+        r=r.replace('(.indexOf (vs.core/byte-subs s (inc p) (dec e)) "\\\\")','(or (vs.core/byte-index-of (vs.core/byte-subs s (inc p) (dec e)) "\\\\" 0) -1)').replace('(.indexOf (vs.core/byte-subs s q (dec e)) "\\\\")','(or (vs.core/byte-index-of (vs.core/byte-subs s q (dec e)) "\\\\" 0) -1)')
+        assert r.count('.indexOf')==0
+    open(B+'user/vs/toolchain/'+f+'.vs','w',encoding='utf-8').write(r); tot[f]=n
+print(tot)

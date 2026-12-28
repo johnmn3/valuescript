@@ -1,0 +1,2 @@
+# w.sh <pattern>: up to 115 s, or until the chain log has it
+L=/tmp/claude-0/s/034846819771/scratchpad/seat/calls/run4.log; for i in $(seq 1 115); do grep -qE "$1" $L && break; sleep 1; done; [ -n "$2" ] && { tail -${2} $L | cut -c1-300; ls /home/user/k6logs/shareq | head -4; df -m / | tail -1; }; true

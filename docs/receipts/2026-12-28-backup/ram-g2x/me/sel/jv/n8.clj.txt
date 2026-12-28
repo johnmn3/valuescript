@@ -1,0 +1,21 @@
+(def R "/dev/shm/rc-ty/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs") (def O "/dev/shm/g2x/me/n3/")
+(defn sh [& a] (let [p (.start (ProcessBuilder. ^java.util.List (vec a))) o (slurp (.getInputStream p))] (.waitFor p) o))
+(def files (mapv (fn [l] (subs l (inc (.indexOf ^String l " ")))) (str/split-lines (r/read-bytes (str R "/harvest.loaded")))))
+(def nf* (count files)) (def base (slurp (str O "ses/base"))) (def texts (mapv (fn [k] (r/read-bytes (str O "ses/t" k))) (range nf*)))
+(defn writer [out] (let [w (r/part-writer (str R "/src") (str O "ses") (str O out "/records") "2310a2aca52b88aa" nil)] (r/pass-part! w 22 (str "D 22 0 0 1 0 " base " 0\n")) w))
+(defn wr [w k] (let [rq (* 10 (+ 4 (* 2 k))) f (nth files k)] (r/write-part! w (+ rq 2) (nth texts k) [rq f f] [])))
+(defn trees [x y] (count (remove str/blank? (str/split-lines (sh "diff" "-rq" (str O x "/records") (str O y "/records"))))))
+;; killed in the write of file 66 (it shares a closure with 68): some of its records stand without stamps; the next launch
+;; writes 66 again and all after it, the files before it installed
+(sh "rm" "-rf" (str O "c") (str O "b")) (r/mkdirs! (str O "c/records")) (r/mkdirs! (str O "b/records"))
+(let [w (writer "b")] (with-out-str (doseq [k (range nf*)] (wr w k)))) (println "by parts: differences" (trees "h" "b"))
+(let [w (writer "c")] (with-out-str (doseq [k (range 67)] (wr w k))))
+(sh "bash" "-c" (str "cd " O "c/records && n=0; for d in $(grep -rlE '^source " (str/replace (nth files 66) #"[$.]" ".") "$' --include=record . | sort); do n=$((n+1)); [ $((n%2)) = 0 ] && rm -rf \"$(dirname $d)\"; [ $((n%3)) = 0 ] && rm -rf \"$(dirname $d)/built\"; done"))
+(println "killed: files" (str/trim (sh "bash" "-c" (str "find " O "c/records -type f | wc -l"))))
+(let [w (writer "c") rcs (atom [])]
+  (doseq [k (range 66)] (r/pass-part! w (+ 2 (* 10 (+ 4 (* 2 k)))) (nth texts k)))
+  (let [rep (with-out-str (doseq [k (range 66 nf*)] (swap! rcs conj (wr w k))))]
+    (println "went on: rcs" (frequencies @rcs) "refused or lost" (count (filter #(re-find #"^RECORDS-(LOST|REFUSED|UNPLACED|SKIPPED)" %) (str/split-lines rep)))))
+  (println "before the last stamps: differences" (trees "h" "c"))
+  (with-out-str (r/stamps (str R "/src") (str O "c/records"))) (println "after them:" (trees "h" "c")))
+(at "went on")

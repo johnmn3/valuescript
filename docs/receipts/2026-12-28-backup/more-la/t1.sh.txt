@@ -1,0 +1,6 @@
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; O=$PWD/src/engine/aot/out
+S=$(command -v strace && true); [ -n "$S" ] && S="strace -f -e trace=openat -o /tmp/claude-0/s/034846819771/scratchpad/la/st.txt"
+SO=/root/.cache/vs/aot/1d4241d392d49d341ce87a70b47ad8662ecf7c58ab3e8da3b85e58e46f4226b4/linux-x86_64.174fde3f/module.so
+W=$A/w-sp-probe; ls $W | head -3
+$S $O/vs-load --dir $W::/ --dir $K::/vs1 $SO pairlink valuescript.wasm program p.rec; echo rc $?
+

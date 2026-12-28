@@ -1,0 +1,39 @@
+import sys
+b=open(sys.argv[1],'rb').read();i=8
+def u(i):
+    r=s=0
+    while 1:
+        c=b[i];i+=1;r|=(c&127)<<s;s+=7
+        if c<128:return r,i
+nimp=0;names={};sz=[];secs=[]
+while i<len(b):
+    t=b[i];n,j=u(i+1);e=j+n;secs.append((t,n))
+    if t==2:
+        c,k=u(j)
+        for _ in range(c):
+            for _ in range(2):
+                l,k=u(k);k+=l
+            d=b[k];k+=1
+            if d==0:_,k=u(k);nimp+=1
+            elif d==3:k+=2
+            elif d in(1,2):
+                if d==1:k+=1
+                f=b[k];k+=1;_,k=u(k)
+                if f&1:_,k=u(k)
+    if t==10:
+        c,k=u(j)
+        for x in range(c):
+            l,k=u(k);sz.append((l,x));k+=l
+    if t==0:
+        l,k=u(j);nm=b[k:k+l].decode();k+=l
+        if nm=='name':
+            while k<e:
+                st=b[k];l,k=u(k+1);q=k
+                if st==1:
+                    c,q=u(q)
+                    for _ in range(c):
+                        a,q=u(q);l2,q=u(q);names[a]=b[q:q+l2].decode();q+=l2
+                k+=l
+    i=e
+print('code',sum(s for s,_ in sz),'funcs',len(sz),'names',len(names),secs)
+for s,x in sorted(sz,reverse=True)[:30]:print(s,x+nimp,names.get(x+nimp))

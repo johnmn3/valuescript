@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; for f in seat_values seat_route; do echo "### $f $(TZ=America/New_York date +%T)"; bash $S/auto.sh /home/user/valuescript/test/hosts/sister/$f.vs 2>&1; done

@@ -1,0 +1,78 @@
+factory-v1 cca39a6750289144 d98328b45694e0993d97a70c7aa4fce2b4c32f0a8788b241870b251200dc6bc6 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 23
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+K ..
+F clojure.lang.Var
+M pushThreadBindings
+K ..
+F clojure.lang.Var
+M popThreadBindings
+P clojure.lang.IDeref
+F clojure.lang.IDeref
+M ppflush
+F java.io.StringWriter
+M toString
+S IllegalArgumentException .
+M write
+S UnsupportedOperationException .
+M write
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 38
+-
+-
+set-pprint-dispatch
+*current-level*
+*print-lines*
+parse-lb-options
+orig-pr
+*print-circle*
+pprint
+print-length-loop
+pprint-logical-block
+*print-pprint-dispatch*
+make-pretty-writer
+with-pprint-dispatch
+*print-miser-width*
+*current-length*
+pr-with-base
+*print-pretty*
+*print-shared*
+write-option-table
+write
+*print-base*
+write-out
+*print-suppress-namespaces*
+table-ize
+*print-radix*
+pprint-newline
+*print-right-margin*
+pll-mod-body
+pretty-writer?
+pprint-tab
+pprint-indent
+pp
+with-pretty-writer
+check-enumerated-arg
+level-exceeded
+format-simple-number
+binding-map
+= end 0

@@ -1,0 +1,45 @@
+import re,sys
+D='/home/user/valuescript/src/vs/kernel/wasm/'
+b=open(D+'valuescript.wasm','rb').read()
+def u(i):
+    r=s=0
+    while 1:
+        c=b[i]; i+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,i
+i=8; nimp=0; bodies=[]
+while i<len(b):
+    t=b[i]; n,j=u(i+1); e=j+n
+    if t==2:
+        k,j=u(j)
+        for _ in range(k):
+            l,j=u(j); j+=l; l,j=u(j); j+=l; kind=b[j]; j+=1
+            if kind==0: _,j=u(j); nimp+=1
+            elif kind==1:
+                j+=1; f=b[j]; j+=1; _,j=u(j)
+                if f&1: _,j=u(j)
+            elif kind==2:
+                f=b[j]; j+=1; _,j=u(j)
+                if f&1: _,j=u(j)
+            elif kind==3: j+=2
+            elif kind==4: j+=1; _,j=u(j)
+    if t==10:
+        k,j=u(j)
+        for _ in range(k):
+            l,j=u(j); bodies.append((j,j+l)); j+=l
+    i=e
+nm={}
+for l in open(D+'valuescript.names',errors='replace'):
+    a=l.rstrip('\n').split('\t')
+    if len(a)>1 and a[0].isdigit(): nm.setdefault(int(a[0]),a[1])
+P=re.compile(rb'\x2d.\x18\x41\x01\x46',re.S); M=bytes.fromhex('4185a8e1a205')
+print('imports',nimp,'bodies',len(bodies),'named',len(nm))
+w=wo=0; exw=[];exo=[]
+for q,(a,z) in enumerate(bodies):
+    c=b[a:z]; h=len(P.findall(c)); m=c.count(M)
+    if h:
+        n=nm.get(q+nimp,'?%d'%(q+nimp))
+        if m>=h: w+=1; exw.append((n,h,m))
+        else: wo+=1; exo.append((n,h,m))
+        if n.endswith(('/vs-analyze-literal','/vs-analyze-root','symq','/vs-analyze-symbol','/tuple-elt-kind')): print('HIT',n,'byte-1 tests',h,'mark constants',m)
+print('functions with a byte-1 test and the mark',w,exw[:12]); print('without the mark',wo,exo[:25])
+an=[x for x in exo if x[0].startswith('vs.analyzer')]; print('of them in vs.analyzer',len(an)); an=[x for x in exw if x[0].startswith('vs.analyzer')]; print('with, in vs.analyzer',len(an))

@@ -1,0 +1,69 @@
+import collections
+f='/tmp/claude-0/s/034846819771/scratchpad/bench/runs/inst-a6/kept/eve.vsrb.deps'
+defs=[];clo={};at=collections.defaultdict(list);IN=collections.defaultdict(list);d=None
+def close():
+    global d
+    if d: at[d['n']].append(len(defs)); defs.append(d); d=None
+for l in open(f,encoding='latin1').read().split('\n'):
+    if not l: continue
+    p=l.split('\t'); k=l[0]
+    if k=='N': close(); d=dict(n=p[4],fl=p[1],dep=[],code=[],cls=[],inl=[])
+    elif k=='D': d['dep'].append(l[2:])
+    elif k=='I': d['inl'].append(l[2:])
+    elif k=='L': d['code']=l[2:].split('\t')
+    elif k=='C': d['cls']=l[2:].split('\t')
+    elif k=='R': [IN[x].append(d['n']) for x in l[2:].split('\t')]
+    elif k=='K':
+        q=l[2:].split('\t'); close()
+        if q[0] not in at: clo.setdefault(q[0],q[1:])
+close()
+print('defs',len(defs),'at',len(at),'in',len(IN),'clo',len(clo),'names edges',sum(len(d['dep'])+len(d['code']) for d in defs),'dep',sum(len(d['dep']) for d in defs),'clo edges',sum(map(len,clo.values())))
+st=[d for d in defs if 'r' in d['fl'] and '/__form' in d['n']]; print('statements',len(st),'edges',sum(len(d['dep'])+len(d['code']) for d in st))
+CH=["swap!","reset!","swap-vals!","reset-vals!","vswap!","vreset!","compare-and-set!","derive","underive","alter-var-root","alter-meta!","reset-meta!","add-method","remove-method","prefer-method","extend","intern"]
+ch=set(a+n for n in CH for a in('','cohost.core/','vs.core/','clojure.core/'))
+def stands(n):
+    o=[]
+    for m in [n,'\x01va'+n,'va'+n]+([n[1:]] if n[:1]=='\x01' else []):
+        for x in ([m] if m in at else IN.get(m,[])):
+            if x not in o:o.append(x)
+    return o
+chd=[d for d in defs if any(x in ch for x in d['dep']+d['code'])]; print('changer defs',len(chd))
+rev=collections.defaultdict(set)
+for d in defs:
+    for x in d['dep']+d['code']:
+        for y in ([x] if x in clo else stands(x)): rev[y].add(d['n'])
+for c,ns in clo.items():
+    for x in ns:
+        for y in ([x] if x in clo else stands(x)): rev[y].add(c)
+S=set(d['n'] for d in st)
+def above(n):
+    w=[n];s=set()
+    while w:
+        x=w.pop()
+        if x in s: continue
+        s.add(x); w+=rev.get(x,())
+    return s
+H=collections.defaultdict(set);tot=0;nz=0
+for d in chd:
+    a=above(d['n']); tot+=len(a); ss=a&S
+    if ss:
+        nz+=1
+        for x in d['dep']+d['code']:
+            for y in stands(x):
+                if all('h' in defs[i]['fl'] for i in at[y]) and not y.startswith('vs.interop/'): H[y]|=ss
+print('above sizes sum',tot,'with statements',nz,'holders',len(H),'pairs',sum(map(len,H.values())))
+r=above('vs.interop/register-class!'); print('registrar above',len(r),len(r&S))
+fw=0
+def fwd(n):
+    w=[n];s=set()
+    while w:
+        x=w.pop()
+        if x in s: continue
+        s.add(x)
+        if x in clo: w+=[y for z in clo[x] for y in ([z] if z in clo else stands(z))]
+        else: w+=[y for i in at.get(x,[]) for z in defs[i]['dep']+defs[i]['code'] for y in ([z] if z in clo else stands(z))]
+    return s
+u=set()
+for s in S: z=fwd(s); fw+=len(z); u|=z
+print('forward sum',fw,'union',len(u)); print('unique names',len(set(x for d in defs for x in d['dep']+d['code'])|set(x for v in clo.values() for x in v)))
+print('longest', [(k,len(H[k])) for k in sorted(H,key=lambda k:-len(H[k]))[:6]])

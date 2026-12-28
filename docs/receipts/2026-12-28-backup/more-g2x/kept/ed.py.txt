@@ -1,0 +1,41 @@
+B='/tmp/claude-0/s/034846819771/scratchpad/g2x/kept/'
+s=open(B+'a/src/vs/toolchain/records.vs',encoding='latin-1',newline='').read()
+def one(a,b):
+    global s
+    a=a.encode('utf-8').decode('latin-1'); b=b.encode('utf-8').decode('latin-1')
+    assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+one('''those of a form of the
+   file as it is now (texts) that the session did not compile — it held the form's definition as installed, and answered a
+   C row for that one name. have: every record's name -> [source span order of]. MEASURED before (2026-12-27): the deletion
+   pass took the other units of such a form and its late bodies, a defmulti's dispatch function among them. A function's
+   rest arm, whose record names no form, stands with the function. MEASURED before (2026-12-27, a function of two arities,
+   another of its file edited): the arm's record went, and the launch ended in `Wrong number of args (2) passed to a fn`"
+  [src us have spans texts zrows]
+''','''those of a form of the
+   file as it is now (texts) that the session did not compile. have: every record's name -> [source span order of]. Where it
+   held the form's definition as installed it answered a C row for that one name (held: those records' names) and ran the
+   form's statement again, which has a Z row: the form's other records stand but for the statement's own
+   (`<ns>/__form<n>`), unless a definition of the form was compiled. MEASURED before (2026-12-27): the deletion pass took
+   the other units of such a form and its late bodies, a defmulti's dispatch function among them, and, the Z row read as a
+   compile, the private function ring.util.response/file-response captures and a function's rest arm: another function of
+   its file edited, the launch ended in `Wrong number of args (2) passed to a fn`"
+  [src us have spans texts zrows held]
+''')
+one('''  (let [made (into (set (keep (fn [z] (form-holding spans (nth z 2) (nth z 3))) zrows))
+                   (keep (fn [u] (let [m @u] (when (and (not (:held m)) (some? (:s m))) (form-holding spans (:s m) (:e m))))) us))
+        still (set (keep-indexed (fn [j t] (when-not (contains? made j) (cat* "sha256:" (sha t)))) texts))
+        kept (set (keep (fn [[nm [s span _ of]]] (when (and (= s src) (contains? still (or span of "-"))) nm)) have))]
+    (into kept (filter (fn [n] (contains? have n)) (map va-name kept)))))
+''','''  (let [compiled (set (keep (fn [u] (let [m @u] (when (and (not (:held m)) (some? (:s m)) (< (:s m) (:e m))) (form-holding spans (:s m) (:e m))))) us))
+        made (into compiled (keep (fn [z] (form-holding spans (nth z 2) (nth z 3))) zrows))
+        digests (fn [without] (set (keep-indexed (fn [j t] (when-not (contains? without j) (cat* "sha256:" (sha t)))) texts)))
+        still (digests made)
+        ran (into #{} (comp (keep (fn [n] (let [[_ span _ of] (get have n)] (or span of)))) (filter (digests compiled))) held)
+        stands? (fn [nm d] (or (contains? still d) (and (contains? ran d) (< (find-bytes nm "/__form" 0) 0))))]
+    (into (set held) (keep (fn [[nm [s span _ of]]] (when (and (= s src) (stands? nm (or span of "-"))) nm))) have)))
+''')
+one('''kept (kept-records src us home-of spans texts zs)
+''','''kept (kept-records src us home-of spans texts zs
+                                       (keep (fn [u] (let [m @u] (when (:held m) (if (contains? home-of (:name m)) (:name m) (held-record root (:name m) t))))) us))
+''')
+open(B+'b/src/vs/toolchain/records.vs','w',encoding='latin-1',newline='').write(s)

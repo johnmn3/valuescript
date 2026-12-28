@@ -1,0 +1,205 @@
+factory-v1 cca39a6750289144 64361aabbc8b7553bd89feb5fed0c1454c4279cfcfbe17a6544c61c1e7882d1e af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 144
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+M replace
+S Object -
+Q java.lang.Object
+S IllegalArgumentException .
+Q clojure.lang.Seqable
+Q clojure.lang.IObj
+F clojure.lang.Util
+F clojure.lang.Util
+F clojure.lang.Compiler
+M assoc
+M getKey
+M getValue
+P clojure.lang.IPersistentVector
+F clojure.lang.IPersistentVector
+M assoc
+M nth
+M nth
+M assoc
+M getKey
+M getValue
+S IllegalArgumentException .
+Q clojure.lang.IRecord
+Q clojure.lang.IHashEq
+F clojure.lang.APersistentMap
+F clojure.lang.APersistentMap
+F clojure.lang.APersistentMap
+Q clojure.lang.IObj
+Q clojure.lang.ILookup
+Q clojure.lang.IKeywordLookup
+M valAt
+K class
+F clojure.lang.ILookupThunk
+B get
+K class
+K ..
+M symbol
+Q clojure.lang.IPersistentMap
+S UnsupportedOperationException .
+K class
+K class
+K ..
+M symbol
+K ..
+M valAt
+M valAt
+F clojure.lang.MapEntry
+F clojure.lang.MapEntry
+F clojure.lang.RecordIterator
+S RT iter
+Q java.util.Map
+Q java.io.Serializable
+M count
+M count
+M valAt
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+F clojure.lang.ArityException
+S AssertionError .
+S AssertionError .
+F clojure.lang.Compiler$CompilerException
+M deref
+F clojure.lang.Compiler
+M deref
+F clojure.lang.Compiler
+S AssertionError .
+Q java.util.Map
+P clojure.lang.MapEquivalence
+F clojure.lang.MapEquivalence
+P clojure.lang.IRecord
+F clojure.lang.IRecord
+Q clojure.lang.IType
+M map
+M map
+F clojure.lang.MethodImplCache$Entry
+F clojure.lang.MethodImplCache
+M sym
+M protocol
+M methodk
+M table
+F clojure.lang.MethodImplCache$Entry
+S Object -
+F clojure.lang.MethodImplCache
+M sym
+M protocol
+M methodk
+F clojure.lang.MethodImplCache
+M sym
+M protocol
+M methodk
+M getSuperclass
+M isAssignableFrom
+P (
+K class
+K supers
+S Object -
+S Object -
+M isAssignableFrom
+M __methodImplCache
+M isInstance
+M protocol
+M methodk
+S IllegalArgumentException .
+M methodk
+M protocol
+M getName
+K class
+M __methodImplCache
+K class
+Q clojure.lang.AFunction
+K ..
+M __methodImplCache
+M fnFor
+F clojure.lang.Util
+M sym
+M __methodImplCache
+M fnFor
+F clojure.lang.Util
+M __methodImplCache
+F clojure.lang.MethodImplCache
+M sym
+M bindRoot
+M sym
+M sym
+M sym
+P clojure.lang.Symbol
+F clojure.lang.Symbol
+M indexOf
+M getName
+M getName
+S IllegalArgumentException .
+S IllegalArgumentException .
+Q my.ns.Protocol
+S IllegalArgumentException .
+S IllegalArgumentException .
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 3
+__
+nil
+gf__
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 41
+-
+-
+emit-defrecord
+extend
+namespace-munge
+find-protocol-method
+extends?
+assert-same-protocol
+protocol?
+parse-opts
+super-chain
+imap-cons
+emit-extend-type
+record?
+build-positional-factory
+-reset-methods
+expand-method-impl-cache
+deftype
+extend-protocol
+parse-impls
+emit-protocol
+find-protocol-impl
+emit-extend-protocol
+emit-hinted-impl
+emit-method-builder
+emit-deftype*
+pref
+munge
+implements?
+parse-opts+specs
+hash-combine
+defrecord
+extend-type
+satisfies?
+-cache-protocol-fn
+defprotocol
+reify
+extenders
+emit-impl
+validate-fields
+definterface
+= end 0

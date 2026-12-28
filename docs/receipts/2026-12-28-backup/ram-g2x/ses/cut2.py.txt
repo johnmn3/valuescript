@@ -1,0 +1,6 @@
+d=open('/dev/shm/rx/rep/in','rb').read(); i=0; o=[]
+while i<len(d):
+    j=d.index(b'\n',i); op,r,k=d[i:j].split(); r=int(r);k=int(k)
+    if r<=12 or r in(133,134) or 141<=r<=174: o.append(d[i:j+1+k])
+    i=j+1+k
+open('inI','wb').write(b''.join(o)+b'emit 313 0\ndump 314 0\n'); print(len(o))

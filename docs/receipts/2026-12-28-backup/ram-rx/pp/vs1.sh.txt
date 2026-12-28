@@ -1,0 +1,2 @@
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; W=/dev/shm/rx/pp/after; H=/dev/shm/rx/pp/home-after; cd $W
+for r in rows/inst rows/inst rows/inst rows/um rows/um rows/um; do s=$(date +%s%N); env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout 400 $B/after/bin/vs run w.vs $r 1 2>&1 | cut -c1-300; echo "$r whole $(( ($(date +%s%N)-s)/1000000 )) ms"; done

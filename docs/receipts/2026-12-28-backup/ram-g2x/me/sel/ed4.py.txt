@@ -1,0 +1,94 @@
+p="src/vs/toolchain/session.vs"; s=open(p,encoding="utf-8").read()
+i=s.index("(defn- ascii-lstrip"); 
+new='''(defn part-requests
+  "a harvest's requests a file at a time (vs.main.run), so that each file's records are written while the session compiles the
+   next: steps as run-requests' -> [{:text the requests :reqs [[op id] …] :part the id of the `part` that ends them :file
+   [request logical base], nil of the first, which only installs :insts [the requests that install in it]} …]. After a file's
+   `load` an `emit` frames what is still pending of it, and `part` hands out what was made since the part before (boot.vs
+   $ses_part). The last has no `part`: it ends the session"
+  [steps]
+  (let [file? (fn [s] (= :file (first s)))
+        close (fn [c rid file] (-> c (update :text conj (request "emit" rid "") (request "part" (inc rid) ""))
+                                   (update :reqs conj ["emit" rid] ["part" (inc rid)]) (assoc :part (inc rid) :file file)))
+        none {:text [] :reqs [] :insts []}
+        add (fn [c op rid base] (-> c (update :text conj (request op rid base)) (update :reqs conj [op rid])))
+        done (fn [out] (mapv (fn [c] (update c :text b/join-bytes)) out))]
+    (loop [ss steps rid 1 c none out []]
+      (cond
+        (empty? ss) (done (conj out (add c "quit" rid "")))
+        ;; what comes before the first file is a part of its own, which no file made
+        (and (empty? out) (file? (first ss))) (recur ss (+ rid 2) none (conj out (close c rid nil)))
+        :else
+        (let [[op base ns logical] (first ss)]
+          (if (= op :file)
+            (recur (rest ss) (+ rid 4) none (conj out (close (-> c (add "eval" rid ns) (add "load" (inc rid) base)) (+ rid 2) [(inc rid) logical base])))
+            (recur (rest ss) (inc rid) (cond-> (add c (name op) rid base) (and (= op :inst) (seq out)) (update :insts conj rid)) out)))))))
+
+'''
+s=s[:i]+new+s[i:]
+open(p,"w",encoding="utf-8").write(s)
+
+p="src/vs/main/open_session.vs"; s=open(p,encoding="utf-8").read()
+a=''';; Its stdout is a file and no pipe: a session's rows are not read while the front works, and a full pipe would stop it.
+'''
+assert a in s
+s=s.replace(a,''';;   :ended? [handle ms]    has the child ended, waiting up to ms for it (true once it has, however often it is asked)
+;;   :there? [path]         is there a file with something in it
+;; Its stdout is a file and no pipe: a session's rows are not read while the front works, and a full pipe would stop it.
+;;
+;; `through!` takes a session through its requests a part at a time (vs.toolchain.session part-requests): the front does its
+;; own work on a part while the session is at the next. Both must go on: so the session has the requests of the parts after
+;; the one it is at, but never more than its stdin holds unread, or the front would stand still in the write.
+''')
+s+='''
+(defn- room "the bytes of requests that may lie unread in a session's stdin: a pipe holds 65,536" [] 60000)
+
+(defn- end-of
+  "in the rows t, from at on: the place past the row that ends part id, or nil while it is not written whole"
+  [t id at]
+  (let [d (str "D " id " ")
+        i (if (= d (.slice t at (min (.-length t) (+ at (.-length d))))) at (let [j (.indexOf t (str "\\n" d) at)] (if (< j 0) j (inc j))))
+        e (if (< i 0) -1 (.indexOf t "\\n" i))]
+    (when (>= e 0) (inc e))))
+
+(defn through!
+  "the session s taken through parts ([{:text :part …} …], part-requests), the last of which has no :part and ends it: as
+   soon as the session has handed a part out, (took part rows) does the caller's work on it, and answers nil to go on or
+   what to stop with. file-of: a part's id -> the file the session writes last before it answers it. -> {:stop what took
+   answered} or {:exit :signal :err :missing the part it ended before answering, nil after the last}; nil, with took not
+   called, when what s was given before is not the beginning of the first part, or it answered nothing"
+  [{:keys [io h out err sent] :as s} parts file-of took]
+  (if-not (str/starts-with? (:text (first parts)) sent)
+    (drop! s)
+    (let [len (fn [p] (.-length (:text p)))
+          give (fn [p from] (try ((:write! io) h (.slice (:text p) from (len p))) true (catch :default _ false)))
+          clean (fn [r] ((:gone! io) out) ((:gone! io) err) r)
+          rows (fn [] (or ((:text io) out) ""))]
+      ;; todo: parts it was not given; at: the parts it was given and has not answered, held: their bytes; read: the rows' end
+      (loop [todo (seq parts) at [] held 0 read 0 alive? true]
+        (let [p (first todo) from (if (and p (= p (first parts))) (.-length sent) 0)]
+          (cond
+            ;; what it is given first is what it was begun with, and what lies unread is bounded after that
+            (and p alive? (or (empty? at) (<= (+ held (len p)) (room))))
+            (let [ok (give p from)] (recur (next todo) (conj at p) (+ held (len p)) read ok))
+            (and (seq at) (:part (first at)))
+            (let [q (first at)
+                  z (loop []
+                      (let [over? ((:ended? io) h (if ((:there? io) (file-of (:part q))) 1 20))
+                            t (when (or over? ((:there? io) (file-of (:part q)))) (rows))
+                            e (when t (end-of t (:part q) read))]
+                        (cond e [e (.slice t read e)] over? nil :else (recur))))]
+              (if (nil? z)
+                (let [end (try ((:end! io) h) (catch :default _ nil))]
+                  (if (and (= read 0) (not (answered? (rows))))
+                    (drop! s)
+                    (clean (assoc end :missing (:part q) :rest (.slice (rows) read (.-length (rows))) :err (or ((:text io) err) "")))))
+                (let [stop (took q (second z))]
+                  (if (some? stop)
+                    (do (drop! s) {:stop stop})
+                    (recur todo (vec (rest at)) (- held (len q)) (first z) alive?)))))
+            :else
+            (let [end (try ((:end! io) h) (catch :default _ nil))]
+              (clean (assoc end :missing nil :rest (.slice (rows) read (.-length (rows))) :err (or ((:text io) err) ""))))))))))
+'''
+open(p,"w",encoding="utf-8").write(s)

@@ -1,0 +1,3 @@
+# compiles every seat patch the way the builder does (all together), into scan/p
+S=/tmp/claude-0/s/034846819771/scratchpad/seat/scan; . $S/cp2; R=/home/user/valuescript/src/engine/sister-c; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; rm -rf $S/p; mkdir -p $S/p
+nice javac -nowarn -d $S/p -cp "${CP#$S/out:}" $(find $R/patches/classlib $R/patches/core -name '*.java') 2>&1 | grep -A3 'error' | head -${1:-50}

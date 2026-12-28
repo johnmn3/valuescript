@@ -1,0 +1,29 @@
+# poll.py <out> -- cmd… : runs cmd, samples /proc every 100 ms for its descendants; no tracing. prints start end dur cpu args
+import os,sys,time,subprocess
+out=sys.argv[1]; cmd=sys.argv[3:]; tk=os.sysconf('SC_CLK_TCK'); boot=time.time()-float(open('/proc/uptime').read().split()[0])
+o=open(out+'/out','w'); e=open(out+'/err','w'); t0=time.time(); p=subprocess.Popen(cmd,stdin=subprocess.DEVNULL,stdout=o,stderr=e)
+seen={}; mine={p.pid}
+def scan():
+    now=time.time(); pp={}
+    for d in os.listdir('/proc'):
+        if d.isdigit():
+            try:
+                s=open('/proc/%s/stat'%d).read(); r=s[s.rindex(')')+2:].split(); pp[int(d)]=(int(r[1]),(int(r[11])+int(r[12]))/tk,int(r[19])/tk+boot)
+            except Exception: pass
+    ch=1
+    while ch:
+        ch=0
+        for q,(par,_,_) in pp.items():
+            if q not in mine and par in mine: mine.add(q); ch=1
+    for q in mine:
+        if q in pp:
+            try: a=open('/proc/%d/cmdline'%q).read().replace('\0',' ')
+            except Exception: a=''
+            if not a: continue
+            k=(q,a[:400]); x=seen.setdefault(k,[now,now,0]); x[1]=now; x[2]=pp[q][1]
+while p.poll() is None: scan(); time.sleep(0.1)
+import re
+open(out+'/st','a').write('\n'.join('-I/root/.cache/vs/aot/%s/c'%k for k in set(re.findall(r'/root/\.cache/vs/aot/([0-9a-f]{64})/c',' '.join(a for _,a in seen))))+'\n')
+print('rc',p.returncode,'s %.1f'%(time.time()-t0))
+for (q,a),(s,f,c) in sorted(seen.items(),key=lambda z:z[1][0]):
+    if f-s>0.4: print('%7.1f %7.1f %6.1f cpu %6.1f %s'%(s-t0,f-t0,f-s,c,a[:95]))

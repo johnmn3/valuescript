@@ -1,0 +1,59 @@
+# mkb.py <boot module.wasm> <out.wasm>: the boot module over the installed builder (its imports `c.f<i>`, c.memory, c.t0); once, core2.wasm:
+# the builder whose `_start` is `_initialize` and returns where it called the boot main
+import sys,json,re,subprocess,os
+from w import *
+B=open('/tmp/claude-0/s/034846819771/scratchpad/la/p5/K/valuescript.wasm','rb').read(); SL=secs(B); S={s[0]:s for s in SL}
+bi=[i for i in imports(B,S[2]) if i[0]==0]; bn=len(bi)
+n,p=u(B,S[3][1]); ft=[i[3] for i in bi]
+for _ in range(n): t,p=u(B,p); ft.append(t)
+n,p=u(B,S[1][1]); ty=[]
+for _ in range(n):
+    a=p; k,p=u(B,p+1); p+=k; k,p=u(B,p); p+=k; ty.append(B[a:p])
+N=open(sys.argv[1],'rb').read(); T={s[0]:s for s in secs(N)}
+im=imports(N,T[2]); n,p=u(N,T[1][1]); nty=[]
+for _ in range(n):
+    a=p; k,p=u(N,p+1); p+=k; k,p=u(N,p); p+=k; nty.append(N[a:p])
+M=json.load(open('byname.json')); names=[(i[1]+'.'+i[2],i[3]) for i in im if i[0]==0]
+out=[];x=0;miss=[]
+for k,mm,ff,t in im:
+    if k==2: continue
+    key=mm+'.'+ff
+    if mm.startswith('wasi'): out.append((mm,ff,t)); continue
+    g=M.get(key)
+    if g is None or ty[ft[g]]!=nty[t]:
+        miss.append((key,g)); g=next((i for i,z in enumerate(ft) if ty[z]==nty[t]),None)
+        assert g is not None,key
+    out.append(('c','f%d'%g,t))
+print('imports by type only (uncalled):',miss)
+s=lambda z: ul(len(z))+z.encode()
+imp=ul(len(out)+2)+s('c')+s('memory')+b'\x02\x03\x01'+ul(32768)
+tag=N[T[13][1]:T[13][2]]; assert tag[0]==1
+imp+=s('c')+s('t0')+b'\x04'+tag[1:]
+for a,b,t in out: imp+=s(a)+s(b)+b'\0'+ul(t)
+o=N[:8]; st=None
+for i,a,e in secs(N):
+    pay=N[a:e]
+    if i==2: pay=imp
+    if i==13 or i==0: continue
+    if i==7:
+        n,p=u(N,a)
+        for _ in range(n):
+            l,p=u(N,p); nm=N[p:p+l]; p+=l; kd=N[p]; f,p=u(N,p+1)
+            if nm==b'_start': st=f
+        pay=ul(2)+s('memory')+b'\x02\0'+s('_start')+b'\0'+ul(st)
+    o+=bytes([i])+ul(len(pay))+pay
+open(sys.argv[2],'wb').write(o)
+if False:
+    n,p=u(B,S[7][1]); ex=[]
+    for _ in range(n):
+        l,p=u(B,p); nm=B[p:p+l]; p+=l; kd=B[p]; f,p=u(B,p+1); ex.append((nm,kd,f))
+    sf=next(f for nm,kd,f in ex if nm==b'_start'); a,e=bodies(B,S[10])[sf-bn]; b=B[a:e]; print('_start tail',b[-24:].hex())
+    main=ul(json.load(open('pairs640.json'))); k=b.rfind(b'\x10'+main+b'\x0b\x00\x0b'); assert k>0
+    b2=b[:k]+b'\x01'*(1+len(main))+b'\x0b\x0f'+b[k+3+len(main):]; assert len(b2)==len(b)
+    o=B[:8]
+    for i,x,y in SL:
+        pay=B[x:y]
+        if i==10: pay=B[x:a]+b2+B[e:y]
+        if i==7: pay=ul(len(ex))+b''.join(ul(len(nm if nm!=b'_start' else b'_initialize'))+(nm if nm!=b'_start' else b'_initialize')+bytes([kd])+ul(f) for nm,kd,f in ex)
+        o+=bytes([i])+ul(len(pay))+pay
+    open('core2.wasm','wb').write(o)

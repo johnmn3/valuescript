@@ -1,0 +1,66 @@
+(ns byte-class-test
+  "A java.lang.Byte is told from the Long of its value (program_runtime.vs A BYTE: 256 boxes of its own). Every answer
+   here is the JVM's (Clojure 1.12.1, 2026-12-27). Before: (class (byte -61)) java.lang.Long and (format \"%02X\" …)
+   \"FFFFFFFFFFFFFFC3\", for an element of a byte array too, so a hex dump of bytes was wrong.
+   A Byte is a Long again where the value is rebuilt from its number: out of an atom, and a map's key read back."
+  (:require [clojure.test :refer [deftest is testing]]))
+
+(def bs (byte-array [-61 5 127 -128]))
+(defn two-uses [x] (let [y (+ x 1)] [(class x) y (class y) (if (< x 10) (class x) :big)]))
+(defn sum [^bytes a] (loop [i 0 s 0] (if (< i (alength a)) (recur (inc i) (+ s (aget a i))) s)))
+
+(deftest a-byte-from-each-source
+  (doseq [[w b] [["an array" (aget bs 0)] ["the cast" (byte -61)] ["a seq" (first (seq bs))] ["unchecked" (unchecked-byte 195)]]]
+    (testing w
+      (is (= ["C3" "c3" "303" "-61" "-61"] (mapv (fn [f] (format f b)) ["%02X" "%x" "%o" "%d" "%s"])))
+      (is (= [Byte "-61" "-61"] [(class b) (str b) (pr-str b)]))
+      (is (= [true true true true false] [(= b -61) (= -61 b) (== b -61) (= b (byte -61)) (= b -61.0)]))
+      (is (= [false true false] [(.equals b -61) (.equals b (byte -61)) (.equals -61 b)]))
+      (is (= [true -61] [(= (hash b) (hash -61)) (.hashCode b)]))
+      (is (= [:l :b true 1 1 :c] [(get {-61 :l} b) (get {b :b} -61) (contains? #{-61} b) (count (hash-set b -61))
+                                  (count (assoc {-61 1} b 2)) (case b -61 :c :no)]))
+      (is (= [-60 Long 61 Long 3721 195 Long -30 -61/2 0 1]
+             [(+ b 1) (class (+ b 1)) (- b) (class (- b)) (* b b) (bit-and b 0xff) (class (bit-and b 0xff)) (quot b 2)
+              (/ b 2) (compare b -61) (max b 1)]))
+      (is (= [true true true true false true] [(number? b) (integer? b) (int? b) (instance? Byte b) (instance? Long b)
+                                               (instance? Number b)]))
+      (is (= [-61 -61 "-61" 195 -62] [(.byteValue b) (.intValue b) (.toString b) (Byte/toUnsignedInt b) (.compareTo b (byte 1))])))))
+
+(deftest the-class-is-kept-and-lost-where-the-jvm-does
+  (let [b (byte 5) m {:k b}]
+    (is (= [Byte Byte Byte Byte Byte Byte]
+           [(class (nth [b] 0)) (class (:k m)) (class (:k (assoc m :z 1))) (class (nth (list 1 b) 1)) (class ((constantly b)))
+            (class (identity b))]))
+    (is (= [Long Long Long Long Long Long Byte Byte]
+           [(class (abs b)) (class (+ b 0)) (class (* b 1)) (class (quot b 1)) (class (long b)) (class (bit-or b 0))
+            (class (num b)) (class (min b 9))]))
+    (is (= [Byte 6 Long Byte] (two-uses b)))
+    (is (= [Byte 128 Long :big] (two-uses (aget bs 2))))
+    (is (= Long (class 5)))
+    (is (thrown? ClassCastException (cast Long b)))))
+
+(deftest arrays-of-bytes
+  (is (= [-57 Long -57 127 [-128 -61 5 127]] [(sum bs) (class (sum bs)) (reduce + bs) (apply max bs) (vec (sort bs))]))
+  (is (= "68c3a9" (apply str (map (fn [x] (format "%02x" x)) (.getBytes "hé" "UTF-8")))))
+  (is (= [Byte Byte Byte] [(class (aget (byte-array 2) 0)) (class (aget (byte-array 2 7) 1)) (class (first (aclone bs)))]))
+  (let [c (aclone bs)]
+    (aset c 0 (byte 9)) (aset-byte c 1 7)
+    (is (= [Byte Byte [9 7 127 -128]] [(class (aget c 0)) (class (aget c 1)) (vec c)])))
+  (is (= [true true] [(= (vec bs) [-61 5 127 -128]) (= (hash (vec bs)) (hash [-61 5 127 -128]))])))
+
+(deftest the-class-java-lang-byte
+  (is (= [-128 127 Byte -127 Byte "5" 66] [Byte/MIN_VALUE Byte/MAX_VALUE (class Byte/MIN_VALUE) (Byte/parseByte "-7f" 16)
+                                           (class (Byte/decode "0x10")) (Byte/toString (byte 5)) (Byte/compare (byte 5) (byte -61))]))
+  (is (= [Byte Byte] [(class (Byte/valueOf "5")) (class (Byte. (byte 3)))]))
+  (is (thrown? NumberFormatException (Byte/parseByte "128")))
+  (is (= ["    5|5    |00005|+5" "0xc3 C3 0303"]
+         [(format "%5d|%-5d|%05d|%+d" (byte 5) (byte 5) (byte 5) (byte 5)) (format "%#x %X %#o" (byte -61) (byte -61) (byte -61))])))
+
+;; the cast is ValueScript's (docs/semantics.md D5): the low 8 bits, where the JVM throws
+(deftest the-cast-wraps
+  (is (= [-56 44 127] [(byte 200) (byte 300) (byte -129)])))
+
+(defmulti kind class)
+(defmethod kind Byte [_] :byte)
+(defmethod kind Long [_] :long)
+(deftest dispatch-on-the-class (is (= [:byte :long] [(kind (byte 5)) (kind 5)])))

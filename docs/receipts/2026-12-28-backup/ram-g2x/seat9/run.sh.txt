@@ -1,0 +1,15 @@
+#!/bin/bash
+# the seat of usermanager's nine classes, by the pack's builder and parts alone: no network, an empty home
+[ -n "$NS" ] || exec env NS=1 unshare -mn bash "$0" "$@"
+S=/dev/shm/g2x/seat9; A=/tmp/claude-0/s/034846819771/scratchpad/bench/after; K=/dev/shm/g2x/seatpack/tree
+ram() { /home/user/k6logs/ram | tr -dc 0-9; }
+[ "$(ram)" -ge 4000 ] && [ "$(df -m / | awk 'NR==2{print $4}')" -ge 3000 ] || { echo "ram or disk short: $(ram) $(df -m / | tail -1)"; exit 9; }
+rm -rf $S/u $S/w $S/h $S/o; mkdir -p $S/u $S/w $S/h $S/o
+mount -t overlay overlay -o lowerdir=$K:$A,upperdir=$S/u,workdir=$S/w $A || exit 8
+cd $A; tool=$(ls $A/src/engine/aot/prebuilt/vs-tools/seat-build-*.wasm); echo "tool $tool"; IFS=: read -ra CP < /home/user/um-deps/roots-k6.txt
+echo "start $(TZ=America/New_York date '+%-I:%M:%S %p ET') $(git log -1 --format=%h) ram $(ram) load $(cut -d' ' -f1-3 /proc/loadavg)"; s=$(date +%s%N)
+setsid env -i HOME=$S/h PATH=/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin timeout 600 $A/src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $tool $A $S/classes.txt $S/o/seat.wasm --members=$S/members.txt --at=$S/o/seat.wasm "${CP[@]}" > $S/out 2>&1 < /dev/null & P=$!
+( while kill -0 $P 2>/dev/null; do [ "$(ram)" -ge 600 ] || { echo "VOID: memory under 600 MB"; kill -TERM -- -$P; }; sleep 2; done ) & V=$!
+( while kill -0 $P 2>/dev/null; do echo "$(( ($(date +%s%N)-s)/1000000 )) $(ps -g $P -o comm= | sort | uniq -c | tr -s ' \n' ' ')"; sleep 1; done > $S/proc ) &
+wait $P; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms"; wait $V
+cut -c1-600 $S/out | head -60; ls -la $S/o; find $S/o -name '*.vs' | sed "s|$S/o/seat.vs-src/||" ; find $S/h -maxdepth 4 | head

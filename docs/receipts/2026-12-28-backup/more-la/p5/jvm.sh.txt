@@ -1,0 +1,8 @@
+# the JVM's start to its first page with no network but its own loopback, then the four requests. jvm.sh <n>
+U=/tmp/claude-0/s/034846819771/scratchpad/la/p5; [ -z "$NN" ] && exec unshare -n env NN=1 bash $U/jvm.sh $1
+python3 -I -c 'import socket,fcntl,struct
+s=socket.socket(); fcntl.ioctl(s,0x8914,struct.pack("16sh22x",b"lo",1))'
+case $1 in [0-9]) rm -rf /tmp/claude-0/s/034846819771/scratchpad/la/p5/run-jvm$1;; esac; R=$U/run-jvm$1; mkdir -p $R; cp -r /home/user/um/resources /home/user/um/deps.edn /home/user/um/src $R/; cd $R; export PORT=8143 no_proxy='*'; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
+s=$(date +%s%N); timeout 100 java -cp "src:resources:/home/user/um-deps/jars/*" clojure.main -m usermanager.main < /dev/null > out 2> err & P=$!
+c=000; while kill -0 $P 2>/dev/null; do c=$(curl -s -o b1 -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.02; done; e=$(( ($(date +%s%N)-s)/1000000 ))
+bash /tmp/claude-0/s/034846819771/scratchpad/la/p5/../../cli/g3/uf/pages.sh $PORT $R/pg; kill $P; wait $P 2>/dev/null; echo "JVM: $c after $e ms, load $(cut -c1-14 /proc/loadavg)"

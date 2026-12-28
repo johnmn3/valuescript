@@ -1,0 +1,67 @@
+--- a/src/vs/main/seat.vs
++++ b/src/vs/main/seat.vs
+@@ -6,7 +6,8 @@
+    vs.main.java); the ones no .vs file serves, and a class file on the class path (or, for a java.* / javax.* name, TeaVM's
+    own library) does, are compiled into a seat: src/engine/sister-c/seat-build.vs writes the module and beside it the
+    VS namespace of each class, which the compile then finds as it finds VS's own (VS_JAVA_ROOTS). Kept under
+-   <cache>/vs/seat/<key>, the key the classes, the members the program names, the class path and the builder's sources;
++   <cache>/vs/seat/<key>, the key the classes, the members the program names, the class path and the builder's
++   sources, TeaVM's patches among them (builder-digest);
+    a program that names no such class asks nothing and is what it was."
+   (:require [clojure.string :as str]
+             [vs.host :as h]
+@@ -83,8 +84,38 @@
+       {:classes (vec (sort-by first (:classes found))) :members (into (sorted-set) (mapcat (fn [f] (members-of ctx f))) files)})))
+ 
+ (def ^:private builder-files
+-  ["seat-build.vs" "driver/sister/Build.java" "driver/sister/GenSeat.java" "driver/sister/SyncMethods.java"
+-   "seat/SisterSeat.java" "c/vsbridge.h"])
++  "what a seat is made of beside the program's own classes, under src/engine/: the files, and the folders whole (the ones
++   seat-build.vs reads: its `sources`, its C and its pins)"
++  ["sister-c/seat-build.vs" "sister-c/driver" "sister-c/seat" "sister-c/c" "sister-c/patches"
++   "endive-jit-teavm/teavm-patches" "endive-jit-teavm/wasi-port" "endive-jit-teavm/test/fixtures/pins.txt"
++   "sister-patches/fork/core/src/main/java/org/teavm/backend/c/CTarget.java"
++   "sister-patches/fork/core/src/main/java/org/teavm/backend/c/generate/ClassGenerator.java"
++   "sister-patches/fork/core/src/main/java/org/teavm/backend/c/generate/StringPoolGenerator.java"
++   "sister-patches/fork/core/src/main/java/org/teavm/backend/c/intrinsic/reflection"])
++
++(defn- files-under "every file at or under `r` (a path below `base`), by name" [base r]
++  (if (fs/directory? (str base r))
++    (mapcat (fn [n] (files-under base (str r "/" n))) (sort (fs/list-names (str base r))))
++    [r]))
++
++(defn- builder-digest
++  "The digest of every file of `builder-files`, by its path and content: a seat made by another builder, or with another
++   patch of TeaVM's, is not this one. Kept in <cache>/vs/seat/builder beside the digest of the files' stat signatures, so a
++   launch lists and stats them (about 130) and reads none that is unchanged. DEFECT before (2026-12-25): the key named six
++   files of the builder and none of its patches, so a program's seat outlived the fix of a patch it was built with."
++  [ctx]
++  (let [base (str (:vsroot ctx) "/src/engine/")
++        rels (vec (mapcat (fn [r] (files-under base r)) builder-files))
++        sigs (ses/sha (str/join "\n" (map (fn [r] (str base r " " (fs/stat-sig (str base r)))) rels)))
++        d (str (b/cache-home ctx) "/vs/seat")
++        kept (str/split (or (fs/read-text (str d "/builder")) "") #" ")]
++    (if (= sigs (first kept))
++      (second kept)
++      (let [x (ses/sha (str/join "\n" (map (fn [r] (str r " " (b/file-sha ctx (str base r)))) rels)))
++            tmp (str d "/builder." (fs/unique))]
++        (fs/mkdirs d)
++        (when (fs/write-file tmp (str sigs " " x)) (when-not (fs/rename tmp (str d "/builder")) (fs/unlink tmp)))
++        x))))
+ 
+ (defn- build!
+   "the seat of `w` built into `d` (its folder made whole, then renamed into place) -> nil, or why it could not be"
+@@ -127,11 +158,10 @@
+         w (when-not (= "0" (env ctx "VS_SEAT")) (wanted ctx files))]
+     (if (empty? (:classes w))
+       ctx
+-      (let [sc (str (:vsroot ctx) "/src/engine/sister-c/")
+-            key (.slice (ses/sha (str "vs-seat 1\n"
++      (let [key (.slice (ses/sha (str "vs-seat 2\n"
+                                       (str/join "\n" (map (fn [[x p]] (str x " " (if p (fs/stat-sig p) "jdk"))) (:classes w))) "\n"
+                                       (str/join " " (sort (:members w))) "\n" (str/join "\n" cp) "\n"
+-                                      (str/join "\n" (map (fn [f] (b/file-sha ctx (str sc f))) builder-files))))
++                                      (builder-digest ctx)))
+                         0 16)
+             d (str (b/cache-home ctx) "/vs/seat/" key)
+             names (str/join ", " (map first (:classes w)))

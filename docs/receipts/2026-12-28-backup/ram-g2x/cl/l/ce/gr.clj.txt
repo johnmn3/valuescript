@@ -1,0 +1,2 @@
+(ns ce.gr (:require [clout.core :as c]))
+(defmacro k [] [(pr-str (:keys (c/route-compile "/"))) (pr-str (:keys (c/route-compile "/user/form/:id{[0-9]+}")))])

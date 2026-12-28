@@ -1,0 +1,15 @@
+# prep.sh: the write's input as the launch had it
+O=/dev/shm/g2x/inst/rows-1; I=/dev/shm/g2x/inst/rw/in; mkdir -p $I; rm -rf $I/*; cp -a $O/w2/work $O/w2/src $I/
+python3 -I - <<'P'
+b=open('/dev/shm/g2x/inst/rows-1/session.in','rb').read(); p=0; m=[]; inst=[]; ev=None
+while p<len(b):
+    e=b.index(b'\n',p); op,rid,n=b[p:e].split(b' '); n=int(n); body=b[e+1:e+1+n]; p=e+1+n
+    if b[p:p+1]==b'\n': p+=1
+    if op==b'eval': ev=int(rid)
+    if op==b'load' and ev==int(rid)-1: m.append('%s=%s:%s'%(rid.decode(),body.decode(),body.decode()))
+    if op==b'inst' and m: inst.append('--inst='+rid.decode())
+import glob
+key=[x for x in glob.glob('/dev/shm/g2x/inst/rows-1/home/.cache/vs/run-records/*')+glob.glob('/dev/shm/g2x/inst/rows-1/rr/run-records/*')][0].split('/')[-1]
+open('/dev/shm/g2x/inst/rw/in/args','w').write('\n'.join(m+['--minter='+key,'--load']+inst)+'\n'); print(len(m),'files',len(inst),'later installs, minter',key)
+P
+ls $I $I/work | head -20; du -sm $I

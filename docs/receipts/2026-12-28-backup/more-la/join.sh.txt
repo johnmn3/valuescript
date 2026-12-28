@@ -1,0 +1,8 @@
+# join.sh <dir> <out dir>: the default core's served stream as run 0, <dir>'s program as run 1, linked whole
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; O=$PWD/src/engine/aot/out; T=$PWD
+SO=/root/.cache/vs/aot/1d4241d392d49d341ce87a70b47ad8662ecf7c58ab3e8da3b85e58e46f4226b4/linux-x86_64.174fde3f/module.so
+J=/root/.cache/vs-hosts/eve-stream/jp-60531deebaf4c5fff1187f90; W=$A/$2; rm -rf $W; mkdir -p $W/r1; ln -s $J $W/r0; cp $A/$1/m*.wasm $W/r1/
+python3 $T/toolchain/served-stream join $W/p.rec $J $A/$1/p.rec || exit 1
+$O/vs-load --dir $W::/ --dir $K::/vs1 --dir $J::$J $SO pairlink valuescript.wasm program p.rec > $W/o 2> $W/e; r=$?; echo "$1 joined link rc $r"; tail -1 $W/e | cut -c1-200; [ $r = 0 ] || exit 1
+grep unresolved $W/e | sort | uniq -c | sort -rn | head -5; ls -la $W/p.wasm; s=$(date +%s%N); $O/vs-aot --build $W/p.wasm > $W/so 2> $W/be; tail -2 $W/be; ls -la $(cat $W/so)
+MEMSTAT=1 timeout 200 $A/ml/vs-load --dir $W::/ $(cat $W/so) p > $W/out 2> $W/err; echo "run rc $?"; head -c 200 $W/out; tail -2 $W/err | cut -c1-300

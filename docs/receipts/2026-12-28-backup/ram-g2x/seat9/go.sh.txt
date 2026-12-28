@@ -1,0 +1,6 @@
+#!/bin/bash
+# the seat of usermanager's nine Java classes, by VS's own builder; TeaVM's jars, VS's helper classes and wasi-sdk at hand
+S=/dev/shm/g2x/seat9; A=/tmp/claude-0/s/034846819771/scratchpad/bench/after; T=/root/.cache/vs-tools/seat-build-40d62decac9d494d.wasm; O=$S/$1; mkdir -p $O; cp $S/in/*.txt $O/
+echo "start $(TZ=America/New_York date '+%-I:%M:%S %p ET') ram $(/home/user/k6logs/ram)"; s=$(date +%s%N); IFS=: read -ra CP < <(tr -d '\n' < /home/user/um-deps/roots-k6.txt; echo)
+setsid env -u JAVA_TOOL_OPTIONS -u _JAVA_OPTIONS EJT_FIXTURE_CACHE=$S/ejt PATH=/home/user/k6logs/guard:$PATH timeout ${LIM:-600} $A/src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $T $A $O/classes.txt $O/seat.wasm --members=$O/members.txt --at=$O/seat.wasm "${CP[@]}" > $O/build.log 2>&1 < /dev/null & P=$!
+python3 -I /tmp/claude-0/s/034846819771/scratchpad/g2x/seat/rt/samp.py $O/proc $P $s & wait $P; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms"; wait; sed 's#-cp [^ ]*#-cp …#g' $O/proc | grep -vE ' (sha256sum|true) |cc-wasm-boot|wasmtime run' | awk '$2-$1>=50' | cut -c1-200 | head -40; tail -5 $O/build.log | cut -c1-400; ls -la $O | cut -c20-

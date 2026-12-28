@@ -1,0 +1,32 @@
+# VS's own files in usermanager's compile session: forms and seconds, shipped image (um/ses.rows, shared box) and pp5's (cs/o/pf/ts), and their records in the last whole launch
+import re,collections,os,sys
+b=open('/home/user/k6logs/cs/in.full','rb').read(); i=0; rq={}
+while i<len(b):
+    j=b.index(b'\n',i); h=b[i:j].split(); ln=int(h[2]) if len(h)>2 else 0; rq[int(h[1])]=(h[0].decode(),b[j+1:j+1+ln].decode(errors='replace')); i=j+1+ln
+    if b[i:i+1]==b'\n': i+=1
+f2={}
+for k,(op,t) in rq.items():
+    if op=='load': f2[k]=t.strip(); f2[k-1]=t.strip()
+def rows(p,off):
+    us=collections.Counter(); nf=collections.Counter(); rec=collections.Counter(); inst=0
+    for l in open(p,errors='replace'):
+        q=l.split(' ')[off:]
+        if q[0]=='D' and len(q)>5 and q[1].isdigit(): us[f2.get(int(q[1]),'req %s'%q[1])]+=int(q[5]); 
+        if q[0]=='T': nf[f2.get(int(q[1]),'?')]+=1
+    return us,nf
+a,n=rows('/tmp/claude-0/s/034846819771/scratchpad/la/um/ses.rows',0); c,m=rows('/home/user/k6logs/cs/o/pf/ts',1)
+own=lambda f:f.startswith('lib%home%user%valuescript%')
+rd='/root/.cache/vs/run-records/4dd5d5e6b00136ab/%home%user%um%um_run.vs/records'
+cnt=collections.Counter(); by=collections.Counter(); fil=collections.Counter()
+for d,_,fs in os.walk(rd):
+    if 'record' in fs:
+        t=open(d+'/record',errors='replace').read(3000); s=re.search(r'^(?:source|span) (\S+)',t,re.M); s=re.search(r'^source (\S+)',t,re.M) or s
+        k=s.group(1) if s else '?'; k=k.split(':')[0]; cnt[k]+=1; fil[k]+=len(fs)
+        for x in fs:
+            if x.endswith('.wasm'): by[k]+=os.path.getsize(d+'/'+x)
+print('files',len([f for f in m if own(f)]),'forms',sum(v for f,v in m.items() if own(f)),'of',sum(m.values()))
+print('shipped %.1f of %.1f s; pp5 %.1f of %.1f s'%(sum(v for f,v in a.items() if own(f))/1e6,sum(a.values())/1e6,sum(v for f,v in c.items() if own(f))/1e6,sum(c.values())/1e6))
+print('records',sum(v for f,v in cnt.items() if own(f)),'of',sum(cnt.values()),'bytes',sum(v for f,v in by.items() if own(f)),'of',sum(by.values()))
+if len(cnt)<5: print(cnt.most_common(4)); print(t[:600])
+for f,_ in sorted(c.items(),key=lambda x:-x[1]):
+    if own(f): print('%-52s forms %4d  shipped %5.1f  pp5 %5.1f  records %3d'%(f[26:].replace('%','/'),m[f],a[f]/1e6,c[f]/1e6,cnt[f]))

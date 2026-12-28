@@ -1,0 +1,3 @@
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 4000 ] || { echo short $r; exit 9; }
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr '\n' ':'); cd /dev/shm/g2x/ses/jv
+timeout 240 unshare -n java -Xss64m -Xmx2000m -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main try.clj 2>&1 | cut -c1-200; echo rc ${PIPESTATUS[0]}

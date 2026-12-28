@@ -1,0 +1,335 @@
+factory-v1 cca39a6750289144 68925dc581d37e034aee2179e3c666e32e513bcc40771ca5497ef600d60f94c1 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 177
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+S Spec -
+S Exception .
+P clojure.spec.alpha.Spec
+F clojure.spec.alpha.Spec
+P clojure.lang.IObj
+F clojure.lang.IObj
+P clojure.lang.IObj
+F clojure.lang.IObj
+S Exception .
+S Specize -
+K ..
+M getClass
+M getName
+F clojure.lang.Compiler
+F clojure.lang.Compiler
+M name
+S Integer MAX_VALUE
+R clojure.spec.alpha
+R clojure.spec.alpha
+S Exception .
+F java.util.UUID
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+S IllegalStateException .
+B explain*
+B gen*
+B with-gen*
+B describe*
+F java.util.UUID
+M getMethod
+M dispatchFn
+M dispatchFn
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+S IllegalStateException .
+B explain*
+B gen*
+B with-gen*
+B describe*
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+F clojure.lang.MapEntry
+F java.util.UUID
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+S Integer MAX_VALUE
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+F java.util.UUID
+F java.util.UUID
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+F clojure.lang.ILookup
+B valAt
+B valAt
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+S Exception .
+B unform*
+B explain*
+P Throwable
+S Throwable -
+M getMessage
+B gen*
+B with-gen*
+B describe*
+R clojure.spec.alpha
+R clojure.spec.alpha
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+S Specize -
+B specize*
+B specize*
+S Spec -
+B conform*
+B unform*
+B explain*
+B gen*
+B with-gen*
+B describe*
+S Exception .
+F java.util.Date
+S System getProperty
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M checkSpecAsserts
+F clojure.lang.RT
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 0
+= quoted-v1 2
+false
+fn
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 9
+4
+cohost.core
+clojure.walk
+clojure.spec.gen.alpha
+clojure.string
+cohost.core
+clojure.walk
+clojure.spec.gen.alpha
+clojure.string
+= surf-v1 134
+464 941 754
+-
+merge
+merge-spec-impl
+fspec
+multi-spec
+*recursion-limit*
+every-kv
+explain-printer
+unform
+fdef
+cat
+->sym
+registry-ref
+accept-nil?
+tagged-ret
+*coll-check-limit*
+recur-limit?
+*coll-error-limit*
+alts
+check-asserts?
+with-gen
+inst-in
+add-ret
+reg-resolve!
+conformer
+and-preds
+describe
+filter-alt
+assert
+get-spec
+and
+call-valid?
+invalid?
+pcat*
+regex-spec-impl
+noret?
+gen
+multi-spec-impl
+pvalid?
+conform
+every
+inck
+*explain-out*
+Spec
+keys
+res-kind
+accept
+spec-impl
+rep*
+the-spec
+pcat
+abbrev
+op-unform
+regex?
+double-in
+explain-pred-list
+and-k-gen
+explain-data
+nonconforming
+fn-sym
+tuple
++
+res
+spec-name
+or
+or-spec-impl
+macroexpand-check
+maybe-spec
+deriv
+map-of
+tuple-impl
+inst-in-range?
+valid?
+explain
+rep+impl
+*compile-asserts*
+accept?
+nilable-impl
+nilable
+cat-impl
+registry
+re-conform
+ns-qualify
+int-in
+op-describe
+*fspec-iterations*
+explain-str
+rep-impl
+amp-impl
+explain-out
+reg-resolve
+keys*
+def
+re-explain
+empty-coll
+*
+int-in-range?
+alt*
+Specize
+spec?
+form
+exercise-fn
+k-gen
+specize
+def-impl
+dt
+check-asserts
+and-spec-impl
+explain-1
+deep-resolve
+alt-impl
+op-explain
+map-spec-impl
+spec
+coll-of
+fspec-impl
+assert*
+with-name
+explain-data*
+every-impl
+coll-prob
+unfn
+&
+alt
+or-k-gen
+validate-fn
+?
+gensub
+alt2
+preturn
+exercise
+re-gen
+maybe-impl
+= end 0

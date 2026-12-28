@@ -1,0 +1,2 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require 'clojure.test) (load-file "/dev/shm/g2x/pairj/reach_test.clj") (println (dissoc (clojure.test/run-tests 'reach-test) :type))

@@ -1,0 +1,11 @@
+import os
+for k in ('req','surf'):
+    d='/dev/shm/rc-um/u/vs/'+k+'/';o=[0,0];l=[0,0]; ex=[]
+    for n in os.listdir(d):
+        p=n.replace('%','/')
+        if '/dev/shm/epr' in p or '/vs-run.' in p: continue
+        try:z=os.path.getsize(p)
+        except OSError: ex.append(p[-50:]);continue
+        t=o if ('/s3/ov/' in p or '/repo/' in p or '/valuescript/' in p) else l
+        t[0]+=1;t[1]+=z
+    print(k,'own',o,'lib',l,'gone',len(ex),ex[:3])

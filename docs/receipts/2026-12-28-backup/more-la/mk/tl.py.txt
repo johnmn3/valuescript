@@ -1,0 +1,9 @@
+# per 5 s: which of the front's functions is on the stack (first of a list)
+import sys,collections,re
+F0=sys.argv[1]; sys.argv=["x",F0,"1"]; exec(open('/home/user/k6logs/prof/rep.py').read().split("c=collections.Counter()")[0])
+for a in range(0,len(pcs),200*10):
+    c=collections.Counter()
+    for s in pcs[a:a+2000:4]:
+        ns=[re.sub(r'^F_','',name(x)) for x in s]; f=[x for x in ns if re.match(r'vs\.(main|toolchain)',x)]
+        c[' < '.join(f[-4:][::-1]) if False else '/'.join(x.split('/')[-1] for x in f[::-1][3:7])]+=1
+    print(a//200, [(k,round(v/5)) for k,v in c.most_common(3)])

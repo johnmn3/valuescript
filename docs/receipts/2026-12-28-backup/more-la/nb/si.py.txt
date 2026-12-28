@@ -1,0 +1,17 @@
+import json,sys
+from w import *
+D='/home/user/valuescript/src/vs/kernel/wasm/'
+g=json.load(open('byname.json')); si=g['kernel.string_intern']; ic=g.get('kernel.alloc_current_thread_id')
+for nm in('valuescript.wasm','valuescript-dev.wasm'):
+    B=open(D+nm,'rb').read(); S={s[0]:s for s in secs(B)}; bn=len([i for i in imports(B,S[2]) if i[0]==0]); bb=bodies(B,S[10])
+    def dis(f,n=80):
+        a,e=bb[f-bn]; return B[a:e][:n].hex()
+    print(nm,si,dis(si)); 
+    a,e=bb[si-bn]; k,c=body(B,a,e); print('calls',c)
+    st=B[a:e]; assert st[1]==0x23; gs,_=u(st,2); print('STATE global',gs)
+    for f in range(c[0]-2,c[0]+4): print(f,dis(f,60),body(B,*bb[f-bn])[1][:12])
+    n,p=u(B,S[7][1]); want={b'g%d'%gs,b'f%d'%si}; got=[]
+    for _ in range(n):
+        l,p=u(B,p); x=B[p:p+l]; p+=l+1; v,p=u(B,p)
+        if x in want: got.append(x)
+    print('exported',got)

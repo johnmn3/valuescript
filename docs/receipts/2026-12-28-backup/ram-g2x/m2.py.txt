@@ -1,0 +1,20 @@
+import pickle,collections
+R=pickle.load(open('/dev/shm/g2x/pr/r.pkl','rb')); n=len(R)
+def ker(f): return not(f.startswith(('R:','cohost','vs.','clo-','ROW','closures','invoke','DIRECT','<')))
+e=collections.Counter(); se=collections.Counter(); path=collections.Counter(); who=collections.Counter()
+for r in R:
+    k=[]
+    for f in r:
+        if ker(f): k.append(f)
+        else: break
+    T=[i for i,f in enumerate(k) if f.startswith(('tally/','retire/'))]
+    if not T: continue
+    o=T[-1]; ent=k[o]; par=k[o+1] if o+1<len(k) else 'none'
+    e[ent+' <- '+par]+=1; se[k[0]]+=1
+    path[' > '.join(x.split('/')[-1] for x in reversed(k[:o+1]))]+=1
+    if 'scope_close' in ent:
+        f=r[len(k)] if len(r)>len(k) else '?'; who[f]+=1
+print('ENTRY'); [print('%5.1f%% %s'%(100*c/n,x)) for x,c in e.most_common(28)]
+print('SELF'); [print('%5.1f%% %s'%(100*c/n,x)) for x,c in se.most_common(24)]
+print('PATH'); [print('%5.2f%% %s'%(100*c/n,x)) for x,c in path.most_common(45)]
+print('CLOSER',sum(who.values())/n); [print('%5.2f%% %s'%(100*c/n,x)) for x,c in who.most_common(40)]

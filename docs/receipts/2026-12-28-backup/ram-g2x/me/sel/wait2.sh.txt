@@ -1,0 +1,9 @@
+# tries the lock until it is free, then one short run
+for j in "$@"; do
+  for i in $(seq 1 300); do
+    if [ "$(/home/user/k6logs/ram | tr -dc 0-9)" -ge 4000 ] && timeout 118 flock -n -E 99 /home/user/k6logs/heavy.lock bash /dev/shm/g2x/me/sel/jv/n3.sh $j > /dev/shm/g2x/me/sel/$j.log 2>&1; then break; fi
+    grep -q '^rc=' /dev/shm/g2x/me/sel/$j.log && break
+    sleep 10
+  done
+  echo "$j $(tail -1 /dev/shm/g2x/me/sel/$j.log)"
+done

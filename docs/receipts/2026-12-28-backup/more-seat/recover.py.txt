@@ -1,0 +1,18 @@
+import json,glob,os
+best=None
+for f in sorted(glob.glob('/root/.claude/projects/**/*.jsonl',recursive=True),key=os.path.getmtime)[-8:]:
+    for l in open(f,errors='replace'):
+        if 'def new(f,imports,body' not in l: continue
+        try: o=json.loads(l)
+        except Exception: continue
+        st=[o]
+        while st:
+            x=st.pop()
+            if isinstance(x,dict):
+                c=x.get('command')
+                if isinstance(c,str) and 'def new(f,imports,body' in c and "TLineNumberReader',[" in c and 'recover' not in c: best=c
+                st+=list(x.values())
+            elif isinstance(x,list): st+=x
+assert best
+b=best.index("<<'E'\n")+6; e=best.index('\nE\n',b)
+open('/tmp/claude-0/s/034846819771/scratchpad/seat/plain.py','w').write(best[b:e]+'\n'); print(len(best),e-b)

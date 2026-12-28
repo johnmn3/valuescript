@@ -1,0 +1,3 @@
+import json,sys
+m=dict(kv.split('=',1) for l in open(sys.argv[1],errors='replace') if l.startswith('MESH ') for kv in l.split()[1:])
+json.dump({k:(v.split(',') if k=='setters' else int(v)) for k,v in m.items()},open(sys.argv[2]+'.tcb.json','w'))

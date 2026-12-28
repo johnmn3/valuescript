@@ -1,0 +1,43 @@
+K='b/src/vs/kernel/wasm/'
+def sub(f,prs):
+    s=open(K+f,encoding='utf8').read()
+    for o,n,c in prs:
+        assert s.count(o)==c,(f,s.count(o),o[:80]); s=s.replace(o,n)
+    open(K+f,'w',encoding='utf8').write(s)
+# 1: a registry's swap and a Var's write image neither root
+sub('tally.vs',[
+('''     ;; Phase 2): the 64-B slot k_extcid mints, byte for byte (atom_cas compares slots) — eve.vs slot_store_root writes it
+''','''     ;; Phase 2): the 64-B slot naming v, written PENDING (eve.vs slot_store_root_deferred: every byte but the image, whose
+     ;; band is zero, "compute on demand") — tally_atom_cas compares by address, so neither slot needs its image. eve.vs writes it
+''',1),
+('''         (slot_store_root s v)
+         s))
+''','''         (slot_store_root_deferred s v)
+         s))
+''',1),
+('''         (wasm/set! r (atom_cas_x a e n d))
+         (wasm/when r (wasm/set! dw (wasm/i32-load (wasm/+ d 16) :memory data)))   ;; the DISPLACED block (E1's report)
+''','''         ;; BY ADDRESS (atom.vs atom_cas_id), as kwrite's and swap!'s commit: `old` is the block the caller read from this atom
+         ;; under its pin, and a lost attempt is read and built again. MEASURED before (2026-12-27, usermanager's start from its
+         ;; stored records): atom_cas_x compared content, so every new string, key and Var name computed the SHA-256 of the
+         ;; registry's old and new root — with vars.vs's half of this change 15.3 / 15.8 s to 11.3 / 11.5 s to the first page
+         (wasm/set! r (atom_cas_id a e n d))
+         (wasm/when r (wasm/set! dw (wasm/i32-load (wasm/+ d 16) :memory data)))   ;; the DISPLACED block (E1's report)
+''',1)])
+sub('vars.vs',[
+('                (wasm/import program/kcas [:i32 :i32 :i32])\n','                (wasm/import program/kcas_id [:i32 :i32 :i32])\n',1),
+('(wasm/i32-load (program/kcas a r n) :offset 16)','(wasm/i32-load (program/kcas_id a r n) :offset 16)',1),
+('(wasm/i32-load (program/kcas a prev val) :offset 16)','(wasm/i32-load (program/kcas_id a prev val) :offset 16)',1)])
+# 2: a by-name fn value already made is found before the image's tables are searched
+o='''         (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
+         (wasm/set! e (wasm/+ (tmemo 3 16384)'''
+p=open(K+'program_runtime.vs',encoding='utf8').read(); i=p.index(o); j=p.index('''             (wasm/return c)))
+''',i)+len('''             (wasm/return c)))
+''')
+blk=p[i:j]; q=blk.replace('         (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))\n','')
+q='''         ;; THE TABLE FIRST: an entry is made only of a name the image binds, and the image's bindings do not change. MEASURED
+         ;; before (2026-12-27): the nine searches of $img_fnp ran at every read — `(swap! a inc)` 12.7 us, 1.5 without them
+'''+q+'''         (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
+'''
+p=p[:i]+q+p[j:]
+open(K+'program_runtime.vs','w',encoding='utf8').write(p)

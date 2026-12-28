@@ -1,0 +1,19 @@
+import sys,os,re,hashlib
+# split C files into functions: name -> hash of text ; file set by hash
+def load(d):
+    F={};files={}
+    for f in os.listdir(d):
+        if not f.startswith('module') or not f.endswith('.c'): continue
+        p=d+'/'+f; t=open(p,encoding='utf8',errors='replace').read()
+        files[hashlib.sha1(t.encode()).hexdigest()]=(f,len(t))
+        if f=='module.c': continue
+        for m in re.finditer(r'^VS_HIDDEN [^\n;]*?\b([FU]_\w+)\([^;\n]*\) \{\n.*?^\}\n',t,re.M|re.S):
+            F[m[1]]=(hashlib.sha1(m[0].encode()).hexdigest(),f,len(m[0]))
+    return F,files
+A,fa=load(sys.argv[1]);B,fb=load(sys.argv[2])
+print('A fns',len(A),'files',len(fa),'MB',sum(x[1] for x in fa.values())/1e6,'| B fns',len(B),'files',len(fb),'MB',sum(x[1] for x in fb.values())/1e6)
+c=set(A)&set(B); same=[k for k in c if A[k][0]==B[k][0]]
+print('same name',len(c),'same text',len(same)); s=set(fa)&set(fb); print('same files',len(s),'MB',sum(fb[x][1] for x in s)/1e6)
+dif=[k for k in c if A[k][0]!=B[k][0]]; print(dif[:12])
+print('only B', len(set(B)-set(A)), sorted(set(B)-set(A))[:5])
+import pickle; pickle.dump((dif,),open('/tmp/claude-0/s/034846819771/scratchpad/la/pcmp.pk','wb'))

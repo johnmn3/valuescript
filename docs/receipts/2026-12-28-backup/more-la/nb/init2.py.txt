@@ -1,0 +1,18 @@
+# init2.py <pair image.wasm> <out>: its `_start` as `_initialize`, returning where it would call the boot main
+import sys,re
+from w import *
+B=open(sys.argv[1],'rb').read(); SL=secs(B); S={s[0]:s for s in SL}; bn=len([i for i in imports(B,S[2]) if i[0]==0])
+n,p=u(B,S[7][1]); ex=[]
+for _ in range(n):
+    l,p=u(B,p); nm=B[p:p+l]; p+=l; kd=B[p]; f,p=u(B,p+1); ex.append((nm,kd,f))
+sf=next(f for nm,kd,f in ex if nm==b'_start'); bd=bodies(B,S[10]); a,e=bd[sf-bn]; b=B[a:e]
+m=re.search(rb'\x10([\x80-\xff]{0,4}[\x00-\x7f])\x0b\x00\x0b\x20\x01\x10[\x80-\xff]{0,4}[\x00-\x7f]\x0b$',b,re.S); assert m,b[-30:].hex()
+b2=b[:m.start()]+b'\x01'*(1+len(m[1]))+b'\x0b\x0f'+b[m.start()+3+len(m[1]):]; assert len(b2)==len(b)
+o=B[:8]
+for i,x,y in SL:
+    pay=B[x:y]
+    if i==10: pay=B[x:a]+b2+B[e:y]
+    if i==7: pay=ul(len(ex))+b''.join(ul(len(q))+q+bytes([kd])+ul(f) for q,kd,f in ((b'_initialize' if nm==b'_start' else nm,kd,f) for nm,kd,f in ex))
+    o+=bytes([i])+ul(len(pay))+pay
+open(sys.argv[2],'wb').write(o); live=sum(1 for x,y in bd if y-x>3)
+print('functions',len(bd),'with a body',live,'bytes',len(B),'data segments',u(B,S[11][1])[0],'globals',u(B,S[6][1])[0])

@@ -1,0 +1,1068 @@
+diff -ruN a/docs/maintenance.md b/docs/maintenance.md
+--- a/docs/maintenance.md	2026-12-26 00:18:07.145879979 +0000
++++ b/docs/maintenance.md	2026-12-26 00:20:51.390077848 +0000
+@@ -85,6 +85,7 @@
+ | 22 `check-cost-certs` | Every definition's record under `records/` (every record but a kernel port's `layout kernel` body, a closure's `clo-<16 hex>` record and a statement's `<ns>/__form<n>` record, each skipped kind counted on the gate's line) carries a `cost v1` certificate that `vs.cost.check` accepts from the record's bytes, every `cost claim` line proved; every `cost callee` bound equals the callee's own record's; `src/vs/cost/check.vs` is at most 400 lines and requires only `clojure.string` and `vs.cost.axioms`; every scoreboard row's `(defn` line in its copy (`test/xfail/type-system/u7/u7_scoreboard_claims_test.vs`, under `test/vs/` once green) is byte-equal to the board's (`toolchain/check-cost-certs.vs`; docs/type-system/U7-cost-certificates.md §2.9, §3 step 7). |
+ | 23 cost pins | The scoreboard rows' claims and the axiom table, pinned: `bin/vs test test/vs/u7_scoreboard_claims_test.vs test/vs/u7_axiom_pins_test.vs` (U7 §2.9, §3 step 8). |
+ | 24 `check-image-rows` | An image's symbol table names every arity and every value of a stream linked into it: a two-line `vs.` namespace, compiled and linked by the shipped builder. |
++| 25 `check-core-list` | VS compiles its own libraries, its user never does: every namespace a program can require from VS's own roots is a row of `toolchain/core-namespaces.tsv`, with records and either in the shared core's image or linked from its records, or excepted with its reason. |
+ | 20 `check-header-map --strict` | Tier 1's rule, and no RESERVED header row is left without its def. |
+ 
+ The freshness line (`scripts/check-artifact-freshness`) is printed, not gated: the installed pair is the build of the
+diff -ruN a/scripts/gate-battery b/scripts/gate-battery
+--- a/scripts/gate-battery	2026-12-26 00:18:07.147591448 +0000
++++ b/scripts/gate-battery	2026-12-26 00:20:51.390712886 +0000
+@@ -69,6 +69,9 @@
+ #                          build until the landing, as an edited corpus form reads STALE until its pair
+ #  24 check-image-rows     an image holds every arity and value of a stream linked into it: a two-line `vs.` namespace,
+ #                          compiled and linked by the shipped builder (toolchain/check-image-rows.vs)
++#  25 check-core-list      every namespace that ships with VS and that a program can require has records, in the shared core's
++#                          image or linked from them, or is excepted with a reason (toolchain/core-namespaces.tsv): a source
++#                          missing from the list would be compiled at every user's first launch
+ #
+ # The freshness line (check-artifact-freshness) is printed, not gated: it is the provenance of the committed
+ # artifact, and a STALE reading is a landing to make, not a broken tree. Run it with --require-fresh to gate on it.
+@@ -112,6 +115,7 @@
+ run_gate "22 check-cost-certs"       bin/vs run toolchain/check-cost-certs.vs
+ run_gate "23 cost pins"              bin/vs test test/vs/u7_scoreboard_claims_test.vs test/vs/u7_axiom_pins_test.vs
+ run_gate "24 check-image-rows"       bin/vs run toolchain/check-image-rows.vs
++run_gate "25 check-core-list"        bin/vs run toolchain/check-core-list.vs
+ 
+ printf "\n=== gate battery ===\n"
+ printf '%s\n' "${RESULTS[@]}"
+diff -ruN a/toolchain/check-core-list.vs b/toolchain/check-core-list.vs
+--- a/toolchain/check-core-list.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/toolchain/check-core-list.vs	2026-12-26 00:21:53.214794602 +0000
+@@ -0,0 +1,84 @@
++(ns vs.tool.check-core-list
++  "check-core-list — gate 25 (scripts/gate-battery; the tier-2 table of docs/maintenance.md): VS COMPILES ITS OWN LIBRARIES,
++   its user never does. toolchain/core-namespaces.tsv names every namespace a program can require from VS's own roots
++   (vs.main.compose/lib-roots, without a project's), and says where its compiled code lies:
++     core     in the image of the shared core, which every program starts from;
++     records  under records/ only: linked from there into a program that requires it;
++     except   nowhere, for the reason the row gives; a reason that begins `served` says who holds it instead, so a namespace
++              that requires it needs nothing more.
++   THE FACTORY RULE, RED when
++     a namespace under those roots has no row (the next added file, which every first launch would compile again);
++     a core or a records namespace has no records;
++     an exception has no reason;
++     a core or a records namespace requires an excepted one, whose source a launch would then compile;
++     a row's source is gone, or is no longer the file a require finds.
++   THE IMAGE, RED when
++     a core namespace requires one that is not in the core;
++     the core's own list of namespaces, given as the first argument, is not the rows marked core.
++   Run from the tree root: bin/vs run toolchain/check-core-list.vs [<the core's namespaces file>]. A line for each finding,
++   then `CHECK-CORE-LIST: …` and `RESULT: GREEN` or `RESULT: RED`; exit 0 or 1."
++  (:require [clojure.string :as str]
++            [vs.main.compose :as c]
++            [vs.main.fs :as fs]
++            [vs.main.read :as rd]))
++
++(def table "toolchain/core-namespaces.tsv")
++(def exts [".vs" ".clj" ".cljc" ".cljs"])   ;; in the order a require looks for them (vs.main.compose/lib-path)
++(def root-dir (or (System/getenv "PWD") "/"))
++(def ctx (c/context root-dir root-dir {}))
++(def finds (atom []))
++(defn- find! [& xs] (swap! finds conj (apply str xs)))
++
++(defn- files
++  "every source under the root `r`, as paths below it"
++  [r at]
++  (let [d (if (= at "") r (str r "/" at))]
++    (mapcat (fn [n] (let [p (if (= at "") n (str at "/" n))]
++                      (cond (fs/directory? (str r "/" p)) (files r p)
++                            (some (fn [x] (str/ends-with? n x)) exts) [p])))
++            (or (fs/list-names d) []))))
++
++(defn- found
++  "{namespace source} of the root `r`: a file a require can find, its path the namespace it defines"
++  [r]
++  (into {} (keep (fn [p] (let [n (rd/ns-name-of (or (fs/read-text (str r "/" p)) ""))
++                               rel (subs p 0 (str/last-index-of p "."))]
++                           (when (and n (= rel (c/ns-rel n))) [n (fs/relative root-dir (str r "/" p))])))
++                 (mapcat (fn [x] (filter (fn [p] (str/ends-with? p x)) (files r ""))) (reverse exts)))))
++
++(defn- unescape
++  "a directory of records/ as the namespace it holds: %41 is A"
++  [d]
++  (let [[h & t] (str/split d #"%")]
++    (apply str h (map (fn [x] (str (char (Long/parseLong (subs x 0 2) 16)) (subs x 2))) t))))
++
++(let [rows (->> (str/split-lines (or (fs/read-text (str root-dir "/" table)) ""))
++                (remove (fn [l] (or (= l "") (str/starts-with? l "#"))))
++                (mapv (fn [l] (let [[n in group _ src _ why] (str/split l #"\t")] {:n n :in in :group group :src src :why why}))))
++      by (into {} (map (juxt :n identity) rows))
++      roots (c/lib-roots ctx)
++      src (reduce (fn [m r] (merge (found r) m)) {} roots)   ;; the first root that holds a namespace serves it
++      recs (set (map unescape (or (fs/list-names (str root-dir "/records")) [])))
++      core (filter (fn [r] (= "core" (:in r))) rows)
++      ours (filter (fn [r] (contains? #{"core" "records"} (:in r))) rows)
++      image (when-let [f (first *command-line-args*)] (set (remove (fn [l] (= l "")) (str/split-lines (or (fs/read-text (fs/absolute root-dir f)) "")))))]
++  (when (empty? rows) (find! table ": no rows"))
++  (doseq [[n p] (sort src)] (when-not (by n) (find! n " (" p "): ships with VS and is not listed: give it a `core` or a `records` row, or an `except` row with its reason")))
++  (doseq [{:keys [n in why]} rows]
++    (cond (not (contains? #{"core" "records" "except"} in)) (find! n ": not `core`, `records` or `except`: " in)
++          (and (= in "except") (or (nil? why) (contains? #{"" "-"} (str/trim why)))) (find! n ": an exception without a reason")))
++  (doseq [r rows] (let [p (src (:n r))]
++                    (cond (nil? p) (find! (:n r) ": listed, but no root of VS holds it any more")
++                          (not= p (:src r)) (find! (:n r) ": a require finds " p ", the row names " (:src r)))))
++  (doseq [{:keys [n in src]} ours]
++    (when-not (contains? recs n) (find! n ": marked " in ", without records"))
++    (doseq [d (c/requires-of ctx (str root-dir "/" src)) :let [r (by d)] :when r]
++      (cond (and (= "except" (:in r)) (not (str/starts-with? (:why r) "served "))) (find! n ": marked " in ", and requires " d ", an exception")
++            (and (= in "core") (= "records" (:in r))) (find! n ": in the core, and requires " d ", which is not"))))
++  (when image
++    (doseq [{:keys [n]} core] (when-not (contains? image n) (find! n ": marked core, and the core does not hold it")))
++    (doseq [n (sort image)] (when-not (= "core" (:in (by n))) (find! n ": the core holds it, and no row says so"))))
++  (doseq [f @finds] (println f))
++  (println (str "CHECK-CORE-LIST: " (count src) " namespaces under VS's roots, " (count core) " in the core, " (- (count ours) (count core)) " from records, " (- (count rows) (count ours)) " excepted, " (count @finds) " findings"))
++  (println (if (seq @finds) "RESULT: RED" "RESULT: GREEN"))
++  (System/exit (if (seq @finds) 1 0)))
+diff -ruN a/toolchain/core-namespaces.tsv b/toolchain/core-namespaces.tsv
+--- a/toolchain/core-namespaces.tsv	1970-01-01 00:00:00.000000000 +0000
++++ b/toolchain/core-namespaces.tsv	2026-12-26 00:21:31.612834385 +0000
+@@ -0,0 +1,944 @@
++# namespace	core: in the image of the shared core | records: compiled at the landing, linked when a program requires it | except	group	records	source	loads today	reason of an exception, or the first error
++clojure.java.io	core	1 default core today	records	src/clojure/java/io.vs	yes, in the image of 146	-
++clojure.lang.AFn	core	1 default core today	records	src/clojure/lang/AFn.vs	yes, in the image of 146	-
++clojure.lang.APersistentMap	core	1 default core today	records	src/clojure/lang/APersistentMap.vs	yes, in the image of 146	-
++clojure.lang.APersistentSet	core	1 default core today	records	src/clojure/lang/APersistentSet.vs	yes, in the image of 146	-
++clojure.lang.APersistentVector	core	1 default core today	records	src/clojure/lang/APersistentVector.vs	yes, in the image of 146	-
++clojure.lang.ASeq	core	1 default core today	records	src/clojure/lang/ASeq.vs	yes, in the image of 146	-
++clojure.lang.ExceptionInfo	core	1 default core today	records	src/clojure/lang/ExceptionInfo.vs	yes, in the image of 146	-
++clojure.lang.Keyword	core	1 default core today	records	src/clojure/lang/Keyword.vs	yes, in the image of 146	-
++clojure.lang.LazySeq	core	1 default core today	records	src/clojure/lang/LazySeq.vs	yes, in the image of 146	-
++clojure.lang.MapEntry	core	1 default core today	records	src/clojure/lang/MapEntry.vs	yes, in the image of 146	-
++clojure.lang.Murmur3	core	1 default core today	records	src/clojure/lang/Murmur3.vs	yes, in the image of 146	-
++clojure.lang.PersistentArrayMap	core	1 default core today	records	src/clojure/lang/PersistentArrayMap.vs	yes, in the image of 146	-
++clojure.lang.PersistentHashMap	core	1 default core today	records	src/clojure/lang/PersistentHashMap.vs	yes, in the image of 146	-
++clojure.lang.PersistentHashSet	core	1 default core today	records	src/clojure/lang/PersistentHashSet.vs	yes, in the image of 146	-
++clojure.lang.PersistentList	core	1 default core today	records	src/clojure/lang/PersistentList.vs	yes, in the image of 146	-
++clojure.lang.PersistentVector	core	1 default core today	records	src/clojure/lang/PersistentVector.vs	yes, in the image of 146	-
++clojure.lang.RT	core	1 default core today	records	src/clojure/lang/RT.vs	yes, in the image of 146	-
++clojure.lang.SeqIterator	core	1 default core today	records	src/clojure/lang/SeqIterator.vs	yes, in the image of 146	-
++clojure.lang.Symbol	core	1 default core today	records	src/clojure/lang/Symbol.vs	yes, in the image of 146	-
++clojure.lang.Util	core	1 default core today	records	src/clojure/lang/Util.vs	yes, in the image of 146	-
++clojure.lang.Var	core	1 default core today	records	src/clojure/lang/Var.vs	yes, in the image of 146	-
++java.io.BufferedInputStream	core	1 default core today	records	src/java/io/BufferedInputStream.vs	yes, in the image of 146	-
++java.io.BufferedOutputStream	core	1 default core today	records	src/java/io/BufferedOutputStream.vs	yes, in the image of 146	-
++java.io.BufferedReader	core	1 default core today	records	src/java/io/BufferedReader.vs	yes, in the image of 146	-
++java.io.BufferedWriter	core	1 default core today	records	src/java/io/BufferedWriter.vs	yes, in the image of 146	-
++java.io.ByteArrayInputStream	core	1 default core today	records	src/java/io/ByteArrayInputStream.vs	yes, in the image of 146	-
++java.io.ByteArrayOutputStream	core	1 default core today	records	src/java/io/ByteArrayOutputStream.vs	yes, in the image of 146	-
++java.io.CharArrayReader	core	1 default core today	records	src/java/io/CharArrayReader.vs	yes, in the image of 146	-
++java.io.EOFException	core	1 default core today	records	src/java/io/EOFException.vs	yes, in the image of 146	-
++java.io.File	core	1 default core today	records	src/java/io/File.vs	yes, in the image of 146	-
++java.io.FileInputStream	core	1 default core today	records	src/java/io/FileInputStream.vs	yes, in the image of 146	-
++java.io.FileNotFoundException	core	1 default core today	records	src/java/io/FileNotFoundException.vs	yes, in the image of 146	-
++java.io.FileOutputStream	core	1 default core today	records	src/java/io/FileOutputStream.vs	yes, in the image of 146	-
++java.io.FileReader	core	1 default core today	records	src/java/io/FileReader.vs	yes, in the image of 146	-
++java.io.FileWriter	core	1 default core today	records	src/java/io/FileWriter.vs	yes, in the image of 146	-
++java.io.FilterReader	core	1 default core today	records	src/java/io/FilterReader.vs	yes, in the image of 146	-
++java.io.IOException	core	1 default core today	records	src/java/io/IOException.vs	yes, in the image of 146	-
++java.io.InputStream	core	1 default core today	records	src/java/io/InputStream.vs	yes, in the image of 146	-
++java.io.InputStreamReader	core	1 default core today	records	src/java/io/InputStreamReader.vs	yes, in the image of 146	-
++java.io.OutputStream	core	1 default core today	records	src/java/io/OutputStream.vs	yes, in the image of 146	-
++java.io.OutputStreamWriter	core	1 default core today	records	src/java/io/OutputStreamWriter.vs	yes, in the image of 146	-
++java.io.PrintWriter	core	1 default core today	records	src/java/io/PrintWriter.vs	yes, in the image of 146	-
++java.io.PushbackReader	core	1 default core today	records	src/java/io/PushbackReader.vs	yes, in the image of 146	-
++java.io.Reader	core	1 default core today	records	src/java/io/Reader.vs	yes, in the image of 146	-
++java.io.StringReader	core	1 default core today	records	src/java/io/StringReader.vs	yes, in the image of 146	-
++java.io.StringWriter	core	1 default core today	records	src/java/io/StringWriter.vs	yes, in the image of 146	-
++java.io.UnsupportedEncodingException	core	1 default core today	records	src/java/io/UnsupportedEncodingException.vs	yes, in the image of 146	-
++java.io.Writer	core	1 default core today	records	src/java/io/Writer.vs	yes, in the image of 146	-
++java.lang.Boolean	core	1 default core today	records	src/java/lang/Boolean.vs	yes, in the image of 146	-
++java.lang.Byte	core	1 default core today	records	src/java/lang/Byte.vs	yes, in the image of 146	-
++java.lang.Character	core	1 default core today	records	src/java/lang/Character.vs	yes, in the image of 146	-
++java.lang.Class	core	1 default core today	records	src/java/lang/Class.vs	yes, in the image of 146	-
++java.lang.Double	core	1 default core today	records	src/java/lang/Double.vs	yes, in the image of 146	-
++java.lang.Float	core	1 default core today	records	src/java/lang/Float.vs	yes, in the image of 146	-
++java.lang.Integer	core	1 default core today	records	src/java/lang/Integer.vs	yes, in the image of 146	-
++java.lang.Long	core	1 default core today	records	src/java/lang/Long.vs	yes, in the image of 146	-
++java.lang.Math	core	1 default core today	records	src/java/lang/Math.vs	yes, in the image of 146	-
++java.lang.Number	core	1 default core today	records	src/java/lang/Number.vs	yes, in the image of 146	-
++java.lang.Object	core	1 default core today	records	src/java/lang/Object.vs	yes, in the image of 146	-
++java.lang.Short	core	1 default core today	records	src/java/lang/Short.vs	yes, in the image of 146	-
++java.lang.StrictMath	core	1 default core today	records	src/java/lang/StrictMath.vs	yes, in the image of 146	-
++java.lang.String	core	1 default core today	records	src/java/lang/String.vs	yes, in the image of 146	-
++java.lang.StringBuilder	core	1 default core today	records	src/java/lang/StringBuilder.vs	yes, in the image of 146	-
++java.lang.System	core	1 default core today	records	src/java/lang/System.vs	yes, in the image of 146	-
++java.lang.Thread	core	1 default core today	records	src/java/lang/Thread.vs	yes, in the image of 146	-
++java.lang.Throwable	core	1 default core today	records	src/java/lang/Throwable.vs	yes, in the image of 146	-
++java.math.BigDecimal	core	1 default core today	records	src/java/math/BigDecimal.vs	yes, in the image of 146	-
++java.net.MalformedURLException	core	1 default core today	records	src/java/net/MalformedURLException.vs	yes, in the image of 146	-
++java.net.URI	core	1 default core today	records	src/java/net/URI.vs	yes, in the image of 146	-
++java.net.URISyntaxException	core	1 default core today	records	src/java/net/URISyntaxException.vs	yes, in the image of 146	-
++java.net.URL	core	1 default core today	records	src/java/net/URL.vs	yes, in the image of 146	-
++java.net.URLDecoder	core	1 default core today	records	src/java/net/URLDecoder.vs	yes, in the image of 146	-
++java.net.URLEncoder	core	1 default core today	records	src/java/net/URLEncoder.vs	yes, in the image of 146	-
++java.net.UnknownHostException	core	1 default core today	records	src/java/net/UnknownHostException.vs	yes, in the image of 146	-
++java.nio.charset.Charset	core	1 default core today	records	src/java/nio/charset/Charset.vs	yes, in the image of 146	-
++java.nio.charset.IllegalCharsetNameException	core	1 default core today	records	src/java/nio/charset/IllegalCharsetNameException.vs	yes, in the image of 146	-
++java.nio.charset.UnsupportedCharsetException	core	1 default core today	records	src/java/nio/charset/UnsupportedCharsetException.vs	yes, in the image of 146	-
++java.nio.charset.cjk	core	1 default core today	records	src/java/nio/charset/cjk.vs	yes, in the image of 146	-
++java.text.ParseException	core	1 default core today	records	src/java/text/ParseException.vs	yes, in the image of 146	-
++java.text.SimpleDateFormat	core	1 default core today	records	src/java/text/SimpleDateFormat.vs	yes, in the image of 146	-
++java.util.AbstractCollection	core	1 default core today	records	src/java/util/AbstractCollection.vs	yes, in the image of 146	-
++java.util.AbstractList	core	1 default core today	records	src/java/util/AbstractList.vs	yes, in the image of 146	-
++java.util.AbstractMap	core	1 default core today	records	src/java/util/AbstractMap.vs	yes, in the image of 146	-
++java.util.ArrayList	core	1 default core today	records	src/java/util/ArrayList.vs	yes, in the image of 146	-
++java.util.Arrays	core	1 default core today	records	src/java/util/Arrays.vs	yes, in the image of 146	-
++java.util.Calendar	core	1 default core today	records	src/java/util/Calendar.vs	yes, in the image of 146	-
++java.util.Collection	core	1 default core today	records	src/java/util/Collection.vs	yes, in the image of 146	-
++java.util.Comparator	core	1 default core today	records	src/java/util/Comparator.vs	yes, in the image of 146	-
++java.util.ConcurrentModificationException	core	1 default core today	records	src/java/util/ConcurrentModificationException.vs	yes, in the image of 146	-
++java.util.Date	core	1 default core today	records	src/java/util/Date.vs	yes, in the image of 146	-
++java.util.DuplicateFormatFlagsException	core	1 default core today	records	src/java/util/DuplicateFormatFlagsException.vs	yes, in the image of 146	-
++java.util.FormatFlagsConversionMismatchException	core	1 default core today	records	src/java/util/FormatFlagsConversionMismatchException.vs	yes, in the image of 146	-
++java.util.GregorianCalendar	core	1 default core today	records	src/java/util/GregorianCalendar.vs	yes, in the image of 146	-
++java.util.HashMap	core	1 default core today	records	src/java/util/HashMap.vs	yes, in the image of 146	-
++java.util.IllegalFormatArgumentIndexException	core	1 default core today	records	src/java/util/IllegalFormatArgumentIndexException.vs	yes, in the image of 146	-
++java.util.IllegalFormatCodePointException	core	1 default core today	records	src/java/util/IllegalFormatCodePointException.vs	yes, in the image of 146	-
++java.util.IllegalFormatConversionException	core	1 default core today	records	src/java/util/IllegalFormatConversionException.vs	yes, in the image of 146	-
++java.util.IllegalFormatException	core	1 default core today	records	src/java/util/IllegalFormatException.vs	yes, in the image of 146	-
++java.util.IllegalFormatFlagsException	core	1 default core today	records	src/java/util/IllegalFormatFlagsException.vs	yes, in the image of 146	-
++java.util.IllegalFormatPrecisionException	core	1 default core today	records	src/java/util/IllegalFormatPrecisionException.vs	yes, in the image of 146	-
++java.util.IllegalFormatWidthException	core	1 default core today	records	src/java/util/IllegalFormatWidthException.vs	yes, in the image of 146	-
++java.util.Iterator	core	1 default core today	records	src/java/util/Iterator.vs	yes, in the image of 146	-
++java.util.List	core	1 default core today	records	src/java/util/List.vs	yes, in the image of 146	-
++java.util.Map$Entry	core	1 default core today	records	src/java/util/Map$Entry.vs	yes, in the image of 146	-
++java.util.Map	core	1 default core today	records	src/java/util/Map.vs	yes, in the image of 146	-
++java.util.MissingFormatArgumentException	core	1 default core today	records	src/java/util/MissingFormatArgumentException.vs	yes, in the image of 146	-
++java.util.MissingFormatWidthException	core	1 default core today	records	src/java/util/MissingFormatWidthException.vs	yes, in the image of 146	-
++java.util.NoSuchElementException	core	1 default core today	records	src/java/util/NoSuchElementException.vs	yes, in the image of 146	-
++java.util.Optional	core	1 default core today	records	src/java/util/Optional.vs	yes, in the image of 146	-
++java.util.Random	core	1 default core today	records	src/java/util/Random.vs	yes, in the image of 146	-
++java.util.Set	core	1 default core today	records	src/java/util/Set.vs	yes, in the image of 146	-
++java.util.TimeZone	core	1 default core today	records	src/java/util/TimeZone.vs	yes, in the image of 146	-
++java.util.UUID	core	1 default core today	records	src/java/util/UUID.vs	yes, in the image of 146	-
++java.util.UnknownFormatConversionException	core	1 default core today	records	src/java/util/UnknownFormatConversionException.vs	yes, in the image of 146	-
++java.util.UnknownFormatFlagsException	core	1 default core today	records	src/java/util/UnknownFormatFlagsException.vs	yes, in the image of 146	-
++java.util.concurrent.Callable	core	1 default core today	records	src/java/util/concurrent/Callable.vs	yes, in the image of 146	-
++java.util.concurrent.CancellationException	core	1 default core today	records	src/java/util/concurrent/CancellationException.vs	yes, in the image of 146	-
++java.util.concurrent.CompletionException	core	1 default core today	records	src/java/util/concurrent/CompletionException.vs	yes, in the image of 146	-
++java.util.concurrent.CountDownLatch	core	1 default core today	records	src/java/util/concurrent/CountDownLatch.vs	yes, in the image of 146	-
++java.util.concurrent.ExecutionException	core	1 default core today	records	src/java/util/concurrent/ExecutionException.vs	yes, in the image of 146	-
++java.util.concurrent.ExecutorService	core	1 default core today	records	src/java/util/concurrent/ExecutorService.vs	yes, in the image of 146	-
++java.util.concurrent.Executors	core	1 default core today	records	src/java/util/concurrent/Executors.vs	yes, in the image of 146	-
++java.util.concurrent.Future	core	1 default core today	records	src/java/util/concurrent/Future.vs	yes, in the image of 146	-
++java.util.concurrent.FutureTask	core	1 default core today	records	src/java/util/concurrent/FutureTask.vs	yes, in the image of 146	-
++java.util.concurrent.RejectedExecutionException	core	1 default core today	records	src/java/util/concurrent/RejectedExecutionException.vs	yes, in the image of 146	-
++java.util.concurrent.ThreadPoolExecutor	core	1 default core today	records	src/java/util/concurrent/ThreadPoolExecutor.vs	yes, in the image of 146	-
++java.util.concurrent.TimeoutException	core	1 default core today	records	src/java/util/concurrent/TimeoutException.vs	yes, in the image of 146	-
++java.util.function.Predicate	core	1 default core today	records	src/java/util/function/Predicate.vs	yes, in the image of 146	-
++java.util.regex.Matcher	core	1 default core today	records	src/java/util/regex/Matcher.vs	yes, in the image of 146	-
++java.util.regex.Pattern	core	1 default core today	records	src/java/util/regex/Pattern.vs	yes, in the image of 146	-
++java.util.regex.PatternSyntaxException	core	1 default core today	records	src/java/util/regex/PatternSyntaxException.vs	yes, in the image of 146	-
++vs.interop	core	1 default core today	records	src/vs/interop.vs	yes, in the image of 146	-
++cohost.core	core	1 default core today	records	vendor/cohost-core/src/cohost/core.vs	yes, in the image of 146	-
++cohost.adapter	core	1 default core today	records	vendor/cohost/src/cohost/adapter.cljc	yes, in the image of 146	-
++cohost.atom	core	1 default core today	records	vendor/cohost/src/cohost/atom.cljc	yes, in the image of 146	-
++cohost.hosts.auto	core	1 default core today	records	vendor/cohost/src/cohost/hosts/auto.vs	yes, in the image of 146	-
++cohost.hosts.vs	core	1 default core today	records	vendor/cohost/src/cohost/hosts/vs.vs	yes, in the image of 146	-
++cohost.hosts.vs-core-fns	core	1 default core today	records	vendor/cohost/src/cohost/hosts/vs_core_fns.vs	yes, in the image of 146	-
++cohost.http	core	1 default core today	records	vendor/cohost/src/cohost/http.cljc	yes, in the image of 146	-
++cohost.io	core	1 default core today	records	vendor/cohost/src/cohost/io.cljc	yes, in the image of 146	-
++cohost.memory	core	1 default core today	records	vendor/cohost/src/cohost/memory.cljc	yes, in the image of 146	-
++cohost.scan	core	1 default core today	records	vendor/cohost/src/cohost/scan.cljc	yes, in the image of 146	-
++cohost.shim	core	1 default core today	records	vendor/cohost/src/cohost/shim.cljc	yes, in the image of 146	-
++cohost.sql	core	1 default core today	records	vendor/cohost/src/cohost/sql.cljc	yes, in the image of 146	-
++cohost.thread	core	1 default core today	records	vendor/cohost/src/cohost/thread.cljc	yes, in the image of 146	-
++cohost.unicode-ranges	core	1 default core today	records	vendor/cohost/src/cohost/unicode_ranges.cljc	yes, in the image of 146	-
++clojure.lang.Compiler	core	2 agreed	none	src/clojure/lang/Compiler.vs	yes: usermanager serves its 4 pages with it	-
++clojure.lang.LineNumberingPushbackReader	core	2 agreed	records	src/clojure/lang/LineNumberingPushbackReader.vs	unknown	-
++clojure.lang.LispReader$StringReader	core	2 agreed	none	src/clojure/lang/LispReader$StringReader.vs	yes: usermanager serves its 4 pages with it	-
++clojure.lang.MultiFn	core	2 agreed	none	src/clojure/lang/MultiFn.vs	yes: usermanager serves its 4 pages with it	-
++clojure.math	core	2 agreed	records	src/clojure/math.vs	unknown	-
++java.io.LineNumberReader	core	2 agreed	records	src/java/io/LineNumberReader.vs	unknown	-
++java.io.PipedInputStream	core	2 agreed	records	src/java/io/PipedInputStream.vs	yes: usermanager serves its 4 pages with it	-
++java.io.PipedOutputStream	core	2 agreed	records	src/java/io/PipedOutputStream.vs	yes: usermanager serves its 4 pages with it	-
++java.io.UncheckedIOException	core	2 agreed	records	src/java/io/UncheckedIOException.vs	unknown	-
++java.lang.Runtime	core	2 agreed	records	src/java/lang/Runtime.vs	yes: usermanager serves its 4 pages with it	-
++java.lang.StringBuffer	core	2 agreed	records	src/java/lang/StringBuffer.vs	unknown	-
++java.nio.charset.CharacterCodingException	core	2 agreed	records	src/java/nio/charset/CharacterCodingException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.charset.MalformedInputException	core	2 agreed	records	src/java/nio/charset/MalformedInputException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.AccessDeniedException	core	2 agreed	records	src/java/nio/file/AccessDeniedException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.DirectoryNotEmptyException	core	2 agreed	records	src/java/nio/file/DirectoryNotEmptyException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.FileAlreadyExistsException	core	2 agreed	records	src/java/nio/file/FileAlreadyExistsException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.FileSystemException	core	2 agreed	records	src/java/nio/file/FileSystemException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.Files	core	2 agreed	records	src/java/nio/file/Files.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.InvalidPathException	core	2 agreed	records	src/java/nio/file/InvalidPathException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.LinkOption	core	2 agreed	records	src/java/nio/file/LinkOption.vs	unknown	-
++java.nio.file.NoSuchFileException	core	2 agreed	records	src/java/nio/file/NoSuchFileException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.NotDirectoryException	core	2 agreed	records	src/java/nio/file/NotDirectoryException.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.Path	core	2 agreed	records	src/java/nio/file/Path.vs	yes: usermanager serves its 4 pages with it	-
++java.nio.file.Paths	core	2 agreed	records	src/java/nio/file/Paths.vs	unknown	-
++java.nio.file.StandardCopyOption	core	2 agreed	records	src/java/nio/file/StandardCopyOption.vs	unknown	-
++java.nio.file.StandardOpenOption	core	2 agreed	records	src/java/nio/file/StandardOpenOption.vs	unknown	-
++java.security.GeneralSecurityException	core	2 agreed	none	src/java/security/GeneralSecurityException.vs	yes: usermanager serves its 4 pages with it	-
++java.security.SecureRandom	core	2 agreed	none	src/java/security/SecureRandom.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.Clob	core	2 agreed	none	src/java/sql/Clob.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.Connection	core	2 agreed	none	src/java/sql/Connection.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.DriverManager	core	2 agreed	none	src/java/sql/DriverManager.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.ParameterMetaData	core	2 agreed	none	src/java/sql/ParameterMetaData.vs	unknown	-
++java.sql.PreparedStatement	core	2 agreed	none	src/java/sql/PreparedStatement.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.ResultSet	core	2 agreed	none	src/java/sql/ResultSet.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.ResultSetMetaData	core	2 agreed	none	src/java/sql/ResultSetMetaData.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.SQLException	core	2 agreed	none	src/java/sql/SQLException.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.Statement	core	2 agreed	none	src/java/sql/Statement.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.Timestamp	core	2 agreed	none	src/java/sql/Timestamp.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.Types	core	2 agreed	none	src/java/sql/Types.vs	yes: usermanager serves its 4 pages with it	-
++java.sql.Wrapper	core	2 agreed	none	src/java/sql/Wrapper.vs	yes: usermanager serves its 4 pages with it	-
++java.text.NumberFormat	core	2 agreed	none	src/java/text/NumberFormat.vs	yes: usermanager serves its 4 pages with it	-
++java.time.Instant	core	2 agreed	none	src/java/time/Instant.vs	yes: usermanager serves its 4 pages with it	-
++java.time.LocalDateTime	core	2 agreed	none	src/java/time/LocalDateTime.vs	yes: usermanager serves its 4 pages with it	-
++java.time.ZoneId	core	2 agreed	none	src/java/time/ZoneId.vs	yes: usermanager serves its 4 pages with it	-
++java.time.format.DateTimeFormatter	core	2 agreed	none	src/java/time/format/DateTimeFormatter.vs	yes: usermanager serves its 4 pages with it	-
++java.time.format.FormatStyle	core	2 agreed	none	src/java/time/format/FormatStyle.vs	yes: usermanager serves its 4 pages with it	-
++java.time.temporal.ChronoUnit	core	2 agreed	none	src/java/time/temporal/ChronoUnit.vs	yes: usermanager serves its 4 pages with it	-
++java.util.AbstractSequentialList	core	2 agreed	records	src/java/util/AbstractSequentialList.vs	yes: usermanager serves its 4 pages with it	-
++java.util.AbstractSet	core	2 agreed	records	src/java/util/AbstractSet.vs	unknown	-
++java.util.ArrayDeque	core	2 agreed	records	src/java/util/ArrayDeque.vs	unknown	-
++java.util.Base64	core	2 agreed	none	src/java/util/Base64.vs	yes: usermanager serves its 4 pages with it	-
++java.util.Collections	core	2 agreed	records	src/java/util/Collections.vs	unknown	-
++java.util.EmptyStackException	core	2 agreed	records	src/java/util/EmptyStackException.vs	unknown	-
++java.util.Enumeration	core	2 agreed	records	src/java/util/Enumeration.vs	yes: usermanager serves its 4 pages with it	-
++java.util.FormatterClosedException	core	2 agreed	records	src/java/util/FormatterClosedException.vs	unknown	-
++java.util.HashSet	core	2 agreed	records	src/java/util/HashSet.vs	unknown	-
++java.util.Hashtable	core	2 agreed	records	src/java/util/Hashtable.vs	yes: usermanager serves its 4 pages with it	-
++java.util.LinkedHashMap	core	2 agreed	records	src/java/util/LinkedHashMap.vs	unknown	-
++java.util.LinkedHashSet	core	2 agreed	records	src/java/util/LinkedHashSet.vs	unknown	-
++java.util.LinkedList	core	2 agreed	records	src/java/util/LinkedList.vs	yes: usermanager serves its 4 pages with it	-
++java.util.Locale	core	2 agreed	none	src/java/util/Locale.vs	yes: usermanager serves its 4 pages with it	-
++java.util.Objects	core	2 agreed	records	src/java/util/Objects.vs	unknown	-
++java.util.PriorityQueue	core	2 agreed	records	src/java/util/PriorityQueue.vs	unknown	-
++java.util.Properties	core	2 agreed	records	src/java/util/Properties.vs	yes: usermanager serves its 4 pages with it	-
++java.util.Stack	core	2 agreed	records	src/java/util/Stack.vs	unknown	-
++java.util.StringJoiner	core	2 agreed	records	src/java/util/StringJoiner.vs	unknown	-
++java.util.StringTokenizer	core	2 agreed	none	src/java/util/StringTokenizer.vs	yes: usermanager serves its 4 pages with it	-
++java.util.TreeMap	core	2 agreed	records	src/java/util/TreeMap.vs	unknown	-
++java.util.TreeSet	core	2 agreed	records	src/java/util/TreeSet.vs	unknown	-
++java.util.Vector	core	2 agreed	records	src/java/util/Vector.vs	unknown	-
++java.util.concurrent.BrokenBarrierException	core	2 agreed	records	src/java/util/concurrent/BrokenBarrierException.vs	unknown	-
++java.util.concurrent.CompletableFuture	core	2 agreed	records	src/java/util/concurrent/CompletableFuture.vs	unknown	-
++java.util.concurrent.ConcurrentHashMap	core	2 agreed	records	src/java/util/concurrent/ConcurrentHashMap.vs	unknown	-
++java.util.concurrent.Executor	core	2 agreed	records	src/java/util/concurrent/Executor.vs	unknown	-
++java.util.concurrent.ForkJoinPool	core	2 agreed	none	src/java/util/concurrent/ForkJoinPool.vs	yes: usermanager serves its 4 pages with it	-
++java.util.concurrent.ForkJoinTask	core	2 agreed	none	src/java/util/concurrent/ForkJoinTask.vs	yes: usermanager serves its 4 pages with it	-
++java.util.concurrent.ScheduledExecutorService	core	2 agreed	records	src/java/util/concurrent/ScheduledExecutorService.vs	yes: usermanager serves its 4 pages with it	-
++java.util.concurrent.TimeUnit	core	2 agreed	records	src/java/util/concurrent/TimeUnit.vs	yes: usermanager serves its 4 pages with it	-
++java.util.concurrent.atomic.AtomicBoolean	core	2 agreed	records	src/java/util/concurrent/atomic/AtomicBoolean.vs	unknown	-
++java.util.concurrent.atomic.AtomicInteger	core	2 agreed	records	src/java/util/concurrent/atomic/AtomicInteger.vs	unknown	-
++java.util.concurrent.atomic.AtomicLong	core	2 agreed	records	src/java/util/concurrent/atomic/AtomicLong.vs	unknown	-
++java.util.concurrent.atomic.AtomicReference	core	2 agreed	records	src/java/util/concurrent/atomic/AtomicReference.vs	unknown	-
++java.util.zip.CRC32	core	2 agreed	records	src/java/util/zip/CRC32.vs	unknown	-
++javax.crypto.Cipher	core	2 agreed	none	src/javax/crypto/Cipher.vs	yes: usermanager serves its 4 pages with it	-
++javax.crypto.Mac	core	2 agreed	none	src/javax/crypto/Mac.vs	yes: usermanager serves its 4 pages with it	-
++javax.crypto.spec.IvParameterSpec	core	2 agreed	none	src/javax/crypto/spec/IvParameterSpec.vs	yes: usermanager serves its 4 pages with it	-
++javax.crypto.spec.SecretKeySpec	core	2 agreed	none	src/javax/crypto/spec/SecretKeySpec.vs	yes: usermanager serves its 4 pages with it	-
++javax.sql.DataSource	core	2 agreed	none	src/javax/sql/DataSource.vs	yes: usermanager serves its 4 pages with it	-
++vs.base.crypto	core	2 agreed	none	src/vs/base/crypto.vs	yes: usermanager serves its 4 pages with it	-
++vs.base.net.bytes	core	2 agreed	none	src/vs/base/net/bytes.vs	yes: usermanager serves its 4 pages with it	-
++vs.cap	core	2 agreed	none	src/vs/cap.vs	yes: usermanager serves its 4 pages with it	-
++vs.cljs.json	core	2 agreed	none	src/vs/cljs/json.vs	yes: usermanager serves its 4 pages with it	-
++vs.cohost.leaves	core	2 agreed	none	src/vs/cohost/leaves.vs	yes: usermanager serves its 4 pages with it	-
++vs.cohost.report	core	2 agreed	none	src/vs/cohost/report.vs	unknown	-
++vs.cohost.sister	core	2 agreed	none	src/vs/cohost/sister.vs	yes: commons-lang3 launches with it (VS_CORE=vs, goal 1)	-
++vs.host	core	2 agreed	none	src/vs/host.vs	yes: usermanager serves its 4 pages with it	-
++vs.host.err	core	2 agreed	none	src/vs/host/err.vs	yes: usermanager serves its 4 pages with it	-
++vs.host.frame	core	2 agreed	none	src/vs/host/frame.vs	yes: usermanager serves its 4 pages with it	-
++vs.host.lower	core	2 agreed	none	src/vs/host/lower.vs	yes: usermanager serves its 4 pages with it	-
++vs.host.roots	core	2 agreed	none	src/vs/host/roots.vs	yes: usermanager serves its 4 pages with it	-
++vs.host.wasi	core	2 agreed	none	src/vs/host/wasi.vs	yes: usermanager serves its 4 pages with it	-
++vs.http.net	core	2 agreed	none	src/vs/http/net.vs	yes: usermanager serves its 4 pages with it	-
++vs.java-seqs	core	2 agreed	none	src/vs/java_seqs.vs	yes: usermanager serves its 4 pages with it	-
++clojure.core.protocols	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/core/protocols.clj	yes: usermanager serves its 4 pages with it	-
++clojure.core.reducers	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/core/reducers.clj	yes: usermanager serves its 4 pages with it	-
++clojure.core.server	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/core/server.clj	unknown	-
++clojure.core.specs.alpha	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/core/specs/alpha.clj	unknown	-
++clojure.data	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/data.clj	unknown	-
++clojure.datafy	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/datafy.clj	yes: usermanager serves its 4 pages with it	-
++clojure.inspector	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/inspector.clj	unknown	-
++clojure.instant	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/instant.clj	unknown	-
++clojure.java.basis	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/java/basis.clj	unknown	-
++clojure.java.basis.impl	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/java/basis/impl.clj	unknown	-
++clojure.java.browse	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/java/browse.clj	unknown	-
++clojure.java.browse-ui	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/java/browse_ui.clj	unknown	-
++clojure.java.javadoc	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/java/javadoc.clj	unknown	-
++clojure.java.process	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/java/process.clj	unknown	-
++clojure.java.shell	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/java/shell.clj	unknown	-
++clojure.main	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/main.clj	unknown	-
++clojure.parallel	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/parallel.clj	unknown	-
++clojure.reflect	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/reflect.clj	unknown	-
++clojure.repl.deps	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/repl/deps.clj	unknown	-
++clojure.spec.alpha	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/spec/alpha.clj	unknown	-
++clojure.spec.gen.alpha	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/spec/gen/alpha.clj	unknown	-
++clojure.spec.test.alpha	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/spec/test/alpha.clj	unknown	-
++clojure.stacktrace	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/stacktrace.clj	unknown	-
++clojure.test.junit	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/test/junit.clj	unknown	-
++clojure.test.tap	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/test/tap.clj	unknown	-
++clojure.tools.deps.interop	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/tools/deps/interop.clj	unknown	-
++clojure.uuid	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/uuid.clj	unknown	-
++clojure.xml	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/xml.clj	unknown	-
++clojure.zip	core	2 agreed	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/zip.clj	unknown	-
++cohost.ring	core	2 agreed	none	vendor/cohost/src/cohost/ring.cljc	yes: usermanager serves its 4 pages with it	-
++ring.adapter.jetty	core	2 agreed	none	vendor/cohost/src/ring/adapter/jetty.cljc	yes: usermanager serves its 4 pages with it	-
++cohost.bodies	records	3 VS's other libraries	none	src/cohost/bodies.vs	unknown	-
++goog.Uri	records	3 VS's other libraries	none	src/goog/Uri.vs	unknown	-
++goog.Uri.QueryData	records	3 VS's other libraries	none	src/goog/Uri/QueryData.vs	unknown	-
++goog.array	records	3 VS's other libraries	none	src/goog/array.vs	unknown	-
++goog.async.nextTick	records	3 VS's other libraries	none	src/goog/async/nextTick.vs	unknown	-
++goog.events	records	3 VS's other libraries	none	src/goog/events.vs	unknown	-
++goog.math.Long	records	3 VS's other libraries	none	src/goog/math/Long.vs	unknown	-
++goog.net.XhrIo	records	3 VS's other libraries	none	src/goog/net/XhrIo.vs	unknown	-
++goog.object	records	3 VS's other libraries	none	src/goog/object.vs	unknown	-
++goog.string	records	3 VS's other libraries	none	src/goog/string.vs	unknown	-
++goog.string.format	records	3 VS's other libraries	none	src/goog/string/format.vs	unknown	-
++js.Array	records	3 VS's other libraries	none	src/js/Array.vs	unknown	-
++js.Date	records	3 VS's other libraries	none	src/js/Date.vs	unknown	-
++js.Error	records	3 VS's other libraries	none	src/js/Error.vs	unknown	-
++js.Function	records	3 VS's other libraries	none	src/js/Function.vs	unknown	-
++js.JSON	records	3 VS's other libraries	none	src/js/JSON.vs	unknown	-
++js.Map	records	3 VS's other libraries	none	src/js/Map.vs	unknown	-
++js.Math	records	3 VS's other libraries	none	src/js/Math.vs	unknown	-
++js.Number	records	3 VS's other libraries	none	src/js/Number.vs	unknown	-
++js.Object	records	3 VS's other libraries	none	src/js/Object.vs	unknown	-
++js.Promise	records	3 VS's other libraries	none	src/js/Promise.vs	unknown	-
++js.RegExp	records	3 VS's other libraries	none	src/js/RegExp.vs	unknown	-
++js.Set	records	3 VS's other libraries	none	src/js/Set.vs	unknown	-
++js.String	records	3 VS's other libraries	none	src/js/String.vs	unknown	-
++js.Symbol	records	3 VS's other libraries	none	src/js/Symbol.vs	unknown	-
++js.WeakMap	records	3 VS's other libraries	none	src/js/WeakMap.vs	unknown	-
++js.console	records	3 VS's other libraries	none	src/js/console.vs	unknown	-
++js.globals	records	3 VS's other libraries	none	src/js/globals.vs	unknown	-
++js.performance	records	3 VS's other libraries	none	src/js/performance.vs	unknown	-
++vs.aegis.ballot	records	3 VS's other libraries	none	src/vs/aegis/ballot.vs	unknown	-
++vs.aegis.claims	records	3 VS's other libraries	none	src/vs/aegis/claims.vs	unknown	-
++vs.aegis.clsag	records	3 VS's other libraries	none	src/vs/aegis/clsag.vs	unknown	-
++vs.aegis.commit	records	3 VS's other libraries	none	src/vs/aegis/commit.vs	unknown	-
++vs.aegis.header	records	3 VS's other libraries	none	src/vs/aegis/header.vs	unknown	-
++vs.aegis.merkle	records	3 VS's other libraries	none	src/vs/aegis/merkle.vs	unknown	-
++vs.aegis.regions	records	3 VS's other libraries	none	src/vs/aegis/regions.vs	unknown	-
++vs.aegis.session	records	3 VS's other libraries	none	src/vs/aegis/session.vs	unknown	-
++vs.alpha	records	3 VS's other libraries	none	src/vs/alpha.vs	unknown	-
++vs.alpha.col	records	3 VS's other libraries	none	src/vs/alpha/col.vs	unknown	-
++vs.alpha.ds	records	3 VS's other libraries	none	src/vs/alpha/ds.vs	unknown	-
++vs.alpha.tensor	records	3 VS's other libraries	none	src/vs/alpha/tensor.vs	unknown	-
++vs.array	records	3 VS's other libraries	none	src/vs/array.vs	unknown	-
++vs.atom	records	3 VS's other libraries	none	src/vs/atom.vs	unknown	-
++vs.base.atom	records	3 VS's other libraries	none	src/vs/base/atom.vs	unknown	-
++vs.base.bin	records	3 VS's other libraries	records	src/vs/base/bin.vs	unknown	-
++vs.base.http	records	3 VS's other libraries	none	src/vs/base/http.vs	unknown	-
++vs.base.http-server	records	3 VS's other libraries	none	src/vs/base/http_server.vs	unknown	-
++vs.base.net.blobs	records	3 VS's other libraries	none	src/vs/base/net/blobs.vs	unknown	-
++vs.base.net.crypto	records	3 VS's other libraries	none	src/vs/base/net/crypto.vs	unknown	-
++vs.base.net.graft	records	3 VS's other libraries	none	src/vs/base/net/graft.vs	unknown	-
++vs.base.net.pages	records	3 VS's other libraries	none	src/vs/base/net/pages.vs	unknown	-
++vs.base.net.snapshot	records	3 VS's other libraries	none	src/vs/base/net/snapshot.vs	unknown	-
++vs.base.net.tree	records	3 VS's other libraries	none	src/vs/base/net/tree.vs	unknown	-
++vs.base.net.walk	records	3 VS's other libraries	none	src/vs/base/net/walk.vs	unknown	-
++vs.base.net.wire	records	3 VS's other libraries	none	src/vs/base/net/wire.vs	unknown	-
++vs.base.region	records	3 VS's other libraries	records	src/vs/base/region.vs	unknown	-
++vs.base.thread	records	3 VS's other libraries	records	src/vs/base/thread.vs	unknown	-
++vs.base.wire	records	3 VS's other libraries	none	src/vs/base/wire.vs	unknown	-
++vs.bin	records	3 VS's other libraries	none	src/vs/bin.vs	unknown	-
++vs.browser.cdp	records	3 VS's other libraries	none	src/vs/browser/cdp.vs	unknown	-
++vs.browser.serve	records	3 VS's other libraries	none	src/vs/browser/serve.vs	unknown	-
++vs.cf.analytics	records	3 VS's other libraries	none	src/vs/cf/analytics.vs	unknown	-
++vs.cf.d1	records	3 VS's other libraries	none	src/vs/cf/d1.vs	unknown	-
++vs.cf.kv	records	3 VS's other libraries	none	src/vs/cf/kv.vs	unknown	-
++vs.cf.worker	records	3 VS's other libraries	none	src/vs/cf/worker.vs	unknown	-
++vs.cljs	records	3 VS's other libraries	none	src/vs/cljs.vs	unknown	-
++vs.cljs.seq	records	3 VS's other libraries	none	src/vs/cljs/seq.vs	unknown	-
++vs.cljs.string	records	3 VS's other libraries	none	src/vs/cljs/string.vs	unknown	-
++vs.clock	records	3 VS's other libraries	none	src/vs/clock.vs	unknown	-
++vs.codec	records	3 VS's other libraries	none	src/vs/codec.vs	unknown	-
++vs.compare	records	3 VS's other libraries	none	src/vs/compare.vs	unknown	-
++vs.crc32	records	3 VS's other libraries	none	src/vs/crc32.vs	unknown	-
++vs.crypto	records	3 VS's other libraries	none	src/vs/crypto.vs	unknown	-
++vs.cst	records	3 VS's other libraries	none	src/vs/cst.vs	unknown	-
++vs.dataset	records	3 VS's other libraries	none	src/vs/dataset.vs	unknown	-
++vs.dataset.argops	records	3 VS's other libraries	none	src/vs/dataset/argops.vs	unknown	-
++vs.dataset.batch	records	3 VS's other libraries	none	src/vs/dataset/batch.vs	unknown	-
++vs.dataset.functional	records	3 VS's other libraries	none	src/vs/dataset/functional.vs	unknown	-
++vs.deftype	records	3 VS's other libraries	none	src/vs/deftype.vs	unknown	-
++vs.digest	records	3 VS's other libraries	none	src/vs/digest.vs	unknown	-
++vs.dom	records	3 VS's other libraries	none	src/vs/dom.vs	unknown	-
++vs.dom.codec	records	3 VS's other libraries	none	src/vs/dom/codec.vs	unknown	-
++vs.dom.core	records	3 VS's other libraries	none	src/vs/dom/core.vs	unknown	-
++vs.dom.headless	records	3 VS's other libraries	none	src/vs/dom/headless.vs	unknown	-
++vs.edn	records	3 VS's other libraries	none	src/vs/edn.vs	unknown	-
++vs.encoding	records	3 VS's other libraries	none	src/vs/encoding.vs	unknown	-
++vs.fetch	records	3 VS's other libraries	none	src/vs/fetch.vs	unknown	-
++vs.file	records	3 VS's other libraries	none	src/vs/file.vs	unknown	-
++vs.flat	records	3 VS's other libraries	none	src/vs/flat.vs	unknown	-
++vs.flat.build	records	3 VS's other libraries	none	src/vs/flat/build.vs	unknown	-
++vs.flat.check	records	3 VS's other libraries	none	src/vs/flat/check.vs	unknown	-
++vs.flat.chunk	records	3 VS's other libraries	none	src/vs/flat/chunk.vs	unknown	-
++vs.flat.column	records	3 VS's other libraries	none	src/vs/flat/column.vs	unknown	-
++vs.flat.container	records	3 VS's other libraries	none	src/vs/flat/container.vs	unknown	-
++vs.flat.contract	records	3 VS's other libraries	none	src/vs/flat/contract.vs	unknown	-
++vs.flat.freeze	records	3 VS's other libraries	none	src/vs/flat/freeze.vs	unknown	-
++vs.flat.image	records	3 VS's other libraries	none	src/vs/flat/image.vs	unknown	-
++vs.flat.io	records	3 VS's other libraries	none	src/vs/flat/io.vs	unknown	-
++vs.flat.place	records	3 VS's other libraries	none	src/vs/flat/place.vs	unknown	-
++vs.flat.sio	records	3 VS's other libraries	none	src/vs/flat/sio.vs	unknown	-
++vs.flat.sister	records	3 VS's other libraries	none	src/vs/flat/sister.vs	unknown	-
++vs.flat.source	records	3 VS's other libraries	none	src/vs/flat/source.vs	unknown	-
++vs.flat.stream	records	3 VS's other libraries	none	src/vs/flat/stream.vs	unknown	-
++vs.flat.transfer	records	3 VS's other libraries	none	src/vs/flat/transfer.vs	unknown	-
++vs.fsync	records	3 VS's other libraries	none	src/vs/fsync.vs	unknown	-
++vs.host.dispatch	records	3 VS's other libraries	none	src/vs/host/dispatch.vs	unknown	-
++vs.http	records	3 VS's other libraries	none	src/vs/http.vs	unknown	-
++vs.http.router	records	3 VS's other libraries	none	src/vs/http/router.vs	unknown	-
++vs.http.url	records	3 VS's other libraries	none	src/vs/http/url.vs	unknown	-
++vs.http-server	records	3 VS's other libraries	none	src/vs/http_server.vs	unknown	-
++vs.jlog	records	3 VS's other libraries	none	src/vs/jlog.vs	unknown	-
++vs.json	records	3 VS's other libraries	none	src/vs/json.vs	unknown	-
++vs.keyring	records	3 VS's other libraries	none	src/vs/keyring.vs	unknown	-
++vs.list	records	3 VS's other libraries	none	src/vs/list.vs	unknown	-
++vs.map	records	3 VS's other libraries	none	src/vs/map.vs	unknown	-
++vs.map-entry	records	3 VS's other libraries	none	src/vs/map_entry.vs	unknown	-
++vs.math	records	3 VS's other libraries	none	src/vs/math.vs	unknown	-
++vs.mem	records	3 VS's other libraries	none	src/vs/mem.vs	unknown	-
++vs.memstat	records	3 VS's other libraries	none	src/vs/memstat.vs	unknown	-
++vs.merkle	records	3 VS's other libraries	none	src/vs/merkle.vs	unknown	-
++vs.meter	records	3 VS's other libraries	none	src/vs/meter.vs	unknown	-
++vs.meter.input	records	3 VS's other libraries	none	src/vs/meter/input.vs	unknown	-
++vs.meter.schedule	records	3 VS's other libraries	records	src/vs/meter/schedule.vs	unknown	-
++vs.net	records	3 VS's other libraries	none	src/vs/net.vs	unknown	-
++vs.net.blobs	records	3 VS's other libraries	none	src/vs/net/blobs.vs	unknown	-
++vs.net.broker	records	3 VS's other libraries	none	src/vs/net/broker.vs	unknown	-
++vs.net.bytes	records	3 VS's other libraries	none	src/vs/net/bytes.vs	unknown	-
++vs.net.crypto	records	3 VS's other libraries	none	src/vs/net/crypto.vs	unknown	-
++vs.net.graft	records	3 VS's other libraries	none	src/vs/net/graft.vs	unknown	-
++vs.net.pages	records	3 VS's other libraries	none	src/vs/net/pages.vs	unknown	-
++vs.net.presign	records	3 VS's other libraries	none	src/vs/net/presign.vs	unknown	-
++vs.net.route	records	3 VS's other libraries	none	src/vs/net/route.vs	unknown	-
++vs.net.run	records	3 VS's other libraries	none	src/vs/net/run.vs	unknown	-
++vs.net.s3-sign	records	3 VS's other libraries	none	src/vs/net/s3_sign.vs	unknown	-
++vs.net.snapshot	records	3 VS's other libraries	none	src/vs/net/snapshot.vs	unknown	-
++vs.net.store	records	3 VS's other libraries	none	src/vs/net/store.vs	unknown	-
++vs.net.wire	records	3 VS's other libraries	none	src/vs/net/wire.vs	unknown	-
++vs.nexus	records	3 VS's other libraries	none	src/vs/nexus.vs	unknown	-
++vs.numeric	records	3 VS's other libraries	none	src/vs/numeric.vs	unknown	-
++vs.obj	records	3 VS's other libraries	none	src/vs/obj.vs	unknown	-
++vs.protocol	records	3 VS's other libraries	none	src/vs/protocol.vs	unknown	-
++vs.read-region	records	3 VS's other libraries	none	src/vs/read_region.vs	unknown	-
++vs.record	records	3 VS's other libraries	none	src/vs/record.vs	unknown	-
++vs.region	records	3 VS's other libraries	none	src/vs/region.vs	unknown	-
++vs.replicant	records	3 VS's other libraries	none	src/vs/replicant.vs	unknown	-
++vs.retire	records	3 VS's other libraries	none	src/vs/retire.vs	unknown	-
++vs.sandbox-meter	records	3 VS's other libraries	none	src/vs/sandbox_meter.vs	unknown	-
++vs.session	records	3 VS's other libraries	none	src/vs/session.vs	unknown	-
++vs.set	records	3 VS's other libraries	none	src/vs/set.vs	unknown	-
++vs.signing	records	3 VS's other libraries	none	src/vs/signing.vs	unknown	-
++vs.sorted	records	3 VS's other libraries	none	src/vs/sorted.vs	unknown	-
++vs.src-api	records	3 VS's other libraries	none	src/vs/src_api.vs	unknown	-
++vs.stm	records	3 VS's other libraries	none	src/vs/stm.vs	unknown	-
++vs.tally	records	3 VS's other libraries	none	src/vs/tally.vs	unknown	-
++vs.tensor	records	3 VS's other libraries	none	src/vs/tensor.vs	unknown	-
++vs.term.io	records	3 VS's other libraries	none	src/vs/term/io.vs	unknown	-
++vs.term.lineedit	records	3 VS's other libraries	none	src/vs/term/lineedit.vs	unknown	-
++vs.thread	records	3 VS's other libraries	none	src/vs/thread.vs	unknown	-
++vs.thread.domain	records	3 VS's other libraries	none	src/vs/thread/domain.vs	unknown	-
++vs.thread.net	records	3 VS's other libraries	none	src/vs/thread/net.vs	unknown	-
++vs.thread.pool	records	3 VS's other libraries	none	src/vs/thread/pool.vs	unknown	-
++vs.thread.probe	records	3 VS's other libraries	none	src/vs/thread/probe.vs	unknown	-
++vs.thread.server	records	3 VS's other libraries	none	src/vs/thread/server.vs	unknown	-
++vs.time	records	3 VS's other libraries	none	src/vs/time.vs	unknown	-
++vs.toolchain.sha256	records	3 VS's other libraries	records	src/vs/toolchain/sha256.vs	unknown	-
++vs.type	records	3 VS's other libraries	none	src/vs/type.vs	unknown	-
++vs.uuid	records	3 VS's other libraries	none	src/vs/uuid.vs	unknown	-
++vs.vec	records	3 VS's other libraries	none	src/vs/vec.vs	unknown	-
++vs.view	records	3 VS's other libraries	none	src/vs/view.vs	unknown	-
++vs.vsfmt	records	3 VS's other libraries	none	src/vs/vsfmt.vs	unknown	-
++vs.wasm.cabi	records	3 VS's other libraries	none	src/vs/wasm/cabi.vs	unknown	-
++vs.wasm.guest	records	3 VS's other libraries	none	src/vs/wasm/guest.vs	unknown	-
++vs.wasm.module-macro	records	3 VS's other libraries	none	src/vs/wasm/module_macro.vs	unknown	-
++vs.wasm.parse	records	3 VS's other libraries	none	src/vs/wasm/parse.vs	unknown	-
++vs.wasm.recognize	records	3 VS's other libraries	none	src/vs/wasm/recognize.vs	unknown	-
++vs.wasm.transpile	records	3 VS's other libraries	none	src/vs/wasm/transpile.vs	unknown	-
++vs.wasm.types	records	3 VS's other libraries	none	src/vs/wasm/types.vs	unknown	-
++vs.watcher	records	3 VS's other libraries	none	src/vs/watcher.vs	unknown	-
++vs.wire	records	3 VS's other libraries	none	src/vs/wire.vs	unknown	-
++eve.text	records	3 VS's other libraries	none	vendor/eve-text/src/eve/text.cljc	unknown	-
++eve.text.store	records	3 VS's other libraries	none	vendor/eve-text/src/eve/text/store.vs	unknown	-
++eve.codec	records	3 VS's other libraries	records	vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc	unknown	-
++eve.core	records	3 VS's other libraries	records	vendor/eve/adapters/coll/protocols/src/eve/core.clj	unknown	-
++eve.host-completion	records	3 VS's other libraries	none	vendor/eve/adapters/completion/clojure/src/eve/host_completion.cljc	unknown	-
++eve.host	records	3 VS's other libraries	records	vendor/eve/adapters/core/vs/src/eve/host.vs	unknown	-
++eve.crypto	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/crypto.cljc	unknown	-
++eve.net.aes	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc	unknown	-
++eve.net.bignum	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc	unknown	-
++eve.net.bigops	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc	unknown	-
++eve.net.ed25519	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc	unknown	-
++eve.net.edwards	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc	unknown	-
++eve.net.ell2	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc	unknown	-
++eve.net.gcm	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc	unknown	-
++eve.net.portable-crypto	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc	unknown	-
++eve.net.sha256	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc	unknown	-
++eve.net.sha512	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc	unknown	-
++eve.net.xxh3	records	3 VS's other libraries	records	vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc	unknown	-
++eve.dom.vs-host	records	3 VS's other libraries	none	vendor/eve/adapters/dom/vs/src/eve/dom/vs_host.vs	unknown	-
++eve.encoding	records	3 VS's other libraries	records	vendor/eve/adapters/encoding/vs/src/eve/encoding.vs	unknown	-
++eve.flat-io	records	3 VS's other libraries	records	vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc	unknown	-
++eve.gc	records	3 VS's other libraries	none	vendor/eve/adapters/gc/none/src/eve/gc.cljc	unknown	-
++eve.http-server	records	3 VS's other libraries	none	vendor/eve/adapters/http-server/vs/src/eve/http_server.vs	unknown	-
++eve.http	records	3 VS's other libraries	none	vendor/eve/adapters/http/vs/src/eve/http.vs	unknown	-
++eve.int32	records	3 VS's other libraries	records	vendor/eve/adapters/int32/vs/src/eve/int32.vs	unknown	-
++eve.process	records	3 VS's other libraries	records	vendor/eve/adapters/process/vs/src/eve/process.vs	unknown	-
++eve.region	records	3 VS's other libraries	records	vendor/eve/adapters/region/vs/src/eve/region.vs	unknown	-
++eve.slab-io	records	3 VS's other libraries	records	vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs	unknown	-
++eve.process-slab	records	3 VS's other libraries	records	vendor/eve/adapters/slab/heap/src/eve/process_slab.cljc	unknown	-
++eve.thread-host	records	3 VS's other libraries	records	vendor/eve/adapters/thread/vs/src/eve/thread_host.vs	unknown	-
++eve.types	records	3 VS's other libraries	records	vendor/eve/adapters/types/vs/src/eve/types.vs	unknown	-
++eve.xxh3	records	3 VS's other libraries	records	vendor/eve/adapters/xxh3/portable/src/eve/xxh3.cljc	unknown	-
++eve.aegis.ballot	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/ballot.cljc	unknown	-
++eve.aegis.claims	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/claims.cljc	unknown	-
++eve.aegis.clsag	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/clsag.cljc	unknown	-
++eve.aegis.commit	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/commit.cljc	unknown	-
++eve.aegis.h2c	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/h2c.cljc	unknown	-
++eve.aegis.hpke	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/hpke.cljc	unknown	-
++eve.aegis.merkle	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/merkle.cljc	unknown	-
++eve.aegis.regions	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/regions.cljc	unknown	-
++eve.aegis.rsabssa	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/rsabssa.cljc	unknown	-
++eve.aegis.session	records	3 VS's other libraries	none	vendor/eve/apps/aegis/src/eve/aegis/session.cljc	unknown	-
++eve.net.atom	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/atom.cljc	unknown	-
++eve.net.blobs	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/blobs.cljc	unknown	-
++eve.net.broker	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/broker.cljc	unknown	-
++eve.net.broker-disk	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/broker_disk.cljc	unknown	-
++eve.net.codec	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/codec.cljc	unknown	-
++eve.net.crypto	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/crypto.cljc	unknown	-
++eve.net.gateway	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/gateway.cljc	unknown	-
++eve.net.graft	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/graft.cljc	unknown	-
++eve.net.pages	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/pages.cljc	unknown	-
++eve.net.platform	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/platform.cljc	unknown	-
++eve.net.presign	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/presign.cljc	unknown	-
++eve.net.route	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/route.cljc	unknown	-
++eve.net.run	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/run.cljc	unknown	-
++eve.net.snapshot	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/snapshot.cljc	unknown	-
++eve.net.store	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/store.cljc	unknown	-
++eve.net.wire	records	3 VS's other libraries	none	vendor/eve/apps/network-atoms/src/eve/net/wire.cljc	unknown	-
++eve.alpha	records	3 VS's other libraries	none	vendor/eve/src/eve/alpha.cljc	unknown	-
++eve.alpha.col	records	3 VS's other libraries	none	vendor/eve/src/eve/alpha/col.cljc	unknown	-
++eve.alpha.ds	records	3 VS's other libraries	none	vendor/eve/src/eve/alpha/ds.cljc	unknown	-
++eve.alpha.tensor	records	3 VS's other libraries	none	vendor/eve/src/eve/alpha/tensor.cljc	unknown	-
++eve.array	records	3 VS's other libraries	records	vendor/eve/src/eve/array.cljc	unknown	-
++eve.atom	records	3 VS's other libraries	records	vendor/eve/src/eve/atom.cljc	unknown	-
++eve.bin	records	3 VS's other libraries	records	vendor/eve/src/eve/bin.cljc	unknown	-
++eve.clock	records	3 VS's other libraries	none	vendor/eve/src/eve/clock.cljc	unknown	-
++eve.coll	records	3 VS's other libraries	records	vendor/eve/src/eve/coll.cljc	unknown	-
++eve.compare	records	3 VS's other libraries	none	vendor/eve/src/eve/compare.cljc	unknown	-
++eve.crc32	records	3 VS's other libraries	records	vendor/eve/src/eve/crc32.cljc	unknown	-
++eve.crypto-io	records	3 VS's other libraries	records	vendor/eve/src/eve/crypto_io.cljc	unknown	-
++eve.dataset	records	3 VS's other libraries	none	vendor/eve/src/eve/dataset.cljc	unknown	-
++eve.dataset.argops	records	3 VS's other libraries	none	vendor/eve/src/eve/dataset/argops.cljc	unknown	-
++eve.dataset.batch	records	3 VS's other libraries	none	vendor/eve/src/eve/dataset/batch.cljc	unknown	-
++eve.dataset.functional	records	3 VS's other libraries	none	vendor/eve/src/eve/dataset/functional.cljc	unknown	-
++eve.deftype	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype.cljc	unknown	-
++eve.deftype.array	records	3 VS's other libraries	none	vendor/eve/src/eve/deftype/array.cljc	unknown	-
++eve.deftype.macros	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype/macros.cljc	unknown	-
++eve.deftype.registry	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype/registry.cljc	unknown	-
++eve.deftype.slab-runtime	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype/slab_runtime.cljc	unknown	-
++eve.deftype.value-buffer	records	3 VS's other libraries	none	vendor/eve/src/eve/deftype/value_buffer.cljc	unknown	-
++eve.deftype-proto	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto.cljc	unknown	-
++eve.deftype-proto.alloc	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/alloc.cljc	unknown	-
++eve.deftype-proto.coalesc	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/coalesc.cljc	unknown	-
++eve.deftype-proto.data	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/data.cljc	unknown	-
++eve.deftype-proto.emission	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/emission.cljc	unknown	-
++eve.deftype-proto.macros	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/macros.cljc	unknown	-
++eve.deftype-proto.macros.registry	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/macros/registry.cljc	unknown	-
++eve.deftype-proto.proto-map	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/proto_map.cljc	unknown	-
++eve.deftype-proto.serialize	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/serialize.cljc	unknown	-
++eve.deftype-proto.sio	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/sio.cljc	unknown	-
++eve.deftype-proto.type-io	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/type_io.cljc	unknown	-
++eve.deftype-proto.vocab	records	3 VS's other libraries	records	vendor/eve/src/eve/deftype_proto/vocab.cljc	unknown	-
++eve.digest	records	3 VS's other libraries	records	vendor/eve/src/eve/digest.cljc	unknown	-
++eve.dom.codec	records	3 VS's other libraries	none	vendor/eve/src/eve/dom/codec.cljc	unknown	-
++eve.dom.core	records	3 VS's other libraries	none	vendor/eve/src/eve/dom/core.cljc	unknown	-
++eve.dom.headless	records	3 VS's other libraries	none	vendor/eve/src/eve/dom/headless.cljc	unknown	-
++eve.edn	records	3 VS's other libraries	none	vendor/eve/src/eve/edn.cljc	unknown	-
++eve.fast-proto	records	3 VS's other libraries	records	vendor/eve/src/eve/fast_proto.cljc	unknown	-
++eve.flat	records	3 VS's other libraries	none	vendor/eve/src/eve/flat.cljc	unknown	-
++eve.flat.build	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/build.cljc	unknown	-
++eve.flat.check	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/check.cljc	unknown	-
++eve.flat.chunk	records	3 VS's other libraries	records	vendor/eve/src/eve/flat/chunk.cljc	unknown	-
++eve.flat.column	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/column.cljc	unknown	-
++eve.flat.container	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/container.cljc	unknown	-
++eve.flat.contract	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/contract.cljc	unknown	-
++eve.flat.freeze	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/freeze.cljc	unknown	-
++eve.flat.image	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/image.cljc	unknown	-
++eve.flat.io	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/io.cljc	unknown	-
++eve.flat.pack-plain	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/pack_plain.cljs	unknown	-
++eve.flat.place	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/place.cljc	unknown	-
++eve.flat.sio	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/sio.cljc	unknown	-
++eve.flat.sister	records	3 VS's other libraries	records	vendor/eve/src/eve/flat/sister.cljc	unknown	-
++eve.flat.source	records	3 VS's other libraries	records	vendor/eve/src/eve/flat/source.cljc	unknown	-
++eve.flat.stream	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/stream.cljc	unknown	-
++eve.flat.transfer	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/transfer.cljc	unknown	-
++eve.flat.transit	records	3 VS's other libraries	none	vendor/eve/src/eve/flat/transit.cljc	unknown	-
++eve.fsync	records	3 VS's other libraries	records	vendor/eve/src/eve/fsync.cljc	unknown	-
++eve.guard	records	3 VS's other libraries	records	vendor/eve/src/eve/guard.clj	unknown	-
++eve.hamt-batch	records	3 VS's other libraries	records	vendor/eve/src/eve/hamt_batch.cljc	unknown	-
++eve.hamt-util	records	3 VS's other libraries	records	vendor/eve/src/eve/hamt_util.cljc	unknown	-
++eve.jlog	records	3 VS's other libraries	records	vendor/eve/src/eve/jlog.cljc	unknown	-
++eve.keyring	records	3 VS's other libraries	none	vendor/eve/src/eve/keyring.cljc	unknown	-
++eve.list	records	3 VS's other libraries	records	vendor/eve/src/eve/list.cljc	unknown	-
++eve.map	records	3 VS's other libraries	records	vendor/eve/src/eve/map.cljc	unknown	-
++eve.map-entry	records	3 VS's other libraries	none	vendor/eve/src/eve/map_entry.cljc	unknown	-
++eve.math	records	3 VS's other libraries	none	vendor/eve/src/eve/math.cljc	unknown	-
++eve.mem	records	3 VS's other libraries	records	vendor/eve/src/eve/mem.cljc	unknown	-
++eve.net.bytes	records	3 VS's other libraries	records	vendor/eve/src/eve/net/bytes.cljc	unknown	-
++eve.net.json	records	3 VS's other libraries	none	vendor/eve/src/eve/net/json.cljc	unknown	-
++eve.net.u64	records	3 VS's other libraries	records	vendor/eve/src/eve/net/u64.cljc	unknown	-
++eve.numeric	records	3 VS's other libraries	none	vendor/eve/src/eve/numeric.cljc	unknown	-
++eve.obj	records	3 VS's other libraries	records	vendor/eve/src/eve/obj.cljc	unknown	-
++eve.obj.impl	records	3 VS's other libraries	records	vendor/eve/src/eve/obj/impl.cljc	unknown	-
++eve.platform	records	3 VS's other libraries	records	vendor/eve/src/eve/platform.cljc	unknown	-
++eve.protocol	records	3 VS's other libraries	none	vendor/eve/src/eve/protocol.cljc	unknown	-
++eve.read-region	records	3 VS's other libraries	records	vendor/eve/src/eve/read_region.cljc	unknown	-
++eve.record	records	3 VS's other libraries	none	vendor/eve/src/eve/record.cljc	unknown	-
++eve.record-context	records	3 VS's other libraries	none	vendor/eve/src/eve/record_context.cljc	unknown	-
++eve.retire	records	3 VS's other libraries	records	vendor/eve/src/eve/retire.cljc	unknown	-
++eve.rseq	records	3 VS's other libraries	records	vendor/eve/src/eve/rseq.cljc	unknown	-
++eve.set	records	3 VS's other libraries	records	vendor/eve/src/eve/set.cljc	unknown	-
++eve.sorted	records	3 VS's other libraries	none	vendor/eve/src/eve/sorted.cljc	unknown	-
++eve.stm	records	3 VS's other libraries	none	vendor/eve/src/eve/stm.cljc	unknown	-
++eve.tally	records	3 VS's other libraries	records	vendor/eve/src/eve/tally.cljc	unknown	-
++eve.tensor	records	3 VS's other libraries	none	vendor/eve/src/eve/tensor.cljc	unknown	-
++eve.thread	records	3 VS's other libraries	records	vendor/eve/src/eve/thread.cljc	unknown	-
++eve.thread.cell	records	3 VS's other libraries	records	vendor/eve/src/eve/thread/cell.cljc	unknown	-
++eve.thread.descriptor	records	3 VS's other libraries	records	vendor/eve/src/eve/thread/descriptor.cljc	unknown	-
++eve.thread.domain	records	3 VS's other libraries	none	vendor/eve/src/eve/thread/domain.cljc	unknown	-
++eve.thread.fold	records	3 VS's other libraries	records	vendor/eve/src/eve/thread/fold.cljc	unknown	-
++eve.thread.future	records	3 VS's other libraries	records	vendor/eve/src/eve/thread/future.cljc	unknown	-
++eve.thread.meta	records	3 VS's other libraries	none	vendor/eve/src/eve/thread/meta.cljc	unknown	-
++eve.thread.net	records	3 VS's other libraries	none	vendor/eve/src/eve/thread/net.cljc	unknown	-
++eve.thread.pool	records	3 VS's other libraries	records	vendor/eve/src/eve/thread/pool.cljc	unknown	-
++eve.thread.probe	records	3 VS's other libraries	none	vendor/eve/src/eve/thread/probe.cljc	unknown	-
++eve.thread.rung	records	3 VS's other libraries	none	vendor/eve/src/eve/thread/rung.cljc	unknown	-
++eve.thread.server	records	3 VS's other libraries	none	vendor/eve/src/eve/thread/server.cljc	unknown	-
++eve.thread.task	records	3 VS's other libraries	records	vendor/eve/src/eve/thread/task.cljc	unknown	-
++eve.type	records	3 VS's other libraries	none	vendor/eve/src/eve/type.cljc	unknown	-
++eve.type-readers	records	3 VS's other libraries	records	vendor/eve/src/eve/type_readers.cljc	unknown	-
++eve.uuid	records	3 VS's other libraries	none	vendor/eve/src/eve/uuid.cljc	unknown	-
++eve.vec	records	3 VS's other libraries	records	vendor/eve/src/eve/vec.cljc	unknown	-
++eve.view	records	3 VS's other libraries	none	vendor/eve/src/eve/view.cljc	unknown	-
++eve.wire	records	3 VS's other libraries	none	vendor/eve/src/eve/wire.cljc	unknown	-
++clojure.core	except	-	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/core.clj	-	served as cohost.core, which is in the core
++clojure.edn	except	-	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/edn.clj	-	served by VS's core from its own functions (analyzer_scope.vs carried-publics); its file is not read
++clojure.pprint	except	-	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/pprint.clj	-	served by VS's core from its own functions (analyzer_scope.vs carried-publics); its file is not read
++clojure.repl	except	-	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/repl.clj	-	served by VS's core from its own functions (analyzer_scope.vs carried-publics); its file is not read
++clojure.string	except	-	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/string.clj	-	served by VS's core from its own functions (analyzer_scope.vs carried-publics); its file is not read
++clojure.template	except	-	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/template.clj	-	served by VS's core from its own functions (analyzer_scope.vs carried-publics); its file is not read
++clojure.test	except	-	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/test.clj	-	served by VS's core from its own functions (analyzer_scope.vs carried-publics); its file is not read
++clojure.walk	except	-	none	vendor/cohost/resources/cohost/clojure-1.12.0/clojure/walk.clj	-	served by VS's core from its own functions (analyzer_scope.vs carried-publics); its file is not read
++cohost.bench	except	-	none	vendor/cohost/src/cohost/bench.cljc	-	cohost tool that writes the core at the landing: no program requires it
++cohost.boot	except	-	none	vendor/cohost/src/cohost/boot.cljc	-	cohost tool that writes the core at the landing: no program requires it
++cohost.policy	except	-	none	vendor/cohost/src/cohost/policy.cljc	-	cohost tool that writes the core at the landing: no program requires it
++cohost.rewrite	except	-	none	vendor/cohost/src/cohost/rewrite.cljc	-	cohost tool that writes the core at the landing: no program requires it
++cohost.shim-names	except	-	none	vendor/cohost/src/cohost/shim_names.clj	-	cohost tool that writes the core at the landing: no program requires it
++cljs-thread.core	except	-	none	src/cljs_thread/core.vs	-	a program or a shim of one vendored program: built with it
++collections-bench-harness	except	-	none	src/collections_bench_harness.vs	-	a program or a shim of one vendored program: built with it
++inspect.blob-broker	except	-	none	src/inspect/blob_broker.vs	-	a program or a shim of one vendored program: built with it
++inspect.cf-sim	except	-	none	src/inspect/cf_sim.vs	-	a program or a shim of one vendored program: built with it
++inspect.thread-runtime	except	-	none	src/inspect/thread_runtime.vs	-	a program or a shim of one vendored program: built with it
++reitit.Trie	except	-	none	src/reitit/Trie.vs	-	a program or a shim of one vendored program: built with it
++veil.app.highlight	except	-	none	src/veil/app/highlight.vs	-	the editor's own parts: built into `vs edit`
++veil.app.tabs	except	-	none	src/veil/app/tabs.vs	-	the editor's own parts: built into `vs edit`
++veil.autocomplete	except	-	none	src/veil/autocomplete.vs	-	the editor's own parts: built into `vs edit`
++veil.changeset	except	-	none	src/veil/changeset.vs	-	the editor's own parts: built into `vs edit`
++veil.collab	except	-	none	src/veil/collab.vs	-	the editor's own parts: built into `vs edit`
++veil.commands	except	-	none	src/veil/commands.vs	-	the editor's own parts: built into `vs edit`
++veil.decoration	except	-	none	src/veil/decoration.vs	-	the editor's own parts: built into `vs edit`
++veil.facet	except	-	none	src/veil/facet.vs	-	the editor's own parts: built into `vs edit`
++veil.fold	except	-	none	src/veil/fold.vs	-	the editor's own parts: built into `vs edit`
++veil.gutter	except	-	none	src/veil/gutter.vs	-	the editor's own parts: built into `vs edit`
++veil.heightmap	except	-	none	src/veil/heightmap.vs	-	the editor's own parts: built into `vs edit`
++veil.input	except	-	none	src/veil/input.vs	-	the editor's own parts: built into `vs edit`
++veil.keymap	except	-	none	src/veil/keymap.vs	-	the editor's own parts: built into `vs edit`
++veil.lint	except	-	none	src/veil/lint.vs	-	the editor's own parts: built into `vs edit`
++veil.lsp	except	-	none	src/veil/lsp.vs	-	the editor's own parts: built into `vs edit`
++veil.mobile	except	-	none	src/veil/mobile.vs	-	the editor's own parts: built into `vs edit`
++veil.panel	except	-	none	src/veil/panel.vs	-	the editor's own parts: built into `vs edit`
++veil.peer-editor	except	-	none	src/veil/peer_editor.vs	-	the editor's own parts: built into `vs edit`
++veil.rangeset	except	-	none	src/veil/rangeset.vs	-	the editor's own parts: built into `vs edit`
++veil.search	except	-	none	src/veil/search.vs	-	the editor's own parts: built into `vs edit`
++veil.selection	except	-	none	src/veil/selection.vs	-	the editor's own parts: built into `vs edit`
++veil.state	except	-	none	src/veil/state.vs	-	the editor's own parts: built into `vs edit`
++veil.term-editor	except	-	none	src/veil/term_editor.vs	-	the editor's own parts: built into `vs edit`
++veil.text	except	-	none	src/veil/text.vs	-	the editor's own parts: built into `vs edit`
++veil.text-render	except	-	none	src/veil/text_render.vs	-	the editor's own parts: built into `vs edit`
++veil.tooltip	except	-	none	src/veil/tooltip.vs	-	the editor's own parts: built into `vs edit`
++veil.view	except	-	none	src/veil/view.vs	-	the editor's own parts: built into `vs edit`
++vs.analyzer	except	-	records	src/vs/analyzer.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.analyzer-scope	except	-	records	src/vs/analyzer_scope.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.browser-loader	except	-	none	src/vs/browser_loader.vs	-	the compiler itself: in the builder, not a library of a program
++vs.build-dispatch	except	-	none	src/vs/build_dispatch.vs	-	the compiler itself: in the builder, not a library of a program
++vs.build-engine	except	-	none	src/vs/build_engine.vs	-	the compiler itself: in the builder, not a library of a program
++vs.build-install	except	-	none	src/vs/build_install.vs	-	the compiler itself: in the builder, not a library of a program
++vs.cli	except	-	none	src/vs/cli.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.compiler-utils	except	-	records	src/vs/compiler_utils.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.core	except	-	records	src/vs/core.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.core-vars	except	-	none	src/vs/core_vars.vs	-	the compiler itself: in the builder, not a library of a program
++vs.cost.axioms	except	-	records	src/vs/cost/axioms.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.cost.check	except	-	none	src/vs/cost/check.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.cost.infer	except	-	records	src/vs/cost/infer.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.cost.pin	except	-	none	src/vs/cost/pin.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.eve-constants	except	-	none	src/vs/eve_constants.vs	-	the compiler itself: in the builder, not a library of a program
++vs.eve-stream	except	-	none	src/vs/eve_stream.vs	-	the compiler itself: in the builder, not a library of a program
++vs.form-runtime	except	-	none	src/vs/form_runtime.vs	-	the compiler itself: in the builder, not a library of a program
++vs.intern	except	-	none	src/vs/intern.vs	-	the compiler itself: in the builder, not a library of a program
++vs.ir	except	-	records	src/vs/ir.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.jit.runtime-abi	except	-	records	src/vs/jit/runtime_abi.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.jit.wasm-builder	except	-	records	src/vs/jit/wasm_builder.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.jit.wasm-numtype	except	-	records	src/vs/jit/wasm_numtype.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.jit-wasm	except	-	records	src/vs/jit_wasm.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.kernel.wasm.aead_module	except	-	none	src/vs/kernel/wasm/aead_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.aes	except	-	none	src/vs/kernel/wasm/aes.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.aes_module	except	-	none	src/vs/kernel/wasm/aes_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.alloc	except	-	none	src/vs/kernel/wasm/alloc.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.atom	except	-	none	src/vs/kernel/wasm/atom.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.attest	except	-	none	src/vs/kernel/wasm/attest.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.bnd	except	-	none	src/vs/kernel/wasm/bnd.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.boot	except	-	records	src/vs/kernel/wasm/boot.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.closures	except	-	records	src/vs/kernel/wasm/closures.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.core	except	-	none	src/vs/kernel/wasm/core.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.core_module	except	-	none	src/vs/kernel/wasm/core_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.digest_module	except	-	none	src/vs/kernel/wasm/digest_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.ed25519	except	-	none	src/vs/kernel/wasm/ed25519.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.ed25519_module	except	-	none	src/vs/kernel/wasm/ed25519_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.enc	except	-	none	src/vs/kernel/wasm/enc.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.enc_module	except	-	none	src/vs/kernel/wasm/enc_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.eve	except	-	none	src/vs/kernel/wasm/eve.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.eve-core	except	-	none	src/vs/kernel/wasm/eve_core.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.eve-hamt-util	except	-	none	src/vs/kernel/wasm/eve_hamt_util.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.extcid	except	-	none	src/vs/kernel/wasm/extcid.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.field_bn254	except	-	none	src/vs/kernel/wasm/field_bn254.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.field_bn254_module	except	-	none	src/vs/kernel/wasm/field_bn254_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.gcm	except	-	none	src/vs/kernel/wasm/gcm.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.hamt	except	-	none	src/vs/kernel/wasm/hamt.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.hkdf	except	-	none	src/vs/kernel/wasm/hkdf.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.hmemo	except	-	none	src/vs/kernel/wasm/hmemo.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.kcoll	except	-	none	src/vs/kernel/wasm/kcoll.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.kernel	except	-	none	src/vs/kernel/wasm/kernel.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.kmap	except	-	none	src/vs/kernel/wasm/kmap.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.ks	except	-	none	src/vs/kernel/wasm/ks.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.ks_module	except	-	none	src/vs/kernel/wasm/ks_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.kval	except	-	none	src/vs/kernel/wasm/kval.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.list	except	-	none	src/vs/kernel/wasm/list.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.merkle	except	-	none	src/vs/kernel/wasm/merkle.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.merkle_module	except	-	none	src/vs/kernel/wasm/merkle_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.mesh	except	-	records	src/vs/kernel/wasm/mesh.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.node-shapes	except	-	none	src/vs/kernel/wasm/node_shapes.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.numtower	except	-	none	src/vs/kernel/wasm/numtower.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.poseidon2	except	-	none	src/vs/kernel/wasm/poseidon2.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.poseidon2_consts	except	-	none	src/vs/kernel/wasm/poseidon2_consts.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.poseidon2_module	except	-	none	src/vs/kernel/wasm/poseidon2_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.program-runtime	except	-	records	src/vs/kernel/wasm/program_runtime.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.rb	except	-	none	src/vs/kernel/wasm/rb.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.retire	except	-	none	src/vs/kernel/wasm/retire.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.runtime	except	-	none	src/vs/kernel/wasm/runtime.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.runtime_module	except	-	none	src/vs/kernel/wasm/runtime_module.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.sarr	except	-	none	src/vs/kernel/wasm/sarr.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.serial	except	-	none	src/vs/kernel/wasm/serial.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.sha256	except	-	none	src/vs/kernel/wasm/sha256.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.sha512	except	-	none	src/vs/kernel/wasm/sha512.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.slab-io	except	-	records	src/vs/kernel/wasm/slab_io.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.sstruct	except	-	none	src/vs/kernel/wasm/sstruct.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.string	except	-	none	src/vs/kernel/wasm/string.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.tally	except	-	none	src/vs/kernel/wasm/tally.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.thread-word	except	-	none	src/vs/kernel/wasm/thread_word.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.vars	except	-	records	src/vs/kernel/wasm/vars.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.vec	except	-	none	src/vs/kernel/wasm/vec.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.vec-transient	except	-	none	src/vs/kernel/wasm/vec_transient.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel.wasm.xxhash	except	-	none	src/vs/kernel/wasm/xxhash.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.kernel-collections	except	-	none	src/vs/kernel_collections.vs	-	the compiler itself: in the builder, not a library of a program
++vs.kernel-k-twins	except	-	none	src/vs/kernel_k_twins.vs	-	the compiler itself: in the builder, not a library of a program
++vs.macros	except	-	records	src/vs/macros.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.main	except	-	none	src/vs/main.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.build	except	-	none	src/vs/main/build.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.clj	except	-	none	src/vs/main/clj.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.compose	except	-	none	src/vs/main/compose.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.deps	except	-	none	src/vs/main/deps.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.deps-api	except	-	none	src/vs/main/deps_api.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.fs	except	-	none	src/vs/main/fs.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.help	except	-	none	src/vs/main/help.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.java	except	-	none	src/vs/main/java.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.read	except	-	none	src/vs/main/read.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.run	except	-	none	src/vs/main/run.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.seat	except	-	none	src/vs/main/seat.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.seslink	except	-	none	src/vs/main/seslink.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.main.test	except	-	none	src/vs/main/test.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.nrepl.bencode	except	-	none	src/vs/nrepl/bencode.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.nrepl.server	except	-	none	src/vs/nrepl/server.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.reader	except	-	records	src/vs/reader.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.repl.embed	except	-	none	src/vs/repl/embed.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.repl.eval	except	-	none	src/vs/repl/eval.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.repl.print	except	-	none	src/vs/repl/print.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.repl.read	except	-	none	src/vs/repl/read.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.repl.session	except	-	none	src/vs/repl/session.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.repl.vocab	except	-	none	src/vs/repl/vocab.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.src-cmd	except	-	none	src/vs/src_cmd.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.src-eval	except	-	none	src/vs/src_eval.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.bake	except	-	none	src/vs/toolchain/bake.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.bazel-parse-check	except	-	none	src/vs/toolchain/bazel_parse_check.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-cas	except	-	none	src/vs/toolchain/build_cas.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-gen	except	-	none	src/vs/toolchain/build_gen.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-jank	except	-	none	src/vs/toolchain/build_jank.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-jar	except	-	none	src/vs/toolchain/build_jar.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-jit	except	-	none	src/vs/toolchain/build_jit.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-keys	except	-	none	src/vs/toolchain/build_keys.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-model	except	-	none	src/vs/toolchain/build_model.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-proof	except	-	none	src/vs/toolchain/build_proof.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-starlark	except	-	none	src/vs/toolchain/build_starlark.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-starlark-legs	except	-	none	src/vs/toolchain/build_starlark_legs.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-tags-go	except	-	none	src/vs/toolchain/build_tags_go.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-tags-java	except	-	none	src/vs/toolchain/build_tags_java.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-tags-py	except	-	none	src/vs/toolchain/build_tags_py.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.build-twice	except	-	none	src/vs/toolchain/build_twice.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.bytes	except	-	none	src/vs/toolchain/bytes.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.callgraph	except	-	none	src/vs/toolchain/callgraph.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.cap-table	except	-	none	src/vs/toolchain/cap_table.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.caps	except	-	none	src/vs/toolchain/caps.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.caps-ctor-check	except	-	none	src/vs/toolchain/caps_ctor_check.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.check-lpy-determinism	except	-	none	src/vs/toolchain/check_lpy_determinism.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.code	except	-	none	src/vs/toolchain/code.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.corpus	except	-	none	src/vs/toolchain/corpus.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.facts	except	-	none	src/vs/toolchain/facts.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.glj-grant	except	-	none	src/vs/toolchain/glj_grant.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.image	except	-	none	src/vs/toolchain/image.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.install-objs	except	-	none	src/vs/toolchain/install_objs.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.invs-endive	except	-	none	src/vs/toolchain/invs_endive.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.invs-engine	except	-	none	src/vs/toolchain/invs_engine.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.invs-fixture	except	-	none	src/vs/toolchain/invs_fixture.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.invs-runner	except	-	none	src/vs/toolchain/invs_runner.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.kencode	except	-	none	src/vs/toolchain/kencode.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.link-latency	except	-	none	src/vs/toolchain/link_latency.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.link-latency-run	except	-	none	src/vs/toolchain/link_latency_run.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.lpy-grant	except	-	none	src/vs/toolchain/lpy_grant.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.lpy-prove	except	-	none	src/vs/toolchain/lpy_prove.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.manifest	except	-	none	src/vs/toolchain/manifest.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.meter	except	-	records	src/vs/toolchain/meter.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.mintplan	except	-	none	src/vs/toolchain/mintplan.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.museum	except	-	none	src/vs/toolchain/museum.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.museum-run	except	-	none	src/vs/toolchain/museum_run.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.readme-cmds	except	-	none	src/vs/toolchain/readme_cmds.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.records	except	-	none	src/vs/toolchain/records.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.release	except	-	none	src/vs/toolchain/release.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.repl-build	except	-	none	src/vs/toolchain/repl_build.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.seal	except	-	none	src/vs/toolchain/seal.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.served	except	-	none	src/vs/toolchain/served.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.serving	except	-	none	src/vs/toolchain/serving.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.session	except	-	none	src/vs/toolchain/session.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.session-hook	except	-	none	src/vs/toolchain/session_hook.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.sourcemap	except	-	none	src/vs/toolchain/sourcemap.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.stream	except	-	none	src/vs/toolchain/stream.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.symtab	except	-	none	src/vs/toolchain/symtab.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.text	except	-	none	src/vs/toolchain/text.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.validate	except	-	none	src/vs/toolchain/validate.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.w6-lpy-rehearsal	except	-	none	src/vs/toolchain/w6_lpy_rehearsal.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.toolchain.wasm	except	-	none	src/vs/toolchain/wasm.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.check	except	-	none	src/vs/vsm/check.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.export	except	-	none	src/vs/vsm/export.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.kernel	except	-	none	src/vs/vsm/kernel.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.model	except	-	none	src/vs/vsm/model.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.node	except	-	none	src/vs/vsm/node.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.observe	except	-	none	src/vs/vsm/observe.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.prelude	except	-	none	src/vs/vsm/prelude.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.recheck	except	-	none	src/vs/vsm/recheck.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.run	except	-	none	src/vs/vsm/run.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.surface	except	-	none	src/vs/vsm/surface.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.tactic	except	-	none	src/vs/vsm/tactic.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.theorems	except	-	none	src/vs/vsm/theorems.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.translate	except	-	none	src/vs/vsm/translate.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.vsm.typing	except	-	none	src/vs/vsm/typing.vs	-	a part of vs's own programs (front, REPL, build tools, provers): built once at the landing
++vs.wasm.backend	except	-	records	src/vs/wasm/backend.vs	-	served by every image: the compiler and the language core, linked below this list
++vs.wasm.encode	except	-	records	src/vs/wasm/encode.vs	-	served by every image: the compiler and the language core, linked below this list
++bidi.bidi	except	-	none	vendor/cljs/bidi/bidi/bidi.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++bidi.ring	except	-	none	vendor/cljs/bidi/bidi/ring.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++bidi.router	except	-	none	vendor/cljs/bidi/bidi/router.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++bidi.schema	except	-	none	vendor/cljs/bidi/bidi/schema.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++bidi.verbose	except	-	none	vendor/cljs/bidi/bidi/verbose.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.core	except	-	none	vendor/cljs/cljs-ajax/ajax/core.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.easy	except	-	none	vendor/cljs/cljs-ajax/ajax/easy.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.edn	except	-	none	vendor/cljs/cljs-ajax/ajax/edn.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.formats	except	-	none	vendor/cljs/cljs-ajax/ajax/formats.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.goog-json	except	-	none	vendor/cljs/cljs-ajax/ajax/goog_json.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.interceptors	except	-	none	vendor/cljs/cljs-ajax/ajax/interceptors.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.json	except	-	none	vendor/cljs/cljs-ajax/ajax/json.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.protocols	except	-	none	vendor/cljs/cljs-ajax/ajax/protocols.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.ring	except	-	none	vendor/cljs/cljs-ajax/ajax/ring.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.simple	except	-	none	vendor/cljs/cljs-ajax/ajax/simple.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.transit	except	-	none	vendor/cljs/cljs-ajax/ajax/transit.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.url	except	-	none	vendor/cljs/cljs-ajax/ajax/url.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.util	except	-	none	vendor/cljs/cljs-ajax/ajax/util.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.xhrio	except	-	none	vendor/cljs/cljs-ajax/ajax/xhrio.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++ajax.xml-http-request	except	-	none	vendor/cljs/cljs-ajax/ajax/xml_http_request.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.set	except	-	none	vendor/cljs/clojurescript/clojure/set.cljs	-	served by VS's core from its own functions (analyzer_scope.vs carried-publics); its file is not read
++cljs.core.async	except	-	none	vendor/cljs/core.async/cljs/core/async.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++cljs.core.async.impl.buffers	except	-	none	vendor/cljs/core.async/cljs/core/async/impl/buffers.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++cljs.core.async.impl.channels	except	-	none	vendor/cljs/core.async/cljs/core/async/impl/channels.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++cljs.core.async.impl.dispatch	except	-	none	vendor/cljs/core.async/cljs/core/async/impl/dispatch.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++cljs.core.async.impl.ioc-helpers	except	-	none	vendor/cljs/core.async/cljs/core/async/impl/ioc_helpers.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++cljs.core.async.impl.protocols	except	-	none	vendor/cljs/core.async/cljs/core/async/impl/protocols.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++cljs.core.async.impl.timers	except	-	none	vendor/cljs/core.async/cljs/core/async/impl/timers.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++cljs.core.async.interop	except	-	none	vendor/cljs/core.async/cljs/core/async/interop.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.arithmetic	except	-	none	vendor/cljs/garden/garden/arithmetic.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.color	except	-	none	vendor/cljs/garden/garden/color.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.compiler	except	-	none	vendor/cljs/garden/garden/compiler.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.compression	except	-	none	vendor/cljs/garden/garden/compression.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.core	except	-	none	vendor/cljs/garden/garden/core.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.media	except	-	none	vendor/cljs/garden/garden/media.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.selectors	except	-	none	vendor/cljs/garden/garden/selectors.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.stylesheet	except	-	none	vendor/cljs/garden/garden/stylesheet.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.types	except	-	none	vendor/cljs/garden/garden/types.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.units	except	-	none	vendor/cljs/garden/garden/units.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++garden.util	except	-	none	vendor/cljs/garden/garden/util.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++hiccups.runtime	except	-	none	vendor/cljs/hiccups/hiccups/runtime.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++meta-merge.core	except	-	none	vendor/cljs/meta-merge/meta_merge/core.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++nexus.action-log	except	-	none	vendor/cljs/nexus/nexus/action_log.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++nexus.batching	except	-	none	vendor/cljs/nexus/nexus/batching.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++nexus.core	except	-	none	vendor/cljs/nexus/nexus/core.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++nexus.inspector	except	-	none	vendor/cljs/nexus/nexus/inspector.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++nexus.registry	except	-	none	vendor/cljs/nexus/nexus/registry.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++nexus.strategies	except	-	none	vendor/cljs/nexus/nexus/strategies.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reagami.core	except	-	none	vendor/cljs/reagami/reagami/core.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.coercion	except	-	none	vendor/cljs/reitit-core/reitit/coercion.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.core	except	-	none	vendor/cljs/reitit-core/reitit/core.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.exception	except	-	none	vendor/cljs/reitit-core/reitit/exception.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.impl	except	-	none	vendor/cljs/reitit-core/reitit/impl.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.interceptor	except	-	none	vendor/cljs/reitit-core/reitit/interceptor.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.middleware	except	-	none	vendor/cljs/reitit-core/reitit/middleware.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.spec	except	-	none	vendor/cljs/reitit-core/reitit/spec.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.trie	except	-	none	vendor/cljs/reitit-core/reitit/trie.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.frontend	except	-	none	vendor/cljs/reitit-frontend/reitit/frontend.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.frontend.controllers	except	-	none	vendor/cljs/reitit-frontend/reitit/frontend/controllers.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.frontend.easy	except	-	none	vendor/cljs/reitit-frontend/reitit/frontend/easy.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++reitit.frontend.history	except	-	none	vendor/cljs/reitit-frontend/reitit/frontend/history.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.alias	except	-	none	vendor/cljs/replicant/replicant/alias.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.assert	except	-	none	vendor/cljs/replicant/replicant/assert.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.asserts	except	-	none	vendor/cljs/replicant/replicant/asserts.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.console-logger	except	-	none	vendor/cljs/replicant/replicant/console_logger.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.core	except	-	none	vendor/cljs/replicant/replicant/core.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.dom	except	-	none	vendor/cljs/replicant/replicant/dom.clj	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.env	except	-	none	vendor/cljs/replicant/replicant/env.clj	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.errors	except	-	none	vendor/cljs/replicant/replicant/errors.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.hiccup	except	-	none	vendor/cljs/replicant/replicant/hiccup.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.hiccup-headers	except	-	none	vendor/cljs/replicant/replicant/hiccup_headers.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.mutation-log	except	-	none	vendor/cljs/replicant/replicant/mutation_log.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.protocols	except	-	none	vendor/cljs/replicant/replicant/protocols.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.string	except	-	none	vendor/cljs/replicant/replicant/string.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.transition	except	-	none	vendor/cljs/replicant/replicant/transition.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++replicant.vdom	except	-	none	vendor/cljs/replicant/replicant/vdom.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++secretary.core	except	-	none	vendor/cljs/secretary/secretary/core.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check	except	-	none	vendor/cljs/test.check/clojure/test/check.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.clojure-test	except	-	none	vendor/cljs/test.check/clojure/test/check/clojure_test.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.clojure-test.assertions	except	-	none	vendor/cljs/test.check/clojure/test/check/clojure_test/assertions.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.clojure-test.assertions.cljs	except	-	none	vendor/cljs/test.check/clojure/test/check/clojure_test/assertions/cljs.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.generators	except	-	none	vendor/cljs/test.check/clojure/test/check/generators.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.impl	except	-	none	vendor/cljs/test.check/clojure/test/check/impl.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.properties	except	-	none	vendor/cljs/test.check/clojure/test/check/properties.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.random	except	-	none	vendor/cljs/test.check/clojure/test/check/random.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.random.doubles	except	-	none	vendor/cljs/test.check/clojure/test/check/random/doubles.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.random.longs	except	-	none	vendor/cljs/test.check/clojure/test/check/random/longs.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.random.longs.bit-count-impl	except	-	none	vendor/cljs/test.check/clojure/test/check/random/longs/bit_count_impl.cljs	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.results	except	-	none	vendor/cljs/test.check/clojure/test/check/results.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code
++clojure.test.check.rose-tree	except	-	none	vendor/cljs/test.check/clojure/test/check/rose_tree.cljc	-	a third party's ClojureScript library carried for browser programs, not VS's own code

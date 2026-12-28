@@ -1,0 +1,65 @@
+# leaf3.py <dir>: ev/d-<dir>.wasm with its session-heap leaves in one passive segment, interned by export `init`
+# (table of addresses; `adopt` sets the globals from it), as held/NP.vs writes, through the image's own leaf.buf / leaf.intern (slots 4, 5) into a mutable global -> ev/s-<dir>.wasm
+import re,subprocess,sys
+S='/tmp/claude-0/s/034846819771/scratchpad/la/'; d=sys.argv[1]; END=16957696; BUF,INT=3972,3973
+import os
+BATCH=os.environ.get('BATCH')=='1'; NX=4 if BATCH else 2   # BATCH=1: init opens the intern batch (dev f860) and closes it (f861)
+def sl(v):
+    o=b''
+    while 1:
+        b=v&127; v>>=7
+        if v or b&64: 
+            o+=bytes([b|128]) if v or b&64 else bytes([b])
+            if not v: return o+b'\0'
+        else: return o+bytes([b])
+def ul(v):
+    o=b''
+    while 1:
+        b=v&127; v>>=7
+        if v: o+=bytes([b|128])
+        else: return o+bytes([b])
+rec=open(S+d+'/p.rec','rb').read()
+wat=subprocess.run(['wasm2wat','--enable-all',S+'ev/d-%s.wasm'%d],capture_output=True,text=True,check=True).stdout
+vals={int(x) for x in re.findall(r'i32\.const (\d+)',wat)}
+hit={};miss=[]
+for v in sorted(vals):
+    if v<END or v&7: continue
+    k=ul(v); i=rec.find(k); t=None
+    while i>=0:
+        p=i+len(k); n=rec[p]; p+=1
+        if n>127: n=(n&127)|rec[p]<<7; p+=1
+        b=rec[p:p+n]
+        if len(b)==n and n<=4096 and (n==0 or b[0]<128 or b[0]>=0xc2): t=b;break
+        i=rec.find(k,i+1)
+    if t is None: miss.append(v)
+    else: hit[v]=t
+print('leaves above the baked data',len(hit),'unexplained constants',miss[:40])
+nimp=len(re.findall(r'\(import "[^"]*" "[^"]*" \(func',wat)); assert '(global' not in wat
+sh=lambda n:int(n)+NX if int(n)>=nimp else int(n)
+wat=re.sub(r'\b(call|return_call|ref\.func) (\d+)\b',lambda m:'%s %d'%(m[1],sh(m[2])),wat)
+wat=re.sub(r'\(func \(;(\d+);\)',lambda m:'(func (;%d;)'%sh(m[1]),wat)
+wat=re.sub(r'\(export "run" \(func (\d+)\)',lambda m:'(export "run" (func %d)'%sh(m[1]),wat)
+wat=re.sub(r'\(elem (.*?\)) func ([\d ]+)\)',lambda m:'(elem %s func %s)'%(m[1],' '.join(str(sh(x)) for x in m[2].split())),wat)
+idx={v:n for n,v in enumerate(hit)}
+wat=re.sub(r'i32\.const (\d+)',lambda m:'global.get %d'%idx[int(m[1])] if int(m[1]) in idx else m[0],wat)
+L=wat.split('\n'); a=max(i for i,l in enumerate(L) if l.startswith('  (import'))
+L[a+1:a+1]=['  (import "c" "f%d" (func (param i32) (result i32)))'%BUF,'  (import "c" "f%d" (func (param i32 i32) (result i32)))'%INT]+(['  (import "c" "f860" (func (result i32)))','  (import "c" "f861" (func (result i32)))'] if BATCH else [])
+wat='\n'.join(L).rstrip(); assert wat.endswith(')'); wat=wat[:-1]
+nf=nimp+NX+len(re.findall(r'^  \(func \(;',wat,re.M)); T=list(hit.values()); n=len(T); ch=[range(i,min(n,i+8192)) for i in range(0,n,8192)]
+for c in ch:
+    wat+='\n  (func (param i32)'+''.join('\n    local.get 0 i32.load offset=%d global.set %d'%(4*g,g) for g in c)+')'
+ad=nf+len(ch); wat+='\n  (func (export "adopt") (param i32) '+' '.join('local.get 0 call %d'%(nf+c) for c in range(len(ch)))+')'
+seg=b''.join(len(t).to_bytes(4,'little')+t for t in T)
+wat+=f"""
+  (func (export "init") (result i32) (local i32 i32 i32 i32)
+    i32.const {len(seg)} call {nimp} local.tee 0 i32.const 0 i32.const {len(seg)} memory.init 0
+    i32.const {4*n} call {nimp} local.set 1 {'call %d drop'%(nimp+2) if BATCH else ''}
+    loop
+      local.get 1 local.get 2 i32.add
+      local.get 0 i32.const 4 i32.add local.get 0 i32.load align=1 local.tee 3 call {nimp+1} i32.store
+      local.get 0 i32.const 4 i32.add local.get 3 i32.add local.set 0
+      local.get 2 i32.const 4 i32.add local.tee 2 i32.const {4*n} i32.lt_u br_if 0
+    end {'call %d drop'%(nimp+3) if BATCH else ''}
+    local.get 1 call {ad} local.get 1)"""
+wat+=''.join('\n  (global (mut i32) (i32.const 0))' for _ in T)+'\n  (data "%s"))\n'%''.join('\\%02x'%c for c in seg)
+open(S+'s3.wat','w').write(wat); subprocess.run(['wat2wasm','--enable-all',S+'s3.wat','-o',S+'ev/%s-%s.wasm'%('tb' if BATCH else 't',d)],check=True)

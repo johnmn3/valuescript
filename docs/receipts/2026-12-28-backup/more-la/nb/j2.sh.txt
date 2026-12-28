@@ -1,0 +1,4 @@
+# the joined default-core program: plain and mesh with the boot snapshot
+. /tmp/claude-0/s/034846819771/scratchpad/la/nb/tlh.sh
+rm -rf $A/jl; mkdir -p $A/jl/r1; cp -r $J $A/jl/r0; cp $A/s1/m*.wasm $A/jl/r1/; python3 /home/user/valuescript/toolchain/served-stream join $A/jl/p.rec $J $A/s1/p.rec
+two jl one program; two jl one-mesh program mesh boot 9510; echo J2-DONE

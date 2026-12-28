@@ -1,0 +1,2 @@
+(ns ce.mac (:require [ce.one :as one]))
+(defmacro keys-of [xs] (one/pick xs))

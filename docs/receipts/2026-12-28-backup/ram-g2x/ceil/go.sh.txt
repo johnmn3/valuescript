@@ -1,0 +1,7 @@
+cd /dev/shm/g2x/ceil; L=/dev/shm/g2x/lockrun.sh; A=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot; H=/dev/shm/rx/wv/home/.cache/vs/aot
+
+$L bash w1.sh compile > w-compile.log 2>&1
+S=$(sha256sum "$(ls -dt $H/../run-records/3d888c1ce3ea2222/%dev%shm%g2x%slow%mp%mo.vs/linked-*/mo.threads.wasm | head -1)" | cut -c1-64); D=$(grep -l "module $S" $(find $H -name BUILD -newer w1.sh) | head -1); SO=$(ls $(dirname $D)/../linux*/module.so); echo "program library $SO" >> w-compile.log
+python3 -I tab.py $(ls $A/prebuilt/3d879*/linux-x86_64/module.so) $SO > table 2> table.err; wc -l table >> w-compile.log
+for r in 1 2; do $L bash w1.sh n$r > w-n$r.log 2>&1; $L bash w1.sh nt$r nt > w-nt$r.log 2>&1; done
+echo GO-END

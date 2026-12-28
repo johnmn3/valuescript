@@ -1,0 +1,5 @@
+# lcore.sh: pp5's ready-made core: the core's library stream linked over pp5's pair, the linker run over pp5's pair (preparation, not in the number)
+source /home/user/k6logs/env; W=/tmp/claude-0/s/034846819771/scratchpad/la/p5; cd $W; F="-W exceptions=y -W shared-memory=y -W threads=y -W max-wasm-stack=67108864"
+s=$(date +%s%N); ms(){ echo $(( ($(date +%s%N)-s)/1000000 )) ms; }; [ -s nb/core2.cwasm ] || { timeout 285 wasmtime compile $F nb/core2.wasm -o nb/core2.cwasm; echo "wasmtime compile rc $? $(ms)"; }
+rm -f lk/p.wasm; s=$(date +%s%N); timeout 280 wasmtime run $F --allow-precompiled --preload c=nb/core2.cwasm --dir $W/lk::/ --dir $W/K::/vs1 nb/hc-b.wasm pairlink valuescript.wasm mesh p.rec > im.o 2> im.e < /dev/null; echo "core link rc $? $(ms)"
+grep -v 'MESH-REP\|unresolved' im.e | tail -14 | cut -c1-300; grep unresolved im.e | sort | uniq -c | sort -rn | head -5; ls -la lk/p.wasm; tail -3 im.o; echo LCORE-DONE

@@ -1,0 +1,41 @@
+r=open('b/src/vs/toolchain/records.vs',encoding='latin-1').read(); v=open('b/src/vs/toolchain/served.vs',encoding='latin-1').read(); t=open('b/test/vs/served_select_test.vs').read(); x=open('pr3/x.vs').read()
+def form(s,head):
+    i=s.index(head); d=0; j=i; q=False
+    while True:
+        c=s[j]
+        if q:
+            if c=='\\': j+=1
+            elif c=='"': q=False
+        elif c=='\\': j+=1
+        elif c==';': j=s.index('\n',j)
+        elif c=='"': q=True
+        elif c in '([{': d+=1
+        elif c in ')]}':
+            d-=1
+            if d==0: return s[i:j+1]
+        j+=1
+out=[x[:x.index('(declare write-index!')]]
+for h in ['(defn- u ','(defn- skip','(defn- past','(defn- times','(defn- bundle-places','(defn- renumber']: out.append(form(v,h).replace('(defn- ','(defn ').replace('r/die','r-die'))
+out.append(form(r,'(defn parse-prec').replace('(die 1','(r-die 1'))
+for h in ['(defn- lines','(defn- entries','(defn- rows']: out.append(form(t,h).replace('(defn- ','(defn ').replace("#'served/",'').replace('r/parse-prec','parse-prec').replace('r/read-bytes','r-read-bytes').replace('fs/read-text','r-read-bytes'))
+open('pr4/x.vs','w').write('\n'.join(out)+'\n')
+m='''(ns m (:require [x :as x] [clojure.test :as ct :refer [is testing deftest]]))
+(def t0 (System/currentTimeMillis))
+(defn note [x] (println (str (- (System/currentTimeMillis) t0) " " x)) (flush))
+(defmacro step [x] (list 'do (list 'note (list 'str "-> " (pr-str x))) (list 'try (list 'let ['v x] (list 'note (list 'str "   " (list 'subs (list 'pr-str 'v) 0 (list 'min 80 (list 'count (list 'pr-str 'v))))))) (list 'catch :default 'e (list 'note (list 'str "   THREW " (list 'ex-message 'e)))))))
+(def made "keep1/made1") (def sel "keep1/sel1")
+(step (= (x/lines made "run") (x/lines sel "run")))
+(step (count (first (x/rows made))))
+(step (= (first (x/rows made)) (first (x/rows sel))))
+(step (count (:at (x/bundle-places (x/r-read-bytes (str made "/eve.vsrb"))))))
+(step (count (x/entries made)))
+(step (count (x/entries sel)))
+(step (= (x/entries made) (x/entries sel)))
+(step (= (map (fn [i] (x/r-read-bytes (str made "/m" i ".wasm"))) (range 8)) (map (fn [i] (x/r-read-bytes (str sel "/m" i ".wasm"))) (range 8))))
+(let [m (x/rows made)] (step (count (partition-by identity (nth m 2)))) (step (apply <= (nth m 2))))
+(step (is (= 1 1) "x"))
+(step (testing "y" (is (= [1] [1]) "x")))
+(step (is (= (x/entries made) (x/entries sel)) "z"))
+(note "end")
+'''
+open('pr4/m.vs','w').write(m)

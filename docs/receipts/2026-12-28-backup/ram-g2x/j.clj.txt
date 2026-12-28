@@ -1,0 +1,2 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/g2x/ce/gr-diag3.clj")
+(println (.replace ((resolve (quote ce.gr/diag))) "|" "\n"))

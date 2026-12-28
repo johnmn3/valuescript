@@ -1,0 +1,10 @@
+(ns vs.host (:require [babashka.process :as p] [clojure.string :as str]))
+(def F ["-W" "exceptions=y" "-W" "shared-memory=y" "-W" "threads=y" "-W" "max-wasm-stack=67108864"])
+(def B (not-empty (System/getenv "BOOT")))   ; the link by this boot module over the shipped builder (nb/tlh.sh lk), when set
+(defn proc-run [argv o]
+  (let [argv (if (and B (some #{"pairlink"} argv))
+               (let [ds (take 4 (rest argv)) as (drop 6 argv)] (concat ["wasmtime" "run"] F ["--allow-precompiled" "--preload" "c=/tmp/claude-0/s/034846819771/scratchpad/la/nb/core2.cwasm"] ds [B] as))
+               argv)
+        t (System/currentTimeMillis) r @(p/process argv {:out :string :err :string :in ""})]
+    (binding [*out* *err*] (println "  " (str/join " " (take-last 3 argv)) "rc" (:exit r) (- (System/currentTimeMillis) t) "ms") (doseq [l (str/split-lines (:err r)) :when (re-find #"^[A-Z] |FATAL" l)] (println "   " (subs l 0 (min 140 (count l))))))
+    (select-keys r [:exit :out :err])))

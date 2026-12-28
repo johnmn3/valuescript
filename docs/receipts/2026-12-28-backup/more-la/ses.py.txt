@@ -1,0 +1,12 @@
+import subprocess,time,sys,os
+E='/home/user/valuescript/src/engine/aot/out/vs-embed-native'; I='/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm'
+D='/tmp/claude-0/s/034846819771/scratchpad/la/ses'; f='la_s.vs'
+rq=lambda op,i,t:'%s %d %d\n%s'%(op,i,len(t),t)
+mode=sys.argv[1]
+s=''.join(([rq('inst',6,'eve.vsrb')] if mode!='noinst' else [])+[rq('load',1,f),rq('emit',2,''),rq('dump',3,''),rq('quit',4,'')])
+t=time.time(); p=subprocess.Popen([E,'--exec-load','abi','--dir',D+'::/',I,'session','lazy','macros',f],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open('/tmp/claude-0/s/034846819771/scratchpad/la/ses.err','w'),env={**os.environ,'VS_CORE':'vs'})
+p.stdin.write(s.encode()); p.stdin.close(); n=0; last={}; kinds={}
+for l in p.stdout:
+    n+=1; k=l[:1].decode('latin1'); x=time.time()-t; a=kinds.setdefault(k,[0,x,x]); a[0]+=1; a[2]=x
+    if (k in 'DVTEIAQ' or n%2000==0 or n<4) and (k!='A' or n%50==0): print('%.2f %s'%(x,l[:110]))
+p.wait(); print('end %.2f rc %d'%(time.time()-t,p.returncode)); print({k:(v[0],round(v[1],2),round(v[2],2)) for k,v in kinds.items()})

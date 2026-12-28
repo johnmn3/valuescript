@@ -1,0 +1,6 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la
+for p in many lits; do echo "== $p"; timeout 300 python3 mkst.py c2-$p c2/$p.vs > c2-$p.o 2>&1; grep -E '^[0-9.]+ [XEW] ' c2-$p.o | grep -v ' W ' | head -30 | cut -c1-250; tail -4 c2-$p.o | cut -c1-200; timeout 200 bash ld.sh c2-$p | cut -c1-200; tail -2 c2-$p/er.ld; python3 leaf2.py c2-$p; ls -la ev/?-c2-$p.wasm; done
+echo "== run many (its delta twice in one process: first instance, then a later one)"; uptime; cp ev/s-c2-many.wasm ev/s2.wasm
+timeout 300 python3 dr4.py s-c2-many.wasm,s2.wasm > run-many.o; grep -c '^[0-9.]* 50$' run-many.o; grep -E 'DELTA|end|record' run-many.o | cut -c1-200
+for p in probe calls; do python3 leaf2.py sp-$p; timeout 100 python3 dr4.py s-sp-$p.wasm | grep -E 'probe|assoc|DELTA' | cut -c1-250; done
+bash held/gate-np.sh > held/gate-np.log 2>&1; tail -5 held/gate-np.log; echo BG2-DONE

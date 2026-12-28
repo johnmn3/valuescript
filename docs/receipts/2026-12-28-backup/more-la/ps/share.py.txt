@@ -1,0 +1,10 @@
+# the 48 files' share of what comes after the session: records, bytes, functions, C text
+import re,os,collections
+rd='/root/.cache/vs/run-records/4dd5d5e6b00136ab/%home%user%um%um_run.vs/records'
+n=collections.Counter(); b=collections.Counter(); src=0
+for d,_,fs in os.walk(rd):
+    if 'record' not in fs: continue
+    t=open(d+'/record',errors='replace').read(4000); m=re.search(r'^source (\S+)',t,re.M); k='own' if m and m.group(1).startswith('lib%home%user%valuescript%') else 'rest'
+    n[k]+=1
+    for x in fs: b[k]+=os.path.getsize(d+'/'+x)*(x.endswith('.wasm'))
+print(dict(n),dict(b))

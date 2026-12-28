@@ -1,0 +1,15 @@
+import os,sys
+for t in sys.argv[1:]:
+    n=0
+    for d,ds,fs in sorted(os.walk(t)):
+        ds.sort()
+        if 'record' not in fs: continue
+        n+=1; p=os.path.join(d,'record'); s=open(p,'rb').read()
+        if n%10==0: open(p,'wb').write(s.replace(b'kind=',b'kind=9',1))           # another digest
+        if n%10==3: open(os.path.join(d,'old.wasm'),'wb').write(b'x')               # a module the record no longer has
+        if n%10==5:
+            for f in fs:
+                if f.endswith('.wasm'): open(os.path.join(d,f),'ab').write(b'y')    # a damaged module
+        if n%10==7 and 'pos' in fs: os.unlink(os.path.join(d,'pos'))
+        if n%10==8: open(os.path.join(d,'deps'),'wb').write(b'nobody/here\n')
+    print(t,n)

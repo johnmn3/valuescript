@@ -1,0 +1,7 @@
+# the threaded image of all 146 namespaces: linked, booted once on the main thread, its memory read
+. /tmp/claude-0/s/034846819771/scratchpad/la/nb/tlh.sh
+lk tc im img mesh; grep -E 'MESH |^L ' o/tc-img.err | cut -c1-500; grep -c unresolved o/tc-img.err; [ -s o/tc-img.wasm ] || { tail -3 o/tc-img.err | cut -c1-300; exit 1; }
+wasm-validate --enable-threads --enable-exceptions o/tc-img.wasm && echo VALID; gzip -c o/tc-img.wasm | wc -c
+python3 -I $A/fit/ren.py o/tc-img.wasm o/imgc.wasm $A/fit/env.wat && wat2wasm --enable-threads $A/fit/env.wat -o $A/fit/env.wasm || exit 1
+s=$(date +%s); wasmtime compile $F o/imgc.wasm -o o/imgc.cwasm; echo "compile rc $? $(( $(date +%s)-s )) s $(stat -c %s o/imgc.cwasm) B"
+for i in 1 2; do s=$(date +%s%N); timeout 60 wasmtime run $F --allow-precompiled --preload env=$A/fit/env.wasm --preload c=o/imgc.cwasm $A/fit/memt.wasm 2>&1 | cut -c1-500 | head -8; echo "rc ${PIPESTATUS[0]} $(( ($(date +%s%N)-s)/1000000 )) ms"; done; df -h / | tail -1; echo JF2-DONE

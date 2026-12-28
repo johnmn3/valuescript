@@ -1,0 +1,38 @@
+import re,sys,os,shutil,subprocess
+def cut(s,a,b,new,incl_b=False):
+    i=s.index(a); assert s.count(a)==1,(a,s.count(a)); j=s.index(b,i)
+    return s[:i]+new+s[j+(len(b) if incl_b else 0):]
+def fix(src,dst):
+    p='src/engine/aot/vs.c'; s=open(f'{src}/{p}').read()
+    s=s.replace('"VS_RUN_KEEP", "VSRUN_TRAPPED"}, *x;','"VS_RUN_KEEP"}, *x;',1)
+    a=s.index('static int run_fast('); h,t=s[:a],s[a:]
+    e=t.index('\n}\n'); f,rest=t[:e+3],t[e+3:]
+    f=f.replace('int n = 0, args = 0, pfd[2];\n  if (!av || pipe(pfd)) return -1;','int n = 0, args = 0;\n  if (!av) return -1;',1)
+    i=f.index('  posix_spawn_file_actions_t fa;'); j=f.index('  if (r != 0) die(74, emb')
+    f=f[:i]+'  int r = posix_spawn(&run_child, emb, 0, 0, av, environ), st;\n'+f[j:]
+    i=f.index("  /* its stderr goes to ours"); j=f.index('  while (waitpid(run_child')
+    f=f[:i]+f[j:]
+    i=f.index('  int rc = WIFEXITED(st)')
+    f=f[:i]+'''  /* THE PROGRAM HAS RUN: whatever its end, this launch is over. MEASURED before (2026-12-25): a trap's stderr was handed to
+   * the front for its frames in the source, and the front, which never read the variable that said so, ran the program
+   * again: every line twice. A kept link has no source map, so there were no frames to print */
+  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+}
+'''
+    s=h+f+rest; os.makedirs(os.path.dirname(f'{dst}/{p}'),exist_ok=True); open(f'{dst}/{p}','w').write(s)
+    p='src/vs/main/run.vs'; s=open(f'{src}/{p}').read()
+    s=cut(s,'(defn- launch-trapped\n','(defn- launch-run\n','')
+    old='''        (if-let [tr (env ctx "VSRUN_TRAPPED")]
+          (launch-trapped ctx h tr)
+        (mesh-exec'''
+    assert s.count(old)==1
+    s=s.replace(old,'        (mesh-exec')
+    i=s.index('(defn- launch-run\n'); j=s.index('\n(defn',i+5); b=s[i:j]
+    assert b.rstrip().endswith('(:dir h) (:stem h)))))))))'),b[-80:]
+    b2=b.rstrip()[:-1]+b[len(b.rstrip()):]
+    s=s[:i]+b2+s[j:]
+    if s.count('(declare trap-frames)\n')==1 and s.index('trap-frames ',s.index('(declare trap-frames)')+22)>s.index('(defn trap-frames'):
+        s=s.replace('(declare trap-frames)\n\n','')
+    os.makedirs(os.path.dirname(f'{dst}/{p}'),exist_ok=True); open(f'{dst}/{p}','w').write(s)
+L='/tmp/claude-0/s/034846819771/scratchpad/la'
+fix(L+'/cl2/rb.Svyk',L+'/once/cb')

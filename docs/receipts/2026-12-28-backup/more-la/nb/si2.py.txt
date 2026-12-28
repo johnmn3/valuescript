@@ -1,0 +1,16 @@
+import json,re
+from w import *
+D='/home/user/valuescript/src/vs/kernel/wasm/'
+g=json.load(open('byname.json')); si=g['kernel.string_intern']
+B=open(D+'valuescript.wasm','rb').read(); S={s[0]:s for s in secs(B)}; bn=22; bb=bodies(B,S[10])
+X=open(D+'valuescript-dev.wasm','rb').read(); T={s[0]:s for s in secs(X)}; xn=len([i for i in imports(X,T[2]) if i[0]==0]); xb=bodies(X,T[10])
+# string_intern: global.get S; eqz; if; call; drop; end; global.get B; if; get0 get1 call return end; get0 get1 call end
+pat=re.compile(rb'^\x00\x23(.[\x00-\x7f]?)\x45\x04\x40\x10(.[\x00-\x7f]?)\x1a\x0b\x23(.[\x00-\x7f]?)\x04\x40\x20\x00\x20\x01\x10(.[\x00-\x7f]?)\x0f\x0b\x20\x00\x20\x01\x10(.[\x00-\x7f]?)\x0b$',re.S)
+for nm,b,bs,k in(('builder',B,bb,bn),('dev',X,xb,xn)):
+    for i,(a,e) in enumerate(bs[:9000]):
+        m=pat.match(b[a:e])
+        if m:
+            v=[u(z,0)[0] for z in m.groups()]; print(nm,'string_intern',k+i,'STATE g%d open f%d BATCH g%d'%tuple(v[:3]))
+            for f in range(k+i-3,k+i+8):
+                h=b[bs[f-k][0]:bs[f-k][1]]
+                if (b'\x41\x02\x24'+ul(v[0])) in h: print('   sets STATE 2:',f,h[:40].hex(),body(b,*bs[f-k])[1][:9])

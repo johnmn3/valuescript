@@ -1,0 +1,804 @@
+import re
+D='/home/user/konsoletyper/teavm/classlib/src/main/java/org/teavm/classlib/java/'
+B='org.teavm.classlib.java.'
+def new(f,imports,body,doc=None):
+    pk=B+f.rsplit('/',1)[0].replace('/','.'); c=f.rsplit('/',1)[1]
+    open(f+'.java','w').write('package %s;\n\n%s\n// THE SISTER\'S: %s, which TeaVM 0.14.1 lacks.%s\n%s'%(pk,''.join('import %s;\n'%i for i in imports),(f.rsplit('/',1)[0].replace('/','.')).join(['java.','.'+c[1:]]),(' '+doc) if doc else '',body))
+def exc(f,sup,ctors,ids=''):
+    c=f.rsplit('/',1)[1]; b='public class %s extends %s {\n'%(c,sup.rsplit('.',1)[1])
+    b+='\n'.join('    public %s(%s) {\n        super(%s);\n    }\n'%(c,', '.join(p),', '.join(x.split()[1] for x in p)) for p in ctors)+'}\n'
+    new(f,[sup],b)
+exc('util/concurrent/TCompletionException','java.lang.RuntimeException',[['String message','Throwable cause'],['Throwable cause']])
+exc('io/TCharConversionException','java.io.IOException',[[],['String s']])
+exc('security/TInvalidParameterException','java.lang.IllegalArgumentException',[[],['String msg'],['String msg','Throwable cause'],['Throwable cause']])
+new('io/TInvalidObjectException',[],'''public class TInvalidObjectException extends TObjectStreamException {
+    public TInvalidObjectException(String reason) {
+        super(reason);
+    }
+
+    public TInvalidObjectException(String reason, Throwable cause) {
+        super(reason);
+        initCause(cause);
+    }
+}
+''')
+new('lang/TExceptionInInitializerError',[],'''public class TExceptionInInitializerError extends LinkageError {
+    public TExceptionInInitializerError() {
+        initCause(null);
+    }
+
+    public TExceptionInInitializerError(Throwable thrown) {
+        super(null);
+        initCause(thrown);
+    }
+
+    public TExceptionInInitializerError(String s) {
+        super(s);
+        initCause(null);
+    }
+
+    public Throwable getException() {
+        return getCause();
+    }
+}
+''')
+new('security/TPrincipal',[],'''public interface TPrincipal {
+    @Override
+    boolean equals(Object another);
+
+    @Override
+    String toString();
+
+    @Override
+    int hashCode();
+
+    String getName();
+}
+''')
+new('io/TFilterWriter',['java.io.IOException'],'''public abstract class TFilterWriter extends TWriter {
+    protected TWriter out;
+
+    protected TFilterWriter(TWriter out) {
+        super(out);
+        this.out = out;
+    }
+
+    @Override
+    public void write(int c) throws IOException {
+        out.write(c);
+    }
+
+    @Override
+    public void write(char[] buf, int off, int len) throws IOException {
+        out.write(buf, off, len);
+    }
+
+    @Override
+    public void write(String str, int off, int len) throws IOException {
+        out.write(str, off, len);
+    }
+
+    @Override
+    public void flush() throws IOException {
+        out.flush();
+    }
+
+    @Override
+    public void close() throws IOException {
+        out.close();
+    }
+}
+''')
+new('io/TLineNumberReader',['java.io.IOException'],'''public class TLineNumberReader extends TBufferedReader {
+    private int line;
+    private int markedLine;
+    private boolean cr;
+    private boolean markedCr;
+
+    public TLineNumberReader(TReader in) {
+        super(in);
+    }
+
+    public TLineNumberReader(TReader in, int size) {
+        super(in, size);
+    }
+
+    public void setLineNumber(int lineNumber) {
+        line = lineNumber;
+    }
+
+    public int getLineNumber() {
+        return line;
+    }
+
+    // a terminator is \\n, \\r or \\r\\n, and read() answers each as one \\n
+    @Override
+    public int read() throws IOException {
+        int c = super.read();
+        if (cr && c == '\\n') {
+            c = super.read();
+        }
+        cr = c == '\\r';
+        if (c == '\\n' || c == '\\r') {
+            line++;
+            return '\\n';
+        }
+        return c;
+    }
+
+    // as the JDK's: the characters unchanged, the terminators counted
+    @Override
+    public int read(char[] b, int off, int len) throws IOException {
+        int n = super.read(b, off, len);
+        for (int i = off; i < off + n; i++) {
+            char c = b[i];
+            if (c == '\\r' || c == '\\n' && !cr) {
+                line++;
+            }
+            cr = c == '\\r';
+        }
+        return n;
+    }
+
+    @Override
+    public String readLine() throws IOException {
+        StringBuilder s = null;
+        while (true) {
+            int c = super.read();
+            if (cr && c == '\\n') {
+                c = super.read();
+            }
+            cr = false;
+            if (c == -1) {
+                if (s != null) {
+                    line++;
+                }
+                return s == null ? null : s.toString();
+            }
+            if (s == null) {
+                s = new StringBuilder();
+            }
+            if (c == '\\n' || c == '\\r') {
+                cr = c == '\\r';
+                line++;
+                return s.toString();
+            }
+            s.append((char) c);
+        }
+    }
+
+    @Override
+    public long skip(long n) throws IOException {
+        if (n < 0) {
+            throw new IllegalArgumentException();
+        }
+        long all = 0;
+        while (all < n && read() != -1) {
+            all++;
+        }
+        return all;
+    }
+
+    @Override
+    public void mark(int limit) throws IOException {
+        super.mark(limit);
+        markedLine = line;
+        markedCr = cr;
+    }
+
+    @Override
+    public void reset() throws IOException {
+        super.reset();
+        line = markedLine;
+        cr = markedCr;
+    }
+}
+''')
+new('util/TStringJoiner',[],'''public final class TStringJoiner {
+    private final String prefix;
+    private final String delimiter;
+    private final String suffix;
+    private StringBuilder value;
+    private String emptyValue;
+
+    public TStringJoiner(CharSequence delimiter) {
+        this(delimiter, "", "");
+    }
+
+    public TStringJoiner(CharSequence delimiter, CharSequence prefix, CharSequence suffix) {
+        this.prefix = prefix.toString();
+        this.delimiter = delimiter.toString();
+        this.suffix = suffix.toString();
+    }
+
+    public TStringJoiner setEmptyValue(CharSequence emptyValue) {
+        this.emptyValue = emptyValue.toString();
+        return this;
+    }
+
+    public TStringJoiner add(CharSequence s) {
+        String t = String.valueOf(s);
+        value = value == null ? new StringBuilder() : value.append(delimiter);
+        value.append(t);
+        return this;
+    }
+
+    public TStringJoiner merge(TStringJoiner other) {
+        return other.value == null ? this : add(other.value.toString());
+    }
+
+    public int length() {
+        return toString().length();
+    }
+
+    @Override
+    public String toString() {
+        return value == null && emptyValue != null ? emptyValue : prefix + (value == null ? "" : value) + suffix;
+    }
+}
+''')
+new('util/concurrent/TConcurrentLinkedQueue',['java.io.Serializable',B+'util.TAbstractQueue',B+'util.TCollection',B+'util.TIterator',B+'util.TNoSuchElementException',B+'util.TQueue'],'''public class TConcurrentLinkedQueue<E> extends TAbstractQueue<E> implements TQueue<E>, Serializable {
+    // a removed node keeps its `next`, so an iterator standing on it goes on, as the JDK's weakly consistent one does
+    private static class Node<E> {
+        E item;
+        Node<E> next;
+    }
+
+    private Node<E> head = new Node<>();
+    private Node<E> tail = head;
+
+    public TConcurrentLinkedQueue() {
+    }
+
+    public TConcurrentLinkedQueue(TCollection<? extends E> c) {
+        for (TIterator<? extends E> i = c.iterator(); i.hasNext();) {
+            offer(i.next());
+        }
+    }
+
+    @Override
+    public boolean add(E e) {
+        return offer(e);
+    }
+
+    @Override
+    public boolean offer(E e) {
+        if (e == null) {
+            throw new NullPointerException();
+        }
+        Node<E> n = new Node<>();
+        n.item = e;
+        tail.next = n;
+        tail = n;
+        return true;
+    }
+
+    private Node<E> first() {
+        Node<E> n = head.next;
+        while (n != null && n.item == null) {
+            head = n;
+            n = n.next;
+        }
+        return n;
+    }
+
+    @Override
+    public E poll() {
+        Node<E> n = first();
+        if (n == null) {
+            return null;
+        }
+        E e = n.item;
+        n.item = null;
+        head = n;
+        return e;
+    }
+
+    @Override
+    public E peek() {
+        Node<E> n = first();
+        return n == null ? null : n.item;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return first() == null;
+    }
+
+    @Override
+    public int size() {
+        int k = 0;
+        for (Node<E> n = first(); n != null; n = n.next) {
+            if (n.item != null) {
+                k++;
+            }
+        }
+        return k;
+    }
+
+    @Override
+    public boolean contains(Object o) {
+        for (Node<E> n = first(); n != null; n = n.next) {
+            if (n.item != null && n.item.equals(o)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void unlink(Node<E> gone) {
+        gone.item = null;
+        for (Node<E> n = head; n.next != null; n = n.next) {
+            if (n.next == gone) {
+                n.next = gone.next;
+                if (tail == gone) {
+                    tail = n;
+                    // an iterator on the last node must still see what is added after it
+                    gone.next = n;
+                }
+                return;
+            }
+        }
+    }
+
+    @Override
+    public boolean remove(Object o) {
+        for (Node<E> n = first(); n != null; n = n.next) {
+            if (n.item != null && n.item.equals(o)) {
+                unlink(n);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public TIterator<E> iterator() {
+        return new TIterator<>() {
+            private Node<E> next = first();
+            private E item = next == null ? null : next.item;
+            private Node<E> last;
+
+            @Override
+            public boolean hasNext() {
+                return item != null;
+            }
+
+            @Override
+            public E next() {
+                if (item == null) {
+                    throw new TNoSuchElementException();
+                }
+                E e = item;
+                last = next;
+                do {
+                    next = next.next;
+                } while (next != null && next.item == null);
+                item = next == null ? null : next.item;
+                return e;
+            }
+
+            @Override
+            public void remove() {
+                if (last == null) {
+                    throw new IllegalStateException();
+                }
+                if (last.item != null) {
+                    unlink(last);
+                }
+                last = null;
+            }
+        };
+    }
+}
+''')
+new('util/concurrent/TCopyOnWriteArraySet',['java.io.Serializable',B+'util.TAbstractSet',B+'util.TCollection',B+'util.TIterator'],'''public class TCopyOnWriteArraySet<E> extends TAbstractSet<E> implements Serializable {
+    private final TCopyOnWriteArrayList<E> all = new TCopyOnWriteArrayList<>();
+
+    public TCopyOnWriteArraySet() {
+    }
+
+    public TCopyOnWriteArraySet(TCollection<? extends E> c) {
+        addAll(c);
+    }
+
+    @Override
+    public int size() {
+        return all.size();
+    }
+
+    @Override
+    public boolean contains(Object o) {
+        return all.contains(o);
+    }
+
+    @Override
+    public boolean add(E e) {
+        return !all.contains(e) && all.add(e);
+    }
+
+    @Override
+    public boolean remove(Object o) {
+        return all.remove(o);
+    }
+
+    @Override
+    public void clear() {
+        all.clear();
+    }
+
+    // the list's iterator reads a copy and refuses remove, so these are its own
+    @Override
+    public boolean removeAll(TCollection<?> c) {
+        return all.removeAll(c);
+    }
+
+    @Override
+    public boolean retainAll(TCollection<?> c) {
+        return all.retainAll(c);
+    }
+
+    @Override
+    public TIterator<E> iterator() {
+        return all.iterator();
+    }
+}
+''')
+def arr(name,T,box,un,bi,gen=''):
+    g='<%s>'%gen if gen else ''
+    A='Object[]' if gen else T+'[]'; mk='new Object[length]' if gen else 'new %s[length]'%T; cast='(%s) '%T if gen else ''
+    sw='    @SuppressWarnings("unchecked")\n' if gen else ''
+    ap={'int':'applyAsInt','long':'applyAsLong'}.get(T,'apply'); ungen='<%s>'%T if gen else ''
+    b='public class T%s%s implements Serializable {\n    private final %s a;\n\n    public T%s(int length) {\n        a = %s;\n    }\n\n    public T%s(%s[] array) {\n        a = array.clone();\n    }\n\n    public final int length() {\n        return a.length;\n    }\n\n'%(name,g,A,name,mk,name,T)
+    b+=sw+'    public final %s get(int i) {\n        return %sa[i];\n    }\n\n'%(T,cast)
+    for n in ('set','lazySet'): b+='    public final void %s(int i, %s v) {\n        a[i] = v;\n    }\n\n'%(n,T)
+    b+='    public final %s getAndSet(int i, %s v) {\n        %s old = get(i);\n        a[i] = v;\n        return old;\n    }\n\n'%(T,T,T)
+    b+='    public final boolean compareAndSet(int i, %s expect, %s update) {\n        if (a[i] != expect) {\n            return false;\n        }\n        a[i] = update;\n        return true;\n    }\n\n    public final boolean weakCompareAndSet(int i, %s expect, %s update) {\n        return compareAndSet(i, expect, update);\n    }\n\n'%(T,T,T,T)
+    # a function that yields may find the slot changed when it answers, so it is asked again, as the JDK's loop does
+    def loop(sig,fn,ret): return '    public final %s %s {\n        while (true) {\n            %s old = get(i);\n            %s v = %s;\n            if (compareAndSet(i, old, v)) {\n                return %s;\n            }\n        }\n    }\n\n'%(T,sig,T,T,fn,ret)
+    b+=loop('getAndUpdate(int i, %s%s f)'%(un,ungen),'f.%s(old)'%ap,'old')+loop('updateAndGet(int i, %s%s f)'%(un,ungen),'f.%s(old)'%ap,'v')
+    b+=loop('getAndAccumulate(int i, %s x, %s%s f)'%(T,bi,ungen),'f.%s(old, x)'%ap,'old')+loop('accumulateAndGet(int i, %s x, %s%s f)'%(T,bi,ungen),'f.%s(old, x)'%ap,'v')
+    if not gen:
+        for n,e in (('getAndAdd(int i, %s d)'%T,'d'),('addAndGet(int i, %s d)'%T,'d'),('getAndIncrement(int i)','1'),('incrementAndGet(int i)','1'),('getAndDecrement(int i)','-1'),('decrementAndGet(int i)','-1')):
+            b+='    public final %s %s {\n        a[i] += %s;\n        return a[i]%s;\n    }\n\n'%(T,n,e,'' if n.endswith('Get(int i)') or n.startswith('addAnd') else ' - '+(e if e!='-1' else '(-1)'))
+    b+='    @Override\n    public String toString() {\n        return Arrays.toString(a);\n    }\n}\n'
+    new('util/concurrent/atomic/T'+name,['java.io.Serializable','java.util.Arrays','java.util.function.'+bi,'java.util.function.'+un],b)
+arr('AtomicIntegerArray','int','Integer','IntUnaryOperator','IntBinaryOperator'); arr('AtomicLongArray','long','Long','LongUnaryOperator','LongBinaryOperator'); arr('AtomicReferenceArray','E','E','UnaryOperator','BinaryOperator','E')
+num='''    @Override
+    public String toString() {
+        return Long.toString(value);
+    }
+
+    @Override
+    public long longValue() {
+        return value;
+    }
+
+    @Override
+    public int intValue() {
+        return (int) value;
+    }
+
+    @Override
+    public float floatValue() {
+        return value;
+    }
+
+    @Override
+    public double doubleValue() {
+        return value;
+    }
+}
+'''
+new('util/concurrent/atomic/TLongAdder',['java.io.Serializable'],'''public class TLongAdder extends Number implements Serializable {
+    private long value;
+
+    public void add(long x) {
+        value += x;
+    }
+
+    public void increment() {
+        value++;
+    }
+
+    public void decrement() {
+        value--;
+    }
+
+    public long sum() {
+        return value;
+    }
+
+    public void reset() {
+        value = 0;
+    }
+
+    public long sumThenReset() {
+        long v = value;
+        value = 0;
+        return v;
+    }
+
+'''+num)
+new('util/concurrent/atomic/TLongAccumulator',['java.io.Serializable','java.util.function.LongBinaryOperator'],'''public class TLongAccumulator extends Number implements Serializable {
+    private final LongBinaryOperator function;
+    private final long identity;
+    private long value;
+
+    public TLongAccumulator(LongBinaryOperator function, long identity) {
+        this.function = function;
+        this.identity = identity;
+        value = identity;
+    }
+
+    public void accumulate(long x) {
+        value = function.applyAsLong(value, x);
+    }
+
+    public long get() {
+        return value;
+    }
+
+    public void reset() {
+        value = identity;
+    }
+
+    public long getThenReset() {
+        long v = value;
+        value = identity;
+        return v;
+    }
+
+'''+num)
+for n,t,w in (('AtomicMarkableReference','boolean','Mark'),('AtomicStampedReference','int','Stamp')):
+    f=w.lower()
+    new('util/concurrent/atomic/T'+n,[],'''public class T%(n)s<V> {
+    private V reference;
+    private %(t)s %(f)s;
+
+    public T%(n)s(V initialRef, %(t)s initial%(w)s) {
+        set(initialRef, initial%(w)s);
+    }
+
+    public V getReference() {
+        return reference;
+    }
+
+    public %(t)s %(g)s() {
+        return %(f)s;
+    }
+
+    public V get(%(t)s[] holder) {
+        holder[0] = %(f)s;
+        return reference;
+    }
+
+    public void set(V newReference, %(t)s new%(w)s) {
+        reference = newReference;
+        %(f)s = new%(w)s;
+    }
+
+    public boolean compareAndSet(V expected, V update, %(t)s expected%(w)s, %(t)s new%(w)s) {
+        if (reference != expected || %(f)s != expected%(w)s) {
+            return false;
+        }
+        set(update, new%(w)s);
+        return true;
+    }
+
+    public boolean weakCompareAndSet(V expected, V update, %(t)s expected%(w)s, %(t)s new%(w)s) {
+        return compareAndSet(expected, update, expected%(w)s, new%(w)s);
+    }
+
+    public boolean attempt%(w)s(V expected, %(t)s new%(w)s) {
+        return compareAndSet(expected, expected, %(f)s, new%(w)s);
+    }
+}
+'''%dict(n=n,t=t,w=w,f=f,g='isMarked' if w=='Mark' else 'getStamp'))
+new('util/TUUID',['java.io.Serializable','java.nio.charset.StandardCharsets','java.security.MessageDigest','java.security.NoSuchAlgorithmException','java.security.SecureRandom'],'''public final class TUUID implements Serializable, Comparable<TUUID> {
+    private final long most;
+    private final long least;
+
+    public TUUID(long mostSigBits, long leastSigBits) {
+        most = mostSigBits;
+        least = leastSigBits;
+    }
+
+    private static TUUID of(byte[] b, int version) {
+        b[6] = (byte) (b[6] & 0x0F | version << 4);
+        b[8] = (byte) (b[8] & 0x3F | 0x80);
+        long m = 0;
+        long l = 0;
+        for (int i = 0; i < 8; i++) {
+            m = m << 8 | b[i] & 0xFF;
+            l = l << 8 | b[i + 8] & 0xFF;
+        }
+        return new TUUID(m, l);
+    }
+
+    public static TUUID randomUUID() {
+        byte[] b = new byte[16];
+        new SecureRandom().nextBytes(b);
+        return of(b, 4);
+    }
+
+    public static TUUID nameUUIDFromBytes(byte[] name) {
+        try {
+            return of(MessageDigest.getInstance("MD5").digest(name), 3);
+        } catch (NoSuchAlgorithmException e) {
+            throw new InternalError("MD5 not supported", e);
+        }
+    }
+
+    public static TUUID fromString(String name) {
+        String[] p = name.split("-", -1);
+        if (name.length() > 36 || p.length != 5) {
+            throw new IllegalArgumentException(name.length() > 36 ? "UUID string too large" : "Invalid UUID string: " + name);
+        }
+        long[] v = new long[5];
+        for (int i = 0; i < 5; i++) {
+            v[i] = Long.parseLong(p[i], 16);
+        }
+        return new TUUID((v[0] & 0xFFFFFFFFL) << 32 | (v[1] & 0xFFFF) << 16 | v[2] & 0xFFFF,
+                (v[3] & 0xFFFF) << 48 | v[4] & 0xFFFFFFFFFFFFL);
+    }
+
+    public long getMostSignificantBits() {
+        return most;
+    }
+
+    public long getLeastSignificantBits() {
+        return least;
+    }
+
+    public int version() {
+        return (int) (most >> 12 & 0xF);
+    }
+
+    public int variant() {
+        return (int) (least >>> 64 - (least >>> 62) & least >> 63);
+    }
+
+    private static String hex(long v, int digits) {
+        String s = Long.toHexString(v & (1L << digits * 4) - 1);
+        return "0".repeat(digits - s.length()) + s;
+    }
+
+    @Override
+    public String toString() {
+        return hex(most >> 32, 8) + "-" + hex(most >> 16, 4) + "-" + hex(most, 4) + "-" + hex(least >> 48, 4) + "-" + hex(least, 12);
+    }
+
+    @Override
+    public int hashCode() {
+        long x = most ^ least;
+        return (int) (x >> 32) ^ (int) x;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof TUUID && ((TUUID) o).most == most && ((TUUID) o).least == least;
+    }
+
+    @Override
+    public int compareTo(TUUID o) {
+        int c = Long.compare(most, o.most);
+        return c != 0 ? c : Long.compare(least, o.least);
+    }
+}
+''')
+s=open('util/TUUID.java').read().replace('import java.nio.charset.StandardCharsets;\n','').replace("// THE SISTER'S: java.util.UUID, which TeaVM 0.14.1 lacks.","// THE SISTER'S java.util.UUID, in place of TeaVM 0.14.1's, which keeps the text it was given: it has no bits to ask for, no\n// order, no nameUUIDFromBytes, takes any text for a UUID, and its random ones carry no version.")
+open('util/TUUID.java','w').write(s)
+def patch(src,f,what,subs):
+    s=open(src).read()
+    if what: s,n=re.subn(r'(?m)^package ','// THE SISTER\'S PATCH of TeaVM 0.14.1\'s '+what+', marked below; the rest is 0.14.1 unchanged.\npackage ',s,count=1); assert n==1
+    for a,b in subs: assert s.count(a)==1,(f,a,s.count(a)); s=s.replace(a,b)
+    open(f,'w').write(s)
+a='    static class HashEntry<K, V> extends TMapEntry<K, V> {'
+patch(D+'util/concurrent/TConcurrentHashMap.java','util/concurrent/TConcurrentHashMap.java','TConcurrentHashMap: newKeySet',[(a,'''    // THE SISTER'S PATCH: a set over a map's keys. keySet(value), and keySet() answering this type, are not here
+    public static class KeySetView<K, V> extends TAbstractSet<K> implements TSerializable {
+        private final TConcurrentHashMap<K, V> map;
+        private final V value;
+
+        KeySetView(TConcurrentHashMap<K, V> map, V value) {
+            this.map = map;
+            this.value = value;
+        }
+
+        public TConcurrentHashMap<K, V> getMap() {
+            return map;
+        }
+
+        public V getMappedValue() {
+            return value;
+        }
+
+        @Override
+        public int size() {
+            return map.size();
+        }
+
+        @Override
+        public boolean contains(Object o) {
+            return map.containsKey(o);
+        }
+
+        @Override
+        public boolean add(K e) {
+            return map.putIfAbsent(e, value) == null;
+        }
+
+        @Override
+        public boolean remove(Object o) {
+            return map.remove(o) != null;
+        }
+
+        @Override
+        public void clear() {
+            map.clear();
+        }
+
+        @Override
+        public TIterator<K> iterator() {
+            return map.keySet().iterator();
+        }
+    }
+
+    public static <T> KeySetView<T, Boolean> newKeySet() {
+        return new KeySetView<>(new TConcurrentHashMap<>(), Boolean.TRUE);
+    }
+
+    public static <T> KeySetView<T, Boolean> newKeySet(int initialCapacity) {
+        return new KeySetView<>(new TConcurrentHashMap<>(initialCapacity), Boolean.TRUE);
+    }
+
+'''+a)])
+a='    public abstract TByteBuffer slice();\n'
+patch(D+'nio/TByteBuffer.java','nio/TByteBuffer.java','TByteBuffer: slice of a range',[(a,a+'''
+    // THE SISTER'S PATCH: java.nio.ByteBuffer.slice(int, int)
+    public TByteBuffer slice(int index, int length) {
+        if (index < 0 || length < 0 || length > limit() - index) {
+            throw new IndexOutOfBoundsException();
+        }
+        TByteBuffer d = duplicate();
+        d.limit(index + length);
+        d.position(index);
+        return d.slice();
+    }
+''')])
+a='    public static TCharset defaultCharset() {'
+patch(D+'nio/charset/TCharset.java','nio/charset/TCharset.java','TCharset: isSupported',[(a,'''    // THE SISTER'S PATCH
+    public static boolean isSupported(String charsetName) {
+        if (charsetName == null) {
+            throw new IllegalArgumentException("Null charset name");
+        }
+        checkCanonicalName(charsetName);
+        return Charsets.value.containsKey(charsetName.toUpperCase());
+    }
+
+'''+a)])
+a='    public static native void sleep(long millis) throws TInterruptedException;\n'
+s=open('lang/TThread.java').read(); i=s.rindex('\n\n',0,s.index(a))
+s=s[:i]+'''
+
+    public static void sleep(long millis, int nanos) throws TInterruptedException {
+        if (millis < 0 || nanos < 0 || nanos > 999999) {
+            throw new IllegalArgumentException();
+        }
+        sleep(nanos > 0 && millis < Long.MAX_VALUE ? millis + 1 : millis);
+    }
+
+    // a thread here runs until it waits, so a loop waiting for another thread has to let it run
+    public static void onSpinWait() {
+        yield();
+    }'''+s[i:]
+open('lang/TThread.java','w').write(s)
+a='    @DelegateTo("totalMemoryLowLevel")\n'
+s=open('lang/TRuntime.java').read(); assert s.count(a)==1; i=s.rindex('\n\n',0,s.index(a))
+s=s[:i]+'''
+
+    /** The most the seat's heap may grow to: its module's own bound, seat-build.vs's --max-memory. */
+    public long maxMemory() {
+        return 1073741824;
+    }'''+s[i:]
+open('lang/TRuntime.java','w').write(s)

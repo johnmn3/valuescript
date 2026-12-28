@@ -1,0 +1,1 @@
+(doseq [n (quote [x.t1 x.t2 x.t3 x.t4 x.t5 x.t6])] (try (require n) (catch Throwable e (println n (ex-message (or (ex-cause e) e))))))

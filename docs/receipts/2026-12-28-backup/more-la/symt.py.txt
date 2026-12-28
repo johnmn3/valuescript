@@ -1,0 +1,12 @@
+import struct,sys,collections
+b=open(sys.argv[1],'rb').read(); o=b.index(b'VSYM\x01'); b=b[o:]
+n=struct.unpack_from('<I',b,16)[0]; ro=struct.unpack_from('<I',b,20)[0]; po=struct.unpack_from('<I',b,32)[0]
+R=[]
+for i in range(n):
+    r=b[ro+24*i:ro+24*i+24]; k,l,kind,ar=struct.unpack_from('<IHBB',r); w=struct.unpack_from('<4I',r,8)
+    R.append((b[po+k:po+k+l],kind,ar,w))
+if __name__=='__main__':
+    print(n,collections.Counter(x[1] for x in R))
+    for q in sys.argv[2:]:
+        print(q,[(x[0],x[1],x[2],['%x'%y for y in x[3]]) for x in R if x[0]==q.encode() or x[0].endswith(b'/'+q.encode()) and b'cohost' in x[0]])
+    c=[x for x in R if b'cohost' in x[0]]; print('cohost rows',len(c),collections.Counter(x[1] for x in c)); print([ (x[0],x[1],x[2]) for x in c[:12]])

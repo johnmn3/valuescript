@@ -1,0 +1,100 @@
+# patch.py: the mesh loader takes `--delta <p.wasm>`: a program's delta over the core, on the main thread and on every worker
+F='/tmp/claude-0/s/034846819771/scratchpad/la/emb/vs-embed-native-mesh.c'
+s=open('/home/user/valuescript/src/engine/aot/vs-embed-native-mesh.c').read()
+def R(o,n):
+    global s
+    assert s.count(o)==1,(s.count(o),o[:90]); s=s.replace(o,n)
+R('''/* THE GIVEN: what a program's boots read''','''/* A PROGRAM'S DELTA (`--delta <p.wasm>`): each thread instantiates it over its own core instance, its table slots above the
+ * core's; main calls `init` once after the core's boot and publishes its table, a worker waits for it and calls `adopt`
+ * before it takes a task; main then calls `run`. */
+static const module *dmod;
+static const char *m_delta;
+static int32_t d_leaves = -1;
+static long long m_t_cmod, m_t_dmod, m_t_boot, m_t_dinst, m_t_dinit, m_t_drun;
+static int dbind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
+  vs_inst *C = ctx;
+  (void) m;
+  const vsmod_export *x = strcmp(im->module, "c") ? NULL : export_find(mmod, im->name);
+  if (im->kind == VSMOD_FUNC && !strncmp(im->module, "wasi", 4)) { void *fn = wasi_fn(im); if (fn) { I->fimp[kidx] = (vs_ref) {vs_sigcode(im->sig), fn, I}; return 1; } }
+  if (x && x->kind == im->kind) switch (im->kind) {
+    case VSMOD_FUNC: { const vs_ref *r = func_ref(mmod, C, x->index); if (r->sig == vs_sigcode(im->sig)) { I->fimp[kidx] = *r; return 1; } break; }
+    case VSMOD_GLOBAL: if (!strcmp(mmod->d->gsigs[x->index], im->sig)) { I->gimp[kidx] = global_slot(mmod, C, x->index); return 1; } break;
+    case VSMOD_TABLE: I->tables[kidx] = C->tables[x->index]; return 1;
+    case VSMOD_TAG: I->tags[kidx] = C->tags[x->index]; return 1;
+    case VSMOD_MEMORY: I->memories[kidx] = C->memories[x->index]; if (kidx == 0) I->memory = I->memories[0]; return 1;
+  }
+  if (asprintf(why, "the delta's import %s.%s (%s) is not the core's", im->module, im->name, im->sig) < 0) *why = strdup("unbound import");
+  return 0;
+}
+static vs_inst *delta_new(thr_t *th, vs_inst *C, const char *who) {
+  const char *slots = getenv("DELTA_SLOTS");
+  const vsmod_export *tx = export_find(mmod, "tbl");
+  if (!tx || vs_table_grow(C, C->tables[tx->index], slots ? (uint32_t) atoi(slots) : 4096, NULL) < 0) mdie(1, who, "the delta's table slots");
+  char *why = NULL;
+  vs_inst *I = inst_new(dmod, &th->vt, dbind, C, &why);
+  if (!I) mdie(1, who, why);
+  int64_t a[16] = {0};
+  if (dmod->d->init) { vs_ref r = {vs_sigcode(":"), (void *) dmod->d->init, I}; if (!pcall(th, &r, a, NULL, &why)) mdie(1, who, why); }
+  return I;
+}
+/* 0 ok, else as mcall */
+static int dcall(thr_t *th, vs_inst *I, const char *name, int32_t arg, int32_t *res, char **why, int *code) {
+  const module *keep = mmod;
+  int32_t a = arg;
+  const vsmod_export *ex = export_find(dmod, name);
+  if (!ex) return -1;
+  const vs_ref *r = func_ref(dmod, I, ex->index);
+  int64_t v[16] = {a};
+  uint64_t out = 0;
+  (void) keep;
+  *why = NULL;
+  th->host.t.exit_code = 0;
+  if (pcall(th, r, v, &out, why)) { if (res) *res = (int32_t) out; return 0; }
+  if (th->host.trapped) return 1;
+  if (*why && !strncmp(*why, "thrown Wasm exception", 21)) return 3;
+  *code = th->host.t.exit_code;
+  return 2;
+}
+/* THE GIVEN: what a program's boots read''')
+R('''  int32_t args[2] = {(int32_t) m_tcb_base, w}, st = 0;''','''  if (dmod) {
+    vs_inst *D = delta_new(th, I, who);
+    int32_t t;
+    while ((t = __atomic_load_n(&d_leaves, __ATOMIC_ACQUIRE)) < 0) usleep(20);
+    if (t) {   /* a missing `adopt` ends the run: without it every literal of the program is 0 on this thread */
+      if (!export_find(dmod, "adopt")) mdie(1, who, "the delta has literals and no export adopt");
+      if (dcall(th, D, "adopt", t, NULL, &why, &code)) mdie(1, who, why ? why : "adopt ended the run");
+    }
+  }
+  int32_t args[2] = {(int32_t) m_tcb_base, w}, st = 0;''')
+R('''    if (k == 0) { free(why); k = mcall(th, I, "vs_run", NULL, 0, NULL, &why, &code); }
+  }''','''    if (k == 0) { free(why); k = mcall(th, I, "vs_run", NULL, 0, NULL, &why, &code); }
+  }
+  m_t_boot = now_ns();
+  if (dmod && k == 0) {
+    vs_inst *D = delta_new(th, I, "main: the delta");
+    m_t_dinst = now_ns();
+    int32_t t = 0;
+    k = dcall(th, D, "init", 0, &t, &why, &code);
+    if (k < 0) k = 0;
+    __atomic_store_n(&d_leaves, t, __ATOMIC_RELEASE);
+    m_t_dinit = now_ns();
+    if (k == 0) k = dcall(th, D, export_find(dmod, "run") ? "run" : "_start", 0, NULL, &why, &code);
+    m_t_drun = now_ns();
+    if (getenv("VS_MESH_STATS"))
+      fprintf(stderr, "delta: core object %.1f delta object %.1f instances %.1f | boot %.1f (restored %d) | delta instance %.2f init %.2f run %.2f ms, leaves at %d\\n",
+              (m_t_cmod - m_t_start) / 1e6, (m_t_dmod - m_t_cmod) / 1e6, (m_t_inst - m_t_dmod) / 1e6, (m_t_boot - m_t_init) / 1e6, restored,
+              (m_t_dinst - m_t_boot) / 1e6, (m_t_dinit - m_t_dinst) / 1e6, (m_t_drun - m_t_dinit) / 1e6, t);
+  }''')
+R('''    else if (!strcmp(argv[i], "--no-alloc-id")) m_no_alloc = 1;''','''    else if (!strcmp(argv[i], "--no-alloc-id")) m_no_alloc = 1;
+    else if (!strcmp(argv[i], "--delta") && i + 1 < argc) m_delta = argv[++i];''')
+R('''  long long t_mod = now_ns();
+#ifdef _WIN32''','''  m_t_cmod = now_ns();
+  if (m_delta) {
+    char ds[4600];
+    mmodule_object(m_delta, ds, sizeof ds);
+    if (!(dmod = module_open(ds))) mdie(1, "cannot load the delta's native object", ds);
+    m_t_dmod = now_ns();
+  }
+  long long t_mod = now_ns();
+#ifdef _WIN32''')
+open(F,'w').write(s)

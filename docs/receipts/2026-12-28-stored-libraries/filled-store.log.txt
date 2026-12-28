@@ -1,0 +1,36 @@
+label opt3-fill
+started 2026-12-28 10:37:04 AM ET
+vs tree 3ecb5486bd1ea9d99c311d32831ac5125b4ee18b
+changed files 0
+machine 4 cores, 8581 MB, load 1.22 1.52 1.61
+stand-in: the ready-made C compiler comes from a folder on this machine, its download time is not real (cc-guard)
+stand-in: the library store is filled before the start from /tmp/claude-0/s/034846819771/scratchpad/bench/runs/opt3-empty/kept/library-records: 22914 files, 20 MB; no user has it, nothing ships it
+a sampler reads the process list 4 times a second (procs, procs.t)
+command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=<box> SSL_CERT_FILE=<box> PORT=8171 VS_CLJ_ROOTS=<40 library folders> <tree>/bin/vs run um_run.vs
+TIME TO FIRST PAGE: 1410726 ms, HTTP 000
+vs ended by itself, exit code 1
+run-records not kept: too little disk
+programs killed for memory: 0
+--- vs's own output
+12 ms | vs: no records release is installed yet; `vs hydrate` installs the one this tree pins (fetch + verify, no compile)
+14 ms | vs: preparing this install (once per install or upgrade; nothing is compiled)
+20 ms | vs:   1/1 C compiler ... beside the program's start
+114 ms | vs: the front is this engine pack's own (/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/prebuilt/front)
+18630 ms | vs: compiling 9 Java classes this program names (once): org.apache.commons.codec.binary.Base32, org.apache.commons.codec.binary.Base64, org.apache.commons.codec.binary.Hex, org.apache.commons.fileupload2.core.AbstractFileUpload, org.apache.commons.fileupload2.core.FileItemInput, org.apach
+377748 ms | RECORDS-REFUSED next.jdbc.protocols/Sourceable--vs-t-get-datasource: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%model%user_manager.clj's request, its home lib%home%user%um-deps%roots%next.jdbc-1.3.1118%next%jdbc%protocols.clj is not mapped
+377750 ms | RECORDS-REFUSED clo-387616d3c988daa0: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%model%user_manager.clj's request, its home lib%home%user%um-deps%roots%component-1.2.0%com%stuartsierra%component.cljc is not mapped in this write — not wri
+377752 ms | RECORDS-REFUSED clo-9aa30605c2206fc6: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%model%user_manager.clj's request, its home lib%home%user%um-deps%roots%component-1.2.0%com%stuartsierra%component.cljc is not mapped in this write — not wri
+377754 ms | RECORDS-REFUSED ring.util.response/response: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%controllers%user.clj's request, its home lib%home%user%um-deps%roots%ring-core-1.15.1%ring%util%response.clj is not mapped in this write — not writte
+377756 ms | RECORDS-REFUSED ring.util.response/content-type: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%controllers%user.clj's request, its home lib%home%user%um-deps%roots%ring-core-1.15.1%ring%util%response.clj is not mapped in this write — not wr
+377757 ms | RECORDS-REFUSED selmer.parser/render-file: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%controllers%user.clj's request, its home lib%home%user%um-deps%roots%selmer-1.13.5%selmer%parser.clj is not mapped in this write — not written
+377759 ms | RECORDS-REFUSED com.stuartsierra.component/Lifecycle--vs-t-start: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%main.clj's request, its home lib%home%user%um-deps%roots%component-1.2.0%com%stuartsierra%component.cljc is not mapped in this wri
+377760 ms | RECORDS-REFUSED ring.util.response/response?: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%main.clj's request, its home lib%home%user%um-deps%roots%ring-core-1.15.1%ring%util%response.clj is not mapped in this write — not written
+377762 ms | RECORDS-REFUSED ring.middleware.defaults/wrap-defaults: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%main.clj's request, its home lib%home%user%um-deps%roots%ring-defaults-0.7.1%ring%middleware%defaults.clj is not mapped in this write — no
+377763 ms | RECORDS-REFUSED clo-387616d3c988daa0: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%main.clj's request, its home lib%home%user%um-deps%roots%component-1.2.0%com%stuartsierra%component.cljc is not mapped in this write — not written
+377765 ms | RECORDS-REFUSED clo-9aa30605c2206fc6: built in lib%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%src%usermanager%main.clj's request, its home lib%home%user%um-deps%roots%component-1.2.0%com%stuartsierra%component.cljc is not mapped in this write — not written
+394201 ms | vs: um_run.vs is linked whole: a unit of it has no record (/tmp/claude-0/s/034846819771/scratchpad/bench/runs/opt3-fill/home/.cache/vs/run-records/3d888c1ce3ea2222/%tmp%claude-0%s%034846819771%scratchpad%bench%runs%opt3-fill%um%um_run.vs/harvest.unplaced)
+1407329 ms | Starting up on port 8171
+1407350 ms | Created database and addressbook table!
+1407379 ms | Populated database with initial data!
+1407402 ms | cohost.ring: listening on 127.0.0.1:8171
+1407548 ms | RUN-TRIP form 1 clout.core/assoc-keys-with-groups

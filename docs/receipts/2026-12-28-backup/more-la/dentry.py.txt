@@ -1,0 +1,19 @@
+import sys
+b=open(sys.argv[1],'rb').read()
+def leb(i):
+    r=s=0
+    while 1:
+        x=b[i]; i+=1; r|=(x&127)<<s; s+=7
+        if x<128: return r,i
+def enc(n):
+    o=b''
+    while 1:
+        x=n&127; n>>=7
+        if n: o+=bytes([x|128])
+        else: return o+bytes([x])
+i=8; o=b[:8]
+while i<len(b):
+    k=b[i]; n,j=leb(i+1); p=b[j:j+n]
+    if k==7: assert p.count(b'\x03run')==1; p=p.replace(b'\x03run',b'\x06$entry')
+    o+=bytes([k])+enc(len(p))+p; i=j+n
+open(sys.argv[2],'wb').write(o)

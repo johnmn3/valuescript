@@ -1,0 +1,4 @@
+# the native link; on a failure the same under gdb, stopped at the trap
+cd /tmp/claude-0/s/034846819771/scratchpad/la; A=$PWD; D=$1; bash pr/ln.sh $D; [ -s $D/p.wasm ] && exit 0
+export VS_MESH_MMAP=0 VS_MESH_CWASM_DIR=$A/pr/snap VS_MESH_PREOPEN=$A/$D
+timeout 120 gdb -batch -ex 'set pagination off' -ex 'handle SIGSEGV nostop noprint pass' -ex 'handle SIGBUS nostop noprint pass' -ex 'set breakpoint pending on' -ex 'break vs_trap' -ex 'break on_fault' -ex 'run' -ex 'info threads' -ex 'bt 24' -ex 'p/x $rdi' --args emb/vs-embed-native mesh pr/core.wasm --workers 1 --delta pr/lk/tc-b.wasm -- pairlink core.wasm program delta 22184 0 image p.rec 2>&1 < /dev/null | grep -v '^\[New\|^\[Thread\|warning' | cut -c1-260 | tail -45

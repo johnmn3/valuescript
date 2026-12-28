@@ -1,0 +1,45 @@
+import re,sys
+D='../c/src/vs/kernel/wasm/'; T='/home/user/valuescript/src/vs/kernel/wasm/'; B='../b/src/vs/kernel/wasm/'
+def rd(p): return open(p,encoding='utf8').read()
+def forms(s):
+    # top-level module items beginning "(wasm/" at line start: name -> (text, sig text, private)
+    out={}
+    for m in re.finditer(r'^[ \t]*\(wasm/(defn-?|global|import) (\S+)',s,re.M):
+        i=s.index('(',m.start()); d=0; j=i; st=False
+        while True:
+            c=s[j]
+            if st:
+                if c=='\\': j+=1
+                elif c=='"': st=False
+            elif c=='"': st=True
+            elif c==';': j=s.index('\n',j)
+            elif c in'([{': d+=1
+            elif c in')]}':
+                d-=1
+                if d==0: break
+            j+=1
+        n=m[2].rstrip(')'); t=s[i:j+1]
+        if m[1]=='import':
+            a=re.search(r':as (\S+?)\)',t); n=a[1] if a else n
+        out.setdefault(n,(m[1],t))
+    return out
+def gen(name,src,extra,fns):
+    F=forms(src)
+    for e in extra:
+        for k,v in forms(e).items(): F.setdefault(k,v)
+    body='\n     '.join(F[f][1] for f in fns)
+    code=re.sub(r';[^\n]*','',body)
+    toks=set(re.findall(r'[^\s()\[\]{}"]+',code)); imp=[];gl=[];st=[]
+    for t in sorted(toks):
+        if t in fns or t not in F: continue
+        k,x=F[t]
+        if k=='import': imp.append(x)
+        elif k=='global': gl.append(x)
+        elif '('+t+' ' in code or '('+t+')' in code:
+            h=re.match(r'\(wasm/defn-? \S+\s*(\{[^}]*\})?\s*\[[^\]]*\](\s*:-\s*:\w+)?',x)[0]
+            st.append(h.replace('(wasm/defn-','(wasm/defn')+(')' if ':return :none' in h else ' (wasm/unreachable))' ))
+    open('src/%s.vs'%name,'w',encoding='utf8').write("(ns mini-%s {:vs/lang true})\n(def module-form\n  '(wasm/module\n     (wasm/import env/memory :memory 256 32768 :shared)\n     %s))\n"%(name,'\n     '.join(imp+gl+st+[body])))
+gen('pr',rd(D+'program_runtime.vs'),[],['ld_value','ld_memo','ld_byname','calln','calln_spread','var_fn'])
+gen('bt',rd(D+'boot.vs'),[],['lk_pkshape'])
+gen('tl',rd(B+'tally.vs'),[rd(T+f+'.vs') for f in('atom','eve','eve_core','alloc','extcid','retire','thread_word')],['tl_extcid','tally_atom_cas'])
+gen('vr',rd(B+'vars.vs'),[],['vr_commit_root','vr_intern'])

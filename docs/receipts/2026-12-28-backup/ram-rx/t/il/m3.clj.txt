@@ -1,0 +1,5 @@
+(defn a [c] (let [n 1 g (fn [x] (+ x n))] (let [n (* c 100)] [(g 5) n])))
+(defn b [c] (let [n 1 g (fn [x] (+ x n)) n (* c 100)] [(g 5) n]))
+(defn d [c] (loop [i 0 o []] (if (= i 3) o (let [g (fn [x] (+ x i)) i (inc i)] (recur i (conj o (g c)))))))
+(defn e [c] (let [n 1 g (fn [x] (+ x n))] (let [q (let [z (* c 7)] z) w (let [z (* c 9)] (g z))] [q w (g q)])))
+(println (= [6 200] (a 2)) (= [6 200] (b 2)) (= [5 6 7] (d 5)) (= [14 19 15] (e 2)) (a 2) (b 2) (d 5) (e 2))

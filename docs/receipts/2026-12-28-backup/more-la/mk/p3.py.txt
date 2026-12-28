@@ -1,0 +1,14 @@
+# self time by raw function (kernel and core included), and by (raw leaf <- nearest records function), in a window under a given function
+import sys,collections,re
+F0,A0,B0,U=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
+sys.argv=["x",F0,"1"]; exec(open('/home/user/k6logs/prof/rep.py').read().split("c=collections.Counter()")[0])
+S=pcs[A0*200:B0*200]; leaf=collections.Counter(); pair=collections.Counter(); inc=collections.Counter(); T=0
+for s in S:
+    ns=[re.sub(r'^F_','',name(x)) for x in s]
+    if U not in ns: continue
+    T+=1; leaf[ns[0]]+=1
+    near=next((x for x in ns if re.match(r'vs\.(main|toolchain)',x)),'?'); pair[(ns[0],near)]+=1
+    for x in set(ns[:ns.index(U)]): inc[x]+=1
+print(T,'samples =',T/200,'s under',U)
+print('SELF'); [print('  %5.1f%% %s'%(100*v/T,k)) for k,v in leaf.most_common(28)]
+print('INCLUSIVE'); [print('  %5.1f%% %s'%(100*v/T,k)) for k,v in inc.most_common(45)]

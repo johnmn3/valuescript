@@ -1,0 +1,465 @@
+factory-v1 cca39a6750289144 1ea787ee4a7f79cbfabfaa3adb317a156b28d5e8967e3d2f17745730f7edfb83 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 426
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+I clojure.asm.ClassWriter
+I clojure.asm.ClassVisitor
+I clojure.asm.Opcodes
+I clojure.asm.Type
+I java.lang.reflect.Modifier
+I java.lang.reflect.Constructor
+I java.io.Serializable
+I java.io.NotSerializableException
+I clojure.asm.commons.Method
+I clojure.asm.commons.GeneratorAdapter
+I clojure.lang.IProxy
+I clojure.lang.Reflector
+I clojure.lang.DynamicClassLoader
+I clojure.lang.IPersistentMap
+I clojure.lang.PersistentHashMap
+I clojure.lang.RT
+K ..
+M getName
+K ..
+M getParameterTypes
+K ..
+M getReturnType
+S Exception .
+S String -
+M getName
+M replace
+M getName
+M lastIndexOf
+S Integer toHexString
+F clojure.lang.Compiler
+M replace
+K ..
+S Type -
+M getObjectType
+K ..
+S Type -
+M getType
+M getInternalName
+K ..
+S Type -
+M getType
+S Type -
+S IPersistentMap -
+F clojure.lang.IFn
+S Object -
+F clojure.lang.Symbol
+F clojure.lang.RT
+F java.lang.UnsupportedOperationException
+K ..
+M getParameterTypes
+K ..
+M getReturnType
+S Method -
+K ..
+M getName
+M getDeclaringClass
+S Method -
+K ..
+M getName
+K ..
+M getReturnType
+K ..
+M getParameterTypes
+S GeneratorAdapter -
+K ..
+S Opcodes -
+M ACC_PUBLIC
+K ..
+S Opcodes -
+M ACC_BRIDGE
+K ..
+M visitCode
+K ..
+M loadThis
+K ..
+M loadArg
+K ..
+M invokeInterface
+K ..
+M invokeVirtual
+K ..
+M returnValue
+K ..
+M endMethod
+K ..
+M getParameterTypes
+K ..
+M getReturnType
+S Method -
+K ..
+M getName
+S GeneratorAdapter -
+K ..
+S Opcodes -
+M ACC_PUBLIC
+K ..
+M newLabel
+K ..
+M newLabel
+K ..
+S Type -
+M getType
+K ..
+M getDeclaringClass
+K ..
+M visitCode
+K ..
+M loadThis
+K ..
+M getField
+K ..
+M push
+K ..
+M getName
+K ..
+M invokeStatic
+K ..
+S Method -
+M getMethod
+K ..
+M dup
+K ..
+M ifNull
+M checkCast
+K ..
+M loadThis
+K ..
+M loadArg
+K ..
+F clojure.lang.Compiler$HostExpr
+M emitBoxReturn
+K ..
+M invokeInterface
+S Method -
+K ..
+M unbox
+K ..
+M getSort
+K ..
+S Type -
+M VOID
+K ..
+M pop
+K ..
+M goTo
+K ..
+M mark
+K ..
+M pop
+K ..
+M mark
+K ..
+M returnValue
+K ..
+M endMethod
+K ..
+M visit
+K ..
+S Opcodes -
+M V1_8
+K ..
+S Opcodes -
+M ACC_PUBLIC
+K ..
+S Opcodes -
+M ACC_SUPER
+S IProxy -
+K ..
+M visitField
+K ..
+S Opcodes -
+M ACC_PRIVATE
+K ..
+S Opcodes -
+M ACC_VOLATILE
+K ..
+M getDescriptor
+K ..
+M getDeclaredConstructors
+K ..
+S Modifier -
+M isPrivate
+K ..
+M getModifiers
+K ..
+M getParameterTypes
+S Method -
+K ..
+S Type -
+M VOID_TYPE
+S GeneratorAdapter -
+K ..
+S Opcodes -
+M ACC_PUBLIC
+K ..
+M visitCode
+K ..
+M loadThis
+K ..
+M dup
+K ..
+M loadArgs
+K ..
+M invokeConstructor
+K ..
+M returnValue
+K ..
+M endMethod
+S Serializable -
+K ..
+S Method -
+M getMethod
+Q java.io.ObjectOutputStream
+S GeneratorAdapter -
+K ..
+S Opcodes -
+M ACC_PRIVATE
+K ..
+M visitCode
+K ..
+M loadThis
+K ..
+M loadArgs
+K ..
+M throwException
+S NotSerializableException -
+K ..
+M endMethod
+K ..
+S Method -
+M getMethod
+Q java.io.ObjectInputStream
+S GeneratorAdapter -
+K ..
+S Opcodes -
+M ACC_PRIVATE
+K ..
+M visitCode
+K ..
+M loadThis
+K ..
+M loadArgs
+K ..
+M throwException
+S NotSerializableException -
+K ..
+M endMethod
+K ..
+S Method -
+M getMethod
+Q clojure.lang.IPersistentMap
+S GeneratorAdapter -
+K ..
+S Opcodes -
+M ACC_PUBLIC
+K ..
+M visitCode
+K ..
+M loadThis
+K ..
+M loadArgs
+K ..
+M putField
+K ..
+M returnValue
+K ..
+M endMethod
+K ..
+S Method -
+M getMethod
+Q clojure.lang.IPersistentMap
+S GeneratorAdapter -
+K ..
+S Opcodes -
+M ACC_PUBLIC
+K ..
+M visitCode
+K ..
+M loadThis
+K ..
+M dup
+K ..
+M getField
+M checkCast
+F clojure.lang.IPersistentCollection
+K ..
+M loadArgs
+K ..
+M invokeInterface
+F clojure.lang.IPersistentCollection
+K ..
+S Method -
+M getMethod
+Q clojure.lang.IPersistentCollection
+K ..
+M checkCast
+K ..
+M putField
+K ..
+M returnValue
+K ..
+M endMethod
+K ..
+S Method -
+M getMethod
+Q clojure.lang.IPersistentMap
+S GeneratorAdapter -
+K ..
+S Opcodes -
+M ACC_PUBLIC
+K ..
+M visitCode
+K ..
+M loadThis
+K ..
+M getField
+K ..
+M returnValue
+K ..
+M endMethod
+K ..
+M getDeclaredMethods
+K ..
+M getMethods
+K ..
+M getModifiers
+S Modifier isPublic
+S Modifier isProtected
+K ..
+S Modifier -
+M isStatic
+K ..
+S Modifier -
+M isFinal
+M getName
+K ..
+M getSuperclass
+K ..
+M getMethods
+S Modifier isAbstract
+K ..
+M getModifiers
+M getName
+M getName
+K ..
+M loadThis
+K ..
+M loadArgs
+K ..
+M visitMethodInsn
+K ..
+S Opcodes -
+M INVOKESPECIAL
+K ..
+M getInternalName
+K ..
+M getName
+K ..
+M getDescriptor
+K ..
+M throwException
+K ..
+M getName
+K ..
+M visitEnd
+K ..
+M toByteArray
+K bases
+K ..
+M first
+K bases
+S Object -
+K bases
+K bases
+K bases
+K bases
+K bases
+S RT loadClassForName
+K ..
+M deref
+F clojure.lang.Compiler
+K ..
+S Reflector -
+M invokeConstructor
+K ..
+M __initClojureFnMappings
+K ..
+M __updateClojureFnMappings
+K ..
+M __getClojureFnMappings
+K bases
+S Exception .
+K bases
+F clojure.lang.Compiler
+K bases
+S IllegalArgumentException .
+K ..
+M meth
+K ..
+M getClass
+K ..
+M getName
+K ..
+M getReadMethod
+K ..
+M getParameterTypes
+F clojure.lang.Reflector
+M getPropertyType
+K ..
+M invoke
+K ..
+F java.beans.Introspector
+M getBeanInfo
+M getPropertyDescriptors
+F clojure.lang.MapEntry
+F clojure.lang.APersistentMap
+F clojure.lang.SeqIterator
+F clojure.lang.MapEntry
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 5
+invoke
+$
+__clojureFnMap
+finalize
+Proxy__
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 17
+-
+-
+proxy-name
+init-proxy
+proxy-mappings
+method-sig
+group-by-sig
+most-specific
+proxy-super
+proxy-call-with-super
+construct-proxy
+update-proxy
+get-proxy-class
+proxy
+bean
+get-super-and-interfaces
+generate-proxy
+= end 0

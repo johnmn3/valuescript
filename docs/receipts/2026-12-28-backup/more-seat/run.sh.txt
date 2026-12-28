@@ -1,0 +1,10 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/seat
+sed -e 's/catch :default/catch Throwable/g' -e 's/(slurp-bytes p)/(java.io.File. (str p))/' -e 's/(spit (s\/join od/(clojure.java.io\/copy* (s\/join od/' repo/src/engine/sister-c/seat-build.vs > bb/sb.clj
+python3 -I - <<'P'
+p='bb/sb.clj'; s=open(p).read()
+s=s.replace('(clojure.java.io/copy* (s/join od (last (str/split p #"/"))) (java.io.File. (str p)))','(babashka.fs/copy p (s/join od (last (str/split p #"/"))) {:replace-existing true})')
+s=s.replace('(:require [clojure.string','(:require [babashka.fs] [clojure.string')
+open(p,'w').write(s)
+P
+export EJT_FIXTURE_CACHE=$PWD/cache
+/home/user/bbdl/bb -cp bb bb/sb.clj $PWD/repo "$@"

@@ -1,0 +1,3 @@
+[ $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) -gt 4500 ] || { echo "too little memory"; exit 7; }
+source /home/user/k6logs/env; unset VS_CORE VSROOT VS_CLJ_ROOTS; cd /dev/shm/g2x/me/co; s=$(date +%s)
+timeout ${LIM:-115} /home/user/valuescript/bin/vs run m.vs > o 2> e; echo "rc $? $(($(date +%s)-s)) s"; cat o; grep -v "^W " e | head -c 600

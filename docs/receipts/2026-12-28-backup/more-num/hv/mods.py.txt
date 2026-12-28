@@ -1,0 +1,32 @@
+# modules per form, unconverted (first) against converted; then every row kind by its text. usage: mods.py a.rows b.rows [files-a files-b]
+# RED: a form with fewer modules or missing, an error row whose text is not in the first, or the files on disk not all accounted for
+import sys,collections as C
+CC=C.Counter
+def read(p,total):
+    F=[];K={};cur=None;head=None
+    for l in open(p,'rb').read().split(b'\n'):
+        q=l.decode('latin1').split(' ')
+        if q[0]=='V':
+            cur=dict(k=(int(q[1]),' '.join(q[7:])),m=int(q[4]),n=0); F.append(cur); head=cur['m'] if head is None else head
+            K.setdefault('V',CC())[' '.join(q[7:])]+=1
+        elif len(q)>7 and q[0].isupper(): K.setdefault(q[0],CC())[' '.join(q[7:])]+=1
+        elif q[0] in('E','X','GUARD','R','SES'): K.setdefault(q[0],CC())[' '.join(q[1:])]+=1
+    for a,b in zip(F,F[1:]): a['n']=b['m']-a['m']
+    if total: F[-1]['n']=total-F[-1]['m']
+    n=CC();D={}
+    for f in F: n[f['k']]+=1; D[f['k']+(n[f['k']],)]=f['n']
+    return D,K,head,sum(f['n'] for f in F)
+def files(x):
+    if x.isdigit(): return int(x),0
+    g=sorted(int(l.split()[0][1:-5]) for l in open(x)); return len(g),len(set(range(g[-1]+1))-set(g))
+(ta,ga),(tb,gb)=(files(x) for x in sys.argv[3:5]) if len(sys.argv)>4 else ((0,0),(0,0))
+a,ka,ha,na=read(sys.argv[1],ta); b,kb,hb,nb=read(sys.argv[2],tb)
+low=[(k,x,b.get(k)) for k,x in a.items() if b.get(k,-1)<x]; more=[(k,x,b[k]) for k,x in a.items() if k in b and b[k]>x]; new=[k for k in b if k not in a]
+ne=list((kb.get('E',CC())-ka.get('E',CC())).items()); red=bool(low or ne or ga or gb or ha!=hb)
+print('MODULES %s: files on disk %d -> %d = loaded before the first form %d -> %d + compiled by the forms %d -> %d; numbers without a file %d -> %d; after the last form began %d -> %d; forms %d -> %d, with fewer %d, with more %d, new %d'%('RED' if red else 'EQUAL' if not more and not new else 'NONE LOST',ta,tb,ha,hb,na,nb,ga,gb,list(a.values())[-1],list(b.values())[-1],len(a),len(b),len(low),len(more),len(new)))
+for x in low[:30]: print('  fewer:',*x)
+for x in more[:8]: print('  more:',*x)
+for x in ne[:20]: print('  new error text:',*x)
+for k in sorted(set(ka)|set(kb)):
+    g=ka.get(k,CC())-kb.get(k,CC()); p=kb.get(k,CC())-ka.get(k,CC())
+    if g or p: print('  rows %s: %d -> %d, texts only before %d, only after %d; e.g. -%s +%s'%(k,sum(ka.get(k,CC()).values()),sum(kb.get(k,CC()).values()),sum(g.values()),sum(p.values()),[x[:90] for x in list(g)[:3]],[x[:90] for x in list(p)[:3]]))

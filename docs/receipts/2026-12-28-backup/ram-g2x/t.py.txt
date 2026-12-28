@@ -1,0 +1,8 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/off/ty.py').read())
+W=set('swap! assoc atom deref reset! peek pop get contains? meta with-meta vector? map? = hash get-in keyword? not-empty empty? apply sequential? set?'.split())
+for k in sorted(CN):
+    n=CN[k]
+    m=re.match(r'^cohost\.core/(.*)$',n)
+    if m and m[1] in W: print(k,n,ty(k),F[k-ni][1]-F[k-ni][0])
+for k in sorted(CN):
+    if re.match(r'^vs\.core/(prog--(swap!--[234]|assoc--3|atom--1|reset!--2|peek--1|pop--1|contains\?--2|meta--1|with-meta--2|vector\?--1|get--2|get--3)|deref|reset!|swap!|atom|-atom\?|line-view\?|prog-h-struct\?|prog-d-seq)$',CN[k]): print(k,CN[k],ty(k),F[k-ni][1]-F[k-ni][0])

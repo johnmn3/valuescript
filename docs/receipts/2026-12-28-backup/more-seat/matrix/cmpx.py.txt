@@ -1,0 +1,21 @@
+import re,collections
+def rd(f):
+    d=collections.OrderedDict()
+    for l in open(f,errors='replace'):
+        p=l.rstrip('\n').split('\t')
+        if len(p)>=3: d[(p[0],p[1])]='\t'.join(p[2:])
+    return d
+def ent(s): return re.sub(r'#object\[java\.util\.(?:Hash|Tree)Map\$(?:Node|Entry) 0x "(\w)=([^"]*)"\]',lambda m:'["%s" %s]'%(m[1],m[2]),s)
+j,v=rd(__import__('sys').argv[1]),rd(__import__('sys').argv[2]); same=pr=0; diff=[]; none=[]
+for k,a in j.items():
+    b=v.get(k)
+    if a==b: same+=1
+    elif b is None: none.append(k)
+    elif b is not None and ent(a)==ent(b): pr+=1
+    else: diff.append((k,a,b))
+print('not reached',len(none));print(len(j),'lines; same',same,'; differ only in how a Java map entry prints',pr,'; differ',len(diff))
+g=collections.OrderedDict()
+for (k,w),a,b in diff: g.setdefault(w,[]).append((k,a,b))
+for w,l in g.items():
+    print('##',w)
+    for k,a,b in l: print('  ',k,'| JVM',a[:110],'| VS',str(b)[:110])

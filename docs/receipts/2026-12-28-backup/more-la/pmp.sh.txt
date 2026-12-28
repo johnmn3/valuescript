@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la
+python3 ses.py inst > pmp.rows & sleep 1; : > pmp.txt
+for i in $(seq 1 24); do P=$(pgrep -f 'vs-embed-native --exec-load abi --dir /tmp/claude-0/s/034846819771/scratchpad/la/ses' | head -1); [ -z "$P" ] && break; echo "== $i $(date +%s.%N | cut -c8-14)" >> pmp.txt; timeout 20 gdb -p $P -batch -ex 'set pagination off' -ex 'thread apply all bt 14' 2>/dev/null | grep '^#\|^Thread' | cut -c1-150 >> pmp.txt; sleep 0.3; done; wait

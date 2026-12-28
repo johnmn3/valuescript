@@ -1,0 +1,2 @@
+T0=$(date +%s); echo "start $(TZ=America/New_York date +%T) ram $(/home/user/k6logs/ram)"
+for n in n0 n1 n2; do L=$((108 - ($(date +%s) - T0))); echo "== $n, at most $L s"; ( [ $n = n2 ] || cd /dev/shm/g2x/me/n1; XMX=2400m MIN=4000 LIM=$L bash /dev/shm/g2x/me/sel/jv/gon.sh load /dev/shm/g2x/me/sel/jv/$n.clj 2>&1 | grep -av Reflection | cut -c1-400; echo "rc=${PIPESTATUS[0]} end $(TZ=America/New_York date +%T)" ); done

@@ -1,0 +1,8 @@
+#!/bin/bash
+# run.sh lang|user: records/write over the kept rows, three times in one process
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+R=/dev/shm/g2x/inst/rw; W=$R/up; mkdir -p $W/u $W/w; r=$(/home/user/k6logs/ram | tr -dc 0-9); d=$(df -m / | awk 'NR==2{print $4}'); [ "$r" -ge 4000 ] && [ "$d" -ge 2000 ] || { echo "ram or disk short $r $d"; exit 9; }
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+mount --bind $R/in $R/$1/in; mkdir -p $R/out; mount --bind $R/out $R/$1/out; source /home/user/k6logs/env; unset VS_CORE VSROOT VS_CLJ_ROOTS; cd $R/$1; [ -n "$2" ] || { rm -rf $R/out/$1; for k in 1 2 3; do mkdir -p $R/out/$1/$k/records; done; }
+echo "start $(TZ=America/New_York date '+%-I:%M:%S %p ET') $1 load $(cut -d' ' -f1-3 /proc/loadavg) ram $r"; s=$(date +%s%N)
+timeout ${LIM:-600} /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run ${2:-rw}.vs > $R/$1.${2:-rw}.out 2> $R/$1.${2:-rw}.err; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms"; cat $R/$1.${2:-rw}.out | head -c 2000; grep -v "^W " $R/$1.${2:-rw}.err | head -c 1500; du -sm $W/u | cut -f1

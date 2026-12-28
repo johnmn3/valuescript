@@ -23,3 +23,4 @@ What is known of the branch:
 | `launch/`, `bench/` | the first launch's scripts |
 | `replay/`, `writer/` | the replays of the compile step and of the writer alone, with their logs |
 | `cli/` | the page comparison with the JVM |
+| `ram-g2x/`, `ram-rx/`, `more-*/` | what the first sweep missed: patches and scripts, some of them only in memory |

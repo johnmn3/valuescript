@@ -1,0 +1,2 @@
+(ns m (:require [ce.one :as o] [ce.mac] [ce.use :as u] [ce.gr] [ce.late :as l]))
+(println (u/ks) (o/pick [1 2 3]) (l/late 9) l/kd)

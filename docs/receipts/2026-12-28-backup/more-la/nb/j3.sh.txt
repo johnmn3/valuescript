@@ -1,0 +1,4 @@
+# the threaded images: a small stream's, then all 146 namespaces'
+. /tmp/claude-0/s/034846819771/scratchpad/la/nb/tlh.sh
+lk tc w-sp-calls calls-img mesh; 
+for i in calls-img; do grep -E 'MESH |REPOINT' o/tc-$i.err | sed 's/REPOINT.*/REPOINT/' | sort | uniq -c | cut -c1-500; wasm-validate --enable-threads --enable-exceptions o/tc-$i.wasm && echo VALID $i $(stat -c %s o/tc-$i.wasm); gzip -c o/tc-$i.wasm | wc -c; done; echo J3-DONE

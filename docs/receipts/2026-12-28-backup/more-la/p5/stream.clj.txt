@@ -1,0 +1,13 @@
+; stream.clj <srcs file> <out dir>: the library stream of a set of sources (records.vs evestream, then bundle), with the ordering rule; on the JVM
+(let [[sf out] *command-line-args* V "/home/user/k6img/P" R (str V "/records")
+      lines (fn [f] (vec (remove #(= "" %) (.split (slurp f :encoding "ISO-8859-1") "\n"))))]
+  (require 'reca)
+  (let [v (fn [n] @(ns-resolve 'reca n)) starts? (fn [s p] (.startsWith ^String s p)) T (System/nanoTime)
+        _ (reset! (v 'vs-dir) V) order (let [e ((v 'eve-order)) c ((v 'cohost-order)) _ 0 over? (fn [s] (or (starts? s "src/vs/cohost/") (starts? s "vendor/cohost/"))) fam (vec (remove (set e) c))] (into (into (filterv (fn [s] (not (over? s))) e) fam) (filter over? e)))
+        want (set (lines sf)) srcs (filterv want order)]
+    (alter-var-root (ns-resolve 'reca 'served-order) (constantly (fn [] order)))
+    (when-let [m (ns-resolve 'reca 'sform-memo)] (reset! @m {}))
+    (println "sources" (count srcs) "of" (count want))
+    ((v 'evestream) V R out out srcs)
+    ((v 'bundle) V R (str out "/eve.vsrb") (str out "/eve.vsrb") (filterv (fn [l] (pos? (count (.trim ^String l)))) (lines (str out "/names"))) {:keep-order true :keep-drophc true})
+    (println "ms" (quot (- (System/nanoTime) T) 1000000))))

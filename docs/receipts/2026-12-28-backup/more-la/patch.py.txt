@@ -1,0 +1,33 @@
+# patch.py <in.wasm> <names> <out.wasm>: in lk_aicand 262144 -> 1048575, in lk_xinit the candidates' 4194304 -> 16777216 (same length)
+import sys
+b=bytearray(open(sys.argv[1],'rb').read()); nm={}
+for l in open(sys.argv[2],errors='replace'):
+    p=l.rstrip('\n').split('\t')
+    if len(p)>1 and p[0].isdigit(): nm.setdefault(int(p[0]),p[1])
+def leb(i):
+    r=s=0
+    while 1:
+        x=b[i]; i+=1; r|=(x&127)<<s; s+=7
+        if x<128: return r,i
+i=8; nimp=0
+while i<len(b):
+    k=b[i]; n,j=leb(i+1)
+    if k==2:
+        c,q=leb(j)
+        for _ in range(c):
+            l,q=leb(q); q+=l; l,q=leb(q); q+=l; t=b[q]; q+=1
+            if t==0: _,q=leb(q); nimp+=1
+            else: raise SystemExit('import kind %d'%t)
+    if k==10:
+        c,q=leb(j)
+        for f in range(c):
+            l,q=leb(q); name=nm.get(nimp+f,''); body=bytes(b[q:q+l])
+            if body.count(b'\x41\x80\x80\x10')==1 and b'\x28\x02\x3c' in body and body.count(b'\x28\x02\x38')==4 and b'\x36\x02\x0c' in body and b'\x36\x02\x3c' in body:
+                pat=b'\x41\x80\x80\x10'; print(name,nimp+f,'262144 x',body.count(pat)); assert body.count(pat)==1
+                o=q+body.index(pat); b[o:o+4]=b'\x41\xff\xff\x3f'
+            if b'\x41\x80\x80\x80\x02' in body and b'\x41\x80\x80\xc0\x01' in body and b'\x36\x02\xa8\x01' in body:
+                pat=b'\x41\x80\x80\x80\x02'; print(name,nimp+f,'4194304 x',body.count(pat)); assert body.count(pat)==1
+                o=q+body.index(pat); b[o:o+5]=b'\x41\x80\x80\x80\x08'
+            q+=l
+    i=j+n
+open(sys.argv[3],'wb').write(b)

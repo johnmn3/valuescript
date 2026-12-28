@@ -1,0 +1,4 @@
+# ld.sh <dir under la> [first]: delta link over the dev image of <dir>/p.rec
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; D=$A/$1
+s=$(date +%s%N); $PWD/src/engine/aot/out/vs-load --dir $D::/ --dir $PWD/src/vs/kernel/wasm::/vs1 $(cat $A/dev.so) pairlink valuescript-dev.wasm program delta 122736 ${2:-0} p.rec > $D/o.ld 2> $D/er.ld
+echo "link rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; grep unresolved $D/er.ld | sort | uniq -c | head; tail -2 $D/er.ld | cut -c1-200; ls -la $D/p.wasm; cp $D/p.wasm $A/ev/d-$1.wasm

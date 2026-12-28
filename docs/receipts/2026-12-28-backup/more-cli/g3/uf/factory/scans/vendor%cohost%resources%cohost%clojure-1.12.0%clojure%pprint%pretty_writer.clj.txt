@@ -1,0 +1,94 @@
+factory-v1 cca39a6750289144 ceec7aa364041a64e5e384583626f596ed626f355e07d055bdec047abc5948f1 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 33
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+I clojure.lang.IDeref
+I java.io.Writer
+M write
+D buffer-blob
+D nl-t
+D start-block-t
+D end-block-t
+D indent-t
+S System getProperty
+M split
+S Writer -
+S IDeref -
+S PrettyFlush -
+K class
+S String -
+M replaceFirst
+M substring
+S Integer -
+S Long -
+M write
+M ppflush
+M flush
+M flush
+K type
+K type
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 44
+-
+-
+logical-block
+get-miser-width
+pretty-writer
+deftype
+emit-nl?
+write-white-space
+emit-nl
+write-to-base
+write-tokens
+linear-nl?
+end-block
+update-nl-state
+indent-t
+pp-newline
+write-token
+getf
+indent
+miser-nl?
+write-token-string
+ancestor?
+p-write-char
+start-block
+write-buffered-output
+buffer-blob
+split-at-newline
+get-section
+tokens-fit?
+write-initial-lines
+toks
+section
+setf
+set-miser-width
+nl-t
+nl
+buffer-length
+set-logical-block-callback
+end-block-t
+tok
+write-line
+get-sub-section
+start-block-t
+add-to-buffer
+= end 0

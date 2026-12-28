@@ -1,0 +1,2 @@
+# offline.sh <case dir>: write over the kept rows, HEAD (a) and patched (b)
+K=/tmp/claude-0/s/034846819771/scratchpad/g2x/kept; for s in a b; do rm -rf $1/out-$s; cp -a $1/rec1 $1/out-$s; echo "== $s"; LIM=55 bash $K/off.sh off $s $1 2>&1 | grep -av "Reflection\|^RECORDS-EMPTY" | cat -v | cut -c1-200 | tail -25; diff -rq $1/rec1 $1/out-$s | sed "s#$1/##g" | cat -v | head -20; done

@@ -1,0 +1,8 @@
+import lldb,os,sys,time
+out=open('/dev/shm/g2x/ses/sn/tr.'+open('/dev/shm/g2x/ses/label').read().strip(),'w'); n=0
+NAMES=['U_328','U_330','U_384','U_387','U_388','U_401']
+def run(dbg):
+    dbg.SetAsync(False); t=dbg.GetSelectedTarget(); 
+    b=t.BreakpointCreateByName('step_hit')
+    li=t.GetLaunchInfo(); p=dbg.GetSelectedTarget().GetProcess()
+    return b

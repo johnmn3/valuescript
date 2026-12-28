@@ -1,0 +1,5 @@
+# the whole seat-build.vs under bb over the four classes served whole, then the callbacks on wasmtime
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; cd $S; [ $(df -m / | tail -1 | awk '{print $4}') -ge 700 ] || exit 9
+echo "start $(TZ=America/New_York date +%T) load $(cut -d' ' -f1-3 /proc/loadavg)"; s=$(date +%s); mkdir -p bbo
+bash run2.sh $S/t/four.txt $S/bbo/x.wasm /root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar 2>&1 | tail -3; echo "seat-build $(( $(date +%s)-s )) s"
+timeout 60 python3 -I drive.py bbo/x.wasm "S\torg.apache.commons.io.function.IOConsumer\tforEach\taL2\tsa\tsb\tf5" 'K\t=\t_' 'K\t=\t_' 'S\torg.apache.commons.io.IOUtils\ttoString\tBaGk=\tsUTF-8' 2>&1 | tail -8 | cut -c1-130

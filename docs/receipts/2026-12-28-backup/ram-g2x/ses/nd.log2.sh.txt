@@ -1,0 +1,2 @@
+cd /dev/shm/g2x/ses
+for x in "nf1 rc" "nf2 rc" "nf3 c" "nf4 c" "nf5 r" "nf6 r"; do /dev/shm/g2x/lockrun.sh bash nd.sh $x in176; set -- $x; grep "d17[3-6].rec" /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$1/all | cut -c1-8 | tr '\n' ' '; echo; done

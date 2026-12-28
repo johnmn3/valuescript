@@ -1,0 +1,26 @@
+import collections
+b=open('/home/user/k6logs/cs/w/eve.vsrb','rb').read()
+def u(b,i):
+    r=s=0
+    while 1:
+        x=b[i]; i+=1; r|=(x&127)<<s; s+=7
+        if x<128: return r,i
+P={1:1,2:2,3:3,4:4,5:5,13:6,6:7,7:8,8:9,9:10,12:11,10:12,11:13}
+c=collections.Counter(); imp=collections.Counter(); i=b.find(b'\0asm'); n=0
+while i>=0:
+    j=i+8; last=0; S=[]
+    while j<len(b) and b[j] in P and P[b[j]]>last:
+        t=b[j]; l,k=u(b,j+1)
+        if k+l>len(b): break
+        if t==2:
+            q=k; m,q=u(b,q)
+            for _ in range(m):
+                a,q=u(b,q); mod=b[q:q+a]; q+=a; a,q=u(b,q); q+=a; kd=b[q]; q+=1
+                if kd==0: _,q=u(b,q)
+                elif kd==1: q+=1; f,q=u(b,q); _,q=u(b,q); q=(u(b,q)[1] if f&1 else q)
+                elif kd==2: f,q=u(b,q); _,q=u(b,q); q=(u(b,q)[1] if f&1 else q)
+                elif kd==3: q+=1; mt=b[q]; q+=1; imp[('mutable ' if mt else 'const ')+'global '+mod.decode()]+=1
+                elif kd==4: q+=1; _,q=u(b,q)
+        S.append(t); last=P[t]; j=k+l
+    c[tuple(S)]+=1; n+=1; i=b.find(b'\0asm',i+8)
+print(n,c.most_common(8)); print(imp)

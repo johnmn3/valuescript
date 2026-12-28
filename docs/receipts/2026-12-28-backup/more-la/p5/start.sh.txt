@@ -1,0 +1,8 @@
+# start.sh <tag> <workers> <snapshot dir> [VAR=val…]: usermanager's part interpreted over pp5's core, from the process start to its first page, then the four other requests against the JVM's
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; W=$A/p5; U=$A/../cli/g3/uf; t=$1 w=$2 sn=$3; shift 3; R=$W/run-$t; [ -e $R ] && { echo "$R is there"; exit 1; }; mkdir -p $R $sn; cp -r /home/user/um/resources /home/user/um/deps.edn $R/; cd $R
+export PORT=8143 VS_MESH_STATS=1 VS_MESH_CWASM_DIR=$sn DELTA_SLOTS=32768 VS_SEAT=0; curl -s -o /dev/null --max-time 2 http://127.0.0.1:$PORT/ && { echo "port taken"; exit 1; }
+echo "start $t: load $(cut -d' ' -f1-3 /proc/loadavg), kept starts in $sn: $(ls $sn | grep -c snap$)"; s=$(date +%s%N); env "$@" timeout 110 $A/nat/emb/vs-embed-native mesh $W/core.wasm --workers $w --delta $W/um/p.wasm < /dev/null > out 2> err & P=$!
+c=000; while kill -0 $P 2>/dev/null; do c=$(curl -s -o b1 -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.02; done; echo "FIRST PAGE $c after $(( ($(date +%s%N)-s)/1000000 )) ms"
+[ $c = 000 ] || bash $U/pages.sh $PORT $R/pg; kill $P 2>/dev/null; pkill -TERM -P $P 2>/dev/null; wait $P 2>/dev/null
+[ -d $W/jvm ] || { bash $W/jvm.sh 1; ln -sfn run-jvm1 $W/jvm; }; cmp b1 $W/jvm/b1 && echo "first page: equal to the JVM's"; diff pg/codes $W/jvm/pg/codes && echo "codes: equal"; for x in list form save list2; do cmp pg/$x.b $W/jvm/pg/$x.b && echo "$x: equal"; done
+grep -a '^interp\|^delta\|stats' err | cut -c1-300; grep -avE '^(delta|interp|vs-embed-native mesh|vs-mesh)' err | head -5 | cut -c1-300; tail -4 out | cut -c1-200; echo START-DONE

@@ -1,0 +1,2 @@
+(ns app.use (:import [acme Money]))
+(defn f [] 1)

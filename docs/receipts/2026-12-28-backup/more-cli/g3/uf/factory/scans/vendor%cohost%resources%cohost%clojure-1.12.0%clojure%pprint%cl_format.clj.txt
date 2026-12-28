@@ -1,0 +1,453 @@
+factory-v1 cca39a6750289144 cad901133e34f164732621ddbc98a26573cb8f4e2d5f0eababb26f4cd0ca0d06 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 200
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+Q java.io.Writer
+S RuntimeException .
+S Exception -
+P String
+S String -
+M numerator
+M denominator
+M length
+M ulp
+M stripTrailingZeros
+S Math floor
+M numerator
+M denominator
+M numerator
+M denominator
+P clojure.lang.BigInt
+F clojure.lang.BigInt
+R clojure.core
+M length
+M length
+M toLowerCase
+M toString
+M indexOf
+M indexOf
+S Integer valueOf
+M charAt
+M charAt
+S Double POSITIVE_INFINITY
+S Double NEGATIVE_INFINITY
+M charAt
+M charAt
+S Math abs
+S Math abs
+M indexOf
+S RuntimeException .
+S RuntimeException .
+F java.io.StringWriter
+M toString
+F java.io.Writer
+M close
+M flush
+M write
+K class
+S String -
+M write
+M toLowerCase
+S Integer -
+M write
+S Character toLowerCase
+F java.io.Writer
+M close
+M flush
+M write
+K class
+S String -
+M write
+M toUpperCase
+S Integer -
+M write
+S Character toUpperCase
+S Character isLetter
+S Character toUpperCase
+M start
+S Character toUpperCase
+F java.io.Writer
+M close
+M flush
+M write
+K class
+S String -
+M write
+M toLowerCase
+M length
+S Character isWhitespace
+S Integer -
+S Character toUpperCase
+M write
+S Character isWhitespace
+F java.io.Writer
+M close
+M flush
+M write
+K class
+S String -
+M toLowerCase
+M start
+M write
+S Character toUpperCase
+M toLowerCase
+M write
+M write
+M toLowerCase
+S Integer -
+S Character isLetter
+M write
+S Character toUpperCase
+M write
+S Character toLowerCase
+Q java.io.Writer
+P clojure.lang.IDeref
+F clojure.lang.IDeref
+S Integer -
+S Integer -
+S Integer -
+S Character -
+S Integer -
+S Integer -
+S Integer -
+S Character -
+S Integer -
+S Character -
+S Character -
+S Integer -
+S Integer -
+S Character -
+S Character -
+S Integer -
+S Integer -
+S Character -
+S Character -
+S Integer -
+S Integer -
+S Character -
+S Character -
+S Integer -
+S Integer -
+S Integer -
+S Character -
+S Character -
+S Integer -
+S Character -
+S Integer -
+S Integer -
+S Integer -
+S Character -
+S Character -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Character -
+S Character -
+S Character -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Character -
+S Character -
+S Character -
+S Integer -
+S Integer -
+S Integer -
+S Character -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+S Character -
+S Integer -
+S Integer -
+S Integer -
+S Integer -
+M end
+M end
+M length
+M length
+M length
+M length
+S Integer parseInt
+P (
+K class
+S Character toUpperCase
+K type
+K type
+K type
+K type
+M indexOf
+M length
+F java.io.StringWriter
+M flush
+M toString
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 128
+sixteen
+forty
+fourteenth
+twelfth
+nd
+sixth
+th
+nine
+IV
+1
+XL
+seventieth
+tenth
+XXXX
+fifteen
+sexdecillion
+ninetieth
+second
+V
+eighth
+twenty
+y
+VIIII
+CD
+million
+MMM
+septendecillion
+seventeen
+fortieth
+ninety
+s
+eighteen
+st
+eighteenth
+thirtieth
+VII
+twelve
+five
+LXX
+sixteenth
+MM
+LXXX
+thirty
+CCC
+undecillion
+eleventh
+VIII
+Tab
+thirteenth
+twentieth
+zero
+zeroth
+three
+six
+ten
+quattuordecillion
+quintillion
+quindecillion
+LX
+ninth
+LXXXX
+sixty
+ies
+seventh
+IIII
+XC
+septillion
+Return
+eleven
+Backspace
+r
+eightieth
+DC
+CC
+D
+nonillion
+seventeenth
+third
+thousand
+seventy
+nineteenth
+Space
+rd
+L
+nineteen
+IX
+eight
+decillion
+fourth
+fourteen
+sixtieth
+tredecillion
+thirteen
+C
+DCC
+first
+0
+fifth
+vigintillion
+fifteenth
+duodecillion
+fifty
+DCCC
+seven
+DCCCC
+quadrillion
+novemdecillion
+fiftieth
+sextillion
+XX
+octodecillion
+billion
+two
+M
+four
+octillion
+trillion
+II
+I
+one
+Newline
+CM
+CCCC
+III
+X
+eighty
+VI
+XXX
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 108
+-
+-
+justify-clauses
+float-parts
+english-ordinal-units
+format-integer
+*format-str*
+convert-ratio
+upcase-writer
+insert-decimal
+capitalize-string
+english-cardinal-tens
+round-str
+formatter
+logical-block-or-justify
+format-error
+formatter-out
+general-float
+process-clause
+set-indent
+extract-params
+format-new-roman
+compiled-directive
+extract-param
+new-roman-table
+compile-raw-string
+format-ascii
+needs-pretty
+execute-sub-format
+english-ordinal-tens
+java-base-formats
+flag-defs
+init-navigator
+execute-format
+fresh-line
+choice-conditional
+check-arg-conditional
+insert-scaled-decimal
+collect-clauses
+inc-s
+english-scale-numbers
+format-simple-cardinal
+defdirectives
+integral?
+compile-directive
+fixed-float
+get-fixed
+special-radix-markers
+iterate-main-sublists
+format-cardinal-english
+opt-base-str
+format-simple-ordinal
+map-params
+iterate-main-list
+absolute-reposition
+get-format-arg
+format-roman
+capitalize-word-writer
+english-cardinal-units
+process-directive-table-element
+compile-format
+next-arg
+iterate-list-of-sublists
+special-params
+cl-format
+absolute-tabulation
+format-logical-block
+process-bracket
+dollar-float
+realize-parameter-list
+init-cap-writer
+process-nesting
+right-bracket
+check-flags
+pretty-character
+relative-reposition
+modify-case
+param-pattern
+get-pretty-writer
+else-separator?
+realize-parameter
+remainders
+expand-fixed
+readable-character
+cached-compile
+conditional-newline
+base-str
+abort?
+iterate-sublist
+group-by*
+exponential-float
+arg-navigator
+relative-tabulation
+special-chars
+format-ordinal-english
+downcase-writer
+plain-character
+render-clauses
+old-roman-table
+translate-param
+next-arg-or-nil
+separator?
+add-english-scales
+boolean-conditional
+float-parts-base
+extract-flags
+format-simple-number
+format-old-roman
+= end 0

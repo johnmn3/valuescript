@@ -1,0 +1,7 @@
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; cd $A/nb; mkdir -p o
+F="-W exceptions=y -W shared-memory=y -W threads=y -W max-wasm-stack=67108864"; J=/root/.cache/vs-hosts/eve-stream/jp-60531deebaf4c5fff1187f90
+[ -s core2.cwasm ] || wasmtime compile $F core2.wasm -o core2.cwasm
+lk() { b=$1 d=$2 tag=$3; shift 3; rm -f $A/$d/p.wasm $A/$d/p.names; s=$(date +%s)
+  timeout 280 wasmtime run $F --allow-precompiled --preload c=core2.cwasm --dir $A/$d::/ --dir $K::/vs1 $b-b.wasm pairlink valuescript.wasm "$@" p.rec > o/$b-$tag.out 2> o/$b-$tag.err
+  r=$?; echo "$b $tag rc $r $(( $(date +%s)-s )) s"; [ -s $A/$d/p.wasm ] && mv $A/$d/p.wasm o/$b-$tag.wasm; tail -1 o/$b-$tag.err | cut -c1-160; }
+two() { lk pp "$@"; lk tc "$@"; cmp o/pp-$2.wasm o/tc-$2.wasm && cmp o/pp-$2.err o/tc-$2.err && echo "SAME $2 $(stat -c %s o/tc-$2.wasm) B"; }

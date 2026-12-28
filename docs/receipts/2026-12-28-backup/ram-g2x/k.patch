@@ -1,0 +1,46 @@
+diff -ru a/src/vs/kernel/wasm/program_runtime.vs b/src/vs/kernel/wasm/program_runtime.vs
+--- a/src/vs/kernel/wasm/program_runtime.vs	2026-12-27 05:20:11.738001441 +0000
++++ b/src/vs/kernel/wasm/program_runtime.vs	2026-12-27 05:20:11.810725213 +0000
+@@ -26731,6 +26731,42 @@
+              (wasm/br l)))
+          (accvec v)))
+      (wasm/defn f944 {:export "prog:vs.core/rt-calln"} [f o] (calln f o))
++     ;; a call of four to eight arguments through a value reaches here as `apply` over the vector of its arguments
++     ;; (backend.vs d-emit-spread). When f is a program function (or a fn of several arities, whose arm for the count is
++     ;; one) the call needs only the pack $calln mints last, so it is minted from the vector itself: no builder, no copy
++     ;; loop in core.vs. rt-vpack? says whether the call is of that kind; the arguments stay held by the vector, which
++     ;; the caller's scope keeps for the whole call, as the builder held them.
++     (wasm/defn- vpack_n [f v]
++       (wasm/let [n 0]
++         (wasm/when (wasm/bit-or (wasm/zero? v) (wasm/not= (seqkind v) 1)) (wasm/return 0))
++         (wasm/set! n (seqn v 1))
++         (wasm/when (wasm/bit-or (wasm/< n 4) (wasm/> n 8)) (wasm/return 0))
++         (wasm/when (wasm/bit-or (varp f) (vfnp f)) (wasm/return 0))
++         n))
++     (wasm/defn- vpack_fn [f n]
++       (wasm/when (afnp f)
++         (wasm/set! f (afn_walk (wasm/i32-load f :offset 24) n)))
++       (wasm/when (wasm/zero? f) (wasm/return 0))
++       (wasm/when (vfnp f) (wasm/return 0))
++       (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
++       (wasm/when (clo_core f) (wasm/return 0))
++       f)
++     (wasm/defn vpack_p {:export "prog:vs.core/rt-vpack?"} [f v]
++       (wasm/let [n 0]
++         (wasm/set! n (vpack_n f v))
++         (wasm/when (wasm/zero? n) (wasm/return (box_bool 0)))
++         (box_bool (wasm/not= (vpack_fn f n) 0))))
++     (wasm/defn vpack_call {:export "prog:vs.core/rt-vpack-call"} [f v]
++       (wasm/let [n 0 p 0 i 0]
++         (wasm/set! n (seqn v 1))
++         (wasm/set! p (pak_new n))
++         (wasm/block d
++           (wasm/loop l
++             (wasm/br-if d (wasm/>= i n))
++             (wasm/i32-store (wasm/+ (wasm/+ p 24) (wasm/shl i 2)) (seqat v 1 i))
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/br l)))
++         (closures/clo-invoke1 (vpack_fn f n) p)))
+      ;; a CORE fn value: a capture-free closure whose cid is the fn's name leaf (a program fn value's and a lifted closure's
+      ;; cid is its dispatcher row, below 65536) — its invoke.d1 entry is the fn's one-param arity, never a packed call
+      ;; … or THE LOADED READER'S fn value by name ($ld_value: one capture, the cid itself): a core fn value too

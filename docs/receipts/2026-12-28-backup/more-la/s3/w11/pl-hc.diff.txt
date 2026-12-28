@@ -1,0 +1,982 @@
+--- /tmp/claude-0/s/034846819771/scratchpad/la/held/PL.vs	2026-12-25 22:35:38.756476519 +0000
++++ /tmp/claude-0/s/034846819771/scratchpad/la/held/HC.vs	2026-12-26 02:40:31.020080565 +0000
+@@ -1085,9 +1085,8 @@
+                (wasm/i32-store (wasm/+ L (wasm/shl sid 3)) (wasm/+ q sz) :offset 132))
+              (wasm/set! p (wasm/+ q sz))
+              (wasm/br l)))
+-         ;; an own-memory template (the linked module must define its memory) with code, types, functions
+-         (wasm/when (wasm/bit-or (wasm/zero? (lk_sec_s L 5))
+-                      (wasm/bit-or (wasm/zero? (lk_sec_s L 10)) (wasm/zero? (lk_sec_s L 3))))
++         ;; a template with code, types, functions; its memory is its own, or its import (read below)
++         (wasm/when (wasm/bit-or (wasm/zero? (lk_sec_s L 10)) (wasm/zero? (lk_sec_s L 3)))
+            (die 79))
+          ;; §4.5, §5.6b: a generation's funcref table and elem — THE LINK's own shape, else 79
+          (wasm/when (wasm/bit-or (lk_sec_s L 4) (lk_sec_s L 9))
+@@ -1124,7 +1123,18 @@
+              (wasm/set! p (wasm/+ q nl))
+              (wasm/set! k (wasm/i32-load8-u p))
+              (wasm/set! p (wasm/+ p 1))
+-             (wasm/when (wasm/not= k 0) (die 79))   ;; func imports only (WASI)
++             ;; THE THREADED IMAGE's memory is its import, `env.memory`: section 5's row names those limits, read as a
++             ;; one-memory section's are, from the byte past a count
++             (wasm/when (wasm/= k 2)
++               (wasm/when (lk_sec_s L 5) (die 79))
++               (wasm/i32-store L (wasm/- p 1) :offset 168)
++               (wasm/drop (lk_rdu L (wasm/+ p 1)))
++               (wasm/when (wasm/bit-and (wasm/i32-load8-u p) 1) (wasm/drop (lk_rdu L (wasm/i32-load L :offset 88))))
++               (wasm/set! p (wasm/i32-load L :offset 88))
++               (wasm/i32-store L p :offset 172)
++               (wasm/set! i (wasm/+ i 1))
++               (wasm/br l))
++             (wasm/when (wasm/not= k 0) (die 79))   ;; else func imports only (WASI)
+              (wasm/set! tt (lk_rdu L p))
+              (wasm/set! p (wasm/i32-load L :offset 88))
+              (wasm/i32-store (wasm/+ ft (wasm/shl fi 2)) tt)
+@@ -1140,6 +1150,7 @@
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br l)))
+          (wasm/i32-store L fi :offset 36)
++         (wasm/when (wasm/zero? (lk_sec_s L 5)) (die 79))   ;; no memory, its own or an import
+          (wasm/set! n (lk_rdu L (lk_sec_s L 3)))
+          (wasm/set! p (wasm/i32-load L :offset 88))
+          (wasm/set! i 0)
+@@ -1652,11 +1663,11 @@
+                    (wasm/when (wasm/not= w p)
+                      (wasm/i32-store L 0 :offset 372)
+                      (wasm/i32-store L n :offset 376))
+-                   (wasm/return (wasm/if (wasm/bit-and dadp (wasm/not= (wasm/i32-load L :offset 624) 0))
++                   (wasm/return (wasm/if (wasm/bit-and dadp (wasm/= (wasm/i32-load L :offset 624) 1))
+                                   (lk_dadp L i) (wasm/i32-load a :offset 4))))))
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br fl)))
+-         (wasm/when (wasm/zero? (wasm/i32-load L :offset 624)) (wasm/return -1))
++         (wasm/when (wasm/not= (wasm/i32-load L :offset 624) 1) (wasm/return -1))
+          (wasm/set! t (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4132))
+          (wasm/set! c (wasm/i32-load (wasm/i32-load L :offset 628) :offset 4136))
+          (wasm/when (wasm/zero? t) (wasm/return -1))
+@@ -3252,8 +3263,9 @@
+          (wasm/when (wasm/>=u (wasm/i32-load L :offset 308) 131072) (die 114))
+          (wasm/i32-store (wasm/+ a (wasm/shl i 2)) v)
+          (wasm/i32-store (wasm/+ (wasm/i32-load L :offset 396) (wasm/shl i 2))
+-           (wasm/if   ;; a DELTA (L+624) relocates none: its records' leaves are the session's own ($lk_delta)
+-             (wasm/bit-or (wasm/i32-load L :offset 624)
++           (wasm/if   ;; the session's own DELTA (L+624 = 1) relocates none: its records' leaves are the session's; a
++                      ;; delta for a new process (L+624 = 3) relocates them as a whole link does ($lk_delta)
++             (wasm/bit-or (wasm/= (wasm/i32-load L :offset 624) 1)
+                (wasm/bit-and (wasm/>=u v (wasm/i32-load L :offset 400))
+                  (wasm/<u v (wasm/i32-load L :offset 404)))) -1
+              (wasm/do (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 420) 1) :offset 420)
+@@ -3342,7 +3354,7 @@
+            (wasm/i32-store8 d 35)
+            (wasm/return (put_u (wasm/+ d 1) g)))
+          (wasm/i32-store8 d 65)
+-         (put_s (wasm/+ d 1) (wasm/if (wasm/i32-load L :offset 624) (lk_orig L k) k))))
++         (put_s (wasm/+ d 1) (wasm/if (wasm/= (wasm/i32-load L :offset 624) 1) (lk_orig L k) k))))
+      ;; THE DEFS' NAMES (L+1048, 262,144 bits): may a def be named leaf $k, or be a private arm of it (0x01"va"+N, 0x01"wa"+N+<n>)?
+      ;; 0 is certain — the scans of every def by the closures' and rows' passes have nothing to find; 1 is a scan. A link
+      ;; whose L made no map (a dedupe scratch) answers 1. MEASURED before (2026-12-23, pair cfceda763b7e7369, `(println
+@@ -4113,8 +4125,15 @@
+      ;; template's chain may end either way ($tl: its wall's length).
+      (wasm/defn- lk_clofill {:return :none} [L stg]
+        (wasm/let [k 0 fi 0 cap 0 cr 0 nc 0 i 0 j 0 p 0 es 0 bs 0 bl 0 b 0 d 0 a 0 e 0 cid 0 capc 0 mfi 0 narms
+-                  0 m 0 ll 0 q 0 fth 0 pk 0 at 0 na 0 s 0 ts 0 b2 0 end 0 fa 0 tl 0 uf 0 vc 0 pkb 0 pka 0 pkl 0]
++                  0 m 0 ll 0 q 0 fth 0 pk 0 at 0 na 0 s 0 ts 0 b2 0 end 0 fa 0 tl 0 uf 0 vc 0 pkb 0 pka 0 pkl 0 T 0 ti 0 own 0]
+          (wasm/i32-store L 0 :offset 432)
++         ;; THE THREADED IMAGE: its chains ask a delta's at T; own: a delta's own chains, without the image's arms
++         (wasm/set! T -1)
++         (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load stg :offset 4040) 0)
++                      (wasm/bit-and (wasm/bit-and (wasm/i32-load stg :offset 4176) 1)
++                        (wasm/zero? (wasm/i32-load stg :offset 4084))))
++           (wasm/set! T (lk_tsize L)))
++         (wasm/set! own (wasm/= (wasm/i32-load L :offset 624) 3))
+          (wasm/set! cr (wasm/i32-load stg :offset 4032))
+          (wasm/set! nc (wasm/if cr (wasm/i32-load cr) 0))
+          (wasm/set! cap (st_slot L 10))   ;; slot clo-cap-at
+@@ -4316,14 +4335,15 @@
+                      (wasm/set! narms (wasm/+ narms 1))))
+                  ;; §5.6b: the row prologue opens the tail — a row (< 65536) passes every program arm (no leaf
+                  ;; is below 65536, leafeq answers 0 there) and, bucketed, fails the STRING_LEAF guard straight to here
+-                 (wasm/set! d
+-                   (lk_rowpro L d k (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 76) (wasm/shl fi 2)))))
+-                 (wasm/memory-copy d (wasm/+ bs ll) (wasm/- (wasm/- bl tl) ll))
+-                 (wasm/set! d (wasm/+ d (wasm/- (wasm/- bl tl) ll)))
++                 (wasm/set! ti (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 76) (wasm/shl fi 2))))
++                 (wasm/when (wasm/zero? own)
++                   (wasm/set! d (lk_rowpro L d k ti))
++                   (wasm/memory-copy d (wasm/+ bs ll) (wasm/- (wasm/- bl tl) ll))
++                   (wasm/set! d (wasm/+ d (wasm/- (wasm/- bl tl) ll))))
+                  ;; K6: a packed call no name's arm above took — its name has no count arm and no one-arg arm ($lk_pkarm
+                  ;; wrote none) — is the arity error at the pack's own count, as that name's arm answered before
+                  (wasm/when (wasm/bit-and (wasm/= k 1) (wasm/not= pka 0))
+-                   (wasm/set! d (lk_pkwall d vc fa)))
++                   (wasm/set! d (lk_pkwall d vc fa T ti)))
+                  ;; F18b: a value leaf nothing above answers at k ($st_resolve fails) whose declared arity set excludes k — a
+                  ;; core fn value called at an arity Clojure does not have — gets the arity error, LAST: it takes only what
+                  ;; fell to the trap. A declared k nothing serves still traps
+@@ -4364,6 +4384,7 @@
+                                (wasm/set! narms (wasm/+ narms 1))))))
+                        (wasm/set! j (wasm/+ j 1))
+                        (wasm/br ul))))
++                 (wasm/when (wasm/>= T 0) (wasm/set! d (lk_dhook d k T ti)))
+                  (wasm/i32-store d 524320)   ;; the wall: local.get 0 · throw 0
+                  (wasm/i32-store8 d 11 :offset 4)   ;; end
+                  (wasm/set! d (wasm/+ d 5))
+@@ -4376,8 +4397,15 @@
+                  ;; the rewritten chain replaces the template's when it has arms — or when this link has rows and
+                  ;; the template no table, so its chains carry no row prologue yet (a template's table comes with
+                  ;; prologued chains: a link's from its rewrite, the cut's from the bake, closures.wat §C5)
++                 (wasm/when own   ;; a delta's: a function of its own, entry k of its first row
++                   (wasm/set! m (lk_alloc L 16))
++                   (wasm/i64-store m (wasm/i64-const "0x00642f4e49414843"))   ;; "CHAIN/d<k>"
++                   (wasm/i32-store8 m (wasm/+ k 48) :offset 7)
++                   (wasm/i32-store (wasm/+ (wasm/i32-load L :offset 812) (wasm/shl k 2))
++                     (lk_addf L ti b (wasm/- d b) m 8) :offset 16)
++                   (wasm/set! narms 0))
+                  (wasm/when (wasm/bit-or narms
+-                              (wasm/bit-and (wasm/not= (wasm/i32-load L :offset 816) 0)
++                              (wasm/bit-and (wasm/bit-and (wasm/not= (wasm/i32-load L :offset 816) 0) (wasm/zero? own))
+                                 (wasm/zero? (wasm/i32-load L :offset 860))))
+                    (wasm/set! m (wasm/+ (wasm/+ L 436) (wasm/shl (wasm/i32-load L :offset 432) 4)))
+                    (wasm/i32-store m es)
+@@ -4882,8 +4910,12 @@
+            (wasm/i32-store L (wasm/shr-u (wasm/i32-load stg :offset 4120) 2) :offset 820))
+          ;; … and its stream defs' slot adapters, one per def (L+648, $lk_dadp)
+          (wasm/when (wasm/i32-load stg :offset 4112)
+-           (wasm/i32-store L (lk_alloc L 32768) :offset 648)
+-           (wasm/memory-fill (wasm/i32-load L :offset 648) 0 32768))
++           (wasm/i32-store L (lk_alloc L 131072) :offset 648)
++           (wasm/memory-fill (wasm/i32-load L :offset 648) 0 131072)
++           ;; a delta for a new process: its first row is its chains' ($lk_clofill), of kind 0, keyed by nothing
++           (wasm/when (wasm/= (wasm/i32-load stg :offset 4112) 3)
++             (wasm/memory-fill (wasm/i32-load L :offset 812) 0 32)
++             (wasm/i32-store L 1 :offset 816)))
+          ;; … and the Var-routed adapters' cache ($lk_dredef) of EVERY pair link (stg+4040; never a DELTA. Before 2026-11-09 a
+          ;; `:redef` link's only, stg+4168 — so a `:direct` pair made no u.d<n> member, ABI §3): one per stream def (32,768,
+          ;; L+348's cap — $lk_defadd's exit 115) and the nine
+@@ -5033,7 +5065,7 @@
+                  (wasm/do
+                    (wasm/i32-store8 p0 35)   ;; a relocated leaf: global.get
+                    (wasm/set! o (put_u o g)))
+-                 (wasm/set! o (put_s o (wasm/if (wasm/i32-load L :offset 624) (lk_orig L kc) kc)))))   ;; a DELTA: the session's address
++                 (wasm/set! o (put_s o (wasm/if (wasm/= (wasm/i32-load L :offset 624) 1) (lk_orig L kc) kc)))))   ;; the session's DELTA: its own address
+              ;; the table's capacity ($lk_dinit's header word): $lk_rewrite grew it before this body if the body could fill it
+              (wasm/when (wasm/i32-load L :offset 800)
+                (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8))) (die 83)))
+@@ -5076,7 +5108,7 @@
+                  (wasm/when (lk_isfnval y)
+                    ;; a core name, in a program link, no program def's text: the leaf, a value (above). Nothing here
+                    ;; allocates: $lk_rewrite writes the body at the arena's bump unclaimed
+-                   (wasm/when (wasm/if (wasm/bit-or (wasm/i32-load L :offset 676) (wasm/i32-load L :offset 624))
++                   (wasm/when (wasm/if (wasm/bit-or (wasm/i32-load L :offset 676) (wasm/= (wasm/i32-load L :offset 624) 1))
+                                 1
+                                 (wasm/if (lk_progfn L kc 1)
+                                   1
+@@ -5442,10 +5474,36 @@
+          (wasm/i32-store8 d 11)   ;; end: stamped
+          (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end: the leaf's arm
+          (wasm/+ d 2))
++     ;; THE DELTA'S CHAINS. A fn value by name (clo0(name), a var's: `#'start`) is applied by invoke.d<k>, and a delta over THE
++     ;; THREADED IMAGE cannot rewrite the image's: its names' arms go into chains of its own, the four entries of its first
++     ;; row, and each chain of the image, where no arm of its own answers a name, asks them: `table.size 0 · i32.const T ·
++     ;; i32.gt_u · if · local.get 0 … k+1 · i32.const T+k · call_indirect ti 0 · return · end`, T the image's table size, which
++     ;; is a delta's first slot. With no delta the table ends there and the chain goes on to its own wall. A program link
++     ;; writes none. MEASURED before (2026-12-25, usermanager-example as a delta): `RUN-TRIP form 379
++     ;; com.stuartsierra.component/start`, `(apply #'start …)`'s name at the image's wall
++     (wasm/defn- lk_dhook {:raw-memory true} [d k T ti]
++       (wasm/let [i 0]
++         (wasm/i32-store d 1090523388)   ;; table.size 0 · i32.const
++         (wasm/set! d (put_s (wasm/+ d 4) T))
++         (wasm/i32-store d 4195403)   ;; i32.gt_u · if (void)
++         (wasm/set! d (wasm/+ d 3))
++         (wasm/block ad
++           (wasm/loop al
++             (wasm/br-if ad (wasm/>u i (wasm/+ k 1)))
++             (wasm/i32-store8 d 32)
++             (wasm/set! d (put_u (wasm/+ d 1) i))
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/br al)))
++         (wasm/i32-store8 d 65)   ;; i32.const
++         (wasm/set! d (put_s (wasm/+ d 1) (wasm/+ T k)))
++         (wasm/i32-store8 d 17)   ;; call_indirect
++         (wasm/set! d (put_u (wasm/+ d 1) ti))
++         (wasm/i32-store d 724736)   ;; table 0 · return · end
++         (wasm/+ d 3)))
+      ;; K6: the tail's packed wall at $d: `local.get 0 · i32.const 65536 · i32.ge_u · if · <a0 stamped> · if · the arity error
+      ;; at the pack's count · end · end` — a name (a leaf, never a row or the service arm's 0) whose packed arm $lk_pkarm left
+-     ;; out -> the end
+-     (wasm/defn- lk_pkwall {:raw-memory true} [d vc fa]
++     ;; out -> the end. In THE THREADED IMAGE ($T >= 0) a delta's chain is asked before the error ($lk_dhook)
++     (wasm/defn- lk_pkwall {:raw-memory true} [d vc fa T ti]
+        (wasm/i32-store16 d 32)   ;; local.get 0
+        (wasm/i32-store8 (wasm/+ d 2) 65)   ;; i32.const 65536
+        (wasm/set! d (put_s (wasm/+ d 3) 65536))
+@@ -5471,7 +5529,7 @@
+        (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end
+        (wasm/set! d (wasm/+ d 2))
+        (wasm/i32-store16 d 16388)   ;; if: stamped
+-       (lk_pkfa (wasm/+ d 2) vc fa))
++       (lk_pkfa (wasm/if (wasm/>= T 0) (lk_dhook (wasm/+ d 2) 1 T ti) (wasm/+ d 2)) vc fa))
+      ;; is there already a row for leaf $k in the arm table $at (of $na rows, key at +8, text-compared)?
+      ;; $lk_clofill's packed passes arm a name once, whichever of its sets reaches it first
+      (wasm/defn- lk_armed {:raw-memory true} [at na k]
+@@ -5570,20 +5628,20 @@
+                                 (st_override_n L (wasm/+ (wasm/i32-load a) 24)
+                                   (wasm/i32-load (wasm/i32-load a) :offset 16) n) 0)
+                      ;; `:redef` (U2.3) — or, in any link, the def's own opt-out (D9-16: its var ^:dynamic / ^:redef):
+-                     ;; through the callee's Var, its body the fallback (never in THE DELTA, L+624: its sites are slots)
++                     ;; through the callee's Var, its body the fallback (never in the session's DELTA, L+624 = 1: its sites are slots)
+                      (wasm/when (wasm/bit-or (lk_redef L)
+-                                  (wasm/bit-and (lk_defvar L i) (wasm/zero? (wasm/i32-load L :offset 624))))
++                                  (wasm/bit-and (lk_defvar L i) (wasm/not= (wasm/i32-load L :offset 624) 1)))
+                        (lk_dvcache L)
+                        (wasm/set! e (lk_dredef L i n))
+                        (wasm/when (wasm/>= e 0)
+                          (wasm/i32-store L 1 :offset 852)
+                          (wasm/return e))
+                        (wasm/when (lk_defvar L i) (lk_optdirect L k n)))
+-                     (wasm/return (wasm/if (wasm/i32-load L :offset 624) (lk_dadp L i) (wasm/i32-load a :offset 4))))))
++                     (wasm/return (wasm/if (wasm/= (wasm/i32-load L :offset 624) 1) (lk_dadp L i) (wasm/i32-load a :offset 4))))))
+                (wasm/set! i (wasm/+ i 1))
+                (wasm/br dl))))
+          ;; THE DELTA: a definition the session installed earlier (tag 3) — its slot through an adapter ($lk_dinst)
+-         (wasm/when (wasm/i32-load L :offset 624)
++         (wasm/when (wasm/= (wasm/i32-load L :offset 624) 1)
+            (wasm/set! e (lk_dinst L k n))
+            (wasm/when (wasm/>= e 0) (wasm/return e)))
+          (wasm/set! e (wasm/if c -1 (st_resolve_s L k n 1)))
+@@ -5941,12 +5999,12 @@
+      ;; instance whose typed line's signature is s (the instance table; the callee named by k as $lk_dres names a def,
+      ;; $lk_nameeq), else refused (exit 84). A `:redef` link, or the callee's own opt-out (^:dynamic / ^:redef, $lk_defvar),
+      ;; binds its Var adapter ($lk_tredef; L+852 = 1: the site keeps its name const, taken last); otherwise `call <the
+-     ;; instance>` (L+852 = 0, the name const dropped), as $lk_dres binds a `:direct` def. THE DELTA (L+624) refuses it.
++     ;; instance>` (L+852 = 0, the name const dropped), as $lk_dres binds a `:direct` def. The session's DELTA (L+624 = 1) refuses it.
+      (wasm/defn- lk_tres {:raw-memory true} [L k s b]
+        (wasm/let [sg 0 i 0 n 0 a 0 r 0 x 0 e 0]
+          (wasm/i32-store L 0 :offset 852)
+          (wasm/set! sg (wasm/+ (wasm/i32-load L :offset 1036) (wasm/shl s 4)))
+-         (wasm/when (wasm/bit-and (wasm/not= k 0) (wasm/zero? (wasm/i32-load L :offset 624)))
++         (wasm/when (wasm/bit-and (wasm/not= k 0) (wasm/not= (wasm/i32-load L :offset 624) 1))
+            (wasm/set! n (wasm/i32-load L :offset 1032))
+            (wasm/block d
+              (wasm/loop lp
+@@ -5964,7 +6022,7 @@
+            ;; a callee this link's stream does not define (a def of the template the stream links over — its typed lines
+            ;; are not this link's input): the generic call, boxed ($lk_tbox) — never a wrong answer, and no instance to
+            ;; call. A stream def with no typed line of the signature is the defect: refused
+-           (wasm/when (wasm/bit-and (wasm/not= k 0) (wasm/zero? (wasm/i32-load L :offset 624)))
++           (wasm/when (wasm/bit-and (wasm/not= k 0) (wasm/not= (wasm/i32-load L :offset 624) 1))
+              (wasm/set! i 0)
+              (wasm/set! e 0)
+              (wasm/block sd
+@@ -7471,7 +7529,7 @@
+                         (wasm/bit-and (wasm/bit-or (lk_progdef L s) (st_heldval L s)) (wasm/zero? (lk_progfn L s 1)))))
+            (wasm/set! vd 1))
+          ;; D9-16: the Var route (above)
+-         (wasm/when (wasm/bit-and (wasm/>= di 0) (wasm/zero? (wasm/i32-load L :offset 624)))
++         (wasm/when (wasm/bit-and (wasm/>= di 0) (wasm/not= (wasm/i32-load L :offset 624) 1))
+            (wasm/set! ro (wasm/bit-or (lk_redef L) (lk_defvar L di))))
+          (wasm/when vd (wasm/set! ro 1))
+          (wasm/when ro
+@@ -7969,7 +8027,8 @@
+              (wasm/br-if rd (wasm/>=u r (wasm/i32-load L :offset 816)))
+              (wasm/set! a (wasm/+ (wasm/i32-load L :offset 812) (wasm/shl r 5)))
+              (wasm/set! key (wasm/i32-load a :offset 4))
+-             (wasm/set! k 0)
++             (wasm/set! k (wasm/select 0 4 (wasm/i32-load a)))   ;; kind 0, a delta's chains: written ($lk_clofill)
++             (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load a)) (wasm/zero? (wasm/i32-load a :offset 16))) (die 79))
+              (wasm/block ed
+                (wasm/loop el
+                  (wasm/br-if ed (wasm/>u k 3))
+@@ -8142,9 +8201,9 @@
+                          (wasm/br fl)))
+                      ;; THE DELTA: the stream's own def by its slot ($lk_dadp: a later redefinition rewrites it), else a
+                      ;; definition the session installed earlier (tag 3), by its slot
+-                     (wasm/when (wasm/bit-and (wasm/>= mfi 0) (wasm/not= (wasm/i32-load L :offset 624) 0))
++                     (wasm/when (wasm/bit-and (wasm/>= mfi 0) (wasm/= (wasm/i32-load L :offset 624) 1))
+                        (wasm/set! mfi (lk_dadp L j)))
+-                     (wasm/when (wasm/bit-and (wasm/< mfi 0) (wasm/not= (wasm/i32-load L :offset 624) 0))
++                     (wasm/when (wasm/bit-and (wasm/< mfi 0) (wasm/= (wasm/i32-load L :offset 624) 1))
+                        (wasm/set! mfi (lk_dinst L key k)))
+                      ;; (a″) at k = 1: does the name have a program def of four to eight params? pk
+                      ;; keeps the first such count; only its existence matters. Register #59: the old
+@@ -13443,7 +13502,15 @@
+      ;; ($lk_dpatch), the trampolines, stubs, adapters and rows filled — and the output written as a DELTA ($lk_delta) instead
+      ;; of a module carrying the template: only the new functions, each template function a body or a row names imported
+      ;; from the running session (`c.f<i>`, the session's builder copy exporting every function under its index), its
+-     ;; globals `c.g<i>`, its tags `c.t<i>`, its memory `c.memory` and table `c.tbl`. No leaf is relocated (L+624 on: $lk_note
++     ;; globals `c.g<i>`, its tags `c.t<i>`, its memory `c.memory` and table `c.tbl`.
++     ;; TWO MODES (L+624). 3, the word `image`: the delta runs in a new process over the same image. Its leaves are relocated
++     ;; by the whole link's own rule ($lk_note: every leaf outside the template's data gets a global), carried in one passive
++     ;; segment and interned by its export `init`, whose table every other thread's instance takes by `adopt` ($lk_dadopt,
++     ;; $lk_dinit1; neither where no leaf is relocated); its last value is not printed. MEASURED before (2026-12-25,
++     ;; dev image e355e094286b03a7, two programs linked with `delta` and run in a new process): each trapped
++     ;; `unreachable` at its first def, `i32.const 75265088` its name's address in the process that compiled it; a one-line
++     ;; println ran, because every leaf it names is in the image. With the same bytes relocated both ran.
++     ;; 1, the session's own: no leaf is relocated ($lk_note
+      ;; gives none a global, $lk_put_k and $lk_dsite write a record's leaf as the session's own address, $lk_orig): the
+      ;; records are the session's, read back from its own memory. Ran as a one-shot child by the session's host — THE LINK's
+      ;; arena is a process that exits, never the resident one.
+@@ -13502,9 +13569,11 @@
+          (wasm/when (wasm/bit-or (wasm/zero? (wasm/i32-load s :offset 4152)) (wasm/>=u i (wasm/i32-load s :offset 4156)))
+            (wasm/return 0))
+          (wasm/i32-load (wasm/+ (wasm/i32-load s :offset 4152) (wasm/shl i 2)))))
+-     ;; the stream's FRESH fn defs (no slot given): their count
++     ;; the stream's FRESH fn defs (no slot given): their count — none in a delta for a new process, whose sites call its
++     ;; functions as a program link's do
+      (wasm/defn- lk_dfresh {:raw-memory true} [L]
+        (wasm/let [i 0 n 0]
++         (wasm/when (wasm/= (wasm/i32-load L :offset 624) 3) (wasm/return 0))
+          (wasm/block d
+            (wasm/loop l
+              (wasm/br-if d (wasm/>=u i (wasm/i32-load L :offset 352)))
+@@ -14067,7 +14136,7 @@
+      (wasm/defn- lk_delta {:return :none} [L stg path]
+        (wasm/let [nimp 0 nt 0 nn 0 n 0 nT 0 t 0 ng 0 x 0 d 0 i 0 j 0 e 0 p 0 q 0 ds 0 drv 0 a 0 lab 0 kb 0 tb 0 gb 0 db
+                   0 lb 0 fm 0 tm 0 gm 0 U 0 G 0 cb 0 len 0 nr 0 ib 0 ip 0 ntag 0 xb 0 m 0 pages 0 fl 0 pf 0 c 0 pl 0 dot
+-                  0 out 0 sz 0 nd 0 ne 0 n7 0 ae 0 nx 0 ns 0 sl 0]
++                  0 out 0 sz 0 nd 0 ne 0 n7 0 ae 0 nx 0 ns 0 sl 0 nl 0 ini 0 ado 0 tot 0]
+          (wasm/set! xb (wasm/i32-load L :offset 104))
+          ;; 1. the driver `run` () -> i32: every entry in form order — a value def's store through the d.s leg — its value
+          ;;    kept; the last one through `pr-str` when the link resolved it ($lk_dprstr)
+@@ -14076,45 +14145,50 @@
+          ;;    under the tag-0 catch the full driver's forms run in: a trip or throw out of a form is answered, not escaped —
+          ;;    its payload with the high bit set (no address reaches 2^31), THE SESSION's E row (ses_exec, program/tripstr)
+          ;;    00 · block i32 · try_table (catch 0 0) · <the forms> · return · end · unreachable · end · i32.const 2^31 · or
+-         (wasm/set! x (lk_alloc L (wasm/+ (wasm/* (wasm/i32-load L :offset 72) 32) 96)))
+-         (wasm/set! d x)
+-         (wasm/i32-store8 d 1)   ;; locals: 1 x i32 (the value)
+-         (wasm/i32-store16 d 32513 :offset 1)
+-         (wasm/i32-store16 d 32514 :offset 3)   ;; block (result i32)
+-         (wasm/i32-store16 d 16415 :offset 5)   ;; try_table []
+-         (wasm/i32-store16 d 1 :offset 7)   ;; 1 clause: catch
+-         (wasm/i32-store16 d 0 :offset 9)   ;; tag 0 -> label 0
+-         (wasm/set! d (wasm/+ d 11))
+-         (wasm/set! i 0)
+-         (wasm/block ed
+-           (wasm/loop el
+-             (wasm/br-if ed (wasm/>=u i (wasm/i32-load L :offset 72)))
+-             (wasm/set! e (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl i 4)))
+-             (wasm/when (wasm/i32-load e :offset 8)
+-               (wasm/when (wasm/< ds 0) (die 79))
+-               (wasm/set! d (lk_put_k L d (wasm/i32-load e :offset 8))))
+-             (wasm/i32-store8 d 16)
+-             (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load e)))
+-             (wasm/when (wasm/i32-load e :offset 8)
+-               (wasm/i32-store8 d 16)
+-               (wasm/set! d (put_u (wasm/+ d 1) ds)))
+-             (wasm/i32-store16 d 33)   ;; local.set 0
++         (wasm/if (wasm/= (wasm/i32-load L :offset 624) 3)
++           (wasm/do   ;; a program's ($lk_dprog)
++             (wasm/set! x (lk_alloc L (wasm/+ (wasm/* (wasm/i32-load L :offset 72) 32) 128)))
++             (wasm/set! d (lk_dprog L x ds)))
++           (wasm/do
++             (wasm/set! x (lk_alloc L (wasm/+ (wasm/* (wasm/i32-load L :offset 72) 32) 96)))
++             (wasm/set! d x)
++             (wasm/i32-store8 d 1)   ;; locals: 1 x i32 (the value)
++             (wasm/i32-store16 d 32513 :offset 1)
++             (wasm/i32-store16 d 32514 :offset 3)   ;; block (result i32)
++             (wasm/i32-store16 d 16415 :offset 5)   ;; try_table []
++             (wasm/i32-store16 d 1 :offset 7)   ;; 1 clause: catch
++             (wasm/i32-store16 d 0 :offset 9)   ;; tag 0 -> label 0
++             (wasm/set! d (wasm/+ d 11))
++             (wasm/set! i 0)
++             (wasm/block ed
++               (wasm/loop el
++                 (wasm/br-if ed (wasm/>=u i (wasm/i32-load L :offset 72)))
++                 (wasm/set! e (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl i 4)))
++                 (wasm/when (wasm/i32-load e :offset 8)
++                   (wasm/when (wasm/< ds 0) (die 79))
++                   (wasm/set! d (lk_put_k L d (wasm/i32-load e :offset 8))))
++                 (wasm/i32-store8 d 16)
++                 (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load e)))
++                 (wasm/when (wasm/i32-load e :offset 8)
++                   (wasm/i32-store8 d 16)
++                   (wasm/set! d (put_u (wasm/+ d 1) ds)))
++                 (wasm/i32-store16 d 33)   ;; local.set 0
++                 (wasm/set! d (wasm/+ d 2))
++                 (wasm/set! i (wasm/+ i 1))
++                 (wasm/br el)))
++             (wasm/i32-store16 d 32)   ;; local.get 0
+              (wasm/set! d (wasm/+ d 2))
+-             (wasm/set! i (wasm/+ i 1))
+-             (wasm/br el)))
+-         (wasm/i32-store16 d 32)   ;; local.get 0
+-         (wasm/set! d (wasm/+ d 2))
+-         (wasm/set! pf (wasm/i32-load L :offset 656))
+-         (wasm/when (wasm/bit-and pf 1073741823)
+-           (wasm/when (wasm/bit-and pf 1073741824)   ;; the adapter takes the name last: its canonical leaf (0: none)
+-             (wasm/i32-store8 d 65)
+-             (wasm/set! d (put_s (wasm/+ d 1) (lk_kc L (wasm/i32-load stg :offset 4128)))))
+-           (wasm/i32-store8 d 16)
+-           (wasm/set! d (put_u (wasm/+ d 1) (wasm/- (wasm/bit-and pf 1073741823) 1))))
+-         (wasm/i32-store d 184552207)   ;; return · end try_table · unreachable · end block
+-         (wasm/i32-store d -2139062207 :offset 4)   ;; i32.const -2^31 (41 80 80 80 80 78)
+-         (wasm/i32-store d 192051328 :offset 8)   ;; … 80 78 · i32.or (72) · end (0b)
+-         (wasm/set! d (wasm/+ d 12))
++             (wasm/set! pf (wasm/i32-load L :offset 656))
++             (wasm/when (wasm/bit-and pf 1073741823)
++               (wasm/when (wasm/bit-and pf 1073741824)   ;; the adapter takes the name last: its canonical leaf (0: none)
++                 (wasm/i32-store8 d 65)
++                 (wasm/set! d (put_s (wasm/+ d 1) (lk_kc L (wasm/i32-load stg :offset 4128)))))
++               (wasm/i32-store8 d 16)
++               (wasm/set! d (put_u (wasm/+ d 1) (wasm/- (wasm/bit-and pf 1073741823) 1))))
++             (wasm/i32-store d 184552207)   ;; return · end try_table · unreachable · end block
++             (wasm/i32-store d -2139062207 :offset 4)   ;; i32.const -2^31 (41 80 80 80 80 78)
++             (wasm/i32-store d 192051328 :offset 8)   ;; … 80 78 · i32.or (72) · end (0b)
++             (wasm/set! d (wasm/+ d 12))))
+          (wasm/set! a (lk_alloc L 16))
+          (wasm/i32-store a 2130772064)   ;; functype () -> i32: 60 00 01 7f
+          (wasm/i32-store a 7239026 :offset 8)   ;; label "run"
+@@ -14130,7 +14204,14 @@
+                (lk_darity L (wasm/i32-load (wasm/+ (wasm/i32-load stg :offset 4160) (wasm/shl i 3)) :offset 4)))
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br al)))
+-         ;; 2. what the new bodies and the rows name: template functions (kb), types (tb), globals (gb)
++         ;; the relocated leaves (0 in the session's own delta), and `adopt` and `init`, which set their globals
++         (wasm/set! nl (wasm/i32-load L :offset 420))
++         (wasm/when nl
++           (wasm/set! tot (lk_dsegs L 0))
++           (wasm/set! ado (lk_dadopt L))
++           (wasm/set! ini (lk_dinit1 L ado tot)))
++         ;; 2. what the new bodies and the rows name: template functions (kb), types (tb), globals (gb: the template's, then
++         ;;    a leaf's each)
+          (wasm/set! nimp (wasm/i32-load L :offset 36))
+          (wasm/set! nt (wasm/i32-load L :offset 40))
+          (wasm/set! nT (wasm/+ nimp nt))
+@@ -14142,8 +14223,8 @@
+          (wasm/memory-fill kb 0 (wasm/+ n 8))
+          (wasm/set! tb (lk_alloc L (wasm/+ (wasm/shr-u t 3) 8)))
+          (wasm/memory-fill tb 0 (wasm/+ (wasm/shr-u t 3) 8))
+-         (wasm/set! gb (lk_alloc L (wasm/+ (wasm/shr-u ng 3) 8)))
+-         (wasm/memory-fill gb 0 (wasm/+ (wasm/shr-u ng 3) 8))
++         (wasm/set! gb (lk_alloc L (wasm/+ (wasm/shr-u (wasm/+ ng nl) 3) 8)))
++         (wasm/memory-fill gb 0 (wasm/+ (wasm/shr-u (wasm/+ ng nl) 3) 8))
+          (wasm/set! db (lk_alloc L 8192))
+          (wasm/memory-fill db 0 8192)
+          (wasm/set! lb (lk_alloc L (wasm/+ (wasm/shr-u (wasm/i32-load L :offset 8) 7) 8)))
+@@ -14208,7 +14289,7 @@
+              (wasm/i32-store (wasm/+ tm (wasm/shl i 2)) i)
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br tl)))
+-         (wasm/set! gm (lk_alloc L (wasm/shl (wasm/+ ng 8) 2)))
++         (wasm/set! gm (lk_alloc L (wasm/shl (wasm/+ (wasm/+ ng nl) 8) 2)))
+          (wasm/set! i 0)
+          (wasm/block gd
+            (wasm/loop gl
+@@ -14220,7 +14301,16 @@
+                (wasm/i32-store (wasm/+ gm (wasm/shl i 2)) -1))
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br gl)))
+-         ;; 4. the new bodies through the maps ($lk_rewrite in its template mode: the leaves are already the session's)
++         ;;    … and a leaf's global -> the delta's own, defined after the imported ones
++         (wasm/set! i 0)
++         (wasm/block gd
++           (wasm/loop gl
++             (wasm/br-if gd (wasm/>=u i nl))
++             (wasm/i32-store (wasm/+ gm (wasm/shl (wasm/+ ng i) 2)) (wasm/+ G i))
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/br gl)))
++         ;; 4. the new bodies through the maps ($lk_rewrite in its template mode: the leaves are already the session's, or a
++         ;;    global's)
+          (wasm/i32-store xb gm :offset 120)
+          (wasm/i32-store xb 0 :offset 124)
+          (wasm/i32-store L 1 :offset 616)
+@@ -14371,10 +14461,33 @@
+              (o_u L (lk_ftype L (wasm/+ nT j)))
+              (wasm/set! j (wasm/+ j 1))
+              (wasm/br l4)))
++         ;; 6 globals: one mutable i32 a relocated leaf, set by `adopt`
++         (wasm/when nl
++           (o_sec L 6 (wasm/+ (leb_len nl) (wasm/* nl 5)))
++           (o_u L nl)
++           (wasm/i32-store L 4260223 :offset 256)   ;; i32 · mut · i32.const 0
++           (wasm/i32-store8 L 11 :offset 260)   ;; end
++           (wasm/set! i 0)
++           (wasm/block gd
++             (wasm/loop gl
++               (wasm/br-if gd (wasm/>=u i nl))
++               (o_bytes L (wasm/+ L 256) 5)
++               (wasm/set! i (wasm/+ i 1))
++               (wasm/br gl))))
+          ;; 7 exports: `run`
+          (wasm/set! x (wasm/i32-load (wasm/+ fm (wasm/shl drv 2))))
+-         (o_sec L 7 (wasm/+ 6 (leb_len x)))
+-         (o_byte L 1)
++         (wasm/set! ini (wasm/i32-load (wasm/+ fm (wasm/shl ini 2))))
++         (wasm/set! ado (wasm/i32-load (wasm/+ fm (wasm/shl ado 2))))
++         (o_sec L 7
++           (wasm/+ (wasm/+ 6 (leb_len x)) (wasm/if nl (wasm/+ 13 (wasm/+ (leb_len ini) (leb_len ado))) 0)))
++         (o_byte L (wasm/if nl 3 1))
++         (wasm/when nl
++           (wasm/i64-store L (wasm/i64-const "0x00000074696e6904") :offset 256)   ;; 4 "init" · kind func
++           (o_bytes L (wasm/+ L 256) 6)
++           (o_u L ini)
++           (wasm/i64-store L (wasm/i64-const "0x000074706f646105") :offset 256)   ;; 5 "adopt" · kind func
++           (o_bytes L (wasm/+ L 256) 7)
++           (o_u L ado))
+          (wasm/i32-store L 1853190659 :offset 256)   ;; 3 "run"
+          (wasm/i32-store8 L 0 :offset 260)   ;; kind func
+          (o_bytes L (wasm/+ L 256) 5)
+@@ -14463,6 +14576,10 @@
+                (o_u L (wasm/i32-load (wasm/+ fm (wasm/shl (wasm/i32-load (wasm/+ ae (wasm/shl i 2))) 2))))
+                (wasm/set! i (wasm/+ i 1))
+                (wasm/br m4))))
++         ;; 12 data count (`init`'s memory.init needs it)
++         (wasm/when nl
++           (o_sec L 12 1)
++           (o_u L 1))
+          ;; 10 code
+          (wasm/set! sz (leb_len nn))
+          (wasm/set! j 0)
+@@ -14483,6 +14600,13 @@
+              (o_bytes L (wasm/i32-load (wasm/+ cb (wasm/shl j 3))) (wasm/i32-load (wasm/+ cb (wasm/shl j 3)) :offset 4))
+              (wasm/set! j (wasm/+ j 1))
+              (wasm/br l10)))
++         ;; 11 data: the relocated leaves, one passive segment
++         (wasm/when nl
++           (o_sec L 11 (wasm/+ (wasm/+ 2 (leb_len tot)) tot))
++           (o_byte L 1)
++           (o_byte L 1)   ;; passive
++           (o_u L tot)
++           (wasm/drop (lk_dsegs L 1)))
+          (o_flush L)
+          (wasm/drop (wasi_snapshot_preview1/fd_close (wasm/i32-load L :offset 20)))
+          (print_x4 (wasm/+ L 700) 68 nn U nr (wasm/i32-load L :offset 352))
+@@ -14492,7 +14616,7 @@
+        (wasm/let [il 0 L 0 snap 0 tdir 0 tname 0 fd 0 tlen 0 pages 0 got 0 nr 0 r 0 i 0 mb 0 len 0 m 0 tbl 0
+                   ci 0 n 0 d 0 drv 0 t 0 sz 0 x 0 out 0 pl 0 dot 0 a 0 bi 0 ds 0 e 0 img 0
+                   sa 0 ss 0 st 0 sal 0 srel 0 p 0 shits 0 mid 0 ax 0 fe -1 ksy 0 rb -1
+-                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbr0 0 sbo 0 sbc 0 sbn 0 sbp 0 sbl -1 sbx 0 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0]
++                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbr0 0 sbo 0 sbc 0 sbn 0 sbp 0 sbl -1 sbx 0 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0 thr 0]
+          ;; L24: `S 0 <the thread's open scope> 0 0` — nonzero: a scope a caught throw left open (a frame attempt's gap)
+          (print_x4 stg 83 0 (kernel/tally_scope_current) 0 0)
+          ;; the image
+@@ -14528,7 +14652,14 @@
+          (wasm/i32-store L (wasm/+ snap (wasm/shl pages 16)) :offset 4)
+          (wasm/i32-store L snap :offset 8)
+          (wasm/i32-store L tlen :offset 16)
+-         (wasm/i32-store L (wasm/i32-load stg :offset 4040) :offset 676)   ;; a pair link (the override gate below)
++         ;; a pair link (the override gate below) — THE THREADED IMAGE resolves its names by the program link's steps (0:
++         ;; clear): every record of its stream was minted as a program and its template holds the core, where a pair link
++         ;; asks the stream alone. MEASURED before (2026-12-25, a pair link of the served stream's 146 namespaces over the
++         ;; shipped builder): `RUN-TRIP form 97 vs.core/cons-cell`, a bare `cons` bound to the corpus's body
++         (wasm/i32-store L
++           (wasm/select (wasm/i32-load stg :offset 4040) 0
++             (wasm/zero? (wasm/bit-and (wasm/i32-load stg :offset 4176) 1)))
++           :offset 676)
+          (wasm/i32-store L (wasm/i32-load stg :offset 4112) :offset 624)   ;; THE DELTA ($lk_delta): no leaf relocated
+          (wasm/i32-store L stg :offset 628)   ;; … its records, for $lk_orig
+          (wasm/i32-store L (lk_alloc L tlen) :offset 12)
+@@ -14624,7 +14755,7 @@
+          ;; (MEASURED: the param-reader probe against a generation, then `compile link` under a generation —
+          ;; vs-read-all -> CALL/utility.call-by-name-1 -> vs-read-all, `call stack exhausted`). -1 for a gen-0 template.
+          (wasm/i32-store L (st_slot L 2) :offset 660)   ;; slot link.init (-1: gen-0)
+-         (wasm/when (wasm/i32-load stg :offset 4112) (lk_dprstr L stg))   ;; THE DELTA's printer, a site among the sites
++         (wasm/when (wasm/= (wasm/i32-load stg :offset 4112) 1) (lk_dprstr L stg))   ;; the session's DELTA's printer, a site among the sites (a program's last value is not printed)
+          ;; §5.3a: every direct-call site resolved now that every def is known — `call F`, or an adapter's (the
+          ;; rest packers above serve the shaping ones) — and each patched body compacted
+          (lk_dpatch L)
+@@ -14694,6 +14825,23 @@
+          ;; snapshot split (item 9, $lk_mesh_snap below) can read it; it reads only the symbol rows
+          (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load stg :offset 4176) 0) (wasm/zero? (wasm/i32-load stg :offset 4040)))
+            (lk_mesh_begin L))
++         ;; THE THREADED IMAGE: `pairlink <builder> mesh <stream>`, a pair link with the word. VS's own namespaces linked once,
++         ;; before shipping, as the module every program's delta (`delta … image`) runs over: as a pair link's output it
++         ;; keeps every function its table names, exports `f<i>` `g<i>` `t<i>` `tbl` and carries the table; as a mesh link's
++         ;; its memory is the import `env.memory`, its hooks are the worker mesh's primitives, and it exports the host's
++         ;; entries, the four setters and THE BOOT SNAPSHOT. `pl:init` runs run-begin, then the stream's forms with form-end
++         ;; after each, as a program link's driver runs a joined stream's. `_start` returns after it (no verb runs, no
++         ;; proc_exit); the boot main is the export `vs_main` (a host that links a delta calls it: the linker is in the
++         ;; image, beside the table it reads). `vs_boot` is `_start`, then every mutable global saved; `vs_run` does nothing.
++         ;; A program link and a pair link without the word never read thr: their output is byte for byte what it was
++         (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load stg :offset 4040) 0)
++                      (wasm/bit-and (wasm/bit-and (wasm/i32-load stg :offset 4176) 1)
++                        (wasm/zero? (wasm/i32-load stg :offset 4084))))
++           (lk_mesh_begin L)
++           (wasm/when (wasm/i32-load L :offset 1004)
++             (wasm/set! thr 1)
++             (wasm/i32-store L (wasm/i32-load L :offset 632) :offset 884)   ;; the bodies are the re-pointed ones
++             (lk_thr_begin L)))
+          (wasm/set! t (st_slot L 3))   ;; slot trip
+          (wasm/when (wasm/< t 0) (die 79))
+          ;; a program over a generation inlines the template's init (§5.9) — its bodies' table first, for its size
+@@ -14780,7 +14928,7 @@
+          (wasm/when (wasm/bit-or (wasm/< m 0) (wasm/< tbl 0)) (die 79))
+          ;; K6 THE RELOCATION CHUNKS ($lk_rchunk at the module's end): a PROGRAM link writes its relocations into functions
+          ;; of 2,048 each and `_start` calls them in order, inside the same catch; a pairlink's `pl:init` keeps them inline
+-         (wasm/set! rch (wasm/zero? (wasm/i32-load stg :offset 4040)))
++         (wasm/set! rch (wasm/bit-or thr (wasm/zero? (wasm/i32-load stg :offset 4040))))
+          (wasm/set! i 0)
+          (wasm/block rd
+            (wasm/loop rl
+@@ -14834,7 +14982,7 @@
+          (wasm/i32-store (wasm/i32-load L :offset 100) 7548516)   ;; "d.s"
+          (wasm/set! ds (st_program_leg L (wasm/i32-load L :offset 100) 3))
+          ;; a PROGRAM link's form-end hook (lk_formend, L04 MF1): call · drop after each top-level form
+-         (wasm/when (wasm/zero? (wasm/i32-load stg :offset 4040))
++         (wasm/when (wasm/bit-or thr (wasm/zero? (wasm/i32-load stg :offset 4040)))
+            (wasm/set! fe (lk_formend L))
+            ;; and its run-begin hook (lk_runbegin, M3): call · drop once, before the first form
+            (wasm/set! rb (lk_runbegin L))
+@@ -14963,10 +15111,18 @@
+            (wasm/set! d x)
+            (wasm/i32-store8 d 1)   ;; locals: 2 x i32 (local 1 = form 0 for the catch)
+            (wasm/i32-store16 d 32514 :offset 1)
++           ;; THE THREADED IMAGE: the main-id setter first, outside the catch, as in a program's driver (L03 C2)
++           (wasm/when (wasm/bit-and thr (wasm/>= sal 0))
++             (wasm/i32-store16 d 321 :offset 3)   ;; i32.const 1
++             (wasm/i32-store8 d 16 :offset 5)   ;; call the kernel setter
++             (wasm/set! d (put_u (wasm/+ d 6) sal))
++             (wasm/i32-store8 d 26)   ;; drop
++             (wasm/set! d (wasm/- d 2)))   ;; what follows is written from d + 3
+            (wasm/i32-store16 d 32514 :offset 3)   ;; block (result i32)
+            (wasm/i32-store16 d 16415 :offset 5)   ;; try_table []
+            (wasm/i32-store16 d 1 :offset 7)   ;; 1 clause: catch
+            (wasm/i32-store16 d 0 :offset 9)   ;; tag 0 -> label 0
++           (wasm/when thr (wasm/set! sbhd (wasm/+ d 11)))   ;; its prologue's end
+            (wasm/i32-store8 d 16 :offset 11)   ;; call boot-init
+            (wasm/set! d (put_u (wasm/+ d 12) bi))
+            (wasm/i32-store8 d 26)   ;; drop
+@@ -15008,9 +15164,12 @@
+            (wasm/set! d (wasm/+ d 5))
+            (wasm/i32-store8 d 16)   ;; call pl:init
+            (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 664)))
+-           (wasm/i32-store8 d 16)   ;; call the boot main (L+640)
+-           (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 640)))
+-           (wasm/i32-store d 537591819)   ;; end try_table · unreachable · end block · local.get
++           (wasm/when (wasm/zero? thr)
++             (wasm/i32-store8 d 16)   ;; call the boot main (L+640)
++             (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 640))))
++           (wasm/set! sbtl d)
++           ;; end try_table · unreachable (THE THREADED IMAGE's: return) · end block · local.get
++           (wasm/i32-store d (wasm/select 537595659 537591819 thr))
+            (wasm/i32-store16 d 4097 :offset 4)   ;; 1 · call leg!trip
+            (wasm/set! d (put_u (wasm/+ d 6) t))
+            (wasm/i32-store8 d 11)
+@@ -15024,6 +15183,8 @@
+          (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load L :offset 1004) 0)
+                       (wasm/bit-and (wasm/>= sbrb 0) (wasm/zero? (wasm/i32-load stg :offset 4040))))
+            (lk_mesh_snap L (lk_typeidx L a 3) x sbhd sbrb sbtl d sbr0 sbo sbc drv))
++         ;; … and THE THREADED IMAGE's: cut at the end of `_start`
++         (wasm/when thr (lk_mesh_snap L (lk_typeidx L a 3) x sbhd sbtl sbtl d sbtl 0 0 drv))
+          ;; the output: <stem>.wasm beside the source
+          (wasm/set! pl (strlen path))
+          (wasm/set! dot pl)
+@@ -15125,7 +15286,7 @@
+            ;; then a merged foreign module's memory each (THE FOREIGN MODULES), memories 1 …
+            ;; a mesh link writes none (the memory is its import) and places the TCB ($lk_mesh_sec5)
+            (wasm/if (wasm/i32-load L :offset 1004)
+-             (lk_mesh_sec5 L drv)
++             (lk_mesh_sec5 L (wasm/select (wasm/i32-load L :offset 664) drv thr))
+              (wasm/do
+                (o_sec L 5 (wasm/+ (wasm/+ 2 (wasm/+ (leb_len pages) (leb_len m))) (lk_fmems L 0)))
+                (o_byte L (wasm/+ 1 (lk_fcount L 12)))
+@@ -15187,8 +15348,9 @@
+            ;; MEASURED (chain8 on dde4797e0, 2026-10-13 3:24 AM ET): once the bake wrote symtab rows for the kernel
+            ;; setters, gen3.wasm exported 6 and the landing's manifest writer REFUSED it (ABI-CHECK ... exports 6 — I1
+            ;; wants exactly memory (memory 0) and _start (func)); chains 3-7 passed only because the rows were absent.
+-           (wasm/when (wasm/i32-load stg :offset 4040) (wasm/set! sal -1))
+-           (wasm/when (wasm/zero? (wasm/i32-load stg :offset 4040))
++           ;; THE THREADED IMAGE is a threading host's module: it exports them
++           (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load stg :offset 4040) 0) (wasm/zero? thr)) (wasm/set! sal -1))
++           (wasm/when (wasm/bit-or thr (wasm/zero? (wasm/i32-load stg :offset 4040)))
+            ;; vec_set_current_thread_id -> sa
+            (wasm/set! p (lk_alloc L 25))
+            (wasm/i64-store p (wasm/i64-const "0x5f7465735f636576"))
+@@ -15365,7 +15527,8 @@
+            ;; THE MESH LINK's TCB placed over the trimmed data, as transform.py places it ($lk_mesh_final)
+            (wasm/when (wasm/i32-load L :offset 1004) (lk_mesh_final L))
+            ;; THE MESH LINK's globals image, over the trimmed `_start` ($lk_mesh_image)
+-           (wasm/when (wasm/i32-load L :offset 1004) (lk_mesh_image L drv))
++           (wasm/when (wasm/i32-load L :offset 1004)
++             (lk_mesh_image L (wasm/select (wasm/i32-load L :offset 664) drv thr)))
+            ;; and the TCB re-sized by that image, as transform.py sizes it (image_globals before the split): MEASURED before
+            ;; (stream 8's probe pair P8, check-mesh-link, 2026-11-23) the TCB, the snapshot area and vs_image_n stayed sized
+            ;; by $lk_mesh_sec5's untrimmed bound (~9,100 globals, hello: tcb_size 1,684,872 against the transform's 1,592,200)
+@@ -18914,9 +19077,14 @@
+                           (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953260900)
+                             (wasm/= (wasm/i32-load16-u a1 :offset 4) 97))
+                           (wasm/<u (wasm/+ i 2) (wasm/- argc 1)))
+-               (wasm/i32-store stg 1 :offset 4112)
++               (wasm/i32-store stg (wasm/bit-or (wasm/i32-load stg :offset 4112) 1) :offset 4112)
+                (wasm/i32-store stg (dec_at (wasm/i32-load (wasm/+ (wasm/+ stg 16) (wasm/* (wasm/+ i 1) 4)))) :offset 4120)
+                (wasm/i32-store stg (dec_at (wasm/i32-load (wasm/+ (wasm/+ stg 16) (wasm/* (wasm/+ i 2) 4)))) :offset 4124))
++             ;; … and `image` ("imag" "e\0") beside it: the delta runs over this image in ANOTHER process than the one that
++             ;; compiled the stream (a program over the prebuilt core), so it names no address of that process ($lk_delta)
++             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1734438249)
++                          (wasm/= (wasm/i32-load16-u a1 :offset 4) 101))
++               (wasm/i32-store stg (wasm/bit-or (wasm/i32-load stg :offset 4112) 2) :offset 4112))
+              ;; THE LINK's policy (model-migration U2.3): `redef` ("rede" "f\0") — `pairlink <template> [program] redef
+              ;; <stream>` routes every cross-form call of the link through the callee's Var ($lk_redef, $lk_dredef; ABI §3),
+              ;; over the same records a `:direct` link (the default) binds by `call F`
+@@ -19604,6 +19772,18 @@
+            (mesh_eprint L kp (wasm/- (wasm/+ p 1) kp))
+            (wasm/return))
+          (wasm/i32-store L M :offset 1004)))
++     ;; THE THREADED IMAGE's fields of M: +112 its flag · +108 the builder's own `pl:init`, its index + 1 (0: a template with
++     ;; none). A builder whose init calls a third one is refused: its leaves would be missing from the globals image, and a
++     ;; worker would read 0 for each. `pl:init`'s first instruction, past 3 bytes of locals and 8 of its catch, is that call
++     (wasm/defn- lk_thr_begin {:return :none :raw-memory true} [L]
++       (wasm/let [M 0 f 0 a 0]
++         (wasm/set! M (wasm/i32-load L :offset 1004))
++         (wasm/i32-store M 1 :offset 112)
++         (wasm/set! f (wasm/i32-load L :offset 660))
++         (wasm/when (wasm/>= f 0)
++           (wasm/i32-store M (wasm/+ f 1) :offset 108)
++           (wasm/set! a (wasm/+ (wasm/i32-load L :offset 884) (wasm/shl (wasm/- f (wasm/i32-load L :offset 36)) 3)))
++           (wasm/when (wasm/= (wasm/i32-load8-u (wasm/i32-load a) :offset 11) 16) (die 79)))))
+      ;; the template's memory limits -> M+20 min · +24 max · +28 flags (section 5's one memory: count 1, flags, min, max)
+      (wasm/defn- lk_mesh_limits {:return :none :raw-memory true} [L M]
+        (wasm/let [a 0]
+@@ -19728,6 +19908,18 @@
+                  (o_u L fi)))
+              (wasm/set! i (wasm/+ i 1))
+              (wasm/br sl)))
++         ;; THE THREADED IMAGE: `vs_main`, the boot main its `_start` does not call
++         (wasm/when (wasm/i32-load (wasm/i32-load L :offset 1004) :offset 112)
++           (wasm/set! fi (wasm/i32-load L :offset 640))
++           (wasm/when (wasm/= w 0) (wasm/set! t (wasm/+ t (wasm/+ 9 (leb_len fi)))))
++           (wasm/when (wasm/= w 2) (wasm/set! t (wasm/+ t 1)))
++           (wasm/when (wasm/= w 1)
++             (wasm/set! kp (lk_alloc L 16))
++             (wasm/i64-store kp (wasm/i64-const "0x6e69616d5f7376"))   ;; "vs_main"
++             (o_u L 7)
++             (o_bytes L kp 7)
++             (o_byte L 0)
++             (o_u L fi)))
+          t))
+      ;; the walk's roots (item 6): every mesh row's function — its primitives and host exports, the link stubs
+      (wasm/defn- lk_mesh_roots {:raw-memory true} [L mk n stk sp]
+@@ -19967,6 +20159,10 @@
+          (wasm/set! xb (wasm/i32-load L :offset 104))
+          (wasm/set! runs (wasm/i32-load xb :offset 128))
+          (wasm/set! nr (wasm/i32-load xb :offset 132))
++         ;; THE THREADED IMAGE: its data is the template's, untrimmed, so no run says where it ends; the memory's minimum does
++         (wasm/when (wasm/i32-load M :offset 112)
++           (wasm/set! nr 0)
++           (wasm/set! e (wasm/shl (wasm/i32-load M :offset 20) 16)))
+          (wasm/block d
+            (wasm/loop l
+              (wasm/br-if d (wasm/>=u i nr))
+@@ -19997,6 +20193,7 @@
+      ;; against CP17's 1,237: workers adopted none of main's globals and a core fn value invoked on a worker tripped —
+      ;; (pmap inc …), (fold 50 + + …), vanilla 1BRC on the mesh (RUN-TRIP form 17 / worker trapped)
+      (wasm/defn- lk_mesh_other_setter {:raw-memory true} [M f drv]
++       (wasm/when (wasm/= (wasm/+ f 1) (wasm/i32-load M :offset 108)) (wasm/return 0))   ;; THE THREADED IMAGE: the builder's init
+        (wasm/bit-and (wasm/bit-and (wasm/not= f drv) (wasm/not= f (wasm/i32-load M :offset 64)))
+                      (wasm/bit-and (wasm/not= f (wasm/i32-load M :offset 68)) (wasm/not= f (wasm/i32-load M :offset 72)))))
+      ;; a 5-byte LEB of v over the output's copy of template address a (section 6, recorded at M+84 / M+88): the bytes
+@@ -20106,7 +20303,11 @@
+                    (wasm/i32-store (wasm/+ arr (wasm/shl n 2)) g)
+                    (wasm/set! n (wasm/+ n 1))))
+                ;; K6: a call of one of THE RELOCATION CHUNKS ($lk_rchunk): its body's relocations are the driver's
+-               (wasm/set! n (lk_mesh_imgchunk L x tbl ng bm arr n)))
++               (wasm/set! n (lk_mesh_imgchunk L x tbl ng bm arr n))
++               ;; THE THREADED IMAGE: `pl:init` calls the builder's own, which sets the builder's leaves ($lk_thr_begin)
++               (wasm/when (wasm/= (wasm/+ x 1) (wasm/i32-load M :offset 108))
++                 (wasm/set! q (wasm/+ (wasm/i32-load L :offset 884) (wasm/shl (wasm/- x (wasm/i32-load L :offset 36)) 3)))
++                 (wasm/set! n (lk_mesh_imgbody L (wasm/i32-load q) (wasm/+ (wasm/i32-load q) (wasm/i32-load q :offset 4)) tbl ng bm arr n))))
+              (wasm/set! p (wasm/+ p 1))
+              (wasm/br l)))
+          (wasm/i32-store M arr :offset 56)
+@@ -20345,14 +20546,197 @@
+          (wasm/set! f (lk_addf L (lk_typeidx L a 3) b (wasm/- (wasm/+ q 1) b) (wasm/+ a 8) (wasm/+ 8 nd)))
+          (wasm/i32-store8 d 16)   ;; call the chunk
+          (put_u (wasm/+ d 1) f)))
++     ;; A PROGRAM'S DELTA'S DRIVER ($lk_delta, L+624 = 3), written at $x -> its end: `run` () -> i32 calls what the driver of a
++     ;; whole link calls around a program's forms, in its order: each form's number into local 1, the form, the store of a
++     ;; value def ($ds), form-end (the form's holds released); then the test summary, at-exit (the scheduled tasks) and
++     ;; tally_thread_release. It answers 0 and the loader exits with it; a throw out of a form is `leg!trip` with the
++     ;; form's number, so `RUN-TRIP form <n> <name>` and exit 1. run-begin is THE THREADED IMAGE's, called before its own
++     ;; first form as a joined stream's is; over an image that owns its memory (a pair link's: no mesh link made it)
++     ;; nothing called it, so it is called here
++     (wasm/defn- lk_dprog {:raw-memory true} [L x ds]
++       (wasm/let [d 0 i 0 e 0 t 0 f 0 fe 0]
++         (wasm/set! t (st_slot L 3))   ;; slot trip
++         (wasm/when (wasm/< t 0) (die 79))
++         (wasm/set! d x)
++         (wasm/i32-store8 d 1)   ;; locals: 2 x i32 (unused · the form)
++         (wasm/i32-store16 d 32514 :offset 1)
++         (wasm/i32-store16 d 32514 :offset 3)   ;; block (result i32)
++         (wasm/i32-store16 d 16415 :offset 5)   ;; try_table []
++         (wasm/i32-store16 d 1 :offset 7)   ;; 1 clause: catch
++         (wasm/i32-store16 d 0 :offset 9)   ;; tag 0 -> label 0
++         (wasm/set! d (wasm/+ d 11))
++         (wasm/when (wasm/>u (lk_sec_s L 5) (lk_sec_e L 2))   ;; section 5 is its own, not the import's limits
++           (wasm/set! d (lk_dcall d (lk_runbegin L))))
++         (wasm/set! fe (lk_formend L))
++         (wasm/block ed
++           (wasm/loop el
++             (wasm/br-if ed (wasm/>=u i (wasm/i32-load L :offset 72)))
++             (wasm/set! e (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl i 4)))
++             (wasm/i32-store8 d 65)   ;; i32.const <form> · local.set 1
++             (wasm/set! d (put_s (wasm/+ d 1) (wasm/i32-load e :offset 4)))
++             (wasm/i32-store16 d 289)
++             (wasm/set! d (wasm/+ d 2))
++             (wasm/when (wasm/i32-load e :offset 8)
++               (wasm/when (wasm/< ds 0) (die 79))
++               (wasm/set! d (lk_put_k L d (wasm/i32-load e :offset 8))))
++             (wasm/i32-store8 d 16)
++             (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load e)))
++             (wasm/when (wasm/i32-load e :offset 8)
++               (wasm/i32-store8 d 16)
++               (wasm/set! d (put_u (wasm/+ d 1) ds)))
++             (wasm/i32-store8 d 26)
++             (wasm/set! d (lk_dcall (wasm/+ d 1) fe))
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/br el)))
++         (wasm/set! d (lk_dcall d (wasm/- (wasm/i32-load L :offset 368) 1)))   ;; the test summary (0: none)
++         (wasm/set! d (lk_dcall d (lk_atexit L)))
++         (wasm/set! f (lk_alloc L 20))
++         (wasm/i64-store f (wasm/i64-const "0x68745f796c6c6174"))   ;; "tally_th"
++         (wasm/i64-store f (wasm/i64-const "0x6c65725f64616572") :offset 8)   ;; "read_rel"
++         (wasm/i32-store f 0x65736165 :offset 16)   ;; "ease"
++         (wasm/set! f (st_find L f 20 3 -1))
++         (wasm/when f (wasm/set! d (lk_dcall d (wasm/i32-load f :offset 8))))
++         (wasm/i32-store d 185532481)   ;; i32.const 0 · return · end try_table
++         (wasm/i32-store d 18877184 :offset 4)   ;; unreachable · end block · local.get 1
++         (wasm/i32-store8 d 16 :offset 8)   ;; call leg!trip
++         (wasm/set! d (put_u (wasm/+ d 9) t))
++         (wasm/i32-store16 d 2816)   ;; unreachable · end
++         (wasm/+ d 2)))
++     ;; `call $f · drop` at $d (nothing for a hook the image has not: -1) -> past it
++     (wasm/defn- lk_dcall {:raw-memory true} [d f]
++       (wasm/when (wasm/< f 0) (wasm/return d))
++       (wasm/i32-store8 d 16)
++       (wasm/set! d (put_u (wasm/+ d 1) f))
++       (wasm/i32-store8 d 26)
++       (wasm/+ d 1))
++     ;; THE LEAVES OF A DELTA FOR A NEW PROCESS ($lk_delta, L+624 = 3), published and adopted as THE MESH LINK's globals image
++     ;; is: `init` () -> i32, called once in the process by the instance that loads the delta first, after the image's own
++     ;; `_start` and before `run`, copies the one passive segment (each leaf's length, 4 B, then its bytes, in K-list order)
++     ;; into a buffer, interns each through the image's leaf.buf / leaf.intern into a table of n addresses, adopts it and
++     ;; answers it; `adopt` (table), called by every other thread's instance, sets the n globals from it. So one leaf stands
++     ;; for a text in every thread, held for the run (string.vs string_intern, tally_permanent). MEASURED (2026-12-25, 10,007
++     ;; leaves, a loaded box) in the form this replaces, a start function that interns in every instance, a segment and a
++     ;; call a leaf: 6.1 ms in each further instance; `adopt` 0.09 ms. The loader publishes init's table with one atomic
++     ;; store after `init` returns, and a thread adopts only after it reads it (mesh.vs vs_worker_loop's order)
++     (wasm/defn- lk_dadopt {:raw-memory true} [L]
++       (wasm/let [n 0 i 0 a 0 b 0 d 0 cb 0 cd 0 x 0]
++         (wasm/set! n (wasm/i32-load L :offset 420))
++         (wasm/set! a (lk_alloc L 16))
++         (wasm/i32-store a 8323424)   ;; functype (i32) -> (): 60 01 7f 00
++         (wasm/i32-store a 1886348385 :offset 8)   ;; label "adop"
++         (wasm/i32-store8 a 116 :offset 12)   ;; "t"
++         (wasm/set! b (lk_alloc L (wasm/+ (wasm/* (wasm/shr-u n 13) 8) 16)))
++         (wasm/i32-store8 b 0)   ;; no locals
++         (wasm/set! d (wasm/+ b 1))
++         (wasm/block sd
++           (wasm/loop sl
++             (wasm/br-if sd (wasm/>=u i n))
++             (wasm/when (wasm/zero? (wasm/bit-and i 8191))   ;; a function of 8,192 globals, at most 12 B each
++               (wasm/set! cb (lk_alloc L 98336))
++               (wasm/i32-store8 cb 0)   ;; no locals
++               (wasm/set! cd (wasm/+ cb 1)))
++             (wasm/i32-store cd 36175904)   ;; local.get 0 · i32.load align 2
++             (wasm/set! cd (put_u (wasm/+ cd 4) (wasm/shl i 2)))
++             (wasm/i32-store8 cd 36)   ;; global.set
++             (wasm/set! cd (put_u (wasm/+ cd 1) (wasm/+ (wasm/i32-load L :offset 412) i)))
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/when (wasm/bit-or (wasm/zero? (wasm/bit-and i 8191)) (wasm/= i n))
++               (wasm/i32-store8 cd 11)   ;; end
++               (wasm/set! x (lk_addf L (lk_typeidx L a 4) cb (wasm/- (wasm/+ cd 1) cb) (wasm/+ a 8) 5))
++               (wasm/i32-store d 1048608)   ;; local.get 0 · call
++               (wasm/set! d (put_u (wasm/+ d 3) x)))
++             (wasm/br sl)))
++         (wasm/i32-store8 d 11)   ;; end
++         (lk_addf L (lk_typeidx L a 4) b (wasm/- (wasm/+ d 1) b) (wasm/+ a 8) 5)))
++     (wasm/defn- lk_dinit1 {:raw-memory true} [L ad total]
++       (wasm/let [m 0 tbl 0 n 0 a 0 b 0 d 0]
++         (wasm/set! m (st_slot L 4))   ;; slot leaf.buf
++         (wasm/set! tbl (st_slot L 5))   ;; slot leaf.intern
++         (wasm/when (wasm/bit-or (wasm/< m 0) (wasm/< tbl 0)) (die 79))
++         (wasm/set! n (wasm/i32-load L :offset 420))
++         (wasm/set! b (lk_alloc L 192))
++         (wasm/set! d b)
++         (wasm/i32-store d 1098843137)   ;; 4 x i32: p · t · i · len; i32.const total
++         (wasm/set! d (wasm/+ d 4))
++         (wasm/set! d (put_s d total))
++         (wasm/i32-store8 d 16)   ;; call leaf.buf
++         (wasm/set! d (wasm/+ d 1))
++         (wasm/set! d (put_u d m))
++         (wasm/i32-store d 4259874)
++         (wasm/i32-store8 d 65 :offset 4)   ;; local.tee p · i32.const 0 · i32.const total
++         (wasm/set! d (wasm/+ d 5))
++         (wasm/set! d (put_s d total))
++         (wasm/i32-store d 2300)
++         (wasm/i32-store8 d 65 :offset 4)   ;; memory.init 0 0 · i32.const 4n
++         (wasm/set! d (wasm/+ d 5))
++         (wasm/set! d (put_s d (wasm/shl n 2)))
++         (wasm/i32-store8 d 16)   ;; call leaf.buf
++         (wasm/set! d (wasm/+ d 1))
++         (wasm/set! d (put_u d m))
++         ;; the table's batch (string.vs string_intern_batch), opened before the loop and closed after it: BATCH-MEASURED
++         (wasm/set! a (lk_alloc L 20))
++         (wasm/i64-store a (wasm/i64-const "0x695f676e69727473"))   ;; "string_i"
++         (wasm/i64-store a (wasm/i64-const "0x61625f6e7265746e") :offset 8)   ;; "ntern_ba"
++         (wasm/i32-store a 0x686374 :offset 16)   ;; "tch"
++         (wasm/set! a (st_find L a 19 3 -1))
++         (wasm/when a
++           (wasm/i32-store16 d 321)   ;; i32.const 1
++           (wasm/set! d (lk_dcall (wasm/+ d 2) (wasm/i32-load a :offset 8))))
++         (wasm/i64-store d (wasm/i64-const "0x0220012040030121"))
++         (wasm/i64-store d (wasm/i64-const "0x00206a044100206a") :offset 8)
++         (wasm/i32-store d 570425384 :offset 16)
++         (wasm/i32-store16 d 4099 :offset 20)   ;; local.set t · loop · t + i · p + 4 · len = load p · call leaf.intern
++         (wasm/set! d (wasm/+ d 22))
++         (wasm/set! d (put_u d tbl))
++         (wasm/i64-store d (wasm/i64-const "0x6a04410020000236"))
++         (wasm/i64-store d (wasm/i64-const "0x41022000216a0320") :offset 8)
++         (wasm/i32-store d 35809796 :offset 16)
++         (wasm/i32-store8 d 65 :offset 20)   ;; store · p = p + 4 + len · i = i + 4 · i32.const 4n
++         (wasm/set! d (wasm/+ d 21))
++         (wasm/set! d (put_s d (wasm/shl n 2)))
++         (wasm/i32-store d 184552777)   ;; lt_u · br_if 0 · end
++         (wasm/set! d (wasm/+ d 4))
++         (wasm/when a
++           (wasm/i32-store16 d 65)   ;; i32.const 0
++           (wasm/set! d (lk_dcall (wasm/+ d 2) (wasm/i32-load a :offset 8))))
++         (wasm/i32-store16 d 288)
++         (wasm/i32-store8 d 16 :offset 2)   ;; t · call adopt
++         (wasm/set! d (wasm/+ d 3))
++         (wasm/set! d (put_u d ad))
++         (wasm/i32-store16 d 288)
++         (wasm/i32-store8 d 11 :offset 2)   ;; t · end
++         (wasm/set! d (wasm/+ d 3))
++         (wasm/set! a (lk_alloc L 16))
++         (wasm/i32-store a 2130772064)   ;; functype () -> i32: 60 00 01 7f
++         (wasm/i32-store a 1953066601 :offset 8)   ;; label "init"
++         (lk_addf L (lk_typeidx L a 4) b (wasm/- d b) (wasm/+ a 8) 4)))
++     ;; … the segment: written ($w 1), or its size ($w 0)
++     (wasm/defn- lk_dsegs {:raw-memory true} [L w]
++       (wasm/let [i 0 a 0 len 0 sz 0]
++         (wasm/block sd
++           (wasm/loop sl
++             (wasm/br-if sd (wasm/>=u i (wasm/i32-load L :offset 308)))
++             (wasm/when (wasm/>= (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 396) (wasm/shl i 2))) 0)
++               (wasm/set! a (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 304) (wasm/shl i 2))))
++               (wasm/set! len (wasm/i32-load a :offset 16))
++               (wasm/set! sz (wasm/+ sz (wasm/+ 4 len)))
++               (wasm/when w
++                 (wasm/i32-store L len :offset 256)
++                 (o_bytes L (wasm/+ L 256) 4)
++                 (o_bytes L (wasm/+ a 24) len)))
++             (wasm/set! i (wasm/+ i 1))
++             (wasm/br sl)))
++         sz))
+      ;; is function $x one of this link's RELOCATION CHUNKS? then each `call leaf.intern · global.set g` of its body into
+      ;; the globals image ($lk_mesh_imgscan's map bm, list arr, count n) -> the count
+      (wasm/defn- lk_mesh_imgchunk {:raw-memory true} [L x tbl ng bm arr n]
+-       (wasm/let [a 0 p 0 e 0 q 0 y 0 g 0]
++       (wasm/let [a 0]
+          (wasm/set! a (lk_rchunkp L x))
+          (wasm/when (wasm/zero? a) (wasm/return n))
+-         (wasm/set! p (wasm/i32-load a :offset 4))
+-         (wasm/set! e (wasm/+ p (wasm/i32-load a :offset 8)))
++         (lk_mesh_imgbody L (wasm/i32-load a :offset 4) (wasm/+ (wasm/i32-load a :offset 4) (wasm/i32-load a :offset 8)) tbl ng bm arr n)))
++     ;; … the same of the body [p, e)
++     (wasm/defn- lk_mesh_imgbody {:raw-memory true} [L p e tbl ng bm arr n]
++       (wasm/let [q 0 y 0 g 0]
+          (wasm/block d
+            (wasm/loop l
+              (wasm/br-if d (wasm/>=u p e))

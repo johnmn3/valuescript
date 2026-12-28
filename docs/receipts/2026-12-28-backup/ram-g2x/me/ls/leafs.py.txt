@@ -1,0 +1,33 @@
+import re,bisect,subprocess,collections,pickle
+G=pickle.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/gap/G.pkl','rb'))
+maps=[]
+for l in open('M.30176'):
+    p=l.split(); a,b=[int(x,16) for x in p[0].split('-')]; maps.append((a,b,int(p[2],16),p[-1] if len(p)>5 else '?'))
+S=[(int(a),b,int(c,16)) for a,b,c in (l.split() for l in open('E.30176'))]
+tt=collections.Counter(b for a,b,c in S); mt=tt.most_common(1)[0][0]; print(tt.most_common(3)); end=max(a for a,b,c in S if b==mt); print('last',end/1e6)
+syms={}
+def sy(f):
+    if f in syms: return syms[f]
+    import os
+    g=f.replace('/root/.cache/','/dev/shm/g2x/me/up/u/') 
+    g=g if os.path.exists(g) else f
+    r=[]
+    for o in ('-n','-Dn'):
+        if not os.path.exists(g): break
+        for l in subprocess.run(['nm',o,g],capture_output=True,text=True,errors='replace').stdout.split('\n'):
+            q=l.split()
+            if len(q)>=3 and q[1] in 'tTwW': r.append((int(q[0],16),q[2]))
+        if len(r)>50: break
+    r.sort(); syms[f]=r; return r
+def nm(pc):
+    for a,b,o,f in maps:
+        if a<=pc<b:
+            r=sy(f); v=pc-a+o
+            if not r: return f.split('/')[-1]
+            i=bisect.bisect(r,(v,'~'))-1; n=r[i][1] if i>=0 else f
+            m=re.match(r'^[Uf]_?(\d+)$',n)
+            return n+(' '+G.get(int(m.group(1)),'') if m else '')
+    return '?'
+for w,lo,hi in(('2-key updates',end-3.0e6,end-0.1e6),('22-key updates',end-5.0e6,end-3.2e6)):
+    c=collections.Counter(nm(p) for a,b,p in S if b==mt and lo<a<hi); T=sum(c.values()); print('##',w,T)
+    for k,v in c.most_common(34): print('%5.1f %s'%(100*v/T,k[:90]))

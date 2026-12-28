@@ -1,0 +1,6 @@
+# an edited function's answer changes type; its callers stand in another, unedited file. $1 = 0: inference off
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front8.wasm RC=tyt$1; [ "$1" = 0 ] && export VS_TYPES=0; D=/dev/shm/rx/t/ty; rm -rf /dev/shm/rc-tyt$1; mkdir -p /dev/shm/rc-tyt$1/u /dev/shm/rc-tyt$1/w; cp -a /dev/shm/rc-ty/u/vs /dev/shm/rc-ty/u/vs-hosts /dev/shm/rc-tyt$1/u/; rm -rf /dev/shm/rc-tyt$1/u/vs/run-records /dev/shm/rc-tyt$1/u/vs/run-launch
+r(){ s=$SECONDS; bash $N/r.sh $D vs run m.vs 2>&1 | tail -2 | cut -c1-300; echo "$1 $((SECONDS-s)) s"; }
+printf '(ns k.a)\n(defn f [x] (* x 2))\n' > $D/k/a.clj; echo "want 60 [:n 61] 6"; r number
+printf '(ns k.a)\n(defn f [x] (str "s" x))\n' > $D/k/a.clj; echo "want s30 [:s s30] 9"; r string
+printf '(ns k.a)\n(defn f [x] (/ x 4.0))\n' > $D/k/a.clj; echo "want 7.5 [:n 8.5] 9"; r double; echo TY-END

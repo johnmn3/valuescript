@@ -1,0 +1,410 @@
+factory-v1 cca39a6750289144 e5eab5813d58f5f98f40acc148bf4a6c290d7a59ebb130cde5c5b6b85e16436a af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 381
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+I clojure.lang.Murmur3
+I clojure.lang.IHashEq
+I clojure.lang.Sequential
+I clojure.lang.Util
+I clojure.lang.SeqIterator
+I java.util.List
+D VecNode
+G edit
+G arr
+S VecNode .
+S IVecImpl -
+S ArrayManager -
+D ArrayChunk
+G am
+G arr
+G off
+G end
+F clojure.lang.Indexed
+B nth
+M aget
+B count
+F clojure.lang.IChunk
+B dropFirst
+S IllegalStateException .
+S ArrayChunk -
+B reduce
+M aget
+D VecSeq
+G am
+G vec
+G anode
+G i
+G offset
+G _meta
+F clojure.core.protocols.InternalReduce
+B internal-reduce
+M arrayFor
+M alength
+M aget
+F clojure.lang.ISeq
+B first
+M aget
+B next
+M alength
+S VecSeq -
+M chunkedNext
+B more
+M next
+F clojure.lang.PersistentList
+B cons
+F clojure.lang.Cons
+B count
+P clojure.lang.Counted
+F clojure.lang.Counted
+M count
+B equiv
+P clojure.lang.Sequential
+F clojure.lang.Sequential
+P java.util.List
+F java.util.List
+F clojure.lang.Util
+B empty
+F clojure.lang.PersistentList
+F clojure.lang.Seqable
+B seq
+F clojure.lang.IChunkedSeq
+B chunkedFirst
+S ArrayChunk .
+M alength
+B chunkedNext
+M alength
+S VecSeq -
+M arrayFor
+B chunkedMore
+M chunkedNext
+F clojure.lang.PersistentList
+F clojure.lang.IMeta
+B meta
+F clojure.lang.IObj
+B withMeta
+S VecSeq -
+S Object -
+B hashCode
+M hashCode
+B equals
+P Sequential
+S Sequential -
+P List
+S List -
+S Util equals
+S IHashEq -
+B hasheq
+S Murmur3 hashOrdered
+S Iterable -
+B iterator
+S SeqIterator .
+F clojure.lang.ISeq
+D Vec
+G am
+G cnt
+G shift
+G root
+G tail
+G _meta
+S Object -
+B equals
+P clojure.lang.IPersistentVector
+F clojure.lang.IPersistentVector
+P java.util.RandomAccess
+F java.util.RandomAccess
+M equals
+M nth
+P clojure.lang.Sequential
+F clojure.lang.Sequential
+P java.util.List
+F java.util.List
+M equals
+B hashCode
+M nth
+F clojure.lang.Util
+F clojure.lang.IHashEq
+B hasheq
+S Murmur3 hashOrdered
+F clojure.lang.Counted
+B count
+F clojure.lang.IMeta
+B meta
+F clojure.lang.IObj
+B withMeta
+S Vec -
+F clojure.lang.Indexed
+B nth
+M arrayFor
+M aget
+B nth
+M count
+M nth
+F clojure.lang.IPersistentCollection
+B cons
+M tailoff
+M array
+M alength
+S System arraycopy
+M alength
+M aset
+M alength
+S Vec -
+S VecNode .
+M edit
+S VecNode .
+M edit
+M arr
+M newPath
+M edit
+S Vec -
+M array
+M aset
+S Vec -
+M pushTail
+M array
+M aset
+B empty
+S Vec -
+M array
+B equiv
+P clojure.lang.IPersistentVector
+F clojure.lang.IPersistentVector
+P java.util.RandomAccess
+F java.util.RandomAccess
+M nth
+P clojure.lang.Sequential
+F clojure.lang.Sequential
+P java.util.List
+F java.util.List
+F clojure.lang.Util
+F clojure.lang.IPersistentStack
+B peek
+M nth
+B pop
+S IllegalStateException .
+S Vec -
+M array
+M tailoff
+M array
+M alength
+S System arraycopy
+M alength
+S Vec -
+M arrayFor
+M popTail
+S Vec -
+M arr
+S Vec -
+M arr
+S Vec -
+F clojure.lang.IPersistentVector
+B assocN
+M tailoff
+M array
+M alength
+S System arraycopy
+M alength
+M aset
+S Vec -
+S Vec -
+M doAssoc
+M cons
+S IndexOutOfBoundsException .
+B length
+F clojure.lang.Reversible
+B rseq
+M count
+F clojure.lang.APersistentVector$RSeq
+M count
+F clojure.lang.Associative
+B assoc
+F clojure.lang.Util
+M assocN
+S IllegalArgumentException .
+B containsKey
+F clojure.lang.Util
+B entryAt
+M containsKey
+F clojure.lang.MapEntry
+M nth
+F clojure.lang.ILookup
+B valAt
+F clojure.lang.Util
+M nth
+B valAt
+M valAt
+F clojure.lang.IFn
+B invoke
+F clojure.lang.Util
+M nth
+S IndexOutOfBoundsException .
+S IllegalArgumentException .
+F clojure.lang.Seqable
+B seq
+S VecSeq .
+M arrayFor
+F clojure.lang.Sequential
+F clojure.core.IVecImpl
+B tailoff
+M alength
+B arrayFor
+M tailoff
+M arr
+M arr
+S IndexOutOfBoundsException .
+B pushTail
+S VecNode .
+M edit
+M arr
+M arr
+M pushTail
+M newPath
+M edit
+M arr
+B popTail
+M popTail
+M arr
+M arr
+S VecNode .
+M edit
+M arr
+S VecNode .
+M edit
+B newPath
+S VecNode .
+M arr
+M newPath
+B doAssoc
+M aclone
+M arr
+M aset
+S VecNode .
+M edit
+M arr
+M doAssoc
+S VecNode .
+M edit
+F java.lang.Comparable
+B compareTo
+K cast
+F clojure.lang.IPersistentVector
+M count
+F clojure.lang.Util
+M nth
+M nth
+F java.lang.Iterable
+B iterator
+F java.util.concurrent.atomic.AtomicInteger
+F java.util.Iterator
+B hasNext
+M get
+B next
+M nth
+M incrementAndGet
+F java.util.NoSuchElementException
+B remove
+S UnsupportedOperationException .
+F java.util.Collection
+M contains
+S Object -
+M nth
+S Object -
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+F java.util.List
+M nth
+M nth
+M nth
+M listIterator
+F java.util.concurrent.atomic.AtomicInteger
+F java.util.ListIterator
+B hasNext
+M get
+B hasPrevious
+B next
+M nth
+M incrementAndGet
+F java.util.NoSuchElementException
+B nextIndex
+M get
+B previous
+M nth
+M decrementAndGet
+F java.util.NoSuchElementException
+B previousIndex
+M get
+B add
+S UnsupportedOperationException .
+B remove
+S UnsupportedOperationException .
+B set
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+S UnsupportedOperationException .
+F clojure.lang.IPersistentVector
+F clojure.core.ArrayManager
+B array
+B alength
+B aclone
+B aget
+B aset
+S IllegalArgumentException .
+S Vec .
+M array
+M array
+M aset
+S Vec .
+M array
+M aset
+M aset
+S Vec .
+M array
+M aset
+M aset
+M aset
+S Vec .
+M array
+M aset
+M aset
+M aset
+M aset
+S Vec .
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 1
+s
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 11
+-
+-
+VecNode
+vector-of
+EMPTY-NODE
+VecSeq
+Vec
+ArrayChunk
+mk-am
+ams-check
+ams
+= end 0

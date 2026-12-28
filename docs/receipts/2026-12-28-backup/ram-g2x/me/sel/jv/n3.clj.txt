@@ -1,0 +1,61 @@
+;; a kept first launch's dump cut into the parts a session with `emit` and `part` after each file hands out; written part by
+;; part, against the same dump written whole
+(def R "/dev/shm/rc-ty/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs") (def O "/dev/shm/g2x/me/n3/")
+(defn sh [& a] (let [p (.start (ProcessBuilder. ^java.util.List (vec a))) o (slurp (.getInputStream p))] (.waitFor p) o))
+(def files (mapv (fn [l] (subs l (inc (.indexOf ^String l " ")))) (str/split-lines (r/read-bytes (str R "/harvest.loaded")))))
+(sh "rm" "-rf" (str O "a") (str O "b") (str O "c") (str O "ses")) (doseq [d ["a/records" "b/records" "c/records" "ses"]] (r/mkdirs! (str O d)))
+(def rows (vec (str/split-lines (r/read-bytes (str R "/dumped/harvest.rows")))))
+(def prec (r/parse-prec (r/read-bytes (str R "/dumped/p.rec")))) (def recs (first prec)) (def clos (second prec))
+(at "read" (count rows) "rows" (count recs) "records")
+(defn tag [l] (first l)) (defn fl [l] (str/split l #" " 8)) (defn n [l i] (parse-long (nth (fl l) i)))
+;; whole
+(let [t (with-out-str (println "rc" (r/write (str R "/src") (str R "/dumped") (str R "/dumped/harvest.rows") (str O "a/records")
+                                             (into (vec (map-indexed (fn [i f] (str (+ 4 (* 2 i)) "=" f ":" f)) files)) ["--minter=2310a2aca52b88aa" (str "--made=" O "a/made") "--load"]) nil)))]
+  (def whole-rep t) (at "written whole" (last (str/split-lines t))) (with-out-str (r/stamps (str R "/src") (str O "a/records"))) (at "stamped"))
+;; the parts: requests by ten, `emit` 1 and `part` 2 past a load
+(def ends (into (sorted-map) (keep (fn [l] (when (= \D (tag l)) [(n l 1) (n l 6)])) rows)))
+(def nf* (count files)) (def base (ends 2 13488))
+(def base (n (first (filter #(str/starts-with? % "I 1 ") rows)) 2))
+(defn bound [k] (let [L (+ 4 (* 2 k)) a (ends L) z (get ends (inc L) a) own (when (< a z) (:form (nth recs (dec z)))) top (reduce max 0 (map (fn [i] (:form (nth recs i))) (range (ends (dec L)) a)))]
+                  (if (or (nil? own) (<= own top)) z (or (first (filter (fn [i] (= own (:form (nth recs i)))) (range a z))) z))))
+(def bounds (into [base] (map bound (range nf*))))
+(def moved (keep (fn [k] (let [a (ends (+ 4 (* 2 k)))] (when (not= a (bounds (inc k))) [(+ 4 (* 2 k)) (- (bounds (inc k)) a)]))) (range nf*)))
+(println "records the next eval framed for the file before it" (vec moved))
+(def part-idx (let [bv (vec bounds)] (fn [i] (loop [lo 0 hi (count bv)] (if (>= lo hi) (dec lo) (let [m (quot (+ lo hi) 2)] (if (<= (bv m) i) (recur (inc m) hi) (recur lo m))))))))
+(def clo-part (reduce (fn [m [i r]] (reduce (fn [m t] (if (or (not (str/starts-with? t "clo-")) (contains? m t)) m (assoc m t (part-idx i)))) m (cons (:name r) (map second (:leaves r))))) {} (map-indexed vector recs)))
+(def idx-field {\Y 1 \J 1 \X 1 \K 1 \Z 1 \C 4 \A 2})
+(def ten (fn [l i] (let [f (fl l)] (str/join " " (assoc f i (str (* 10 (parse-long (nth f i)))))))))
+(defn enc [rs cs] (let [ul (fn [x] (vs.toolchain.bytes/uleb x)) sb (StringBuilder.)]
+  (doseq [r rs] (.append sb ^String (ul 1)) (.append sb ^String (ul (:form r))) (.append sb ^String (ul (:kind r))) (.append sb ^String (ul (count (:name r)))) (.append sb ^String (:name r)) (.append sb ^String (ul (count (:leaves r))))
+    (doseq [[a t] (:leaves r)] (.append sb ^String (ul a)) (.append sb ^String (ul (count t))) (.append sb ^String t)) (.append sb ^String (ul (:modlen r))))
+  (.append sb ^String (ul 2)) (.append sb ^String (ul (count cs))) (doseq [[c a x] cs] (.append sb ^String (ul (count c))) (.append sb ^String c) (.append sb ^String (ul a)) (.append sb ^String (ul x))) (.append sb ^String (ul 0)) (str sb)))
+(println "encoding reads back" (= prec (r/parse-prec (enc recs clos))))
+;; each row's part: by the record it numbers, else by the request it stands in
+(def by-part (let [g (volatile! (transient {})) cur (volatile! -1)]
+  (doseq [l rows] (let [t (tag l) k (cond (idx-field t) (part-idx (n l (idx-field t))) (= t \F) :f (#{\D \I} t) (let [q (n l 1)] (if (< q 3) -1 (quot (- q 3) 2))) :else @cur)]
+     (when (#{\D \I} t) (vreset! cur (let [q (inc (n l 1))] (if (< q 3) -1 (quot (- q 3) 2)))))
+     (when-not (= t \I) (vswap! g (fn [m] (assoc! m k (conj (get m k []) l)))))))
+  (persistent! @g)))
+(def f-rows (by-part :f))
+(doseq [f (concat files)] (when-not (.exists (java.io.File. (str O "ses/" f))) (r/write-bytes! (str O "ses/" f) (r/read-bytes (str R "/dumped/" f)))))
+(sh "bash" "-c" (str "cd '" R "/dumped' && for f in m*.wasm; do ln -s \"$PWD/$f\" " O "ses/$f; done"))
+(def clo-by (group-by (fn [[c]] (get clo-part c -1)) clos))
+(defn part-text [k] (let [L (+ 4 (* 2 k)) lo (bounds k) hi (bounds (inc k)) rq (* 10 L)
+                          ls (by-part k []) a (filter #(= \A (tag %)) ls) ls (remove #(or (= \A (tag %)) (and (= \D (tag %)) (> (n % 1) L))) ls)
+                          nms (into #{} (map :name) (subvec recs lo hi))
+                          fs (filter (fn [l] (contains? nms (first (str/split (nth (fl l) 7) #" ")))) f-rows)]
+   (str (str/join "\n" (concat (map (fn [l] (if (#{\D \V \T \R \C \N \P \L \Q} (tag l)) (ten l 1) l)) ls) [(str "D " (+ rq 1) " 0 0 1 1 " hi " -")] a fs [(str "D " (+ rq 2) " " lo " 0 1 0 " hi " 0")])) "\n")))
+(r/write-bytes! (str O "ses/p22.rec") (enc (subvec recs 0 base) (get clo-by -1 [])))
+(def texts (mapv part-text (range nf*)))
+(doseq [k (range nf*)] (r/write-bytes! (str O "ses/p" (+ 2 (* 10 (+ 4 (* 2 k)))) ".rec") (enc (subvec recs (bounds k) (bounds (inc k))) (get clo-by k []))))
+(at "cut into" nf* "parts")
+(defn go [out upto stop?] (let [w (r/part-writer (str R "/src") (str O "ses") (str O out "/records") "2310a2aca52b88aa" nil) rep (StringBuilder.)]
+  (r/pass-part! w 22 (str "D 22 0 0 1 0 " base " 0\n"))
+  (doseq [k (range upto)] (let [rq (* 10 (+ 4 (* 2 k))) f (nth files k)] (.append rep (with-out-str (let [rc (r/write-part! w (+ rq 2) (nth texts k) [rq f f] [])] (when (not= 0 rc) (println "RC" rc k f)))))))
+  (str rep)))
+(def part-rep (go "b" nf* false)) (at "written by parts")
+(defn lines-of [t h] (sort (filter #(str/starts-with? % h) (str/split-lines t))))
+(doseq [h ["RECORDS-EMPTY" "RECORDS-LOST" "RECORDS-REFUSED" "RECORDS-UNPLACED" "RECORDS-SKIPPED" "RECORDS-DELETED" "RC" "RECORDS-REHOMED"]] (println h "whole" (count (lines-of whole-rep h)) "parts" (count (lines-of part-rep h)) "same" (= (lines-of whole-rep h) (lines-of part-rep h))))
+(let [d (str/split-lines (sh "diff" "-rq" (str O "a/records") (str O "b/records")))] (println "files whole" (str/trim (sh "bash" "-c" (str "find " O "a/records -type f | wc -l"))) "parts" (str/trim (sh "bash" "-c" (str "find " O "b/records -type f | wc -l"))) "differences" (count (remove str/blank? d))) (doseq [l (take 12 d)] (println "  " l)))
+(let [d (str/split-lines (sh "diff" "-rq" (str R "/records") (str O "a/records")))] (println "the launch's own tree against the whole write:" (count (remove str/blank? d))) (doseq [l (take 6 d)] (println "  " l)))
+(at "compared")

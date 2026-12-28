@@ -1,0 +1,102 @@
+factory-v1 cca39a6750289144 1f1ad7da1fdd431380871318a103c9a0cd690b78b010d44e09609b769ac52d73 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 53
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+F java.util.concurrent.ForkJoinPool
+F java.util.concurrent.ForkJoinTask
+F java.util.concurrent.ForkJoinTask
+M invoke
+M fork
+M join
+P java.util.Map
+F java.util.Map
+R clojure.core.protocols
+R clojure.core.protocols
+S CollFold -
+R clojure.core.protocols
+B coll-reduce
+R clojure.core.protocols
+B coll-reduce
+R clojure.core.protocols
+R clojure.core.protocols
+B coll-reduce
+R clojure.core.protocols
+B coll-reduce
+R clojure.core.protocols
+S CollFold -
+B coll-fold
+R clojure.walk
+R clojure.core.protocols
+D Cat
+G cnt
+G left
+G right
+F clojure.lang.Counted
+B count
+F clojure.lang.Seqable
+B seq
+R clojure.core.protocols
+B coll-reduce
+R clojure.core.protocols
+B coll-reduce
+R clojure.core.protocols
+R clojure.core.protocols
+S CollFold -
+B coll-fold
+F java.util.ArrayList
+S Cat .
+M add
+M fold
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+^{:doc
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 5
+2
+cohost.core
+clojure.walk
+cohost.core
+clojure.walk
+= surf-v1 30
+464 749 616
+-
+cat
+defcurried
+take
+CollFold
+reduce
+fjjoin
+fjfork
+foldvec
+do-rfn
+fold
+map
+do-curried
+folder
+Cat
+reducer
+monoid
+remove
+flatten
+fjinvoke
+rfn
+pool
+filter
+drop
+foldcat
+take-while
+mapcat
+append!
+fjtask
+= end 0

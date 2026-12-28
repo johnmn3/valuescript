@@ -1,0 +1,60 @@
+--- a/src/vs/kernel/wasm/tally.vs
++++ b/src/vs/kernel/wasm/tally.vs
+@@ -3013,12 +3013,13 @@
+          (wasm/i32-load (wasm/+ page (wasm/global-get PHV2_LABEL)) :memory data)))
+ 
+      ;; ── kernel-level atoms over the tallyally (the rigs' entry; program_runtime.vs's katom / kcas take the same steps in
+-     ;; Phase 2): the 64-B slot k_extcid mints, byte for byte (atom_cas compares slots) — eve.vs slot_store_root writes it
++     ;; Phase 2): the 64-B slot naming v, written PENDING (eve.vs slot_store_root_deferred: every byte but the image, whose
++     ;; band is zero, "compute on demand") — tally_atom_cas compares by address, so neither slot needs its image. eve.vs writes it
+      ;; whole ──
+      (wasm/defn- tl_extcid [v]
+        (wasm/let [s :- :i32 (tl_alloc (size_to_class (wasm/global-get EXTCID_CORE)))]
+          (wasm/when (wasm/< s 0) (wasm/unreachable))
+-         (slot_store_root s v)
++         (slot_store_root_deferred s v)
+          s))
+ 
+      (wasm/defn tally_atom_new {:export true} [v]
+@@ -3066,7 +3067,11 @@
+          ;; a counted value (a drop of one never held would be lost, and the late hold a leak). A won CAS lets the old value
+          ;; go, a lost one the new
+          (wasm/when (wasm/not= old new) (wasm/drop (tally_hold new)))
+-         (wasm/set! r (atom_cas_x a e n d))
++         ;; BY ADDRESS (atom.vs atom_cas_id), as kwrite's and swap!'s commit: `old` is the block the caller read from this atom
++         ;; under its pin, and a lost attempt is read and built again. MEASURED before (2026-12-27, usermanager's start from its
++         ;; stored records): atom_cas_x compared content, so every new string, key and Var name computed the SHA-256 of the
++         ;; registry's old and new root — with vars.vs's half of this change 15.3 / 15.8 s to 11.3 / 11.5 s to the first page
++         (wasm/set! r (atom_cas_id a e n d))
+          (wasm/when r (wasm/set! dw (wasm/i32-load (wasm/+ d 16) :memory data)))   ;; the DISPLACED block (E1's report)
+          (wasm/drop (free_block_off e))
+          (wasm/drop (free_block_off n))
+--- a/src/vs/kernel/wasm/vars.vs
++++ b/src/vs/kernel/wasm/vars.vs
+@@ -143,7 +143,7 @@
+                 (wasm/import runtime/runtime_box_i32 [:i32])
+                 ;; the runtime's atom: its mint and its commit (program-runtime katom / kcas — the swap every `swap!` takes)
+                 (wasm/import program/katom [:i32])
+-                (wasm/import program/kcas [:i32 :i32 :i32])
++                (wasm/import program/kcas_id [:i32 :i32 :i32])
+                 (wasm/import closures/clo0 [:i32])
+                 (wasm/import program/leg!buf [:i32])  ;; $alloc_sized + 8: the identity cache's block
+                 ;; THE PER-THREAD BINDING STACK (kernel bnd.vs, L05 C7): a reader answers this thread's newest binding of a name
+@@ -252,7 +252,7 @@
+                                   ;; behind (K6, 2026-12-20: the session's inst interns ~25k new names; without this flush
+                                   ;; every new Var kept its superseded HAMT path — MEASURED 10-12 KB a var, 232 MB for the
+                                   ;; entries' 9,740 two-var sets). The gated flush never moves the epoch (the key ring's contract).
+-                                  (wasm/set! x (wasm/i32-load (program/kcas a r n) :offset 16))
++                                  (wasm/set! x (wasm/i32-load (program/kcas_id a r n) :offset 16))
+                                   (wasm/when x (wasm/drop (kernel/tally_flush_gated)))
+                                   (wasm/br-if won x)
+                                   ;; lost: the key's hold this Var took is given back (the caller's still: a Var block is a leaf to
+@@ -323,7 +323,7 @@
+                   (wasm/let [h 0
+                              r 0]
+                     (wasm/when prev (wasm/set! h (kernel/tally_hold prev)))
+-                    (wasm/set! r (wasm/i32-load (program/kcas a prev val) :offset 16))
++                    (wasm/set! r (wasm/i32-load (program/kcas_id a prev val) :offset 16))
+                     (wasm/when h
+                       (wasm/if r
+                         (wasm/drop (kernel/tally_permanent prev))

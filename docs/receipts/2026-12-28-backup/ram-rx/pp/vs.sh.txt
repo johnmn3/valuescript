@@ -1,0 +1,5 @@
+# vs.sh <before|after> <rows...>: w.vs compiled once by bench/after's vs over that arm's front sources, then three starts a row
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; A=$1; shift; W=/dev/shm/rx/pp/$A; H=/dev/shm/rx/pp/home-$A; [ -e $H ] || cp -a $B/home-installed $H
+cd $W; run() { env -i HOME=$H PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt VS_CORE=vs timeout ${LIM:-1500} $B/after/bin/vs run w.vs "$@"; }
+s=$(date +%s%N); echo "$A start $(TZ=America/New_York date '+%-I:%M:%S %p ET') load $(cut -c1-15 /proc/loadavg) ram $(/home/user/k6logs/ram)"
+for r in "$@"; do for i in 1 2 3; do s=$(date +%s%N); run /dev/shm/rx/pp/rows/$r 1 2> $W/err; echo "$A $r run $i exit $? whole $(( ($(date +%s%N)-s)/1000000 )) ms"; [ -s $W/err ] && cut -c1-300 $W/err | tail -4; done; done; echo "$A END"

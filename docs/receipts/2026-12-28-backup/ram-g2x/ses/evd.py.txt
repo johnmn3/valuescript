@@ -1,0 +1,17 @@
+import struct,sys,bisect,pickle,os
+S=[(int(a,16),n) for a,_,n in (q for q in (l.split() for l in open('syms')) if len(q)==3)]; A=[a for a,_ in S]
+Z=pickle.load(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/ses/Z.pkl','rb'))
+def nm(x):
+    n=S[bisect.bisect_right(A,x)-1][1]
+    if n.startswith('U_') and n[2:].isdigit(): return str(Z.get(int(n[2:]),n))
+    return n[2:].replace('_2d','-').replace('_2e','.').replace('_2f','/')[:60]
+def rd(f):
+    d=open(f,'rb').read(); return [struct.unpack_from('<28I',d,i) for i in range(0,len(d)//112*112,112)]
+def show(e): return '%s(%d,%d,%d) < %s'%(nm(e[0]),e[1],e[2],e[3],' < '.join(nm(x) for x in e[4:] if x))
+if __name__=='__main__':
+    a,b=rd('sn/a7.ev'),rd('sn/a9.ev'); print(len(a),len(b)); lim=int(sys.argv[1]) if len(sys.argv)>1 else 3
+    full=[i for i,(x,y) in enumerate(zip(a,b)) if x!=y]; key=[i for i,(x,y) in enumerate(zip(a,b)) if (x[0],x[1],x[4])!=(y[0],y[1],y[4])]
+    print('first diff incl. callers',full[:3],' in call/args',key[:3])
+    for i in sorted(set(full[:1]+key[:1])):
+        for k in range(max(0,i-lim),i): print('=',k,show(a[k]))
+        for k in range(i,i+2): print('7',k,show(a[k])); print('9',k,show(b[k]))

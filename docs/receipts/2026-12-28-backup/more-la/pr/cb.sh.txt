@@ -1,0 +1,7 @@
+# cb.sh: one slice of the core's native build at the pack's setting (vs-aot --build, named, its default levels); objects done stay in the cache
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la;  O=$PWD/src/engine/aot/out; s=$(date +%s)
+L=288; for t in $(cd $A; ls pr/todo.* 2>/dev/null); do [ -f $A/$t ] && { mv $A/$t $A/pr/doing; bash $A/pr/doing; L=230; break; }; done
+echo "slice at $(TZ=America/New_York date +%T) load $(cut -d' ' -f1-3 /proc/loadavg) free $(df -m --output=avail / | tail -1) MB"
+timeout $L $O/vs-aot --build $A/pr/core.wasm > $A/pr/core.so 2> $A/pr/cb.err; r=$?
+echo "slice rc $r $(( $(date +%s)-s )) s"; tr '\r' '\n' < $A/pr/cb.err | tail -2 | cut -c1-250
+[ $r = 0 ] && { so=$(tail -1 $A/pr/core.so); ls -la $so; size $so; echo "gz $(gzip -c $so | wc -c)"; echo CORE-BUILT; }; exit $r

@@ -1,0 +1,26 @@
+label opt3-fill
+started 2026-12-28 10:26:41 AM ET
+vs tree 3ecb5486bd1ea9d99c311d32831ac5125b4ee18b
+changed files 0
+machine 4 cores, 8523 MB, load 0.69 1.41 1.69
+stand-in: the ready-made C compiler comes from a folder on this machine, its download time is not real (cc-guard)
+a sampler reads the process list 4 times a second (procs, procs.t)
+command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=<box> SSL_CERT_FILE=<box> PORT=8171 VS_CLJ_ROOTS=<40 library folders> <tree>/bin/vs run um_run.vs
+TIME TO FIRST PAGE: 572300 ms, HTTP 200
+first page equal to the JVM's
+answer codes equal
+page list equal
+page form equal
+page save equal
+page list2 equal
+programs killed for memory: 0
+--- vs's own output
+8 ms | vs: no records release is installed yet; `vs hydrate` installs the one this tree pins (fetch + verify, no compile)
+16 ms | vs: preparing this install (once per install or upgrade; nothing is compiled)
+17 ms | vs:   1/1 C compiler ... beside the program's start
+99 ms | vs: the front is this engine pack's own (/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/engine/aot/prebuilt/front)
+15461 ms | vs: compiling 9 Java classes this program names (once): org.apache.commons.codec.binary.Base32, org.apache.commons.codec.binary.Base64, org.apache.commons.codec.binary.Hex, org.apache.commons.fileupload2.core.AbstractFileUpload, org.apache.commons.fileupload2.core.FileItemInput, org.apach
+571986 ms | Starting up on port 8171
+572010 ms | Created database and addressbook table!
+572047 ms | Populated database with initial data!
+572077 ms | cohost.ring: listening on 127.0.0.1:8171

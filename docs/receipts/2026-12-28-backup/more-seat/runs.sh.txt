@@ -1,0 +1,8 @@
+# in the lock: exits 9 at once when the disk is low, so nobody's build is starved
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; T=/home/user/valuescript/test/hosts/sister
+room() { [ $(df -m / | tail -1 | awk '{print $4}') -ge 900 ]; }
+room || exit 9
+echo "start $(TZ=America/New_York date +%T) load $(cut -d' ' -f1-3 /proc/loadavg)"
+for f in seat_values seat_route; do for i in 1 2 3; do echo "### $f launch $i load $(cut -d" " -f1 /proc/loadavg) $(TZ=America/New_York date +%T)"; bash $S/auto.sh $T/$f.vs 2>&1 | while IFS= read -r l; do echo "$(TZ=America/New_York date +%T) $l"; done; done; done
+source /home/user/k6logs/env; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; J=/home/user/um-deps/jars
+for f in seat_values seat_route; do for i in 1 2 3; do s=$(date +%s%N); java -cp "$J/clojure-1.12.5.jar:$J/spec.alpha-0.5.238.jar:$J/core.specs.alpha-0.4.74.jar:$J/commons-io-2.20.0.jar" clojure.main $T/$f.vs > /dev/null 2>&1; echo "JVM $f run $i rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; done; done

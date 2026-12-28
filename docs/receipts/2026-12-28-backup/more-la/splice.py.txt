@@ -1,0 +1,32 @@
+# splice.py <in> <out>: lk_aicand's body with the doubling table (boot-candidates.patch, by hand)
+import sys
+b=open(sys.argv[1],'rb').read()
+def leb(i):
+    r=s=0
+    while 1:
+        x=b[i]; i+=1; r|=(x&127)<<s; s+=7
+        if x<128: return r,i
+def enc(n):
+    o=b''
+    while 1:
+        x=n&127; n>>=7
+        if n: o+=bytes([x|128])
+        else: return o+bytes([x])
+H=bytes.fromhex
+i=8
+while i<len(b):
+    s0=i; k=b[i]; n,j=leb(i+1)
+    if k==10:
+        c,q=leb(j); st=q
+        for f in range(c):
+            h=q; l,q=leb(q); body=b[q:q+l]
+            if l==209 and body.count(b'\x41\x80\x80\x10')==1 and b'\x28\x02\x3c' in body:
+                a=body.index(H('200a4180801 04f0440'.replace(' ',''))); e=body.index(H('200b200a41016a36023c'))+10
+                assert body[e:e+4]==b'\x0b'*4
+                new=H('200a418080104f200a200a41016b7145710440' '2000200a41057410c30b210c' '200c200b280238200a410474fc0a0000' '200b200c360238' '0b'
+                      '200b280238200a4104746a210c' '200c2001360200' '200c2009360204' '200c2002360208' '200c200736020c' '200b200a41016a36023c')
+                nb=body[:a]+new+body[e+1:]; assert nb[:3]==b'\x01\x05\x7f'; nb=b'\x01\x06\x7f'+nb[3:]
+                pay=b[j:h]+enc(len(nb))+nb+b[q+l:j+n]
+                out=b[:s0]+b'\x0a'+enc(len(pay))+pay+b[j+n:]; print('func',f,'body',l,'->',len(nb),'file delta',len(out)-len(b)); open(sys.argv[2],'wb').write(out); sys.exit()
+            q+=l
+    i=j+n

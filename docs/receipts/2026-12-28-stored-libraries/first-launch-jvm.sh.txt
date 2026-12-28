@@ -1,0 +1,14 @@
+#!/bin/bash
+# first-launch-jvm.sh <label>: the same program on the JVM, same clock, same request every 200 ms, clean environment, no network but loopback
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; L=$1; O=$B/runs/$L; PORT=8171
+[ -z "$NN" ] && { [ -e $O ] && { echo "$O exists"; exit 1; }; exec unshare -n env NN=1 bash $0 "$@"; }
+python3 -I -c 'import socket,fcntl,struct
+s=socket.socket(); fcntl.ioctl(s,0x8914,struct.pack("16sh22x",b"lo",1))'
+mkdir -p $O/um $O/home; (cd /home/user/um && git archive HEAD | tar -x -C $O/um)
+exec > >(tee $O/log) 2>&1
+echo "label $L"; echo "started $(TZ=America/New_York date '+%Y-%m-%d %-I:%M:%S %p ET')"; echo "machine $(nproc) cores, load $(cut -d' ' -f1-3 /proc/loadavg)"
+echo "command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin PORT=$PORT java -cp src:resources:/home/user/um-deps/jars/* clojure.main -m usermanager.main"
+cd $O/um; s=$(date +%s%N)
+env -i HOME=$O/home PATH=/usr/local/bin:/usr/bin:/bin PORT=$PORT java -cp "src:resources:/home/user/um-deps/jars/*" clojure.main -m usermanager.main < /dev/null > $O/jvm.log 2>&1 & P=$!
+c=000; while kill -0 $P 2>/dev/null; do c=$(/usr/bin/curl -s -o $O/first.html -w '%{http_code}' --noproxy '*' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.2; done
+echo "TIME TO FIRST PAGE: $(( ($(date +%s%N)-s)/1000000 )) ms, HTTP $c"; kill $P; wait $P 2>/dev/null

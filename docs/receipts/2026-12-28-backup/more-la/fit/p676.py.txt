@@ -1,0 +1,16 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/la/held/mk3.py'
+s=open(p).read(); assert 'its names by the program link' not in s
+i=s.rindex("open(H+'TC.vs'")
+i=s.rindex('\n',0,i)+1
+add="""# names: the threaded image's records are programs' and its template holds the core
+R('''         (wasm/i32-store L (wasm/i32-load stg :offset 4040) :offset 676)   ;; a pair link (the override gate below)''',
+'''         ;; a pair link (the override gate below) — THE THREADED IMAGE resolves its names by the program link's steps (0:
+         ;; clear): every record of its stream was minted as a program and its template holds the core, where a pair link
+         ;; asks the stream alone. MEASURED before (2026-12-25, a pair link of the served stream's 146 namespaces over the
+         ;; shipped builder): `RUN-TRIP form 97 vs.core/cons-cell`, a bare `cons` bound to the corpus's body
+         (wasm/i32-store L
+           (wasm/select (wasm/i32-load stg :offset 4040) 0
+             (wasm/zero? (wasm/bit-and (wasm/i32-load stg :offset 4176) 1)))
+           :offset 676)''')
+"""
+open(p,'w').write(s[:i]+add+s[i:])

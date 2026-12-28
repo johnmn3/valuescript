@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; cd /home/user/valuescript; 
+timeout 110 flock /home/user/k6logs/heavy.lock bin/vs run /dev/shm/rx/t/ib/${1:-a.vs} 2>&1 | cut -c1-400; echo "rc $?"

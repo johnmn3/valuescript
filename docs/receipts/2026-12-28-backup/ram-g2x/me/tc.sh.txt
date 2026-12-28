@@ -1,0 +1,8 @@
+# tc.sh <program dir> <name>: m.vs on the launch agent's front and image, CORE=<core.wasm>; twice (the second from its records)
+set -u; N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; source /home/user/k6logs/env; W=/dev/shm/g2x/me/c-$2; [ -e $W ] && [ -z "${AGAIN:-}" ] && { echo "$W is there"; exit 2; }
+mkdir -p $W/{u,w,t} && { [ -e $W/p ] || cp -r $1 $W/p; }; export N W FRONT=${FRONT:-$N/front/front7.wasm} IMG=${IMG:-$N/all/img/byform4.wasm} CORE=${CORE:-$N/all/nb/core3.wasm}
+exec unshare -m bash -c '
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/g2x/ce-low:/dev/shm/rc-um/u:/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+export VS_AOT_DIR=$N/w9/${ENG:-T2}/src/engine/aot VS_AOT=$N/w9/${ENG:-T2}/src/engine/aot/out/vs-aot VS_EMBED=${EMB:-$N/w9/${ENG:-T2}/src/engine/aot/out/vs-embed-native} VS_AOT_ENDIVE_JAR=/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar
+export VS_FRONT=$FRONT VS_CLI_SESSION_IMAGE=$IMG VS_RUN_CORE=$CORE PATH=$N/ov/bin:$PATH TMPDIR=$W/t VS_CLJ_ROOTS=${ROOTS-/home/user/um-deps/roots/instaparse-1.4.8:/home/user/um-deps/roots/clojure-1.12.5}; cd $W/p
+for i in ${RUNS:-1 2}; do s=$(date +%s.%N); timeout ${LIM:-200} vs run m.vs > $W/$i.out 2> $W/$i.err; r=$?; echo "run $i: rc $r $(echo "$(date +%s.%N)-$s" | bc | cut -c1-6) s"; tail -c 1500 $W/$i.out; grep -v "^vs-embed-native: record\|^W " $W/$i.err | cat -v | head -c 500; done'

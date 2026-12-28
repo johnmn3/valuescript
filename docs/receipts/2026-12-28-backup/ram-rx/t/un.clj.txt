@@ -1,0 +1,8 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r])
+(load-file "/dev/shm/rx/t/uo.clj") (in-ns 'user)
+(alter-var-root #'r/units-of (fn [f] (fn [& a] (let [[us :as x] (do (.println System/err (str "ARGS " (pr-str (drop 3 a)))) (apply f a))] (doseq [src (:k us) u (#'r/om-get us src []) :let [m @u] :when (and (:name m) (.contains ^String (:name m) "->kebab-case"))] (.println System/err (str "UNIT" (select-keys m [:name :r0 :nr :idxs :s :e :seq :held :req])))) x))))
+(alter-var-root #'r/follows-late? (fn [f] (fn [c l x] (let [v (f c l x)] (when (.contains (str c) "->kebab-case") (.println System/err (str "FOL " c l (:form x) v (:name x)))) v))))
+(alter-var-root #'r/named-twice! (fn [f] (fn [us used] (let [x (f us used)] (doseq [u us :let [m @u] :when (< 21570 (:r0 m) 21700)] (.println System/err (str "TWICE" (select-keys m [:name :r0 :s :e :j :seq])))) x))))
+(System/setProperty "x" "")
+(binding [*command-line-args* ["camel_snake_kebab%core.cljc" "/dev/shm/rx/csk-vs"]] (load-file "/dev/shm/rx/t/wr2.clj"))

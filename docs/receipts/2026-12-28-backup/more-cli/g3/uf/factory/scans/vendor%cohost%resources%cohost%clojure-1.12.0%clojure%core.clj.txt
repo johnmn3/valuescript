@@ -1,0 +1,2365 @@
+factory-v1 cca39a6750289144 bce3e81261ac1dbfdcdeb75a42e847dcc14a6ea3bd817c17aeb6d031d10bdaf2 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 1650
+N
+K ..
+F clojure.lang.PersistentList
+M creator
+K ..
+F clojure.lang.RT
+M cons
+M withMeta
+M meta
+K ..
+F clojure.lang.RT
+M first
+F clojure.lang.ISeq
+K ..
+F clojure.lang.RT
+M next
+F clojure.lang.ISeq
+K ..
+F clojure.lang.RT
+M more
+F clojure.lang.RT
+F clojure.lang.RT
+F clojure.lang.RT
+F clojure.lang.ISeq
+K ..
+F clojure.lang.RT
+M seq
+K instance?
+K instance?
+K ..
+M isInstance
+P clojure.lang.ISeq
+F clojure.lang.ISeq
+P Character
+S Character -
+P String
+S String -
+P clojure.lang.IPersistentMap
+F clojure.lang.IPersistentMap
+P clojure.lang.IPersistentVector
+F clojure.lang.IPersistentVector
+F clojure.lang.RT
+F clojure.lang.RT
+S IllegalArgumentException .
+P clojure.lang.IMeta
+F clojure.lang.IMeta
+K ..
+M x
+K ..
+M withMeta
+F clojure.lang.Util
+F clojure.lang.RT
+F clojure.lang.RT
+P clojure.lang.Symbol
+F clojure.lang.Symbol
+F clojure.lang.Util
+M indexOf
+M getName
+F clojure.lang.Util
+F clojure.lang.Compiler$HostExpr
+F clojure.lang.Compiler$HostExpr
+F clojure.lang.Symbol
+M getName
+P clojure.lang.Symbol
+F clojure.lang.Symbol
+S IllegalArgumentException .
+F clojure.lang.Util
+P clojure.lang.Symbol
+F clojure.lang.Symbol
+F clojure.lang.Symbol
+M concat
+M getName
+K ..
+M setMacro
+Q java.util.Collection
+K ..
+F clojure.lang.RT
+M toArray
+K cast
+K ..
+M cast
+K ..
+F clojure.lang.LazilyPersistentVector
+M create
+P clojure.lang.IObj
+F clojure.lang.IObj
+F clojure.lang.LazilyPersistentVector
+F clojure.lang.LazilyPersistentVector
+K ..
+F clojure.lang.PersistentHashMap
+M create
+F clojure.lang.PersistentHashSet
+F clojure.lang.PersistentTreeMap
+F clojure.lang.PersistentTreeMap
+F clojure.lang.PersistentTreeSet
+F clojure.lang.PersistentTreeSet
+S Boolean -
+Q clojure.lang.Util
+F clojure.lang.Util
+K ..
+M setMacro
+S Boolean -
+F clojure.lang.Util
+S Boolean -
+F clojure.lang.Util
+P Boolean
+S Boolean -
+S Boolean -
+S Boolean -
+S Boolean -
+S String -
+K ..
+M toString
+K ..
+M append
+S StringBuilder -
+P clojure.lang.Symbol
+F clojure.lang.Symbol
+P clojure.lang.Keyword
+F clojure.lang.Keyword
+S IllegalArgumentException .
+F clojure.lang.Symbol
+P String
+S String -
+F clojure.lang.Symbol
+P clojure.lang.Var
+F clojure.lang.Var
+M toSymbol
+P clojure.lang.Keyword
+F clojure.lang.Keyword
+M sym
+S IllegalArgumentException .
+F clojure.lang.Symbol
+K ..
+F clojure.lang.Symbol
+M intern
+K ..
+F clojure.lang.RT
+M nextID
+F clojure.lang.Keyword
+F clojure.lang.Keyword
+F clojure.lang.Keyword
+F clojure.lang.Keyword
+F clojure.lang.Keyword
+F clojure.lang.Keyword
+F clojure.lang.Keyword
+F clojure.lang.Keyword
+K ..
+M applyTo
+K ..
+M applyTo
+K ..
+M applyTo
+K ..
+M applyTo
+K ..
+M applyTo
+Q clojure.lang.LazySeq
+F clojure.lang.ChunkBuffer
+M add
+M chunk
+M chunkedFirst
+M chunkedMore
+M chunkedNext
+F clojure.lang.Numbers
+F clojure.lang.RT
+F clojure.lang.ChunkedCons
+P clojure.lang.IChunkedSeq
+F clojure.lang.IChunkedSeq
+Q clojure.lang.Delay
+P clojure.lang.Delay
+F clojure.lang.Delay
+K ..
+F clojure.lang.Delay
+M force
+K ..
+F clojure.lang.Util
+M identical
+F clojure.lang.Util
+K ..
+F clojure.lang.Util
+M equiv
+F clojure.lang.Util
+F clojure.lang.Util
+F clojure.lang.Util
+K ..
+F clojure.lang.Util
+M equals
+F clojure.lang.Util
+S Boolean -
+K ..
+F clojure.lang.Util
+M compare
+K ..
+F clojure.lang.Util
+M compare
+K ..
+F clojure.lang.Numbers
+M isZero
+K ..
+F clojure.lang.Numbers
+M isZero
+K ..
+F clojure.lang.RT
+M count
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M intCast
+K ..
+F clojure.lang.RT
+M nth
+K ..
+F clojure.lang.RT
+M nth
+K ..
+F clojure.lang.RT
+M nth
+K ..
+F clojure.lang.Numbers
+M lt
+K ..
+F clojure.lang.Numbers
+M lt
+K ..
+F clojure.lang.Numbers
+M incP
+K ..
+F clojure.lang.Numbers
+M incP
+K ..
+F clojure.lang.Numbers
+K ..
+F clojure.lang.Numbers
+M inc
+M reduce
+K ..
+F clojure.lang.Numbers
+M op
+K ..
+F clojure.lang.Numbers
+M op
+K ..
+F clojure.lang.Numbers
+M op
+K ..
+F clojure.lang.Numbers
+M op
+F clojure.lang.Numbers
+F clojure.lang.Numbers
+K cast
+S Number -
+K ..
+F clojure.lang.Numbers
+M addP
+K cast
+S Number -
+K ..
+F clojure.lang.Numbers
+M add
+K cast
+S Number -
+K ..
+F clojure.lang.Numbers
+M multiplyP
+K cast
+S Number -
+K ..
+F clojure.lang.Numbers
+M multiply
+K ..
+F clojure.lang.Numbers
+M divide
+K ..
+F clojure.lang.Numbers
+M minusP
+K ..
+F clojure.lang.Numbers
+M minusP
+K ..
+F clojure.lang.Numbers
+M minus
+K ..
+F clojure.lang.Numbers
+M minus
+K ..
+F clojure.lang.Numbers
+M lte
+K ..
+F clojure.lang.Numbers
+M lte
+K ..
+F clojure.lang.Numbers
+M gt
+K ..
+F clojure.lang.Numbers
+M gt
+K ..
+F clojure.lang.Numbers
+M gte
+K ..
+F clojure.lang.Numbers
+M gte
+K ..
+F clojure.lang.Numbers
+M equiv
+K ..
+F clojure.lang.Numbers
+M equiv
+K ..
+F clojure.lang.Numbers
+M max
+K ..
+F clojure.lang.Numbers
+M min
+F clojure.lang.Numbers
+F clojure.lang.Numbers
+K ..
+F clojure.lang.Numbers
+M decP
+K ..
+F clojure.lang.Numbers
+M decP
+K ..
+F clojure.lang.Numbers
+K ..
+F clojure.lang.Numbers
+M dec
+K ..
+F clojure.lang.Numbers
+M unchecked_int_inc
+K ..
+F clojure.lang.Numbers
+M unchecked_int_inc
+K ..
+F clojure.lang.Numbers
+M unchecked_inc
+K ..
+F clojure.lang.Numbers
+M unchecked_inc
+K ..
+F clojure.lang.Numbers
+M unchecked_int_dec
+K ..
+F clojure.lang.Numbers
+M unchecked_int_dec
+K ..
+F clojure.lang.Numbers
+M unchecked_dec
+K ..
+F clojure.lang.Numbers
+M unchecked_dec
+K ..
+F clojure.lang.Numbers
+M unchecked_int_negate
+K ..
+F clojure.lang.Numbers
+M unchecked_int_negate
+K ..
+F clojure.lang.Numbers
+M unchecked_minus
+K ..
+F clojure.lang.Numbers
+M unchecked_minus
+K ..
+F clojure.lang.Numbers
+M unchecked_int_add
+K ..
+F clojure.lang.Numbers
+M unchecked_int_add
+K ..
+F clojure.lang.Numbers
+M unchecked_add
+K ..
+F clojure.lang.Numbers
+M unchecked_add
+K ..
+F clojure.lang.Numbers
+M unchecked_int_subtract
+K ..
+F clojure.lang.Numbers
+M unchecked_int_subtract
+K ..
+F clojure.lang.Numbers
+M unchecked_minus
+K ..
+F clojure.lang.Numbers
+M unchecked_minus
+K ..
+F clojure.lang.Numbers
+M unchecked_int_multiply
+K ..
+F clojure.lang.Numbers
+M unchecked_int_multiply
+K ..
+F clojure.lang.Numbers
+M unchecked_multiply
+K ..
+F clojure.lang.Numbers
+M unchecked_multiply
+K ..
+F clojure.lang.Numbers
+M unchecked_int_divide
+K ..
+F clojure.lang.Numbers
+M unchecked_int_divide
+K ..
+F clojure.lang.Numbers
+M unchecked_int_remainder
+K ..
+F clojure.lang.Numbers
+M unchecked_int_remainder
+K ..
+F clojure.lang.Numbers
+M isPos
+K ..
+F clojure.lang.Numbers
+M isPos
+K ..
+F clojure.lang.Numbers
+M isNeg
+K ..
+F clojure.lang.Numbers
+M isNeg
+K ..
+F clojure.lang.Numbers
+M quotient
+K ..
+F clojure.lang.Numbers
+M quotient
+K ..
+F clojure.lang.Numbers
+M remainder
+K ..
+F clojure.lang.Numbers
+M remainder
+K ..
+F clojure.lang.Numbers
+M rationalize
+K ..
+F clojure.lang.Numbers
+M not
+K ..
+F clojure.lang.Numbers
+M not
+K ..
+F clojure.lang.Numbers
+M and
+K ..
+F clojure.lang.Numbers
+M or
+K ..
+F clojure.lang.Numbers
+M xor
+K ..
+F clojure.lang.Numbers
+M andNot
+K ..
+F clojure.lang.Numbers
+M clearBit
+K ..
+F clojure.lang.Numbers
+M setBit
+K ..
+F clojure.lang.Numbers
+M flipBit
+K ..
+F clojure.lang.Numbers
+M testBit
+K ..
+F clojure.lang.Numbers
+M shiftLeft
+K ..
+F clojure.lang.Numbers
+M shiftLeft
+K ..
+F clojure.lang.Numbers
+M shiftRight
+K ..
+F clojure.lang.Numbers
+M shiftRight
+K ..
+F clojure.lang.Numbers
+M unsignedShiftRight
+K ..
+F clojure.lang.Numbers
+M unsignedShiftRight
+P Integer
+S Integer -
+P Long
+S Long -
+P clojure.lang.BigInt
+F clojure.lang.BigInt
+P BigInteger
+S BigInteger -
+P Short
+S Short -
+P Byte
+S Byte -
+F clojure.lang.RT
+S IllegalArgumentException .
+P Long
+S Long -
+P Integer
+S Integer -
+P Short
+S Short -
+P Byte
+S Byte -
+P Double
+S Double -
+K ..
+F clojure.lang.RT
+M peek
+K ..
+F clojure.lang.RT
+M pop
+P java.util.Map$Entry
+F java.util.Map$Entry
+K ..
+F clojure.lang.RT
+M contains
+K ..
+F clojure.lang.RT
+M get
+K ..
+F clojure.lang.RT
+M get
+K ..
+F clojure.lang.RT
+M get
+K ..
+F clojure.lang.RT
+M dissoc
+K ..
+M disjoin
+K ..
+F clojure.lang.RT
+M find
+K ..
+F clojure.lang.RT
+M find
+K ..
+F clojure.lang.RT
+M keys
+K ..
+F clojure.lang.RT
+M vals
+K ..
+M getKey
+K ..
+M getValue
+K ..
+M rseq
+S String -
+K ..
+M x
+S String -
+K ..
+M getNamespace
+K ..
+F clojure.lang.RT
+M booleanCast
+F clojure.lang.RT
+K ..
+M form
+K ..
+K ..
+M form
+M more
+S IllegalArgumentException .
+S Exception .
+M hasRoot
+P clojure.lang.MultiFn
+F clojure.lang.MultiFn
+F clojure.lang.MultiFn
+K ..
+Q clojure.lang.MultiFn
+M addMethod
+M reset
+K ..
+M removeMethod
+K ..
+M preferMethod
+M getMethodTable
+M getMethod
+M getPreferTable
+S IllegalArgumentException .
+F clojure.lang.Var
+F clojure.lang.Var
+F clojure.lang.Var
+K ..
+F clojure.lang.Var
+M find
+F clojure.lang.Var
+F clojure.lang.Var
+F clojure.lang.Var
+F clojure.lang.Var
+F clojure.lang.Var
+F clojure.lang.Var
+M resetMeta
+M setValidator
+F clojure.lang.Agent
+M setErrorHandler
+M setErrorMode
+F clojure.lang.Agent
+F clojure.lang.Agent
+M dispatch
+F clojure.lang.Agent
+F clojure.lang.Agent
+F clojure.lang.Agent
+M addWatch
+M removeWatch
+M getError
+M restart
+M setErrorHandler
+M getErrorHandler
+M setErrorMode
+M getErrorMode
+M deref
+K ..
+F clojure.lang.Agent
+M shutdown
+F clojure.lang.Ref
+M setMaxHistory
+M setMinHistory
+M get
+M get
+F java.util.concurrent.TimeUnit
+P clojure.lang.IDeref
+F clojure.lang.IDeref
+M deref
+P clojure.lang.IBlockingDeref
+F clojure.lang.IBlockingDeref
+M deref
+F clojure.lang.Atom
+M swap
+M swap
+M swap
+M swap
+M swapVals
+M swapVals
+M swapVals
+M swapVals
+M compareAndSet
+M reset
+M resetVals
+K ..
+M setValidator
+K ..
+M getValidator
+M alterMeta
+M resetMeta
+K ..
+M commute
+K ..
+M alter
+K ..
+M set
+M getHistoryCount
+M getMinHistory
+M setMinHistory
+M getMaxHistory
+M setMaxHistory
+K ..
+M touch
+K ..
+M deref
+K ..
+F clojure.lang.LockingTransaction
+M runInTransaction
+F clojure.lang.LockingTransaction
+S IllegalStateException -
+F clojure.lang.Volatile
+F clojure.lang.Volatile
+M reset
+Q clojure.lang.Volatile
+M reset
+M deref
+P clojure.lang.Volatile
+F clojure.lang.Volatile
+F clojure.lang.RT
+F clojure.lang.TransformerIterator
+F clojure.lang.RT
+F clojure.lang.RT
+F clojure.lang.TransformerIterator
+F clojure.lang.RT
+S Boolean -
+S Boolean -
+S Boolean -
+F clojure.lang.RT
+M nth
+M nth
+F clojure.lang.Reduced
+F clojure.lang.RT
+F clojure.lang.RT
+P clojure.lang.IDrop
+F clojure.lang.IDrop
+M drop
+S Math ceil
+F clojure.lang.Cycle
+F clojure.lang.Repeat
+F clojure.lang.Repeat
+F clojure.lang.Iterate
+F clojure.lang.LongRange
+F clojure.lang.Range
+F clojure.lang.LongRange
+F clojure.lang.Range
+F clojure.lang.LongRange
+F clojure.lang.Range
+K line-seq
+Q java.io.BufferedReader
+M readLine
+K line-seq
+Q java.util.Comparator
+Q java.util.Comparator
+K ..
+F java.util.Arrays
+M sort
+Q java.util.Comparator
+K ..
+M compare
+P clojure.lang.IDrop
+F clojure.lang.IDrop
+M drop
+S Math ceil
+P clojure.lang.IDrop
+F clojure.lang.IDrop
+M drop
+S Math ceil
+K ..
+F clojure.lang.Compiler
+M eval
+Q clojure.lang.IChunk
+M nth
+S Exception -
+F java.util.concurrent.CountDownLatch
+K ..
+M countDown
+K ..
+M await
+M getQueueCount
+S Exception -
+F java.util.concurrent.CountDownLatch
+K ..
+M countDown
+K ..
+M await
+K ..
+F java.util.concurrent.TimeUnit
+M MILLISECONDS
+M asTransient
+M persistent
+M conj
+M assoc
+M assoc
+M without
+M without
+M pop
+K ..
+M disjoin
+K ..
+M disjoin
+P clojure.lang.IEditableCollection
+F clojure.lang.IEditableCollection
+F clojure.lang.RT
+K type
+F clojure.lang.RT
+K type
+K class
+K ..
+M getClass
+K type
+K class
+S Number -
+K ..
+F clojure.lang.Numbers
+M num
+K ..
+F clojure.lang.Numbers
+M num
+K ..
+F clojure.lang.RT
+M longCast
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M doubleCast
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M charCast
+K ..
+F clojure.lang.RT
+M uncheckedByteCast
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M uncheckedShortCast
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M uncheckedCharCast
+K ..
+F clojure.lang.RT
+M uncheckedCharCast
+K ..
+F clojure.lang.RT
+M uncheckedIntCast
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M uncheckedLongCast
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M uncheckedFloatCast
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M uncheckedDoubleCast
+F clojure.lang.RT
+P Number
+S Number -
+P clojure.lang.Ratio
+F clojure.lang.Ratio
+S BigInteger -
+M numerator
+S BigInteger -
+M denominator
+P BigDecimal
+S BigDecimal -
+P Double
+S Double -
+P Float
+S Float -
+F clojure.lang.BigInt
+P clojure.lang.BigInt
+F clojure.lang.BigInt
+P BigInteger
+S BigInteger -
+F clojure.lang.BigInt
+M toBigInteger
+K ..
+S BigDecimal -
+M valueOf
+M bigIntegerValue
+F clojure.lang.BigInt
+S BigInteger .
+S BigInteger -
+P BigInteger
+S BigInteger -
+P clojure.lang.BigInt
+F clojure.lang.BigInt
+M toBigInteger
+M toBigInteger
+M toBigInteger
+K ..
+S BigDecimal -
+M valueOf
+M bigIntegerValue
+S BigInteger valueOf
+S BigInteger .
+S BigDecimal -
+K ..
+S BigDecimal -
+M valueOf
+S BigDecimal .
+M numerator
+M denominator
+P clojure.lang.BigInt
+F clojure.lang.BigInt
+M toBigDecimal
+P BigInteger
+S BigInteger -
+S BigDecimal .
+S BigDecimal valueOf
+S BigDecimal .
+K class
+K class
+K ..
+M append
+S System getProperty
+K ..
+M append
+K ..
+M flush
+Q java.io.PushbackReader
+K ..
+F clojure.lang.LispReader
+M read
+K ..
+F clojure.lang.LispReader
+M read
+M captureString
+M trim
+M getString
+M getString
+M captureString
+M trim
+M getString
+M getString
+P clojure.lang.LineNumberingPushbackReader
+F clojure.lang.LineNumberingPushbackReader
+M readLine
+M readLine
+F clojure.lang.RT
+F clojure.lang.RT
+K ..
+F clojure.lang.RT
+M subvec
+K with-open
+K with-open
+K ..
+S IllegalArgumentException .
+Q java.util.HashMap
+K ..
+M name
+K ..
+S System -
+M nanoTime
+K ..
+S System -
+M nanoTime
+I java.lang.reflect.Array
+K ..
+F clojure.lang.RT
+M alength
+K ..
+F clojure.lang.RT
+M alength
+K ..
+F clojure.lang.RT
+M aclone
+K ..
+F clojure.lang.RT
+M aclone
+K ..
+F clojure.lang.RT
+M aget
+F clojure.lang.Reflector
+M getComponentType
+K class
+K ..
+S Array -
+M get
+K ..
+F clojure.lang.RT
+M aset
+K ..
+S Array -
+M set
+K ..
+S Array -
+M method
+K type
+K ..
+S Array -
+M newInstance
+K type
+K type
+K ..
+S Integer -
+M TYPE
+K ..
+S Array -
+M newInstance
+K type
+K ..
+S Class -
+M forName
+K ..
+M size
+K ..
+F clojure.lang.Compiler
+M macroexpand1
+K ..
+F clojure.lang.PersistentStructMap
+M createSlotMap
+K ..
+F clojure.lang.PersistentStructMap
+M create
+K ..
+F clojure.lang.PersistentStructMap
+M construct
+K ..
+F clojure.lang.PersistentStructMap
+M getAccessor
+K ..
+F clojure.lang.Compiler
+M load
+F java.io.StringReader
+F clojure.lang.LineNumberingPushbackReader
+P clojure.lang.IPersistentSet
+F clojure.lang.IPersistentSet
+P clojure.lang.IReduceInit
+F clojure.lang.IReduceInit
+M reduce
+F clojure.lang.Namespace
+F clojure.lang.Namespace
+F clojure.lang.Namespace
+F clojure.lang.Namespace
+P clojure.lang.Namespace
+F clojure.lang.Namespace
+S Exception .
+M getName
+M getMappings
+M unmap
+P clojure.lang.Var
+F clojure.lang.Var
+M ns
+M isPublic
+K instance?
+S Class -
+P clojure.lang.Var
+F clojure.lang.Var
+M ns
+S Exception -
+P clojure.lang.Sequential
+F clojure.lang.Sequential
+S Exception -
+F java.lang.IllegalAccessError
+K ..
+M refer
+P clojure.lang.Var
+F clojure.lang.Var
+M ns
+M addAlias
+M getAliases
+M removeAlias
+K ..
+M get
+K ..
+M set
+Q clojure.lang.Var
+K ..
+F clojure.lang.Var
+M pushThreadBindings
+K ..
+F clojure.lang.Var
+M popThreadBindings
+F clojure.lang.Compiler
+K ..
+F clojure.lang.PersistentArrayMap
+M EMPTY
+S IllegalArgumentException .
+F clojure.lang.PersistentArrayMap
+F clojure.lang.PersistentArrayMap
+F clojure.lang.PersistentArrayMap
+S Exception -
+Q clojure.lang.ISeq
+F clojure.lang.PersistentArrayMap
+F clojure.lang.PersistentArrayMap
+P clojure.lang.Named
+F clojure.lang.Named
+S Exception -
+S IllegalArgumentException .
+S IllegalArgumentException .
+S IllegalArgumentException .
+S IllegalArgumentException .
+M nth
+F java.io.StringWriter
+K with-open
+F java.io.StringReader
+F clojure.lang.LineNumberingPushbackReader
+S String -
+S String -
+S String -
+S String -
+I clojure.lang.ExceptionInfo
+I clojure.lang.IExceptionInfo
+M getStackTrace
+M setStackTrace
+S StackTraceElement -
+M getClassName
+S ExceptionInfo .
+S ExceptionInfo .
+P IExceptionInfo
+S IExceptionInfo -
+M getData
+P Throwable
+S Throwable -
+M getMessage
+S Throwable -
+P Throwable
+S Throwable -
+M getCause
+S AssertionError -
+S AssertionError -
+Q java.util.regex.Pattern
+F java.util.regex.Pattern
+P java.util.regex.Pattern
+F java.util.regex.Pattern
+K ..
+F java.util.regex.Pattern
+M compile
+Q java.util.regex.Matcher
+F java.util.regex.Matcher
+K ..
+M matcher
+K ..
+M groupCount
+K ..
+M group
+K ..
+M group
+Q java.util.regex.Matcher
+K ..
+M find
+Q java.util.regex.Matcher
+K ..
+M matches
+Q java.util.regex.Matcher
+K ..
+M find
+K ..
+S Math -
+M random
+Q java.io.Files
+K ..
+M isDirectory
+K ..
+M listFiles
+K ..
+F clojure.lang.Compiler
+M specials
+Q clojure.lang.Var
+P clojure.lang.Var
+F clojure.lang.Var
+K ..
+M substring
+K ..
+M substring
+K ..
+F java.math.RoundingMode
+M second
+F java.math.MathContext
+K ..
+M comparator
+M compare
+K ..
+M entryKey
+K ..
+M seqFrom
+K ..
+M seq
+K ..
+M seqFrom
+K ..
+M seqFrom
+K ..
+M seq
+K ..
+M seqFrom
+F clojure.lang.RT
+K ..
+F clojure.lang.Util
+M hasheq
+F clojure.lang.Murmur3
+F clojure.lang.Murmur3
+F clojure.lang.Murmur3
+P clojure.lang.IPersistentCollection
+F clojure.lang.IPersistentCollection
+M empty
+K ..
+F clojure.lang.Numbers
+M float_array
+K ..
+F clojure.lang.Numbers
+M float_array
+K ..
+F clojure.lang.Numbers
+M float_array
+K ..
+F clojure.lang.Numbers
+M boolean_array
+K ..
+F clojure.lang.Numbers
+M boolean_array
+K ..
+F clojure.lang.Numbers
+M boolean_array
+K ..
+F clojure.lang.Numbers
+M byte_array
+K ..
+F clojure.lang.Numbers
+M byte_array
+K ..
+F clojure.lang.Numbers
+M byte_array
+K ..
+F clojure.lang.Numbers
+M char_array
+K ..
+F clojure.lang.Numbers
+M char_array
+K ..
+F clojure.lang.Numbers
+M char_array
+K ..
+F clojure.lang.Numbers
+M short_array
+K ..
+F clojure.lang.Numbers
+M short_array
+K ..
+F clojure.lang.Numbers
+M short_array
+K ..
+F clojure.lang.Numbers
+M double_array
+K ..
+F clojure.lang.Numbers
+M double_array
+K ..
+F clojure.lang.Numbers
+M double_array
+K ..
+F clojure.lang.RT
+M object_array
+K ..
+F clojure.lang.RT
+M object_array
+K ..
+F clojure.lang.Numbers
+M int_array
+K ..
+F clojure.lang.Numbers
+M int_array
+K ..
+F clojure.lang.Numbers
+M int_array
+K ..
+F clojure.lang.Numbers
+M long_array
+K ..
+F clojure.lang.Numbers
+M long_array
+K ..
+F clojure.lang.Numbers
+M long_array
+K ..
+F clojure.lang.Numbers
+M booleans
+K ..
+F clojure.lang.Numbers
+M bytes
+K ..
+F clojure.lang.Numbers
+M chars
+K ..
+F clojure.lang.Numbers
+M shorts
+K ..
+F clojure.lang.Numbers
+M floats
+K ..
+F clojure.lang.Numbers
+M ints
+K ..
+F clojure.lang.Numbers
+M doubles
+K ..
+F clojure.lang.Numbers
+M longs
+K class
+S Byte TYPE
+I java.util.concurrent.BlockingQueue
+I java.util.concurrent.LinkedBlockingQueue
+P BlockingQueue
+S BlockingQueue -
+S LinkedBlockingQueue .
+S NIL -
+S Object .
+M offer
+P Exception
+S Exception -
+M offer
+S NIL -
+M offer
+M take
+S NIL -
+K class?
+P Class
+S Class -
+K class?
+M isAssignableFrom
+F java.lang.annotation.Annotation
+M getAnnotation
+F java.lang.annotation.Retention
+M value
+F java.lang.annotation.RetentionPolicy
+F clojure.asm.Type
+M visitArray
+M visitEnd
+P java.lang.Enum
+F java.lang.Enum
+M visitEnum
+K class
+K class?
+M visit
+F clojure.asm.Type
+S IllegalArgumentException .
+K class
+M visitAnnotation
+M visitEnd
+M visit
+M visitParameterAnnotation
+M visitAnnotation
+M visitEnd
+M alterRoot
+M isBound
+M getThreadBinding
+K bases
+M getInterfaces
+M getSuperclass
+K supers
+K class
+K bases
+K class
+K bases
+K class?
+K class?
+K ..
+M parent
+K class?
+K supers
+K class?
+K bases
+K class?
+K supers
+K class?
+F java.lang.UnsupportedOperationException
+K class?
+P clojure.lang.Named
+F clojure.lang.Named
+K class?
+P clojure.lang.Named
+F clojure.lang.Named
+P clojure.lang.Named
+F clojure.lang.Named
+S Exception .
+S Exception .
+S Boolean -
+Q java.sql.ResultSet
+K ..
+M getMetaData
+K ..
+M getColumnCount
+M toLowerCase
+K ..
+M getColumnLabel
+S Exception .
+K ..
+M getObject
+K ..
+M next
+Q java.util.Iterator
+F clojure.lang.RT
+Q java.util.Enumeration
+F clojure.lang.EnumerationSeq
+Q java.lang.String
+Q java.util.Formatter
+S String format
+K ..
+F clojure.lang.Var
+M pushThreadBindings
+F clojure.lang.Compiler
+M getClassLoader
+M getClass
+K ..
+F clojure.lang.Var
+M popThreadBindings
+R clojure.core
+M replace
+R clojure.core
+M resetMeta
+F clojure.lang.Namespace
+R clojure.core
+M equals
+R clojure.core
+M hasRoot
+S Exception .
+M getStackTrace
+M getMethodName
+S StackTraceElement -
+M setStackTrace
+F clojure.lang.Compiler$CompilerException
+M deref
+F clojure.lang.Compiler
+M deref
+F clojure.lang.Compiler
+S String -
+K ..
+M replace
+M replace
+M lastIndexOf
+M indexOf
+F clojure.lang.RT
+S IllegalArgumentException .
+M startsWith
+F clojure.lang.RT
+M substring
+S Object .
+P clojure.lang.IPersistentCollection
+F clojure.lang.IPersistentCollection
+P clojure.lang.IPersistentList
+F clojure.lang.IPersistentList
+F clojure.lang.RT
+P clojure.lang.IFn
+F clojure.lang.IFn
+P clojure.lang.Fn
+F clojure.lang.Fn
+P clojure.lang.Associative
+F clojure.lang.Associative
+P clojure.lang.Sequential
+F clojure.lang.Sequential
+P clojure.lang.Sorted
+F clojure.lang.Sorted
+P clojure.lang.Counted
+F clojure.lang.Counted
+P clojure.lang.Reversible
+F clojure.lang.Reversible
+P clojure.lang.Indexed
+F clojure.lang.Indexed
+F clojure.lang.Var
+M setMeta
+F clojure.lang.Var
+M setMeta
+S IllegalArgumentException .
+Q clojure.lang.Namespace
+Q java.io.Reader
+Q java.io.Writer
+Q java.io.Writer
+P java.util.concurrent.Future
+F java.util.concurrent.Future
+M isDone
+F clojure.lang.Util
+F clojure.lang.Util
+S Object -
+S IllegalArgumentException .
+S IllegalArgumentException .
+S Integer MIN_VALUE
+S Integer MAX_VALUE
+Q java.util.stream.BaseStream
+R clojure.core.protocols
+M iterator
+R clojure.core.protocols
+M iterator
+Q java.util.stream.BaseStream
+M iterator
+Q java.util.stream.BaseStream
+P clojure.lang.IEditableCollection
+F clojure.lang.IEditableCollection
+P clojure.lang.IEditableCollection
+F clojure.lang.IEditableCollection
+S Class forName
+Q java.sql.Timestamp
+S Inst -
+M getTime
+S Inst -
+M toEpochMilli
+Q java.util.UUID
+P java.util.UUID
+F java.util.UUID
+Q java.util.UUID
+F java.util.UUID
+P clojure.lang.IReduce
+F clojure.lang.IReduce
+M reduce
+R clojure.core.protocols
+P clojure.lang.IReduceInit
+F clojure.lang.IReduceInit
+M reduce
+R clojure.core.protocols
+M getKey
+M getValue
+M kvreduce
+R clojure.core.protocols
+P clojure.lang.IReduceInit
+F clojure.lang.IReduceInit
+M reduce
+R clojure.core.protocols
+P clojure.lang.IEditableCollection
+F clojure.lang.IEditableCollection
+P clojure.lang.IEditableCollection
+F clojure.lang.IEditableCollection
+O :encoding
+S String -
+F java.io.StringWriter
+K with-open
+M toString
+K with-open
+M write
+M submit
+F clojure.lang.Agent
+F clojure.lang.IDeref
+B deref
+F clojure.lang.IBlockingDeref
+B deref
+F clojure.lang.IPending
+B isRealized
+M isDone
+F java.util.concurrent.Future
+B get
+M get
+B get
+M get
+B isCancelled
+M isCancelled
+B isDone
+M isDone
+B cancel
+M cancel
+M cancel
+M isCancelled
+K ..
+S Runtime -
+M getRuntime
+M availableProcessors
+K with-open
+M getResourceAsStream
+F clojure.lang.RT
+F java.util.Properties
+M load
+M getProperty
+S Integer valueOf
+S Integer valueOf
+S Integer valueOf
+M contains
+F clojure.lang.RT
+F java.util.concurrent.CountDownLatch
+F clojure.lang.IDeref
+B deref
+M await
+F clojure.lang.IBlockingDeref
+B deref
+M await
+F java.util.concurrent.TimeUnit
+F clojure.lang.IPending
+B isRealized
+M getCount
+F clojure.lang.IFn
+B invoke
+M getCount
+M countDown
+F java.util.ArrayList
+M isEmpty
+M toArray
+M clear
+M add
+M toArray
+M clear
+M add
+F java.util.ArrayList
+M isEmpty
+M toArray
+M clear
+M add
+M size
+M toArray
+M clear
+F java.util.ArrayList
+F java.util.Collections
+F clojure.lang.RT
+M toArray
+M nth
+M nth
+M nth
+S IllegalArgumentException .
+S IllegalArgumentException .
+S IllegalArgumentException .
+M bindRoot
+M getRawRoot
+M isRealized
+D Eduction
+G xform
+G coll
+S Iterable -
+B iterator
+F clojure.lang.TransformerIterator
+F clojure.lang.RT
+F clojure.lang.IReduceInit
+B reduce
+F clojure.lang.Sequential
+S Eduction .
+S Eduction -
+F clojure.lang.Seqable
+B seq
+F clojure.lang.IReduceInit
+B reduce
+P clojure.lang.TaggedLiteral
+F clojure.lang.TaggedLiteral
+F clojure.lang.TaggedLiteral
+P clojure.lang.ReaderConditional
+F clojure.lang.ReaderConditional
+F clojure.lang.ReaderConditional
+Q java.sql.Timestamp
+K ..
+S Thread -
+M currentThread
+M getContextClassLoader
+M getResources
+M getResources
+K with-open
+F clojure.lang.LineNumberingPushbackReader
+F java.io.InputStreamReader
+M openStream
+M getFile
+M endsWith
+M getPath
+M printStackTrace
+Q java.net.URI
+P java.net.URI
+F java.net.URI
+F java.util.concurrent.ArrayBlockingQueue
+S Thread .
+M take
+M setDaemon
+M start
+M offer
+P clojure.lang.IEditableCollection
+F clojure.lang.IEditableCollection
+K class
+S Long valueOf
+S IllegalArgumentException .
+Q java.lang.String
+S Double valueOf
+S IllegalArgumentException .
+Q java.util.UUID
+F java.util.UUID
+S IllegalArgumentException .
+S Double isNaN
+S Double isNaN
+S Double isInfinite
+S Double isInfinite
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+^{:doc
+= quoted-v1 37
+strs
+genclass
+G__
+keys
+gvec
+iter__
+has
+value
+doInvoke
+b__
+SNAPSHOT
+target
+cljc
+false
+s__
+p__
+vec__
+chunk_
+version
+expr__
+pred__
+i__
+core_print
+i_
+true
+uuid
+nil
+core_proxy
+__inliner
+core_deftype
+first__
+seq__
+syms
+seq_
+instant
+count_
+map__
+= regcls-v1 0
+= regs-v1 1
+not the inner-most loop
+= req-v1-clj 4
+1
+cohost.core
+cohost.core
+clojure.java.io
+= surf-v1 659
+464 549 548
+-
+unchecked-divide-int
+create-ns
+with-local-vars
+dedupe
+not-empty
+ns-interns
+longs
+volatile?
+bound?
+println-str
+nnext
+map-entry?
+int-array
+*3
+remove
+split-at
+reduce-kv
+conj
+bit-set
+locking
+areduce
+unchecked-float
+all-ns
+chunk-buffer
+cat
+meta
+number?
+unchecked-dec-int
+hash-map
+ifn?
+if-not
+distinct
+*pending-paths*
+amap
+doall
+unsigned-bit-shift-right
+swap-vals!
+peek
+gensym
+to-array
+chunked-seq?
+re-find
+set-error-handler!
+set-validator!
+tap-loop
+not
+restart-agent
+shuffle
+update
+symbol?
+sorted?
+with-in-str
+counted?
+partition
+bigdec
+second
+flatten
+*repl*
+maybe-destructured
+vector?
+sorted-map-by
+char?
+bytes?
+is-annotation?
+realized?
+compare-and-set!
+pvalues
+push-thread-bindings
+byte-array
+print-method
+vals
+aclone
+pr-on
+name
+rational?
+nil?
+unchecked-inc
+macroexpand-1
+and
+*data-readers*
+merge-hash-collisions
+assert
+shorts
+empty?
+repeatedly
+associative?
+load-libs
+float?
+deref-future
+qualified-keyword?
+var-set
+future-cancelled?
+group-by
+*loading-verbosely*
+partitionv
+prefer-method
+unchecked-multiply-int
+reduce1
+the-ns
+seqable?
+take
+ensure-reduced
+defmacro
+instance?
+assoc-in
+maybe-min-hash
+<
+remove-all-methods
+ref-max-history
+var-get
+unquote-splicing
+ref-min-history
+juxt
+halt-when
+pop!
+root-resource
+=
+error-handler
+/
+into
+Eduction
+create-struct
+not-any?
+alength
+print-str
+resultset-seq
+int?
+lazy-cat
+ex-data
+descriptor
+accessor
+future
+class
+bit-flip
+format
+>1?
+unchecked-long
+vector
+update-in
+list?
+bit-and
+transient
+bound-fn*
+add-annotation
+remove-method
+resolve
+add-watch
+when-class
+get-thread-bindings
+with-meta
+reductions
+struct-map
+reduce
+check-cyclic-dependency
+take-last
+key
+chunk-cons
+last
+keys
+macroexpand
+max-switch-table-size
+parse-double
+bit-or
+update-keys
+memfn
+keyword?
+false?
+rationalize
+unchecked-subtract-int
+keep-indexed
+-'
+re-matcher
+reversible?
+spread
+letfn
+bit-xor
+add-classpath
+import
+every?
+disj
+..
+integer?
+alter
+any?
+defn
+parse-uuid
+case-map
+refer-clojure
+pos-int?
+remove-watch
+nthnext
+*loaded-libs*
+tapset
+load-all
+empty
+with-out-str
+serialized-require
+unchecked-dec
+qualified-symbol?
+replace
+hash
+nat-int?
+dec
+rest
+get-validator
+*2
+with-bindings*
+refer
+mapv
+defonce
+loop
+stream-seq!
+with-redefs
+isa?
+send
+pr-str
+force
+prep-hashes
+float
+merge
+pr
+unchecked-inc-int
+remove-ns
+unreduced
+throw-if
+printf
+set
+unchecked-multiply
+neg?
+stream-transduce!
+>=
+reset-vals!
+with-open
+defmethod
+find-ns
+gen-class
+==
+some->>
+filter-key
+declare
+pos?
+update-vals
+inc'
+merge-with
+fn
+ns-imports
+persistent!
+compile
+when-first
+unchecked-subtract
+time
+xml-seq
++
+ratio?
+some->
+supers
+simple-symbol?
+sigs
+assert-valid-fdecl
+nth
+reverse
+cond->>
+pcalls
+ns
+print-dup
+load
+mix-collection-hash
+ancestors
+type
+ref-history-count
+intern
+agent-error
+ns-publics
+rsubseq
+promise
+simple-ident?
+hash-unordered-coll
+frequencies
+when-let
+set-agent-send-executor!
+thread-bound?
+partitionv-all
+or
+chars
+tapq
+loaded-libs
+keyword
+max-key
+seque
+range
+delay
+>0?
+slurp
+set-agent-send-off-executor!
+condp
+io!
+identical?
+unchecked-short
+print-initialized
+long-array
+chunk-append
+reduced?
+def-aset
+every-pred
+derive
+denominator
+*'
+normalize-slurp-opts
+cast
+root-directory
+odd?
+add-tap
+ex-cause
+class?
+binding-conveyor-fn
+char
+sorted-set-by
+tagged-literal
+short-array
+NaN?
+cons
+chunk-next
+defmulti
+<=
+nfirst
+aset
+booleans
+tree-seq
+binding
+array
++'
+load-string
+requiring-resolve
+tap>
+with-precision
+hash-ordered-coll
+with-loading-context
+prn
+conj!
+count
+shutdown-agents
+spit
+find
+clojure-version
+string?
+assoc!
+subvec
+re-groups
+partial
+rand-nth
+rem
+if-some
+agent-errors
+double?
+int
+split-with
+interleave
+for
+splitv-at
+pop-thread-bindings
+underive
+subs
+unchecked-int
+dorun
+set-error-mode!
+read
+dissoc!
+data-reader-urls
+defn-
+re-matches
+long
+prependss
+print
+sort-by
+infinite?
+memoize
+assoc
+clear-agent-errors
+min
+load-one
+max-mask-bits
+process-annotation
+flush
+identity
+boolean
+await1
+ns-refers
+partition-all
+indexed?
+alias
+rseq
+bases
+biginteger
+atom
+default-data-readers
+data-reader-var
+*1
+parse-long
+str
+unchecked-add
+send-via
+to-array-2d
+read-line
+deref
+disj!
+eduction
+bit-test
+add-doc-and-meta
+load-reader
+parsing-err
+remove-tap
+byte
+rand-int
+let
+read-string
+volatile!
+mod
+subseq
+interpose
+->>
+min-key
+reader-conditional?
+qualified-ident?
+bit-and-not
+replicate
+drop-while
+dotimes
+map
+get
+make-array
+cond->
+completing
+bounded-count
+drop-last
+boolean-array
+case
+ns-name
+fnext
+find-var
+get-method
+with-redefs-fn
+reduced
+check-valid-options
+struct
+parents
+->
+alter-var-root
+deliver
+sorted-map
+some?
+load-data-readers
+read+string
+send-off
+definline
+aget
+uri?
+comp
+await-for
+hash-set
+*e
+reset!
+ns-aliases
+iterator-seq
+take-nth
+double-array
+*
+butlast
+vreset!
+even?
+seq?
+boolean?
+complement
+re-seq
+compare
+seq-to-map-for-destructuring
+sort
+doto
+filter
+neg-int?
+concat
+commute
+get-in
+future-done?
+prefers
+repeat
+zipmap
+float-array
+next
+trampoline
+make-hierarchy
+contains?
+sync
+bit-shift-left
+shift-mask
+object-array
+dosync
+apply
+chunk-first
+first
+ns-map
+bit-shift-right
+random-sample
+true?
+ident?
+delay?
+some-fn
+swap!
+libspec?
+into1
+when
+ex-message
+partition-by
+map-indexed
+drop
+abs
+alter-meta!
+take-while
+mapcat
+mk-bound-fn
+setup-reference
+unchecked-negate-int
+ref-set
+unchecked-byte
+array-map
+is-runtime-annotation?
+ints
+future-call
+symbol
+coll?
+special-symbol?
+fits-table?
+prn-str
+unchecked-char
+vary-meta
+dec'
+chunk-rest
+future-cancel
+future?
+println
+bytes
+as->
+zero?
+num
+lazy-seq
+doubles
+global-hierarchy
+dissoc
+release-pending-sends
+run!
+reset-meta!
+select-keys
+while
+system-newline
+short
+distinct?
+vswap!
+methods
+ns-unmap
+preserving-reduced
+if-let
+seq
+destructure
+prep-ints
+keep
+some
+simple-keyword?
+elide-top-frames
+transduce
+eval
+ensure
+vec
+constantly
+load-data-reader-file
+list*
+*default-data-reader-fn*
+bigint
+bit-not
+map?
+cond
+error-mode
+inst?
+unchecked-negate
+set?
+ns-resolve
+ref
+random-uuid
+numerator
+assert-args
+test
+load-lib
+stream-into!
+max
+>
+unchecked-add-int
+find-keyword
+iteration
+filterv
+ns-unalias
+not-every?
+unchecked-remainder-int
+uuid?
+doseq
+stream-reduce!
+re-pattern
+floats
+iterate
+chunk
+comment
+pmap
+quot
+inst-ms
+add-annotations
+file-seq
+when-not
+into-array
+namespace
+bound-fn
+nthrest
+rand
+val
+ex-info
+ffirst
+list
+nary-inline
+agent
+char-array
+when-some
+unquote
+enumeration-seq
+use
+pop
+cycle
+newline
+defstruct
+await
+double
+tagged-literal?
+sorted-set
+fnil
+reader-conditional
+fn?
+descendants
+inc
+line-seq
+require
+sequence
+Inst
+with-bindings
+comparator
+var?
+-
+sequential?
+bit-clear
+unchecked-double
+not=
+decimal?
+parse-boolean
+= end 0

@@ -1,0 +1,5 @@
+label opt3-jvm-2
+started 2026-12-28 11:02:19 AM ET
+machine 4 cores, load 0.76 2.84 2.62
+command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin PORT=8171 java -cp src:resources:/home/user/um-deps/jars/* clojure.main -m usermanager.main
+TIME TO FIRST PAGE: 4740 ms, HTTP 200

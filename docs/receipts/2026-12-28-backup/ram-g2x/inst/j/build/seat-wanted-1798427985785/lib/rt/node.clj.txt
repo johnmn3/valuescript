@@ -1,0 +1,7 @@
+(ns rt.node (:gen-class))
+(defprotocol INode (render [this m]))
+(deftype TextNode [text] INode (render [_ m] text))
+(deftype ^{:doc "d"} ^:private Marked [a])
+(defrecord RecNode [a])
+(definterface Sized (size []))
+(def-node MacroNode [a])

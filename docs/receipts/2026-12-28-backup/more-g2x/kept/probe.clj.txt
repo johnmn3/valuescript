@@ -1,0 +1,6 @@
+(shim/load-vs (str DIR "records.vs"))
+(let [f "(defn f ([] :none) ([a & r] [a r]))" g "(defn g [] 2)" va (str (char 1) "va")
+      sp (fn [t] (str "sha256:" (vs.toolchain.session/sha t)))
+      have {"n/f" ["n.clj" (sp f) nil nil] (str va "n/f") [nil nil nil nil] "n/g" ["n.clj" (sp g) nil nil] "o/h" ["o.clj" (sp f) nil nil] (str va "o/h") [nil nil nil nil]}
+      k (fn [zs] (sort (map #(clojure.string/replace % (str (char 1)) "^A") (#'vs.toolchain.records/kept-records "n.clj" [] have [[0 (count f)] [40 53]] [f g] zs))))]
+  (println DIR "\n g compiled:" (k [[0 1 40 53 0]]) "\n f compiled:" (k [[0 1 0 (count f) 0]])))

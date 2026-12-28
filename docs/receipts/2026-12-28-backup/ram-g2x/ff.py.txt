@@ -1,0 +1,38 @@
+import sys
+b=open('/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm','rb').read()
+def u(p):
+    r=s=0
+    while 1:
+        c=b[p];p+=1;r|=(c&127)<<s;s+=7
+        if c<128:return r,p
+def sl(n):
+    o=b''
+    while 1:
+        c=n&127;n>>=7
+        if (n==0 and not c&64) or (n==-1 and c&64): return o+bytes([c])
+        o+=bytes([c|128])
+p=8;imp=0
+while p<len(b):
+    i=b[p];n,q=u(p+1)
+    if i==2:
+        c,z=u(q)
+        for _ in range(c):
+            for _ in 'ab': l,z=u(z);z+=l
+            k=b[z];z+=1
+            if k==0: imp+=1;_,z=u(z)
+            elif k==1: z+=1;f=b[z];z+=1;_,z=u(z); z=u(z)[1] if f&1 else z
+            elif k==2: f=b[z];z+=1;_,z=u(z); z=u(z)[1] if f&1 else z
+            elif k==3: z+=2
+            elif k==4: z+=1;_,z=u(z)
+    if i==10:
+        c,z=u(q);F=[]
+        for k in range(c):
+            l,z=u(z);F.append((z,l));z+=l
+    p=q+n
+print('imports',imp,'funcs',len(F))
+w=[b'\x42'+sl(521510350945),b'\x41'+sl(1314276675),b'\x41'+sl(1313030476)]
+w2=[b'\x41'+sl(x-(1<<32) if x>>31 else x) for x in(1313952800,1313622356,1314280006,1313755936,1048576)]
+for k,(z,l) in enumerate(F):
+    s=b[z:z+l]
+    if all(x in s for x in w): print('sv_callv?',k+imp,l,s[:90].hex())
+    if all(x in s for x in w2) and l<200: print('pw_ok?',k+imp,l,s.hex())

@@ -1,0 +1,39 @@
+p="src/vs/toolchain/records.vs"; s=open(p,encoding="utf-8").read()
+def one(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
+one('''   its rows), a symbol's less its mark"
+  [f rows rids]
+''','''   its rows; base: the session's number of f's first record, a part's), a symbol's less its mark"
+  [f rows rids base]
+''')
+i=s.index("(defn names-made"); j=s.index("(defn",i+5); t=s[i:j]
+assert t.count("[{} 0] (filter")==1 and t.count("(nth recs i)")==1
+t=t.replace("[{} 0] (filter","[{} base] (filter").replace("(get ranges rid [0 0])","(get ranges rid [base base])").replace("(nth recs i)","(nth recs (- i base))")
+s=s[:i]+t+s[j:]
+one('''(defn part-made "the names a part's records name that they do not make (names-made's question)" [w rid t reqs]
+  (names-made (join-path (:sdir @w) (cat* "p" (str rid) ".rec")) (let [[rows] (part-of w rid t)] rows) reqs))
+''','''(defn part-names "the names the code a part's requests reqs made names (names-made)" [w rid t reqs]
+  (names-made (join-path (:sdir @w) (cat* "p" (str rid) ".rec")) (text-lines t) reqs (part-from t rid)))
+''')
+one('''(defn- part-of
+  "the part request rid handed out, its rows t: [rows prec first-record]"
+  [w rid t]
+  (let [rows (parse-rows t) f (join-path (:sdir @w) (cat* "p" (str rid) ".rec"))
+        d (first (filter (fn [f] (and (= (first f) "D") (= (nth f 1) (str rid)))) rows))
+        lo (if d (to-int (nth d 2)) (die 1 (cat* "records: no part " (str rid))))]
+    [(from-record rows lo) (parse-prec (or (read-bytes f) (die 1 (cat* "records: no " f)))) lo]))
+''','''(defn- part-from "the session's number of the first record of the part rid, whose rows t end in its D row" [t rid]
+  (let [i (find-bytes (cat* "\\n" t) (cat* "\\nD " (str rid) " ") 0)]
+    (when (< i 0) (die 1 (cat* "records: no part " (str rid))))
+    (to-int (nth (fields (subs t i (line-end t i (count t)))) 2))))
+
+(defn- part-of "the part request rid handed out, its rows t: [rows prec first-record]" [w rid t]
+  (let [f (join-path (:sdir @w) (cat* "p" (str rid) ".rec")) lo (part-from t rid)]
+    [(from-record (parse-rows t) lo) (parse-prec (or (read-bytes f) (die 1 (cat* "records: no " f)))) lo]))
+''')
+one("(let [names (vec (get (:made r) source)) mine (set names)","(let [names (vec (distinct (mapcat second (:made r)))) mine (set names)")
+open(p,"w",encoding="utf-8").write(s)
+p="src/vs/main/run.vs"; s=open(p,encoding="utf-8").read()
+one('(.slice m 0 (.indexOf m "=")))) mapping))','(.slice m 0 (.indexOf m "=")))) mapping) 0)')
+open(p,"w",encoding="utf-8").write(s)

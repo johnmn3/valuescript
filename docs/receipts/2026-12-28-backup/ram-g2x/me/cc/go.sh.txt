@@ -1,0 +1,25 @@
+# the C of the library and program modules, then ten of its files with both compilers, one after the other
+W=/dev/shm/g2x/me/cc; A=/tmp/claude-0/s/034846819771/scratchpad/la/s3/w9/T2/src/engine/aot; TC=/root/.cache/vs/aot/.toolchain
+source /home/user/k6logs/env; unset CC VS_HOST_CC VS_AOT_OPT; cd $W
+python3 -I - <<'P'
+import hashlib
+s=set(); o=[]
+for p in open("/dev/shm/g2x/me/cc/list").read().split("\n"):
+    if p:
+        h=hashlib.sha256(open(p,"rb").read()).digest()
+        if h not in s: s.add(h); o.append(p)
+open("/dev/shm/g2x/me/cc/list.u","w").write("\n".join(o)+"\n"); print(len(o),"different modules")
+P
+mkdir -p c; cp $A/vsmod.h c/ || exit 5
+for E in $(ls -td $TC/emit-c-*); do rm -f c/*.c; TIMEFORMAT="emit %R s wall, %U s user"; time timeout 60 java -Xss64m -Xmx2000m -XX:+UseParallelGC -XX:+ExitOnOutOfMemoryError -cp $E:$TC/lib/wasm-1.2.0.jar spike.modc.ModC --records list.u c > emit.log 2>&1; [ $(ls c/*.c 2>/dev/null | wc -l) -gt 0 ] && { echo "emitter $(basename $E)"; break; }; tail -2 emit.log | cut -c1-200; done
+du -sm c; ls -S c/*.c | wc -l; ls -lS c/*.c | awk '{print $5,$9}' > sizes; awk '{s+=$1} END {print s, "bytes of C in", NR, "files"}' sizes
+python3 -I - <<'P'
+r=[l.split() for l in open("/dev/shm/g2x/me/cc/sizes")][::-1]; n=len(r)
+r=[x for x in r if "/vs-" not in x[1]]
+k=min(10,len(r)); open("/dev/shm/g2x/me/cc/ten","w").write("\n".join(sorted({r[round(i*(len(r)-1)/(k-1))][1] for i in range(k)}))+"\n")
+P
+F="-fPIC -ffunction-sections -fdata-sections -fvisibility=hidden -DVS_GUARD -w -c -Ic"; end=$((SECONDS+90))
+for f in $(ls -Sr $(cat ten)); do [ $SECONDS -gt $end ] && { echo "time over"; break; }
+ O=-O2; b=$(basename $f); case $b in *.big[0-9]*.c) O=-O0;; *.*.c) ;; *) O=-O0;; esac
+ for w in host pack host pack; do [ $w = host ] && C=cc || C=$A/out/cc-wasm-boot; TIMEFORMAT="$b $(stat -c %s $f) $O $w %R %U %S"; time timeout 60 $C $O $F $f -o o.$w || echo "FAILED $w"; done; done 2>&1
+uptime

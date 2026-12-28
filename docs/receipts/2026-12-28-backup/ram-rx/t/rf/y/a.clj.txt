@@ -1,0 +1,1 @@
+(ns y.a) (defn f [] :af) (defn g [] :ag) (defn h [] :ah)

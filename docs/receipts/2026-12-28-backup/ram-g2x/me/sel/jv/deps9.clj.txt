@@ -1,0 +1,7 @@
+(let [w "/dev/shm/g2x/whole/me/full/whole/" o "/dev/shm/g2x/whole9/742ab6d872b8e73709b1f5d9/"
+      s (r/read-bytes (str o "eve.vsrb")) old (r/read-bytes (str w "eve.vsrb.deps")) new (r/bundle-deps s)]
+  (at "deps made" (count new) "old" (count old))
+  (r/write-bytes! (str o "eve.vsrb.deps") new)
+  (let [a (str/split old #"\n" -1) b (str/split new #"\n" -1) d (keep (fn [[x y]] (when (not= x y) [x y])) (map vector a b))]
+    (println "lines" (count a) (count b) "differ" (count d) "read back" (= new (r/read-bytes (str o "eve.vsrb.deps"))))
+    (doseq [k [\N \R \D \L \C]] (println k (count (filter #(= k (first %)) a)) (count (filter #(= k (first %)) b)) "same" (= (filter #(= k (first %)) a) (filter #(= k (first %)) b))))))

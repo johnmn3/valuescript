@@ -1,0 +1,6 @@
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; C=/root/.cache/ejt-track-b; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; K=$C/seat-classes-d2f940b54121b8ce; L=$S/calls/roots/lang3; M=$S/meas; KEPT=/root/.cache/vs/seat/98da5b1fdc0fe86e; R=/home/user/valuescript/src/engine/sister-c
+TV=$(grep -E '^jar (tcp|jzlib) ' $R/../endive-jit-teavm/test/fixtures/pins.txt | while read a b sha ref; do [ -f $C/dl/$sha ] && echo -n "$C/dl/$sha:" || echo -n "/root/.m2/repository/$ref:"; done)
+CL=$C/wasi-sdk-b7d4d944c88503e4/wasi-sdk-27.0-x86_64-linux/bin/clang; CF="--target=wasm32-wasip1 -w -iquote . -D_WASI_EMULATED_MMAN -D_WASI_EMULATED_SIGNAL -D_WASI_EMULATED_PROCESS_CLOCKS -mllvm -wasm-enable-sjlj -mllvm -wasm-use-legacy-eh=false"
+LF="-lwasi-emulated-mman -lwasi-emulated-signal -lwasi-emulated-process-clocks -lsetjmp -Wl,--stack-first -Wl,-z,stack-size=8388608 -Wl,--max-memory=1073741824"
+TIMEFORMAT='%R s wall %U user %S sys'
+t(){ local n="$1"; shift; { time "$@" > $M/last.out 2>&1; } 2> $M/last.t; local r=$?; echo "$n: $(cat $M/last.t)"; }

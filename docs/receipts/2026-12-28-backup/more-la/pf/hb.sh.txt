@@ -1,0 +1,4 @@
+# hb.sh: the small programs built on both cores (…d: the default core), then the profiled ones run once each under the sampler (1,000 samples a second)
+A=${LX:-/tmp/claude-0/s/034846819771/scratchpad/la}; T0=$SECONDS; for p in histvd histpd histv histp fibp; do [ $((SECONDS-T0)) -gt 200 ] && { echo "no time for $p"; continue; }; case $p in *d) q=;; *) q=1;; esac; PLAIN=$q timeout 95 bash $A/nat/cpu.sh $p 2>&1 | grep "rc\|^[0-9.]* [XE]" | sed "s/^/$p: /"; done
+source /home/user/k6logs/env; cd $A; export VS_MESH_STATS=1 VS_MESH_CWASM_DIR=$A/pc/snap DELTA_SLOTS=32768
+for p in histpd histp fibp; do [ -s pc/w-$p/so ] || continue; DELTA_OBJ=$(tail -1 pc/w-$p/so) LD_PRELOAD=$A/pf/p.so timeout 40 nat/emb/vs-embed-native mesh pc/core.wasm --workers 1 --delta pc/w-$p/p.wasm < /dev/null > pf/$p.out 2> pf/$p.err; echo "RUN $p rc $? $(tail -1 pf/$p.out)"; o=$(ls -t pf/out.* 2>/dev/null | head -1); [ -n "$o" ] && mv $o pf/$p.prof || echo "no profile of $p"; done; echo HB-DONE

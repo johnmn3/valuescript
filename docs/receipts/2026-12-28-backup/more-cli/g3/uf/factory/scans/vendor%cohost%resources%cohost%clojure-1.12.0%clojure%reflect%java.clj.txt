@@ -1,0 +1,131 @@
+factory-v1 cca39a6750289144 f1d510ee5cd8d4de5cc299089a196c4996c0eda70bf7e8aabbe3e9675e250414 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 87
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+I clojure.asm.ClassReader
+I clojure.asm.ClassVisitor
+I clojure.asm.Type
+I clojure.asm.Opcodes
+I java.lang.reflect.Modifier
+I java.io.InputStream
+S Type getType
+M getClassName
+K class?
+S Type getType
+S Type getObjectType
+D Constructor
+G name
+G declaring-class
+G parameter-types
+G exception-types
+G flags
+S Constructor .
+M getName
+M getDeclaringClass
+M getParameterTypes
+M getExceptionTypes
+M getModifiers
+M getDeclaredConstructors
+D Method
+G name
+G return-type
+G declaring-class
+G parameter-types
+G exception-types
+G flags
+S Method .
+M getName
+M getReturnType
+M getDeclaringClass
+M getParameterTypes
+M getExceptionTypes
+M getModifiers
+M getDeclaredMethods
+D Field
+G name
+G type
+G declaring-class
+G flags
+S Field .
+M getName
+M getType
+M getDeclaringClass
+M getModifiers
+M getDeclaredFields
+K class?
+F clojure.lang.RT
+D JavaReflector
+G classloader
+S Reflector -
+B do-reflect
+K bases
+M getModifiers
+S JavaReflector .
+M getContextClassLoader
+S Thread currentThread
+S Type getArgumentTypes
+S Type getReturnType
+S ClassResolver -
+M getResourceAsStream
+D AsmReflector
+G class-resolver
+S Reflector -
+B do-reflect
+K with-open
+S ClassReader .
+M accept
+S ClassVisitor -
+S Opcodes ASM4
+K bases
+K bases
+S Field .
+S Constructor .
+S Method .
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 6
+1
+cohost.core
+cohost.core
+clojure.datafy
+clojure.set
+clojure.string
+= surf-v1 24
+-
+-
+declared-constructors
+typeref->class
+field->map
+Method
+parse-flags
+method->map
+parse-method-descriptor
+typesym
+internal-name->class-symbol
+ClassResolver
+constructor->map
+AsmReflector
+flag-descriptors
+JavaReflector
+declared-fields
+field-descriptor->class-symbol
+default-reflector
+resource-name
+Field
+declared-methods
+Constructor
+access-flag
+= end 0

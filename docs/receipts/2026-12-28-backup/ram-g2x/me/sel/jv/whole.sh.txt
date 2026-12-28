@@ -1,0 +1,1 @@
+echo "== whole"; LIM=118 bash /dev/shm/g2x/me/sel/jv/big.sh | grep -av Reflection | cut -c1-300 | tail -40

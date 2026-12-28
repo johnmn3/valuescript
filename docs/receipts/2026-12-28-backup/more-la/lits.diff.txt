@@ -1,0 +1,27 @@
+1a2,27
+> 7 0 false nul
+> 0 true ""
+> zq7 é ∑ 😀 10
+> 4 4 4 4 1 false false
+> 4096 q00324 5000 q003956581 70000 q055495081
+> :zq7-kw :zq7.ns/kw :lits.zq7/zq7-auto true true true kw zq7.ns
+> zq7-sym zq7.ns/sym true true {:zq7m true}
+> Q ☃ \newline \☃ true 9731
+> 7305187 -7305187 75265088 1073741824 4294967296 9007199254740993 -9223372036854775808 java.lang.Long true
+> 73.05187 -0.0 1.5E300 java.lang.Double ##Inf ##NaN
+> 730518773051877305187N 73.05187M 7305/187 clojure.lang.BigInt clojure.lang.Ratio
+> true false nil
+> [7305187 zq7v :zq7v zq7v Z [1.25 [nil]]] (zq7l (zq7m zq7n)) {:zq7a 1, zq7b [2]} #{:zq7set} [] {} () #{}
+> {:zq7 meta} {:a 1, :b 2}
+> [zq7305 305] zq7\d
+> #inst "2031-07-30T05:18:07.000-00:00" #uuid "73051870-7305-4730-8730-730518773051"
+> {:deep [1 {:zq7deep x}]} :zq7-0 [:zq7-1 1] [:zq7-n 1 (2 3)] [:zq7-n 1 (2)] ([:zq7-1 1] [:zq7-1 2])
+> #'lits.zq7/zq7-fn true [:zq7-1 9] zq7 doc true
+> :root :bound :root
+> #lits.zq7.Zq7R{:a 1, :b 2} [:r 1] [:r2 6 7] [:t 3] [:s2 q 1] :nil true false
+> zq7x! zq7d!
+> 2 2 4 6 8
+> [:zq7clo 1 {:deep [1 {:zq7deep x}]}] {:n 5}
+> [zq7 err {:zq7d 1}]
+> a-zq7-b 00042-zq7
+> -1958556733 -709587324 -1958589051

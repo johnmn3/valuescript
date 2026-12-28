@@ -1,0 +1,163 @@
+factory-v1 cca39a6750289144 13472f02adb3423116bdb2b8e96d0b5e75c5da29957705ccb97985518380ee0a af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 100
+N
+Q java.lang.Math
+Q java.lang.StrictMath
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+S E -
+S Math E
+S PI -
+S Math PI
+S Math sin
+S Math sin
+S Math cos
+S Math cos
+S Math tan
+S Math tan
+S Math asin
+S Math asin
+S Math acos
+S Math acos
+S Math atan
+S Math atan
+S Math toRadians
+S Math toRadians
+S Math toDegrees
+S Math toDegrees
+S Math exp
+S Math exp
+S Math log
+S Math log
+S Math log10
+S Math log10
+S Math sqrt
+S Math sqrt
+S Math cbrt
+S Math cbrt
+S Math IEEEremainder
+S Math IEEEremainder
+S Math ceil
+S Math ceil
+S Math floor
+S Math floor
+S Math rint
+S Math rint
+S Math atan2
+S Math atan2
+S Math pow
+S Math pow
+S Math round
+S Math round
+S Math random
+S Math random
+S Math addExact
+S Math addExact
+S Math subtractExact
+S Math subtractExact
+S Math multiplyExact
+S Math multiplyExact
+S Math incrementExact
+S Math incrementExact
+S Math decrementExact
+S Math decrementExact
+S Math negateExact
+S Math negateExact
+S Math floorDiv
+S Math floorDiv
+S Math floorMod
+S Math floorMod
+S Math ulp
+S Math ulp
+S Math signum
+S Math signum
+S Math sinh
+S Math sinh
+S Math cosh
+S Math cosh
+S Math tanh
+S Math tanh
+S Math hypot
+S Math hypot
+S Math expm1
+S Math expm1
+S Math log1p
+S Math log1p
+S Math copySign
+S Math copySign
+S Math getExponent
+S Math getExponent
+S Math nextAfter
+S Math nextAfter
+S Math nextUp
+S Math nextUp
+S Math nextDown
+S Math nextDown
+S Math scalb
+S Math scalb
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 0
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 47
+464 981 980
+-
+decrement-exact
+subtract-exact
+sin
+floor
+log
+cosh
+rint
+multiply-exact
+signum
+atan
+increment-exact
+to-degrees
+round
+tanh
+E
+ulp
+log1p
+tan
+ceil
+acos
+get-exponent
+floor-mod
+next-after
+add-exact
+cos
+hypot
+next-down
+exp
+next-up
+asin
+log10
+IEEE-remainder
+copy-sign
+sinh
+atan2
+pow
+negate-exact
+PI
+expm1
+cbrt
+to-radians
+random
+sqrt
+floor-div
+scalb
+= end 0

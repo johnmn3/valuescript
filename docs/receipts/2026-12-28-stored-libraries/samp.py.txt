@@ -1,0 +1,30 @@
+# samp.py <out> <session leader's pid> <start, ns since 1970>: the processes of a launch, read from /proc four times a second.
+# <out>: every process: first seen, last seen (ms after the start), cpu s, most memory MB, name; <out>.t: a line a second:
+# ms, cores busy on the whole machine, memory still free on it (MB), then for each running program of the launch its name and the cores it kept busy
+import os,sys,time
+out,sid,T0=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])/1e6; H=os.sysconf('SC_CLK_TCK'); PG=os.sysconf('SC_PAGE_SIZE'); P={}; last={}; idle=0; k=0
+def ms(): return time.time()*1000-T0
+def busy(): v=list(map(int,open('/proc/stat').readline().split()[1:9])); return sum(v)-v[3]-v[4]
+def free(): return next(int(l.split()[1])>>10 for l in open('/proc/meminfo') if l.startswith('MemAvailable'))
+b0,m0=busy(),ms(); T=open(out+'.t','w',buffering=1)
+while idle<8:
+    seen=False
+    for d in os.listdir('/proc'):
+        if not d.isdigit(): continue
+        try:
+            s=open(f'/proc/{d}/stat').read(); r=s[s.rindex(')')+2:].split()
+            if int(r[3])!=sid: continue
+            c=open(f'/proc/{d}/cmdline','rb').read().replace(b'\0',b' ').decode('utf8','replace').split(' --env')[0]
+        except (OSError,ValueError): continue
+        seen=True; v=P.setdefault((d,r[19]),[ms(),0,0,0,'',s[s.index('(')+1:s.rindex(')')]]); v[1]=ms(); v[2]=(int(r[11])+int(r[12]))/H; v[3]=max(v[3],int(r[21])*PG>>20); v[4]=c[:500] or v[4]; v[5]=s[s.index('(')+1:s.rindex(')')]
+    idle=0 if seen else idle+1; k+=1
+    if k%4==0:
+        b1,m1=busy(),ms(); dt=(m1-m0)/1000; a={}
+        for q,v in P.items():
+            x=v[2]-last.get(q,0)
+            if x>0.02: a[v[5]]=a.get(v[5],0)+x
+            last[q]=v[2]
+        T.write('%9.0f %5.2f %6d MB  %s\n'%(m1,(b1-b0)/H/dt,free(),' '.join('%s %.2f'%(n,x/dt) for n,x in sorted(a.items(),key=lambda x:-x[1])))); b0,m0=b1,m1
+    time.sleep(0.25)
+with open(out,'w') as f:
+    for (d,_),v in sorted(P.items(),key=lambda x:x[1][0]): f.write('%9.0f %9.0f ms  cpu %7.2f s  mem %5d MB  %s %s\n'%(v[0],v[1],v[2],v[3],d,v[4]))

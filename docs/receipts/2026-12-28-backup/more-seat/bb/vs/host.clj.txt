@@ -1,0 +1,7 @@
+(ns vs.host (:require [babashka.process :as p]))
+(defn proc-run [a o]
+ (let [env (reduce (fn [m [k v]] (if v (assoc m k v) (dissoc m k))) (into {} (System/getenv)) (:env o))
+       r @(p/process (vec a) (cond-> {:out :string :err :string :env env :in ""} (:cwd o) (assoc :dir (:cwd o))))]
+  {:exit (:exit r) :out (:out r) :err (:err r)}))
+(defn proc-spawn [a o] (future (proc-run a o)))
+(defn proc-wait [f] @f)

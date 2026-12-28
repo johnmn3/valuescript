@@ -1,0 +1,5 @@
+# remove one of my programs' caches: rmone.sh <label>. Only paths named la_<label>, its module's object, its snapshot.
+L=$1; S=/tmp/claude-0/s/034846819771/scratchpad/la; O=$S/out/$L; N=la_$L
+R=$(find /root/.cache/vs/run-records -maxdepth 2 -name "*%la%prog%$N.vs"); mkdir -p $O/keep
+# the module's sha names its snapshot and its object's directory
+for w in $(find "$R" -name "$N.threads.wasm" | head -2); do h=$(sha256sum "$w" | cut -c1-64); echo "$h" >> $O/sha; ls /root/.cache/vs-hosts/vs-embed-native-mesh | grep "^$h" ; done

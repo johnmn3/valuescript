@@ -1,0 +1,2 @@
+(require 'y.a 'y.b)
+(doseq [i (range 1 13)] (let [n (symbol (str "y.c" i))] (try (require n) (catch Throwable e (println i :THROWS (ex-message (or (ex-cause e) e)))))))

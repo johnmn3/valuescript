@@ -1,0 +1,7 @@
+import subprocess,sys,os
+S='/tmp/claude-0/s/034846819771/scratchpad/la/'
+E=S+'eng/out/vs-embed-native'; I='/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm'; so=open(S+'dev.so').read().strip()
+rq=lambda op,i,t:'%s %d %d\n%s'%(op,i,len(t),t)
+open(S+'ev/in','w').write(rq('eval',1,'(+ 1 2)')+rq('quit',99,''))
+env={'VS_CORE':'vs','VS_RECORD_TIER':'native','DELTA_BASE':'122736','DELTA_FILES':sys.argv[1],**os.environ}
+subprocess.run(['gdb','-q','-batch','-ex','handle SIGSEGV SIGUSR1 nostop noprint pass','-ex','break vs_trap','-ex','run --so '+so+' --exec-load abi --dir '+S+'ev::/ '+I+' session exec lazy x.vs < '+S+'ev/in > /dev/null 2>/dev/null','-ex','bt 14','-ex','kill','--args',E,'--so',so,'--exec-load','abi','--dir',S+'ev::/',I,'session','exec','lazy','x.vs'],env=env)

@@ -1,0 +1,3 @@
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; cd $S; C=/root/.cache/ejt-track-b; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+TV=$(grep -E '^jar (tcp|jzlib) ' /home/user/valuescript/src/engine/endive-jit-teavm/test/fixtures/pins.txt | while read a b sha ref; do [ -f $C/dl/$sha ] && echo -n "$C/dl/$sha:" || echo -n "/root/.m2/repository/$ref:"; done)
+L=$1; J=$2; cp t/$L.txt t/ctl.txt; bash genct.sh $S/t/ctl.txt $J; grep "^CT-FAIL" gen/ctl/teavm.log | cut -c1-220; sed -n "/^CT-FAIL/,/^CT-END/p" gen/ctl/teavm.log > ct/$L-${CT:-ours}.fail; rm -rf gen/ctl

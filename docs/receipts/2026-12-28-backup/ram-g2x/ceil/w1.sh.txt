@@ -1,0 +1,6 @@
+# w1.sh <label> [nt]: mo.vs once in its own process; with nt, the tally answered at its entry
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; C=/dev/shm/g2x/ceil; cd /dev/shm/g2x/slow/mp; rm -rf out; mkdir -p out/o1; X=; [ "$2" = nt ] && X=$C/table
+echo "label $1, $(TZ=America/New_York date '+%-I:%M:%S %p ET'), ram $(/home/user/k6logs/ram), disk $(df -m --output=avail / | tail -1), load $(cut -c1-15 /proc/loadavg)"
+for i in $(seq 12); do [ $(/home/user/k6logs/ram) -ge ${MIN:-4000} ] && break; sleep 5; done; r=$(/home/user/k6logs/ram); [ $r -ge ${MIN:-4000} ] || { echo "SHORT $r"; exit 9; }
+python3 -I $C/run1.py env -i HOME=/dev/shm/rx/wv/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin VS_CORE=vs VS_RECORDS_TRACE=1 LD_PRELOAD=$C/nt.so NT_TABLE=$X HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt timeout 1200 $B/after/bin/vs run ${M:-mo.vs} 2>&1 | grep -v "RECORDS-TRACE\|^W " | cut -c1-300
+if [ -d $C/ref ]; then diff -r $C/ref out/o1 > $C/diff-$1; echo "files that differ $(grep -c '^diff\|^Only\|^Binary' $C/diff-$1) of $(find out/o1 -type f | wc -l)"; else cp -r out/o1 $C/ref; echo "reference kept: $(find $C/ref -type f | wc -l) files"; fi; echo W1-END

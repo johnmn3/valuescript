@@ -1,0 +1,7 @@
+# lnk.sh: the program's part: the session's dump without what the core holds (dst.py), linked over pp5's core by the linker run natively over that core -> um/p.wasm. No records anywhere
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; W=$A/p5; O=$PWD/src/engine/aot/out; cd $W; ms(){ echo "$(( ($(date +%s%N)-s)/1000000 )) ms"; }; mkdir -p um tool snapl
+[ -s tool/so ] || { cp nb/hc-b.wasm tool/; s=$(date +%s%N); $O/vs-aot --build $W/tool/hc-b.wasm > tool/so 2> tool/be; echo "linker built (preparation) rc $? $(ms)"; }
+echo "load $(cut -d' ' -f1-3 /proc/loadavg)"; find um -type f -delete; s=$(date +%s%N); python3 -I $A/um/dst.py $W/um $W/ses || exit 1; echo "dump without the core's part: $(ms)"
+ln -f core.wasm um/core.wasm; s=$(date +%s%N); T=$(wasm-objdump -x -j Table core.wasm | sed -n 's/.*initial=\([0-9]*\).*/\1/p')
+VS_MESH_MMAP=0 VS_MESH_CWASM_DIR=$W/snapl VS_MESH_STATS=1 DELTA_SLOTS=4096 VS_MESH_PREOPEN=$W/um $A/emb/vs-embed-native mesh $W/core.wasm --workers 1 --delta $W/tool/hc-b.wasm -- pairlink core.wasm program delta $T 0 image p.rec > ln.o 2> ln.e < /dev/null; echo "link rc $? $(ms)"
+grep unresolved ln.e | sort | uniq -c | sort -rn | head -12 | cut -c1-200; grep -v unresolved ln.e | tail -6 | cut -c1-300; tail -3 ln.o | cut -c1-200; ls -la um/p.wasm; echo LNK-DONE

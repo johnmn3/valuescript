@@ -1,0 +1,82 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la')
+from sess import *
+import os,heapq
+D={}
+for l in rows:
+    f=l.split(' ')
+    if f[0]=='D': D[int(f[1])]=int(f[5])/1e6
+W='/home/user/k6logs/cs/w/'
+F=[] # (name, ns, weight, header)
+rq=[r for r in reqs]
+for a,b in zip(rq,rq[1:]):
+    if a[0]=='eval' and b[0]=='load':
+        h=a[2].decode(errors='replace'); ns=re.match(r'\(ns\s+(?:\^\S+\s+|\^\{[^}]*\}\s+)*([^\s()]+)',h); F.append((b[2].decode(),ns[1] if ns else '?',D[a[1]]+D[b[1]],h))
+names={f[1]:i for i,f in enumerate(F)}
+tok=re.compile(r'[A-Za-z_][\w.\-$*+!?<>=]*')
+dep=[]
+for i,f in enumerate(F):
+    h=re.sub(r'"(?:[^"\\]|\\.)*"','',f[3]); body=''
+    p=W+f[0]
+    if os.path.exists(p): body=open(p,errors='replace').read()
+    d={names[t] for t in tok.findall(h) if t in names}
+    # prefix-list requires (a [b] [c])
+    for m in re.finditer(r'[\(\[]([\w.\-]+)((?:\s+\[[^\]]*\]|\s+[\w.\-]+)+)',h):
+        for t in tok.findall(m[2]):
+            if m[1]+'.'+t in names: d.add(names[m[1]+'.'+t])
+    d|={names[t] for t in re.findall(r'([A-Za-z_][\w.\-$]*)/',body) if t in names}  # body-qualified refs, as eve-mint-par adds
+    d={x for x in d if x<i}; dep.append(d)
+wt=[f[2] for f in F]; n=len(F); tot=sum(wt)
+clo=[]
+for i in range(n):
+    c={i}
+    for x in dep[i]: c|=clo[x]
+    clo.append(c)
+cp=[0]*n; pr=[None]*n
+for i in range(n):
+    b=max(dep[i],key=lambda x:cp[x],default=None); cp[i]=wt[i]+(cp[b] if b is not None else 0); pr[i]=b
+def sched(k,c):
+    # list scheduling by bottom level; every file its own session costing c
+    bl=[0]*n
+    suc=[[] for _ in range(n)]
+    for i in range(n):
+        for x in dep[i]: suc[x].append(i)
+    for i in range(n-1,-1,-1): bl[i]=wt[i]+c+max((bl[s] for s in suc[i]),default=0)
+    ind=[len(d) for d in dep]; ready=[(-bl[i],i) for i in range(n) if ind[i]==0]; heapq.heapify(ready); run=[];t=0;done=0
+    while done<n:
+        while ready and len(run)<k:
+            _,i=heapq.heappop(ready); heapq.heappush(run,(t+wt[i]+c,i))
+        t,i=heapq.heappop(run); done+=1
+        for s in suc[i]:
+            ind[s]-=1
+            if ind[s]==0: heapq.heappush(ready,(-bl[s],s))
+    return t
+def phased(k,c,P):
+    # P phases: files in topological level order of cp split into P bands by time; in a band, components (connected through deps inside the band) go to k sessions, LPT
+    import itertools
+    m=max(cp); best=None
+    cuts=[m*q/24 for q in range(1,24)]
+    for cs in itertools.combinations(cuts,P-1):
+        cs=list(cs)+[1e9]; band=[next(j for j,x in enumerate(cs) if cp[i]<=x) for i in range(n)]
+        tt=0
+        for b in range(P):
+            mem=[i for i in range(n) if band[i]==b]; par={i:i for i in mem}
+            def fi(x):
+                while par[x]!=x: x=par[x]
+                return x
+            for i in mem:
+                for x in dep[i]:
+                    if x in par: par[fi(i)]=fi(x)
+            g=collections.Counter()
+            for i in mem: g[fi(i)]+=wt[i]
+            bins=[0]*k
+            for w in sorted(g.values(),reverse=True): bins[bins.index(min(bins))]+=w
+            tt+=max(bins)+c
+        if best is None or tt<best[0]: best=(tt,cs)
+    return best
+if __name__=='__main__':
+    print(n,'files, total %.1f'%tot,'edges',sum(map(len,dep)))
+    print('longest chain %.1f'%max(cp)); i=cp.index(max(cp)); ch=[]
+    while i is not None: ch.append((F[i][1],round(wt[i],1))); i=pr[i]
+    print(ch[::-1])
+    print('closure weight of last %.1f of %.1f'%(sum(wt[x] for x in clo[-1]),tot))
+    for k in (2,3,4): print(k,'sessions: ideal %.0f'%sched(k,0),'1 s a file %.0f'%sched(k,1),'2.5 s a file %.0f'%sched(k,2.5),'| phases 2: %.0f  3: %.0f 4: %.0f (start 5 s)'%tuple(phased(k,5,P)[0] for P in (2,3,4)))

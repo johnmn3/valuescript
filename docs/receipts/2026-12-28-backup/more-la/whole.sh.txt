@@ -1,0 +1,7 @@
+# whole.sh <dir>...: the same stream linked whole over the builder and built ahead of time
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; O=$PWD/src/engine/aot/out
+SO=/root/.cache/vs/aot/1d4241d392d49d341ce87a70b47ad8662ecf7c58ab3e8da3b85e58e46f4226b4/linux-x86_64.174fde3f/module.so
+[ "$($O/vs-aot --built $K/valuescript.wasm)" = $SO ] || echo "builder .so differs: $($O/vs-aot --built $K/valuescript.wasm)"
+for d in "$@"; do W=$A/w-$d; rm -rf $W; mkdir -p $W/r0; cp $A/$d/m*.wasm $W/r0/; cp $A/$d/p.rec $W/
+$O/vs-load --dir $W::/ --dir $K::/vs1 $SO pairlink valuescript.wasm program p.rec > $W/o 2> $W/e; r=$?; echo "$d whole link rc $r"; [ $r = 0 ] || continue; grep -c unresolved $W/e; ls -la $W/p.wasm
+time $O/vs-aot --build $W/p.wasm > $W/so 2> $W/be; tail -2 $W/be; ls -la $(cat $W/so); done; echo WHOLE-DONE

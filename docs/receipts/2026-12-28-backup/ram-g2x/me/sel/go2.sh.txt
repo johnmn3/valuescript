@@ -1,0 +1,3 @@
+[ $(awk "/MemAvailable/{print int(\$2/1024)}" /proc/meminfo) -gt 5000 ] || { echo "under 5 GB available: not started"; exit 7; }
+source /home/user/k6logs/env; [ -n "$DEFCORE" ] && unset VS_CORE || export VS_CORE=vs; unset VSROOT VS_CLJ_ROOTS; cd /dev/shm/g2x/me/sel/run; rm -f t2.log
+s=$(date +%s); timeout ${LIM:-120} /home/user/valuescript/bin/vs run /dev/shm/g2x/me/sel/run/t2.vs > ../go2.out 2> ../go2.err; echo "rc $? $(($(date +%s)-s)) s"; cat -v t2.log | cut -c1-200; grep -av "^W \|embed-native: record" ../go2.err | head -c 1500

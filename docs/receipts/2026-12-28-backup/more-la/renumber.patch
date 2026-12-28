@@ -1,0 +1,33 @@
+--- a/src/vs/main/build.vs	2026-12-25 18:30:28.001127908 +0000
++++ b/src/vs/main/build.vs	2026-12-25 18:30:28.015715877 +0000
+@@ -1748,7 +1748,9 @@
+ (defn session-renumber
+   "scripts/vs-session-renumber, ported (its Python, 72 lines): link-stream's program link reads a run's modules
+    positionally (m<k>.wasm), a session dump names each record's module by its base (session-moves), so each record's
+-   module is copied to its program position m<j>.wasm; the stream's bytes untouched. Refused, named: what session-moves
++   module is moved to its program position m<j>.wasm; the stream's bytes untouched. Records are numbered in stream order
++   and a dump leaves modules out but never reorders them, so a module moves down onto a place no later one is read from
++   and one rename each is enough; a dump that breaks that is copied aside first. Refused, named: what session-moves
+    refuses, a module file missing or sized differently from its record. On stderr `vs-session-renumber: <n> records
+    renumbered (base <b>)`, as the Python's; true, or false with the reason on stderr."
+   [ctx rec ses]
+@@ -1759,13 +1761,16 @@
+       (let [moves (:moves walk)
+             miss (some (fn [[j src modlen]]
+                          (let [sp (str ses "/m" src ".wasm") sz (fs/size sp)]
+-                           (cond (not (fs/file? sp)) (str "record " j ": module " sp " missing")
++                           (cond (nil? sz) (str "record " j ": module " sp " missing")
+                                  (not= sz modlen) (str "record " j ": m" src ".wasm is " sz " B, record says " modlen))))
+                        moves)]
+         (if miss
+           (bad miss)
+-          (do (doseq [[j src] moves] (fs/copy-file (str ses "/m" src ".wasm") (str ses "/.renum-" j ".wasm")))
+-              (doseq [[j] moves] (fs/rename (str ses "/.renum-" j ".wasm") (str ses "/m" j ".wasm")))
++          (do (if (loop [ms (seq moves) prev -1]
++                    (or (nil? ms) (let [[j src] (first ms)] (and (>= src j) (> src prev) (recur (next ms) src)))))
++                (doseq [[j src] moves] (when (not= j src) (fs/rename (str ses "/m" src ".wasm") (str ses "/m" j ".wasm"))))
++                (do (doseq [[j src] moves] (fs/copy-file (str ses "/m" src ".wasm") (str ses "/.renum-" j ".wasm")))
++                    (doseq [[j] moves] (fs/rename (str ses "/.renum-" j ".wasm") (str ses "/m" j ".wasm")))))
+               (errln! ctx (str "vs-session-renumber: " (count moves) " records renumbered (base " (:base walk) ")"))
+               true))))))
+ 

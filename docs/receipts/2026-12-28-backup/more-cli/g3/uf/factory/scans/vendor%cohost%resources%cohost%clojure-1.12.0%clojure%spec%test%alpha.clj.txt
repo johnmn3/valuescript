@@ -1,0 +1,109 @@
+factory-v1 cca39a6750289144 23d21d344a5a21c02451dbc73056fdeebd803e689c3f06425f2ee24ec4518303 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 31
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+P Throwable
+S Throwable -
+S IllegalArgumentException .
+F clojure.lang.Compiler
+M getStackTrace
+S Thread currentThread
+M applyTo
+M applyTo
+S G__a -
+S G__a -
+S G__a -
+S G__b -
+S G__a -
+S G__b -
+S G__a -
+S G__b -
+S G__kvs -
+S G__a -
+S G__b -
+S G__kvs -
+S G__kvs -
+S G__kvs -
+S G__kvs -
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+clojure.spec.test.alpha
+= quoted-v1 3
+kwargs
+restargs
+inner
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 11
+5
+cohost.core
+clojure.pprint
+clojure.spec.alpha
+clojure.spec.gen.alpha
+clojure.string
+cohost.core
+clojure.pprint
+clojure.spec.alpha
+clojure.spec.gen.alpha
+clojure.string
+= surf-v1 50
+464 661 491
+-
+->sym
+summarize-results
+kwargs->kvs
+check-call
+checkable-syms
+collectionize
+check-1
+build-varargs-body
+has-kwargs?
+instrumented-vars
+spec-checking-fn
+opt-syms
+thunk-frame?
+instrument-choose-fn
+build-flattener-code
+instrument-1
+check
+check-fn
+quick-check
+unstrument-1
+result-type
+throwable?
+build-kwargs-body
+sym->check-map
+validate-check-opts
+make-check-result
+*instrument-enabled*
+->var
+with-instrument-disabled
+gen-fixed-args-syms
+fn-spec?
+instrument
+enumerate-namespace
+instrumentable-syms
+abbrev-result
+build-fixed-args-body
+find-varargs-decl
+stacktrace-relevant-to-instrument
+failure-type
+instrument-choose-spec
+fn-spec-name?
+no-fspec
+unwrap-failure
+interpret-stack-trace-element
+test
+maybe-wrap-kvs-emulation
+explain-check
+unstrument
+= end 0

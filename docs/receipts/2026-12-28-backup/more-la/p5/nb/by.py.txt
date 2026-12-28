@@ -1,0 +1,8 @@
+import sys,json; sys.path.insert(0,'.')
+from w import *
+W,H=sys.argv[1:3]; m={int(k):v for k,v in json.load(open('map.json'))['map'].items()}
+def im(f): b=open(f,'rb').read(); return [i for i in imports(b,{s[0]:s for s in secs(b)}[2]) if i[0]==0]
+by={i[1]+'.'+i[2]:m.get(x) for x,i in enumerate(im(W))}; h=[i[1]+'.'+i[2] for i in im(H)]
+print('hc imports',len(h),'not in boot',[x for x in h if x not in by],'unmapped',[x for x in h if x in by and by[x] is None])
+old=json.load(open('../../nb/byname.json')); print('old map lacks',[x for x in h if x not in old])
+json.dump({k:v for k,v in by.items() if v is not None},open('byname.json','w'))

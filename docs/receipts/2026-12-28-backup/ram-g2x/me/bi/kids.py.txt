@@ -1,0 +1,7 @@
+import sys; sys.path.insert(0,'/dev/shm/g2x/me/bi')
+from diff import diff,name
+k,t=sys.argv[1],float(sys.argv[2]); s,c=diff(k,t)
+for pat in sys.argv[3:]:
+    for (a,b),(q,i) in sorted(c.items(),key=lambda z:-z[1][1]):
+        if pat in name(a) and i>1 and a!=b: print(f'{name(a)[:46]:46s} x{q:6.2f} {i:7.0f} {name(b)}')
+    print()

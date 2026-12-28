@@ -1,0 +1,1 @@
+(ns y.c6 (:require [y.a :refer (f g)])) (defn- r [n] (if-let [v (ns-resolve *ns* n)] (str (:ns (meta v)) "/" (:name (meta v))) "-")) (println :require-list (f) (g) (r 'h))

@@ -1,0 +1,4 @@
+# snap.sh <label> <FIX> <every> <from> <to> [page]
+cd /dev/shm/g2x/ses; K=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm; rm -rf home; mkdir -p sn; rm -f sn/$1.*
+rm -rf /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$1
+echo $1 > label; PRE=$PWD/snap.so XENV="EVERY=$3 FROM=$4 TO=$5 ${6:+PAGE=$6}" MIN=4000 bash rep.sh $1 $K $PWD/in176 | grep "label\|real\|rc\|short"; rm -rf home; ls sn | grep -c "^$1"; cat sn/$1.end

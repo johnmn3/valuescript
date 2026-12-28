@@ -1,0 +1,24 @@
+;; each top-level form of the compiler's files evaluated on the JVM; the ones that don't compile, with the name missing
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/shim.clj")
+(require '[clojure.string :as str])
+(def A "/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/")
+(defn cause [e] (loop [e e] (if-let [c (.getCause ^Throwable e)] (recur c) (str (.getMessage ^Throwable e)))))
+(doseq [[f n] '[["compiler_utils.vs" vs.compiler-utils] ["ir.vs" vs.ir] ["reader.vs" vs.reader] ["analyzer_scope.vs" vs.analyzer-scope] ["analyzer.vs" vs.analyzer] ["wasm/encode.vs" vs.wasm.encode] ["wasm/backend.vs" vs.wasm.backend] ["jit_wasm.vs" vs.jit-wasm]]]
+  (let [ok (atom 0) bad (atom {}) t0 (System/nanoTime)
+        rd (java.io.PushbackReader. (java.io.StringReader. (shim/src (str A f))) 64) ns0 *ns*]
+    (in-ns 'user)
+    (try
+      (loop []
+        (let [x (read {:read-cond :allow :features #{:vs :clj} :eof ::end} rd)]
+          (when-not (= x ::end)
+            (if (and (seq? x) (= 'ns (first x)))
+              (do (create-ns (second x)) (in-ns (second x)) (clojure.core/refer 'clojure.core)
+                  (doseq [c (nnext x) :when (and (seq? c) (= :require (first c))) r (next c) :when (vector? r)]
+                    (let [m (apply hash-map (next r)) t (create-ns (first r))] (when (:as m) (try (alias (:as m) (first r)) (catch Throwable _)))
+                      (when (vector? (:refer m)) (doseq [s (:refer m)] (when-let [v (ns-resolve t s)] (try (.refer *ns* s v) (catch Throwable _))))))))
+              (try (eval x) (swap! ok inc) (catch Throwable e (swap! bad update (cause e) (fnil inc 0)))))
+            (recur))))
+      (catch Throwable e (println f "READ STOPS:" (cause e))))
+    (println (format "== %s forms that compile %d, that don't %d, distinct reasons %d, %d ms" f @ok (reduce + (vals @bad)) (count @bad) (quot (- (System/nanoTime) t0) 1000000)))
+    (doseq [[m c] (take 14 (sort-by (comp - val) @bad))] (println "  " c (subs m 0 (min 150 (count m)))))))
+(shutdown-agents)

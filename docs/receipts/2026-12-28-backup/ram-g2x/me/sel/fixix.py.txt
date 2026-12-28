@@ -1,0 +1,21 @@
+import sys
+F="/dev/shm/g2x/whole9/742ab6d872b8e73709b1f5d9/"; W="/dev/shm/g2x/whole/me/full/whole/"
+def at(p):
+    d=open(p+"eve.vsrb.deps","rb").read(); o=[0]; i=d.find(b"\nN\t")
+    while i>=0: o.append(i+1); i=d.find(b"\nN\t",i+1)
+    return o+[len(d)]
+def redo(ix,o):
+    ls=ix.split(b"\n"); base=int(ls[0].split()[2]); out=[]
+    for l in ls:
+        if l[:2]==b"s ":
+            f=l.split(b" "); f[-1]=str(o[int(f[-8])-base]).encode() ; l=b" ".join(f)
+        out.append(l)
+    return b"\n".join(out)
+old=open(W+"index","rb").read(); a=at(W); b=at(F)
+print("defs",len(a)-1,len(b)-1,"names",open(F+"names","rb").read().count(b"\n"))
+r=redo(old,a); print("rule reproduces the old index:",r==old)
+if r!=old:
+    for x,y in zip(old.split(b"\n"),r.split(b"\n")):
+        if x!=y: print(x,y); break
+    sys.exit(1)
+n=redo(old,b); open(F+"index","wb").write(n); print("rows changed",sum(x!=y for x,y in zip(old.split(b"\n"),n.split(b"\n"))),"end",n.split(b"\n")[-3][:200])

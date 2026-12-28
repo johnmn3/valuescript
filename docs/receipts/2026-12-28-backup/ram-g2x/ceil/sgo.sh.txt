@@ -1,0 +1,2 @@
+cd /dev/shm/g2x/ceil;
+for r in 1 2; do /dev/shm/g2x/lockrun.sh bash s1.sh c12-n$r > s-n$r.log 2>&1; /dev/shm/g2x/lockrun.sh bash s1.sh c12-nt$r nt > s-nt$r.log 2>&1; done; echo SGO-END

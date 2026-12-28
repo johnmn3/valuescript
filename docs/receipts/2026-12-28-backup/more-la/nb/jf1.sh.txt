@@ -1,0 +1,5 @@
+# the gate of the current TC.vs and the harness modules
+bash /tmp/claude-0/s/034846819771/scratchpad/la/held/gate-tc.sh > /tmp/claude-0/s/034846819771/scratchpad/la/held/gate-tc.log 2>&1; grep "missing\|FAIL\|DONE" /tmp/claude-0/s/034846819771/scratchpad/la/held/gate-tc.log
+. /tmp/claude-0/s/034846819771/scratchpad/la/nb/tlh.sh
+mk() { python3 -I -c "import sys; sys.path.insert(0,'.'); exec(open('mkb.py').read())" $1 $2 | grep -v 'by type'; }
+mk $A/ptree/tc.wasm tc-b.wasm; mk $A/ptree/pp.wasm pp-b.wasm; echo JF1-DONE

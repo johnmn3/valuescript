@@ -1,0 +1,232 @@
+--- a/src/vs/toolchain/session.vs	2026-12-26 17:22:19.692858860 +0000
++++ b/src/vs/toolchain/session.vs	2026-12-26 17:22:19.694637074 +0000
+@@ -398,7 +398,12 @@
+ (defn- ws-len
+   "the byte length of the whitespace character (Python's str.isspace) at p of t, 0 when none is there"
+   [t p]
+-  (if (>= p (count t)) 0 (let [[c k] (utf8-at t p)] (if (py-space? c) k 0))))
++  (let [c (vs.core/rt-str-byte-at t p)]   ; -1 past the end
++    (if (< c 128)
++      (if (or (= c 32) (<= 9 c 13) (<= 28 c 31)) 1 0)
++      (let [[c k] (utf8-at t p)] (if (py-space? c) k 0)))))
++
++(defn- char-len "the byte length of the character at p of t" [t p] (if (< (vs.core/rt-str-byte-at t p) 128) 1 (second (utf8-at t p))))
+ 
+ (defn- skip-spaces [t p] (loop [p p] (let [k (ws-len t p)] (if (> k 0) (recur (+ p k)) p))))
+ 
+@@ -410,7 +415,7 @@
+       (if (or (>= j n) (> (ws-len t j) 0)
+               (and brackets? (let [c (vs.core/rt-str-byte-at t j)] (or (= c 40) (= c 41) (= c 91) (= c 93) (= c 123) (= c 125)))))
+         j
+-        (recur (+ j (second (utf8-at t j))))))))
++        (recur (+ j (char-len t j)))))))
+ 
+ (defn- meta-ends
+   "the ends of one `^…` metadata item and the whitespace after it at p, in the regex's order: a `{…}` map of one level
+@@ -477,7 +482,11 @@
+ ;; caller nor its callee, and no stamp of the caller says so. `name-marks` reads those names out of the source; the ones
+ ;; whose mark differs from the last harvest's are recompiled with everything that names them (partition-set, `more`).
+ 
+-(declare item-end)
++;; A form is read once: `read-item` gives an item with everything inside it, and the walks below take an inner item from
++;; there. MEASURED before (2026-12-26, usermanager's first launch): each walk found the end of an item by reading it whole
++;; and then read it again for its parts, so a byte was read once for every bracket around it, 117 s for its libraries.
++
++(declare read-item item-end)
+ 
+ (defn- blank-end
+   "p past whitespace, commas, `;` comments and `#_` items"
+@@ -497,9 +506,10 @@
+   (let [n (count t)]
+     (loop [j p]
+       (if (or (>= j n) (> (ws-len t j) 0)
+-              (contains? #{34 40 41 44 59 91 93 123 125} (vs.core/rt-str-byte-at t j)))
++              (let [c (vs.core/rt-str-byte-at t j)]
++                (or (= c 34) (= c 40) (= c 41) (= c 44) (= c 59) (= c 91) (= c 93) (= c 123) (= c 125))))
+         j
+-        (recur (+ j (second (utf8-at t j))))))))
++        (recur (+ j (char-len t j)))))))
+ 
+ (defn- item-string-end [t p]
+   (let [n (count t)]
+@@ -510,35 +520,49 @@
+             :else (recur (inc j))))))
+ 
+ (defn- items-of
+-  "[[start end] …] of the items inside the bracket at p, and the end of the bracket"
++  "[[item …] end]: the items inside the bracket at p (read-item), and the end of the bracket"
+   [t p]
+   (let [n (count t)]
+     (loop [q (blank-end t (inc p)) out []]
+-      (cond (>= q n) [out n]
+-            (contains? #{41 93 125} (vs.core/rt-str-byte-at t q)) [out (inc q)]
+-            :else (let [e (item-end t q)] (recur (blank-end t e) (conj out [q e])))))))
+-
+-(defn- item-end
+-  "the end of the item at p (one reader form with its prefixes)"
++      (if (>= q n)
++        [out n]
++        (let [c (vs.core/rt-str-byte-at t q)]
++          (if (or (= c 41) (= c 93) (= c 125))
++            [out (inc q)]
++            (let [x (read-item t q)] (recur (blank-end t (nth x 1)) (conj out x)))))))))
++
++(defn- read-item
++  "the item at p, one reader form with its prefixes: [start end], and for one that is a bracket behind its prefixes
++   [start end at items], the bracket's place and what is inside it"
+   [t p]
+-  (let [n (count t) p (blank-end t p)]
++  (let [n (count t) s p p (blank-end t p)
++        from (fn [q] (assoc (read-item t q) 0 s))]
+     (if (>= p n)
+-      n
++      [s n]
+       (let [c (vs.core/rt-str-byte-at t p) d (if (< (inc p) n) (vs.core/rt-str-byte-at t (inc p)) 0)]
+         (cond
+-          (= c 34) (item-string-end t p)
+-          (or (= c 40) (= c 91) (= c 123)) (second (items-of t p))
+-          (= c 92) (if (< (inc p) n) (token-end t (+ p 1 (second (utf8-at t (inc p))))) n)
+-          (or (= c 39) (= c 96) (= c 126) (= c 64)) (item-end t (inc p))
+-          (= c 94) (item-end t (item-end t (inc p)))
+-          (= c 35) (cond (or (= d 34) (= d 40) (= d 123)) (item-end t (inc p))
+-                         (= d 39) (item-end t (+ p 2))
+-                         (= d 63) (item-end t (+ p (if (at? t p "#?@") 3 2)))
+-                         (= d 94) (item-end t (item-end t (+ p 2)))
+-                         (= d 35) (token-end t (+ p 2))
+-                         :else (item-end t (token-end t (inc p))))
+-          (or (= c 41) (= c 93) (= c 125)) (inc p)
+-          :else (let [e (token-end t p)] (if (> e p) e (inc p))))))))
++          (= c 34) [s (item-string-end t p)]
++          (or (= c 40) (= c 91) (= c 123)) (let [[its e] (items-of t p)] [s e p its])
++          (= c 92) [s (if (< (inc p) n) (token-end t (+ p 1 (char-len t (inc p)))) n)]
++          (or (= c 39) (= c 96) (= c 126) (= c 64)) (from (inc p))
++          (= c 94) (from (item-end t (inc p)))
++          (= c 35) (cond (or (= d 34) (= d 40) (= d 123)) (from (inc p))
++                         (= d 39) (from (+ p 2))
++                         (= d 63) (from (+ p (if (at? t p "#?@") 3 2)))
++                         (= d 94) (from (item-end t (+ p 2)))
++                         (= d 35) [s (token-end t (+ p 2))]
++                         :else (from (token-end t (inc p))))
++          (or (= c 41) (= c 93) (= c 125)) [s (inc p)]
++          :else (let [e (token-end t p)] [s (if (> e p) e (inc p))]))))))
++
++(defn- item-end "the end of the item at p" [t p] (nth (read-item t p) 1))
++
++(defn- form-item "a top-level form as one item, to its text's end" [form] (assoc (read-item form (blank-end form 0)) 1 (count form)))
++
++(defn- inside
++  "the items inside the bracket at p, which the item x starts with or holds behind its prefixes"
++  [t x p]
++  (if (= p (nth x 2 nil)) (nth x 3) (first (items-of t p))))
+ 
+ (defn- past-meta
+   "where the item at s starts past its metadata (`^m`, `#^m`)"
+@@ -552,10 +576,10 @@
+ 
+ (defn- var-name
+   "the name in the item [s e] when it is `#'name` or `(var name)`, else nil"
+-  [t [s e]]
++  [t [s e :as x]]
+   (cond (at? t s "#'") (plain-name t [(+ s 2) e])
+         (= (vs.core/rt-str-byte-at t s) 40)
+-        (let [[its _] (items-of t s)] (when (and (= (count its) 2) (= (plain-name t (first its)) "var")) (plain-name t (second its))))
++        (let [its (inside t x s)] (when (and (= (count its) 2) (= (plain-name t (first its)) "var")) (plain-name t (second its))))
+         :else nil))
+ 
+ (defn- bare-head [h] (let [i (last-index-of h 47)] (if (and (>= i 0) (> (count h) 1)) (subs h (inc i)) h)))
+@@ -603,14 +627,14 @@
+                            (or (starts? w ":")
+                                (let [n (readable-name t x)]
+                                  (and (string? n) (let [h (bare-head n)] (not (or (mark-word? h) (redef-word? h) (doubt? h)))))))))
+-                 (first (items-of t (+ s 2)))))))
++                 (inside t it (+ s 2))))))
+ 
+ (defn- item-marks
+   "acc with a [:def name] for each def form, a [:redef name] for each name with-redefs, with-redefs-fn or
+    alter-var-root names, and an [:unread] for each form that may define or redefine a name its text does not tell: a
+    head or a name behind `#?` or `#=`, and a call of a head that (doubt? head) says may — anywhere in the item [s e].
+    Comments, `#_` items and metadata are read past, wherever they stand; every branch of a reader conditional is read"
+-  [doubt? t [s e] acc]
++  [doubt? t [s e :as it] acc]
+   (loop [s s]
+     (if (>= s e)
+       acc
+@@ -618,19 +642,19 @@
+         (cond
+           (> p s) (recur p)
+           (or (= c 39) (= c 96) (= c 126) (= c 64)) (recur (inc s))
+-          (at? t s "#=") (conj acc [:unread])
+-          (at? t s "#?") (recur (blank-end t (+ s (if (at? t s "#?@") 3 2))))
++          (and (= c 35) (at? t s "#=")) (conj acc [:unread])
++          (and (= c 35) (at? t s "#?")) (recur (blank-end t (+ s (if (at? t s "#?@") 3 2))))
+           (and (= c 35) (contains? #{34 39 40 123} (vs.core/rt-str-byte-at t (inc s)))) (recur (inc s))
+           (= c 35) (recur (blank-end t (max (inc s) (token-end t (inc s)))))   ; a tagged literal, a namespaced map
+           (or (= c 40) (= c 91) (= c 123))
+-          (let [[its _] (items-of t s)
++          (let [its (inside t it s)
+                 hx (when (and (= c 40) (> (count its) 0)) (readable-name t (first its)))
+                 h (when (and (string? hx) (> (count its) 1)) (bare-head hx))
+                 a (when h (second its))
+                 q (when h (past-meta t (first a) (second a)))
+                 ac (when h (vs.core/rt-str-byte-at t q))
+                 put (fn [acc k x] (cond (nil? x) acc (= x :unread) (conj acc [:unread]) :else (conj acc [k x])))
+-                keys-of (fn [] (take-nth 2 (first (items-of t q))))
++                keys-of (fn [] (take-nth 2 (inside t a q)))
+                 the-var (fn [x] (or (var-name t x) (when (= (readable-name t x) :unread) :unread)))
+                 acc (cond
+                       (= hx :unread) (if (quiet-head? doubt? t (first its)) acc (conj acc [:unread]))
+@@ -666,14 +690,14 @@
+    (let [h (plain-def-head form) p (if h (def-body form) 0)]
+      (if (or (maybe-defines? form p) (>= (find-str form "#=" p) 0) (and (nil? h) (>= (find-str form "#?" p) 0))
+              (some (fn [m] (>= (find-str form m p) 0)) names))
+-       (item-marks doubt? form [(blank-end form 0) (count form)] [])
++       (item-marks doubt? form (form-item form) [])
+        (if h [[:def h]] [])))))
+ 
+ (defn- item-words
+   "acc reduced with (f acc word made?) over the words of the item [s e], each without its namespace. made?: the word
+    stands in a form the text makes (under a ` or a quote, not under a ~), not in one it runs. A string that is such a
+    word counts, made (`(symbol \"def\")`); comments, `#_` items and metadata do not"
+-  [f acc t [s e] made?]
++  [f acc t [s e :as it] made?]
+   (loop [s (blank-end t s) made? made?]
+     (if (>= s e)
+       acc
+@@ -683,12 +707,12 @@
+           (or (= c 96) (= c 39)) (recur (blank-end t (inc s)) true)
+           (= c 126) (recur (blank-end t (+ s (if (at? t s "~@") 2 1))) false)
+           (= c 64) (recur (inc s) made?)
+-          (at? t s "#?") (recur (blank-end t (+ s (if (at? t s "#?@") 3 2))) made?)
++          (and (= c 35) (at? t s "#?")) (recur (blank-end t (+ s (if (at? t s "#?@") 3 2))) made?)
+           (and (= c 35) (contains? #{34 39 40 123} (vs.core/rt-str-byte-at t (inc s)))) (recur (inc s) made?)
+           (= c 35) (recur (blank-end t (max (inc s) (token-end t (inc s)))) made?)
+           (= c 34) (f acc (subs t (inc s) (max (inc s) (dec e))) true)
+           (or (= c 40) (= c 91) (= c 123))
+-          (let [its (first (items-of t s)) made? (or made? (and (= c 40) (> (count its) 0) (= (plain-name t (first its)) "quote")))]
++          (let [its (inside t it s) made? (or made? (and (= c 40) (> (count its) 0) (= (plain-name t (first its)) "quote")))]
+             (reduce (fn [acc x] (item-words f acc t x made?)) acc its))
+           (contains? #{58 92} c) acc
+           :else (f acc (bare-head (subs t s e)) made?))))))
+@@ -713,7 +737,7 @@
+                       (let [u (reduce (fn [s f] (item-words (fn [s w made?] (cond (and made? (defines? w)) (conj s "")
+                                                                                   (contains? (if made? macros by) w) (conj s w)
+                                                                                   :else s))
+-                                                            s f [(blank-end f 0) (count f)] false))
++                                                            s f (form-item f) false))
+                                       #{} (get by n))]
+                         (recur (into work (disj u "" n)) (assoc m n u)))))))]
+     (loop [s #{""}]
+@@ -734,11 +758,11 @@
+   [form]
+   (let [p (skip-spaces form 0)]
+     (when (or (at? form p "(ns") (at? form p "(in-ns"))
+-      (let [[its _] (items-of form p) h (when (> (count its) 1) (plain-name form (first its)))]
++      (let [its (first (items-of form p)) h (when (> (count its) 1) (plain-name form (first its)))]
+         (when (or (= h "ns") (= h "in-ns"))
+           (let [x (plain-name form (second its))]
+             (cond (starts? x "'") (subs x 1)
+-                  (starts? x "(quote ") (plain-name form (second (first (items-of form (first (second its))))))
++                  (starts? x "(quote ") (plain-name form (second (inside form (second its) (first (second its)))))
+                   :else x)))))))
+ 
+ (defn name-marks

@@ -1,0 +1,19 @@
+(require '[clojure.test :as ct])
+(def A "/tmp/claude-0/s/034846819771/scratchpad/bench/after/") (def S "/tmp/claude-0/s/034846819771/scratchpad/g2x/seat/")
+(.mkdirs (java.io.File. "build")) (spit "build/source-scans-root" "/tmp/claude-0/s/034846819771/scratchpad/bench/after")
+(create-ns 'vs.host) (dosync (alter @#'clojure.core/*loaded-libs* conj 'vs.host))
+(create-ns 'vs.main.build) (dosync (alter @#'clojure.core/*loaded-libs* conj 'vs.main.build))
+(doseq [m ["fs" "read" "compose" "java"]] (shim/load-some (str A "src/vs/main/" m ".vs")))
+(def root (slurp "build/source-scans-root"))
+(doseq [w ["old" "new"] :let [w-name w]]
+  (println "=====" w)
+  (shim/load-some (str S w "/src/vs/main/seat.vs"))
+  (shim/load-vs (str S "new/test/vs/seat_wanted_test.vs"))
+  (println (ct/run-tests 'seat-wanted-test)) (at "tests")
+  (let [R "/dev/shm/rc-ty/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs/harvest.loaded"
+        fs (vec (keep (fn [l] (let [n (subs l (inc (.indexOf ^String l " ")))] (cond (.startsWith n "lib%home") (str/replace (subs n 3) "%" "/") (= n "um_run.vs") "/home/user/um/um_run.vs"))) (str/split-lines (slurp R))))
+        ctx {:vsroot root :pwd "/home/user/um" :env {"VS_CLJ_ROOTS" (str/replace (slurp "/home/user/um-deps/roots-k6.txt") "\n" "") "VS_JAVA_SCAN_CACHE" "0"} :memo (atom {})}
+        w ((resolve 'vs.main.seat/wanted) ctx fs)]
+    (println w-name "usermanager files" (count fs) "classes" (count (:classes w)))
+    (doseq [[c p] (:classes w)] (println "  " c p)))
+  (at "usermanager"))

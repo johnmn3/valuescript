@@ -1,0 +1,12 @@
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; cd $A
+bash /tmp/claude-0/s/034846819771/scratchpad/la/nb/tl.sh > /tmp/claude-0/s/034846819771/scratchpad/la/nb/tl.log 2>&1; echo TL-RAN
+PLAIN=1 RQ=' {:vs/lang true}' timeout 300 python3 mkst.py c2-surr c2/surr.vs > c2-surr.o 2>&1; grep -E '^[0-9.]+ [XE] ' c2-surr.o | cut -c1-300; tail -3 c2-surr.o | cut -c1-200
+bash whole.sh c2-surr; echo "== whole"; timeout 100 /home/user/valuescript/src/engine/aot/out/vs-load --dir $A/w-c2-surr::/ $(cat w-c2-surr/so) p; echo rc $?
+bash ld.sh c2-surr | cut -c1-200; python3 leaf3.py c2-surr; echo "== delta"; timeout 100 python3 dr4.py t-c2-surr.wasm > run-surr.d; grep -A6 -E '^[0-9.]+ [0-9]|true|false|DELTA' run-surr.d | cut -c1-200 | head -12; echo
+echo "== lits over the VS core"; rm -rf c2-litp; PLAIN=1 RQ=' {:vs/lang true} (:require [clojure.string :as zq7s])' timeout 300 python3 mkst.py c2-litp c2/lits.vs > c2-litp.o 2>&1; grep -E '^[0-9.]+ [XE] ' c2-litp.o | cut -c1-300
+bash whole.sh c2-litp; timeout 100 /home/user/valuescript/src/engine/aot/out/vs-load --dir $A/w-c2-litp::/ $(cat w-c2-litp/so) p > w-c2-litp/out 2> w-c2-litp/err; echo whole rc $?; tail -2 w-c2-litp/err | cut -c1-300
+bash ld.sh c2-litp | cut -c1-200; python3 leaf3.py c2-litp; timeout 100 python3 dr4.py t-c2-litp.wasm > run-litp.d; grep DELTA run-litp.d; wc -l w-c2-litp/out
+O=$PWD; for i in 1 2 3; do s=$(date +%s%N); /home/user/valuescript/src/engine/aot/out/vs-load --dir $A/w-c2-many::/ $(cat w-c2-many/so) p | head -1; echo "whole many: whole run $(( ($(date +%s%N)-s)/1000000 )) ms"; s=$(date +%s%N); /home/user/valuescript/src/engine/aot/out/vs-load --dir $A/w-c2-surr::/ $(cat w-c2-surr/so) p | head -1; echo "whole surr (few literals): $(( ($(date +%s%N)-s)/1000000 )) ms"; done
+for i in 1 2 3; do timeout 100 python3 dr4.py t-c2-many.wasm,t2.wasm | grep LEAVES; done; uptime
+bash batch.sh; echo "== the default core's 146 namespaces linked whole"; bash join.sh s1 j-s1; bash join.sh c2-lits j-lits; diff j-lits/out c2/lits.want && echo LITS-WHOLE=BB
+echo BG5-DONE

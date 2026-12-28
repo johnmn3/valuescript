@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la
+for r in d3 d4 d5; do uptime | sed 's/.*load/load/'; case $r in d3) bash onef.sh $r VS_COMPOSE_TRACE=1;; d4) mkdir -p /dev/shm/la_tmp; bash one.sh $r TMPDIR=/dev/shm/la_tmp;; d5) bash one.sh $r;; esac; du -sm /root/.cache/vs/run-records/*/*la_$r.vs | cut -f1; python3 stages.py out/$r/st 90 | sort -n | grep -v ' as \| cc -\|collect2' | awk '$3>1'; python3 clean.py $r | tail -1; done; ls /dev/shm/la_tmp; echo BATCH4 DONE

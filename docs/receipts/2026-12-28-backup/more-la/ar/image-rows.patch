@@ -1,0 +1,82 @@
+diff -ruN a/docs/maintenance.md b/docs/maintenance.md
+--- a/docs/maintenance.md	2026-12-25 22:37:35.267791297 +0000
++++ b/docs/maintenance.md	2026-12-25 22:37:35.311191045 +0000
+@@ -84,6 +84,7 @@
+ | 21 `release-pin check --strict` | `toolchain/release.pin` is the build of the release tool's sources, its `wasm` row is well formed, and `bin/vs`'s release runner runs the pinned tool and compiles nothing (`toolchain/release-pin.vs`, run by `bin/vs`). A release-tool edit commits without a compile; its landing compiles the tool, runs `bin/vs run toolchain/release-pin.vs pin <release.wasm> <store>` and `bin/vs release push`. (Tier 1 compiles nothing and does not read the pin: the per-commit refusal it held, and the Python check that held it, were retired 2026-12-07.) |
+ | 22 `check-cost-certs` | Every definition's record under `records/` (every record but a kernel port's `layout kernel` body, a closure's `clo-<16 hex>` record and a statement's `<ns>/__form<n>` record, each skipped kind counted on the gate's line) carries a `cost v1` certificate that `vs.cost.check` accepts from the record's bytes, every `cost claim` line proved; every `cost callee` bound equals the callee's own record's; `src/vs/cost/check.vs` is at most 400 lines and requires only `clojure.string` and `vs.cost.axioms`; every scoreboard row's `(defn` line in its copy (`test/xfail/type-system/u7/u7_scoreboard_claims_test.vs`, under `test/vs/` once green) is byte-equal to the board's (`toolchain/check-cost-certs.vs`; docs/type-system/U7-cost-certificates.md §2.9, §3 step 7). |
+ | 23 cost pins | The scoreboard rows' claims and the axiom table, pinned: `bin/vs test test/vs/u7_scoreboard_claims_test.vs test/vs/u7_axiom_pins_test.vs` (U7 §2.9, §3 step 8). |
++| 24 `check-image-rows` | An image's symbol table names every arity and every value of a stream linked into it: a two-line `vs.` namespace, compiled and linked by the shipped builder. |
+ | 20 `check-header-map --strict` | Tier 1's rule, and no RESERVED header row is left without its def. |
+ 
+ The freshness line (`scripts/check-artifact-freshness`) is printed, not gated: the installed pair is the build of the
+diff -ruN a/scripts/gate-battery b/scripts/gate-battery
+--- a/scripts/gate-battery	2026-12-25 22:37:35.263875949 +0000
++++ b/scripts/gate-battery	2026-12-25 22:37:35.310753460 +0000
+@@ -67,6 +67,8 @@
+ #                          landing that carries a release-tool edit compiles the tool, runs `release-pin.vs pin` and
+ #                          `bin/vs release push`. A commit never compiles the tool: the source is ahead of its pinned
+ #                          build until the landing, as an edited corpus form reads STALE until its pair
++#  24 check-image-rows     an image holds every arity and value of a stream linked into it: a two-line `vs.` namespace,
++#                          compiled and linked by the shipped builder (toolchain/check-image-rows.vs)
+ #
+ # The freshness line (check-artifact-freshness) is printed, not gated: it is the provenance of the committed
+ # artifact, and a STALE reading is a landing to make, not a broken tree. Run it with --require-fresh to gate on it.
+@@ -109,6 +111,7 @@
+ run_gate "21 release-pin check --strict" bin/vs run toolchain/release-pin.vs check --strict
+ run_gate "22 check-cost-certs"       bin/vs run toolchain/check-cost-certs.vs
+ run_gate "23 cost pins"              bin/vs test test/vs/u7_scoreboard_claims_test.vs test/vs/u7_axiom_pins_test.vs
++run_gate "24 check-image-rows"       bin/vs run toolchain/check-image-rows.vs
+ 
+ printf "\n=== gate battery ===\n"
+ printf '%s\n' "${RESULTS[@]}"
+diff -ruN a/toolchain/check-image-rows.vs b/toolchain/check-image-rows.vs
+--- a/toolchain/check-image-rows.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/toolchain/check-image-rows.vs	2026-12-25 22:37:53.951935350 +0000
+@@ -0,0 +1,47 @@
++(ns vs.tool.check-image-rows
++  "check-image-rows — gate 24 (scripts/gate-battery; the tier-2 table of docs/maintenance.md): THE IMAGE HOLDS every name of
++   a stream linked into it. A name's first arity is a row of kind `member` in the image's symbol table; its other arities and
++   a value definition are rows of kind `def` (src/vs/kernel/wasm/boot.vs $st_succ), and a program linked later binds each by
++   them. The stream here is the smallest that has all three under a name beginning `vs.`, whose rows alone have aliases: one
++   function of two arities and one value. The builder compiles it (`compile pair`) and links it over itself (`pairlink`);
++   RED when either fails, or when the link's `Y` receipt counts other than 3 new rows.
++   MEASURED before (2026-12-25): the rows of kind `def` were counted among those with aliases and got none, so a link of
++   vs.* namespaces stopped at exit 101; every other gate was green, for no gate linked a `vs.` name with such a row.
++   Run from the tree root: bin/vs run toolchain/check-image-rows.vs [<dir of valuescript.wasm>], by default the shipped
++   pair's. One `CHECK-IMAGE-ROWS: …` line, then `RESULT: GREEN` or `RESULT: RED`; exit 0 or 1."
++  (:require [clojure.string :as str]
++            [vs.host :as host]
++            [vs.main.fs :as fs]))
++
++(defn- cwd [] (or (System/getenv "PWD") "/"))
++(def source "(ns vs.image-rows)\n(defn two ([a] a) ([a b] (+ a b)))\n(def one-value [1 2 3])\n")
++(def new-rows 3)   ;; two at 1 · two at 2 · one-value
++
++(defn- run
++  "the builder of `dir` run in `w` with `args` -> {:exit :out :err}"
++  [dir w args]
++  (host/proc-run (into [(str (cwd) "/src/engine/aot/out/vs-aot") "--dir" (str w "::/") "--dir" (str dir "::/vs1")
++                        (str dir "/valuescript.wasm")] args)
++                 {:out :capture :err :capture :in :null}))
++
++(defn- last-line [r] (or (last (str/split-lines (str/trim (str (:out r) "\n" (:err r))))) ""))
++
++(defn- finding
++  "what is wrong with the image the builder of `dir` makes of the source, or nil"
++  [dir w]
++  (fs/write-file (str w "/image_rows.vs") source)
++  (let [c (run dir w ["compile" "pair" "w0:1000000" "image_rows.vs"])]
++    (if (not= 0 (:exit c))
++      (str "the compile exited " (:exit c) ": " (last-line c))
++      (let [l (run dir w ["pairlink" "valuescript.wasm" "p.rec"])
++            y (some (fn [x] (when (str/starts-with? x "Y ") (str/split x #" "))) (str/split-lines (or (:err l) "")))]
++        (cond (not= 0 (:exit l)) (str "the link exited " (:exit l) ": " (last-line l))
++              (nil? y) "the link printed no Y receipt"
++              (not= (str new-rows) (nth y 4 "")) (str "the image has " (nth y 4 "no") " new rows, not " new-rows " (" (str/join " " y) ")"))))))
++
++(let [dir (fs/absolute (cwd) (or (first *command-line-args*) "src/vs/kernel/wasm"))
++      w (fs/temp-dir (or (System/getenv "TMPDIR") "/tmp") "check-image-rows")
++      why (if w (try (finding dir w) (finally (fs/rm-rf w))) "no scratch directory")]
++  (println (str "CHECK-IMAGE-ROWS: " (or why (str new-rows " new rows for a fn of two arities and a value"))))
++  (println (if why "RESULT: RED" "RESULT: GREEN"))
++  (System/exit (if why 1 0)))

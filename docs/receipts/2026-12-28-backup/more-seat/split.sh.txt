@@ -1,0 +1,11 @@
+# in the lock: (1) a first launch of a program that only requires the seat's route, and one that requires nothing;
+# (2) the C compile, one unit against four
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; cd $S; [ $(df -m / | tail -1 | awk '{print $4}') -ge 1200 ] || exit 9
+echo "start $(TZ=America/New_York date +%T) load $(cut -d' ' -f1-3 /proc/loadavg)"
+for f in hello_only sis_only; do for i in 1 2; do echo "### $f launch $i"; bash $S/auto.sh $S/only/$f.vs 2>&1; done; done
+B=/root/.cache/ejt-track-b/wasi-sdk-b7d4d944c88503e4/wasi-sdk-27.0-x86_64-linux/bin/clang; cd gen/four/c; rm -f p1.o p1b.o
+CF="--target=wasm32-wasip1 -O2 -w -iquote . -D_WASI_EMULATED_MMAN -D_WASI_EMULATED_SIGNAL -D_WASI_EMULATED_PROCESS_CLOCKS -mllvm -wasm-enable-sjlj -mllvm -wasm-use-legacy-eh=false"
+LF="-lwasi-emulated-mman -lwasi-emulated-signal -lwasi-emulated-process-clocks -lsetjmp -Wl,--stack-first -Wl,-z,stack-size=8388608 -Wl,--max-memory=1073741824 -Wl,--export=vs_seat_alloc -Wl,--export=vs_seat_answer -Wl,--export=vs_seat_out"
+ms() { echo $(( $(date +%s%N)/1000000 )); }
+t=$(ms); $B $CF all.c $LF -o ../one.wasm 2> ../one.log; echo "one unit rc $? $(( $(ms)-t )) ms $(stat -c %s ../one.wasm)"
+t=$(ms); for i in 0 1 2 3; do $B $CF -c part$i.c -o part$i.o 2> ../p$i.log & done; wait; echo "four units $(( $(ms)-t )) ms"; $B --target=wasm32-wasip1 part?.o $LF -o ../four.wasm 2> ../four.log; echo "linked rc $? $(( $(ms)-t )) ms $(stat -c %s ../four.wasm)"; head -5 ../four.log ../p?.log

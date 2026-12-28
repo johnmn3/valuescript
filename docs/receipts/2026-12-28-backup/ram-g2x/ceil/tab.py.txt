@@ -1,0 +1,20 @@
+import subprocess,sys,os
+K={}
+def k(kind,s):
+    for x in s.split(): K[int(x)]=kind
+k('hold','1101 1102 1103 1104 1105'); k('one','1096 1097 1098 1099 1100')
+k('zero','1112 1106 1107 1108 1109 1110 1113 1128 1111 1129 1131 1133 1127 1132 1136 1156 1157 1137 1184 1194 1195 1198 387 847 848 849')
+k('one','1114 1115 1174 1172 1173 1175'); k('storerel','1196'); k('perm','1116')
+k('arg1','1169 1170 1152 1179 1180'); k('arg2','1181'); k('arg3','1183')  # keep(v), keep_d(v d), handout, keep_in_d(s v d), keep_set(d j v)
+k('toss','1197'); k('close','1200'); k('=desc','1031'); k('=setf','1055'); k('=ccas','1053')
+N=[l.split() for l in open('names.txt')]; N={int(a):b for a,b in N}
+for so in sys.argv[1:]:
+    sz=os.path.getsize(so); S={}
+    for l in subprocess.run(['nm','-S',so],capture_output=True,text=True).stdout.splitlines():
+        w=l.split()
+        if len(w)==4 and w[3][:2]=='U_' and w[3][2:].isdigit(): S[int(w[3][2:])]=(w[0],int(w[1],16))
+    for i in sorted(K):
+        if i not in S: print('MISSING',i,N.get(i),file=sys.stderr); continue
+        a,n=S[i]
+        if n<12 and K[i][0]!='=' : print('SMALL',i,n,N.get(i),file=sys.stderr)
+        print(sz,a,K[i],N[i])

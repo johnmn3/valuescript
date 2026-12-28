@@ -1,0 +1,4 @@
+(ns ce.late (:require [ce.gr :as gr]))
+(deftype Crate [cnt] clojure.lang.Counted (count [_] cnt))
+(defn late [n] (count (->Crate n)))
+(def kd (gr/k))

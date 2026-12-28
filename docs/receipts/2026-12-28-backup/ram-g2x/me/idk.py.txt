@@ -1,0 +1,48 @@
+"""who frees a function that only a map key names: today's shipped kernel, driven through its exports (observation only)"""
+import argparse, ctypes, os, sys, collections
+T="/home/user/valuescript/toolchain/wasm-threads/tests"
+sys.path.insert(0,T); sys.path.insert(0,T+"/atom-domain")
+import kernel_direct_tally as R, spike
+P="/home/user/k6img/P"
+a=argparse.Namespace(kernel=sys.argv[1], pr=P+"/.work/bake-cut/wat/program-runtime.wasm")
+spike.RUNTIME=P+"/src/vs/kernel/wasm/runtime.wasm"
+CLO=1668050720
+def st(S,o,v): ctypes.c_int32.from_address(S.W.base+o).value=v
+def clo(S,i):
+    K=S.t[0].K; b=K["alloc_block"](4)
+    for j in range(0,32,4): st(S,b+j,0)
+    st(S,b,CLO); st(S,b+16,0); st(S,b+20,i); return b
+def ident(n): return b"\x01\x07"+n.to_bytes(4,"little")
+def world(): 
+    S=R.world(a); return S,R.TD(S),S.t[0].K,S.t[0].pr
+def run(name,body):
+    try: print(name, *body(), flush=True)
+    except Exception as e: print(name,"TRAP/EXC",type(e).__name__,str(e).split("\n")[0][:200],flush=True)
+def A():
+    """one insertion: scope 1 (the form), scope 2 (the call that makes the function)"""
+    S,D,K,pr=world(); K["tally_scope_open"](); m0=pr("rt-map0")()
+    d=K["tally_scope_open"](); f=clo(S,7); m=pr("rt-passoc")(m0,f,S.box(7)); c0=K["tally_count"](f); mk=D.mark(); s0=D.stats()
+    named0=ident(f) in S.map_entries(m)
+    r=K["tally_scope_close"](2,m); s1=D.stats(); fr=D.freed(mk)
+    return ("scope-open answers",d,"| function's holders before the close",c0,"| map names it",named0,"| close frees the function",f in fr,
+      "| frees by a log close",s1["lostfree"]-s0["lostfree"],"by the queue",s1["freed"]-s0["freed"],"zeros parked",s1["zeros"]-s0["zeros"],"| allocator says free",S.is_free(f),"| the kept map still names it",ident(f) in S.map_entries(m),"map's holders",K["tally_count"](m))
+def B(n=2000):
+    S,D,K,pr=world(); K["tally_scope_open"](); m=pr("rt-map0")(); seen=collections.Counter(); first=None
+    for i in range(n):
+        K["tally_scope_open"](); f=clo(S,i); seen[f]+=1
+        if seen[f]==2 and first is None: first=i
+        m=K["tally_scope_close"](2,pr("rt-passoc")(m,f,S.box(i)))
+    return ("inserted",n,"entries",len(S.map_entries(m)),"addresses",len(seen),"first address met again at",first)
+def V(n=2000):
+    """the function as a VALUE: the node reads it, so it is held"""
+    S,D,K,pr=world(); K["tally_scope_open"](); m=pr("rt-map0")(); seen=set(); mk=D.mark()
+    for i in range(n):
+        K["tally_scope_open"](); f=clo(S,i); seen.add(f); m=K["tally_scope_close"](2,pr("rt-passoc")(m,S.box(i),f))
+    return ("inserted",n,"addresses",len(seen),"functions freed",len(seen&D.freed(mk)))
+def H():
+    """held elsewhere first (a vector or an atom), then let go: the queue's free"""
+    S,D,K,pr=world(); K["tally_scope_open"](); m=pr("rt-map0")(); f=clo(S,1); K["tally_hold"](f)
+    m=pr("rt-passoc")(m,f,S.box(1)); K["tally_hold"](m); K["tally_log_close"](0); K["tally_log_open"](); mk=D.mark(); s0=D.stats()
+    K["tally_drop"](f); D.quiesce(); s1=D.stats()
+    return ("function freed",f in D.freed(mk),"by a log close",s1["lostfree"]-s0["lostfree"],"by the queue",s1["freed"]-s0["freed"],"| map still names it",ident(f) in S.map_entries(m))
+for n,f in (("A",A),("B",B),("V",V),("H",H)): run(n,f)

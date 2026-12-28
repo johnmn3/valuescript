@@ -1,0 +1,14 @@
+;; a kept first launch's dump cut into the parts a session with `emit` and `part` after each file hands out; written part by
+;; part, against the same dump written whole
+(def R "/dev/shm/rc-ty/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs") (def O "/dev/shm/g2x/me/n3/")
+(defn sh [& a] (let [p (.start (ProcessBuilder. ^java.util.List (vec a))) o (slurp (.getInputStream p))] (.waitFor p) o))
+(def files (mapv (fn [l] (subs l (inc (.indexOf ^String l " ")))) (str/split-lines (r/read-bytes (str R "/harvest.loaded")))))
+(sh "rm" "-rf" (str O "h")) (r/mkdirs! (str O "h/records"))
+(def rows (vec (str/split-lines (r/read-bytes (str R "/dumped/harvest.rows")))))
+
+
+(defn tag [l] (first l)) (defn fl [l] (str/split l #" " 8)) (defn n [l i] (parse-long (nth (fl l) i)))
+;; whole
+(println "rc" (r/write (str R "/src") (str R "/dumped") (str R "/dumped/harvest.rows") (str O "h/records")
+   (into (vec (map-indexed (fn [i f] (str (+ 4 (* 2 i)) "=" f ":" f)) files)) ["--minter=2310a2aca52b88aa" (str "--made=" O "h/made") "--load"]) nil))
+(with-out-str (r/stamps (str R "/src") (str O "h/records"))) (at "written by the writer before")

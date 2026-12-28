@@ -1,0 +1,6 @@
+# hv.sh: the parts of `update` in a map, alone: machine code on the default core and on VS's own core against the JVM, two rounds
+W=/tmp/claude-0/s/034846819771/scratchpad/la/pc; cd $W/../nat
+jv() { unshare -n timeout 60 java -cp "$(ls /home/user/um-deps/jars/{clojure-1.12.5,spec.alpha-0.5.238,core.specs.alpha-0.4.74}.jar | paste -sd:)" clojure.main $W/src/histv.vs < /dev/null > histv-$1.out 2> histv-$1.err; }
+[ -s $W/w-histvd/so ] || { echo "not built"; exit 1; }
+bash cpr.sh histvd warm 1 DELTA_OBJ=$(tail -1 $W/w-histvd/so) | tail -1
+for r in 1 2; do bash cpr.sh histvd nat$r 1 DELTA_OBJ=$(tail -1 $W/w-histvd/so) | grep RUN; bash cpr.sh histv nat$r 1 DELTA_OBJ=$(tail -1 $W/w-histv/so) | grep RUN; jv jvm$r; done; paste -d'|' histvd-nat1.out histvd-nat2.out histv-nat1.out histv-nat2.out histv-jvm1.out histv-jvm2.out

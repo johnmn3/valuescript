@@ -1,0 +1,6 @@
+source /home/user/k6logs/env; S=/tmp/claude-0/s/034846819771/scratchpad/la; mkdir -p $S/prog; cd $S/prog
+for r in d6 d7 v3 v4; do O=$S/out/$r; mkdir -p $O; echo "(ns la_$r) (println (+ $RANDOM$RANDOM 1))" > la_$r.vs; echo "== $r"; uptime | sed 's/.*load/load/'; [ $(df -m / | awk 'END{print $4}') -lt 900 ] && { echo LOW DISK; break; }
+case $r in v*) export VS_CORE=vs;; esac
+python3 $S/poll.py $O -- /home/user/valuescript/bin/vs run la_$r.vs; cat $O/out; head -c 300 $O/err
+python3 $S/poll.py $O -- /home/user/valuescript/bin/vs run la_$r.vs | head -1
+python3 $S/clean.py $r | tail -1; done; echo BATCH7 DONE

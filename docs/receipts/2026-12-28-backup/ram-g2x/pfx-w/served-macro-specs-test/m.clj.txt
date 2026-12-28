@@ -1,0 +1,2 @@
+(require '(p [lib :as l]))
+(l/mac 1)

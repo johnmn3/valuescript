@@ -1,0 +1,34 @@
+import json,difflib
+exec(open('un.py').read().split("unk=[")[0])
+def toks(b,p,e):
+    # instruction tokens with call targets kept apart
+    import w
+    out=[];n,q=u(b,p)
+    for _ in range(n): _,q=u(b,q); q+=1
+    p=q
+    while p<e:
+        # one instruction: reuse body() on growing slices is slow; decode by trying the skeleton of [p,p+k)
+        for k in range(1,64):
+            try:
+                s,c=body(b'\0'+b[p:p+k],0,k+1)
+            except (AssertionError,IndexError): continue
+            out.append((s[1:] if not c else b'\x10',c[0] if c else None)); p+=k; break
+        else: raise SystemExit('?')
+    return out
+mt={f:g for f,g in [(int(a),b) for a,b in json.load(open('pairs.json'))]}
+off=collections.Counter(g-f for f,g in mt.items()); print(off.most_common(4))
+for f in (582,638,640):
+    lo=max(x for x in mt if x<f); hi=min(x for x in mt if x>f); print(f,'between',(lo,mt[lo]),(hi,mt[hi]))
+    best=None
+    a=toks(N,*nb[f-nn])
+    for g in range(mt[lo]+1,mt[hi]):
+        t=toks(B,*bb[g-bn]); r=difflib.SequenceMatcher(None,[x[0] for x in a],[x[0] for x in t],False)
+        if best is None or r.ratio()>best[0]: best=(r.ratio(),g,r,t)
+    print(' best',best[:2]); 
+    for i,j,k in best[2].get_matching_blocks():
+        for z in range(k):
+            x,y=a[i+z][1],best[3][j+z][1]
+            if x is not None and x<nn: 
+                if x not in m: print('  new',ni[x][1:3],y); m[x]=y
+                elif m[x]!=y and k>20: print('  differs',ni[x][1:3],m[x],y,k)
+print('left',[ni[x][1:3] for x in range(nn) if x not in m]); json.dump({'map':m},open('map2.json','w'))

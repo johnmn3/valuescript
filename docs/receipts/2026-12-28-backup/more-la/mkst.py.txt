@@ -1,0 +1,20 @@
+# mkst.py <dir> <file with forms>: compile a default-core program in the session (no link), dump its stream into <dir>
+import subprocess,time,sys,os
+S='/tmp/claude-0/s/034846819771/scratchpad/la/'; D=S+sys.argv[1]; os.makedirs(D,exist_ok=True)
+E='/home/user/valuescript/src/engine/aot/out/vs-embed-native'; I=os.environ.get('IMG','/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm'); so=os.environ.get('SO') or open(S+'dev.so').read().strip()
+rq=lambda op,i,t:'%s %d %d\n%s'%(op,i,len(t),t)
+N=open(S+'ev/names.txt').read()
+import re
+T=open(sys.argv[2],errors='surrogateescape').read(); m=re.match(r'\(ns (\S+)((?: \(:require .*\))?)\)\n',T)
+nm,rq0=(m[1],m[2]) if m else ('user','')
+rq0=rq0.replace('clojure.string','cohost.string')
+rs=re.sub(r'^ \(:require (.*)\)$',r' \1',rq0)
+open(D+'/p.vs','w',errors='surrogateescape').write('(ns %s (:refer-clojure :only []) (:require [cohost.core :refer [%s]]%s))\n'%(nm,N,rs)+(T[m.end():] if m else T))
+if os.environ.get('PLAIN'): open(D+'/p.vs','w',errors='surrogateescape').write(re.sub(r'\(ns (\S+).*\)\n',lambda k:'(ns %s%s)\n'%(k[1],os.environ.get('RQ','')),T,count=1))   # the VS core's own names, no cohost
+s=rq('load',1,'p.vs')+rq('emit',2,'')+rq('dump',3,'')+rq('quit',4,'')
+t=time.time(); p=subprocess.Popen([E,'--so',so,'--exec-load','abi','--dir',D+'::/',I,'session','lazy','macros','p.vs'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(D+'/err','w'),env={**os.environ,'VS_CORE':'vs'})
+p.stdin.write(s.encode()); p.stdin.close()
+for l in p.stdout:
+    l=l.decode(errors='replace')
+    if l[0] not in 'A' : print('%.3f %s'%(time.time()-t,l[:140].rstrip()))
+p.wait(); print('end %.3f rc %d'%(time.time()-t,p.returncode)); print(open(D+'/err',errors='replace').read()[-800:])

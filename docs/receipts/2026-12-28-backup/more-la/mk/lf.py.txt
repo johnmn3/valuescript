@@ -1,0 +1,16 @@
+# lf.py samples from to unit : lowest vs.toolchain/vs.main function below unit, and what it was in (kernel leaf group)
+import sys,collections,re
+F0,A,B,U=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),sys.argv[4]; sys.argv=["x",F0,"1"]; exec(open('/home/user/k6logs/prof/rep.py').read().split("c=collections.Counter()")[0])
+c=collections.Counter(); inc=collections.Counter(); n=0; L=collections.defaultdict(collections.Counter)
+for s in pcs[int(A*200):int(B*200)]:
+    ns=[re.sub(r'^F_','',name(x)) for x in s]
+    if not any(U in x for x in ns): continue
+    n+=1; i=[k for k,x in enumerate(ns) if U in x][0]; u=ns[:i+1]
+    f=[x for x in u if re.match(r'vs\.(main|toolchain|wasm)',x)]
+    top=[x for x in u if re.match(r'(vs\.core|clojure)',x)]
+    c[f[0]]+=1; L[f[0]][u[0]]+=1
+    for x in set(u): inc[x]+=1
+print(n,n/200.,'s')
+for k,v in c.most_common(22): print('%5.1f%% %-60s %s'%(100.*v/n,k[:60],[(a[:34],round(100.*b/n,1)) for a,b in L[k].most_common(4)]))
+print('inclusive'); 
+for k,v in inc.most_common(60): print('%5.1f%% %s'%(100.*v/n,k[:90]))

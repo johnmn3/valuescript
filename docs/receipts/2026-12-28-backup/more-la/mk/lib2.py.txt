@@ -1,0 +1,13 @@
+# the real text of session.vs up to the partition, as a bb namespace, over a two-function kernel shim
+pre='''(ns NS (:require [clojure.string]))
+(create-ns 'vs.core) (intern 'vs.core 'rt-str-byte-at (fn [t i] (if (< -1 i (count t)) (int (.charAt ^String t (int i))) -1)))
+(intern 'vs.core 'rt-str-find (fn [t s p] (let [r (.indexOf ^String t ^String s (int p))] (if (neg? r) nil r))))
+(create-ns 'b) (intern 'b 'join-bytes (fn [xs] (apply str xs))) (intern 'b 'byte-state (atom 1)) (intern 'b 'init-bytes! (fn [])) (intern 'b 'byte-str (fn [c] (str (char c))))
+(create-ns 'sha) (intern 'sha 'sha256-hex (fn [x] (let [d (.digest (java.security.MessageDigest/getInstance "SHA-256") (.getBytes ^String x "ISO-8859-1"))] (apply str (map (fn [b] (format "%02x" (bit-and b 255))) d)))))
+'''
+import re
+for k in 'ab':
+    s=open(k+'-session.vs').read(); s='(declare exists? dir? file? lsdir fs-size)\n'+s[s.index('(def format-tag'):s.index(';; ── the partition')]
+    i=s.index('(defn sha\n') if '(defn sha\n' in s else s.index('(defn sha '); j=s.index('\n\n',i); s=s[:i]+'(defn sha [x] (sha/sha256-hex x))'+s[j:]
+    s='\n\n'.join(x for x in s.split('\n\n') if 'wasi/' not in x )
+    open(k+'2.clj','w').write(pre.replace('NS','ses'+k)+s)

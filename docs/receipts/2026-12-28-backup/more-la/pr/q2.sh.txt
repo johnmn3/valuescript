@@ -1,0 +1,1 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la; for p in one thr; do echo "#### $p"; timeout 150 bash pr/lg.sh pr/w-$p; [ -s pr/w-$p/p.wasm ] || exit 1; done; timeout 200 bash pr/mr.sh one thr; echo Q2-DONE

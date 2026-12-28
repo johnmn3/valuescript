@@ -1,0 +1,23 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la')
+import dag
+from dag import *
+g=collections.Counter();c=collections.Counter()
+for f in F:
+    p=f[0]; k='VS own' if 'valuescript' in p or p.startswith('libvs') else 'user' if 'home%user%um%' in p or p.startswith('um') else 'clojure-1.12.5' if 'clojure-1.12' in p else 'libs'
+    g[k]+=f[2];c[k]+=1
+print({k:(c[k],round(v,1)) for k,v in g.items()})
+# again without VS's own files
+keep=[i for i,f in enumerate(F) if not('valuescript' in f[0] or f[0].startswith('libvs'))]; m={o:j for j,o in enumerate(keep)}
+def through(i,seen):
+    r=set()
+    for x in dag.dep[i]:
+        if x in m: r.add(m[x])
+        elif x not in seen: seen.add(x); r|=through(x,seen)
+    return r
+nd=[through(i,set()) for i in keep]
+dag.dep=nd; dag.F=[F[i] for i in keep]; dag.wt=[wt[i] for i in keep]; dag.n=len(keep); dag.tot=sum(dag.wt)
+cp=[];
+for i in range(dag.n): cp.append(dag.wt[i]+max((cp[x] for x in nd[i]),default=0))
+dag.cp=cp
+print(dag.n,'files %.0f s'%dag.tot,'chain %.0f'%max(cp))
+for k in (2,3,4): print(k,'ideal %.0f'%dag.sched(k,0),'phases of 2: %.0f 3: %.0f 4: %.0f'%tuple(dag.phased(k,5,P)[0] for P in (2,3,4)))

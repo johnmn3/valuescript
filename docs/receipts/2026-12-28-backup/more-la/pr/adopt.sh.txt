@@ -1,0 +1,4 @@
+# adopt.sh: red (the old spelling, new loader: must say so) then green (export spelt right) for the two thread programs
+cd /tmp/claude-0/s/034846819771/scratchpad/la; source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la
+timeout 60 bash pr/mr.sh thrv > pr/adopt.red 2>&1; grep -a 'rc \|adopt\|crash' pr/adopt.red | head -4
+for t in thrv thr; do sed -i 's/\x05adpot\x00/\x05adopt\x00/' pr/w-$t/p.wasm; echo "== $t"; timeout 100 bash pr/mr.sh $t; done; echo ADOPT-DONE

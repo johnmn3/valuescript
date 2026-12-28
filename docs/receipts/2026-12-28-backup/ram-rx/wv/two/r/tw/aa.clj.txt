@@ -1,0 +1,2 @@
+(ns tw.aa)
+(defn a [x] [:a2 x])

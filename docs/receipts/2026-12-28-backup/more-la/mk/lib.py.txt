@@ -1,0 +1,9 @@
+import sys
+H='/tmp/claude-0/s/034846819771/scratchpad/la/ru/'
+sh=open(H+'bbt-new.clj').read(); sh=sh[:sh.index('(def def-words')]
+for k in 'ab':
+    s=open(k+'-session.vs').read(); s=s[s.index('(def def-words'):s.index(';; ── the partition')]
+    n='ses'+k
+    open(k+'.clj','w').write(sh.replace('(ns ses ',f'(ns {n} ')+s)
+t=open(H+'T/test/vs/run_edit_reuse_test.vs').read(); t=t[t.index('(defn- marks ['):]
+open('t.clj','w').write(open('b.clj').read()+"\n(ns t (:require [clojure.test :refer [deftest is testing run-tests]]))\n(alias 'ses 'sesb)\n"+t+"\n(run-tests 't)\n")

@@ -1,0 +1,115 @@
+diff -ru a/toolchain/engine-prebuilt/PIN.md b/toolchain/engine-prebuilt/PIN.md
+--- a/toolchain/engine-prebuilt/PIN.md	2026-12-26 11:31:30.915243717 +0000
++++ b/toolchain/engine-prebuilt/PIN.md	2026-12-26 11:34:08.981432804 +0000
+@@ -120,6 +120,8 @@
+ 
+ The pack's engine key (the sha256 of each of the engine's own sources, \`check-pin.sh --engine-key\`) is written beside its
+ source key in \`PIN-<host>.txt\` as \`ENGINE_KEY=\`; copy it into the host's \`ENGINE_PREBUILT_ENGINE_KEY\` in \`pin.h\`.
++\`RECORDS=\` beside them is git's id of the pack's \`records/\`: copy it into \`ENGINE_PREBUILT_RECORDS\`. \`check-pin.sh\`
++refuses a main whose records are neither the pinned pack's nor the pinned release's; a \`vs release cut\` needs no pack.
+ \`check-pin.sh\` refuses a pin whose engine key is not the tree's, and \`fetch.sh\` in a dev tree says "STALE for this tree"
+ before it downloads. A change under \`src/engine/aot\` therefore needs a new pack before it lands.
+ 
+diff -ru a/toolchain/engine-prebuilt/build-and-pack.sh b/toolchain/engine-prebuilt/build-and-pack.sh
+--- a/toolchain/engine-prebuilt/build-and-pack.sh	2026-12-26 11:31:11.910612154 +0000
++++ b/toolchain/engine-prebuilt/build-and-pack.sh	2026-12-26 11:34:08.980492036 +0000
+@@ -745,6 +745,10 @@
+ if [ -n "$srckey" ]; then
+   echo "SOURCE_KEY=$srckey" >> "$dest/PIN-$host.txt"
+   echo "SOURCE_KEY=$srckey"
++  # the records its ready-made library parts are of (git's id of records/): pin.h's ENGINE_PREBUILT_RECORDS
++  records=$(git -C "$tree" rev-parse HEAD:records)
++  echo "RECORDS=$records" >> "$dest/PIN-$host.txt"
++  echo "RECORDS=$records"
+ else
+   echo "build-and-pack: the tree had changes: no source key, and this pack is not one to pin" >&2
+ fi
+diff -ru a/toolchain/engine-prebuilt/check-pin.sh b/toolchain/engine-prebuilt/check-pin.sh
+--- a/toolchain/engine-prebuilt/check-pin.sh	2026-12-26 11:31:11.910579305 +0000
++++ b/toolchain/engine-prebuilt/check-pin.sh	2026-12-26 11:34:08.979675962 +0000
+@@ -49,6 +49,10 @@
+ # pin.h carries it per host as ENGINE_PREBUILT_ENGINE_KEY; build-and-pack.sh writes it into PIN-<host>.txt (--engine-key
+ # HEAD); fetch.sh compares it to the working tree's before it downloads a pack; a pinned host whose key differs from
+ # <rev>'s, or that names none, is refused below.
++# THE RECORDS a user gets: a pack carries what the factory made from records/ (the libraries' ready-made parts), so
++# records/ on main are the pinned pack's (git's id of records/, ENGINE_PREBUILT_RECORDS in pin.h) or the pinned release's
++# (records/ of the commit that brought RELEASE.edn's present chain; docs/procedure.md 1a: the two move together).
++# A cut or a refreeze is the second and needs no pack (John, 2026-12-09, above). Refused: records changed with neither.
+ set -euo pipefail
+ sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
+ src_key() {
+@@ -58,6 +62,19 @@
+   rm -f "${TMPDIR:-/tmp}/check-pin-src.$$"
+ }
+ 
++release_id() { # the chain <rev>'s RELEASE.edn pins: its base and deltas; a refreeze just made is still the chain it folded
++  local t s
++  t=$(git show "$1:release/RELEASE.edn" 2>/dev/null | sed -e '/^;;/d' -e 's/ :pair {.*//')
++  s=$(grep -o ':sha256 "[0-9a-f]*"' <<< "$t" | cut -d'"' -f2)
++  case "$s" in *[!0-9a-f]*) ;; *) s=$(sed -n 's/.* :refrozen {:deltas \[\([^]]*\)\] :from "\([0-9a-f]*\)".*/\2 \1/p' <<< "$t" | tr -d '"' | grep . || echo "$s") ;; esac
++  echo $s
++}
++release_records() { # git's id of records/ at the oldest commit with <rev>'s release; empty when a shallow clone may hide it
++  local id c old=""
++  id=$(release_id "$1")
++  for c in $(git log --format=%H "$1" -- release/RELEASE.edn); do [ "$(release_id "$c")" != "$id" ] || old=$c; done
++  if [ -n "$old" ] && ! grep -qs "$old" "$(git rev-parse --git-path shallow)"; then git rev-parse -q --verify "$old:records" || true; fi
++}
+ engine_names() { # the non-Windows names of ENGINE_SOURCES, from engine-sources.h on stdin, in list order
+   awk '/ENGINE_SOURCES\[\] *= *\{/ {on=1; next} on && (/^#ifdef _WIN32/ || /^ *0\}/) {exit} on {while (match($0, /"[^"]+"/)) {print substr($0, RSTART+1, RLENGTH-2); $0=substr($0, RSTART+RLENGTH)}}'
+ }
+@@ -114,7 +131,9 @@
+ key=$(src_key "$rev")
+ ekey=$(engine_key "$rev")
+ 
+-bad=0 n=0 host="" commit="" skey="" ekey_pin=""
++recs=$(git rev-parse -q --verify "$rev:records" || true)
++
++bad=0 n=0 host="" commit="" skey="" ekey_pin="" precs="" rrecs=""
+ end_block() {
+   if [ -n "$commit" ]; then
+     n=$((n + 1))
+@@ -126,8 +145,15 @@
+       echo "check-pin: ${host:-?} is pinned to a pack of other ENGINE sources (pack ${ekey_pin:-names none}, $rev $ekey): the engine sources of $rev (src/engine/aot, the list in engine-sources.h) are not the ones its pack was built from, so bin/vs would fetch the pack and find the engine stale. Cut a new pack: toolchain/engine-prebuilt/build-and-pack.sh (PIN.md), then pin it with its ENGINE_KEY" >&2
+       bad=1
+     fi
++    if [ "$precs" != "$recs" ]; then
++      rrecs=${rrecs:-$(release_records "$rev")}
++      if [ "$rrecs" != "$recs" ]; then
++        echo "check-pin: ${host:-?}: records/ of $rev ($recs) are neither the pinned pack's (${precs:-names none}) nor the pinned release's (${rrecs:-unknown here, fetch more history}): ship them as a delta (bin/vs release cut, docs/procedure.md 1a; no pack needed), or build the pack of $rev and pin it with its RECORDS" >&2
++        bad=1
++      fi
++    fi
+   fi
+-  host="" commit="" skey="" ekey_pin=""
++  host="" commit="" skey="" ekey_pin="" precs=""
+ }
+ while read -r x y z _; do
+   case "$x" in
+@@ -139,6 +165,7 @@
+         ENGINE_PREBUILT_PIN_COMMIT) commit=$z ;;
+         ENGINE_PREBUILT_SOURCE_KEY) skey=$z ;;
+         ENGINE_PREBUILT_ENGINE_KEY) ekey_pin=$z ;;
++        ENGINE_PREBUILT_RECORDS) precs=$z ;;
+       esac ;;
+   esac
+ done <<< "$pinh"
+diff -ru a/toolchain/engine-prebuilt/pin.h b/toolchain/engine-prebuilt/pin.h
+--- a/toolchain/engine-prebuilt/pin.h	2026-12-26 11:31:30.915243717 +0000
++++ b/toolchain/engine-prebuilt/pin.h	2026-12-26 11:34:08.981050856 +0000
+@@ -27,6 +27,7 @@
+ #define ENGINE_PREBUILT_SHA256 "5b0aee61235832735785058e22877c888ad658522d9a3fae0d3b07175862290d" /* raw tar 1,241,559,040 B; fetched as .zst or .gz */
+ #define ENGINE_PREBUILT_SOURCE_KEY "31b477beaecd33f8"
+ #define ENGINE_PREBUILT_ENGINE_KEY "0d69fcf76ba1f467"
++#define ENGINE_PREBUILT_RECORDS "db6551d2bc7ceeb545dfa9bc9a1c54fd456b86ff"
+ #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
+ #define ENGINE_PREBUILT_PIN_COMMIT ""
+ #define ENGINE_PREBUILT_PIN_BASE ""
+@@ -79,6 +80,7 @@
+ #define ENGINE_PREBUILT_SHA256 "b7dd1c344e22356e60f350a531e71585e70b0ae6c93a955ac4fce9fa6c342232" /* raw tar 1,305,712,640 B; fetched as .zst or .gz */
+ #define ENGINE_PREBUILT_SOURCE_KEY "31b477beaecd33f8"
+ #define ENGINE_PREBUILT_ENGINE_KEY "0d69fcf76ba1f467"
++#define ENGINE_PREBUILT_RECORDS "db6551d2bc7ceeb545dfa9bc9a1c54fd456b86ff"
+ #else
+ #define ENGINE_PREBUILT_PIN_COMMIT ""
+ #define ENGINE_PREBUILT_PIN_BASE ""

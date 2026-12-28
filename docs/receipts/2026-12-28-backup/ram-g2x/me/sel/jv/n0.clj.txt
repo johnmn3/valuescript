@@ -1,0 +1,5 @@
+;; the whole stream for front9: a selection's deps part is what bundle-deps says of the selected bundle
+(let [full "/dev/shm/g2x/whole9/742ab6d872b8e73709b1f5d9" w "/dev/shm/g2x/me/n1/w/" ls (fn [n] (str/split-lines (r/read-bytes (str w n))))]
+  (doseq [n ["core" "um" "c212"]]
+    (let [o (str w "sel-" n)] (r/mkdirs! o) (with-out-str (served/select full o (ls n)))
+      (at n "deps as made of its bundle" (= (r/read-bytes (str o "/eve.vsrb.deps")) (r/bundle-deps (r/read-bytes (str o "/eve.vsrb"))))))))

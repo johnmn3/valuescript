@@ -1,0 +1,15 @@
+#!/bin/bash
+# run.sh <from> : one bounded slice (<=280 s) of the count, resumed after a form that ends the process
+source /home/user/k6logs/env
+W=/tmp/claude-0/s/034846819771/scratchpad/la/ecount; export VSROOT=/home/user/valuescript
+cd $W; t0=$SECONDS; n=${1:-0}
+while [ $((SECONDS-t0)) -lt 270 ]; do
+  left=$((280-(SECONDS-t0)))
+  timeout $left /home/user/valuescript/bin/vs run $W/evcount.vs $W/cases.bin $n > $W/s.$n.out 2> $W/s.$n.err; rc=$?
+  last=$(grep -a '^@' $W/s.$n.out | tail -1 | tr -d @); fin=$(grep -a '^=' $W/s.$n.out | tail -1 | cut -f1 | tr -d =)
+  echo "from $n rc $rc last ${last:-none} finished ${fin:-none} at $((SECONDS-t0)) s: $(tail -c 200 $W/s.$n.err | tr '\n' ' ')"
+  grep -aq '^DONE' $W/s.$n.out && { echo ALL-DONE; exit 0; }
+  [ -z "$last" ] && { echo NO-START; exit 1; }
+  if [ $rc = 124 ]; then n=$((${fin:-$((n-1))}+1)); echo "NEXT $n (cut in $last)"; exit 0; fi
+  echo "$last" >> $W/died; n=$((last+1))
+done; echo "NEXT $n"

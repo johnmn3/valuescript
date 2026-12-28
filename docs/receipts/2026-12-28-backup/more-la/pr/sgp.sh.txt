@@ -1,0 +1,8 @@
+# sgp.sh <stream dir>...: each program linked two ways and built: whole (today's builder, the worker mesh's module) and as a delta over the threaded core
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; O=$PWD/src/engine/aot/out; cd $A
+SO=/root/.cache/vs/aot/1d4241d392d49d341ce87a70b47ad8662ecf7c58ab3e8da3b85e58e46f4226b4/linux-x86_64.174fde3f/module.so; ms() { echo $(( $(date +%s%N)/1000000 )); }
+F="-W exceptions=y -W shared-memory=y -W threads=y -W max-wasm-stack=67108864"; WT="wasmtime run $F --allow-precompiled --preload env=fit/env.wasm --preload c=nb/o/imgc.cwasm --preload bl=pr/bl.wasm"
+for p in "$@"; do W=pr/sw-$p; D=pr/sd-$p; rm -rf $W $D; mkdir -p $W/r0 $D; cp $p/m*.wasm $W/r0/; cp $p/m*.wasm $D/; cp $p/p.rec $W/; cp $p/p.rec $D/; echo "== $p"
+ $O/vs-load --dir $W::/ --dir $K::/vs1 $SO pairlink valuescript.wasm program mesh p.rec > $W/o 2> $W/e; echo "whole mesh link rc $?"; python3 pr/side.py $W/e $W/p.wasm; s=$(ms); $O/vs-aot --build $W/p.wasm > $W/so 2> $W/be; echo "whole native rc $? $(( $(ms)-s )) ms $(stat -c %s $(tail -1 $W/so)) B"
+ timeout 120 $WT --dir $A/$D::/ --dir $A/pr::/vs1 nb/tc-b.wasm pairlink core.wasm program delta 22184 0 image p.rec > $D/o 2> $D/e < /dev/null; echo "delta link rc $?"; grep unresolved $D/e | sort | uniq -c | head -5
+ s=$(ms); $O/vs-aot --build $D/p.wasm > $D/so 2> $D/be; echo "delta native rc $? $(( $(ms)-s )) ms $(stat -c %s $(tail -1 $D/so)) B"; done; echo SGP-DONE

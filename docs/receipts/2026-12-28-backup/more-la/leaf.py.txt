@@ -1,0 +1,41 @@
+# leaf.py <dir>: ev/d-<dir>.wasm with each session-heap leaf address (i32.const) made an l.<text> import -> ev/l-<dir>.wasm
+import re,subprocess,sys
+S='/tmp/claude-0/s/034846819771/scratchpad/la/'; d=sys.argv[1]
+def sl(v):
+    o=b''
+    while 1:
+        b=v&127; v>>=7
+        if v: o+=bytes([b|128])
+        else: return o+bytes([b])
+# end of the image's baked data
+img=open('/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm','rb').read()
+dd=subprocess.run(['wasm-objdump','-x','-j','Data','/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm'],capture_output=True,text=True).stdout
+end=0
+for m in re.finditer(r'segment\[\d+\].*size=(\d+) - init i32=(\d+)',dd): end=max(end,int(m[1])+int(m[2]))
+print('baked data ends',end)
+rec=open(S+d+'/p.rec','rb').read()
+wat=subprocess.run(['wasm2wat','--enable-all',S+'ev/d-%s.wasm'%d],capture_output=True,text=True,check=True).stdout
+vals={int(x) for x in re.findall(r'i32\.const (\d+)',wat)}
+hit={};miss=[]
+for v in sorted(vals):
+    if v<end or v&7 or v<65536: continue
+    k=sl(v); i=rec.find(k); t=None
+    while i>=0:
+        p=i+len(k); n=rec[p]; p+=1
+        if n>127: n=(n&127)|rec[p]<<7; p+=1
+        b=rec[p:p+n]
+        if n and len(b)==n and all(c>=32 or c in(0,1,2,9,10,13) for c in b): t=b;break
+        i=rec.find(k,i+1)
+    if t is None: miss.append(v)
+    else: hit[v]=t
+print('constants above it: leaves',len(hit),'not found',miss[:20])
+g=len(re.findall(r'\(import "[^"]*" "[^"]*" \(global',wat))+len(re.findall(r'^  \(global',wat,re.M))
+assert g==0,g
+imps='';idx={}
+for n,(v,t) in enumerate(hit.items()):
+    idx[v]=n; imps+='  (import "l" "%s" (global i32))\n'%''.join('\\%02x'%c for c in t)
+wat=re.sub(r'i32\.const (\d+)',lambda m:'global.get %d'%idx[int(m[1])] if int(m[1]) in idx else m[0],wat)
+i=wat.index('  (import'); wat=wat[:i]+imps+wat[i:]
+open(S+'l.wat','w').write(wat)
+subprocess.run(['wat2wasm','--enable-all',S+'l.wat','-o',S+'ev/l-%s.wasm'%d],check=True)
+print(list(hit.values())[:12])

@@ -1,0 +1,2 @@
+s=open('/dev/shm/g2x/slow/mp/m.vs').read(); i=s.index('(def pairs'); j=s.index('(let [root "out/o1"]'); k=s.index('(let [root "out/n1"]')
+open('/dev/shm/g2x/slow/mp/mo.vs','w').write('(ns mo "the writer as it is, over one session, once"\n  (:require [vs.tco.records :as o]))\n'+s[i:j]+s[j:k])

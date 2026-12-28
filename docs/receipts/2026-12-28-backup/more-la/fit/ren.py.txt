@@ -1,0 +1,15 @@
+# ren.py <threaded image> <out> <env.wat>: `_start` renamed (a library to wasmtime), and the memory module it imports
+import sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la/nb')
+from w import *
+B=open(sys.argv[1],'rb').read(); S={s[0]:s for s in secs(B)}
+a,e=S[7][1],S[7][2]; x=B[a:e]; assert x.count(b'\x06_start')==1; B2=B[:a]+x.replace(b'\x06_start',b'\x06_st__t')+B[e:]
+open(sys.argv[2],'wb').write(B2)
+imps=imports(B,S[2]); print(len(imps),'imports', len(B),'bytes'); n,p=u(B,S[2][1])
+for _ in range(n):
+    l,p=u(B,p); m=B[p:p+l]; p+=l; l,p=u(B,p); f=B[p:p+l]; p+=l; k=B[p]; p+=1
+    if k==0: _,p=u(B,p)
+    elif k==2:
+        fl=B[p]; lo,p=u(B,p+1); hi=None
+        if fl&1: hi,p=u(B,p)
+        print('memory',m,f,fl,lo,hi); open(sys.argv[3],'w').write('(module (memory (export "memory") %d %d shared))'%(lo,hi))
+    else: raise SystemExit((m,f,k))

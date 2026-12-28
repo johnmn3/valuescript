@@ -1,0 +1,5 @@
+A=/tmp/claude-0/s/034846819771/scratchpad/la; S=/home/user/k6logs/share; cd $A
+cat > pr/q1.sh <<'X'
+cd /tmp/claude-0/s/034846819771/scratchpad/la; bash pr/jd.sh one thr > pr/jd.log 2>&1; bash pr/mr.sh one thr > pr/mr.log 2>&1; bash ar/run.sh > ar/run.log 2>&1; echo Q1-DONE
+X
+PRIO=2 $S bash pr/q1.sh; cut -c1-260 pr/jd.log; cut -c1-300 pr/mr.log; tail -22 ar/run.log

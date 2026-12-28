@@ -1,0 +1,1 @@
+(ns m1 (:require x.t1 x.t2 x.t3 x.t6))

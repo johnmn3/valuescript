@@ -1,0 +1,41 @@
+# through share: (1) one seat of every public class of TeaVM's class library; (2) the four commons-io classes: whose C it is; the -O tiers
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; cd $S; C=/root/.cache/ejt-track-b; [ $(df -m / | tail -1 | awk '{print $4}') -ge 1200 ] || exit 9
+K=$(ls -dt $C/seat-classes-* | head -1); B=$C/wasi-sdk-b7d4d944c88503e4/wasi-sdk-27.0-x86_64-linux/bin/clang
+CL=$(find /root/.m2 $C/dl -name 'teavm-classlib-0.14.1.jar' | head -1)
+python3 -I - $CL $K > t/jdk.txt <<'P'
+import zipfile,sys,os
+n=set(x for x in zipfile.ZipFile(sys.argv[1]).namelist())
+for r,_,f in os.walk(sys.argv[2]+'/spatch'):
+    for x in f: n.add(os.path.relpath(os.path.join(r,x),sys.argv[2]+'/spatch'))
+o=set()
+for x in n:
+    p='org/teavm/classlib/java/'
+    if x.startswith(p) and x.endswith('.class') and '$' not in x:
+        d,b=x[len(p):].rsplit('/',1) if '/' in x[len(p):] else ('',x[len(p):])
+        if b.startswith('T') and len(b)>7 and b[1].isupper(): o.add('java.'+(d.replace('/','.')+'.' if d else '')+b[1:-6])
+print('\n'.join('? '+x for x in sorted(o)))
+P
+echo "jdk list $(wc -l < t/jdk.txt)"
+ms() { echo $(( $(date +%s%N)/1000000 )); }
+CF="--target=wasm32-wasip1 -w -iquote . -D_WASI_EMULATED_MMAN -D_WASI_EMULATED_SIGNAL -D_WASI_EMULATED_PROCESS_CLOCKS -mllvm -wasm-enable-sjlj -mllvm -wasm-use-legacy-eh=false"
+LF="-lwasi-emulated-mman -lwasi-emulated-signal -lwasi-emulated-process-clocks -lsetjmp -Wl,--stack-first -Wl,-z,stack-size=8388608 -Wl,--max-memory=1073741824 -Wl,--export=vs_seat_alloc -Wl,--export=vs_seat_answer -Wl,--export=vs_seat_out"
+sdk() { # <name> <opt>
+  cd $S/gen/$1/c; [ -f part0.c ] || python3 -I $S/split4.py all.c 4 > /dev/null; t=$(ms); for i in 0 1 2 3; do $B $CF -$2 -c part$i.c -o part$i.o 2> ../p$i.log & done; wait; $B --target=wasm32-wasip1 part?.o $LF -o ../$2.wasm 2> ../link.log; echo "$1 clang -$2 rc $? $(( $(ms)-t )) ms wasm $(stat -c %s ../$2.wasm)"; rm -f part?.o; head -3 ../link.log | cut -c1-200; grep -h error ../p?.log | head -4 | cut -c1-200; cd $S; }
+aot() { rm -rf $S/aotc; mkdir -p $S/aotc; t=$(ms); XDG_CACHE_HOME=$S/aotc /home/user/valuescript/src/engine/aot/out/vs-aot --build $S/gen/$1/$2.wasm > $S/gen/$1/aot.log 2>&1; echo "$1 vs-aot of -$2 rc $? $(( $(ms)-t )) ms so $(find $S/aotc -name '*.so' -printf '%s ')"; grep 'compiled in\|C files' $S/gen/$1/aot.log | cut -c1-160; rm -rf $S/aotc; }
+for n in jdk four; do J=/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar; echo "== $n load $(cut -d' ' -f1 /proc/loadavg)"; s=$(ms); bash genc.sh $S/t/$n.txt $J; echo "$n gen+javac+TeaVM $(( $(ms)-s )) ms"
+  [ -f gen/$n/c/all.c ] || { tail -5 gen/$n/gen.log gen/$n/javac.log gen/$n/teavm.log 2>/dev/null | cut -c1-300; continue; }
+  cp /home/user/valuescript/src/engine/sister-c/c/vsbridge.h gen/$n/c/
+  (cd gen/$n/c; python3 -I - <<'P'
+import os
+g={}
+for r,_,f in os.walk('.'):
+    for x in f:
+        if not x.endswith('.c') or x=='all.c' or x.startswith('part'): continue
+        p=os.path.relpath(os.path.join(r,x),'.'); k='callsites/strings/runtime'
+        if p.startswith('classes/'):
+            q=p[8:]; k='the user jar' if q.startswith('org/apache') else 'dispatch (generated per seat)' if q.startswith('SeatDispatch') else 'seat runtime' if q.startswith('SisterSeat') else 'JDK (TeaVM)'
+        g.setdefault(k,[0,0]); g[k][0]+=1; g[k][1]+=os.path.getsize(os.path.join(r,x))
+for k,v in sorted(g.items(),key=lambda x:-x[1][1]): print('   C by owner:',k,v[0],'files',v[1]//1024,'KB')
+P
+)
+  sdk $n O2; aot $n O2; [ $n = four ] && for o in O1 O0; do sdk $n $o; aot $n $o; done; rm -rf gen/$n; done

@@ -1,0 +1,1 @@
+setsid bash -c 'sleep 1; python3 -I -c "sum(range(40000000))"; sleep 1' & P=$!; python3 -I /tmp/claude-0/s/034846819771/scratchpad/bench/samp.py /dev/shm/rx/pp/st $P $(date +%s%N) & wait

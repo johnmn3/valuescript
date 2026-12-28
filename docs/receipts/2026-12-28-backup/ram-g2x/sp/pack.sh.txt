@@ -1,0 +1,13 @@
+#!/bin/bash
+# one step (the first one missing) of vs build --seat-pack over the user-shaped tree with my changes laid over it (nothing of the launch agent's tree is written)
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+D=/tmp/claude-0/s/034846819771/scratchpad/g2x/seat; A=/tmp/claude-0/s/034846819771/scratchpad/bench/after; S=/dev/shm/g2x/sp
+[ "$(/home/user/k6logs/ram | tr -dc 0-9)" -ge 5000 ] && [ "$(df -m / | awk 'NR==2{print $4}')" -ge 3000 ] || { echo "ram or disk short: $(/home/user/k6logs/ram) $(df -m / | tail -1)"; exit 9; }
+exec 9< $A; rm -rf $S/u/src/vs
+mount -t overlay overlay -o lowerdir=$A,upperdir=$S/u,workdir=$S/w $A || exit 8
+mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$S/cu,workdir=$S/cw /root/.cache || exit 8   # what it builds goes to memory, not to /
+for f in toolchain/vs-build.vs src/engine/sister-c/seat-build.vs; do cmp -s $D/old/$f /proc/self/fd/9/$f || { cmp -s $D/new/$f /proc/self/fd/9/$f || { echo "$f is not the one I changed"; exit 7; }; }; cp $D/new/$f $A/$f; done
+cd $A; echo "start $(TZ=America/New_York date '+%-I:%M:%S %p ET') $(git log -1 --format=%h)"; s=$(date +%s%N)
+setsid env PATH=/home/user/k6logs/guard:$PATH timeout ${LIM:-300} bin/vs build ${1:---seat-pack} /dev/shm/g2x/sp/m > $S/out 2>&1 < /dev/null & P=$!
+( while kill -0 $P 2>/dev/null; do [ "$(df -m / | awk 'NR==2{print $4}')" -ge 300 ] && [ "$(/home/user/k6logs/ram | tr -dc 0-9)" -ge 600 ] || { echo "VOID: / under 300 MB or memory under 600 MB" >> $S/void; kill -TERM -- -$P; }; sleep 2; done ) &
+python3 -I $D/rt/samp.py $S/proc $P $s & wait $P; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms"; wait; cut -c1-400 $S/out | tail -20

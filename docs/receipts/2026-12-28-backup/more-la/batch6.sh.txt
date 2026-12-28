@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la/ren; uptime
+VS_CORE=vs timeout 300 /home/user/valuescript/bin/vs run ren.vs </dev/null 2>&1 | cut -c1-300; ls -a big | wc -l; ls -a up2; echo BATCH6 DONE

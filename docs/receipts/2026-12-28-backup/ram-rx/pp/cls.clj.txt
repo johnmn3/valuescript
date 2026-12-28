@@ -1,0 +1,13 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[clojure.string :as str])
+(let [f "/dev/shm/rx/pp/after/vs/main/java.vs" t (shim/src f)
+      i (.indexOf t "(def ^:private builtin-prefixes") j (.indexOf t "(defn- java-builtin*") root "/tmp/claude-0/s/034846819771/scratchpad/bench/after"]
+  (println i j)
+  (create-ns 'jb) (binding [*ns* (find-ns 'jb)] (refer 'clojure.core) (alias 'str 'clojure.string) (require '[clojure.string :as str]) (alias 'rd 'vs.main.read)
+    (eval '(defn text [_ p] (slurp p)))
+    (when (neg? i) (println (re-find #"(?m)^.*builtin-prefixes.*$" t)))
+    (when-not (neg? i) (eval (read-string (subs t i))))
+    (eval (read-string (subs t j)))
+    (let [r ((resolve 'jb/java-builtin*) {:vsroot root})] (println (count r) (take 5 r) (last r))
+      (doseq [d ["inst" "um"]] (spit (str "/dev/shm/rx/pp/rows/" d "/classes") (str/join "\n" r))))))
+(shutdown-agents)

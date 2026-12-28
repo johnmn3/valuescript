@@ -1,0 +1,26 @@
+import sys
+for f in sys.argv[1:]:
+    s=open(f,encoding="utf-8").read(); st=[]; i=0; ln=1; top=0; ok=True
+    P={')':'(',']':'[','}':'{'}
+    while i<len(s):
+        c=s[i]
+        if c=='\n': ln+=1
+        elif c==';':
+            while i<len(s) and s[i]!='\n': i+=1
+            continue
+        elif c=='\\':
+            i+=2; continue
+        elif c=='"':
+            i+=1
+            while s[i]!='"':
+                if s[i]=='\n': ln+=1
+                if s[i]=='\\': i+=1
+                i+=1
+        elif c in '([{':
+            if s[i-1]=='\n' and st: print(f,"line",ln,"opens inside a form begun at",st[0][1]); ok=False; break
+            st.append((c,ln))
+        elif c in ')]}':
+            if not st or st[-1][0]!=P[c]: print(f,"line",ln,"unmatched",c,st[-1:] ); ok=False; break
+            st.pop()
+        i+=1
+    print(f,"ok" if ok and not st else "BAD",st[:2])

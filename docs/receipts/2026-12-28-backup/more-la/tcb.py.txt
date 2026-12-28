@@ -1,0 +1,6 @@
+# tcb.py <link-mesh.err> <out.json>: the sidecar mesh-link-outputs writes
+import sys
+m=dict(w.split('=',1) for l in open(sys.argv[1]) if l.startswith('MESH ') for w in l[5:].split() if '=' in w)
+s=', '.join('"%s"'%x for x in m['setters'].split(',') if x)
+o='{"tcb_base": %s, "tcb_size": %s, "max_data_end": %s, "region_ctr_target": %s, "mem_initial": %s, "mem_maximum": %s, "image_globals": %s, "setters": [%s], "queue_capacity": %s, "max_workers": %s, "ks_sync": %s, "snap": {"globals": %s, "area": %s, "exports": ["vs_boot", "vs_run", "vs_restore"]}, "header_size": %s, "region_size": %s}'%(m['tcb_base'],m['tcb_size'],m['max_data_end'],m['region_ctr_target'],m['mem_initial'],m['mem_maximum'],m['image_globals'],s,m['queue_capacity'],m['max_workers'],'true' if m['ks_sync']=='1' else 'false',m['snap_globals'],m['snap_area'],m['header_size'],m['region_size'])
+open(sys.argv[2],'w').write(o)

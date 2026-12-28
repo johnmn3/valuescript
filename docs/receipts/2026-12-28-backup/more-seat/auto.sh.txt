@@ -1,0 +1,4 @@
+# the automatic seat: vs run builds it for the classes the program names. auto.sh <file.vs> [vs|cohost]
+source /home/user/k6logs/env; unset VS_SEAT; D=/tmp/claude-0/s/034846819771/scratchpad/seat/auto; mkdir -p $D; cp $1 $D/; cd $D
+export VS_CLJ_ROOTS=/home/user/um-deps/roots/commons-io-2.20.0:/tmp/claude-0/s/034846819771/scratchpad/seat/fix; [ "${2:-vs}" = vs ] && export VS_CORE=vs
+s=$(date +%s%N); /home/user/valuescript/bin/vs run $D/$(basename $1); echo "rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; df -h / | tail -1

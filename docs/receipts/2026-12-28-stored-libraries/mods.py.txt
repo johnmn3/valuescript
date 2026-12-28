@@ -1,0 +1,26 @@
+# mods.py: modules built inside each compile session, from the kept file lists: a module is a folder of aot/ with its .so; built from its first file to its .so
+import gzip,re
+B='/tmp/claude-0/s/034846819771/scratchpad/bench/runs/'
+def run(name,wins,t0):
+    M={}
+    for l in gzip.open(B+name+'/kept/files.txt.gz','rt'):
+        p=l.rstrip('\n').split(' ',4)
+        if len(p)<5: continue
+        m=re.match(r'\./\.cache/vs/aot/([0-9a-f]{64})/(.+)',p[4])
+        if m and p[3]=='f': M.setdefault(m[1],[]).append((float(p[0])-t0,m[2]))
+    print(name,len(M),'module folders in all')
+    for n,a,z in wins:
+        q=[]
+        for k,f in M.items():
+            e=[t for t,x in f if x.endswith('.so')]
+            if e and a<=max(e)<z: q.append((min(t for t,_ in f),max(e)))
+        q.sort(); u=0; end=a
+        for s,e in q:
+            s=max(s,end); 
+            if e>s: u+=e-s; end=e
+        print('  %-10s %4d modules, wall time with a module being built %.1f s of %.1f s'%(n,len(q),u,z-a))
+run('after-3',[('session',99.680+2.667,396.177+2.667+2.5)],1798431760.509)
+s=int(open(B+'opt3-empty/start').read())/1e9
+run('opt3-empty',[('session',103.849,403.023)],s)
+s=int(open(B+'opt3-stored/start').read())/1e9
+run('opt3-stored',[('session 1',116.376,195.128),('session 2',278.288,368.940)],s)

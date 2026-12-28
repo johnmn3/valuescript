@@ -1,0 +1,20 @@
+import re
+b=open('/tmp/claude-0/s/034846819771/scratchpad/la/dl/p.rec','rb').read()
+i=b.index(b'cons cohost.core/cons'); 
+seg=b[i:i+60000]
+names=re.findall(rb'(\S+) cohost\.core/(\S+)',b[:15000])
+# leaves are cut in 3-ish chunks: join texts
+def leb(i):
+    r=s=0
+    while 1:
+        x=b[i]; i+=1; r|=(x&127)<<s; s+=7
+        if x<128: return r,i
+p=0; txt=b''
+for rec in range(2):
+    t,p=leb(p); f,p=leb(p); k,p=leb(p); n,p=leb(p); p+=n; nl,p=leb(p)
+    for _ in range(nl):
+        a,p=leb(p); l,p=leb(p); s=b[p:p+l]; p+=l
+        if rec==1: L=txt; txt+=(s if b'cohost' in s or len(s)>300 else b'')
+    m,p=leb(p)
+w=txt.decode().split(); NM=[x.split('/',1)[1] for x in w if x.startswith('cohost.core/')]
+print(len(txt),len(NM),NM[:5]); open('/tmp/claude-0/s/034846819771/scratchpad/la/ev/names.txt','w').write(' '.join(NM))

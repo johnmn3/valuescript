@@ -1,0 +1,24 @@
+import bisect,collections,subprocess,sys
+sys.path.insert(0,'nb')
+from w import *
+so=open('dev.so').read().split()[0]
+sy=sorted((int(l.split()[0],16),l.split()[2]) for l in subprocess.run(['nm',so],capture_output=True,text=True).stdout.splitlines() if len(l.split())==3 and l.split()[1] in 'tT')
+A=[a for a,_ in sy]; D='/home/user/valuescript/src/vs/kernel/wasm/'
+K=open(D+'kernel.wasm','rb').read(); S={s[0]:s for s in secs(K)}; kb=bodies(K,S[10]); kn=len([i for i in imports(K,S[2]) if i[0]==0]) if 2 in S else 0
+X=open(D+'valuescript-dev.wasm','rb').read(); T={s[0]:s for s in secs(X)}; xn=len([i for i in imports(X,T[2]) if i[0]==0]); xb=bodies(X,T[10])
+n,p=u(K,S[7][1]); nm={}
+for _ in range(n):
+    l,p=u(K,p); x=K[p:p+l].decode(); p+=l; k=K[p]; f,p=u(K,p+1)
+    if k==0: nm.setdefault(body(K,*kb[f-kn])[0],[]).append(x)
+c=collections.Counter()
+for l in open('prof.out'):
+    f,o=l.split(); o=int(o,16)
+    if f.split('/')[-1]!=so.split('/')[-1]: c[f.split('/')[-1]]+=1; continue
+    c[sy[bisect.bisect(A,o)-1][1]]+=1
+t=sum(c.values()); print('samples',t)
+for k,v in c.most_common(14):
+    e=''
+    if k[0]=='f' and k[1:].isdigit():
+        try: e=nm.get(body(X,*xb[int(k[1:])-xn])[0],'')
+        except Exception as z: e='?'
+    print('%5.1f%% %s %s'%(100*v/t,k,e))

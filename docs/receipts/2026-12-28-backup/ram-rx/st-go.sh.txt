@@ -1,0 +1,2 @@
+unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; T=/dev/shm/rx/st; C=/root/.m2/repository/org/clojure; SP=$(ls $C/spec.alpha/*/*.jar $C/core.specs.alpha/*/*.jar | tr '\n' ':'); O=/dev/shm/rx/st-stream; rm -rf "${O:?}"; mkdir -p $O; cd /dev/shm/rx/after/jv
+s=$SECONDS; timeout 280 java -Xss16m -Xmx3200m -XX:+UseSerialGC -cp $C/clojure/1.12.1/clojure-1.12.1.jar:$SP clojure.main go.clj full $T $O 2>&1 | grep -av Reflection | cut -c1-300; echo "java rc ${PIPESTATUS[0]} $((SECONDS-s)) s"; echo STREAM-END

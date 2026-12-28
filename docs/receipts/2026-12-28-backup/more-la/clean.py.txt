@@ -1,0 +1,17 @@
+# clean.py <label…>: my own la_<label> programs' caches only: run-records dir, its module's snapshots and aot object dir
+import sys,os,glob,hashlib,re,shutil
+S='/tmp/claude-0/s/034846819771/scratchpad/la/'; tot=0
+def sz(p): return sum(os.lstat(os.path.join(d,f)).st_size for d,_,fs in os.walk(p) for f in fs) if os.path.isdir(p) else os.path.getsize(p)
+for l in sys.argv[1:]:
+    for R in glob.glob('/root/.cache/vs/run-records/*/*%la%prog%la_'+l+'.vs'):
+        for w in glob.glob(glob.escape(R)+'/linked-*/la_*.threads.wasm'):
+            h=hashlib.sha256(open(w,'rb').read()).hexdigest()
+            for s in glob.glob('/root/.cache/vs-hosts/vs-embed-native-mesh/'+h+'*'): tot+=sz(s); os.unlink(s); print('snap',os.path.basename(s)[:12])
+        tot+=sz(R); shutil.rmtree(R); print('records',l)
+    st=S+'out/'+l+'/st'
+    if os.path.exists(st):
+        t=open(st,errors='replace').read()
+        for k in set(re.findall(r'-I"?, ?"?/root/\.cache/vs/aot/([0-9a-f]{64})/c|-I/root/\.cache/vs/aot/([0-9a-f]{64})/c',t)):
+            k=k[0] or k[1]; p='/root/.cache/vs/aot/'+k
+            if os.path.isdir(p): tot+=sz(p); shutil.rmtree(p); print('aot',k[:12])
+print('freed MB',tot>>20)

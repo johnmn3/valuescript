@@ -1,0 +1,9 @@
+import sys,os,re
+L=open(sys.argv[1]).read().split('\n'); n=int(sys.argv[2])
+inc=[l for l in L if re.match(r'#include ".*\.c"',l)]; rest=[l for l in L if l not in set(inc)]
+print(len(inc),'c files; other lines:',rest[:20])
+size=lambda l: os.path.getsize(re.match(r'#include "(.*)"',l).group(1))
+b=[[0,[]] for _ in range(n)]
+for l in sorted(inc,key=size,reverse=True):
+    m=min(b,key=lambda x:x[0]); m[0]+=size(l); m[1].append(l)
+for i,(s,ls) in enumerate(b): open('part%d.c'%i,'w').write('\n'.join([r for r in rest]+ls)+'\n'); print(i,s,len(ls))

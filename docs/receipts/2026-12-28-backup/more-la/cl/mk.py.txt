@@ -1,0 +1,90 @@
+def ed(p,prs):
+    s=open(p).read()
+    for a,b in prs:
+        assert s.count(a)==1,(p,s.count(a),a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+A='src/engine/aot/vs-aot.c'
+ed(A,[
+('''static int take_lock(const char *lock, const char *done) {''','''static int keep_c_asked(void);   /* VS_AOT_KEEP_C, defined with keep_c below */
+static int take_lock(const char *lock, const char *done) {'''),
+('''    c_text_store(cache, cdir);
+''','''    if (keep_c_asked()) c_text_store(cache, cdir);   /* the C is kept only when asked for: THE C IS SCRATCH, native_object */
+'''),
+('''static int native_object(const char *wasm, char *obj, size_t objn, int build) {''','''/* THE C IS SCRATCH. A module's universal C under <cache>/<key>/c is read by its own compile and, when asked for, by the
+ * tools that carry a module elsewhere: --pack-objects, --cross-pack, --objects, vs-install. A launch reads it never
+ * again, yet it stayed: MEASURED 2026-12-24, this box: 5.1 GB of C under .c-text and <key>/c beside the objects it had
+ * become. So a --build removes it once module.so is published, unless VS_AOT_KEEP_C=1 (those tools set it). A compiler
+ * change then emits the C again, as a new module does.
+ * Two builds of one key may compile from one C directory: each holds <key>/.c-use shared while it reads, and the C goes
+ * only when its remover can hold it alone — the last to finish removes it. The lock is the kernel's: a killed build
+ * holds nothing. No flock on Windows: there the C stays, as before. */
+#ifndef _WIN32
+static int c_use(const char *keydir) {
+  char p[4300];
+  mkdirs(keydir);
+  snprintf(p, sizeof p, "%s/.c-use", keydir);
+  int fd = open(p, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
+  if (fd >= 0) while (flock(fd, LOCK_SH) != 0 && errno == EINTR) { }
+  return fd;
+}
+static void c_done(int fd, const char *keydir, int built) {
+  char c[4300];
+  if (fd < 0) return;
+  snprintf(c, sizeof c, "%s/c", keydir);
+  if (built && !keep_c_asked() && flock(fd, LOCK_EX | LOCK_NB) == 0) rm_rf(c);
+  close(fd);
+}
+#else
+static int c_use(const char *keydir) { (void) keydir; return -1; }
+static void c_done(int fd, const char *keydir, int built) { (void) fd; (void) keydir; (void) built; }
+#endif
+static int native_object(const char *wasm, char *obj, size_t objn, int build) {'''),
+('''  if (!exists(built)) {
+    char failed[4400];
+    const char *retry''','''  int use = build == 1 ? c_use(keydir) : -1;
+  if (use >= 0 && exists(obj)) { close(use); return 1; }   /* built, and its C removed, while this one waited */
+  if (!exists(built)) {
+    char failed[4400];
+    const char *retry'''),
+('''    compile_native(cdir, hostdir, obj, objcache, !named);
+  }
+  return 1;''','''    compile_native(cdir, hostdir, obj, objcache, !named);
+    c_done(use, keydir, 1);
+  }
+  return 1;'''),
+])
+ed('src/engine/aot/vs.c',[
+('''/* rebuild the front in <dir> with `builder`; 1 on success */
+static int rebuild(''','''/* the build directories of front builds that are gone: <dir>/build.<pid> and <dir>/../tmp.<pid> whose process no longer
+ * exists. A failed build keeps its log until the next build starts; a killed one left its scratch for good. */
+static void rebuild_leftovers(const char *dir, const char *prefix) {
+#ifndef _WIN32
+  DIR *d = opendir(dir);
+  struct dirent *e;
+  size_t n = strlen(prefix);
+  if (!d) return;
+  while ((e = readdir(d)) != 0) {
+    char *end = 0, p[PATH_MAX + 300];
+    if (strncmp(e->d_name, prefix, n) || !e->d_name[n]) continue;
+    long pid = strtol(e->d_name + n, &end, 10);
+    if (*end || pid <= 1 || pid == (long) getpid() || kill((pid_t) pid, 0) == 0 || errno != ESRCH) continue;
+    snprintf(p, sizeof p, "%s/%s", dir, e->d_name);
+    rm_tree(p);
+  }
+  closedir(d);
+#else
+  (void) dir; (void) prefix;
+#endif
+}
+
+/* rebuild the front in <dir> with `builder`; 1 on success */
+static int rebuild('''),
+('''  snprintf(tmp, sizeof tmp, "%s/build.%ld", dir, (long) getpid());
+''','''  rebuild_leftovers(dir, "build.");
+  snprintf(tmp, sizeof tmp, "%s/build.%ld", dir, (long) getpid());
+'''),
+('''    size_t l = strlen(ttmp);
+    snprintf(ttmp + l, sizeof ttmp - l, "/tmp.%ld", (long) getpid());''','''    rebuild_leftovers(ttmp, "tmp.");
+    size_t l = strlen(ttmp);
+    snprintf(ttmp + l, sizeof ttmp - l, "/tmp.%ld", (long) getpid());'''),
+])

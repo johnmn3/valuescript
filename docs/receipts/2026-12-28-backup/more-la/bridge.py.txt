@@ -1,0 +1,31 @@
+import re
+names=sorted(set(re.findall(r'unresolved callee (\S+), called',open('dl/er.dd').read())))
+BASE=122736+1024
+def leb(n):
+    o=b''
+    while 1:
+        x=n&127; n>>=7
+        if n: o+=bytes([x|128])
+        else: return o+bytes([x])
+w=['(module','(import "c" "memory" (memory 263 32768 shared))','(import "c" "tbl" (table 122756 funcref))']
+P=lambda n:'(param'+' i32'*n+')' if n else ''
+for nm,fi,n in (('vax',5255,1),('w0',3925,1),('w1',3927,2),('w2',3926,3),('w3',3928,4),('new',4013,0),('push',4014,2),('vec',4016,1),('apply',15393,2)):
+    w.append(f'(import "c" "f{fi}" (func ${nm} {P(n)} (result i32)))')
+for i,x in enumerate(names): w.append(f'(import "l" "{x}" (global $l{i} i32))')
+el=[];rows=b'';cnt=0
+for i,x in enumerate(names):
+    for n in range(9):
+        f=f'$a{i}_{n}'; a=' '.join(f'(local.get {k})' for k in range(n))
+        v=f'(local.set {n} (call $vax (global.get $l{i}))) (if (i32.eqz (local.get {n})) (then unreachable))'
+        if n<=3: b=f'(call $w{n} (local.get {n}) {a})'
+        else:
+            q='(call $new)'
+            for k in range(n): q=f'(call $push {q} (local.get {k}))'
+            b=f'(call $apply (local.get {n}) (call $vec {q}))'
+        w.append(f'(func {f} {P(n)} (result i32) (local i32) {v} {b})')
+        el.append(f); s=x.encode(); rows+=leb(len(s))+s+leb(n)+leb(BASE+cnt); cnt+=1
+w.append('(func (export "run") (result i32) i32.const 0)')
+w.append(f'(elem (i32.const {BASE}) func '+' '.join(el)+'))')
+open('ev/bridge.wat','w').write('\n'.join(w))
+open('dl/q.rec','wb').write(b'\x03'+leb(cnt)+rows+open('dl/p.rec','rb').read())
+print(len(names),cnt)

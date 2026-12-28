@@ -1,0 +1,1 @@
+source /home/user/k6logs/env; export VS_CORE=vs; cd /dev/shm/g2x/me/sel/pr4; timeout 100 /home/user/valuescript/bin/vs run m.vs 2>&1 | grep -v "^W \|^vs-embed-native: record\|^[VDL] [0-9]" | grep -a "^[0-9]\|TRIP\|rror" | cut -c1-220

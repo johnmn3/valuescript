@@ -1,0 +1,8 @@
+#!/bin/bash
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+R=/dev/shm/g2x/inst/pl; W=$R/up; mkdir -p $W/u $W/w; r=$(/home/user/k6logs/ram | tr -dc 0-9); d=$(df -m / | awk 'NR==2{print $4}'); [ "$r" -ge 4000 ] && [ "$d" -ge 2000 ] || { echo "ram or disk short $r $d"; exit 9; }
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+mount --bind /tmp/claude-0/s/034846819771/scratchpad/bench/runs/inst-a6/kept $R/new/K; mount -o remount,ro,bind $R/new/K; source /home/user/k6logs/env; unset VS_CORE VSROOT VS_CLJ_ROOTS; if [ $1 = old ]; then cp $R/new/names $R/names.new; cp $R/old/vs/main/plan.vs $R/new/vs/main/plan.vs; fi; cd $R/new
+echo "start $(TZ=America/New_York date '+%-I:%M:%S %p ET') plan $1 load $(cut -d' ' -f1-3 /proc/loadavg) ram $r"; s=$(date +%s%N)
+export PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:$PATH; setsid timeout ${LIM:-1000} /tmp/claude-0/s/034846819771/scratchpad/bench/after/bin/vs run pl.vs > $R/$1.out 2> $R/$1.err & P=$!; python3 -I /tmp/claude-0/s/034846819771/scratchpad/g2x/seat/rt/samp.py $R/$1.proc $P $s & S=$!; wait $P; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms"; cat $R/$1.out | head -c 2000; wait $S; sort -k5 -rn $R/$1.proc | awk '$5>1' | cut -c1-200 | head -12; grep -v "^W " $R/$1.err | head -c 1500; du -sm $W/u | cut -f1
+[ $1 = old ] && { mv $R/new/names $R/old/names; mv $R/names.new $R/new/names; cp $R/plan.new $R/new/vs/main/plan.vs; }

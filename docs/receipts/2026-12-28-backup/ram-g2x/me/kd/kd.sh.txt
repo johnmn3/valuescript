@@ -1,0 +1,2 @@
+source /home/user/k6logs/env; cd /dev/shm/g2x/me/kd
+for k in /home/user/valuescript/src/vs/kernel/wasm/kernel.wasm /tmp/claude-0/s/034846819771/scratchpad/seat/jt/ck/fix/kernel.wasm; do echo "== $k"; timeout 60 python3 -I kinds.py $k 2>&1 | cut -c1-330; done; echo done

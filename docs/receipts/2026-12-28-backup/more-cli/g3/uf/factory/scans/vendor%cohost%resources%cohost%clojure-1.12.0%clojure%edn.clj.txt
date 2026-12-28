@@ -1,0 +1,32 @@
+factory-v1 cca39a6750289144 046f4e0fb2067f135e696d845aedfd83eeac469e4763f0d1a5bb78567bf7f5f3 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 11
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+Q java.io.PushbackReader
+F clojure.lang.EdnReader
+F clojure.lang.EdnReader
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+^{:doc
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 4
+464 580 532
+-
+read
+read-string
+= end 0

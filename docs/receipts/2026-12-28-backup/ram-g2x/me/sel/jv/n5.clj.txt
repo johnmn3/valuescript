@@ -1,0 +1,6 @@
+(require '[clojure.test :as ct])
+(def nf "/tmp/claude-0/s/034846819771/scratchpad/g2x/nf/")
+(shim/load-some (str nf "src/vs/main/fs.vs"))
+(shim/load-some (str nf "src/vs/main/beside.vs"))
+(shim/load-vs (str nf "test/vs/beside_test.vs"))
+(println (ct/run-tests 'beside-test)) (at "beside-test")

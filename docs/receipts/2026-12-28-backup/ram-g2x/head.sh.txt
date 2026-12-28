@@ -1,0 +1,1 @@
+source /home/user/k6logs/env; for f in cl/cl.clj ch/x.clj; do echo "## $f"; timeout 900 bin/vs run /tmp/claude-0/s/034846819771/scratchpad/g2x/$f 2>&1 | cut -c1-300 | tail -20; echo "rc ${PIPESTATUS[0]}"; done

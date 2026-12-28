@@ -1,0 +1,21 @@
+import sys
+src,dst=sys.argv[1:]; s=open(src).read()
+a='        this.program = program;\n        parameterCount'
+assert s.count(a)==1
+L='new org.teavm.model.text.ListingBuilder().buildListing(program, "%s ")'
+s=s.replace(a,'        String before = '+L%'B'+';\n'+a)
+a='        processIrreducibleCfg();\n        RedundantJumpElimination.optimize(program);\n        new PhiUpdater().updatePhis(program, parameterCount + 1);\n'
+assert s.count(a)==1
+s=s.replace(a,'''        String mid = %s;
+        boolean irr = GraphUtils.isIrreducible(ProgramUtils.buildControlFlowGraph(program));
+        processIrreducibleCfg();
+        RedundantJumpElimination.optimize(program);
+        String after = %s;
+        try {
+            new PhiUpdater().updatePhis(program, parameterCount + 1);
+        } catch (AssertionError e) {
+            System.out.println("CT-FAIL " + methodReference + " irreducible=" + irr + " " + e.getMessage());
+            System.out.println(before + "\\nMID\\n" + mid + "\\nAFTER\\n" + after + "\\nCT-END");
+        }
+''' % (L%'M', L%'A'))
+open(dst,'w').write(s)

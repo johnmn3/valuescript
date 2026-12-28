@@ -1,0 +1,11 @@
+(require '[clojure.test :as ct])
+(def nf "/tmp/claude-0/s/034846819771/scratchpad/g2x/nf/")
+(shim/load-some (str nf "src/vs/main/fs.vs"))
+(shim/load-some (str nf "src/vs/main/open_session.vs"))
+(at "loaded")
+(shim/load-vs (str nf "test/vs/open_session_test.vs"))
+(println (ct/run-tests 'open-session-test)) (at "open-session-test")
+;; the front's own file reads: every form of run.vs, so a form that closes in the wrong place shows
+(let [t (slurp (str nf "src/vs/main/run.vs")) rd (java.io.PushbackReader. (java.io.StringReader. t))] 
+  (binding [*read-eval* false *default-data-reader-fn* (fn [_ v] v) *reader-resolver* (reify clojure.lang.LispReader$Resolver (currentNS [_] 'x) (resolveClass [_ s] s) (resolveAlias [_ s] s) (resolveVar [_ s] s))]
+    (println "run.vs forms" (loop [n 0 names []] (let [f (read {:eof ::end :read-cond :preserve} rd)] (if (= f ::end) [n (count names)] (recur (inc n) (if (and (seq? f) (#{'defn 'defn-} (first f))) (conj names (second f)) names))))))))

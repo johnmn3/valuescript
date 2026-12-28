@@ -1,0 +1,2 @@
+(ns tw.cc (:require [tw.aa :as a] [tw.bb :as b]))
+(defn c [] [:edited (a/a 1) (b/render "f") (b/get-src "s") ((b/wrap a/a) 2)])

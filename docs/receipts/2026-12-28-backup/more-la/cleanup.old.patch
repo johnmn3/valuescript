@@ -1,0 +1,296 @@
+diff -ru a/src/engine/aot/vs-aot.c b/src/engine/aot/vs-aot.c
+--- a/src/engine/aot/vs-aot.c	2026-12-25 19:25:07.475177429 +0000
++++ b/src/engine/aot/vs-aot.c	2026-12-25 19:27:36.363206574 +0000
+@@ -527,6 +527,7 @@
+  * exists — another build published it while this one waited. A launch that finds the lock waits for it (200 ms polls)
+  * and takes over a lock whose builder is gone (the pid recorded in it no longer runs). Before 2026-11-24 a second launch
+  * exited 75 here (reported by vs.main's A/B, which raced two runs of one module). */
++static int keep_c_asked(void);   /* VS_AOT_KEEP_C, defined with keep_c below */
+ static int take_lock(const char *lock, const char *done) {
+   for (;;) {
+     char pidf[4400];
+@@ -807,7 +808,7 @@
+       fprintf(f, "toolchain %s\nmodule %s\nnames %s\nsplit %s\nbuilt in %.0f ms\n", tid, wasmhex, nhex, SPLIT, now_ms() - t0);
+       fclose(f);
+     }
+-    c_text_store(cache, cdir);
++    if (keep_c_asked()) c_text_store(cache, cdir);   /* the C is kept only when asked for: THE C IS SCRATCH, native_object */
+     mkdirs(keydir);
+     {
+       char final[4400];
+@@ -1796,6 +1797,34 @@
+        CUR_MODULE, mhex, key);
+   emit_c(wasm, named ? names : 0, cache, keydir, tid);
+ }
++/* THE C IS SCRATCH. A module's universal C under <cache>/<key>/c is read by its own compile and, when asked for, by the
++ * tools that carry a module elsewhere: --pack-objects, --cross-pack, --objects, vs-install. A launch reads it never
++ * again, yet it stayed: MEASURED 2026-12-25, this box: 5.1 GB of C under .c-text and <key>/c beside the objects it had
++ * become. So a --build removes it once module.so is published, unless VS_AOT_KEEP_C=1 (those tools set it). A compiler
++ * change then emits the C again, as a new module does.
++ * Two builds of one key may compile from one C directory: each holds <key>/.c-use shared while it reads, and the C goes
++ * only when its remover can hold it alone — the last to finish removes it. The lock is the kernel's: a killed build
++ * holds nothing. No flock on Windows: there the C stays, as before. */
++#ifndef _WIN32
++static int c_use(const char *keydir) {
++  char p[4300];
++  mkdirs(keydir);
++  snprintf(p, sizeof p, "%s/.c-use", keydir);
++  int fd = open(p, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
++  if (fd >= 0) while (flock(fd, LOCK_SH) != 0 && errno == EINTR) { }
++  return fd;
++}
++static void c_done(int fd, const char *keydir, int built) {
++  char c[4300];
++  if (fd < 0) return;
++  snprintf(c, sizeof c, "%s/c", keydir);
++  if (built && !keep_c_asked() && flock(fd, LOCK_EX | LOCK_NB) == 0) rm_rf(c);
++  close(fd);
++}
++#else
++static int c_use(const char *keydir) { (void) keydir; return -1; }
++static void c_done(int fd, const char *keydir, int built) { (void) fd; (void) keydir; (void) built; }
++#endif
+ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
+   char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65],
+        names[4200], objcache[4300];
+@@ -1835,6 +1864,8 @@
+       exit(69);
+     }
+   }
++  int use = build == 1 ? c_use(keydir) : -1;
++  if (use >= 0 && exists(obj)) { close(use); return 1; }   /* built, and its C removed, while this one waited */
+   if (!exists(built)) {
+     char failed[4400];
+     const char *retry = getenv("VS_AOT_RETRY");
+@@ -1859,6 +1890,7 @@
+     snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+     if (build == 2) { plan_print(cdir, objcache, !named); return 2; }
+     compile_native(cdir, hostdir, obj, objcache, !named);
++    c_done(use, keydir, 1);
+   }
+   return 1;
+ }
+@@ -2129,7 +2161,10 @@
+     char **srcs;
+     int n;
+     if (argc != 3) die(64, "usage", "vs-aot --objects <module.wasm>");
++    setenv("VS_AOT_KEEP_C", "1", 1);   /* its objects are named by its C: kept, and emitted again where a --build removed it */
+     native_object(argv[2], obj, sizeof obj, 1);
++    cache_dir(cache, sizeof cache);
++    if (!strncmp(obj, cache, strlen(cache))) keep_c(argv[2]);
+     snprintf(keydir, sizeof keydir, "%s", obj);
+     if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key>/<host>.<recipe8> */
+     if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key> */
+@@ -2137,7 +2172,6 @@
+     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+     if (!sha_file(h, hhex)) die(73, "objects: the module's C is absent (fetched from a store, or emitted unnamed)", cdir);
+     recipe_hash(rhex);
+-    cache_dir(cache, sizeof cache);
+     snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+     srcs = list_c(cdir, &n);
+     for (int i = 0; i < n; i++) {
+diff -ru a/src/engine/aot/vs.c b/src/engine/aot/vs.c
+--- a/src/engine/aot/vs.c	2026-12-25 19:25:07.475258631 +0000
++++ b/src/engine/aot/vs.c	2026-12-25 19:25:07.496454652 +0000
+@@ -470,10 +470,33 @@
+   return 1;
+ }
+ 
++/* the build directories of front builds that are gone: <dir>/build.<pid> and <dir>/../tmp.<pid> whose process no longer
++ * exists. A failed build keeps its log until the next build starts; a killed one left its scratch for good. */
++static void rebuild_leftovers(const char *dir, const char *prefix) {
++#ifndef _WIN32
++  DIR *d = opendir(dir);
++  struct dirent *e;
++  size_t n = strlen(prefix);
++  if (!d) return;
++  while ((e = readdir(d)) != 0) {
++    char *end = 0, p[PATH_MAX + 300];
++    if (strncmp(e->d_name, prefix, n) || !e->d_name[n]) continue;
++    long pid = strtol(e->d_name + n, &end, 10);
++    if (*end || pid <= 1 || pid == (long) getpid() || kill((pid_t) pid, 0) == 0 || errno != ESRCH) continue;
++    snprintf(p, sizeof p, "%s/%s", dir, e->d_name);
++    rm_tree(p);
++  }
++  closedir(d);
++#else
++  (void) dir; (void) prefix;
++#endif
++}
++
+ /* rebuild the front in <dir> with `builder`; 1 on success */
+ static int rebuild(const char *dir, const char *builder, const char *entry) {
+   char tmp[PATH_MAX], list[PATH_MAX + 32], log[PATH_MAX + 32], wasm[PATH_MAX + 32], names[PATH_MAX + 32],
+        man[PATH_MAX + 32], dst[PATH_MAX + 32];
++  rebuild_leftovers(dir, "build.");
+   snprintf(tmp, sizeof tmp, "%s/build.%ld", dir, (long) getpid());
+   mkdirs(tmp);
+   snprintf(list, sizeof list, "%s/sources.txt", tmp);
+@@ -497,6 +520,7 @@
+     snprintf(ttmp, sizeof ttmp, "%s", dir);
+     char *sl = strrchr(ttmp, '/');
+     if (sl && sl != ttmp) *sl = 0;
++    rebuild_leftovers(ttmp, "tmp.");
+     size_t l = strlen(ttmp);
+     snprintf(ttmp + l, sizeof ttmp - l, "/tmp.%ld", (long) getpid());
+     mkdirs(ttmp);
+diff -ru a/src/vs/main/build.vs b/src/vs/main/build.vs
+--- a/src/vs/main/build.vs	2026-12-25 19:25:07.475438979 +0000
++++ b/src/vs/main/build.vs	2026-12-25 19:27:36.364530208 +0000
+@@ -1250,6 +1250,17 @@
+                           (if (fs/directory? f) (copy-tree f (str to "/" nm)) (fs/copy-file f (str to "/" nm)))))
+                (or (fs/list-names from) []))))
+ 
++(defn- mint-leftovers!
++  "the mint directories beside `d` that a killed launch left (<name>.mint.XXXXXX), removed when older than a day: a mint
++   takes minutes. MEASURED 2026-12-25: four stood in eve-stream on this box, none of a running launch."
++  [ctx d]
++  (when-let [now (when-let [f (:now ctx)] (f))]
++    (let [dir (fs/dirname d)]
++      (doseq [n (or (fs/list-names dir) [])]
++        (when (re-find #"\.mint\.[0-9a-f]{6}$" n)
++          (let [m (fs/mtime (str dir "/" n))]
++            (when (and m (< (+ (quot m 1000000) 86400000) now)) (fs/rm-rf (str dir "/" n)))))))))
++
+ (defn- mint-dir
+   "`mktemp -d <d>.mint.XXXXXX`: a new directory beside `d`, its suffix six characters as mktemp's are (the mint's
+    report names it, cut at 120 bytes); its path, or nil."
+@@ -1267,6 +1278,7 @@
+    (two compiles minting at once both end with one); never fails the compile."
+   [ctx d lk k pre b]
+   (fs/mkdirs (fs/dirname d))
++  (mint-leftovers! ctx d)
+   (when-let [w (mint-dir d)]
+     (if-not (every? (fn [j]
+                       (let [rd (str lk "/r" j) wd (str w "/r" j)]
+@@ -1820,12 +1832,24 @@
+   [ctx ses src]
+   (let [stem (fs/stem (fs/basename src))
+         lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "run: no scratch directory" 1))
+-        rc (if (fs/rename ses (str lk "/r0")) (session-mesh! ctx lk stem (fs/dirname src)) 1)]
+-    (when (= rc 0) (mesh-move (str lk "/" stem ".wasm") (str (fs/dirname src) "/" stem ".wasm")))
+-    (if (= "1" (env ctx "VS_SESSION_KEEP")) (errln! ctx (str "vs: run: session: kept " lk)) (fs/rm-rf lk))
+-    rc))
++        keep (= "1" (env ctx "VS_SESSION_KEEP"))]
++    (try
++      (let [rc (if (fs/rename ses (str lk "/r0")) (session-mesh! ctx lk stem (fs/dirname src)) 1)]
++        (when (= rc 0) (mesh-move (str lk "/" stem ".wasm") (str (fs/dirname src) "/" stem ".wasm")))
++        rc)
++      (finally (if keep (errln! ctx (str "vs: run: session: kept " lk)) (fs/rm-rf lk))))))
++
++(declare compile-session-in)
+ 
+ (defn compile-session
++  "compile-session-in with a new scratch directory, removed however the compile ends: a `die` and a throw inside it left
++   the directory before. VS_SESSION_KEEP=1 keeps it (compile-session-in names it)."
++  [ctx src]
++  (let [lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "compile: no scratch directory" 1))]
++    (try (compile-session-in ctx src lk)
++         (finally (when-not (= "1" (env ctx "VS_SESSION_KEEP")) (fs/rm-rf lk))))))
++
++(defn- compile-session-in
+   "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
+    composed prelude (compose's pre.vs, staged WHOLE as vs-session-pre.vs: EVE-IN-LANDING-PLAN D13), the session run as
+    `<embedder> --exec-load abi --dir <lk>/r0::/ <image> session lazy macros <stem>.vs` over [inst eve.vsrb] [load
+@@ -1837,12 +1861,11 @@
+    linking (THE SERVED STREAM's mint). The compile's foreign --dirs (compose foreign-dirs: the requiring file's own
+    directory at /vs1-src, the working directory at /vs1-cwd) are preopened beside r0, so a :require-wasm module beside
+    the source (aegis's aead.wasm) is read as the bash compile reads it — before 2026-12-05 they were not, and every
+-   :require-wasm program failed here: `E … cannot read \"aead.wasm\"`."
+-  [ctx src]
++   :require-wasm program failed here: `E … cannot read \"aead.wasm\"`. <lk> is the scratch directory given."
++  [ctx src lk]
+   (let [base (fs/basename src)
+         stem (fs/stem base)
+         dir (fs/dirname src)
+-        lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "compile: no scratch directory" 1))
+         ses (str lk "/r0")
+         done (fn [] (if (= "1" (env ctx "VS_SESSION_KEEP")) (errln! ctx (str "vs: compile: session: kept " lk)) (fs/rm-rf lk)))
+         _ (when-not (and (fs/mkdirs ses) (fs/copy-file src (str ses "/" stem ".vs"))) (die (str "compile: cannot stage " src) 1))
+@@ -1957,11 +1980,19 @@
+           (recur todo (dissoc running (:id r))))
+         :else nil))))
+ 
++(declare compile-windowed-in)
++
+ (defn- compile-windowed*
+-  "compile_windowed's windows: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over
++  "compile-windowed-in with a new scratch directory, removed however the compile ends."
++  [ctx file single]
++  (let [lk (or (fs/temp-dir (tmpdir ctx) "vs-windows") (die "compile: no scratch directory for the windows" 1))]
++    (try (compile-windowed-in ctx file single lk) (finally (fs/rm-rf lk)))))
++
++(defn- compile-windowed-in
++  "compile_windowed's windows, in the scratch directory <lk>: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over
+    the whole file, linked over the core (THE MINIMAL CORE) — writing <stem>.wasm and <stem>.names beside it; the
+    receipts on stdout and stderr as the in-process compile prints them; the rc."
+-  [ctx file single]
++  [ctx file single lk]
+   (let [ctx (served-ctx ctx file)   ; THE SERVED STREAM: is this compile served? (read by every step below)
+         use (env ctx "VS_EVE_STREAM_USE")
+         dir (fs/dirname file) base (fs/basename file)
+@@ -1977,7 +2008,6 @@
+         pb (if pre-text (inc (.-length pre-text)) 0)
+         src (or (fs/read-text file) "")
+         total (+ pb (.-length src))
+-        lk (or (fs/temp-dir (tmpdir ctx) "vs-windows") (die "compile: no scratch directory for the windows" 1))
+         starts (vec (concat (when pre-text (form-starts 0 pre-text)) (form-starts pb src)))
+         nf (count starts)
+         cuts0 (vec (concat [0] (if single [] (window-cuts total (let [v (env ctx "VS_COMPILE_WINDOW_SLICE")] (if v (parse-long v) 131072)) starts)) [nf]))
+diff -ru a/src/vs/main/run.vs b/src/vs/main/run.vs
+--- a/src/vs/main/run.vs	2026-12-25 19:25:07.475551716 +0000
++++ b/src/vs/main/run.vs	2026-12-25 19:27:43.311068260 +0000
+@@ -365,9 +365,26 @@
+             hv (when (and need? files (not unfit?)) (inc-harvest! ctx img key lay rec files p0 eve))
+             _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
+                 (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
++            ;; THE REPLACED LINK'S OWN FILES go with it: its boot snapshots, named by the module's digest, and its native
++            ;; build, <cache>/<key> (the object files stay in .objects, which other modules share). MEASURED 2026-12-25,
++            ;; this box: 0.5 GB of snapshots beside the native builds of replaced links, which no launch can name again
++            drop-link! (fn [d]
++                         (doseq [n (or (fs/list-names d) []) :when (str/ends-with? n ".threads.wasm")]
++                           (let [m (str d "/" n)
++                                 sha (b/file-sha ctx m)
++                                 sd (or (env ctx "VS_MESH_CWASM_DIR") (str (or (env ctx "HOME") "/tmp") "/.cache/vs-hosts/vs-embed-native-mesh"))
++                                 r (h/proc-run [(b/aot ctx) "--built" m] {:out :capture :err :capture :in :null})
++                                 so (str/trim (or (:out r) ""))
++                                 kd (when (and (= 0 (:exit r)) (str/ends-with? so "/module.so")) (fs/dirname (fs/dirname so)))]
++                             (when sha
++                               (doseq [x (or (fs/list-names sd) [])] (when (str/starts-with? x (str sha "-snap")) (fs/unlink (str sd "/" x)))))
++                             ;; a build of the pack (<aot>/prebuilt/<key>) is the pack's, never removed
++                             (when (and kd (not (str/includes? kd "/prebuilt/")) (re-find #"^[0-9a-f]{64}$" (fs/basename kd))) (fs/rm-rf kd))))
++                         (fs/rm-rf d))
+             keep-link! (fn [ldir]
+                          (fn [t stem]
+-                           (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
++                           (doseq [o (or (fs/list-names rd) [])] (when (and (str/starts-with? o "linked-") (not= (str rd "/" o) ldir)) (drop-link! (str rd "/" o))))
++                           (fs/rm-rf ldir)
+                            (let [tmp (str ldir ".tmp")]
+                              (fs/rm-rf tmp)
+                              (fs/mkdirs tmp)
+Only in b: t
+diff -ru a/toolchain/engine-prebuilt/build-and-pack.sh b/toolchain/engine-prebuilt/build-and-pack.sh
+--- a/toolchain/engine-prebuilt/build-and-pack.sh	2026-12-25 19:25:07.475738082 +0000
++++ b/toolchain/engine-prebuilt/build-and-pack.sh	2026-12-25 19:26:20.616405374 +0000
+@@ -85,6 +85,9 @@
+   [ -x "$out/vs" ] || [ -x "$out/vs.exe" ] || { echo "engine build failed; see $out/boot.log or cc-*.log" >&2; exit 1; }
+ fi
+ export VS_HOST_CC="${VS_HOST_CC:-1}"
++# Every module this script builds keeps its universal C: --pack-objects (the runs' modules below) and the darwin-aarch64
++# cross pack read it, and a --build without this removes it once the module's object is published (vs-aot.c THE C IS SCRATCH).
++export VS_AOT_KEEP_C=1
+ VS_AOT="$out/vs-aot"
+ [ -x "$VS_AOT" ] || VS_AOT="$out/vs-aot.exe"
+ [ -x "$VS_AOT" ] || { echo "no vs-aot" >&2; exit 1; }
+diff -ru a/toolchain/vs-install.vs b/toolchain/vs-install.vs
+--- a/toolchain/vs-install.vs	2026-12-25 19:25:07.475646308 +0000
++++ b/toolchain/vs-install.vs	2026-12-25 19:26:20.617002060 +0000
+@@ -115,7 +115,7 @@
+       (run! "vs compile" [(str vs "/bin/vs") "compile" src "-o" wasm]
+             {:cwd pwd :env (merge {"VS_ENGINE" "wasmtime"} (when roots {"VS_CLJ_ROOTS" roots}))}))
+     ;; 2. the universal C: vs-aot --build (tier 3 here, once per module and toolchain), then the key's c/ shipped
+-    (let [obj (str/trim (:out (run! "vs-aot --build" [(str aot "/out/vs-aot") "--build" wasm] {:out :capture})))
++    (let [obj (str/trim (:out (run! "vs-aot --build" [(str aot "/out/vs-aot") "--build" wasm] {:out :capture :env {"VS_AOT_KEEP_C" "1"}})))
+           keydir (parent (parent obj))
+           key (base keydir)
+           wb (read-bytes wasm)

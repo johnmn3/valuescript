@@ -1,0 +1,5 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la
+for r in d1 v1 d2 v2; do case $r in d*) bash one.sh $r;; v*) bash one.sh $r VS_CORE=vs;; esac; df -m /root | tail -1; done
+# a run ended by a signal half way: what it leaves
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/la/prog; echo "(ns la_k1) (println (+ $RANDOM$RANDOM 1))" > la_k1.vs; ls -d /tmp/vs-* | sort > ../k0
+timeout -s TERM 30 /home/user/valuescript/bin/vs run la_k1.vs > ../k.out 2>&1 < /dev/null; echo "kill rc $?"; ls -d /tmp/vs-* | sort > ../k1; diff ../k0 ../k1; echo BATCH1 DONE

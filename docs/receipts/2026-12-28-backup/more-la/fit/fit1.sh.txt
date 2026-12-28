@@ -1,0 +1,13 @@
+# fit1.sh: all 146 namespaces linked with everything kept (an ordinary pair link by today's builder), its start run, the memory read after it
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; O=$PWD/src/engine/aot/out
+SO=/root/.cache/vs/aot/1d4241d392d49d341ce87a70b47ad8662ecf7c58ab3e8da3b85e58e46f4226b4/linux-x86_64.174fde3f/module.so
+J=/root/.cache/vs-hosts/eve-stream/jp-60531deebaf4c5fff1187f90; W=$A/im; F="-W exceptions=y -W shared-memory=y -W threads=y -W max-wasm-stack=67108864"
+TZ=America/New_York date; uptime; rm -rf $W; mkdir -p $W; cp -r $J $W/r0; cp $J/p.rec $W/p.rec; find $W/r0 -name "m*.wasm" -exec ln -t $W {} +; cd $A/nb
+t() { local s=$(date +%s%N) r; "$@"; r=$?; echo "   [$(( ($(date +%s%N)-s)/1000000 )) ms] rc $r"; return $r; }
+t $O/vs-load --dir $W::/ --dir $K::/vs1 $SO pairlink valuescript.wasm p.rec > $W/o 2> $W/e; tail -1 $W/o; grep -E '^[A-Z] ' $W/e | tail -8; grep -c unresolved $W/e; ls -la $W/p.wasm || { tail -3 $W/e; exit 1; }
+gzip -c $W/p.wasm | wc -c
+python3 -I -c "import sys; sys.path.insert(0,'.'); exec(open('init2.py').read())" $W/p.wasm $W/pi.wasm
+t wasmtime compile $F $W/pi.wasm -o $W/pi.cwasm
+echo "pages, then REGION_CTR (of 2047 regions of 1 MB):"; for i in 1 2; do t timeout 200 wasmtime run $F --allow-precompiled --preload c=$W/pi.cwasm ../fit/mem.wasm 2>&1 | cut -c1-400; done
+echo "for scale, the dev image and the builder alone:"; [ -s core2.cwasm ] || t wasmtime compile $F core2.wasm -o core2.cwasm
+timeout 100 wasmtime run $F --allow-precompiled --preload c=core2.cwasm ../fit/mem.wasm 2>&1 | cut -c1-300; ls -la $W/pi.cwasm core2.cwasm; df -h / | tail -1; echo FIT1-DONE

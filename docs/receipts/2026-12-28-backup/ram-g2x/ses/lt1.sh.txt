@@ -1,0 +1,2 @@
+cd /dev/shm/g2x/ses; F=U_328,U_330,U_384,U_387,U_388,U_401
+for l in a7 a9; do echo "== $l $(TZ=America/New_York date)"; bash lt.sh $l 122067 $PWD/in176 14 $F; wc -l sn/$l.tr; tail -3 sn/$l.err; done; cmp sn/a7.tr sn/a9.tr

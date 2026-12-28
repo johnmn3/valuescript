@@ -1,0 +1,23 @@
+# the 0.9.6 base jar against records/ of given commits: entries by content (git blob id), minter line apart
+import zipfile,subprocess,hashlib,sys,re
+J='/root/.cache/vs/release/store/sha256/1c4857c46398229611dff233c012704a728b5e7a8223285b0bf0bc7e1a1368d4'
+z=zipfile.ZipFile(J); names=[n for n in z.namelist() if not n.endswith('/') and not n.startswith('META-INF')]; cut=lambda n:n[8:] if n.startswith('records/') else n
+blob=lambda b:hashlib.sha1(b'blob %d\0'%len(b)+b).hexdigest()
+jar={cut(n):blob(z.read(n)) for n in names}
+print('jar entries',len(jar),'e.g.',names[0],names[len(names)//2])
+def tree(c):
+    o=subprocess.run(['git','ls-tree','-r',c+':records'],capture_output=True,text=True).stdout
+    return {l.split('\t')[1]:l.split()[2] for l in o.splitlines()}
+for c in sys.argv[1:]:
+    t=tree(c); k=set(jar)&set(t); same=sum(jar[n]==t[n] for n in k); d=[n for n in k if jar[n]!=t[n]]
+    real=0
+    if len(d)<60000:
+        p=subprocess.Popen(['git','cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+        import threading
+        threading.Thread(target=lambda:(p.stdin.write(('\n'.join(t[n] for n in d)+'\n').encode()),p.stdin.close()),daemon=True).start()
+        m=lambda b:re.sub(rb'(?m)^minter .*\n?',b'',b)
+        for n in d:
+            h=p.stdout.readline().split(); b=p.stdout.read(int(h[2])); p.stdout.read(1)
+            if m(b)!=m(z.read('records/'+n)): real+=1
+    print(c,'tree',len(t),'both',len(k),'same',same,'differ',len(d),'beyond the minter line',real,'only jar',len(set(jar)-set(t)),'only tree',len(set(t)-set(jar)))
+    print('   e.g. only tree',sorted(set(t)-set(jar))[:3],'only jar',sorted(set(jar)-set(t))[:3])

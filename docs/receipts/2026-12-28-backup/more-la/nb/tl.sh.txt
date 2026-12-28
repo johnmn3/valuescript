@@ -1,0 +1,18 @@
+# tl.sh: the new boot module's links against the probe pair's own boot module's, both run over the installed builder (nb/)
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; cd $A/nb
+F="-W exceptions=y -W shared-memory=y -W threads=y -W max-wasm-stack=67108864"
+J=/root/.cache/vs-hosts/eve-stream/jp-60531deebaf4c5fff1187f90
+mk() { python3 -I -c "import sys; sys.path.insert(0,'.'); exec(open('mkb.py').read())" $1 $2; }
+mk $A/ptree/tc.wasm tc-b.wasm; mk $A/ptree/pp.wasm pp-b.wasm
+[ -s core2.cwasm ] || time wasmtime compile $F core2.wasm -o core2.cwasm || exit 1
+lk() { # <boot> <dir> <words...>: links $A/<dir>/p.rec; -> $A/nb/o/<boot>-<tag>.wasm
+  b=$1 d=$2 tag=$3; shift 3; rm -f $A/$d/p.wasm $A/$d/p.names; s=$(date +%s)
+  timeout 1500 wasmtime run $F --allow-precompiled --preload c=core2.cwasm --dir $A/$d::/ --dir $K::/vs1 $b-b.wasm pairlink valuescript.wasm "$@" p.rec > o/$b-$tag.out 2> o/$b-$tag.err
+  r=$?; echo "$b $tag rc $r $(( $(date +%s)-s )) s"; [ -s $A/$d/p.wasm ] && mv $A/$d/p.wasm o/$b-$tag.wasm; tail -1 o/$b-$tag.err | cut -c1-160; }
+mkdir -p o; rm -rf $A/jl; mkdir -p $A/jl/r1; cp -r $J $A/jl/r0; cp $A/s1/m*.wasm $A/jl/r1/; python3 /home/user/valuescript/toolchain/served-stream join $A/jl/p.rec $J $A/s1/p.rec
+for v in "w-sp-probe probe program" "w-sp-probe probe-mesh program mesh" "w-sp-calls calls program" "w-sp-calls calls-mesh program mesh" "w-sp-calls calls-pair" "w-c2-lits lits program" "jl one program" "jl one-mesh program mesh boot 9510"; do
+  lk pp $v; lk tc $v; set -- $v; cmp o/pp-$2.wasm o/tc-$2.wasm && cmp o/pp-$2.err o/tc-$2.err && echo "SAME $2 $(stat -c %s o/tc-$2.wasm) B"; done
+echo "== threaded images"; lk tc w-sp-calls calls-img mesh
+rm -rf $A/im; mkdir -p $A/im; cp -r $J $A/im/r0; cp $J/p.rec $A/im/p.rec; lk tc im img mesh
+for i in calls-img img; do grep -E 'MESH |REPOINT' o/tc-$i.err | sed 's/REPOINT.*/REPOINT/' | sort | uniq -c | cut -c1-400; wasm-validate --enable-threads --enable-exceptions o/tc-$i.wasm && echo VALID $i $(stat -c %s o/tc-$i.wasm); gzip -c o/tc-$i.wasm | wc -c; done
+df -h / | tail -1; echo TL-DONE

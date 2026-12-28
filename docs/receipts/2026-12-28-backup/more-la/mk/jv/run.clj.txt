@@ -1,0 +1,7 @@
+(let [[k out] *command-line-args* D "/tmp/claude-0/s/034846819771/scratchpad/la/" ses (str D "um/ses")]
+  (require (symbol (str "rec" k)))
+  (let [v (fn [n] @(ns-resolve (symbol (str "rec" k)) n)) t (System/nanoTime)
+        w ((v 'write-names) ses ses (str D "um/ses.rows") out (conj (vec (.split (slurp (str D "mk/jv/pairs")) "\n")) (str "--minter=" (or (System/getenv "MINT") "abc"))) nil)
+        t2 (System/nanoTime)]
+    ((v 'stamps) ses out w)
+    (binding [*out* *err*] (println k "written" (count w) "write-names" (quot (- t2 t) 1000000) "ms, stamps" (quot (- (System/nanoTime) t2) 1000000) "ms"))))

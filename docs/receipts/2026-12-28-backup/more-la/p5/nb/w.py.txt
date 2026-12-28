@@ -1,0 +1,89 @@
+# w.py: a small wasm reader: sections, functions' decoded skeletons
+import sys
+def u(b,p):
+    r=s=0
+    while 1:
+        c=b[p]; p+=1; r|=(c&127)<<s; s+=7
+        if c<128: return r,p
+def sk(b,p):
+    while b[p]>127: p+=1
+    return p+1
+def ul(v):
+    o=b''
+    while 1:
+        c=v&127; v>>=7
+        if v: o+=bytes([c|128])
+        else: return o+bytes([c])
+def secs(b):
+    p=8; r=[]
+    while p<len(b):
+        i=b[p]; n,q=u(b,p+1); r.append((i,q,q+n)); p=q+n
+    return r
+def imports(b,s):
+    n,p=u(b,s[1]); r=[]
+    for _ in range(n):
+        l,p=u(b,p); m=b[p:p+l].decode(); p+=l
+        l,p=u(b,p); f=b[p:p+l].decode(); p+=l
+        k=b[p]; p+=1
+        if k==0: t,p=u(b,p)
+        elif k==2:
+            fl=b[p]; t,p=u(b,p+1)
+            if fl&1: _,p=u(b,p)
+        elif k==3: t=b[p:p+2]; p+=2
+        elif k==4: t,p=u(b,p+1)
+        else: fl=b[p+1]; t,p=u(b,p+2); 
+        r.append((k,m,f,t))
+    return r
+def bodies(b,s):
+    n,p=u(b,s[1]); r=[]
+    for _ in range(n):
+        l,p=u(b,p); r.append((p,p+l)); p+=l
+    return r
+def body(b,p,e):
+    """-> (skeleton bytes, [call targets])"""
+    o=bytearray(); calls=[]
+    n,q=u(b,p)
+    for _ in range(n): _,q=u(b,q); q+=1
+    o+=b[p:q]; p=q
+    while p<e:
+        c=b[p]; a=p; p+=1
+        if c in(0x10,0x12): f,p=u(b,p); calls.append(f); o.append(c); continue
+        if c==0x11: _,p=u(b,p); _,p=u(b,p); o.append(c); continue
+        if c in(2,3,4):
+            x=b[p]
+            if x in(0x40,0x7f,0x7e,0x7d,0x7c): o+=b[a:p+1]; p+=1
+            else: p=sk(b,p); o.append(c)
+            continue
+        if c==0x1f:
+            x=b[p]; o.append(c)
+            p=p+1 if x in(0x40,0x7f,0x7e,0x7d,0x7c) else sk(b,p)
+            n,p=u(b,p)
+            for _ in range(n):
+                k=b[p]; p+=1
+                if k<2: p=sk(b,p)
+                p=sk(b,p)
+            continue
+        if c in(0x0c,0x0d,0x20,0x21,0x22,0x23,0x24,0x08,0x41,0x42,0xd2,0x3f,0x40,0x25,0x26): p=sk(b,p)
+        elif c==0x0e:
+            n,p=u(b,p)
+            for _ in range(n+1): p=sk(b,p)
+        elif 0x28<=c<=0x3e:
+            f,p=u(b,p)
+            if f&64: p=sk(b,p)
+            p=sk(b,p)
+        elif c==0x43: p+=4
+        elif c==0x44: p+=8
+        elif c==0xfc:
+            s,p=u(b,p)
+            if s in(8,10,12,14): p=sk(b,sk(b,p))
+            elif s in(9,11,13,15,16,17): p=sk(b,p)
+        elif c==0xfe:
+            s,p=u(b,p)
+            if s==3: p+=1
+            else: p=sk(b,sk(b,p))
+        elif c==0xd0: p=sk(b,p)
+        elif c==0x1c:
+            n,p=u(b,p); p+=n
+        o+=b[a:p]
+    assert p==e,(p,e)
+    return bytes(o),calls

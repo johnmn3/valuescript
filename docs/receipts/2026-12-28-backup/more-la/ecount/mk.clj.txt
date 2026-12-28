@@ -1,0 +1,12 @@
+(require '[clojure.edn :as edn] '[clojure.string :as str])
+(def R "/home/user/valuescript/")
+(def c (edn/read-string {:default (fn [t v] v)} (slurp (str R "vendor/jolt-conformance/corpus.edn"))))
+(def rc (into {} (map (fn [l] (let [[a b] (str/split l #"\t")] [a b])) (str/split-lines (slurp (str R "test/up1-conformance/receipts/finish-11a577fe.tsv"))))))
+(def parity (->> (str/split (slurp (str R "test/eval-parity/cases.txt")) #"(?m)^=== ") rest
+                 (map (fn [b] (let [i (str/index-of b "\n")] [(str/trim (subs b 0 i)) (str/trim (subs b (inc i)))])))))
+(def rows (concat (map-indexed (fn [i r] (let [id (format "c%04d" i)] {:id id :v (get rc id "?") :exp (str (:expected r)) :t (:actual r)})) c)
+                  (map (fn [[n t]] {:id (str "p:" n) :v "parity" :exp "" :t t}) parity)))
+(def ord (sort-by (fn [r] (if (str/starts-with? (:v r) "skip") 1 0)) rows))
+(spit "cases.bin" (str/join "\n\u0001\n" (map :t ord)))
+(spit "index.tsv" (apply str (map-indexed (fn [i r] (str i "\t" (:id r) "\t" (:v r) "\t" (if (= (:exp r) ":throws") "throws" "value") "\t" (str/replace (pr-str (:t r)) "\t" " ") "\n")) ord)))
+(println (count ord) (frequencies (map :v ord)))

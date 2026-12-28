@@ -1,0 +1,2 @@
+(source /home/user/k6logs/env; export VS_CORE=vs; cd /dev/shm/g2x/me/ap; echo "== committed vs"; timeout 100 /home/user/valuescript/bin/vs run m.vs 2>&1 | grep -av "^W \|^vs-embed-native: record\|^[VDL] [0-9]" | tail -n 12)
+echo "== core3 (has 4dedcaf), front8"; AGAIN=1 RUNS=1 FRONT=/tmp/claude-0/s/034846819771/scratchpad/la/s3/front/front8.wasm bash /dev/shm/g2x/me/tc.sh /dev/shm/g2x/me/ap ap

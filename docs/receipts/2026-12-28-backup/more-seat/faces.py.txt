@@ -1,0 +1,220 @@
+r='/home/user/valuescript/src/'
+def ed(p,*subs):
+    s=open(r+p).read()
+    for a,b in subs:
+        assert s.count(a)==1,(p,s.count(a),a); s=s.replace(a,b)
+    open(r+p,'w').write(s)
+ed('engine/sister-c/driver/sister/GenSeat.java',
+('''        classes.addAll(reached(listed));
+''','''        java.util.LinkedHashSet<Class<?>> from = new java.util.LinkedHashSet<>(listed);
+        from.addAll(FACES);
+        classes.addAll(reached(from));
+'''),
+('''        // the class a handle is answered as: the most specific served class the object is an instance of
+        w("    static String served(Object o) {");
+        for (Class<?> k : byDepth) {
+            w("        if (o instanceof " + k.getCanonicalName() + ") return \\"" + vsName(k) + "\\";");
+        }
+        w("        return o.getClass().getName();");
+        w("    }");
+''','''        // the served types an object is an instance of, the most specific first: what the program's side knows its class by
+        w("    static java.util.ArrayList<Object> served(Object o) {");
+        w("        java.util.ArrayList<Object> r = new java.util.ArrayList<>();");
+        for (Class<?> k : byDepth) {
+            w("        if (o instanceof " + k.getCanonicalName() + ") r.add(\\"" + vsName(k) + "\\");");
+        }
+        w("        return r;");
+        w("    }");
+        // the class a handle is answered as: the object's own; a JDK class the list does not name under sister.<name>
+        // (vsName: VS has a class of that name)
+        w("    static String classOf(Object o) {");
+        w("        String n = o.getClass().getName();");
+        for (Class<?> k : listed) {
+            if (jdk(k)) {
+                w("        if (n.equals(\\"" + k.getName() + "\\")) return n;");
+            }
+        }
+        w("        return n.startsWith(\\"java.\\") || n.startsWith(\\"javax.\\") ? \\"sister.\\" + n : n;");
+        w("    }");
+'''),
+('''        // a JDK collection or map entry crosses by value; one of a class the list names is an object as any other. MEASURED
+        // before (2026-12-25): commons-lang3's Pair, a Map.Entry, came out a vector and had no getLeft
+''','''        // a JDK collection or map entry crosses by value; one of a class the list names, or of a library's own class, is an
+        // object as any other, which a program reads as a collection through the seat's I (SisterSeat). MEASURED before
+        // (2026-12-25): commons-lang3's Pair, a Map.Entry, came out a vector and had no getLeft
+'''),
+('''        w("        return true;");
+        w("    }");
+        for (int i = 0; i < proxied.size(); i++) {''','''        w("        String n = o.getClass().getName();");
+        w("        return n.startsWith(\\"java.\\") || n.startsWith(\\"javax.\\") || n.startsWith(\\"org.teavm.\\");");
+        w("    }");
+        for (int i = 0; i < proxied.size(); i++) {'''),
+('''    static final java.util.Set<String> SKIP =''','''    // the JDK's types a library's own class is met by when the program names no class of it (List.of's, a Map.Entry's):
+    // served for the methods the program spells
+    static final List<Class<?>> FACES = List.of(Iterable.class, java.util.Collection.class, List.class, java.util.Set.class,
+            Map.class, Map.Entry.class, CharSequence.class, Comparable.class, Number.class);
+
+    static final java.util.Set<String> SKIP ='''),
+('''            if (statics && x.getDeclaringClass() != k) {
+                continue;
+            }
+''','''            if (statics && x.getDeclaringClass() != k || FACES.contains(k) && !listed.contains(k) && (statics || !spelled(x.getName()))) {
+                continue;
+            }
+'''),
+('''        for (Class<?> k : classes) {
+            String fq = vsName(k);
+''','''        // the classes between a served one and the types it is known by, so instance? and a call find the way up
+        java.util.LinkedHashSet<Class<?>> above = new java.util.LinkedHashSet<>();
+        for (Class<?> k : classes) {
+            above(k, above);
+        }
+        for (Class<?> k : above) {
+            if (k == Object.class || classes.contains(k) && vsName(k).equals(k.getName())) {
+                continue;
+            }
+            StringBuilder ifs = new StringBuilder();
+            for (Class<?> c : k.getInterfaces()) {
+                ifs.append(ifs.length() > 0 ? " " : "").append('"').append(c.getName()).append('"');
+            }
+            s.append("(when-not (i/class-info \\"").append(k.getName()).append("\\") (i/register-class! \\"").append(k.getName())
+                    .append("\\" {:super \\"").append(k.getSuperclass() == null ? "java.lang.Object" : k.getSuperclass().getName())
+                    .append("\\" :interfaces [").append(ifs).append("]").append(k.isInterface() ? " :interface true" : "").append("}))\\n");
+        }
+        for (Class<?> k : classes) {
+            String fq = vsName(k);
+'''),
+('''    /** vs/seat/classes.vs under `dir`:''','''    static void above(Class<?> k, java.util.Set<Class<?>> out) {
+        List<Class<?>> ups = new ArrayList<>(java.util.Arrays.asList(k.getInterfaces()));
+        if (k.getSuperclass() != null) {
+            ups.add(k.getSuperclass());
+        }
+        for (Class<?> c : ups) {
+            above(c, out);
+            out.add(c);
+        }
+        if (jdk(k) && !listed.contains(k)) {
+            out.add(k);          // served as sister.<name>, which names it
+        }
+    }
+
+    /** vs/seat/classes.vs under `dir`:'''))
+ed('engine/sister-c/seat/SisterSeat.java',
+('''                case "R": {
+''','''                case "Q":                                     // the types a handle's class is known by
+                    r = SeatDispatch.served(handle(f.get(1)));
+                    break;
+                case "I":
+                    r = items(handle(f.get(1)));
+                    break;
+                case "T": {                                   // the next of an iterator's, CHUNK at most
+                    Object o = handle(f.get(1));
+                    ArrayList<Object> xs = new ArrayList<>();
+                    while (xs.size() < CHUNK && ((java.util.Iterator<?>) o).hasNext()) {
+                        xs.add(((java.util.Iterator<?>) o).next());
+                    }
+                    r = xs;
+                    break;
+                }
+                case "R": {
+'''),
+('''    // the array arguments' elements before a call, and the ones it changed after
+''','''    static final int CHUNK = 32;
+
+    /** What Clojure's seq reads of an object: a map's entries, a collection's elements, any other Iterable's iterator (it
+     *  may have no end), or null: it is none. */
+    static Object items(Object o) {
+        if (o instanceof Map) {
+            ArrayList<Object> xs = new ArrayList<>();
+            for (Map.Entry<?, ?> e : ((Map<?, ?>) o).entrySet()) {
+                ArrayList<Object> kv = new ArrayList<>();
+                kv.add(e.getKey());
+                kv.add(e.getValue());
+                xs.add(kv);
+            }
+            return xs;
+        }
+        if (o instanceof java.util.Collection) {
+            return new ArrayList<Object>((java.util.Collection<?>) o);
+        }
+        return o instanceof Iterable ? new Items(((Iterable<?>) o).iterator()) : null;
+    }
+
+    /** An iterator the seat made for `I`: an object of the seat's own, whatever class the library's is. */
+    static final class Items implements java.util.Iterator<Object> {
+        final java.util.Iterator<?> it;
+
+        Items(java.util.Iterator<?> it) {
+            this.it = it;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return it.hasNext();
+        }
+
+        @Override
+        public Object next() {
+            return it.next();
+        }
+    }
+
+    // the array arguments' elements before a call, and the ones it changed after
+'''),
+('''b.append('h').append(idOf(v)).append(':').append(SeatDispatch.served(v));''','''b.append('h').append(idOf(v)).append(':').append(SeatDispatch.classOf(v));'''),
+(''' *   h<id>              an object of the seat's (`h<id>:<class>` in an answer)''',''' *   h<id>              an object of the seat's (`h<id>:<its class>` in an answer)'''))
+ed('vs/cohost/sister.vs',
+('''            [java.util.Base64]
+''','''            [java.util.Base64]
+            ;; sets the hook a collection of Java's is read through (" vs-jview"), which the seat's objects then join below
+            [java.util.AbstractCollection]
+'''),
+('''   unchanged once it requires the class's namespace. An object of the seat's is a handle here, {:vs-type <its served
+   class> :vs-sister <id>}.''','''   unchanged once it requires the class's namespace. An object of the seat's is a handle here, {:vs-type <its class>
+   :vs-sister <id>}, a library's own collection, map, entry, number or text too: it has its class's methods, and seq, count
+   and reduce read it as the JVM's do (items).'''),
+('''(declare dec*)
+''','''(declare dec* call!)
+
+(def ^:private of-object
+  (into {} (map (fn [m] [m (fn [this & args] (invoke this m args))])) ["toString" "hashCode" "equals"]))
+
+(defn- learn!
+  "registers `cls`, the class of the seat's object `id` where no namespace of the seat's did (a library's own class the
+   program does not name): a class of the served types the object is an instance of, whose methods it has"
+  [id cls]
+  (let [names (call! ["Q" (str "h" id)] [])
+        iface? (fn [n] (:interface (i/class-info n)))]
+    (i/register-class! cls {:super (or (first (remove iface? names)) "java.lang.Object")
+                            :interfaces (vec (filter iface? names))
+                            :methods of-object})))
+'''),
+('''      "h" (let [c (str/index-of v ":")] [{:vs-type (subs v (inc c)) :vs-sister (parse-long (subs v 0 c))} at])
+''','''      "h" (let [c (str/index-of v ":") id (parse-long (subs v 0 c)) cls (subs v (inc c))]
+            (when-not (i/class-info cls) (learn! id cls))
+            [{:vs-type cls :vs-sister id} at])
+'''),
+('''(defn install!
+''',''';; ── an object of the seat's as Clojure's seq reads it ────────────────────────────────
+
+(defn- chunks "the rest of a seat iterator's items, lazily, 32 a call" [it]
+  (lazy-seq
+   (let [xs (call! ["T" (str "h" (:vs-sister it))] [])]
+     (if (= 32 (count xs))
+       (concat xs (chunks it))
+       (do (call! ["R" (str "h" (:vs-sister it))] []) (seq xs))))))
+
+(defn items
+  "a map's entries or a collection's elements, any other Iterable's lazily; an object that is none of them itself"
+  [x]
+  (let [r (call! ["I" (str "h" (:vs-sister x))] [])]
+    (cond (nil? r) x (sister-object? r) (chunks r) :else r)))
+
+(let [was (vs.core/rt-var-find " vs-jview")]
+  (vs.core/rt-var-set! " vs-jview"
+                       (fn [c] (cond (sister-object? c) (items c) (nil? was) c :else (was c)))))
+
+(defn install!
+'''))
+s=open(r+'vs/cohost/sister.vs').read()
+s=s.replace('(declare dec* call!)','(declare dec* call! invoke)'); open(r+'vs/cohost/sister.vs','w').write(s)

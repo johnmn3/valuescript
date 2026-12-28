@@ -1,0 +1,118 @@
+import re
+def edit(p,pairs):
+    s=open(p,encoding="utf-8").read()
+    for a,b in pairs:
+        assert s.count(a)==1,(p,s.count(a),a[:100]); s=s.replace(a,b)
+    open(p,"w",encoding="utf-8").write(s)
+O="src/vs/main/open_session.vs"
+edit(O,[
+(''';;   :open!  [argv out err] a handle; the child's stdin is a pipe, its stdout and stderr the files out and err
+''',''';;   :open!  [argv out]     a handle; the child's stdin and stderr are pipes, its stdout the file out
+'''),
+(''';;   :text   [path]         a file's text, or nil      :gone! [path] a file removed
+''',''';;   :said   [handle]       what the child wrote to its stderr so far
+;;   :text   [path]         a file's text, or nil      :gone! [path] a file removed
+'''),
+('''  "a session begun with the requests `first-part`, its rows and its stderr kept in out and err -> the session, or nil when
+   it could not be started or given them"
+  [io argv out err first-part]
+  (let [h (try ((:open! io) argv out err) (catch :default _ nil))
+        s {:io io :h h :out out :err err :sent first-part}]''','''  "a session begun with the requests `first-part`, its rows kept in out -> the session, or nil when it could not be started or
+   given them"
+  [io argv out first-part]
+  (let [h (try ((:open! io) argv out) (catch :default _ nil))
+        s {:io io :h h :out out :sent first-part}]'''),
+('''(catch :default _ nil)) ((:gone! io) out) ((:gone! io) err) nil)))))''','''(catch :default _ nil)) ((:gone! io) out) nil)))))'''),
+('''  "the session is not needed: stopped, its files removed -> nil"
+  [{:keys [io h out err]}]
+  (try ((:kill! io) h) (catch :default _ nil))
+  ((:gone! io) out)
+  ((:gone! io) err)
+''','''  "the session is not needed: stopped, its file removed -> nil"
+  [{:keys [io h out]}]
+  (try ((:kill! io) h) (catch :default _ nil))
+  ((:gone! io) out)
+'''),
+('''  [{:keys [io h out err sent] :as s} stream]''','''  [{:keys [io h out sent] :as s} stream]'''),
+('''        (let [r (assoc end :out rows :err (or ((:text io) err) ""))]
+          ((:gone! io) out)
+          ((:gone! io) err)
+          r)''','''        (do ((:gone! io) out) (assoc end :out rows :err ((:said io) h)))'''),
+('''   what to stop with. file-of: a part's id -> the file the session writes last before it answers it. -> {:stop what took
+   answered} or {:exit :signal :err :missing the part it ended before answering, nil after the last}; nil, with took not
+   called, when what s was given before is not the beginning of the first part, or it answered nothing"
+  [{:keys [io h out err sent] :as s} parts file-of took]''','''   what to stop with. file-of: a part's id -> the file the session writes last before it answers it. -> {:stop what took
+   answered, :err} or {:exit :signal :err :rest the rows no part took, :missing the part it ended before answering, nil after
+   the last}; nil, with took not called, when what s was given before is not the beginning of the first part, or it answered
+   nothing"
+  [{:keys [io h out sent] :as s} parts file-of took]'''),
+('''          clean (fn [r] ((:gone! io) out) ((:gone! io) err) r)
+          rows (fn [] (or ((:text io) out) ""))]''','''          rows (fn [] (or ((:text io) out) ""))
+          over (fn [read missing]
+                 (let [end (try ((:end! io) h) (catch :default _ nil)) t (rows)]
+                   (if (and (= read 0) (not (answered? t)))
+                     (drop! s)
+                     (do ((:gone! io) out) (assoc end :missing missing :rest (.slice t read (.-length t)) :err ((:said io) h))))))]'''),
+('''                (let [end (try ((:end! io) h) (catch :default _ nil))]
+                  (if (and (= read 0) (not (answered? (rows))))
+                    (drop! s)
+                    (clean (assoc end :missing (:part q) :rest (.slice (rows) read (.-length (rows))) :err (or ((:text io) err) "")))))
+                (let [stop (took q (second z))]
+                  (if (some? stop)
+                    (do (drop! s) {:stop stop})''','''                (over read (:part q))
+                (let [stop (try (took q (second z)) (catch :default e (drop! s) (throw e)))]
+                  (if (some? stop)
+                    (let [err ((:said io) h)] (drop! s) {:stop stop :err err})'''),
+('''            :else
+            (let [end (try ((:end! io) h) (catch :default _ nil))]
+              (clean (assoc end :missing nil :rest (.slice (rows) read (.-length (rows))) :err (or ((:text io) err) ""))))))))))
+''','''            ;; it has them all, or it took no more
+            :else (over read (when p (or (:part p) :end)))))))))
+'''),
+])
+R="src/vs/main/run.vs"
+edit(R,[
+('''  {:open! (fn [argv out err] (h/proc-open argv {:in :pipe :out :file :out-file out :err :file :err-file err}))
+   :write! (fn [p t] (h/net-write (:in p) t :text))
+   :end! (fn [p] (h/net-close (:in p)) (h/proc-wait (:id p)))
+   :kill! (fn [p] (h/proc-kill (:id p) nil) (h/proc-wait (:id p)))
+   :text fs/read-text
+   :gone! fs/unlink})
+''','''  {:open! (fn [argv out] (assoc (h/proc-open argv {:in :pipe :out :file :out-file out :err :pipe}) :said (atom {:text [] :rid nil :over? false})))
+   :write! (fn [p t] (let [rid (h/request! [:net :write (:in p) t "text"])]
+                       (loop [] (if-let [m (h/answer rid)] (h/value-of m) (do (said! p 1000) (recur))))))
+   :ended? (fn [p ms] (said! p ms))
+   :end! (fn [p] (h/net-close (:in p)) (while (not (said! p 1000))) (h/proc-wait (:id p)))
+   :kill! (fn [p] (h/proc-kill (:id p) nil) (h/proc-wait (:id p)))
+   :said (fn [p] (str/join (:text @(:said p))))
+   :there? (fn [f] (pos? (or (fs/size f) 0)))
+   :text fs/read-text
+   :gone! fs/unlink})
+'''),
+('''(def ^:private session-io
+''','''(defn- said!
+  "what the session p has written to its stderr taken in, waiting up to ms for something to come -> has it ended? A wait for
+   the child would stop every other op of the bridge (vs-bridge.h serves it with waitpid), a read of its stderr stops none,
+   and that ends when the child does"
+  [p ms]
+  (let [a (:said p)
+        turn (fn [] (let [{:keys [rid]} @a]
+                      (if (nil? rid)
+                        (do (swap! a assoc :rid (h/net-read-request (:err p) 65536 :text)) false)
+                        (when-let [m (h/answer rid)]
+                          (let [v (get m "v")]
+                            (if (or (nil? v) (get v "eof"))
+                              (swap! a assoc :rid nil :over? true)
+                              (swap! a (fn [x] (assoc x :rid nil :text (conj (:text x) (get v "data"))))))
+                            true)))))]
+    (when-not (:over? @a)
+      (turn)
+      (when-not (or (:over? @a) (turn))
+        (h/pump! ms)
+        (turn)))
+    (:over? @a)))
+
+(def ^:private session-io
+'''),
+('''(str rd "/session.out") (str rd "/session.err") (ses/request "inst" 1 "core.vsrb"))]''','''(str rd "/session.out") (ses/request "inst" 1 "core.vsrb"))]'''),
+])

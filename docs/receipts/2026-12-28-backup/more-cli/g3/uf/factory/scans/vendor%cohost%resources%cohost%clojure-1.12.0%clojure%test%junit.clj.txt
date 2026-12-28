@@ -1,0 +1,56 @@
+factory-v1 cca39a6750289144 3e6dd1616b0cefd2daeef878258f7a7ffc8752c8c586b808bf23c2d4c32a0928 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 13
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+M lastIndexOf
+M substring
+M substring
+P Throwable
+S Throwable -
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+^{:doc
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 7
+3
+cohost.core
+clojure.stacktrace
+clojure.test
+cohost.core
+clojure.stacktrace
+clojure.test
+= surf-v1 22
+596 1366 1288
+-
+element-content
+*var-context*
+start-suite
+suite-attrs
+package-class
+indent
+failure-el
+*depth*
+start-case
+error-el
+escape-xml
+finish-element
+escape-xml-map
+test-name
+finish-case
+with-junit-output
+message-el
+junit-report
+start-element
+finish-suite
+= end 0

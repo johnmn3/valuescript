@@ -1,0 +1,6 @@
+;; vs-build.vs and the pack-library driver read whole by Clojure's reader: every form, and the names defined
+(doseq [f ["toolchain/vs-build.vs" "toolchain/run-library.vs" "test/hosts/pack-library/driver.vs"]]
+  (with-open [r (java.io.PushbackReader. (clojure.java.io/reader (str "/tmp/claude-0/s/034846819771/scratchpad/g2x/nf/" f)))]
+    (binding [*read-eval* false *default-data-reader-fn* (fn [_ v] v) *reader-resolver* (reify clojure.lang.LispReader$Resolver (currentNS [_] 'x) (resolveClass [_ s] s) (resolveAlias [_ s] s) (resolveVar [_ s] s))]
+      (let [fs (doall (take-while #(not= % ::end) (repeatedly #(read {:eof ::end :read-cond :preserve} r))))]
+        (println f (count fs) "forms, last" (let [l (last fs)] (if (seq? l) (take 2 l) l)))))))

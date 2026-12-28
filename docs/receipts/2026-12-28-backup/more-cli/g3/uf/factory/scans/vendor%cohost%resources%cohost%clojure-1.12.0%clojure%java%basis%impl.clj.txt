@@ -1,0 +1,47 @@
+factory-v1 cca39a6750289144 60ef495691cf68b19efb24378d81f7ab81e32edb6cde3fd6ed9ef1f98de05baf af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 19
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+I java.io.PushbackReader
+S EOF -
+S Object .
+K with-open
+S PushbackReader .
+S EOF -
+S EOF -
+S EOF -
+S EOF -
+M exists
+S System getProperty
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+clojure.java.basis.impl
+= quoted-v1 0
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 7
+3
+cohost.core
+clojure.edn
+clojure.java.io
+cohost.core
+clojure.edn
+clojure.java.io
+= surf-v1 7
+464 602 491
+-
+the-basis
+init-basis
+read-basis
+read-edn
+update-basis!
+= end 0

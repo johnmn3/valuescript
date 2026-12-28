@@ -1,0 +1,4 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3
+flock -w 7000 /home/user/k6logs/heavy.lock bash /dev/shm/rx/pp/vs.sh after inst um > /dev/shm/rx/pp/after.log 2>&1
+flock -w 7000 /home/user/k6logs/heavy.lock bash -c 'cd '$N'/jv; for a in after before; do for r in inst um; do for i in 1 2 3; do echo "== $a $r start $i"; XMX=3g VSA=/dev/shm/rx/pp/$a/vs/ bash run.sh '$N'/pp/j.clj /dev/shm/rx/pp/$a/vs/main/run.vs /dev/shm/rx/pp/rows/$r 1 2>&1 | grep "plan phase\|rror" ; done; done; done; echo JVM END' > /dev/shm/rx/pp/jvm.log 2>&1
+flock -w 7000 /home/user/k6logs/heavy.lock bash /dev/shm/rx/pp/vs.sh before inst um > /dev/shm/rx/pp/before.log 2>&1

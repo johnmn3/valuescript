@@ -1,0 +1,24 @@
+import sys,collections; sys.path.insert(0,'/dev/shm/g2x/me/bi')
+from diff import diff,name
+k,mn,t=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]) if len(sys.argv)>3 else 40000
+s,c=diff(k,t); T=sum(s.values())
+kids=collections.defaultdict(list); par=collections.defaultdict(list)
+for (a,b),(q,i) in c.items():
+    if i>1: kids[a].append((i,q,b)); par[b].append((i,q,a))
+root=[x for x in s if name(x).startswith('F_') and ('/as2' in name(x) or '/up2' in name(x) or '/mpv' in name(x) or '/emp' in name(x))]
+print(k,'total',round(T),[name(r) for r in root])
+seen=set()
+def inc(x): return s.get(x,0)+sum(i for i,q,b in kids[x] if b!=x)
+def show(x,i,q,d):
+    print('  '*d+f'{i:.0f} x{q:.2f} {name(x)} (self {s.get(x,0):.0f})')
+    if x in seen or d>9: 
+        if kids[x]: print('  '*(d+1)+'...')
+        return
+    seen.add(x)
+    for i,q,b in sorted(kids[x],key=lambda t:-t[0]):
+        if b!=x and i>=mn: show(b,i,q,d+1)
+for r in root: show(r,inc(r),1,0)
+print('--- who opens/closes scopes'); 
+for x in s:
+    if name(x) in('tally:tally_scope_close#1200',) or '#1154' in name(x):
+        for i,q,a in sorted(par[x],key=lambda t:-t[1])[:30]: print(f'  {q:.2f} {i:.0f}',name(x),'<-',name(a))

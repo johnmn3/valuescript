@@ -1,0 +1,10 @@
+
+(ns wasi)
+(defn- f ^java.io.File [^String p] (java.io.File. (String. (.getBytes p "ISO-8859-1") "ISO-8859-1")))
+(defn path-read [p] (let [x (f p)] (if (.isFile x) (shim/bytes->s (java.nio.file.Files/readAllBytes (.toPath x))) 44)))
+(defn path-write [p s app] (with-open [o (java.io.FileOutputStream. (f p) (= app 1))] (.write o (.getBytes (str s) "ISO-8859-1"))) 0)
+(defn path-filestat [p] (let [x (f p)] (if (.exists x) (str (apply str (repeat 16 "0")) (char (if (.isDirectory x) 3 4))) 44)))
+(defn path-readdir [p c] 44)
+(defn path-create-directory [p] (.mkdir (f p)) 0)
+(defn path-remove-directory [p] (.delete (f p)) 0)
+(defn path-unlink-file [p] (.delete (f p)) 0)

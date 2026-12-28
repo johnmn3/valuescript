@@ -1,0 +1,18 @@
+import hashlib,os,sys
+repo=sys.argv[1]; H=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest()
+ejt=repo+'/src/engine/endive-jit-teavm'; here=repo+'/src/engine/sister-c'
+def jf(d):
+    o=[]
+    for r,_,fs in os.walk(d): o+=[r+'/'+f for f in fs if f.endswith('.java')]
+    return sorted(o)
+def cf(d): return sorted(d+'/'+f for f in os.listdir(d) if f.endswith(('.c','.h')))
+sc=repo+'/src/engine/sister-patches/fork/core/src/main/java/org/teavm/backend/c'
+tp=jf(ejt+'/teavm-patches')
+S={'tpatch':[x for x in tp if not x.endswith('/runtime/GC.java')],'tpatch-gc':[x for x in tp if x.endswith('/runtime/GC.java')],
+'overlay':[sc+'/CTarget.java',sc+'/generate/ClassGenerator.java',sc+'/generate/StringPoolGenerator.java']+jf(sc+'/intrinsic/reflection'),'spatch':jf(here+'/patches'),'driver':jf(here+'/driver')}
+pins=[l.split(' ') for l in open(ejt+'/test/fixtures/pins.txt').read().split('\n') if l.strip() and not l.startswith('#')]
+port=cf(ejt+'/wasi-port')+cf(here+'/patches/core/org/teavm/backend/c')
+parts=['--release 17']+[p[2] for p in pins if p[0]=='jar' and p[1]=='tcp']+[p[len(repo):]+' '+H(p) for p in sum((S[n] for n in('tpatch','tpatch-gc','overlay','spatch','driver')),[])+port]
+print('seat-classes-'+hashlib.sha256('\n'.join(parts).encode()).hexdigest()[:16])
+dl=set(os.listdir('/dev/shm/g2x/seatpack/tree/src/engine/aot/prebuilt/seat/dl'))
+print('jars pinned',len([p for p in pins if p[0]=='jar' and p[1] in('tcp','jzlib')]),'missing in pack',[p for p in pins if p[0]=='jar' and p[1] in('tcp','jzlib') and p[2] not in dl])

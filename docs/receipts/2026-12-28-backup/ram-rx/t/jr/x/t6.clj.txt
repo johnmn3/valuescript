@@ -1,0 +1,1 @@
+(ns x.t6 (:require [x.a :refer :all])) (defn f [] :own) (println :own (f))

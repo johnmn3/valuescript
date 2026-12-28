@@ -1,0 +1,11 @@
+import subprocess,time,sys,os
+S='/tmp/claude-0/s/034846819771/scratchpad/la/'
+E='/home/user/valuescript/src/engine/aot/out/vs-embed-native'; I='/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm'
+names=open(S+'ev/names.txt').read(); mode=sys.argv[1].split(','); op=sys.argv[2]; exprs=sys.argv[3:]
+ns='(ns la_x (:require [cohost.core :refer [%s]]))'%names
+rq=lambda op,i,t:'%s %d %d\n%s'%(op,i,len(t.encode()),t)
+s=''.join(rq(op,i+1,(ns+' ' if i==0 else '')+x) for i,x in enumerate(exprs))+rq('quit',99,'')
+t=time.time(); p=subprocess.Popen([E,'--so',open(S+'dev.so').read().strip(),'--exec-load','abi','--dir',S+'ev::/',I,'session',*mode,'la_x.vs'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(S+'ev/err','w'),env={**os.environ,'VS_CORE':'vs'})
+p.stdin.write(s.encode()); p.stdin.close()
+for l in p.stdout: print('%.3f %s'%(time.time()-t,l[:190]))
+p.wait(); print('end %.3f rc %d'%(time.time()-t,p.returncode)); print(open(S+'ev/err',errors='replace').read()[:1500])

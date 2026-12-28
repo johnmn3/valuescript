@@ -1,0 +1,38 @@
+D='/tmp/claude-0/s/034846819771/scratchpad/g2x/kept/'
+s=open(D+'b/src/vs/toolchain/records.vs',encoding='latin-1').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:60]); s=s.replace(a,b)
+rep('''(defn- units-of
+''','''(defn- unit-head
+  "the name a K row's unit goes by in a `--load` write: the definition its span [s e) of text t is of. The session names the
+   row by the form's first root, which is a helper stage 3 hoisted ahead of the definition when there is one (`<x>__zh\xe2\x80\xa6`):
+   entry-name's rule. MEASURED before (2026-12-27, `(defn fr \xe2\x80\xa6)` calling a private function through an inlined `resp`): the
+   record of the hoisted fd__zhcap had fr's `inline` and `deps` lines and its docstring, fr's own had none, so after an edit
+   of resp fr was held as unchanged and answered with the old resp inlined in it"
+  [t {:keys [name s e]}]
+  (let [h (when (and (some? t) (< s e) (>= (find-bytes name "__zh" 0) 0)) (ses/def-head (subs t s e)))]
+    (if (and h (> (count h) 0) (< (index-of-byte h 47 0) 0)) (cat* (first (split-name name)) "/" h) name)))
+
+(defn- units-of
+''')
+rep('''                        (om-put o r0 (assoc k :req (some (fn [[rid lo hi]] (when (and (<= lo r0) (< r0 hi)) rid)) starts))))
+                      (om) (om-entries (:kinfo p1)))
+        vdef (reduce (fn [m f] (if (and (= (first f) "V") (starts? (nth f 7) "#'")) (assoc m (subs (nth f 7) 2) (to-int (nth f 1))) m)) {} rows)
+''','''                        (let [req (some (fn [[rid lo hi]] (when (and (<= lo r0) (< r0 hi)) rid)) starts)]
+                          (om-put o r0 (assoc k :req req :name (if (and load? (in-req? req)) (unit-head (text-of req) k) (:name k))))))
+                      (om) (om-entries (:kinfo p1)))
+        vdef (reduce (fn [m f] (if (and (= (first f) "V") (starts? (nth f 7) "#'")) (assoc m (subs (nth f 7) 2) (to-int (nth f 1))) m)) {} rows)
+        vdef (if load? (reduce (fn [m [_ k]] (if (or (nil? (:req k)) (contains? m (:name k))) m (assoc m (:name k) (:req k)))) vdef (om-entries kinfo)) vdef)
+''')
+rep('''        in-req? (fn [rid] (om-has? reqsrc rid))
+        p1 (reduce''','''        in-req? (fn [rid] (om-has? reqsrc rid))
+        texts (atom {})
+        text-of (fn [rid] (if (contains? @texts rid) (get @texts rid)
+                              (let [t (read-bytes (join-path sdir (second (om-get reqsrc rid))))] (swap! texts assoc rid t) t)))
+        p1 (reduce''')
+rep('''"N\\t" (cond (contains-bytes? raw " kind=2") "v" ''','''"N\\t" (cond (some (fn [m] (and (= 2 (get m "kind")) (< (find-bytes (mod-name m r) "__zh" 0) 0))) (:mods r)) "v" ''')
+rep('''   `N <v|f|-> <the digest of its form> <its record's digest, 12> <its entry's name> <name>`, v a value definition, f a
+   function,''','''   `N <v|f|-> <the digest of its form> <its record's digest, 12> <its entry's name> <name>`, v a value definition (a value
+   stage 3 hoisted ahead of a function, `<x>__zh\xe2\x80\xa6`, makes it none), f a function,''')
+open(D+'c/src/vs/toolchain/records.vs','w',encoding='latin-1').write(s)

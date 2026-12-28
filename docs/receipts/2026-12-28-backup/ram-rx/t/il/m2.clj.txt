@@ -1,0 +1,72 @@
+(defn sibling-lets [c]
+  (if c
+    (let [g (fn [x] (+ x 1))] (g 1))
+    (let [h (fn [x] (* x 100))] (h 1))))
+
+(defn in-a-row [c]
+  [(let [g (fn [x] (+ x 1))] (g c))
+   (let [h (fn [x] (* x 100))] (h c))])
+
+(defn after-a-nested-fn [c]
+  (let [k (fn [_] (let [g (fn [x] (* x 100))] (map g [1 2])))
+        made (fn [n] (mapv (fn [y] (+ y n)) [1 2]))]
+    [(vec (k 1)) (made c)]))
+
+(defn shadowed [c]
+  (let [g (fn [x] (+ x 1))
+        a (let [g (fn [x] (* x 100))] (g c))]
+    [a (g c)]))
+
+(defn a-param-after [f c]
+  [(let [g (fn [x] (* x 100))] (g c))
+   (let [r (f c)] (r 1))])
+
+(defn in-a-loop [c]
+  (loop [i 0 out []]
+    (if (= i 2)
+      (let [h (fn [x] (* x 100))] (conj out (h c)))
+      (recur (inc i) (let [g (fn [x] (+ x i))] (conj out (g c)))))))
+
+(defn three-siblings [c]
+  [(let [g (fn [x] (+ x 1))] (g c))
+   (let [h (fn [x] (* x 100))] (h c))
+   (let [k (fn [x] (- x 3))] (k c))])
+
+(defn case-branches [t c]
+  (case t
+    :a (let [g (fn [x] (+ x 1))] (g c))
+    :b (let [h (fn [x] (* x 100))] (h c))
+    (let [k (fn [x] (- x 3))] (k c))))
+
+(defn with-rest [c & more]
+  [(let [g (fn [x] (+ x (count more)))] (g c))
+   (let [h (fn [x] (* x (first more)))] (h c))])
+
+(defn beside-a-letfn [c]
+  [(let [g (fn [x] (+ x 1))] (g c))
+   (letfn [(h [x] (* x 100))] (h c))
+   (let [k (fn [x] (- x 3))] (k c))])
+
+(defn letfn-branches [c]
+  (if (odd? c)
+    (letfn [(g [x] (+ x 1))] (g c))
+    (letfn [(h [x] (* x 100))] (h c))))
+
+(defn captured [c]
+  (let [n (inc c)
+        g (fn [x] (+ x n))
+        a (let [m 100 h (fn [x] (* x m))] (h c))]
+    [a (g c)]))
+
+(let [[a b] [[2 100] [(sibling-lets true) (sibling-lets false)]]] (println 0 (= a b) b))
+(let [[a b] [[6 500] (in-a-row 5)]] (println 1 (= a b) b))
+(let [[a b] [[[100 200] [6 7]] (after-a-nested-fn 5)]] (println 2 (= a b) b))
+(let [[a b] [[500 6] (shadowed 5)]] (println 3 (= a b) b))
+(let [[a b] [[500 6] (a-param-after (fn [n] (fn [y] (+ n y))) 5)]] (println 4 (= a b) b))
+(let [[a b] [[5 6 500] (in-a-loop 5)]] (println 5 (= a b) b))
+(let [[a b] [[6 500 2] (three-siblings 5)]] (println 6 (= a b) b))
+(let [[a b] [[6 500 2] [(case-branches :a 5) (case-branches :b 5) (case-branches :c 5)]]] (println 7 (= a b) b))
+(let [[a b] [[7 35] (with-rest 5 7 8)]] (println 8 (= a b) b))
+(let [[a b] [[6 500 2] (beside-a-letfn 5)]] (println 9 (= a b) b))
+(let [[a b] [[6 400] [(letfn-branches 5) (letfn-branches 4)]]] (println 10 (= a b) b))
+(let [[a b] [[500 11] (captured 5)]] (println 11 (= a b) b))

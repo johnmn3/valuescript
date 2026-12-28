@@ -1,0 +1,11 @@
+cd /dev/shm/g2x/me/em; W="wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir $PWD::/ $PWD/wat-port.wasm"
+f=$1 n=$2; d=bp/$f; mkdir -p $d; $W plan k/$f.vs 65536 --keystream --spans $d/spans --context $d/context --defns $d/defns > $d/plan 2> $d/err || { tail -c 400 $d/err; exit 1; }
+i=$(python3 -I - $f $n $d <<'P'
+import sys
+b=open('k/%s.vs'%sys.argv[1],'rb').read(); sp=[tuple(map(int,l.split())) for l in open(sys.argv[3]+'/defns') if l.strip()]
+s=b.decode() if len(b)!=len(b.decode()) else None
+for src in ([b.decode('utf8')] if s is None else [b.decode('utf8'),b.decode('latin1')]):
+    r=[k for k,(x,y) in enumerate(sp) if src[x:y].split()[1:2]==[sys.argv[2]]]
+    if r: print(r[0]); break
+P
+); echo "$n is defn $i"; $W fns k/$f.vs $d/f $i 1 --keystream --spans $d/spans > $d/log 2>&1 || tail -c 400 $d/log; ls $d; cat $d/f$i.wat

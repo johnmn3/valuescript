@@ -1,0 +1,8 @@
+# the current sources on the plain JVM: regenerate the dispatch, compile, run T
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; R=/home/user/valuescript/src/engine/sister-c; cd $S; javac -nowarn -d jvm/drv $R/driver/sister/GenSeat.java 2>/dev/null; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; C=/root/.cache/ejt-track-b
+J=/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/tmp/claude-0/s/034846819771/scratchpad/seat/fix
+TV=$(grep '^jar tcp' /home/user/valuescript/src/engine/endive-jit-teavm/test/fixtures/pins.txt | while read a b sha ref; do [ -f $C/dl/$sha ] && echo -n "$C/dl/$sha:" || echo -n "/root/.m2/repository/$ref:"; done); K=$(ls -dt $C/seat-classes-* | head -1)
+rm -rf jvm/out/* jvm/vs-src; mkdir -p jvm/vs-src; rm -f jvm/gen/SeatDispatch.java
+java -cp jvm/drv:$K/spatch:$K/tpatch:$TV:$J sister.GenSeat t/c2.txt jvm/gen/SeatDispatch.java jvm/vs-src /nonexistent "" | tail -4; wc -l jvm/gen/SeatDispatch.java
+javac -nowarn -d jvm/out -cp $J $(find jvm/stub -name '*.java') $R/seat/SisterSeat.java jvm/gen/SeatDispatch.java jvm/T.java 2>&1 | grep -A3 error | head -20
+timeout 60 java -cp jvm/out:$J T > jvm/T.out; grep -v ^pass jvm/T.out; grep -c ^pass jvm/T.out

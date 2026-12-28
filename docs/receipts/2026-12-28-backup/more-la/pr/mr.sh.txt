@@ -1,0 +1,7 @@
+# mr.sh <prog>...: the delta built natively and run on the threaded core by the scratch mesh loader; 1 and 3 workers; without a snapshot, writing it, and from it
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; O=$PWD/src/engine/aot/out; cd $A; export VS_MESH_CWASM_DIR=$A/pr/snap VS_MESH_STATS=1; mkdir -p pr/snap
+echo "load $(cut -d' ' -f1-3 /proc/loadavg)"
+for p in "$@"; do W=pr/w-$p/p.wasm; [ -s $W ] || { echo "no $W"; continue; }; echo "== $p"
+ s=$(date +%s%N); $O/vs-aot --build $W > pr/w-$p/so 2> pr/w-$p/be; echo "delta native build rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; ls -la $(tail -1 pr/w-$p/so)
+ for m in "0 1" "- 1" "- 1" "- 3" "- 3"; do set -- $m; [ $1 = 0 ] && export VS_MESH_SNAP=0 || unset VS_MESH_SNAP
+  s=$(date +%s%N); timeout 60 emb/vs-embed-native mesh pr/core.wasm --workers $2 --delta $W > pr/w-$p/out 2> pr/w-$p/err; echo "snap $1 workers $2 rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; cut -c1-300 pr/w-$p/out | head -12; tail -4 pr/w-$p/err | cut -c1-300; done; done; ls -las pr/snap | head; echo MR-DONE

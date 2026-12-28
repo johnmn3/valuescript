@@ -1,0 +1,5 @@
+# s1.sh <label> [nt]: the first 12 requests of the compile session (in12), shipped image and shipped library
+C=/dev/shm/g2x/ceil; K=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm; R=/tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs; X=$C/none; [ "$2" = nt ] && X=$C/table
+for i in $(seq 12); do [ $(/home/user/k6logs/ram) -ge ${MIN:-4000} ] && break; sleep 5; done
+MIN=${MIN:-4000} PRE=$C/nt.so XENV="NT_TABLE=$X" python3 -I $C/run1.py bash /dev/shm/g2x/ses/rep.sh $1 $K ${IN:-/dev/shm/g2x/ses/in12}
+grep "^nt:" $R/$1/err; REF=${REF:-$R/c12-n1}; [ -e $REF/all ] && echo "files that differ from $(basename $REF): $(diff $REF/all $R/$1/all | grep -c '^>') of $(wc -l < $R/$1/all)"; grep -v 'nt:' $R/$1/err | tail -3 | cut -c1-300; echo S1-END

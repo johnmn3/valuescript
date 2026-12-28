@@ -1,0 +1,4 @@
+S=/tmp/claude-0/s/034846819771/scratchpad/la; source /home/user/k6logs/env; cd $S; mkdir -p run
+for l in big; do cp $l.wasm run/$l.threads.wasm; cp $l.names run/$l.threads.names; python3 -I tcb.py $l.err run/$l.threads.wasm.tcb.json
+ s=$(date +%s%N); /home/user/valuescript/src/engine/aot/out/vs-aot --build run/$l.threads.wasm; echo "BUILD $l $(( ($(date +%s%N)-s)/1000000 )) ms"
+ for i in 1 2 3; do s=$(date +%s%N); VS_MESH_STATS=1 /home/user/valuescript/src/engine/aot/out/vs-embed-native mesh run/$l.threads.wasm --workers 4; echo "RUN $l rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; done; done; echo BATCH2 DONE

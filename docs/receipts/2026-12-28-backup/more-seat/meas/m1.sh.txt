@@ -1,0 +1,10 @@
+source /tmp/claude-0/s/034846819771/scratchpad/seat/meas/cp.sh; W=$M/w; rm -rf $M/w; mkdir -p $W/src $W/vs $W/app/META-INF/services; cat /proc/loadavg
+t "GenSeat" java -cp $K/driver:$K/spatch:$K/tpatch:$TV$L sister.GenSeat $KEPT/classes.txt $W/src/SeatDispatch.java $W/vs $KEPT/members.txt ""
+cp $R/seat/SisterSeat.java $W/src/; echo sister.SeatReflection > $W/app/META-INF/services/org.teavm.classlib.ReflectionSupplier
+t "javac" javac -nowarn -encoding UTF-8 -d $W/app -cp $K/spatch:$TV$L $W/src/SisterSeat.java $W/src/SeatDispatch.java
+t "TeaVM" java -Xmx3g -Xss512m -Dsister.listed=$KEPT/classes.txt -cp $K/overlay:$K/tpatch-gc:$K/spatch:$K/tpatch:$TV$L:$K/driver:$W/app sister.Build SisterSeat $W/c 2; tail -2 $M/last.out | cut -c1-200
+cp $R/c/vsbridge.h $W/c/; cd $W/c; python3 -I $M/units.py; echo "C: $(cat $(find . -name '*.c' -o -name '*.h') | wc -c) bytes, $(find . -name '*.c' | wc -l) files"
+for o in -O2 -O1 -O0; do s=$(date +%s%N)
+ for i in 0 1 2 3; do { TIMEFORMAT="clang $o unit$i %R s wall %U user"; time $CL $CF $o -c unit$i.c -o unit$i$o.o; } 2>&1 & done; wait
+ a=$(date +%s%N); $CL --target=wasm32-wasip1 unit?$o.o $LF -Wl,--export=vs_seat_alloc -Wl,--export=vs_seat_answer -Wl,--export=vs_seat_out -o ../seat$o.wasm 2>&1 | tail -3
+ b=$(date +%s%N); echo "clang $o total $(( (a-s)/1000000 )) ms, link $(( (b-a)/1000000 )) ms, $(stat -c %s ../seat$o.wasm) B"; done; cat /proc/loadavg; echo M1-DONE

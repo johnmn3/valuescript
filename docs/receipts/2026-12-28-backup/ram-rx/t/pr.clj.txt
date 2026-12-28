@@ -1,0 +1,5 @@
+(load-file "/tmp/claude-0/s/034846819771/scratchpad/la/s3/jv/load.clj")
+(require '[vs.toolchain.records :as r])
+(let [[recs clos] (@#'r/parse-prec (@#'r/read-bytes "/dev/shm/rx/csk-vs/p.rec"))]
+  (doseq [[i x] (map-indexed vector recs) :when (and (>= i 21571) (or (.contains (str (:name x)) "PascalCase") (.contains (str (:name x)) "kebab-case")  (< 21629 i 21640)))]
+    (println i (:kind x) "form" (:form x) (:name x) (count (:leaves x)) (second (first (:leaves x))))))

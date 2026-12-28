@@ -1,0 +1,36 @@
+import re,glob
+K='/home/user/valuescript/src/vs/kernel/wasm/'
+rd=lambda f:{int(a):b for a,b in (l.rstrip('\n').split('\t') for l in open(f))}
+names=lambda f:[n.lstrip('$') for n in re.findall(r'wasm/defn-?\s+(?:\^\S+\s+)*([^\s\[\]{}()"]+)',open(f).read())]
+lab={}
+def place(ex,files,tag):
+    inv={b.replace('-','_'):a for a,b in ex.items()}
+    for f in files:
+        b=f.split('/')[-1][:-3];N=names(f);P=[(i,inv[n.replace('-','_')]) for i,n in enumerate(N) if n.replace('-','_') in inv];ok=0
+        for (i,a),(j,c) in zip(P,P[1:]):
+            for t in range(j-i+1):
+                if j-i==c-a or t in(0,j-i):lab.setdefault((tag,a+t if t<j-i else c),b+'/'+N[i+t]);ok+=1
+                elif 0<c-a<j-i+8:lab.setdefault((tag,a+min(t,c-a-1)),b+'/~'+N[i+t])
+        for i,a in P[-1:]:
+            for t in range(len(N)-i):
+                if t and a+t in ex:break
+                lab.setdefault((tag,a+t),b+'/'+N[i+t])
+        if P:print(b,len(N),len(P),ok,end='; ')
+place(rd('kn/kernel.x'),[f for f in sorted(glob.glob(K+'*.vs')) if not re.search(r'(boot|program_runtime|vars|closures|slab_io|mesh|runtime|_module)\.vs',f)],'kernel')
+ex=rd('kn/program-runtime.x');import collections
+# program_runtime: functions f<n> in file order; their module index = imports + position
+N=names(K+'program_runtime.vs');base=min(ex);print('\nprt',len(N),N[:3],base)
+sig=[(m[1],m[2]) for m in re.finditer(r'wasm/defn\s+(\S+)\s+(?:\{[^}]*:export "([^"]*)"[^}]*\})?',open(K+'program_runtime.vs').read())]
+off=collections.Counter()
+inv={b:a for a,b in ex.items()}
+for i,(n,e) in enumerate(sig):
+    if e and e in inv:off[inv[e]-i]+=1
+print(off.most_common(3));o0=off.most_common(1)[0][0]
+import bisect
+for i,(n,e) in enumerate(sig):lab[('program-runtime',i+o0)]='prt/'+n
+out=[];inv={'kernel':{b:a for a,b in rd('kn/kernel.x').items()}}
+for l in open('kn/map.tsv'):
+    a,b=l.rstrip('\n').split('\t');f,n=b.split(':',1)
+    k=int(n[1:]) if n[0]=='#' else inv.get(f,{}).get(n)
+    if (f,k) in lab and (n[0]=='#' or f=='kernel'):out.append((a,lab[(f,k)]))
+open('kn/src.tsv','w').write(''.join('%s\t%s\n'%x for x in out));print(len(out))

@@ -1,0 +1,21 @@
+(def tree "/tmp/claude-0/s/034846819771/scratchpad/la/s3/ov") (def full "/dev/shm/g2x/me/full/whole")
+(def sets {"usermanager" "/dev/shm/rc-um/u/vs-hosts/eve-stream/jp-fbcc65246348e73e5aaa251e" "instaparse" "/dev/shm/g2x/ce-low/vs-hosts/eve-stream/jp-f129d17686615603ab4dab6e"})
+(when-not (r/exists? (str full "/index")) (r/mkdirs! full) (served/records tree (str tree "/records") full full tree nil) (at "whole stream made"))
+(defn ls [d n] (str/split-lines (r/read-bytes (str d "/" n))))
+(defn bodies [d] (let [s (r/read-bytes (str d "/eve.vsrb")) {:keys [at end mods]} (#'served/bundle-places s) starts (map second (sort-by first at))]
+  [(mapv (fn [a z] (#'served/renumber (subs s a z) 0)) starts (concat (rest starts) [end])) mods s]))
+(doseq [[nm made] sets]
+  (let [out (str "/dev/shm/g2x/me/full/sel-" nm) wants (ls made "srcs")]
+    (r/mkdirs! out) (at nm "-- start")
+    (at nm "selected" (count (served/select full out wants)) "sources of" (count wants) "asked")
+    (doseq [f ["srcs" "run" "names" "macros" "namespaces" "files.sha256" "shapes.vs" "shapes.forms"]]
+      (println nm f (if (= (ls made f) (ls out f)) "same" (str "DIFFERENT " (count (ls made f)) " " (count (ls out f)))) (count (ls made f)) "lines"))
+    (let [[a am as] (bodies made) [b bm bs] (bodies out)]
+      (println nm "eve.vsrb" (count a) (count b) "definitions," (count (filter false? (map = a b))) "differ;" (count am) (count bm) "modules")
+      (when-let [i (first (keep-indexed (fn [i [x y]] (when (not= x y) i)) (map vector a b)))]
+        (let [x (nth a i) y (nth b i) k (count (take-while true? (map = x y)))] (println "first" i (nth (ls made "names") i) (count x) (count y) "at" k (pr-str (subs x (max 0 (- k 40)) (min (count x) (+ k 60)))) (pr-str (subs y (max 0 (- k 40)) (min (count y) (+ k 60)))))))
+      (println nm "modules against the made m<k>.wasm" (count (filter false? (map-indexed (fn [k [at n]] (= (subs bs at (+ at n)) (r/read-bytes (str made "/m" k ".wasm")))) bm))) "differ"))
+    (let [[r1 c1] (r/parse-prec (r/read-bytes (str made "/p.rec"))) [r2 c2] (r/parse-prec (r/read-bytes (str out "/p.rec")))]
+      (println nm "p.rec" (count r1) (count r2) "rows," (= (map #(dissoc % :form) r1) (map #(dissoc % :form) r2)) "closures" (count c1) (= c1 c2)))
+    (let [x (r/bundle-deps (r/read-bytes (str out "/eve.vsrb"))) y (r/read-bytes (str out "/eve.vsrb.deps"))] (println nm "deps-part" (count x) (count y) (= x y)))
+    (at nm "compared" (count (:at (#'served/bundle-places (r/read-bytes (str out "/eve.vsrb"))))))))

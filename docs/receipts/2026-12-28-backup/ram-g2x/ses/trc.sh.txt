@@ -1,0 +1,5 @@
+# trc.sh <stop> <functions: comma list of names in syms>  -> sn/a7.ev sn/a9.ev
+cd /dev/shm/g2x/ses; FN=$(for f in ${2//,/ }; do awk -v n=$f '$3==n{print $1}' syms; done | paste -sd,)
+for l in a7 a9; do rm -rf home sn/$l.* /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$l; echo $l > label
+PRE=$PWD/snapt.so XENV="EVERY=1 FROM=999999999 TO=999999999 STOP=$1 FNS=$FN" MIN=4000 bash rep.sh $l /tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm $PWD/in176 | grep "label\|real\|rc\|short"; rm -rf home; ls -la sn/$l.*; grep -rhs "EVENTS\|BAD ENTRY" /tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$l | head -2; done
+cmp sn/a7.ev sn/a9.ev

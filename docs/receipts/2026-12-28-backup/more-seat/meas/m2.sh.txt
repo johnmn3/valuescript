@@ -1,0 +1,16 @@
+source /home/user/k6logs/env; source /tmp/claude-0/s/034846819771/scratchpad/seat/meas/cp.sh; W=$M/w; cd $W; cat /proc/loadavg; A=/home/user/valuescript/src/engine/aot/out/vs-aot
+# the seat's native code at three levels, every file compiled anew in a cache of its own
+for l in "" -O1 -O0; do n=${l:--O2}; rm -rf $M/ac$n; mkdir -p $M/ac$n; export GCCLOG=$M/gcc$n.txt; rm -f $GCCLOG; [ -n "$l" ] && export VS_AOT_OPT=$l || unset VS_AOT_OPT
+ t "vs-aot $n of seat-O2.wasm" env CC=$M/gccw VS_AOT_CACHE=$M/ac$n timeout 200 $A --build $W/seat-O2.wasm; grep "compiled in\|emitted" $M/last.out | cut -c1-160; find $M/ac$n -name module.so -printf '%s B module.so\n'
+ sort -k2 -rn $GCCLOG | head -7; awk '{w+=$2;u+=$3} END{print NR" calls, "u" s CPU in gcc"}' $GCCLOG; done; cat /proc/loadavg
+# clang's time by whose code it is: the jar's classes, the seat's own, everything else
+cd $W/c; python3 -I - <<'P'
+l=open('all.c').read().split('\n'); f=[x for x in l if x.startswith('#include "') and x.endswith('.c"')]; h=[x for x in l if x not in set(f)]
+import os
+def own(x): return 'jar' if 'org/apache' in x else 'seat' if '"classes/' in x and 'org/' not in x and 'java' not in x.split('/')[1] else 'lib' if '"classes/' in x else 'tables'
+g={}
+for x in f: g.setdefault(own(x),[]).append(x)
+for k,v in g.items():
+    open('own_%s.c'%k,'w').write('\n'.join(h+v)+'\n'); print(k,len(v),'files',sum(os.path.getsize(x.split('"')[1]) for x in v),'bytes of C', v[:2])
+P
+for k in jar seat lib tables; do [ -f own_$k.c ] && t "clang -O2 $k" $CL $CF -O2 -c own_$k.c -o own_$k.o && stat -c '%s B object' own_$k.o; done; echo M2-DONE

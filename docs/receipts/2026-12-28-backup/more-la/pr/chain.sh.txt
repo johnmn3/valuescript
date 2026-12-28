@@ -1,0 +1,12 @@
+A=/tmp/claude-0/s/034846819771/scratchpad/la; S=/home/user/k6logs/share; cd $A; st=0
+free() { df -m --output=avail / | tail -1; }
+PRIO=2 $S bash ar/run.sh > ar/run.log 2>&1; PRIO=2 $S bash pr/jd.sh one thr > pr/jd.log 2>&1
+fill() { case $1 in 1) PRIO=3 $S bash batch.sh > batch.log 2>&1;; 2) $S bash nb/j1.sh > nb/j1.log 2>&1;; 3) $S bash nb/j3.sh > nb/j3.log 2>&1;; 4) $S bash nb/j4.sh > nb/j4.log 2>&1;; 5) $S bash nb/j2.sh > nb/j2.log 2>&1;; esac; }
+k=1; n=0; core() { grep -q CORE-BUILT pr/cb.log; }; : > pr/cb.log
+while ! core; do
+  if [ $(free) -ge ${NEED:-4096} ] || [ $n -gt 0 -a $(free) -ge 1500 ]; then n=$((n+1)); [ $n -gt 14 ] && break; PRIO=2 $S bash pr/cb.sh >> pr/cb.log 2>&1; r=$?; [ $r = 0 -o $r = 124 ] || { echo "stopped rc $r" >> pr/cb.log; break; }
+  elif [ $k -le 5 ]; then fill $k; k=$((k+1)); else sleep 20; fi
+done
+core && PRIO=2 $S bash pr/mr.sh one thr > pr/mr.log 2>&1
+while [ $k -le 5 ]; do fill $k; k=$((k+1)); done
+echo CHAIN-DONE

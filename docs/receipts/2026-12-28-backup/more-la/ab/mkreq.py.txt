@@ -1,0 +1,11 @@
+# mkreq.py: the front's own session requests for usermanager cut to instaparse.cfg and its needs, then abp (the abnf form's program)
+import os,re
+b=open('/home/user/k6logs/cs/in.full','rb').read(); i=0; R=[]
+while i<len(b):
+    j=b.index(b'\n',i); op,n,l=b[i:j].split(); l=int(l); R.append((op.decode(),b[j+1:j+1+l])); i=j+1+l
+K=R[:10]+R[118:138]                                   # Locale, Compiler, StringReader; instaparse.macros … cfg
+nsf=R[136][1].decode(); core=nsf[nsf.index('#_:vs/default-core'):]                 # the front's own core clause
+A='/tmp/claude-0/s/034846819771/scratchpad/la/ab/'
+s=open(A+'abp.clj').read(); k=s.index('\n(def '); ns=s[:k].rstrip()[:-1]+' '+core
+open(A+'abp.vs','w').write('#vs/dialect "clj"\n'+ns+s[k:]); K+=[('eval',ns.encode()),('load',b'abp.vs'),('emit',b''),('dump',b'')]
+open(A+'in','wb').write(b''.join(b'%s %d %d\n%s'%(o.encode(),n,len(t),t) for n,(o,t) in enumerate(K))); print(len(K))

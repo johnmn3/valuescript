@@ -1,0 +1,5 @@
+# first launch of a fresh one-line default-core program as a delta over the prebuilt core, start to finish (hand-driven)
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; cd $A; TZ=America/New_York date; uptime
+for r in 1 2 3 4; do rm -rf $A/f$r; X=$RANDOM$RANDOM; echo "(println (+ $X 1))" > f.vs; ms() { echo $(( $(date +%s%N)/1000000 )); }
+a=$(ms); python3 mkst.py f$r f.vs > f.o1; b=$(ms); bash ld.sh f$r > f.o2; c=$(ms); python3 dr4.py d-f$r.wasm > f.o3; d=$(ms)
+echo "want $((X+1)) got $(awk '$2~/^[0-9]+$/&&NF==2{print $2}' f.o3) | compile $((b-a)) link $((c-b)) build+run $((d-c)) total $((d-a)) ms"; grep -E 'V 1 0|end' f.o1; grep warm s1/err f$r/err | tail -1; grep 'link rc' f.o2; grep -E 'V 1 0|DELTA|end' f.o3; grep -E 'record 900|emitter|image ready' f.o3; done; uptime

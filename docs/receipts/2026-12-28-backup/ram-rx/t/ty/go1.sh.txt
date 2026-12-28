@@ -1,0 +1,4 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front8.wasm RC=tyt; D=/dev/shm/rx/t/ty; U=/dev/shm/rc-tyt/u/vs
+rm -rf /dev/shm/rc-tyt/u/vs/run-records /dev/shm/rc-tyt/u/vs/run-launch /dev/shm/rc-tyt/u/vs/library-records
+printf '(ns k.a)\n(defn f [x] (* x 2))\n' > $D/k/a.clj; s=$SECONDS; bash $N/r.sh $D vs run m.vs > $D/n.out 2> $D/n.err; echo "first launch, stream there: rc $? $((SECONDS-s)) s"; tail -2 $D/n.out | cut -c1-200; tail -3 $D/n.err | cut -c1-300
+s=$SECONDS; bash $N/r.sh $D vs run m.vs > $D/n.out 2> $D/n.err; echo "again: rc $? $((SECONDS-s)) s"; tail -2 $D/n.out | cut -c1-200; tail -3 $D/n.err | cut -c1-300; echo TY1-END

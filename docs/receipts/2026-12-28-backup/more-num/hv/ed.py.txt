@@ -1,0 +1,9 @@
+p='/tmp/claude-0/s/034846819771/scratchpad/num/hv/mods.py'; s=open(p).read()
+for o,n in [("ta,tb=(int(x) for x in sys.argv[3:5]) if len(sys.argv)>4 else (0,0)\n","""def files(x):
+    if x.isdigit(): return int(x),0
+    g=sorted(int(l.split()[0][1:-5]) for l in open(x)); return len(g),len(set(range(g[-1]+1))-set(g))
+(ta,ga),(tb,gb)=(files(x) for x in sys.argv[3:5]) if len(sys.argv)>4 else ((0,0),(0,0))
+"""),("(ta and (ha+na!=ta or hb+nb!=tb))","ga or gb"),("; forms %d -> %d,","; numbers without a file %d -> %d; after the last form began %d -> %d; forms %d -> %d,"),("na,nb,len(a)","na,nb,ga,gb,list(a.values())[-1],list(b.values())[-1],len(a)")]:
+    assert s.count(o)==1,o; s=s.replace(o,n)
+s=s.replace(' or an error row whose text is not in the first, or the files on disk not all accounted for','')
+open(p+'.n','w').write(s)

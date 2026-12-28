@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; R=$PWD/src/engine/aot; cd /tmp/claude-0/s/034846819771/scratchpad/la/emb
+J=$(dirname $(dirname $(readlink -f $(command -v javac))))
+cc -O2 -rdynamic -w -I. -I$J/include -I$J/include/linux "-DVSEN_AOT_DIR=\"$R\"" -o vs-embed-native vs-embed-native.c -ldl -lpthread -lm -lsqlite3

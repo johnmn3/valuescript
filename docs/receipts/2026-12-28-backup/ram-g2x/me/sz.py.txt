@@ -1,0 +1,17 @@
+import os
+S='/dev/shm/rc-um/u/vs/scan-v2/'
+def f(k):
+    own=[0,0];lib=[0,0];miss=0;L=[]
+    d=S+k if k else S
+    for n in os.listdir(d):
+        if os.path.isdir(os.path.join(d,n)): continue
+        p=n.replace('%','/')
+        if '/dev/shm/epr' in p or '/vs-run.' in p: continue
+        try: z=os.path.getsize(p)
+        except OSError: miss+=1; continue
+        t=own if ('/s3/ov/' in p or '/repo/src' in p or '/valuescript/' in p) else lib
+        t[0]+=1;t[1]+=z; L.append((z,p,t is own))
+    print('%-10s own %3d files %8d B   lib/program %3d files %8d B  gone %d'%(k or 'java-scan',*own,*lib,miss)); return L
+for k in ['','lits-v1','ctors-v1','regs-v1','regcls-v1','nsname-v1','quoted-v1',[x for x in os.listdir(S) if x.startswith('defmods')][0],[x for x in os.listdir(S) if x.startswith('jsalias')][0]]: L=f(k)
+for k in ['','lits-v1']:
+    for z,p,o in sorted(f(k),reverse=True)[:8]: print(z,p[-70:])

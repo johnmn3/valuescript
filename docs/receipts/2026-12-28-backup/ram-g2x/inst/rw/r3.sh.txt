@@ -1,0 +1,5 @@
+#!/bin/bash
+# r3.sh: new writer three times, then the old one three times; reference tree kept aside, bytes compared
+R=/dev/shm/g2x/inst/rw; L=/home/user/k6logs/heavy.lock
+[ -d $R/out/ref ] || cp -al $R/out/lang/1 $R/out/ref
+for t in few lang; do flock -w 7000 $L env LIM=700 bash $R/run.sh $t; cp $R/$t.out $R/$t.keep; for k in 1 2 3; do for x in records made report; do diff -rq $R/out/ref/$x $R/out/$t/$k/$x >/dev/null 2>&1 && echo "$t $k $x equal" || echo "$t $k $x DIFFERS $(diff -rq $R/out/ref/$x $R/out/$t/$k/$x 2>&1 | wc -l)"; done; done; done

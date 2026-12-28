@@ -1,0 +1,7 @@
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; export TMPDIR=$A/ar; T=$A/ar/b/toolchain/check-image-rows.vs
+go() { echo "== $1"; BOOT=$2 /home/user/bbdl/bb -cp $A/ar/shim $T $3; echo "rc $?"; }
+grep -c 'an alias is of kind 1 or 2' $A/ptree/src/vs/kernel/wasm/boot.vs
+go "the old lookup patch" $A/ar/old-tc-b.wasm
+go "the new lookup patch" $A/nb/tc-b.wasm
+go "today's shipped builder, no lookup patch" ""
+uptime; echo AR-DONE

@@ -1,0 +1,11 @@
+import re,sys,collections
+t0=None; per=collections.defaultdict(collections.Counter); ex=collections.defaultdict(list)
+for l in open('out/d3/st',errors='replace'):
+    m=re.match(r'(\d+) +(\d+\.\d+) (\w+)\((.*)',l)
+    if not m: continue
+    t=float(m[2]); t0=t0 or t; s=int(t-t0)
+    p=re.search(r'"([^"]*)"',m[4]); f=p[1] if p else ''
+    c=re.sub(r'm\d+\.wasm','m#.wasm',f); c=re.sub(r'renum-\d+','renum-#',c); c=re.sub(r'\d{6,}[-\d]*','N',c); c=re.sub(r'[0-9a-f]{16,}','H',c); c='/'.join(c.split('/')[:6])
+    per[s][(m[3],c[-70:])]+=1
+for s in sorted(per):
+    if s<=10 or 30<=s<=52: print(s,sum(per[s].values()),[(k[0],k[1],n) for k,n in per[s].most_common(3)])

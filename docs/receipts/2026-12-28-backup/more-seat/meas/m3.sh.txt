@@ -1,0 +1,8 @@
+source /home/user/k6logs/env; source /tmp/claude-0/s/034846819771/scratchpad/seat/meas/cp.sh; A=/home/user/valuescript/src/engine/aot/out/vs-aot; rm -rf $M/lw; mkdir -p $M/lw; cat /proc/loadavg
+t "TeaVM loop" java -Xmx3g -Xss512m -cp $K/overlay:$K/tpatch-gc:$K/spatch:$K/tpatch:$TV$L:$K/driver:$M/lc sister.Build L3Loop $M/lw/c 2; cp $R/c/vsbridge.h $M/lw/c/; cd $M/lw/c; python3 -I $M/units.py
+for o in -O2 -O1 -O0; do for i in 0 1 2 3; do $CL $CF $o -c unit$i.c -o unit$i$o.o & done; wait; $CL --target=wasm32-wasip1 unit?$o.o $LF -o ../loop$o.wasm; stat -c '%s %n' ../loop$o.wasm; done
+for p in "-O2 -O2" "-O2 -O1" "-O2 -O0" "-O1 -O1" "-O0 -O2" "-O0 -O0"; do set -- $p; [ $2 = -O2 ] && unset VS_AOT_OPT || export VS_AOT_OPT=$2
+ c=$M/lc$1$2; rm -rf $c; mkdir -p $c; t "native of clang $1 gcc $2" env VS_AOT_CACHE=$c timeout 200 $A --build ../loop$1.wasm; echo "run clang $1 gcc $2: $(VS_AOT_CACHE=$c timeout 100 $A --host --inherit-env ../loop$1.wasm 2>&1 | tail -4 | tr '\n' ';')"; done
+t "wasmtime compile" wasmtime compile -W exceptions=y ../loop-O2.wasm -o ../loop.cwasm; echo "run wasmtime: $(timeout 60 wasmtime run -W exceptions=y --allow-precompiled ../loop.cwasm 2>&1 | tail -4 | tr '\n' ';')"
+t "wasmtime compile of the seat" wasmtime compile -W exceptions=y $M/w/seat-O2.wasm -o $M/w/seat.cwasm
+echo "run jvm: $(java -cp $M/lc:$L L3Loop | tr '\n' ';')"; cat /proc/loadavg; rm -rf $M/lc-O* $M/ac-O*; echo M3-DONE

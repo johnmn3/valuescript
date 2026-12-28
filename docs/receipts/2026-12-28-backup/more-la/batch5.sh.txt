@@ -1,0 +1,4 @@
+S=/tmp/claude-0/s/034846819771/scratchpad/la; source /home/user/k6logs/env; cd $S; A=/home/user/valuescript/src/engine/aot/out
+for l in base; do cp $l.wasm run/$l.threads.wasm; cp $l.names run/$l.threads.names; cp $l.json run/$l.threads.wasm.tcb.json
+ $A/vs-aot --build run/$l.threads.wasm 2>&1 | tail -3; for i in 1 2 3; do s=$(date +%s%N); VS_MESH_STATS=1 $A/vs-embed-native mesh run/$l.threads.wasm --workers 4 > run/$l.o$i 2>&1; echo "RUN $l rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; done; done
+for i in 1 2; do $A/vs-embed-native mesh run/big.threads.wasm --workers 4 > run/big.o$i 2>&1; done; diff <(grep -v stats run/base.o2) run/big.o2 && echo SAME-OUTPUT; echo BATCH5 DONE

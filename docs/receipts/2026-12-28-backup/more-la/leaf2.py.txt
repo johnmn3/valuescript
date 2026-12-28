@@ -1,0 +1,54 @@
+# leaf2.py <dir>: ev/d-<dir>.wasm with each session-heap leaf in a passive segment, interned by the module's start
+# function through the image's own leaf.buf / leaf.intern (slots 4, 5) into a mutable global -> ev/s-<dir>.wasm
+import re,subprocess,sys
+S='/tmp/claude-0/s/034846819771/scratchpad/la/'; d=sys.argv[1]; END=16957696; BUF,INT=3972,3973
+def sl(v):
+    o=b''
+    while 1:
+        b=v&127; v>>=7
+        if v or b&64: 
+            o+=bytes([b|128]) if v or b&64 else bytes([b])
+            if not v: return o+b'\0'
+        else: return o+bytes([b])
+def ul(v):
+    o=b''
+    while 1:
+        b=v&127; v>>=7
+        if v: o+=bytes([b|128])
+        else: return o+bytes([b])
+rec=open(S+d+'/p.rec','rb').read()
+wat=subprocess.run(['wasm2wat','--enable-all',S+'ev/d-%s.wasm'%d],capture_output=True,text=True,check=True).stdout
+vals={int(x) for x in re.findall(r'i32\.const (\d+)',wat)}
+hit={};miss=[]
+for v in sorted(vals):
+    if v<END or v&7: continue
+    k=ul(v); i=rec.find(k); t=None
+    while i>=0:
+        p=i+len(k); n=rec[p]; p+=1
+        if n>127: n=(n&127)|rec[p]<<7; p+=1
+        b=rec[p:p+n]
+        if len(b)==n and n<=4096 and (n==0 or b[0]<128 or b[0]>=0xc2): t=b;break
+        i=rec.find(k,i+1)
+    if t is None: miss.append(v)
+    else: hit[v]=t
+print('leaves above the baked data',len(hit),'unexplained constants',miss[:40])
+nimp=len(re.findall(r'\(import "[^"]*" "[^"]*" \(func',wat)); assert '(global' not in wat
+sh=lambda n:int(n)+2 if int(n)>=nimp else int(n)
+wat=re.sub(r'\b(call|return_call|ref\.func) (\d+)\b',lambda m:'%s %d'%(m[1],sh(m[2])),wat)
+wat=re.sub(r'\(func \(;(\d+);\)',lambda m:'(func (;%d;)'%sh(m[1]),wat)
+wat=re.sub(r'\(export "run" \(func (\d+)\)',lambda m:'(export "run" (func %d)'%sh(m[1]),wat)
+wat=re.sub(r'\(elem (.*?\)) func ([\d ]+)\)',lambda m:'(elem %s func %s)'%(m[1],' '.join(str(sh(x)) for x in m[2].split())),wat)
+idx={v:n for n,v in enumerate(hit)}
+wat=re.sub(r'i32\.const (\d+)',lambda m:'global.get %d'%idx[int(m[1])] if int(m[1]) in idx else m[0],wat)
+L=wat.split('\n'); a=max(i for i,l in enumerate(L) if l.startswith('  (import'))
+L[a+1:a+1]=['  (import "c" "f%d" (func (param i32) (result i32)))'%BUF,'  (import "c" "f%d" (func (param i32 i32) (result i32)))'%INT]
+wat='\n'.join(L).rstrip(); assert wat.endswith(')'); wat=wat[:-1]
+nf=nimp+2+len(re.findall(r'^  \(func \(;',wat,re.M)); T=list(hit.values()); ch=[T[i:i+2048] for i in range(0,len(T),2048)]
+for c,ts in enumerate(ch):
+    wat+='\n  (func (local i32) i32.const 4096 call %d local.set 0'%nimp
+    for j,t in enumerate(ts):
+        g=c*2048+j; wat+='\n    local.get 0 i32.const 0 i32.const %d memory.init %d local.get 0 i32.const %d call %d global.set %d'%(len(t),g,len(t),nimp+1,g)
+    wat+=')'
+wat+='\n  (func '+' '.join('call %d'%(nf+c) for c in range(len(ch)))+')\n  (start %d)'%(nf+len(ch))
+wat+=''.join('\n  (global (mut i32) (i32.const 0))' for _ in T)+''.join('\n  (data "%s")'%''.join('\\%02x'%c for c in t) for t in T)+')\n'
+open(S+'s.wat','w').write(wat); subprocess.run(['wat2wasm','--enable-all',S+'s.wat','-o',S+'ev/s-%s.wasm'%d],check=True)

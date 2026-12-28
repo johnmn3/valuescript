@@ -1,0 +1,17 @@
+import collections,sys
+for r in sys.argv[1:]:
+    prevk='';prev=None;S=collections.Counter();N=collections.Counter();kinds=collections.Counter();F=[];pf=None
+    for l in open('/home/user/k6logs/cs/o/%s/ts'%r,errors='replace'):
+        p=l.rstrip().split(' ')
+        try:t=float(p[0])
+        except: continue
+        if len(p)<4 or len(p[1])!=1: continue
+        k=p[1]
+        if k=='V': pf=(p[2],p[3])
+        if prev is not None and k=='L':
+            c='first L after '+prevk if prevk!='L' else 'next L'
+            S[c]+=t-prev;N[c]+=1
+            if c=='next L': kinds[' '.join(p[8:])[:14].split(':')[-1].split(' ')[0]]+=t-prev
+            else: F.append((t-prev,pf))
+        prev,prevk=t,k
+    print(r,{k:(round(v,1),N[k],'%.1f ms'%(1000*v/N[k])) for k,v in S.items()},kinds.most_common(4)); print('   dearest first L:',[('%.2f'%a,b) for a,b in sorted(F,reverse=True)[:12]])

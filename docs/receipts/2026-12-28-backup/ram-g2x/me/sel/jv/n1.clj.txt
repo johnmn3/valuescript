@@ -1,0 +1,22 @@
+(require '[clojure.test :as ct])
+(def nf "/tmp/claude-0/s/034846819771/scratchpad/g2x/nf/")
+(shim/load-some (str nf "src/vs/main/fs.vs"))
+(shim/load-some (str nf "src/vs/main/open_session.vs"))
+(at "loaded")
+(shim/load-vs (str nf "test/vs/open_session_test.vs"))
+(println (ct/run-tests 'open-session-test)) (at "open-session-test")
+(shim/load-vs (str nf "test/vs/served_select_test.vs"))
+(println (ct/run-tests 'served-select-test)) (at "served-select-test")
+;; the real stream: the core's selection, then the rest of each program's
+(let [full "/dev/shm/g2x/whole9/742ab6d872b8e73709b1f5d9" w "/dev/shm/g2x/me/n1/w/" ls (fn [n] (str/split-lines (r/read-bytes (str w n))))
+      sel (fn [n] (let [o (str w "sel-" n)] (r/mkdirs! o) (with-out-str (served/select full o (ls n))) (r/read-bytes (str o "/eve.vsrb"))))
+      ents (fn [s] (let [{:keys [at end]} (#'served/bundle-places s) st (map second (sort-by first at))] (mapv (fn [a z] (#'served/renumber (subs s a z) 0)) st (concat (rest st) [end]))))
+      forms (fn [s] (sort (keys (:at (#'served/bundle-places s)))))
+      core (sel "core") ce (ents core) cf (set (forms core))]
+  (at "core selected" (count core) "bytes" (count ce) "definitions")
+  (doseq [n ["um" "c148" "c212" "c147" "c138"]]
+    (let [srcs (do (sel n) (ls n)) whole (ents (r/read-bytes (str w "sel-" n "/eve.vsrb"))) p (served/rest-bundle full srcs (ls "core"))]
+      (if (nil? p) (at n "no rest: core's sources are not all among its" (count srcs))
+          (let [pe (ents p) both (into ce pe)]
+            (at n (count srcs) "sources" (count p) "bytes; definitions whole" (count whole) "core" (count ce) "rest" (count pe) "twice" (- (count both) (count (distinct both)))
+                "same set" (= (set whole) (set both)) "form numbers shared" (count (filter cf (forms p))) "order kept" (= (filterv (set pe) whole) (filterv (set whole) pe))))))))

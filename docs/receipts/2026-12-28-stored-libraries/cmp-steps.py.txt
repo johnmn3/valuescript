@@ -1,0 +1,27 @@
+# cmp-steps.py <run dir>…: the front's own step stamps of each run side by side, ms from the launch's start, and each step's length
+import sys,glob,re
+B=[]
+for r in sys.argv[1:]:
+    f=glob.glob(r+'/kept/run-records/*/*/steps')
+    L=[l.split(' ',1) for l in open(f[0]).read().split('\n') if l]; T={}; o=[]
+    for t,n in L:
+        o.append(n.strip()); T[n.strip()]=int(t)
+    log=open(r+'/log').read(); total=int(re.search(r'TIME TO FIRST PAGE: (\d+) ms',log)[1])
+    st=open(r+'/start').read().strip() if glob.glob(r+'/start') else None
+    B.append((r.rsplit('/',1)[-1],o,T,total,int(st)//10**6 if st else None))
+names=[]
+for b in B:
+    for n in b[1]:
+        if n not in names: names.append(n)
+order=max((b[1] for b in B),key=len); names=sorted(names,key=lambda n: order.index(n) if n in order else 99)
+print('%-30s'%'step'+''.join('%26s'%b[0] for b in B)); print('%-30s'%''+''.join('%26s'%'length   ended at' for b in B))
+for n in names:
+    s='%-30s'%n
+    for b in B:
+        if n not in b[2]: s+='%26s'%'-'; continue
+        i=b[1].index(n); t0=b[4] or b[2][b[1][0]]
+        p=b[2][b[1][i-1]] if i else t0
+        s+='%14d %11d'%(b[2][n]-p,b[2][n]-t0)
+    print(s)
+print('%-30s'%'after the last stamp'+''.join('%14s %11s'%(b[3]-(b[2][b[1][-1]]-(b[4])) if b[4] else '?','') for b in B))
+print('%-30s'%'FIRST PAGE'+''.join('%26d'%b[3] for b in B)); print("where a run's start was not kept, 'ended at' counts from the front's start")

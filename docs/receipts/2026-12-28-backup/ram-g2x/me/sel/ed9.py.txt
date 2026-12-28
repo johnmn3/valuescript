@@ -1,0 +1,161 @@
+# item 3: objects and the plan's parts a file at a time
+def edit(p,pairs):
+    s=open(p,encoding="utf-8").read()
+    for a,b in pairs:
+        assert s.count(a)==1,(p,s.count(a),a[:100]); s=s.replace(a,b)
+    open(p,"w",encoding="utf-8").write(s)
+open("src/vs/main/beside.vs","w",encoding="utf-8").write(''';; beside.vs — the native objects of a program's first files made while its later files are compiled (ns vs.main.beside).
+;; A record's object is found by the record's bytes (aot/vs-aot.c --records: the store of batches), so any earlier request
+;; for it leaves the launch's own request less to make, and one that fails or is stopped leaves it only its work. A batch
+;; is a shared object the program opens: so records are asked for in batches of some size, one build at a time.
+;; The process is behind `io`, a map of functions (test/vs/beside_test.vs runs the rules without one):
+;;   :start! [list]       the build of a run list's records begun: a handle, or nil
+;;   :ended? [handle ms]  has it ended, waiting up to ms for it
+;;   :close! [handle]     an ended one put away
+
+(ns vs.main.beside
+  "Native objects of records, made beside the compile of the files after them."
+  (:require [clojure.string :as str]))
+
+(defn builder "a build over the records under root, in batches of at least `least` lines" [io root least]
+  (atom {:io io :root root :least least :lines [] :n 0 :seen #{} :proc nil}))
+
+(defn turn!
+  "an ended build put away and, when none runs, the next begun if enough waits -> does one run?"
+  [b]
+  (let [{:keys [io root least proc]} @b]
+    (when (and proc ((:ended? io) proc 0)) ((:close! io) proc) (swap! b assoc :proc nil))
+    (when (and (nil? (:proc @b)) (>= (:n @b) least))
+      (let [t (str "root " root "\\n" (str/join (:lines @b)))]
+        (swap! b assoc :lines [] :n 0 :proc ((:start! io) t))))
+    (some? (:proc @b))))
+
+(defn add! "a file's records (vs.toolchain.records file-unit's unit) to be built: its lines, and those of closures not asked for before" [b unit]
+  (let [new (remove (fn [[c _]] (contains? (:seen @b) c)) (:clos unit)) t (str (str/join (map second new)) (:run unit))]
+    (swap! b (fn [x] (-> x (update :seen into (map first new)) (update :lines conj t) (update :n + (count (remove (fn [l] (= l "")) (str/split-lines t)))))))
+    (turn! b)))
+
+(defn done! "no more is begun, and the one that runs waited for: two builds of one record would do it twice" [b]
+  (let [{:keys [io proc]} @b]
+    (when proc
+      (while (not ((:ended? io) proc 1000)))
+      ((:close! io) proc))
+    (swap! b assoc :proc nil :lines [] :n 0)
+    nil))
+''')
+open("test/vs/beside_test.vs","w",encoding="utf-8").write('''(ns beside-test
+  "The objects of a program's finished files are made while the later ones are compiled (vs.main.beside): one build at a time,
+   none for a few records, each record asked for once."
+  (:require [clojure.test :refer [deftest is testing]]
+            [vs.main.beside :as beside]))
+
+(defn- fake [] (let [log (atom {:lists [] :over #{} :closed []})]
+                 [{:start! (fn [t] (swap! log update :lists conj t) (count (:lists @log)))
+                   :ended? (fn [h ms] (when (pos? ms) (swap! log update :over conj h)) (contains? (:over @log) h))
+                   :close! (fn [h] (swap! log update :closed conj h))} log]))
+(defn- unit [clos run] {:clos clos :run run})
+
+(deftest built-in-batches-one-at-a-time
+  (let [[io log] (fake) b (beside/builder io "/r" 3)]
+    (is (not (beside/add! b (unit [["clo-1" "c1\\n"]] "a1\\n"))))
+    (is (= [] (:lists @log)) "two records are no batch")
+    (is (beside/add! b (unit [["clo-1" "c1\\n"] ["clo-2" "c2\\n"]] "b1\\n")))
+    (is (= ["root /r\\nc1\\na1\\nc2\\nb1\\n"] (:lists @log)) "a closure two files share is asked for once")
+    (is (beside/add! b (unit [] "d1\\nd2\\nd3\\nd4\\n")))
+    (is (= 1 (count (:lists @log))) "none beside the one that runs")
+    (swap! log update :over conj 1)
+    (is (beside/turn! b))
+    (is (= [1] (:closed @log)))
+    (is (= "root /r\\nd1\\nd2\\nd3\\nd4\\n" (second (:lists @log))))
+    (is (beside/add! b (unit [] "e1\\ne2\\ne3\\n")))
+    (is (nil? (beside/done! b)))
+    (is (= [1 2] (:closed @log)) "the one that runs is waited for")
+    (is (= 2 (count (:lists @log))) "and no other is begun: the launch's own build makes the rest")))
+
+(deftest one-that-cannot-start-costs-nothing
+  (let [n (atom 0) b (beside/builder {:start! (fn [_] (swap! n inc) nil) :ended? (fn [_ _] true) :close! (fn [_] (is false))} "/r" 1)]
+    (is (not (beside/add! b (unit [] "a\\n"))))
+    (is (= 1 @n))
+    (is (nil? (beside/done! b)))))
+''')
+edit("src/vs/toolchain/records.vs",[
+('''   The stamps are what `stamps` leaves''','''   Its names are then (:made @w). The stamps are what `stamps` leaves'''),
+('''        (swap! w assoc :vanames (:vanames r) :cidinfo (:cidinfo r)
+''','''        (swap! w assoc :vanames (:vanames r) :cidinfo (:cidinfo r) :made names
+'''),
+])
+edit("src/vs/main/run.vs",[
+("            [vs.main.build :as b]\n","            [vs.main.beside :as beside]\n            [vs.main.build :as b]\n"),
+('''   directory; early: is there a session begun with the core (open-session). -> true''','''   directory; early: is there a session begun with the core (open-session); written! is told each file that was written, and
+   the names it made. -> true'''),
+('''  [ctx img key lay rec w ovf lacks steps early]
+''','''  [ctx img key lay rec w ovf lacks steps early written!]
+'''),
+('''                               (swap! lost into (lost-lines report))
+                               nil))))))))
+''','''                               (swap! lost into (lost-lines report))
+                               (written! logical (:made @writer))
+                               nil))))))))
+'''),
+('''   by-file?: written a file at a time (harvest-by-file!), for a launch that starts from the records and needs no dump.
+''','''   by-file: nil, or told of each file (its name and those it made) as it is written, a file at a time (harvest-by-file!), for a
+   launch that starts from the records and needs no dump.
+'''),
+('''known :first} eve whole? stamp! by-file?]''','''known :first} eve whole? stamp! by-file]'''),
+('''       (if by-file?
+        (harvest-by-file! ctx img key lay rec w ovf lacks steps early)''','''       (if by-file
+        (harvest-by-file! ctx img key lay rec w ovf lacks steps early by-file)'''),
+('''  [ctx img key lay rec steps-of eve whole? stamp! by-file?]
+''','''  [ctx img key lay rec steps-of eve whole? stamp! by-file]
+'''),
+('''eve whole? stamp! by-file?) m''','''eve whole? stamp! by-file) m'''),
+('''(= (count loaded) (count units)) stamp! false)))''','''(= (count loaded) (count units)) stamp! nil)))'''),
+('''                                    (and core (> (count loaded) 1)
+                                         (not-any? (fn [n] (contains? loaded (:source (:record (get (:infos p0) n))))) (:fresh p0))))))''','''                                    (when (and core (> (count loaded) 1)
+                                               (not-any? (fn [n] (contains? loaded (:source (:record (get (:infos p0) n))))) (:fresh p0)))
+                                      written!))))'''),
+('''            ;; THE RECORDS' RUN of what the tree holds, when it holds the whole program: h is held's
+            keep-units! (fn [p h]
+                          (let [at (second (records/named-records rec [])) lim (when (ses/builder-types? img) (ses/type-limit img))]
+                            (every? (fn [u] (plan/keep-unit! rd rec (:logical u) (get (:units h) (:logical u)) at (fn [n] (:record-sha (get (:infos p) n))) lim true)) units)))
+''','''            ;; THE RECORDS' RUN of what the tree holds, when it holds the whole program: h is held's
+            lim (when (ses/builder-types? img) (ses/type-limit img))
+            ;; the files whose part of the plan was kept as they were written (written!), each with its run lines then
+            kept-parts (atom {})
+            keep-units! (fn [p h]
+                          (let [at (second (records/named-records rec []))]
+                            (every? (fn [u]
+                                      (let [l (:logical u) unit (get (:units h) l)]
+                                        (or (and (some? (get @kept-parts l)) (= (get @kept-parts l) (:run unit)))
+                                            (plan/keep-unit! rd rec l unit at (fn [n] (:record-sha (get (:infos p) n))) lim true))))
+                                    units)))
+            objects (beside/builder (objects-io ctx rd) rec 400)
+            ;; a file is written: what a later launch asks of it is kept, and its objects are begun, while the next is compiled
+            written! (fn [l names]
+                       (let [[rs at] (records/named-records rec names) unit (records/file-unit rs (or (fs/read-text (str lay "/" l)) "") (none) at)]
+                         (when (empty? (:missing unit))
+                           (when (plan/keep-unit! rd rec l unit at (fn [_] nil) lim false) (swap! kept-parts assoc l (:run unit)))
+                           (beside/add! objects unit))))
+'''),
+('''               dump (when (string? hv) hv)
+               _ (when (and (false? hv) (slab?''','''               _ (beside/done! objects)
+               dump (when (string? hv) hv)
+               _ (when (and (false? hv) (slab?'''),
+('''(defn- start-list!
+''','''(defn- objects-io
+  "the builds vs.main.beside asks for: `vs-aot --records` over a list, for the objects alone (its run list is not kept). Two
+   jobs: the compile and the front's own work go on beside it"
+  [ctx rd]
+  (let [f (str rd "/objects") gone (fn [] (fs/unlink (str f ".list")) (fs/unlink (str f ".run")))]
+    {:start! (fn [t]
+               (when (fs/write-file (str f ".list") t)
+                 (try (assoc (h/proc-open [(b/aot ctx) "--records" (str f ".list") (str f ".run")]
+                                          {:in :null :out :null :err :pipe :env {"VS_AOT_JOBS" "2"}})
+                             :said (atom {:text [] :rid nil :over? false}))
+                      (catch :default _ (gone) nil))))
+     :ended? said!
+     :close! (fn [p] (h/net-close (:err p)) (h/proc-wait (:id p)) (gone))}))
+
+(defn- start-list!
+'''),
+])

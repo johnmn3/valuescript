@@ -1,0 +1,4 @@
+exec(open('/tmp/claude-0/s/034846819771/scratchpad/g2x/off/ty.py').read())
+W={'program/pak_new','closures/clo-is','closures/clo-invoke1','program/clo_core','program/afnp','program/afn_pick','program/vfnp','program/seqat','program/seqn','program/seqkind','program/varp','vs.core/prog--apply--2','vs.core/prog-h-hof-applyn','program/clo_pname','program/calln','closures/clo_is','closures/clo_invoke1','closur/clo-is'}
+for k in sorted(CN):
+    if CN[k] in W: print(k,CN[k],ty(k) if k>=ni else '')

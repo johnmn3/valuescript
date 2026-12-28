@@ -1,0 +1,13 @@
+# the repo's own seat-build.vs under bb, the shared cache: run2.sh <classes.txt> <out.wasm> [jars…]
+source /home/user/k6logs/env; cd /tmp/claude-0/s/034846819771/scratchpad/seat
+sed -e 's/catch :default/catch Throwable/g' -e 's/(slurp-bytes p)/(java.io.File. (str p))/' -e 's/(spit (s\/join od/(clojure.java.io\/copy* (s\/join od/' /home/user/valuescript/src/engine/sister-c/seat-build.vs > bb/sb.clj
+python3 -I - <<'P'
+p='bb/sb.clj'; s=open(p).read()
+a='(clojure.java.io/copy* (s/join od (last (str/split p #"/"))) (java.io.File. (str p)))'; assert a in s
+s=s.replace(a,'(babashka.fs/copy p (s/join od (last (str/split p #"/"))) {:replace-existing true})')
+s=s.replace('(:require [clojure.string','(:require [babashka.fs] [clojure.string')
+open(p,'w').write(s)
+P
+export EJT_FIXTURE_CACHE=${EJT_FIXTURE_CACHE:-/root/.cache/ejt-track-b}
+sed -i "s/(count t) 3000/(count t) 300000/" bb/sb.clj
+exec /home/user/bbdl/bb -cp bb bb/sb.clj /home/user/valuescript "$@"

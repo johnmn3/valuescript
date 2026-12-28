@@ -1,0 +1,22 @@
+(require '[clojure.test :as ct])
+(def nf "/tmp/claude-0/s/034846819771/scratchpad/g2x/nf/")
+(def R "/dev/shm/rc-ty/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs")
+(def files (mapv (fn [l] (subs l (inc (.indexOf ^String l " ")))) (str/split-lines (r/read-bytes (str R "/harvest.loaded")))))
+(let [texts (mapv (fn [f] (or (r/read-bytes (str R "/src/" f)) "")) files) [recs at*] (r/named-records (str R "/records") [])
+      nms (fn [f] nil) go (fn [] (r/program-run (str R "/records") (mapv vector files texts) #{}))
+      new (go)]
+  (binding [*ns* (the-ns 'vs.toolchain.records)] (load-file "/dev/shm/g2x/me/n12/old.clj"))
+  (let [old (go) again (go)]
+    (println "old = old again" (= (pr-str old) (pr-str again)) "keys" (keys new))
+    (println "recs, by name, equal" (= (map (fn [f] (map first (get-in old [:units f :recs]))) files) (map (fn [f] (map first (get-in new [:units f :recs]))) files)))
+    (doseq [k (keys (second (first (:units new))))]
+      (println k "differs in" (count (filter (fn [f] (not= (pr-str (get-in old [:units f k])) (pr-str (get-in new [:units f k])))) files))))
+    (doseq [k (remove #{:units} (keys new))] (println k (= (get old k) (get new k))))
+    (println "file-unit old = new over" (count (:units new)) "files:" (= (pr-str old) (pr-str new)) "names" (reduce + (map (fn [[_ u]] (count (:names u))) (:units new)))))
+  (at "file-unit"))
+(shim/load-some (str nf "src/vs/main/fs.vs"))
+(doseq [n '[vs.main.compose vs.main.build vs.main.read vs.main.java vs.main.seat]] (create-ns n) (dosync (alter @#'clojure.core/*loaded-libs* conj n)))
+(shim/load-some (str nf "src/vs/main/plan.vs"))
+(shim/load-vs (str nf "test/vs/reach_test.vs"))
+(println (ct/run-tests 'reach-test)) (at "reach-test")
+(println "reach there" (some? (resolve 'vs.main.plan/reach)) (some? (resolve 'vs.main.plan/class-name?)))

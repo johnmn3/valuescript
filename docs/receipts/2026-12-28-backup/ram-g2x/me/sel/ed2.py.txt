@@ -1,0 +1,144 @@
+p="src/vs/toolchain/records.vs"; s=open(p,encoding="utf-8").read()
+def one(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+# units-of takes the parsed stream
+one("""  [sdir rows reqsrc every insts load?]
+  (let [[recs clos] (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
+        rec (fn [i] (nth recs i))""","""  [sdir [recs clos] rows reqsrc every insts load?]
+  (let [rec (fn [i] (nth recs i))""")
+# modules by the session's number
+one("""        raws (mapv (fn [i] (or (read-bytes (cat* sdir "/m" (str i) ".wasm")) (die 1 (cat* "records: cannot read " sdir "/m" (str i) ".wasm")))) idxs)
+        ;; ONE COPY OF A CLOSURE""","""        ;; a part's records are numbered from its first one, their modules from the session's (write-part!)
+        raws (mapv (fn [i] (let [f (cat* sdir "/m" (str (+ i (:base ctx))) ".wasm")] (or (read-bytes f) (die 1 (cat* "records: cannot read " f))))) idxs)
+        ;; ONE COPY OF A CLOSURE""")
+# split write
+a=s.index('(defn write\n  "records.py write <session-dir>'); 
+b=s.index(";; ── verify: a sealed artifact against the root")
+w=s[a:b]
+def cut(t,x,y): i=t.index(x); j=t.index(y,i); return t[:i],t[i:j],t[j:]
+head,home,rest=cut(w,"        ;; each definition directory's record source as this write knows it","        held (set (keys home-of))")
+core=rest[rest.index("        [units recs clos] (units-of"):]
+core=core.replace("(units-of sdir rows reqsrc forms insts load?)","(units-of sdir prec rows reqsrc forms insts load?)")
+def c1(x,y):
+    global core
+    assert core.count(x)==1,(core.count(x),x[:80]); core=core.replace(x,y)
+c1("        vanames (into (set (filter va? (map :name recs)))\n                      (when vanames-file\n                        (keep (fn [l] (when (> (count (strip l)) 0) l)) (text-lines (or (read-bytes vanames-file) (die 1 (cat* \"records: cannot read \" vanames-file)))))))\n",
+   "        vanames (into (or vanames #{}) (filter va? (map :name recs)))\n        ;; records.py builds the cid table a unit; it is the session's, so once (MEASURED 2026-11-24: 16.9 s of a\n        ;; 1,362-unit write rebuilt a 2,835-entry map per unit)\n        cidinfo (into (or cidinfo {}) (map (fn [[c a x]] [c [a x]]) clos))\n")
+c1("""             ;; records.py builds the cid table a unit; it is the session's, so once (MEASURED 2026-11-24: 16.9 s of a
+             ;; 1,362-unit write rebuilt a 2,835-entry map per unit)
+             :cidinfo (into {} (map (fn [[c a x]] [c [a x]]) clos))
+""","             :cidinfo cidinfo :base base\n")
+c1("[rel d nm]))))) (def-dirs root)))","[rel d nm]))))) (if by-src (for [[s _] @made rel (get by-src s)] [rel (join-path root rel)]) (def-dirs root))))")
+c1("(println (cat* \"RECORDS-LOST \" (py-text src) \" \" (py-text nm)))) 3)","(println (cat* \"RECORDS-LOST \" (py-text src) \" \" (py-text nm)))) {:rc 3})")
+i=core.rindex("      0))))))"); core=core[:i]+"      {:rc 0 :made @made :vanames vanames :cidinfo cidinfo}))))))\n\n"
+written='''(defn- homes-of
+  "the records of the tree at root as a write knows them before it writes: [{name [source span order of]} {directory source}]"
+  [root]
+  (if (dir? root)
+    (reduce (fn [[m at] [rel _ raw]]
+              (let [r (read-head raw)]
+                [(if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r) (:of r)]) m) (assoc at rel (:source r))]))
+            [{} {}] (all-defs root))
+    [{} {}]))
+
+(defn- write-rows
+  "what write does with a session's rows (parse-rows) and its record stream (prec: parse-prec), and write-part! with a part's:
+   the units' records into root -> {:rc 0 :made {source #{name}} :vanames :cidinfo}, or {:rc 3}, a record lost. home-of: the
+   tree's records before the write (homes-of), src-of (an atom) the source of each directory; vanames and cidinfo: the
+   rest-arm names and the closures' rows known besides the stream's own; base: the session's number of the stream's first
+   record; by-src: {source [directory]}, where a source's records before this write stand, or nil: every directory is asked"
+  [{:keys [vsdir sdir root reqsrc only forms minter overflow load? insts made-file home-of src-of by-src vanames cidinfo base]} prec rows]
+  (let [held (set (keys home-of))
+        snap (atom {}) touched (atom #{})
+'''
+hd=head.replace('  [vsdir sdir out root pairs vanames-file]\n','  [vsdir sdir out root pairs vanames-file]\n')
+new=written+core
+hd=hd.rstrip()+'''
+        [home-of at] (homes-of root)
+        _ (trace "write: home-of")
+        rows (parse-rows (or (read-bytes out) (die 1 (cat* "records: cannot read " out))))
+        _ (trace (str "write: rows " (count rows)))
+        prec (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
+        vanames (when vanames-file
+                  (set (keep (fn [l] (when (> (count (strip l)) 0) l)) (text-lines (or (read-bytes vanames-file) (die 1 (cat* "records: cannot read " vanames-file)))))))]
+    (:rc (write-rows {:vsdir vsdir :sdir sdir :root root :reqsrc reqsrc :only only :forms forms :minter minter :overflow overflow :load? load?
+                      :insts insts :made-file made-file :home-of home-of :src-of (atom at) :vanames vanames :base 0} prec rows))))
+
+;; ── a write a file at a time ────────────────────────────────────────────────────────────────────────────────────
+;; THE SESSION's `part` (boot.vs $ses_part) hands out what a file made, and the session goes on with the next. So the records
+;; of a first launch's files are written while it compiles, each file's as `write` would write them of the whole session, and
+;; a launch stopped in between leaves the files it finished. A part's rows name records by the session's numbers; here a part
+;; is written as a session of its own, its first record 0.
+
+(def ^:private record-fields
+  "the fields of a row that number a record, or count the records so far, by its tag"
+  {"Y" [1] "J" [1] "X" [1] "K" [1] "Z" [1] "C" [4] "A" [2] "D" [6]})
+
+(defn- from-record
+  "rows with record lo as record 0; a row that names one before it is an error: a part names its own"
+  [rows lo]
+  (if (= lo 0)
+    rows
+    (mapv (fn [f] (reduce (fn [f k]
+                            (let [i (- (to-int (nth f k)) lo)]
+                              (when (< i 0) (die 1 (cat* "records: a part's " (first f) " row names record " (nth f k) ", before its first, " (str lo))))
+                              (assoc f k (str i))))
+                          f (get record-fields (first f) [])))
+          rows)))
+
+(defn part-writer
+  "a write into root by parts: vsdir the sources, sdir the session's directory; the rest as write's --minter= and --overflow="
+  [vsdir sdir root minter overflow]
+  (reset! vs-dir vsdir)
+  (let [[home-of at] (homes-of root)]
+    (atom {:vsdir vsdir :sdir sdir :root root :minter minter :overflow overflow :home-of home-of :src-of (atom at)
+           :by-src (reduce (fn [m [rel s]] (assoc m s (conj (get m s []) rel))) {} at)
+           :vanames #{} :cidinfo {} :texts (atom {}) :users {}})))
+
+(defn- part-of
+  "the part request rid handed out, its rows t: [rows prec first-record]"
+  [w rid t]
+  (let [rows (parse-rows t) f (join-path (:sdir @w) (cat* "p" (str rid) ".rec"))
+        d (first (filter (fn [f] (and (= (first f) "D") (= (nth f 1) (str rid)))) rows))
+        lo (if d (to-int (nth d 2)) (die 1 (cat* "records: no part " (str rid))))]
+    [(from-record rows lo) (parse-prec (or (read-bytes f) (die 1 (cat* "records: no " f)))) lo]))
+
+(defn part-made "the names a part's records name that they do not make (names-made's question)" [w rid t reqs]
+  (names-made (join-path (:sdir @w) (cat* "p" (str rid) ".rec")) (let [[rows] (part-of w rid t)] rows) reqs))
+
+(defn pass-part!
+  "a part no file made (the installs before the first): its rest-arm names and its closures are known to the parts after it"
+  [w rid t]
+  (let [[_ [recs clos]] (part-of w rid t)]
+    (swap! w assoc :vanames (into (:vanames @w) (filter va? (map :name recs)))
+           :cidinfo (into (:cidinfo @w) (map (fn [[c a x]] [c [a x]]) clos)))
+    nil))
+
+(defn write-part!
+  "the records of the part request rid handed out, of the file its request req loaded ([req source file]), into the tree, and
+   their stamps; insts: the requests that installed records in it -> 0, or 3 (write: a record lost). Its report is write's.
+   The stamps are what `stamps` leaves once every part is written: a record written before a definition it depends on has its
+   own again when that one is"
+  [w rid t [req source file] insts]
+  (let [{:keys [root users texts] :as st} @w
+        [rows prec lo] (part-of w rid t)
+        r (write-rows (assoc st :reqsrc (om-put (om) req [source file]) :only nil :forms false :load? true :insts (set insts) :base lo) prec rows)]
+    (if (not= 0 (:rc r))
+      (:rc r)
+      (let [names (vec (get (:made r) source)) mine (set names)
+            deps (fn [nm] (map (fn [l] (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))
+                               (text-lines (read-bytes (join-path (join-path root (def-rel nm)) "deps")))))
+            before (into #{} (mapcat (fn [nm] (get users nm))) names)]
+        (swap! texts (fn [m] (reduce (fn [m nm] (dissoc m (def-rel nm))) m names)))
+        (swap! w assoc :vanames (:vanames r) :cidinfo (:cidinfo r)
+               :users (reduce (fn [m nm] (reduce (fn [m d] (assoc m d (conj (get m d []) nm))) m (deps nm))) users names))
+        (let [text (fn [rel] (let [m @texts] (if (contains? m rel) (get m rel)
+                                                 ;; one that is not there may come with a later part
+                                                 (let [x (read-bytes (join-path (join-path root rel) "record"))] (when x (swap! texts assoc rel x)) x))))]
+          (stamp-all* root (fn [rel] (some? (text rel))) text (into names (remove mine before))))
+        0))))
+
+'''
+s=s[:a]+new+hd+s[b:]
+open(p,"w",encoding="utf-8").write(s)

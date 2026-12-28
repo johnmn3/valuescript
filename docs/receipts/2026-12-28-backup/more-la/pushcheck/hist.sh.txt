@@ -1,0 +1,33 @@
+#!/bin/bash
+# hist.sh all|cases — the patched check on history, in a scratch repository (objects borrowed read-only)
+P=/tmp/claude-0/s/034846819771/scratchpad/la/pushcheck; RT=/home/user/valuescript; G=$P/repo; CK=$P/b/toolchain/engine-prebuilt/check-pin.sh; PH=toolchain/engine-prebuilt/pin.h
+export GIT_AUTHOR_NAME=x GIT_AUTHOR_EMAIL=x@x GIT_COMMITTER_NAME=x GIT_COMMITTER_EMAIL=x@x TMPDIR=$P
+if [ ! -d $G ]; then git init -q $G; echo $RT/.git/objects > $G/.git/objects/info/alternates; cp $RT/.git/shallow $G/.git/shallow; fi
+cd $G
+# put <parent> <tree-of> <path=file|path=@commit>... -> a commit on <parent> with <tree-of>'s tree and these paths
+put() { local p=$1 t=$2 x f b; shift 2; export GIT_INDEX_FILE=$P/ix; rm -f $P/ix; git read-tree $t
+  for x; do f=${x%%=*}; b=${x#*=}
+    case $b in @*) git ls-files -z -- $f | git update-index -z --force-remove --stdin; b=${b#@}; if [ "$(git cat-file -t $b:$f)" = tree ]; then git read-tree --prefix=$f/ $b:$f; else git update-index --add --cacheinfo 100644,$(git rev-parse $b:$f),$f; fi ;;
+      *) git update-index --add --cacheinfo 100644,$(git hash-object -w $b),$f ;; esac; done
+  t=$(git write-tree); unset GIT_INDEX_FILE; git commit-tree $t -p $p -m x; }
+# pins <commit> [records] : its pin.h with each host's RECORDS (of the commit its comment names, or the one given)
+pins() { git show $1:$PH | awk -v g="$2" -v w="$3" 'c=="" && match($0,/packs? of [0-9a-f]+/) {c=substr($0,RSTART,RLENGTH); sub(/.* /,"",c)} {print} (w=="" && /define ENGINE_PREBUILT_ENGINE_KEY/) || (w!="" && /define ENGINE_PREBUILT_SOURCE_KEY/) {if(w!="") print "#define ENGINE_PREBUILT_ENGINE_KEY \"" w "\""; r=g; if(r==""){q="git rev-parse " c ":records"; q|getline r; close(q)} print "#define ENGINE_PREBUILT_RECORDS \"" r "\""; c=""}'; }
+verdict() { local o; o=$(bash $CK $1 2>&1); local rc=$?; echo "rc $rc · $(grep -c 'other sources' <<<"$o") hosts other sources · $(grep -c 'other ENGINE' <<<"$o") engine · $(grep -c 'neither the pinned' <<<"$o") records · $(grep -c 'front seed is stale' <<<"$o") front"; [ -z "$V" ] || echo "$o" | cut -c1-420; }
+if [ "$1" = all ]; then
+  for c in $(git -C $RT log origin/main --reverse --format=%H --since=2026-12-16); do
+    pins $c > $P/pin.new; n=$(put $c $c $PH=$P/pin.new); echo "$(git show -s --format='%h %cI' $c) rec=$(git rev-parse --short=8 $c:records) chg=$([ $(git rev-parse $c:records) = "$(git rev-parse $c~1:records 2>/dev/null)" ] && echo - || echo R) $(verdict $n) | $(git show -s --format=%s $c | cut -c1-70)"; done
+else
+  own() { local k e; k=$(bash $CK --key $1); e=$(bash $CK --engine-key $1); pins $1 "$2" $e | sed "s/\(SOURCE_KEY \"\)[0-9a-f]*/\1$k/" > $P/pin.new; }
+  c=$(git rev-parse 88281103690); echo "A1 $c with main's packs of that day"; pins $c > $P/pin.new; V=1 verdict $(put $c $c $PH=$P/pin.new)
+  echo "A2 the same with its own pack"; own $c $(git rev-parse $c:records); verdict $(put $c $c $PH=$P/pin.new)
+  m=$(git rev-parse c2735e57474); echo "A3 only its records, on what main was after it (c2735e57474), that main's packs"; pins $m > $P/pin.new; V=1 verdict $(put $m $m $PH=$P/pin.new records=@$c)
+  echo "A4 that main itself"; verdict $(put $m $m $PH=$P/pin.new)
+  echo "A5 A3 with the pack of it"; pins $m $(git rev-parse $c:records) > $P/pin.new; verdict $(put $m $m $PH=$P/pin.new records=@$c)
+  r=$(git rev-parse f222e426fdb); echo "B1 release 0.9.5.65 with its records, packs with older records (4e3db001e09's)"; own $r $(git rev-parse 4e3db001e09:records); b1=$(put $r $r $PH=$P/pin.new); V=1 verdict $b1
+  echo "B2 then a refreeze (0.9.6), records untouched"; b2=$(put $b1 $b1 release=@e8e6386c5a7); verdict $b2
+  echo "B3 then a caps edit and a pair mark, records untouched"; git show $b2:release/RELEASE.edn | sed 's/ :caps {/ :caps {:x 1 /; s/ :version "0.9.6"}$/ :pair {:sha256 "00ff" :through 0} :version "0.9.6"}/' > $P/rel.new; b3=$(put $b2 $b2 release/RELEASE.edn=$P/rel.new); git diff --stat $b2 $b3 | tail -1; verdict $b3
+  echo "B4 a commit on it that changes docs only"; echo x > $P/d.new; b4=$(put $b3 $b3 docs/x.md=$P/d.new); verdict $b4
+  echo "C1 records changed on it, no cut, no pack (26e61ba701c's)"; c1=$(put $b4 $b4 records=@26e61ba701c); V=1 verdict $c1
+  echo "C2 only minter lines changed, no cut, no pack"; m=$(git ls-tree -r $b4:records | grep '/record$' | head -1); f=${m#*$'\t'}; git show "$b4:records/$f" | sed 's/^\(minter .*\)$/\1 x/' > $P/m.new; c2=$(put $b4 $b4 "records/$f=$P/m.new"); git diff --stat $b4 $c2 | tail -1; verdict $c2
+  echo "D the release's commit hidden by a shallow clone"; cp .git/shallow $P/sh.keep; echo $b1 >> .git/shallow; V=1 verdict $b1; cp $P/sh.keep .git/shallow
+fi

@@ -1,0 +1,13 @@
+p='/dev/shm/g2x/me/pt/b/src/vs/kernel/wasm/program_runtime.vs'; s=open(p,encoding='utf-8').read()
+a="""           ;; THE SEQ AS A KEY: a builder, a delayed seq or a cell, by the first word (a text pays one load), or no such key
+           (wasm/set! b (wasm/i32-load x))
+           (wasm/when (wasm/zero? (wasm/bit-or (wasm/= b 1111704385) (wasm/bit-or (wasm/= b 1364417100) (wasm/= b 1397641027))))
+             (wasm/return (dskey k)))
+           (wasm/when (wasm/zero? (seqkeyp x)) (wasm/return (dskey k)))
+"""
+assert s.count(a)==1
+s=s.replace(a,"""           ;; THE SEQ AS A KEY: a builder's first word, a delayed seq's and a cell's are the ends and the inside of this range, a
+           ;; text's and a keyword's are not in it: they pay one load and one compare
+           (wasm/when (wasm/>u (wasm/- (wasm/i32-load x) 1111704385) 285936642) (wasm/return (dskey k)))
+           (wasm/when (wasm/zero? (seqkeyp x)) (wasm/return (dskey k)))
+"""); open(p,'w',encoding='utf-8').write(s)

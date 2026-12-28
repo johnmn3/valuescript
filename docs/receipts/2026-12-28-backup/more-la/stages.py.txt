@@ -1,0 +1,12 @@
+import re,sys
+t0=None; ex={}; P={}
+for l in open(sys.argv[1],errors='replace'):
+    m=re.match(r'(\d+)\s+([\d.]+) (.*)',l)
+    if not m: continue
+    pid,t,r=int(m[1]),float(m[2]),m[3]
+    if t0 is None: t0=t
+    if r.startswith('execve(') and '= -1' not in r:
+        a=re.findall(r'"((?:[^"\\]|\\.)*)"',r); ex[pid]=(t-t0,' '.join([a[0].split('/')[-1]]+a[2:])[:int(sys.argv[2]) if len(sys.argv)>2 else 150])
+    elif r.startswith('exit_group') and pid in ex:
+        s,c=ex.pop(pid); 
+        if t-t0-s>0.25: print('%7.2f %7.2f %6.2f %s'%(s,t-t0,t-t0-s,c))

@@ -1,0 +1,207 @@
+(in-ns 'vs.toolchain.records)
+(defn- units-of
+  "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
+   source -> [unit atom …]. insts: the requests, past the first mapped one, that installed records too (`write --inst=`):
+   what they brought is no unit of a file, as what the first install brought is none.
+   load? (`write --load`): a definition its request framed no K row for (a declare, a def inside a `do`) joins a unit of its
+   name in the same form only: each form of a file has its own records. MEASURED before (2026-12-27, usermanager): `(declare
+   combinators->str)` stood in the record of the (defn combinators->str …) after it, so 13 forms of 11 files had none"
+  [sdir rows reqsrc every insts load?]
+  (let [[recs clos] (parse-prec (or (read-bytes (join-path sdir "p.rec")) (die 1 (cat* "records: no " sdir "/p.rec"))))
+        rec (fn [i] (nth recs i))
+        named-kind? (fn [r] (contains? #{1 2 3 4} (:kind r)))
+        in-req? (fn [rid] (om-has? reqsrc rid))
+        p1 (reduce (fn [st f]
+                     (let [tag (first f)]
+                       (cond
+                         (= tag "Y") (let [r0 (to-int (nth f 1))] (assoc st :ys (assoc (:ys st) r0 (conj (get (:ys st) r0 []) [(nth f 7) (to-int (nth f 2))]))))
+                         (= tag "J") (let [r0 (to-int (nth f 1))] (assoc st :js (assoc (:js st) r0 (conj (get (:js st) r0 []) (nth f 7)))))
+                         ;; THE TYPED ENTRY (type-system unit 2): a named def's typed / typed-call lines; a later form of the
+                         ;; same name replaces them
+                         (= tag "X") (let [r0 (to-int (nth f 1)) e (typed-row-entry (nth f 7))]
+                                       (if (nil? e)
+                                         st
+                                         (let [nm (nth e 0) o (get (:xs st) nm)]
+                                           (assoc st :xs (assoc (:xs st) nm (if (and (some? o) (= (:r0 o) r0))
+                                                                              (assoc o :lines (conj (:lines o) (nth e 1)))
+                                                                              {:r0 r0 :lines [(nth e 1)]}))))))
+                         (= tag "K") (let [r0 (to-int (nth f 1)) nr (to-int (nth f 2)) s (to-int (nth f 3)) e (to-int (nth f 4))]
+                                       (assoc st :kinfo (om-put (:kinfo st) r0 {:name (nth f 7) :r0 r0 :nr nr :s s :e e :deps (get (:ys st) r0 [])})
+                                              :ys (dissoc (:ys st) r0)))
+                         (= tag "D") (let [e (to-int (nth f 6))] (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) e) :end e))
+                         ;; an install has no D row: its I row counts the records it brought, after those before it. MEASURED
+                         ;; before (2026-12-27): a file installed between two loaded ones counted as the later one's, its two
+                         ;; functions were refused (`its home … is not mapped in this write`) and the program was linked whole
+                         (and load? (= tag "I")) (let [e (+ (:end st) (to-int (nth f 2)))] (assoc st :req-end (assoc (:req-end st) (to-int (nth f 1)) e) :end e))
+                         (= tag "C") (let [rid (to-int (nth f 1))] (assoc st :cby (assoc (:cby st) rid (conj (get (:cby st) rid []) [(to-int (nth f 4)) (to-int (nth f 3)) (nth f 7)]))))
+                         ;; TYPES AS FACTS (U1 §2.6): F <id> 0 0 0 0 0 <name> <text> — the name is field 7 up to its first space
+                         (and (= tag "F") (= (count f) 8))
+                         ;; and a certificate line (U7 §2.6, §3 step 6): a `cost ` text; a `cost v1 ` head starts the name's lines
+                         ;; afresh, so a later form of the name replaces them
+                         (let [x (nth f 7) i (index-of-byte x 32 0)]
+                           (if (> i 0)
+                             (let [nm (subs x 0 i) t (subs x (inc i))]
+                               (if (starts? t "cost ")
+                                 (assoc st :costs (assoc (:costs st) nm (conj (if (starts? t "cost v1 ") [] (get (:costs st) nm [])) t)))
+                                 (assoc st :tys (assoc (:tys st) nm t))))
+                             st))
+                         :else st)))
+                   {:ys {} :js {} :xs {} :kinfo (om) :req-end {} :end 0 :cby {} :tys {} :costs {}} rows)
+        js (:js p1) cby (:cby p1) facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1)}   ;; each unit's by its name (unit-facts!)
+        ;; starts: [[rid lo hi] …] in rid order
+        starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
+                 (if (empty? ks) out
+                     (let [rid (first ks) hi (get (:req-end p1) rid)] (recur (rest ks) hi (conj out [rid prev hi])))))
+        start-of (into {} (map (fn [[rid lo hi]] [rid [lo hi]]) starts))
+        kinfo (reduce (fn [o [r0 k]]
+                        (om-put o r0 (assoc k :req (some (fn [[rid lo hi]] (when (and (<= lo r0) (< r0 hi)) rid)) starts))))
+                      (om) (om-entries (:kinfo p1)))
+        vdef (reduce (fn [m f] (if (and (= (first f) "V") (starts? (nth f 7) "#'")) (assoc m (subs (nth f 7) 2) (to-int (nth f 1))) m)) {} rows)
+        src-of (fn [rid] (first (om-get reqsrc rid)))
+        nssrc (reduce (fn [m [nm rid]]
+                        (let [i (index-of-byte nm 47 1)]
+                          (if (and (> i 0) (in-req? rid)) (let [k (subs nm 0 i)] (assoc m k (conj (get m k #{}) (src-of rid)))) m)))
+                      {} vdef)
+        firstleaf (reduce (fn [m [rid lo hi]]
+                            (if (not (in-req? rid)) m
+                                (reduce (fn [m i]
+                                          (reduce (fn [m [_ t]]
+                                                    (if (and (or (>= (index-of-byte t 47 1) 0) (starts? t "clo-")) (not (contains? m t))) (assoc m t rid) m))
+                                                  m (:leaves (rec i))))
+                                        m (range lo hi))))
+                          {} starts)
+        ;; THE INSTALLED BUNDLE STANDS: in a whole-file write (THE SESSION's harvest) a record the session held before
+        ;; its first mapped request ran is the bundle's `inst` — no request of this write framed it, so it is no late
+        ;; body and its closures are no orphans, whoever names it. MEASURED 2026-12-07 (079c6429145, a harvest of
+        ;; analyzer.vs + core.vs over pair 919a8118a56dc79c): firstleaf gave an installed definition a definer the moment
+        ;; a recompiled form named it as a leaf, so 34 installed vs.core definitions were written again as late bodies
+        ;; (`order 1000000`; four lost their `deps` and stamps), and prog-h-fold-slices' five closures — prog-h-fold-site
+        ;; holds the same cids, and the recompiled prog-h-c9-vsum names it — went out as five spanless `_/clo-…`
+        ;; records of core.vs, which linkstream refused (`5 stale records`). `--forms` (eve's mint) is not changed
+        first-mapped (if every 0
+                         (or (reduce (fn [m [rid lo hi]] (if (and (in-req? rid) (or (nil? m) (< lo m))) lo m)) nil starts) 0))
+        kcov (atom (into (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo))
+                         (concat (range first-mapped)
+                                 (mapcat (fn [[rid lo hi]] (when (contains? insts rid) (range lo hi))) starts))))
+        walked (atom #{}) late (atom {}) orphan (atom []) cur-dr (atom nil) cur-form (atom nil) cur-late (atom false)
+        late-add! (fn [dr x] (swap! late (fn [m] (assoc m dr (conj (get m dr []) (atom x))))))]
+    ;; the walk: the records no K row covers go by their names
+    (doseq [[rid lo hi] starts]
+      (loop [i lo cur nil]
+        (when (< i hi)
+          (if (contains? @kcov i)
+            (recur (inc i) nil)
+            (let [r (rec i) nm (:name r)]
+              (cond
+                (and (named-kind? r) (not (clo? nm)))
+                (let [dr (get vdef nm)
+                      dr (if (and (nil? dr) (va? nm)) (get vdef (subs nm 3)) dr)
+                      dr (if (and (nil? dr) (va? nm)) (va-late-definer vdef nm rid) dr)
+                      dr (if (and (nil? dr) (not (in-req? rid))) (get firstleaf nm) dr)
+                      dr (if (and (nil? dr) (in-req? rid)) (other-file-definer nssrc firstleaf src-of nm rid) dr)
+                      cur (when (and (some? dr) (in-req? dr)) nm)]
+                  (when cur
+                    (late-add! dr [cur [i] nil (when (and load? (= dr rid)) (:form r))]) (swap! kcov conj i) (swap! walked conj i) (reset! cur-dr dr) (reset! cur-form (:form r))
+                    (reset! cur-late (and (in-req? rid) (not= dr rid))))
+                  (recur (inc i) cur))
+                (and (some? cur) (= (:form r) @cur-form) (follows-late? cur @cur-late r))
+                (do (swap! (peek (get @late @cur-dr)) (fn [x] (assoc x 1 (conj (nth x 1) i))))
+                    (swap! kcov conj i) (swap! walked conj i) (recur (inc i) cur))
+                :else
+                (do (when (and (clo? nm) (not (contains? @kcov i))) (swap! orphan conj i))
+                    (recur (inc i) nil))))))))
+    (let [owner (reduce (fn [m [i r]]
+                          (reduce (fn [m [_ t]] (if (and (starts? t "clo-") (not (contains? m t)) (not= t (:name r))) (assoc m t i) m)) m (:leaves r)))
+                        {} (map-indexed vector recs))
+          wlo (b/sort-by-index (fn [x y] (tuple< x y)) (mapv (fn [[rid lo _]] [lo rid]) starts))
+          wlo-lo (mapv first wlo)
+          win (fn [i] (let [j (dec (bisect-right wlo-lo i))] (when (>= j 0) (second (nth wlo j)))))
+          ;; load?: a closure's owner in its own form comes before the session's first record that names the same text.
+          ;; MEASURED before (2026-12-27, usermanager): the text of one closure of instaparse.abnf/abnf-transformer and of
+          ;; the one in instaparse.core/parser that pops its bindings is also an installed record's (cohost.core's), so
+          ;; both closures had no request and stood alone as units with no name and no form: RECORDS-UNPLACED
+          own (if load?
+                (reduce (fn [m [i r]]
+                          (let [w (win i)]
+                            (if (and (some? w) (in-req? w))
+                              (reduce (fn [m [_ t]] (let [k [w (:form r) t]] (if (and (starts? t "clo-") (not= t (:name r)) (not (contains? m k))) (assoc m k i) m)))
+                                      m (:leaves r))
+                              m)))
+                        {} (map-indexed vector recs))
+                {})
+          py-or (fn [& xs] (some (fn [x] (when (and (some? x) (not= x 0)) x)) xs))
+          home (fn home [i depth]
+                 (let [r (rec i) nm (:name r)
+                       dr (when (and (named-kind? r) (not (clo? nm)) (> (count nm) 0))
+                            (py-or (get vdef nm) (when (va? nm) (get vdef (subs nm 3))) (when (va? nm) (get vdef (subs nm 1))) (get firstleaf nm)))]
+                   (cond (and (some? dr) (in-req? dr)) dr
+                         (and (clo? nm) (< depth 12) (contains? own [(win i) (:form r) nm])) (home (get own [(win i) (:form r) nm]) (inc depth))
+                         (and (clo? nm) (< depth 12) (contains? owner nm)) (home (get owner nm) (inc depth))
+                         :else (let [w (win i)] (when (and (some? w) (in-req? w)) w)))))]
+      (doseq [i @orphan]
+        (let [h (home i 0)]
+          (when (some? h) (late-add! h [(:name (rec i)) [i] nil]) (swap! kcov conj i) (swap! walked conj i))))
+      (let [moved (reduce (fn [moved [r0 k]]
+                            (let [dr (get vdef (:name k))]
+                              (if (and (some? (:req k)) (in-req? (:req k)) (some? dr) (in-req? dr) (not= dr (:req k)))
+                                (do (late-add! dr [(:name k) (vec (range r0 (+ r0 (:nr k)))) (:deps k)]) (conj moved r0))
+                                moved)))
+                          #{} (om-entries kinfo))
+            sorted-req (b/sort-by-index (fn [x y] (< (first x) (first y))) (vec (om-entries reqsrc)))
+            latest (reduce (fn [o [rid [src _]]] (om-put o src rid)) (om) sorted-req)
+            targets (if every (mapv (fn [[rid [src _]]] [rid src]) sorted-req) (mapv (fn [[src rid]] [rid src]) (om-entries latest)))
+            walked @walked
+            result
+            (reduce
+             (fn [result [rid src]]
+               (let [[lo hi] (get start-of rid)
+                     [units covered]
+                     (reduce (fn [[units covered] [r0 k]]
+                               (if (and (<= lo r0) (< r0 hi))
+                                 [(if (contains? moved r0) units (conj units (atom (assoc k :source src)))) (into covered (range r0 (+ r0 (:nr k))))]
+                                 [units covered]))
+                             [[] #{}] (om-entries kinfo))
+                     [units covered]
+                     (reduce (fn [[units covered] [r0 nr nm]]
+                               (let [covered (into covered (range r0 (+ r0 nr)))]
+                                 (if (not (om-has? kinfo r0))
+                                   [(conj units (atom {:name nm :r0 r0 :nr nr :s nil :e nil :deps nil :source src :req rid :held true})) covered]
+                                   [(conj units (atom (assoc (om-get kinfo r0) :source src))) covered])))
+                             [units covered] (get cby rid []))
+                     groups (reduce (fn [g i] (if (or (contains? covered i) (contains? walked i)) g (assoc g (:form (rec i)) (conj (get g (:form (rec i)) []) i))))
+                                    {} (range lo hi))
+                     units (reduce (fn [units form]
+                                     (let [idxs (get groups form)
+                                           named (filterv (fn [i] (let [nm (:name (rec i))] (and (named-kind? (rec i)) (not (clo? nm)) (not (lifted-cap? nm (:costs facts)))))) idxs)]
+                                       (conj units (atom {:name (when (seq named) (:name (rec (first named)))) :r0 (first idxs) :nr (count idxs) :idxs idxs
+                                                          :s nil :e nil :deps nil :source src :req rid}))))
+                                   units (b/sort-ints (vec (keys groups))))
+                     units (reduce (fn [units la]
+                                     (let [[nm idx dps form] @la _ (when (.endsWith (str nm) "->kebab-case") (.println System/err (str "LA " (pr-str @la rid))))
+                                           u (some (fn [u] (when (and (= (:name @u) nm) (or (nil? form) (empty? (idxs-of u)) (= form (:form (rec (first (idxs-of u))))))) u)) units)]
+                                       (if (nil? u)
+                                         (if (seq idx)
+                                           (conj units (atom {:name nm :r0 (first idx) :nr (count idx) :idxs idx :s nil :e nil :deps dps :source src :req rid}))
+                                           units)
+                                         (do (swap! u assoc :idxs (into (idxs-of u) idx))
+                                             (when (seq dps) (swap! u assoc :deps (into (or (:deps @u) []) dps)))
+                                             units))))
+                                   units (get @late rid []))
+                     ;; THE ORDER IN ITS FORM
+                     grp (reduce (fn [o u]
+                                   (swap! u assoc :inline (get js (:r0 @u) []))
+                                   (unit-facts! u facts)
+                                   (let [first-i (first (idxs-of u))
+                                         key (if (and (<= lo first-i) (< first-i hi)) [:own (:form (rec first-i))] [:late])]
+                                     (om-add o key [first-i u])))
+                                 (om) units)]
+                 (doseq [[key us] (om-entries grp)]
+                   (let [us (if (= (first key) :own)
+                              (b/sort-by-index (fn [x y] (< (first x) (first y))) us)
+                              (b/sort-by-index (fn [x y] (< (b/cmp-bytes (or (:name @(second x)) "") (or (:name @(second y)) "")) 0)) us))]
+                     (doseq [[rank [_ u]] (map-indexed vector us)]
+                       (swap! u assoc :seq (if (= (first key) :own) rank 1000000)))))
+                 (om-put result src (into (om-get result src []) units))))
+             (om) targets)]
+        [(if every (units-every result recs kinfo reqsrc rows facts) result) recs clos]))))
+

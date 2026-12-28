@@ -1,0 +1,35 @@
+s=open('/dev/shm/g2x/inst/pl/old/vs/main/plan.vs',encoding='utf-8').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r('''        (if (>= i (count parts))
+          ix
+          (let [t (second (nth parts i)) n (.-length t)]''','''        (if (>= i (count parts))
+          (assoc ix :naming (delay (name-tables ix)))
+          (let [t (second (nth parts i)) n (.-length t)]''')
+r('''(defn index
+  "what parts ([[logical deps-part] …], in load order) define:''','''(declare name-tables)
+
+(defn index
+  "what parts ([[logical deps-part] …], in load order) define:''')
+r('''{closure {:part its first :names [name …]}}}, a def''','''{closure {:part its first :names [name …]}} :naming what a text's names are looked up in, made when first asked for}, a def''')
+r('''(defn- among [ix spaces shorts] (vec (for [n spaces s shorts :let [q (str n "/" s)] :when (seq (stands ix q))] q)))
+''','''(defn- name-tables
+  "what a text's names are looked up in, of all of ix: {:spaces its spaces-in, :names #{every name something stands under (stands)},
+   :shorts #{those less their namespace}}. MEASURED before (2026-12-27, three lines over instaparse, 19 files loaded): every namespace
+   a file names was put before every token of it and `stands` asked of each, 108,608 times for 9,522 names"
+  [ix]
+  (let [less (fn [n k] (.slice n k (.-length n)))
+        names (reduce (fn [s n] (cond-> (conj s n)
+                                  (str/starts-with? n "va") (conj (less n 2))
+                                  (str/starts-with? n (records/va-name "")) (conj (less n 3))))
+                      #{} (concat (keys (:at ix)) (keys (:in ix))))]
+    {:spaces (spaces-in ix) :names names :shorts (into #{} (map (fn [n] (less n (inc (.indexOf n "/"))))) names)}))
+
+(defn- among [{:keys [names shorts]} spaces asked]
+  (let [asked (filterv shorts asked)] (vec (for [n spaces s asked :let [q (str n "/" s)] :when (contains? names q)] q))))
+''')
+r('''(among ix (spaces-of (spaces-in ix) (str head "\\n" text)) (shorts-of text))''','''(let [nm @(:naming ix)] (among nm (spaces-of (:spaces nm) (str head "\\n" text)) (shorts-of text)))''')
+r('(among ix (into (spaces i)','(among @(:naming ix) (into (spaces i)')
+if s.count('nss (spaces-in ix)')==1: s=s.replace('nss (spaces-in ix)','nss (:spaces @(:naming ix))')
+open('/dev/shm/g2x/inst/pl/new/vs/main/plan.vs','w',encoding='utf-8').write(s)

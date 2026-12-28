@@ -1,0 +1,7 @@
+;; the harvest's writer over kept rows: args <a|b> <case dir>
+(let [[_ side c] *command-line-args*] (def SIDE side) (def C c))
+(shim/load-vs (str "/tmp/claude-0/s/034846819771/scratchpad/g2x/kept/" SIDE "/src/vs/toolchain/records.vs"))
+(let [w (str C "/hw") rec (str C "/out-" SIDE) r 'vs.toolchain.records
+      logical (first (filter #(re-find #"lib\.vs$" %) (.list (java.io.File. (str C "/hsrc")))))
+      write @(ns-resolve r 'write)]
+  (println "rc" (write (str C "/hsrc") w (str w "/harvest.rows") rec [(str "5=" logical ":" logical) "--minter=2310a2aca52b88aa" (str "--made=" C "/made-" SIDE) "--load"] nil)))

@@ -1,0 +1,3 @@
+(ns k.a)
+;; (in-ns 'k.c)
+(def s "(in-ns 'k.c)")

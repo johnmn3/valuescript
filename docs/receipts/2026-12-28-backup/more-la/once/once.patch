@@ -1,0 +1,333 @@
+diff -ruN a/src/engine/aot/test/launch-once.c b/src/engine/aot/test/launch-once.c
+--- a/src/engine/aot/test/launch-once.c	1970-01-01 00:00:00.000000000 +0000
++++ b/src/engine/aot/test/launch-once.c	2026-12-26 01:13:28.251912448 +0000
+@@ -0,0 +1,120 @@
++/*
++ * aot/test/launch-once.c: the test of A PROGRAM THAT RAN IS NOT STARTED AGAIN (vs.c run_fast): a launch of a kept link starts
++ * the program once, whatever its end, gives its exit code, and passes on what it said unchanged.
++ *
++ *   cc -Wno-format-truncation -o <aot>/out/launch-once-test <aot>/test/launch-once.c -ldl -lpthread -lm -lsqlite3 && <aot>/out/launch-once-test
++ *
++ * The engine's two programs are this one under their names: the embedder counts its starts and ends as it is told, the
++ * front, which nothing here may start, runs the embedder again. test/hosts/run-once/driver.vs is the same with real
++ * programs. It prints PASS or FAIL for each check and exits 0 only when all pass.
++ */
++#define main vs_main
++#include "../vs.c"
++#undef main
++#include <sys/resource.h>
++
++static int FAILS;
++static char T[PATH_MAX];
++static void check(int ok, const char *what, const char *of) { printf("%s %s: %s\n", ok ? "PASS" : "FAIL", of, what); if (!ok) FAILS++; }
++static void put(const char *p, const char *t) { FILE *f = fopen(p, "w"); if (!f || fputs(t, f) < 0 || fclose(f)) { perror(p); exit(2); } }
++
++#define TRAP "vs-mesh: crash: main trapped: wasm trap: wasm `unreachable` instruction executed\nwasm backtrace:\n    0: 0xc03b5b - <wasm function 13611>\n"
++static struct { const char *how, *err; int rc; } CASES[] = {
++  {"end", "", 0},
++  {"throw", "RUN-TRIP form 2 throw #error {:cause \"no\"}\n", 1},
++  {"exit-134", "", 134},
++  {"exit-134-and-says-backtrace", "wasm backtrace: my own words\n", 134},
++  {"trap", TRAP, 134},
++  {"out-of-memory", "vs-mesh: crash: main trapped: no memory left in the slab\nwasm backtrace:\n    0: 0x1 - <wasm function 1>\n", 134},
++  {"kill-9", "", 128 + SIGKILL},
++  {"kill-15", "", 128 + SIGTERM},
++  {"kill-11", "wasm backtrace:\n", 128 + SIGSEGV},
++};
++static int embedder(int argc, char **argv) {   /* mesh <module> --workers n -- <how> */
++  const char *how = argv[argc - 1];
++  int log = open(getenv("ONCE_LOG"), O_WRONLY | O_APPEND | O_CREAT, 0644);
++  if (log < 0 || write(log, "s", 1) != 1) return 99;
++  printf("once\n");
++  fflush(stdout);
++  for (size_t i = 0; i < sizeof CASES / sizeof *CASES; i++) if (!strcmp(CASES[i].how, how)) {
++    fputs(CASES[i].err, stderr);
++    if (!strncmp(how, "kill-", 5)) { struct rlimit r = {0, 0}; setrlimit(RLIMIT_CORE, &r); raise(atoi(how + 5)); }
++    return CASES[i].rc;
++  }
++  return 98;
++}
++/* run_fast in a child, as a launch is a process: its exit code (the record's key in `key` when it did not take the launch) */
++static int launch(const char *prog, const char *how, const char *out, const char *err, char key[17]) {
++  int p[2], st;
++  if (pipe(p)) { perror("pipe"); exit(2); }
++  fflush(stdout);
++  pid_t c = fork();
++  if (!c) {
++    if (!freopen(out, "w", stdout) || !freopen(err, "w", stderr)) _exit(97);
++    char *a[] = {"vs", "run", (char *) prog, (char *) how, 0};
++    int rc = run_fast("/no/front.wasm", 4, a);
++    if (rc < 0) { if (write(p[1], ENVRUN + strlen("VS_RUN_LAUNCH_AT="), 16) != 16) _exit(97); _exit(96); }
++    _exit(rc);
++  }
++  close(p[1]);
++  ssize_t n = read(p[0], key, 16);
++  key[n > 0 ? n : 0] = 0;
++  close(p[0]);
++  waitpid(c, &st, 0);
++  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
++}
++static int is(const char *path, const char *text) { char *t = slurp(path, 0); int ok = t && !strcmp(t, text); free(t); return ok; }
++int main(int argc, char **argv) {
++  const char *me = strrchr(argv[0], '/');
++  me = me ? me + 1 : argv[0];
++  if (!strcmp(me, "vs-embed-native")) return embedder(argc, argv);
++  if (!strcmp(me, "vs-aot")) {   /* the front, as it did: the kept link run, without the launch's arguments */
++    char e[PATH_MAX];
++    snprintf(e, sizeof e, "%.*svs-embed-native", (int) (strlen(argv[0]) - 6), argv[0]);
++    char *a[] = {e, "mesh", "end", 0};
++    execv(e, a);
++    return 99;
++  }
++  char self[PATH_MAX], prog[PATH_MAX + 32], dir[PATH_MAX + 32], tw[PATH_MAX + 64], log[PATH_MAX + 32], out[PATH_MAX + 32], err[PATH_MAX + 32],
++      x[PATH_MAX + 64], y[PATH_MAX + 64], rd[PATH_MAX + 64], rec[PATH_MAX + 96], sig[128], t[PATH_MAX * 3], key[17];
++  if (!realpath("/proc/self/exe", self) && !realpath(argv[0], self)) { perror("self"); return 2; }
++  snprintf(T, sizeof T, "%s/launch-once.XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
++  if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
++  snprintf(prog, sizeof prog, "%s/p.vs", T);
++  snprintf(dir, sizeof dir, "%s/linked", T);
++  snprintf(tw, sizeof tw, "%s/p.threads.wasm", dir);
++  snprintf(log, sizeof log, "%s/log", T);
++  snprintf(out, sizeof out, "%s/stdout", T);
++  snprintf(err, sizeof err, "%s/stderr", T);
++  snprintf(rd, sizeof rd, "%s/vs/run-launch", T);
++  snprintf(ROOT, sizeof ROOT, "%s", T);
++  snprintf(CWD, sizeof CWD, "%s", T);
++  snprintf(AOT, sizeof AOT, "%s/out/vs-aot", T);
++  snprintf(x, sizeof x, "%s/out", T);
++  mkdirs(x); mkdirs(dir); mkdirs(rd);
++  snprintf(y, sizeof y, "%s/vs-embed-native", x);
++  if (symlink(self, AOT) || symlink(self, y)) { perror("symlink"); return 2; }
++  put(prog, "(println \"once\")\n");
++  put(tw, "a link\n");
++  setenv("XDG_CACHE_HOME", T, 1);
++  setenv("TMPDIR", T, 1);
++  setenv("ONCE_LOG", log, 1);
++  static const char *no[] = {"VS_WORKERS", "VS_MAX_THREADS", "VS_RUN_KEEP", "VS_RUN_SESSION", "VS_RUN_LAUNCH"};
++  for (size_t i = 0; i < sizeof no / sizeof *no; i++) unsetenv(no[i]);
++  int rc = launch(prog, "end", out, err, key);
++  check(rc == 96 && strlen(key) == 16 && !exists(log), "nothing is started here, the front has the launch", "no kept link");
++  run_stat_sig(tw, sig, sizeof sig);
++  snprintf(rec, sizeof rec, "%s/%s", rd, key);
++  snprintf(t, sizeof t, "vs-run-launch 2\ndir %s\nstem p\nrec r\nlay l\nf %s %s\n", dir, sig, tw);
++  put(rec, t);
++  for (size_t i = 0; i < sizeof CASES / sizeof *CASES; i++) {
++    unlink(log);
++    rc = launch(prog, CASES[i].how, out, err, key);
++    check(is(log, "s") && is(out, "once\n"), "started once, its line printed once", CASES[i].how);
++    check(rc == CASES[i].rc && is(err, CASES[i].err), "its exit code and its words are the launch's", CASES[i].how);
++  }
++  unlink(log); unlink(out); unlink(err); unlink(prog); unlink(tw); unlink(rec); unlink(y); unlink(AOT);
++  rmdir(x); rmdir(dir); rmdir(rd); snprintf(x, sizeof x, "%s/vs", T); rmdir(x); rmdir(T);
++  printf("%s\n", FAILS ? "launch-once: FAIL" : "launch-once: all pass");
++  return FAILS ? 1 : 0;
++}
+diff -ruN a/src/engine/aot/vs.c b/src/engine/aot/vs.c
+--- a/src/engine/aot/vs.c	2026-12-26 01:13:28.247920540 +0000
++++ b/src/engine/aot/vs.c	2026-12-26 01:13:28.251935923 +0000
+@@ -2694,7 +2694,7 @@
+   return 0;
+ }
+ static int run_fast(const char *front, int argc, char **argv) {   /* the run's exit code, or -1: the front's line */
+-  const char *skip[] = {"VS_WORKERS", "VS_MAX_THREADS", "VS_RUN_KEEP", "VSRUN_TRAPPED"}, *x;
++  const char *skip[] = {"VS_WORKERS", "VS_MAX_THREADS", "VS_RUN_KEEP"}, *x;
+   int i = 1;
+   for (size_t k = 0; k < sizeof skip / sizeof *skip; k++) if ((x = getenv(skip[k])) && *x) return -1;
+   if (((x = getenv("VS_RUN_SESSION")) && !strcmp(x, "0")) || ((x = getenv("VS_RUN_LAUNCH")) && !strcmp(x, "0"))) return -1;
+@@ -2725,8 +2725,8 @@
+   snprintf(emb, sizeof emb, "%.*svs-embed-native", (int) (strlen(AOT) - 6), AOT);
+   if (!exists(emb)) return -1;
+   char **av = calloc((size_t) argc + 8, sizeof *av);
+-  int n = 0, args = 0, pfd[2];
+-  if (!av || pipe(pfd)) return -1;
++  int n = 0, args = 0;
++  if (!av) return -1;
+   av[n++] = emb; av[n++] = "mesh"; av[n++] = tw; av[n++] = "--workers"; av[n++] = wn;
+   for (int a = i + 1; a < argc; a++) {   /* vs.main split-file-args: every token but -q, --quiet and -- is the program's */
+     if (!strcmp(argv[a], "-q") || !strcmp(argv[a], "--quiet") || !strcmp(argv[a], "--")) continue;
+@@ -2737,55 +2737,19 @@
+   setenv("PWD", CWD, 1);
+   setenv("VS_FRONT", front, 1);
+   setenv("VS_MESH_PREOPEN", CWD, 1);
+-  posix_spawn_file_actions_t fa;
+-  posix_spawn_file_actions_init(&fa);
+-  posix_spawn_file_actions_adddup2(&fa, pfd[1], 2);
+-  posix_spawn_file_actions_addclose(&fa, pfd[0]);
+-  posix_spawn_file_actions_addclose(&fa, pfd[1]);
+-  int r = posix_spawn(&run_child, emb, &fa, 0, av, environ), st;
+-  posix_spawn_file_actions_destroy(&fa);
+-  close(pfd[1]);
++  int r = posix_spawn(&run_child, emb, 0, 0, av, environ), st;
+   if (r != 0) die(74, emb, strerror(r));
+   struct sigaction sa = {0};
+   sa.sa_handler = run_forward;
+   sigaction(SIGINT, &sa, 0);
+   sigaction(SIGTERM, &sa, 0);
+   sigaction(SIGHUP, &sa, 0);
+-  /* its stderr goes to ours as it comes; the last 1 MiB is kept, for a trap's frames */
+-  enum { KEEP = 1 << 20 };
+-  char *tail = malloc(2 * KEEP + 1);
+-  size_t len = 0;
+-  for (;;) {
+-    if (len == 2 * KEEP) { memmove(tail, tail + KEEP, KEEP); len = KEEP; }
+-    ssize_t k = read(pfd[0], tail + len, 2 * KEEP - len);
+-    if (k < 0 && errno == EINTR) continue;
+-    if (k <= 0) break;
+-    for (ssize_t o = 0, w; o < k; o += w) if ((w = write(2, tail + len + o, (size_t) (k - o))) < 0) { if (errno != EINTR) break; w = 0; }
+-    len += (size_t) k;
+-  }
+-  close(pfd[0]);
+   while (waitpid(run_child, &st, 0) < 0 && errno == EINTR) {}
+   run_child = 0;
+-  int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+-  tail[len] = 0;
+-  if (rc && memmem(tail, len, "wasm backtrace", 14)) {   /* the front reads the trap's frames (vs.main.run launch-run) */
+-    char ef[PATH_MAX + 64], tv[PATH_MAX + 96];
+-    snprintf(ef, sizeof ef, "%s/vs-run-err.%ld", (x = getenv("TMPDIR")) && *x ? x : "/tmp", (long) getpid());
+-    if (put_file(ef, tail)) {
+-      char *fv[34];
+-      int fn = front_argv(fv, front);
+-      snprintf(tv, sizeof tv, "%d %s", rc, ef);
+-      setenv("VSRUN_TRAPPED", tv, 1);
+-      unsetenv("VS_MESH_PREOPEN");
+-      fv[fn++] = "run";
+-      fv[fn++] = abs;
+-      fv[fn] = 0;
+-      pid_t pid;
+-      if (posix_spawn(&pid, AOT, 0, 0, fv, environ) == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+-      unlink(ef);
+-    }
+-  }
+-  return rc;
++  /* THE PROGRAM HAS RUN: whatever its end, this launch is over. MEASURED before (2026-12-25): a trap's stderr was handed to
++   * the front for its frames in the source, and the front, which never read the variable that said so, ran the program
++   * again: every line twice. A kept link has no source map, so there were no frames to print */
++  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+ }
+ #endif
+ static int relaunch(int argc, char **argv) {
+diff -ruN a/src/vs/main/run.vs b/src/vs/main/run.vs
+--- a/src/vs/main/run.vs	2026-12-26 01:13:28.248029503 +0000
++++ b/src/vs/main/run.vs	2026-12-26 01:13:28.252045254 +0000
+@@ -291,19 +291,6 @@
+                          fl))
+         {:dir (kv "dir") :stem (kv "stem") :rec (kv "rec") :lay (kv "lay")}))))
+ 
+-(declare trap-frames)
+-
+-(defn- launch-trapped
+-  "THE LAUNCH's trap: the kept link `h` ran from the launcher (aot/vs.c run_fast) and left a wasm backtrace. `tr` is its
+-   exit code and the file its stderr is kept in: the link's map attached and the frames printed, as mesh-exec does"
+-  [ctx h tr]
+-  (let [i (.indexOf tr " ")
+-        ef (subs tr (inc i))
+-        p (str (:dir h) "/" (:stem h) ".threads")]
+-    (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h))
+-    (trap-frames ctx (str p ".wasm") ef (str p ".names"))
+-    {:exit (parse-long (subs tr 0 i)) :out ""}))
+-
+ (defn- launch-run
+   "THE LAUNCH of `file` (above) -> {:exit :out}, or nil when no kept link stands for its inputs (VS_RUN_LAUNCH=0 asks
+    nothing)"
+@@ -311,11 +298,9 @@
+   (let [abs (fs/abs-file (:pwd ctx) file)]
+     (when (and (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION")) (not= "0" (env ctx "VS_RUN_LAUNCH")))
+       (when-let [h (launch-hit (launch-file ctx abs workers))]
+-        (if-let [tr (env ctx "VSRUN_TRAPPED")]
+-          (launch-trapped ctx h tr)
+         (mesh-exec ctx (str (:dir h) "/" (:stem h) ".threads.wasm") (str (:dir h) "/" (:stem h) ".threads.names")
+                    workers args capture
+-                   (fn [] (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h)))))))))
++                   (fn [] (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h))))))))
+ 
+ (defn program-text
+   "the program `abs` as THE INCREMENTAL RUN harvests and compiles it: as the compose reads it, on THE DEFAULT CORE with
+diff -ruN a/src/vs/main/test.vs b/src/vs/main/test.vs
+--- a/src/vs/main/test.vs	2026-12-26 01:13:28.248079337 +0000
++++ b/src/vs/main/test.vs	2026-12-26 01:13:28.252100361 +0000
+@@ -383,6 +383,7 @@
+   ["cache-gone"      ; a build whose cache files disappear makes them again; a replaced link in use stays (vs-aot.c)
+    "hold"            ; one compile of a program at a time (vs-aot --hold)
+    "launch-held"     ; a launch holds the link it runs (vs.c)
++   "launch-once"     ; a launch starts its program once, whatever its end (vs.c)
+    "cross-pack-c"])  ; a pack keeps every module's C (vs-aot.c)
+ 
+ (defn- engine-c-leg
+diff -ruN a/test/hosts/run-once/driver.vs b/test/hosts/run-once/driver.vs
+--- a/test/hosts/run-once/driver.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/test/hosts/run-once/driver.vs	2026-12-26 01:13:28.252223058 +0000
+@@ -0,0 +1,52 @@
++(ns run-once.driver
++  "A program that ran is not started again, whatever its end.
++   Run: bin/vs run test/hosts/run-once/driver.vs
++
++   p.vs prints one line and writes the same line to a file, then ends as its argument says: normally, by a throw, a trap,
++   out of memory, killed by a signal, or with the exit code 134, a trap's, of its own. Each is launched three times: `first`
++   by a name no launch has seen (the front compiles and runs it), then `kept` twice (the launcher runs the link the first
++   launch left). The lines are counted on both, and a kept launch ends with the code of the first.
++
++   MEASURED before (2026-12-25): a kept launch that trapped ran the whole program twice, its output in two equal halves.
++   It is a program and not a deftest because `vs test` runs a test with no host that starts processes.
++   src/engine/aot/test/launch-once.c is the launcher's side of it alone."
++  (:require [clojure.string :as str]
++            [vs.host :as h]
++            [vs.main.fs :as fs]))
++
++(def pwd (System/getenv "PWD"))
++(def dir (str "build/run-once-" (System/currentTimeMillis)))
++(def text (fs/read-text "test/hosts/run-once/p.vs"))
++
++(defn launch! [d how]
++  (fs/unlink (str d "/starts.txt"))
++  (let [r (h/proc-run [(str pwd "/bin/vs") "run" "p.vs" how] {:in :null :out :capture :err :capture :cwd (str pwd "/" d)})
++        n (fn [t] (count (filter (fn [l] (= l (str "once " how))) (str/split-lines (or t "")))))
++        any (fn [t] (count (filter (fn [l] (str/starts-with? l "once")) (str/split-lines (or t "")))))
++        file (fs/read-text (str d "/starts.txt"))]
++    {:rc (:exit r) :lines [(n (:out r)) (any (:out r)) (n file) (any file)] :err (or (:err r) "")}))
++
++;; what each end must be: its exit code when it is fixed, and whether the engine's own crash words are expected
++(def ends [["end" 0] ["throw" 1] ["exit-134" 134] ["trap" nil] ["deep" nil] ["out-of-memory" nil] ["kill-9" 137] ["kill-15" 143]])
++
++(defn check! [d how want]
++  (let [rs (mapv (fn [_] (launch! d how)) (range 2))
++        rcs (mapv :rc rs)
++        crash (count (filter (fn [l] (str/starts-with? l "vs-mesh: crash:")) (str/split-lines (:err (first rs)))))
++        ok (and (every? (fn [r] (= [1 1 1 1] (:lines r))) rs) (apply = rcs) (if want (= want (first rcs)) (not= 0 (first rcs))) (<= crash 1))]
++    (println (str (if ok "ok   " "FAIL ") how ": exit " (str/join " " rcs) ", lines " (str/join " " (map :lines rs)) ", crash reports " crash))
++    [ok (pos? crash)]))
++
++(when-not (fs/mkdirs dir) (throw (ex-info (str "no directory " dir) {})))
++(let [d dir
++      _ (fs/write-file (str d "/p.vs") text)
++      first-run (launch! d "trap")
++      _ (println (str "first launch, a trap: exit " (:rc first-run) ", lines " (:lines first-run)))
++      rs (mapv (fn [[how want]] (check! d how want)) ends)
++      ;; a table in which nothing trapped proves nothing about a trap
++      trapped (count (filter second rs))
++      bad (+ (count (remove first rs)) (if (= [1 1 1 1] (:lines first-run)) 0 1) (if (pos? trapped) 0 1))]
++  (when (= trapped 0) (println "FAIL no program ended in a trap: p.vs needs one that does"))
++  (if (= "1" (System/getenv "RUN_ONCE_KEEP")) (println "kept:" d) (fs/rm-rf d))
++  (println (str "RESULT: " (if (= bad 0) "PASS" (str "FAIL (" bad ")"))))
++  (System/exit (if (= bad 0) 0 1)))
+diff -ruN a/test/hosts/run-once/p.vs b/test/hosts/run-once/p.vs
+--- a/test/hosts/run-once/p.vs	1970-01-01 00:00:00.000000000 +0000
++++ b/test/hosts/run-once/p.vs	2026-12-26 01:13:28.252243236 +0000
+@@ -0,0 +1,18 @@
++(ns p (:require [vs.host :as h]))
++(def how (or (first *command-line-args*) "end"))
++;; the first line on stdout, and the same in a file: what a program that writes to a database does
++(println "once" how)
++(spit "starts.txt" (str "once " how "\n") :append true)
++(defn deep [n] (if (= n -1) 0 (+ 1 (deep (inc n)))))
++(defn fill [v] (recur (conj v (vec (range 100000)))))
++(defn me [sig] (h/proc-run ["/bin/sh" "-c" (str "kill -" sig " $PPID")] {:in :null}))
++(case how
++  "end" nil
++  "throw" (throw (ex-info "no" {}))
++  "exit-134" (System/exit 134)
++  "trap" (println (count (hash-map (object-array [1 2]) 1)))
++  "deep" (println (deep 0))
++  "out-of-memory" (println (count (fill [])))
++  "kill-9" (me 9)
++  "kill-15" (me 15))
++(println "ends" how)

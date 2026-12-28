@@ -1,0 +1,28 @@
+import collections,re
+d=open('/home/user/k6logs/cs/in.full','rb').read()
+i=0;reqs=[]
+while i<len(d):
+    j=d.index(b'\n',i); h=d[i:j].split(); ln=int(h[2]) if len(h)>2 else 0
+    reqs.append((h[0].decode(),int(h[1]),d[j+1:j+1+ln])); i=j+1+ln
+    if d[i:i+1]==b'\n': i+=1
+rows=[l.rstrip('\n') for l in open('ses.rows',errors='replace')]
+T=collections.defaultdict(lambda:[0,0,0,0,0]); 
+for l in rows:
+    f=l.split(' ')
+    if f[0]=='T': 
+        r=T[int(f[1])]; r[0]+=int(f[3]); r[1]+=int(f[4]); r[2]+=int(f[5]); r[3]=max(r[3],int(f[6])); r[4]+=1
+if __name__=='__main__':
+    print('totals s', [sum(v[k] for v in T.values())/1e6 for k in range(3)], 'forms',sum(v[4] for v in T.values()))
+    D=[l.split(' ') for l in rows if l.startswith('D ')]
+    for x in D[-3:]: print(x)
+    pages=[int(x[4]) for x in D]; print('pages first,last load',pages[0],pages[-3:])
+    # D fields sum
+    print('sum of D field5',sum(int(x[5]) for x in D)/1e6)
+    names={r[1]:r[2].decode(errors='replace')[:90] for r in reqs}
+    tot=sorted(((sum(v[:3])/1e6,v,k) for k,v in T.items()),reverse=True)
+    for t,v,k in tot[:22]: print('%.1f'%t,v,names[k][-60:])
+    # kinds
+    print('--- load wall by file'); dd={int(x[1]):int(x[5])/1e6 for x in D}
+    o=sorted(dd.items(),key=lambda x:-x[1])
+    for k,v in o[:25]: print('%.1f  T %.1f %s'%(v,sum(T[k][:3])/1e6 if k in T else 0,names.get(k,'')[-60:]))
+    ev=sum(v for k,v in dd.items() if k%2==0); print('evals of ns',ev,'loads',sum(v for k,v in dd.items() if k%2))

@@ -1,0 +1,5 @@
+# ses.sh [tag]: usermanager's compile session on pp5's macro image (the front's own requests), its dump kept in ses<tag>
+source /home/user/k6logs/env; W=/tmp/claude-0/s/034846819771/scratchpad/la/p5; C=/home/user/k6logs/cs; I=/home/user/k6img/c5/vs-hosts/dev-image/32cd4035276eca52-norev/byform.wasm; cd $W; export TZ=America/New_York; T=ses$1
+[ -e $T.tmp ] && { echo "$T.tmp is there"; exit 1; }; cp -r $C/w $T.tmp; echo "session: load $(cut -d' ' -f1-3 /proc/loadavg) $(date +%T)"; s=$(date +%s%N)
+VS_TYPES=0 VS_SEAT=0 timeout 600 /home/user/valuescript/src/engine/aot/out/vs-embed-native --exec-load abi --dir $W/$T.tmp::/ $I session lazy macros library session.vs < $C/in.full > $T.rows 2> $T.err; r=$?
+echo "session rc $r $(( ($(date +%s%N)-s)/1000000 )) ms"; cut -d' ' -f1 $T.rows | sort | uniq -c | sort -rn | tr '\n' ' '; echo; [ -s $T.tmp/p.rec ] && mv $T.tmp $T && ls -la $T/p.rec && ls $T | wc -l || tail -3 $T.err | cut -c1-300; echo SES-DONE

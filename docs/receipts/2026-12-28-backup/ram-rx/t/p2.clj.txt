@@ -1,0 +1,2 @@
+(ns selmer.tags)
+(defn aaa [g] (fn [x] (g x)))(defn aab [g] (fn [x] (g x)))(defn aac [g] (fn [x] (g x)))

@@ -1,0 +1,4 @@
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; O=$PWD/src/engine/aot/out; W=$A/im
+SO=/root/.cache/vs/aot/1d4241d392d49d341ce87a70b47ad8662ecf7c58ab3e8da3b85e58e46f4226b4/linux-x86_64.174fde3f/module.so
+$O/vs-load --dir $W::/ --dir $K::/vs1 $SO pairlink valuescript.wasm p.rec > $W/o 2> $W/e; echo rc $?; wc -c $W/o $W/e; ls -la $W | head; J=/root/.cache/vs-hosts/eve-stream/jp-60531deebaf4c5fff1187f90
+$O/vs-load --dir $W::/ --dir $K::/vs1 --dir $J::$J $SO pairlink valuescript.wasm p.rec 2>&1 | tail -3; ls -la $W/p.wasm

@@ -1,0 +1,3 @@
+(ns rt.made)
+(gen-class :name rt.out.Main :prefix "m-")
+(gen-interface :name rt.out.Face :methods [[f [] int]])

@@ -1,0 +1,1 @@
+source /home/user/k6logs/env; cd /dev/shm/g2x/me; for p in /tmp/claude-0/s/034846819771/scratchpad/la/s3/all/em/program_runtime-e6.wasm em/pr.wasm; do echo "== $p" | tail -c 24; timeout 60 python3 -I cst.py $p 2>&1 | grep -v "^ *$" | cut -c1-200 | tail -12; done; echo done

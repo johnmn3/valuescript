@@ -1,0 +1,1 @@
+(ns y.c3 (:require [y.a :refer [f g] :rename {f af}] [y.b :refer :all])) (defn- r [n] (if-let [v (ns-resolve *ns* n)] (str (:ns (meta v)) "/" (:name (meta v))) "-")) (println :require-some-rename (af) (f) (g) (r 'f) (r 'af))

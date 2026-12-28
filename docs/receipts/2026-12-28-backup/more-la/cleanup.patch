@@ -1,0 +1,1855 @@
+diff -ruN a/docs/maintenance.md b/docs/maintenance.md
+--- a/docs/maintenance.md	2026-12-25 22:32:42.229130998 +0000
++++ b/docs/maintenance.md	2026-12-25 22:32:42.233262537 +0000
+@@ -109,7 +109,7 @@
+ 
+ | leg | passes when |
+ | --- | --- |
+-| `suite` | `bin/vs test --rebank` ends `fail=0 walled=0` ([price:suite]). A green run rewrites `.vs-test-receipt.json`; commit it. |
++| `suite` | `bin/vs test --rebank` ends `fail=0 walled=0` and its legs PASS: `up1-smoke`, `eval-parity`, and `engine-c`, the engine's own C tests (`src/engine/aot/test`: a cache cleaned during a build, a replaced link in use, a pack's C) ([price:suite]). A green run rewrites `.vs-test-receipt.json`; commit it. |
+ | `fixed-point` | The shipped builder mints the universe into a copy of the records tree, and every definition compares equal: `FIXED-POINT: … disagree 0 · only-a 0 · only-b 0` ([price:fixed-point]). |
+ | `build-twice` | Each `test/hosts/progs/*.vs`, compiled twice by its own path from two scratch working directories, gives byte-equal modules ([price:build-twice]). |
+ | `soak` | `bin/vs run test/perf/soak.vs` prints `SOAK: … -> PASS` ([price:soak]). |
+diff -ruN a/scripts/vs-wasm-leg b/scripts/vs-wasm-leg
+--- a/scripts/vs-wasm-leg	2026-12-25 22:32:42.229197865 +0000
++++ b/scripts/vs-wasm-leg	2026-12-25 22:32:42.233332842 +0000
+@@ -613,7 +613,7 @@
+                                         DWARF line tables derived from the module's source map
+   vs test [-v] [--jobs N] [--rebank] [--list] [pattern…]
+                                         the .vs suite under test/, one artifact run per file; --jobs N files at
+-                                        a time; no pattern = the suite plus two legs (up1-smoke, eval-parity);
++                                        a time; no pattern = the suite plus its legs (up1-smoke, eval-parity, engine-c);
+                                         --rebank rewrites the receipt from a full green run (vs test --help)
+   vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>
+                                         edit <file> in Veil, the code editor: on this terminal, or in a browser
+@@ -3851,14 +3851,15 @@
+   -j N, --jobs N  run N files at a time (default VS_TEST_JOBS, else 1); the verdict lines print in discovery order and
+                   every file's verdict is the serial run's
+   --list          print the files the suite would run, one a line, and exit 0
+-  --rebank        run the WHOLE suite (no pattern) and, only when it ends fail=0 walled=0 with both legs PASS, rewrite
++  --rebank        run the WHOLE suite (no pattern) and, only when it ends fail=0 walled=0 with every leg PASS, rewrite
+                   the receipt (vs/.vs-test-receipt.json, VS_TEST_RECEIPT overrides) from that run; a red run exits 1
+                   and leaves the receipt as it was
+   a run with no pattern over the tree's own suite (VS_TEST_DIR unset; VS_TEST_LEGS=0 skips, =1 forces over VS_TEST_DIR) ends
+   with two LEGS after the files, named in the summary:
+     up1-smoke     test/up1-conformance/run --smoke, its verdicts checked against the pinned receipt
+     eval-parity   vs/test/eval-parity/run, `vs -e` / `vs eval` against the banked answers (diff = 0)
+-  summary: VS-TEST: files=N pass=P fail=F walled=W [up1-smoke=PASS|FAIL eval-parity=PASS|FAIL]; exit 0 only when
++    engine-c      src/engine/aot/test: the native engine\'s C tests, compiled with $CC (default cc) and run
++  summary: VS-TEST: files=N pass=P fail=F walled=W [up1-smoke=PASS|FAIL eval-parity=PASS|FAIL engine-c=PASS|FAIL]; exit 0 only when
+   F = W = 0, N > 0 and every leg that ran is PASS
+ EOF
+ }
+diff -ruN a/src/engine/aot/test/cache-gone.c b/src/engine/aot/test/cache-gone.c
+--- a/src/engine/aot/test/cache-gone.c	1970-01-01 00:00:00.000000000 +0000
++++ b/src/engine/aot/test/cache-gone.c	2026-12-25 22:32:42.232504079 +0000
+@@ -0,0 +1,248 @@
++/*
++ * aot/test/cache-gone.c: the test of A BUILD WHOSE CACHE IS CLEANED UNDER IT (vs-aot.c hold_obj, compile_native, c_whole)
++ * and of A REPLACED LINK'S NATIVE BUILD (vs-aot --replaced). A user, a system tool or another VS may delete any cache file
++ * at any moment: 2026-12-25, a cleaner removed objects a running build had looked up, and its link failed, "cannot find
++ * <key>.o". Each case deletes at a fixed point of the build, and the module built is loaded and called.
++ *
++ *   cc -Wno-format-truncation -o <aot>/out/cache-gone-test <aot>/test/cache-gone.c -ldl && <aot>/out/cache-gone-test
++ *
++ * Its emitter and its compiler are itself, under the names fake-modc (VS_AOT_MODC) and fake-cc (CC): fake-modc writes
++ * twelve one-function files; fake-cc does what CACHE_GONE says at the build's first compile or at its link, then runs the
++ * host's cc. Each vs-aot verb runs in a child. It prints PASS or FAIL for each check and exits 0 only when all pass.
++ */
++#define main vs_aot_main
++#include "../vs-aot.c"
++#undef main
++#include <dlfcn.h>
++#include <utime.h>
++
++#define FILES 12
++static int FAILS;
++static char T[PATH_MAX];
++
++static void put(const char *path, const char *text) {
++  FILE *f = fopen(path, "w");
++  if (!f || fputs(text, f) < 0 || fclose(f) != 0) { perror(path); exit(2); }
++}
++static void check(int ok, const char *what) { printf("%s %s\n", ok ? "PASS" : "FAIL", what); if (!ok) FAILS++; }
++
++/* fake-modc <module.wasm> <out module.c> …: module.c answers the sum of eleven files' numbers, 1 .. 11 */
++static int fake_modc(int argc, char **argv) {
++  char dir[PATH_MAX], p[PATH_MAX + 40], t[900] = "#include \"module.h\"\n", *sl;
++  if (argc < 3) return 3;
++  snprintf(dir, sizeof dir, "%s", argv[2]);
++  if ((sl = strrchr(dir, '/')) != 0) *sl = 0;
++  for (int i = 1; i < FILES; i++) {
++    char one[120];
++    snprintf(one, sizeof one, "#include \"module.h\"\nint gone_part_%d(void) { return %d; }\n", i, i);
++    snprintf(p, sizeof p, "%s/part%d.c", dir, i);
++    put(p, one);
++    snprintf(t + strlen(t), sizeof t - strlen(t), "int gone_part_%d(void);\n", i);
++  }
++  strcat(t, "__attribute__((visibility(\"default\"))) int gone_sum(void) { return 0");
++  for (int i = 1; i < FILES; i++) snprintf(t + strlen(t), sizeof t - strlen(t), " + gone_part_%d()", i);
++  strcat(t, "; }\n");
++  put(argv[2], t);
++  snprintf(p, sizeof p, "%s/module.h", dir);
++  put(p, "/* the fake module's header */\n");
++  return 0;
++}
++
++/* every other file of a directory (of the object cache: of its host directories) */
++static void half(const char *dir, const char *suffix) {
++  DIR *d = opendir(dir);
++  struct dirent *e;
++  char p[PATH_MAX * 2];
++  int k = 0;
++  size_t s = strlen(suffix);
++  while (d && (e = readdir(d)) != 0) {
++    size_t l = strlen(e->d_name);
++    struct stat st;
++    if (e->d_name[0] == '.') continue;
++    snprintf(p, sizeof p, "%s/%s", dir, e->d_name);
++    if (stat(p, &st) == 0 && S_ISDIR(st.st_mode)) { half(p, suffix); continue; }
++    if (l > s && !strcmp(e->d_name + l - s, suffix) && k++ % 2 == 0) remove(p);
++  }
++  if (d) closedir(d);
++}
++static void rm_all(const char *p) { char c[PATH_MAX * 2]; snprintf(c, sizeof c, "rm -rf '%s'", p); if (system(c)) {} }
++
++/* CACHE_GONE=<when>:<what>, done once (<CACHE_GONE_DIR>/did): when compile | link; what objects | c | key | cache */
++static int fake_cc(int argc, char **argv) {
++  const char *g = getenv("CACHE_GONE"), *dir = getenv("CACHE_GONE_DIR"), *key = getenv("CACHE_GONE_KEY");
++  int linking = 1, version = 0;
++  for (int i = 1; i < argc; i++) { if (!strcmp(argv[i], "-c")) linking = 0; if (!strcmp(argv[i], "--version")) version = 1; }
++  if (g && dir && key && !version && !strncmp(g, linking ? "link:" : "compile:", linking ? 5 : 8)) {
++    char did[PATH_MAX], p[PATH_MAX * 2];
++    int fd;
++    snprintf(did, sizeof did, "%s/did", dir);
++    if ((fd = open(did, O_CREAT | O_EXCL | O_WRONLY, 0644)) >= 0) {
++      const char *what = strchr(g, ':') + 1;
++      close(fd);
++      if (!strcmp(what, "objects")) { snprintf(p, sizeof p, "%s/cache/.objects", dir); half(p, ".o"); }
++      if (!strcmp(what, "c")) { snprintf(p, sizeof p, "%s/cache/%s/c", dir, key); half(p, ".c"); }
++      if (!strcmp(what, "key")) { snprintf(p, sizeof p, "%s/cache/%s", dir, key); rm_all(p); }
++      if (!strcmp(what, "cache")) { snprintf(p, sizeof p, "%s/cache", dir); rm_all(p); }
++    }
++  }
++  argv[0] = "cc";
++  execvp("cc", argv);
++  return 127;
++}
++
++/* one vs-aot verb in a child, its stdout to <out>: its exit status */
++static int verb(const char *out, const char *a1, const char *a2) {
++  fflush(stdout);
++  pid_t p = fork();
++  if (p == 0) {
++    char *argv[] = {"vs-aot", (char *) a1, (char *) a2, 0};
++    if (!freopen(out, "w", stdout)) _exit(2);
++    int rc = vs_aot_main(3, argv);
++    fflush(stdout);
++    _exit(rc);
++  }
++  int st = 0;
++  waitpid(p, &st, 0);
++  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
++}
++static void last_line(const char *file, char *out, size_t n) {
++  FILE *f = fopen(file, "r");
++  char l[PATH_MAX * 2];
++  out[0] = 0;
++  while (f && fgets(l, sizeof l, f)) { l[strcspn(l, "\n")] = 0; if (*l) snprintf(out, n, "%s", l); }
++  if (f) fclose(f);
++}
++/* a module of its own bytes; its key */
++static void module(const char *name, char wasm[PATH_MAX * 2], char key[65]) {
++  char tid[65], mhex[65], line[300], text[PATH_MAX + 80];
++  snprintf(wasm, PATH_MAX * 2, "%s/%s.wasm", T, name);
++  snprintf(text, sizeof text, "cache-gone module %s %s\n", name, T);
++  put(wasm, text);
++  if (!sha_file(wasm, mhex)) exit(2);
++  toolchain_id(tid);
++  snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\n", tid, mhex);
++  sha_str(line, key);
++}
++/* build it (<gone> done on the way), load what was built and call it: 66 */
++static int builds(const char *wasm, const char *key, const char *gone, char so[PATH_MAX * 2]) {
++  char out[PATH_MAX * 2], did[PATH_MAX * 2];
++  snprintf(did, sizeof did, "%s/did", T);
++  remove(did);
++  if (gone) { setenv("CACHE_GONE", gone, 1); setenv("CACHE_GONE_KEY", key, 1); } else unsetenv("CACHE_GONE");
++  snprintf(out, sizeof out, "%s/out", T);
++  int rc = verb(out, "--build", wasm);
++  unsetenv("CACHE_GONE");
++  if (gone && !exists(did)) { printf("  the deletion never ran\n"); return 0; }
++  last_line(out, so, PATH_MAX * 2);
++  void *h = rc == 0 ? dlopen(so, RTLD_NOW | RTLD_LOCAL) : 0;
++  int (*f)(void) = h ? (int (*)(void)) dlsym(h, "gone_sum") : 0;
++  int v = f ? f() : -1;
++  if (h) dlclose(h);
++  if (rc || v != 66) printf("  exit %d, answer %d, object %s\n", rc, v, so);
++  return rc == 0 && v == 66;
++}
++static time_t mtime_of(const char *p) { struct stat st; return stat(p, &st) == 0 ? st.st_mtime : time(0); }
++static void age(const char *p, long s) { struct utimbuf t = {time(0) - s, time(0) - s}; if (utime(p, &t)) perror(p); }
++
++int main(int argc, char **argv) {
++  const char *b = strrchr(argv[0], '/') ? strrchr(argv[0], '/') + 1 : argv[0];
++  char self[PATH_MAX], aot[PATH_MAX], p[PATH_MAX * 2], w[PATH_MAX * 2], so[PATH_MAX * 2], key[65], *sl;
++  if (!strcmp(b, "fake-modc")) return fake_modc(argc, argv);
++  if (!strcmp(b, "fake-cc")) return fake_cc(argc, argv);
++  if (!realpath(argv[0], self)) { perror(argv[0]); return 2; }
++  snprintf(aot, sizeof aot, "%s", self);   /* <aot>/out/cache-gone-test */
++  if ((sl = strrchr(aot, '/')) != 0) *sl = 0;
++  if ((sl = strrchr(aot, '/')) != 0) *sl = 0;
++  snprintf(T, sizeof T, "%s/cache-gone.XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
++  if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
++  snprintf(p, sizeof p, "%s/fake-modc", T);
++  if (symlink(self, p) != 0) { perror(p); return 2; }
++  setenv("VS_AOT_MODC", p, 1);
++  snprintf(p, sizeof p, "%s/fake-cc", T);
++  if (symlink(self, p) != 0) { perror(p); return 2; }
++  setenv("CC", p, 1);
++  if (!getenv("VS_AOT_DIR")) setenv("VS_AOT_DIR", aot, 1);
++  snprintf(p, sizeof p, "%s/cache", T);
++  setenv("VS_AOT_CACHE", p, 1);
++  snprintf(p, sizeof p, "%s/snaps", T);
++  mkdirs(p);
++  setenv("VS_MESH_CWASM_DIR", p, 1);
++  setenv("CACHE_GONE_DIR", T, 1);
++  setenv("VS_AOT_JOBS", "2", 1);
++  unsetenv("VS_AOT_STORE"); unsetenv("VS_AOT_NO_COMPILE"); unsetenv("VS_AOT_KEEP_C"); unsetenv("VS_AOT_MAX_COMPILE");
++
++  /* the parts' text is every module's, but module.h's hash joins an unnamed build's keys alike: a's build fills .objects */
++  module("a", w, key);
++  check(builds(w, key, 0, so), "a module built in a new cache answers");
++  module("b", w, key);
++  check(builds(w, key, "link:objects", so), "half of .objects deleted at the link: the program runs");
++  module("c", w, key);
++  snprintf(p, sizeof p, "%s/cache/.objects", T);
++  half(p, ".o");
++  check(builds(w, key, "compile:objects", so), "half of .objects deleted before a build and half of the rest during its compiles: the program runs");
++  module("d", w, key);
++  rm_all(p);
++  check(builds(w, key, "compile:c", so), "half of the module's C deleted at the first compile: the program runs");
++  module("e", w, key);
++  rm_all(p);
++  check(builds(w, key, "compile:key", so), "the module's directory deleted at the first compile: the program runs");
++  module("f", w, key);
++  check(builds(w, key, "link:cache", so), "the whole cache deleted at the link: the program runs");
++  /* C half deleted before the build, by a cleaner that left BUILD: never a module without those files */
++  module("g", w, key);
++  setenv("VS_AOT_KEEP_C", "1", 1);
++  check(builds(w, key, 0, so), "a build that keeps its C");
++  unsetenv("VS_AOT_KEEP_C");
++  remove(so);
++  snprintf(p, sizeof p, "%s/cache/%s/c", T, key);
++  half(p, ".c");
++  check(builds(w, key, 0, so), "a kept C directory half deleted before the build: the program runs");
++
++  /* --replaced: a link and its build are marked, kept ten minutes, kept when used, removed when neither */
++  char mark[PATH_MAX * 2], snap[PATH_MAX * 2], hex[65], out[PATH_MAX * 2], ln[PATH_MAX * 2], lm[PATH_MAX * 2], tmp[PATH_MAX * 2], w3[PATH_MAX * 2];
++  int fd;
++  snprintf(out, sizeof out, "%s/out", T);
++  snprintf(ln, sizeof ln, "%s/linked-1", T);
++  snprintf(lm, sizeof lm, "%s/linked-1/replaced", T);
++  snprintf(tmp, sizeof tmp, "%s/linked-2.tmp.1", T);   /* another launch's link, being written: every --replaced below names it too */
++  mkdirs(ln); mkdirs(tmp);
++  snprintf(w3, sizeof w3, "%s/p.threads.wasm", tmp);
++  put(w3, "half a link\n");
++  module("linked-1/p.threads", w, key);
++  check(builds(w, key, 0, so) && sha_file(w, hex), "the link to replace is built");
++  snprintf(snap, sizeof snap, "%s/snaps/%s-snap3-0.snap", T, hex);
++  put(snap, "a snapshot\n");
++  snprintf(mark, sizeof mark, "%s/cache/.replaced/%s", T, key);
++#define REPLACED(l) (verb(out, "--replaced", l) == 0)
++  check(REPLACED(ln) && exists(mark) && exists(lm) && exists(w) && exists(so) && exists(snap), "a replaced link and its build are marked, not removed");
++  age(mark, 300); age(lm, 300);
++  check(REPLACED(ln) && exists(w) && exists(so) && exists(lm) && time(0) - mtime_of(lm) >= 300, "five minutes later they are kept, their marks' time unchanged");
++  check(verb(out, "--built", w) == 0 && !exists(mark) && exists(so), "a launch that asks for the build takes its mark away");
++  age(lm, 3600);
++  fd = open(ln, O_RDONLY);
++  flock(fd, LOCK_SH);   /* vs.c run_fast's hold: a launch of the link, running */
++  check(REPLACED(ln) && exists(w), "an hour later, the link's program running: the link is kept");
++  close(fd);
++  check(REPLACED(tmp) && exists(w3), "a link being written is not touched");
++  remove(lm);   /* what a launch does with the mark */
++  check(REPLACED(ln) && exists(w) && exists(mark), "the link used since, and replaced again: marked again");
++  age(mark, 3600);
++  {
++    char kd[PATH_MAX * 2];
++    snprintf(kd, sizeof kd, "%s/cache/%s", T, key);
++    fd = c_use(kd);   /* a build of the key, this process's */
++    check(REPLACED(ln) && exists(so) && exists(snap), "an hour later, a build of its key running: the build is kept");
++    close(fd);
++  }
++  check(REPLACED(ln) && exists(w) && !exists(so) && !exists(snap) && !exists(mark), "an hour later, unused: the build is removed with its snapshot");
++  age(lm, 3600);
++  check(REPLACED(ln) && !exists(ln), "an hour later, unused: the link is removed");
++  age(tmp, 2 * 86400);
++  check(REPLACED(tmp) && !exists(tmp), "a link a dead launch left half written goes after a day");
++  mkdirs(ln);
++  module("linked-1/p.threads", w, key);
++  check(builds(w, key, 0, so), "asked for again, it is built again");
++  rm_all(T);
++  printf("%s\n", FAILS ? "cache-gone: FAIL" : "cache-gone: all pass");
++  return FAILS ? 1 : 0;
++}
+diff -ruN a/src/engine/aot/test/cross-pack-c.c b/src/engine/aot/test/cross-pack-c.c
+--- a/src/engine/aot/test/cross-pack-c.c	2026-12-25 22:32:42.228500484 +0000
++++ b/src/engine/aot/test/cross-pack-c.c	2026-12-25 22:32:42.232533469 +0000
+@@ -4,10 +4,11 @@
+  * under <key>/c; a module whose object the pack's --build took ready-made (the cache's own object, an older pack, the
+  * store or an in-place prebuilt) had no C there, and the cross-pack died: "cross-pack: no cached C for the pack's
+  * module <key>" (the darwin-aarch64 pack of main 3298335813, 2026-12-13: 15 of 36 modules). With VS_AOT_KEEP_C=1 a
+- * --build that reuses an object still emits the module's C under its key; without it nothing is emitted (a run, a
+- * --build of vs-install or the gate, pays nothing).
++ * --build that reuses an object still emits the module's C under its key; without it nothing is emitted, and the C a new
++ * module's build emitted goes when its object is published (vs-aot.c THE C IS SCRATCH): a run keeps no C.
+  *
+  *   cc -Wno-format-truncation -o <aot>/out/cross-pack-c-test <aot>/test/cross-pack-c.c && <aot>/out/cross-pack-c-test
++ *   (`vs test`'s engine-c leg builds it in its scratch directory and says where <aot> is: VS_AOT_DIR)
+  *
+  * Its emitter is itself under the name fake-modc (VS_AOT_MODC, the native module compiler's override): it writes a
+  * one-function module.c and its module.h, so no JVM and no Endive run. Its cc is the host's. Each vs-aot verb runs in a
+@@ -106,6 +107,7 @@
+   snprintf(aot, sizeof aot, "%s", self);   /* <aot>/out/cross-pack-c-test */
+   if ((sl = strrchr(aot, '/')) != 0) *sl = 0;
+   if ((sl = strrchr(aot, '/')) != 0) *sl = 0;
++  if ((sl = getenv("VS_AOT_DIR")) != 0 && *sl) snprintf(aot, sizeof aot, "%s", sl);
+   snprintf(T, sizeof T, "%s/cross-pack-c.XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
+   if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
+   snprintf(p, sizeof p, "%s/fake-modc", T);
+@@ -132,12 +134,23 @@
+   snprintf(p, sizeof p, "%s/b.wasm", T); key_of(p, kb);
+   snprintf(p, sizeof p, "%s/c.wasm", T); key_of(p, kc);
+ 
+-  /* a: built from nothing, the way a pack's first build of a module goes: its C is emitted, its object compiled */
++  /* n: built from nothing with no VS_AOT_KEEP_C, a run's build: its C goes once its object is published */
++  char kn[65];
++  snprintf(p, sizeof p, "%s/n.wasm", T); put(p, "cross-pack-c module n\n"); key_of(p, kn);
++  snprintf(q, sizeof q, "%s/n.out", T);
++  check(verb(q, "--build", p, 0) == 0, "a run's --build of a new module exits 0");
++  last_line(q, so, sizeof so);
++  check(exists(so) && !has_c(kn), "without VS_AOT_KEEP_C a new module's C goes when its object is published");
++
++  /* a: built from nothing, the way a pack's first build of a module goes (build-and-pack.sh sets VS_AOT_KEEP_C=1): its C is
++     emitted and kept, its object compiled */
++  setenv("VS_AOT_KEEP_C", "1", 1);
+   snprintf(p, sizeof p, "%s/a.wasm", T);
+   snprintf(q, sizeof q, "%s/a.out", T);
+   check(verb(q, "--build", p, 0) == 0, "--build of a new module exits 0");
+   last_line(q, so, sizeof so);
+-  check(exists(so) && has_c(ka), "a new module's build keeps its C under its key");
++  check(exists(so) && has_c(ka), "the pack's build of a new module keeps its C under its key");
++  unsetenv("VS_AOT_KEEP_C");
+ 
+   /* c: an object an older pack left, built with no VS_AOT_KEEP_C — the run's and vs-install's --build: no emit */
+   older_pack_object(kc, so);
+diff -ruN a/src/engine/aot/test/hold.c b/src/engine/aot/test/hold.c
+--- a/src/engine/aot/test/hold.c	1970-01-01 00:00:00.000000000 +0000
++++ b/src/engine/aot/test/hold.c	2026-12-25 22:32:42.232440329 +0000
+@@ -0,0 +1,102 @@
++/*
++ * aot/test/hold.c: the test of ONE COMPILE OF A PROGRAM AT A TIME (vs-aot --hold): one holds, the next waits and says so once
++ * after two seconds, the lock goes with the process that held it however it died, and where no lock can be had the answer is
++ * `none` at once.
++ *
++ *   cc -Wno-format-truncation -o <aot>/out/hold-test <aot>/test/hold.c -ldl && <aot>/out/hold-test
++ *
++ * Each holder is this program again, a child that runs the verb with its stdin and stdout on pipes, as the front starts it.
++ * It prints PASS or FAIL for each check and exits 0 only when all pass.
++ */
++#define main vs_aot_main
++#include "../vs-aot.c"
++#undef main
++#include <sys/resource.h>
++#include <sys/wait.h>
++
++static int FAILS;
++static char T[PATH_MAX], F[PATH_MAX + 16];
++static void check(int ok, const char *what) { printf("%s %s\n", ok ? "PASS" : "FAIL", what); if (!ok) FAILS++; }
++typedef struct { pid_t p; int in, out; char err[PATH_MAX + 32]; } holder;
++static holder start(const char *file, const char *name, int full) {
++  holder h;
++  int i[2], o[2];
++  snprintf(h.err, sizeof h.err, "%s/%s.err", T, name);
++  if (pipe(i) || pipe(o)) { perror("pipe"); exit(2); }
++  fcntl(i[1], F_SETFD, FD_CLOEXEC); fcntl(o[0], F_SETFD, FD_CLOEXEC);
++  fflush(stdout);
++  if ((h.p = fork()) == 0) {
++    dup2(i[0], 0); dup2(o[1], 1);
++    for (int k = 3; k < 64; k++) close(k);
++    if (!freopen(h.err, "w", stderr)) _exit(2);
++    if (full) { struct rlimit r = {0, 0}; setrlimit(RLIMIT_NOFILE, &r); }   /* no file can be opened, as with none left */
++    char *a[] = {"vs-aot", "--hold", (char *) file, 0};
++    _exit(vs_aot_main(3, a));
++  }
++  close(i[0]); close(o[1]);
++  h.in = i[1]; h.out = o[0];
++  return h;
++}
++/* its word, waited for up to ms; "" when none came, "-" when it ended without one */
++static const char *word(holder *h, int ms) {
++  static char b[32];
++  struct pollfd p = {h->out, POLLIN, 0};
++  if (poll(&p, 1, ms) <= 0) return "";
++  ssize_t n = read(h->out, b, sizeof b - 1);
++  if (n <= 0) return "-";
++  b[n] = 0;
++  b[strcspn(b, "\n")] = 0;
++  return b;
++}
++static void end(holder *h) { int st; if (h->in >= 0) close(h->in); h->in = -1; waitpid(h->p, &st, 0); close(h->out); }
++static int says(const holder *h) {   /* how many times it said that it waits */
++  char t[4096] = "";
++  FILE *f = fopen(h->err, "r");
++  int n = 0;
++  if (f) { t[fread(t, 1, sizeof t - 1, f)] = 0; fclose(f); }
++  for (char *p = t; (p = strstr(p, HOLD_SAYS)) != 0; p++) n++;
++  return n;
++}
++int main(void) {
++  char no[PATH_MAX + 32];
++  int st;
++  signal(SIGPIPE, SIG_IGN);
++  snprintf(T, sizeof T, "%s/hold.XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
++  if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
++  snprintf(F, sizeof F, "%s/lock", T);
++  holder a = start(F, "a", 0);
++  check(!strcmp(word(&a, 5000), "held"), "the first launch holds");
++  holder b = start(F, "b", 0);
++  check(!strcmp(word(&b, 1000), "") && says(&b) == 0, "the second waits, and says nothing in the first second");
++  check(!strcmp(word(&b, 3000), "") && says(&b) == 1, "after two seconds it has said what it waits for, once");
++  end(&a);
++  check(!strcmp(word(&b, 1000), "waited") && says(&b) == 1, "the first ends: the second holds, and knows that it waited");
++  holder c = start(F, "c", 0), d = start(F, "d", 0);
++  check(!strcmp(word(&c, 300), "") && !strcmp(word(&d, 300), ""), "a third and a fourth wait");
++  close(c.in); c.in = -1;
++  check(!strcmp(word(&c, 1000), "-") , "a waiting launch whose front died goes away");
++  end(&c);
++  kill(b.p, SIGKILL);
++  check(!strcmp(word(&d, 1000), "waited"), "a holder killed outright does not block the next");
++  end(&b);
++  unlink(F);
++  holder e = start(F, "e", 0);
++  check(!strcmp(word(&e, 1000), "held"), "the lock file removed under a holder: the path's new file is the lock");
++  end(&d); end(&e);
++  holder g = start(F, "g", 0);
++  check(!strcmp(word(&g, 1000), "held"), "a lock file left behind holds nothing");
++  end(&g);
++  snprintf(no, sizeof no, "%s/none/lock", T);
++  holder n = start(no, "n", 0);
++  check(!strcmp(word(&n, 1000), "none"), "a file that cannot be made: none, at once");
++  waitpid(n.p, &st, 0);
++  holder m = start(F, "m", 1);
++  check(!strcmp(word(&m, 1000), "none"), "no file can be opened: none, at once");
++  waitpid(m.p, &st, 0);
++  DIR *dir = opendir(T);
++  for (struct dirent *x; dir && (x = readdir(dir)) != 0;) if (x->d_name[0] != '.') { snprintf(no, sizeof no, "%s/%s", T, x->d_name); unlink(no); }
++  if (dir) closedir(dir);
++  rmdir(T);
++  printf("%s\n", FAILS ? "hold: FAIL" : "hold: all pass");
++  return FAILS ? 1 : 0;
++}
+diff -ruN a/src/engine/aot/test/launch-held.c b/src/engine/aot/test/launch-held.c
+--- a/src/engine/aot/test/launch-held.c	1970-01-01 00:00:00.000000000 +0000
++++ b/src/engine/aot/test/launch-held.c	2026-12-25 22:32:42.232479462 +0000
+@@ -0,0 +1,64 @@
++/*
++ * aot/test/launch-held.c: the test of A LINK IN USE STAYS (vs.c run_record): a launch that finds its program's kept link
++ * holds the link's directory from before the check until the program ends, takes away the mark a newer link left on it, and
++ * holds nothing when the record does not stand. vs-aot --replaced's side of it is cache-gone.c's.
++ *
++ *   cc -Wno-format-truncation -o <aot>/out/launch-held-test <aot>/test/launch-held.c -ldl -lpthread -lm -lsqlite3 && <aot>/out/launch-held-test
++ *
++ * It calls run_record itself on a record it writes: no module runs. It prints PASS or FAIL for each check and exits 0 only
++ * when all pass.
++ */
++#define main vs_main
++#include "../vs.c"
++#undef main
++
++static int FAILS;
++static char T[PATH_MAX];
++static void check(int ok, const char *what) { printf("%s %s\n", ok ? "PASS" : "FAIL", what); if (!ok) FAILS++; }
++static void put(const char *p, const char *t) { FILE *f = fopen(p, "w"); if (!f || fputs(t, f) < 0 || fclose(f)) { perror(p); exit(2); } }
++/* what vs-aot --replaced asks before it removes: does it alone hold the directory? */
++static int alone(const char *dir) {
++  int fd = open(dir, O_RDONLY), ok = fd >= 0 && flock(fd, LOCK_EX | LOCK_NB) == 0;
++  if (fd >= 0) close(fd);
++  return ok;
++}
++static void record(const char *rec, const char *dir, const char *tw) {
++  char sig[128], t[PATH_MAX * 3];
++  run_stat_sig(tw, sig, sizeof sig);
++  snprintf(t, sizeof t, "vs-run-launch 2\ndir %s\nstem p\nrec r\nlay l\nf %s %s\n", dir, sig, tw);
++  put(rec, t);
++}
++int main(void) {
++  char dir[PATH_MAX + 32], tw[PATH_MAX + 64], mark[PATH_MAX + 64], rec[PATH_MAX + 32], got[PATH_MAX * 2];
++  int held = -1, st;
++  snprintf(T, sizeof T, "%s/launch-held.XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
++  if (!mkdtemp(T)) { perror("mkdtemp"); return 2; }
++  snprintf(dir, sizeof dir, "%s/linked-1", T);
++  snprintf(tw, sizeof tw, "%s/p.threads.wasm", dir);
++  snprintf(mark, sizeof mark, "%s/replaced", dir);
++  snprintf(rec, sizeof rec, "%s/record", T);
++  if (mkdir(dir, 0777)) { perror(dir); return 2; }
++  put(tw, "a link\n");
++  record(rec, dir, tw);
++  put(mark, "");
++  check(run_record(rec, got, sizeof got, &held) && !strcmp(got, tw), "a record that stands answers its link");
++  check(held >= 0 && !alone(dir), "the link's directory is held");
++  check(!exists(mark), "the mark a newer link left is taken away");
++  fflush(stdout);
++  pid_t p;   /* the program, as run_fast starts it: this process's hold goes, the program's stays */
++  char *av[] = {"sleep", "1", 0};
++  if (posix_spawnp(&p, "sleep", 0, 0, av, environ)) { perror("sleep"); return 2; }
++  close(held);
++  check(!alone(dir), "held while the program runs, also when the launcher is gone");
++  waitpid(p, &st, 0);
++  check(alone(dir), "free when the program ends");
++  put(mark, "");
++  put(tw, "another link, of another size\n");
++  held = -1;
++  check(!run_record(rec, got, sizeof got, &held) && held < 0 && alone(dir) && exists(mark), "a record that does not stand holds nothing and leaves the mark");
++  unlink(tw); unlink(mark); rmdir(dir); held = -1;
++  check(!run_record(rec, got, sizeof got, &held) && held < 0, "a link that is gone is not answered");
++  unlink(rec); rmdir(T);
++  printf("%s\n", FAILS ? "launch-held: FAIL" : "launch-held: all pass");
++  return FAILS ? 1 : 0;
++}
+diff -ruN a/src/engine/aot/vs-aot.c b/src/engine/aot/vs-aot.c
+--- a/src/engine/aot/vs-aot.c	2026-12-25 22:32:42.228302360 +0000
++++ b/src/engine/aot/vs-aot.c	2026-12-25 22:32:42.232559519 +0000
+@@ -527,6 +527,34 @@
+  * exists — another build published it while this one waited. A launch that finds the lock waits for it (200 ms polls)
+  * and takes over a lock whose builder is gone (the pid recorded in it no longer runs). Before 2026-11-24 a second launch
+  * exited 75 here (reported by vs.main's A/B, which raced two runs of one module). */
++static int keep_c_asked(void);   /* VS_AOT_KEEP_C, defined with keep_c below */
++/* THE C DIRECTORY, WHOLE: the files of a module's C, counted when it is emitted (BUILD's `files` line) and again before a
++ * build trusts it. A cache is cleaned by its user and by system tools too: a C directory that lost files compiled to a
++ * module without them, and one that lost a file mid-build failed the build. No `files` line: an older emit, taken as it is. */
++static int c_files(const char *cdir) {
++  DIR *d = opendir(cdir);
++  struct dirent *e;
++  int n = 0;
++  if (!d) return -1;
++  while ((e = readdir(d)) != 0) {
++    size_t l = strlen(e->d_name);
++    if (e->d_name[0] == '.' || !strcmp(e->d_name, "BUILD") || !strcmp(e->d_name, "build.log")) continue;
++    if (l > 4 && !strcmp(e->d_name + l - 4, ".lnk")) continue;
++    n++;
++  }
++  closedir(d);
++  return n;
++}
++static int c_whole(const char *cdir) {
++  char p[4600], line[300];
++  int want = -1;
++  FILE *f;
++  snprintf(p, sizeof p, "%s/BUILD", cdir);
++  if (!(f = fopen(p, "r"))) return 0;
++  while (fgets(line, sizeof line, f)) if (sscanf(line, "files %d", &want) == 1) break;
++  fclose(f);
++  return want < 0 || c_files(cdir) == want;
++}
+ static int take_lock(const char *lock, const char *done) {
+   for (;;) {
+     char pidf[4400];
+@@ -804,10 +832,11 @@
+     if (f) {
+       char nhex[65] = "-";
+       if (names) sha_kept(names, nhex);
+-      fprintf(f, "toolchain %s\nmodule %s\nnames %s\nsplit %s\nbuilt in %.0f ms\n", tid, wasmhex, nhex, SPLIT, now_ms() - t0);
++      fprintf(f, "toolchain %s\nmodule %s\nnames %s\nsplit %s\nbuilt in %.0f ms\nfiles %d\n", tid, wasmhex, nhex, SPLIT, now_ms() - t0,
++              c_files(cdir));
+       fclose(f);
+     }
+-    c_text_store(cache, cdir);
++    if (keep_c_asked()) c_text_store(cache, cdir);   /* the C is kept only when asked for: THE C IS SCRATCH, native_object */
+     mkdirs(keydir);
+     {
+       char final[4400];
+@@ -1309,6 +1338,7 @@
+  * shares cores() compiles at once; a new compile beside running ones also waits for job_mb() of available memory.
+  * VS_AOT_JOBS set: the caller's own count, no slots. */
+ #ifndef _WIN32
++#include <poll.h>
+ #include <sys/file.h>
+ static int slot_take(int block) {
+   static char dir[4200];
+@@ -1397,19 +1427,66 @@
+  * all include the module's own module.h, so its hash joins the key (`shared`): MEASURED before (2026-11-28, CP33e's
+  * session image valuescript-dev.wasm, 211 MB of C in 11 files, ~6 min of cc on this 4-core box) the unnamed build
+  * compiled into its scratch directory alone, so a build stopped part way kept nothing and every later one began again. */
+-static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
++/* THE OBJECTS A BUILD LINKS ARE ITS OWN. A cache file may be deleted at any moment, by its user, a system tool or another
++ * VS: MEASURED 2026-12-25 4:28 PM ET, objects removed from .objects while builds that had looked them up went on, and their
++ * links failed, "cannot find <key>.o". So a build holds each object under a name of its own, a hard link in its scratch
++ * directory: deleting the cache's name takes nothing from it. Where no link can be made (another file system, one that has
++ * none) it reads the cache's file, and one gone by the link is compiled again (below). -> the path held, or 0: gone */
++static char *hold_obj(const char *o, const char *tmpdir, int i) {
++  char p[4700];
++  snprintf(p, sizeof p, "%s/held%d.o", tmpdir, i);
++  remove(p);
++  if (link(o, p) == 0) return xstrdup(p);
++  return exists(o) ? xstrdup(o) : 0;
++}
++/* the object built in the scratch directory, published in the object cache (its directory made again when it was removed).
++ * The cache is a copy for later builds: this build links its own file, so a publish that fails costs it nothing */
++static void publish_obj(const char *o, const char *fin, const char *objcache) {
++  char t[4700];
++  if (link(o, fin) == 0 || exists(fin)) return;
++  mkdirs(objcache);
++  if (link(o, fin) == 0 || exists(fin)) return;
++  snprintf(t, sizeof t, "%s.tmp.%ld", fin, (long) getpid());
++  if (!copy_file(o, t) || rename(t, fin) != 0) remove(t);
++}
++#ifndef _WIN32
++/* the scratch directories of builds that are gone, <hostdir>/build.<pid>: its process no longer runs and it is a day old
++ * (a failed build's log stays that long). They hold objects by links, so a killed build's must not stay for good */
++static void build_leftovers(const char *hostdir) {
++  DIR *d = opendir(hostdir);
++  struct dirent *e;
++  struct stat st;
++  if (!d) return;
++  while ((e = readdir(d)) != 0) {
++    char p[4700];
++    if (strncmp(e->d_name, "build.", 6)) continue;
++    long pid = strtol(e->d_name + 6, 0, 10);
++    snprintf(p, sizeof p, "%s/%s", hostdir, e->d_name);
++    if (pid > 1 && kill((pid_t) pid, 0) != 0 && errno == ESRCH && stat(p, &st) == 0 && st.st_mtime + 86400 < time(0)) rm_rf(p);
++  }
++  closedir(d);
++}
++#endif
++/* -> 1 built; 0 when the module's C or the build's scratch directory was deleted under it: native_object emits and builds
++ * again. A compile or link that failed with all its inputs there is the module's failure, said, exit 73 */
++static int compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
+   char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
+   char **srcs, **objs, **fin;
+-  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0;
++  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0, remade = 0;
+   double t0 = now_ms(), t1;
+   pid_t *pid;
+   char *retried; /* 1: killed, to compile again alone; 2: compiled again */
+   double *tstart, lastdone;
+   int *slot;
++  if (!c_whole(cdir)) return 0;
+   srcs = list_c(cdir, &n);
+   if (n == 0) die(73, "compile: no C files in", cdir);
+   mkdirs(hostdir);
++#ifndef _WIN32
++  build_leftovers(hostdir);
++#endif
+   snprintf(tmpdir, sizeof tmpdir, "%s/build.%ld", hostdir, (long) getpid());
++  snprintf(tmpobj, sizeof tmpobj, "%s/module.tmp%ld.so", hostdir, (long) getpid());
+   rm_rf(tmpdir);
+   mkdirs(tmpdir);
+   snprintf(log, sizeof log, "%s/cc.log", tmpdir);
+@@ -1425,31 +1502,30 @@
+   if (objcache) {
+     char h[4500];
+     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+-    if (!sha_file(h, hhex)) die(73, "compile: the ABI header", h);
++    if (!sha_file(h, hhex)) { if (!c_whole(cdir)) goto gone; die(73, "compile: the ABI header", h); }
+     if (shared) { /* an unnamed build: its files' module.h joins the key */
+       char mh[4500], mhex[65], both[200];
+       snprintf(mh, sizeof mh, "%s/module.h", cdir);
+-      if (!sha_file(mh, mhex)) die(73, "compile: the module header", mh);
++      if (!sha_file(mh, mhex)) { if (!c_whole(cdir)) goto gone; die(73, "compile: the module header", mh); }
+       snprintf(both, sizeof both, "vsmod.h:%s\nmodule.h:%s\n", hhex, mhex);
+       sha_str(both, hhex);
+     }
+     recipe_hash(rhex);
+     mkdirs(objcache);
+   }
+-  snprintf(tmpobj, sizeof tmpobj, "%s/module.tmp%ld.so", hostdir, (long) getpid());
+   jobs = jobs_default();
+   if (jobs > n) jobs = n;
+   int ndone = 0;
+-  if (objcache) { /* the cached objects: a hit is linked from the cache; a miss compiles to <key>.o.tmp.<pid> */
++  if (objcache) { /* the cached objects: a hit is held (hold_obj); a miss compiles in the scratch directory */
+     for (int i = 0; i < n; i++) {
+       char src[4600], key[65];
+       size_t m = strlen(objcache) + 90;
+       snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+-      if (!obj_key(src, hhex, rhex, key)) die(73, "compile: read", src);
++      if (!obj_key(src, hhex, rhex, key)) { if (!c_whole(cdir)) goto gone; die(73, "compile: read", src); }
+       fin[i] = malloc(m);
+       if (!fin[i]) die(71, "memory", "out of memory");
+       snprintf(fin[i], m, "%s/%s.o", objcache, key);
+-      if (exists(fin[i])) { objs[i] = xstrdup(fin[i]); hits++; }
++      if (exists(fin[i]) && (objs[i] = hold_obj(fin[i], tmpdir, i)) != 0) hits++;
+     }
+   }
+   /* THE PACK'S OBJECTS (John 2026-12-07 7:53 AM ET: "It needs to stop putting entire system compiles on to end users like
+@@ -1471,7 +1547,7 @@
+         snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+         if (!obj_key(src, hhex, prhex, key)) continue;
+         snprintf(po, sizeof po, "%s/%s.o", pdir, key);
+-        if (exists(po)) { objs[i] = xstrdup(po); hits++; packed++; }
++        if (exists(po) && (objs[i] = hold_obj(po, tmpdir, i)) != 0) { hits++; packed++; }
+       }
+   }
+   note("vs-aot: %s: %d C files for " HOST ": %d from the object cache (%d from the pack), %d to compile, %d at a time\n",
+@@ -1490,6 +1566,7 @@
+   }
+   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
+    * first so the longest compile is not the last to begin */
++compile:
+ #ifndef _WIN32
+   grp_watch(pid, n);
+ #endif
+@@ -1514,8 +1591,7 @@
+     }
+     while (bad < 0 && again == 0 && next < n && running < jobs) {
+       char src[4600], inc[4500];
+-      size_t len = strlen(srcs[next]) - 2;
+-      size_t m = (fin[next] ? strlen(fin[next]) : strlen(tmpdir) + len) + 32;
++      size_t m = strlen(tmpdir) + 32;
+       if (objs[next]) { next++; continue; } /* from the object cache */
+ #ifndef _WIN32
+       { /* a box slot, and beside running compiles the memory for one more; none running: wait for a slot */
+@@ -1527,8 +1603,7 @@
+ #endif
+       objs[next] = malloc(m);
+       if (!objs[next]) die(71, "memory", "out of memory");
+-      if (fin[next]) snprintf(objs[next], m, "%s.tmp.%ld", fin[next], (long) getpid());
+-      else snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
++      snprintf(objs[next], m, "%s/new%d.o", tmpdir, next);
+       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
+       snprintf(inc, sizeof inc, "-I%s", cdir);
+       char *argv[] = {(char *) cc_name(), COMP_FLAGS_AT(file_opt(src)), inc, src, "-o", objs[next], 0};
+@@ -1579,17 +1654,15 @@
+         if (!killed && !(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { killed = log_kills(log) > kills; kills += killed; } /* each kill line credits one failure */
+         if (killed && !retried[k] && bad < 0) { retried[k] = 1; again++; jobs = jobs > 2 ? jobs / 2 : 1; }
+         else if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
+-        else if (fin[k]) { /* publish into the object cache, then link from it */
+-          if (rename(objs[k], fin[k]) != 0 && !exists(fin[k]) && bad < 0) bad = k;
+-          free(objs[k]);
+-          objs[k] = xstrdup(fin[k]);
+-        }
++        else if (fin[k]) publish_obj(objs[k], fin[k], objcache);
+         break;
+       }
+   }
+ #ifndef _WIN32
+   grp_watch(0, 0);
+ #endif
++  if (bad < 0) goto check;
++relink:
+   t1 = now_ms();
+   if (bad < 0) {
+     char **argv = calloc((size_t) n + 8, sizeof *argv);
+@@ -1634,14 +1707,18 @@
+     if (!run(argv, log, 0)) bad = n;
+     free(argv);
+   }
++  if (bad == n && remade < 3) { /* the link failed: an object read in the cache's own file may have gone during it */
++    for (int i = 0; i < n; i++) if (!exists(objs[i])) { bad = -1; goto check; }
++  }
+   if (bad >= 0) {
++    if (!c_whole(cdir) || !exists(tmpdir)) goto gone;
+     fprintf(stderr, "vs-aot: %s failed (%s); log %s\n", bad < n ? "compile" : "link", bad < n ? srcs[bad] : tmpobj, log);
+-    for (int i = 0; i < n; i++) if (fin[i] && objs[i] && strcmp(objs[i], fin[i])) remove(objs[i]); /* a .tmp left */
++    for (int i = 0; i < n; i++) if (objs[i] && !strncmp(objs[i], tmpdir, strlen(tmpdir))) remove(objs[i]); /* the log stays */
+     remove(tmpobj);
+     exit(73);
+   }
+   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
+-  for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
++  for (int i = 0; i < n; i++) { if (objs[i] && !strncmp(objs[i], tmpdir, strlen(tmpdir))) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
+   remove(log);
+ #ifdef _WIN32
+   { char rsp[4700]; snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir); remove(rsp); }
+@@ -1649,6 +1726,24 @@
+   rmdir(tmpdir);
+   free(srcs); free(objs); free(fin); free(pid); free(retried); free(tstart);
+   note("vs-aot: %s: compiled in %.0f ms, linked in %.0f ms\n", CUR_MODULE, t1 - t0, now_ms() - t1);
++  return 1;
++check: { /* every object in hand before the link: one gone is compiled again, then the link */
++    int lost = 0;
++    if (!exists(tmpdir)) goto gone;
++    for (int i = 0; i < n; i++) if (!objs[i] || !exists(objs[i])) { free(objs[i]); objs[i] = 0; retried[i] = 0; lost++; }
++    if (!lost) goto relink;
++    if (++remade > 3) die(73, "compile: objects are deleted as fast as they are made, in", objcache ? objcache : tmpdir);
++    note("vs-aot: %s: %d of %d objects were deleted during this build; compiling them again\n", CUR_MODULE, lost, n);
++    hits = n - lost;
++    ndone = 0;
++    next = 0;
++    goto compile;
++  }
++gone:
++  note("vs-aot: %s: its C or its scratch directory was deleted during this build; building it again\n", CUR_MODULE);
++  remove(tmpobj);
++  rm_rf(tmpdir);
++  return 0;   /* the arrays go with the process: at most three times a build */
+ }
+ 
+ /* ---- the native object of a module: tiers 3 and 2 as needed; its path in `obj`. With `build` 0 nothing is built:
+@@ -1796,6 +1891,241 @@
+        CUR_MODULE, mhex, key);
+   emit_c(wasm, named ? names : 0, cache, keydir, tid);
+ }
++/* THE C IS SCRATCH. A module's universal C under <cache>/<key>/c is read by its own compile and, when asked for, by the
++ * tools that carry a module elsewhere: --pack-objects, --cross-pack, --objects, vs-install. A launch reads it never
++ * again, yet it stayed: MEASURED 2026-12-25, this box: 5.1 GB of C under .c-text and <key>/c beside the objects it had
++ * become. So a --build removes it once module.so is published, unless VS_AOT_KEEP_C=1 (those tools set it). A compiler
++ * change then emits the C again, as a new module does.
++ * Two builds of one key may compile from one C directory: each holds <key>/.c-use shared while it reads, and the C goes
++ * only when its remover can hold it alone — the last to finish removes it. The lock is the kernel's: a killed build
++ * holds nothing. No flock on Windows: there the C stays, as before. */
++#ifndef _WIN32
++/* is a build of this key running? One of this vs-aot holds .c-use; an older one, which knows no .c-use, has its scratch
++ * directory <key>/<host>/build.<pid> */
++static int building(const char *keydir) {
++  DIR *d = opendir(keydir), *h;
++  struct dirent *e, *b;
++  int yes = 0;
++  if (!d) return 0;
++  while (!yes && (e = readdir(d)) != 0) {
++    char p[4600];
++    if (e->d_name[0] == '.' || !strcmp(e->d_name, "c")) continue;
++    snprintf(p, sizeof p, "%s/%s", keydir, e->d_name);
++    if (!(h = opendir(p))) continue;
++    while (!yes && (b = readdir(h)) != 0) {
++      if (strncmp(b->d_name, "build.", 6)) continue;
++      long pid = strtol(b->d_name + 6, 0, 10);
++      if (pid > 1 && pid != (long) getpid() && (kill((pid_t) pid, 0) == 0 || errno != ESRCH)) yes = 1;
++    }
++    closedir(h);
++  }
++  closedir(d);
++  return yes;
++}
++static int c_use(const char *keydir) {
++  char p[4300];
++  mkdirs(keydir);
++  snprintf(p, sizeof p, "%s/.c-use", keydir);
++  int fd = open(p, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
++  if (fd >= 0) while (flock(fd, LOCK_SH) != 0 && errno == EINTR) { }
++  return fd;
++}
++static void c_done(int fd, const char *keydir, int built) {
++  char c[4300];
++  if (fd < 0) return;
++  snprintf(c, sizeof c, "%s/c", keydir);
++  if (built && !keep_c_asked() && flock(fd, LOCK_EX | LOCK_NB) == 0 && !building(keydir)) rm_rf(c);
++  close(fd);
++}
++/* A REPLACED LINK (`vs-aot --replaced <linked-… directory>…`, the front's when a program's new link takes an old one's
++ * place). Another launch may have checked the old link a moment ago, and its module may be another program's too, so nothing
++ * is removed at once: the link's directory is marked (<dir>/replaced), its native build's key also (<cache>/.replaced/<key>),
++ * and a later --replaced removes what was marked REPLACED_S before and not used in between; the build's boot snapshots go
++ * with it. A use takes the mark away: a launch of the link (vs.c run_fast, vs.main.run), native_object's answer with the
++ * build's object. The time is the mark's own, written here; no file's access time is read (relatime and noatime mounts do not
++ * keep it). A launch holds its link's directory shared while its program runs, and a build holds <key>/.c-use, so what is in
++ * use is never removed however old its mark. REPLACED_S covers a launch between its check and that hold. It is short because
++ * replaced links are big: MEASURED 2026-12-25, this box: 33 MB a link (median of 108), 98 MB each of the two newest boot
++ * snapshots; a day's edits kept for a day would be gigabytes. */
++#define REPLACED_S 600
++static void mark_path(char *p, size_t n, const char *cache, const char *key) { snprintf(p, n, "%s/.replaced/%s", cache, key); }
++/* the object's use. -> 1: the object stands; 0: its removal was under way, and it is to be built */
++static int object_used(const char *cache, const char *key, const char *keydir, const char *obj) {
++  char m[4300];
++  int fd, ok;
++  mark_path(m, sizeof m, cache, key);
++  if (!exists(m)) return 1;
++  fd = c_use(keydir);
++  remove(m);
++  ok = exists(obj);
++  if (fd >= 0) close(fd);
++  return ok;
++}
++static void drop_snapshots(const char *dir, const char *sha) {
++  DIR *d = opendir(dir);
++  struct dirent *e;
++  char p[8400];
++  if (!d) return;
++  while ((e = readdir(d)) != 0)
++    if (!strncmp(e->d_name, sha, 64) && !strncmp(e->d_name + 64, "-snap", 5)) { snprintf(p, sizeof p, "%s/%s", dir, e->d_name); remove(p); }
++  closedir(d);
++}
++static void replaced_build(const char *wasm) {   /* the module's native build is marked (a mark it has keeps its time) */
++  char names[4200], mhex[65], tid[65], key[65], cache[4096], keydir[4200], m[4300], dir[4200];
++  const char *sd = getenv("VS_MESH_CWASM_DIR"), *home = getenv("HOME");
++  FILE *f;
++  module_key(wasm, names, mhex, tid, key);
++  cache_dir(cache, sizeof cache);
++  snprintf(keydir, sizeof keydir, "%s/%s", cache, key);
++  snprintf(dir, sizeof dir, "%s/.replaced", cache);
++  if (exists(keydir)) {   /* an object of the pack is the pack's: it has no directory here */
++    mkdirs(dir);
++    mark_path(m, sizeof m, cache, key);
++    if (!exists(m) && (f = fopen(m, "w")) != 0) {
++      if (sd && *sd) fprintf(f, "%s %s\n", mhex, sd);
++      else fprintf(f, "%s %s/.cache/vs-hosts/vs-embed-native-mesh\n", mhex, home ? home : ".");
++      fclose(f);
++    }
++  }
++}
++static void replaced_builds_go(void) {
++  char cache[4096], keydir[4200], m[4300], dir[4200], gone[4300];
++  DIR *d;
++  struct dirent *e;
++  struct stat st;
++  FILE *f;
++  cache_dir(cache, sizeof cache);
++  snprintf(dir, sizeof dir, "%s/.replaced", cache);
++  if (!(d = opendir(dir))) return;
++  while ((e = readdir(d)) != 0) {
++    char line[4400] = "";
++    int fd;
++    if (strlen(e->d_name) != 64 || strspn(e->d_name, "0123456789abcdef") != 64) continue;
++    mark_path(m, sizeof m, cache, e->d_name);
++    if (stat(m, &st) != 0 || st.st_mtime + REPLACED_S > time(0)) continue;
++    snprintf(keydir, sizeof keydir, "%s/%s", cache, e->d_name);
++    if (!exists(keydir)) { remove(m); continue; }
++    fd = c_use(keydir);
++    if (fd < 0) continue;
++    if (flock(fd, LOCK_EX | LOCK_NB) == 0 && !building(keydir) && (f = fopen(m, "r")) != 0) {   /* the mark, read again under the lock */
++      if (!fgets(line, sizeof line, f)) line[0] = 0;
++      fclose(f);
++      line[strcspn(line, "\n")] = 0;
++      snprintf(gone, sizeof gone, "%s/.gone.%ld", cache, (long) getpid());
++      if (rename(keydir, gone) == 0) {
++        remove(m);
++        if (strlen(line) > 65 && line[64] == ' ') drop_snapshots(line + 65, line);
++        rm_rf(gone);
++      }
++    }
++    close(fd);
++  }
++  closedir(d);
++}
++#else   /* no flock, and the object's memo (vs-embed-native-mesh.c mobject_memo) asks nothing here: nothing is removed */
++static int c_use(const char *keydir) { (void) keydir; return -1; }
++static void c_done(int fd, const char *keydir, int built) { (void) fd; (void) keydir; (void) built; }
++static int object_used(const char *cache, const char *key, const char *keydir, const char *obj) { (void) cache; (void) key; (void) keydir; (void) obj; return 1; }
++static void replaced_build(const char *wasm) { (void) wasm; }
++static void replaced_builds_go(void) {}
++#endif
++/* ONE COMPILE OF A PROGRAM AT A TIME (`vs-aot --hold <file>`, vs.main.run hold!): the front is wasm and has no file locks, so
++ * it starts this program, reads one word, and keeps this program's stdin open while it needs the lock. The words: `held`;
++ * `waited`, held after another launch had it; `none`, this file system gives no lock (no lock support, a full disk, a
++ * directory that cannot be written), and the front goes on without one. The lock is the kernel's, on the open file: it goes when
++ * stdin ends, so with the front however the front dies, and no file left behind can hold it. After two seconds of waiting it
++ * says so on stderr, once. */
++#define HOLD_SAYS "vs: another launch is compiling this program; waiting for it\n"
++#ifndef _WIN32
++static int hold_ended(int ms) {   /* stdin's end, waited for up to ms (-1: for ever) */
++  struct pollfd p = {0, POLLIN, 0};
++  char b[64];
++  int r = poll(&p, 1, ms);
++  if (r < 0) return errno != EINTR;
++  return r > 0 && read(0, b, sizeof b) <= 0;
++}
++static int hold(const char *path) {
++  int fd = -1, waited = 0;
++  struct timespec t0, t;
++  struct stat a, b;
++  clock_gettime(CLOCK_MONOTONIC, &t0);
++  for (int said = 0;;) {
++    if (fd < 0 && (fd = open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0644)) < 0) break;
++    if (flock(fd, LOCK_EX | LOCK_NB) == 0) {
++      if (fstat(fd, &a) == 0 && stat(path, &b) == 0 && a.st_ino == b.st_ino && a.st_dev == b.st_dev) break;
++      close(fd);   /* the file was removed while it was held: the path's own is the lock */
++      fd = -1;
++      waited = 1;
++      if (hold_ended(1)) return 0;
++      continue;
++    }
++    if (errno == EINTR) continue;
++    if (errno != EWOULDBLOCK && errno != EAGAIN) { close(fd); fd = -1; break; }
++    waited = 1;
++    if (hold_ended(20)) return 0;
++    clock_gettime(CLOCK_MONOTONIC, &t);
++    if (!said && (t.tv_sec - t0.tv_sec) * 1000 + (t.tv_nsec - t0.tv_nsec) / 1000000 >= 2000) { said = 1; fputs(HOLD_SAYS, stderr); fflush(stderr); }
++  }
++  puts(fd < 0 ? "none" : waited ? "waited" : "held");
++  fflush(stdout);
++  if (fd >= 0) while (!hold_ended(-1)) {}
++  return 0;
++}
++#else
++static int hold(const char *path) {   /* the lock is the file open and shared with no one */
++  HANDLE h, in = GetStdHandle(STD_INPUT_HANDLE);
++  DWORD n, t0 = GetTickCount();
++  char b[64];
++  int waited = 0, said = 0;
++  while ((h = CreateFileA(path, GENERIC_READ | GENERIC_WRITE, 0, 0, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0)) == INVALID_HANDLE_VALUE &&
++         GetLastError() == ERROR_SHARING_VIOLATION) {
++    waited = 1;
++    Sleep(20);
++    if (!PeekNamedPipe(in, 0, 0, 0, &n, 0)) return 0;   /* the front is gone */
++    if (!said && GetTickCount() - t0 >= 2000) { said = 1; fputs(HOLD_SAYS, stderr); fflush(stderr); }
++  }
++  puts(h == INVALID_HANDLE_VALUE ? "none" : waited ? "waited" : "held");
++  fflush(stdout);
++  if (h != INVALID_HANDLE_VALUE) while (ReadFile(in, b, sizeof b, &n, 0) && n > 0) {}
++  return 0;
++}
++#endif
++/* one replaced link's directory: marked, or removed. `….tmp…` is a link being written (vs.main.run keep-link!), or what a
++ * launch that died left: it takes no mark, and goes a day after its last file was made */
++static void replaced_link(const char *dir) {
++  char m[4400], gone[4400], w[4700];
++  const char *b = strrchr(dir, '/');
++  int tmp = b && strstr(b, ".tmp") != 0, go = 0;
++  struct stat st;
++  struct dirent *e;
++  FILE *f;
++  DIR *d;
++  if (!b || strncmp(b + 1, "linked-", 7)) die(64, "--replaced: not a link", dir);
++  if (snprintf(m, sizeof m, "%s/replaced", dir) >= (int) sizeof m) return;
++  if (!tmp && stat(m, &st) != 0) {
++    if ((d = opendir(dir)) != 0) {
++      while ((e = readdir(d)) != 0) {
++        size_t l = strlen(e->d_name);
++        if (l > 13 && !strcmp(e->d_name + l - 13, ".threads.wasm") && snprintf(w, sizeof w, "%s/%s", dir, e->d_name) < (int) sizeof w) replaced_build(w);
++      }
++      closedir(d);
++      if ((f = fopen(m, "w")) != 0) fclose(f);
++    }
++    return;
++  }
++  if (tmp && stat(dir, &st) != 0) return;
++  if (st.st_mtime + (tmp ? 86400 : REPLACED_S) > time(0)) return;
++  snprintf(gone, sizeof gone, "%.*s/.gone-%s.%ld", (int) (b - dir), dir, b + 1, (long) getpid());
++#ifndef _WIN32
++  int fd = open(dir, O_RDONLY | O_CLOEXEC);
++  if (fd < 0) return;
++  if (flock(fd, LOCK_EX | LOCK_NB) == 0 && (tmp || exists(m))) go = rename(dir, gone) == 0;   /* the mark, asked again under the lock */
++  close(fd);
++#else
++  go = rename(dir, gone) == 0;   /* refused while a file of it is open */
++#endif
++  if (go) rm_rf(gone);
++}
+ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
+   char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65],
+        names[4200], objcache[4300];
+@@ -1819,7 +2149,7 @@
+   recipe_hash(rhex);
+   snprintf(hostdir, sizeof hostdir, "%s/" HOST ".%.8s", keydir, rhex);
+   snprintf(obj, objn, "%s/module.so", hostdir);
+-  if (exists(obj)) return 1;
++  if (exists(obj) && object_used(cache, key, keydir, obj)) return 1;
+   if (!build) return 0;
+   if (fetch_from_store(key, rhex, hostdir, obj)) {
+     fprintf(stderr, "vs-aot: fetched module %.12s (key %.12s) from store\n", mhex, key);
+@@ -1835,6 +2165,12 @@
+       exit(69);
+     }
+   }
++  int use = build == 1 ? c_use(keydir) : -1;
++  if (use >= 0 && exists(obj)) { close(use); return 1; }   /* built, and its C removed, while this one waited */
++  for (int tries = 0;; tries++) {   /* again when the C was deleted under the build (compile_native) */
++  char cdir[4300];
++  snprintf(cdir, sizeof cdir, "%s/c", keydir);
++  if (exists(cdir) && !c_whole(cdir)) rm_rf(cdir);
+   if (!exists(built)) {
+     char failed[4400];
+     const char *retry = getenv("VS_AOT_RETRY");
+@@ -1853,13 +2189,13 @@
+     else note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
+     emit_c(wasm, named ? names : 0, cache, keydir, tid);
+   }
+-  {
+-    char cdir[4300];
+-    snprintf(cdir, sizeof cdir, "%s/c", keydir);
+-    snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+-    if (build == 2) { plan_print(cdir, objcache, !named); return 2; }
+-    compile_native(cdir, hostdir, obj, objcache, !named);
++  snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
++  if (build == 2) { plan_print(cdir, objcache, !named); return 2; }
++  if (compile_native(cdir, hostdir, obj, objcache, !named)) break;
++  if (tries == 2) die(73, "compile: the module's C is deleted as fast as it is emitted, in", keydir);
++  if (use >= 0) { close(use); use = c_use(keydir); }   /* the lock's file may have gone with the directory */
+   }
++  c_done(use, keydir, 1);
+   return 1;
+ }
+ 
+@@ -2080,7 +2416,7 @@
+         snprintf(CUR_MODULE, sizeof CUR_MODULE, "%.16s", e->d_name);
+         snprintf(hostdir, sizeof hostdir, "%s/" HOST ".%.8s", keydir, rhex);
+         snprintf(obj, sizeof obj, "%s/module.so", hostdir);
+-        if (!exists(obj)) compile_native(cdir, hostdir, obj, objcache, shared);
++        if (!exists(obj) && !compile_native(cdir, hostdir, obj, objcache, shared)) die(73, "cross-pack: the module's C was deleted during the build", cdir);
+         if (inpack) {
+           char to[4700];
+           snprintf(to, sizeof to, "%s/%s/" HOST, argv[3], e->d_name);
+@@ -2129,7 +2465,10 @@
+     char **srcs;
+     int n;
+     if (argc != 3) die(64, "usage", "vs-aot --objects <module.wasm>");
++    setenv("VS_AOT_KEEP_C", "1", 1);   /* its objects are named by its C: kept, and emitted again where a --build removed it */
+     native_object(argv[2], obj, sizeof obj, 1);
++    cache_dir(cache, sizeof cache);
++    if (!strncmp(obj, cache, strlen(cache))) keep_c(argv[2]);
+     snprintf(keydir, sizeof keydir, "%s", obj);
+     if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key>/<host>.<recipe8> */
+     if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key> */
+@@ -2137,7 +2476,6 @@
+     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+     if (!sha_file(h, hhex)) die(73, "objects: the module's C is absent (fetched from a store, or emitted unnamed)", cdir);
+     recipe_hash(rhex);
+-    cache_dir(cache, sizeof cache);
+     snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+     srcs = list_c(cdir, &n);
+     for (int i = 0; i < n; i++) {
+@@ -2155,6 +2493,16 @@
+     if (native_object(argv[2], obj, sizeof obj, 2) == 1) printf("built\n");
+     return 0;
+   }
++  if (!strcmp(argv[1], "--hold")) { /* a lock held until stdin ends */
++    if (argc != 3) die(64, "usage", "vs-aot --hold <file>");
++    return hold(argv[2]);
++  }
++  if (!strcmp(argv[1], "--replaced")) { /* these links were replaced: they and their native builds go later, unless used */
++    if (argc < 3) die(64, "usage", "vs-aot --replaced <linked-... directory>...");
++    for (int i = 2; i < argc; i++) replaced_link(argv[i]);
++    replaced_builds_go();
++    return 0;
++  }
+   if (!strcmp(argv[1], "--built")) { /* the native object when it is built already (exit 0, its path printed), else
+                                        exit 1 and nothing printed: nothing is emitted, compiled or linked */
+     if (argc != 3) die(64, "usage", "vs-aot --built <module.wasm>");
+diff -ruN a/src/engine/aot/vs.c b/src/engine/aot/vs.c
+--- a/src/engine/aot/vs.c	2026-12-25 22:32:42.228390027 +0000
++++ b/src/engine/aot/vs.c	2026-12-25 22:32:42.232322042 +0000
+@@ -470,10 +470,36 @@
+   return 1;
+ }
+ 
++/* the build directories of front builds that are gone: <dir>/build.<pid> and <dir>/../tmp.<pid> whose process no longer
++ * exists and that are a day old: a home shared by two machines or containers shows this one no process of the other's, so
++ * the pid alone does not say that a build is over. A killed build left its scratch for good. */
++static void rebuild_leftovers(const char *dir, const char *prefix) {
++#ifndef _WIN32
++  DIR *d = opendir(dir);
++  struct dirent *e;
++  struct stat st;
++  size_t n = strlen(prefix);
++  if (!d) return;
++  while ((e = readdir(d)) != 0) {
++    char *end = 0, p[PATH_MAX + 300];
++    if (strncmp(e->d_name, prefix, n) || !e->d_name[n]) continue;
++    long pid = strtol(e->d_name + n, &end, 10);
++    if (*end || pid <= 1 || pid == (long) getpid() || kill((pid_t) pid, 0) == 0 || errno != ESRCH) continue;
++    snprintf(p, sizeof p, "%s/%s", dir, e->d_name);
++    if (stat(p, &st) != 0 || st.st_mtime + 86400 > time(0)) continue;
++    rm_tree(p);
++  }
++  closedir(d);
++#else
++  (void) dir; (void) prefix;
++#endif
++}
++
+ /* rebuild the front in <dir> with `builder`; 1 on success */
+ static int rebuild(const char *dir, const char *builder, const char *entry) {
+   char tmp[PATH_MAX], list[PATH_MAX + 32], log[PATH_MAX + 32], wasm[PATH_MAX + 32], names[PATH_MAX + 32],
+        man[PATH_MAX + 32], dst[PATH_MAX + 32];
++  rebuild_leftovers(dir, "build.");
+   snprintf(tmp, sizeof tmp, "%s/build.%ld", dir, (long) getpid());
+   mkdirs(tmp);
+   snprintf(list, sizeof list, "%s/sources.txt", tmp);
+@@ -497,6 +523,7 @@
+     snprintf(ttmp, sizeof ttmp, "%s", dir);
+     char *sl = strrchr(ttmp, '/');
+     if (sl && sl != ttmp) *sl = 0;
++    rebuild_leftovers(ttmp, "tmp.");
+     size_t l = strlen(ttmp);
+     snprintf(ttmp + l, sizeof ttmp - l, "/tmp.%ld", (long) getpid());
+     mkdirs(ttmp);
+@@ -2632,13 +2659,20 @@
+ }
+ /* the record's text when it holds: its first line, then `dir`, `stem`, `rec`, `lay`, then `f <signature> <path>` (a file)
+  * and `d <signature> <path>` (a folder) lines */
+-static int run_record(const char *path, char *tw, size_t n) {
++/* A LINK IN USE STAYS: the link's directory is held shared from before its files are checked until the program ends (`held`;
++ * the child inherits it, vs-embed-native and what it starts), and a mark a newer link left on it is taken away. vs-aot
++ * --replaced removes a link only when it alone holds the directory and the mark still stands, so the link checked here is the
++ * link that runs. A filesystem without locks keeps the mark's ten minutes. */
++static int run_record(const char *path, char *tw, size_t n, int *held) {
+   char *t = slurp(path, 0), dir[PATH_MAX] = "", stem[512] = "";
+   int files = 0, ok = t && !strncmp(t, "vs-run-launch 2\n", 16);
+   for (char *l = t, *e; ok && *l; l = e + 1) {
+     if (!(e = strchr(l, '\n'))) { ok = 0; break; }
+     *e = 0;
+-    if (!strncmp(l, "dir ", 4)) snprintf(dir, sizeof dir, "%s", l + 4);
++    if (!strncmp(l, "dir ", 4)) {
++      snprintf(dir, sizeof dir, "%s", l + 4);
++      if (*held < 0 && (*held = open(dir, O_RDONLY)) >= 0) flock(*held, LOCK_SH);
++    }
+     else if (!strncmp(l, "stem ", 5)) snprintf(stem, sizeof stem, "%s", l + 5);
+     else if (!strncmp(l, "f ", 2) || !strncmp(l, "d ", 2)) {
+       char *p = strchr(l + 2, ' '), sig[128];
+@@ -2650,7 +2684,14 @@
+     }
+   }
+   free(t);
+-  return ok && files && *dir && *stem && (size_t) snprintf(tw, n, "%s/%s.threads.wasm", dir, stem) < n;
++  if (ok && files && *dir && *stem && (size_t) snprintf(tw, n, "%s/%s.threads.wasm", dir, stem) < n) {
++    char m[PATH_MAX + 16];
++    snprintf(m, sizeof m, "%s/replaced", dir);
++    unlink(m);
++    return 1;
++  }
++  if (*held >= 0) { close(*held); *held = -1; }
++  return 0;
+ }
+ static int run_fast(const char *front, int argc, char **argv) {   /* the run's exit code, or -1: the front's line */
+   const char *skip[] = {"VS_WORKERS", "VS_MAX_THREADS", "VS_RUN_KEEP", "VSRUN_TRAPPED"}, *x;
+@@ -2676,7 +2717,8 @@
+   if ((x = getenv("XDG_CACHE_HOME")) && *x) snprintf(home, sizeof home, "%s", x);
+   else snprintf(home, sizeof home, "%s/.cache", (x = getenv("HOME")) ? x : "");
+   snprintf(rec, sizeof rec, "%s/vs/run-launch/%.16s", home, hex);
+-  if (!run_record(rec, tw, sizeof tw)) {
++  int held = -1;
++  if (!run_record(rec, tw, sizeof tw, &held)) {
+     snprintf(ENVRUN, sizeof ENVRUN, "VS_RUN_LAUNCH_AT=%.16s %s %s", hex, wn, abs);
+     return -1;
+   }
+diff -ruN a/src/vs/main/build.vs b/src/vs/main/build.vs
+--- a/src/vs/main/build.vs	2026-12-25 22:32:42.228651175 +0000
++++ b/src/vs/main/build.vs	2026-12-25 22:32:42.232677314 +0000
+@@ -1251,6 +1251,17 @@
+                           (if (fs/directory? f) (copy-tree f (str to "/" nm)) (fs/copy-file f (str to "/" nm)))))
+                (or (fs/list-names from) []))))
+ 
++(defn- mint-leftovers!
++  "the mint directories beside `d` that a killed launch left (<name>.mint.XXXXXX), removed when older than a day: a mint
++   takes minutes. MEASURED 2026-12-25: four stood in eve-stream on this box, none of a running launch."
++  [ctx d]
++  (when-let [now (when-let [f (:now ctx)] (f))]
++    (let [dir (fs/dirname d)]
++      (doseq [n (or (fs/list-names dir) [])]
++        (when (re-find #"\.mint\.[0-9a-f]{6}$" n)
++          (let [m (fs/mtime (str dir "/" n))]
++            (when (and m (< (+ (quot m 1000000) 86400000) now)) (fs/rm-rf (str dir "/" n)))))))))
++
+ (defn- mint-dir
+   "`mktemp -d <d>.mint.XXXXXX`: a new directory beside `d`, its suffix six characters as mktemp's are (the mint's
+    report names it, cut at 120 bytes); its path, or nil."
+@@ -1268,6 +1279,7 @@
+    (two compiles minting at once both end with one); never fails the compile."
+   [ctx d lk k pre b]
+   (fs/mkdirs (fs/dirname d))
++  (mint-leftovers! ctx d)
+   (when-let [w (mint-dir d)]
+     (if-not (every? (fn [j]
+                       (let [rd (str lk "/r" j) wd (str w "/r" j)]
+@@ -1821,12 +1833,24 @@
+   [ctx ses src]
+   (let [stem (fs/stem (fs/basename src))
+         lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "run: no scratch directory" 1))
+-        rc (if (fs/rename ses (str lk "/r0")) (session-mesh! ctx lk stem (fs/dirname src)) 1)]
+-    (when (= rc 0) (mesh-move (str lk "/" stem ".wasm") (str (fs/dirname src) "/" stem ".wasm")))
+-    (if (= "1" (env ctx "VS_SESSION_KEEP")) (errln! ctx (str "vs: run: session: kept " lk)) (fs/rm-rf lk))
+-    rc))
++        keep (= "1" (env ctx "VS_SESSION_KEEP"))]
++    (try
++      (let [rc (if (fs/rename ses (str lk "/r0")) (session-mesh! ctx lk stem (fs/dirname src)) 1)]
++        (when (= rc 0) (mesh-move (str lk "/" stem ".wasm") (str (fs/dirname src) "/" stem ".wasm")))
++        rc)
++      (finally (if keep (errln! ctx (str "vs: run: session: kept " lk)) (fs/rm-rf lk))))))
++
++(declare compile-session-in)
+ 
+ (defn compile-session
++  "compile-session-in with a new scratch directory, removed however the compile ends: a `die` and a throw inside it left
++   the directory before. VS_SESSION_KEEP=1 keeps it (compile-session-in names it)."
++  [ctx src]
++  (let [lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "compile: no scratch directory" 1))]
++    (try (compile-session-in ctx src lk)
++         (finally (when-not (= "1" (env ctx "VS_SESSION_KEEP")) (fs/rm-rf lk))))))
++
++(defn- compile-session-in
+   "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
+    composed prelude (compose's pre.vs, staged WHOLE as vs-session-pre.vs: EVE-IN-LANDING-PLAN D13), the session run as
+    `<embedder> --exec-load abi --dir <lk>/r0::/ <image> session lazy macros <stem>.vs` over [inst eve.vsrb] [load
+@@ -1838,12 +1862,11 @@
+    linking (THE SERVED STREAM's mint). The compile's foreign --dirs (compose foreign-dirs: the requiring file's own
+    directory at /vs1-src, the working directory at /vs1-cwd) are preopened beside r0, so a :require-wasm module beside
+    the source (aegis's aead.wasm) is read as the bash compile reads it — before 2026-12-05 they were not, and every
+-   :require-wasm program failed here: `E … cannot read \"aead.wasm\"`."
+-  [ctx src]
++   :require-wasm program failed here: `E … cannot read \"aead.wasm\"`. <lk> is the scratch directory given."
++  [ctx src lk]
+   (let [base (fs/basename src)
+         stem (fs/stem base)
+         dir (fs/dirname src)
+-        lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "compile: no scratch directory" 1))
+         ses (str lk "/r0")
+         done (fn [] (if (= "1" (env ctx "VS_SESSION_KEEP")) (errln! ctx (str "vs: compile: session: kept " lk)) (fs/rm-rf lk)))
+         _ (when-not (and (fs/mkdirs ses) (fs/copy-file src (str ses "/" stem ".vs"))) (die (str "compile: cannot stage " src) 1))
+@@ -1964,11 +1987,19 @@
+           (recur todo (dissoc running (:id r))))
+         :else nil))))
+ 
++(declare compile-windowed-in)
++
+ (defn- compile-windowed*
+-  "compile_windowed's windows: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over
++  "compile-windowed-in with a new scratch directory, removed however the compile ends."
++  [ctx file single]
++  (let [lk (or (fs/temp-dir (tmpdir ctx) "vs-windows") (die "compile: no scratch directory for the windows" 1))]
++    (try (compile-windowed-in ctx file single lk) (finally (fs/rm-rf lk)))))
++
++(defn- compile-windowed-in
++  "compile_windowed's windows, in the scratch directory <lk>: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over
+    the whole file, linked over the core (THE MINIMAL CORE) — writing <stem>.wasm and <stem>.names beside it; the
+    receipts on stdout and stderr as the in-process compile prints them; the rc."
+-  [ctx file single]
++  [ctx file single lk]
+   (let [ctx (served-ctx ctx file)   ; THE SERVED STREAM: is this compile served? (read by every step below)
+         use (env ctx "VS_EVE_STREAM_USE")
+         dir (fs/dirname file) base (fs/basename file)
+@@ -1984,7 +2015,6 @@
+         pb (if pre-text (inc (.-length pre-text)) 0)
+         src (or (fs/read-text file) "")
+         total (+ pb (.-length src))
+-        lk (or (fs/temp-dir (tmpdir ctx) "vs-windows") (die "compile: no scratch directory for the windows" 1))
+         starts (vec (concat (when pre-text (form-starts 0 pre-text)) (form-starts pb src)))
+         nf (count starts)
+         cuts0 (vec (concat [0] (if single [] (window-cuts total (let [v (env ctx "VS_COMPILE_WINDOW_SLICE")] (if v (parse-long v) 131072)) starts)) [nf]))
+diff -ruN a/src/vs/main/help.vs b/src/vs/main/help.vs
+--- a/src/vs/main/help.vs	2026-12-25 22:32:42.228620039 +0000
++++ b/src/vs/main/help.vs	2026-12-25 22:32:42.232804022 +0000
+@@ -47,7 +47,7 @@
+                                         DWARF line tables derived from the module's source map
+   vs test [-v] [--jobs N] [--rebank] [--list] [pattern…]
+                                         the .vs suite under test/, one artifact run per file; --jobs N files at
+-                                        a time; no pattern = the suite plus two legs (up1-smoke, eval-parity);
++                                        a time; no pattern = the suite plus its legs (up1-smoke, eval-parity, engine-c);
+                                         --rebank rewrites the receipt from a full green run (vs test --help)
+   vs bench [--runs N] [--out <rows.tsv>]
+                                         the perf table (test/perf/scoreboard): its rows run by `vs run` and by
+@@ -116,14 +116,15 @@
+   -j N, --jobs N  run N files at a time (default VS_TEST_JOBS, else 1); the verdict lines print in discovery order and
+                   every file's verdict is the serial run's
+   --list          print the files the suite would run, one a line, and exit 0
+-  --rebank        run the WHOLE suite (no pattern) and, only when it ends fail=0 walled=0 with both legs PASS, rewrite
++  --rebank        run the WHOLE suite (no pattern) and, only when it ends fail=0 walled=0 with every leg PASS, rewrite
+                   the receipt (vs/.vs-test-receipt.json, VS_TEST_RECEIPT overrides) from that run; a red run exits 1
+                   and leaves the receipt as it was
+   a run with no pattern over the tree's own suite (VS_TEST_DIR unset; VS_TEST_LEGS=0 skips, =1 forces over VS_TEST_DIR) ends
+   with two LEGS after the files, named in the summary:
+     up1-smoke     test/up1-conformance/run --smoke, its verdicts checked against the pinned receipt
+     eval-parity   vs/test/eval-parity/run, `vs -e` / `vs eval` against the banked answers (diff = 0)
+-  summary: VS-TEST: files=N pass=P fail=F walled=W [up1-smoke=PASS|FAIL eval-parity=PASS|FAIL]; exit 0 only when
++    engine-c      src/engine/aot/test: the native engine\'s C tests, compiled with $CC (default cc) and run
++  summary: VS-TEST: files=N pass=P fail=F walled=W [up1-smoke=PASS|FAIL eval-parity=PASS|FAIL engine-c=PASS|FAIL]; exit 0 only when
+   F = W = 0, N > 0 and every leg that ran is PASS
+ ")
+ 
+diff -ruN a/src/vs/main/run.vs b/src/vs/main/run.vs
+--- a/src/vs/main/run.vs	2026-12-25 22:32:42.228724659 +0000
++++ b/src/vs/main/run.vs	2026-12-25 22:32:42.232743765 +0000
+@@ -79,6 +79,73 @@
+   (h/proc-run (vec (concat (b/embedder-argv ctx) ["--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
+               {:in :text :in-text stream :out :capture :err :capture}))
+ 
++(defn- put-whole!
++  "the text `t` at `p`, whole or not at all (true when it is there): written in a directory no other launch has, then moved into place. Two launches
++   of one program at once are normal: under one temporary name, or written in place, one could read or install the other's
++   half-written file"
++  [p t]
++  (when-let [d (fs/temp-dir (fs/dirname p) "put")]
++    (let [put? (and (fs/write-file (str d "/t") t) (fs/rename (str d "/t") p))]
++      (fs/rm-rf d)
++      put?)))
++
++(defn- older?
++  "was `p` made more than `s` seconds before the program's clock? false when either is not known"
++  [ctx p s]
++  (let [now (when-let [f (:now ctx)] (f)) m (fs/mtime p)]
++    (boolean (and now m (> (- now (quot m 1000000)) (* 1000 s))))))
++
++(defn- written-since?
++  "was one of the files `ps` written after the time `t` (the program's clock, ms; its tick allowed for)? A time still to come
++   is no writing: a file may carry one for ever. False when the clock is not known"
++  [ctx t ps]
++  (let [now (when-let [f (:now ctx)] (f))]
++    (boolean (and now t (some (fn [p] (when-let [m (fs/mtime p)] (<= (- t 10) (quot m 1000000) now))) ps)))))
++
++;; ONE COMPILE OF A PROGRAM AT A TIME. A program's records tree is rewritten in place by a harvest, so of two launches that
++;; both have to compile it (a test runner's, an editor's) the second waits, looks again, and runs the link the first one
++;; kept. What needs a compile takes the lock; a launch that finds its kept link takes none and starts nothing for it. The lock
++;; is given back before the program starts: a program may launch itself. It is `vs-aot --hold`'s, on <the program's
++;; directory>/lock, and goes with this process however it ends. A file system without locks: this launch compiles in a
++;; directory of its own, records included.
++;; `state`, beside the records: `busy` while a harvest writes them, `done` after, a new file each time. A launch decides
++;; before it has the lock; with the lock it decides again when it waited or `state` is not what it was. `busy` under the lock
++;; is a harvest that died in its writing: those records are not read, and the program is compiled from its source.
++;; Before (2026-12-25, read from the code): two first launches compiled twice, and one could read a record, or a caller and
++;; its callee, half of one harvest and half of another
++
++(defn- state-of [rd] [(fs/stat-sig (str rd "/state")) (fs/read-text (str rd "/state"))])
++(defn- busy? [rd] (= "busy" (second (state-of rd))))
++
++(defn- reset-records!
++  "the records a harvest left half written: gone, with the names it was compiled for"
++  [rd]
++  (fs/rm-rf (str rd "/records"))
++  (fs/unlink (str rd "/marks"))
++  (fs/mkdirs (str rd "/records"))
++  (put-whole! (str rd "/state") "done"))
++
++(defn- release!
++  "the lock `held` (hold!, or nil) given back: its holder has ended when this returns. Twice is once"
++  [held]
++  (when-let [ph (when held (first (reset-vals! (:ph held) nil)))]
++    (doseq [k [:in :out]] (try (h/net-close (get ph k)) (catch :default _ nil)))
++    (try (h/proc-wait (:id ph)) (catch :default _ nil))
++    nil))
++
++(defn- hold!
++  "the lock of the program whose directory is `rd`, waited for -> {:ph (an atom: vs-aot --hold's handles) :waited (another
++   launch had it)}, or {:own <a directory for this launch alone>} where no lock can be had"
++  [ctx rd]
++  (let [ph (try (h/proc-open [(b/aot ctx) "--hold" (str rd "/lock")] {:in :pipe :out :pipe :err :inherit}) (catch :default _ nil))
++        word (str/trim (or (when ph (try (h/net-read (:out ph) 64 :text) (catch :default _ nil))) ""))
++        held {:ph (atom ph) :waited (= word "waited")}]
++    (if (or (= word "held") (= word "waited"))
++      held
++      (do (release! held)
++          (doseq [o (or (fs/list-names rd) [])] (when (and (str/starts-with? o "own.") (older? ctx (str rd "/" o) 86400)) (fs/rm-rf (str rd "/" o))))
++          {:ph (atom nil) :own (or (fs/temp-dir rd "own") (fs/temp-dir (b/tmpdir ctx) "vs-run-own") (die "run: no scratch directory" 1))}))))
++
+ (defn- inc-harvest!
+   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
+    its dump the whole program (the caller links it, build.vs session-link!, and removes it), or true when the dump is no
+@@ -92,10 +159,15 @@
+    throw` (the context's :long-overflow) the harvest session is launched in the mode — the word `ovfthrow` among its
+    launch words (build.vs ovf-words) — and each record written says so (`overflow throw`)"
+   [ctx img key lay rec files p eve]
+-  (let [w (str (fs/dirname rec) "/work") dumped (str (fs/dirname rec) "/dumped")]
+-    (fs/rm-rf w)
+-    (fs/rm-rf dumped)
+-    (fs/mkdirs w)
++  ;; a directory of this launch's own, its dump moved out of it whole. Before (2026-12-25) every launch of the program used
++  ;; <…>/work and <…>/dumped and removed them first: a second first launch took the first one's session from under it. What a
++  ;; launch that died left (either name) goes after a day, and an older text's sources (`src-…`, run-incremental's `lay`)
++  (let [rd (fs/dirname rec)
++        _ (doseq [o (or (fs/list-names rd) [])]
++            (when (and (some (fn [x] (str/starts-with? o x)) ["work" "dumped" "src"]) (not= (str rd "/" o) lay) (older? ctx (str rd "/" o) 86400))
++              (fs/rm-rf (str rd "/" o))))
++        w (or (fs/temp-dir rd "work") (die (str "run: no work directory under " rd) 1))
++        dumped (str w ".dumped")]
+     (try
+       (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
+       (doseq [[logical _] files] (fs/copy-file (str lay "/" logical) (str w "/" logical)))
+@@ -125,10 +197,12 @@
+                                   (let [e (or (:err r) "")] (subs e (max 0 (- (count e) 4000))))))
+               false)
+           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
++              (when-not (put-whole! (str rd "/state") "busy") (die (str "run: cannot write under " rd) 1))
+               (with-out-str
+                 (records/stamps lay rec (records/write-names lay w (str w "/harvest.rows") rec
+                                                              (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
+                                                              nil)))
++              ;; `state` stays `busy`: the caller writes the marks these records were compiled for, then `done`
+               (fs/unlink (str (fs/dirname rec) "/harvest.refused"))
+               (if (and (pos? (or (fs/size (str w "/p.rec")) 0))
+                        (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
+@@ -182,17 +256,26 @@
+             0 16)
+     "-"))
+ 
++(defn- launch-sigs
++  "THE LAUNCH's lines for `inputs`: the stat signature of each (`f`) and of each one's folder (`d`, dir-sig)"
++  [inputs]
++  (str (str/join (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p "\n")) (distinct inputs)))
++       (str/join (map (fn [p] (str "d " (dir-sig p) " " p "\n")) (distinct (map fs/dirname inputs))))))
++
+ (defn- launch-put!
+   "THE LAUNCH's record written: the kept link `ldir` (its `stem`, the records `rec` and sources `lay` its trap map
+-   reads), the stat signature of every input and of the threads module (`f`), and each input's folder's (`d`, dir-sig)"
+-  [lf ldir stem rec lay inputs]
++   reads), its inputs' signatures (launch-sigs) and the threads module's"
++  [lf ldir stem rec lay sigs]
+   (let [tw (str ldir "/" stem ".threads.wasm")
+-        files (distinct (concat inputs [tw]))
+-        t (str "vs-run-launch 2\ndir " ldir "\nstem " stem "\nrec " rec "\nlay " lay "\n"
+-               (str/join "\n" (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) files)) "\n"
+-               (str/join "\n" (map (fn [p] (str "d " (dir-sig p) " " p)) (distinct (map fs/dirname inputs)))) "\n")]
++        t (str "vs-run-launch 2\ndir " ldir "\nstem " stem "\nrec " rec "\nlay " lay "\n" sigs "f " (or (fs/stat-sig tw) "-") " " tw "\n")]
+     (fs/mkdirs (fs/dirname lf))
+-    (when (fs/write-file (str lf ".tmp") t) (fs/rename (str lf ".tmp") lf))))
++    (put-whole! lf t)))
++
++(defn- link-used!
++  "the kept link `d` is this launch's: the mark a newer link left on it (vs-aot --replaced) is taken away, before its files
++   are looked for"
++  [d]
++  (fs/unlink (str d "/replaced")))
+ 
+ (defn- launch-hit
+   "THE LAUNCH's record at `lf` when every file it names has the stat signature it recorded -> {:dir :stem :rec :lay}"
+@@ -201,7 +284,7 @@
+     (let [ls (str/split-lines t)
+           kv (fn [k] (some (fn [l] (when (str/starts-with? l (str k " ")) (subs l (inc (count k))))) ls))
+           fl (filter (fn [l] (or (str/starts-with? l "f ") (str/starts-with? l "d "))) ls)]
+-      (when (and (= (first ls) "vs-run-launch 2") (seq fl) (kv "dir") (kv "stem")
++      (when (and (= (first ls) "vs-run-launch 2") (seq fl) (kv "dir") (kv "stem") (do (link-used! (kv "dir")) true)
+                  (every? (fn [l] (let [r (subs l 2) i (.indexOf r " ")]
+                                    (and (pos? i) (= (subs r 0 i) (let [p (subs r (inc i))]
+                                                              (if (str/starts-with? l "d ") (dir-sig p) (or (fs/stat-sig p) "-")))))))
+@@ -269,10 +352,10 @@
+                          "vs: the compile's log is " f "\n")))
+       {:exit 1 :out ""})))
+ 
+-(defn- run-incremental
++(defn- run-incremental-in
+   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
+    file that is not .vs, a program whose prelude is more than its libraries, VS_RUN_SESSION=0): the caller runs it
+-   whole. A prelude is what the whole compile links ahead of the file (build.vs compose's :pre): clojure.test's
++   whole. `held`: the program's lock (hold!), taken by an earlier look at the same launch, or nil. A prelude is what the whole compile links ahead of the file (build.vs compose's :pre): clojure.test's
+    runtime (src/vs/kernel/wasm/vs1_clojure_test.vs, for a file that names clojure.test), carried data, eve's shapes.
+    A prelude of libraries alone (compose :lib-pieces) is served: each library's definitions are records of the
+    program's tree, harvested in load order before the program's, and installed with them (2026-12-19).
+@@ -281,7 +364,7 @@
+    whose first deftest is (is (= 1 1)) each read `RUN-TRIP form 1 report-pass!` (exit 1) — report-pass! is the runtime's —
+    while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
+    2 passed."
+-  [ctx file workers args capture]
++  [ctx file workers args capture held]
+   (let [ctx0 ctx ctx (if (str/ends-with? file ".vs") (seat/with-seat ctx file) ctx)   ;; ctx0: the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
+         img (b/session-image ctx)
+         abs (fs/abs-file (:pwd ctx) file)
+@@ -289,10 +372,17 @@
+         ;; carries leave the composed chain, and its bundle is installed instead. MEASURED before (2026-12-19 7:30 AM ET,
+         ;; a two-line program requiring one library): composed without it, the chain held 165 libraries — the Java
+         ;; prelude and clojure.lang the stream serves — and the harvest session compiled them all, 28 min, unfinished
+-        ctx (if (and img (str/ends-with? abs ".vs") (fs/file? abs)) (b/served-ctx ctx abs) ctx)
+-        cm (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
+-                      (fs/file? (b/path ctx img)) (fs/file? abs))
+-             (b/compose ctx abs false))
++        serves? (and img (str/ends-with? abs ".vs") (fs/file? abs))
++        ;; read again, from an empty memo, when a file of it was written while it was read: a library fetched by this very
++        ;; read, or an edit. `t0`: when the reading that counts began
++        [ctx cm t0]
++        (loop [k 2 ctx ctx]
++          (let [t0 (when-let [f (:now ctx)] (f))
++                c (if serves? (b/served-ctx ctx abs) ctx)
++                cm (when (and serves? (not= "0" (env c "VS_RUN_SESSION")) (fs/file? (b/path c img))) (b/compose c abs false))]
++            (if (and cm (pos? k) (written-since? ctx t0 (cons abs (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm)))))
++              (recur (dec k) (assoc ctx :memo (atom {})))
++              [c cm t0])))
+         eve (let [u (env ctx "VS_EVE_STREAM_USE")] (when (and u (pos? (or (fs/size (str u "/eve.vsrb")) 0))) (str u "/eve.vsrb")))]
+     ;; no prelude, or one of libraries alone (and the stream's shapes): :lib-pieces, empty when no library is left
+     (when (and cm (or (nil? (:pre cm)) (some? (:lib-pieces cm))))
+@@ -304,6 +394,15 @@
+                                          {:logical (str "lib" (str/replace l "/" "%")) :text text
+                                           :nsf (ses/ns-form fs0) :forms fs0}))
+                        (:lib-pieces cm))
++            ;; THE LINK IS OF THE TEXTS THIS LAUNCH READ. The inputs' signatures are taken here, before the program is read,
++            ;; and a link is kept, and recorded, only when none has moved since and no source was written after the compose
++            ;; above began to read them. Before (2026-12-25, read from the code): the record took them
++            ;; after the compile, so a file edited while it compiled was recorded as the old link's, and the next launches
++            ;; answered the old text
++            sources (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm))
++            inputs (vec (concat [abs img] (when eve [eve]) (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)]) sources))
++            sigs (launch-sigs inputs)
++            settled? (fn [] (and (= sigs (launch-sigs inputs)) (not (written-since? ctx0 t0 (cons abs sources)))))
+             raw (program-text ctx abs)
+             forms (ses/split-forms raw)
+             nsf0 (ses/ns-form forms)
+@@ -318,14 +417,20 @@
+             ;; `stamps 2`: a tree an earlier front wrote may hold a caller stamped against a definition it was not
+             ;; compiled against (records/stamps), so it is not read
+             key (.slice (ses/sha (str img "\n" (fs/stat-sig img) (if long-overflow "\nlong-overflow throw" "") "\nstamps 2")) 0 16)
+-            rd (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))
+-            lay (str rd "/src")
++            rd0 (str (b/cache-home ctx) "/vs/run-records/" key "/" (str/replace abs "/" "%"))
++            rd (or (:own held) rd0)   ; no lock to be had: everything but the kept link and the sources is this launch's own
+             rec (str rd "/records")
++            home (if (str/starts-with? rd rd0) rd0 rd)   ; a directory of its own elsewhere: rd0 cannot be written
+             logical (fs/basename abs)
++            ;; the sources the records are read against, in a directory named by their texts: another launch of an edited
++            ;; program writes another one
++            texts (into [[logical raw]] (map (fn [l] [(:logical l) (:text l)]) libs))
++            lay (str home "/src-" (.slice (ses/sha (str/join (map (fn [[n t]] (str n " " (ses/sha t) "\n")) texts))) 0 16))
+             _ (fs/mkdirs lay)
++            _ (doseq [[n t] texts] (when-not (fs/file? (str lay "/" n)) (put-whole! (str lay "/" n) t)))
+             _ (fs/mkdirs rec)
+-            _ (when-not (= raw (fs/read-text (str lay "/" logical))) (fs/write-file (str lay "/" logical) raw))
+-            _ (doseq [l libs] (when-not (= (:text l) (fs/read-text (str lay "/" (:logical l)))) (fs/write-file (str lay "/" (:logical l)) (:text l))))
++            _ (when (and held (busy? rd)) (reset-records! rd))
++            state0 (state-of rd)
+             part (fn [more] (ses/partition-set rec lay (conj (vec (remove (fn [n] (= n nsn)) lib-ns)) nsn) rd true (or long-overflow "wrap") more))
+             ;; THE NAMES DEFINED TWICE OR REDEFINED (ses/name-marks), as the last harvest compiled them and as the
+             ;; source has them: a name whose mark changed is compiled again, and every record that names it. MEASURED
+@@ -336,7 +441,10 @@
+             ;; A PROGRAM NO SESSION HOLDS (below): its records are not read — the whole compile links it from source
+             unfit (str rd "/session.unfit")
+             unfit? (fs/file? unfit)
+-            p0 (when-not unfit? (part (ses/marks-changed (fs/read-text marks-file) @marks)))
++            ;; without the lock a harvest may be writing what is read here: what cannot be read is read again with it
++            p0 (when-not unfit?
++                 (let [look (fn [] (part (ses/marks-changed (fs/read-text marks-file) @marks)))]
++                   (if held (look) (try (look) (catch :default _ nil)))))
+             spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
+                              (:fresh p0)))
+             need? (or (seq (:stale p0))
+@@ -372,18 +480,24 @@
+                                                    (or (when-let [f (env ctx "VS_FRONT")] (fs/stat-sig (b/path ctx f))) "-") "\n"
+                                                    (or eve "-") " " (or (when eve (fs/stat-sig eve)) "-")))
+                                      0 16))
+-            linked (fn [k] (let [d (str rd "/linked-" k) tw (str d "/" stem ".threads.wasm")]
++            linked (fn [k] (let [d (str rd0 "/linked-" k) tw (str d "/" stem ".threads.wasm")]
++                             (link-used! d)
+                              (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
+             ;; THE LAUNCH's record of a link run or kept (launch-put!): what the next launch checks before deciding
+-            launch! (fn [ldir]
+-                      (launch-put! (launch-file ctx0 abs workers) ldir stem rec lay
+-                                   (concat [abs img] (when eve [eve]) (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)])
+-                                           (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm)))))
+-            hit (linked (if unfit? (whole-key) (lkey-of p0)))]
++            launch! (fn [ldir] (launch-put! (launch-file ctx0 abs workers) ldir stem rec lay sigs))
++            hit (cond unfit? (linked (whole-key)) p0 (linked (lkey-of p0)))]
+         (if hit
+-          (do (launch! hit)
++          (do (release! held)
++              (when (settled?) (launch! hit))
+           (mesh-exec ctx (str hit "/" stem ".threads.wasm") (str hit "/" stem ".threads.names") workers args capture
+                      (fn [] (b/mesh-link-map (assoc ctx :map-records rec :map-vsroot lay) hit stem))))
++        (let [lock (or held (hold! ctx rd0))]
++        (if (and (nil? held)
++                 (or (:own lock) (:waited lock) (not (or p0 unfit?)) (= "busy" (second state0)) (not= state0 (state-of rd))))
++          (try (run-incremental-in (assoc ctx0 :memo (atom {})) file workers args capture lock)   ; the texts it waited past are read anew
++               (finally (release! lock)
++                        (when-let [o (:own lock)] (when-not (str/starts-with? o rd0) (fs/rm-rf o)))))
++        (try
+         (let [;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
+             files (when (every? :nsf libs) (conj (mapv (fn [l] [(:logical l) (:nsf l)]) libs) [logical nsf]))
+             ;; A PROGRAM NO SESSION HOLDS: one whose session ran out of the slab (its harvest, or its compile) is noted in
+@@ -402,21 +516,41 @@
+             hv (when (and need? files (not unfit?)) (inc-harvest! ctx img key lay rec files p0 eve))
+             _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
+                 (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
+-            keep-link! (fn [ldir]
++            broken? (and (not hv) (busy? rd))   ; the harvest ended in its writing (a full disk): its records are not used
++            _ (when broken? (reset-records! rd))
++            ;; THE LINK KEPT. Two launches of one program at the same moment are normal, so each writes its link in a directory
++            ;; of its own and moves it into place whole. A link of this key already there is another launch's of the same
++            ;; definitions: it stays (a launch may be running it) and this one's copy goes. The program's other links are
++            ;; replaced: `vs-aot --replaced` marks them and removes them later, never one a launch has just checked or runs.
++            ;; Before (2026-12-25), a second launch removed the first one's new link, both wrote one `<link>.tmp`, and an old
++            ;; link was removed at once
++            keep-link! (fn [k]
+                          (fn [t stem]
+-                           (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
+-                           (let [tmp (str ldir ".tmp")]
+-                             (fs/rm-rf tmp)
+-                             (fs/mkdirs tmp)
+-                             (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
+-                               (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
+-                             (fs/rename tmp ldir)
+-                             (launch! ldir))))
+-            whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (str rd "/linked-" (whole-key)))))]
++                           (let [ldir (str rd0 "/linked-" k) kept? (settled?)
++                                 tmp (when kept? (fs/temp-dir rd0 (str "linked-" k ".tmp")))]
++                             (when tmp
++                               (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
++                                 (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
++                               (when-not (or (linked k) (fs/rename tmp ldir) (linked k))   ; asked again: the other's came first
++                                 (let [part (str tmp ".part")]   ; a link without its files (a cache cleaner's): out of the way
++                                   (fs/rename ldir part)
++                                   (fs/rename tmp ldir)
++                                   (fs/rm-rf part)))
++                               (fs/rm-rf tmp))
++                             (when (and kept? (linked k)) (launch! ldir))
++                             (put-whole! (str rd "/state") "done")   ; a launch that decided before this looks again
++                             (release! lock)
++                             (when-let [old (seq (for [o (or (fs/list-names rd0) [])
++                                                       :when (and kept? (str/starts-with? o "linked-") (not= o (str "linked-" k)))]
++                                                   (str rd0 "/" o)))]
++                               (h/proc-run (into [(b/aot ctx) "--replaced"] old) {:out :capture :err :capture :in :null})))))
++            whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (whole-key))))]
+         (if (fs/file? unfit)
+           (whole!)
+-        (let [_ (when hv (fs/write-file marks-file (ses/marks-text @marks)))
+-              p (if hv (part {}) p0)
++        (let [_ (when hv
++                  (put-whole! marks-file (ses/marks-text @marks))
++                  (put-whole! (str rd "/state") "done"))
++              p (if (or hv broken?) (part {}) p0)
+             defs (inc-defs p)
+             bkey (bkey-of p)
+             bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
+@@ -424,11 +558,14 @@
+             ;; reads stale now, against a definition the harvest compiled: then the session compiles that one's form
+             dumped (when (string? hv) (if (empty? (:stale p)) hv (do (fs/rm-rf hv) nil)))
+             _ (when (and (seq defs) (not dumped) (not (fs/file? bundle)))
+-                (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
+-                (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
+-                  (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
+-                  (fs/rename tmp bundle)))
+-            ldir (str rd "/linked-" (lkey-of p))]
++                ;; another launch may be writing, or reading, one of these: this one's is written apart, and others go when old
++                (doseq [o (or (fs/list-names rd) [])] (when (and (str/starts-with? o "bundle-") (older? ctx (str rd "/" o) 600)) (fs/rm-rf (str rd "/" o))))
++                (when-let [d (fs/temp-dir rd "work")]
++                  (let [tmp (str d "/b.vsrb")]
++                    (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
++                    (fs/rename tmp bundle)
++                    (fs/rm-rf d))))
++            lkey (lkey-of p)]
+         (with-scratch ctx "vs-run"
+           (fn [t]
+             (let [src (str t "/" logical)
+@@ -452,9 +589,15 @@
+                 (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
+                 (do (b/err! ctx (:log c))
+                     (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
+-                :else (do ((keep-link! ldir) t stem)
++                :else (do ((keep-link! lkey) t stem)
+                           (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
+-                                     (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem))))))))))))))))
++                                     (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem)))))))))))
++        (finally (release! lock))))))))))
++
++(defn- run-incremental
++  "run-incremental-in, the lock not yet taken"
++  [ctx file workers args capture]
++  (run-incremental-in ctx file workers args capture nil))
+ 
+ (defn- eval-text
+   "`eval`'s program: the file's text with eval-render.vs's print of the last value"
+diff -ruN a/src/vs/main/test.vs b/src/vs/main/test.vs
+--- a/src/vs/main/test.vs	2026-12-25 22:32:42.228587360 +0000
++++ b/src/vs/main/test.vs	2026-12-25 22:32:42.232829994 +0000
+@@ -364,9 +364,10 @@
+ ;; ── test_leg ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 
+ (defn- test-leg
+-  "test_leg: the command's exit 0 is PASS, anything else FAIL — its output to <log>; on FAIL its last 8 lines on stderr."
+-  [ctx name log argv]
+-  (let [r (h/proc-run argv {:in :null :out :file :out-file log :err :file :err-file (str log ".err")})
++  "test_leg: the command's exit 0 is PASS, anything else FAIL — its output to <log>; on FAIL its last 8 lines on stderr.
++   `opts`: proc-run's own (an environment)."
++  [ctx name log argv & [opts]]
++  (let [r (h/proc-run argv (merge {:in :null :out :file :out-file log :err :file :err-file (str log ".err")} opts))
+         all (str (or (fs/read-text log) "") (or (fs/read-text (str log ".err")) ""))]
+     (fs/write-file log all)
+     (if (= 0 (:exit r))
+@@ -375,6 +376,27 @@
+                            (str/join (map (fn [l] (str "    " l "\n")) (take-last 8 (lines (strip-nl all)))))))
+           "FAIL"))))
+ 
++;; THE ENGINE'S OWN C TESTS (src/engine/aot/test): each includes the engine source it tests and brings its own small
++;; emitter, so it needs only the host's cc and the libraries aot/build.c links. Nothing ran them before 2026-12-25, and a build that lost an object at its link
++;; failed on users' machines unseen
++(def ^:private engine-c-tests
++  ["cache-gone"      ; a build whose cache files disappear makes them again; a replaced link in use stays (vs-aot.c)
++   "hold"            ; one compile of a program at a time (vs-aot --hold)
++   "launch-held"     ; a launch holds the link it runs (vs.c)
++   "cross-pack-c"])  ; a pack keeps every module's C (vs-aot.c)
++
++(defn- engine-c-leg
++  "The leg `engine-c`: each of engine-c-tests compiled with $CC (default cc) into `rd` and run -> PASS when all pass"
++  [ctx rd]
++  (let [aot (str (:vsroot ctx) "/src/engine/aot")
++        opts {:env (assoc (child-env ctx) "VS_AOT_DIR" aot "VS_HOST_CC" "1" "TMPDIR" rd)}
++        one (fn [t]
++              (let [x (str rd "/" t "-test")]
++                (and (= "PASS" (test-leg ctx (str "engine-c " t " (its compile)") (str x ".cc.log")
++                                         [(or (env ctx "CC") "cc") "-Wno-format-truncation" "-o" x (str aot "/test/" t ".c") "-ldl" "-lpthread" "-lm" "-lsqlite3"] opts))
++                     (= "PASS" (test-leg ctx (str "engine-c " t) (str x ".log") [x] opts)))))]
++    (if (every? true? (mapv one engine-c-tests)) "PASS" "FAIL")))
++
+ ;; ── the clock in ET, the receipt's JSON ──────────────────────────────────────────────────────────────────────────────
+ 
+ (defn- civil
+@@ -452,7 +474,7 @@
+ 
+ (defn test-rebank
+   "test_rebank: the receipt written from the green run just made (beside it, then moved: whole or unchanged)."
+-  [ctx receipt nfiles npass nfail nwalled jobs tmo up1 ep rows]
++  [ctx receipt nfiles npass nfail nwalled jobs tmo up1 ep ec rows]
+   (let [now (et-stamp ((or (:now ctx) (fn [] 0))))
+         art (b/artifact ctx) core (b/core ctx)
+         g (fn [args] (h/proc-run (vec (concat ["git" "-C" (:vsroot ctx)] args)) {:in :null :out :capture :err :null}))
+@@ -467,9 +489,9 @@
+                          [] rows)
+         rec {:obj [["command" (str "VS_TEST_TIMEOUT=" tmo " vs/bin/vs test --jobs " jobs " --rebank")]
+                    ["summary" (str "VS-TEST: files=" nfiles " pass=" npass " fail=" nfail " walled=" nwalled
+-                                   " up1-smoke=" up1 " eval-parity=" ep)]
++                                   " up1-smoke=" up1 " eval-parity=" ep " engine-c=" ec)]
+                    ["files" nfiles] ["pass" npass] ["fail" nfail] ["walled" nwalled] ["rc" 0]
+-                   ["legs" {:obj [["up1-smoke" up1] ["eval-parity" ep]]}]
++                   ["legs" {:obj [["up1-smoke" up1] ["eval-parity" ep] ["engine-c" ec]]}]
+                    ["artifact" (rel ctx art)] ["artifact_sha256" (b/file-sha ctx art)]
+                    ["core" (rel ctx core)] ["core_sha256" (if (fs/file? core) (b/file-sha ctx core) "")]
+                    ["commit" head]
+@@ -502,7 +524,7 @@
+         verbose (:verbose options)
+         rebank (:rebank options)
+         receipt (or (env ctx "VS_TEST_RECEIPT") (str (:vsroot ctx) "/.vs-test-receipt.json"))
+-        ;; the two legs run their own commands in the default mode: a `--long-overflow throw` run of the suite is the
++        ;; the legs run their own commands in the default mode: a `--long-overflow throw` run of the suite is the
+         ;; files alone (the legs are the default run's)
+         legs (not (or (seq patterns) (= "0" (get (:env ctx) "VS_TEST_LEGS")) (= "throw" (:long-overflow ctx))
+                       (and (env ctx "VS_TEST_DIR") (not= "1" (get (:env ctx) "VS_TEST_LEGS")))))
+@@ -558,7 +580,7 @@
+               (b/errln! ctx (str "unresolved callees: " urows " in " ufiles " file(s) (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)")))
+             (let [root (:vsroot ctx)   ; the UP1 harness is this tree's test/up1-conformance (moved from atom.broker 2026-12-04)
+                   words (fn [v] (vec (remove (fn [w] (= w "")) (str/split (str/trim v) #"[ \t\n]+"))))
+-                  [up1 ep] (if legs
++                  [up1 ep ec] (if legs
+                              [(test-leg ctx "up1-smoke" (str rd "/up1.log")
+                                         (if-let [v (env ctx "VS_TEST_UP1_CMD")] (words v)
+                                                 ["bash" (str root "/test/up1-conformance/run") "--smoke" "--check-receipt"
+@@ -569,16 +591,17 @@
+                                         ;; (test/eval-parity/run's VS_EVAL_PARITY_VS; its default is bin/vs, the bash's)
+                                         (if-let [v (env ctx "VS_TEST_EVAL_PARITY_CMD")] (words v)
+                                                 ["env" (str "VS_EVAL_PARITY_VS=" (fs/dirname (b/aot ctx)) "/vs")
+-                                                 "bash" (str (:vsroot ctx) "/test/eval-parity/run")]))]
+-                             [nil nil])]
++                                                 "bash" (str (:vsroot ctx) "/test/eval-parity/run")]))
++                              (engine-c-leg ctx rd)]
++                             [nil nil nil])]
+               ;; a throw run's summary names its mode, so the two runs of the suite are told apart in one log; the
+               ;; default's line is what it was (scripts/tier3 and the receipt read it)
+               (b/out! ctx (str "VS-TEST: files=" n " pass=" pass " fail=" fail " walled=" walled
+-                               (if legs (str " up1-smoke=" up1 " eval-parity=" ep) "")
++                               (if legs (str " up1-smoke=" up1 " eval-parity=" ep " engine-c=" ec) "")
+                                (if (= "throw" (:long-overflow ctx)) " long-overflow=throw" "") "\n"))
+-              (if (and (= 0 fail) (= 0 walled) (not= "FAIL" up1) (not= "FAIL" ep))
+-                (if (and rebank (not (test-rebank ctx receipt n pass fail walled jobs-word tmo up1 ep rows))) 1 0)
++              (if (and (= 0 fail) (= 0 walled) (not= "FAIL" up1) (not= "FAIL" ep) (not= "FAIL" ec))
++                (if (and rebank (not (test-rebank ctx receipt n pass fail walled jobs-word tmo up1 ep ec rows))) 1 0)
+                 (do (when rebank
+-                      (b/errln! ctx (str "VS-TEST: --rebank refused: the run is not fail=0 walled=0 with both legs PASS; " receipt " is unchanged")))
++                      (b/errln! ctx (str "VS-TEST: --rebank refused: the run is not fail=0 walled=0 with every leg PASS; " receipt " is unchanged")))
+                     1))))
+           (finally (fs/rm-rf rd)))))))
+diff -ruN a/toolchain/engine-prebuilt/build-and-pack.sh b/toolchain/engine-prebuilt/build-and-pack.sh
+--- a/toolchain/engine-prebuilt/build-and-pack.sh	2026-12-25 22:32:42.229008240 +0000
++++ b/toolchain/engine-prebuilt/build-and-pack.sh	2026-12-25 22:32:42.233151510 +0000
+@@ -85,6 +85,9 @@
+   [ -x "$out/vs" ] || [ -x "$out/vs.exe" ] || { echo "engine build failed; see $out/boot.log or cc-*.log" >&2; exit 1; }
+ fi
+ export VS_HOST_CC="${VS_HOST_CC:-1}"
++# Every module this script builds keeps its universal C: --pack-objects (the runs' modules below) and the darwin-aarch64
++# cross pack read it, and a --build without this removes it once the module's object is published (vs-aot.c THE C IS SCRATCH).
++export VS_AOT_KEEP_C=1
+ VS_AOT="$out/vs-aot"
+ [ -x "$VS_AOT" ] || VS_AOT="$out/vs-aot.exe"
+ [ -x "$VS_AOT" ] || { echo "no vs-aot" >&2; exit 1; }
+diff -ruN a/toolchain/vs-install.vs b/toolchain/vs-install.vs
+--- a/toolchain/vs-install.vs	2026-12-25 22:32:42.229045192 +0000
++++ b/toolchain/vs-install.vs	2026-12-25 22:32:42.233190689 +0000
+@@ -115,7 +115,7 @@
+       (run! "vs compile" [(str vs "/bin/vs") "compile" src "-o" wasm]
+             {:cwd pwd :env (merge {"VS_ENGINE" "wasmtime"} (when roots {"VS_CLJ_ROOTS" roots}))}))
+     ;; 2. the universal C: vs-aot --build (tier 3 here, once per module and toolchain), then the key's c/ shipped
+-    (let [obj (str/trim (:out (run! "vs-aot --build" [(str aot "/out/vs-aot") "--build" wasm] {:out :capture})))
++    (let [obj (str/trim (:out (run! "vs-aot --build" [(str aot "/out/vs-aot") "--build" wasm] {:out :capture :env {"VS_AOT_KEEP_C" "1"}})))
+           keydir (parent (parent obj))
+           key (base keydir)
+           wb (read-bytes wasm)

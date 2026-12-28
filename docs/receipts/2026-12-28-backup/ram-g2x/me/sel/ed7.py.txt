@@ -1,0 +1,86 @@
+import re
+p="src/vs/main/run.vs"; s=open(p,encoding="utf-8").read()
+a="(= (count loaded) (count units)) stamp!)))"; assert s.count(a)==1
+s=s.replace(a,"(= (count loaded) (count units)) stamp! false)))"); open(p,"w",encoding="utf-8").write(s)
+p="test/vs/open_session_test.vs"; s=open(p,encoding="utf-8").read()
+s=s.replace('["session"] "out" "err" core-part','["session"] "out" core-part')
+def one(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+one('''the stream a session of its own would get, whole, and where that does not hold it answers nil and leaves nothing."''','''the stream a session of its own would get, whole, and where that does not hold it answers nil and leaves nothing. Taken
+   through its requests a file at a time, it is at the next file while the front works on the one before."''')
+one('''(fn [argv out err] (when no-start''','''(fn [argv out] (when no-start''')
+one('''assoc out "" err "said\\n")''','''assoc out "")''')
+one('''      :text (fn [p]''','''      :said (fn [_] "said\\n")
+      :text (fn [p]''')
+s=s.rstrip()+'''
+
+;; ── a file at a time ──
+(def files [[:inst "core.vsrb"] [:inst "types.vsrb"] [:file "a.vs" "(ns a)" "lib%a.vs"] [:load "facts-1.src" "x"] [:inst "unit-1.vsrb"] [:file "b.vs" "(ns b)" "lib%b.vs"] [:inst "bundle-c.vsrb"] [:file "c.vs" "(ns c)" "c.vs"]])
+(def parts (ses/part-requests files))
+
+(deftest the-requests-of-a-file-end-in-its-part
+  (is (= [nil [6 "lib%a.vs" "a.vs"] [12 "lib%b.vs" "b.vs"] [17 "c.vs" "c.vs"] nil] (mapv :file parts)))
+  (is (= [["inst" 1] ["inst" 2] ["emit" 3] ["part" 4]] (:reqs (first parts))) "what comes before the first file is a part no file made")
+  (is (= [["eval" 5] ["load" 6] ["emit" 7] ["part" 8]] (:reqs (second parts))))
+  (is (= [["load" 9] ["inst" 10] ["eval" 11] ["load" 12] ["emit" 13] ["part" 14]] (:reqs (nth parts 2))) "what a file is given goes with it")
+  (is (= [[] [] [10] [15]] (mapv :insts (butlast parts))))
+  (is (= [4 8 14 19 nil] (mapv :part parts)))
+  (is (= (str (ses/request "eval" 5 "(ns a)") (ses/request "load" 6 "a.vs") (ses/request "emit" 7 "") (ses/request "part" 8 "")) (:text (second parts))))
+  (is (= (ses/request "quit" 20 "") (:text (last parts)))))
+
+(defn- slow
+  "a session that answers one part each time it is waited for, out of the requests it was given: -> [io log]. ends-at: it ends
+   instead of answering that part, having said why; tears: a part's rows come in two"
+  [{:keys [ends-at tears]}]
+  (let [log (atom {:in "" :out nil :files #{} :events [] :torn nil :over? false})
+        rows-of (fn [p] (str (str/join (map (fn [[op id]] (str (if (= op "inst") "I " "D ") id " 0 0 1 1 1 1 -\\n")) (:reqs p)))))
+        step (fn [l]
+               (let [n (count (:done l [])) p (nth parts n nil) given (apply str (map :text (take (inc n) parts)))]
+                 (cond (:torn l) (-> l (update :out str (:torn l)) (assoc :torn nil))
+                       (:over? l) l
+                       (= (:part p) ends-at) (-> l (update :out str "E 11 2 no memory left in the slab\\n") (assoc :over? true))
+                       (and (:part p) (str/starts-with? (:in l) given))
+                       (let [r (rows-of p) h (quot (count r) 2) l (-> l (update :files conj (str "p" (:part p))) (assoc :done (conj (:done l []) (:part p))))]
+                         (if tears (-> l (update :out str (subs r 0 h)) (assoc :torn (subs r h))) (update l :out str r)))
+                       :else l)))]
+    [{:open! (fn [_ _] (swap! log assoc :out "") {})
+      :write! (fn [_ t] (swap! log (fn [l] (-> l (update :in str t) (update :events conj [:given (count (:done l []))])))))
+      :ended? (fn [_ _] (swap! log step) (:over? @log))
+      :there? (fn [f] (contains? (:files @log) f))
+      :end! (fn [_] (swap! log assoc :over? true) {:exit (if ends-at 120 0) :signal nil})
+      :kill! (fn [_] (swap! log update :events conj :kill))
+      :said (fn [_] "said\\n")
+      :text (fn [_] (:out @log))
+      :gone! (fn [_] (swap! log assoc :out nil))}
+     log]))
+(defn- file-of [id] (str "p" id))
+(defn- through [io first-part f] (let [seen (atom []) r (open/through! (open/open! io ["session"] "out" first-part) parts file-of (fn [p t] (swap! seen conj [(:part p) t]) (f p)))] [r @seen]))
+
+(deftest each-part-is-taken-while-the-session-goes-on
+  (doseq [o [{} {:tears true}] begun [(ses/request "inst" 1 "core.vsrb") (:text (first parts))]]
+    (let [[io log] (slow o) ahead (atom []) [r seen] (through io begun (fn [p] (swap! ahead conj (str/includes? (:in @log) (ses/request "part" 8 ""))) nil))]
+      (is (= {:exit 0 :signal nil :missing nil :rest "" :err "said\\n"} r))
+      (is (= [4 8 14 19] (map first seen)))
+      (is (= "D 5 0 0 1 1 1 1 -\\nD 6 0 0 1 1 1 1 -\\nD 7 0 0 1 1 1 1 -\\nD 8 0 0 1 1 1 1 -\\n" (second (second seen))) "a part's rows are its own, whole")
+      (is (= (apply str (map :text parts)) (:in @log)) "it got every request once, in order")
+      (is (first @ahead) "the next file's requests were with it when the first part was taken")
+      (is (nil? (:out @log))))))
+
+(deftest a-part-that-stops-the-harvest
+  (let [[io log] (slow {}) [r seen] (through io "" (fn [p] (when (= 8 (:part p)) :refused)))]
+    (is (= {:stop :refused :err "said\\n"} r))
+    (is (= [4 8] (map first seen)) "none after it is taken")
+    (is (= :kill (peek (:events @log))))
+    (is (nil? (:out @log)))))
+
+(deftest a-session-that-ended-in-a-file
+  (let [[io _] (slow {:ends-at 14}) [r seen] (through io "" (fn [_] nil))]
+    (is (= [4 8] (map first seen)) "the files before it were taken")
+    (is (= {:exit 120 :signal nil :missing 14 :rest "E 11 2 no memory left in the slab\\n" :err "said\\n"} r)))
+  (let [[io log] (slow {:ends-at 4}) [r seen] (through io "" (fn [_] nil))]
+    (is (nil? r) "one that answered nothing is run again")
+    (is (= [] seen))
+    (is (nil? (:out @log)))))
+'''
+open(p,"w",encoding="utf-8").write(s)

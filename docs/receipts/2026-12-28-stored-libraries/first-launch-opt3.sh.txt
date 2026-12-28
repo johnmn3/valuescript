@@ -1,0 +1,28 @@
+#!/bin/bash
+# first-launch.sh <tree> <label>: usermanager's first launch with <tree>'s vs as a user has it: an empty program cache, a clean
+# environment, no VS_* switch but the library folders. Before and after differ in <tree> alone
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; T=$1; L=$2; O=$B/runs/$L; PORT=8171
+[ -e $O ] && { echo "$O exists"; exit 1; }; mkdir -p $O
+cp -a $B/home-installed $O/home; [ -n "$PRE" ] && cp -a "$PRE" $O/home/.cache/vs/library-records; mkdir $O/um; (cd /home/user/um && git archive HEAD | tar -x -C $O/um); cp /home/user/um/um_run.vs $O/um/
+/usr/bin/curl -s -o /dev/null --max-time 2 http://127.0.0.1:$PORT/ && { echo "port taken"; exit 1; }
+R="$(tr -d '\n' < /home/user/um-deps/roots-k6.txt)"
+exec > >(tee $O/log) 2>&1
+echo "label $L"; echo "started $(TZ=America/New_York date '+%Y-%m-%d %-I:%M:%S %p ET')"; echo "vs tree $(git -C $T log -1 --format=%H)"; echo "changed files $(git -C $T status --porcelain | wc -l)"
+echo "machine $(nproc) cores, $(/home/user/k6logs/ram) MB, load $(cut -d' ' -f1-3 /proc/loadavg)"
+echo "stand-in: the ready-made C compiler comes from a folder on this machine, its download time is not real (cc-guard)"
+[ -n "$PRE" ] && echo "stand-in: the library store is filled before the start from $PRE: $(find $PRE -type f | wc -l) files, $(du -sm --apparent-size $PRE | cut -f1) MB; no user has it, nothing ships it"
+echo "a sampler reads the process list 4 times a second (procs, procs.t)"
+echo "command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=<box> SSL_CERT_FILE=<box> PORT=$PORT VS_CLJ_ROOTS=<40 library folders> <tree>/bin/vs run um_run.vs"
+cd $O/um; k=$(dmesg | grep -c 'Killed process'); s=$(date +%s%N); echo $s > $O/start
+setsid env -i HOME=$O/home PATH=/tmp/claude-0/s/034846819771/scratchpad/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt PORT=$PORT VS_CLJ_ROOTS="$R" $T/bin/vs run um_run.vs > >(while IFS= read -r x; do echo "$(( ($(date +%s%N)-s)/1000000 )) ms | $x"; done > $O/vs.log) 2>&1 < /dev/null & P=$!
+python3 -I $B/samp.py $O/procs $P $s > /dev/null 2>&1 &
+c=000; while kill -0 $P 2>/dev/null && [ $(( ($(date +%s%N)-s)/1000000000 )) -lt ${LIM:-3000} ]; do c=$(/usr/bin/curl -s -o $O/first.html -w '%{http_code}' --max-time 20 http://127.0.0.1:$PORT/ 2>/dev/null); [ "$c" != 000 ] && break; sleep 0.2; done
+echo "TIME TO FIRST PAGE: $(( ($(date +%s%N)-s)/1000000 )) ms, HTTP $c"
+if [ "$c" = 000 ]; then kill -0 $P 2>/dev/null && echo "still running at the limit" || { wait $P; echo "vs ended by itself, exit code $?"; }; else
+J=/tmp/claude-0/s/034846819771/scratchpad/la/p5/jvm; cmp $O/first.html $J/b1 && echo "first page equal to the JVM's"
+bash /tmp/claude-0/s/034846819771/scratchpad/cli/g3/uf/pages.sh $PORT $O/pages; diff $O/pages/codes $J/pg/codes > /dev/null && echo "answer codes equal"; for x in list form save list2; do cmp $O/pages/$x.b $J/pg/$x.b && echo "page $x equal"; done; fi
+kill -TERM -$P 2>/dev/null; sleep 1; kill -KILL -$P 2>/dev/null
+mkdir -p $O/kept; (cd $O/home && find . -printf '%T@ %C@ %s %y %p\n' | gzip > $O/kept/files.txt.gz)
+[ "$(df --output=avail -m / | tail -1)" -gt 1000 ] && cp -a $O/home/.cache/vs/run-records $O/kept/ || echo "run-records not kept: too little disk"
+[ -z "$PRE" ] && cp -a $O/home/.cache/vs/library-records $O/kept/
+echo "programs killed for memory: $(( $(dmesg | grep -c 'Killed process') - k ))"; echo "--- vs's own output"; cut -c1-300 $O/vs.log | tail -60

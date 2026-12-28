@@ -1,0 +1,1 @@
+echo "start $(TZ=America/New_York date +%T) ram $(/home/user/k6logs/ram)"; XMX=2800m MIN=4000 LIM=110 bash /dev/shm/g2x/me/sel/jv/gon.sh load /dev/shm/g2x/me/sel/jv/$1.clj 2>&1 | grep -av Reflection | cut -c1-400; echo "rc=${PIPESTATUS[0]} end $(TZ=America/New_York date +%T)"

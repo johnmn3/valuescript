@@ -1,0 +1,2 @@
+(ns n (:require [ce.arm :as a]))
+(println (a/g) (a/f) (a/f 4 5))

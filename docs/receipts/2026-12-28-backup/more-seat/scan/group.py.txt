@@ -1,0 +1,27 @@
+import os,re,collections
+S='/tmp/claude-0/s/034846819771/scratchpad/seat/scan/'
+um={f[:-4] for f in os.listdir('/home/user/um-deps/jars') if f.endswith('.jar')}
+fam=[('java.sql',r'java\.sql|javax\.sql'),('serialization',r'ObjectInput|ObjectOutput|ObjectStream'),('method handles',r'MethodHandle|MethodType|VarHandle|CallSite'),('class loading, resources',r'ClassLoader|getResource|ServiceLoader'),('reflection, modules, stack',r'getGeneric|reflect|getEnclosing|Annotation|isAnonymous|getModule|lang\.Module|lang\.module|StackWalker|ProtectionDomain|Class\.|Package\.'),('file channels, nio channels',r'nio\.channels|getChannel|MappedByte|inheritedChannel'),('nio.file',r'nio\.file'),('java.util.concurrent',r'java\.util\.concurrent'),('java.net, TLS',r'java\.net|net\.ssl'),('security, crypto',r'java\.security|javax\.(crypto|security)|SecurityManager'),('processes, threads, management',r'Process|Runtime|Thread|management'),('beans, awt, swing',r'java\.beans|java\.awt|javax\.swing'),('text, locale, time',r'java\.text|Locale|Calendar|java\.time|TimeZone'),('javax, other',r'javax\.')]
+rows=[]
+for l in open(S+'r3.txt'):
+    p=l.rstrip('\n').split('\t')
+    if p[0]!='MISS' or re.search(r'System\.(out|err|in)$',p[3]): continue
+    js=set(p[4].split(',')); rows.append((p[3],js,int(p[2]),next((n for n,r in fam if re.search(r,p[3])),'other')))
+A=[r for r in rows if r[1]&um]; B=[r for r in rows if not r[1]&um]
+out=open('/tmp/claude-0/s/034846819771/scratchpad/seat/teavm-missing.txt','w')
+def jg(j): return 'jetty' if j.startswith('jetty') else re.sub(r'-\d.*','',j)
+for t,R in (("ON USERMANAGER'S CLASS PATH",A),('ONLY THE OTHER LIBRARIES',B)):
+    out.write('%s: %d names\n'%(t,len(R))); print(t,len(R))
+    c=collections.defaultdict(list)
+    for r in R: c[r[3]].append(r)
+    for f,v in sorted(c.items(),key=lambda x:-len(x[1])):
+        libs=collections.Counter(j for r in v for j in {jg(x) for x in r[1]})
+        print('  %3d %s: %s'%(len(v),f,', '.join('%s %d'%x for x in libs.most_common(6))))
+        out.write('\n%s (%d)\n'%(f,len(v)))
+        for r in sorted(v,key=lambda r:(-len(r[1]),-r[2])): out.write('  %s  [%s] %d uses\n'%(r[0][2:],', '.join(sorted({jg(x) for x in r[1]})),r[2]))
+    s=collections.Counter(); only=collections.Counter()
+    for r in R:
+        g={jg(x) for x in r[1]}
+        for j in g: s[j]+=1
+        if len(g)==1: only[next(iter(g))]+=1
+    print('  by library:',', '.join('%s %d (%d its alone)'%(j,n,only[j]) for j,n in s.most_common()))

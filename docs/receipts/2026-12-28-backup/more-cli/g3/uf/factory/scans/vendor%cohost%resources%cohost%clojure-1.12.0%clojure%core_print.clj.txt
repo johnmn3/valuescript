@@ -1,0 +1,326 @@
+factory-v1 cca39a6750289144 5a24088f66739349d9203e9bd1ff404dc5f56c38fcbe34ef81c10da36dbbdb2c af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 275
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+I java.io.Writer
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+P clojure.lang.IObj
+F clojure.lang.IObj
+M write
+M write
+M write
+M getName
+K class
+M write
+M write
+P clojure.lang.IMeta
+F clojure.lang.IMeta
+M write
+K class
+M isArray
+M getName
+M write
+M getName
+M write
+M write
+S System identityHashCode
+M write
+S Object -
+F clojure.lang.Keyword
+M write
+F clojure.lang.Keyword
+S Number -
+M write
+S Double -
+S Double POSITIVE_INFINITY
+M write
+S Double NEGATIVE_INFINITY
+M write
+M isNaN
+M write
+M write
+S Float -
+S Float POSITIVE_INFINITY
+M write
+S Float NEGATIVE_INFINITY
+M write
+M isNaN
+M write
+M write
+S Number -
+F clojure.lang.Fn
+F clojure.lang.IPersistentCollection
+F clojure.lang.Fn
+F java.util.Map
+F clojure.lang.Fn
+F java.util.Collection
+F clojure.lang.Fn
+S Boolean -
+M write
+S Boolean -
+F clojure.lang.Symbol
+F clojure.lang.Symbol
+F clojure.lang.Var
+F clojure.lang.Var
+M write
+M name
+M ns
+M sym
+F clojure.lang.ISeq
+F clojure.lang.ISeq
+F clojure.lang.IPersistentList
+F clojure.lang.ISeq
+F clojure.lang.IPersistentCollection
+F clojure.lang.ISeq
+F clojure.lang.IPersistentCollection
+F clojure.lang.ISeq
+F java.util.Collection
+F clojure.lang.ISeq
+F java.util.Collection
+F java.util.Collection
+F clojure.lang.IPersistentCollection
+M write
+M write
+M getName
+K class
+M write
+M write
+F clojure.lang.IPersistentCollection
+F java.util.Collection
+S String -
+S String -
+M append
+M charAt
+M write
+M append
+M append
+M write
+S String -
+F clojure.lang.IPersistentVector
+M append
+F clojure.lang.IPersistentMap
+F java.util.Map
+F clojure.lang.IPersistentMap
+M write
+M write
+M getName
+K class
+M write
+M write
+F clojure.lang.IPersistentCollection
+F java.util.Collection
+F clojure.lang.IPersistentCollection
+F java.util.RandomAccess
+F java.util.RandomAccess
+F java.util.List
+F clojure.lang.IPersistentCollection
+F java.util.Map
+F java.util.List
+F java.util.RandomAccess
+F java.util.Map
+F java.util.Set
+F clojure.lang.IRecord
+M write
+M write
+M getName
+K class
+F clojure.lang.IRecord
+M write
+M write
+M getName
+K class
+F clojure.lang.IRecord
+F java.util.Map
+F clojure.lang.IRecord
+F clojure.lang.IPersistentMap
+F clojure.lang.IRecord
+F clojure.lang.IPersistentMap
+F clojure.lang.IPersistentCollection
+F java.util.Map
+F clojure.lang.IRecord
+F clojure.lang.IPersistentCollection
+F clojure.lang.IRecord
+F java.util.Map
+F clojure.lang.IPersistentSet
+S String -
+F java.lang.Character
+M append
+M write
+M append
+M append
+F java.lang.Character
+F java.lang.Long
+F java.lang.Double
+F clojure.lang.Ratio
+F java.math.BigDecimal
+F clojure.lang.BigInt
+F clojure.lang.PersistentHashMap
+F clojure.lang.PersistentHashSet
+F clojure.lang.PersistentVector
+F clojure.lang.LazilyPersistentVector
+S Float TYPE
+S Integer TYPE
+S Long TYPE
+S Boolean TYPE
+S Character TYPE
+S Double TYPE
+S Byte TYPE
+S Short TYPE
+S Class -
+M isArray
+F clojure.lang.Util
+M write
+M getName
+S Class -
+M isPrimitive
+M write
+M write
+M write
+M isArray
+M write
+Q java.lang.Class
+M write
+M getName
+M write
+M write
+M write
+M getName
+F java.math.BigDecimal
+M write
+M write
+F clojure.lang.BigInt
+M write
+M write
+F java.util.regex.Pattern
+M write
+M pattern
+M append
+M append
+M write
+M write
+M append
+M append
+F java.util.regex.Pattern
+F clojure.lang.Namespace
+M write
+M name
+M write
+P clojure.lang.IPending
+F clojure.lang.IPending
+M isRealized
+P clojure.lang.Agent
+F clojure.lang.Agent
+F clojure.lang.IDeref
+S StackTraceElement -
+M getClassName
+M getMethodName
+M getFileName
+M getLineNumber
+M getClassName
+M getMethodName
+M getFileName
+M getLineNumber
+M getName
+K class
+M getLocalizedMessage
+M getStackTrace
+M getCause
+M getStackTrace
+M getLocalizedMessage
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+S Throwable -
+F clojure.lang.TaggedLiteral
+M write
+M write
+F clojure.lang.ReaderConditional
+M write
+M write
+Q java.io.PrintWriter
+S StringBuilder .
+S Writer -
+M length
+M toString
+M setLength
+M flush
+P String
+S String -
+M append
+M append
+F java.io.BufferedWriter
+F java.io.PrintWriter
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 9
+return
+space
+formfeed
+tab
+nil
+M
+newline
+backspace
+N
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 25
+-
+-
+Throwable->map
+PrintWriter-on
+*print-namespace-maps*
+char-name-string
+print-sequential
+print-meta
+*print-length*
+lift-ns
+print-object
+print-throwable
+StackTraceElement->vec
+print-prefix-map
+char-escape-string
+deref-as-map
+print-simple
+print-initialized
+print-map
+print-ctor
+print-tagged-object
+*verbose-defrecords*
+*print-level*
+primitives-classnames
+strip-ns
+= end 0

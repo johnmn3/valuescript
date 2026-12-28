@@ -1,0 +1,7 @@
+# jw.sh <prog>...: the same stream joined to the default core's and linked whole by today's builder (the worker mesh's module, its boot cut), built and run: the reference for a delta
+source /home/user/k6logs/env; A=/tmp/claude-0/s/034846819771/scratchpad/la; K=$PWD/src/vs/kernel/wasm; O=$PWD/src/engine/aot/out; T=$PWD; cd $A; export VS_MESH_CWASM_DIR=$A/pr/snapw
+SO=/root/.cache/vs/aot/1d4241d392d49d341ce87a70b47ad8662ecf7c58ab3e8da3b85e58e46f4226b4/linux-x86_64.174fde3f/module.so; J=/root/.cache/vs-hosts/eve-stream/jp-60531deebaf4c5fff1187f90
+for p in "$@"; do W=$A/pr/j-$p; rm -rf $W; mkdir -p $W/r1; ln -s $J $W/r0; cp pr/w-$p/m*.wasm $W/r1/; python3 $T/toolchain/served-stream join $W/p.rec $J pr/w-$p/p.rec || exit 1
+s=$(date +%s%N); $O/vs-load --dir $W::/ --dir $K::/vs1 --dir $J::$J $SO pairlink valuescript.wasm program mesh boot 9510 p.rec > $W/o 2> $W/e; echo "$p joined link rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; [ -s $W/p.wasm ] || { tail -2 $W/e | cut -c1-200; continue; }
+python3 pr/side.py $W/e $W/p.wasm; s=$(date +%s%N); timeout 250 $O/vs-aot --build $W/p.wasm > $W/so 2> $W/be; echo "native rc $? $(( ($(date +%s%N)-s)/1000000 )) ms"; tr '\r' '\n' < $W/be | tail -2 | cut -c1-220
+for i in 1 2; do timeout 60 emb/vs-embed-native mesh $W/p.wasm --workers 3 > $W/out 2> $W/err; echo "whole run rc $?"; cut -c1-300 $W/out | head -12; tail -2 $W/err | cut -c1-300; done; done; echo JW-DONE

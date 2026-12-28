@@ -1,0 +1,2 @@
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=$N/front/front9.wasm RC=t0; cd /dev/shm/rx/t/rt; s=$SECONDS
+flock /home/user/k6logs/heavy.lock timeout 600 bash $N/r.sh /dev/shm/rx/t/rt vs run rt.vs > rt.out 2> rt.err; echo "rc $? $((SECONDS-s)) s"; echo RT-DONE

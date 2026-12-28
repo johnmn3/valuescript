@@ -1,0 +1,8 @@
+(load-file "/dev/shm/g2x/me/lib/jb/arm.clj")
+(in-ns 'ss) (def exists? #(.exists (java.io.File. ^String %))) (def dir? #(.isDirectory (java.io.File. ^String %))) (def list-dir #(vec (.list (java.io.File. ^String %))))
+(def spit clojure.core/spit) (def rename! (fn [a z] (.renameTo (java.io.File. ^String a) (java.io.File. ^String z))))
+(let [nss (vec (distinct (keep (fn [d] (when-not (.startsWith ^String d "%01") (unesc d))) (list-dir "/dev/shm/g2x/ce-clt/u/vs/run-records/2310a2aca52b88aa/%dev%shm%g2x%ce-clt%p%m.vs/records")))) va? (fn [n] (= 1 (int (first n))))
+      go (fn [src] (let [c (str "/dev/shm/g2x/me/lib/c" (System/nanoTime))] (.mkdirs (java.io.File. c)) (partition-set "/dev/shm/g2x/ce-clt/u/vs/run-records/2310a2aca52b88aa/%dev%shm%g2x%ce-clt%p%m.vs/records" src nss c true "wrap" true)))
+      p (go "/dev/shm/g2x/ce-clt/u/vs/run-records/2310a2aca52b88aa/%dev%shm%g2x%ce-clt%p%m.vs/src")]
+  (println "b" "records" (count (:order p)) "fresh" (count (:fresh p)) "stale" (count (:stale p)) "| arms fresh" (map #(subs % 3) (filter va? (:fresh p))) "in the installs" (count (filter va? (run-installs p))) "of" (count (run-installs p)))
+  (let [q (go "/dev/shm/g2x/me/lib/src2")] (println "b edited ord2: stale" (map (fn [n] (if (va? n) (str "va " (subs n 3)) n)) (:stale q)) "arms fresh" (count (filter va? (:fresh q))))))

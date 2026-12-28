@@ -1,0 +1,75 @@
+--- a/toolchain/eve-closure.txt	2026-12-25 18:27:07.965176705 +0000
++++ b/toolchain/eve-closure.txt	2026-12-25 18:28:09.944400365 +0000
+@@ -266,3 +266,54 @@
+ src/java/util/regex/Matcher.vs
+ src/java/util/regex/PatternSyntaxException.vs
+ src/java/util/regex/Pattern.vs
++src/clojure/lang/Compiler.vs
++src/clojure/lang/LispReader$StringReader.vs
++src/clojure/lang/MultiFn.vs
++src/java/security/GeneralSecurityException.vs
++src/java/security/SecureRandom.vs
++src/java/sql/Clob.vs
++src/java/sql/Connection.vs
++src/java/sql/ParameterMetaData.vs
++src/java/sql/PreparedStatement.vs
++src/java/sql/ResultSet.vs
++src/java/sql/ResultSetMetaData.vs
++src/java/sql/SQLException.vs
++src/java/sql/Statement.vs
++src/java/sql/Wrapper.vs
++src/vs/cap.vs
++src/vs/cljs/json.vs
++src/vs/host/roots.vs
++src/vs/host.vs
++src/java/sql/DriverManager.vs
++src/java/sql/Timestamp.vs
++src/java/sql/Types.vs
++src/java/text/NumberFormat.vs
++src/java/time/Instant.vs
++src/java/time/LocalDateTime.vs
++src/java/time/ZoneId.vs
++src/java/time/format/DateTimeFormatter.vs
++src/java/time/format/FormatStyle.vs
++src/java/time/temporal/ChronoUnit.vs
++src/java/util/Base64.vs
++src/java/util/Locale.vs
++src/java/util/StringTokenizer.vs
++src/java/util/concurrent/ForkJoinTask.vs
++src/java/util/concurrent/ForkJoinPool.vs
++src/javax/crypto/Cipher.vs
++src/vs/base/crypto.vs
++src/javax/crypto/Mac.vs
++src/javax/crypto/spec/IvParameterSpec.vs
++src/javax/crypto/spec/SecretKeySpec.vs
++src/javax/sql/DataSource.vs
++src/vs/base/net/bytes.vs
++src/vs/http/net.vs
++src/vs/host/err.vs
++src/vs/host/lower.vs
++src/vs/host/frame.vs
++src/vs/host/wasi.vs
++src/vs/java_seqs.vs
++src/vs/cohost/leaves.vs
++src/vs/cohost/report.vs
++src/vs/cohost/sister.vs
++vendor/cohost/src/cohost/ring.cljc
++vendor/cohost/src/ring/adapter/jetty.cljc
+--- a/src/vs/toolchain/records.vs	2026-12-25 18:27:37.334766387 +0000
++++ b/src/vs/toolchain/records.vs	2026-12-25 18:28:09.962244676 +0000
+@@ -1220,9 +1220,13 @@
+    (cohost-order), each source once. Each list keeps its own minter (eve-mint over each list); the served stream reads
+    both. K6: every program composes cohost.core (THE DEFAULT CORE), and with the family off this order THE SESSION
+    compiled it from source on every compile — MEASURED before (usermanager, 2026-12-08 ~7:50 PM ET): 690 cohost.core,
+-   52 vacohost.core and 32 cohost.hosts.vs forms of the session's 1,873 (its load: 4 min 18 s)"
++   52 vacohost.core and 32 cohost.hosts.vs forms of the session's 1,873 (its load: 4 min 18 s). Eve's list also mints the
++   libraries written over the family (vs.cohost.leaves, cohost.ring …: its mint runs on the dev image, which carries the
++   family); they are linked after it, for their forms call it"
+   []
+-  (let [e (eve-order)] (into e (remove (set e) (cohost-order)))))
++  (let [e (eve-order) over? (fn [s] (or (starts? s "src/vs/cohost/") (starts? s "vendor/cohost/")))
++        fam (vec (remove (set e) (cohost-order)))]
++    (into (into (filterv (fn [s] (not (over? s))) e) fam) (filter over? e))))
+ 
+ ;; K6: the eve family's java layer the cohost family's records reach — cohost.hosts.vs/adapter calls
+ ;; java.lang.Double/parseDouble, java.lang.Long/parseLong, java.lang.Math/ceil·floor·sqrt, java.util.Arrays/sort and

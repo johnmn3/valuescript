@@ -1,0 +1,6 @@
+(ns m (:require [instaparse.core :as insta]))
+(def g (insta/parser "S = (AB | N)*; AB = A B; A = 'a'+; B = 'b'+; N = #'[0-9]+' <' '>?"))
+(def text (apply str (repeat 40 "aabbb12 7ab")))
+(defn once [] (let [t (System/nanoTime) r (g text)] [(quot (- (System/nanoTime) t) 1000) (hash (pr-str r)) (count r)]))
+(println "answer" (count (g text)) (pr-str (g "aab12")))
+(let [rs (vec (repeatedly 12 once))] (println "us" (sort (map first rs)) "same answer" (count (distinct (map second rs)))))

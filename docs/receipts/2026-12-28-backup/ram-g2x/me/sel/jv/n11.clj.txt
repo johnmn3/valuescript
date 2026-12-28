@@ -1,0 +1,20 @@
+(require '[clojure.test :as ct] '[clojure.java.io :as io])
+(def nf "/tmp/claude-0/s/034846819771/scratchpad/g2x/nf/")
+(shim/load-some (str nf "src/vs/main/fs.vs"))
+;; the file calls of vs.main.fs over java.io, under a folder of mine
+(def base "/dev/shm/g2x/me/n11/")
+(defn f* ^java.io.File [p] (let [p (str p)] (io/file (if (.startsWith p "/") p (str base p)))))
+(defn rm* [^java.io.File f] (doseq [c (.listFiles f)] (rm* c)) (.delete f))
+(doseq [[n g] {'mkdirs (fn [p] (.mkdirs (f* p)) true) 'write-file (fn [p t] (io/make-parents (f* p)) (spit (f* p) t) true)
+               'read-text (fn [p] (when (.isFile (f* p)) (slurp (f* p)))) 'file? (fn [p] (.isFile (f* p)))
+               'directory? (fn [p] (.isDirectory (f* p))) 'list-names (fn [p] (when-let [l (.list (f* p))] (vec l)))
+               'rename (fn [a b] (.renameTo (f* a) (f* b))) 'copy-file (fn [a b] (io/copy (f* a) (f* b)) true)
+               'rm-rf (fn [p] (rm* (f* p)) true)}]
+  (intern 'vs.main.fs n g))
+(shim/load-some (str nf "src/vs/main/library_store.vs"))
+(shim/load-vs (str nf "test/vs/library_store_test.vs"))
+(println (ct/run-tests 'library-store-test)) (at "library-store-test")
+;; run.vs, build.vs and vs-build.vs read whole
+(doseq [f ["src/vs/main/run.vs" "src/vs/main/build.vs" "toolchain/vs-build.vs" "toolchain/run-library.vs" "test/hosts/pack-library/driver.vs"]]
+  (let [rd (java.io.PushbackReader. (io/reader (str nf f)))]
+    (println f (count (take-while #(not= ::end %) (repeatedly #(binding [*default-data-reader-fn* (fn [_ x] x)] (read {:read-cond :allow :features #{:vs :clj} :eof ::end} rd))))))))

@@ -1,0 +1,11 @@
+# go.sh <label>: usermanager's first launch as first-launch.sh makes it, but the session's input kept (embed), stopped once the session has ended
+B=/tmp/claude-0/s/034846819771/scratchpad/bench; T=$B/after; O=$B/runs/$1; [ -e $O ] && { echo exists; exit 1; }
+[ $(df --output=avail -BM / | tail -1 | tr -dc 0-9) -ge 3000 ] && [ $(/home/user/k6logs/ram | tr -dc 0-9) -ge 5000 ] || { echo "RED disk or ram"; exit 9; }
+mkdir -p $O; exec > $O/log 2>&1; cp -a $B/home-installed $O/home; mkdir $O/um; (cd /home/user/um && git archive HEAD | tar -x -C $O/um); cp /home/user/um/um_run.vs $O/um/; R="$(tr -d '\n' < /home/user/um-deps/roots-k6.txt)"
+cd $O/um; s=$(date +%s%N); echo "label $1, started $(TZ=America/New_York date '+%-I:%M:%S %p ET') ($((s/1000000))), tree $(git -C $T log -1 --format=%H) + $(git -C $T status --porcelain | wc -l) changed, ram $(/home/user/k6logs/ram), load $(cut -c1-15 /proc/loadavg)"
+setsid env -i HOME=$O/home PATH=$B/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt PORT=8171 VS_EMBED=/dev/shm/rx/ses/embed VS_CLJ_ROOTS="$R" $T/bin/vs run um_run.vs > out 2> err & P=$!
+python3 -I $B/samp.py $O/procs $P $s & 
+while kill -0 $P 2>/dev/null; do c=$(/usr/bin/curl -s -o $O/first.html -w '%{http_code}' --max-time 20 http://127.0.0.1:8171/ 2>/dev/null); [ "$c" != 000 ] && { echo "page at $(( ($(date +%s%N)-s)/1000000 )) ms, HTTP $c"; sleep 1; break; }; [ $(df --output=avail -BM / | tail -1 | tr -dc 0-9) -lt 300 ] && { echo "VOID disk"; break; }; sleep 1; done
+sleep 1; for d in $B/runs/ses-in.*; do echo "$d: start $(( $(cat $d/start)/1000000 - s/1000000 )) end $(( $(cat $d/end)/1000000 - s/1000000 )) exit $(cat $d/exit), work before it $(du -sm $d/work | cut -f1) MB, asked $(stat -c %s $d/stdin) bytes, stderr $(wc -l < $d/stderr) lines"; done
+kill -TERM -- -$P; sleep 3; kill -KILL -- -$P 2>/dev/null; wait
+cut -c1-200 err | head; (cd $O/home && find . -printf '%T@ %C@ %s %y %p\n' | gzip > $O/files.txt.gz); du -sm $O/home; ls -d $O/home/.cache/vs/run-records/*/*/*; echo GO-END

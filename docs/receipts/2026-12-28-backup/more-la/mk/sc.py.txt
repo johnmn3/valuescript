@@ -1,0 +1,10 @@
+import sys,collections,re
+F0=sys.argv[1]; U='vs.toolchain.records/write-names'; sys.argv=["x",F0,"1"]; exec(open('/home/user/k6logs/prof/rep.py').read().split("c=collections.Counter()")[0])
+c=collections.Counter(); n=0; sh=0; par=collections.Counter()
+for s in pcs[160*200:262*200]:
+    ns=[re.sub(r'^F_','',name(x)) for x in s]
+    if not any(U in x for x in ns): continue
+    n+=1; c[ns[0]]+=1
+    sh+=any('sha' in x.lower() for x in ns)
+print(n,'sha',sh)
+for k,v in c.most_common(40): print('%5.1f%% %s'%(100.*v/n,k[:80]))

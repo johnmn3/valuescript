@@ -1,0 +1,5 @@
+# gate of the current TC.vs, the harness modules, the small programs' links
+. /tmp/claude-0/s/034846819771/scratchpad/la/nb/tlh.sh
+
+
+two w-sp-probe probe program; two w-sp-probe probe-mesh program mesh; two w-sp-calls calls program; two w-sp-calls calls-mesh program mesh; two w-c2-lits lits program; two w-sp-calls calls-pair; echo J1-DONE

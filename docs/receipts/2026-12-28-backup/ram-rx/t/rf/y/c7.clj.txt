@@ -1,0 +1,1 @@
+(ns y.c7 (:use [y.a :only (f)] [y.b :exclude (f)])) (defn- r [n] (if-let [v (ns-resolve *ns* n)] (str (:ns (meta v)) "/" (:name (meta v))) "-")) (println :use-lists (f) (k) (r 'g))

@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la')
+from sess import *
+C=collections.Counter(); S=collections.Counter(); per=collections.defaultdict(collections.Counter)
+D={}
+for l in rows:
+    f=l.split(' ')
+    if len(f)<3: continue
+    per[int(f[1])][f[0]]+=1
+    if f[0]=='D': D[int(f[1])]=int(f[5])/1e6
+    if f[0]=='L': 
+        S['L3']+=int(f[4]); S['L4']+=int(f[5]); per[int(f[1])]['Lus']+=int(f[4])+int(f[5])
+print(S)
+n={r[1]:r[2].decode(errors='replace') for r in reqs}
+o=[]
+for k,v in D.items():
+    g=v-sum(T[k][:3])/1e6 if k in T else v
+    o.append((g,k))
+o.sort(reverse=True)
+print('gap',sum(x for x,_ in o))
+for g,k in o[:16]: print('%.1f'%g,'of %.1f'%D[k],{a:per[k][a] for a in 'VLJKQRAYF'},'Lus %.1f'%(per[k]['Lus']/1e6),n[k][-45:])

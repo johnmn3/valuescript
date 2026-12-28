@@ -1,0 +1,2 @@
+cd /dev/shm/g2x/ses; K=/tmp/claude-0/s/034846819771/scratchpad/bench/after/src/vs/kernel/wasm/valuescript-dev.wasm; L=/tmp/claude-0/s/034846819771/scratchpad/g2x/ses/runs/$1
+rm -rf home; [ $2 = shipped ] || export SO=$PWD/$2.so; MIN=4300 bash rep.sh $1 $K $PWD/$3 | grep "label\|real\|rc"; (cd home/w; cp d17[45].rec $L/ 2>/dev/null; ls | grep '^m[0-9]*\.wasm$' | sort -V | tail -900 | tar cf $L/m.tar -T -); rm -f $L/rows $L/err; rm -rf home

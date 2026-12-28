@@ -1,0 +1,3 @@
+(ns rt.dash-ed.parts)
+(definterface Sized (^long size []))
+(deftype PartOne [n] Sized (size [_] (long n)))

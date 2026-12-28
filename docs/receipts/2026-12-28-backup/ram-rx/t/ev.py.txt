@@ -1,0 +1,22 @@
+import subprocess,re,sys
+N='/tmp/claude-0/s/034846819771/scratchpad/la/s3'
+def form(path,patch,head):
+    s=subprocess.run(['patch','-p1','-o','-',path,patch],capture_output=True,check=True).stdout
+    i=s.index(('(defn- '+head if ('(defn- '+head).encode() in s else '(defn '+head).encode()); d=0;j=i;st=False
+    while 1:
+        c=s[j:j+1]
+        if st:
+            if c==b'\\': j+=1
+            elif c==b'"': st=False
+        elif c==b'"': st=True
+        elif c==b'\\': j+=1
+        elif c==b';': j=s.index(b'\n',j)
+        elif c in b'([{': d+=1
+        elif c in b')]}':
+            d-=1
+            if d==0: return s[i:j+1]
+        j+=1
+V='/home/user/valuescript/src/vs/'
+ro=form(V+'analyzer_scope.vs',N+'/edits/corpus/refer-order.patch','nsc-refer-ns!')
+wr=form(V+'analyzer.vs',N+'/edits/corpus/walk-reset.patch','ses-top-forms')
+open('/dev/shm/rx/t/ro.vs','wb').write(ro); open('/dev/shm/rx/t/wr.vs','wb').write(wr); print(len(ro),len(wr)); print(wr.decode()[:3500])

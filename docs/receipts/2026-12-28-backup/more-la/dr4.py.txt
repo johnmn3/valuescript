@@ -1,0 +1,9 @@
+import subprocess,time,sys,os
+S='/tmp/claude-0/s/034846819771/scratchpad/la/'
+E=S+'eng/out/vs-embed-native'; I=os.environ.get('IMG','/home/user/valuescript/src/vs/kernel/wasm/valuescript-dev.wasm'); so=os.environ.get('SO') or open(S+'dev.so').read().strip()
+rq=lambda op,i,t:'%s %d %d\n%s'%(op,i,len(t),t)
+s=rq('eval',1,'(+ 1 2)')+rq('quit',99,'')
+t=time.time(); p=subprocess.Popen([E,'--so',so,'--exec-load','abi','--dir',S+'ev::/',I,'session','exec','lazy','x.vs'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(S+'ev/err','w'),env={'VS_CORE':'vs','VS_RECORD_TIER':'native','DELTA_BASE':'122736','DELTA_FILES':sys.argv[1],**os.environ})
+p.stdin.write(s.encode()); p.stdin.close()
+for l in p.stdout: print('%.3f %s'%(time.time()-t,l.decode(errors='replace').rstrip()[:600]))
+p.wait(); print('end %.3f rc %d'%(time.time()-t,p.returncode)); print(open(S+'ev/err',errors='replace').read()[:2500])

@@ -1,0 +1,1 @@
+(ns y.c8) (require '[y.a :refer :all :exclude [f]]) (defn- r [n] (if-let [v (ns-resolve *ns* n)] (str (:ns (meta v)) "/" (:name (meta v))) "-")) (println :top-require-exclude (g) (r 'f))

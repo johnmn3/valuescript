@@ -1,0 +1,57 @@
+p='/dev/shm/g2x/me/pt/b/src/vs/kernel/wasm/program_runtime.vs'; s=open(p,encoding='utf-8').read()
+def rep(a,b):
+    global s; assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+# 1 a key of its own
+rep("""         ;; any other value — a fn (a closure, an fn object), an atom, a Java array … — keys by its IDENTITY ($ident_key),
+""","""         (wasm/when (seqkeyp x) (wasm/return (pg_tkr (kcanon_key (seqkey_v x)))))   ;; THE SEQ AS A KEY: by its items
+         ;; any other value — a fn (a closure, an fn object), an atom, a Java array … — keys by its IDENTITY ($ident_key),
+""")
+# 2 inside another key
+rep("""           (wasm/return (ncanon e 1)))
+         e))
+""","""           (wasm/return (ncanon e 1)))
+         (wasm/when (seqkeyp e) (wasm/return (kcanon (seqkey_v e) 1)))   ;; THE SEQ AS A KEY
+         e))
+""")
+# 3 the emitter's marshal
+rep("""       (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (ident_key a)))   ;; by its identity, as $k7tokey (UP1 finish 9)
+""","""       (wasm/when (seqkeyp a) (wasm/set! a (seqkey_v a)))   ;; THE SEQ AS A KEY
+       (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (ident_key a)))   ;; by its identity, as $k7tokey (UP1 finish 9)
+""")
+# 4 a key only asked for
+rep("""           (wasm/when (recp x) (wasm/set! x (rec_mat x))))
+         (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return (dskey k)))
+""","""           (wasm/if (recp x)
+             (wasm/set! x (rec_mat x))
+             (wasm/when (seqkeyp x) (wasm/set! x (seqkey_v x)))))   ;; THE SEQ AS A KEY
+         (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return (dskey k)))
+""")
+i=s.rindex("     (wasm/defn- "); i=max(i,s.rindex("     (wasm/defn "))
+d=0;j=i+5;q=False
+while 1:
+    c=s[j]
+    if q:
+        if c=='\\': j+=1
+        elif c=='"': q=False
+    elif c==';': j=s.index('\n',j)
+    elif c=='"': q=True
+    elif c in '([{': d+=1
+    elif c in ')]}':
+        d-=1
+        if d==0: break
+    j+=1
+print(s[i:i+60], repr(s[j:j+80]))
+s=s[:j+1]+"""
+     ;; ── THE SEQ AS A KEY ── appended, so no function index moves.
+     ;; `=` and `hash` read any seq by its items, so it keys as the vector of them, as a list does ($kcanon_raw): a view of a
+     ;; builder (the rest list of a call, rest, sort, map over a vector) and a delayed seq or a cons cell, realized whole. No
+     ;; kernel root, it keyed by where it sat ($ident_key), and the map that kept those five bytes held nothing there: the
+     ;; seq went with its call, the next call's stood at its address, and asking by that one answered the other's value.
+     ;; MEASURED before (2026-12-27, pair of 3c86b0240fc): `(memoize f)` over seven strings answered another string's value
+     ;; for some; `(get {[1 2] :a} (rest [0 1 2]))` answered nil
+     (wasm/defn- seqkeyp [x]
+       (wasm/bit-or (lzfam_p x) (seqp x)))
+     (wasm/defn- seqkey_v [x]
+       (wasm/when (lzfam_p x) (wasm/set! x (lzall x)))
+       (wasm/if (acc_is x) (accvec x) x))"""+s[j+1:]
+open(p,'w',encoding='utf-8').write(s)

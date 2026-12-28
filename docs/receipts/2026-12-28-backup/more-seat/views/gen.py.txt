@@ -1,0 +1,28 @@
+# one body, compiled twice: over the JDK's classes and over TeaVM's T-classes; the two outputs must be equal
+body='''
+  static void p(String n, java.util.function.Supplier<Object> f){ String r; try { r=String.valueOf(f.get()); } catch (RuntimeException e) { String c=e.getClass().getSimpleName(); r="throws "+(c.startsWith("T")?c.substring(1):c); } System.out.println(n+" = "+r); }
+  static String all(@Iterator<?> i){ String s=""; while(i.hasNext()) s+=i.next()+" "; return s; }
+  static void map(String n, @SortedMap<String,Integer> m){
+    p(n+".all",()->all(m.entrySet().iterator())); p(n+".keys",()->all(m.keySet().iterator())); p(n+".vals",()->all(m.values().iterator()));
+    p(n+".get",()->m.get("b")+","+m.get("B")+","+m.get("zz")); p(n+".has",()->m.containsKey("a")+","+m.containsKey("A")+","+m.size()+","+m.isEmpty());
+    p(n+".first",()->m.firstKey()+m.lastKey()); p(n+".sub",()->all(m.subMap("b","d").keySet().iterator())); p(n+".head",()->all(m.headMap("c").keySet().iterator())); p(n+".tail",()->all(m.tailMap("c").keySet().iterator()));
+    p(n+".put",()->m.put("q",1)); p(n+".remove",()->m.remove("a")); p(n+".clear",()->{m.clear();return 0;}); p(n+".itrm",()->{var i=m.entrySet().iterator(); i.next(); i.remove(); return 0;}); p(n+".setv",()->m.entrySet().iterator().next().setValue(3)); p(n+".subput",()->m.tailMap("b").put("x",1)); p(n+".krm",()->m.keySet().remove("a"));
+    p(n+".rev",()->all(m.reversed().keySet().iterator())); p(n+".fe",()->m.firstEntry()+" "+m.lastEntry()); p(n+".poll",()->m.pollFirstEntry()); }
+  static void nav(String n, @NavigableMap<String,Integer> m){ map(n,m); p(n+".near",()->m.lowerKey("c")+m.floorKey("c")+m.ceilingKey("c")+m.higherKey("c")+m.lowerEntry("a")+m.floorEntry("bb")+m.ceilingEntry("bb")+m.higherEntry("d"));
+    p(n+".desc",()->all(m.descendingMap().entrySet().iterator())+all(m.navigableKeySet().iterator())+all(m.descendingKeySet().iterator())); p(n+".subi",()->all(m.subMap("a",false,"c",true).keySet().iterator())+all(m.headMap("b",true).keySet().iterator())+all(m.tailMap("b",false).keySet().iterator())); p(n+".dput",()->m.descendingMap().put("x",1)); }
+  static void set(String n, @SortedSet<String> s){ p(n+".all",()->all(s.iterator())+s.size()+s.contains("b")+s.contains("B")); p(n+".fl",()->s.first()+s.last()); p(n+".sub",()->all(s.subSet("b","d").iterator())+all(s.headSet("b").iterator())+all(s.tailSet("b").iterator())); p(n+".add",()->s.add("z")); p(n+".rm",()->s.remove("a")); p(n+".rmno",()->s.remove("nope")); p(n+".clear",()->{s.clear();return 0;}); p(n+".rev",()->all(s.reversed().iterator())); p(n+".rmf",()->s.removeFirst()); p(n+".rma",()->s.removeAll(s)); }
+  static void nset(String n, @NavigableSet<String> s){ set(n,s); p(n+".near",()->s.lower("c")+s.floor("c")+s.ceiling("c")+s.higher("c")); p(n+".desc",()->all(s.descendingSet().iterator())+all(s.descendingIterator())); p(n+".poll",()->s.pollFirst()+s.pollLast()); p(n+".i",()->all(s.subSet("a",false,"c",true).iterator())+all(s.headSet("b",true).iterator())+all(s.tailSet("b",false).iterator())); }
+  public static void main(String[] a){
+    @TreeMap<String,Integer> t=new @TreeMap<>(@CI); @TreeSet<String> ts=new @TreeSet<>(); @LinkedHashMap<String,Integer> lm=new @LinkedHashMap<>(); int i=0; for(String k:new String[]{"c","a","d","b"}){t.put(k,i++);ts.add(k);lm.put(k,i);}
+    map("sorted",@Collections.unmodifiableSortedMap(t)); nav("nav",@Collections.unmodifiableNavigableMap(t)); set("sset",@Collections.unmodifiableSortedSet(ts)); nset("nset",@Collections.unmodifiableNavigableSet(ts));
+    nav("emptynav",@Collections.<String,Integer>emptyNavigableMap()); nset("emptyset",@Collections.<String>emptyNavigableSet()); map("emptysorted",@Collections.<String,Integer>emptySortedMap()); set("emptysset",@Collections.<String>emptySortedSet());
+    var q=@Collections.unmodifiableSequencedMap(lm); p("seq",()->all(q.entrySet().iterator())+all(q.reversed().keySet().iterator())+all(q.sequencedKeySet().iterator())+all(q.sequencedValues().iterator())+all(q.sequencedEntrySet().iterator())+all(q.sequencedKeySet().reversed().iterator())+q.firstEntry()+q.lastEntry()); p("seqpoll",()->q.pollLastEntry());
+    var qs=@Collections.unmodifiableSequencedSet(lm.sequencedKeySet()); p("seqset",()->all(qs.iterator())+qs.getFirst()+qs.getLast()+all(qs.reversed().iterator())); p("seqsetrm",()->qs.removeLast()); var qc=@Collections.unmodifiableSequencedCollection(lm.sequencedValues()); p("seqcoll",()->all(qc.iterator())+qc.getLast()+qc.contains(2)); p("seqcolladd",()->qc.add(1));
+    var um=@Collections.unmodifiableMap(t); p("um",()->um.get("B")+","+um.containsKey("D")+um.size()); var us=@Collections.unmodifiableSet(ts); p("us",()->us.contains("a")+","+us.contains("A"));
+    @ArrayDeque<String> d=new @ArrayDeque<>(); var l=@Collections.asLifoQueue(d); l.add("1"); l.offer("2"); l.add("3"); p("lifo",()->all(l.iterator())+l.peek()+l.poll()+l.remove()+l.size()+l.element()+l.contains("1")); l.clear(); p("lifoempty",()->l.poll()+""+l.isEmpty()); p("lifothrows",()->l.remove());
+    p("null",()->@Collections.unmodifiableSortedMap(null)); p("sync",()->@Collections.synchronizedSortedMap(t).get("A")+""+@Collections.synchronizedNavigableSet(ts).first()); } }
+'''
+import re,sys
+o=sys.argv[1]
+open(o+'/J.java','w').write('import java.util.*; public class J {'+body.replace('@CI','String.CASE_INSENSITIVE_ORDER').replace('@',''))
+open(o+'/org/teavm/classlib/java/util/K.java','w').write('package org.teavm.classlib.java.util; public class K {'+body.replace('@CI','(x,y)->x.compareToIgnoreCase(y)').replace('@','T'))

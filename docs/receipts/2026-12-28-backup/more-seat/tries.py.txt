@@ -1,0 +1,13 @@
+import sys,re
+# declares teavm_tries in every function with a TEAVM_TRY (what CodeGenerator will do)
+for f in sys.argv[1:]:
+    L=open(f).read().split('\n'); out=[]; st=None
+    for l in L:
+        out.append(l)
+        if re.match(r'^[a-zA-Z].*\) ?\{$',l): st=len(out); d=m=0
+        if 'TEAVM_TRY' in l and st: d+=1; m=max(m,d)
+        if 'TEAVM_END_TRY' in l: d-=1
+        if l=='}' and st:
+            if m: out.insert(st,'    enum { teavm_tries = %d };'%m)
+            st=None
+    open(f,'w').write('\n'.join(out))

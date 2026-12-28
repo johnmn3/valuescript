@@ -1,0 +1,12 @@
+# go2.sh: the first launch and three edits that change an answer's type, callers in an unedited file (front ${F:-8}, inference on, seat off, host C compiler, cache in RAM)
+N=/tmp/claude-0/s/034846819771/scratchpad/la/s3; export FRONT=${FRONT:-$N/front/front8.wasm} RC=tz; D=/dev/shm/rx/t/ty; U=/dev/shm/rc-um/u; V=/dev/shm/rc-tz/u
+rm -rf /dev/shm/rc-tz; mkdir -p $V/vs/aot $V/vs-hosts/eve-stream $V/vs-hosts/vs-embed-native-mesh /dev/shm/rc-tz/w
+cp -al $U/vs-hosts/eve-stream/jp-a1a37f84456761ca4b55ab99 $V/vs-hosts/eve-stream/; cp -al $U/vs-hosts/vs-embed-native-mesh/memo $V/vs-hosts/vs-embed-native-mesh/
+for m in 818eacd59d 3d87916099 6ab2b098b8 2b866511b8; do cp -al $U/vs/aot/$m* $V/vs/aot/; done; cp -al $U/vs/aot/.objects $U/vs/aot/.records $V/vs/aot/
+r(){ m=$(/home/user/k6logs/ram); s=$(date +%s%N); bash $N/r.sh $D vs run m.vs > $D/z.$1.out 2> $D/z.$1.err; c=$?; echo "$1: want $2 | got $(tail -1 $D/z.$1.out | cut -c1-200) | rc $c $(( ($(date +%s%N)-s)/1000000 )) ms, ram $m/$(/home/user/k6logs/ram)"; }
+a(){ printf '(ns k.a)\n(defn f [x] %s)\n' "$1" > $D/k/a.clj; }
+a '(* x 2)'; r number '60 [:n 61] 6'; r number-again '60 [:n 61] 6'
+a '(str "s" x)'; r string 's30 [:s s30] 9'
+a '(/ x 4.0)'; r double '7.5 [:n 8.5] 9'
+a '[x]'; r vector 'an error: + on a vector'
+a '(* x 2)'; r number-back '60 [:n 61] 6'; echo TY2-END

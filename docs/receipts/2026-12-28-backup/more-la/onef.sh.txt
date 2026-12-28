@@ -1,0 +1,6 @@
+# one fresh one-line program's first launch: one.sh <label> [ENV=..]; stage log + /tmp leftovers; caches of it removed by rmone.sh
+source /home/user/k6logs/env; L=$1; shift; for a in "$@"; do export "$a"; done
+S=/tmp/claude-0/s/034846819771/scratchpad/la; O=$S/out/$L; mkdir -p $O; D=$S/prog; mkdir -p $D; cd $D; N=la_$L; echo "(ns $N) (println (+ $RANDOM$RANDOM 1))" > $N.vs
+ls -d /tmp/vs-* 2>/dev/null | sort > $O/tmp0; touch $O/stamp; sleep 0.01; s=$(date +%s%N)
+strace --seccomp-bpf -f -qq -s 300 -e trace=execve,exit_group,rename,renameat,unlink,unlinkat,openat,mkdirat,copy_file_range,sendfile -e signal=none -ttt -o $O/st /home/user/valuescript/bin/vs run $N.vs > $O/out 2> $O/err < /dev/null; rc=$?
+e=$(date +%s%N); echo "rc $rc ms $(( (e-s)/1000000 )) start $s" | tee $O/res; ls -d /tmp/vs-* 2>/dev/null | sort > $O/tmp1; diff $O/tmp0 $O/tmp1 > $O/tmpdiff; cat $O/out | head -3; head -c 600 $O/err

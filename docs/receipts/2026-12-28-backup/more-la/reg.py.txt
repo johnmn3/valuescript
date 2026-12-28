@@ -1,0 +1,29 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/034846819771/scratchpad/la')
+from sess import *
+per=collections.defaultdict(collections.Counter);D={};R=collections.defaultdict(list)
+for l in rows:
+    f=l.split(' ')
+    if len(f)<3: continue
+    per[int(f[1])][f[0]]+=1
+    if f[0]=='D': D[int(f[1])]=int(f[5])/1e6
+    if f[0]=='R': per[int(f[1])]['ninc']+=int(f[5])
+ks=[k for k in D if k in T and D[k]>0 and k<290]
+size={r[1]:len(r[2]) for r in reqs}
+import os
+def fs(k):
+    b=[r[2].decode() for r in reqs if r[1]==k][0]; p='/home/user/k6logs/cs/w/'+b
+    return os.path.getsize(p) if os.path.exists(p) else 0
+X=[[per[k]['R'],per[k]['ninc'],per[k]['L'],per[k]['V'],fs(k)/1000,1] for k in ks]; Y=[D[k]-sum(T[k][:3])/1e6 for k in ks]
+def solve(X,Y):
+    n=len(X[0]);A=[[sum(r[i]*r[j] for r in X) for j in range(n)]+[sum(r[i]*y for r,y in zip(X,Y))] for i in range(n)]
+    for i in range(n):
+        p=max(range(i,n),key=lambda q:abs(A[q][i])); A[i],A[p]=A[p],A[i]
+        for q in range(n):
+            if q!=i:
+                m=A[q][i]/A[i][i]; A[q]=[a-m*b for a,b in zip(A[q],A[i])]
+    return [A[i][n]/A[i][i] for i in range(n)]
+for cols in ([0,5],[0,4,5],[0,1,5],[0,1,2,3,4,5]):
+    x=[[r[c] for c in cols] for r in X]; w=solve(x,Y); my=sum(Y)/len(Y)
+    e=sum((y-sum(a*b for a,b in zip(w,r)))**2 for r,y in zip(x,Y)); print(cols,[round(a,4) for a in w],'R2 %.2f'%(1-e/sum((y-my)**2 for y in Y)))
+print(sum(v['ninc'] for v in per.values()),'records linked in',sum(v['R'] for v in per.values()),'runs')
+for k in sorted(ks,key=lambda k:-(D[k]-sum(T[k][:3])/1e6)/max(1,per[k]['R']))[:8]: print('%.0f ms per run'%(1000*(D[k]-sum(T[k][:3])/1e6)/max(1,per[k]['R'])),per[k]['R'],per[k]['ninc'],fs(k),[r[2].decode()[-40:] for r in reqs if r[1]==k])

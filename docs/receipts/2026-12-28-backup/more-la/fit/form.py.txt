@@ -1,0 +1,9 @@
+import sys,importlib.util
+sys.dont_write_bytecode=True
+s=importlib.util.spec_from_file_location('r','/home/user/valuescript/toolchain/records.py'); r=importlib.util.module_from_spec(s); s.loader.exec_module(r)
+W='/tmp/claude-0/s/034846819771/scratchpad/la/im/'
+x=r.parse_prec(open(W+'p.rec','rb').read()); print(type(x), len(x)); 
+y=x if isinstance(x,list) else list(x)
+R=y[0]
+for i,q in enumerate(R):
+    if 94<=q['form']<=99: print(i,q['form'],q['kind'],q['name'],q['modlen'],[l[1].decode('latin1')[:40] for l in q['leaves']][:24])

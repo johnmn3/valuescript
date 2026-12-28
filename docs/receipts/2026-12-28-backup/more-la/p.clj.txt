@@ -1,0 +1,1 @@
+(let [t (slurp "/tmp/claude-0/s/034846819771/scratchpad/la/patch/b/src/vs/toolchain/records.vs")] (println (count (edamame.core/parse-string-all t {:all true :auto-resolve (fn [x] (symbol (str x)))}))))

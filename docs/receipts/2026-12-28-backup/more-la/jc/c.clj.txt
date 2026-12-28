@@ -1,0 +1,12 @@
+(require 'instaparse.gll)
+(def cn (atom {}))
+(def tm (atom {}))
+(doseq [s '[-parse -full-parse push-listener push-result push-message push-full-listener push-negative-listener run fail node-get step parse regexp-parse regexp-full-parse string-parse cat-listener string-full-parse]]
+  (when-let [v (ns-resolve 'instaparse.gll s)]
+    (alter-var-root v (fn [f] (fn [& a] (swap! cn update s (fnil inc 0)) (apply f a))))))
+(let [v (ns-resolve 'instaparse.gll 'parse)] (alter-var-root v (fn [f] (fn [& a] (let [t (System/nanoTime) r (apply f a)] (println "parse" (count (str (nth a 2 ""))) "chars" (quot (- (System/nanoTime) t) 1000) "us") r)))))
+(let [t (System/nanoTime)] (require 'usermanager.main) (println "require ms" (quot (- (System/nanoTime) t) 1000000)))
+(println @cn)
+(def b @cn)
+(let [h ((ns-resolve 'usermanager.main 'my-handler) nil)] (println "handler built" (merge-with - @cn b)))
+(shutdown-agents)

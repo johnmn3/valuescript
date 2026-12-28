@@ -1,0 +1,9 @@
+cd /tmp/claude-0/s/034846819771/scratchpad/la/clist; T=$PWD/t; L=$T/toolchain/core-namespaces.tsv
+run() { ( cd $T; PWD=$T /home/user/bbdl/bb -cp ../shim ../b/toolchain/check-core-list.vs $1 > ../out; echo "rc $?" >> ../out; grep -c 'without records' ../out; grep -v 'without records' ../out | cut -c1-200 | ${2:-cat} ); }
+fresh() { cp b/toolchain/core-namespaces.tsv $L; }
+fresh; echo "== as it is"; run
+echo "== new file"; echo '(ns java.util.BrandNew)' > $T/src/java/util/BrandNew.vs; run; rm $T/src/java/util/BrandNew.vs
+echo "== removed"; rm $T/src/java/util/Base64.vs; run; cp /home/user/valuescript/src/java/util/Base64.vs $T/src/java/util/
+echo "== no reason; excepted under a core one"; sed -i 's#^\(vs.cap\)\tcore\t#\1\texcept\t#; ' $L; run; fresh
+echo "== a core one requires records only"; sed -i 's#^\(vs.cap\)\tcore\t#\1\trecords\t#' $L; run; fresh
+echo "== the image: equal, one more, one less"; awk -F'\t' '$2=="core"{print $1}' $L > ns; run $PWD/ns; echo vs.wire >> ns; run $PWD/ns; sed -i '/^vs.cap$/d; /^vs.wire$/d' ns; run $PWD/ns; rm -f out ns

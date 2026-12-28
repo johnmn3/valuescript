@@ -1,0 +1,8 @@
+# each small class on stock TeaVM 0.14.1 (plain driver, gcc) and on the sister's (hp.sh ours)
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; TV=$(cat $S/tv/ut/cp); unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS; cd $S/note
+for c in A B C D E F; do
+ W=$S/note/w/$c; mkdir -p $W; echo "--- $c stock"
+ java -cp $TV:drv:cls Stock $c $W/c > $W/teavm.log 2>&1; echo "teavm rc $?"; grep '^PROBLEM\|^Exception' $W/teavm.log | cut -c1-200; grep -m2 '^	at org.teavm.model' $W/teavm.log
+ if [ -f $W/c/all.c ]; then (cd $W/c; gcc -O2 -w -iquote . all.c -lm -lrt -lpthread -o ../x > ../cc.log 2>&1 || grep -m3 error ../cc.log; timeout 20 ../x 2>&1 | head -8 | cut -c1-200; echo "run rc ${PIPESTATUS[0]}"); fi
+done
+for c in A B C D E F; do echo "--- $c ours"; bash $S/hp.sh ours $c $S/note/cls 2>&1 | head -12; done

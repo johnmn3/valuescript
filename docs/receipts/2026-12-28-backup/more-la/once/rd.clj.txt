@@ -1,0 +1,3 @@
+(doseq [f *command-line-args*]
+  (let [r (java.io.PushbackReader. (java.io.StringReader. (slurp f)))]
+    (println f (loop [n 0] (let [x (binding [*default-data-reader-fn* (fn [t v] v)] (read {:read-cond :allow :features #{:clj} :eof ::e} r))] (if (= x ::e) n (recur (inc n))))))))

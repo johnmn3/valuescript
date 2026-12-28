@@ -1,0 +1,250 @@
+# item 4: VS's own files' records out of the pack
+import re
+def edit(p,pairs):
+    s=open(p,encoding="utf-8").read()
+    for a,b in pairs:
+        assert s.count(a)==1,(p,s.count(a),a[:100]); s=s.replace(a,b)
+    open(p,"w",encoding="utf-8").write(s)
+edit("src/vs/main/library_store.vs",[
+('''   renamed into it, and never changed after."
+''','''   renamed into it, and never changed after.
+
+   THE PACK'S SHELF is such a store of VS's own files, made once at the factory (`vs build --run-core`) and read only:
+   beside the pair as valuescript-run.library, its `key` the compiler's image it is of (run.vs run-tree). For that nothing in
+   a store says where VS is installed: these files are named from its root (logical-name), and the key and the marks are of
+   contents."
+'''),
+('''(defn take!
+  "the stored records''','''(defn logical-name
+  "the name a library's file has in the records of a program: its path with `/` spelled `%`; one of VS's own (vsroot: where it
+   is installed) from there, the same wherever that is"
+  [vsroot path]
+  (let [own? (some (fn [d] (str/starts-with? path (str vsroot d))) ["/src/" "/vendor/"])]
+    (str (if own? "vs" "lib") (str/replace (if own? (subs path (count vsroot)) path) "/" "%"))))
+
+(defn own? "is it a file of VS's own" [logical] (or (str/starts-with? logical "vs%src%") (str/starts-with? logical "vs%vendor%")))
+
+(defn take!
+  "the stored records'''),
+('''"<digest> <logical>\\"]}. Of a file's versions the one''','''"<digest> <logical>\\"]}. stores: the machine's own, the pack's. Of a file's versions the one'''),
+('''  [store rec units]
+  (loop [us units''','''  [stores rec units]
+  (loop [us units'''),
+('''            base (str store "/" logical "/" (subs mark 0 16))
+            now''','''            at (str "/" logical "/" (subs mark 0 16))
+            now'''),
+('''                           (let [m (read-meta (str base "/" v "/meta")) n''','''                           (let [m (read-meta (str v "/meta")) n'''),
+('''{:at (str base "/" v) :meta m :score s} b)))
+                         nil (sort (remove (fn [n] (str/starts-with? n ".")) (or (fs/list-names base) []))))]''','''{:at v :meta m :score s} b)))
+                         nil (mapcat (fn [s] (map (fn [n] (str s at "/" n)) (sort (remove (fn [n] (str/starts-with? n ".")) (or (fs/list-names (str s at)) []))))) stores))]'''),
+])
+edit("src/vs/main/build.vs",[
+('''(defn session-image-link!
+''','''(defn run-library
+  "THE PACK'S SHELF (vs.main.library-store): the records of VS's own files a program may load beside the stream, made at the
+   factory; its directory when it is of the records key `key` (vs.main.run run-tree), else nil"
+  [ctx key]
+  (let [d (path ctx (str (fs/dirname (artifact ctx)) "/valuescript-run.library"))]
+    (when (= key (read-trim (str d "/key"))) d)))
+
+(defn session-image-link!
+'''),
+])
+edit("src/vs/main/run.vs",[
+('''        key (.slice (ses/sha (str img "\\n" (fs/stat-sig img) (if''','''        ;; the image by its bytes, wherever it lies: records made at the factory are the user's (libstore: the pack's shelf)
+        key (.slice (ses/sha (str (b/file-sha ctx img) (if'''),
+('''  (let [core (c/core-surface-key (dissoc ctx :report-of))
+''','''  (let [core (if (c/core-surface-on? ctx) (b/file-sha ctx (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")) "")
+'''),
+('''{:logical (str "lib" (str/replace l "/" "%")) :path l''','''{:logical (libstore/logical-name (:vsroot ctx) l) :path l'''),
+('''                           (filter (fn [l] (and (str/starts-with? (:path l) "/") (not-any? (fn [d] (fs/under? (:path l) d)) ds))) libs)))''','''                           (filter (fn [l] (or (libstore/own? (:logical l)) (and (str/starts-with? (:path l) "/") (not-any? (fn [d] (fs/under? (:path l) d)) ds)))) libs)))'''),
+('''(libstore/take! shelf rec''','''(libstore/take! (cons shelf (when-let [d (b/run-library ctx key)] [d])) rec'''),
+('''   that were not given. classes:''','''   that were not given. whole-stream?: the session has the stream's core already (early-session!), so it is given all of the
+   stream. classes:'''),
+('''  [rd lay rec img files changed fns whole eve classes more]
+''','''  [rd lay rec img files changed fns whole eve classes more whole-stream?]
+'''),
+('''                          classes (fn [d] (= 0 (:part d))))))
+        given (when ix (plan/install-parts rd rec ix r stand? stream))]
+    {:stream (when stream''','''                          classes (fn [d] (= 0 (:part d))))))
+        ;; what the session has whole is neither given nor lacking
+        [r stand? stream] (if (and ix whole-stream?)
+                            [(assoc r :clo (set (remove (fn [c] (= 0 (get-in ix [:clo c :part]))) (:clo r)))) (disj stand? 0) nil]
+                            [r stand? stream])
+        given (when ix (plan/install-parts rd rec ix r stand? stream))]
+    {:stream (when stream'''),
+('''        ;; what the served stream's bundle holds past the core's, which a session begun early has installed (early-session!)
+        past (when (and early eve (not stream) (empty? known)) (b/rest-bundle (fs/dirname eve) (:core early)))''','''        ;; what the served stream's bundle holds past the core's, which a session begun early has installed (early-session!)
+        past (when (and early eve (not stream)) (b/rest-bundle (fs/dirname eve) (:core early)))'''),
+('''            pre (concat known
+                        (if early''','''            pre (concat (when early [[:inst "core.vsrb"]])
+                        known
+                        (if early'''),
+('''                              [[:inst "core.vsrb"] [:inst "rest.vsrb"]])''','''                              [[:inst "rest.vsrb"]])'''),
+('''                                               eve (j/java-builtin ctx) more))
+''','''                                               eve (j/java-builtin ctx) more (some? (when-let [a (:early ctx)] @a))))
+'''),
+('''(stream-bundle ctx) (j/java-builtin ctx) more))''','''(stream-bundle ctx) (j/java-builtin ctx) more false))'''),
+])
+edit("toolchain/vs-build.vs",[
+('''(defn- run-core!
+''','''(defn- run-library!
+  "THE PACK'S SHELF beside the ready-made core (vs.main.library-store): toolchain/run-library.vs, which loads VS's own files
+   that no served stream carries, launched as any program is, with a records cache of its own; what the launch gives the
+   library store of them is the shelf, <to>.library, its `key` the store's -> true when shipped. A user's first launch takes
+   from it what it would compile"
+  [tree w work to]
+  (let [env (fn [k] (let [v (System/getenv k)] (when (and v (not= v "")) v)))
+        cache (str work "/library-" (System/currentTimeMillis))
+        aot (or (env "VS_AOT_CACHE") (str (or (env "XDG_CACHE_HOME") (str (env "HOME") "/.cache")) "/vs/aot"))
+        rc (run-log! [(str tree "/bin/vs") "run" (str tree "/toolchain/run-library.vs")] {:cwd tree :env {"XDG_CACHE_HOME" cache "VS_AOT_CACHE" aot}}
+                     (str w "/run-library.log"))
+        store (str cache "/vs/library-records") keys (vec (or (mp/list-dir store) [])) from (str store "/" (first keys))
+        own (filterv (fn [n] (= "vs%" (.slice n 0 (min 3 (.-length n))))) (or (mp/list-dir from) [])) d (str to ".library")]
+    (if-not (and (= rc 0) (= 1 (count keys)) (seq own))
+      (do (say "run library FAILED: exit " rc ", " (count keys) " stores, " (count own) " files (" w "/run-library.log)") false)
+      (do (delete-tree! d)
+          (mp/mkdir! d)
+          (doseq [n own] (copy-tree! (str from "/" n) (str d "/" n)))
+          (file/write-file (str d "/key") (str (first keys) "\\n"))
+          (delete-tree! cache)
+          (say "run library " (count own) " files, key " (first keys))
+          true))))
+
+(defn- run-core!
+'''),
+('''   valuescript-run.stream, its `key` the stream's name, with the core's own bundle in it (core.vsrb, core.srcs) -> true when shipped.''','''   valuescript-run.stream, its `key` the stream's name, with the core's own bundle in it (core.vsrb, core.srcs), and THE PACK'S
+   SHELF (run-library!) -> true when shipped.'''),
+('''              (= rc 0))))))
+''','''              (and (= rc 0) (run-library! tree w work to)))))))
+'''),
+])
+import os
+def put(p,t):
+    os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"w",encoding="utf-8").write(t)
+put("toolchain/run-library.vs",''';; run-library.vs — VS's own files that a program may load and no served stream carries, all loaded once at the factory: what
+;; the launch keeps of them is the pack's shelf (toolchain/vs-build.vs run-library!, src/vs/main/library_store.vs), so no
+;; user's first launch compiles them. These are the ones usermanager's launch compiled (2026-12-27: 48 files). A file missing
+;; here costs its users a compile, no more.
+(ns run-library
+  (:require [cohost.ring]
+            [ring.adapter.jetty]
+            [vs.base.crypto]
+            [vs.base.net.bytes]
+            [vs.cap]
+            [vs.cljs.json]
+            [vs.cohost.leaves]
+            [vs.host]
+            [vs.http.net]
+            [vs.java-seqs])
+  (:import (clojure.lang Compiler LispReader$StringReader MultiFn)
+           (java.security GeneralSecurityException SecureRandom)
+           (java.sql Clob Connection DriverManager PreparedStatement ResultSet ResultSetMetaData SQLException Statement Timestamp Types Wrapper)
+           (java.text NumberFormat)
+           (java.time Instant LocalDateTime ZoneId)
+           (java.time.format DateTimeFormatter FormatStyle)
+           (java.time.temporal ChronoUnit)
+           (java.util Base64 Locale StringTokenizer)
+           (java.util.concurrent ForkJoinPool ForkJoinTask)
+           (javax.crypto Cipher Mac)
+           (javax.crypto.spec IvParameterSpec SecretKeySpec)
+           (javax.sql DataSource)))
+
+(println "loaded")
+''')
+put("test/vs/library_store_test.vs",'''(ns library-store-test
+  "The library store and the pack's shelf (vs.main.library-store): VS's own files have one name wherever VS is installed, and
+   a file's records are taken from whichever store holds most of its forms."
+  (:require [clojure.string :as str]
+            [clojure.test :refer [deftest is]]
+            [vs.main.fs :as fs]
+            [vs.main.library-store :as store]
+            [vs.toolchain.session :as ses]))
+
+(deftest vs-own-files-are-named-from-its-root
+  (is (= "vs%src%java%util%Locale.vs" (store/logical-name "/opt/vs" "/opt/vs/src/java/util/Locale.vs") (store/logical-name "/home/u/v" "/home/u/v/src/java/util/Locale.vs")))
+  (is (= "vs%vendor%cohost%src%cohost%ring.cljc" (store/logical-name "/opt/vs" "/opt/vs/vendor/cohost/src/cohost/ring.cljc")))
+  (is (= "lib%home%u%lib%a.clj" (store/logical-name "/opt/vs" "/home/u/lib/a.clj")))
+  (is (= "lib%opt%vs%test%a.vs" (store/logical-name "/opt/vs" "/opt/vs/test/a.vs")) "a file that is no part of the product")
+  (is (= "lib%opt%vsx%src%a.vs" (store/logical-name "/opt/vs" "/opt/vsx/src/a.vs")))
+  (is (= "libvs%carried-resources" (store/logical-name "/opt/vs" "vs/carried-resources")))
+  (is (= [true true false false] (mapv store/own? ["vs%src%a.vs" "vs%vendor%b.vs" "lib%src%a.vs" "libvs%carried-resources"]))))
+
+(def dir (str "build/library-store-" (System/currentTimeMillis)))
+(def mark (str/join (repeat 4 "0123456789abcdef")))
+(defn- version! "a version of the file x in the store s: its forms, each with a record that says where it is from" [s v forms]
+  (let [d (str dir "/" s "/vs%src%x.vs/" (subs mark 0 16) "/" v)]
+    (doseq [[i f] (map-indexed vector forms)]
+      (fs/mkdirs (str d "/x/f" i))
+      (fs/write-file (str d "/x/f" i "/record") (str s "\\n")))
+    (fs/write-file (str d "/meta") (str/join (concat (map (fn [f] (str "form " (ses/sha f) "\\n")) forms)
+                                                     (map-indexed (fn [i f] (str "def " (ses/sha f) " x/f" i "\\n")) forms))))))
+
+(deftest taken-from-the-store-that-holds-most
+  (try
+    (version! "own" "1" ["(def a 1)"])
+    (version! "pack" "1" ["(def a 1)" "(def b 2)"])
+    (let [rec (str dir "/rec") unit (fn [& fs] [{:logical "vs%src%x.vs" :mark mark :forms fs}]) from (fn [n] (str/trim (or (fs/read-text (str rec "/x/" n "/record")) "")))]
+      (is (= ["vs%src%x.vs"] (:taken (store/take! [(str dir "/own") (str dir "/pack")] rec (unit "(def a 1)" "(def b 2)")))))
+      (is (= ["pack" "pack"] [(from "f0") (from "f1")]))
+      (is (= ["vs%src%x.vs"] (:taken (store/take! [(str dir "/own") (str dir "/pack")] rec (unit "(def a 1)")))))
+      (is (= "own" (from "f0")) "the machine's own first where both hold as much")
+      (is (= [] (:taken (store/take! [(str dir "/none") (str dir "/pack")] rec (unit "(def c 3)"))))))
+    (finally (fs/rm-rf dir))))
+''')
+put("test/hosts/pack-library/driver.vs",'''(ns pack-library.driver
+  "A first launch compiles none of VS's own files (docs/architecture.md, THE PACK'S SHELF).
+   Run: bin/vs run test/hosts/pack-library/driver.vs
+
+   A program over java.util.Locale, Base64 and StringTokenizer is launched for the first time twice, each time with a cache of
+   its own: with the shelf beside the pair, and with the shelf set aside, as if there were none. Both answer the same; the
+   first compiled only the program, the second VS's files too; and the program's records are, byte for byte, the same."
+  (:require [clojure.string :as str]
+            [vs.host :as h]
+            [vs.main.fs :as fs]))
+
+(def pwd (System/getenv "PWD"))
+(def stamp (str "pack-library-" (System/currentTimeMillis)))
+(def dir (str pwd "/build/" stamp))
+(def shelf (str pwd "/src/vs/kernel/wasm/valuescript-run.library"))
+(def bad (atom 0))
+(defn check! [what want got] (println (str (if (= want got) "ok   " "FAIL ") what (if (= want got) "" (str ": " (pr-str got) ", not " (pr-str want)))))
+  (when-not (= want got) (swap! bad inc)))
+(defn sh [& a] (:out (h/proc-run (vec a) {:in :null :out :capture :err :capture})))
+(defn env [k] (let [v (System/getenv k)] (when (and v (not= v "")) v)))
+(def aot (or (env "VS_AOT_CACHE") (str (or (env "XDG_CACHE_HOME") (str (env "HOME") "/.cache")) "/vs/aot")))
+(defn launch! [cache]
+  (let [r (h/proc-run [(str pwd "/bin/vs") "run" (str dir "/p.vs")] {:in :null :out :capture :err :capture :env {"XDG_CACHE_HOME" (str dir "/" cache) "VS_AOT_CACHE" aot}})
+        t (str/trim (sh "find" (str dir "/" cache "/vs/run-records") "-maxdepth" "2" "-name" "*%p.vs"))]
+    {:out [(:exit r) (str/trim (:out r))] :tree t
+     :own (count (filter (fn [l] (str/includes? l " vs%")) (str/split-lines (sh "cat" (str t "/harvest.loaded")))))}))
+
+(fs/mkdirs dir)
+(fs/write-file (str dir "/p.vs") (str "(ns p (:import (java.util Base64 Locale StringTokenizer)))\\n"
+                                      "(defn words [s] (let [t (StringTokenizer. s)] (loop [out []] (if (.hasMoreTokens t) (recur (conj out (.nextToken t))) out))))\\n"
+                                      "(println (words \\"a bc d\\") (String. (.decode (Base64/getDecoder) \\"aGk=\\")) (.getLanguage Locale/ENGLISH))\\n"))
+(def right [0 "[a bc d] hi en"])
+(check! "the shelf stands beside the pair" true (fs/file? (str shelf "/key")))
+(let [a (launch! "with")]
+  (check! "it answers" right (:out a))
+  (check! "none of VS's own files was compiled" 0 (:own a))
+  (sh "mv" shelf (str shelf ".aside"))
+  (let [b (try (launch! "without") (finally (sh "mv" (str shelf ".aside") shelf)))]
+    (check! "without the shelf it answers the same" right (:out b))
+    (check! "and compiled them itself" true (pos? (:own b)))
+    (check! "the records are the same" "" (sh "diff" "-r" (str (:tree a) "/records") (str (:tree b) "/records")))))
+(fs/rm-rf dir)
+(println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
+(System/exit (if (= 0 @bad) 0 1))
+''')
+edit("docs/architecture.md",[
+('''
+A program linked whole remains for''','''
+Beside it lies THE PACK'S SHELF (`valuescript-run.library`): the records of VS's own files that a program may load and the
+stream does not carry (`toolchain/run-library.vs`), made by the same `vs build --run-core`. It is a library store
+(`src/vs/main/library_store.vs`) of the factory's: a first launch takes these files' records from it and compiles only the
+rest. To be the same on every machine, a records tree is keyed by the session image's bytes, its marks by the default core's,
+and VS's own files are named in it from VS's root (`vs%src%…`).
+
+A program linked whole remains for'''),
+])

@@ -1,0 +1,115 @@
+factory-v1 cca39a6750289144 34cea02e41eb1c4a991e136e16f819aa5416669636a7c708baff4124e37015d3 af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 52
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+K ..
+M addMethod
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M getSimpleName
+K class
+S System identityHashCode
+P clojure.lang.Agent
+F clojure.lang.Agent
+P clojure.lang.IPending
+F clojure.lang.IPending
+M isRealized
+M isArray
+K class
+K class
+F clojure.lang.ISeq
+F clojure.lang.IPersistentVector
+F clojure.lang.IPersistentMap
+F clojure.lang.IPersistentSet
+F clojure.lang.PersistentQueue
+F clojure.lang.Var
+F clojure.lang.IDeref
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+M write
+K class
+F clojure.lang.ISeq
+F clojure.lang.Symbol
+F clojure.lang.IPersistentVector
+F clojure.lang.IPersistentMap
+F clojure.lang.IPersistentSet
+F clojure.lang.PersistentQueue
+F clojure.lang.IDeref
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+user
+= quoted-v1 7
+core$future_call
+ns
+Promise
+real
+Future
+core$promise
+if
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 39
+-
+-
+add-core-ns
+*symbol-map*
+pprint-simple-default
+pprint-anon-func
+pprint-simple-list
+two-forms
+pprint-simple-code-list
+pprint-map
+pprint-ns-reference
+pprint-vector
+pprint-ns
+reader-macros
+pprint-condp
+code-dispatch
+pprint-meta
+use-method
+multi-defn
+pprint-list
+pprint-ideref
+*code-table*
+pprint-let
+pprint-cond
+pprint-set
+simple-dispatch
+type-map
+pprint-code-list
+pprint-if
+pprint-code-symbol
+single-defn
+pprint-array
+pprint-hold-first
+pprint-reader-macro
+pprint-pqueue
+pprint-defn
+brackets
+pprint-binding-form
+map-ref-type
+= end 0

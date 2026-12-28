@@ -1,0 +1,22 @@
+;; which units of a kept first launch take in records a later or an earlier request made
+(def R "/dev/shm/rc-ty/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs")
+(def files (mapv (fn [l] (subs l (inc (.indexOf ^String l " ")))) (str/split-lines (r/read-bytes (str R "/harvest.loaded")))))
+(let [rows (#'r/parse-rows (r/read-bytes (str R "/dumped/harvest.rows")))
+      reqsrc (reduce (fn [o [i f]] (#'r/om-put o (+ 4 (* 2 i)) [f f])) (#'r/om) (map-indexed vector files))
+      _ (at "rows" (count rows) (frequencies (map first rows)))
+      [units recs clos] (#'r/units-of (str R "/dumped") rows reqsrc false #{} true)
+      _ (at "units-of" (count recs) "records" (count clos) "closures" (count (:k units)) "sources")
+      ends (into {} (keep (fn [f] (when (#{"D" "I"} (first f)) [(r/to-int (nth f 1)) (r/to-int (nth f (if (= "I" (first f)) 2 6)))])) rows))
+      load-of (into {} (map-indexed (fn [i f] [f (+ 4 (* 2 i))]) files))
+      ;; the first record of each request: the end of the one before
+      hi (fn [rid] (get ends rid)) lo (fn [rid] (if (= rid 4) (get ends 3) (get ends (- rid 2))))
+      all (for [[src us] (#'r/om-entries units) u us] [src u])
+      out (keep (fn [[src m]] (let [rid (load-of src) a (lo rid) z (hi rid) far (remove (fn [i] (and (<= a i) (< i z))) (#'r/idxs-of m))]
+                                (when (seq far) [src m far (map (fn [i] (first (first (drop-while (fn [[r e]] (<= e i)) (sort-by first ends))))) far)]))) all)]
+  (println "ends" (take 6 (sort ends)) "D rows of eval that made records" (count (filter (fn [rid] (and (odd? rid) (> rid 4) (not= (get ends rid) (get ends (dec rid))))) (keys ends))))
+  (println "units" (count all) "with records of another request" (count out) "held" (count (filter (comp :held deref second) all)) "unnamed" (count (remove (comp :name deref second) all)))
+  (doseq [[src m far rs] (take 40 out)] (println " " (:name @m) "of" (load-of src) (subs src (max 0 (- (count src) 40))) "seq" (:seq @m) "own" (count (#'r/idxs-of m)) "far" (count far) "requests" (vec (distinct rs))))
+  (let [nm (frequencies (keep (comp :name deref second) all)) twice (filter (fn [[_ n]] (> n 1)) nm)]
+    (println "names of two units" (count twice) (take 12 twice))
+    (println "names of two files" (take 20 (filter (fn [[_ s]] (> (count s) 1)) (reduce (fn [m [src u]] (if (:name @u) (update m (:name @u) (fnil conj #{}) (load-of src)) m)) {} all)))))
+  (at "done"))

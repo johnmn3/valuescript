@@ -1,0 +1,23 @@
+import pickle,collections
+R=pickle.load(open('/dev/shm/g2x/pr/r.pkl','rb')); n=len(R)
+def mod(f):
+    if f.startswith('R:'): return 'program own'
+    if f.startswith('cohost'): return 'cohost bodies'
+    if f.startswith('vs.'): return f.split('/')[0]+' bodies'
+    if f.startswith('clo-') or f.startswith('ROW') or f.startswith('closures') or f.startswith('invoke') or f.startswith('DIRECT'): return 'call plumbing'
+    return f.split('/')[0]
+c=collections.Counter(mod(r[0]) for r in R)
+for m,k in c.most_common(28): print('%5.1f%% %s'%(100*k/n,m))
+# memory management as a whole: any tally/retire frame anywhere below the innermost non-kernel frame
+def ker(f): return not(f.startswith(('R:','cohost','vs.','clo-','ROW','closures','invoke','DIRECT','<')))
+t=collections.Counter()
+for r in R:
+    k=[]
+    for f in r:
+        if ker(f): k.append(f)
+        else: break
+    if any(f.startswith(('tally/','retire/')) for f in k): t['tally']+=1
+    elif any('alloc' in f or 'free' in f for f in k): t['alloc']+=1
+    elif not k: t['compiled code itself']+=1
+    else: t['kernel other: '+k[-1]]+=1
+for m,k in t.most_common(30): print('%5.1f%% %s'%(100*k/n,m))

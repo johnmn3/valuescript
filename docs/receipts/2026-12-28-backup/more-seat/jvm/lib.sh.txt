@@ -1,0 +1,5 @@
+# lib.sh <list> <jars colon-sep>: does the generated seat of a whole library compile?
+cd /tmp/claude-0/s/034846819771/scratchpad/seat; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+rm -rf jvm/lo jvm/lvs; mkdir -p jvm/lo
+java -cp jvm/gen/c:$2 sister.GenSeat $1 jvm/lo/SeatDispatch.java jvm/lvs $3 > jvm/lo/gen.log 2>&1; tail -2 jvm/lo/gen.log; grep -c SEAT-WITHOUT jvm/lo/gen.log
+javac -nowarn -J-Xmx1500m -d jvm/lo -cp $2:jvm/out repo/src/engine/sister-c/seat/SisterSeat.java jvm/lo/SeatDispatch.java 2>&1 | grep -A2 'error' | cut -c1-260 | head -${4:-24}

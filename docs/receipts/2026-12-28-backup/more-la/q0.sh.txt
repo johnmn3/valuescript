@@ -1,0 +1,2 @@
+# q0.sh <epoch when it first waited> <cmd...>: through share at PRIO=0 with the minutes really waited
+s=$1; shift; export PRIO=0 SINCE=$(( ($(date +%s)-s)/60 )); exec /home/user/k6logs/share "$@"

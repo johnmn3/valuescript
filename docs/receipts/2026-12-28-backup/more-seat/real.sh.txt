@@ -1,0 +1,5 @@
+O=/tmp/claude-0/-home-user/1ecb7653-21a5-59eb-bf87-db44370cd45f/tasks/bq1ydkotf.output
+until grep -q '^evaluator' $O || ! pgrep -f 'k6logs/evb.s[h]' >/dev/null; do sleep 5; done
+S=/tmp/claude-0/s/034846819771/scratchpad/seat; J=/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar
+mkdir -p $S/out; df -h / | tail -1; s=$(date +%s)
+flock /home/user/k6logs/heavy.lock bash $S/run2.sh $S/t/c2.txt $S/out/c2.wasm $J; echo "rc $? $(( $(date +%s)-s )) s"; ls -la $S/out; df -h / | tail -1

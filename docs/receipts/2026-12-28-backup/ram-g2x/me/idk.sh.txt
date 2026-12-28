@@ -1,0 +1,3 @@
+source /home/user/k6logs/env; cd /dev/shm/g2x/me; P=/tmp/claude-0/s/034846819771/scratchpad/seat/jt/ck
+sed "s#kernel=P+\"/src/vs/kernel/wasm/kernel.wasm\"#kernel=sys.argv[1]#" $P/rig.py > idk.py; cmp /home/user/k6img/P/src/vs/kernel/wasm/kernel.wasm src/vs/kernel/wasm/kernel.wasm 2>&1 | head -1; cmp /home/user/k6img/P/src/vs/kernel/wasm/kernel.wasm /home/user/valuescript/src/vs/kernel/wasm/kernel.wasm && echo "P's kernel is the shipped one"
+for k in /home/user/valuescript/src/vs/kernel/wasm/kernel.wasm $P/fix/kernel.wasm; do echo "== $k"; timeout 60 python3 -I idk.py $k 2>&1 | cut -c1-420; done; echo done

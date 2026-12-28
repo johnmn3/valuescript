@@ -1,0 +1,125 @@
+factory-v1 cca39a6750289144 90de7e11e18b472dce03e6134f1e226844cf8da603af4277e7ea02e2a6f3149c af98ebed87466c829fc930bae5c95f871faf2917fdf21a40ebfbaae738c32e31
+= ctors-v1 0
+= defmods-v1-1376233521 0
+= java-scan-v1 85
+N
+K instance?
+K cast
+K class
+K type
+K class?
+K bases
+K supers
+I java.awt.BorderLayout
+I java.awt.event.ActionEvent
+I java.awt.event.ActionListener
+I javax.swing.tree.TreeModel
+I javax.swing.table.TableModel
+I javax.swing.table.AbstractTableModel
+I javax.swing.JPanel
+I javax.swing.JTree
+I javax.swing.JTable
+I javax.swing.JScrollPane
+I javax.swing.JFrame
+I javax.swing.JToolBar
+I javax.swing.JButton
+I javax.swing.SwingUtilities
+P java.util.Map
+F java.util.Map
+P java.util.Set
+F java.util.Set
+P clojure.lang.Seqable
+F clojure.lang.Seqable
+S TreeModel -
+S TableModel -
+S Object -
+S JFrame .
+M add
+S JScrollPane .
+S JTree .
+M setSize
+M setVisible
+S JFrame .
+M add
+S JScrollPane .
+S JTable .
+M setSize
+M setVisible
+K class
+M getName
+K class
+F java.util.List
+F java.util.Map
+S AbstractTableModel -
+K class
+S AbstractTableModel -
+K class
+S JFrame .
+M add
+S JPanel .
+S BorderLayout .
+M add
+S JToolBar .
+M add
+S JButton .
+M addSeparator
+M add
+S JButton .
+M add
+S JButton .
+M add
+S JButton .
+M add
+S JButton .
+M add
+S JButton .
+M addSeparator
+M add
+S JButton .
+M add
+S JButton .
+S BorderLayout NORTH
+M add
+S JScrollPane .
+S JTable .
+M setAutoResizeMode
+S JTable AUTO_RESIZE_LAST_COLUMN
+S BorderLayout CENTER
+M setSize
+M setVisible
+= jsalias-v1--1767095750 0
+= lits-v1 0
+= nsname-v1 1
+^{:doc
+= quoted-v1 8
+Prev
+Next
+List
+Bar
+Bean
+Line
+Back
+Table
+= regcls-v1 0
+= regs-v1 0
+= req-v1-clj 3
+1
+cohost.core
+cohost.core
+= surf-v1 15
+464 856 584
+-
+inspect-tree
+get-child-count
+list-model
+inspect
+old-table-model
+is-leaf
+inspect-table
+get-child
+list-provider
+collection-tag
+table-model
+atom?
+tree-model
+= end 0

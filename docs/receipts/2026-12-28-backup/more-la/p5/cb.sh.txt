@@ -1,0 +1,4 @@
+# cb.sh: pp5's core built natively, once (preparation, a pack brings it); then usermanager's session on pp5's macro image, alone
+source /home/user/k6logs/env; W=/tmp/claude-0/s/034846819771/scratchpad/la/p5; O=$PWD/src/engine/aot/out; cd $W; export TZ=America/New_York; df -m / | tail -1
+if [ ! -s core.so ]; then s=$(date +%s); timeout 2400 $O/vs-aot --build $W/core.wasm > core.so 2> cb.err; r=$?; echo "$(date +%T) core native rc $r $(( $(date +%s)-s )) s"; tr '\r' '\n' < cb.err | grep -v still | tail -3 | cut -c1-220; [ $r = 0 ] || { rm -f core.so; exit 1; }; df -m / | tail -1; fi
+sleep 5; bash $W/ses.sh

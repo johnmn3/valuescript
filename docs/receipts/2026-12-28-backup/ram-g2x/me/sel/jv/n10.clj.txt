@@ -1,0 +1,33 @@
+(def R "/dev/shm/rc-ty/u/vs/run-records/2310a2aca52b88aa/%home%user%um%um_run.vs") (def O "/dev/shm/g2x/me/n3/")
+(defn sh [& a] (let [p (.start (ProcessBuilder. ^java.util.List (vec a))) o (slurp (.getInputStream p))] (.waitFor p) o))
+(def files (mapv (fn [l] (subs l (inc (.indexOf ^String l " ")))) (str/split-lines (r/read-bytes (str R "/harvest.loaded")))))
+(def nf* (count files)) (def base (slurp (str O "ses/base"))) (def texts (mapv (fn [k] (r/read-bytes (str O "ses/t" k))) (range nf*)))
+(defn writer [out] (let [w (r/part-writer (str R "/src") (str O "ses") (str O out "/records") "2310a2aca52b88aa" nil)] (r/pass-part! w 22 (str "D 22 0 0 1 0 " base " 0\n")) w))
+(defn wr [w k] (let [rq (* 10 (+ 4 (* 2 k))) f (nth files k)] (r/write-part! w (+ rq 2) (nth texts k) [rq f f] [])))
+(defn trees [x y] (count (remove str/blank? (str/split-lines (sh "diff" "-rq" (str O x "/records") (str O y "/records"))))))
+;; killed in the write of file 66 (it shares a closure with 68): some of its records stand without stamps; the next launch
+;; writes 66 again and all after it, the files before it installed
+
+(sh "rm" "-rf" (str O "d")) (r/mkdirs! (str O "d/records"))
+(def rec (str O "d/records")) (def empties (atom #{}))
+(def ftexts (mapv (fn [f] (r/read-bytes (str R "/src/" f))) files))
+(defn parts-of [k u at] [(:run u) (:clos u) (r/unit-deps (str R "/src") rec u at (fn [_] nil)) (r/unit-types u at nil) (:missing u)])
+(def early (let [w (writer "d")]
+  (mapv (fn [k] (let [rep (with-out-str (wr w k))]
+          (swap! empties into (map (fn [l] (first (str/split (subs l 14) #" "))) (filter #(str/starts-with? % "RECORDS-EMPTY ") (str/split-lines rep))))
+          (let [[rs at] (r/named-records rec (:made @w))] (parts-of k (r/file-unit rs (nth ftexts k) @empties at) at))))
+        (range nf*))))
+(at "kept as written")
+(let [run (r/program-run rec (mapv vector files ftexts) @empties) at* (second (r/named-records rec []))
+      late (mapv (fn [k] (parts-of k (get (:units run) (nth files k)) at*)) (range nf*))]
+  (doseq [k [27 78 126]]
+    (println "FILE" k (nth files k))
+    (doseq [[i n] (map-indexed vector ["run" "clos" "deps" "types"])]
+      (let [ls (fn [x] (if (string? x) (str/split-lines x) (map pr-str x))) a (ls (nth (early k) i)) b (ls (nth (late k) i)) fa (frequencies a) fb (frequencies b)]
+        (println n (count a) (count b) "same lines, other order" (= fa fb))
+        (doseq [l (take 4 (filter #(not= (fa %) (fb %)) a))] (println "   early" (subs l 0 (min 230 (count l)))))
+        (doseq [l (take 4 (filter #(not= (fa %) (fb %)) b))] (println "   late " (subs l 0 (min 230 (count l))))))))
+  (println "forms missing at the end" (count (:missing run)))
+  (doseq [[i n] (map-indexed vector ["run" "closures" "deps" "types" "missing"])]
+    (println n "files that differ" (vec (filter (fn [k] (not= (nth (early k) i) (nth (late k) i))) (range nf*))) "bytes" (reduce + (map (fn [x] (count (str (nth x i)))) late)))))
+
