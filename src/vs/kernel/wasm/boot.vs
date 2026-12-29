@@ -205,6 +205,7 @@
      (wasm/import program/defindex [:i32 :i32])   ;; (forms ns0) Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
      (wasm/import program/unitnext [])
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
+     (wasm/import program/formtext [:i32 :i32 :i32 :i32])   ;; the form's digest, for its private names (ses_unit)
      (wasm/import program/defsetwrap [:i32 :i32])   ;; THE SESSION'S VALUE DEF (D9-58): `(vs.core/rt-def-set! "<name>" init)`
      (wasm/import program/rowarity [:i32 :i32])   ;; THE ARMS (D9-48): a session fn record's arity, from its def node
      (wasm/import program/rowarity_get [:i32])   ;; … read back by `dump` (its A rows), so a record minted from THE SESSION carries it
@@ -16240,9 +16241,15 @@
              (wasm/set! sb (ses_leaf stg ss (wasm/shl scap 3)))
              (wasm/drop (ses_scan src (wasm/+ sb 16))))
            (wasm/set! nsp -1))
+         (wasm/drop (program/formtext (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404)) src 0 (wasm/i32-load src :offset 16)))
          (wasm/block fd
            (wasm/loop fl
              (wasm/br-if fd (wasm/>= pfi pnf))
+             ;; the form's text for its private names (program-runtime $formtext); without spans, one more of the request's text
+             (wasm/drop (wasm/if (wasm/= nsp pnf)
+               (program/formtext (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404)) src
+                 (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3)))) (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3)))))
+               (program/formtext 0 src 0 0)))
              (wasm/set! t0 (ses_now ss))
              (wasm/set! pg0 (wasm/memory-size))
              (wasm/set! pf (program/fnth acc pfi))

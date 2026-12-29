@@ -12130,7 +12130,47 @@
          (wasm/when (wasm/= tk 1313624096) (wasm/return (wasm/= i 2)))   ;; IRLoop budget
          (wasm/when (wasm/= tk 1313427028) (wasm/return (wasm/zero? i)))   ;; IRInterop kind
          0))
-     (wasm/defn- cidh {:return :i64} [h :- :i64 x :- :i32 dep :- :i32]
+     ;; A SELF SLOT is a number of the session: $ass counts every named fn analyzed, so what was compiled before stands in it. In the
+     ;; content of a private name ($lf_cid: root, the node hashed) it is which fn of that node it is: the count of the fns with a self
+     ;; slot before it, or, of a fn around the node, that alone; the form's own number tells two such apart ($form_nth). MEASURED before
+     ;; (2026-12-28, test/hosts/private-names): one `(defn inner [] :a2)` in a branch was …-ecf511edb541a925 with its file compiled whole and
+     ;; …-060d072802b76346 with the form above it kept, and the write was refused (RECORDS-LOST). A closure's name hashes the number (root 0)
+     (wasm/defn- cid_self [tk i w]
+       (wasm/bit-and (wasm/< w 0)
+         (wasm/bit-or (wasm/bit-and (wasm/= tk 1313623875) (wasm/zero? i))     ;; IRLocal slot
+                      (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 3)))))   ;; IRFn selfSlot
+     ;; the fns with a self slot in $x, c met before it: their count so far, or -1 - (the count before the one whose slot is $s)
+     (wasm/defn- cidn [x s dep c]
+       (wasm/let [n 0 i 0 tk 0 w 0 nd 0]
+         (wasm/when (wasm/> dep 400) (wasm/return c))
+         (wasm/set! nd (irnode_p x))
+         (wasm/when (wasm/zero? (wasm/bit-or nd (irlist_p x)))
+           (wasm/when (wasm/bit-or (wasm/bit-or (wasm/< x 0) (wasm/<u x 65536))
+                        (wasm/>u (wasm/+ x 32) (slab_bytes)))
+             (wasm/return c))
+           (wasm/when (wasm/= (wasm/i32-load x) -791621423)   ;; an INT32 box around a node or a list ($il_copy)
+             (wasm/set! w (wasm/i32-load (wasm/+ x 16)))
+             (wasm/when (wasm/bit-or (irnode_p w) (irlist_p w))
+               (wasm/return (cidn w s (wasm/+ dep 1) c))))
+           (wasm/return c))
+         (wasm/when nd (wasm/set! tk (wasm/i32-load x)))
+         (wasm/when (wasm/= tk 1313230368)   ;; IRFn [params body meta selfSlot variadic]
+           (wasm/set! w (wasm/i32-load (wasm/+ x 36)))
+           (wasm/when (wasm/< w 0)
+             (wasm/when (wasm/= w s) (wasm/return (wasm/- -1 c)))
+             (wasm/set! c (wasm/+ c 1))))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (wasm/zero? (wasm/bit-and nd (wasm/bit-or (cid_rawf tk i x)
+                                                       (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 2)))))
+               (wasm/set! c (cidn (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) s (wasm/+ dep 1) c))
+               (wasm/when (wasm/< c 0) (wasm/return c)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         c))
+     (wasm/defn- cidh {:return :i64} [h :- :i64 x :- :i32 dep :- :i32 root :- :i32]
        (wasm/let [n 0 i 0 tk 0 w 0]
          (wasm/when (wasm/> dep 400) (wasm/return h))
          (wasm/when (irlist_p x)
@@ -12139,7 +12179,7 @@
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1)))
+               (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1) root))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return h))
@@ -12154,10 +12194,12 @@
                ;; every field by its shape's kind (see $cid_rawf); the IRFn meta handle hashes as present or absent
                ;; (its slot is the 'map ' FORM $irfncreate stored, as jit_wasm.vs -u37-hash-handle-field reads it)
                (wasm/if (cid_rawf tk i x)
-                 (wasm/set! h (cidh_w h w))
+                 (wasm/if (wasm/bit-and (wasm/not= root 0) (cid_self tk i w))
+                   (wasm/set! h (cidh_w (cidh_w h 543583347) (cidn root w 0 0)))   ;; 'slf '
+                   (wasm/set! h (cidh_w h w)))
                  (wasm/if (wasm/bit-and (wasm/= tk 1313230368) (wasm/= i 2))
                    (wasm/set! h (cidh_w h (wasm/>u (irunboxn w) 65535)))
-                   (wasm/set! h (cidh h w (wasm/+ dep 1)))))
+                   (wasm/set! h (cidh h w (wasm/+ dep 1) root))))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return h))
@@ -12182,7 +12224,7 @@
          (wasm/when (wasm/= tk -791621423)
            (wasm/set! w (wasm/i32-load (wasm/+ x 16)))
            (wasm/when (wasm/bit-or (irnode_p w) (irlist_p w))
-             (wasm/return (cidh (cidh_w h tk) w (wasm/+ dep 1))))
+             (wasm/return (cidh (cidh_w h tk) w (wasm/+ dep 1) root)))
            (wasm/return (cidh_w (cidh_w h tk) w)))
          (wasm/when (wasm/= tk -151587082)   ;; FLOAT64: its eight payload bytes
            (wasm/return
@@ -12207,7 +12249,7 @@
              (wasm/block d
                (wasm/loop l
                  (wasm/br-if d (wasm/>= i n))
-                 (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1)))
+                 (wasm/set! h (cidh h (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) (wasm/+ dep 1) root))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l)))
              (wasm/return h)))
@@ -12228,7 +12270,7 @@
          ;; every append is a fresh coalescing-region block (MEASURED: vs.wasm.parse form 112's closure trapped
          ;; in $st, then in $alloc_sized). The content hash below is what tells two closures apart.
          (wasm/set! s0 (mklit 7302243 0 3))   ;; "clo"
-         (wasm/set! h (cidh (wasm/i64-const "0xcbf29ce484222325") (uzp node) 0))
+         (wasm/set! h (cidh (wasm/i64-const "0xcbf29ce484222325") (uzp node) 0 0))
          (wasm/set! stg (alloc_sized 18))
          (wasm/i32-store8 stg 45)   ;; '-'
          (wasm/block d
@@ -19737,26 +19779,85 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))))
      ;; LETFN HOISTING. `(letfn [(f …) (g …)] body)` whose fns capture nothing but the letfn's
-     ;; own bindings: each fn becomes a program fn DEF under a private name (0x01 "lfn" + its node address
-     ;; in hex — no program can spell it), every reference to a binding becomes a reference to that name
+     ;; own bindings: each fn becomes a program fn DEF under a private name (0x01 "lfn" + its number in the
+     ;; form, $form_nth — no program can spell it), every reference to a binding becomes a reference to that name
      ;; (the IRLocal re-tagged an IRSymRef in place: a call resolves by name at the link, a value through
      ;; h.V's clo0(name) — mutual recursion included), and the letfn node becomes an IRDo of its body. The
      ;; root answers IRDo [hoisted defs… root]. MEASURED: every letfn gapped at w5-emit-typed#6 (the value
      ;; emitter has no IRLetfn arm) — parse.vs's parse-sexpr (read-one / read-list, mutually recursive).
      ;; A letfn whose fns capture an outer local, or are multi-arity / variadic, is left as it is.
-     (wasm/defn- lf_name [f]
+     ;; THE FORM IN A PRIVATE NAME. A number tells the names of one form apart, and no more: a program run from its records
+     ;; holds definitions of many forms and several sessions, whose numbers repeat, and two private names that are one name are one
+     ;; function. So THE SESSION gives each form's digest before its stages (boot.vs ses_unit: $formtext), and a private name
+     ;; carries it. MEASURED before (2026-12-27, test/hosts/private-names): two files, each with a letfn, compiled by two
+     ;; sessions alike up to there: a program of both answered `:a1 :a2 :a1 :b2`, the second file's f with the first's body
+     (wasm/defn- form_digest []
+       (wasm/let [v 0]
+         (wasm/set! v (vars/vr-find-str (lx_intern 979658241 0 4)))   ;; 01 'f' 'd' ':'
+         (wasm/if v (runtime/runtime_unbox_i32 v) 0)))
+     ;; $formtext [ns src from to]: the form now compiled is the text src[from, to) read in namespace ns; from = to: a form with
+     ;; no text of its own (a macro's, a do's), one more of the last text's
+     (wasm/defn formtext [ns src from to]
+       (wasm/let [h 0 i 0 n 0]
+         (wasm/if (wasm/= from to)
+           (wasm/set! h (wasm/* (wasm/bit-xor (form_digest) 1) 16777619))
+           (wasm/do
+             (wasm/set! h -2128831035)
+             (wasm/when (kernel/string_is_string ns)
+               (wasm/set! n (wasm/i32-load ns :offset 16))
+               (wasm/block nd
+                 (wasm/loop nl
+                   (wasm/br-if nd (wasm/>=u i n))
+                   (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ ns i) :offset 24)) 16777619))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br nl))))
+             (wasm/set! h (wasm/* h 16777619))
+             (wasm/set! i from)
+             (wasm/block d
+               (wasm/loop l
+                 (wasm/br-if d (wasm/>=u i to))
+                 (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u (wasm/+ src i) :offset 24)) 16777619))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l)))))
+         (wasm/drop (vars/vr-set (lx_intern 979658241 0 4) (cbox_i32 (wasm/if h h 1))))
+         0))
+     (wasm/defn- lf_hex [f]
        (wasm/let [b 0 i 0 nib 0]
          (wasm/set! b (alloc_sized 24))
-         (wasm/i32-store b 1852206081)   ;; 01 'l' 'f' 'n'
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i 8))
              (wasm/set! nib (wasm/bit-and (wasm/shr-u f (wasm/- 28 (wasm/shl i 2))) 15))
-             (wasm/i32-store8 (wasm/+ (wasm/+ b 4) i)
+             (wasm/i32-store8 (wasm/+ b i)
                (wasm/select (wasm/+ nib 87) (wasm/+ nib 48) (wasm/>=u nib 10)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         (intern_leaf (kernel/string_create b 12))))
+         (kernel/string_create b 8)))
+     ;; THE NUMBER IN A PRIVATE NAME: 1, 2, … among the private names of the forms with this digest, so a form names its
+     ;; functions alike wherever it is compiled. It was the node's address, which moves with all that was compiled before and between two
+     ;; runs. MEASURED before (2026-12-28, one program launched twice from one source): one letfn's function was lfn4e7d1540
+     ;; in the first launch's records and lfn4edd23c0 in the second's
+     (wasm/defn- form_nth []
+       (wasm/let [k 0 v 0 n 0]
+         (wasm/set! k (intern_leaf (scat (mklit 1752460801 0 4) (lf_hex (form_digest)))))   ;; 01 'n' 't' 'h'
+         (wasm/set! v (vars/vr-find-str k))
+         (wasm/set! n (wasm/+ (wasm/if v (runtime/runtime_unbox_i32 v) 0) 1))
+         (wasm/drop (vars/vr-set k (cbox_i32 n)))
+         n))
+     ;; the private name s with the form's digest, where a session gave one, and with h, the content of what it names ($cidh,
+     ;; as a closure's name is). One text may stand twice in a file and a macro in it mean something else the second time; a
+     ;; session that compiles only the second (the first's records kept) counts from 1 again, and two texts may have one
+     ;; digest: so the number and the digest alone could give two functions one name. With the content in it, two private names
+     ;; are one name only when their code is one
+     (wasm/defn- lf_ofform [s :- :i32 h :- :i64]
+       (wasm/let [d 0 c 0]
+         (wasm/set! d (form_digest))
+         (wasm/set! c (scat (scat (mklit 45 0 1) (lf_hex (wasm/i32-wrap-i64 (wasm/shr-u h 32N)))) (lf_hex (wasm/i32-wrap-i64 h))))   ;; "-"
+         (intern_leaf (scat (wasm/if d (scat (scat s (mklit 45 0 1)) (lf_hex d)) s) c))))
+     (wasm/defn- lf_cid {:return :i64} [x]
+       (cidh (wasm/i64-const "0xcbf29ce484222325") x 0 x))
+     (wasm/defn- lf_name [h :- :i64]
+       (lf_ofform (scat (mklit 1852206081 0 4) (dec_leaf (form_nth))) h))   ;; 01 'l' 'f' 'n'
      ;; re-tag every IRLocal whose slot is bound in $bs (a letfn bindings list [local fn …]) -> IRSymRef $nms[j]
      ;; and an IRFn among them sheds the bindings' slots from its closedOver ($meta_co_drop): their refs are names now, so a
      ;; capture of one would read a local the hoist took out of the frame. MEASURED on main's builder 9e1619396 (EM0): a
@@ -19902,7 +20003,7 @@
          1))
      ;; hoist every hoistable IRLetfn under $x; the lifted defs are appended to kernel vec $acc (returned)
      ;; L12 round 3 (the hoist divergence): a nested fn def below a branch or a fn body that CAN leave its frame (no arm
-     ;; captures a local) has its BODY lifted as a program def under a PRIVATE name — 0x01 "hb" + name + "#" + the site's address (one
+     ;; captures a local) has its BODY lifted as a program def under a PRIVATE name — 0x01 "hb" + name + "#" + the site's number (one
      ;; name per SITE: two same-named defs under different branches stay two defs), which no program can
      ;; spell — so the compiled path the hoist proved still serves the body, and the def at its site becomes `(def name
      ;; <private name>)`: a value def whose init is a value-position ref of the private name (a fn value by name; a
@@ -19916,11 +20017,12 @@
          (wasm/set! nm (uzp (wasm/i32-load (wasm/+ x 24))))
          (wasm/when (wasm/<=u nm 65535) (wasm/return acc))
          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return acc))
-         ;; the private name: 0x01 "hb" + the public name + "#" + the decimal address of THIS site's IRDef (L12 round 5, M4: a name
+         ;; the private name: 0x01 "hb" + the public name + "#" + THIS site's number in its form (L12 round 5, M4: a name
          ;; of the public name alone was shared by every same-named def below a branch, so `(if false (defn pf [] 1) (defn pf [] 2))`
          ;; lifted two defs of ONE name and the link's first-wins resolution gave both sites the first body: the else arm that ran
-         ;; answered 1 where Clojure answers 2). A compile frees nothing, so a site's address names it for the whole compile.
-         (wasm/set! p (intern_leaf (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf x))))   ;; 0x01 'h' 'b' little-endian
+         ;; answered 1 where Clojure answers 2). $form_nth numbers it, and the form's digest and its own content name it among a
+         ;; program's records ($lf_ofform).
+         (wasm/set! p (lf_ofform (scat (scat (scat (mklit 6449153 0 3) nm) (mklit 35 0 1)) (dec_leaf (form_nth))) (lf_cid init)))   ;; 0x01 'h' 'b' little-endian
          (wasm/set! x2 (ppblk 1313097030 3))
          (wasm/i32-store (wasm/+ x2 24) p)
          (wasm/i32-store (wasm/+ x2 28) init)
@@ -19976,7 +20078,7 @@
      ;; capturing one stays whole — and its calls go through the var ($rd_mark). A straight-line one keeps the hoist and the
      ;; direct call. $lf_child_cd is the one place the rule lives.
      (wasm/defn- lf_walk [x acc cd]
-       (wasm/let [n 0 i 0 bs 0 m 0 nms 0 j 0 f 0 d 0 body 0 l 0 dk 0 tk 0]
+       (wasm/let [n 0 i 0 bs 0 m 0 nms 0 j 0 f 0 d 0 body 0 l 0 dk 0 tk 0 h :- :i64 0]
          (wasm/when (wasm/zero? (pw_ok x)) (wasm/return acc))
          (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load x) 1313623875) (wasm/= (wasm/i32-load x) 1314085197))
            (wasm/return acc))
@@ -20021,11 +20123,12 @@
            (wasm/set! bs (wasm/i32-load (wasm/+ x 24)))
            (wasm/set! m (wasm/shr-u (wasm/i32-load (wasm/+ bs 16)) 1))
            (wasm/set! nms (ppblk 1818850164 m))
+           (wasm/set! h (lf_cid x))   ;; the whole letfn's: its fns name one another
            (wasm/block d
              (wasm/loop lp
                (wasm/br-if d (wasm/>= j m))
                (wasm/i32-store (wasm/+ (wasm/+ nms 24) (wasm/shl j 2))
-                 (lf_name (wasm/i32-load (wasm/+ (wasm/+ bs 28) (wasm/shl j 3)))))
+                 (lf_name h))
                (wasm/set! j (wasm/+ j 1))
                (wasm/br lp)))
            (wasm/set! body (wasm/i32-load (wasm/+ x 28)))
