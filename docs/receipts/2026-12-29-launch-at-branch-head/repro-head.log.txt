@@ -1,0 +1,8 @@
+p1 13:27:53 load 2.38
+p1 done 13:28:09
+"p1" {:status 200, :headers {"Content-Type" "text/html"}, :body "f:2:0"} true 7 "g:0:2"
+exit 0 after 16141 ms
+p5 13:28:09 load 2.07
+p5 done 13:28:26
+"p2" {:status 200, :headers {"Content-Type" "text/html"}, :body "f:2:0"} true 7 "g:0:2"
+exit 0 after 16960 ms

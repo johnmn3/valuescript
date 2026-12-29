@@ -1,0 +1,16 @@
+    1996     1996  front started
+  233242   231246  seat
+  243763    10521  stream chosen
+  244884     1121  composed
+  248621     3737  files laid out, records read
+  318877    70256  plan
+  321455     2578  sessions' input written
+  447804   126349  session of 93 files
+  488078    40274  its records written
+  488200      122  session of 87 files
+  508971    20771  its records written
+  539863    30892  what the last files reach
+  583174    43311  the first session
+  613136    29962  its records written
+  759335   146199  plan
+  759513      178  session's input written

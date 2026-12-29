@@ -1,0 +1,12 @@
+RECORDS-REFUSED selmer.node/FunctionNode--vs-shape: built in lib%home%user%um-deps%roots%selmer-1.13.5%selmer%parser.clj's request, its home lib%home%user%um-deps%roots%selmer-1.13.5%selmer%node.clj i
+RECORDS-REFUSED clo-a4fb5038bb60c574: built in lib%home%user%um-deps%roots%selmer-1.13.5%selmer%parser.clj's request, its home lib%home%user%um-deps%roots%camel-snake-kebab-0.4.3%camel_snake_kebab%int
+RECORDS-REFUSED next.jdbc.protocols/Sourceable--vs-t-get-datasource: built in lib%dev%shm%ol%p4%usermanager%model%user_manager.clj's request, its home lib%home%user%um-deps%roots%next.jdbc-1.3.1118%ne
+RECORDS-REFUSED clo-a4fb5038bb60c574: built in lib%dev%shm%ol%p4%usermanager%model%user_manager.clj's request, its home lib%home%user%um-deps%roots%camel-snake-kebab-0.4.3%camel_snake_kebab%internals%
+RECORDS-REFUSED clo-387616d3c988daa0: built in lib%dev%shm%ol%p4%usermanager%model%user_manager.clj's request, its home lib%home%user%um-deps%roots%component-1.2.0%com%stuartsierra%component.cljc is n
+RECORDS-REFUSED clo-9aa30605c2206fc6: built in lib%dev%shm%ol%p4%usermanager%model%user_manager.clj's request, its home lib%home%user%um-deps%roots%component-1.2.0%com%stuartsierra%component.cljc is n
+RECORDS-REFUSED ring.util.response/response: built in lib%dev%shm%ol%p4%usermanager%controllers%user.clj's request, its home lib%home%user%um-deps%roots%ring-core-1.15.1%ring%util%response.clj is not 
+RECORDS-REFUSED ring.util.response/content-type: built in lib%dev%shm%ol%p4%usermanager%controllers%user.clj's request, its home lib%home%user%um-deps%roots%ring-core-1.15.1%ring%util%response.clj is 
+RECORDS-REFUSED clo-a4fb5038bb60c574: built in lib%dev%shm%ol%p4%usermanager%controllers%user.clj's request, its home lib%home%user%um-deps%roots%camel-snake-kebab-0.4.3%camel_snake_kebab%internals%st
+RECORDS-REFUSED clo-a4fb5038bb60c574: built in m.vs's request, its home lib%home%user%um-deps%roots%camel-snake-kebab-0.4.3%camel_snake_kebab%internals%string_separator.cljc is not mapped in this writ
+RECORDS-WRITE: units 303 · records changed 0 · diverged 0
+exit 0 66486 ms

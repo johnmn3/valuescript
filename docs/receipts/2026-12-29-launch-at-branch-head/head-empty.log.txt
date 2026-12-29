@@ -1,0 +1,22 @@
+label head-empty
+started 2026-12-29 1:45:56 PM ET
+vs tree 3c8e703afd984a52aa9421bdba910ff97258acf5
+changed files 3
+machine 4 cores, 11555 MB, load 1.11 2.62 2.66
+stand-in: the ready-made C compiler comes from a folder on this machine, its download time is not real (cc-guard)
+HOME and the program folder are in RAM (/dev/shm); the Java layer is 3ecb5486b's, checked byte-equal; the front built by this box's gcc
+a sampler reads the process list 4 times a second (procs, procs.t)
+command: cd um && env -i HOME=<empty> PATH=/usr/local/bin:/usr/bin:/bin HTTPS_PROXY=<box> SSL_CERT_FILE=<box> PORT=8171 VS_CLJ_ROOTS=<40 library folders> <tree>/bin/vs run um_run.vs
+TIME TO FIRST PAGE: 882351 ms, HTTP 000
+vs ended by itself, exit code 134
+run-records not kept: too little disk
+cp: cannot stat '/dev/shm/um/head-empty/home/.cache/vs/library-records': No such file or directory
+programs killed for memory: 0
+--- vs's own output
+7 ms | vs: no records release is installed yet; `vs hydrate` installs the one this tree pins (fetch + verify, no compile)
+99 ms | vs: the front is this engine pack's own (/dev/shm/lf/src/engine/aot/prebuilt/front)
+17910 ms | vs: compiling 9 Java classes this program names (once): org.apache.commons.codec.binary.Base32, org.apache.commons.codec.binary.Base64, org.apache.commons.codec.binary.Hex, org.apache.commons.fileupload2.core.AbstractFileUpload, org.apache.commons.fileupload2.core.FileItemInput, org.apach
+508973 ms | vs: a session of 87 files gave no records, they are compiled again: RECORDS-LOST lib%home%user%um-deps%roots%camel-snake-kebab-0.4.3%camel_snake_kebab%internals%string_separator.cljc lfn394aa640
+613138 ms | vs: a session of 116 files gave no records, they are compiled again: RECORDS-LOST lib%home%user%um-deps%roots%camel-snake-kebab-0.4.3%camel_snake_kebab%internals%string_separator.cljc lfn394aa640
+882065 ms | out of memory: no memory left in the slab, building a runtime block. A compiled program frees only what an atom's write replaces (vs/docs/architecture.md, Memory).
+882067 ms | vs-load: trap: unreachable

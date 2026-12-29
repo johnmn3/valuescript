@@ -8,7 +8,9 @@
    - a's first launch compiles the library and itself; b's compiles b alone, and answers the same (shelf/local.vs has a
      letfn, whose functions are named by their form, so another program's are never taken for them);
    - one function of the library edited: c compiles that one form of it, and answers with the edit;
-   - d and e launched at once with a library no program has compiled: both answer; f then compiles f alone."
+   - d and e launched at once with a library no program has compiled: both answer; f then compiles f alone;
+   - h has a file of its own, which loads before the library's protocol, and a type of that protocol: with the protocol's file
+     compiled for g it compiles its own two files, and every record it makes is kept (it is not linked whole)."
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.main.fs :as fs]))
@@ -22,15 +24,20 @@
 
 (defn put! [f t] (fs/mkdirs (fs/dirname f)) (when-not (fs/write-file f t) (throw (ex-info (str "not written: " f) {}))))
 (defn library! [n edit]
-  (doseq [f ["util" "top" "local"]] (put! (str dir "/" n "/shelf/" f ".vs") (edit (fs/read-text (str home "/lib/shelf/" f ".vs"))))))
+  (doseq [f ["util" "top" "local" "source"]] (put! (str dir "/" n "/shelf/" f ".vs") (edit (fs/read-text (str home "/lib/shelf/" f ".vs"))))))
 (defn program! [n] (put! (str dir "/" n "/" n ".vs") (str "(ns " n " (:require [shelf.top :as t] [shelf.local :as l]))\n(println (t/all-pairs) (t/size) (l/evens 6))\n")))
+(defn own-file-first! "n has a file of its own, loaded before the library's, and extends the library's protocol" [n]
+  (put! (str dir "/" n "/own.vs") "(ns own)\n(defn twice [x] (* 2 x))\n")
+  (put! (str dir "/" n "/" n ".vs")
+        (str "(ns " n " (:require [own :as o] [shelf.source :as s]))\n(defrecord Box [x] s/Source (held [_] (o/twice x)))\n(println (s/held (->Box 21)))\n")))
 
+(def said "{program: what its last launch wrote on its standard error}" (atom {}))
 (defn launches
   "the programs ns started one right after the other, each with the library lib -> what each printed"
   [ns lib]
   (let [ids (mapv (fn [n] (h/proc-spawn [(str pwd "/bin/vs") "run" (str dir "/" n "/" n ".vs")]
                                         {:in :null :out :capture :err :capture :env {"VS_LIB_ROOTS" (str pwd "/" dir "/" lib)}})) ns)]
-    (mapv (fn [id] (let [r (h/proc-wait id)] (when (not= 0 (:exit r)) (println (:err r))) (str/trim (:out r)))) ids)))
+    (mapv (fn [n id] (let [r (h/proc-wait id)] (swap! said assoc n (:err r)) (when (not= 0 (:exit r)) (println (:err r))) (str/trim (:out r)))) ns ids)))
 (defn launch [n lib] (first (launches [n] lib)))
 
 (defn compiled
@@ -63,6 +70,12 @@
   (check! "d and e at once" (= [d e] [right right]) [d e])
   (check! "f answers" (= o right) o)
   (check! "f compiles f alone" (= (set (keys c)) #{"f.vs"}) c))
+(doseq [n ["g" "h"]] (own-file-first! n))
+(let [o (launch "g" "two")] (check! "g answers" (= o "42") o))
+(let [o (launch "h" "two") c (compiled "h")]
+  (check! "h answers" (= o "42") o)
+  (check! "h compiles its own two files" (= (set (keys c)) #{"own.vs" "h.vs"}) c)
+  (check! "every record h makes is kept" (not (str/includes? (get @said "h") "linked whole")) (get @said "h")))
 (fs/rm-rf dir)
 (println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
 (System/exit (if (= 0 @bad) 0 1))

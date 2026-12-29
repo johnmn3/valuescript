@@ -1,0 +1,41 @@
+compile 0
+-- 1
+plan file 2 ms 4
+stream read 91 ms 4
+parts read 7 ms 2496026
+index 2315 ms 9536
+said 209 ms 3
+name tables 307 ms 7357
+knowing 83 ms 
+names-in 299 ms 1572
+needs 1696 ms 6 names 1 files of facts
+macro texts 60 ms 0
+reach 712 ms 0 run 961 facts 3 closures
+install parts 399 ms 2559078
+-- 2
+plan file 3 ms 4
+stream read 86 ms 4
+parts read 8 ms 2496026
+index 2488 ms 9536
+said 192 ms 3
+name tables 294 ms 7357
+knowing 82 ms 
+names-in 294 ms 1572
+needs 1859 ms 6 names 1 files of facts
+macro texts 69 ms 0
+reach 745 ms 0 run 961 facts 3 closures
+install parts 362 ms 2559078
+-- 3
+plan file 1 ms 4
+stream read 75 ms 4
+parts read 5 ms 2496026
+index 2351 ms 9536
+said 234 ms 3
+name tables 277 ms 7357
+knowing 72 ms 
+names-in 256 ms 1572
+needs 1924 ms 6 names 1 files of facts
+macro texts 80 ms 0
+reach 751 ms 0 run 961 facts 3 closures
+install parts 381 ms 2559078
+exit 0

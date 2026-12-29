@@ -1,0 +1,17 @@
+start 13:28:44
+ok   a answers
+ok   a compiles the library and itself
+ok   b answers
+ok   b compiles b alone
+ok   c answers with the edit
+ok   c compiles one form of the edited file
+ok   c compiles no form of the other for its text
+ok   d and e at once
+ok   f answers
+ok   f compiles f alone
+ok   g answers
+ok   h answers
+ok   h compiles its own two files
+ok   every record h makes is kept
+RESULT: PASS
+exit 0 13:32:04

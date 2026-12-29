@@ -1,0 +1,15 @@
+       0        0  front started
+     434      434  seat
+    1877     1443  stream chosen
+    1978      101  composed
+    2002       24  files laid out, records read
+    6778     4776  plan
+    6796       18  session's input written
+   11330     4534  session
+   11749      419  session's answers read
+   12343      594  records written
+   12392       49  records stamped
+   12599      207  records read again
+   12623       24  library store
+   12650       27  objects and run list
+   12737       87  plan kept

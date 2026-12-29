@@ -1,0 +1,7 @@
+vs: preparing this install (once per install or upgrade; nothing is compiled)
+vs:   1/1 C compiler ... beside the program's start
+vs: the ready-made C compiler could not be laid (not fetched, or made for another wasmtime); the first compile makes it instead
+RECORDS-REFUSED my.lib/Src--vs-t-get-src: built in lib%dev%shm%ol%p5%app2.clj's request, its home lib%dev%shm%ol%roots%my%lib.clj is not mapped in this write — not written
+vs: m.vs is linked whole: a unit of it has no record (/dev/shm/ol/home/.cache/vs/run-records/3d888c1ce3ea2222/%dev%shm%ol%p5%m.vs/harvest.unplaced)
+"p2" {:status 200, :headers {"Content-Type" "text/html"}, :body "f:2:0"} true 7 "g:0:2"
+exit 0 after 436821 ms
