@@ -1,0 +1,23 @@
+fix-small on 958fa00a9, 3:07:52 AM ET
+ok k:k1: printed ':k1', wanted ':k1', exit 0, 32615 ms
+   k: lfn1 lfn2 
+ok k:k1,a:a1: printed ':k1 :a1', wanted ':k1 :a1', exit 0, 25549 ms
+   k: lfn1 lfn2 
+   a: lfn1 lfn2 
+ok a:a1,b:b1: printed ':a1 :b1', wanted ':a1 :b1', exit 0, 29654 ms
+   a: lfn1 lfn2 
+   b: lfn1 lfn2 
+END
+fix-swap on 958fa00a9, 3:09:19 AM ET
+ok k:k1,m:m1: printed ':k1 :m1', wanted ':k1 :m1', exit 0, 28761 ms
+   k: lfn1 lfn2 
+   m: lfn1 lfn2 
+ok k:k1,m:m1,a:a1: printed ':k1 :m1 :a1', wanted ':k1 :m1 :a1', exit 0, 34540 ms
+   k: lfn1 lfn2 
+   m: lfn1 lfn2 
+   a: lfn1 lfn2 
+ok k:k1,a:a1,b:b1: printed ':k1 :a1 :b1', wanted ':k1 :a1 :b1', exit 0, 24032 ms
+   k: lfn1 lfn2 
+   a: lfn1 lfn2 
+   b: lfn1 lfn2 
+END

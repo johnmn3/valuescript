@@ -1,0 +1,85 @@
+small on 958fa00a9, 2:49:18 AM ET
+ok k:k1: printed ':k1', wanted ':k1', exit 0, 51408 ms
+   k: lfn02af15c0 lfn02af1900 
+ok k:k1,a:a1: printed ':k1 :a1', wanted ':k1 :a1', exit 0, 56528 ms
+   k: lfn02af15c0 lfn02af1900 
+   a: lfn02af8040 lfn02af8840 
+FAIL a:a1,b:b1: printed ':a1 :a1', wanted ':a1 :b1', exit 0, 69014 ms
+   a: lfn02af8040 lfn02af8840 
+   b: lfn02af8040 lfn02af8840 
+END
+swap on 958fa00a9, 2:45:25 AM ET
+ok k:k1,m:m1: printed ':k1 :m1', wanted ':k1 :m1', exit 0, 62742 ms
+   k: lfn02af1dc0 lfn02af2100 
+   m: lfn02b01dc0 lfn02b02400 
+ok k:k1,m:m1,a:a1: printed ':k1 :m1 :a1', wanted ':k1 :m1 :a1', exit 0, 55791 ms
+   k: lfn02af1dc0 lfn02af2100 
+   m: lfn02b01dc0 lfn02b02400 
+   a: lfn02afb040 lfn02afb840 
+FAIL k:k1,a:a1,b:b1: printed ':k1 :a1 :a1', wanted ':k1 :a1 :b1', exit 0, 62292 ms
+   k: lfn02af1dc0 lfn02af2100 
+   a: lfn02afb040 lfn02afb840 
+   b: lfn02afb040 lfn02afb840 
+END
+again on 958fa00a9, 2:49:17 AM ET
+ok k:k1,m:m1: printed ':k1 :m1', wanted ':k1 :m1', exit 0, 52076 ms
+   k: lfn02af1dc0 lfn02af2100 
+   m: lfn02b01dc0 lfn02b02400 
+ok k:k1,m:m1,a:a1: printed ':k1 :m1 :a1', wanted ':k1 :m1 :a1', exit 0, 58412 ms
+   k: lfn02af1dc0 lfn02af2100 
+   m: lfn02b01dc0 lfn02b02400 
+   a: lfn02afb040 lfn02afb840 
+FAIL k:k1,a:a1,b:b1: printed ':k1 :a1 :a1', wanted ':k1 :a1 :b1', exit 0, 70554 ms
+   k: lfn02af1dc0 lfn02af2100 
+   a: lfn02afb040 lfn02afb840 
+   b: lfn02afb040 lfn02afb840 
+FAIL k:k1,a:a1,b:b1: printed ':k1 :a1 :a1', wanted ':k1 :a1 :b1', exit 0, 1666 ms
+   k: lfn02af1dc0 lfn02af2100 
+   a: lfn02afb040 lfn02afb840 
+   b: lfn02afb040 lfn02afb840 
+END
+edit on 958fa00a9, 2:45:26 AM ET
+ok k:k1,a:a1: printed ':k1 :a1', wanted ':k1 :a1', exit 0, 60734 ms
+   k: lfn02af1dc0 lfn02af2100 
+   a: lfn02b01dc0 lfn02b02400 
+ok k:k1,a:a2: printed ':k1 :a2', wanted ':k1 :a2', exit 0, 55509 ms
+   k: lfn02af1dc0 lfn02af2100 
+   a: lfn02af8040 lfn02af8840 
+ok k:k2,a:a2: printed ':k2 :a2', wanted ':k2 :a2', exit 0, 54468 ms
+   k: lfn02af25c0 lfn02af2900 
+   a: lfn02af8040 lfn02af8840 
+ok k:k2,a:a3: printed ':k2 :a3', wanted ':k2 :a3', exit 0, 27159 ms
+   k: lfn02af25c0 lfn02af2900 
+   a: lfn02af8040 lfn02af8840 
+END
+one file on 958fa00a9, 2:30:25 AM ET
+ok a alone: printed ':a1', wanted ':a1', exit 0, 131110 ms
+ok c added below: printed ':a1 :c1', wanted ':a1 :c1', exit 0, 45772 ms
+ok d added above: printed ':d1 :a1 :c1', wanted ':d1 :a1 :c1', exit 0, 37175 ms
+ok a edited: printed ':d1 :a9 :c1', wanted ':d1 :a9 :c1', exit 0, 31703 ms
+ok c edited, two in branches: printed ':d1 :a9 :c8 :e1 :k1', wanted ':d1 :a9 :c8 :e1 :k1', exit 0, 60748 ms
+ok k edited: printed ':d1 :a9 :c8 :e1 :k7', wanted ':d1 :a9 :c8 :e1 :k7', exit 0, 27048 ms
+END
+extra 2 on 958fa00a9, 2:34:44 AM ET
+ok a alone: printed ':a1', wanted ':a1', exit 0, 2556 ms
+   a: lfn02af15c0 lfn02af1900 
+(ns m)
+(defn a [n] (letfn [(g [x] (if (pos? x) (h (dec x)) :a1)) (h [x] (g x))] (g n)))
+(defn c [n] (letfn [(p1 [x] x) (p2 [x] x) (g [x] (if (pos? x) (h (dec x)) :c1)) (h [x] (g x))] (g n)))
+(println (a 3) (c 3))
+ok c added below: printed ':a1 :c1', wanted ':a1 :c1', exit 0, 45784 ms
+   a: lfn02af15c0 lfn02af1900 
+   c: lfn02af4e40 lfn02af5040 lfn02af55c0 lfn02af58c0 
+END
+10 pairs on 958fa00a9, 2:37:05 AM ET
+ok a0-a2: exit 0, 65372 ms
+   names 60, in two definitions: 0
+ok c0-c5 added: exit 0, 104436 ms
+   names 180, in two definitions: 0
+END
+10 pairs on 958fa00a9, 2:41:05 AM ET
+ok d0,d1,d2,d3,d4,a0,a1,a2 (first run): exit 0, 139933 ms
+   names 160, in two definitions: 0
+ok a0,a1,a2,c0,c1,c2,c3,c4,c5 (then): exit 0, 76258 ms
+   names 180, in two definitions: 0
+END

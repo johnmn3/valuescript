@@ -1,0 +1,12 @@
+#!/bin/bash
+# hit.sh <tree> <label> <extra functions in c>: a is run alone; then c is added below it, with extra letfn siblings ahead of its own, so that its functions lie where a's lay in the first run
+S=/tmp/claude-0/s/034846819771/scratchpad; T=$1; W=/dev/shm/hit-$2; O=$S/one/$2; mkdir -p $O; rm -rf "/dev/shm/hit-${2:?}"; mkdir -p $W; cp -a $HOMESRC $W/home; cd $W
+f() { echo "(defn $1 [n] (letfn [$3(g [x] (if (pos? x) (h (dec x)) :$2)) (h [x] (g x))] (g n)))"; }
+x=""; for i in $(seq $3); do x="$x(p$i [x] x) "; done; n=0
+go() { n=$((n+1)); s=$(date +%s%N); timeout 900 env -i HOME=$W/home $EX PATH=$S/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt $T/bin/vs run m.vs > $O/out$n 2> $O/err$n < /dev/null; r=$?; g=$(cat $O/out$n); [ "$g" = "$2" ] && [ $r = 0 ] && v=ok || v=FAIL; echo "$v $1: printed '$g', wanted '$2', exit $r, $(( ($(date +%s%N)-s)/1000000 )) ms"; tail -2 $O/err$n | cut -c1-200
+for d in $W/home/.cache/vs/run-records/*/*/records/m/[ac]; do echo "   ${d##*/}: $(grep -a -o -E 'lfn[0-9a-f]+' $d/record | sort -u | tr '\n' ' ')"; done; }
+{ echo "extra $3 on $(git -C $T log -1 --format=%h), $(TZ=America/New_York date '+%-I:%M:%S %p ET')"
+{ echo '(ns m)'; f a a1; echo '(println (a 3))'; } > m.vs; go "a alone" ":a1"
+{ echo '(ns m)'; f a a1; f c c1 "$x"; echo '(println (a 3) (c 3))'; } > m.vs; cat m.vs; go "c added below" ":a1 :c1"
+echo END; } 2>&1 | tee $O/log
+rm -rf "/dev/shm/hit-${2:?}"

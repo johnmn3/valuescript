@@ -6,7 +6,8 @@
    first launch does not start: `linked whole: its records do not hold it`, then `RUN-TRIP form 23222
    cohost.core/nary-inline`, exit 1; the two functions have their records, the two statements none. The records are the
    per-file front's (src/vs/toolchain/records.vs own-records). The names are right: session.vs.
-   docs/receipts/2026-12-28-private-names/README.md."
+   Not on main 958fa00a9 nor on the release candidate of 2026-12-29, both run: they do not have that front. To fix before it
+   is taken. docs/receipts/2026-12-28-private-names/README.md."
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.main.fs :as fs]))

@@ -29,6 +29,33 @@ number, as before; no closure's name changes with this commit.
 - The C compiler is the local folder, a stand-in for the hosted one.
 - Not run on this commit: the battery, the host smoke, the whole suite.
 
+## 2026-12-29: one file, edited. `main` and the release candidate answer wrong too
+
+I had written that only a front with records per file is affected. That was read from the source, not run, and it is wrong.
+
+    (defn k [n] (letfn [(g [x] (if (pos? x) (h (dec x)) :k1)) (h [x] (g x))] (g n)))
+
+| launch | the file holds | `main` 958fa00a9 | the release candidate | `main` with the fix |
+| --- | --- | --- | --- | --- |
+| 1 | `k` | `:k1` | `:k1` | `:k1` |
+| 2 | `k a` | `:k1 :a1` | `:k1 :a1` | `:k1 :a1` |
+| 3 | `a b` | **`:a1 :a1`, exit 0** | **`:a1 :a1`, exit 0** | `:a1 :b1` |
+
+- `a`'s record, kept from launch 2, and `b`'s, made in launch 3, hold the same two private names. Each launch compiles in a
+  fresh session, and the session puts `b` where the one before had put `a`. One launch, one session and one file are enough.
+- The second sequence (`k m`; `k m a`; `k a b`) fails the same way on both trees, on `main` in two runs of two. A launch of
+  the unchanged file afterwards repeats the wrong answer.
+- Other edits on `main` were right, their addresses did not meet: `edit` in `replaced-main.out.txt`, six launches of a growing
+  file, 180 names of nine larger functions. How often a user meets it is not known.
+- Test: `test/hosts/private-names/replaced.vs`, both sequences, answers and names. `main`: **FAIL (4) of 12**
+  (`replaced-main-test.out.txt`). `main` with the fix: **PASS, 12 of 12** (`replaced-fixed-test.out.txt`).
+- How it ran: an installed home, no VS_* switch, the C compiler from the local folder (a stand-in). The candidate has no
+  packs: its front, dev image and core were built natively here, for the test only. "With the fix" is no pair: `main`'s dev
+  image with the functions of 181be57c9 put in place (`fx.sh.txt`), named by VS_CLI_SESSION_IMAGE.
+- `main`'s `vs run` lets no program start another (`no host serves op family :proc`), so the test is compiled and run with the
+  host bridge on (`rp.sh.txt`). HANDOFF.md had the wrong commands for `main`; corrected.
+- Two runs of the candidate were void (the box ran out of memory with two at a time) and were run again alone.
+
 ## 2026-12-29: the loose ends
 
 The same session image as above (built again from the committed sources, the same sha256 b1d5f9a5…), the same stand-in C
@@ -42,7 +69,7 @@ compiler, no pair. "Shipped" is the pair of 3ecb5486b without the fix.
 | `private-names/letfn.vs`, a sibling added, turned round, removed | PASS, 5 of 5 | PASS, 5 of 5 | `letfn-*.out.txt` |
 | `closure-names/mixing.vs`, closures of different sessions in one program | PASS, 8 of 8 | PASS, 8 of 8 | `mixing-*.out.txt` |
 | `closure-names/driver.vs` | not run | FAIL (1) of 6: the known gap | `closure-names-gap.out.txt` |
-| `private-names/twice.vs`, one text twice in a file | FAIL (3) of 5 | FAIL (3) of 5, the same three | `twice-*-red.out.txt` |
+| `private-names/twice.vs`, one text twice in a file | FAIL (4) of 5 | FAIL (4) of 5, the same four | `twice-*-red.out.txt` |
 
 `letfn.vs` and `mixing.vs` pass without the fix too: they hold what works, they do not prove the fix. `session.vs` and
 `driver.vs` are red without it.
@@ -85,8 +112,13 @@ without the fix (`twice.vs`, FAIL 4 of 5 on both).
 
 Likely cause of the first, read from the source and not proven: `own-records` in `src/vs/toolchain/records.vs` finds a form's
 records by the form's text, and when the file holds that text once it takes every record of it (`(= n 1) [v]`), the deleted
-line's too. That function came with a3bbd316e, in this backup line. It is not in `main` and not at the head of
-`claude/dreamy-meitner-3h03ct`; neither was tried. `driver.vs` has the case where a macro makes the two bodies differ, and passes.
+line's too. That function came with a3bbd316e, in this backup line. It is not in `main`, not in the
+release candidate and not at the head of `claude/dreamy-meitner-3h03ct`.
+
+**Tried on `main` 958fa00a9 and on the release candidate: absent, 12 of 12 launches right on each.** Three launches a case (twice, one
+deleted, twice again), the plain line and the `letfn` line, in a required `.clj` and in the program file (`dup.sh.txt`, `duplicate-line-main.out.txt`, `duplicate-line-candidate.out.txt`).
+So it is a **known gap of the per-file records front, to fix before any release takes that front**. The third branch was not tried.
+`driver.vs` has the case where a macro makes the two bodies differ, and passes.
 
 **The link check of the splice tool.** "Every link must match the port's body" is in `splice2.py.txt` here and nowhere
 else. The tool that made the first images (`splice.py.txt`, in the backup receipts) does not have it. Both are scratch
@@ -106,5 +138,12 @@ above. `session.vs` passes on `main`'s session image with them; the drivers that
 **Seen, not looked into.** Nested calls take longer than their number to compile: a function of 10, 12 and 14 nested `(+ 1)`
 took 0.74, 2.27 and 8.03 s in one compile session of `main`'s session image; 16 did not end in 25 s.
 
-**Still to do**, once the release train has a pair: `driver.vs` whole, the battery, the host smoke and the suite on it, with no
+- **The naming fix is deferred to the next release** by John's ruling. The ruling followed my statement that `main` is not
+  affected, which is wrong (above). It stands until John rules again.
+- **The sibling-`let` fix is already in the current release** (landing #27, 12 of 12). Not to be added again.
+
+**Known limitations, recorded:** `test/hosts/closure-names/driver.vs` red, 1 of 6 (one closure, two names; no wrong answer
+found); `test/hosts/private-names/twice.vs` red, 4 of 5, on the per-file records front only.
+
+**Still to do**, once a pair holds the fix: `replaced.vs` and `driver.vs` whole, the battery, the host smoke and the suite on it, with no
 splice and no stand-in compiler. The result goes here. The handoff is `HANDOFF.md`.

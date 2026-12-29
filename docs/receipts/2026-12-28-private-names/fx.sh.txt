@@ -1,0 +1,3 @@
+S=/tmp/claude-0/s/034846819771/scratchpad
+bash $S/em.sh bm:closures bm:vars bm:boot fm:boot bm:program_runtime fm:program_runtime; bash $S/spm.sh; rm -rf /dev/shm/fixhome; cp -a /dev/shm/hm/home /dev/shm/fixhome
+T=$S/bench/main; s=$SECONDS; env -i HOME=/dev/shm/fixhome PATH=$S/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin SSL_CERT_FILE=/root/.ccr/ca-bundle.crt $T/src/engine/aot/out/vs-aot --build /dev/shm/em/mainfix.wasm 2>&1 | tail -5; echo "FX-END $((SECONDS-s)) s"

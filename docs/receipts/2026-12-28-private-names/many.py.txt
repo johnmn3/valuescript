@@ -1,0 +1,12 @@
+import sys
+# many.py <letters>: a program of functions of one shape; prints its text, and what it must answer to stderr
+P=int(sys.argv[2])
+def f(n,k):
+    prs=' '.join(f'(g{i} [x] (if (pos? x) (h{i} (dec x)) :{n}{i})) (h{i} [x] (g{i} x))' for i in range(P))
+    junk=' '.join(str(j) for j in range(k))
+    return f'(defn {n} [n] (let [z [{junk}]] (letfn [{prs}] [(count z) {" ".join(f"(g{i} n)" for i in range(P))}])))'
+ns=sys.argv[1].split(','); o=['(ns m)']; w=[]
+for q,n in enumerate(ns):
+    k=ord(n[1])-48; o.append(f(n,k)); w.append('['+' '.join([str(k)]+[f':{n}{i}' for i in range(P)])+']')
+o.append('(println '+' '.join(f'({n} 3)' for n in ns)+')')
+open('m.vs','w').write('\n'.join(o)+'\n'); print(' '.join(w))

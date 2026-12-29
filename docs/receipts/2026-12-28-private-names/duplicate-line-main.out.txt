@@ -1,0 +1,20 @@
+clj-plain on 958fa00a9, 2:24:36 AM ET
+ok twice: printed '[:a 1 2]', wanted '[:a 1 2]', exit 0, 127176 ms
+ok one deleted: printed '[:a 1]', wanted '[:a 1]', exit 0, 25082 ms
+ok twice again: printed '[:a 1 2]', wanted '[:a 1 2]', exit 0, 2776 ms
+END
+clj-letfn on 958fa00a9, 2:27:12 AM ET
+ok twice: printed '[:a 1 2]', wanted '[:a 1 2]', exit 0, 126591 ms
+ok one deleted: printed '[:a 1]', wanted '[:a 1]', exit 0, 29159 ms
+ok twice again: printed '[:a 1 2]', wanted '[:a 1 2]', exit 0, 4524 ms
+END
+vs-plain on 958fa00a9, 2:24:36 AM ET
+ok twice: printed '[:a 1 2]', wanted '[:a 1 2]', exit 0, 143634 ms
+ok one deleted: printed '[:a 1]', wanted '[:a 1]', exit 0, 18776 ms
+ok twice again: printed '[:a 1 2]', wanted '[:a 1 2]', exit 0, 1707 ms
+END
+vs-letfn on 958fa00a9, 2:27:21 AM ET
+ok twice: printed '[:a 1 2]', wanted '[:a 1 2]', exit 0, 135239 ms
+ok one deleted: printed '[:a 1]', wanted '[:a 1]', exit 0, 24335 ms
+ok twice again: printed '[:a 1 2]', wanted '[:a 1 2]', exit 0, 1440 ms
+END

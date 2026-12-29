@@ -1,0 +1,10 @@
+#!/bin/bash
+# seq.sh <tree> <label> <step>…: a step is name:keyword,… ; one launch a step of a file of functions of one shape; the private names each holds after it
+S=/tmp/claude-0/s/034846819771/scratchpad; T=$1; L=$2; shift 2; W=/dev/shm/seq-$L; O=$S/one/$L; mkdir -p $O; rm -rf "/dev/shm/seq-${L:?}"; mkdir -p $W; cp -al $HOMESRC $W/home; cd $W; n=0
+{ echo "$L on $(git -C $T log -1 --format=%h), $(TZ=America/New_York date '+%-I:%M:%S %p ET')"
+for st in "$@"; do n=$((n+1)); w=; c=; echo '(ns m)' > m.vs
+ for p in ${st//,/ }; do a=${p%:*}; k=${p#*:}; echo "(defn $a [n] (letfn [(g [x] (if (pos? x) (h (dec x)) :$k)) (h [x] (g x))] (g n)))" >> m.vs; c="$c ($a 3)"; w="$w :$k"; done; echo "(println$c)" >> m.vs; w=${w# }
+ s=$(date +%s%N); timeout 900 env -i HOME=$W/home $EX PATH=$S/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt $T/bin/vs run m.vs > $O/out$n 2> $O/err$n < /dev/null; r=$?; g=$(cat $O/out$n); [ "$g" = "$w" ] && [ $r = 0 ] && v=ok || v=FAIL
+ echo "$v $st: printed '$g', wanted '$w', exit $r, $(( ($(date +%s%N)-s)/1000000 )) ms"; [ $v = ok ] || tail -3 $O/err$n | cut -c1-300
+ for p in ${st//,/ }; do echo "   ${p%:*}: $(grep -a -o -E 'lfn[0-9a-f]+' $W/home/.cache/vs/run-records/*/*/records/m/${p%:*}/record | sort -u | tr '\n' ' ')"; done; done; echo END; } 2>&1 | tee $O/log
+rm -rf "/dev/shm/seq-${L:?}"

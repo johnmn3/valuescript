@@ -5,7 +5,7 @@ the first file's function where the second's is meant. `test/hosts/private-names
 `:a1 :a2 :b1 :b2`, exit 0, so nothing tells the user. A second form of it: a function put in above the `letfn` makes the
 next `vs run` lose the old record (`RECORDS-LOST`) and the program does not start.
 
-**Where it comes from. Two pieces, and only one is on `main`.**
+**Where it comes from. Two pieces, and the second is not on `main`.**
 
 1. `lf_name` and `hb_lift` in `src/vs/kernel/wasm/program_runtime.vs` name such a function by the address of its node in
    the compiler's memory. This is on `main` 958fa00a9e2 and the same text at a9cc1fa80bf. An address tells names apart
@@ -15,9 +15,14 @@ next `vs run` lose the old record (`RECORDS-LOST`) and the program does not star
    address, so two functions get one name, and the link keeps one of them. Before that commit, and on `main`, a program
    that requires files is compiled whole, in one session.
 
-**On `main`: no.** `git merge-base --is-ancestor a9cc1fa80bf origin/main` says it is not an ancestor. Measured 2026-12-28 on
+**On `main`: yes, in one file (measured 2026-12-29).** This file said no. `main` keeps a record per definition of the program file
+itself from one launch to the next. A function added, then another one replaced: the new function answers the kept one's
+value, `:a1 :a1` instead of `:a1 :b1`, exit 0. The release candidate of that day does the same.
+`docs/receipts/2026-12-28-private-names/README.md`, "one file, edited"; `test/hosts/private-names/replaced.vs`.
+
+**On `main`, over two files: no.** `git merge-base --is-ancestor a9cc1fa80bf origin/main` says it is not an ancestor. Measured 2026-12-28 on
 958fa00a9e2 as a user has it: both files `:a1 :a2 :b1 :b2`; a function put in above, second start, `:a1 :a2 :b1 :b2`; the
-same in one file `:a1 :a2`; all exit 0. Point 1 waits there for whoever keeps records per file.
+same in one file `:a1 :a2`; all exit 0. Those edits did not make two addresses meet.
 
 **On our branches: yes.** a9cc1fa80bf is in `claude/dreamy-meitner-3h03ct`, and its change is in this backup line. The red
 run (2026-12-28) was on the installed pack of 3ecb5486b. a9cc1fa80bf itself was not run: whether it already answered wrong

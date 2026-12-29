@@ -1,7 +1,10 @@
 # Handoff to infra: private function names, for the release train
 
-2026-12-29. John accepted this fix as a release-train item. It is not landed, no pair is built from it, and nothing of it is on
-`main`. This lane stands by until the release train has a pair.
+**John deferred this fix to the next release (2026-12-29), and the reason I had given for that was wrong.** This file said
+that `main` is not affected. It is, and so is the current release candidate: see "What it is worth on `main`". The deferral
+stands until John rules again. The commit is on neither `main` nor `lane/release-b`, and no pair is built from it.
+
+What it costs the current release: a second kernel rebuild (2472 s, `toolchain/prices.tsv`), new records, a relink, the tests.
 
 ## What to take
 
@@ -13,9 +16,8 @@ earlier piece of the same fix that went into that branch with other work: `$form
 in `program_runtime.vs` and the import and two calls in `boot.vs`. On `main` the pick conflicts. The commit above holds both
 pieces and nothing else.
 
-`lane/release-b` was not on origin when this was written (`git ls-remote origin 'refs/heads/lane/*'`: pair18b, pair19,
-pair20, pair21). The base assumed here is `main`; on another base, check that `$cidh`, `$lf_walk`, `$hb_lift` and `$ses_unit` are
-`main`'s before the pick.
+The next release starts from what this one lands. `git merge-file` puts this commit's changes to `boot.vs` and
+`program_runtime.vs` on the current release candidate's text of both files without a conflict. That merged text was not compiled.
 
 ## Landing surface
 
@@ -57,23 +59,33 @@ Build, once, with everything else the train carries (`docs/procedure.md` §3):
 KERNEL_KEYSTREAM=1 KERNEL_CENSUS_CHUNK=50 bin/vs build --land <work> <source-commit> --kernel --tests "test/vs/k6_letfn_multi_arity_test.vs test/vs/letfn_hoisted_capture_test.vs test/vs/letfn_outer_capture_test.vs test/vs/t8_hoist_test.vs"
 ```
 
-Then on the installed pair. `session.vs` is the quick one, run it first:
+Then on the installed pair. **An earlier version of this file gave `bin/vs run test/hosts/…` here. On `main` that fails**:
+these tests start programs, and `main`'s `vs run` serves none (`no host serves op family :proc`; the backup branch's does).
+On a tree with `main`'s launcher, compile the test, then run it with the host bridge on, from the root of the tree:
 
 ```bash
-bin/vs run test/hosts/private-names/session.vs
+bin/vs compile test/hosts/private-names/replaced.vs -o build/t.wasm
 ```
 
 ```bash
-bin/vs run test/hosts/private-names/driver.vs
+src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
 ```
 
-```bash
-bin/vs run test/hosts/private-names/letfn.vs
-```
+The same two lines for each of these. `replaced.vs` is on the backup branch only, not in 181be57c9: take the file with it. It is
+the one that fails on `main` today.
 
-```bash
-bin/vs run test/hosts/closure-names/mixing.vs
-```
+| test | expected |
+| --- | --- |
+| `test/hosts/private-names/session.vs` (the quick one, first) | 17 of 17 |
+| `test/hosts/private-names/replaced.vs` | 12 of 12 |
+| `test/hosts/private-names/driver.vs` | 16 of 16 |
+| `test/hosts/private-names/letfn.vs` | 5 of 5 |
+| `test/hosts/closure-names/mixing.vs` | 8 of 8 |
+| `test/hosts/closure-names/driver.vs` | **known red**, 1 of 6: `the same function in two files is one closure: 2, not 1` |
+
+Of these only `replaced.vs` was run this way on `main`. The others write to a relative `build/…`, which this route takes from the
+root of the disk (`/build`, measured 2026-12-29). Each needs its `dir` made a full path first, as `replaced.vs` has it. This
+lane does that and runs them when a pair with the fix exists. Then:
 
 ```bash
 scripts/gate-battery
@@ -93,22 +105,28 @@ Before the push:
 bash toolchain/engine-prebuilt/check-pin.sh HEAD
 ```
 
-Expected: `session.vs` 17 of 17, `driver.vs` 16 of 16, `letfn.vs` 5 of 5, `mixing.vs` 8 of 8, and **one known red**:
-`bin/vs run test/hosts/closure-names/driver.vs` fails 1 of 6 (`the same function in two files is one closure: 2, not 1`).
-
 If the train keeps `main`'s front, `driver.vs` should also fail `it changes no name below it`. That check reads the records a
 run keeps per file, and `main`'s front keeps none for a program that requires files (`src/vs/main/run.vs`, `run-incremental`).
 This is read from the source, not run. `session.vs` checks the names there. `closure-names/driver.vs` reads the same records,
 so what it says on that front is not known.
 
 Measured so far on `main`: with this commit's functions put in `main`'s own session image, `session.vs` passes 17 of 17
-(`session-on-main.out.txt`; no pair, a splice, the launcher of 3ecb5486b). No other test was run on `main`.
+(`session-on-main.out.txt`; no pair, a splice, the launcher of 3ecb5486b), and the edits below are right. Nothing else was run on `main`.
 
 ## What it is worth on `main`
 
-`main` does not answer wrong today: it compiles all of a program's files in one session. The wrong answer needs records kept
-per file (a9cc1fa80bf, not on `main`). On `main` the fix makes private names the same from run to run, and it has to be there
-before per-file records land.
+**A wrong answer, exit 0, on `main` 958fa00a9e2 and on the release candidate.** One file, three launches, as a user has them:
+
+1. a function `k` with a `letfn`: right.
+2. a second one, `a`, added: right.
+3. `k` taken out, a third one, `b`, put in: `b` answers `a`'s value.
+
+`a`'s record was kept from launch 2. `b` is compiled in launch 3 at the addresses `a` had, so both hold the same two private
+names and the program keeps one body. It takes one file and one session per launch; per-file records are not needed. Two edit
+sequences of this shape fail on both trees. Others were right, because their addresses did not meet, so how often a user
+meets it is not known. `test/hosts/private-names/replaced.vs`; `replaced-*.out.txt`; README.md, "one file, edited".
+
+With this commit's functions in `main`'s dev image, both sequences are right. That is an image made for the test, not a pair.
 
 ## Known limits
 
@@ -116,13 +134,12 @@ before per-file records land.
   line). README.md, "The closure gap". It gives no wrong answer in any case tested.
 - A form replaced and brought back in one compile session gets higher numbers than in a fresh one. A landing's records should
   come from a fresh session if they are to be compared byte for byte.
-- If the train takes the per-file front of the backup line: a `.clj` file with one top-level line twice, one of the two then
-  deleted, still runs both and exits 0. With a `letfn` in the line the first launch does not start at all. Older than this fix,
-  not fixed. README.md, "One text twice in a file"; `test/hosts/private-names/twice.vs`, known red.
+- **A known gap of the per-file records front, to fix before any release takes that front:** a `.clj` file with one top-level
+  line twice, one of the two then deleted, still runs both and exits 0. With a `letfn` in the line the first launch does not
+  start. Absent on `main` and on the current release candidate, both run, 12 launches each. README.md, "One text twice in a file"; `test/hosts/private-names/twice.vs`, known red, 4 of 5.
 
 ## Not in this handoff
 
-- The sibling-`let` fix (400bbec7805d, `-backup-sibling-let-on-main`) corrects a wrong answer that `main` gives today. It
-  changes the same file, merges over this one without a conflict (`git merge-tree`; not built), and would share the rebuild. It waits for John's yes.
+- The sibling-`let` fix (400bbec7805d) is already in the current release (landing #27, 12 of 12). Do not add it again.
 - After the train's pair exists, this lane runs the drivers, the battery, the host smoke and the suite on it and adds the
   result to README.md.
