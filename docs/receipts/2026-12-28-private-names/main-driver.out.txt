@@ -1,0 +1,18 @@
+ok   a
+ok   b in its place
+ok   both
+ok   a function above
+ok   c alone
+ok   three files
+ok   three files, the other way round
+ok   one of three edited in its letfn
+ok   and in its branch
+ok   self-naming fns within
+ok   one more above them
+ok   a again
+ok   a function above, alone
+FAIL it changes no name below it: #{}, then #{}
+ok   one text twice
+ok   one text twice, the second's macro edited
+RESULT: FAIL (1)
+exit 1

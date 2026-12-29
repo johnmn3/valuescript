@@ -1,7 +1,9 @@
 (ns private-names.letfn
   "A letfn's functions through edits of the letfn, in programs that keep the records of the other files (src/vs/kernel/wasm/
    program_runtime.vs lf_name).
-   Run: bin/vs run test/hosts/private-names/letfn.vs
+   It starts vs itself, so its host must run programs. From the root of the tree:
+     bin/vs compile test/hosts/private-names/letfn.vs -o build/t.wasm
+     src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
 
    k/a.clj and k/b.clj are one text but for the letter; a's letfn gains a sibling, has its siblings turned round and loses one
    while b's records stay. session.vs beside this file reads the names themselves; one text twice in a file is driver.vs's."
@@ -10,7 +12,7 @@
             [vs.main.fs :as fs]))
 
 (def pwd (System/getenv "PWD"))
-(def dir (str "build/private-names-letfn-" (System/currentTimeMillis)))
+(def dir "a full path: under `--dir /::/` a relative one is taken from the root of the disk" (str pwd "/build/private-names-letfn-" (System/currentTimeMillis)))
 (def bad (atom 0))
 (defn put! [f t] (fs/mkdirs (fs/dirname (str dir "/" f))) (when-not (fs/write-file (str dir "/" f) t) (throw (ex-info (str "not written: " f) {}))))
 (defn check!

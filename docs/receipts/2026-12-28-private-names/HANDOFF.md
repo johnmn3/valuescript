@@ -1,10 +1,10 @@
 # Handoff to infra: private function names, for the release train
 
-**John deferred this fix to the next release (2026-12-29), and the reason I had given for that was wrong.** This file said
-that `main` is not affected. It is, and so is the current release candidate: see "What it is worth on `main`". The deferral
-stands until John rules again. The commit is on neither `main` nor `lane/release-b`, and no pair is built from it.
+**This fix is in this release (John, 2026-12-29, option B).** It was first deferred to the next one, on my statement that `main` is
+not affected. That statement was wrong: `main` and the release candidate both answer wrong, see "What it is worth on `main`".
+Infra merges it into the candidate and rebuilds. This lane builds and lands nothing.
 
-What it costs the current release: a second kernel rebuild (2472 s, `toolchain/prices.tsv`), new records, a relink, the tests.
+What it costs: a second kernel rebuild (2472 s, `toolchain/prices.tsv`), new records, a relink, the front, the packs, the tests.
 
 ## What to take
 
@@ -16,8 +16,11 @@ earlier piece of the same fix that went into that branch with other work: `$form
 in `program_runtime.vs` and the import and two calls in `boot.vs`. On `main` the pick conflicts. The commit above holds both
 pieces and nothing else.
 
-The next release starts from what this one lands. `git merge-file` puts this commit's changes to `boot.vs` and
-`program_runtime.vs` on the current release candidate's text of both files without a conflict. That merged text was not compiled.
+With it, from the backup branch: `test/hosts/private-names`, `test/hosts/closure-names`, this folder and
+`docs/receipts/2026-12-28-backup/PRIVATE-NAMES.md`.
+
+`git merge-file` puts this commit's changes to `boot.vs` and `program_runtime.vs` on the release candidate's text of both files
+without a conflict. That merged text was not compiled.
 
 ## Landing surface
 
@@ -71,8 +74,8 @@ bin/vs compile test/hosts/private-names/replaced.vs -o build/t.wasm
 src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
 ```
 
-The same two lines for each of these. `replaced.vs` is on the backup branch only, not in 181be57c9: take the file with it. It is
-the one that fails on `main` today.
+The same two lines for each of these. Each writes to a full path (`$PWD/build/…`), which this route needs: it takes a relative one
+from the root of the disk. The tests are on the backup branch, not in 181be57c9. `replaced.vs` is the one that fails on `main` today.
 
 | test | expected |
 | --- | --- |
@@ -83,9 +86,22 @@ the one that fails on `main` today.
 | `test/hosts/closure-names/mixing.vs` | 8 of 8 |
 | `test/hosts/closure-names/driver.vs` | **known red**, 1 of 6: `the same function in two files is one closure: 2, not 1` |
 
-Of these only `replaced.vs` was run this way on `main`. The others write to a relative `build/…`, which this route takes from the
-root of the disk (`/build`, measured 2026-12-29). Each needs its `dir` made a full path first, as `replaced.vs` has it. This
-lane does that and runs them when a pair with the fix exists. Then:
+The numbers are for a front that keeps records per file. **On `main`'s front two of these read differently, see below.**
+
+All of them were run by these two commands on `main` 958fa00a9e2 as it is, without the fix (2026-12-29). Each ran to its `RESULT` line and
+wrote nothing outside `build/`:
+
+| test | `main` without the fix | log |
+| --- | --- | --- |
+| `session.vs` | FAIL (12) of 17, as it should: it checks the names | `main-session.out.txt` |
+| `replaced.vs` | FAIL (4) of 12, as it should | `replaced-main-test.out.txt` |
+| `driver.vs` | FAIL (1) of 16: `it changes no name below it` | `main-driver.out.txt` |
+| `letfn.vs` | PASS, 5 of 5 | `main-letfn.out.txt` |
+| `closure-names/mixing.vs` | PASS, 8 of 8 | `main-closure-names-mixing.out.txt` |
+| `closure-names/driver.vs` | FAIL (2) of 6 | `main-closure-names-driver.out.txt` |
+| `twice.vs` | PASS, 5 of 5 | `main-twice.out.txt` |
+
+Then:
 
 ```bash
 scripts/gate-battery
@@ -105,13 +121,18 @@ Before the push:
 bash toolchain/engine-prebuilt/check-pin.sh HEAD
 ```
 
-If the train keeps `main`'s front, `driver.vs` should also fail `it changes no name below it`. That check reads the records a
-run keeps per file, and `main`'s front keeps none for a program that requires files (`src/vs/main/run.vs`, `run-incremental`).
-This is read from the source, not run. `session.vs` checks the names there. `closure-names/driver.vs` reads the same records,
-so what it says on that front is not known.
+**If the train keeps `main`'s front, expect three reds that say nothing about the fix.** Three checks read the records a run keeps per
+file, and `main`'s front keeps none for a program that requires files (`src/vs/main/run.vs`, `run-incremental`), so they count nothing:
 
-Measured so far on `main`: with this commit's functions put in `main`'s own session image, `session.vs` passes 17 of 17
-(`session-on-main.out.txt`; no pair, a splice, the launcher of 3ecb5486b), and the edits below are right. Nothing else was run on `main`.
+- `driver.vs`, `it changes no name below it`: `#{}, then #{}`. The check is left as it is, for infra to look at on the candidate.
+- `closure-names/driver.vs`, `the same function in two files is one closure`: `0, not 1`. The known red says `2, not 1`.
+- `closure-names/driver.vs`, `two outer functions and two inner ones`: `0, not 4`. So 2 of 6 fail there, not 1 of 6.
+
+An empty answer is what tells them apart: names or a number above 0 in one of these lines is a real result. `session.vs` starts its own
+compile session and checks the names without that front.
+
+Measured with the fix on `main`: with this commit's functions put in `main`'s own session image, `session.vs` passes 17 of 17
+(`session-on-main.out.txt`; no pair, a splice, the launcher of 3ecb5486b) and `replaced.vs` 12 of 12. The other tests were not run there.
 
 ## What it is worth on `main`
 

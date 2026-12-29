@@ -2,7 +2,9 @@
   "The names the compiler gives a function that has none of its own (src/vs/kernel/wasm/program_runtime.vs lf_name, hb_lift)
    come from the form and from nothing else: not from what the session compiled before it, not from how the file was handed
    over, not from a session beside it.
-   Run: bin/vs run test/hosts/private-names/session.vs
+   It starts vs itself, so its host must run programs. From the root of the tree:
+     bin/vs compile test/hosts/private-names/session.vs -o build/t.wasm
+     src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
 
    It starts the compile session itself, one per row, so a row is seconds: a whole file (`load`, as a first launch compiles
    one), form by form (`eval`, as the by-form build does), other forms first, two sessions at once. The names are read from
@@ -14,7 +16,7 @@
             [vs.main.fs :as fs]))
 
 (def pwd (System/getenv "PWD"))
-(def dir (str "build/private-names-session-" (System/currentTimeMillis)))
+(def dir "a full path: under `--dir /::/` a relative one is taken from the root of the disk" (str pwd "/build/private-names-session-" (System/currentTimeMillis)))
 (def image (or (System/getenv "VS_CLI_SESSION_IMAGE") (str pwd "/src/vs/kernel/wasm/valuescript-dev.wasm")))
 (def embedder (or (System/getenv "VS_EMBED") (str pwd "/src/engine/aot/out/vs-embed-native")))
 (def bad (atom 0))
@@ -29,14 +31,14 @@
         stream (str/join (map-indexed (fn [i [op p]] (str op " " (inc i) " " (count p) "\n" p)) (conj (vec reqs) ["dump" ""])))]
     (fs/mkdirs d)
     (when-not (fs/write-file (str d "/a.vs") file) (throw (ex-info (str "not written: " d) {})))
-    [(h/proc-spawn [embedder "--exec-load" "abi" "--dir" (str pwd "/" d "::/") image "session" "session.vs"]
+    [(h/proc-spawn [embedder "--exec-load" "abi" "--dir" (str d "::/") image "session" "session.vs"]
                    {:in :text :in-text stream :out :null :err :null})
      d]))
 (defn names
   "the private names in what the session of start! dumped, once it has ended"
   [[id d]]
   (let [r (h/proc-wait id)
-        g (h/proc-run ["grep" "-raohE" "--include=*.rec" "(lfn|hb[a-z.]+/[a-z]+#)[0-9]+(-[0-9a-f]{8}-[0-9a-f]{16})?|lfn[0-9a-f]{8}" (str pwd "/" d)]
+        g (h/proc-run ["grep" "-raohE" "--include=*.rec" "(lfn|hb[a-z.]+/[a-z]+#)[0-9]+(-[0-9a-f]{8}-[0-9a-f]{16})?|lfn[0-9a-f]{8}" d]
                       {:in :null :out :capture :err :null})]
     (if (= 0 (:exit r)) (set (remove str/blank? (str/split-lines (or (:out g) "")))) #{(str "the session ended with " (:exit r))})))
 (defn whole [label ns-form forms] (start! label (str (str/join "\n" (cons ns-form forms)) "\n") [["eval" ns-form] ["load" "a.vs"]]))
@@ -97,6 +99,6 @@
   (check! "the number's key has a mark no other key has"
           (and mark fn-mark (not= mark fn-mark) (= 2 (count (str/split t (re-pattern (str "\\(\\w+ " mark "[ )]"))))))
           (str "form_nth " (pr-str mark) ", fn_key " (pr-str fn-mark))))
-(h/proc-run ["rm" "-rf" (str pwd "/" dir)] {:in :null :out :null :err :null})
+(h/proc-run ["rm" "-rf" dir] {:in :null :out :null :err :null})
 (println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad ")"))))
 (System/exit (if (= 0 @bad) 0 1))

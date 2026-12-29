@@ -1,7 +1,9 @@
 (ns private-names.driver
   "A function the compiler names itself keeps to its own file, whichever sessions compiled the two (src/vs/kernel/wasm/
    program_runtime.vs lf_name, hb_lift; boot.vs ses_unit).
-   Run: bin/vs run test/hosts/private-names/driver.vs
+   It starts vs itself, so its host must run programs. From the root of the tree:
+     bin/vs compile test/hosts/private-names/driver.vs -o build/t.wasm
+     src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
 
    k/a.clj and k/b.clj are one text but for the letter: a letfn, and a defn in a branch, whose functions the compiler names.
    The program requires a and runs, then b in its place and runs, then both. The two files were compiled by two sessions that
@@ -16,7 +18,7 @@
             [vs.main.fs :as fs]))
 
 (def pwd (System/getenv "PWD"))
-(def dir (str "build/private-names-" (System/currentTimeMillis)))
+(def dir "a full path: under `--dir /::/` a relative one is taken from the root of the disk" (str pwd "/build/private-names-" (System/currentTimeMillis)))
 (def bad (atom 0))
 (defn put! [f t] (fs/mkdirs (fs/dirname (str dir "/" f))) (when-not (fs/write-file (str dir "/" f) t) (throw (ex-info (str "not written: " f) {}))))
 (defn lib [n]

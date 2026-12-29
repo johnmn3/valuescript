@@ -1,6 +1,8 @@
 (ns private-names.twice
   "KNOWN RED (2026-12-29), 4 of 5, alike with and without the naming fix: a file that holds one top-level text twice.
-   Run: bin/vs run test/hosts/private-names/twice.vs
+   It starts vs itself, so its host must run programs. From the root of the tree:
+     bin/vs compile test/hosts/private-names/twice.vs -o build/t.wasm
+     src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
 
    One of the two lines deleted, the next launch still runs both and exits 0: a wrong answer. With a letfn in the line the
    first launch does not start: `linked whole: its records do not hold it`, then `RUN-TRIP form 23222
@@ -13,7 +15,7 @@
             [vs.main.fs :as fs]))
 
 (def pwd (System/getenv "PWD"))
-(def dir (str "build/private-names-twice-" (System/currentTimeMillis)))
+(def dir "a full path: under `--dir /::/` a relative one is taken from the root of the disk" (str pwd "/build/private-names-twice-" (System/currentTimeMillis)))
 (def bad (atom 0))
 (defn put! [f t] (fs/mkdirs (fs/dirname (str dir "/" f))) (when-not (fs/write-file (str dir "/" f) t) (throw (ex-info (str "not written: " f) {}))))
 (defn check!

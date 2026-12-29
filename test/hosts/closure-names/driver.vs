@@ -1,7 +1,9 @@
 (ns closure-names.driver
   "A closure is named by its content (src/vs/kernel/wasm/program_runtime.vs cidh): one text, one name, whatever was compiled
    before it.
-   Run: bin/vs run test/hosts/closure-names/driver.vs
+   It starts vs itself, so its host must run programs. From the root of the tree:
+     bin/vs compile test/hosts/closure-names/driver.vs -o build/t.wasm
+     src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
 
    k/a.clj and k/b.clj each make the same function, one that has a name of its own. One program requires a then b, the other
    b then a. MEASURED before (2026-12-27): three such functions of one session, three names for one module; the name took in a
@@ -17,7 +19,7 @@
             [vs.main.fs :as fs]))
 
 (def pwd (System/getenv "PWD"))
-(def dir (str "build/closure-names-" (System/currentTimeMillis)))
+(def dir "a full path: under `--dir /::/` a relative one is taken from the root of the disk" (str pwd "/build/closure-names-" (System/currentTimeMillis)))
 (def bad (atom 0))
 (defn put! [f t] (fs/mkdirs (fs/dirname (str dir "/" f))) (when-not (fs/write-file (str dir "/" f) t) (throw (ex-info (str "not written: " f) {}))))
 (defn check! [what want got]

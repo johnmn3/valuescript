@@ -2,7 +2,9 @@
   "Closures compiled by different sessions and run in one program: each keeps its own body, though a closure that holds a
    function with a name of its own is not always named alike (src/vs/kernel/wasm/program_runtime.vs cidh; driver.vs beside
    this file has that gap).
-   Run: bin/vs run test/hosts/closure-names/mixing.vs
+   It starts vs itself, so its host must run programs. From the root of the tree:
+     bin/vs compile test/hosts/closure-names/mixing.vs -o build/t.wasm
+     src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
 
    k/a.clj and k/b.clj: a function that names itself, with a function inside that calls it. The inner text is the same in
    both files and the outer one is not, so an inner closure named without its holder would run with the other file's."
@@ -11,7 +13,7 @@
             [vs.main.fs :as fs]))
 
 (def pwd (System/getenv "PWD"))
-(def dir (str "build/closure-mixing-" (System/currentTimeMillis)))
+(def dir "a full path: under `--dir /::/` a relative one is taken from the root of the disk" (str pwd "/build/closure-mixing-" (System/currentTimeMillis)))
 (def bad (atom 0))
 (defn put! [f t] (fs/mkdirs (fs/dirname (str dir "/" f))) (when-not (fs/write-file (str dir "/" f) t) (throw (ex-info (str "not written: " f) {}))))
 (defn check!

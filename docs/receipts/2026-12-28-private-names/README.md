@@ -138,8 +138,8 @@ above. `session.vs` passes on `main`'s session image with them; the drivers that
 **Seen, not looked into.** Nested calls take longer than their number to compile: a function of 10, 12 and 14 nested `(+ 1)`
 took 0.74, 2.27 and 8.03 s in one compile session of `main`'s session image; 16 did not end in 25 s.
 
-- **The naming fix is deferred to the next release** by John's ruling. The ruling followed my statement that `main` is not
-  affected, which is wrong (above). It stands until John rules again.
+- **The naming fix is in this release** (John, option B). It was first deferred, on my statement that `main` is not affected, which
+  is wrong (above).
 - **The sibling-`let` fix is already in the current release** (landing #27, 12 of 12). Not to be added again.
 
 **Known limitations, recorded:** `test/hosts/closure-names/driver.vs` red, 1 of 6 (one closure, two names; no wrong answer

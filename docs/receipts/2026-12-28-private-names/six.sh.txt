@@ -1,0 +1,8 @@
+#!/bin/bash
+# six.sh <lane> <test file under test/hosts>…: each test compiled, then run with the host bridge on, on main 958fa00a9 unmodified (installed home, no VS_* switch, the C compiler from the local folder)
+S=/tmp/claude-0/s/034846819771/scratchpad; T=$S/bench/main; W=/dev/shm/six-$1; shift; mkdir -p $W/p/bin $W/p/build $W/p/src/vs/kernel/wasm $W/p/src/engine/aot $S/six; cp -a $S/bench/home-installed $W/home
+printf '#!/bin/bash\nexec %s/bin/vs "$@"\n' $T > $W/p/bin/vs; chmod +x $W/p/bin/vs; ln -s $T/src/vs/kernel/wasm/valuescript-dev.wasm $W/p/src/vs/kernel/wasm/; ln -s $T/src/engine/aot/out $W/p/src/engine/aot/out; cd $W/p
+E=(env -i HOME=$W/home PWD=$W/p PATH=$S/bench/cc-guard:/home/user/k6logs/guard:/usr/local/bin:/usr/bin:/bin HTTPS_PROXY="$HTTPS_PROXY" SSL_CERT_FILE=/root/.ccr/ca-bundle.crt CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt)
+for t in "$@"; do n=${t//\//-}; mkdir -p test/hosts/${t%/*}; cp /dev/shm/bk/test/hosts/$t test/hosts/$t
+ "${E[@]}" bin/vs compile test/hosts/$t -o build/t.wasm > $S/six/$n.cout 2>&1; echo "compile exit $?" >> $S/six/$n.cout
+ timeout 1500 "${E[@]}" src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $W/p/build/t.wasm > $S/six/$n.out 2> $S/six/$n.err; echo "exit $?" >> $S/six/$n.out; ls build | tr '\n' ' ' >> $S/six/$n.cout; done; echo SIX-END
