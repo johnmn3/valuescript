@@ -1,0 +1,11 @@
+#!/bin/bash
+# pn.sh <label> <session image or -> <driver.vs>: a test/hosts driver on bench/after's vs (3ecb5486b), sessions in the image given; caches written in RAM only
+[ -n "$NS" ] || exec env NS=1 unshare -m bash "$0" "$@"
+S=/tmp/claude-0/s/034846819771/scratchpad; T=$S/bench/after; L=$1; W=/dev/shm/pn-$L; O=$S/pn; mkdir -p $O
+r=$(/home/user/k6logs/ram | tr -dc 0-9); [ $r -ge 4000 ] || { echo "short $r"; exit 9; }
+rm -rf "/dev/shm/pn-${L:?}"; mkdir -p $W/u $W/w $W/p/bin; printf '#!/bin/bash\nexec %s/bin/vs "$@"\n' $T > $W/p/bin/vs; chmod +x $W/p/bin/vs; cp $3 $W/p/driver.vs
+mount --make-rprivate /; mount -t overlay overlay -o lowerdir=/dev/shm/nat/u:/root/.cache,upperdir=$W/u,workdir=$W/w /root/.cache || exit 9
+mkdir -p $W/p/src/vs/kernel/wasm; cp ${SRC:-/dev/shm/bk/src/vs/kernel/wasm/program_runtime.vs} $W/p/src/vs/kernel/wasm/program_runtime.vs; source /home/user/k6logs/env; export VS_EMBED=$T/src/engine/aot/out/vs-embed-native; [ $2 != - ] || export VS_CLI_SESSION_IMAGE=$T/src/vs/kernel/wasm/valuescript-dev.wasm; unset VS_CORE VSROOT VS_CLJ_ROOTS VS_SOURCE_DIR; [ $2 = - ] || export VS_CLI_SESSION_IMAGE=$2
+export PATH=$S/bench/cc-guard:$PATH; cd $W/p; export PWD=$W/p; s=$(date +%s%N)
+timeout ${LIM:-1500} $T/bin/vs run driver.vs > $O/$L.out 2> $O/$L.err; echo "exit $? after $(( ($(date +%s%N)-s)/1000000 )) ms; image ${VS_CLI_SESSION_IMAGE:-shipped}" | tee $O/$L.end; cut -c1-700 $O/$L.out; grep -v '^[VW] ' $O/$L.err | head -c 900
+cd /; [ -n "$KEEP" ] || rm -rf --one-file-system "/dev/shm/pn-${L:?}"

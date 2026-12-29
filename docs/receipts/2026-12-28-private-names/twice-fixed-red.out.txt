@@ -1,0 +1,9 @@
+FAIL twice, the first launch: , not [:a 1 2] (exit 1) vs: build/private-names-twice-1798527896647/m.vs is linked whole: its records do not hold it (lib%dev%shm%pn-ty1%p%build%private-names-twice-1798527896647%k%a.clj)
+RUN-TRIP form 23222 cohost.core/nary-inline
+
+FAIL once: [:a 1 2], not [:a 1] (exit 0) 
+FAIL twice, after a launch with one: , not [:a 1 2] (exit 1) RUN-TRIP form 23222 cohost.core/nary-inline
+
+ok   twice, no letfn
+FAIL once, no letfn, the other deleted: [:a 1 2], not [:a 1] (exit 0) 
+RESULT: FAIL (4)

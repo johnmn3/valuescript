@@ -7,7 +7,11 @@
    b then a. MEASURED before (2026-12-27): three such functions of one session, three names for one module; the name took in a
    number that counts the named functions the session had analyzed. A record compiled after an edit then differed from the
    first launch's of the same text.
-   o and i of k/c.clj differ in one thing: which of two nested functions the inner one calls. They are two names."
+   o and i of k/c.clj differ in one thing: which of two nested functions the inner one calls. They are two names.
+
+   KNOWN RED (2026-12-29): `the same function in two files is one closure` answers 2, not 1: the number is still in the name.
+   The answers are right. What it costs is a second record of one function and a compile after an edit above it; the case that
+   would answer wrong, one name for two functions, is mixing.vs's and passes. docs/receipts/2026-12-28-private-names/README.md."
   (:require [clojure.string :as str]
             [vs.host :as h]
             [vs.main.fs :as fs]))

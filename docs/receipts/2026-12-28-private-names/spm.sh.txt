@@ -1,0 +1,5 @@
+S=/tmp/claude-0/s/034846819771/scratchpad; source /home/user/k6logs/env; cd /dev/shm/em; A=/dev/shm/mn
+q(){ echo $1.wasm,$1.wat,$2.wasm,$2.wat; }
+python3 -I splice2.py $A/src/vs/kernel/wasm/valuescript-dev.wasm mainfix.wasm $(q bm-closures bm-closures) $(q bm-program_runtime fm-program_runtime) $(q bm-vars bm-vars) $(q bm-boot fm-boot) 2>&1 | cut -c1-1500; [ ${PIPESTATUS[0]} = 0 ] || exit 1
+wasm-validate --enable-threads --enable-exceptions mainfix.wasm && echo "IMAGE VALID" || exit 1
+for x in names symtab; do cp $A/src/vs/kernel/wasm/valuescript-dev.$x mainfix.$x 2>/dev/null; done; echo SPM-END

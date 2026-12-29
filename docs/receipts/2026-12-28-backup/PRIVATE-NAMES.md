@@ -26,3 +26,6 @@ that day is not known.
 **The fix** is in the source since the commit that adds `docs/receipts/2026-12-28-private-names` (its README has the test
 before and after). `g2x/pair/s/3-private-ord.patch` here is the first version, which trapped in a compiler pair and still
 lost a record after an edit. No pair is built from the fix yet. No front that keeps records per file may land without it.
+
+The fix is two kernel files, `program_runtime.vs` and `boot.vs`. Alone on `main` 958fa00a9e2 it is 181be57c9, on
+`claude/dreamy-meitner-3h03ct-backup-private-names-on-main` (2026-12-29).

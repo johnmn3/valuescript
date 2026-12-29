@@ -1,0 +1,18 @@
+ok   five functions, five names
+ok   the file compiled again
+ok   form by form
+ok   form by form, after another file's forms
+ok   two sessions at once, the first
+ok   two sessions at once, the second
+ok   f's own names are two
+ok   a sibling more
+ok   the siblings the other way round
+ok   a sibling less
+ok   f as it was
+ok   twelve siblings of one text, twelve names
+ok   and the same twelve in another session
+ok   one text in two namespaces, no name in common
+ok   the file's forms, and one of them again unchanged
+ok   a form replaced and brought back: two more names
+ok   the number's key has a mark no other key has
+RESULT: PASS
