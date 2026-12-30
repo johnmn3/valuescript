@@ -3274,7 +3274,9 @@
    file's other forms too: of two (defn f ...) the last has f's name and the first a body of its own (private-body?), and with the
    second taken out the first is as any other. So a form's records are counted, named or not, over as many forms of its text as
    the file had and has, and a private body nothing names after the write is no loss. MEASURED before (2026-12-30, test/hosts/run-edit
-   p2.vs to p3.vs, and a file of six forms): either (defn f ...) taken out, the write was refused and the program linked whole at every launch"
+   p2.vs to p3.vs, and a file of six forms): either (defn f ...) taken out, the write was refused and the program linked whole at every launch.
+   A record that another form's takes the place of, its own form left with fewer than it had, is a loss as one with nothing in its place
+   is: a macro may define a name no text shows (session.vs twice-defined reads the texts)"
   [root have made stand units recs texts]
   (let [numbered? (fn [nm] (>= (find-bytes nm "/__form" 0) 0))
         digs (delay (reduce (fn [m [src us]]
@@ -3308,7 +3310,8 @@
                                   have)))]
     (vec (sort (for [[nm [src span _ of]] have
                      :let [d (or span of)]
-                     :when (and (contains? made src) (some? d) (not (clo? nm)) (contains? (get stand src #{}) d) (not (contains? (get made src) nm))
+                     :when (and (contains? made src) (some? d) (not (clo? nm)) (contains? (get stand src #{}) d)
+                                (or (not (contains? (get made src) nm)) (let [by (get @digs [src nm])] (and (some? by) (not= by d) (not (numbered? nm)) (short? src d))))
                                 (or (not (numbered? nm)) (short? src d))
                                 (not (some expands? (by-form src d)))
                                 (or (not (private-body? nm)) (named? nm)))]

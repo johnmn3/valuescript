@@ -810,8 +810,9 @@
                         files (mapv (fn [u] (let [l (:logical u)]
                                               {:logical l :nsf (when (or (contains? loaded l) (contains? whole l))
                                                                  (or (:nsf (get edited l)) (ses/ns-form (ses/split-forms (fs/read-text (str lay "/" l))))))})) units)
-                        fns (into {} (map (fn [l] [l (let [now (some-> (get edited l) :digs set)]
-                                                       (keep (fn [d] (when (and (= "f" (:kind d)) (not (contains? stale (:name d))) (or (nil? now) (contains? now (:dig d)))) (:name d)))
+                        fns (into {} (map (fn [l] [l (let [now (some-> (get edited l) :digs set)
+                                                           twice (ses/twice-defined (or (:forms (get edited l)) (ses/split-forms (or (fs/read-text (str lay "/" l)) ""))))]
+                                                       (keep (fn [d] (when (and (= "f" (:kind d)) (not (contains? stale (:name d))) (not (contains? twice (:dig d))) (or (nil? now) (contains? now (:dig d)))) (:name d)))
                                                              (plan/defs-in (get part-of l))))]) loaded))
                         ;; the names each loaded file has now; every definition built against a name that came, went or came
                         ;; out other than it was is stamped again
@@ -918,10 +919,11 @@
             named (set (map :logical units))
             ;; the tree as it stands: its records split by the source (a definition of a file this program no longer reads is
             ;; none of its own), and what they hold of the program
+            twice (delay (reduce into #{} (map (fn [u] (ses/twice-defined (:forms u))) units)))
             part (fn []
                    (let [p (ses/partition-set rec lay (conj (vec (remove (fn [n] (= n nsn)) lib-ns)) nsn) rd true (or long-overflow "wrap") true)
                          own? (fn [n] (boolean (some (fn [i] (contains? named (:source (:record i)))) [(get (:infos p) n)])))]
-                     (assoc p :fresh (filterv own? (:fresh p)) :stale (filterv own? (:stale p)))))
+                     (let [fresh (filterv own? (:fresh p))] (assoc p :fresh fresh :stale (filterv own? (:stale p)) :twice (if (seq fresh) @twice #{})))))
             none (fn [] (none-of rd))
             ;; defs: the tree's records where they are read already (records/stamp-read), or nil
             held (fn [defs] (records/program-run rec (mapv (fn [u] [(:logical u) (:text u)]) units) (none) defs))

@@ -26,3 +26,17 @@
     (is (= [false true true] (mapv (fn [n] (:value? (get infos n))) ["shapes/area" "shapes/block" "shapes/both"])))
     (is (= ["shapes/area"] (ses/run-installs {:infos infos :fresh order}))))
   (fs/rm-rf root))
+
+;; MEASURED before (2026-12-30): of a file with one (defn f …), run, and then given a second, the first was installed ahead and
+;; its record lost to the second's: `Attempting to call unbound fn: #'d/f` where it is called between the two
+(deftest a-name-defined-twice-is-installed-by-neither
+  (let [f1 "(defn f [x] (g x))" f2 "(defn ^:private f [x] (g (* 10 x)))" g "(defn g [x] (+ x 1))" w "(when true (defn g [x] x))"
+        say "(println \"é (defn no\" (f 1))"
+        infos {"d/f" {:record {:span (str "sha256:" (ses/sha f2))}} "d/g" {:record {:span (str "sha256:" (ses/sha g))}} "d/va" {:record {:of (str "sha256:" (ses/sha f1))}}}
+        installed (fn [fs] (ses/run-installs {:infos infos :fresh ["d/f" "d/g" "d/va"] :twice (ses/twice-defined fs)}))]
+    (is (= #{} (ses/twice-defined [g f1 say])))
+    (is (= ["d/f" "d/g" "d/va"] (installed [g f1 say])))
+    (is (= #{(ses/sha f1) (ses/sha f2)} (ses/twice-defined [g f1 say f2 "(println (f 1))"])))
+    (is (= ["d/g"] (installed [g f1 say f2 "(println (f 1))"])))
+    (is (= #{(ses/sha g) (ses/sha w)} (ses/twice-defined [g f1 say w])))
+    (is (= ["d/f" "d/va"] (installed [g f1 say w])))))

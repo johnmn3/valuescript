@@ -53,3 +53,10 @@
     (is (= [["k.clj" body]] (left (str "(ns k)\n" f "\n" say) twice {"k/f" f "k/__form1" f "k/__form2" say} [[100 "k/f"] [200 body]]))))
   (testing "a statement's record gone with its two forms standing is a loss"
     (is (= [["k.clj" "k/__form4"]] (left (str "(ns k)\n" f "\n" say "\n" f2 "\n" say) twice (dissoc twice "k/__form4") [[200 body]])))))
+
+;; the other way: a second definition of f put in. The first's record is under its form's number then, or it is lost
+(deftest a-record-another-form-s-takes-the-place-of
+  (let [once {"k/f" f "k/__form1" f "k/__form2" say} now (str "(ns k)\n" f "\n" say "\n" f2 "\n" say)
+        after {"k/__form1" f "k/__form2" say "k/f" f2 "k/__form3" f2 "k/__form4" say}]
+    (is (= [["k.clj" "k/f"]] (left now once after [])))
+    (is (= [] (left now once (assoc after "k/__form1000001" f body f) [])))))

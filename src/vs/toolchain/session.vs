@@ -467,6 +467,24 @@
                              [[] {}] (map-indexed vector forms))]
     (vec (keep (fn [nm] (let [ix (get seen nm)] (when (> (count ix) 1) [nm ix]))) order))))
 
+(defn- heads-in
+  "the names a form's text defines, itself or in a form inside it (`(when debug? (defn f …))`), each once; words in a string or a
+   comment that read as a definition count as one"
+  [form]
+  (let [n (.-length form)]
+    (loop [p 0 out #{}]
+      (let [i (if (< p n) (vs.core/rt-str-find form "(def" p) -1)]
+        (if (or (nil? i) (< i 0))
+          out
+          (let [h (def-head (.slice form i n))] (recur (inc i) (if (nil? h) out (conj out h)))))))))
+
+(defn twice-defined
+  "the digests of those of a file's forms that define a name another of them defines too (heads-in)"
+  [forms]
+  (let [heads (mapv heads-in forms)
+        n (frequencies (mapcat seq heads))]
+    (set (keep (fn [[f hs]] (when (some (fn [h] (> (get n h) 1)) hs) (sha f))) (map vector forms heads)))))
+
 (defn ns-form
   "the first top-level form that starts `(ns` and whitespace after its whitespace (str.lstrip), or nil. Any whitespace:
    MEASURED before (2026-12-19, usermanager's THE INCREMENTAL RUN): clojure.java.data and clojure.tools.macro write
@@ -674,9 +692,15 @@
    defmethod. Each compiles from its source at its own place instead, as Clojure loads it; a fn definition\x27s load only
    publishes it, whatever the order. MEASURED before (2026-12-22 ET, pair f5e58ef8e00f64db): usermanager stopped at
    `RUN-TRIP form 9816 throw … swap: not an atom`, form 9816 clout.core/CompiledRoute, its protocol clout.core/Route
-   installed after it"
+   installed after it. Nor one of a name its file defines more than once (:twice, the digests of such forms: twice-defined):
+   each has the name from its own place on. MEASURED before (2026-12-30): a second `(defn f …)` put into a file that had one, the
+   first was installed and not compiled, the second's record took its place under the one name, and a call between the two
+   stopped at `Attempting to call unbound fn: #'d/f`, at every launch"
   [p]
-  (vec (remove (fn [n] (or (>= (find-str n "/__form" 0) 0) (:value? (get (:infos p) n)))) (:fresh p))))
+  (let [twice (or (:twice p) #{})]
+    (vec (remove (fn [n] (or (>= (find-str n "/__form" 0) 0) (:value? (get (:infos p) n))
+                             (and (seq twice) (let [r (:record (get (:infos p) n)) at (or (:span r) (:of r))] (and (some? at) (contains? twice (span-digest at)))))))
+                 (:fresh p)))))
 
 ;; ── the caches ───────────────────────────────────────────────────────────────────────────────────────────────────
 
