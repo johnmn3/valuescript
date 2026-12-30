@@ -994,10 +994,19 @@
             ;; THE LAUNCH's record of a link run or kept (launch-put!): what the next launch checks before deciding
             launch! (fn [how] (when (seat-there? ctx) (launch-put! (launch-file ctx0 abs workers) how inputs dirs sig-of dir-of)))
             link-of (fn [ldir] {:dir ldir :stem stem :rec rec :lay lay})
+            ;; a file's parts are written once a launch while its records stay: kept-of says of each file kept what its parts were
+            ;; made of, its records' digests and its closures' records; the harvest's files are taken out of it (below)
+            kept-of (atom {})
             ;; THE RECORDS' RUN of what the tree holds, when it holds the whole program: h is held's
             keep-units! (fn [p h]
-                          (let [at (:closures h) lim (when (ses/builder-types? img) (ses/type-limit img))]   ;; as held read them
-                            (every? (fn [u] (plan/keep-unit! rd rec (:logical u) (get (:units h) (:logical u)) at (fn [n] (:record-sha (get (:infos p) n))) lim true)) units)))
+                          (let [at (:closures h) lim (when (ses/builder-types? img) (ses/type-limit img))   ;; at: as held read them
+                                sha-of (fn [n] (:record-sha (get (:infos p) n)))
+                                made-of (fn [unit] (let [shas (mapv sha-of (:names unit))]
+                                                     (when (every? some? shas) [(:names unit) shas (mapv (fn [[c _]] [c (:raw (second (at c)))]) (:clos unit))])))]
+                            (every? (fn [u] (let [l (:logical u) unit (get (:units h) l) now (made-of unit)]
+                                              (or (and (some? now) (= now (get @kept-of l)))
+                                                  (when (plan/keep-unit! rd rec l unit at sha-of lim true) (swap! kept-of assoc l now) true))))
+                                    units)))
             keep-plan! (fn [kept?]
                          (let [none (none)]
                            (when kept?
@@ -1102,7 +1111,10 @@
                ;; ONE SESSION compiles them all. MEASURED (2026-12-29, usermanager's first launch, 4 cores, one run each): three sessions
                ;; at once 460,982 ms to the first page, one 444,321: what the sessions won, writing records twice and a second plan lost
                hv (when (and need? files (not unfit?))
-                    (when-not (= loaded named) (keep-units! p0 h0) (step! rd "parts of the files that stand"))
+                    (when-not (= loaded named)
+                      (keep-units! p0 h0)
+                      (swap! kept-of (fn [m] (reduce dissoc m loaded)))   ;; their records are written anew
+                      (step! rd "parts of the files that stand"))
                     (reach-harvest! ctx img key lay rec (steps-for loaded) eve (= loaded named) nil))
                dump (when (string? hv) hv)
                _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
