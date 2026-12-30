@@ -7,7 +7,9 @@ leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-sub"
 inline vs.jit-wasm/w5-wide-key
-type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t2 t3] [:Counted [:or :nil t0]] [:Join :long t4 t5] [:Join t3 :long t1] [:Join t5 :long t2] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0]] t1]]]
 caps
+effect 1 read-cell,any
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

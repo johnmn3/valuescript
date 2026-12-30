@@ -5,8 +5,10 @@ span sha256:748ce89147c5817fe9fd2c4ffe0b2d536a973920a95883adb633a153f6bb6919 100
 module fn fn.wasm sha256:243dbc5c273b6f758064df44cf434f8af7186aa8c40026210b1515e4095503c2 390 kind=1
 leaf fn 0 "atom"
 leaf fn 1 "vs.analyzer/f6-subst-go"
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
+effect 3 alloc
+own 3 s,b,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

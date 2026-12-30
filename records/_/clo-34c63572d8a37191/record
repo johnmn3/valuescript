@@ -1,0 +1,21 @@
+vs-record 1
+name clo-34c63572d8a37191
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
+module clo-34c63572d8a37191 clo-34c63572d8a37191.wasm sha256:a13ccbe9946be14f9d2249536b989d30f6c6662f6f90a6828f200584e4254193 903 kind=1 cid=clo-34c63572d8a37191 capc=0 argc=1 arity=65
+leaf clo-34c63572d8a37191 0 "\x02:derive"
+leaf clo-34c63572d8a37191 1 "vs.core/rt-get-door"
+leaf clo-34c63572d8a37191 2 "vs.core/prog--get--2"
+leaf clo-34c63572d8a37191 3 "\x01reify"
+leaf clo-34c63572d8a37191 4 "\x01eve.flat.source\x00IFieldSource"
+leaf clo-34c63572d8a37191 5 "\x01-field"
+leaf clo-34c63572d8a37191 6 "\x01_"
+leaf clo-34c63572d8a37191 7 "\x01kw"
+leaf clo-34c63572d8a37191 8 "vs.core/rt-vec-lit"
+leaf clo-34c63572d8a37191 9 "\x01get"
+leaf clo-34c63572d8a37191 10 "\x01vals__"
+leaf clo-34c63572d8a37191 11 "list"
+leaf clo-34c63572d8a37191 12 "\x01-field-map"
+leaf clo-34c63572d8a37191 13 "\x01-source-bytes"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

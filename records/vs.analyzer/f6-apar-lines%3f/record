@@ -16,8 +16,10 @@ leaf fn 9 "vs.analyzer/f6-direct-split-lines-arg"
 leaf fn 10 "vs.analyzer/f1-purity"
 leaf fn 11 "pure"
 inline vs.analyzer/f6-apar-lines-form?
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]
 caps
 cons alloc
+effect 2 alloc,read-cell,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/f1-verdicts r:g:vs.analyzer/f6-walk-ns r:g:vs.analyzer/par-wide
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

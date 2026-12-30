@@ -21,8 +21,10 @@ leaf fn 14 "vs.core/prog--first"
 inline vs.core/prog-h-reduce-count
 inline vs.core/prog-h-reduce-cycle
 inline vs.core/prog-h-reduce-iterate
-type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] :boolean] [:any [:no-summary "vs.core/rt-call0"]]]]
+type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] :nil [:any :call-any] :boolean] [:any [:no-summary "vs.core/rt-call0"]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,any latent=0
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

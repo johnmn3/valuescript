@@ -28,8 +28,10 @@ leaf fn 21 "vs.core/prog-h-ea-held"
 inline vs.core/prog-h-aioobe
 inline vs.core/prog-h-ea-at
 inline vs.core/prog-h-ea-n
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t1 t4] [:Join t1 :long [:any [:no-summary "vs.core/rt-struct-shape"]]] [:Join t4 t1 t5]] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t1 t4] [:Join t1 :long :long] [:Join t4 t1 t5]] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,throw,any r:p0
+own 4 s,s,c,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

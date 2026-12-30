@@ -1,0 +1,29 @@
+vs-record 1
+name clo-6a3224517e2b12d7
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-6a3224517e2b12d7 clo-6a3224517e2b12d7.wasm sha256:fc87cbcaa9a25f04912965c07f3d9dc7c7219448f17f927644720482e071740f 1601 kind=1 cid=clo-6a3224517e2b12d7 capc=0 argc=2 arity=66
+leaf clo-6a3224517e2b12d7 0 "clojure.lang/MapEntry"
+leaf clo-6a3224517e2b12d7 1 "vs.core/prog-h-type-object"
+leaf clo-6a3224517e2b12d7 2 "instance?"
+leaf clo-6a3224517e2b12d7 3 "key"
+leaf clo-6a3224517e2b12d7 4 "vs.interop/invoke"
+leaf clo-6a3224517e2b12d7 5 "val"
+leaf clo-6a3224517e2b12d7 6 "eve.flat.chunk/IMapSource--vs-t--assoc-entry"
+leaf clo-6a3224517e2b12d7 7 "vs.core/rt-ptc-call3"
+leaf clo-6a3224517e2b12d7 8 "vector?"
+leaf clo-6a3224517e2b12d7 9 "vs.core/char-count"
+leaf clo-6a3224517e2b12d7 10 "=="
+leaf clo-6a3224517e2b12d7 11 "vs.core/rt-nth-door"
+leaf clo-6a3224517e2b12d7 12 "vs.core/prog--nth--2"
+leaf clo-6a3224517e2b12d7 13 "java.lang.IllegalArgumentException"
+leaf clo-6a3224517e2b12d7 14 "Vector arg to map conj must be a pair"
+leaf clo-6a3224517e2b12d7 15 "vs.interop/construct"
+leaf clo-6a3224517e2b12d7 16 "throw-error"
+leaf clo-6a3224517e2b12d7 17 "java.util/Map"
+leaf clo-6a3224517e2b12d7 18 "clo-3bbc8b0a5e483abb"
+leaf clo-6a3224517e2b12d7 19 "entrySet"
+leaf clo-6a3224517e2b12d7 20 "reduce"
+leaf clo-6a3224517e2b12d7 21 "clo-59e4942c96a539f9"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

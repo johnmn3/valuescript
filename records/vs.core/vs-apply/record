@@ -6,7 +6,9 @@ module fn fn.wasm sha256:9cdc89cf8bf90d8dd9f283f24722654793ea5d6701ac6bf61a072dd
 leaf fn 0 "vs.core/prog-h-hof-bitfn?"
 leaf fn 1 "vs.core/prog--apply--2"
 leaf fn 2 "vs.core/rt-apply"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-call3"]]]]
 caps
+effect 2 any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

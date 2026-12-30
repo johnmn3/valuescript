@@ -10,5 +10,7 @@ leaf fn 3 "vs.core/num-add"
 type 1 [:all [t0] [] [:fn [[t0 :long] t0]]]
 typed 0 any,long>any fn$t0
 caps
+effect 2 read-cell,write-cell r:p0 w:p0
+own 2 c,b -> alias:0
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

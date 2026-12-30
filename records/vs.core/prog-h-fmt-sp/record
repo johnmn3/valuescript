@@ -6,5 +6,7 @@ module fn fn.wasm sha256:5810bd6c0a16eba9a38b52d1f1c4ef934bf7fbe3c62eb0039a4c3b8
 leaf fn 0 "vs.core/rt-seqat"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-seqat"]]]]]
 caps
+effect 2 -
+own 2 b,b -> alias:0.*
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

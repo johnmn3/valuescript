@@ -65,8 +65,10 @@ inline vs.core/prog-h-rd-post-map
 inline vs.core/prog-h-rd-post-seq
 inline vs.core/prog-h-rd-post-set
 inline vs.core/prog-h-rec-fields
-type 1 [:fn [[[:any [:interop "charAt"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+type 1 [:fn [[[:any [:interop "aget"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,io,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -51,10 +51,12 @@ leaf fn 44 "mapv"
 leaf fn 45 "invalid node type "
 leaf fn 46 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Conj t1 [:or :nil :string] t5] [:Conj t2 [:any :apply-unknown] t6]] [:fn [[t0 [:or :nil :string] [:or :nil :string] [:atom t1] t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.map/validate-hamt-node" ["sio" "slab-off" "depth" "visited" "errors-acc"] [1 :if [2 :any "no-axiom =="] [3 :any "map-items"] [4 :if [5 :any "op > on a non-number"] [6 :any "map-items"] [7 :if [8 :any "no-axiom contains?"] [9 :any "map-items"] [10 :let "offset-err" [11 :call "eve.map/validate-slab-offset" [12 :var "slab-off"]] [13 :if [14 :var "offset-err"] [15 :any "map-items"] [16 :let "_" [17 :let "volf847139409_r0" [18 :var "visited"] [19 :any "no-axiom clojure.core/vreset!"]] [20 :let "node-type" [21 :call "eve.slab-io/read-u8" [22 :var "sio"] [23 :var "slab-off"] [24 :const 0]] [25 :let "case__0" [26 :any "no-axiom vs.core/num-int"] [27 :if [28 :op "=" ["raw" "raw"] [29 :var "case__0"] [30 :const 1]] [31 :let "node-bm" [32 :call "eve.slab-io/read-i32" [33 :var "sio"] [34 :var "slab-off"] [35 :const 8]] [36 :let "child-count" [37 :call "eve.hamt-util/popcount32" [38 :var "node-bm"]] [39 :let "children" [40 :any "no-axiom mapv"] [41 :op "map" ["any" "any" "any" "any" "any" "any"] [42 :const ":valid?"] [43 :const :true] [44 :const ":children"] [45 :var "children"] [46 :const ":visited"] [47 :var "visited"]]]]] [48 :if [49 :op "=" ["raw" "raw"] [50 :var "case__0"] [51 :const 3]] [52 :any "map-items"] [53 :any "map-items"]]]]]]]]]]]]
 cost none :any 2
 caps
 cons alloc raw-memory
+effect 5 alloc,read-cell,any r:p3
+own 5 s,s,b,s,c -> fresh
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

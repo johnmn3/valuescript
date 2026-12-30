@@ -4,7 +4,9 @@ source src/vs/core.vs
 span sha256:53befe5bce6489b9265eb1e9c9032f69f054f6a79edbf09510f767a9dfec23a2 51
 module fn fn.wasm sha256:44aeaf39ef2bdd74330a0041bcfddeed7dd8f90479d7cfd385de85454ce987c9 343 kind=1
 leaf fn 0 "vs.core/rt-nil"
-type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
+type 1 [:fn [[] :nil]]
 caps
+effect 0 -
+own 0 - -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -5,7 +5,7 @@ span sha256:206985d6ad7fd5b548c978ff299793fb486a80a5bfec65a765c378af9d22ce3a 51
 module value value.wasm sha256:3406da337f10c94c98d0e3a8846b6364b1ecb56493f7bee77a8b34d4033f2ff2 383 kind=2
 leaf value 0 "vs.core/num-incx "
 leaf value 1 "vs.core/rt-text-subs3"
-type 1 [:any [:no-summary "vs.core/rt-text-subs3"]]
+type 1 :string
 caps
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

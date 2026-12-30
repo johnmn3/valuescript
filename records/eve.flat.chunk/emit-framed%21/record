@@ -38,10 +38,12 @@ leaf fn 12 "aset"
 leaf fn 13 "vs.core/num-add"
 leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "vs.core/rt-lng-bits"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] :nil] [:any [:no-summary "vs.core/num-ubyte"]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] :nil] :long]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat.chunk/emit-framed!" ["out" "x"] [1 :let "start" [2 :call "eve.flat-io/buf-pos" [3 :var "out"]] [4 :let "_" [5 :call "eve.flat.chunk/emit-i32le" [6 :var "out"] [7 :const 0]] [8 :let "_'1" [9 :call "eve.flat.chunk/emit-flat-value!" [10 :var "out"] [11 :var "x"]] [12 :call "eve.flat-io/buf-patch-u32" [13 :var "out"] [14 :var "start"] [15 :op "-" ["box" "box" "box"] [16 :call "eve.flat-io/buf-pos" [17 :var "out"]] [18 :var "start"] [19 :const 4]]]]]]]
 cost none :callee 2
 caps
+effect 2 read-cell,write-cell,any r:p0.b r:p0.p w:p0.b w:p0.p
+own 2 s,s -> shared
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

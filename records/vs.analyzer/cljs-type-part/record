@@ -17,5 +17,7 @@ leaf fn 10 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Join t1 t5 t4] [:Join t4 t7 t8] [:Join t8 t7 t9] [:Join t9 t7 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
+effect 4 alloc,any
+own 4 b,b,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

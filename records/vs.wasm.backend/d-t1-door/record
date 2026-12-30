@@ -8,9 +8,10 @@ leaf fn 1 "vs.jit-wasm/w5-t1-dbl-j?"
 leaf fn 2 "vs.wasm.backend/d-t1-door-d"
 leaf fn 3 "vs.wasm.backend/d-t1-door-lo"
 inline vs.wasm.backend/d-t1-door-l
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-t1-door vs.jit-wasm/w5-t1-door-j vs.jit-wasm/w5-t1-x-idx vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 cons alloc
+effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 4 s,s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

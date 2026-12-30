@@ -28,8 +28,10 @@ leaf fn 21 "vs.core/rt-vec-lit"
 leaf fn 22 "conj"
 leaf fn 23 "vs.core/rt-supersede"
 inline vs.analyzer/ty-out-ix
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Assoc t2 :long :string t6] [:Assoc t3 :long t4 t5] [:Conj t7 t3 t8] [:Conj t9 t4 t10] [:Counted t1] [:Get t2 :long t12] [:Get t2 :none [:or :nil t13]] [:Get t6 :none [:or :nil t11]] [:Join [:tuple] t10 t9] [:Join [:tuple] t8 t7] [:Join t11 t9 t4] [:Join t13 t7 t3] [:Seqable t0 :none] [:Seqable t1 t14] [:Seqable t14 :long]] [:fn [[t0 t1 t2] [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] :long]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30] [[:Assoc t2 :long :string t6] [:Assoc t3 :long t4 t5] [:Conj t7 t3 t8] [:Conj t9 t4 t10] [:Counted t11] [:Counted t12] [:Counted t1] [:Get t2 :long t14] [:Get t2 t11 [:or :nil t15]] [:Get t6 t12 [:or :nil t13]] [:Join [:tuple] t10 t9] [:Join [:tuple] t8 t7] [:Join t11 t15 t21] [:Join t11 t20 t18] [:Join t11 t7 t20] [:Join t12 t13 t28] [:Join t12 t27 t25] [:Join t12 t9 t27] [:Join t16 t17 t11] [:Join t18 t11 t19] [:Join t21 t11 t22] [:Join t22 t19 t3] [:Join t23 t24 t12] [:Join t25 t12 t26] [:Join t28 t12 t29] [:Join t29 t26 t4] [:Seqable t0 t16] [:Seqable t1 t30] [:Seqable t11 t17] [:Seqable t12 t24] [:Seqable t16 t23] [:Seqable t30 :long]] [:fn [[t0 t1 t2] [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] :long]]]]
 caps
 cons alloc
+effect 3 alloc
+own 3 s,b,b -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

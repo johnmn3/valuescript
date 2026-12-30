@@ -24,8 +24,10 @@ inline vs.core/equal-sets
 inline vs.core/known-collection-type?
 inline vs.core/map-type?
 inline vs.core/sequential-type?
-type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "vs.core/vector-nth-arm"]]] :boolean]]
+type 1 [:fn [[[:any [:interop "aget"]] [:any [:interop "aget"]]] :boolean]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> shared
 layout value collection
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

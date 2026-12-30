@@ -3,25 +3,12 @@ name vs.jit-wasm/contains-recur
 source src/vs/jit_wasm.vs
 span sha256:30177cbf678fc5880cafd71479cd6a9ac297bd5d2b8e518a8c088911e42f0285 89
 module fn fn.wasm sha256:b271f27c9b692764b920457b1b3697060affc27c86719794a2cf3ee850ff27df 415 kind=1
-module meta meta.wasm sha256:b32f3335a339794db192f1d2e7f0af27319e6cf3ce517e8b0e9d182ca64aeb11 669 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w7i-contains?"
-leaf meta 0 "vs.jit-wasm/contains-recur"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01contains-recur"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 caps
+effect 1 any
+own 1 s -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

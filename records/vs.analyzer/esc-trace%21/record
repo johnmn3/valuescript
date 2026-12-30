@@ -20,5 +20,7 @@ type 1 [:fn [[:string] :nil]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/esc-trace! vs.analyzer/esc-trace? System/getenv
 cons alloc
+effect 1 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/esc-trace-on w:g:vs.analyzer/esc-trace-on
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

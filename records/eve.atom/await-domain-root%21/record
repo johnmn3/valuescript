@@ -24,9 +24,9 @@ leaf fn 17 "mmap-atom: the domain's creator never finished writing its root"
 leaf fn 18 "\x02:base-path"
 leaf fn 19 "Thread/sleep"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.atom/await-domain-root!" ["root-r" "base-path"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "magic" [6 :call "eve.mem/-load-i32" [7 :var "root-r"] [8 :const "#'eve.deftype-proto.data/ROOT_MAGIC_OFFSET"]] [9 :if [10 :any "no-axiom =="] [11 :const nil] [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :if [16 :op ">" ["raw" "raw"] [17 :op "-" ["raw" "raw"] [18 :call "eve.process/now-ms"] [19 :var "t0"]] [20 :const "#'eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"]] [21 :any "op throw"] [22 :let "_" [23 :if [24 :op ">" ["raw" "raw"] [25 :var "i"] [26 :const 100]] [27 :call "eve.process/sleep-ms!" [28 :const 1]] [29 :const nil]] [30 :recur [31 :op "inc" ["raw"] [32 :var "i"]]]]]]]]]]]
 cost none :callee 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

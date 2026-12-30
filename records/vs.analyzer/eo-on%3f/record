@@ -16,5 +16,7 @@ type 1 [:fn [[] :boolean]]
 caps wasi:cli/environment
 caps-direct wasi:cli/environment System/getenv
 caps-path wasi:cli/environment vs.analyzer/eo-on? System/getenv
+effect 0 read-cell,write-cell,any r:g:vs.analyzer/eo-mode w:g:vs.analyzer/eo-mode
+own 0 - -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

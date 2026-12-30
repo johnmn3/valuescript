@@ -60,5 +60,7 @@ inline vs.analyzer/eo-unt?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted t1] [:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Counted t6] [:Join [:tuple [:tuple :long :long :string]] t7 t8] [:Join [:tuple [:tuple :long :long :string]] t8 t9] [:Join [:tuple] t9 t2] [:Join t3 [:tuple [:tuple :long :long :string]] t4] [:Join t4 [:vec [:tuple :long :long :string]] t5] [:Join t5 [:tuple [:tuple :long :long :string]] t6] [:Join t5 [:vec [:tuple :long :long :string]] t7] [:Seqable t0 :long] [:Seqable t1 t3] [:Seqable t10 :long] [:Seqable t11 :long] [:Seqable t12 :long] [:Seqable t13 :long] [:Seqable t14 t15] [:Seqable t2 t14] [:Seqable t3 t10] [:Seqable t4 t11] [:Seqable t5 t12] [:Seqable t6 t13]] [:fn [[t0 t1] t2]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/eo-cells r:g:vs.analyzer/eo-free r:g:vs.analyzer/eo-lab r:g:vs.analyzer/eo-rch r:g:vs.analyzer/eo-rf r:g:vs.analyzer/eo-rh r:g:vs.analyzer/eo-rk r:g:vs.analyzer/eo-rm r:g:vs.analyzer/eo-rn r:g:vs.analyzer/eo-rp r:g:vs.analyzer/eo-rph r:g:vs.analyzer/eo-site r:g:vs.analyzer/eo-sites w:g:vs.analyzer/eo-cells w:g:vs.analyzer/eo-lab w:g:vs.analyzer/eo-rch w:g:vs.analyzer/eo-rf w:g:vs.analyzer/eo-rh w:g:vs.analyzer/eo-rk w:g:vs.analyzer/eo-rm w:g:vs.analyzer/eo-rn w:g:vs.analyzer/eo-rp w:g:vs.analyzer/eo-rph w:g:vs.analyzer/eo-site w:g:vs.analyzer/eo-sites
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -3,29 +3,15 @@ name vs.jit-wasm/w5-code-begin
 source src/vs/jit_wasm.vs
 span sha256:29923eb244a542608dcfc9a782f9e9e80bac6de1275058dfea9f9a02956de263 680
 module fn fn.wasm sha256:b904d1e1bf77a674e36cb5be046066917c4df7052bc850479eb9cd13ba90ffa1 593 kind=1
-module meta meta.wasm sha256:e062bdb248bbb472f5257fda9be4d039d94510332ddcbe38b1b7a6eb40643234 687 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit-wasm/wasm-buffer-length"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-fixed5"
 leaf fn 3 "vs.jit-wasm/w5-emit-local-decls"
 leaf fn 4 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.jit-wasm/w5-code-begin"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-code-begin"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01local-bytes"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] [:tuple [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Join :long t2 t3] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] [:tuple [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]]]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,any
+own 2 s,b -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

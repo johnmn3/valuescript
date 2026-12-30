@@ -12,8 +12,10 @@ leaf fn 5 "str"
 leaf fn 6 "--vs-nativemut/"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/scope-local
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :string] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any :ambiguous]]]]
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -10,8 +10,10 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.analyzer/lu-mentions?"
 leaf fn 5 "vs.analyzer/eo-fate!"
 inline vs.analyzer/eo-escape!
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Counted t2] [:Seqable t1 t2] [:Seqable t2 t3] [:Seqable t3 :long]] [:fn [[t0 t1] :nil]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/eo-rm r:g:vs.analyzer/eo-rp w:g:vs.analyzer/eo-rm w:g:vs.analyzer/eo-rp
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

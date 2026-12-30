@@ -5,7 +5,7 @@ span sha256:1c588a34f2234056490242d1f6afd7626da4b71c3b1c7f976f02bb71f7ac29a3 49
 module fn fn.wasm sha256:5ac6b69c07499f07c554a3b07033253f91cac6ebe6caeb403701bb306b093128 508 kind=1 arity=65
 leaf fn 0 "clo-ab05b599b5575f97"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :mod t2 :long t3] [:Counted t4] [:Get t0 [:key :name] :string] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t6]] [:Get t0 [:key :state] [:atom t8]] [:Get t1 [:key :attempts] t9] [:Get t1 [:key :state] t10] [:Get t5 [:key :members] t4] [:Get t5 [:key :rr] t2] [:Get t6 [:key :told] t7] [:Num t9]] [:fn [[t0] [:fn [[[:atom t1]] :nil]]]]]
-cost v1 resources=blocks,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.pool/reroute-fn" ["p"] [1 :fn []]]
 cost lp c.1 1
 cost lp s.1 136
@@ -15,5 +15,7 @@ cost kept blocks 1
 caps wasi:clocks/wall-clock
 caps-path wasi:clocks/wall-clock eve.thread.pool/reroute-fn eve.thread.pool/route-next! eve.thread.cell/route! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
 cons alloc raw-memory
+effect 1 alloc,read-cell,write-cell,any
+own 1 s -> fresh
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

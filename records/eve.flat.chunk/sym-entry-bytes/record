@@ -45,10 +45,12 @@ leaf fn 19 "vs.core/rt-drop-own"
 leaf fn 20 "vs.core/num-mul"
 leaf fn 21 "vs.core/num-long"
 leaf fn 22 "vs.core/num-inc"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul [:any [:no-summary "vs.core/num-ulong"]] t1 t2] [:Num t1]] [:fn [[t0 t1] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul :long t1 t2] [:Num t1]] [:fn [[t0 t1] [:array :long]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat.chunk/sym-entry-bytes" ["ctx" "c"] [1 :let "b" [2 :any "no-axiom vs.core/rt-field"] [3 :let "symtab" [4 :call "eve.flat-io/u32" [5 :var "b"] [6 :const 20]] [7 :let "nsym" [8 :call "eve.flat-io/u16" [9 :var "b"] [10 :const 16]] [11 :let "w" [12 :call "eve.flat.chunk/width-of" [13 :var "ctx"]] [14 :let "entries" [15 :op "+" ["raw" "raw"] [16 :var "symtab"] [17 :op "*" ["raw" "raw"] [18 :var "w"] [19 :op "inc" ["raw"] [20 :var "nsym"]]]] [21 :let "start" [22 :op "+" ["raw" "raw"] [23 :var "entries"] [24 :call "eve.flat.chunk/off-at" [25 :var "b"] [26 :op "+" ["box" "box"] [27 :var "symtab"] [28 :op "*" ["box" "box"] [29 :var "w"] [30 :var "c"]]] [31 :any "no-axiom vs.core/rt-field"]]] [32 :let "end" [33 :op "+" ["raw" "raw"] [34 :var "entries"] [35 :call "eve.flat.chunk/off-at" [36 :var "b"] [37 :op "+" ["box" "box"] [38 :var "symtab"] [39 :op "*" ["box" "box"] [40 :var "w"] [41 :op "inc" ["box"] [42 :var "c"]]]] [43 :any "no-axiom vs.core/rt-field"]]] [44 :call "eve.flat.chunk/bytes-range" [45 :any "no-axiom vs.core/rt-field2"] [46 :var "start"] [47 :var "end"]]]]]]]]]]
 cost none :any 2
 caps
+effect 2 io,any
+own 2 s,b -> shared
 layout value collection
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

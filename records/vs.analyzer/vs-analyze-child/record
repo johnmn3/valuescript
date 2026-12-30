@@ -5,9 +5,11 @@ span sha256:e52b818bf73d3b178e965072fbc8f98ca2f5badcedf1a9fd3b48982707ce7b58 98
 module fn fn.wasm sha256:cef96c170081cc74f69466f3c102bc7275f80b76ed4a82475b6acad024a42536 396 kind=1
 leaf fn 0 "vs.analyzer/vs-child-opts"
 leaf fn 1 "vs.analyzer/vs-analyze"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1] :long] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/vs-analyze-child vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 cons alloc
+effect 5 alloc,read-cell,write-cell,io,any
+own 5 s,s,s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

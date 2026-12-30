@@ -4,8 +4,10 @@ source src/vs/macros.vs
 span sha256:77f05423675f5b76ee269ddb00f62dc569a50d46f803d8b1671cd42f0d63ff68 57
 module fn fn.wasm sha256:e610aeb61f4a3e05aef39d59c9ee0703eab411083b61b8b01c338c7169f72f0a 503 kind=1
 leaf fn 0 "vs.macros/-f1-beta"
-type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 caps
 cons alloc
+effect 2 alloc
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

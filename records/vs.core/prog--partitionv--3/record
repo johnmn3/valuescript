@@ -5,8 +5,10 @@ span sha256:2ced6706f794ab93cc5ed488007b889e121c50ec245d97ac2721c9171fd06de9 83
 module fn fn.wasm sha256:cdbd86b8d3caf39cc5627702f9ee40104f7fb19fb06f3494de572e815d3a7c6f 384 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-partitionv"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t3 t4] [:Join t0 :double t6] [:Join t0 t6 t5] [:Join t5 t0 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/frame-create"]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,any
+own 3 s,s,s -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

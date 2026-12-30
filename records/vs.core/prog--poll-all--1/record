@@ -36,5 +36,7 @@ caps-path wasi:clocks/wall-clock vs.core/prog--poll-all--1 vs.core/prog-h-future
 caps-path wasi:io/poll vs.core/prog--poll-all--1 vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-sleep! Thread/sleep
 caps-path wasi:io/streams vs.core/prog--poll-all--1 vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

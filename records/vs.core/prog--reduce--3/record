@@ -3,7 +3,6 @@ name vs.core/prog--reduce--3
 source src/vs/core.vs
 span sha256:24bbe998ac130b6cfc0a22e9e2dba71049f49256be8eaf7ee8ea0cfd50ad575c 3705
 module fn fn.wasm sha256:70fcde0bf6bc3ae45f77cb828ed41ecbab8d29d97e558516a5f7b0bb1f993a48 10449 kind=1
-module meta meta.wasm sha256:253e50a431fea3615896920d2504c0148c0dd553f544f51d9fb6184d4b824381 687 kind=0
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "vs.core/prog-h-jview"
 leaf fn 2 "vs.core/rt-lazy?"
@@ -40,26 +39,12 @@ leaf fn 32 "vs.core/rt-lix"
 leaf fn 33 "vs.core/rt-hof-len"
 leaf fn 34 "vs.core/rt-lng-bits"
 leaf fn 35 "vs.core/rt-hof-at"
-leaf meta 0 "vs.core/prog--reduce--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--reduce--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01init"
-leaf meta 11 "\x01c"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-lzk
-type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any :recursive-type] [:any :call-any]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any :recursive-type] [:any [:no-summary "vs.core/vector-nth2"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,any latent=0
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

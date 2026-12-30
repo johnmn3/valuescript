@@ -4,8 +4,10 @@ source src/vs/core.vs
 span sha256:af3bdefd16647ebc5fb676eba39249e7ff42ace1a905dbc17a43f1018394cc02 43
 module fn fn.wasm sha256:8c1e542d932d847b2faa2398d5678db68e5c4e4359de5d09e485fdb7dcc038f5 356 kind=1
 leaf fn 0 "vs.core/prog-h-ea-wake-all!"
-type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
+type 1 [:fn [[] :nil]]
 caps
 cons alloc
+effect 0 alloc,read-cell,write-cell,any
+own 0 - -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

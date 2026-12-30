@@ -2,12 +2,15 @@ vs-record 1
 name vs.core/prog-h-seq-count
 source src/vs/core.vs
 span sha256:fdf2e95f4705ccca806989061e797436236f129a6a2fba9299c1537a693f7539 102
-module fn fn.wasm sha256:1612476fc36780cd68c927231cfcf6820d0ad5dbea68a5bcf929a48ee8612ba1 818 kind=1
+module fn fn.wasm sha256:8b544f2039cdf24b817787432bd21ed0c3a13251ff284eb5e42ad21abee31dd3 843 kind=1
 leaf fn 0 "vs.core/rt-seqkind"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/rt-seqn"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqn"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 -
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

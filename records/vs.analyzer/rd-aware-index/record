@@ -15,9 +15,11 @@ leaf fn 8 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 9 "vs.analyzer/f1-meta-rebind?"
 leaf fn 10 "vs.analyzer/rd-count"
 inline vs.analyzer/rd-def-head?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] :long]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :long]]]
 typed 0 any,any,any>long fn$t0
 caps
 cons alloc
+effect 3 alloc,read-cell,io,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/rd-forms
+own 3 s,s,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

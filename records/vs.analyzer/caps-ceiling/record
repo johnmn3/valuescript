@@ -39,8 +39,10 @@ leaf fn 32 "\x02:under"
 leaf fn 33 "\x02:src"
 leaf fn 34 " declares "
 leaf fn 35 ", which is no ceiling (a set or a map of capabilities)"
-type 1 [:all [t0] [] [:fn [[[:or :nil t0] :string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
+effect 2 alloc,throw,io,any
+own 2 s,s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -42,5 +42,7 @@ leaf fn 35 "vs.analyzer/vs-synth-variant-canon-fn"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Join :long t7 t8] [:Join :nil t7 t9] [:Join t7 :nil t10] [:Join t7 t10 t11] [:Join t7 t11 t12] [:Join t7 t12 t13] [:Join t7 t13 t14] [:Join t7 t14 t15] [:Join t7 t15 t16] [:Join t7 t16 t17] [:Join t7 t17 t18] [:Join t7 t18 t19] [:Join t7 t19 t20] [:Join t7 t20 t21] [:Join t7 t21 t22] [:Join t7 t22 t23] [:Join t7 t23 t24] [:Join t7 t24 t6] [:Join t7 t9 t25] [:Seqable t0 [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t7]]]] [:fn [[t0 t1 t2 t3 t4 t5] t6]]]
 caps
 cons alloc
+effect 6 alloc,any
+own 6 s,b,s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

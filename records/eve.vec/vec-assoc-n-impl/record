@@ -40,11 +40,13 @@ leaf fn 33 "mmap/u8!"
 leaf fn 34 "vs.core/num-dec"
 leaf fn 35 "vs.core/num-ge"
 leaf fn 36 "vs.core/num-sub"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:or :nil t0] :long t2] [:Arith :add t2 :long t3]] [:fn [[[:or :nil t0] :long :long :long :long t1 :long [:or :nil :ratio]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add [:or :nil t0] :long t6] [:Arith :add t6 :long t7] [:Arith :mul t8 :long t9] [:Arith :sub t4 :long t8] [:Join t1 :long :long] [:Join t2 :long :long] [:Join t4 :long :long]] [:fn [[[:or :nil t0] :long t1 t2 :long t3 t4 t5] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.vec/vec-assoc-n-impl" ["sio" "cnt" "shift" "root" "tail" "tail-len" "n" "v"] [1 :let "val-bytes" [2 :call "eve.vec/serialize-element-bytes" [3 :var "sio"] [4 :var "v"]] [5 :let "val-off" [6 :call "eve.vec/make-value-block!" [7 :var "sio"] [8 :var "val-bytes"]] [9 :let "toff" [10 :call "eve.vec/tail-offset-calc" [11 :var "cnt"]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :let "new-tail" [15 :call "eve.vec/clone-node!" [16 :var "sio"] [17 :var "tail"]] [18 :let "_" [19 :call "eve.vec/node-set!" [20 :var "sio"] [21 :var "new-tail"] [22 :op "-" ["box" "box"] [23 :var "n"] [24 :var "toff"]] [25 :var "val-off"]] [26 :call "eve.vec/make-vec-impl" [27 :var "sio"] [28 :var "cnt"] [29 :var "shift"] [30 :var "root"] [31 :var "new-tail"] [32 :var "tail-len"]]]] [33 :let "new-root" [34 :call "eve.vec/do-assoc" [35 :var "sio"] [36 :var "shift"] [37 :var "root"] [38 :var "n"] [39 :var "val-off"]] [40 :call "eve.vec/make-vec-impl" [41 :var "sio"] [42 :var "cnt"] [43 :var "shift"] [44 :var "new-root"] [45 :var "tail"] [46 :var "tail-len"]]]]]]]]
 cost none :callee 2
 caps
 cons alloc raw-memory
+effect 8 alloc,read-cell,write-cell,throw,io,any r:g:eve.deftype-proto.serialize/bin-impl r:g:eve.deftype-proto.serialize/coll-writers r:g:eve.deftype-proto.serialize/flat-embed-fn r:g:eve.deftype-proto.serialize/header-tag-reader r:g:eve.deftype-proto.serialize/presentation-backing r:g:eve.deftype-proto.serialize/refs r:g:eve.deftype-proto.serialize/shared-domain-fn r:g:eve.deftype-proto.serialize/sio-root-fn r:g:eve.deftype-proto.serialize/stored-piece-fn r:g:eve.slab-io/domains w:g:eve.deftype-proto.serialize/refs
+own 8 s,s,s,s,s,s,s,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

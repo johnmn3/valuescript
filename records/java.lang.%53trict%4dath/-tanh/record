@@ -23,10 +23,12 @@ leaf fn 16 "java.lang.StrictMath/-nz"
 leaf fn 17 "lookup-value"
 leaf fn 18 "vs.core/num-le"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add :double t0 t1] [:Arith :add t2 :double t3] [:Arith :add t4 :double t5] [:Arith :mul :double t2 t4] [:Arith :mul :double t6 t2] [:Arith :mul t0 t1 t7] [:Arith :sub :long t0 t8] [:Arith :sub t2 :double t9] [:Join [:tuple :long t3 :double] [:tuple :long t9 :double] t11] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] [:tuple :long t2 :double] t13] [:Join t0 :double t14] [:Join t0 t7 t15] [:Join t11 [:tuple :long t9 :double] t12] [:Join t2 :double t10] [:Join t8 t0 t6]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.StrictMath/-tanh" ["x"] [1 :let "jx" [2 :call "java.lang.StrictMath/-hi" [3 :var "x"]] [4 :let "ix" [5 :op "bit-and" ["raw" "raw"] [6 :var "jx"] [7 :const 2147483647]] [8 :if [9 :any "no-axiom vs.core/num-ge"] [10 :if [11 :any "no-axiom NaN?"] [12 :var "x"] [13 :if [14 :any "no-axiom vs.core/num-ge"] [15 :const :other] [16 :const :other]]] [17 :if [18 :op "<" ["raw" "raw"] [19 :var "ix"] [20 :const 1015021568]] [21 :if [22 :any "no-axiom =="] [23 :var "x"] [24 :op "*" ["raw" "raw"] [25 :var "x"] [26 :op "+" ["raw" "raw"] [27 :const :other] [28 :var "x"]]]] [29 :let "z" [30 :if [31 :any "no-axiom vs.core/num-ge"] [32 :const :other] [33 :if [34 :any "no-axiom vs.core/num-ge"] [35 :let "t" [36 :call "java.lang.StrictMath/-expm1" [37 :op "*" ["box" "box"] [38 :const :other] [39 :call "java.lang.StrictMath/-fabs" [40 :var "x"]]]] [41 :op "-" ["raw" "raw"] [42 :const :other] [43 :any "no-axiom vs.core/num-div"]]] [44 :let "t'1" [45 :call "java.lang.StrictMath/-expm1" [46 :op "*" ["box" "box"] [47 :const :other] [48 :call "java.lang.StrictMath/-fabs" [49 :var "x"]]]] [50 :any "no-axiom vs.core/num-div"]]]] [51 :if [52 :any "no-axiom vs.core/num-ge"] [53 :var "z"] [54 :call "java.lang.StrictMath/-neg" [55 :var "z"]]]]]]]]]
 cost none :callee 2
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

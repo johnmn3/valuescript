@@ -19,8 +19,10 @@ leaf fn 12 "conj"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
-type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:or :nil t1]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t2] t3 t4] [:Counted [:or :nil t1]] [:Join :long t5 t3] [:Seqable [:or :nil t1] t5]] [:fn [[t0 [:or :nil t1]] [:or :nil t2]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,any
+own 2 s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

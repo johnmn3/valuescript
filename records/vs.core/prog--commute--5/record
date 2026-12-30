@@ -5,11 +5,13 @@ span sha256:4ce9849d4e445710e3587e4c54281e265a9111660486be2a754afd077817a35e 62
 module fn fn.wasm sha256:7d597c13a21da440f28462da347a723847e828d1d459e0670191db576fd12a58 387 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-alter"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]] t1 t2 t3] [:any [:no-summary "vs.core/rt-nil"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]] t1 t2 t3] [:any [:no-summary "vs.core/rt-call3"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--commute--5 vs.core/prog-h-alter vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog--commute--5 vs.core/prog-h-alter vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog--commute--5 vs.core/prog-h-alter vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 5 alloc,read-cell,write-cell,throw,any latent=1
+own 5 s,s,s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

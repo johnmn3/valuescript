@@ -5,9 +5,11 @@ span sha256:6841199886d8f694739f100a2e64777b5db50661be3ce1f206068dc96cabe5bf 74
 module fn fn.wasm sha256:9377f6166c17b54f2e8486543991e4d53a68bff9999f144a748014ac612b8a1e 402 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/task-set!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t5 t6] [:Join t1 :long t7] [:Join t5 :long t8] [:Join t7 :long t5]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-vconj"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add :long t5 t6] [:Join t1 :long t7] [:Join t5 :long t8] [:Join t7 :long t5] [:Join t8 :nil t9]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-vconj"]]]]]
 caps wasi:clocks/wall-clock
 caps-path wasi:clocks/wall-clock vs.core/prog--js--setTimeout--5 vs.core/task-set! vs.core/task-now System/currentTimeMillis
 cons alloc
+effect 5 alloc,read-cell,throw,any
+own 5 s,s,s,s,s -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

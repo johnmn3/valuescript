@@ -1,4 +1,5 @@
 clojure.core/conj!
+clojure.core/counted?
 clojure.core/first
 clojure.core/next
 clojure.core/nth
@@ -30,6 +31,9 @@ vs.core/prog--nth--2
 vs.core/prog-h-fold-counted?
 vs.core/prog-h-fold-site
 vs.core/prog-h-worker?
+vs.core/rt-acc-sized
+vs.core/rt-accnew
+vs.core/rt-accpush
 vs.core/rt-conj-door
 vs.core/rt-indexed?
 vs.core/rt-nth-door

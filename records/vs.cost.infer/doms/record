@@ -56,8 +56,10 @@ leaf clo-d27050f56edca35b 0 "name"
 leaf clo-d27050f56edca35b 1 "vs.core/num-equals"
 inline vs.cost.infer/bad-claim
 inline vs.cost.infer/claim-unq
-type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :vs.cost/dom] t2] [:Seqable t1 t4] [:Seqable t2 t3]] [:fn [[t0 t1 :string] [:tuple]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :vs.cost/dom] [:or :nil t2]] [:Seqable [:or :nil t2] t5] [:Seqable t1 t6] [:Seqable t2 t3] [:Seqable t3 t4]] [:fn [[t0 t1 :string] [:tuple]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,throw,any r:g:vs.cost.infer/record-types
+own 3 s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

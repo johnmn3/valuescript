@@ -3,7 +3,7 @@ name vaeve.deftype-proto.macros/deftype
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
 order 1
-module fn fn.wasm sha256:9ec70462e70f7022ffb36686f59af234b9d9a1f5510dbe49124179bab013d590 17904 kind=1 arity=69
+module fn fn.wasm sha256:73182a724e187781e9cf0c432cb01301b99df317f46e63070630d1a2d02be03e 17878 kind=1 arity=69
 leaf fn 0 "eve.deftype-proto.macros.registry/parse-field"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "mapv"
@@ -82,7 +82,7 @@ leaf fn 74 "\x02:inst-fields"
 leaf fn 75 "\x02:live-fields"
 leaf fn 76 "\x02:slab-fields"
 leaf fn 77 "\x02:field-map"
-leaf fn 78 "clo-8799d36fbda318c9"
+leaf fn 78 "clo-3b3ad01e4d6318d3"
 leaf fn 79 "map"
 leaf fn 80 "into"
 leaf fn 81 "\x02:parsed-protos"
@@ -93,15 +93,15 @@ leaf fn 85 "\x02:flat-name"
 leaf fn 86 "\x02:sister-name"
 leaf fn 87 "\x01eve.types\x00flat-type"
 leaf fn 88 "identity"
-leaf fn 89 "clo-eb6a4c4f990c611c"
+leaf fn 89 "clo-a8cc5b3e9a2e1da4"
 leaf fn 90 "vs.core/prog-h-worker?"
 leaf fn 91 "vs.core/prog--available-processors--0"
 leaf fn 92 "vs.core/num-lt"
 leaf fn 93 "vs.core/prog-h-fold-counted?"
 leaf fn 94 "vs.core/rt-count-raw"
 leaf fn 95 "vs.core/char-count"
-leaf fn 96 "clo-64486baf12f7c63d"
-leaf fn 97 "clo-a1936314e66cd989"
+leaf fn 96 "clo-8a5bed6bf0b1c062"
+leaf fn 97 "clo-223f3eb74b883f42"
 leaf fn 98 "vs.core/num-mul"
 leaf fn 99 "vs.core/num-sub"
 leaf fn 100 "vs.core/num-add"
@@ -155,7 +155,7 @@ leaf fn 147 "repeat"
 leaf fn 148 "\x01vals__"
 leaf fn 149 "\x01eve.flat.sister\x00field-values"
 leaf fn 150 "\x01eve.flat.sister\x00descriptor"
-leaf fn 151 "clo-9ebea5fb25d1d210"
+leaf fn 151 "clo-34c63572d8a37191"
 leaf fn 152 "\x01eve.deftype-proto.serialize\x00register-deftype-constructor!"
 leaf fn 153 "\x01do"
 leaf fn 154 "\x01declare"
@@ -182,9 +182,9 @@ leaf fn 174 "\x01eve.flat.sister\x00freeze-instance"
 leaf fn 175 "\x01-thaw"
 leaf fn 176 "\x01eve.flat.sister\x00thaw-instance"
 leaf fn 177 "vs.core/rt-drop-own"
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.macros/deftype" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

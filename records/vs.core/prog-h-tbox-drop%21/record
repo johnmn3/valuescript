@@ -21,8 +21,10 @@ leaf fn 14 "vs.core/-c2-nth2"
 leaf fn 15 "vs.core/rt-var-set!"
 inline vs.core/prog-h-bind-depth
 inline vs.core/prog-h-tbox-keys-key
-type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-set!"]]]]
 caps
 cons alloc
+effect 0 alloc,read-cell,any
+own 0 - -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

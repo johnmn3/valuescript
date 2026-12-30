@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/-meta-after-limits
 source src/vs/jit/wasm_builder.vs
 span sha256:2313eb099556cc1200f8fb502776e696c9abcf69b03394604a9844ed932d9787 178
-module fn fn.wasm sha256:c6df0fe93d44d8e0a1569c05522a5fcf31fbb7519970b7d5c19c31080b7a1eb5 3882 kind=1
+module fn fn.wasm sha256:20cf5b9e51dcbb9e6375910b7b83a5e4c66ac1d968658fea1518bcc63405e6fc 3883 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit.wasm-builder/-meta-uleb-at"
 leaf fn 2 "vs.core/num-bnot"
@@ -10,9 +10,11 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.core/rt-drop-own"
 leaf fn 5 "vs.core/num-add"
 inline vs.jit.wasm-builder/-wasm-buffer-slab-byte-at
-type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-instance :Seqable "[:tuple :long :long]"]]]]]
-typed 0 any,long>any fn$t0
+type 1 [:all [t0] [] [:fn [[t0 :long] :long]]]
+typed 0 any,long>long fn$t0
 caps
 cons alloc
+effect 2 alloc,read-cell
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

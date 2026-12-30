@@ -11,5 +11,7 @@ caps-path wasi:cli/stdin vs.core/prog--read--4 vs.core/prog-h-read2 vs.core/prog
 caps-path wasi:filesystem/types vs.core/prog--read--4 vs.core/prog-h-read2 vs.core/prog-h-stdin-more wasi/fd-read
 caps-path wasi:io/streams vs.core/prog--read--4 vs.core/prog-h-read2 vs.core/prog-h-stdin-more wasi/fd-read
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,any
+own 4 s,b,c,b -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

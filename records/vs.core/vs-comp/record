@@ -3,13 +3,15 @@ name vs.core/vs-comp
 source src/vs/core.vs
 span sha256:a72dd68806cf357d97dad19be3f50d1e3cfd0b04d0e5bd2ca4e09737e0facb7a 885
 module fn fn.wasm sha256:518406200dd96e161f5aa1dcce4fb0633524ae7de69bab8cf6c2b44329051bcd 386 kind=1
-module clo-a782eed16b84d0f7 clo-a782eed16b84d0f7.wasm sha256:922ca1b0f2f83de72d0ba89b095b48d385aef6489fce3480e93e75744a142913 435 kind=1 cid=clo-a782eed16b84d0f7 capc=1 argc=1
+module clo-a782eed16b84d0f7 clo-a782eed16b84d0f7.wasm sha256:4575e54548ff4ec79d6c2b86018149a891381245cfa78debdb560d28ec14c27c 414 kind=1 cid=clo-a782eed16b84d0f7 capc=1 argc=1
 leaf fn 0 "clo-a782eed16b84d0f7"
 leaf clo-a782eed16b84d0f7 0 "alength"
 leaf clo-a782eed16b84d0f7 1 "vs.core/num-sub"
 leaf clo-a782eed16b84d0f7 2 "vs.core/comp-step"
-type 1 [:all [t0 t1] [] [:fn [[& t0] [:fn [[t1] t1]]]]]
+type 1 [:all [t0 t1] [] [:fn [[& t0] [:fn [[t1] [:any :call-any]]]]]]
 caps
 cons alloc
+effect 0+ alloc,any
+own 0+ - -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -12,8 +12,10 @@ leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
 inline vs.jit.runtime-abi/typed-call-fit
 inline vs.jit.runtime-abi/typed-ft-size
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t2] [:Counted t3] [:Seqable t2 t4] [:Seqable t4 t3]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t2] [:Counted t3] [:Seqable t2 t4] [:Seqable t4 t3]] [:fn [[t0 [:or :nil t1] t2] [:vec [:any [:no-summary "vs.jit-wasm/w5-typed-call-sigs"]]]]]]
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,b,b -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

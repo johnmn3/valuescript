@@ -71,10 +71,10 @@ leaf fn 64 "mapv"
 leaf fn 65 "map?"
 leaf fn 66 "clo-dd947bcb87d245dd"
 leaf fn 67 "into"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 :string t1] [:Get t1 [:key :cached?] t2] [:Get t1 [:key :mutability] t3] [:Get t1 [:key :name] t4] [:Get t1 [:key :offset] :string] [:Get t5 [:key :type-class] t6] [:Get t5 [:key :type-hint] t7] [:Join [:map :keyword t8] t1 t5] [:Seqable t1 [:tuple :keyword t8]]] [:fn [[:nil t0] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t1 :string t2] [:Get t2 [:key :cached?] t3] [:Get t2 [:key :mutability] t4] [:Get t2 [:key :name] t5] [:Get t2 [:key :offset] :string] [:Get t6 [:key :type-class] t7] [:Get t6 [:key :type-hint] t8] [:Join [:map :keyword t9] t2 t6] [:Seqable t2 [:tuple :keyword t9]]] [:fn [[t0 t1] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.vocab/rewrite-set!-forms" ["form" "field-map"] [1 :if [2 :let "and__0" [3 :any "no-axiom seq?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "= of other than numbers and chars"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom symbol?"] [12 :if [13 :var "and__2"] [14 :any "no-axiom contains?"] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "field-spec" [19 :any "dom get"] [20 :let "val-expr" [21 :call "eve.deftype-proto.vocab/rewrite-set!-forms" [22 :any "dom nth"] [23 :var "field-map"]] [24 :let "_" [25 :if [26 :op "identical?" ["any" "any"] [27 :const ":immutable"] [28 :any "dom get"]] [29 :any "op throw"] [30 :const nil]] [31 :if [32 :any "dom get"] [33 :var "form"] [34 :any "no-axiom list"]]]]] [35 :if [36 :any "no-axiom seq?"] [37 :any "no-axiom with-meta"] [38 :if [39 :any "no-axiom vector?"] [40 :any "no-axiom with-meta"] [41 :if [42 :any "no-axiom map?"] [43 :any "no-axiom with-meta"] [44 :var "form"]]]]]]
 cost none :any 3
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

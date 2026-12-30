@@ -14,8 +14,10 @@ leaf fn 7 "vs.core/char-count"
 leaf fn 8 "nth"
 leaf fn 9 "conj"
 leaf fn 10 "vs.core/rt-drop-own"
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "reader-symbol-name"]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer-scope/ns-qual-name"]]]]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

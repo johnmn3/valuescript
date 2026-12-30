@@ -33,10 +33,10 @@ leaf fn 26 "vs.core/num-lt"
 leaf fn 27 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf fn 28 "eve.codec/eve-bytes->value"
 leaf fn 29 "conj!"
-type 1 [:fn [[:nil :long] [:any :apply-unknown]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2] [:Join :nil [:or :nil [:fn [[:long t3 t4] t5]]] t6] [:Join [:fn [[t4] t5]] :nil t7] [:Join t0 :nil t3] [:Join t6 :nil [:or :nil [:fn [[:long t3 t4] t5]]]]] [:fn [[t0 :long] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.list/list->host-value" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.list/read-list-header" [3 :var "sio"] [4 :var "header-off"]] [5 :let "cnt" [6 :any "no-axiom clojure.core/nth"] [7 :let "head-off" [8 :any "no-axiom clojure.core/nth"] [9 :let "list__h8" [10 :const :other] [11 :loop [["off" [12 :var "head-off"]] ["i" [13 :const 0]] ["acc" [14 :op "vector" []]]] [15 :if [16 :let "or__0" [17 :any "no-axiom vs.core/num-ge"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom =="]]] [22 :any "no-axiom apply"] [23 :recur [24 :call "eve.list/read-node-next" [25 :var "sio"] [26 :var "off"]] [27 :op "inc" ["raw"] [28 :var "i"]] [29 :op "conj" ["any" "any"] [30 :var "acc"] [31 :call "eve.list/read-node-value" [32 :var "sio"] [33 :var "off"]]]]]]]]]]]
 cost none :callee 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

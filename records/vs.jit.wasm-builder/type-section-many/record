@@ -18,5 +18,7 @@ inline vs.jit.wasm-builder/wasm-buffer-uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Conj t2 [:tuple [:tuple] [:tuple :long]] t5] [:Conj t2 t3 t4] [:Counted t1] [:Counted t6] [:Counted t7] [:Counted t8] [:Join [:tuple] t4 t2] [:Join t1 t5 t9] [:Join t1 t9 t6] [:Seqable t1 t3] [:Seqable t10 t8] [:Seqable t3 t7] [:Seqable t6 t10] [:Seqable t7 t11]] [:fn [[t0 t1] :keyword]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,io,any
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-kind-ok
 source src/vs/jit_wasm.vs
 span sha256:be2f7cf55d571968c7228b20022076237899e536a553fbd89fbdb40247815786 1052
-module fn fn.wasm sha256:4abe60c93b2c03c6ddc11dc8ec8aa1b3ce92e3b9b1fff67d602f91f102833dd7 3099 kind=1
+module fn fn.wasm sha256:15cb2b66f0df103da35cef4d9272868b7f6553654d7ecca708765c96252fcc28 2840 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"
 leaf fn 2 "vs.jit.wasm-builder/i32-const"
@@ -21,8 +21,9 @@ inline vs.jit-wasm/w5-emit-raw-kind2
 inline vs.jit-wasm/w5-emit-raw-kind=
 inline vs.jit-wasm/w5-emit-trunc-sat
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long :long] :keyword]]]
-typed 0 any,any,long,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.jit.wasm-builder/i32-or"]]]]]
 caps
+effect 4 any
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

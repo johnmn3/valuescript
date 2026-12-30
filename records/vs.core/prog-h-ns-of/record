@@ -5,7 +5,9 @@ span sha256:8fb48d7877c9322f79e5c9565fd6d9c6136f55bc4701541bff63cd46b421d5e3 64
 module fn fn.wasm sha256:0968ea6787d254a6e76c9bd8aec563b57bf431ef5cd191221ece2f4300f80cf8 382 kind=1
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-name"]]]]]
+type 1 [:all [t0 t1 t2] [[:Join :string t1 t2] [:Join t0 :string t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-name"]]]]]
 caps
+effect 1 any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

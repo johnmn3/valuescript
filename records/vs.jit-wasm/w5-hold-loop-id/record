@@ -6,8 +6,10 @@ module fn fn.wasm sha256:eaa675d806a20ec93e66ea9dae723d95e8896285d76eb4d7e8a2ba3
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "vs.core/num-equals"
-type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :long]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Join :long t1 t2] [:Join t2 :long t3] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
 caps
+effect 1 read-cell,any
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

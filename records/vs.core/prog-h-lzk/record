@@ -2,9 +2,12 @@ vs-record 1
 name vs.core/prog-h-lzk
 source src/vs/core.vs
 span sha256:114699f74f33c5426dac90fc6c9ba77d5b779bc419256d3a9daf8f174a6b27b1 71
-module fn fn.wasm sha256:d56d0ea06a39ba6c6b3c140176085fb01d2a3c42c25caaaef2a27b6c92a740cb 610 kind=1
+module fn fn.wasm sha256:4ce1b8c17b3c017b6a5278c05f1c23881bb8510df6c810b4fa190e2376e0b121 635 kind=1
 leaf fn 0 "vs.core/num-gt"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-int"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 read-cell r:p0
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

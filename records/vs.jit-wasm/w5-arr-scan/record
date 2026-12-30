@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-arr-scan
 source src/vs/jit_wasm.vs
 span sha256:90211cde8d683ed20d7cac9d11ee61fd600f15abf622593a4c57bdfffdc73cb5 903
-module fn fn.wasm sha256:3a45fb66a3bd095f7867741973ec14def82198d96b7660e57df8baf6fe736673 7982 kind=1
+module fn fn.wasm sha256:635f0c8d05af1e4463a4bb5581f18a81db12e2ea32c94c101e1c306b587601ab 7951 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/w5-arr-scan-mark"
 leaf fn 2 "vs.jit-wasm/w7i-node-ref-count"
@@ -14,9 +14,11 @@ leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 9 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 10 "vs.jit-wasm/ir-count"
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1 :long] :long]]]
-typed 0 any,any,long>long fn$t0
+type 1 [:all [t0 t1 t2 t3] [[:Join t2 :long t3] [:Join t3 :long :long]] [:fn [[t0 t1 t2] :long]]]
+typed 0 any,any,any>long fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-arr-scan vs.jit-wasm/w5-arr-scan-mark vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+effect 3 read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
+own 3 s,b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

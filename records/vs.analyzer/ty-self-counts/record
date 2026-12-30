@@ -23,8 +23,10 @@ leaf fn 15 "vs.analyzer/ty-children"
 leaf fn 16 "reduce"
 leaf clo-fc4f77981957cbbf 0 "vs.analyzer/ty-self-counts"
 inline vs.analyzer/ty-node
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]] [:or :nil t0] t1 :none] :none]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t5 :long t6] [:Join t1 [:or :nil t8] [:or :nil t8]] [:Join t3 t4 t5] [:Join t5 t4 t4] [:Join t6 t5 t7] [:Join t7 t5 t4]] [:fn [[t0 t1 t2 t3] t4]]]
 caps
 cons alloc
+effect 4 alloc,io,any
+own 4 s,b,b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

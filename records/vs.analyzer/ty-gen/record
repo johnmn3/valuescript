@@ -181,7 +181,9 @@ inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-node
 inline vs.analyzer/ty-slot!
 inline vs.analyzer/ty-vmap
-type 1 [:fn [[[:any [:arity "assoc" 5]] [:any [:interop "then"]]] :none]]
+type 1 [:fn [[[:any [:arity "assoc" 5]] [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]] [:any :ambiguous]]]
 caps
+effect 2 any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

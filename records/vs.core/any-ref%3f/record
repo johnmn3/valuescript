@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/any-ref?
 source src/vs/core.vs
 span sha256:432d995d3da32c4070408b3609412cd8659ef763478d23e019f95bb4c13de9eb 138
-module fn fn.wasm sha256:174ffd8ab949dd196a7d9153b3f8c13bd2acea159ce92474c42da3d640f744d3 2237 kind=1
+module fn fn.wasm sha256:910206185590ad1c5826cff7cdabf553028de0aab6274ef18a1d166baf54abe3 2179 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-ge"
@@ -11,8 +11,9 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "aget"
 leaf fn 6 "vs.core/any-ref?"
 leaf fn 7 "vs.core/num-add"
-type 1 [:all [t0] [] [:fn [[t0 :long] :boolean]]]
-typed 0 any,long>any fn$t0
+type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :boolean]]]
 caps
+effect 2 -
+own 2 b,b -> scalar
 layout value collection
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

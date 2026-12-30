@@ -4,7 +4,9 @@ source src/vs/core.vs
 span sha256:93cd812e6c03085164924a5497ab5525afeb482de9e10a95e827e9276463b590 50
 module fn fn.wasm sha256:35bc3c04ea81dec5d7b2bc8f1d7f2537b4095e9a4aa832333dd9981977f7c8df 349 kind=1
 leaf fn 0 "vs.core/rt-truthy?"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
+effect 1 -
+own 1 b -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

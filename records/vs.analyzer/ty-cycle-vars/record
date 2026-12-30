@@ -33,8 +33,10 @@ leaf fn 26 "some?"
 leaf fn 27 "assoc"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-zonk-in
-type 1 [:fn [[] [:vec :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57] [[:Conj t0 t26 t27] [:Conj t1 :none t2] [:Conj t10 t8 t11] [:Conj t12 t13 t14] [:Conj t15 t16 t17] [:Conj t18 t19 t20] [:Conj t21 [:tuple :none t8] t22] [:Conj t23 [:tuple t1 t24 t8] t25] [:Conj t3 :none t4] [:Conj t5 :none t6] [:Conj t7 t8 t9] [:Counted t12] [:Counted t16] [:Counted t1] [:Counted t26] [:Counted t28] [:Counted t29] [:Counted t7] [:Join :nil [:or :nil t1] [:or :nil t43]] [:Join :nil [:or :nil t8] [:or :nil t24]] [:Join :nil [:tuple :string :none t43 t8] t44] [:Join :nil [:tuple :string t3] t45] [:Join :nil t2 t31] [:Join :nil t31 t32] [:Join :nil t33 t34] [:Join :nil t35 t36] [:Join :nil t37 t38] [:Join :nil t39 t40] [:Join :nil t4 t33] [:Join :nil t41 [:or :nil t41]] [:Join :nil t42 [:or :nil t42]] [:Join :nil t6 t35] [:Join :nil t8 t30] [:Join [:or :nil t1] t50 t37] [:Join [:or :nil t5] t38 t53] [:Join [:tuple :string] t17 t15] [:Join [:tuple] t14 t12] [:Join [:tuple] t20 t18] [:Join [:tuple] t27 t56] [:Join [:tuple] t9 t7] [:Join [:vec :none] t1 t10] [:Join [:vec :none] t3 t21] [:Join [:vec :none] t5 t23] [:Join [:vec :string] t55 t39] [:Join [:vec t57] [:vec t16] [:tuple]] [:Join t15 t54 t51] [:Join t28 :nil t26] [:Join t30 :nil t46] [:Join t32 t11 [:or :nil t1]] [:Join t34 t22 [:or :nil t3]] [:Join t36 t25 [:or :nil t5]] [:Join t40 t51 t52] [:Join t41 [:or :string [:vec :string]] t54] [:Join t42 [:or :string [:vec :string]] t55] [:Join t44 t49 t50] [:Join t45 t53 t47] [:Join t46 t48 [:or :nil t8]] [:Join t47 :nil t48] [:Join t52 [:or :nil t1] t49] [:Join t56 t0 t0] [:Seqable t1 t13] [:Seqable t12 t16] [:Seqable t16 t19] [:Seqable t18 t57] [:Seqable t28 t28] [:Seqable t29 t28] [:Seqable t7 t29]] [:fn [[] t0]]]
 caps
 cons alloc
+effect 0 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-preds r:g:vs.analyzer/ty-quiet r:g:vs.analyzer/ty-settled r:g:vs.analyzer/ty-ss r:g:vs.analyzer/ty-sub w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-preds w:g:vs.analyzer/ty-quiet w:g:vs.analyzer/ty-seen w:g:vs.analyzer/ty-settled w:g:vs.analyzer/ty-ss
+own 0 - -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

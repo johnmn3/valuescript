@@ -5,7 +5,9 @@ span sha256:b4052b564cef63959320905ef9ffc4b87d94a4d4f51955c468faa2be9937d900 78
 module fn fn.wasm sha256:2db29b4f73d36cb5d3b490631faa6c22d7fe6f66ab4620f53060573b3eaa1e56 478 kind=1
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/line-view?"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
+effect 1 any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

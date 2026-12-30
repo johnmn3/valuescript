@@ -46,11 +46,13 @@ inline vs.core/prog-h-assert-fail
 inline vs.core/prog-h-hier-atom
 inline vs.core/prog-h-hier-class?
 inline vs.core/prog-h-named?
-type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+type 1 [:fn [[[:any :call-any] :nil] :nil]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--derive--2 vs.core/prog--swap!--4 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog--derive--2 vs.core/prog--swap!--4 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog--derive--2 vs.core/prog--swap!--4 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,any
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

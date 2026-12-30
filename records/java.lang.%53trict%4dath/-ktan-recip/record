@@ -18,10 +18,12 @@ leaf fn 11 "vs.core/num-sub"
 leaf fn 12 "vs.core/num-double"
 leaf fn 13 "vs.core/num-mul"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add :double t4 t5] [:Arith :add t5 t6 t7] [:Arith :add t8 t9 t3] [:Arith :div :double t0 t10] [:Arith :mul t10 t7 t9] [:Arith :mul t8 t11 t4] [:Arith :mul t8 t12 t6] [:Arith :sub t11 t1 t13] [:Arith :sub t2 t13 t12] [:Join t0 :double t11] [:Join t10 :double t8]] [:fn [[t0 t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.StrictMath/-ktan-recip" ["w" "x" "r"] [1 :let "z" [2 :call "java.lang.StrictMath/-zlo" [3 :var "w"]] [4 :let "v" [5 :op "-" ["raw" "raw"] [6 :var "r"] [7 :op "-" ["raw" "raw"] [8 :var "z"] [9 :var "x"]]] [10 :let "a" [11 :any "no-axiom vs.core/num-div"] [12 :let "t" [13 :call "java.lang.StrictMath/-zlo" [14 :var "a"]] [15 :let "s" [16 :op "+" ["raw" "raw"] [17 :const :other] [18 :op "*" ["raw" "raw"] [19 :var "t"] [20 :var "z"]]] [21 :op "+" ["raw" "raw"] [22 :var "t"] [23 :op "*" ["raw" "raw"] [24 :var "a"] [25 :op "+" ["raw" "raw"] [26 :var "s"] [27 :op "*" ["raw" "raw"] [28 :var "t"] [29 :var "v"]]]]]]]]]]]
 cost none :callee 2
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,b,b -> scalar
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -1,0 +1,24 @@
+vs-record 1
+name clo-ac337e5ab6c76ece
+source vendor/eve/src/eve/jlog.cljc
+span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
+module clo-ac337e5ab6c76ece clo-ac337e5ab6c76ece.wasm sha256:e32fca5c6d7156a5dc6dbd9dc7970cdf25654a95c1c8cc60bf64f54f8d1c74c4 2895 kind=1 cid=clo-ac337e5ab6c76ece capc=1 argc=0 arity=65
+leaf clo-ac337e5ab6c76ece 0 "vs.core/rt-kvmap-own"
+leaf clo-ac337e5ab6c76ece 1 "transient"
+leaf clo-ac337e5ab6c76ece 2 "vs.core/rt-indexed?"
+leaf clo-ac337e5ab6c76ece 3 "vs.core/rt-count-raw"
+leaf clo-ac337e5ab6c76ece 4 "vs.core/char-count"
+leaf clo-ac337e5ab6c76ece 5 "vs.core/rt-lng-bits"
+leaf clo-ac337e5ab6c76ece 6 "vs.core/rt-nth-door"
+leaf clo-ac337e5ab6c76ece 7 "vs.core/prog--nth--2"
+leaf clo-ac337e5ab6c76ece 8 "nth"
+leaf clo-ac337e5ab6c76ece 9 "vs.core/rt-vec-lit"
+leaf clo-ac337e5ab6c76ece 10 "vs.core/rt-conj-door"
+leaf clo-ac337e5ab6c76ece 11 "vs.core/prog--conj!--2"
+leaf clo-ac337e5ab6c76ece 12 "vs.core/rt-range-parts"
+leaf clo-ac337e5ab6c76ece 13 "vs.core/num-long"
+leaf clo-ac337e5ab6c76ece 14 "seq"
+leaf clo-ac337e5ab6c76ece 15 "first"
+leaf clo-ac337e5ab6c76ece 16 "next"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -4,7 +4,7 @@ source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:89db10fdeeeca1560f42d804d95671a2a8443da13726b2c6d65ba532811d708c 314
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks,c15,sigma axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat.chunk/i64->host" ["v"] [1 :var "v"]]
 cost lp c.1 0
 cost lp b.1 0
@@ -14,5 +14,7 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 caps
+effect 1 -
+own 1 c -> alias:0
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

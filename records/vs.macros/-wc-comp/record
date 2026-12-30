@@ -69,8 +69,10 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/-wc-kw
 inline vs.macros/-wc-long
-type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] [:any [:no-summary "vs.form-runtime/makeVector"]] t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2] [:or :nil t3]]]]
 caps
 cons alloc
+effect 3 alloc,io
+own 3 b,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

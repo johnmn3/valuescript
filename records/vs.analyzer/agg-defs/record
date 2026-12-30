@@ -3,12 +3,8 @@ name vs.analyzer/agg-defs
 source src/vs/analyzer.vs
 span sha256:d010a7d7d3ba00620465bd8677e4c0cc606331cb8db3270b3822070e3e5be3e2 25
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:3511fbceef4d5eb30e25eaa561c163fc3bab3a7e565b6f0acb4d4c120b407cd8 410 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/agg-defs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
 caps
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -37,5 +37,7 @@ inline vs.analyzer/ty-out-ix
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Assoc t3 [:or :long :nil] :string t4] [:Conj t2 t5 t6] [:Counted t0] [:Get t1 t7 t8] [:Join :nil t9 t7] [:Join [:tuple t4 t7] [:tuple t3 :nil] t5] [:Join [:tuple] t6 t2] [:Seqable t0 t3] [:Seqable t3 t9]] [:fn [[t0 t1] t2]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell r:g:vs.analyzer/ty-ctr w:g:vs.analyzer/ty-ctr
+own 2 b,b -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

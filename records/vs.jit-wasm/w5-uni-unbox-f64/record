@@ -22,7 +22,9 @@ leaf fn 15 "vs.jit.wasm-builder/i32-eq"
 leaf fn 16 "vs.jit-wasm/w5-unbox-f64-inline"
 leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w5-uni-unbox-i32
-type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/f64-convert-i32-s"]]]]]
 caps
+effect 1 io,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

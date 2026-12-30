@@ -30,10 +30,10 @@ leaf fn 23 "map"
 leaf fn 24 "eve.jlog/concat-bodies"
 leaf fn 25 "assoc"
 leaf fn 26 "persistent!"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil [:seq t2]] [:or :nil [:seq [:any [:no-summary "nthnext"]]]] t3] [:Seqable t0 t2]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil [:seq t1]] [:or :nil [:seq [:any [:no-summary "nthnext"]]]] t2] [:Seqable t0 t1]] [:fn [[t0] [:any [:interop "persistent!"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.jlog/logical" ["recs"] [1 :loop [["rs" [2 :any "no-axiom seq"]] ["acc" [3 :op "vector" []]]] [4 :let "if_let__0" [5 :any "no-axiom first"] [6 :if [7 :var "if_let__0"] [8 :let "rec" [9 :var "if_let__0"] [10 :let "cnt" [11 :op "bit-and" ["raw" "raw"] [12 :any "dom get"] [13 :const 65535]] [14 :if [15 :any "no-axiom vs.core/num-le"] [16 :recur [17 :any "no-axiom next"] [18 :if [19 :any "no-axiom vs.core/num-zero?"] [20 :op "conj" ["any" "any"] [21 :var "acc"] [22 :var "rec"]] [23 :var "acc"]]] [24 :let "run" [25 :any "no-axiom vec"] [26 :let "ok?" [27 :let "and__0" [28 :any "no-axiom =="] [29 :if [30 :var "and__0"] [31 :any "no-axiom every?"] [32 :var "and__0"]]] [33 :if [34 :var "ok?"] [35 :recur [36 :any "no-axiom nthnext"] [37 :let "t__tdf210103907_13" [38 :var "acc"] [39 :let "x__tdf210103907_13" [40 :any "no-axiom assoc"] [41 :op "conj" ["any" "any"] [42 :var "t__tdf210103907_13"] [43 :var "x__tdf210103907_13"]]]]] [44 :recur [45 :any "no-axiom next"] [46 :var "acc"]]]]]]]] [47 :var "acc"]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

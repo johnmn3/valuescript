@@ -9,10 +9,12 @@ leaf fn 2 "java.lang.StrictMath/-pow2"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "vs.core/num-sub"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t0 :double t2] [:Arith :mul t2 :double t3] [:Join t3 t2 t1]] [:fn [[t0 :none] t1]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
-cost cir [0 :defn "java.lang.StrictMath/-ldexp" ["x" "k"] [1 :if [2 :any "op > on a non-number"] [3 :op "*" ["raw" "raw"] [4 :op "*" ["raw" "raw"] [5 :var "x"] [6 :const :other]] [7 :call "java.lang.StrictMath/-pow2" [8 :any "op - on a non-number"]]] [9 :op "*" ["raw" "raw"] [10 :var "x"] [11 :call "java.lang.StrictMath/-pow2" [12 :var "k"]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t3 :long t4] [:Arith :add t5 :long t6] [:Arith :mul t0 :double t7] [:Arith :mul t7 :double t8] [:Arith :sub :long t3 t9] [:Arith :sub :long t5 t10] [:Arith :sub t1 :long t11] [:Join t1 t4 t3] [:Join t10 t5 :long] [:Join t11 t6 t5] [:Join t8 t7 t2] [:Join t9 t3 :long]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "java.lang.StrictMath/-ldexp" ["x" "k"] [1 :if [2 :op ">" ["raw" "raw"] [3 :var "k"] [4 :const 1023]] [5 :op "*" ["raw" "raw"] [6 :op "*" ["raw" "raw"] [7 :var "x"] [8 :const :other]] [9 :call "java.lang.StrictMath/-pow2" [10 :op "-" ["box" "box"] [11 :var "k"] [12 :const 1]]]] [13 :op "*" ["raw" "raw"] [14 :var "x"] [15 :call "java.lang.StrictMath/-pow2" [16 :var "k"]]]]]
+cost none :callee 9
 caps
+effect 2 -
+own 2 b,b -> scalar
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -33,7 +33,9 @@ inline vs.jit-wasm/w5-op-fd
 inline vs.jit-wasm/w5-rung-s
 inline vs.jit-wasm/w5-v128-local
 inline vs.jit-wasm/w6-mt-long
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :keyword]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/local-get"]]]]]
 caps
+effect 3 read-cell,io,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

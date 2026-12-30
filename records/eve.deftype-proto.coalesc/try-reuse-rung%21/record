@@ -35,10 +35,12 @@ leaf fn 28 "vs.core/rt-drop-own"
 leaf fn 29 "vs.core/num-mul"
 leaf fn 30 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mul t2 :long t6] [:Arith :mul t3 :long t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.coalesc/try-reuse-rung!" ["region" "dt-off" "max-desc" "i" "size" "field"] [1 :if [2 :let "and__0" [3 :any "no-axiom =="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom =="] [8 :if [9 :var "and__1"] [10 :call "eve.deftype-proto.coalesc/try-lock!" [11 :var "region"] [12 :var "dt-off"] [13 :var "max-desc"] [14 :var "i"]] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :let "ok?" [18 :let "and__0'1" [19 :any "no-axiom =="] [20 :if [21 :var "and__0'1"] [22 :let "and__1'1" [23 :any "no-axiom =="] [24 :if [25 :var "and__1'1"] [26 :any "no-axiom =="] [27 :var "and__1'1"]]] [28 :var "and__0'1"]]] [29 :let "data-off" [30 :if [31 :var "ok?"] [32 :call "eve.deftype-proto.coalesc/desc-load" [33 :var "region"] [34 :var "dt-off"] [35 :var "max-desc"] [36 :var "i"] [37 :const "#'eve.deftype-proto.coalesc/DESC_DATA_OFFSET"]] [38 :const nil]] [39 :let "_" [40 :if [41 :var "ok?"] [42 :let "_'1" [43 :call "eve.deftype-proto.coalesc/desc-store!" [44 :var "region"] [45 :var "dt-off"] [46 :var "max-desc"] [47 :var "i"] [48 :const "#'eve.deftype-proto.coalesc/DESC_DATA_LENGTH"] [49 :const 0]] [50 :let "_'2" [51 :call "eve.deftype-proto.coalesc/desc-store!" [52 :var "region"] [53 :var "dt-off"] [54 :var "max-desc"] [55 :var "i"] [56 :const "#'eve.deftype-proto.coalesc/DESC_RESERVED"] [57 :const -1]] [58 :let "_'3" [59 :call "eve.deftype-proto.coalesc/desc-store!" [60 :var "region"] [61 :var "dt-off"] [62 :var "max-desc"] [63 :var "i"] [64 :const "#'eve.deftype-proto.coalesc/DESC_RESERVED2"] [65 :const 0]] [66 :call "eve.deftype-proto.coalesc/desc-store!" [67 :var "region"] [68 :var "dt-off"] [69 :var "max-desc"] [70 :var "i"] [71 :const "#'eve.deftype-proto.coalesc/DESC_STATUS"] [72 :const "#'eve.deftype-proto.coalesc/STATUS_ALLOCATED"]]]]] [73 :const nil]] [74 :let "_'4" [75 :any "no-axiom vs.core/rt-drop-own"] [76 :var "data-off"]]]]] [77 :const nil]]]
 cost none :any 3
 caps
 cons raw-memory
+effect 6 any
+own 6 s,s,s,s,b,b -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

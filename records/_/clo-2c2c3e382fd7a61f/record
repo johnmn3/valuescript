@@ -1,0 +1,15 @@
+vs-record 1
+name clo-2c2c3e382fd7a61f
+source vendor/eve/src/eve/jlog.cljc
+span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
+module clo-2c2c3e382fd7a61f clo-2c2c3e382fd7a61f.wasm sha256:77602ad29c8cc40c098e366c06b28f1b30acc1b62478bdf8f90f5b84872dc386 1647 kind=1 cid=clo-2c2c3e382fd7a61f capc=0 argc=2 arity=66
+leaf clo-2c2c3e382fd7a61f 0 "vs.core/rt-count-raw"
+leaf clo-2c2c3e382fd7a61f 1 "vs.core/char-count"
+leaf clo-2c2c3e382fd7a61f 2 "vs.core/rt-lng-bits"
+leaf clo-2c2c3e382fd7a61f 3 "vs.core/rt-nth-door"
+leaf clo-2c2c3e382fd7a61f 4 "vs.core/prog--nth--2"
+leaf clo-2c2c3e382fd7a61f 5 "vs.core/rt-conj-door"
+leaf clo-2c2c3e382fd7a61f 6 "vs.core/prog--conj!--2"
+leaf clo-2c2c3e382fd7a61f 7 "reduced?"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

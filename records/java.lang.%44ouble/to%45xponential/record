@@ -89,9 +89,9 @@ leaf fn.1 39 "vs.core/prog--str--2"
 leaf fn.1 40 "e"
 leaf fn.1 41 "+"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :div t3 :double t4] [:Arith :div t5 :double t6] [:Arith :mul t3 :double t8] [:Arith :mul t5 :double t7] [:Arith :sub :long [:or :nil t0] t11] [:Arith :sub :long [:or :nil t1] t12] [:Arith :sub :long t9 t10] [:Join t10 t9 t13] [:Join t11 [:or :nil t0] t9] [:Join t12 [:or :nil t1] t14] [:Join t14 t4 t15] [:Join t14 t7 t16] [:Join t15 t4 t19] [:Join t16 t6 t17] [:Join t17 t7 t18] [:Join t18 t6 t5] [:Join t19 t8 t20] [:Join t20 t8 t3]] [:fn [[[:or :nil t0]] :string] [[[:or :nil t1] [:or :nil t2]] :string]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.Double/toExponential" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

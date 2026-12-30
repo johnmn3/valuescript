@@ -2,14 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guard-unbox-dbl
 source src/vs/jit_wasm.vs
 span sha256:acc1fc500c280e98675d2aeb03808d7047a8562fe15a7f61efa442f252643eed 160
-module fn fn.wasm sha256:6fbc448466fdcbd0347907ede32ccca303882fbb75ba74256eb55f3196a177b7 599 kind=1
+module fn fn.wasm sha256:e58d1ef119557f5a4471622dd68ada55f29c378af41caad3fc2154d37352e5f5 481 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 2 "vs.jit.wasm-builder/local-set"
-leaf fn 3 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
-typed 0 any,long,long>any fn$t0
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/local-set"]]]]]
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -36,8 +36,10 @@ leaf fn 29 "vs.core/rt-kvmap-own"
 leaf fn 30 "ex-info"
 leaf fn 31 "throw-error"
 inline vs.analyzer/caps-under?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Counted t1] [:Counted t2] [:Get t3 :keyword :string] [:Get t4 :keyword t5] [:Get t5 :string t6] [:Join :nil t6 [:or :nil t1]] [:Join [:tuple [:or :nil t4] [:or :nil t1]] :nil [:or :nil t7]] [:Seqable t0 [:or :nil t4]] [:Seqable t1 t2] [:Seqable t7 t3]] [:fn [[:string [:any [:no-summary "form-nth"]] t0] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t1] [:Counted t2] [:Counted t3] [:Get t4 :keyword :string] [:Get t5 :keyword t6] [:Get t6 :string t7] [:Join :nil t7 [:or :nil t2]] [:Join [:tuple [:or :nil t5] [:or :nil t2]] :nil [:or :nil t8]] [:Seqable t1 [:or :nil t5]] [:Seqable t2 t3] [:Seqable t8 t4]] [:fn [[:string t0 t1] :nil]]]
 caps
 cons alloc
+effect 3 alloc,throw
+own 3 s,b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

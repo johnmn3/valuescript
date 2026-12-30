@@ -5,8 +5,10 @@ span sha256:0c126e578117fdc1960328bcc44615ee3b02c866b676bbfade9f98dc2d39c7de 67
 module fn fn.wasm sha256:38e70219ad5e6180dba57d21fc42302fd34b3f8c89a84684f6c9bb676c43ab4f 393 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-pr-join"
-type 1 [:fn [[] [:any [:no-summary "vs.core/rt-str1"]]]]
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-call2"]]]]
 caps
 cons alloc
+effect 0 alloc,read-cell,write-cell,throw,any
+own 0 - -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

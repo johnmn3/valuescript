@@ -4,7 +4,9 @@ source src/vs/jit_wasm.vs
 span sha256:ae7794ae2cb444ffc5f5762364262b7d111f43d87192a3d75529f1432fe85be5 66
 module fn fn.wasm sha256:7f6e98cb4e8a76f4641001596dff2ea01b678e629ba7a405f4e24a7a6fcd84f8 447 kind=1
 leaf fn 0 "vs.analyzer/ty-double?"
-type 1 [:all [t0 t1 t2] [[:Join t0 :boolean t2]] [:fn [[[:or :nil t0] t1] t2]]]
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.analyzer/ty-double?"]]]]]
 caps
+effect 2 any
+own 2 c,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

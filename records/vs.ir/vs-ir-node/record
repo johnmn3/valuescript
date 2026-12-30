@@ -6,5 +6,7 @@ module fn fn.wasm sha256:54240c1772da8ae407f97bef8b83e89049e7657100fdd47768ef071
 leaf fn 0 "vs.ir/vs-record-ir-pos"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t1]]]
 caps
+effect 2 any
+own 2 s,s -> alias:1
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

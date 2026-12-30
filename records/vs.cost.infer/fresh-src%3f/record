@@ -25,8 +25,10 @@ leaf clo-a2f2756ffa93c010 0 "conj"
 leaf clo-a2f2756ffa93c010 1 "vs.cost.infer/fresh-src?"
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/scalar
-type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :axioms] t4] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2]] [:fn [[t0 t1 :none [:any [:no-instance :Seqable ":keyword"]]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj t4 :nil t5] [:Get t0 [:key :axioms] t8] [:Get t1 :nil :keyword] [:Get t6 [:key :answers] t7] [:Get t8 [:tuple :nil :nil] t6] [:Join t2 t5 t4] [:Seqable t4 t9]] [:fn [[t0 t1 t2 t3] [:or :boolean :nil]]]]
 caps
 cons alloc
+effect 4 alloc,any
+own 4 b,s,s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

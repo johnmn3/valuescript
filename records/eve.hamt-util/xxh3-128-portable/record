@@ -45,10 +45,12 @@ leaf fn 38 "vs.core/num-mod"
 leaf fn 39 "vs.core/num-ubyte"
 leaf fn 40 "aset"
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.hamt-util/xxh3-128-portable" ["buf"] [1 :let "len" [2 :call "eve.hamt-util/byte-len" [3 :var "buf"]] [4 :let "result" [5 :if [6 :any "no-axiom vs.core/num-zero?"] [7 :call "eve.hamt-util/xxh3-len-0"] [8 :if [9 :any "no-axiom vs.core/num-le"] [10 :call "eve.hamt-util/xxh3-len-1to3" [11 :var "buf"] [12 :var "len"]] [13 :if [14 :any "no-axiom vs.core/num-le"] [15 :call "eve.hamt-util/xxh3-len-4to8" [16 :var "buf"] [17 :var "len"]] [18 :if [19 :any "no-axiom vs.core/num-le"] [20 :call "eve.hamt-util/xxh3-len-9to16" [21 :var "buf"] [22 :var "len"]] [23 :if [24 :any "no-axiom vs.core/num-le"] [25 :call "eve.hamt-util/xxh3-len-17to128" [26 :var "buf"] [27 :var "len"]] [28 :if [29 :any "no-axiom vs.core/num-le"] [30 :call "eve.hamt-util/xxh3-len-129to240" [31 :var "buf"] [32 :var "len"]] [33 :call "eve.hamt-util/xxh3-long" [34 :var "buf"] [35 :var "len"]]]]]]]] [36 :call "eve.hamt-util/digest->bytes" [37 :var "result"]]]]]
 cost none :callee 2
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

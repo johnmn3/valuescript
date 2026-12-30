@@ -15,7 +15,9 @@ leaf fn 8 "vs.jit-wasm/w5-value-mt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-counter-operand?
 inline vs.jit-wasm/w5-fold-safe-int-lit?
-type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t4] [:Counted [:or :nil t1]] [:Join :long t11 t16] [:Join :long t12 t13] [:Join :long t14 t15] [:Join :long t16 t9] [:Join :long t17 t18] [:Join :long t19 t20] [:Join :long t21 t19] [:Join :long t22 t23] [:Join :long t24 t25] [:Join :long t26 t24] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t8 t11] [:Join :long t9 t10] [:Join :nil t27 t28] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join [:tuple t2 t2] :nil t27] [:Join t17 :long t29] [:Join t17 t37 t40] [:Join t18 t40 t17] [:Join t19 :long t31] [:Join t19 t29 t36] [:Join t19 t31 t41] [:Join t19 t41 t42] [:Join t2 :long t7] [:Join t20 t34 t37] [:Join t20 t36 t43] [:Join t22 :long t30] [:Join t22 t39 t44] [:Join t23 t44 t22] [:Join t24 :long t32] [:Join t24 t30 t38] [:Join t24 t32 t45] [:Join t24 t45 t46] [:Join t25 t35 t39] [:Join t25 t38 t47] [:Join t29 t13 t34] [:Join t3 :long :long] [:Join t30 t15 t35] [:Join t42 t43 t21] [:Join t46 t47 t26] [:Join t6 :long t2] [:Join t7 t10 t33] [:Join t7 t33 t12] [:Join t7 t33 t14] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :boolean :nil]]]]
 caps
+effect 2 read-cell,any
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -2,8 +2,11 @@ vs-record 1
 name vs.analyzer-scope/bind-slot
 source src/vs/analyzer_scope.vs
 span sha256:c1e59bb520da96c18e9a89fed4680e69ac1152bcf9b63fbd05a859dbeb66cba9 41
-module fn fn.wasm sha256:9d9c3bcbb416c1b4b96fc7d40a37c99b2da7f5fa937938ab6c68fff7cad0de0d 393 kind=1
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+module fn fn.wasm sha256:d687e54f60fc668ce3b8de4ef6e4c2dfd8f9283fbc821c2c60b254907562aeb1 418 kind=1
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 read-cell r:p0
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

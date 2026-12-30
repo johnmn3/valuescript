@@ -2,8 +2,11 @@ vs-record 1
 name vs.analyzer-scope/nsmod-pin-flags
 source src/vs/analyzer_scope.vs
 span sha256:6763295de73f769fdf8d2708d112980a544828ad292227b6a24f56664cc56d60 47
-module fn fn.wasm sha256:69d2a8654b16035caf888b79c5dadafd060abe5816685ae5e9724c2908793d02 393 kind=1
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+module fn fn.wasm sha256:24190778587ef85b0c0db790b19a3e6d7ba289696d7dc242f3b45c95afba1462 418 kind=1
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 read-cell r:p0
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.sio/slab-type
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
-module fn fn.wasm sha256:6ae82218e40005f313e7675363e50ab4bb22fa67d174adec8f14b11592339f34 6254 kind=1 arity=66
+module fn fn.wasm sha256:87893eae0d42d2c5bc4a8ae5e9f68d73d48c53f77affb7c4cf2dfafe5b387080 6237 kind=1 arity=66
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:type-name"
@@ -16,24 +16,24 @@ leaf fn 9 "\x02:type-key"
 leaf fn 10 "\x02:slab-prepare"
 leaf fn 11 "\x02:object-boilerplate?"
 leaf fn 12 "\x02:slab-define"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "transient"
-leaf fn 15 "identity"
-leaf fn 16 "clo-f9c711b3239f0cc0"
-leaf fn 17 "vs.core/prog-h-worker?"
-leaf fn 18 "vs.core/prog--available-processors--0"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "vs.core/prog-h-fold-counted?"
-leaf fn 21 "vs.core/rt-count-raw"
-leaf fn 22 "vs.core/char-count"
-leaf fn 23 "clo-1f8acbdd95fc2cf5"
-leaf fn 24 "clo-78428f8aebe1697f"
-leaf fn 25 "vs.core/num-mul"
-leaf fn 26 "vs.core/rt-lng-bits"
-leaf fn 27 "vs.core/num-sub"
-leaf fn 28 "vs.core/num-add"
-leaf fn 29 "vs.core/num-quot"
-leaf fn 30 "vs.core/split"
+leaf fn 13 "identity"
+leaf fn 14 "clo-b04cfa7695f1a899"
+leaf fn 15 "vs.core/prog-h-worker?"
+leaf fn 16 "vs.core/prog--available-processors--0"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/prog-h-fold-counted?"
+leaf fn 19 "vs.core/rt-count-raw"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "clo-90fee6e2d0d005a3"
+leaf fn 22 "clo-2f6687145e788cfc"
+leaf fn 23 "vs.core/num-mul"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-sub"
+leaf fn 26 "vs.core/num-add"
+leaf fn 27 "vs.core/num-quot"
+leaf fn 28 "vs.core/split"
+leaf fn 29 "vs.core/rt-kvmap-own"
+leaf fn 30 "transient"
 leaf fn 31 "vs.core/prog-h-fold-site"
 leaf fn 32 "conj!"
 leaf fn 33 "persistent!"
@@ -45,7 +45,7 @@ leaf fn 38 "\x02:args"
 leaf fn 39 "\x02:body"
 leaf fn 40 "\x01fn"
 leaf fn 41 "list*"
-leaf fn 42 "clo-efcdf186666b9447"
+leaf fn 42 "clo-839de4970e35d6ee"
 leaf fn 43 "remove"
 leaf fn 44 "eve.deftype-proto.vocab/clj-emit-protocols"
 leaf fn 45 "\x01clojure.lang.IHashEq"
@@ -78,7 +78,7 @@ leaf fn 71 "\x01eve.deftype-proto.data\x00ISabpType"
 leaf fn 72 "\x01-sabp-type-key"
 leaf fn 73 "\x01_"
 leaf fn 74 "concat"
-leaf fn 75 "clo-b3440cd9bde9d337"
+leaf fn 75 "clo-cdb7540d7e4db5b3"
 leaf fn 76 "\x02:cached?"
 leaf fn 77 "filter"
 leaf fn 78 "mapv"
@@ -105,10 +105,10 @@ leaf fn 98 "\x01def"
 leaf fn 99 "-type-id"
 leaf fn 100 "symbol"
 leaf fn 101 "-type-key"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Counted t2] [:Get [:or :nil t29] [:key :name] t30] [:Get t10 [:key :methods] t11] [:Get t12 [:key :methods] t13] [:Get t12 [:key :protocol] t24] [:Get t15 [:key :mutability] t16] [:Get t15 [:key :type-class] t26] [:Get t15 [:key :type-hint] t28] [:Get t17 [:key :name] t18] [:Get t19 [:key :object-boilerplate?] t20] [:Get t19 [:key :slab-define] [:fn [[:string [:vec [:or :string :symbol]] [:lazy [:any [:no-instance :Seqable "[:tuple :string [:list :string]]"]]]] [:or :nil [:tuple [:or :nil [:seq :string]]]]]]] [:Get t19 [:key :slab-prepare] [:fn [[t21 :string] t25]]] [:Get t22 [:key :protocol] t23] [:Get t3 [:key :args] t4] [:Get t3 [:key :body] t5] [:Get t6 [:key :cached?] t7] [:Get t6 [:key :mutability] t14] [:Get t6 [:key :name] :string] [:Get t6 [:key :offset] :string] [:Get t6 [:key :type-hint] t27] [:Get t8 [:key :emit-type-id-def?] [:or :nil t9]] [:Get t8 [:key :fields] t2] [:Get t8 [:key :parsed-protos] t21] [:Get t8 [:key :type-id] :symbol] [:Get t8 [:key :type-key] :symbol] [:Get t8 [:key :type-name] :string] [:Join :symbol t23 t31] [:Join [:map :keyword t32] t6 t15] [:Join [:map :keyword t33] t22 t12] [:Join [:map :keyword t34] [:or :nil t35] t3] [:Join [:map :keyword t36] t0 t8] [:Join [:map :keyword t37] t1 t19] [:Join [:or :nil [:seq t6]] [:or :nil [:seq t29]] [:or :nil t38]] [:Join t22 :nil t10] [:Seqable [:or :nil t35] [:tuple :keyword t34]] [:Seqable t0 [:tuple :keyword t36]] [:Seqable t1 [:tuple :keyword t37]] [:Seqable t11 t35] [:Seqable t13 t17] [:Seqable t2 t6] [:Seqable t22 [:tuple :keyword t33]] [:Seqable t25 t22] [:Seqable t38 t29] [:Seqable t6 [:tuple :keyword t32]]] [:fn [[t0 t1] [:or :nil [:seq :string]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Counted t2] [:Get [:or :nil t29] [:key :name] t30] [:Get t10 [:key :methods] t11] [:Get t12 [:key :methods] t13] [:Get t12 [:key :protocol] t24] [:Get t15 [:key :mutability] t16] [:Get t15 [:key :type-class] t26] [:Get t15 [:key :type-hint] t28] [:Get t17 [:key :name] t18] [:Get t19 [:key :object-boilerplate?] t20] [:Get t19 [:key :slab-define] [:fn [[:string [:vec [:or :string :symbol]] [:lazy [:or :string [:list :string]]]] [:or :nil [:tuple [:or :nil [:seq :string]]]]]]] [:Get t19 [:key :slab-prepare] [:fn [[t21 :string] t25]]] [:Get t22 [:key :protocol] t23] [:Get t3 [:key :args] t4] [:Get t3 [:key :body] t5] [:Get t6 [:key :cached?] t7] [:Get t6 [:key :mutability] t14] [:Get t6 [:key :name] :string] [:Get t6 [:key :offset] :string] [:Get t6 [:key :type-hint] t27] [:Get t8 [:key :emit-type-id-def?] [:or :nil t9]] [:Get t8 [:key :fields] t2] [:Get t8 [:key :parsed-protos] t21] [:Get t8 [:key :type-id] :symbol] [:Get t8 [:key :type-key] :symbol] [:Get t8 [:key :type-name] :string] [:Join :symbol t23 t31] [:Join [:map :keyword t32] t6 t15] [:Join [:map :keyword t33] t22 t12] [:Join [:map :keyword t34] [:or :nil t35] t3] [:Join [:map :keyword t36] t0 t8] [:Join [:map :keyword t37] t1 t19] [:Join [:or :nil [:seq t6]] [:or :nil [:seq t29]] [:or :nil t38]] [:Join t22 :nil t10] [:Seqable [:or :nil t35] [:tuple :keyword t34]] [:Seqable t0 [:tuple :keyword t36]] [:Seqable t1 [:tuple :keyword t37]] [:Seqable t11 t35] [:Seqable t13 t17] [:Seqable t2 t6] [:Seqable t22 [:tuple :keyword t33]] [:Seqable t25 t22] [:Seqable t38 t29] [:Seqable t6 [:tuple :keyword t32]]] [:fn [[t0 t1] [:or :nil [:seq :string]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.sio/slab-type" ["p__0" "p__1"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "type-name" [9 :any "dom get"] [10 :let "fields" [11 :any "dom get"] [12 :let "parsed-protos" [13 :any "dom get"] [14 :let "type-id" [15 :any "dom get"] [16 :let "emit-type-id-def?" [17 :any "dom get"] [18 :let "type-key" [19 :any "dom get"] [20 :let "map__0'2" [21 :var "p__1"] [22 :let "map__0'3" [23 :if [24 :any "no-axiom clojure.core/seq?"] [25 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [26 :var "map__0'2"]] [27 :let "slab-prepare" [28 :any "dom get"] [29 :let "object-boilerplate?" [30 :any "dom get"] [31 :let "slab-define" [32 :any "dom get"] [33 :let "field-map" [34 :any "no-axiom clojure.core/persistent!"] [35 :let "parsed-protos'1" [36 :any "lcall"] [37 :let "print-impl" [38 :any "no-axiom some"] [39 :let "print-fn" [40 :if [41 :var "print-impl"] [42 :let "map__0'4" [43 :any "no-axiom first"] [44 :let "map__0'5" [45 :if [46 :any "no-axiom clojure.core/seq?"] [47 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [48 :var "map__0'4"]] [49 :let "args" [50 :any "dom get"] [51 :let "body" [52 :any "dom get"] [53 :any "no-axiom list*"]]]]] [54 :const nil]] [55 :let "parsed-protos'2" [56 :any "no-axiom remove"] [57 :let "translated" [58 :call "eve.deftype-proto.vocab/clj-emit-protocols" [59 :var "parsed-protos'2"] [60 :var "fields"] [61 :var "field-map"]] [62 :let "boilerplate" [63 :call "eve.deftype-proto.sio/clj-boilerplate" [64 :var "type-name"] [65 :var "parsed-protos'2"] [66 :var "type-key"] [67 :var "object-boilerplate?"]] [68 :let "cached-fields" [69 :any "no-axiom mapv"] [70 :any "no-axiom clojure.core/seq"]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 5
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

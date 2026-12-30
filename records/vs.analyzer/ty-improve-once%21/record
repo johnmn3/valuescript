@@ -51,5 +51,7 @@ type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
 caps
 cons alloc
+effect 0 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-lo2 r:g:vs.analyzer/ty-preds r:g:vs.analyzer/ty-ss r:g:vs.analyzer/ty-stat r:g:vs.analyzer/ty-sub w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-ss w:g:vs.analyzer/ty-stat w:g:vs.analyzer/ty-sub
+own 0 - -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

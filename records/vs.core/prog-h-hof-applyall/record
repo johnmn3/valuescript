@@ -18,8 +18,10 @@ leaf fn 11 "vector"
 leaf fn 12 "vs.core/prog--vec--1"
 leaf fn 13 "vs.core/prog-h-hof-applyrest"
 leaf fn 14 "vs.core/rt-calln"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-accpush"]]] [:any [:no-summary "vs.core/rt-str-all"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-accpush"]]] [:any [:no-summary "vs.core/rt-bin-of"]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,any latent=0
+own 2 b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

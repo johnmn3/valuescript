@@ -37,8 +37,10 @@ leaf fn 30 "vs.core/prog-h-fmt-hex-trim"
 leaf fn 31 "vs.core/rt-dbl-bits"
 leaf fn 32 "vs.core/num-lt"
 inline vs.core/prog--rem--2
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :div t8 :double t9] [:Arith :mul :long t1 t10] [:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t18 :long t19] [:Arith :mul t6 :double t17] [:Arith :sub :long t10 t20] [:Arith :sub t1 [:any [:no-summary "vs.core/rt-strlen"]] t22] [:Arith :sub t21 :long t18] [:Join t0 t12 t11] [:Join t0 t14 t13] [:Join t0 t3 t2] [:Join t0 t5 t4] [:Join t11 t2 t23] [:Join t13 t4 t26] [:Join t15 t8 t21] [:Join t23 t0 t24] [:Join t24 t16 t15] [:Join t24 t7 t25] [:Join t24 t9 t8] [:Join t25 t17 t6]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :div t8 :double t9] [:Arith :mul :long t1 t10] [:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t18 :long t19] [:Arith :mul t6 :double t17] [:Arith :sub :long t10 t20] [:Arith :sub t1 :long t22] [:Arith :sub t21 :long t18] [:Join t0 t12 t11] [:Join t0 t14 t13] [:Join t0 t3 t2] [:Join t0 t5 t4] [:Join t11 t2 t23] [:Join t13 t4 t26] [:Join t15 t8 t21] [:Join t23 t0 t24] [:Join t24 t16 t15] [:Join t24 t7 t25] [:Join t24 t9 t8] [:Join t25 t17 t6]] [:fn [[t0 t1] :string]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

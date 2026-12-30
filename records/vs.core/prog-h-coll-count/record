@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-coll-count
 source src/vs/core.vs
 span sha256:159f77f2752e2154e2c4406e9162350ae62fcc65bdb32e18b5e5a4bc94557ceb 142
-module fn fn.wasm sha256:abc1eeaa18d299c7c6d58ee034debee013fbc7de95302304e493b0f6dbc7b92c 1058 kind=1
+module fn fn.wasm sha256:9155ec74758488e5ab9203aa65e8dbe8f586e22bd018a972980869251352240f 1083 kind=1
 leaf fn 0 "vs.core/rt-cell?"
 leaf fn 1 "vs.core/rt-items"
 leaf fn 2 "vs.core/rt-lix"
@@ -11,8 +11,11 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/rt-seqn"
 inline vs.core/prog-h-seq-count
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-int"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
 cons alloc
+effect 1 alloc,read-cell,any r:p0
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

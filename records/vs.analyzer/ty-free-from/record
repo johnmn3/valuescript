@@ -10,7 +10,9 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.analyzer/ty-free-into"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-add"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t2 t1 t3] [:Counted t1] [:Get t0 t1 [:or :nil t1]] [:Join t2 t10 t11] [:Join t2 t11 t12] [:Join t2 t12 t9] [:Join t2 t4 t2] [:Join t2 t8 t10] [:Join t3 t4 t5] [:Join t4 t2 t8] [:Join t5 t2 t6] [:Join t6 t7 t4] [:Join t9 t2 t7] [:Seqable t1 t1]] [:fn [[t0 t1 :long t2] t2]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t2 t1 t3] [:Counted t1] [:Get t0 t1 [:or :nil t4]] [:Join t1 t4 t9] [:Join t10 t1 t11] [:Join t11 t1 t12] [:Join t12 t1 t1] [:Join t14 t2 t8] [:Join t2 t13 t15] [:Join t2 t15 t16] [:Join t2 t16 t17] [:Join t2 t17 t14] [:Join t2 t5 t2] [:Join t3 t5 t6] [:Join t5 t2 t13] [:Join t6 t2 t7] [:Join t7 t8 t5] [:Join t9 t1 t10] [:Seqable t1 t1]] [:fn [[t0 t1 :long t2] t2]]]
 caps
+effect 4 any
+own 4 s,s,b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

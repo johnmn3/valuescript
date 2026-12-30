@@ -9,8 +9,10 @@ leaf fn 2 "vs.core/rt-seqat"
 leaf fn 3 "vs.core/prog--rest"
 leaf fn 4 "vs.core/rt-vconj"
 leaf fn 5 "vs.core/num-lt"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-vec0"]] :long] [:any [:no-summary "vs.core/rt-accvec"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-vec0"]] :long] [:any [:no-summary "vs.core/rt-vec0"]]]]
 caps
 cons alloc
+effect 2 alloc,write-cell,throw,any
+own 2 s,b -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

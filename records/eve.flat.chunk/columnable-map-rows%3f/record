@@ -15,10 +15,10 @@ leaf fn 8 "some?"
 leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "apply"
 leaf fn 11 "first"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted t1] [:Get t0 [:key :shapes] t3] [:Get t0 [:key :types] t7] [:Get t3 [:tuple :nil [:vec [:any :call-any]]] t4] [:Get t3 [:tuple t5 [:vec [:any :call-any]]] t6] [:Get t7 [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] [:or :nil t5]] [:Join [:or :nil t11] :nil t9] [:Join t10 t8 t11] [:Join t4 :nil t8] [:Join t6 t8 t10] [:Join t9 :nil t2] [:Seqable t1 t12] [:Seqable t12 [:tuple [:or :nil :ratio] t15]] [:Seqable t12 [:tuple t13 t14]]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted t1] [:Get t0 [:key :shapes] t3] [:Get t0 [:key :types] t7] [:Get t3 [:tuple :nil [:vec [:any [:arity "sort-by" 3]]]] t4] [:Get t3 [:tuple t5 [:vec [:any [:arity "sort-by" 3]]]] t6] [:Get t7 [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] [:or :nil t5]] [:Join [:or :nil t11] :nil t9] [:Join t10 t8 t11] [:Join t4 :nil t8] [:Join t6 t8 t10] [:Join t9 :nil t2] [:Seqable t1 t12] [:Seqable t12 [:tuple :nil t13]] [:Seqable t12 [:tuple t14 t15]]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat.chunk/columnable-map-rows?" ["cx" "rows"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-ge"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :any "no-axiom every?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom every?"]]] [12 :var "and__0"]]] [13 :let "idxs" [14 :any "no-axiom map"] [15 :if [16 :let "and__0'1" [17 :any "no-axiom every?"] [18 :if [19 :var "and__0'1"] [20 :any "no-axiom apply"] [21 :var "and__0'1"]]] [22 :any "no-axiom first"] [23 :const nil]]] [24 :const nil]]]
 cost none :any 3
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

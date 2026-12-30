@@ -23,9 +23,9 @@ leaf fn 16 "unreduced"
 leaf fn 17 "eve.net.xxh3/avalanche"
 leaf fn 18 "vs.core/num-inc"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t1 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Join [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t6 t7] [:Join t2 [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t6] [:Num t3] [:Num t4] [:Seqable t6 t8] [:Seqable t7 t9]] [:fn [[t0 t1 t2] [:tuple :long :long]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.net.xxh3/merge-accs" ["acc" "so" "start"] [1 :call "eve.net.xxh3/avalanche" [2 :let "init__f1" [3 :var "start"] [4 :loop [["i__f1" [5 :const 0]] ["acc__f1" [6 :var "init__f1"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i__f1"] [10 :const 4]] [11 :let "r" [12 :var "acc__f1"] [13 :let "k" [14 :var "i__f1"] [15 :let "a__f1" [16 :call "eve.net.u64/add" [17 :var "r"] [18 :call "eve.net.xxh3/fold64" [19 :call "eve.net.u64/xor" [20 :any "dom nth"] [21 :call "eve.net.xxh3/s64" [22 :op "+" ["box" "box"] [23 :var "so"] [24 :op "*" ["box" "box"] [25 :const 16] [26 :var "k"]]]]] [27 :call "eve.net.u64/xor" [28 :any "dom nth"] [29 :call "eve.net.xxh3/s64" [30 :op "+" ["box" "box" "box"] [31 :var "so"] [32 :op "*" ["box" "box"] [33 :const 16] [34 :var "k"]] [35 :const 8]]]]]] [36 :if [37 :any "no-axiom clojure.core/reduced?"] [38 :any "no-axiom clojure.core/unreduced"] [39 :recur [40 :op "inc" ["raw"] [41 :var "i__f1"]] [42 :var "a__f1"]]]]]] [43 :var "acc__f1"]]]]]]
 cost none :any 20
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

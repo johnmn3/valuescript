@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-cx-keep-all
 source src/vs/jit_wasm.vs
 span sha256:0eb9f507aee5d08b41baade03bfdbed250efd44a7aaf5fe5c9673c1dadf6cfdc 301
-module fn fn.wasm sha256:20948a679096f631ee087e37fb687f098de25dba310ca47cf4b21ba26bd2701c 12839 kind=1
+module fn fn.wasm sha256:c3d4a8d93406d7df07a49eefa86f9b033f904946f0ddabba962c34dcccc73a71 12693 kind=1
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -26,9 +26,10 @@ inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-cx-index
 inline vs.jit-wasm/w5-emit-cx-keep
 inline vs.jit-wasm/w5-hold-mt?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t3] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] :long [:or :nil t2]] :nil]]]
-typed 0 any,any,long,any>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t4 :long t5] [:Arith :sub :long t6 t7] [:Arith :sub :long t8 t9] [:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Join :long t10 t6] [:Join :long t11 t12] [:Join t12 :long t8] [:Join t9 :long t4] [:Seqable [:or :nil t1] t11] [:Seqable [:or :nil t3] t10]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] :nil]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,io,any w:g:vs.jit-wasm/w5-typed-raw-watch
+own 4 s,b,s,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

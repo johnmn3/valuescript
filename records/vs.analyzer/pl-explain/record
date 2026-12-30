@@ -21,8 +21,10 @@ leaf fn 14 "quote"
 leaf fn 15 "vs.analyzer/reader-symbol"
 leaf fn 16 "vs.analyzer/accumulator-2"
 leaf fn 17 "vs.analyzer/make-list"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/f1-helpers r:g:vs.analyzer/f1-sites r:g:vs.analyzer/pl-explaining r:g:vs.analyzer/pl-out r:g:vs.analyzer/pl-thread w:g:vs.analyzer/f1-helpers w:g:vs.analyzer/f1-sites w:g:vs.analyzer/pl-chunk w:g:vs.analyzer/pl-explaining w:g:vs.analyzer/pl-off w:g:vs.analyzer/pl-out w:g:vs.analyzer/pl-thread
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

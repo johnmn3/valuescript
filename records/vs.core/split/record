@@ -27,10 +27,12 @@ leaf fn 20 "vs.core/prog-h-coll-range"
 leaf fn 21 "vs.core/num-sub"
 leaf fn 22 "vs.core/num-double"
 inline vs.core/prog--min--2
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Arith :add :long t0 t3] [:Arith :add :long t1 t2] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t11 t12] [:Arith :add t2 :long t4] [:Arith :add t2 [:any [:no-summary "vs.core/rt-range-n"]] t7] [:Arith :add t2 t5 t6] [:Arith :add t4 [:any [:no-summary "vs.core/rt-range-n"]] t8] [:Arith :add t9 t0 t10] [:Arith :mul t13 :long t5] [:Arith :mul t9 :long t1] [:Arith :sub :long t9 t14] [:Join :long t0 t17] [:Join :long t10 t9] [:Join :long t15 :nil] [:Join :long t16 t11] [:Join :long t3 :long] [:Join t0 t14 t18] [:Join t0 t17 t16] [:Join t0 t19 t13] [:Join t14 t18 t19] [:Join t3 :long t15] [:Num t11]] [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Arith :add :long t0 t3] [:Arith :add :long t1 t2] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t11 t12] [:Arith :add t2 :long t4] [:Arith :add t2 [:any [:no-summary "vs.core/rt-range-n"]] t7] [:Arith :add t2 t5 t6] [:Arith :add t7 [:any [:no-summary "vs.core/rt-range-n"]] t8] [:Arith :add t9 t0 t10] [:Arith :mul t13 :long t5] [:Arith :mul t9 :long t1] [:Arith :sub :long t9 t14] [:Join :long t0 t17] [:Join :long t10 t9] [:Join :long t15 t11] [:Join :long t16 [:or :nil :ratio]] [:Join :long t3 :long] [:Join t0 t14 t18] [:Join t0 t17 t15] [:Join t0 t19 t13] [:Join t14 t18 t19] [:Join t3 :long t16] [:Num t11]] [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
 caps
 cons alloc
+effect 2 alloc,read-cell,any r:p0
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

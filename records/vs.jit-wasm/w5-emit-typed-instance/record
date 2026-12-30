@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-typed-instance
 source src/vs/jit_wasm.vs
 span sha256:905895d6744c7060024b079f34db58bcec1828070efd3ca963f004ff7f718587 1028
-module fn fn.wasm sha256:63df58058f9b6435ffd567cdd0d8a00b76c676bd9342a2efc34f42245a8521dc 2788 kind=1
+module fn fn.wasm sha256:eda219eb929ee627e4d4deb07b1b2e195d214ec70c5c271d0ca26fb7da78b7cc 1806 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -28,8 +28,9 @@ leaf fn 21 "\x02:ok"
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w6-mt-dbl
 inline vs.jit-wasm/w6-mt-long
-type 1 [:all [t0 t1 t2 t3] [[:Counted t2] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0 t1 :long] :keyword]]]
-typed 0 any,any,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t3] [:Seqable t1 t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2] :keyword]]]
 caps
+effect 3 any
+own 3 s,b,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

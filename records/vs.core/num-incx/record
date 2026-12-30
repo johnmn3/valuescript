@@ -2,9 +2,15 @@ vs-record 1
 name vs.core/num-incx
 source src/vs/core.vs
 span sha256:c0e2216c5471bb1675a368abcf07c8cb72ac8e67f3bcd6e3f8084832ad127ec2 42
-module fn fn.wasm sha256:8262afa45bd829384a4bbee0a21ece5972d6b888f5b6fceee8ec942c0a46782f 367 kind=1
+module fn fn.wasm sha256:41fe5c66f1945b2cf33efae3c1e3a40222f9a54eac2d6de5ccc96164ea5d550a 504 kind=1
 leaf fn 0 "vs.core/num-addx"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-addx"]]]]]
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1] [[:Arith :add t0 :long t1]] [:fn [[t0] t1]]]
+typed 0 long>long fn$t0
+typed 1 double>double fn$t1
 caps
+effect 1 any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

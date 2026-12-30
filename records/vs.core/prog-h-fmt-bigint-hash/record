@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-bigint-hash
 source src/vs/core.vs
 span sha256:ffec21296c252985f97f297036927b27d174c3446e5ac0c79ea580c48c8add8d 400
-module fn fn.wasm sha256:6f3c95321630ccf5810839c88b09ad6013506af7eb24f604fb3057aa08f00384 3325 kind=1
+module fn fn.wasm sha256:c7c18366ab54875d07b24ff2a9f06e654e90b52d512b558a8eb266bd8c7f0208 3411 kind=1
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/rt-str-byte?"
 leaf fn 2 "vs.core/rt-ssub-r"
@@ -20,11 +20,15 @@ leaf fn 13 "vs.core/prog-h-fmt-mag-hash"
 leaf fn 14 "vs.core/num-sub"
 leaf fn 15 "vs.core/num-long"
 leaf fn 16 "vs.core/num-neg?"
+leaf fn 17 "vs.core/num-double"
 inline vs.core/prog-h-fmt-biginteger-hash
 inline vs.core/prog-h-fmt-long-hash
-type 1 [:fn [[:none] :long]]
-typed 0 any>long fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :quot t1 :long t2] [:Arith :quot t3 :long t4] [:Arith :rem t1 :long t5] [:Arith :rem t3 :long t6] [:Arith :sub :long t0 t7] [:Join t0 t2 t1] [:Join t7 t4 t3]] [:fn [[t0] :long]]]
+typed 0 long>long fn$t0
+typed 1 double>long fn$t1
 caps
 cons alloc
+effect 1 alloc,throw,any
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

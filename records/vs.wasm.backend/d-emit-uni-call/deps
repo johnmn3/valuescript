@@ -19,7 +19,6 @@ vs.core/num-le
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-sub
-vs.core/rt-drop-own
 vs.jit-wasm/-wcnm
 vs.jit-wasm/-wcoff
 vs.jit-wasm/anode-ctor-fi

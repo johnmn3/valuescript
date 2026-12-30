@@ -17,5 +17,7 @@ leaf fn 10 "reset!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t2 t3 [:tuple t4 t5] t6] [:Conj t4 t1 t5] [:Counted t1] [:Counted t7] [:Get t0 [:key :pf] [:or :nil [:atom t2]]] [:Get t0 [:key :rkey] t3] [:Get t2 t3 [:or :nil t8]] [:Join t6 :nil t9] [:Join t9 :nil t10] [:Seqable [:or :nil t8] t4] [:Seqable t8 t7]] [:fn [[t0 t1] :nil]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell r:p0.pf w:p0.pf
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

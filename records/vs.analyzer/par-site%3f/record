@@ -6,9 +6,11 @@ module fn fn.wasm sha256:8321e0f38b381d219aba744293ca4771f5a5bbbe9491fb3b15ead05
 leaf fn 0 "vs.analyzer/par-site?-judge"
 leaf fn 1 "par"
 leaf fn 2 "vs.analyzer/pass-fire!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :boolean :nil]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/par-site? vs.analyzer/par-site?-judge vs.analyzer/par-on? System/getenv
 cons alloc
+effect 3 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/f1-verdicts r:g:vs.analyzer/f1-walk-q r:g:vs.analyzer/par-inner r:g:vs.analyzer/par-mode r:g:vs.analyzer/par-wide r:g:vs.analyzer/pass-trace-armed r:g:vs.analyzer/pass-trace-env-seen r:g:vs.analyzer/pass-trace-rec r:g:vs.analyzer/pl-lets r:g:vs.analyzer/pl-mode w:g:vs.analyzer/par-mode w:g:vs.analyzer/par-wide w:g:vs.analyzer/pass-trace-env-seen w:g:vs.analyzer/pass-trace-rec w:g:vs.analyzer/pl-mode
+own 3 s,s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

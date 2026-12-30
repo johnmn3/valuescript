@@ -10,10 +10,14 @@ leaf fn 2 "java.util.Collections/-shuffle-list"
 leaf fn.1 0 "java.util.Collections/-shuffle-list"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Assoc t3 :long [:any [:no-summary "vs.core/prog--nth--2"]] t4] [:Assoc t4 [:any :apply-unknown] [:any [:no-summary "vs.core/prog--nth--2"]] t7] [:Assoc t5 :long [:any [:no-summary "vs.core/prog--nth--2"]] t6] [:Assoc t6 [:any :apply-unknown] [:any [:no-summary "vs.core/prog--nth--2"]] t8] [:Counted t10] [:Counted t9] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t11] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t12] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t13] [:Join [:or :nil t0] [:vec t14] t15] [:Join [:or :nil t1] [:vec t16] t17] [:Join [:tuple] t18 t9] [:Join [:tuple] t19 t10] [:Join [:vec [:any :apply-unknown]] t15 t22] [:Join [:vec [:any :apply-unknown]] t17 t23] [:Join [:vec [:any :apply-unknown]] t22 t18] [:Join [:vec [:any :apply-unknown]] t23 t19] [:Join [:vec t20] t7 t3] [:Join [:vec t21] t8 t5] [:Seqable [:or :nil t0] t14] [:Seqable [:or :nil t1] t16] [:Seqable t10 t21] [:Seqable t3 t24] [:Seqable t5 t25] [:Seqable t9 t20]] [:fn [[[:or :nil t0]] :nil] [[[:or :nil t1] [:or :nil t2]] :nil]]]
 pipeline abi modules 110 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.Collections/shuffle" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,any r:g:vs.interop/-builtin r:g:vs.interop/-chains r:g:vs.interop/registry w:g:vs.interop/-builtin w:g:vs.interop/-chains w:g:vs.interop/-object-ids
+own 1 s -> shared
+effect 2 any
+own 2 s,s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

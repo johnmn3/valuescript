@@ -2,9 +2,15 @@ vs-record 1
 name vs.core/num-decx
 source src/vs/core.vs
 span sha256:ec53e86bd23d9a6b1204c3ee0fbd1324888657e0b3dcb00e79a2b96b44f327ba 42
-module fn fn.wasm sha256:d9ba59d1049e03c2e5c0e7ba67aae4b1108dadca11edb0f1e5282b2e0a647537 367 kind=1
+module fn fn.wasm sha256:9bb67c58b70b6971c415eaf0c68a0881c23ae834ff21b38a13e15cb25e9ffe6f 504 kind=1
 leaf fn 0 "vs.core/num-subx"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-subx"]]]]]
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] t1]]]
+typed 0 long>long fn$t0
+typed 1 double>double fn$t1
 caps
+effect 1 any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

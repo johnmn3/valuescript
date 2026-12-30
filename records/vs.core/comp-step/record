@@ -2,15 +2,15 @@ vs-record 1
 name vs.core/comp-step
 source src/vs/core.vs
 span sha256:c4fe851f0667ffd89afcb46844f27b3f73b46b96f245d715ea2fa1d2cbaac992 239
-module fn fn.wasm sha256:e7a968b91666257ff61604dc4ba07e79eab9f282dd85c1d0b000e1665d101d3b 1401 kind=1
+module fn fn.wasm sha256:73d5899387a4acce0a56f3e3541904c2c70a355588894b399f4b782cf5fc30e9 1315 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/num-double"
 leaf fn 4 "aget"
-leaf fn 5 "vs.core/rt-lng-bits"
-type 1 [:all [t0 t1] [] [:fn [[t0 :long t1] t1]]]
-typed 0 any,long,any>any fn$t0
+type 1 [:all [t0 t1 t2] [[:Join t1 :long :long]] [:fn [[t0 t1 t2] [:any :call-any]]]]
 caps
+effect 3 any
+own 3 b,b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

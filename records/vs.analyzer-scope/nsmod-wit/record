@@ -5,5 +5,7 @@ span sha256:5a490c6685e6f5be96b1a881b66ac30dd1066db5301ae24aeadbe9faacd301ff 44
 module fn fn.wasm sha256:a5fcc1587fa986d294affff776f6200de40687c6679c13bdcf8d321754381c2e 391 kind=1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
 caps
+effect 1 read-cell r:p0
+own 1 b -> alias:0.@
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

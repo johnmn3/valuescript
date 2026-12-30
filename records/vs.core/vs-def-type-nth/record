@@ -6,5 +6,7 @@ module fn fn.wasm sha256:d05fd7c2d89c77d9465980813f0be64dcaf5dbe598b87f65d8302ca
 leaf fn 0 "vs.core/def-type-nth"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/def-type-nth"]]]]]
 caps
+effect 2 any
+own 2 s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

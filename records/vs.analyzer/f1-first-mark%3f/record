@@ -3,26 +3,13 @@ name vs.analyzer/f1-first-mark?
 source src/vs/analyzer.vs
 span sha256:c967e267805daf7076982dfbb41c0cfea2545db11a51932d61f13fc849902975 150
 module fn fn.wasm sha256:cffb79b4b449e07714b7aeacb10479fc2fc6218a76d814970dbfdae500196558 716 kind=1
-module meta meta.wasm sha256:38795f65c49033c3c2af2599faaaa08b72bc7700b9815de20b1edb57c79cc81d 666 kind=0
 leaf fn 0 "first--mark"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.f1"
-leaf meta 0 "vs.analyzer/f1-first-mark?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-first-mark?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 cons alloc
+effect 1 alloc
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -14,8 +14,10 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "'"
 leaf fn 10 "str"
-type 1 [:fn [[[:atom :none] :string] :string]]
+type 1 [:all [t0] [[:Assoc t0 [:key :vs.cost.infer/seen] [:any [:no-summary "vs.core/rt-kvmap-own"]] t0] [:Get t0 [:key :vs.cost.infer/seen] [:any [:no-summary "vs.core/rt-kvmap-own"]]]] [:fn [[[:atom t0] :string] :string]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell r:p0 w:p0
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

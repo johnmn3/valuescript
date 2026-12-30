@@ -33,5 +33,7 @@ inline vs.analyzer/f1-step-pure?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/f1-verdicts r:g:vs.analyzer/par-wide
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

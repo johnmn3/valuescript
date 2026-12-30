@@ -15,8 +15,10 @@ leaf fn 7 "js-nth"
 leaf clo-7532ee7ffa9fbc04 0 "vs.analyzer/wit-name"
 leaf clo-7532ee7ffa9fbc04 1 "vs.analyzer-scope/nsmod-interface"
 leaf clo-7532ee7ffa9fbc04 2 "vs.core/num-equals"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "js-nth"]]]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

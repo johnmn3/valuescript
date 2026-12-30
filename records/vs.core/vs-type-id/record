@@ -5,5 +5,7 @@ span sha256:d32f6ab2a64150ea50ca4822530e9befa9024cedd4829bf6b210976d1f2e26d7 104
 module fn fn.wasm sha256:b57b6a0c89eb942cd3cf7e7e7be526558aea969bae6c1940d7c74f12917c87c5 700 kind=1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "type-byte"]]]]]
 caps
+effect 1 -
+own 1 b -> scalar
 layout value collection
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

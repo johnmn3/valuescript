@@ -20,10 +20,12 @@ leaf fn 13 "eve.atom/with-held-write*"
 leaf fn 14 "clo-98efb1e2cebc5499"
 leaf fn 15 "eve.atom/with-root-write*"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :holder] [:atom t3]] [:Get t0 [:key :lock-only?] [:or :nil t4]] [:Get t0 [:key :root-r] t5] [:Get t0 [:key :slot-idx] t6] [:Num t6]] [:fn [[t0 [:or :nil t1] [:fn [[:boolean] t2]]] [:any [:open-protocol "eve.mem/IHostAtomics"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.atom/with-domain-write" ["ds" "hold?" "f"] [1 :let "root-r" [2 :any "dom get"] [3 :let "lock-only?" [4 :any "dom get"] [5 :let "slot-idx" [6 :any "dom get"] [7 :let "holder" [8 :any "dom get"] [9 :let "tid" [10 :call "eve.process/thread-id"] [11 :let "held" [12 :fn []] [13 :if [14 :any "= of other than numbers and chars"] [15 :call "@f" [16 :const :true]] [17 :if [18 :var "lock-only?"] [19 :call "eve.atom/with-exclusive-hold*" [20 :var "root-r"] [21 :op "inc" ["box"] [22 :var "slot-idx"]] [23 :var "held"]] [24 :if [25 :var "hold?"] [26 :call "eve.atom/with-held-write*" [27 :var "root-r"] [28 :op "inc" ["box"] [29 :var "slot-idx"]] [30 :var "held"]] [31 :call "eve.atom/with-root-write*" [32 :var "root-r"] [33 :const :false] [34 :op "inc" ["box"] [35 :var "slot-idx"]] [36 :fn []]]]]]]]]]]]]
 cost none :any 2
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,any r:p0.holder w:p0.holder latent=2
+own 3 s,b,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

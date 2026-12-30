@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-test-generic
 source src/vs/jit_wasm.vs
 span sha256:06e77cec68615c73e7623b46e8f1813e8cdbd481939ba06f6ad9c90035aa220e 5665
 module fn fn.wasm sha256:5ce4c400206fd8184889a0fac4502db4c9459acfbdb8dd9864872a2d07c3156c 3674 kind=1
-module meta meta.wasm sha256:e8891a3ca465a42f941c157d882124ee80713048c9a2d630f22d750d3dafb828 708 kind=0
 leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/w5-emit-typed-node"
 leaf fn 2 "vs.jit-wasm/w5-ah-hook"
@@ -42,25 +41,11 @@ leaf fn 34 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 35 "vs.jit-wasm/host-call-abi"
 leaf fn 36 "vs.jit-wasm/wext-fi-truthy"
 leaf fn 37 "vs.jit-wasm/emit-gap"
-leaf meta 0 "vs.jit-wasm/w5-emit-test-generic"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-test-generic"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01test"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w5-uni-env?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/i32-const"]]]]]
 caps
+effect 3 read-cell,io,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

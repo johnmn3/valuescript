@@ -10,8 +10,10 @@ leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-guard-fmask
 inline vs.jit-wasm/w5-guard-mask
-type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub :long t1 t2] [:Counted [:or :nil t0]] [:Join :long t3 t4] [:Join t2 :long :long] [:Join t4 :long t1] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
 caps
+effect 1 read-cell,any
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -2,9 +2,15 @@ vs-record 1
 name vs.core/prog--vs-core--num-subx--3
 source src/vs/core.vs
 span sha256:618ccc0c22c4bc9aa0c1196c4e4de1cc8bdee0ad1d57aafd1fa3fee9086b58e6 85
-module fn fn.wasm sha256:060f0ecb71283dc061dc76e3e494fe70f154a8da612cde394e3372ae9b1b976a 371 kind=1
+module fn fn.wasm sha256:940472eb44d1d251ce960999e1d63471033d720085c74af98f60e5057f188c57 595 kind=1
 leaf fn 0 "vs.core/num-subx"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/num-subx"]]]]]
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t0 t1 t4] [:Arith :sub t4 t2 t3]] [:fn [[t0 t1 t2] t3]]]
+typed 0 long,long,long>long fn$t0
+typed 1 double,double,double>double fn$t1
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

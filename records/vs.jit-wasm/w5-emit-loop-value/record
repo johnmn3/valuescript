@@ -4,7 +4,9 @@ source src/vs/jit_wasm.vs
 span sha256:2207cfe9c5b519a2e053ae25762f01ce79bc8d364ba619181bac056c8269034f 72
 module fn fn.wasm sha256:cf44d1807e76822f14deb9e70d35cf524a0ba259108b9414cf109251ffb155bf 366 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-loop-at"
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-create"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-create"]]] [:any [:no-summary "vs.analyzer/ty-long-id"]]]]]
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

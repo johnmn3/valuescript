@@ -23,8 +23,10 @@ leaf fn 16 "vs.core/rt-str-all"
 leaf fn 17 "vs.core/rt-byte-replace"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
-type 1 [:all [t0] [] [:fn [[[:any :call-any] t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-str-all"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any :call-any] t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-byte-replace"]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,throw,any r:p0 r:p2
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

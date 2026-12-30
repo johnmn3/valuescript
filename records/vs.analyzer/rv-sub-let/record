@@ -14,8 +14,10 @@ leaf fn 7 "vs.analyzer/form-mentions?"
 leaf fn 8 "vs.core/rt-vec-lit"
 leaf fn 9 "vs.analyzer/make-vector"
 leaf fn 10 "vs.analyzer/make-list"
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
+effect 6 alloc,any
+own 6 s,s,s,s,s,s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

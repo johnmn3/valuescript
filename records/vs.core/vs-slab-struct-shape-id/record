@@ -6,5 +6,7 @@ module fn fn.wasm sha256:113843af23763804f909a91ae1758dfb535a5c4f91c5115a71956ff
 leaf fn 0 "vs.core/slab-struct-shape-id"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/slab-struct-shape-id"]]]]]
 caps
+effect 1 any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

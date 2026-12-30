@@ -24,5 +24,7 @@ inline vs.analyzer/eo-whole?
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Join [:tuple] [:list t1] :nil] [:Seqable t0 t2] [:Seqable t2 :long]] [:fn [[t0 t1] :nil]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell r:g:vs.analyzer/eo-rm r:g:vs.analyzer/eo-rp w:g:vs.analyzer/eo-rm w:g:vs.analyzer/eo-rp
+own 2 b,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

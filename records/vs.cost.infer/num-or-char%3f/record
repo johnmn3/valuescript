@@ -35,8 +35,10 @@ leaf fn 28 "text"
 leaf fn 29 "vs.cost.infer/kind-of"
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/num-type?
-type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :dom] t2]] [:fn [[t0 :none] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Counted [:or :nil t3]] [:Counted [:or :nil t4]] [:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Counted t6] [:Counted t7] [:Get t0 [:or :nil t3] t8] [:Get t0 [:or :nil t4] t10] [:Get t10 [:key :dom] t11] [:Get t8 [:key :dom] t9] [:Join [:or :nil t21] [:or :nil t22] t23] [:Join [:or :nil t24] [:or :nil t25] t26] [:Join t1 t2 t13] [:Join t11 [:or :nil :string] t7] [:Join t13 t2 t14] [:Join t14 t2 t15] [:Join t15 t2 t16] [:Join t16 t2 t17] [:Join t18 t5 t19] [:Join t19 t5 t20] [:Join t2 t5 t18] [:Join t6 :nil t12] [:Join t9 [:or :nil :string] t6] [:Seqable t17 t2] [:Seqable t2 t24] [:Seqable t20 t5] [:Seqable t23 t3] [:Seqable t26 t4] [:Seqable t3 t22] [:Seqable t4 t25] [:Seqable t5 t21]] [:fn [[t0 t1] [:or :boolean :nil]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,any r:g:vs.cost.infer/record-types
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

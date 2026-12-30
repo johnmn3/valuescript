@@ -33,9 +33,11 @@ leaf fn 26 "vs.analyzer/cvw-loop-at"
 inline vs.analyzer/cvw-reader-name?
 inline vs.analyzer/sbv-on?
 inline vs.analyzer/shape-off?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/cvw-loop-form vs.analyzer/shape-off? System/getenv
 cons alloc
+effect 3 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/sbv-mode r:g:vs.analyzer/shape-off-keys r:g:vs.analyzer/view-types w:g:vs.analyzer/sbv-mode w:g:vs.analyzer/shape-off-keys
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -30,5 +30,7 @@ caps-path wasi:cli/stderr vs.core/prog-h-agent-send vs.core/prog-h-agent-run vs.
 caps-path wasi:cli/stdout vs.core/prog-h-agent-send vs.core/prog-h-agent-run vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog-h-agent-send vs.core/prog-h-agent-run vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,any latent=1
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

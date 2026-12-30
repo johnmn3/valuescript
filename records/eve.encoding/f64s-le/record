@@ -26,9 +26,11 @@ leaf fn 19 "vs.core/num-double"
 leaf fn 20 "vs.core/num-bnot"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long t3] [:Arith :add t3 :long :long]] [:fn [[t0 t1 t2] [:any [:no-summary "double-array"]]]]]
 pipeline abi modules 389 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.encoding/f64s-le" ["b" "off" "n"] [1 :let "out" [2 :any "no-axiom double-array"] [3 :let "_" [4 :let "n__0" [5 :var "n"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "n__0"]] [12 :let "_'1" [13 :any "no-axiom clojure.core/aset"] [14 :recur [15 :op "inc" ["raw"] [16 :var "i"]]]] [17 :const nil]]]] [18 :var "out"]]]]
 cost none :any 2
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout value collection
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

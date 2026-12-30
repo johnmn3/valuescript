@@ -27,8 +27,10 @@ inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/param-count
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] t3 t4 t5 [:or :nil t6]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Counted [:or :nil t1]] [:Join :long t11 t12] [:Join :long t13 t14] [:Join :long t15 [:or :nil t16]] [:Join :long t15 [:or :nil t17]] [:Join :long t15 [:or :nil t18]] [:Join :long t7 t8] [:Join :long t9 t10] [:Join t10 :long t19] [:Join t8 t14 t13] [:Seqable [:or :nil t16] t7] [:Seqable [:or :nil t17] t11] [:Seqable [:or :nil t18] t9] [:Seqable [:or :nil t1] t15]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] t3 t4 t5 [:or :nil t6]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 caps
 cons alloc
+effect 7 alloc,read-cell,write-cell,any
+own 7 s,s,b,b,b,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -4,7 +4,9 @@ source src/vs/core.vs
 span sha256:99aa49ca5781af0f6e0b814798501d47f9018904d00bb6e78b17f2fa3ba04b19 64
 module fn fn.wasm sha256:bbccdad528f099671e2a2549399be7b8e60f515cbf0f8a437e90719aa6bf9595 350 kind=1
 leaf fn 0 "vs.core/rt-ident?"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-ident?"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 caps
+effect 2 -
+own 2 b,b -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

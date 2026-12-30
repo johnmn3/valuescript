@@ -15,5 +15,7 @@ inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t1 t2 t3] [:Arith :add t1 t4 t5] [:Arith :mul t6 :long t2] [:Arith :mul t7 :long t4] [:Arith :sub t6 :long t7] [:Join :long t5 t1] [:Seqable t0 t6]] [:fn [[t0 :long] [:any [:no-summary "vs.meter.schedule/op-key"]]]]]
 typed 0 any,long>any fn$t0
 caps
+effect 2 any
+own 2 s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

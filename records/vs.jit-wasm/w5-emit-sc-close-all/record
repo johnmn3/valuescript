@@ -26,7 +26,9 @@ inline vs.jit-wasm/w5-emit-sc-close-pass
 inline vs.jit-wasm/w5-sc-base
 inline vs.jit-wasm/w5-sc-raw-mt?
 inline vs.jit-wasm/w5-sc-raw-park
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5 :long] [:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6 :long] [:Arith :sub t2 :long t9] [:Arith :sub t5 :long t7] [:Arith :sub t6 :long t8] [:Counted [:or :nil t1]] [:Join t9 t7 t5] [:Join t9 t8 t6] [:Seqable [:or :nil t1] t10]] [:fn [[t0 [:or :nil t1] t2 t3 t4] [:or :keyword :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add [:any [:arity "vs.core/num-add" 3]] t5 t6] [:Arith :add [:any [:arity "vs.core/num-add" 3]] t7 t8] [:Arith :sub :long t9 t10] [:Arith :sub t2 :long t13] [:Arith :sub t5 :long t11] [:Arith :sub t7 :long t12] [:Counted [:or :nil t1]] [:Join :long t14 t15] [:Join t10 :long :long] [:Join t13 t11 t5] [:Join t13 t12 t7] [:Join t15 :long t9] [:Seqable [:or :nil t1] t14]] [:fn [[t0 [:or :nil t1] t2 t3 t4] [:any [:no-summary "vs.jit.wasm-builder/local-get"]]]]]
 caps
+effect 5 read-cell,io,any
+own 5 s,s,b,b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

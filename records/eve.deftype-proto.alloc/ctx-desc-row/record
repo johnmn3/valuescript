@@ -28,11 +28,13 @@ leaf fn 21 "eve.deftype-proto.coalesc/row-of"
 leaf fn 22 "nth"
 leaf fn 23 "vs.core/rt-vec-lit"
 leaf fn 24 "vs.core/num-long"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :nil [:tuple [:any [:interop "aget"]] :nil [:any [:interop "aget"]] :nil [:any [:interop "aget"]] :nil] [:tuple [:any [:interop "aget"]] [:any [:interop "aget"]] [:any [:interop "aget"]] [:any [:interop "aget"]] [:any [:interop "aget"]] [:any [:interop "aget"]]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.alloc/ctx-desc-row" ["ctx" "slab-offset"] [1 :let "ci" [2 :call "eve.deftype-proto.alloc/decode-class-idx" [3 :var "slab-offset"]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "ci"] [7 :const "#'eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"]] [8 :call "eve.deftype-proto.alloc/desc-handle" [9 :var "ctx"] [10 :var "ci"] [11 :call "eve.deftype-proto.alloc/decode-block-idx" [12 :var "slab-offset"]]] [13 :if [14 :any "no-axiom =="] [15 :let "when_let__0" [16 :any "no-axiom clojure.core/aget"] [17 :if [18 :var "when_let__0"] [19 :let "r" [20 :var "when_let__0"] [21 :let "when_let__0'1" [22 :call "eve.deftype-proto.coalesc/row-of" [23 :var "r"] [24 :call "eve.deftype-proto.alloc/decode-block-idx" [25 :var "slab-offset"]]] [26 :if [27 :var "when_let__0'1"] [28 :let "vec__0" [29 :var "when_let__0'1"] [30 :let "co" [31 :any "no-axiom clojure.core/nth"] [32 :let "fo" [33 :any "no-axiom clojure.core/nth"] [34 :let "po" [35 :any "no-axiom clojure.core/nth"] [36 :op "vector" ["any" "any" "any" "any" "any" "any"] [37 :var "r"] [38 :var "co"] [39 :var "r"] [40 :var "fo"] [41 :var "r"] [42 :var "po"]]]]]] [43 :const nil]]]] [44 :const nil]]] [45 :const nil]]]]]
 cost none :callee 2
 caps
 cons alloc raw-memory
+effect 2 alloc,any
+own 2 s,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

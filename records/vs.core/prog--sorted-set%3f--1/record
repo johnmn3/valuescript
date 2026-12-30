@@ -5,7 +5,9 @@ span sha256:43e9ee4fb76cda98497ac333347ffef1a28393e67114cacf353e9e96014f79b0 85
 module fn fn.wasm sha256:61b7ff7059755999282c332ef3bf9afa42693a8361c49670c769566ce47276d3 478 kind=1
 leaf fn 0 "vs.core/rt-set?"
 leaf fn 1 "vs.core/rt-sorted?"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-sorted?"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
+effect 1 -
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

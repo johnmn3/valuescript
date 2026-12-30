@@ -6,8 +6,10 @@ module fn fn.wasm sha256:42f7bf86974af6cc3af484bf2ce5f4a6e8898fa65330de48018c1a9
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.jit.runtime-abi/wext-frame-open-x"
 inline vs.jit.runtime-abi/wext-frame-open-ex
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Conj t3 :long t4] [:Conj t5 t6 t7] [:Conj t8 [:any :ambiguous] t11] [:Conj t8 t9 t10] [:Counted t12] [:Counted t13] [:Counted t3] [:Join [:tuple t2 :long :long :long :long] [:tuple t2] t12] [:Join [:tuple] t10 t8] [:Join [:tuple] t7 t5] [:Join t3 t11 t13] [:Join t5 t4 t3] [:Seqable t12 t6] [:Seqable t13 :long] [:Seqable t3 t9]] [:fn [[t0 [:or :nil t1] t2] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t3 :long t4] [:Conj t5 t6 t7] [:Counted t8] [:Join [:tuple t2 :long :long :long :long] [:tuple t2] t8] [:Join [:tuple] t7 t5] [:Join t5 t4 t3] [:Seqable t8 t6]] [:fn [[t0 [:or :nil t1] t2] :nil]]]
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

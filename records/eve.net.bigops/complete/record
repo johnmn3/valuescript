@@ -12,9 +12,11 @@ leaf fn 5 "\x02:modinv"
 leaf fn 6 "clo-7d4c21132248200a"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Get t0 [:key :modinv] t20] [:Get t0 [:key :modpow] t21] [:Get t1 [:key :eq] [:fn [[t2 t3] t4]]] [:Get t1 [:key :int] [:fn [[:long] t3]]] [:Get t1 [:key :mod] [:fn [[t2 t11] t12]]] [:Get t1 [:key :mul] [:fn [[t13 t14] t15]]] [:Get t1 [:key :quot] [:fn [[t2 t14] t13]]] [:Get t1 [:key :sub] [:fn [[t2 t15] t17]]] [:Get t1 [:key :zero?] [:fn [[t14] t18]]] [:Get t5 [:key :even?] [:fn [[[:any :ambiguous]] t6]]] [:Get t5 [:key :int] [:fn [[:long] t7]]] [:Get t5 [:key :mod] [:fn [[t8 t9] t10]]] [:Get t5 [:key :mul] [:fn [[t10 t10] t8]]] [:Get t5 [:key :quot] [:fn [[[:any :ambiguous] t7] t16]]] [:Get t5 [:key :zero?] [:fn [[[:any :ambiguous]] t19]]] [:Join [:map :keyword t23] t0 t5] [:Join [:map :keyword t24] t0 t1] [:Join t11 t14 t2] [:Join t12 :nil t22] [:Join t12 t17 t14] [:Join t3 t14 t2] [:Join t3 t17 t14] [:Join t7 t10 t10] [:Seqable t0 [:tuple :keyword t23]] [:Seqable t0 [:tuple :keyword t24]]] [:fn [[t0] [:any :ambiguous]]]]
 pipeline abi modules 425 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.net.bigops/complete" ["ops"] [1 :let "G__0" [2 :var "ops"] [3 :let "G__0'1" [4 :if [5 :any "no-axiom nil?"] [6 :any "no-axiom assoc"] [7 :var "G__0"]] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom assoc"] [11 :var "G__0'1"]]]]]
 cost none :any 5
 caps
+effect 1 any
+own 1 s -> shared
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

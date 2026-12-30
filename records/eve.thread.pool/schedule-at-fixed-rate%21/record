@@ -12,11 +12,15 @@ leaf fn.1 3 "vs.core/rt-ptc-fn"
 leaf fn.1 4 "\x02:rate"
 leaf fn.1 5 "vs.core/rt-vec-lit"
 leaf fn.1 6 "apply"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t2 t9] [:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t7 t10]] [:fn [[t0 t1 t2 t3] [:any :call-any]] [[t4 t5 t6 t7 t8] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add :long t2 t9] [:Arith :add :long t7 t10]] [:fn [[t0 t1 t2 t3] [:any :call-any]] [[t4 t5 t6 t7 t8] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.pool/schedule-at-fixed-rate!" [] [1 :any "no typed core"]]
 cost none :any 1
 caps wasi:clocks/wall-clock
 caps-path wasi:clocks/wall-clock eve.thread.pool/schedule-at-fixed-rate! eve.thread.pool/schedule-at-fixed-rate! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+effect 4 any
+own 4 s,s,b,s -> shared
+effect 5 any
+own 5 s,s,s,b,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

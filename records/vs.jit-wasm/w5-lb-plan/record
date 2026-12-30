@@ -54,9 +54,11 @@ inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-t1-off
 inline vs.jit-wasm/w5-t1-slot
 inline vs.jit-wasm/w5-why-line
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:or :long :string]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49] [[:Arith :sub :long t4 t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t10 t15] [:Join :long t11 t12] [:Join :long t13 t14] [:Join :long t15 t18] [:Join :long t16 t17] [:Join :long t18 t11] [:Join :long t19 t20] [:Join :long t21 t19] [:Join :long t22 t23] [:Join :long t24 t25] [:Join :long t26 t24] [:Join :long t27 t28] [:Join :long t7 t8] [:Join :long t9 t10] [:Join :nil t29 t30] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join [:tuple t4 t4] :nil t29] [:Join t19 :long t33] [:Join t19 t31 t38] [:Join t19 t33 t42] [:Join t19 t42 t43] [:Join t20 t36 t39] [:Join t20 t38 t44] [:Join t22 :long t31] [:Join t22 t39 t45] [:Join t23 t45 t22] [:Join t24 :long t34] [:Join t24 t32 t40] [:Join t24 t34 t46] [:Join t24 t46 t47] [:Join t25 t37 t41] [:Join t25 t40 t48] [:Join t27 :long t32] [:Join t27 t41 t49] [:Join t28 t49 t27] [:Join t31 t14 t36] [:Join t32 t17 t37] [:Join t4 :long t9] [:Join t43 t44 t21] [:Join t47 t48 t26] [:Join t5 :long :long] [:Join t8 :long t4] [:Join t9 t12 t35] [:Join t9 t35 t13] [:Join t9 t35 t16] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:or :long :string]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-lb-plan vs.jit-wasm/w5-rng-loop-env vs.jit-wasm/w5-f3r? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
+effect 4 alloc,read-cell,write-cell,io,any
+own 4 s,s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

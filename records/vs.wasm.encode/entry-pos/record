@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/entry-pos
 source src/vs/wasm/encode.vs
 span sha256:9fb13179c33afd27b609abb50cccb4f0a16e58c69bc1ed559775ab2c613adc16 289
-module fn fn.wasm sha256:5296f3f9fa0dcb4546fffdf8c2cd66ed126b79d4898fb08867d2c0175871aefa 4015 kind=1
+module fn fn.wasm sha256:255deeaf3d4d82a6e2f75765383c1087e4375e5ef12f6f93fb2c82c53752c785 4043 kind=1
 leaf fn 0 "vs.wasm.backend/gap-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -26,8 +26,11 @@ leaf fn 19 "\x01wasm\x00defn"
 leaf fn 20 "vs.core/num-ge"
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/refuse!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
 caps
 cons alloc
+effect 2 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 2 s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

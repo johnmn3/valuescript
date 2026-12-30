@@ -10,9 +10,11 @@ leaf fn 3 "vs.jit-wasm/w5-emit-raw-read-var"
 leaf fn 4 "vs.jit-wasm/w5-charcode-operand?"
 leaf fn 5 "vs.jit-wasm/w5-emit-charcode-operand"
 leaf fn 6 "vs.jit-wasm/w5-emit-num-f64-host"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t1] :long t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Counted [:or :nil t1]] [:Join :long t6 t2] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join t2 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-num-f64 vs.jit-wasm/w5-raw-read? vs.jit-wasm/w5-f3j? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,io,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

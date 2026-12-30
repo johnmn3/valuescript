@@ -18,8 +18,10 @@ leaf fn 11 "vs.jit-wasm/w5-typed-calls-set!"
 leaf fn 12 "vs.jit-wasm/w5-typed-def-set!"
 inline vs.jit-wasm/w5-ty-def-set!
 inline vs.jit-wasm/w5-unboxed-set!
-type 1 [:all [t0 t1 t2] [[:Join :long t2 :long] [:Join [:or :nil t0] :long [:or :nil t2]] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any :ambiguous]] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
+type 1 [:all [t0 t1 t2] [[:Join :long t2 :long] [:Join [:or :nil t0] :long [:or :nil t2]] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.analyzer/ty-typed-sigs"]]] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,any r:g:vs.jit-wasm/w5-typed-sigs-fn r:g:vs.jit-wasm/w5-unboxed-fn w:g:vs.jit-wasm/w5-ty-def-nid w:g:vs.jit-wasm/w5-typed-def w:g:vs.jit-wasm/w5-unboxed-def
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

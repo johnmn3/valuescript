@@ -22,5 +22,7 @@ type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]] :nil] [:any [:no-
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/f6-direct-top vs.analyzer/f6-direct-walk vs.analyzer/f6-direct-arm-a vs.analyzer/f6-direct-a-site vs.analyzer/rd-f1-site vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc
+effect 3 alloc,read-cell,write-cell,io,any
+own 3 b,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

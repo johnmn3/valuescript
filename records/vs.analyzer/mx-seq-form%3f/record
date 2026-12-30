@@ -5,5 +5,7 @@ span sha256:ad099a2409dd2bce0d9131055da450eba30003be9260c6d3ebe838138cd2b97b 60
 module fn fn.wasm sha256:6bf001612381ed4e798564fab5d6e18a78458aaec60384450b5037eb63da6825 496 kind=1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-vector?"]]]]]
 caps
+effect 1 -
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

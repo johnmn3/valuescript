@@ -68,8 +68,10 @@ leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
 leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
 inline vs.core/prog--get--2
 inline vs.core/prog-h-fold-slice-key
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] t1]] [:any [:no-summary "vs.core/rt-seq-from"]] t2 [:fn [[] t3]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:tuple [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] t1]] :keyword :long :long :long] :nil t4] [:Join [:tuple [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] t1]] :keyword :long [:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-struct-get"]]] t5 [:any [:no-summary "vs.core/rt-seqat"]]] [:Join [:tuple [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] t1]] :keyword :long] t4 t5]] [:fn [[t0 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] t1]] [:any [:no-summary "vs.core/rt-seq-from"]] t2 [:fn [[] t3]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
 caps
 cons alloc
+effect 5 alloc,read-cell,write-cell,throw,io,any latent=0,1,4
+own 5 b,s,s,c,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

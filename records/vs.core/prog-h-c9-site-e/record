@@ -24,7 +24,7 @@ leaf clo-e83423d216f98778 1 "\x02:vs.fold/none"
 leaf clo-e83423d216f98778 2 "vs.core/rt-ident?"
 leaf clo-e83423d216f98778 3 "\x02:vs.fold/none--empty"
 inline vs.core/file-range?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[:long [:any [:no-summary "vs.core/rt-nil"]] t0 t1 [:any [:no-summary "vs.core/rt-var-get"]] t2 t3] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[:long :nil t0 t1 [:any [:no-summary "vs.core/rt-var-get"]] t2 t3] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 typed 0 long,any,any,any,any,any,any>any fn$t0
 typed 1 double,any,any,any,any,any,any>any fn$t1
 caps wasi:cli/stderr wasi:cli/stdout wasi:filesystem/preopens wasi:filesystem/types wasi:io/streams
@@ -34,5 +34,7 @@ caps-path wasi:filesystem/preopens vs.core/prog-h-c9-site-e vs.core/prog-h-c9-si
 caps-path wasi:filesystem/types vs.core/prog-h-c9-site-e vs.core/prog-h-c9-site-s vs.core/prog-h-c9-slice vs.core/prog-h-file-slice-fold vs.core/fr-open-stamped wasi/open
 caps-path wasi:io/streams vs.core/prog-h-c9-site-e vs.core/prog-h-c9-site-s vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 7 alloc,read-cell,write-cell,throw,io,any latent=1,2,5
+own 7 s,s,s,s,s,s,s -> shared
 layout value collection
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

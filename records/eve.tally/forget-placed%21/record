@@ -73,9 +73,9 @@ leaf fn 66 "clo-73b99b7f9a656323"
 leaf fn 67 "clo-bc30b6322f0d979a"
 leaf fn 68 "try-runtime"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.tally/forget-placed!" ["sio" "root-off"] [1 :let "root" [2 :call "eve.deftype-proto.alloc/domain-root" [3 :var "sio"]] [4 :let "lockf166983924_r0" [5 :call "eve.host/lock!" [6 :const "#'eve.tally/placed-registrations"]] [7 :any "op try"]]]]
 cost none :callee 2
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

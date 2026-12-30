@@ -59,9 +59,11 @@ inline vs.analyzer/lu-x?
 inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-next-n
 inline vs.analyzer/shape-off?
-type 1 [:all [t0] [] [:fn [[:nil [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[:nil [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/lu-let-form vs.analyzer/shape-off? System/getenv
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,io,any r:g:vs.analyzer/eo-mode r:g:vs.analyzer/eo-table r:g:vs.analyzer/lu-encl r:g:vs.analyzer/lu-fresh r:g:vs.analyzer/lu-noret r:g:vs.analyzer/mx-gensym-n r:g:vs.analyzer/mx-gensym-tag r:g:vs.analyzer/mx-table r:g:vs.analyzer/shape-off-keys w:g:vs.analyzer/eo-mode w:g:vs.analyzer/lu-encl w:g:vs.analyzer/mx-gensym-n w:g:vs.analyzer/shape-off-keys
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

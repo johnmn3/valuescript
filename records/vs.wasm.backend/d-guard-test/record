@@ -2,12 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-guard-test
 source src/vs/wasm/backend.vs
 span sha256:eb71daaa0019faa39d7d8d2742ea91f0a7ff721e3b6dc593eaf261bfc6f6603a 154
-module fn fn.wasm sha256:cb45059de22980c675c74e7cee9e425939079bd6447bfe31d1ca1cc6d4346786 580 kind=1
+module fn fn.wasm sha256:1444bfb17b43aee32fbcb4a5b74223df3c37d21476ea6e8cc466257d396b59f7 371 kind=1
 leaf fn 0 "vs.wasm.backend/d-guard-test-f"
-leaf fn 1 "vs.core/rt-lng-bits"
-type 1 [:fn [[:long :long :long :long] :nil]]
-typed 0 long,long,long,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3] [:or :nil t4]]]]
 caps
 cons alloc
+effect 4 alloc,any
+own 4 s,s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

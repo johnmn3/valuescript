@@ -4,8 +4,10 @@ source src/vs/core.vs
 span sha256:83561ace11a3278b26a2a50eba2913d388dd46c656416e0bd332ce1aa65f277e 66
 module fn fn.wasm sha256:407c12ae61e47728f1817f6473895b96fd0fbe1eb9b67aa44862b6a3b9865c46 360 kind=1
 leaf fn 0 "vs.core/prog-h-reductions"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-call2"]] [:any :call-any]] [:any [:no-summary "vs.core/rt-acclist"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-acclist"]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,any latent=0
+own 3 s,s,s -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

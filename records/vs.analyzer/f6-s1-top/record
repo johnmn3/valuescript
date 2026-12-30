@@ -28,8 +28,10 @@ leaf fn 21 "vs.analyzer/reader-symbol"
 leaf fn 22 "vs.macros/f6-cap-defn"
 leaf fn 23 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.macros/f6-identity-wrap"]]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/f6-emitted r:g:vs.analyzer/f6-pa-emitted w:g:vs.analyzer/f6-emitted w:g:vs.analyzer/f6-pa-emitted
+own 4 s,s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

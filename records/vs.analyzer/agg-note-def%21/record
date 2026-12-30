@@ -41,8 +41,10 @@ leaf fn 34 "vs.analyzer/accumulator-4"
 inline vs.analyzer/agg-vec-append
 inline vs.analyzer/agg-verdict-of
 inline vs.analyzer/f1-acc-from
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/agg-def-epochs r:g:vs.analyzer/agg-defs r:g:vs.analyzer/agg-mark-epoch r:g:vs.analyzer/auto-walk-busy r:g:vs.analyzer/f1-verdicts r:g:vs.analyzer/f1-walk-q w:g:vs.analyzer/agg-def-epochs w:g:vs.analyzer/agg-defs
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

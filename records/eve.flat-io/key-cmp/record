@@ -31,9 +31,11 @@ leaf fn 24 "binary?"
 leaf fn 25 "vs.core/num-double"
 leaf fn 26 "aget"
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long :long]] [:fn [[t0 t1 :long t2] :long]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat-io/key-cmp" ["c" "off" "n" "k"] [1 :let "kb" [2 :call "eve.encoding/utf8-bytes" [3 :var "k"]] [4 :let "kn" [5 :any "no-axiom alength"] [6 :let "sc" [7 :if [8 :op "<" ["raw" "raw"] [9 :var "n"] [10 :const 256]] [11 :const 5] [12 :const 6]] [13 :let "kc" [14 :if [15 :op "<" ["raw" "raw"] [16 :var "kn"] [17 :const 256]] [18 :const 5] [19 :const 6]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "sc"] [23 :var "kc"]] [24 :const -1] [25 :if [26 :op ">" ["raw" "raw"] [27 :var "sc"] [28 :var "kc"]] [29 :const 1] [30 :let "lc" [31 :call "eve.flat-io/len-cmp" [32 :var "n"] [33 :var "kn"]] [34 :if [35 :any "no-axiom vs.core/num-zero?"] [36 :call "eve.flat-io/bytes-cmp" [37 :var "c"] [38 :var "off"] [39 :var "n"] [40 :var "kb"] [41 :const 0] [42 :var "kn"]] [43 :var "lc"]]]]]]]]]]
 cost none :callee 2
 caps
+effect 4 any
+own 4 s,s,s,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

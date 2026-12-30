@@ -21,5 +21,7 @@ inline vs.analyzer/f6-direct-pushv
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,any
+own 2 s,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

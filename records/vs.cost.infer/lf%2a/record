@@ -17,5 +17,7 @@ leaf clo-815f39bd6fa94d68 1 "vs.cost.infer/r*"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t1 [:key :coef] t2] [:Get t1 [:key :const] t3] [:Seqable t0 t7] [:Seqable t2 t5] [:Seqable t3 t4] [:Seqable t5 t6]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
+effect 2 alloc,throw,any
+own 2 b,s -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

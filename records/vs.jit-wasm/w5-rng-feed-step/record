@@ -20,8 +20,10 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-rng-lit
 inline vs.jit-wasm/w5-rung-op
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-feed-step vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+effect 2 read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
+own 2 s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

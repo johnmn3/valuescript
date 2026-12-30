@@ -2,8 +2,11 @@ vs-record 1
 name vs.jit-wasm/-ir-slab-type-key
 source src/vs/jit_wasm.vs
 span sha256:3feff0dd39f7a7d6160543f64acd86027b8c2f76ac5e671b86483733487c7c27 54
-module fn fn.wasm sha256:920c09d1043e678fec55ea3dc381bc03f6baaa8f89e902c835e59ef1689b1f4f 393 kind=1
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+module fn fn.wasm sha256:324650f9727f7d4b960fd37f5216593d263631a83a8137e52c007a652e1b1c13 418 kind=1
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 read-cell r:p0
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

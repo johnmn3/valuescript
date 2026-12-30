@@ -20,11 +20,13 @@ leaf fn 13 "rseq"
 leaf fn 14 "vec"
 leaf fn 15 "eve.net.ell2/P-BE"
 leaf fn 16 "eve.net.ed25519/unpack25519"
-type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long] [:any :ambiguous]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any [:interop "persistent!"]] [:any [:interop "persistent!"]] [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long] [:any [:interop "persistent!"]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.net.ell2/map-to-curve" ["modpow" "u"] [1 :call "eve.net.ell2/affine->point" [2 :var "modpow"] [3 :call "eve.net.ell2/map-to-curve-elligator2-edwards25519" [4 :var "modpow"] [5 :var "u"]]]]
 cost none :callee 3
 caps
 cons alloc
+effect 2 alloc,any latent=0
+own 2 b,s -> fresh
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

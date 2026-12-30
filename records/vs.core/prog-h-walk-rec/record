@@ -6,11 +6,13 @@ module fn fn.wasm sha256:2d00a53842da3726c08f837e6b1cb643e31ed96c6579996c7c03675
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-walk-kids"
 leaf fn 2 "vs.core/prog-h-walk-node"
-type 1 [:all [t0] [] [:fn [[[:or :boolean :nil] t0 [:any :recursive-type] [:any :call-any]] [:any [:no-summary "vs.core/rt-call1"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:any :call-any] t2] [:Join t2 :nil t3]] [:fn [[[:or :boolean :nil] t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/rt-call1"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-walk-rec vs.core/prog-h-walk-node vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-walk-rec vs.core/prog-h-walk-node vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog-h-walk-rec vs.core/prog-h-walk-node vs.core/rt-write
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,io,any latent=2
+own 4 b,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

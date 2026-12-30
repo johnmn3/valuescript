@@ -33,8 +33,10 @@ leaf clo-d98d86ad943fb049 0 "vs.cost.infer/sum-rest-ok?"
 leaf clo-c784210ecb06f87b 0 "nth"
 leaf clo-c784210ecb06f87b 1 "vs.cost.infer/sum-rest-ok?"
 inline vs.cost.infer/m-has?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "second"]] [:or :nil t0]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t0 t3 t2] [:Join t1 [:or :nil t6] t5] [:Join t2 t3 t4] [:Join t5 [:or :nil t6] [:or :nil t6]] [:Seqable [:or :nil t3] t3] [:Seqable t3 t3] [:Seqable t4 t3]] [:fn [[t0 t1] [:or :boolean :nil]]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

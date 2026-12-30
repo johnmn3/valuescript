@@ -3,27 +3,12 @@ name vs.jit-wasm/mb-set-remap
 source src/vs/jit_wasm.vs
 span sha256:c63a95e045ac56a88f0e2496a17aac76076d6d53707461ccb7553b3e57211ca3 130
 module fn fn.wasm sha256:27f4d2473c5a08cd9f98a8c62118dea7471d76f18e034726f8ee57ee218c2d73 543 kind=1
-module meta meta.wasm sha256:2e3fde4d352d4d831af1f5cfec1cb790ffc0076b23313a8f9c42d666d25e3679 692 kind=0
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.core/num-int"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-map-put"
-leaf meta 0 "vs.jit-wasm/mb-set-remap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mb-set-remap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01slot"
-leaf meta 11 "\x01idx"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
 caps
+effect 3 io,any
+own 3 s,s,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

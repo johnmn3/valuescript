@@ -12,8 +12,10 @@ leaf fn 5 "mul"
 leaf fn 6 "vs.macros/f6-xf-bounds-ok"
 leaf fn 7 "vs.macros/f6-lattice"
 inline vs.macros/-val-eq
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :nil t5 t6] [:Join :nil t6 t4] [:Join :nil t7 t8] [:Join :nil t8 t5] [:Join [:or :nil t3] [:or :nil t1] t9] [:Join t10 t9 t7] [:Join t9 :nil t10]] [:fn [[[:or :nil t0] [:or :nil t1] t2 [:or :nil t3]] t4]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :nil t5 t6] [:Join :nil t6 t4] [:Join :nil t7 t8] [:Join :nil t8 t5] [:Join [:or :nil t3] [:or :nil t1] t9] [:Join t10 t9 t7] [:Join t9 :nil t10]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] t4]]]
 caps
 cons alloc
+effect 4 alloc
+own 4 b,c,b,c -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

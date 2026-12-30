@@ -48,8 +48,10 @@ inline vs.analyzer/ksr-def-entry
 inline vs.analyzer/ksr-qname
 inline vs.analyzer/ksr-vec-has-sym?
 inline vs.analyzer/ksr-walk-generic
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/ksr-defs r:g:vs.analyzer/ksr-recs r:g:vs.analyzer/ksr-sites r:g:vs.analyzer/ksr-temps w:g:vs.analyzer/ksr-sites w:g:vs.analyzer/ksr-temps
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

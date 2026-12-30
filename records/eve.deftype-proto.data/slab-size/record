@@ -15,9 +15,11 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/rt-str2-door"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 pipeline abi modules 167 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.data/slab-size" ["class-idx"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :op "=" ["raw" "raw"] [5 :var "case__0"] [6 :const 0]] [7 :const 32] [8 :if [9 :op "=" ["raw" "raw"] [10 :var "case__0"] [11 :const 1]] [12 :const 64] [13 :if [14 :op "=" ["raw" "raw"] [15 :var "case__0"] [16 :const 2]] [17 :const 128] [18 :if [19 :op "=" ["raw" "raw"] [20 :var "case__0"] [21 :const 3]] [22 :const 256] [23 :if [24 :op "=" ["raw" "raw"] [25 :var "case__0"] [26 :const 4]] [27 :const 512] [28 :if [29 :op "=" ["raw" "raw"] [30 :var "case__0"] [31 :const 5]] [32 :const 1024] [33 :if [34 :op "=" ["raw" "raw"] [35 :var "case__0"] [36 :const 6]] [37 :const 1] [38 :any "op throw"]]]]]]]]]]
 cost none :any 2
 caps
+effect 1 -
+own 1 b -> scalar
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

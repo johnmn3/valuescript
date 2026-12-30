@@ -30,9 +30,9 @@ leaf fn 23 "vs.core/prog--str--2"
 leaf fn 24 "cons"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Assoc t1 :long [:any [:no-summary "vs.core/prog--nth--2"]] t2] [:Counted t3] [:Join [:vec t4] t2 t1] [:Join t0 :nil t3] [:Seqable t3 t4]] [:fn [[t0] [:any :apply-unknown]]]]
 pipeline abi modules 80 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.Double/limbs->digits" ["limbs"] [1 :let "str__h8" [2 :const :other] [3 :loop [["ls" [4 :var "limbs"]] ["groups" [5 :op "vector" []]]] [6 :let "ls'1" [7 :call "java.lang.Double/limbs-trim" [8 :var "ls"]] [9 :if [10 :let "and__0" [11 :any "= of other than numbers and chars"] [12 :if [13 :var "and__0"] [14 :any "= of other than numbers and chars"] [15 :var "and__0"]]] [16 :if [17 :any "no-axiom empty?"] [18 :const :other] [19 :any "no-axiom apply"]] [20 :let "vec__0" [21 :call "java.lang.Double/limbs-divmod-1e9" [22 :var "ls'1"]] [23 :let "q" [24 :any "no-axiom clojure.core/nth"] [25 :let "r" [26 :any "no-axiom clojure.core/nth"] [27 :let "q'1" [28 :call "java.lang.Double/limbs-trim" [29 :var "q"]] [30 :let "g" [31 :any "no-axiom str"] [32 :let "g'1" [33 :if [34 :let "and__0'1" [35 :any "= of other than numbers and chars"] [36 :if [37 :var "and__0'1"] [38 :any "= of other than numbers and chars"] [39 :var "and__0'1"]]] [40 :var "g"] [41 :let "a__sdf1009611933_0" [42 :any "no-axiom apply"] [43 :let "b__sdf1009611933_0" [44 :var "g"] [45 :any "str of other than a text and a raw number"]]]] [46 :recur [47 :var "q'1"] [48 :any "no-axiom cons"]]]]]]]]]]]]]
 cost none :callee 7
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

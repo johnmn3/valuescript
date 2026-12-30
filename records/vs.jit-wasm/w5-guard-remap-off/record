@@ -6,5 +6,7 @@ module fn fn.wasm sha256:1ce4765a820073fa89af7844198133c064199c360502181f90c599b
 leaf fn 0 "_wbSlab"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/frame-set-slot-offset"]]]]]
 caps
+effect 1 write-cell,io w:p0
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

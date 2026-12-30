@@ -8,8 +8,10 @@ leaf fn 1 "vs.jit-wasm/windex"
 leaf fn 2 "vs.core/num-int"
 leaf fn 3 "vs.jit-wasm/mb-set-remap"
 leaf fn 4 "vs.jit.wasm-builder/-wasm-buffer-absent?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,io,any r:g:vs.jit-wasm/w5-typed-raw-watch w:g:vs.jit-wasm/w5-typed-raw-watch
+own 3 s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

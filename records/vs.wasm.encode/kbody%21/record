@@ -21,5 +21,7 @@ inline vs.wasm.encode/enc!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t2 t4 t4] [:Join t3 :nil [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Num t4]] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.compiler-utils/form-conj"]]] :nil]]]
 caps
 cons alloc
+effect 5 alloc,read-cell,write-cell,throw,io,any
+own 5 s,s,s,s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

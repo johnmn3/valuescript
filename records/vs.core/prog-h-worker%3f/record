@@ -5,5 +5,7 @@ span sha256:a05e8a985bce8321b99e18a4210024563ca1315661918cfe71995524b2b19dd9 30
 module fn fn.wasm sha256:10ade09323b05d09b202b22df21fd8a0fbb11fb5f9ce11d992c8e8eb99b39819 329 kind=1
 type 1 [:fn [[] :boolean]]
 caps
+effect 0 -
+own 0 - -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

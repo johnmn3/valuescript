@@ -25,8 +25,10 @@ leaf fn 18 "vs.analyzer/ty-pred-ins-into"
 leaf fn 19 "vs.analyzer/ty-cyc-vec"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-vvec-from
-type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :none]] [:fn [[t0] [:tuple]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Conj t2 t3 t4] [:Counted t0] [:Counted t2] [:Counted t3] [:Counted t5] [:Join [:tuple] [:vec t3] t18] [:Join [:tuple] t17 [:tuple]] [:Join [:tuple] t19 t22] [:Join [:tuple] t2 t5] [:Join [:tuple] t21 t20] [:Join [:tuple] t22 t23] [:Join [:tuple] t23 t21] [:Join [:tuple] t5 t1] [:Join [:tuple] t7 t2] [:Join t10 t2 t14] [:Join t11 t2 t13] [:Join t13 t14 t6] [:Join t15 t16 t17] [:Join t17 [:tuple] t19] [:Join t18 [:tuple] t15] [:Join t2 t12 t8] [:Join t2 t4 t11] [:Join t2 t6 t2] [:Join t2 t7 t12] [:Join t2 t8 t9] [:Join t2 t9 t10] [:Join t20 [:tuple] t16] [:Join t6 t2 t7] [:Seqable t0 t3] [:Seqable t2 t24] [:Seqable t3 t3]] [:fn [[t0] t1]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

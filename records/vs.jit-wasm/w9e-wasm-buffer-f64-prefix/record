@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-f64-prefix
 source src/vs/jit_wasm.vs
 span sha256:7dbba23c2552f451c21bc57e631b0c5a24489108e502f495bf02af1a00ce7834 226
-module fn fn.wasm sha256:dfaae799df255f0f3c9b9461e96acedf6429b14d145cfd56d4d35ec302839bf8 6571 kind=1
+module fn fn.wasm sha256:d02c01b6e2e49b022dacaf1524392a938cdc3e7c9197a5225a66b1c583db314e 6507 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 2 "vs.core/num-equals"
@@ -16,10 +16,12 @@ leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-double"
 inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w9e-tri-or
-type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 :long t3] [:Num t1]] [:fn [[[:or :nil t0] t1 t2 :long] :long]]]
-typed 0 any,long,long,long>long fn$t0
-typed 1 any,double,double,long>long fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub t2 :long t5] [:Join :long t6 t4] [:Join t3 :long t7] [:Join t7 t4 t6] [:Num t1]] [:fn [[[:or :nil t0] t1 t2 t3] t4]]]
+typed 0 any,long,long,any>any fn$t0
+typed 1 any,double,double,any>any fn$t1
 caps
 cons alloc
+effect 4 alloc,read-cell,any
+own 4 s,b,b,c -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

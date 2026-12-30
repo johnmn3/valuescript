@@ -6,11 +6,13 @@ module fn fn.wasm sha256:51e7101c66b420fbb18b9bf572457a0fba25533246357fecc5ece28
 leaf fn 0 "clo-06a0f89be4b49450"
 leaf fn 1 "mapcat"
 leaf fn 2 "vec"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get t1 [:key :name] :string] [:Get t1 [:key :offset] :string] [:Get t1 [:key :type-class] t2] [:Get t1 [:key :type-hint] t7] [:Get t3 [:key :type-class] t4] [:Get t3 [:key :type-hint] t8] [:Get t5 [:key :type-class] t6] [:Get t5 [:key :type-hint] t9] [:Join [:map :keyword t10] t1 t5] [:Join [:map :keyword t11] t1 t3] [:Seqable t0 t1] [:Seqable t1 [:tuple :keyword t10]] [:Seqable t1 [:tuple :keyword t11]]] [:fn [[t0 :string] [:vec [:any [:no-instance :Seqable "[:tuple :symbol t0]"]]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get t1 [:key :name] :string] [:Get t1 [:key :offset] :string] [:Get t1 [:key :type-class] t2] [:Get t1 [:key :type-hint] t7] [:Get t3 [:key :type-class] t4] [:Get t3 [:key :type-hint] t8] [:Get t5 [:key :type-class] t6] [:Get t5 [:key :type-hint] t9] [:Join [:map :keyword t10] t1 t5] [:Join [:map :keyword t11] t1 t3] [:Seqable t0 t1] [:Seqable t1 [:tuple :keyword t10]] [:Seqable t1 [:tuple :keyword t11]]] [:fn [[t0 :string] [:vec [:or :symbol [:list :string]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.sio/jvm-field-bindings" ["fields" "slab-off-expr"] [1 :any "no-axiom vec"]]
 cost none :any 1
 caps
 cons alloc
+effect 2 alloc
+own 2 c,s -> fresh
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

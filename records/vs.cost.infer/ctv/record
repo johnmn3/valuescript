@@ -28,8 +28,10 @@ leaf fn 21 "vs.cost.infer/kind-of"
 leaf fn 22 "\x02:true-of"
 leaf fn 23 "vs.cost.infer/in?"
 leaf fn 24 "\x02:false-of"
-type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :dom] t2]] [:fn [[t0 :none] [:or :keyword :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted [:or :nil t3]] [:Counted t2] [:Counted t3] [:Counted t4] [:Get t0 [:or :nil t3] t5] [:Get t5 [:key :dom] t6] [:Join [:or :nil t11] [:or :nil t12] t13] [:Join t1 t2 t8] [:Join t4 :nil t7] [:Join t6 [:or :nil :string] t4] [:Join t8 t2 t9] [:Join t9 t2 t10] [:Seqable t10 t2] [:Seqable t13 t3] [:Seqable t2 t11] [:Seqable t3 t12]] [:fn [[t0 t1] [:or :keyword :nil]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,any r:g:vs.cost.infer/record-types
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

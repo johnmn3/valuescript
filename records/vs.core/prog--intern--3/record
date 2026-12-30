@@ -4,11 +4,13 @@ source src/vs/core.vs
 span sha256:e36627801711394a5ef0bd9226b558f77b316eb95fb09662ad2351845e1d4e53 67
 module fn fn.wasm sha256:d1b1531f87851649817ed28f8d32911b183a8216a5bcb4e34cee4489fefe409b 374 kind=1
 leaf fn 0 "vs.core/prog-h-intern"
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any [:no-summary "vs.core/rt-cs-split"]]] [:any [:no-summary "vs.core/rt-var-named"]]]]]
+type 1 [:all [t0 t1 t2] [[:Join :string t1 t2] [:Join t0 :string t1]] [:fn [[t0 [:any :call-any] [:any [:no-summary "vs.core/rt-cs-split"]]] [:any [:no-summary "vs.core/rt-var-named"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--intern--3 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog--intern--3 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog--intern--3 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

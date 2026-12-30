@@ -6,7 +6,9 @@ module fn fn.wasm sha256:a50bece4aa5f1a5e7b967ba57d3b0c73273581d537ff47a257580c1
 leaf fn 0 "vs.core/prog--meta--1"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-ident?"
-type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-nil?"]]]]
+type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-fnth"]]] :boolean]]
 caps
+effect 2 any
+own 2 s,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

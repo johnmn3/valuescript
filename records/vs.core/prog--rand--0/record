@@ -4,9 +4,11 @@ source src/vs/core.vs
 span sha256:3dc9d7e049960306b9e46e86f88c1a8db1bbfb16ad37cd30d7b2af3f5f0d1528 42
 module fn fn.wasm sha256:d540d961ccc5c36ec0af3407bd3a915dee9ebcb25c1d05f8a0f58ddf20f7a7a3 345 kind=1
 leaf fn 0 "vs.core/num-rand"
-type 1 [:fn [[] [:any [:no-summary "vs.core/num-rand"]]]]
+type 1 [:fn [[] :double]]
 caps wasi:clocks/monotonic-clock
 caps-direct wasi:clocks/monotonic-clock vs.core/num-rand
 caps-path wasi:clocks/monotonic-clock vs.core/prog--rand--0 vs.core/num-rand
+effect 0 io
+own 0 - -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

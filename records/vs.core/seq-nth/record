@@ -8,8 +8,10 @@ leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "aget"
 leaf fn 4 "vs.core/num-equals"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :long] [:any [:no-summary "vs.core/vector-nth-arm"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :long] [:any [:interop "aget"]]]]]
 typed 0 any,any,any,long>any fn$t0
 caps
+effect 4 -
+own 4 b,b,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

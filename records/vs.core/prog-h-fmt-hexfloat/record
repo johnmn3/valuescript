@@ -28,8 +28,10 @@ leaf fn 21 "vs.core/num-gt"
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-rep
 inline vs.core/prog-h-fmt-upper
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :div t11 :double t12] [:Arith :div t5 :double t6] [:Arith :div t7 :double t8] [:Arith :div t9 :double t10] [:Arith :mul :long t13 t14] [:Arith :mul t15 :double t16] [:Arith :mul t17 :double t18] [:Arith :mul t19 :double t20] [:Arith :mul t22 :long t23] [:Arith :mul t9 :double t21] [:Arith :sub :long t14 t24] [:Arith :sub t13 [:any [:no-summary "vs.core/rt-strlen"]] t26] [:Arith :sub t25 :long t22] [:Arith :sub t3 [:any [:no-summary "vs.core/rt-strlen"]] t27] [:Join :long t28 t13] [:Join :long t4 t28] [:Join t1 t16 t15] [:Join t1 t18 t17] [:Join t1 t6 t5] [:Join t1 t8 t7] [:Join t15 t5 t29] [:Join t17 t7 t30] [:Join t19 t11 t25] [:Join t29 t1 t31] [:Join t31 t10 t32] [:Join t31 t12 t11] [:Join t31 t20 t19] [:Join t32 t21 t9]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-scat"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33] [[:Arith :div t11 :double t12] [:Arith :div t5 :double t6] [:Arith :div t7 :double t8] [:Arith :div t9 :double t10] [:Arith :mul :long t13 t14] [:Arith :mul t15 :double t16] [:Arith :mul t17 :double t18] [:Arith :mul t19 :double t20] [:Arith :mul t22 :long t23] [:Arith :mul t9 :double t21] [:Arith :sub :long t14 t24] [:Arith :sub t13 :long t25] [:Arith :sub t13 [:any [:no-instance :Num ":nil"]] t27] [:Arith :sub t26 :long t22] [:Arith :sub t3 :long t28] [:Join :long t29 t13] [:Join :long t4 t29] [:Join t1 t16 t15] [:Join t1 t18 t17] [:Join t1 t6 t5] [:Join t1 t8 t7] [:Join t15 t5 t30] [:Join t17 t7 t31] [:Join t19 t11 t26] [:Join t30 t1 t32] [:Join t32 t10 t33] [:Join t32 t12 t11] [:Join t32 t20 t19] [:Join t33 t21 t9]] [:fn [[t0 t1 t2 t3 t4] :string]]]
 caps
 cons alloc
+effect 5 alloc,throw,any
+own 5 b,s,b,b,s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

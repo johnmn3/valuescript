@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-dt1
 source src/vs/core.vs
 span sha256:4f99be11cd199caa83d24c594724d278c230763bbda2c63af9476f27366dd770 2909
-module fn fn.wasm sha256:8a5b49866fd60f30e782b3b287afb8bbed2260432e579473c6bcb631838cbb79 23770 kind=1
+module fn fn.wasm sha256:68411cb965c29293b4861b664d831795329eee762b7d94d8c12c46735cabb91b 19555 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-fmt-zp"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -34,9 +34,10 @@ leaf fn 27 "/"
 inline vs.core/prog--rem--2
 inline vs.core/prog-h-fmt-sp
 inline vs.core/prog-h-fmt-upper
-type 1 [:all [t0] [] [:fn [[t0 :long] [:any :call-any]]]]
-typed 0 any,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Join t1 :long t2] [:Join t10 :long t11] [:Join t11 :long t12] [:Join t12 :long t13] [:Join t13 :long t14] [:Join t14 :long t15] [:Join t15 :long t16] [:Join t16 :long t17] [:Join t17 :long t18] [:Join t18 :long t19] [:Join t19 :long t20] [:Join t2 :long t3] [:Join t20 :long t21] [:Join t3 :long t4] [:Join t4 :long t5] [:Join t5 :long t6] [:Join t6 :long t7] [:Join t7 :long t8] [:Join t8 :long t9] [:Join t9 :long t10]] [:fn [[t0 t1] [:any :call-any]]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

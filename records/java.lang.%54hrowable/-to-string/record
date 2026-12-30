@@ -10,10 +10,12 @@ leaf fn 3 ": "
 leaf fn 4 "str"
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] :string]]]
 pipeline abi modules 11 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.Throwable/-to-string" ["t"] [1 :let "m" [2 :call "vs.interop/invoke" [3 :var "t"] [4 :const :other]] [5 :let "n" [6 :call "vs.interop/class-name-of" [7 :var "t"]] [8 :if [9 :any "no-axiom nil?"] [10 :var "n"] [11 :any "no-axiom str"]]]]]
 cost none :callee 2
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,any r:g:vs.interop/-arity-ok r:g:vs.interop/-builtin r:g:vs.interop/-calls r:g:vs.interop/-chains r:g:vs.interop/-methods r:g:vs.interop/registry w:g:vs.interop/-arity-ok w:g:vs.interop/-builtin w:g:vs.interop/-calls w:g:vs.interop/-chains w:g:vs.interop/-methods w:g:vs.interop/-object-ids
+own 1 s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

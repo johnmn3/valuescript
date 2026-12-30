@@ -35,12 +35,14 @@ leaf fn 28 "vs.core/num-lt"
 leaf fn 29 "NaN?"
 leaf fn 30 "=="
 leaf fn 31 "vs.core/rt-dbl"
-type 1 [:all [t0] [[:Join :long [:or :nil t0] :long]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+type 1 [:all [t0] [[:Join :long [:or :nil t0] :long]] [:fn [[[:or :nil t0]] [:any [:no-instance :Num ":nil"]]]]]
 pipeline abi modules 80 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.Double/longBitsToDouble" ["n"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :call "java.lang.Number/number-arg!" [4 :var "n"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :let "neg" [10 :any "op < on a non-number"] [11 :let "hu" [12 :if [13 :var "neg"] [14 :any "op + on a non-number"] [15 :var "hi"]] [16 :let "be" [17 :op "quot" ["raw" "raw"] [18 :var "hu"] [19 :const 1048576]] [20 :let "mh" [21 :op "-" ["raw" "raw"] [22 :var "hu"] [23 :op "*" ["raw" "raw"] [24 :var "be"] [25 :const 1048576]]] [26 :let "mant" [27 :any "op + on a non-number"] [28 :let "mag" [29 :if [30 :any "= of other than numbers and chars"] [31 :if [32 :any "= of other than numbers and chars"] [33 :const :other] [34 :const :other]] [35 :if [36 :any "= of other than numbers and chars"] [37 :call "java.lang.Double/scale2" [38 :call "java.lang.Double/scale2" [39 :var "mant"] [40 :const -52]] [41 :const -1022]] [42 :call "java.lang.Double/scale2" [43 :op "+" ["box" "box"] [44 :const 1] [45 :call "java.lang.Double/scale2" [46 :var "mant"] [47 :const -52]]] [48 :op "-" ["box" "box"] [49 :var "be"] [50 :const 1023]]]]] [51 :if [52 :any "no-axiom NaN?"] [53 :var "mag"] [54 :if [55 :let "and__0" [56 :var "neg"] [57 :if [58 :var "and__0"] [59 :any "no-axiom =="] [60 :var "and__0"]]] [61 :const :other] [62 :if [63 :var "neg"] [64 :call "java.lang.Number/->double" [65 :op "-" ["box" "box"] [66 :const 0] [67 :var "mag"]]] [68 :call "java.lang.Number/->double" [69 :var "mag"]]]]]]]]]]]]]]]
 cost none :callee 3
 caps
 cons alloc
+effect 1 alloc,throw,any
+own 1 s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

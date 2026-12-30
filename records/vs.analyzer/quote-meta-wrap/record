@@ -23,8 +23,10 @@ leaf fn 16 "vs.analyzer/accumulator-3"
 leaf fn 17 "vs.analyzer/reader-form-meta-form"
 inline vs.analyzer/quote-meta-coll?
 inline vs.analyzer/user-def-meta?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/quote-meta-skip w:g:vs.analyzer/quote-meta-skip
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

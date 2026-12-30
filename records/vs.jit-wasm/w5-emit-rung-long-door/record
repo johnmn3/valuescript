@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-rung-long-door
 source src/vs/jit_wasm.vs
 span sha256:27de4827d3a725a6fa12bf2a3bfacabc7263c9890d65b11c3174f6ff6e85e0b4 637
 module fn fn.wasm sha256:71877c8e3861e158af2d200dfa8e05a70806bd6ac526b7103d28260f1429a88c 1365 kind=1
-module meta meta.wasm sha256:1a599d0ab515d993447ff23a789a8b72b9298ac97de46acf2e72f79dd2481c96 712 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.jit-wasm/-wcoff"
@@ -23,25 +22,11 @@ leaf fn 15 "vs.jit.wasm-builder/local-set"
 leaf fn 16 "vs.jit-wasm/w5-emit-lng-of"
 leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 18 "vs.jit-wasm/w5-emit-door-x-end"
-leaf meta 0 "vs.jit-wasm/w5-emit-rung-long-door"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-rung-long-door"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-mmap-scratch
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :nil]]]
 caps
+effect 3 io,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

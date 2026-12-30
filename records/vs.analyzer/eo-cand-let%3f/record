@@ -14,9 +14,11 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.analyzer/eo-cand-init?"
 leaf fn 9 "vs.analyzer/eo-cand-let?"
 inline vs.analyzer/eo-bare-sym-name
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/eo-cand-let? vs.analyzer/eo-cand-init? vs.analyzer/eo-oc-cand? vs.analyzer/zh-fresh-call? vs.analyzer/eo-on? System/getenv
 cons alloc
+effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/eo-mode r:g:vs.analyzer/eo-table w:g:vs.analyzer/eo-mode
+own 2 b,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

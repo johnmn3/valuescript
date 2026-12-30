@@ -39,9 +39,11 @@ leaf fn 32 "clo-8294b4b35068f6e6"
 leaf fn 33 "clo-b95962d2598f4206"
 leaf fn 34 "try-runtime"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Arith :min [:or :nil t1] t2 t3] [:Arith :mul t4 :long t5] [:Assoc t6 :long [:tuple :nil :nil] t7] [:Counted t8] [:Dissoc t6 :long t9] [:Get t11 [:key :pin-lock] t12] [:Get t11 [:key :pins] [:atom t6]] [:Get t11 [:key :root-r] t13] [:Get t11 [:key :slot-idx] t4] [:Get t6 :long [:or :nil t10]] [:Get t6 [:key :eve.atom/views] t8] [:Join :nil t14 :nil] [:Join [:map :keyword t17] t0 t11] [:Join [:or :nil t18] :nil t14] [:Join t1 :nil t2] [:Join t15 :nil [:or :nil t1]] [:Join t16 t6 t6] [:Join t7 t9 t16] [:Seqable t0 [:tuple :keyword t17]] [:Seqable t10 t19] [:Seqable t20 t18] [:Seqable t6 [:tuple t21 t20]] [:Seqable t8 [:tuple t15 t22]]] [:fn [[t0] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.atom/unpin-epoch!" ["ds"] [1 :if [2 :any "no-axiom not"] [3 :let "map__0" [4 :var "ds"] [5 :let "map__0'1" [6 :if [7 :any "no-axiom clojure.core/seq?"] [8 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [9 :var "map__0"]] [10 :let "root-r" [11 :any "dom get"] [12 :let "slot-idx" [13 :any "dom get"] [14 :let "pins" [15 :any "dom get"] [16 :let "pin-lock" [17 :any "dom get"] [18 :let "lockf519618109_r0" [19 :call "eve.host/lock!" [20 :var "pin-lock"]] [21 :any "op try"]]]]]]]] [22 :const nil]]]
 cost none :any 2
 caps
+effect 1 any
+own 1 s -> shared
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

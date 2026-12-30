@@ -1,0 +1,26 @@
+vs-record 1
+name clo-2fa8032d10e4aac4
+source vendor/eve/src/eve/jlog.cljc
+span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
+module clo-2fa8032d10e4aac4 clo-2fa8032d10e4aac4.wasm sha256:88d94c990cd045ca039a27a363ff1b1f6a9779db24e63b0821d8a82d8fed9399 3237 kind=1 cid=clo-2fa8032d10e4aac4 capc=0 argc=1 arity=65
+leaf clo-2fa8032d10e4aac4 0 "transient"
+leaf clo-2fa8032d10e4aac4 1 "vs.core/rt-indexed?"
+leaf clo-2fa8032d10e4aac4 2 "vs.core/rt-count-raw"
+leaf clo-2fa8032d10e4aac4 3 "vs.core/char-count"
+leaf clo-2fa8032d10e4aac4 4 "vs.core/rt-lng-bits"
+leaf clo-2fa8032d10e4aac4 5 "vs.core/rt-nth-door"
+leaf clo-2fa8032d10e4aac4 6 "vs.core/prog--nth--2"
+leaf clo-2fa8032d10e4aac4 7 "nth"
+leaf clo-2fa8032d10e4aac4 8 "vs.core/rt-vec-lit"
+leaf clo-2fa8032d10e4aac4 9 "vs.core/rt-conj-door"
+leaf clo-2fa8032d10e4aac4 10 "vs.core/prog--conj!--2"
+leaf clo-2fa8032d10e4aac4 11 "reduced?"
+leaf clo-2fa8032d10e4aac4 12 "unreduced"
+leaf clo-2fa8032d10e4aac4 13 "vs.core/rt-range-parts"
+leaf clo-2fa8032d10e4aac4 14 "vs.core/num-long"
+leaf clo-2fa8032d10e4aac4 15 "seq"
+leaf clo-2fa8032d10e4aac4 16 "first"
+leaf clo-2fa8032d10e4aac4 17 "next"
+leaf clo-2fa8032d10e4aac4 18 "persistent!"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

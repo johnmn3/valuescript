@@ -14,8 +14,10 @@ leaf fn 6 "clo-8138f8e576871ad6"
 leaf fn 7 "vs.core/rt-call0"
 leaf fn 8 "vs.core/rt-rethrow"
 leaf clo-8138f8e576871ad6 0 "vs.core/rt-call1"
-type 1 [:fn [[[:fn [[] [:any [:no-summary "vs.core/rt-call0"]]]] [:any [:no-summary "vs.core/rt-nil"]] [:fn [[] [:any [:no-summary "vs.core/rt-bind-pop"]]]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
+type 1 [:fn [[[:fn [[] [:any [:no-summary "vs.core/rt-call0"]]]] :nil [:fn [[] [:any [:no-summary "vs.core/rt-bind-pop"]]]]] [:any [:no-summary "vs.core/rt-try0"]]]]
 caps
 cons alloc
+effect 3 alloc,throw,any latent=1,2
+own 3 s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

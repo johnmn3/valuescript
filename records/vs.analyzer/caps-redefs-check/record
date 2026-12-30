@@ -25,8 +25,10 @@ leaf fn 18 "vs.analyzer/make-vector"
 leaf fn 19 "vs.analyzer/accumulator-3"
 inline vs.analyzer/caps-row-form
 inline vs.analyzer/caps-sym
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Seqable t1 t4] [:Seqable t4 [:any [:no-summary "form-nth"]]]] [:fn [[t0 t1 t2 t3 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Conj t5 t6 t7] [:Conj t8 t6 t9] [:Counted t10] [:Counted t1] [:Join :nil [:or :nil t14] [:or :nil t10]] [:Join :nil t11 t12] [:Join :nil t5 t11] [:Join :nil t8 t13] [:Join [:or :nil [:tuple] [:vec [:any [:no-summary "form-nth"]]]] t7 t5] [:Join [:tuple] t19 [:or :nil t14]] [:Join [:tuple] t9 t8] [:Join t12 t18 t19] [:Join t13 [:tuple] t18] [:Join t15 t16 t17] [:Join t4 [:or :nil t20] [:or :nil t20]] [:Seqable t1 t21] [:Seqable t10 t16] [:Seqable t14 t6] [:Seqable t21 t15]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
+effect 5 alloc,read-cell,any r:g:vs.analyzer/eo-table
+own 5 s,s,s,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

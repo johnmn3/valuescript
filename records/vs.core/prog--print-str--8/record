@@ -4,8 +4,10 @@ source src/vs/core.vs
 span sha256:6f2c6ef5cea9c8b1be19a3c866cf818a141f38d8722278717333f938211d08af 83
 module fn fn.wasm sha256:286a5bf35af8c6adff0ab5918cc3ea30fbdee20d7a766e2c615065d95561c550 428 kind=1
 leaf fn 0 "vs.core/prog-h-pr-join"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] [:any [:no-summary "vs.core/rt-str1"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] [:any [:no-summary "vs.core/rt-call2"]]]]]
 caps
 cons alloc
+effect 8 alloc,read-cell,write-cell,throw,any
+own 8 s,s,s,s,s,s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

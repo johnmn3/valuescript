@@ -20,8 +20,10 @@ leaf fn 13 "vs.core/num-lt"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Seqable [:or :nil t0] t5]] [:fn [[[:or :nil t0] t1 t2] [:or :nil t3]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t3] t4 t5] [:Join :long t6 t4] [:Join :long t7 t6] [:Seqable [:or :nil t0] t7]] [:fn [[[:or :nil t0] t1 t2] [:or :nil t3]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,any
+own 3 b,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/interleave-cons-of-args
 source src/vs/core.vs
 span sha256:b0b29584ff32234406f1b14fa9f0dfa3dc10b38fc47d04d5cf367e81e48ff31f 375
-module fn fn.wasm sha256:e339df4ff334ca4e34920ae2c16f3bdfdf30e99f59c082d45f9e2ef4e7d7ae5b 1728 kind=1
+module fn fn.wasm sha256:f68782b31917e9eca938fbdf50dd1475c3e8a64d2b2c7051291a3a71953d0111 1667 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,8 +11,9 @@ leaf fn 4 "vs.core/interleave-cons-of-args"
 leaf fn 5 "vs.core/cons-cell"
 leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.core/num-add"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.core/cons-cell"]]]]]
-typed 0 any,any,long>any fn$t0
+type 1 [:all [t0 t1 t2] [[:Join t2 :long :long]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/cons-cell"]]]]]
 caps
+effect 3 any
+own 3 s,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

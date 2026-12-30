@@ -25,9 +25,9 @@ leaf fn 18 "\x02:sio"
 leaf fn 19 "\x02:blk"
 leaf fn 20 "eve.deftype-proto.alloc/node-u8"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.bin/compare" ["a" "b"] [1 :let "na" [2 :any "no-axiom vs.core/rt-field"] [3 :let "nb" [4 :any "no-axiom vs.core/rt-field"] [5 :let "ca" [6 :any "no-axiom vs.core/rt-field"] [7 :let "cb" [8 :any "no-axiom vs.core/rt-field"] [9 :if [10 :let "and__0" [11 :any "no-axiom some?"] [12 :if [13 :var "and__0"] [14 :any "no-axiom some?"] [15 :var "and__0"]]] [16 :call "eve.flat-io/bytes-cmp" [17 :var "ca"] [18 :any "no-axiom vs.core/rt-field"] [19 :var "na"] [20 :call "eve.flat-io/chunk-bytes" [21 :var "cb"]] [22 :any "no-axiom vs.core/rt-field"] [23 :var "nb"]] [24 :let "m" [25 :any "no-axiom vs.core/num-min"] [26 :loop [["i" [27 :const 0]]] [28 :if [29 :op "<" ["raw" "raw"] [30 :var "i"] [31 :var "m"]] [32 :let "x" [33 :call "eve.bin/run-u8" [34 :var "a"] [35 :op "+" ["box" "box"] [36 :any "no-axiom vs.core/rt-field"] [37 :var "i"]]] [38 :let "y" [39 :call "eve.bin/run-u8" [40 :var "b"] [41 :op "+" ["box" "box"] [42 :any "no-axiom vs.core/rt-field"] [43 :var "i"]]] [44 :if [45 :op "<" ["raw" "raw"] [46 :var "x"] [47 :var "y"]] [48 :const -1] [49 :if [50 :op ">" ["raw" "raw"] [51 :var "x"] [52 :var "y"]] [53 :const 1] [54 :recur [55 :op "inc" ["raw"] [56 :var "i"]]]]]]] [57 :if [58 :op "<" ["raw" "raw"] [59 :var "na"] [60 :var "nb"]] [61 :const -1] [62 :if [63 :op ">" ["raw" "raw"] [64 :var "na"] [65 :var "nb"]] [66 :const 1] [67 :const 0]]]]]]]]]]]]
 cost none :any 2
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

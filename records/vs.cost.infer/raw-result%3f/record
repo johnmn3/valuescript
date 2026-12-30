@@ -21,8 +21,10 @@ leaf clo-3600d78910aad0af 5 "vs.core/num-equals"
 leaf clo-6569f7a3bb32b696 0 "\x02:src"
 leaf clo-6569f7a3bb32b696 1 "get"
 leaf clo-6569f7a3bb32b696 2 "vs.cost.infer/fresh-src?"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :axioms] t4] [:Get t0 [:key :self] t5] [:Get t0 [:key :src] t1] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2]] [:fn [[t0 :nil] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t0 [:key :axioms] t5] [:Get t0 [:key :self] t6] [:Get t0 [:key :src] t2] [:Get t2 :nil :keyword] [:Get t3 [:key :answers] t4] [:Get t5 [:tuple :nil :nil] t3] [:Join [:tuple] [:tuple t10] t12] [:Join [:tuple] [:vec t15] [:tuple]] [:Join [:tuple] t14 t11] [:Join t1 :nil t7] [:Join t11 t12 t13] [:Join t11 t13 t14] [:Join t7 :nil t8] [:Join t8 :nil t9] [:Join t9 :nil t10] [:Seqable t10 t16] [:Seqable t11 t15] [:Seqable t15 t17]] [:fn [[t0 t1] [:or :boolean :nil]]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

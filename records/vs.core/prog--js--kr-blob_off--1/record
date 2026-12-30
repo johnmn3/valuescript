@@ -2,9 +2,12 @@ vs-record 1
 name vs.core/prog--js--kr-blob_off--1
 source src/vs/core.vs
 span sha256:14779179dfb0a961c74f03edb46302b672148e3ac4c640ba090f27942f2d8e70 59
-module fn fn.wasm sha256:8015ef56c29112650f05eba5d1253ea762e793cdc6257c20e8ae4d36acc1bde2 350 kind=1
+module fn fn.wasm sha256:e7c60f5d0993d45c048a8b2bacfe25711e79a7884feb4d2b5c2e1dd7415c606e 375 kind=1
 leaf fn 0 "vs.core/rt-blob-off"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-blob-off"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 -
+own 1 b -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

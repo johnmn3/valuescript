@@ -11,8 +11,10 @@ leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/rt-nil?"
 leaf fn 6 "vs.core/rt-map?"
 inline vs.core/prog-h-ns-state
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+type 1 [:fn [[:long :long] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

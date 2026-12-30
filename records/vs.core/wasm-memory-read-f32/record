@@ -8,7 +8,7 @@ leaf fn 1 "vs.core/num-add"
 leaf fn 2 "mmap/f32"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-double"
-type 1 [:all [t0 t1] [[:Arith :add [:any :call-any] t0 t1]] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "mmap/f32"]]]]]
+type 1 [:all [t0 t1] [[:Arith :add [:any :call-any] t0 t1]] [:fn [[[:any :call-any] t0] [:any [:no-summary "mmap/f32"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -16,5 +16,7 @@ caps-path wasi:cli/stderr vs.core/wasm-memory-read-f32 vs.core/wasm-mem-base vs.
 caps-path wasi:cli/stdout vs.core/wasm-memory-read-f32 vs.core/wasm-mem-base vs.core/wasm-mem-scratch-base vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/wasm-memory-read-f32 vs.core/wasm-mem-base vs.core/wasm-mem-scratch-base vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc raw-memory
+effect 2 alloc,read-cell,write-cell,throw,any
+own 2 s,b -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

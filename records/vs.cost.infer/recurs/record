@@ -4,8 +4,10 @@ source src/vs/cost/infer.vs
 span sha256:4e79bafc12bc042c05bb4114864443591c32db513816cc877b4bd97311e36489 176
 module fn fn.wasm sha256:39f063eae779c4a6d17e3e15264b96ad50093ae20b1ab7cd379f6f27d41c1483 358 kind=1
 leaf fn 0 "vs.cost.infer/recurs-into"
-type 1 [:fn [[[:any :loop-widen]] :none]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t10 t6 t11] [:Conj t2 t3 t4] [:Conj t5 t6 t7] [:Conj t8 t6 t9] [:Counted t3] [:Join [:tuple :nil :nil :nil] t13 t15] [:Join [:tuple :nil :nil] t15 t16] [:Join [:tuple] t1 t2] [:Join [:tuple] t11 t10] [:Join [:tuple] t7 t5] [:Join [:tuple] t9 t8] [:Join t0 t17 t3] [:Join t10 t14 t12] [:Join t4 t2 t1] [:Join t5 [:or :nil [:vec :nil]] t14] [:Join t8 t12 t13] [:Seqable t16 t17] [:Seqable t3 t6]] [:fn [[t0] t1]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

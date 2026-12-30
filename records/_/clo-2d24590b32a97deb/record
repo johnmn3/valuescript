@@ -1,0 +1,28 @@
+vs-record 1
+name clo-2d24590b32a97deb
+source src/java/nio/charset/Charset.vs
+span sha256:18467b6ce0830c0098fa32c44845a2bb00a110b149d6a3e5086d33f78891a6d5 87
+module clo-2d24590b32a97deb clo-2d24590b32a97deb.wasm sha256:0da77b7166978b77b92d41794fa2c191dc1a4e12585d421f9a47372d1fc667b6 2853 kind=1 cid=clo-2d24590b32a97deb capc=1 argc=0 arity=65
+leaf clo-2d24590b32a97deb 0 "vs.core/rt-kvmap-own"
+leaf clo-2d24590b32a97deb 1 "transient"
+leaf clo-2d24590b32a97deb 2 "vs.core/rt-indexed?"
+leaf clo-2d24590b32a97deb 3 "vs.core/rt-count-raw"
+leaf clo-2d24590b32a97deb 4 "vs.core/char-count"
+leaf clo-2d24590b32a97deb 5 "vs.core/rt-lng-bits"
+leaf clo-2d24590b32a97deb 6 "vs.core/rt-nth-door"
+leaf clo-2d24590b32a97deb 7 "vs.core/prog--nth--2"
+leaf clo-2d24590b32a97deb 8 "\x02:name"
+leaf clo-2d24590b32a97deb 9 "\x02:vs-type"
+leaf clo-2d24590b32a97deb 10 "java.nio.charset.Charset"
+leaf clo-2d24590b32a97deb 11 "assoc"
+leaf clo-2d24590b32a97deb 12 "identity"
+leaf clo-2d24590b32a97deb 13 "vs.core/rt-vec-lit"
+leaf clo-2d24590b32a97deb 14 "vs.core/rt-conj-door"
+leaf clo-2d24590b32a97deb 15 "vs.core/prog--conj!--2"
+leaf clo-2d24590b32a97deb 16 "vs.core/rt-range-parts"
+leaf clo-2d24590b32a97deb 17 "vs.core/num-long"
+leaf clo-2d24590b32a97deb 18 "seq"
+leaf clo-2d24590b32a97deb 19 "first"
+leaf clo-2d24590b32a97deb 20 "next"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

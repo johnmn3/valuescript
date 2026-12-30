@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-closed-count-or-neg
 source src/vs/jit_wasm.vs
 span sha256:3d70f033f5729e8cac55a30d2be7bdb6568e46450d30ce4b12aa13c53aad83f7 182
-module fn fn.wasm sha256:30bf1904fa3e3565347735d7492b80aea06207008ebd9d83b093757340ffd65f 2040 kind=1
+module fn fn.wasm sha256:163975e6b450708189048449b1584f4713271dc383a36799ae2a6dee0da930a2 2065 kind=1
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,8 +14,11 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "vs.core/char-count"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/w9e-none?
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
 caps
 cons alloc
+effect 1 alloc,read-cell
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -7,8 +7,10 @@ leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/vs-first"
 leaf fn 2 "vs.core/cons-rest"
 inline vs.core/vs-some
-type 1 [:all [t0 t1 t2] [[:Join :nil t0 t2]] [:fn [[[:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]]] [:or :nil t0]]] [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1 t2] [[:Join :nil t0 t2]] [:fn [[[:fn [[[:any [:interop "aget"]]] [:or :nil t0]]] [:or :nil t1]] :boolean]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,any latent=0
+own 2 b,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

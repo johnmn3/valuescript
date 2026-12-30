@@ -28,8 +28,10 @@ inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
-type 1 [:all [t0] [] [:fn [[t0 :none :string] [:any [:interop "undefined"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 :long t4] [:Arith :sub [:any [:no-summary "vs.form-runtime/formCount"]] t3 [:or :nil t5]] [:Join t1 t4 t3]] [:fn [[t0 t1 t2] [:any [:interop "undefined"]]]]]
 caps
 cons alloc
+effect 3 alloc
+own 3 b,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

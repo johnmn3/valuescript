@@ -12,10 +12,11 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/num-uint"
 leaf fn 7 "vs.core/num-long"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :add :long t3 t4] [:Arith :add :long t5 t6] [:Arith :add t1 :long t16] [:Arith :add t11 :long t12] [:Arith :add t13 t14 t15] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mul :long t10 t14] [:Arith :mul :long t12 t5] [:Arith :mul :long t17 t7] [:Arith :mul :long t18 t9] [:Arith :mul :long t19 t11] [:Arith :mul :long t8 t20] [:Get t21 [:key :data-off] t13] [:Get t21 [:key :n] t18] [:Get t22 [:key :journal] t23] [:Get t22 [:key :slot-idx] :long] [:Get t23 [:key :log] t24] [:Get t24 [:key :mask] :long] [:Get t24 [:key :n] t3] [:Get t24 [:key :nonce] :long] [:Get t24 [:key :r] t27] [:Get t25 [:key :n] t17] [:Get t25 [:key :s] t28] [:Get t26 [:key :n] t19] [:Join [:map :keyword t29] t24 t25] [:Join [:map :keyword t30] t24 t21] [:Join [:map :keyword t31] t24 t26] [:Join [:map :keyword t32] t0 t22] [:Seqable t0 [:tuple :keyword t32]] [:Seqable t24 [:tuple :keyword t29]] [:Seqable t24 [:tuple :keyword t30]] [:Seqable t24 [:tuple :keyword t31]]] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.atom/jlog-abort!" ["ds" "seq" "cnt"] [1 :let "_" [2 :let "n__0" [3 :var "cnt"] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n__0"]] [10 :let "_'1" [11 :call "eve.atom/jlog-write!" [12 :var "ds"] [13 :call "eve.int32/i32" [14 :op "+" ["box" "box"] [15 :var "seq"] [16 :var "i"]]] [17 :const "#'eve.jlog/K_ABORT"] [18 :const 0] [19 :const nil]] [20 :recur [21 :op "inc" ["raw"] [22 :var "i"]]]] [23 :const nil]]]] [24 :const nil]]]
 cost none :callee 13
 caps
-cons alloc
+effect 3 any
+own 3 s,b,b -> scalar
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

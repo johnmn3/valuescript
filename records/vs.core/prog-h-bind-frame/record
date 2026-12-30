@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-bind-frame
 source src/vs/core.vs
 span sha256:20ab35cbc76f8ac2c5875115029ace6bf10fa25547766328a0b7647061062785 401
-module fn fn.wasm sha256:96b6611a53e0a550a492120ff1b82cd786eb1d200eb24126319a9516099e9263 1785 kind=1
+module fn fn.wasm sha256:58a4e28f7798afd3ace39aab961f64fc4e2689698ce191692b29bded292dd934 1810 kind=1
 leaf fn 0 "vs.core/rt-bind-stack"
 leaf fn 1 "vs.core/rt-var-name"
 leaf fn 2 "vs.core/rt-seqn"
@@ -11,7 +11,10 @@ leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/rt-seqat"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-equals"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqn"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 any
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

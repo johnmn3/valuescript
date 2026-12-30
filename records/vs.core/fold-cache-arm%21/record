@@ -20,5 +20,9 @@ leaf clo-0239ee9b150af2f8 1 "vs.core/rt-nil"
 type 1 [:all [t0] [] [:fn [[] [:any [:no-summary "vs.core/rt-call2"]]] [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-call2"]]]]]
 caps
 cons alloc
+effect 0 alloc,any
+own 0 - -> shared
+effect 1 alloc,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

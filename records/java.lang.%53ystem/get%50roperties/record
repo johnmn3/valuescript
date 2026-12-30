@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.System/getProperties
 source src/java/lang/System.vs
 span sha256:ec0e3868f71f7eb591b6555010c05f89142992a6840542f7f891c1281eb8f1dd 217
-module fn fn.wasm sha256:2311866373a964822db0fde08185525a8e9bb86bb6dd4886fda0a314b6a9707f 3471 kind=1 arity=64
+module fn fn.wasm sha256:2a6e0187343d382f42ef936b109d0b799c7eda80a611baea707e0b450f985043 3461 kind=1 arity=64
 leaf fn 0 "java.lang.System/defaults"
 leaf fn 1 "lookup-value"
 leaf fn 2 "java.lang.System/overrides"
@@ -22,31 +22,31 @@ leaf fn 15 "vs.core/rt-same?"
 leaf fn 16 "identity"
 leaf fn 17 "vs.core/rt-vec-lit"
 leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "transient"
-leaf fn 20 "clo-91825a5ab4032a47"
-leaf fn 21 "vs.core/prog-h-worker?"
-leaf fn 22 "vs.core/prog--available-processors--0"
-leaf fn 23 "vs.core/num-lt"
-leaf fn 24 "vs.core/prog-h-fold-counted?"
-leaf fn 25 "vs.core/rt-count-raw"
-leaf fn 26 "vs.core/char-count"
-leaf fn 27 "clo-6d016dfa1ee532de"
-leaf fn 28 "clo-17ff597d0d11668d"
-leaf fn 29 "vs.core/num-mul"
-leaf fn 30 "vs.core/rt-lng-bits"
-leaf fn 31 "vs.core/num-sub"
-leaf fn 32 "vs.core/num-add"
-leaf fn 33 "vs.core/num-quot"
-leaf fn 34 "vs.core/split"
+leaf fn 19 "clo-f142b8497e77aebe"
+leaf fn 20 "vs.core/prog-h-worker?"
+leaf fn 21 "vs.core/prog--available-processors--0"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/prog-h-fold-counted?"
+leaf fn 24 "vs.core/rt-count-raw"
+leaf fn 25 "vs.core/char-count"
+leaf fn 26 "clo-55e8e5aed0ccc4bf"
+leaf fn 27 "clo-15156da0ede5b1df"
+leaf fn 28 "vs.core/num-mul"
+leaf fn 29 "vs.core/rt-lng-bits"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "vs.core/num-add"
+leaf fn 32 "vs.core/num-quot"
+leaf fn 33 "vs.core/split"
+leaf fn 34 "transient"
 leaf fn 35 "vs.core/prog-h-fold-site"
 leaf fn 36 "conj!"
 leaf fn 37 "persistent!"
 leaf fn 38 "merge"
 type 1 [:fn [[] [:map :string :string]]]
 pipeline abi modules 136 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.System/getProperties" [] [1 :any "no-axiom merge"]]
 cost none :any 1
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

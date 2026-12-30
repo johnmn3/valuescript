@@ -32,10 +32,12 @@ leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "vs.core/num-le"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Arith :add [:any [:arity "vs.core/num-add" 3]] t18 t8] [:Arith :add t0 t1 t19] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t14 :long t15] [:Arith :add t16 :long t17] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mod t20 :long t21] [:Arith :mod t3 :long t6] [:Arith :mul :long t16 t14] [:Arith :mul :long t22 t12] [:Arith :mul t2 :long t23] [:Arith :mul t24 :long t25] [:Arith :mul t26 :long t18] [:Arith :mul t27 :long t28] [:Arith :quot t13 :long t16] [:Arith :quot t15 :long t33] [:Arith :quot t19 :long t24] [:Arith :quot t20 :long t29] [:Arith :quot t21 :long t30] [:Arith :quot t3 :long t27] [:Arith :quot t31 :long t32] [:Arith :sub t16 :long t36] [:Arith :sub t19 t23 t20] [:Arith :sub t2 [:any [:arity "vs.core/num-add" 3]] t4] [:Arith :sub t22 t33 t10] [:Arith :sub t24 :long t34] [:Arith :sub t27 :long t35] [:Arith :sub t3 t18 t31] [:Arith :sub t31 [:any [:arity "vs.core/num-add" 3]] t22] [:Arith :sub t31 t32 t37] [:Join t17 t36 t39] [:Join t34 t24 t2] [:Join t35 t27 t26] [:Join t9 t8 t38]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 pipeline abi modules 12 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.TimeZone/-fields" ["t" "off"] [1 :let "local" [2 :op "+" ["raw" "raw"] [3 :var "t"] [4 :var "off"]] [5 :let "days" [6 :call "java.util.TimeZone/-floor-div" [7 :var "local"] [8 :const 86400000]] [9 :let "ms" [10 :op "-" ["raw" "raw"] [11 :var "local"] [12 :op "*" ["raw" "raw"] [13 :var "days"] [14 :const 86400000]]] [15 :let "ymd" [16 :call "java.util.TimeZone/-civil-from-days" [17 :var "days"]] [18 :let "y" [19 :any "dom nth"] [20 :let "lu__retf1398760725_0" [21 :any "map-items"] [22 :let "_" [23 :any "no-axiom vs.core/rt-drop-own"] [24 :var "lu__retf1398760725_0"]]]]]]]]]
 cost none :callee 6
 caps
 cons alloc
+effect 2 alloc
+own 2 b,b -> fresh
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

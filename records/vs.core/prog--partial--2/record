@@ -13,11 +13,13 @@ leaf clo-ca5eba003a879882 3 "vs.core/prog--cons"
 leaf clo-ca5eba003a879882 4 "vs.core/prog-h-hof-lzapply"
 leaf clo-ca5eba003a879882 5 "vs.core/prog-h-hof-apply-eager"
 inline vs.core/prog-h-hof-apply
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-vfn"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :nil] [:any [:no-summary "vs.core/rt-vfn"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--partial--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog--partial--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog--partial--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,any latent=0
+own 2 s,s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

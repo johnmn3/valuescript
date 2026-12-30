@@ -2,17 +2,19 @@ vs-record 1
 name vs.jit.runtime-abi/invoke-export-section-own
 source src/vs/jit/runtime_abi.vs
 span sha256:f8eb421569ad3142f8360461647935d3adc1c1b3cec2ccf5542bb69aa3869607 1203
-module fn fn.wasm sha256:cd488f6d4d688090f02fb0b209f8cd2e606a4473a974047d6e66d35ef43e04c8 2119 kind=1
+module fn fn.wasm sha256:7a25c46eb15358a97e0be2cfa64efdcb53d2161d2bbc5658ffd25f403c622f09 1318 kind=1
 leaf fn 0 "vs.jit.wasm-builder/meta-export-bytes"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 2 "vs.core/rt-vec-lit"
 leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-bytes"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "\x02:ok"
-leaf fn 6 "vs.jit.wasm-builder/export-func-at"
-leaf fn 7 "vs.core/num-add"
-type 1 [:all [t0 t1] [] [:fn [[t0 :long [:or :nil t1]] :keyword]]]
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "\x02:ok"
+leaf fn 7 "vs.jit.wasm-builder/export-func-at"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long t3]] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/export-func-at"]]]]]
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -24,8 +24,10 @@ inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-hold-mt?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t2] :long t3] [:Counted [:or :nil t0]] [:Counted [:or :nil t1]] [:Seqable [:or :nil t0] t4] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] :long t3] [:Counted [:or :nil t0]] [:Counted [:or :nil t1]] [:Join :long t4 t5] [:Join :long t6 t7] [:Join t7 :long t8] [:Seqable [:or :nil t0] t6] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,any
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -31,8 +31,10 @@ leaf clo-8fd0da4fee359008 0 "assoc"
 leaf clo-1b84f2f2e5b9a992 0 "java.lang.Throwable"
 leaf clo-1b84f2f2e5b9a992 1 "vs.core/prog-h-catch?"
 leaf clo-1b84f2f2e5b9a992 2 "throw-error"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:string [:or :nil t0]] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[:string [:or :nil t0]] [:or :nil :string [:named {:callees [:any [:no-summary "vs.core/rt-kvmap-own"]] :claims [:tuple] :lp [:any [:no-summary "vs.core/rt-kvmap-own"]]}]]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,io,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

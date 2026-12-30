@@ -23,9 +23,11 @@ leaf fn 16 ":key"
 leaf fn 17 ":Arith"
 leaf fn 18 ":Call"
 inline vs.analyzer/ty-free-from
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t2 t1 t4] [:Counted t1] [:Get t0 t1 [:or :nil t1]] [:Join t2 t10 t11] [:Join t2 t11 t12] [:Join t2 t12 t8] [:Join t2 t3 t2] [:Join t2 t9 t10] [:Join t3 t2 t9] [:Join t4 t3 t7] [:Join t5 t6 t3] [:Join t7 t2 t5] [:Join t8 t2 t6] [:Seqable t1 t1]] [:fn [[t0 t1 t2] t3]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t2 t1 t4] [:Counted t1] [:Get t0 t1 [:or :nil t5]] [:Join t1 t5 t8] [:Join t10 t1 t11] [:Join t11 t1 t1] [:Join t12 t2 t6] [:Join t13 t2 t7] [:Join t2 t14 t15] [:Join t2 t15 t16] [:Join t2 t16 t17] [:Join t2 t17 t13] [:Join t2 t3 t2] [:Join t3 t2 t14] [:Join t4 t3 t12] [:Join t6 t7 t3] [:Join t8 t1 t9] [:Join t9 t1 t10] [:Seqable t1 t1]] [:fn [[t0 t1 t2] t3]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

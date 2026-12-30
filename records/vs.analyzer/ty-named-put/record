@@ -20,8 +20,10 @@ leaf clo-03f8f7f7eadadca9 1 "vs.core/rt-lng-bits"
 leaf clo-03f8f7f7eadadca9 2 "vs.core/num-equals"
 leaf clo-03f8f7f7eadadca9 3 "conj"
 inline vs.analyzer/ty-drop
-type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple] [:vec t2] [:tuple]] [:Seqable t0 t2] [:Seqable t2 t3]] [:fn [[t0 [:any :call-any] t1] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:tuple] [:vec t3] [:tuple]] [:Seqable t0 t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2] [:vec [:tuple t1 t2]]]]]
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,s,c -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

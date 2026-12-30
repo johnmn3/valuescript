@@ -29,9 +29,9 @@ leaf fn 22 "eve.map/SHIFT_STEP"
 leaf fn 23 "conj"
 leaf fn 24 "vs.core/rt-supersede"
 type 1 [:all [t0 t1] [] [:fn [[t0 t0 t1] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.map/collect-key-path-diff-offsets" ["old-map" "new-map" "kb"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "kh" [5 :call "eve.hamt-util/portable-hash-bytes" [6 :var "kb"]] [7 :let "root-of" [8 :fn []] [9 :let "down" [10 :fn []] [11 :loop [["o" [12 :let "m" [13 :var "old-map"] [14 :call "eve.slab-io/read-i32" [15 :var "sio"] [16 :call "eve.deftype-proto.data/-root-header-off" [17 :var "m"]] [18 :const "#'eve.map/SABMAPROOT_ROOT_OFF_OFFSET"]]]] ["n" [19 :let "m'1" [20 :var "new-map"] [21 :call "eve.slab-io/read-i32" [22 :var "sio"] [23 :call "eve.deftype-proto.data/-root-header-off" [24 :var "m'1"]] [25 :const "#'eve.map/SABMAPROOT_ROOT_OFF_OFFSET"]]]] ["shift" [26 :const 0]] ["out" [27 :any "vector-items"]]] [28 :if [29 :let "or__0" [30 :any "no-axiom =="] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :any "no-axiom =="]]] [35 :var "out"] [36 :recur [37 :any "lcall"] [38 :any "lcall"] [39 :op "+" ["raw" "raw"] [40 :var "shift"] [41 :const "#'eve.map/SHIFT_STEP"]] [42 :op "conj" ["any" "box"] [43 :var "out"] [44 :var "o"]]]]]]]]]]
 cost none :callee 2
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

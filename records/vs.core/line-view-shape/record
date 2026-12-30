@@ -11,5 +11,7 @@ caps-path wasi:cli/stderr vs.core/line-view-shape vs.core/line-view-bundle vs.co
 caps-path wasi:cli/stdout vs.core/line-view-shape vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/line-view-shape vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 0 alloc,read-cell,write-cell,throw,any
+own 0 - -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

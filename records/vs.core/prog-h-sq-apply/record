@@ -17,5 +17,7 @@ inline vs.core/prog-h-sq-c
 type 1 [:all [t0] [] [:fn [[:string [:any :call-any] t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,io,any
+own 3 b,s,s -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

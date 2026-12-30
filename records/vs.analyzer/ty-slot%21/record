@@ -13,5 +13,7 @@ leaf fn 6 "\x02:g"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Assoc t0 [:key :g] t6 t3] [:Assoc t4 t1 t2 t4] [:Assoc t5 t1 t2 t6] [:Get t0 [:key :g] t5] [:Get t0 [:key :slots] [:or :nil [:atom t4]]] [:Join t4 :nil t7]] [:fn [[t0 t1 t2] t3]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell r:p0.slots w:p0.slots
+own 3 s,s,s -> reuse:0
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -5,8 +5,10 @@ span sha256:5bcfe76def1ef83d470bbb34ed3871ad8d48e75b74a58cab80bdd32eea5a09f1 98
 module fn fn.wasm sha256:76d5dfc18519c70b8e9f0200637606fc740d0bd0a65c81c3ccea1da024f40a87 407 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-trim-ws"
-type 1 [:all [t0] [] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-ssub"]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/rt-seqat"]] :string]]]]
 caps
 cons alloc
+effect 1 alloc
+own 1 b -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

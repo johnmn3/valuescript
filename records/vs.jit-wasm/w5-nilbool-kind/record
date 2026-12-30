@@ -28,9 +28,11 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-boollocal-kind
 inline vs.jit-wasm/w5-nil-literal?
-type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t1] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t4] [:Counted [:or :nil t0]] [:Join :long t1 t22] [:Join :long t10 t15] [:Join :long t11 t12] [:Join :long t13 t14] [:Join :long t15 t16] [:Join :long t16 t13] [:Join :long t17 t18] [:Join :long t19 t17] [:Join :long t20 t21] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t9 t10] [:Join :nil t23 t24] [:Join [:or :long :nil] [:or :nil t0] [:or :nil t0]] [:Join [:tuple t2 t2] :nil t23] [:Join t1 :long t30] [:Join t1 t30 t28] [:Join t1 t31 t32] [:Join t17 :long t27] [:Join t17 t26 t35] [:Join t17 t27 t37] [:Join t17 t37 t38] [:Join t18 t34 t36] [:Join t18 t35 t39] [:Join t2 :long t9] [:Join t20 :long t26] [:Join t20 t36 t40] [:Join t21 t40 t20] [:Join t22 t28 t29] [:Join t25 t6 t1] [:Join t26 t12 t34] [:Join t29 t30 t31] [:Join t3 :long :long] [:Join t30 t32 t5] [:Join t38 t39 t19] [:Join t8 :long t2] [:Join t9 :long t25] [:Join t9 t14 t33] [:Join t9 t33 t11] [:Seqable [:or :nil t0] t7]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] t1]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
+effect 2 alloc,read-cell,write-cell,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

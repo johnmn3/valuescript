@@ -26,8 +26,10 @@ leaf fn 19 "identity"
 leaf fn 20 "vs.core/rt-vec-lit"
 leaf fn 21 "into"
 inline vs.analyzer/caps-sort-strs
-type 1 [:all [t0 t1] [[:Get t0 :keyword t1] [:Get t1 :string [:or :nil :string]] [:Seqable t1 [:any :call-any]]] [:fn [[t0] [:vec :string]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Conj t1 t2 t3] [:Conj t4 t1 t7] [:Conj t4 t5 t6] [:Conj t8 [:tuple t2 t2] t9] [:Conj t8 [:tuple t2] t10] [:Counted t11] [:Counted t12] [:Counted t13] [:Counted t5] [:Get t0 :keyword t14] [:Get t14 :string [:or :nil :string]] [:Join [:tuple] t3 t17] [:Join [:tuple] t7 t4] [:Join [:tuple] t9 t8] [:Join [:vec t2] t11 t11] [:Join [:vec t2] t5 t12] [:Join t10 t8 t15] [:Join t15 t19 t13] [:Join t16 t3 t1] [:Join t17 t3 t18] [:Join t18 t3 t16] [:Join t6 t4 t19] [:Seqable t11 t20] [:Seqable t12 :string] [:Seqable t13 t5] [:Seqable t14 t2] [:Seqable t5 t2]] [:fn [[t0] [:vec :string]]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

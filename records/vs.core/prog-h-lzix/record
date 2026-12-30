@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/prog-h-lzix
 source src/vs/core.vs
 span sha256:a63a30226e524edd04497d63378da242f3685623b9327e324deb5a979b00af98 570
-module fn fn.wasm sha256:f279d65f516dcdd8b5cea4ec6992d990a5b282c9d1a7f5dbe214b8d08c59cafb 4955 kind=1
-module clo-8d66d513f4d1fd3f clo-8d66d513f4d1fd3f.wasm sha256:3bf9851b44027a5f93a86b4ac40149cbc9750ba694a74af1a084692385a49f28 379 kind=1 cid=clo-8d66d513f4d1fd3f capc=4 argc=0
-module clo-01432aa8e5b44419 clo-01432aa8e5b44419.wasm sha256:723562cf4f2395cf4f318b3062d62cbdcf8b827f1eaa0da916912021681ccbd4 424 kind=1 cid=clo-01432aa8e5b44419 capc=4 argc=0
+module fn fn.wasm sha256:cf19eb8b131a1fc7fec3c4e8367b82742dedbb005d1a4af92bd300490203a944 4891 kind=1
+module clo-8d66d513f4d1fd3f clo-8d66d513f4d1fd3f.wasm sha256:8264719b131699db0162529403ce03332cb4ed4e85784bc827313e15d12e0a1d 356 kind=1 cid=clo-8d66d513f4d1fd3f capc=4 argc=0
+module clo-01432aa8e5b44419 clo-01432aa8e5b44419.wasm sha256:d5dabbec7c85b57fac05c03eb1447472ba1841df64178f5f814ed30e64c967b8 401 kind=1 cid=clo-01432aa8e5b44419 capc=4 argc=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "identity"
@@ -25,9 +25,10 @@ leaf clo-01432aa8e5b44419 0 "vs.core/num-add"
 leaf clo-01432aa8e5b44419 1 "vs.core/prog-h-lzix"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzchunk
-type 1 [:all [t0 t1] [[:Join :long t1 :long]] [:fn [[t0 :long t1 [:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]]
-typed 0 any,long,any,any>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :sub t4 :long t5] [:Arith :sub t5 :long t6] [:Arith :sub t5 t7 t9] [:Arith :sub t7 :long t8] [:Join :long t2 t4] [:Join t1 t4 t10] [:Join t10 :long :long] [:Join t11 :nil [:or :nil t12]] [:Join t3 t12 t11] [:Join t6 t8 t7]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/frame-create"]]]]]
 caps
 cons alloc
+effect 4 alloc,write-cell,any
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

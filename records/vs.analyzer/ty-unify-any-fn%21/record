@@ -14,8 +14,10 @@ leaf fn 7 "vs.core/char-count"
 leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.analyzer/ty-unify!"
 inline vs.analyzer/ty-any
-type 1 [:fn [[:none :none] :nil]]
+type 1 [:fn [[[:any :ambiguous] [:any :ambiguous]] :nil]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

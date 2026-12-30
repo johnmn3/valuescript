@@ -1,0 +1,15 @@
+vs-record 1
+name clo-0067338e7c1dc721
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:f32f88d9da5a5e4f2b5cb3d9d4e0cead6c8747678c86fcc88eaad715c4b2b621 1028
+module clo-0067338e7c1dc721 clo-0067338e7c1dc721.wasm sha256:ca23fa25386a2dc9f65866e802fe28ff343592f816786ffd0a3e4adb718fa745 1672 kind=1 cid=clo-0067338e7c1dc721 capc=0 argc=2 arity=66
+leaf clo-0067338e7c1dc721 0 "vs.core/rt-count-raw"
+leaf clo-0067338e7c1dc721 1 "vs.core/char-count"
+leaf clo-0067338e7c1dc721 2 "vs.core/rt-lng-bits"
+leaf clo-0067338e7c1dc721 3 "vs.core/rt-nth-door"
+leaf clo-0067338e7c1dc721 4 "vs.core/prog--nth--2"
+leaf clo-0067338e7c1dc721 5 "vs.core/rt-conj-door"
+leaf clo-0067338e7c1dc721 6 "vs.core/prog--conj!--2"
+leaf clo-0067338e7c1dc721 7 "reduced?"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

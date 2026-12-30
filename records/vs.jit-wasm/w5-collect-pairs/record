@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-collect-pairs
 source src/vs/jit_wasm.vs
 span sha256:f0f9c862b28a40760ea2c0b0c95d176810e305a9a42d0472c9db2f185e3a789f 4741
 module fn fn.wasm sha256:c0120c4c3cbc8c7a624c755bbb99f01093d8dce2646189e2b5da5b63ec94a8ad 50890 kind=1
-module meta meta.wasm sha256:ff635c82d8735f9786ad401968a7b75171d82e3217ac4040ab640a113473c90c 701 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -42,22 +41,6 @@ leaf fn 34 "keys"
 leaf fn 35 "vals"
 leaf fn 36 "target"
 leaf fn 37 "val"
-leaf meta 0 "vs.jit-wasm/w5-collect-pairs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-collect-pairs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "\x01acc"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-acc-data
 inline vs.jit-wasm/-acc-handle?
 inline vs.jit-wasm/-vconj
@@ -89,8 +72,10 @@ inline vs.jit-wasm/recur-arg
 inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-create"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36] [[:Arith :sub :long t4 t5] [:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/frame-create"]] t8] [:Conj [:or :nil t6] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t7] [:Counted [:or :nil t6]] [:Join :long t11 t12] [:Join :long t12 t15] [:Join :long t13 t14] [:Join :long t15 t18] [:Join :long t16 t17] [:Join :long t18 t16] [:Join :long t19 t20] [:Join :long t21 t19] [:Join :long t22 t23] [:Join :long t9 t10] [:Join :nil t24 t25] [:Join [:or :long :nil] [:or :nil t6] [:or :nil t6]] [:Join [:tuple t4 t4] :nil t24] [:Join t1 [:or :nil t6] t36] [:Join t10 :long t4] [:Join t11 t17 t28] [:Join t11 t28 t13] [:Join t19 :long t27] [:Join t19 t26 t30] [:Join t19 t27 t32] [:Join t19 t32 t33] [:Join t20 t29 t31] [:Join t20 t30 t34] [:Join t22 :long t26] [:Join t22 t31 t35] [:Join t23 t35 t22] [:Join t26 t14 t29] [:Join t33 t34 t21] [:Join t4 :long t11] [:Join t5 :long :long] [:Seqable [:or :nil t6] t9]] [:fn [[t0 t1 t2] [:or :nil t3]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

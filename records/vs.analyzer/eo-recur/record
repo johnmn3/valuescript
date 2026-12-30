@@ -31,8 +31,10 @@ inline vs.analyzer/eo-join-each
 inline vs.analyzer/eo-self-find
 inline vs.analyzer/eo-vals
 inline vs.analyzer/eo-vset
-type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:any [:no-instance :Seqable "[:tuple]"]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Conj [:or :nil t3] [:any :ambiguous] t4] [:Conj t1 [:tuple [:or :long :string] [:or :long :string] [:or :long :string]] t2] [:Counted [:or :nil t3]] [:Counted t10] [:Counted t1] [:Counted t3] [:Counted t5] [:Counted t6] [:Counted t7] [:Counted t8] [:Counted t9] [:Join [:tuple [:tuple :long :long :string]] t16 t17] [:Join [:tuple [:tuple :long :long :string]] t17 t18] [:Join [:tuple] t15 t0] [:Join [:tuple] t18 t5] [:Join [:tuple] t4 [:or :nil t3]] [:Join [:tuple] t5 t14] [:Join t1 [:vec [:tuple :long :long :string]] t12] [:Join t1 t2 t11] [:Join t10 t11 t1] [:Join t10 t12 t13] [:Join t14 [:tuple] t15] [:Join t6 [:tuple [:tuple :long :long :string]] t8] [:Join t6 [:vec [:tuple :long :long :string]] t16] [:Join t7 [:vec [:tuple :long :long :string]] t6] [:Join t9 [:tuple [:tuple :long :long :string]] t7] [:Seqable [:or :nil t3] t9] [:Seqable t1 t26] [:Seqable t10 t23] [:Seqable t19 :long] [:Seqable t20 :long] [:Seqable t21 :long] [:Seqable t22 :long] [:Seqable t23 :long] [:Seqable t24 t25] [:Seqable t26 t27] [:Seqable t3 t10] [:Seqable t5 t24] [:Seqable t6 t19] [:Seqable t7 t20] [:Seqable t8 t21] [:Seqable t9 t22]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] t0]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,any r:g:vs.analyzer/eo-cells r:g:vs.analyzer/eo-free r:g:vs.analyzer/eo-lab r:g:vs.analyzer/eo-loops r:g:vs.analyzer/eo-rch r:g:vs.analyzer/eo-rf r:g:vs.analyzer/eo-rh r:g:vs.analyzer/eo-rk r:g:vs.analyzer/eo-rm r:g:vs.analyzer/eo-rn r:g:vs.analyzer/eo-rp r:g:vs.analyzer/eo-rph r:g:vs.analyzer/eo-self r:g:vs.analyzer/eo-self-ents r:g:vs.analyzer/eo-site r:g:vs.analyzer/eo-sites w:g:vs.analyzer/eo-cells w:g:vs.analyzer/eo-lab w:g:vs.analyzer/eo-loops w:g:vs.analyzer/eo-rch w:g:vs.analyzer/eo-rf w:g:vs.analyzer/eo-rh w:g:vs.analyzer/eo-rk w:g:vs.analyzer/eo-rm w:g:vs.analyzer/eo-rn w:g:vs.analyzer/eo-rp w:g:vs.analyzer/eo-rph w:g:vs.analyzer/eo-self-used w:g:vs.analyzer/eo-site w:g:vs.analyzer/eo-sites
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

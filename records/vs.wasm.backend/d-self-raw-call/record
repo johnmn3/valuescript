@@ -3,7 +3,7 @@ name vs.wasm.backend/d-self-raw-call
 source src/vs/wasm/backend.vs
 span sha256:a441242b22bda18b865d1416e230d8220139a636b30ee2b95edd3428384fd23c 1443
 module fn fn.wasm sha256:8c6cd55eec0db01c952541f03df85daf27a2430cc28a6f45122b306cf50842af 3047 kind=1
-module clo-5a2e04a3a57d9ee8 clo-5a2e04a3a57d9ee8.wasm sha256:9f0daff26fdcb566e49f6e4696c25f46ce656add080507fa32403c8bac50aaa8 766 kind=1 cid=clo-5a2e04a3a57d9ee8 capc=4 argc=1
+module clo-5a2e04a3a57d9ee8 clo-5a2e04a3a57d9ee8.wasm sha256:bc0e21677f73a72ba583192cfa5348517ee89c635e997a9244b905111e804b4b 723 kind=1 cid=clo-5a2e04a3a57d9ee8 capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-typed-self-of"
 leaf fn 2 "vs.jit-wasm/w5-self-raw-fi"
@@ -40,22 +40,20 @@ leaf fn 32 "\x01wasm\x00do"
 leaf fn 33 "\x01wasm\x00when"
 leaf fn 34 "\x01wasm\x00unreachable"
 leaf fn 35 "vs.compiler-utils/dsl-list1"
-leaf clo-5a2e04a3a57d9ee8 0 "args"
-leaf clo-5a2e04a3a57d9ee8 1 "vs.jit-wasm/ir-get"
-leaf clo-5a2e04a3a57d9ee8 2 "nth"
-leaf clo-5a2e04a3a57d9ee8 3 "long"
-leaf clo-5a2e04a3a57d9ee8 4 "vs.core/num-equals"
-leaf clo-5a2e04a3a57d9ee8 5 "vs.jit-wasm/w6-mt-long"
-leaf clo-5a2e04a3a57d9ee8 6 "vs.wasm.backend/d-emit-rung"
-leaf clo-5a2e04a3a57d9ee8 7 "vs.wasm.backend/d-host-operand-c"
-inline vs.jit-wasm/call-arg
+leaf clo-5a2e04a3a57d9ee8 0 "nth"
+leaf clo-5a2e04a3a57d9ee8 1 "long"
+leaf clo-5a2e04a3a57d9ee8 2 "vs.core/num-equals"
+leaf clo-5a2e04a3a57d9ee8 3 "vs.jit-wasm/w6-mt-long"
+leaf clo-5a2e04a3a57d9ee8 4 "vs.wasm.backend/d-emit-rung"
+leaf clo-5a2e04a3a57d9ee8 5 "vs.wasm.backend/d-host-operand-c"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-self-raw-call vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 cons alloc
+effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

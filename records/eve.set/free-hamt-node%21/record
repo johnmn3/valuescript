@@ -45,11 +45,13 @@ leaf fn 19 "vs.core/rt-nth-door"
 leaf fn 20 "vs.core/prog--nth--2"
 leaf fn 21 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 22 "eve.deftype-proto.alloc/-sio-free!"
-type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 t1] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.set/free-hamt-node!" ["sio" "slab-off"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :let "node-type" [4 :call "eve.slab-io/read-u8" [5 :var "sio"] [6 :var "slab-off"] [7 :const 0]] [8 :let "case__0" [9 :any "no-axiom vs.core/num-int"] [10 :if [11 :op "=" ["raw" "raw"] [12 :var "case__0"] [13 :const 1]] [14 :let "node-bm" [15 :call "eve.slab-io/read-i32" [16 :var "sio"] [17 :var "slab-off"] [18 :const 8]] [19 :let "child-count" [20 :call "eve.hamt-util/popcount32" [21 :var "node-bm"]] [22 :let "_" [23 :let "n__0" [24 :var "child-count"] [25 :loop [["i" [26 :const 0]]] [27 :if [28 :op "<" ["raw" "raw"] [29 :var "i"] [30 :var "n__0"]] [31 :let "_'1" [32 :let "child-off" [33 :call "eve.slab-io/read-i32" [34 :var "sio"] [35 :var "slab-off"] [36 :op "+" ["box" "box"] [37 :const "#'eve.set/NODE_HEADER_SIZE"] [38 :op "*" ["box" "box"] [39 :var "i"] [40 :const 4]]]] [41 :call "eve.set/free-hamt-node!" [42 :var "sio"] [43 :var "child-off"]]] [44 :recur [45 :op "inc" ["raw"] [46 :var "i"]]]] [47 :const nil]]]] [48 :call "eve.slab-io/free!" [49 :var "sio"] [50 :var "slab-off"]]]]] [51 :if [52 :op "=" ["raw" "raw"] [53 :var "case__0"] [54 :const 2]] [55 :call "eve.slab-io/free!" [56 :var "sio"] [57 :var "slab-off"]] [58 :call "eve.slab-io/free!" [59 :var "sio"] [60 :var "slab-off"]]]]]] [61 :const nil]]]
 cost none :any 2
 caps
 cons raw-memory
+effect 2 read-cell,any r:g:eve.slab-io/domains
+own 2 s,s -> shared
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

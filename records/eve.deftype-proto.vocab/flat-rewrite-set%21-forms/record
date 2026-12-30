@@ -32,10 +32,10 @@ leaf fn 25 "mapv"
 leaf fn 26 "map?"
 leaf fn 27 "clo-c7a60bc85e450a9b"
 leaf fn 28 "into"
-type 1 [:all [t0] [] [:fn [[:nil t0] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t0 :string t5] [:Join t2 :nil t3] [:Join t3 :nil t4] [:Join t5 :string t2] [:Seqable t4 :string]] [:fn [[t0 t1] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.vocab/flat-rewrite-set!-forms" ["form" "field-map"] [1 :if [2 :let "and__0" [3 :any "no-axiom seq?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom contains?"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom symbol?"] [12 :if [13 :var "and__2"] [14 :any "no-axiom contains?"] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :any "no-axiom list"] [19 :if [20 :any "no-axiom seq?"] [21 :any "no-axiom with-meta"] [22 :if [23 :any "no-axiom vector?"] [24 :any "no-axiom with-meta"] [25 :if [26 :any "no-axiom map?"] [27 :any "no-axiom with-meta"] [28 :var "form"]]]]]]
 cost none :any 3
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

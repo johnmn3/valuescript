@@ -51,7 +51,7 @@ leaf fn 44 "assoc"
 leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 46 "eve.atom/create-mmap-atom!"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.atom/persistent-atom" [] [1 :any "no typed core"]]
 cost none :any 1
 caps wasi:cli/environment wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types
@@ -60,5 +60,7 @@ caps-path wasi:clocks/wall-clock eve.atom/persistent-atom eve.atom/resolve-domai
 caps-path wasi:filesystem/preopens eve.atom/persistent-atom eve.atom/resolve-domain eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
 caps-path wasi:filesystem/types eve.atom/persistent-atom eve.atom/resolve-domain eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
 cons alloc raw-memory
+effect 0+ alloc,read-cell,write-cell,throw,io,any
+own 0+ - -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

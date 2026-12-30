@@ -6,7 +6,7 @@ module value value.wasm sha256:bbc17d13fdd561d2cbbeb3a8594f4f46e7f6a2602d17eb3b1
 module meta meta.wasm sha256:1bf2661445dd36beb9b4aaab2b74739a18445eb15e8b7db2f826cfff6c378b0b 487 kind=0
 module meta.1 meta.1.wasm sha256:43cc01e8e7789f1d4d72a0ae65e74c8c8d252c61d01e265aefe98ca7cb6b0c4d 808 kind=0
 module meta.2 meta.2.wasm sha256:bcb22922bd651c7263bfa3fe8891f02d655475c47dd05ce1941be04e5cb9ca2d 796 kind=0
-module meta.3 meta.3.wasm sha256:365683ce563d197fc3a64117047f9fe62ad03191900fcde8989a0234cf18647f 4191 kind=0
+module meta.3 meta.3.wasm sha256:beb23c8f90788d98c9f576d0fd33d0ccb72bbf0e7cb3fb3646985f175c7df656 4191 kind=0
 leaf value 0 "eve.flat.chunk/FlatMap"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -76,7 +76,7 @@ leaf meta.3 23 "clo-700357fba448baf0"
 leaf meta.3 24 "hashCode"
 leaf meta.3 25 "clo-f657c498b4110377"
 leaf meta.3 26 "toString"
-leaf meta.3 27 "clo-1e99349c94209077"
+leaf meta.3 27 "clo-a641ede098c17bb7"
 leaf meta.3 28 "hasheq"
 leaf meta.3 29 "clo-e083104e1317d733"
 leaf meta.3 30 "meta"
@@ -120,7 +120,7 @@ leaf meta.3 67 "clo-d95050169be299b2"
 leaf meta.3 68 "count"
 leaf meta.3 69 "clo-4507b6881ed4f1cd"
 leaf meta.3 70 "cons"
-leaf meta.3 71 "clo-65675dbc3c1c536f"
+leaf meta.3 71 "clo-6a3224517e2b12d7"
 leaf meta.3 72 "empty"
 leaf meta.3 73 "clo-f4e0600457dc527c"
 leaf meta.3 74 "equiv"
@@ -129,7 +129,7 @@ leaf meta.3 76 "clo-bbf54ee98956c5e0"
 leaf meta.3 77 "clo-39168207cbba46f5"
 leaf meta.3 78 "make-arity-fn"
 leaf meta.3 79 "seq"
-leaf meta.3 80 "clo-f28790ca47026886"
+leaf meta.3 80 "clo-9687b8a76e8939ee"
 leaf meta.3 81 "invoke"
 leaf meta.3 82 "reduce"
 leaf meta.3 83 "clo-9487cf45a8fcb745"
@@ -148,11 +148,11 @@ leaf meta.3 95 "putAll"
 leaf meta.3 96 "clear"
 leaf meta.3 97 "clo-db70b1d198f51c65"
 leaf meta.3 98 "keySet"
-leaf meta.3 99 "clo-0d94ed96da9fbbb3"
+leaf meta.3 99 "clo-94157e24ce077ffa"
 leaf meta.3 100 "values"
-leaf meta.3 101 "clo-f8b15e5432f8bbac"
+leaf meta.3 101 "clo-c84b40a5adb6ead4"
 leaf meta.3 102 "entrySet"
-leaf meta.3 103 "clo-278c65f8ed00d1f5"
+leaf meta.3 103 "clo-98c2e735d53d3825"
 leaf meta.3 104 "vs.core/rt-kvmap-own"
 leaf meta.3 105 "zipmap"
 leaf meta.3 106 "vs.interop/register-class!"
@@ -169,9 +169,9 @@ inline eve.flat.chunk/node-digest-of
 type 1 [:any [:no-summary "vs.core/prog-h-type-def!"]]
 pipeline 1 {:vs/pipeline 1 :site 2 :ctx :into :source {:form (eve.flat.chunk/-entries this__f78871929_0__auto__) :cursor :dispatch :counted :run-time} :stages [{:kind :map :fn (clojure.core/fn [e__f78871929_2__auto__] (clojure.core/nth e__f78871929_2__auto__ 0)) :keeps-count true :row [:alloc]}] :sink {:kind :set :rf clojure.core/conj! :init #{} :owned true :prealloc :none :completion false} :exit :frame :legal {:context :element :rule :element-context :by :context} :laws [[:law/into-transient {}] [:law/owned-sink {:premise [:owned :sink]}] [:law/transduce {}] [:law/reduce-map {:stage 0}] [:law/cursor {:kind :dispatch}]] :par true}
 pipeline 2 {:vs/pipeline 1 :site 4 :ctx :into :source {:form (eve.flat.chunk/-entries this__f78871929_0__auto__) :cursor :dispatch :counted :run-time} :stages [{:kind :map :fn (clojure.core/fn [e__f78871929_2__auto__] (clojure.core/nth e__f78871929_2__auto__ 1)) :keeps-count true :row [:alloc]}] :sink {:kind :vector :rf clojure.core/conj! :init [] :owned true :prealloc :if-counted :completion false} :exit :frame :legal {:context :element :rule :element-context :by :context} :laws [[:law/into-transient {}] [:law/owned-sink {:premise [:owned :sink]}] [:law/prealloc {}] [:law/transduce {}] [:law/reduce-map {:stage 0}] [:law/cursor {:kind :dispatch}]] :par true}
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat.chunk/FlatMap" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

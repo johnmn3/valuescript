@@ -6,9 +6,11 @@ module fn fn.wasm sha256:bdb9742caae5ea4d623e7bb451e0c61b9b6a521d074c2c31a24f4f2
 leaf fn 0 "vs.core/num-rand"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-int"
-type 1 [:all [t0 t1] [[:Arith :mul t0 [:any [:no-summary "vs.core/num-rand"]] t1]] [:fn [[t0] :long]]]
+type 1 [:all [t0 t1] [[:Arith :mul t0 :double t1]] [:fn [[t0] :long]]]
 caps wasi:clocks/monotonic-clock
 caps-direct wasi:clocks/monotonic-clock vs.core/num-rand
 caps-path wasi:clocks/monotonic-clock vs.core/prog--rand-int--1 vs.core/num-rand
+effect 1 io
+own 1 b -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

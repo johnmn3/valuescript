@@ -28,8 +28,10 @@ leaf fn 21 " cannot be cast to class clojure.lang.IPersistentMap"
 leaf fn 22 "vs.core/prog-h-throwable"
 leaf fn 23 "throw-error"
 leaf fn 24 "vs.core/rt-call2"
-type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-coll-map-dissoc"]]]]]
 caps
 cons alloc
+effect 2 alloc,throw,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

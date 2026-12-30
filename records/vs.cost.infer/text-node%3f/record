@@ -19,8 +19,10 @@ leaf fn 12 "nth"
 leaf fn 13 "vs.cost.infer/text-node?"
 leaf fn 14 "\x02:call"
 leaf fn 15 "str"
-type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :text] t2]] [:fn [[t0 :none] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted [:or :nil t3]] [:Counted t2] [:Get t0 [:or :nil t3] t4] [:Get t4 [:key :text] t5] [:Join [:tuple :keyword :string t2] :nil t6] [:Join t1 t3 t8] [:Join t6 :nil t7] [:Seqable [:or :nil t11] t10] [:Seqable [:or :nil t3] t11] [:Seqable [:or :nil t9] t12] [:Seqable t10 t2] [:Seqable t3 t9] [:Seqable t8 t3]] [:fn [[t0 t1] :boolean]]]
 caps
 cons alloc
+effect 2 alloc
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

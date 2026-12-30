@@ -14,8 +14,10 @@ leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "assoc"
 leaf fn 9 "vs.core/rt-vec-lit"
 leaf fn 10 ":all"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Conj t7 t8 t9] [:Counted t10] [:Counted t2] [:Join [:tuple] t9 t7] [:Join t5 [:tuple :string [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t7 t5] t6] [:Seqable t0 t8] [:Seqable t1 t10] [:Seqable t10 t11] [:Seqable t2 :long]] [:fn [[t0 t1 t2 t3 t4 t5] t6]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Assoc t7 t8 :long t9] [:Conj t10 t11 t12] [:Conj t13 t8 t14] [:Counted t15] [:Counted t16] [:Counted t2] [:Get t7 t8 t17] [:Join [:tuple] t12 t10] [:Join t16 t13 t21] [:Join t18 t7 t19] [:Join t19 t7 t20] [:Join t20 t9 t7] [:Join t21 t13 t22] [:Join t22 t14 t13] [:Join t3 [:or t13 t7] t18] [:Join t4 [:or t13 t7] t16] [:Join t5 [:tuple :string t16 t10 t5] t6] [:Seqable t0 t11] [:Seqable t1 t15] [:Seqable t15 t8] [:Seqable t2 :long]] [:fn [[t0 t1 t2 t3 t4 t5] t6]]]
 caps
 cons alloc
+effect 6 alloc
+own 6 b,b,b,c,c,c -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -28,8 +28,10 @@ inline vs.core/map-count
 inline vs.core/map-get
 inline vs.core/map-has
 inline vs.core/map-keys
-type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "type-byte"]] [:any [:no-summary "type-byte"]]] :boolean]]
+type 1 [:fn [[[:any [:interop "aget"]] [:any [:interop "aget"]] [:any [:no-summary "type-byte"]] [:any [:no-summary "type-byte"]]] :boolean]]
 caps
 cons alloc
+effect 4 alloc,any
+own 4 s,b,b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

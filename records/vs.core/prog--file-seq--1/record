@@ -18,10 +18,12 @@ leaf clo-6e151ffce816a2b3 8 "vs.core/rt-acclist"
 leaf clo-6e151ffce816a2b3 9 "vs.core/prog-h-fileseq-step"
 inline vs.core/prog--list--1
 inline vs.core/prog--str--1
-type 1 [:fn [[:nil] [:any [:no-summary "vs.core/frame-create"]]]]
+type 1 [:fn [[[:or :nil :ratio]] [:any [:no-summary "vs.core/frame-create"]]]]
 caps wasi:filesystem/preopens wasi:filesystem/types
 caps-path wasi:filesystem/preopens vs.core/prog--file-seq--1 vs.core/prog-h-fileseq-step vs.core/prog-h-fileseq-children wasi/path-readdir
 caps-path wasi:filesystem/types vs.core/prog--file-seq--1 vs.core/prog-h-fileseq-step vs.core/prog-h-fileseq-children wasi/path-readdir
 cons alloc raw-memory
+effect 1 alloc,read-cell,write-cell,throw,any
+own 1 s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

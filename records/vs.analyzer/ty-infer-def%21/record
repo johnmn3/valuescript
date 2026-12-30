@@ -108,10 +108,12 @@ inline vs.analyzer/ty-starts?
 inline vs.analyzer/ty-stat?
 inline vs.analyzer/ty-text
 inline vs.analyzer/ty-trace?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t4] [:Get t2 :string [:or :nil t5]] [:Get t2 [:any [:no-summary "vs.core/rt-text-subs2"]] [:or :nil t6]] [:Join [:tuple] t6 t7] [:Join t7 t5 t4] [:Seqable t4 t8]] [:fn [[t0 t1 t2 t3] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t4] [:Get t2 :string [:or :nil t5]] [:Get t2 :string [:or :nil t6]] [:Join [:tuple] t6 t7] [:Join t7 t5 t4] [:Seqable t4 t8]] [:fn [[t0 t1 t2 t3] :long]]]
 typed 0 any,any,any,any>long fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-infer-def! vs.analyzer/ty-trace? System/getenv
 cons alloc
+effect 4 alloc,read-cell,write-cell,io,any
+own 4 s,s,b,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

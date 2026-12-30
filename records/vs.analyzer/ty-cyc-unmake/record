@@ -17,5 +17,7 @@ leaf fn 10 "identity"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Arith :sub t7 :long t8] [:Assoc t6 t12 :long t13] [:Assoc t6 t12 t8 t14] [:Assoc t9 t10 :boolean t11] [:Conj t15 t10 t16] [:Counted t17] [:Counted t18] [:Counted t1] [:Get t2 t12 [:or :nil t18]] [:Get t3 t12 [:or :nil t17]] [:Get t6 t12 [:or :nil t20]] [:Get t9 t10 t19] [:Join :long t20 t7] [:Join [:tuple t4 t5] [:tuple t9 t15] t31] [:Join t21 t9 t9] [:Join t22 t15 t15] [:Join t23 t14 t24] [:Join t24 t13 t6] [:Join t25 t26 t4] [:Join t27 t26 t5] [:Join t28 t4 t29] [:Join t28 t5 t30] [:Join t28 t6 t23] [:Join t29 t4 t25] [:Join t30 t5 t27] [:Join t4 t11 t21] [:Join t5 t16 t22] [:Seqable t0 t28] [:Seqable t1 t12] [:Seqable t18 t10] [:Seqable t31 t26]] [:fn [[t0 t1 t2 t3] [:tuple t4 t5 t6]]]]
 caps
 cons alloc
+effect 4 alloc
+own 4 b,b,b,b -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

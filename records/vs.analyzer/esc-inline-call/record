@@ -80,9 +80,11 @@ inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?
 inline vs.analyzer/local-head?
 inline vs.analyzer/ua-names-has?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 :string t1 t2 [:or :nil t3] t4] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/esc-inline-call vs.analyzer/esc-trace? System/getenv
 cons alloc
+effect 6 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/esc-inl-heads r:g:vs.analyzer/esc-n r:g:vs.analyzer/esc-trace-on r:g:vs.analyzer/zh-caps-emitted w:g:vs.analyzer/esc-inl-heads w:g:vs.analyzer/esc-n w:g:vs.analyzer/esc-trace-on
+own 6 s,s,b,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

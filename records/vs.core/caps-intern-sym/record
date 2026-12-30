@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/caps-intern-sym
 source src/vs/core.vs
 span sha256:63dd6b54a10f23d386c27e34937fdf3a52e240c96107603ba27ab0ad6fdee0f1 813
-module fn fn.wasm sha256:bd8c23ab39528ceed42a0857c6a04d9d91a7d45f9fc54e92d4364807bc4cf0c9 4154 kind=1
+module fn fn.wasm sha256:94e63acc6fa7a0c29d9bd4f52f9af74b6bbaa68786eaaa2a48cbb3026d060583 4160 kind=1
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/prog--find-ns--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -32,7 +32,7 @@ leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "vs.core/prog--nth--2"
 leaf fn 27 "vs.core/prog--contains?--2"
 leaf fn 28 "identity"
-leaf fn 29 "vs.core/prog--intern--2"
+leaf fn 29 "vs.core/prog-h-intern"
 leaf fn 30 "vs.core/rt-var-flags"
 leaf fn 31 "vs.core/prog--bit-and--2"
 leaf fn 32 "vs.core/prog--assoc--3"
@@ -54,6 +54,7 @@ leaf fn 47 "\x02:where"
 leaf fn 48 "vs.core/rt-kvmap-own"
 leaf fn 49 "vs.core/prog--ex-info--2"
 leaf fn 50 "vs.core/admit-store!"
+inline vs.core/prog--intern--2
 inline vs.core/prog--the-ns--1
 inline vs.core/prog-h-caps-ceiling
 inline vs.core/prog-h-caps-open?
@@ -61,8 +62,13 @@ inline vs.core/prog-h-caps-outside
 inline vs.core/prog-h-caps-publish!
 inline vs.core/prog-h-caps-refuse
 inline vs.core/prog-h-caps-rv
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any [:no-summary "vs.core/rt-seq-from"]] :string] [:any :call-any]]]]
-caps
+type 1 [:all [t0 t1 t2] [[:Join :string t1 t2] [:Join t0 :string t1]] [:fn [[t0 [:any :call-any] [:any [:no-summary "vs.core/rt-seq-from"]] :string] [:any :call-any]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/caps-intern-sym vs.core/prog--intern--2 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/caps-intern-sym vs.core/prog--intern--2 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/caps-intern-sym vs.core/prog--intern--2 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,io,any
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

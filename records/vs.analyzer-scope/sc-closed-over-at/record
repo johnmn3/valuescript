@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/sc-closed-over-at
 source src/vs/analyzer_scope.vs
 span sha256:b1fc56963fab8bf05b738a72dba724afe41c4463ee6c35a22ab300f4532f359c 85
-module fn fn.wasm sha256:dac9f86e06fb1838c1d3b347dd5a13da10c5214b45cb0aad7f6e47f8aa76a770 1116 kind=1
+module fn fn.wasm sha256:00b799f75181a43bdaa95b2bf9a6b5670b50b6e71a35e6b9a8b1a97d0c57238e 1144 kind=1
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -11,8 +11,11 @@ leaf fn 4 "ex-info"
 leaf fn 5 "throw-error"
 leaf fn 6 "vs.core/num-int"
 inline vs.analyzer-scope/-sf
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
 caps
 cons alloc
+effect 2 alloc,read-cell,throw,any
+own 2 s,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

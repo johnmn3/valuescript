@@ -37,10 +37,10 @@ leaf fn 30 "vs.core/rt-kvmap-own"
 leaf fn 31 "vs.core/rt-conj-door"
 leaf fn 32 "vs.core/prog--conj!--2"
 leaf fn 33 "vs.core/num-bnot"
-type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "persistent!"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.jlog/legacy-records" ["b"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "magic" [4 :call "eve.int32/i32" [5 :const "#'eve.jlog/LEGACY_MAGIC"]] [6 :loop [["pos" [7 :const 0]] ["acc" [8 :op "vector" []]]] [9 :if [10 :op ">" ["raw" "raw"] [11 :op "+" ["raw" "raw"] [12 :var "pos"] [13 :const 16]] [14 :var "n"]] [15 :var "acc"] [16 :let "len" [17 :call "eve.jlog/get-i32-be" [18 :var "b"] [19 :op "+" ["box" "box"] [20 :var "pos"] [21 :const 4]]] [22 :let "tlen" [23 :call "eve.jlog/get-i32-be" [24 :var "b"] [25 :op "+" ["box" "box"] [26 :var "pos"] [27 :const 12]]] [28 :if [29 :let "and__0" [30 :any "no-axiom =="] [31 :if [32 :var "and__0"] [33 :let "and__1" [34 :any "no-axiom =="] [35 :if [36 :var "and__1"] [37 :let "and__2" [38 :any "no-axiom =="] [39 :if [40 :var "and__2"] [41 :let "and__3" [42 :any "no-axiom vs.core/num-le"] [43 :if [44 :var "and__3"] [45 :any "no-axiom =="] [46 :var "and__3"]]] [47 :var "and__2"]]] [48 :var "and__1"]]] [49 :var "and__0"]]] [50 :let "table" [51 :any "no-axiom clojure.core/byte-array"] [52 :let "_" [53 :any "no-axiom vs.core/rt-drop-own"] [54 :recur [55 :op "+" ["raw" "raw" "raw"] [56 :var "pos"] [57 :const 8] [58 :var "len"]] [59 :let "t__tdf925030805_0" [60 :var "acc"] [61 :let "x__tdf925030805_0" [62 :any "map-items"] [63 :op "conj" ["any" "any"] [64 :var "t__tdf925030805_0"] [65 :var "x__tdf925030805_0"]]]]]]] [66 :recur [67 :op "inc" ["raw"] [68 :var "pos"]] [69 :var "acc"]]]]]]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

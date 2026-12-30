@@ -18,7 +18,9 @@ leaf fn 11 "vs.analyzer/f1-arg-purity"
 leaf fn 12 "unknown"
 inline vs.analyzer/f1-join
 inline vs.analyzer/f1-kids-purity
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :string]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

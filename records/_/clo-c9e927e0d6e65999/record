@@ -1,0 +1,24 @@
+vs-record 1
+name clo-c9e927e0d6e65999
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-c9e927e0d6e65999 clo-c9e927e0d6e65999.wasm sha256:1bd648893f59faa6a826712c04e88e8279f9619d4717d606c9f49f8632a3cfa6 3185 kind=1 cid=clo-c9e927e0d6e65999 capc=1 argc=0 arity=65
+leaf clo-c9e927e0d6e65999 0 "clo-459c9dc17643be79"
+leaf clo-c9e927e0d6e65999 1 "counted?"
+leaf clo-c9e927e0d6e65999 2 "vs.core/char-count"
+leaf clo-c9e927e0d6e65999 3 "vs.core/rt-acc-sized"
+leaf clo-c9e927e0d6e65999 4 "vs.core/rt-accnew"
+leaf clo-c9e927e0d6e65999 5 "vs.core/rt-indexed?"
+leaf clo-c9e927e0d6e65999 6 "vs.core/rt-count-raw"
+leaf clo-c9e927e0d6e65999 7 "vs.core/rt-lng-bits"
+leaf clo-c9e927e0d6e65999 8 "vs.core/rt-nth-door"
+leaf clo-c9e927e0d6e65999 9 "vs.core/prog--nth--2"
+leaf clo-c9e927e0d6e65999 10 "vs.core/rt-accpush"
+leaf clo-c9e927e0d6e65999 11 "vs.core/rt-range-parts"
+leaf clo-c9e927e0d6e65999 12 "vs.core/num-long"
+leaf clo-c9e927e0d6e65999 13 "vs.core/rt-same?"
+leaf clo-c9e927e0d6e65999 14 "seq"
+leaf clo-c9e927e0d6e65999 15 "first"
+leaf clo-c9e927e0d6e65999 16 "next"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

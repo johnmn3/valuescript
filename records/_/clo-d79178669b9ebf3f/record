@@ -1,0 +1,30 @@
+vs-record 1
+name clo-d79178669b9ebf3f
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
+module clo-d79178669b9ebf3f clo-d79178669b9ebf3f.wasm sha256:03f9f1331cf9200e432fe70798cb6c0d505c3b5802c87bcd99e3d89fdad9187b 3659 kind=1 cid=clo-d79178669b9ebf3f capc=0 argc=1 arity=65
+leaf clo-d79178669b9ebf3f 0 "transient"
+leaf clo-d79178669b9ebf3f 1 "vs.core/rt-indexed?"
+leaf clo-d79178669b9ebf3f 2 "vs.core/rt-count-raw"
+leaf clo-d79178669b9ebf3f 3 "vs.core/char-count"
+leaf clo-d79178669b9ebf3f 4 "vs.core/rt-lng-bits"
+leaf clo-d79178669b9ebf3f 5 "vs.core/rt-nth-door"
+leaf clo-d79178669b9ebf3f 6 "vs.core/prog--nth--2"
+leaf clo-d79178669b9ebf3f 7 "\x02:name"
+leaf clo-d79178669b9ebf3f 8 "vs.core/rt-get-door"
+leaf clo-d79178669b9ebf3f 9 "vs.core/prog--get--2"
+leaf clo-d79178669b9ebf3f 10 "identity"
+leaf clo-d79178669b9ebf3f 11 "vs.core/rt-vec-lit"
+leaf clo-d79178669b9ebf3f 12 "vs.core/rt-conj-door"
+leaf clo-d79178669b9ebf3f 13 "vs.core/prog--conj!--2"
+leaf clo-d79178669b9ebf3f 14 "reduced?"
+leaf clo-d79178669b9ebf3f 15 "unreduced"
+leaf clo-d79178669b9ebf3f 16 "vs.core/rt-range-parts"
+leaf clo-d79178669b9ebf3f 17 "vs.core/num-long"
+leaf clo-d79178669b9ebf3f 18 "vs.core/rt-same?"
+leaf clo-d79178669b9ebf3f 19 "seq"
+leaf clo-d79178669b9ebf3f 20 "first"
+leaf clo-d79178669b9ebf3f 21 "next"
+leaf clo-d79178669b9ebf3f 22 "persistent!"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

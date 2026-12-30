@@ -3,7 +3,6 @@ name vs.core/prog-h-coll-subvec
 source src/vs/core.vs
 span sha256:40fc7daa2d06db91017c5a5f2d20c772e1281229a3267816c5ace204aac70bc9 435
 module fn fn.wasm sha256:8cf8d3bb2ce1f0e5d1861231f05ed094153f3dedc216ec5c37ba01a51945dae9 1138 kind=1
-module meta meta.wasm sha256:8a64477bc36f72856dae7af6d7f515cffcf9f393678078199de1a6d0c3770a3b 690 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-subvec"
 leaf fn 2 "vs.core/prog-h-tuple?"
@@ -19,24 +18,10 @@ leaf fn 11 "vs.core/rt-jstype"
 leaf fn 12 "vs.core/prog--str--2"
 leaf fn 13 "vs.core/prog-h-throwable"
 leaf fn 14 "throw-error"
-leaf meta 0 "vs.core/prog-h-coll-subvec"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-coll-subvec"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]] :long :nil] [:any [:no-summary "vs.core/rt-vec0"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]] :long [:or :nil :ratio]] [:any :call-any]]]
 caps
 cons alloc
+effect 3 alloc,throw,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

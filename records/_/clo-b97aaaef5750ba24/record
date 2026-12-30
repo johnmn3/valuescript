@@ -1,0 +1,26 @@
+vs-record 1
+name clo-b97aaaef5750ba24
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:b361b274b02574ba7ee3fa5dd6066e4143878c5d9ee18cb6bcab1881c0364fac 939
+module clo-b97aaaef5750ba24 clo-b97aaaef5750ba24.wasm sha256:40cec12e49b2f8df933f2f008d325c653f87d8d297c69be573141917a47c5e02 2930 kind=1 cid=clo-b97aaaef5750ba24 capc=1 argc=0 arity=65
+leaf clo-b97aaaef5750ba24 0 "vs.core/rt-setof-own"
+leaf clo-b97aaaef5750ba24 1 "transient"
+leaf clo-b97aaaef5750ba24 2 "vs.core/rt-indexed?"
+leaf clo-b97aaaef5750ba24 3 "vs.core/rt-count-raw"
+leaf clo-b97aaaef5750ba24 4 "vs.core/char-count"
+leaf clo-b97aaaef5750ba24 5 "vs.core/rt-lng-bits"
+leaf clo-b97aaaef5750ba24 6 "vs.core/rt-nth-door"
+leaf clo-b97aaaef5750ba24 7 "vs.core/prog--nth--2"
+leaf clo-b97aaaef5750ba24 8 "\x02:keyword"
+leaf clo-b97aaaef5750ba24 9 "vs.core/rt-get-door"
+leaf clo-b97aaaef5750ba24 10 "vs.core/prog--get--2"
+leaf clo-b97aaaef5750ba24 11 "vs.core/rt-conj-door"
+leaf clo-b97aaaef5750ba24 12 "vs.core/prog--conj!--2"
+leaf clo-b97aaaef5750ba24 13 "vs.core/rt-range-parts"
+leaf clo-b97aaaef5750ba24 14 "vs.core/num-long"
+leaf clo-b97aaaef5750ba24 15 "vs.core/rt-same?"
+leaf clo-b97aaaef5750ba24 16 "seq"
+leaf clo-b97aaaef5750ba24 17 "first"
+leaf clo-b97aaaef5750ba24 18 "next"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

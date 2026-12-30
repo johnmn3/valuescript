@@ -6,8 +6,10 @@ module fn fn.wasm sha256:5df1a89cd381345dadf3fbbc537620086f9002a8a7dd97f9e338bf3
 leaf fn 0 " vw "
 leaf fn 1 "vs.core/rt-var-name"
 leaf fn 2 "vs.core/rt-scat"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

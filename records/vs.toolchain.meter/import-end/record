@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/import-end
 source src/vs/toolchain/meter.vs
 span sha256:c0154c7f2091c663df625b149288938c58d54d791226ca1b16c10630a9a5c624 455
-module fn fn.wasm sha256:68fd5a83f629d684610694f86742b57381ad335a4b158fef076d3bbdc046636e 7360 kind=1
+module fn fn.wasm sha256:5d51df5521996439d8fa61d480816461f119f0240c490647580a2f02a7140729 7302 kind=1
 leaf fn 0 "vs.toolchain.meter/leb-end"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "nth"
@@ -27,9 +27,10 @@ leaf fn 20 "throw-error"
 inline vs.toolchain.meter/limits-end
 inline vs.toolchain.meter/name-end
 inline vs.toolchain.meter/refuse
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add :long t1 :long] [:Arith :add :long t2 :long] [:Arith :add t3 t4 t1] [:Arith :add t3 t6 t7] [:Arith :add t5 t4 t2] [:Arith :add t5 t6 t8] [:Arith :mul t10 :long t6] [:Arith :mul t9 :long t4] [:Arith :sub t9 :long t10] [:Join :long t7 t3] [:Join :long t8 t5] [:Seqable t0 t9]] [:fn [[t0 :long] [:tuple :long :long]]]]
-typed 0 any,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add :long t2 :long] [:Arith :add :long t3 t4] [:Arith :add t5 t6 t3] [:Arith :add t5 t8 t9] [:Arith :add t7 t6 t2] [:Arith :add t7 t8 t10] [:Arith :mul t11 :long t6] [:Arith :mul t12 :long t8] [:Arith :sub t11 :long t12] [:Join :long t10 t7] [:Join :long t9 t5] [:Join t1 :long :long] [:Join t4 :long :long] [:Seqable t0 t11]] [:fn [[t0 t1] [:tuple :long :long]]]]
 caps
 cons alloc
+effect 2 alloc,throw
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

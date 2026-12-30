@@ -22,8 +22,10 @@ leaf fn 15 "vs.jit-wasm/w5-typed-call-scan"
 leaf fn 16 "vs.core/num-lt"
 inline vs.jit-wasm/w5-typed-sig-in?
 inline vs.jit-wasm/w5-typed-sigs
-type 1 [:all [t0] [] [:fn [[[:or :nil t0] :none] :none]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t3 [:any [:no-summary "vs.analyzer/ty-typed-sigs"]] t4] [:Counted t3] [:Join t1 t2 t5] [:Join t3 t4 t6] [:Join t3 t5 t7] [:Join t5 t6 t3] [:Join t7 t2 t2] [:Seqable t3 t8] [:Seqable t8 :string]] [:fn [[t0 t1] t2]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,any r:g:vs.jit-wasm/w5-typed-sigs-fn
+own 2 s,c -> reuse:1
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

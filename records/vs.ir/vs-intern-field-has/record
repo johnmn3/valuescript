@@ -6,5 +6,7 @@ module fn fn.wasm sha256:f8a541ab27221864a418678f8b8749506c5657ba879d563fcd1d4dc
 leaf fn 0 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
 caps
+effect 2 -
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

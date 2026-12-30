@@ -4,7 +4,9 @@ source src/vs/core.vs
 span sha256:cbd3e392e2fe52769fcb49f10298de95f4c1b283bd5088a74d1a7ee706e066a5 94
 module fn fn.wasm sha256:8971afa5b636af9c0c49c84cf0f0e1d6849c96374af3cd53d77313a15c746f6e 376 kind=1
 leaf fn 0 "vs.core/prog--clojure-string--index-of--3"
-type 1 [:all [t0 t1 t2 t3] [[:Join :long t2 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-str-find"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Join :long t2 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-trap"]]]]]
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

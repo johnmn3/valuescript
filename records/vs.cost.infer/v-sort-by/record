@@ -16,8 +16,10 @@ leaf clo-aa4db1cbf99d9c7b 6 "vs.core/rt-supersede"
 leaf clo-aa4db1cbf99d9c7b 7 "vs.cost.infer/v-cat"
 inline vs.cost.infer/v-from
 inline vs.cost.infer/v-take
-type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t1 [:any [:no-instance :Seqable "[:tuple]"]]]] [:fn [[[:fn [[[:any [:no-instance :Seqable "[:tuple]"]]] t0]] t1] [:tuple]]]]
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t1 :none]] [:fn [[[:fn [[:none] t0]] t1] [:tuple]]]]
 caps
 cons alloc
+effect 2 alloc,any latent=0
+own 2 b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

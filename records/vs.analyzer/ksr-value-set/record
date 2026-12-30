@@ -26,8 +26,10 @@ inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-acc-cat
 inline vs.analyzer/ksr-env-form
 inline vs.analyzer/ksr-sym-named?
-type 1 [:all [t0 t1 t2 t3] [[:Join :nil [:or :nil t1] t2] [:Join t2 :nil t3]] [:fn [[[:any [:no-summary "form-nth"]] t0 :none] [:or :nil t1]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t4 :long t5] [:Join :nil [:or :nil t3] t6] [:Join t2 t5 t4] [:Join t6 :nil t7]] [:fn [[t0 t1 t2] [:or :nil t3]]]]
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

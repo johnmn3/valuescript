@@ -33,5 +33,7 @@ inline vs.core/prog-h-pred-vec?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-sorted-set0"]]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

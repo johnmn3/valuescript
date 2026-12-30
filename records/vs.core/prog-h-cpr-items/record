@@ -16,8 +16,10 @@ leaf fn 9 "vs.core/-c2-nth2"
 leaf fn 10 "vs.core/prog-h-cpr"
 leaf fn 11 " "
 leaf fn 12 "vs.core/prog--next"
-type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean] :long :string [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-scat"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:tuple :nil :nil :boolean :boolean] :long :string [:or :boolean :nil]] :string]]
 caps
 cons alloc
+effect 5 alloc,read-cell,write-cell,throw,any
+own 5 s,s,s,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

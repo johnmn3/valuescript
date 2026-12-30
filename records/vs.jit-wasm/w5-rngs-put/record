@@ -16,8 +16,10 @@ leaf fn 9 "vs.core/rt-supersede"
 leaf fn 10 "vs.core/num-lt"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] t1 t2] [:vec [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj t3 t4 t5] [:Counted [:or :nil t0]] [:Join :long t6 t7] [:Join [:tuple] t5 t3] [:Join t2 t7 t4] [:Seqable [:or :nil t0] t6]] [:fn [[[:or :nil t0] t1 t2] t3]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,any
+own 3 b,b,c -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

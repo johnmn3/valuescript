@@ -2,14 +2,16 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-map-val
 source src/vs/jit/wasm_builder.vs
 span sha256:2e70ec701caf8bc596d56a1810cfe0ed1edfab9665853e010c774361ce085cf3 65
-module fn fn.wasm sha256:3204bf9e19d41eda59ac33e10221905fd792e20763fd2e034d4031e531c489be 679 kind=1
+module fn fn.wasm sha256:0d0547f607cb5511fbab2897898ae34894e9efadad93146e7b6fd2da4c2b0e19 681 kind=1
 leaf fn 0 "vs.core/num-mul"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-double"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul :long t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul :long t1 t2]] [:fn [[t0 t1] :long]]]
+typed 0 any,long>long fn$t0
+typed 1 any,double>long fn$t1
 caps
+effect 2 read-cell r:p0
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

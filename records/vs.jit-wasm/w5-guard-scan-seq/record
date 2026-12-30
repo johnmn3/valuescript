@@ -2,13 +2,14 @@ vs-record 1
 name vs.jit-wasm/w5-guard-scan-seq
 source src/vs/jit_wasm.vs
 span sha256:14db925a7b37db02d72987e914eca4f6450a48af766be078a7222fb3662192ed 157
-module fn fn.wasm sha256:ffccdee07d2e5b21996077adc8d53beadf0617b2c3047b595c4e1a2af002204d 2301 kind=1
+module fn fn.wasm sha256:760b1569a09c4390367b9f8fc4fb158a2e218bede4483fe62294db444d173120 2270 kind=1
 leaf fn 0 "vs.jit-wasm/ir-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/w5-guard-scan"
 leaf fn 3 "vs.core/num-ge"
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1 :long] :long]]]
-typed 0 any,any,any>long fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Join :long t4 t5] [:Join :long t6 t7] [:Join t10 t12 t20] [:Join t11 t16 t17] [:Join t11 t17 t4] [:Join t11 t21 t3] [:Join t11 t4 t12] [:Join t11 t5 :long] [:Join t11 t7 t16] [:Join t12 t13 t14] [:Join t12 t2 t13] [:Join t18 t4 t19] [:Join t19 t4 t8] [:Join t2 t3 t22] [:Join t2 t4 t3] [:Join t20 t12 t11] [:Join t3 :long t18] [:Join t3 t22 t2] [:Join t3 t4 t21] [:Join t4 t14 t15] [:Join t4 t15 t6] [:Join t4 t5 :long] [:Join t8 :long t9] [:Join t9 :long t10]] [:fn [[[:or :nil t0] t1 t2] t3]]]
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

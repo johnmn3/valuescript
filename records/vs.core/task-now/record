@@ -2,11 +2,14 @@ vs-record 1
 name vs.core/task-now
 source src/vs/core.vs
 span sha256:e77cd9a2d2169648067851600db54e8226cd860469f7b4be02f6ae98ff6f05e1 45
-module fn fn.wasm sha256:7894001800a5fdf08bc4a624390d1a65754ea5c764f9f66538e689dc47caaa54 353 kind=1
+module fn fn.wasm sha256:138e36bb9b9521b7a57f901eb2667120f2df53c9aaade4118d542ba88ef1eec9 375 kind=1
 leaf fn 0 "System/currentTimeMillis"
-type 1 [:fn [[] [:any [:no-summary "System/currentTimeMillis"]]]]
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
 caps wasi:clocks/wall-clock
 caps-direct wasi:clocks/wall-clock System/currentTimeMillis
 caps-path wasi:clocks/wall-clock vs.core/task-now System/currentTimeMillis
+effect 0 any
+own 0 - -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -8,8 +8,10 @@ leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/w5-env-put"
 inline vs.jit-wasm/w5-sc-depth
-type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t0] :long t1] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t0] :long t1] [:Counted [:or :nil t0]] [:Join :long t2 t3] [:Join t3 :long t4] [:Seqable [:or :nil t0] t2]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

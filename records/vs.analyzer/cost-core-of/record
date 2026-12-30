@@ -45,8 +45,10 @@ inline vs.analyzer/cost-anode
 inline vs.analyzer/cost-list
 inline vs.analyzer/cost-ty
 inline vs.analyzer/ty-slot-types
-type 1 [:all [t0 t1 t2] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :ambiguous]] :nil t2]] [:fn [[t0 t1] t2]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45] [[:Conj t10 t4 t11] [:Conj t12 t4 t13] [:Conj t14 t4 t15] [:Conj t16 [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] t17 t4] t18] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t19] [:Counted t20] [:Join [:or :nil t20] :nil [:or :nil t20]] [:Join [:tuple :keyword :string :nil] t30 t4] [:Join [:tuple :keyword :string [:any [:interop "name"]]] t31 t28] [:Join [:tuple :keyword [:any [:interop "name"]] t41] t43 t27] [:Join [:tuple :keyword [:any [:interop "slot"]] [:any [:interop "name"]] t17] t45 t30] [:Join [:tuple :keyword [:any [:interop "slot"]] t41] [:tuple :keyword :string] t42] [:Join [:tuple :keyword [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] t4] [:tuple :keyword [:tuple]] t22] [:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] t4] :nil t2] [:Join [:tuple :keyword t34 t4] t33 t35] [:Join [:tuple :keyword t34 t4] t35 t36] [:Join [:tuple :keyword t37 t38] [:tuple :keyword [:any [:interop "op"]]] t31] [:Join [:tuple :keyword t39] t40 t32] [:Join [:tuple :keyword t4 t4 t4] t32 t33] [:Join [:tuple :keyword t41] t42 t43] [:Join [:tuple :keyword t44] t24 t40] [:Join [:tuple] t10 t39] [:Join [:tuple] t11 t10] [:Join [:tuple] t12 t44] [:Join [:tuple] t13 t12] [:Join [:tuple] t14 t19] [:Join [:tuple] t15 t14] [:Join [:tuple] t16 t34] [:Join [:tuple] t18 t16] [:Join [:tuple] t3 t41] [:Join [:tuple] t5 t3] [:Join [:tuple] t6 t37] [:Join [:tuple] t7 t6] [:Join [:tuple] t8 t38] [:Join [:tuple] t9 t8] [:Join [:vec [:any [:no-summary "vs.ir/__vs-litKind"]]] t36 t45] [:Join t21 :nil t17] [:Join t22 t23 t24] [:Join t25 t26 t23] [:Join t27 t28 t26] [:Join t29 [:tuple :keyword t19] t25] [:Seqable [:or :nil t20] t21] [:Seqable t19 t29]] [:fn [[t0 t1] t2]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,io,any r:g:vs.analyzer/ty-frames
+own 2 c,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

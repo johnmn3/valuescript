@@ -18,8 +18,10 @@ leaf clo-d7eb74d44fbf3129 3 "vs.core/prog-h-fold-reduce"
 leaf clo-1b912d9b89a23ab5 0 "vs.core/rt-call0"
 leaf clo-1b912d9b89a23ab5 1 "vs.core/prog--reduce--3"
 leaf clo-1b912d9b89a23ab5 2 "vs.core/rt-call2"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Arith :add :long t2 t3] [:Arith :add :long t4 t5] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t13 t14] [:Arith :add t5 :long t6] [:Arith :add t5 [:any [:no-summary "vs.core/rt-range-n"]] t11] [:Arith :add t5 t9 t10] [:Arith :add t6 [:any [:no-summary "vs.core/rt-range-n"]] t12] [:Arith :add t7 t2 t8] [:Arith :mul t15 :long t9] [:Arith :mul t7 :long t4] [:Arith :sub :long t7 t16] [:Join :long t0 t2] [:Join :long t17 :nil] [:Join :long t19 t13] [:Join :long t2 t18] [:Join :long t3 :long] [:Join :long t8 t7] [:Join t16 t20 t21] [:Join t2 t16 t20] [:Join t2 t18 t19] [:Join t2 t21 t15] [:Join t3 :long t17] [:Num t13]] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Arith :add :long t2 t3] [:Arith :add :long t4 t5] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t13 t14] [:Arith :add t11 [:any [:no-summary "vs.core/rt-range-n"]] t12] [:Arith :add t5 :long t6] [:Arith :add t5 [:any [:no-summary "vs.core/rt-range-n"]] t11] [:Arith :add t5 t9 t10] [:Arith :add t7 t2 t8] [:Arith :mul t15 :long t9] [:Arith :mul t7 :long t4] [:Arith :sub :long t7 t16] [:Join :long t0 t2] [:Join :long t18 t13] [:Join :long t19 [:or :nil :ratio]] [:Join :long t2 t17] [:Join :long t3 :long] [:Join :long t8 t7] [:Join t16 t20 t21] [:Join t2 t16 t20] [:Join t2 t17 t18] [:Join t2 t21 t15] [:Join t3 :long t19] [:Num t13]] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,io,any latent=1,2
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

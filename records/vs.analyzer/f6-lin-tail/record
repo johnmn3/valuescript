@@ -34,8 +34,10 @@ inline vs.analyzer/f6-direct-head?
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-lin-acc?
-type 1 [:all [t0 t1 t2 t3] [[:Join :nil [:or :nil t2] [:or :nil t3]]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join :nil [:or :nil t3] [:or :nil t4]]] [:fn [[t0 t1 t2] [:or :nil t3]]]]
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

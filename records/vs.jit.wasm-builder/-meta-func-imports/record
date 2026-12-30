@@ -14,9 +14,11 @@ leaf fn 7 "vs.jit.wasm-builder/-meta-after-limits"
 leaf fn 8 "vs.core/num-lt"
 inline vs.jit.wasm-builder/-meta-after-name
 inline vs.jit.wasm-builder/-wasm-buffer-slab-byte-at
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t1 :long t4] [:Join t3 :long :long] [:Join t4 :long t5] [:Join t5 :long t6] [:Join t6 :long t3]] [:fn [[t0 t1 t2] :long]]]
 typed 0 any,any,any>long fn$t0
 caps
 cons alloc
+effect 3 alloc,read-cell
+own 3 b,b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

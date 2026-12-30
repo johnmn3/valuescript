@@ -5,8 +5,10 @@ span sha256:614f53354953112bec6b357826d1a845ee0eda8f053cf3a75ded6819bb25ba8c 68
 module fn fn.wasm sha256:bb014fef99ad81a3167d7e3e4e3beb3dbffc9aed737c5a0fa8fada1d47be624a 546 kind=1
 leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "vs.analyzer/ty-id-t"
-type 1 [:fn [[[:any :call-any]] [:or :long :nil]]]
+type 1 [:all [t0] [] [:fn [[t0] [:or :long :nil]]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

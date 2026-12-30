@@ -10,7 +10,9 @@ leaf fn 3 "vs.jit-wasm/w5-rung-mt"
 leaf fn 4 "vs.analyzer/ty-double?"
 leaf fn 5 "vs.core/num-lt"
 inline vs.jit-wasm/call-arg
-type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t4] [:Counted [:or :nil t1]] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t14 t10] [:Join :long t15 t16] [:Join :long t17 t15] [:Join :long t18 t19] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t8 t9] [:Join :long t9 t14] [:Join :nil t20 t21] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join [:tuple t2 t2] :nil t20] [:Join t15 :long t23] [:Join t15 t22 t26] [:Join t15 t23 t30] [:Join t15 t30 t31] [:Join t16 t25 t27] [:Join t16 t26 t28] [:Join t18 :long t22] [:Join t18 t27 t29] [:Join t19 t29 t18] [:Join t2 :long t7] [:Join t22 t13 t25] [:Join t3 :long :long] [:Join t31 t28 t17] [:Join t6 :long t2] [:Join t7 t11 t24] [:Join t7 t24 t12] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :boolean]]]
 caps
+effect 3 any
+own 3 s,b,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

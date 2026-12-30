@@ -3,23 +3,8 @@ name vs.jit-wasm/wext-d-funcidx
 source src/vs/jit_wasm.vs
 span sha256:ba32d185c7a7f6c416b207de1506f52a37bba34336fdea1927c8cde40e23004e 294
 module fn fn.wasm sha256:c40e6e441db1dd55c8ef5dad14e239552cda440852b7a76ec63d738e08e73bca 3778 kind=1
-module meta meta.wasm sha256:bc7351e9971762560a3785296b87d9af2a51ee4e81bf6cfe1e674e592e5d90a2 669 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/wext-d-funcidx"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wext-d-funcidx"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01argc"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/wext-fi-d0
 inline vs.jit-wasm/wext-fi-d1
 inline vs.jit-wasm/wext-fi-d2
@@ -31,5 +16,7 @@ inline vs.jit-wasm/wext-fi-d7
 inline vs.jit-wasm/wext-fi-d8
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 caps
+effect 1 -
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

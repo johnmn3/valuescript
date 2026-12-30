@@ -22,5 +22,7 @@ inline vs.analyzer/esc-name-in?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous] t0 [:any [:no-instance :Num ":string"]]] :nil]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,any r:g:vs.analyzer/agg-defs r:g:vs.analyzer/esc-cap-seen r:g:vs.analyzer/f1-walk-q r:g:vs.analyzer/zh-caps-emitted r:g:vs.analyzer/zh-helpers w:g:vs.analyzer/esc-cap-seen w:g:vs.analyzer/zh-caps-emitted w:g:vs.analyzer/zh-helpers
+own 4 b,b,s,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

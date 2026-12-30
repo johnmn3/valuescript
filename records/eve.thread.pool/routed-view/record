@@ -47,10 +47,12 @@ leaf fn 40 "eve.thread.cell/IPoolEngine--vs-t--pool-name"
 leaf fn 41 "vs.core/rt-ptc-call1"
 leaf fn 42 "vs.core/prog-h-state-swap-stmt4"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :forms] t1] [:Get t0 [:key :kind] t2] [:Get t0 [:key :members] t3] [:Get t0 [:key :name] t4] [:Get t0 [:key :retry] t5] [:Get t0 [:key :size] t6] [:Seqable t3 t7]] [:fn [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.pool/routed-view" ["desc"] [1 :let "p" [2 :call "eve.thread.pool/->Pool" [3 :any "dom get"] [4 :any "dom get"] [5 :const ":routed"] [6 :any "dom get"] [7 :call "eve.thread.pool/->RoutedCell"] [8 :any "no-axiom atom"] [9 :any "map-items"]] [10 :let "_" [11 :call "eve.thread.cell/register-pool!" [12 :var "p"]] [13 :var "p"]]]]
 cost none :any 3
 caps
 cons alloc
+effect 1 alloc,write-cell,any w:g:eve.thread.cell/pools
+own 1 s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

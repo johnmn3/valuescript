@@ -25,8 +25,10 @@ leaf clo-e20a67a25f2c9b96 15 "vs.core/num-lt"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lznthrest
 inline vs.core/prog-h-lzseg
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t3 t4] [:Join t0 :double t6] [:Join t0 t6 t5] [:Join t5 t0 t3]] [:fn [[t0 t1 t2 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,any
+own 4 s,s,s,s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

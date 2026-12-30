@@ -12,8 +12,10 @@ leaf fn 5 "nth"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "vs.core/rt-drop-own"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t2 t4 t5] [:Conj t3 [:any [:no-instance :Seqable "[:tuple]"]] t4] [:Join [:tuple t0] t5 t2] [:Join t0 t4 t3] [:Seqable t1 t6]] [:fn [[t0 t1] t2]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t2 t4 t5] [:Conj t3 :none t4] [:Join [:tuple t0] t5 t2] [:Join t0 t4 t3] [:Seqable t1 t6]] [:fn [[t0 t1] t2]]]
 caps
 cons alloc
+effect 2 alloc
+own 2 c,b -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

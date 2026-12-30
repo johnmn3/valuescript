@@ -6,5 +6,7 @@ module fn fn.wasm sha256:a1c0c33f86a3c8a4e149dd17b24447dc6c20b8a7e6a5c8635699c74
 leaf fn 0 "vs.core/rt-kstat-reader-units"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kstat-reader-units"]]]]
 caps
+effect 0 any
+own 0 - -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

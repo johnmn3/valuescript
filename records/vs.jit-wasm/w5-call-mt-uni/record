@@ -43,7 +43,9 @@ inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-env-vec
 inline vs.jit-wasm/w5-uni-env?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2 t3] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t1]] [:Join :long t4 t5] [:Join t5 :long t6] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2 t3] :long]]]
 caps
+effect 4 read-cell,any
+own 4 s,s,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -11,11 +11,13 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.core/prog-h-read2"
 leaf fn 6 "vs.core/rt-seqat"
 inline vs.core/prog-h-read-opts-eof
-type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
 caps wasi:cli/stdin wasi:filesystem/types wasi:io/streams
 caps-path wasi:cli/stdin vs.core/prog--read--2 vs.core/prog-h-read2 vs.core/prog-h-stdin-more wasi/fd-read
 caps-path wasi:filesystem/types vs.core/prog--read--2 vs.core/prog-h-read2 vs.core/prog-h-stdin-more wasi/fd-read
 caps-path wasi:io/streams vs.core/prog--read--2 vs.core/prog-h-read2 vs.core/prog-h-stdin-more wasi/fd-read
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

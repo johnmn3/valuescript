@@ -16,5 +16,7 @@ leaf fn 9 "conj"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Conj t1 t2 t3] [:Counted t4] [:Get t0 [:key :lz] [:or :nil t7]] [:Get t0 [:key :preds] t8] [:Get t5 :long t6] [:Join :nil t9 [:or :nil t5]] [:Join [:tuple] t10 t1] [:Join t3 t1 t10] [:Join t8 t9 t4] [:Seqable t11 t2] [:Seqable t4 t11] [:Seqable t7 t9]] [:fn [[t0] t1]]]
 caps
 cons alloc
+effect 1 alloc
+own 1 b -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

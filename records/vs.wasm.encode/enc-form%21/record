@@ -206,8 +206,10 @@ inline vs.wasm.encode/st-ks?
 inline vs.wasm.encode/typed-type
 inline vs.wasm.encode/typed?
 inline vs.wasm.encode/uleb!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 :string] [:Join :nil [:or :nil t1] t2] [:Join :nil t2 t3] [:Join [:or :nil :string] t5 t4] [:Join [:or :nil t1] :nil [:or :nil :string]] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5] [:Join t4 [:or :nil :string] [:or :nil :string]]] [:fn [[t0 :string [:or :nil t1] [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+type 1 [:all [t0 t1] [[:Join :keyword t1 :string] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.compiler-utils/form-nth"]]]] [:fn [[t0 :string [:or :nil t1] [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,io,any
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -5,8 +5,10 @@ span sha256:f882d022f4ea5f1811cfd414e5d2465a3a7c80dc49517b5511e8c328e367e7f8 76
 module fn fn.wasm sha256:60d906694d0b384d62bec33dd40c0d2528aa49452c998253cab24819f9b4404f 423 kind=1
 leaf fn 0 "vs.analyzer/ed-go"
 leaf fn 1 "js-nth"
-type 1 [:all [t0] [] [:fn [[:string [:any [:no-summary "vs.analyzer/reader-symbol"]]] t0]]]
+type 1 [:fn [[:string [:any [:no-summary "vs.analyzer/reader-symbol"]]] [:any [:interop "js-nth"]]]]
 caps
 cons alloc
+effect 2 alloc,throw,io,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

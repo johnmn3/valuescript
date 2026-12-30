@@ -19,8 +19,10 @@ leaf fn 12 "conj"
 leaf fn 13 "vs.analyzer/ty-mk-or-all"
 inline vs.analyzer/ty-join-all
 inline vs.analyzer/ty-mk-or
-type 1 [:fn [[[:vec [:any [:no-instance :Seqable "[:tuple :none]"]]]] [:any [:no-instance :Seqable "[:tuple]"]]]]
+type 1 [:fn [[[:vec [:any :ambiguous]]] [:any :ambiguous]]]
 caps
 cons alloc
+effect 1 alloc,read-cell,any r:g:vs.analyzer/ty-sub
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

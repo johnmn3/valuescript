@@ -2,10 +2,13 @@ vs-record 1
 name vs.analyzer-scope/nsmod-count
 source src/vs/analyzer_scope.vs
 span sha256:97099f83b99de3d514fa2a3869cf677f92b94ca7e08b5b35484ba315f1959cab 53
-module fn fn.wasm sha256:fc9d4f54287fb06d8bee5592b62f705d34fa0585fe23a7a36df6c841c00ac54b 992 kind=1
+module fn fn.wasm sha256:538a48c0334841c1a3fb8a2cc2533e9a56599429ad37670b9a8466c5bd5b59a3 1017 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-count"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 -
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

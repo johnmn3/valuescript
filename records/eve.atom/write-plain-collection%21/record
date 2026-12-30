@@ -29,9 +29,11 @@ leaf fn 22 "eve.deftype-proto.serialize/default-sio-fn"
 leaf fn 23 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 24 "vs.core/rt-ptc-call1"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.atom/write-plain-collection!" ["sio" "v"] [1 :let "direct" [2 :if [3 :any "no-axiom map?"] [4 :call "eve.deftype-proto.serialize/get-coll-writer" [5 :const ":map"]] [6 :if [7 :any "no-axiom set?"] [8 :call "eve.deftype-proto.serialize/get-coll-writer" [9 :const ":set"]] [10 :if [11 :any "no-axiom vector?"] [12 :call "eve.deftype-proto.serialize/get-coll-writer" [13 :const ":vec"]] [14 :if [15 :let "or__0" [16 :any "no-axiom list?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom seq?"]]] [21 :call "eve.deftype-proto.serialize/get-coll-writer" [22 :const ":list"]] [23 :const nil]]]]] [24 :if [25 :var "direct"] [26 :any "lcall"] [27 :if [28 :any "no-axiom not"] [29 :let "some__0" [30 :call "eve.deftype-proto.serialize/convert-to-eve" [31 :var "sio"] [32 :var "v"]] [33 :if [34 :any "no-axiom nil?"] [35 :const nil] [36 :call "eve.deftype-proto.data/-root-header-off" [37 :var "some__0"]]]] [38 :const nil]]]]]
 cost none :any 3
 caps
+effect 2 read-cell,any r:g:eve.deftype-proto.serialize/coll-writers
+own 2 s,s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

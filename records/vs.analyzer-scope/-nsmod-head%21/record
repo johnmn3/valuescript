@@ -5,5 +5,7 @@ span sha256:df2d414ba64249be5d8c949de3ecc5a44aeccf1ca9bca54fd970acbb83c04442 182
 module fn fn.wasm sha256:795367f7cd1a2e874253985839035b6f0cc8b297e9c87a1229886b7630feb33b 784 kind=1
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] t0]]]
 caps
+effect 5 write-cell w:p0
+own 5 c,s,s,s,s -> alias:0
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

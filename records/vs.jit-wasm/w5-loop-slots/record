@@ -23,8 +23,10 @@ inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
-type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t2]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

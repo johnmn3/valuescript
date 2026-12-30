@@ -15,10 +15,12 @@ leaf fn 8 "vs.core/num-double"
 leaf fn 9 "java.lang.StrictMath/-log"
 leaf fn 10 "=="
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :mul t0 :double t21] [:Arith :mul t1 :double t2] [:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t17 :double t18] [:Arith :mul t19 :double t20] [:Arith :mul t3 :double t4] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Join [:tuple :long t0] [:tuple :long t22] t23] [:Join [:tuple :long t3] t23 t24] [:Join t10 t9 t3] [:Join t12 t11 t9] [:Join t14 t13 t17] [:Join t16 t15 t11] [:Join t18 t17 t19] [:Join t2 t1 t5] [:Join t20 t19 t15] [:Join t21 t0 t1] [:Join t4 t3 t22] [:Join t6 t5 t7] [:Join t8 t7 t13]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.StrictMath/-log10" ["x"] [1 :if [2 :any "no-axiom NaN?"] [3 :var "x"] [4 :if [5 :any "no-axiom =="] [6 :const :other] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "x"] [10 :const 0]] [11 :const :other] [12 :if [13 :any "no-axiom =="] [14 :var "x"] [15 :let "em" [16 :call "java.lang.StrictMath/-bexp" [17 :var "x"]] [18 :let "k" [19 :any "dom nth"] [20 :let "i" [21 :if [22 :op "<" ["raw" "raw"] [23 :var "k"] [24 :const 0]] [25 :const 1] [26 :const 0]] [27 :let "y" [28 :op "+" ["raw" "raw"] [29 :var "k"] [30 :var "i"]] [31 :let "z" [32 :op "+" ["raw" "raw"] [33 :op "*" ["raw" "raw"] [34 :var "y"] [35 :const :other]] [36 :op "*" ["raw" "raw"] [37 :const :other] [38 :call "java.lang.StrictMath/-log" [39 :if [40 :any "no-axiom =="] [41 :op "*" ["box" "box"] [42 :const :other] [43 :any "dom nth"]] [44 :any "dom nth"]]]]] [45 :op "+" ["raw" "raw"] [46 :var "z"] [47 :op "*" ["raw" "raw"] [48 :var "y"] [49 :const :other]]]]]]]]]]]]]
 cost none :any 2
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

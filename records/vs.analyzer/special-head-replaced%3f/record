@@ -13,7 +13,9 @@ leaf fn 6 "vs.analyzer/mx-special-macro?"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
 inline vs.analyzer/special-name-excluded?
-type 1 [:all [t0 t1] [] [:fn [[:string t0 [:or :nil t1]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
 caps
+effect 3 read-cell,any r:g:vs.analyzer/mx-special-macro?
+own 3 s,s,s -> shared
 layout value collection
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

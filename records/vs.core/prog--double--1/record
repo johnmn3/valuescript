@@ -4,7 +4,9 @@ source src/vs/core.vs
 span sha256:3f002979823478d4a01db55b9c7cb5e55a1162d3a65d9d84a2f6d0d00361ed4c 49
 module fn fn.wasm sha256:1db71e0f59b117ac4ed0955bfc73ddf7524d836b9d657fc982922a7884cdada6 349 kind=1
 leaf fn 0 "vs.core/num-double"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-double"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :double]]]
 caps
+effect 1 -
+own 1 b -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

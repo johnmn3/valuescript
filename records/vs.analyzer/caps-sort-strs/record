@@ -4,7 +4,9 @@ source src/vs/analyzer.vs
 span sha256:39c5627d32f5429d00906767821444492e22c0fc1e496b72d8127bef359e2729 43
 module fn fn.wasm sha256:9332f327782a4cd6021b94912be127be06eee5e3da50cf85ede2106ab634f503 356 kind=1
 leaf fn 0 "vs.analyzer/ty-sort-texts"
-type 1 [:all [t0 t1] [[:Counted t0] [:Join t0 [:or [:tuple [:any :call-any] [:any :call-any]] [:tuple [:any :call-any]] [:vec [:any :call-any]]] t1] [:Seqable t0 [:any :call-any]]] [:fn [[t0] t1]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t2 t3 t4] [:Conj t2 t5 t8] [:Conj t5 t6 t7] [:Conj t9 [:tuple t6 t6] t10] [:Conj t9 [:tuple t6] t11] [:Counted t0] [:Counted t12] [:Counted t3] [:Join [:tuple] t10 t9] [:Join [:tuple] t7 t16] [:Join [:tuple] t8 t2] [:Join t0 t3 t1] [:Join t11 t9 t13] [:Join t13 t14 t12] [:Join t15 t7 t5] [:Join t16 t7 t17] [:Join t17 t7 t15] [:Join t4 t2 t14] [:Seqable t0 t6] [:Seqable t12 t3] [:Seqable t3 t6]] [:fn [[t0] t1]]]
 caps
+effect 1 any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

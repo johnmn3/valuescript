@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-arr-read-mt
 source src/vs/jit_wasm.vs
 span sha256:bbc45048e571c3f9d25daa415a14adca3bbe4c721ce198b1228db4dc2948f9b5 321
-module fn fn.wasm sha256:e085878b7377607770930f1527847676583037677b3b1371585a091a73b2dc6c 2902 kind=1
+module fn fn.wasm sha256:1d31bb03716beb5d0c6ba8318855d04a0eab28fb870af14077b98b203933d093 2874 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
@@ -28,8 +28,9 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-arr-param-mt
 inline vs.jit-wasm/w5-guard-amask
 inline vs.jit-wasm/w5-guard-dmask
-type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
-typed 0 any,any>long fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t4] [:Counted [:or :nil t1]] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t14 t10] [:Join :long t15 t16] [:Join :long t17 t15] [:Join :long t18 t19] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t8 t9] [:Join :long t9 t14] [:Join :nil t20 t21] [:Join [:or :long :nil] [:or :nil t1] [:or :nil t1]] [:Join [:tuple t2 t2] :nil t20] [:Join t15 :long t23] [:Join t15 t22 t26] [:Join t15 t23 t30] [:Join t15 t30 t31] [:Join t16 t25 t27] [:Join t16 t26 t28] [:Join t18 :long t22] [:Join t18 t27 t29] [:Join t19 t29 t18] [:Join t2 :long t7] [:Join t22 t13 t25] [:Join t3 :long :long] [:Join t31 t28 t17] [:Join t6 :long t2] [:Join t7 t11 t24] [:Join t7 t24 t12] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/ty-long-id"]]]]]
 caps
+effect 2 read-cell,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

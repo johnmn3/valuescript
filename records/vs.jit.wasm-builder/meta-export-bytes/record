@@ -15,8 +15,10 @@ leaf fn 8 "reset!"
 leaf fn 9 "vs.core/rt-drop-own"
 inline vs.jit.wasm-builder/meta-armed
 inline vs.jit.wasm-builder/meta-set!
-type 1 [:all [t0] [] [:fn [[t0] [:or :nil [:tuple :long :long :long :long :long :long :long [:any [:no-instance :Seqable "[:tuple :long :long]"]]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:or :nil [:tuple :long :long :long :long :long :long :long :long]]]]]
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell w:g:vs.jit.wasm-builder/meta-pending
+own 1 b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

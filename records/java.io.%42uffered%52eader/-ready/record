@@ -48,10 +48,12 @@ leaf fn 41 "vs.core/num-equals"
 leaf fn 42 "vs.core/num-inc"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :st] [:atom t1]] [:Get t1 [:key :tb] t2] [:Get t1 [:key :ts] [:or :nil t3]]] [:fn [[t0] :boolean]]]
 pipeline abi modules 136 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.io.BufferedReader/-ready" ["this"] [1 :let "st" [2 :call "java.io.Reader/-st" [3 :var "this"]] [4 :let "s" [5 :call "java.io.BufferedReader/ensure-open" [6 :call "java.io.BufferedReader/spill!" [7 :var "st"]]] [8 :let "s'1" [9 :if [10 :any "dom get"] [11 :let "s'2" [12 :if [13 :let "and__0" [14 :any "no-axiom vs.core/num-ge"] [15 :if [16 :var "and__0"] [17 :call "java.io.BufferedReader/in-ready?" [18 :any "dom get"]] [19 :var "and__0"]]] [20 :call "java.io.BufferedReader/fill" [21 :var "s"]] [22 :var "s"]] [23 :if [24 :op "<" ["raw" "raw"] [25 :any "dom get"] [26 :any "dom get"]] [27 :any "no-axiom assoc"] [28 :var "s'2"]]] [29 :var "s"]] [30 :let "_" [31 :any "dom reset!"] [32 :let "or__0" [33 :op "<" ["raw" "raw"] [34 :any "dom get"] [35 :any "dom get"]] [36 :if [37 :var "or__0"] [38 :var "or__0"] [39 :call "java.io.BufferedReader/in-ready?" [40 :any "dom get"]]]]]]]]]
 cost none :callee 2
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,any r:g:vs.interop/-arity-ok r:g:vs.interop/-builtin r:g:vs.interop/-calls r:g:vs.interop/-chains r:g:vs.interop/-methods r:g:vs.interop/registry r:p0.st w:g:vs.interop/-arity-ok w:g:vs.interop/-builtin w:g:vs.interop/-calls w:g:vs.interop/-chains w:g:vs.interop/-methods w:g:vs.interop/-object-ids w:p0.st
+own 1 s -> scalar
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

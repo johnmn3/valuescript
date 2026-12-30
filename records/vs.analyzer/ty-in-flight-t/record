@@ -36,8 +36,10 @@ leaf clo-5ab4fc812b94a2cc 8 "into"
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-in?
 inline vs.analyzer/ty-text
-type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple]"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj t1 t2 t3] [:Counted t2] [:Counted t4] [:Join [:tuple] t3 t1] [:Join t0 t2 t5] [:Join t5 t6 t4] [:Seqable t1 :string] [:Seqable t2 t7] [:Seqable t4 t2] [:Seqable t7 t6]] [:fn [[t0] [:vec :long]]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

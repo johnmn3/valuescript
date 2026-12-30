@@ -6,8 +6,10 @@ module fn fn.wasm sha256:7bf0760d4ec70ea75f01819234cfcc6aaebb9381fe2b10bbe223ba1
 leaf fn 0 "vs.cost.infer/parse-cert"
 leaf fn 1 "vs.cost.infer/sig-of-cert"
 inline vs.cost.infer/parse-certificate
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Seqable t2 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Counted t1] [:Join :string t1 t2] [:Join [:tuple t0] [:vec :string] t3] [:Seqable t3 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
+effect 1 alloc,throw,io,any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

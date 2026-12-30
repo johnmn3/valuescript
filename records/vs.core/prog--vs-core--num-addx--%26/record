@@ -4,7 +4,9 @@ source src/vs/core.vs
 span sha256:9860b81eb64364809ada9e3ddbbbd7f36365c041b30a82055fee3db6a59270dc 53
 module fn fn.wasm sha256:488205b064d17ad4d568903281f20865bcdc9ea66d6c4ae5ee19b3318c6483fb 352 kind=1
 leaf fn 0 "vs.core/num-foldx"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/num-negx"]]]]]
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
 caps
+effect 1 throw,any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

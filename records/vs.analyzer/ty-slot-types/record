@@ -9,5 +9,7 @@ leaf fn 2 "deref"
 leaf fn 3 "get"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
+effect 2 read-cell r:g:vs.analyzer/ty-frames
+own 2 b,b -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

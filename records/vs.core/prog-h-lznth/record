@@ -17,10 +17,12 @@ leaf fn 10 "vs.core/num-ge"
 leaf fn 11 "vs.core/num-sub"
 leaf fn 12 "vs.core/num-double"
 inline vs.core/prog-h-lzdrop
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]] [:any [:no-summary "vs.core/rt-idx"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]] [:any [:no-summary "vs.core/rt-idx"]] :nil] [:any :recursive-type]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,any
+own 3 s,b,c -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

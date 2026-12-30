@@ -2,13 +2,14 @@ vs-record 1
 name vs.toolchain.meter/leb-end
 source src/vs/toolchain/meter.vs
 span sha256:1ec9fe5553b551db23e92123fe3989205b43fe1020c7e072c98c8db1f1170eac 73
-module fn fn.wasm sha256:1b3696a725bbe014ae7b309b515539696b7c0dcbcf1bd73e9a2c0df3e4c259e2 668 kind=1
+module fn fn.wasm sha256:6194c7893958f03ce91eae1bd35df6ca46cc01df928d5003a983a47806d7d0fd 612 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/rt-lng-bits"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0 :long] :long]]]
-typed 0 any,long>long fn$t0
+type 1 [:all [t0 t1 t2] [[:Join t1 :long :long] [:Seqable t0 t2]] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
 caps
+effect 2 -
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

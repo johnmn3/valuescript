@@ -23,10 +23,12 @@ leaf fn 16 "\x02:member"
 leaf fn 17 "vs.core/rt-same?"
 leaf fn 18 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :not-before] t2] [:Get t0 [:key :pool] t3]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.cell/may-help?" ["dd" "timed?"] [1 :let "p" [2 :call "eve.thread.cell/find-pool" [3 :any "dom get"]] [4 :let "threadless?" [5 :let "and__0" [6 :any "no-axiom some?"] [7 :if [8 :var "and__0"] [9 :call "eve.thread.cell/-threadless?" [10 :var "p"]] [11 :var "and__0"]]] [12 :let "and__0'1" [13 :let "or__0" [14 :any "no-axiom nil?"] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :any "no-axiom vs.core/num-ge"]]] [19 :if [20 :var "and__0'1"] [21 :let "and__1" [22 :let "or__0'1" [23 :any "no-axiom not"] [24 :if [25 :var "or__0'1"] [26 :var "or__0'1"] [27 :var "threadless?"]]] [28 :if [29 :var "and__1"] [30 :let "or__0'2" [31 :var "threadless?"] [32 :if [33 :var "or__0'2"] [34 :var "or__0'2"] [35 :let "or__1" [36 :any "no-axiom nil?"] [37 :if [38 :var "or__1"] [39 :var "or__1"] [40 :let "or__2" [41 :op "identical?" ["any" "any"] [42 :const ":any"] [43 :call "eve.thread.cell/-help" [44 :var "p"]]] [45 :if [46 :var "or__2"] [47 :var "or__2"] [48 :any "= of other than numbers and chars"]]]]]]] [49 :var "and__1"]]] [50 :var "and__0'1"]]]]]]
 cost none :any 3
 caps wasi:clocks/wall-clock
 caps-path wasi:clocks/wall-clock eve.thread.cell/may-help? eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+effect 2 read-cell,any r:g:eve.thread.cell/pools
+own 2 b,b -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

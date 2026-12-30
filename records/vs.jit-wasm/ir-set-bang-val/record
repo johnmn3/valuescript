@@ -5,7 +5,9 @@ span sha256:86441d1d5e9d89c07d70e258b49fe4a2627d206e71d724efb510f2a6e0c6b7ed 49
 module fn fn.wasm sha256:e37758b71b8fe6be41386e89f5206e735b3c359d896bdffad14c34c3297764b6 360 kind=1
 leaf fn 0 "val"
 leaf fn 1 "vs.jit-wasm/ir-get"
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
 caps
+effect 1 any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

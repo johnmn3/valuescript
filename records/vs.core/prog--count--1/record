@@ -45,7 +45,7 @@ inline vs.core/prog-h-ea-alength
 inline vs.core/prog-h-ea?
 inline vs.core/prog-h-iface-method
 inline vs.core/prog-h-struct-call
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-bin-len"]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-bin-len"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:filesystem/preopens wasi:filesystem/types wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--count--1 vs.core/materialise-text! vs.core/deferred-text-range vs.core/file-range vs.core/file-range-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog--count--1 vs.core/materialise-text! vs.core/deferred-text-range vs.core/file-range vs.core/file-range-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -53,5 +53,7 @@ caps-path wasi:filesystem/preopens vs.core/prog--count--1 vs.core/materialise-te
 caps-path wasi:filesystem/types vs.core/prog--count--1 vs.core/materialise-text! vs.core/fr-materialise-text vs.core/fr-open-stamped wasi/open
 caps-path wasi:io/streams vs.core/prog--count--1 vs.core/materialise-text! vs.core/deferred-text-range vs.core/file-range vs.core/file-range-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,io,any
+own 1 s -> shared
 layout value collection
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

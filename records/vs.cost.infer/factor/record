@@ -22,8 +22,10 @@ leaf fn 15 "\x02:callees"
 leaf fn 16 "\x02:r"
 leaf fn 17 "vs.cost.infer/fn-arg"
 inline vs.cost.infer/s-starts?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t0] [:Get t1 [:key :callees] t5] [:Get t1 [:key :r] t3] [:Get t1 [:key :sizes] t9] [:Get t1 [:key :xs] t10] [:Get t2 t3 t4] [:Get t5 [:any [:no-summary "vs.core/rt-text-subs2"]] t2] [:Get t6 [:key :coef] t7] [:Get t6 [:key :const] t8] [:Join t4 :nil t6] [:Seqable t10 t11] [:Seqable t13 t14] [:Seqable t7 t13] [:Seqable t9 t12]] [:fn [[t0 t1] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t0] [:Get t1 [:key :callees] t2] [:Get t1 [:key :r] t4] [:Get t1 [:key :sizes] t9] [:Get t1 [:key :xs] t10] [:Get t2 :string t3] [:Get t3 t4 t5] [:Get t6 [:key :coef] t7] [:Get t6 [:key :const] t8] [:Join t5 :nil t6] [:Seqable t10 t11] [:Seqable t13 t14] [:Seqable t7 t13] [:Seqable t9 t12]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

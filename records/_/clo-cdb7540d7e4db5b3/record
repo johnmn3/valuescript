@@ -1,0 +1,29 @@
+vs-record 1
+name clo-cdb7540d7e4db5b3
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
+module clo-cdb7540d7e4db5b3 clo-cdb7540d7e4db5b3.wasm sha256:cef496b85acafb795b26c4b1a9f57fc7dbd9f962a79fef02e8780f83a1e5c3cd 1674 kind=1 cid=clo-cdb7540d7e4db5b3 capc=0 argc=1 arity=65
+leaf clo-cdb7540d7e4db5b3 0 "\x02:name"
+leaf clo-cdb7540d7e4db5b3 1 "vs.core/rt-get-door"
+leaf clo-cdb7540d7e4db5b3 2 "vs.core/prog--get--2"
+leaf clo-cdb7540d7e4db5b3 3 "symbol"
+leaf clo-cdb7540d7e4db5b3 4 "\x02:type-hint"
+leaf clo-cdb7540d7e4db5b3 5 "\x02:int32"
+leaf clo-cdb7540d7e4db5b3 6 "vs.core/num-equals"
+leaf clo-cdb7540d7e4db5b3 7 "\x02:uint32"
+leaf clo-cdb7540d7e4db5b3 8 "\x02:int16"
+leaf clo-cdb7540d7e4db5b3 9 "\x02:uint16"
+leaf clo-cdb7540d7e4db5b3 10 "\x02:int8"
+leaf clo-cdb7540d7e4db5b3 11 "\x02:uint8"
+leaf clo-cdb7540d7e4db5b3 12 "\x02:tag"
+leaf clo-cdb7540d7e4db5b3 13 "\x01long"
+leaf clo-cdb7540d7e4db5b3 14 "vs.core/rt-kvmap-own"
+leaf clo-cdb7540d7e4db5b3 15 "with-meta"
+leaf clo-cdb7540d7e4db5b3 16 "\x02:mutable"
+leaf clo-cdb7540d7e4db5b3 17 "\x02:mutability"
+leaf clo-cdb7540d7e4db5b3 18 "identical?"
+leaf clo-cdb7540d7e4db5b3 19 "meta"
+leaf clo-cdb7540d7e4db5b3 20 "\x02:unsynchronized-mutable"
+leaf clo-cdb7540d7e4db5b3 21 "assoc"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

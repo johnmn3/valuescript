@@ -55,10 +55,12 @@ leaf fn 48 "vs.core/rt-ptc-call2"
 leaf fn 49 "eve.thread.cell/await-local!"
 leaf fn 50 "next"
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:vec [:any :call-any]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.pool/invoke-all" ["p" "fs"] [1 :let "futs" [2 :any "no-axiom mapv"] [3 :let "_" [4 :let "_'1" [5 :loop [["doseq__0" [6 :let "doseq-c__0" [7 :var "futs"] [8 :if [9 :any "no-axiom vs.core/rt-kvec?"] [10 :if [11 :op "<" ["raw" "raw"] [12 :const 0] [13 :any "count-receiver"]] [14 :var "doseq-c__0"] [15 :const nil]] [16 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [17 :if [18 :any "no-axiom vs.core/rt-kvec?"] [19 :const 0] [20 :const -1]]] ["doseq-n__0" [21 :if [22 :op "<" ["raw" "raw"] [23 :var "doseq-i__0"] [24 :const 0]] [25 :const 0] [26 :any "count-receiver"]]]] [27 :if [28 :var "doseq__0"] [29 :let "f" [30 :if [31 :op "<" ["raw" "raw"] [32 :var "doseq-i__0"] [33 :const 0]] [34 :any "no-axiom clojure.core/first"] [35 :any "dom nth"]] [36 :let "_'2" [37 :call "eve.thread.cell/await!" [38 :call "eve.thread.future/-entry" [39 :var "f"]] [40 :const -1]] [41 :recur [42 :if [43 :op "<" ["raw" "raw"] [44 :var "doseq-i__0"] [45 :const 0]] [46 :any "no-axiom clojure.core/next"] [47 :if [48 :op "<" ["raw" "raw"] [49 :op "+" ["raw" "raw"] [50 :var "doseq-i__0"] [51 :const 1]] [52 :var "doseq-n__0"]] [53 :var "doseq__0"] [54 :const nil]]] [55 :if [56 :op "<" ["raw" "raw"] [57 :var "doseq-i__0"] [58 :const 0]] [59 :const -1] [60 :op "+" ["raw" "raw"] [61 :var "doseq-i__0"] [62 :const 1]]] [63 :var "doseq-n__0"]]]] [64 :const nil]]] [65 :const nil]] [66 :var "futs"]]]]
 cost none :any 2
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> fresh
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/fc-end
 source src/vs/toolchain/meter.vs
 span sha256:291c2fe830e06a53bcdc6ba548f4d458b6a8cf5c38c17ab97e00a2baa53a5db9 377
-module fn fn.wasm sha256:049b7f956044ac79d27f3bc4739005068f49f7a2a95aceffca327cab662ff71e 7716 kind=1
+module fn fn.wasm sha256:5c6e4457cbbf253ff1e273332dd70c919437e95b365dc9223c2f31b1d8624f8f 7685 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "nth"
 leaf fn 2 "vs.core/num-lt"
@@ -14,8 +14,10 @@ leaf fn 7 "vs.core/num-le"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/num-ge"
 inline vs.toolchain.meter/uleb
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t1 t2 t3] [:Arith :add t1 t4 t5] [:Arith :mul t6 :long t2] [:Arith :mul t7 :long t4] [:Arith :sub t6 :long t7] [:Join :long t5 t1] [:Seqable t0 t6]] [:fn [[t0 :long] :long]]]
-typed 0 any,long>long fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t2 t3 t4] [:Arith :add t2 t5 t6] [:Arith :mul t7 :long t3] [:Arith :mul t8 :long t5] [:Arith :sub t7 :long t8] [:Join :long t6 t2] [:Join t1 :long :long] [:Seqable t0 t7]] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
 caps
+effect 2 -
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

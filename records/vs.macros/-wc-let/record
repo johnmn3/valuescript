@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-wc-let
 source src/vs/macros.vs
 span sha256:fe1e5da09250632e9acbb494ea41d2173a3acf9306d2ebffe66a44c1a949ab52 592
-module fn fn.wasm sha256:f204ccee7fc7293c6982b87595d777ed91d12381ca0c6183987ca3ec95b61645 9503 kind=1
+module fn fn.wasm sha256:5992187d4fe6f5bbbafa3f3e7961941ee83ea6bf14c4d99db9bb0509e9d6f9fd 9433 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.macros/-fnth"
@@ -32,8 +32,9 @@ inline vs.macros/-sym
 inline vs.macros/-vec3
 inline vs.macros/-wc-sym
 type 1 [:all [t0 t1 t2] [[:Join [:or :nil t0] :nil t1] [:Join t1 :nil t2]] [:fn [[[:any [:interop "undefined"]] :long [:any [:interop "undefined"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] :string] [:or :nil t0]]]]
-typed 0 any,long,any,any,any,any>any fn$t0
 caps
 cons alloc
+effect 6 alloc,any
+own 6 b,b,s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

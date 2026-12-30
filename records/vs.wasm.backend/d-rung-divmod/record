@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-divmod
 source src/vs/wasm/backend.vs
 span sha256:1eef2ff0c84d5e7c3a411653c64ea96373372847e3bcc15097c3059afa2b07de 406
-module fn fn.wasm sha256:6dbaf59ce749bd6dfaa92f2fb457cf9c4e79597dcc983412e5d6fd9cf0c4fba3 1802 kind=1
+module fn fn.wasm sha256:12858df60f16ceabf323b2369493cbb2270211299d984c4bae063c485f0810b7 1750 kind=1
 leaf fn 0 "vs.jit-wasm/-wcoff"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.wasm.backend/gap-mode"
@@ -18,16 +18,14 @@ leaf fn 11 "vs.jit-wasm/emit-gap"
 leaf fn 12 "\x02:dsl-gap"
 leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "throw-error"
-leaf fn 15 "args"
-leaf fn 16 "vs.jit-wasm/ir-get"
-leaf fn 17 "vs.jit-wasm/w6-mt-long"
-leaf fn 18 "vs.wasm.backend/d-emit-rung"
-leaf fn 19 "vs.wasm.backend/d-rung-divmod-ab"
-inline vs.jit-wasm/call-arg
+leaf fn 15 "vs.jit-wasm/w6-mt-long"
+leaf fn 16 "vs.wasm.backend/d-emit-rung"
+leaf fn 17 "vs.wasm.backend/d-rung-divmod-ab"
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-rung-divmod vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any :recursive-type] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 cons alloc
+effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 4 s,s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

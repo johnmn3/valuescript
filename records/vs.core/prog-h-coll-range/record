@@ -6,7 +6,6 @@ module fn fn.wasm sha256:128646296f5df52b7eef68088d6c86924bf9a36b7797245b8925b53
 module clo-fd328c55018a3afd clo-fd328c55018a3afd.wasm sha256:7ea5cc89069dcfbc7d0ec842b64b71c114d759c82d87e0dc1e61457211c66d43 354 kind=1 cid=clo-fd328c55018a3afd capc=1 argc=0
 module clo-c4f6e4e58974679e clo-c4f6e4e58974679e.wasm sha256:f0dc9e123ea81be6f672a978208a7ad60d42727d34882fd69f839797d0a2ffd4 361 kind=1 cid=clo-c4f6e4e58974679e capc=3 argc=0
 module clo-f1be16179316761a clo-f1be16179316761a.wasm sha256:cce33b19cf913af36d2a254676189767c7aa41c603c7fefce20b45a00b5972b3 1290 kind=1 cid=clo-f1be16179316761a capc=3 argc=0
-module meta meta.wasm sha256:5fb824fcf65a7f38a29f548dfce26d5cf66253fd77ff8601d228d86c317f1088 688 kind=0
 leaf fn 0 "vs.core/rt-list0"
 leaf fn 1 "clo-fd328c55018a3afd"
 leaf fn 2 "clojure.lang.Repeat"
@@ -30,25 +29,11 @@ leaf clo-f1be16179316761a 3 "vs.core/num-mul"
 leaf clo-f1be16179316761a 4 "vs.core/num-add"
 leaf clo-f1be16179316761a 5 "vs.core/rt-accpush"
 leaf clo-f1be16179316761a 6 "vs.core/num-ge"
-leaf meta 0 "vs.core/prog-h-coll-range"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-coll-range"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-range-seq
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 t4 t7] [:Arith :add t0 t6 t3] [:Arith :add t3 t4 t5] [:Arith :mul :long t2 t6] [:Arith :mul [:any [:no-summary "vs.core/rt-range-n"]] t2 t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-list0"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 t4 t3] [:Arith :add t0 t6 t7] [:Arith :add t3 t4 t5] [:Arith :mul :long t2 t6] [:Arith :mul [:any [:no-summary "vs.core/rt-range-n"]] t2 t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-list0"]]]]]
 caps
 cons alloc
+effect 3 alloc,write-cell,any
+own 3 s,b,s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

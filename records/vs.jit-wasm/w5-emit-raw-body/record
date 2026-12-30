@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-body
 source src/vs/jit_wasm.vs
 span sha256:90ef57f8bf2c8a7d0099d477ac49d48b628d13c1c6b3fdb170c94ca0479b02b1 1785
-module fn fn.wasm sha256:09c96bbaebd129f5b480400b2545bcae52f750868788cbf3d222a3454ea87571 8961 kind=1
+module fn fn.wasm sha256:8a5a609ae4167d6133373ca188dc8d92b0876f8e6f4d45d2516902868115bbce 5198 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "body"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -59,9 +59,10 @@ inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-sc-base
 inline vs.jit-wasm/w5-typed-raw-noted?
 inline vs.jit-wasm/w5-typed-raw-watch!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Conj [:or :nil t4] :long t5] [:Conj [:or :nil t4] [:any [:no-summary "vs.core/rt-addr"]] t6] [:Conj [:or :nil t4] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t7] [:Conj [:or :nil t4] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t8] [:Counted [:or :nil t10]] [:Counted [:or :nil t11]] [:Counted [:or :nil t4]] [:Counted [:or :nil t9]] [:Join :nil [:tuple t12 :boolean] :nil] [:Join t13 t14 t15] [:Join t13 t15 t16] [:Join t14 t16 t17] [:Join t14 t17 [:or :nil t10]] [:Join t14 t17 [:or :nil t11]] [:Join t14 t17 [:or :nil t18]] [:Join t14 t17 [:or :nil t19]] [:Join t14 t17 [:or :nil t9]] [:Join t2 :nil [:or :nil t12]] [:Seqable [:or :nil t10] t22] [:Seqable [:or :nil t11] t23] [:Seqable [:or :nil t4] t24] [:Seqable [:or :nil t9] t21] [:Seqable t1 t20] [:Seqable t14 t13] [:Seqable t20 t14] [:Seqable t3 t25]] [:fn [[[:or :nil t0] t1 t2 t3 [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:or :nil t4]] :boolean]]]
-typed 0 any,any,any,any,long,any>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :sub :long t5 t6] [:Arith :sub :long t7 t8] [:Arith :sub :long t9 t10] [:Conj [:or :nil t4] :long t11] [:Conj [:or :nil t4] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t12] [:Counted [:or :nil t13]] [:Counted [:or :nil t14]] [:Counted [:or :nil t15]] [:Counted [:or :nil t4]] [:Join :long t16 t5] [:Join :long t17 t18] [:Join :long t19 t20] [:Join :long t21 t22] [:Join :nil [:tuple t23 :boolean] :nil] [:Join [:or :long :nil] [:or :nil t4] [:or :nil t4]] [:Join t10 :long :long] [:Join t18 :long t7] [:Join t2 :nil [:or :nil t23]] [:Join t22 :long t9] [:Join t24 t25 t26] [:Join t24 t26 t27] [:Join t25 t27 t28] [:Join t25 t28 [:or :nil t13]] [:Join t25 t28 [:or :nil t14]] [:Join t25 t28 [:or :nil t15]] [:Join t25 t28 [:or :nil t29]] [:Join t25 t28 [:or :nil t30]] [:Join t5 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Join t8 :long :long] [:Seqable [:or :nil t13] t17] [:Seqable [:or :nil t14] t19] [:Seqable [:or :nil t15] t21] [:Seqable [:or :nil t4] t16] [:Seqable t1 t31] [:Seqable t25 t24] [:Seqable t3 t32] [:Seqable t31 t25]] [:fn [[[:or :nil t0] t1 t2 t3 [:any [:no-summary "vs.analyzer/ty-long-id"]] [:or :nil t4]] :boolean]]]
 caps
 cons alloc
+effect 6 alloc,read-cell,write-cell,io,any
+own 6 s,b,s,b,s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

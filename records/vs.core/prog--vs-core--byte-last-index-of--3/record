@@ -4,7 +4,9 @@ source src/vs/core.vs
 span sha256:2f2f1a4f6824cf47d0d58f4ad061c9f0640d3ddadaff8dd80c6401337c23870c 104
 module fn fn.wasm sha256:516b2a96d9bc01c3eb9e40b47cadbc311431ff55c2279f5031c82712940ec7c1 381 kind=1
 leaf fn 0 "vs.core/prog--clojure-string--last-index-of--3"
-type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any :call-any] t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any :call-any] t0] [:any [:no-summary "vs.core/rt-idx"]]]]]
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

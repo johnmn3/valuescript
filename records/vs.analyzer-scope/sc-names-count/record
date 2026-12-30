@@ -2,10 +2,13 @@ vs-record 1
 name vs.analyzer-scope/sc-names-count
 source src/vs/analyzer_scope.vs
 span sha256:5155b60c419f6b388eb00040c2eec2e7f0c841f6ebc442667edcbf947296e6d1 70
-module fn fn.wasm sha256:029f14f086cf23e2f3cd604439b5bdd2d96b4a2afe6d1161f8f291a955685a97 1055 kind=1
+module fn fn.wasm sha256:1d083bc8b26c112389a977c73712f92d3e62762d27b2663f3678ff574fc84996 1080 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-count"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 -
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

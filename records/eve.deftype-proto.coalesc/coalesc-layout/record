@@ -15,10 +15,12 @@ leaf fn 8 "\x02:data-offset"
 leaf fn 9 "\x02:max-descriptors"
 leaf fn 10 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add :long t2 t3] [:Arith :add t3 :long t4] [:Arith :add t5 t0 t6] [:Arith :mul t1 :long t2] [:Arith :mul t7 :long t5] [:Arith :quot t4 :long t7]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.coalesc/coalesc-layout" ["data-size" "max-desc"] [1 :let "dt-off" [2 :const "#'eve.deftype-proto.data/SLAB_HEADER_SIZE"] [3 :let "dt-size" [4 :op "*" ["raw" "raw"] [5 :var "max-desc"] [6 :const "#'eve.deftype-proto.coalesc/DESC_COL_BYTES"]] [7 :let "data-off" [8 :let "raw" [9 :op "+" ["raw" "raw"] [10 :var "dt-off"] [11 :var "dt-size"]] [12 :op "*" ["raw" "raw"] [13 :op "quot" ["raw" "raw"] [14 :op "+" ["raw" "raw"] [15 :var "raw"] [16 :const 15]] [17 :const 16]] [18 :const 16]]] [19 :any "map-items"]]]]]
 cost none :any 19
 caps
 cons alloc
+effect 2 alloc
+own 2 b,c -> fresh
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

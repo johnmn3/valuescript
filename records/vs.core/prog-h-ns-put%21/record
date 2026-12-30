@@ -6,11 +6,13 @@ module fn fn.wasm sha256:180285bf00f7163e69ee76d4d46b0662268bbd2a562312e07ebadee
 module clo-6a328aa1db054c6a clo-6a328aa1db054c6a.wasm sha256:eea1c8ed5596a89a9f6fd6c5bc2f0eb1421c3f3a71d0f8c51f00aa99bf878ef2 313 kind=1 cid=clo-6a328aa1db054c6a capc=1 argc=1
 leaf fn 0 "clo-6a328aa1db054c6a"
 leaf fn 1 "vs.core/prog-h-ns-update!"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-passoc"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
+type 1 [:fn [[:long [:any [:no-summary "vs.core/rt-passoc"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-ns-put! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-ns-put! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog-h-ns-put! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,any
+own 2 s,s -> alias:1
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

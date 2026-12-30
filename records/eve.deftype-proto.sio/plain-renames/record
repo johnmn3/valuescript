@@ -14,10 +14,10 @@ leaf fn 7 "seq"
 leaf fn 8 "clo-cf371eb61b080a60"
 leaf fn 9 "map"
 leaf fn 10 "vs.core/rt-vec-lit"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t1] :nil t3] [:Join [:or :nil t1] t0 t2]] [:fn [[[:vec t0] :nil [:map t0 t1]] [:tuple [:vec t2] [:any :apply-unknown]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join [:or :nil t2] t0 t3] [:Join [:or :nil t2] t5 t9] [:Join t1 t8 t7] [:Join t4 :nil t5] [:Join t6 :nil t4] [:Join t7 t8 t6] [:Seqable t5 t8] [:Seqable t8 t10]] [:fn [[[:vec t0] t1 [:map t0 t2]] [:tuple [:vec t3] [:any :apply-unknown]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.sio/plain-renames" ["fields" "parsed" "extra"] [1 :let "renames" [2 :any "no-axiom select-keys"] [3 :let "extra'1" [4 :any "no-axiom select-keys"] [5 :let "fields'1" [6 :any "no-axiom mapv"] [7 :let "parsed'1" [8 :call "eve.deftype-proto.vocab/rename-syms" [9 :var "parsed"] [10 :var "renames"]] [11 :let "parsed'2" [12 :if [13 :any "no-axiom seq"] [14 :any "no-axiom map"] [15 :var "parsed'1"]] [16 :op "vector" ["any" "any"] [17 :var "fields'1"] [18 :var "parsed'2"]]]]]]]]
 cost none :any 2
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

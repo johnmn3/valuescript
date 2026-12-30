@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-params
 source src/vs/jit_wasm.vs
 span sha256:7c02fa4530b7bc0a029abe958224b9d107931e99012307e76daafa0765f72f57 163
-module fn fn.wasm sha256:73b1b0090da52dad66b1b7d21e5cf17d70ce704ec040ed216e1797c571e7385b 1113 kind=1
+module fn fn.wasm sha256:545b5b45960438e95f2f302f76f5ba2072269b34ea1e1a32ebf3db57dd4e529d 1088 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -14,8 +14,9 @@ leaf fn 7 "vs.jit-wasm/w5-guard-scan"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
-typed 0 any>long fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-guard-params vs.jit-wasm/w5-guard-scan vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+effect 1 read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

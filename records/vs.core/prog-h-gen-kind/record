@@ -3,25 +3,12 @@ name vs.core/prog-h-gen-kind
 source src/vs/core.vs
 span sha256:25c1aa4bbb640833a7f6df9712750c0854e08d7b30433aa8fd93fd5ea7263743 97
 module fn fn.wasm sha256:d6a7497b2e47fb00330095a0f636f3f60264d8736bfb57199dd97d5b6c425ac9 940 kind=1
-module meta meta.wasm sha256:585cc04e951ef2b260ef02d89bc5ad007715fc787b899d579d5944fddab82f7a 660 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/num-gt"
-leaf meta 0 "vs.core/prog-h-gen-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-gen-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-seq?
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-int"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
 caps
+effect 1 read-cell,any r:p0
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

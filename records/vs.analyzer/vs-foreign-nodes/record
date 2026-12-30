@@ -20,11 +20,13 @@ leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.analyzer/vs-analyze"
 leaf fn 15 "vs.analyzer/vs-wit-module-forms"
 inline vs.analyzer/vs-foreign-analyze
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "make-ns-node"]] [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t0] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "make-ns-node"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 caps wasi:cli/environment wasi:filesystem/preopens wasi:filesystem/types
 caps-path wasi:cli/environment vs.analyzer/vs-foreign-nodes vs.analyzer/vs-foreign-analyze vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 caps-path wasi:filesystem/preopens vs.analyzer/vs-foreign-nodes vs.analyzer/vs-wasm-module-forms vs.analyzer/vs-foreign-bytes vs.analyzer/rt-slurp
 caps-path wasi:filesystem/types vs.analyzer/vs-foreign-nodes vs.analyzer/vs-wasm-module-forms vs.analyzer/vs-foreign-bytes vs.analyzer/rt-slurp
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,io,any
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

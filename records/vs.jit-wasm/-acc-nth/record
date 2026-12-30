@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-acc-nth
 source src/vs/jit_wasm.vs
 span sha256:9895a7cdca50c7f42d284514bf4114dfa009841de097f0a029954cf15db8e1e0 136
-module fn fn.wasm sha256:0127ba704fa457c7025065bd7b4c8e401b946fce270212d62f208604581c1993 1621 kind=1
+module fn fn.wasm sha256:90600650e1116a762c15b25cf3c2dfe7c5be2fd56934712d72ecdf7570eddc48 1649 kind=1
 leaf fn 0 "vs.core/num-ge"
 leaf fn 1 "vs.jit-wasm/emit-gap"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -10,7 +10,10 @@ leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/num-int"
 inline vs.jit-wasm/-acc-data
 inline vs.jit-wasm/-acc-len
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
+typed 0 any,any>long fn$t0
 caps
+effect 2 read-cell,any
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

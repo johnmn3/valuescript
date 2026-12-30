@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/meta-funcidx
 source src/vs/jit/wasm_builder.vs
 span sha256:f930a8563ea26c3b6f9e90868f44230cc22f710b268d603c3ca1a2226eac145b 516
-module fn fn.wasm sha256:5c140d7f0e4aea1f2173a6baf2a5ec34258aee1864309e00c509a2624e15119c 2961 kind=1
+module fn fn.wasm sha256:c753395aea5fc18f35430128e8367369537e84efbae85dc04dd5ddc7e17a6b64 2986 kind=1
 leaf fn 0 "vs.core/num-lt"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.jit.wasm-builder/-meta-uleb-at"
@@ -15,8 +15,11 @@ leaf fn 8 "vs.jit.wasm-builder/-meta-func-imports"
 leaf fn 9 "vs.core/num-sub"
 inline vs.jit.wasm-builder/-wasm-buffer-slab-byte-at
 inline vs.jit.wasm-builder/wasm-buffer-length
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple :long :long]"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
 cons alloc
+effect 1 alloc,read-cell
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

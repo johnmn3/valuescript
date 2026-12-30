@@ -45,5 +45,7 @@ typed 0 any,any,long>any fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-guard-install vs.jit-wasm/w5-guard-params vs.jit-wasm/w5-guard-scan vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
+effect 3 alloc,read-cell,write-cell,io,any
+own 3 s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

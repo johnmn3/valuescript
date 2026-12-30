@@ -34,9 +34,10 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-flist6"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/normalize-float-box-form vs.wasm.backend/call-fi vs.wasm.backend/callee vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+caps
 cons alloc
+effect 2 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 2 s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -2,18 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-plain
 source src/vs/wasm/backend.vs
 span sha256:dc0199d2422c70bc9731f2dcb7bebb2563b4eed9ab9f74c3c0d1ef2b5cd0cfb5 211
-module fn fn.wasm sha256:732c060188a8458e30d892a58b0856fef10195110f1fcd43fe5c6f876da356b5 1048 kind=1
-leaf fn 0 "fn"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "slot"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.wasm.backend/d-emit-self-call"
-leaf fn 6 "vs.wasm.backend/d-emit-call"
-inline vs.jit-wasm/call-self-slot
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-emit-call-plain vs.wasm.backend/d-emit-self-call vs.wasm.backend/call-fi vs.wasm.backend/callee vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+module fn fn.wasm sha256:6b43860cc394effa8225776643b221ed0d43b80baca2a8c3dee5b094c1686103 592 kind=1
+leaf fn 0 "vs.jit-wasm/call-self-slot"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.wasm.backend/d-emit-self-call"
+leaf fn 3 "vs.wasm.backend/d-emit-call"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
 cons alloc
+effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

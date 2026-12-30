@@ -11,7 +11,9 @@ leaf fn 4 "vs.core/rt-class-block-size"
 leaf fn 5 "vs.core/num-mul"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/rt-kstat-free"
-type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kstat-at"]]]]
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-class-block-size"]]]]
 caps
+effect 0 any
+own 0 - -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

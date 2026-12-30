@@ -18,7 +18,9 @@ leaf fn 11 "\x01wasm\x00shr"
 leaf fn 12 "shift-left-i32"
 leaf fn 13 "\x01wasm\x00shr-u"
 leaf fn 14 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 caps
+effect 3 any
+own 3 b,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

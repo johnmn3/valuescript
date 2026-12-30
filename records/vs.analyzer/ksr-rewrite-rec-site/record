@@ -54,8 +54,10 @@ inline vs.analyzer/ksr-rec-by-ctor
 inline vs.analyzer/ksr-rec-init-arg?
 inline vs.analyzer/ksr-slots-dup?
 inline vs.analyzer/ksr-vec-has-sym?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :string t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 :string t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/ksr-defs r:g:vs.analyzer/ksr-recs r:g:vs.analyzer/ksr-temps w:g:vs.analyzer/ksr-temps
+own 4 s,s,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

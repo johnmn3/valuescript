@@ -16,10 +16,10 @@ leaf fn 9 "persistent!"
 leaf fn 10 "vs.core/rt-vec-lit"
 leaf fn 11 "vs.core/num-gt"
 leaf fn 12 "vs.core/num-sub"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t2]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 :long t3] [:Join t1 t3 t2]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:interop "persistent!"]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.StrictMath/-krem-distill" ["q" "jz"] [1 :loop [["j" [2 :var "jz"]] ["z" [3 :any "dom nth"]] ["iq" [4 :op "vector" []]]] [5 :if [6 :op ">" ["raw" "raw"] [7 :var "j"] [8 :const 0]] [9 :let "fw" [10 :op "quot" ["raw" "raw"] [11 :op "*" ["raw" "raw"] [12 :const :other] [13 :var "z"]] [14 :const 1]] [15 :recur [16 :op "-" ["raw" "raw"] [17 :var "j"] [18 :const 1]] [19 :op "+" ["raw" "raw"] [20 :any "dom nth"] [21 :var "fw"]] [22 :let "t__tdf1026269693_2" [23 :var "iq"] [24 :let "x__tdf1026269693_2" [25 :op "long" ["raw"] [26 :op "-" ["raw" "raw"] [27 :var "z"] [28 :op "*" ["raw" "raw"] [29 :const :other] [30 :var "fw"]]]] [31 :op "conj" ["any" "raw"] [32 :var "t__tdf1026269693_2"] [33 :var "x__tdf1026269693_2"]]]]]] [34 :op "vector" ["any" "any"] [35 :var "z"] [36 :var "iq"]]]]]
 cost none :any 3
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

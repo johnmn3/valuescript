@@ -27,9 +27,10 @@ leaf fn 20 "vs.compiler-utils/pair"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-ah-hook vs.wasm.backend/d-hold-form vs.wasm.backend/call-fi vs.wasm.backend/callee vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
 cons alloc
+effect 4 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

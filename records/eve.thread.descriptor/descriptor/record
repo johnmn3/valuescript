@@ -24,9 +24,11 @@ leaf fn 17 "\x02:needs"
 leaf fn 18 "\x02:priority"
 leaf fn 19 "\x02:submitted"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Get t2 [:key :after] t3] [:Get t2 [:key :needs] t4] [:Get t2 [:key :origin] t5] [:Get t2 [:key :pool] t6] [:Get t2 [:key :priority] t7] [:Get t2 [:key :retry] [:or :nil t8]] [:Get t2 [:key :scope] t9] [:Get t2 [:key :submitted] t10] [:Join t8 :keyword t11] [:Seqable t3 t12] [:Seqable t4 t13]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.descriptor/descriptor" ["id" "work" "opts"] [1 :let "G__0" [2 :any "map-items"] [3 :let "G__0'1" [4 :if [5 :any "dom get"] [6 :any "no-axiom assoc"] [7 :var "G__0"]] [8 :let "G__0'2" [9 :if [10 :any "dom get"] [11 :any "no-axiom assoc"] [12 :var "G__0'1"]] [13 :let "G__0'3" [14 :if [15 :any "dom get"] [16 :any "no-axiom assoc"] [17 :var "G__0'2"]] [18 :let "G__0'4" [19 :if [20 :any "no-axiom seq"] [21 :any "no-axiom assoc"] [22 :var "G__0'3"]] [23 :let "G__0'5" [24 :if [25 :any "no-axiom seq"] [26 :any "no-axiom assoc"] [27 :var "G__0'4"]] [28 :let "G__0'6" [29 :if [30 :any "dom get"] [31 :any "no-axiom assoc"] [32 :var "G__0'5"]] [33 :if [34 :any "dom get"] [35 :any "no-axiom assoc"] [36 :var "G__0'6"]]]]]]]]]]
 cost none :any 2
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

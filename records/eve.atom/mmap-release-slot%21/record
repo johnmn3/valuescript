@@ -14,9 +14,11 @@ leaf fn 7 "vs.core/rt-ptc-call3"
 leaf fn 8 "eve.deftype-proto.data/OFFSET_WS_STATUS"
 leaf fn 9 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 type 1 [:all [t0 t1 t2] [[:Arith :mul t1 :long t2]] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.atom/mmap-release-slot!" ["root-r" "slot-idx"] [1 :let "_" [2 :call "eve.mem/-store-i32!" [3 :var "root-r"] [4 :call "eve.atom/worker-slot-offset" [5 :var "slot-idx"] [6 :const "#'eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"]] [7 :const 0]] [8 :call "eve.mem/-store-i32!" [9 :var "root-r"] [10 :call "eve.atom/worker-slot-offset" [11 :var "slot-idx"] [12 :const "#'eve.deftype-proto.data/OFFSET_WS_STATUS"]] [13 :const "#'eve.deftype-proto.data/WORKER_STATUS_INACTIVE"]]]]
 cost none :callee 4
 caps
+effect 2 any
+own 2 s,b -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

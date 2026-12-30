@@ -23,8 +23,10 @@ leaf clo-4fc2946006f909c0 12 "vs.core/prog-h-entry-cce"
 leaf clo-4fc2946006f909c0 13 "vs.core/rt-call1"
 inline vs.core/prog--map--1
 inline vs.core/prog-h-replace1
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-xf-callable"]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,io,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

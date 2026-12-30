@@ -5,7 +5,9 @@ span sha256:379ecb124a8e67bca75e01b62349175d1a1d5d0439ae99a05482c5d7582bc7c5 57
 module fn fn.wasm sha256:cd794da6a3c771db23aa28b788768ceb075bc989047192f2e1d77d80e249c7ce 368 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-str1"
-type 1 [:fn [[] [:any [:no-summary "vs.core/rt-str1"]]]]
+type 1 [:fn [[] :string]]
 caps
+effect 0 any
+own 0 - -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

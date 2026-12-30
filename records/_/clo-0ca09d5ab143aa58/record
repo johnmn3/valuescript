@@ -1,0 +1,15 @@
+vs-record 1
+name clo-0ca09d5ab143aa58
+source src/java/lang/Double.vs
+span sha256:21a5827ccaf280ae8f893df33e8847afd593643de3dffafd6bfe60134ff77d6f 622
+module clo-0ca09d5ab143aa58 clo-0ca09d5ab143aa58.wasm sha256:580d0fbdb9598e94ed5711417c8a18a59898580fd2809034a8cdebf0d3fe99a1 1647 kind=1 cid=clo-0ca09d5ab143aa58 capc=0 argc=2 arity=66
+leaf clo-0ca09d5ab143aa58 0 "vs.core/rt-count-raw"
+leaf clo-0ca09d5ab143aa58 1 "vs.core/char-count"
+leaf clo-0ca09d5ab143aa58 2 "vs.core/rt-lng-bits"
+leaf clo-0ca09d5ab143aa58 3 "vs.core/rt-nth-door"
+leaf clo-0ca09d5ab143aa58 4 "vs.core/prog--nth--2"
+leaf clo-0ca09d5ab143aa58 5 "vs.core/rt-conj-door"
+leaf clo-0ca09d5ab143aa58 6 "vs.core/prog--conj!--2"
+leaf clo-0ca09d5ab143aa58 7 "reduced?"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

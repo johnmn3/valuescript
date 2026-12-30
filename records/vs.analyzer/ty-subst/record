@@ -29,8 +29,10 @@ leaf fn 22 "vs.analyzer/ty-ms-plain?"
 leaf fn 23 "vs.analyzer/ty-mk-or-all"
 inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-subst-from
-type 1 [:all [t0 t1] [[:Get t0 :none [:or :nil t1]]] [:fn [[:none t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30] [[:Conj t10 t2 t15] [:Conj t13 [:tuple t0 t2] t14] [:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Conj t9 [:tuple t10 t11 t2] t12] [:Counted t0] [:Counted t10] [:Counted t4] [:Get t1 t0 [:or :nil t16]] [:Join :nil t10 t17] [:Join :nil t18 [:or :nil t18]] [:Join :nil t2 t11] [:Join [:tuple :string t0 t17 t2] t20 t21] [:Join [:tuple :string t13] t24 t29] [:Join [:tuple :string] t12 t9] [:Join [:tuple :string] t5 t3] [:Join [:tuple] t14 t13] [:Join [:tuple] t15 t10] [:Join [:tuple] t8 t6] [:Join [:vec t30] [:vec t4] [:tuple]] [:Join t0 t16 t28] [:Join t0 t22 t23] [:Join t10 t21 t22] [:Join t18 [:or :string [:vec :string]] t25] [:Join t19 t10 t20] [:Join t26 t27 t2] [:Join t28 t0 t26] [:Join t29 t0 t27] [:Join t3 t25 t19] [:Join t9 t23 t24] [:Seqable t0 t0] [:Seqable t10 t4] [:Seqable t4 t7] [:Seqable t6 t30]] [:fn [[t0 t1] t2]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

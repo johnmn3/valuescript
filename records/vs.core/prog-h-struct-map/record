@@ -25,8 +25,10 @@ leaf fn 18 "vs.core/rt-struct-get"
 leaf fn 19 "vs.core/rt-typed"
 leaf fn 20 "vs.core/num-lt"
 inline vs.core/prog--keyword--1
-type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]
+type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-typed"]]]]
 caps
 cons alloc
+effect 1 alloc,read-cell,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

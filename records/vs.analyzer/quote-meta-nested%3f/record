@@ -13,7 +13,9 @@ leaf fn 6 "vs.analyzer/reader-form-meta-form"
 leaf fn 7 "vs.analyzer/quote-meta-nested?"
 inline vs.analyzer/quote-meta-coll?
 inline vs.analyzer/quote-meta-own?
-type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
+effect 1 any
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

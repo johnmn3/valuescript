@@ -5,7 +5,6 @@ span sha256:0eca5876e82c1e36b20af32356a908ac16c8ef866e7eac00735695097244593f 562
 module fn fn.wasm sha256:bc2cab2be62ca0eca23690a088f63e3a66953a131a9f7e9a1320dc187d7e8a2c 558 kind=1
 module clo-eb5744fcffca27e5 clo-eb5744fcffca27e5.wasm sha256:02064d0d6424994d95e39e36057b0284c27e4b68a813f71220723d16d9eafba4 407 kind=1 cid=clo-eb5744fcffca27e5 capc=3 argc=0
 module clo-748f3e95335c1527 clo-748f3e95335c1527.wasm sha256:ee0c7b2480baefdfd595f01fe0375199f265654473aa803bd1db3c5f6eb31cf4 354 kind=1 cid=clo-748f3e95335c1527 capc=1 argc=0
-module meta meta.wasm sha256:14e450d7d0f4afcb851f6b8a90093a5c4562f6bcd730ccd06c68bc0b7069927f 706 kind=0
 leaf fn 0 "vs.core/set-defer-seal!"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -15,25 +14,10 @@ leaf fn 5 "try-runtime"
 leaf clo-eb5744fcffca27e5 0 "vs.core/rt-seqat"
 leaf clo-eb5744fcffca27e5 1 "vs.core/prog-h-transduce"
 leaf clo-748f3e95335c1527 0 "vs.core/set-defer-seal!"
-leaf meta 0 "vs.core/prog--transduce--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--transduce--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01xf"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01init"
-leaf meta 12 "\x01c"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accpush"]]]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-call1"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accpush"]]]] :nil [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-call1"]]]]]
 caps
 cons alloc
+effect 4 alloc,any
+own 4 s,s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

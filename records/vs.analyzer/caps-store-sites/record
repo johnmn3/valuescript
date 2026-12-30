@@ -36,8 +36,10 @@ leaf fn 29 "vs.analyzer/caps-store-call"
 inline vs.analyzer/caps-in?
 inline vs.analyzer/caps-quoted?
 inline vs.analyzer/caps-rebuild
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "form-nth"]]] [:or :nil t1]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join t2 [:or :nil t4] [:or :nil t4]] [:Join t2 [:or :nil t5] [:or :nil t5]] [:Join t2 [:or :nil t6] [:or :nil t6]] [:Join t2 [:or :nil t7] [:or :nil t7]]] [:fn [[t0 t1 t2] [:or :nil t3]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,any r:g:vs.analyzer/eo-table
+own 3 s,s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

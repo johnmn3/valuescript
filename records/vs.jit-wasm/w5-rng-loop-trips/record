@@ -15,9 +15,11 @@ leaf fn 8 "vs.jit-wasm/w5-rng-counter-trips"
 leaf fn 9 "vs.core/num-lt"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted [:or :nil t3]] [:Counted [:or :nil t5]] [:Seqable [:or :nil t2] t6] [:Seqable [:or :nil t3] t7] [:Seqable [:or :nil t5] t8]] [:fn [[[:or :nil t0] t1 [:or :nil t2] [:or :nil t3] t4 [:or :nil t5]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted [:or :nil t3]] [:Counted [:or :nil t5]] [:Join :long t10 t11] [:Join :long t6 t7] [:Join :long t8 t9] [:Join :nil t12 t13] [:Join [:tuple t14 t14] :nil t12] [:Join t11 :long t14] [:Seqable [:or :nil t2] t8] [:Seqable [:or :nil t3] t6] [:Seqable [:or :nil t5] t10] [:Seqable t7 t15]] [:fn [[[:or :nil t0] t1 [:or :nil t2] [:or :nil t3] t4 [:or :nil t5]] [:any :ambiguous]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-loop-trips vs.jit-wasm/w5-rng-counter-trips vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
+effect 6 alloc,read-cell,write-cell,any w:g:vs.jit-wasm/w5-f3-mask-memo
+own 6 s,b,b,b,b,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

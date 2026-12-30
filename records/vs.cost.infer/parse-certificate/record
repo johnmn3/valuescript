@@ -4,8 +4,10 @@ source src/vs/cost/infer.vs
 span sha256:43d047650c0a06b5a4008563a8cfe1ebdeb6312746c7fef44e1a3bd95b71db80 270
 module fn fn.wasm sha256:ba60a2427ea18fc01d46e3efde0158d27b9bb5246ec9cc055fc97889dddad5b3 373 kind=1
 leaf fn 0 "vs.cost.infer/parse-cert"
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Seqable t2 t1]] [:fn [[t0] [:named {:callees [:any [:no-summary "vs.core/rt-kvmap-own"]] :claims [:tuple] :lp [:any [:no-summary "vs.core/rt-kvmap-own"]]}]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Counted t1] [:Join :string t1 t2] [:Join [:tuple t0] [:vec :string] t3] [:Seqable t3 t1]] [:fn [[t0] [:named {:callees [:any [:no-summary "vs.core/rt-kvmap-own"]] :claims [:tuple] :lp [:any [:no-summary "vs.core/rt-kvmap-own"]]}]]]]
 caps
 cons alloc
+effect 1 alloc,throw,io,any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

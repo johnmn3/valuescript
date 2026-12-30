@@ -29,8 +29,10 @@ leaf fn 22 "vs.core/rt-call0"
 leaf fn 23 "vs.core/num-lt"
 inline vs.core/prog-h-hof-applyall
 inline vs.core/prog-h-hof-pushn
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:or :boolean :nil] [:any [:no-summary "vs.core/rt-lix"]] [:any [:no-summary "vs.core/rt-hof-len"]]] [:any [:no-summary "vs.core/rt-call1"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] :nil [:or :boolean :nil] [:any [:no-summary "vs.core/rt-lix"]] [:any [:no-summary "vs.core/rt-hof-len"]]] [:any [:no-summary "vs.core/rt-call1"]]]]
 caps
 cons alloc
+effect 5 alloc,read-cell,write-cell,throw,any latent=0
+own 5 b,s,b,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

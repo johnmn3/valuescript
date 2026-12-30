@@ -29,8 +29,10 @@ leaf fn 22 "vs.core/rt-nan?"
 leaf fn 23 "vs.core/num-ge"
 leaf fn 24 "vs.core/prog--vector--1"
 inline vs.core/prog-h-fold-k
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add :long t1 t2] [:Arith :add :long t3 t4] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t12 t13] [:Arith :add t4 :long t5] [:Arith :add t4 [:any [:no-summary "vs.core/rt-range-n"]] t10] [:Arith :add t4 t8 t9] [:Arith :add t5 [:any [:no-summary "vs.core/rt-range-n"]] t11] [:Arith :add t6 t1 t7] [:Arith :mul t14 :long t8] [:Arith :mul t6 :long t3] [:Arith :sub :long t6 t15] [:Join :long t0 t1] [:Join :long t1 t17] [:Join :long t16 :nil] [:Join :long t18 t12] [:Join :long t2 :long] [:Join :long t7 t6] [:Join t1 t15 t19] [:Join t1 t17 t18] [:Join t1 t20 t14] [:Join t15 t19 t20] [:Join t2 :long t16] [:Num t12]] [:fn [[t0 [:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add :long t1 t2] [:Arith :add :long t3 t4] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t12 t13] [:Arith :add t10 [:any [:no-summary "vs.core/rt-range-n"]] t11] [:Arith :add t4 :long t5] [:Arith :add t4 [:any [:no-summary "vs.core/rt-range-n"]] t10] [:Arith :add t4 t8 t9] [:Arith :add t6 t1 t7] [:Arith :mul t14 :long t8] [:Arith :mul t6 :long t3] [:Arith :sub :long t6 t15] [:Join :long t0 t1] [:Join :long t1 t16] [:Join :long t17 t12] [:Join :long t18 [:or :nil :ratio]] [:Join :long t2 :long] [:Join :long t7 t6] [:Join t1 t15 t19] [:Join t1 t16 t17] [:Join t1 t20 t14] [:Join t15 t19 t20] [:Join t2 :long t18] [:Num t12]] [:fn [[t0 [:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,any r:p1
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

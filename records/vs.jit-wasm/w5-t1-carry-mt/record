@@ -2,15 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-t1-carry-mt
 source src/vs/jit_wasm.vs
 span sha256:42c88f9a3c222e1acbc09d6c9c65f6433af609b68d5eaf9403baae62e13959e5 52
-module fn fn.wasm sha256:0f47ffe1a86d9dbea0a204965cbcd81074cdf18e70b064f23d8403d68217a492 893 kind=1
+module fn fn.wasm sha256:d80a077382051235b98789d7107e4058e6acb8fbf5b2571c9f9fb2ae09636517 868 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.analyzer/ty-double-id"
 leaf fn 4 "vs.analyzer/ty-long-id"
 inline vs.jit-wasm/w5-t1-carry-mt-j
-type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :long]]]
-typed 0 any>long fn$t0
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Join :long t1 t2] [:Join t2 :long t3] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/ty-double-id"]]]]]
 caps
+effect 1 read-cell,any
+own 1 b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

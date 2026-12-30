@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-irget
 source src/vs/jit_wasm.vs
 span sha256:2d54a956623d0bb4aeb51c95a6a5a16b9f9439a9fd75e88bc0723b47c1b53fb0 265
-module fn fn.wasm sha256:c802060ecc8111c927d09702c9adb0610658f68a9ea6d60ee6e970765082160b 1254 kind=1
+module fn fn.wasm sha256:63425c1f35c64b0467e38bc9fa4efaebe76da211d6d5935da0e3fbfd48ff2d95 1189 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-guarded-node-i32-read"
@@ -10,8 +10,9 @@ leaf fn 3 "vs.jit-wasm/w6-mt-host"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
 inline vs.jit-wasm/call-arg
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :long]]]
-typed 0 any,any,any,long>long fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] :long t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t6] [:Counted [:or :nil t2]] [:Join :long t7 t3] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join t3 :long [:any [:no-summary "vs.analyzer/ty-long-id"]]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :long]]]
 caps
+effect 4 any
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

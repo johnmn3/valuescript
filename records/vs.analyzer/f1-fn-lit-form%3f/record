@@ -3,29 +3,16 @@ name vs.analyzer/f1-fn-lit-form?
 source src/vs/analyzer.vs
 span sha256:0af69942d6062e8bcb68594081a69d24f90ae463861c4ac4518a869016760098 270
 module fn fn.wasm sha256:a437b735f15dba9fb275e1be357cf162b0230f0a51f8da4c7f10fa9cdf1b23fe 1266 kind=1
-module meta meta.wasm sha256:3f2e6c958ce451f6a63b04d7e6de638416ca93c33ccd58787dae263429cf12b3 668 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "fn"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "fn*"
-leaf meta 0 "vs.analyzer/f1-fn-lit-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-fn-lit-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01g"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 cons alloc
+effect 1 alloc
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

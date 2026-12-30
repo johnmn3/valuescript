@@ -27,11 +27,13 @@ leaf fn 20 "eve.vec/new-path"
 leaf fn 21 "vs.core/num-zero?"
 leaf fn 22 "vs.core/num-add"
 leaf fn 23 "mmap/i32"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :none t1] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
-cost cir [0 :defn "eve.vec/new-path" ["sio" "shift" "leaf-offset"] [1 :if [2 :any "no-axiom vs.core/num-zero?"] [3 :var "leaf-offset"] [4 :let "node-off" [5 :call "eve.vec/alloc-node!" [6 :var "sio"]] [7 :let "_" [8 :call "eve.vec/node-set!" [9 :var "sio"] [10 :var "node-off"] [11 :const 0] [12 :call "eve.vec/new-path" [13 :var "sio"] [14 :any "op - on a non-number"] [15 :var "leaf-offset"]]] [16 :var "node-off"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Arith :sub t5 :long t6] [:Join t1 t6 t5]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
+cost cir [0 :defn "eve.vec/new-path" ["sio" "shift" "leaf-offset"] [1 :if [2 :any "no-axiom vs.core/num-zero?"] [3 :var "leaf-offset"] [4 :let "node-off" [5 :call "eve.vec/alloc-node!" [6 :var "sio"]] [7 :let "_" [8 :call "eve.vec/node-set!" [9 :var "sio"] [10 :var "node-off"] [11 :const 0] [12 :call "eve.vec/new-path" [13 :var "sio"] [14 :op "-" ["box" "box"] [15 :var "shift"] [16 :const "#'eve.vec/SHIFT_STEP"]] [17 :var "leaf-offset"]]] [18 :var "node-off"]]]]]
 cost none :any 2
 caps
 cons raw-memory
+effect 3 read-cell,any r:g:eve.slab-io/domains
+own 3 s,b,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

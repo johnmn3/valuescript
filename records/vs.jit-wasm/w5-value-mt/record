@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-value-mt
 source src/vs/jit_wasm.vs
 span sha256:bc5e8326c0c55a1a9b1f7b0263cd91f775d956d58ad8fba70840e469dd7db142 8180
 module fn fn.wasm sha256:24f4d88cba67d1672b279b47d40986ac2906b4e8212d6ced0505fd4ad359c0b2 10258 kind=1
-module meta meta.wasm sha256:22d4494a85831f4ac7e8bb943a35aeb6c31db12048c855031d5db40fedd9d891 677 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "forms"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -30,21 +29,6 @@ leaf fn 22 "vs.jit-wasm/w5-host-frame?"
 leaf fn 23 "vs.core/num-le"
 leaf fn 24 "vs.core/num-ge"
 leaf fn 25 "kind"
-leaf meta 0 "vs.jit-wasm/w5-value-mt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-value-mt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
@@ -58,7 +42,9 @@ inline vs.jit-wasm/w5-env-vec
 inline vs.jit-wasm/w5-getvar-fi
 inline vs.jit-wasm/w5-join-pos
 inline vs.jit-wasm/w5-uni-env?
-type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t1] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30] [[:Arith :sub :long t2 t3] [:Conj [:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t4] [:Counted [:or :nil t0]] [:Join :long t1 t18] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t13 t14] [:Join :long t14 t17] [:Join :long t15 t16] [:Join :long t17 t15] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t9 t7] [:Join :nil t19 t20] [:Join [:or :long :nil] [:or :nil t0] [:or :nil t0]] [:Join [:tuple t2 t2] :nil t19] [:Join t1 :long t22] [:Join t1 t25 t30] [:Join t12 t16 t29] [:Join t12 t29 t10] [:Join t18 t30 t1] [:Join t2 :long t12] [:Join t22 t11 t24] [:Join t28 t26 t9] [:Join t3 :long :long] [:Join t6 :long t2] [:Join t7 :long t21] [:Join t7 t21 t27] [:Join t7 t22 t23] [:Join t7 t27 t28] [:Join t8 t23 t26] [:Join t8 t24 t25] [:Seqable [:or :nil t0] t5]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] t1]]]
 caps
+effect 2 read-cell,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

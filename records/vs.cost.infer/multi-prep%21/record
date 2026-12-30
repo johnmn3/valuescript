@@ -24,8 +24,10 @@ leaf clo-9d2c05c854cda5dc 7 "\x02:sig"
 leaf clo-9d2c05c854cda5dc 8 "some?"
 leaf clo-9d2c05c854cda5dc 9 "assoc"
 inline vs.cost.infer/m-has?
-type 1 [:fn [[:none [:any :ambiguous]] [:any :ambiguous]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t1 t2 t3] [:Counted t4] [:Join [:tuple] [:vec t8] [:tuple]] [:Join [:tuple] t6 t1] [:Join t0 t2 t4] [:Join t1 t5 t6] [:Join t3 t6 t7] [:Join t7 t1 t5] [:Seqable t4 t2] [:Seqable t5 t8]] [:fn [[t0 [:any :ambiguous]] [:any :ambiguous]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,io,any
+own 2 b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

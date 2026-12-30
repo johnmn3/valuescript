@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-box-local-raw
 source src/vs/jit_wasm.vs
 span sha256:f8c918a66b48c6fc8650b070a7e5a91eaf46f54337092a6cb41e9223fff8184a 1358
-module fn fn.wasm sha256:211ba1dc736900cc1d8384402525659cfcbff65f465a5138620bda742889f588 2811 kind=1
+module fn fn.wasm sha256:3f1f276b9000ad3e7d8ae0956b1e8db071895d7470fe1a84fe0ab3c951a96586 1801 kind=1
 leaf fn 0 "vs.analyzer/ty-double?"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.jit-wasm/wasm-intern-str"
@@ -23,8 +23,9 @@ leaf fn 16 "vs.jit-wasm/wu-fi-d2"
 leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 :long t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-typed 0 any,long,any>any fn$t0
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

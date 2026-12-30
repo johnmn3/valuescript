@@ -43,9 +43,11 @@ inline vs.jit-wasm/w5-rng-min
 inline vs.jit-wasm/w5-rng-mk
 inline vs.jit-wasm/w5-rng-shr
 inline vs.jit-wasm/w5-rung-op
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t1]] [:Join :long t2 t3] [:Join :nil t4 t5] [:Join [:tuple t6 t6] :nil t4] [:Join t3 :long t6] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-call-env vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
+effect 2 alloc,read-cell,write-cell,any r:g:vs.jit-wasm/w5-f3-mask-memo w:g:vs.jit-wasm/w5-f3-mask-memo
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

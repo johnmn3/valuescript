@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-is?
 source src/vs/core.vs
 span sha256:70fb95bfb9cf0173add89d5f8607d18019ca0374cf06b5db38719524adedfbb8 822
-module fn fn.wasm sha256:2dd9489362430a984ec141588ca29b4a2445e34f59a0baa90b10efe951678b0b 13915 kind=1
+module fn fn.wasm sha256:897e74c851fc93d253c706373ba19ec70b1b3245802dd8a4829a457b72a99278 13853 kind=1
 leaf fn 0 "vs.core/prog-h-cs-ws-cp?"
 leaf fn 1 "vs.core/prog-h-edn-is?"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,9 +13,11 @@ leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-double"
 inline vs.core/prog-h-edn-digval
-type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[:long t0] :boolean]]]
-typed 0 long,long>any fn$t0
-typed 1 long,double>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub t1 :long t4] [:Arith :sub t2 :long t3] [:Join t0 :long t5] [:Join t5 :long t6] [:Join t6 :long t7] [:Join t7 :long t2]] [:fn [[t0 t1] :boolean]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 caps
+effect 2 -
+own 2 b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

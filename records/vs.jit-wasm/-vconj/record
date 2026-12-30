@@ -16,5 +16,7 @@ inline vs.jit-wasm/-acc-handle?
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t0] t1 t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

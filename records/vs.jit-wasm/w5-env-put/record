@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-env-put
 source src/vs/jit_wasm.vs
 span sha256:8caee24823236ec774dde0510717c30dfb4298348c913dfaffabde21e802b2bb 65
 module fn fn.wasm sha256:18fce4a5ce6b5c91c283268ce97a950a983c8dd03076d5fdebed4d4b894fd574 4620 kind=1
-module meta meta.wasm sha256:c92978ba487d335b767b2ee5f60d5f7cab380406e37c83a9799ae15db22c4065 690 kind=0
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -12,25 +11,11 @@ leaf fn 4 "vs.core/num-inc"
 leaf fn 5 "vs.jit-wasm/frame-create"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-env-put"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-env-put"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01slot"
-leaf meta 11 "\x01byte"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t0] t1 t3]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

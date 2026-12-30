@@ -24,11 +24,11 @@ leaf fn 17 "vs.core/num-equals"
 leaf fn 18 "vs.core/char-ends-with?"
 leaf fn 19 "vs.core/num-lt"
 leaf fn 20 "vs.core/num-sub"
-type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t1] [:Join t1 t0 t2]] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/rt-text-subs2"]] [:any [:arity "vs.core/num-sub" 3]]]]]]
+type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t1] [:Join t1 t0 t2]] [:fn [[t0] [:tuple :string [:any [:arity "vs.core/num-sub" 3]]]]]]
 pipeline abi modules 80 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.Double/shortest-digits" ["d"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "epos" [4 :let "or__0" [5 :any "no-axiom vs.core/char-index-of"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom vs.core/char-index-of"]]] [10 :let "mant" [11 :if [12 :any "no-axiom nil?"] [13 :var "s"] [14 :any "no-axiom vs.core/rt-text-subs3"]] [15 :let "ex" [16 :if [17 :any "no-axiom nil?"] [18 :const 0] [19 :let "t" [20 :any "no-axiom vs.core/rt-text-subs2"] [21 :any "no-axiom parse-long"]]] [22 :let "dot" [23 :any "no-axiom vs.core/char-index-of"] [24 :let "ip" [25 :if [26 :any "no-axiom nil?"] [27 :var "mant"] [28 :any "no-axiom vs.core/rt-text-subs3"]] [29 :let "all" [30 :if [31 :any "no-axiom nil?"] [32 :var "mant"] [33 :let "a__sdf870941508_0" [34 :var "ip"] [35 :let "b__sdf870941508_0" [36 :any "no-axiom vs.core/rt-text-subs2"] [37 :any "str of other than a text and a raw number"]]]] [38 :let "z" [39 :loop [["k" [40 :const 0]]] [41 :if [42 :let "and__0" [43 :op "<" ["raw" "raw"] [44 :var "k"] [45 :any "count-receiver"]] [46 :if [47 :var "and__0"] [48 :any "= of other than numbers and chars"] [49 :var "and__0"]]] [50 :recur [51 :op "+" ["raw" "raw"] [52 :var "k"] [53 :const 1]]] [54 :var "k"]]] [55 :let "digs" [56 :loop [["t'1" [57 :any "no-axiom vs.core/rt-text-subs2"]]] [58 :if [59 :let "and__0'1" [60 :op ">" ["raw" "raw"] [61 :any "count-receiver"] [62 :const 1]] [63 :if [64 :var "and__0'1"] [65 :any "no-axiom vs.core/char-ends-with?"] [66 :var "and__0'1"]]] [67 :recur [68 :any "no-axiom vs.core/rt-text-subs3"]] [69 :var "t'1"]]] [70 :any "vector-items"]]]]]]]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

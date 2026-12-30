@@ -1,0 +1,21 @@
+vs-record 1
+name clo-4ab9e7ef2cdbb7a5
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
+module clo-4ab9e7ef2cdbb7a5 clo-4ab9e7ef2cdbb7a5.wasm sha256:362e36b28b5c83212462f9be2c69596432e0c78dd2de83fc8aec83cb6c6b682a 2247 kind=1 cid=clo-4ab9e7ef2cdbb7a5 capc=0 argc=1 arity=65
+leaf clo-4ab9e7ef2cdbb7a5 0 "\x02:type-class"
+leaf clo-4ab9e7ef2cdbb7a5 1 "vs.core/rt-get-door"
+leaf clo-4ab9e7ef2cdbb7a5 2 "vs.core/prog--get--2"
+leaf clo-4ab9e7ef2cdbb7a5 3 "\x02:eve-type"
+leaf clo-4ab9e7ef2cdbb7a5 4 "vs.core/num-equals"
+leaf clo-4ab9e7ef2cdbb7a5 5 "\x02:deftype"
+leaf clo-4ab9e7ef2cdbb7a5 6 "\x02:serialized"
+leaf clo-4ab9e7ef2cdbb7a5 7 "\x02:vval"
+leaf clo-4ab9e7ef2cdbb7a5 8 "\x02:primitive"
+leaf clo-4ab9e7ef2cdbb7a5 9 "\x02:ref?"
+leaf clo-4ab9e7ef2cdbb7a5 10 "\x02:pointer?"
+leaf clo-4ab9e7ef2cdbb7a5 11 "\x02:offset"
+leaf clo-4ab9e7ef2cdbb7a5 12 "identity"
+leaf clo-4ab9e7ef2cdbb7a5 13 "vs.core/rt-vec-lit"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

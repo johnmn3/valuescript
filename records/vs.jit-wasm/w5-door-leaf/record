@@ -26,9 +26,11 @@ inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-arr-local?
 inline vs.jit-wasm/w5-rung-simple?
 inline vs.jit-wasm/w5-rung-type?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Counted [:or :nil t2]] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t14 t17] [:Join :long t15 t16] [:Join :long t17 t10] [:Join :long t18 t19] [:Join :long t20 t18] [:Join :long t21 t22] [:Join :long t23 t24] [:Join :long t25 t23] [:Join :long t26 t27] [:Join :long t6 t7] [:Join :long t8 t9] [:Join :long t9 t14] [:Join :nil t28 t29] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Join [:tuple t3 t3] :nil t28] [:Join t18 :long t32] [:Join t18 t30 t37] [:Join t18 t32 t41] [:Join t18 t41 t42] [:Join t19 t35 t38] [:Join t19 t37 t43] [:Join t21 :long t30] [:Join t21 t38 t44] [:Join t22 t44 t21] [:Join t23 :long t33] [:Join t23 t31 t39] [:Join t23 t33 t45] [:Join t23 t45 t46] [:Join t24 t36 t40] [:Join t24 t39 t47] [:Join t26 :long t31] [:Join t26 t40 t48] [:Join t27 t48 t26] [:Join t3 :long t8] [:Join t30 t13 t35] [:Join t31 t16 t36] [:Join t4 :long :long] [:Join t42 t43 t20] [:Join t46 t47 t25] [:Join t7 :long t3] [:Join t8 t11 t34] [:Join t8 t34 t12] [:Join t8 t34 t15] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :long]]]
 typed 0 any,any,any>long fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-door-leaf vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+effect 3 read-cell,write-cell,io,any w:g:vs.jit-wasm/w5-f3-mask-memo
+own 3 s,s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

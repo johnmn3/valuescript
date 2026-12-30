@@ -2,14 +2,15 @@ vs-record 1
 name vs.cost.infer/gcd
 source src/vs/cost/infer.vs
 span sha256:7fd28fcbca35db2206b2d407a81430402ad84421c73058031fb9bf7d4350a636 81
-module fn fn.wasm sha256:bc2d2f2a93a5e1e3c5cf6b00f8b66d865fac8934d4d7ee8165e229be9016735c 999 kind=1
+module fn fn.wasm sha256:d5725171e1b923781b1cbafee5ae91e2df63a4e05edba6419c25666a1171cb0c 901 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/num-rem"
-leaf fn 3 "vs.core/num-double"
-type 1 [:all [t0 t1 t2] [[:Arith :rem t0 t1 t2]] [:fn [[t0 t1] t0]]]
-typed 0 long,long>long fn$t0
-typed 1 double,double>double fn$t1
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :rem t2 t3 t4] [:Join t0 t3 t2] [:Join t1 t4 t3]] [:fn [[t0 t1] t2]]]
+typed 0 any,any>long fn$t0
+typed 1 any,any>double fn$t1
 caps
+effect 2 any
+own 2 c,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

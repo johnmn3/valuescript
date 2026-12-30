@@ -24,8 +24,10 @@ leaf fn 17 "vs.core/rt-text-subs2"
 inline vs.analyzer/cvw-ukw?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any [:interop "js-nth"]]]]]
 caps
 cons alloc
+effect 5 alloc,any
+own 5 s,b,b,s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

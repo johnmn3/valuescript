@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/bt-byte
 source src/vs/wasm/encode.vs
 span sha256:1a72d68e9468daf356f6cd012b804d093aec491146ab8d3b68c2325545e811bd 104
-module fn fn.wasm sha256:accc3e0b419c1fad687e3375fc21f9948c1c52f7f0cd5c0c0ad51d36eec1a32a 3066 kind=1
+module fn fn.wasm sha256:389586a5c3d22fa30a2b78c15fd32d96b36d7f244c3063ddcbb1267f6fbf7f8d 3091 kind=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "identical?"
 leaf fn 2 "\x02:f64"
@@ -25,8 +25,11 @@ leaf fn 18 "vs.wasm.encode: "
 leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "throw-error"
 inline vs.wasm.encode/vt-byte
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]
+type 1 [:fn [[[:or :nil :string]] :long]]
+typed 0 any>long fn$t0
 caps
 cons alloc
+effect 1 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 1 b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

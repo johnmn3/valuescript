@@ -14,8 +14,10 @@ leaf fn 7 "vs.core/prog-h-hof-xfstep"
 leaf fn 8 "vs.core/prog-h-hof-xfdone"
 leaf fn 9 "vs.core/num-lt"
 inline vs.core/prog-h-reduced?
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-hof-at"]]] :boolean]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-call3"]] [:any [:no-summary "vs.core/rt-hof-at"]]] :boolean]]
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,any w:p0 latent=0
+own 4 s,b,s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

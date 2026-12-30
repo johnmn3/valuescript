@@ -14,7 +14,7 @@ leaf fn 7 "vs.core/rt-str?"
 leaf fn 8 "vs.core/vs-pr-str"
 leaf fn 9 "\x0a"
 leaf fn 10 "vs.core/rt-write"
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] :nil]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-direct wasi:cli/stderr vs.core/rt-write
 caps-direct wasi:cli/stdout vs.core/rt-write
@@ -23,5 +23,7 @@ caps-path wasi:cli/stderr vs.core/task-report vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/task-report vs.core/rt-write
 caps-path wasi:io/streams vs.core/task-report vs.core/rt-write
 cons alloc
+effect 2 alloc,any
+own 2 b,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

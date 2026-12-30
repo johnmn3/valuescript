@@ -5,5 +5,7 @@ span sha256:281144470fbea0f65b2d4ac80651e579753562abfe8acf366152718bc9590e97 78
 module fn fn.wasm sha256:144caff8047a2dd68698888197a62f84146492635bd8213180eaf55b20014413 543 kind=1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/ir-type-key"]]]]]
 caps
+effect 1 any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

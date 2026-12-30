@@ -28,8 +28,10 @@ leaf fn 21 "vs.analyzer/caps-local-inits"
 leaf fn 22 "vs.analyzer/caps-value-row-in"
 leaf fn 23 "vs.core/rt-drop-own"
 inline vs.analyzer/caps-set-into
-type 1 [:all [t0 t1 t2 t3] [[:Seqable t2 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.core/rt-set-assoc"]]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Conj t6 t7 t8] [:Conj t9 t7 t10] [:Counted t11] [:Join :nil [:or :nil t15] [:or :nil t11]] [:Join :nil t12 t14] [:Join :nil t6 t12] [:Join :nil t9 t13] [:Join [:or :nil [:tuple] [:vec [:any [:no-summary "form-nth"]]]] t8 t6] [:Join [:tuple] t10 t9] [:Join [:tuple] t17 [:or :nil t15]] [:Join t0 t18 t19] [:Join t13 [:tuple] t16] [:Join t14 t16 t17] [:Join t3 [:or :nil t20] [:or :nil t20]] [:Seqable t11 t18] [:Seqable t15 t7] [:Seqable t5 t21]] [:fn [[t0 t1 t2 t3 t4] [:or :nil t5]]]]
 caps
 cons alloc
+effect 5 alloc,read-cell,any r:g:vs.analyzer/eo-table
+own 5 b,s,b,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

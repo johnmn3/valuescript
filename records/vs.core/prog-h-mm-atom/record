@@ -6,5 +6,7 @@ module fn fn.wasm sha256:4b0293b302e0a5b4c0ed172dc8ebab300fde329c8f8e5d9937db6e8
 leaf fn 0 "vs.core/rt-mfn-methods"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-mfn-methods"]]]]]
 caps
+effect 1 any
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

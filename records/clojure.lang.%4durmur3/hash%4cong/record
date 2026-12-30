@@ -15,10 +15,12 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/num-long"
 type 1 [:all [t0] [[:Join :long t0 :long]] [:fn [[t0] :long]]]
 pipeline abi modules 103 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "clojure.lang.Murmur3/hashLong" ["input"] [1 :if [2 :any "= of other than numbers and chars"] [3 :const 0] [4 :let "vec__0" [5 :call "java.lang.Number/split64" [6 :var "input"]] [7 :let "hi" [8 :any "no-axiom clojure.core/nth"] [9 :let "lo" [10 :any "no-axiom clojure.core/nth"] [11 :call "clojure.lang.Murmur3/fmix" [12 :call "clojure.lang.Murmur3/mix-h1" [13 :call "clojure.lang.Murmur3/mix-h1" [14 :const 0] [15 :call "clojure.lang.Murmur3/mix-k1" [16 :call "clojure.lang.Murmur3/int32" [17 :var "lo"]]]] [18 :call "clojure.lang.Murmur3/mix-k1" [19 :call "clojure.lang.Murmur3/int32" [20 :var "hi"]]]] [21 :const 8]]]]]]]
 cost none :any 2
 caps
 cons alloc
+effect 1 alloc,any
+own 1 b -> scalar
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

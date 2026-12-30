@@ -36,10 +36,12 @@ leaf fn 29 "vs.core/rt-kvmap-own"
 leaf fn 30 "throw-error"
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any :apply-unknown]]]]
 pipeline abi modules 128 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.nio.charset.Charset/-encode" ["cs" "text"] [1 :if [2 :any "= of other than numbers and chars"] [3 :var "text"] [4 :if [5 :any "= of other than numbers and chars"] [6 :call "java.nio.charset.Charset/byte-encode" [7 :var "text"] [8 :fn []]] [9 :if [10 :any "= of other than numbers and chars"] [11 :call "java.nio.charset.Charset/byte-encode" [12 :var "text"] [13 :fn []]] [14 :if [15 :any "= of other than numbers and chars"] [16 :call "java.nio.charset.Charset/byte-encode" [17 :var "text"] [18 :fn []]] [19 :if [20 :any "= of other than numbers and chars"] [21 :call "java.nio.charset.Charset/utf16-encode" [22 :var "text"] [23 :const :true] [24 :const :true]] [25 :if [26 :any "= of other than numbers and chars"] [27 :call "java.nio.charset.Charset/utf16-encode" [28 :var "text"] [29 :const :true] [30 :const :false]] [31 :if [32 :any "= of other than numbers and chars"] [33 :call "java.nio.charset.Charset/utf16-encode" [34 :var "text"] [35 :const :false] [36 :const :false]] [37 :if [38 :let "or__0" [39 :any "= of other than numbers and chars"] [40 :if [41 :var "or__0"] [42 :var "or__0"] [43 :any "= of other than numbers and chars"]]] [44 :call "java.nio.charset.Charset/utf32-encode" [45 :var "text"] [46 :const :true]] [47 :if [48 :any "= of other than numbers and chars"] [49 :call "java.nio.charset.Charset/utf32-encode" [50 :var "text"] [51 :const :false]] [52 :if [53 :any "= of other than numbers and chars"] [54 :call "java.nio.charset.cjk/sjis-encode" [55 :var "text"]] [56 :if [57 :any "= of other than numbers and chars"] [58 :call "java.nio.charset.cjk/eucjp-encode" [59 :var "text"]] [60 :if [61 :any "= of other than numbers and chars"] [62 :call "java.nio.charset.cjk/iso2022jp-encode" [63 :var "text"]] [64 :call "vs.interop/throw!" [65 :const :other] [66 :any "no-axiom str"]]]]]]]]]]]]]]]
 cost none :any 2
 caps
 cons alloc
+effect 2 alloc,throw,any
+own 2 b,s -> shared
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

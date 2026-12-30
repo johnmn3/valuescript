@@ -17,9 +17,9 @@ leaf fn 10 "mmap/i32"
 leaf fn 11 "vs.core/num-double"
 leaf fn 12 "mmap/u8!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.slab-io/write-bytes!" ["s" "off" "f" "src"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "n" [9 :any "no-axiom alength"] [10 :let "_" [11 :loop [["i" [12 :const 0]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :var "n"]] [17 :let "_'1" [18 :call "mmap/u8!" [19 :op "+" ["box" "box"] [20 :var "a"] [21 :var "i"]] [22 :op "bit-and" ["box" "box"] [23 :any "dom aget"] [24 :const 255]]] [25 :recur [26 :op "inc" ["raw"] [27 :var "i"]]]] [28 :const nil]]] [29 :const nil]]]] [30 :call "eve.deftype-proto.alloc/-sio-write-bytes!" [31 :var "s"] [32 :var "off"] [33 :var "f"] [34 :var "src"]]]]
 cost none :any 2
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

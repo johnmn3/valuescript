@@ -23,9 +23,9 @@ leaf fn 16 "atom"
 leaf fn 17 "clo-bc148e538512465e"
 leaf fn 18 "clo-7c32b380aefe7618"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add :long t3 t4] [:Arith :add :long t4 t5] [:Get t0 [:key :kind] t9] [:Get t0 [:key :size] t10] [:Get t6 [:key :conveyed] t7] [:Get t6 [:key :frame] t8] [:Join :long t10 t3] [:Join [:map :keyword t11] t1 t6] [:Seqable t1 [:tuple :keyword t11]] [:Seqable t12 t13] [:Seqable t7 t12]] [:fn [[t0 t1 t2] [:any [:no-summary "lazy-seq*"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.fold/results" ["p" "b" "calls"] [1 :let "n" [2 :call "eve.thread.pool/lookahead" [3 :var "p"]] [4 :let "st" [5 :any "no-axiom atom"] [6 :let "submit-through!" [7 :fn []] [8 :let "step" [9 :fn []] [10 :any "lcall"]]]]]]
 cost none :callee 2
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

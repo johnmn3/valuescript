@@ -14,7 +14,9 @@ leaf fn 7 "vs.jit-wasm/-vconj"
 leaf fn 8 "vs.core/num-le"
 leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.core/num-inc"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t1 :long t2] [:Counted [:or :nil t0]] [:Join t1 t3 t3] [:Num t3] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :sub t1 :long t2] [:Counted [:or :nil t0]] [:Join :long t3 t4] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t9 [:or :nil t10]] [:Join :long t9 [:or :nil t11]] [:Join :long t9 [:or :nil t12]] [:Join t1 t16 t16] [:Join t2 t14 t15] [:Join t4 t15 t14] [:Join t6 :long t13] [:Num t16] [:Seqable [:or :nil t0] t9] [:Seqable [:or :nil t10] t3] [:Seqable [:or :nil t11] t7] [:Seqable [:or :nil t12] t5]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
 caps
+effect 2 any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -15,9 +15,11 @@ leaf fn 8 "vs.core/num-lt"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t3]] [:fn [[[:or :nil t0] t1] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t2]] [:Join :long t3 t4] [:Join :nil t5 t6] [:Join [:tuple t7 t7] :nil t5] [:Join t4 :long t7] [:Seqable [:or :nil t2] t3]] [:fn [[[:or :nil t0] t1] [:or :nil t2]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-let-env vs.jit-wasm/w5-rng-env vs.jit-wasm/w5-rng-call-env vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
+effect 2 alloc,read-cell,write-cell,any
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

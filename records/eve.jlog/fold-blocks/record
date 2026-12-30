@@ -2,38 +2,38 @@ vs-record 1
 name eve.jlog/fold-blocks
 source vendor/eve/src/eve/jlog.cljc
 span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
-module fn fn.wasm sha256:9370eac40c50424de32eaafd50d53770e21bae329560b71b769712beae379a24 2168 kind=1 arity=66
-leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "transient"
-leaf fn 2 "identity"
-leaf fn 3 "eve.jlog/anchor-blocks"
-leaf fn 4 "clo-8c490916a1477fa6"
-leaf fn 5 "vs.core/prog-h-worker?"
-leaf fn 6 "vs.core/prog--available-processors--0"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/prog-h-fold-counted?"
-leaf fn 9 "vs.core/rt-count-raw"
-leaf fn 10 "vs.core/char-count"
-leaf fn 11 "clo-ff764f762357488e"
-leaf fn 12 "clo-5859a45666bf12a3"
-leaf fn 13 "vs.core/num-mul"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-sub"
-leaf fn 16 "vs.core/num-add"
-leaf fn 17 "vs.core/num-quot"
-leaf fn 18 "vs.core/split"
+module fn fn.wasm sha256:f37b4f1d6f3ee7b5568d7af93763d2ab731db5f8a87185af055d72a5680e3d7b 2158 kind=1 arity=66
+leaf fn 0 "eve.jlog/anchor-blocks"
+leaf fn 1 "identity"
+leaf fn 2 "clo-ac337e5ab6c76ece"
+leaf fn 3 "vs.core/prog-h-worker?"
+leaf fn 4 "vs.core/prog--available-processors--0"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/prog-h-fold-counted?"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "clo-2c2c3e382fd7a61f"
+leaf fn 10 "clo-2fa8032d10e4aac4"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-quot"
+leaf fn 16 "vs.core/split"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "transient"
 leaf fn 19 "vs.core/prog-h-fold-site"
 leaf fn 20 "conj!"
 leaf fn 21 "persistent!"
 leaf fn 22 "vs.core/prog-h-lin-asis?"
-leaf fn 23 "clo-80f070ea9fc398d1"
+leaf fn 23 "clo-4b8e1522a88a5c89"
 leaf fn 24 "reduce"
-leaf fn 25 "clo-a10d19dd87b4546d"
+leaf fn 25 "clo-35ea27c26855c01d"
 leaf fn 26 "vs.core/prog-h-lin-seal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :body] [:or :nil t6]] [:Get t2 [:key :body] [:or :nil t3]] [:Get t2 [:key :body] [:or :nil t4]] [:Get t2 [:key :kind] t5] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog-h-lin-assoc"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :body] [:or :nil t6]] [:Get t2 [:key :body] [:or :nil t3]] [:Get t2 [:key :body] [:or :nil t4]] [:Get t2 [:key :kind] t5] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:interop "persistent!"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.jlog/fold-blocks" ["anchor" "recs"] [1 :let "i--vs-lin" [2 :any "no-axiom clojure.core/persistent!"] [3 :let "c--vs-lin" [4 :var "recs"] [5 :if [6 :any "no-axiom vs.core/prog-h-lin-asis?"] [7 :any "no-axiom reduce"] [8 :any "no-axiom vs.core/prog-h-lin-seal"]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

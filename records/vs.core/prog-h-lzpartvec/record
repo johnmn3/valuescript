@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/prog-h-lzpartvec
 source src/vs/core.vs
 span sha256:98c3237ff74e852d6f03685494910643b02fc7a75d0b9475eb52c6914e8b962a 271
-module fn fn.wasm sha256:0a450cdfe4e556999b2cc50c4fddf2904ba4e1f6a31cbdc1504313aaf18c7cfd 623 kind=1
+module fn fn.wasm sha256:2c10801be2aaf5829e2d1206b3f0f4ccebae7fd38ef986691ccfc98f3b0374e2 585 kind=1
 module clo-e7c2d69ba672883c clo-e7c2d69ba672883c.wasm sha256:40e7977c1cc75edb56f07f2aa6b44b09549236e805a095e6db118d2a8526b73a 1678 kind=1 cid=clo-e7c2d69ba672883c capc=4 argc=0
-module clo-55a2cabe153ac2a2 clo-55a2cabe153ac2a2.wasm sha256:9f6583dc1bfaf573c098969818c2f19e7e6d0170a292e5fd8f5117799d222aa7 401 kind=1 cid=clo-55a2cabe153ac2a2 capc=3 argc=0
+module clo-55a2cabe153ac2a2 clo-55a2cabe153ac2a2.wasm sha256:b4500c7e1e6c8b95144275b33d08a7d7ba9cb53bd7173f779b238d299877853c 359 kind=1 cid=clo-55a2cabe153ac2a2 capc=3 argc=0
 leaf fn 0 "clo-e7c2d69ba672883c"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -20,10 +20,12 @@ leaf clo-e7c2d69ba672883c 7 "vs.core/num-lt"
 leaf clo-e7c2d69ba672883c 8 "vs.core/num-add"
 leaf clo-55a2cabe153ac2a2 0 "vs.core/prog-h-lzpvcells"
 inline vs.core/lazy-cell
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t2 :long t4] [:Arith :add t2 t0 t5] [:Arith :sub t2 :long t6] [:Join t4 t2 t2] [:Join t5 t3 t2] [:Join t6 :long :long]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/frame-create"]]]]]
-typed 0 long,any,long,any>any fn$t0
-typed 1 double,any,double,any>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t4 :long t5] [:Arith :add t6 t0 t7] [:Arith :sub t8 :long t9] [:Join t2 t10 t6] [:Join t5 t10 t8] [:Join t6 t8 t4] [:Join t7 t3 t10] [:Join t9 :long :long]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/frame-create"]]]]]
+typed 0 long,any,any,any>any fn$t0
+typed 1 double,any,any,any>any fn$t1
 caps
 cons alloc
+effect 4 alloc,write-cell,any
+own 4 s,s,s,s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

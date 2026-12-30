@@ -22,8 +22,10 @@ leaf fn 15 "vs.analyzer/tc-read"
 leaf fn 16 "vs.core/rt-drop-own"
 inline vs.analyzer/tc-rw-onto
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 :string]] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1 t2] [[:Seqable t0 :string]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
+effect 4 alloc,any
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-a641ede098c17bb7
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-a641ede098c17bb7 clo-a641ede098c17bb7.wasm sha256:46bb0055ca132134df86fe3e09545f1fbed54140477e89faef9298abcba0e4d4 670 kind=1 cid=clo-a641ede098c17bb7 capc=0 argc=1 arity=65
+leaf clo-a641ede098c17bb7 0 "{"
+leaf clo-a641ede098c17bb7 1 "str"
+leaf clo-a641ede098c17bb7 2 "lookup-value"
+leaf clo-a641ede098c17bb7 3 ", "
+leaf clo-a641ede098c17bb7 4 "clo-82fbc39fa4710f0b"
+leaf clo-a641ede098c17bb7 5 "eve.flat.chunk/-entries"
+leaf clo-a641ede098c17bb7 6 "map"
+leaf clo-a641ede098c17bb7 7 "interpose"
+leaf clo-a641ede098c17bb7 8 "apply"
+leaf clo-a641ede098c17bb7 9 "}"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

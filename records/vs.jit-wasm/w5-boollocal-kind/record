@@ -12,7 +12,9 @@ leaf fn 5 "vs.jit-wasm/w5-env-get"
 leaf fn 6 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-boolmark-kind
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t0]] [:Join :long t3 t4] [:Join t4 :long t5] [:Join t5 :long t6] [:Join t6 :long t2] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
 caps
+effect 2 read-cell,any
+own 2 b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

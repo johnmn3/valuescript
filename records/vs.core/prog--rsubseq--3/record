@@ -36,8 +36,10 @@ inline vs.core/prog-h-sc-from
 inline vs.core/prog-h-sc-head
 inline vs.core/prog-h-sc-in?
 inline vs.core/prog-h-sc-up?
-type 1 [:all [t0 t1] [] [:fn [[[:any :recursive-type] t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,any latent=1
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

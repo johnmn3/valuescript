@@ -95,9 +95,11 @@ inline vs.analyzer/shape-off?
 inline vs.analyzer/zh-on?
 inline vs.analyzer/zh-splice
 inline vs.analyzer/zh-walk-top
-type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :nil [:or :nil t0]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] :nil [:or :nil t1]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/auto-walk-analyze vs.analyzer/eo-note-source-def! vs.analyzer/eo-on? System/getenv
 cons alloc
+effect 4 alloc,read-cell,write-cell,io,any
+own 4 s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

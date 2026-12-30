@@ -17,11 +17,13 @@ leaf fn 10 "vs.core/num-equals"
 leaf fn 11 "identity"
 leaf fn 12 "eve.net.ed25519/gf1"
 leaf fn 13 "vs.core/rt-vec-lit"
-type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:any [:arity "mapv" 3]] [:any [:arity "mapv" 3]]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any [:interop "persistent!"]] [:any [:interop "persistent!"]] [:any [:arity "mapv" 3]] [:any [:arity "mapv" 3]]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.net.ell2/map-to-curve-elligator2-edwards25519" ["modpow" "u"] [1 :let "vec__0" [2 :call "eve.net.ell2/map-to-curve-elligator2-curve25519" [3 :var "modpow"] [4 :var "u"]] [5 :let "xmn" [6 :any "no-axiom clojure.core/nth"] [7 :let "xmd" [8 :any "no-axiom clojure.core/nth"] [9 :let "ymn" [10 :any "no-axiom clojure.core/nth"] [11 :let "ymd" [12 :any "no-axiom clojure.core/nth"] [13 :let "xn" [14 :call "eve.net.ed25519/fmul" [15 :var "xmn"] [16 :var "ymd"]] [17 :let "xn'1" [18 :call "eve.net.ed25519/fmul" [19 :var "xn"] [20 :const "#'eve.net.ell2/C1-ED"]] [21 :let "xd" [22 :call "eve.net.ed25519/fmul" [23 :var "xmd"] [24 :var "ymn"]] [25 :let "yn" [26 :call "eve.net.ed25519/fsub" [27 :var "xmn"] [28 :var "xmd"]] [29 :let "yd" [30 :call "eve.net.ed25519/fadd" [31 :var "xmn"] [32 :var "xmd"]] [33 :let "tv1" [34 :call "eve.net.ed25519/fmul" [35 :var "xd"] [36 :var "yd"]] [37 :let "e" [38 :call "eve.net.ell2/fe=" [39 :var "tv1"] [40 :const "#'eve.net.ed25519/gf0"]] [41 :any "vector-items"]]]]]]]]]]]]]]
 cost none :callee 2
 caps
 cons alloc
+effect 2 alloc,any latent=0
+own 2 b,s -> fresh
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -57,10 +57,12 @@ leaf fn 50 "eve.deftype.registry/registry"
 leaf fn 51 "\x02:host-type"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat.sister/own-type-instance?" ["v"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom not"] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom satisfies?"] [15 :if [16 :var "and__3"] [17 :let "and__4" [18 :any "no-axiom satisfies?"] [19 :if [20 :var "and__4"] [21 :let "and__5" [22 :any "no-axiom satisfies?"] [23 :if [24 :var "and__5"] [25 :let "tkey" [26 :call "eve.deftype-proto.data/-sabp-type-key" [27 :var "v"]] [28 :let "desc" [29 :call "eve.flat.sister/descriptor" [30 :var "tkey"]] [31 :let "and__0'1" [32 :var "desc"] [33 :if [34 :var "and__0'1"] [35 :let "and__1'1" [36 :op "identical?" ["any" "any"] [37 :const ":eve-deftype"] [38 :any "dom get"]] [39 :if [40 :var "and__1'1"] [41 :let "and__2'1" [42 :any "no-axiom not"] [43 :if [44 :var "and__2'1"] [45 :any "= of other than numbers and chars"] [46 :var "and__2'1"]]] [47 :var "and__1'1"]]] [48 :var "and__0'1"]]]]] [49 :var "and__5"]]] [50 :var "and__4"]]] [51 :var "and__3"]]] [52 :var "and__2"]]] [53 :var "and__1"]]] [54 :var "and__0"]]]]
 cost none :any 2
 caps
 cons alloc
+effect 1 alloc,read-cell,io,any r:g:eve.deftype.registry/registry r:g:eve.flat.sister/descriptors
+own 1 s -> scalar
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

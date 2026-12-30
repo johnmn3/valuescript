@@ -2,35 +2,35 @@ vs-record 1
 name java.nio.charset.Charset/availableCharsets
 source src/java/nio/charset/Charset.vs
 span sha256:18467b6ce0830c0098fa32c44845a2bb00a110b149d6a3e5086d33f78891a6d5 87
-module fn fn.wasm sha256:3ae7080daecdc2d55941742a389f07fc186663c76619ba02505e63001caec709 1876 kind=1 arity=64
-leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "transient"
-leaf fn 2 "identity"
-leaf fn 3 "java.nio.charset.Charset/-names"
-leaf fn 4 "lookup-value"
-leaf fn 5 "keys"
-leaf fn 6 "clo-904e1bd3ec527817"
-leaf fn 7 "vs.core/prog-h-worker?"
-leaf fn 8 "vs.core/prog--available-processors--0"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/prog-h-fold-counted?"
-leaf fn 11 "vs.core/rt-count-raw"
-leaf fn 12 "vs.core/char-count"
-leaf fn 13 "clo-985f60854095cfe1"
-leaf fn 14 "clo-3005fe14b4afc421"
-leaf fn 15 "vs.core/num-mul"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.core/num-add"
-leaf fn 19 "vs.core/num-quot"
-leaf fn 20 "vs.core/split"
+module fn fn.wasm sha256:12da33619c8a1503cb7943eac82bf616f0b2cebe3f37c9008bebfb61737bc7aa 1866 kind=1 arity=64
+leaf fn 0 "java.nio.charset.Charset/-names"
+leaf fn 1 "lookup-value"
+leaf fn 2 "keys"
+leaf fn 3 "identity"
+leaf fn 4 "clo-2d24590b32a97deb"
+leaf fn 5 "vs.core/prog-h-worker?"
+leaf fn 6 "vs.core/prog--available-processors--0"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/prog-h-fold-counted?"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "clo-3d38b9d0427f7e84"
+leaf fn 12 "clo-9e90fd43b7222c48"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.core/num-quot"
+leaf fn 18 "vs.core/split"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "transient"
 leaf fn 21 "vs.core/prog-h-fold-site"
 leaf fn 22 "conj!"
 leaf fn 23 "persistent!"
-type 1 [:all [t0] [] [:fn [[] t0]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:fn [[] [:any [:interop "persistent!"]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.nio.charset.Charset/availableCharsets" [] [1 :any "no-axiom clojure.core/persistent!"]]
 cost none :any 1
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

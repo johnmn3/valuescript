@@ -16,8 +16,10 @@ leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "assoc"
 leaf fn 11 "vs.core/rt-supersede"
 leaf fn 12 "reset!"
-type 1 [:fn [[] [:any [:no-instance :Seqable "[:tuple :long :nil [:any [:no-summary \"vs.core/rt-kvmap-own\"]]]"]]]]
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
 caps
 cons alloc
+effect 0 alloc,read-cell,write-cell r:g:vs.analyzer/ty-order r:g:vs.analyzer/ty-order-in w:g:vs.analyzer/ty-order-in
+own 0 - -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

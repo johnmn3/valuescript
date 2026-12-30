@@ -4,8 +4,10 @@ source src/vs/analyzer.vs
 span sha256:3e774ca02d598872a13679ddb76d07ed175e1df2cf18cffbea1618b4eb5037b9 96
 module fn fn.wasm sha256:bee4c9cc6770b0d7e32d9defe7ebce8308a4ea33e9005d08dd055388a550add2 524 kind=1
 leaf fn 0 "vs.analyzer/vs-stmt-form"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "form-nth"]]]]]
 caps
 cons alloc
+effect 3 alloc,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

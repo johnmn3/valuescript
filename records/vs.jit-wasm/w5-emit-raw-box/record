@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-box
 source src/vs/jit_wasm.vs
 span sha256:f8cf678e943c8e3ba7171e9513d2ad5f7fa213094a461e8a1607e0f501ddc7f7 170
-module fn fn.wasm sha256:dcdb0b851490e518cf56857a44535a4f0622455ce37e0197f4289708a5cc1dc6 2052 kind=1
+module fn fn.wasm sha256:67d6476c7f3f74ae87a6d1d39106b889ab8e56139e2a8e16fd4b3fddf3f85ad3 1909 kind=1
 leaf fn 0 "vs.analyzer/ty-scalar?"
 leaf fn 1 "vs.analyzer/ty-double-id"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -27,9 +27,10 @@ leaf fn 20 "vs.jit-wasm/w6-mt-host"
 leaf fn 21 "vs.jit-wasm/w5-coerce"
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-rung-type?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-typed 0 any,any,long>any fn$t0
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,throw,io,any r:g:vs.jit-wasm/w5-unboxed-def
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

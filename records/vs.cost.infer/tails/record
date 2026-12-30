@@ -12,8 +12,10 @@ leaf fn 5 "\x02:let"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-not-equals"
 leaf fn 8 "vs.core/rt-vec-lit"
-type 1 [:all [t0] [] [:fn [[t0 :nil] [:or :nil [:tuple :nil] [:tuple]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Join [:or :nil [:tuple]] t7 [:or :nil t2]] [:Join [:or :nil t2] :nil t6] [:Join t1 :nil t3] [:Join t3 :nil t4] [:Join t4 :nil t5] [:Join t6 [:tuple t5] t7] [:Seqable [:or :nil t2] t9] [:Seqable t5 t8]] [:fn [[t0 t1] [:or :nil t2]]]]
 caps
 cons alloc
+effect 2 alloc
+own 2 b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

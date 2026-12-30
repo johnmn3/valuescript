@@ -20,10 +20,12 @@ leaf fn 13 "vs.core/num-mul"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "vs.core/num-double"
 inline vs.core/prog-h-throwable
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul [:any [:no-summary "vs.core/rt-extcid-core"]] t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kstat-slot"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul :long t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kstat-slot"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
 caps
 cons alloc
+effect 2 alloc,throw,any
+own 2 s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

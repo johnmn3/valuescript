@@ -2,29 +2,29 @@ vs-record 1
 name vs.jit.runtime-abi/uni-typed-bodies
 source src/vs/jit/runtime_abi.vs
 span sha256:8e7d37765234f8657ce06b0f5ac6fd48c919f8c171ca562891c28037f4455d3c 1378
-module fn fn.wasm sha256:626d8e4e541df9fe2850ba6bef48c639dfea0062cac323203b8ce3339b825e94 1655 kind=1
+module fn fn.wasm sha256:fa93b3cdd5a8a2411f1810c92a7840fccc4cf0735602774b291bebb362a6fe6b 1618 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "nth"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.jit-wasm/w5-typed-self-set!"
-leaf fn 6 "vs.core/rt-drop-own"
-leaf fn 7 "vs.jit-wasm/w5-emit-raw-instance"
-leaf fn 8 "vs.jit-wasm/w5-typed-def-qn"
-leaf fn 9 "fn$t"
-leaf fn 10 "str"
-leaf fn 11 "vs.jit-wasm/w5-typed-note!"
-leaf fn 12 "vs.jit-wasm/-vnth"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-length"
-leaf fn 15 "vs.core/num-sub"
-leaf fn 16 "vs.jit.wasm-builder/patch-uleb5"
-leaf fn 17 "\x02:ok"
+leaf fn 6 "vs.jit-wasm/w5-emit-raw-instance"
+leaf fn 7 "vs.jit-wasm/w5-typed-def-qn"
+leaf fn 8 "fn$t"
+leaf fn 9 "str"
+leaf fn 10 "vs.jit-wasm/w5-typed-note!"
+leaf fn 11 "vs.jit-wasm/-vnth"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 16 "\x02:ok"
 inline vs.jit.runtime-abi/typed-bodies-close
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Conj [:or :nil t5] :long t6] [:Counted [:or :nil t10]] [:Counted [:or :nil t11]] [:Counted [:or :nil t12]] [:Counted [:or :nil t13]] [:Counted [:or :nil t5]] [:Counted [:or :nil t7]] [:Counted [:or :nil t8]] [:Counted [:or :nil t9]] [:Counted t4] [:Join :nil [:tuple t14 :boolean] :nil] [:Join [:or :nil t15] :nil [:or :nil t14]] [:Join [:tuple t0 t29 :long] :nil :nil] [:Join t15 :boolean t16] [:Join t17 t18 t19] [:Join t17 t19 t20] [:Join t18 t20 t21] [:Join t18 t21 [:or :nil t10]] [:Join t18 t21 [:or :nil t11]] [:Join t18 t21 [:or :nil t12]] [:Join t18 t21 [:or :nil t13]] [:Join t18 t21 [:or :nil t22]] [:Join t18 t21 [:or :nil t23]] [:Join t18 t21 [:or :nil t24]] [:Join t18 t21 [:or :nil t25]] [:Join t18 t21 [:or :nil t26]] [:Join t18 t21 [:or :nil t27]] [:Join t18 t21 [:or :nil t28]] [:Join t18 t21 [:or :nil t5]] [:Join t18 t21 [:or :nil t7]] [:Join t18 t21 [:or :nil t8]] [:Join t18 t21 [:or :nil t9]] [:Seqable [:or :nil t10] t34] [:Seqable [:or :nil t11] t35] [:Seqable [:or :nil t12] t37] [:Seqable [:or :nil t13] t38] [:Seqable [:or :nil t5] t36] [:Seqable [:or :nil t7] t31] [:Seqable [:or :nil t8] t32] [:Seqable [:or :nil t9] t33] [:Seqable t1 t30] [:Seqable t18 t17] [:Seqable t2 [:or :nil t15]] [:Seqable t29 :string] [:Seqable t3 :long] [:Seqable t30 t18] [:Seqable t4 t29]] [:fn [[[:or :nil t0] t1 t2 t3 t4] :keyword]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.jit.runtime-abi/uni-typed-bodies vs.jit-wasm/w5-emit-raw-instance vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t5 :long t6] [:Arith :add t6 :long t7] [:Counted t4] [:Seqable t2 t8] [:Seqable t3 t5] [:Seqable t4 t9]] [:fn [[t0 t1 t2 t3 t4] :keyword]]]
+caps
 cons alloc
+effect 5 alloc,any
+own 5 s,s,s,s,s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

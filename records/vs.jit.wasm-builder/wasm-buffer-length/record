@@ -2,9 +2,12 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-length
 source src/vs/jit/wasm_builder.vs
 span sha256:173d046c289bb9139e11c8ff07b5ce75fd45e099a29d7e23d664354638d268bb 57
-module fn fn.wasm sha256:32735be800b7857766ce24b80c4c15305088f4f215f0da056cc8e9f667a39a9d 393 kind=1
+module fn fn.wasm sha256:c9c3e5ab45f04030d663d41260ca51336b1a313b2ec75329defb83b63dd61fa1 418 kind=1
 inline vs.jit.wasm-builder/-wasm-buffer-slab-len
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
+effect 1 read-cell r:p0
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

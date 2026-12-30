@@ -7,8 +7,10 @@ leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-pr-join"
 leaf fn 2 "\x0a"
 leaf fn 3 "vs.core/rt-scat"
-type 1 [:fn [[] [:any [:no-summary "vs.core/rt-scat"]]]]
+type 1 [:fn [[] :string]]
 caps
 cons alloc
+effect 0 alloc,read-cell,write-cell,throw,any
+own 0 - -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

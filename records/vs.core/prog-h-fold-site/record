@@ -75,11 +75,13 @@ inline vs.core/prog--get--2
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
-type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[[:any :recursive-type] [:any :recursive-type]] [:any :recursive-type]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] [:any :call-any] [:any :recursive-type] [:fn [[] :keyword]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1] [:Join [:tuple [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] :keyword :long :long :long] :nil t2] [:Join [:tuple [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] :keyword :long [:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-struct-get"]]] t3 [:any [:no-summary "vs.core/rt-seqat"]]] [:Join [:tuple [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] :keyword :long] t2 t3]] [:fn [[[:fn [[[:any :recursive-type] [:any :recursive-type]] [:any :recursive-type]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] [:any :call-any] [:any :recursive-type] [:fn [[] :keyword]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
+effect 5 alloc,read-cell,write-cell,throw,io,any latent=0,1,4
+own 5 b,s,s,c,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

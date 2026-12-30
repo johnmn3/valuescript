@@ -3,7 +3,6 @@ name vs.jit-wasm/w7i-seq-ref
 source src/vs/jit_wasm.vs
 span sha256:d87a5fc487093054d70d9c01c6ddf5625d3965e3a4bab0e479448a31118915c8 422
 module fn fn.wasm sha256:732616a37bf106fa4cd45239bfec913e002ff4f1a61b5103bc657f281b94bcc7 6343 kind=1
-module meta meta.wasm sha256:8b5076c584ef774c1fb146fec2dc40fe575db08386abb6abb67f4a77147561dc 673 kind=0
 leaf fn 0 "keys"
 leaf fn 1 "vals"
 leaf fn 2 "items"
@@ -15,22 +14,9 @@ leaf fn 7 "catches"
 leaf fn 8 ""
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w7i-seq-ref"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w7i-seq-ref"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01tk"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :string]]]
 caps
+effect 2 -
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

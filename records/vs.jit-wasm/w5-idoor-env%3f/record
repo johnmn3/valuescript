@@ -6,7 +6,9 @@ module fn fn.wasm sha256:0654020b0288664f524108f354a1d6f38605587aff17a9c35e2d253
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-equals"
 inline vs.jit-wasm/w5-idoor-node-key
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Join :long t2 t3] [:Join t3 :long t4] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] :boolean]]]
 caps
+effect 2 read-cell,any
+own 2 b,b -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -5,8 +5,10 @@ span sha256:249847bcf5b5c4021e7a67676b900fc3ad55ad9f4cb9cf23e23c05b799c008ae 70
 module fn fn.wasm sha256:2c5bdcd9ac2f5a4f05e7ec1fd4e673ae1c97d0adcd108082d0917b35889fb526 407 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/prog-h-cs-case"
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-str-all"]]]]
+type 1 [:fn [[[:any :call-any]] :string]]
 caps
 cons alloc
+effect 1 alloc,read-cell,throw,any r:p0
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

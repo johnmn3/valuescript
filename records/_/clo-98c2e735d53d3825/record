@@ -1,0 +1,12 @@
+vs-record 1
+name clo-98c2e735d53d3825
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-98c2e735d53d3825 clo-98c2e735d53d3825.wasm sha256:9067f3ac0918c1921527e2b5efa587b1686d80e6b432a2104cf685cc315278cd 624 kind=1 cid=clo-98c2e735d53d3825 capc=0 argc=1 arity=65
+leaf clo-98c2e735d53d3825 0 "vs.core/rt-setof-own"
+leaf clo-98c2e735d53d3825 1 "clo-a8ff7966cde62773"
+leaf clo-98c2e735d53d3825 2 "eve.flat.chunk/-entries"
+leaf clo-98c2e735d53d3825 3 "map"
+leaf clo-98c2e735d53d3825 4 "into"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

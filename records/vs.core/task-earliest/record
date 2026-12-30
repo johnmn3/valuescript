@@ -15,9 +15,11 @@ leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.core/rt-seqat"
 leaf fn 10 "vs.core/num-lt"
 inline vs.core/task-timers
-type 1 [:fn [[] :long]]
+type 1 [:all [t0] [[:Join :long t0 t0]] [:fn [[] t0]]]
 typed 0 >long fn$t0
 caps
 cons alloc
+effect 0 alloc,read-cell,throw,any
+own 0 - -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -4,7 +4,9 @@ source src/vs/analyzer.vs
 span sha256:5460e4a2b80c332c96fa097de9870345dcba69c515407ff89082ee61f30e587d 80
 module fn fn.wasm sha256:512e8babf578e242ece08fd5e85a0b387d9e8d6714832e5745e7c0cf3e60c02c 379 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-bind!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer-scope/sc-bind!"]]]]]
 caps
+effect 3 any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

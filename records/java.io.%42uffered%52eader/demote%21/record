@@ -57,10 +57,12 @@ leaf fn 50 "vs.core/rt-reset-door"
 leaf fn 51 "vs.core/prog--reset!--2"
 type 1 [:all [t0 t1] [[:Get t0 [:key :st] [:atom t1]]] [:fn [[t0] :nil]]]
 pipeline abi modules 136 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.io.BufferedReader/demote!" ["this"] [1 :let "st" [2 :call "java.io.Reader/-st" [3 :var "this"]] [4 :let "tm" [5 :any "dom deref"] [6 :if [7 :any "no-axiom vs.core/rt-stream?"] [8 :let "sr" [9 :call "vs.interop/construct" [10 :const :other] [11 :any "no-axiom vs.core/prog-h-rd-text"]] [12 :let "cap" [13 :any "no-axiom vs.core/rt-stream-ref"] [14 :let "_" [15 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [16 :let "_'1" [17 :any "no-axiom vs.core/rt-stream-set!"] [18 :let "_'2" [19 :any "dom reset!"] [20 :const nil]]]]]] [21 :const nil]]]]]
 cost none :callee 2
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,any
+own 1 s -> scalar
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

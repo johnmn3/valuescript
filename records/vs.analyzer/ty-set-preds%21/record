@@ -14,5 +14,7 @@ leaf fn 7 "vs.analyzer/ty-settled"
 leaf fn 8 "vs.analyzer/ty-gz-pre"
 type 1 [:fn [[[:tuple]] :nil]]
 caps
+effect 1 write-cell w:g:vs.analyzer/ty-gz-pre w:g:vs.analyzer/ty-lo2 w:g:vs.analyzer/ty-preds w:g:vs.analyzer/ty-quiet w:g:vs.analyzer/ty-seen w:g:vs.analyzer/ty-settled w:g:vs.analyzer/ty-ss
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

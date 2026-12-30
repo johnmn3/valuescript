@@ -3,25 +3,12 @@ name vs.core/prog--completing--1
 source src/vs/core.vs
 span sha256:abe5ad7efcec6b9a61b0c64484159767391ebc7f7589f8eab489aefed6b847af 71
 module fn fn.wasm sha256:b553ecd5d8cdc985de759316babe9266b4b9f9e247d76dea2d589dcb9ce7a135 382 kind=1
-module meta meta.wasm sha256:757ea34ef46939d441b8245fbfa9f76d275636055a4c20365f13cbe2c1406392 668 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--completing--2"
-leaf meta 0 "vs.core/prog--completing--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--completing--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-afn"]]]]]
 caps
 cons alloc
+effect 1 alloc,any latent=0
+own 1 s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

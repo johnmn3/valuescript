@@ -47,10 +47,12 @@ leaf fn 40 "\x02:part"
 leaf fn 41 "\x02:body"
 leaf fn 42 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t3 t4 t5] [:Arith :add t6 t1 t7] [:Arith :mul :long t7 t4] [:Arith :mul :long t8 t6] [:Get t0 [:key :mask] :long] [:Get t0 [:key :nonce] t10] [:Get t0 [:key :r] t11] [:Get t9 [:key :data-off] t3] [:Get t9 [:key :n] t8] [:Join [:map :keyword t12] t0 t9] [:Seqable t0 [:tuple :keyword t12]]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.jlog/decode-at" ["log" "i" "seq"] [1 :let "r" [2 :any "dom get"] [3 :let "off" [4 :call "eve.jlog/slot-off" [5 :var "log"] [6 :const 0] [7 :var "i"]] [8 :let "h" [9 :call "eve.mem/-read-bytes" [10 :var "r"] [11 :var "off"] [12 :const "#'eve.jlog/REC_HEADER"]] [13 :let "s" [14 :call "eve.jlog/get-i32" [15 :var "h"] [16 :const 4]] [17 :if [18 :let "and__0" [19 :any "no-axiom =="] [20 :if [21 :var "and__0"] [22 :let "and__1" [23 :any "no-axiom =="] [24 :if [25 :var "and__1"] [26 :let "and__2" [27 :any "no-axiom =="] [28 :if [29 :var "and__2"] [30 :let "or__0" [31 :any "no-axiom nil?"] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "no-axiom =="]]] [36 :var "and__2"]]] [37 :var "and__1"]]] [38 :var "and__0"]]] [39 :let "len" [40 :call "eve.jlog/get-i32" [41 :var "h"] [42 :const 24]] [43 :if [44 :let "and__0'1" [45 :any "no-axiom vs.core/num-le"] [46 :if [47 :var "and__0'1"] [48 :any "no-axiom vs.core/num-le"] [49 :var "and__0'1"]]] [50 :let "b" [51 :call "eve.mem/-read-bytes" [52 :var "r"] [53 :var "off"] [54 :op "+" ["box" "box" "box"] [55 :const "#'eve.jlog/REC_HEADER"] [56 :var "len"] [57 :const 4]]] [58 :if [59 :any "no-axiom =="] [60 :let "body" [61 :any "no-axiom clojure.core/byte-array"] [62 :let "_" [63 :if [64 :any "no-axiom vs.core/num-pos?"] [65 :call "eve.encoding/arraycopy" [66 :var "b"] [67 :const "#'eve.jlog/REC_HEADER"] [68 :var "body"] [69 :const 0] [70 :var "len"]] [71 :const nil]] [72 :any "map-items"]]] [73 :const nil]]] [74 :const nil]]] [75 :const nil]]]]]]]
 cost none :any 2
 caps
 cons alloc
+effect 3 alloc,io,any
+own 3 s,b,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

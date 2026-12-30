@@ -2,20 +2,18 @@ vs-record 1
 name vs.wasm.backend/d-same-test
 source src/vs/wasm/backend.vs
 span sha256:0eb2da87eccff78e90d7f5186e84aa52a2c7962988a583bcec9826d9212e3211 449
-module fn fn.wasm sha256:f1871a4234418eb009d39900caefe6ee236722ed5d41ec07118ddb1508c8d1f9 721 kind=1
+module fn fn.wasm sha256:b13e7672b6c7e60ee9be3d6190dcac22fd7899e3ca52a254ffc8533eb8653032 669 kind=1
 leaf fn 0 "\x01wasm\x00="
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 4 "vs.wasm.backend/d-ah-hook"
-leaf fn 5 "vs.compiler-utils/pair-form"
-leaf fn 6 "vs.wasm.backend/rt-pos-link"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-inline vs.jit-wasm/call-arg
+leaf fn 1 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 2 "vs.wasm.backend/d-ah-hook"
+leaf fn 3 "vs.compiler-utils/pair-form"
+leaf fn 4 "vs.wasm.backend/rt-pos-link"
+leaf fn 5 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-emit-typed
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-same-test vs.wasm.backend/d-emit-typed vs.wasm.backend/d-emit-typed-node vs.wasm.backend/d-interned vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any :recursive-type]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 cons alloc
+effect 3 alloc,read-cell,throw,io,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

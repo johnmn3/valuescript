@@ -58,10 +58,10 @@ leaf fn 32 "some"
 leaf fn 33 "boolean"
 leaf fn 34 "clo-83118fa4498fb9f5"
 leaf fn 35 "clo-540e9b90c793d392"
-type 1 [:all [t0] [] [:fn [[t0 :nil] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0] [] [:fn [[t0 [:any :ambiguous]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat.chunk/cons-flat" ["h" "v"] [1 :let "ctx" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :let "off" [5 :call "eve.flat.chunk/handle-off" [6 :var "h"]] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "off"]] [11 :let "vr" [12 :call "eve.flat.chunk/to-rep" [13 :var "v"]] [14 :if [15 :any "no-axiom =="] [16 :let "or__0" [17 :if [18 :call "eve.flat.chunk/appendable?" [19 :var "ctx"] [20 :var "vr"]] [21 :call "eve.flat.chunk/append-attempt" [22 :fn []]] [23 :const nil]] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :call "eve.flat.chunk/repack" [28 :var "h"] [29 :fn []]]]] [30 :if [31 :any "no-axiom =="] [32 :let "or__0'1" [33 :if [34 :call "eve.flat.chunk/appendable?" [35 :var "ctx"] [36 :var "vr"]] [37 :call "eve.flat.chunk/append-attempt" [38 :fn []]] [39 :const nil]] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :call "eve.flat.chunk/repack" [44 :var "h"] [45 :fn []]]]] [46 :if [47 :any "no-axiom =="] [48 :let "or__0'2" [49 :if [50 :let "and__0" [51 :call "eve.flat.chunk/appendable?" [52 :var "ctx"] [53 :var "vr"]] [54 :if [55 :var "and__0"] [56 :let "and__1" [57 :any "no-axiom =="] [58 :if [59 :var "and__1"] [60 :any "no-axiom not"] [61 :var "and__1"]]] [62 :var "and__0"]]] [63 :call "eve.flat.chunk/append-attempt" [64 :fn []]] [65 :const nil]] [66 :if [67 :var "or__0'2"] [68 :var "or__0'2"] [69 :call "eve.flat.chunk/repack" [70 :var "h"] [71 :fn []]]]] [72 :call "eve.flat.chunk/repack" [73 :var "h"] [74 :fn []]]]]]]]]]]
 cost none :callee 2
 caps
 layout value collection
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

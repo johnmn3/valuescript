@@ -32,8 +32,10 @@ leaf clo-52924f9b060b7c44 4 "vs.core/rt-var-root!"
 leaf clo-52924f9b060b7c44 5 "vs.core/num-lt"
 inline vs.core/prog-h-redef-set
 inline vs.core/prog-h-var-check
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-try0"]]]]]
 caps
 cons alloc
+effect 2 alloc,any latent=1
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

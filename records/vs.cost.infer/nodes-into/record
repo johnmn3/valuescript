@@ -9,8 +9,10 @@ leaf fn 1 "conj"
 leaf fn 2 "vs.cost.infer/kids"
 leaf fn 3 "reduce"
 leaf clo-bf1586c42787ce2a 0 "vs.cost.infer/nodes-into"
-type 1 [:fn [[:none [:any :loop-widen]] :none]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t10 t11 t2] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t11] [:Join [:tuple :nil :nil :nil] t13 t15] [:Join [:tuple :nil :nil] t15 t16] [:Join [:tuple] t5 t3] [:Join [:tuple] t7 t6] [:Join [:tuple] t9 t8] [:Join t0 t2 t10] [:Join t1 t17 t11] [:Join t3 t12 t13] [:Join t6 t14 t12] [:Join t8 [:or :nil [:vec :nil]] t14] [:Seqable t11 t4] [:Seqable t16 t17]] [:fn [[t0 t1] t2]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

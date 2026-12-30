@@ -42,9 +42,11 @@ inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-push-seed!
 inline vs.analyzer/zh-seed-sym
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-loop-site vs.analyzer/shape-off? System/getenv
 cons alloc
+effect 3 alloc,read-cell,write-cell,any r:g:vs.analyzer/eo-mode r:g:vs.analyzer/eo-table r:g:vs.analyzer/shape-off-keys r:g:vs.analyzer/zh-n r:g:vs.analyzer/zh-seed-syms w:g:vs.analyzer/eo-mode w:g:vs.analyzer/shape-off-keys w:g:vs.analyzer/zh-n w:g:vs.analyzer/zh-seed-syms
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

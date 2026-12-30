@@ -5,7 +5,9 @@ span sha256:0617ab154c24c928019fcb2ec65d48f8f19ff2f1f89cac2983f7d79d8b6ddfef 62
 module fn fn.wasm sha256:0cef50fd69e71c9e1906c001cbf501f555f30e4f6e04ccefec0b26d02d7520ff 375 kind=1
 leaf fn 0 "js/Array.of"
 leaf fn 1 "vs.core/-c2-conj-vals"
-type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:any :apply-unknown]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :apply-unknown]]]]
 caps
+effect 2 any
+own 2 s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

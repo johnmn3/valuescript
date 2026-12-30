@@ -47,8 +47,10 @@ inline vs.analyzer/ty-key-lit
 inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-named-get
 inline vs.analyzer/ty-vmap
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted t3] [:Join :string t4 t5] [:Join [:tuple] [:vec t12] [:tuple]] [:Join t10 :string t11] [:Join t6 :nil t4] [:Join t7 :nil t8] [:Join t8 :nil [:or :nil t9]] [:Seqable t1 t6] [:Seqable t12 t10] [:Seqable t2 t3] [:Seqable t3 t12] [:Seqable t4 t7]] [:fn [[t0 t1 t2] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Counted t3] [:Join :nil t4 [:or :nil t4]] [:Join :string t5 t6] [:Join [:tuple] [:vec t16] [:tuple]] [:Join [:vec [:any :ambiguous]] t15 t13] [:Join t11 :string t12] [:Join t12 t13 t14] [:Join t4 [:or :string [:vec :string]] t15] [:Join t7 :nil t5] [:Join t8 :nil t9] [:Join t9 :nil [:or :nil t10]] [:Seqable t1 t7] [:Seqable t16 t11] [:Seqable t2 t3] [:Seqable t3 t16] [:Seqable t5 t8]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,any r:g:vs.analyzer/ty-rows-cache r:g:vs.analyzer/ty-sub r:g:vs.analyzer/ty-term-cache w:g:vs.analyzer/ty-rows-cache w:g:vs.analyzer/ty-term-cache
+own 3 b,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -3,7 +3,6 @@ name vs.analyzer/esc-syms-in
 source src/vs/analyzer.vs
 span sha256:237cee315819235f641e0f2249ef4ba653db9370acb22bcca6242de04f1a2ca8 401
 module fn fn.wasm sha256:0f880ae31dffd02fe506f4e8db62235ea18aaa3875d7f8163d03f015039f4cda 3237 kind=1
-module meta meta.wasm sha256:ab85a921cc4042db6f562d7d10dd3638b2b93b3e7571241901861284bab75942 674 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-push"
 leaf fn 1 "vs.analyzer/form-set?"
 leaf fn 2 "form-count"
@@ -11,23 +10,10 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "js-nth"
 leaf fn 6 "vs.analyzer/esc-syms-in"
-leaf meta 0 "vs.analyzer/esc-syms-in"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-syms-in"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01acc"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 caps
 cons alloc
+effect 2 alloc
+own 2 b,c -> reuse:1
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

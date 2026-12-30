@@ -34,9 +34,11 @@ leaf fn 8 "try-runtime"
 leaf fn 9 "vs.core/rt-reset-door"
 leaf fn 10 "vs.core/prog--reset!--2"
 type 1 [:fn [[] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.atom/deref-deliver" [] [1 :let "h" [2 :any "dom deref"] [3 :if [4 :any "no-axiom fn?"] [5 :var "h"] [6 :if [7 :op "identical?" ["any" "any"] [8 :const ":eve.atom/none"] [9 :var "h"]] [10 :const nil] [11 :let "v" [12 :any "op try"] [13 :if [14 :var "v"] [15 :let "_" [16 :any "dom reset!"] [17 :any "dom deref"]] [18 :let "_'1" [19 :any "dom reset!"] [20 :const nil]]]]]]]]
 cost none :any 2
 caps
+effect 0 read-cell,write-cell,any w:g:eve.atom/deref-deliver-hook
+own 0 - -> shared
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

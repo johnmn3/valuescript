@@ -9,7 +9,9 @@ leaf fn 2 "vs.core/rt-var-find"
 leaf fn 3 "identical?"
 leaf fn 4 "vs.core/prog--count--1"
 leaf fn 5 "vs.core/num-equals"
-type 1 [:fn [[[:any :call-any]] :boolean]]
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
+effect 1 any
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

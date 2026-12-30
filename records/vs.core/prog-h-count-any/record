@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-count-any
 source src/vs/core.vs
 span sha256:b8ea536715eff99085857a2f7390267320084e933674eb4cf73ffdce340a8d26 280
-module fn fn.wasm sha256:baf7ac838e22b38a9a0b20300642763391d56e9a5f8738c103ebda77f4e6b416 1712 kind=1
+module fn fn.wasm sha256:5656e8a056a4045534c82b8dae937e8c1507387e8ae1ecfbfd4123b560be4dfc 1737 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-text?"
 leaf fn 2 "vs.core/rt-text-count"
@@ -17,8 +17,11 @@ leaf fn 10 "vs.core/rt-seqn"
 leaf fn 11 "vs.core/prog--seq"
 leaf fn 12 "vs.core/prog--next"
 inline vs.core/prog-h-coll-count
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-text-count"]]]]
+type 1 [:fn [[[:any :call-any]] :long]]
+typed 0 any>long fn$t0
 caps
 cons alloc
+effect 1 alloc,read-cell,write-cell,throw,any r:p0
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

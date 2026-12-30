@@ -36,8 +36,10 @@ leaf fn 29 "vs.analyzer/caps-local-inits"
 leaf fn 30 "vs.analyzer/form-set?"
 inline vs.analyzer/caps-in?
 inline vs.analyzer/caps-quoted?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Conj t2 t3 t4] [:Conj t5 t3 t6] [:Join :nil t2 t7] [:Join :nil t5 t9] [:Join :nil t7 t8] [:Join [:or :nil [:tuple] [:vec [:any [:no-summary "form-nth"]]]] t4 t2] [:Join [:tuple] t11 [:or :nil t1]] [:Join [:tuple] t6 t5] [:Join t8 t10 t11] [:Join t9 [:tuple] t10] [:Seqable t1 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0] [:or :nil t1]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Join :nil t3 t8] [:Join :nil t6 t10] [:Join :nil t8 t9] [:Join [:or :nil [:tuple] [:vec [:any [:no-summary "form-nth"]]]] t5 t3] [:Join [:tuple] t12 [:or :nil t2]] [:Join [:tuple] t7 t6] [:Join t10 [:tuple] t11] [:Join t9 t11 t12] [:Seqable t2 t4]] [:fn [[t0 t1] [:or :nil t2]]]]
 caps
 cons alloc
+effect 2 alloc
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

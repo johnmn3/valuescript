@@ -6,5 +6,7 @@ module fn fn.wasm sha256:ede5c65d3535970a264941d1a7d69517c0f8dd0c812b9cf853824ad
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
 caps
+effect 0 -
+own 0 - -> scalar
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

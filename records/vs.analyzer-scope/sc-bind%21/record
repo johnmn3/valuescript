@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/sc-bind!
 source src/vs/analyzer_scope.vs
 span sha256:773c00767dd90d5e8f94c73c372c127116c7f52e433db28d5b02665e8d0a195c 243
-module fn fn.wasm sha256:16048cdb02dbfe2efb733e289bebbbaaff44d3f7b2242bacd998dbca3ae79a9f 1922 kind=1
+module fn fn.wasm sha256:8e2e164cd4bcb7922dd18ea7f9b9a1f87f2e9d0596956e29b3eb60fd31c6b85e 1956 kind=1
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -16,8 +16,11 @@ leaf fn 9 "vs.analyzer-scope/-map-put"
 leaf fn 10 "vs.core/num-add"
 inline vs.analyzer-scope/-sbind-new
 inline vs.analyzer-scope/-sf
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :long]]]
+typed 0 any,any,any,any>long fn$t0
 caps
 cons alloc
+effect 4 alloc,read-cell,write-cell,throw,any
+own 4 s,s,s,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

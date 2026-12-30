@@ -13,8 +13,10 @@ leaf fn 6 "cost bound sigma "
 leaf fn 7 "vs.core/rt-text-subs3"
 leaf fn 8 "vs.core/num-equals"
 inline vs.cost.infer/s-starts?
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Counted t2] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t1] [:Seqable t1 t2]] [:fn [[t0] :boolean]]]
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Counted t2] [:Join [:tuple t0] [:vec :string] t1] [:Seqable t1 t2]] [:fn [[t0] :boolean]]]
 caps
 cons alloc
+effect 1 alloc
+own 1 b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

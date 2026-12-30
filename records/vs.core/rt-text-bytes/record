@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/rt-text-bytes
 source src/vs/core.vs
 span sha256:f5e19defa13322716df75ad4fe56116d2aa19f2799769aca091402ca37287831 247
-module fn fn.wasm sha256:4764ba08f8af27c09cc0ed6ca557d0829204c2b0d3d4617292db14f4af3c637f 1169 kind=1
+module fn fn.wasm sha256:31d4c60a70bc9fcf09c8ec190ce1c46fa6a6dd08d5e0dae14a9807bc97691bb7 1194 kind=1
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-str?"
 leaf fn 2 "vs.core/rt-sym?"
@@ -19,8 +19,11 @@ leaf fn 12 "\x02:message"
 leaf fn 13 "throw-error"
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-throwable
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-strlen"]]]]
+type 1 [:fn [[[:any :call-any]] :long]]
+typed 0 any>long fn$t0
 caps
 cons alloc
+effect 1 alloc,read-cell,throw,any r:p0
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

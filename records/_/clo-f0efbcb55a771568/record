@@ -1,0 +1,26 @@
+vs-record 1
+name clo-f0efbcb55a771568
+source src/java/lang/Double.vs
+span sha256:21a5827ccaf280ae8f893df33e8847afd593643de3dffafd6bfe60134ff77d6f 622
+module clo-f0efbcb55a771568 clo-f0efbcb55a771568.wasm sha256:39a740a51bef478e9ba76af74adf31dd3a21b336d78a2914f9dc3e2af69a0238 3081 kind=1 cid=clo-f0efbcb55a771568 capc=0 argc=1 arity=65
+leaf clo-f0efbcb55a771568 0 "transient"
+leaf clo-f0efbcb55a771568 1 "vs.core/rt-indexed?"
+leaf clo-f0efbcb55a771568 2 "vs.core/rt-count-raw"
+leaf clo-f0efbcb55a771568 3 "vs.core/char-count"
+leaf clo-f0efbcb55a771568 4 "vs.core/rt-lng-bits"
+leaf clo-f0efbcb55a771568 5 "vs.core/rt-nth-door"
+leaf clo-f0efbcb55a771568 6 "vs.core/prog--nth--2"
+leaf clo-f0efbcb55a771568 7 "vs.core/num-int"
+leaf clo-f0efbcb55a771568 8 "vs.core/num-sub"
+leaf clo-f0efbcb55a771568 9 "vs.core/rt-conj-door"
+leaf clo-f0efbcb55a771568 10 "vs.core/prog--conj!--2"
+leaf clo-f0efbcb55a771568 11 "reduced?"
+leaf clo-f0efbcb55a771568 12 "unreduced"
+leaf clo-f0efbcb55a771568 13 "vs.core/rt-range-parts"
+leaf clo-f0efbcb55a771568 14 "vs.core/num-long"
+leaf clo-f0efbcb55a771568 15 "seq"
+leaf clo-f0efbcb55a771568 16 "first"
+leaf clo-f0efbcb55a771568 17 "next"
+leaf clo-f0efbcb55a771568 18 "persistent!"
+layout value
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

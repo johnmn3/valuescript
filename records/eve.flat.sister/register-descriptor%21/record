@@ -2,28 +2,28 @@ vs-record 1
 name eve.flat.sister/register-descriptor!
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:b361b274b02574ba7ee3fa5dd6066e4143878c5d9ee18cb6bcab1881c0364fac 939
-module fn fn.wasm sha256:85f2703f1f29b02a4d1aa2a91a1cc71f416461d92d73b2c610d5f474d23cec71 2849 kind=1 arity=65
-leaf fn 0 "vs.core/rt-setof-own"
-leaf fn 1 "transient"
-leaf fn 2 "identity"
-leaf fn 3 "\x02:fields"
-leaf fn 4 "vs.core/rt-get-door"
-leaf fn 5 "vs.core/prog--get--2"
-leaf fn 6 "clo-7e89962490af2a21"
-leaf fn 7 "vs.core/prog-h-worker?"
-leaf fn 8 "vs.core/prog--available-processors--0"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/prog-h-fold-counted?"
-leaf fn 11 "vs.core/rt-count-raw"
-leaf fn 12 "vs.core/char-count"
-leaf fn 13 "clo-797148236cc045a4"
-leaf fn 14 "clo-7c05ef488b1f7eae"
-leaf fn 15 "vs.core/num-mul"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.core/num-add"
-leaf fn 19 "vs.core/num-quot"
-leaf fn 20 "vs.core/split"
+module fn fn.wasm sha256:39467dca726cd22d33ecf3de226719898bbda1c3c071a59cca14a5b57c3db1e9 2839 kind=1 arity=65
+leaf fn 0 "\x02:fields"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "identity"
+leaf fn 4 "clo-b97aaaef5750ba24"
+leaf fn 5 "vs.core/prog-h-worker?"
+leaf fn 6 "vs.core/prog--available-processors--0"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/prog-h-fold-counted?"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "clo-45f764ea79858d0b"
+leaf fn 12 "clo-52f1ee53b8ffc2d1"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.core/num-quot"
+leaf fn 18 "vs.core/split"
+leaf fn 19 "vs.core/rt-setof-own"
+leaf fn 20 "transient"
 leaf fn 21 "vs.core/prog-h-fold-site"
 leaf fn 22 "conj!"
 leaf fn 23 "persistent!"
@@ -46,9 +46,9 @@ leaf fn 39 "\x01register-type!"
 leaf fn 40 "eve.flat.sister/chunk-var"
 leaf fn 41 "\x02:fingerprint"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Assoc t0 [:key :record?] :boolean t1] [:Counted t2] [:Get [:or :nil t3] [:key :keyword] t4] [:Get t0 [:key :fields] t2] [:Get t1 [:key :factory] [:or :nil t5]] [:Get t1 [:key :fingerprint] t6] [:Get t1 [:key :type-key] t7] [:Join [:or :nil [:seq t8]] [:or :nil [:seq t3]] [:or :nil t9]] [:Seqable t2 t8] [:Seqable t9 t3]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.flat.sister/register-descriptor!" ["desc"] [1 :let "ks" [2 :any "no-axiom clojure.core/persistent!"] [3 :let "desc'1" [4 :any "no-axiom assoc"] [5 :let "_" [6 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [7 :let "_'1" [8 :any "dom deref"] [9 :let "_'2" [10 :let "when_let__0" [11 :any "dom get"] [12 :if [13 :var "when_let__0"] [14 :let "factory" [15 :var "when_let__0"] [16 :let "when_let__0'1" [17 :call "eve.flat.sister/chunk-var" [18 :any "op quote"]] [19 :if [20 :var "when_let__0'1"] [21 :let "register!" [22 :var "when_let__0'1"] [23 :any "lcall"]] [24 :const nil]]]] [25 :const nil]]] [26 :var "desc'1"]]]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

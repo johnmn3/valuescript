@@ -53,7 +53,7 @@ inline vs.core/prog--prn--1
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-walk-record?
-type 1 [:all [t0] [] [:fn [[t0 [:any :recursive-type] [:any :call-any]] [:any [:no-summary "vs.core/rt-call1"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:any :call-any] t2] [:Join t2 :nil t3]] [:fn [[t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/rt-call1"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-direct wasi:cli/stderr vs.core/rt-write
 caps-direct wasi:cli/stdout vs.core/rt-write
@@ -62,5 +62,7 @@ caps-path wasi:cli/stderr vs.core/prog-h-walk-node vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-walk-node vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog-h-walk-node vs.core/rt-write
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,io,any latent=1
+own 3 b,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

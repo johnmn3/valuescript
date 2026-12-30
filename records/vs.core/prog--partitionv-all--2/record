@@ -4,8 +4,10 @@ source src/vs/core.vs
 span sha256:1aad28a7ab7ae67e47ad0bfeaa0822f1811d7204d305ddd40584ef99f8f0f828 66
 module fn fn.wasm sha256:8ca121f4ea3cbdcd0071c7b138736abc9d5848a84b3174a89436be6b7bbfef30 364 kind=1
 leaf fn 0 "vs.core/prog-h-partitionv-all"
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :sub :long t2 t3] [:Arith :sub :long t4 t5] [:Join t0 :double t9] [:Join t0 t9 t8] [:Join t2 :double t6] [:Join t2 t6 t7] [:Join t7 t2 t4] [:Join t8 t0 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-create"]]]]]
 caps
 cons alloc
+effect 2 alloc,read-cell,write-cell,throw,any
+own 2 s,s -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

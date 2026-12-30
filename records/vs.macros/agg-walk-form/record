@@ -20,9 +20,11 @@ inline vs.macros/-acc0
 inline vs.macros/-acc1
 inline vs.macros/-make-vector
 inline vs.macros/-vec4
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:any [:interop "undefined"]] t0 t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.macros/agg-walk-form vs.macros/-agg-walk vs.macros/-agg-try-site vs.macros/-agg-splice-of vs.macros/f5-splice-on? System/getenv
 cons alloc
+effect 6 alloc,read-cell,write-cell,io,any r:g:vs.macros/byterow-mode r:g:vs.macros/f5-splice-mode w:g:vs.macros/byterow-mode w:g:vs.macros/f5-splice-mode
+own 6 s,s,s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -57,8 +57,10 @@ leaf clo-0277279e74acc01b 6 "\x02:other"
 leaf clo-0277279e74acc01b 7 "vs.core/num-integer?"
 leaf clo-0277279e74acc01b 8 "vs.core/num-lt"
 inline vs.cost.infer/bind-name!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Seqable t1 t3] [:Seqable t3 t4] [:Seqable t4 [:tuple :keyword [:tuple [:tuple :long :string :nil [:any :recursive-type]]] [:any [:no-instance :Seqable "[:tuple :keyword t0 t1]"]]]]] [:fn [[t0 t1 t2] [:tuple :long :keyword t0 [:tuple :string] [:tuple :long :keyword :string [:tuple :string :string] [:tuple :long :keyword :string] [:any [:no-instance :Seqable "[:tuple t0 :nil]"]]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t1] [:Seqable [:or :nil t5] t6] [:Seqable [:or :nil t6] t7] [:Seqable t1 t3] [:Seqable t3 t4] [:Seqable t4 t5]] [:fn [[t0 t1 t2] [:tuple :long :keyword t0 [:tuple :string] [:tuple :long :keyword :string [:tuple :string :string] [:tuple :long :keyword :string] [:any :union-width]]]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,any
+own 3 s,s,s -> fresh
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

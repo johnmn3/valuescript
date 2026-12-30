@@ -35,11 +35,13 @@ leaf fn 28 "vector"
 leaf fn 29 "conj"
 leaf fn 30 "clo-0ce9fe865c70ec68"
 leaf fn 31 "lazy-seq*"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get t2 [:key :spec] t3] [:Get t2 [:key :tfn] t4] [:Get t2 [:key :xf] [:fn [[] t5]]] [:Join [:map :keyword t6] t0 t2] [:Join [:or :nil [:seq t7]] [:or :nil [:seq t8]] [:or :nil t9]] [:Join t1 [:or :nil [:seq t10]] [:vec t7]] [:Seqable [:or :nil t9] t8] [:Seqable t0 [:tuple :keyword t6]] [:Seqable t1 t10] [:Seqable t11 :nil] [:Seqable t3 t11]] [:fn [[t0 t1] [:any [:no-summary "lazy-seq*"]]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t2 [:key :spec] t3] [:Get t2 [:key :tfn] t4] [:Get t2 [:key :xf] [:fn [[] t5]]] [:Join [:map :keyword t9] t0 t2] [:Join [:or :nil [:seq t10]] [:or :nil [:seq t11]] [:or :nil t12]] [:Join [:tuple :keyword t6] :nil t13] [:Join t1 [:or :nil [:seq t14]] [:vec t10]] [:Join t6 :nil t7] [:Join t7 :nil t8] [:Seqable [:or :nil t12] t11] [:Seqable t0 [:tuple :keyword t9]] [:Seqable t1 t14] [:Seqable t15 t6] [:Seqable t16 t17] [:Seqable t3 t15] [:Seqable t8 t16]] [:fn [[t0 t1] [:any [:no-summary "lazy-seq*"]]]]]
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.fold/par-run" ["p__0" "in"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "xf" [9 :any "dom get"] [10 :let "spec" [11 :any "dom get"] [12 :let "tfn" [13 :any "dom get"] [14 :let "p" [15 :call "eve.thread.pool/pool-for" [16 :const ":compute"]] [17 :let "n" [18 :const "#'eve.thread.fold/*chunk*"] [19 :let "on-plan" [20 :const "#'eve.thread.fold/*on-plan*"] [21 :let "b" [22 :call "eve.thread.fold/call-bindings"] [23 :let "base" [24 :any "map-items"] [25 :any "no-axiom lazy-seq*"]]]]]]]]]]]]
 cost none :any 5
 caps
 cons alloc raw-memory
+effect 2 alloc,read-cell,write-cell,throw,any
+own 2 s,s -> fresh
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

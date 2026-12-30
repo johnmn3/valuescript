@@ -17,12 +17,14 @@ leaf fn 10 "vs.core/num-mod"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "assoc"
-type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:or :nil [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:or :nil [:vec [:any [:arity "mapv" 3]]]]]]]
 pipeline abi modules 446 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.net.ed25519/scalarmult-packed" ["s" "p"] [1 :let "when_let__0" [2 :call "eve.net.ed25519/unpack" [3 :var "p"]] [4 :if [5 :var "when_let__0"] [6 :let "p'1" [7 :var "when_let__0"] [8 :call "eve.net.ed25519/pack" [9 :call "eve.net.ed25519/scalarmult" [10 :var "p'1"] [11 :any "no-axiom vec"]]]] [12 :const nil]]]]
 cost none :callee 2
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,s -> shared
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

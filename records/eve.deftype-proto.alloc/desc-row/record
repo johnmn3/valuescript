@@ -78,10 +78,12 @@ leaf fn 71 "\x02:desc-row"
 leaf fn 72 "\x02:desc-of"
 leaf fn 73 "vs.core/num-long"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.deftype-proto.alloc/desc-row" ["sio" "slab-offset"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :call "eve.deftype-proto.alloc/domain-root" [4 :var "sio"]]] [5 :if [6 :any "= of other than numbers and chars"] [7 :call "eve.deftype-proto.alloc/ctx-desc-row" [8 :var "ctx"] [9 :var "slab-offset"]] [10 :let "if_let__0" [11 :call "eve.deftype-proto.alloc/host-op" [12 :const ":desc-row"]] [13 :if [14 :var "if_let__0"] [15 :let "f" [16 :var "if_let__0"] [17 :any "lcall"]] [18 :let "when_let__0" [19 :call "eve.deftype-proto.alloc/host-op" [20 :const ":desc-of"]] [21 :if [22 :var "when_let__0"] [23 :let "f'1" [24 :var "when_let__0"] [25 :let "when_let__0'1" [26 :any "lcall"] [27 :if [28 :var "when_let__0'1"] [29 :let "vec__0" [30 :var "when_let__0'1"] [31 :let "vec__1" [32 :any "no-axiom clojure.core/nth"] [33 :let "cr" [34 :any "no-axiom clojure.core/nth"] [35 :let "co" [36 :any "no-axiom clojure.core/nth"] [37 :let "vec__2" [38 :any "no-axiom clojure.core/nth"] [39 :let "fr" [40 :any "no-axiom clojure.core/nth"] [41 :let "fo" [42 :any "no-axiom clojure.core/nth"] [43 :let "vec__3" [44 :any "no-axiom clojure.core/nth"] [45 :let "pr" [46 :any "no-axiom clojure.core/nth"] [47 :let "po" [48 :any "no-axiom clojure.core/nth"] [49 :op "vector" ["any" "any" "any" "any" "any" "any"] [50 :var "cr"] [51 :var "co"] [52 :var "fr"] [53 :var "fo"] [54 :var "pr"] [55 :var "po"]]]]]]]]]]]] [56 :const nil]]]] [57 :const nil]]]]]]]]
 cost none :callee 3
 caps
 cons alloc raw-memory
+effect 2 alloc,read-cell,any r:g:eve.slab-io/domains
+own 2 s,s -> shared
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

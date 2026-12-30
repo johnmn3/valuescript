@@ -5,10 +5,12 @@ span sha256:80664bb1a00b2f03620462c8fd493cc6dac832376bdc63b3b16047e3c9bd9bac 32
 module fn fn.wasm sha256:a8b87a670b70452ad9635f91e2e09b2390d09f6a245f0ab7e97a900286897074 432 kind=1 arity=65
 leaf fn 0 "vec"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:vec t1]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "clojure.lang.PersistentVector/adopt" ["items"] [1 :any "no-axiom vec"]]
 cost none :any 1
 caps
 cons alloc
+effect 1 alloc
+own 1 c -> fresh
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417 cutoff=060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

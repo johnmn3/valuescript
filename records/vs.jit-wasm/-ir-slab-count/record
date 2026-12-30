@@ -2,13 +2,16 @@ vs-record 1
 name vs.jit-wasm/-ir-slab-count
 source src/vs/jit_wasm.vs
 span sha256:960d2c2104e9d99f913438ed4ba443908db5a7944a778dd8fcaf523f4a807489 113
-module fn fn.wasm sha256:8bb666a3ca5af2fe83759f3ed121189324b195247a8cfa987c83a1c7074e423b 1190 kind=1
+module fn fn.wasm sha256:f4fc49ad9ca58fac1e25f026e5fab9c54e75d6528193029f28eee1dd456eb04b 1215 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 inline vs.jit-wasm/-ir-slab-list?
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
 cons alloc
+effect 1 alloc,read-cell
+own 1 s -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

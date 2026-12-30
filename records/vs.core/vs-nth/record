@@ -6,7 +6,11 @@ module fn fn.wasm sha256:1add5a91791392d5d5337c49eaaa95b9adb77abf7f916fe827c6cfb
 module fn.1 fn.1.wasm sha256:d765d88de452aa7826c3e1ad38b227be1adb3dda5bd8beea47f146e505c98245 351 kind=1
 leaf fn 0 "vs.core/-c2-nth2"
 leaf fn.1 0 "vs.core/-c2-nth3"
-type 1 [:fn [[[:any :recursive-type] [:or :long :nil]] [:any [:interop "charAt"]]] [[[:any :recursive-type] [:or :long :nil] [:any :recursive-type]] [:any :recursive-type]]]
+type 1 [:fn [[[:any :recursive-type] [:or :long :nil]] [:any [:interop "aget"]]] [[[:any :recursive-type] [:or :long :nil] [:any :recursive-type]] [:any :recursive-type]]]
 caps
+effect 2 any
+own 2 s,s -> shared
+effect 3 any
+own 3 s,s,s -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

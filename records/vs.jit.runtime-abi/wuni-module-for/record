@@ -24,9 +24,11 @@ leaf fn 17 "UNI-TRACE framed"
 leaf fn 18 "vs.wasm.encode/write-uni-module!"
 leaf fn 19 "UNI-TRACE encoded"
 inline vs.jit.runtime-abi/uni-frame-bytes?
-type 1 [:all [t0 t1 t2] [[:Join :long t1 t2] [:Join [:tuple [:or :nil t0] [:any [:arity "vs.core/num-add" 3]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]] :nil] :nil :nil] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any :ambiguous]] :nil :nil] [:Join [:tuple t0 [:any [:no-instance :Seqable "[:tuple]"]] :long] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.wasm.encode/write-uni-module!"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit.runtime-abi/wuni-module-for vs.jit.runtime-abi/uni-frame-bytes? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
 cons alloc
+effect 2 alloc,read-cell,write-cell,io,any r:g:vs.jit.runtime-abi/uni-frame-mode w:g:vs.jit.runtime-abi/uni-frame-mode w:p0
+own 2 s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

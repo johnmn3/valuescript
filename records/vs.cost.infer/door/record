@@ -29,8 +29,10 @@ leaf clo-6019c4cc44ddbe34 0 "nth"
 leaf clo-6019c4cc44ddbe34 1 "second"
 leaf clo-6019c4cc44ddbe34 2 "vs.core/num-equals"
 inline vs.cost.infer/v-take
-type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Conj t2 t3 t4] [:Counted [:or :nil t6]] [:Counted t5] [:Join [:or :nil t9] :nil [:or :nil t13]] [:Join [:tuple :keyword t11 t2] :nil t10] [:Join [:tuple] t4 t2] [:Join t10 [:tuple :keyword t11 t5] t7] [:Join t12 [:tuple] t5] [:Join t7 :nil t8] [:Join t8 :nil t1] [:Join t9 [:or :nil [:tuple :string :long :string :string]] [:or :nil t9]] [:Seqable [:or :nil t13] t11] [:Seqable [:or :nil t14] t18] [:Seqable [:or :nil t17] t16] [:Seqable [:or :nil t6] t17] [:Seqable t0 t6] [:Seqable t14 t15] [:Seqable t16 t12] [:Seqable t5 t3] [:Seqable t6 t14]] [:fn [[t0] t1]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

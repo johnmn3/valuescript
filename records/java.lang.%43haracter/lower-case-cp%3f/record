@@ -9,9 +9,11 @@ leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Arith :rem t1 :long t2] [:Arith :sub t0 :long t1] [:Join :long t11 t12] [:Join :long t12 t13] [:Join :long t14 t3] [:Join :long t3 t4] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t9 t10] [:Join t0 t4 t5] [:Join t0 t8 t26] [:Join t1 t0 t15] [:Join t1 t10 t11] [:Join t1 t13 t20] [:Join t1 t15 t16] [:Join t1 t19 t24] [:Join t1 t24 t25] [:Join t1 t25 t9] [:Join t1 t26 t27] [:Join t1 t6 t7] [:Join t15 t16 t17] [:Join t15 t17 t18] [:Join t15 t18 t19] [:Join t15 t20 t21] [:Join t15 t21 t22] [:Join t15 t22 t23] [:Join t15 t23 t14]] [:fn [[t0] :boolean]]]
 pipeline abi modules 81 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.lang.Character/lower-case-cp?" ["p"] [1 :let "or__0" [2 :any "no-axiom vs.core/num-not-equals"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "= of other than numbers and chars"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "= of other than numbers and chars"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "= of other than numbers and chars"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :any "= of other than numbers and chars"]]]]]]]]]]
 cost none :any 2
 caps
+effect 1 -
+own 1 s -> scalar
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

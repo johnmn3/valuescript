@@ -11,8 +11,10 @@ leaf fn 4 "vs.analyzer/ty-subst"
 leaf fn 5 "conj"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.core/num-add"
-type 1 [:all [t0 t1] [[:Get t0 :none [:or :nil t1]]] [:fn [[:none t0 :long [:tuple]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30] [[:Conj t12 [:tuple t2 t13 t10] t14] [:Conj t2 t10 t15] [:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Conj t9 [:tuple t0 t10] t11] [:Counted t0] [:Counted t2] [:Counted t4] [:Get t1 t0 [:or :nil t16]] [:Join :nil t10 t13] [:Join :nil t17 [:or :nil t17]] [:Join :nil t2 t18] [:Join [:tuple :string t0 t18 t10] t27 t28] [:Join [:tuple :string t9] t20 t26] [:Join [:tuple :string] t14 t12] [:Join [:tuple :string] t5 t3] [:Join [:tuple] t11 t9] [:Join [:tuple] t15 t2] [:Join [:tuple] t8 t6] [:Join [:vec t29] [:vec t4] [:tuple]] [:Join t0 t16 t25] [:Join t0 t30 t19] [:Join t12 t19 t20] [:Join t17 [:or :string [:vec :string]] t23] [:Join t2 t28 t30] [:Join t21 t22 t10] [:Join t24 t2 t27] [:Join t25 t0 t21] [:Join t26 t0 t22] [:Join t3 t23 t24] [:Seqable t0 t0] [:Seqable t2 t4] [:Seqable t4 t7] [:Seqable t6 t29]] [:fn [[t0 t1 :long [:tuple]] t2]]]
 caps
 cons alloc
+effect 4 alloc,any
+own 4 s,s,b,c -> reuse:3
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

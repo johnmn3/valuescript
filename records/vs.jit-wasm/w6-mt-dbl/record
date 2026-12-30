@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/w6-mt-dbl
 source src/vs/jit_wasm.vs
 span sha256:0f2451daebd4f6c48ab3ce9c72be40ac0a5513a2e1e577153321d30de105ca24 46
-module fn fn.wasm sha256:1765380aa43c9d60731c4d349a5ecebe4c4d83da349883b1e8f47347cb2895f5 375 kind=1
+module fn fn.wasm sha256:a5e19413b329572577abb41db50f8c723eb809f1afb88dac5b5d0e0342941d28 353 kind=1
 leaf fn 0 "vs.analyzer/ty-double-id"
-type 1 [:fn [[] :long]]
-typed 0 >long fn$t0
+type 1 [:fn [[] [:any [:no-summary "vs.analyzer/ty-double-id"]]]]
 caps
+effect 0 any
+own 0 - -> shared
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

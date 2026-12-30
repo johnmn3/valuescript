@@ -5,8 +5,10 @@ span sha256:bd3c23cb4a9b7e762e763dbdaeed91ba7a12b45f7972f03f5e25715163ff7e0c 89
 module fn fn.wasm sha256:7dec209ba696f94dbbca7c3b4262516e077261961b02a7317ac1ea07fae1f9d1 564 kind=1
 leaf fn 0 "vs.analyzer/f6-find-hinted-reduce"
 leaf fn 1 "vs.analyzer/f6-subst-hinted-all"
-type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "form-nth"]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

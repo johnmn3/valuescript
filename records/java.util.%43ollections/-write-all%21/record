@@ -44,9 +44,9 @@ leaf fn 37 "vs.interop/invoke"
 leaf fn 38 "next"
 type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Seqable t1 t3]] [:fn [[[:or :nil t0] t1] :nil]]]
 pipeline abi modules 111 stream
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "java.util.Collections/-write-all!" ["l" "xs"] [1 :let "_" [2 :call "java.util.Collections/-writable!" [3 :var "l"]] [4 :let "_'1" [5 :let "_'2" [6 :loop [["doseq__0" [7 :let "doseq-c__0" [8 :any "no-axiom map-indexed"] [9 :if [10 :any "no-axiom vs.core/rt-kvec?"] [11 :if [12 :op "<" ["raw" "raw"] [13 :const 0] [14 :any "count-receiver"]] [15 :var "doseq-c__0"] [16 :const nil]] [17 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [18 :if [19 :any "no-axiom vs.core/rt-kvec?"] [20 :const 0] [21 :const -1]]] ["doseq-n__0" [22 :if [23 :op "<" ["raw" "raw"] [24 :var "doseq-i__0"] [25 :const 0]] [26 :const 0] [27 :any "count-receiver"]]]] [28 :if [29 :var "doseq__0"] [30 :let "kx" [31 :if [32 :op "<" ["raw" "raw"] [33 :var "doseq-i__0"] [34 :const 0]] [35 :any "no-axiom clojure.core/first"] [36 :any "dom nth"]] [37 :let "_'3" [38 :call "vs.interop/invoke" [39 :var "l"] [40 :const :other] [41 :any "no-axiom first"] [42 :any "no-axiom second"]] [43 :recur [44 :if [45 :op "<" ["raw" "raw"] [46 :var "doseq-i__0"] [47 :const 0]] [48 :any "no-axiom clojure.core/next"] [49 :if [50 :op "<" ["raw" "raw"] [51 :op "+" ["raw" "raw"] [52 :var "doseq-i__0"] [53 :const 1]] [54 :var "doseq-n__0"]] [55 :var "doseq__0"] [56 :const nil]]] [57 :if [58 :op "<" ["raw" "raw"] [59 :var "doseq-i__0"] [60 :const 0]] [61 :const -1] [62 :op "+" ["raw" "raw"] [63 :var "doseq-i__0"] [64 :const 1]]] [65 :var "doseq-n__0"]]]] [66 :const nil]]] [67 :const nil]] [68 :const nil]]]]
 cost none :callee 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

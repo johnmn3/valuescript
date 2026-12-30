@@ -17,8 +17,10 @@ leaf fn 10 "clojure.lang.IAtom"
 leaf fn 11 "swap"
 leaf fn 12 "vs.core/prog-h-iatom-call"
 inline vs.core/prog-h-iatom
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long [:or :boolean :nil] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-call2"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] :nil :long [:or :boolean :nil] :nil] [:any [:no-summary "vs.core/rt-call2"]]]]
 caps
 cons alloc
+effect 7 alloc,write-cell,throw,any
+own 7 s,s,s,s,s,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

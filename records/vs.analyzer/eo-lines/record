@@ -11,5 +11,7 @@ leaf fn 4 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t1] [:Get t0 [:key :arity] t8] [:Get t0 [:key :effect] t2] [:Get t0 [:key :own] t6] [:Get t0 [:key :rest] t9] [:Get t2 [:key :cells] t3] [:Get t2 [:key :labels] t4] [:Get t2 [:key :latent] t5] [:Get t6 [:key :params] t1] [:Get t6 [:key :result] t7] [:Seqable t1 t10] [:Seqable t7 :string]] [:fn [[t0] [:vec :string]]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> fresh
 layout none
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

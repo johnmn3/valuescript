@@ -22,8 +22,10 @@ leaf fn 15 "vs.core/rt-supersede"
 leaf fn 16 "vs.analyzer/ty-gr?"
 leaf fn 17 "vs.core/num-le"
 inline vs.analyzer/ty-distinct-vars?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Conj t10 t4 t11] [:Conj t12 t13 t14] [:Conj t15 t16 t17] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t13] [:Counted t18] [:Counted t4] [:Counted t6] [:Join :nil t19 t20] [:Join [:tuple :string] t14 t12] [:Join [:tuple] t11 t10] [:Join [:tuple] t17 t15] [:Join [:tuple] t5 t3] [:Join [:tuple] t7 t6] [:Join [:tuple] t9 t8] [:Join [:vec t23] [:vec t13] [:tuple]] [:Join t20 :nil t21] [:Join t21 :nil t2] [:Join t22 :nil t19] [:Join t4 :nil t22] [:Seqable t0 t18] [:Seqable t13 t16] [:Seqable t15 t23] [:Seqable t18 t24] [:Seqable t24 t4] [:Seqable t4 t4] [:Seqable t6 t13]] [:fn [[t0 t1] t2]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted t2] [:Seqable t0 t2] [:Seqable t2 t3] [:Seqable t3 [:any :ambiguous]]] [:fn [[t0 t1] [:any :ambiguous]]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 s,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

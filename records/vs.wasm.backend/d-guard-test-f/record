@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-guard-test-f
 source src/vs/wasm/backend.vs
 span sha256:e5eb60c7dd9ad3d78fac20d1bf7b18190d19dcbeebaa49b307204678fe6cda7a 1023
-module fn fn.wasm sha256:4a2f9bcb2bf282d4d2b7eea954db21ae305408e14bcde44b91e65dfadc935b4c 4882 kind=1
+module fn fn.wasm sha256:44873fda6f1334f8116960153013b0db76f82d714a90bb243aa5125dd00a05ce 2548 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/w5-guard-has?"
 leaf fn 2 "vs.wasm.backend/d-guard-test-one"
@@ -25,9 +25,10 @@ leaf fn 18 "vs.wasm.backend/d-dbl-test"
 leaf fn 19 "\x01wasm\x00bit-and"
 inline vs.wasm.backend/d-guard-test-arr
 inline vs.wasm.backend/d-guard-test-dbl
-type 1 [:all [t0] [] [:fn [[:long :long :long :long :long] [:or :nil t0]]]]
-typed 0 long,long,long,long,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4] [:or :nil t5]]]]
 caps
 cons alloc
+effect 5 alloc,any
+own 5 s,s,s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

@@ -41,8 +41,10 @@ inline vs.cost.infer/conj-at
 inline vs.cost.infer/recurs
 inline vs.cost.infer/v-from
 inline vs.cost.infer/v-map2
-type 1 [:fn [[[:any :loop-widen]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Conj t1 t2 t3] [:Conj t4 t5 t6] [:Conj t7 t5 t8] [:Conj t9 t5 t10] [:Counted t2] [:Join [:tuple :nil :nil :nil] t12 t14] [:Join [:tuple :nil :nil] t14 t15] [:Join [:tuple] t10 t9] [:Join [:tuple] t3 t1] [:Join [:tuple] t6 t4] [:Join [:tuple] t8 t7] [:Join t0 t16 t2] [:Join t4 t11 t12] [:Join t7 t13 t11] [:Join t9 [:or :nil [:vec :nil]] t13] [:Seqable t15 t16] [:Seqable t17 t18] [:Seqable t2 t5] [:Seqable t3 t17]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
+effect 1 alloc,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

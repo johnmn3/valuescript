@@ -19,8 +19,10 @@ leaf clo-fbd81952b9f8979f 3 "vs.core/rt-lng-bits"
 leaf clo-fbd81952b9f8979f 4 "vs.core/rt-text-subs2"
 leaf clo-fbd81952b9f8979f 5 "vs.core/num-equals"
 leaf clo-fbd81952b9f8979f 6 "vs.core/rt-text-subs3"
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Seqable t2 t1]] [:fn [[:string t0] [:tuple]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Counted t1] [:Join :string t1 t2] [:Join [:tuple t0] [:vec :string] t3] [:Seqable t3 t1]] [:fn [[:string t0] [:tuple]]]]
 caps
 cons alloc
+effect 2 alloc,any
+own 2 b,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

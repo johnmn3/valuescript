@@ -49,11 +49,13 @@ leaf fn 42 "\x02:frame"
 leaf fn 43 "vs.core/rt-vec-lit"
 leaf fn 44 "eve.thread.pool/new-entry"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Get t0 [:key :cell] t11] [:Get t0 [:key :name] t12] [:Get t0 [:key :opts] t8] [:Get t1 [:key :entry] [:atom t2]] [:Get t1 [:key :id] t13] [:Get t1 [:key :mode] t14] [:Get t1 [:key :work] t4] [:Get t2 [:key :cancel-requested] t3] [:Get t2 [:key :pool] t7] [:Get t2 [:key :state] t10] [:Get t4 [:key :fn] [:fn [[] t5]]] [:Get t4 [:key :frame] t6] [:Get t8 [:key :retry] t9]] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost v1 resources=blocks axioms=sha256:134c60340cf4de585806c9c798b1d852734614b95f317acd619ba9ae4a3a6039
 cost cir [0 :defn "eve.thread.pool/fire-local!" ["p" "item"] [1 :let "e" [2 :any "dom get"] [3 :if [4 :op "identical?" ["any" "any"] [5 :const ":once"] [6 :any "dom get"]] [7 :let "_" [8 :if [9 :op "identical?" ["any" "any"] [10 :const ":queued"] [11 :any "dom get"]] [12 :call "eve.thread.cell/enqueue!" [13 :var "e"]] [14 :const nil]] [15 :const :false]] [16 :if [17 :any "no-axiom not"] [18 :let "timer" [19 :call "eve.thread-host/self"] [20 :let "call" [21 :any "dom get"] [22 :let "id" [23 :any "dom get"] [24 :let "run" [25 :fn []] [26 :let "_'1" [27 :call "eve.thread.cell/-submit!" [28 :any "dom get"] [29 :call "eve.thread.pool/new-entry" [30 :var "p"] [31 :any "map-items"] [32 :op "map" []]]] [33 :const :true]]]]]] [34 :const nil]]]]]
 cost none :any 2
 caps wasi:clocks/wall-clock
 caps-path wasi:clocks/wall-clock eve.thread.pool/fire-local! eve.thread.pool/new-entry eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
 cons alloc raw-memory
+effect 2 alloc,read-cell,write-cell,throw,any r:g:eve.thread-host/registry r:g:eve.thread-host/selves r:g:eve.thread.cell/pools r:p1.entry
+own 2 s,s -> scalar
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417,060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

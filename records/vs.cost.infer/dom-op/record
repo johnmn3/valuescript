@@ -45,5 +45,7 @@ inline vs.cost.infer/s-starts?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t1] [:Counted t3] [:Counted t4] [:Seqable t3 t5] [:Seqable t4 t6] [:Seqable t5 t4] [:Seqable t6 t7]] [:fn [[t0 t1 t2 t3] [:or :nil :string]]]]
 caps
 cons alloc
+effect 4 alloc,read-cell,any r:g:vs.cost.infer/record-types
+own 4 b,b,b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

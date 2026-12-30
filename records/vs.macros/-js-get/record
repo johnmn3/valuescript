@@ -6,8 +6,10 @@ module fn fn.wasm sha256:dc0a40591d7f0053baee202b8fbdbeaac33fd4d4be5657ad909b114
 leaf fn 0 "vs.core/num-double"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/rt-lng-bits"
-type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long] [:any :ambiguous]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long] [:any [:interop "aget"]]]]]
 typed 0 any,long>any fn$t0
 caps
+effect 2 -
+own 2 b,b -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

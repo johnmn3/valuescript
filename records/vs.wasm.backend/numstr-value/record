@@ -2,40 +2,39 @@ vs-record 1
 name vs.wasm.backend/numstr-value
 source src/vs/wasm/backend.vs
 span sha256:fe69fe1a0b8d087e194dedca240fa978bdef345982605e4ebe5a6e4a10c30ed0 1137
-module fn fn.wasm sha256:4690a76dbf8c4883526626a22b6e99056eb6a587971c93dfe4fcaf8c10552d1d 4381 kind=1
+module fn fn.wasm sha256:82aa59f3dd53d43210665ff791b7f930860805adbb3bb166be50705e10e873b1 4390 kind=1
 module clo-550237224fa511ac clo-550237224fa511ac.wasm sha256:3bd944ac4af545f7199ade7785b9580be6a00991f44764916e6c581cf976ccea 1146 kind=1 cid=clo-550237224fa511ac capc=1 argc=1
-leaf fn 0 "value"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.ir/vs-lookup-string"
-leaf fn 3 "identity"
-leaf fn 4 "clo-550237224fa511ac"
-leaf fn 5 "vs.core/num-gt"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-le"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.core/num-equals"
-leaf fn 14 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 15 "UNI-GAP"
-leaf fn 16 "w5-emit-literal#numstr: not an integer text (the current frame gaps)"
-leaf fn 17 "println"
-leaf fn 18 "vs.jit-wasm/emit-gap"
-leaf fn 19 "\x02:dsl-gap"
-leaf fn 20 "vs.core/rt-kvmap-own"
-leaf fn 21 "throw-error"
-leaf fn 22 "vs.core/num-ge"
-leaf fn 23 "vs.core/num-double"
-leaf fn 24 "w5-emit-literal#numstr: a non-digit (the current frame gaps)"
+leaf fn 0 "vs.ir/vs-lookup-string"
+leaf fn 1 "identity"
+leaf fn 2 "clo-550237224fa511ac"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 13 "UNI-GAP"
+leaf fn 14 "w5-emit-literal#numstr: not an integer text (the current frame gaps)"
+leaf fn 15 "println"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "\x02:dsl-gap"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/num-ge"
+leaf fn 21 "vs.core/num-double"
+leaf fn 22 "w5-emit-literal#numstr: a non-digit (the current frame gaps)"
 leaf clo-550237224fa511ac 0 "vs.core/num-bnot"
 leaf clo-550237224fa511ac 1 "vs.core/rt-lng-bits"
-inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/numstr-value vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+type 1 [:all [t0] [] [:fn [[t0] :double]]]
+typed 0 any>double fn$t0
+caps
 cons alloc
+effect 1 alloc,read-cell,throw,io,any
+own 1 s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

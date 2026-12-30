@@ -98,8 +98,10 @@ inline vs.wasm.encode/tt-skip
 inline vs.wasm.encode/typed-type
 inline vs.wasm.encode/typed?
 inline vs.wasm.encode/widen
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] [:or :nil t1]] [:or :nil t1]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Join :keyword t1 t3] [:Join :nil [:or :nil t2] t6] [:Join :nil t4 t5] [:Join :nil t6 t7] [:Join [:or :nil t1] [:or :nil t2] t8] [:Join [:or :nil t2] t10 t4] [:Join [:or :nil t2] t11 t9] [:Join [:or :nil t2] t9 t10] [:Join t2 :nil t12] [:Join t2 [:or :nil t1] [:or :nil t1]] [:Join t2 t12 t11] [:Join t8 [:or :nil t2] [:or :nil t1]]] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] [:or :nil t1]] [:or :nil t2]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,throw,io,any r:g:vs.wasm.backend/gap-mode
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

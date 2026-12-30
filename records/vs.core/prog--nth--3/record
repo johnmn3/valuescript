@@ -55,8 +55,10 @@ leaf fn 48 "vs.core/rt-seqn"
 leaf fn 49 "vs.core/rt-seqat"
 inline vs.core/coll-nth-index-error
 inline vs.core/prog-h-lznth
-type 1 [:fn [[[:any :recursive-type] :long [:any [:no-summary "vs.core/rt-nil"]]] :nil]]
+type 1 [:fn [[[:any :recursive-type] :long :nil] [:any [:no-summary "vs.core/vector-nth2"]]]]
 caps
 cons alloc
+effect 3 alloc,read-cell,write-cell,throw,io,any
+own 3 s,s,s -> shared
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b

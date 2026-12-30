@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-run
 source src/vs/core.vs
 span sha256:84cc7de87e9f363137240f6d48f4ad3099671e5b93ad0eab33bf93b36de3df17 220
-module fn fn.wasm sha256:33275cb548d27b0ea0ce653c9ac8ff4a24279db2de2dbcfcb0c2765434e76aff 1906 kind=1
+module fn fn.wasm sha256:7bca04fe8ec239d68ef06ac48117f4d64c770035137910705e2d4eed94cfcad6 2318 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -14,10 +14,12 @@ leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/num-sub"
 leaf fn 9 "vs.core/num-double"
 inline vs.core/prog-h-cs-char-at
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Arith :sub t3 t1 t2] [:Join t1 t4 t3]] [:fn [[t0 t1 :long] t2]]]
-typed 0 any,long,long>long fn$t0
-typed 1 any,double,long>double fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t4 :long t5] [:Arith :sub t4 t1 t3] [:Arith :sub t6 :long t7] [:Join t1 t5 t4] [:Join t10 :long t11] [:Join t11 :long t6] [:Join t2 :long t9] [:Join t5 :long t8] [:Join t9 :long t10]] [:fn [[t0 t1 t2] t3]]]
+typed 0 any,long,any>long fn$t0
+typed 1 any,double,any>double fn$t1
 caps
 cons alloc
+effect 3 alloc,any
+own 3 b,b,b -> scalar
 layout value
-minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
