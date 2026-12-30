@@ -1,8 +1,6 @@
 (ns run-edits.driver
   "`vs run` after an edit answers what the file says now (src/vs/main/plan.vs callers).
-   It starts vs itself, so its host must run programs. From the root of the tree:
-     bin/vs compile test/hosts/run-edits/driver.vs -o build/t.wasm
-     src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $PWD/build/t.wasm
+   Run: bin/vs run test/hosts/run-edits/driver.vs
 
    `vs run` keeps a file's compiled definitions and compiles only what an edit changed. A loop or a reduce can hold a copy of
    its step function's body, and the caller's record says nothing of it. MEASURED before (2026-12-30): `step` edited from 0.5
@@ -15,7 +13,7 @@
 (def pwd (System/getenv "PWD"))
 (def vs "the command under test: VS_UNDER_TEST, words separated by blanks, or this tree's own"
   (if-let [v (System/getenv "VS_UNDER_TEST")] (str/split v #" ") [(str pwd "/bin/vs")]))
-(def dir "a full path: under `--dir /::/` a relative one is taken from the root of the disk" (str pwd "/build/run-edits-" (System/currentTimeMillis)))
+(def dir "relative on purpose: `vs run` gives a program the working directory as its root" (str "build/run-edits-" (System/currentTimeMillis)))
 (def kept (str (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache")) "/vs/run-records"))
 (def bad (atom 0))
 (defn check! [what want got]
@@ -27,7 +25,7 @@
   (when-not (fs/write-file (str dir "/" f) t) (throw (ex-info (str "not written: " f) {})))
   (last (str/split-lines (str/trim (:out (sh (into vs ["run" (str dir "/" f)])))))))
 (defn records "the folder of file f's kept definitions" [f]
-  (str/trim (:out (sh ["find" kept "-path" (str "*" (str/replace (str dir "/" f) "/" "%") "/records") "-prune"]))))
+  (str/trim (:out (sh ["find" kept "-path" (str "*" (str/replace (str pwd "/" dir "/" f) "/" "%") "/records") "-prune"]))))
 
 (def loops "(defn run [k] (loop [i 0 s {:x 0.0 :n 0}] (if (< i k) (recur (inc i) (step s)) s)))\n")
 (def shapes
@@ -55,12 +53,11 @@
   (check! "a new file" "5.0 6" (run! f (text "cut" body "0.5")))
   (sh ["cp" "-rp" (at "run") (str dir "/run-before")])
   (check! "edited" "20.0 6" (run! f (text "cut" body "2.0")))
-  (fs/rm-rf (at "run"))
+  (sh ["rm" "-rf" (at "run")])   ;; the records lie outside the program's root: a process reaches them
   (sh ["cp" "-rp" (str dir "/run-before") (at "run")])
-  (fs/write-file (str (fs/dirname (records f)) "/writing") "step\nrun")
-  (fs/unlink (str (fs/dirname (records f)) "/plan"))   ;; a write takes the plan away before it begins (plan/aside!)
+  (sh ["sh" "-c" "printf 'step\\nrun' > \"$1/writing\"; rm -f \"$1/plan\"" "sh" (fs/dirname (records f))])   ;; a write takes the plan away before it begins (plan/aside!)
   (check! "after a run that was ended while it wrote" "20.0 6" (run! f (text "cut" body "2.0")))
-  (check! "and the mark is gone" false (fs/file? (str (fs/dirname (records f)) "/writing"))))
+  (check! "and the mark is gone" "" (:out (sh ["find" (fs/dirname (records f)) "-maxdepth" "1" "-name" "writing"]))))
 
 ;; what an edit does not reach keeps its record
 (let [f "loop.vs" body (second (first shapes))
