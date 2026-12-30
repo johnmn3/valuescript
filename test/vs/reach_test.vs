@@ -116,6 +116,18 @@
 (defn turned [edited texts]
   (plan/turned two-files edited {"a.clj" a-was "b.clj" b-was} (merge {"a.clj" a-was "b.clj" b-was} texts)))
 
+;; a type's constructor has no definition of its own: `->Box` stands in the record `Box--vs-shape`. An edit of the type left the
+;; files compiled through a function that makes one as they were, and they answered the old method's value
+(deftest an-edited-type-reaches-those-that-make-one
+  (let [one (str "\n" (d "vrh" "a/Box") "N\tvrs\tdig\tsha\ta/Box\ta/Box--vs-shape\nR a/Box--vs-new\ta/->Box\n"
+                 (d "f" "a/pick" ["a/->Box"] []) (d "f" "a/other"))
+        mac (str "\n" (d "frm" "b/keys-of" ["a/pick"] []))
+        use (str "\n" (d "f" "c/ks" ["b/keys-of"] []) (d "f" "c/free" ["a/other"] []))
+        parts [["a.clj" one] ["b.clj" mac] ["c.clj" use]]]
+    (is (= {"a/pick" "a.clj" "b/keys-of" "b.clj" "c/ks" "c.clj"} (plan/dependents parts ["a/Box" "a/Box--vs-shape"] true)))
+    (is (= {"a/pick" "a.clj"} (plan/dependents parts ["a/Box--vs-shape"] false)))
+    (is (= {} (plan/dependents parts ["a/Box"] true)))))
+
 (deftest a-form-put-in-above-turns-its-callers
   (testing "b/h took a/f in whole (its code does not name it): with a function above a/f its number is past b/h's"
     (is (= {"b/h" "b.clj"} (turned #{"a.clj"} {"a.clj" (str "(defn z [] 0)\n" f-text)}))))

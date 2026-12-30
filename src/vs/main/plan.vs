@@ -171,16 +171,30 @@
               e (records/find-bytes t "\n" (inc n))]
           (recur (records/find-bytes t line (inc p)) n (conj out (nth (str/split (.slice t (inc n) e) #"\t" 6) 5))))))))
 
+(defn- names-besides
+  "{a definition's name [the other names its modules stand under …]} of a deps-part: a type's constructor `->Box` stands in the
+   record `Box--vs-shape` (records/unit-deps' R lines)"
+  [t]
+  (loop [p (records/find-bytes t "\nR " 0) n (records/find-bytes t "\nN\t" 0) out {}]
+    (if (< p 0)
+      out
+      (let [n (loop [n n] (let [m (records/find-bytes t "\nN\t" (inc n))] (if (or (< m 0) (> m p)) n (recur m))))
+            nm (nth (str/split (.slice t (inc n) (records/find-bytes t "\n" (inc n))) #"\t" 6) 5)
+            e (records/find-bytes t "\n" (inc p)) e (if (< e 0) (.-length t) e)]
+        (recur (records/find-bytes t "\nR " (inc p)) n (update out nm (fnil into []) (str/split (.slice t (+ p 3) e) "\t" -1)))))))
+
 (defn dependents
   "the definitions built against one of names, and those built against these, over parts ([[logical deps-part] …])
-   -> {name logical}; deep? false: the first step alone"
+   -> {name logical}; deep? false: the first step alone. One that names a type's constructor was built against the type.
+   MEASURED before (2026-12-30): a type's method was edited, a macro of a second file called the function that makes one, and
+   the third file, compiled through that macro, stood: `[2 :first]`, a first launch of the same text `[3 :first]`"
   [parts names deep?]
-  (loop [work (vec names) seen (set names) out {}]
+  (loop [work (vec names) seen (set names) out {} besides (apply merge-with into {} (map (fn [[_ t]] (names-besides t)) parts))]
     (if (empty? work)
       out
       (let [n (peek work)
-            hits (vec (mapcat (fn [[l t]] (map (fn [x] [x l]) (remove seen (built-on t n)))) parts))]
-        (recur (if deep? (into (pop work) (map first hits)) (pop work)) (into seen (map first hits)) (into out hits))))))
+            hits (vec (mapcat (fn [[l t]] (map (fn [x] [x l]) (remove seen (distinct (mapcat (fn [m] (built-on t m)) (cons n (get besides n))))))) parts))]
+        (recur (if deep? (into (pop work) (map first hits)) (pop work)) (into seen (map first hits)) (into out hits) besides)))))
 
 ;; ── THE REACH: what a session that loads a file is given of the files before it ────────────────────────────
 ;; A compile reads of a definition before it what an install says of one (boot.vs ses_install): that it is a macro, how many
