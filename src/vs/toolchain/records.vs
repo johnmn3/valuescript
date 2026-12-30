@@ -958,6 +958,16 @@
       (println (cat* "RECORDS-STAMPS: " (str n) " stamps over " (str (count names)) " definitions")))
     0))
 
+(defn stamp-read
+  "stamps, nothing printed -> the records it read, each once: [[relpath dir record] …] (all-defs' order, read-record's maps), for
+   program-run. A stamp is no part of a record, so they are the records as they stand"
+  [vsdir root]
+  (reset! vs-dir vsdir)
+  (let [defs (mapv (fn [[rel d raw]] [rel d (read-record raw)]) (all-defs root))
+        m (into {} (map (fn [[rel _ r]] [rel (:raw r)]) defs))]
+    (stamp-all* root m m (mapv (fn [[_ _ r]] (:name r)) defs))
+    defs))
+
 ;; ── family: the records a layout family's change re-emits ───────────────────────────────────────────────────────
 
 (defn family
@@ -2959,10 +2969,11 @@
 
 (defn program-run
   "the units (file-unit) of a program's files ([[source text] …], in load order) from the records tree at root
-   -> {:units {source unit} :missing [[source form-index] …] :closures {a closure's name [relpath record]}, all there are, as read}"
-  [root files empty]
-  (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
-                       {} (all-defs root))
+   -> {:units {source unit} :missing [[source form-index] …] :closures {a closure's name [relpath record]}, all there are, as read}.
+   defs: the tree's records where they are read already (stamp-read), or nil"
+  [root files empty defs]
+  (let [by-src (reduce (fn [by [rel _ r]] (update by (:source r) (fn [v] (conj (or v []) [rel r]))))
+                       {} (or defs (map (fn [[rel d raw]] [rel d (read-record raw)]) (all-defs root))))
         clo-rec (into {} (for [[_ v] by-src [rel r] v :when (clo? (:name r))] [(:name r) [rel r]]))
         units (mapv (fn [[src text]] [src (file-unit (get by-src src []) text empty clo-rec)]) files)]
     {:units (into {} units) :closures clo-rec

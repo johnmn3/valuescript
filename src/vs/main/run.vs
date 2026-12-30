@@ -272,8 +272,8 @@
    table. whole?: every file of the program is loaded. Under `--long-overflow throw` (the context's :long-overflow) the
    harvest session is launched in the mode — the word `ovfthrow` among its launch words (build.vs ovf-words) — and each
    record written says so (`overflow throw`). types: the type table's bundle, when the caller has it (its bytes); stamp!:
-   given the names the write left with each source ({source [name …]}), it stamps the records, else every one is.
-   <rec>/../made says those names, a line each.
+   stamps the records once they are written; <rec>/../made says then which names the write left with each source, a line each
+   (made-names).
    Kept beside the records: <rec>/../empty, the forms that made no code (`<digest> <source>`), and
    <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
@@ -352,7 +352,7 @@
                        (b/err! ctx (str (str/join "\n" lost) "\n")))
                    (fs/unlink (str rd "/harvest.unplaced")))
                  (fs/unlink (str rd "/plan.aside"))
-                 (if stamp! (stamp! (made-names rd)) (with-out-str (records/stamps lay rec)))
+                 (stamp!)
                  (fs/unlink (str rd "/harvest.refused"))
                  (step! rd "records stamped")
                  (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
@@ -810,8 +810,9 @@
                                                              (plan/defs-in (get part-of l))))]) loaded))
                         ;; the names each loaded file has now; every definition built against a name that came, went or came
                         ;; out other than it was is stamped again
-                        stamp! (fn [made]
-                                 (let [had (into {} (mapcat (fn [l] (map (fn [d] [(:name d) (:sha d)]) (plan/defs-in (get part-of l)))) loaded))
+                        stamp! (fn []
+                                 (let [made (made-names rd)
+                                       had (into {} (mapcat (fn [l] (map (fn [d] [(:name d) (:sha d)]) (plan/defs-in (get part-of l)))) loaded))
                                        has (set (mapcat (fn [l] (get made l)) loaded))
                                        came (remove (fn [n] (contains? had n)) has)
                                        at (second (records/named-records rec []))
@@ -920,7 +921,8 @@
                          own? (fn [n] (boolean (some (fn [i] (contains? named (:source (:record i)))) [(get (:infos p) n)])))]
                      (assoc p :fresh (filterv own? (:fresh p)) :stale (filterv own? (:stale p)))))
             none (fn [] (none-of rd))
-            held (fn [] (records/program-run rec (mapv (fn [u] [(:logical u) (:text u)]) units) (none)))
+            ;; defs: the tree's records where they are read already (records/stamp-read), or nil
+            held (fn [defs] (records/program-run rec (mapv (fn [u] [(:logical u) (:text u)]) units) (none) defs))
             srcs (mapv (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm))
             inputs (vec (distinct (concat (run-inputs ctx0 abs img eve) srcs)))
             dirs (vec (distinct (concat (map fs/dirname inputs) (found-dirs (c/lib-roots ctx) srcs))))
@@ -950,7 +952,7 @@
             _ (when-not unfit?
                 (meaning-check! ctx rd rec munits marks))
             p0 (when-not unfit? (part))
-            h0 (when p0 (held))
+            h0 (when p0 (held nil))
             changed (when p0 (changed-files units p0 h0 (none)))
             _ (step! rd "files laid out, records read")
             ;; a program its records did not hold after a harvest of these very texts is not harvested for it again
@@ -1110,17 +1112,19 @@
                                                             (whole-of loaded) eve (j/java-builtin ctx) more)))
                ;; ONE SESSION compiles them all. MEASURED (2026-12-29, usermanager's first launch, 4 cores, one run each): three sessions
                ;; at once 460,982 ms to the first page, one 444,321: what the sessions won, writing records twice and a second plan lost
+               stamped (atom nil)   ;; the records as their stamping read them, after the last of them was written
                hv (when (and need? files (not unfit?))
                     (when-not (= loaded named)
                       (keep-units! p0 h0)
                       (swap! kept-of (fn [m] (reduce dissoc m loaded)))   ;; their records are written anew
                       (step! rd "parts of the files that stand"))
-                    (reach-harvest! ctx img key lay rec (steps-for loaded) eve (= loaded named) nil))
+                    (reach-harvest! ctx img key lay rec (steps-for loaded) eve (= loaded named) (fn [] (reset! stamped (records/stamp-read lay rec)))))
                dump (when (string? hv) hv)
                _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
                    (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
                out? (fs/file? unfit)
-               h1 (when (and hv core (not out?)) (held))
+               h1 (when (and hv core (not out?)) (held @stamped))
+               _ (reset! stamped nil)
                _ (when (and h1 (not (fs/file? (str rd "/harvest.unplaced")))) (ahead! ctx rd rec (keep (fn [u] (get (:units h1) (:logical u))) units)))
                _ (step! rd "records read again")
                p (when-not out? (if hv (part) p0))
