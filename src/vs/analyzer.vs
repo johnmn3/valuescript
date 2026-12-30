@@ -10952,7 +10952,7 @@
     (form-list? x)
       (let [n (form-count x)
             h (if (> n 0) (form-nth x 0) nil)
-            here (if (if (> n 1) (if (reader-symbol? h) (if (caps-path-call? (reader-symbol-name h)) (js-string? (form-nth x 1)) false) false) false)
+            here (if (if (> n 1) (if (reader-symbol? h) (if (caps-path-call? (reader-symbol-name h)) (and (js-string? (form-nth x 1)) (not (reader-symbol? (form-nth x 1)))) false) false) false)
                    [[(reader-symbol-name h) (form-nth x 1)]]
                    [])]
         (loop [i 0 out here] (if (< i n) (recur (+ i 1) (into out (caps-literal-paths (form-nth x i)))) out)))

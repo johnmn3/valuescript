@@ -71,4 +71,4 @@ cons alloc
 effect 4 alloc,read-cell,write-cell,io,any r:g:vs.analyzer/agg-def-epochs r:g:vs.analyzer/agg-defs r:g:vs.analyzer/agg-mark-epoch r:g:vs.analyzer/auto-walk-busy r:g:vs.analyzer/eo-mode r:g:vs.analyzer/eo-oc-made r:g:vs.analyzer/eo-oc-vars r:g:vs.analyzer/eo-table r:g:vs.analyzer/f1-verdicts r:g:vs.analyzer/f1-walk-q r:g:vs.analyzer/zh-helpers w:g:vs.analyzer/agg-def-epochs w:g:vs.analyzer/agg-defs w:g:vs.analyzer/eo-mode w:g:vs.analyzer/eo-oc-made w:g:vs.analyzer/eo-oc-vars w:g:vs.analyzer/zh-helpers
 own 4 s,s,s,s -> shared
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b cutoff=94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

@@ -16,10 +16,10 @@ leaf fn 9 "reset!"
 leaf fn 10 "vs.analyzer/mx-gensym-tag"
 leaf fn 11 "r"
 leaf fn 12 "vs.core/prog-h-gensym-form!"
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/prog-h-gensym-form!"]]]]
+type 1 [:fn [[[:or :nil :string]] :string]]
 caps
 cons alloc
 effect 1 alloc,write-cell,io,any w:g:vs.analyzer/mx-gensym-n w:g:vs.analyzer/mx-gensym-tag
 own 1 s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

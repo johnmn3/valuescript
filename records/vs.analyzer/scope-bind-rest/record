@@ -5,9 +5,9 @@ span sha256:e574aa88a1e1fae281daf662b334275b1534bad9bc0bf4d0d5788571e9c8e994 90
 module fn fn.wasm sha256:0308345c670fb02bed920810df7b92a66919f36ed66e849f7ebac52fa7339a5f 390 kind=1
 leaf fn 0 "param"
 leaf fn 1 "vs.analyzer-scope/sc-bind!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/sc-bind!"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 caps
 effect 2 any
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

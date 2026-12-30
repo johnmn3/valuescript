@@ -5,6 +5,7 @@ form-nth
 form-vector?
 into
 js-string?
+not
 reader-symbol-name
 reader-symbol?
 vs.analyzer/caps-path-call?
@@ -12,6 +13,7 @@ vs.analyzer/form-set?
 vs.core/num-add
 vs.core/num-gt
 vs.core/num-lt
+vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

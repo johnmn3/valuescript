@@ -2,15 +2,18 @@ vs-record 1
 name vs.analyzer/eo-oc-kids
 source src/vs/analyzer.vs
 span sha256:5ff64421ad7d27b62751cb2977bcf00ede9452a3308dcd0bdbc66a1d46de7837 185
-module fn fn.wasm sha256:2720c8700f0b381f7bec185952ca2628034532f7f47f4d572bcfc70a9312f7f7 1168 kind=1
+module fn fn.wasm sha256:e797e224512ca9b620a6a05a86e94c95f583d6b6b40ff1cbfff559848b3ef486 1319 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-oc-check"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t2] [:Counted t0] [:Seqable t0 t3]] [:fn [[[:any [:no-summary "form-nth"]] :long :long [:any [:no-summary "form-nth"]] :boolean t0 [:or :nil t1] t2] :nil]]]
+typed 0 any,any,any,any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,any,any,any,double>any fn$t1
 caps
 effect 8 any
 own 8 s,b,b,s,s,s,s,s -> scalar
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

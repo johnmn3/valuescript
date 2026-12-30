@@ -17,10 +17,10 @@ leaf fn 10 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 11 "vs.analyzer-scope/nsc-registered"
 leaf fn 12 "clojure.core"
 leaf fn 13 "vs.core/num-equals"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-defs-has?"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

@@ -26,10 +26,10 @@ leaf fn 19 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/sq-core?
 inline vs.analyzer/sq-split-qualified
-type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/sym"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil :string] t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
 caps
 cons alloc
 effect 2 alloc,any
 own 2 s,s -> fresh
 layout value collection
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

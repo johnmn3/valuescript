@@ -20,10 +20,10 @@ leaf fn 13 "vs.analyzer/lit-hints-of"
 leaf fn 14 "vs.macros/-leg-layout"
 leaf fn 15 "vs.analyzer/vs-kw-text"
 leaf fn 16 "vs.core/rt-vec-lit"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :nil [:tuple [:any [:interop "js-nth"]] [:any [:interop "js-nth"]]]]]]]
+type 1 [:all [t0 t1] [[:Join t0 :string :string]] [:fn [[t0 t1] [:or :nil [:tuple [:any [:interop "js-nth"]] [:any [:interop "js-nth"]]]]]]]
 caps
 cons alloc
 effect 2 alloc,read-cell,any r:g:vs.analyzer/leg-fields
 own 2 s,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

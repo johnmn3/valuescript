@@ -16,10 +16,10 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.analyzer-scope/ns-qual-name"
 leaf fn 11 "conj"
 leaf fn 12 "require"
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer-scope/ns-qual-name"]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "reader-symbol-name"]]]]]]
 caps
 cons alloc
 effect 1 alloc,io,any
 own 1 s -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

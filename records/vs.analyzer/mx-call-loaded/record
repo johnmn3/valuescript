@@ -16,10 +16,10 @@ leaf fn 9 "vs.core/prog-h-cpr"
 leaf fn 10 "vs.reader/read-string-all"
 leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "vs.analyzer/rt-loc-unplace"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-fnth"]] [:any [:no-summary "vs.core/rt-fnth"]]] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]
 caps
 cons alloc
 effect 3 alloc,any
 own 3 s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/caps-literal-paths
 source src/vs/analyzer.vs
-span sha256:8a08467f555596bbc87d1b976ce8ee34ac61ad88e1aeea247f44f85cab20eb06 754
-module fn fn.wasm sha256:6f08cf4cc8467d05ce6fdbd39cc070cf5d0bb52b7e87876641624b21f5a7850c 3443 kind=1
+span sha256:ba0ec6b598e179d81ded225c4b43d7b57bd9082553b2f013466806a2706c885c 798
+module fn fn.wasm sha256:18dacea73a725f1e71b9fe460ccc67ae5274e0509693683eaba175629d913036 3785 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -39,4 +39,4 @@ cons alloc
 effect 1 alloc
 own 1 b -> fresh
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

@@ -6,9 +6,9 @@ module fn fn.wasm sha256:6a43908d98ff430dc3cc5ef6488aee61b343eee2552d670796368bb
 leaf fn 0 "vs.macros/builtin-expander"
 leaf fn 1 "vs.analyzer/rt-macro-edge"
 leaf fn 2 "vs.macros/expand-by-name"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.macros/expand-by-name"]]]]]
+type 1 [:fn [[[:or :nil :string] [:any [:interop "undefined"]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]
 caps
 effect 2 any
 own 2 s,s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

@@ -4,9 +4,9 @@ source src/vs/analyzer.vs
 span sha256:a8b7551a83e3a8936a11110a83b3ba5f90cf81e27b8d97201dbf6caed5ae23e5 61
 module fn fn.wasm sha256:b9cde7e648c432c67052a7b7528dbe1d09369db080fba1f6984f25ab318b8474 359 kind=1
 leaf fn 0 "vs.jit-wasm/w5-typed-rows-arm!"
-type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/w5-typed-rows-arm!"]]]]
+type 1 [:fn [[] :nil]]
 caps
 effect 0 any
 own 0 - -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

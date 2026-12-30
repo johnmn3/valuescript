@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-from
 source src/vs/analyzer.vs
 span sha256:59fc6602284592999ffbc3e3beded0d2b3fe6f2aaaa9c9b97834a5bee4ddf62f 168
-module fn fn.wasm sha256:a6ca25ca17fc1e281886fb59337f8ddf7292bbe8053e11e9543e8d1c404f0866 1673 kind=1
+module fn fn.wasm sha256:42b8cc37438adfa4da66243c94daa69587d19ffd679ef688ee9b2ea045817f19 1713 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -12,8 +12,9 @@ leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "vs.core/num-add"
 inline vs.analyzer/lu-max
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 [:or :nil t1] [:or :nil t2] :nil] :long]]]
+typed 0 any,any,any,any,any,any>long fn$t0
 caps
 effect 6 any
 own 6 s,b,s,s,s,s -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0

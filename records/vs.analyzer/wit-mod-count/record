@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/wit-mod-count
 source src/vs/analyzer.vs
 span sha256:ce4623e4f494d125be675c3e230e6bfa4152268c2732c63cbded44b2a5c592ce 98
-module fn fn.wasm sha256:7b56244070dee3c715a2caf7d88b0a1519b1b4b0bf4f4ca9585dc3ca9a21f7a0 403 kind=1
+module fn fn.wasm sha256:a5682bba9250a818fb60e4811b010903fa84cb9833c27cc1acb289e59b4eaf75 428 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-wit-modules"
 leaf fn 1 "vs.analyzer-scope/nsmod-count"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/nsmod-count"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
 effect 1 any
 own 1 s -> shared
 layout none
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter 94757960d98cdf9bae5e2c6b81bbf47bece0652d258d384b408fb8d55aa5f9d0
