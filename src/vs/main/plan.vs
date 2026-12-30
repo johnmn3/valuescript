@@ -213,7 +213,7 @@
   "what parts ([[logical deps-part] …], in load order) define: {:parts :defs [def …] :at {name [its place in :defs …]} :in {a name its
    modules stand under besides [name …]} :clo {closure {:part its first :names [name …]}} :naming what a text's names are looked up in, made when first asked for}, a def {:part :name :rec :dig :sha :flags :deps :code :classes :inlines}"
   [parts]
-  (let [split (fn [t from to] (str/split (.slice t from to) #"\t"))]
+  (let [split (fn [t from to] (str/split (.slice t from to) "\t" -1))]   ;; no field is empty (records/tab-line). A string: a pattern is compiled at each call
     (loop [i 0 p 1 d nil ix {:parts parts :defs [] :at {} :in {} :clo {}}]
       (let [close (fn [ix] (if d (-> ix (update :defs conj d) (update-in [:at (:name d)] (fn [v] (conj (or v []) (count (:defs ix)))))) ix))]
         (if (>= i (count parts))
@@ -223,7 +223,7 @@
               (recur (inc i) 1 nil (close ix))
               (let [e (records/find-bytes t "\n" p) e (if (< e 0) n e) k (.charCodeAt t p)]
                 (cond
-                  (= k 78) (let [[_ kind dig sha nm rec] (str/split (.slice t p e) #"\t" 6)]
+                  (= k 78) (let [[_ kind dig sha nm rec] (str/split (.slice t p e) "\t" 6)]
                              (recur i (inc e) {:part i :name nm :rec rec :dig dig :sha sha :flags (subs kind 1) :deps [] :code [] :classes [] :inlines []} (close ix)))
                   (= k 68) (recur i (inc e) (update d :deps conj (.slice t (+ p 2) e)) ix)
                   (= k 73) (recur i (inc e) (update d :inlines conj (.slice t (+ p 2) e)) ix)
@@ -439,7 +439,7 @@
         i (.lastIndexOf s ".") ty (when (pos? i) (.slice s (inc i) (.-length s)))]
     (cond-> [s (str "->" s)] ty (conj ty (str "->" ty)))))
 
-(defn- shorts-of "what a text's tokens may be the names of (token-shorts)" [text] (set (mapcat token-shorts (tokens text))))
+(defn- shorts-of "what tokens ts may be the names of (token-shorts)" [ts] (set (mapcat token-shorts ts)))
 
 (defn- name-tables
   "what a text's names are looked up in, of all of ix: {:spaces its spaces-in, :names #{every name something stands under (stands)},
@@ -517,6 +517,29 @@
                                        (mapcat (fn [[shorts more]] (when (seq more) (among nm more shorts))) each))))
                            (distinct (map first parts)))))))
 
+(defn- white? "is byte c white space, as a pattern's \\s is" [c] (or (= c 32) (<= 9 c 13)))
+
+(defn- opens?
+  "does form t open with one of words, white space after it? Only its first bytes are read. A pattern anchored at the start
+   reads a text that does not match to its end, and is compiled again at each call (program_runtime.vs re_one, pk_run), and
+   needs asks this of a definition's text many times"
+  [t words]
+  (let [n (.-length t)]
+    (and (> n 0) (= 40 (.charCodeAt t 0))
+         (let [s (loop [i 1] (if (and (< i n) (white? (.charCodeAt t i))) (recur (inc i)) i))
+               e (loop [i s] (if (and (< i n) (not (white? (.charCodeAt t i)))) (recur (inc i)) i))]
+           (and (< e n) (contains? words (.slice t s e)))))))
+
+(def ^:private fn-words #{"defn" "defn-"})
+(def ^:private made-words #{"defn" "defn-" "defprotocol"})
+(def ^:private one-root-words #{"def" "defonce" "defmacro"})
+(def ^:private value-words #{"def" "defonce"})
+(def ^:private quiet-words #{"ns" "comment" "declare" "defn" "defn-"})
+(def ^:private ns-word #{"ns"})
+(def ^:private declare-word #{"declare"})
+(def ^:private macro-word #{"defmacro"})
+(def ^:private comment-word #{"comment"})
+
 ;; ── THE FACTS: what a compile knows of a definition whose record stands ─────────────────────────────────────
 ;; A record says that its definition is a macro and what its rest arm takes. Its template (what a caller takes in whole) and the
 ;; kind of value it holds the compiler has from the text alone, stages 2 and 3 of it, as it has them of a form it compiles. So
@@ -530,13 +553,13 @@
 ;;   · a value's kind comes from the values it is made of, and a value's def answered from its record counts its records for a
 ;;     root number, so the values stand in a source of their own, before the functions.
 (defn- roots-of "how many root numbers a form takes: a function's var and its def, a value's or macro's def, else one a statement (n: its records)" [t n]
-  (cond (re-find #"^\(\s*defn-?\s" t) 2
+  (cond (opens? t fn-words) 2
         (str/starts-with? t "#vs/") 0   ;; the tag of the form after it (the dialect line a laid-out file begins with)
-        (re-find #"^\(\s*(def|defonce|defmacro)\s" t) 1
+        (opens? t one-root-words) 1
         :else (max 1 n)))
 
-(defn- value-form? [t] (boolean (re-find #"^\(\s*def(once)?\s" t)))
-(defn- ns-form? [t] (boolean (re-find #"^\(\s*ns\s" t)))
+(defn- value-form? [t] (opens? t value-words))
+(defn- ns-form? [t] (opens? t ns-word))
 
 (defn- numbered "text's forms, defs its definitions: {:forms [{:text :dig :root its first root's number :roots how many} ...] :end :by {digest form}}" [text defs]
   (let [n (frequencies (map :dig defs))]
@@ -597,7 +620,7 @@
   [t]
   (loop [t (str/trim t)]
     (cond
-      (or (= t "nil") (re-find #"^(\[|\{|#\{)" t)) true
+      (or (= t "nil") (some (fn [h] (str/starts-with? t h)) ["[" "{" "#{"])) true
       (str/starts-with? t "(")
       (let [kids (mapv first (records/form-texts (.slice t 1 (dec (.-length t))))) h (first kids)]
         (cond (nil? h) false
@@ -618,13 +641,13 @@
         ;; says the statement whose own records name it
         said (memo1 (fn [i] (reduce (fn [m d] (if (str/includes? (:name d) "/__form") (reduce (fn [m n] (if (contains? m n) m (assoc m n (:dig d)))) m (:code d)) m)) {} (get own i))))
         form (fn [d] (let [by (:by (forms (:part d))) f (get by (:dig d))]
-                       (if (and f (re-find #"^\(\s*declare\s" (:text f))) (or (get by (get (said (:part d)) (:name d))) f) f)))
+                       (if (and f (opens? (:text f) declare-word)) (or (get by (get (said (:part d)) (:name d))) f) f)))
         end (apply max (map (fn [i] (:end (forms i))) loaded))
         ;; what a name means, asked once however many records and texts name it (as reach's graph has it)
         means (memo1 (fn [x] (vec (stands ix x))))
         stood? (fn [d] (and (pos? (:part d)) (< (:part d) top) (not (contains? loaded (:part d))) (not (str/includes? (:name d) "/__form"))))
         ;; a macro's record says all of it (its rest arm's record does not say macro: the text does)
-        macro? (fn [d] (or (flag? d "m") (boolean (re-find #"^\(\s*defmacro\s" (or (:text (form d)) "")))))
+        macro? (fn [d] (or (flag? d "m") (opens? (or (:text (form d)) "") macro-word)))
         fact? (fn [d] (and (stood? d) (not (macro? d))))
         some-def (fn [ok? x] (some ok? (defs-of ix x)))
         fact-name? (memo1 (fn [x] (boolean (some-def fact? x))))
@@ -644,7 +667,7 @@
         spaces (memo1 (fn [i] (into (spaces-of nss (or (some (fn [f] (when (ns-form? (:text f)) (:text f))) (:forms (forms i))) ""))
                                       (map (fn [d] (let [nm (:name d) nm (if (= 1 (.charCodeAt nm 0)) (.slice nm 3 (.-length nm)) nm)] (.slice nm 0 (max 0 (.indexOf nm "/")))))
                                            (get own i)))))
-        text-names (memo2 (fn [i t] (among @(:naming ix) (into (spaces i) (spaces-named nss (tokens t))) (shorts-of t))))
+        text-names (memo2 (fn [i t] (let [ts (tokens t)] (among @(:naming ix) (into (spaces i) (spaces-named nss ts)) (shorts-of ts)))))
         ;; what the records and the text of x name, each once; it is asked of a name three times (facts, macros of its file, all that stands)
         named (memo1 (fn [x] (vec (distinct (mapcat means (mapcat (fn [d] (concat (names-of d) (when-let [f (form d)] (text-names (:part d) (:text f)))))
                                                                   (filter stood? (defs-of ix x))))))))
@@ -653,7 +676,7 @@
         ;; such a value after its last read. MEASURED 2026-12-27: vs.http.net/serve, compiled with vs.host/net-listen known from
         ;; its record alone, kept the map net-listen made for it
         fresh? (fn fresh? [x depth]
-                 (some-def (fn [d] (text? (fn [f] (when (re-find #"^\(\s*defn-?\s" (:text f))
+                 (some-def (fn [d] (text? (fn [f] (when (opens? (:text f) fn-words)
                                                     (let [v (fresh-tail (:text f))]
                                                       (if (string? v)
                                                         (and (pos? depth) (boolean (some (fn [y] (and (not= y x) (fresh? y (dec depth)))) (text-names (:part d) v))))
@@ -667,7 +690,7 @@
         ;; compiler may drop, a value's, and that of a type, which no cache answers. Whatever it names is given too, to any depth: a name it cannot resolve ends its analysis, silently
         read? (fn [x] (or (told? x)
                           (and (contains? whole x) (some-def (fn [d] (text? (fn [f] (<= (:root f) end)) d)) x))
-                          (some-def (fn [d] (text? (fn [f] (not (re-find #"^\(\s*defn-?\s" (:text f)))) d)) x)
+                          (some-def (fn [d] (text? (fn [f] (not (opens? (:text f) fn-words))) d)) x)
                           (some-def (fn [d] (and (stood? d) (macro? d) (= 1 (.charCodeAt (:name d) 0)))) x)))
         near (loop [near (into (into whole (naming whole fact-name?)) (filter told? (mapcat means used))) work (vec (filter read? near))]
                (if (empty? work)
@@ -691,12 +714,12 @@
                                    given (when (and nsf (some (fn [f] (and (contains? want (:dig f)) (after? f))) fs))
                                            ;; with the file's declares: a type's form is no definition the cache answers, it is
                                            ;; compiled here, and names what the file defines after it
-                                           (filter (fn [f] (and (or (contains? want (:dig f)) (re-find #"^\(\s*declare\s" (:text f))) (after? f))) fs))]
+                                           (filter (fn [f] (and (or (contains? want (:dig f)) (opens? (:text f) declare-word)) (after? f))) fs))]
                                (when (seq given)
                                  [i [;; a value may name the functions and protocols of its file, which come after it here
                                      (source head
                                              (let [vs (map :text (filter (fn [f] (value-form? (:text f))) given))
-                                                   fns (keep (fn [f] (when (re-find #"^\(\s*(defn-?|defprotocol)\s" (:text f)) (ses/def-head (:text f)))) given)]
+                                                   fns (keep (fn [f] (when (opens? (:text f) made-words) (ses/def-head (:text f)))) given)]
                                                (if (and (seq vs) (seq fns)) (cons (str "(declare " (str/join " " fns) ")") vs) vs)))
                                      (source head
                                              (loop [gs (seq (remove (fn [f] (value-form? (:text f))) given)) at (+ (:root nsf) (:roots nsf)) out []]
@@ -723,7 +746,7 @@
         ;; a form none of whose names is one of words is not read again without its look-ups
         none-of (fn [es words] (not-any? (fn [e] (and (some words (:says e)) (some words (plain (:text e))))) es))
         looked (fn [es] (mapcat (fn [e] (when (some #{"resolve" "requiring-resolve" "find-var"} (:says e)) (map second (re-seq said-look-up (:text e))))) es))
-        still? (fn [f] (or (ns-form? (:text f)) (re-find #"^\(\s*comment\s" (:text f))))
+        still? (fn [f] (or (ns-form? (:text f)) (opens? (:text f) comment-word)))
         entry (fn [head f] {:head head :text (:text f) :form f :name (when (re-find #"^\(\s*def" (:text f)) (ses/def-head (:text f))) :says (mapv bare @(:toks f))})
         entries (fn [head t] (mapv (fn [f] (entry head f)) (remove still? @(:forms (said t)))))
         run (vec (mapcat (fn [m] (entries nil m)) macros))
@@ -751,8 +774,8 @@
   [text own]
   (when (or (str/includes? (if (map? text) (:text text) text) "defmacro") (some (fn [d] (flag? d "m")) own))
     (let [forms @(:forms (said text))
-          fns (into {} (keep (fn [f] (when (re-find #"^\(\s*defn-?\s" (:text f)) (when-let [n (ses/def-head (:text f))] [n f]))) forms))
-          still? (fn [f] (or (re-find #"^\(\s*(ns|comment|declare|defn-?)\s" (:text f)) (not (str/starts-with? (:text f) "("))))]
+          fns (into {} (keep (fn [f] (when (opens? (:text f) fn-words) (when-let [n (ses/def-head (:text f))] [n f]))) forms))
+          still? (fn [f] (or (opens? (:text f) quiet-words) (not (str/starts-with? (:text f) "("))))]
       (loop [work (vec (remove still? forms)) seen #{} out []]
         (if (empty? work)
           (some-forms out)
