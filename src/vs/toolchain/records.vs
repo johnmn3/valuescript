@@ -292,11 +292,34 @@
   (let [i (index-of-byte l 32 0)]
     (if (< i 0) nil (let [j (index-of-byte l 32 (inc i))] (subs l (inc i) (if (< j 0) (count l) j))))))
 
-(defn- parse-module [l]
-  (let [f (fields l)]
-    (reduce (fn [m kv] (let [i (index-of-byte kv 61 0) k (subs kv 0 i) v (subs kv (inc i))]
-                         (assoc m k (if (contains? int-keys k) (parse-int v) v))))
-            {"role" (nth f 1) "file" (nth f 2)} (drop 5 f))))
+(defn- field1-range
+  "the [a b) range of a line's second field, a just past the first field's space
+   (field1 as offsets: no line string, no second subs)"
+  [raw a e]
+  (let [j (find-bytes raw " " a)]
+    [a (if (or (< j 0) (> j e)) e j)]))
+
+(defn- parse-module-at
+  "the module line at [p e) in raw -> parse-module's map, its fields walked by offsets:
+   role = field 1, file = field 2, the sha and size fields stepped over unsliced, the kv
+   pairs from field 5 (never a vector of field strings)"
+  [raw p e]
+  (loop [pos p k 0 acc {}]
+    (if (> pos e)
+      acc
+      (let [fe0 (find-bytes raw " " pos)
+            fe (if (or (< fe0 0) (> fe0 e)) e fe0)
+            acc (cond
+                  (= k 1) (assoc acc "role" (subs raw pos fe))
+                  (= k 2) (assoc acc "file" (subs raw pos fe))
+                  (>= k 5) (let [eq (find-bytes raw "=" pos)]
+                             (if (and (>= eq 0) (< eq fe))
+                               (let [kk (subs raw pos eq)
+                                     vv (subs raw (inc eq) fe)]
+                                 (assoc acc kk (if (contains? int-keys kk) (parse-int vv) vv)))
+                               acc))
+                  :else acc)]
+        (recur (inc fe) (inc k) acc)))))
 
 (defn- at? "does s hold the bytes x at p" [s p x]
   (let [k (count x)] (and (<= (+ p k) (count s)) (loop [j 0] (cond (= j k) true (= (.charCodeAt s (+ p j)) (.charCodeAt x j)) (recur (inc j)) :else false)))))
@@ -343,15 +366,22 @@
     (when (and (>= i 0) (or (< m 0) (< i m))) (let [a (+ i 1 (count k))] (subs raw a (line-end raw a (count raw)))))))
 
 (defn read-record
-  "a record file's text -> {:name :source :span :link :layout :order :mods [{…}] :raw} — line by line by position:
-   a leaf line (more than half of a record's lines) is only stepped over; the leaves are parsed when first asked for
-   ((leaves-of r role), once a record). MEASURED 2026-11-24: the vector-of-lines parse cost 14.3 s over the tree's
-   15,261 records"
+  "a record file's text -> {:name :source :span :link :layout :order :mods [{…}] :raw}, and :type when it has a `type 1`
+   line (record-type) — parsed as OFFSETS into raw (docs/binary-native.md §5.2, B2): one walk records each scalar field's
+   byte range and each module line's range, and steps over the leaf lines (more than half of a record's lines); a field
+   is then cut from its range once, and a module's map is built field by field from its line's range (parse-module-at).
+   Never a string a line, never a map a leaf: the leaves are parsed when first asked for ((leaves-of r role), once a
+   record). MEASURED 2026-11-26, on that day's tree of 17,610 records, before the type line: 20,076 ms -> 10,007 ms"
   [raw]
-  (let [n (count raw) lt (atom nil)]
+  (let [n (count raw) lt (atom nil)
+        sl (fn [r] (if (nil? r) nil (subs raw (nth r 0) (nth r 1))))]
     (loop [p 0 name nil source nil span nil order nil link nil layout nil mods [] l0 -1 l1 -1]
       (if (>= p n)
-        (let [r {:name name :source source :span span :order order :link link :layout layout :mods mods :raw raw :lrange [l0 l1] :lt lt}
+        (let [r {:name (sl name) :source (sl source) :span (sl span)
+                 :order (if (nil? order) nil (parse-int (sl order)))
+                 :link (sl link) :layout (sl layout)
+                 :mods (mapv (fn [pr] (parse-module-at raw (nth pr 0) (nth pr 1))) mods)
+                 :raw raw :lrange [l0 l1] :lt lt}
               ty (record-type raw (if (< l1 0) 0 l1))
               ld (head-line raw "load ") of (head-line raw "of ")
               r (if (some? ld) (assoc r :load (parse-int ld)) r)
@@ -359,21 +389,61 @@
           (if (some? ty) (assoc r :type ty) r))
         (let [e (line-end raw p n) c (.charCodeAt raw p)]
           (cond
-            (and (= c 108) (at? raw p "leaf ")) (recur (inc e) name source span order link layout mods (if (< l0 0) p l0) e)
-            (or (= c 109) (= c 110) (= c 115) (= c 111) (= c 108))
-            ;; by the line's first two bytes, then its one prefix (a line of none of them is stepped over)
-            (let [c2 (if (< (inc p) n) (.charCodeAt raw (inc p)) 0)]
-              (cond
-                (and (= c 109) (= c2 111) (at? raw p "module ")) (recur (inc e) name source span order link layout (conj mods (parse-module (subs raw p e))) l0 l1)
-                (and (= c 110) (= c2 97) (at? raw p "name ")) (recur (inc e) (subs raw (+ p 5) e) source span order link layout mods l0 l1)
-                (and (= c 115) (= c2 111) (at? raw p "source ")) (recur (inc e) name (field1 (subs raw p e)) span order link layout mods l0 l1)
-                (and (= c 115) (= c2 112) (at? raw p "span ")) (recur (inc e) name source (field1 (subs raw p e)) order link layout mods l0 l1)
-                (and (= c 111) (= c2 114) (at? raw p "order ")) (recur (inc e) name source span (parse-int (field1 (subs raw p e))) link layout mods l0 l1)
-                (and (= c 108) (= c2 105) (at? raw p "link ")) (recur (inc e) name source span order (or link (field1 (subs raw p e))) layout mods l0 l1)
-                (and (= c 108) (= c2 97) (at? raw p "layout ")) (recur (inc e) name source span order link (subs raw (+ p 7) e) mods l0 l1)
-                (and (= (- e p) 4) (at? raw p "name")) (recur (inc e) "" source span order link layout mods l0 l1)
-                (and (= (- e p) 6) (at? raw p "layout")) (recur (inc e) name source span order link "" mods l0 l1)
-                :else (recur (inc e) name source span order link layout mods l0 l1)))
+            ;; leaf
+            (and (= c 108) (< (+ p 4) n)
+                 (= (.charCodeAt raw (+ p 1)) 101) (= (.charCodeAt raw (+ p 2)) 97)
+                 (= (.charCodeAt raw (+ p 3)) 102) (= (.charCodeAt raw (+ p 4)) 32))
+            (recur (inc e) name source span order link layout mods (if (< l0 0) p l0) e)
+            ;; module
+            (and (= c 109) (< (+ p 6) n)
+                 (= (.charCodeAt raw (+ p 1)) 111) (= (.charCodeAt raw (+ p 2)) 100)
+                 (= (.charCodeAt raw (+ p 3)) 117) (= (.charCodeAt raw (+ p 4)) 108)
+                 (= (.charCodeAt raw (+ p 5)) 101) (= (.charCodeAt raw (+ p 6)) 32))
+            (recur (inc e) name source span order link layout (conj mods [p e]) l0 l1)
+            ;; name
+            (and (= c 110) (< (+ p 4) n)
+                 (= (.charCodeAt raw (+ p 1)) 97) (= (.charCodeAt raw (+ p 2)) 109)
+                 (= (.charCodeAt raw (+ p 3)) 101) (= (.charCodeAt raw (+ p 4)) 32))
+            (recur (inc e) [(+ p 5) e] source span order link layout mods l0 l1)
+            ;; bare name
+            (and (= c 110) (= (- e p) 4)
+                 (= (.charCodeAt raw (+ p 1)) 97) (= (.charCodeAt raw (+ p 2)) 109)
+                 (= (.charCodeAt raw (+ p 3)) 101))
+            (recur (inc e) [p p] source span order link layout mods l0 l1)
+            ;; source
+            (and (= c 115) (< (+ p 6) n)
+                 (= (.charCodeAt raw (+ p 1)) 111) (= (.charCodeAt raw (+ p 2)) 117)
+                 (= (.charCodeAt raw (+ p 3)) 114) (= (.charCodeAt raw (+ p 4)) 99)
+                 (= (.charCodeAt raw (+ p 5)) 101) (= (.charCodeAt raw (+ p 6)) 32))
+            (recur (inc e) name (field1-range raw (+ p 7) e) span order link layout mods l0 l1)
+            ;; span
+            (and (= c 115) (< (+ p 4) n)
+                 (= (.charCodeAt raw (+ p 1)) 112) (= (.charCodeAt raw (+ p 2)) 97)
+                 (= (.charCodeAt raw (+ p 3)) 110) (= (.charCodeAt raw (+ p 4)) 32))
+            (recur (inc e) name source (field1-range raw (+ p 5) e) order link layout mods l0 l1)
+            ;; order
+            (and (= c 111) (< (+ p 5) n)
+                 (= (.charCodeAt raw (+ p 1)) 114) (= (.charCodeAt raw (+ p 2)) 100)
+                 (= (.charCodeAt raw (+ p 3)) 101) (= (.charCodeAt raw (+ p 4)) 114)
+                 (= (.charCodeAt raw (+ p 5)) 32))
+            (recur (inc e) name source span (field1-range raw (+ p 6) e) link layout mods l0 l1)
+            ;; link (the first wins, as the old parse's (or link ...))
+            (and (= c 108) (< (+ p 4) n)
+                 (= (.charCodeAt raw (+ p 1)) 105) (= (.charCodeAt raw (+ p 2)) 110)
+                 (= (.charCodeAt raw (+ p 3)) 107) (= (.charCodeAt raw (+ p 4)) 32))
+            (recur (inc e) name source span order (or link (field1-range raw (+ p 5) e)) layout mods l0 l1)
+            ;; layout
+            (and (= c 108) (< (+ p 6) n)
+                 (= (.charCodeAt raw (+ p 1)) 97) (= (.charCodeAt raw (+ p 2)) 121)
+                 (= (.charCodeAt raw (+ p 3)) 111) (= (.charCodeAt raw (+ p 4)) 117)
+                 (= (.charCodeAt raw (+ p 5)) 116) (= (.charCodeAt raw (+ p 6)) 32))
+            (recur (inc e) name source span order link [(+ p 7) e] mods l0 l1)
+            ;; bare layout
+            (and (= c 108) (= (- e p) 6)
+                 (= (.charCodeAt raw (+ p 1)) 97) (= (.charCodeAt raw (+ p 2)) 121)
+                 (= (.charCodeAt raw (+ p 3)) 111) (= (.charCodeAt raw (+ p 4)) 117)
+                 (= (.charCodeAt raw (+ p 5)) 116))
+            (recur (inc e) name source span order link [p p] mods l0 l1)
             :else (recur (inc e) name source span order link layout mods l0 l1)))))))
 
 (defn- read-head
