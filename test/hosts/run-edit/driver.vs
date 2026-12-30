@@ -10,6 +10,8 @@
 
    MEASURED before (2026-12-25): after the edit to p2.vs a caller of a twice-defined name answered the first
    definition's value, and a caller under a new with-redefs the unredefined one's; a first run of p2.vs was right.
+   A launch whose records are refused links the whole program instead and answers right, so a refusal is a failure of its own
+   here: MEASURED before (2026-12-30), p3.vs was refused, `RECORDS-LOST p.vs p/zhcap_c_reduce`, under a RESULT: PASS.
    It is a program and not a deftest because `vs test` runs a test with no host that starts processes."
   (:require [clojure.string :as str]
             [vs.host :as h]
@@ -19,6 +21,9 @@
 (def pwd (System/getenv "PWD"))
 ;; relative on purpose: `vs run` gives a program the working directory as its root, so an absolute path is written under it
 (def dir (str "build/run-edit-" (System/currentTimeMillis)))
+
+;; the launches whose records were not written
+(def refused (atom []))
 
 (defn run-text!
   "<dir>/<sub>/p.vs written with the text of <home>/<src> and run -> its printed lines"
@@ -30,6 +35,8 @@
     (let [r (h/proc-run [(str pwd "/bin/vs") "run" f] {:in :null :out :capture :err :capture})]
       (println (str "ran " src " in " sub "/ · exit " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s"))
       (when (not= 0 (:exit r)) (throw (ex-info (str src " did not run: exit " (:exit r) " " (:err r)) {})))
+      (doseq [l (str/split-lines (:err r))]
+        (when (str/includes? l "RECORDS-LOST") (swap! refused conj (str src " in " sub "/: " l))))
       (str/split-lines (:out r)))))
 
 ;; each program prints one line a case
@@ -48,7 +55,9 @@
       _ (run-text! "edited" (first srcs))
       bad (reduce (fn [bad src]
                     (let [e (run-text! "edited" src)] (+ bad (compare! src e (run-text! (str "fresh-" (fs/stem src)) src)))))
-                  0 (rest srcs))]
+                  0 (rest srcs))
+      _ (doseq [l @refused] (println (str "FAIL " l)))
+      bad (+ bad (count @refused))]
   (if (= "1" (System/getenv "RUN_EDIT_KEEP")) (println "kept:" dir) (clean!))
   (println (str "RESULT: " (if (= bad 0) "PASS" (str "FAIL (" bad " lines)"))))
   (System/exit (if (= bad 0) 0 1)))

@@ -2109,13 +2109,24 @@
   [cur late? r]
   (or (not late?) (clo? (:name r)) (= cur (second (first (:leaves r))))))
 
+(defn cap-name?
+  "nm names what the compiler keeps a function's value under ahead of a loop it fused: `<ns>/<x>__zhcap`, and
+   `<ns>/zhcap_c_<x>` where the form has x with its namespace (analyzer.vs zh-cap-sym-name), as every name of the default
+   core is read. The first form of a file that needs one makes it, whichever that is. MEASURED before (2026-12-30,
+   test/hosts/run-edit): the second kind was known nowhere here, so a function's `deps` lines stood in its helper's record"
+  [nm]
+  (or (ends? nm "__zhcap") (>= (find-bytes nm "/zhcap_c_" 0) 0)))
+
+(defn helper-name? "nm names something the compiler put ahead of a form's definition (`<x>__zh…`, cap-name?), not the definition" [nm]
+  (or (>= (find-bytes nm "__zh" 0) 0) (cap-name? nm)))
+
 (defn lifted-cap?
-  "nm is a helper a top-level statement lifted out (`<head>__zhcap`), not a definition of its own: the session sent no
+  "nm is a helper a top-level statement lifted out (cap-name?), not a definition of its own: the session sent no
    certificate for it (costs: name -> its `cost ` lines), so it names no record, and the statement is `__form<n>`.
    MEASURED before (2026-12-23, pair 149fe813939a249f): java.io.PipedInputStream's `(i/register-class! …)` was recorded
    as `reduce__zhcap`, a definition to gate 22, which found no `cost v1` line: absent 1 of 17,334"
   [nm costs]
-  (and (some? nm) (ends? nm "__zhcap") (not (contains? costs nm))))
+  (and (some? nm) (cap-name? nm) (not (contains? costs nm))))
 
 (defn- unit-head
   "the name a K row's unit goes by in a `--load` write: the definition its span [s e) of text t is of. The session names the
@@ -2124,7 +2135,7 @@
    record of the hoisted fd__zhcap had fr's `inline` and `deps` lines and its docstring, fr's own had none, so after an edit
    of resp fr was held as unchanged and answered with the old resp inlined in it"
   [t {:keys [name s e]}]
-  (let [h (when (and (some? t) (< s e) (>= (find-bytes name "__zh" 0) 0)) (ses/def-head (subs t s e)))]
+  (let [h (when (and (some? t) (< s e) (helper-name? name)) (ses/def-head (subs t s e)))]
     (if (and h (> (count h) 0) (< (index-of-byte h 47 0) 0)) (cat* (first (split-name name)) "/" h) name)))
 
 (defn closure-owners
@@ -3130,7 +3141,7 @@
              (let [nm (:name r) raw (:raw r) span (when (some? (:span r)) (source-span r))
                    deps (mapv (fn [l] (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))
                               (let [t (read-bytes (join-path (join-path root rel) "deps"))] (if t (text-lines t) [])))]
-               (concat ["N\t" (cond (some (fn [m] (and (= 2 (get m "kind")) (< (find-bytes (mod-name m r) "__zh" 0) 0))) (:mods r)) "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
+               (concat ["N\t" (cond (some (fn [m] (and (= 2 (get m "kind")) (not (helper-name? (mod-name m r))))) (:mods r)) "v" (>= (find-bytes nm "/__form" 0) 0) "-" :else "f")
                         (fact-flags (pos? (or (:load r) 0)) (leaf-values r) (some (fn [m] (present m "rest")) (:mods r)) (some (fn [m] (= 1 (get m "kind"))) (:mods r)))
                         "\t" (after-colon (or (:span r) (:of r) "sha256:-")) "\t" (subs (or (sha-of nm) (record-digest raw)) 0 12)
                         "\t" (if (some? span) (entry-name r span) "-") "\t" nm "\n"]
@@ -3346,7 +3357,10 @@
    the file had and has, and a private body nothing names after the write is no loss. MEASURED before (2026-12-30, test/hosts/run-edit
    p2.vs to p3.vs, and a file of six forms): either (defn f ...) taken out, the write was refused and the program linked whole at every launch.
    A record that another form's takes the place of, its own form left with fewer than it had, is a loss as one with nothing in its place
-   is: a macro may define a name no text shows (session.vs twice-defined reads the texts)"
+   is: a macro may define a name no text shows (session.vs twice-defined reads the texts). What a helper's record holds (cap-name?)
+   is the file's, not its form's: it is lost when a name it makes is made nowhere after the write and something names it. MEASURED
+   before (2026-12-30, test/hosts/run-edit p2.vs to p3.vs): an edited function made p/zhcap_c_reduce ahead of the one that had made
+   it, and the write was refused as one that loses it"
   [root have made stand units recs texts]
   (let [numbered? (fn [nm] (>= (find-bytes nm "/__form" 0) 0))
         digs (delay (reduce (fn [m [src us]]
@@ -3355,7 +3369,7 @@
                                           (if (and nm (not held)) (assoc m [src nm] (if of (cat* "sha256:" of) (when (and s e t) (cat* "sha256:" (sha (subs t s e)))))) m)))
                                       m us))
                             {} (om-entries units)))
-        own? (fn [nm] (not (or (clo? nm) (private-body? nm))))
+        own? (fn [nm] (not (or (clo? nm) (private-body? nm) (cap-name? nm))))
         ;; how many records of their own the forms of text d of src have after this write: those it makes, and those it keeps
         after (fn [src d] (count (filter (fn [nm] (and (own? nm)
                                                        (= d (if (contains? @digs [src nm]) (get @digs [src nm]) (let [[s span _ of] (get have nm)] (when (= s src) (or span of)))))))
@@ -3377,14 +3391,22 @@
                             (some (fn [[k [src]]] (and (not= k nm) (not (contains? @remade k)) (or (not (contains? made src)) (contains? (get made src) k))
                                                        (let [t (read-bytes (join-path (join-path root (def-rel k)) "record"))]
                                                          (and t (contains-bytes? t (cat* (subs nm 1) "\""))))))
-                                  have)))]
+                                  have)))
+        ;; the helpers a record of the tree makes, by the first name each of its modules holds
+        caps (fn [nm] (let [t (read-bytes (join-path (join-path root (def-rel nm)) "record")) r (when t (read-record t))]
+                        (cons nm (when r (filter cap-name? (keep (fn [m] (first (leaves-of r (get m "role")))) (:mods r)))))))
+        stands? (fn [k src] (and (not (contains? @remade k)) (or (not (contains? made src)) (contains? (get made src) k))))
+        caps-after (delay (into (set (for [[_ us] (om-entries units) u us :when (not (:held @u)) i (idxs-of u) :let [[_ l] (first (:leaves (nth recs i)))] :when (and l (cap-name? l))] l))
+                                (mapcat (fn [[k [src]]] (when (and (cap-name? k) (stands? k src)) (caps k))) have)))]
     (vec (sort (for [[nm [src span _ of]] have
                      :let [d (or span of)]
                      :when (and (contains? made src) (some? d) (not (clo? nm)) (contains? (get stand src #{}) d)
-                                (or (not (contains? (get made src) nm)) (let [by (get @digs [src nm])] (and (some? by) (not= by d) (not (numbered? nm)) (short? src d))))
+                                (or (not (contains? (get made src) nm)) (let [by (get @digs [src nm])] (and (some? by) (not= by d) (not (numbered? nm)) (or (cap-name? nm) (short? src d)))))
                                 (or (not (numbered? nm)) (short? src d))
                                 (not (some expands? (by-form src d)))
-                                (or (not (private-body? nm)) (named? nm)))]
+                                (cond (cap-name? nm) (some (fn [h] (and (not (contains? @caps-after h)) (named? h))) (caps nm))
+                                      (private-body? nm) (named? nm)
+                                      :else true))]
                  [src nm])))))
 
 (defn- held-record

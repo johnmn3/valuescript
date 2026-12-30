@@ -60,3 +60,21 @@
         after {"k/__form1" f "k/__form2" say "k/f" f2 "k/__form3" f2 "k/__form4" say}]
     (is (= [["k.clj" "k/f"]] (left now once after [])))
     (is (= [] (left now once (assoc after "k/__form1000001" f body f) [])))))
+
+;; what a loop's guard keeps a function's value under is made by the first form of the file that needs it. MEASURED before
+;; (2026-12-30, test/hosts/run-edit p2.vs to p3.vs): made by an edited function ahead of the one that had made it, a loss
+(deftest a-helper-another-form-makes
+  (let [g "(defn g [v] (reduce + 0 (map inc v)))" now (str "(ns k)\n" f "\n" g)
+        before {"k/f" f "k/zhcap_c_reduce" g "k/g" g}]
+    (testing "the form before it makes it now"
+      (is (= [] (left now before {"k/f" f "k/zhcap_c_reduce" f "k/g" g} [[100 "k/zhcap_c_reduce"]]))))
+    (testing "made nowhere, and named"
+      (is (= [["k.clj" "k/zhcap_c_reduce"]] (left now before {"k/f" f "k/g" g} [[100 "k/f"] [200 "k/zhcap_c_reduce"]]))))
+    (testing "made nowhere, and named by nothing"
+      (is (= [] (left now before {"k/f" f "k/g" g} [[100 "k/f"]]))))))
+
+;; the row of a form that has one first is the definition's: its `deps` lines are read from the definition's record
+(deftest the-row-of-a-form-with-a-helper-is-the-definition-s
+  (let [t "(defn g [v] (reduce + 0 (map inc v)))" row (fn [nm] (@#'records/unit-head t {:name nm :s 0 :e (count t)}))]
+    (is (= "k/g" (row "k/reduce__zhcap")))
+    (is (= "k/g" (row "k/zhcap_c_reduce")))))

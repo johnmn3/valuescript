@@ -144,7 +144,7 @@
 (defn names-made
   "the names the definitions of a deps-part give namespace n, each once, in the order the file makes them: a definition's own
    (one with a rest arm alone stands as that arm's record, `\\x01va<ns>/<name>`), and before it each helper its form lifted out
-   (`<head>__zhcap`), a record or not. A namespace taken whole (:refer :all) writes its names in an order that depends on the one
+   (records/cap-name?), a record or not. A namespace taken whole (:refer :all) writes its names in an order that depends on the one
    they were given in: MEASURED 2026-12-27, given sorted, selmer.tags' own ns record came out other than the first launch's"
   [t n]
   (let [own (str n "/")
@@ -155,7 +155,7 @@
         (cond
           (nil? l) (vec (distinct (remove (fn [x] (str/starts-with? x "__form")) (keep bare (concat out held (when at [at]))))))
           (str/starts-with? l "N\t") (recur (next ls) [] (last (str/split l #"\t" -1)) (into out (concat held (when at [at]))))
-          (and (str/starts-with? l "D ") (str/ends-with? l "__zhcap")) (recur (next ls) (conj held (.slice l 2 (.-length l))) at out)
+          (and (str/starts-with? l "D ") (records/cap-name? l)) (recur (next ls) (conj held (.slice l 2 (.-length l))) at out)
           :else (recur (next ls) held at out))))))
 
 (defn- built-on

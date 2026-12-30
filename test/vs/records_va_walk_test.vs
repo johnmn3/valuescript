@@ -73,6 +73,7 @@
 ;; A LIFTED HELPER NAMES NO STATEMENT (vs.toolchain.records lifted-cap?): a cap with no certificate came with a statement
 (deftest a-lifted-helper-names-no-statement
   (is (true? (boolean (records/lifted-cap? "m/reduce__zhcap" {}))))
+  (is (true? (boolean (records/lifted-cap? "m/zhcap_c_reduce" {}))))
   (is (false? (boolean (records/lifted-cap? "m/reduce__zhcap" {"m/reduce__zhcap" ["cost v1 resources=blocks"]}))))
   (is (false? (boolean (records/lifted-cap? "m/reduce" {}))))
   (is (false? (boolean (records/lifted-cap? nil {})))))
