@@ -624,6 +624,23 @@
                                     (or (empty? could) (some (fn [[c _]] (contains? (took c) f)) could)))))]
         (into {} (keep (fn [[f c p before?]] (when (if before? (contains? (took c) f) (may? f)) [c p])) turns))))))
 
+(defn- plain "a definition's name less its namespace, a constructor's as its type's: `m/map->R` is R" [n]
+  (let [s (if (or (= n "/") (str/ends-with? n "//")) "/" (.slice n (inc (.lastIndexOf n "/")) (.-length n)))]
+    (cond (str/starts-with? s "map->") (.slice s 5 (.-length s)) (and (> (.-length s) 2) (str/starts-with? s "->")) (.slice s 2 (.-length s)) :else s)))
+
+(defn callers
+  "of a file's forms (texts), the names of the definitions whose text names one of changed (names), itself or through others of the
+   file. made: a form -> the names of the definitions its records hold. A caller can hold a copy of its loop's or its reduce's step
+   function (analyzer.vs, the keyed-state pass, which copies within a namespace alone), and its record keeps no stamp of it.
+   MEASURED before (2026-12-30): a step edited from 0.5 to 2.0 to 4.0, the file printed 5.0 all three times, exit 0. A name in a
+   string or a comment counts: that can only compile more"
+  [forms made changed]
+  (loop [new (set (map plain changed)) hit #{}
+         todo (into [] (keep (fn [f] (let [ns (made f)] (when (seq ns) [(set (map plain (shorts-of (tokens f)))) ns])))) forms)]
+    (let [names? (fn [[words _]] (some new words))
+          more (into [] (comp (filter names?) (mapcat second)) todo)]
+      (if (empty? more) hit (recur (set (map plain more)) (into hit more) (vec (remove names? todo)))))))
+
 (def ^:private tail-heads
   "the heads whose last form is their value, as the compiler's fresh bit reads them (analyzer.vs lu-tail-fresh?)"
   #{"defn" "defn-" "do" "let" "let*" "loop" "loop*" "when" "when-not" "when-let" "when-some" "if" "if-not" "if-let" "if-some" "cond" "case"})

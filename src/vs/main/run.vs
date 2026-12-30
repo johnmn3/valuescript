@@ -262,6 +262,9 @@
     (when (fs/write-file (str tmp ".list") (str "root " rec "\n" (records/run-order units (atom #{}))))
       (reset! building [(h/proc-spawn [(b/aot ctx) "--records" (str tmp ".list") tmp] {:in :null :out :null :err :null}) tmp]))))
 
+(defn- writing "the file that names the callers (plan/callers) a harvest writes anew; it is there while it writes" [rd] (str rd "/writing"))
+(defn- cut-off "what a run that was ended while it wrote had left to be written anew" [rd] (vec (remove str/blank? (str/split-lines (or (fs/read-text (writing rd)) "")))))
+
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
    its dump the whole program (the caller links it, build.vs session-link!, and removes it), or true when the dump is no
@@ -279,7 +282,7 @@
    <rec>/../harvest.unplaced, the writer's lines for the units it kept no record of: the records do not hold the whole
    program, so it is said, and a launch does not start from them. MEASURED before (2026-12-26): the writer's lines were
    discarded with the rest of its report, 102 of usermanager's 144 files among them"
-  [ctx img key lay rec {:keys [steps types stream lacks] known :first} eve whole? stamp!]
+  [ctx img key lay rec {:keys [steps types stream lacks callers] known :first} eve whole? stamp!]
   (let [rd (fs/dirname rec) w (str rd "/work") dumped (str rd "/dumped")]
     (fs/rm-rf w)
     (fs/rm-rf dumped)
@@ -331,6 +334,8 @@
               false)
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat rows)) "\n"))
               (plan/aside! rd)
+              ;; a run ended between two of these writes would leave a caller's old record beside the new one of what it copied
+              (when (seq callers) (fs/write-file (writing rd) (str/join "\n" (map (fn [n] (.slice n (inc (.lastIndexOf n "/")) (.-length n))) callers))))
               (let [report (with-out-str (records/write lay w (str w "/harvest.rows") rec
                                                         (cond-> (into (conj mapping (str "--minter=" key) (str "--made=" rd "/made") "--load") (map (fn [i] (str "--inst=" i)) insts))
                                                           (seq ovf) (conj "--overflow=throw"))
@@ -354,6 +359,7 @@
                    (fs/unlink (str rd "/harvest.unplaced")))
                  (fs/unlink (str rd "/plan.aside"))
                  (stamp!)
+                 (fs/unlink (writing rd))
                  (fs/unlink (str rd "/harvest.refused"))
                  (step! rd "records stamped")
                  (if (and whole? (pos? (or (fs/size (str w "/p.rec")) 0))
@@ -803,11 +809,16 @@
               (let [parts (if (seq edited) (mapv (fn [u] [(:logical u) (plan/deps-part rd (:logical u))]) units) [])
                     part-of (into {} parts)
                     gone (vec (mapcat (fn [[l u]] (let [now (set (:digs u))] (map :name (remove (fn [d] (contains? now (:dig d))) (plan/defs-in (get part-of l)))))) edited))
-                    against (if (seq gone) (plan/dependents parts gone true) {})
+                    callers (into #{} (mapcat (fn [[l u]] (let [ds (group-by :dig (plan/defs-in (get part-of l))) now (set (:digs u))]
+                                                            (plan/callers (:forms u) (fn [f] (map :name (get ds (ses/sha f))))
+                                                                          (into (vec (mapcat (fn [[d vs]] (when-not (contains? now d) (map :name vs))) ds))
+                                                                                (keep (fn [f] (when-not (contains? ds (ses/sha f)) (ses/def-head f)))) (:forms u))))))
+                                  edited)
+                    against (if (or (seq gone) (seq callers)) (plan/dependents parts (into gone callers) true) {})
                     ;; and those a form added or taken away above them, or above what they call, makes to be built otherwise
                     turned (let [now (fn [l] (or (fs/read-text (str lay "/" l)) ""))]
                              (plan/turned parts (set (keys edited)) (fn [l] (if-let [u (get edited l)] (:old u) (now l))) (fn [l] (if-let [u (get edited l)] (:text u) (now l)))))
-                    stale (-> (set gone) (into (keys against)) (into (keys turned)))
+                    stale (-> (set gone) (into callers) (into (keys against)) (into (keys turned)))
                     had (fn [l] (into none (map :dig (plan/defs-in (get part-of l)))))
                     new? (fn [[l u]] (some (complement (had l)) (:digs u)))
                     first-loaded (-> (into (set (vals against)) (vals turned))
@@ -853,7 +864,7 @@
                         hv (if (empty? loaded) true
                                (do (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str (if-let [e (get edited l)] (count (remove (had l) (:digs e))) 0) " " l "\n"))
                                                                                          (filter loaded (map :logical units)))))
-                                   (reach-harvest! ctx img key lay rec (fn [more] (inc-steps rd lay rec img files loaded fns whole (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
+                                   (reach-harvest! ctx img key lay rec (fn [more] (assoc (inc-steps rd lay rec img files loaded fns whole (stream-bundle ctx) (j/java-builtin ctx) more) :callers callers)) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
                         _ (when (string? hv) (fs/rm-rf hv))
                         _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
                         none (none-of rd)
@@ -978,7 +989,9 @@
                     (lines-of-files f names (map (fn [l] (str (get marks l) " " l)) (:taken got))))))
             _ (when-not unfit?
                 (meaning-check! ctx rd rec munits marks))
-            p0 (when-not unfit? (part))
+            anew (fn [p names] (if (empty? names) p (assoc p :fresh (filterv (fn [n] (not (contains? names n))) (:fresh p)) :stale (into (vec (:stale p)) names))))
+            cut (set (cut-off rd))
+            p0 (when-not unfit? (let [p (part)] (anew p (set (filter (fn [n] (contains? cut (.slice n (inc (.lastIndexOf n "/")) (.-length n)))) (:fresh p))))))
             h0 (when p0 (held nil))
             changed (when p0 (changed-files units p0 h0 (none)))
             _ (step! rd "files laid out, records read")
@@ -987,6 +1000,16 @@
             partial (str rd "/partial")
             partial? (and (seq changed) (= (fs/read-text partial) @texts))
             need? (and (seq changed) (not partial?))
+            callers (if (and need? (seq (:fresh p0)))
+                      (let [of (fn [n] (:record (get (:infos p0) n)))
+                            stale (group-by (fn [n] (:source (of n))) (:stale p0)) fresh (group-by (fn [n] (:source (of n))) (:fresh p0))]
+                        (into #{} (mapcat (fn [u] (let [l (:logical u) ds (group-by (fn [n] (let [s (or (:span (of n)) "")] (.slice s (inc (.indexOf s ":")) (.-length s)))) (get fresh l))]
+                                                    (when (seq ds)
+                                                      (plan/callers (:forms u) (fn [f] (get ds (ses/sha f)))
+                                                                    (into (vec (get stale l)) (keep (fn [f] (when-not (contains? ds (ses/sha f)) (ses/def-head f)))) (:forms u)))))))
+                              (filter (fn [u] (contains? changed (:logical u))) units)))
+                      #{})
+            p0 (anew p0 callers)
             stem (fs/stem logical)
             ;; THE LINKED PROGRAM, reused: the link is a function of the fresh records it installs (bkey), each definition
             ;; no installed record holds (its own content: a value definition, or one the harvest refused, is compiled by
@@ -1135,8 +1158,9 @@
                whole-of (fn [loaded]
                           (let [taken (taken-whole (fn [l] (:all (get marks+ l))) loaded)]
                             (into {} (keep (fn [u] (let [l (:logical u)] (when (and (contains? taken l) (not (contains? loaded l)) (not= "user" (:ns u))) [l (:ns u)]))) munits))))
-               steps-for (fn [loaded] (fn [more] (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
-                                                            (whole-of loaded) eve (j/java-builtin ctx) more)))
+               steps-for (fn [loaded] (fn [more] (assoc (inc-steps rd lay rec img files loaded (group-by (fn [n] (:source (:record (get (:infos p0) n)))) (inc-defs p0))
+                                                                   (whole-of loaded) eve (j/java-builtin ctx) more)
+                                                        :callers (into callers cut))))
                ;; ONE SESSION compiles them all. MEASURED (2026-12-29, usermanager's first launch, 4 cores, one run each): three sessions
                ;; at once 460,982 ms to the first page, one 444,321: what the sessions won, writing records twice and a second plan lost
                stamped (atom nil)   ;; the records as their stamping read them, after the last of them was written
