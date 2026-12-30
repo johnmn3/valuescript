@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 46852222,
-  "sha256": "ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b",
+  "bytes": 46414369,
+  "sha256": "db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 40391
+    "published": 40054
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "6418e5a0ac991f0cfd5fe3673ffea432503d7c53816b1cf19265be995e6cbd31",
-    "rows": 12629,
-    "bytes": 659968,
+    "sha256": "cfda91dfb1ea0548fa924afb88f909b4deb390b6f9f5e7416be4266211758347",
+    "rows": 12606,
+    "bytes": 659136,
     "sigSourceDefault": 8650
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "069ca6930c1d63be37ac3717c641e36cf3f780026b9afadefd0e424b107b6d65"
+    "sha256": "c1fdebf848c855842149bbfbb52ab5119efe32c18b0ec61e8f595f2ad73e2a34"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -8947,7 +8947,7 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "7b42cd94d44dac5a5d5d29b84eba5c613444d457",
+    "sourceCommit": "a106ad2fbe771cab45e4849e3ff60606a6740142",
     "corpus": {
       "vs/src/vs/reader.vs": "f7c31bec0fa1b645c477b6660a7ba3cd2fc1d954483b5bc7828f5901d9f90066",
       "vs/src/vs/ir.vs": "95235afdb5df5a3d0da430141d1dcba6295f41a8fa5498a930e795727b60d244",
@@ -8972,10 +8972,10 @@
       "sha256": "c19284265accf2695539a437abe88f2ea5cd7ef290957b39dca262c80402af39",
       "bytes": 2067642,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f"
+      "wasSha256": "ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b"
     },
     "method": "by-form",
-    "records": 10255,
+    "records": 10184,
     "kept": [],
     "orphans": [],
     "dropped": []
