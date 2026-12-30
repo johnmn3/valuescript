@@ -2057,6 +2057,31 @@
   (let [h (when (and (some? t) (< s e) (>= (find-bytes name "__zh" 0) 0)) (ses/def-head (subs t s e)))]
     (if (and h (> (count h) 0) (< (index-of-byte h 47 0) 0)) (cat* (first (split-name name)) "/" h) name)))
 
+(defn closure-owners
+  "how the record a lifted closure's record is of is found, over a session's recs ({:form :name :leaves}, in order; win: a
+   record's request, in-req?: is a request one of this write's): (f i) -> the index of a record that names record i's
+   closure, or nil. load?: the first in its request and of its form's number, else the last before it in a request of this
+   write and of its form's number, else the first in its own, else the first of the session. MEASURED before (2026-12-27,
+   usermanager): the text of one closure of instaparse.abnf/abnf-transformer and of the one in instaparse.core/parser that
+   pops its bindings is also an installed record's (cohost.core's), so both closures had no request and stood alone as units
+   with no name and no form: RECORDS-UNPLACED. The closures a session still holds after its last file it writes in a request
+   of their own (`emit`), which is no file's; one can name another there. MEASURED before (2026-12-30): `(println (binding
+   [*x* 2] *x*))`, whose closure that pops the bindings is cohost.core's too, got no record of it and the program stopped,
+   `RUN-TRIP form 5 clo-349b958877a0a9fb`"
+  [recs win in-req? load?]
+  (let [mine? (fn [w] (and (some? w) (in-req? w)))
+        at (reduce (fn [m [i r]]
+                     (let [w (when load? (win i)) f (:form r)
+                           add (fn [m k] (if (contains? m k) m (assoc m k i)))]
+                       (reduce (fn [m [_ t]]
+                                 (if (and (starts? t "clo-") (not= t (:name r)))
+                                   (let [m (add m t) m (if load? (add m [w f t]) m)] (if (mine? w) (assoc m [f t] (conj (get m [f t] []) i)) m))
+                                   m))
+                               m (:leaves r))))
+                   {} (map-indexed vector recs))]
+    (fn [i] (let [r (nth recs i) t (:name r) f (:form r) w (when load? (win i)) here (get at [w f t])]
+              (or (when (mine? w) here) (last (take-while (fn [j] (< j i)) (get at [f t]))) here (get at t))))))
+
 (defn- units-of
   "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
    source -> [unit atom …]. insts: the requests, past the first mapped one, that installed records too (`write --inst=`):
@@ -2181,33 +2206,17 @@
                 :else
                 (do (when (and (clo? nm) (not (contains? @kcov i))) (swap! orphan conj i))
                     (recur (inc i) nil))))))))
-    (let [owner (reduce (fn [m [i r]]
-                          (reduce (fn [m [_ t]] (if (and (starts? t "clo-") (not (contains? m t)) (not= t (:name r))) (assoc m t i) m)) m (:leaves r)))
-                        {} (map-indexed vector recs))
-          wlo (b/sort-by-index (fn [x y] (tuple< x y)) (mapv (fn [[rid lo _]] [lo rid]) starts))
+    (let [wlo (b/sort-by-index (fn [x y] (tuple< x y)) (mapv (fn [[rid lo _]] [lo rid]) starts))
           wlo-lo (mapv first wlo)
           win (fn [i] (let [j (dec (bisect-right wlo-lo i))] (when (>= j 0) (second (nth wlo j)))))
-          ;; load?: a closure's owner in its own form comes before the session's first record that names the same text.
-          ;; MEASURED before (2026-12-27, usermanager): the text of one closure of instaparse.abnf/abnf-transformer and of
-          ;; the one in instaparse.core/parser that pops its bindings is also an installed record's (cohost.core's), so
-          ;; both closures had no request and stood alone as units with no name and no form: RECORDS-UNPLACED
-          own (if load?
-                (reduce (fn [m [i r]]
-                          (let [w (win i)]
-                            (if (and (some? w) (in-req? w))
-                              (reduce (fn [m [_ t]] (let [k [w (:form r) t]] (if (and (starts? t "clo-") (not= t (:name r)) (not (contains? m k))) (assoc m k i) m)))
-                                      m (:leaves r))
-                              m)))
-                        {} (map-indexed vector recs))
-                {})
+          owner-of (closure-owners recs win in-req? load?)
           py-or (fn [& xs] (some (fn [x] (when (and (some? x) (not= x 0)) x)) xs))
           home (fn home [i depth]
                  (let [r (rec i) nm (:name r)
                        dr (when (and (named-kind? r) (not (clo? nm)) (> (count nm) 0))
                             (py-or (get vdef nm) (when (va? nm) (get vdef (subs nm 3))) (when (va? nm) (get vdef (subs nm 1))) (get firstleaf nm)))]
                    (cond (and (some? dr) (in-req? dr)) dr
-                         (and (clo? nm) (< depth 12) (contains? own [(win i) (:form r) nm])) (home (get own [(win i) (:form r) nm]) (inc depth))
-                         (and (clo? nm) (< depth 12) (contains? owner nm)) (home (get owner nm) (inc depth))
+                         (and (clo? nm) (< depth 12) (some? (owner-of i))) (home (owner-of i) (inc depth))
                          :else (let [w (win i)] (when (and (some? w) (in-req? w)) w)))))]
       (doseq [i @orphan]
         (let [h (home i 0)]

@@ -96,6 +96,10 @@
 (launch-of! "n.vs" [] "from stdin\n" (str seen "\nnil from stdin") 0 "forms whose order matters")
 (let [r (launch-of! "n.vs" ["a" "b"] "from stdin\n" (str seen "\n(\"a\" \"b\") from stdin") 1 "arguments, stdin, an error nobody catches")]
   (when-not (str/includes? (:err r) "no one catches this") (swap! bad inc) (println (str "FAIL its message is not on stderr: `" (:err r) "`"))))
+;; a statement's closure whose text a function of cohost.core has too (the one that pops the bindings), twice in one file.
+;; MEASURED before (2026-12-30): no record of it was written and the first run stopped, `RUN-TRIP form 5 clo-349b958877a0a9fb`
+(put! "t.vs" "(ns t)\n(def ^:dynamic *x* 1)\n(println (binding [*x* 2] *x*))\n(println (try (binding [*x* 3] *x*) (finally (println *x*))))\n(println (mapv (fn [x] (binding [*x* x] *x*)) [4 5]))\n")
+(launch-of! "t.vs" [] nil "2\n1\n3\n[4 5]" 0 "a binding at the top of a file")
 (fs/rm-rf dir)
 (println (str "RESULT: " (if (= 0 @bad) "PASS" (str "FAIL (" @bad " launches)"))))
 (System/exit (if (= 0 @bad) 0 1))

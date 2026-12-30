@@ -40,3 +40,28 @@
     (is (nil? (get at [5 1])) "another request's root 1 is another form")
     (is (nil? (get (records/form-units spans zrows [[4 "rest arm" nil nil]]) 4)) "no row places it")
     (is (= [1 0 nil 25 68] (get (records/form-units spans zrows [(into [4 "rest arm"] (drop 2 (get at [4 1])))]) 4)))))
+
+;; the session holds cohost.core's record (0) that names clo-pop, and makes: a file's statement (2) and function (3) with its
+;; closure (4), a second file's statement (5), and in a request of no file (9, `emit`) the closures it still held: the first
+;; statement's (6, 7) and the second's (8)
+(deftest a-closure-is-of-the-form-that-made-it
+  (let [r (fn [form name & leaves] {:form form :name name :leaves (vec (map-indexed vector leaves))})
+        recs [(r 1 "cohost.core/with-bindings*" "clo-pop") (r 1 "clo-pop" "cohost.core/pop")
+              (r 2 "" "p/*x*" "clo-body" "clo-pop") (r 3 "p/f" "clo-pop") (r 3 "clo-pop" "cohost.core/pop")
+              (r 4 "" "clo-pop")
+              (r 2 "clo-body" "p/*x*") (r 2 "clo-pop" "cohost.core/pop") (r 4 "clo-pop" "cohost.core/pop")]
+        win (fn [i] (cond (< i 2) 1 (< i 5) 4 (< i 6) 6 :else 9))
+        of (records/closure-owners recs win #{4 6} true)]
+    (is (= 2 (of 6)))
+    (is (= 2 (of 7)) "the statement's, not the core's")
+    (is (= 3 (of 4)) "its own request's and form's comes first")
+    (is (= 5 (of 8)) "another file's is another's")
+    (is (= 0 (of 1)) "the core's own")
+    (is (nil? (of 2)))
+    (testing "a closure in a closure, both held to the end"
+      (let [recs [(r 1 "cohost.core/with-bindings*" "clo-pop") (r 2 "" "clo-f") (r 2 "clo-pop" "cohost.core/pop") (r 2 "clo-f" "clo-pop")]
+            of (records/closure-owners recs (fn [i] (get [1 4 9 9] i)) #{4} true)]
+        (is (= 3 (of 2)))
+        (is (= 1 (of 3)))))
+    (testing "without --load: the session's first"
+      (is (= 0 ((records/closure-owners recs win #{4 6} false) 7))))))
