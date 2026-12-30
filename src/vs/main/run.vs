@@ -996,7 +996,7 @@
             link-of (fn [ldir] {:dir ldir :stem stem :rec rec :lay lay})
             ;; THE RECORDS' RUN of what the tree holds, when it holds the whole program: h is held's
             keep-units! (fn [p h]
-                          (let [at (second (records/named-records rec [])) lim (when (ses/builder-types? img) (ses/type-limit img))]
+                          (let [at (:closures h) lim (when (ses/builder-types? img) (ses/type-limit img))]   ;; as held read them
                             (every? (fn [u] (plan/keep-unit! rd rec (:logical u) (get (:units h) (:logical u)) at (fn [n] (:record-sha (get (:infos p) n))) lim true)) units)))
             keep-plan! (fn [kept?]
                          (let [none (none)]

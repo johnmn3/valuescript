@@ -1469,7 +1469,13 @@
    those with a rest parameter; arity its row count (64 + its parameters, a closure's captures among them; | 65536 a rest
    parameter), a statement's its form (0 here: the list's composer numbers them). -> [[named-late? function? name line] …]"
   [rel r]
-  (let [shas (reduce (fn [m l] (if (starts? l "module ") (let [f (fields l)] (assoc m (nth f 1) (after-colon (nth f 3)))) m)) {} (lines (:raw r)))
+  (let [raw (:raw r)
+        ;; its `module` lines found by their first word (the record's own first line is none): the leaf lines after them are most of
+        ;; it, and no list of those is made
+        shas (loop [p (find-bytes raw "\nmodule " 0) m {}]
+               (if (< p 0) m
+                   (let [e (line-end raw (inc p) (count raw)) f (fields (subs raw (inc p) e))]
+                     (recur (find-bytes raw "\nmodule " e) (assoc m (nth f 1) (after-colon (nth f 3)))))))
         late (and (= (:order r) 1000000) (not (starts? (:name r) "clo-")))]
     (mapv (fn [m]
             (let [k (get m "kind") fn? (not (contains? #{0 2} k)) rest? (some? (present m "rest"))
@@ -1486,7 +1492,7 @@
    first read of a record as a map stopped `RUN-TRIP form 30 cmp.lib/Pt--vs-mat`"
   [ls]
   (let [fs (filterv second ls)
-        ns (mapv (fn [l] (str (nth (str/split (nth l 3) #" ") 3) " " (nth l 2))) (remove (fn [l] (starts? (nth l 2) "clo-")) fs))]
+        ns (mapv (fn [l] (str (nth (fields (nth l 3)) 3) " " (nth l 2))) (remove (fn [l] (starts? (nth l 2) "clo-")) fs))]
     (if (= (count ns) (count (set ns))) (into fs (remove second ls)) (vec ls))))
 
 (defn- source-lines
@@ -2953,13 +2959,13 @@
 
 (defn program-run
   "the units (file-unit) of a program's files ([[source text] …], in load order) from the records tree at root
-   -> {:units {source unit} :missing [[source form-index] …]}"
+   -> {:units {source unit} :missing [[source form-index] …] :closures {a closure's name [relpath record]}, all there are, as read}"
   [root files empty]
   (let [by-src (reduce (fn [by [rel _ raw]] (let [r (read-record raw)] (update by (:source r) (fn [v] (conj (or v []) [rel r])))))
                        {} (all-defs root))
         clo-rec (into {} (for [[_ v] by-src [rel r] v :when (clo? (:name r))] [(:name r) [rel r]]))
         units (mapv (fn [[src text]] [src (file-unit (get by-src src []) text empty clo-rec)]) files)]
-    {:units (into {} units)
+    {:units (into {} units) :closures clo-rec
      :missing (vec (mapcat (fn [[src u]] (map (fn [i] [src i]) (:missing u))) units))}))
 
 (defn named-records
