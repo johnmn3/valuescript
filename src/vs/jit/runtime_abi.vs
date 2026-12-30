@@ -1436,7 +1436,8 @@
                 fenv (vs.jit-wasm/w5-fn-sc-env-for mb fenv0 sc cxf pslots ps (ir-body fn))
                 ;; THE PARAMETER EDGE (L12 C4-1b) below: a frame (no recur) whose env carries a guard mask is guarded. THE RAW
                 ;; INSTANCE (U2 step 4): the guarded longs' slots when a signature qualifies, watched in $entry's rung walk
-                gd (and (not rec?) (> (vs.jit-wasm/w5-guard-mask fenv) 0))
+                ;; THE DOUBLE PARAMETER (jit_wasm.vs w5-guard-fmask; second wave 2026-12-18, NOT BUILT): its mask guards a frame too
+                gd (and (not rec?) (or (> (vs.jit-wasm/w5-guard-mask fenv) 0) (> (vs.jit-wasm/w5-guard-fmask fenv) 0)))
                 rs (if gd (vs.jit-wasm/w5-typed-raw-slots-of fenv ts) nil)]
             (when sc (vs.jit-wasm/w5-emit-sc-open-for mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) (ir-body fn)))
             (when cxf (vs.jit-wasm/w5-emit-cx-keep-ps mb fenv0 (vs.jit-wasm/w5-sc-base mb fenv0) pslots ps))

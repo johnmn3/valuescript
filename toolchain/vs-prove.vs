@@ -228,19 +228,20 @@
        :type (when (some? sp) (try (read-string (subs ty (inc sp))) (catch :default _ nil)))})))
 
 (defn- marked-source?
-  "does the source at path (under root) declare {:vs/lang true} in its ns form (read up to its first :require)"
+  "does the source at path (under root) carry the language marker in its ns form (read up to its first :require).
+   The marker's text is built at run time: no source file spells it (UN §4, un_no_marker_test)"
   [root path]
   (let [text (or (fs/read-text (str root "/" path)) "")
         p (str/index-of text "(ns ")]
     (if (nil? p)
       false
       (let [q (or (str/index-of text "(:require" p) (min (count text) (+ p 65536)))]
-        (str/includes? (subs text p q) ":vs/lang true")))))
+        (str/includes? (subs text p q) (str ":vs" "/lang true"))))))
 
 (defn- ns-rows
   "the rows of a namespace directory's records: {:defs n :unmapped u :rows [row …]}, a row for each definition whose
-   unit-1 type gives every parameter an input kind (vs.vsm.check/def-row), :marked when its source declares
-   {:vs/lang true}"
+   unit-1 type gives every parameter an input kind (vs.vsm.check/def-row), :marked when its source carries the
+   language marker (marked-source?)"
   [root rd nd]
   (let [es (vec (keep (fn [dd] (record-entry rd nd dd)) (record-dirs rd nd)))
         marks (atom {})

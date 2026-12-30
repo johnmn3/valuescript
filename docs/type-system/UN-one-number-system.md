@@ -3665,3 +3665,116 @@ two died in the build tool, not in the compiler, for one reason.
   clear it (their statements store their own map). The declared defn's assertions and the watch count pass.
 - **Next:** landing 32, link only over these records. The pair is an intermediate: its twelve files are not committed
   here (`r8-artifacts/ts-gen2-dde1b373`).
+
+### L2 read from the code at `97c8a4f76d7`, 2026-12-18 (through 11:20 AM ET): N.6's seven items, the carriers, the byte cuts other units' merges brought in
+
+Read and written in a worktree of `97c8a4f76d7` (sparse, no `records/`), with no compiler run: nothing below was
+built, nothing was tested, nothing is committed. The coordinator's commit after this base, which puts the marker back
+on the ns forms of the 70 marked files of `toolchain/eve-closure.txt` so the installed compiler can mint them for this
+one landing, is not in this tree and is not counted here; no ns form was edited.
+
+**N.6, item by item (file and definition).**
+
+1. *The corpus rewritten, the marker dropped.* The thirteen ns forms carry no marker: in tree. The rewrite was not
+   complete for code that other units' branches, written against a marked corpus, merged after L2's last reading
+   (units 1, 3 and 5 in `src/vs/analyzer.vs`): eight forms cut or counted a string by chars at an index that counts
+   bytes. Written 2026-12-18, NOT BUILT, NOT TESTED, each by §2.6's table (`subs` at a byte index → `vs.core/byte-subs`,
+   `count` beside `.charCodeAt` → `vs.core/byte-count`):
+   - `eo-split`, `eo-int`, `eo-parse-entry` (the index is `string-length`'s);
+   - `pl-edn-str` (the bound is `string-length`'s);
+   - `ty-str-lt`, `ty-tok`, `ty-esc`, `ty-pk-lt` (the loop reads `.charCodeAt`).
+
+   Each answers as before for ASCII text and changes only for text holding a character of two or more bytes, where it
+   answers again what the marked corpus answered. They are corpus edits: they join the landing's change list (rule 22).
+   The other additions to the corpus since `55d39ab06a8` (3,129 added lines, read by grep for `/`, the bit operations,
+   `quot`/`rem`/`mod`, the casts, the hints and float literals) need no rewrite by this reading: `eo-lab` and
+   `pl-row-within?` work on small non-negative values, the same at 32 and 64 bits. E1's simplifications (the no-64-bit
+   rule, `w5-guard-bit`) were not attempted: their bar is byte identity, which no reading shows.
+2. *The readers gone.* In tree. `nsc-lang?`, `text-chars-ns?` and `vs-declare-lang` have no definition (comments name
+   them at `analyzer_scope.vs` and `kernel/wasm/boot.vs`); `num-ns?` is `(not (cljs-lowering? ns))`; `user-def-meta?`
+   answers true for every named namespace; `fn-arities-error` checks every namespace; `gd-site?` is `(java-lowering?
+   ns)`; the three-operand `.indexOf` / `.lastIndexOf` arm and `java-served-node`'s string arms keep `java-lowering?`
+   alone; `subs-call-name`, `num-literal-node`, `quote-num-kind`, `text-full-name` and `text-core-name` test only
+   `cljs-lowering?`. Q2, read by a scan of the thirteen files: every own-namespace name that has no `def` (core 495,
+   analyzer 23, jit_wasm 6, analyzer_scope 4, backend 1, runtime_abi 1) is spelled qualified at every use. The shipped
+   `.names` / manifest and the front seed still hold the old names until the landing re-makes them. The comment above
+   `num-param-conv` still speaks of "a user namespace's alone"; it was left (a comment, in a file other units edit).
+3. *The marked-model emitters.* NOT WRITTEN (no deletion). Still in `src/vs/jit_wasm.vs`: `w5-arith-rt`,
+   `w5-arith-rt-n`, `w5-fold-safe-int-lit?`, mode 2 of `w5-rung-scan`, `w5-intrinsic-numeric-call?`,
+   `w5-body-rung-frame?`; and `src/vs/jit/wasm_numtype.vs`, read from `expr-machine-type` / `w13-expr-mt`. The reason:
+   item 3 deletes them "with a census of zero uses", the census is a compile, and by reading they have uses — a CLJS
+   dialect namespace keeps the intrinsic `+` (`num-ns?` is false there), and the qualified spellings `vs.core/=` and
+   `vs.core/+` in test/vs (attestation, merkle_eq, merkle_sorted) reach the intrinsic path. The corpus stays thirteen
+   files; `docs/build.md`, `scripts/check-artifact-freshness` and `toolchain/core-set.tsv` are unchanged.
+4. *The generators.* In tree, each a removal: `src/vs/main/compose.vs` has no `lang-ns-src?` (it has
+   `qualify-siblings`, `multi-arity-carry`, `top-level-defs`, `carried-data`); `scripts/vs-wasm-leg` `carried_data`,
+   `toolchain/chain` `ns_form`, `scripts/check-member-arity`, `scripts/check-compiler-lints` and
+   `src/repl/gen-vocab.py` name no marker. No bash or Python was added.
+5. *The docs.* In tree: `docs/semantics.md` is headed by the one model; `docs/abi.md`, `docs/maintenance.md` and
+   `docs/binary-native.md` do not spell the marker.
+6. *The three `ns_marker_*` tests.* In tree: none of the three is in the worktree or the index.
+7. *The un tests move to `test/vs/`.* NOT WRITTEN: a parked test stays parked until it has answered on a landed pair,
+   and no pair of L2 exists.
+
+**The carriers** (`grep -rIl` of the key over the worktree). Outside `docs/type-system` and `docs/receipts`: the seven
+declared exemptions of `un_no_marker_test.vs` (five venue-w3 evidence files, two linktools fixtures), the binary
+`src/vs/main/front.wasm` [packs], and two files unit 6's branch brought in after L2's last grep:
+- `src/vs/vsm/check.vs` — two docstrings (`def-row`, `unit-n?`) spelled the marker. Reworded 2026-12-18, NOT BUILT, NOT
+  TESTED; no code changed.
+- `toolchain/vs-prove.vs` — `marked-source?` held the text as its needle, and two docstrings spelled it. The needle is
+  built at run time now (`(str ":vs" "/lang true")`, §4's own way) and the docstrings are reworded. Written
+  2026-12-18, NOT BUILT, NOT TESTED. The reader itself was kept: while the 70 files are marked again for this landing
+  it still has rows to class; it goes with them.
+
+**N.4 / N.5, the byte contract in files that had already left the marker.** A scan of 874 non-kernel `.vs` files for a
+top-level form that pairs a byte index (`.indexOf` / `.lastIndexOf` in a `vs.`-named namespace, `.charCodeAt`,
+`string-length`) with a char `subs` / `count`. Written 2026-12-18, NOT BUILT, NOT TESTED, all `subs` → `vs.core/byte-subs`
+unless said, all in `vs.`-named namespaces, none a `front.sources` row, none in `toolchain/eve-closure.txt`:
+- `src/vs/toolchain/manifest.vs`: `source-digests`, `pair-digest`, `named-functions`, `drop-list`;
+- `src/vs/toolchain/mintplan.vs`: `blanked-file`, `base-of`;
+- `src/vs/toolchain/invs_engine.vs`: `str-bytes` (`count` → `vs.core/byte-count`);
+- `toolchain/cohost-boot.vs`: `bench-emit!` (and `(count prog-mark)` → `vs.core/byte-count`: the mark holds four
+  three-byte characters, so its `count` is 8 short of its bytes whatever the input);
+- `toolchain/core-modules.vs`: `module-of`, `compiler-member?`;
+- `toolchain/mint.vs`: `ns-of`, `names-array`, `mint-pair`;
+- `toolchain/symtab.vs`: `basename`;
+- `toolchain/unresolved.vs`: `arms-main`;
+- `toolchain/vs-build.vs`: `byform-land!` (three cuts);
+- `toolchain/vs1-freeze.vs`: `tail-of`, `ns-of`, `freeze`.
+
+Left as they are, by reading: `bigdec-parts` (`base/atom.vs`), `py-repr` / `py-round` (`mintplan.vs`), `-method-name`
+(`s3_sign.vs`), `text-before?` / `canon-word` (`meter/schedule.vs`) — their text is ASCII by construction;
+`src/inspect/check.vs`, `src/inspect/launch.vs`, `src/term/demo/repl.vs`, `toolchain/test/file_test.vs` and
+`src/vs/main/java.vs` `cljs-libs` never carried the marker (`git log -S`: none), so their answers did not move with N.
+What the scan does not find: an index computed in one function and cut in another, and anything in the kernel ports.
+The ToInt32 census (§2.6's `(bit-or x 0)`): 73 text hits, 44 of them in `src/vs/kernel_collections.vs` (read as text
+by `node_shapes.vs`, never compiled), the rest comments and tests but one corpus site, `wasm-buffer-rewind`
+(`wasm_builder.vs`), whose operand is a long; left.
+
+**The parked tests** (16 files: 15 test files and `mode_keys.vs`, 92 deftests), each read against the tree. By reading,
+the tree is meant to satisfy every one once L2's pair exists, with these conditions:
+- `un_no_marker_test.vs`: `no-source-file-carries-the-marker` cannot hold while the 70 ns forms are marked again, and
+  held two more carriers before today's rewording; `the-front-seed-does-not-carry-it` needs the re-made front seed
+  [packs]; `the-index-is-readable` reads `.git/index`, so it runs in a full checkout (in a linked worktree `.git` is a
+  file) with an index of version 2.
+- `un_alloc_test.vs` `a-typed-call-and-return-allocate-nothing` is unit 2's typed entries.
+- `un_mode_test.vs`, `un_rows_test.vs`, `un_lazy_cost_test.vs` `the-rule-says-why`, `un_one_path_test.vs`,
+  `un_cut_names_test.vs` `the-sources-hold-no-bare-constant`: every source text they look for was looked for here and
+  is present (the launch word in `boot.vs`, the keys in `build.vs` / `run.vs` / `session.vs`, the 17 rows of
+  `num_rows.clj`, rule A's fifth condition at `vs-def-core`).
+- The others (`lb_nested_carry`, `un_carry_qualify`, `un_cljs_numbers`, `un_doors`, `un_front_bytes`, `un_java_arms`,
+  `un_semantics`, `un_table_mode`, `mode_keys.vs`) pin answers of running code; every function they call has a
+  definition in the tree. Nothing more can be said without a pair.
+
+**This document, corrected.**
+- The entry "L2 merged with #21's base `93048a17f3d`" says every other `subs` pairs with a `count` of the same string
+  or cuts an ASCII prefix. It does not hold for the eight forms of item 1.
+- §4 lists eight test files and gives `un_no_marker_test.vs` five deftests; the folder holds fifteen test files and it
+  has six (`every-exemption-is-current`).
+- N.4's byte contract was not met at the toolchain forms listed above.
+- N.6 item 3's condition (a census of zero) cannot be met while the CLJS dialect keeps the intrinsic path; the item
+  needs restating as "what the CLJS dialect still needs stays".
+
+**N.7.** Nothing written; it needs L2's pair. Its commands are the `command` column of §5's table, and before them
+the pair's first check and "What the pair must show" (the 677704c96 list, items 1–6, as the entry "L2's change list,
+frozen again on main `7a1a33a5e97`" restates them; it says "all fourteen" un test files, and the folder holds fifteen).

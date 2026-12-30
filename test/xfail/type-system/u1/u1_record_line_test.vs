@@ -5,7 +5,12 @@
    provenance lines (`layout`, `minter`, `order`, records.vs:197). So the digest a dependent's built/ stamp names covers
    the callee's type, and a changed callee type re-stales its callers through the existing stamps. THE SESSION reports a
    summary as an F row: `F <id> 0 0 0 0 0 <name> <text>`.
-   Red today: vs.toolchain.records has no type-line or type-row-entry, and read-record answers no :type."
+   Red today: vs.toolchain.records has no type-line or type-row-entry, and read-record answers no :type.
+   The fixture's module line, rewritten 2026-12-18: it read `module f.wasm`, which no record holds. record-text writes
+   `module <role> <role>.wasm sha256:<sha> <bytes> kind=<k>` (records.vs), and read-record's parse-module reads the
+   line's third field: on a two-field line that is `nth` at index 2 of two, the text of the wall the 2026-12-15
+   receipt records for this file (docs/receipts/2026-12-15-u1-fast.md; read from the source, not run). The line now has
+   record-text's shape. No claim changes."
   (:require [clojure.test :refer [deftest is]]
             [clojure.string :as str]
             [vs.toolchain.records :as rec]))
@@ -16,7 +21,7 @@
        "source t.vs\n"
        "span 0 20\n"
        "order 3\n"
-       "module f.wasm\n"))
+       "module fn fn.wasm sha256:00 1 kind=1\n"))
 
 (defn- with-type [t] (str base (rec/type-line t) "\n" "layout 7\n" "minter abc\n"))
 

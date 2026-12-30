@@ -1082,6 +1082,65 @@ pmt12. The other three are the next unit (below).
     elements and the box two or more processors. Its units build each slice's mapped vector on a worker. The serial
     arm is a range loop calling f1. A bound needs what the fold site allocates on the calling instance, and what its
     units allocate on the workers, which lap! does not count.
+- **The three rows of the next unit, entry of 2026-12-18. Everything below is written 2026-12-18, NOT BUILT, NOT
+  TESTED: no pair carries it, no test has run, and no count in it is measured.**
+  - **multimethod-call, the read-back: written 2026-12-18, NOT BUILT, NOT TESTED.**
+    - `src/vs/analyzer.vs`: `cost-core`'s `(= op "map")` arm renders a map literal of constants as `[:map keys vals]`
+      (it was `[:other "map"]`). `cost-multi-note!` (called from `vs-def-core`, `_mm`) notes a def whose init is
+      `(vs.core/prog-h-defmulti-kwr … :k)` with its reader keyword. `cost-method-note!` (wrapped around the dispatcher's
+      last arm, `vs-analyze-call`) notes each `(defmethod-add m dv (fn …))` with the dispatch value's keyword text and
+      the fn's core; it answers the node unchanged. Both are in the file's `declare`, catch every throw, and note only
+      outside the `vs.` namespaces (the method note) or for a def of that one shape (the multimethod note).
+    - `src/vs/cost/infer.vs`: `multis`, `note-multi!`, `note-method!` (the table); `method-ok?`, `multi-cir` (the
+      multimethod as a definition of one parameter x, a map: `[1 :op "call/multi" ["any" "any"] [2 :var x] CHAIN]`,
+      CHAIN the methods' bodies under `[:if [:var x] …]` tests no kind decides, so R4 takes the dearest; the op is
+      `call/multi-box` where a body may answer a number its module boxes); `multi-sig!` (its certificate under `x map`,
+      kept as the callee's sig, with the domain `$0 map`); `multi-names`, `multi-prep!` (run by `analyzer-certificate`
+      before the walk); `arg-kind`; in `cir-walk`, the `:let` entry's `:var` and `:lk`, the `:lcall` arm that writes a
+      let-bound multimethod's call over a map as `[i :call q x]` (R5, with its `cost callee q …` lines), and the `:map`
+      arm; `cir-kind`'s `:if` arm. `record-certificate` is unchanged: a record's certificate reads no multimethod.
+    - `src/vs/cost/check.vs` (400 lines, as before): `kind` reads an `:if` whose arms agree and a let's name through
+      `:ldom` (its init's kind, built in `check*` for `dom-fails`), so the argument `(if (even? i) a b)` of two
+      let-bound map literals meets the callee's `dom $0 map`.
+    - `src/vs/cost/axioms.vs`: rows `["call/multi" ["any" "any"]]` (0 blocks, kept 0) and `["call/multi-box" ["any"
+      "any"]]` (3 blocks, kept 1). Each is read from `program_runtime.vs` `mfn_call`'s cached arm and says so in its
+      :why; neither is measured. The rows bound a call the method cache answers. A call that misses (a thread's first
+      for a dispatch value, a multimethod written since, an entry another name's fill took in the 512-entry table)
+      runs `kderef` and the corpus `get`, which the rows do not bound; two names that share an entry miss at every
+      call. That case needs its own measurement before the rows are trusted for `:alloc`.
+    - The bound covers the methods the analyzer compiled in this session before the caller. A method loaded from a
+      record, added by a call the analyzer cannot read, or defined after the caller is not in it. `prefer-method` and
+      a hierarchy are not read.
+    - **multimethod-call's claim is NOT inferred yet, and the board does not claim it.** One piece is missing: the
+      rows of the constant map literal. `{:kind :a}` now reads `[i :op "map" ["const" "const"] …]`, which has no row,
+      so the certificate is `cost none :no-axiom 2` (it was `:any 2`). The rows are not written because the literal
+      has three emit paths (`jit_wasm.vs` `w5-emit-map`'s two arms and `wuni-emit-map`: two vectors and a `zipmap`
+      call, or `hm_create` and an `hm_assoc_off` a pair), which one the board's row takes is not established, and no
+      count of them is measured. The measurement: `(pin/marginal (fn [] {:kind :a}))` in a pin beside
+      `u7_axiom_pins_test.vs` `map-two-any`, run by `bin/vs test test/vs/u7_axiom_pins_test.vs`.
+  - **lazy-map-reduce: NOT WRITTEN.** The reason is the one above, unchanged by this entry: the mesh arm
+    (`vs.core/prog-h-fold-site`) allocates on worker instances, which `lap!` on the calling instance does not count,
+    so a row for the site cannot be pinned by `vs.cost.pin`, and a claim must bound both arms. The serial arm alone (a
+    range loop calling f1) is not a bound of the row. No code was written for it.
+  - **st18, the `["call/value" []]` row: its :why and its pin written 2026-12-18, NOT BUILT, NOT TESTED; the
+    measurement is NOT TAKEN.** The row keeps the applied patch's 1 block and kept 1; its :why now says what the count
+    is read from (the answer boxed for the caller, by the `scope/box` row's reading) and that it is not measured.
+    `.work/st/st18.vs` is not in this tree. The pin that takes the measurement is `call-value` in
+    `test/xfail/type-system/u7/u7_new_rows_pins_test.vs` (a loop of `(g i)` for a parameter g, 1,000 to 2,000 trips
+    and 70,000 to 140,000), with `call-multi` and `call-multi-box` beside it. The command:
+    `bin/vs test test/xfail/type-system/u7/u7_new_rows_pins_test.vs` on a pair built from this tree.
+  - **Found wrong on this tree.** `test/vs/u7_axiom_pins_test.vs` `every-row-is-pinned-here` does not hold since the
+    applied patch: the table has a row (`call/value`, now three with the two above) whose :pin names no deftest of
+    that file, and its `pinned` list is one short of the rows. The three pins are in the xfail file above; they and
+    their names move into that file once they have run. The board (`test/perf/scoreboard/prim_rows.clj`) did not
+    carry `^:balanced` on apply-f and hof-call, though the entry above says it does; it does now (2026-12-18), so the
+    claims test's copies and the board's rows are the same lines again. An unproved claim stops the board's compile
+    (exit 75): hof-call's and the five rows of 2026-12-17 are claimed there on code no pair has compiled.
+  - **The eight rows, read against the code on 2026-12-18 (read, not run).** record-field, stored-record, list-walk,
+    vec-seq-walk, vec-reduce: every row their CIRs name is in the table (`get-record`, `record` any/raw/any,
+    `deref-atom`, `reset-atom`, `sum-vector` and `sum-list` three each) and the reading found no missing piece. hof-call and
+    apply-f: the patch's path reads through (`@g`, `call/value`, `fn-arg`), no missing piece found. multimethod-call:
+    one missing piece, above. lazy-map-reduce: not written, above.
 
 ### 2.9 Where it runs
 

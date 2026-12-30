@@ -84,7 +84,9 @@
 (defn- key-field [k f] (some (fn [l] (when (s/starts? l (str f " ")) (subs l (inc (count f))))) (lines-of k)))
 
 (defn make!
-  "wasm-image make: precompiles module m (sha256 sha) into the cache -> {:path <image>}, or {:error <wasmtime's stderr>}"
+  "wasm-image make: precompiles module m (sha256 sha) into the cache -> {:path <image> :image <the image's sha256>}, or
+   {:error <wasmtime's stderr>}. :image is for the lookup that follows in the same process (lookup's `known`): the image
+   was read whole for its key here, and a compiled program does not give a read back"
   [m sha]
   (let [c (image-dir) hk (host-key)]
     (if (nil? hk)
@@ -95,13 +97,14 @@
             r (host/proc-run (vec (concat [(wt-name) "compile"] flags [m "-o" tmp])) {:in :null :out :capture :err :capture})]
         (if (not= (:exit r) 0)
           (do (when (s/exists? tmp) (wasi/path-unlink-file tmp)) {:error (str (:out r) (:err r))})
-          (let [k (str "module " sha "\nhost " hk "\nimage " (s/sha (slurp-bytes tmp)) "\nflags " (apply str (interpose " " flags)) "\n")
+          (let [ish (s/sha (slurp-bytes tmp))
+                k (str "module " sha "\nhost " hk "\nimage " ish "\nflags " (apply str (interpose " " flags)) "\n")
                 kt (str out ".key." (now))]
             (spit kt k)
             (s/rename! tmp out)
             (s/rename! kt (str out ".key"))
             (when (s/exists? (str out ".ok")) (wasi/path-unlink-file (str out ".ok")))
-            {:path out}))))))
+            {:path out :image ish}))))))
 
 (def ^:private noise ["at " "Stack backtrace" "Caused by" "Error: failed to run main"])
 
@@ -113,24 +116,30 @@
         (some (fn [p] (s/starts? x p)) noise))))
 
 (defn check
-  "THE CHECK (a)(b)(c) of image i for host hk: nil when it passes, else the refusal line wasm-image prints"
-  [i hk]
+  "THE CHECK (a)(b)(c) of image i for host hk: nil when it passes, else the refusal line wasm-image prints. known: the
+   image's sha256 when this process has just taken it (make!'s :image), so (b) reads the image no second time; nil
+   reads it"
+  ([i hk] (check i hk nil))
+  ([i hk known]
   (let [k (when (s/exists? (str i ".key")) (slurp (str i ".key")))]
     (cond
       (nil? k) (str "IMAGE-REFUSED " i ": no key file")
       (not= (key-field k "host") hk) (str "IMAGE-REFUSED " i ": key names another host")
-      (not= (key-field k "image") (s/sha (slurp-bytes i))) (str "IMAGE-REFUSED " i ": bytes do not hash to the key's image sha (corrupt)")
+      (not= (key-field k "image") (or known (s/sha (slurp-bytes i)))) (str "IMAGE-REFUSED " i ": bytes do not hash to the key's image sha (corrupt)")
       :else
       (let [r (host/proc-run (vec (concat [(wt-name) "run" "--allow-precompiled"] flags ["--invoke" "__vs_image_check_no_such_export" i]))
                              {:in :null :out :capture :err :capture})
             e (str (:out r) (:err r))]
         (when-not (>= (or (str/index-of e "no func export named") -1) 0)
-          (str "IMAGE-REFUSED " i ": wasmtime: " (or (first (remove (fn [l] (or (= l "") (noise? l))) (lines-of e))) "")))))))
+          (str "IMAGE-REFUSED " i ": wasmtime: " (or (first (remove (fn [l] (or (= l "") (noise? l))) (lines-of e))) ""))))))))
 
 (defn lookup
   "wasm-image path: {:rc 0 :path <image>} when an image of module m stands and checks out; {:rc 1} when none does (or
-   VS_IMAGE=0); {:rc 2 :why <IMAGE-REFUSED …>} when one exists and is refused"
-  [m]
+   VS_IMAGE=0); {:rc 2 :why <IMAGE-REFUSED …>} when one exists and is refused. sha-of: the caller's digest of a file by
+   its path (one that remembers what it has read; nil reads the module here). known: the image's sha256 when this
+   process has just made it (make!'s :image; check)"
+  ([m] (lookup m nil nil))
+  ([m sha-of known]
   (let [c (image-dir)
         ms (stat-key m)
         wp (wasmtime-path)
@@ -140,7 +149,7 @@
       (let [memo (s/join c (str "memo/" ms "@" ws))
             [sha hk] (if (s/exists? memo)
                        (let [w (s/split-on (first (lines-of (slurp memo))) 32)] [(first w) (second w)])
-                       [(s/sha (slurp-bytes m)) (host-key)])
+                       [(if sha-of (sha-of m) (s/sha (slurp-bytes m))) (host-key)])
             i (when hk (s/join c (str sha "-" hk ".cwasm")))]
         (cond
           (or (nil? i) (not (s/exists? i))) {:rc 1}
@@ -153,6 +162,6 @@
                     okv (when (s/exists? ok) (first (lines-of (slurp ok))))]
                 (if (= okv st)
                   {:rc 0 :path i}
-                  (if-let [why (check i hk)]
+                  (if-let [why (check i hk known)]
                     {:rc 2 :why why}
-                    (do (put! ok (str st "\n")) {:rc 0 :path i}))))))))))
+                    (do (put! ok (str st "\n")) {:rc 0 :path i})))))))))))

@@ -638,6 +638,10 @@
      (doseq [n (sort names)]
        (when-let [[msg data] (first (record-findings bundle rs n (target-reach-of recs direct)))]
          (fail :release/cap-refused msg data)))
+     ;; U4 2.10 (written 2026-12-18, NOT BUILT, NOT TESTED): a record that carries a caps line is held to it
+     ;; (vs.toolchain.caps/check-held-rows!, which throws check-rows!'s refusal); an image with none — every release
+     ;; cut before the records were re-minted — is proven by name alone, as above
+     (caps/check-held-rows! recs bundle names)
      {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))})))
 
 (defn records-findings
@@ -655,10 +659,14 @@
                             (try (swap! direct assoc n (direct-caps n r)) [n r]
                                  (catch Exception e (swap! refused conj (ex-message e)) nil)))
                           recs))
-        rs (reach ok (keys ok) direct)]
+        rs (reach ok (keys ok) direct)
+        ;; U4 2.10 (written 2026-12-18, NOT BUILT, NOT TESTED): the caps lines the tree's records carry, held to what
+        ;; they recompute to (vs.toolchain.caps/check-held-rows!); its first refusal is one finding (it stops there)
+        rows (try (caps/check-held-rows! ok bundle) nil (catch Exception e (ex-message e)))]
     {:checked (count recs)
      :red (vec (concat (sort @refused)
-                       (mapcat (fn [n] (map first (record-findings bundle rs n (target-reach-of ok direct)))) (sort (keys ok)))))}))
+                       (mapcat (fn [n] (map first (record-findings bundle rs n (target-reach-of ok direct)))) (sort (keys ok)))
+                       (if (nil? rows) [] [rows])))}))
 
 (defn records-digest
   "the content digest of a records tree's entry map {entry bytes}: sha256 over its sorted `<entry> <sha256 of the bytes>`
@@ -851,7 +859,13 @@
    `caps` lines in the image below it) checks only those records; one that widens a record's row is refused unless
    `cap-changes` (a set of record names, written into the delta's :image) names it, and then every record whose
    closure contains a touched one is re-checked (U4 2.10, G6). base-ents and prior are the base's entries and the
-   chain below (load-delta maps)."
+   chain below (load-delta maps).
+   Second wave (2026-12-18, NOT BUILT, NOT TESTED): a `caps` line is the row the compile held when the definition was
+   reached, which can leave out a callee's capability (vs.toolchain.caps, the wiring's rule), so a line that did not
+   widen is no proof that the record's reach did not. The reach is read by name on both sides (`reach` over the
+   image below and the image with the delta): when a touched record reaches a capability it did not, or is new and
+   reaches any, every record whose closure contains a touched one is re-checked, as for a widened line. This adds no
+   refusal: a :cap-change row is still asked for a widened line only."
   [{:keys [base parent library owner-grants base-ents prior bundle ents rows cap-changes]}]
   (let [touches (delta-touches library owner-grants bundle rows)
         mtext (delta-mtext rows)
@@ -859,13 +873,24 @@
         before (image-records (fold base-ents (vec prior)))
         image (image-records (fold base-ents (conj (vec prior) provisional)))
         wide (delta-widenings before image touches)
-        allowed (set cap-changes)]
+        allowed (set cap-changes)
+        grew? (fn []
+                (let [ks (vec (filter (fn [n] (contains? image n)) (keys touches)))
+                      old (vec (filter (fn [n] (contains? before n)) ks))
+                      rb (reach before old)
+                      ri (reach image ks)]
+                  (boolean (some (fn [n]
+                                   (let [now (:caps (get ri n))]
+                                     (if (contains? before n)
+                                       (some (fn [c] (not (contains? (:caps (get rb n)) c))) now)
+                                       (seq now))))
+                                 ks))))]
     (doseq [[nm c pub] wide]
       (when-not (contains? allowed nm)
         (fail :release/cap-refused (str "CAP REFUSED: the delta for " library " redefines " nm ", widening its published row "
                                         (pr-str (into (sorted-set) pub)) " by " c "; a :cap-change row is required")
               {:record nm :capability c :library library})))
-    (let [v (verdict bundle image (if (seq wide) (reverse-closure image (keys touches)) (keys touches)))]
+    (let [v (verdict bundle image (if (or (seq wide) (grew?)) (reverse-closure image (keys touches)) (keys touches)))]
       (delta-jar {:base base :parent parent :library library :owner-grants owner-grants :ents ents :touches touches
                   :mtext mtext :v v :bundle bundle :cap-changes (into (sorted-set) (map first wide))}))))
 

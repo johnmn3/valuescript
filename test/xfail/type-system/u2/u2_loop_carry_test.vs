@@ -92,3 +92,32 @@
 (deftest unboxed-claim-holds
   (is (= 49950000 (usum n v)))
   (is (<= (grown (fn [k] (usum k v))) 4)))
+
+;; ── second wave, 2026-12-18 (parked, not run): THE OUTER OP, jit_wasm.vs w5-t1-over-d / w5-emit-t1-over ──────────────
+;; a-multiply-mod-carry above is the fast arm's row. These are the slow arm's: the feed's boxed value is the outer row's
+;; answer over the inner row's answer and k, so a loop that leaves for its boxed copy answers what the boxed loop
+;; answers from that iteration on. Each reference is the same fold through `reduce`, whose step is no loop feed
+(defn mulmod-k [n v k] (loop [i 0 acc 1] (if (< i n) (recur (inc i) (rem (* acc (nth v (rem i 1000))) k)) acc)))
+(defn mulmod-ref [n v k] (reduce (fn [acc i] (rem (* acc (nth v (rem i 1000))) k)) 1 (range n)))
+(defn addquot-any [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (quot (+ acc (nth v (rem i 1000))) 3)) acc)))
+(defn addquot-ref [n v] (reduce (fn [acc i] (quot (+ acc (nth v (rem i 1000))) 3)) 0 (range n)))
+(defn submod-any [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (mod (- acc (nth v (rem i 1000))) 7)) acc)))
+(defn submod-ref [n v] (reduce (fn [acc i] (mod (- acc (nth v (rem i 1000))) 7)) 0 (range n)))
+
+(deftest the-outer-op-leaves-for-the-boxed-answer
+  (testing "a Double mid-stream: the outer row over the inner row's Double, then the boxed loop"
+    (is (= (mulmod-ref 5 [2 3 1.5 4 5] 1000003) (mulmod-k 5 [2 3 1.5 4 5] 1000003)))
+    (is (= (class (mulmod-ref 5 [2 3 1.5 4 5] 1000003)) (class (mulmod-k 5 [2 3 1.5 4 5] 1000003))))
+    (is (= (mulmod-ref 5 [2 3 1.5 4 5] 1000003) (mulmod-any 5 [2 3 1.5 4 5]))))
+  (testing "a Long past i32 stays in the rung copy and answers the same"
+    (is (= (mulmod-ref 4 [2 3000000000 5 7] 1000003) (mulmod-any 4 [2 3000000000 5 7]))))
+  (testing "a zero divisor is the row's Divide by zero"
+    (is (thrown? ArithmeticException (mulmod-k 3 [2 3 4] 0)))))
+
+(deftest quot-and-mod-feeds-over-the-door
+  (is (= (addquot-ref n v) (addquot-any n v)))
+  (is (= (submod-ref n v) (submod-any n v)))
+  (is (= (addquot-ref 5 [2 3 1.5 4 5]) (addquot-any 5 [2 3 1.5 4 5])))
+  (is (= (submod-ref 5 [2 3 1.5 4 5]) (submod-any 5 [2 3 1.5 4 5])))
+  (is (<= (grown (fn [k] (addquot-any k v))) 4))
+  (is (<= (grown (fn [k] (submod-any k v))) 4)))

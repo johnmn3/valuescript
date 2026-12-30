@@ -1399,6 +1399,7 @@
   (let [nm (:name @u)]
     (swap! u assoc :type (get (:tys facts) nm) :cost (unit-cost-lines (:costs facts) nm)
            :caps (unit-cost-lines (:capsl facts) nm)   ;; U4 2.3: its caps lines, by the same name rule as its cost lines
+           :eo (unit-cost-lines (:eol facts) nm)       ;; U3 §2.5: its effect / own lines, by the same name rule
            :typed (get (get (:xs facts) nm) :lines []))
     u))
 
@@ -1503,6 +1504,30 @@
     (when (and (= (vs.core/byte-count f) 8) (= (first f) "F"))
       (let [x (nth f 7) i (index-of-byte x 32 0)]
         (when (> i 0) [(vs.core/byte-subs x 0 i) (vs.core/byte-subs x (inc i))])))))
+
+(defn type-text-whole?
+  "an F row's type text closes: outside its strings (`\\\"` and `\\\\` their escapes, the analyzer's ty-esc) every `[` and
+   `{` has its `]` or `}`, none closes early, no string is left open, and it does not end in THE SESSION's `#<cut>` mark
+   (boot.vs ses_row: a byte whose page was not resident). A row cut on its way here fails one of these. MEASURED
+   2026-12-18 on the type lines of 97c8a4f76d7 (read from the tree, no build): 3 of 13,677 fail, the three eve.atom
+   lines the embedder's 65,535-byte row buffer cut (vs-embed-native.c line_byte, grown the same day).
+   Written 2026-12-18, NOT BUILT, NOT TESTED."
+  [t]
+  (let [n (vs.core/byte-count t)]
+    (if (and (>= n 6) (= (vs.core/byte-subs t (- n 6)) "#<cut>"))
+      false
+      (loop [k 0 d 0 q false]
+        (if (>= k n)
+          (and (= d 0) (not q))
+          (let [c (.charCodeAt t k)]
+            (cond
+              q (cond (= c 92) (recur (+ k 2) d true)
+                      (= c 34) (recur (inc k) d false)
+                      :else (recur (inc k) d true))
+              (= c 34) (recur (inc k) d true)
+              (or (= c 91) (= c 123)) (recur (inc k) (inc d) false)
+              (or (= c 93) (= c 125)) (if (= d 0) false (recur (inc k) (dec d) false))
+              :else (recur (inc k) d false))))))))
 
 (defn- parse-rows "records.py parse_rows: a session's rows, each split at its first seven spaces" [t]
   (into [] (keep (fn [l] (let [f (split-max l 32 7)] (when (and (>= (vs.core/byte-count f) 2) (contains? row-tags (first f))) f))))
@@ -1767,12 +1792,24 @@
                                  (or (= t "caps") (starts? t "caps ") (starts? t "caps-direct ") (starts? t "caps-path ")
                                      (starts? t "cons "))
                                  (assoc st :capsl (assoc (:capsl st) nm (conj (if (or (= t "caps") (starts? t "caps ")) [] (get (:capsl st) nm [])) t)))
-                                 :else (assoc st :tys (assoc (:tys st) nm t))))
+                                 ;; THE EFFECT AND OWN LINES (U3 §2.5; written 2026-12-18, NOT BUILT, NOT TESTED): an
+                                 ;; arity a pair, in the order the analyzer sends them (eo-dump-onto: a name's newest
+                                 ;; lines, once a dump)
+                                 (or (starts? t "effect ") (starts? t "own "))
+                                 (assoc st :eol (assoc (:eol st) nm (conj (get (:eol st) nm []) t)))
+                                 ;; a type text that does not close was cut on its way here: refused by name, never
+                                 ;; written as a shorter type (written 2026-12-18, NOT BUILT, NOT TESTED)
+                                 :else (if (type-text-whole? t)
+                                         (assoc st :tys (assoc (:tys st) nm t))
+                                         (die 1 (cat* "records: type-line-cut: the F row of " nm " does not close ("
+                                                      (str (vs.core/byte-count t)) " bytes of type text): the row was cut"
+                                                      " on its way from the session, and no type line is written from a"
+                                                      " cut row")))))
                              st))
                          :else st)))
-                   {:ys {} :js {} :qs {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {} :capsl {}} rows)
+                   {:ys {} :js {} :qs {} :xs {} :kinfo (om) :req-end {} :cby {} :tys {} :costs {} :capsl {} :eol {}} rows)
         js (:js p1) cby (:cby p1) qs (:qs p1)                     ;; qs: U5's pipeline lines, by the unit's first row
-        facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1) :capsl (:capsl p1)}   ;; each unit's by its name (unit-facts!)
+        facts {:tys (:tys p1) :costs (:costs p1) :xs (:xs p1) :capsl (:capsl p1) :eol (:eol p1)}   ;; each unit's by its name (unit-facts!)
         ;; starts: [[rid lo hi] …] in rid order
         starts (loop [ks (b/sort-ints (vec (keys (:req-end p1)))) prev 0 out []]
                  (if (empty? ks) out
@@ -2088,7 +2125,7 @@
 ;; record-digest, partition-set); a default record carries no such line and is byte for byte what it was.
 ;; tc: [typed-lines cost-lines pipeline-lines] — U5's pipeline certificates ride in tc, so the arity stays at ten
 (defn- record-text [name source span mods drop-hc inline seq tc type overflow]
-  (let [[typed cost pipes caps] tc
+  (let [[typed cost pipes caps eo] tc
         offs (reduce (fn [acc m] (into acc (:offs m))) #{} mods)
         ls (concat ["vs-record 1" (cat* "name " name) (cat* "source " source)]
                    (when (some? span) [(cat* "span sha256:" (sha span) " " (str (vs.core/byte-count span)))])
@@ -2115,6 +2152,9 @@
                    ;; THE CAPS LINES (U4 2.3): the row vs.toolchain.caps/check-rows! recomputes, after the cost lines and
                    ;; inside record-digest (a changed row moves the record's stamp)
                    caps
+                   ;; THE EFFECT AND OWN LINES (U3 §2.5): one `effect` and one `own` line an arity, after unit 1's type
+                   ;; lines and before `layout`, inside record-digest (a changed summary moves the record's stamp)
+                   eo
                    (when (= overflow "throw") ["overflow throw"])
                    [(cat* "layout " (layout-family offs))])]
     (b/join-bytes (mapcat (fn [l] [l "\n"]) ls))))
@@ -2220,7 +2260,7 @@
           old (read-bytes rp)
           _ (pm :w-dir)
           rt (record-text name (:source m0) span mods drop-hc (or (:inline m0) []) (:seq m0)
-                          [(or (:typed m0) []) (or (:cost m0) []) (or (:pipeline m0) []) (or (:caps m0) [])] (:type m0)
+                          [(or (:typed m0) []) (or (:cost m0) []) (or (:pipeline m0) []) (or (:caps m0) []) (or (:eo m0) [])] (:type m0)
                           (:overflow ctx))
           _ (pm :w-record-text)
           rec (with-minter rt old (:minter ctx))

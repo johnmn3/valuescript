@@ -636,9 +636,12 @@
 
 (defn type-fits?
   "does a record's type text t go into the bundle's tag 11 under limit (its byte count at most limit; nil: no limit)?
-   no text never does"
+   no text never does. The measure is vs.core/byte-count: the limit is the largest STRING_LEAF, in bytes (type-limit),
+   and `count` is a string's chars, fewer than its bytes wherever a text holds a character past 0x7F (a `:no-summary`
+   or `:interop` name, a `:refused` message), so a text over the limit in bytes read as fitting. Changed 2026-12-18,
+   NOT BUILT, NOT TESTED."
   [t limit]
-  (and (some? t) (or (nil? limit) (<= (count t) limit))))
+  (and (some? t) (or (nil? limit) (<= (vs.core/byte-count t) limit))))
 
 (defn bundle-key
   "the install bundle's key: sha256 over `session-start 1`, records.py's sha256 (hex) and, per fresh name,
@@ -662,7 +665,7 @@
   [builder]
   (let [slash (last-index-of builder 47)
         dot (last-index-of builder 46)
-        stem (if (and (> dot slash) (> dot (inc slash))) (subs builder 0 dot) builder)
+        stem (if (and (> dot slash) (> dot (inc slash))) (vs.core/byte-subs builder 0 dot) builder)   ;; dot is a byte index (last-index-of), as builder-templates? cuts it
         names (str stem ".names")]
     (and (exists? names)
          (let [t (slurp names) k "\tprogram/leg!stext"]

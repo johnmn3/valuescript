@@ -13423,9 +13423,31 @@
             (let [k (prog--nth--2 ks i)] (recur (+ i 1) (if (vs.core/rt-str? k) (conj out k) out)))
             out))))))
 (defn prog-h-caps-row [v]   ;; v's published row as a vector of names; [] for a Var with a root and none; nil for none
+                            ;; and for the whole registry (:vs/caps :vs/top, below: no vector names it)
   (let [m (prog-h-var-meta v)
         d (if (vs.core/rt-nil? m) (vs.core/rt-nil) (prog--get--2 m :vs/caps))]
-    (if (vs.core/rt-nil? d) (if (prog-h-has-root? v) [] (vs.core/rt-nil)) (prog-h-caps-names d))))
+    (if (vs.core/rt-nil? d)
+      (if (prog-h-has-root? v) [] (vs.core/rt-nil))
+      (if (vs.core/rt-kw? d) (vs.core/rt-nil) (prog-h-caps-names d)))))
+;; 2026-12-18, second wave (NOT BUILT, NOT TESTED). U4 2.8: "An unknown row is top, so it is refused unless the
+;; published row is top. A Var with no published row (a fresh intern) publishes the stored row." A Var whose first
+;; store had an unknown row therefore publishes top, written :vs/caps :vs/top (a keyword: core.vs cannot name the
+;; registry, vs.cap is not loaded in every program). Such a Var is read as one that publishes no row: admit-var!
+;; refuses it under a narrowed ceiling, and a store into it is held to the ceiling in force, never to a row. Top is
+;; never narrowed by a later store of a known row: (alter-var-root v f) can answer the old value. A with-local-vars
+;; var has no namespace and no name a resolver could find; nothing is written on it.
+(defn prog-h-caps-top? [v]
+  (let [m (prog-h-var-meta v)]
+    (if (vs.core/rt-nil? m) false (let [d (prog--get--2 m :vs/caps)] (if (vs.core/rt-kw? d) (= d :vs/top) false)))))
+(defn prog-h-caps-rv [row]   ;; a store site's row constant as a vector of names; nil for an unknown row (nil or false)
+  (if (if (vs.core/rt-nil? row) true (false? row)) (vs.core/rt-nil) (prog--vec--1 row)))
+(defn prog-h-caps-publish! [v rv top?]   ;; a Var with no published row publishes rv (nil: top); an empty row is not written
+  (if (if top? true (prog-h-var-local? v))
+    v
+    (if (vs.core/rt-nil? rv)
+      (do (prog--alter-meta!--4 v prog--assoc--3 :vs/caps :vs/top) v)
+      (if (> (prog--count--1 rv) 0) (do (prog--alter-meta!--4 v prog--assoc--3 :vs/caps (prog--set--1 rv)) v) v))))
+(defn prog-h-caps-var-name [v] (vs.core/rt-ssub-r (vs.core/rt-var-text v) 2 0))   ;; "ns/name", built by a refusal only
 (defn prog-h-caps-outside [names c]   ;; the first name of names c does not hold, else nil
   (loop [i 0]
     (if (< i (prog--count--1 names))
@@ -13456,37 +13478,51 @@
                                        ") under the ceiling in force " in-force)
                                   bad where))))))))
 ;; admit-store!: a store into v of a value whose row is `row` (a set of names the analyzer passes as a constant at the
-;; store site; nil when it cannot know it, which is the whole registry). Within v's published row, it stores. A Var
-;; that publishes none (no root yet) publishes row, which must be within the ceiling in force (an empty row is not
-;; written). An unknown row into a Var that publishes a row is refused. Answers v; called before the store, so a
-;; refused store stores nothing
+;; store site; nil or false when it cannot know it, which is the whole registry). Within v's published row, it stores.
+;; A Var that publishes none (no root yet) publishes row, which must be within the ceiling in force (an empty row is
+;; not written; an unknown row is written as top, prog-h-caps-publish!). An unknown row into a Var that publishes a
+;; row is refused. Answers v; called before the store, so a refused store stores nothing. Second wave, 2026-12-18
+;; (NOT BUILT, NOT TESTED): the Var's printed name is built by a refusal only (it was built at every call), and a
+;; Var that publishes top is held to the ceiling in force as a Var with no row is
 (defn admit-store! [v row where]
-  (let [pub (prog-h-caps-row v)
-        nm (vs.core/rt-ssub-r (vs.core/rt-var-text v) 2 0)
-        rv (if (vs.core/rt-nil? row) (vs.core/rt-nil) (prog--vec--1 row))]
+  (let [top? (prog-h-caps-top? v)
+        pub (if top? (vs.core/rt-nil) (prog-h-caps-row v))
+        rv (prog-h-caps-rv row)]
     (cond
       (vs.core/rt-nil? pub)
         (let [c (prog-h-caps-ceiling)]
           (if (prog-h-caps-open? c)
-            (do (when (if (vs.core/rt-nil? rv) false (> (prog--count--1 rv) 0)) (prog--alter-meta!--4 v prog--assoc--3 :vs/caps (prog--set--1 rv))) v)
+            (prog-h-caps-publish! v rv top?)
             (let [bad (if (vs.core/rt-nil? rv) "an unknown row" (prog-h-caps-outside rv c))]
               (if (vs.core/rt-nil? bad)
-                (do (when (> (prog--count--1 rv) 0) (prog--alter-meta!--4 v prog--assoc--3 :vs/caps (prog--set--1 rv))) v)
-                (prog-h-caps-refuse (str "CAP REFUSED: " where " stores into " nm " a value reaching " bad
+                (prog-h-caps-publish! v rv top?)
+                (prog-h-caps-refuse (str "CAP REFUSED: " where " stores into " (prog-h-caps-var-name v) " a value reaching " bad
                                          " outside the ceiling in force")
                                     bad where)))))
       (vs.core/rt-nil? rv)
-        (prog-h-caps-refuse (str "CAP REFUSED: " where " stores into " nm " a value of unknown row; its published row #{" (prog-h-caps-join pub) "}")
-                            (vs.core/rt-nil) where)
+        ;; 2026-12-18 (NOT BUILT, NOT TESTED): a with-redefs root of unknown row is admitted while the ceiling in
+        ;; force is open (nil or vs.cap/top), and refused under a narrowed one. A with-redefs value that closes over
+        ;; a local — (with-redefs [f (fn [] (swap! calls inc))] …), the test idiom — has no row the compile can
+        ;; read, and refusing it in a program that declares no ceiling would refuse that idiom everywhere. The root
+        ;; is put back when the body ends; while it stands the Var still publishes its first row. Every other store
+        ;; (alter-var-root, var-set, intern, a redefinition) of an unknown row is refused whatever the ceiling
+        (if (if (= where "with-redefs") (prog-h-caps-open? (prog-h-caps-ceiling)) false)
+          v
+          (prog-h-caps-refuse (str "CAP REFUSED: " where " stores into " (prog-h-caps-var-name v)
+                                   " a value of unknown row; its published row #{" (prog-h-caps-join pub) "}")
+                              (vs.core/rt-nil) where))
       :else
         (let [bad (prog-h-caps-outside rv (prog--set--1 pub))]
           (if (vs.core/rt-nil? bad)
             v
-            (prog-h-caps-refuse (str "CAP REFUSED: " where " widens " nm " by " bad "; its published row #{" (prog-h-caps-join pub) "}")
+            (prog-h-caps-refuse (str "CAP REFUSED: " where " widens " (prog-h-caps-var-name v) " by " bad
+                                     "; its published row #{" (prog-h-caps-join pub) "}")
                                 bad where))))))
 ;; intern with a root, through the store check: over an existing Var a redefinition (admit-store!), else a fresh
-;; Var that publishes the stored row (row nil: unknown, refused unless the ceiling in force is open). The analyzer
-;; rewrites (intern ns sym v) to (vs.core/caps-intern ns sym v '<row> "intern")
+;; Var that publishes the stored row (row nil: unknown, refused unless the ceiling in force is open). The first
+;; wave's analyzer rewrote (intern ns sym v) to (vs.core/caps-intern ns sym v '<row> "intern"); since the second wave
+;; (2026-12-18) the store site calls caps-intern-sym, below, and keeps the program's intern. This stays for the
+;; session's vocabulary row "vs.core/caps-intern" (src/vs/repl/session.vs) and a caller that holds the root
 (defn caps-intern [x sym root row where]
   (let [n (prog--the-ns--1 x)
         nm (vs.core/rt-ns-name n)
@@ -13494,15 +13530,42 @@
     (if (if (vs.core/rt-nil? old) false (prog-h-has-root? old))
       (do (admit-store! old row where) (prog--intern--3 x sym root))
       (let [c (prog-h-caps-ceiling)
-            rv (if (vs.core/rt-nil? row) (vs.core/rt-nil) (prog--vec--1 row))
+            rv (if (if (vs.core/rt-nil? row) true (false? row)) (vs.core/rt-nil) (prog--vec--1 row))   ;; false: unknown, as nil
             bad (if (prog-h-caps-open? c) (vs.core/rt-nil) (if (vs.core/rt-nil? rv) "an unknown row" (prog-h-caps-outside rv c)))]
         (if (vs.core/rt-nil? bad)
-          (let [v (prog--intern--3 x sym root)]
-            (when (if (vs.core/rt-nil? rv) false (> (prog--count--1 rv) 0)) (prog--alter-meta!--4 v prog--assoc--3 :vs/caps (prog--set--1 rv)))
-            v)
+          (prog-h-caps-publish! (prog--intern--3 x sym root) rv false)   ;; an unknown row publishes top (second wave)
           (prog-h-caps-refuse (str "CAP REFUSED: " where " of " nm "/" (prog--name--1 sym) " stores a value reaching " bad
                                    " outside the ceiling in force")
                               bad where))))))
+;; Second wave, 2026-12-18 (NOT BUILT, NOT TESTED): the analyzer's store site keeps its own call of the program's
+;; intern, so every pass that reads a form's head still reads that call, and asks this for the symbol to intern:
+;;   (let [caps__n NS caps__y SYM caps__x X caps__s (vs.core/caps-intern-sym caps__n caps__y '<row> "<call>")]
+;;     (<the call's head> caps__n caps__s caps__x))
+;; Over a Var with a root it is the redefinition check (admit-store!). A fresh name is held to the ceiling in force,
+;; then interned without a root, so its row is published before the store (an unknown row as top; a refused store
+;; interns nothing). The program's intern makes the symbol's metadata, when it has some, the Var's: such a symbol is
+;; answered carrying the published row, so the row outlives the store
+(defn prog-h-caps-sym [sym v]
+  (let [sm (prog--meta--1 sym)]
+    (if (vs.core/rt-nil? sm)
+      sym
+      (let [m (prog-h-var-meta v)
+            d (if (vs.core/rt-nil? m) (vs.core/rt-nil) (prog--get--2 m :vs/caps))]
+        (if (vs.core/rt-nil? d) sym (prog--with-meta--2 sym (prog--assoc--3 sm :vs/caps d)))))))
+(defn caps-intern-sym [x sym row where]
+  (let [n (prog--the-ns--1 x)
+        nm (vs.core/rt-ns-name n)
+        old (prog-h-ns-own nm (prog--name--1 sym))]
+    (if (vs.core/rt-nil? old)
+      (let [c (prog-h-caps-ceiling)
+            rv (prog-h-caps-rv row)
+            bad (if (prog-h-caps-open? c) (vs.core/rt-nil) (if (vs.core/rt-nil? rv) "an unknown row" (prog-h-caps-outside rv c)))]
+        (if (vs.core/rt-nil? bad)
+          (prog-h-caps-sym sym (prog-h-caps-publish! (prog--intern--2 x sym) rv false))
+          (prog-h-caps-refuse (str "CAP REFUSED: " where " of " nm "/" (prog--name--1 sym) " stores a value reaching " bad
+                                   " outside the ceiling in force")
+                              bad where)))
+      (do (admit-store! old row where) (prog-h-caps-sym sym old)))))
 (defn prog-h-caps-admit-found [v where]   ;; a resolver's answer: a Var admitted (admit-var!), anything else as it is
   (if (vs.core/rt-var? v) (admit-var! v where) v))
 ;; find-var: Clojure's Var.find — a qualified symbol (else IllegalArgumentException "Symbol must be

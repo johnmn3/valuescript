@@ -39,7 +39,12 @@
               :rules-applying [VsM.Rule constructors with an instance] :rule n :cost-rules n
               :unit1 (unit1-counts)}
    unit1-rules   unit 1's inference rules (vs.analyzer/ty-rules), each classed against HasType: [id class [ctors] why]
-   unit1-counts  {:rules n :mirrored m :partial p :gap g :unmodelled u :algorithmic a}"
+   unit1-counts  {:rules n :mirrored m :partial p :gap g :unmodelled u :algorithmic a}
+   rule-table    the analyzer's rewrite names read as VsM.Rule's constructors, the one table (§3 step 10, §6 row 5)
+   rule-of       an analyzer rewrite name's VsM.Rule constructor, or nil
+   check-rewrites   every rewrite a pipeline description names, handed to the model under its rule's name:
+                    {:rewrites n :instance-unchecked a :no-instance b :unmodelled c :no-such-rule d :rows […]}
+   rewrites-line    \"VSM-REWRITES: rewrites <n> instance-unchecked <a> no-instance <b> unmodelled <c> no-such-rule <d>\""
   (:require [vs.vsm.kernel :as k]
             [vs.vsm.model :as m]
             [vs.vsm.surface :as surf]))
@@ -694,3 +699,134 @@
        (let [u (:unit1 c)]
          (str " unit1 mirrored " (:mirrored u) " partial " (:partial u) " gap " (:gap u)
               " unmodelled " (:unmodelled u) " algorithmic " (:algorithmic u) " of " (:rules u)))))
+
+;; ── the analyzer's rewrites, handed to VsM.Rule (U6 §3 step 10, §6 row 5; written 2026-12-18, NOT BUILT, NOT TESTED) ──
+;; The analyzer names each rewrite it performs in what it writes of a site: a pipeline's certificate names its laws
+;; (U5 §2.8, vs.analyzer/pl-laws: the :laws of a description — (pipeline-explain FORM)'s data, a record's `pipeline`
+;; line), and a typed entry is a record's `typed` / `typed-call` line (U2). The model names its rewrites as VsM.Rule's
+;; constructors, and the two sets of names are not the same names (§6 row 5 says they are). rule-table is the one
+;; place the first is read as the second. check-rewrites hands every rewrite of a description to the model under that
+;; name and says what the model holds of it — today only whether the rule has an instance in VsM.RuleApplies, which
+;; is all VsM.rewrite_sound is over. It does NOT check that a site is an instance of its rule: that takes the site's
+;; form as a VsM.E and a term of VsM.RuleApplies for it, and no document says how the analyzer writes either (§3's
+;; 2026-12-18 entry, step 10, reason 1). So no verdict here reads "sound".
+
+(def rule-table
+  "THE ONE TABLE: the analyzer's rewrite names read as the model's rule names. A row is [analyzer name, VsM.Rule
+   constructor or nil]; nil: no VsM.Rule constructor names the rewrite. An analyzer name is a law's name without its
+   `law/` namespace (vs.analyzer/pl-law), or a record line's first word. A name missing here reads as nil.
+   Six of the eight constructors have no statement in the model (VsM.applyRule leaves their forms as written), so a row
+   that names one of them names it by what the constructor is called, nothing more."
+  [;; VsM.Rule.unbox — unit 2's typed entry: a definition's unboxed entry, and a call of one
+   ["typed" "VsM.Rule.unbox"]
+   ["typed-call" "VsM.Rule.unbox"]
+   ;; VsM.Rule.neverBuild — PLAN §5, a collection built only to be counted is never built: F1's count sink
+   ["sink-count" "VsM.Rule.neverBuild"]
+   ;; VsM.Rule.reuse — PLAN §4, an owned value updated in place: the sink's builder no one else holds
+   ["owned-sink" "VsM.Rule.reuse"]
+   ;; VsM.Rule.fuseMapMap — a map stage fused with the step after it (the model's one rule that names a map stage)
+   ["reduce-map" "VsM.Rule.fuseMapMap"]
+   ["reduce-map-indexed" "VsM.Rule.fuseMapMap"]
+   ;; VsM.Rule.fuseMapFilter — a stage that drops elements fused with the step after it (the one that names a filter)
+   ["reduce-filter" "VsM.Rule.fuseMapFilter"]
+   ["reduce-remove" "VsM.Rule.fuseMapFilter"]
+   ["reduce-keep" "VsM.Rule.fuseMapFilter"]
+   ;; VsM.Rule.fuseCat — a stage that answers a collection an element, concatenated into the step after it
+   ["reduce-mapcat" "VsM.Rule.fuseCat"]
+   ;; VsM.Rule.fuseTake — a stage that ends the reduction early
+   ["reduce-take" "VsM.Rule.fuseTake"]
+   ["reduce-take-while" "VsM.Rule.fuseTake"]
+   ["reduce-take-nth" "VsM.Rule.fuseTake"]
+   ;; VsM.Rule.intoSink — (into T xf c) written as the reduce into T's transient
+   ["into-transient" "VsM.Rule.intoSink"]
+   ;; no VsM.Rule constructor: the reduce written as a loop over the source's cursor
+   ["cursor" nil]
+   ;; no VsM.Rule constructor: a macro's expansion, (->> x f…)
+   ["thread-last" nil]
+   ;; no VsM.Rule constructor: transduce, comp of transducers and eduction / sequence unfolded to their reduce
+   ["transduce" nil]
+   ["xf-comp" nil]
+   ["view-reduce" nil]
+   ;; no VsM.Rule constructor: a fn literal applied is its let
+   ["beta" nil]
+   ;; no VsM.Rule constructor: a tail (reduced e) is the loop's exit
+   ["reduced-tag" nil]
+   ;; no VsM.Rule constructor: a builder's initial capacity
+   ["prealloc" nil]
+   ;; no VsM.Rule constructor: a map entry never made, its key and value read in place
+   ["entry-elide" nil]
+   ;; no VsM.Rule constructor: F1's first / some / every? sinks and the two-argument reduce
+   ["sink-first" nil]
+   ["sink-some" nil]
+   ["sink-every" nil]
+   ["reduce2" nil]
+   ;; no VsM.Rule constructor: two pipelines read as one (an owned sink read once; a let-bound chain read once)
+   ["sink-source" nil]
+   ["let-chain" nil]])
+
+(defn- rewrite-name
+  "an analyzer rewrite name as rule-table spells it: a law keyword's name (:law/cursor → \"cursor\"), the text after a
+   written `:law/`, any other text as it is"
+  [nm]
+  (cond
+    (keyword? nm) (name nm)
+    (and (string? nm) (> (count nm) 5) (= ":law/" (subs nm 0 5))) (subs nm 5)
+    :else (str nm)))
+
+(defn rule-of
+  "the VsM.Rule constructor the analyzer's rewrite name nm is read as (rule-table), or nil"
+  [nm]
+  (let [s (rewrite-name nm)]
+    (some (fn [row] (when (= s (nth row 0)) (nth row 1))) rule-table)))
+
+(defn- rule-facts
+  "what the model holds of its rules: {:rules #{VsM.Rule's constructors} :applying #{those with an instance in
+   VsM.RuleApplies}}"
+  [env]
+  {:rules (set (k/ctors env "VsM.Rule"))
+   :applying (set (keep (fn [c] (conclusion-arg env c 2)) (k/ctors env "VsM.RuleApplies")))})
+
+(defn- rewrite-verdict
+  "one analyzer rewrite under the model's name for it: {:name <as rule-table spells it> :rule <constructor or nil>
+   :verdict v}, v one of
+     :unmodelled          no VsM.Rule constructor is named for it
+     :no-such-rule        rule-table names a constructor VsM.Rule does not have (the table is stale)
+     :no-instance         its rule has no constructor in VsM.RuleApplies: VsM.rewrite_sound says nothing of it
+     :instance-unchecked  its rule has one; whether this site is an instance of it is not checked here"
+  [facts nm]
+  (let [r (rule-of nm)]
+    {:name (rewrite-name nm)
+     :rule r
+     :verdict (cond (nil? r) :unmodelled
+                    (not (contains? (:rules facts) r)) :no-such-rule
+                    (contains? (:applying facts) r) :instance-unchecked
+                    :else :no-instance)}))
+
+(defn description-rewrites
+  "the rewrites one pipeline description names, in the order the planner applied them: its :laws' names (U5 §2.8). A
+   refused candidate has no :laws and names none"
+  [d]
+  (mapv (fn [law] (nth law 0)) (or (:laws d) [])))
+
+(defn check-rewrites
+  "THE HOOK (§3 step 10): every rewrite of xs — a pipeline description (a map: its :laws) or one rewrite name — handed
+   to the model under the model's rule name → {:rewrites n :instance-unchecked a :no-instance b :unmodelled c
+   :no-such-rule d :rows [{:name :rule :verdict} …]}, the rows in the order given"
+  ([xs] (check-rewrites (env) xs))
+  ([env xs]
+   (let [facts (rule-facts env)
+         names (vec (mapcat (fn [x] (if (map? x) (description-rewrites x) [x])) xs))
+         rows (mapv (fn [nm] (rewrite-verdict facts nm)) names)
+         n-of (fn [v] (count (filter (fn [r] (= v (:verdict r))) rows)))]
+     {:rewrites (count rows)
+      :instance-unchecked (n-of :instance-unchecked)
+      :no-instance (n-of :no-instance)
+      :unmodelled (n-of :unmodelled)
+      :no-such-rule (n-of :no-such-rule)
+      :rows rows})))
+
+(defn rewrites-line
+  "check-rewrites' one line"
+  [c]
+  (str "VSM-REWRITES: rewrites " (:rewrites c) " instance-unchecked " (:instance-unchecked c)
+       " no-instance " (:no-instance c) " unmodelled " (:unmodelled c) " no-such-rule " (:no-such-rule c)))

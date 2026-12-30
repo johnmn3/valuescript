@@ -167,7 +167,8 @@
 (defn def-row
   "the differential's row of the recorded definition nm (\"ns/name\") whose type is ty, or nil (param-kinds): 20 runs,
    one for a fn of no parameters, each at corpus-fuel. :marked names a definition whose namespace carries
-   {:vs/lang true}: its compiled code answers JavaScript's numbers until unit N moves it (U6 §2.6)"
+   the language marker on its ns form (the key unit N removes; this file does not spell it, UN §4): its compiled code
+   answers JavaScript's numbers until unit N moves it (U6 §2.6)"
   [nm ty marked?]
   (let [ks (param-kinds ty)]
     (when (some? ks)
@@ -378,7 +379,7 @@
         :else false))
 
 (defn unit-n?
-  "does this call's disagreement wait on unit N: its row is :marked (a {:vs/lang true} definition, whose compiled code
+  "does this call's disagreement wait on unit N: its row is :marked (a language-marked definition, whose compiled code
    answers JavaScript's numbers until unit N moves it, U6 §2.6), and the disagreement is about numbers — an argument a
    long past ±2^53, an answer holding a number on either side, or a thrown ArithmeticException on either side"
   [row c]

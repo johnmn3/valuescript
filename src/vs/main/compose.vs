@@ -264,6 +264,20 @@
 
 ;; ── requires ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
+;; type-system unit 4, second wave (2026-12-18, NOT BUILT, NOT TESTED). The analyzer adds a namespace to the ns form of
+;; a program that declares a ceiling or a grant on its name (vs.analyzer/caps-note-ns!: ^{:vs/caps …} adds vs.cap,
+;; ^{:vs/grant …} adds vs.host.roots, whose start! the namespace's first form then calls). It adds them to the form it
+;; compiles; this chain is read from the source text, which does not hold them, so a program that did not also name
+;; them in its own :require linked with vs.host.roots/start! unresolved (docs/examples/caps/refused.vs requires only
+;; vs.cap). Read from the line that opens the ns form, `(ns ^{… :vs/grant …} name`, outside strings and comments; a
+;; declaration whose metadata starts on a later line is not seen here, and such a program names the namespaces itself.
+(defn- caps-requires [code-lines]
+  (let [l (first (filter (fn [l] (str/starts-with? l "(ns ^")) code-lines))]
+    (if (nil? l)
+      []
+      (concat (when (str/includes? l ":vs/caps") ["vs.cap"])
+              (when (str/includes? l ":vs/grant") ["vs.host.roots"])))))
+
 (defn ns-requires
   "ns_requires: the namespaces the file requires, each once, in order — its ns form's :require and :use specs (read in
    its read_dialect; vs.main.read/requires), then the libraries its top-level require / use forms quote
@@ -286,7 +300,8 @@
                             (concat py
                                     (rd/top-level-requires src)
                                     (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src))
-                                      ["vs.wasm.cabi"])))]]
+                                      ["vs.wasm.cabi"])
+                                    (caps-requires (rd/code-lines src))))]]
                   (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
                     (requires-keep! kf head ans))
                   ans))))))

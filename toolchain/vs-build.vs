@@ -1386,13 +1386,13 @@
                 (let [r (host/proc-run ["cp" from to] {:in :null :out :capture :err :capture})]
                   (when (not= 0 (:exit r)) (fail (str "cp " from " " to " (rc " (:exit r) "): " (last-line (str (:err r))))))))
         seal! (fn [m]
-                (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
+                (let [d (vs.core/byte-subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
                       r (run d m ["symtab" "-"])]
                   (when (not= 0 (:exit r)) (fail (str "symtab - of " m)))
                   (file/write-file (str stem ".img") (str (:out r)))
                   (tagged (need (run "/" (tool "symtab") ["seal" m (str stem ".img") (sha m)]) "SYMTAB-SEAL: " (str "seal " m)) "SYMTAB-SEAL: ")))
         verify! (fn [m sc]
-                  (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
+                  (let [d (vs.core/byte-subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
                         r (run d m ["symtab" "-"])]
                     (when (not= 0 (:exit r)) (fail (str "symtab - of " m)))
                     (file/write-file (str stem ".vimg") (str (:out r)))
@@ -1420,7 +1420,7 @@
           (doseq [f corpus]
             (let [g (git-show src (subs f 3)) p (str st "/" f)]
               (when (= 0 (:exit g))
-                (mkdirs! (subs p 0 (.lastIndexOf p "/")))
+                (mkdirs! (vs.core/byte-subs p 0 (.lastIndexOf p "/")))
                 (file/write-file p (:out g))
                 (let [r (run "/" (tool "manifest") ["members" p (str p ".members")])]
                   (when (or (not= 0 (:exit r)) (not (exists? (str p ".members")))) (fail (str "members " f)))))))
@@ -2085,6 +2085,11 @@
                            {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
     (eprint "eve-mint: session rc " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s · V " (count-tag rows "V ") " · E " (count-tag rows "E "))
+    ;; THE SESSION'S PAGES at its last form, printed whether or not the dump answers (written 2026-12-18, NOT BUILT, NOT
+    ;; TESTED): the P row is `P <id> <first root> <before> <after analyze> <after ir> <after emit>` (boot.vs ses_unit),
+    ;; of the image's 32,768 — the measure docs/procedure.md §1 step 5 names for the eve mint's memory
+    (let [pl (last (filter (fn [l] (mp/starts-with? l "P ")) (text-lines rows)))]
+      (when pl (eprint "eve-mint: the last P row · " pl)))
     ;; THE SESSION'S PAGES at its last form, printed whether or not the dump answers (written 2026-12-18, NOT BUILT, NOT
     ;; TESTED): the P row is `P <id> <first root> <before> <after analyze> <after ir> <after emit>` (boot.vs ses_unit),
     ;; of the image's 32,768 — the measure docs/procedure.md §1 step 5 names for the eve mint's memory

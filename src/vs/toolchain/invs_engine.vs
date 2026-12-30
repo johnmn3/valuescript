@@ -714,7 +714,7 @@
 
 ;; ── the host (wasi_snapshot_preview1) ────────────────────────────────────────────────────────────────────
 
-(defn- str-bytes [x] (vec (map (fn [i] (.charCodeAt x i)) (range (count x)))))
+(defn- str-bytes [x] (vec (map (fn [i] (.charCodeAt x i)) (range (vs.core/byte-count x)))))   ;; every byte: `count` counts chars (UN §2.6)
 
 (defn- put-strings! [BS mem ptrs buf strs]
   (loop [i 0 b buf ss strs]

@@ -1329,6 +1329,101 @@ and move main only with packs (CLAUDE.md). Step 10 changes the analyzer: a probe
     row of §3 step 6's finding (the rung off on the new pairs, re-measured on a pair with `c57b3a62ceb`), not the node's. A `defn`'s self-call under `translate-form` is
     refused (no namespace), as the source path refuses it.
 
+**Read against the done bar, 2026-12-18, 11:30 AM ET (from the code at `97c8a4f76d7`; nothing here was built or run:
+no `vs`, no Lean).** DISPATCH's bar for the row is "the theorems checked by `vs.vsm.kernel` under `vs`, re-checked by
+Lean 4 (`vs recheck`)". Per piece, as the tree stands:
+
+- **Steps 1–9, the sources:** in tree. `src/vs/vsm/` holds `kernel` (1,562 lines), `prelude` (135), `surface` (982),
+  `tactic` (1,074), `model` (2,148), `run` (431), `typing` (696), `theorems` (5,352), `translate` (1,042), `observe`
+  (83), `check` (545), `export` (337), `recheck` (293) and step 10a's `node` (195); `toolchain/vs-prove.vs` (444),
+  `toolchain/vs-recheck.vs` (121), `toolchain/recheck.pin` (Lean `v4.33.1`, four host archives, `lean-replay`,
+  `lean4export`). Their tests are the ten `test/vs/vsm_*` files, 111 deftests; none was run in this pass.
+- **The verbs:** wired in the front. `src/vs/main.vs` has the `prove` and `recheck` arms (`{:do :prove}`,
+  `{:do :recheck}`), `src/vs/main/run.vs` `prove-run` and `recheck-run` and their two dispatch rows, `src/vs/main/help.vs`
+  both usage blocks, and `src/vs/main/front.names` rows for `vs.main.run/prove-run` and `recheck-run`.
+- **The theorems** (`vs.vsm.theorems/groups`): `VsM.type_sound`, `VsM.ownership_sound`,
+  `VsM.owned_update_unobservable`, `VsM.rewrite_sound`, `VsM.cost_sound`, `VsM.capability_safe`, each stated and
+  proved in `vs.vsm.theorems/proofs`. As stated there: `VsM.rewrite_sound` is over `VsM.RuleApplies` as it stands, two
+  constructors (`neverBuild`, `reuse`) of `VsM.Rule`'s eight, and `VsM.applyRule` leaves `unbox`, `fuseMapMap`,
+  `fuseMapFilter`, `fuseCat`, `fuseTake` and `intoSink` as written, so the theorem says nothing of a fused pipeline or
+  an unboxed local; `VsM.cost_sound` holds over typed forms none of which allocates or frees (the namespace's own
+  docstring).
+- **The Lean re-check: no theorem has a Lean file in the tree.** `git ls-files` holds no `.lean` file and no export.
+  What Lean reads is the NDJSON export `vs recheck` writes when it runs, from the kernel's own environment
+  (`vs.vsm.export/write-ndjson!`), into the cache home or `--keep <dir>`; `build/vsm/recheck.log` is under the ignored
+  `build/` and is absent from this worktree. So for all six theorems the tree holds the `.vs` proof and the exporter,
+  and Lean's verdict is §5's recorded line (1105 of 1105 declarations, 2026-12-14, at `15d3d36b1`), which this pass
+  could not re-run. `vsm_recheck_test.vs` `lean-accepts-the-export` reads that log and compares its export's sha256
+  with the export this tree's kernel writes, so with no log, or a log from another kernel environment, it fails until
+  the verb runs again.
+- **The corpus differential:** written. `vs prove --diff-corpus [<ns>[@<from>-<to>] …]` (`toolchain/vs-prove.vs`
+  `diff-corpus`), `vs.vsm.check` `def-row`, `corpus-fuel`, `corpus-driver-source`, `part-summary`, `unit-n?`; and the
+  census, `vs prove --census` (`census`, `census-part`). §5's census row still reads "unmeasured", and no whole-corpus
+  `VSM-DIFF:` line is recorded in this document. `check.vs` `def-row` still takes a `marked?` for a `{:vs/lang true}` source; no
+  `.vs` file under `src/` carries the marker now, so no row is `:marked` and `unit-n?` selects none.
+- **Step 10, the analyzer hook: not in the tree, and not written in this pass.** `src/vs/analyzer.vs` names no
+  `vs.vsm` namespace (its `ns` form is `(ns vs.analyzer)`, with no `:require`; it calls other namespaces by qualified
+  name). Why it was not written:
+  1. The step defines a `require` and no function. No document says what the analyzer hands the kernel: which term,
+     in which environment. Theorem 3's instance for a rule lives in `vs.vsm.theorems/env`, which is built by `surface`
+     and `tactic` over every declaration (`prove: 291528 ms`, step 8's 2026-12-12 note); step 10 makes only `kernel`
+     and `translate` (and so `model`) corpus files, and no persisted checked environment is designed.
+  2. Its consumer has nothing to cite. Unit 5's `pl-laws` writes `:law/…` names (`:law/cursor`, `:law/reduce-map`, …,
+     U5 §2.8); §6 row 5 says they are the `VsM.Rule` constructors, and they are not, and no fusion rule has a
+     `VsM.RuleApplies` constructor. Neither U5 nor U7 names the test step 10 says they name.
+  3. §7 Q3 as reopened stands: whether THE CORE keeps an unmarked corpus file's def-meta init entries is "settled on
+     step 10's probe pair". Unit N's lazy def root (`analyzer.vs` THE LAZY DEF ROOT) may have answered it; that is
+     unmeasured.
+  4. It adds three files, 4,752 lines, to the corpus: every corpus list `corpus_lists_agree_test.vs` holds, the
+     manifest and `docs/build.md`, on a pair no one in this pass can build.
+- **Step 10a:** in tree (`vs.vsm.node`; `vsm_node_test.vs` in `test/vs/`).
+- **Stale lines found:** §1.2 gives `(ns vs.analyzer {:vs/lang true})` at `:27`; the form is `(ns vs.analyzer)`. §4's
+  heading still names `test/xfail/type-system/u6/`; that folder is gone and the ten files are in `test/vs/`.
+
+**Step 10's hook, second pass, 2026-12-18, 1:03 PM ET (written from the code; nothing here was built or run: no `vs`,
+no Lean).**
+
+- **The hook: written 2026-12-18, NOT BUILT, NOT TESTED** — `src/vs/vsm/typing.vs`: `rule-table`, `rule-of`,
+  `description-rewrites`, `check-rewrites`, `rewrites-line` (and the private `rewrite-name`, `rule-facts`,
+  `rewrite-verdict`), after `coverage-line` (`typing.vs` is 832 lines with it; the entry above counts 696).
+  `check-rewrites` takes what the analyzer already writes of each rewrite it performs — a pipeline description's
+  `:laws` (`vs.analyzer/pl-laws`; `(pipeline-explain FORM)`'s data, and the EDN of a record's `pipeline` line) — and
+  hands each to the model under the model's own rule name. Its verdicts are
+  `:instance-unchecked` (the rule has a constructor in `VsM.RuleApplies`), `:no-instance` (it has none:
+  `VsM.rewrite_sound` says nothing of it), `:unmodelled` (no `VsM.Rule` constructor is named) and `:no-such-rule` (the
+  table names a constructor `VsM.Rule` does not have). Its line is `VSM-REWRITES: …`.
+- **Where it is, and why not in the analyzer.** The step's text puts a `require` in `vs.analyzer`; reasons 3 and 4
+  above stand (THE CORE's keep of an unmarked corpus file's def-meta is unmeasured; three files join every corpus
+  list), so nothing was added to `analyzer.vs` and no `vs.vsm` namespace became a corpus file. The analyzer's half is
+  what it writes today, the certificate. The hook is beside `coverage` in `vs.vsm.typing`, which holds `VsM.Rule` and
+  `VsM.RuleApplies` and already counts the rules with an instance; `vs.vsm.check` is the differential and holds no
+  rule, and requiring `typing` from it would put `vs.vsm.surface` in every `vs prove --diff` program.
+- **The table** (`rule-table`, the one place): 29 analyzer names, each row commented with the rule it names. `typed`,
+  `typed-call` → `unbox`; `sink-count` → `neverBuild`; `owned-sink` → `reuse`; `reduce-map`, `reduce-map-indexed` →
+  `fuseMapMap`; `reduce-filter`, `reduce-remove`, `reduce-keep` → `fuseMapFilter`; `reduce-mapcat` → `fuseCat`;
+  `reduce-take`, `reduce-take-while`, `reduce-take-nth` → `fuseTake`; `into-transient` → `intoSink`; no rule for
+  `cursor`, `thread-last`, `transduce`, `xf-comp`, `view-reduce`, `beta`, `reduced-tag`, `prealloc`, `entry-elide`,
+  `sink-first`, `sink-some`, `sink-every`, `reduce2`, `sink-source`, `let-chain`. **The rows are a reading by name.**
+  Six of the eight constructors have no statement in the model (`VsM.applyRule` answers their form as written), so
+  nothing in the tree says what `fuseMapMap` is beyond its name; §6 row 5 still says the law names ARE the
+  constructors, and they are not. The decision the table needs from whoever states those six rules: whether a
+  certificate's law is one stage fused into its downstream step (unit 5's `:law/reduce-<kind>`, one a stage) or a
+  pair of adjacent stages (what `fuseMapMap` / `fuseMapFilter` are named for); the table reads the first as the
+  second's name.
+- **What the hook does not do.** It does not check that a site is an instance of its rule. That takes the site's form
+  as a `VsM.E`, a term of `VsM.RuleApplies p G q e` for it, and the checked environment at compile time; reason 1
+  above stands (no document says how the analyzer writes either, and no persisted checked environment is designed).
+  So no verdict reads "sound", and unit 3's rewrites (ZH's in-place accumulator, THE OWNED CELL, L21's supersede),
+  which write no certificate, are handed nowhere; they would name `VsM.Rule.reuse`.
+- **`VsM.rewrite_sound` covers 2 of 8 rules** (`neverBuild`, `reuse`: `VsM.RuleApplies`'s two constructors,
+  `typing.vs`), unchanged by this pass. **No Lean proof was written or edited**, and **the re-check was not run**:
+  there is no Lean toolchain on the box this was written on, and no `vs`.
+- **Its parked test:** `test/xfail/type-system/u6/vsm_rewrite_rules_test.vs` (`the-table-names-vsm-rules`,
+  `a-name-is-read-however-it-is-spelled`, `every-law-of-a-site-is-a-row`, `the-verdicts-are-the-models`,
+  `a-refused-candidate-names-no-rewrite`), gap `TS-U6.5`. The folder is the one §4's heading names; it was gone (the
+  ten landed files are in `test/vs/`) and holds this one file. `every-law-of-a-site-is-a-row` reads six sites through
+  `pipeline-explain`, so it also waits on unit 5's planner being in the pair that runs it.
+
 ## 4. The tests (`test/xfail/type-system/u6/`, all `.vs`, red-first)
 
 Run each with `bin/vs test test/xfail/type-system/u6/<file>` (`test/xfail/type-system/README.md`). None carries the
@@ -1345,6 +1440,7 @@ marker.
 | `vsm_recheck_test.vs` (in `test/vs/` since 2026-12-12) | TS-U6.8 | `the-pin-names-the-commits` (`toolchain/recheck.pin`: ansatz `1611f9a…`, Lean `v4.33.1`, lean4export `15f6055e…`); `the-export-reads-back-to-the-kernels-environment`; `the-export-has-no-sorryax`; `lean-accepts-the-export` (reads the `VSM-RECHECK:` line `bin/vs recheck` wrote to `build/vsm/recheck.log`; its `export <sha256>` must be the export's the tree writes now) | step 9 (pin test: step 2) |
 | `vsm_typing_test.vs` (in `test/vs/`, written 2026-12-14; measured 127/0 at `8a26d0e5f3d` on landing #19's installed pair `a0388bd686e1352b`, 2:27:36–2:30:57 PM ET 2026-12-16; 124/0 at `6736e753c` and 120/0 at `c224b3df0` on probe pair 4, `998eb162ad9b1897`, 115/0 at `9d146d390` and 101/0 at `957c121c8`; the installed pair of 2026-12-14 walled at `form 512 vs.analyzer/ty-rules`, which it predated) | TS-U6.3 | `every-rule-of-unit-1-is-classed-in-its-order` (`vs.vsm.typing/unit1-rules`' ids = `vs.analyzer/ty-rules`', in order); `a-class-is-one-of-five-and-its-constructors-agree-with-it`; `every-constructor-named-is-a-rule-of-hastype`; `a-var-the-program-binds-is-typed-by-glob` (the kernel accepts `HasType.glob` derivations at `long` and `any`, no axioms); `a-throw-and-an-eval-are-typed` (`HasType.throw1` at a row that throws, `HasType.evalf` at `any`); `a-nil-literal-and-a-narrowed-local-are-typed` (`LitTy.vnil` at `nilOr long`; `HasType.ifNil` types `(if x x 0)` at `long` for `x : nilOr long`); `the-counts` (mirrored 4, partial 9, gap 5, unmodelled 4, algorithmic 10 of 32, and `coverage` carries them) | step 7 |
 | `vsm_node_test.vs` (in `test/vs/` since 2026-12-17) | TS-U6.2, TS-U6.9 | `a-macro-is-expanded-by-the-analyzer`; `a-name-is-resolved-by-the-analyzer`; `a-long-past-i32-is-its-literal`; `a-defs-self-call-is-its-var`; `the-node-translates`; `the-str-door-and-the-literal-rows-are-their-forms`; NEGATIVE `a-node-with-no-form-is-refused-by-name` (`try`, `letfn`); `the-check-agrees-on-the-node` (vs.vsm.check's rows with `:model-form`, the node's translation); NEGATIVE `a-mutant-model-of-the-node-is-caught` | step 10a; in `test/vs/` since 2026-12-17: 29 passed, 0 failed at `ac2e343b90` on main `f7957e9f391`'s front (12:19:02–12:22:52 PM ET), the loop row's cost-bug gone with the base's unbox fix (`c57b3a62ceb`) |
+| `vsm_rewrite_rules_test.vs` (in `test/xfail/type-system/u6/`, written 2026-12-18, NOT BUILT, NOT TESTED) | TS-U6.5 | `the-table-names-vsm-rules` (`vs.vsm.typing/rule-table` names every `VsM.Rule` constructor and no other, no analyzer name twice); `a-name-is-read-however-it-is-spelled`; `every-law-of-a-site-is-a-row` (six sites through `pipeline-explain`); `the-verdicts-are-the-models` (`:instance-unchecked` for never-build and reuse, `:no-instance` for the six rules `VsM.RuleApplies` has no constructor for, `:unmodelled` where no rule is named; the `VSM-REWRITES:` line); `a-refused-candidate-names-no-rewrite` | not run |
 
 Three notes. The op keywords in `vsm_model_test.vs` were placeholders until step 0 fixed the `VsM.Op` list (§2.3, "The
 op list"). Four of them named no op of the list and are rewritten to it: `:shift-left` is `:bit-shift-left` (the

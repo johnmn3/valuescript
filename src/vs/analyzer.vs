@@ -35,10 +35,11 @@
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
 (declare vs-letfn-hoistable mx-acc-from)
-(declare caps-record-note! caps-dump-onto ty-sort-texts cost-minting?)   ;; U4 2.3: the caps lines, beside unit 7's certificate (vs-def-core, ty-dump-rows)
-(declare cost-def-cert cost-meta-with-cert cost-wants-cert? cost-record-note! cost-dump-onto cost-sigma-note!)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
+(declare caps-record-note! caps-dump-onto ty-sort-texts cost-minting? caps-def-check!)   ;; U4 2.3: the caps lines, beside unit 7's certificate (vs-def-core, ty-dump-rows)
+(declare eo-record-note!)   ;; U3 §2.5, step 5: the effect / own lines, beside them (vs-def-core)
+(declare cost-def-cert cost-meta-with-cert cost-wants-cert? cost-record-note! cost-dump-onto cost-sigma-note! cost-multi-note! cost-method-note!)   ;; U7 §2.2, §3 step 6: vs-def-core asks the claim hook (end of file) for a certificate
 (declare f1-walk-q)   ;; U1 §2.8: the pass-firing trace (below, before vs-analyze-list) reads the walk's root name
-(declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
+(declare pass-fire! pass-trace-arm! pass-trace-take! pass-trace-on? pass-trace-env? vs-analyze-root ty-form-text)   ;; U1 §2.8: vs-let-core / vs-loop (above the trace block) fire l21 / sbv through pass-fire!
 
 ;; INTEROP-2 (5108158)'s WIT binding helpers, used above their defs: MEASURED (EM7, 2026-10-19 ET) main 281b20e's
 ;; analyzer.vs did not `compile pair` under main's own builder (`X 2 0 6737 Unable to resolve symbol: vs-foreign-leaf`),
@@ -46,7 +47,7 @@
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
 (declare eo-note-def-site! eo-qverdict)   ;; unit 3's section (step 4): vs-def-core notes every def, F1 reads the projection
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1 lazy-items-text lazy-meta-text ses-root-take!)
+(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core vs-def-core1 form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1 lazy-items-text lazy-meta-text ses-root-take!)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -480,14 +481,8 @@
 ;; index i). The .vs owns the index loop and the map's keys/vals split;
 ;; the children are collected in a reader-accum accumulator and handed
 ;; to the node ctor through `form-vec` (a slab 'vec ' FORM block).
-;; ── VS_TUPLE=force (c-speed U2.2, TUP-1): a vector literal of 1..127 elements in a user namespace is built
-;; through vs.core/prog-h-force-tuple, the runtime door that answers a uniform tuple when every element
-;; doors into one class (all of the integer category → code 5, all Doubles → code 2) and the vector itself
-;; otherwise. The flag keeps the door call's own vector operand bare, as lit-meta-skip keeps a wrapped
-;; literal's; a literal carrying meta keeps the meta paths (lit-typed-form / with-meta) — force never
-;; preempts them. The guard is user-def-meta?'s, as the meta arms': a named namespace, every one since unit N.
 ;; VS_SHAPE_OFF (type-system unit 8 §2.1; written 2026-12-17, NOT BUILT, NOT TESTED): the per-pass A/B switch. A
-;; comma list of pass keys — tuple esc ua zh-loop ksr sbv rv rvm cvw lu ls rng sc tc rm zh-sp zh-reduce f6-lin arrow —
+;; comma list of pass keys — esc ua zh-loop ksr sbv rv rvm cvw lu ls rng sc tc rm zh-sp zh-reduce f6-lin arrow —
 ;; read once a process, as f1-on? reads VS_F1; unset, every pass runs. Each pass asks (shape-off? its-key) at its entry,
 ;; before any other test, and answers what it answers for a form it does not take (nil, -1, or the form unchanged). It
 ;; lives only until the last retirement (U8 §3 step 5), and its key goes with each retired pass
@@ -510,78 +505,11 @@
     (loop [i 0] (if (< i (count ks)) (if (= (nth ks i) k) true (recur (+ i 1))) false))))
 (declare sbv-on?)
 (defn sbv-shape-on? [] (if (shape-off? "sbv") false (sbv-on?)))
-(def tuple-force-skip (atom false))
-(defn tuple-force? [form ns]
-  (and (= (System/getenv "VS_TUPLE") "force")
-       (not (shape-off? "tuple"))
-       (not @tuple-force-skip)
-       (user-def-meta? ns)
-       (nil? (vs.analyzer/reader-form-meta-form form))
-       (< 0 (form-count form))
-       (<= (form-count form) 127)))
-
-;; ── THE SMALL VECTOR (C11, wave 3 lane A, 2026-11-23): a vector literal of 1 to 6 elements in a user namespace whose
-;; elements read as numbers — each a number literal, a call of a numeric clojure.core fn (tuple-num-head?) or a bare
-;; symbol, and at least one of the first two — is built by vs.core/prog-h-tuple-lit<n> over its elements: ONE block (a
-;; uniform tuple, a vector to every reader) when every element is a number of one class at run time, else `vector`'s.
-;; The door decides at run time; this test only picks the literals worth the call, and leaves the rest — [name t], a
-;; pair of bare locals the scalar replacement (program-runtime sr_root) takes apart — as IRVector. OPT-IN, VS_TUPLE=lit:
-;; MEASURED 2026-11-23 on CP17 (user-level copies, specs/fold-fix/probes/c11/door*.vs, 20,000 rows) the door saves the
-;; 1,152-B VEC but costs more than it saves — the stats tuple in the fold 3,138 B a row against 1,343 B today: a call in
-;; the literal's place takes the fold out of the fused walk's 1BRC shape ([name t] built again, +1,152 B; the same with
-;; `vector`: 3,396 B), and the tuple's field reads box (~19 more 32-B boxes a row). The default waits on the emitter
-;; building the tuple in place of IRVector after that recognition, and on unboxed tuple reads.
-;; MEASURED before (CP17, specs/fold-fix/probes/c11): the vanilla 1BRC row's [min sum max count] is a VEC root and leaf,
-;; 1,181 B of the row's 1,348 B.
-(defn tuple-num-head? [nm]
-  (or (= nm "+") (= nm "-") (= nm "*") (= nm "inc") (= nm "dec") (= nm "min") (= nm "max") (= nm "quot")
-      (= nm "rem") (= nm "mod") (= nm "abs") (= nm "long") (= nm "int") (= nm "double") (= nm "count")
-      (= nm "unchecked-add") (= nm "unchecked-subtract") (= nm "unchecked-multiply") (= nm "unchecked-inc")
-      (= nm "unchecked-dec") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor") (= nm "bit-shift-left")
-      (= nm "bit-shift-right") (= nm "unsigned-bit-shift-right")))
-;; an element's reading: 2 a number (a literal, a numeric call), 1 a bare symbol, 0 anything else
-(defn tuple-elt-kind [f]
-  (cond
-    (__vs-isNumberForm f) 2
-    (symbol-form? f) (if (nil? (reader-symbol-ns f)) 1 0)
-    (form-list? f) (if (< 0 (form-count f))
-                     (let [h (form-nth f 0)]
-                       (if (symbol-form? h)
-                         (let [hn (reader-symbol-ns h)]
-                           (if (if (nil? hn) true (= hn "clojure.core")) (if (tuple-num-head? (reader-symbol-name h)) 2 0) 0))
-                         0))
-                     0)
-    :else 0))
-(defn tuple-lit? [form ns]
-  (and (= (System/getenv "VS_TUPLE") "lit")
-       (not (shape-off? "tuple"))
-       (not @tuple-force-skip)
-       (user-def-meta? ns)
-       (nil? (vs.analyzer/reader-form-meta-form form))
-       (< 0 (form-count form))
-       (<= (form-count form) 6)
-       (let [n (form-count form)]
-         (loop [i 0 num false]
-           (if (< i n)
-             (let [k (tuple-elt-kind (form-nth form i))]
-               (if (= k 0) false (recur (+ i 1) (if num true (= k 2)))))
-             num)))))
-(defn tuple-lit-form [form]
-  (let [n (form-count form)
-        acc (accumulator-1 (vs.reader-host/sym (str "prog-h-tuple-lit" n) "vs.core"))]
-    (loop [i 0]
-      (if (< i n)
-        (do (vs.analyzer/reader-accum-push acc (form-nth form i)) (recur (+ i 1)))
-        (vs.analyzer/make-list acc)))))
-
+;; THE SMALL VECTOR's opt-in lowering (VS_TUPLE=lit, tuple-lit?; VS_TUPLE=force, tuple-force?) retired here (type-system
+;; unit 8, row 1; written 2026-12-18, NOT BUILT, NOT TESTED): a vector literal is IRVector, and what it holds is the type
+;; table's [:tuple T…] (ty-gen's "vector" arm, ty-id 0x106). The doors it called stay in core.vs (prog-h-tuple-lit<n>,
+;; prog-h-force-tuple: small_vector_tuple_test.vs pins them by name)
 (defn vs-analyze-vector [form scope ns opts]
-  (if (if (tuple-force? form ns) false (tuple-lit? form ns))
-    (vs-analyze (tuple-lit-form form) scope ns opts)
-  (if (tuple-force? form ns)
-    (do (reset! tuple-force-skip true)
-        (let [node (vs-analyze (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-force-tuple" "vs.core") form)) scope ns opts)]
-          (reset! tuple-force-skip false)
-          node))
     (let [n (form-count form)
         items (vs.analyzer/reader-accum-new)
         t @rtail]
@@ -596,7 +524,7 @@
         ;; vs-analyze-children does) so the `items` operand reaches
         ;; make-vector-node as a slab FORM_VEC offset (not a handle) — the
         ;; native ANODE_VECTOR ctor arm.
-        (make-vector-node (form-vec items)))))))))
+        (make-vector-node (form-vec items)))))))
 
 ;; a map or set literal holding two equal keys is refused, as Clojure's reader refuses it (PersistentHashMap /
 ;; PersistentHashSet createWithCheck: "Duplicate key: <k>") — keys equal as forms (mx=), as the reader's read objects are
@@ -1791,6 +1719,12 @@
         false))
     false))
 
+;; THE DECLARED DEF's own Var: a declare's generated (var name) (its init's rt-var-root and its statement's
+;; prog-h-def-var! / prog-h-def-meta!) is not a user taking the Var, so it must not mark --vs-varref/. A repeated
+;; declare (or a name listed twice in one declare form) would otherwise mark it, and the later def would keep the
+;; eager statement: 71 core-namespace roots on pair 060057e1d8f42afd (repeated declares; landing 21: 0).
+(def def-declaring (atom 0))
+
 (defn vs-var [form scope ns opts]
   (let [var-sym (form-nth form 1)
         k (if (reader-symbol? var-sym)
@@ -1839,7 +1773,7 @@
             ;; THE DECLARED DEF (vs-def-core): the unit took the Var of a name it declared and has not defined yet, so
             ;; a watch may sit on it when its def runs — that def keeps its statement. Whatever namespace the symbol
             ;; spells: a qualified `#'this.ns/f` is the same var, and a wrong mark only costs the statement
-            _dv (if (and (not (nil? ns)) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-declared/" (cljs-spelled ns v-name))))
+            _dv (if (and (not (nil? ns)) (= 0 (deref def-declaring)) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-declared/" (cljs-spelled ns v-name))))
                   (vs.analyzer-scope/nsc-add-def! ns (str "--vs-varref/" (cljs-spelled ns v-name)))
                   nil)
             fn-def? (and (nil? (reader-symbol-ns var-sym))
@@ -1933,6 +1867,17 @@
   (let [name-sym (form-nth form 1)]
     (if (not (reader-symbol? name-sym))
       nil
+      (let [nm (cljs-spelled ns (reader-symbol-name name-sym))
+            decl? (and (not (string-ends-with? nm "--vs-dispatch")) (= (deref def-meta-kind) "declare"))]
+        (if decl?
+          (do (swap! def-declaring inc)
+              (try (vs-def-core1 form scope ns opts)
+                   (finally (swap! def-declaring dec))))
+          (vs-def-core1 form scope ns opts))))))
+(defn vs-def-core1 [form scope ns opts]
+  (let [name-sym (form-nth form 1)]
+    (if (not (reader-symbol? name-sym))
+      nil
       (let [root? (ses-root-take! (reader-symbol-name name-sym))   ;; THE LAZY DEF ROOT, taken before the init (ses-root-def)
             name (cljs-spelled ns (reader-symbol-name name-sym))   ;; CLJS INTEROP: a reserved name, <name>--cljs
             earlier? (vs.analyzer-scope/nsc-defs-has? ns name)   ;; an earlier def or declare of the name in this unit
@@ -1983,6 +1928,9 @@
             ;; corpus namespaces too). A walk's rewrite of the def being walked is not noted over its source's summary
             ;; (f1-walk-q, F1's rule): its new body calls the generated helper
             _eo (if (> len init-idx) (eo-note-def-site! qualified name-sym dmeta (form-nth form init-idx) ns) nil)
+            ;; U4 2.5, the check's place in the compile (written 2026-12-18, NOT BUILT, NOT TESTED): after unit 3 noted
+            ;; the row (_eo), before the init is analysed, so before any code or record of the definition exists
+            _cc (if (> len init-idx) (caps-def-check! qualified name-sym dmeta (form-nth form init-idx) ns) nil)
             _di (reset! def-init-fn (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; a (fn …) init keeps its name
             _fi (ty-fn-init-note! qualified (and (> len init-idx) (fn-form? (form-nth form init-idx))))   ;; THE TYPED ENTRY (U2 step 4)
             init (if (> len init-idx)
@@ -2042,9 +1990,19 @@
             ;; U7 §2.2: a claimed definition's certificate (nil where no claim can be), on its var as :vs.cost/cert
             cert (if (user-def-meta? ns) (cost-def-cert qualified name-sym dmeta ns dnode init) nil)
             _sg (if (user-def-meta? ns) (cost-sigma-note! qualified cert) nil)   ;; U7 §7 Q1: a σ bound meters the module
+            _mm (if (user-def-meta? ns) (cost-multi-note! qualified init) nil)   ;; U7 §2.8: a defmulti with a reader keyword, for vs.cost.infer
             vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)
             _rc (cost-record-note! qualified dnode init ns cert)   ;; U7 §3 step 6: a minting session's record certificate, every namespace
-            _cp (caps-record-note! qualified)]   ;; U4 2.3: a minting session's caps lines for the same record
+            _cp (caps-record-note! qualified)   ;; U4 2.3: a minting session's caps lines for the same record
+            _er (eo-record-note! qualified)   ;; U3 §2.5: and its effect / own lines, an arity a pair
+            ;; THE DECLARED DEF, eager: a def with no metadata of its own after a declare of this unit resets the
+            ;; var's metadata as Clojure's def does — the declare's {:declared true} is not the def's. nil, which
+            ;; core.vs prog-h-var-meta fills from the var's name when it is read. MEASURED before (pair
+            ;; dde1b3739bf83862, test/vs/pkt_declared_def_test.vs): `(declare x) (def x 7)` left
+            ;; `(:declared (meta (var x)))` true — the statement was prog-h-def-var!, which leaves the map alone —
+            ;; while `(def x "doc" 7)` and a defn, whose statements store their own map, cleared it
+            undecl? (and (nil? vm) (not declared?) (user-def-meta? ns)
+                         (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-declared/" name)))]
         (def-declared-mark!
         (if (or (not (user-def-meta? ns)) (not (nil? lazy)))
           dnode
@@ -2063,10 +2021,10 @@
             (form-vec (vs.analyzer/reader-accum-push
                         (let [a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) dnode)]
                           (if _ld (vs.analyzer/reader-accum-push a (vs-analyze name-sym scope ns opts1)) a))
-                        (vs-analyze (if vm
+                        (vs-analyze (if (or vm undecl?)
                                       (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
                                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym))
-                                                                vm))
+                                                                (if vm vm (vs.analyzer/reader-symbol "nil"))))
                                       (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-def-var!" "vs.core")
                                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym)))))
                                     scope ns opts1)))))
@@ -5583,7 +5541,7 @@
     (and (reader-symbol? head) (value-call? head scope ns))     ;; a call of a VALUE def: through a local
       (vs-analyze (value-call-form head form) scope ns opts)
     :else
-      (vs-analyze-call form scope ns opts)))
+      (cost-method-note! head (vs-analyze-call form scope ns opts) ns)))   ;; U7 §2.8: the node, a defmethod's fn noted
 
 ;; ══ vs-unported-throw — the "not handled" error ══════════════════════════
 ;; Every nil "not handled" answer from a body ends here. The message
@@ -8192,11 +8150,11 @@
 (defn eo-vset [v i x]
   (let [n (count v)]
     (loop [k 0 out []] (if (< k n) (recur (+ k 1) (conj out (if (= k i) x (nth v k)))) out))))
-(defn eo-split [s sep]   ;; s cut at each one-character sep (cljs-dots' loop)
+(defn eo-split [s sep]   ;; s cut at each one-character sep (cljs-dots' loop); byte cuts, as string-length counts (UN §2.6)
   (let [n (string-length s)]
     (loop [i 0 from 0 out []]
-      (cond (= i n) (conj out (subs s from n))
-            (= (subs s i (+ i 1)) sep) (recur (+ i 1) (+ i 1) (conj out (subs s from i)))
+      (cond (= i n) (conj out (vs.core/byte-subs s from n))
+            (= (vs.core/byte-subs s i (+ i 1)) sep) (recur (+ i 1) (+ i 1) (conj out (vs.core/byte-subs s from i)))
             :else (recur (+ i 1) from out)))))
 (defn eo-digit [c]
   (cond (= c "0") 0 (= c "1") 1 (= c "2") 2 (= c "3") 3 (= c "4") 4 (= c "5") 5 (= c "6") 6 (= c "7") 7 (= c "8") 8
@@ -8207,7 +8165,7 @@
       -1
       (loop [i 0 v 0]
         (if (< i n)
-          (let [d (eo-digit (subs s i (+ i 1)))] (if (< d 0) -1 (recur (+ i 1) (+ (* v 10) d))))
+          (let [d (eo-digit (vs.core/byte-subs s i (+ i 1)))] (if (< d 0) -1 (recur (+ i 1) (+ (* v 10) d))))
           v)))))
 ;; a before b by bytes. The bytes are read through a reader cursor that never moves, as wm-cursor reads a module's
 ;; (the analyzer's string vocabulary carries no char-code reader): -1 past the end.
@@ -10351,7 +10309,7 @@
         ot (eo-split (nth lines 1) " ")
         at (nth et 1)
         rest? (string-ends-with? at "+")
-        nfix (eo-int (if rest? (subs at 0 (- (string-length at) 1)) at))
+        nfix (eo-int (if rest? (vs.core/byte-subs at 0 (- (string-length at) 1)) at))
         cells (loop [i 3 out []]
                 (if (< i (count et))
                   (let [t (nth et i)]
@@ -10749,12 +10707,51 @@
   (when (cost-minting?)
     (try
       (let [ls (caps-record-lines (caps-row-of (eo-entries-of qualified)))]
-        (reset! caps-cert-rows (loop [i 0 a (deref caps-cert-rows)] (if (< i (count ls)) (recur (+ i 1) (conj a (str qualified " " (nth ls i)))) a))))
+        ;; second wave, 2026-12-18 (NOT BUILT, NOT TESTED): swap!, not reset! of a deref — two threads noting at once
+        ;; each read the same rows and one's lines were lost (rule 11)
+        (swap! caps-cert-rows (fn [a0] (loop [i 0 a a0] (if (< i (count ls)) (recur (+ i 1) (conj a (str qualified " " (nth ls i)))) a)))))
       (catch Throwable e nil)))
   nil)
 (defn caps-dump-onto [rows]   ;; ty-dump-rows' rows (cost's included), then every definition's caps lines
   (let [cr (deref caps-cert-rows)]
     (loop [i 0 a rows] (if (< i (count cr)) (recur (+ i 1) (conj a (nth cr i))) a))))
+;; ── unit 3 step 5, the record lines' write half (U3 §2.5; written 2026-12-18, NOT BUILT, NOT TESTED). A minting
+;; session notes each definition's arity entries as its record's lines, `effect <arity> …` then `own <arity> …`, an
+;; arity a pair, oldest arity first (eo-effect-line, eo-own-line: the texts eo-parse-entry reads back). They ride the
+;; facts channel the cost and caps lines ride (ty-dump-rows: "<name> <text>" rows), and records.vs writes them into the
+;; record after its caps lines. Noted at the def (vs-def-core, beside caps-record-note!): a def a walk rewrote answers
+;; its source's entries (eo-note-source-def!). A name is noted under its newest lines only, so a redefinition replaces
+;; them, and a name with no arity entry (a value, a cell, a declare) has no line. Nothing reads the lines back yet:
+;; eo-summary-of answers this compile's table only (§3 step 5's reader and the corpus table are not written).
+(def eo-cert-lines (atom {}))   ;; name -> its lines, the newest note's (rule 11: an atom, reset!)
+(def eo-cert-order (atom []))   ;; the names noted with a line, in first-noted order
+(defn eo-record-lines [es]   ;; arity entries -> [effect own effect own …]
+  (loop [i 0 out []]
+    (if (< i (count es))
+      (let [e (nth es i)] (recur (+ i 1) (conj (conj out (eo-effect-line e)) (eo-own-line e))))
+      out)))
+(defn eo-record-note! [qualified]   ;; a minting session's effect / own lines for the definition just analysed; never throws
+  (when (cost-minting?)
+    (try
+      (let [ls (eo-record-lines (eo-entries-of qualified))
+            m (deref eo-cert-lines)]
+        (if (contains? m qualified)
+          (reset! eo-cert-lines (assoc m qualified ls))
+          (if (= (count ls) 0)
+            nil
+            (do (reset! eo-cert-lines (assoc m qualified ls))
+                (reset! eo-cert-order (conj (deref eo-cert-order) qualified))))))
+      (catch Throwable e nil)))
+  nil)
+(defn eo-dump-onto [rows]   ;; ty-dump-rows' rows (cost's and caps' included), then every noted definition's effect / own lines
+  (let [m (deref eo-cert-lines)
+        o (deref eo-cert-order)]
+    (loop [i 0 a rows]
+      (if (< i (count o))
+        (let [q (nth o i)
+              ls (get m q)]
+          (recur (+ i 1) (loop [k 0 b a] (if (< k (count ls)) (recur (+ k 1) (conj b (str q " " (nth ls k)))) b))))
+        a))))
 ;; ── unit 4 step 4: declared ceilings and the static check (U4 2.4, 2.5; written 2026-12-17 by C, NOT BUILT, NOT
 ;; TESTED). vs.cap is not corpus, so the compile's ceiling is its own small form: {:names #{registry names} :alloc
 ;; bool :src "where it was declared"}, nil for a level that declares none (it does not narrow). Refinements (:under,
@@ -10979,6 +10976,12 @@
                                  " (" (get (nth bad 0) (keyword "src")) ")")
                             {:vs/refused :constraint :capability "wasi:filesystem/types" :path [q call] :where q :literal p}))))
         nil))))
+;; caps-check-nsc: the ns context caps-compile-check is analysing under (2026-12-18). The compile's own check
+;; (caps-def-check!, called from vs-def-core) skips a definition of that context, so caps-compile-check keeps its
+;; four levels (the library's among them) and its refusal order; a value left here by a throw names a context no
+;; other compile uses (rule 11: an atom, reset! from the checking thread)
+(def caps-check-nsc (atom nil))
+(defn caps-check-ns! [nsc] (reset! caps-check-nsc nsc) nsc)
 ;; (caps-compile-check src opts): src compiled fresh, every definition's row checked against its lexical ceiling. opts:
 ;; :bundle (a release bundle: the ns's library is its ceiling), :entry? (src is a program: :prelude is its startup
 ;; check). Answers {:rows {q row} :ns-row row :prelude form-or-nil}; throws the first refusal (U4 2.5). A top-level
@@ -10988,12 +10991,12 @@
         _ (reset! eo-table nil)
         acc (vs.reader/read-string-all src nil)
         n (js-length acc)
-        st (loop [i 0 ns (vs.analyzer-scope/nsc-new nil) nsm nil qs [] lv {} fm {} tops #{}]
+        st (loop [i 0 ns (caps-check-ns! (vs.analyzer-scope/nsc-new nil)) nsm nil qs [] lv {} fm {} tops #{}]
              (if (< i n)
                (let [form (js-nth acc i)
                      nn (eo-ns-form-name form)]
                  (if (not (nil? nn))
-                   (recur (+ i 1) (parse-ns-form form) (vs.analyzer/reader-symbol-meta-form (form-nth form 1)) qs lv fm tops)
+                   (recur (+ i 1) (caps-check-ns! (parse-ns-form form)) (vs.analyzer/reader-symbol-meta-form (form-nth form 1)) qs lv fm tops)
                    (let [dq (if (caps-def-form? form) (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth form 1))) nil)
                          q (if (nil? dq) (str (vs.analyzer-scope/nsc-name ns) "/__form" i) dq)
                          rb (if (or (= (vs.analyzer-scope/nsc-name ns) "vs.cap") (= (vs.analyzer-scope/nsc-name ns) "vs.host.roots")) nil (caps-rebinds form))]
@@ -11051,14 +11054,25 @@
   (caps-in? hn ["eval" "load-string" "load-file" "load" "load-reader" "resolve" "ns-resolve" "requiring-resolve"
                "find-var"]))
 (defn caps-sym [nm sns] (vs.reader-host/sym nm sns))
-(defn caps-narrow-binding [cf body]   ;; (binding [vs.cap/*ceiling* (vs.cap/narrow vs.cap/*ceiling* (vs.cap/ceiling 'cf))] body…)
+;; (binding [vs.cap/*ceiling* (vs.cap/narrow (if (clojure.core/nil? vs.cap/*ceiling*) vs.cap/top vs.cap/*ceiling*)
+;;                                           (vs.cap/ceiling 'cf))] body…)
+;; 2026-12-18 (NOT BUILT, NOT TESTED): the frame reads a nil root as vs.cap/top. start! is emitted only for a
+;; namespace that declares a grant (step 7), so in a program with no grant the root is nil and the frame as first
+;; written, (vs.cap/narrow vs.cap/*ceiling* …), threw "no ceiling in force" at every call of a definition under a
+;; declared ceiling. nil is top here as it is in core.vs's admit-var! and caps-admit-form!: no grant, the whole registry
+(defn caps-narrow-binding [cf body]
   (let [cv (caps-sym "*ceiling*" "vs.cap")
         bv (vs.analyzer/reader-accum-new)
-        out (vs.analyzer/reader-accum-new)]
+        out (vs.analyzer/reader-accum-new)
+        cur (vs.analyzer/make-list
+              (accumulator-4 (caps-sym "if" nil)
+                             (vs.analyzer/make-list (accumulator-2 (caps-sym "nil?" "clojure.core") cv))
+                             (caps-sym "top" "vs.cap")
+                             cv))]
     (vs.analyzer/reader-accum-push bv cv)
     (vs.analyzer/reader-accum-push bv
       (vs.analyzer/make-list
-        (accumulator-3 (caps-sym "narrow" "vs.cap") cv
+        (accumulator-3 (caps-sym "narrow" "vs.cap") cur
                        (vs.analyzer/make-list
                          (accumulator-2 (caps-sym "ceiling" "vs.cap")
                                         (vs.analyzer/make-list (accumulator-2 (caps-sym "quote" nil) cf)))))))
@@ -11088,10 +11102,14 @@
     (or (form-vector? x) (form-map? x) (form-set? x))
       (loop [i 0] (if (< i (form-count x)) (if (caps-reaches-eval? (form-nth x i)) true (recur (+ i 1))) false))
     :else false))
-(defn caps-rebuild [x items]   ;; a list or vector like x over items (a vector); x's reader meta stays on a list
+(defn caps-rebuild [x items]   ;; a list, vector, map or set like x over items (a vector; a map's flat key/value run,
+                               ;; as form-nth reads it). Written 2026-12-18 for the map and set arms, NOT BUILT, NOT TESTED
   (let [acc (vs.analyzer/reader-accum-new)]
     (loop [i 0] (if (< i (count items)) (do (vs.analyzer/reader-accum-push acc (nth items i)) (recur (+ i 1))) nil))
-    (if (form-vector? x) (vs.analyzer/make-vector acc) (vs.analyzer/make-list acc))))
+    (cond (form-vector? x) (vs.analyzer/make-vector acc)
+          (form-map? x) (reader-map acc)
+          (form-set? x) (vs.reader-host/makeSet acc)
+          :else (vs.analyzer/make-list acc))))
 (defn caps-form-items [x] (loop [i 0 out []] (if (< i (form-count x)) (recur (+ i 1) (conj out (form-nth x i))) out)))
 ;; (fn name? [args] body…) / (fn name? ([args] body…)…): each arity's body under the narrowing of cf
 (defn caps-wrap-arity [ar cf]   ;; ([args] body…) or the tail [args body…] of a one-arity fn: args kept, body wrapped
@@ -11145,7 +11163,7 @@
                 (caps-narrow-binding cf [x2])
               (if (nil? own) (nil? kids) false) nil
               :else x3))
-    (form-vector? x)
+    (or (form-vector? x) (form-map? x) (form-set? x))   ;; a map or set literal's eval sites too (2026-12-18)
       (let [kids (loop [i 0 out [] ch false]
                    (if (< i (form-count x))
                      (let [c (form-nth x i) r (caps-narrow-sites c cf)]
@@ -11161,7 +11179,9 @@
       false)))
 ;; ── unit 4 step 6, the analyzer half: the store sites' row constants (U4 2.8 "Stores into Vars"; written 2026-12-17 by
 ;; C, NOT BUILT, NOT TESTED). (alter-var-root v f a…) and (var-set v x) compile to the same call after
-;; (vs.core/admit-store! v '<row> "<call>"), and (intern ns sym x) to (vs.core/caps-intern ns sym x '<row> "intern").
+;; (vs.core/admit-store! v '<row> "<call>"), and (intern ns sym x) to (vs.core/caps-intern ns sym x '<row> "intern")
+;; (the first wave's shape; since the second wave the site keeps its intern call behind vs.core/caps-intern-sym: see
+;; caps-store-call's rule 3).
 ;; <row> is the stored value's static row, a (hash-set …) of names: every capability the value expression spells (a
 ;; host name used as a value, a fn literal's body) and the published rows of the definitions it names, from this
 ;; compile's table. When the value names a local of an enclosing form (a parameter: its row is any fn's), the row is
@@ -11182,29 +11202,137 @@
     (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
       (loop [i 0 s #{}] (if (< i (form-count x)) (recur (+ i 1) (caps-set-into s (caps-syms-in (form-nth x i)))) s))
     :else #{}))
-(defn caps-binders [x]   ;; every symbol name in a binding vector of x (fn params, let/loop/binding names), a set
+;; Second wave, 2026-12-18 (NOT BUILT, NOT TESTED): caps-binders answers the names a form BINDS and no others. As first
+;; written a let-style vector gave every symbol in it, its init expressions' included, so (let [n (inc x)] …) made
+;; `inc` a local and (alter-var-root v inc) under it a store of unknown row, refused at run time
+;; (toolchain/wasm-threads/tests/progs/g1_y1_var_contention.vs:8 is that shape). `binding` is no longer read: it
+;; rebinds Vars, which are globals. Added: when-some, if-some, when-first, with-local-vars, defmethod, letfn, catch,
+;; as-> and the method parameters of reify / deftype / defrecord / extend-type / extend-protocol / proxy. A macro of
+;; the program that binds names is not known here: its names read as globals (U4 §3.3, the store-site table's notes)
+(defn caps-bind-names [k]   ;; the names a binding target binds: a symbol's own (`&` binds none), a destructuring form's every symbol
+  (if (reader-symbol? k)
+    (if (if (nil? (reader-symbol-ns k)) (not (= (reader-symbol-name k) "&")) false) (vs.core/rt-set-assoc #{} (reader-symbol-name k)) #{})
+    (caps-syms-in k)))
+(defn caps-pair-names [bv]   ;; a let-style binding vector's names: its even positions, and a for / doseq :let vector's
+  (let [n (form-count bv)]
+    (loop [i 0 s #{}]
+      (if (< i n)
+        (let [k (form-nth bv i)]
+          (recur (+ i 2)
+                 (if (reader-keyword? k)
+                   (if (if (< (+ i 1) n) (form-vector? (form-nth bv (+ i 1))) false) (caps-set-into s (caps-pair-names (form-nth bv (+ i 1)))) s)
+                   (caps-set-into s (caps-bind-names k)))))
+        s))))
+(defn caps-param-names [x from mode]   ;; from index `from` of x, the parameter names. mode 0, a fn's: its first
+                                       ;; vector's symbols (a later vector is a body's literal) and the symbols of
+                                       ;; each arity's leading vector ([a] …). mode 1, a type's: every vector's
+                                       ;; symbols (its fields) and each method's (name [params] …) parameters.
+                                       ;; mode 2, letfn's: each (name [params] …)'s name and parameters
+  (loop [i from s #{} fv false]
+    (if (< i (form-count x))
+      (let [c (form-nth x i)
+            lst? (if (form-list? c) (> (form-count c) 1) false)]
+        (cond (form-vector? c)
+                (recur (+ i 1) (if (if (= mode 2) true (if (= mode 0) fv false)) s (caps-set-into s (caps-syms-in c))) true)
+              (if (= mode 0) (if (form-list? c) (if (> (form-count c) 0) (form-vector? (form-nth c 0)) false) false) false)
+                (recur (+ i 1) (if fv s (caps-set-into s (caps-syms-in (form-nth c 0)))) fv)
+              (if (= mode 0) false (if lst? (form-vector? (form-nth c 1)) false))
+                (recur (+ i 1)
+                       (caps-set-into (if (if (= mode 2) (reader-symbol? (form-nth c 0)) false) (vs.core/rt-set-assoc s (reader-symbol-name (form-nth c 0))) s)
+                                      (caps-syms-in (form-nth c 1)))
+                       fv)
+              :else (recur (+ i 1) s fv)))
+      s)))
+(defn caps-binders-here [x hn n]   ;; the names list form x itself binds (hn its head's name, n its count), a set
+  (cond
+    (caps-in? hn ["let" "let*" "loop" "loop*" "when-let" "if-let" "when-some" "if-some" "when-first" "doseq" "for" "dotimes"
+                  "with-open" "with-local-vars"])
+      (if (if (> n 1) (form-vector? (form-nth x 1)) false) (caps-pair-names (form-nth x 1)) #{})
+    (caps-in? hn ["fn" "fn*" "defn" "defn-" "defmacro"]) (caps-param-names x 1 0)
+    (= hn "defmethod") (caps-param-names x 3 0)   ;; (defmethod name dispatch-value [params] …): past a vector dispatch value
+    (caps-in? hn ["reify" "deftype" "defrecord" "extend-type" "extend-protocol" "proxy"]) (caps-param-names x 1 1)
+    (= hn "letfn") (if (if (> n 1) (form-vector? (form-nth x 1)) false) (caps-param-names (form-nth x 1) 0 2) #{})
+    (or (= hn "catch") (= hn "as->"))
+      (if (if (> n 2) (reader-symbol? (form-nth x 2)) false) (vs.core/rt-set-assoc #{} (reader-symbol-name (form-nth x 2))) #{})
+    :else #{}))
+(defn caps-binders [x]   ;; every name a form inside x binds (fn and method params, let / loop / for names, catch's), a set
   (cond
     (form-list? x)
       (let [n (form-count x)
             h (if (> n 0) (form-nth x 0) nil)
             hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) "")
-            here (if (caps-in? hn ["let" "let*" "loop" "loop*" "binding" "when-let" "if-let" "doseq" "for" "dotimes" "with-open"])
-                   (if (if (> n 1) (form-vector? (form-nth x 1)) false) (caps-syms-in (form-nth x 1)) #{})
-                   (if (caps-in? hn ["fn" "fn*" "defn" "defn-" "defmacro"])
-                     (loop [i 1 s #{}]
-                       (if (< i n)
-                         (let [c (form-nth x i)]
-                           (recur (+ i 1)
-                                  (cond (form-vector? c) (caps-set-into s (caps-syms-in c))
-                                        (if (form-list? c) (if (> (form-count c) 0) (form-vector? (form-nth c 0)) false) false)
-                                          (caps-set-into s (caps-syms-in (form-nth c 0)))
-                                        :else s)))
-                         s))
-                     #{}))]
+            here (caps-binders-here x hn n)]
         (loop [i 0 s here] (if (< i n) (recur (+ i 1) (caps-set-into s (caps-binders (form-nth x i)))) s)))
     (or (form-vector? x) (form-map? x) (form-set? x))
       (loop [i 0 s #{}] (if (< i (form-count x)) (recur (+ i 1) (caps-set-into s (caps-binders (form-nth x i)))) s))
     :else #{}))
+;; Second wave, 2026-12-18 (NOT BUILT, NOT TESTED): a local's row. A store value that named any local of its
+;; top-level form had an unknown row, so (let [orig @#'v] … (alter-var-root #'v (fn [_] orig))) and
+;; (loop [i 0] … (alter-var-root #'c (constantly i))) were refused at run time in a program that declares nothing. A
+;; name bound only by let / let* / when-let / if-let / when-some / if-some / with-open to a plain symbol has the row of
+;; its init expressions (every binding of that name in the top-level form: the walk does not track scope, so it
+;; takes them all); a loop name also every recur argument in that loop; a dotimes counter is a number, the empty
+;; row. Any other binder of the name (a parameter, a destructuring, for / doseq, letfn, catch, as->,
+;; with-local-vars) leaves it unknown: caps-local-inits answers nil. What this does not see, as the global lookup
+;; beside it does not: a value that reaches the local through a container (an atom's content).
+(defn caps-recur-args [x]   ;; every argument of every (recur …) in x, outside a quote, as a vector
+  (cond
+    (caps-quoted? x) []
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)
+            rec? (if (form-list? x) (if (> n 0) (if (reader-symbol? (form-nth x 0)) (= (reader-symbol-name (form-nth x 0)) "recur") false) false) false)]
+        (loop [i 0 out []]
+          (if (< i n)
+            (let [c (form-nth x i)]
+              (recur (+ i 1) (into (if (if rec? (> i 0) false) (conj out c) out) (caps-recur-args c))))
+            out)))
+    :else []))
+(defn caps-local-inits [x nm]   ;; the init expressions of local nm's bindings in x, a vector; nil when one of its
+                                ;; binders gives it no expression to read (the row is unknown)
+  (cond
+    (caps-quoted? x) []
+    (form-list? x)
+      (let [n (form-count x)
+            h (if (> n 0) (form-nth x 0) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) "")
+            bv? (if (> n 1) (form-vector? (form-nth x 1)) false)
+            here (cond
+                   (if bv? (caps-in? hn ["let" "let*" "loop" "loop*" "when-let" "if-let" "when-some" "if-some" "with-open"]) false)
+                     (let [bv (form-nth x 1)
+                           pairs (loop [i 0 out []]
+                                   (if (< (+ i 1) (form-count bv))
+                                     (let [k (form-nth bv i)]
+                                       (cond (reader-symbol? k)
+                                               (recur (+ i 2)
+                                                      (if (if (nil? (reader-symbol-ns k)) (= (reader-symbol-name k) nm) false)
+                                                        (conj out (form-nth bv (+ i 1)))
+                                                        out))
+                                             (contains? (caps-syms-in k) nm) nil
+                                             :else (recur (+ i 2) out)))
+                                     out))]
+                       (if (nil? pairs)
+                         nil
+                         (if (if (> (count pairs) 0) (or (= hn "loop") (= hn "loop*")) false) (into pairs (caps-recur-args x)) pairs)))
+                   (if bv? (= hn "dotimes") false)
+                     (let [bv (form-nth x 1)
+                           k (if (> (form-count bv) 0) (form-nth bv 0) nil)]
+                       (if (if (nil? k) false (reader-symbol? k))
+                         []   ;; the counter, whatever its name: a number
+                         (if (contains? (caps-pair-names bv) nm) nil [])))
+                   (contains? (caps-binders-here x hn n) nm) nil
+                   :else [])]
+        (if (nil? here)
+          nil
+          (loop [i 0 out here]
+            (if (< i n)
+              (let [r (caps-local-inits (form-nth x i) nm)] (if (nil? r) nil (recur (+ i 1) (into out r))))
+              out))))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0 out []]
+        (if (< i (form-count x))
+          (let [r (caps-local-inits (form-nth x i) nm)] (if (nil? r) nil (recur (+ i 1) (into out r))))
+          out))
+    :else []))
 (defn caps-value-syms [x]   ;; every symbol in x outside a quote, as a vector
   (cond
     (reader-symbol? x) [x]
@@ -11212,24 +11340,38 @@
     (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
       (loop [i 0 out []] (if (< i (form-count x)) (recur (+ i 1) (into out (caps-value-syms (form-nth x i)))) out))
     :else []))
-;; the static row of value expression x: a set of names, or nil (unknown) when x names one of locals and does not
-;; bind it itself
-(defn caps-value-row [x ns locals]
+;; the static row of value expression x: a set of names, or nil (unknown) when x names one of locals, does not bind
+;; it itself, and the local has no row (caps-local-inits; top nil: no top-level form to read it from). A local's row
+;; is its init expressions' and, since the walk does not track scope, the same-named global's beside it. seen: the
+;; locals being read further out (a name bound from itself adds nothing new)
+(defn caps-value-row-in [x ns locals top seen]
   (let [own (caps-binders x)
         syms (caps-value-syms x)]
     (loop [i 0 row #{}]
       (if (< i (count syms))
         (let [y (nth syms i)
               sns (reader-symbol-ns y)
-              nm (reader-symbol-name y)]
+              nm (reader-symbol-name y)
+              spelled (if (nil? sns) nm (str sns "/" nm))
+              q (if (nil? sns) (str (vs.analyzer-scope/nsc-name ns) "/" nm) spelled)
+              es (eo-entries-of q)
+              r1 (if (if (nil? es) true (= (count es) 0)) row (caps-set-into row (get (caps-row-of es) (keyword "caps"))))
+              r2 (caps-set-into r1 (caps-csv-names (caps-label-of spelled)))]
           (if (if (nil? sns) (if (contains? locals nm) (not (contains? own nm)) false) false)
-            nil
-            (let [spelled (if (nil? sns) nm (str sns "/" nm))
-                  q (if (nil? sns) (str (vs.analyzer-scope/nsc-name ns) "/" nm) spelled)
-                  es (eo-entries-of q)
-                  r1 (if (if (nil? es) true (= (count es) 0)) row (caps-set-into row (get (caps-row-of es) (keyword "caps"))))]
-              (recur (+ i 1) (caps-set-into r1 (caps-csv-names (caps-label-of spelled)))))))
+            (if (contains? seen nm)
+              (recur (+ i 1) r2)
+              (let [inits (if (nil? top) nil (caps-local-inits top nm))
+                    lr (if (nil? inits)
+                         nil
+                         (loop [k 0 r r2]
+                           (if (< k (count inits))
+                             (let [ir (caps-value-row-in (nth inits k) ns locals top (vs.core/rt-set-assoc seen nm))]
+                               (if (nil? ir) nil (recur (+ k 1) (caps-set-into r ir))))
+                             r)))]
+                (if (nil? lr) nil (recur (+ i 1) lr))))
+            (recur (+ i 1) r2)))
         row))))
+(defn caps-value-row [x ns locals] (caps-value-row-in x ns locals nil #{}))   ;; no local is read: the first wave's rule
 (defn caps-row-form [row]   ;; (hash-set "a" …), or false for an unknown row
   (if (nil? row)
     false
@@ -11237,6 +11379,118 @@
       (vs.analyzer/reader-accum-push acc (caps-sym "hash-set" nil))
       (loop [i 0] (if (< i (count v)) (do (vs.analyzer/reader-accum-push acc (nth v i)) (recur (+ i 1))) nil))
       (vs.analyzer/make-list acc))))
+;; ── unit 4 step 6, the with-redefs store site (U4 2.8 "Stores into Vars"; written 2026-12-18, NOT BUILT, NOT TESTED).
+;; (with-redefs [v0 e0 v1 e1] body…) compiles to
+;;   (let [caps__w (vs.core/admit-store! (var v0) <row of e0> "with-redefs")
+;;         caps__w (vs.core/admit-store! (var v1) <row of e1> "with-redefs")]
+;;     (with-redefs [v0 e0 v1 e1] body…))
+;; so every temporary root is held to its Var's published row before any root is replaced (a refused store replaces
+;; none), by the check alter-var-root's site calls. (with-redefs-fn {(var v0) e0 …} f) with a map literal is the same
+;; over its (var …) keys; a with-redefs-fn whose map is computed is not a store site the compile can read (its keys
+;; are run-time values) and keeps no check. The let's body is not a top-level form, so the with-redefs inside it is
+;; not rewritten a second time (caps-store-done? stops the walk at a let this rewrite or alter-var-root's wrote).
+(defn caps-var-form [s] (vs.analyzer/make-list (accumulator-2 (caps-sym "var" nil) s)))
+(defn caps-var-form? [k]
+  (if (form-list? k)
+    (if (= (form-count k) 2)
+      (if (reader-symbol? (form-nth k 0)) (= (reader-symbol-name (form-nth k 0)) "var") false)
+      false)
+    false))
+(defn caps-redef-pairs [b]   ;; [[var-form value-form] …] of a with-redefs binding vector or a with-redefs-fn map literal
+  (let [n (form-count b)
+        vec? (form-vector? b)]
+    (loop [i 0 out []]
+      (if (< (+ i 1) n)
+        (let [k (form-nth b i)
+              v (form-nth b (+ i 1))]
+          (recur (+ i 2)
+                 (cond (if vec? (reader-symbol? k) false) (conj out [(caps-var-form k) v])
+                       (if vec? false (caps-var-form? k)) (conj out [k v])
+                       :else out)))
+        out))))
+(defn caps-redefs-check [x pairs ns locals top]   ;; x behind one admit-store! a pair; nil when it has no pair to check
+  (if (= (count pairs) 0)
+    nil
+    (let [wsym (caps-sym "caps__w" nil)
+          b (vs.analyzer/reader-accum-new)]
+      (loop [i 0]
+        (if (< i (count pairs))
+          (let [p (nth pairs i)]
+            (vs.analyzer/reader-accum-push b wsym)
+            (vs.analyzer/reader-accum-push b
+              (vs.analyzer/make-list (accumulator-4 (caps-sym "admit-store!" "vs.core") (nth p 0)
+                                                    (caps-row-form (caps-value-row-in (nth p 1) ns locals top #{}))
+                                                    "with-redefs")))
+            (recur (+ i 1)))
+          nil))
+      (vs.analyzer/make-list (accumulator-3 (caps-sym "let" nil) (vs.analyzer/make-vector b) x)))))
+(defn caps-store-done? [x]   ;; a (let [caps__v …] …) / (let [caps__w …] …) / (let [caps__n …] …) a store rewrite
+                             ;; wrote: its stores are checked
+  (if (if (form-list? x) (> (form-count x) 1) false)
+    (let [h (form-nth x 0)
+          bv (form-nth x 1)]
+      (if (if (reader-symbol? h) (= (reader-symbol-name h) "let") false)
+        (if (if (form-vector? bv) (> (form-count bv) 0) false)
+          (let [b0 (form-nth bv 0)]
+            (if (reader-symbol? b0)
+              (let [bn (reader-symbol-name b0)] (if (= bn "caps__v") true (if (= bn "caps__w") true (= bn "caps__n"))))
+              false))
+          false)
+        false))
+    false))
+;; Second wave, 2026-12-18 (NOT BUILT, NOT TESTED), three rules of the store site (U4 §3.3 holds the site table they
+;; were read from):
+;; 1. A head is a store only when it names clojure.core's function (caps-core-head?): not a local of the top-level
+;;    form, not a definition of this namespace, not another namespace's (clojure.lang.Var/intern, 3 arguments, was
+;;    rewritten to the namespace intern's check: test/vs/pkt_d1_var_surface_test.vs:61, :65).
+;; 2. The DEFER pass's own force form, (alter-var-root (var ns/nm) (fn [x__dfr] …)) as rd-force-form builds it, stores
+;;    the Var's own value materialised: it is no new value and keeps its shape (caps-force-fn? reads the whole fn).
+;; 3. (intern ns sym x) keeps a call of the program's intern, so every pass that reads a form's head (the census's
+;;    shift-like heads, DEFER's dynamic names, the loop site's refused heads, vs.macros' poison heads) reads it as
+;;    before unit 4; the first wave's (vs.core/caps-intern ns sym x row "intern") hid it from all four:
+;;      (let [caps__n NS caps__y SYM caps__x X caps__s (vs.core/caps-intern-sym caps__n caps__y <row> "intern")]
+;;        (intern caps__n caps__s caps__x))
+(defn caps-core-head? [h hn ns]   ;; the symbol h, named hn, names clojure.core's hn at the root of ns
+  (let [sns (reader-symbol-ns h)]
+    (if (nil? sns)
+      (if (vs.analyzer-scope/nsc-defs-has? ns hn)
+        false
+        (let [r (vs.analyzer-scope/nsc-resolve-refer ns hn)]
+          (if (nil? r) (vs.analyzer-scope/nsc-core-referred? ns hn) (= (f1-core-qnorm r) (str "clojure.core/" hn)))))
+      (f1-core-ns? sns ns))))
+(defn caps-head-named? [x nm n]   ;; x is a list of n elements whose head is the bare symbol nm
+  (if (if (form-list? x) (= (form-count x) n) false)
+    (let [h (form-nth x 0)] (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (= (reader-symbol-name h) nm) false) false))
+    false))
+(defn caps-core-call1? [x nm arg]   ;; x is (vs.core/<nm> <arg>), arg a bare symbol's name
+  (if (if (form-list? x) (= (form-count x) 2) false)
+    (let [h (form-nth x 0)
+          a (form-nth x 1)]
+      (if (if (reader-symbol? h) (reader-symbol? a) false)
+        (if (= (reader-symbol-ns h) "vs.core")
+          (if (= (reader-symbol-name h) nm) (if (nil? (reader-symbol-ns a)) (= (reader-symbol-name a) arg) false) false)
+          false)
+        false))
+    false))
+(defn caps-force-fn? [f]   ;; f is rd-force-form's fn, element for element
+  (if (caps-head-named? f "fn" 3)
+    (let [pv (form-nth f 1)
+          b (form-nth f 2)]
+      (if (if (form-vector? pv)
+            (if (= (form-count pv) 1) (if (reader-symbol? (form-nth pv 0)) (= (reader-symbol-name (form-nth pv 0)) "x__dfr") false) false)
+            false)
+        (if (caps-head-named? b "if" 4)
+          (if (if (caps-core-call1? (form-nth b 1) "deferred-text?" "x__dfr") (caps-core-call1? (form-nth b 2) "materialise-text!" "x__dfr") false)
+            (let [e (form-nth b 3)]
+              (if (caps-head-named? e "if" 4)
+                (if (if (caps-core-call1? (form-nth e 1) "file-range?" "x__dfr") (caps-core-call1? (form-nth e 2) "fr-materialise-lines" "x__dfr") false)
+                  (let [z (form-nth e 3)] (if (reader-symbol? z) (= (reader-symbol-name z) "x__dfr") false))
+                  false)
+                false))
+            false)
+          false)
+        false))
+    false))
 (defn caps-store-call [x ns top]   ;; a store call x rewritten through its check, else nil; top: the top-level form,
                                     ;; whose binders are the locals
   (let [n (form-count x)
@@ -11244,13 +11498,19 @@
         hn (reader-symbol-name h)
         locals (caps-binders top)]
     (cond
+      (if (nil? (reader-symbol-ns h)) (contains? locals hn) false) nil   ;; a local of that name is called, not core's
+      (if (= hn "with-redefs") (if (> n 1) (form-vector? (form-nth x 1)) false) false)
+        (caps-redefs-check x (caps-redef-pairs (form-nth x 1)) ns locals top)
+      (if (= hn "with-redefs-fn") (if (> n 1) (form-map? (form-nth x 1)) false) false)
+        (caps-redefs-check x (caps-redef-pairs (form-nth x 1)) ns locals top)
+      (if (= n 3) (if (= hn "alter-var-root") (caps-force-fn? (form-nth x 2)) false) false) nil   ;; DEFER's force form (rule 2)
       (if (or (= hn "alter-var-root") (= hn "var-set")) (> n 2) false)
         (let [vsym (caps-sym "caps__v" nil)
               acc (vs.analyzer/reader-accum-new)
               vals (loop [i 2 out []] (if (< i n) (recur (+ i 1) (conj out (form-nth x i))) out))
               row (loop [i 0 r #{}]
                     (if (< i (count vals))
-                      (let [r2 (caps-value-row (nth vals i) ns locals)] (if (nil? r2) nil (recur (+ i 1) (caps-set-into r r2))))
+                      (let [r2 (caps-value-row-in (nth vals i) ns locals top #{})] (if (nil? r2) nil (recur (+ i 1) (caps-set-into r r2))))
                       r))
               call (let [a (vs.analyzer/reader-accum-new)]
                      (vs.analyzer/reader-accum-push a h)
@@ -11266,19 +11526,35 @@
                            (vs.analyzer/make-list (accumulator-4 (caps-sym "admit-store!" "vs.core") vsym (caps-row-form row) hn))
                            call)))
       (if (= hn "intern") (= n 4) false)
-        (vs.analyzer/make-list
-          (let [a (vs.analyzer/reader-accum-new)]
-            (vs.analyzer/reader-accum-push a (caps-sym "caps-intern" "vs.core"))
-            (vs.analyzer/reader-accum-push a (form-nth x 1))
-            (vs.analyzer/reader-accum-push a (form-nth x 2))
-            (vs.analyzer/reader-accum-push a (form-nth x 3))
-            (vs.analyzer/reader-accum-push a (caps-row-form (caps-value-row (form-nth x 3) ns locals)))
-            (vs.analyzer/reader-accum-push a "intern")
-            a))
+        (let [nsym (caps-sym "caps__n" nil)
+              ysym (caps-sym "caps__y" nil)
+              xsym (caps-sym "caps__x" nil)
+              ssym (caps-sym "caps__s" nil)
+              b (vs.analyzer/reader-accum-new)]
+          (vs.analyzer/reader-accum-push b nsym)
+          (vs.analyzer/reader-accum-push b (form-nth x 1))
+          (vs.analyzer/reader-accum-push b ysym)
+          (vs.analyzer/reader-accum-push b (form-nth x 2))
+          (vs.analyzer/reader-accum-push b xsym)
+          (vs.analyzer/reader-accum-push b (form-nth x 3))
+          (vs.analyzer/reader-accum-push b ssym)
+          (vs.analyzer/reader-accum-push b
+            (vs.analyzer/make-list
+              (let [a (vs.analyzer/reader-accum-new)]
+                (vs.analyzer/reader-accum-push a (caps-sym "caps-intern-sym" "vs.core"))
+                (vs.analyzer/reader-accum-push a nsym)
+                (vs.analyzer/reader-accum-push a ysym)
+                (vs.analyzer/reader-accum-push a (caps-row-form (caps-value-row-in (form-nth x 3) ns locals top #{})))
+                (vs.analyzer/reader-accum-push a "intern")
+                a)))
+          (vs.analyzer/make-list
+            (accumulator-3 (caps-sym "let" nil) (vs.analyzer/make-vector b)
+                           (vs.analyzer/make-list (accumulator-4 h nsym ssym xsym)))))
       :else nil)))
 (defn caps-store-sites [x ns top]   ;; x with every store call rewritten; nil when it holds none
   (cond
     (caps-quoted? x) nil
+    (caps-store-done? x) nil   ;; a store rewrite's own let, back through the hook: checked once (2026-12-18)
     (form-list? x)
       (let [n (form-count x)
             kids (loop [i 0 out [] ch false]
@@ -11289,7 +11565,9 @@
             x2 (if (nil? kids) x (caps-rebuild x kids))
             h (if (> n 0) (form-nth x 0) nil)
             st (if (if (nil? h) false (reader-symbol? h))
-                 (if (caps-in? (reader-symbol-name h) ["alter-var-root" "var-set" "intern"]) (caps-store-call x2 ns top) nil)
+                 (if (caps-in? (reader-symbol-name h) ["alter-var-root" "var-set" "intern" "with-redefs" "with-redefs-fn"])
+                   (if (caps-core-head? h (reader-symbol-name h) ns) (caps-store-call x2 ns top) nil)   ;; second wave: rule 1
+                   nil)
                  nil)]
         (cond (not (nil? st)) st
               (nil? kids) nil
@@ -11300,9 +11578,9 @@
                      (let [c (form-nth x i) r (caps-store-sites c ns top)]
                        (recur (+ i 1) (conj out (if (nil? r) c r)) (if (nil? r) ch true)))
                      (if ch out nil)))]
-        (cond (nil? kids) nil
-              (form-vector? x) (caps-rebuild x kids)
-              :else nil))   ;; a map or set literal holding a store keeps it unchecked: written as a known gap
+        ;; a map or set literal holding a store site is rebuilt over its rewritten elements, as a vector is
+        ;; (written 2026-12-18, NOT BUILT, NOT TESTED; before, the literal kept its stores unchecked)
+        (if (nil? kids) nil (caps-rebuild x kids)))
     :else nil))
 ;; ── unit 4 step 7, the emission (U4 2.9; written 2026-12-17 by C, NOT BUILT, NOT TESTED). A namespace that declares
 ;; ^{:vs/grant g} runs (vs.host.roots/start! <row> 'g) before its first form: caps-narrow-top notes the grant at the
@@ -11314,11 +11592,12 @@
 ;; frame can be entered under nil: vs.cap/narrow refuses it), so a program that declares nothing pays nothing.
 (def caps-ns-grant (atom {}))   ;; ns name -> its :vs/grant form
 (def caps-started (atom {}))    ;; ns name -> true once its prelude is emitted (rule 11: atoms, swap! from any thread)
-(defn caps-ns-add-require [form]   ;; the ns form with vs.host.roots in its :require (a :require clause added if none)
+(defn caps-ns-add-require [form lib]   ;; the ns form with lib (a namespace name) in its :require (a :require clause
+                                       ;; added if none); lib a parameter since 2026-12-18 (vs.host.roots, vs.cap)
   (let [n (form-count form)
         req? (fn [c] (if (form-list? c) (if (> (form-count c) 0) (if (reader-keyword? (form-nth c 0)) (= (.-name (form-nth c 0)) "require") false) false) false))
         has (loop [i 2] (if (< i n) (if (req? (form-nth form i)) true (recur (+ i 1))) false))
-        dep (vs.analyzer/make-vector (let [a (vs.analyzer/reader-accum-new)] (vs.analyzer/reader-accum-push a (caps-sym "vs.host.roots" nil)) a))
+        dep (vs.analyzer/make-vector (let [a (vs.analyzer/reader-accum-new)] (vs.analyzer/reader-accum-push a (caps-sym lib nil)) a))
         items (loop [i 0 out []]
                 (if (< i n)
                   (let [c (form-nth form i)]
@@ -11336,11 +11615,14 @@
         d (caps-meta-get mf "caps")
         g (caps-meta-get mf "grant")]
     (if (nil? d) nil (swap! caps-ns-decl (fn [m] (vs.core/rt-passoc m nn d))))
-    (if (nil? g)
-      form0
-      (do (swap! caps-ns-grant (fn [m] (vs.core/rt-passoc m nn g)))
-          (swap! caps-started (fn [m] (vs.core/rt-passoc m nn false)))
-          (caps-ns-add-require form0)))))
+    ;; 2026-12-18 (NOT BUILT, NOT TESTED): a namespace that declares a ceiling requires vs.cap, whose names its
+    ;; definitions' narrowing frames and path guards spell (vs.cap/narrow, vs.cap/ceiling, vs.cap/admit-path!)
+    (let [form1 (if (nil? d) form0 (caps-ns-add-require form0 "vs.cap"))]
+      (if (nil? g)
+        form1
+        (do (swap! caps-ns-grant (fn [m] (vs.core/rt-passoc m nn g)))
+            (swap! caps-started (fn [m] (vs.core/rt-passoc m nn false)))
+            (caps-ns-add-require form1 "vs.host.roots"))))))
 (defn caps-prelude-wrap [form ns]   ;; form, behind its namespace's start! when that is not yet emitted
   (let [nn (vs.analyzer-scope/nsc-name ns)
         g (get (deref caps-ns-grant) nn)]
@@ -11354,8 +11636,10 @@
 ;; vs.cap/*ceiling*, the binding in force on this thread, read by name (core.vs reads " vs-repl" the same way), else
 ;; it throws before any part of the form runs. A form that rebinds a host-bound Var is refused whatever the ceiling.
 ;; Under the whole registry (no declared ceiling anywhere) the check is the rebind scan and one identity test.
-(def caps-checks (atom {:n 0}))   ;; caps-admit-form! runs (the cost instrument, U4 5; rule 11: an atom, swap! from
-                                  ;; any thread). Its summed nanoseconds are not kept: the analyzer reads no clock
+(def caps-checks (atom {:n 0 :ns 0}))   ;; caps-admit-form! runs and their summed nanoseconds (the cost instrument,
+                                        ;; U4 5; rule 11: an atom, swap! from any thread). :ns written 2026-12-18,
+                                        ;; NOT BUILT, NOT TESTED: the monotonic clock, vs.core/rt-nano-time, read
+                                        ;; at the check's entry and at its admission (a refused form adds no time)
 (defn caps-ceiling-in-force []   ;; nil when no narrowing frame was entered: nil admits, as core's admit-var! reads it
   (vs.core/rt-var-find "vs.cap/*ceiling*"))
 (defn caps-top? [c]   ;; c is vs.cap/top (read by name; the root ceiling of a program that declares no grant)
@@ -11368,7 +11652,7 @@
                                                                               form))
                                        1))
     (caps-row-of (eo-entries-of q))))
-(defn caps-admit-form! [nsc form where]
+(defn caps-admit-form-1 [nsc form where]
   (swap! caps-checks (fn [m] (vs.core/rt-passoc m (keyword "n") (+ 1 (get m (keyword "n"))))))
   (let [rb (caps-rebinds form)]
     (if (nil? rb) nil
@@ -11393,22 +11677,122 @@
           (throw (ex-info (str "CONSTRAINT REFUSED: " where " allocates under ^:no-alloc; at " (pr-str (caps-form-data form)))
                           {:vs/refused :constraint :capability (keyword "vs" "no-alloc") :path [where] :where where}))
           form)))))
+(defn caps-admit-form! [nsc form where]   ;; the admission (caps-admit-form-1), timed into caps-checks :ns
+  (let [t0 (vs.core/rt-num (vs.core/rt-nano-time))
+        r (caps-admit-form-1 nsc form where)
+        dt (- (vs.core/rt-num (vs.core/rt-nano-time)) t0)]
+    (swap! caps-checks (fn [m] (vs.core/rt-passoc m (keyword "ns") (+ (get m (keyword "ns")) dt))))
+    r))
 (defn caps-def-row [nsc form]   ;; a def form's [q row], noted in this compile's table (session.vs's redefinition check
                                 ;; and its :vs/caps publication); nil for any other form
   (if (caps-def-form? form)
     (let [q (eo-note-top! form nsc)] (if (nil? q) nil [q (caps-row nsc q)]))
     nil))
+;; ── unit 4, the constraint guards' emission (U4 2.8 "Constraint guards"; written 2026-12-18, NOT BUILT, NOT TESTED).
+;; A definition under a ceiling whose filesystem entry is refined ({"wasi:filesystem/types" {:under [...]}}) has each
+;; file call's path argument that is not a string constant compiled behind the run-time guard:
+;;   (slurp p)  ->  (slurp (vs.cap/admit-path! p :read "<ns>/<def>'s slurp"))
+;; and the definition is framed (caps-wrap-defn), so the guard reads the refinement as the ceiling in force. The
+;; guard's third argument is the text its refusal names: CONSTRAINT REFUSED: <ns>/<def>'s slurp of "/etc/passwd" is
+;; outside :under ["/tmp/u4"]. A literal path is the compile's (caps-check-literal-paths!). The mode is :read at
+;; every call: the guard decides on :under alone and keeps the mode as ex-data. The calls are caps-path-call?'s, read
+;; by the head's name, as the literal check reads them.
+(defn caps-under-ceiling? [cf]   ;; a declared ceiling form whose "wasi:filesystem/types" value is a refinement map
+  (if (form-map? cf)
+    (loop [i 0]
+      (if (< (+ i 1) (form-count cf))
+        (if (if (js-string? (form-nth cf i)) (if (= (form-nth cf i) "wasi:filesystem/types") (form-map? (form-nth cf (+ i 1))) false) false)
+          true
+          (recur (+ i 2)))
+        false))
+    false))
+(defn caps-guarded? [x]   ;; x is (vs.cap/admit-path! …): a path argument already behind its guard
+  (if (if (form-list? x) (> (form-count x) 0) false)
+    (let [h (form-nth x 0)]
+      (if (reader-symbol? h) (if (= (reader-symbol-name h) "admit-path!") (= (reader-symbol-ns h) "vs.cap") false) false))
+    false))
+(defn caps-path-guards [x q]   ;; x with each file call's non-literal path argument behind its guard; nil when none
+  (cond
+    (caps-quoted? x) nil
+    (form-list? x)
+      (let [n (form-count x)
+            h (if (> n 0) (form-nth x 0) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) "")
+            g? (if (> n 1)
+                 (if (caps-path-call? hn)
+                   (if (js-string? (form-nth x 1)) false (not (caps-guarded? (form-nth x 1))))
+                   false)
+                 false)
+            kids (loop [i 0 out [] ch false]
+                   (if (< i n)
+                     (let [c (form-nth x i)
+                           r (caps-path-guards c q)
+                           c2 (if (nil? r) c r)
+                           here (if g? (= i 1) false)]
+                       (recur (+ i 1)
+                              (conj out (if here
+                                          (vs.analyzer/make-list (accumulator-4 (caps-sym "admit-path!" "vs.cap") c2 (keyword "read")
+                                                                                (str q "'s " hn)))
+                                          c2))
+                              (if here true (if (nil? r) ch true))))
+                     (if ch out nil)))]
+        (if (nil? kids) nil (caps-rebuild x kids)))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (let [kids (loop [i 0 out [] ch false]
+                   (if (< i (form-count x))
+                     (let [c (form-nth x i) r (caps-path-guards c q)]
+                       (recur (+ i 1) (conj out (if (nil? r) c r)) (if (nil? r) ch true)))
+                     (if ch out nil)))]
+        (if (nil? kids) nil (caps-rebuild x kids)))
+    :else nil))
+;; Second wave, 2026-12-18 (NOT BUILT, NOT TESTED): the hook's cost on a form that holds no site. vs-analyze calls the
+;; hook for every list form analysed at a parentless scope (a top-level form, and each form of it analysed again at
+;; the root: a macro's expansion, a top-level do's forms), and the two walks below (caps-store-sites,
+;; caps-narrow-sites) each built a vector a list node whether or not the form held a site. caps-site? reads the form
+;; once and allocates nothing: true when it spells a store head's name or holds a fn literal carrying its own
+;; ^{:vs/caps}; only then do the walks run. The walks decide as before; under a declared ceiling (cf) they run as
+;; before. The store rewrite is not made in the primitives' own homes: vs.repl.session and vs.repl.vocab hold the
+;; evaluator's alter-var-root / var-set / intern, called with the evaluated program's values (parameters, so every
+;; row there is unknown and every call was refused: an evaluated (alter-var-root #'v inc) was checked with its own
+;; row at its own site and then refused inside session.vs's "alter-var-root"), and clojure.lang.Var's .set is var-set
+(defn caps-store-name? [hn]
+  (or (= hn "alter-var-root") (= hn "var-set") (= hn "intern") (= hn "with-redefs") (= hn "with-redefs-fn")))
+(defn caps-site? [x]
+  (cond
+    (form-list? x)
+      (let [n (form-count x)]
+        (if (= n 0)
+          false
+          (let [h (form-nth x 0)
+                hn (if (reader-symbol? h) (reader-symbol-name h) "")]
+            (cond (or (= hn "quote") (= hn "syntax-quote")) false
+                  (caps-store-name? hn) true
+                  (if (or (= hn "fn") (= hn "fn*")) (not (nil? (caps-meta-get (vs.analyzer/reader-form-meta-form x) "caps"))) false) true
+                  :else (loop [i 0] (if (< i n) (if (caps-site? (form-nth x i)) true (recur (+ i 1))) false))))))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (loop [i 0] (if (< i (form-count x)) (if (caps-site? (form-nth x i)) true (recur (+ i 1))) false))
+    :else false))
 (defn caps-narrow-body [form0 ns]
-  (let [st (caps-store-sites form0 ns form0)
-            form (if (nil? st) form0 st)]
-        (if (not (caps-def-form? form))
-          (let [r (caps-narrow-sites form nil)] (if (nil? r) form r))   ;; only fn literals with their own ceiling
-          (let [hn (reader-symbol-name (form-nth form 0))
-                own (caps-meta-get (caps-def-meta form) "caps")
-                cf (if (nil? own) (get (deref caps-ns-decl) (vs.analyzer-scope/nsc-name ns)) own)]
+  (let [site? (caps-site? form0)
+        st (if site?
+             (if (caps-in? (vs.analyzer-scope/nsc-name ns) ["vs.repl.session" "vs.repl.vocab" "clojure.lang.Var"])
+               nil
+               (caps-store-sites form0 ns form0))
+             nil)
+            form1 (if (nil? st) form0 st)]
+        (if (not (caps-def-form? form1))
+          (if site? (let [r (caps-narrow-sites form1 nil)] (if (nil? r) form1 r)) form1)   ;; only fn literals with their own ceiling
+          (let [hn (reader-symbol-name (form-nth form1 0))
+                own (caps-meta-get (caps-def-meta form1) "caps")
+                cf (if (nil? own) (get (deref caps-ns-decl) (vs.analyzer-scope/nsc-name ns)) own)
+                ;; 2026-12-18: under a refined filesystem ceiling, the path guards; a guarded definition is framed
+                gd (if (if (nil? cf) false (caps-under-ceiling? cf))
+                     (caps-path-guards form1 (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name (form-nth form1 1))))
+                     nil)
+                form (if (nil? gd) form1 gd)]
             (if (nil? cf)
-              (let [r (caps-narrow-sites form nil)] (if (nil? r) form r))
-              (if (if (caps-eval-ceiling? cf) true (caps-reaches-eval? form))
+              (if site? (let [r (caps-narrow-sites form nil)] (if (nil? r) form r)) form)
+              (if (if (caps-eval-ceiling? cf) true (if (nil? gd) (caps-reaches-eval? form) true))
                 (let [sited (caps-narrow-sites form cf)
                       f2 (if (nil? sited) form sited)]
                   (if (= hn "def")
@@ -11426,13 +11810,49 @@
 ;; vs.core, vs.cap and vs.host.roots are the checks' own homes and are not rewritten. A top-level do's forms and a
 ;; macro's expansion come back through here: a store already checked is checked again, harmlessly, and a second
 ;; narrowing frame is a meet with the same constant
+(defn caps-home-ns? [nn]   ;; the checks' own homes, compared without building a vector a form (second wave, 2026-12-18)
+  (or (= nn "vs.core") (= nn "vs.cap") (= nn "vs.host.roots")))
 (defn caps-narrow-top [form0 ns]
   (cond
     (not (nil? (eo-ns-form-name form0))) (caps-note-ns! form0)   ;; its ceiling and grant noted (step 7)
-    (caps-in? (vs.analyzer-scope/nsc-name ns) ["vs.core" "vs.cap" "vs.host.roots"]) form0   ;; the checks' own homes:
-                                                                                         ;; start! sets the root
+    (nil? ns) form0   ;; second wave, 2026-12-18 (NOT BUILT, NOT TESTED): an analysis given no namespace declares
+                      ;; nothing and has no name to exempt or qualify by (nsc-name of nil is not a read)
+    (caps-home-ns? (vs.analyzer-scope/nsc-name ns)) form0   ;; the checks' own homes: start! sets the root
     :else
       (caps-prelude-wrap (caps-narrow-body form0 ns) ns)))   ;; behind the namespace's start! when it declares a grant
+;; ── unit 4 step 4 in the compile itself (U4 2.5 "caps-check-def! runs after unit 3 has inferred a definition's row
+;; and before its record is written"; written 2026-12-18, NOT BUILT, NOT TESTED). vs-def-core calls this right after
+;; eo-note-def-site! noted the definition's row and before it analyses the init, so a refused definition has no code
+;; and no record. Until this, caps-check-def! ran only from caps-compile-check (the tests' entry), and `vs compile`
+;; refused nothing. The levels, narrowest first: the definition's own ^{:vs/caps} (on its name, in its attr map, or on
+;; its fn literal), its namespace's (caps-ns-decl), the grant its namespace declares (caps-ns-grant). The library
+;; level is not read here: the analyzer holds no release bundle (it requires nothing and reads no file), so a
+;; record's row against its library's caps file is the records check's (vs.toolchain.caps/check-rows!). A namespace
+;; that declares none of the three pays two map reads and three metadata reads a definition, and no row is built.
+;; The row is the one unit 3 holds when the definition is reached: a callee defined later in the file (behind a
+;; declare) has no row yet, so its reach is checked at its own definition, against its own levels.
+;; vs.core, vs.cap and vs.host.roots are the checks' own homes (caps-narrow-top's rule); a definition analysed by
+;; caps-compile-check is that function's to check (caps-check-nsc).
+(defn caps-def-check! [qualified name-sym dmeta init ns]
+  (let [nn (vs.analyzer-scope/nsc-name ns)
+        nsd (get (deref caps-ns-decl) nn)
+        gd (get (deref caps-ns-grant) nn)
+        own0 (caps-meta-get (vs.analyzer/reader-symbol-meta-form name-sym) "caps")
+        own (if (nil? own0) (caps-meta-get dmeta "caps") own0)
+        fd (if (form-list? init) (caps-meta-get (vs.analyzer/reader-form-meta-form init) "caps") nil)]
+    (if (if (nil? nsd) (if (nil? gd) (if (nil? own) (nil? fd) false) false) false)
+      nil
+      (if (if (identical? ns (deref caps-check-nsc)) true (caps-in? nn ["vs.core" "vs.cap" "vs.host.roots"]))
+        nil
+        (let [own-level (cond (not (nil? fd)) (caps-ceiling fd (str "^{:vs/caps ...} on the fn literal of " qualified))
+                              (not (nil? own)) (caps-ceiling own (str "^{:vs/caps ...} on " qualified))
+                              :else nil)
+              ns-level (if (nil? nsd) nil (caps-ceiling nsd (str "ns " nn)))
+              grant-level (if (nil? gd) nil {:names (caps-grant-names (caps-form-data gd)) :alloc false :src (str "grant of " nn)})
+              levels [own-level ns-level nil grant-level]]
+          (caps-check-def! qualified (caps-row-of (eo-entries-of qualified)) levels)
+          (caps-check-literal-paths! qualified init levels)
+          nil)))))
 (defn eo-infer-source [src]   ;; {qname [summary …]}, a summary an arity. A fresh compile: its table is its own
   (let [saved (deref eo-table)]
     (reset! eo-table nil)
@@ -11623,6 +12043,12 @@
 ;; does the form hold a (reduce …) / (transduce …) call outside a quoted / no-fuse form — the cheap test; the walk
 ;; decides. A ->>-headed form is tested as its thread-last expansion (the threaded shape, U2.2 HOOK): the
 ;; expansion holds every subform of the chain, so a site in a step or in the seed is found the same way.
+;; THE NEST'S TRIGGER (unit 5, step 4; written 2026-12-18, not built): a (mapv f (filterv p X)) nest — any of the four
+;; of mapv / filterv, by head name; pl-sink-source decides — fires the walk under the planner. Before, a form that held
+;; such a nest and no reduce / transduce / into / count / first / some never reached f1-walk, so pl-sink-source's
+;; reading of it was never asked (test/xfail/type-system/u5/u5_sink_only_test.vs p-mapv-filterv). A lone mapv or
+;; filterv fires nothing.
+(declare pl-on?)
 (defn f1-has? [form]
   (if (form-list? form)
     (let [n (form-count form)
@@ -11631,7 +12057,18 @@
       (if (if (or (= hn "->>") (= hn "x>>")) (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
         (if (if (nil? hn) false (or (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false)
-                                    (if (= n 3) (or (= hn "reduce") (= hn "into") (= hn "some")) false)   ;; f1-reduce2 · f1-into2 · f1-sink
+                                    (if (= n 3) (or (= hn "reduce") (= hn "into") (= hn "some") (if (= hn "every?") (pl-on?) false)) false)   ;; f1-reduce2 · f1-into2 · f1-sink
+                                    (if (= n 3)                                                    ;; THE NEST'S TRIGGER (above)
+                                      (if (or (= hn "mapv") (= hn "filterv"))
+                                        (let [c (form-nth form 2)]
+                                          (if (if (form-list? c) (= (form-count c) 3) false)
+                                            (let [ch (form-nth c 0)]
+                                              (if (reader-symbol? ch)
+                                                (if (or (= (reader-symbol-name ch) "mapv") (= (reader-symbol-name ch) "filterv")) (pl-on?) false)
+                                                false))
+                                            false))
+                                        false)
+                                      false)
                                     (if (= n 2) (or (= hn "count") (= hn "first") (= hn "pipeline-explain")) false)   ;; f1-sink · pl-explain
                                     (if (= n 4) (= hn "transduce") false)))    ;; THE THREE-ARITY TRANSDUCE (f1-reduce2)
           true
@@ -11743,6 +12180,63 @@
 ;; else the accumulator of its row strings; pl-rows-n numbers them in the definition's site order
 (def pl-rows (atom nil))
 (def pl-rows-n (atom 0))
+;; ── THE LET-BOUND SOURCE'S TYPE (type-system unit 5, §2.4; written 2026-12-18, second wave: NOT BUILT, NOT TESTED) ──
+;; A site whose source is a local a let binds reads that local's type from its INIT form: a local is never rebound, so
+;; the type of INIT where the let binds it is the local's type at every read. The walk keeps the records (pl-lets): one
+;; [name INIT locals] a let binding it may speak for — below, pl-lets-enter says which — in force while the let is
+;; walked and dropped inside any form that binds the name again. The type itself is unit 1's, through ONE call,
+;; pl-local-ty. Unit 1 has no reader of one form in an environment in this tree (ty-summary answers a qualified var,
+;; ty-slot-types the frame of the last root inferred, ty-infer-src a whole source; unit 1 §7 Q4), so pl-local-ty
+;; answers nil — no type — and every reader below answers what it answered before: "dispatch", :if-counted, no
+;; :map-kv for a local. A wrong record cannot change an answer: the emitter keeps one run-time test in front of the
+;; vector arm (vs.macros auto-walk-fold, "vec"), the map arm is tested at run time (prog-h-kv-map?), and the sized
+;; builder asks counted? of the value; only the description would be wrong.
+;; pl-lets: nil, or a vector form of records, each a vector form [name INIT locals] — name a string, locals the let's
+;; own (f1-form-locals). A plain atom, as the explain state above: the walk is single-threaded at compile time.
+(def pl-lets (atom nil))
+(declare pl-type-head)
+;; THE ONE CALL TO REPLACE. The type of the let-bound local nm, as the text unit 1's reader spells (what ty-summary
+;; answers for a var; pl-type-head reads it with ty-read), or nil for no type. init is the local's INIT form as written
+;; (a reader form, not a node); locals the names in scope in that let (F1's over-approximated locals, name strings);
+;; ns the namespace scope the walk carries. What it needs from unit 1: the type of ONE reader form in an environment —
+;; init analyzed with those locals in scope (each of them Any unless the reader knows better) and inferred, its type
+;; answered as a text, nil when it has none; called at the walk, before the root that holds the form is inferred; no
+;; write to ty-env, ty-frames or ty-order. Until then: nil.
+(defn pl-local-ty [nm init locals ns] nil)
+;; the records rs with one more
+(defn pl-lets-push [rs nm init bl]
+  (vs.analyzer/make-vector (vs.analyzer/reader-accum-push (if (nil? rs) (vs.analyzer/reader-accum-new) (f1-acc-from rs 0 (form-count rs)))
+                                     (vs.analyzer/make-vector (accumulator-3 nm init bl)))))
+;; the records rs without those a name of own (a locals vector: name strings) names; rs itself when it names none
+(defn pl-lets-kill [rs own]
+  (if (nil? rs)
+    nil
+    (let [n (form-count rs)
+          hit (loop [i 0] (if (< i n) (if (f1-local? own (form-nth (form-nth rs i) 0)) true (recur (+ i 1))) false))]
+      (if hit
+        (vs.analyzer/make-vector (loop [i 0 a (vs.analyzer/reader-accum-new)]
+                       (if (< i n)
+                         (recur (+ i 1) (if (f1-local? own (form-nth (form-nth rs i) 0)) a (vs.analyzer/reader-accum-push a (form-nth rs i))))
+                         a)))
+        rs))))
+;; the record of the source x — a bare symbol that is a local at the site and that a let in force binds — else nil
+(defn pl-let-rec [x locals]
+  (let [rs (deref pl-lets)]
+    (if (if (nil? rs) false (if (reader-symbol? x) (nil? (reader-symbol-ns x)) false))
+      (let [nm (reader-symbol-name x)]
+        (if (f1-local? locals nm)
+          (loop [i (- (form-count rs) 1)]
+            (if (< i 0) nil (if (= (form-nth (form-nth rs i) 0) nm) (form-nth rs i) (recur (- i 1)))))
+          nil))
+      nil)))
+;; the head constructor of the let-bound local x's type (pl-type-head's answer: ":vec", ":tuple", ":named" …), or nil
+(defn pl-local-head [x locals ns]
+  (let [r (pl-let-rec x locals)]
+    (if (nil? r) nil (pl-type-head (pl-local-ty (form-nth r 0) (form-nth r 1) (form-nth r 2) ns)))))
+;; a vector by its type: unit 1's :vec, and :tuple, its type of a vector literal. A map: :map, and :named, its type
+;; of a literal map of keyword keys
+(defn pl-vec-head? [h] (if (nil? h) false (or (= h ":vec") (= h ":tuple"))))
+(defn pl-map-head? [h] (if (nil? h) false (or (= h ":map") (= h ":named"))))
 ;; does the walk keep the notes a description reads: in explain mode, or while the session takes the form's rows
 (defn pl-noting? [] (if (deref pl-explaining) true (not (nil? (deref pl-rows)))))
 ;; The note is plain pairs, [[reason stage] row-or-nil], read with nth, never a form: a description's :stage came out a
@@ -11803,10 +12297,15 @@
 ;; first-read flag in the counted steps' channel, which a mapcat step's inner loop does not carry (vs.macros -f1-armg),
 ;; so an iterate under a mapcat step is "dispatch". (The spec names this pl-cursor [x env]: the walk's locals and the
 ;; namespace are the env it has until unit 1's table; ks is the site's own.)
+;; "vec" (written 2026-12-18, second wave, not built): a let-bound local whose type is a vector's (THE LET-BOUND
+;; SOURCE'S TYPE, above; pl-local-ty answers no type today, so no site is "vec" yet). The emitter's arm for it is arm
+;; 2 behind one rt-indexed? test, with no arm 1 helper, no range door and no map arm (vs.macros auto-walk-fold).
 (defn pl-cursor [x ks locals ns]
   (if (pl-on?)
     (if (nil? (pl-range-parts x locals ns))
-      (if (if (nil? (pl-gen-parts x locals ns)) false (not (pl-has-kind? ks "mapcat"))) "gen" "dispatch")
+      (if (if (nil? (pl-gen-parts x locals ns)) false (not (pl-has-kind? ks "mapcat")))
+        "gen"
+        (if (pl-vec-head? (pl-local-head x locals ns)) "vec" "dispatch"))
       "range")
     "dispatch"))
 ;; THE TAKE THAT IS NOT POSITIVE (vs.macros, above -f1-take-test, holds the measurement). clojure.core's take
@@ -11921,6 +12420,26 @@
         (let [kn (pl-kind-name (form-nth kinds i))]
           (recur (+ i 1) (conj out (if (pl-row-asked? kn) (pl-call-row (form-nth gs i) (pl-stage-arity kn) locals ns) 0))))
         out))))
+;; RULE 3 IS A WHOLE-SOURCE RULE (written 2026-12-18, second wave: NOT BUILT, NOT TESTED). "The first throw is the same
+;; element's in both orders" holds only when both orders read every element. A pipeline that can stop — a take or a
+;; take-while stage, or an F that may answer reduced (first, some, every?, a written (reduced …), a named fn that
+;; returns one) — stops the fused loop at an element, where Clojure's chunk has already run the stages over up to 31
+;; source items past it: a stage that throws on one of those throws in Clojure and never runs fused.
+;;   (first (map (fn [x] (if (= x 5) (throw …) x)) (vec (range 40))))    Clojure: throws.   Fused: 0.
+;; So rule 3 is given only where nothing can stop: no take / take-while kind, and F nil (into's builder), one of
+;; core's numeric reducers (pl-nored?, after f1-nored-f: none answers reduced) or the walk's own counting fn
+;; (f1-sink's (fn [a x] (inc a)), read back by pl-sink-f?). Any other fn literal, and a named fn, is not proved never
+;; to answer reduced by its row — a callee may hand one back — so with a throwing stage it is refused :impure-stage
+;; and runs as written, as F1's purity gate refused it before the planner (throw is impure there).
+;; Rule 2 is untouched: a silent stage that runs for elements nobody reads is not observable.
+(declare f1-nored-f pl-nored? pl-sink-f?)
+(defn pl-reads-all? [kinds F locals ns]
+  (if (loop [i 0]
+        (if (< i (form-count kinds))
+          (let [kn (pl-kind-name (form-nth kinds i))] (if (or (= kn "take") (= kn "take-while")) false (recur (+ i 1))))
+          true))
+    (if (nil? F) true (if (pl-nored? (f1-nored-f F locals ns)) true (pl-sink-f? F "inc")))
+    false))
 ;; [rule stage row]: [rule nil nil] when the site may fuse, else [nil i row] — i the refused stage's index. kinds (kind
 ;; names, or step heads) and gs in the order an element meets them; F the reducing fn, or nil (above)
 (defn pl-legal [kinds gs F locals ns]
@@ -11931,7 +12450,7 @@
       ["silent-stages" nil nil]
       (let [hard (loop [i 0] (if (< i m) (if (pl-row-within? (nth rows i) 9) (recur (+ i 1)) i) nil))   ;; alloc, throw
             frow (if (nil? F) 0 (pl-call-row F 2 locals ns))]
-        (if (if (nil? hard) (pl-row-within? frow 3) false)   ;; alloc, read-cell
+        (if (if (nil? hard) (if (pl-row-within? frow 3) (pl-reads-all? kinds F locals ns) false) false)   ;; alloc, read-cell
           ["throwing-stages-silent-rf" nil nil]
           (let [b (if (nil? hard) loud hard)] [nil b (nth rows b)]))))))
 ;; THE THREADED CHAIN (§2.5 rule 5): the predicate vs.macros' auto>> asks of a `->>` chain's steps before it groups its
@@ -12722,8 +13241,9 @@
         (nil? t) nil
         (vector? t) (let [h (nth t 0)] (if (= h ":all") (let [b (nth t 3)] (if (vector? b) (nth b 0) b)) h))
         :else t))))
+;; a var's summary; else a let-bound local's type (THE LET-BOUND SOURCE'S TYPE, above pl-cursor: no type today)
 (defn pl-source-head [x locals ns]
-  (let [q (pl-var-name x locals ns)] (if (nil? q) nil (pl-type-head (ty-summary q)))))
+  (let [q (pl-var-name x locals ns)] (if (nil? q) (pl-local-head x locals ns) (pl-type-head (ty-summary q)))))
 ;; is the source counted (Clojure's counted?: its count without a walk), by its type
 (defn pl-source-counted? [x locals ns]
   (let [h (pl-source-head x locals ns)]
@@ -13042,6 +13562,22 @@
           (if (site-ok? g)
             (if bind? (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector (accumulator-2 pv P)) g)) g)
             nil))
+        ;; (every? P C) (unit 5, §2.6 / §2.7 / :law/sink-every; written 2026-12-18, not built), under the planner:
+        ;;   → (reduce (fn [_ x] (if (P x) true (reduced false))) true C)   true for none; P bound as some's is
+        (if (= n 3) (if (pl-on?) (if (f1-core-head? h "every?" locals ns) (f1-chain-arg? (form-nth f 2) locals ns) false) false) false)
+        (let [P (form-nth f 1)
+              bind? (not (or (reader-symbol? P) (f1-fn-lit-form? P)))
+              pv (if bind? (vs.reader-host/sym "p__vs-f1s" nil) P)
+              g (vs.analyzer/make-list (accumulator-4 rsym
+                                          (vs.analyzer/make-list (accumulator-3 fnsym (vs.analyzer/make-vector (accumulator-2 a x))
+                                                                    (vs.analyzer/make-list (accumulator-4 (vs.analyzer/reader-symbol "if")
+                                                                                              (vs.analyzer/make-list (accumulator-2 pv x))
+                                                                                              true
+                                                                                              (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") false))))))
+                                          true (form-nth f 2)))]
+          (if (site-ok? g)
+            (if bind? (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "let") (vs.analyzer/make-vector (accumulator-2 pv P)) g)) g)
+            nil))
         :else nil))
     nil))
 ;; THE SINK READ ONCE (type-system unit 5, step 4; docs/type-system/U5-fused-pipelines.md §2.6 :none, PLAN §5 "a sink
@@ -13086,7 +13622,21 @@
                                      (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "eduction" "clojure.core") (form-nth c 2) (form-nth c 3)))))]
                   (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site g locals ns))) false) g nil)))
               nil)
-            nil))
+            ;; (count (sequence XF X)) (the spec's §5.1 row count-sequence; written 2026-12-18, not built): the view is
+            ;; read once, by count, so it is never built — (reduce (fn [a x] (inc a)) 0 (sequence XF X)), the view
+            ;; site with its own gate (f1-view-site: a sequence's stages pass the rows' rule)
+            (if (if (form-list? c) (if (= (form-count c) 3) (f1-core-head? (form-nth c 0) "sequence" locals ns) false) false)
+              (let [g (vs.analyzer/make-list (accumulator-4
+                                   (vs.reader-host/sym "reduce" "clojure.core")
+                                   (vs.analyzer/make-list (accumulator-3 (vs.analyzer/reader-symbol "fn")
+                                                             (vs.analyzer/make-vector (accumulator-2 (vs.reader-host/sym "a__vs-f1s" nil)
+                                                                                         (vs.reader-host/sym "x__vs-f1s" nil)))
+                                                             (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core")
+                                                                                       (vs.reader-host/sym "a__vs-f1s" nil)))))
+                                   0
+                                   c))]
+                (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site g locals ns))) false) g nil))
+              nil)))
         (not (nil? (pl-vec-hof f locals ns)))
         (let [c (form-nth f 2)
               ko (pl-vec-hof f locals ns)
@@ -13111,6 +13661,68 @@
                   nil)
                 nil))))
         :else nil))
+    nil))
+;; THE LITERAL REDUCING FN OF TWO ARITIES (type-system unit 5; the spec's §5.1 row transduce-fn; written 2026-12-18,
+;; not built). (transduce XF (fn ([a] C…) ([a x] S…)) INIT X) — an unnamed literal, every clause a list headed by its
+;; params vector, one clause of two params and one of one, neither holding & — is read as
+;;   ((fn [a] C…) (reduce (fn [a x] S…) INIT (eduction XF X)))
+;; Clojure's transduce calls the literal's two-arity an element and its one-arity once, on the result; an eduction
+;; reduced is the same fold an element at a time with no completion call (f1-view-site), and here the one-arity is
+;; applied to its answer. The two-arity clause is then a fixed-arity literal the emitter inlines (vs.macros -f1-beta),
+;; where the whole literal was bound to a temp and called by value an element. The reading reaches INIT before XF,
+;; the transduce after it, so every stage slot must be a symbol, a keyword, a fn literal or a number (reading one
+;; runs nothing). Only under the planner, and only when the inner reduce is a site F1 takes: else nil, the form as
+;; written. The description of such a site is the inner reduce's (:ctx :view-reduce); §2.8 has no law for the split.
+(defn pl-rf-clause [F k]   ;; the one clause of the multi-arity literal F with k params and no &, else nil
+  (let [n (form-count F)]
+    (loop [i 1 found nil]
+      (if (< i n)
+        (let [c (form-nth F i)]
+          (if (if (form-list? c) (if (> (form-count c) 0) (form-vector? (form-nth c 0)) false) false)
+            (let [ps (form-nth c 0)
+                  m (form-count ps)
+                  amp (loop [j 0]
+                        (if (< j m)
+                          (let [p (form-nth ps j)]
+                            (if (if (reader-symbol? p) (= (reader-symbol-name p) "&") false) true (recur (+ j 1))))
+                          false))]
+              (if (if (= m k) (not amp) false)
+                (if (nil? found) (recur (+ i 1) c) nil)
+                (recur (+ i 1) found)))
+            nil))   ;; a name, a lone params vector, anything that is no clause: not this shape
+        found))))
+(defn pl-transduce-lit [f locals ns]
+  (if (if (pl-on?) (if (= (form-count f) 5) (f1-core-head? (form-nth f 0) "transduce" locals ns) false) false)
+    (let [F (form-nth f 2)]
+      (if (if (f1-fn-lit-form? F) (> (form-count F) 2) false)
+        (let [c2 (pl-rf-clause F 2)
+              c1 (pl-rf-clause F 1)
+              xs (if (if (nil? c2) false (not (nil? c1))) (f1-xf-steps (form-nth f 1) locals ns) nil)]
+          (if (nil? xs)
+            nil
+            (let [gs (form-nth xs 1)
+                  m (form-count gs)
+                  plain (loop [i 0]
+                          (if (< i m)
+                            (let [g (form-nth gs i)]
+                              (if (if (pl-plain-fn? g locals ns) true (__vs-isNumberForm g)) (recur (+ i 1)) false))
+                            true))]
+              (if plain
+                (let [fnsym (vs.analyzer/reader-symbol "fn")
+                      F2 (vs.analyzer/make-list (f1-acc-into (accumulator-1 fnsym) c2))
+                      F1 (vs.analyzer/make-list (f1-acc-into (accumulator-1 fnsym) c1))
+                      inner (vs.analyzer/make-list (accumulator-4
+                                         (vs.reader-host/sym "reduce" "clojure.core")
+                                         F2
+                                         (form-nth f 3)
+                                         (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "eduction" "clojure.core") (form-nth f 1) (form-nth f 4)))))]
+                  ;; a note the probe's gate leaves is put back: the form is then read as the transduce it is
+                  (let [o (deref pl-off)]
+                    (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false)
+                      (vs.analyzer/make-list (accumulator-2 F1 inner))
+                      (do (reset! pl-off o) nil))))
+                nil))))
+        nil))
     nil))
 (defn f1-reduce2 [f locals ns]
   (if (if (= (form-count f) 3) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
@@ -13232,6 +13844,19 @@
     (let [r (f1-emit site locals ns top orig)]
       (reset! par-inner old)
       r)))
+;; THE SEED'S TYPE UNDER THE SPLIT (unit 5, §2.4; written 2026-12-18, second wave, not built). par-emit binds the seed
+;; to its temp and hands the sequential site the temp, so a let-bound local's record (pl-lets, THE LET-BOUND SOURCE'S
+;; TYPE) would stop at the split. The temp is that local's value under another name: while the sequential site is
+;; lowered, the temp carries the seed's record. x is the seed as written; nothing is added unless it has a record.
+(defn pl-alias-emit [alias x locals site l2 ns top orig]
+  (let [r (pl-let-rec x locals)]
+    (if (nil? r)
+      (par-inner-emit site l2 ns top orig)
+      (let [old (deref pl-lets)]
+        (reset! pl-lets (pl-lets-push old (reader-symbol-name alias) (form-nth r 1) (form-nth r 2)))
+        (let [w (par-inner-emit site l2 ns top orig)]
+          (reset! pl-lets old)
+          w)))))
 ;; THE ORDER-DEPENDENT STEP STOPS PAR (perf-C 2026-11-30): the engine runs the site's whole chain over each SLICE of the
 ;; seed and combines the slices' outputs in order (par-emit: sl-site). A step that carries state from one element to the
 ;; next — map-indexed's index, take's and take-nth's count, take-while's stop — restarts at every slice, so a split
@@ -13425,18 +14050,27 @@
         two (f1-first-mark? (form-nth site 2))
         pw (par-t "w" k) pz (par-t "z" k) pwa (par-t "wa" k) pwx (par-t "wx" k)
         init0 (form-nth site 2)
-        seq-init (if two init0 (if (number? init0) init0 pi))
+        ;; THE OWNED SINK UNDER THE SPLIT (unit 5, step 4; written 2026-12-18, not built). An into site's INIT is the
+        ;; transient the site makes (pl-sink-kind). Bound once as pi and handed to the sequential site as a "reduce"
+        ;; over pi, that site lost its sink: pl-sink-kind reads the transduce mode and the (transient T) form, so the
+        ;; loop called conj! and tested reduced? an output, and a counted source's builder was never sized — every
+        ;; into whose stages are pure, which is every site PAR takes. Now the sequential site is the into's own
+        ;; transduce over its own (transient T), so f1-emit hands the emitter the sink; pi is not bound, and the
+        ;; engine's accumulator is a builder made at its call. So the rerun, too, fills a builder of its own, where
+        ;; before it reduced into the pi the engine had already combined slices into.
+        own (if fsym? (not (= (pl-sink-kind site) false)) false)   ;; F is conj! as written, never the temp pf
+        seq-init (if two init0 (if (number? init0) init0 (if own init0 pi)))
         fseq (if (if two false (if (= mode "reduce") (par-fn-lit? f0) false)) f0 fx)
         seq-orig (par-l4 (par-c "reduce") fseq seq-init (par-chain kinds fns sx))
-        seq-site (vs.analyzer/make-vector (accumulator-6 "reduce" fseq seq-init kinds fns sx))
-        seq-form (par-inner-emit seq-site l2 ns top seq-orig)
+        seq-site (vs.analyzer/make-vector (accumulator-6 (if own "transduce" "reduce") fseq seq-init kinds fns sx))
+        seq-form (pl-alias-emit ps x0 locals seq-site l2 ns top seq-orig)   ;; THE SEED'S TYPE UNDER THE SPLIT (above)
         tv (par-l2 (par-c "transient") (vs.analyzer/make-vector (vs.analyzer/reader-accum-new)))
         sl-orig (par-l4 (par-c "reduce") (par-c "conj!") tv (par-chain kinds fns pc))
         sl-site (vs.analyzer/make-vector (accumulator-6 "reduce" (par-c "conj!") tv kinds fns pc))
         sl-form (par-inner-emit sl-site l3 ns top sl-orig)
         init-x (if two (vs.analyzer/make-list (accumulator-1 (par-v "rt-accnew"))) (f1-walk-or (form-nth site 2) locals ns top))
         binds (let [a (if fsym? (vs.analyzer/reader-accum-new) (accumulator-2 pf (f1-walk-or f0 locals ns top)))
-                    a2 (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a pi) init-x)
+                    a2 (if own a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a pi) init-x))
                     ;; where the seed was bound: the seed, or the written range's parts that are not literals
                     a3 (if rng
                          (let [r1 (if ra-lit
@@ -13457,7 +14091,7 @@
                         (par-rf (if two pw fx) k)
                         (par-l3 (par-s "fn") (vs.analyzer/make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
                         (par-slices ps k)
-                        pi
+                        (if own init-x pi)
                         pq)
         engine (if two
                  (par-l3 (par-s "let") (vs.analyzer/make-vector (accumulator-2 pz engine0))
@@ -13566,6 +14200,7 @@
       (pl-sink-f? F "inc") "count"
       (pl-sink-f? F "reduced") "first"
       (pl-sink-f? F "let") "some"
+      (pl-sink-f? F "if") "every"
       (= mode "transduce") "transduce"
       (pl-view? f locals ns) "view-reduce"
       :else "reduce")))
@@ -13606,6 +14241,7 @@
              (= ctx "count") (vs.analyzer/reader-accum-push a1 (pl-law0 "sink-count"))
              (= ctx "first") (vs.analyzer/reader-accum-push a1 (pl-law0 "sink-first"))
              (= ctx "some") (vs.analyzer/reader-accum-push a1 (pl-law0 "sink-some"))
+             (= ctx "every") (vs.analyzer/reader-accum-push a1 (pl-law0 "sink-every"))
              (= ctx "reduce2") (vs.analyzer/reader-accum-push a1 (pl-law0 "reduce2"))
              (= ctx "view-reduce") (vs.analyzer/reader-accum-push a1 (pl-law0 "view-reduce"))
              :else a1)
@@ -13658,20 +14294,26 @@
         cur0 (pl-cursor x ks locals ns)
         ;; under PAR the sequential arm reads a counter only for (range E) / (range A E) (par-emit); any other seed is
         ;; bound and reaches the loop through the door chain
+        ;; a let-bound local of a vector's type keeps "vec" under PAR: the sequential arm's seed temp carries the
+        ;; local's record (pl-alias-emit), and the engine's slices of a vector are subvecs, read through the door chain
         cur1 (if par
-               (if (if (= cur0 "range") (= (form-nth rp 3) "up1") false) "range" "dispatch")
+               (if (if (= cur0 "range") (= (form-nth rp 3) "up1") false) "range" (if (= cur0 "vec") "vec" "dispatch"))
                cur0)
-        ;; THE MAP READ IN PLACE (pl-kv?): :map-kv where the source's type is a map (a var's summary; a local's waits
-        ;; on unit 1 §7 Q4, as for :vec) and the site's readers of the entry allow the arm. The emission does not wait
-        ;; on the type: its arm is tested at run time
-        cur (if (if par false (= cur1 "dispatch"))
-              (if (= (pl-source-head x locals ns) ":map")
+        ;; THE MAP READ IN PLACE (pl-kv?): :map-kv where the source's type is a map (a var's summary, or a let-bound
+        ;; local's type: pl-source-head) and the site's readers of the entry allow the arm. The emission does not wait
+        ;; on the type: its arm is tested at run time. Under PAR only a local's type says it (written 2026-12-18,
+        ;; second wave, not built): the engine's go test passes for a vector or a line view alone
+        ;; (vs.core/prog-h-fold-counted?), so a value that is a map always runs the sequential arm, which carries the
+        ;; map arm; a var's summary may be another value's by the time the site runs, so it is not said of a var there
+        cur (if (= cur1 "dispatch")
+              (if (pl-map-head? (if par (pl-local-head x locals ns) (pl-source-head x locals ns)))
                 (if (pl-kv? site (f1-first-mark? init) cur1 locals ns) "map-kv" cur1)
                 cur1)
               cur1)
         counted (cond
                   (= cur "range") (if (= (form-nth rp 3) "inf") false (pl-k "static"))
                   (= cur "map-kv") (pl-k "static")
+                  (= cur "vec") (pl-k "static")
                   (= cur "gen") false
                   :else (pl-k "run-time"))
         source (reader-map (accumulator-6 (pl-k "form") x (pl-k "cursor") (pl-k cur) (pl-k "counted") counted))
@@ -13696,7 +14338,7 @@
                  (reader-map (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push
                                (accumulator-6 (pl-k "kind") (pl-k (pl-into-target F init)) (pl-k "rf") F (pl-k "init") (form-nth init 1))
                                (pl-k "owned")) true) (pl-k "prealloc")) (pl-k pre)) (pl-k "completion")) false)))
-               (or (= ctx "count") (= ctx "first") (= ctx "some"))
+               (or (= ctx "count") (= ctx "first") (= ctx "some") (= ctx "every"))
                (reader-map (accumulator-6 (pl-k "kind") (pl-k "scalar") (pl-k "prealloc") (pl-k "none") (pl-k "completion") false))
                ;; a reducing fn the walk does not know is :rf — whatever F builds is F's (the spec's "a sink U5 does not
                ;; know"); the two-arity reduce seeds from the first element, so its :init is :first-element
@@ -13798,10 +14440,10 @@
 ;; string is escaped (vs-form-to-string does neither: its text is a message's, not data's)
 (declare pl-edn-all)
 (defn pl-edn-str [x]
-  (let [n (string-length x)]
+  (let [n (string-length x)]   ;; bytes, so the cut is a byte's (UN §2.6): `subs` counts chars in every namespace
     (loop [i 0 out "\""]
       (if (< i n)
-        (let [c (subs x i (+ i 1))]
+        (let [c (vs.core/byte-subs x i (+ i 1))]
           (recur (+ i 1) (str out (cond (= c "\"") "\\\"" (= c "\\") "\\\\" (= c "\n") "\\n" (= c "\r") "\\r"
                                         (= c "\t") "\\t" :else c))))
         (str out "\"")))))
@@ -13998,6 +14640,57 @@
                   nil)
                 nil)))
           nil)))))
+;; ── THE LET RECORDS IN THE WALK (THE LET-BOUND SOURCE'S TYPE, above pl-cursor; written 2026-12-18, second wave: NOT
+;; BUILT, NOT TESTED). pl-walk-kids is f1-walk's walk of a form's children, with pl-lets set for their walk and put
+;; back after it. Entering f (pl-lets-enter):
+;;   every record a name f binds would shadow is dropped (f1-form-locals from no locals: the names f binds, over-
+;;   approximated as the walk's locals are — an over-shadow drops a record, and a dropped record is no type);
+;;   when f is clojure.core's let (a bare `let` no local, def, refer or user macro of the name takes; an even bindings
+;;   vector), each binding `s INIT` is recorded when s is a plain symbol, no local outside the let has its name, and
+;;   the name is written exactly once in the whole bindings vector (its own binding: pl-uses, which counts a binder or
+;;   a closure that mentions it as two). So no INIT of this let reads the name, as a local or as a var of the same
+;;   name, no later binding rebinds it, and inside the let it means this binding until an inner form binds it again.
+;; A binder the over-approximated locals miss (as-> under ->, whose name is not at position 2) leaves a record that
+;; speaks of the outer local: the readers' run-time tests are what keeps the answer right there (above pl-local-ty).
+(defn pl-plain-let? [f locals ns]
+  (if (if (> (form-count f) 2) (form-vector? (form-nth f 1)) false)
+    (let [h (form-nth f 0)]
+      (if (pl-sym-named? h "let")
+        (if (nil? (mx-macro-for-head h ns))
+          (if (if (f1-local? locals "let") true (vs.analyzer-scope/nsc-defs-has? ns "let"))
+            false
+            (let [r (vs.analyzer-scope/nsc-resolve-refer ns "let")]
+              (if (if (nil? r) true (= r "clojure.core/let")) (= (mod (form-count (form-nth f 1)) 2) 0) false)))
+          false)
+        false))
+    false))
+(defn pl-lets-enter [f rs locals ns]
+  (let [rs1 (if (nil? rs) nil (pl-lets-kill rs (f1-form-locals f (f1-locals0))))]
+    (if (pl-plain-let? f locals ns)
+      (let [bs (form-nth f 1)
+            nb (form-count bs)
+            bl (f1-form-locals f locals)]
+        (loop [i 0 out rs1]
+          (if (< i nb)
+            (let [s (form-nth bs i)]
+              (recur (+ i 2)
+                     (if (if (reader-symbol? s) (nil? (reader-symbol-ns s)) false)
+                       (let [nm (reader-symbol-name s)]
+                         (if (if (= nm "&") false (if (f1-local? locals nm) false (= (pl-uses bs nm) 1)))
+                           (pl-lets-push out nm (form-nth bs (+ i 1)) bl)
+                           out))
+                       out)))
+            out)))
+      rs1)))
+(defn pl-walk-kids [f locals ns top]
+  (let [bl (f1-form-locals f locals)]
+    (if (pl-on?)
+      (let [old (deref pl-lets)
+            _s (reset! pl-lets (pl-lets-enter f old locals ns))
+            acc (f1-walk-kids f bl ns top)]
+        (reset! pl-lets old)
+        acc)
+      (f1-walk-kids f bl ns top))))
 ;; the thread-last expansion e walked; in explain mode pl-thread says, for the walk of e alone, that e's top is a site
 (defn pl-thread-walk [e locals ns top]
   (if (pl-noting?)
@@ -14080,7 +14773,7 @@
         nil
         (let [_o (if (pl-noting?) (reset! pl-off nil) nil)   ;; a gate's note is of this form's own readers
               r2 (let [q (f1-reduce2 f locals ns)]
-                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (let [q4 (pl-sink-source f locals ns)] (if (nil? q4) (let [q5 (pl-let-source f locals ns)] (if (nil? q5) (f1-sink f locals ns) q5)) q4)) q3)) q2)) q))]
+                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (let [q4 (pl-sink-source f locals ns)] (if (nil? q4) (let [q5 (pl-let-source f locals ns)] (if (nil? q5) (let [q6 (pl-transduce-lit f locals ns)] (if (nil? q6) (f1-sink f locals ns) q6)) q5)) q4)) q3)) q2)) q))]
          (if (not (nil? r2))
           (pl-r2-walk r2 f locals ns top)
           (let [fi (f1-into-form f locals ns)
@@ -14101,7 +14794,7 @@
               ;; that site refuses, the into is walked as any call is (its arguments may hold sites)
               (let [w (f1-walk fi locals ns top)]
                 (if (nil? w)
-                  (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
+                  (let [acc (pl-walk-kids f locals ns top)]
                     (if (nil? acc) nil (vs.analyzer/make-list acc)))
                   w))
             (if (f1-thread-form? f locals ns)
@@ -14117,7 +14810,7 @@
                         false)
                     nil
                     (pl-thread-walk e locals ns top)))
-                (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
+                (let [acc (pl-walk-kids f locals ns top)]
                   (if (nil? acc) nil (vs.analyzer/make-list acc))))))
             ;; explain mode records the site (pl-note!); else it is lowered, and its certificate kept while the
             ;; session takes the form's rows (pl-row-emit)
@@ -14137,6 +14830,7 @@
 (defn f1-walk-top [form ns]
   (reset! f1-helpers nil)
   (reset! f1-sites 0)
+  (reset! pl-lets nil)   ;; THE LET RECORDS IN THE WALK (above pl-walk-kids): none outlives its top-level form
   (let [top (f1-top-name form)
         w (f1-walk form (f1-locals0) ns top)
         w2 (if (nil? w) form w)
@@ -18752,8 +19446,15 @@
         (if (f1-emit-names-ok? locals ns)
           (let [x (form-nth site 5)]
             (cond (form-vector? x) true
+                  ;; THE WRITTEN ITERATE IS F1'S TOO (unit 5, step 3; written 2026-12-18, not built): under the planner
+                  ;; an (iterate g x) written in the site is the gen arm's loop local (pl-cursor "gen"), no seq at all,
+                  ;; so there is no spine to release. Before, the releasing walk ran ahead of F1 and took (reduce F I
+                  ;; (take n (iterate g x))), and the gen arm was never reached for a reduce chain: the ledger's z1 /
+                  ;; s41 rows name __zhsp-rel in that form (docs/type-system/U5-fused-pipelines.md §8, 2026-12-12 and
+                  ;; 2026-12-14; their counts are void, the callee name is what is read here)
                   (form-list? x) (if (> (form-count x) 0)
-                                   (or (f1-core-head? (form-nth x 0) "range" locals ns) (f1-core-head? (form-nth x 0) "vec" locals ns))
+                                   (or (f1-core-head? (form-nth x 0) "range" locals ns) (f1-core-head? (form-nth x 0) "vec" locals ns)
+                                       (= (pl-cursor x (form-nth site 3) locals ns) "gen"))
                                    false)
                   :else false))
           false)
@@ -21809,8 +22510,8 @@
 ;; defined once, not dynamic / macro / --vs-redef), its params plain names, its body a map literal with keyword keys,
 ;; its summary result :fresh — becomes the literal: h's params bound to the arguments by fresh names in front of F in
 ;; the same let, the assoc's keyword pairs merged in. Clojure's order is kept: the arguments, then the literal's
-;; values, then the assoc's (a literal of at most eight entries evaluates in its written order; a longer merge, or an
-;; assoc of a key the literal has, is refused). Refused too: a literal value that rebinds a param, or names a symbol
+;; values, then the assoc's (which merges are taken and which refused: THE ASSOC'S PAIRS AGAINST THE LITERAL, above
+;; eo-ctor-seen). Refused too: a literal value that rebinds a param, or names a symbol
 ;; the root form binds anywhere (it would be captured where the literal now stands), an assoc value that names a param,
 ;; a map or set inside a value that names a param. The let is guarded on each h's var (zh-guard, its caps on
 ;; zh-helpers): a redefined h runs the let as written. ESC, ZH and F1 then read the rewritten let as any other.
@@ -21884,6 +22585,78 @@
           (vs.analyzer/make-vector a)))
     (or (form-map? x) (form-set? x)) (if (eo-any-in? (eo-sym-names x []) ps) :refuse x)
     :else x))
+;; ── THE ASSOC'S PAIRS AGAINST THE LITERAL (U3 §3 step 8; written 2026-12-18, NOT BUILT, NOT TESTED). Before: a merge
+;; past eight entries was refused whether or not the assoc added a key, and so was an assoc of a key the literal has;
+;; modi's own site, (assoc (new-fn M idx ty locs) :writes …) over a 20-entry literal that holds :writes nil, met both.
+;; Now, with Clojure's order (h's arguments, h's body, the assoc's values) kept as before:
+;;   · a NEW key is appended after the literal's entries, as before, and the eight-entry bound is on a literal the
+;;     appended keys grow (past eight a grown map's order of iteration against the assoc's is not read here);
+;;   · with no new key the literal is h's own — the same keys at the same places — at any size;
+;;   · a key the literal HAS takes its place in the literal, its value the assoc's, only when moving that value in
+;;     front of what is written after it cannot be seen: the literal's own value at that key and every literal value
+;;     written after the first such key are INERT (eo-ctor-inert?: a constant, an empty collection literal, or a
+;;     volatile! of one — evaluating it reads nothing, writes nothing and cannot throw), such keys come in the
+;;     literal's order, and each comes before every new key of the assoc. The key keeps its place, as assoc keeps it.
+;; Refused as before: a key that is no keyword, a literal key of the assoc key's name in another namespace. Refused
+;; now, and merged before: one assoc naming a key twice (the merged literal held the key twice, a Duplicate key throw
+;; where assoc takes the later value — literal-dup-node).
+(defn eo-ctor-atom? [v] (not (or (reader-symbol? v) (form-list? v) (form-vector? v) (form-map? v) (form-set? v))))
+(defn eo-ctor-inert? [v ps]   ;; ps: h's param names (a param named volatile! is no cell maker)
+  (cond
+    (eo-ctor-atom? v) true
+    (zh-empty-lit? v) true
+    (if (form-list? v) (= (form-count v) 2) false)
+      (let [g (form-nth v 0)
+            c (form-nth v 1)]
+        (if (if (reader-symbol? g)
+              (if (let [sn (reader-symbol-ns g)] (if (nil? sn) true (= sn "clojure.core"))) (= (reader-symbol-name g) "volatile!") false)
+              false)
+          (if (eo-vhas? ps "volatile!") false (or (eo-ctor-atom? c) (zh-empty-lit? c)))
+          false))
+    :else false))
+;; the keyword k among the literal's keys: its index (0 2 4 …) when one key equals it as a form (mx=), -1 when no key
+;; has its name, -2 when a key has its name and is not it (another namespace, an auto-resolved spelling)
+(defn eo-ctor-key-at [lit k]
+  (loop [i 0 at -1]
+    (if (< i (form-count lit))
+      (let [lk (form-nth lit i)]
+        (if (= (.-name lk) (.-name k))
+          (recur (+ i 2) (if (if (= at -1) (mx= lk k) false) i -2))
+          (recur (+ i 2) at)))
+      at)))
+;; the assoc's pairs kvs (k v …) placed against the literal lit: a vector as long as kvs, at each pair's two indices
+;; the literal index its key takes the place of, -1 for a new key; nil when the merge is refused (the rules above)
+(defn eo-ctor-plan [lit kvs ps]
+  (let [nk (count kvs)
+        nl (form-count lit)
+        plan (if (loop [i 0] (if (< i nl) (if (reader-keyword? (form-nth lit i)) (recur (+ i 2)) false) true))
+               (loop [j 0 out [] prev -1 grew false]
+                 (if (< j nk)
+                   (let [k (nth kvs j)]
+                     (if (if (reader-keyword? k)
+                           (not (loop [m 0] (if (< m j) (if (= (.-name (nth kvs m)) (.-name k)) true (recur (+ m 2))) false)))
+                           false)
+                       (let [at (eo-ctor-key-at lit k)]
+                         (cond
+                           (= at -2) nil
+                           (= at -1) (recur (+ j 2) (conj (conj out -1) -1) prev true)
+                           grew nil
+                           (< at prev) nil
+                           :else (recur (+ j 2) (conj (conj out at) at) at false)))
+                       nil))
+                   out))
+               nil)]
+    (if (nil? plan)
+      nil
+      (let [news (loop [j 0 c 0] (if (< j nk) (recur (+ j 2) (if (< (nth plan j) 0) (+ c 1) c)) c))
+            first-ov (loop [j 0] (if (< j nk) (if (< (nth plan j) 0) (recur (+ j 2)) (nth plan j)) -1))]
+        (cond
+          (if (< 0 news) (< 16 (+ nl (+ news news))) false) nil
+          (< first-ov 0) plan
+          (loop [i first-ov] (if (< i nl) (if (eo-ctor-inert? (form-nth lit (+ i 1)) ps) (recur (+ i 2)) false) true)) plan
+          :else nil)))))
+(defn eo-ctor-over [plan i]   ;; the index in kvs of the pair that takes literal index i's place, -1 for none
+  (loop [j 0] (if (< j (count plan)) (if (= (nth plan j) i) j (recur (+ j 2))) -1)))
 ;; the constructor call c (a list): [h-symbol fresh-pairs literal], nil when it does not qualify. kvs: the assoc's
 ;; keyword pairs (a vector of forms, k v …), bound: the root form's names
 (defn eo-ctor-seen [c kvs bound ns]
@@ -21912,22 +22685,8 @@
                    (let [pn (eo-bare-sym-name (form-nth pv i))] (if (if (nil? pn) true (= pn "&")) nil (recur (+ i 1) (conj out pn))))
                    out))
                nil)
-          keys-ok (if (nil? ps)
-                    false
-                    (if (< 16 (+ (form-count lit) (count kvs)))
-                      false
-                      (loop [i 0]
-                        (if (< i (form-count lit))
-                          (if (reader-keyword? (form-nth lit i)) (recur (+ i 2)) false)
-                          (loop [j 0]
-                            (if (< j (count kvs))
-                              (let [k (nth kvs j)]
-                                (if (if (reader-keyword? k)
-                                      (not (loop [i 0] (if (< i (form-count lit)) (if (= (.-name (form-nth lit i)) (.-name k)) true (recur (+ i 2))) false)))
-                                      false)
-                                  (recur (+ j 2))
-                                  false))
-                              true))))))
+          plan (if (nil? ps) nil (eo-ctor-plan lit kvs ps))   ;; each assoc pair's place in the literal (eo-ctor-plan), nil: refused
+          keys-ok (not (nil? plan))
           vals (if keys-ok (loop [i 1 out []] (if (< i (form-count lit)) (recur (+ i 2) (conj out (form-nth lit i))) out)) nil)
           safe (if (nil? vals)
                  false
@@ -21940,9 +22699,18 @@
           lit2 (if safe
                  (loop [i 0 a (vs.analyzer/reader-accum-new)]
                    (if (< i (form-count lit))
-                     (let [v (eo-subst (form-nth lit (+ i 1)) ps fs)]
-                       (if (= v :refuse) nil (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth lit i)) v))))
-                     (reader-map (loop [j 0 a a] (if (< j (count kvs)) (recur (+ j 1) (vs.analyzer/reader-accum-push a (nth kvs j))) a)))))
+                     (let [j (eo-ctor-over plan i)]   ;; the assoc pair that takes this key's place, -1 for none
+                       (if (< j 0)
+                         (let [v (eo-subst (form-nth lit (+ i 1)) ps fs)]
+                           (if (= v :refuse) nil (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth lit i)) v))))
+                         (recur (+ i 2) (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (form-nth lit i)) (nth kvs (+ j 1))))))
+                     ;; then the assoc's new keys, in the assoc's order
+                     (reader-map (loop [j 0 a a]
+                                   (if (< j (count kvs))
+                                     (recur (+ j 2) (if (< (nth plan j) 0)
+                                                      (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-push a (nth kvs j)) (nth kvs (+ j 1)))
+                                                      a))
+                                     a)))))
                  nil)]
       (if (nil? lit2)
         nil
@@ -21968,10 +22736,15 @@
 ;; (vreset! (:k F) (op! @(:k F) a…)), (b) stays (peek: the last item by nth and count). Each defn F reaches gets an
 ;; instance NAME__own<i>_<keys> with the same params and statements, emitted once per namespace (zh-helpers), the
 ;; calls naming the instances; the site is guarded on each such defn's var (zh-guard): a redefined helper runs the let
-;; as written. A transient never leaves the frame and its instances: an update's value is never used, and the let's
-;; own final read of k (c) is not taken yet — a key read whole is refused, so its cell keeps its collection.
+;; as written. A transient never leaves the frame and its instances: an update's value is never used, and a key read
+;; whole is refused, so its cell keeps its collection — but for (c), the let's own final read (written 2026-12-18, NOT
+;; BUILT, NOT TESTED): the let's LAST body form being exactly @(:k F). Every other form of the let has run by then, the
+;; form is evaluated once, and nothing reads the cell after it (F never leaves the frame), so it becomes
+;; (persistent! @(:k F)) and k stays a candidate. A whole read anywhere else — inside a larger last form, in a helper,
+;; in a binding's init — is refused as before (eo-oc-let's fk).
 (def eo-oc-bad (atom []))
 (def eo-oc-memo (atom []))
+(def eo-oc-keyed (atom []))   ;; this let's candidate keys whose cell starts as an empty map or set literal (eo-oc-keyed-of)
 (defn eo-oc-bad! [k] (reset! eo-oc-bad (eo-vadd (deref eo-oc-bad) k)) nil)
 (defn eo-core-hn [h]   ;; a head's name when it is bare or clojure.core's, else nil
   (if (reader-symbol? h)
@@ -22040,6 +22813,28 @@
   (let [n (form-count x)]
     (if (< from n) (do (eo-oc-kids x from (- n 1) P true K ns depth) (eo-oc-check (form-nth x (- n 1)) P stmt K ns depth)) nil)))
 (defn eo-oc-binds-p? [bv P] (loop [i 0] (if (< i (form-count bv)) (if (zh-binds? (form-nth bv i) P) true (recur (+ i 2))) false)))
+;; a doseq's binding vector read for P (written 2026-12-18, NOT BUILT, NOT TESTED): pairs only; a keyword on the left
+;; is :let (its right a binding vector of pairs), :when or :while, any other keyword is not read; no pattern, and no
+;; :let name, binds P
+(defn eo-oc-doseq-ok? [bv P]
+  (let [nb (form-count bv)]
+    (if (= 0 (bit-and nb 1))
+      (loop [i 0]
+        (if (< i nb)
+          (let [b (form-nth bv i)
+                v (form-nth bv (+ i 1))]
+            (if (reader-keyword? b)
+              (let [kn (.-name b)]
+                (cond
+                  (not (nil? (vs.reader/keyword-ns b))) false
+                  (= kn "let") (if (if (form-vector? v) (= 0 (bit-and (form-count v) 1)) false)
+                                 (if (eo-oc-binds-p? v P) false (recur (+ i 2)))
+                                 false)
+                  (or (= kn "when") (= kn "while")) (recur (+ i 2))
+                  :else false))
+              (if (zh-binds? b P) false (recur (+ i 2)))))
+          true))
+      false)))
 (defn eo-oc-helper [x at P stmt K ns depth]
   (let [h (form-nth x 0)
         q (str (eo-bare-sym-name h) "/" at "/" (if stmt "s" "v"))
@@ -22082,6 +22877,14 @@
                 :else (do (eo-oc-bad! k) (eo-oc-kids x 2 n P false K ns depth))))
           (if (if (nil? hn) false (eo-oc-read-hn? hn)) (if (< 1 n) (not (nil? (eo-oc-deref-of (form-nth x 1) P))) false) false)
             (eo-oc-kids x 2 n P false K ns depth)
+          ;; (contains? @(:k F) x), §3 step 8 (b) (written 2026-12-18, NOT BUILT, NOT TESTED): a borrow read of a cell
+          ;; that starts as an empty map or set literal (eo-oc-keyed: test/vs/transients_test.vs asserts contains? on a
+          ;; map transient and on a set transient). Any other candidate is refused, as the whole read it was before:
+          ;; what a vector transient, or a fresh call's transient, answers to contains? is not read here
+          (if (= hn "contains?") (if (< 1 n) (not (nil? (eo-oc-deref-of (form-nth x 1) P))) false) false)
+            (let [k (eo-oc-deref-of (form-nth x 1) P)]
+              (if (if (eo-vhas? K k) (not (eo-vhas? (deref eo-oc-keyed) k)) false) (eo-oc-bad! k) nil)
+              (eo-oc-kids x 2 n P false K ns depth))
           (if (= hn "deref") (if (= n 2) (not (nil? (eo-oc-key-of (form-nth x 1) P))) false) false)
             (let [k (eo-oc-key-of (form-nth x 1) P)] (if (eo-vhas? K k) (eo-oc-bad! k) nil))
           (= hn "do") (eo-oc-body x 1 P stmt K ns depth)
@@ -22102,6 +22905,25 @@
                 (eo-oc-bad! "*")
                 (do (loop [i 1] (if (< i (form-count bv)) (do (eo-oc-check (form-nth bv i) P false K ns depth) (recur (+ i 2))) nil))
                     (eo-oc-body x 2 P (if (= hn "dotimes") true stmt) K ns depth))))
+          ;; (doseq [pattern coll | :let [b v …] | :when t | :while t …] body…) (written 2026-12-18, NOT BUILT, NOT
+          ;; TESTED): each coll, :let init and test is a value — so a candidate's cell read whole there, (doseq [x
+          ;; @(:k F)] …), refuses that key — and every body form a statement (a doseq answers nil), as dotimes' are.
+          ;; Before, doseq fell to the macro rule below and refused every key: modi.vs's end-of-block, `(doseq [k
+          ;; (:results c)] (push-canon F k))`, kept every cell of a state it was handed
+          (if (= hn "doseq") (if (< 1 n) (form-vector? (form-nth x 1)) false) false)
+            (let [bv (form-nth x 1)]
+              (if (eo-oc-doseq-ok? bv P)
+                (do (loop [i 0]
+                      (if (< (+ i 1) (form-count bv))
+                        (let [b (form-nth bv i)
+                              v (form-nth bv (+ i 1))]
+                          (if (if (reader-keyword? b) (= (.-name b) "let") false)
+                            (loop [k 1] (if (< k (form-count v)) (do (eo-oc-check (form-nth v k) P false K ns depth) (recur (+ k 2))) nil))
+                            (eo-oc-check v P false K ns depth))
+                          (recur (+ i 2)))
+                        nil))
+                    (eo-oc-kids x 2 n P true K ns depth))
+                (eo-oc-bad! "*")))
           (or (= hn "recur") (= hn "and") (= hn "or")) (eo-oc-kids x 1 n P false K ns depth)
           ;; a builtin macro head refuses only a form that expands: a two-operand compare, grew's (> (ssize F) @(:depth F)),
           ;; is the legs' own call (vs.macros builtin-macro-form?) and is read by the call clause below
@@ -22179,6 +23001,20 @@
       (let [x (form-nth v 1)] (if (zh-empty-lit? x) true (zh-fresh-call? x (f1-locals0) ns)))
       false)
     false))
+;; the keys of the literal lit whose value is (volatile! {}) or (volatile! #{}): the candidates contains? may read
+(defn eo-oc-keyed-of [lit ns]
+  (loop [i 0 out []]
+    (if (< (+ i 1) (form-count lit))
+      (recur (+ i 2) (let [k (form-nth lit i)
+                           v (form-nth lit (+ i 1))]
+                       (if (if (reader-keyword? k)
+                             (if (eo-oc-cand? v ns)
+                               (let [x0 (form-nth v 1)] (if (or (form-map? x0) (form-set? x0)) (= (form-count x0) 0) false))
+                               false)
+                             false)
+                         (conj out (.-name k))
+                         out)))
+      out)))
 ;; the let x (a let form, its bindings plain or not) with its owned cells: [let vars] or nil when no key is owned
 (defn eo-oc-let [x ns]
   (let [bv (form-nth x 1)
@@ -22194,17 +23030,24 @@
                       (recur (+ i 2) (let [k (form-nth lit i)] (if (if (reader-keyword? k) (eo-oc-cand? (form-nth lit (+ i 1)) ns) false) (conj out (.-name k)) out)))
                       out))
                   [])
+              ;; (c): the candidate key the let's last body form reads whole, exactly @(:k P); nil for any other last form
+              fk (if (if (nil? P) true (< (form-count x) 3))
+                   nil
+                   (let [k (eo-oc-deref-of (form-nth x (- (form-count x) 1)) P)] (if (nil? k) nil (if (eo-vhas? K k) k nil))))
               O (if (= (count K) 0)
                   []
                   (do (reset! eo-oc-bad [])
                       (reset! eo-oc-memo [])
+                      (reset! eo-oc-keyed (eo-oc-keyed-of lit ns))
                       (loop [q (+ p 2)]
                         (if (< q nb)
                           (if (zh-binds? (form-nth bv q) P)
                             (eo-oc-bad! "*")
                             (do (eo-oc-check (form-nth bv (+ q 1)) P false K ns 0) (recur (+ q 2))))
                           nil))
-                      (eo-oc-body x 2 P false K ns 0)
+                      (if (nil? fk)
+                        (eo-oc-body x 2 P false K ns 0)
+                        (eo-oc-kids x 2 (- (form-count x) 1) P true K ns 0))   ;; (c): every form before the final read, a statement
                       (let [bad (deref eo-oc-bad)]
                         (if (eo-vhas? bad "*") [] (loop [i 0 out []] (if (< i (count K)) (recur (+ i 1) (if (eo-vhas? bad (nth K i)) out (conj out (nth K i)))) out))))))]
           (if (= (count O) 0)
@@ -22228,7 +23071,14 @@
                                                                                :else (form-nth bv (+ q 1)))))
                                        a)))
                   body (loop [i 2 a (accumulator-2 (form-nth x 0) bv2)]
-                         (if (< i (form-count x)) (recur (+ i 1) (vs.analyzer/reader-accum-push a (eo-oc-rw (form-nth x i) P O ns))) a))]
+                         (if (< i (form-count x))
+                           (recur (+ i 1) (vs.analyzer/reader-accum-push
+                                           a
+                                           ;; (c): an owned key's final read seals its transient
+                                           (if (if (= i (- (form-count x) 1)) (if (nil? fk) false (eo-vhas? O fk)) false)
+                                             (zh-l (accumulator-2 (zh-sym "persistent!") (form-nth x i)))
+                                             (eo-oc-rw (form-nth x i) P O ns))))
+                           a))]
               (if (eo-trace?) (eo-trace! (str "owned cell " P " " O)) nil)
               [(vs.analyzer/make-list body) (deref eo-oc-vars)])))
         nil))))
@@ -30204,7 +31054,7 @@
 ;;   argument either a term or [":key" ":k"].
 
 (defn ty-str-lt [a b]   ;; bytewise <: canonical text order (§2.1) is bytewise
-  (let [na (count a) nb (count b) n (if (< na nb) na nb)]
+  (let [na (vs.core/byte-count a) nb (vs.core/byte-count b) n (if (< na nb) na nb)]   ;; .charCodeAt reads a byte here (UN §2.6)
     (loop [i 0]
       (if (< i n)
         (let [ca (.charCodeAt a i) cb (.charCodeAt b i)]
@@ -30256,7 +31106,7 @@
 
 ;; ── the reader: text -> raw tree -> term (nil when outside the grammar; never throws)
 (defn ty-tok [s]   ;; tokens: "[", "]", "{", "}", string literals as ["$str" text], atoms as strings
-  (let [n (count s)]
+  (let [n (vs.core/byte-count s)]   ;; byte indexes throughout: .charCodeAt reads a byte in a `vs.` namespace (UN §2.6)
     (loop [i 0 acc []]
       (if (< i n)
         (let [c (.charCodeAt s i)]
@@ -30278,7 +31128,7 @@
                                                :else nil))
                                        nil)
                             (= d 34) [(+ j 1) buf]
-                            :else (recur (+ j 1) (str buf (subs s j (+ j 1))))))
+                            :else (recur (+ j 1) (str buf (vs.core/byte-subs s j (+ j 1))))))
                         nil))]
               (if (nil? r) :bad (recur (nth r 0) (conj acc ["$str" (nth r 1)]))))
             :else
@@ -30290,7 +31140,7 @@
                             j
                             (recur (+ j 1))))
                         j))]
-              (recur j (conj acc (subs s i j))))))
+              (recur j (conj acc (vs.core/byte-subs s i j))))))
         acc))))
 
 (defn ty-parse [toks]   ;; [tree next-index] or nil; tree: string | ["$str" s] | vector | ["$map" pairs]
@@ -30609,15 +31459,15 @@
 ;;    an unmapped var prints as "?" when qmark is true (the predicate-ordering pass), else as-is.
 (declare ty-print ty-print-scheme)
 
-(defn ty-esc [s]   ;; EDN string with only \" and \\ escaped
-  (if (loop [i 0] (if (< i (count s)) (let [c (.charCodeAt s i)] (if (= c 34) false (if (= c 92) false (recur (+ i 1))))) true))
+(defn ty-esc [s]   ;; EDN string with only \" and \\ escaped; byte indexes, as .charCodeAt reads them (UN §2.6)
+  (if (loop [i 0] (if (< i (vs.core/byte-count s)) (let [c (.charCodeAt s i)] (if (= c 34) false (if (= c 92) false (recur (+ i 1))))) true))
     (str "\"" s "\"")   ;; nothing to escape: the string between quotes, not one str a character
     (loop [i 0 out "\""]
-      (if (< i (count s))
+      (if (< i (vs.core/byte-count s))
         (let [c (.charCodeAt s i)]
           (cond (= c 34) (recur (+ i 1) (str out "\\\""))
                 (= c 92) (recur (+ i 1) (str out "\\\\"))
-                :else (recur (+ i 1) (str out (subs s i (+ i 1))))))
+                :else (recur (+ i 1) (str out (vs.core/byte-subs s i (+ i 1))))))
         (str out "\"")))))
 
 (defn ty-ren-of [ren v] (if (nil? ren) nil (get ren v)))   ;; ren: a map var -> name, or nil
@@ -30775,7 +31625,7 @@
             k (loop [k 1] (if (< k n) (if (= (nth px k) (nth py k)) (recur (+ k 1)) k) n))]
         (if (= k n)
           false
-          (let [a (nth px k) b (nth py k) na (count a) nb (count b) m (if (< na nb) na nb)
+          (let [a (nth px k) b (nth py k) na (vs.core/byte-count a) nb (vs.core/byte-count b) m (if (< na nb) na nb)
                 d (if (< (+ k 1) n) 32 93)   ;; what follows the piece in the text: a space, or the closing bracket
                 j (loop [j 0] (if (< j m) (if (= (.charCodeAt a j) (.charCodeAt b j)) (recur (+ j 1)) j) m))]
             (cond (< j m) (< (.charCodeAt a j) (.charCodeAt b j))
@@ -31111,6 +31961,14 @@
   ;; took a coarse fallback: E 2017 44866 33661825 0` (reason 2, origin zipmap_o's ks), path zip_side -> items_vec ->
   ;; pitems -> pcall1 -> apply-value-1 -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 -> clo-new.
   ;; "lookup-value" names the name-to-value row and is cut the same way. "make-variadic-fn" was in the last clean pair.
+  ;; NO ROW'S RESULT IS A VARIABLE OF ITS OWN (2026-12-18, NOT BUILT, NOT TESTED). A result variable that no parameter
+  ;; and no predicate output holds says "any type the caller likes", and §2.7's ground-call rule reads that as it must:
+  ;; no value arrives, :none. Seventeen rows said it of a leaf that does answer (js-nth, try-runtime, wasm-call, meta's
+  ;; values, type, class, ex-info, future, promise, delay, transient, persistent!, conj!, assoc!, dissoc!, aget,
+  ;; reduced), and a ground call of one read :none, with everything after it in the body dead. Sixteen now answer what
+  ;; the grammar can say of a host value it has no type for, [:any [:interop "<the leaf>"]]; reduced answers its
+  ;; argument. A variable of its own in a PARAMETER of the result is left (constantly's rest, validator's argument):
+  ;; no value of the call reads it.
   [;; the tower: vs.core/num-* (num-arith-name, num-cmpbit-name, num-unchecked-name, num-name)
    ["vs.core/num-add" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
     ["vs.core/num-sub" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
@@ -31141,11 +31999,31 @@
     ["vs.core/num-urem-int" "[:fn [[:long :long] :long]]"]
     ["vs.core/num-uinc-int" "[:fn [[:long] :long]]"]
     ["vs.core/num-udec-int" "[:fn [[:long] :long]]"]
+    ["vs.core/num-uneg-int" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ;; the exact rows (unit N: Math/addExact … and the throw mode's + - *, num-ovf-name / num-exact-name): a long past
+    ;; the range throws, so the answers are num-add's; num-incx num-decx num-intx are core.vs definitions and carry
+    ;; their own summaries (a row here would shadow them: ty-gen-call reads the prelude first)
+    ["vs.core/num-addx" "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-subx" "[:all [t0 t1 t2] [[:Arith :sub t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-mulx" "[:all [t0 t1 t2] [[:Arith :mul t0 t1 t2]] [:fn [[t0 t1] t2]]]"]
+    ["vs.core/num-negx" "[:all [t0] [[:Num t0]] [:fn [[t0] t0]]]"]
     ["vs.core/num-abs" "[:all [t0] [] [:fn [[t0] t0]]]"]
     ["vs.core/num-long" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["vs.core/num-int" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["vs.core/num-short" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["vs.core/num-byte" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ;; the unchecked casts and double / float (num-unchecked-name; program_runtime.vs n_ucast, n_dbl), num's cast
+    ;; (fa3cast: the number itself), == over two numbers (fa4equiv) and rand's draw (fa5rand)
+    ["vs.core/num-ulong" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-uint" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-ushort" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-ubyte" "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ["vs.core/num-uchar" "[:all [t0] [] [:fn [[t0] :char]]]"]
+    ["vs.core/num-double" "[:all [t0] [] [:fn [[t0] :double]]]"]
+    ["vs.core/num-float" "[:all [t0] [] [:fn [[t0] :double]]]"]
+    ["vs.core/num-cast" "[:all [t0] [] [:fn [[t0] t0]]]"]
+    ["vs.core/num-equiv" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    ["vs.core/num-rand" "[:fn [[] :double]]"]
     ["vs.core/num-bigint" "[:all [t0] [] [:fn [[t0] :bigint]]]"]
     ["vs.core/num-bigdec" "[:all [t0] [] [:fn [[t0] :bigdec]]]"]
     ["vs.core/num-numerator" "[:fn [[:ratio] :long]]"]
@@ -31198,14 +32076,14 @@
     [(subs "lookup-value " 0 12) "[:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] t2] [[t0 t1 t2] t2]]]"]
     ["throw-error" "[:all [t0] [] [:fn [[t0] :none]]]"]
     ["prog-h-throwable" "[:all [t0] [] [:fn [[t0] :none]]]"]
-    ["js-nth" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
+    ["js-nth" "[:all [t0] [] [:fn [[t0 :long] [:any [:interop \"js-nth\"]]]]]"]
     ["js-length" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["scope-form-count" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["seq-to-map-for-destructuring" "[:all [t0 t1] [[:Seqable t0 [:tuple :keyword t1]]] [:fn [[t0] [:map :keyword t1]]]]"]
     [(subs "make-fn-value " 0 13) "[:all [t0] [] [:fn [[t0] t0]]]"]   ;; never the bare text: backend.vs d-emit-spread's docstring
     ["make-variadic-fn" "[:all [t0] [] [:fn [[t0] t0]]]"]
-    ["try-runtime" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["try-runtime" "[:all [t0] [] [:fn [[t0] [:any [:interop \"try-runtime\"]]]]]"]
     ["seq-rest" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:seq t1]]]]"]
     ["binary-ubyte" "[:all [t0] [] [:fn [[t0 :long] :long]]]"]
     ["binary?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
@@ -31217,7 +32095,7 @@
     ["less-or-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
     ["greater-than" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
     ["greater-or-equal" "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
-    ["wasm-call" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["wasm-call" "[:all [t0] [] [:fn [[t0 & t0] [:any [:interop \"wasm-call\"]]]]]"]
     ["wasm-memory-of" "[:all [t0] [] [:fn [[t0] :long]]]"]
     ["wasm-memory-read-s32" "[:fn [[:long] :long]]"]
     ;; core leaves: collections and sequences
@@ -31379,15 +32257,15 @@
     ["symbol" "[:fn [[:string] :symbol] [[:string :string] :symbol]]"]
     ["name" "[:all [t0] [] [:fn [[t0] :string]]]"]
     ["namespace" "[:all [t0] [] [:fn [[t0] [:or :nil :string]]]]"]
-    ["meta" "[:all [t0 t1] [] [:fn [[t0] [:or :nil [:map :keyword t1]]]]]"]
+    ["meta" "[:all [t0] [] [:fn [[t0] [:or :nil [:map :keyword [:any [:interop \"meta\"]]]]]]]"]
     ["with-meta" "[:all [t0 t1] [] [:fn [[t0 [:map :keyword t1]] t0]]]"]
     ["vary-meta" "[:all [t0 t1] [] [:fn [[t0 [:fn [[t1] t1]] & t1] t0]]]"]
-    ["type" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
-    ["class" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["type" "[:all [t0] [] [:fn [[t0] [:any [:interop \"type\"]]]]]"]
+    ["class" "[:all [t0] [] [:fn [[t0] [:any [:interop \"class\"]]]]]"]
     ["resolve" "[:all [t0] [] [:fn [[t0] :var]]]"]
     ["ns-name" "[:all [t0] [] [:fn [[t0] :symbol]]]"]
     ["require" "[:all [t0] [] [:fn [[& t0] :nil]]]"]
-    ["ex-info" "[:all [t0 t1] [] [:fn [[:string [:map :keyword t0]] t1]]]"]
+    ["ex-info" "[:all [t0] [] [:fn [[:string [:map :keyword t0]] [:any [:interop \"ex-info\"]]]]]"]
     ["throw" "[:all [t0] [] [:fn [[t0] :none]]]"]
     ["pr-str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
     ["print-str" "[:all [t0] [] [:fn [[& t0] :string]]]"]
@@ -31407,18 +32285,18 @@
     ["vreset!" "[:all [t0] [] [:fn [[[:volatile t0] t0] t0]]]"]
     ["ref" "[:all [t0] [] [:fn [[t0] [:atom t0]]]]"]
     ["agent" "[:all [t0] [] [:fn [[t0] [:atom t0]]]]"]
-    ["future" "[:all [t0 t1] [] [:fn [[[:fn [[] t0]]] t1]]]"]
-    ["promise" "[:all [t0] [] [:fn [[] t0]]]"]
-    ["delay" "[:all [t0 t1] [] [:fn [[[:fn [[] t0]]] t1]]]"]
+    ["future" "[:all [t0] [] [:fn [[[:fn [[] t0]]] [:any [:interop \"future\"]]]]]"]
+    ["promise" "[:fn [[] [:any [:interop \"promise\"]]]]"]
+    ["delay" "[:all [t0] [] [:fn [[[:fn [[] t0]]] [:any [:interop \"delay\"]]]]]"]
     ;; core leaves: transients and arrays ride Any (no transient or array type in the grammar's
     ;; table rows beyond [:array T], whose values the corpus builds only through aget/aset)
-    ["transient" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
-    ["persistent!" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
-    ["conj!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
-    ["assoc!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
-    ["dissoc!" "[:all [t0 t1] [] [:fn [[t0 & t0] t1]]]"]
+    ["transient" "[:all [t0] [] [:fn [[t0] [:any [:interop \"transient\"]]]]]"]
+    ["persistent!" "[:all [t0] [] [:fn [[t0] [:any [:interop \"persistent!\"]]]]]"]
+    ["conj!" "[:all [t0] [] [:fn [[t0 & t0] [:any [:interop \"conj!\"]]]]]"]
+    ["assoc!" "[:all [t0] [] [:fn [[t0 & t0] [:any [:interop \"assoc!\"]]]]]"]
+    ["dissoc!" "[:all [t0] [] [:fn [[t0 & t0] [:any [:interop \"dissoc!\"]]]]]"]
     ["alength" "[:all [t0] [] [:fn [[t0] :long]]]"]
-    ["aget" "[:all [t0 t1] [] [:fn [[t0 :long] t1]]]"]
+    ["aget" "[:all [t0] [] [:fn [[t0 :long] [:any [:interop \"aget\"]]]]]"]
     ["aset" "[:all [t0 t1] [] [:fn [[t0 :long t1] t1]]]"]
     ["byte-array" "[:all [t0] [] [:fn [[t0] [:array :long]]]]"]
     ["object-array" "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array t1]]]]"]
@@ -31431,11 +32309,70 @@
     ["lastIndexOf" "[:fn [[:string :string] :long]]"]
     ["toString" "[:all [t0] [] [:fn [[t0] :string]]]"]
     ["getName" "[:all [t0] [] [:fn [[t0] :string]]]"]
-    ["reduced" "[:all [t0 t1] [] [:fn [[t0] t1]]]"]
+    ["reduced" "[:all [t0] [] [:fn [[t0] t0]]]"]   ;; the wrapper is transparent here, as unreduced's and ensure-reduced's rows read it
     ["reduced?" "[:all [t0] [] [:fn [[t0] :boolean]]]"]
     ["unreduced" "[:all [t0] [] [:fn [[t0] t0]]]"]
     ["ensure-reduced" "[:all [t0] [] [:fn [[t0] t0]]]"]
-    ["validator" "[:all [t0 t1] [] [:fn [[t0] [:or :nil [:fn [[t1] :boolean]]]]]]"]])
+    ["validator" "[:all [t0 t1] [] [:fn [[t0] [:or :nil [:fn [[t1] :boolean]]]]]]"]
+    ;; ── KERNEL AND HOST LEAVES THE CORPUS CALLS, by how often a type line of 97c8a4f76d7 named one in a :no-summary
+    ;; reason (written 2026-12-18, NOT BUILT, NOT TESTED). A row is here only where the port's own code says the type of
+    ;; every answer; the leaves whose answer the grammar cannot name (a reader form, a builder, a frame, a map of its
+    ;; items' types) have none, and U1's ledger lists them. A parameter is a variable: the kernel's rows take any value
+    ;; and decide by its class. EVERY KEY IS CUT from a constant that names no row (the trailing space, as the three
+    ;; keys above): which of these texts key a closure row of the core is read from a link, and none was run.
+    ;; the emitter's gap: no definition by design (.unresolved-callees, class GAP), the call traps and names the shape
+    [(subs "vs.jit-wasm/emit-gap " 0 20) "[:all [t0] [] [:fn [[& t0] :none]]]"]
+    [(subs "vs.core/rt-rethrow " 0 18) "[:all [t0] [] [:fn [[t0] :none]]]"]   ;; (wasm/throw f1gap e): it never answers
+    ;; the slab frame's number reads, one key a calling namespace (the emitter lowers them in place: a slot's raw number,
+    ;; the header's count)
+    [(subs "vs.jit-wasm/frame-slot-int " 0 26) "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    [(subs "vs.jit.wasm-builder/frame-slot-int " 0 34) "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    [(subs "vs.analyzer-scope/frame-slot-int " 0 32) "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    [(subs "vs.core/frame-slot-int " 0 22) "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    [(subs "vs.jit.wasm-numtype/frame-slot-int " 0 34) "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    [(subs "vs.jit-wasm/frame-count " 0 23) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    [(subs "vs.analyzer-scope/frame-count " 0 29) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    ;; program_runtime.vs rows that answer a number (cbox_i32 of a length, an offset, a word), nil (the rows' 0), a double
+    ;; (mk_dbl), a BOOL (box_bool) or a fresh string (scat, pstr1, ssub, str_csub); a search answers its index or nil
+    [(subs "vs.core/rt-addr " 0 15) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    [(subs "vs.core/rt-nil " 0 14) "[:fn [[] :nil]]"]
+    [(subs "vs.core/rt-dbl " 0 14) "[:all [t0] [] [:fn [[t0] :double]]]"]
+    [(subs "vs.core/rt-strlen " 0 17) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    [(subs "vs.core/rt-text-count " 0 21) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    [(subs "vs.core/rt-litbits-hi " 0 21) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    [(subs "vs.core/rt-litbits-lo " 0 21) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    [(subs "vs.core/rt-kstat-at " 0 19) "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    [(subs "vs.core/rt-struct-shape " 0 23) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    [(subs "vs.core/rt-seqn " 0 15) "[:all [t0 t1] [] [:fn [[t0 t1] :long]]]"]
+    [(subs "vs.core/rt-blob-off " 0 19) "[:all [t0] [] [:fn [[t0] :long]]]"]
+    [(subs "vs.core/rt-extcid-core " 0 22) "[:fn [[] :long]]"]
+    [(subs "vs.core/rt-truthy? " 0 18) "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    [(subs "vs.core/rt-nil? " 0 15) "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    [(subs "vs.core/rt-sorted? " 0 18) "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    [(subs "vs.core/rt-rec-struct? " 0 22) "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    [(subs "vs.core/rt-thread-bound? " 0 24) "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    [(subs "vs.core/rt-ident? " 0 17) "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    [(subs "vs.core/rt-map-has? " 0 19) "[:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]"]
+    [(subs "vs.core/rt-jstype " 0 17) "[:all [t0] [] [:fn [[t0] :string]]]"]
+    [(subs "vs.core/rt-scat " 0 15) "[:all [t0 t1] [] [:fn [[t0 t1] :string]]]"]
+    [(subs "vs.core/rt-scat-int " 0 19) "[:all [t0 t1] [] [:fn [[t0 t1] :string]]]"]
+    [(subs "vs.core/rt-scatn " 0 16) "[:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] :string]]]"]
+    [(subs "vs.core/rt-str1 " 0 15) "[:all [t0] [] [:fn [[t0] :string]]]"]
+    [(subs "vs.core/rt-str-all " 0 18) "[:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :string]]]"]
+    [(subs "vs.core/rt-ssub " 0 15) "[:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :string]]]"]
+    [(subs "vs.core/rt-ssub-r " 0 17) "[:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :string]]]"]
+    [(subs "vs.core/rt-text-subs2 " 0 21) "[:all [t0 t1] [] [:fn [[t0 t1] :string]]]"]
+    [(subs "vs.core/rt-text-subs3 " 0 21) "[:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :string]]]"]
+    [(subs "vs.core/rt-str-find " 0 19) "[:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :long :nil]]]]"]
+    [(subs "vs.core/rt-str-find-last " 0 24) "[:all [t0 t1] [] [:fn [[t0 t1] [:or :long :nil]]]]"]
+    ;; routed core names and the host's clock, called by these names and defined under none: byte-subs is rt-ssub's string
+    ;; at either arity (core.vs prog--vs-core--byte-subs--2 / --3), second is the kernel's secondof (nil under two items)
+    [(subs "vs.core/byte-subs " 0 17) "[:all [t0 t1 t2] [] [:fn [[t0 t1] :string] [[t0 t1 t2] :string]]]"]
+    [(subs "second " 0 6) "[:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:or :nil t1]]]]"]
+    [(subs "boolean " 0 7) "[:all [t0] [] [:fn [[t0] :boolean]]]"]
+    [(subs "float " 0 5) "[:all [t0] [] [:fn [[t0] :double]]]"]
+    [(subs "System/currentTimeMillis " 0 24) "[:fn [[] :long]]"]
+    [(subs "System/nanoTime " 0 15) "[:fn [[] :long]]"]])
 
 (def ty-prelude-parsed (atom nil))
 
@@ -31659,6 +32596,7 @@
    [":Seqable" "[:map t0 t1]" "[:tuple t0 t1]"]
    [":Seqable" "[:sorted-map t0 t1]" "[:tuple t0 t1]"]
    [":Seqable" "[:named t0]" "[:tuple :keyword t0]"]
+   [":Seqable" "[:tuple t0]" "t0"]   ;; a tuple's element is the join of its members, as :Counted's and :Conj's row reads it (ty-match)
    [":Seqable" ":string" ":char"]
    [":Seqable" ":nil" ":none"]
    ;; :Reducible — the fold's element, as :Seqable's rows
@@ -31673,6 +32611,7 @@
    [":Reducible" "[:map t0 t1]" "[:tuple t0 t1]"]
    [":Reducible" "[:sorted-map t0 t1]" "[:tuple t0 t1]"]
    [":Reducible" "[:named t0]" "[:tuple :keyword t0]"]
+   [":Reducible" "[:tuple t0]" "t0"]
    [":Reducible" ":string" ":char"]
    [":Reducible" ":nil" ":none"]
    ;; :Associative — [pred coll key val]
@@ -31784,6 +32723,26 @@
             (recur (inc p) (let [t (nth ts p)] (if (if (nil? t) false (ty-long? (ty-id t))) (+ m b) m)) (* b 2))
             m))))))
 ;; installed by vs.jit-wasm (w5-ty-slot-hook), for the same reason as ty-unboxed?
+;; ── U2, THE TABLE READ's two ids as constants (second wave, written 2026-12-18, NOT BUILT, NOT TESTED). The emitter reads
+;; the rung's classes at every typing step (vs.jit-wasm/w6-mt-long, w6-mt-dbl: some 180 sites, each on the compile's hot
+;; path); the first wave had them call (ty-id-t ":long") / (ty-id-t ":double"), one string compare per read for a Long
+;; and two for a Double where a literal stood. These answer the same ids with no compare: what (ty-id ":long") and
+;; (ty-id ":double") answer, the codes ty-long? / ty-double? test (test/xfail/type-system/u2/u2_table_census_test.vs
+;; holds the three equal). The codes stay spelled in this file alone
+(defn ty-long-id [] 0xF2)
+(defn ty-double-id [] 0xF3)
+;; ── U2, THE DOUBLE PARAMETER's read (second wave, written 2026-12-18, NOT BUILT, NOT TESTED): ty-long-slot-mask's twin for the
+;; parameter slots unit 1 types :double (ty-double? of the slot's ty-id). vs.jit-wasm/w5-ty-dbl-mask calls it by name; a bit
+;; makes the frame test that argument as a Double at entry, so a fact that is wrong costs speed, never an answer
+(defn ty-double-slot-mask [name arity]
+  (let [ts (ty-slot-types name arity)]
+    (if (nil? ts)
+      0
+      (let [k (if (< arity 0) 0 (if (< arity (count ts)) arity (count ts)))]
+        (loop [p 0 m 0 b 1]
+          (if (if (< p k) (< p 8) false)
+            (recur (inc p) (let [t (nth ts p)] (if (if (nil? t) false (ty-double? (ty-id t))) (+ m b) m)) (* b 2))
+            m))))))
 ;; ── Step 4: the inference (U1 §2.3, §2.7) ──
 ;; HM over the analyzed node, with qualified types (the predicates of §2.1 solved from ty-instances),
 ;; occurrence typing for nil tests, keyword-map rows through :Get/:Assoc/:Dissoc, small unions and
@@ -33011,6 +33970,48 @@
                       (if (some? (get w o)) true (recur (+ i 1)))
                       true)))))
             false))))))
+;; ── THE PARAMETER BAR (§2.7's cycle rule; written 2026-12-18, NOT BUILT, NOT TESTED). The rule iterates a component
+;; "that reads no variable made outside itself" from :none. A parameter of the definition being solved is made outside
+;; every component: its values are the callers'. Nothing said so, and a parameter a self call had unified with a
+;; member's output (`(f (dec n))` leaves [:Arith :dec n n]; `(f (conj acc x))` leaves [:Conj acc x acc]) counted as made
+;; by that member: the component closed over it, started it at :none, and :none in gave :none out. READ 2026-12-18 in
+;; the type lines of 97c8a4f76d7 (no build): 86 corpus lines hold a :none parameter (vs.analyzer/ty-zonk, ty-unify!,
+;; ty-subst, ty-vset-into `[:fn [[:none :none] :none]]`, vs.macros/and-chain …), and their callers read a :none result.
+;; ty-bar holds the types being found: a definition's own, or a group's, one a member. The variables standing in them
+;; where a caller's value arrives (a parameter, a rest element; inside a fn-typed parameter the result; inside a returned
+;; fn the parameters: ty-bar-into turns at each fn) have no maker in ty-cyc-closed-set, so a predicate that reads one is
+;; open, waits, and goes into the scheme, where each caller's arguments fire it. Since THE PARAMETER FEED (above
+;; ty-gen-lambda) a fixed arity's own calls no longer unify with its parameters; the bar is what holds for the cases
+;; the feed leaves: a variadic arity, a call through the fn's value, a group's peers. The first engine (VS_TYPES_EXACT=1)
+;; is the instrument and is left as it was. Set where a solve's type is known (ty-solve-entry, ty-solve-live,
+;; ty-fn-cs-all, ty-expr-cs, ty-close-now!); each of them sets it, so none reads another's.
+(def ty-bar (atom nil))   ;; [type …] or nil
+(defn ty-bar-into [t neg m]   ;; the variables of a zonked type t at a caller's positions, into m (var -> true); neg: t stands at one
+  (cond
+    (string? t) (if neg (if (ty-var? t) (if (nil? (get m t)) (assoc m t true) m) m) m)
+    (vector? t)
+    (let [h (nth t 0)]
+      (cond
+        (= h ":fn")
+        (loop [i 1 a m]
+          (if (< i (count t))
+            (let [ar (nth t i)
+                  ps (nth ar 0)
+                  a2 (loop [j 0 b a] (if (< j (count ps)) (recur (+ j 1) (ty-bar-into (nth ps j) (not neg) b)) b))
+                  a3 (if (nil? (nth ar 1)) a2 (ty-bar-into (nth ar 1) (not neg) a2))]
+              (recur (+ i 1) (ty-bar-into (nth ar 2) neg a3)))
+            a))
+        (= h ":named")
+        (let [ps (nth t 1)] (loop [i 0 a m] (if (< i (count ps)) (recur (+ i 1) (ty-bar-into (nth (nth ps i) 1) neg a)) a)))
+        (or (= h ":any") (= h ":struct") (= h ":key")) m
+        :else (loop [i 1 a m] (if (< i (count t)) (recur (+ i 1) (ty-bar-into (nth t i) neg a)) a))))
+    :else m))
+(defn ty-bar-vars []   ;; var -> true: the barred variables as the substitution stands; {} with no bar, and under the first engine
+  (let [b (deref ty-bar)]
+    (if (if (nil? b) true (ty-exact?))
+      {}
+      (let [sub (deref ty-sub)]
+        (loop [i 0 m {}] (if (< i (count b)) (recur (+ i 1) (ty-bar-into (ty-zonk-in sub (nth b i)) false m)) m))))))
 (defn ty-cyc-unmake [st ov wat mk]   ;; st [open queue left]: an open predicate's outputs lose a maker; one left with none opens its readers
   (loop [j 0 dead (nth st 0) q (nth st 1) left (nth st 2)]
     (if (< j (count ov))
@@ -33035,6 +34036,7 @@
   ;; pending positions (pd) are read. ins: position -> its input variables, for those. (The first form built a row for
   ;; every position, fired or not: 114 of 2,639 inference samples, pair 75641fffa16ce557.)
   (let [sub (deref ty-sub) n (count ps)
+        bar (ty-bar-vars)   ;; THE PARAMETER BAR: these have no maker here, so what reads one is open
         fired (let [st (deref ty-ss)] (if (nil? st) {} (nth st 4)))
         pd (loop [i 0 a []] (if (< i n) (recur (+ i 1) (if (nil? (get fired i)) (conj a i) a)) a))
         m (count pd)
@@ -33047,7 +34049,7 @@
                     iv (ty-pred-ins-vec z)
                     ov (if (if (nil? ix) true call) [] (ty-term-vvec (nth z ix)))]   ;; a call makes nothing: it never fires
                 (recur (+ k 1) (assoc ins i iv) (if (= 0 (count ov)) outs (assoc outs i ov))
-                       (loop [j 0 m2 mk] (if (< j (count ov)) (recur (+ j 1) (let [c (get m2 (nth ov j))] (assoc m2 (nth ov j) (if (nil? c) [i] (conj c i))))) m2))
+                       (loop [j 0 m2 mk] (if (< j (count ov)) (recur (+ j 1) (if (some? (get bar (nth ov j))) m2 (let [c (get m2 (nth ov j))] (assoc m2 (nth ov j) (if (nil? c) [i] (conj c i)))))) m2))
                        (loop [j 0 m2 wat] (if (< j (count iv)) (recur (+ j 1) (let [c (get m2 (nth iv j))] (assoc m2 (nth iv j) (if (nil? c) [i] (conj c i))))) m2))
                        (if call (assoc cl i true) cl)))
               [ins outs mk wat cl]))
@@ -33664,7 +34666,7 @@
         va (if (.-variadic a) true false)
         nfix (if va (- (count ps) 1) (count ps))
         rest-e (if va (ty-fresh) nil)
-        cx2 (loop [i 0 c (assoc cx :loop nil)]
+        cx2 (loop [i 0 c (assoc cx :loop nil :rkey nil)]   ;; :rkey nil: a recur in here is this fn's, not the defn's (THE PARAMETER FEED)
               (if (< i (count ps))
                 (let [b (nth ps i)]
                   (recur (+ i 1) (ty-slot! c (.-slot b) (if (if va (= i nfix) false) [":or" ":nil" [":seq" rest-e]] (ty-fresh)))))
@@ -33679,6 +34681,38 @@
       exact
       (loop [i 0] (if (< i (count ars)) (if (if (some? (nth (nth ars i) 1)) (<= (count (nth (nth ars i) 0)) n) false) i (recur (+ i 1))) -1)))))
 
+;; ── THE PARAMETER FEED (§2.7; written 2026-12-18, NOT BUILT, NOT TESTED). A defn's own recursion gives its parameter a
+;; second source of values: the caller's argument, and what a self call or a fn-level recur passes. The walk read the
+;; second as the first: a self call unified its arguments with the parameters (`(go (conj acc x) …)` left
+;; [:Conj acc x acc], the parameter made by the body), and a recur outside a loop was not read at all. So a summary said
+;; "the result is the caller's acc" where the body returns the conj'd one, and the cycle rule, iterating the parameter
+;; from :none, said :none (THE PARAMETER BAR below). A parameter is what a loop's binding is: the caller's argument is its
+;; init, each self call's and each fn-level recur's argument a feed. Under the default rules a fixed arity's parameter
+;; has two variables: the signature's (mono's, what a caller's argument meets) and the body's (the slot's), and at the
+;; end of the arity's group the body's is the join of the signature's and every feed (ty-pf-close!), by the loop's own
+;; ty-join-out. No feed: the body's variable is the signature's, and the summary is the one it was. The join waits on
+;; the signature's variable, so it goes into the scheme and each caller's argument closes it there, where the cycle
+;; rule's start from :none is right: no value has arrived before the caller's.
+;; NOT COVERED: a variadic arity (its rest is a seq the call builds), a call through the fn's own value (:self-ty), and
+;; a peer definition of a group (ty-resolve-calls! unifies a peer's parameters with the arguments). Those keep one
+;; variable, which THE PARAMETER BAR keeps from being iterated. The first engine (VS_TYPES_EXACT=1) has no feed.
+;; cx :pf is an atom, {an arity's result variable -> [the body's variables or nil, the feeds]}, one per group walk,
+;; or nil; cx :rkey is the result variable of the arity whose body is being walked, nil inside a nested fn.
+(defn ty-pf-new [] (if (ty-exact?) nil (atom {})))
+(defn ty-pf-feed! [cx mono ats]   ;; a self call of the fixed arity mono with the argument types ats -> true when taken as a feed
+  (let [pf (:pf cx)]
+    (if (if (nil? pf) true (if (some? (nth mono 1)) true (not (= (count ats) (count (nth mono 0))))))
+      false
+      (let [k (nth mono 2) m (deref pf) e (get m k)]
+        (reset! pf (assoc m k [(if (nil? e) nil (nth e 0)) (conj (if (nil? e) [] (nth e 1)) ats)]))
+        true))))
+(defn ty-pf-recur! [cx ts]   ;; a recur outside every loop: a feed of the arity being walked, when it is a fixed one of ts' count
+  (let [pf (:pf cx) k (:rkey cx)]
+    (when (if (nil? pf) false (some? k))
+      (let [m (deref pf) e (get m k)]
+        (when (if (nil? e) false (if (nil? (nth e 0)) false (= (count ts) (count (nth e 0)))))
+          (reset! pf (assoc m k [(nth e 0) (conj (nth e 1) ts)])))))
+    nil))
 (defn ty-gen-lambda [cx n]   ;; a nested fn literal: monomorphic, its self name its own type
   (let [self (ty-fresh)
         cx2 (if (nil? (.-selfSlot n)) cx (assoc-in cx [:g (.-selfSlot n)] self))
@@ -33742,7 +34776,7 @@
             body)
           (= op "recur")
           (let [ts (ty-gen-kids cx (ty-kids (.-args n)))]
-            (when (some? (:loop cx)) (swap! (:loop cx) conj ts))
+            (if (some? (:loop cx)) (swap! (:loop cx) conj ts) (ty-pf-recur! cx ts))   ;; outside every loop: THE PARAMETER FEED
             ":none")
           (= op "throw") (do (ty-gen cx (.-expr n)) ":none")
           (= op "fn") (ty-gen-lambda cx n)
@@ -33922,7 +34956,8 @@
           (let [inst (ty-inst sch) r (ty-apply-fn! (nth inst 0) ats "self")]
             (when (every? ty-ground? ats) (ty-ground-call! inst))
             r)
-          (ty-apply-fn! [":fn" (get (deref (:monos cx)) k)] ats "self"))))))
+          (let [mono (get (deref (:monos cx)) k)]
+            (if (ty-pf-feed! cx mono ats) (nth mono 2) (ty-apply-fn! [":fn" mono] ats "self"))))))))   ;; THE PARAMETER FEED: the arguments join in, the result is the arity's
 
 (defn ty-apply-fn! [f0 ats nm]   ;; §2.7 calls, rules 1, 3 and 4
   (let [f (ty-walk f0)]
@@ -34030,13 +35065,38 @@
         va (if (.-variadic a) true false)
         nfix (if va (- (count ps) 1) (count ps))
         slots (atom {})
-        cx2 (loop [i 0 c (assoc cx :loop nil :slots slots)]
+        pf (if va nil (:pf cx))
+        bvs (if (nil? pf) (nth mono 0) (ty-vmap (fn [s] (ty-fresh)) (nth mono 0)))   ;; THE PARAMETER FEED: the body's variable of each parameter
+        _ (when (some? pf)
+            (let [m (deref pf) e (get m (nth mono 2))]
+              (reset! pf (assoc m (nth mono 2) [bvs (if (nil? e) [] (nth e 1))]))))
+        cx2 (loop [i 0 c (assoc cx :loop nil :slots slots :rkey (if (nil? pf) nil (nth mono 2)))]
               (if (< i (count ps))
                 (let [b (nth ps i)]
-                  (recur (+ i 1) (ty-slot! c (.-slot b) (if (< i nfix) (nth (nth mono 0) i) [":or" ":nil" [":seq" (nth mono 1)]]))))
+                  (recur (+ i 1) (ty-slot! c (.-slot b) (if (< i nfix) (nth bvs i) [":or" ":nil" [":seq" (nth mono 1)]]))))
                 c))]
     (ty-unify! (nth mono 2) (ty-gen cx2 (ty-node (.-body a))))
     (deref slots)))
+(defn ty-pf-close! [cx monos]   ;; THE PARAMETER FEED, at the end of a group's walks: each body variable is its signature's joined with its feeds
+  (let [pf (:pf cx)]
+    (when (some? pf)
+      (loop [g 0]
+        (when (< g (count monos))
+          (let [mono (nth monos g) e (get (deref pf) (nth mono 2)) bvs (if (nil? e) nil (nth e 0))]
+            (when (some? bvs)
+              (let [fs (nth e 1) ss (nth mono 0)]
+                (loop [i 0]
+                  (when (< i (count bvs))
+                    (ty-unify! (nth bvs i)
+                               (loop [j 0 acc (nth ss i)]
+                                 (if (< j (count fs))
+                                   (let [f (nth (nth fs j) i)]
+                                     ;; a parameter passed on as it came feeds nothing new
+                                     (recur (+ j 1) (if (= (ty-zonk f) (nth bvs i)) acc (ty-join-out acc f))))
+                                   acc)))
+                    (recur (+ i 1)))))))
+          (recur (+ g 1)))))
+    nil))
 
 ;; One arity under the default rules: one walk, one solve. The first engine generalized the arity here and again in
 ;; ty-solve-entry, the second time from a reloaded state (MEASURED 2026-12-15, dev-image session, jit_wasm.vs
@@ -34053,10 +35113,11 @@
         fty [":fn" mono]
         cx {:g {} :proto proto :self-name name :self-slot (.-selfSlot n) :arities ars
             :arity-shapes [[(ty-take ps nfix) (if va "r" nil) nil]]
-            :schemes (atom {}) :monos (atom (assoc {} 0 mono)) :doors {} :self-ty fty}
+            :schemes (atom {}) :monos (atom (assoc {} 0 mono)) :doors {} :self-ty fty :pf (ty-pf-new)}
         ak (if va -1 nfix)]
     (ty-set-preds! [])
     (let [sl (ty-gen-arity-mono cx a mono)]
+      (ty-pf-close! cx [mono])
       (ty-solve-plain!)
       (let [st (deref ty-ss)]
         (reset! ty-live [fty (assoc {} ak sl)])
@@ -34112,11 +35173,13 @@
     (doseq [grp groups]
       (ty-set-preds! [])
       (let [cx {:g {} :proto proto :self-name name :self-slot self-slot :arities ars :arity-shapes shapes
-                :schemes schemes :monos monos :doors {}
+                :schemes schemes :monos monos :doors {} :pf (ty-pf-new)
                 :self-ty (into [":fn"] (ty-vmap (fn [i] (get (deref monos) i)) (loop [i 0 v []] (if (< i (count ars)) (recur (+ i 1) (conj v i)) v))))}]
         (doseq [k grp]
           (let [sl (ty-gen-arity-mono cx (nth ars k) (get (deref monos) k))]
             (swap! slots-by assoc k sl)))
+        (ty-pf-close! cx (ty-vmap (fn [k] (get (deref monos) k)) grp))
+        (reset! ty-bar (loop [i 0 b []] (if (< i (count grp)) (recur (+ i 1) (conj b [":fn" (get (deref monos) (nth grp i))])) b)))   ;; THE PARAMETER BAR: this group's arities
         (ty-settle!)
         (let [s0 (deref ty-sub) p0 (ty-pend) st (ty-settled?)]
           (doseq [k grp]
@@ -34140,6 +35203,7 @@
 (defn ty-expr-cs [n proto]   ;; a non-fn def's init -> its constraint set
   (ty-set-preds! [])
   (let [t (ty-gen {:g {} :proto proto :doors {}} n)]
+    (reset! ty-bar [t])   ;; THE PARAMETER BAR: a def whose value is a fn has parameters too
     (ty-solve!)
     {:ty (ty-zonk t) :preds (ty-vmap ty-zonk (ty-pend)) :slots {}}))
 
@@ -34220,6 +35284,7 @@
   (let [c0 (deref ty-ctr)
         inst (ty-cs-take cs)]
     (ty-set-preds! (nth inst 1))
+    (reset! ty-bar [(nth inst 0)])   ;; THE PARAMETER BAR
     (ty-resolve-calls! {})
     (let [out (ty-scheme-out (ty-generalize (nth inst 0) true))
           deps (deref ty-deps)]
@@ -34229,6 +35294,7 @@
 (defn ty-solve-live [live]   ;; ty-solve-entry for the walk ty-fn-cs-one left in the solver (live: [fn-type slots]) -> the same answer
   (reset! ty-deps {})
   (let [c0 (deref ty-ctr)]
+    (reset! ty-bar [(nth live 0)])   ;; THE PARAMETER BAR
     (ty-resolve-calls! {})
     (let [out (ty-scheme-out (ty-generalize (nth live 0) true))
           deps (deref ty-deps)]
@@ -34440,6 +35506,7 @@
             (let [insts (reduce (fn [a nm] (assoc a nm (ty-cs-take (:cs (get (deref ty-env) nm))))) {} grp)
                   mono (reduce (fn [a nm] (assoc a nm (nth (get insts nm) 0))) {} grp)]
               (doseq [nm grp] (reset! ty-preds (into (deref ty-preds) (nth (get insts nm) 1))))
+              (reset! ty-bar (loop [i 0 b []] (if (< i (count grp)) (recur (+ i 1) (conj b (get mono (nth grp i)))) b)))   ;; THE PARAMETER BAR: every member's type
               (ty-resolve-calls! mono)
               (ty-settle!)
               (when (if (ty-live?) (< 1 (count grp)) false) (ty-gz-twins-group! mono grp))
@@ -34474,10 +35541,10 @@
   (try (ty-close-now!) (catch Throwable e 0)))
 
 (defn ty-dump-rows []   ;; after ty-close!: "<name> <text>" for every definition inferred in this session, sorted by name
-  ;; then each record certificate's rows, unsorted (U7 §3 step 6, cost-dump-onto)
+  ;; then each record certificate's rows, unsorted (U7 §3 step 6, cost-dump-onto), the caps lines and U3's effect / own lines
   (let [env (deref ty-env)]
-    (caps-dump-onto (cost-dump-onto (ty-sort-texts (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (= (:src e) :session) false) (conj a (str nm " " (:text e))) a)))
-                           [] (deref ty-order)))))))
+    (eo-dump-onto (caps-dump-onto (cost-dump-onto (ty-sort-texts (reduce (fn [a nm] (let [e (get env nm)] (if (if (some? e) (= (:src e) :session) false) (conj a (str nm " " (:text e))) a)))
+                           [] (deref ty-order))))))))
 
 (defn ty-form-name [f ns-name i]   ;; a form's definition name for a refusal entry
   (let [x (if (form-list? f) (if (< 1 (form-count f)) (form-nth f 1) nil) nil)]
@@ -34511,6 +35578,77 @@
 (defn ty-of-src [src name]   ;; the text for one name of (ty-infer-src src), or nil
   (reduce (fn [a p] (if (nil? a) (if (= (nth p 0) name) (nth p 1) nil) a)) nil (ty-infer-src src)))
 
+;; ── THE TYPE OF ONE FORM (§6, unit 1 → unit 5; written 2026-12-18, NOT BUILT, NOT TESTED). Unit 5's walk reads a
+;; site's source as a reader form, before the root that holds it is analyzed, so no frame of that root exists yet
+;; (ty-slot-types answers the last root inferred, another form's) and the tree keeps no map from a form to its node.
+;; What unit 1 has at that point is the env: every summary inferred or installed so far, and the prelude. ty-form-text
+;; infers the one form against it, as a def of it here would be inferred, and writes nothing.
+;;   (ty-form-text form params nsc) -> a type's text, or nil
+;;   form:   a reader form, an expression (a source, a let's init, a call). A form that holds a defining head as a
+;;           symbol (ty-form-defines?: def, defn, defn-, defonce, defmacro, defmulti, defmethod, deftype, defrecord,
+;;           defprotocol, declare, ns) is refused (nil): analyzing it would define.
+;;   params: a vector of strings, the names of the locals in scope that the form mentions (a fn's parameters and
+;;           let-bound names alike; [] for none). Each is read as a parameter of unknown type. A let-bound local's own
+;;           type is asked for by passing its init, or the form `(let* [v INIT] v)`, with the locals INIT mentions.
+;;   nsc:    the namespace context of the walk (vs-analyze's `ns`).
+;;   answer: the text of the type of form's value, as ty-text prints it: `[:tuple :long :long]`, `[:vec :long]`,
+;;           `[:map :keyword :long]`, `:string`, `[:or :nil [:seq :long]]`, `[:any [:no-summary "t/f"]]`. A part
+;;           that depends on a parameter is a variable, `[:seq t1]`: its head is known, its element is the caller's.
+;;           The numbering is that of `(fn* [params…] form)`'s own summary, whose result this is; the predicates that
+;;           tie a variable to a parameter are not in the answer. ty-read reads the answer; a reader of its head takes
+;;           `(nth (ty-read text) 0)` for a vector and the string itself for a ground name.
+;;   nil:    inference is off (ty-on?), the form holds a defining head, vs-analyze threw on it, or its inference
+;;           threw. nil is "no type": the caller keeps its run-time test. It never throws. (A local left out of params
+;;           is read as vs-analyze reads an unbound symbol; whether that throws was not read. Pass every local.)
+;;   how:    the form is analyzed once more, as `(fn* [params…] form)` in a child of a fresh scope (never a root
+;;           scope: no walk fires and no definition is noted), with no opts; ty-expr-cs and ty-solve-entry type that
+;;           node against ty-env as it stands. ty-env, ty-order, ty-frames and ty-ver are not written, the solver is
+;;           left empty and the fresh-variable counter is put back, so an inference after the read names its variables
+;;           as it would have without it.
+;;   NOT VERIFIED (no build was run): that the extra analysis leaves every counter the root's own analysis reads
+;;           where it was (a gensym in a macro expansion inside the form, an anonymous fn's numbering). The check is
+;;           one file minted twice by `vs build eve-mint`, once with unit 5 calling this and once without, and the two
+;;           records trees compared byte for byte outside the `pipeline` lines.
+(defn ty-form-wrap [form params]   ;; the reader form (fn* [p …] form)
+  (vs.analyzer/make-list
+   (vs.analyzer/reader-accum-push
+    (vs.analyzer/reader-accum-push
+     (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) (vs.analyzer/reader-symbol "fn*"))
+     (vs.analyzer/make-vector
+      (loop [i 0 a (vs.analyzer/reader-accum-new)]
+        (if (< i (count params))
+          (recur (+ i 1) (vs.analyzer/reader-accum-push a (vs.analyzer/reader-symbol (nth params i))))
+          a))))
+    form)))
+(defn ty-form-result [text]   ;; the summary text of a one-arity fn -> the text of its result, or nil for any other text
+  (let [t (if (nil? text) nil (ty-read text))
+        f (if (if (vector? t) (= (nth t 0) ":all") false) (nth t 3) t)]
+    (if (if (vector? f) (if (= (nth f 0) ":fn") (= 2 (count f)) false) false)
+      (ty-text (nth (nth f 1) 2))
+      nil)))
+(defn ty-form-defines? [form]   ;; a symbol of form is a defining head: analyzing form once more could define, so it is not read
+  (let [hs ["def" "defn" "defn-" "defonce" "defmacro" "defmulti" "defmethod" "deftype" "defrecord" "defprotocol" "declare" "ns"]]
+    (loop [i 0] (if (< i (count hs)) (if (form-mentions? form (nth hs i)) true (recur (+ i 1))) false))))
+(defn ty-form-text [form params nsc]   ;; §6: the type of one reader form against the env as it stands -> its text, or nil (the contract is above)
+  (if (ty-on?)
+    (if (ty-form-defines? form)
+      nil
+      (let [c0 (deref ty-ctr)
+            text (try
+                   (let [node (vs-analyze (ty-form-wrap form params) (vs.analyzer-scope/sc-child (vs.analyzer-scope/sc-new)) nsc nil)
+                         cs (do (ty-set-state! {} [])
+                                (reset! ty-live nil)
+                                (ty-expr-cs (ty-node node) nil))]
+                     (ty-form-result (nth (ty-solve-entry cs) 0)))
+                   (catch Throwable e nil))]
+        (ty-set-state! {} [])
+        (reset! ty-live nil)
+        (reset! ty-deps nil)
+        (reset! ty-bar nil)
+        (reset! ty-ctr c0)
+        text))
+    nil))
+
 (def ty-rule-table   ;; §2.7 as data for unit 6: [rule-id premises conclusion], each a text
   [["lit" "v is a literal of kind k" "v : the ground type of k (null :nil, true/false :boolean, int :long, float :double, string :string, kw :keyword, char :char, regex :regex)"]
    ["var-mono" "x is a member of the current SCC" "x : its monomorphic variable"]
@@ -34520,9 +35658,9 @@
    ["if" "test t; then a under the narrowed env; else b under the narrowed env" "[:Join a b r] ; (if t a b) : r"]
    ["do" "forms f1 … fn" "(do …) : the type of fn"]
    ["let" "each init bound to its slot, in order" "(let … body) : the type of body"]
-   ["loop" "binding v fresh; init i; recur feeds f…" "[:Join i f… v] ; each closed component of predicates that feed themselves is solved alone, makers first, by sweeps from :none (each member reads what the sweep has answered), 4 sweeps, else [:any :loop-widen]"]
+   ["loop" "binding v fresh; init i; recur feeds f…" "[:Join i f… v] ; each closed component of predicates that feed themselves is solved alone, makers first, by sweeps from :none (each member reads what the sweep has answered), 4 sweeps, else [:any :loop-widen]; a variable standing where a caller's value arrives in the type being solved (a parameter) is made by no member, so a component that reads one is not closed"]
    ["recur-throw" "recur / throw" ":none"]
-   ["fn" "params fresh; rest [:or :nil [:seq s]]; body r" "[:fn [[P…] r]] or [:fn [[P… & s] r]]"]
+   ["fn" "params fresh; rest [:or :nil [:seq s]]; body r" "[:fn [[P…] r]] or [:fn [[P… & s] r]] ; in a defn's fixed arity the body reads a parameter at v with [:Join P f… v], f… what the defn's own calls of that arity and its recur outside a loop pass there (v is P when they pass nothing new)"]
    ["call-arity" "callee [:fn Ar…]; n arguments" "the exact fixed arity, else the variadic arity with fixed count <= n (extras unified with its rest element), else [:any [:arity f n]]"]
    ["call-var-head" "head type t a variable" "t := [:fn [[A…] r]]"]
    ["call-any-head" "head type [:any r]" "[:any :call-any] ([:any :multimethod] for a multimethod)"]
@@ -34587,6 +35725,10 @@
         ;; a var's value (a definition passed as a value, hof-call): its name, which vs.cost.infer reads as "#'q" — the
         ;; bounds a callee's parameter call takes (U7, THE PARAMETER CALL)
         (= op "var") [:other "var" (.-name n)]
+        ;; a map literal of constants only (lu-literal-form answers nil for it, so the emitter builds it where it is
+        ;; evaluated): its keys and its values, which vs.cost.infer reads for the literal's kind (U7 §2.8, THE
+        ;; MULTIMETHOD CALL: the argument `{:kind :a}`)
+        (= op "map") [:map (cost-list (.-keys n) (fn [x] (cost-core ts x))) (cost-list (.-vals n) (fn [x] (cost-core ts x)))]
         :else [:other op]))))
 (defn cost-core-of [qn fnnode]   ;; nil for a multi-arity or variadic fn (one CIR an arity is a later unit)
   (let [n (cost-anode fnnode)]
@@ -34595,6 +35737,54 @@
             ts (ty-slot-types qn (count ps0))]
         [:defn qn (cost-list (.-params n) (fn [b] [(.-slot b) (.-name b) (cost-ty ts (.-slot b))])) (cost-core ts (cost-anode (.-body n)))])
       nil)))
+;; ── unit 7, THE MULTIMETHOD CALL (U7 §2.8): what vs.cost.infer reads a multimethod's call back from. Noted outside
+;; the language's own vs. namespaces only, where a call of a value def is made through a local (value-call-form): the
+;; shape the read-back takes. Neither note throws, and neither changes what is compiled.
+;; cost-multi-note!: a def whose init is (vs.core/prog-h-defmulti-kwr (var m) "m" dispatch default hierarchy :k), as
+;; macros.vs expand-defmulti writes a dispatch form that is a keyword or the literal (fn [p] (k p)) — the reader keyword
+;; :k as [its printed length in bytes, its text]
+(defn cost-multi-note! [qualified init]
+  (try
+    (let [n (cost-anode init)]
+      (if (if (nil? n) false (= (.-op n) "call"))
+        (let [f (cost-anode (.-fn n))]
+          (if (if (= (.-op f) "var") (= (.-name f) "vs.core/prog-h-defmulti-kwr") false)
+            (let [as (cost-list (.-args n) (fn [x] (cost-core nil x)))
+                  kr (if (= 6 (count as)) (nth as 5) nil)]
+              ;; only with the default dispatch value :default and no hierarchy named: the read-back's exact arm
+              (if (if (nil? kr) false
+                    (if (if (= :lit (nth kr 0)) (= "kw" (nth kr 1)) false)
+                      (if (= ":default" (nth (nth as 3) 3 nil)) (= "null" (nth (nth as 4) 1 nil)) false)
+                      false))
+                (vs.cost.infer/note-multi! qualified [(nth kr 2) (nth kr 3)])
+                nil))
+            nil))
+        nil))
+    (catch Throwable e nil)))
+;; cost-method-note!: the node of a call form, unchanged; of (defmethod-add m dv (fn …)), as macros.vs defmethod-core
+;; writes a defmethod, the multimethod's name, the dispatch value's text when it is a keyword literal (else nil) and
+;; the fn's core (cost-core's :fn) go to vs.cost.infer
+(defn cost-method-note! [head node ns]
+  (if (if (reader-symbol? head)
+        (if (= (reader-symbol-name head) "defmethod-add")
+          (if (user-def-meta? ns) (not (string-starts-with? (vs.analyzer-scope/nsc-name ns) "vs.")) false)
+          false)
+        false)
+    (do
+      (try
+        (let [n (cost-anode node)]
+          (if (if (nil? n) false (= (.-op n) "call"))
+            (let [as (cost-list (.-args n) (fn [x] x))]
+              (if (if (= 3 (count as)) (= (.-op (nth as 0)) "var") false)
+                (let [d (cost-core nil (nth as 1))]
+                  (vs.cost.infer/note-method! (.-name (nth as 0))
+                                              (if (if (= :lit (nth d 0)) (= "kw" (nth d 1)) false) (nth d 3) nil)
+                                              (cost-core nil (nth as 2))))
+                nil))
+            nil))
+        (catch Throwable e nil))
+      node)
+    node))
 
 ;; ── unit 7 step 5: THE CLAIM HOOK (U7 §2.2, §2.6) — vs-def-core asks for a certificate only where a claim can be:
 ;; a cost claim key on the name's metadata form, on the defn's meta form, or :vs.cost/certs / :vs.cost/claims on the

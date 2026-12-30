@@ -74,8 +74,8 @@
 
 (defn- in? [t k] (>= (b/str-pos (:ix t) k) 0))
 
-(defn- tail-of [s] (subs s (inc (.lastIndexOf s "/"))))
-(defn- ns-of [s] (subs s 0 (.lastIndexOf s "/")))
+(defn- tail-of [s] (vs.core/byte-subs s (inc (.lastIndexOf s "/"))))
+(defn- ns-of [s] (vs.core/byte-subs s 0 (.lastIndexOf s "/")))
 
 (defn- underscores
   "s with every `-` an `_` (a namespace's last segment as the manifest's module key)"
@@ -387,7 +387,7 @@
         entry-idxs (obj-get man "entryIdxs")
         per-module (reduce (fn [o d]
                              (let [ns (ns-of d)
-                                   k (if (= ns "vs.jit-wasm") "jit_wasm" (underscores (subs ns (inc (.lastIndexOf ns ".")))))
+                                   k (if (= ns "vs.jit-wasm") "jit_wasm" (underscores (vs.core/byte-subs ns (inc (.lastIndexOf ns ".")))))
                                    v (obj-get o k)]
                                (when (nil? v) (fail (str "perModuleMemberCount has no module for " d)))
                                (obj-set o k (dec v))))

@@ -460,8 +460,13 @@
    ;; hi_repl_methods_test): `(.indexOf "abc" "b")` threw `Unable to resolve symbol: vs.core/prog--string?--1`
    "prog--string?--1" (fn [x] (string? x))
    ;; unit 4 (U4 2.8): the store checks the analyzer's rewrite calls at each alter-var-root, var-set and intern
-   "vs.core/admit-store!" (fn [v r w] (vs.core/admit-store! v r w))
+   ;; (2026-12-18, NOT BUILT, NOT TESTED) a var-mark — the REPL's own var, which core's Var metadata read does not
+   ;; know — is answered as it is: its redefinition is held by caps-def-store!, and with-redefs-var-marks keeps its root
+   "vs.core/admit-store!" (fn [v r w] (if (ev/var-mark? v) v (vs.core/admit-store! v r w)))
    "vs.core/caps-intern" (fn [x s root r w] (vs.core/caps-intern x s root r w))
+   ;; second wave (2026-12-18, NOT BUILT, NOT TESTED): the intern site's check since the analyzer keeps the program's
+   ;; own intern call (analyzer.vs caps-store-call, rule 3): the symbol to intern, after the store is admitted
+   "vs.core/caps-intern-sym" (fn [x s r w] (vs.core/caps-intern-sym x s r w))
    ;; ONE REGISTRY (vs-cohost unit 1): the program's own namespace reads and interns, now that the session's namespaces
    ;; and defs are in the program's table — names src/repl/gen-vocab.py leaves out as "the REPL provides its own"
    "find-ns" (fn [a] (find-ns a)) "intern" (fn ([a b] (intern a b)) ([a b c] (intern a b c)))

@@ -58,3 +58,17 @@
         (do (is (not (named? env-args-src sw)) "retired, so not forwarded")
             (is (not (named? switches-src sw)) "retired, so not a cache key")
             (is (not (named? museum-src sw)) "retired, so no museum lane switches it"))))))
+
+;; (4) added 2026-12-18 (written, NOT BUILT, NOT TESTED). The front's context holds only the variables src/vs/main.vs
+;; env-names lists (src/vs/main/front.vs `environment`), and guest-env-args reads the context, so a switch in both lists
+;; above and missing from env-names still reaches no compile (VS_T1's defect, main.vs's own note). Step 1 wrote the two
+;; lists and not this one
+(def env-names-src (between (slurp "src/vs/main.vs") "(def env-names" "])"))
+
+(deftest ts-u8-10-a-forwarded-switch-is-in-the-fronts-context
+  (is (named? env-names-src "VS_F1") "env-names was located (it names VS_F1 today)")
+  (doseq [sw ["VS_SHAPE_OFF" "VS_ZH" "VS_SBV" "VS_KSR" "VS_PAR"]]
+    (testing sw
+      (if (named? env-args-src sw)
+        (is (named? env-names-src sw) "forwarded by guest-env-args, so the front's context holds it")
+        (is (not (named? env-names-src sw)) "not forwarded, so the front does not list it")))))

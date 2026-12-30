@@ -211,8 +211,8 @@
                       (when (some (fn [m] (heap? ctx m)) (leaves n)) [(ax "scope/keep" [])]))
         nil))))
 
-(defn- kind [c [_ k a _ x]]
-  (case k :var (get (:dom c) a) :op (cond (#{"vector" "map"} a) a (= "record" a) (str "record/" (get x 2)) (= "deref-atom" a) (let [y (kind c x)] (when (and y (str/starts-with? y "atom/")) (subs y 5)))) nil))
+(defn- kind [c [_ k a b x]]   ;; a parameter's stated kind, a let's name's (:ldom: its init's, check*), an if's whose arms agree, a literal's
+  (case k :var (get (:dom c) a (get (:ldom c) a)) :if (let [y (kind c b)] (when (= y (kind c x)) y)) :op (cond (#{"vector" "map"} a) a (= "record" a) (str "record/" (get x 2)) (= "deref-atom" a) (let [y (kind c x)] (when (and y (str/starts-with? y "atom/")) (subs y 5)))) nil))
 (defn- tv [c [_ k a b d]] (case k :const (#{:true :false} a) :if ({:true (tv c b) :false (tv c d)} (tv c a)) :op (let [r (axioms/row a b) y (kind c d)] (cond (some #{y} (:true-of r)) :true (some #{y} (:false-of r)) :false)) nil))   ;; a test's value its receiver's stated kind decides (a row's :true-of, :false-of), else nil
 (defn- arms [c [_ k a b d :as n]] (let [t (when (= :if k) (tv c a))] (remove (fn [m] (= m ({:true d :false b} t))) (kids n))))   ;; kids, less the arm a decided test never runs
 ;; a callee bound's factors at a call: names ("$j", or a self call's parameters) the arguments' sizes; "@j" argument j's
@@ -368,7 +368,7 @@
             (stop :syntax {:detail :head}))
         rws (when bounded? (rows ctx #{} body))
         bad (concat
-              (dom-fails c ns (:cir c))
+              (dom-fails (assoc c :ldom (into {} (for [[_ k a b] ns :let [y (when (= :let k) (kind c b))] :when y] [a y]))) ns (:cir c))
               (when bounded? (concat
                 (for [[name rs] res n ns :when (nil? (get (:lp c) (str (:c rs) (first n))))]
                   {:why :missing-var :var (str (:c rs) (first n))})

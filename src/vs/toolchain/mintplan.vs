@@ -520,7 +520,7 @@
                    (when (< q n)
                      (let [nm (aget names q) sl (.indexOf nm "/")]
                        (when (> q 0) (buf-add! parts " "))
-                       (buf-add! parts (if (>= sl 0) (subs nm (inc sl)) nm)))
+                       (buf-add! parts (if (>= sl 0) (vs.core/byte-subs nm (inc sl)) nm)))
                      (recur (inc q))))
                  (buf-add! parts ")")
                  (utf8-of-latin1 (buf-str parts))))]
@@ -734,7 +734,7 @@
 
 ;; ── plan2 (pmint2.py do_plan2) ──────────────────────────────────────────────────────────────────────────────────
 
-(defn- base-of [s] (let [i (.lastIndexOf s "/")] (if (< i 0) s (subs s (inc i)))))
+(defn- base-of [s] (let [i (.lastIndexOf s "/")] (if (< i 0) s (vs.core/byte-subs s (inc i)))))   ;; a byte index, a byte cut (UN §2.6)
 
 (defn list-dir
   "the names in directory d, in byte order (Python's sorted(os.listdir(d)))"

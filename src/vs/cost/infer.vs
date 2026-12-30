@@ -251,6 +251,24 @@
 ;; certificate carries its fields as a `cost fields <q> :a :b` line
 (def ^:private record-types (atom {}))
 (defn note-record-type! [q fields] (swap! record-types (fn [m] (assoc m q fields))) nil)
+;; THE MULTIMETHODS (U7 §2.8, THE MULTIMETHOD CALL): a defmulti's qualified name -> {:kw [n text], its READER KEYWORD's
+;; printed length in bytes and text (macros.vs -mm-reader-kw: the dispatch form `:k` or `(fn [p] (k p))`, kept in the
+;; state's slot 6 by core.vs prog-h-defmulti-kwr); :ms [[dispatch fn-core] …], each defmethod's dispatch value (a
+;; keyword literal's text, else nil) and its fn as the analyzer's core renders it ([:fn params body]); :sig, the bound
+;; multi-sig! read back from them, nil until asked and after each defmethod}. Noted by the analyzer
+;; (vs.analyzer/cost-multi-note!, cost-method-note!) as it compiles each form, outside the vs. namespaces: a method the
+;; analyzer of this session did not compile (one loaded from a record, one added by a call it cannot read) is not here
+(def ^:private multis (atom {}))
+(defn note-multi!   ;; a defmulti defined again keeps the methods noted for it: a bound over more methods is still one
+  [q kw]
+  (swap! multis (fn [m] (assoc m q {:kw kw :ms (v-of (:ms (get m q))) :sig nil})))
+  nil)
+(defn note-method! [q dv fnc]
+  (when (some? (get @multis q))
+    (swap! multis (fn [m] (let [e (get m q)
+                                ms (if (string? dv) (v-remove (fn [x] (= dv (nth x 0))) (:ms e)) (v-of (:ms e)))]
+                            (assoc m q (assoc e :ms (conj ms [dv fnc]) :sig nil))))))
+  nil)
 (defn- dom-kind
   "the kind a domain keyword's text t states in a definition of namespace nsn: one of dom-kinds, or a record type R of
    nsn the analyzer noted, :record/R -> \"record/<nsn>/R\" and :atom-record/R -> \"atom/record/<nsn>/R\"; else nil"
@@ -614,6 +632,7 @@
               (and (= "deref-atom" (nth x 2)) (< 4 (count x)))
               (let [y (cir-kind ctx (nth x 4))] (if (and (string? y) (s-starts? y "atom/")) (subs y 5) nil))
               :else nil)
+    :if (let [y (cir-kind ctx (nth x 3))] (if (= y (cir-kind ctx (nth x 4))) y nil))   ;; both arms of one kind, as the checker's
     nil))
 (defn- tv
   "the value, :true or :false, of CIR test node x that its receiver's stated kind decides, else nil"
@@ -1331,6 +1350,15 @@
                (= :other (first (second (nth t 2)))) (= "var" (second (second (nth t 2)))))
     false))
 
+(defn- arg-kind
+  "the kind of core node x where a multimethod's call takes it (THE MULTIMETHOD CALL): kind-of's; a let-bound local's,
+   where its init is a vector or map literal (:lk, cir-walk :let: what vs.cost.check's kind reads of a let's name); an
+   if's, where both arms are of one kind; else nil"
+  [env x]
+  (case (first x)
+    :local (let [e (get env (second x))] (if (some? (:dom e)) (:dom e) (:lk e)))
+    :if (let [a (arg-kind env (nth x 2)) b (arg-kind env (nth x 3))] (if (and (some? a) (= a b)) a nil))
+    (kind-of env x)))
 (defn- cir-walk
   "[cir-node next-index] for core node n at index i; raw?: the position is consumed; env: slot -> {:name :type :raw}"
   [st env n i raw?]
@@ -1396,7 +1424,10 @@
                          raw (or (= :op (second ci)) (and (= :const (second ci)) (integer? (nth ci 2)))
                                  (and (= :var (second ci)) (:raw (v-some (fn [[_ e]] (when (= (:name e) (nth ci 2)) e)) env))))
                          en {:name bn :type ty :raw (and raw (not (non-num-type? ty))) :text (text-node? env init)
-                             :fnb (if (and (= :fn (first init)) (= 3 (count init))) init nil)}   ;; a fn literal, for :lcall
+                             :fnb (if (and (= :fn (first init)) (= 3 (count init))) init nil)   ;; a fn literal, for :lcall
+                             ;; a var's value (the definition it names) and a literal's kind, for THE MULTIMETHOD CALL
+                             :var (if (and (= :const (second ci)) (string? (nth ci 2)) (s-starts? (nth ci 2) "#'")) (subs (nth ci 2) 2) nil)
+                             :lk (if (and (= :op (second ci)) (in? ["vector" "map"] (nth ci 2))) (nth ci 2) nil)}
                          ;; a door's operand bound first (td-form's t__tdN) is the ZH local it names
                          env2 (assoc env slot (if (zh-local? env init) (assoc en :zh (:zh (get env (second init)))) en))
                          [cb j2] (cir-walk st env2 [:let (v-from (v-of bs) 1) (nth n 2)] j raw?)]
@@ -1458,6 +1489,14 @@
                  ;; a call of a parameter g, THE PARAMETER CALL: what g costs a call is @g, each resource's (a caller
                  ;; fills it from the definition it passes, vs.cost.check callee), and the call through a value its row
                  (and (some? e) (:param e)) (let [[cs j] (args as (inc i) false)] [(v-cat [i :call (str "@" (:name e))] cs) j])
+                 ;; THE MULTIMETHOD CALL: a call of a let-bound var's value that is a multimethod with a bound
+                 ;; (multi-prep!, multi-sig!) — (m x) as the analyzer writes it outside the vs. namespaces, (let
+                 ;; [callee__v m] (callee__v x)) — over one argument that is a map by arg-kind: the callee m, whose
+                 ;; bound is its methods' as noted and whose stated domain the checker holds the argument to (R5). Its
+                 ;; bound is among this walk's callees only where multi-prep! put it (analyzer-certificate)
+                 (and (some? e) (some? (:var e)) (= 1 (count as)) (some? (get @multis (:var e))) (some? (get (get @st ::sigs) (:var e)))
+                      (= "map" (arg-kind env (nth as 0))))
+                 (let [[cs j] (args as (inc i) false)] [(v-cat [i :call (:var e)] cs) j])
                  (or (nil? fb) (some? (get env -4)) (not= (count ps) (count as)) (< 8 (count ps)) (< 32 (core-size (nth fb 2))) (self-ref? (nth fb 2))
                        (slot-clash? (nth fb 2) ps false) (slot-clash? as ps true))
                  (leaf [i :any "lcall"])
@@ -1465,6 +1504,15 @@
       ;; a var's value as written (analyzer cost-core [:other "var" q]): the var's root read, nothing allocated; a constant
       ;; "#'q", whose bounds a callee's parameter call takes (@j, vs.cost.check callee) when q is a definition with them
       :other (if (and (= "var" (second n)) (string? (nth n 2 nil))) (leaf [i :const (str "#'" (nth n 2))]) (leaf [i :any (str "op " (second n))]))
+      ;; a map literal of constants only (analyzer cost-core [:map keys vals]; lu-literal-form answers nil for it, so
+      ;; the emitter builds it where it is evaluated: jit_wasm.vs w5-emit-map, wuni-emit-map), of one to three pairs,
+      ;; each key a keyword literal kw-lit? admits and each value a literal: the op "map" with every rep "const", a
+      ;; map by kind (vs.cost.check kind). Its rows are not in vs.cost.axioms yet (U7 §2.8, 2026-12-18): :no-axiom
+      :map (let [ks (nth n 1) vs (nth n 2) c (count ks)]
+             (if (and (<= 1 c) (<= c 3) (= c (count vs)) (v-every? (fn [x] (kw-lit? x)) ks) (v-every? (fn [x] (= :lit (first x))) vs))
+               (let [[cs j] (args (v-mapcat (fn [j] [(nth ks j) (nth vs j)]) (v-range c)) (inc i) false)]
+                 [(v-cat [i :op "map" (v-fill (* 2 c) "const")] cs) j])
+               (leaf [i :any "op map"])))
       :call (let [f (second n) xs (nth n 2) op (get num-ops f)]
               ;; never the bare "vs.core/rt-supersede": an override row's name as a constant keys its closure row in the
               ;; core's link (analyzer.vs ty-redef-name's note, base 697bfb3208f)
@@ -1597,6 +1645,84 @@
   [core]
   (cir-of-in core [] {}))
 
+;; ── THE MULTIMETHOD CALL (U7 §2.8): a multimethod's bound, read back from its methods as the analyzer noted them.
+;; The kernel's door (program_runtime.vs mfn_call) answers a call of one argument, a plain map, of a multimethod with a
+;; reader keyword from this thread's method cache: the keyword read off the map, the method's entry, the method called.
+;; Read back as a definition of one parameter x, a map by its stated domain: the door's op over x and the answer, the
+;; answer one method's body with its parameter read as x. Which method runs is x's to say, so the bodies stand under
+;; tests no kind decides ([:var x]) and R4 takes the dearest. A caller takes the bound as a callee's (R5): it holds for
+;; the methods noted when the caller was compiled, as a callee's holds for the definition then loaded.
+(defn- method-ok?
+  "is fn core f ([:fn [[slot name nil]] body], analyzer cost-core) a method the read-back takes: one parameter, and no
+   recur or self call in its body (self-ref?: a recur there rebinds the method's frame, which this CIR has none of)"
+  [f]
+  (and (vector? f) (= :fn (first f)) (= 3 (count f)) (= 1 (count (second f))) (not (self-ref? (nth f 2)))))
+
+(defn- multi-cir
+  "the CIR a call of the multimethod q is costed by; ms its methods [[dispatch fn-core] …], each method-ok?, one at
+   least; sigs the session's callees: [0 :defn q [x] [1 :op \"call/multi\" [\"any\" \"any\"] [2 :var x] CHAIN]], CHAIN
+   the last method's body, each one before it the then of an [:if [:var x] body REST]. The op is \"call/multi-box\"
+   where a body may answer a number its module boxes as it returns (a local other than x, a constant no handle holds
+   unboxed): a method is called through its fn value, which answers a handle"
+  [q ms sigs]
+  (let [st (atom {::self-name q ::self-vec false ::sigs sigs ::dom-pos [[0 "map"]]})
+        x (bind-name! st "x")
+        px {:name x :type nil :raw false :dom "map" :param true}
+        n (count ms)
+        ;; forward, in the CIR's pre-order: each method but the last under an :if at i, its test at i + 1, its body from
+        ;; i + 2; the last from i. A body is an op's operand: in value position, a number it answers boxed
+        fw (loop [k 0 i 3 acc []]
+             (let [f (nth (nth ms k) 1)
+                   last? (= k (dec n))
+                   [mc j] (cir-walk st (assoc {} (nth (first (second f)) 0) px) (nth f 2) (if last? i (+ i 2)) false)]
+               (if last? [acc mc] (recur (inc k) j (conj acc [i mc])))))
+        heads (nth fw 0)
+        chain (loop [k (dec (count heads)) tail (nth fw 1)]
+                (if (< k 0)
+                  tail
+                  (recur (dec k) [(nth (nth heads k) 0) :if [(inc (nth (nth heads k) 0)) :var x] (nth (nth heads k) 1) tail])))
+        box? (fn [r] (or (and (= :var (second r)) (not= x (nth r 2)))
+                         (and (= :const (second r))
+                              (or (= :other (nth r 2)) (and (integer? (nth r 2)) (or (< (nth r 2) -1024) (< 65535 (nth r 2))))))))]
+    [0 :defn q [x] [1 :op (if (v-some box? (results chain)) "call/multi-box" "call/multi") ["any" "any"] [2 :var x] chain]]))
+
+(defn- multi-sig!
+  "computes and keeps (multis, :sig) the bound of the multimethod q, where it has none yet and the door's cached
+   answer is what a call of it runs: a reader keyword the door's probe takes (2,000 B, program_runtime.vs mm_kwget),
+   one to sixteen methods, each of a keyword-literal dispatch value other than :default (the exact arm alone fills the
+   cache, mfn_door) and each method-ok?. Its certificate under the domain x a map, as sig-of reads one: the bounds,
+   the kept form and the domain $0 map. No bound (a method with none), no :sig; -> nil"
+  [q callees]
+  (let [e (get @multis q) ms (v-of (:ms e)) kw (:kw e)]
+    (when (and (some? e) (nil? (:sig e)) (vector? kw) (integer? (nth kw 0)) (<= (nth kw 0) 2000)
+               (< 0 (count ms)) (<= (count ms) 16)
+               (v-every? (fn [m] (and (string? (nth m 0)) (not= ":default" (nth m 0)) (method-ok? (nth m 1)))) ms))
+      (let [sg (try (let [cir (multi-cir q ms callees)]
+                      (sig-of-cert (parse-cert (certificate cir {:callees callees :claims [] :dom [[(nth (nth cir 3) 0) "map"]]}) cir)))
+                    (catch :default _ nil))]
+        (swap! multis (fn [m] (assoc m q (assoc (get m q) :sig sg))))))
+    nil))
+
+(defn- multi-names "acc and the name of each var read as a value ([:other \"var\" q]) in core node x, nested" [acc x]
+  (if (vector? x)
+    (if (and (= :other (first x)) (= "var" (nth x 1 nil)) (string? (nth x 2 nil)))
+      (conj acc (nth x 2))
+      (let [n (count x)] (loop [k 0 a acc] (if (< k n) (recur (inc k) (multi-names a (nth x k))) a))))
+    acc))
+
+(defn- multi-prep!
+  "before a definition's walk: the bound of each multimethod its core reads as a value (multi-sig!), and the callees the
+   walk and the certificate take — sigs, and each such multimethod's bound under its name. A name sigs already holds (a
+   definition certified under it since) keeps its own. With no multimethod noted, sigs as it is"
+  [core sigs]
+  (if (or (nil? core) (= 0 (count @multis)))
+    sigs
+    (reduce (fn [m q] (if (m-has? m q)
+                        m
+                        (do (multi-sig! q m)
+                            (let [sg (:sig (get @multis q))] (if (some? sg) (assoc m q sg) m)))))
+            sigs (v-distinct (multi-names [] core)))))
+
 (defn dom-text
   "a stated domain as a claim reads it (the coordinator's condition 4): \" for m a map\", \" for m a map and a an
    atom/vector\", \"\" for none"
@@ -1653,8 +1779,9 @@
       ;; the stated domain (§2.8 (B)) names the definition's parameters; a definition with no typed core has none
       ;; (its record kinds resolved in the definition's namespace, the text of qualified before its first /)
       (let [dm (if core (doms m (v-map (fn [p] (nth p 1)) (nth core 2)) (subs qualified 0 (or (s-find qualified "/") 0))) [])
-            cir (if core (cir-of-in core dm @session-sigs) [0 :defn qualified [] [1 :any "no typed core"]])
-            tc (def-cert qualified cir cls @session-sigs dm)
+            sigs (multi-prep! core @session-sigs)   ;; and the bound of each multimethod the core reads (THE MULTIMETHOD CALL)
+            cir (if core (cir-of-in core dm sigs) [0 :defn qualified [] [1 :any "no typed core"]])
+            tc (def-cert qualified cir cls sigs dm)
             sg (sig-of-cert (nth tc 1))]
         (when sg (swap! session-sigs (fn [m] (assoc m qualified sg))))
         (nth tc 0)))))

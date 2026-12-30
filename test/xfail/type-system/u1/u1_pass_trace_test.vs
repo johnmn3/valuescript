@@ -19,12 +19,18 @@
 (def q-vol "(ns t)\n(defn q-vol [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) @v))\n")
 (def plain "(ns t)\n(defn plain [a] a)\n")
 
+;; The ns context is re-threaded at each ns form, as stage 2 does (boot.vs: parse-ns-form at an (ns …) head, the new
+;; context for the forms after it) and as u1_facts_only_test's `analyzed` does since ca8fdae0eac. Rewritten 2026-12-18:
+;; the helper analyzed every form in one (sc/nsc-new nil) context, whose name is "user" (analyzer_scope.vs nsc-new);
+;; vs-ns answers a node and leaves that context as it is, and vs-analyze names the root <the context's name>/<def>, so
+;; q-vol's root read user/q-vol where the claim below names t/q-vol. Read from the source, not run. No claim changes.
 (defn- analyze-all [s]
-  (let [fv (an/form-vec (rd/read-string-all s nil))
-        ns (sc/nsc-new nil)]
-    (loop [i 0 acc []]
+  (let [fv (an/form-vec (rd/read-string-all s nil))]
+    (loop [i 0 ns (sc/nsc-new nil) acc []]
       (if (< i (count fv))
-        (recur (inc i) (conj acc (an/vs-analyze (jw/ir-nth fv i) (sc/sc-new) ns nil)))
+        (let [f (jw/ir-nth fv i)
+              ns2 (if (an/ty-ns-form? f) (sc/parse-ns-form f) ns)]
+          (recur (inc i) ns2 (conj acc (an/vs-analyze f (sc/sc-new) ns2 nil))))
         acc))))
 
 (defn- fired [s]

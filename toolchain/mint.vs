@@ -102,7 +102,7 @@
         (when (or (< c 48) (> c 57)) (fail (str "not a count: " s)))
         (recur (inc q) (+ (* v 10) (- c 48)))))))
 
-(defn- ns-of [s] (subs s 0 (.lastIndexOf s "/")))
+(defn- ns-of [s] (vs.core/byte-subs s 0 (.lastIndexOf s "/")))   ;; a byte index, a byte cut (UN §2.6)
 
 (defn- underscores
   "s with every `-` an `_` (a namespace's last segment as the manifest's module key)"
@@ -150,7 +150,7 @@
       (let [t (.indexOf l "\t")]
         (when (> t 0)
           (let [i (loop [q 0 v 0] (if (< q t) (recur (inc q) (+ (* v 10) (- (.charCodeAt l q) 48))) v))]
-            (when (< i n) (aset out i (subs l (inc t))))))))
+            (when (< i n) (aset out i (vs.core/byte-subs l (inc t))))))))
     out))
 
 (defn- gen-stub? "the generation carries function f as the stub" [g f]
@@ -207,7 +207,7 @@
         keep-at (vec (keep (fn [i] (when (not (in? orphan-ix (nth member-names i))) i)) (range (count member-names))))
         per-module (reduce (fn [o d]
                              (let [ns (ns-of d)
-                                   k (if (= ns "vs.jit-wasm") "jit_wasm" (underscores (subs ns (inc (.lastIndexOf ns ".")))))
+                                   k (if (= ns "vs.jit-wasm") "jit_wasm" (underscores (vs.core/byte-subs ns (inc (.lastIndexOf ns ".")))))
                                    v (obj-get o k)]
                                (when (nil? v) (fail (str "perModuleMemberCount has no module for " d)))
                                (obj-set o k (dec v))))

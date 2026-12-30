@@ -151,7 +151,7 @@ A refused site is `{:vs/pipeline 1 :site k :refused <reason> :form <form>}`; the
 
 | U1 type of the source | `:cursor` | loop | `:counted` |
 | --- | --- | --- | --- |
-| `Vec a` | `:vec` | arm 2 alone: count hoisted, `(nth s i)` (`-f1-arm2`, macros.vs:3840) | `:static` |
+| `Vec a` | `:vec` | arm 2 alone: count hoisted, `(nth s i)` (`-f1-arm2`, macros.vs:3840). As written 2026-12-18 (§8, unbuilt): arm 2 behind one `rt-indexed?` test, arm 3 behind it | `:static` |
 | `(range A E S)` written in the site, Long parts | `:range` | the counting loop over the forms A, E, S — **no carrier is built** (THE COUNTED RANGE's shape, analyzer.vs:5830-5834) | `:static` |
 | `Range Long` as a value | `:range` | arm 4 alone, `rt-range-parts` read once (core.vs:7282) | `:static` |
 | `Map k v` (plain hash) | `:map-kv` | §2.10 | `:static` |
@@ -175,7 +175,9 @@ row within `#{:alloc}` (a fresh allocation nobody else can see).
    the stages ran. `:rule :silent-stages`.
 3. **A chunked context fuses when every stage's row is within `#{:alloc :throw}` and F's row is within
    `#{:alloc :read-cell}`** — the first exception thrown is the same element's in both orders, and F cannot throw or
-   write first. `:rule :throwing-stages-silent-rf`.
+   write first. `:rule :throwing-stages-silent-rf`. That reason holds only for a pipeline that reads its whole
+   source: as written 2026-12-18 (§8, the second entry of that date; unbuilt) the rule is not given to a pipeline
+   with a `take` or `take-while` stage, or to an F that is not proved never to answer `reduced`.
 4. Otherwise the site is refused `:impure-stage`, and runs as written: the lazy chain keeps Clojure's chunk order.
 5. The non-reduce `->>` (`auto>>`, macros.vs:2988) takes the same rule: a chain whose stage rows fail rule 2 or 3 is
    left as plain threading, because `sequence` buffers 32 **outputs** where the lazy HOFs realize 32 **source items**
@@ -1219,3 +1221,252 @@ stage fn nor fusion is the cause:
 
 The fix is THE INTEGER-LITERAL ORDER TEST, jit_wasm `w5-ordk-box-test?` with its backend.vs twin `d-ordk-box-test`
 (2ab853a44). It is pinned by test/vs/u5_ordk_test.vs.
+
+**The unit checked against this spec by reading, and what that reading wrote (2026-12-18, ET). NOT BUILT, NOT TESTED.**
+The tree is the agents' worktree of 97c8a4f76d7. Nothing in this entry has been compiled or run. The one check made is
+a paren count of each edited file (depth 0; `analyzer.vs` 2,632 top forms before, 2,635 after: one `declare`, two
+`defn`s). Every sentence below about behavior is a reading of the code.
+
+- **The check, step by step.** Each definition this section names for steps 1 to 8 is in the tree:
+  - step 1: `pl-on?`, `pl-cursor`, `pl-ir`, `pl-laws`, `pl-note!`, `pl-explain` (`analyzer.vs`);
+    `expand-pipeline-explain` (`macros.vs`); the trigger in `f1-has?`.
+  - step 2: `pl-row-bits`, `pl-call-row`, `pl-legal`, `pl-chain-silent?`, `rm-legal?`; the gates in `f1-site0`,
+    `f1-view-site` and `f1-into2`; `xf-chain-gate!` / `-auto-chain-ok?` (`macros.vs`).
+  - step 3: `pl-range-parts`, `pl-gen-parts`, `pl-stepless?`, `pl-par-refuses?`, `pl-par-pre`; `-f1-armr`, `-f1-armg`.
+  - step 4: `pl-empty-target?`, `pl-sink-kind`, `pl-into-target`, `pl-sink-source`; the sink in `auto-walk-fold` and
+    `-f1-body`.
+  - step 5a: `pl-kv?`, `pl-kv-readers`, `pl-stepless-kv?`; `-f1-kv-arm`.
+  - step 6: `pl-exit`, `pl-mentions-reduced?`; `-f1-tag-step`.
+  - step 7: `pl-let-source`, `pl-let-last`, `pl-uses`, `pl-holds?`.
+  - step 8: `pl-rows-arm!`, `pl-rows-take`, `pl-row-emit` (`analyzer.vs`, imported by `boot.vs`); `pipeline-lines` and
+    the `Q` tag (`records.vs`).
+  - the integer-literal order test: `w5-ordk-box-test?` (`jit_wasm.vs`), `d-ordk-box-test` (`backend.vs`).
+- **Three places where written code could not be reached.** Each is a reading; none was watched fail on a pair.
+  1. *The split dropped the owned sink.* `par-emit` rebuilt the sequential arm of every site it takes as a
+     `"reduce"` over a temp bound to INIT. `pl-sink-kind` reads the transduce mode and the `(transient T)` form, so
+     that arm had no sink: a `conj!` call and a reduced test an output, and no sized builder. PAR takes every into
+     whose stages are pure, which is each into of `u5_sink_only_test.vs`.
+  2. *The nest never fired the walk.* `f1-has?` fires on reduce, transduce, into, count, first, some and
+     pipeline-explain. A form holding only `(mapv f (filterv p X))` never reached `f1-walk`, so `pl-sink-source`'s
+     reading of the nest was never asked. This agrees with the 2026-12-12 note "The inner vector is built, so the
+     read-once sink is not applied".
+  3. *The releasing walk took the written iterate first.* ZH runs ahead of F1, and `zh-sp-f1-takes?` left a reduce
+     to F1 only over `(range …)`, `(vec …)` or a vector literal. So `(reduce F I (take n (iterate g x)))` went to
+     zh-sp and the gen arm was not reached for a reduce chain. The z1 and s41 rows above name `__zhsp-rel` in that
+     form; their counts are void, the callee name is what is read here.
+- **Written 2026-12-18, NOT BUILT, NOT TESTED** (all in `src/vs/analyzer.vs`; no other source file is edited):
+  - `par-emit`: for an into site whose F is `conj!` as written (`own`), the sequential arm is the site's own
+    transduce over its own `(transient T)`, so `f1-emit` hands the emitter the sink. The temp for INIT is not bound,
+    and the engine's accumulator is a builder made at its call. A rerun then fills a builder of its own; before, it
+    reduced into the temp the engine had already combined slices into.
+  - `f1-has?`, with a `(declare pl-on?)` above it: under the planner, a mapv / filterv call whose collection is a
+    mapv / filterv call fires the walk, and so does `(every? P C)`. A lone mapv or filterv fires nothing.
+  - `zh-sp-f1-takes?`: under the planner, a site whose cursor is `"gen"` is F1's.
+  - `pl-sink-source`: `(count (sequence XF X))` is read as `(reduce (fn [a x] (inc a)) 0 (sequence XF X))`, the view
+    site with its own gate (row `count-sequence`). The description is the count sink's, with `:law/sink-source`.
+  - `f1-sink`, `pl-ctx`, `pl-laws`, `pl-ir`: under the planner `(every? P C)` over a chain is read as
+    `(reduce (fn [_ x] (if (P x) true (reduced false))) true C)`, P bound as some's is; `:ctx :every`,
+    `:law/sink-every`, a scalar sink (§2.6, §2.7, §2.8).
+  - `pl-rf-clause`, `pl-transduce-lit` (new), read in `f1-walk` after `pl-let-source`: a transduce whose reducing fn
+    is an unnamed literal with one two-parameter clause and one one-parameter clause is read as the one-arity applied
+    to `(reduce <the two-arity> INIT (eduction XF X))`, when every stage slot is a symbol, a keyword, a fn literal or
+    a number and the inner reduce is a site (row `transduce-fn`). The description is the inner reduce's
+    (`:ctx :view-reduce`); §2.8 has no law for the split, and unit 6 and unit 7 need one before such a site's record
+    line is checked.
+  - `test/xfail/type-system/u5/u5_readers_test.vs` (new, parked; 6 deftests, gap ids TS-U5.1 and TS-U5.4): each
+    reading above against its `no-fuse` twin, the into sites on both sides of the engine's 4,095, and flat
+    allocations for the three scalar readings. Its few written values are Clojure's by reading, not by a run.
+- **Not written, each with its reason.**
+  - `:cursor :vec`, `:cursor :map-kv` and `:prealloc :source-count` for a let-bound local (c-vec, c-vec-map, c-map),
+    and the typed cursors of §2.4 (`Vec` alone, a `Range` value, `:str`, `:list`). Each needs the source's type at the
+    walk. The walk runs on reader forms before the root is inferred (`auto-walk-analyze`: `f1-walk-top`, then
+    `vs-analyze`); `ty-slot-types` answers the frame of the last root inferred, which is another form's; the tree has
+    no map from a form to its node, and unit 1 has no reader of one form in an environment (`ty-infer-src` takes a
+    whole source). Also, `pl-ir` says `:dispatch` for a site PAR takes over anything but a written range, and by
+    `par-site?-judge`'s reading c-vec and c-map are such sites (pure stages, no ordered step).
+  - `cat` read as `mapcat identity`: §7 question 2 recommends it and §5 lists `cat-xf` among the rows the unit does
+    not claim. It needs the same change in two step readers (`f1-site0`'s transduce arm, `f1-xf-steps`) and a law
+    §2.8 does not have.
+  - A take bound written unboxed (a literal, or a call): this section says "Not measured". No row shows the temp
+    boxes the counter, and a call's value is not known to be a Long at the walk.
+  - `frequencies` as a `:map` sink: C9 reads `(frequencies …)` ahead of F1 (`f6-c9-has?`), and core's
+    `prog--frequencies--1` is a persistent-map loop. No row or test of this unit reads it.
+  - `run!` as a context: see the next point.
+  - A non-empty or fresh-call target T (§2.6): the emitter's owned builder is made empty (`rt-accnew`,
+    `rt-acc-sized`), and seeding it changes what the sized capacity means. No row or test reads it.
+  - Step 9 (5b): §3 takes it only on step 5a's measured row, and no valid measurement of that row exists (the
+    2026-12-16 entry).
+- **Found wrong in this spec.**
+  - §2.5 rule 1 names "`run!` with one" (a transducer), and §2.2 lists `run!` as an element context. Clojure
+    1.12's `run!` is `[proc coll]` only; it takes no transducer.
+  - §3 says steps 3 and 4 turn rows of `u5_sources_test.vs` and `u5_sink_only_test.vs` that the code as written
+    could not reach (the three places above).
+  - §8's step 4 says "the allocation rows do not depend on" the source's type. That holds, but they did depend on
+    PAR's sequential arm keeping the sink, which this section did not say.
+- **Seen by reading, not fixed, not measured.** `prog-h-fold-site` reruns the site when a unit deopts (code 2),
+  after earlier units may already be combined into the accumulator. For a written `(reduce conj! (transient []) (map
+  f v))` that accumulator is the one transient `par-emit` binds once, and the rerun reduces into it again. The into
+  sites no longer share it (above); a transient INIT the author wrote still does.
+- **The parked tests, by reading.** "Meant to" says what the code is written to do; no row has been run.
+  - `u5_certificate_test.vs`: meant to turn any-source-dispatches, impure-stages, reduced-is-a-tag-for-a-literal-rf
+    and an-escaping-source-is-refused. the-ir-names-source-stages-and-sink stays red on `:vec`, `:source-count` and
+    `:map-kv` (the source's type, above).
+  - `u5_early_exit_test.vs`, `u5_legality_test.vs`, `u5_take_count_test.vs`, `u5_sources_certificate_test.vs`: meant
+    to turn whole; nothing in them needed new code by this reading.
+  - `u5_sources_test.vs`: meant to turn whole. Its take chain over an iterate needed the `zh-sp-f1-takes?` change.
+  - `u5_sink_only_test.vs`: the per-element rows of the vector, set and read-once deftests needed the `par-emit` and
+    `f1-has?` changes and are meant to turn. The absolute rows (`d0` ≤ 4, scalar sinks ≤ 4) depend on the split's
+    constant a call (the rerun thunk's closure, the go test's calls), which no reading settles.
+  - `u5_map_entries_test.vs`: meant to turn whole; nothing in it needed new code by this reading. Its references
+    are warmed and the key-filter row has its own reference (`m-kv-even`), which the 2026-12-12 grading asked for.
+
+**The second reading of the unit, and what it wrote (2026-12-18, ET, second wave). NOT BUILT, NOT TESTED.** The tree
+is the agents' worktree of 97c8a4f76d7 with the nine first-wave patches staged. Nothing in this entry has been
+compiled or run. The one check made is a paren count of each edited file (depth 0; `analyzer.vs` 2,649 top forms
+before, 2,664 after: one `def`, two `declare`s, twelve `defn`s; `macros.vs` 670 before and after; the new test file 71).
+Every sentence below about behavior is a reading of the code.
+
+- **The rerun over a mutated accumulator (the entry above, "Seen by reading, not fixed"): not reachable. No code is
+  changed for it.** The shape is as that entry says: for a site that is not an into (`own`), not the two-arity reduce
+  and whose INIT is no number literal, `par-emit` binds INIT once (`pi`), and both the engine's combine (`par-rf`:
+  `(F acc x)` over each slice's outputs) and the rerun thunk's sequential site (`seq-init`) use it. A written
+  `(reduce conj! (transient []) (map f v))` is such a site. What cannot happen is the rerun:
+  - `vs.core/prog-h-fold-site` (core.vs:18720) calls `(rerun)` only on a unit's code 2, and a unit answers 2 only
+    when its slice fn throws a value whose `:data` holds `:vs.fold/deopt` identical to `prog-h-fold-deopt-mark`
+    (core.vs:6838). The one producer of that value is `vs.core/prog-h-fold-deopt!` (core.vs:6840).
+  - Its callers, by a grep of `src/vs`: `prog-h-c9-arith` (core.vs:19417-19419), the slice fns of `prog-h-c9-vsum`
+    (19903) and `prog-h-xfc-slice` (19923), and the STEP `f6-c9-slice-form` writes (`analyzer.vs`). Each runs
+    inside a slice fn of its own C9 engine call, whose unit catches it — also on a worker, where
+    `prog--thread-pmap--2` (core.vs:6812) runs the same unit in line. C9's combine never throws it
+    (`prog-h-c9-arith-c`, `prog-h-c9-comb` answer `(reduced :vs.fold/c9-deopt)`).
+  - PAR's own slice fn is `(fn [c] (persistent! <F1's loop of (reduce conj! (transient []) CHAIN)>))`. F1's arms
+    (`auto-walk-fold`, `-f1-arm2`, `-f1-arm3`, `-f1-armc`, `-f1-armr`, `-f1-armg`) hold no deopt call; F6's
+    producer refuses `conj!` (`vs.macros/f6-combiner-op`: + * min max conj). That leaves the stage fns, and
+    `par-site?-judge` admits only stages `f1-step-pure?` calls pure: `throw` is impure, a call of an unknown
+    `vs.core/…` name is "unknown" (`f1-qverdict`), and unit 3's `eo-purity` reads a `:throw` label as impure.
+  - Where C9's fused slice holds a reduce PAR wraps, its STEP is PAR's F: `par-rf` runs it on the engine's caller,
+    outside every PAR unit, so its deopt passes through PAR's engine to the C9 unit that owns it.
+  - Every other bail in the lowering is decided before the first element (the door chain, `-f1-take-test` /
+    `-f1-lib`, `-f1-armr`'s int test, the `prog-h-kv-map?` arm, "lib") or goes on from where it is (`-f1-arm2`'s
+    element that is no int hands i and the accumulator to the boxed loop; F5's continuation). C9's own rerun starts
+    from an immutable INIT with persistent combiners: C9 takes no `conj!` and no user F (`f6-c9-sym-code`).
+  - The first wave's readings do not widen the set: `own` narrows it (an into has a builder of its own in each arm);
+    `every?` is a literal F that mentions `reduced`, and the count readings a number INIT in place
+    (`pl-par-refuses?`, `seq-init`); a site with the gen cursor is never split; `pl-transduce-lit` hands PAR the
+    same F and INIT the transduce handed it before, as a reduce.
+  - Pinned, parked: `u5_stops_test.vs` a-written-transient-accumulator-answers-its-unfused-twin (five written
+    transient reductions on both sides of 4,095, and a stage that holds a fold of its own).
+- **Seen by reading in the same place, not fixed, not measured.** The split's exception order is a slice's, not an
+  element's: a unit's exception is rethrown when F has been applied to whole slices before it and to no element of
+  its own slice. A stage that throws without `throw` in its row (a division by zero under `quot`: unit 3's rows and
+  F1's purity both read it silent) is a PAR stage; with an F that writes outside the fold, or a transient the
+  author keeps and reads after a `catch`, the elements of the failing slice before the failing one are missing
+  where the sequential loop had them. PAR's judgment stays `f1-step-pure?` (step 2's note); a rule for it (F's row
+  within `#{:alloc :read-cell}`, or the owned sink) changes which sites split, which the operator's 2026-12-11
+  ruling puts behind a measurement on a pair (`test/perf/pipelines/par_stop_bench.vs` is the instrument of the
+  nearest policy).
+- **The first wave's readings, each against what it must keep.** L: laziness the program can observe (an infinite or
+  side-effecting source, a take that must stop the source). R: reduced / early termination. A: a reducing fn's
+  arities. C: a chunked source. M: metadata. N: nil and the empty result.
+  - `f1-sink`, `(every? P C)`. L, C: C is a lazy chain (`f1-chain-arg?`), a chunked context, so the site passes
+    `f1-site0`'s rows gate (`pl-legal`); an impure stage leaves the form as written (readers s34). R: the loop
+    leaves at the first false with `(reduced false)`, an `:exit :tag`; the split never takes it
+    (`pl-par-refuses?`). **Not kept as written by the first wave, fixed here:** under rule 3 a stage that throws
+    on an element past the stop, inside the same chunk, throws in Clojure and never ran fused — see the next
+    point. A: the walk's own two-parameter literal. M: none (a boolean). N: `true` for an empty chain, `true` /
+    `false` whatever P answers; P is bound before C when it is a call (Clojure's argument order).
+  - `pl-sink-source`, `(count (sequence XF X))`. L, C: the view site's gate (`f1-view-site`: the rows' rule for a
+    sequence). R: none (a count reads everything); a take in XF is the loop's counter. **The named leftover of step
+    3 ("a stage in front of such a take that THROWS on the first element") was reachable through this reading and
+    is closed by the same fix:** a take stage with a throwing stage is no longer rule 3's. A: the walk's literal.
+    M: none. N: 0 for an empty view.
+  - `pl-sink-source`, the mapv / filterv nest (reached since `f1-has?`'s trigger). L: mapv and filterv are eager;
+    the nest ran the inner fn over every element before the outer saw one, so both rows must be silent (rule 2
+    alone) and both fns plain (`pl-plain-fn?`). R, A: none. C: an element context once it is an into. M: a fresh
+    vector either way. N: `[]` for nil or an empty source, in both.
+  - `pl-rf-clause` / `pl-transduce-lit`. L: an element context in Clojure too; INIT is reached before XF, so every
+    stage slot must be a symbol, a keyword, a fn literal or a number. R: `reduce` unwraps a reduced answer and the
+    one-arity is applied to the value, as `transduce` does; a take in XF goes through `f1-view-site`'s
+    `pl-take-open` (a count that is no literal above 0 leaves the form the transduce site it was: readers s45). A:
+    exactly one clause of two parameters and one of one, neither with `&`; a named literal, a lone params vector or
+    any element that is no clause answers nil; a zero-arity clause is carried by neither half and is never called
+    by a four-argument transduce. A clause's `recur` still targets its own arity. M: none. N: the completion gets
+    INIT for an empty source, as in Clojure.
+  - `par-emit`'s owned sink. Evaluating `(transient T)` at the engine's call or in the rerun, after the seed, is
+    not observable: T is an empty literal with no metadata (`pl-into-target`). Both arms hand `persistent!` a
+    builder. Order: the engine combines slices in source order (`prog-h-fold-site`).
+  - `f1-has?`'s triggers fire the walk and decide nothing.
+  - `zh-sp-f1-takes?`. The gen arm calls G as often as Clojure's Iterate does and builds no seq (`-f1-armg`); a
+    take is the loop's counter, so an infinite `(iterate g x)` is read as far as the take says.
+  - No first-wave definition was found with a wrong arity, a name that does not exist or a use before its
+    definition.
+- **Rule 3 is a whole-source rule. Written 2026-12-18, NOT BUILT, NOT TESTED** (`src/vs/analyzer.vs`:
+  `pl-reads-all?`, new, with `(declare f1-nored-f pl-nored? pl-sink-f?)`; `pl-legal`, changed). Rule 3's reason, "the
+  first exception thrown is the same element's in both orders", holds only when both orders read every element.
+  `pl-legal` now gives rule 3 only where nothing can stop the pipeline: no `take` / `take-while` kind, and F nil
+  (into's builder), a numeric reducer of core's (`pl-nored?` of `f1-nored-f`) or the walk's own counting fn
+  (`pl-sink-f?` "inc"). Any other F with a throwing stage is refused `:impure-stage` and runs as written — what
+  F1's purity gate did before the planner, where `throw` is impure. So `first`, `some`, `every?`, a written
+  `(reduced …)`, a named F, a take and a take-while over a stage whose row holds `:throw` keep Clojure's chunk
+  order. Rule 2 is untouched. The cost is fusion lost for a fn-literal or named F over a throwing stage, also where
+  that F never stops: a row cannot prove it (a callee may hand back a reduced); unit 1's result type of F could.
+  A stage that throws with no `:throw` in its row is outside this, as it is outside the rows.
+  Pinned, parked: `u5_stops_test.vs` a-stop-over-a-throwing-stage-keeps-the-chunk-order.
+- **Typed cursors for a let-bound local. Written 2026-12-18, NOT BUILT, NOT TESTED; no site is typed until unit 1's
+  reader is called.** No existing reader answers the type of a local at a walk position (`ty-summary` a qualified
+  var, `ty-slot-types` the last root's frame, `ty-infer-src` a whole source), so the code sits behind one call:
+  - `pl-local-ty [nm init locals ns]` (`analyzer.vs`): the one call to replace. It answers nil, no type, and every
+    reader then answers what it answered before. What it needs from unit 1: the type of ONE reader form in an
+    environment — `init`, the local's INIT form as written, analyzed with `locals` (name strings, F1's
+    over-approximated locals of that let) in scope and inferred — as the text `ty-read` reads (what `ty-summary`
+    answers), nil for none; callable at the walk, before the root holding the form is inferred; no write to
+    `ty-env`, `ty-frames` or `ty-order`.
+  - The walk's records: `pl-lets` (an atom, as the explain state), `pl-lets-push`, `pl-lets-kill`, `pl-let-rec`,
+    `pl-plain-let?`, `pl-lets-enter`, `pl-walk-kids` (now `f1-walk`'s walk of a form's children, both places);
+    `f1-walk-top` clears the records. A binding `s INIT` of core's `let` is recorded when s is a plain symbol, no
+    outer local has its name and the name is written once in the bindings vector; a record is dropped inside any
+    form that binds its name again.
+  - The readers: `pl-local-head`, `pl-vec-head?` (`:vec`, and `:tuple`, unit 1's type of a vector literal),
+    `pl-map-head?` (`:map`, and `:named`, its type of a keyword-keyed map literal); `pl-cursor` answers `"vec"`;
+    `pl-source-head` reads a local after a var, so `pl-source-counted?` says `:source-count` for one; `pl-ir` says
+    `:cursor :vec` with `:counted :static`, keeps it under PAR, and says `:map-kv` for a local of a map's type
+    under PAR too (the engine's go test passes for a vector or a line view alone, `prog-h-fold-counted?`).
+  - Under PAR: `pl-alias-emit` (new) lowers the sequential site with the seed's temp carrying the seed's record;
+    `par-emit` calls it.
+  - The emitter (`src/vs/macros.vs` `auto-walk-fold`): cursor `"vec"` is arm 2 behind one `rt-indexed?` test and
+    arm 3 behind that — no arm 1 helper, no range door, no map arm. §2.4 says arm 2 alone; the test stays until
+    the reader has been measured, and with it a wrong record (a binder the over-approximated locals miss, such as
+    `as->` under `->`) costs the seq walk and never an answer. The sized builder still asks `counted?`.
+  - Not written: the `Range` value, `:str` and `:list` cursors of §2.4. Each is a new arm of the emitter over a
+    kernel walk (`rt-range-parts`, `rt-reduce-str`, `rt-reduce-list`) that no row of §5 or test of §4 reads, and
+    none can be checked without a pair.
+  - Pinned, parked: `u5_stops_test.vs` a-let-bound-source-answers-its-unfused-twin (ten let-bound sources, six of
+    them shadowed).
+- **Existing definitions whose behavior changed.** `pl-legal` (above). `pl-ir`: a var whose summary is `:named` is
+  now `:map-kv` where `:map` was (when the readers allow the arm; the arm itself is tested at run time).
+  `f1-walk`, `f1-walk-top`, `pl-cursor`, `pl-source-head`, `par-emit`, `auto-walk-fold`: no change while
+  `pl-local-ty` answers nil, by reading.
+- **Found wrong in this spec.** §2.5 rule 3 did not say it is a whole-source rule (a sentence is added there).
+  §2.4's `Vec a` row reads `:vec` off unit 1's `Vec`; unit 1 types a vector literal `:tuple` and a keyword-keyed
+  map literal `:named` (`analyzer.vs` `ty-gen`, the "vector" and map arms), which the certificate test's c-vec and
+  c-map need read as a vector and a map.
+- **The parked tests, by reading.** "Meant to" says what the code is written to do; no row has been run.
+  - `u5_stops_test.vs` (new; 3 deftests, gap ids TS-U5.1 and TS-U5.4). Its `threw?` rows and two written values are
+    Clojure's by reading, and take the JVM re-check.
+  - `u5_certificate_test.vs` the-ir-names-source-stages-and-sink: its `:vec`, `:source-count` and `:map-kv` rows
+    are meant to turn once `pl-local-ty` calls unit 1's reader and that reader answers `:tuple` for `[1 2 3 4]`
+    and `:named` for `{:a 1 :b 2}`. Until then they stay red.
+  - `u5_readers_test.vs`, `u5_legality_test.vs`, `u5_early_exit_test.vs`, `u5_take_count_test.vs`: no row of them
+    has a stage with `:throw` in its row under a stop, by reading, so the rule 3 change moves none.
+
+### A `take` of no elements at the first stage reads nothing, 2026-12-18 (read from the code, NOT BUILT, NOT TESTED)
+
+- **The difference.** Clojure's `take` transducer with a count of zero or less still receives one input before it
+  answers reduced, so `(sequence (comp (take 0) …) src)` realizes the first element of `src`. The fused pipeline reads
+  none when that `take` is stage 0: `pl-take-never` starts its scan at stage index 1.
+- **Where it shows.** Only where realizing the first element can be seen: a lazy source whose first element has an
+  effect, or one that throws. A vector or range source answers the same either way.
+- **Older than wave 1 and untouched by it.** It is not fixed here. The pin that would show it is a `take 0` at stage 0
+  over `(map boom0 v)` as the source, read against `no-fuse`; it is run with the pipelines' tests on the second build,
+  and the fix (stage 0 joins `pl-take-never`'s scan only when the source is silent, else the plan is refused) is
+  written against that measurement.

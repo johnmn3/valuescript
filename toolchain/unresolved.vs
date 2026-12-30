@@ -249,7 +249,7 @@
         members (loop [i 0 by-key {} by-tail {}]
                   (if (< i nrows)
                     (if (and (= (symtab/row-kind t i) 1) (= (symtab/row-sig t i) 0))
-                      (let [k (symtab/row-key t i) tl (subs k (+ 1 (.lastIndexOf k "/"))) p (symtab/row-params t i)]
+                      (let [k (symtab/row-key t i) tl (vs.core/byte-subs k (+ 1 (.lastIndexOf k "/"))) p (symtab/row-params t i)]
                         (recur (+ i 1) (assoc by-key k (conj (get by-key k []) [p k])) (assoc by-tail tl (conj (get by-tail tl []) [p k]))))
                       (recur (+ i 1) by-key by-tail))
                     {:by-key by-key :by-tail by-tail}))

@@ -229,13 +229,13 @@
       (do (println "cohost-boot: bench-emit failed (" (str w "/bench-emit.log") ")") 1)
       (let [t (slurp out)
             i (.indexOf t prog-mark)
-            core (when (>= i 0) (subs t 0 i))
+            core (when (>= i 0) (vs.core/byte-subs t 0 i))   ;; i is a byte index (.indexOf in a `vs.` namespace); UN §2.6
             vend (slurp (str vs "/vendor/cohost-core/src/cohost/core.vs"))]
         (cond (< i 0) (do (println "cohost-boot: bench-emit wrote no cohost-bench.cases module") 1)
               ;; the program's run must not have changed the core it compiles against
               (not= core vend) (do (println "cohost-boot: bench-emit's cohost.core differs from vendor/cohost-core (" (count core) "vs"
                                             (count vend) "chars): re-emit the core, or the program refers names it lacks") 1)
-              :else (do (spit (str w "/bench_stock_program.vs") (str/replace (subs t (+ i (count prog-mark))) "(ns cohost-bench.cases" "(ns cohost-bench.stock"))
+              :else (do (spit (str w "/bench_stock_program.vs") (str/replace (vs.core/byte-subs t (+ i (vs.core/byte-count prog-mark))) "(ns cohost-bench.cases" "(ns cohost-bench.stock"))
                         (println "cohost-boot: bench-emit: the core is vendor/cohost-core's, byte for byte; the stock side ->" (str w "/bench_stock_program.vs"))
                         0))))))
 

@@ -7,6 +7,8 @@
      · `cd <dir>` and `export NAME=value` are directives (the runner changes its directory / environment);
      · leading NAME=value words are that command's own environment;
      · a word starting with # ends it; a comment `# exit N` is the expected exit code (default 0);
+     · a comment `# refused <text>` expects a refusal: the step holds when the command exits non-zero and <text> is
+       in its stdout or its stderr (the exit code and the expected-stdout lines are not compared);
      · words split on blanks; '…' and \"…\" group; $NAME and ${NAME} expand outside single quotes.
    Expected stdout: none written = not compared; else line for line (trailing blanks ignored), where a line `...`
    matches any number of lines."
@@ -60,17 +62,26 @@
     (let [v (parse-long (str/trim (subs comment 5)))] (if (number? v) v 0))
     0))
 
+(defn- expected-refusal
+  "the <text> of a `# refused <text>` comment, else nil (type-system unit 4: the caps example's compile refusal;
+   written 2026-12-18, NOT BUILT, NOT TESTED)"
+  [comment]
+  (when (and comment (str/starts-with? comment "refused "))
+    (let [t (str/trim (subs comment 8))] (when (seq t) t))))
+
 (defn step
   "a command line (without its `$ `) read against lookup: {:cd dir} | {:export [NAME value]} |
-   {:argv [..] :env {..} :exit n}; nil for an empty line"
+   {:argv [..] :env {..} :exit n}, with :refused text when its comment is `# refused <text>`; nil for an empty line"
   [s lookup]
   (let [{:keys [words comment]} (tokenize s lookup)]
     (cond
       (empty? words) nil
       (= "cd" (first words)) {:cd (second words)}
       (= "export" (first words)) {:export (assignment (second words))}
-      :else (let [env (into {} (map assignment (take-while assignment words)))]
-              {:argv (vec (drop-while assignment words)) :env env :exit (expected-exit comment)}))))
+      :else (let [env (into {} (map assignment (take-while assignment words)))
+                  m {:argv (vec (drop-while assignment words)) :env env :exit (expected-exit comment)}
+                  r (expected-refusal comment)]
+              (if r (assoc m :refused r) m)))))
 
 (defn- close
   "a step done: its trailing blank expected lines dropped (the blank before a fence is layout, not output)"

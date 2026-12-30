@@ -69,7 +69,7 @@
    "VS_UNRESOLVED" "VS_REPL" "VS_CORE_MODULES_CACHE" "VS_JAVA_SRC" "VS_JAVA_ROOTS" "VS_JAVA_QUOTED" "VS_SRC_CACHE"
    "VS_SRC_INDEX_BUDGET" "VS_SRC_INDEX_JOBS" "VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d"
    "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE"
-   "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"
+   "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"
    ;; lever T1's switch (jit_wasm.vs w5-f3-read-mask bit 2048), forwarded by build.vs guest-env-args: unread here, the
    ;; front never saw it and the compile ran without T1 (MEASURED 2026-12-03, pair 08eb915035051988: byte-equal modules)
    "VS_T1"
@@ -104,7 +104,11 @@
    ;; the heavy-job lock a release cut takes around each of its processes (vs.main.compose/heavy-lock). MEASURED absent
    ;; before (2026-12-13, 3:27 PM ET): VS_HEAVY_LOCK=<a held file> bin/vs release cut --each ran cut-plan at once —
    ;; the variable was read from the context and never reached it
-   "VS_HEAVY_LOCK"])
+   "VS_HEAVY_LOCK"
+   ;; type-system unit 8 (U8 §2.1; written 2026-12-18, NOT BUILT): the per-pass A/B switch and the pass switches
+   ;; build.vs guest-env-args forwards since step 1. Read from the context, so unread until listed (VS_T1's defect,
+   ;; above): by source, front.vs:25 builds the context from this list alone, so VS_SHAPE_OFF=<key> reached no compile
+   "VS_SHAPE_OFF" "VS_ZH" "VS_SBV" "VS_KSR" "VS_PAR" "VS_F3i"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 

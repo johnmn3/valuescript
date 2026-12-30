@@ -83,7 +83,7 @@
   expand-deftype-leg-kh* is-transducible? auto-walk-form auto-walk-list auto-walk-def auto-walk-defn
   auto-walk-doseq auto-walk-dotimes auto-walk-fn auto-walk-for auto-walk-let
   shape-walk amap-core areduce-core builtin-macro-name? defstruct-core memfn-core proxy-core pvalues-core while-core
-  with-open-core -auto-par-refusal -group-refusal builtin-macro-form? expand-by-name path-thread purity-infer
+  with-open-core -auto-par-refusal -group-refusal builtin-macro-form? expand-by-name path-thread
   transducify-auto-par)
 
 (defn- -obj-set [o k v] (do (aset o k v) o))
@@ -4492,14 +4492,24 @@
                                (-list4 (-sym "if") rp-t
                                        (-f1-armc site-cx rp-t init-t)
                                        (-f1-arm3 site-cx s-t init-t)))))
+        ;; "vec" (type-system unit 5, §2.4; analyzer.vs pl-cursor; written 2026-12-18, second wave: NOT BUILT, NOT
+        ;; TESTED): a source whose TYPE is a vector's is arm 2 behind the one door that proves it at run time, and
+        ;; arm 3, the seq walk — right for any seqable — where that door fails; no arm 1 (the analyzer hands no
+        ;; helper), no range door, no map arm. The door stays until unit 1's reader of a local's type has been
+        ;; measured: with it a wrong type costs the seq walk, never an answer. The chain above is then not used.
+        arms1 (if (-val-eq cursor "vec")
+                (-list4 (-sym "if") (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") s-t)
+                        (-f1-arm2 site-cx s-t init-t)
+                        (-f1-arm3 site-cx s-t init-t))
+                arms0)
         ;; "lib" (analyzer.vs pl-stepless-kv?: a step-less reduce the map read alone made a site): any other source is
         ;; core's (reduce F INIT s), as it was before; so is the whole site when the arm could not be written (no arm 1)
         lib? (-val-eq kv-mark "lib")
         lib (if lib? (-list4 (-core-sym "reduce") (-fnth (-fnth views 0) 0) init-t s-t) nil)
         arms (cond
-               (nil? kv-arm) (if lib? lib arms0)
+               (nil? kv-arm) (if lib? lib arms1)
                :else (-list4 (-sym "if") (-list2 (vs.reader-host/sym "prog-h-kv-map?" "vs.core") s-t) kv-arm
-                             (if lib? lib arms0)))
+                             (if lib? lib arms1)))
         has-helper (if (or two (> (vs.form-runtime/formCount sts) 0) rng? gen? lib?) false (reader-symbol? helper))
         lp-t (-f1-t "lp" k)
         fold (cond
@@ -4546,8 +4556,6 @@
                (-f1-helper hcx helper (-fnth views 4))
                false)]
     (-vec2 site hdef)))
-
-(declare inferPurity)
 
 (def f6-mode (atom 0))
 
@@ -5172,8 +5180,6 @@
         nil
         out))))
 
-(declare inferPurity)
-
 
 
 ;; ── M08 · clojure.test (deftest / testing / is / are / when-var-exists /
@@ -5563,7 +5569,7 @@
 ;; ── ANALYSIS HELPERS ──────────────────────────────────────────────────
 ;;
 ;; Everything below serves analysis rather than expanding a macro: the
-;; purity inferer (inferPurity + PURE/IMPURE rosters), the auto-deftype
+;; purity rosters (PURE / IMPURE, read by purity-sym), the auto-deftype
 ;; shape walker (shape-walk: a structure-aware walk; its shape-cache arms were deleted — no form sets
 ;; `opts "shapeCache"`, A-RECORDS 2026-10-31), the list / vector
 ;; constructors (makeList / makeVector), the fusion-flag metadata reader
@@ -5571,7 +5577,7 @@
 ;; (`-transducible-head?` / `is-transducible?`).
 ;;
 ;; DATA CONTRACTS: readFusionFlags returns a plain JS object with only
-;; present flags; inferPurity returns "pure"
+;; present flags; purity-sym returns "pure"
 ;; | "impure" | "unknown".
 ;;
 ;; ═══════════════════════════════════════════════════════════════════════
@@ -5645,7 +5651,11 @@
                 nil))
             out))))))
 
-;; ── purity inference (inferPurity and its helpers) ────────────────────
+;; ── the purity rosters ────────────────────────────────────────────────
+;; purity-infer, purity-infer2 and inferPurity (the form walk over these rosters, with purity-fn / -defn / -let,
+;; purity-join-children and purity-sym-meta) retired here (type-system unit 8, row 11; written 2026-12-18, NOT BUILT,
+;; NOT TESTED): nothing in src/ called them, and a form's purity is unit 3's effect row (vs.analyzer eo-purity,
+;; eo-purity-of-form). purity-sym and purity-join stay: vs.analyzer's f1-core-verdict and f1-join read them.
 
 ;; The pure-builtin name set, in a fixed order. `cond`-over-`-val-eq` for
 ;; the same two reasons as `-m08-missing-var?` above: no var read from its
@@ -5898,14 +5908,6 @@
     (-val-eq nm "throw") true
     :else false))
 
-
-;; the empty locals set, as a zero-arg member rather than a module-level
-;; `def` (a var read from `purity-infer`). The MACROSTATE atoms are the
-;; only module-level defs, by design: they are the mutable state the
-;; header describes.
-;; A FRESH value per call is safe: the locals set is a value, never
-;; mutated (see THE LOCALS SET IS A VALUE below).
-(defn- -empty-locals [] (-vec0))
 
 (defn purity-join [a b]
   (if (or (-val-eq a "impure") (-val-eq b "impure"))
@@ -9244,17 +9246,6 @@
     (.get c k)
     (aget c k)))
 
-;; ^:pure/^:impure on a symbol's side-table meta → "pure"|"impure"|nil
-(defn purity-sym-meta [form]
-  (if (reader-symbol? form)
-    (let [m (vs.reader-host/symMeta form)]
-      (if (-truthy? m)
-        (if (-truthy? (-js-get m "pure"))
-          "pure"
-          (if (-truthy? (-js-get m "impure")) "impure" nil))
-        nil))
-    nil))
-
 ;; symbol-reference purity
 (defn purity-sym [s locals cache]
   (let [nm (reader-symbol-name s)]
@@ -9280,139 +9271,6 @@
                     (if (and (-truthy? cache) (-cache-has? cache bare))
                       (-cache-get cache bare)
                       "unknown")))))))))))
-
-;; join of purity-infer over form[i..]. Early-exits on impure (impure
-;; absorbs, so the result is the same as a full join).
-(defn purity-join-children [form i locals cache]
-  (let [n (vs.form-runtime/formCount form)]
-    (loop [j i v "pure"]
-      (if (< j n)
-        (let [v2 (purity-join v (purity-infer (-fnth form j) locals cache))]
-          (if (-val-eq v2 "impure") "impure" (recur (+ j 1) v2)))
-        v))))
-
-;; (fn …) / (fn* …)
-(defn purity-fn [form locals cache]
-  (let [n (vs.form-runtime/formCount form)
-        idx (if (and (< 1 n) (reader-symbol? (-fnth form 1))) 2 1)
-        base locals]
-    (if (and (< idx n) (vs.form-runtime/isVector (-fnth form idx)))
-      (purity-join-children form (+ idx 1) (add-binding-locals (-fnth form idx) base) cache)
-      (loop [i idx v "pure"]
-        (if (< i n)
-          (let [arity (-fnth form i)]
-            (if (and (vs.form-runtime/isList arity)
-                     (> (vs.form-runtime/formCount arity) 0)
-                     (vs.form-runtime/isVector (-fnth arity 0)))
-              (let [al (add-binding-locals (-fnth arity 0) base)]
-                (recur (+ i 1) (purity-join v (purity-join-children arity 1 al cache))))
-              (recur (+ i 1) v)))
-          v)))))
-
-;; (defn name docstring? meta? [args] body…)
-(defn purity-defn [form locals cache]
-  (let [n (vs.form-runtime/formCount form)
-        i1 (if (< 1 n) 2 1)
-        i2 (if (and (< i1 n) (analyzer-string? (-fnth form i1))) (+ i1 1) i1)
-        i3 (if (and (< i2 n) (form-map? (-fnth form i2))) (+ i2 1) i2)]
-    (if (and (< i3 n) (vs.form-runtime/isVector (-fnth form i3)))
-      (let [nl (add-binding-locals (-fnth form i3) locals)]
-        (purity-join-children form (+ i3 1) nl cache))
-      "unknown")))
-
-;; (let/loop/binding/…-let/…-some [bindings] body…)
-(defn purity-let [form locals cache]
-  (if (or (< (vs.form-runtime/formCount form) 2) (not (vs.form-runtime/isVector (-fnth form 1))))
-    (purity-join-children form 1 locals cache)
-    (let [bindings (-fnth form 1)
-          nb (vs.form-runtime/formCount bindings)]
-      ;; sequential let: each init sees the names bound before it; the body sees all.
-      (loop [i 0 v "pure" nl locals]
-        (if (< i nb)
-          (if (< (+ i 1) nb)
-            (let [v2 (purity-join v (purity-infer (-fnth bindings (+ i 1)) nl cache))
-                  nl2 (add-binding-locals (-fnth bindings i) nl)]
-              (recur (+ i 2) v2 nl2))
-            (recur (+ i 2) v nl))
-          (purity-join v (purity-join-children form 2 nl cache)))))))
-
-;; scalar / compound dispatch — inferPurity's body after the metadata
-;; overrides
-(defn purity-infer2 [form locals cache]
-  (if (-nil-or-bool? form)
-    "pure"
-    (if (vs.form-runtime/isNumberForm form)
-      "pure"
-      (if (reader-keyword? form)
-        "pure"
-        (if (analyzer-string? form)
-          (if (reader-symbol? form) (purity-sym form locals cache) "pure")
-          (if (not (-coll-form? form))
-            "unknown"
-            (if (or (vs.form-runtime/isVector form) (vs.reader-host/isSet form) (form-map? form))
-              (purity-join-children form 0 locals cache)
-              (if (not (vs.form-runtime/isList form))
-                "unknown"
-                (if (-val-eq (vs.form-runtime/formCount form) 0)
-                  "pure"
-                  (let [head (-fnth form 0)
-                        head-name (if (reader-symbol? head) (reader-symbol-name head) nil)]
-                    (if (-val-eq head-name "quote")
-                      "pure"
-                      (if (-val-eq head-name "throw")
-                        "impure"
-                        (if (or (-val-eq head-name "fn") (-val-eq head-name "fn*"))
-                          (purity-fn form locals cache)
-                          (if (or (-val-eq head-name "let") (-val-eq head-name "loop") (-val-eq head-name "binding")
-                                  (-val-eq head-name "when-let") (-val-eq head-name "if-let")
-                                  (-val-eq head-name "when-some") (-val-eq head-name "if-some"))
-                            (purity-let form locals cache)
-                            (if (or (-val-eq head-name "do") (-val-eq head-name "when") (-val-eq head-name "when-not")
-                                    (-val-eq head-name "if") (-val-eq head-name "cond") (-val-eq head-name "condp")
-                                    (-val-eq head-name "case") (-val-eq head-name "try") (-val-eq head-name "recur"))
-                              (purity-join-children form 1 locals cache)
-                              (if (-val-eq head-name "def")
-                                (if (>= (vs.form-runtime/formCount form) 3)
-                                  (purity-infer (-fnth form 2) locals cache)
-                                  "pure")
-                                (if (or (-val-eq head-name "defn") (-val-eq head-name "defn-"))
-                                  (purity-defn form locals cache)
-                                  (if (and (reader-symbol? head) (js-interop-sym? (reader-symbol-name head)))
-                                    "impure"
-                                    (let [hv (if (reader-symbol? head)
-                                               (purity-sym head locals cache)
-                                               (purity-infer head locals cache))]
-                                      (if (-val-eq hv "impure")
-                                        "impure"
-                                        (let [n (vs.form-runtime/formCount form)]
-                                          (loop [i 1 v hv]
-                                            (if (< i n)
-                                              (let [v2 (purity-join v (purity-infer (-fnth form i) locals cache))]
-                                                (if (-val-eq v2 "impure")
-                                                  "impure"
-                                                  (recur (+ i 1) v2)))
-                                              v)))))))))))))))))))))))
-
-;; internal recursion entry: ^:pure/^:impure overrides first (both the
-;; form-level flags and the symbol side-table), then the dispatch
-(defn purity-infer [form locals cache]
-  (let [flags (readFusionFlags form)]
-    (if (-truthy? (-js-get flags "pure"))
-      "pure"
-      (if (-truthy? (-js-get flags "impure"))
-        "impure"
-        (let [sm (purity-sym-meta form)]
-          (if (-truthy? sm)
-            sm
-            (purity-infer2 form locals cache)))))))
-
-;; PUBLIC — inferPurity(form, ctx): ctx carries {locals, cache}
-(defn inferPurity [form ctx]
-  (let [locals (if (and (-truthy? ctx) (-truthy? (-js-get ctx "locals")))
-                 (-js-get ctx "locals")
-                 (-empty-locals))
-        cache (if (-truthy? ctx) (-js-get ctx "cache") nil)]
-    (purity-infer form locals cache)))
 
 ;; ── transducible-head roster ──────────────────────────────────────────
 ;; NOTE 'interpose' is deliberately absent: the fused interpose xform

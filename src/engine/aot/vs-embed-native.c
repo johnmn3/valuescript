@@ -1567,14 +1567,25 @@ static int in_closed;
 static int image_exit = -1;
 static pthread_mutex_t rows_mu = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t rows_cv = PTHREAD_COND_INITIALIZER;
-static char linebuf[1 << 16];
-static size_t linelen;
+/* THE ROW'S LINE: grown to the row. It was `char linebuf[1 << 16]`, and a byte past 65,535 was dropped with no word:
+ * three type lines of the records at 97c8a4f76d7 (eve.atom/mmap-swap!, register-name!, mmap-compare-and-set!) end
+ * mid-token at 65,518 bytes of `<name> <text>`, which with the dump's `F <4-digit id> 0 0 0 0 0 ` is that 65,535. A row
+ * is now passed on whole at any length; with no memory for it the run ends by name, it is never cut. */
+static char *linebuf;
+static size_t linelen, linecap;
 static int want_id = -1, got_term;
 static char want_tags[4];
 static int last_nrec, cur_first_k = -1;
 static int req_fed, exec_load_abi, req_nrec0;
 static void line_byte(unsigned char c) {
-  if (c != '\n') { if (linelen < sizeof linebuf - 1) linebuf[linelen++] = c; return; }
+  if (linelen + 1 >= linecap) {               /* room for this byte and the terminator */
+    size_t nc = linecap ? linecap * 2 : (size_t) 1 << 16;
+    char *nb = realloc(linebuf, nc);
+    if (!nb) die("row-too-long: no memory for a session row's line (the row is not cut: the run ends here)");
+    linebuf = nb;
+    linecap = nc;
+  }
+  if (c != '\n') { linebuf[linelen++] = c; return; }
   linebuf[linelen] = 0;
   row("%s", linebuf);
   pthread_mutex_lock(&rows_mu);

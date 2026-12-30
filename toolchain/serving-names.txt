@@ -159,7 +159,6 @@ vs.jit-wasm/ir-set-bang-target
 vs.jit-wasm/ir-set-bang-val
 vs.jit-wasm/ir-type-key
 vs.jit-wasm/param-slot
-vs.macros/inferPurity
 vs.reader/read-string
 vs.reader/vs-find-max-arg
 vs.core/-c2-hash-map0

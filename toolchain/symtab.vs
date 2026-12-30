@@ -24,7 +24,7 @@
 
 (defn- die [msg] (println (str "symtab: " msg)) (System/exit 2))
 
-(defn- basename [p] (let [i (.lastIndexOf p "/")] (if (< i 0) p (subs p (inc i)))))
+(defn- basename [p] (let [i (.lastIndexOf p "/")] (if (< i 0) p (vs.core/byte-subs p (inc i)))))   ;; a byte index, a byte cut (UN §2.6)
 
 (defn- stem [p] (if (.endsWith p ".wasm") (subs p 0 (- (count p) 5)) p))
 

@@ -43,7 +43,7 @@
    adapters, TRIP! throws, legs), a language namespace's closure members — follows the walk (MEASURED: dropping the 380
    ROW/ adapters the program-level readings never see reached lost 478 of the core's 493 closures, and S0 trapped)"
   [nm keep]
-  (let [sl (.indexOf nm "/") ns (if (>= sl 0) (subs nm 0 sl) "")]
+  (let [sl (.indexOf nm "/") ns (if (>= sl 0) (vs.core/byte-subs nm 0 sl) "")]
     (cond (.startsWith nm "program/rx:") "rx"
           (link-name? nm) nil
           (= ns "vs.core") (when-not (contains? keep nm) "lib")
@@ -64,7 +64,7 @@
 (defn- compiler-member? "is the named function a member of one of the compiler's namespaces" [nm]
   (if (nil? nm)
     false
-    (let [sl (.indexOf nm "/")] (and (> sl 0) (contains? compiler-namespaces (subs nm 0 sl))))))
+    (let [sl (.indexOf nm "/")] (and (> sl 0) (contains? compiler-namespaces (vs.core/byte-subs nm 0 sl))))))
 
 (defn- digits? "are the bytes [a, n) of s decimal digits, at least one" [s a]
   (let [n (vs.core/byte-count s)]

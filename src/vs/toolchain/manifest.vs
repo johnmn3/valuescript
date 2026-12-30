@@ -437,7 +437,7 @@
                       t)))]
     (apply str
            (map (fn [q]
-                  (let [i (.indexOf q "/") ns (if (< i 0) q (subs q 0 i)) nm (if (< i 0) "" (subs q (inc i)))
+                  (let [i (.indexOf q "/") ns (if (< i 0) q (vs.core/byte-subs q 0 i)) nm (if (< i 0) "" (vs.core/byte-subs q (inc i)))   ;; byte cuts at a byte index (UN §2.6)
                         path (some (fn [e] (when (= (first e) ns) (second e))) ns-file)
                         t (if (nil? path) :no-file (table path))
                         f (if (= t :no-file) nil (form-text t nm))]
@@ -452,7 +452,7 @@
   "member q's digest in a tree of member digests (<tree>/<file>.members, the driver's `members` output for each corpus
    file at a commit): the digest, `absent` when no form defines it, `no-file` when the file is not in the tree"
   [tree cache q]
-  (let [i (.indexOf q "/") ns (if (< i 0) q (subs q 0 i)) nm (subs q (inc i))
+  (let [i (.indexOf q "/") ns (if (< i 0) q (vs.core/byte-subs q 0 i)) nm (vs.core/byte-subs q (inc i))
         path (some (fn [e] (when (= (first e) ns) (second e))) ns-file)]
     (if (nil? path)
       "no-file"
@@ -482,8 +482,8 @@
   [names-text]
   (let [ks (keep (fn [l] (let [t (.indexOf l "\t")]
                            (when (>= t 0)
-                             (let [nm (subs l (inc t)) s (.indexOf nm "/")]
-                               (if (>= s 0) (subs nm 0 s) (let [c (.indexOf nm ":")] (if (>= c 0) (subs nm 0 c) nm)))))))
+                             (let [nm (vs.core/byte-subs l (inc t)) s (.indexOf nm "/")]
+                               (if (>= s 0) (vs.core/byte-subs nm 0 s) (let [c (.indexOf nm ":")] (if (>= c 0) (vs.core/byte-subs nm 0 c) nm)))))))
                  (lines names-text))
         order (vec (distinct ks))
         ix (b/str-index order)
@@ -571,10 +571,10 @@
       [nil []]
       (let [[tsha names retyped]
             (reduce (fn [[tsha names retyped] l]
-                      (cond (starts? l "# template ") [(let [r (subs l 11) e (.indexOf r " ")] (if (< e 0) r (subs r 0 e))) names retyped]
+                      (cond (starts? l "# template ") [(let [r (subs l 11) e (.indexOf r " ")] (if (< e 0) r (vs.core/byte-subs r 0 e))) names retyped]
                             (starts? l "# retyped ") [tsha names (into retyped (split-commas (subs l 10)))]
                             (or (blank? l) (starts? l "#")) [tsha names retyped]
-                            :else (let [t (.indexOf l "\t") rest (if (< t 0) "" (subs l (inc t)))]
+                            :else (let [t (.indexOf l "\t") rest (if (< t 0) "" (vs.core/byte-subs l (inc t)))]
                                     [tsha (into names (split-commas rest)) retyped])))
                     [nil [] #{}] (lines (file/read-file p)))]
         [tsha (vec (remove (fn [n] (contains? retyped n)) names))]))))

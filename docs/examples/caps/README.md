@@ -19,6 +19,7 @@ docs/examples/caps/
 ├── caps.inferred.edn     the set the module is held to (drift rule: proven ⊆ inferred)
 ├── caps.modules.edn      the module the program ships: caps.wasm
 ├── bazel.lock.edn        the lockfile: the proven :caps, written by build-lock (do not edit by hand)
+├── refused.vs            (ns caps.refused): the same grant and one definition outside it, which the compile refuses
 └── src/caps/main.vs      (ns caps.main): the grant, one granted check, one refused check
 ```
 
@@ -43,21 +44,26 @@ refused by name before anything runs, and the exit code is 3.
 
 The ns form declares the same grant, `^{:vs/grant {:clock :system :random :system :stdio true}}`. The compile holds
 every definition of the program to it (`docs/type-system/U4-capabilities.md` §2.5), so a definition that reaches the
-HTTP client is a compile error, not a run-time refusal. Add one to a copy of the program:
+HTTP client is a compile error, not a run-time refusal. `refused.vs`, beside this README, is the program's ns form
+with one such definition:
 
 ```clojure
-(ns ^{:vs/grant {:clock :system :random :system :stdio true}} caps.main
-  (:require [clojure.string :as str]
-            [vs.host.roots :as roots]
-            [vs.cap :as cap]))
-…
+(ns ^{:vs/grant {:clock :system :random :system :stdio true}} caps.refused
+  (:require [vs.cap :as cap]))
+
 (defn get-page [c req] (cap/send-request c req))
 ```
 
 and `vs compile` refuses it, naming the definition, the capability, the ceiling and the path to it:
 
+```console
+$ vs compile refused.vs -o refused.wasm   # refused CAP REFUSED: caps.refused/get-page reaches wasi:http/outgoing-handler outside its ceiling (grant of caps.refused)
 ```
-CAP REFUSED: caps.main/get-page reaches wasi:http/outgoing-handler outside its ceiling (grant of caps.main); path caps.main/get-page -> vs.cap/send-request
+
+The whole line reads:
+
+```
+CAP REFUSED: caps.refused/get-page reaches wasi:http/outgoing-handler outside its ceiling (grant of caps.refused); path caps.refused/get-page -> vs.cap/send-request
 ```
 
 The program as written compiles: asking `check-world!` for a capability passes data, and asking is not reaching.

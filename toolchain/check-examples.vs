@@ -1,7 +1,9 @@
 (ns vs.tool.check-examples
   "check-examples — R6's proof that every example project's README runs as written: each ```console step of
    <vsroot>/<example>/README.md (read by vs.toolchain.readme-cmds) is run here, word for word, and its exit code
-   and stdout are checked against the README.
+   and stdout are checked against the README. A step whose comment is `# refused <text>` is a REFUSAL RUN (type-system
+   unit 4, the caps example's over-ceiling compile; written 2026-12-18, NOT BUILT, NOT TESTED): it holds when the
+   command exits non-zero (not the cap's 124) and <text> is in its stdout or its stderr.
 
        vs-aot --host --inherit-env --dir /::/ check-examples.wasm <vsroot> <example>…     (example: docs/examples/hello)
 
@@ -36,7 +38,7 @@
 
 (defn- run-step
   "one command step: true when it held"
-  [st {:keys [line cmd out]} {:keys [argv env exit]}]
+  [st {:keys [line cmd out]} {:keys [argv env exit refused]}]
   (let [t0 (now-ms)
         r (host/proc-run (into ["timeout" (str cap-seconds)] argv)
                          {:cwd (:cwd st) :env (merge (:env st) env {"PWD" (:cwd st)})
@@ -44,10 +46,14 @@
         secs (quot (- (now-ms) t0) 1000)
         code (:exit r)
         timed-out (and (= 124 code) (not= 124 exit))
-        ok (and (not timed-out) (= exit code) (rc/out-matches? out (:out r)))]
+        said (and refused (or (str/includes? (str (:out r)) refused) (str/includes? (str (:err r)) refused)))
+        ok (if refused
+             (boolean (and (number? code) (not= 0 code) (not= 124 code) said))
+             (and (not timed-out) (= exit code) (rc/out-matches? out (:out r))))]
     (println (str "  " (if ok "PASS" "FAIL") "  README:" line "  $ " cmd "  (" secs " s, exit " code ")"))
     (when-not ok
       (cond timed-out (println (str "        over the " cap-seconds " s cap (timeout 124)"))
+            refused (println (str "        expected a refusal: a non-zero exit, and on stdout or stderr: " refused))
             (not= exit code) (println (str "        expected exit " exit))
             :else (do (println "        expected stdout:") (doseq [l out] (println (str "          " l)))))
       (println (str "        stdout: " (clip (:out r) 600)))

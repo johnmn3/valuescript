@@ -161,6 +161,19 @@
 
 (defn- last-line [t] (last (remove (fn [l] (= l "")) (s/text-lines (or t "")))))
 
+;; THE DIGEST MEMO: a file's sha256 is taken once in this process, kept by its stat (device, inode, size, mtime). A
+;; compiled program gives no read back, and the harvest that first meets a builder read it whole four times (the image
+;; lookup, the image's key, the lookup after the make, the minter) and its image twice (the key, THE CHECK). MEASURED
+;; 2026-12-19 5:29 AM ET (builder a110cc08e1293196, 49,905,179 B, its image 231,526,048 B, this program compiled by that
+;; builder): the round's session ended clean (0 E rows, harvest.rows written) and the tool died `out of memory: no memory
+;; left in the slab, building a runtime block` at the minter's read. The same builder read alone in a loop: 38 reads
+;; fit, the 39th died so.
+(def ^:private shas (atom {}))
+
+(defn- file-sha [p]
+  (let [k (str p "|" (image/stat-key p)) h (get @shas k)]
+    (if h h (let [d (s/sha (slurp p))] (swap! shas assoc k d) d))))
+
 (defn- builder!
   "[path built? refused] — session-start.py ensure_builder_cwasm: the builder's precompiled image from THE IMAGE cache
    (vs.toolchain.image lookup); absent, made here once (image make!) and looked up again; refused or unbuildable, the
@@ -168,13 +181,13 @@
   [c]
   (if (or (:no-cwasm c) (:aot c))
     [(:builder c) false nil]
-    (let [b (:builder c) r (image/lookup b)]
+    (let [b (:builder c) r (image/lookup b file-sha nil)]
       (case (:rc r)
         0 [(:path r) false nil]
         2 [b false (:why r)]
-        (let [m (image/make! b (s/sha (slurp b)))]
+        (let [m (image/make! b (file-sha b))]
           (if (:path m)
-            (let [r (image/lookup b)]
+            (let [r (image/lookup b file-sha (:image m))]
               (case (:rc r) 0 [(:path r) true nil] 2 [b false (:why r)] [b false nil]))
             [b false (str "IMAGE-UNBUILT: " (or (last-line (:error m)) "wasmtime compile failed"))]))))))
 
@@ -355,7 +368,7 @@
       (do (doseq [x (take 10 errs)] (println x))
           (println (str "HARVEST: REFUSED · " (count errs) " E rows (a mint requires 0) · rows " out))
           (die 1))
-      (let [minter (s/sha (slurp (:builder c)))
+      (let [minter (file-sha (:builder c))
             logicals (mapv (fn [sp] (second (spec-parts sp))) specs)
             wargs (conj mapping (str "--minter=" minter))]
         (if (:split c)

@@ -1035,6 +1035,162 @@ call, a class-3 handle not freed, a class 4 and two class 7. Its loop is
   less n 0. The difference is the supersession's sink, one class-4 block a trip: n, or n − 1 if the first trip's old
   set is no block.
 
+**Amended 2026-12-18, 11:18 AM ET (the unit read against its done bar, from the code at `97c8a4f76d7`; nothing here
+was built or run).** DISPATCH's bar for the row is "effect rows replace `f1-purity`; modi's state takes the in-place
+path". Per step, as the tree stands:
+
+- **`f1-purity` (PLAN §8 row 3, §2.4, step 4).** Still defined (`analyzer.vs` `f1-purity`) and still called by
+  `f1-kids-purity`, `f1-let-purity`, `f1-tl-coll-purity`, `f1-tl-purity` (four calls), `f1-hof-kids-purity`,
+  `f1-arg-purity` (two), `f1-note-def!`, unit 5's `f1-step-pure?`, and two `(= (f1-purity rhs bound ns) "pure")` sites
+  in the let-chain walk; no other file under `src/` names it. What this spec has the rows replace is the gate's
+  lookup of a *user callee*: `f1-qverdict`'s last arm answers `eo-qverdict` (in tree). The gate's own walk is not
+  replaced here and was **not rewired or removed** in this pass: (1) its retirement is unit 8's §1.2 row 12 / step 3f
+  ("`f1-step-pure?` keeps its name and answers U3's `eo-purity` of `row-of`"), with `TS-U8.6`; (2)
+  `u3_effect_rows_test.vs` `the-gates-answers-are-reproduced` and `the-deliberate-differences` call
+  `vs.analyzer/f1-purity` and assert where the projection must differ from it (a masked frame-local cell, reduce over
+  data: §2.1), so removing the name fails a test this unit landed; (3) the two answers differ on those sites, and
+  which sites then fuse is unmeasured. PLAN §8's wording ("replace `f1-purity`") and §2.4's ("at its live consumer")
+  disagree; the tree follows §2.4.
+- **Step 2, 3 (the rows, the summaries):** in tree (`eo-` section; `row-of`, `own-of`, `param-use`,
+  `eo-binding-classes`). `own-of`'s last use of a `:local` / `:read-sink` binding as `:owned` (§2.6) is not read: no
+  caller holds L21's last-use fact at walk time. Not written.
+- **Step 4 (the purity projection, F1):** in tree for a user callee (`eo-purity`, `eo-qverdict`, `f1-qverdict`).
+  `f1-core-verdict` still reads `vs.macros/purity-sym` and `f1-core-extra-pure?`. Not written: there is no table of
+  corpus summaries in a user compile (step 5's reader), and a corpus row that holds `any` would turn a roster "pure"
+  into "unknown".
+- **Step 5 (the record lines).** The texts were in tree (`eo-effect-line`, `eo-own-line`, `eo-lines`,
+  `eo-parse-lines`); no session row and no record carried them. **The write half: written 2026-12-18, NOT BUILT, NOT
+  TESTED** — `analyzer.vs` `eo-cert-lines`, `eo-cert-order`, `eo-record-lines`, `eo-record-note!` (called in
+  `vs-def-core` beside `caps-record-note!`), `eo-dump-onto` (the last link of `ty-dump-rows`); `records.vs` `units-of`
+  (an `effect ` / `own ` row is the name's `:eol`), `unit-facts!` (`:eo`), `record-text` (a fifth member of `tc`,
+  written after the caps lines and before `overflow` / `layout`) and its call. An arity is a pair, `effect` then `own`,
+  oldest arity first; a value, a cell or a declare has no line. Every record minted after it differs from the tree's
+  (§2.5: the lines are inside the digest), so it lands with a universe re-mint; `records.vs` is a front source. The
+  analyzer half and the `records.vs` half move together: a front without the `effect ` / `own ` arm reads such a row
+  as the name's type. **The read half is not written**: `eo-summary-of` answers this compile's table only. It needs a
+  bundle tag or a second use of tag 11 in `boot.vs` `ses_install` (a kernel port), the bundle writer and its key in
+  `session.vs`, a record reader, and the pair's table of corpus summaries; none can be exercised without a build, and a
+  wrong byte fails every harvest's install.
+- **Step 6 (L21):** in tree (`lu-use-call` asks `eo-borrowed-at?`; `lu-fresh-callee?` asks `eo-fresh-result?`). A2
+  through a `[:reuse i]` call is not written. Its named blocker is answered by the code — `retire_supersede_nodes`
+  (`kernel/wasm/retire.vs`) returns 0 when old is new — but the diff is positional, and `[:reuse i]` is also granted to
+  a class-4 roster callee and to a join with an unchanged alias, with nothing showing that every such result keeps
+  old's blocks in position; a wrong one frees a held block, and no row is red for it.
+- **Step 7 (ZH), with the 2026-12-16 amendment:** in tree (`zh-lin-user` asks `eo-reuse-at?`; `zh-upd`,
+  `zh-upd-helpers`, `zh-seed-syms`; `u7_axiom_pins_test.vs` `scope-carry-opens-no-builder`, `scope-supersede-set-seed`).
+  `zh-read-ok?` at a callee's `:borrowed` position is not written, for the reason above: the accumulator is a
+  transient there.
+- **Step 8 (THE CONSTRUCTOR SEEN, THE OWNED CELL):** in tree (`eo-ctor-seen`, `eo-oc-check`, `eo-oc-rw`, `eo-oc-let`,
+  `eo-walk-top`). **(c), the let's own final read: written 2026-12-18, NOT BUILT, NOT TESTED** — `eo-oc-let`'s `fk`:
+  only when the let's last body form is exactly `@(:k F)`; it becomes `(persistent! @(:k F))`, and every other whole
+  read is refused as before. Its deftests are `test/xfail/type-system/u3/u3_final_read_test.vs`
+  (`the-final-read-answers-clojures`, `the-final-read-is-sealed`, `a-whole-read-elsewhere-answers-clojures`,
+  `the-final-read-builds-in-place`). A let that ends in such a read was left as written before and is rewritten now,
+  so an allocation pin over one may move. `contains?` as a borrow read is not written: what a VS transient answers to
+  it is unmeasured.
+- **The done bar's second half, on the real modi.** The bar is pinned on the modi *shape* (`u3_cell_map_test.vs`
+  `the-modi-shape-leaves-the-heap`; §4's 56 / 0 is landing #19's, not re-run). Read from the source,
+  `src/engine/emit-c/modc-vs/modi.vs` itself does not take the path: `new-fn` is a 20-entry literal and the site is
+  `(assoc (new-fn M idx ty locs) :writes …)`, a key the literal has, and `eo-ctor-seen` refuses a merge past eight
+  entries and an assoc of a key the literal has; the site and its helpers also reach F under `doseq` (`modi.vs:626`
+  `(doseq [k (:results c)] (push-canon F k))`, and the site's own `doseq`s over `@(:scratch F)`, `@(:csigs F)` and
+  `@(:code F)`), a macro head at which `eo-oc-check` refuses every key. §5 lists the whole-modi measure as "not
+  measured now". Not written: widening either refusal changes which lets are rewritten in every program, and nothing
+  here can measure one.
+- **Step 9, with the 2026-12-15 amendment:** in tree (`esc-cap-top`, `esc-cap-wants?` read by `auto-walk-eligible?`,
+  `zh-guard` on each copied body).
+- **Steps 10, 11:** the four files are in `test/vs/` (34 deftests); none was run in this pass.
+
+**Amended 2026-12-18, 1:10 PM ET (a second pass over the entry above, from the code; nothing here was built or
+run).** Three readings of step 8 were written, and the real modi was read against them. It still does not take the
+in-place path, and the reason is a refusal this spec states, so it is a decision and not a missing clause.
+
+- **THE CONSTRUCTOR SEEN, the assoc's pairs against the literal: written 2026-12-18, NOT BUILT, NOT TESTED** —
+  `analyzer.vs` `eo-ctor-atom?`, `eo-ctor-inert?`, `eo-ctor-key-at`, `eo-ctor-plan`, `eo-ctor-over`, and
+  `eo-ctor-seen`'s `plan` / `keys-ok` / `lit2`. Before, a merge past eight entries was refused whether or not the
+  assoc added a key, and so was an assoc of a key the literal has. Now: (1) with no new key the literal is h's own,
+  the same keys at the same places, at any size; (2) a new key is appended as before, and the eight-entry bound is on
+  a literal the appended keys grow; (3) a key the literal has takes its place in the literal, with the assoc's value,
+  only when moving that value in front of what is written after it cannot be seen — the literal's own value at that
+  key and every literal value written after the first such key are inert (a constant, an empty collection literal, or
+  `volatile!` of one), such keys come in the literal's order, and each comes before every new key of the assoc. Step
+  8's order (h's arguments, h's body, the assoc's values) is kept for what a program can observe; the key keeps the
+  place the literal gave it, as `assoc` keeps it. modi's site, `(assoc (new-fn M idx ty locs) :writes …)`, is (3):
+  `:writes nil` is followed only by `:ins-at (volatile! 0)`.
+  **A defect in the code as it stood, fixed with it:** `eo-ctor-seen` checked each assoc key against the literal and
+  not against the assoc's other keys, so `(assoc (h) :k 1 :k 2)` became a literal holding `:k` twice, which
+  `literal-dup-node` compiles to a `Duplicate key` throw where `assoc` answers the later value. `eo-ctor-plan`
+  refuses an assoc that names a key twice.
+  Kept as it was: past eight entries a NEW key is refused. Whether a map grown past eight by `assoc` iterates in the
+  order of the literal one entry longer is not read here, for any key set.
+  What this changes outside modi: every let binding `F (h a…)` whose constructor's literal has more than eight
+  entries, and every `(assoc (h a…) …)` of a key the literal has under rule (3), is now rewritten and guarded. The
+  hand gates (receipt §3, §5 below) measured ESC taking the literal after THE CONSTRUCTOR SEEN alone at 29% more blocks on the modi shape;
+  which lets of the corpus newly take the rewrite, and what each then allocates, is unmeasured.
+- **THE OWNED CELL under `doseq`: written 2026-12-18, NOT BUILT, NOT TESTED** — `analyzer.vs` `eo-oc-doseq-ok?` and
+  `eo-oc-check`'s `doseq` clause. A doseq's colls, `:let` inits and `:when` / `:while` tests are values; its body
+  forms are statements, as `dotimes`' are; a pattern or `:let` name that binds F refuses every key, and any other
+  keyword in the vector does. A candidate's cell read whole as a coll, `(doseq [x @(:k F)] …)`, refuses that key
+  alone. `eo-oc-rw` needed no change: it already rewrites the forms under a macro head.
+- **`contains?` as a borrow read: written 2026-12-18, NOT BUILT, NOT TESTED, for a map or set cell only** —
+  `analyzer.vs` `eo-oc-keyed`, `eo-oc-keyed-of`, `eo-oc-check`'s `contains?` clause, one `reset!` in `eo-oc-let`.
+  `(contains? @(:k F) x)` is a borrow read when k's cell starts as `(volatile! {})` or `(volatile! #{})`:
+  `test/vs/transients_test.vs` asserts `contains?` on a map transient (`a-map-transient-is-edited-in-place`) and on a
+  set transient (`a-set-transient`); neither was run in this pass. A vector cell, and a cell that starts as a fresh
+  call, stay refused. The measurement that would admit a vector cell:
+  `bin/vs -e '(let [t (conj! (transient []) 7)] [(contains? t 0) (contains? t 1)])'`, which Clojure 1.12 answers
+  `[true false]`.
+- **Their parked deftests:** `test/xfail/type-system/u3/u3_ctor_merge_test.vs` —
+  `an-assoc-of-a-literals-key-answers-clojures`, `the-refused-merges-answer-clojures`, `a-doseq-answers-clojures`,
+  `contains-on-a-cell-answers-clojures`, `a-doseq-builds-in-place` (the one allocation pin, `u3_final_read_test`'s
+  form; its factor is that file's, not a measurement).
+- **The real modi, read again from `src/engine/emit-c/modc-vs/modi.vs` with the three above in mind: it still does
+  not take the path.** Thirty-eight defns take F. `step` (modi.vs:731-924) holds
+  `(mapv (fn [q] (use! F (- n 1 q))) (range n))` three times (:811, :822, and :857 with `v` for `q`): a fn literal
+  that names F. `fn` is a
+  special form, `eo-oc-check` refuses every key at it, and that is this step's own refusal ("F captured"). **The
+  decision needed, which this spec does not make:** whether a fn literal that names F, handed in place to a core
+  function that calls it before it returns and keeps nothing (`mapv` here), is read as a borrow of F — its body checked
+  as a helper's body is, and rewritten with the let — and for which functions. §2 reads such a literal for effect rows
+  (`eo-hof-call`, `eo-inline-fn`); §3 step 8 names no rule for it under THE OWNED CELL. Not written.
+  And by key, read the same way: `code` is refused by `emit`'s `(vswap! (:code F) (fn [c] (into (conj c opc)
+  operands)))` (modi.vs:506; `into` is not one of (a)'s update ops), by :534's fn, and by the site's
+  `(doseq [x @(:code F)] …)` (:961), a whole read that is not the let's last form; `sk` by
+  `(vswap! (:sk F) (fn [v] (assoc v (- (count v) 1) "i")))` (:897-900); `scratch` and `csigs` by the site's doseqs
+  over their contents (:956, :959). So the two cells the modi shape's trace names, `sk` and `code`, stay cells in the
+  real modi whatever the decision above is.
+- **Step 8 (a), a fn literal whose body is a linear update of its parameter: not in the tree, not written.** The
+  step's text has it; `eo-oc-lin-op` answers nil for a fn literal, so such a `vswap!` refuses its key (modi's `sk`,
+  above). Its reader is ZH's `zh-lin` (the body rewritten over a transient parameter). Not written: `zh-lin` pushes
+  helper instances and reads ZH's own locals, and what it requires of its caller was not read through in this pass.
+- **Unchanged, not written; what each waits on, as exactly as the code shows it:**
+  - `own-of`'s last use as `:owned` (step 3). A decision: which pass gives `own-of` the last-use fact. L21 reads last
+    uses when it rewrites a let (`lu-use`), after the definition's walk has answered its classes; §2.6 names the class
+    and not the order, so either `own-of` takes a last-use reading of its own or L21 assigns the class when it runs.
+  - `f1-core-verdict` on corpus rows (step 4). Waits on the read half below: a user compile holds no corpus summary.
+  - The record lines' read half (step 5). A decision and a kernel port: a new bundle tag, or a second use of tag 11,
+    in `boot.vs` `ses_install`; then the bundle writer's key in `session.vs` and the pair's table. A wrong byte fails
+    every harvest's install, so it is written with a pair to install into.
+  - A2 through `[:reuse i]` (step 6). Something that shows every `[:reuse i]` result keeps old's blocks in position —
+    the class-4 roster callees and the joins with an unchanged alias included. No row is red for a wrong one.
+  - `zh-read-ok?` at a `:borrowed` position (step 7). A measurement of what a borrowing callee's reads answer on a
+    transient: `bin/vs -e '(let [t (conj! (transient []) 1)] [(first t) (seq t) (= t t)])'` beside Clojure's.
+- **Step 5's write half, read against every reader of a record's text (nothing changed).** A record without the
+  lines reads as it did: `records.vs` `read-record`, `read-head`, `record-digest` and `provenance-cuts`, `check*`,
+  `stamp-digest` / `stamps` / `stamp-all*`, `leaf-table`, `parse-module`, `minter-line`, `layout`, `with-minter`;
+  `session.vs` `record-digest`, `read-record-header`; `caps.vs` `record-row`; `release.vs` `record-name`,
+  `record-leaves`, `record-boot-rows`, `boot-rows`, `record-calls`; `serving.vs`; `vs.vsm.translate/read-record`;
+  `toolchain/vs-prove.vs` `record-entry`; `toolchain/vs-build.vs` `record-sources`; `src/engine/aot/vs-boot.c` — each
+  reads the lines it names by their whole prefix and steps over any other, and none requires an `effect` or `own`
+  line. `record-text` with no lines writes the bytes it wrote before. No existing prefix begins `effect ` or `own `
+  (`order ` and `overflow ` differ at the second byte, and every reader tests the whole word). Nothing reads the two
+  lines back yet, so "round-trips" means written, inside the digest, and stepped over. Two things the write half
+  rests on: `units-of` appends a name's `effect` / `own` rows without a restart (the `cost v1` and `caps` rows
+  restart), so it relies on `eo-dump-onto` sending each name once a dump and on a rows file holding one dump —
+  `session-start.vs` `write-tail!` and `vs-build.vs`'s eve mint hand `records/write` one session's output, and its
+  four other call sites (`vs-build.vs` three, `main/run.vs` one) were not read past their argument; and `unit-facts!` gives a rest arm's record
+  (`va<q>`) its definition's lines, as it gives it the definition's `cost` lines.
+
 ## 0. The unit
 
 Every definition gets two facts beside its type: an **effect row** (what evaluating or calling it can do: allocate,

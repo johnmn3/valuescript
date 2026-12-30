@@ -782,6 +782,110 @@
                   {:record n :library lib :capability c :path (get paths c)})))))
     {:checked (count names)}))
 
+;; ── the wiring's rule (unit 4; written 2026-12-18, second wave the same day; NOT BUILT, NOT TESTED) ──────────────────
+;; check-rows! refuses a record with no `caps` line, and release.vs also proves old release images, which carry none.
+;; So the tree gates and the verdict call check-held-rows!: a record that CARRIES a caps line is held to it; a record
+;; that carries none stays proven by name, as it was (release.vs reach over its leaves).
+;;
+;; What a line is held to (second wave). The first wave held a line to check-rows!'s equality: `caps` = the record's
+;; caps-direct caps joined with its callees' over the closure of its deps. A correct build cannot write that line.
+;; The line is written by the analyzer when the definition is reached (analyzer.vs caps-record-note!), from the rows
+;; unit 3's table holds at that moment, and it is not written again:
+;;   - a callee defined later in the file (behind a declare) has no row yet;
+;;   - a callee minted in another session has none (unit 3's table is this compile's: no record reader);
+;;   - a clojure.core callee is looked up under clojure.core/<name> and noted under vs.core/prog--<name>--<n>;
+;;   - a deps line is not always a call: the minter's deps are the form's name rows, its typed-call callees and its
+;;     cost callees (records.vs), so a macro compiled with, or a fn named as a value, is a dep the row never joined.
+;; Each makes the line SMALLER than the closure recomputes, so the equality refused a correct re-minted tree at its
+;; first such record. Both sides are lines of the same records (the caps lines against the caps-direct lines and
+;; deps), re-minted together, so no order of builds makes them agree: only a minter that closes the rows over the
+;; deps at the write could (U4-capabilities.md §3.3 names what that needs). check-held-rows! therefore holds a line
+;; between the bounds every correct compile keeps:
+;;   - its caps-direct claims are real (the host name is a leaf of the record and reaches the cap);
+;;   - it claims at least its own caps-direct caps;
+;;   - it claims no cap its deps closure cannot reach (the recomputed row is its upper bound), wherever that whole
+;;     closure carries lines;
+;;   - every cap it claims is within its library's caps.
+;; A line that leaves out a callee's cap is not refused here. The record's reach is still proven without the lines,
+;; by name (release.vs reach / verdict / records-findings run beside this), and release.vs cut-delta no longer takes
+;; an unwidened line as proof that a touched record's reach did not grow. check-rows! keeps the equality: it is the
+;; rule for rows a closing minter writes (test/vs/u4_labels_test.vs pins it over hand-closed records).
+
+(defn- held? [r] (let [t (:record r)] (and (some? t) (str/includes? t "caps") (some? (record-row t)))))
+
+(defn- held-direct
+  "check-rows!'s direct claims over names: {record {cap [record host-name]}}; refuses a caps-direct whose host name is
+   no leaf of the record or does not reach the cap"
+  [recs names claimed]
+  (reduce (fn [m n]
+            (let [lv (record-leaf-names (:record (get recs n)))]
+              (assoc m n (reduce (fn [acc [c h]]
+                                   (when-not (contains? lv h)
+                                     (fail :caps/row (str "CAP REFUSED: record " n " has caps-direct " c " " h ", a name the record does not import") {:record n :name h}))
+                                   (when-not (contains? (or (label-of h) #{}) c)
+                                     (fail :caps/row (str "CAP REFUSED: record " n " has caps-direct " c " " h ", and " h " does not reach " c) {:record n :name h}))
+                                   (assoc acc c [n h]))
+                                 {} (:direct (get claimed n))))))
+          {} names))
+
+(defn check-held-rows!
+  "the caps lines of `names` (default: every record of recs) held to the bounds above. recs is the whole image:
+   callees resolve in it, and a line's upper bound is recomputed over its whole callee closure there. Throws :caps/row
+   (a caps-direct claim that is not real; a line that leaves out its own caps-direct cap; a line that claims a cap its
+   closure does not reach) and :release/cap-refused (a cap outside the library's caps; a namespace no library owns).
+   Returns {:checked <records held to a line> :bare <records of names with no line>}"
+  ([recs bundle] (check-held-rows! recs bundle (keys recs)))
+  ([recs bundle names0]
+   (let [all (vec (sort names0))
+         names (vec (filter (fn [n] (held? (get recs n))) all))]
+     (if (empty? names)
+       {:checked 0 :bare (count all)}
+       (let [callees (fn [n] (distinct (remove (fn [x] (= x n)) (keep (fn [x] (callee-of recs x)) (:deps (get recs n))))))
+             ;; names and every record their deps reach in recs
+             sub (loop [todo names seen (set names)]
+                   (if (empty? todo)
+                     seen
+                     (let [n (peek todo) up (remove seen (callees n))]
+                       (recur (into (pop todo) up) (into seen up)))))
+             held (vec (sort (filter (fn [n] (held? (get recs n))) sub)))
+             heldm (select-keys recs held)
+             claimed (claimed-rows heldm held)
+             ;; a callee's caps-direct lines are read as written; the lines of names are checked (held-direct throws)
+             direct (merge (reduce (fn [m n] (assoc m n (reduce (fn [acc [c h]] (assoc acc c [n h])) {} (:direct (get claimed n))))) {} held)
+                           (held-direct heldm names claimed))
+             final (close-paths heldm held direct)
+             ;; open: a record whose callee closure leaves the held set (a record with no line), so its line may
+             ;; rightly hold more than the held closure recomputes
+             open0 (set (filter (fn [n] (some (fn [c] (not (contains? heldm c))) (callees n))) held))
+             open (loop [o open0]
+                    (let [o2 (into o (filter (fn [n] (and (not (contains? o n)) (some (fn [c] (contains? o c)) (callees n)))) held))]
+                      (if (= (count o2) (count o)) o (recur o2))))]
+         (doseq [n names]
+           (let [have (:caps (get claimed n))
+                 own (get direct n)
+                 paths (get final n)
+                 want (set (keys paths))
+                 under (sort (remove (fn [c] (contains? have c)) (keys own)))
+                 over (if (contains? open n) [] (sort (remove (fn [c] (contains? want c)) have)))]
+             (when (seq under)
+               (fail :caps/row (str "CAP REFUSED: record " n " claims caps " (set-line have) " and leaves out its own"
+                                    (str/join (map (fn [c] (str " caps-direct " c " " (second (get own c)))) under)))
+                     {:record n :claimed have :direct (set (keys own))}))
+             (when (seq over)
+               (fail :caps/row (str "CAP REFUSED: record " n " claims caps " (set-line have) " and its deps reach " (set-line want)
+                                    "; it reaches none of " (set-line over))
+                     {:record n :claimed have :recomputed want}))))
+         (doseq [n names]
+           (let [lib (library-of bundle (record-ns n)) m (get bundle lib) paths (get final n)]
+             (when (nil? lib)
+               (fail :release/cap-refused (str "CAP REFUSED: record " n ": its namespace " (record-ns n) " is owned by no library in the caps set") {:record n}))
+             (doseq [c (sort (:caps (get claimed n)))]
+               (when-not (contains? (:caps m) c)
+                 (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
+                                                 (str/join " -> " (get paths c)))
+                       {:record n :library lib :capability c :path (get paths c)})))))
+         {:checked (count names) :bare (- (count all) (count names))})))))
+
 
 ;; ── a dependency jar, untrusted (unit 4 step 10; U4-capabilities.md §2.10; release-model G8) ──────────────────────
 ;; A dependency's caps are recomputed from its own records, never believed. In this mode every leaf or deps line that

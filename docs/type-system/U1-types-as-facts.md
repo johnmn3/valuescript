@@ -308,7 +308,10 @@ record and no analyzable source:
   such. Leaves are typed under Clojure's numbers only (§2.9);
 - the special callees: `eval`, `load-string`, `apply`, `with-redefs-fn`.
 
-Entries are declared, not inferred. Unit 6 checks them. Examples, in the grammar of §2.1:
+Entries are declared, not inferred. Unit 6 checks them. No row's result is a variable of its own: a result variable
+that no parameter and no predicate output holds is bound `:none` by §2.7's ground-call rule, so a leaf that answers a
+value the grammar has no type for answers `[:any [:interop "<leaf>"]]` (written 2026-12-18, §3's second ledger).
+Examples, in the grammar of §2.1:
 
 ```
 "vs.core/num-add"  "[:all [t0 t1 t2] [[:Arith :add t0 t1 t2]] [:fn [[t0 t1] t2]]]"
@@ -336,7 +339,9 @@ entry and no session definition.
 - `:Seqable t e`:
   - `[:vec e]`, `[:list e]`, `[:seq e]`, `[:lazy e]`, `[:set e]` and `[:range e]` give `e`;
   - `[:map k v]` gives `[:tuple k v]`, and so does a `:named` (key `:keyword`);
-  - `:string` gives `:char` (Clojure's chars; in a marked namespace see §2.9), and `:nil` gives `:none`.
+  - `:string` gives `:char` (Clojure's chars; in a marked namespace see §2.9), and `:nil` gives `:none`;
+  - a `[:tuple …]` gives the join of its members, under `:Seqable` and `:Reducible` alike (the row `[:tuple t0]`, as
+    `:Counted`, `:Conj` and `:Get` read a tuple; written 2026-12-18, NOT BUILT, NOT TESTED — §3's ledger).
 - `:Conj`: `[:vec e] x → [:vec e⊔x]`; `[:tuple …] x → [:vec …⊔x]`; `[:list e] x → [:list e⊔x]`; `:nil x → [:list x]`;
   `[:set e]`; `[:map k v] [:tuple k' v'] → [:map k⊔k' v⊔v']`.
 - `:Get m key r`:
@@ -524,6 +529,19 @@ local's node carries the outer slot, read `scope-closed-over` before coding):
   (chaotic iteration; the least fixpoint is the same), so a chain of joins settles in one sweep where rounds that
   read only the round before need one round a link. A member whose output is `[:or :nil t']` answers t' by the
   unification rule above.
+- **A parameter is the caller's** (written 2026-12-18, NOT BUILT, NOT TESTED; §3's second ledger). Two rules, both of
+  the default engine only:
+  - *The parameter feed.* In a defn's fixed arity the body reads a parameter at its own variable v, and
+    `[:Join P f… v]` ties it to the signature's variable P and to every f the defn's own calls of that arity and its
+    `recur` outside a loop pass at that position, as a loop's binding is tied to its init and its feeds. With no
+    feed, or only the parameter passed on as it came, v is P. The join waits on P, so it is a predicate of the scheme,
+    and each caller's argument closes it; the iteration from `:none` is right there, where no value arrives before
+    the caller's.
+  - *The parameter bar.* A variable standing where a caller's value arrives in the type being solved (a parameter, a
+    rest element, the result of a fn-typed parameter, a parameter of a returned fn) is made by no member of any
+    component, so a component that reads one is not closed and its predicates wait for the caller. This holds what
+    the feed does not split: a variadic arity, a call through the fn's own value, and the peers of a group, whose
+    calls still unify a peer's parameters with the arguments.
 - **Improvement:** two pending predicates equal but for their outputs get one output, since a predicate's output is
   a function of its other positions (the functional-dependency improvement rule of qualified types).
 - **Ground calls:** after a call's arguments are unified, a scheme variable that no argument determined and no
@@ -709,6 +727,224 @@ carrying all of them. Step 8 is the landing. The change list is frozen before st
    - The byte-identity check (§5) passes.
    - The u1 tests move to `test/vs/` in the landing commit (`test/xfail/type-system/README.md`).
 
+**Ledger of steps 6–8, 2026-12-18** (tree `97c8a4f76d7`, unit N's code in it and unbuilt; nothing below was built or
+run; the counts are read from that commit's `records/` with `git grep` and `git show`).
+
+What each step is, source against a compile's output:
+- Step 6 is source, and all of it is in the tree: `type-line`, `record-type`, `read-record`'s `:type`, `type-table`,
+  `bundle`'s tag 11, `unit-facts!`'s `:type`, the `F` tag in `row-tags`, `type-row-entry`, `units-of`'s `F` arm,
+  `record-text`'s type line, `types-census` and `type-reason-head` (`src/vs/toolchain/records.vs`); `type-fits?`,
+  `bundle-key`, `type-limit`, `builder-types?`, `bundle-path`'s `-y` (`src/vs/toolchain/session.vs`); the `types` verb
+  (`toolchain/records.vs`). Step 5's hooks are in `src/vs/kernel/wasm/boot.vs` (the five `ty-` imports, the stage-2
+  call, the tag 11 install, the `F` rows at `dump`). The type line is inside `record-digest`: `provenance` holds
+  `layout `, `minter ` and `order ` only, in both copies (records.vs, session.vs).
+- Step 7 has no source of its own. It is a probe pair and what is measured on it.
+- Step 8 has no source of its own. The type line of a record is written by the compile that mints the record; the
+  re-mint, `records check`, the `types` verb's count, the byte-identity check and the tests' move are outputs and acts
+  of the landing.
+
+What the pin's records already hold (so the done bar's "in its record" is not what is open):
+- 8,841 records name one of the thirteen corpus files as their source; each carries exactly one `type 1` line (missing
+  0, two lines 0). Whole tree: 23,972 records, 13,677 with a type line, every line `type 1`, no `[:Call `, no typed
+  record named `…/clo-…`, `…\x01va` or `_top/…`.
+- Six corpus records are Any whole (each `[:any [:no-summary …]]`: `vs.core/prog-h-lin-none`,
+  `vs.core/prog-h-fold-deopt-mark`, `vs.core/prog-h-fold-cache`, `vs.analyzer/num-incx-name`,
+  `vs.analyzer/num-decx-name`, `vs.analyzer/ksr-head-names`). 5,800 of the 8,841 lines hold an `[:any` somewhere.
+  Reason heads in the corpus lines, by occurrence: `:no-summary` 8,185 · `:call-any` 942 · `:interop` 276 ·
+  `:ambiguous` 266 · `:recursive-type` 249 · `:no-instance` 179 · `:arity` 27 · `:loop-widen` 27 · `:apply-unknown` 7
+  · `:union-width` 1 · `:multimethod` 1. Every head is of §2.1's list.
+- The `:no-summary` occurrences name 477 distinct callees; the ten most named cover 3,943 and the hundred most named
+  7,411. They are kernel rows read under the calling namespace's name (`vs.jit-wasm/emit-gap` 697, `form-nth` 639,
+  `vs.jit-wasm/frame-slot-int` 592, `vs.core/rt-addr` 394, `vs.form-runtime/makeList` 334, `vs.analyzer/make-list`
+  330, `vs.core/rt-nil` 288, …). This is step 3's work list, re-read after unit N.
+
+Written 2026-12-18, NOT BUILT, NOT TESTED:
+- `src/vs/analyzer.vs` · `ty-instances`: the rows `[":Seqable" "[:tuple t0]" "t0"]` and
+  `[":Reducible" "[:tuple t0]" "t0"]`. Before them a `seq` / `first` / `rest` / `next` / `nth` / `reduce` / `mapv` over
+  a vector literal's tuple read `[:any [:no-instance :Seqable "[:tuple …]"]]`: 175 occurrences in the pin's corpus
+  lines, which is every `:no-instance :Seqable` there.
+- `src/vs/analyzer.vs` · `ty-prelude`: fifteen tower rows unit N's routing reaches and the table did not hold.
+  `vs.core/num-uneg-int`, `num-ulong`, `num-uint`, `num-ushort`, `num-ubyte` answer `:long`; `num-uchar` `:char`;
+  `num-double`, `num-float` `:double`; `num-addx`, `num-subx`, `num-mulx` are `num-add`'s, `num-sub`'s and `num-mul`'s
+  `:Arith` schemes; `num-negx` is `num-uneg`'s `:Num` scheme; `num-cast` answers its argument's type; `num-equiv`
+  `:boolean`; `num-rand` `[:fn [[] :double]]`. Each answer is read from the row's body in
+  `src/vs/kernel/wasm/program_runtime.vs` (`n_ucast`, `n_dbl`, `n_arith … 3`, `n_neg … 3`, `fa3cast`, `fa4equiv`,
+  `fa5rand`). Every key's text already stands as a bare constant elsewhere in `analyzer.vs` (`num-unchecked-name`,
+  `num-ovf-name`, `num-exact-name`, the effect-class leaf table), so the rows add no new constant text for THE LINK's
+  rule (3) to meet.
+- `test/xfail/type-system/u1/u1_tower_rows_test.vs` (new, parked, gap TS-U1.4): four deftests over those rows.
+- `test/xfail/type-system/u1/u1_record_line_test.vs` · `base`: the module line has `record-text`'s shape. It read
+  `module f.wasm`; `parse-module` reads the line's third field. No claim changes.
+- `test/xfail/type-system/u1/u1_pass_trace_test.vs` · `analyze-all`: the ns context is re-threaded at each ns form, as
+  `u1_facts_only_test`'s `analyzed` has done since `ca8fdae0eac`. The helper named q-vol's root `user/q-vol` where the
+  claim reads `t/q-vol`. No claim changes.
+
+These two table edits change the type text of every definition whose inference meets a tuple under `:Seqable` or one
+of the fifteen names, and of the definitions that call them. A changed type line is a changed record digest, so their
+dependents' stamps move too. No record's format changes and no line is added or removed.
+
+NOT WRITTEN, each with its reason:
+- Prelude rows for the kernel leaves of the 477-name list (`frame-slot-int`, `rt-addr`, `form-nth`, `make-list`,
+  `emit-gap`, …). A row declares what the leaf answers. Several of them answer a raw machine word where a neighbour
+  answers a boxed Long (core.vs wraps `(vs.core/num-long (frame-slot-int …))`), the source does not say which without
+  reading each row's body in `program_runtime.vs`, and a wrong row is a wrong fact unit 2 would compile from. The
+  prelude is read before a definition's own summary (`ty-gen-call`), so a row for a name that also has a record
+  shadows it. The same leaf is named once per calling namespace, so one leaf is several keys. A key whose text names a
+  closure row must be cut from a trailing-space constant (`ty-prelude`'s own note; `num-incx-name`). They stay
+  `[:any [:no-summary "<name>"]]`, which is §3 step 3's rule for a name left out. (Second pass, the same day: 46 rows
+  written after each leaf's body was read; the second ledger below.)
+- A unary arity on `vs.core/num-sub` (`(- x)`; `[:arity "vs.core/num-sub" 1]`, 12 corpus occurrences). A scheme's
+  predicates are instantiated at every call (`ty-inst`), so a unary arity beside `[:Arith :sub t0 t1 t2]` leaves that
+  predicate with three variables nothing binds at a non-ground call. The table has no predicate per arity.
+- Three and more operands on `vs.core/num-add` (`[:arity "vs.core/num-add" n]` for n of 3, 4 and 12: 15 corpus
+  occurrences). For the same reason: a three-operand arity needs a second `:Arith` predicate over its third operand,
+  and at a two-operand call that predicate's operand is a variable nothing binds.
+- `src/vs/toolchain/session.vs` · `type-fits?` compares `(count t)` with a limit its docstring states in bytes; the
+  rest of the file reads `vs.core/byte-count`. The two differ only for a text holding a character past ASCII, and only
+  under a builder with a limit. Not edited: `session.vs` is a `front.sources` row and the front seed at this commit is
+  of its current bytes, so the one-word change needs a front seed and packs. (Second pass, the same day: written; it
+  still needs the front seed and packs. The second ledger below.)
+- Three records of the pin carry a type line cut short: `eve.atom/mmap-swap!`, `eve.atom/register-name!` and
+  `eve.atom/mmap-compare-and-set!` (minter `84d843e7bb4b…`), each ending `…[:any :apply-un`, each with name plus text
+  of exactly 65,517 bytes. Their minter was built after `ses_row` stopped cutting long rows (`88bf7ccb9f1`). Where the
+  cut is made was not found by reading `ses_row`, `units-of` and `record-text`; it is not reproduced here, because
+  nothing was run. Until it is found, `u1_corpus_census_test`'s `every-type-line-is-canonical-closed-and-reasoned`
+  reads these three lines as not canonical. (Second pass, the same day: the cut is the embedder's row buffer; the
+  second ledger below.)
+- Steps 7 and 8: no source (above).
+
+**Second ledger, 2026-12-18** (the same tree, `97c8a4f76d7` with the first pass's edits; nothing below was built or
+run; the counts are read from that commit's `records/` with a script over `git grep`'s lines: 13,677 type lines in
+the whole tree, 2,798,424 bytes of type text).
+
+Written 2026-12-18, NOT BUILT, NOT TESTED:
+
+1. **The three cut type lines: the producer.** The cut is not in `ses_row`, `units-of` or `record-text`. It is the
+   embedder's line buffer between the image's stdout and the rows file: `line_byte` held `char linebuf[1 << 16]` and
+   dropped every byte of a row past 65,535 without a word. An F row is `F <4-digit id> 0 0 0 0 0 ` (17 bytes) and
+   then `<name> <text>`: 65,535 − 17 − the space = the 65,517 bytes of name plus text the three lines hold.
+   - `src/engine/aot/vs-embed-native.c` · `line_byte`, `linebuf`: the buffer grows by doubling; where it cannot, the
+     run ends with `row-too-long: no memory for a session row's line (the row is not cut: the run ends here)`. This
+     file is a row of `ENGINE_SOURCES` (`engine-sources.h`): the engine source key moves and every host's pack is
+     rebuilt.
+   - `src/term/hosts/c/vs-embed.c` · `line_byte`, `linebuf`: the same change in the wasmtime embedder's copy.
+   - `src/vs/toolchain/records.vs` · `type-text-whole?` (new), `units-of`'s `F` arm: an F row whose type text does not
+     close (a bracket or a string left open, a close with nothing open, a trailing `#<cut>`) writes no type line; the
+     records write ends with `records: type-line-cut: the F row of <name> does not close (<n> bytes of type text):
+     …`. `records.vs` is a `front.sources` row: it needs a front seed and packs. The scan was run as a script over
+     the pin's 13,677 lines: 3 fail, the three eve.atom lines (`mmap-compare-and-set!` 65,487 bytes of text,
+     `mmap-swap!` 65,498, `register-name!` 65,494).
+   - Consequence to know before a mint: a front with this check over an engine without the grown buffer ends the
+     eve.atom harvest at the first of those three rows, by name. That is the refusal; the pack must carry the engine.
+   - Left as they are, each a cap that drops bytes without a word, neither on the path of a build's rows:
+     `vs-embed.c`'s `--repl` `row()` copies a reply through a 4,096-byte `tmp`; both embedders' `framebuf[1 << 16]`
+     holds a bridge frame, and a frame that fills it is handed to `line_byte` as text.
+2. **`:none` where a value is: the producers.** A regex counted 106 lines; parsed, 93 corpus lines hold an arity
+   whose result is `:none`, about 81 of them definitions that throw or loop for ever (`:none` is their type, §2.1),
+   and 86 corpus lines hold a `:none` parameter. Three producers were found.
+   - (A) *A prelude row whose result is a variable of its own*, under the ground-call rule. `src/vs/analyzer.vs` ·
+     `ty-prelude`: `js-nth`, `try-runtime`, `wasm-call`, `type`, `class`, `ex-info`, `future`, `promise`, `delay`,
+     `transient`, `persistent!`, `conj!`, `assoc!`, `dissoc!`, `aget` answer `[:any [:interop "<leaf>"]]`; `meta`
+     answers `[:or :nil [:map :keyword [:any [:interop "meta"]]]]`; `reduced` answers its argument, as `unreduced`'s
+     and `ensure-reduced`'s rows read the wrapper. §2.4 states the rule.
+   - (B) *A parameter iterated from `:none`* (the 86 lines, and their callers' `:none` results:
+     `vs.analyzer/ty-vset-into` read `[:fn [[:none :none] :none]]`). A self call unified its arguments with the
+     parameters, so a parameter became the output of a predicate of the body (`[:Conj acc x acc]`), the component was
+     closed, and the cycle rule started it at `:none`. Two changes, §2.7 "A parameter is the caller's":
+     - THE PARAMETER FEED · new `ty-pf-new`, `ty-pf-feed!`, `ty-pf-recur!`, `ty-pf-close!`; changed
+       `ty-gen-arity-mono` (the slot of a fixed parameter is the body's variable), `ty-self-call` (a call of a fixed
+       arity still being inferred feeds, and answers the arity's result), `ty-gen`'s `recur` arm (outside a loop it
+       feeds the arity), `ty-gen-fn-arity` (a nested fn clears the arity a `recur` would feed), `ty-fn-cs-one` and
+       `ty-fn-cs-all` (`:pf` in the walk's context, `ty-pf-close!` after the group's walks). A `recur` outside a loop
+       was not read at all before: the result of such a defn was the caller's argument type whatever the recur passed.
+     - THE PARAMETER BAR · new `ty-bar`, `ty-bar-into`, `ty-bar-vars`; changed `ty-cyc-closed-set` (a barred variable
+       has no maker), and `ty-fn-cs-all`, `ty-expr-cs`, `ty-solve-entry`, `ty-solve-live`, `ty-close-now!` (each sets
+       the bar to the types it is solving).
+     - `ty-rule-table`: the conclusions of the rows `loop` and `fn` say the two rules. No row is added:
+       `test/vs/vsm_typing_test.vs` holds the ids equal to unit 6's `unit1-rules`.
+     - The first engine (`VS_TYPES_EXACT=1`) has neither rule.
+     - What moves: the type text of every defn that calls itself or recurs outside a loop gains a `:Join` a fed
+       parameter, and the predicates that read the parameter stay in its scheme, so those summaries grow and every
+       record digest downstream moves. A frame's parameter slot (`ty-slot-types`) reads the body's variable. A defn
+       that does neither keeps its text (the body's variable is the signature's); the fresh-variable counter moves by
+       one a fixed parameter.
+   - (C) *A def'd cell read by its init alone.* NOT WRITTEN, below.
+3. **`type-fits?` counts bytes.** `src/vs/toolchain/session.vs` · `type-fits?`: `(vs.core/byte-count t)`, the
+   function the rest of the file measures with (core.vs `byte-count`). `builder-long-texts?`: its `stem` is cut with
+   `vs.core/byte-subs`, as its twin `builder-templates?` does (the index is `last-index-of`'s, a byte index).
+   `session.vs` is a `front.sources` row: a front seed and packs.
+4. **Kernel and host leaves: 46 prelude rows**, `src/vs/analyzer.vs` · `ty-prelude`, after `validator`'s row. Each was
+   written after reading the leaf's body in `src/vs/kernel/wasm/program_runtime.vs` (or its definition in core.vs),
+   and only where every answer has one type of the grammar. They cover 3,062 of the 9,976 `:no-summary` occurrences
+   of the pin's lines (562 distinct names over the whole tree).
+   - never answer (`:none`): `vs.jit-wasm/emit-gap` (no definition by design, `.unresolved-callees` class GAP: the
+     call traps), `vs.core/rt-rethrow`;
+   - `:long`: `frame-slot-int` under `vs.jit-wasm`, `vs.jit.wasm-builder`, `vs.analyzer-scope`, `vs.core` and
+     `vs.jit.wasm-numtype`; `frame-count` under `vs.jit-wasm` and `vs.analyzer-scope`; `vs.core/rt-addr`,
+     `rt-strlen`, `rt-text-count`, `rt-litbits-hi`, `rt-litbits-lo`, `rt-kstat-at`, `rt-struct-shape`, `rt-seqn`,
+     `rt-blob-off`, `rt-extcid-core`; `System/currentTimeMillis`, `System/nanoTime`;
+   - `:nil`: `vs.core/rt-nil`; `:double`: `vs.core/rt-dbl`, `float`;
+   - `:boolean`: `vs.core/rt-truthy?`, `rt-nil?`, `rt-sorted?`, `rt-rec-struct?`, `rt-thread-bound?`, `rt-ident?`,
+     `rt-map-has?`, `boolean`;
+   - `:string`: `vs.core/rt-jstype`, `rt-scat`, `rt-scat-int`, `rt-scatn`, `rt-str1`, `rt-str-all`, `rt-ssub`,
+     `rt-ssub-r`, `rt-text-subs2`, `rt-text-subs3`, `vs.core/byte-subs` (both arities);
+   - `[:or :long :nil]`: `vs.core/rt-str-find`, `rt-str-find-last`;
+   - `second`: `first`'s scheme.
+   Every key is cut from a constant with a trailing space, `(subs "<name> " 0 n)`, as the table's three older cut
+   keys are: which of these texts key a closure row of the core is read from a link, and none was run. A parameter is
+   a variable in every row: the kernel's rows take any value.
+5. **The type of one form, for unit 5.** `src/vs/analyzer.vs` · `ty-form-wrap`, `ty-form-result`,
+   `ty-form-defines?`, `ty-form-text` (new, just above `ty-rule-table`). The contract is §6's.
+6. **Tests, parked** in `test/xfail/type-system/u1/`: `u1_param_feed_test.vs`, `u1_row_whole_test.vs`,
+   `u1_form_text_test.vs` (§4).
+
+Read for errors that stop a compile, and none found: the first pass's edits of unit 1's section of `analyzer.vs`
+(`ty-str-lt`, `ty-tok`, `ty-esc`, the predicate-key compare, the fifteen tower rows, the two `ty-instances` rows,
+`ty-dump-rows`' call of `eo-dump-onto`, which is defined above it) and of the three u1 test files. Reading is not a
+compile.
+
+NOT WRITTEN, each with its reason:
+- **(C) A def'd cell's content.** `(def eo-rm (atom nil))` is typed `[:atom :nil]` from its init; a `deref` reads
+  `:nil`, `nth` over `:nil` answers `:none`, and `vs.analyzer/eo-reach` reads `[:fn [[:long] :none]]`. What a global
+  cell holds is what every `reset!` and `swap!` of it anywhere stores. §2 has no rule for that: the init alone is
+  wrong, and Any for every global cell takes the `:long` of every counter. A rule is needed before code.
+- **`nth`'s row over `:nil`** answers `:none`; Clojure's `(nth nil i)` is nil. Not changed: which `:Get` / `:Seqable`
+  row gives that answer was not traced.
+- **`constantly` and `validator`** keep a variable of their own in a parameter of the fn they return. No value of the
+  call reads it. Whether calling the returned fn with a ground argument meets the ground-call rule was not traced.
+- **A peer of a group, a variadic arity and a call through the fn's own value** are not split by the feed (§2.7).
+  Their parameters are held by the bar: no `:none`, and the predicates wait for the caller.
+- **A fired predicate whose output is already ground and differs.** `ty-unify!` does nothing for two distinct ground
+  types, so `[:Arith :div :long :long :long]`, instantiated from a scheme where a parameter is both operand and
+  result, keeps `:long`. With the feed this no longer arises from a defn's own calls; it remains for the three cases
+  of the last item. §2.7 says the consuming predicate's output becomes `[:any [:no-instance …]]`, and `ty-fire!` does
+  not do that for an output that is ground before the firing.
+- **Leaves without a row**, with what is unclear in each (the count is the leaf's `:no-summary` occurrences):
+  - a reader form or its builder, for which §2.1 has no type: `form-nth` (639), `vs.form-runtime/formNth` (67),
+    `vs.form-runtime/makeList` (334), `vs.analyzer/make-list` (330), `vs.reader/make-list`,
+    `vs.form-runtime/makeVector` (217), `vs.analyzer/make-vector` (129), `reader-accum-push` (128), `reader-accum-new`
+    (66), `vs.reader-host/sym` (73), `reader-symbol-name` (50), `vs.analyzer/reader-symbol`;
+  - a map or set made from a builder that does not carry its items' types: `vs.core/rt-kvmap-own` (475),
+    `rt-setof-own`, `rt-setof`, `rt-map0`, `rt-sorted-set0`;
+  - a collection built from the row's arguments, where the element is their join and tuple against vector is not
+    decided: `rt-flist2` / `3` / `4` / `6`, `rt-vec0`, `rt-accvec`, `rt-vconj`, `rt-list0`, `rt-acclist`,
+    `rt-accnew`, `rt-accpush`, `rt-seq-from`;
+  - an item of an iterator handle and a kind word: `rt-seqat` (234), `rt-hof-at` (211), `prog--nth--2` (86),
+    `vector-nth2`;
+  - a frame or a slot block, or a string-or-unset whose unset value was not read: `frame-slot-offset`,
+    `frame-create`, `frame-slot-string`, `frame-set-slot-*`;
+  - `[:struct "ns/Name"]`, whose name is an argument's value: `rt-struct-alloc-t` (183), `rt-struct-get`,
+    `rt-typed-t`, `rt-field`;
+  - `rt-passoc` (128): whether `:Assoc`'s instance rows describe it was not read;
+  - the callee's own result: `rt-call0` / `1` / `2`, `rt-xf-callable`, `rt-vfn`, `rt-afn`;
+  - cells and vars: `rt-atom-new`, `prog--reset!--2`, `rt-var-get`, `rt-var-put-absent!`;
+  - not read: `mmap/*`, `lazy-seq*`, `rt-write`, `prog-h-defonce`, `prog-h-type-def!`, `wasm-intern-str`,
+    `__vs-amGetArm`, `rt-mksym2`, `rseq`;
+  - the HOST class of `.unresolved-callees` (`vs.core/cons-cell`, …): they trap today, and the tree calls them
+    defects to be ported, so `:none` is not their type.
+- **A measurement of any of this**: nothing was built. The commands are §5's; for item 2 also the `types` verb's
+  `RECORDS-TYPES-WHY` lines before and after, and a count of `:none` parameters in the re-minted lines.
+
 ## 4. The tests (`test/xfail/type-system/u1/`)
 
 | file | gaps | what each deftest asserts | green at |
@@ -720,6 +956,10 @@ carrying all of them. Step 8 is the landing. The change list is frozen before st
 | `u1_record_line_test.vs` | TS-U1.10 | `type-line`'s exact text; `read-record` answers `:type`, nil without the line, and the other keys unchanged; the type line is inside `record-digest`, and `minter` / `layout` stay outside it; an `F` row line splits into name and text; an unknown version reads as no type | 6 |
 | `u1_corpus_census_test.vs` | TS-U1.11 | every record whose source is one of the thirteen corpus files has exactly one `type 1` line; every line is canonical (`ty-canon` is the identity); no written line holds a `[:Call` predicate; every Any reason head is from §2.1's closed list; no closure, rest-arm or kernel-port record has a type line | 8 |
 | `u1_facts_only_test.vs` | TS-U1.12 | inference reads and never writes (`ty-anode-shape` of each analyzed root is equal before and after `ty-infer-root!`); `ty-arm!` off → `ty-infer-root!` answers 0 and stores nothing; the same source inferred twice gives byte-equal texts; independent definitions in another order give the same texts (determinism). The pair-level byte identity is §5's command, not a VS test | 4, 5, 7 |
+| `u1_tower_rows_test.vs` | TS-U1.4 | the unchecked casts' and the exact rows' types through Clojure's spellings; a tuple under `:Seqable` (`first`, `seq`, `rest` of a vector literal); no `[:no-summary "vs.core/num-…"]` and no `[:no-instance :Seqable …]` in the fixture's summaries. Written 2026-12-18, NOT BUILT, NOT TESTED | 7 |
+| `u1_param_feed_test.vs` | TS-U1.8 | no `:none` in the summary of a defn that recurs (a counter, an accumulator through a self call and through a `recur` outside a loop, a parameter passed on, a quotient fed back); the callers' results (`:long`, `[:vec :long]` from a `[]` argument, the caller's own tuple); a wider feed is not the caller's `:long`; `persistent!` answers `[:any [:interop "persistent!"]]` and `reduced` its argument; a throw still reads `:none`. Written 2026-12-18, NOT BUILT, NOT TESTED; its exact texts are derived by hand | 7 |
+| `u1_row_whole_test.vs` | TS-U1.10 | `type-text-whole?` on whole texts (brackets and quotes inside a string, a string ending in a backslash) and on each way a cut row reads (the three eve.atom endings, a bracket short, inside a string, a close with nothing open, the `#<cut>` mark); `type-fits?` counts bytes (5,109 two-byte chars are over a 10,216-byte limit). Written 2026-12-18, NOT BUILT, NOT TESTED | 6 |
+| `u1_form_text_test.vs` | TS-U1.12 | `ty-form-text`: a ground form's text; a variable where a local decides; nil for a defining form and when disarmed; the read writes no summary and answers the same text twice. Written 2026-12-18, NOT BUILT, NOT TESTED | 7 |
 
 Negative cases pinned:
 - a type text outside the grammar is refused as nil, not guessed;
@@ -784,8 +1024,36 @@ compares `.-name` strings and never calls `__vs-internId`.
   - a type per analyzed node position, through `ty-slot-types` and the solved frame of the last root;
   - the collection constructors it reads (`:range`, `:lazy`, `:sorted-map`, `:vec`, `:map`, `:set`, `:string`);
   - the class membership `:Counted` / `:Reducible`.
-  - Unit 5 asked for `(ty-of form env)` at a reader-form walk position (`U5-fused-pipelines.md` §2.1). Unit 1 types
-    analyzed nodes, not forms (§7 Q4).
+  - Unit 5 asked for `(ty-of form env)` at a reader-form walk position (`U5-fused-pipelines.md` §2.1, and its ledger
+    of 2026-12-18: "unit 1 has no reader of one form in an environment"). The reader is
+    **`vs.analyzer/ty-form-text`** (written 2026-12-18, NOT BUILT, NOT TESTED; defined in unit 1's section, just above
+    `ty-rule-table`; the name is on unit 1's `declare` line at the head of the file, beside `vs-analyze-root`, so a
+    caller above the definition needs no declare of its own). Its contract:
+    - `(ty-form-text form params nsc)` answers a type's text, or nil.
+    - `form` is a reader form, an expression: a site's source, a `let`'s init, a call. A form that holds a defining
+      head as a symbol (`def`, `defn`, `defn-`, `defonce`, `defmacro`, `defmulti`, `defmethod`, `deftype`,
+      `defrecord`, `defprotocol`, `declare`, `ns`) is refused with nil.
+    - `params` is a vector of strings: the names of every local in scope that `form` mentions, a fn's parameters and
+      `let`-bound names alike, `[]` for none. Each is read as a parameter of unknown type. The type of a `let`-bound
+      local is asked for by passing its init as `form` (or `(let [v INIT] v)`), with the locals the init mentions.
+    - `nsc` is the walk's namespace context, the `ns` argument of `vs-analyze`.
+    - The answer is the text `ty-text` prints of the type of `form`'s value: `[:tuple :long :long]`, `[:vec :long]`,
+      `[:map :keyword :long]`, `:string`, `[:or :nil [:seq :long]]`, `[:any [:no-summary "t/f"]]`. A part that
+      depends on a local is a variable (`[:seq t1]`): its head is known, its element is not. The variables are
+      numbered as in the summary of `(fn* [params…] form)`, whose result the answer is; the predicates that tie a
+      variable to a local are not in the answer. `ty-read` reads the text: the head of a vector answer is
+      `(nth (ty-read text) 0)`, and a ground name is the string itself.
+    - nil means no type: inference is off (`ty-on?`: not armed, or `VS_TYPES=0`), the form holds a defining head,
+      `vs-analyze` threw on it, or its inference threw. The caller keeps its run-time test. It never throws.
+    - It reads the env as it stands: the summaries inferred or installed so far, and the prelude. A name defined
+      later in the file has no summary yet and reads `[:any [:no-summary …]]`.
+    - It writes no summary, no frame and no order entry, leaves the solver empty and puts the fresh-variable counter
+      back. How: `form` is analyzed once more, as `(fn* [params…] form)` in a child of a fresh scope with no opts,
+      and `ty-expr-cs` and `ty-solve-entry` type that node.
+    - NOT VERIFIED, no build was run: that the extra analysis leaves every counter the root's own analysis reads
+      where it was (a gensym of a macro expansion inside `form`, an anonymous fn's numbering, a pass-trace firing
+      while the trace is armed). The check: one file minted twice with `vs build eve-mint`, once with unit 5 calling
+      the reader and once without, and the two records trees compared byte for byte outside the `pipeline` lines.
 - **Unit 1 → unit 6:** `ty-rules`, the rules as data (premises, conclusion, id), and §2.1's vocabulary
   (`U6-vsm-model.md` row 1 of its dependency table). The ground-call `:none` rule and the ambiguity rule are named
   obligations. The `:Arith` rules are Clojure's model only (§2.9), which is the one model unit 6 writes (PLAN §9 point 8).
@@ -814,7 +1082,8 @@ compares `.-name` strings and never calls `__vs-internId`.
    still extend and remove fields, which is the idiom PLAN §4 names.
 4. **Unit 5's `ty-of form env`.** **Recommend** that unit 5 plans over analyzed nodes, or over the forms with a
    form → node map that unit 5 builds. Unit 1 has no type for a reader form before its expansion, and inventing one
-   would be a second inference.
+   would be a second inference. (2026-12-18: unit 5's walk runs before the root is analyzed, so it has no node to plan
+   over. `ty-form-text`, §6, analyzes the one form and runs the same inference on it; it is written, not built.)
 5. **The ground-call `:none` default.** **Recommend keeping it**, with unit 6 proving it. Without it every
    nil-narrowing call site that passes `nil` reads `[:any :ambiguous]`. If unit 6 cannot prove it, replace it with
    `:ambiguous`; the change is one rule.
@@ -836,3 +1105,33 @@ compares `.-name` strings and never calls `__vs-internId`.
 - `type-def-find` is the WIT interface's lookup. It is not a value-type facility.
 - `purity-infer` is defined in `analyzer.vs` (8837). PLAN §1's table places it in `macros.vs`, which only names it
   (macros.vs:86).
+- Found 2026-12-18 at `97c8a4f76d7`, reading for steps 6–8 (§3's ledger):
+  - This spec has no status section, so the ledger stands at the end of §3.
+  - DISPATCH.md's row calls steps 6–8 "typing the corpus". Here step 6 is the records' source, step 7 the probe pair
+    and step 8 the landing; the source that types the corpus is steps 3–6, all in the tree.
+  - §2.4's `:Seqable` list held no tuple, and neither did `ty-instances` (now written; §3's ledger).
+  - §2.6 says `read-record` gains a prefix test for the type line. The tree reads it with `record-type`, a byte search
+    for `\ntype 1 ` from the end of the leaves.
+  - §1 and §2.9 describe the marker as present. Unit N removed it: `analyzer.vs` and `records.vs` open with a plain
+    `ns`, and §2.9's build constraint no longer binds. Two comments in `analyzer.vs` still say "a marked namespace"
+    (above `ty-anode-shape`'s declare, and inside `ty-prelude`).
+  - `ty-str-lt` compares with `count` and `.charCodeAt`. Since unit N those read characters, so "bytewise" (§2.1, §2.9)
+    is code-unit order; the two orders differ only between a character past U+FFFF and one of U+E000–U+FFFF. The
+    order is the same wherever it is computed.
+  - 106 corpus type lines at the pin hold an arity whose result is `:none`, some for definitions that return a value
+    (`vs.analyzer/ty-vvec-from` reads `[:fn [[:none :long :none] :none]]`). Not traced here. One source of a `:none`
+    result is §2.7's ground-call rule over a prelude row whose result variable no argument determines (`js-nth`,
+    `try-runtime`, `type`, `class`, `future`, `promise`, `delay`, `transient`, `persistent!`, `conj!`, `assoc!`,
+    `aget`, `wasm-call`, `reduced`): `ty-ground-call!` binds that variable to `:none` when every argument is ground.
+  - The prelude's `-int` rows (`vs.core/num-uinc-int` … `[:fn [[:long] :long]]`) pin the operand to `:long`; the
+    kernel's rows take any number (`n_intop`).
+- Found 2026-12-18 by the second pass (§3's second ledger):
+  - The "106 lines" above is a regex's count. Parsed, 93 corpus lines hold a `:none` result and 86 a `:none`
+    parameter; most of the 93 are definitions that throw.
+  - §2.6 describes the F row's path as the session's and the records tool's. Between them the embedder reads the
+    image's stdout a line at a time, and that is where the three lines were cut.
+  - §2.7's loop rule reads a `recur`'s arguments only inside a `loop`. A `recur` at a fn's head was generated and
+    dropped (`ty-gen`'s `recur` arm read `(:loop cx)` alone).
+  - §2.7 says two distinct ground types make the consuming predicate's output `[:any [:no-instance …]]`.
+    `ty-unify!` returns without a binding, and `ty-fire!` adds nothing.
+  - §7 Q4 recommended that unit 5 plan over analyzed nodes. Its walk runs before the root is analyzed.

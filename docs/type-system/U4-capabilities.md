@@ -872,7 +872,8 @@ been compiled, linked or run; every line below is "written", none is "measured".
   root and none publishes `#{}`). `admit-var!` refuses a Var whose row leaves the ceiling in force; `find-var` and
   `ns-resolve` go through it. `alter-var-root` and `var-set` are rewritten to pass `admit-store!` first, `intern` to
   `vs.core/caps-intern`; a store that widens a published row, or stores a value of unknown row, is refused. A nil
-  ceiling (no narrowing frame entered) admits.
+  ceiling (no narrowing frame entered) admits. (The second wave changed which heads are stores, how a local's row is
+  read, the intern site's shape and what a fresh Var of unknown row publishes: "Second wave" below.)
 - **Step 7, the startup check** (`analyzer.vs`): a namespace with a `:vs/grant` gets `[vs.host.roots]` required and its
   first form after the ns wrapped as `(do (vs.host.roots/start! nil 'g) form)`.
 - **Step 8, eval** (`analyzer.vs`, `repl/session.vs`): `caps-admit-form!` checks a form's row against the ceiling in force
@@ -897,6 +898,299 @@ Not written, each named:
 - NOT VERIFIED: whether the REPL evaluator's `binding` frames are what `vs.core/rt-var-find` reads.
 - The new core functions (`admit-var!`, `admit-store!`, `caps-intern`) may need rows in `toolchain/core-set.tsv` at the
   landing.
+
+**Written 2026-12-18, NOT BUILT, NOT TESTED** (the five pieces the list above names, and what they needed). Nothing
+below has been compiled or run.
+
+- **The check's place in the compile** (`src/vs/analyzer.vs`): `vs-def-core` calls `caps-def-check!` right after
+  `eo-note-def-site!` noted the definition's row and before it analyses the init, so a refused definition has no code
+  and no record. Until this, `caps-check-def!` ran only from `caps-compile-check`, and `vs compile` refused nothing.
+  Levels: the definition's own `:vs/caps` (name, attr map or fn literal), its namespace's, its namespace's grant. The
+  library level is not read in the compile (the analyzer holds no release bundle); it is `check-rows!`'s. Definitions:
+  `caps-def-check!`, `caps-check-nsc`, `caps-check-ns!` (a definition analysed by `caps-compile-check` is left to
+  it); `caps-compile-check` calls `caps-check-ns!` at its two ns contexts.
+- **The check's time** (`src/vs/analyzer.vs`): `caps-checks` is `{:n :ns}`. `caps-admit-form!` is now the timed entry
+  (`vs.core/rt-nano-time` at entry and at admission) over `caps-admit-form-1`, the admission as it was.
+- **The `with-redefs` store site and the map and set literals** (`src/vs/analyzer.vs`, `src/vs/core.vs`,
+  `src/vs/repl/session.vs`): `(with-redefs [v e …] body…)` compiles behind one `vs.core/admit-store!` a pair
+  (`caps-var-form`, `caps-var-form?`, `caps-redef-pairs`, `caps-redefs-check`, two arms in `caps-store-call`), as does
+  `with-redefs-fn` over a map literal's `(var …)` keys. `caps-rebuild` rebuilds maps and sets, so `caps-store-sites`
+  and `caps-narrow-sites` rewrite sites inside them. `caps-store-done?` stops the walk at a `let` a store rewrite
+  wrote. In `core.vs`, `admit-store!` and `caps-intern` read `false` as an unknown row (the analyzer writes `false`;
+  before, `false` went to `vec`), and `admit-store!` admits a `with-redefs` root of unknown row while the ceiling in
+  force is open: refusing it would refuse `(with-redefs [f (fn [] (swap! calls inc))] …)` in every program. While
+  such a root stands the Var still publishes its first row. `session.vs`'s `"vs.core/admit-store!"` answers a
+  var-mark as it is. A `with-redefs-fn` whose map is computed keeps no check.
+- **The refusal run** (`toolchain/check-examples.vs`, `src/vs/toolchain/readme_cmds.vs`, `docs/examples/caps`): a
+  step commented `# refused <text>` holds when the command exits non-zero and `<text>` is in its stdout or stderr
+  (`expected-refusal`, `step`'s `:refused`, `run-step`). No exit code is named, so none had to be measured.
+  `docs/examples/caps/refused.vs` is the over-ceiling program and the README's new step compiles it. NOT VERIFIED:
+  that `vs compile` prints the refusal's text and exits non-zero; if it prints nothing the step fails. (Read end to
+  end in the second wave, below: the text reaches stderr inside the trip report, by the sources; still not run.)
+- **`check-rows!`'s wiring** (`src/vs/toolchain/caps.vs`, `src/vs/toolchain/release.vs`): `check-held-rows!` holds a
+  record that carries a `caps` line to it and leaves a record with none proven by name; over a tree in which every
+  record carries a line it is `check-rows!`. `release.vs`'s `verdict` calls it (it throws) and `records-findings`
+  adds its first refusal as a finding, which covers `release check --caps` and `check-caps-drift`'s records mode.
+  Today's tree carries no line, so both are unchanged until a re-mint. Not wired into `records.vs`'s `check`: a
+  missing line read as stale there would make the first harvest by the old builder unable to reach "stale 0".
+  EXPECTED RED after a re-mint, at the producer: the compile's `caps` line is the session's row, and the check
+  recomputes it over the record's deps. They differ where a callee was declared before it was defined, where a
+  callee was compiled in another session, and where a dep is a macro expander (`release.vs`'s `callees-of` drops
+  those; `close-paths` follows them). A unit with no definition (a statement unit, a closure record) gets no line.
+  (Settled in the second wave, below: the check no longer asks for the equality a compile cannot write.)
+- **The constraint guards' emission** (`src/vs/analyzer.vs`): under a ceiling whose filesystem entry is refined, a file
+  call's non-literal path compiles behind `(vs.cap/admit-path! p :read "<ns>/<def>'s <call>")` and the definition is
+  framed (`caps-under-ceiling?`, `caps-guarded?`, `caps-path-guards`, in `caps-narrow-body`).
+- **The frame under no grant** (`src/vs/analyzer.vs` `caps-narrow-binding`): the frame narrows
+  `(if (nil? vs.cap/*ceiling*) vs.cap/top vs.cap/*ceiling*)`. With `start!` emitted only under a grant, the frame as
+  first written threw "no ceiling in force" in every program with no grant. This reads nil as top at a frame,
+  against §2.4's "No ceiling is not the widest ceiling"; `core.vs` already reads it so.
+- `caps-note-ns!` adds `[vs.cap]` to the `:require` of a namespace that declares `:vs/caps`
+  (`caps-ns-add-require` takes the library's name). NOT VERIFIED: that the driver loads a require the analyzer adds.
+- `release/caps/vs/analyzer.caps.edn`: `:static-reach` for `caps-rebinds`, `caps-store-call` and `caps-store-sites`,
+  which hold `"alter-var-root"` and `"intern"` as data and had no entry.
+
+**Not written 2026-12-18, each with its reason:**
+- `start!`'s row is still nil. The compile is form by form: the analyzer sees a namespace's first form before any
+  later one, and only the kernel driver (`boot.vs` `ses_unit` and the verbs' read) holds the whole source. And the
+  prelude rides the first form's code, which the session's cache answers by that form alone: a row constant there
+  would go stale when a later form changes, and `start!`'s family check would then refuse a program for a
+  capability it no longer reaches. The row needs a home outside a cached form's code. (The second wave names the
+  missing facts one by one, below.)
+- `start!` for a program with no grant, and from the REPL's `install!`: neither is emitted. The analyzer has no
+  entry-namespace notion, and `session.vs` requires neither `vs.cap` nor `vs.host.roots` (adding them is a change to
+  the `vs -e` evaluator's image). So `*ceiling*`'s root stays nil in those programs, and
+  `(= cap/top cap/*ceiling*)` at a top level is false.
+- A rebinding of a host-bound Var is not refused in the compile itself (only in `caps-compile-check` and at eval).
+  `test/vs/u4_constraints_test.vs` binds `cap/*ceiling*` directly at lines 138-152 and 179; the refusal would refuse
+  that file.
+- A statically compiled `def` writes no `:vs/caps` metadata (§2.6); only the session's defs publish
+  (`session.vs` `caps-def-publish!`). In `vs-def-core` the metadata statement is under THE LAZY DEF ROOT's
+  conditions: publishing a row needs a sixth eager condition or the row inside the lazy `vsMeta` text. So
+  `admit-var!` reads a file-compiled Var as publishing `#{}`.
+- `^:no-alloc` through eval (TS-U4.10): the frame carries no `:vs/no-alloc`, and no refusal says `eval in <q>`. The
+  frame itself allocates (a `binding`, `vs.cap/narrow`), and unit 7 computes a `^:no-alloc` definition's certificate
+  over the framed body; `vs.cap/ceiling` keeps no name for the message.
+
+**Second wave, 2026-12-18. Everything here is written, NOT BUILT, NOT TESTED.**
+
+- **The store-site rule against the tree's own store sites** (`src/vs/analyzer.vs`, `src/vs/core.vs`,
+  `src/vs/repl/session.vs`). Measured by grep: 200 lines under `src/`, `toolchain/`, `test/vs/` and `release/` spell
+  `(alter-var-root`, `(var-set`, `(with-redefs`, `(with-redefs-fn` or `(intern` (bare or qualified). 144 are calls in
+  source the compiler reads; 56 are comments, strings, forms built as data and `.edn` rows. The rule was read against
+  each of the 144 (the first wave's `caps-store-sites`, `caps-store-call`, `caps-binders`, `caps-value-row`,
+  `admit-store!`, `caps-intern`), by hand and with a scratch emulation of the walk. Neither wave refuses any of
+  them at compile time: every store refusal is `admit-store!`'s, at run time.
+
+  | verdict | first wave | this wave |
+  | --- | --- | --- |
+  | refused at compile time | 0 | 0 |
+  | refused at run time (unknown row into a Var with a root) | 19 | 0 |
+  | misread (`clojure.lang.Var/intern` taken for the namespace `intern`) | 2 | 0 |
+  | unknown row, admitted because the head is `with-redefs` and no ceiling is narrowed | 14 | 0 |
+  | unknown row, admitted because the Var has no root | 6 | 6 |
+  | known row, admitted when it is within the Var's published row | 84 | 109 |
+  | quoted data here, checked when evaluated | 5 | 5 |
+  | not a store site for the compile | 14 | 24 |
+
+  The 19 were: the evaluator's and the class's own primitives (`session.vs`:469, 490, 511, `vocab.vs`:35, 606, 758,
+  1319, `clojure/lang/Var.vs`:60), four mesh programs' `(alter-var-root #'counter inc)`, and seven test sites. An
+  evaluated `(alter-var-root #'v inc)` was checked at its own site with its own row and then refused inside
+  `session.vs`'s `"alter-var-root"`, whose value is a parameter: that refused `test/vs/eval_store_test.vs` and
+  `test/vs/u4_redef_test.vs`'s `a-redefinition-within-the-row-is-accepted`. "Known row, admitted" is a reading, not a
+  run: the emulation finds no labelled host name in any stored value, and a value's row also holds the rows unit 3
+  noted for the definitions it names, which only a built compiler can print.
+
+  | site | first wave | this wave | why |
+  | --- | --- | --- | --- |
+  | `src/clojure/lang/Var.vs`:60 | REFUSED at run time (unknown row into a rooted Var) | not a store site | the evaluator's / the class's own primitive, called with the program's values (parameters): no longer rewritten there (the program's site is checked with its own row) |
+  | `src/vs/host/roots.vs`:128,285 | not a store site | not a store site | vs.host.roots is one of the checks' own homes (first wave's rule, kept) |
+  | `src/vs/repl/session.vs`:469,490,511 | REFUSED at run time (unknown row into a rooted Var) | not a store site | the evaluator's / the class's own primitive, called with the program's values (parameters): no longer rewritten there (the program's site is checked with its own row) |
+  | `src/vs/repl/session.vs`:521 | not a store site | not a store site | the map is computed: its keys are run-time values (first wave) |
+  | `src/vs/repl/vocab.vs`:35,606,758,1319 | REFUSED at run time (unknown row into a rooted Var) | not a store site | the evaluator's / the class's own primitive, called with the program's values (parameters): no longer rewritten there (the program's site is checked with its own row) |
+  | `src/vs/repl/vocab.vs`:725,1437 | not a store site | not a store site | the map is computed: its keys are run-time values (first wave) |
+  | `test/vs/agg_splice_barrier_test.vs`:177,192,283 | known row, admitted | known row, admitted | known row |
+  | `test/vs/agg_stage_splice_test.vs`:376,391,501,508 | known row, admitted | known row, admitted | known row |
+  | `test/vs/agg_stage_splice_test.vs`:379 | REFUSED at run time (unknown row into a rooted Var) | known row, admitted | the value names a local with a readable row (let init / loop / dotimes) |
+  | `test/vs/d61_var_root_rest_test.vs`:65,66,82,83 | known row, admitted | known row, admitted | known row |
+  | `test/vs/def_elision_world_test.vs`:41 | known row, admitted | known row, admitted | known row |
+  | `test/vs/eval_store_test.vs`:20,26,32,39 | data | data | quoted data in this file; the site is checked when the form is evaluated |
+  | `test/vs/fin_u6_semantics_test.vs`:45,47 | known row, admitted | known row, admitted | known row |
+  | `test/vs/fold_fusion_test.vs`:154,241,245 | known row, admitted | known row, admitted | known row |
+  | `test/vs/fold_par_test.vs`:187,189,195,197,199,201,203,205,208,211 | unknown row, admitted (with-redefs) | known row, admitted | first wave counted `fn` (an init expression's symbol) as a local |
+  | `test/vs/fold_site_test.vs`:86,87,89,90,91,92,107,108 | known row, admitted | known row, admitted | known row |
+  | `test/vs/pkt_a5_dynamic_test.vs`:73,76,89,91,92,99,100,102,104 | known row, admitted | known row, admitted | known row |
+  | `test/vs/pkt_a6a_clojure_lang_test.vs`:37,38,39,42,43,44 | not a store site | not a store site | not clojure.core's intern (a class static) |
+  | `test/vs/pkt_d1_ns_test.vs`:70,71,72,73 | known row, admitted | known row, admitted | known row |
+  | `test/vs/pkt_d1_var_surface_test.vs`:60,63 | not a store site | not a store site | not clojure.core's intern (a class static) |
+  | `test/vs/pkt_d1_var_surface_test.vs`:61,65 | misread as the namespace intern | not a store site | first wave read the name `intern` alone and rewrote Clojure's Var/intern to the namespace intern's check; now a head must be clojure.core's (rule 1) |
+  | `test/vs/pkt_d1_vars_test.vs`:12,18,29,34,42,47,49,61,69,72,75 | known row, admitted | known row, admitted | known row |
+  | `test/vs/pkt_d1_vars_test.vs`:62,63 | unknown row, admitted (no root) | unknown row, admitted (no root) | a with-local-vars var: no root, no published row; nothing is written on it |
+  | `test/vs/pscr_agg_test.vs`:91,102 | known row, admitted | known row, admitted | known row |
+  | `test/vs/reduce_map_fused_test.vs`:40,71 | unknown row, admitted (with-redefs) | known row, admitted | the value names a let-bound local, read through its init |
+  | `test/vs/ref_meta_test.vs`:33 | known row, admitted | known row, admitted | known row |
+  | `test/vs/subs_call_route_test.vs`:107,108 | known row, admitted | known row, admitted | known row |
+  | `test/vs/t8_def_read_test.vs`:28 | REFUSED at run time (unknown row into a rooted Var) | known row, admitted | the value names a local with a readable row (let init / loop / dotimes) |
+  | `test/vs/t8_hoist_test.vs`:13 | known row, admitted | known row, admitted | known row |
+  | `test/vs/u3_cell_map_test.vs`:152,153 | unknown row, admitted (with-redefs) | known row, admitted | the value names a let-bound local, read through its init |
+  | `test/vs/u4_constraints_test.vs`:179 | REFUSED at run time (unknown row into a rooted Var) | known row, admitted | the value names a local with a readable row (let init / loop / dotimes) |
+  | `test/vs/u4_redef_test.vs`:19 | data | data | quoted data in this file; the site is checked when the form is evaluated |
+  | `test/vs/var_atom_swap_test.vs`:15,30,33,65,67,68 | known row, admitted | known row, admitted | known row |
+  | `test/vs/var_atom_swap_test.vs`:19,40,42 | REFUSED at run time (unknown row into a rooted Var) | known row, admitted | first wave counted an init expression's symbol (`inc`, `fn`, `+`) as a local |
+  | `test/vs/var_block_atom_test.vs`:84,89,103,105,109,132 | known row, admitted | known row, admitted | known row |
+  | `test/vs/var_optout_test.vs`:50,67 | known row, admitted | known row, admitted | known row |
+  | `test/vs/vars_cache_contention_test.vs`:23 | REFUSED at run time (unknown row into a rooted Var) | known row, admitted | the value names a local with a readable row (let init / loop / dotimes) |
+  | `test/vs/with_redefs_caller_test.vs`:26 | known row, admitted | known row, admitted | known row |
+  | `test/vs/with_redefs_reaches_callers_test.vs`:19,20,21,24,27,34 | known row, admitted | known row, admitted | known row |
+  | `test/vs/zh_with_redefs_test.vs`:40,47,52,58,61,67,72,74 | known row, admitted | known row, admitted | known row |
+  | `toolchain/wasm-threads/tests/progs/concurrent_def.vs`:11 | unknown row, admitted (no root) | unknown row, admitted (no root) | a fresh name with a value from a parameter: admitted; now publishes top (:vs/caps :vs/top), so a second intern of the name (a replay) is admitted too (first wave refused it) |
+  | `toolchain/wasm-threads/tests/progs/g1_y1_var_contention.vs`:8 | REFUSED at run time (unknown row into a rooted Var) | known row, admitted | first wave counted an init expression's symbol (`inc`, `fn`, `+`) as a local |
+  | `toolchain/wasm-threads/tests/progs/g1_y1_var_contention_direct.vs`:12,13 | REFUSED at run time (unknown row into a rooted Var) | known row, admitted | first wave counted an init expression's symbol (`inc`, `fn`, `+`) as a local |
+  | `toolchain/wasm-threads/tests/progs/g1_y7_var_flags_intern_contention_direct.vs`:23 | not a store site | not a store site | a 2-argument intern stores no value |
+  | `toolchain/wasm-threads/tests/progs/g1_y7_var_flags_intern_contention_direct.vs`:41 | REFUSED at run time (unknown row into a rooted Var) | known row, admitted | first wave counted an init expression's symbol (`inc`, `fn`, `+`) as a local |
+  | `toolchain/wasm-threads/tests/progs/ns_race.vs`:16,19 | unknown row, admitted (no root) | unknown row, admitted (no root) | a fresh name with a value from a parameter: admitted; now publishes top (:vs/caps :vs/top), so a second intern of the name (a replay) is admitted too (first wave refused it) |
+  | `toolchain/wasm-threads/tests/progs/var_intern_race.vs`:12 | unknown row, admitted (no root) | unknown row, admitted (no root) | a fresh name with a value from a parameter: admitted; now publishes top (:vs/caps :vs/top), so a second intern of the name (a replay) is admitted too (first wave refused it) |
+
+  One more site is text the cohost emits and compiles at boot, `src/hosts/cohost-boot/emitter-tail.repl`:116,
+  `(clojure.core/alter-var-root (var cohost.core/*command-line-args*) (clojure.core/constantly …))`: a known row in
+  both waves, admitted. It is admitted only because `caps-value-row` looks a symbol up as it is spelled:
+  `clojure.core/*command-line-args*` misses the label row `*command-line-args*` holds.
+
+  What was changed for them, each a change of the rule (no site was edited):
+  - `caps-binders` answers the names a form binds and nothing else (`caps-bind-names`, `caps-pair-names`,
+    `caps-param-names`, `caps-binders-here`). It gave every symbol of a let-style vector, init expressions included,
+    so `inc`, `fn` and `+` were locals under any `let`. `binding` is no longer read as a binder of locals. Added:
+    `when-some`, `if-some`, `when-first`, `with-local-vars`, `defmethod`, `letfn`, `catch`, `as->`, and the method
+    parameters of `reify`, `deftype`, `defrecord`, `extend-type`, `extend-protocol`, `proxy`.
+  - A local's row is read where it can be (`caps-recur-args`, `caps-local-inits`, `caps-value-row-in`; `caps-value-row`
+    keeps the first wave's three arguments and reads no local): a name bound by `let`, `let*`, `when-let`, `if-let`,
+    `when-some`, `if-some` or `with-open` to a plain symbol has its init expressions' row; a `loop` name also every
+    `recur` argument in that loop; a `dotimes` counter the empty row. A parameter, a destructured name, a `for` or
+    `doseq` name, a `letfn`, `catch`, `as->` or `with-local-vars` name stays unknown.
+  - A head is a store only when it names clojure.core's function (`caps-core-head?`): not a local of the top-level
+    form, not a definition of the namespace, not another namespace's or a class's.
+  - The primitives' own homes are not rewritten (`caps-narrow-body`): `vs.repl.session`, `vs.repl.vocab`,
+    `clojure.lang.Var`, beside the first wave's `vs.core`, `vs.cap`, `vs.host.roots`.
+  - The DEFER pass's force form is not a store site (`caps-force-fn?`, `caps-head-named?`, `caps-core-call1?`): it
+    stores the Var's own value, materialised, and was being wrapped in a `let` with an `admit-store!` call a force.
+  - `(intern ns sym x)` keeps a call of the program's `intern` behind `vs.core/caps-intern-sym`
+    (`core.vs` `caps-intern-sym`, `prog-h-caps-sym`; `session.vs` vocabulary row `"vs.core/caps-intern-sym"`;
+    `caps-store-done?` knows `caps__n`). The first wave's `(vs.core/caps-intern …)` hid the head from four passes
+    that read heads by name: `agg-census-shift-like?`, `rd-dyn-name?`, `h8-refused-head?` and `vs.macros`'
+    `-agg-poison-head?`. `vs.core/caps-intern` stays, unused by the analyzer.
+  - A Var with no published row that is stored a value of unknown row, under no narrowed ceiling, publishes top:
+    `:vs/caps :vs/top` (`core.vs` `prog-h-caps-top?`, `prog-h-caps-rv`, `prog-h-caps-publish!`; `prog-h-caps-row`
+    reads the keyword as "publishes none"). §2.8: "A Var with no published row (a fresh `intern`) publishes the
+    stored row", and an unknown row is top. Such a Var is refused by `admit-var!` under a narrowed ceiling, and a
+    store into it is held to the ceiling in force. A `with-local-vars` var is written nothing. The first wave wrote
+    nothing for an unknown row, so the Var then published `#{}` and the next store of an unknown value was refused:
+    the mesh programs' second `intern` of one name.
+  - `admit-store!` builds the Var's printed name in a refusal only (`prog-h-caps-var-name`); it built it at every
+    call.
+  - `release/caps/vs/analyzer.caps.edn`: `:static-reach` for `vs.analyzer/caps-store-name?` (it holds
+    `"alter-var-root"` and `"intern"` as data); `caps-store-call`'s reason names `caps-intern-sym`.
+
+  What the reading found and this wave did not change:
+  - In a program that declares no ceiling, `(alter-var-root #'v f)` where `f` is a parameter (or any value whose
+    row is unknown) is still refused at run time when `v` has a root: §2.8's rule. No site in `src/` or `toolchain/`
+    is of that shape once the homes above are out. A program outside this tree that does it stops with
+    `CAP REFUSED: alter-var-root stores into … a value of unknown row`.
+  - A store of a KNOWN, non-empty row into a file-compiled Var is refused as a widening whatever the Var's true
+    row, because a statically compiled `def` publishes no row (the first wave's "Not written" entry above) and the
+    declared-ceiling publication (`:vs/ceiling`, §2.6) is not written either. No store value in the tree spells a
+    labelled host name.
+  - The store functions used as values (`(apply alter-var-root …)`, `vocab.vs`'s wrappers called by the evaluator
+    for a form the analyzer did not rewrite), Java's `(.set v x)` and a direct `vs.core/prog--…` row are unchecked.
+    A store a macro expands to inside a non-root scope is unchecked (the hook runs at a parentless scope).
+  - A macro of the program that binds names is not known to `caps-binders`: its names read as globals, so a value
+    naming one has a known row. A user macro named `intern` or `alter-var-root` is read as clojure.core's unless the
+    namespace defines or refers the name.
+  - `caps-value-row-in` does not resolve an alias or a `clojure.core/` qualifier before the label lookup, while
+    unit 3's call charge does (`caps-call-charge!` reads `f1-qname`). Resolving it would give the cohost's boot
+    store above the row of `*command-line-args*` and refuse it as a widening of a Var that publishes `#{}`.
+  - `test/vs/u4_constraints_test.vs`:179 puts `cap/*ceiling*`'s root back: admitted now (a let-bound local); it is
+    the rebinding of a host-bound Var the first wave's "Not written" entry names.
+- **What `check-held-rows!` compares, and the delta** (`src/vs/toolchain/caps.vs`, `src/vs/toolchain/release.vs`).
+  The check compared each record's `caps` line with the closure, over the record's deps, of the tree's `caps-direct`
+  lines. Both sides are lines of the same records, written by the same re-mint; no order of builds makes them
+  agree, because the `caps` line is the row unit 3's table held when the definition was reached and is never
+  written again: a callee defined later in the file, a callee minted in another session, a clojure.core callee
+  (noted under `vs.core/prog--<name>--<n>`, looked up under `clojure.core/<name>`) and a dep that is not a call
+  (the minter's deps are name rows, typed-call callees and cost callees) each leave the line smaller than the
+  closure. So the equality refused a correct re-minted tree at its first such record, and under `verdict`'s subset
+  mode refused a touched record that calls a touched record defined after it. `check-held-rows!` now holds a line to
+  what every correct compile keeps: its `caps-direct` claims are real; it claims at least its own direct caps; it
+  claims no cap the closure over its whole deps graph cannot reach (where that closure carries lines); every cap it
+  claims is within its library's caps. It never delegates to `check-rows!`. A wrong row still fails: a claimed cap
+  nothing reaches, a dropped direct cap, a false `caps-direct`, a cap outside the library. A line that leaves out a
+  callee's cap is not refused; the record's reach is still proven by name beside it (`reach`, `record-findings`).
+  Because of that, `cut-delta` no longer takes an unwidened line as proof that a touched record's reach did not
+  grow: it reads the reach by name in the image below and in the image with the delta, and when a touched record
+  reaches a capability it did not (or is new and reaches any) it re-checks every record whose closure contains a
+  touched one, as for a widened line. That adds no refusal. `check-rows!` keeps the equality and is called by
+  tests only (`test/vs/u4_labels_test.vs`); `check-jar!`'s understatement rule leans on the same closed rows.
+  What the equality would need from the producer: `records.vs`, at the write, closing each unit's row over its
+  deps from this batch's facts and the callee records on disk, before the record's digest and stamps. Not written
+  here: it is the minter, and a wrong line there is in every record's digest.
+  Not measured (needs a built compiler and a re-minted tree): whether a correct tree ever over-claims. One case is
+  known by reading: a callee redefined later in the same file with a smaller row leaves its earlier callers' lines
+  holding the old row. The measurement is the tree gate, `release check --caps`, over the re-minted `records/`.
+- **`caps-def-check!` and the hook while the compiler compiles itself** (`src/vs/analyzer.vs`). Read, not run.
+  `caps-def-check!` returns nil after one `nsc-name`, two map reads and three metadata reads unless the namespace
+  declared `:vs/caps` or `:vs/grant` on its ns form (noted only by `caps-note-ns!`) or the definition carries
+  `^{:vs/caps}`. Measured by grep: no `.vs` file under `src/` or `toolchain/` does; the only two in the repository
+  are `docs/examples/caps/src/caps/main.vs` and `docs/examples/caps/refused.vs`. So it cannot throw in a corpus
+  compile; it reads no file; its work a definition is constant. `caps-record-note!` (a minting session only) is one
+  lookup in unit 3's table and a few `conj`s; it now uses `swap!` (it was `reset!` of a `deref`, which loses lines
+  when two threads note at once). The cost that was real is the hook's: `caps-narrow-top` runs for every list form
+  analysed at a parentless scope, and `caps-store-sites` and `caps-narrow-sites` each built a vector a list node of
+  every such form. `caps-site?` (with `caps-store-name?`) now reads the form once, allocating nothing, and the two
+  walks run only when it finds a store head's name or a fn literal with its own `^{:vs/caps}`;
+  `caps-home-ns?` replaces a vector built a call; `caps-narrow-top` answers a form given no namespace unchanged
+  (`nsc-name` of nil is not a read). The walk's cost is not measured: the speed gate's own run is the measure.
+- **`start!`'s row: not written; the missing facts.** §2.9 asks for the program's row before any form runs. Read
+  against each place the brief names:
+  - *At `start!`'s own call, from rows the definitions recorded*: the call is the entry namespace's first form,
+    so no definition of the program has run; and a statically compiled `def` records no row at run time at all.
+  - *When the namespace's last form is done*: the analyzer is given one form at a time and no end of namespace;
+    `ty-close!` runs only at a minting session's `dump`. And every form would already have run.
+  - *A check a form, behind each form's own row* (so the constant rides that form's own cached code and cannot go
+    stale): the hook runs before unit 3 infers the form's row, and a wrapped form's children come back through the
+    same hook (every list form at a parentless scope), so the wrapper cannot tell the form it already wrapped from a
+    new one without a fact that has to be measured on a built compiler: whether a top-level `do` hands its child to
+    `vs-analyze` as the same block. It would also check a family before the form that needs it, not before any
+    form.
+  The facts that do not exist: (1) the entry namespace's row, with its required namespaces', before its first form
+  is compiled, which only the kernel driver could produce, since it alone holds the whole source (`boot.vs`
+  `ses_unit`; `eo-infer-source` is the inference over a source text); (2) a carrier for that row outside any cached
+  form's code, which means the driver or the link running `start!` itself (the link has every record's `caps`
+  line); (3) an entry-namespace notion in the analyzer. Step 2 of §2.9 is still made for every definition at the
+  compile (`caps-def-check!`'s grant level); a top-level statement that is not a definition is held by neither.
+- **The README's refusal step, read end to end** (`src/vs/main/compose.vs`; nothing run).
+  `readme_cmds.vs` `tokenize` ends the words at the unquoted `#`, so the step's comment is `refused CAP REFUSED: …
+  (grant of caps.refused)` and `expected-refusal` gives the text after `refused `. `run-step` captures stdout and
+  stderr (`host/proc-run`, `:err :capture`) and holds the step when the exit is neither 0 nor 124 and the text is
+  in either. `vs compile` (`src/vs/main/build.vs`) passes the compiler's stderr and exit through; a window that
+  fails is narrowed to its one form and its stderr printed except the `W`, `P` and `N` rows. The analyzer's throw
+  (`caps-check-def!`, whose message begins with exactly the README's text) leaves the compiler as a trip:
+  `RUN-TRIP form <k> throw #error {:cause "CAP REFUSED: …" …}`, exit 1. That shape is the tree's own receipt for
+  a thrown `ex-info` (`docs/release/vs-e-cache/vsc-commit/par-c2.txt`), read for a program's run; that the
+  compiler's own throw prints the same is by the sources (`boot.vs`: "a name thrown out of the verb reads
+  `RUN-TRIP form 0 <name>`"), not by a run. The text holds no character `pr-str` escapes, so it is in stderr as
+  written. The row that refuses: `cap/send-request` resolves through the alias (`caps-call-charge!`, `f1-qname`) to
+  `vs.cap/send-request`, which the label table maps to `wasi:http/outgoing-handler`.
+  One thing could not work as written and is corrected: the analyzer adds `[vs.host.roots]` (and `[vs.cap]`) to
+  the ns form it compiles, but the compile's chain is composed from the source text (`compose.vs` `ns-requires`),
+  which does not hold them. `refused.vs` requires only `vs.cap`, so `vs.host.roots` was in no chain, and any program
+  that declares a grant without naming `vs.host.roots` itself linked with `vs.host.roots/start!` unresolved.
+  `ns-requires` now adds the two namespaces for a file whose ns form opens `(ns ^{… :vs/grant …}` or
+  `(ns ^{… :vs/caps …}` (`caps-requires`; the line that opens the form, outside strings and comments). This is the
+  first wave's "NOT VERIFIED: that the driver loads a require the analyzer adds": it did not. `compose.vs` is a
+  front source: its row in `src/vs/main/front.sources` is the landing's to rewrite with the front seed.
+  Still not run: the step itself. The command is `docs/examples/README.md`'s, over `docs/examples/caps`. Also not
+  run: that `src/caps/main.vs` still compiles under its own grant now that `caps-def-check!` holds every one of its
+  definitions to it (its `r` and `check` call `vs.host.roots` functions, whose rows unit 3 noted in the same
+  compile).
 
 ### 3.1 The eval-store unit (assigned by the coordinator, 2026-12-12 8:07 AM ET)
 
