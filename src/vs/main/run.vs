@@ -263,7 +263,7 @@
       (reset! building [(h/proc-spawn [(b/aot ctx) "--records" (str tmp ".list") tmp] {:in :null :out :null :err :null}) tmp]))))
 
 (defn- writing "the file that names the callers (plan/callers) a harvest writes anew; it is there while it writes" [rd] (str rd "/writing"))
-(defn- cut-off "what a run that was ended while it wrote had left to be written anew" [rd] (vec (remove str/blank? (str/split-lines (or (fs/read-text (writing rd)) "")))))
+(defn- cut-off "what a run that was ended while it wrote had left to be written anew: names with their namespace, since every file has a __form0" [rd] (vec (remove str/blank? (str/split-lines (or (fs/read-text (writing rd)) "")))))
 
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
@@ -335,7 +335,7 @@
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat rows)) "\n"))
               (plan/aside! rd)
               ;; a run ended between two of these writes would leave a caller's old record beside the new one of what it copied
-              (when (seq callers) (fs/write-file (writing rd) (str/join "\n" (map (fn [n] (.slice n (inc (.lastIndexOf n "/")) (.-length n))) callers))))
+              (when (seq callers) (fs/write-file (writing rd) (str/join "\n" callers)))
               (let [report (with-out-str (records/write lay w (str w "/harvest.rows") rec
                                                         (cond-> (into (conj mapping (str "--minter=" key) (str "--made=" rd "/made") "--load") (map (fn [i] (str "--inst=" i)) insts))
                                                           (seq ovf) (conj "--overflow=throw"))
@@ -991,7 +991,7 @@
                 (meaning-check! ctx rd rec munits marks))
             anew (fn [p names] (if (empty? names) p (assoc p :fresh (filterv (fn [n] (not (contains? names n))) (:fresh p)) :stale (into (vec (:stale p)) names))))
             cut (set (cut-off rd))
-            p0 (when-not unfit? (let [p (part)] (anew p (set (filter (fn [n] (contains? cut (.slice n (inc (.lastIndexOf n "/")) (.-length n)))) (:fresh p))))))
+            p0 (when-not unfit? (let [p (part)] (anew p (set (filter cut (:fresh p))))))
             h0 (when p0 (held nil))
             changed (when p0 (changed-files units p0 h0 (none)))
             _ (step! rd "files laid out, records read")

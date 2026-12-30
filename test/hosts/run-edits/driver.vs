@@ -55,7 +55,7 @@
   (check! "edited" "20.0 6" (run! f (text "cut" body "2.0")))
   (sh ["rm" "-rf" (at "run")])   ;; the records lie outside the program's root: a process reaches them
   (sh ["cp" "-rp" (str dir "/run-before") (at "run")])
-  (sh ["sh" "-c" "printf 'step\\nrun' > \"$1/writing\"; rm -f \"$1/plan\"" "sh" (fs/dirname (records f))])   ;; a write takes the plan away before it begins (plan/aside!)
+  (sh ["sh" "-c" "printf 'cut/step\\ncut/run' > \"$1/writing\"; rm -f \"$1/plan\"" "sh" (fs/dirname (records f))])   ;; a write takes the plan away before it begins (plan/aside!)
   (check! "after a run that was ended while it wrote" "20.0 6" (run! f (text "cut" body "2.0")))
   (check! "and the mark is gone" "" (:out (sh ["find" (fs/dirname (records f)) "-maxdepth" "1" "-name" "writing"]))))
 
