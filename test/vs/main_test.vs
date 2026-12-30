@@ -541,23 +541,19 @@
 ;; MEASURED before (2026-12-26, the installed front): `vs compile p.vs --print-sources` on the default core, then with
 ;; VS_CORE=vs on the unchanged file, composed vs.interop in front of a program of two lines that names no Java
 (deftest a-scan-kept-on-disk-is-of-the-text-it-read
+  ;; what is kept is the scan of the file's own text, one for both cores; what the default core's clause adds is no part of it
   (let [root "/.scan-scratch"
-        kept (str root "/vs/scan-v2/%test%vs%main%fixtures%app%core.vs")
+        kept (str root "/vs/scan-v2/java-scan-v2/%test%vs%main%fixtures%app%core.vs")
         at (fn [core] (j/scan-lines (main/context "" "/" {"XDG_CACHE_HOME" root "VS_CORE" core}) fx))
         ;; a scan with no word in it is told from one read off the disk by a line put into the kept file
         mark (fn [] (fs/write-file kept (str (fs/read-text kept) "\nK marked")))
-        marked? (fn [ls] (= "K marked" (last ls)))
-        clause? (fn [ls] (boolean (some (fn [l] (= l "K class")) ls)))]   ; the default core's clause names `class`
+        want (fn [core own] (if (= core "") (conj own "K surface") own))]
     (doseq [[a b] [["" "vs"] ["vs" ""]]]
       (fs/rm-rf root)
-      (let [first-scan (at a)]
-        (is (= (= a "") (clause? first-scan)) (pr-str a))
-        (mark)
-        (is (= (conj first-scan "K marked") (at a)) "the file unchanged: read from the disk, not scanned again")
-        (let [other (at b)]
-          (is (= (= b "") (clause? other)) (pr-str a "then" b))
-          (is (not (marked? other)) "the other core's scan is not taken")
-          (when (= b "vs") (is (= ["N"] other))))))
+      (is (= (want a ["N"]) (at a)) (pr-str a))
+      (mark)
+      (is (= (want a ["N" "K marked"]) (at a)) "the file unchanged: read from the disk, not scanned again")
+      (is (= (want b ["N" "K marked"]) (at b)) (pr-str a "then" b)))
     (fs/rm-rf root))
   (testing "without a home nothing is kept"
     (let [none (main/context "" "/" {"VS_CORE" "vs"})]
@@ -753,13 +749,10 @@
         nsf "(ns p (:require [lib :as l]))"
         text (fn [k] (str nsf "\n(defmacro if-so [t a b] (if (eval t) a b))\n"
                           (str/join (map (fn [i] (str "(defn f" i " [] (if-so (resolve 'lib/used) (l/used " i ") (l/other)))\n")) (range k)))))
+        ;; the plan's own count: with-redefs of a function of another file does not reach the calls in it (docs/semantics.md)
         counted (fn [k]
-                  (let [names (atom []) heads (atom 0) stands (deref #'plan/stands) requires (deref #'rd/requires)]
-                    (fs/write-file (str lay "/p.vs") (text k))
-                    (with-redefs [plan/stands (fn [ix x] (swap! names conj x) (stands ix x))
-                                  rd/requires (fn [t f] (swap! heads inc) (requires t f))]
-                      (:stream (#'run/inc-steps rd lay (str rd "/records") nil [{:logical "p.vs" :nsf nsf}] #{"p.vs"} {} {} eve [] [])))
-                    {:names @names :heads @heads}))]
+                  (fs/write-file (str lay "/p.vs") (text k))
+                  (select-keys (#'run/inc-steps rd lay (str rd "/records") nil [{:logical "p.vs" :nsf nsf}] #{"p.vs"} {} {} eve [] []) [:asked :names]))]
     (fs/rm-rf root) (fs/mkdirs rd) (fs/mkdirs lay)
     (fs/write-file eve (str "VSRB" (char 1) "<used>" (char 0)))
     ;; a table with two statements that may change it, all of them through one function
@@ -767,10 +760,9 @@
                                           (n "vrh" "lib/table" [] []) (n "f" "lib/put!" ["cohost.core/swap!"] ["lib/table" "cohost.core/swap!"])
                                           (n "-rh" "lib/__form5" ["lib/put!"] ["lib/put!"]) (n "-rh" "lib/__form6" ["lib/put!"] ["lib/put!" "lib/helper"])))
     (let [two (counted 2) many (counted 12)]
-      (is (pos? (count (:names two))) "the questions are counted")
-      (is (= [] (vec (sort (map key (filter (fn [e] (> (val e) 1)) (frequencies (:names many))))))) "what stands under a name is asked once")
-      (is (= (count (:names two)) (count (:names many))) "and no more often for more forms")
-      (is (= (:heads two) (:heads many)) "a file's ns form is not read again for each of its forms"))
+      (is (pos? (or (:asked two) 0)) "the questions are counted")
+      (is (= (:names many) (:asked many)) "what stands under a name is asked once")
+      (is (= two many) "and no more often for more forms"))
     (fs/rm-rf root)))
 
 (deftest a-first-launch-is-given-what-it-reaches-of-the-served-stream

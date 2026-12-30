@@ -177,7 +177,7 @@
    print): where no file stood, as in every first launch, all of the stream was installed, 13,078 modules, of which 2,171 had
    been compiled for the user when the run was ended at 900 s; it reaches none of them. more: names given besides, or :all for everything
    (reach-harvest!); :lacks says of a harvest's records which definitions they name that a compile asks something of and
-   that were not given. classes: the built-in classes' names (java.vs java-builtin). A changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
+   that were not given; :asked how often the reach asked what stands under a name, :names of how many names. classes: the built-in classes' names (java.vs java-builtin). A changed file's fresh fns (fns: {logical names}) are installed before it. The files past the last
    changed one are no part of the harvest. whole: {logical namespace} of the files that stand whose names a loaded file may
    take whole; :first is what makes them known (names-given). :types is the bundle that comes first: every file's part of the
    type table (a summary never depends on which records a session installed), and which definitions of the files that stand are
@@ -217,6 +217,7 @@
         _ (step! rd "  install parts")]
     {:stream (when stream (get given 0 (records/install-bundle [])))
      :lacks (when (and ix (not= more :all)) (fn [names] (plan/lacking ix r stand? names)))
+     :asked (:asked (meta r)) :names (:names (meta r))
      :types (when (seq stand)
               (records/install-bundle
                (concat (when (ses/builder-types? img) (map (fn [f] (plan/types-part rd (:logical f))) files))

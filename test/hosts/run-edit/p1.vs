@@ -108,3 +108,9 @@
 ;; the first of two definitions taken out, the second left (measured on main 2026-12-30: unbound at every launch after)
 (defn f34 [x] (inc x))
 (t "first" (f34 1))
+
+;; two definitions of a name change places, and back
+(defn f35 [] :a)
+(defn f35 [] :b)
+(defn c35 [] (f35))
+(t "swapped" (c35))

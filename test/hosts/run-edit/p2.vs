@@ -127,3 +127,8 @@
 (t "first" (f34 1))
 (defn f34 [x] (* 30 x))
 (t "second" (f34 1))
+
+(defn f35 [] :b)
+(defn f35 [] :a)
+(defn c35 [] (f35))
+(t "swapped" (c35))

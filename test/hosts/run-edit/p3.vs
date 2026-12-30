@@ -109,3 +109,8 @@
 ;; the first of two definitions taken out, the second left (measured on main 2026-12-30: unbound at every launch after)
 (defn f34 [x] (* 30 x))
 (t "second" (f34 1))
+
+(defn f35 [] :a)
+(defn f35 [] :b)
+(defn c35 [] (f35))
+(t "swapped" (c35))
