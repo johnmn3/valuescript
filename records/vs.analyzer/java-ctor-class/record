@@ -12,7 +12,7 @@ leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.core/byte-subs"
 leaf fn 7 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/class-name-for"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

@@ -1,0 +1,34 @@
+vs-record 1
+name vs.cost.infer/note-method!
+source src/vs/cost/infer.vs
+span sha256:fa45ef51132b8c63736d3d65a5aaf5091c372cb320d2977c12323c81f070b522 312
+module fn fn.wasm sha256:473087ae94471dea36f15490f0e58f20a8cfb6f5bb559ef1577db1c22c8dfe50 720 kind=1
+module clo-4b62e84c47f1b3b1 clo-4b62e84c47f1b3b1.wasm sha256:543c078e69424bb3b3775bd3795741394598e23c951e45f15d684360cea78075 706 kind=1 cid=clo-4b62e84c47f1b3b1 capc=3 argc=1
+module clo-5db1fe269fab5570 clo-5db1fe269fab5570.wasm sha256:1011325156dc8eade023e4d5e8d160ffbe2658f145f76e5611a9065ec4f9c6bb 398 kind=1 cid=clo-5db1fe269fab5570 capc=1 argc=1
+leaf fn 0 "vs.cost.infer/multis"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "some?"
+leaf fn 5 "vs.core/rt-win-open"
+leaf fn 6 "vs.core/rt-win-q1"
+leaf fn 7 "vs.core/rt-win-q2"
+leaf fn 8 "clo-4b62e84c47f1b3b1"
+leaf fn 9 "vs.core/prog-h-state-swap-stmt2"
+leaf clo-4b62e84c47f1b3b1 0 "get"
+leaf clo-4b62e84c47f1b3b1 1 "string?"
+leaf clo-4b62e84c47f1b3b1 2 "clo-5db1fe269fab5570"
+leaf clo-4b62e84c47f1b3b1 3 "\x02:ms"
+leaf clo-4b62e84c47f1b3b1 4 "vs.cost.infer/v-remove"
+leaf clo-4b62e84c47f1b3b1 5 "vs.cost.infer/v-of"
+leaf clo-4b62e84c47f1b3b1 6 "vs.core/rt-vec-lit"
+leaf clo-4b62e84c47f1b3b1 7 "conj"
+leaf clo-4b62e84c47f1b3b1 8 "\x02:sig"
+leaf clo-4b62e84c47f1b3b1 9 "assoc"
+leaf clo-5db1fe269fab5570 0 "nth"
+leaf clo-5db1fe269fab5570 1 "vs.core/num-equals"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

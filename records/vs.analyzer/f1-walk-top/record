@@ -1,23 +1,24 @@
 vs-record 1
 name vs.analyzer/f1-walk-top
 source src/vs/analyzer.vs
-span sha256:03dfd774b235db99b2e1b1645c7553c2c5b3f1baa796d1cf772c7b2a197dfccc 360
-module fn fn.wasm sha256:8ebb6f06027f74247702eab1717a2159d9b6b5b10b3748ecb9b40719c9bd4370 1561 kind=1
+span sha256:0811f3279b0282261482a69f244bc149856d619c36db866e4fa64f9d886c1a41 471
+module fn fn.wasm sha256:5074a1254f663f7f308c0cef172b7c83fd2949d95e353abe16067e5535a04f44 1601 kind=1
 leaf fn 0 "vs.analyzer/f1-helpers"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.analyzer/f1-sites"
-leaf fn 4 "vs.analyzer/f1-top-name"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/f1-walk"
-leaf fn 8 "deref"
-leaf fn 9 "form-count"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-lt"
-leaf fn 12 "js-nth"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-list"
+leaf fn 4 "vs.analyzer/pl-lets"
+leaf fn 5 "vs.analyzer/f1-top-name"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/f1-walk"
+leaf fn 9 "deref"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "js-nth"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "vs.analyzer/make-list"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-locals0
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]

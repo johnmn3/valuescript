@@ -1,0 +1,30 @@
+vs-record 1
+name vs.jit-wasm/w5-ty-dbl-mask
+source src/vs/jit_wasm.vs
+span sha256:5f7040f3540529fb59cfffe494d21a6a637fec961ae5af8264343909d0dc0787 329
+module fn fn.wasm sha256:4c93ff890ec2d4a0b5747ed4e18b71c53390919999f8d54f5c30bfa223ed6ec1 2938 kind=1
+leaf fn 0 "vs.jit-wasm/w5-ty-dslot-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "params"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-gt"
+leaf fn 10 "vs.jit-wasm/contains-recur"
+leaf fn 11 "vs.jit-wasm/-u5-strget"
+leaf fn 12 "variadic"
+leaf fn 13 "some?"
+leaf fn 14 "vs.analyzer/ty-double-slot-mask"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "vs.core/num-lt"
+inline vs.jit-wasm/ir-variadic?
+inline vs.jit-wasm/param-count
+inline vs.jit-wasm/w5-guard-bit
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
+typed 0 any,any>long fn$t0
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

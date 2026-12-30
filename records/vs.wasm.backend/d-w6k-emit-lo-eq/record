@@ -19,7 +19,7 @@ leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.core/num-bnot"
 inline vs.wasm.backend/d-w6k-emit-lo
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 typed 0 any,long>any fn$t0
 caps
 cons alloc

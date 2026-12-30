@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/pl-vec-head?
+source src/vs/analyzer.vs
+span sha256:72600af9b0efe7cea853fc12809668527b8754f0ae3ec21b9c1d790dbe158696 76
+module fn fn.wasm sha256:7309fe028610e14ac7e3c7b15f28a8c7f3fdf0aa8da40df6afe2339848d0ab8f 650 kind=1
+leaf fn 0 ":vec"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 ":tuple"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

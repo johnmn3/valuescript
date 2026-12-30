@@ -1,0 +1,93 @@
+vs-record 1
+name vs.analyzer/ty-form-text
+source src/vs/analyzer.vs
+span sha256:001d559fa3644e5baaf332c68219d0d96dd22fe86d64de0482ee9df78044e680 843
+module fn fn.wasm sha256:e749db4102b9f9e948ffac0219e083e79f7137a9f8ba455a654bf8e159b2801c 2967 kind=1
+module clo-7c72e3a0920a51db clo-7c72e3a0920a51db.wasm sha256:62e433eaa5426cbff7efd2e29686f72bf9a232b561c0dc02a6c268c95c646494 1716 kind=1 cid=clo-7c72e3a0920a51db capc=3 argc=0
+module clo-e780b3bff89a7e1b clo-e780b3bff89a7e1b.wasm sha256:ef4254d51fce50736b9997c63eba55f23401d4f4bd9b1cfafe5c66726b44f1c9 510 kind=1 cid=clo-e780b3bff89a7e1b capc=0 argc=1
+leaf fn 0 "vs.analyzer/ty-armed"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-mode"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "VS_TYPES"
+leaf fn 7 "System/getenv"
+leaf fn 8 "0"
+leaf fn 9 "reset!"
+leaf fn 10 "def"
+leaf fn 11 "defn"
+leaf fn 12 "defn-"
+leaf fn 13 "defonce"
+leaf fn 14 "defmacro"
+leaf fn 15 "defmulti"
+leaf fn 16 "defmethod"
+leaf fn 17 "deftype"
+leaf fn 18 "defrecord"
+leaf fn 19 "defprotocol"
+leaf fn 20 "declare"
+leaf fn 21 "ns"
+leaf fn 22 "vs.core/rt-count-raw"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "nth"
+leaf fn 25 "vs.analyzer/form-mentions?"
+leaf fn 26 "vs.analyzer/ty-ctr"
+leaf fn 27 "clo-7c72e3a0920a51db"
+leaf fn 28 "clo-e780b3bff89a7e1b"
+leaf fn 29 "try-runtime"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "vs.analyzer/ty-sub"
+leaf fn 32 "vs.analyzer/ty-preds"
+leaf fn 33 "vs.analyzer/ty-ss"
+leaf fn 34 "vs.analyzer/ty-lo2"
+leaf fn 35 "vs.analyzer/ty-seen"
+leaf fn 36 "vs.analyzer/ty-quiet"
+leaf fn 37 "vs.analyzer/ty-settled"
+leaf fn 38 "vs.analyzer/ty-gz-pre"
+leaf fn 39 "vs.analyzer/ty-live"
+leaf fn 40 "vs.analyzer/ty-deps"
+leaf fn 41 "vs.analyzer/ty-bar"
+leaf clo-7c72e3a0920a51db 0 "vs.analyzer/reader-accum-new"
+leaf clo-7c72e3a0920a51db 1 "fn*"
+leaf clo-7c72e3a0920a51db 2 "vs.analyzer/reader-symbol"
+leaf clo-7c72e3a0920a51db 3 "vs.analyzer/reader-accum-push"
+leaf clo-7c72e3a0920a51db 4 "vs.core/rt-count-raw"
+leaf clo-7c72e3a0920a51db 5 "vs.core/char-count"
+leaf clo-7c72e3a0920a51db 6 "vs.core/rt-lng-bits"
+leaf clo-7c72e3a0920a51db 7 "nth"
+leaf clo-7c72e3a0920a51db 8 "vs.analyzer/make-vector"
+leaf clo-7c72e3a0920a51db 9 "vs.analyzer/make-list"
+leaf clo-7c72e3a0920a51db 10 "vs.analyzer-scope/sc-new"
+leaf clo-7c72e3a0920a51db 11 "vs.analyzer-scope/sc-child"
+leaf clo-7c72e3a0920a51db 12 "vs.analyzer/vs-analyze"
+leaf clo-7c72e3a0920a51db 13 "vs.core/rt-kvmap-own"
+leaf clo-7c72e3a0920a51db 14 "vs.analyzer/ty-sub"
+leaf clo-7c72e3a0920a51db 15 "lookup-value"
+leaf clo-7c72e3a0920a51db 16 "reset!"
+leaf clo-7c72e3a0920a51db 17 "vs.analyzer/ty-preds"
+leaf clo-7c72e3a0920a51db 18 "vs.analyzer/ty-ss"
+leaf clo-7c72e3a0920a51db 19 "vs.analyzer/ty-lo2"
+leaf clo-7c72e3a0920a51db 20 "vs.analyzer/ty-seen"
+leaf clo-7c72e3a0920a51db 21 "vs.analyzer/ty-quiet"
+leaf clo-7c72e3a0920a51db 22 "vs.analyzer/ty-settled"
+leaf clo-7c72e3a0920a51db 23 "vs.analyzer/ty-gz-pre"
+leaf clo-7c72e3a0920a51db 24 "vs.analyzer/ty-live"
+leaf clo-7c72e3a0920a51db 25 "vs.analyzer/js-number?"
+leaf clo-7c72e3a0920a51db 26 "vs.analyzer/__vs-anodeViewOf"
+leaf clo-7c72e3a0920a51db 27 "vs.analyzer/ty-expr-cs"
+leaf clo-7c72e3a0920a51db 28 "vs.analyzer/ty-solve-entry"
+leaf clo-7c72e3a0920a51db 29 "vs.analyzer/ty-form-result"
+leaf clo-e780b3bff89a7e1b 0 "java.lang.Throwable"
+leaf clo-e780b3bff89a7e1b 1 "vs.core/prog-h-catch?"
+leaf clo-e780b3bff89a7e1b 2 "throw-error"
+inline vs.analyzer/ty-form-defines?
+inline vs.analyzer/ty-form-wrap
+inline vs.analyzer/ty-node
+inline vs.analyzer/ty-on?
+inline vs.analyzer/ty-set-state!
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:or :nil t1] :boolean t2] [:Seqable t0 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:or :nil :string]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-form-text vs.analyzer/ty-on? vs.analyzer/ty-env-on? System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

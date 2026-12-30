@@ -1,0 +1,14 @@
+form-nth
+form-vector?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/caps-in?
+vs.analyzer/caps-pair-names
+vs.analyzer/caps-param-names
+vs.core/num-equals
+vs.core/num-gt
+vs.core/rt-set-assoc
+vs.core/rt-setof-own
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w5-self-raw-env-for
+source src/vs/jit_wasm.vs
+span sha256:466a48e7c20aba0ed81e9e9aabd31c48b17874945a59895c2b352353fd56021e 286
+module fn fn.wasm sha256:db199518314006332514c15ca647b190b77409488a7e0b78a5b052f02be65389 1406 kind=1
+leaf fn 0 "vs.core/num-ge"
+leaf fn 1 "nth"
+leaf fn 2 "long"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "body"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.jit-wasm/w5-env-put"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.jit-wasm/w5-rung-mt"
+leaf fn 12 "vs.analyzer/ty-long?"
+leaf fn 13 "vs.jit-wasm/w5-self-raw-same-locals?"
+leaf fn 14 "vs.core/num-double"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/w5-self-raw-env
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :sub :long t3 t4] [:Conj [:or :nil t1] :long t5] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t1]] [:Counted t7] [:Seqable [:or :nil t1] t8] [:Seqable t2 t7]] [:fn [[[:or :nil t0] [:or :nil t1] t2 t3] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

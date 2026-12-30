@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-guard-test-dbl
+source src/vs/jit_wasm.vs
+span sha256:b8c8716c01e856518c4a6264f296ed470b09266b1c4f8f5133e6d26beac51ddf 256
+module fn fn.wasm sha256:02ada6e266261b2524e2a1a8c24bb2f185c3cdcabecfcf5b1efe56236fe30ab6 677 kind=1
+leaf fn 0 "vs.jit-wasm/w5-emit-long-test"
+leaf fn 1 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 2 "vs.jit.wasm-builder/i32-const"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 4 "vs.jit-wasm/w5-emit-dbl-test"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 6 "vs.core/rt-lng-bits"
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -2,6 +2,8 @@ nil?
 not
 vs.analyzer/pl-gen-parts
 vs.analyzer/pl-has-kind?
+vs.analyzer/pl-local-head
 vs.analyzer/pl-on?
 vs.analyzer/pl-range-parts
+vs.analyzer/pl-vec-head?
 vs.macros/defn-core

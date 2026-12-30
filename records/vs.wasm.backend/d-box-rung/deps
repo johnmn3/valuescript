@@ -1,7 +1,8 @@
+vs.analyzer/ty-double?
 vs.compiler-utils/dsl-list1
 vs.compiler-utils/dsl-list3
-vs.core/num-equals
 vs.core/num-lt
+vs.jit-wasm/w6-mt-long
 vs.jit-wasm/wasm-intern-str
 vs.jit-wasm/wh-fi-box-f64
 vs.jit-wasm/wu-fi-d1

@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/pl-lets-push
+source src/vs/analyzer.vs
+span sha256:ae30e81edbd8fc0e27289404104a01bbad81b61d30d959f3e85acac32c57172b 266
+module fn fn.wasm sha256:71384765e218275748646f0b17725c9a647c1ca4a18305eec14427459dd9c402 1198 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/accumulator-3"
+leaf fn 7 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-acc-from
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2 t3] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

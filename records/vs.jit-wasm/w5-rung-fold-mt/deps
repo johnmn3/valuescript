@@ -1,4 +1,4 @@
-vs.core/num-equals
+vs.analyzer/ty-double?
 vs.core/num-ge
 vs.core/num-inc
 vs.core/num-lt
@@ -7,4 +7,6 @@ vs.jit-wasm/w5-rung-dd-fold-mt
 vs.jit-wasm/w5-rung-mt
 vs.jit-wasm/w5-t1-carry-mt-j
 vs.jit-wasm/w5-t1-door-j
+vs.jit-wasm/w6-mt-dbl
+vs.jit-wasm/w6-mt-long
 vs.macros/defn-core

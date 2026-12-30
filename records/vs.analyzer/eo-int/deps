@@ -1,8 +1,8 @@
 string-length
 vs.analyzer/eo-digit
+vs.core/byte-subs
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
 vs.core/num-mul
-vs.core/rt-text-subs3
 vs.macros/defn-core

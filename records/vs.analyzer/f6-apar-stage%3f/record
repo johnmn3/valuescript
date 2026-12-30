@@ -18,7 +18,7 @@ leaf fn 11 "pure"
 leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "vs.analyzer/f1-arg-purity"
 inline vs.analyzer/f1-step-pure?
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]]
 caps
 cons alloc
 layout value

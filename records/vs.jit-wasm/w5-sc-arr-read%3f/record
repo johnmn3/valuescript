@@ -2,12 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-sc-arr-read?
 source src/vs/jit_wasm.vs
 span sha256:1bae0125277d9a15c473c01ed4c4f48c6e484b7ab9f10063d5de488fc2ff347e 105
-module fn fn.wasm sha256:d3a921bd898fa828d0eb9a4f93e4bf94a487ec76985bdc1d7618989f0e4a36fc 1732 kind=1
+module fn fn.wasm sha256:fca4dd9e6a9beef1b834603a8ed86df7e0d5af630b89e9eca392c341e1853821 1060 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.jit-wasm/w5-arr-read-mt"
+leaf fn 5 "vs.analyzer/ty-scalar?"
 inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]

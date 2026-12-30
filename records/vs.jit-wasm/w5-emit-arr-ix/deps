@@ -1,4 +1,5 @@
 vs.jit-wasm/w5-emit-rung
 vs.jit-wasm/w5-rung-s
+vs.jit-wasm/w6-mt-long
 vs.jit.wasm-builder/local-get
 vs.macros/defn-core

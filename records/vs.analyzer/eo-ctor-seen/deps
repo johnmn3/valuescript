@@ -8,7 +8,6 @@ form-nth
 nil?
 not
 nth
-reader-keyword?
 str
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/nsc-name
@@ -16,6 +15,8 @@ vs.analyzer/agg-defs
 vs.analyzer/eo-any-in?
 vs.analyzer/eo-bare-sym-name
 vs.analyzer/eo-bound-names
+vs.analyzer/eo-ctor-over
+vs.analyzer/eo-ctor-plan
 vs.analyzer/eo-fresh-result?
 vs.analyzer/eo-subst
 vs.analyzer/eo-sym-names

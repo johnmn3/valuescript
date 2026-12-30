@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/pl-lets-kill
+source src/vs/analyzer.vs
+span sha256:9b969c66c3dea96e04fcce3bea4aed2536c0821994313b89b0925550b3aae52b 512
+module fn fn.wasm sha256:c17f9eca4e5cffcbc1561ba78112d2d29b5ad148fb526311d620df4c310d3dbc 3605 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-local?
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

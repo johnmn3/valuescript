@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wext-root-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:affadea3a2a83e0a53be226a77ab28584e1aec86ed4c0d1c73c28d4a7477468c 246
-module fn fn.wasm sha256:ce5b23c3f23b3df132446dfe8cbcb15a0e39ed31c9e33fe87360419dce7363f5 6011 kind=1
+module fn fn.wasm sha256:584fd13d0a5b4f47cd2aac80ec1f6c643a683b391ad11fd24ff2655b60d5d17b 5541 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
@@ -19,9 +19,11 @@ leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.core/num-ge"
 leaf fn 14 "vs.jit-wasm/emit-gap"
 leaf fn 15 "nth"
-leaf fn 16 "vs.jit-wasm/-acc-append"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "conj"
+leaf fn 16 "vs.analyzer/ty-long?"
+leaf fn 17 "vs.analyzer/ty-double?"
+leaf fn 18 "vs.jit-wasm/-acc-append"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "conj"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth

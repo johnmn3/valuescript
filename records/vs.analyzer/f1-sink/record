@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-sink
 source src/vs/analyzer.vs
-span sha256:ee8eb794c80b9dd7e1e3b2b7d867ccfbe32fc400d5391b14edce00a7e24453ac 3259
-module fn fn.wasm sha256:03ac933de54ca68770bcd43478e6ebe1fd86402667b2c6fefb00463888795f93 7471 kind=1
+span sha256:3f20fabefdca9f78a1a4bc3a32c4ca5534304fa0a8de5085677b4eff899a7b2b 4810
+module fn fn.wasm sha256:ef63f04693fc98835f0d973faccaecf76edf40fdb84c212428a548f7d1a2d208 11332 kind=1
 module clo-839cd1749c1f71dd clo-839cd1749c1f71dd.wasm sha256:7c228e1d7de1def1441ed9b5ce3d0e496d8021ea24f220eeecf59cb70a63ea75 696 kind=1 cid=clo-839cd1749c1f71dd capc=2 argc=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-ge"
@@ -39,12 +39,22 @@ leaf fn 31 "fn*"
 leaf fn 32 "p__vs-f1s"
 leaf fn 33 "let"
 leaf fn 34 "if"
+leaf fn 35 "vs.analyzer/pl-mode"
+leaf fn 36 "lookup-value"
+leaf fn 37 "deref"
+leaf fn 38 "vs.core/rt-lng-bits"
+leaf fn 39 "VS_PIPE"
+leaf fn 40 "System/getenv"
+leaf fn 41 "0"
+leaf fn 42 "reset!"
+leaf fn 43 "every?"
 leaf clo-839cd1749c1f71dd 0 "vs.analyzer/f1-emit-names-culprit"
 leaf clo-839cd1749c1f71dd 1 "vs.analyzer/f1-site"
 inline vs.analyzer/f1-chain-arg?
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-fn-lit-form?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+inline vs.analyzer/pl-on?
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/f1-sink vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc

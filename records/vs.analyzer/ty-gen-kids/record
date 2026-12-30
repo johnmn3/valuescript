@@ -10,7 +10,7 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.analyzer/ty-gen"
 leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
-type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple :none :none]"]] [:vec [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]]] :none]]
+type 1 [:fn [[[:any [:arity "assoc" 5]] [:vec [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]]] :none]]
 caps
 cons alloc
 layout value

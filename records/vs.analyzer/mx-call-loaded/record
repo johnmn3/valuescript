@@ -16,7 +16,7 @@ leaf fn 9 "vs.core/prog-h-cpr"
 leaf fn 10 "vs.reader/read-string-all"
 leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "vs.analyzer/rt-loc-unplace"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-fnth"]] [:any [:no-summary "vs.core/rt-fnth"]]] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]
 caps
 cons alloc
 layout value

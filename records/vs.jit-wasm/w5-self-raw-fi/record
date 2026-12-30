@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-self-raw-fi
+source src/vs/jit_wasm.vs
+span sha256:9e7ff977fc48f54264ae8bb831524b3b74f3866eb584ae675932940dd92ae089 102
+module fn fn.wasm sha256:a03fd6cdd4a5e30c1144b59a820b4ba61a129b88c2cda71e40636b84f2b9de6b 699 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+inline vs.jit-wasm/w5-self-raw-fi-key
+type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

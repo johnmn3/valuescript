@@ -1,0 +1,36 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-self-raw-call
+source src/vs/jit_wasm.vs
+span sha256:335ed2e9e577f44a0074e03a4d2200a30b5e2859035a971e20c189971c90b90a 686
+module fn fn.wasm sha256:83eb91db2841507e0b55ff36b06fce011ed0bdade6bac4b5380be07206fc86a9 3429 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.jit-wasm/numbox-scratch"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.analyzer/ty-long-id"
+leaf fn 11 "vs.jit-wasm/w5-emit-rung"
+leaf fn 12 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 14 "vs.jit.wasm-builder/local-set"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 17 "vs.jit.wasm-builder/local-get"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-guard-has?
+inline vs.jit-wasm/w5-guard-mask
+inline vs.jit-wasm/w5-op
+inline vs.jit-wasm/w5-rung-s
+inline vs.jit-wasm/w5-self-raw-fi
+inline vs.jit-wasm/w5-self-raw-n
+inline vs.jit-wasm/w6-mt-long
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+typed 0 any,any,any>long fn$t0
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

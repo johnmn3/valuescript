@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/ty-gen-arity-mono
 source src/vs/analyzer.vs
-span sha256:4af653177a331a4003a088a9b2598fd6ab83dd04d82f303f3422a687946c66c5 608
-module fn fn.wasm sha256:c7581f7e13ace0aa8305ad5e6fd536e5a065255de4d2697b396fddf737562582 2709 kind=1
+span sha256:7ff44ba868ef53431d39812129ce7e987cff0754601620fbfc7285e0caa12da1 981
+module fn fn.wasm sha256:6a9130dc96ca7c85917ad2ab1ba5969b4240e827ff0044544859786b6c6a8a5a 3820 kind=1
+module clo-f8aaf1d01f712c27 clo-f8aaf1d01f712c27.wasm sha256:5d3c1c200829b5a69294b5189dc526427098b4c6c315a988000b0a8836fc4e53 480 kind=1 cid=clo-f8aaf1d01f712c27 capc=0 argc=1
 leaf fn 0 "params"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -18,28 +19,40 @@ leaf fn 11 "vs.core/rt-count-raw"
 leaf fn 12 "vs.core/char-count"
 leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "atom"
-leaf fn 15 "vs.core/rt-scope-open-mark"
-leaf fn 16 "\x02:loop"
-leaf fn 17 "\x02:slots"
-leaf fn 18 "assoc"
-leaf fn 19 "nth"
-leaf fn 20 "slot"
-leaf fn 21 ":or"
-leaf fn 22 ":nil"
-leaf fn 23 ":seq"
-leaf fn 24 "vs.core/rt-vec-lit"
-leaf fn 25 "get"
-leaf fn 26 "some?"
-leaf fn 27 "deref"
-leaf fn 28 "reset!"
-leaf fn 29 "\x02:g"
-leaf fn 30 "body"
-leaf fn 31 "vs.analyzer/ty-gen"
-leaf fn 32 "vs.analyzer/ty-unify!"
+leaf fn 15 "\x02:pf"
+leaf fn 16 "get"
+leaf fn 17 "nth"
+leaf fn 18 "clo-f8aaf1d01f712c27"
+leaf fn 19 "some?"
+leaf fn 20 "deref"
+leaf fn 21 "assoc"
+leaf fn 22 "reset!"
+leaf fn 23 "vs.core/rt-scope-open-mark"
+leaf fn 24 "\x02:loop"
+leaf fn 25 "\x02:slots"
+leaf fn 26 "\x02:rkey"
+leaf fn 27 "slot"
+leaf fn 28 ":or"
+leaf fn 29 ":nil"
+leaf fn 30 ":seq"
+leaf fn 31 "vs.core/rt-vec-lit"
+leaf fn 32 "\x02:g"
+leaf fn 33 "body"
+leaf fn 34 "vs.analyzer/ty-gen"
+leaf fn 35 "vs.analyzer/ty-unify!"
+leaf clo-f8aaf1d01f712c27 0 "vs.analyzer/ty-ctr"
+leaf clo-f8aaf1d01f712c27 1 "lookup-value"
+leaf clo-f8aaf1d01f712c27 2 "deref"
+leaf clo-f8aaf1d01f712c27 3 "vs.core/num-add"
+leaf clo-f8aaf1d01f712c27 4 "reset!"
+leaf clo-f8aaf1d01f712c27 5 "t"
+leaf clo-f8aaf1d01f712c27 6 "str"
+inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-node
 inline vs.analyzer/ty-slot!
-type 1 [:all [t0 t1 t2] [[:Seqable t2 :none]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+inline vs.analyzer/ty-vmap
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Assoc t3 :none [:tuple [:vec :string] t4] t3] [:Get t0 [:key :pf] t6] [:Get t3 :none [:or :nil t5]] [:Join :nil t6 [:or :nil [:atom t3]]] [:Join [:tuple] t8 t4] [:Join t3 :nil t7] [:Seqable t2 :none] [:Seqable t5 t8]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
 layout value

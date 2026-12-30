@@ -1,3 +1,4 @@
+deref
 form-count
 form-list?
 form-map?
@@ -5,6 +6,7 @@ form-nth
 form-vector?
 nil?
 not
+reader-keyword?
 reader-symbol-name
 reader-symbol?
 vs.analyzer/eo-bare-sym-name
@@ -13,8 +15,10 @@ vs.analyzer/eo-oc-bad!
 vs.analyzer/eo-oc-binds-p?
 vs.analyzer/eo-oc-body
 vs.analyzer/eo-oc-deref-of
+vs.analyzer/eo-oc-doseq-ok?
 vs.analyzer/eo-oc-helper
 vs.analyzer/eo-oc-key-of
+vs.analyzer/eo-oc-keyed
 vs.analyzer/eo-oc-kids
 vs.analyzer/eo-oc-lin-op
 vs.analyzer/eo-oc-others

@@ -1,9 +1,9 @@
 vs-record 1
 name vs.wasm.backend/d-emit-typed-self-call
 source src/vs/wasm/backend.vs
-span sha256:bd6c1a7ea2e7382c3b9aeff8e7667d995e4d08264085dadb1c715076454af7db 1398
-module fn fn.wasm sha256:90ecde0f10aff52d5027b43820b8f61b00a7b139469a0217ea1ceabeb42a80fb 1639 kind=1
-module clo-741a47cbb788e89e clo-741a47cbb788e89e.wasm sha256:93b7469da3b0654cb95756626ddd695c579c6a5fcda1d37d7ad89c798c80a426 819 kind=1 cid=clo-741a47cbb788e89e capc=4 argc=1
+span sha256:b76bd6e752481ed7f650c9fcbad6cad24779116d4a3da2eafe7814658c256fc1 1440
+module fn fn.wasm sha256:1f90dd5113f0f1e1241e2ea2ecff106bc029abe6ab9e3626822be2dba4b52322 1697 kind=1
+module clo-d75ed0398937e768 clo-d75ed0398937e768.wasm sha256:e7dbb35059c7af0d7f7283a8f9d4af1440d4080a7912232f201aa7d3e79d7f7a 918 kind=1 cid=clo-d75ed0398937e768 capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
 leaf fn 2 "identity"
@@ -12,7 +12,7 @@ leaf fn 4 "l"
 leaf fn 5 "str"
 leaf fn 6 "vs.reader-host/sym"
 leaf fn 7 "vs.core/char-count"
-leaf fn 8 "clo-741a47cbb788e89e"
+leaf fn 8 "clo-d75ed0398937e768"
 leaf fn 9 "vs.compiler-utils/form-range"
 leaf fn 10 "\x01wasm\x00typed-self"
 leaf fn 11 "vs.compiler-utils/dsl-list3"
@@ -27,24 +27,34 @@ leaf fn 19 "long"
 leaf fn 20 "\x01wasm\x00if"
 leaf fn 21 "\x02:-"
 leaf fn 22 "\x02:i32"
-leaf fn 23 "vs.wasm.backend/d-box-local"
-leaf fn 24 "vs.compiler-utils/dsl-list6"
-leaf fn 25 "\x01wasm\x00do"
-leaf fn 26 "\x01wasm\x00drop"
-leaf fn 27 "vs.wasm.backend/host-type"
-leaf fn 28 "lookup-value"
-leaf fn 29 "vs.compiler-utils/pair"
-leaf clo-741a47cbb788e89e 0 "nth"
-leaf clo-741a47cbb788e89e 1 "long"
-leaf clo-741a47cbb788e89e 2 "vs.core/num-equals"
-leaf clo-741a47cbb788e89e 3 "vs.wasm.backend/d-emit-rung"
-leaf clo-741a47cbb788e89e 4 "double"
-leaf clo-741a47cbb788e89e 5 "vs.wasm.backend/d-host-operand-c"
+leaf fn 23 "vs.analyzer/ty-long-id"
+leaf fn 24 "vs.analyzer/ty-double-id"
+leaf fn 25 "vs.wasm.backend/d-box-local"
+leaf fn 26 "vs.compiler-utils/dsl-list6"
+leaf fn 27 "\x01wasm\x00do"
+leaf fn 28 "\x01wasm\x00drop"
+leaf fn 29 "vs.wasm.backend/host-type"
+leaf fn 30 "lookup-value"
+leaf fn 31 "vs.compiler-utils/pair"
+leaf clo-d75ed0398937e768 0 "nth"
+leaf clo-d75ed0398937e768 1 "args"
+leaf clo-d75ed0398937e768 2 "vs.jit-wasm/ir-get"
+leaf clo-d75ed0398937e768 3 "long"
+leaf clo-d75ed0398937e768 4 "vs.core/num-equals"
+leaf clo-d75ed0398937e768 5 "vs.analyzer/ty-long-id"
+leaf clo-d75ed0398937e768 6 "vs.wasm.backend/d-emit-rung"
+leaf clo-d75ed0398937e768 7 "double"
+leaf clo-d75ed0398937e768 8 "vs.analyzer/ty-double-id"
+leaf clo-d75ed0398937e768 9 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-typed-self-of"]] [:any [:no-summary "vs.jit-wasm/w5-typed-self-of"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :none :none] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-typed-self-call vs.wasm.backend/d-emit-rung vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

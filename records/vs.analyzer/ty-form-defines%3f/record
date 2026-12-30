@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/ty-form-defines?
+source src/vs/analyzer.vs
+span sha256:d6386c4399385811e106381b21d7635433f62c9c887fd91b645823988dfbd4db 364
+module fn fn.wasm sha256:cca14f4c115faecd76d87bb81ce94bfb739af1dbc88f3ba409557bd6ed76a7c5 966 kind=1
+leaf fn 0 "def"
+leaf fn 1 "defn"
+leaf fn 2 "defn-"
+leaf fn 3 "defonce"
+leaf fn 4 "defmacro"
+leaf fn 5 "defmulti"
+leaf fn 6 "defmethod"
+leaf fn 7 "deftype"
+leaf fn 8 "defrecord"
+leaf fn 9 "defprotocol"
+leaf fn 10 "declare"
+leaf fn 11 "ns"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "nth"
+leaf fn 16 "vs.analyzer/form-mentions?"
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,0 +1,50 @@
+vs-record 1
+name vs.analyzer/cost-method-note!
+source src/vs/analyzer.vs
+span sha256:2b87db1e8f25ec4c6fcdf16e6cce4d3960cb0b5567a81133ec43901e438232ac 908
+module fn fn.wasm sha256:eb5cfa03690575aa800ad07ae8239450ef563892df9cad6c817e81f71f6b0c54 1391 kind=1
+module clo-ea8d48fd084ed978 clo-ea8d48fd084ed978.wasm sha256:28e5c30eba8c75c7067cf94aa727023d219af8c62f160414f6fcc8c60c7e32ec 2443 kind=1 cid=clo-ea8d48fd084ed978 capc=1 argc=0
+module clo-df1ad76f8e2e9441 clo-df1ad76f8e2e9441.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-df1ad76f8e2e9441 capc=0 argc=1
+module clo-7a400d76e71a6605 clo-7a400d76e71a6605.wasm sha256:17358d0714e2605d8f6e1be0b07b0d0050437f7b1b60e6acece44db26d710582 510 kind=1 cid=clo-7a400d76e71a6605 capc=0 argc=1
+leaf fn 0 "defmethod-add"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.analyzer-scope/nsc-name"
+leaf fn 3 "vs."
+leaf fn 4 "clo-ea8d48fd084ed978"
+leaf fn 5 "clo-7a400d76e71a6605"
+leaf fn 6 "try-runtime"
+leaf clo-ea8d48fd084ed978 0 "vs.analyzer/js-number?"
+leaf clo-ea8d48fd084ed978 1 "vs.analyzer/__vs-anodeViewOf"
+leaf clo-ea8d48fd084ed978 2 "op"
+leaf clo-ea8d48fd084ed978 3 "call"
+leaf clo-ea8d48fd084ed978 4 "vs.core/num-equals"
+leaf clo-ea8d48fd084ed978 5 "args"
+leaf clo-ea8d48fd084ed978 6 "clo-df1ad76f8e2e9441"
+leaf clo-ea8d48fd084ed978 7 "vs.core/rt-lng-bits"
+leaf clo-ea8d48fd084ed978 8 "form-count"
+leaf clo-ea8d48fd084ed978 9 "vs.core/num-lt"
+leaf clo-ea8d48fd084ed978 10 "js-nth"
+leaf clo-ea8d48fd084ed978 11 "conj"
+leaf clo-ea8d48fd084ed978 12 "vs.core/rt-supersede"
+leaf clo-ea8d48fd084ed978 13 "identity"
+leaf clo-ea8d48fd084ed978 14 "vs.core/rt-count-raw"
+leaf clo-ea8d48fd084ed978 15 "vs.core/char-count"
+leaf clo-ea8d48fd084ed978 16 "nth"
+leaf clo-ea8d48fd084ed978 17 "var"
+leaf clo-ea8d48fd084ed978 18 "vs.analyzer/cost-core"
+leaf clo-ea8d48fd084ed978 19 "name"
+leaf clo-ea8d48fd084ed978 20 "\x02:lit"
+leaf clo-ea8d48fd084ed978 21 "identical?"
+leaf clo-ea8d48fd084ed978 22 "kw"
+leaf clo-ea8d48fd084ed978 23 "vs.cost.infer/note-method!"
+leaf clo-7a400d76e71a6605 0 "java.lang.Throwable"
+leaf clo-7a400d76e71a6605 1 "vs.core/prog-h-catch?"
+leaf clo-7a400d76e71a6605 2 "throw-error"
+inline vs.analyzer/cost-anode
+inline vs.analyzer/cost-list
+inline vs.analyzer/user-def-meta?
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] t1]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

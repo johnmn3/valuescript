@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-dump-rows
 source src/vs/analyzer.vs
-span sha256:c938e50b370cf877adc253ba2d720d710edaa24bc283cb2fb6557115428f5cf8 461
-module fn fn.wasm sha256:a18e128232e212bafc5253fb261f471e0b46614957bf29ec7a2851ffe07850d4 1076 kind=1
+span sha256:e94135ce2f55dad5956beacb2279543a09c6c04ce4ce8e4a4d341cff372c896f 520
+module fn fn.wasm sha256:b24fd8003f01cdb7b4654f7268ce409ce43ab34db81fd25f4345a6ab58d1ad4f 1110 kind=1
 module clo-79950362324ee4dc clo-79950362324ee4dc.wasm sha256:223325d01c7bbe20b0c124a0d07833db48032ca5e01232c18d678b03e148ac7a 663 kind=1 cid=clo-79950362324ee4dc capc=1 argc=2
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
@@ -21,6 +21,7 @@ leaf fn 13 "vs.core/char-count"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "nth"
 leaf fn 16 "conj"
+leaf fn 17 "vs.analyzer/eo-dump-onto"
 leaf clo-79950362324ee4dc 0 "get"
 leaf clo-79950362324ee4dc 1 "some?"
 leaf clo-79950362324ee4dc 2 "\x02:src"
@@ -32,7 +33,7 @@ leaf clo-79950362324ee4dc 7 "str"
 leaf clo-79950362324ee4dc 8 "conj"
 inline vs.analyzer/caps-dump-onto
 inline vs.analyzer/ty-sort-texts
-type 1 [:fn [[] [:or [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:any [:no-instance :Seqable "[:tuple]"]]] [:tuple [:any [:no-instance :Seqable "[:tuple]"]]] [:tuple] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
+type 1 [:fn [[] [:any :union-width]]]
 caps
 cons alloc
 layout value

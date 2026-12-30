@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/pl-lets-enter
+source src/vs/analyzer.vs
+span sha256:daa0c87eb27dce2aa5c84aa4001bab6e06f4c64892fec9fef0ecbac33bad8fd2 788
+module fn fn.wasm sha256:67a85b2b848405aac235d9eb1e079f1adf5f9afeefd39d607ff788368d65cfdf 3777 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "vs.analyzer/make-vector"
+leaf fn 2 "vs.analyzer/f1-form-locals"
+leaf fn 3 "vs.analyzer/pl-lets-kill"
+leaf fn 4 "vs.analyzer/pl-plain-let?"
+leaf fn 5 "js-nth"
+leaf fn 6 "form-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "&"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.analyzer/pl-uses"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/accumulator-3"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/f1-locals0
+inline vs.analyzer/pl-lets-push
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

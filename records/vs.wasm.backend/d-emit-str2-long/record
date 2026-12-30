@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-str2-long
 source src/vs/wasm/backend.vs
-span sha256:6bff3be8107fe34931ed75c91fad1989daccf0fa3980b9cad98741b19782e3dc 1115
-module fn fn.wasm sha256:9e2bac45e9f2c53958a7bbe5864b777f0a1843b70f7591c09e1f21c1c30dafaf 2494 kind=1
+span sha256:8b882b980386ac08afbee87c2c89e8fac8abe5eb84fa3cf0127172d353168e24 1126
+module fn fn.wasm sha256:63b8c74ad29aa1cab9f7ca2548df45f76cf7f04a617b493768426dbc8c901982 2573 kind=1
 leaf fn 0 "vs.core/rt-str2-door-l"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "vs.core/num-lt"
@@ -25,26 +25,32 @@ leaf fn 18 "vs.core/num-add"
 leaf fn 19 "l"
 leaf fn 20 "str"
 leaf fn 21 "vs.reader-host/sym"
-leaf fn 22 "vs.wasm.backend/d-host-operand-c"
-leaf fn 23 "\x01wasm\x00do"
-leaf fn 24 "\x01wasm\x00set!"
-leaf fn 25 "vs.wasm.backend/d-emit-rung"
-leaf fn 26 "vs.compiler-utils/dsl-list3"
-leaf fn 27 "\x01wasm\x00i32-wrap-i64"
-leaf fn 28 "vs.compiler-utils/dsl-list2"
-leaf fn 29 "\x01wasm\x00shr-u"
-leaf fn 30 "vs.jit-wasm/wu-fi-d3"
-leaf fn 31 "vs.compiler-utils/form-conj"
-leaf fn 32 "vs.wasm.backend/callee"
-leaf fn 33 "vs.compiler-utils/dsl-list*"
-leaf fn 34 "vs.wasm.backend/host-type"
-leaf fn 35 "vs.compiler-utils/pair"
+leaf fn 22 "args"
+leaf fn 23 "vs.jit-wasm/ir-get"
+leaf fn 24 "vs.wasm.backend/d-host-operand-c"
+leaf fn 25 "\x01wasm\x00do"
+leaf fn 26 "\x01wasm\x00set!"
+leaf fn 27 "vs.analyzer/ty-long-id"
+leaf fn 28 "vs.wasm.backend/d-emit-rung"
+leaf fn 29 "vs.compiler-utils/dsl-list3"
+leaf fn 30 "\x01wasm\x00i32-wrap-i64"
+leaf fn 31 "vs.compiler-utils/dsl-list2"
+leaf fn 32 "\x01wasm\x00shr-u"
+leaf fn 33 "vs.jit-wasm/wu-fi-d3"
+leaf fn 34 "vs.compiler-utils/form-conj"
+leaf fn 35 "vs.wasm.backend/callee"
+leaf fn 36 "vs.compiler-utils/dsl-list*"
+leaf fn 37 "vs.wasm.backend/host-type"
+leaf fn 38 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w6-mt-long
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-str2-long vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

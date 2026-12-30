@@ -1,0 +1,8 @@
+form-count
+form-map?
+form-nth
+js-string?
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.macros/defn-core

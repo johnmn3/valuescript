@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-alias-mask
+source src/vs/jit_wasm.vs
+span sha256:59b288a54276e059c99f65d364aed95c113b33444bb185c6f0fd453f880455c2 82
+module fn fn.wasm sha256:ec8f4d5dac8d70f626a5d8df29e0c8bd1fcd1cb67056931d8186b819bdf7e868 1436 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+inline vs.jit-wasm/w5-guard-fmask
+inline vs.jit-wasm/w5-guard-mask
+type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

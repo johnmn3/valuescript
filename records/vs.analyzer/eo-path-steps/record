@@ -2,15 +2,15 @@ vs-record 1
 name vs.analyzer/eo-path-steps
 source src/vs/analyzer.vs
 span sha256:c363f5e1c29516ccf0690726bd2a61fc32e33beabd2c8b0734e348f6109fbb1b 58
-module fn fn.wasm sha256:0032dbc88f2ec7375668f0b9886483b224b1a7f8060c5209dba18d1d3ad52b29 2571 kind=1
+module fn fn.wasm sha256:c42fc9ea316fa6ba3003554d7d9eb74e1e47793414ab6fa26b6e8f17d72946c5 2567 kind=1
 leaf fn 0 ""
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 3 "vs.core/byte-subs"
 leaf fn 4 "conj"
 leaf fn 5 "."
 inline vs.analyzer/eo-split
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.core/byte-subs"]]]]]]
 caps
 cons alloc
 layout value

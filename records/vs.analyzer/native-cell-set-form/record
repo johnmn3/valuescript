@@ -15,7 +15,7 @@ leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-3
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

@@ -1,13 +1,13 @@
 vs-record 1
 name vs.cost.infer/analyzer-certificate
 source src/vs/cost/infer.vs
-span sha256:9ef223f3290b32325d3498eb2fed0856884f3627a83d241e1a0d1f305c01e66f 1360
-module fn fn.wasm sha256:6668cd79d935fd9899f0aba72fd2043b653b8f3b0f08cc9a686ec9a2f6123dfe 3264 kind=1
+span sha256:a9f4d0a5eb1d19f466cacee7bd6e3313a5375210e8493394484d260392f72f7f 1469
+module fn fn.wasm sha256:94b64c2759306484ef5380e8f0373d6ced72589ad733c0c7c38de01d8eef8a93 3297 kind=1
 module clo-11b8ed0849bc703e clo-11b8ed0849bc703e.wasm sha256:250cd39b04b13339cb1a0ae856caaae49aae23c2d5dc3dd06e40864ba3aa01e4 458 kind=1 cid=clo-11b8ed0849bc703e capc=0 argc=1
 module clo-f5dbbe4068d82a3c clo-f5dbbe4068d82a3c.wasm sha256:11a04e1dbbcda25831a75dbdf8b01aecb511c61e5675707d059ee21e9db2e5ad 367 kind=1 cid=clo-f5dbbe4068d82a3c capc=0 argc=1
 module clo-d3d9d2997496cec9 clo-d3d9d2997496cec9.wasm sha256:a8440549c9886259cb3f39cfe5dab081ec1ae08004bb8884cf8f58b255db93c1 339 kind=1 cid=clo-d3d9d2997496cec9 capc=0 argc=1
 module clo-570c9da7ef03bb1b clo-570c9da7ef03bb1b.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-570c9da7ef03bb1b capc=0 argc=1
-module clo-57a688a3540fe5b8 clo-57a688a3540fe5b8.wasm sha256:a5c75969e2d80e7192fa5630e1fb4cac0d38c885bbb184c762c480c19588e857 340 kind=1 cid=clo-57a688a3540fe5b8 capc=2 argc=1
+module clo-3e4eadc6bcd58899 clo-3e4eadc6bcd58899.wasm sha256:a5c75969e2d80e7192fa5630e1fb4cac0d38c885bbb184c762c480c19588e857 340 kind=1 cid=clo-3e4eadc6bcd58899 capc=2 argc=1
 leaf fn 0 "clo-11b8ed0849bc703e"
 leaf fn 1 "vs.core/num-read-string"
 leaf fn 2 "vs.cost.infer/meta-map"
@@ -38,28 +38,29 @@ leaf fn 26 "vs.cost.infer/doms"
 leaf fn 27 "vs.cost.infer/session-sigs"
 leaf fn 28 "lookup-value"
 leaf fn 29 "deref"
-leaf fn 30 "vs.cost.infer/cir-of-in"
-leaf fn 31 "\x02:defn"
-leaf fn 32 "\x02:any"
-leaf fn 33 "no typed core"
-leaf fn 34 "vs.core/rt-vec-lit"
-leaf fn 35 "vs.cost.infer/def-cert"
-leaf fn 36 "vs.cost.infer/sig-of-cert"
-leaf fn 37 "identity"
-leaf fn 38 "vs.core/rt-win-open"
-leaf fn 39 "vs.core/rt-win-q1"
-leaf fn 40 "vs.core/rt-win-q2"
-leaf fn 41 "clo-57a688a3540fe5b8"
-leaf fn 42 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 43 "vs.core/rt-drop-own"
+leaf fn 30 "vs.cost.infer/multi-prep!"
+leaf fn 31 "vs.cost.infer/cir-of-in"
+leaf fn 32 "\x02:defn"
+leaf fn 33 "\x02:any"
+leaf fn 34 "no typed core"
+leaf fn 35 "vs.core/rt-vec-lit"
+leaf fn 36 "vs.cost.infer/def-cert"
+leaf fn 37 "vs.cost.infer/sig-of-cert"
+leaf fn 38 "identity"
+leaf fn 39 "vs.core/rt-win-open"
+leaf fn 40 "vs.core/rt-win-q1"
+leaf fn 41 "vs.core/rt-win-q2"
+leaf fn 42 "clo-3e4eadc6bcd58899"
+leaf fn 43 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 44 "vs.core/rt-drop-own"
 leaf clo-11b8ed0849bc703e 0 "vs.core/num-read-string"
 leaf clo-f5dbbe4068d82a3c 0 "vs.core/rt-vec-lit"
 leaf clo-d3d9d2997496cec9 0 "keyword?"
 leaf clo-570c9da7ef03bb1b 0 "nth"
-leaf clo-57a688a3540fe5b8 0 "assoc"
+leaf clo-3e4eadc6bcd58899 0 "assoc"
 inline vs.cost.infer/claims
 inline vs.cost.infer/s-find
-type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[:string [:or :nil t0] [:or :nil :string] [:or :nil :string] [:or :nil :string]] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]
+type 1 [:fn [[:string :nil [:or :nil :string] [:or :nil :string] [:or :nil :string]] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]
 caps
 cons alloc
 layout value

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/caps-under-ceiling?
+source src/vs/analyzer.vs
+span sha256:43c761049cd2ccccfd0dc11c77557ae7bdb0ec695a0d6968bd44900bb74a7c32 401
+module fn fn.wasm sha256:7f60fa3098bdf2d3a1ac990904e2c5317a5bd0dbbb70b3cdb186dc80de1e35a1 2006 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "wasi:filesystem/types"
+leaf fn 5 "vs.core/num-equals"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

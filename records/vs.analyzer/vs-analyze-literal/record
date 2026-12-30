@@ -28,7 +28,7 @@ leaf fn 21 "vs.analyzer/resolve-auto-kw"
 leaf fn 22 "vs.core/rt-char?"
 inline vs.analyzer/num-literal-node
 inline vs.analyzer/string-literal-node
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any :call-any] t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
 caps
 cons alloc
 layout value

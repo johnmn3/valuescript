@@ -1,3 +1,4 @@
+vs.analyzer/ty-long?
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/dsl-list4
@@ -5,12 +6,12 @@ vs.compiler-utils/dsl-list6
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
 vs.core/num-add
-vs.core/num-equals
 vs.jit-wasm/call-arg
 vs.jit-wasm/local-windex
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/w5-rung-mt
+vs.jit-wasm/w6-mt-long
 vs.macros/defn-core
 vs.wasm.backend/cx-mb
 vs.wasm.backend/d-acc-test

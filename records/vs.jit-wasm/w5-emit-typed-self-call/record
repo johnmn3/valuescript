@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-typed-self-call
 source src/vs/jit_wasm.vs
-span sha256:7bb6ac04c9e6afbe91403946179ea5407ffffd7d1096cd102d852a7b7d43d3b3 1287
-module fn fn.wasm sha256:5c808c4ffe499f17bd74c2edd7813b3522767aece22e49985b2349b5dc857849 2817 kind=1
+span sha256:84ca330a833d827badfa26a8046e3fe3922675fe396226c58ff20e086eeeffd8 1302
+module fn fn.wasm sha256:4ea4cc4d015845e4f0a77b2bd967094e39b119d4cb4f125a11557bef6090c8ef 4603 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.jit-wasm/w5-typed-park"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -12,39 +12,41 @@ leaf fn 5 "long"
 leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "args"
 leaf fn 8 "vs.jit-wasm/ir-get"
-leaf fn 9 "vs.jit-wasm/w5-emit-rung"
-leaf fn 10 "double"
-leaf fn 11 "vs.jit-wasm/w6-emit-host-operand"
-leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 13 "vs.jit.wasm-builder/local-set"
-leaf fn 14 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 15 "vs.jit.wasm-builder/local-get"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 18 "w5-emit-box-local (double)"
-leaf fn 19 "w5-emit-box-local (long)"
-leaf fn 20 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 21 "lookup-value"
-leaf fn 22 "deref"
-leaf fn 23 "some?"
-leaf fn 24 "^:unboxed "
-leaf fn 25 ": a scalar is boxed at "
-leaf fn 26 "str"
-leaf fn 27 "\x02:def"
-leaf fn 28 "\x02:at"
-leaf fn 29 "vs.core/rt-kvmap-own"
-leaf fn 30 "ex-info"
-leaf fn 31 "throw-error"
-leaf fn 32 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 33 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 34 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 35 "vs.jit-wasm/w6-mt-host"
+leaf fn 9 "vs.analyzer/ty-long-id"
+leaf fn 10 "vs.jit-wasm/w5-emit-rung"
+leaf fn 11 "double"
+leaf fn 12 "vs.analyzer/ty-double-id"
+leaf fn 13 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 15 "vs.jit.wasm-builder/local-set"
+leaf fn 16 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 17 "vs.jit.wasm-builder/local-get"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 20 "w5-emit-box-local (double)"
+leaf fn 21 "w5-emit-box-local (long)"
+leaf fn 22 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 23 "lookup-value"
+leaf fn 24 "deref"
+leaf fn 25 "some?"
+leaf fn 26 "^:unboxed "
+leaf fn 27 ": a scalar is boxed at "
+leaf fn 28 "str"
+leaf fn 29 "\x02:def"
+leaf fn 30 "\x02:at"
+leaf fn 31 "vs.core/rt-kvmap-own"
+leaf fn 32 "ex-info"
+leaf fn 33 "throw-error"
+leaf fn 34 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 35 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 36 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 37 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w6-mt-dbl
 inline vs.jit-wasm/w6-mt-long
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :none :none] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long :long] :long]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-typed-self-call vs.jit-wasm/w5-emit-rung vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

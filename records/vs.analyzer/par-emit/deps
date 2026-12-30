@@ -35,10 +35,12 @@ vs.analyzer/par-slices
 vs.analyzer/par-t
 vs.analyzer/par-trace!
 vs.analyzer/par-v
+vs.analyzer/pl-alias-emit
 vs.analyzer/pl-on?
 vs.analyzer/pl-par-counted
 vs.analyzer/pl-par-pre
 vs.analyzer/pl-range-parts
+vs.analyzer/pl-sink-kind
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.core/num-add

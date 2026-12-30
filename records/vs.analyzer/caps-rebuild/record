@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/caps-rebuild
 source src/vs/analyzer.vs
-span sha256:075ef9a1a8d2e37f6262ac1fc1213bcde94b8a83b6eaefb378274ab213006cfb 359
-module fn fn.wasm sha256:a0c1971e2853ac073e4dc05d754b424308bfa99578d5f6a44243402b67340d88 903 kind=1
+span sha256:e83d58682851493ac3d2fbeef712bb42a2dbc73219c2c28360756d89d22c0a6a 600
+module fn fn.wasm sha256:48984ed49b3323d8caffc33517777a03fd5d567feb86a704841bf7ef61e9d319 1246 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -10,7 +10,10 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "nth"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/make-list"
+leaf fn 7 "vs.analyzer/reader-map"
+leaf fn 8 "vs.analyzer/form-set?"
+leaf fn 9 "vs.reader-host/makeSet"
+leaf fn 10 "vs.analyzer/make-list"
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc

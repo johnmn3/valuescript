@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/pl-map-head?
+source src/vs/analyzer.vs
+span sha256:e10ba3bfe394f0c3d32c4b3ed6abed61e1549c04a866783531af44544d5993d0 76
+module fn fn.wasm sha256:2820ece2f04d0fc4141b281fe7671d164cc5ace26ba35e6d50143573272c9f0b 650 kind=1
+leaf fn 0 ":map"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 ":named"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

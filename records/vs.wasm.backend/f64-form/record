@@ -13,7 +13,7 @@ leaf fn 6 "Infinity"
 leaf fn 7 "inf"
 leaf fn 8 "-Infinity"
 leaf fn 9 "-inf"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 caps
 cons alloc
 layout value

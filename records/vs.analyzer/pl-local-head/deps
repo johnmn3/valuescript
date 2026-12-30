@@ -1,0 +1,6 @@
+form-nth
+nil?
+vs.analyzer/pl-let-rec
+vs.analyzer/pl-local-ty
+vs.analyzer/pl-type-head
+vs.macros/defn-core

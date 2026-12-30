@@ -1,3 +1,4 @@
+vs.analyzer/ty-long?
 vs.compiler-utils/dsl-list1
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
@@ -8,7 +9,6 @@ vs.compiler-utils/form-concat
 vs.compiler-utils/form-nth
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
-vs.core/num-equals
 vs.core/num-ge
 vs.core/num-lt
 vs.jit-wasm/-wcoff
@@ -17,6 +17,7 @@ vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/w5-rung-mt
 vs.jit-wasm/w5-rung-op
 vs.jit-wasm/w5-store-spill?
+vs.jit-wasm/w6-mt-long
 vs.jit-wasm/wu-fi-d2
 vs.macros/defn-core
 vs.macros/when-core

@@ -21,7 +21,7 @@ leaf fn 14 "bit-xor"
 leaf fn 15 "vs.core/rt-lng-bits"
 leaf fn 16 "vs.core/num-equals"
 inline vs.analyzer/f6-c9-core?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:or :nil [:tuple [:any [:no-summary "vs.reader-host/sym"]] :long] [:tuple [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.reader/read-string"]]]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:or :nil [:tuple [:any [:no-summary "vs.reader-host/sym"]] :long] [:tuple [:any [:no-summary "vs.reader-host/sym"]] :string]]]]]
 caps
 cons alloc
 layout value

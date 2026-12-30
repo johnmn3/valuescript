@@ -27,6 +27,7 @@ vs.analyzer/cljs-call-form
 vs.analyzer/cljs-lowering?
 vs.analyzer/cljs-reify-form
 vs.analyzer/cljs-type-part
+vs.analyzer/cost-method-note!
 vs.analyzer/ctor-class-name
 vs.analyzer/form-slice
 vs.analyzer/form-vec

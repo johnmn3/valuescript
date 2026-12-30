@@ -23,7 +23,7 @@ leaf fn 16 "vs.jit-wasm/w5-emit-sc-close-all"
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/w5-hold-fi
 inline vs.jit-wasm/w5-hold-loop-id
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.jit.wasm-builder/local-get"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] [:or :keyword :nil]]]]
 caps
 cons alloc
 layout value

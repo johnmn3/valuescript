@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-lb-plan
 source src/vs/jit_wasm.vs
 span sha256:73cb2b5920938c03bbc287e9721e0032b56ee3abdd78e00c5f39861408458ce2 1027
-module fn fn.wasm sha256:ca4cf7ede5b891266ebaf61ef27f6830a4d109edc3320adcb44661dc9261d668 11177 kind=1
+module fn fn.wasm sha256:4052fa79d968ecb1db93296639442dfa3b7257afc7fd9b2792b2053acc41e395 11204 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -29,19 +29,20 @@ leaf fn 22 "vs.jit-wasm/ir-get"
 leaf fn 23 "vs.jit-wasm/w5-lb-find"
 leaf fn 24 "bindings"
 leaf fn 25 "vs.jit-wasm/ir-count"
-leaf fn 26 "vs.jit-wasm/w5-env-set"
-leaf fn 27 "vs.jit-wasm/w5-hold-in?"
-leaf fn 28 "vs.jit-wasm/w5-t1-clean?"
-leaf fn 29 "vs.jit-wasm/w5-lb-reads-ok?"
-leaf fn 30 "vs.jit-wasm/w7i-refs-slot?"
-leaf fn 31 "vs.jit-wasm/-ACCB-TK"
-leaf fn 32 "vs.jit-wasm/emit-gap"
-leaf fn 33 "nth"
-leaf fn 34 "vs.jit-wasm/w5-why-cur"
-leaf fn 35 "slot="
-leaf fn 36 "str"
-leaf fn 37 "LB-ON"
-leaf fn 38 "println"
+leaf fn 26 "vs.analyzer/ty-long-id"
+leaf fn 27 "vs.jit-wasm/w5-env-set"
+leaf fn 28 "vs.jit-wasm/w5-hold-in?"
+leaf fn 29 "vs.jit-wasm/w5-t1-clean?"
+leaf fn 30 "vs.jit-wasm/w5-lb-reads-ok?"
+leaf fn 31 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 32 "vs.jit-wasm/-ACCB-TK"
+leaf fn 33 "vs.jit-wasm/emit-gap"
+leaf fn 34 "nth"
+leaf fn 35 "vs.jit-wasm/w5-why-cur"
+leaf fn 36 "slot="
+leaf fn 37 "str"
+leaf fn 38 "LB-ON"
+leaf fn 39 "println"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body

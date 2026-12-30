@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-typename-eq
 source src/vs/jit_wasm.vs
 span sha256:b7c6713cae422ab5515c788312be564c5227e6ec835b6db5efe9b095c25bb0a7 580
-module fn fn.wasm sha256:507a28b43bf9ce18500c4e3a414d516e488c5b8557479ef6d562c8fee15e3ec8 2973 kind=1
+module fn fn.wasm sha256:4bffaef2b400a571d3ea95a21e2f47a4c3ca729acee5fadbf47f9a0bcde553ab 3062 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/num-equals"
@@ -14,11 +14,12 @@ leaf fn 7 "vs.core/num-sub"
 leaf fn 8 "vs.jit-wasm/w5-env-get"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.jit-wasm/-wnkfl"
-leaf fn 11 "vs.jit-wasm/w5-emit-rung"
-leaf fn 12 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 13 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 14 "vs.jit.wasm-builder/i32-ne"
-leaf fn 15 "vs.jit.wasm-builder/i32-eq"
+leaf fn 11 "vs.analyzer/ty-scalar?"
+leaf fn 12 "vs.jit-wasm/w5-emit-rung"
+leaf fn 13 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 14 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 15 "vs.jit.wasm-builder/i32-ne"
+leaf fn 16 "vs.jit.wasm-builder/i32-eq"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-tk-operand?

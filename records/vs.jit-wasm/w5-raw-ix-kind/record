@@ -2,21 +2,23 @@ vs-record 1
 name vs.jit-wasm/w5-raw-ix-kind
 source src/vs/jit_wasm.vs
 span sha256:8fe8cdc0c846da7c390d7da1810a71845014f299c778a22f9e1a8a98d4accc29 650
-module fn fn.wasm sha256:a2467cf1dbc8a7fd668289de887e3c8165300ec8e0505eac3d08b62e103ebd4f 4141 kind=1
+module fn fn.wasm sha256:f197f69b293a28d1767db7d5c42a861ac07f60509ecd31a7f3e7a69cab8bbbbf 3313 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.analyzer/ty-long?"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "kind"
 leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "value"
-leaf fn 6 "vs.core/num-ge"
-leaf fn 7 "vs.core/num-le"
-leaf fn 8 "vs.jit-wasm/local-fnidx"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "slot"
-leaf fn 11 "vs.jit-wasm/w5-env-get"
-leaf fn 12 "vs.jit-wasm/w5-value-mt"
-leaf fn 13 "vs.jit-wasm/w6-mt-host"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "value"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.jit-wasm/local-fnidx"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "slot"
+leaf fn 12 "vs.jit-wasm/w5-env-get"
+leaf fn 13 "vs.analyzer/ty-scalar?"
+leaf fn 14 "vs.jit-wasm/w5-value-mt"
+leaf fn 15 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-lit-i32?

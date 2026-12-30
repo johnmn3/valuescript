@@ -1,0 +1,8 @@
+conj
+nth
+vs.analyzer/eo-effect-line
+vs.analyzer/eo-own-line
+vs.core/char-count
+vs.core/num-add
+vs.core/num-lt
+vs.macros/defn-core

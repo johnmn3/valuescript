@@ -1,13 +1,14 @@
 vs-record 1
 name vs.analyzer/ty-fn-cs-all
 source src/vs/analyzer.vs
-span sha256:2917c82908394ea97c81723ee65463b53e7a6aff243c66fb90139b74d5144f7a 2881
-module fn fn.wasm sha256:1fa027b55670238d12d1392fc4c62028458213e024de0d87b040ee5c47bfa40b 8879 kind=1
+span sha256:1b35130aa4775a5980b93da5d3cc519dcc21c68bb563ad4ddb60732176972840 3145
+module fn fn.wasm sha256:c3203f10e69144fbc3e262c904c6bf7b1080e47659ad24e2ed3e48aa87c86bc3 10557 kind=1
 module clo-0f7c6015eb231015 clo-0f7c6015eb231015.wasm sha256:805f2bc156d0dc4d34cf789f3d106ceb2f6d1475efc46f761bff0f6192c13943 2042 kind=1 cid=clo-0f7c6015eb231015 capc=0 argc=1
 module clo-f8aaf1d01f712c27 clo-f8aaf1d01f712c27.wasm sha256:5d3c1c200829b5a69294b5189dc526427098b4c6c315a988000b0a8836fc4e53 480 kind=1 cid=clo-f8aaf1d01f712c27 capc=0 argc=1
 module clo-5efe539f691ad6ad clo-5efe539f691ad6ad.wasm sha256:b8d6196b2f5b46c1f2344a20f63e669bfba519c99dbfa8146aee10af04692e2c 1254 kind=1 cid=clo-5efe539f691ad6ad capc=1 argc=2
-module clo-6f3426b21b5fe281 clo-6f3426b21b5fe281.wasm sha256:49f970b8e09623995ad4b19d282610a1e15dd4ac0e96290c1b079a328c40bbec 351 kind=1 cid=clo-6f3426b21b5fe281 capc=1 argc=1
-module clo-311df24ed6239089 clo-311df24ed6239089.wasm sha256:6053d2b528013bdbf35b898c37424b91aabbd009f55bacb92c9b576f84c913c0 674 kind=1 cid=clo-311df24ed6239089 capc=1 argc=1
+module clo-4770bf2a1bb9ee4b clo-4770bf2a1bb9ee4b.wasm sha256:49f970b8e09623995ad4b19d282610a1e15dd4ac0e96290c1b079a328c40bbec 351 kind=1 cid=clo-4770bf2a1bb9ee4b capc=1 argc=1
+module clo-e94cddd3f8fd236b clo-e94cddd3f8fd236b.wasm sha256:49f970b8e09623995ad4b19d282610a1e15dd4ac0e96290c1b079a328c40bbec 351 kind=1 cid=clo-e94cddd3f8fd236b capc=1 argc=1
+module clo-eb89f13295bb5f21 clo-eb89f13295bb5f21.wasm sha256:6053d2b528013bdbf35b898c37424b91aabbd009f55bacb92c9b576f84c913c0 674 kind=1 cid=clo-eb89f13295bb5f21 capc=1 argc=1
 module clo-a231fec43b27b0a4 clo-a231fec43b27b0a4.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-a231fec43b27b0a4 capc=0 argc=1
 module clo-6fd9f4a192fe6ef1 clo-6fd9f4a192fe6ef1.wasm sha256:e702176e3e9804e045306c919a5f5d902712a6649d995f9ca1eb8e497ce78756 354 kind=1 cid=clo-6fd9f4a192fe6ef1 capc=0 argc=2
 module clo-38e237219e5a8d89 clo-38e237219e5a8d89.wasm sha256:5a84457649e6f2a881e291320b12a1bed5333acb103d6fb294d3f0b02d16cae1 628 kind=1 cid=clo-38e237219e5a8d89 capc=0 argc=2
@@ -57,30 +58,38 @@ leaf fn 42 "\x02:arity-shapes"
 leaf fn 43 "\x02:schemes"
 leaf fn 44 "\x02:monos"
 leaf fn 45 "\x02:doors"
-leaf fn 46 "\x02:self-ty"
-leaf fn 47 ":fn"
-leaf fn 48 "clo-6f3426b21b5fe281"
-leaf fn 49 "into"
-leaf fn 50 "get"
-leaf fn 51 "vs.analyzer/ty-gen-arity-mono"
-leaf fn 52 "vs.core/rt-win-open"
-leaf fn 53 "vs.core/rt-win-q1"
-leaf fn 54 "vs.core/rt-win-q2"
-leaf fn 55 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 56 "next"
-leaf fn 57 "vs.analyzer/ty-settle!"
-leaf fn 58 "vs.analyzer/ty-sub"
-leaf fn 59 "vs.analyzer/ty-pend"
-leaf fn 60 "vs.core/num-equals"
-leaf fn 61 "vs.analyzer/ty-back-settled!"
-leaf fn 62 "vs.analyzer/ty-generalize"
-leaf fn 63 "clo-311df24ed6239089"
-leaf fn 64 "clo-a231fec43b27b0a4"
-leaf fn 65 "clo-6fd9f4a192fe6ef1"
-leaf fn 66 "clo-38e237219e5a8d89"
-leaf fn 67 "\x02:ty"
-leaf fn 68 "\x02:preds"
-leaf fn 69 "\x02:slots"
+leaf fn 46 "\x02:pf"
+leaf fn 47 "vs.analyzer/ty-exact-mode"
+leaf fn 48 "vs.core/num-equals"
+leaf fn 49 "VS_TYPES_EXACT"
+leaf fn 50 "System/getenv"
+leaf fn 51 "1"
+leaf fn 52 "\x02:self-ty"
+leaf fn 53 ":fn"
+leaf fn 54 "clo-4770bf2a1bb9ee4b"
+leaf fn 55 "into"
+leaf fn 56 "get"
+leaf fn 57 "vs.analyzer/ty-gen-arity-mono"
+leaf fn 58 "vs.core/rt-win-open"
+leaf fn 59 "vs.core/rt-win-q1"
+leaf fn 60 "vs.core/rt-win-q2"
+leaf fn 61 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 62 "next"
+leaf fn 63 "clo-e94cddd3f8fd236b"
+leaf fn 64 "vs.analyzer/ty-pf-close!"
+leaf fn 65 "vs.analyzer/ty-bar"
+leaf fn 66 "vs.analyzer/ty-settle!"
+leaf fn 67 "vs.analyzer/ty-sub"
+leaf fn 68 "vs.analyzer/ty-pend"
+leaf fn 69 "vs.analyzer/ty-back-settled!"
+leaf fn 70 "vs.analyzer/ty-generalize"
+leaf fn 71 "clo-eb89f13295bb5f21"
+leaf fn 72 "clo-a231fec43b27b0a4"
+leaf fn 73 "clo-6fd9f4a192fe6ef1"
+leaf fn 74 "clo-38e237219e5a8d89"
+leaf fn 75 "\x02:ty"
+leaf fn 76 "\x02:preds"
+leaf fn 77 "\x02:slots"
 leaf clo-0f7c6015eb231015 0 "params"
 leaf clo-0f7c6015eb231015 1 "vs.core/rt-lng-bits"
 leaf clo-0f7c6015eb231015 2 "form-count"
@@ -111,13 +120,15 @@ leaf clo-5efe539f691ad6ad 4 "vs.core/rt-lng-bits"
 leaf clo-5efe539f691ad6ad 5 "nth"
 leaf clo-5efe539f691ad6ad 6 "vs.core/num-equals"
 leaf clo-5efe539f691ad6ad 7 "conj"
-leaf clo-6f3426b21b5fe281 0 "deref"
-leaf clo-6f3426b21b5fe281 1 "get"
-leaf clo-311df24ed6239089 0 "get"
-leaf clo-311df24ed6239089 1 "vector?"
-leaf clo-311df24ed6239089 2 "nth"
-leaf clo-311df24ed6239089 3 ":all"
-leaf clo-311df24ed6239089 4 "vs.core/num-equals"
+leaf clo-4770bf2a1bb9ee4b 0 "deref"
+leaf clo-4770bf2a1bb9ee4b 1 "get"
+leaf clo-e94cddd3f8fd236b 0 "deref"
+leaf clo-e94cddd3f8fd236b 1 "get"
+leaf clo-eb89f13295bb5f21 0 "get"
+leaf clo-eb89f13295bb5f21 1 "vector?"
+leaf clo-eb89f13295bb5f21 2 "nth"
+leaf clo-eb89f13295bb5f21 3 ":all"
+leaf clo-eb89f13295bb5f21 4 "vs.core/num-equals"
 leaf clo-a231fec43b27b0a4 0 "nth"
 leaf clo-6fd9f4a192fe6ef1 0 "nth"
 leaf clo-6fd9f4a192fe6ef1 1 "into"
@@ -130,6 +141,7 @@ leaf clo-38e237219e5a8d89 5 "assoc"
 inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-in?
 inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-pf-new
 inline vs.analyzer/ty-set-preds!
 inline vs.analyzer/ty-set-state!
 inline vs.analyzer/ty-settled?
@@ -138,7 +150,7 @@ inline vs.analyzer/ty-vmap
 inline vs.analyzer/ty-zonk
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps wasi:cli/environment
-caps-path wasi:cli/environment vs.analyzer/ty-fn-cs-all vs.analyzer/ty-settle! vs.analyzer/ty-solve! vs.analyzer/ty-exact? System/getenv
+caps-path wasi:cli/environment vs.analyzer/ty-fn-cs-all vs.analyzer/ty-pf-new vs.analyzer/ty-exact? System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

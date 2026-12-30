@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/eo-ctor-seen
 source src/vs/analyzer.vs
-span sha256:584e2d3e942dd9840bde6ce9f9aff8d1f585afbc0f508de9424dc570d4abae32 3750
-module fn fn.wasm sha256:4ff18a347a8419fc4b38d6bbf4cbde86018d16130b78085a127e052a714fc86e 18129 kind=1
+span sha256:1f7774d362dfbb384973c8430c4c94dffe88c51e5cb348a85e5e6aaf08bd03ad 3726
+module fn fn.wasm sha256:7f453b92b0a77948dceeeffb78206f66f8a208c9bb18241585f47af910deff1f 17399 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "js-nth"
@@ -29,24 +29,24 @@ leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "&"
 leaf fn 24 "conj"
 leaf fn 25 "vs.core/rt-supersede"
-leaf fn 26 "vs.core/num-add"
-leaf fn 27 "vs.core/rt-scope-open-mark"
-leaf fn 28 "name"
-leaf fn 29 "vs.analyzer/eo-sym-names"
-leaf fn 30 "vs.analyzer/eo-bound-names"
-leaf fn 31 "vs.analyzer/eo-walk-n"
-leaf fn 32 "reset!"
-leaf fn 33 "eo__p"
-leaf fn 34 "vs.reader-host/sym"
-leaf fn 35 "vs.analyzer/reader-accum-new"
-leaf fn 36 "vs.analyzer/eo-subst"
-leaf fn 37 "\x02:refuse"
-leaf fn 38 "identical?"
-leaf fn 39 "vs.analyzer/reader-accum-push"
-leaf fn 40 "vs.analyzer/reader-map"
-leaf fn 41 "vs.core/rt-vec-lit"
+leaf fn 26 "vs.analyzer/eo-ctor-plan"
+leaf fn 27 "vs.analyzer/eo-sym-names"
+leaf fn 28 "vs.analyzer/eo-bound-names"
+leaf fn 29 "vs.analyzer/eo-walk-n"
+leaf fn 30 "vs.core/num-add"
+leaf fn 31 "reset!"
+leaf fn 32 "eo__p"
+leaf fn 33 "vs.reader-host/sym"
+leaf fn 34 "vs.analyzer/reader-accum-new"
+leaf fn 35 "vs.analyzer/eo-subst"
+leaf fn 36 "\x02:refuse"
+leaf fn 37 "identical?"
+leaf fn 38 "vs.analyzer/reader-accum-push"
+leaf fn 39 "vs.analyzer/reader-map"
+leaf fn 40 "vs.core/rt-vec-lit"
 inline vs.analyzer/eo-any-in?
 inline vs.analyzer/eo-bare-sym-name
+inline vs.analyzer/eo-ctor-over
 inline vs.analyzer/eo-vhas?
 inline vs.analyzer/eo-walk-sym
 inline vs.analyzer/f6-direct-def-ent

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.cost.infer/multi-names
+source src/vs/cost/infer.vs
+span sha256:ac07c2ed0b88bfe90544866a8fafd392bd0901fb42c347dc4c33223b37c08d00 358
+module fn fn.wasm sha256:1ba0bc0fb01654170ddb3050796e8ec9873da581ae295e69ff9e2157fd8da7a5 2024 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "\x02:other"
+leaf fn 2 "first"
+leaf fn 3 "identical?"
+leaf fn 4 "var"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "string?"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.cost.infer/multi-names"
+type 1 [:fn [[:none :none] :none]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

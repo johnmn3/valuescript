@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/caps-var-form
+source src/vs/analyzer.vs
+span sha256:34ba61b1c57bc690651bd575ebe374c08a9d68f39acd3b2f8db63a6143ae13bd 87
+module fn fn.wasm sha256:9310e1a9d964df422f99c5d9cdd99b197cd45644c5b884968b63d4b38f2d6172 444 kind=1
+leaf fn 0 "var"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "vs.analyzer/accumulator-2"
+leaf fn 3 "vs.analyzer/make-list"
+inline vs.analyzer/caps-sym
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

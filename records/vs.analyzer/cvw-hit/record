@@ -24,7 +24,7 @@ leaf fn 17 "vs.core/rt-text-subs2"
 inline vs.analyzer/cvw-ukw?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

@@ -8,7 +8,7 @@ leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/form-reads-local?"
 inline vs.analyzer/def-local-init-idx
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value

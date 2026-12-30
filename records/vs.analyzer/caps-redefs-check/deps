@@ -1,0 +1,16 @@
+nth
+vs.analyzer/accumulator-3
+vs.analyzer/accumulator-4
+vs.analyzer/caps-row-form
+vs.analyzer/caps-sym
+vs.analyzer/caps-value-row-in
+vs.analyzer/make-list
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/rt-setof-own
+vs.macros/defn-core

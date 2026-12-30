@@ -2,10 +2,12 @@ vs-record 1
 name vs.jit-wasm/w5-t1-carry-mt
 source src/vs/jit_wasm.vs
 span sha256:42c88f9a3c222e1acbc09d6c9c65f6433af609b68d5eaf9403baae62e13959e5 52
-module fn fn.wasm sha256:a1dfd76734bd1aea8c7d827363b3938ef30380bf16231ee51f4a148c78c98720 835 kind=1
+module fn fn.wasm sha256:0f47ffe1a86d9dbea0a204965cbcd81074cdf18e70b064f23d8403d68217a492 893 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.analyzer/ty-double-id"
+leaf fn 4 "vs.analyzer/ty-long-id"
 inline vs.jit-wasm/w5-t1-carry-mt-j
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0

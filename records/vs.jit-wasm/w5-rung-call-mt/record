@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-call-mt
 source src/vs/jit_wasm.vs
-span sha256:b23e062e259044934b189baf74406369187ea00d2d0f053f81e8f3e9e332dd98 4799
-module fn fn.wasm sha256:90d60c4f7806087a8c11d70fe257cde6c0cd6a04c159750c112768cfc38600ea 33139 kind=1
+span sha256:fbc36cc6117dc869513fd27d32dfd170e86eb4c60070979cc0af29e7d15bb636 5073
+module fn fn.wasm sha256:735e3fd3c7949a7e2953abb969ba9a43d4d0bec5c234622556d465f4a4a0f5a4 27300 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -13,21 +13,27 @@ leaf fn 6 "vs.jit-wasm/w5-env-get"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-ge"
 leaf fn 9 "vs.core/num-le"
-leaf fn 10 "vs.jit-wasm/w5-arr-read-mt"
-leaf fn 11 "vs.jit-wasm/w5-dbl-lit?"
-leaf fn 12 "vs.jit-wasm/w5-rung-fold-mt"
-leaf fn 13 "vs.jit-wasm/w5-rung-mt"
-leaf fn 14 "vs.jit-wasm/w5-rung-bit-mt"
-leaf fn 15 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 16 "lookup-value"
-leaf fn 17 "deref"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 20 "reset!"
-leaf fn 21 "vs.core/num-bnot"
-leaf fn 22 "vs.jit-wasm/w5-value-mt"
-leaf fn 23 "vs.jit-wasm/w6-mt-host"
-leaf fn 24 "vs.jit-wasm/w5-field-int32?"
+leaf fn 10 "vs.jit-wasm/w5-self-raw-call?"
+leaf fn 11 "vs.analyzer/ty-long-id"
+leaf fn 12 "vs.jit-wasm/w5-arr-read-mt"
+leaf fn 13 "vs.jit-wasm/w5-dbl-lit?"
+leaf fn 14 "vs.analyzer/ty-double-id"
+leaf fn 15 "vs.jit-wasm/w5-rung-fold-mt"
+leaf fn 16 "vs.jit-wasm/w5-rung-mt"
+leaf fn 17 "vs.analyzer/ty-long?"
+leaf fn 18 "vs.jit-wasm/w5-rung-bit-mt"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 21 "lookup-value"
+leaf fn 22 "deref"
+leaf fn 23 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 24 "reset!"
+leaf fn 25 "vs.core/num-bnot"
+leaf fn 26 "vs.analyzer/ty-double?"
+leaf fn 27 "vs.analyzer/ty-scalar?"
+leaf fn 28 "vs.jit-wasm/w5-value-mt"
+leaf fn 29 "vs.jit-wasm/w6-mt-host"
+leaf fn 30 "vs.jit-wasm/w5-field-int32?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-door-operand?
@@ -36,6 +42,8 @@ inline vs.jit-wasm/w5-rung-long-n
 inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-static?
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv

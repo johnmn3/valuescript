@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/caps-check-ns!
+source src/vs/analyzer.vs
+span sha256:cf35448c4c5f6dae0d121fa8b88356db732ed539fb47bb3f25dc4364111bf2fe 59
+module fn fn.wasm sha256:6437adb083e98e1789ff113eaf9a4a3d83bed2ef4c63e908113ad512891a8f3e 396 kind=1
+leaf fn 0 "vs.analyzer/caps-check-nsc"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+type 1 [:fn [[:nil] :nil]]
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

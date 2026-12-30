@@ -12,7 +12,7 @@ leaf fn 5 "vs.analyzer/zh-read-ok?"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/zh-lin"
 leaf fn 8 "vs.core/num-add"
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "form-nth"]] :long [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "form-nth"]] :long [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :nil t2]]]]
 caps
 cons alloc
 layout value

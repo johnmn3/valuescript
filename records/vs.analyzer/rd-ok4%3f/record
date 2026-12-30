@@ -9,7 +9,7 @@ leaf fn 2 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 "vs.analyzer/mx-macro-for-head"
 inline vs.analyzer/rd-name-ok?
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:or :nil t0] t1 t2 t3 t4] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0] :string :string :string :string] :boolean]]]
 caps
 cons alloc
 layout value

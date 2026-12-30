@@ -1,47 +1,50 @@
 vs-record 1
 name vs.analyzer/ty-cyc-closed-set
 source src/vs/analyzer.vs
-span sha256:b4741132d875c76366fda0311567f11d3f4ba05af673e7f56ae8723f9eb89e83 2386
-module fn fn.wasm sha256:cc484a06dd8a3d71a84fe699d8729aed0aa901a9e045919903de16b2f1a1040c 6260 kind=1
+span sha256:fd4b951d857bc1408f9687466705304eb9dbc6a0f0861e2ec057392faa98b08e 2525
+module fn fn.wasm sha256:e462da957ba7417180ff0e429e55dd38b3c07f2f026c23efaa06c91ac94ef551 6466 kind=1
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-count-raw"
 leaf fn 4 "vs.core/char-count"
-leaf fn 5 "vs.analyzer/ty-ss"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "get"
-leaf fn 10 "conj"
-leaf fn 11 "vs.analyzer/ty-stat"
-leaf fn 12 "some?"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "assoc"
-leaf fn 15 "reset!"
-leaf fn 16 "vs.analyzer/ty-zk"
-leaf fn 17 ":Arith"
-leaf fn 18 "vs.core/num-equals"
-leaf fn 19 ":Join"
-leaf fn 20 ":Get"
-leaf fn 21 ":Assoc"
-leaf fn 22 ":Dissoc"
-leaf fn 23 ":Conj"
-leaf fn 24 ":Seqable"
-leaf fn 25 ":Reducible"
-leaf fn 26 ":Associative"
-leaf fn 27 ":Call"
-leaf fn 28 "vs.analyzer/ty-pred-ins-vec"
-leaf fn 29 "vs.analyzer/ty-term-vvec"
-leaf fn 30 "vs.core/rt-vec-lit"
-leaf fn 31 "vs.analyzer/ty-gz-unmade?"
-leaf fn 32 "vs.analyzer/ty-cyc-unmake"
-leaf fn 33 "identity"
+leaf fn 5 "vs.analyzer/ty-bar-vars"
+leaf fn 6 "vs.analyzer/ty-ss"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "get"
+leaf fn 11 "conj"
+leaf fn 12 "vs.analyzer/ty-stat"
+leaf fn 13 "some?"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "assoc"
+leaf fn 16 "reset!"
+leaf fn 17 "vs.analyzer/ty-zk"
+leaf fn 18 ":Arith"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 ":Join"
+leaf fn 21 ":Get"
+leaf fn 22 ":Assoc"
+leaf fn 23 ":Dissoc"
+leaf fn 24 ":Conj"
+leaf fn 25 ":Seqable"
+leaf fn 26 ":Reducible"
+leaf fn 27 ":Associative"
+leaf fn 28 ":Call"
+leaf fn 29 "vs.analyzer/ty-pred-ins-vec"
+leaf fn 30 "vs.analyzer/ty-term-vvec"
+leaf fn 31 "vs.core/rt-vec-lit"
+leaf fn 32 "vs.analyzer/ty-gz-unmade?"
+leaf fn 33 "vs.analyzer/ty-cyc-unmake"
+leaf fn 34 "identity"
+leaf fn 35 "vs.core/rt-drop-own"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-stat-add!
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Conj t1 t2 t3] [:Conj t10 t11 t12] [:Conj t13 t14 t15] [:Conj t4 t2 t5] [:Conj t6 t2 t7] [:Conj t8 t2 t9] [:Counted t0] [:Counted t11] [:Counted t2] [:Counted t6] [:Join [:tuple :string] t12 t10] [:Join [:tuple] t15 t13] [:Join [:tuple] t3 t1] [:Join [:tuple] t5 t4] [:Join [:tuple] t7 t6] [:Join [:tuple] t9 t8] [:Join [:vec t16] [:vec t11] [:tuple]] [:Seqable t0 t2] [:Seqable t11 t14] [:Seqable t13 t16] [:Seqable t2 t2] [:Seqable t6 t11]] [:fn [[t0] [:tuple [:vec :long] [:any [:no-instance :Seqable "[:tuple t0 t1 t2 t3 t4]"]] [:any [:no-instance :Seqable "[:tuple t0 t1 t2 t3 t4]"]]]]]]
-caps
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-cyc-closed-set vs.analyzer/ty-bar-vars vs.analyzer/ty-exact? System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -7,6 +7,8 @@ vs.core/num-equals
 vs.jit-wasm/-wcoff
 vs.jit-wasm/call-arg
 vs.jit-wasm/numbox-scratch
+vs.jit-wasm/w6-mt-dbl
+vs.jit-wasm/w6-mt-long
 vs.jit-wasm/wh-fi-box-i32
 vs.jit-wasm/wu-fi-d2
 vs.macros/defn-core

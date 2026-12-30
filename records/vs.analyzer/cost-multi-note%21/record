@@ -1,0 +1,49 @@
+vs-record 1
+name vs.analyzer/cost-multi-note!
+source src/vs/analyzer.vs
+span sha256:325031e50c3ab3e05acaf1af896957c0189c9547776b7209a9f2acbf23c774c0 908
+module fn fn.wasm sha256:aa7a1dd1971584709bafe56828775e81ed0250c30b0644eea2fdae273c266272 457 kind=1
+module clo-22b3b4d7dc21ec82 clo-22b3b4d7dc21ec82.wasm sha256:31abd576ba07da5fb31015ee297799d69d439b2c7c79b784c6e8a8c2161b25fc 3035 kind=1 cid=clo-22b3b4d7dc21ec82 capc=2 argc=0
+module clo-fd2c359fe4ac1a1e clo-fd2c359fe4ac1a1e.wasm sha256:3ba8d226e20b1f93df99ce139730dbe6ee175855ad2e96bcedaceb5b8654edf7 370 kind=1 cid=clo-fd2c359fe4ac1a1e capc=0 argc=1
+module clo-1b84f2f2e5b9a992 clo-1b84f2f2e5b9a992.wasm sha256:0b425a37548925b0f912723a6d6fbe39c34567a8a1b02e7b328993f398311593 510 kind=1 cid=clo-1b84f2f2e5b9a992 capc=0 argc=1
+leaf fn 0 "clo-22b3b4d7dc21ec82"
+leaf fn 1 "clo-1b84f2f2e5b9a992"
+leaf fn 2 "try-runtime"
+leaf clo-22b3b4d7dc21ec82 0 "vs.analyzer/js-number?"
+leaf clo-22b3b4d7dc21ec82 1 "vs.analyzer/__vs-anodeViewOf"
+leaf clo-22b3b4d7dc21ec82 2 "op"
+leaf clo-22b3b4d7dc21ec82 3 "call"
+leaf clo-22b3b4d7dc21ec82 4 "vs.core/num-equals"
+leaf clo-22b3b4d7dc21ec82 5 "fn"
+leaf clo-22b3b4d7dc21ec82 6 "var"
+leaf clo-22b3b4d7dc21ec82 7 "name"
+leaf clo-22b3b4d7dc21ec82 8 "vs.core/prog-h-defmulti-kwr"
+leaf clo-22b3b4d7dc21ec82 9 "args"
+leaf clo-22b3b4d7dc21ec82 10 "clo-fd2c359fe4ac1a1e"
+leaf clo-22b3b4d7dc21ec82 11 "vs.core/rt-lng-bits"
+leaf clo-22b3b4d7dc21ec82 12 "form-count"
+leaf clo-22b3b4d7dc21ec82 13 "vs.core/num-lt"
+leaf clo-22b3b4d7dc21ec82 14 "js-nth"
+leaf clo-22b3b4d7dc21ec82 15 "conj"
+leaf clo-22b3b4d7dc21ec82 16 "vs.core/rt-supersede"
+leaf clo-22b3b4d7dc21ec82 17 "identity"
+leaf clo-22b3b4d7dc21ec82 18 "vs.core/rt-count-raw"
+leaf clo-22b3b4d7dc21ec82 19 "vs.core/char-count"
+leaf clo-22b3b4d7dc21ec82 20 "nth"
+leaf clo-22b3b4d7dc21ec82 21 "\x02:lit"
+leaf clo-22b3b4d7dc21ec82 22 "identical?"
+leaf clo-22b3b4d7dc21ec82 23 "kw"
+leaf clo-22b3b4d7dc21ec82 24 ":default"
+leaf clo-22b3b4d7dc21ec82 25 "null"
+leaf clo-22b3b4d7dc21ec82 26 "vs.cost.infer/note-multi!"
+leaf clo-fd2c359fe4ac1a1e 0 "vs.analyzer/cost-core"
+leaf clo-1b84f2f2e5b9a992 0 "java.lang.Throwable"
+leaf clo-1b84f2f2e5b9a992 1 "vs.core/prog-h-catch?"
+leaf clo-1b84f2f2e5b9a992 2 "throw-error"
+inline vs.analyzer/cost-anode
+inline vs.analyzer/cost-list
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.cost.infer/note-multi!"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

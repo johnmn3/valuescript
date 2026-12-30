@@ -1,11 +1,11 @@
 vs-record 1
 name vs.analyzer/caps-note-ns!
 source src/vs/analyzer.vs
-span sha256:1d43174bab394442162f651e4adcadceeea50927824a0339378fac6d49a1d618 581
-module fn fn.wasm sha256:fb4d4e6360265749c402f0fd585090ff6eca19e19855a21be1e053acce0843d6 2475 kind=1
+span sha256:d51ea148499b6787c74efdf0cc30796d387cd2ee4530a4257b90b0b3edb498b6 905
+module fn fn.wasm sha256:e5ab9e06949ef6021c4b3b829164689e6245bd507a9d818817454c9ed92d5150 2661 kind=1
 module clo-a4d7997882172577 clo-a4d7997882172577.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-a4d7997882172577 capc=2 argc=1
-module clo-eaf288d2fb97d6b4 clo-eaf288d2fb97d6b4.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-eaf288d2fb97d6b4 capc=2 argc=1
-module clo-4dd58dcd6956a52d clo-4dd58dcd6956a52d.wasm sha256:d6c9690df9f4099da4c74121899aa341d4f1761e4bcd59a9da5246b2da40fae2 368 kind=1 cid=clo-4dd58dcd6956a52d capc=1 argc=1
+module clo-9ad79332c4d6d7ae clo-9ad79332c4d6d7ae.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-9ad79332c4d6d7ae capc=2 argc=1
+module clo-461db5888017ec77 clo-461db5888017ec77.wasm sha256:d6c9690df9f4099da4c74121899aa341d4f1761e4bcd59a9da5246b2da40fae2 368 kind=1 cid=clo-461db5888017ec77 capc=1 argc=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -23,14 +23,16 @@ leaf fn 13 "vs.analyzer/caps-ns-decl"
 leaf fn 14 "lookup-value"
 leaf fn 15 "clo-a4d7997882172577"
 leaf fn 16 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 17 "vs.analyzer/caps-ns-grant"
-leaf fn 18 "clo-eaf288d2fb97d6b4"
-leaf fn 19 "vs.analyzer/caps-started"
-leaf fn 20 "clo-4dd58dcd6956a52d"
-leaf fn 21 "vs.analyzer/caps-ns-add-require"
+leaf fn 17 "vs.cap"
+leaf fn 18 "vs.analyzer/caps-ns-add-require"
+leaf fn 19 "vs.analyzer/caps-ns-grant"
+leaf fn 20 "clo-9ad79332c4d6d7ae"
+leaf fn 21 "vs.analyzer/caps-started"
+leaf fn 22 "clo-461db5888017ec77"
+leaf fn 23 "vs.host.roots"
 leaf clo-a4d7997882172577 0 "vs.core/rt-passoc"
-leaf clo-eaf288d2fb97d6b4 0 "vs.core/rt-passoc"
-leaf clo-4dd58dcd6956a52d 0 "vs.core/rt-passoc"
+leaf clo-9ad79332c4d6d7ae 0 "vs.core/rt-passoc"
+leaf clo-461db5888017ec77 0 "vs.core/rt-passoc"
 inline vs.analyzer/eo-ns-form-name
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps

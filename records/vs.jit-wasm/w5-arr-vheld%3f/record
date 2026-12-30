@@ -1,10 +1,9 @@
 vs-record 1
 name vs.jit-wasm/w5-arr-vheld?
 source src/vs/jit_wasm.vs
-span sha256:9222e2746749a88867eb2e694c919281c70942124dd3c908f7bb06372f887bba 50
-module fn fn.wasm sha256:d69635cac550e2103983f3ff0d5f13d8d4312cdf5a9339e7cbf3a2a69e82188a 844 kind=1
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-equals"
+span sha256:ae7794ae2cb444ffc5f5762364262b7d111f43d87192a3d75529f1432fe85be5 66
+module fn fn.wasm sha256:7f6e98cb4e8a76f4641001596dff2ea01b678e629ba7a405f4e24a7a6fcd84f8 447 kind=1
+leaf fn 0 "vs.analyzer/ty-double?"
 type 1 [:all [t0 t1 t2] [[:Join t0 :boolean t2]] [:fn [[[:or :nil t0] t1] t2]]]
 caps
 layout value

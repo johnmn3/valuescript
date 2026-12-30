@@ -4,7 +4,7 @@ source src/vs/analyzer.vs
 span sha256:3c995904f1021d73e8c812b4c375d767bde183933a2401e230253dac3ee20931 247
 module fn fn.wasm sha256:285cc1c62c126e309ca0174ea95f7431bc87423efe17ac2bc4a2a00c4d128ba2 362 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-fn-child"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/sc-fn-child"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
 caps
 layout none
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -11,7 +11,7 @@ leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
 inline vs.jit-wasm/w5-hold-fi
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] :keyword]]]
 caps
 cons alloc
 layout value

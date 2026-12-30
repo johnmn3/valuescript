@@ -14,7 +14,7 @@ leaf fn 7 "vs.core/char-count"
 leaf fn 8 "nth"
 leaf fn 9 "conj"
 leaf fn 10 "vs.core/rt-drop-own"
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer-scope/ns-qual-name"]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "reader-symbol-name"]]]]]]
 caps
 cons alloc
 layout value

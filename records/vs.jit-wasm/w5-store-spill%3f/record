@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-store-spill?
 source src/vs/jit_wasm.vs
 span sha256:26966366814754912d8fffb5546d78954e102d829a09856f7b0347c994820516 188
-module fn fn.wasm sha256:824c1c90a84c0975dbb0a6c161044453848268213478ac6444ff96f59a13588f 2191 kind=1
+module fn fn.wasm sha256:85c40f3dfa1d0a193c8fbbee780d353fba75b988a86f023c24b0c10b0f19a33d 1930 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,7 +13,7 @@ leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "args"
 leaf fn 8 "vs.jit-wasm/ir-get"
 leaf fn 9 "vs.jit-wasm/w5-rung-mt"
-leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.analyzer/ty-long?"
 leaf fn 11 "vs.core/num-equals"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-f3c?

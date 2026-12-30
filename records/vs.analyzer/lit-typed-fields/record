@@ -20,7 +20,7 @@ leaf fn 13 "vs.analyzer/lit-hints-of"
 leaf fn 14 "vs.macros/-leg-layout"
 leaf fn 15 "vs.analyzer/vs-kw-text"
 leaf fn 16 "vs.core/rt-vec-lit"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [[:Join t0 :string :string]] [:fn [[t0 t1] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

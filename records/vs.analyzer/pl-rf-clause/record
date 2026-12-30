@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/pl-rf-clause
+source src/vs/analyzer.vs
+span sha256:f73af0fa4810979f3ae1646e7d2ce4d83f4fe2479b335d7f12c6127593754dbd 911
+module fn fn.wasm sha256:303d6c39b60e206c3cd91d76385abb75876ccefe4095df65ef9fd8af13c7b39f 4825 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "&"
+leaf fn 6 "vs.core/num-equals"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,0 +1,14 @@
+deref
+get
+nil?
+nth
+some?
+vs.analyzer/ty-join-out
+vs.analyzer/ty-unify!
+vs.analyzer/ty-zonk
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.macros/defn-core
+vs.macros/when-core

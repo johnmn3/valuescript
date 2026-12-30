@@ -13,7 +13,7 @@ leaf fn 6 "js-nth"
 leaf fn 7 "vs.core/num-equals"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-locals0
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
 caps
 cons alloc
 layout value

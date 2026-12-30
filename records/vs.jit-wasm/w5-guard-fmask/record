@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-fmask
+source src/vs/jit_wasm.vs
+span sha256:6df54f62400d300009a25cf68efac5a8c33cc8cae526acf1b6fa78fec4860672 101
+module fn fn.wasm sha256:e8dc455ca3df80b7960f080c8183e70306a5baff98d29f907a6be62898dd7414 699 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-sub"
+inline vs.jit-wasm/w5-guard-fmask-key
+type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

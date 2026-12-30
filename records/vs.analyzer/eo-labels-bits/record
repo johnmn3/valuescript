@@ -2,11 +2,11 @@ vs-record 1
 name vs.analyzer/eo-labels-bits
 source src/vs/analyzer.vs
 span sha256:bb8b3d30c604b7921aa4c051d72d5faae6734a620bbdc337153ebc7fb40d32f3 413
-module fn fn.wasm sha256:99af8219001fdeadf60d2b5b6b0af4321a1ac319a65be376cacb86e16332b0c7 3981 kind=1
+module fn fn.wasm sha256:701b1c74652947f1fe2a60c5695e752385912c295df3cd80a9488956d04dbc09 3977 kind=1
 leaf fn 0 "-"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 3 "vs.core/byte-subs"
 leaf fn 4 "conj"
 leaf fn 5 ","
 leaf fn 6 "vs.core/rt-count-raw"

@@ -1,3 +1,4 @@
+deref
 form-nth
 nil?
 not
@@ -11,10 +12,12 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/cljs-spelled
 vs.analyzer/core-var?
+vs.analyzer/def-declaring
 vs.analyzer/make-list
 vs.analyzer/var-read-name
 vs.analyzer/var-routed-name
 vs.analyzer/vs-analyze
+vs.core/num-equals
 vs.macros/and-core
 vs.macros/defn-core
 vs.reader-host/sym

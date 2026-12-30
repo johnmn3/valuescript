@@ -17,7 +17,7 @@ leaf fn 10 "vs.analyzer-scope/bind-scope"
 leaf fn 11 "local"
 inline vs.analyzer/cljs-dots
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :boolean]]]
 caps
 cons alloc
 layout value

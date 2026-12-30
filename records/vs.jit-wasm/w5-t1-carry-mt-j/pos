@@ -2,7 +2,15 @@
 vs-pos 1 relative
 b0+108 2 1 36 1 56 vs.jit-wasm/w5-t1-dbl-j?
 b0+477 2 1 32 1 82
-b0+487 0 0 0 0 0
+b0+479 2 1 57 1 68 vs.jit-wasm/w6-mt-dbl
+b0+483 2 1 32 1 82
+b0+484 2 1 69 1 81 vs.jit-wasm/w6-mt-long
+b0+488 2 1 32 1 82
+b0+489 0 0 0 0 0
 b0+490 2 1 36 1 56 vs.jit-wasm/w5-t1-dbl-j?
 b0+1200 2 1 32 1 82
-b0+1210 0 0 0 0 0
+b0+1202 2 1 57 1 68 vs.jit-wasm/w6-mt-dbl
+b0+1206 2 1 32 1 82
+b0+1207 2 1 69 1 81 vs.jit-wasm/w6-mt-long
+b0+1211 2 1 32 1 82
+b0+1212 0 0 0 0 0

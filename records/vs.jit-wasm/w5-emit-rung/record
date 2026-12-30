@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung
 source src/vs/jit_wasm.vs
-span sha256:0827c1555c82c1a0c3b05d868e9341888010e59eb9c63deee8a3c8bd9a85ee7b 1948
-module fn fn.wasm sha256:5512d6a9519d990ac9a3a8aa84a3c17f5ba8fd0a554324833c0dd6c9ad91fa29 8023 kind=1
+span sha256:4ceb0a0f945fef0d76aa06e77a0747b0eed963ea588358306b58d30e0abbd44c 2166
+module fn fn.wasm sha256:49c39371597e8595738157f9949d53c185b9c1fcb47e30c56602887df8035c17 7372 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -10,48 +10,45 @@ leaf fn 3 "value"
 leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 7 "slot"
-leaf fn 8 "vs.jit-wasm/w5-guard-param?"
-leaf fn 9 "vs.jit-wasm/numbox-scratch"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "vs.jit-wasm/w5-env-get"
-leaf fn 12 "vs.core/num-lt"
-leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "vs.jit-wasm/w5-guard-rank"
-leaf fn 15 "vs.jit-wasm/local-windex"
-leaf fn 16 "vs.jit.wasm-builder/local-get"
-leaf fn 17 "vs.jit-wasm/w5-emit-rung-call"
-leaf fn 18 "vs.jit-wasm/w5-charcode-dispatch-str?"
-leaf fn 19 "else"
-leaf fn 20 "vs.jit-wasm/w5-emit-rung-charcode"
-leaf fn 21 "test"
-leaf fn 22 "vs.jit-wasm/w5-emit-test"
-leaf fn 23 "vs.jit-wasm/w6-valtype"
-leaf fn 24 "vs.jit.wasm-builder/if-result"
-leaf fn 25 "then"
-leaf fn 26 "vs.jit-wasm/w5-ah-noreturn-callee?"
-leaf fn 27 "vs.jit-wasm/w5-emit-rung-noret"
-leaf fn 28 "vs.jit-wasm/w5-emit-rung"
-leaf fn 29 "vs.core/rt-long-of"
-leaf fn 30 "vs.jit-wasm/wasm-intern-str"
-leaf fn 31 "vs.jit-wasm/emit-gap"
-leaf fn 32 "vs.jit-wasm/w6-mt-host"
-leaf fn 33 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 34 "vs.jit-wasm/wu-fi-d1"
-leaf fn 35 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 36 "vs.jit.wasm-builder/local-set"
-leaf fn 37 "vs.jit-wasm/w5-emit-lng-of"
-leaf fn 38 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 39 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 40 "vs.jit-wasm/w5-emit-rung-let"
-leaf fn 41 "vs.jit-wasm/w5-emit-loop-at"
+leaf fn 7 "vs.jit-wasm/w5-rung-local-index"
+leaf fn 8 "vs.jit.wasm-builder/local-get"
+leaf fn 9 "slot"
+leaf fn 10 "vs.jit-wasm/w5-guard-dbl-param?"
+leaf fn 11 "vs.jit-wasm/w5-emit-rung-call"
+leaf fn 12 "vs.jit-wasm/w5-charcode-dispatch-str?"
+leaf fn 13 "else"
+leaf fn 14 "vs.jit-wasm/w5-emit-rung-charcode"
+leaf fn 15 "test"
+leaf fn 16 "vs.jit-wasm/w5-emit-test"
+leaf fn 17 "vs.jit-wasm/w6-valtype"
+leaf fn 18 "vs.jit.wasm-builder/if-result"
+leaf fn 19 "then"
+leaf fn 20 "vs.jit-wasm/w5-ah-noreturn-callee?"
+leaf fn 21 "vs.jit-wasm/w5-emit-rung-noret"
+leaf fn 22 "vs.jit-wasm/w5-emit-rung"
+leaf fn 23 "vs.jit-wasm/numbox-scratch"
+leaf fn 24 "vs.core/num-add"
+leaf fn 25 "vs.core/rt-long-of"
+leaf fn 26 "vs.jit-wasm/wasm-intern-str"
+leaf fn 27 "vs.core/num-lt"
+leaf fn 28 "vs.jit-wasm/emit-gap"
+leaf fn 29 "vs.jit-wasm/w6-mt-host"
+leaf fn 30 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 31 "vs.jit-wasm/wu-fi-d1"
+leaf fn 32 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 33 "vs.jit.wasm-builder/local-set"
+leaf fn 34 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 35 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 36 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 37 "vs.jit-wasm/w5-emit-rung-let"
+leaf fn 38 "vs.jit-wasm/w5-emit-loop-at"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-emit-rung-boxed-long
 inline vs.jit-wasm/w5-op
-inline vs.jit-wasm/w5-rung-local-index
 inline vs.jit-wasm/w5-rung-noret?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps wasi:cli/environment

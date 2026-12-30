@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-form-result
+source src/vs/analyzer.vs
+span sha256:b620a3b835f554f0bbd3fb419dc945df44fb3cd28e32ea55c534c48da859779e 363
+module fn fn.wasm sha256:ae81a43a88ef64a336fb8dbc84de006763c0fa945c001ae7e6e013b9c8051739 1316 kind=1
+leaf fn 0 "vs.analyzer/ty-read"
+leaf fn 1 "vector?"
+leaf fn 2 "nth"
+leaf fn 3 ":all"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 ":fn"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.analyzer/ty-print"
+inline vs.analyzer/ty-text
+type 1 [:fn [[[:any :call-any]] [:or :nil :string]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

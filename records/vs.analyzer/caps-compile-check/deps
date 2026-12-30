@@ -20,6 +20,7 @@ vs.analyzer/accumulator-3
 vs.analyzer/caps-ceiling
 vs.analyzer/caps-check-def!
 vs.analyzer/caps-check-literal-paths!
+vs.analyzer/caps-check-ns!
 vs.analyzer/caps-def-form?
 vs.analyzer/caps-def-level
 vs.analyzer/caps-entry-prelude

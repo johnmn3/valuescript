@@ -1,17 +1,19 @@
 vs-record 1
 name vs.analyzer/ty-pk-lt
 source src/vs/analyzer.vs
-span sha256:8cf73a0ef588deed54e1bb87bc1ee138312f8fdac9a923e6f0e4607ccd5d4302 1078
-module fn fn.wasm sha256:fe3ae3dc787d18b402608ed298684aae2046c15d6dbb5025725f81e8e9ebc5d0 3508 kind=1
+span sha256:0f552881f0b65b5166e0d34fafd991e6f34ecfcc6a10641a2e911e8d807391e1 1104
+module fn fn.wasm sha256:90136c16b2af3fda537a162003223ccf81707f0d35196f2e1832854f09d26c94 4043 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/rt-scope-open-mark"
-leaf fn 6 "charCodeAt"
-leaf fn 7 "vs.analyzer/ty-str-lt"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t2]] [:Counted [:or :nil t3]] [:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Seqable [:or :nil t2] t4] [:Seqable [:or :nil t3] t5] [:Seqable t0 [:or :nil t2]] [:Seqable t1 [:or :nil t3]] [:Seqable t2 t6] [:Seqable t3 t7]] [:fn [[t0 t1] :boolean]]]
+leaf fn 5 "vs.core/byte-count"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 "charCodeAt"
+leaf fn 9 "vs.analyzer/ty-str-lt"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t2]] [:Counted t2] [:Counted t3] [:Seqable [:or :nil t2] [:any :call-any]] [:Seqable [:or :nil t3] [:any :call-any]] [:Seqable t0 [:or :nil t2]] [:Seqable t1 [:or :nil t3]] [:Seqable t2 t4] [:Seqable t3 t5]] [:fn [[t0 t1] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 caps
 cons alloc

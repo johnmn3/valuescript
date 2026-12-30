@@ -2,11 +2,11 @@ vs-record 1
 name vs.jit-wasm/w6-emit-finally
 source src/vs/jit_wasm.vs
 span sha256:0918d951d65ca079ae792367d598d647f6bfa547b9d201942ff335dabba0dc3c 136
-module fn fn.wasm sha256:45a43f2e20173e335a67e01a304f4311908b1174406ebb3bea53687820c28949 1588 kind=1
+module fn fn.wasm sha256:5362a43e16573b32de3cec54a5110d466169429cde14c61c400e07b6ff3abe9c 971 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/w6-emit-try-value"
 leaf fn 2 "vs.jit-wasm/w5-value-mt"
-leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.analyzer/ty-scalar?"
 leaf fn 4 "vs.jit-wasm/w5-emit-rung"
 leaf fn 5 "vs.jit-wasm/w5-emit-as-boxed"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-drop"

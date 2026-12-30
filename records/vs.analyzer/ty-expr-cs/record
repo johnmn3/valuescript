@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-expr-cs
 source src/vs/analyzer.vs
-span sha256:abee695214360aeac06e745875c48bc43bace46b95666922138e8ee979dd2f8e 232
-module fn fn.wasm sha256:055aebc0aab3da93df21f74d12b833e5ea1434796cb36a7083d660e97ce6caf9 1742 kind=1
+span sha256:fc1c817bccd7e3d5493bd5910787d34ce273ab399aaf09a0e38b4c411dc96ea9 325
+module fn fn.wasm sha256:b8dbf4ea84d9ae4318d2b52b3a0e4138a9a23ddb7cad028a35b9a3ef7fa60ce1 1807 kind=1
 leaf fn 0 "vs.analyzer/ty-preds"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -17,21 +17,23 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "\x02:proto"
 leaf fn 12 "\x02:doors"
 leaf fn 13 "vs.analyzer/ty-gen"
-leaf fn 14 "vs.analyzer/ty-solve!"
-leaf fn 15 "vs.analyzer/ty-sub"
-leaf fn 16 "deref"
-leaf fn 17 "vs.analyzer/ty-zk"
-leaf fn 18 "identity"
-leaf fn 19 "vs.analyzer/ty-pend"
-leaf fn 20 "vs.core/rt-count-raw"
-leaf fn 21 "vs.core/char-count"
-leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "nth"
-leaf fn 24 "conj"
-leaf fn 25 "vs.core/rt-supersede"
-leaf fn 26 "\x02:ty"
-leaf fn 27 "\x02:preds"
-leaf fn 28 "\x02:slots"
+leaf fn 14 "vs.analyzer/ty-bar"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.analyzer/ty-solve!"
+leaf fn 17 "vs.analyzer/ty-sub"
+leaf fn 18 "deref"
+leaf fn 19 "vs.analyzer/ty-zk"
+leaf fn 20 "identity"
+leaf fn 21 "vs.analyzer/ty-pend"
+leaf fn 22 "vs.core/rt-count-raw"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "nth"
+leaf fn 26 "conj"
+leaf fn 27 "vs.core/rt-supersede"
+leaf fn 28 "\x02:ty"
+leaf fn 29 "\x02:preds"
+leaf fn 30 "\x02:slots"
 inline vs.analyzer/ty-set-preds!
 inline vs.analyzer/ty-vmap
 inline vs.analyzer/ty-zonk

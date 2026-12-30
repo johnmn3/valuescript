@@ -1,0 +1,12 @@
+vs-record 1
+name vs.jit-wasm/w5-ty-dslot-install!
+source src/vs/jit_wasm.vs
+span sha256:8204c157467df82e9396fb112c8ccb54a283a974f17a78999cc11eb3603f1e9f 62
+module fn fn.wasm sha256:dbb35070fabed9fe9a93326cdab5182bd7dc167ff84256bf0dc3c9c7b155c456 412 kind=1
+leaf fn 0 "vs.jit-wasm/w5-ty-dslot-fn"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+type 1 [:fn [[:nil] :boolean]]
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/pl-cursor
 source src/vs/analyzer.vs
-span sha256:2456bfbef14be63da002cc62cb41b972838ab624a9ba6b2e890cb05d7fd0f169 229
-module fn fn.wasm sha256:6248e81b77fed6db430dfc1f59f5c2f296835fdc1eb20783c46d185b039ccdca 3208 kind=1
+span sha256:aaabeb4d6c52aff55177f34a392abbedfd7dce418c464e3fa97badc491bcbd98 299
+module fn fn.wasm sha256:275c896947659edd0d992a3ef6dcc85c9a3d3c58c111e243d3396e149fc4c478 3903 kind=1
 leaf fn 0 "vs.analyzer/pl-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -22,11 +22,18 @@ leaf fn 15 "vs.analyzer/make-vector"
 leaf fn 16 "vs.core/num-lt"
 leaf fn 17 "mapcat"
 leaf fn 18 "gen"
-leaf fn 19 "dispatch"
-leaf fn 20 "range"
+leaf fn 19 "vs.analyzer/pl-let-rec"
+leaf fn 20 "vs.analyzer/pl-type-head"
+leaf fn 21 ":vec"
+leaf fn 22 ":tuple"
+leaf fn 23 "vec"
+leaf fn 24 "dispatch"
+leaf fn 25 "range"
 inline vs.analyzer/pl-gen-parts
 inline vs.analyzer/pl-has-kind?
+inline vs.analyzer/pl-local-head
 inline vs.analyzer/pl-on?
+inline vs.analyzer/pl-vec-head?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :string]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-cursor vs.analyzer/pl-on? System/getenv

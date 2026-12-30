@@ -1,3 +1,5 @@
+vs.analyzer/ty-double?
+vs.analyzer/ty-long?
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list5
 vs.compiler-utils/dsl-list6

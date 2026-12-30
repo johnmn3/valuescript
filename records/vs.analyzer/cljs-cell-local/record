@@ -10,7 +10,7 @@ leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "--vs-cell"
 leaf fn 5 "str"
 inline vs.analyzer/scope-local
-type 1 [:all [t0] [] [:fn [[t0 :string] [:any :ambiguous]]]]
+type 1 [:fn [[[:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :string] [:any :ambiguous]]]
 caps
 cons alloc
 layout value

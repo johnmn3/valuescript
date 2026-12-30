@@ -1,10 +1,10 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-simple?
 source src/vs/jit_wasm.vs
-span sha256:bff9afc9ae24ee6f39fd68e22bd98e0d46aec264bb805d7f5442706eec97f132 156
-module fn fn.wasm sha256:bc9db229ee3dcdc72d4784d3a55646facf2a7c24ca8783b38ad6745f6e69c0db 964 kind=1
+span sha256:acef26b26ed4d79cbe392790ea5233fe392857e8daec205b376b04a541976fd6 170
+module fn fn.wasm sha256:1c2eb78b2b125ddf719e24a0b47cede121bffe55e31ed5a6e7a9c8a18c1acd98 703 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.analyzer/ty-long?"
 leaf fn 2 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
 caps

@@ -76,7 +76,7 @@ inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-gen-kids
 inline vs.analyzer/ty-prelude-const-ret
 inline vs.analyzer/ty-take
-type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple :none :none]"]] [:any [:interop "then"]] [:or :nil [:vec [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]]]] [:any :ambiguous]]]
+type 1 [:fn [[[:any [:arity "assoc" 5]] [:any [:interop "then"]] [:or :nil [:vec [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]]]] [:any :ambiguous]]]
 caps
 cons alloc
 layout value

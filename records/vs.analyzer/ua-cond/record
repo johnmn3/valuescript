@@ -28,7 +28,7 @@ leaf fn 21 "vs.analyzer/ua-rebind"
 inline vs.analyzer/ua-do2
 inline vs.analyzer/ua-mods
 inline vs.analyzer/ua-tuple
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.analyzer/make-vector"]] :nil t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.analyzer/make-vector"]] :nil t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/pl-local-head
+source src/vs/analyzer.vs
+span sha256:c8f9d1ec9328d60116b36e6a2e708fa85bfeb82db080a88fff60a8b8e0c3a2ce 167
+module fn fn.wasm sha256:ce1cf253bb19b0fae0a353a6ecd396885890f5393da95cd37a35e00226bf1569 679 kind=1
+leaf fn 0 "vs.analyzer/pl-let-rec"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/pl-type-head"
+inline vs.analyzer/pl-local-ty
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

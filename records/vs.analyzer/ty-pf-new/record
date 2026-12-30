@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/ty-pf-new
+source src/vs/analyzer.vs
+span sha256:918a7f8580dbbf91cdd25e9493c29fe639cc7352cdea290c4d486d91e67f9d7d 50
+module fn fn.wasm sha256:ae3244165ea4d14bb9eb12b5bbde948b3ed9fee830ea9a1a47e0a548b5fd11aa 1487 kind=1
+leaf fn 0 "vs.analyzer/ty-exact-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_TYPES_EXACT"
+leaf fn 6 "System/getenv"
+leaf fn 7 "1"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "atom"
+inline vs.analyzer/ty-exact?
+type 1 [:fn [[] [:or :nil [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-pf-new vs.analyzer/ty-exact? System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

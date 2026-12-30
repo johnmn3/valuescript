@@ -1,7 +1,7 @@
 nil?
 not
 vs.analyzer-scope/nsc-name
-vs.analyzer/caps-in?
+vs.analyzer/caps-home-ns?
 vs.analyzer/caps-narrow-body
 vs.analyzer/caps-note-ns!
 vs.analyzer/caps-prelude-wrap

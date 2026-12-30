@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/ty-pf-close!
+source src/vs/analyzer.vs
+span sha256:436e9c65468c1c586014fc0474ed71a3186e027dc19c65c97c4a9746f5815464 1031
+module fn fn.wasm sha256:5d03fbe6ee0e879f990ccd7bf4da711c04de6d4e3cf38d2007a135fc3906b814 2050 kind=1
+leaf fn 0 "\x02:pf"
+leaf fn 1 "get"
+leaf fn 2 "some?"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/ty-sub"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.analyzer/ty-zk"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.analyzer/ty-join-out"
+leaf fn 13 "vs.analyzer/ty-unify!"
+inline vs.analyzer/ty-zonk
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t1] [:Counted t2] [:Counted t3] [:Get t0 [:key :pf] [:or :nil [:atom t4]]] [:Get t4 t5 [:or :nil t6]] [:Join :nil t7 [:or :nil t3]] [:Seqable [:or :nil t6] t2] [:Seqable t1 t9] [:Seqable t2 t8] [:Seqable t3 :none] [:Seqable t5 t10] [:Seqable t6 t7] [:Seqable t8 :none] [:Seqable t9 t5]] [:fn [[t0 t1] :nil]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-test?
 source src/vs/jit_wasm.vs
-span sha256:f87f0e151d6126dab5eaa1d8d06fe2316f220e4e369b8a932a97bcb3ea3e60e3 1560
-module fn fn.wasm sha256:77dd43a83e1ddacd30fa6ac7614b0ddc8fb7a7c0576f1ddd5046b9bf8122b88a 7902 kind=1
+span sha256:886bb4636747ac88a68e0b89f1b79fa9f92af7d8ab775b5a10810de1f1de1a86 1616
+module fn fn.wasm sha256:e9b5c912bb32123d81ded430047bf7e15b9f82ffb97b68c1f4ac803ad732d931 6798 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -16,9 +16,10 @@ leaf fn 9 "vs.jit-wasm/w5-rung-intfold?"
 leaf fn 10 "vs.core/num-ge"
 leaf fn 11 "vs.core/num-le"
 leaf fn 12 "vs.jit-wasm/w5-rung-mt"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "vs.jit-wasm/w5-value-mt"
-leaf fn 15 "vs.jit-wasm/w6-mt-host"
+leaf fn 13 "vs.analyzer/ty-long?"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.jit-wasm/w5-value-mt"
+leaf fn 16 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-door-operand?

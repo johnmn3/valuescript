@@ -1,32 +1,38 @@
 vs-record 1
 name vs.analyzer/caps-store-sites
 source src/vs/analyzer.vs
-span sha256:a2444647923d7c1192971139a38e90a64bee4111bbfabf8b239aaf11ce76c38b 1414
-module fn fn.wasm sha256:1b4586ed59b12b882d767b782edf4b764dcda2c6176c7ae63c8012614e2332d8 6265 kind=1
+span sha256:313145e3eaeb659659e3c3265ec1e1b1940b237a412b24ed7d252b2a59cef998 1741
+module fn fn.wasm sha256:5a6fa652da3b3f53b7cb18af41fa569a6e3972004aec5dedd53ade78b43315ce 7038 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "quote"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "syntax-quote"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.analyzer/caps-store-sites"
-leaf fn 9 "conj"
-leaf fn 10 "vs.core/rt-supersede"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.core/rt-count-raw"
-leaf fn 13 "vs.core/char-count"
-leaf fn 14 "nth"
-leaf fn 15 "vs.analyzer/reader-accum-push"
-leaf fn 16 "vs.analyzer/make-vector"
-leaf fn 17 "vs.analyzer/make-list"
-leaf fn 18 "alter-var-root"
-leaf fn 19 "var-set"
-leaf fn 20 "intern"
-leaf fn 21 "vs.core/rt-vec-lit"
-leaf fn 22 "vs.analyzer/caps-store-call"
-leaf fn 23 "vs.analyzer/form-set?"
+leaf fn 6 "vs.analyzer/caps-store-done?"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.analyzer/caps-store-sites"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.core/rt-count-raw"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "nth"
+leaf fn 16 "vs.analyzer/reader-accum-push"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.analyzer/reader-map"
+leaf fn 19 "vs.analyzer/form-set?"
+leaf fn 20 "vs.reader-host/makeSet"
+leaf fn 21 "vs.analyzer/make-list"
+leaf fn 22 "alter-var-root"
+leaf fn 23 "var-set"
+leaf fn 24 "intern"
+leaf fn 25 "with-redefs"
+leaf fn 26 "with-redefs-fn"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.analyzer/caps-core-head?"
+leaf fn 29 "vs.analyzer/caps-store-call"
 inline vs.analyzer/caps-in?
 inline vs.analyzer/caps-quoted?
 inline vs.analyzer/caps-rebuild

@@ -2,11 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-typed-arg-name
 source src/vs/jit_wasm.vs
 span sha256:48e4e560b5f00e314936bc4822b0327067add3b5ee16aafde6fbff666b953fe0 101
-module fn fn.wasm sha256:1ac020dc2cef03f9dee385f73377ef1e997899961a7dfec1bb4e64ef0d15524a 1249 kind=1
-leaf fn 0 "long"
-leaf fn 1 "double"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-equals"
+module fn fn.wasm sha256:401ebb21e011d824b48d40a4fd2a191ad59ed6bdd18769518af622f99e960f35 1473 kind=1
+leaf fn 0 "vs.analyzer/ty-long-id"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "long"
+leaf fn 4 "vs.analyzer/ty-double-id"
+leaf fn 5 "double"
 inline vs.jit-wasm/w6-mt-dbl
 inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]

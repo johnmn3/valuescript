@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/caps-var-form?
+source src/vs/analyzer.vs
+span sha256:9953ee3421653b86cb1dae887b3d3bbcc6b45eab0165c7ec904572c4dbd59fdd 194
+module fn fn.wasm sha256:308d4fbd7a69ee70e29e34fa0db28bac3d0ce0867d89ba50fea3502d8075702a 1097 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "js-nth"
+leaf fn 3 "var"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -8,6 +8,7 @@ reader-symbol-ns
 reader-symbol?
 vs.analyzer/auto-walk-skip-head?
 vs.analyzer/f1-thread-last-expand
+vs.analyzer/pl-on?
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-gt

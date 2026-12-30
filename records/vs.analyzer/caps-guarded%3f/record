@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/caps-guarded?
+source src/vs/analyzer.vs
+span sha256:8f01dc26917b7d71481b99b66a7a0e54e1a6e4c584cbd7bff3f28dfae88ab65b 316
+module fn fn.wasm sha256:5d236c76362bef4b3a98be21014a87967ce2a149e461ea08548de28d9f13d4c6 1110 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "admit-path!"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.cap"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

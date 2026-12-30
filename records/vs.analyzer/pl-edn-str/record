@@ -1,11 +1,11 @@
 vs-record 1
 name vs.analyzer/pl-edn-str
 source src/vs/analyzer.vs
-span sha256:a465b3e6f85145d3357463ae868be23d4744aed0b7491b67b3943b779c381462 334
-module fn fn.wasm sha256:bd4947c9ed0f4597d121c786ae5b2ecf4b4f43ddb11191f4b8e5cb9381a60427 2253 kind=1
+span sha256:4ab3d26267d92d307e73b1505a12a22bcf714aa13ee6ef41df6577b21be406fe 433
+module fn fn.wasm sha256:a9ca370a14596ad7d2b6cdf2345f74a66c5456c1140e0109e361377f74ff61d2 2249 kind=1
 leaf fn 0 "\""
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/rt-text-subs3"
+leaf fn 2 "vs.core/byte-subs"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "\\\""
 leaf fn 5 "\\"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-apply-vals
 source src/vs/analyzer.vs
 span sha256:beca63c1c76aaa3d65883cb8a619c00f84dc3490d90549c88d9b7d996b35d863 2263
-module fn fn.wasm sha256:e1cebf186bd9c13c1923b1bb2779253017b03badf246874dbfd2e4f2ac933ac8 12036 kind=1
+module fn fn.wasm sha256:5b088cccaf4b9a641157f6e0ef8bf284df4efed2fc9a4f9cbbece4d2da98246c 12059 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/eo-site"
 leaf fn 2 "lookup-value"
@@ -36,16 +36,17 @@ leaf fn 29 "vs.analyzer/eo-cell!"
 leaf fn 30 "vs.analyzer/eo-fate!"
 leaf fn 31 "alias:"
 leaf fn 32 "reuse:"
-leaf fn 33 "."
-leaf fn 34 "vs.analyzer/eo-int"
-leaf fn 35 "vs.analyzer/eo-none"
-leaf fn 36 "scalar"
-leaf fn 37 "vs.analyzer/eo-scalar"
-leaf fn 38 "fresh"
-leaf fn 39 "vs.core/rt-supersede"
-leaf fn 40 "identity"
-leaf fn 41 "vs.analyzer/eo-updated"
-leaf fn 42 "vs.analyzer/eo-hold-in!"
+leaf fn 33 "vs.core/byte-subs"
+leaf fn 34 "."
+leaf fn 35 "vs.analyzer/eo-int"
+leaf fn 36 "vs.analyzer/eo-none"
+leaf fn 37 "scalar"
+leaf fn 38 "vs.analyzer/eo-scalar"
+leaf fn 39 "fresh"
+leaf fn 40 "vs.core/rt-supersede"
+leaf fn 41 "identity"
+leaf fn 42 "vs.analyzer/eo-updated"
+leaf fn 43 "vs.analyzer/eo-hold-in!"
 inline vs.analyzer/eo-arg
 inline vs.analyzer/eo-cell-unt!
 inline vs.analyzer/eo-escape!

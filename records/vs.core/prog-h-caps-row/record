@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-caps-row
 source src/vs/core.vs
-span sha256:81f75cd06c2d00aa035b43532a2197b579249a7ef8220bcd7667534d0a505ba8 326
-module fn fn.wasm sha256:9e71f9010c1515056aafddbb882ea28504f3a4b4b222a666e6e9316f5417bf22 3188 kind=1
+span sha256:4993d9a864482ed241955a90a74179b88a8f34986cff285dc4312bb80f1d1699 483
+module fn fn.wasm sha256:b42bc4eccf1e6dace94f6c1dcca6fef9a37a78af51025ac06b3f346de452046c 3302 kind=1
 leaf fn 0 "vs.core/prog-h-var-meta"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -29,14 +29,15 @@ leaf fn 22 "vs.core/rt-str-find"
 leaf fn 23 "vs.core/rt-var-flags"
 leaf fn 24 "vs.core/prog--bit-and--2"
 leaf fn 25 "vs.core/rt-lng-bits"
-leaf fn 26 "vs.core/rt-set?"
-leaf fn 27 "vs.core/prog--vec--1"
-leaf fn 28 "vs.core/prog--keys--1"
-leaf fn 29 "vs.core/prog--count--1"
-leaf fn 30 "vs.core/num-lt"
-leaf fn 31 "vs.core/prog--nth--2"
-leaf fn 32 "vs.core/rt-str?"
-leaf fn 33 "conj"
+leaf fn 26 "vs.core/rt-kw?"
+leaf fn 27 "vs.core/rt-set?"
+leaf fn 28 "vs.core/prog--vec--1"
+leaf fn 29 "vs.core/prog--keys--1"
+leaf fn 30 "vs.core/prog--count--1"
+leaf fn 31 "vs.core/num-lt"
+leaf fn 32 "vs.core/prog--nth--2"
+leaf fn 33 "vs.core/rt-str?"
+leaf fn 34 "conj"
 inline vs.core/prog--get--2
 inline vs.core/prog-h-caps-names
 inline vs.core/prog-h-has-root?

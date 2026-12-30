@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-typed-self-fits?
 source src/vs/jit_wasm.vs
 span sha256:a32c8bc784ca71b9e6eab5184650c54da271798a030d3590bcd468fb0f147d6a 338
-module fn fn.wasm sha256:5b6061e304f629c6688ed50b8cac9488930c6971a68557329fe9243565c8ce58 3902 kind=1
+module fn fn.wasm sha256:47d17840ebda3d390134b690e42d6e6e23c3d0806b4ab59f8b299f7da624a161 2928 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -13,9 +13,11 @@ leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "any"
 leaf fn 9 "vs.jit-wasm/w5-rung-mt"
-leaf fn 10 "long"
-leaf fn 11 "double"
-leaf fn 12 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/ty-long-id"
+leaf fn 11 "long"
+leaf fn 12 "vs.analyzer/ty-double-id"
+leaf fn 13 "double"
+leaf fn 14 "vs.core/num-lt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-typed-arg-name

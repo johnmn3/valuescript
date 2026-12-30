@@ -28,7 +28,7 @@ inline vs.analyzer/iife-bindings
 inline vs.analyzer/iife-body-clear?
 inline vs.analyzer/iife-params-ok?
 inline vs.analyzer/local-head?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

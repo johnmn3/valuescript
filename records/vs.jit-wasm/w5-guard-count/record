@@ -1,15 +1,15 @@
 vs-record 1
 name vs.jit-wasm/w5-guard-count
 source src/vs/jit_wasm.vs
-span sha256:d646429eb4ed9e2eecee87e29f2ee6e8f98091d05060598c43f08d9abd6eaa29 146
-module fn fn.wasm sha256:5316dbd2184e3398c342c47ce2743f3cc4247f561c61d41262fbe62e63e2d583 1129 kind=1
+span sha256:58e86fb1c65c190a2c7ed554cb34d31e108d81ed176030d4584bff5102109499 152
+module fn fn.wasm sha256:920dbb7629e0108eb4a886b60605eedc232d5bbc0bb5472402a25bbdf35ed208 1581 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/rt-lng-bits"
+inline vs.jit-wasm/w5-guard-alias-mask
 inline vs.jit-wasm/w5-guard-has?
-inline vs.jit-wasm/w5-guard-mask
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
 caps

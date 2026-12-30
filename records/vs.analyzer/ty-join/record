@@ -7,7 +7,7 @@ leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "vs.analyzer/ty-join-t"
 leaf fn 2 "vs.analyzer/ty-print"
 inline vs.analyzer/ty-text
-type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] [:or :nil :string]]]]
+type 1 [:fn [[[:any :call-any] [:any :call-any]] [:or :nil :string]]]
 caps
 cons alloc
 layout value

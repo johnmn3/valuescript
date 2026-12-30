@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-typed-raw-slots
 source src/vs/jit_wasm.vs
-span sha256:12df30a71077030d6feb7b91315fe09042b89e18487bfa3d133d4c98a38c30d2 487
-module fn fn.wasm sha256:6b0c60b869d0c172ed1cb9cb8680e0753efdfd7feb2a1bd18121914a31ecef6b 3280 kind=1
+span sha256:ba160498a8080a04325ded7259496f08b0ad3d54b7001eb4bf96649a55833e4e 594
+module fn fn.wasm sha256:b14cba59aca8aa3100c8ab228f1d885c20df628c54c48e8ba54823b518f3b884 3655 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -20,6 +20,7 @@ leaf fn 13 "conj"
 leaf fn 14 "vs.core/rt-supersede"
 inline vs.jit-wasm/w5-guard-amask
 inline vs.jit-wasm/w5-guard-dmask
+inline vs.jit-wasm/w5-guard-fmask
 inline vs.jit-wasm/w5-guard-has?
 inline vs.jit-wasm/w5-guard-mask
 inline vs.jit-wasm/w5-guard-smask

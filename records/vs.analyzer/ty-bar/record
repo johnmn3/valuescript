@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ty-bar
+source src/vs/analyzer.vs
+span sha256:bedb7b064b784de6a7ee1303c3ff20739e1a4d1485af8d5a165889b4c31a56d0 23
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+type 1 [:atom :nil]
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/pl-alias-emit
+source src/vs/analyzer.vs
+span sha256:4ad1b35f79fa21a8532197751eaf1b0d0b8c041186025e4e95a952e149e048ac 385
+module fn fn.wasm sha256:e6f5f3015c1f7cbf35914362c513cd2671353f3c796cbb0993ef10bc65c32622 1797 kind=1
+leaf fn 0 "vs.analyzer/pl-let-rec"
+leaf fn 1 "vs.analyzer/par-inner"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.analyzer/f1-emit"
+leaf fn 6 "vs.analyzer/pl-lets"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "vs.analyzer/make-vector"
+inline vs.analyzer/par-inner-emit
+inline vs.analyzer/pl-lets-push
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string [:any [:no-summary "vs.analyzer/make-list"]]] [:any [:no-summary "form-nth"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-alias-emit vs.analyzer/par-inner-emit vs.analyzer/f1-emit vs.analyzer/pl-cursor vs.analyzer/pl-on? System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

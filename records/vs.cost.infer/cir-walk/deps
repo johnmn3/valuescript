@@ -24,11 +24,14 @@ vs.core/num-inc
 vs.core/num-integer?
 vs.core/num-le
 vs.core/num-lt
+vs.core/num-mul
 vs.core/num-not-equals
 vs.core/num-rem
 vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
+vs.core/rt-text-subs2
 vs.core/rt-text-subs3
+vs.cost.infer/arg-kind
 vs.cost.infer/bind-name!
 vs.cost.infer/core-size
 vs.cost.infer/dom-fns
@@ -37,9 +40,11 @@ vs.cost.infer/dom-op
 vs.cost.infer/door-read
 vs.cost.infer/empty-map?
 vs.cost.infer/guard-test?
+vs.cost.infer/in?
 vs.cost.infer/kind-of
 vs.cost.infer/kw-lit?
 vs.cost.infer/m-has?
+vs.cost.infer/multis
 vs.cost.infer/new-type
 vs.cost.infer/non-num-type?
 vs.cost.infer/num-ops
@@ -61,6 +66,7 @@ vs.cost.infer/v-fill
 vs.cost.infer/v-from
 vs.cost.infer/v-map
 vs.cost.infer/v-map2
+vs.cost.infer/v-mapcat
 vs.cost.infer/v-of
 vs.cost.infer/v-range
 vs.cost.infer/v-some

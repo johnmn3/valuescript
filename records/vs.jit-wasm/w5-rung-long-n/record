@@ -1,15 +1,17 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-long-n
 source src/vs/jit_wasm.vs
-span sha256:94d86aeb502bf661422fcb2f16386f780a3c7de04cf7bc4b8bebcd1bd29a0964 226
-module fn fn.wasm sha256:0af0330a4816daf890b51b13bd53d2ce641660288e44c8c44573d3bd37c31981 2659 kind=1
+span sha256:1f3eaf8a55159d30a3ba0336b959e2beb210104d56b630d54623886609d4c4a9 248
+module fn fn.wasm sha256:ce14d9212016c208ccba010b94e1d7362817b03347466f6059534a4386550b02 1866 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "vs.core/num-lt"
+leaf fn 4 "vs.analyzer/ty-long?"
+leaf fn 5 "vs.analyzer/ty-long-id"
+leaf fn 6 "vs.core/num-lt"
 inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :long]]]
 typed 0 any,any,any>long fn$t0
 caps

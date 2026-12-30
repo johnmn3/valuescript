@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/caps-bind-names
+source src/vs/analyzer.vs
+span sha256:88aa9142cb3112cd41b61e9bd84ee327c8396aa73a8edfec56fc89b2f29b915b 320
+module fn fn.wasm sha256:dde4f98c48e39569fc28d6ef6f743993aa8152665929d8bb41418b7d44073357 1036 kind=1
+leaf fn 0 "&"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/rt-setof-own"
+leaf fn 3 "vs.core/rt-set-assoc"
+leaf fn 4 "vs.analyzer/caps-syms-in"
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.core/rt-set-assoc"]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -16,6 +16,7 @@ vs.jit-wasm/w5-op
 vs.jit-wasm/w5-rung-mt
 vs.jit-wasm/w5-rung-s
 vs.jit-wasm/w6-mt-host
+vs.jit-wasm/w6-mt-long
 vs.jit-wasm/wu-fi-d2
 vs.jit-wasm/wu-fi-tr
 vs.jit.wasm-builder/if-result-i32

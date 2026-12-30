@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-callee?
+source src/vs/jit_wasm.vs
+span sha256:1c0a3f0e4c4c7bf0849b58287ffe03fbad12df73a9ee4eebdeb5ed0678f8396b 173
+module fn fn.wasm sha256:678c3e004e782aeef4fe58ea02b1bc338a5ff004b008bf1222391fe101bf61fa 1267 kind=1
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-typed-sigs-fn"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "some?"
+leaf fn 6 "vs.analyzer/ty-typed-sigs"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+inline vs.jit-wasm/w5-typed-sigs
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,5 +1,5 @@
 vs.core/num-inc
 vs.core/num-lt
+vs.jit-wasm/w5-guard-alias-mask
 vs.jit-wasm/w5-guard-has?
-vs.jit-wasm/w5-guard-mask
 vs.macros/defn-core

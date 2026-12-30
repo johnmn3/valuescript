@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-t1-host-idxs
 source src/vs/jit_wasm.vs
 span sha256:6f26470f99b7054721cfce2413b04d1bd9d182ccca75476b26d75a3eff8737ee 415
-module fn fn.wasm sha256:c6cfb4a43769c31b682ae0dc26c8739a05ee953fac28c9bba7f37828641f2fd7 15696 kind=1
+module fn fn.wasm sha256:7b3d93ca08499fefc61d3ae92469bdaf9c8b3a5918ce199dc6b41e2c2c7db2b6 13864 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
@@ -17,11 +17,12 @@ leaf fn 10 "vs.jit-wasm/w6-mt-host"
 leaf fn 11 "vs.jit-wasm/-acc-append"
 leaf fn 12 "vs.core/num-inc"
 leaf fn 13 "conj"
-leaf fn 14 "some?"
-leaf fn 15 "vs.core/char-count"
-leaf fn 16 "vs.core/num-gt"
-leaf fn 17 "vs.core/num-le"
-leaf fn 18 "vs.core/num-lt"
+leaf fn 14 "vs.analyzer/ty-scalar?"
+leaf fn 15 "some?"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "vs.core/num-gt"
+leaf fn 18 "vs.core/num-le"
+leaf fn 19 "vs.core/num-lt"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty

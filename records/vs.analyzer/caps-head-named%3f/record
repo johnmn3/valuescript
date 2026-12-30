@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/caps-head-named?
+source src/vs/analyzer.vs
+span sha256:83eaa508577ade05259f917b71b0e383cc1dbd3539cc4deefefbb03c7bb5cf46 288
+module fn fn.wasm sha256:9c0ae40f50552682e23bc1455e2e82e48d0a61b5805806fdd3dcc2b6326cb016 1108 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "js-nth"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

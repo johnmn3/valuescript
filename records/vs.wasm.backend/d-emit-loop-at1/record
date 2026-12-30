@@ -4,7 +4,7 @@ source src/vs/wasm/backend.vs
 span sha256:f96a0d65e649ae3d40e9ba1326d56abc24b5a3f3f253f60bd1cfb25e0d74889f 139
 module fn fn.wasm sha256:128e4a4d3563e00a2495d97309d048bd933043e164977b03e9fd88ec295f3a13 376 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-loop-at2"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] [:any [:no-summary "vs.jit-wasm/w5-lb-rmt"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-create"]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 caps
 layout none
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

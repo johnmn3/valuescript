@@ -1,0 +1,64 @@
+vs-record 1
+name vs.cost.infer/multi-cir
+source src/vs/cost/infer.vs
+span sha256:2d2a0522fdc664587e2b72c0668cd9efe0b5252cc4d54b49783651d82e881b6e 1956
+module fn fn.wasm sha256:49ed1968b52d535d724106c02bfd1aa5d144cd76291e5ac5b46f9c55ab8a93aa 2681 kind=1
+module clo-0277279e74acc01b clo-0277279e74acc01b.wasm sha256:72a024b53bb3f60337cf822a54afebd912b141eacc8645645ff7b74a17183369 1150 kind=1 cid=clo-0277279e74acc01b capc=1 argc=1
+leaf fn 0 "\x02:vs.cost.infer/self-name"
+leaf fn 1 "\x02:vs.cost.infer/self-vec"
+leaf fn 2 "\x02:vs.cost.infer/sigs"
+leaf fn 3 "\x02:vs.cost.infer/dom-pos"
+leaf fn 4 "map"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "atom"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:vs.cost.infer/seen"
+leaf fn 10 "get"
+leaf fn 11 "x"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "assoc"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "'"
+leaf fn 18 "str"
+leaf fn 19 "identity"
+leaf fn 20 "\x02:name"
+leaf fn 21 "\x02:type"
+leaf fn 22 "\x02:raw"
+leaf fn 23 "\x02:dom"
+leaf fn 24 "\x02:param"
+leaf fn 25 "vs.core/rt-count-raw"
+leaf fn 26 "vs.core/char-count"
+leaf fn 27 "nth"
+leaf fn 28 "second"
+leaf fn 29 "first"
+leaf fn 30 "vs.core/num-add"
+leaf fn 31 "vs.cost.infer/cir-walk"
+leaf fn 32 "conj"
+leaf fn 33 "\x02:if"
+leaf fn 34 "\x02:var"
+leaf fn 35 "clo-0277279e74acc01b"
+leaf fn 36 "\x02:defn"
+leaf fn 37 "\x02:op"
+leaf fn 38 "vs.cost.infer/results"
+leaf fn 39 "vs.cost.infer/v-some"
+leaf fn 40 "call/multi-box"
+leaf fn 41 "call/multi"
+leaf fn 42 "any"
+leaf clo-0277279e74acc01b 0 "\x02:var"
+leaf clo-0277279e74acc01b 1 "second"
+leaf clo-0277279e74acc01b 2 "identical?"
+leaf clo-0277279e74acc01b 3 "nth"
+leaf clo-0277279e74acc01b 4 "vs.core/num-not-equals"
+leaf clo-0277279e74acc01b 5 "\x02:const"
+leaf clo-0277279e74acc01b 6 "\x02:other"
+leaf clo-0277279e74acc01b 7 "vs.core/num-integer?"
+leaf clo-0277279e74acc01b 8 "vs.core/num-lt"
+inline vs.cost.infer/bind-name!
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Seqable t1 t3] [:Seqable t3 t4] [:Seqable t4 [:tuple :keyword [:tuple [:tuple :long :string :nil [:any :recursive-type]]] [:any [:no-instance :Seqable "[:tuple :keyword t0 t1]"]]]]] [:fn [[t0 t1 t2] [:tuple :long :keyword t0 [:tuple :string] [:tuple :long :keyword :string [:tuple :string :string] [:tuple :long :keyword :string] [:any [:no-instance :Seqable "[:tuple t0 :nil]"]]]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -2,6 +2,7 @@ vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
 vs.core/num-equals
 vs.jit-wasm/call-arg
+vs.jit-wasm/w6-mt-long
 vs.macros/cond-core
 vs.macros/defn-core
 vs.wasm.backend/d-emit-rung

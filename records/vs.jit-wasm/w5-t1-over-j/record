@@ -1,0 +1,26 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-over-j
+source src/vs/jit_wasm.vs
+span sha256:0e36a2c91a8d122ea4970a709636b9dfd08d6a6293e29e9d046454a8cd5f80e2 283
+module fn fn.wasm sha256:52e7560d60b50b2103c22eed895939296c50aa714108ad3ffe17acdecc3ee658 3268 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.jit-wasm/w5-t1-over-d"
+leaf fn 7 "some?"
+leaf fn 8 "args"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "vs.jit-wasm/w5-t1-door-j"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-t1-dbl-j?
+inline vs.jit-wasm/w5-t1-k
+inline vs.jit-wasm/w5-t1-slot-j
+type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
+typed 0 any,any>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-t1-over-j vs.jit-wasm/w5-t1-over-d vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

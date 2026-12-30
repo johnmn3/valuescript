@@ -1,9 +1,14 @@
 == fn
 vs-pos 1 relative
-b0+31 2 2 11 2 22
-b0+41 2 2 3 2 104
-b0+43 2 2 53 2 65
-b0+131 2 2 24 2 103 vs.jit-wasm/w5-sc-raw-park
-b0+138 2 2 71 2 85
-b0+226 2 2 24 2 103 vs.jit-wasm/w5-sc-raw-park
-b0+1078 0 0 0 0 0
+b0+27 2 2 11 2 22
+b0+37 2 2 3 2 119
+b0+39 2 2 53 2 65
+b0+127 2 2 47 2 117 cond
+b0+129 2 2 66 2 78 vs.jit-wasm/w6-mt-long
+b0+133 2 2 47 2 117 cond
+b0+134 2 2 79 2 93
+b0+222 2 2 47 2 117 cond
+b0+224 2 2 94 2 105 vs.jit-wasm/w6-mt-dbl
+b0+228 2 2 47 2 117 cond
+b0+236 2 2 24 2 118 vs.jit-wasm/w5-sc-raw-park
+b0+1495 0 0 0 0 0

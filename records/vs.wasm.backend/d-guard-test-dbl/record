@@ -1,0 +1,20 @@
+vs-record 1
+name vs.wasm.backend/d-guard-test-dbl
+source src/vs/wasm/backend.vs
+span sha256:318399280a0573f246bb41704e5dba622dc95794b933db7051ab633265411eeb 304
+module fn fn.wasm sha256:43005918a1422be55c62c0d8d80c463876b84b3d6696ca3705d5935eaf27f117 551 kind=1
+leaf fn 0 "l"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "\x01wasm\x00if"
+leaf fn 4 "\x02:-"
+leaf fn 5 "\x02:i32"
+leaf fn 6 "vs.wasm.backend/d-long-test"
+leaf fn 7 "vs.wasm.backend/d-dbl-test"
+leaf fn 8 "vs.compiler-utils/dsl-list6"
+inline vs.wasm.backend/lsym
+type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-flist6"]]]]
+caps
+cons alloc
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,6 +1,7 @@
 not
 nth
 some?
+vs.analyzer/ty-long?
 vs.compiler-utils/dsl-list1
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
@@ -18,6 +19,7 @@ vs.core/num-le
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-sub
+vs.core/rt-drop-own
 vs.jit-wasm/-wcnm
 vs.jit-wasm/-wcoff
 vs.jit-wasm/anode-ctor-fi
@@ -56,6 +58,7 @@ vs.jit-wasm/w5-unintern-callee?
 vs.jit-wasm/w5-value-mt
 vs.jit-wasm/w5-wide-fi-d
 vs.jit-wasm/w5-wide-jsobj?
+vs.jit-wasm/w6-mt-long
 vs.jit-wasm/wcall-fi
 vs.jit-wasm/wu-fi-d0
 vs.jit-wasm/wu-fi-d1

@@ -1,0 +1,43 @@
+vs-record 1
+name vs.analyzer/caps-local-inits
+source src/vs/analyzer.vs
+span sha256:87b76ec1c9686ce7399f8a513bf9ebf420acb8d0dbff25a5d60754f8323018ec 2626
+module fn fn.wasm sha256:60205a17a4320954557e5295da81322646c4fa717c6a780d3df5185433e259bf 7319 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "syntax-quote"
+leaf fn 6 ""
+leaf fn 7 "let"
+leaf fn 8 "let*"
+leaf fn 9 "loop"
+leaf fn 10 "loop*"
+leaf fn 11 "when-let"
+leaf fn 12 "if-let"
+leaf fn 13 "when-some"
+leaf fn 14 "if-some"
+leaf fn 15 "with-open"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "nth"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "conj"
+leaf fn 22 "vs.analyzer/caps-syms-in"
+leaf fn 23 "contains?"
+leaf fn 24 "vs.analyzer/caps-recur-args"
+leaf fn 25 "into"
+leaf fn 26 "dotimes"
+leaf fn 27 "vs.analyzer/caps-pair-names"
+leaf fn 28 "vs.analyzer/caps-binders-here"
+leaf fn 29 "vs.analyzer/caps-local-inits"
+leaf fn 30 "vs.analyzer/form-set?"
+inline vs.analyzer/caps-in?
+inline vs.analyzer/caps-quoted?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Conj t2 t3 t4] [:Conj t5 t3 t6] [:Join :nil t2 t7] [:Join :nil t5 t9] [:Join :nil t7 t8] [:Join [:or :nil [:tuple] [:vec [:any [:no-summary "form-nth"]]]] t4 t2] [:Join [:tuple] t11 [:or :nil t1]] [:Join [:tuple] t6 t5] [:Join t8 t10 t11] [:Join t9 [:tuple] t10] [:Seqable t1 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0] [:or :nil t1]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

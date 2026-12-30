@@ -1,0 +1,17 @@
+deref
+nil?
+some?
+vs.analyzer/ty-double-slot-mask
+vs.core/num-band
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-le
+vs.core/num-sub
+vs.jit-wasm/-u5-strget
+vs.jit-wasm/contains-recur
+vs.jit-wasm/ir-variadic?
+vs.jit-wasm/param-count
+vs.jit-wasm/w5-guard-bit
+vs.jit-wasm/w5-ty-dslot-fn
+vs.macros/defn-core
+vs.macros/or-core

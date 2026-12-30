@@ -1,20 +1,27 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-int
 source src/vs/jit_wasm.vs
-span sha256:f0a239bfe94948c0965157fb47715eb1b5a5e5e5099607b98feeaf0e77dd0b5e 677
-module fn fn.wasm sha256:fc5ca3124ba9a3ae9c052392e523d0fe696a94c2309420371ec326bb49c9544f 2791 kind=1
+span sha256:99918ad50f7d8798c9ab9c8c14c2c882daba7e0aa2b47ffe6b3dfd891220a344 722
+module fn fn.wasm sha256:7f17175f36568e635e65db2da9470e0a807fa9e88b8ecf8dea5ef91f5865e36d 1915 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 3 "vs.analyzer/ty-long-id"
+leaf fn 4 "vs.analyzer/ty-long?"
 leaf fn 5 "vs.jit-wasm/w5-emit-rung-int-long"
-leaf fn 6 "vs.jit-wasm/w5-emit-rung"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 8 "vs.jit-wasm/w5-emit-rung-long-door"
+leaf fn 6 "vs.analyzer/ty-double?"
+leaf fn 7 "vs.analyzer/ty-double-id"
+leaf fn 8 "vs.jit-wasm/w5-emit-rung"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 10 "vs.jit-wasm/w5-emit-rung-long-door"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-equals"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,any,long>any fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-rung-int vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value

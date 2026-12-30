@@ -24,7 +24,7 @@ leaf fn 17 "vs.analyzer/eo-ext"
 leaf fn 18 "vs.analyzer/eo-join"
 inline vs.analyzer/eo-pat-rest
 inline vs.analyzer/f1-locals0
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Conj t0 [:any [:no-summary "reader-symbol-name"]] t11] [:Conj t11 t2 t12] [:Conj t5 t6 t7] [:Conj t8 [:any [:no-summary "form-nth"]] t5] [:Conj t9 [:tuple [:any [:no-instance :Seqable "[:tuple :long :long :string]"]] [:any [:no-instance :Seqable "[:tuple :long :long :string]"]] [:any [:no-instance :Seqable "[:tuple :long :long :string]"]]] t10] [:Counted t2] [:Counted t9] [:Join t0 t7 t8] [:Join t12 t14 t4] [:Join t2 t13 t9] [:Join t2 t15 t6] [:Join t8 t0 t14] [:Join t9 [:vec [:tuple :long :long :string]] t15] [:Join t9 t10 t13] [:Seqable t16 :long] [:Seqable t17 t18] [:Seqable t2 t16] [:Seqable t9 t17]] [:fn [[t0 t1 t2 [:or :nil t3]] t4]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t0 [:any [:no-summary "reader-symbol-name"]] t10] [:Conj t10 t1 t11] [:Conj t4 t5 t6] [:Conj t7 [:any [:no-summary "form-nth"]] t4] [:Conj t8 [:tuple [:any [:no-instance :Seqable "[:tuple :long :long :string]"]] [:any [:no-instance :Seqable "[:tuple :long :long :string]"]] [:any [:no-instance :Seqable "[:tuple :long :long :string]"]]] t9] [:Counted t1] [:Counted t8] [:Join t0 t6 t7] [:Join t1 t12 t8] [:Join t1 t14 t5] [:Join t11 t13 t3] [:Join t7 t0 t13] [:Join t8 [:vec [:tuple :long :long :string]] t14] [:Join t8 t9 t12] [:Seqable t1 t15] [:Seqable t15 :long] [:Seqable t16 t17] [:Seqable t8 t16]] [:fn [[t0 [:any [:interop "undefined"]] t1 [:or :nil t2]] t3]]]
 caps
 cons alloc
 layout value

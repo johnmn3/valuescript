@@ -1,13 +1,13 @@
 vs-record 1
 name vs.analyzer/eo-split
 source src/vs/analyzer.vs
-span sha256:e06e06e1291ea95e651bc78bb3045ed73e5661c99089241e8b3414cb6fe78141 320
-module fn fn.wasm sha256:dd4ef72220014ac3c987f981340f04af4db32060f7c0c1b66988479acf16e5e4 2370 kind=1
+span sha256:a2e3e578f9c222c63367760c0cc42f8ed8be73ab0fca84c876b3e13a6e200b04 406
+module fn fn.wasm sha256:4d852061322b2dd91ddb7ec63505bd49fd457942ce5488c0d406553eb245d7cd 2366 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "vs.core/rt-text-subs3"
+leaf fn 2 "vs.core/byte-subs"
 leaf fn 3 "conj"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:vec [:any [:no-summary "vs.core/byte-subs"]]]]]]
 caps
 cons alloc
 layout value

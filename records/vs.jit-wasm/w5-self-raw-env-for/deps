@@ -1,0 +1,11 @@
+nth
+vs.analyzer/ty-long?
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-ge
+vs.jit-wasm/ir-body
+vs.jit-wasm/w5-rung-mt
+vs.jit-wasm/w5-self-raw-env
+vs.jit-wasm/w5-self-raw-same-locals?
+vs.macros/and-core
+vs.macros/defn-core

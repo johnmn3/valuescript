@@ -25,7 +25,7 @@ leaf fn 18 "vs.analyzer/reader-accum-push"
 leaf fn 19 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/shape-off?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/lu-stmt-form vs.analyzer/shape-off? System/getenv
 cons alloc

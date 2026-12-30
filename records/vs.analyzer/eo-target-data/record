@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-target-data
 source src/vs/analyzer.vs
 span sha256:ee689a53827745573fb0b1ea88dc563c3382f5c66a2d5244758cd10d41fd380c 456
-module fn fn.wasm sha256:9e93782055674f0ec06599908783bba854655c3df1c61aeb442537ab6fcc492b 1964 kind=1
+module fn fn.wasm sha256:bbda58d16a040ac3f97e45b7769de380bac3d3bab67bcf0bca49943eb451cc19 1960 kind=1
 leaf fn 0 "g:"
 leaf fn 1 "\x02:g"
 leaf fn 2 "vector"
@@ -10,7 +10,7 @@ leaf fn 3 "f:"
 leaf fn 4 "\x02:free"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "vs.core/rt-text-subs3"
+leaf fn 7 "vs.core/byte-subs"
 leaf fn 8 "conj"
 leaf fn 9 "."
 leaf fn 10 "\x02:p"

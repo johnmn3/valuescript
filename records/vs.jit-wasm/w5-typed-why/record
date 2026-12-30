@@ -1,0 +1,26 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-why
+source src/vs/jit_wasm.vs
+span sha256:67f3bf00c26714264f54c4f737c5792bf2ef706382d421733beb4749ac6c602a 142
+module fn fn.wasm sha256:b4d6ab5f6474f2d411f71425c52fa71b7c1534bc652344dcb2d54f24d7cd4abd 1125 kind=1
+leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.jit-wasm/w5-why-cur"
+leaf fn 8 "vs.jit-wasm/uni-callee-name"
+leaf fn 9 " "
+leaf fn 10 "str"
+leaf fn 11 "TYPED-OFF"
+leaf fn 12 "println"
+inline vs.jit-wasm/w5-rung-why?
+inline vs.jit-wasm/w5-why-line
+type 1 [:all [t0] [] [:fn [[[:or :nil t0] :string] :nil]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-typed-why vs.jit-wasm/w5-rung-why? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

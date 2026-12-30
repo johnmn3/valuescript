@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-gen-fn-arity
 source src/vs/analyzer.vs
-span sha256:2b6f0d09b0e7ce82491bd9dda8f747ccf39d24a98de492bef243161ddeabdac7 696
-module fn fn.wasm sha256:2d180e116f932d76f9cf216fb8548376147932700e5e843bd6f6ad7f3c4a046b 3164 kind=1
+span sha256:a7df7ee3b8c0c29f255cecf403b0649a558c2282d9f59fcba2c80caf6344fe4e 788
+module fn fn.wasm sha256:29279cea225f71287bed5853f621d65491c17d914247cebdbc9093ed2c7537f4 3182 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -25,24 +25,25 @@ leaf fn 18 "t"
 leaf fn 19 "str"
 leaf fn 20 "vs.core/rt-scope-open-mark"
 leaf fn 21 "\x02:loop"
-leaf fn 22 "assoc"
-leaf fn 23 "nth"
-leaf fn 24 "slot"
-leaf fn 25 ":or"
-leaf fn 26 ":nil"
-leaf fn 27 ":seq"
-leaf fn 28 "vs.core/rt-vec-lit"
-leaf fn 29 "\x02:slots"
-leaf fn 30 "get"
-leaf fn 31 "some?"
-leaf fn 32 "\x02:g"
-leaf fn 33 "body"
-leaf fn 34 "vs.analyzer/ty-gen"
+leaf fn 22 "\x02:rkey"
+leaf fn 23 "assoc"
+leaf fn 24 "nth"
+leaf fn 25 "slot"
+leaf fn 26 ":or"
+leaf fn 27 ":nil"
+leaf fn 28 ":seq"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "\x02:slots"
+leaf fn 31 "get"
+leaf fn 32 "some?"
+leaf fn 33 "\x02:g"
+leaf fn 34 "body"
+leaf fn 35 "vs.analyzer/ty-gen"
 inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-node
 inline vs.analyzer/ty-slot!
-type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple :none :none]"]] [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]] [:tuple [:vec [:any [:no-instance :Seqable "[:tuple :none :none]"]]] [:or :nil :string] :none]]]
+type 1 [:fn [[[:any [:arity "assoc" 5]] [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]] [:tuple [:vec [:any [:arity "assoc" 5]]] [:or :nil :string] :none]]]
 caps
 cons alloc
 layout value

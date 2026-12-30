@@ -1,0 +1,6 @@
+clojure.core/identical?
+vs.core/prog--get--2
+vs.core/prog-h-var-meta
+vs.core/rt-kw?
+vs.core/rt-nil?
+vs.macros/defn-core

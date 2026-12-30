@@ -1,0 +1,13 @@
+not
+some?
+vs.core/num-equals
+vs.core/num-inc
+vs.core/num-lt
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-t1-dbl-j?
+vs.jit-wasm/w5-t1-door-j
+vs.jit-wasm/w5-t1-k
+vs.jit-wasm/w5-t1-over-d
+vs.jit-wasm/w5-t1-slot-j
+vs.macros/and-core
+vs.macros/defn-core

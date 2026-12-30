@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/pl-reads-all?
+source src/vs/analyzer.vs
+span sha256:90ef23082db94698fa4d31bbfef1d64268f9fd881ed5187d284953bf10e08c43 335
+module fn fn.wasm sha256:e2ad6670a8e6b60b382540f4a9e7f5128849098098aadb261d841a50c68500e2 1709 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "take"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "take-while"
+leaf fn 7 "vs.analyzer/f1-nored-f"
+leaf fn 8 "vs.analyzer/pl-nored?"
+leaf fn 9 "inc"
+leaf fn 10 "vs.analyzer/pl-sink-f?"
+inline vs.analyzer/pl-kind-name
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

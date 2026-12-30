@@ -1,0 +1,9 @@
+form-count
+form-nth
+form-vector?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/caps-core-call1?
+vs.analyzer/caps-head-named?
+vs.core/num-equals
+vs.macros/defn-core

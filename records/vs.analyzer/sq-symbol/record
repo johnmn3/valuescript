@@ -28,7 +28,7 @@ leaf fn 21 "vs.core/num-lt"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 inline vs.analyzer/sq-dotted?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.reader-host/sym"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1 t2] [:any [:no-summary "vs.reader-host/sym"]]]]]
 caps
 cons alloc
 layout value

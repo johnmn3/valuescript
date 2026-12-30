@@ -16,7 +16,7 @@ leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "vs.analyzer/rv-sub"
 inline vs.analyzer/rvm-arg
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]] :string t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]] :string t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
 layout value

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-arr-aset-shape?
 source src/vs/jit_wasm.vs
-span sha256:d5953e9792af8a07c2648910718eb17d942edda2ae6679ff0cc3dd69a8159257 560
-module fn fn.wasm sha256:e39266f10ea819aecf8af05100a25ef6943189213adb799a7b1e877f204ce50f 5086 kind=1
+span sha256:31d8d50d0d02c727774a5af98c90bc29c5f14b7aa69a8781e4930301c3503468 590
+module fn fn.wasm sha256:e8e1ecbd17875e1758f72ddff3bdc7fba294af3e9f0b44cbe3dc451253da0e2c 4325 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
@@ -20,9 +20,14 @@ leaf fn 13 "vs.jit-wasm/-wcoff"
 leaf fn 14 "vs.core/num-ge"
 leaf fn 15 "slot"
 leaf fn 16 "vs.jit-wasm/w5-guard-arr-param?"
-leaf fn 17 "vs.jit-wasm/w5-guard-darr-param?"
-leaf fn 18 "vs.jit-wasm/w5-rung-mt"
-leaf fn 19 "vs.jit-wasm/w5-arr-dbl-pure?"
+leaf fn 17 "vs.analyzer/ty-long-id"
+leaf fn 18 "vs.jit-wasm/w5-guard-darr-param?"
+leaf fn 19 "vs.analyzer/ty-double-id"
+leaf fn 20 "vs.analyzer/ty-scalar?"
+leaf fn 21 "vs.jit-wasm/w5-rung-mt"
+leaf fn 22 "vs.analyzer/ty-long?"
+leaf fn 23 "vs.analyzer/ty-double?"
+leaf fn 24 "vs.jit-wasm/w5-arr-dbl-pure?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-arr-param-mt

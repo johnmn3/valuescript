@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-rel-all
 source src/vs/wasm/backend.vs
-span sha256:92168f594f7150e6c1d1867d25e6364e1f35a22d4260f4d13a8e0135f5b36043 1298
-module fn fn.wasm sha256:eef8b6130a7c767ff1af74b319f373bf28baebbf3224a191c6fc76590bd9ec98 5743 kind=1
+span sha256:f7d30d28ba74a0893164ad0f68d37c877a50738c4b61ba5c9d16235ec8130ede 1312
+module fn fn.wasm sha256:8f813b4be07f992421e2fb3cb49b3ef337bdc23ec0bdb7590bde7dc296fdb5a8 5845 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-hold-fi"
 leaf fn 2 "vs.jit-wasm/-vcount"
@@ -10,27 +10,29 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.jit-wasm/w5-rung-type?"
 leaf fn 6 "vs.jit-wasm/numbox-scratch"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "\x01wasm\x00do"
-leaf fn 11 "\x01wasm\x00set!"
-leaf fn 12 "l"
-leaf fn 13 "str"
-leaf fn 14 "vs.reader-host/sym"
-leaf fn 15 "vs.compiler-utils/dsl-list3"
-leaf fn 16 "vs.compiler-utils/dsl-list2"
-leaf fn 17 "vs.jit-wasm/-vnth"
-leaf fn 18 "vs.jit-wasm/windex"
-leaf fn 19 "\x01wasm\x00drop"
-leaf fn 20 "vs.wasm.backend/callee"
-leaf fn 21 "vs.compiler-utils/dsl-list*"
-leaf fn 22 "vs.compiler-utils/form-conj"
+leaf fn 7 "vs.analyzer/ty-long?"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "\x01wasm\x00do"
+leaf fn 12 "\x01wasm\x00set!"
+leaf fn 13 "l"
+leaf fn 14 "str"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.compiler-utils/dsl-list3"
+leaf fn 17 "vs.compiler-utils/dsl-list2"
+leaf fn 18 "vs.jit-wasm/-vnth"
+leaf fn 19 "vs.jit-wasm/windex"
+leaf fn 20 "\x01wasm\x00drop"
+leaf fn 21 "vs.wasm.backend/callee"
+leaf fn 22 "vs.compiler-utils/dsl-list*"
+leaf fn 23 "vs.compiler-utils/form-conj"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-rel-all vs.wasm.backend/call-fi vs.wasm.backend/callee vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

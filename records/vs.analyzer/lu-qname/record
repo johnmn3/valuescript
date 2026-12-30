@@ -10,7 +10,7 @@ leaf fn 3 "/"
 leaf fn 4 "str"
 leaf fn 5 "vs.analyzer-scope/nsc-resolve-alias"
 inline vs.analyzer/local-head?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

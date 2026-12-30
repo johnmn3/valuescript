@@ -2,14 +2,14 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-coll-abs-of-local
 source src/vs/jit_wasm.vs
 span sha256:a2e7913e277a48d0164a4c8ded44e1e706062f363d55427ae34cf67d7fe5ad19 172
-module fn fn.wasm sha256:0495579308ebb6871a31a25d6b9d79658c32c3f497051a21b1796f316f730b7a 537 kind=1
+module fn fn.wasm sha256:70d06a291e2fad01c3ad8bd3fc600d2ff8a4f498654d20ad64ba8c84097ea498 660 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.jit.wasm-builder/local-set"
 leaf fn 4 "vs.jit-wasm/w6k-emit-coll-abs-scratch"
 inline vs.jit-wasm/w6k-scratch
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
 caps
-layout none
+layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

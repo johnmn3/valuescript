@@ -1,0 +1,22 @@
+vs-record 1
+name vs.cost.infer/arg-kind
+source src/vs/cost/infer.vs
+span sha256:b0d49e79800ca6df22100951b490a3d1ffa2e660557812660c9cc0b7348e2af5 541
+module fn fn.wasm sha256:62d4a88ab030d1c5f8bcd9d004eb6ea30f1270be6ac6db402e98db1d58a83817 1566 kind=1
+leaf fn 0 "first"
+leaf fn 1 "\x02:local"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "second"
+leaf fn 4 "get"
+leaf fn 5 "\x02:dom"
+leaf fn 6 "some?"
+leaf fn 7 "\x02:lk"
+leaf fn 8 "\x02:if"
+leaf fn 9 "nth"
+leaf fn 10 "vs.cost.infer/arg-kind"
+leaf fn 11 "vs.cost.infer/kind-of"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :dom] t2] [:Get t1 [:key :lk] t3] [:Join t2 t3 t4]] [:fn [[t0 :nil] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

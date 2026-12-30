@@ -17,7 +17,7 @@ leaf fn 10 "vs.core/rt-win-q2"
 leaf fn 11 "assoc"
 leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
 inline vs.analyzer/ty-term
-type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get t0 [:key :term] [:or :nil t2]] [:Get t0 [:key :text] t1]] [:fn [[t0] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [[:Get t0 [:key :term] [:or :nil t1]] [:Get t0 [:key :text] [:any :call-any]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 cons alloc
 layout value

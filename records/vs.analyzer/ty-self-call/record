@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-self-call
 source src/vs/analyzer.vs
-span sha256:2ea2580cbc50151cbed4323f7e3ec928536dedd9348dbad2f81926df059f888d 666
-module fn fn.wasm sha256:d971e3a20a9637dc0ce785436a9a059e98543377256eeab9aac94643b6165ef7 1672 kind=1
+span sha256:3909e0361884a300e85ff9634810548900a3ef2d401160b6a846732da0aecaba 740
+module fn fn.wasm sha256:1eac27c596ceb93da39e5e475bcdeeeae3a85fac199e914f2113d92e37854d77 1807 kind=1
 leaf fn 0 "\x02:arities"
 leaf fn 1 "get"
 leaf fn 2 "\x02:arity-shapes"
@@ -27,10 +27,11 @@ leaf fn 20 "make-fn-value"
 leaf fn 21 "every?"
 leaf fn 22 "vs.analyzer/ty-ground-call!"
 leaf fn 23 "vs.core/rt-drop-own"
-leaf fn 24 ":fn"
-leaf fn 25 "\x02:monos"
+leaf fn 24 "\x02:monos"
+leaf fn 25 "vs.analyzer/ty-pf-feed!"
+leaf fn 26 ":fn"
 inline vs.analyzer/ty-any
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t1] [:Counted t2] [:Get t0 [:key :arities] [:or :nil t7]] [:Get t0 [:key :arity-shapes] t1] [:Get t0 [:key :monos] [:atom t3]] [:Get t0 [:key :schemes] [:atom t5]] [:Get t0 [:key :self-name] t8] [:Get t0 [:key :self-ty] :none] [:Get t3 :long t4] [:Get t5 :long [:or :nil t6]] [:Join [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]] [:tuple t6 [:tuple] [:tuple]] t9] [:Seqable t1 t10] [:Seqable t10 t2] [:Seqable t6 :none] [:Seqable t9 :none]] [:fn [[t0 :none] [:or :string [:tuple :string [:or :string [:tuple :string :string :long]]] [:tuple :string [:tuple :string :string :long]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Assoc t2 t3 [:tuple t4 t5] t6] [:Conj t7 :none t5] [:Counted t3] [:Counted t8] [:Counted t9] [:Get t0 [:key :arities] [:or :nil t15]] [:Get t0 [:key :arity-shapes] t8] [:Get t0 [:key :monos] [:atom t10]] [:Get t0 [:key :pf] [:or :nil [:atom t2]]] [:Get t0 [:key :schemes] [:atom t12]] [:Get t0 [:key :self-name] t16] [:Get t0 [:key :self-ty] :none] [:Get t10 :long t11] [:Get t12 :long [:or :nil t13]] [:Get t2 t3 [:or :nil t14]] [:Join :nil t17 t4] [:Join [:or :string [:tuple :string [:or :string [:tuple :string :string :long]]] [:tuple :string [:tuple :string :string :long]]] t19 t1] [:Join [:or :string [:tuple :string [:or :string [:tuple :string :string :long]]]] t18 t19] [:Join [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]] [:tuple t13 [:tuple] [:tuple]] t20] [:Join [:tuple] t17 t7] [:Join t3 [:or :string [:tuple :string [:or :string [:tuple :string :string :long]]]] t18] [:Seqable t11 t3] [:Seqable t13 :none] [:Seqable t14 t17] [:Seqable t20 :none] [:Seqable t21 t9] [:Seqable t8 t21]] [:fn [[t0 :none] t1]]]
 caps
 cons alloc
 layout value

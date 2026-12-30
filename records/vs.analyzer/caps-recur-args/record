@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/caps-recur-args
+source src/vs/analyzer.vs
+span sha256:f4fc2dc0238674568ffcf36461ae9a1f64aa630d407ada964011e3e3203d4b44 608
+module fn fn.wasm sha256:199c71574b3a82a09f38f8fce5db08cf9018d106f52763d510dec2ac727ab160 3056 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "syntax-quote"
+leaf fn 6 "vs.analyzer/form-set?"
+leaf fn 7 "recur"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "conj"
+leaf fn 11 "vs.analyzer/caps-recur-args"
+leaf fn 12 "into"
+inline vs.analyzer/caps-quoted?
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:vec [:any [:no-summary "form-nth"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

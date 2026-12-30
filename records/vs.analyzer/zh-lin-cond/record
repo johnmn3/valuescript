@@ -16,7 +16,7 @@ leaf fn 9 "vs.analyzer/zh-lin"
 leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "vs.analyzer/make-list"
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

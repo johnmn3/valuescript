@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-ty-dslot-fn
+source src/vs/jit_wasm.vs
+span sha256:0959be2e755b82276f15382c3c106f8b178bbfbf4b8211acd3e38551a3dfc5c1 31
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+type 1 [:atom :nil]
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -19,7 +19,7 @@ leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "vs.analyzer/sbv-on?"
 leaf fn 14 "vs.analyzer/sbv-fn-form0"
 inline vs.analyzer/sbv-shape-on?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/sbv-fn-form vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
 cons alloc

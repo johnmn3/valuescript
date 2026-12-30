@@ -3,7 +3,9 @@ vs.core/num-ge
 vs.core/num-le
 vs.jit-wasm/ir-call-argc
 vs.jit-wasm/w5-rung-op
+vs.jit-wasm/w5-self-raw-call?
 vs.jit-wasm/w5-t1-door?
+vs.jit-wasm/w5-t1-over-j
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
@@ -28,5 +30,7 @@ vs.wasm.backend/d-rung-scan16
 vs.wasm.backend/d-rung-step
 vs.wasm.backend/d-rung-todbl
 vs.wasm.backend/d-rung-unchecked
+vs.wasm.backend/d-self-raw-call
 vs.wasm.backend/d-t1-door
+vs.wasm.backend/d-t1-over
 vs.wasm.backend/gap!

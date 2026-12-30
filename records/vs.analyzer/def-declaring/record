@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/def-declaring
+source src/vs/analyzer.vs
+span sha256:f9408b673d55b98e4707eca770bcd8e89b82ed0a8b24105675648e78544dddad 28
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+leaf value 0 "atom"
+type 1 [:atom :long]
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

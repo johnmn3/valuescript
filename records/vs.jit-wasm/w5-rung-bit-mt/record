@@ -1,25 +1,29 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-bit-mt
 source src/vs/jit_wasm.vs
-span sha256:880b3cda91d45acb07d5623fbf5d813ddfbaa82de48c9ad3dd180c3d96acfcec 172
-module fn fn.wasm sha256:d6984cfc2eccea954ea4a6533f5e91e7bd0195f06ef8f6d6ffcdfc373a22da32 6844 kind=1
+span sha256:288fc8e400922d1302b3a07f7166b893623ab4c03842b19905a3f3bdc72486e9 180
+module fn fn.wasm sha256:b73862dc33dd7d784439b32bd6c03a9f2bdb12351a653c7875683ee3e7fa09e1 5413 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "vs.jit-wasm/w5-env-get"
-leaf fn 6 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 11 "reset!"
-leaf fn 12 "vs.core/num-bnot"
+leaf fn 4 "vs.analyzer/ty-long?"
+leaf fn 5 "vs.analyzer/ty-long-id"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.jit-wasm/w5-env-get"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "vs.analyzer/ty-double?"
 inline vs.jit-wasm/w5-f3i?
 inline vs.jit-wasm/w5-rung-bit-door-ok-n
 inline vs.jit-wasm/w5-rung-long-n
 inline vs.jit-wasm/w5-static?
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :long]]]
 typed 0 any,any,any>long fn$t0
 caps wasi:cli/environment

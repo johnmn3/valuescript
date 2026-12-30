@@ -8,10 +8,12 @@ nil?
 not
 reader-symbol-name
 reader-symbol?
+vs.analyzer/caps-core-head?
 vs.analyzer/caps-in?
 vs.analyzer/caps-quoted?
 vs.analyzer/caps-rebuild
 vs.analyzer/caps-store-call
+vs.analyzer/caps-store-done?
 vs.analyzer/form-set?
 vs.core/num-add
 vs.core/num-gt

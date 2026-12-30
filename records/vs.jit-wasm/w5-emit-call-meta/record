@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-meta
 source src/vs/jit_wasm.vs
 span sha256:ab9b473abc81a9bea7083152c3d27b9f741058e75c6cab8f0a135e28961e0a46 14008
-module fn fn.wasm sha256:d98607f3910cee0a7c41f8ca1e715a3e4abf29ff737f94ab0f71761e5b98fd32 21287 kind=1
+module fn fn.wasm sha256:ad4f09767441941d9d22dcc902c097486f8e9378548d8b46398476ae6ba4c9ff 26771 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -26,17 +26,22 @@ leaf fn 19 "source-map-generated-column"
 leaf fn 20 "source-map-source-line"
 leaf fn 21 "source-map-source-column"
 leaf fn 22 "vs.jit.wasm-builder/i32-add"
-leaf fn 23 "vs.jit-wasm/w5-emit-idx"
-leaf fn 24 "source-map-source-file"
-leaf fn 25 "vs.jit-wasm/w6-mt-host"
-leaf fn 26 "deftype-registry-lookup"
-leaf fn 27 "deftype-type-id"
-leaf fn 28 "deftype-field-count"
-leaf fn 29 "deftype-name"
-leaf fn 30 "deftype-field-name"
-leaf fn 31 "vs.jit-wasm/w5-emit-call-w6k"
+leaf fn 23 "vs.jit-wasm/w5-value-mt"
+leaf fn 24 "vs.analyzer/ty-scalar?"
+leaf fn 25 "vs.jit-wasm/w5-emit-rung"
+leaf fn 26 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 28 "source-map-source-file"
+leaf fn 29 "vs.jit-wasm/w6-mt-host"
+leaf fn 30 "deftype-registry-lookup"
+leaf fn 31 "deftype-type-id"
+leaf fn 32 "deftype-field-count"
+leaf fn 33 "deftype-name"
+leaf fn 34 "deftype-field-name"
+leaf fn 35 "vs.jit-wasm/w5-emit-call-w6k"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-emit-idx
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any :ambiguous] [:any [:no-summary "vs.core/byte-subs"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value

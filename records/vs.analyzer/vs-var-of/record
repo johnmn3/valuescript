@@ -1,29 +1,34 @@
 vs-record 1
 name vs.analyzer/vs-var-of
 source src/vs/analyzer.vs
-span sha256:6d77b0cac9f702c223f13cde5627d2c52c4b8bd8b1fb7bdea70dc3cda1a0fcf9 1561
-module fn fn.wasm sha256:6664a079898fc7e2f00723eb989675762c66f87af8fa4df3848ba038bbafae5c 2496 kind=1
+span sha256:e92638c8f9945a5596eeca576e358c09b474164b367a4862290d07b11f14322e 1589
+module fn fn.wasm sha256:ab2890af2125c8ec1f188fde9891239f86ac1c7abaca1adc0925e650daab99f7 2988 kind=1
 leaf fn 0 "js-nth"
-leaf fn 1 "--vs-declared/"
-leaf fn 2 "vs.analyzer/cljs-spelled"
-leaf fn 3 "str"
-leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 5 "--vs-varref/"
-leaf fn 6 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 7 "vs.analyzer/core-var?"
-leaf fn 8 "--vs-value/"
-leaf fn 9 "vs.analyzer/var-routed-name"
-leaf fn 10 "rt-var-of-as"
-leaf fn 11 "vs.core"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs.analyzer/var-read-name"
-leaf fn 14 "vs.analyzer/accumulator-3"
-leaf fn 15 "vs.analyzer/make-list"
-leaf fn 16 "rt-var-of-fn"
-leaf fn 17 "rt-var-of"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/vs-analyze"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+leaf fn 1 "vs.analyzer/def-declaring"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "--vs-declared/"
+leaf fn 7 "vs.analyzer/cljs-spelled"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 10 "--vs-varref/"
+leaf fn 11 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 12 "vs.analyzer/core-var?"
+leaf fn 13 "--vs-value/"
+leaf fn 14 "vs.analyzer/var-routed-name"
+leaf fn 15 "rt-var-of-as"
+leaf fn 16 "vs.core"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "vs.analyzer/var-read-name"
+leaf fn 19 "vs.analyzer/accumulator-3"
+leaf fn 20 "vs.analyzer/make-list"
+leaf fn 21 "rt-var-of-fn"
+leaf fn 22 "rt-var-of"
+leaf fn 23 "vs.analyzer/accumulator-2"
+leaf fn 24 "vs.analyzer/vs-analyze"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 caps
 cons alloc
 layout value

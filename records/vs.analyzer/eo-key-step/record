@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-key-step
 source src/vs/analyzer.vs
 span sha256:c7fab9a6b5c58f34d1f80a29c36fbe052334f98ba68cf74c0aeb179cdee91770 353
-module fn fn.wasm sha256:088b645b9282530cf8ba1bf16e2ca3661d70e118385f3b2caf82a09bfd309e43 3928 kind=1
+module fn fn.wasm sha256:1a92501d4116aef2d76483b878c9f9c0d0595a32f2618380a2dc6e3e45b4d4eb 3924 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "name"
 leaf fn 2 ""
@@ -11,7 +11,7 @@ leaf fn 4 "@"
 leaf fn 5 "*"
 leaf fn 6 "?"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/rt-text-subs3"
+leaf fn 8 "vs.core/byte-subs"
 leaf fn 9 "conj"
 leaf fn 10 "."
 leaf fn 11 "vs.core/rt-count-raw"

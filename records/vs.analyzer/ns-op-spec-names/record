@@ -12,7 +12,7 @@ leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "."
 leaf fn 7 "str"
 leaf fn 8 "conj"
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer-scope/ns-qual-name"]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "reader-symbol-name"]]]]]]
 caps
 cons alloc
 layout value

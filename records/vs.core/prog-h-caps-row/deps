@@ -2,6 +2,7 @@ vs.core/prog--get--2
 vs.core/prog-h-caps-names
 vs.core/prog-h-has-root?
 vs.core/prog-h-var-meta
+vs.core/rt-kw?
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.macros/defn-core

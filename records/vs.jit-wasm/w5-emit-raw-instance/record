@@ -1,33 +1,45 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-raw-instance
 source src/vs/jit_wasm.vs
-span sha256:b666d78c24344e4c39a3ef46015769b5fd45b724466cddbd9ba170637e417d6b 537
-module fn fn.wasm sha256:97ae514f5d399f2604babf80c77eed7b120208a4f44a6c2b64f093b6e3f2e7ae 3660 kind=1
+span sha256:881ec404d4870dd7c51ebb6eed610aebe01fea3322e5f1be233a3d57d27d47fa 1059
+module fn fn.wasm sha256:0bd59278565fbcea252d901b97783dc8aae8da0dd0d82bb8756d3a9bf25a83e2 8464 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.jit-wasm/w5-typed-raw-slots"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/w5-emit-typed-instance"
-leaf fn 4 "long"
-leaf fn 5 "body"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "vs.jit-wasm/w5-env-put"
-leaf fn 8 "vs.jit-wasm/w5-rung-mt"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.jit-wasm/w5-env-get"
-leaf fn 11 "vs.core/num-le"
-leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "vs.jit-wasm/numbox-scratch"
-leaf fn 15 "vs.core/num-lt"
-leaf fn 16 "vs.core/num-add"
-leaf fn 17 "vs.jit-wasm/w5-emit-raw-body"
-leaf fn 18 "vs.jit-wasm/w6-mt-host"
-leaf fn 19 "\x02:ok"
+leaf fn 4 "vs.jit-wasm/w5-env-put"
+leaf fn 5 "vs.jit-wasm/w5-typed-self"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "some?"
+leaf fn 9 "identical?"
+leaf fn 10 "vs.jit-wasm/multi-maxarity"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "vs.jit-wasm/w5-self-raw-env-for"
+leaf fn 13 "long"
+leaf fn 14 "body"
+leaf fn 15 "vs.jit-wasm/ir-get"
+leaf fn 16 "vs.jit-wasm/w5-rung-mt"
+leaf fn 17 "vs.analyzer/ty-long?"
+leaf fn 18 "vs.analyzer/ty-long-id"
+leaf fn 19 "vs.jit-wasm/w5-env-get"
+leaf fn 20 "vs.core/num-le"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "vs.jit-wasm/numbox-scratch"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "vs.core/num-add"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "vs.jit-wasm/w5-emit-raw-body"
+leaf fn 27 "vs.jit-wasm/w6-mt-host"
+leaf fn 28 "\x02:ok"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-fr-at
 inline vs.jit-wasm/w5-guard-on
 inline vs.jit-wasm/w5-sc-raw-park
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40] [[:Conj [:or :nil t10] :long t11] [:Conj [:or :nil t6] :long t7] [:Conj [:or :nil t8] :long t9] [:Counted [:or :nil t10]] [:Counted [:or :nil t13]] [:Counted [:or :nil t14]] [:Counted [:or :nil t15]] [:Counted [:or :nil t16]] [:Counted [:or :nil t17]] [:Counted [:or :nil t6]] [:Counted [:or :nil t8]] [:Counted t12] [:Join :nil [:tuple t18 :boolean] :nil] [:Join t19 t20 t21] [:Join t19 t21 t22] [:Join t2 :nil [:or :nil t18]] [:Join t20 t22 t23] [:Join t20 t23 [:or :nil t10]] [:Join t20 t23 [:or :nil t13]] [:Join t20 t23 [:or :nil t14]] [:Join t20 t23 [:or :nil t15]] [:Join t20 t23 [:or :nil t16]] [:Join t20 t23 [:or :nil t17]] [:Join t20 t23 [:or :nil t24]] [:Join t20 t23 [:or :nil t25]] [:Join t20 t23 [:or :nil t26]] [:Join t20 t23 [:or :nil t27]] [:Join t20 t23 [:or :nil t28]] [:Join t20 t23 [:or :nil t29]] [:Join t20 t23 [:or :nil t6]] [:Join t20 t23 [:or :nil t8]] [:Join t3 :boolean t30] [:Seqable [:or :nil t10] t38] [:Seqable [:or :nil t13] t33] [:Seqable [:or :nil t14] t36] [:Seqable [:or :nil t15] t37] [:Seqable [:or :nil t16] t39] [:Seqable [:or :nil t17] t40] [:Seqable [:or :nil t6] t34] [:Seqable [:or :nil t8] t35] [:Seqable t1 t31] [:Seqable t12 t32] [:Seqable t20 t19] [:Seqable t31 t20] [:Seqable t4 t12]] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3] t4 t5] :keyword]]]
+inline vs.jit-wasm/w5-typed-self-of
+inline vs.jit-wasm/w6-mt-long
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Conj [:or :nil t5] :long t6] [:Counted [:or :nil t10]] [:Counted [:or :nil t11]] [:Counted [:or :nil t12]] [:Counted [:or :nil t13]] [:Counted [:or :nil t14]] [:Counted [:or :nil t5]] [:Counted [:or :nil t8]] [:Counted [:or :nil t9]] [:Counted t7] [:Join :nil [:tuple t15 :boolean] :nil] [:Join t16 t17 t18] [:Join t16 t18 t19] [:Join t17 t19 t20] [:Join t17 t20 [:or :nil t10]] [:Join t17 t20 [:or :nil t11]] [:Join t17 t20 [:or :nil t12]] [:Join t17 t20 [:or :nil t13]] [:Join t17 t20 [:or :nil t14]] [:Join t17 t20 [:or :nil t21]] [:Join t17 t20 [:or :nil t22]] [:Join t17 t20 [:or :nil t23]] [:Join t17 t20 [:or :nil t24]] [:Join t17 t20 [:or :nil t25]] [:Join t17 t20 [:or :nil t26]] [:Join t17 t20 [:or :nil t27]] [:Join t17 t20 [:or :nil t5]] [:Join t17 t20 [:or :nil t8]] [:Join t17 t20 [:or :nil t9]] [:Join t2 :nil [:or :nil t15]] [:Join t3 :boolean t28] [:Seqable [:or :nil t10] t34] [:Seqable [:or :nil t11] t35] [:Seqable [:or :nil t12] t36] [:Seqable [:or :nil t13] t37] [:Seqable [:or :nil t14] t38] [:Seqable [:or :nil t5] t32] [:Seqable [:or :nil t8] t31] [:Seqable [:or :nil t9] t33] [:Seqable t1 t29] [:Seqable t17 t16] [:Seqable t29 t17] [:Seqable t4 t7] [:Seqable t7 t30]] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3] t4 :long] :keyword]]]
+typed 0 any,any,any,any,any,long>any fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-raw-instance vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

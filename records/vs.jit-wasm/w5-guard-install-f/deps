@@ -1,0 +1,16 @@
+nil?
+vs.core/num-band
+vs.core/num-bor
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-sub
+vs.jit-wasm/ir-body
+vs.jit-wasm/w5-dbl-lit-scan
+vs.jit-wasm/w5-env-put
+vs.jit-wasm/w5-guard-aparams
+vs.jit-wasm/w5-guard-fmask-key
+vs.jit-wasm/w5-guard-install
+vs.jit-wasm/w5-guard-params
+vs.jit-wasm/w5-guard-sparams
+vs.jit-wasm/w5-guard-try
+vs.macros/defn-core

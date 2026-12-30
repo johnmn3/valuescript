@@ -1,0 +1,13 @@
+deref
+nil?
+nth
+vs.analyzer/ty-bar
+vs.analyzer/ty-bar-into
+vs.analyzer/ty-exact?
+vs.analyzer/ty-sub
+vs.analyzer/ty-zonk-in
+vs.core/char-count
+vs.core/num-add
+vs.core/num-lt
+vs.core/rt-kvmap-own
+vs.macros/defn-core

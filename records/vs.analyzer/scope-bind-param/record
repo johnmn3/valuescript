@@ -5,7 +5,7 @@ span sha256:ef11887a753ef4e9c0a51eaf40e15ef822b472d8f4c0f64eceeda29175417ae6 92
 module fn fn.wasm sha256:bee46febb114d1b3bf0c13ae8399cb9feca673c3201b29c63d923567e37e30bf 390 kind=1
 leaf fn 0 "param"
 leaf fn 1 "vs.analyzer-scope/sc-bind!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/sc-bind!"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
 caps
 layout none
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

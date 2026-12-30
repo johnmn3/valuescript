@@ -26,7 +26,7 @@ leaf fn 19 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/sq-core?
 inline vs.analyzer/sq-split-qualified
-type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/sym"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil :string] t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
 caps
 cons alloc
 layout value collection

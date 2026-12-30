@@ -9,7 +9,7 @@ leaf fn 2 "vs.analyzer/cljs-lowering?"
 leaf fn 3 "vs.analyzer-scope/nsc-resolve"
 leaf fn 4 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/class-name-for"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

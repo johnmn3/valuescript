@@ -1,10 +1,12 @@
 vs-record 1
 name vs.jit-wasm/w6-valtype
 source src/vs/jit_wasm.vs
-span sha256:404235c2dcd4449557cda02330f6521595a68a248ae2a93bb7e31f498385f8bc 226
-module fn fn.wasm sha256:e7600f7632076cd7b5c5e4cc5487ae02729cd65e1ccfbfdb9c741ee04df72238 1985 kind=1
+span sha256:2c2cf7ff9672e91bbc49e5f46c05ff5f28e664f97e939540cd412d9ba381eda8 378
+module fn fn.wasm sha256:f6107270ac0a408b329fd41d1d575160e05c661b9546fb3232b16838edf8c3e4 1363 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.analyzer/ty-long?"
+leaf fn 3 "vs.analyzer/ty-double?"
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/w6-mt-host-f64
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t0 t2] [:Join :long t2 t3] [:Join :long t3 t1]] [:fn [[t0] t1]]]

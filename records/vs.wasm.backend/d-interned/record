@@ -22,8 +22,9 @@ leaf fn 15 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 16 "true?"
 leaf fn 17 "vs.wasm.backend/__vs-lit-intern"
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-interned vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

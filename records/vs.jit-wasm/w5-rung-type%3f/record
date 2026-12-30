@@ -1,11 +1,10 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-type?
 source src/vs/jit_wasm.vs
-span sha256:253006f2a57e599c1f3191e5919f1a27397e7bba847f0fd808bda3eda4d3f0e0 51
-module fn fn.wasm sha256:1d69634155fd5fe74e2e4fe165205e036fc26949cf67c71b1f61c1ec1049868e 1110 kind=1
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-equals"
+span sha256:9d3ada41df99f46b6bfc9013b2fa812b11305df347f3a1ae521137fbebb9b45b 51
+module fn fn.wasm sha256:80098efa4baa2c4e0016642065ddc5289ac9efd1848806d7442d2dd96394491e 353 kind=1
+leaf fn 0 "vs.analyzer/ty-scalar?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
-layout value
+layout none
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

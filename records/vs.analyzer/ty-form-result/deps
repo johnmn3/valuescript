@@ -1,0 +1,8 @@
+nil?
+nth
+vector?
+vs.analyzer/ty-read
+vs.analyzer/ty-text
+vs.core/char-count
+vs.core/num-equals
+vs.macros/defn-core

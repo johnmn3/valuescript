@@ -9,7 +9,7 @@ leaf fn 2 "unknown"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.analyzer/f1-core-extra-pure?"
 leaf fn 5 "pure"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.macros/purity-sym"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "get"]]]]]
 caps
 cons alloc
 layout value

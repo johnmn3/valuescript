@@ -1,3 +1,4 @@
+vs.analyzer/ty-long?
 vs.core/num-equals
 vs.jit-wasm/ir-if-else
 vs.jit-wasm/ir-if-then

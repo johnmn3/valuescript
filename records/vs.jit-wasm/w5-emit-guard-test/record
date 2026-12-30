@@ -1,25 +1,12 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-guard-test
 source src/vs/jit_wasm.vs
-span sha256:206004b6b01e3a2401978ff1a10d63954ae15e7ff861245ffb2031d640607e35 615
-module fn fn.wasm sha256:f64f59e78aaa37866c4e6b5ddf06fe92058600e397db5905742ada974765a94f 6433 kind=1
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.jit-wasm/w5-emit-guard-test-one"
-leaf fn 2 "vs.jit-wasm/w5-emit-guard-test-str"
-leaf fn 3 "vs.jit-wasm/w5-emit-acc-test"
-leaf fn 4 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 5 "vs.jit.wasm-builder/local-get"
-leaf fn 6 "vs.jit.wasm-builder/i32-load"
-leaf fn 7 "vs.jit.wasm-builder/i32-const"
-leaf fn 8 "vs.jit.wasm-builder/i32-eq"
-leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 11 "vs.jit.wasm-builder/i32-and"
-leaf fn 12 "vs.core/num-bnot"
-inline vs.jit-wasm/w5-emit-guard-test-arr
-inline vs.jit-wasm/w5-guard-has?
+span sha256:4bb10d7cf3c0c80a46bdd5bd78e8d21845e6b59c4669e0f0077aa50c933f33f7 104
+module fn fn.wasm sha256:6a8b4bc82d9977ea2091d384dcedfe2f19f89e740a5933a54f820270abe665f8 589 kind=1
+leaf fn 0 "vs.jit-wasm/w5-emit-guard-test-f"
+leaf fn 1 "vs.core/rt-lng-bits"
 type 1 [:all [t0] [] [:fn [[t0 :long :long :long :long] :nil]]]
 typed 0 any,long,long,long,long>any fn$t0
 caps
-layout value
+layout none
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

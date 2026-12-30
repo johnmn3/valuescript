@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-arr-read-mt
 source src/vs/jit_wasm.vs
-span sha256:8f187d90e405d50cb4ca35072947d23b75a57910a384908e0851f647605bb28e 307
-module fn fn.wasm sha256:8004439bf83e43c9d43cb969835d457dd1e48d1145dcb5d4b58c3216cc59369a 3156 kind=1
+span sha256:bbc45048e571c3f9d25daa415a14adca3bbe4c721ce198b1228db4dc2948f9b5 321
+module fn fn.wasm sha256:e085878b7377607770930f1527847676583037677b3b1371585a091a73b2dc6c 2902 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
@@ -17,9 +17,12 @@ leaf fn 10 "vs.jit-wasm/w5-aget-name?"
 leaf fn 11 "vs.jit-wasm/-wcoff"
 leaf fn 12 "vs.core/num-ge"
 leaf fn 13 "vs.jit-wasm/w5-rung-mt"
-leaf fn 14 "slot"
-leaf fn 15 "vs.jit-wasm/w5-guard-arr-param?"
-leaf fn 16 "vs.jit-wasm/w5-guard-darr-param?"
+leaf fn 14 "vs.analyzer/ty-long?"
+leaf fn 15 "slot"
+leaf fn 16 "vs.jit-wasm/w5-guard-arr-param?"
+leaf fn 17 "vs.analyzer/ty-long-id"
+leaf fn 18 "vs.jit-wasm/w5-guard-darr-param?"
+leaf fn 19 "vs.analyzer/ty-double-id"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-arr-param-mt

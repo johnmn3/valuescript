@@ -1,19 +1,24 @@
 vs-record 1
 name vs.wasm.backend/d-rung-exact
 source src/vs/wasm/backend.vs
-span sha256:5f0d0fea679b8422163800b0a636dbda01133b45861a5ab84dc99f844f04a49f 571
-module fn fn.wasm sha256:1db417670a1fe6a05222b625201dbbcaa85ad3d415b7db1827bd7abc320ee13d 2428 kind=1
-leaf fn 0 "vs.wasm.backend/d-emit-rung"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.wasm.backend/d-long-checked"
-leaf fn 3 "vs.core/num-le"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "vs.core/num-double"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
+span sha256:bff1f4264375ceffce9cb4c995c333d70ed773b06f24b4d6ab0f0318c9be436e 593
+module fn fn.wasm sha256:2c3f3e911080ab0d9622201436baeaf72e44bed16b6f5ee8e800901a793ccfe8 2538 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w6-mt-long"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.wasm.backend/d-long-checked"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-double"
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist4"]]]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1
-caps
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-rung-exact vs.wasm.backend/d-long-checked vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

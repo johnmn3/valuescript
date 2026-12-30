@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-t1-door-j
 source src/vs/jit_wasm.vs
 span sha256:7ca106f45c27ee9c166a88d8ee126969ac16bcd5bd15d2b0cdae721919213336 370
-module fn fn.wasm sha256:5dc890298621955567dc43e07f3157198a504ff6be720bd79f9b1f6552b89182 3492 kind=1
+module fn fn.wasm sha256:46ce51ce8caeaa87a1a7602c404837ea6b671e46b3ff51195b9abb25eb818262 3290 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-sub"
@@ -14,6 +14,8 @@ leaf fn 7 "vs.jit-wasm/ir-get"
 leaf fn 8 "vs.jit-wasm/w5-rung-mt"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.analyzer/ty-double-id"
+leaf fn 12 "vs.analyzer/ty-long-id"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-t1-carry-mt-j
 inline vs.jit-wasm/w5-t1-k

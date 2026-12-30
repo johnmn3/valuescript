@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/caps-wrap-defn
 source src/vs/analyzer.vs
 span sha256:8a16cb3cea52b609efc39e2db4d359b15bca6d1b0b37e03b372bfb94a3e73174 357
-module fn fn.wasm sha256:9dc08c1c9fd82e5f716b9ae456b33e0d7a4651387a60e9b431e287aa4b15f06f 2135 kind=1
+module fn fn.wasm sha256:87c27be1c069badee288032cd92f3237a515133d389f346a8a2808dbc63433fd 2478 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-lt"
@@ -16,7 +16,10 @@ leaf fn 9 "vs.analyzer/caps-wrap-arities"
 leaf fn 10 "vs.analyzer/reader-accum-new"
 leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "vs.analyzer/make-list"
+leaf fn 13 "vs.analyzer/reader-map"
+leaf fn 14 "vs.analyzer/form-set?"
+leaf fn 15 "vs.reader-host/makeSet"
+leaf fn 16 "vs.analyzer/make-list"
 inline vs.analyzer/caps-form-items
 inline vs.analyzer/caps-rebuild
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]

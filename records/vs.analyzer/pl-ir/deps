@@ -18,6 +18,8 @@ vs.analyzer/pl-k
 vs.analyzer/pl-kv?
 vs.analyzer/pl-laws
 vs.analyzer/pl-legal
+vs.analyzer/pl-local-head
+vs.analyzer/pl-map-head?
 vs.analyzer/pl-nored?
 vs.analyzer/pl-range-parts
 vs.analyzer/pl-sink-kind

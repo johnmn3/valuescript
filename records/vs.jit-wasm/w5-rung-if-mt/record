@@ -1,21 +1,23 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-if-mt
 source src/vs/jit_wasm.vs
-span sha256:7917f2d5ff7b0efaad1b81c9223fc7d9a3a6ad0f7a80d08705bbf8c6a328572b 589
-module fn fn.wasm sha256:0539e5914cf1a51254c28e8cee4a59db30294ef3a22fb2fbe4fb6e7f30a62e83 3815 kind=1
+span sha256:6b6660f9c2f553b3084bcbe3398a77cc569f6ef23eeba7e018e45b6e5758dd9c 597
+module fn fn.wasm sha256:652d824294d9fa6ca3fd4ab0bf1d09ff09fd381f04f1758035ec5d09d38284af 2607 kind=1
 leaf fn 0 "else"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "then"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.jit-wasm/w5-ah-noreturn-callee?"
 leaf fn 5 "vs.jit-wasm/w5-rung-mt"
-leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.analyzer/ty-scalar?"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.jit-wasm/w5-served-long-if?"
+leaf fn 9 "vs.analyzer/ty-long-id"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-rung-noret?
 inline vs.jit-wasm/w5-rung-type?
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value

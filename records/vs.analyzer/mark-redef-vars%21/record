@@ -28,7 +28,7 @@ leaf fn 21 "vs.analyzer/reader-accum-push"
 leaf fn 22 "vs.analyzer-scope/nsc-add-def!"
 leaf fn 23 "vs.analyzer/mark-redef-vars!"
 inline vs.analyzer/agg-vec-append
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer-scope/nsc-add-def!"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] :nil]]]
 caps
 cons alloc
 layout value

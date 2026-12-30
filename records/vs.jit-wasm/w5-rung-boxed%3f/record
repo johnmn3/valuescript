@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-boxed?
 source src/vs/jit_wasm.vs
 span sha256:1cd6c9ce248f3fba260a8c1374ef155e6821d21b4d86dfb94659a5335491e766 445
-module fn fn.wasm sha256:5b9b69e76efdea2b8a5c8f1efa024203df5df4a229c7755fbdb6468614d7f314 3052 kind=1
+module fn fn.wasm sha256:a7c3209f0b2e7ada8f03a235ba92cdf0b47ed8508277dd7778650fd5f70a10c8 1758 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -10,8 +10,9 @@ leaf fn 3 "vs.jit-wasm/uni-callee-name"
 leaf fn 4 "vs.jit-wasm/w5-rung-opname"
 leaf fn 5 "vs.jit-wasm/w5-rung-boxed-op?"
 leaf fn 6 "vs.jit-wasm/w5-rung-mt"
-leaf fn 7 "args"
-leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 7 "vs.analyzer/ty-scalar?"
+leaf fn 8 "args"
+leaf fn 9 "vs.jit-wasm/ir-get"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-op

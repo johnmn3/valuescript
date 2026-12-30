@@ -7,7 +7,7 @@ leaf fn 0 "clojure.string/"
 leaf fn 1 "vs.core/"
 leaf fn 2 "vs.analyzer/f1-qverdict"
 leaf fn 3 "unknown"
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.macros/purity-sym"]]]]
+type 1 [:fn [[[:or :nil :string]] [:any [:interop "get"]]]]
 caps
 cons alloc
 layout value

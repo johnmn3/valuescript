@@ -1,14 +1,18 @@
 vs-record 1
 name vs.jit-wasm/w5-arr-param-mt
 source src/vs/jit_wasm.vs
-span sha256:3ccd0760ef18b539f1a389b726840167a8e52e7da908c37582a0f06e4d31dbaa 205
-module fn fn.wasm sha256:b752eb743a8736d212c2569b81127c491e751696b036e5766c1eb297852b928c 866 kind=1
+span sha256:c38d7e2cfe1aeea5f45c7ecd3cdd0e8852952d8b00484b65e4931c353d21b121 220
+module fn fn.wasm sha256:59adda5d8e743517f5d7e9ed7f91732fa905de3388bccaa7d13a3678b1bc384c 928 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w5-guard-arr-param?"
-leaf fn 4 "vs.jit-wasm/w5-guard-darr-param?"
+leaf fn 4 "vs.analyzer/ty-long-id"
+leaf fn 5 "vs.jit-wasm/w5-guard-darr-param?"
+leaf fn 6 "vs.analyzer/ty-double-id"
 inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
 typed 0 any,any>long fn$t0
 caps

@@ -1,0 +1,12 @@
+conj
+form-count
+form-map?
+form-nth
+reader-keyword?
+vs.analyzer/eo-oc-cand?
+vs.analyzer/form-set?
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.macros/defn-core
+vs.macros/or-core

@@ -9,7 +9,7 @@ leaf fn 2 "form-count"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/f6-direct-seqpos?"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]]
 caps
 cons alloc
 layout value

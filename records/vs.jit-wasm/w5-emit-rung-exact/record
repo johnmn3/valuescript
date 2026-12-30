@@ -1,21 +1,23 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-exact
 source src/vs/jit_wasm.vs
-span sha256:8cd992bd3b4112bf1c7ca36f380f45b1a9992d806e1651da69a98e07cf210b99 579
-module fn fn.wasm sha256:39c1e22862ff7d90be8fa3c52e1a8350e5dcdce008cccbcc8e6bf2da7b146453 3032 kind=1
+span sha256:ca029c0b651689624ae73613ebdda9189b9a089f042a0ee9a670de613e97f4cf 619
+module fn fn.wasm sha256:b80e4409043d31049714b677820d9a8031fe12d03d66dc19ac512692f6876f5b 3045 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w5-emit-rung"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.jit-wasm/w5-emit-long-checked"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 7 "vs.core/num-le"
-leaf fn 8 "vs.core/num-sub"
-leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "vs.core/num-double"
+leaf fn 2 "vs.analyzer/ty-long-id"
+leaf fn 3 "vs.jit-wasm/w5-emit-rung"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit-wasm/w5-emit-long-checked"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-i64-const
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :long]]]
 typed 0 any,any,any,long>long fn$t0
 typed 1 any,any,any,double>long fn$t1

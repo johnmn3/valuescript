@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/pl-source-head
 source src/vs/analyzer.vs
-span sha256:266d88d0bceebffa78915fb0bb666a7ae818510724812e28cd0ab6ee93c37b26 121
-module fn fn.wasm sha256:e5793c7e3f5c8368e3f88d60d1ebdd8c55bf11163d8176be8d0cbf7471fc8c0b 2453 kind=1
+span sha256:1610c693c841b24cfe6d418c2f33682d862b7321fcdbf465fb06a49ac7dec84e 145
+module fn fn.wasm sha256:3d7fbfac19a7be39da5bb0898761c8a36916b663a97756956ecfd8cd82ea598b 2772 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -12,11 +12,14 @@ leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 6 "vs.analyzer-scope/nsc-name"
 leaf fn 7 "/"
 leaf fn 8 "str"
-leaf fn 9 "vs.analyzer/ty-summary"
-leaf fn 10 "vs.analyzer/ty-read"
-leaf fn 11 "vector?"
-leaf fn 12 "nth"
-leaf fn 13 ":all"
+leaf fn 9 "vs.analyzer/pl-let-rec"
+leaf fn 10 "vs.analyzer/pl-type-head"
+leaf fn 11 "vs.analyzer/ty-summary"
+leaf fn 12 "vs.analyzer/ty-read"
+leaf fn 13 "vector?"
+leaf fn 14 "nth"
+leaf fn 15 ":all"
+inline vs.analyzer/pl-local-head
 inline vs.analyzer/pl-type-head
 inline vs.analyzer/pl-var-name
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any :ambiguous]]]]

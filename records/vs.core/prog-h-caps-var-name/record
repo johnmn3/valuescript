@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog-h-caps-var-name
+source src/vs/core.vs
+span sha256:29a72e8cdf6ecb9ec2bfd301b4f8dc5ba76623db8254dc4538f79fceaf68fd74 79
+module fn fn.wasm sha256:331a049c4709ff37f3065f87ef888cdd9ab195d030debbba78ad6423ee7a553e 385 kind=1
+leaf fn 0 "vs.core/rt-var-text"
+leaf fn 1 "vs.core/rt-ssub-r"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub-r"]]]]]
+caps
+cons alloc
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

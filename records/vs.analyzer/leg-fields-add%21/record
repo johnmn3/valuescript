@@ -17,7 +17,7 @@ leaf fn 10 "vs.analyzer/accumulator-4"
 leaf fn 11 "vs.analyzer/make-list"
 leaf fn 12 "vs.analyzer/reader-accum-push"
 leaf fn 13 "reset!"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :nil]]]
+type 1 [:all [t0 t1 t2 t3] [[:Join t1 :string :string]] [:fn [[t0 t1 t2 t3] :nil]]]
 caps
 cons alloc
 layout value

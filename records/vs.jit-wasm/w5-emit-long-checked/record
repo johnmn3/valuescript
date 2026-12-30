@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-long-checked
 source src/vs/jit_wasm.vs
-span sha256:80ef9ff001087d873285a10a617fcc1315eb35cf3afa47ddcf66f45b12b360b2 1228
-module fn fn.wasm sha256:601b5b2bfa67fa0d8c16a02860127c0e1f6c6b0b46b9fdc609e7d6e2ed44b7e0 5109 kind=1
+span sha256:d1ee5e9ad1c28a0c0ff37cd71d3b2a75abad39f38e96c43cd5966a7f400da93c 1252
+module fn fn.wasm sha256:853d6d3ce289f3806e3475d265533cdf3c81505e6cba9fa668b28edc43e8527b 5671 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.jit-wasm/-wcoff"
@@ -14,32 +14,35 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 9 "vs.jit-wasm/w5-emit-ovf-flag"
 leaf fn 10 "vs.jit.wasm-builder/if-result"
-leaf fn 11 "w5-emit-box-local (double)"
-leaf fn 12 "w5-emit-box-local (long)"
-leaf fn 13 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "some?"
-leaf fn 17 "^:unboxed "
-leaf fn 18 ": a scalar is boxed at "
-leaf fn 19 "str"
-leaf fn 20 "\x02:def"
-leaf fn 21 "\x02:at"
-leaf fn 22 "vs.core/rt-kvmap-own"
-leaf fn 23 "ex-info"
-leaf fn 24 "throw-error"
-leaf fn 25 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 26 "vs.jit-wasm/wu-fi-d1"
-leaf fn 27 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 28 "vs.jit-wasm/wu-fi-d2"
-leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 31 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 32 "vs.core/num-equals"
-leaf fn 33 "vs.core/num-double"
+leaf fn 11 "vs.analyzer/ty-long-id"
+leaf fn 12 "vs.analyzer/ty-double-id"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "w5-emit-box-local (double)"
+leaf fn 15 "w5-emit-box-local (long)"
+leaf fn 16 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "some?"
+leaf fn 20 "^:unboxed "
+leaf fn 21 ": a scalar is boxed at "
+leaf fn 22 "str"
+leaf fn 23 "\x02:def"
+leaf fn 24 "\x02:at"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "ex-info"
+leaf fn 27 "throw-error"
+leaf fn 28 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 29 "vs.jit-wasm/wu-fi-d1"
+leaf fn 30 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 31 "vs.jit-wasm/wu-fi-d2"
+leaf fn 32 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 33 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 34 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 35 "vs.core/num-double"
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t5 t6] [:Join t6 t5 t7]] [:fn [[t0 [:or :nil t1] t2 t3 t4 t5] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 typed 0 any,any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,any,double>any fn$t1

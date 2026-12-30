@@ -16,7 +16,9 @@ leaf fn 9 "vs.jit.wasm-builder/meta-finish!"
 leaf fn 10 "\x02:ok"
 leaf fn 11 "identical?"
 leaf fn 12 "vs.jit-wasm/emit-gap"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps
+type 1 [:all [t0 t1] [[:Join [:tuple [:or :nil t0] :long [:vec [:any [:no-instance :Seqable "[:tuple]"]]] :nil] :nil :nil] [:Join [:tuple [:or :nil t0] [:any [:arity "vs.core/num-add" 3]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]] :nil] :nil :nil] [:Join [:tuple t0 [:any [:no-instance :Seqable "[:tuple]"]] :long] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit.runtime-abi/def-module-for vs.jit-wasm/w5-rung-why? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

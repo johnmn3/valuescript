@@ -11,7 +11,7 @@ leaf fn 4 "js-obj"
 leaf fn 5 "*command-line-args*"
 leaf fn 6 "vs.analyzer-scope/nsc-import-get"
 leaf fn 7 "vs.jit-wasm/w5-intrinsic-callee?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/w5-intrinsic-callee?"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

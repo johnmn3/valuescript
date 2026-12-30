@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-arr-dbl-pure?
 source src/vs/jit_wasm.vs
-span sha256:19f540ffafb9ef006f760161b6e498f887bcc7ee4dfa14b8aca1eebb161127d5 778
-module fn fn.wasm sha256:f6e1ca66b0e461adf00bdec8899cbcf8f09a214fcd8168a6ca6830c28fe156c0 6913 kind=1
+span sha256:a236939e3e9f60df2ee49b4dc9ef06942935b28c3d222af0c8b845a1416bb91f 852
+module fn fn.wasm sha256:e3bb6684d7117fc5110a393eda7ab11deb9f518896e9ab0f34690a651d4d8161 4599 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -13,8 +13,10 @@ leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.core/num-le"
 leaf fn 9 "vs.jit-wasm/w5-rung-mt"
-leaf fn 10 "vs.jit-wasm/w5-arr-dbl-pure?"
-leaf fn 11 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/ty-double?"
+leaf fn 11 "vs.analyzer/ty-long?"
+leaf fn 12 "vs.jit-wasm/w5-arr-dbl-pure?"
+leaf fn 13 "vs.core/num-lt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op

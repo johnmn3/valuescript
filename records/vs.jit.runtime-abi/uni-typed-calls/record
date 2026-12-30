@@ -12,7 +12,7 @@ leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
 inline vs.jit.runtime-abi/typed-call-fit
 inline vs.jit.runtime-abi/typed-ft-size
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t2] [:Counted t3] [:Seqable t2 t4] [:Seqable t4 t3]] [:fn [[t0 [:or :nil t1] t2] [:vec [:any [:no-summary "vs.jit-wasm/w5-typed-call-sigs"]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t2] [:Counted t3] [:Seqable t2 t4] [:Seqable t4 t3]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
 caps
 cons alloc
 layout value

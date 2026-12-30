@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-fn-cs-one
 source src/vs/analyzer.vs
-span sha256:1f3bbf4241e177745cea652e0cc7ffca2a414eaf0190e8f8c85c5537938e323a 1412
-module fn fn.wasm sha256:5b5a2fb6e8294fc6697fb539b973a535588758ad42ef247e167c38a54ade80e2 3752 kind=1
+span sha256:4d64ba6d54c640d06a5ccbcff8de1d6c6dccca20a5e69e1f293dc4e08fb4e052 1459
+module fn fn.wasm sha256:e8b76f91297cceecc8c38fbcf86141af2e1709ff16a02df72c2f38ab13330063 4843 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "params"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -41,26 +41,34 @@ leaf fn 34 "\x02:monos"
 leaf fn 35 "assoc"
 leaf fn 36 "\x02:doors"
 leaf fn 37 "\x02:self-ty"
-leaf fn 38 "vs.analyzer/ty-preds"
-leaf fn 39 "vs.analyzer/ty-ss"
-leaf fn 40 "vs.analyzer/ty-lo2"
-leaf fn 41 "vs.analyzer/ty-seen"
-leaf fn 42 "vs.analyzer/ty-quiet"
-leaf fn 43 "vs.analyzer/ty-settled"
-leaf fn 44 "vs.analyzer/ty-gz-pre"
-leaf fn 45 "vs.analyzer/ty-gen-arity-mono"
-leaf fn 46 "vs.analyzer/ty-solve-plain!"
-leaf fn 47 "vs.analyzer/ty-live"
-leaf fn 48 "\x02:lz"
-leaf fn 49 "vs.analyzer/ty-sub"
-leaf fn 50 "zipmap"
+leaf fn 38 "\x02:pf"
+leaf fn 39 "vs.analyzer/ty-exact-mode"
+leaf fn 40 "vs.core/num-equals"
+leaf fn 41 "VS_TYPES_EXACT"
+leaf fn 42 "System/getenv"
+leaf fn 43 "1"
+leaf fn 44 "vs.analyzer/ty-preds"
+leaf fn 45 "vs.analyzer/ty-ss"
+leaf fn 46 "vs.analyzer/ty-lo2"
+leaf fn 47 "vs.analyzer/ty-seen"
+leaf fn 48 "vs.analyzer/ty-quiet"
+leaf fn 49 "vs.analyzer/ty-settled"
+leaf fn 50 "vs.analyzer/ty-gz-pre"
+leaf fn 51 "vs.analyzer/ty-gen-arity-mono"
+leaf fn 52 "vs.analyzer/ty-pf-close!"
+leaf fn 53 "vs.analyzer/ty-solve-plain!"
+leaf fn 54 "vs.analyzer/ty-live"
+leaf fn 55 "\x02:lz"
+leaf fn 56 "vs.analyzer/ty-sub"
+leaf fn 57 "zipmap"
 inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-kids
+inline vs.analyzer/ty-pf-new
 inline vs.analyzer/ty-set-preds!
 inline vs.analyzer/ty-take
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t3 t4]] [:fn [[t0 t1 t2 t3] [:named {:lz [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] [:any :ambiguous] [:tuple :string [:tuple [:vec :string] [:or :nil :string] :string]]]}]]]]
 caps wasi:cli/environment
-caps-path wasi:cli/environment vs.analyzer/ty-fn-cs-one vs.analyzer/ty-solve-plain! vs.analyzer/ty-exact? System/getenv
+caps-path wasi:cli/environment vs.analyzer/ty-fn-cs-one vs.analyzer/ty-pf-new vs.analyzer/ty-exact? System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

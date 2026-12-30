@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/eo-ctor-plan
+source src/vs/analyzer.vs
+span sha256:646d2375fba32d5beed161ed67ab3feadede7366297838b7f7c5c59df8c15db3 1471
+module fn fn.wasm sha256:7f18158caf6ef1bc25d2f3870a4a4597067266ff3f0ceca1c6d04483c13f71b8 4759 kind=1
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 "name"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.analyzer/eo-ctor-key-at"
+leaf fn 11 "conj"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.analyzer/eo-ctor-inert?"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Counted t2] [:Seqable t1 [:any [:no-summary "form-nth"]]] [:Seqable t2 t3]] [:fn [[t0 t1 t2] [:or :nil [:vec :long]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

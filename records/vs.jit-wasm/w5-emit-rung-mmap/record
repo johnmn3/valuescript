@@ -1,41 +1,43 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-mmap
 source src/vs/jit_wasm.vs
-span sha256:fe103631ffb25869a619103b9b7766720af891b227f7da36097dbf841dc3b16d 1010
-module fn fn.wasm sha256:9837403ac4a2b4fef83ef000d8fd12027c50dbae79750b1ee627ba9c9da1a8e8 4489 kind=1
+span sha256:0c0d7b784a0b86e1392f7bdf2ea52c3f2b7b991566115c22435e5d0a4cc049af 1032
+module fn fn.wasm sha256:bb9f3d209ab5fecd8db9f18bd603492a680aa5fd9b3f25397b9cc066aa683c92 4278 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 3 "vs.analyzer/ty-long?"
+leaf fn 4 "vs.analyzer/ty-long-id"
 leaf fn 5 "vs.jit-wasm/w5-emit-rung"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 7 "vs.jit-wasm/ir-count"
-leaf fn 8 "vs.core/num-lt"
-leaf fn 9 "vs.core/rt-drop-own"
-leaf fn 10 "vs.jit-wasm/w5-emit-mmap-op"
-leaf fn 11 "vs.jit-wasm/numbox-scratch"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "vs.jit-wasm/-wcoff"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "vs.jit-wasm/w6-mt-host"
-leaf fn 16 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 17 "vs.jit.wasm-builder/local-set"
-leaf fn 18 "vs.jit-wasm/w5-emit-mmap-addr-test"
-leaf fn 19 "vs.jit.wasm-builder/if-result"
-leaf fn 20 "vs.jit.wasm-builder/local-get"
-leaf fn 21 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 22 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 23 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 25 "vs.jit.wasm-builder/i32-load"
-leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 27 "vs.jit-wasm/w5-emit-mmap-vals-boxed"
-leaf fn 28 "vs.jit-wasm/wu-fi-d1"
-leaf fn 29 "vs.jit-wasm/wu-fi-d2"
-leaf fn 30 "vs.jit-wasm/wu-fi-d3"
-leaf fn 31 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 32 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.jit-wasm/ir-count"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 11 "vs.jit-wasm/w5-emit-mmap-op"
+leaf fn 12 "vs.jit-wasm/numbox-scratch"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.jit-wasm/-wcoff"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "vs.jit-wasm/w6-mt-host"
+leaf fn 17 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 18 "vs.jit.wasm-builder/local-set"
+leaf fn 19 "vs.jit-wasm/w5-emit-mmap-addr-test"
+leaf fn 20 "vs.jit.wasm-builder/if-result"
+leaf fn 21 "vs.jit.wasm-builder/local-get"
+leaf fn 22 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 23 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 24 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 26 "vs.jit.wasm-builder/i32-load"
+leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 28 "vs.jit-wasm/w5-emit-mmap-vals-boxed"
+leaf fn 29 "vs.core/num-equals"
+leaf fn 30 "vs.jit-wasm/wu-fi-d1"
+leaf fn 31 "vs.jit-wasm/wu-fi-d2"
+leaf fn 32 "vs.jit-wasm/wu-fi-d3"
+leaf fn 33 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 34 "vs.jit-wasm/w5-emit-lng-of"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-emit-mmap-addr
@@ -43,7 +45,8 @@ inline vs.jit-wasm/w5-emit-mmap-vals-raw
 inline vs.jit-wasm/w5-mmap-dfi
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+inline vs.jit-wasm/w6-mt-long
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-rung-mmap vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

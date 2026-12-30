@@ -1,0 +1,63 @@
+vs-record 1
+name vs.wasm.backend/d-rung-divmod-ab
+source src/vs/wasm/backend.vs
+span sha256:0db1470cbd30cfe2333cc72eb9c8cb0f194e7a0da12f2291bfaa54435cbc563e 2304
+module fn fn.wasm sha256:13aaf2b3fd113a9b546b5dc1c4f5887f6490da02ff7f9d3e49787633f48cecad 5087 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "l"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.jit-wasm/-wcoff"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 14 "UNI-GAP"
+leaf fn 15 "w5-emit-rung-divmod: the callee leaf"
+leaf fn 16 "println"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "\x02:dsl-gap"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
+leaf fn 21 "\x01wasm\x00do"
+leaf fn 22 "\x01wasm\x00set-all!"
+leaf fn 23 "vs.compiler-utils/dsl-list2"
+leaf fn 24 "vs.compiler-utils/vec-form"
+leaf fn 25 "vs.compiler-utils/dsl-list4"
+leaf fn 26 "\x01wasm\x00if"
+leaf fn 27 "\x02:-"
+leaf fn 28 "\x02:i64"
+leaf fn 29 "\x01wasm\x00zero?"
+leaf fn 30 "\x01wasm\x00drop"
+leaf fn 31 "vs.jit-wasm/w6-mt-long"
+leaf fn 32 "vs.wasm.backend/d-box-local"
+leaf fn 33 "vs.jit-wasm/wu-fi-d2"
+leaf fn 34 "vs.compiler-utils/form-conj"
+leaf fn 35 "vs.wasm.backend/callee"
+leaf fn 36 "vs.compiler-utils/dsl-list*"
+leaf fn 37 "\x01wasm\x00unreachable"
+leaf fn 38 "vs.compiler-utils/dsl-list1"
+leaf fn 39 "vs.compiler-utils/dsl-list3"
+leaf fn 40 "\x01wasm\x00="
+leaf fn 41 "\x01wasm\x00-"
+leaf fn 42 "\x01wasm\x00div"
+leaf fn 43 "vs.compiler-utils/dsl-list6"
+leaf fn 44 "\x01wasm\x00rem"
+leaf fn 45 "\x01wasm\x00set!"
+leaf fn 46 "\x01wasm\x00bit-or"
+leaf fn 47 "\x01wasm\x00>"
+leaf fn 48 "\x01wasm\x00+"
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/gap!
+inline vs.wasm.backend/rung-s
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 [:or :nil t1] t2 t3 t4] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-rung-divmod-ab vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

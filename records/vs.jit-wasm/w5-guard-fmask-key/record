@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-fmask-key
+source src/vs/jit_wasm.vs
+span sha256:babcea6debfd22da5a570ae4dc58e088f7d4d1aa7a786ba15587c7c392d3ef22 34
+module fn fn.wasm sha256:61b28b79c2634064131f6941a9a5d307dd7099a173d763f662fb1dd834f8c70b 338 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

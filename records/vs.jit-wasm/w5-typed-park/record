@@ -1,20 +1,26 @@
 vs-record 1
 name vs.jit-wasm/w5-typed-park
 source src/vs/jit_wasm.vs
-span sha256:171391d8ec2b55062866d1f7a74f323622e6c7c814eb6b13a1cb590f487be786 137
-module fn fn.wasm sha256:b56582f91c34a2c68a5991c1807c90041c75ea65a599068e28f1cead0b9b87ee 1621 kind=1
+span sha256:e381c00565bc2b228cb0e365e9db531270a4235fb3420f2c50cef8121fa22005 152
+module fn fn.wasm sha256:391fe30982d00086636cbe476e89f201f38f2919f30c50c59cae9a11d4d6435b 2147 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "long"
 leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "double"
-leaf fn 4 "vs.jit-wasm/w5-env-get"
-leaf fn 5 "vs.core/num-le"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "vs.jit-wasm/numbox-scratch"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.core/num-add"
+leaf fn 3 "vs.analyzer/ty-long-id"
+leaf fn 4 "double"
+leaf fn 5 "vs.analyzer/ty-double-id"
+leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.jit-wasm/numbox-scratch"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.analyzer/ty-long?"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-sc-raw-park
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3] [:Seqable t2 t4]] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value

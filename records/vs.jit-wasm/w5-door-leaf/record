@@ -2,9 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-door-leaf
 source src/vs/jit_wasm.vs
 span sha256:d5f5c69c6d6cd4441babb1d6758024326845a62091c1c98fd3db1f8894119a45 460
-module fn fn.wasm sha256:a5c19b4d9ca6dd9e4093cfa6dbc9691202a9e206b013a090f1537558258ae799 4478 kind=1
+module fn fn.wasm sha256:de65ac5b2028a15c65876f015242bd06420fcc4a9796d1f4c98f95d3dc4058bb 3650 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.analyzer/ty-scalar?"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/local-fnidx"
 leaf fn 4 "vs.core/num-lt"
@@ -14,10 +14,12 @@ leaf fn 7 "vs.jit-wasm/w5-env-get"
 leaf fn 8 "vs.jit-wasm/w6-mt-host"
 leaf fn 9 "args"
 leaf fn 10 "vs.jit-wasm/ir-count"
-leaf fn 11 "vs.jit-wasm/uni-callee-name"
-leaf fn 12 "aget"
-leaf fn 13 "clojure.core/aget"
-leaf fn 14 "vs.core/aget"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.jit-wasm/uni-callee-name"
+leaf fn 13 "aget"
+leaf fn 14 "clojure.core/aget"
+leaf fn 15 "vs.core/aget"
+leaf fn 16 "vs.analyzer/ty-long?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-aget-name?

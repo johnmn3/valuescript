@@ -11,6 +11,7 @@ vs.analyzer/ty-arity-pick
 vs.analyzer/ty-ground-call!
 vs.analyzer/ty-ground?
 vs.analyzer/ty-inst
+vs.analyzer/ty-pf-feed!
 vs.core/char-count
 vs.core/num-lt
 vs.core/rt-drop-own

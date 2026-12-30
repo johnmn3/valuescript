@@ -24,7 +24,7 @@ leaf fn 17 "UNI-TRACE framed"
 leaf fn 18 "vs.wasm.encode/write-uni-module!"
 leaf fn 19 "UNI-TRACE encoded"
 inline vs.jit.runtime-abi/uni-frame-bytes?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2] [[:Join :long t1 t2] [:Join [:tuple [:or :nil t0] [:any [:arity "vs.core/num-add" 3]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]] :nil] :nil :nil] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any :ambiguous]] :nil :nil] [:Join [:tuple t0 [:any [:no-instance :Seqable "[:tuple]"]] :long] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit.runtime-abi/wuni-module-for vs.jit.runtime-abi/uni-frame-bytes? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
 cons alloc

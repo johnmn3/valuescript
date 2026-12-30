@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/caps-redef-pairs
+source src/vs/analyzer.vs
+span sha256:c489283c33b3981db1199186612f7d4d2b82305b931aeaba4823c7c465fb5663 538
+module fn fn.wasm sha256:e1b19a0ea6a401f6c910a8ed5259114f88dff7fb3378bdfd1d8265089416626f 2392 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "var"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.core/rt-vec-lit"
+inline vs.analyzer/caps-var-form
+inline vs.analyzer/caps-var-form?
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:or [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:tuple [:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]]]]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -20,7 +20,7 @@ leaf fn 13 "cljs.core"
 leaf fn 14 "cohost.core"
 inline vs.analyzer/f1-core-ns?
 inline vs.analyzer/rd-def-head?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] :boolean]]]
 caps
 cons alloc
 layout value

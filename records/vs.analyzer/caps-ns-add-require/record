@@ -1,39 +1,41 @@
 vs-record 1
 name vs.analyzer/caps-ns-add-require
 source src/vs/analyzer.vs
-span sha256:e7f9fc852b6def5c133952494ca5f3d61386d5bc3f40fae96e105b8fad7f953e 947
-module fn fn.wasm sha256:c25394a36b3fbfd7df1294ef0573bdc0b7ee3ee20c3091e529b2e0f7d0b944e0 3233 kind=1
-module clo-bd695538eab94ade clo-bd695538eab94ade.wasm sha256:5711267e9ce72219e8e364fc208e71a0cff2707f69d1b1508469efe01e22452e 1012 kind=1 cid=clo-bd695538eab94ade capc=0 argc=1
+span sha256:31dfde3e8097f119232d93102a4fedaff41cf7bd2eb8de03bae3863cc363972f 1048
+module fn fn.wasm sha256:918462029aa0cf2f358c73c84636d51f56b894256a6eb613ed769b8b63fc5f9c 3817 kind=1
+module clo-97ef9130497cc24d clo-97ef9130497cc24d.wasm sha256:5711267e9ce72219e8e364fc208e71a0cff2707f69d1b1508469efe01e22452e 1012 kind=1 cid=clo-97ef9130497cc24d capc=0 argc=1
 leaf fn 0 "form-count"
-leaf fn 1 "clo-bd695538eab94ade"
+leaf fn 1 "clo-97ef9130497cc24d"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.host.roots"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/make-vector"
-leaf fn 10 "conj"
-leaf fn 11 "vs.core/rt-supersede"
-leaf fn 12 "vs.core/rt-count-raw"
-leaf fn 13 "vs.core/char-count"
-leaf fn 14 "nth"
-leaf fn 15 "vs.analyzer/make-list"
-leaf fn 16 "require"
-leaf fn 17 "keyword"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf clo-bd695538eab94ade 0 "vs.core/rt-scope-open-mark"
-leaf clo-bd695538eab94ade 1 "form-count"
-leaf clo-bd695538eab94ade 2 "vs.core/num-gt"
-leaf clo-bd695538eab94ade 3 "js-nth"
-leaf clo-bd695538eab94ade 4 "name"
-leaf clo-bd695538eab94ade 5 "require"
-leaf clo-bd695538eab94ade 6 "vs.core/num-equals"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "nth"
+leaf fn 14 "vs.analyzer/reader-map"
+leaf fn 15 "vs.analyzer/form-set?"
+leaf fn 16 "vs.reader-host/makeSet"
+leaf fn 17 "vs.analyzer/make-list"
+leaf fn 18 "require"
+leaf fn 19 "keyword"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf clo-97ef9130497cc24d 0 "vs.core/rt-scope-open-mark"
+leaf clo-97ef9130497cc24d 1 "form-count"
+leaf clo-97ef9130497cc24d 2 "vs.core/num-gt"
+leaf clo-97ef9130497cc24d 3 "js-nth"
+leaf clo-97ef9130497cc24d 4 "name"
+leaf clo-97ef9130497cc24d 5 "require"
+leaf clo-97ef9130497cc24d 6 "vs.core/num-equals"
 inline vs.analyzer/caps-form-items
 inline vs.analyzer/caps-rebuild
 inline vs.analyzer/caps-sym
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
 layout value

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/eo-cert-order
+source src/vs/analyzer.vs
+span sha256:3aa55f11541fa263b1e0f5952145822c3e5fbaa7e00656c5737e5515fb3ae510 29
+module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+leaf value 0 "atom"
+type 1 [:atom [:tuple]]
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

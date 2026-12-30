@@ -1,3 +1,4 @@
+vs.analyzer/ty-long?
 vs.core/num-equals
 vs.jit-wasm/call-arg
 vs.jit-wasm/ir-call-argc

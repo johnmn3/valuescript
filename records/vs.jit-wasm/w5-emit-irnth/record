@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-irnth
 source src/vs/jit_wasm.vs
 span sha256:98d15df87f012df3f1e0d1921221ff5c0cf0b582e7f30b9f47199b7252370813 1088
-module fn fn.wasm sha256:5d01a5950a6a86c39802947c77f52b45c63fda1b5a859ef0d16e6b6fccc66d72 1110 kind=1
+module fn fn.wasm sha256:715d510718e936a48182bf87022e797f7937400005c9de1ef85a1aec9b402b18 1973 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand"
@@ -14,12 +14,20 @@ leaf fn 7 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 8 "vs.jit.wasm-builder/i32-const"
 leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 10 "vs.jit.wasm-builder/i32-add"
-leaf fn 11 "vs.jit-wasm/w5-emit-idx"
-leaf fn 12 "vs.jit.wasm-builder/i32-load"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 14 "vs.jit-wasm/w6-mt-host"
+leaf fn 11 "vs.jit-wasm/w5-value-mt"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.analyzer/ty-scalar?"
+leaf fn 15 "vs.jit-wasm/w5-emit-rung"
+leaf fn 16 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 18 "vs.jit.wasm-builder/i32-load"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 20 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-idx
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+typed 0 any,any,any>long fn$t0
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

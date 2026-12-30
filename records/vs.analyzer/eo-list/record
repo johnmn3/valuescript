@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-list
 source src/vs/analyzer.vs
 span sha256:9f6ab7bf92793855268516d720e78926d1c5c4b150a7447cb76c79a9597c5978 704
-module fn fn.wasm sha256:284b0bf5b2b345b7693d079ec06a18b07f0f7467de0f61444cb333df8119813b 5441 kind=1
+module fn fn.wasm sha256:f97d273ad018b90b69bdcf041c582631e27ea6be6b7df9feaba0454e6f7c7252 5430 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-gt"

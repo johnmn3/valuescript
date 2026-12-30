@@ -4,7 +4,7 @@ source src/vs/analyzer.vs
 span sha256:e09df8eedbe7bf65cf3fe391801f6fbb936bbb71fd23e61fc2e747ce8814ab74 65
 module fn fn.wasm sha256:b1575000f4ace71266113f3b9000b75d9d625ef6326d3f7109d87dc4dc4cec94 366 kind=1
 leaf fn 0 "vs.analyzer-scope/form-vec-from-acc"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/form-vec-from-acc"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
 caps
 layout none
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

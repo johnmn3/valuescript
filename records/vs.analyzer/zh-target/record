@@ -14,7 +14,7 @@ leaf fn 7 "vs.analyzer/zh-mentions?"
 inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-kids-mention?
 inline vs.analyzer/zh-kids-read-ok?
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :nil t2]]]]
 caps
 cons alloc
 layout value

@@ -1,6 +1,7 @@
 nil?
 nth
 vs.analyzer/ty-str-lt
+vs.core/byte-count
 vs.core/char-count
 vs.core/num-add
 vs.core/num-equals

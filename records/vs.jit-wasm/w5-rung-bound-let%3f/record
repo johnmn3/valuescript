@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-bound-let?
 source src/vs/jit_wasm.vs
 span sha256:9f581fa1b9b3fa2299f3d7e3077bd78246b66d86530d49db8dc7b36ff99a5cae 375
-module fn fn.wasm sha256:79e0aa200689cc8efe8703025027c01a90da39d5de14eb89d2178d148c0a9267 7249 kind=1
+module fn fn.wasm sha256:99a8f3a4b77e42c2fec9564c934b939c8d876f5aef210a25d73967516283b89b 4789 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -10,10 +10,11 @@ leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "slot"
 leaf fn 6 "vs.jit-wasm/w5-rung-mt"
-leaf fn 7 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer/ty-scalar?"
 leaf fn 8 "vs.jit-wasm/w5-demote-type"
-leaf fn 9 "vs.jit-wasm/w5-env-put"
-leaf fn 10 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.jit-wasm/w5-env-put"
+leaf fn 11 "vs.core/num-lt"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds

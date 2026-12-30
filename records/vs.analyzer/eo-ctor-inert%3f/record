@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/eo-ctor-inert?
+source src/vs/analyzer.vs
+span sha256:4abfcc721c09e6c5ebb4925efcd2b1e90a788df08c50938636cefd2747a7ceda 585
+module fn fn.wasm sha256:d19a73f42349ecb0f559b1e7c97a255cc231e94c899c6eb5cd49a97ecea5534c 4365 kind=1
+leaf fn 0 "vs.analyzer/form-set?"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "js-nth"
+leaf fn 4 "clojure.core"
+leaf fn 5 "volatile!"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "nth"
+inline vs.analyzer/eo-ctor-atom?
+inline vs.analyzer/eo-vhas?
+inline vs.analyzer/zh-empty-lit?
+type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -7,6 +7,7 @@ some?
 str
 vs.analyzer/caps-dump-onto
 vs.analyzer/cost-dump-onto
+vs.analyzer/eo-dump-onto
 vs.analyzer/ty-env
 vs.analyzer/ty-order
 vs.analyzer/ty-sort-texts

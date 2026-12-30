@@ -1,0 +1,11 @@
+nil?
+nth
+vs.analyzer/ty-double?
+vs.analyzer/ty-id
+vs.analyzer/ty-slot-types
+vs.core/char-count
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-lt
+vs.core/num-mul
+vs.macros/defn-core

@@ -1,0 +1,8 @@
+form-list?
+form-map?
+form-vector?
+not
+reader-symbol?
+vs.analyzer/form-set?
+vs.macros/defn-core
+vs.macros/or-core

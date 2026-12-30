@@ -1,0 +1,19 @@
+vs-record 1
+name vs.wasm.backend/d-guard-unbox-dbl
+source src/vs/wasm/backend.vs
+span sha256:0216df82718f2183e34fce73d7c67cab793855f5d8b959797a2029679d3901de 244
+module fn fn.wasm sha256:c89db66a0db87c18ff5bde9e17a62b01695ed5bf094e64dc6f69c89bd79d90c0 539 kind=1
+leaf fn 0 "\x01wasm\x00set!"
+leaf fn 1 "l"
+leaf fn 2 "str"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "\x01wasm\x00i64-load"
+leaf fn 5 "\x02:offset"
+leaf fn 6 "vs.compiler-utils/dsl-list4"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+inline vs.wasm.backend/lsym
+type 1 [:fn [[:string :string] [:any [:no-summary "vs.core/rt-flist3"]]]]
+caps
+cons alloc
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

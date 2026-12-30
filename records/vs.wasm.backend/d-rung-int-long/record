@@ -1,17 +1,21 @@
 vs-record 1
 name vs.wasm.backend/d-rung-int-long
 source src/vs/wasm/backend.vs
-span sha256:2c4e4b0639d63f0ec2cceb56c3d933f343db9f77c1369ca1ef8305e2fc366931 793
-module fn fn.wasm sha256:5f7cebc59643edc8d98783feaaeaf8bfe762983a2de1230beda944a0fbdcce01 1657 kind=1
-leaf fn 0 "vs.wasm.backend/d-emit-rung"
-leaf fn 1 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 2 "\x01wasm\x00i32-wrap-i64"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
-leaf fn 4 "\x01wasm\x00*"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-equals"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+span sha256:d45bd70aab76a24db1126a8ee4ab9e06a43fa76f12278d18ad5a35075fb52e2f 815
+module fn fn.wasm sha256:d806e096edc73dda6ce762d6e51aac5f6a59574db12d2e30bbd1b8e10e12ec5b 1751 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w6-mt-long"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 5 "\x01wasm\x00i32-wrap-i64"
+leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "\x01wasm\x00*"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,4 +1,4 @@
-vs.core/num-equals
+vs.analyzer/ty-double?
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-rung-s
 vs.macros/defn-core

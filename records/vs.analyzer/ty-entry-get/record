@@ -41,7 +41,7 @@ leaf fn 34 "vs.core/num-lt"
 leaf fn 35 "js-nth"
 inline vs.analyzer/ty-struct-impls-get
 inline vs.analyzer/ty-text
-type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "form-nth"]]]]]
 caps
 cons alloc
 layout value

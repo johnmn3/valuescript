@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-raw-boxed-read
 source src/vs/jit_wasm.vs
-span sha256:7e28d9c0a6dff3b93f6218946339dca2b4019a12355cacbcca5ddd0b6f307577 1384
-module fn fn.wasm sha256:1980636723af14ede41ea228f638c4fbbb081c4b1a1a598d66f0781557150136 4066 kind=1
+span sha256:3c4819de3d4fd034d563ca71c4633ae8f2b091c8d6ef64faceff93a639a66089 1399
+module fn fn.wasm sha256:ab4e8964250b98d262db1621571641eb1d1f046ebef19a0146a34c28415602eb 4624 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
@@ -24,26 +24,28 @@ leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 18 "vs.jit-wasm/wh-fi-box-i32"
 leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 20 "vs.jit.wasm-builder/local-set"
-leaf fn 21 "w5-emit-box-local (double)"
-leaf fn 22 "w5-emit-box-local (long)"
-leaf fn 23 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 24 "lookup-value"
-leaf fn 25 "deref"
-leaf fn 26 "some?"
-leaf fn 27 "^:unboxed "
-leaf fn 28 ": a scalar is boxed at "
-leaf fn 29 "str"
-leaf fn 30 "\x02:def"
-leaf fn 31 "\x02:at"
-leaf fn 32 "vs.core/rt-kvmap-own"
-leaf fn 33 "ex-info"
-leaf fn 34 "throw-error"
-leaf fn 35 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 36 "vs.jit-wasm/-wcoff"
-leaf fn 37 "vs.jit-wasm/wu-fi-d2"
-leaf fn 38 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 39 "vs.core/rt-lng-bits"
-leaf fn 40 "vs.core/num-equals"
+leaf fn 21 "vs.analyzer/ty-double-id"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "w5-emit-box-local (double)"
+leaf fn 24 "w5-emit-box-local (long)"
+leaf fn 25 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 26 "lookup-value"
+leaf fn 27 "deref"
+leaf fn 28 "some?"
+leaf fn 29 "^:unboxed "
+leaf fn 30 ": a scalar is boxed at "
+leaf fn 31 "str"
+leaf fn 32 "\x02:def"
+leaf fn 33 "\x02:at"
+leaf fn 34 "vs.core/rt-kvmap-own"
+leaf fn 35 "ex-info"
+leaf fn 36 "throw-error"
+leaf fn 37 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 38 "vs.analyzer/ty-long-id"
+leaf fn 39 "vs.jit-wasm/-wcoff"
+leaf fn 40 "vs.jit-wasm/wu-fi-d2"
+leaf fn 41 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 42 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-emit-raw-addr
@@ -51,7 +53,9 @@ inline vs.jit-wasm/w5-emit-raw-kind2
 inline vs.jit-wasm/w5-emit-raw-test
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-raw-mem
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]] :long :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long :long :long] :keyword]]]
 caps
 cons alloc
 layout value

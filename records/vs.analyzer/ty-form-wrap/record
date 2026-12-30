@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-form-wrap
+source src/vs/analyzer.vs
+span sha256:fa61b507142224f5bcef603c43a0cccc736a15db0655c2887f52fecdcd807fec 513
+module fn fn.wasm sha256:947f7acc361fcd5d0e8af2ddbb6be2e155ebcc0c33856d1ca50285975551ba10 895 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "fn*"
+leaf fn 2 "vs.analyzer/reader-symbol"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "nth"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/make-list"
+type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

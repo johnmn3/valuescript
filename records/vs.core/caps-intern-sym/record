@@ -1,0 +1,68 @@
+vs-record 1
+name vs.core/caps-intern-sym
+source src/vs/core.vs
+span sha256:63dd6b54a10f23d386c27e34937fdf3a52e240c96107603ba27ab0ad6fdee0f1 813
+module fn fn.wasm sha256:bd8c23ab39528ceed42a0857c6a04d9d91a7d45f9fc54e92d4364807bc4cf0c9 4154 kind=1
+leaf fn 0 "vs.core/rt-ns?"
+leaf fn 1 "vs.core/prog--find-ns--1"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "java.lang.Exception"
+leaf fn 4 "No namespace: "
+leaf fn 5 "vs.core/prog--namespace--1"
+leaf fn 6 "vs.core/prog--name--1"
+leaf fn 7 "/"
+leaf fn 8 "vs.core/rt-scat"
+leaf fn 9 " found"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-ns-name"
+leaf fn 13 "vs.core/prog-h-ns-own"
+leaf fn 14 "vs.cap/*ceiling*"
+leaf fn 15 "vs.core/rt-var-find"
+leaf fn 16 "false?"
+leaf fn 17 "vs.core/rt-nil"
+leaf fn 18 "vs.core/prog--vec--1"
+leaf fn 19 "vs.cap/top"
+leaf fn 20 "identical?"
+leaf fn 21 "vs.core/prog--count--1"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "an unknown row"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "vs.core/prog--nth--2"
+leaf fn 27 "vs.core/prog--contains?--2"
+leaf fn 28 "identity"
+leaf fn 29 "vs.core/prog--intern--2"
+leaf fn 30 "vs.core/rt-var-flags"
+leaf fn 31 "vs.core/prog--bit-and--2"
+leaf fn 32 "vs.core/prog--assoc--3"
+leaf fn 33 "make-fn-value"
+leaf fn 34 "\x02:vs/caps"
+leaf fn 35 "\x02:vs/top"
+leaf fn 36 "vs.core/prog--alter-meta!--4"
+leaf fn 37 "vs.core/num-gt"
+leaf fn 38 "vs.core/prog--set--1"
+leaf fn 39 "vs.core/prog-h-caps-sym"
+leaf fn 40 "CAP REFUSED: "
+leaf fn 41 " of "
+leaf fn 42 "str"
+leaf fn 43 " stores a value reaching "
+leaf fn 44 " outside the ceiling in force"
+leaf fn 45 "\x02:vs/refused"
+leaf fn 46 "\x02:capability"
+leaf fn 47 "\x02:where"
+leaf fn 48 "vs.core/rt-kvmap-own"
+leaf fn 49 "vs.core/prog--ex-info--2"
+leaf fn 50 "vs.core/admit-store!"
+inline vs.core/prog--the-ns--1
+inline vs.core/prog-h-caps-ceiling
+inline vs.core/prog-h-caps-open?
+inline vs.core/prog-h-caps-outside
+inline vs.core/prog-h-caps-publish!
+inline vs.core/prog-h-caps-refuse
+inline vs.core/prog-h-caps-rv
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any [:no-summary "vs.core/rt-seq-from"]] :string] [:any :call-any]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

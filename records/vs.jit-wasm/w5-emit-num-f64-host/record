@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-num-f64-host
 source src/vs/jit_wasm.vs
 span sha256:45cd7bf8077c44568689ff37dca7625b612b198ab00267e50f5d9b2fee08c0f9 1786
-module fn fn.wasm sha256:7ec4b84d05c7e9f9bcd7583837b268b9019be50326dd4ebd053f8b0ebcef2f09 1837 kind=1
+module fn fn.wasm sha256:5cde6715201f91bb2aa0860a89dd9c3f008e83122fff4726694f1e0bc0e73ece 1926 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "vs.jit-wasm/w6-mt-host"
 leaf fn 2 "vs.core/num-equals"
@@ -22,11 +22,12 @@ leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 17 "vs.jit.wasm-builder/f64-convert-i32-s"
 leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 19 "vs.jit-wasm/w5-emit-rung"
-leaf fn 20 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 19 "vs.analyzer/ty-scalar?"
+leaf fn 20 "vs.jit-wasm/w5-emit-rung"
+leaf fn 21 "vs.jit-wasm/w5-emit-as-boxed"
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-unbox-f64-inline
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -14,7 +14,7 @@ leaf fn 7 "vs.compiler-utils/dsl-list2"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.core/num-double"
-type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
 caps

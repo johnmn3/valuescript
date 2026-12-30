@@ -19,7 +19,7 @@ leaf fn 12 "vs.core/num-double"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rvm-param?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2] t3 t4 [:any [:no-summary "form-nth"]]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2 t3 [:any [:no-summary "form-nth"]]] :boolean]]]
 typed 0 any,any,any,any,any,long,any>any fn$t0
 typed 1 any,any,any,any,any,double,any>any fn$t1
 caps

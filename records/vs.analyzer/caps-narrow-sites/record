@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/caps-narrow-sites
 source src/vs/analyzer.vs
-span sha256:8c3a19c396e3b2b69ecbb5dc4741cda335c8b2a8e5ed23217743db9e96aa2a2c 1301
-module fn fn.wasm sha256:2a56ad555d7dac4c222c6f16d6690a3ad18914b17aa651266f40aec39c52ab53 7166 kind=1
+span sha256:3105b56be5880e71a7442159ae09631ab3d08b0dba62e72526aebdfedcbf0685 1390
+module fn fn.wasm sha256:469469c2a13252e8bf6de9dda1034e43dc9e218126854db34bb71bfe65c3ad6a 8029 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -25,19 +25,22 @@ leaf fn 18 "vs.core/char-count"
 leaf fn 19 "nth"
 leaf fn 20 "vs.analyzer/reader-accum-push"
 leaf fn 21 "vs.analyzer/make-vector"
-leaf fn 22 "vs.analyzer/make-list"
-leaf fn 23 "vs.analyzer/caps-wrap-fn"
-leaf fn 24 "eval"
-leaf fn 25 "load-string"
-leaf fn 26 "load-file"
-leaf fn 27 "load"
-leaf fn 28 "load-reader"
-leaf fn 29 "resolve"
-leaf fn 30 "ns-resolve"
-leaf fn 31 "requiring-resolve"
-leaf fn 32 "find-var"
-leaf fn 33 "vs.core/rt-vec-lit"
-leaf fn 34 "vs.analyzer/caps-narrow-binding"
+leaf fn 22 "vs.analyzer/reader-map"
+leaf fn 23 "vs.analyzer/form-set?"
+leaf fn 24 "vs.reader-host/makeSet"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/caps-wrap-fn"
+leaf fn 27 "eval"
+leaf fn 28 "load-string"
+leaf fn 29 "load-file"
+leaf fn 30 "load"
+leaf fn 31 "load-reader"
+leaf fn 32 "resolve"
+leaf fn 33 "ns-resolve"
+leaf fn 34 "requiring-resolve"
+leaf fn 35 "find-var"
+leaf fn 36 "vs.core/rt-vec-lit"
+leaf fn 37 "vs.analyzer/caps-narrow-binding"
 inline vs.analyzer/caps-eval-call?
 inline vs.analyzer/caps-fn-head?
 inline vs.analyzer/caps-quoted?

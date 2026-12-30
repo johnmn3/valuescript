@@ -1,0 +1,5 @@
+vs.core/num-sub
+vs.jit-wasm/w5-env-put
+vs.jit-wasm/w5-self-raw-fi-key
+vs.jit-wasm/w5-self-raw-key
+vs.macros/defn-core

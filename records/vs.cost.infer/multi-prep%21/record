@@ -1,0 +1,31 @@
+vs-record 1
+name vs.cost.infer/multi-prep!
+source src/vs/cost/infer.vs
+span sha256:ca82fae35ac90bad646ebc0edc689750a945d43d00985c935521189d9bcccb5c 689
+module fn fn.wasm sha256:5ab06616448ce07412abb1a29782977b4200fdbe45b430f9b2de74bd20c1cba5 971 kind=1
+module clo-9d2c05c854cda5dc clo-9d2c05c854cda5dc.wasm sha256:affdbab7296104615b992c5d0590fcb1a3ae1a33e473fc53583d5a24a88a144e 826 kind=1 cid=clo-9d2c05c854cda5dc capc=0 argc=2
+leaf fn 0 "vs.cost.infer/multis"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "clo-9d2c05c854cda5dc"
+leaf fn 6 "vs.cost.infer/multi-names"
+leaf fn 7 "vs.cost.infer/v-distinct"
+leaf fn 8 "reduce"
+leaf clo-9d2c05c854cda5dc 0 "\x02:vs.cost.infer/absent"
+leaf clo-9d2c05c854cda5dc 1 "get"
+leaf clo-9d2c05c854cda5dc 2 "identical?"
+leaf clo-9d2c05c854cda5dc 3 "vs.cost.infer/multi-sig!"
+leaf clo-9d2c05c854cda5dc 4 "vs.cost.infer/multis"
+leaf clo-9d2c05c854cda5dc 5 "lookup-value"
+leaf clo-9d2c05c854cda5dc 6 "deref"
+leaf clo-9d2c05c854cda5dc 7 "\x02:sig"
+leaf clo-9d2c05c854cda5dc 8 "some?"
+leaf clo-9d2c05c854cda5dc 9 "assoc"
+inline vs.cost.infer/m-has?
+type 1 [:fn [[:none [:any :ambiguous]] [:any :ambiguous]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

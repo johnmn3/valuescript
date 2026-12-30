@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/caps-store-name?
+source src/vs/analyzer.vs
+span sha256:f1ab82b467cd96744aaf1b382c6be09cf7572a1e38e847ca793b4e34ab1199dc 137
+module fn fn.wasm sha256:1daec2fe3f2d5d3f1101a51cb9d83b71883dd4a772d5c3460109758127341862 859 kind=1
+leaf fn 0 "alter-var-root"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "var-set"
+leaf fn 3 "intern"
+leaf fn 4 "with-redefs"
+leaf fn 5 "with-redefs-fn"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

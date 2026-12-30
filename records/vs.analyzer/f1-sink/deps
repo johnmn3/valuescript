@@ -14,6 +14,7 @@ vs.analyzer/f1-fn-lit-form?
 vs.analyzer/f1-site
 vs.analyzer/make-list
 vs.analyzer/make-vector
+vs.analyzer/pl-on?
 vs.analyzer/reader-symbol
 vs.core/num-equals
 vs.core/num-ge

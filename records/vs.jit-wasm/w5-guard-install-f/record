@@ -1,0 +1,35 @@
+vs-record 1
+name vs.jit-wasm/w5-guard-install-f
+source src/vs/jit_wasm.vs
+span sha256:ca1a0c84bf167d15f8c3fe98500b0c290c941521c3e3868060da1d790c739269 558
+module fn fn.wasm sha256:ff06e8434877d7ed753e3056272ac25098d2b548792a7d9ae31179fb5c114306 8477 kind=1
+leaf fn 0 "params"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.jit-wasm/contains-recur"
+leaf fn 6 "body"
+leaf fn 7 "vs.jit-wasm/w5-guard-scan"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.jit-wasm/w5-str-scan"
+leaf fn 10 "vs.jit-wasm/w5-arr-scan"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.jit-wasm/w5-guard-install"
+leaf fn 13 "vs.jit-wasm/w5-dbl-lit-scan"
+leaf fn 14 "vs.jit-wasm/w5-env-put"
+leaf fn 15 "vs.jit-wasm/w5-guard-try"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-equals"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/w5-guard-aparams
+inline vs.jit-wasm/w5-guard-fmask-key
+inline vs.jit-wasm/w5-guard-params
+inline vs.jit-wasm/w5-guard-sparams
+type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] :long t2]] [:fn [[[:or :nil t0] [:or :nil t1] :long :long] [:any :ambiguous]]]]
+typed 0 any,any,long,long>any fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-guard-install-f vs.jit-wasm/w5-guard-params vs.jit-wasm/w5-guard-scan vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

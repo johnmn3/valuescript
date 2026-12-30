@@ -2,12 +2,12 @@ vs-record 1
 name vs.analyzer/eo-cell-target
 source src/vs/analyzer.vs
 span sha256:dbb20f8ab5db1b84c527df3378df3910d5fa0aae3309766f2e53d77dbd8cfacd 386
-module fn fn.wasm sha256:26c4b6ee04425846649047878e413e5ee864b819218d0228418436d4c535f3d6 2011 kind=1
+module fn fn.wasm sha256:1746b29d96ace471a23fd8c20934c24b88683e992d009a6404decb3c697917ac 2007 kind=1
 leaf fn 0 "g:"
 leaf fn 1 "f:"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.core/rt-text-subs3"
+leaf fn 4 "vs.core/byte-subs"
 leaf fn 5 "conj"
 leaf fn 6 "."
 leaf fn 7 "nth"
@@ -18,7 +18,7 @@ leaf fn 11 "vs.core/char-count"
 leaf fn 12 "vs.core/rt-supersede"
 leaf fn 13 "vs.core/rt-vec-lit"
 inline vs.analyzer/eo-split
-type 1 [:fn [[:string] [:tuple :long [:or :long :string] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]]]]]
+type 1 [:fn [[:string] [:tuple :long [:or :long :string] [:vec [:any [:no-summary "vs.core/byte-subs"]]]]]]
 caps
 cons alloc
 layout value

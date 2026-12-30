@@ -22,7 +22,7 @@ leaf fn 15 "vs.analyzer/accumulator-3"
 leaf fn 16 "vs.analyzer/f1-emit-names-culprit"
 leaf fn 17 "vs.analyzer/f1-site"
 inline vs.analyzer/f1-emit-names-ok?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/f1-transduce3 vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc

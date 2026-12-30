@@ -1,17 +1,17 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-guarded
 source src/vs/jit_wasm.vs
-span sha256:d5788ec506a2902b861a37edb0c28afe2e1b88d5b7bafc7e8b513362a7a72eca 668
-module fn fn.wasm sha256:df0199598fb5bba563c2430cc39af2174bea5a59e50b7aeba03a576b26395963 4719 kind=1
+span sha256:b08c2113ed246bbacf047dcc6f3db0d234c7a159289881c9f8057c2bd12cd782 714
+module fn fn.wasm sha256:6a9e6fe42e0aec5b6965286512c208734952e78bd2b2fe40976d553b7207a93b 4016 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "vs.jit-wasm/w5-emit-guard-test"
+leaf fn 5 "vs.jit-wasm/w5-emit-guard-test-f"
 leaf fn 6 "vs.core/rt-drop-own"
 leaf fn 7 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 8 "vs.jit-wasm/w5-emit-guard-unbox"
+leaf fn 8 "vs.jit-wasm/w5-emit-guard-unbox-f"
 leaf fn 9 "params"
 leaf fn 10 "vs.jit-wasm/ir-count"
 leaf fn 11 "vs.jit-wasm/w5-guard-remap-on"
@@ -21,20 +21,20 @@ leaf fn 14 "vs.core/rt-vec-lit"
 leaf fn 15 "reset!"
 leaf fn 16 "vs.jit-wasm/w5-env-put"
 leaf fn 17 "vs.jit-wasm/w6-mt-host"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-equals"
-leaf fn 20 "vs.jit-wasm/w5-emit-rung"
-leaf fn 21 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 22 "deref"
-leaf fn 23 "nth"
-leaf fn 24 "vs.jit-wasm/w5-guard-remap-off"
-leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 18 "vs.analyzer/ty-scalar?"
+leaf fn 19 "vs.jit-wasm/w5-emit-rung"
+leaf fn 20 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 21 "deref"
+leaf fn 22 "nth"
+leaf fn 23 "vs.jit-wasm/w5-guard-remap-off"
+leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-guard-amask
 inline vs.jit-wasm/w5-guard-dmask
+inline vs.jit-wasm/w5-guard-fmask
 inline vs.jit-wasm/w5-guard-k
 inline vs.jit-wasm/w5-guard-mask
 inline vs.jit-wasm/w5-guard-on

@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/ty-bar-vars
+source src/vs/analyzer.vs
+span sha256:efb4bba49ba2c016c95ecc473f2dc77797d93048be18dada88a41fb3c04f9ba3 354
+module fn fn.wasm sha256:a7a857beb18c5123eaf0cf823cad2727b45190ad5265837fbe5364e01f880c9b 2221 kind=1
+leaf fn 0 "vs.analyzer/ty-bar"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/ty-exact-mode"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "VS_TYPES_EXACT"
+leaf fn 7 "System/getenv"
+leaf fn 8 "1"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "vs.analyzer/ty-sub"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "nth"
+leaf fn 15 "vs.analyzer/ty-zk"
+leaf fn 16 "vs.analyzer/ty-bar-into"
+inline vs.analyzer/ty-exact?
+inline vs.analyzer/ty-zonk-in
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-bar-vars vs.analyzer/ty-exact? System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

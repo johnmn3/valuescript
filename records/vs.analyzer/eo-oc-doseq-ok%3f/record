@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/eo-oc-doseq-ok?
+source src/vs/analyzer.vs
+span sha256:7255740d7ef37a8bc10fccce8107bae1bc1cf124699b184d7914510d695cfbe7 762
+module fn fn.wasm sha256:b70198dbfa90e6f07eea96410b30f418d9a6870ed01f14b2d65b743b5315366a 8621 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "name"
+leaf fn 7 "vs.reader/keyword-ns"
+leaf fn 8 "let"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "vs.macros/add-binding-locals"
+leaf fn 13 "when"
+leaf fn 14 "while"
+inline vs.analyzer/eo-oc-binds-p?
+inline vs.analyzer/zh-binds?
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

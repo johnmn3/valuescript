@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wext-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:c7aefef75cb118a7d0fc4271dd89c28faf7c946b9c6ce76d0dbbdc6f92f29384 456
-module fn fn.wasm sha256:22c63cff68ddd156635e8d6de1cf993b5c88ca151d89835a006e7b2943db8213 8549 kind=1
+module fn fn.wasm sha256:d817312972852406fa7a72d84cf58118df23d37bc8bec0e4186b1835b9c579a2 8079 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -18,11 +18,13 @@ leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.core/num-ge"
 leaf fn 13 "vs.jit-wasm/emit-gap"
 leaf fn 14 "nth"
-leaf fn 15 "vs.jit-wasm/-acc-append"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "vs.jit-wasm/frame-create"
-leaf fn 18 "conj"
-leaf fn 19 "vs.jit-wasm/scanread-scratch-count"
+leaf fn 15 "vs.analyzer/ty-long?"
+leaf fn 16 "vs.analyzer/ty-double?"
+leaf fn 17 "vs.jit-wasm/-acc-append"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "vs.jit-wasm/frame-create"
+leaf fn 20 "conj"
+leaf fn 21 "vs.jit-wasm/scanread-scratch-count"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth

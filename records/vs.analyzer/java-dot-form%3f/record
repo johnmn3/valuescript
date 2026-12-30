@@ -12,7 +12,7 @@ leaf fn 5 "form-count"
 leaf fn 6 "vs.core/num-gt"
 leaf fn 7 "js-nth"
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "reader-symbol?"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any [:no-summary "reader-symbol?"]]]]]
 caps
 cons alloc
 layout value

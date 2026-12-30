@@ -1,12 +1,12 @@
 vs-record 1
 name vs.analyzer/eo-parse-entry
 source src/vs/analyzer.vs
-span sha256:44f7c58ce17fcebff5b6e4f7f3e5dff226a26a5eedfd0ae440ce7d9f979516cb 1629
-module fn fn.wasm sha256:fcba17d9fc2b8ebf05ab23cd3d22d3fa95243b6c487c6b97de58419ce785ed83 6733 kind=1
+span sha256:a267b1501d2bc3c6a1ae90e1b4b685e13141c108ffdd1cd0fa46612628d5f5d5 1642
+module fn fn.wasm sha256:2f2788f946a9adce1887625c8766fd270b1b929198d976390124dd91ec2b5773 6729 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 3 "vs.core/byte-subs"
 leaf fn 4 "conj"
 leaf fn 5 " "
 leaf fn 6 "+"
@@ -29,7 +29,7 @@ leaf fn 22 "identity"
 leaf fn 23 "vs.analyzer/eo-labels-bits"
 leaf fn 24 "shared"
 inline vs.analyzer/eo-split
-type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0] [:tuple :nil :long [:or :nil t1] :long [:any :loop-widen] :long [:vec :long] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]]
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0] [:tuple :nil :long [:or :nil t1] :long [:any :loop-widen] :long [:vec :long] [:any [:no-summary "vs.core/byte-subs"]]]]]]
 caps
 cons alloc
 layout value

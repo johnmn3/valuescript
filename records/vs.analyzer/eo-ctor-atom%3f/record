@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/eo-ctor-atom?
+source src/vs/analyzer.vs
+span sha256:0898cf47efb848049ff969fe73e76999aef4b20b6f7c24cf5979e0d4778180c2 114
+module fn fn.wasm sha256:2ea619f8ac32332f66d8c7f227a0b9ad82a9cdef1b0a5a6abc22b0d5cbdaa8e3 1005 kind=1
+leaf fn 0 "vs.analyzer/form-set?"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

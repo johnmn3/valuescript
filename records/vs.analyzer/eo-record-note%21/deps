@@ -1,0 +1,15 @@
+assoc
+conj
+contains?
+deref
+reset!
+vs.analyzer/cost-minting?
+vs.analyzer/eo-cert-lines
+vs.analyzer/eo-cert-order
+vs.analyzer/eo-entries-of
+vs.analyzer/eo-record-lines
+vs.core/char-count
+vs.core/num-equals
+vs.core/prog-h-catch?
+vs.macros/defn-core
+vs.macros/when-core

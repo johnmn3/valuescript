@@ -2,13 +2,12 @@ vs-record 1
 name vs.jit-wasm/w5-loop-rung-mt
 source src/vs/jit_wasm.vs
 span sha256:cd4e590d0bbdb3985d1bad32fa69db2b892591f0b47167a719697cb71104e420 137
-module fn fn.wasm sha256:77c86919ef5ba844d08fefc7bcce7bad11e73a35e280843ce59ea78b226ecf3c 1240 kind=1
+module fn fn.wasm sha256:3bf01c349b4ae6f9af467889e0d6d03a77d80f09ab35a8354faa6004b3666383 569 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rng-loop-env"
 leaf fn 3 "vs.jit-wasm/w5-tail-rung-mt"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 4 "vs.analyzer/ty-scalar?"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]

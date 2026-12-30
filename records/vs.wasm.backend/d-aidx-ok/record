@@ -20,7 +20,7 @@ leaf fn 13 "vs.compiler-utils/dsl-list4"
 leaf fn 14 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/d-aidx
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 caps
 cons alloc
 layout none

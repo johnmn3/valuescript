@@ -1,18 +1,18 @@
 vs-record 1
 name vs.analyzer/ty-esc
 source src/vs/analyzer.vs
-span sha256:ddd50cbfc2b5a4548f1716ce04850515d64366682651191b7f4b7ca39abe293f 584
-module fn fn.wasm sha256:3e3ca3bebfda484a030213070fc92924cccbe709d902b7f1fc106752ccfeb464 1685 kind=1
+span sha256:85a21f6319ab1c9995f138039c1c4ad3e360c7607d916e199e5106324c18acac 675
+module fn fn.wasm sha256:1c93b95e9660dedc71409e2c108fc7441ec104c4e117ce94da234bac23ef93f5 1695 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "vs.core/rt-count-raw"
-leaf fn 2 "vs.core/char-count"
-leaf fn 3 "charCodeAt"
-leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/byte-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "charCodeAt"
 leaf fn 5 "\""
 leaf fn 6 "str"
 leaf fn 7 "\\\""
 leaf fn 8 "\\\\"
-leaf fn 9 "vs.core/rt-text-subs3"
+leaf fn 9 "vs.core/byte-subs"
 type 1 [:fn [[:string] :string]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 caps

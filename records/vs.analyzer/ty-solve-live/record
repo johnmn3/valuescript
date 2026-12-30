@@ -1,27 +1,28 @@
 vs-record 1
 name vs.analyzer/ty-solve-live
 source src/vs/analyzer.vs
-span sha256:a97213edd147eb8fcc5daad29110c3361d44a849e426ea5738ba4d3336c1d025 408
-module fn fn.wasm sha256:6c6f696e50fc76e7ade26ae8c6466ee5bb02c303f7723d473e1e363baaf0c702 1883 kind=1
+span sha256:ded52abf983034cccb6fb1df7588bd10e7ef1051c8941c810c769da47c0c39c1 466
+module fn fn.wasm sha256:46d9abd70d935d712e0f0f31de3659f26a61248d43a82296699fb87f9f080bcf 1932 kind=1
 leaf fn 0 "vs.analyzer/ty-deps"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/ty-ctr"
 leaf fn 5 "deref"
-leaf fn 6 "vs.analyzer/ty-exact-mode"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-equals"
-leaf fn 9 "VS_TYPES_EXACT"
-leaf fn 10 "System/getenv"
-leaf fn 11 "1"
-leaf fn 12 "vs.analyzer/ty-resolve-calls-all!"
-leaf fn 13 "vs.analyzer/ty-resolve-calls-live!"
-leaf fn 14 "nth"
-leaf fn 15 "vs.analyzer/ty-generalize"
-leaf fn 16 "vs.analyzer/ty-scheme-out"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.core/rt-drop-own"
+leaf fn 6 "vs.analyzer/ty-bar"
+leaf fn 7 "nth"
+leaf fn 8 "vs.analyzer/ty-exact-mode"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "VS_TYPES_EXACT"
+leaf fn 12 "System/getenv"
+leaf fn 13 "1"
+leaf fn 14 "vs.analyzer/ty-resolve-calls-all!"
+leaf fn 15 "vs.analyzer/ty-resolve-calls-live!"
+leaf fn 16 "vs.analyzer/ty-generalize"
+leaf fn 17 "vs.analyzer/ty-scheme-out"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/rt-drop-own"
 inline vs.analyzer/ty-resolve-calls!
 type 1 [:all [t0] [[:Seqable t0 [:any [:no-instance :Seqable "[:tuple]"]]]] [:fn [[t0] [:tuple [:any [:no-instance :Seqable "[:tuple :string [:or :nil [:tuple :string [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] :string]]]"]] [:any [:no-instance :Seqable "[:tuple]"]] [:any [:no-instance :Seqable "[:tuple :string [:or :nil [:tuple :string [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] :string]]]"]] :nil :long]]]]
 caps wasi:cli/environment

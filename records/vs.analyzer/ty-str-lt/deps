@@ -1,4 +1,4 @@
-vs.core/char-count
+vs.core/byte-count
 vs.core/num-add
 vs.core/num-gt
 vs.core/num-lt

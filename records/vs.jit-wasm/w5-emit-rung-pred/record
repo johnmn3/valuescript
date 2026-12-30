@@ -1,22 +1,23 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-pred
 source src/vs/jit_wasm.vs
-span sha256:3f5d98d40fe2fb8e905e6a2b39af79301090adce157486395771bb8171110311 580
-module fn fn.wasm sha256:7b8980afe6287b15a1ee195d7cb913a3193f738775df1bcf7cd9c6ae84ddedd1 4225 kind=1
+span sha256:7428b1b247c9bd23510181cd111eb0fe513142b7cae0ab14373da80f613f1fb9 594
+module fn fn.wasm sha256:4624119375a160fdd82356d458a9a954dc01de9595f5153e8cecece03b5ad2de 3727 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
 leaf fn 3 "vs.jit-wasm/w5-emit-rung"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 8 "vs.core/rt-dbl-bits"
-leaf fn 9 "vs.jit.wasm-builder/f64-const"
+leaf fn 4 "vs.analyzer/ty-long?"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 7 "vs.core/rt-dbl-bits"
+leaf fn 8 "vs.jit.wasm-builder/f64-const"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :keyword]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-rung-pred vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

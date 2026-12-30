@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-raw-body
 source src/vs/jit_wasm.vs
-span sha256:4a33da3149d09bf8075da9331464ac97bce43f5d679732e22e0756355712789c 1735
-module fn fn.wasm sha256:eb45e9cccb8cce942e2eab55b7eedcbb19edc409625129b488561e217a40358f 9640 kind=1
+span sha256:90ef57f8bf2c8a7d0099d477ac49d48b628d13c1c6b3fdb170c94ca0479b02b1 1785
+module fn fn.wasm sha256:09c96bbaebd129f5b480400b2545bcae52f750868788cbf3d222a3454ea87571 8961 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "body"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,43 +10,44 @@ leaf fn 3 "vs.jit-wasm/w5-env-get"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.jit-wasm/numbox-scratch"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-length"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-uleb5-ph"
-leaf fn 9 "vs.jit-wasm/w5-emit-local-decls"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.jit.wasm-builder/i32-const"
-leaf fn 12 "vs.jit-wasm/w5-scb"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "vs.core/num-add"
-leaf fn 15 "vs.jit-wasm/w5-ah-base"
-leaf fn 16 "vs.jit-wasm/w5-ah-k"
-leaf fn 17 "vs.jit-wasm/w5-emit-sc-open-for"
-leaf fn 18 "vs.core/num-bnot"
-leaf fn 19 "vs.jit.wasm-builder/local-get"
-leaf fn 20 "vs.jit-wasm/w5-guard-rank"
-leaf fn 21 "vs.jit.wasm-builder/local-set"
-leaf fn 22 "params"
-leaf fn 23 "vs.jit-wasm/ir-count"
-leaf fn 24 "vs.jit-wasm/w5-guard-remap-on"
-leaf fn 25 "vs.core/rt-drop-own"
-leaf fn 26 "vs.jit-wasm/w5-typed-raw-watch"
-leaf fn 27 "lookup-value"
-leaf fn 28 "vs.core/rt-vec-lit"
-leaf fn 29 "reset!"
-leaf fn 30 "vs.jit-wasm/w5-env-put"
-leaf fn 31 "vs.jit-wasm/w5-emit-rung"
-leaf fn 32 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 33 "deref"
-leaf fn 34 "vs.jit-wasm/w5-guard-remap-off"
-leaf fn 35 "vs.jit.wasm-builder/wasm-buffer-rewind"
-leaf fn 36 "vs.jit-wasm/w5-emit-sc-close-all"
-leaf fn 37 "any"
-leaf fn 38 "vs.core/num-not-equals"
-leaf fn 39 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 40 "double"
-leaf fn 41 "vs.core/num-equals"
-leaf fn 42 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 43 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 7 "vs.analyzer/ty-long?"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-uleb5-ph"
+leaf fn 10 "vs.jit-wasm/w5-emit-local-decls"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.jit.wasm-builder/i32-const"
+leaf fn 13 "vs.jit-wasm/w5-scb"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.jit-wasm/w5-ah-base"
+leaf fn 17 "vs.jit-wasm/w5-ah-k"
+leaf fn 18 "vs.jit-wasm/w5-emit-sc-open-for"
+leaf fn 19 "vs.core/num-bnot"
+leaf fn 20 "vs.jit.wasm-builder/local-get"
+leaf fn 21 "vs.jit-wasm/w5-guard-rank"
+leaf fn 22 "vs.jit.wasm-builder/local-set"
+leaf fn 23 "params"
+leaf fn 24 "vs.jit-wasm/ir-count"
+leaf fn 25 "vs.jit-wasm/w5-guard-remap-on"
+leaf fn 26 "vs.core/rt-drop-own"
+leaf fn 27 "vs.jit-wasm/w5-typed-raw-watch"
+leaf fn 28 "lookup-value"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "reset!"
+leaf fn 31 "vs.analyzer/ty-scalar?"
+leaf fn 32 "vs.jit-wasm/w5-emit-rung"
+leaf fn 33 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 34 "deref"
+leaf fn 35 "vs.jit-wasm/w5-guard-remap-off"
+leaf fn 36 "vs.jit.wasm-builder/wasm-buffer-rewind"
+leaf fn 37 "vs.jit-wasm/w5-emit-sc-close-all"
+leaf fn 38 "any"
+leaf fn 39 "vs.core/num-not-equals"
+leaf fn 40 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 41 "double"
+leaf fn 42 "vs.core/num-equals"
+leaf fn 43 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 44 "vs.jit.wasm-builder/patch-uleb5"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w5-emit-as
@@ -54,12 +55,12 @@ inline vs.jit-wasm/w5-fr-at
 inline vs.jit-wasm/w5-guard-has?
 inline vs.jit-wasm/w5-guard-k
 inline vs.jit-wasm/w5-guard-mask
-inline vs.jit-wasm/w5-guard-on
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-sc-base
 inline vs.jit-wasm/w5-typed-raw-noted?
 inline vs.jit-wasm/w5-typed-raw-watch!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Conj [:or :nil t4] :long t5] [:Counted [:or :nil t4]] [:Counted [:or :nil t6]] [:Counted [:or :nil t7]] [:Join :nil [:tuple t8 :boolean] :nil] [:Join t10 t12 t13] [:Join t10 t13 [:or :nil t14]] [:Join t10 t13 [:or :nil t15]] [:Join t10 t13 [:or :nil t4]] [:Join t10 t13 [:or :nil t6]] [:Join t10 t13 [:or :nil t7]] [:Join t2 :nil [:or :nil t8]] [:Join t9 t10 t11] [:Join t9 t11 t12] [:Seqable [:or :nil t4] t17] [:Seqable [:or :nil t6] t18] [:Seqable [:or :nil t7] t19] [:Seqable t1 t16] [:Seqable t10 t9] [:Seqable t16 t10] [:Seqable t3 t20]] [:fn [[[:or :nil t0] t1 t2 t3 [:any [:no-summary "vs.jit-wasm/emit-gap"]]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Conj [:or :nil t4] :long t5] [:Conj [:or :nil t4] [:any [:no-summary "vs.core/rt-addr"]] t6] [:Conj [:or :nil t4] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t7] [:Conj [:or :nil t4] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t8] [:Counted [:or :nil t10]] [:Counted [:or :nil t11]] [:Counted [:or :nil t4]] [:Counted [:or :nil t9]] [:Join :nil [:tuple t12 :boolean] :nil] [:Join t13 t14 t15] [:Join t13 t15 t16] [:Join t14 t16 t17] [:Join t14 t17 [:or :nil t10]] [:Join t14 t17 [:or :nil t11]] [:Join t14 t17 [:or :nil t18]] [:Join t14 t17 [:or :nil t19]] [:Join t14 t17 [:or :nil t9]] [:Join t2 :nil [:or :nil t12]] [:Seqable [:or :nil t10] t22] [:Seqable [:or :nil t11] t23] [:Seqable [:or :nil t4] t24] [:Seqable [:or :nil t9] t21] [:Seqable t1 t20] [:Seqable t14 t13] [:Seqable t20 t14] [:Seqable t3 t25]] [:fn [[[:or :nil t0] t1 t2 t3 [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:or :nil t4]] :boolean]]]
+typed 0 any,any,any,any,long,any>any fn$t0
 caps
 cons alloc
 layout value

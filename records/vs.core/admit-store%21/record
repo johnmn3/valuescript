@@ -1,13 +1,13 @@
 vs-record 1
 name vs.core/admit-store!
 source src/vs/core.vs
-span sha256:f0ea95310feee53fa429247a2ac999db975db4489c712bc2098a2ea4ad36a0b5 1489
-module fn fn.wasm sha256:484364cd13bb482b5a7d118023837bf1ac67c1c1da38a5cf2c01d379417025db 4262 kind=1
-leaf fn 0 "vs.core/prog-h-caps-row"
-leaf fn 1 "vs.core/rt-var-text"
-leaf fn 2 "vs.core/rt-ssub-r"
+span sha256:f718320f80d11c25b54577e08c7ce56714c7916aaa8930887bdc1593765042f8 2205
+module fn fn.wasm sha256:5678562c964926f0da2170e6d9730312ebc29f119cea795558030cdc106cb11e 11979 kind=1
+leaf fn 0 "vs.core/prog-h-caps-top?"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/prog-h-caps-row"
 leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-nil"
+leaf fn 4 "false?"
 leaf fn 5 "vs.core/prog--vec--1"
 leaf fn 6 "vs.cap/*ceiling*"
 leaf fn 7 "vs.core/rt-var-find"
@@ -15,48 +15,54 @@ leaf fn 8 "vs.cap/top"
 leaf fn 9 "identical?"
 leaf fn 10 "vs.core/prog--count--1"
 leaf fn 11 "vs.core/num-equals"
-leaf fn 12 "vs.core/num-gt"
-leaf fn 13 "vs.core/prog--assoc--3"
-leaf fn 14 "make-fn-value"
-leaf fn 15 "\x02:vs/caps"
-leaf fn 16 "vs.core/prog--set--1"
-leaf fn 17 "vs.core/prog--alter-meta!--4"
-leaf fn 18 "an unknown row"
-leaf fn 19 "vs.core/rt-lng-bits"
-leaf fn 20 "vs.core/num-lt"
-leaf fn 21 "vs.core/prog--nth--2"
-leaf fn 22 "vs.core/prog--contains?--2"
-leaf fn 23 "identity"
-leaf fn 24 "CAP REFUSED: "
-leaf fn 25 " stores into "
-leaf fn 26 " a value reaching "
-leaf fn 27 " outside the ceiling in force"
-leaf fn 28 "str"
-leaf fn 29 "\x02:vs/refused"
-leaf fn 30 "\x02:capability"
-leaf fn 31 "\x02:where"
-leaf fn 32 "vs.core/rt-kvmap-own"
-leaf fn 33 "vs.core/prog--ex-info--2"
-leaf fn 34 "throw-error"
-leaf fn 35 " a value of unknown row; its published row #{"
-leaf fn 36 ""
-leaf fn 37 " "
-leaf fn 38 "vs.core/prog--pr-str--1"
-leaf fn 39 "}"
-leaf fn 40 " widens "
-leaf fn 41 " by "
-leaf fn 42 "; its published row #{"
-leaf fn 43 "vs.core/rt-scat"
+leaf fn 12 "vs.core/rt-var-flags"
+leaf fn 13 "vs.core/prog--bit-and--2"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/prog--assoc--3"
+leaf fn 16 "make-fn-value"
+leaf fn 17 "\x02:vs/caps"
+leaf fn 18 "\x02:vs/top"
+leaf fn 19 "vs.core/prog--alter-meta!--4"
+leaf fn 20 "vs.core/num-gt"
+leaf fn 21 "vs.core/prog--set--1"
+leaf fn 22 "an unknown row"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "vs.core/prog--nth--2"
+leaf fn 25 "vs.core/prog--contains?--2"
+leaf fn 26 "identity"
+leaf fn 27 "CAP REFUSED: "
+leaf fn 28 " stores into "
+leaf fn 29 "vs.core/rt-var-text"
+leaf fn 30 "vs.core/rt-ssub-r"
+leaf fn 31 " a value reaching "
+leaf fn 32 " outside the ceiling in force"
+leaf fn 33 "str"
+leaf fn 34 "\x02:vs/refused"
+leaf fn 35 "\x02:capability"
+leaf fn 36 "\x02:where"
+leaf fn 37 "vs.core/rt-kvmap-own"
+leaf fn 38 "vs.core/prog--ex-info--2"
+leaf fn 39 "throw-error"
+leaf fn 40 "with-redefs"
+leaf fn 41 " a value of unknown row; its published row #{"
+leaf fn 42 ""
+leaf fn 43 " "
+leaf fn 44 "vs.core/prog--pr-str--1"
+leaf fn 45 "}"
+leaf fn 46 " widens "
+leaf fn 47 " by "
+leaf fn 48 "; its published row #{"
+leaf fn 49 "vs.core/rt-scat"
 inline vs.core/prog-h-caps-ceiling
 inline vs.core/prog-h-caps-join
 inline vs.core/prog-h-caps-open?
 inline vs.core/prog-h-caps-outside
+inline vs.core/prog-h-caps-publish!
 inline vs.core/prog-h-caps-refuse
+inline vs.core/prog-h-caps-rv
+inline vs.core/prog-h-caps-var-name
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seq-from"]] :string] [:any :call-any]]]
-caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
-caps-path wasi:cli/stderr vs.core/admit-store! vs.core/prog--alter-meta!--4 vs.core/prog-h-atom-alter-meta! vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
-caps-path wasi:cli/stdout vs.core/admit-store! vs.core/prog--alter-meta!--4 vs.core/prog-h-atom-alter-meta! vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
-caps-path wasi:io/streams vs.core/admit-store! vs.core/prog--alter-meta!--4 vs.core/prog-h-atom-alter-meta! vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,0 +1,7 @@
+form-count
+form-list?
+form-nth
+reader-symbol-name
+reader-symbol?
+vs.core/num-equals
+vs.macros/defn-core

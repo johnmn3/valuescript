@@ -19,7 +19,7 @@ leaf meta 10 "vs.core/rt-vec-lit"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0] t1]]]
+type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:or :nil t0]] t1]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

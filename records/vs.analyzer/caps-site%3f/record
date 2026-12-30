@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/caps-site?
+source src/vs/analyzer.vs
+span sha256:8d101b9f43f2496e3171463194b48e4e2a78561035f7c3e024cbbf651e12ef38 756
+module fn fn.wasm sha256:d01c2ff812667d5e160c53d80546a51f272b09645a79fad33e824436ae2ba706 3663 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "quote"
+leaf fn 5 "syntax-quote"
+leaf fn 6 "alter-var-root"
+leaf fn 7 "var-set"
+leaf fn 8 "intern"
+leaf fn 9 "with-redefs"
+leaf fn 10 "with-redefs-fn"
+leaf fn 11 "fn"
+leaf fn 12 "fn*"
+leaf fn 13 "vs.analyzer/reader-form-meta-form"
+leaf fn 14 "caps"
+leaf fn 15 "vs.analyzer/caps-meta-get"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.analyzer/caps-site?"
+leaf fn 19 "vs.analyzer/form-set?"
+inline vs.analyzer/caps-store-name?
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

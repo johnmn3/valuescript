@@ -1,9 +1,9 @@
 vs-record 1
 name vs.wasm.backend/d-emit-typed-call
 source src/vs/wasm/backend.vs
-span sha256:dd13f1756ab3747b5872bdb31f5d1f570b1fc6f51194f5ea994eaa1a5a40eb30 2141
-module fn fn.wasm sha256:30d2c04423aeda196b9f5ec764405dbdcb402472e21493d9940fd1b41b2855f8 2053 kind=1
-module clo-319676700a15cb29 clo-319676700a15cb29.wasm sha256:1b0e4b530b980056747e18f7e02139f44b5c3c3c0ae896a6b612b31a088acb2a 819 kind=1 cid=clo-319676700a15cb29 capc=4 argc=1
+span sha256:3a27898765501ccfce8e6890c523748aca547a593544c22d6cc3d2278499a92f 2183
+module fn fn.wasm sha256:0d6c224f112a1535544afcecc85de0ed422dc5a667f6079b091caa81cb077422 2144 kind=1
+module clo-147712ff1d5e780f clo-147712ff1d5e780f.wasm sha256:1f0b4f322f879c907dfefc45838402d4bc76822a9980ff7228b0433292882cc7 918 kind=1 cid=clo-147712ff1d5e780f capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
 leaf fn 2 "identity"
@@ -14,7 +14,7 @@ leaf fn 6 "vs.reader-host/sym"
 leaf fn 7 "vs.jit-wasm/w5-door-typed-fits?"
 leaf fn 8 "vs.jit-wasm/w5-door-vt"
 leaf fn 9 "vs.core/char-count"
-leaf fn 10 "clo-319676700a15cb29"
+leaf fn 10 "clo-147712ff1d5e780f"
 leaf fn 11 "vs.compiler-utils/form-range"
 leaf fn 12 "\x01wasm\x00typed-call"
 leaf fn 13 "vs.compiler-utils/dsl-list3"
@@ -28,31 +28,42 @@ leaf fn 20 "\x01wasm\x00i64-reinterpret-f64"
 leaf fn 21 "vs.compiler-utils/dsl-list2"
 leaf fn 22 "vs.core/rt-vec-lit"
 leaf fn 23 "vs.jit-wasm/w5-door-site!"
-leaf fn 24 "long"
-leaf fn 25 "\x01wasm\x00if"
-leaf fn 26 "\x02:-"
-leaf fn 27 "\x02:i32"
-leaf fn 28 "vs.wasm.backend/d-box-local"
-leaf fn 29 "vs.compiler-utils/dsl-list6"
-leaf fn 30 "\x01wasm\x00do"
-leaf fn 31 "\x01wasm\x00drop"
-leaf fn 32 "vs.jit-wasm/w5-typed-calls-of"
-leaf fn 33 "vs.jit-wasm/uni-callee-name"
-leaf fn 34 "vs.jit-wasm/w5-typed-call-note!"
-leaf fn 35 "vs.wasm.backend/host-type"
-leaf fn 36 "lookup-value"
-leaf fn 37 "vs.compiler-utils/pair"
-leaf clo-319676700a15cb29 0 "nth"
-leaf clo-319676700a15cb29 1 "long"
-leaf clo-319676700a15cb29 2 "vs.core/num-equals"
-leaf clo-319676700a15cb29 3 "vs.wasm.backend/d-emit-rung"
-leaf clo-319676700a15cb29 4 "double"
-leaf clo-319676700a15cb29 5 "vs.wasm.backend/d-host-operand-c"
+leaf fn 24 "vs.core/rt-drop-own"
+leaf fn 25 "long"
+leaf fn 26 "\x01wasm\x00if"
+leaf fn 27 "\x02:-"
+leaf fn 28 "\x02:i32"
+leaf fn 29 "vs.analyzer/ty-long-id"
+leaf fn 30 "vs.analyzer/ty-double-id"
+leaf fn 31 "vs.wasm.backend/d-box-local"
+leaf fn 32 "vs.compiler-utils/dsl-list6"
+leaf fn 33 "\x01wasm\x00do"
+leaf fn 34 "\x01wasm\x00drop"
+leaf fn 35 "vs.jit-wasm/w5-typed-calls-of"
+leaf fn 36 "vs.jit-wasm/uni-callee-name"
+leaf fn 37 "vs.jit-wasm/w5-typed-call-note!"
+leaf fn 38 "vs.wasm.backend/host-type"
+leaf fn 39 "lookup-value"
+leaf fn 40 "vs.compiler-utils/pair"
+leaf clo-147712ff1d5e780f 0 "nth"
+leaf clo-147712ff1d5e780f 1 "args"
+leaf clo-147712ff1d5e780f 2 "vs.jit-wasm/ir-get"
+leaf clo-147712ff1d5e780f 3 "long"
+leaf clo-147712ff1d5e780f 4 "vs.core/num-equals"
+leaf clo-147712ff1d5e780f 5 "vs.analyzer/ty-long-id"
+leaf clo-147712ff1d5e780f 6 "vs.wasm.backend/d-emit-rung"
+leaf clo-147712ff1d5e780f 7 "double"
+leaf clo-147712ff1d5e780f 8 "vs.analyzer/ty-double-id"
+leaf clo-147712ff1d5e780f 9 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-typed-site"]] [:any [:no-summary "vs.jit-wasm/w5-typed-site"]] [:any [:no-summary "vs.jit-wasm/-wcoff"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple :long [:any :ambiguous]]\"]] [:any :ambiguous]]"]] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple :long [:any :ambiguous]]\"]] [:any :ambiguous]]"]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-typed-call vs.wasm.backend/d-emit-rung vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

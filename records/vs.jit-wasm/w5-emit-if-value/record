@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-if-value
 source src/vs/jit_wasm.vs
 span sha256:4fe74a4d442d2ce38b29c44d233ae0ee3a23704a478a1c5b9cd719bd640c15b5 1017
-module fn fn.wasm sha256:bbb26d199d5f8e88189f752722832563fa858828b7e402a00eb82000b64ce83e 3309 kind=1
+module fn fn.wasm sha256:1004ec6ce205d01228a24364eb936491ed38936423088d910aab4c13c4afa51e 2097 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -14,13 +14,14 @@ leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.jit.wasm-builder/if-result-f64"
 leaf fn 9 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 10 "then"
-leaf fn 11 "vs.jit-wasm/w5-emit-rung"
-leaf fn 12 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 14 "else"
-leaf fn 15 "vs.jit-wasm/emit-gap"
-leaf fn 16 "vs.jit.wasm-builder/i32-const"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 11 "vs.analyzer/ty-scalar?"
+leaf fn 12 "vs.jit-wasm/w5-emit-rung"
+leaf fn 13 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 15 "else"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "vs.jit.wasm-builder/i32-const"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then

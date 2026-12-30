@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/eo-oc-keyed
+source src/vs/analyzer.vs
+span sha256:3740aad7c3138ec4a898e50de8e9e5b78cabf454a1fec3a76f72d2d080350ab8 27
+module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+leaf value 0 "atom"
+type 1 [:atom [:tuple]]
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -11,7 +11,7 @@ leaf fn 4 "vs.analyzer/scope-local"
 leaf fn 5 "vs.analyzer-scope/nsc-resolve"
 leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/ls-core-name?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value

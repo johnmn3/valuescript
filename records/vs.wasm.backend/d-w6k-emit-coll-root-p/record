@@ -16,7 +16,7 @@ leaf fn 9 "\x01wasm\x00bit-xor"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-w6k-emit-lo-eq
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 caps
 cons alloc
 layout none

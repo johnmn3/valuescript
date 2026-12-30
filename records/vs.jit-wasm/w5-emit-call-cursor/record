@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-cursor
 source src/vs/jit_wasm.vs
 span sha256:e36a3ef0a34703da0dccdf7562e7a907a6b82443b44d3b1aa81e85087ea52f47 8365
-module fn fn.wasm sha256:13ceb0674d755e25b732aaf17de54f581286f98b3ef51ff4fa746a513c6fb1d5 23638 kind=1
+module fn fn.wasm sha256:836a152aeb1ec35a63ea9e292cf4d01b52896f2d1c98092ec852f4d11eaee55b 25113 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -20,32 +20,37 @@ leaf fn 13 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 14 "vs.jit.wasm-builder/i32-mul"
 leaf fn 15 "vs.jit.wasm-builder/i32-ge-u"
 leaf fn 16 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 17 "vs.jit-wasm/w5-emit-idx"
-leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 19 "vs.jit-wasm/-wcoff"
-leaf fn 20 "vs.jit-wasm/wu-fi-d2"
-leaf fn 21 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 22 "vs.jit-wasm/wu-fi-d1"
-leaf fn 23 "vs.jit-wasm/w5-uni-unbox-int"
-leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 25 "vs.jit.wasm-builder/i32-const"
-leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 27 "cursor-advance-byte"
-leaf fn 28 "vs.core/num-add"
-leaf fn 29 "cursor-pos"
-leaf fn 30 "vs.jit.wasm-builder/i32-load"
-leaf fn 31 "cursor-loc"
-leaf fn 32 "vs.jit-wasm/w6-mt-host"
-leaf fn 33 "attach-loc"
-leaf fn 34 "vs.jit-wasm/wu-fi-d3"
-leaf fn 35 "cursor-at-end?"
-leaf fn 36 "vs.jit-wasm/wu-fi-tr"
-leaf fn 37 "vs.jit.wasm-builder/i32-lt-s"
-leaf fn 38 "vs.jit-wasm/w5-emit-call-str"
+leaf fn 17 "vs.jit-wasm/w5-value-mt"
+leaf fn 18 "vs.analyzer/ty-scalar?"
+leaf fn 19 "vs.jit-wasm/w5-emit-rung"
+leaf fn 20 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 23 "vs.jit-wasm/-wcoff"
+leaf fn 24 "vs.jit-wasm/wu-fi-d2"
+leaf fn 25 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 26 "vs.jit-wasm/wu-fi-d1"
+leaf fn 27 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 28 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 29 "vs.jit.wasm-builder/i32-const"
+leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 31 "cursor-advance-byte"
+leaf fn 32 "vs.core/num-add"
+leaf fn 33 "cursor-pos"
+leaf fn 34 "vs.jit.wasm-builder/i32-load"
+leaf fn 35 "cursor-loc"
+leaf fn 36 "vs.jit-wasm/w6-mt-host"
+leaf fn 37 "attach-loc"
+leaf fn 38 "vs.jit-wasm/wu-fi-d3"
+leaf fn 39 "cursor-at-end?"
+leaf fn 40 "vs.jit-wasm/wu-fi-tr"
+leaf fn 41 "vs.jit.wasm-builder/i32-lt-s"
+leaf fn 42 "vs.jit-wasm/w5-emit-call-str"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/str-idem-arg?
 inline vs.jit-wasm/w5-cursor-fi
+inline vs.jit-wasm/w5-emit-idx
 inline vs.jit-wasm/w5-uni-unbox-i32
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any :ambiguous] [:any [:no-summary "vs.core/byte-subs"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps

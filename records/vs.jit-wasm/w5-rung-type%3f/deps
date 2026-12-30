@@ -1,3 +1,2 @@
-vs.core/num-equals
+vs.analyzer/ty-scalar?
 vs.macros/defn-core
-vs.macros/or-core

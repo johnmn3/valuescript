@@ -28,7 +28,7 @@ leaf fn 21 "vs.analyzer/f6-fwd-walk"
 leaf fn 22 "vs.analyzer/form-set?"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-local?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0] :string] :nil]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0] :string] :nil]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/f6-fwd-walk vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc

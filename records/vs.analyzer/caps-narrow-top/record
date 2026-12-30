@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/caps-narrow-top
 source src/vs/analyzer.vs
-span sha256:27e1be0e2d8db25ad6ed58cb946e9bcc3158b05967834cf46856a0f536730314 445
-module fn fn.wasm sha256:e1e5bad2619dbff89b8c349f0390341a2b5a47d586f06385f25da6ab8d2cb23f 2471 kind=1
+span sha256:8cf9d5261de097f13101dee08bb5bc7f770b702d5a4343d95092f9fa8dd3bd0d 540
+module fn fn.wasm sha256:8d3a5de652b1c41dcb9c96733c7d72f7dbcaf7f1efa6d946eaf619f4f7462b34 2405 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -13,16 +13,11 @@ leaf fn 6 "vs.analyzer-scope/nsc-name"
 leaf fn 7 "vs.core"
 leaf fn 8 "vs.cap"
 leaf fn 9 "vs.host.roots"
-leaf fn 10 "vs.core/rt-vec-lit"
-leaf fn 11 "vs.core/rt-count-raw"
-leaf fn 12 "vs.core/char-count"
-leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "nth"
-leaf fn 15 "vs.analyzer/caps-narrow-body"
-leaf fn 16 "vs.analyzer/caps-prelude-wrap"
-inline vs.analyzer/caps-in?
+leaf fn 10 "vs.analyzer/caps-narrow-body"
+leaf fn 11 "vs.analyzer/caps-prelude-wrap"
+inline vs.analyzer/caps-home-ns?
 inline vs.analyzer/eo-ns-form-name
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
 layout value

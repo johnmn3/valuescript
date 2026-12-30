@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/pl-walk-kids
+source src/vs/analyzer.vs
+span sha256:50f69b856936e77db70a1037789700963721d7f75e8ddb0a06e3285fa6bf2d0f 309
+module fn fn.wasm sha256:cf1e7a9a086d5896ae4de9a0882c04ab39d5299f4ab737db96c0702191af8148 3631 kind=1
+leaf fn 0 "vs.analyzer/f1-form-locals"
+leaf fn 1 "vs.analyzer/pl-mode"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "VS_PIPE"
+leaf fn 7 "System/getenv"
+leaf fn 8 "0"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.analyzer/pl-lets"
+leaf fn 11 "vs.analyzer/pl-lets-enter"
+leaf fn 12 "form-count"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "js-nth"
+leaf fn 16 "vs.analyzer/f1-walk"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/f1-walk-kids
+inline vs.analyzer/pl-on?
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string] [:or :nil t1]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-walk-kids vs.analyzer/pl-on? System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

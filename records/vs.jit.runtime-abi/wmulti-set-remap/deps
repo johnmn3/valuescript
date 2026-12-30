@@ -1,6 +1,7 @@
 vs.core/num-add
 vs.core/num-inc
 vs.core/num-le
+vs.core/rt-drop-own
 vs.jit-wasm/mb-fn-begin
 vs.jit-wasm/mb-set-remap
 vs.macros/defn-core

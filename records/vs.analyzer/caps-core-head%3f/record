@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/caps-core-head?
+source src/vs/analyzer.vs
+span sha256:e8bbefc2adbd962a1962e1f03b1882eff8636c68552372755f57a219bbb871f2 428
+module fn fn.wasm sha256:7d8afcb6c80c49356c89ad38c25ec0069272b44d2b0e6dfc9037b4a3cf4270ee 1898 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 1 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 2 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 3 "cohost.core/"
+leaf fn 4 "clojure.core/"
+leaf fn 5 "str"
+leaf fn 6 "cljs.core/"
+leaf fn 7 "cohost.string/"
+leaf fn 8 "clojure.string/"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 11 "clojure.core"
+leaf fn 12 "cljs.core"
+leaf fn 13 "cohost.core"
+inline vs.analyzer/f1-core-ns?
+inline vs.analyzer/f1-core-qnorm
+type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

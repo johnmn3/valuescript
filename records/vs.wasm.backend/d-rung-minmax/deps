@@ -4,6 +4,7 @@ vs.compiler-utils/dsl-list4
 vs.compiler-utils/vec-form
 vs.core/num-equals
 vs.jit-wasm/call-arg
+vs.jit-wasm/w6-mt-long
 vs.macros/defn-core
 vs.wasm.backend/d-emit-rung
 vs.wasm.backend/rung-s

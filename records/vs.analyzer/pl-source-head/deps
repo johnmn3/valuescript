@@ -1,4 +1,5 @@
 nil?
+vs.analyzer/pl-local-head
 vs.analyzer/pl-type-head
 vs.analyzer/pl-var-name
 vs.analyzer/ty-summary

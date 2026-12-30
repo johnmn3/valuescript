@@ -9,5 +9,6 @@ vs.analyzer/f1-sites
 vs.analyzer/f1-top-name
 vs.analyzer/f1-walk
 vs.analyzer/make-list
+vs.analyzer/pl-lets
 vs.analyzer/reader-accum-push
 vs.macros/defn-core

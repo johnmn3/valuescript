@@ -1,8 +1,7 @@
 conj
-deref
 nth
-reset!
 str
+swap!
 vs.analyzer/caps-cert-rows
 vs.analyzer/caps-record-lines
 vs.analyzer/caps-row-of

@@ -1,0 +1,15 @@
+assoc
+deref
+get
+nil?
+reduce
+some?
+vs.core/char-count
+vs.core/num-equals
+vs.cost.infer/m-has?
+vs.cost.infer/multi-names
+vs.cost.infer/multi-sig!
+vs.cost.infer/multis
+vs.cost.infer/v-distinct
+vs.macros/defn-core
+vs.macros/or-core

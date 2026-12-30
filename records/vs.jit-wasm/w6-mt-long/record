@@ -1,8 +1,9 @@
 vs-record 1
 name vs.jit-wasm/w6-mt-long
 source src/vs/jit_wasm.vs
-span sha256:eae0863e72c079d5788eebf419b24f12cf0bb00657869064733b68680eda6e41 25
-module fn fn.wasm sha256:6e0a9882d4f78846ab56f90d532e1db20fee821b29e7d1cd616eccb52b7e7c40 338 kind=1
+span sha256:e15b86cf22ba9bb549714b1ebd8415e79193f645f558fe38d6e6101bf8d677cd 45
+module fn fn.wasm sha256:e0d1fcae28c223f766346969cfdaad1c2bc4e71c5e9bba757cdcce9991ed63bc 373 kind=1
+leaf fn 0 "vs.analyzer/ty-long-id"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
 caps

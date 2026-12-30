@@ -8,6 +8,7 @@ vs.analyzer/eo-int
 vs.analyzer/eo-labels-bits
 vs.analyzer/eo-sorted-add
 vs.analyzer/eo-split
+vs.core/byte-subs
 vs.core/char-count
 vs.core/num-add
 vs.core/num-bor
@@ -16,7 +17,6 @@ vs.core/num-lt
 vs.core/num-shl
 vs.core/num-sub
 vs.core/rt-supersede
-vs.core/rt-text-subs3
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

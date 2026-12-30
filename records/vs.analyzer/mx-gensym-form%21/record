@@ -16,7 +16,7 @@ leaf fn 9 "reset!"
 leaf fn 10 "vs.analyzer/mx-gensym-tag"
 leaf fn 11 "r"
 leaf fn 12 "vs.core/prog-h-gensym-form!"
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/prog-h-gensym-form!"]]]]
+type 1 [:fn [[[:or :nil :string]] :string]]
 caps
 cons alloc
 layout value

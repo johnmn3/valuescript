@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-class-call
 source src/vs/analyzer.vs
 span sha256:029558903152b84680ac116d7703baf9fbdf6951cd2256d8ce579c61f45861f0 6602
-module fn fn.wasm sha256:9de4263951279a20a6076c3975d86ea74def0ba3827e776d3fe89669e62acc04 62354 kind=1
+module fn fn.wasm sha256:d51aa9dd5b6a4ea2d1e5ec443441bbc37ce95c9e7f0f505c26ff4c246bdd3d42 62326 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"

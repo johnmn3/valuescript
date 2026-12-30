@@ -1,31 +1,33 @@
 vs-record 1
 name vs.analyzer/caps-record-note!
 source src/vs/analyzer.vs
-span sha256:818bfaf9cbc8fe70cd636d0a290aeadfceff97af07405251731259f09afbf1d1 417
-module fn fn.wasm sha256:81af1c898b4ad9b10eeb0a2f3d967fc9704940197f142d7878f4cca76478ea7d 579 kind=1
-module clo-c77cad35a2b18e6b clo-c77cad35a2b18e6b.wasm sha256:8ffc4a2c8ca91ca9cdb9e58771c1435670c2db4f76cd5d9fda9b848ad903912b 930 kind=1 cid=clo-c77cad35a2b18e6b capc=1 argc=0
-module clo-15c2f24c54ef70c8 clo-15c2f24c54ef70c8.wasm sha256:eb338610ffd923e790ccf22a94e207e678ea3f1e85dfe47917a1f4c2a5ec5129 510 kind=1 cid=clo-15c2f24c54ef70c8 capc=0 argc=1
+span sha256:f05ca342428ca055df4140644dae4b04ff7dc2409ddad4670d32226d51f8d5af 597
+module fn fn.wasm sha256:6a193c040ac538fb7330a4ed1e7d8c18cd33cf3e533dad324ef4764d54e203d8 579 kind=1
+module clo-0ab1230570abfb7e clo-0ab1230570abfb7e.wasm sha256:22b6f90625653da3fff8fcd3b3fd47655f10617d1c307e71df0f95203552c39d 608 kind=1 cid=clo-0ab1230570abfb7e capc=1 argc=0
+module clo-cd891bbb7f3468e8 clo-cd891bbb7f3468e8.wasm sha256:14c505c6abc617a33808980593fd6d27cc80b31c8ad635f95266b1717297c056 1078 kind=1 cid=clo-cd891bbb7f3468e8 capc=2 argc=1
+module clo-74412ee4ea93e1ef clo-74412ee4ea93e1ef.wasm sha256:2787158c0a9e2adc4214328de9791a8682673ff5c91b8c3884d455735cd4edba 510 kind=1 cid=clo-74412ee4ea93e1ef capc=0 argc=1
 leaf fn 0 "vs.analyzer/cost-minting?"
-leaf fn 1 "clo-c77cad35a2b18e6b"
-leaf fn 2 "clo-15c2f24c54ef70c8"
+leaf fn 1 "clo-0ab1230570abfb7e"
+leaf fn 2 "clo-74412ee4ea93e1ef"
 leaf fn 3 "try-runtime"
-leaf clo-c77cad35a2b18e6b 0 "vs.analyzer/eo-entries-of"
-leaf clo-c77cad35a2b18e6b 1 "vs.analyzer/caps-row-of"
-leaf clo-c77cad35a2b18e6b 2 "vs.analyzer/caps-record-lines"
-leaf clo-c77cad35a2b18e6b 3 "vs.analyzer/caps-cert-rows"
-leaf clo-c77cad35a2b18e6b 4 "lookup-value"
-leaf clo-c77cad35a2b18e6b 5 "deref"
-leaf clo-c77cad35a2b18e6b 6 "vs.core/rt-count-raw"
-leaf clo-c77cad35a2b18e6b 7 "vs.core/char-count"
-leaf clo-c77cad35a2b18e6b 8 " "
-leaf clo-c77cad35a2b18e6b 9 "vs.core/rt-lng-bits"
-leaf clo-c77cad35a2b18e6b 10 "nth"
-leaf clo-c77cad35a2b18e6b 11 "str"
-leaf clo-c77cad35a2b18e6b 12 "conj"
-leaf clo-c77cad35a2b18e6b 13 "reset!"
-leaf clo-15c2f24c54ef70c8 0 "java.lang.Throwable"
-leaf clo-15c2f24c54ef70c8 1 "vs.core/prog-h-catch?"
-leaf clo-15c2f24c54ef70c8 2 "throw-error"
+leaf clo-0ab1230570abfb7e 0 "vs.analyzer/eo-entries-of"
+leaf clo-0ab1230570abfb7e 1 "vs.analyzer/caps-row-of"
+leaf clo-0ab1230570abfb7e 2 "vs.analyzer/caps-record-lines"
+leaf clo-0ab1230570abfb7e 3 "identity"
+leaf clo-0ab1230570abfb7e 4 "vs.analyzer/caps-cert-rows"
+leaf clo-0ab1230570abfb7e 5 "lookup-value"
+leaf clo-0ab1230570abfb7e 6 "clo-cd891bbb7f3468e8"
+leaf clo-0ab1230570abfb7e 7 "swap!"
+leaf clo-cd891bbb7f3468e8 0 "vs.core/rt-count-raw"
+leaf clo-cd891bbb7f3468e8 1 "vs.core/char-count"
+leaf clo-cd891bbb7f3468e8 2 " "
+leaf clo-cd891bbb7f3468e8 3 "vs.core/rt-lng-bits"
+leaf clo-cd891bbb7f3468e8 4 "nth"
+leaf clo-cd891bbb7f3468e8 5 "str"
+leaf clo-cd891bbb7f3468e8 6 "conj"
+leaf clo-74412ee4ea93e1ef 0 "java.lang.Throwable"
+leaf clo-74412ee4ea93e1ef 1 "vs.core/prog-h-catch?"
+leaf clo-74412ee4ea93e1ef 2 "throw-error"
 type 1 [:fn [[:string] :nil]]
 caps
 cons alloc

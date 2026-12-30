@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog-h-caps-rv
+source src/vs/core.vs
+span sha256:5a889e687c0e9b7cfb04fe33d7c23ed2c1bbd667d623a713923cba7df0b5c7de 208
+module fn fn.wasm sha256:8f6e4bcf6bf8447263c26addee14967d17a6c4f6b2ae5831e8a81593f1e869b0 608 kind=1
+leaf fn 0 "vs.core/rt-nil?"
+leaf fn 1 "false?"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/prog--vec--1"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

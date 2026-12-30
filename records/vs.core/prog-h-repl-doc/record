@@ -56,10 +56,7 @@ leaf fn 49 "vs.core/rt-passoc"
 inline vs.core/prog--resolve--1
 inline vs.core/prog-h-misc-read1
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
-caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
-caps-path wasi:cli/stderr vs.core/prog-h-repl-doc vs.core/prog-h-repl-print-doc vs.core/prog-h-println vs.core/rt-write
-caps-path wasi:cli/stdout vs.core/prog-h-repl-doc vs.core/prog-h-repl-print-doc vs.core/prog-h-println vs.core/rt-write
-caps-path wasi:io/streams vs.core/prog-h-repl-doc vs.core/prog-h-repl-print-doc vs.core/prog-h-println vs.core/rt-write
+caps
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-self-call
 source src/vs/jit_wasm.vs
 span sha256:8e0c99f70becd605561d6c76673ec251c83fa63bb97f02ab89d511c70c1533b5 2021
-module fn fn.wasm sha256:6e2bab1255b384b438e93c27c2a653bf81940424c02103822c1108b2c0ba3350 7211 kind=1
+module fn fn.wasm sha256:4f9e1a0ccf20a3916ea6886c6340800fe652d1c915b87ea01858c0cb9dfc6d38 4759 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/num-equals"
@@ -16,20 +16,21 @@ leaf fn 9 "vs.core/num-ge"
 leaf fn 10 "vs.jit.wasm-builder/i32-const"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.jit-wasm/w6-mt-host"
-leaf fn 13 "vs.jit-wasm/w5-emit-rung"
-leaf fn 14 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 15 "vs.core/num-inc"
-leaf fn 16 "vs.jit-wasm/self-funcidx"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 18 "vs.jit-wasm/w5-typed-self"
-leaf fn 19 "lookup-value"
-leaf fn 20 "deref"
-leaf fn 21 "some?"
-leaf fn 22 "nth"
-leaf fn 23 "identical?"
-leaf fn 24 "vs.jit-wasm/w5-typed-self-fits?"
-leaf fn 25 "vs.jit-wasm/w5-typed-park"
-leaf fn 26 "vs.jit-wasm/w5-emit-typed-self-call"
+leaf fn 13 "vs.analyzer/ty-scalar?"
+leaf fn 14 "vs.jit-wasm/w5-emit-rung"
+leaf fn 15 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "vs.jit-wasm/self-funcidx"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 19 "vs.jit-wasm/w5-typed-self"
+leaf fn 20 "lookup-value"
+leaf fn 21 "deref"
+leaf fn 22 "some?"
+leaf fn 23 "nth"
+leaf fn 24 "identical?"
+leaf fn 25 "vs.jit-wasm/w5-typed-self-fits?"
+leaf fn 26 "vs.jit-wasm/w5-typed-park"
+leaf fn 27 "vs.jit-wasm/w5-emit-typed-self-call"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-self-slot
 inline vs.jit-wasm/ir-call-argc

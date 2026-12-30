@@ -1,36 +1,22 @@
 vs-record 1
 name vs.analyzer/vs-analyze-vector
 source src/vs/analyzer.vs
-span sha256:b5444a41f1303d21eda91c015e599f068e7d79de94f626d9f4146988c2b0cb91 1087
-module fn fn.wasm sha256:b2ced845c217ca79871a19d42f7db61c8e626deff0dd7244238500d24b1accdd 2332 kind=1
-leaf fn 0 "vs.analyzer/tuple-force?"
-leaf fn 1 "vs.analyzer/tuple-lit?"
-leaf fn 2 "form-count"
-leaf fn 3 "prog-h-tuple-lit"
-leaf fn 4 "str"
-leaf fn 5 "vs.core"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.analyzer/accumulator-1"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "js-nth"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.analyzer/vs-analyze"
-leaf fn 14 "vs.analyzer/tuple-force-skip"
-leaf fn 15 "lookup-value"
-leaf fn 16 "reset!"
-leaf fn 17 "prog-h-force-tuple"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/reader-accum-new"
-leaf fn 20 "vs.analyzer/rtail"
-leaf fn 21 "deref"
-leaf fn 22 "vs.analyzer/vs-analyze-child"
-leaf fn 23 "vs.analyzer/form-vec"
-inline vs.analyzer/tuple-lit-form
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.analyzer/vs-analyze-vector vs.analyzer/tuple-force? System/getenv
+span sha256:aef66b72d1066f90e6bcfe8e04721e69973f8a2d9144372c23a8ed8a017f1765 700
+module fn fn.wasm sha256:944b0693bb8a2adac72a7e9c9e8709d0f2ae938db50f735ccbd28dabc949e142 1239 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "vs.analyzer/rtail"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/vs-analyze-child"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/form-vec"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any :call-any] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector-node"]]]]]
+caps
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

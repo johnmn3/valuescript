@@ -30,7 +30,7 @@ leaf fn 23 "vs.analyzer/reader-accum-push"
 leaf fn 24 "vs.analyzer/make-list"
 inline vs.analyzer/top-try-head?
 inline vs.analyzer/top-try-ns-op?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

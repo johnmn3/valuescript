@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/eo-record-note!
+source src/vs/analyzer.vs
+span sha256:2b7d077d2756c0e88c06c0c523257e7185023f15c4406496f9bae65bcfde69d2 575
+module fn fn.wasm sha256:fd5ebf69f2c24739b0ea24faf0f9ad35394c00ef36c8a7ee2dcb669831774364 579 kind=1
+module clo-9b374e2cfa421039 clo-9b374e2cfa421039.wasm sha256:7a289aa8c783cffa073e502579eb137ea3fc4a061b9cb33c6b4c0e837eeae815 1246 kind=1 cid=clo-9b374e2cfa421039 capc=1 argc=0
+module clo-14b0cba6ca3a4c61 clo-14b0cba6ca3a4c61.wasm sha256:cc6fbabd12a44a28e82cc1680e174b1fbbcae3e0e297e052eeabeee69ba65f25 510 kind=1 cid=clo-14b0cba6ca3a4c61 capc=0 argc=1
+leaf fn 0 "vs.analyzer/cost-minting?"
+leaf fn 1 "clo-9b374e2cfa421039"
+leaf fn 2 "clo-14b0cba6ca3a4c61"
+leaf fn 3 "try-runtime"
+leaf clo-9b374e2cfa421039 0 "vs.analyzer/eo-entries-of"
+leaf clo-9b374e2cfa421039 1 "vs.core/rt-count-raw"
+leaf clo-9b374e2cfa421039 2 "vs.core/char-count"
+leaf clo-9b374e2cfa421039 3 "vs.core/rt-lng-bits"
+leaf clo-9b374e2cfa421039 4 "nth"
+leaf clo-9b374e2cfa421039 5 "vs.analyzer/eo-effect-line"
+leaf clo-9b374e2cfa421039 6 "conj"
+leaf clo-9b374e2cfa421039 7 "vs.analyzer/eo-own-line"
+leaf clo-9b374e2cfa421039 8 "vs.analyzer/eo-cert-lines"
+leaf clo-9b374e2cfa421039 9 "lookup-value"
+leaf clo-9b374e2cfa421039 10 "deref"
+leaf clo-9b374e2cfa421039 11 "contains?"
+leaf clo-9b374e2cfa421039 12 "assoc"
+leaf clo-9b374e2cfa421039 13 "reset!"
+leaf clo-9b374e2cfa421039 14 "vs.analyzer/eo-cert-order"
+leaf clo-14b0cba6ca3a4c61 0 "java.lang.Throwable"
+leaf clo-14b0cba6ca3a4c61 1 "vs.core/prog-h-catch?"
+leaf clo-14b0cba6ca3a4c61 2 "throw-error"
+inline vs.analyzer/eo-record-lines
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

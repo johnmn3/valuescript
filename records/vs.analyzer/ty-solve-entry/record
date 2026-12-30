@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-solve-entry
 source src/vs/analyzer.vs
-span sha256:e3e64dfab9a1d4825e737853edf5787e5a010e67b5ca17897071b9818f15bd27 587
-module fn fn.wasm sha256:ed2a7a37817d64f4b35d09e871df80c0680a1bb46e0c87d59b31ae1100e1d45a 3407 kind=1
+span sha256:b5f5d629c2fd070ca0d2b4f83be6db4dda70efaaf6c8702b8d1e7fcc6d000872 645
+module fn fn.wasm sha256:b15fb82418f130d84946a48f714e3489711055d51954a073d994e53dd1176709 3456 kind=1
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "vs.analyzer/ty-sub"
 leaf fn 2 "lookup-value"
@@ -30,12 +30,13 @@ leaf fn 23 "get"
 leaf fn 24 "\x02:preds"
 leaf fn 25 "\x02:slots"
 leaf fn 26 "nth"
-leaf fn 27 "vs.analyzer/ty-resolve-calls-all!"
-leaf fn 28 "vs.analyzer/ty-resolve-calls-live!"
-leaf fn 29 "vs.analyzer/ty-generalize"
-leaf fn 30 "vs.analyzer/ty-scheme-out"
-leaf fn 31 "vs.core/num-sub"
-leaf fn 32 "vs.core/rt-drop-own"
+leaf fn 27 "vs.analyzer/ty-bar"
+leaf fn 28 "vs.analyzer/ty-resolve-calls-all!"
+leaf fn 29 "vs.analyzer/ty-resolve-calls-live!"
+leaf fn 30 "vs.analyzer/ty-generalize"
+leaf fn 31 "vs.analyzer/ty-scheme-out"
+leaf fn 32 "vs.core/num-sub"
+leaf fn 33 "vs.core/rt-drop-own"
 inline vs.analyzer/ty-cs-take
 inline vs.analyzer/ty-resolve-calls!
 inline vs.analyzer/ty-set-preds!

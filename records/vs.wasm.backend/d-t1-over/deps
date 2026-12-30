@@ -1,0 +1,15 @@
+vs.compiler-utils/dsl-list5
+vs.compiler-utils/fresh-label
+vs.core/num-lt
+vs.jit-wasm/-wcoff
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-rung-op
+vs.jit-wasm/w5-t1-over-j
+vs.jit-wasm/w6-mt-long
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core
+vs.wasm.backend/d-emit-rung
+vs.wasm.backend/d-rung-divmod-ab
+vs.wasm.backend/d-t1-door-lo
+vs.wasm.backend/gap!

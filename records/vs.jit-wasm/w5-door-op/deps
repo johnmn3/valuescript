@@ -1,4 +1,4 @@
-vs.core/num-equals
+vs.analyzer/ty-long?
 vs.core/num-ge
 vs.core/num-le
 vs.jit-wasm/call-arg

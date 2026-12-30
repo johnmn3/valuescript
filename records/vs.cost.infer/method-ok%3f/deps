@@ -1,0 +1,11 @@
+clojure.core/identical?
+first
+not
+nth
+second
+vector?
+vs.core/char-count
+vs.core/num-equals
+vs.cost.infer/self-ref?
+vs.macros/and-core
+vs.macros/defn-core

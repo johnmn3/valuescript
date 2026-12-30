@@ -9,7 +9,7 @@ leaf fn 2 "Inst"
 leaf fn 3 "vs.analyzer/scope-local"
 leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/core-dyn-applies?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] :boolean]]]
 caps
 cons alloc
 layout value

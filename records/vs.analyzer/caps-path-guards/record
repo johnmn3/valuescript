@@ -1,0 +1,61 @@
+vs-record 1
+name vs.analyzer/caps-path-guards
+source src/vs/analyzer.vs
+span sha256:35a6d2e5f303476ae0688267c1134ab4f1e9f1f7a5f096ceafb5125224237787 1756
+module fn fn.wasm sha256:3643abdfa72fbd9a1a289457470092ddadc29258f3f10613156d3440abb7328e 7996 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "syntax-quote"
+leaf fn 6 ""
+leaf fn 7 "slurp"
+leaf fn 8 "spit"
+leaf fn 9 "file"
+leaf fn 10 "reader"
+leaf fn 11 "writer"
+leaf fn 12 "input-stream"
+leaf fn 13 "output-stream"
+leaf fn 14 "file-seq"
+leaf fn 15 "delete-file"
+leaf fn 16 "make-parents"
+leaf fn 17 "java.io.File."
+leaf fn 18 "File."
+leaf fn 19 "FileReader."
+leaf fn 20 "FileWriter."
+leaf fn 21 "FileInputStream."
+leaf fn 22 "FileOutputStream."
+leaf fn 23 "vs.core/rt-count-raw"
+leaf fn 24 "vs.core/char-count"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "nth"
+leaf fn 27 "admit-path!"
+leaf fn 28 "vs.cap"
+leaf fn 29 "vs.core/num-lt"
+leaf fn 30 "vs.analyzer/caps-path-guards"
+leaf fn 31 "vs.reader-host/sym"
+leaf fn 32 "read"
+leaf fn 33 "keyword"
+leaf fn 34 "'s "
+leaf fn 35 "str"
+leaf fn 36 "vs.analyzer/accumulator-4"
+leaf fn 37 "vs.analyzer/make-list"
+leaf fn 38 "conj"
+leaf fn 39 "vs.core/rt-supersede"
+leaf fn 40 "vs.analyzer/reader-accum-new"
+leaf fn 41 "vs.analyzer/reader-accum-push"
+leaf fn 42 "vs.analyzer/make-vector"
+leaf fn 43 "vs.analyzer/reader-map"
+leaf fn 44 "vs.analyzer/form-set?"
+leaf fn 45 "vs.reader-host/makeSet"
+inline vs.analyzer/caps-guarded?
+inline vs.analyzer/caps-path-call?
+inline vs.analyzer/caps-quoted?
+inline vs.analyzer/caps-rebuild
+inline vs.analyzer/caps-sym
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :string] [:or :nil t0]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

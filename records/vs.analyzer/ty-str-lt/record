@@ -1,14 +1,14 @@
 vs-record 1
 name vs.analyzer/ty-str-lt
 source src/vs/analyzer.vs
-span sha256:d927a7979a198f9eef7cecef9bd3804b8428ec1cb86cff448a38b2404d2835e3 353
-module fn fn.wasm sha256:3a5dd4e7a1b0417155a7d50209f9b7b4453510cf568e05d72856ff35e90ec5f0 1264 kind=1
-leaf fn 0 "vs.core/rt-count-raw"
-leaf fn 1 "vs.core/char-count"
+span sha256:8213d2151830668cd0a9a2cefc8bd6f2af97ca741f5687caeb0d2caef4d20e31 425
+module fn fn.wasm sha256:a70a86f87ba71babd856bdfb2c5a780c6f54d0f501aac7b03c38d8261dd34a58 2061 kind=1
+leaf fn 0 "vs.core/byte-count"
+leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-scope-open-mark"
 leaf fn 3 "charCodeAt"
 leaf fn 4 "vs.core/rt-lng-bits"
-type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :boolean]]]
+type 1 [:fn [[[:any :call-any] [:any :call-any]] :boolean]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 caps
 cons alloc

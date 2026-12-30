@@ -1,16 +1,18 @@
 vs-record 1
 name vs.jit-wasm/w5-t1-x-idx
 source src/vs/jit_wasm.vs
-span sha256:563dda60a1893115d3a08463d1dfde6581dedf74e741063ba1de93e463bfeabc 274
-module fn fn.wasm sha256:fdfca3000feac7b755b499d990c8001282a064d38f994d28c8c7146be5984b04 2914 kind=1
+span sha256:d1dd04ea557b4b975f985507d5c4b9c777aa22cfbe3ce87672fead0ffad26e11 277
+module fn fn.wasm sha256:77abace3d20eaf0f710b90d69732d3c861dd469db44d71c32fcf1836a161efb9 2523 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "args"
-leaf fn 5 "vs.jit-wasm/ir-get"
-leaf fn 6 "vs.jit-wasm/ir-count"
-leaf fn 7 "slot"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "vs.jit-wasm/ir-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "slot"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op

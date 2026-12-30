@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/caps-param-names
+source src/vs/analyzer.vs
+span sha256:ca7fdf223ea646fb342e1d22045b92cb45f79a173165ae00439d5dee5b4298c2 1511
+module fn fn.wasm sha256:9afbcb7c2cfd432c21eabf591ec58c53f49f1d0be0a6c006c3abdc13704a3cf0 8911 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.analyzer/caps-syms-in"
+leaf fn 7 "vec"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/rt-set-assoc"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-equals"
+inline vs.analyzer/caps-set-into
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t3 :long t4] [:Join t1 t4 t5] [:Join t5 t4 t6] [:Join t6 t4 t7] [:Join t7 t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

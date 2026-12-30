@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/eo-ctor-key-at
+source src/vs/analyzer.vs
+span sha256:27e829e21e464e96182f555a9a7659aef66093b9f57f15031b32aa13adfac910 262
+module fn fn.wasm sha256:1bdc772754b81715492820dce6010ff5cbf8c0740d1065385c1a590c4f192c41 1221 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "name"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer/mx="
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] :long]]]
+typed 0 any,any>long fn$t0
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

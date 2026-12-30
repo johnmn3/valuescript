@@ -1,22 +1,24 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-minmax
 source src/vs/jit_wasm.vs
-span sha256:977b95abbf2c7125fe471822c293a5ddf8b6f7bf33e77e0b5ef0f94fcb338df1 529
-module fn fn.wasm sha256:922e85cd7584e9a4de1aa38d7696b5070f188e2e695a64ff8c467e48e93cfec4 1645 kind=1
+span sha256:55257f0837b01203351f9629370126370e2ae4b8474facfc2ca47007149e5362 545
+module fn fn.wasm sha256:2ea02ed9bef90a7d9dae48fd9617135a971377f4ea6947648ad0588fd7e58f10 1669 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "args"
 leaf fn 3 "vs.jit-wasm/ir-get"
-leaf fn 4 "vs.jit-wasm/w5-emit-rung"
-leaf fn 5 "vs.jit.wasm-builder/local-set"
-leaf fn 6 "vs.jit.wasm-builder/local-get"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 9 "vs.core/num-equals"
+leaf fn 4 "vs.analyzer/ty-long-id"
+leaf fn 5 "vs.jit-wasm/w5-emit-rung"
+leaf fn 6 "vs.jit.wasm-builder/local-set"
+leaf fn 7 "vs.jit.wasm-builder/local-get"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 10 "vs.core/num-equals"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+inline vs.jit-wasm/w6-mt-long
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :keyword]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

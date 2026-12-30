@@ -8,7 +8,7 @@ leaf fn 1 "vs.jit-wasm/windex"
 leaf fn 2 "vs.core/num-int"
 leaf fn 3 "vs.jit-wasm/mb-set-remap"
 leaf fn 4 "vs.jit.wasm-builder/-wasm-buffer-absent?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
 caps
 cons alloc
 layout value

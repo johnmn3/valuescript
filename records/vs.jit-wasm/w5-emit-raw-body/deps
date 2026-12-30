@@ -1,4 +1,5 @@
 nth
+vs.analyzer/ty-long?
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-inc
@@ -17,7 +18,6 @@ vs.jit-wasm/w5-fr-at
 vs.jit-wasm/w5-guard-has?
 vs.jit-wasm/w5-guard-k
 vs.jit-wasm/w5-guard-mask
-vs.jit-wasm/w5-guard-on
 vs.jit-wasm/w5-guard-rank
 vs.jit-wasm/w5-guard-remap-off
 vs.jit-wasm/w5-guard-remap-on

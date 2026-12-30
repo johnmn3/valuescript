@@ -1,0 +1,18 @@
+vs-record 1
+name vs.cost.infer/method-ok?
+source src/vs/cost/infer.vs
+span sha256:d9254fccca542404b5ac79a87d3b89409c313f1b7fd708a8bcc70319a8d97502 367
+module fn fn.wasm sha256:db96dfd38cbfcc89f5b5dd4602621645557fad3bf388cae472da6d43325d7e53 1052 kind=1
+leaf fn 0 "vector?"
+leaf fn 1 "\x02:fn"
+leaf fn 2 "first"
+leaf fn 3 "identical?"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "second"
+leaf fn 7 "nth"
+leaf fn 8 "vs.cost.infer/self-ref?"
+type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :none]] [:fn [[t0] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

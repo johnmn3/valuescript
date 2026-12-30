@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/pl-sink-source
 source src/vs/analyzer.vs
-span sha256:f90bea2e8dd4f391d27e68036ae22c39af1aa29e51c1ca3357bdf262cc92f54e 3279
-module fn fn.wasm sha256:07265baacd419cab97b01e0503115aa195d424b19d5924af1914c27b91a01cb7 9930 kind=1
+span sha256:b4b9b9d812b49f988366981869e261547c28abda906bbe8083f143e92147a111 4702
+module fn fn.wasm sha256:8f35e2fa44eac9aea753a172736eb8c9fc5c3578701e670567c73e4b91d7a77e 10851 kind=1
 leaf fn 0 "vs.analyzer/pl-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -36,22 +36,23 @@ leaf fn 29 "eduction"
 leaf fn 30 "vs.analyzer/accumulator-4"
 leaf fn 31 "vs.analyzer/f1-emit-names-culprit"
 leaf fn 32 "vs.analyzer/f1-site"
-leaf fn 33 "mapv"
-leaf fn 34 "map"
-leaf fn 35 "filterv"
-leaf fn 36 "filter"
-leaf fn 37 "fn*"
-leaf fn 38 "vs.analyzer/pl-call-row"
-leaf fn 39 "vs.core/num-bnot"
-leaf fn 40 "vs.analyzer/reader-accum-new"
-leaf fn 41 "comp"
-leaf fn 42 "vs.analyzer/f1-into-form"
+leaf fn 33 "sequence"
+leaf fn 34 "mapv"
+leaf fn 35 "map"
+leaf fn 36 "filterv"
+leaf fn 37 "filter"
+leaf fn 38 "fn*"
+leaf fn 39 "vs.analyzer/pl-call-row"
+leaf fn 40 "vs.core/num-bnot"
+leaf fn 41 "vs.analyzer/reader-accum-new"
+leaf fn 42 "comp"
+leaf fn 43 "vs.analyzer/f1-into-form"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/pl-on?
 inline vs.analyzer/pl-plain-fn?
 inline vs.analyzer/pl-silent?
 inline vs.analyzer/pl-vec-hof
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-sink-source vs.analyzer/pl-on? System/getenv
 cons alloc

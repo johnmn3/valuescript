@@ -14,7 +14,7 @@ leaf fn 7 "get"
 leaf fn 8 "vs.analyzer-scope/sc-lookup"
 leaf fn 9 "clojure.core"
 inline vs.analyzer/local-head?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:or :nil [:tuple [:any [:no-summary "form-nth"]] [:any [:interop "name"]]] [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :nil [:tuple [:any [:no-summary "form-nth"]] [:any [:interop "name"]]] [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]]]
 caps
 cons alloc
 layout value

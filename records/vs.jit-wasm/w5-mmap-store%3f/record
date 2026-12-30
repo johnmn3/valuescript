@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-mmap-store?
 source src/vs/jit_wasm.vs
-span sha256:af6ada9a6793558f8b689a0033b5423be364f83249858b33fd23b664cd29435f 207
-module fn fn.wasm sha256:8497543504f20eb091e8d0cdd6f9eb834d6e567d6d9116fbcb414ec89cd941e5 2264 kind=1
+span sha256:fecf44b3987ae1e782944770ade2dd65171ff42d0b0e99a810f3b4053b4bd08e 221
+module fn fn.wasm sha256:209196c14c19f4ac65bf40872956fe647dc9241b6c8478b558b55dfe94872d2e 1948 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -14,6 +14,7 @@ leaf fn 7 "args"
 leaf fn 8 "vs.jit-wasm/ir-get"
 leaf fn 9 "vs.jit-wasm/ir-count"
 leaf fn 10 "vs.jit-wasm/w5-rung-mt"
+leaf fn 11 "vs.analyzer/ty-long?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-frame?

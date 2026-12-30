@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-read
 source src/vs/jit_wasm.vs
 span sha256:59a0d4182bad1ca67611a908b408b095729f6c6c121a983fd38a67f247dbdf52 2463
-module fn fn.wasm sha256:d14ab66f7d92554674d38a42e596d4f67bcc669e013b21066768468a61688a47 9089 kind=1
+module fn fn.wasm sha256:84df6df7e0713e5618271357893143263f237a6d407fde4ca4395350edbe33be 9361 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/local-windex"
@@ -12,34 +12,35 @@ leaf fn 5 "vs.jit-wasm/w5-value-mt"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 9 "vs.jit-wasm/w5-emit-rung"
-leaf fn 10 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 11 "vs.jit-wasm/w6-mt-host"
-leaf fn 12 "vs.jit.wasm-builder/local-set"
-leaf fn 13 "vs.jit-wasm/w5-emit-acc-test"
-leaf fn 14 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 15 "vs.jit.wasm-builder/local-get"
-leaf fn 16 "vs.jit.wasm-builder/i32-load"
-leaf fn 17 "vs.jit.wasm-builder/i32-const"
-leaf fn 18 "vs.jit.wasm-builder/i32-sub"
-leaf fn 19 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 22 "vs.jit-wasm/w5-emit-raw-ix-ok"
-leaf fn 23 "vs.jit.wasm-builder/i32-or"
-leaf fn 24 "vs.jit.wasm-builder/if-result-f64"
-leaf fn 25 "vs.jit-wasm/w5-emit-raw-idx"
-leaf fn 26 "vs.jit.wasm-builder/i32-shl"
-leaf fn 27 "vs.jit.wasm-builder/i32-add"
-leaf fn 28 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 29 "vs.jit-wasm/w5-coerce"
-leaf fn 30 "vs.jit-wasm/w5-aget?"
-leaf fn 31 "vs.jit-wasm/w5-emit-aget-tail"
-leaf fn 32 "vs.jit-wasm/-wcoff"
-leaf fn 33 "vs.jit-wasm/wu-fi-d2"
-leaf fn 34 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 35 "vs.jit-wasm/w5-uni-unbox-int"
-leaf fn 36 "vs.jit-wasm/w5-uni-unbox-f64"
+leaf fn 9 "vs.analyzer/ty-scalar?"
+leaf fn 10 "vs.jit-wasm/w5-emit-rung"
+leaf fn 11 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 12 "vs.jit-wasm/w6-mt-host"
+leaf fn 13 "vs.jit.wasm-builder/local-set"
+leaf fn 14 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 15 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 16 "vs.jit.wasm-builder/local-get"
+leaf fn 17 "vs.jit.wasm-builder/i32-load"
+leaf fn 18 "vs.jit.wasm-builder/i32-const"
+leaf fn 19 "vs.jit.wasm-builder/i32-sub"
+leaf fn 20 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 23 "vs.jit-wasm/w5-emit-raw-ix-ok"
+leaf fn 24 "vs.jit.wasm-builder/i32-or"
+leaf fn 25 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 26 "vs.jit-wasm/w5-emit-raw-idx"
+leaf fn 27 "vs.jit.wasm-builder/i32-shl"
+leaf fn 28 "vs.jit.wasm-builder/i32-add"
+leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 30 "vs.jit-wasm/w5-coerce"
+leaf fn 31 "vs.jit-wasm/w5-aget?"
+leaf fn 32 "vs.jit-wasm/w5-emit-aget-tail"
+leaf fn 33 "vs.jit-wasm/-wcoff"
+leaf fn 34 "vs.jit-wasm/wu-fi-d2"
+leaf fn 35 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 36 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 37 "vs.jit-wasm/w5-uni-unbox-f64"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-f64-toint32
@@ -51,7 +52,7 @@ inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-raw-mem
 inline vs.jit-wasm/w5-raw-read-ik
 inline vs.jit-wasm/w5-uni-unbox-bits
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] :keyword]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-raw-read vs.jit-wasm/w5-raw-read-ik vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

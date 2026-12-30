@@ -18,7 +18,7 @@ leaf fn 11 "vs.macros/f1-tag?"
 leaf fn 12 "tag"
 leaf fn 13 "frame"
 inline vs.analyzer/pl-on?
-type 1 [:all [t0] [] [:fn [[t0] :string]]]
+type 1 [:fn [[[:any [:interop "undefined"]]] :string]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-exit vs.analyzer/pl-on? System/getenv
 cons alloc

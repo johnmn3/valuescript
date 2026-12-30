@@ -1,0 +1,4 @@
+atom
+vs.analyzer/ty-exact?
+vs.core/rt-kvmap-own
+vs.macros/defn-core

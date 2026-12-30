@@ -16,7 +16,7 @@ leaf fn 9 "EvalError"
 leaf fn 10 "URIError"
 leaf fn 11 "java.lang.Throwable"
 leaf fn 12 "vs.analyzer-scope/class-name-for"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/class-name-for"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

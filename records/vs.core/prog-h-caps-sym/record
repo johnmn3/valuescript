@@ -1,0 +1,25 @@
+vs-record 1
+name vs.core/prog-h-caps-sym
+source src/vs/core.vs
+span sha256:384fa1042e52fd3cf5d0277c3ca520144f463603ac9e330191afea156a539154 314
+module fn fn.wasm sha256:a96f20e9d9d2e7a289a078cc2ec521faf05c372837ccdd2a6fbd7c60ad75842c 1247 kind=1
+leaf fn 0 "vs.core/prog--meta--1"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/prog-h-var-meta"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "\x02:vs/caps"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/rt-text?"
+leaf fn 7 "vs.core/rt-str-char-at"
+leaf fn 8 "clojure.lang.ILookup"
+leaf fn 9 "valAt"
+leaf fn 10 "vs.core/prog-h-iface-method"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "vs.core/rt-call2"
+leaf fn 13 "vs.core/prog--assoc--3"
+leaf fn 14 "vs.core/prog--with-meta--2"
+inline vs.core/prog--get--2
+type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any :call-any]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,12 +1,11 @@
 vs-record 1
 name vs.jit-wasm/w5-arr-vs
 source src/vs/jit_wasm.vs
-span sha256:901872bcb8b279c2bbdcff588cf7d3b961483de63d92927b125e1bc0c7ca3205 78
-module fn fn.wasm sha256:9862f21656e269335e72a1764a2275912d9b4c93aac3e52e43c09e8743e42dee 957 kind=1
-leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-equals"
+span sha256:4514560474f0d114581f4ab027ef28b0c73be5253f3a99252aab504c11d08c55 94
+module fn fn.wasm sha256:c8a4a55c00f04ffc766a87bc454e883805674324c7b8f38ca2a38e3b629a7e5f 536 kind=1
+leaf fn 0 "vs.analyzer/ty-double?"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "vs.core/num-add"
 inline vs.jit-wasm/w5-rung-s
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "_numboxScratch"]]]]]
 caps

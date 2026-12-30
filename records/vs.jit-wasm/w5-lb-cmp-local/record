@@ -1,9 +1,9 @@
 vs-record 1
 name vs.jit-wasm/w5-lb-cmp-local
 source src/vs/jit_wasm.vs
-span sha256:3e7d2759794115b38a322a742f79f4c80d51d998c52de29915b4883acf0ca397 700
-module fn fn.wasm sha256:191ec9c84071063f22f654ad58d32e8e5e4b0a13b45c814b40504fb72d2e8144 3993 kind=1
-module clo-78e3f05acfca43b2 clo-78e3f05acfca43b2.wasm sha256:e7b16827252fb84ed8b1a8c140966beeedb39bd3aceadb0c8540fdadf947abd7 1488 kind=1 cid=clo-78e3f05acfca43b2 capc=1 argc=2
+span sha256:df1b440f2a605da58d2884f18936316717ba9190436cbaaf5f8ddddfbcd5797d 714
+module fn fn.wasm sha256:85e92e6eb1592933004376674cded0688d68b465a85fbe2299a8433a9b5f7a4a 3331 kind=1
+module clo-4a51169ad6c57b28 clo-4a51169ad6c57b28.wasm sha256:093213ff9d71e2f24f7ca8f45e5c96d1fc7e8c95f2a1842dfbaef21e25be65e2 1145 kind=1 cid=clo-4a51169ad6c57b28 capc=1 argc=2
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -13,21 +13,22 @@ leaf fn 5 "vs.jit-wasm/uni-callee-name"
 leaf fn 6 "vs.jit-wasm/w5-rung-opname"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.core/num-le"
-leaf fn 9 "clo-78e3f05acfca43b2"
+leaf fn 9 "clo-4a51169ad6c57b28"
 leaf fn 10 "vs.jit-wasm/ir-local-slot"
 leaf fn 11 "vs.jit-wasm/w5-env-get"
 leaf fn 12 "vs.jit-wasm/w6-mt-host"
 leaf fn 13 "vs.jit-wasm/w5-rung-mt"
 leaf fn 14 "vs.core/num-lt"
-leaf clo-78e3f05acfca43b2 0 "vs.core/num-equals"
-leaf clo-78e3f05acfca43b2 1 "slot"
-leaf clo-78e3f05acfca43b2 2 "vs.jit-wasm/ir-get"
-leaf clo-78e3f05acfca43b2 3 "vs.core/num-ge"
-leaf clo-78e3f05acfca43b2 4 "vs.jit-wasm/w5-env-get"
-leaf clo-78e3f05acfca43b2 5 "vs.jit-wasm/w6-mt-host"
-leaf clo-78e3f05acfca43b2 6 "vs.jit-wasm/w5-rung-mt"
-leaf clo-78e3f05acfca43b2 7 "vs.core/num-lt"
-leaf clo-78e3f05acfca43b2 8 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.analyzer/ty-long?"
+leaf clo-4a51169ad6c57b28 0 "vs.core/num-equals"
+leaf clo-4a51169ad6c57b28 1 "slot"
+leaf clo-4a51169ad6c57b28 2 "vs.jit-wasm/ir-get"
+leaf clo-4a51169ad6c57b28 3 "vs.core/num-ge"
+leaf clo-4a51169ad6c57b28 4 "vs.jit-wasm/w5-env-get"
+leaf clo-4a51169ad6c57b28 5 "vs.jit-wasm/w6-mt-host"
+leaf clo-4a51169ad6c57b28 6 "vs.jit-wasm/w5-rung-mt"
+leaf clo-4a51169ad6c57b28 7 "vs.core/num-lt"
+leaf clo-4a51169ad6c57b28 8 "vs.analyzer/ty-long?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot

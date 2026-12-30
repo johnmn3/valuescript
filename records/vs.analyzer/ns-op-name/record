@@ -16,7 +16,7 @@ leaf fn 9 "vs.analyzer-scope/bind-scope"
 leaf fn 10 "local"
 leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "reader-symbol-name"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "reader-symbol-name"]]]]]
 caps
 cons alloc
 layout value

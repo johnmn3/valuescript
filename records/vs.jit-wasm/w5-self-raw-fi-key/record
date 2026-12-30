@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-self-raw-fi-key
+source src/vs/jit_wasm.vs
+span sha256:8f70c5b23e8481d03f387de12c9a2fcb6ce986590a9ca4cb9eb8f2194077b2fe 34
+module fn fn.wasm sha256:745551c38f0192790cfe5bd357863d26bafb1800b95ad23b354b5e1b04afdfb3 338 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

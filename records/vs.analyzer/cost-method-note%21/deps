@@ -1,0 +1,17 @@
+clojure.core/identical?
+nil?
+not
+nth
+reader-symbol-name
+reader-symbol?
+string-starts-with?
+vs.analyzer-scope/nsc-name
+vs.analyzer/cost-anode
+vs.analyzer/cost-core
+vs.analyzer/cost-list
+vs.analyzer/user-def-meta?
+vs.core/char-count
+vs.core/num-equals
+vs.core/prog-h-catch?
+vs.cost.infer/note-method!
+vs.macros/defn-core

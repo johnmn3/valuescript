@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/caps-store-done?
+source src/vs/analyzer.vs
+span sha256:299eb8c047c59f5a8610438e45a02990a31c43b041ca9e8d0e077f07b52f1c2b 691
+module fn fn.wasm sha256:1e2ec64134273e59dd1cdf2d1c4ab57a08a048140fbe9c564fcbc9028e16a43d 1837 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "let"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "caps__v"
+leaf fn 6 "caps__w"
+leaf fn 7 "caps__n"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

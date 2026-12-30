@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-var-ix-kind
 source src/vs/jit_wasm.vs
-span sha256:6a7b19768348b465969ed6a5bf8c1785b371a841f581e884f33ea7e28b89f22d 427
-module fn fn.wasm sha256:b827cc9a08e9884ee5a17edab456df15b19503c3c923c5938846cc5230f48aeb 3598 kind=1
+span sha256:1eea7ae7b9d520ff53755695b94cb095135304184436ec9f617a61aebe8198ab 443
+module fn fn.wasm sha256:d0caca6be78d73bacb87da0521a7f8acc715dc957c155eb019941bb0c0de299f 3364 kind=1
 leaf fn 0 "vs.jit-wasm/w5-raw-ix-kind"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -13,6 +13,7 @@ leaf fn 6 "slot"
 leaf fn 7 "vs.jit-wasm/ir-get"
 leaf fn 8 "vs.core/num-ge"
 leaf fn 9 "vs.jit-wasm/w5-env-get"
+leaf fn 10 "vs.analyzer/ty-double?"
 inline vs.jit-wasm/ir-local-slot
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :long]]]
 typed 0 any,any,any>long fn$t0

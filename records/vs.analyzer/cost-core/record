@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/cost-core
 source src/vs/analyzer.vs
-span sha256:78263abb66d9ab42e0202235cd2e6d645682c8363fb1b7b176547c75c71e7d82 2376
-module fn fn.wasm sha256:55a973315abb694a14583242d5f999ad5e73687b763e1590a7b83b9a567c8fd2 8431 kind=1
+span sha256:abc189de8f988154ddbfec94315ed57dca3cb949fecb135d8eaa3309d19fe106 2787
+module fn fn.wasm sha256:77cc17944ff7c643f5b55b7668b96b52d396892df0e7cd770032709eac2bb217 10049 kind=1
 module clo-3eeb37ffdf3450d8 clo-3eeb37ffdf3450d8.wasm sha256:3e34fca4c539db780710e85261d337ee4b4eba3d0328c02a9a6410372f7cce10 512 kind=1 cid=clo-3eeb37ffdf3450d8 capc=1 argc=1
 module clo-74987ef2920fcd21 clo-74987ef2920fcd21.wasm sha256:4452b635d806b5d121d6831c64f854d672c4d274f47b2f55f2a4107796f87baa 354 kind=1 cid=clo-74987ef2920fcd21 capc=1 argc=1
 module clo-6e5b7ac5408da2ff clo-6e5b7ac5408da2ff.wasm sha256:b0b92e2d0ac48f423a7c87dc2f94ce07dbde20c9da753afb88b213450a283667 431 kind=1 cid=clo-6e5b7ac5408da2ff capc=0 argc=1
@@ -76,6 +76,10 @@ leaf fn 65 "\x02:call"
 leaf fn 66 "\x02:self"
 leaf fn 67 "\x02:lcall"
 leaf fn 68 "\x02:other"
+leaf fn 69 "map"
+leaf fn 70 "keys"
+leaf fn 71 "vals"
+leaf fn 72 "\x02:map"
 leaf clo-3eeb37ffdf3450d8 0 "vs.analyzer/js-number?"
 leaf clo-3eeb37ffdf3450d8 1 "vs.analyzer/__vs-anodeViewOf"
 leaf clo-3eeb37ffdf3450d8 2 "vs.analyzer/cost-core"

@@ -13,7 +13,7 @@ leaf fn 6 "vs.jit.wasm-builder/i32-mul"
 leaf fn 7 "vs.jit.wasm-builder/f64-add"
 leaf fn 8 "vs.jit.wasm-builder/f64-sub"
 leaf fn 9 "vs.jit.wasm-builder/f64-mul"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/i32-add"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :keyword]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

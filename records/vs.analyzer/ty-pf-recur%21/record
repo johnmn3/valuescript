@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ty-pf-recur!
+source src/vs/analyzer.vs
+span sha256:dbd3cb2e5f09af6f16683d4973c1304eebbee72f00f5ea8e506c5158ebca6f28 416
+module fn fn.wasm sha256:4f36ac54e993f3d8706bd124fc54eab1d669b26d4b982d2fc0b9c4bf01be3841 1435 kind=1
+leaf fn 0 "\x02:pf"
+leaf fn 1 "get"
+leaf fn 2 "\x02:rkey"
+leaf fn 3 "some?"
+leaf fn 4 "deref"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "conj"
+leaf fn 9 "assoc"
+leaf fn 10 "reset!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t2 t3 [:tuple t4 t5] t6] [:Conj t4 t1 t5] [:Counted t1] [:Counted t7] [:Get t0 [:key :pf] [:or :nil [:atom t2]]] [:Get t0 [:key :rkey] t3] [:Get t2 t3 [:or :nil t8]] [:Join t6 :nil t9] [:Join t9 :nil t10] [:Seqable [:or :nil t8] t4] [:Seqable t8 t7]] [:fn [[t0 t1] :nil]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

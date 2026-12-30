@@ -12,7 +12,7 @@ leaf fn 5 "vs."
 leaf fn 6 "--vs-value/"
 leaf fn 7 "str"
 leaf fn 8 "vs.analyzer-scope/nsc-add-def!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.analyzer-scope/nsc-add-def!"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] :nil]]]
 caps
 cons alloc
 layout value

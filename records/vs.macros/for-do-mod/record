@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/for-do-mod
 source src/vs/macros.vs
 span sha256:f2e10957e091690dd04d7c1337fe70beefe3d3b8a899f0a34f6f0f90e4b29de3 1466
-module fn fn.wasm sha256:14f66ae6710c49fdee5e3a6da09e574a4d8f5cfdaecb024225de8a4bb3d271ea 44073 kind=1
+module fn fn.wasm sha256:849c6a1315540a45714f276dcd96f434998c73af047692a8e56761c6447fec97 43934 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "recur"
 leaf fn 2 "vs.reader-host/sym"
@@ -41,7 +41,6 @@ leaf fn 34 "vs.form-runtime/makeVector"
 leaf fn 35 "concat"
 leaf fn 36 "iter__"
 leaf fn 37 "cons"
-leaf fn 38 "vs.core/num-double"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -51,8 +50,6 @@ inline vs.macros/-throw-err
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 :none :none :string t1 [:or :boolean :nil]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-typed 0 any,any,long,any,any,any>any fn$t0
-typed 1 any,any,double,any,any,any>any fn$t1
 caps
 cons alloc
 layout value

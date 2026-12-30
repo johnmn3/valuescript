@@ -1,13 +1,13 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-bit-door-ok-n
 source src/vs/jit_wasm.vs
-span sha256:ff1c614efad9cade452dc6b9538012ace0d50036b5850f0625fff0ead43ac5a9 225
-module fn fn.wasm sha256:02949799e7851fe4bbbe7778f73a84ddecc9881c8283528f5ee885ce90a314a0 2591 kind=1
+span sha256:073d5be1b7c6cf518f06c1f48065723fe56af7bab4c2df1970aa2e785db99e65 241
+module fn fn.wasm sha256:9ad8d542c5a9a99eaf83d41851bf299084d74f61f68f957906c508809e944f2a 1809 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 4 "vs.analyzer/ty-double?"
 leaf fn 5 "vs.core/num-lt"
 inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :boolean]]]

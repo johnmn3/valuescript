@@ -6,9 +6,8 @@ form-vector?
 nil?
 reader-symbol-name
 reader-symbol?
-vs.analyzer/caps-in?
+vs.analyzer/caps-binders-here
 vs.analyzer/caps-set-into
-vs.analyzer/caps-syms-in
 vs.analyzer/form-set?
 vs.core/num-add
 vs.core/num-gt

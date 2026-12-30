@@ -20,6 +20,7 @@ vs.cost.infer/doms
 vs.cost.infer/m-merge
 vs.cost.infer/m-of
 vs.cost.infer/meta-map
+vs.cost.infer/multi-prep!
 vs.cost.infer/s-find
 vs.cost.infer/session-sigs
 vs.cost.infer/sig-of-cert

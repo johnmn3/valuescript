@@ -43,7 +43,7 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:fn [[:string] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]
+type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-flist6"]]]]
 caps
 cons alloc
 layout none

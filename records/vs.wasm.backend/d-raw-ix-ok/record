@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-raw-ix-ok
 source src/vs/wasm/backend.vs
-span sha256:9205ddbcf111cbed6875a9fece3aff2b4360866abea0b1b0e2eb7e3464eb9465 943
-module fn fn.wasm sha256:2079078023d39f14cd1fdcdc16bd0cbfdafe33a6f9d4e76ec6e2b03444f33cda 2922 kind=1
+span sha256:9e7645cd2b7ab5c01612403e4375929c8a09dba30f1c472126909a4e32b3b487 954
+module fn fn.wasm sha256:7f8ec7f6d725bac4a962a4f505daa25a8544dfae4a5f57aa8fd56ee01a4abeb0 2948 kind=1
 leaf fn 0 "\x01wasm\x00if"
 leaf fn 1 "\x02:-"
 leaf fn 2 "\x02:i32"
@@ -21,13 +21,14 @@ leaf fn 14 "\x02:offset"
 leaf fn 15 "vs.compiler-utils/dsl-list4"
 leaf fn 16 "vs.compiler-utils/dsl-list6"
 leaf fn 17 "vs.wasm.backend/d-guard-test-one"
-leaf fn 18 "vs.wasm.backend/d-emit-rung"
-leaf fn 19 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 20 "vs.core/rt-lng-bits"
-leaf fn 21 "vs.core/num-equals"
+leaf fn 18 "vs.jit-wasm/w6-mt-long"
+leaf fn 19 "vs.wasm.backend/d-emit-rung"
+leaf fn 20 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-equals"
 inline vs.wasm.backend/d-raw-len
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] :long :long [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long :long [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 caps
 cons alloc
 layout value

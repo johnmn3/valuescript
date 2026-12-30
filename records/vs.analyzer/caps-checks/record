@@ -1,12 +1,13 @@
 vs-record 1
 name vs.analyzer/caps-checks
 source src/vs/analyzer.vs
-span sha256:6b564258efcf03b28d9bbfe952b3420d135273d63f70d235cbcaddb4decf4a64 31
-module value value.wasm sha256:0e35c869dea1314a8ec4bbcddb11ed7d1a433fb7c98f845d49697efda547e033 372 kind=2
+span sha256:de1e916c8cc82e01cbc48d2cb79ea106c03f75c87dff2ca2413af6649b54bfbf 37
+module value value.wasm sha256:4b664261d47858bab7dcf6fc444a6ba9b0b5e7949c75c67a342a1c1c1caea04c 392 kind=2
 leaf value 0 "\x02:n"
-leaf value 1 "zipmap"
-leaf value 2 "atom"
-type 1 [:atom [:named {:n :long}]]
+leaf value 1 "\x02:ns"
+leaf value 2 "zipmap"
+leaf value 3 "atom"
+type 1 [:atom [:named {:n :long :ns :long}]]
 caps
 layout none
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

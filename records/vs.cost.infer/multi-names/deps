@@ -1,0 +1,12 @@
+clojure.core/identical?
+conj
+first
+nth
+string?
+vector?
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-inc
+vs.core/num-lt
+vs.macros/and-core
+vs.macros/defn-core

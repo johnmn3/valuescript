@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-over-k?
+source src/vs/jit_wasm.vs
+span sha256:1ebc9335d7d3c37dc21e2e78ea5d23c12b9562127de52e6451c3f8a6577d7dc8 178
+module fn fn.wasm sha256:5bca0b748e5bce32bd1542507af9248a9060f2eaa0bbd3e706511cb24e3b9fe4 1485 kind=1
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "value"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "slot"
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-lit-i32?
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

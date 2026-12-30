@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-typed-site
 source src/vs/jit_wasm.vs
-span sha256:b5d39d58932285c41e1bdef17ea3cdce7b67a55055a67fb28679521a1962e866 278
-module fn fn.wasm sha256:9e4e8caebf850eaa90d4503f09dfb476cd2af8166f48b713d43391601047c204 1337 kind=1
+span sha256:2d836594b25590e076eddb0fa633cb91383902b9814c45279959fd9aa9ccaf4e 453
+module fn fn.wasm sha256:65cb33ab7e864c9db69158f6b7e4ba7b14adf9d6cf6107a30abbf7a387c2d24a 4696 kind=1
 leaf fn 0 "vs.jit-wasm/w5-typed-calls"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,12 +10,33 @@ leaf fn 3 "some?"
 leaf fn 4 "nth"
 leaf fn 5 "identical?"
 leaf fn 6 "vs.jit-wasm/w5-typed-sig"
-leaf fn 7 "vs.jit-wasm/w5-typed-call-fi"
-leaf fn 8 "vs.core/num-ge"
-leaf fn 9 "vs.jit-wasm/w5-typed-park"
-leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 10 "reset!"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.jit-wasm/uni-callee-name"
+leaf fn 14 "vs.jit-wasm/w5-typed-sigs-fn"
+leaf fn 15 "vs.analyzer/ty-typed-sigs"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.jit-wasm/w5-why-cur"
+leaf fn 19 " "
+leaf fn 20 "no-signature"
+leaf fn 21 "str"
+leaf fn 22 "TYPED-OFF"
+leaf fn 23 "println"
+leaf fn 24 "vs.jit-wasm/w5-typed-call-fi"
+leaf fn 25 "no-import"
+leaf fn 26 "vs.jit-wasm/w5-typed-park"
+leaf fn 27 "no-park"
+leaf fn 28 "vs.core/rt-vec-lit"
+inline vs.jit-wasm/w5-rung-why?
+inline vs.jit-wasm/w5-typed-callee?
 inline vs.jit-wasm/w5-typed-calls-of
-type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :nil [:tuple [:any [:no-instance :Seqable "[:tuple :long [:any [:no-summary \"vs.analyzer/ty-typed-sigs\"]]]"]] [:any :ambiguous]]]]]]
+inline vs.jit-wasm/w5-typed-why
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :nil [:tuple [:any [:no-instance :Seqable "[:tuple :long [:any :ambiguous]]"]] [:any :ambiguous]]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-typed-site vs.jit-wasm/w5-typed-sig vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

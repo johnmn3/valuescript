@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ty-long-id
+source src/vs/analyzer.vs
+span sha256:a91dd89e6284a444c111f40fcd3503c3781f3f40373fb0d1f21133e76cf29b1f 25
+module fn fn.wasm sha256:6e0a9882d4f78846ab56f90d532e1db20fee821b29e7d1cd616eccb52b7e7c40 338 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

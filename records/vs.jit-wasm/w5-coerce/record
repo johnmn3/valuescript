@@ -28,7 +28,7 @@ leaf fn 21 "vs.jit-wasm/w5-normalize-float-box"
 leaf fn 22 "vs.jit-wasm/emit-gap"
 inline vs.jit-wasm/w5-unbox-f64-inline
 inline vs.jit-wasm/w5-uni-unbox-i32
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/f64-convert-i32-s"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

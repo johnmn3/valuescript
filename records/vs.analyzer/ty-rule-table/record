@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ty-rule-table
 source src/vs/analyzer.vs
-span sha256:49f3a28dfab4861b9458b60f2a640c2761c9e7c6624e175719a49ef82a592fbb 3620
-module value value.wasm sha256:41c1fac69b37cde76a202b2fb7b52fba64f2c0ce9bef649933da4ac7550b43f2 4389 kind=2
+span sha256:9e5162ad7aef7c51bc9dc5253b2dd69e3fc58ab41ae076cf917b0e4fd032b50a 3979
+module value value.wasm sha256:38492e3d0724326fd8eb630fc6cf3af5289a0cbb0f45c349f63730a6d74afac8 4749 kind=2
 leaf value 0 "lit"
 leaf value 1 "v is a literal of kind k"
 leaf value 2 "v : the ground type of k (null :nil, true/false :boolean, int :long, float :double, string :string, kw :keyword, char :char, regex :regex)"
@@ -30,13 +30,13 @@ leaf value 23 "each init bound to its slot, in order"
 leaf value 24 "(let \xe2\x80\xa6 body) : the type of body"
 leaf value 25 "loop"
 leaf value 26 "binding v fresh; init i; recur feeds f\xe2\x80\xa6"
-leaf value 27 "[:Join i f\xe2\x80\xa6 v] ; each closed component of predicates that feed themselves is solved alone, makers first, by sweeps from :none (each member reads what the sweep has answered), 4 sweeps, else [:any :loop-widen]"
+leaf value 27 "[:Join i f\xe2\x80\xa6 v] ; each closed component of predicates that feed themselves is solved alone, makers first, by sweeps from :none (each member reads what the sweep has answered), 4 sweeps, else [:any :loop-widen]; a variable standing where a caller's value arrives in the type being solved (a parameter) is made by no member, so a component that reads one is not closed"
 leaf value 28 "recur-throw"
 leaf value 29 "recur / throw"
 leaf value 30 ":none"
 leaf value 31 "fn"
 leaf value 32 "params fresh; rest [:or :nil [:seq s]]; body r"
-leaf value 33 "[:fn [[P\xe2\x80\xa6] r]] or [:fn [[P\xe2\x80\xa6 & s] r]]"
+leaf value 33 "[:fn [[P\xe2\x80\xa6] r]] or [:fn [[P\xe2\x80\xa6 & s] r]] ; in a defn's fixed arity the body reads a parameter at v with [:Join P f\xe2\x80\xa6 v], f\xe2\x80\xa6 what the defn's own calls of that arity and its recur outside a loop pass there (v is P when they pass nothing new)"
 leaf value 34 "call-arity"
 leaf value 35 "callee [:fn Ar\xe2\x80\xa6]; n arguments"
 leaf value 36 "the exact fixed arity, else the variadic arity with fixed count <= n (extras unified with its rest element), else [:any [:arity f n]]"

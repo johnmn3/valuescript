@@ -5,6 +5,7 @@ vs.core/num-add
 vs.core/num-gt
 vs.core/num-inc
 vs.core/num-lt
+vs.core/rt-drop-own
 vs.jit-wasm/w5-emit-raw-instance
 vs.jit-wasm/w5-typed-def-qn
 vs.jit-wasm/w5-typed-note!

@@ -1,25 +1,30 @@
 vs-record 1
 name vs.wasm.backend/d-rung-cmp
 source src/vs/wasm/backend.vs
-span sha256:ac257405d77f3ea781ba66550accbf410763e7e9ae641947d7e17241c4b01f06 1121
-module fn fn.wasm sha256:7b521adbe7de81c19dd17f1047fed289b6266c142b5b33c5ea1b42f45fe880bb 7994 kind=1
-leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.wasm.backend/d-rung-eq-door"
-leaf fn 3 "vs.wasm.backend/d-emit-rung"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "\x01wasm\x00<"
-leaf fn 7 "\x01wasm\x00>"
-leaf fn 8 "\x01wasm\x00<="
-leaf fn 9 "\x01wasm\x00>="
-leaf fn 10 "\x01wasm\x00="
-leaf fn 11 "\x01wasm\x00not="
-leaf fn 12 "vs.compiler-utils/dsl-list3"
-leaf fn 13 "\x01wasm\x00f64-convert-i64"
-leaf fn 14 "vs.compiler-utils/dsl-list2"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps
+span sha256:63ab67c1e1fc864f778a97585234d7f54f42c235f180b592b67bd55032e3ec5d 1177
+module fn fn.wasm sha256:ed596df8f43b26d9bef3ed29a1764901b0f6472f55e1c10a59e8bc4c38ee8a9d 5994 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.wasm.backend/d-rung-eq-door"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "vs.analyzer/ty-long?"
+leaf fn 7 "\x01wasm\x00<"
+leaf fn 8 "\x01wasm\x00>"
+leaf fn 9 "\x01wasm\x00<="
+leaf fn 10 "\x01wasm\x00>="
+leaf fn 11 "\x01wasm\x00="
+leaf fn 12 "\x01wasm\x00not="
+leaf fn 13 "vs.compiler-utils/dsl-list3"
+leaf fn 14 "\x01wasm\x00f64-convert-i64"
+leaf fn 15 "vs.compiler-utils/dsl-list2"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-rung-cmp vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

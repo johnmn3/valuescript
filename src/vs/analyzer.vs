@@ -2000,7 +2000,10 @@
             ;; core.vs prog-h-var-meta fills from the var's name when it is read. MEASURED before (pair
             ;; dde1b3739bf83862, test/vs/pkt_declared_def_test.vs): `(declare x) (def x 7)` left
             ;; `(:declared (meta (var x)))` true — the statement was prog-h-def-var!, which leaves the map alone —
-            ;; while `(def x "doc" 7)` and a defn, whose statements store their own map, cleared it
+            ;; while `(def x "doc" 7)` and a defn, whose statements store their own map, cleared it. The third form is
+            ;; the value nil (vs-analyze-literal's null form), not a reader symbol named "nil": a reader-symbol is
+            ;; resolved as a symbol and failed `Unable to resolve symbol: nil` on the kernel ports (pair
+            ;; 4b32278f697575dd's dev-image template build). undecl? implies (nil? vm), so vm is the nil form here.
             undecl? (and (nil? vm) (not declared?) (user-def-meta? ns)
                          (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-declared/" name)))]
         (def-declared-mark!
@@ -2024,7 +2027,7 @@
                         (vs-analyze (if (or vm undecl?)
                                       (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
                                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym))
-                                                                (if vm vm (vs.analyzer/reader-symbol "nil"))))
+                                                                vm))
                                       (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-def-var!" "vs.core")
                                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym)))))
                                     scope ns opts1)))))

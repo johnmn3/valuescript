@@ -1,6 +1,7 @@
 deref
 nth
 reset!
+vs.analyzer/ty-bar
 vs.analyzer/ty-ctr
 vs.analyzer/ty-deps
 vs.analyzer/ty-generalize

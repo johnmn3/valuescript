@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-test-shape?
 source src/vs/jit_wasm.vs
-span sha256:500b2c19b66b4df01133000cfbecd3d9f1f1a6f5963705ae0142d82479433ba4 1162
-module fn fn.wasm sha256:214405e48d208ac5dba146d3feb8380af7bb923e7f74b7fabf59e0fcf65a94fe 7842 kind=1
+span sha256:4e7a4c4d93a09c295781d8cff98c4945c9601b00ee75fe848416a88f4eb771c3 1232
+module fn fn.wasm sha256:7ed217d809c5eb002f360af6b9cbe27db0cb7a647374cb729f6dd6eb9a9e0511 6318 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -19,15 +19,16 @@ leaf fn 12 "vs.core/num-ge"
 leaf fn 13 "vs.core/num-le"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "vs.jit-wasm/w5-rung-mt"
-leaf fn 16 "vs.jit-wasm/-u5-core-name"
-leaf fn 17 "="
-leaf fn 18 "not="
+leaf fn 16 "vs.analyzer/ty-long?"
+leaf fn 17 "vs.jit-wasm/-u5-core-name"
+leaf fn 18 "="
+leaf fn 19 "not="
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-static-env
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rung-test-shape? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

@@ -1,0 +1,67 @@
+vs-record 1
+name vs.cost.infer/multi-sig!
+source src/vs/cost/infer.vs
+span sha256:f63723585cce984a52a5532009ec82a117cc9f9861082aa22c51854b1341e08e 1224
+module fn fn.wasm sha256:a72a6faf9ccedb940621a66736521a78f6ce54006379478f6c2c4b8fa8859956 1920 kind=1
+module clo-2fe5ebf6c85f219f clo-2fe5ebf6c85f219f.wasm sha256:81f547f667c5991c3c872aacde29139741d28d32ba3a6bc821912ba61f7eaa91 1329 kind=1 cid=clo-2fe5ebf6c85f219f capc=0 argc=1
+module clo-edb694d09001f7d0 clo-edb694d09001f7d0.wasm sha256:14522f3d1e5fe5fc827ec6126e0daff7895d509cd189dca5eca5acf3b6d24b15 622 kind=1 cid=clo-edb694d09001f7d0 capc=3 argc=0
+module clo-52e2971b8df46076 clo-52e2971b8df46076.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 cid=clo-52e2971b8df46076 capc=0 argc=1
+module clo-adca136357001dc9 clo-adca136357001dc9.wasm sha256:6ba01998a366314997a1bdf8b1b52c5ac222bbfb3f095bec86d6e4b0f185dbf9 374 kind=1 cid=clo-adca136357001dc9 capc=2 argc=1
+leaf fn 0 "vs.cost.infer/multis"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "\x02:ms"
+leaf fn 5 "vs.cost.infer/v-of"
+leaf fn 6 "identity"
+leaf fn 7 "\x02:kw"
+leaf fn 8 "some?"
+leaf fn 9 "\x02:sig"
+leaf fn 10 "vector?"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/num-integer?"
+leaf fn 13 "vs.core/num-le"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "clo-2fe5ebf6c85f219f"
+leaf fn 17 "vs.cost.infer/v-every?"
+leaf fn 18 "clo-edb694d09001f7d0"
+leaf fn 19 "clo-52e2971b8df46076"
+leaf fn 20 "try-runtime"
+leaf fn 21 "vs.core/rt-win-open"
+leaf fn 22 "vs.core/rt-win-q1"
+leaf fn 23 "vs.core/rt-win-q2"
+leaf fn 24 "clo-adca136357001dc9"
+leaf fn 25 "vs.core/prog-h-state-swap-stmt2"
+leaf clo-2fe5ebf6c85f219f 0 "nth"
+leaf clo-2fe5ebf6c85f219f 1 "string?"
+leaf clo-2fe5ebf6c85f219f 2 ":default"
+leaf clo-2fe5ebf6c85f219f 3 "vs.core/num-not-equals"
+leaf clo-2fe5ebf6c85f219f 4 "vector?"
+leaf clo-2fe5ebf6c85f219f 5 "\x02:fn"
+leaf clo-2fe5ebf6c85f219f 6 "first"
+leaf clo-2fe5ebf6c85f219f 7 "identical?"
+leaf clo-2fe5ebf6c85f219f 8 "vs.core/rt-count-raw"
+leaf clo-2fe5ebf6c85f219f 9 "vs.core/char-count"
+leaf clo-2fe5ebf6c85f219f 10 "second"
+leaf clo-2fe5ebf6c85f219f 11 "vs.cost.infer/self-ref?"
+leaf clo-edb694d09001f7d0 0 "vs.cost.infer/multi-cir"
+leaf clo-edb694d09001f7d0 1 "\x02:callees"
+leaf clo-edb694d09001f7d0 2 "\x02:claims"
+leaf clo-edb694d09001f7d0 3 "\x02:dom"
+leaf clo-edb694d09001f7d0 4 "nth"
+leaf clo-edb694d09001f7d0 5 "map"
+leaf clo-edb694d09001f7d0 6 "vs.core/rt-vec-lit"
+leaf clo-edb694d09001f7d0 7 "vs.core/rt-kvmap-own"
+leaf clo-edb694d09001f7d0 8 "vs.cost.infer/certificate"
+leaf clo-edb694d09001f7d0 9 "vs.cost.infer/parse-cert"
+leaf clo-edb694d09001f7d0 10 "vs.cost.infer/sig-of-cert"
+leaf clo-adca136357001dc9 0 "get"
+leaf clo-adca136357001dc9 1 "\x02:sig"
+leaf clo-adca136357001dc9 2 "assoc"
+inline vs.cost.infer/method-ok?
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

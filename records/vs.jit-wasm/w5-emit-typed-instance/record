@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-typed-instance
 source src/vs/jit_wasm.vs
-span sha256:9b355fb8f5a425e580b54efb1a5a61321a65d6ddeffe7e78aa5f70c3935183c7 1013
-module fn fn.wasm sha256:1b9e60be7f27693249cc820a6b070df4220fb7b242d2d8dde8cbf8f5da3d107b 1750 kind=1
+span sha256:905895d6744c7060024b079f34db58bcec1828070efd3ca963f004ff7f718587 1028
+module fn fn.wasm sha256:63df58058f9b6435ffd567cdd0d8a00b76c676bd9342a2efc34f42245a8521dc 2788 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -13,18 +13,23 @@ leaf fn 6 "vs.jit.wasm-builder/i32-const"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "long"
 leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 11 "double"
-leaf fn 12 "vs.jit.wasm-builder/local-get"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 14 "any"
-leaf fn 15 "vs.core/num-not-equals"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.jit.wasm-builder/patch-uleb5"
-leaf fn 19 "\x02:ok"
+leaf fn 10 "vs.analyzer/ty-long-id"
+leaf fn 11 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 12 "double"
+leaf fn 13 "vs.analyzer/ty-double-id"
+leaf fn 14 "vs.jit.wasm-builder/local-get"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 16 "any"
+leaf fn 17 "vs.core/num-not-equals"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 21 "\x02:ok"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t3] [:Seqable t1 t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2] :keyword]]]
+inline vs.jit-wasm/w6-mt-dbl
+inline vs.jit-wasm/w6-mt-long
+type 1 [:all [t0 t1 t2 t3] [[:Counted t2] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0 t1 :long] :keyword]]]
+typed 0 any,any,long>any fn$t0
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

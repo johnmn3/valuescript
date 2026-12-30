@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-guarded-if
 source src/vs/wasm/backend.vs
-span sha256:c6b3a27d9452f50815736efc9acce7176eb84970238b991723ab96277a7405f5 465
-module fn fn.wasm sha256:ee1e8766de8b14be2edab48a23c7e8a93c87cfac37d2bc6c61dbfc30ca86795f 750 kind=1
+span sha256:94364baebb230fa0bc5c980b9ce0b29f960f95f24cf1f962479385340008f429 539
+module fn fn.wasm sha256:25485c27a5ed4074e9113feb1303e9bb5df95b8253314b14e2dc52474c2151db 790 kind=1
 leaf fn 0 "\x01wasm\x00if"
 leaf fn 1 "\x02:-"
 leaf fn 2 "\x02:i32"
@@ -10,14 +10,15 @@ leaf fn 3 "vs.jit-wasm/w5-guard-mask"
 leaf fn 4 "vs.jit-wasm/w5-guard-smask"
 leaf fn 5 "vs.jit-wasm/w5-guard-amask"
 leaf fn 6 "vs.jit-wasm/w5-guard-dmask"
-leaf fn 7 "vs.wasm.backend/d-guard-test"
-leaf fn 8 "\x01wasm\x00do"
-leaf fn 9 "nth"
-leaf fn 10 "vs.compiler-utils/acc-list"
-leaf fn 11 "vs.compiler-utils/form-conj"
-leaf fn 12 "vs.compiler-utils/dsl-list*"
-leaf fn 13 "vs.compiler-utils/dsl-list6"
-type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+leaf fn 7 "vs.jit-wasm/w5-guard-fmask"
+leaf fn 8 "vs.wasm.backend/d-guard-test-f"
+leaf fn 9 "\x01wasm\x00do"
+leaf fn 10 "nth"
+leaf fn 11 "vs.compiler-utils/acc-list"
+leaf fn 12 "vs.compiler-utils/form-conj"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "vs.compiler-utils/dsl-list6"
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2] [:Seqable t1 t3]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 caps
 cons alloc
 layout none

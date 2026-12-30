@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-has?
 source src/vs/analyzer.vs
-span sha256:02703449a261efe132ff87d2d8aedbab52803baa921cfdd2682f1e2711cd4c06 1257
-module fn fn.wasm sha256:b4a6c041ea1b172c527820523d28c42f29115329bed3f73561c95589c30d3481 4743 kind=1
+span sha256:3e0231c5c2fa4b1551618d84a33b27f26bf6682a1f0e0ff4cd7ae6862a4bebab 2145
+module fn fn.wasm sha256:021fc0a33249c4fc6b1336eec06ccd01fb8708c97ef26a9001e2ba86446b78e3 6125 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -15,13 +15,17 @@ leaf fn 8 "reduce"
 leaf fn 9 "transduce"
 leaf fn 10 "into"
 leaf fn 11 "some"
-leaf fn 12 "count"
-leaf fn 13 "first"
-leaf fn 14 "pipeline-explain"
-leaf fn 15 "vs.analyzer/auto-walk-skip-head?"
-leaf fn 16 "comment"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "vs.core/num-lt"
+leaf fn 12 "every?"
+leaf fn 13 "vs.analyzer/pl-on?"
+leaf fn 14 "mapv"
+leaf fn 15 "filterv"
+leaf fn 16 "count"
+leaf fn 17 "first"
+leaf fn 18 "pipeline-explain"
+leaf fn 19 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 20 "comment"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-lt"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
 caps
 cons alloc

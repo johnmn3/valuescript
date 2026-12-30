@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/cir-kind
 source src/vs/cost/infer.vs
-span sha256:fc4babc5a7571bafd407a865281f8d39ee670eca7f8ebc957f0f943393d69153 501
-module fn fn.wasm sha256:a782b6c396c76b476f3ab229a70c9105089e2f65bf33ba3c305dbf6452afb287 2272 kind=1
+span sha256:131e97a890b3e7bd1f42ef07d8fbd9fd28cbe78a506f4673c377affe5d5d11e3 631
+module fn fn.wasm sha256:f7b10984f72e14057456f8b0cce6fbf2e645d1ff4101fc2eac75d19f1116e2c1 2745 kind=1
 leaf fn 0 "second"
 leaf fn 1 "\x02:var"
 leaf fn 2 "vs.core/num-equals"
@@ -22,6 +22,7 @@ leaf fn 15 "string?"
 leaf fn 16 "atom/"
 leaf fn 17 "vs.core/rt-text-subs3"
 leaf fn 18 "vs.core/rt-text-subs2"
+leaf fn 19 "\x02:if"
 inline vs.cost.infer/s-starts?
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :dom] t1] [:Get t1 :none t2]] [:fn [[t0 :none] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]
 caps

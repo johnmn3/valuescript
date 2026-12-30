@@ -2,13 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-t1-door
 source src/vs/wasm/backend.vs
 span sha256:e25e9f2f893c03e80588db7db205506318ef7aed82f08f2a1d250763a563e150 274
-module fn fn.wasm sha256:f7bc7a18b767847035e9af78bcefb9bda391a772be6c8b6ed1302b33cee099b8 579 kind=1
+module fn fn.wasm sha256:5196f6b835d440ceaa1c0fd2fc3ed362f96078171adb207a182a4b4b1f317e11 641 kind=1
 leaf fn 0 "vs.jit-wasm/w5-t1-door-j"
 leaf fn 1 "vs.jit-wasm/w5-t1-dbl-j?"
 leaf fn 2 "vs.wasm.backend/d-t1-door-d"
-leaf fn 3 "vs.wasm.backend/d-t1-door-l"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-caps
+leaf fn 3 "vs.wasm.backend/d-t1-door-lo"
+inline vs.wasm.backend/d-t1-door-l
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-t1-door vs.jit-wasm/w5-t1-door-j vs.jit-wasm/w5-t1-x-idx vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -8,7 +8,7 @@ leaf fn 1 "vs."
 leaf fn 2 "vs.analyzer/cljs-lowering?"
 leaf fn 3 "vs.analyzer-scope/dotted-class-name?"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/dotted-class-name?"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

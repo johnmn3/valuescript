@@ -16,7 +16,7 @@ leaf fn 9 ".reify__"
 leaf fn 10 "vs.analyzer/java-merge-overloads"
 leaf fn 11 "vs.macros/expand-reify-leg"
 inline vs.analyzer/java-reify-site!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.macros/expand-reify-leg"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

@@ -1,3 +1,4 @@
+vs.analyzer/ty-double?
 vs.core/num-equals
 vs.jit-wasm/-wcoff
 vs.jit-wasm/call-arg
@@ -22,6 +23,7 @@ vs.jit-wasm/w5-op
 vs.jit-wasm/w5-raw-ix-kind
 vs.jit-wasm/w5-raw-mem
 vs.jit-wasm/w5-raw-sv
+vs.jit-wasm/w6-mt-dbl
 vs.jit-wasm/w6-mt-host
 vs.jit-wasm/wu-fi-d3
 vs.jit.wasm-builder/i32-const

@@ -15,6 +15,7 @@ reduce
 reset!
 some?
 vs.analyzer/ty-back-settled!
+vs.analyzer/ty-bar
 vs.analyzer/ty-cs-calls
 vs.analyzer/ty-cs-take
 vs.analyzer/ty-ctr

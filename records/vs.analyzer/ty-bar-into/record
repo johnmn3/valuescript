@@ -1,0 +1,26 @@
+vs-record 1
+name vs.analyzer/ty-bar-into
+source src/vs/analyzer.vs
+span sha256:63792002847f8956cbfeb7803af156a62550f1538067af858d91807abebfdb25 1017
+module fn fn.wasm sha256:460721cf25dffd04ba4583614d140076b58979a3049a229449def32825b85d37 5548 kind=1
+leaf fn 0 "string?"
+leaf fn 1 "vs.analyzer/ty-var?"
+leaf fn 2 "get"
+leaf fn 3 "assoc"
+leaf fn 4 "vector?"
+leaf fn 5 "nth"
+leaf fn 6 ":fn"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.analyzer/ty-bar-into"
+leaf fn 12 ":named"
+leaf fn 13 ":any"
+leaf fn 14 ":struct"
+leaf fn 15 ":key"
+type 1 [:fn [[:none [:or :boolean :nil] :none] :none]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

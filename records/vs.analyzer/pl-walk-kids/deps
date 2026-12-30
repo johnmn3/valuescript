@@ -1,0 +1,8 @@
+deref
+reset!
+vs.analyzer/f1-form-locals
+vs.analyzer/f1-walk-kids
+vs.analyzer/pl-lets
+vs.analyzer/pl-lets-enter
+vs.analyzer/pl-on?
+vs.macros/defn-core

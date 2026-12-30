@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-raw-kind-ok
 source src/vs/wasm/backend.vs
-span sha256:16406abfbb971831fa5ab165b89436ebd5bdaab2451b5b07c55006421e33c94f 866
-module fn fn.wasm sha256:e13addb138e07262c6984a096533c7959f39e0c6bc9639d0fa364721757be3a4 2478 kind=1
+span sha256:e7a6af5e38cf942808609fe7b231eb020491f127878462fd9fb65a954e434718 880
+module fn fn.wasm sha256:a85377db2d56b292ebb806867e6932591daa5e183f36799d3d312cf4648f0794 2321 kind=1
 leaf fn 0 "\x01wasm\x00bit-or"
 leaf fn 1 "\x01wasm\x00<u"
 leaf fn 2 "\x01wasm\x00-"
@@ -15,13 +15,14 @@ leaf fn 8 "\x01wasm\x00bit-and"
 leaf fn 9 "\x01wasm\x00f64-convert-i32"
 leaf fn 10 "\x01wasm\x00i32-trunc-sat-f64-s"
 leaf fn 11 "vs.compiler-utils/dsl-list2"
-leaf fn 12 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 13 "\x01wasm\x00i32-wrap-i64"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-equals"
+leaf fn 12 "vs.analyzer/ty-long?"
+leaf fn 13 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 14 "\x01wasm\x00i32-wrap-i64"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-equals"
 inline vs.wasm.backend/d-raw-kind2
 inline vs.wasm.backend/d-raw-kind=
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 caps
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

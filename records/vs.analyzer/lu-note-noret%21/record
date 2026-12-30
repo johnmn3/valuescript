@@ -24,7 +24,7 @@ leaf fn 17 "vs.analyzer/lu-arity-notes!"
 leaf fn 18 "vs.core/num-lt"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-noret-push!
-type 1 [:all [t0 t1] [] [:fn [[:string :nil [:or :nil t0] [:or :nil t1]] :nil]]]
+type 1 [:all [t0] [] [:fn [[:string :nil [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :nil]]]
 caps
 cons alloc
 layout value

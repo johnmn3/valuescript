@@ -1,33 +1,12 @@
 vs-record 1
 name vs.analyzer/caps-value-row
 source src/vs/analyzer.vs
-span sha256:77f3e68e90b77e531f7ba67e308e736d483a387261d86a2be2733df86a81d627 796
-module fn fn.wasm sha256:154c6f22ff2c83c0152012799af8508e9648a93ccd361bdd46e2581e04b759b6 2843 kind=1
-leaf fn 0 "vs.analyzer/caps-binders"
-leaf fn 1 "vs.analyzer/caps-value-syms"
-leaf fn 2 "vs.core/rt-setof-own"
-leaf fn 3 "vs.core/rt-count-raw"
-leaf fn 4 "vs.core/char-count"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "nth"
-leaf fn 7 "contains?"
-leaf fn 8 "/"
-leaf fn 9 "str"
-leaf fn 10 "vs.analyzer-scope/nsc-name"
-leaf fn 11 "vs.analyzer/eo-entries-of"
-leaf fn 12 "vs.analyzer/caps-row-of"
-leaf fn 13 "caps"
-leaf fn 14 "keyword"
-leaf fn 15 "get"
-leaf fn 16 "vec"
-leaf fn 17 "vs.core/rt-set-assoc"
-leaf fn 18 "identity"
-leaf fn 19 "vs.analyzer/caps-label-of"
-leaf fn 20 "vs.analyzer/caps-csv-names"
-leaf fn 21 "vs.core/rt-drop-own"
-inline vs.analyzer/caps-set-into
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
+span sha256:73643714e7e3ecd0bfd1d34a9f5b08370f70a4ff745170019c7983241cc6c5f6 75
+module fn fn.wasm sha256:1af9bcbcf0a8e2dc8682794d7ad7595fdfdc17730b3fa89501cc61afef8a6647 416 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
+leaf fn 1 "vs.analyzer/caps-value-row-in"
+type 1 [:all [t0 t1 t2 t3] [[:Seqable t2 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:or :nil t2]]]]
 caps
 cons alloc
-layout value
+layout none
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

@@ -1,0 +1,12 @@
+assoc
+conj
+deref
+get
+nil?
+not
+nth
+reset!
+some?
+vs.core/char-count
+vs.core/num-equals
+vs.macros/defn-core

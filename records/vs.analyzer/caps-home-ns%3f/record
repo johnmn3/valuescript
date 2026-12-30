@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/caps-home-ns?
+source src/vs/analyzer.vs
+span sha256:1e403eb6e10eb254bae385bc68cca1a3061d8f2de4856acc9b786696c5cb7ca3 184
+module fn fn.wasm sha256:78bc3c771904e1d3cf7e714039317ed9c772c521f78cbbeaa170d1ba60c5b701 625 kind=1
+leaf fn 0 "vs.core"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.cap"
+leaf fn 3 "vs.host.roots"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

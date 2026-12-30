@@ -30,7 +30,7 @@ leaf fn 23 "vs.analyzer/accumulator-3"
 leaf fn 24 "vs.analyzer/make-list"
 leaf fn 25 "vs.analyzer/f1-fn-purity"
 inline vs.analyzer/f1-local?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Join :string [:or :nil t7] [:or :nil t7]] [:Join :string t2 t3] [:Join :string t4 t5] [:Join :string t5 t6] [:Join [:or :nil :string] t11 t8] [:Join [:or :nil t1] :string t9] [:Join [:or :nil t7] :string t11] [:Join t3 :string [:or :nil t1]] [:Join t8 :string t2] [:Join t8 [:or :nil :string] t4] [:Join t9 [:or :nil t1] [:or :nil t10]]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 caps
 cons alloc
 layout value

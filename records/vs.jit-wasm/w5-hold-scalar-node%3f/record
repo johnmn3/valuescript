@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-hold-scalar-node?
 source src/vs/jit_wasm.vs
 span sha256:f91cdb0903f5f704587804e5f1939fb9f83f5c16a156bb129aefb355adb3a7fc 539
-module fn fn.wasm sha256:ca71e3b0d38b2f58980dd8b3f6195614300bc06b3bd14df238dc9a8c8e05713d 6573 kind=1
+module fn fn.wasm sha256:aa12e27a70648cb1ea5d41c66e324bf6af72d31f9e5a1312618f6d3ae29445b2 5365 kind=1
 module meta meta.wasm sha256:6fde32dea40ef1b69dd18387f635a39587dd63ec0c677d66e608b26b72df1fd2 695 kind=0
 leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 1 "vs.core/num-ge"
@@ -14,16 +14,17 @@ leaf fn 6 "vs.jit-wasm/w5-f3-read-mask"
 leaf fn 7 "reset!"
 leaf fn 8 "vs.core/num-bnot"
 leaf fn 9 "vs.jit-wasm/w5-rung-mt"
-leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.analyzer/ty-scalar?"
 leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "args"
 leaf fn 13 "vs.jit-wasm/ir-get"
 leaf fn 14 "vs.jit-wasm/ir-count"
-leaf fn 15 "vs.jit-wasm/-u5-core-name"
-leaf fn 16 "+"
-leaf fn 17 "*"
-leaf fn 18 "vs.jit-wasm/w5-num-node?"
-leaf fn 19 "vs.jit-wasm/w5-nilbool-node?"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.jit-wasm/-u5-core-name"
+leaf fn 17 "+"
+leaf fn 18 "*"
+leaf fn 19 "vs.jit-wasm/w5-num-node?"
+leaf fn 20 "vs.jit-wasm/w5-nilbool-node?"
 leaf meta 0 "vs.jit-wasm/w5-hold-scalar-node?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

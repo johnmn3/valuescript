@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-str2-long?
 source src/vs/jit_wasm.vs
-span sha256:8210c29aca9679c59961b2bcd3db050159cbe531bab983635a36c9410e5f7e6f 227
-module fn fn.wasm sha256:b9aebaedcb97df0acca21d7ce809706875ce218e9d1f20f0a8ba5c5f703c155d 1892 kind=1
+span sha256:129e1ae4b01834af83ff6d3558b6e0f33cb163069e27dfa62e37c299b7e4cb88 241
+module fn fn.wasm sha256:758c58828ca777ed58db4a552360a8547d56a64dac9bdce07aa4b857fe091385 1574 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -11,6 +11,7 @@ leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.jit-wasm/uni-callee-name"
 leaf fn 6 "vs.core/rt-str2-door"
 leaf fn 7 "vs.jit-wasm/w5-rung-mt"
+leaf fn 8 "vs.analyzer/ty-long?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]

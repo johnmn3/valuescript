@@ -1,17 +1,18 @@
 vs-record 1
 name vs.jit-wasm/w5-t1-feed-ok?
 source src/vs/jit_wasm.vs
-span sha256:4279be7bfa302630247e91966a060644e979b74e583487413fd4c2f146f7e666 346
-module fn fn.wasm sha256:eb6adb486557ba2972ee816639ce984b001a2d87c2fc1b5bcd07b62de10cd8fb 1691 kind=1
+span sha256:343740be9dc5e80fe52aab03c846ec80fc879864801a2ad77e217028380e11b3 555
+module fn fn.wasm sha256:231a4a342045ec1eba3fe90d47e12a4e028dd960f9b88ae8364c7d365f23c82f 2286 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w7i-refs-slot?"
 leaf fn 4 "vs.jit-wasm/w5-t1-x-idx"
 leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "args"
-leaf fn 7 "vs.jit-wasm/-wcoff"
-leaf fn 8 "vs.core/num-ge"
+leaf fn 6 "vs.jit-wasm/w5-t1-over-d"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/-wcoff"
+leaf fn 9 "vs.core/num-ge"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-local-slot
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]

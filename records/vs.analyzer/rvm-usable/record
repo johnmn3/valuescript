@@ -13,7 +13,7 @@ leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.analyzer/rvm-bare?"
 leaf fn 8 "vs.analyzer/rvm-clash?"
 leaf fn 9 "vs.analyzer/reader-accum-push"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5]] [:fn [[[:or :nil t0] t1 [:or :nil t2] t3 t4 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4]] [:fn [[[:or :nil t0] t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2 t3 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

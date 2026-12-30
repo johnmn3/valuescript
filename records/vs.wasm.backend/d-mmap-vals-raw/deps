@@ -6,5 +6,6 @@ vs.core/num-inc
 vs.core/num-lt
 vs.jit-wasm/call-arg
 vs.jit-wasm/ir-call-argc
+vs.jit-wasm/w6-mt-long
 vs.macros/defn-core
 vs.wasm.backend/d-emit-rung

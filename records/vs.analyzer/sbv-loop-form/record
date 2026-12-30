@@ -25,7 +25,7 @@ leaf fn 18 "loop*"
 leaf fn 19 "vs.analyzer/accumulator-2"
 leaf fn 20 "vs.analyzer/mx-acc-onto"
 leaf fn 21 "vs.analyzer/make-list"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/sbv-loop-form vs.analyzer/sbv-loop-plan vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
 cons alloc

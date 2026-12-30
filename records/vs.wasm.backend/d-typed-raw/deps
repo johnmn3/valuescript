@@ -2,6 +2,7 @@ nil?
 not
 nth
 some?
+vs.analyzer/ty-long?
 vs.compiler-utils/acc
 vs.compiler-utils/acc+
 vs.compiler-utils/acc-list
@@ -11,9 +12,12 @@ vs.compiler-utils/form-conj
 vs.compiler-utils/pair-form
 vs.core/num-add
 vs.core/num-equals
+vs.core/num-ge
 vs.core/num-inc
 vs.core/num-lt
+vs.core/rt-drop-own
 vs.jit-wasm/ir-body
+vs.jit-wasm/multi-maxarity
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/param-count
 vs.jit-wasm/w5-guard-has?
@@ -24,9 +28,12 @@ vs.jit-wasm/w5-guard-rank
 vs.jit-wasm/w5-guard-remap-off
 vs.jit-wasm/w5-guard-remap-on
 vs.jit-wasm/w5-rung-mt
+vs.jit-wasm/w5-self-raw-env-for
 vs.jit-wasm/w5-typed-raw-noted?
 vs.jit-wasm/w5-typed-raw-slots
 vs.jit-wasm/w5-typed-raw-watch!
+vs.jit-wasm/w5-typed-self-of
+vs.jit-wasm/w6-mt-long
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

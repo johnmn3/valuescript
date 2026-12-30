@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ty-pf-feed!
+source src/vs/analyzer.vs
+span sha256:1b1952e70e5f046ab65f75a8a9ca43ccabe623827a0c90ee08aa3714f01d17c6 434
+module fn fn.wasm sha256:195671f8a7093892484cb900a30aad75c68dd37a183db5cafe7880a72ae3f2af 1432 kind=1
+leaf fn 0 "\x02:pf"
+leaf fn 1 "get"
+leaf fn 2 "nth"
+leaf fn 3 "some?"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "deref"
+leaf fn 7 "conj"
+leaf fn 8 "assoc"
+leaf fn 9 "reset!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t3 t4 [:tuple t5 t6] t7] [:Conj t8 t2 t6] [:Counted t2] [:Counted t4] [:Get t0 [:key :pf] [:or :nil [:atom t3]]] [:Get t3 t4 [:or :nil t9]] [:Join :nil t10 t5] [:Join [:tuple] t10 t8] [:Seqable t1 t4] [:Seqable t9 t10]] [:fn [[t0 t1 t2] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

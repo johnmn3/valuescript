@@ -1,0 +1,8 @@
+nil?
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-gt
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/uni-callee-name
+vs.jit-wasm/w5-typed-sigs
+vs.macros/defn-core

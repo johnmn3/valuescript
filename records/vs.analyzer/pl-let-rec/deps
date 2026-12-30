@@ -1,0 +1,13 @@
+deref
+form-count
+form-nth
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/f1-local?
+vs.analyzer/pl-lets
+vs.core/num-equals
+vs.core/num-lt
+vs.core/num-sub
+vs.macros/defn-core

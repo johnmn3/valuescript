@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/caps-force-fn?
+source src/vs/analyzer.vs
+span sha256:de9be8ed8eaf5572adf6e34d5fb29b5d683d4bac36b6b039dcfb55388c7edecc 1000
+module fn fn.wasm sha256:5a679ea80f925f50d137fa52e54ba96b1e965998173f1e2d13149900cfbd19a2 8682 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "js-nth"
+leaf fn 3 "fn"
+leaf fn 4 "x__dfr"
+leaf fn 5 "if"
+leaf fn 6 "vs.core"
+leaf fn 7 "deferred-text?"
+leaf fn 8 "materialise-text!"
+leaf fn 9 "file-range?"
+leaf fn 10 "fr-materialise-lines"
+inline vs.analyzer/caps-core-call1?
+inline vs.analyzer/caps-head-named?
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

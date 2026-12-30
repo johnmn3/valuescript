@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-analyze-list-tail2
 source src/vs/analyzer.vs
-span sha256:d44420acb34d836d76477738bea0fb92ce3ecd5aac7707ac9712087c806fbb10 11606
-module fn fn.wasm sha256:84614c4e990f7644fc560cb7414bb28ae1654322db79efd2fb0ed00b40b82978 20165 kind=1
+span sha256:982b13610b5233d156c78b1aa8825d680e719f4fe70e1c24f5590195bff83ade 11634
+module fn fn.wasm sha256:b157dbe70c203730f4cbb0a712befb2509bb80f946b92078ffaa3392553cc3cc 20208 kind=1
 leaf fn 0 "vs.analyzer/opt-allow-unresolved"
 leaf fn 1 "vs.analyzer/ns-op-name"
 leaf fn 2 "vs.analyzer-scope/sc-parent"
@@ -111,6 +111,7 @@ leaf fn 104 "callee__v"
 leaf fn 105 "vs.analyzer/accumulator-2"
 leaf fn 106 "vs.analyzer/make-vector"
 leaf fn 107 "vs.analyzer/vs-analyze-call"
+leaf fn 108 "vs.analyzer/cost-method-note!"
 inline vs.analyzer/agg-shift-refers!
 inline vs.analyzer/gd-get-call?
 inline vs.analyzer/gd-nth-call?
@@ -122,7 +123,7 @@ inline vs.analyzer/td-assoc-call?
 inline vs.analyzer/td-conj-call?
 inline vs.analyzer/value-call-form
 inline vs.analyzer/value-call?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
 caps
 cons alloc
 layout value

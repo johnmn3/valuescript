@@ -15,7 +15,7 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "forName"
 leaf fn 10 "vs.interop/for-name"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "string-concat-3"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:any [:no-summary "string-concat-3"]]]]]
 caps
 cons alloc
 layout value

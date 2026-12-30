@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-sc-raw-mt?
 source src/vs/jit_wasm.vs
 span sha256:5d660fbe8c341365f8c28d0e8ef9669fd70a2d5e70d09501806ff8d30f80b399 77
-module fn fn.wasm sha256:b210857c42da2203b46326d6d56f252c8ac62014530ec2508c547e183dce5f56 1826 kind=1
+module fn fn.wasm sha256:8391783c0e47fced5bb6317346640bd695b4069d9dab015edfdcb06febeeb072 1156 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.analyzer/ty-scalar?"
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps

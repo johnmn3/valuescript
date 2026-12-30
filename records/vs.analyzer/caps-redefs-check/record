@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/caps-redefs-check
+source src/vs/analyzer.vs
+span sha256:8335eb014641f9d089921146754903b5a8a96e762812878aff79b05027c1b2b7 844
+module fn fn.wasm sha256:771f3d9b289cb76657087f88538947e5a9f84cb59fdb17a9533b3bdce4a4c88f 1627 kind=1
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "caps__w"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "admit-store!"
+leaf fn 9 "vs.core"
+leaf fn 10 "vs.core/rt-setof-own"
+leaf fn 11 "vs.analyzer/caps-value-row-in"
+leaf fn 12 "vec"
+leaf fn 13 "hash-set"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "with-redefs"
+leaf fn 16 "vs.analyzer/accumulator-4"
+leaf fn 17 "let"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "vs.analyzer/accumulator-3"
+inline vs.analyzer/caps-row-form
+inline vs.analyzer/caps-sym
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Seqable t1 t4] [:Seqable t4 [:any [:no-summary "form-nth"]]]] [:fn [[t0 t1 t2 t3 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

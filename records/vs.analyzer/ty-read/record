@@ -24,7 +24,7 @@ leaf clo-15c2f24c54ef70c8 0 "java.lang.Throwable"
 leaf clo-15c2f24c54ef70c8 1 "vs.core/prog-h-catch?"
 leaf clo-15c2f24c54ef70c8 2 "throw-error"
 inline vs.analyzer/ty-bad?
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+type 1 [:fn [[[:any :call-any]] [:any [:no-instance :Seqable "[:tuple]"]]]]
 caps
 cons alloc
 layout value

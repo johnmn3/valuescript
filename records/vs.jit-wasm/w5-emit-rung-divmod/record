@@ -1,48 +1,18 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-divmod
 source src/vs/jit_wasm.vs
-span sha256:ded9399672f1c552090af8b90ea688839769efdeb85e8cedfdfb45d84d31c44b 2103
-module fn fn.wasm sha256:7bd3481a48c23245c715c16950e135bcf318f6a979a2e7af78c0f9b7202018ce 4601 kind=1
-leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.jit-wasm/-wcoff"
-leaf fn 3 "vs.core/num-lt"
-leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "args"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "vs.jit-wasm/w5-emit-rung"
-leaf fn 8 "vs.jit.wasm-builder/local-set"
-leaf fn 9 "vs.jit.wasm-builder/local-get"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 11 "vs.jit.wasm-builder/if-result"
-leaf fn 12 "w5-emit-box-local (double)"
-leaf fn 13 "w5-emit-box-local (long)"
-leaf fn 14 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 15 "lookup-value"
-leaf fn 16 "deref"
-leaf fn 17 "some?"
-leaf fn 18 "^:unboxed "
-leaf fn 19 ": a scalar is boxed at "
-leaf fn 20 "str"
-leaf fn 21 "\x02:def"
-leaf fn 22 "\x02:at"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "ex-info"
-leaf fn 25 "throw-error"
-leaf fn 26 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 27 "vs.jit-wasm/wu-fi-d2"
-leaf fn 28 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 30 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 31 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 32 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 33 "vs.core/rt-lng-bits"
-leaf fn 34 "vs.core/num-equals"
+span sha256:a4d1167e6b4c4b4702c577a950d6edb1795d3fa2258904cf9599861dfa6d9add 301
+module fn fn.wasm sha256:c0879ff5cd30656a11d423c9b1a1ae8c79789273a5022191202df88662bdd2ae 947 kind=1
+leaf fn 0 "vs.jit-wasm/-wcoff"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.jit-wasm/emit-gap"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.analyzer/ty-long-id"
+leaf fn 6 "vs.jit-wasm/w5-emit-rung"
+leaf fn 7 "vs.jit-wasm/w5-emit-rung-divmod-tail"
 inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/w5-emit-box-local
-inline vs.jit-wasm/w5-i64-const
-inline vs.jit-wasm/w5-op
-inline vs.jit-wasm/w5-rung-s
+inline vs.jit-wasm/w6-mt-long
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 cons alloc

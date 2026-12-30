@@ -24,7 +24,7 @@ leaf fn 17 "vs.wasm.backend/d-w6k-emit-coll-root-p"
 leaf fn 18 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/d-w6k-emit-handle-p
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 caps
 cons alloc
 layout none

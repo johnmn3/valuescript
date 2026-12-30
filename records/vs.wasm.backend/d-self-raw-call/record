@@ -1,0 +1,61 @@
+vs-record 1
+name vs.wasm.backend/d-self-raw-call
+source src/vs/wasm/backend.vs
+span sha256:a441242b22bda18b865d1416e230d8220139a636b30ee2b95edd3428384fd23c 1443
+module fn fn.wasm sha256:8c6cd55eec0db01c952541f03df85daf27a2430cc28a6f45122b306cf50842af 3047 kind=1
+module clo-5a2e04a3a57d9ee8 clo-5a2e04a3a57d9ee8.wasm sha256:9f0daff26fdcb566e49f6e4696c25f46ce656add080507fa32403c8bac50aaa8 766 kind=1 cid=clo-5a2e04a3a57d9ee8 capc=4 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w5-typed-self-of"
+leaf fn 2 "vs.jit-wasm/w5-self-raw-fi"
+leaf fn 3 "vs.jit-wasm/numbox-scratch"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "l"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.jit-wasm/w5-self-raw-n"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.wasm.backend/gap-mode"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 18 "UNI-GAP"
+leaf fn 19 "d-self-raw-call#0"
+leaf fn 20 "println"
+leaf fn 21 "vs.jit-wasm/emit-gap"
+leaf fn 22 "\x02:dsl-gap"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "throw-error"
+leaf fn 25 "identity"
+leaf fn 26 "clo-5a2e04a3a57d9ee8"
+leaf fn 27 "vs.compiler-utils/form-range"
+leaf fn 28 "\x01wasm\x00typed-self"
+leaf fn 29 "vs.compiler-utils/dsl-list3"
+leaf fn 30 "vs.compiler-utils/form-concat"
+leaf fn 31 "vs.compiler-utils/dsl-list*"
+leaf fn 32 "\x01wasm\x00do"
+leaf fn 33 "\x01wasm\x00when"
+leaf fn 34 "\x01wasm\x00unreachable"
+leaf fn 35 "vs.compiler-utils/dsl-list1"
+leaf clo-5a2e04a3a57d9ee8 0 "args"
+leaf clo-5a2e04a3a57d9ee8 1 "vs.jit-wasm/ir-get"
+leaf clo-5a2e04a3a57d9ee8 2 "nth"
+leaf clo-5a2e04a3a57d9ee8 3 "long"
+leaf clo-5a2e04a3a57d9ee8 4 "vs.core/num-equals"
+leaf clo-5a2e04a3a57d9ee8 5 "vs.jit-wasm/w6-mt-long"
+leaf clo-5a2e04a3a57d9ee8 6 "vs.wasm.backend/d-emit-rung"
+leaf clo-5a2e04a3a57d9ee8 7 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/call-arg
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/gap!
+inline vs.wasm.backend/rung-s
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-self-raw-call vs.wasm.backend/gap! vs.wasm.backend/gap-why? vs.jit.runtime-abi/uni-frame-env-mode System/getenv
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

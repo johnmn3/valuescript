@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-str-operand
 source src/vs/jit_wasm.vs
 span sha256:d45a374973d963fe12f704f9e6c6c43c59870a5bef89268b83298a9726538a9d 207
-module fn fn.wasm sha256:112bb1e3224317a267c3a36277f447eeb43f8a6d217a0fc33b1a734dd3ce282f 2272 kind=1
+module fn fn.wasm sha256:0eea6101989edaa4905c511965fda5c9e86c1e356f192eae393c602bd2bc68b9 2361 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -12,8 +12,9 @@ leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.jit-wasm/emit-gap"
 leaf fn 7 "vs.jit.wasm-builder/i32-const"
 leaf fn 8 "\x02:emitted"
-leaf fn 9 "vs.jit-wasm/w5-emit-rung"
-leaf fn 10 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 9 "vs.analyzer/ty-scalar?"
+leaf fn 10 "vs.jit-wasm/w5-emit-rung"
+leaf fn 11 "vs.jit-wasm/w5-emit-as-boxed"
 inline vs.jit-wasm/w1-emit-interned
 inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-emit-as

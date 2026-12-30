@@ -2,17 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-emit-bit-operand-at
 source src/vs/jit_wasm.vs
 span sha256:cc1631e7a8c26458d9653e52c6cb34ac4343d53c698d3859157e0992dba3b573 337
-module fn fn.wasm sha256:2fcb38868effa96079bf1a438445d38757b1994337c6c0a86a2f1a98f42c6f10 2108 kind=1
+module fn fn.wasm sha256:40e56d9baf983524171e07f12c04fe42f3f28a9f7dd86c94669e0bfc4b3200b6 1638 kind=1
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "vs.jit-wasm/w5-emit-rung"
-leaf fn 4 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 6 "vs.jit-wasm/uni-flag"
-leaf fn 7 "vs.jit-wasm/w6-mt-host"
-leaf fn 8 "vs.jit-wasm/w5-uni-unbox-int"
-leaf fn 9 "\x02:ok"
+leaf fn 3 "vs.analyzer/ty-scalar?"
+leaf fn 4 "vs.jit-wasm/w5-emit-rung"
+leaf fn 5 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "vs.jit-wasm/uni-flag"
+leaf fn 8 "vs.jit-wasm/w6-mt-host"
+leaf fn 9 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 10 "\x02:ok"
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-f64-toint32
 inline vs.jit-wasm/w5-uni-unbox-bits

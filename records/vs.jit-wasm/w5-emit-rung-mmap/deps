@@ -1,4 +1,4 @@
-vs.core/num-equals
+vs.analyzer/ty-long?
 vs.core/num-lt
 vs.core/rt-drop-own
 vs.jit-wasm/-wcoff
@@ -19,6 +19,7 @@ vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/w5-op
 vs.jit-wasm/w5-rung-mt
 vs.jit-wasm/w6-mt-host
+vs.jit-wasm/w6-mt-long
 vs.jit.wasm-builder/if-result
 vs.jit.wasm-builder/local-get
 vs.jit.wasm-builder/local-set

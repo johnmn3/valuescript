@@ -1,38 +1,47 @@
 vs-record 1
 name vs.wasm.backend/d-door-f64
 source src/vs/wasm/backend.vs
-span sha256:317aaedb0135a92571711ec390c407f7f51d0bfb44a86ccc88d0b6e9951e6923 978
-module fn fn.wasm sha256:310d8b841826fbd9b5cc42bcd0c53b9f9e339bbf47e56decb50d3866e95558ef 3773 kind=1
+span sha256:b9992fb781870ef1f466fd7679cf5de9782a7952fe608efa84725cfefb49e9b0 1015
+module fn fn.wasm sha256:21576e1a79808957a7408e8739228865e6a8779a7f12d86acf41a0bc45fe4a31 4387 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.jit-wasm/w5-rung-mt"
-leaf fn 5 "vs.wasm.backend/d-emit-rung"
-leaf fn 6 "\x01wasm\x00f64-convert-i64"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
-leaf fn 8 "\x01wasm\x00f64-load"
-leaf fn 9 "vs.jit-wasm/local-windex"
-leaf fn 10 "l"
-leaf fn 11 "str"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "\x02:offset"
-leaf fn 14 "vs.compiler-utils/dsl-list4"
-leaf fn 15 "\x01wasm\x00+"
-leaf fn 16 "\x01wasm\x00i32-load"
-leaf fn 17 "\x01wasm\x00shl"
-leaf fn 18 "vs.wasm.backend/d-raw-idx"
-leaf fn 19 "vs.compiler-utils/dsl-list3"
-leaf fn 20 "vs.jit-wasm/w5-door-op"
-leaf fn 21 "\x01wasm\x00-"
-leaf fn 22 "\x01wasm\x00*"
-leaf fn 23 "vs.wasm.backend/d-door-f64"
-leaf fn 24 "vs.core/num-lt"
+leaf fn 5 "vs.analyzer/ty-double?"
+leaf fn 6 "vs.jit-wasm/w6-mt-dbl"
+leaf fn 7 "vs.wasm.backend/d-emit-rung"
+leaf fn 8 "\x01wasm\x00f64-convert-i64"
+leaf fn 9 "vs.jit-wasm/w6-mt-long"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "\x01wasm\x00f64-load"
+leaf fn 12 "vs.jit-wasm/local-windex"
+leaf fn 13 "l"
+leaf fn 14 "str"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "\x02:offset"
+leaf fn 17 "vs.compiler-utils/dsl-list4"
+leaf fn 18 "args"
+leaf fn 19 "vs.jit-wasm/ir-get"
+leaf fn 20 "\x01wasm\x00+"
+leaf fn 21 "\x01wasm\x00i32-load"
+leaf fn 22 "\x01wasm\x00shl"
+leaf fn 23 "vs.wasm.backend/d-raw-idx"
+leaf fn 24 "vs.compiler-utils/dsl-list3"
+leaf fn 25 "vs.jit-wasm/ir-count"
+leaf fn 26 "vs.jit-wasm/w5-door-op"
+leaf fn 27 "\x01wasm\x00-"
+leaf fn 28 "\x01wasm\x00*"
+leaf fn 29 "vs.wasm.backend/d-door-f64"
+leaf fn 30 "vs.core/num-lt"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-door-f64 vs.jit-wasm/w5-door-leaf vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

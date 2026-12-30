@@ -1,0 +1,11 @@
+vs-record 1
+name vs.cost.infer/multis
+source src/vs/cost/infer.vs
+span sha256:99756bf5dcb29b818fff4093e624ac72b65f2bff38cbc513f143eac88c464702 32
+module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
+leaf value 0 "vs.core/rt-kvmap-own"
+leaf value 1 "atom"
+type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
+caps
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

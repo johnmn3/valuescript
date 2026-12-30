@@ -1,0 +1,5 @@
+vs.compiler-utils/dsl-list6
+vs.macros/defn-core
+vs.wasm.backend/d-dbl-test
+vs.wasm.backend/d-long-test
+vs.wasm.backend/lsym

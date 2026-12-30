@@ -48,7 +48,7 @@ leaf clo-1c8be7ed9e826544 1 "get"
 leaf clo-b0270718b183105b 0 "\x02:rows"
 leaf clo-b0270718b183105b 1 "get"
 inline vs.cost.infer/v-from
-type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t0 t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t1 [:map [:any :union-width] [:any :union-width]] t4] [:Seqable t0 t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
 layout value

@@ -1,25 +1,30 @@
 vs-record 1
 name vs.analyzer/caps-narrow-binding
 source src/vs/analyzer.vs
-span sha256:b019e5f3aa704f63eca990981f836b8020e3cb8be0a89f7e7f890fd21d5f637c 934
-module fn fn.wasm sha256:817896d21091aa8ebc17b014e3be4e95f3586768e88e2a819fc78d6caf738c15 1055 kind=1
+span sha256:7cd3dd4e175cb7bc8e794a5b9a102c400cb68fc4d873acec6e7bb7660325bfb6 1117
+module fn fn.wasm sha256:23032d99d5f636e94b54fc78a6a91a6e420f21d052d42bc36eec9510aadc0940 1179 kind=1
 leaf fn 0 "*ceiling*"
 leaf fn 1 "vs.cap"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "vs.analyzer/reader-accum-push"
-leaf fn 5 "narrow"
-leaf fn 6 "ceiling"
-leaf fn 7 "quote"
-leaf fn 8 "vs.analyzer/accumulator-2"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "vs.analyzer/accumulator-3"
-leaf fn 11 "binding"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "vs.core/rt-count-raw"
-leaf fn 14 "vs.core/char-count"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "nth"
+leaf fn 4 "if"
+leaf fn 5 "nil?"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "top"
+leaf fn 10 "vs.analyzer/accumulator-4"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "narrow"
+leaf fn 13 "ceiling"
+leaf fn 14 "quote"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "binding"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.core/rt-count-raw"
+leaf fn 19 "vs.core/char-count"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "nth"
 inline vs.analyzer/caps-sym
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps

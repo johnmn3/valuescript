@@ -11,7 +11,7 @@ leaf fn 4 "--vs-field/"
 leaf fn 5 "substring-from"
 leaf fn 6 "str"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-defs-has?"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value

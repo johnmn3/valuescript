@@ -1,0 +1,28 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-guard-test-f
+source src/vs/jit_wasm.vs
+span sha256:62f57275db683fa10ca012cf59fd69689894e3827c1914dc6a46bb39582cf32f 719
+module fn fn.wasm sha256:76205247d5f36b73965dbc9702bf8c95ed8ea4760a4f8ef4da247fcdbf2380ac 8184 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit-wasm/w5-emit-guard-test-one"
+leaf fn 2 "vs.jit-wasm/w5-emit-guard-test-str"
+leaf fn 3 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 4 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 5 "vs.jit.wasm-builder/local-get"
+leaf fn 6 "vs.jit.wasm-builder/i32-load"
+leaf fn 7 "vs.jit.wasm-builder/i32-const"
+leaf fn 8 "vs.jit.wasm-builder/i32-eq"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 11 "vs.jit-wasm/w5-emit-long-test"
+leaf fn 12 "vs.jit-wasm/w5-emit-dbl-test"
+leaf fn 13 "vs.jit.wasm-builder/i32-and"
+leaf fn 14 "vs.core/num-bnot"
+inline vs.jit-wasm/w5-emit-guard-test-arr
+inline vs.jit-wasm/w5-emit-guard-test-dbl
+inline vs.jit-wasm/w5-guard-has?
+type 1 [:all [t0] [] [:fn [[t0 :long :long :long :long :long] :nil]]]
+typed 0 any,long,long,long,long,long>any fn$t0
+caps
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

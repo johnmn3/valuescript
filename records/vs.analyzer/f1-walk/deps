@@ -12,7 +12,6 @@ reset!
 vs.analyzer/auto-walk-skip-head?
 vs.analyzer/f1-emit-names-culprit
 vs.analyzer/f1-emit-names-ok?
-vs.analyzer/f1-form-locals
 vs.analyzer/f1-into-form
 vs.analyzer/f1-into2
 vs.analyzer/f1-reduce2
@@ -42,6 +41,8 @@ vs.analyzer/pl-row-emit
 vs.analyzer/pl-rows
 vs.analyzer/pl-sink-source
 vs.analyzer/pl-thread-walk
+vs.analyzer/pl-transduce-lit
+vs.analyzer/pl-walk-kids
 vs.core/num-equals
 vs.core/num-gt
 vs.macros/cond-core

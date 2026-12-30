@@ -1,3 +1,5 @@
+reset!
+vs.analyzer/ty-bar
 vs.analyzer/ty-gen
 vs.analyzer/ty-pend
 vs.analyzer/ty-set-preds!

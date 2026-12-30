@@ -1,0 +1,25 @@
+vs-record 1
+name vs.cost.infer/note-multi!
+source src/vs/cost/infer.vs
+span sha256:b1a709c7d445b7304dafa17c31d07d44a510429f7eedf526405192e9fd6a62e3 217
+module fn fn.wasm sha256:1307195d69027d051add0fddd345983e7822850e8628186621c75fc508821cc8 581 kind=1
+module clo-e2a16ebbcb3368ec clo-e2a16ebbcb3368ec.wasm sha256:4d92ab001f7348be289f2a190294de2b80e58731905ae51a6f7b995db01a6547 490 kind=1 cid=clo-e2a16ebbcb3368ec capc=2 argc=1
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "vs.cost.infer/multis"
+leaf fn 4 "lookup-value"
+leaf fn 5 "clo-e2a16ebbcb3368ec"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+leaf clo-e2a16ebbcb3368ec 0 "\x02:kw"
+leaf clo-e2a16ebbcb3368ec 1 "\x02:ms"
+leaf clo-e2a16ebbcb3368ec 2 "get"
+leaf clo-e2a16ebbcb3368ec 3 "vs.cost.infer/v-of"
+leaf clo-e2a16ebbcb3368ec 4 "\x02:sig"
+leaf clo-e2a16ebbcb3368ec 5 "vs.core/rt-kvmap-own"
+leaf clo-e2a16ebbcb3368ec 6 "assoc"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+caps
+cons alloc
+layout none
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

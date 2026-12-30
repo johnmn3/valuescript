@@ -1,0 +1,10 @@
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/caps-syms-in
+vs.core/num-equals
+vs.core/rt-set-assoc
+vs.core/rt-setof-own
+vs.macros/defn-core

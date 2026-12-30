@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-sp-f1-takes?
 source src/vs/analyzer.vs
-span sha256:231bc0508151f4f0fcab36de2339351b642600b83fa6d7fbb4fa1fff5231b9d2 690
-module fn fn.wasm sha256:efabef98341c6e3c3525fd8023e7f6152ae8f2fb844dc9553abe5b194766175c 3223 kind=1
+span sha256:6504562fd117874f59a29ea2bb567fe288fc08847bd6b9acbc3e9dc123f712c0 1470
+module fn fn.wasm sha256:201b011c8fcb9e81a35ba40443a93db0567b7271165b805332d546ab8d6617e4 3397 kind=1
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,9 +23,11 @@ leaf fn 16 "vs.core/num-gt"
 leaf fn 17 "range"
 leaf fn 18 "vs.analyzer/f1-core-head?"
 leaf fn 19 "vec"
+leaf fn 20 "vs.analyzer/pl-cursor"
+leaf fn 21 "gen"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-on?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] :boolean]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-sp-f1-takes? vs.analyzer/f1-on? System/getenv
 cons alloc

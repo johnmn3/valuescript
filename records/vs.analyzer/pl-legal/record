@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/pl-legal
 source src/vs/analyzer.vs
-span sha256:77803b23aaa55e910842b1c9e5918f64c788c100b2fb381fef68b34b696a238f 637
-module fn fn.wasm sha256:8d5fb0fb64f41f49adb64935aae9b52c9808f8168846c689b3b7f0784d161dc3 2322 kind=1
+span sha256:cab5e00f98ec77ea5a151b6f078cb7e7c4cb0a02f0a050db8d7b50be9cee2f19 682
+module fn fn.wasm sha256:16e1bb50fd5744e148f9408624112503dac0a4886da317de23c41631a353a50b 2371 kind=1
 leaf fn 0 "vs.analyzer/pl-stage-rows"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -12,8 +12,9 @@ leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "silent-stages"
 leaf fn 7 "vs.core/rt-vec-lit"
 leaf fn 8 "vs.analyzer/pl-call-row"
-leaf fn 9 "throwing-stages-silent-rf"
-leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 9 "vs.analyzer/pl-reads-all?"
+leaf fn 10 "throwing-stages-silent-rf"
+leaf fn 11 "vs.core/rt-drop-own"
 inline vs.analyzer/pl-row-within?
 inline vs.analyzer/pl-silent?
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] t3 [:or :nil t4]] [:tuple [:or :nil :string] [:or :long :nil] [:or :long :nil]]]]]

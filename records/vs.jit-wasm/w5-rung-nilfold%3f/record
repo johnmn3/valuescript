@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-nilfold?
 source src/vs/jit_wasm.vs
 span sha256:bb10d4d4f3b9b2d34e24e36b4c41e35fbbc9fe758aa8660addade47486f62c61 1082
-module fn fn.wasm sha256:fa4ca75c345ba24244b5fd8a17527d385f5cf2e1c549d8fc9518e3086f4a698c 3372 kind=1
+module fn fn.wasm sha256:b485f5f4a8e4dcbb562d74fd7a526baf442d2f793dbe67f73f234d5e5ad4a96f 2698 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -22,6 +22,7 @@ leaf fn 15 "reduced?"
 leaf fn 16 "clojure.core/reduced?"
 leaf fn 17 "clojure.core/nil?"
 leaf fn 18 "vs.jit-wasm/w5-rung-mt"
+leaf fn 19 "vs.analyzer/ty-scalar?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc

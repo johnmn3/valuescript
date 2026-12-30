@@ -2,16 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-aset-stmt-vt
 source src/vs/jit_wasm.vs
 span sha256:7c065c52326f482e4915a203e3c9822c86cfb70f850c4ea16aeb92a80772727e 365
-module fn fn.wasm sha256:24ee49c588ae66d7a06bbb1b8de6738b2f8985d55a7657c88c44edec2865f936 2902 kind=1
+module fn fn.wasm sha256:f70a8de47d2cc24c5dc69f394a56fb6778ebfa1d6faadec44dba3ad31612ee3d 2310 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.jit-wasm/w5-rung-mt"
-leaf fn 6 "vs.jit-wasm/w5-door-tree?"
-leaf fn 7 "vs.jit-wasm/w5-value-mt"
-leaf fn 8 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 6 "vs.analyzer/ty-scalar?"
+leaf fn 7 "vs.jit-wasm/w5-door-tree?"
+leaf fn 8 "vs.jit-wasm/w5-value-mt"
+leaf fn 9 "vs.jit-wasm/w5-nilbool-kind"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-type?

@@ -16,7 +16,7 @@ leaf fn 9 "vs.compiler-utils/acc-list"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-double"
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2] [[:Arith :add :long t1 t2] [:Arith :mul :long t0 t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+type 1 [:all [t0 t1 t2] [[:Arith :add :long t1 t2] [:Arith :mul :long t0 t1]] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
 caps

@@ -1,0 +1,52 @@
+vs-record 1
+name vs.analyzer/caps-binders-here
+source src/vs/analyzer.vs
+span sha256:30cb2ada20f1febae4ce007b7b99e04b849623a84c9d3d75933244ff5dc54054 1016
+module fn fn.wasm sha256:b9fc00b4d7cc5f89efa3799560ffe5212eb13a3d960f457858bbe028415d3a16 8750 kind=1
+leaf fn 0 "let"
+leaf fn 1 "let*"
+leaf fn 2 "loop"
+leaf fn 3 "loop*"
+leaf fn 4 "when-let"
+leaf fn 5 "if-let"
+leaf fn 6 "when-some"
+leaf fn 7 "if-some"
+leaf fn 8 "when-first"
+leaf fn 9 "doseq"
+leaf fn 10 "for"
+leaf fn 11 "dotimes"
+leaf fn 12 "with-open"
+leaf fn 13 "with-local-vars"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "nth"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "js-nth"
+leaf fn 20 "vs.analyzer/caps-pair-names"
+leaf fn 21 "vs.core/rt-setof-own"
+leaf fn 22 "fn"
+leaf fn 23 "fn*"
+leaf fn 24 "defn"
+leaf fn 25 "defn-"
+leaf fn 26 "defmacro"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.analyzer/caps-param-names"
+leaf fn 29 "defmethod"
+leaf fn 30 "reify"
+leaf fn 31 "deftype"
+leaf fn 32 "defrecord"
+leaf fn 33 "extend-type"
+leaf fn 34 "extend-protocol"
+leaf fn 35 "proxy"
+leaf fn 36 "letfn"
+leaf fn 37 "catch"
+leaf fn 38 "as->"
+leaf fn 39 "vs.core/rt-set-assoc"
+leaf fn 40 "vs.core/num-gt"
+inline vs.analyzer/caps-in?
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
+caps
+cons alloc
+layout value
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

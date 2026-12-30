@@ -1,0 +1,10 @@
+first
+get
+nth
+second
+some?
+vs.core/num-equals
+vs.cost.infer/kind-of
+vs.macros/and-core
+vs.macros/case-core
+vs.macros/defn-core
