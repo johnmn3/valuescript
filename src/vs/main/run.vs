@@ -802,8 +802,13 @@
                     (fs/mkdirs (str rd "/units"))
                     (fs/write-file (str rd "/units/" l ".src") (:old u))
                     (fs/write-file (str lay "/" l) (:text u)))
-                  (let [files (mapv (fn [u] (let [l (:logical u)]
-                                              {:logical l :nsf (when (contains? loaded l)
+                  (let [;; the files that stand and whose names a loaded one may take whole: their ns form is needed too (names-given).
+                        ;; MEASURED before (2026-12-30): it was nil, the names were declared in no namespace, and the edit of a file with
+                        ;; `:refer :all` was refused, `Unable to resolve symbol: twice in this context`, and the program linked whole
+                        whole (let [taken (taken-whole (into {} (map (fn [u] [(:logical u) (:all u)]) units)) loaded)]
+                                (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))
+                        files (mapv (fn [u] (let [l (:logical u)]
+                                              {:logical l :nsf (when (or (contains? loaded l) (contains? whole l))
                                                                  (or (:nsf (get edited l)) (ses/ns-form (ses/split-forms (fs/read-text (str lay "/" l))))))})) units)
                         fns (into {} (map (fn [l] [l (let [now (some-> (get edited l) :digs set)]
                                                        (keep (fn [d] (when (and (= "f" (:kind d)) (not (contains? stale (:name d))) (or (nil? now) (contains? now (:dig d)))) (:name d)))
@@ -824,10 +829,7 @@
                         hv (if (empty? loaded) true
                                (do (fs/write-file (str rd "/harvest.loaded") (str/join (map (fn [l] (str (if-let [e (get edited l)] (count (remove (had l) (:digs e))) 0) " " l "\n"))
                                                                                          (filter loaded (map :logical units)))))
-                                   (reach-harvest! ctx img key lay rec (fn [more] (inc-steps rd lay rec img files loaded fns
-                                                                              (let [taken (taken-whole (into {} (map (fn [u] [(:logical u) (:all u)]) units)) loaded)]
-                                                                                (into {} (keep (fn [u] (when (and (contains? taken (:logical u)) (not (contains? loaded (:logical u))) (not= "user" (:ns u))) [(:logical u) (:ns u)])) units)))
-                                                                              (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
+                                   (reach-harvest! ctx img key lay rec (fn [more] (inc-steps rd lay rec img files loaded fns whole (stream-bundle ctx) (j/java-builtin ctx) more)) (stream-bundle ctx) (= (count loaded) (count units)) stamp!)))
                         _ (when (string? hv) (fs/rm-rf hv))
                         _ (when-not hv (fs/write-file (str rd "/partial") texts-mark))
                         none (none-of rd)
