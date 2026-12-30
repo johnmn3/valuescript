@@ -1,4 +1,5 @@
 ;; vs-test-timeout: 300
+;; vs-test-core: vs
 (ns u7-axiom-pins-test
   "Unit 7 (docs/type-system/U7-cost-certificates.md §2.5, §3 step 1): every row of vs.cost.axioms/rows is MEASURED
    here, by the deftest its :pin names. A row is read from the code its :why cites; this file is where that reading
