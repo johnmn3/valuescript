@@ -636,6 +636,11 @@
 (defn meanings "each unit's mark (unit-marks): {logical mark}" [ctx units]
   (into {} (map (fn [[l m]] [l (:mark m)]) (unit-marks ctx units))))
 
+(defn- record-files "the files the records in the folder d say they come from, a set" [d]
+  (set (keep (fn [n] (some (fn [l] (when (str/starts-with? l "source ") (subs l 7)))
+                           (butlast (str/split (or (fs/read-text (str d "/" n "/record")) "") #"\n" 5))))
+             (or (fs/list-names d) []))))
+
 (defn meaning-check!
   "The records of every unit whose mark (meanings) is not the one they were compiled under are set aside, and the marks kept
    beside them (<rd>/meanings, `<mark> <logical>` lines) -> the logical names of the units that have none now. A record is
@@ -647,37 +652,54 @@
    under, then the namespace's lines of <rd>/empty), and what lies there comes back when its marks are the ones of this
    launch. MEASURED before (2026-12-27, usermanager): the records were deleted before the compile that replaces them had
    succeeded; it was refused, and the old text's 272 definitions were compiled again too.
+   A file's records are those that say it is their source, in whatever folder: it may define names in a second namespace, and
+   a rest arm or a body of its own has a marked name (`%01va<ns>`, `%01hb<ns>`), a folder beside. The closures (`_`) stay:
+   each is named by its content. MEASURED before (2026-12-30): the folder of the file's own namespace alone was set aside; of a
+   file that makes q/h after `(ns q)` and got a second (in-ns 'q), q/h stood and its form's other record was gone, and the
+   write that followed was refused at every launch (RECORDS-LOST d.vs q/h)
    The marks of these units are taken out first and written last, and records with no mark are never set aside: a launch
    stopped between compiles them again and never reads one under another's mark"
   [ctx rd rec units now]
   (let [f (str rd "/meanings") aside (str rd "/moved") empties (str rd "/empty")
-        old (into {} (keep (fn [l] (let [i (.indexOf l " ")] (when (pos? i) [(subs l (inc i)) (subs l 0 i)])))
-                           (str/split-lines (or (fs/read-text f) ""))))
+        said (fn [l] (let [i (.indexOf l " ")] (when (pos? i) [(subs l (inc i)) (subs l 0 i)])))
+        old (into {} (keep said (str/split-lines (or (fs/read-text f) ""))))
         moved (filterv (fn [u] (not= (get old (:logical u)) (get now (:logical u)))) units)
         put! (fn [m] (when (fs/write-file (str f ".tmp") (str/join (map (fn [[l m]] (str m " " l "\n")) (sort-by first m))))
                        (fs/rename (str f ".tmp") f)))
-        nss (set (map :ns moved))
-        of (fn [n] (sort (map :logical (filter (fn [u] (= n (:ns u))) units))))
+        own (fn [d] (map :logical (filter (fn [u] (= d (ses/esc (:ns u)))) units)))
         marks (fn [m ls] (when (every? m ls) (str/join (map (fn [l] (str (m l) " " l "\n")) ls))))
         back (when (seq moved)
                (put! (apply dissoc old (map :logical moved)))
                (fs/mkdirs aside)
-               (vec (mapcat (fn [n]
-                              (let [ls (of n) d (str rec "/" (ses/esc n)) a (str aside "/" (ses/esc n)) note (str a ".marks") t (str a ".tmp")
-                                    [was were] (str/split (or (fs/read-text note) "") #"--\n" 2)
-                                    back? (and (some? were) (= was (marks now ls)) (fs/directory? a))
-                                    here (when (fs/directory? d) (marks old ls))
-                                    lines (filter (fn [l] (contains? (set ls) (subs l (inc (.indexOf l " "))))) (str/split-lines (or (fs/read-text empties) "")))]
-                                (fs/unlink note)
-                                (fs/rm-rf t)
-                                (if here (fs/rename d t) (fs/rm-rf d))
-                                (when back? (fs/rename a d))
-                                (lines-of-files empties (set ls) (when back? (remove (fn [l] (= l "")) (str/split-lines were))))
-                                (when here
-                                  (fs/rm-rf a)
-                                  (when (fs/rename t a) (fs/write-file note (str here "--\n" (str/join (map (fn [l] (str l "\n")) lines))))))
-                                (when back? ls)))
-                            nss)))]
+               (let [went (set (map :logical moved))
+                     from (into {} (map (fn [d] [d (record-files (str rec "/" d))]) (remove (fn [d] (= d "_")) (or (fs/list-names rec) []))))
+                     notes (into {} (keep (fn [x] (when (str/ends-with? x ".marks")
+                                                    [(subs x 0 (- (count x) 6)) (str/split (or (fs/read-text (str aside "/" x)) "") #"--\n" 2)]))
+                                          (or (fs/list-names aside) [])))
+                     dirs (sort (into (set (map (fn [u] (ses/esc (:ns u))) moved))
+                                      (concat (keep (fn [[d ls]] (when (some went ls) d)) from)
+                                              (keep (fn [[d [was]]] (when (some went (map first (keep said (str/split-lines was)))) d)) notes))))
+                     none (remove (fn [l] (= l "")) (str/split-lines (or (fs/read-text empties) "")))
+                     of-files (fn [ls lines] (filter (fn [l] (contains? ls (subs l (inc (.indexOf l " "))))) lines))
+                     gone (into went (mapcat own dirs))
+                     again (vec (keep (fn [n]
+                                        (let [d (str rec "/" n) a (str aside "/" n) note (str a ".marks") t (str a ".tmp")
+                                              ls (sort (into (get from n #{}) (own n)))
+                                              [was were] (get notes n)
+                                              kept (into {} (keep said (str/split-lines (or was ""))))
+                                              back? (and (some? were) (every? kept (own n)) (every? (fn [[l m]] (= m (get now l))) kept) (fs/directory? a))
+                                              here (when (fs/directory? d) (marks old ls))]
+                                          (fs/unlink note)
+                                          (fs/rm-rf t)
+                                          (if here (fs/rename d t) (fs/rm-rf d))
+                                          (when back? (fs/rename a d))
+                                          (when here
+                                            (fs/rm-rf a)
+                                            (when (fs/rename t a) (fs/write-file note (str here "--\n" (str/join (map (fn [l] (str l "\n")) (of-files (set ls) none)))))))
+                                          (when back? [(own n) (str/split-lines were)])))
+                                      dirs))]
+                 (lines-of-files empties gone (distinct (of-files gone (mapcat second again))))
+                 (mapcat first again)))]
     (when (seq moved) (put! (merge old now)))
     (vec (remove (set back) (map :logical moved)))))
 

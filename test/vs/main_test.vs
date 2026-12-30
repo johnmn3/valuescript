@@ -595,8 +595,9 @@
         a (unit "a.vs" "a" "(ns a (:require [liba :refer [f]]))" g)
         put! (fn [n] (fs/mkdirs (str rec "/" n "/g")) (fs/write-file (str rec "/" n "/g/record") "r"))
         held? (fn [n] (fs/file? (str rec "/" n "/g/record")))
+        check (fn [c us] (run/meaning-check! c rd rec us (run/meanings c us)))
         ;; the units compiled again when `from` was kept and `to` is run
-        moved (fn [c1 from c2 to] (fs/rm-rf rd) (fs/mkdirs rd) (run/meaning-check! c1 rd rec from) (run/meaning-check! c2 rd rec to))]
+        moved (fn [c1 from c2 to] (fs/rm-rf rd) (fs/mkdirs rd) (check c1 from) (check c2 to))]
     (is (= [] (moved ctx [a] ctx [a])))
     (is (= [] (moved ctx [a] ctx [(update a :forms conj "(defn h [] 1)" "(println (h))")])) "another definition")
     (is (= [] (moved ctx [a] (assoc ctx :report-of "/a.vs") [(assoc-in a [:forms 0] "(ns a (:require [liba :refer [f]] [vs.cohost.report]))")]))
@@ -612,30 +613,43 @@
       (is (= [] (moved ctx [c1 all] ctx [(assoc-in c1 [:forms 1] "(defn other [] 2)") all]))))
     ;; the records of the file that moved are gone, the others stand; a tree with no marks was made by an older front
     (moved ctx [a] ctx [a]) (put! "a") (put! "b")
-    (run/meaning-check! ctx rd rec [a (unit "b.vs" "b" "(ns b)" g)])
+    (check ctx [a (unit "b.vs" "b" "(ns b)" g)])
     (is (= [true false] [(held? "a") (held? "b")]))
     (put! "b")
-    (is (= [] (run/meaning-check! ctx rd rec [a])) "a file that is not in this launch keeps its mark")
-    (is (= [] (run/meaning-check! ctx rd rec [a (unit "b.vs" "b" "(ns b)" g)])))
+    (is (= [] (check ctx [a])) "a file that is not in this launch keeps its mark")
+    (is (= [] (check ctx [a (unit "b.vs" "b" "(ns b)" g)])))
     (is (= [true true] [(held? "a") (held? "b")]))
     ;; set aside, not gone: a launch whose compile never finished leaves them, and the text they were made of takes them back
     (let [b1 (unit "b.vs" "b" "(ns b)" g) b2 (unit "b.vs" "b" "(ns b (:require [libb :as l]))" g)
           empties (fn [] (fs/read-text (str rd "/empty")))]
       (fs/write-file (str rd "/empty") "d1 a.vs\nd2 b.vs\n")
-      (is (= ["b.vs"] (run/meaning-check! ctx rd rec [a b2])))
+      (is (= ["b.vs"] (check ctx [a b2])))
       (is (= [true false "d1 a.vs\n"] [(held? "a") (held? "b") (empties)]))
-      (is (= [] (run/meaning-check! ctx rd rec [a b1])) "the first text again: its records again")
+      (is (= [] (check ctx [a b1])) "the first text again: its records again")
       (is (= [true true "d1 a.vs\nd2 b.vs\n"] [(held? "a") (held? "b") (empties)]))
       ;; both kept, each under its own marks
-      (run/meaning-check! ctx rd rec [a b2]) (put! "b") (fs/write-file (str rec "/b/g/record") "second")
-      (is (= [] (run/meaning-check! ctx rd rec [a b1])))
+      (check ctx [a b2]) (put! "b") (fs/write-file (str rec "/b/g/record") "second")
+      (is (= [] (check ctx [a b1])))
       (is (= "r" (fs/read-text (str rec "/b/g/record"))))
-      (is (= [] (run/meaning-check! ctx rd rec [a b2])))
+      (is (= [] (check ctx [a b2])))
       (is (= "second" (fs/read-text (str rec "/b/g/record"))))
       ;; a launch stopped before the marks were written: records of no known mark are compiled again, never set aside as another's
       (fs/write-file (str rd "/meanings") (str (get (run/meanings ctx [a b2]) "a.vs") " a.vs\n"))
-      (is (= ["b.vs"] (run/meaning-check! ctx rd rec [a b1])))
+      (is (= ["b.vs"] (check ctx [a (unit "b.vs" "b" "(ns b (:require [libc :as l]))" g)])))
       (is (not (held? "b"))))
+    ;; a file's records go together, whatever namespace a name of it is in, and come back together
+    (let [b1 (unit "b.vs" "b" "(ns b)" g "(ns q)" "(defn h [] 1)") b2 (unit "b.vs" "b" "(ns b)" g "(ns q)" "(defn h [] 1)" "(in-ns 'q)")
+          of! (fn [d src] (fs/mkdirs (str rec "/" d "/g")) (fs/write-file (str rec "/" d "/g/record") (str "vs-record 1\nname " d "/g\nsource " src "\n")))
+          where (fn [] (filterv held? ["a" "b" "q" "%01vab" "%01vaa" "_"]))]
+      (moved ctx [a b1] ctx [a b1])
+      (doseq [[d src] [["a" "a.vs"] ["b" "b.vs"] ["q" "b.vs"] ["%01vab" "b.vs"] ["%01vaa" "a.vs"] ["_" "b.vs"]]] (of! d src))
+      (fs/write-file (str rd "/empty") "d1 a.vs\nd2 b.vs\n")
+      (is (= ["b.vs"] (check ctx [a b2])))
+      (is (= ["a" "%01vaa" "_"] (where)))
+      (is (= "d1 a.vs\n" (fs/read-text (str rd "/empty"))))
+      (is (= [] (check ctx [a b1])))
+      (is (= ["a" "b" "q" "%01vab" "%01vaa" "_"] (where)))
+      (is (= "d1 a.vs\nd2 b.vs\n" (fs/read-text (str rd "/empty")))))
     (fs/rm-rf rd)))
 
 (deftest a-kept-launch-is-of-one-overflow-mode
