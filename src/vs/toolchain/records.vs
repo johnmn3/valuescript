@@ -2768,9 +2768,12 @@
     (swap! used conj nm)
     nm))
 
-(defn- stmt-named! [src us recs reqbytes zrows used]
+(defn free-rank "the k-th (from 0) of the ranks a form's units have that the set taken does not hold" [taken k]
+  (loop [n 0 k k] (cond (contains? taken n) (recur (inc n) k) (= k 0) n :else (recur (inc n) (dec k)))))
+
+(defn- stmt-named! [src us recs reqbytes zrows used taken]
   ;; used: the names no unit may take, an atom, in a `--load` write (it places the units that name themselves too, for
-  ;; named-twice!); nil in any other
+  ;; named-twice!); nil in any other. taken: ranks-held, or nil
   (when-not (contains? compiler-corpus src)
     (let [late? (fn [m] (or (= (:seq m) 1000000) (clo? (or (:name m) ""))))
           mine (filterv (fn [u] (let [m @u] (and (not (:held m)) (not (late? m))))) us)
@@ -2799,7 +2802,7 @@
               (if (nil? v)
                 (when (nil? (:s m)) (swap! lost conj (if (:name m) (py-text (:name m)) (str "record " (:r0 m)))))
                 (let [[j k stmt s e] v]
-                  (when (> (get many j) 1) (swap! u assoc :seq k))
+                  (when (> (+ (get many j) (count (get taken j))) 1) (swap! u assoc :seq (free-rank (get taken j) k)))
                   (swap! u assoc :j j :nsn nsn)
                   (when (nil? (:s m)) (swap! u assoc :s s :e e))
                   (when (nil? (:name m)) (swap! u assoc :name (free-name (or used (atom #{})) nsn stmt)))))))
@@ -3305,6 +3308,17 @@
                           (when (and raw (contains-bytes? raw tag)) (:name (read-record raw)))))
                 (or (list-dir nsd) [])))))))
 
+(defn- ranks-held
+  "the ranks the records an edited file's session took as they stand (its held units) have in their forms -> {form #{rank}}.
+   MEASURED before (2026-12-30): in a file edited elsewhere the store of the Var of `(defn both …)`, whose function was taken
+   so, was ranked alone, 0 and not 1: its record was not the first launch's, and nothing in it said the function comes first"
+  [root us home-of texts t]
+  (let [form-of (delay (reduce (fn [m [j x]] (let [d (cat* "sha256:" (sha x))] (if (contains? m d) m (assoc m d j)))) {} (map-indexed vector texts)))]
+    (reduce (fn [m u] (let [n (:name @u) n (when (and n (:held @u)) (if (contains? home-of n) n (held-record root n t)))
+                            [_ span order] (when n (get home-of n)) j (when (and span (not (clo? n)) (not= order 1000000)) (get @form-of span))]
+                        (if (nil? j) m (assoc m j (conj (get m j #{}) (or order 0))))))
+            {} us)))
+
 (defn write
   "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]
    [--overflow=throw]: the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the
@@ -3413,14 +3427,14 @@
           (stmt-form-spans! ctx src us recs reqsrc reqbytes)
           (let [t (when load? (get reqbytes (get reqof src)))]
             (if (nil? t)
-              (stmt-named! src us recs reqbytes zrows nil)
+              (stmt-named! src us recs reqbytes zrows nil nil)
               (let [fs (form-texts t) spans (mapv (fn [[f p]] [p (+ p (count f))]) fs) texts (mapv first fs)
                     [lo hi] (get ranges (get reqof src) [0 0])
                     zs (filterv (fn [z] (and (<= lo (first z)) (< (first z) hi))) zrows)   ;; the file's own
                     kept (kept-records src us home-of spans texts zs
                                        (keep (fn [u] (let [m @u] (when (:held m) (if (contains? home-of (:name m)) (:name m) (held-record root (:name m) t))))) us))
                     used (atom (into kept (keep (fn [u] (:name @u)) us)))]
-                (stmt-named! src us recs reqbytes zs used)
+                (stmt-named! src us recs reqbytes zs used (ranks-held root us home-of texts t))
                 (named-twice! us used)
                 (load-facts! us zs recs spans texts)
                 (doseq [d (no-code src us home-of spans texts zs)] (println (cat* "RECORDS-EMPTY " d " " (py-text src))))

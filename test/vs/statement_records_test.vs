@@ -65,3 +65,9 @@
         (is (= 1 (of 3)))))
     (testing "without --load: the session's first"
       (is (= 0 ((records/closure-owners recs win #{4 6} false) 7))))))
+
+;; (defn both …) edited beside: its function's record stands with rank 0, its Var's store is compiled and comes after it
+(deftest a-form-s-ranks-with-some-held
+  (is (= [0 1 2] (map (fn [k] (records/free-rank nil k)) (range 3))))
+  (is (= [1 2] (map (fn [k] (records/free-rank #{0} k)) (range 2))))
+  (is (= [0 2 4] (map (fn [k] (records/free-rank #{1 3} k)) (range 3)))))
