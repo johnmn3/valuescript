@@ -298,18 +298,19 @@
                 (recur work seen callers g)
                 (let [g (noded ix g n) nd (get (:nodes g) n) to (into (into (:code nd) (:deps nd)) (:of nd))]
                   (recur (into work to) (conj seen n) (reduce (fn [m x] (assoc m x (conj (get m x []) n))) callers to) g))))))
-        above (fn [n] (loop [work [n] up #{}]
-                        (if (empty? work) (filter stmts up)
-                            (let [x (peek work)] (if (contains? up x) (recur (pop work) up) (recur (into (pop work) (get callers x)) (conj up x)))))))
+        above (memo1 (fn [n] (loop [work [n] up #{}]
+                               (if (empty? work) (filterv stmts up)
+                                   (let [x (peek work)] (if (contains? up x) (recur (pop work) up) (recur (into (pop work) (get callers x)) (conj up x))))))))
         no-fn? (fn [n] (and (seq (defs-of ix n)) (every? (fn [d] (flag? d "h")) (defs-of ix n)) (not (str/starts-with? n registry-ns))))
         [g holders]
         (loop [ds (seq (mapcat (fn [n] (defs-of ix n)) seen)) g g m {}]
           (if (nil? ds)
             [g m]
-            (let [d (first ds) ns (names-of d) ss (when (some changers ns) (seq (above (:name d))))]
-              (if ss
-                (let [[g hs] (meant ix g ns)]
-                  (recur (next ds) g (reduce (fn [m h] (assoc m h (into (get m h #{}) ss))) m (filter no-fn? hs))))
+            (let [d (first ds) ns (names-of d)]
+              (if (some changers ns)
+                ;; every definition seen was reached from a statement, so there is one above it; which, only a value it holds asks
+                (let [[g hs] (meant ix g ns) hs (filterv no-fn? hs)]
+                  (recur (next ds) g (if (seq hs) (let [ss (above (:name d))] (reduce (fn [m h] (assoc m h (into (get m h #{}) ss))) m hs)) m)))
                 (recur (next ds) g m)))))]
     [g {:holders holders
         :classes (reduce (fn [m n]
@@ -379,7 +380,24 @@
                       (contains? inlined n) (let [[g to] (meant ix g (mapcat names-of (defs-of ix n)))] (recur (into work to) (conj fact n) clo g))
                       :else (recur (into work (made (mapcat :code (defs-of ix n)))) (conj fact n) clo g))))))))))
 
-(defn- tokens [t] (set (re-seq #"[^\s()\[\]{}\"`~@^,;\\#']+[^\s()\[\]{}\"`~@^,;\\]*" t)))
+(def ^:private byte-kinds
+  "what a byte is to tokens: 0 ends a word, 1 is of one, 2 (# and ') is of one that began before it"
+  (let [a (int-array 256)]
+    (dotimes [i 256] (aset a i 1))
+    (doseq [c [9 10 11 12 13 32 34 40 41 44 59 64 91 92 93 94 96 123 125 126]] (aset a c 0))
+    (aset a 35 2) (aset a 39 2) a))
+
+(defn- tokens
+  "the words of a text: #{...}. MEASURED before (2026-12-29, the 106 files of usermanager that are not VS's own, 1.23 MB): by a
+   regular expression 12.9 s, by its bytes 0.3 s, the same words"
+  [t]
+  (let [n (.-length t)]   ;; in bytes, as charCodeAt and slice are; count is in characters
+    (loop [i 0 out (transient #{})]
+      (cond (>= i n) (persistent! out)
+            (= 1 (aget byte-kinds (.charCodeAt t i)))
+            (let [e (loop [j (inc i)] (if (and (< j n) (pos? (aget byte-kinds (.charCodeAt t j)))) (recur (inc j)) j))]
+              (recur (inc e) (conj! out (.slice t i e))))
+            :else (recur (inc i) out)))))
 
 (defn- spaces-in
   "the namespaces ix's parts define something in: {:all #{...} :class {a class's bare name [namespace ...]}}. A static method is
@@ -425,7 +443,7 @@
 
 (defn- name-tables
   "what a text's names are looked up in, of all of ix: {:spaces its spaces-in, :names #{every name something stands under (stands)},
-   :shorts {those less their namespace [the namespaces that have it ...]}}. MEASURED before (2026-12-27, three lines over instaparse, 19 files loaded): every namespace
+   :shorts {those less their namespace [[a namespace that has it, the name] ...]}}. MEASURED before (2026-12-27, three lines over instaparse, 19 files loaded): every namespace
    a file names was put before every token of it and `stands` asked of each, 108,608 times for 9,522 names"
   [ix]
   (let [less (fn [n k] (.slice n k (.-length n)))
@@ -434,14 +452,14 @@
                                   (str/starts-with? n (records/va-name "")) (conj (less n 3))))
                       #{} (concat (keys (:at ix)) (keys (:in ix))))]
     {:spaces (spaces-in ix) :names names
-     :shorts (reduce (fn [m n] (let [i (.indexOf n "/") s (less n (inc i))] (assoc m s (conj (get m s []) (if (neg? i) nil (.slice n 0 i)))))) {} names)}))
+     :shorts (reduce (fn [m n] (let [i (.indexOf n "/") s (less n (inc i))] (assoc m s (conj (get m s []) [(if (neg? i) nil (.slice n 0 i)) n])))) {} names)}))
 
 (defn- among
   "the names of asked (less their namespace) in one of the namespaces spaces. MEASURED before (2026-12-29, usermanager, 18 files loaded):
    each of a text's words was put after each of its namespaces and looked up"
   [{:keys [shorts]} spaces asked]
   (let [spaces (set spaces)]
-    (vec (mapcat (fn [s] (keep (fn [n] (when (and n (contains? spaces n)) (str n "/" s))) (get shorts s))) asked))))
+    (reduce (fn [out s] (reduce (fn [out [n q]] (if (and n (contains? spaces n)) (conj out q) out)) out (get shorts s))) [] asked)))
 
 (defn said
   "a text read once: {:text :forms (a delay) [{:text a top-level form :toks (a delay) #{its tokens}} ...] :toks (a delay) those of all
@@ -481,7 +499,7 @@
    part names and names nothing itself"
   ([ix text]
    (let [x (said text) nm @(:naming ix) says (keep (fn [t] (says-of ix t)) @(:toks x)) nsf (some (fn [f] (when (ns-form? (:text f)) (:text f))) @(:forms x))]
-     (among nm (into (text-spaces (:spaces nm) (or nsf (:text x)) (:text x)) (mapcat :spaces says)) (set (mapcat :shorts says)))))
+     (among nm (into (text-spaces (:spaces nm) (or nsf (:text x)) (:text x)) (mapcat :spaces says)) (reduce (fn [m e] (reduce conj m (:shorts e))) #{} says))))
   ([ix head text] (names-in-parts ix [[head text]])))
 
 (defn names-in-parts

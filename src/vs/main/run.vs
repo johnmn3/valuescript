@@ -197,7 +197,7 @@
         reads (into {} (when ix (map (fn [f] [(:logical f) (plan/said (text-of (:logical f)))]) loaded)))
         ix (when ix (plan/knowing ix))
         _ (step! rd "  index")
-        used (when ix (lazy-seq (mapcat (fn [f] (plan/names-in ix (get reads (:logical f)))) loaded)))   ;; asked by the first that wants it
+        used (when ix (lazy-seq (distinct (mapcat (fn [f] (plan/names-in ix (get reads (:logical f)))) loaded))))   ;; asked by the first that wants it
         need (when (seq stand) (plan/needs ix (fn [i] (text-of (:logical (nth part (dec i))))) (set (map (fn [f] (get at (:logical f))) loaded)) used))
         _ (step! rd "  needs")
         r (when ix
