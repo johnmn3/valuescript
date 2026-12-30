@@ -3254,6 +3254,12 @@
                 (reduce (fn [out n] (conj out [(cat* ns "/" n) (join-path nd n)])) out (sort-strs (or (list-dir nd) []))))))
           [] (sort-strs (or (list-dir root) []))))
 
+(defn- private-body?
+  "a function's body lifted under a name no program can spell, `\\x01hb<ns>/<name>#<site>` (program_runtime.vs hb_lift): a function
+   the file defines again, or defines in a branch, has one, and only the records of its own site name it"
+  [nm]
+  (and (>= (count nm) 3) (= (.charCodeAt nm 0) 1) (= (subs nm 1 3) "hb")))
+
 (defn- lost-names
   "in a `--load` write, [[source name] …]: the records a written source has of a form whose text stands in it unchanged that
    this write neither makes nor keeps (made: {source #{name}}, stand: {source #{form digest}}; have: every record's name ->
@@ -3264,7 +3270,11 @@
    place, and the launch said nothing. A record without a name of its own (`<ns>/__form<j>`) goes by its form's place in the
    file, which a form put in above it moves: of these a form has to have as many as it had. MEASURED before (2026-12-27,
    usermanager's controllers/user.clj with one function put in under its ns form): (defn render-page ...)'s went from
-   __form4 to __form5, and the write was refused as one that loses __form4"
+   __form4 to __form5, and the write was refused as one that loses __form4. Which of a form's records have a name is said by the
+   file's other forms too: of two (defn f ...) the last has f's name and the first a body of its own (private-body?), and with the
+   second taken out the first is as any other. So a form's records are counted, named or not, over as many forms of its text as
+   the file had and has, and a private body nothing names after the write is no loss. MEASURED before (2026-12-30, test/hosts/run-edit
+   p2.vs to p3.vs, and a file of six forms): either (defn f ...) taken out, the write was refused and the program linked whole at every launch"
   [root have made stand units recs texts]
   (let [numbered? (fn [nm] (>= (find-bytes nm "/__form" 0) 0))
         digs (delay (reduce (fn [m [src us]]
@@ -3273,22 +3283,35 @@
                                           (if (and nm (not held)) (assoc m [src nm] (if of (cat* "sha256:" of) (when (and s e t) (cat* "sha256:" (sha (subs t s e)))))) m)))
                                       m us))
                             {} (om-entries units)))
-        ;; how many records without a name form d of src has after this write: those it makes, and those it keeps
-        after (fn [src d] (count (filter (fn [nm] (and (numbered? nm)
+        own? (fn [nm] (not (or (clo? nm) (private-body? nm))))
+        ;; how many records of their own the forms of text d of src have after this write: those it makes, and those it keeps
+        after (fn [src d] (count (filter (fn [nm] (and (own? nm)
                                                        (= d (if (contains? @digs [src nm]) (get @digs [src nm]) (let [[s span _ of] (get have nm)] (when (= s src) (or span of)))))))
                                          (get made src))))
-        short? (fn [src d] (< (after src d) (count (filter (fn [[nm [s span _ of]]] (and (= s src) (= d (or span of)) (numbered? nm))) have))))
+        ;; the forms of src with text d: before, by the numbers its records without a name have; now, in the text
+        before (fn [src d] (filter (fn [[nm [s span _ of]]] (and (= s src) (= d (or span of)) (own? nm))) have))
+        forms-before (fn [src d] (count (set (keep (fn [[nm]] (when (numbered? nm) (let [n (parse-int (subs nm (+ 7 (find-bytes nm "/__form" 0))))] (rem n 1000000)))) (before src d)))))
+        forms-now (fn [src d] (count (filter (fn [[f]] (= d (cat* "sha256:" (sha f)))) (form-texts (get texts src)))))
+        short? (fn [src d] (< (* (forms-before src d) (after src d)) (* (forms-now src d) (count (before src d)))))
         macros (delay (set (for [[_ us] (om-entries units) u us :let [m @u]
                                  :when (and (:name m) (not (:held m)) (some (fn [i] (some (fn [[_ l]] (keyword-leaf? ":macro" l)) (:leaves (nth recs i)))) (idxs-of u)))]
                              (:name m))))
         by-form (fn [src d] (keep (fn [[nm [s span _ of]]] (when (and (= s src) (= d (or span of))) nm)) have))
         expands? (fn [nm] (let [t (read-bytes (join-path (join-path root (def-rel nm)) "deps"))]
-                            (some (fn [l] (contains? @macros (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))) (if t (text-lines t) []))))]
+                            (some (fn [l] (contains? @macros (if (>= (index-of-byte l 47 1) 0) l (cat* "vs.core/" l)))) (if t (text-lines t) []))))
+        remade (delay (set (for [[_ us] (om-entries units) u us :let [m @u] :when (and (:name m) (not (:held m)))] (:name m))))
+        named? (fn [nm] (or (some (fn [[_ us]] (some (fn [u] (and (not (:held @u)) (some (fn [i] (some (fn [[_ l]] (= l nm)) (:leaves (nth recs i)))) (idxs-of u)))) us))
+                                  (om-entries units))
+                            (some (fn [[k [src]]] (and (not= k nm) (not (contains? @remade k)) (or (not (contains? made src)) (contains? (get made src) k))
+                                                       (let [t (read-bytes (join-path (join-path root (def-rel k)) "record"))]
+                                                         (and t (contains-bytes? t (cat* (subs nm 1) "\""))))))
+                                  have)))]
     (vec (sort (for [[nm [src span _ of]] have
                      :let [d (or span of)]
                      :when (and (contains? made src) (some? d) (not (clo? nm)) (contains? (get stand src #{}) d) (not (contains? (get made src) nm))
                                 (or (not (numbered? nm)) (short? src d))
-                                (not (some expands? (by-form src d))))]
+                                (not (some expands? (by-form src d)))
+                                (or (not (private-body? nm)) (named? nm)))]
                  [src nm])))))
 
 (defn- held-record

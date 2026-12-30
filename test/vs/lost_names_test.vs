@@ -28,3 +28,28 @@
     (is (= [["k.clj" "k/__form2"]] (lost (unit "k/f" f)))))
   (testing "nothing written of the file: nothing to lose"
     (is (= [] (@#'records/lost-names "/no/such/records" have {} {} {:k [] :m {}} [] {})))))
+
+;; of two (defn f …) in a file the last has f's name, the first is `__form<j>` and has its body under a private name (0x01
+;; "hb…#<site>"). MEASURED before (2026-12-30, test/hosts/run-edit p2.vs to p3.vs, and a file of six forms): either of them taken
+;; out, RECORDS-LOST, and the program linked whole at every launch
+(def body (records/cat* (subs (records/va-name "") 0 1) "hbk/f#7"))
+(defn left
+  "lost-names of a file: its text now, its records before {name form text}, the names it has after {name form text}, and what the first of
+   those names"
+  [now before after leaves]
+  (let [stand {"k.clj" (set (map (fn [[t]] (dig t)) (records/form-texts now)))}
+        us (mapv (fn [[nm t]] (let [s (.indexOf now t)] (atom {:name nm :s s :e (+ s (count t)) :r0 0 :nr 1}))) after)]
+    (@#'records/lost-names "/no/such/records" (into {} (map (fn [[nm t]] [nm ["k.clj" (dig t) nil nil]]) before)) {"k.clj" (set (keys after))} stand
+                           {:k ["k.clj"] :m {"k.clj" us}} [{:leaves leaves}] {"k.clj" now})))
+(def f2 "(defn f [] 2)")
+(def twice {"k/__form1" f "k/__form1000001" f body f "k/__form2" say "k/f" f2 "k/__form3" f2 "k/__form4" say})
+
+(deftest one-of-two-definitions-of-a-name-taken-out
+  (testing "the second"
+    (is (= [] (left (str "(ns k)\n" f "\n" say) twice {"k/f" f "k/__form1" f "k/__form2" say} [[100 "k/f"]]))))
+  (testing "the first, and one of two statements of one text"
+    (is (= [] (left (str "(ns k)\n" f2 "\n" say) twice {"k/f" f2 "k/__form1" f2 "k/__form2" say} [[100 "k/f"]]))))
+  (testing "a body that a record of the write names is a loss"
+    (is (= [["k.clj" body]] (left (str "(ns k)\n" f "\n" say) twice {"k/f" f "k/__form1" f "k/__form2" say} [[100 "k/f"] [200 body]]))))
+  (testing "a statement's record gone with its two forms standing is a loss"
+    (is (= [["k.clj" "k/__form4"]] (left (str "(ns k)\n" f "\n" say "\n" f2 "\n" say) twice (dissoc twice "k/__form4") [[200 body]])))))
