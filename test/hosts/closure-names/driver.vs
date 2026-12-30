@@ -1,5 +1,5 @@
 (ns closure-names.driver
-  "A closure is named by its content (src/vs/kernel/wasm/program_runtime.vs cidh): one text, one name, whatever was compiled
+  "A closure is named by its content (src/vs/jit_wasm.vs -u37-hash-flat-node): one text, one name, whatever was compiled
    before it.
    It starts vs itself, so its host must run programs. From the root of the tree:
      bin/vs compile test/hosts/closure-names/driver.vs -o build/t.wasm
@@ -12,6 +12,9 @@
    o and i of k/c.clj differ in one thing: which of two nested functions the inner one calls. They are two names.
 
    KNOWN RED (2026-12-29): `the same function in two files is one closure` answers 2, not 1: the number is still in the name.
+   -u37-hash-flat-node writes a named function's selfSlot, and each mention of it (IRLocal slot), as the session's own count. A change
+   of program_runtime.vs cidh does not reach it: the link leaves that function out of the core (its body there is `unreachable`), tried
+   2026-12-29, the same two names to the digit.
    The answers are right. What it costs is a second record of one function and a compile after an edit above it; the case that
    would answer wrong, one name for two functions, is mixing.vs's and passes. docs/receipts/2026-12-28-private-names/README.md."
   (:require [clojure.string :as str]
