@@ -273,7 +273,7 @@
       :ax (if (or (nil? a) (nil? (get a (:A res))))
             (stop :constraint {:detail :no-axiom})
             (lf+ (lf (q (get a (:A res))) {}) (weigh (map q (get a (:B res))) b)))
-      :callee (let [f (get a name) v (fn [nm] (let [x (get b nm) x (if (:const x) x (let [y (get x name)] (when (empty? (:coef y)) y)))] (or x (stop :constraint {:detail :callee}))))]
+      :callee (let [f (get a name) v (fn [nm] (let [x (get b nm) x (if (:const x) x (let [y (get x name)] (when (empty? (:coef y)) y)))] (or x (stop :constraint {:detail (if (str/starts-with? nm "@") :callee :size)}))))]
                 (if (nil? f) (stop :constraint {:detail :callee})       ;; a term its monomial's factors' product (vals-of)
                   (reduce lf+ (lf (:const f) {}) (for [[k w] (:coef f)] (lf* w (reduce lf-x one (map v (str/split k #",")))))))))))
 

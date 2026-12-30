@@ -1,7 +1,9 @@
 clojure.core/nth
+first
 get
 nil?
 reduce
+second
 vs.core/rt-kvmap-own
 vs.cost.infer/factor
 vs.cost.infer/lf
@@ -11,8 +13,11 @@ vs.cost.infer/lf-x
 vs.cost.infer/m-of
 vs.cost.infer/none!
 vs.cost.infer/s-split
+vs.cost.infer/s-starts?
 vs.cost.infer/v-map
+vs.cost.infer/v-map2
 vs.cost.infer/v-of
 vs.cost.infer/v-some
+vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-core

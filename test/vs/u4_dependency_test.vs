@@ -76,12 +76,14 @@
   (testing "an honest jar: the leaf is jar-leaf's, with the recomputed reach beside it"
     (let [j (dep-jar honest-ents #{"wasi:cli/environment"})
           leaf (caps/jar-leaf-checked j budget)
-          plain (model/jar-leaf (jar/jar-caps j) (jar/jar-digest j))]
+          plain (model/jar-leaf {:label (:label leaf) :caps (:caps (jar/jar-caps j)) :sha256 (jar/jar-digest j)
+                                 :cap-verdict (:cap-verdict leaf)})]
       (is (= (dissoc leaf :reach) plain))
       (is (= #{"wasi:cli/environment"} (:reach leaf)))))
   (testing "a jar whose caps.edn understates is refused before jar-leaf sees it; jar-leaf alone still believes it"
     (let [j (dep-jar honest-ents #{"wasi:cli/stdout"})]
-      (is (some? (model/jar-leaf (jar/jar-caps j) (jar/jar-digest j))))
+      (is (some? (model/jar-leaf {:label "//dep:dep.lib" :caps (:caps (jar/jar-caps j)) :sha256 (jar/jar-digest j)
+                                  :cap-verdict {:ok true}})))
       (is (has-sub (thrown-msg #(caps/jar-leaf-checked j budget)) "CAP REFUSED"))))
   (testing "a jar over the consumer's budget is refused"
     (is (has-sub (thrown-msg #(caps/jar-leaf-checked (dep-jar honest-ents #{"wasi:cli/environment"}) #{}))

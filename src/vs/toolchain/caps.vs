@@ -962,7 +962,11 @@
    [jar-bytes budget] -> {:label :caps {sister #{...}} :sha256 :reach #{...}}"
   [jar-bytes budget]
   (let [checked (check-jar! jar-bytes budget)
-        leaf (model/jar-leaf (jar/jar-caps jar-bytes) (jar/jar-digest jar-bytes))]
+        proof {:label (:label checked)
+               :caps (:caps (jar/jar-caps jar-bytes))
+               :sha256 (jar/jar-digest jar-bytes)
+               :cap-verdict {:ok true :records (count (:reach checked)) :modules 0}}
+        leaf (model/jar-leaf proof)]
     (assoc leaf :reach (:caps checked))))
 
 

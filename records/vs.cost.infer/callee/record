@@ -1,12 +1,14 @@
 vs-record 1
 name vs.cost.infer/callee
 source src/vs/cost/infer.vs
-span sha256:a9dbca674f4a4499cce45257f71a0cd54848926475250d37eb14213af214d596 455
-module fn fn.wasm sha256:8fc0a3ca159db356fac94e5f304542b0d1b7feb65c56bee8af7bb90f25a7822f 1033 kind=1
-module clo-5f86753aa420201f clo-5f86753aa420201f.wasm sha256:6638e57e408c439c80d743bf8521735473d60dfd00bfac48b79c2a9abf3d5553 1049 kind=1 cid=clo-5f86753aa420201f capc=2 argc=2
-module clo-359675b830f394e3 clo-359675b830f394e3.wasm sha256:a2816896e31a6c958aae6e503244492adfae6687eb4d22b25d9fac0a3490618b 353 kind=1 cid=clo-359675b830f394e3 capc=1 argc=1
-module clo-0193cbe62cff8f2d clo-0193cbe62cff8f2d.wasm sha256:016e62ebc36792abe668569f287ee539b07dd70071f4fab6f09ec56f0ff61815 390 kind=1 cid=clo-0193cbe62cff8f2d capc=0 argc=1
-module clo-a5f4595841449c41 clo-a5f4595841449c41.wasm sha256:0362807f7d67418c65ca4073fb3ce132fc33b30333f2744cf8fcdf8c1ce45ed4 351 kind=1 cid=clo-a5f4595841449c41 capc=0 argc=2
+span sha256:8aa580b1f86e110e205b34255b5eefde25cbda74b0cac366e433c13177df3636 626
+module fn fn.wasm sha256:e0d61bbeb2b38f6ea24bf3f52ae3faa267165a538dbb163680ccc0138daa4fc9 1033 kind=1
+module clo-9a5b5b03571b870b clo-9a5b5b03571b870b.wasm sha256:b0374b5cb42ee4158596b1a43283cffe77475c63c7996718927744f5d012358a 2057 kind=1 cid=clo-9a5b5b03571b870b capc=2 argc=2
+module clo-72a49da3b62b1cdf clo-72a49da3b62b1cdf.wasm sha256:a2816896e31a6c958aae6e503244492adfae6687eb4d22b25d9fac0a3490618b 353 kind=1 cid=clo-72a49da3b62b1cdf capc=1 argc=1
+module clo-c6efa714789cf3e2 clo-c6efa714789cf3e2.wasm sha256:1f3970db1aabee23432ca7fc119eef138ce955589112bc854a8a1c85bf59e1a1 898 kind=1 cid=clo-c6efa714789cf3e2 capc=0 argc=1
+module clo-2258ca173d867f8d clo-2258ca173d867f8d.wasm sha256:b7437476f5867687ab1043485d9e7f1441a6f160aa3adf3aca1c855ab0db360e 351 kind=1 cid=clo-2258ca173d867f8d capc=0 argc=2
+module clo-d9ca20d59698efa5 clo-d9ca20d59698efa5.wasm sha256:016e62ebc36792abe668569f287ee539b07dd70071f4fab6f09ec56f0ff61815 390 kind=1 cid=clo-d9ca20d59698efa5 capc=0 argc=1
+module clo-3daa8e5fd43b9a31 clo-3daa8e5fd43b9a31.wasm sha256:0362807f7d67418c65ca4073fb3ce132fc33b30333f2744cf8fcdf8c1ce45ed4 351 kind=1 cid=clo-3daa8e5fd43b9a31 capc=0 argc=2
 leaf fn 0 "vs.cost.infer: no bound: "
 leaf fn 1 "\x02:callee"
 leaf fn 2 "name"
@@ -23,42 +25,60 @@ leaf fn 12 "vs.cost.infer/m-of"
 leaf fn 13 "\x02:r"
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "identity"
-leaf fn 16 "clo-5f86753aa420201f"
+leaf fn 16 "clo-9a5b5b03571b870b"
 leaf fn 17 "\x02:const"
 leaf fn 18 "get"
 leaf fn 19 "vs.cost.infer/lf"
 leaf fn 20 "\x02:coef"
 leaf fn 21 "vs.cost.infer/v-of"
 leaf fn 22 "reduce"
-leaf clo-5f86753aa420201f 0 "nth"
-leaf clo-5f86753aa420201f 1 "clo-359675b830f394e3"
-leaf clo-5f86753aa420201f 2 ","
-leaf clo-5f86753aa420201f 3 "vs.cost.infer/s-split"
-leaf clo-5f86753aa420201f 4 "vs.cost.infer/v-map"
-leaf clo-5f86753aa420201f 5 "clo-0193cbe62cff8f2d"
-leaf clo-5f86753aa420201f 6 "vs.cost.infer/v-some"
-leaf clo-5f86753aa420201f 7 "vs.cost.infer: no bound: "
-leaf clo-5f86753aa420201f 8 "\x02:callee"
-leaf clo-5f86753aa420201f 9 "name"
-leaf clo-5f86753aa420201f 10 "str"
-leaf clo-5f86753aa420201f 11 "\x02:vs.cost.infer/none"
-leaf clo-5f86753aa420201f 12 "vs.core/rt-vec-lit"
-leaf clo-5f86753aa420201f 13 "zipmap"
-leaf clo-5f86753aa420201f 14 "ex-info"
-leaf clo-5f86753aa420201f 15 "throw-error"
-leaf clo-5f86753aa420201f 16 "clo-a5f4595841449c41"
-leaf clo-5f86753aa420201f 17 "vs.core/rt-kvmap-own"
-leaf clo-5f86753aa420201f 18 "vs.cost.infer/lf"
-leaf clo-5f86753aa420201f 19 "reduce"
-leaf clo-5f86753aa420201f 20 "vs.cost.infer/lf*"
-leaf clo-5f86753aa420201f 21 "vs.cost.infer/lf+"
-leaf clo-359675b830f394e3 0 "vs.cost.infer/factor"
-leaf clo-a5f4595841449c41 0 "vs.cost.infer/lf-x"
+leaf clo-9a5b5b03571b870b 0 "nth"
+leaf clo-9a5b5b03571b870b 1 ","
+leaf clo-9a5b5b03571b870b 2 "vs.cost.infer/s-split"
+leaf clo-9a5b5b03571b870b 3 "clo-72a49da3b62b1cdf"
+leaf clo-9a5b5b03571b870b 4 "vs.cost.infer/v-map"
+leaf clo-9a5b5b03571b870b 5 "clo-c6efa714789cf3e2"
+leaf clo-9a5b5b03571b870b 6 "clo-2258ca173d867f8d"
+leaf clo-9a5b5b03571b870b 7 "vs.core/rt-count-raw"
+leaf clo-9a5b5b03571b870b 8 "vs.core/char-count"
+leaf clo-9a5b5b03571b870b 9 "vs.core/rt-lng-bits"
+leaf clo-9a5b5b03571b870b 10 "conj"
+leaf clo-9a5b5b03571b870b 11 "vs.core/rt-supersede"
+leaf clo-9a5b5b03571b870b 12 "vs.cost.infer/v-some"
+leaf clo-9a5b5b03571b870b 13 "vs.cost.infer: no bound: "
+leaf clo-9a5b5b03571b870b 14 "\x02:size"
+leaf clo-9a5b5b03571b870b 15 "name"
+leaf clo-9a5b5b03571b870b 16 "str"
+leaf clo-9a5b5b03571b870b 17 "\x02:vs.cost.infer/none"
+leaf clo-9a5b5b03571b870b 18 "vs.core/rt-vec-lit"
+leaf clo-9a5b5b03571b870b 19 "zipmap"
+leaf clo-9a5b5b03571b870b 20 "ex-info"
+leaf clo-9a5b5b03571b870b 21 "throw-error"
+leaf clo-9a5b5b03571b870b 22 "clo-d9ca20d59698efa5"
+leaf clo-9a5b5b03571b870b 23 "\x02:callee"
+leaf clo-9a5b5b03571b870b 24 "clo-3daa8e5fd43b9a31"
+leaf clo-9a5b5b03571b870b 25 "vs.core/rt-kvmap-own"
+leaf clo-9a5b5b03571b870b 26 "vs.cost.infer/lf"
+leaf clo-9a5b5b03571b870b 27 "reduce"
+leaf clo-9a5b5b03571b870b 28 "vs.cost.infer/lf*"
+leaf clo-9a5b5b03571b870b 29 "vs.cost.infer/lf+"
+leaf clo-72a49da3b62b1cdf 0 "vs.cost.infer/factor"
+leaf clo-c6efa714789cf3e2 0 "second"
+leaf clo-c6efa714789cf3e2 1 "first"
+leaf clo-c6efa714789cf3e2 2 "$"
+leaf clo-c6efa714789cf3e2 3 "vs.core/rt-count-raw"
+leaf clo-c6efa714789cf3e2 4 "vs.core/char-count"
+leaf clo-c6efa714789cf3e2 5 "vs.core/rt-text-subs3"
+leaf clo-c6efa714789cf3e2 6 "vs.core/num-equals"
+leaf clo-2258ca173d867f8d 0 "vs.core/rt-vec-lit"
+leaf clo-3daa8e5fd43b9a31 0 "vs.cost.infer/lf-x"
 inline vs.cost.infer/none!
+inline vs.cost.infer/s-starts?
+inline vs.cost.infer/v-map2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get [:or :nil t1] [:key :coef] t6] [:Get [:or :nil t1] [:key :const] t7] [:Seqable t4 t8] [:Seqable t6 t10] [:Seqable t8 t9]] [:fn [[t0 [:or :nil t1] t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
 effect 6 alloc,throw,any
 own 6 s,s,b,b,b,b -> shared
 layout value
-minter ef4e3e3bcf58ef3fb7035f6a36a43d5f8907524b9dee93d416eb8e322e586b6b
+minter db1458206b6706032e7f9d14fd2e049c574eb692a508dc62c5d676adb5af0429

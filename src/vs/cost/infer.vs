@@ -472,7 +472,9 @@
   (when (nil? f) (none! :callee node))
   (let [cx {:xs xs :sizes sizes :callees (m-of callees) :r r}]
     (reduce (fn [acc [k w]]
-              (let [vs (v-map (fn [nm] (factor nm cx)) (s-split k "," 0))]
+              (let [nms (s-split k "," 0) vs (v-map (fn [nm] (factor nm cx)) nms)]
+                (when (v-some (fn [x] (and (nil? (second x)) (s-starts? (first x) "$"))) (v-map2 (fn [nm v] [nm v]) nms vs))
+                  (none! :size node))
                 (when (v-some (fn [v] (nil? v)) vs) (none! :callee node))
                 (lf+ acc (lf* w (reduce (fn [p v] (lf-x p v)) (lf [1 1] {}) vs)))))
             (lf (:const f) {}) (v-of (:coef f)))))
