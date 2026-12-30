@@ -116,4 +116,6 @@
   (is (= (+ 4950 300) (proto-flip (T1. 3) 100)))
   (is (= 70000 (deref-flip (atom 7) 10000)))
   (is (thrown? NullPointerException (deref-flip (atom nil) 1)))
-  (is (thrown? ArithmeticException (vec-sum-flip [9223372036854775807 1] 2))))
+  ;; restated for both overflow modes as the a-long-overflow-answers-as-plus-does rows are (unit N;
+  ;; main 3944e70b759 missed this row, so under the default wrap it expected a throw)
+  (is (= (d1 -9223372036854775808) (omsg #(vec-sum-flip [9223372036854775807 1] 2)))))
