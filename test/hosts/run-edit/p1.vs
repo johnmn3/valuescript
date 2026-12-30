@@ -105,3 +105,6 @@
 (defn f33 [x] (dec x))
 (t "between-nested" (f33 1))
 (t "after" [(f32 1) (f33 1)])
+;; the first of two definitions taken out, the second left (measured on main 2026-12-30: unbound at every launch after)
+(defn f34 [x] (inc x))
+(t "first" (f34 1))

@@ -468,15 +468,18 @@
     (vec (keep (fn [nm] (let [ix (get seen nm)] (when (> (count ix) 1) [nm ix]))) order))))
 
 (defn- heads-in
-  "the names a form's text defines, itself or in a form inside it (`(when debug? (defn f …))`), each once; words in a string or a
-   comment that read as a definition count as one"
+  "the names a form's text defines, itself or in a form inside it (`(when debug? (defn f …))`), the def word with its namespace or
+   without (`(clojure.core/defn f …)`, as code after an in-ns writes it), each once; words in a string or a comment that read as a
+   definition count as one"
   [form]
   (let [n (.-length form)]
-    (loop [p 0 out #{}]
-      (let [i (if (< p n) (vs.core/rt-str-find form "(def" p) -1)]
-        (if (or (nil? i) (< i 0))
-          out
-          (let [h (def-head (.slice form i n))] (recur (inc i) (if (nil? h) out (conj out h)))))))))
+    (reduce (fn [out [k at]]
+              (loop [p 0 out out]
+                (let [i (if (< p n) (vs.core/rt-str-find form k p) -1)]
+                  (if (or (nil? i) (< i 0))
+                    out
+                    (let [h (def-head (str "(" (.slice form (+ i at) n)))] (recur (inc i) (if (nil? h) out (conj out h))))))))
+            #{} [["(def" 1] ["(clojure.core/def" 14]])))
 
 (defn twice-defined
   "the digests of those of a file's forms that define a name another of them defines too (heads-in)"

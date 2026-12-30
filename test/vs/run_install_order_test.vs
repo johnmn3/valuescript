@@ -39,4 +39,6 @@
     (is (= #{(ses/sha f1) (ses/sha f2)} (ses/twice-defined [g f1 say f2 "(println (f 1))"])))
     (is (= ["d/g"] (installed [g f1 say f2 "(println (f 1))"])))
     (is (= #{(ses/sha g) (ses/sha w)} (ses/twice-defined [g f1 say w])))
-    (is (= ["d/f" "d/va"] (installed [g f1 say w])))))
+    (is (= ["d/f" "d/va"] (installed [g f1 say w])))
+    (is (= ["d/f" "d/va"] (installed [g f1 say "(clojure.core/defn g [x] x)"])))
+    (is (= ["d/f" "d/g" "d/va"] (installed [g f1 say "(clojure.core/defn h [x] (g x))"])))))
