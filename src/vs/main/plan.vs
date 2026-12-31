@@ -227,38 +227,51 @@
   "what parts ([[logical deps-part] …], in load order) define: {:parts :defs [def …] :at {name [its place in :defs …]} :in {a name its
    modules stand under besides [name …]} :clo {closure {:part its first :names [name …]}} :naming what a text's names are looked up in, made when first asked for}, a def {:part :name :rec :dig :sha :flags :deps :code :classes :inlines}"
   [parts]
-  (let [split (fn [t from to] (str/split (.slice t from to) "\t" -1))]   ;; no field is empty (records/tab-line). A string: a pattern is compiled at each call
-    (loop [i 0 p 1 d nil ix {:parts parts :defs [] :at {} :in {} :clo {}}]
-      (let [close (fn [ix] (if d (-> ix (update :defs conj d) (update-in [:at (:name d)] (fn [v] (conj (or v []) (count (:defs ix)))))) ix))]
-        (if (>= i (count parts))
-          (assoc ix :naming (delay (name-tables ix)))
-          (let [t (second (nth parts i)) n (.-length t)]
-            (if (>= p n)
-              (recur (inc i) 1 nil (close ix))
-              (let [e (records/find-bytes t "\n" p) e (if (< e 0) n e) k (.charCodeAt t p)]
-                (cond
-                  (= k 78) (let [[_ kind dig sha nm rec] (str/split (.slice t p e) "\t" 6)]
-                             (recur i (inc e) {:part i :name nm :rec rec :dig dig :sha sha :flags (subs kind 1) :deps [] :code [] :classes [] :inlines []} (close ix)))
-                  (= k 68) (recur i (inc e) (update d :deps conj (.slice t (+ p 2) e)) ix)
-                  (= k 73) (recur i (inc e) (update d :inlines conj (.slice t (+ p 2) e)) ix)
-                  (= k 76) (recur i (inc e) (assoc d :code (split t (+ p 2) e)) ix)
-                  (= k 67) (recur i (inc e) (assoc d :classes (split t (+ p 2) e)) ix)
-                  (= k 82) (recur i (inc e) d (reduce (fn [ix x] (update-in ix [:in x] (fn [v] (conj (or v []) (:name d))))) ix (split t (+ p 2) e)))
-                  (= k 75) (let [[c & ns] (split t (+ p 2) e) ix (close ix)]
-                             ;; a closure is named by its content: one the served stream holds as well is the stream's, which stands first
-                             (recur i (inc e) nil (if (contains? (:at ix) c) ix (update-in ix [:clo c] (fn [v] (or v {:part i :names (vec ns)}))))))
-                  :else (recur i (inc e) d ix))))))))))
+  (let [split (fn [t from to] (str/split (.slice t from to) "\t" -1))   ;; no field is empty (records/tab-line). A string: a pattern is compiled at each call
+        more (fn [m k x] (assoc m k (if-let [v (get m k)] (conj v x) [x])))]
+    ;; d: the definition being read, deps and inl its rows so far. Each table is its own of the loop's, put together at the end
+    (loop [i 0 p 1 d nil deps [] inl [] defs [] at {} in {} clo {}]
+      (let [end? (>= i (count parts)) t (if end? "" (second (nth parts i))) n (.-length t) p-end? (>= p n)
+            e (if p-end? n (let [e (records/find-bytes t "\n" p)] (if (< e 0) n e)))
+            k (if p-end? 78 (.charCodeAt t p))]
+        (if (and d (or p-end? (= k 78) (= k 75)))
+          (recur i p nil [] [] (conj defs (assoc d :deps deps :inlines inl)) (more at (:name d) (count defs)) in clo)   ;; it is whole
+          (cond
+            end? (let [ix {:parts parts :defs defs :at at :in in :clo clo}] (assoc ix :naming (delay (name-tables ix))))
+            p-end? (recur (inc i) 1 nil [] [] defs at in clo)
+            (= k 78) (let [[_ kind dig sha nm rec] (str/split (.slice t p e) "\t" 6)]
+                       (recur i (inc e) {:part i :name nm :rec rec :dig dig :sha sha :flags (subs kind 1) :deps [] :code [] :classes [] :inlines []} [] [] defs at in clo))
+            (= k 68) (recur i (inc e) d (conj deps (.slice t (+ p 2) e)) inl defs at in clo)
+            (= k 73) (recur i (inc e) d deps (conj inl (.slice t (+ p 2) e)) defs at in clo)
+            (= k 76) (recur i (inc e) (assoc d :code (split t (+ p 2) e)) deps inl defs at in clo)
+            (= k 67) (recur i (inc e) (assoc d :classes (split t (+ p 2) e)) deps inl defs at in clo)
+            (= k 82) (recur i (inc e) d deps inl defs at (reduce (fn [m x] (more m x (:name d))) in (split t (+ p 2) e)) clo)
+            (= k 75) (let [[c & ns] (split t (+ p 2) e)]
+                       ;; a closure is named by its content: one the served stream holds as well is the stream's, which stands first
+                       (recur i (inc e) nil [] [] defs at in (if (or (contains? at c) (contains? clo c)) clo (assoc clo c {:part i :names (vec ns)}))))
+            :else (recur i (inc e) d deps inl defs at in clo)))))))
 
-(defn- defs-of [ix nm] (map (fn [i] (nth (:defs ix) i)) (get-in ix [:at nm])))
+;; What is asked of every definition and every name it holds is asked by a loop, never by a lazy sequence of a few items: MEASURED
+;; before (2026-12-31, a second program over usermanager's libraries, 22,078 names, 39,613 edges): what stands under a name
+;; took 127 us a name, of which its look-ups were 3
+(defn- defs-of [ix nm] (let [defs (:defs ix)] (reduce (fn [v i] (conj v (nth defs i))) [] (get (:at ix) nm))))
+(defn- all-of "[…] of each of the definitions ds under k, one after the other" [k ds]
+  (if (= 1 (count ds)) (get (nth ds 0) k) (reduce (fn [v d] (into v (get d k))) [] ds)))
 (defn- flag? [d c] (str/includes? (:flags d) c))
-(defn- names-of [d] (concat (:deps d) (:code d)))
+(defn- names-of [d] (into (:deps d) (:code d)))
+(defn- any? "is one of the names xs in the set s?" [s xs] (reduce (fn [_ x] (if (contains? s x) (reduced true) false)) false xs))
+(defn- onto "out with all of m at its end, which is mostly one" [out m] (if (= 1 (count m)) (conj out (nth m 0)) (into out m)))
+(defn- once "v with x at its end, unless it holds it; for the few names one stands for" [v x]
+  (let [n (count v)] (loop [i 0] (cond (= i n) (conj v x) (= x (nth v i)) v :else (recur (inc i))))))
 
 (defn- stands
   "the definitions a name may mean: its own, that of its rest arm, where neither is one those among whose modules one stands under
    it (a type's constructor), and the same of a symbol's name less its mark"
   [ix n]
-  (let [ns (concat [n (records/va-name n) (str "va" n)] (when (= 1 (.charCodeAt n 0)) [(.slice n 1 (.-length n))]))]
-    (distinct (mapcat (fn [m] (if (contains? (:at ix) m) [m] (get-in ix [:in m]))) ns))))
+  (let [at (:at ix) in (:in ix)
+        with (fn [v m] (if (contains? at m) (once v m) (reduce once v (get in m))))
+        v (with (with (with [] n) (records/va-name n)) (str "va" n))]
+    (if (= 1 (.charCodeAt n 0)) (with v (.slice n 1 (.-length n))) v)))
 
 (defn- statement? [d] (and (flag? d "r") (str/includes? (:name d) "/__form")))
 
@@ -271,13 +284,14 @@
 (defn- asked
   "[g with each of ns asked, what they mean, one after the other]: what stands under a name (stands), a closure itself"
   [ix g ns]
-  (loop [ns (seq ns) means (:means g) k (:asked g) out []]
-    (if (nil? ns)
-      [(assoc g :means means :asked k) out]
-      (let [n (first ns) m (get means n)]
-        (if (nil? m)
-          (let [m (if (contains? (:clo ix) n) [n] (vec (stands ix n)))] (recur (next ns) (assoc means n m) (inc k) (into out m)))
-          (recur (next ns) means k (into out m)))))))
+  (let [ns (vec ns) end (count ns)]
+    (loop [i 0 means (:means g) k (:asked g) out []]
+      (if (= i end)
+        [(if (= k (:asked g)) g (assoc g :means means :asked k)) out]
+        (let [n (nth ns i) m (get means n)]
+          (if (nil? m)
+            (let [m (if (contains? (:clo ix) n) [n] (stands ix n))] (recur (inc i) (assoc means n m) (inc k) (onto out m)))
+            (recur (inc i) means k (onto out m))))))))
 
 (defn- meant "asked, of names a text or a reach gives: no closure is one" [ix g ns]
   (let [[g out] (asked ix g ns)] [g (vec (distinct (remove (fn [n] (contains? (:clo ix) n)) out)))]))
@@ -291,10 +305,10 @@
   (if (contains? (:nodes g) n)
     g
     (let [node (if-let [c (get (:clo ix) n)]
-                 (let [ns (:names c) [g code] (asked ix g (remove class-word? ns)) cs (vec (filter class-word? ns)) [g of] (asked ix g cs)]
+                 (let [ns (:names c) [g code] (asked ix g (filterv (fn [x] (not (class-word? x))) ns)) cs (filterv class-word? ns) [g of] (asked ix g cs)]
                    [g {:clo? true :code code :deps [] :near [] :of of :classes cs}])
-                 (let [ds (defs-of ix n) [g code] (asked ix g (mapcat :code ds)) [g deps] (asked ix g (mapcat :deps ds)) [g near] (asked ix g [n])]
-                   [g {:clo? false :code code :deps deps :near (vec (remove (fn [m] (= m n)) near)) :of [] :classes (vec (mapcat :classes ds))}]))]
+                 (let [ds (defs-of ix n) [g code] (asked ix g (all-of :code ds)) [g deps] (asked ix g (all-of :deps ds)) [g near] (asked ix g [n])]
+                   [g {:clo? false :code code :deps deps :near (filterv (fn [m] (not= m n)) near) :of [] :classes (all-of :classes ds)}]))]
       (assoc (first node) :nodes (assoc (:nodes (first node)) n (second node))))))
 
 (defn- changing
@@ -303,27 +317,55 @@
    depth is a change of its"
   [ix g]
   (let [stmts (set (map :name (filter statement? (:defs ix))))
-        [g seen callers]
-        (loop [work (vec stmts) seen #{} callers {} g g]
+        ;; ids: {what was walked: its number}, order: them in it, tos: what each names
+        [g ids order tos]
+        (loop [work (vec stmts) ids {} order [] tos [] g g]
           (if (empty? work)
-            [g seen callers]
+            [g ids order tos]
             (let [n (peek work) work (pop work)]
-              (if (contains? seen n)
-                (recur work seen callers g)
+              (if (contains? ids n)
+                (recur work ids order tos g)
                 (let [g (noded ix g n) nd (get (:nodes g) n) to (into (into (:code nd) (:deps nd)) (:of nd))]
-                  (recur (into work to) (conj seen n) (reduce (fn [m x] (assoc m x (conj (get m x []) n))) callers to) g))))))
-        above (memo1 (fn [n] (loop [work [n] up #{}]
-                               (if (empty? work) (filterv stmts up)
-                                   (let [x (peek work)] (if (contains? up x) (recur (pop work) up) (recur (into (pop work) (get callers x)) (conj up x))))))))
+                  (recur (into work to) (assoc ids n (count order)) (conj order n) (conj tos to) g))))))
+        ;; who names each, as numbers: first[x] is x's first row, a row its caller and the next row. MEASURED before (2026-12-31, a second
+        ;; program over usermanager's libraries, 10,526 walked, 31,885 callers): a map of name vectors, and sets of names for the 131 walks up it
+        n-all (count order) rows (reduce (fn [a to] (+ a (count to))) 0 tos)
+        first-of (int-array n-all) next-of (int-array (inc rows)) caller (int-array (inc rows))
+        _ (loop [i 0 row 1]
+            (when (< i n-all)
+              (let [to (nth tos i) m (count to)]
+                (recur (inc i) (loop [j 0 row row]
+                                 (if (= j m) row
+                                     (let [x (get ids (nth to j))]
+                                       (aset caller row i) (aset next-of row (aget first-of x)) (aset first-of x row)
+                                       (recur (inc j) (inc row)))))))))
+        stmt? (int-array n-all) _ (doseq [s stmts] (aset stmt? (get ids s) 1))
+        mark (int-array n-all) todo (int-array (inc n-all)) turn (atom 0)
+        ;; the statements that call n, itself one of them, to any depth
+        above (memo1 (fn [n]
+                       (if-let [at (get ids n)]
+                         (let [k (swap! turn inc)]
+                           (aset todo 0 at) (aset mark at k)
+                           (loop [top 1 up []]
+                             (if (= top 0)
+                               up
+                               (let [x (aget todo (dec top))]
+                                 (recur (loop [row (aget first-of x) top (dec top)]
+                                          (if (= row 0) top
+                                              (let [c (aget caller row)]
+                                                (if (= (aget mark c) k) (recur (aget next-of row) top)
+                                                    (do (aset mark c k) (aset todo top c) (recur (aget next-of row) (inc top)))))))
+                                        (if (= 1 (aget stmt? x)) (conj up (nth order x)) up))))))
+                         (if (contains? stmts n) [n] []))))
         no-fn? (fn [n] (and (seq (defs-of ix n)) (every? (fn [d] (flag? d "h")) (defs-of ix n)) (not (str/starts-with? n registry-ns))))
         [g holders]
-        (loop [ds (seq (mapcat (fn [n] (defs-of ix n)) seen)) g g m {}]
+        (loop [ds (seq (mapcat (fn [n] (defs-of ix n)) order)) g g m {}]
           (if (nil? ds)
             [g m]
-            (let [d (first ds) ns (names-of d)]
-              (if (some changers ns)
+            (let [d (first ds)]
+              (if (or (any? changers (:deps d)) (any? changers (:code d)))
                 ;; every definition seen was reached from a statement, so there is one above it; which, only a value it holds asks
-                (let [[g hs] (meant ix g ns) hs (filterv no-fn? hs)]
+                (let [[g hs] (meant ix g (names-of d)) hs (filterv no-fn? hs)]
                   (recur (next ds) g (if (seq hs) (let [ss (above (:name d))] (reduce (fn [m h] (assoc m h (into (get m h #{}) ss))) m hs)) m)))
                 (recur (next ds) g m)))))]
     [g {:holders holders
@@ -341,7 +383,7 @@
       [g false]
       (let [n (peek work) work (pop work)]
         (cond (contains? seen n) (recur work seen g)
-              (some askers (or (get-in ix [:clo n :names]) (mapcat :code (defs-of ix n)))) [g true]
+              (any? askers (or (get-in ix [:clo n :names]) (all-of :code (defs-of ix n)))) [g true]
               :else (let [g (noded ix g n) nd (get (:nodes g) n)] (recur (into (into work (:code nd)) (:of nd)) (conj seen n) g)))))))
 
 (defn- closed "[g run clo classes] with work, definitions and closures, and all they name" [ix g work run clo classes]
@@ -381,7 +423,7 @@
                     (if (empty? more) [g run clo] (recur (closed ix g more run clo classes))))))
               inlined (set (mapcat :inlines (:defs ix)))
               given (keep (fn [d] (when (and (own? d) (not (statement? d)) (or (flag? d "v") (contains? inlined (:name d)))) (:name d))) (:defs ix))
-              made (fn [ns] (filter (fn [x] (str/starts-with? x "clo-")) ns))]
+              made (fn [ns] (filterv (fn [x] (str/starts-with? x "clo-")) ns))]
           ;; a fact's records are there too, so the closures their code makes are, and what those make; and a function a caller takes
           ;; in whole brings what its own code names, which stands in the caller's then
           (loop [work (into (vec given) used) fact #{} clo clo g g]
@@ -392,7 +434,7 @@
                       (get-in ix [:clo n]) (recur (into work (made (get-in ix [:clo n :names]))) fact (conj clo n) g)
                       (empty? (defs-of ix n)) (recur work fact clo g)
                       (contains? inlined n) (let [[g to] (meant ix g (mapcat names-of (defs-of ix n)))] (recur (into work to) (conj fact n) clo g))
-                      :else (recur (into work (made (mapcat :code (defs-of ix n)))) (conj fact n) clo g))))))))))
+                      :else (recur (into work (made (all-of :code (defs-of ix n)))) (conj fact n) clo g))))))))))
 
 (def ^:private byte-kinds
   "what a byte is to tokens: 0 ends a word, 1 is of one, 2 (# and ') is of one that began before it"
