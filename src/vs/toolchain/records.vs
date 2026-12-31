@@ -2236,6 +2236,10 @@
                       (om) (om-entries (:kinfo p1)))
         vdef (reduce (fn [m f] (if (and (= (first f) "V") (starts? (nth f 7) "#'")) (assoc m (subs (nth f 7) 2) (to-int (nth f 1))) m)) {} rows)
         vdef (if load? (reduce (fn [m [_ k]] (if (or (nil? (:req k)) (contains? m (:name k))) m (assoc m (:name k) (:req k)))) vdef (om-entries kinfo)) vdef)
+        ;; a definition taken as it stands is its file's too. MEASURED before (2026-12-31, a `(declare …)` of nine, four of them
+        ;; taken so): the declare's records of those four were one unit under the first one's name, not four, so the write was
+        ;; refused as one that loses records and the program was compiled whole
+        vdef (if load? (reduce (fn [m [rid cs]] (reduce (fn [m [_ _ nm]] (if (contains? m nm) m (assoc m nm rid))) m cs)) vdef cby) vdef)
         src-of (fn [rid] (first (om-get reqsrc rid)))
         nssrc (reduce (fn [m [nm rid]]
                         (let [i (index-of-byte nm 47 1)]
@@ -2898,17 +2902,28 @@
             (println (cat* "RECORDS-UNPLACED " (py-text src) ": " (str (count @lost)) " units stand at no form the session named, "
                            (str/join ", " @lost) " — the records do not hold the whole file"))))))))
 
+(defn- kept-forms
+  "{name form}: the records of a file that stand (kept) and the place of each one's form in texts, a late body's aside"
+  [kept home-of texts]
+  (if (empty? kept)
+    {}
+    (let [at (reduce (fn [m [j t]] (assoc m (cat* "sha256:" (sha t)) j)) {} (map-indexed vector texts))]
+      (reduce (fn [m n] (let [j (when-not (clo? n) (get at (second (get home-of n))))] (if j (assoc m n j) m))) {} kept))))
+
 (defn- named-twice!
   "a name the file defines more than once has a record a definition: the last keeps the name, an earlier one is its
    form's (`<ns>/__form<j>`, a number no other record has), its modules still named by the definition (record-text's
    fname). `write --load` alone: a tree of vs run holds a whole program. MEASURED before (2026-12-27): the later unit's
-   record overwrote the earlier's, and a program that calls f between two (defn f …) ran the last"
-  [us used]
+   record overwrote the earlier's, and a program that calls f between two (defn f …) ran the last. A definition whose
+   record stands is one of them, at its form (kept-at: {name form}), the session having taken it as it is or not asked for it. MEASURED before (2026-12-31, nine lines, `(declare e)` over
+   `(defn e …)`, another function edited): the declare's unit was the only one of that name, so it took p/e, the write was refused
+   as one that loses p/e, and the program was compiled whole at every edit"
+  [us used kept-at]
   (let [mine (b/sort-by-index (fn [x y] (< (:r0 @x) (:r0 @y))) (filterv (fn [u] (some? (:j @u))) us))
         lasts (reduce (fn [o u] (assoc o (:name @u) (:r0 @u))) {} mine)]
     (doseq [u mine]
       (let [m @u]
-        (when (not= (:r0 m) (get lasts (:name m)))
+        (when (or (not= (:r0 m) (get lasts (:name m))) (< (:j m) (get kept-at (:name m) -1)))
           (swap! u assoc :name (free-name used (:nsn m) (:j m))))))))
 
 (defn- load-facts!
@@ -3559,7 +3574,7 @@
                                        (keep (fn [u] (let [m @u] (when (:held m) (if (contains? home-of (:name m)) (:name m) (held-record root (:name m) t))))) us))
                     used (atom (into kept (keep (fn [u] (:name @u)) us)))]
                 (stmt-named! src us recs reqbytes zs used (ranks-held root us home-of texts t))
-                (named-twice! us used)
+                (named-twice! us used (kept-forms kept home-of texts))
                 (load-facts! us zs recs spans texts)
                 (doseq [d (no-code src us home-of spans texts zs)] (println (cat* "RECORDS-EMPTY " d " " (py-text src))))
                 (swap! stand assoc src (set (map (fn [t] (cat* "sha256:" (sha t))) texts)))

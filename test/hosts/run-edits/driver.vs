@@ -59,6 +59,16 @@
   (check! "after a run that was ended while it wrote" "20.0 6" (run! f (text "cut" body "2.0")))
   (check! "and the mark is gone" "" (:out (sh ["find" (fs/dirname (records f)) "-maxdepth" "1" "-name" "writing"]))))
 
+;; a `(declare …)` over definitions the edit leaves as they are: each name's definition and its declaration have records of their own.
+;; MEASURED before (2026-12-31): `RECORDS-LOST declared.vs declared/e`, nothing written, the program compiled whole at every edit
+(let [f "declared.vs" at (fn [n] (str "(ns declared)\n(declare b d e g)\n(defn a [x] (if (pos? x) (b (dec x)) x))\n(defn b [x] (a x))\n(defn c [] " n ")\n(defn d [] (e 1))\n(defn e [x] (g x))\n(defn g [x] (+ x 1))\n(println (a 3) (c) (d))\n"))
+      said (fn [n] (fs/write-file (str dir "/" f) (at n))
+             (let [r (sh (into vs ["run" (str dir "/" f)]))]
+               [(last (str/split-lines (str/trim (:out r)))) (str/includes? (:err r) "RECORDS-") (:out (sh ["find" (fs/dirname (records f)) "-maxdepth" "1" "-name" "harvest.refused"]))]))]
+  (check! "a declare over later definitions" "0 1 2" (run! f (at 1)))
+  (check! "another function edited" ["0 2 2" false ""] (said 2))
+  (check! "and again" ["0 3 2" false ""] (said 3)))
+
 ;; what an edit does not reach keeps its record
 (let [f "loop.vs" body (second (first shapes))
       stamp (fn [n] (:out (sh ["stat" "-c" "%i %y" (str (records f) "/loop/" n "/record")])))
