@@ -456,11 +456,25 @@
 
 ;; ── java-closure ────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn- registered-classes "the class names a source's text registers: C of each `(register-class! \"C\" ...)`, any alias before it; a comment's example is read as one too, so the caller asks the class's own namespace first" [text]
+  (let [t text w "register-class!" n (count t)]
+    (loop [from 0 out []]
+      (let [i (r/find-bytes t w from)]
+        (if (< i 0) out
+            (let [q (loop [q (+ i (count w))] (if (and (< q n) (ws? (c-at t q))) (recur (inc q)) q))
+                  e (if (and (< q n) (= (c-at t q) 34)) (r/find-bytes t "\"" (inc q)) -1)]
+              (recur (inc i) (if (< e 0) out (conj out (subs t (inc q) e))))))))))
+
 (defn- closure-refs
-  "what the closure's sources (order) and the lifted closures their records carry reference: {source or cid #{source or cid …}}"
+  "what the closure's sources (order) and the lifted closures their records carry reference: {source or cid #{source or cid …}}.
+   A record that constructs an object names the class in a string (vs.interop/construct reads it at run time), so the
+   source that registers that class is one it references. MEASURED before (2026-12-31): a program with a macro and a REPL
+   was served eve.fast-proto without java.util.concurrent.ConcurrentHashMap and stopped at its start, `No matching ctor
+   found for class java.util.concurrent.ConcurrentHashMap taking 0 args`"
   [rroot root order]
   (let [oset (set order)
         ns-src (reduce (fn [m src] (reduce (fn [m n] (if (contains? m n) m (assoc m n src))) m (ns-names (r/read-bytes (r/join-path root src))))) {} order)
+        class-src (reduce (fn [m src] (reduce (fn [m c] (if (contains? m c) m (assoc m c (get ns-src c src)))) m (registered-classes (r/read-bytes (r/join-path root src))))) {} order)
         recs (vec (keep (fn [[_ _ raw]] (let [x (r/read-record raw)] (when (and (contains? oset (:source x)) (not (contains? r/kernel-links (:link x)))) x)))
                         (r/all-defs rroot)))
         va? (fn [nm] (and (>= (count nm) 3) (= (c-at nm 0) 1) (= (subs nm 1 3) "va")))
@@ -470,14 +484,16 @@
                              (reduce (fn [m md] (if-let [f (r/present md "fname")] (let [u (r/unesc f)] (if (contains? m u) m (assoc m u (:source x)))) m)) m (:mods x))))
                          {} recs)
         edges (fn [out names]
+                (let [makes (some (fn [nm] (r/starts? nm "vs.interop/construct")) names)]
                 (reduce (fn [out nm]
                           (let [nm (if (va? nm) (subs nm 3) nm)]
                             (cond (r/starts? nm "clo-") (conj out nm)
                                   (contains? name-src nm) (conj out (get name-src nm))
                                   (and (>= (r/index-of-byte nm 47 1) 0) (contains? ns-src (subs nm 0 (r/index-of-byte nm 47 0))))
                                   (conj out (get ns-src (subs nm 0 (r/index-of-byte nm 47 0))))
+                                  (and makes (contains? class-src nm)) (conj out (get class-src nm))
                                   :else out)))
-                        out names))
+                        out names)))
         refs (reduce (fn [refs x]
                        (let [[roles by] (r/leaf-roles+ x)
                              refs (assoc refs (:source x) (reduce (fn [o role] (edges o (get by role))) (get refs (:source x) #{}) roles))]

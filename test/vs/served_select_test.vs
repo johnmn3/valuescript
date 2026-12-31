@@ -21,19 +21,22 @@
   (fs/mkdirs to)
   (doseq [n (fs/list-names from)] (fs/copy-file (str from "/" n) (str to "/" n))))
 
-(defn- tree! "a tree whose served closure is the six sources, with their records" []
-  (fs/rm-rf dir)
-  (fs/mkdirs (str tree "/toolchain"))
-  (fs/write-file (str tree "/toolchain/eve-closure.txt") (str (str/join "\n" sources) "\n"))
-  (fs/write-file (str tree "/toolchain/cohost-closure.txt") "")
-  (doseq [s sources]
-    (fs/mkdirs (fs/dirname (str tree "/" s)))
-    (fs/copy-file s (str tree "/" s)))
-  (let [mine (set sources)
-        nss (cons "_" (mapcat (fn [s] (let [n (-> s (subs 4 (- (count s) 3)) (str/replace "/" "."))] [(r/esc n) (r/esc (str (char 1) "va" n))])) sources))]
+(defn- tree-of! "a tree at t whose served closure is the sources srcs, with their records" [t srcs]
+  (fs/mkdirs (str t "/toolchain"))
+  (fs/write-file (str t "/toolchain/eve-closure.txt") (str (str/join "\n" srcs) "\n"))
+  (fs/write-file (str t "/toolchain/cohost-closure.txt") "")
+  (doseq [s srcs]
+    (fs/mkdirs (fs/dirname (str t "/" s)))
+    (fs/copy-file s (str t "/" s)))
+  (let [mine (set srcs)
+        nss (cons "_" (mapcat (fn [s] (let [n (-> s (subs 4 (- (count s) 3)) (str/replace "/" "."))] [(r/esc n) (r/esc (str (char 1) "va" n))])) srcs))]
     (doseq [ns nss d (or (fs/list-names (str "records/" ns)) [])]
-      (let [f (str "records/" ns "/" d) t (fs/read-text (str f "/record"))]
-        (when (and t (contains? mine (second (re-find #"\nsource ([^\n]+)\n" t)))) (copy-dir! f (str tree "/records/" ns "/" d)))))))
+      (let [f (str "records/" ns "/" d) x (fs/read-text (str f "/record"))]
+        (when (and x (contains? mine (second (re-find #"\nsource ([^\n]+)\n" x)))) (copy-dir! f (str t "/records/" ns "/" d)))))))
+
+(defn- tree! "the tree of the six sources" []
+  (fs/rm-rf dir)
+  (tree-of! tree sources))
 
 (defn- lines [d n] (str/split-lines (fs/read-text (str d "/" n))))
 
@@ -79,3 +82,14 @@
 (deftest a-source-outside-the-closure-is-refused
   (is (= "java-closure: src/none.vs is outside the closure"
          (try (served/select (str dir "/full") (str dir "/none") ["src/none.vs"]) (catch :default e (ex-message e))))))
+
+;; (UUID/randomUUID) constructs a java.util.Random, and UUID.vs neither requires nor calls that source: the class is named
+;; in a string, which vs.interop/construct looks up at run time. MEASURED before: java-closure answered UUID.vs without
+;; Random.vs, and a program served eve.fast-proto the same way stopped at its start, "No matching ctor found for class
+;; java.util.concurrent.ConcurrentHashMap taking 0 args"
+(deftest a-source-reaches-the-class-it-constructs
+  (let [t (str dir "/classes") uuid "src/java/util/UUID.vs" random "src/java/util/Random.vs"]
+    (fs/rm-rf t)
+    (tree-of! t [random uuid])
+    (is (= [random uuid] (str/split-lines (with-out-str (served/java-closure t (str t "/records") t [uuid])))))
+    (is (= [random] (str/split-lines (with-out-str (served/java-closure t (str t "/records") t [random])))))))
