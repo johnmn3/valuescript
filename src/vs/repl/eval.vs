@@ -291,6 +291,22 @@
    "prog--get--2" get "prog--get--3" get "prog--nth--2" nth "prog--str--2" str
    "prog--conj!--2" conj! "prog--assoc!--3" assoc! "prog--reset!--2" reset!})
 
+;; the core names VS's analyzer answers from vs.interop (vs.analyzer/java-core-name), and the vocabulary's names of them
+(def class-rows {"class" "vs.interop/class-of" "class?" "vs.interop/class?*" "type" "vs.interop/type-of"
+                 "instance?" "vs.interop/instance-of?" "bases" "vs.interop/bases" "supers" "vs.interop/supers"
+                 "cast" "vs.interop/cast"})
+
+(defn- cohost-core-key
+  "where cohost.core's base lives when the program does not carry it: VS's own function of that name — the class
+   functions first, then the vocabulary's bare name, then the numeric rows (nat-int? numerator unchecked-inc …).
+   MEASURED before (2026-12-31, all 679 of clojure.core's names asked of a default-core program's REPL): `(class 1)`,
+   `(nat-int? 1)`, `(numerator 2/3)` and 30 more threw \"Unable to resolve symbol: cohost.core/class\", `(type :a)`
+   answered \"object\", and `(instance? Long 1)` ended the program (RUN-TRIP vs.core/host-instance)"
+  [base]
+  (or (when-let [k (get class-rows base)] (lookup-key k))
+      (lookup-key base)
+      (when-let [k (or (vs.analyzer/num-predicate-name base) (vs.analyzer/num-name base))] (lookup-key k))))
+
 (defn resolve-key
   "where a symbol's name as the analyzer left it lives (lookup-key's answer), the session vars aside"
   [nm]
@@ -301,7 +317,8 @@
           ;; session reads its bare names as cohost.core/x — and a program carries only the rows it calls. A row it does
           ;; not carry is the core name's. MEASURED before (2026-12-21, pkt_c2_eval_repl_test under `vs run`):
           ;; `(eval '(+ 1 2))` threw "Unable to resolve symbol: cohost.core/+", 10 of the file's assertions with it
-          (if (or (= nsp "clojure.core") (= nsp "vs.core") (= nsp "cohost.core") (contains? -own-fns base)) (lookup-key base) nil)
+          (if (or (= nsp "clojure.core") (= nsp "vs.core") (contains? -own-fns base)) (lookup-key base) nil)
+          (if (= nsp "cohost.core") (cohost-core-key base) nil)
           (if (= nsp "vs.core")
             (if (contains? door-rows base) [:v (get door-rows base) nm] nil)
             nil)
@@ -345,16 +362,23 @@
 ;; ── invocation ──────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn invoke
-  "calls f with args (a vector) the way Clojure would: a fn, a keyword, a map, a set, a vector, a var"
+  "calls f with args (a vector) the way Clojure would: a fn, a keyword, a map, a set, a vector, a var, any other IFn"
   [f args]
   (cond
     (fn? f) (apply f args)
-    (keyword? f) (if (= 2 (count args)) (get (nth args 0) f (nth args 1)) (get (nth args 0) f))
-    (map? f) (if (= 2 (count args)) (get f (nth args 0) (nth args 1)) (get f (nth args 0)))
-    (set? f) (get f (nth args 0))
+    (and (keyword? f) (= 1 (count args))) (get (nth args 0) f)
+    (and (keyword? f) (= 2 (count args))) (get (nth args 0) f (nth args 1))
+    (or (keyword? f) (and (coll? f) (ifn? f) (or (empty? args) (> (count args) (if (map? f) 2 1)))))
+    (throw (vs.core/prog-h-throwable "clojure.lang.ArityException"
+                                     (str "Wrong number of args (" (count args) ") passed to: " (if (keyword? f) f (vs.interop/class-name-of f)))))
     (var-mark? f) (invoke (resolve-var (var-mark-name f)) args)
-    (vector? f) (nth f (nth args 0))
-    :else (throw (ex-info (str (pr-str f) " cannot be called as a function") {:vs.repl/not-fn f}))))
+    ;; a core function's own Var can hold nothing while the registry holds the function (program-value)
+    (var? f) (let [v (deref f)] (invoke (if (nil? v) (resolve-var (subs (str f) 2)) v) args))
+    ;; every other IFn is called as compiled code calls it. MEASURED before (2026-12-31): `((var inc) 1)`, `('a {'a 1})`, a
+    ;; multimethod and a sorted map each threw "… cannot be called as a function"
+    (or (ifn? f) (nil? f)) (apply f args)
+    :else (throw (vs.core/prog-h-throwable "java.lang.ClassCastException"
+                                           (str "class " (vs.interop/class-name-of f) " cannot be cast to class clojure.lang.IFn")))))
 
 ;; ── compiling: every analyzer node becomes a closure (fn [env] value), once ─────────────────────────────────
 ;; An input is compiled when it is evaluated, then run: names resolve, literals read, children are listed and
