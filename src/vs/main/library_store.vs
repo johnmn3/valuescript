@@ -107,6 +107,17 @@
                (seq vs) (recur (rest us) have out (conj later (first us)))
                :else (recur (rest us) have out later)))))))
 
+(defn entries!
+  "the install entries (plan.vs entry-text) a program made of the records of the versions whole found, kept beside them in the
+   store for the next one. An entry is what its record says and nothing else, so it is kept where the program's record is the store's.
+   MEASURED before (2026-12-31, usermanager's libraries): every new program made 2,160 of them again, 11.9 s"
+  [stands rec]
+  (doseq [[_ {:keys [at meta]}] stands [_ rel] (:def meta)]
+    (let [from (str rec "/" rel) to (str at "/" rel)]
+      (when (and (fs/file? (str from "/entry")) (not (fs/file? (str to "/entry"))) (= (fs/read-text (str from "/record")) (fs/read-text (str to "/record"))))
+        (let [tmp (str to "/entry." (fs/unique))]
+          (when (fs/copy-file (str from "/entry") tmp) (fs/rename tmp (str to "/entry"))))))))
+
 (defn lay!
   "the versions whole found put into a program's tree: their records into rec, their parts into the folder units ->
    [\"<digest> <logical>\"], the forms of theirs that make no code"

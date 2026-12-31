@@ -50,6 +50,13 @@
         p (str/trim (sh "find" (str cache "/vs/run-records") "-path" (str "*" stamp "%" n "%" n ".vs/" f)))]
     (if (= p "") "" (sh "cat" p))))
 
+(defn entries-kept
+  "how many install entries the store keeps beside this library's records"
+  []
+  (let [cache (or (System/getenv "XDG_CACHE_HOME") (str (System/getenv "HOME") "/.cache"))]
+    (count (remove str/blank? (str/split-lines (:out (h/proc-run ["find" (str cache "/vs/library-records") "-path" (str "*" stamp "%*") "-name" "entry"]
+                                                                 {:in :null :out :capture :err :capture})))))))
+
 (defn laid-out? "was n's last launch started from what the store keeps of the library's files, none of their records read"
   [n] (str/includes? (kept n "steps") "library files laid out"))
 
@@ -70,7 +77,8 @@
 (let [o (launch "b" "one") c (compiled "b")]
   (check! "b answers" (= o right) o)
   (check! "b compiles b alone" (= (set (keys c)) #{"b.vs"}) c)
-  (check! "b starts from the library's kept parts" (laid-out? "b") (kept "b" "steps")))
+  (check! "b starts from the library's kept parts" (laid-out? "b") (kept "b" "steps"))
+  (check! "the store keeps the install entries b made" (pos? (entries-kept)) (entries-kept)))
 (library! "one" (fn [t] (str/replace t "\"!\"" "\"?\"")))
 (let [o (launch "c" "one") c (compiled "c")]
   (check! "c answers with the edit" (= o edited) o)

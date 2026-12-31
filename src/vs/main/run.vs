@@ -101,11 +101,15 @@
   (when rd (fs/write-file (str rd "/steps") (str/join @steps-ended)))
   nil)
 
+(def ^:private beside "work that waits for nothing, done while the next session runs: a function, or nil" (atom nil))
+
 (defn- inc-session!
   "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out"
   [ctx img work words stream]
-  (h/proc-run (vec (concat (b/embedder-argv ctx) ["--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
-              {:in :text :in-text stream :out :capture :err :capture}))
+  (let [id (h/proc-spawn (vec (concat (b/embedder-argv ctx) ["--exec-load" "abi" "--dir" (str work "::/") img "session"] words ["session.vs"]))
+                         {:in :text :in-text stream :out :capture :err :capture})]
+    (when-let [f @beside] (reset! beside nil) (f))
+    (h/proc-wait id)))
 
 (defn- lost-lines
   "the lines of a records write's report that say a unit has no record: placed at no form, unnamed, refused"
@@ -1017,6 +1021,8 @@
                   (took! (map :logical (filter (fn [l] (contains? stands (:logical l))) shared)) (libstore/lay! stands rec (str rd "/units")))
                   (meaning-check! ctx rd rec munits marks)
                   (step! rd "library files laid out")
+                  (reset! beside (fn [] (try (libstore/entries! stands rec)
+                                             (catch :default e (b/err! ctx (str "vs: the library store was not written: " (ex-message e) "\n"))))))
                   (let [none (none) pl (planned none)]
                     (from-parts {:ctx0 ctx0 :ctx ctx :abs abs :key key :rd rd :lay lay :rec rec :img img :core core :pl pl :moved inputs :none none
                                  :edited (into {} (keep (fn [[u p]]
