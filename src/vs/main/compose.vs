@@ -516,8 +516,13 @@
 
 ;; core.clj names cohost's emitted core leaves out (cohost.policy: their bodies are clojure.lang Java) that the language
 ;; serves from a shim namespace: referred, beside cohost.core's publics, into a surface source whose text names one and
-;; keeps no own. Only where named, so no other program's chain carries the shim.
-(def core-language-refers [["enumeration-seq" "vs.java-seqs"]])
+;; keeps no own. Only where named, so no other program's chain carries the shim. A third item is a pattern the text has to
+;; hold as well: pmap is VS's macro, which a call of it keeps (the parallel lowering knows it), and a function only where it
+;; stands as a value. MEASURED before (2026-12-31, each public name of clojure.core 1.12.1 in one program): 564 of 600 known;
+;; `iteration` and `(partial pmap f)` were "Unable to resolve symbol".
+(def core-language-refers [["enumeration-seq" "vs.java-seqs"]
+                           ["iteration" "cohost.core-rest"]
+                           ["pmap" "cohost.core-rest" #"[^(a-zA-Z0-9_/*-]pmap[^a-zA-Z0-9_*-]"]])
 
 ;; THE SURFACE KEPT: a surface file's own names and ns form span (vs.main.read/own-names, ns-form-span) and cohost.core's
 ;; publics (core-publics) outlive the process in <cache>/vs/surf/<the path, escaped>, reused while the file's stat
@@ -672,7 +677,7 @@
     (let [{:keys [own only span]} (surface-of ctx p t)
           keep? (fn [n] (not (or (contains? own n) (and only (not (contains? only n))))))]
       {:span span :keep? keep?
-       :lang (for [[n ns] core-language-refers :when (and (keep? n) (str/includes? t n))] [n ns])
+       :lang (for [[n ns re] core-language-refers :when (and (keep? n) (str/includes? t n) (or (nil? re) (re-find re t)))] [n ns])
        ;; the program whose uncaught error the front reports (run.vs `reported`) carries what writes it down
        :report (= (path ctx p) (:report-of ctx))})))
 
