@@ -433,7 +433,7 @@
                       ans [py
                            (rd/distinct-strings
                             (concat py
-                                    (own-lines ctx "toprequires-v1" file (fn [] (rd/top-level-requires src)))
+                                    (own-lines ctx "toprequires-v2" file (fn [] (rd/top-level-requires src)))
                                     (when (and (str/includes? src "(:require-wit")
                                                (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src)))
                                       ["vs.wasm.cabi"])))]]
