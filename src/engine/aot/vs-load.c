@@ -373,6 +373,8 @@ static int32_t w_clock_time_get(vs_inst *I, int32_t id, int64_t precision, int32
 enum { E_ACCES = 2, E_EXIST = 20, E_ISDIR = 31, E_LOOP = 32, E_NAMETOOLONG = 37, E_NOENT = 44, E_NOSPC = 51,
        E_NOTDIR = 54, E_NOTEMPTY = 55, E_PERM = 63, E_XDEV = 75, E_NOTCAPABLE = 76 };
 #define NFD 1024
+/* the mesh's workers share it: `used` is 0 free, 1 open, 2 one thread's while it fills or closes the slot, taken by
+ * compare-and-swap (before, two threads that opened at once took one slot, and one's bytes went to the other's file) */
 typedef struct { int used, host, is_dir; const char *pre; } wfd;
 static wfd FD[NFD];
 
@@ -386,10 +388,15 @@ static int32_t werr(int e) {
     default: return E_IO;
   }
 }
-static wfd *fdget(int32_t fd) { return fd >= 0 && fd < NFD && FD[fd].used ? &FD[fd] : 0; }
+static wfd *fdget(int32_t fd) { return fd >= 0 && fd < NFD && __atomic_load_n(&FD[fd].used, __ATOMIC_ACQUIRE) == 1 ? &FD[fd] : 0; }
+static int fdtake(wfd *f, int from) { return __atomic_compare_exchange_n(&f->used, &from, 2, 0, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED); }
 static int32_t fdnew(int host, int is_dir) {
   for (int k = 3; k < NFD; k++)
-    if (!FD[k].used) { FD[k] = (wfd) {1, host, is_dir, 0}; return k; }
+    if (fdtake(&FD[k], 0)) {
+      FD[k].host = host; FD[k].is_dir = is_dir; FD[k].pre = 0;
+      __atomic_store_n(&FD[k].used, 1, __ATOMIC_RELEASE);
+      return k;
+    }
   return -1;
 }
 
@@ -618,9 +625,9 @@ static int32_t w_fd_seek(vs_inst *I, int32_t fd, int64_t off, int32_t whence, in
 static int32_t w_fd_close(vs_inst *I, int32_t fd) {
   (void) I;
   wfd *f = fdget(fd);
-  if (!f) return E_BADF;
+  if (!f || !fdtake(f, 1)) return E_BADF;
   if (fd > 2) close(f->host);
-  f->used = 0;
+  __atomic_store_n(&f->used, 0, __ATOMIC_RELEASE);
   return E_SUCCESS;
 }
 
